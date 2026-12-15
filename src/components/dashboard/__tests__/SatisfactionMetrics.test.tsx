@@ -8,8 +8,10 @@ vi.mock('@/hooks/business/useCSAT', () => ({
 }));
 
 const mockUseNPSSurveys = vi.fn();
+const mockUseNPSMetrics = vi.fn();
 vi.mock('@/hooks/business/useNPSSurveys', () => ({
   useNPSSurveys: () => mockUseNPSSurveys(),
+  useNPSMetrics: (...args: unknown[]) => mockUseNPSMetrics(...args),
 }));
 
 const emptyBreakdown = {
@@ -28,6 +30,9 @@ describe('SatisfactionMetrics — KPI de NPS honesto', () => {
   beforeEach(() => {
     mockBreakdown.mockReset();
     mockUseNPSSurveys.mockReset();
+    mockUseNPSMetrics.mockReset();
+    // DASH-034: o NPS do período vem agregado do banco, não da lista de respostas.
+    mockUseNPSMetrics.mockReturnValue({ metrics: null, isLoading: false, error: null });
     mockBreakdown.mockReturnValue({
       data: emptyBreakdown,
       isLoading: false,
@@ -52,6 +57,11 @@ describe('SatisfactionMetrics — KPI de NPS honesto', () => {
   it('com pesquisas NPS registradas, não mostra o rótulo de "nenhuma pesquisa enviada"', () => {
     mockUseNPSSurveys.mockReturnValue({
       surveys: [{ id: 's1', contact_id: 'c1', agent_id: null, score: 10, feedback: null, survey_type: 'manual', created_at: new Date().toISOString() }],
+    });
+    mockUseNPSMetrics.mockReturnValue({
+      metrics: { totalResponses: 1, promoters: 1, passives: 0, detractors: 0, npsScore: 100, avgScore: 10 },
+      isLoading: false,
+      error: null,
     });
 
     render(<SatisfactionMetrics />);

@@ -54,15 +54,15 @@ function emitirRealtime(
 }
 
 // ---------------------------------------------------------------------------
-// Mock do PostgREST: fetchInitialData dispara 4 contagens (`head: true`) e uma
-// lista de contact_id. O builder é encadeável E thenable (os queries são
-// aguardados direto via Promise.all / await).
+// Mock do PostgREST: fetchInitialData dispara 4 contagens (`head: true`) e a RPC
+// `dashboard_active_conversations` (DASH-036) para as conversas ativas. O builder é
+// encadeável E thenable (os queries são aguardados direto via Promise.all / await).
 // ---------------------------------------------------------------------------
 let countHora = 10;
 let countHoraAnterior = 4;
 let countNaoLidas = 3;
 let countContatos = 2;
-let contatosAtivos: Array<{ contact_id: string }> = [];
+let conversasAtivas = 0;
 
 type Chamada = { metodo: string; args: unknown[] };
 
@@ -81,8 +81,7 @@ function resultadoQuery(table: string, chamadas: Chamada[]) {
     }
     return { count: countHora, data: null, error: null };
   }
-  // Lista de contact_id das conversas ativas (sem `head`).
-  return { count: null, data: contatosAtivos, error: null };
+  throw new Error(`consulta inesperada em ${table}`);
 }
 
 function makeBuilder(table: string) {
@@ -104,6 +103,12 @@ function makeBuilder(table: string) {
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (table: string) => makeBuilder(table),
+    rpc: (fn: string) =>
+      Promise.resolve(
+        fn === 'dashboard_active_conversations'
+          ? { data: { activeConversations: conversasAtivas }, error: null }
+          : { data: null, error: { message: `rpc ${fn} ausente` } }
+      ),
     channel: (topic: string) => mockChannel(topic),
     removeChannel: (...args: unknown[]) => mockRemoveChannel(...args),
   },
@@ -137,7 +142,7 @@ describe('useRealtimeDashboard — recorte de escopo nos eventos realtime', () =
     countHoraAnterior = 4;
     countNaoLidas = 3;
     countContatos = 2;
-    contatosAtivos = [];
+    conversasAtivas = 0;
   });
 
   afterEach(() => {

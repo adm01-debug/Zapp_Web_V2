@@ -4,34 +4,51 @@ import {
   SkipForward, Activity, RefreshCw, Zap, Inbox,
 } from 'lucide-react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { endOfDay, parseISO, startOfDay } from 'date-fns';
 // eslint-disable-next-line no-restricted-imports
 import { supabase } from '@/integrations/supabase/client';
 import { useTalkXMonitor } from '@/hooks/integrations/useTalkXMonitor';
-import { motion } from 'framer-motion';
+import { useTalkXRecipientsPage } from '@/hooks/integrations/useTalkXRecipientsPage';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as ReTooltip, ResponsiveContainer } from 'recharts';
 import { CHART_TICK_FONT_SIZE, CHART_TOOLTIP_FONT_SIZE } from '@/lib/chart-theme';
 import { Progress } from '@/components/ui/progress';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Pill, InitialsAvatar } from '@/components/dashboard/overview/DashboardCard';
 import { cn } from '@/lib/utils';
 import type { TalkXCampaign, TalkXRecipient } from '@/hooks/integrations/useTalkX';
 import { useTalkXLifecycle, TalkXLifecycleDialog } from './useTalkXLifecycle';
-import { useTalkXEvents } from '@/hooks/integrations/useTalkXEvents';
+import { TalkXOperationalTimeline } from './tracking/TalkXOperationalTimeline';
 import { useTalkXLiveChannel } from '@/hooks/integrations/useTalkXLiveChannel';
 import { useTalkXConnectionStatus } from '@/hooks/integrations/useTalkXConnectionStatus';
-import { IconTile, RailCard, MetaRow, StatusPill, CAMPAIGN_STATUS, RECIPIENT_STATUS, fmtInt, pct, fmtDateTime, fmtAgo } from './talkxShared';
-import { TalkXLiveKpiRow } from './tracking/TalkXLiveKpiRow';
+import { IconTile, RailCard, MetaRow, StatusPill, CAMPAIGN_STATUS, fmtInt, pct, fmtDateTime, fmtAgo } from './talkxShared';
+import { TalkXLiveKpiRow, type TalkXLiveKpiPanel } from './tracking/TalkXLiveKpiRow';
 import { TalkXServerResumePrecheck } from './tracking/TalkXServerResumePrecheck';
 import { useTalkXServerResumePrecheck } from '@/hooks/integrations/useTalkXServerResumePrecheck';
-import { TalkXQueryBoundary, TalkXEmptyState, TalkXSkeletonRows } from './kit/states';
+import { useTalkXMonitorPanel, parseTalkXMotorHealth } from '@/hooks/integrations/useTalkXMonitorPanel';import { TalkXQueryBoundary, TalkXEmptyState, TalkXSkeletonRows } from './kit/states';
 import { TalkXHealthCard } from './tracking/TalkXHealthCard';
-import { campaignPauseReason, talkxLastSentAt, talkxRatePerMinute, talkxStallWindowMs } from './tracking/talkxHealth';
+import { TalkXEngineAlertsCard } from './tracking/TalkXEngineAlertsCard';
+import { campaignPauseReason, talkxStallWindowMs } from './tracking/talkxHealth';
 import { TalkXRecipientRowActions } from './tracking/TalkXRecipientRowActions';
-interface Props { campaignId: string; onBack?: () => void; onOpenHelp?: () => void }
+import { TalkXRecipientsTable } from './tracking/TalkXRecipientsTable';
+interface Props {
+  campaignId: string;
+  onBack?: () => void;
+  onOpenHelp?: () => void;
+  /** X145 — filtros do cabeçalho da aba Monitor (tracking/TalkXMonitorHeader.tsx).
+   *  `statusFilter`/`onStatusFilterChange` são o MESMO estado do select do card de
+   *  destinatários: recortam a lista, nunca os KPIs nem o gráfico.
+   *  `day` é o dia local (yyyy-MM-dd) escolhido no filtro de dia. */
+  statusFilter?: string;
+  onStatusFilterChange?: (value: string) => void;
+  segmentId?: string;
+  day?: string;
+  /** Muda de valor a cada clique em "Atualizar": refaz as leituras desta tela. */
+  refreshToken?: number;
+}
 type MonitorTab = 'overview' | 'recipients' | 'timeline';
 const REFETCH = 4000;
 
-export function TalkXLiveMonitor({ campaignId, onBack, onOpenHelp }: Props) {
+export function TalkXLiveMonitor({
+  campaignId, onBack, onOpenHelp, statusFilter: statusFilterProp, onStatusFilterChange, segmentId, day, refreshToken,
+}: Props) {
   const qc = useQueryClient();
   const lifecycle = useTalkXLifecycle();
   // X144/TL-153d: a tela lê o estado do canal único para decidir o ritmo das consultas:
@@ -40,11 +57,17 @@ export function TalkXLiveMonitor({ campaignId, onBack, onOpenHelp }: Props) {
   const liveChannel = useTalkXLiveChannel(campaignId);
   // X047: cada bloco assíncrono deste Monitor declara o próprio estado (carga/erro/vazio)
   // e o próprio refetch. O retry de um bloco não troca a campanha aberta.
-  const {
-    events, isLoading: eventsLoading, isError: eventsError, error: eventsErrorObj, refetch: refetchEvents,
-  } = useTalkXEvents(campaignId);
+  // X141: a aba "Linha do Tempo" lê o hook paginado (`useTalkXCampaignTimeline`,
+  // dentro de `TalkXOperationalTimeline`) em vez da leitura fixa de 50 eventos —
+  // antes a tela cortava em 50 e não tinha "Ver todos" nem filtro por tipo.
   const [tab, setTab] = useState<MonitorTab>('overview');
-  const [statusFilter, setStatusFilter] = useState('all');
+  // X145: quando o cabeçalho da aba Monitor manda o filtro, ele é a fonte; sem ele o
+  // select do card de destinatários continua sendo o dono do estado.
+  const [localStatusFilter, setLocalStatusFilter] = useState('all');
+  // X150: busca por nome/telefone da aba Destinatários (vai à RPC paginada).
+  const [recipientSearch, setRecipientSearch] = useState('');
+  const statusFilter = statusFilterProp ?? localStatusFilter;
+  const setStatusFilter = onStatusFilterChange ?? setLocalStatusFilter;
   const [elapsedSec, setElapsedSec] = useState(0);
   // X148/TL-157: "Ver o que fazer" do card de saúde abre a Ajuda do módulo. A
   // Ajuda é uma TELA com rota própria na URL (TL-174, `TalkXHelpCenter`), não
@@ -72,34 +95,16 @@ export function TalkXLiveMonitor({ campaignId, onBack, onOpenHelp }: Props) {
 
   const { label: connStatusLabel } = useTalkXConnectionStatus(campaign?.whatsapp_connection_id);
 
-  const {
-    data: recipientsData,
-    isLoading: recipientsLoading,
-    isError: recipientsError,
-    error: recipientsErrorObj,
-    refetch: refetchRecipients,
-  } = useQuery({
-    queryKey: ['talkx-recipients-monitor', campaignId, statusFilter],
-    queryFn: async () => {
-      let q = supabase.from('talkx_recipients')
-        .select('*, contacts:contact_id(name, nickname, phone, company, avatar_url)')
-        .eq('campaign_id', campaignId).order('updated_at', { ascending: false }).limit(200);
-      if (statusFilter !== 'all') q = q.eq('status', statusFilter);
-      const { data, error } = await q;
-      if (error) throw error;
-      return (data ?? []) as unknown as TalkXRecipient[];
-    },
-    refetchInterval: REFETCH,
+  // X144: a lista de destinatários sai da RPC paginada por cursor (a campanha inteira,
+  // não as 200 linhas que cabiam na consulta), atualizada conforme o canal ao vivo.
+  const recipientsPage = useTalkXRecipientsPage({
+    campaignId,
+    status: statusFilter === 'all' ? null : statusFilter,
+    segmentId,
+    search: recipientSearch,
+    refetchInterval: liveChannel.live ? false : (liveChannel.tablePollMs ?? REFETCH),
   });
-  const recipients = recipientsData ?? [];
-
-  useEffect(() => {
-    const ch = supabase.channel(`talkx-mon-${campaignId}`)
-      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'talkx_campaigns', filter: `id=eq.${campaignId}` }, () => qc.invalidateQueries({ queryKey: ['talkx-campaign-live', campaignId] }))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'talkx_recipients', filter: `campaign_id=eq.${campaignId}` }, () => qc.invalidateQueries({ queryKey: ['talkx-recipients-monitor', campaignId, statusFilter] }))
-      .subscribe();
-    return () => { supabase.removeChannel(ch); };
-  }, [campaignId, statusFilter, qc]);
+  const { refetch: refetchRecipients } = recipientsPage;
 
   // Elapsed timer — Date.now() runs in effect/callback, never in render body
   useEffect(() => {
@@ -123,27 +128,85 @@ export function TalkXLiveMonitor({ campaignId, onBack, onOpenHelp }: Props) {
   // o X051 já mantém nesta função.
   const remaining = campaign ? Math.max(0, campaign.total_recipients - processed) : 0;
 
-  // Real rate data from hook (E02) — replaced Math.random with actual DB data
-  const { rateByMinute: chartData, isLoading: rateLoading, isError: rateError, refetch: refetchRate } = useTalkXMonitor(campaignId, statusFilter, liveChannel.live ? false : (liveChannel.panelPollMs ?? undefined));
+  // X144: ritmo e saúde saem do painel do servidor (já escopados por campanha), não de
+  // 2.000 linhas somadas no navegador. `p_day` vai ao painel só quando o dia está no
+  // passado — no dia corrente a janela deslizante de 60 min é a leitura correta.
+  const { rateByMinute: chartData, isLoading: rateLoading, isError: rateError, refetch: refetchRate } = useTalkXMonitor(campaignId, 'all', liveChannel.live ? false : (liveChannel.panelPollMs ?? undefined));
 
-  // X148 — "Saúde da Campanha": o último envio e a taxa por minuto saem dos envios da
-  // campanha INTEIRA. A consulta acima recebe o filtro de status da aba de destinatários;
-  // medir saúde com ela mostraria "Envio parado" só porque o operador filtrou "falhas"
-  // (mesmo motivo pelo qual o gráfico de ritmo também não deve receber esse filtro).
-  // Com o filtro em "Todos" as duas consultas usam a MESMA chave e o React Query faz um
-  // único pedido.
-  const {
-    recipients: healthRecipients,
-    isLoading: healthLoading,
-    isError: healthError,
-  } = useTalkXMonitor(campaignId);
-  const healthSentAts = useMemo(() => (healthRecipients ?? []).map((r) => r.sent_at), [healthRecipients]);
-  // Sem a medida (consulta carregando ou falhou) o card NÃO acusa "Envio parado": erro de
-  // consulta não é o mesmo que campanha parada. Ele mostra o estado pelo status e "—" na taxa.
-  const healthMeasured = !healthLoading && !healthError;
+  // X140: os números do topo saem da RPC `talkx_monitor_panel` (uma conta no banco,
+  // escopada por campanha) em vez de somar as linhas que couberam na página.
+  const { panel: monitorPanel, refetch: refetchPanel } = useTalkXMonitorPanel(campaignId, {
+    day: day ?? null,
+    segmentId: segmentId && segmentId !== 'all' ? segmentId : null,
+    refetchInterval: liveChannel.live ? false : (liveChannel.panelPollMs ?? undefined),
+  });
+
+  // X148 — "Saúde da Campanha": o último envio e a taxa por minuto vêm do bloco `health`
+  // da MESMA conta no servidor (`last_activity_at`, `rate_per_minute`). O filtro de
+  // status do card de destinatários nunca entra aqui: medir saúde sobre "só as falhas"
+  // mostraria "Envio parado" para uma campanha que está enviando normalmente.
+  const health = monitorPanel?.health ?? null;
+  const healthMeasured = !!monitorPanel;
+  // X148/X033: o veredito do motor (`talkx_engine_health`) vem no bloco `motor` do
+  // mesmo painel. Sem ele, o card continua deduzindo pelas datas dos destinatários.
+  const motorHealth = useMemo(
+    () => parseTalkXMotorHealth(monitorPanel?.health?.motor),
+    [monitorPanel?.health?.motor],
+  );
 
   // N-097: pré-checagem de retomada no servidor, só com a campanha pausada (antes do return antecipado).
   const { precheck: serverPrecheck } = useTalkXServerResumePrecheck(campaign ?? null);
+
+  // X146 — faixa de KPIs. Fonte: o painel da RPC quando ele já chegou; antes disso (ou
+  // se ele falhar) o que a própria linha da campanha já traz, para o topo nunca piscar
+  // para zero. Comparativo sem base (ontem zerado, previsão ausente) fica `null` e a
+  // linha correspondente não é desenhada (regra A9: nada de "0%" no lugar de "sem dado").
+  const kpiPanel = useMemo<TalkXLiveKpiPanel>(() => {
+    const k = monitorPanel?.kpis;
+    const vs = monitorPanel?.vs_yesterday;
+    const deltaPct = (today?: number, yesterday?: number) =>
+      today !== undefined && yesterday !== undefined && yesterday > 0
+        ? Math.round(((today - yesterday) / yesterday) * 100)
+        : null;
+    return {
+      sent: k?.sent ?? campaign?.sent_count ?? 0,
+      delivered: k?.delivered ?? campaign?.delivered_count ?? 0,
+      replied: k?.replied ?? campaign?.replied_count ?? 0,
+      failed: k?.failed ?? campaign?.failed_count ?? 0,
+      outcome_unknown: k?.to_confirm ?? outcomeUnknown,
+      audience: k?.total ?? campaign?.total_recipients ?? null,
+      opt_outs: k?.optouts ?? null,
+      forecast: monitorPanel?.forecast?.pct_vs_forecast != null ? { vs_pct: monitorPanel.forecast.pct_vs_forecast } : null,
+      vs_yesterday: vs
+        ? {
+            replied_pct: deltaPct(vs.replied?.today, vs.replied?.yesterday),
+            failed_pct: deltaPct(vs.failed?.today, vs.failed?.yesterday),
+          }
+        : null,
+      elapsed_minutes: null,
+      spark: monitorPanel?.spark
+        ? {
+            sent: monitorPanel.spark.sent,
+            delivered: monitorPanel.spark.delivered,
+            replied: monitorPanel.spark.replied,
+            failed: monitorPanel.spark.failed,
+          }
+        : {
+            sent: chartData.map((point) => point.Enviadas),
+            delivered: chartData.map((point) => point.Entregues),
+          },
+    };
+  }, [monitorPanel, campaign, outcomeUnknown, chartData]);
+
+  // X145: o botão "Atualizar" do cabeçalho refaz as leituras desta tela.
+  useEffect(() => {
+    if (!refreshToken) return;
+    void refetchCampaign();
+    void refetchRecipients();
+    void refetchRate();
+    void qc.invalidateQueries({ queryKey: ['talkx-campaign-timeline', campaignId] });
+    void refetchPanel();
+  }, [refreshToken, refetchCampaign, refetchRecipients, refetchRate, refetchPanel, qc, campaignId]);
 
   // X047: o boundary decide na ordem carregando -> erro -> vazio -> conteudo. O erro tem
   // precedência sobre o vazio: consulta que falhou mostra "Não foi possível carregar" e o
@@ -154,7 +217,7 @@ export function TalkXLiveMonitor({ campaignId, onBack, onOpenHelp }: Props) {
     return (
       <TalkXQueryBoundary
         query={{ isLoading: campaignLoading, isFetching, isError: campaignError, error: campaignErrorObj }}
-        entity="campanhas"
+        entity="as campanhas"
         onRetry={() => refetchCampaign()}
         skeleton={<div className="space-y-4"><div className="h-32 bg-muted rounded-2xl" /><TalkXSkeletonRows rows={3} variant="kpi" /></div>}
         isEmpty={!campaign}
@@ -206,21 +269,7 @@ export function TalkXLiveMonitor({ campaignId, onBack, onOpenHelp }: Props) {
 
       <TalkXLiveKpiRow
         variant="tela11"
-        panel={{
-          sent: campaign.sent_count,
-          delivered: campaign.delivered_count,
-          replied: campaign.replied_count ?? 0,
-          failed: campaign.failed_count,
-          outcome_unknown: outcomeUnknown,
-          audience: campaign.total_recipients,
-          opt_outs: null,
-          forecast: null,
-          vs_yesterday: null,
-          spark: {
-            sent: chartData.map((point) => point.Enviadas),
-            delivered: chartData.map((point) => point.Entregues),
-          },
-        }}
+        panel={kpiPanel}
         onFilterOutcomeUnknown={() => { setStatusFilter('outcome_unknown'); setTab('recipients'); }}
       />
 
@@ -236,7 +285,7 @@ export function TalkXLiveMonitor({ campaignId, onBack, onOpenHelp }: Props) {
             <p className="text-sm font-bold text-foreground mb-3">Ritmo de Entrega <span className="text-xs font-normal text-foreground-secondary ml-1">(últimos 60 min · estimado)</span></p>
             <TalkXQueryBoundary
               query={{ isLoading: rateLoading, isError: rateError, error: null }}
-              entity="estimativas de ritmo"
+              entity="o ritmo de entrega"
               onRetry={() => refetchRate()}
               skeleton={<TalkXSkeletonRows rows={3} variant="rail" />}
               isEmpty={chartData.length === 0}
@@ -257,87 +306,63 @@ export function TalkXLiveMonitor({ campaignId, onBack, onOpenHelp }: Props) {
           </section>
           <TalkXHealthCard
             status={campaign.status}
+            // X148: o estado do worker e a recomendação vêm do bloco `health` da RPC
+            // (`worker_state` + `recommendation_code`); sem o painel, a regra local
+            // classifica os mesmos dados da campanha.
+            server={monitorPanel?.health ?? null}
             pauseReason={campaignPauseReason(campaign)}
             // Sem nenhum envio ainda, a atividade de referência é o próprio início da
             // campanha: parada é não enviar desde que começou.
-            lastActivityAt={healthMeasured ? (talkxLastSentAt(healthSentAts) ?? campaign.started_at) : null}
+            lastActivityAt={healthMeasured ? (health?.last_activity_at ?? campaign.started_at) : null}
             pending={remaining}
             stalledAfterMs={talkxStallWindowMs(campaign.send_interval_max, campaign.typing_delay_max)}
             connectionLabel={connStatusLabel}
-            ratePerMinute={healthMeasured ? talkxRatePerMinute(healthSentAts) : null}
+            ratePerMinute={healthMeasured ? (health?.rate_per_minute ?? null) : null}
+            // X147: término previsto vem do mesmo bloco `forecast` que já alimenta
+            // "vs. previsto" no KPI de Enviadas (X146) — aqui só falta o campo
+            // `estimated_end`, que a RPC já calcula e a tela não lia.
+            estimatedEnd={healthMeasured ? (monitorPanel?.forecast?.estimated_end ?? null) : null}
             startedAt={campaign.started_at}
             onOpenHelp={onOpenHelp}
+            motor={motorHealth}
           />
+          {/* C-11/X158: `talkx_alerts` era escrita pelo motor e não tinha tela. */}
+          <TalkXEngineAlertsCard campaignId={campaignId} />
         </div>
       )}
 
       {tab==='recipients' && (
-        <section className="rounded-2xl bg-card border border-border/70 overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-border/50">
-            <p className="text-sm font-bold text-foreground">Destinatários</p>
-            <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger aria-label="Filtrar status" className="h-8 w-auto bg-input/40 border-border/70 text-xs min-w-[130px]"><SelectValue placeholder="Todos"/></SelectTrigger>
-              <SelectContent><SelectItem value="all">Todos</SelectItem>{Object.entries(RECIPIENT_STATUS).map(([v,m]) => <SelectItem key={v} value={v}>{m.label}</SelectItem>)}</SelectContent>
-            </Select>
-          </div>
-          <TalkXQueryBoundary
-            query={{ isLoading: recipientsLoading, isError: recipientsError, error: recipientsErrorObj }}
-            entity="listas de destinatários"
-            onRetry={() => refetchRecipients()}
-            skeleton={<div className="p-4"><TalkXSkeletonRows rows={5} /></div>}
-            isEmpty={recipients.length === 0}
-            empty={<div className="py-4"><TalkXEmptyState icon={Inbox} title="Nenhum destinatário encontrado" description="Ajuste o filtro de status ou aguarde os primeiros envios." /></div>}
-          >
-            <div className="max-h-[480px] overflow-auto divide-y divide-border/40">
-              {recipients.map((r,i) => {
-                const sm = RECIPIENT_STATUS[r.status]??RECIPIENT_STATUS.pending;
-                return (
-                  <motion.div key={r.id} initial={{opacity:0,x:-8}} animate={{opacity:1,x:0}} transition={{delay:Math.min(i*.02,.4)}} className="flex items-center gap-3 px-4 py-3 hover:bg-muted/20">
-                    <InitialsAvatar name={r.contacts?.name||'?'} src={r.contacts?.avatar_url} size={32}/>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[13px] font-medium text-foreground truncate">{r.contacts?.name||'Desconhecido'}</p>
-                      {r.personalized_message && <p className="text-2xs text-foreground-secondary truncate">{r.personalized_message}</p>}
-                      {r.error_message && <p className="text-2xs text-dash-red truncate">{r.error_message}</p>}
-                    </div>
-                    <Pill label={sm.label} tone={sm.tone}/>
-                    {r.sent_at && <span className="text-3xs text-muted-foreground shrink-0">{fmtAgo(r.sent_at)}</span>}
-                    <TalkXRecipientRowActions recipient={r} onActionDone={() => { void qc.invalidateQueries({ queryKey: ['talkx-recipients-monitor', campaignId, statusFilter] }); }} />
-                  </motion.div>
-                );
-              })}
-            </div>
-          </TalkXQueryBoundary>
-        </section>
+        // X150: a mesma tabela da campanha em andamento (busca, filtro, "Carregar mais"),
+        // alimentada pela paginação aberta acima — o canal ao vivo e o "Atualizar"
+        // continuam valendo. Depois de reenviar/bloquear, a lista é refeita pela raiz
+        // da chave do hook (`talkx-recipients-page`).
+        <TalkXRecipientsTable
+          campaignId={campaignId}
+          source={recipientsPage}
+          status={statusFilter}
+          onStatusChange={setStatusFilter}
+          search={recipientSearch}
+          onSearchChange={setRecipientSearch}
+          showKpis={false}
+          showAvatar
+          statusAriaLabel="Filtrar status"
+          renderContactExtra={(r) => (
+            <>
+              {r.personalized_message && <p className="text-2xs text-foreground-secondary truncate">{r.personalized_message}</p>}
+              {r.error_message && <p className="text-2xs text-dash-red truncate">{r.error_message}</p>}
+              {r.sent_at && <p className="text-3xs text-muted-foreground">{fmtAgo(r.sent_at)}</p>}
+            </>
+          )}
+          renderRowActions={(r) => (
+            <TalkXRecipientRowActions
+              recipient={r}
+              onActionDone={() => { void qc.invalidateQueries({ queryKey: ['talkx-recipients-page', campaignId] }); }}
+            />
+          )}
+        />
       )}
 
-      {tab==='timeline' && (
-        <section className="rounded-2xl bg-card border border-border/70 p-4">
-          <p className="text-[15px] font-bold text-foreground mb-3">Linha do Tempo Operacional</p>
-          <TalkXQueryBoundary
-            query={{ isLoading: eventsLoading, isError: eventsError, error: eventsErrorObj }}
-            entity="atividades da campanha"
-            onRetry={() => refetchEvents()}
-            skeleton={<TalkXSkeletonRows rows={3} />}
-            isEmpty={events.length === 0}
-            empty={<p className="text-xs text-muted-foreground">Nenhum evento registrado ainda.</p>}
-          >
-            <div className="space-y-0">
-              {events.map((ev,i) => (
-                <div key={ev.id} className="flex gap-3">
-                  <div className="flex flex-col items-center">
-                    <div className={cn('w-2.5 h-2.5 rounded-full mt-1.5 shrink-0',ev.event_type==='started'?'bg-primary':ev.event_type==='completed'?'bg-dash-green':ev.event_type==='paused'?'bg-dash-amber':ev.event_type==='cancelled'?'bg-dash-red':'bg-border')}/>
-                    {i<events.length-1 && <div className="w-px flex-1 bg-border/50 my-0.5"/>}
-                  </div>
-                  <div className="pb-3 min-w-0">
-                    <p className="text-xs font-medium text-foreground">{ev.message||ev.event_type}</p>
-                    <p className="text-2xs text-muted-foreground">{fmtDateTime(ev.created_at)}{ev.actor?.name?` · ${ev.actor.name}`:''}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </TalkXQueryBoundary>
-        </section>
-      )}
+      {tab==='timeline' && <TalkXOperationalTimeline campaignId={campaignId} />}
 
       <TalkXLifecycleDialog controller={lifecycle} />
     </div>

@@ -26,7 +26,8 @@ import { handleCors, errorResponse, jsonResponse, Logger, requireEnv, requireAut
 import { z, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 import { logAiUsageDetached, extractTokenUsage, extractUserIdFromRequest, medirStream, registrarConsumoDeDiagnostico } from "../_shared/ai-usage.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
-import { callLovableAI, callOpenAICompatible, callCustomWebhook, withRetry } from "../_shared/ai-providers.ts";
+import { callLovableAI, callOpenAICompatible, callCustomWebhook, LOVABLE_AI_ENDPOINT, withRetry } from "../_shared/ai-providers.ts";
+import { validateAiProviderEndpoint, validateAiProviderSecretBinding, type AiHostResolver } from "../_shared/ai-provider-egress.ts";
 import {
   AiRoutingError,
   resolveProvider,
@@ -37,6 +38,7 @@ import {
   filterExtraBody,
   type AiProviderRow,
 } from "../_shared/ai-routing.ts";
+import { isAiProviderEnabled } from "../_shared/ai-feature-flags.ts";
 import {
   AiCapabilityError,
   assertCapabilities,
@@ -44,6 +46,7 @@ import {
   type AiFeature,
   type AiModality,
 } from "../_shared/ai-capabilities.ts";
+import { redactAiMessages } from "../_shared/redact-pii.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 
 const AiProxySchema = z.object({
@@ -107,14 +110,35 @@ class ProviderConfigError extends Error {
   }
 }
 
+/**
+ * Endpoint validado (IA-016) ou falha de configuração ANTES do fetch: só https
+ * público, sem credencial embutida, IP literal, porta não padrão ou host interno.
+ * A mensagem não repete a URL.
+ */
+function requireProviderEndpoint(raw: string): string {
+  const result = validateAiProviderEndpoint(raw);
+  if (!result.ok) {
+    throw new ProviderConfigError(`Endpoint inválido para este provedor: ${result.reason}.`);
+  }
+  return raw;
+}
+
 /** Segredo do provedor ou falha de configuração (nunca chamar o provedor sem chave). */
-function requireProviderSecret(secretName: string | null): string {
+function requireProviderSecret(secretName: string | null, endpoint: string): string {
   if (!secretName) {
     throw new ProviderConfigError("api_key_secret_name nao configurado para este provedor.");
   }
-  const value = Deno.env.get(secretName);
+  // IA-EGRESS-001: nome vem do banco (configurável). Só passa nome que esteja na
+  // ALLOWLIST explícita de credenciais de provedor — qualquer outro secret
+  // (de infraestrutura ou não enumerado) não pode virar credencial de provedor.
+  // IA-017: e a chave só sai para o host do próprio provedor.
+  const secretValidation = validateAiProviderSecretBinding(secretName, endpoint);
+  if (!secretValidation.ok) {
+    throw new ProviderConfigError(`Nome de secret inválido para este provedor: ${secretValidation.reason}.`);
+  }
+  const value = Deno.env.get(secretValidation.value);
   if (!value) {
-    throw new ProviderConfigError(`Segredo ${secretName} nao encontrado nos secrets (Deno.env).`);
+    throw new ProviderConfigError(`Segredo ${secretValidation.value} nao encontrado nos secrets (Deno.env).`);
   }
   return value;
 }
@@ -295,12 +319,26 @@ interface DispatchOptions {
   timeoutMs?: number;
   /** Orçamento de saída do diagnóstico (R2-API-032). Ausente = sem teto próprio. */
   maxTokens?: number;
+  /**
+   * IA-016 — resolver DNS do egress validado. Produção usa o default do
+   * `validatedAiFetch` (`denoAiHostResolver`, A+AAAA). Só o controle/teste injeta
+   * um resolver, porque o contrato roda sem rede e um endpoint de teste não resolve.
+   */
+  dns?: AiHostResolver;
 }
 
-/** Só manda `options` ao helper quando há teto: sem ele a chamada é a de hoje. */
-function timeoutOptions(options: DispatchOptions): { timeoutMs: number } | undefined {
+/**
+ * Só manda `options` ao helper quando há algo a mandar: sem teto e sem resolver
+ * injetado a chamada é a de hoje (`validatedAiFetch` com o resolver de produção).
+ */
+function providerCallOptions(
+  options: DispatchOptions,
+): { timeoutMs?: number; dns?: AiHostResolver } | undefined {
+  const out: { timeoutMs?: number; dns?: AiHostResolver } = {};
   const timeoutMs = options.timeoutMs;
-  return typeof timeoutMs === 'number' && timeoutMs > 0 ? { timeoutMs } : undefined;
+  if (typeof timeoutMs === 'number' && timeoutMs > 0) out.timeoutMs = timeoutMs;
+  if (options.dns) out.dns = options.dns;
+  return Object.keys(out).length > 0 ? out : undefined;
 }
 
 /**
@@ -321,31 +359,45 @@ function dispatchProvider(
 ): () => Promise<Response> {
   switch (provider.provider_type) {
     case 'lovable_ai': {
-      const apiKey = requireProviderSecret('LOVABLE_API_KEY');
-      return () => callLovableAI({ messages, apiKey, model: model ?? undefined, tools, toolChoice, stream, options: timeoutOptions(options) });
+      const apiKey = requireProviderSecret('LOVABLE_API_KEY', LOVABLE_AI_ENDPOINT);
+      return () => callLovableAI({ messages, apiKey, model: model ?? undefined, tools, toolChoice, stream, options: providerCallOptions(options) });
     }
     case 'openai_compatible':
     case 'google_gemini': {
       if (!provider.api_endpoint) throw new ProviderConfigError("Endpoint da API nao configurado para este provedor.");
-      const apiKey = requireProviderSecret(provider.api_key_secret_name);
+      const endpoint = requireProviderEndpoint(provider.api_endpoint);
+      const apiKey = requireProviderSecret(provider.api_key_secret_name, endpoint);
       const config = chatProviderConfig(provider.config, options.responseFormat);
       // R2-API-032: o orçamento do diagnóstico é decidido pelo servidor — entra
       // DEPOIS do filtro para que um max_tokens do painel não o derrube.
       if (typeof options.maxTokens === "number") config["max_tokens"] = options.maxTokens;
       return () => callOpenAICompatible({
-        endpoint: provider.api_endpoint!, apiKey, messages,
+        endpoint, apiKey, messages,
         model: model ?? undefined, tools, toolChoice, stream, config,
-        options: timeoutOptions(options),
+        options: providerCallOptions(options),
       });
     }
     case 'custom_webhook':
     case 'custom_agent': {
       if (!provider.api_endpoint) throw new ProviderConfigError("Endpoint nao configurado para este agente/webhook.");
+      const endpoint = requireProviderEndpoint(provider.api_endpoint);
       const secretName = provider.api_key_secret_name;
-      const apiKey = secretName ? Deno.env.get(secretName) ?? undefined : undefined;
-      // `callCustomWebhook` não recebe `options` (desenho congelado): sem teto próprio aqui.
+      // IA-EGRESS-001: o webhook também manda a chave por cabeçalho; o nome do
+      // secret vem do banco (configurável) e só passa se estiver na allowlist de
+      // credenciais de provedor.
+      let apiKey: string | undefined;
+      if (secretName) {
+        // IA-017: a chave só vai ao webhook se o host dele for o do provedor da chave.
+        const secretValidation = validateAiProviderSecretBinding(secretName, endpoint);
+        if (!secretValidation.ok) {
+          throw new ProviderConfigError(`Nome de secret inválido para este provedor: ${secretValidation.reason}.`);
+        }
+        apiKey = Deno.env.get(secretValidation.value) ?? undefined;
+      }
+      // IA-016: o webhook também passa pelo egress validado, então ele recebe o
+      // mesmo `options` (teto e resolver DNS) que os outros adaptadores.
       const config = webhookProviderConfig(provider.config);
-      return () => callCustomWebhook({ endpoint: provider.api_endpoint!, apiKey, messages, config });
+      return () => callCustomWebhook({ endpoint, apiKey, messages, config, options: providerCallOptions(options) });
     }
     default:
       // Tipo desconhecido não tem caminho de chamada. Antes caía no OpenRouter fixo por
@@ -379,6 +431,8 @@ async function runProviderTest(params: {
   userId: string;
   /** Mesmo requestId do fluxo normal (IA-051), para o consumo do diagnóstico não quebrar o contrato. */
   requestId?: string | null;
+  /** IA-016 — resolver DNS do egress (só o contrato injeta; produção usa o default). */
+  dns?: AiHostResolver;
 }): Promise<Response> {
   const startTime = Date.now();
   const { req, log, provider, model } = params;
@@ -442,6 +496,7 @@ async function runProviderTest(params: {
     callFn = dispatchProvider(provider, model, params.messages, params.tools, params.toolChoice, params.stream, {
       responseFormat: params.responseFormat,
       timeoutMs: TEST_TIMEOUT_MS,
+      dns: params.dns,
       maxTokens: DIAGNOSTIC_MAX_TOKENS,
     });
   } catch (configErr) {
@@ -548,6 +603,31 @@ async function isTestRequest(req: Request): Promise<boolean> {
  *
  * Falha FECHADA: erro na RPC nunca libera — 503, e nenhum fetch ao provedor.
  */
+/**
+ * IA-058 — finalidade (`use_for`) e modalidade da chamada, lidas do corpo por CLONE (a
+ * requisição original segue intacta para o parse do handler). São o que dizem ao guard
+ * QUAL capacidade checar no bloqueio por anomalia de consumo: sem elas o guard não
+ * sabe qual `(modality, purpose)` está pausada. Corpo ilegível devolve `null` — o
+ * handler responde 400 logo abaixo, antes de qualquer chamada ao provedor.
+ */
+const AI_PROXY_PURPOSES = new Set(['copilot', 'analysis', 'summary', 'tagging', 'auto_reply']);
+
+async function espiarPedidoDeIA(req: Request): Promise<{ purpose: string | null; modality: string }> {
+  try {
+    const raw = (await req.clone().json()) as Record<string, unknown> | null;
+    if (raw === null || typeof raw !== 'object') return { purpose: null, modality: 'text' };
+    const useFor = raw['use_for'];
+    const purpose = typeof useFor === 'string' && AI_PROXY_PURPOSES.has(useFor) ? useFor : 'copilot';
+    // Mesmo critério do handler: conteúdo em PARTES (não texto puro) é vision.
+    const messages = Array.isArray(raw['messages']) ? (raw['messages'] as unknown[]) : [];
+    const temParte = messages.some((m) =>
+      m !== null && typeof m === 'object' && Array.isArray((m as Record<string, unknown>)['content']));
+    return { purpose, modality: temParte ? 'vision' : 'text' };
+  } catch {
+    return { purpose: null, modality: 'text' };
+  }
+}
+
 async function exigirDiagnosticoAutorizado(req: Request, userId: string): Promise<Response | null> {
   try {
     const chamador = await createAuthedClient(req);
@@ -560,7 +640,17 @@ async function exigirDiagnosticoAutorizado(req: Request, userId: string): Promis
   }
 }
 
-export async function handleAiProxy(req: Request): Promise<Response> {
+export async function handleAiProxy(
+  req: Request,
+  /**
+   * IA-016 — dependências injetáveis do egress. Em produção o `Deno.serve` chama
+   * `handleAiProxy(req)` e o `validatedAiFetch` usa o resolver de produção
+   * (`denoAiHostResolver`). O contrato offline injeta um resolver porque o
+   * endpoint de teste não resolve DNS. Nada aqui afrouxa a política: só o
+   * RESOLVEDOR muda, a validação de política/IP privado continua a mesma.
+   */
+  deps: { dns?: AiHostResolver } = {},
+): Promise<Response> {
   const cors = handleCors(req);
   if (cors) return cors;
   const authCheck = await requireAuth(req);
@@ -572,9 +662,23 @@ export async function handleAiProxy(req: Request): Promise<Response> {
   // de admin/supervisor via RPC, com falha FECHADA. Para requisições comuns o
   // guard roda exatamente como antes (mesma ordem/status).
   const pedidoDeDiagnostico = await isTestRequest(req);
+  // Uma só leitura do corpo (clone) alimenta o bloqueio de capacidade (IA-058).
+  const pedidoDeIA = espiarPedidoDeIA(req);
+  // Resolvida UMA vez: o log do stream é assíncrono e não pode depender de nova leitura.
+  const modalidadeDoPedido = (await pedidoDeIA).modality;
   const guarda = pedidoDeDiagnostico
     ? await exigirDiagnosticoAutorizado(req, __uid)
-    : await enforceAiGuards({ functionName: "ai-proxy", userId: __uid, req });
+    // IA-058: a finalidade (`use_for`) e a modalidade do pedido vão para o guard, que
+    // recusa SÓ a capacidade bloqueada por anomalia de consumo. `test` é diagnóstico
+    // de admin e não chama a IA em produção; a leitura do corpo é feita sem consumir o
+    // stream porque o handler já clona a requisição adiante.
+    : await enforceAiGuards({
+      functionName: "ai-proxy",
+      userId: __uid,
+      req,
+      aiPurpose: (await pedidoDeIA).purpose,
+      aiModality: (await pedidoDeIA).modality,
+    });
   if (guarda) return guarda;
 
   const log = new Logger("ai-proxy");
@@ -595,7 +699,9 @@ export async function handleAiProxy(req: Request): Promise<Response> {
     const streamRequested = stream ?? false;
     // O conteúdo pode vir em partes (vision); a checagem de capacidade recusa a
     // modalidade quando o provedor não a declara, então o formato dos helpers vale aqui.
-    const chatMessages = messages as ProxyMessage[];
+    // L-40 — CPF/CNPJ/cartão não vão legíveis para o provedor; a máscara é do SERVIDOR
+    // porque o cliente não é confiável (bundle velho, integração externa).
+    const chatMessages = redactAiMessages(messages) as ProxyMessage[];
 
     // IA-040: destino fixo. Sem `provider_id` não há provedor a diagnosticar.
     if (isTest && !provider_id) {
@@ -695,10 +801,22 @@ export async function handleAiProxy(req: Request): Promise<Response> {
         }),
         userId: __uid,
         requestId,
+        dns: deps.dns,
       });
     }
 
     log.info("Routing AI call", { provider: providerName, type: providerType, use_for, model: routing.model });
+
+    // SL-010 / IA-009 §2.2 — provedor DESLIGADO não é tocado nem por esta rota.
+    // O gate do `ai-generate` cobre o roteador de produto; aqui é a rota de transporte,
+    // que integração externa e bundle velho chamam direto. Sem esta checagem o kill
+    // switch valeria só no caminho que ninguém usa para burlar. Diagnóstico (`test:true`)
+    // sai antes, de propósito: ele existe para medir um provedor específico.
+    if (!(await isAiProviderEnabled(providerType))) {
+      const motivo = `Provedor de IA (${providerType}) desligado em feature_flags.`;
+      log.warn("Provedor desligado por feature flag", { provider: providerName, type: providerType });
+      return jsonResponse({ error: { code: "AI_DISABLED", message: motivo } }, 503, req);
+    }
 
     // IA-036: capacidade declarada ANTES do dispatch — o cliente recebe o `code` da
     // capacidade (mesmo formato do erro de roteamento), não um 5xx opaco.
@@ -746,7 +864,10 @@ export async function handleAiProxy(req: Request): Promise<Response> {
       const target = rows.find((row) => row?.id === fallbackProviderId) ?? null;
       if (target === null) return null;
       // Mesma linha da origem e provedor desligado não são destinos aceitáveis.
-      if (target.id !== provider.id && target.is_active === true) return target;
+      // O destino do fallback também respeita o kill switch do §2.2.
+      if (target.id !== provider.id && target.is_active === true) {
+        return (await isAiProviderEnabled(target.provider_type)) ? target : null;
+      }
       return null;
     };
 
@@ -774,7 +895,7 @@ export async function handleAiProxy(req: Request): Promise<Response> {
     let fallbackTo: FallbackDestination | null = null;
 
     try {
-      const callFn = dispatchProvider(provider, modelUsed, finalMessages, tools, tool_choice, streamRequested, { responseFormat: response_format });
+      const callFn = dispatchProvider(provider, modelUsed, finalMessages, tools, tool_choice, streamRequested, { responseFormat: response_format, dns: deps.dns });
       response = await withRetry(callFn, 2, 500);
     } catch (dispatchErr) {
       fallbackReason = classifyDispatchError(dispatchErr);
@@ -787,7 +908,7 @@ export async function handleAiProxy(req: Request): Promise<Response> {
       fallbackTo = { id: target.id, name: target.name };
       modelUsed = resolveModel(target, null).model;
       response = await withRetry(
-        dispatchProvider(target, modelUsed, composeMessages(target.system_prompt, chatMessages), tools, tool_choice, streamRequested, { responseFormat: response_format }),
+        dispatchProvider(target, modelUsed, composeMessages(target.system_prompt, chatMessages), tools, tool_choice, streamRequested, { responseFormat: response_format, dns: deps.dns }),
         2,
         500,
       );
@@ -814,7 +935,7 @@ export async function handleAiProxy(req: Request): Promise<Response> {
         fallbackTo = { id: target.id, name: target.name };
         modelUsed = resolveModel(target, null).model;
         response = await withRetry(
-          dispatchProvider(target, modelUsed, composeMessages(target.system_prompt, chatMessages), tools, tool_choice, streamRequested, { responseFormat: response_format }),
+          dispatchProvider(target, modelUsed, composeMessages(target.system_prompt, chatMessages), tools, tool_choice, streamRequested, { responseFormat: response_format, dns: deps.dns }),
           2,
           500,
         );
@@ -847,7 +968,10 @@ export async function handleAiProxy(req: Request): Promise<Response> {
         providerType: usedFallback ? null : providerType,
         providerName: usedFallback && fallbackTo !== null ? fallbackTo.name : providerName,
         purpose,
-        modality: 'text',
+        // IA-058 — a modalidade REAL vai ao log: é por (modality, purpose) que o
+      // bloqueio por anomalia pausa exatamente a capacidade afetada. 'text' fixo faria
+      // uma visão bloqueada recusar chamada de texto.
+      modality: modalidadeDoPedido,
         modelRequested: routing.model,
         fallbackUsed: usedFallback,
         model: modelUsed,
@@ -877,7 +1001,10 @@ export async function handleAiProxy(req: Request): Promise<Response> {
           providerType: usedFallback ? null : providerType,
           providerName: usedFallback && fallbackTo !== null ? fallbackTo.name : providerName,
           purpose,
-          modality: 'text',
+          // IA-058 — a modalidade REAL vai ao log: é por (modality, purpose) que o
+      // bloqueio por anomalia pausa exatamente a capacidade afetada. 'text' fixo faria
+      // uma visão bloqueada recusar chamada de texto.
+      modality: modalidadeDoPedido,
           modelRequested: routing.model,
           fallbackUsed: usedFallback,
           model: modelUsed,
@@ -923,7 +1050,10 @@ export async function handleAiProxy(req: Request): Promise<Response> {
       providerType: usedFallback ? null : providerType,
       providerName: usedFallback && fallbackTo !== null ? fallbackTo.name : providerName,
       purpose,
-      modality: 'text',
+      // IA-058 — a modalidade REAL vai ao log: é por (modality, purpose) que o
+      // bloqueio por anomalia pausa exatamente a capacidade afetada. 'text' fixo faria
+      // uma visão bloqueada recusar chamada de texto.
+      modality: modalidadeDoPedido,
       modelRequested: routing.model,
       fallbackUsed: usedFallback,
       model: model || modelUsed || null,
@@ -949,4 +1079,4 @@ export async function handleAiProxy(req: Request): Promise<Response> {
   }
 }
 
-if (import.meta.main) Deno.serve(handleAiProxy);
+if (import.meta.main) Deno.serve((req) => handleAiProxy(req));

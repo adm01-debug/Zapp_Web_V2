@@ -15,12 +15,20 @@
  *  2. "Carregar mais antigos" pede a PÁGINA SEGUINTE (offset 50, mesmo limite) e
  *     anexa os mais antigos — sem carregar o histórico inteiro de uma vez.
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 
 const { invoke, getSession } = vi.hoisted(() => ({ invoke: vi.fn(), getSession: vi.fn() }));
+
+// F60/F75: os blocos com dados proprios (conexao de envio e publicos salvos) tem
+// teste proprio; aqui ficam de fora para nao exigir rede/QueryClient.
+vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({ MultiplixConnectionPicker: () => null }));
+vi.mock('@/hooks/integrations/useMultiplixSendConnections', () => ({
+  useMultiplixSendConnections: () => ({ data: [], isLoading: false, isError: false }),
+}));
+vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
@@ -93,6 +101,14 @@ beforeEach(() => {
     });
   });
 });
+
+// EVO-2: o componente consulta a pressao de contato no servidor; aqui nao ha
+// QueryClient nem RPC, entao o hook entra vazio (nenhuma empresa acionada).
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
 
 describe('MultiplixView — histórico parcial ("Disparos recentes", TL-043/F81)', () => {
   it('mostra o total do servidor (caso parcial visível) em vez de lista que parece completa', async () => {
@@ -193,5 +209,39 @@ describe('MultiplixView — histórico parcial ("Disparos recentes", TL-043/F81)
     expect(screen.queryByText('Disparo 40 (pagina antiga)')).not.toBeInTheDocument();
     // 50 da página 0 + 10 novos (o repetido não infla a contagem).
     expect(await screen.findByText('60 de 137')).toBeInTheDocument();
+  });
+});
+
+// F81 — filtros do histórico: por nome e por status, recortando as linhas já
+// carregadas (a lista é paginada no servidor, e a tela diz isso).
+// O Select do Radix rola o item ativo para a vista ao abrir; o jsdom não tem scrollIntoView.
+beforeAll(() => { Element.prototype.scrollIntoView = Element.prototype.scrollIntoView ?? (() => {}); });
+
+describe('MultiplixView — filtros do histórico (F81)', () => {
+  it('filtra por nome e mostra a contagem do recorte', async () => {
+    renderView();
+    await screen.findByText('50 de 137');
+
+    fireEvent.change(screen.getByLabelText('Filtrar disparos por nome'), { target: { value: 'Disparo 1' } });
+
+    expect(screen.getByText('Disparo 1')).toBeInTheDocument();
+    expect(screen.getByText('Disparo 10')).toBeInTheDocument();
+    expect(screen.getByText('Disparo 19')).toBeInTheDocument();
+    expect(screen.queryByText('Disparo 2')).not.toBeInTheDocument();
+    expect(screen.getByTestId('historico-filtrado-contagem')).toHaveTextContent('11 de 50 carregados');
+  });
+
+  it('filtra por status e avisa quando nada carregado combina', async () => {
+    renderView();
+    await screen.findByText('50 de 137');
+
+    // Todas as linhas desta página estão concluídas: filtrar por rascunho zera a lista.
+    fireEvent.click(screen.getByLabelText('Filtrar disparos por status'));
+    fireEvent.click(await screen.findByRole('option', { name: 'Rascunho' }));
+
+    expect(screen.getByText(/Nenhum disparo carregado combina com o filtro/)).toBeInTheDocument();
+    expect(screen.getByTestId('historico-filtrado-contagem')).toHaveTextContent('0 de 50 carregados');
+    // O caminho para os mais antigos continua disponível.
+    expect(screen.getByText('Carregar mais antigos')).toBeInTheDocument();
   });
 });

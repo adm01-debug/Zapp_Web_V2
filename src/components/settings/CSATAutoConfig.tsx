@@ -56,8 +56,12 @@ export function CSATAutoConfig() {
     setConnectionId(config.whatsapp_connection_id ?? '');
   }, [config, configKey]);
 
+  // Ligado sem conexão: o motor (edge csat-dispatch) não teria por onde enviar.
+  const missingConnection = isEnabled && !connectionId;
+
   const saveMutation = useMutation({
     mutationFn: async () => {
+      if (missingConnection) throw new Error('Conexão obrigatória para ativar o CSAT automático.');
       const payload = {
         is_enabled: isEnabled,
         delay_minutes: delayMinutes,
@@ -77,7 +81,12 @@ export function CSATAutoConfig() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['csat-auto-config'] });
-      toast({ title: 'Configuração CSAT salva!', description: 'As pesquisas de satisfação serão enviadas automaticamente.' });
+      toast({
+        title: 'Configuração CSAT salva!',
+        description: isEnabled
+          ? 'As pesquisas de satisfação serão enviadas automaticamente.'
+          : 'O CSAT automático está desligado: nenhuma pesquisa será enviada.',
+      });
     },
     onError: (err: Error) => {
       toast({ title: 'Erro ao salvar', description: err.message, variant: 'destructive' });
@@ -136,7 +145,7 @@ export function CSATAutoConfig() {
           <div className="space-y-2">
             <Label>Conexão WhatsApp</Label>
             <Select value={connectionId} onValueChange={setConnectionId}>
-              <SelectTrigger aria-label="Conexão WhatsApp">
+              <SelectTrigger aria-label="Conexão WhatsApp" aria-invalid={missingConnection}>
                 <SelectValue placeholder="Selecione a conexão" />
               </SelectTrigger>
               <SelectContent>
@@ -147,6 +156,11 @@ export function CSATAutoConfig() {
                 ))}
               </SelectContent>
             </Select>
+            {missingConnection && (
+              <p role="alert" className="text-xs text-destructive">
+                Conexão obrigatória: selecione a conexão que enviará a pesquisa.
+              </p>
+            )}
           </div>
 
           <div className="space-y-2">
@@ -173,7 +187,7 @@ export function CSATAutoConfig() {
             </p>
           </div>
 
-          <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending} className="w-full">
+          <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || missingConnection} className="w-full">
             {saveMutation.isPending ? 'Salvando...' : 'Salvar Configuração'}
           </Button>
         </CardContent>

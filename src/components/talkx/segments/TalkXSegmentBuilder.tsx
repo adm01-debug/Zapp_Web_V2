@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  ArrowLeft, BarChart3, Bookmark, Check, ChevronDown, ChevronUp, Copy, MoreVertical, Plus, RefreshCw, Redo2, Trash2, Undo2,
+  ArrowLeft, BarChart3, Bookmark, Check, ChevronDown, ChevronUp, Copy, MoreVertical, Plus, RefreshCw, Redo2, Sparkles, Trash2, Undo2, Users, X,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -19,6 +19,8 @@ import {
   type SegmentBuilderContent,
 } from './segmentBuilderReducer';
 import { SEGMENT_DESCRIPTION_MAX, descriptionCounter, validateSegment } from './segmentValidation';
+import { useTalkxAi } from '@/hooks/talkx/useTalkxAi';
+import { pedidoDeSegmentoValido, sugestaoParaRegras } from '@/hooks/talkx/talkxAiSuggestions';
 
 /**
  * X099 — o construtor de segmentos vira componente próprio (antes era a função
@@ -33,6 +35,11 @@ export interface TalkXSegmentBuilderProps {
   /** Nomes já usados na biblioteca, sem o segmento em edição (para o nome repetido). */
   existingNames?: string[];
   onSave: (draft: SegmentBuilderContent) => void;
+  /**
+   * X101 — "Salvar rascunho": grava a regra como rascunho, sem publicar. O público
+   * das campanhas continua o da última versão publicada até alguém publicar.
+   */
+  onSaveDraft?: (draft: SegmentBuilderContent) => void;
   onCancel: () => void;
   /** TL-134: lista lateral (coluna 1, só xl) e botão que abre a gaveta (<xl). */
   sideList?: React.ReactNode;
@@ -43,10 +50,15 @@ export interface TalkXSegmentBuilderProps {
    * edição não salva, ou libera direto (`proceed`) quando está limpo.
    */
   onGuardChange?: (guard: (proceed: () => void) => void) => void;
+  /**
+   * X109: sub-abas "Prévia e Contatos"/"Sobreposição" abaixo do Resumo. Só o
+   * proprietário monta (o pai decide); passa o segmento salvo e os demais.
+   */
+  audienceTabs?: React.ReactNode;
 }
 
 export function TalkXSegmentBuilder({
-  initial, isNew, saving, existingNames = [], onSave, onCancel, sideList, sideListButton, onGuardChange,
+  initial, isNew, saving, existingNames = [], onSave, onSaveDraft, onCancel, sideList, sideListButton, onGuardChange, audienceTabs,
 }: TalkXSegmentBuilderProps) {
   const [state, dispatch] = React.useReducer(segmentBuilderReducer, initial, createBuilderState);
   const { name, description, rules } = state;
@@ -57,8 +69,25 @@ export function TalkXSegmentBuilder({
   const incompleteCount = est?.incompleteCount ?? splitRules(rules).incompleteCount;
   const [dragOverGroupId, setDragOverGroupId] = React.useState<string | null>(null);
   const [draggingField, setDraggingField] = React.useState<string | null>(null);
+  // X107: busca no catálogo de filtros (sem acento, sem caixa), por rótulo ou chave.
+  const [catalogQuery, setCatalogQuery] = React.useState('');
+  const catalogFields = React.useMemo(() => {
+    const norm = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const q = norm(catalogQuery);
+    return q ? RULE_FIELDS.filter((f) => norm(f.label).includes(q) || norm(f.value).includes(q)) : RULE_FIELDS;
+  }, [catalogQuery]);
   const [showErrors, setShowErrors] = React.useState(false);
   const [confirmExit, setConfirmExit] = React.useState(false);
+  /**
+   * X076/IA-161: "Sugerir com IA". A IA nao aplica nada sozinha - ela devolve
+   * condicoes, o cliente valida contra o catalogo e so entao o usuario ve o
+   * resultado no construtor (com desfazer). Pedido vazio e recusado no cliente
+   * para nao gastar chamada paga.
+   */
+  const [iaAberta, setIaAberta] = React.useState(false);
+  const [iaPedido, setIaPedido] = React.useState('');
+  const [iaAviso, setIaAviso] = React.useState<{ tom: 'erro' | 'ok'; texto: string } | null>(null);
+  const iaSugestao = useTalkxAi();
   // TL-134: ação pendente (troca de segmento/novo) aguardando o diálogo de saída.
   const [pendingProceed, setPendingProceed] = React.useState<(() => void) | null>(null);
   /**
@@ -78,12 +107,42 @@ export function TalkXSegmentBuilder({
   const canUndo = state.past.length > 0;
   const canRedo = state.future.length > 0;
 
+  const sugerirComIa = () => {
+    const invalido = pedidoDeSegmentoValido(iaPedido);
+    if (invalido) { setIaAviso({ tom: 'erro', texto: invalido }); return; }
+    setIaAviso(null);
+    iaSugestao.mutate(
+      { kind: 'segment_suggestion', input: { pedido: iaPedido.trim() } },
+      {
+        onSuccess: (resposta) => {
+          const resultado = sugestaoParaRegras(resposta.output);
+          if (!resultado.ok) { setIaAviso({ tom: 'erro', texto: resultado.motivo }); return; }
+          dispatch({ type: 'suggestRules', rules: resultado.sugestao.rules });
+          const descartadas = resultado.sugestao.descartadas.length;
+          setIaAviso({
+            tom: 'ok',
+            texto: `${resultado.sugestao.condicoes} condição(ões) aplicada(s).`
+              + (descartadas > 0 ? ` ${descartadas} sugestão(ões) recusada(s) por não existirem no produto: ${resultado.sugestao.descartadas.join('; ')}.` : '')
+              + ' Use Desfazer para voltar ao que estava.',
+          });
+          setIaPedido('');
+          setIaAberta(false);
+        },
+        // Recusa da edge (IA desligada, teto do mes, limite diario): o texto
+        // vem do codigo que o servidor devolveu, sem inventar no cliente.
+        onError: (erro) => setIaAviso({ tom: 'erro', texto: (erro as Error).message }),
+      },
+    );
+  };
+
   // Atalhos do plano: Ctrl/⌘+Z desfaz, Ctrl/⌘+Shift+Z refaz. O construtor é a
   // fonte única da edição (o valor em tela vem do estado), então o atalho é
   // capturado mesmo com o foco em um campo — desfazer é sempre do construtor.
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'z') return;
+      // X107: na busca do catálogo, Ctrl+Z desfaz o texto digitado, não uma condição.
+      if ((e.target as HTMLElement | null)?.closest?.('[data-catalog-search]')) return;
       e.preventDefault();
       dispatch({ type: e.shiftKey ? 'redo' : 'undo' });
     };
@@ -104,15 +163,26 @@ export function TalkXSegmentBuilder({
     dispatch({ type: 'addRule', groupId: gid, rule: ruleFromField(field) });
   };
 
-  const handleSave = () => {
-    if (saving) return;
+  const validaParaGravar = () => {
     setShowErrors(true);
-    if (errors.name) { toast.error(errors.name); return; }
-    if (errors.description) { toast.error(errors.description); return; }
+    if (errors.name) { toast.error(errors.name); return false; }
+    if (errors.description) { toast.error(errors.description); return false; }
     // A condição em branco é barrada por quem publica (a tela de segmentos também
     // confere antes de gravar); aqui o aviso sai na hora do clique.
-    if (errors.rules) { toast.error(errors.rules); return; }
+    if (errors.rules) { toast.error(errors.rules); return false; }
+    return true;
+  };
+
+  const handleSave = () => {
+    if (saving) return;
+    if (!validaParaGravar()) return;
     onSave(builderContent(state));
+  };
+
+  const handleSaveDraft = () => {
+    if (saving || !onSaveDraft) return;
+    if (!validaParaGravar()) return;
+    onSaveDraft(builderContent(state));
   };
   // TL-134: guarda chamada pelo pai antes de trocar de segmento/novo. Com edição
   // suja, guarda a ação pendente e abre o diálogo; limpo, libera direto.
@@ -156,6 +226,11 @@ export function TalkXSegmentBuilder({
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <GhostButton onClick={requestExit}>Cancelar</GhostButton>
+            {onSaveDraft && (
+              <GhostButton onClick={handleSaveDraft} disabled={saving || !name.trim()} title="Grava a regra como rascunho; o público atual continua o da última versão publicada">
+                Salvar rascunho
+              </GhostButton>
+            )}
             <PrimaryButton icon={saving ? RefreshCw : Check} onClick={handleSave} disabled={saving || !name.trim()}>{isNew ? 'Publicar segmento' : 'Salvar'}</PrimaryButton>
           </div>
         </div>
@@ -165,11 +240,54 @@ export function TalkXSegmentBuilder({
           <div className="flex items-center justify-between mb-4">
             <div><p className="text-[15px] font-bold text-foreground">Regras do segmento</p><p className="text-xs text-foreground-secondary">Defina os filtros e condições para o seu segmento</p></div>
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => { setIaAberta((v) => !v); setIaAviso(null); }}
+                disabled={iaSugestao.isPending}
+                aria-expanded={iaAberta}
+                aria-controls="talkx-ia-segmento"
+                className="h-8 px-3 rounded-lg border border-primary/40 bg-primary/10 text-xs font-medium text-primary hover:bg-primary/15 disabled:opacity-50 flex items-center gap-1.5"
+              >
+                <Sparkles className="w-3.5 h-3.5" />Sugerir com IA
+              </button>
               <button type="button" onClick={() => dispatch({ type: 'undo' })} disabled={!canUndo} aria-label="Desfazer" title="Desfazer (Ctrl+Z)" className={iconButton}><Undo2 className="w-3.5 h-3.5" /></button>
               <button type="button" onClick={() => dispatch({ type: 'redo' })} disabled={!canRedo} aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)" className={iconButton}><Redo2 className="w-3.5 h-3.5" /></button>
               <button type="button" onClick={() => dispatch({ type: 'clear' })} className="h-8 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50 flex items-center gap-1.5"><RefreshCw className="w-3.5 h-3.5" />Limpar tudo</button>
             </div>
           </div>
+          {iaAberta && (
+            <div id="talkx-ia-segmento" className="mb-4 rounded-xl border border-primary/30 bg-primary/5 p-3 space-y-2">
+              <label htmlFor="talkx-ia-pedido" className="block text-xs font-medium text-foreground-secondary">
+                Descreva em palavras o público que você quer montar. A IA devolve condições e você confere antes de salvar.
+              </label>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <Input
+                  id="talkx-ia-pedido"
+                  value={iaPedido}
+                  onChange={(e) => setIaPedido(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' && !iaSugestao.isPending) { e.preventDefault(); sugerirComIa(); } }}
+                  placeholder="Ex.: clientes de São Paulo, com etiqueta vip, sem compra há 30 dias"
+                  maxLength={2000}
+                  disabled={iaSugestao.isPending}
+                  className="flex-1"
+                />
+                <div className="flex items-center gap-2 shrink-0">
+                  <PrimaryButton icon={iaSugestao.isPending ? RefreshCw : Sparkles} onClick={sugerirComIa} disabled={iaSugestao.isPending}>
+                    {iaSugestao.isPending ? 'Montando…' : 'Sugerir'}
+                  </PrimaryButton>
+                  <GhostButton onClick={() => { setIaAberta(false); setIaAviso(null); }}>Fechar</GhostButton>
+                </div>
+              </div>
+              <p className="text-2xs text-muted-foreground">
+                A sugestão substitui as condições atuais, mas entra no histórico: Desfazer (Ctrl+Z) volta ao que estava.
+              </p>
+            </div>
+          )}
+          {iaAviso && (
+            <p role="status" className={cn('mb-4 text-xs', iaAviso.tom === 'erro' ? 'text-dash-red' : 'text-dash-green')}>
+              {iaAviso.texto}
+            </p>
+          )}
           <div className="space-y-4">
             {rules.groups.map((g, gi) => (
               <React.Fragment key={g.id}>
@@ -254,14 +372,30 @@ export function TalkXSegmentBuilder({
 
         {/* Catálogo de filtros — abaixo dos grupos, como no mock. A coluna 1 do
             construtor passou a ser a lista "Meus segmentos" (TL-134). */}
-        <aside className="hidden xl:block rounded-2xl bg-card border border-border/70 p-3.5 space-y-3 max-h-[600px] overflow-y-auto">
+        {/* X107: visível em qualquer largura (antes `hidden xl:block` sumia abaixo de xl). */}
+        <aside className="block rounded-2xl bg-card border border-border/70 p-3.5 space-y-3 max-h-[600px] overflow-y-auto">
         <p className="text-[13px] font-bold text-foreground">Filtros</p>
         <p className="text-2xs text-foreground-secondary leading-snug">Clique para adicionar ao grupo ativo</p>
-        {(['basico', 'comportamento', 'comercial', 'lgpd'] as const).map((cat) => (
+        <Input
+          type="search"
+          aria-label="Buscar filtro"
+          placeholder="Buscar filtro…"
+          value={catalogQuery}
+          onChange={(e) => setCatalogQuery(e.target.value)}
+          data-catalog-search
+          className="h-8 text-xs"
+        />
+        {catalogFields.length === 0 && (
+          <p role="status" className="text-2xs text-muted-foreground">Nenhum filtro encontrado</p>
+        )}
+        {(['basico', 'comportamento', 'comercial', 'lgpd'] as const).map((cat) => {
+          const fields = catalogFields.filter((f) => f.category === cat);
+          if (fields.length === 0) return null;
+          return (
           <div key={cat}>
             <p className="text-3xs uppercase tracking-widest text-muted-foreground mb-1.5">{cat === 'basico' ? 'Básicos' : cat === 'comportamento' ? 'Comportamento' : cat === 'comercial' ? 'Comercial' : 'LGPD'}</p>
             <div className="flex flex-col gap-1">
-              {RULE_FIELDS.filter((f) => f.category === cat).map((f) => (
+              {fields.map((f) => (
                 <button
                   key={f.value}
                   type="button"
@@ -278,7 +412,8 @@ export function TalkXSegmentBuilder({
               ))}
             </div>
           </div>
-        ))}
+          );
+        })}
       </aside>
       </div>
 
@@ -286,12 +421,12 @@ export function TalkXSegmentBuilder({
       <div className="space-y-4 min-w-0">
         <RailCard icon={BarChart3} title="Resumo do segmento" right={<span className="flex items-center gap-1 text-2xs font-medium">{estFetching ? <><RefreshCw className="w-3 h-3 motion-safe:animate-spin" /><span className="text-muted-foreground">Calculando…</span></> : <><span className="w-2 h-2 rounded-full bg-success motion-safe:animate-pulse" /><span className="text-success">Ao vivo</span></>}</span>}>
           <p className="text-2xs text-foreground-secondary">Audiência estimada</p>
-          <p className={cn('text-4xl font-bold tabular-nums tracking-[-0.02em] transition-opacity', estFetching ? 'text-muted-foreground opacity-50' : 'text-foreground opacity-100')}>{fmtInt(est?.count ?? 0)}</p>
+          <p className={cn('text-4xl font-bold tabular-nums tracking-[-0.02em] transition-opacity', estFetching ? 'text-muted-foreground opacity-50' : 'text-foreground opacity-100')}>{est?.count != null ? fmtInt(est.count) : '—'}</p>
           <p className="text-xs text-foreground-secondary">contatos</p>
           {incompleteCount > 0 && (
             <p className="text-2xs text-dash-amber mt-2">{incompleteCount} condição(ões) incompleta(s) fora da estimativa</p>
           )}
-          {est?.sample && est.sample.length > 0 && (
+          {est?.sample && est.sample.length > 0 && !audienceTabs && (
             <div className="mt-3">
               <p className="text-2xs text-foreground-secondary mb-1.5">Amostra de contatos (5)</p>
               {est.sample.map((c) => (
@@ -303,6 +438,10 @@ export function TalkXSegmentBuilder({
             </div>
           )}
         </RailCard>
+
+        {/* X109: a lista completa do público substitui a amostra de 5 quando o
+            segmento já existe (a Prévia pagina pela RPC e a Sobreposição compara). */}
+        {audienceTabs && <RailCard icon={Users} title="Público do segmento">{audienceTabs}</RailCard>}
       </div>
 
       <AlertDialog open={confirmExit} onOpenChange={(v) => { if (!v) { setConfirmExit(false); setPendingProceed(null); } }}>

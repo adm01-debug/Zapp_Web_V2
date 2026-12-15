@@ -6,9 +6,12 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useEvolutionApi } from '@/hooks/integrations/useEvolutionApi';
 import { toast } from 'sonner';
-import { AlertTriangle, Loader2, Settings, Shield, User } from 'lucide-react';
+import { AlertTriangle, Loader2, Radio, Settings, Shield, User } from 'lucide-react';
 import { getLogger } from '@/lib/logger';
 import { SettingsTabContent, PrivacyTabContent } from './InstanceSettingsTabContent';
+import { PresenceTabContent } from './InstancePresenceTab';
+import { markUnsupported, useIsUnsupported } from '@/hooks/evolution/useUnsupportedActions';
+import { isEvolutionNotSupported, mensagemNaoSuportado } from '@/lib/evolutionNotSupported';
 
 const log = getLogger('InstanceSettingsDialog');
 
@@ -77,6 +80,12 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
   // valor local servindo de "configuração atual" — campo intocado fica fora do
   // payload e o provedor mantém o que já estava lá (merge no backend).
   const [privacy, setPrivacy] = useState<Record<string, string>>({});
+  // A Evolution GO não troca presença: depois do primeiro aviso a aba some
+  // (o conteúdo vira uma nota se a aba ainda estiver aberta).
+  const presencaIndisponivel = useIsUnsupported('set-presence');
+  // A Evolution GO não tem `/settings`: a Edge responde `notSupported` e a aba
+  // Config some — antes o operador via "erro" num recurso que não existe (GO-01).
+  const configIndisponivel = useIsUnsupported('get-settings');
 
   const loadSettings = useCallback(async () => {
     setErroConfig('');
@@ -97,6 +106,14 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
         syncFullHistory: recebido.syncFullHistory === true,
       });
     } catch (err) {
+      // Provedor sem a rota: não é falha de conexão, é recurso inexistente.
+      if ((err as { notSupported?: boolean } | null)?.notSupported) {
+        markUnsupported('get-settings');
+        setErroConfig('');
+        setCamposIndisponiveis([]);
+        setCarregandoConfig(false);
+        return;
+      }
       log.error('Error loading settings:', err);
       setErroConfig(ERRO_CONFIG);
       setCamposIndisponiveis([]);
@@ -146,7 +163,14 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
     const dados = { ...settingsData };
     for (const campo of camposIndisponiveis) delete dados[campo];
     try { await setSettings({ instanceName, ...dados }); toast.success('Configurações salvas!'); }
-    catch { toast.error('Erro ao salvar'); }
+    catch (err) {
+      if (isEvolutionNotSupported(err)) {
+        markUnsupported('get-settings');
+        toast.warning(mensagemNaoSuportado('A troca de configurações da instância'));
+        return;
+      }
+      toast.error('Erro ao salvar');
+    }
   };
 
   const salvarPerfil = async () => {
@@ -191,17 +215,20 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
       <DialogContent aria-describedby={undefined} className="sm:max-w-2xl max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2"><Settings className="w-5 h-5 text-primary" />Configurações — {connectionName}</DialogTitle>
-          <DialogDescription>Gerencie configurações, perfil e privacidade da instância</DialogDescription>
+          <DialogDescription>Gerencie configurações, perfil, privacidade e presença da instância</DialogDescription>
         </DialogHeader>
-        <Tabs defaultValue="settings">
+        <Tabs defaultValue={configIndisponivel ? 'profile' : 'settings'}>
           <TabsList className="flex w-full justify-start overflow-x-auto">
-            <TabsTrigger value="settings" className="shrink-0"><Settings className="w-4 h-4 mr-1" /> Config</TabsTrigger>
+            {!configIndisponivel && <TabsTrigger value="settings" className="shrink-0"><Settings className="w-4 h-4 mr-1" /> Config</TabsTrigger>}
             <TabsTrigger value="profile" className="shrink-0"><User className="w-4 h-4 mr-1" /> Perfil</TabsTrigger>
             <TabsTrigger value="privacy" className="shrink-0"><Shield className="w-4 h-4 mr-1" /> Privacidade</TabsTrigger>
+            {!presencaIndisponivel && <TabsTrigger value="presence" className="shrink-0"><Radio className="w-4 h-4 mr-1" /> Presença</TabsTrigger>}
           </TabsList>
 
           <TabsContent value="settings">
-            {carregandoConfig ? carregando('Carregando configurações da instância')
+            {configIndisponivel ? (
+              <p className="mt-4 text-sm text-muted-foreground">Este provedor de WhatsApp não expõe as configurações da instância.</p>
+            ) : carregandoConfig ? carregando('Carregando configurações da instância')
               : erroConfig ? erroLeitura(erroConfig, () => { void loadSettings(); })
               : <SettingsTabContent settingsData={settingsData} settingsItems={SETTINGS_ITEMS} camposIndisponiveis={camposIndisponiveis}
                 onChange={(k, v) => setSettingsData(p => ({ ...p, [k]: v }))} onSave={() => { void salvarConfiguracoes(); }} isLoading={isLoading} />}
@@ -234,6 +261,10 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
                 if (Object.keys(privacy).length === 0) return;
                 try { await updatePrivacySettings({ instanceName, ...privacy }); setPrivacy({}); toast.success('Privacidade atualizada!'); } catch { toast.error('Erro ao atualizar'); }
               }} isLoading={isLoading} />
+          </TabsContent>
+
+          <TabsContent value="presence">
+            <PresenceTabContent instanceName={instanceName} />
           </TabsContent>
         </Tabs>
       </DialogContent>

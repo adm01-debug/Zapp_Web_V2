@@ -105,7 +105,10 @@ describe('IA-026 / IA-027 · persistência atômica com trava de recência', () 
 
 describe('IA-024 · o contexto enviado é medido e versionado', () => {
   it('lê periodDays do corpo e reporta o recorte', () => {
-    expect(source).toContain('contactId, periodDays } = parsed.data');
+    // O contrato é LER `periodDays` do corpo validado. A desestruturação ganhou
+    // outros campos (`contactName`, `periodStart`), então casar o literal exato
+    // quebrava sem nada mudar de comportamento.
+    expect(source).toMatch(/const\s*\{[^}]*\bcontactId\b[^}]*\bperiodDays\b[^}]*\}\s*=\s*parsed\.data/);
     expect(source).toContain('Recorte pedido');
     expect(source).toContain('CONTEXT_CONTRACT_VERSION');
   });

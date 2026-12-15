@@ -6,6 +6,8 @@ import { FILTER_OPTIONS } from '@/components/inbox/ContactTypeFilter';
 import { ConversationWithMessages } from '@/hooks/chat/useRealtimeMessages';
 import { parseISO } from 'date-fns';
 import { localDayKey } from '@/lib/localDay';
+import { toast } from '@/hooks/ui/use-toast';
+import type { InboxScopePermissions } from './useInboxScopePermissions';
 import { MainTab, SubTab, ChipTab } from '@/components/inbox/TicketTabs';
 import {
   hasContact,
@@ -27,6 +29,11 @@ interface UseInboxFiltersProps {
   // Contatos adiados (R2-INB-029): a lista ativa não mostra conversa adiada e a
   // retomada acontece quando o conjunto encolhe no vencimento do prazo.
   snoozedIds?: Set<string>;
+  /**
+   * Permissões de escopo (`useInboxScopePermissions`). Sem elas o escopo ampliado fica
+   * negado (fail-closed): 'Mostrar todos' e filtro por outro atendente não são concedidos.
+   */
+  scope?: InboxScopePermissions;
 }
 
 /** Estado da inbox que o usuário espera reencontrar ao reabrir a tela. */
@@ -44,6 +51,16 @@ const DEFAULT_CHIP: ChipTab = 'attending';
 
 /** Sem identidade o filtro não é guardado — `draft` vive só nesta sessão. */
 const NO_OWNER = '';
+
+/** Sem permissões de escopo informadas nada é concedido nem auditado. */
+const NO_SCOPE: InboxScopePermissions = {
+  canViewAll: false,
+  canViewDepartment: false,
+  loading: false,
+  error: false,
+  settled: false,
+  reportUnauthorized: async () => {},
+};
 
 /**
  * Convenção da casa: `zapp.<area>:<dono>` em localStorage — filtro é do
@@ -93,7 +110,7 @@ function readStoredPrefs(storageKey: string | null): Partial<InboxFilterPrefs> |
   }
 }
 
-export function useInboxFilters({ conversations, profileId, snoozedIds }: UseInboxFiltersProps) {
+export function useInboxFilters({ conversations, profileId, snoozedIds, scope = NO_SCOPE }: UseInboxFiltersProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const storageKey = profileId ? inboxFiltersStorageKey(profileId) : null;
   const ownerKey = storageKey ?? NO_OWNER;
@@ -134,7 +151,43 @@ export function useInboxFilters({ conversations, profileId, snoozedIds }: UseInb
     });
   }, [basePrefs, ownerKey, storageKey]);
 
-  const [showAll, setShowAll] = useState(false);
+  // Escopo por permissão: 'Todos' exige inbox.view_all e filtrar por outro atendente
+  // exige inbox.view_department (ou view_all). Sem a permissão (inclusive durante o
+  // carregamento ou em erro de leitura) o estado fica negado; tentativa já resolvida
+  // como indevida é auditada por log_unauthorized_inbox_scope.
+  const { canViewAll, canViewDepartment, settled: scopeSettled, error: scopeError, reportUnauthorized } = scope;
+
+  const [showAllRequested, setShowAllRequested] = useState(false);
+  const showAll = showAllRequested && canViewAll;
+
+  const denyScope = useCallback((kind: 'all' | 'department') => {
+    if (scopeError) {
+      toast({
+        title: 'Não foi possível verificar suas permissões',
+        description: 'Por segurança, o escopo ampliado da caixa de entrada fica desativado. Tente novamente.',
+        variant: 'destructive',
+      });
+      return;
+    }
+    if (!scopeSettled) return;
+    void reportUnauthorized(kind);
+    toast({
+      title: 'Sem permissão para este escopo',
+      description: kind === 'all'
+        ? 'Você não tem permissão para ver as conversas de todos os atendentes.'
+        : 'Você não tem permissão para ver as conversas de outros atendentes.',
+      variant: 'destructive',
+    });
+  }, [scopeError, scopeSettled, reportUnauthorized]);
+
+  const setShowAll = useCallback((value: boolean) => {
+    if (!value || canViewAll) {
+      setShowAllRequested(value);
+      return;
+    }
+    setShowAllRequested(false);
+    denyScope('all');
+  }, [canViewAll, denyScope]);
 
   const { filters: urlFilters, setFilters: setUrlFilters, clearFilters: clearUrlFilters } = useUrlFilters();
 
@@ -179,25 +232,46 @@ export function useInboxFilters({ conversations, profileId, snoozedIds }: UseInb
     }
   }, [searchParams, ownerKey, basePrefs]);
 
+  // agentId de outro atendente sem permissão (ex.: colado na URL) é ignorado.
+  const agentIdDenied =
+    !!urlFilters.agentId && urlFilters.agentId !== profileId && !canViewDepartment;
+
+  const reportedAgentId = useRef<string | null>(null);
+  useEffect(() => {
+    if (!agentIdDenied) {
+      reportedAgentId.current = null;
+      return;
+    }
+    if (reportedAgentId.current === urlFilters.agentId) return;
+    if (scopeError || scopeSettled) {
+      reportedAgentId.current = urlFilters.agentId;
+      denyScope('department');
+    }
+  }, [agentIdDenied, urlFilters.agentId, scopeError, scopeSettled, denyScope]);
+
   const filters = useMemo<InboxFiltersState>(() => ({
     status: urlFilters.status,
-    agentId: urlFilters.agentId,
+    agentId: agentIdDenied ? null : urlFilters.agentId,
     dateRange: {
       from: urlFilters.dateFrom ? parseISO(urlFilters.dateFrom) : null,
       to: urlFilters.dateTo ? parseISO(urlFilters.dateTo) : null,
     },
-  }), [urlFilters]);
+  }), [urlFilters, agentIdDenied]);
 
   const [search, setSearch] = useState('');
 
   const setFilters = useCallback((newFilters: InboxFiltersState) => {
+    const agentId = newFilters.agentId && newFilters.agentId !== profileId && !canViewDepartment
+      ? null
+      : newFilters.agentId;
+    if (agentId !== newFilters.agentId) denyScope('department');
     setUrlFilters({
       status: newFilters.status,
-      agentId: newFilters.agentId,
+      agentId,
       dateFrom: localDayKey(newFilters.dateRange.from),
       dateTo: localDayKey(newFilters.dateRange.to),
     });
-  }, [setUrlFilters]);
+  }, [setUrlFilters, profileId, canViewDepartment, denyScope]);
 
   const extraFilterContext = useMemo(
     () => ({ search, selectedContactType, filters }),
@@ -257,6 +331,8 @@ export function useInboxFilters({ conversations, profileId, snoozedIds }: UseInb
     mainTab, setMainTab,
     subTab, setSubTab,
     showAll, setShowAll,
+    /** Permissão inbox.view_all: libera 'Mostrar todos' e o filtro por atendente. */
+    canViewAll,
     selectedQueueId, setSelectedQueueId,
     selectedContactType, handleContactTypeChange,
     filters, setFilters,

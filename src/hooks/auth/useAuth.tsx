@@ -1,5 +1,5 @@
  import { useState, useEffect, useCallback, useRef, createContext, useContext, ReactNode } from 'react';
- import { useQueryClient } from '@tanstack/react-query';
+ import { useQueryClient, type Query } from '@tanstack/react-query';
 import { clearOfflineCache } from '@/hooks/system/useOfflineCache';
  import { User, Session } from '@supabase/supabase-js';
  import { AuthService, type SignInResult } from '@/services/auth.service';
@@ -31,6 +31,29 @@ async function esvaziarFilaDeEnvioOffline(): Promise<void> {
   }
 }
 
+/**
+ * Dados locais do usuário que saiu (ou foi trocado): cache offline, rascunhos e
+ * fila de envio. Mesma limpeza do logout, em um ponto só.
+ */
+function limparDadosLocaisDoUsuario(): void {
+  clearOfflineCache();
+  clearEmailDraftSessions();
+  // SEC-FRONTEND-03: o rascunho de conversa do Inbox também é do usuário que
+  // saiu — nenhum texto dele pode esperar o próximo login na mesma máquina.
+  clearInboxDraftSessions();
+  // HZ2-016: idem para o rascunho do Chat de Equipe (`zapp.teamchat.draft:<uid>:*`).
+  clearTeamChatDraftSessions();
+  // SEC-FRONTEND-04: a fila de envio offline é do usuário que saiu — esvazia antes
+  // que o próximo atendente logue na mesma máquina e drene itens alheios.
+  void esvaziarFilaDeEnvioOffline();
+}
+
+/** Consultas que sobrevivem à troca de papel: os próprios papéis e o boot. */
+function sobreviveTrocaDePapel(query: Query): boolean {
+  const raiz = query.queryKey[0];
+  return raiz === 'user-roles' || raiz === 'app-bootstrap';
+}
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
  export function AuthProvider({ children }: { children: ReactNode }) {
@@ -48,6 +71,8 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
    */
   const identidadeRef = useRef<string | null>(null);
   const geracaoPerfilRef = useRef(0);
+  /** IA-020: último conjunto de papéis visto (ordenado) da identidade vigente. */
+  const assinaturaPapeisRef = useRef<{ userId: string; assinatura: string } | null>(null);
   const queryClient = useQueryClient();
 
   /**
@@ -57,6 +82,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
   const definirIdentidade = useCallback((userId: string | null) => {
     if (identidadeRef.current === userId) return;
     identidadeRef.current = userId;
+    assinaturaPapeisRef.current = null;
     geracaoPerfilRef.current += 1;
     // Identidade diferente: o perfil anterior nao pode continuar na tela e so a
     // resposta da nova geracao pode repor um perfil.
@@ -144,6 +170,15 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
          * session always triggers a fresh profile fetch.
          */
         fetchingRef.current = false;
+        // IA-020: SIGNED_IN de OUTRO usuário na mesma aba (sem SIGNED_OUT) troca a
+        // identidade; o cache e os dados locais do anterior não podem ficar. As
+        // consultas inativas saem e as ativas voltam ao estado inicial e são
+        // refeitas com o acesso novo (a tela não fica com o dado antigo).
+        if (identidadeRef.current && identidadeRef.current !== session.user.id) {
+          queryClient.removeQueries({ type: 'inactive' });
+          void queryClient.resetQueries({ type: 'active' });
+          limparDadosLocaisDoUsuario();
+        }
         // R2-AUTH-005: zera o perfil da identidade anterior antes de buscar a nova.
         definirIdentidade(session.user.id);
         void fetchProfile(session.user.id);
@@ -163,16 +198,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
         // sem limpar, o proximo login na mesma aba le dados em cache do usuario
         // anterior (contatos, mensagens, galeria) antes de qualquer consulta nova.
         queryClient.clear();
-        clearOfflineCache();
-        clearEmailDraftSessions();
-        // SEC-FRONTEND-03: o rascunho de conversa do Inbox também é do usuário que
-        // saiu — nenhum texto dele pode esperar o próximo login na mesma máquina.
-        clearInboxDraftSessions();
-        // HZ2-016: idem para o rascunho do Chat de Equipe (`zapp.teamchat.draft:<uid>:*`).
-        clearTeamChatDraftSessions();
-        // SEC-FRONTEND-04: a fila de envio offline é do usuário que saiu — esvazia antes
-        // que o próximo atendente logue na mesma máquina e drene itens alheios.
-        void esvaziarFilaDeEnvioOffline();
+        limparDadosLocaisDoUsuario();
       }
     });
 
@@ -203,6 +229,33 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
       window.removeEventListener('online', handleOnline);
     };
   }, [definirIdentidade, fetchProfile, queryClient]);
+
+  /**
+   * IA-020: troca de PAPEL do mesmo usuário (perdeu/ganhou papel). Um só ponto
+   * observa a chave ['user-roles', userId] no cache — não cada uma das dezenas
+   * de instâncias de useUserRole. Quando o conjunto (ordenado) muda em relação a
+   * um valor JÁ conhecido da mesma identidade, os resultados lidos com o acesso
+   * anterior saem: inativas removidas, ativas resetadas (a tela recarrega com o
+   * acesso novo). Papéis e boot ficam; o boot só é revalidado quando a mudança
+   * não veio dele mesmo (evita laço boot → papéis → boot).
+   */
+  useEffect(() => {
+    return queryClient.getQueryCache().subscribe((evento) => {
+      if (evento.type !== 'updated' || evento.action.type !== 'success') return;
+      const [raiz, userId] = evento.query.queryKey;
+      if (raiz !== 'user-roles' || typeof userId !== 'string' || userId !== identidadeRef.current) return;
+      const papeis = evento.query.state.data;
+      if (!Array.isArray(papeis)) return;
+      const assinatura = papeis.map(String).sort().join(',');
+      const anterior = assinaturaPapeisRef.current;
+      assinaturaPapeisRef.current = { userId, assinatura };
+      if (!anterior || anterior.userId !== userId || anterior.assinatura === assinatura) return;
+      log.info('[AUTH] Papéis do usuário mudaram; descartando resultados lidos com o acesso anterior');
+      queryClient.removeQueries({ type: 'inactive', predicate: (q) => !sobreviveTrocaDePapel(q) });
+      void queryClient.resetQueries({ type: 'active', predicate: (q) => !sobreviveTrocaDePapel(q) });
+      if (!evento.action.manual) void queryClient.invalidateQueries({ queryKey: ['app-bootstrap'] });
+    });
+  }, [queryClient]);
 
   const refreshProfile = useCallback(async () => {
     if (user) {
@@ -237,16 +290,10 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
        // Quando o sign-out do Supabase falha ele nao emite SIGNED_OUT, entao a
        // limpeza do listener nunca roda — repetida aqui para que nenhum caminho
        // deixe dados do usuario anterior para tras.
+       // O sign-out do Supabase pode falhar e não emitir SIGNED_OUT — a limpeza
+       // (rascunhos, fila offline) não pode depender dele.
        queryClient.clear();
-       clearOfflineCache();
-       clearEmailDraftSessions();
-       // SEC-FRONTEND-03: idem para o rascunho de conversa do Inbox (o sign-out do
-       // Supabase pode falhar e não emitir SIGNED_OUT — a limpeza não pode depender dele).
-       clearInboxDraftSessions();
-       // HZ2-016: idem para o rascunho do Chat de Equipe.
-       clearTeamChatDraftSessions();
-       // SEC-FRONTEND-04: idem para a fila de envio offline.
-       void esvaziarFilaDeEnvioOffline();
+       limparDadosLocaisDoUsuario();
      }
    };
 

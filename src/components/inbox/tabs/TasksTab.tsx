@@ -1,10 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, Inbox, ListTodo, Play, Hourglass, CheckCircle2, type LucideIcon } from 'lucide-react';
-import { useMyWorkItems } from '@/hooks/tasks/useMyWorkItems';
-import type { WorkItem, WorkItemStatus } from '@/hooks/tasks/workItem.types';
-import { WorkItemCard }   from '@/components/tasks/shared/WorkItemCard';
-import { QuickAdd }       from '@/components/tasks/shared/QuickAdd';
-import { WorkItemCardSkeleton } from '@/components/tasks/shared/WorkItemCardSkeleton';
+import { useMyWorkItems, WorkItemCard, QuickAdd, WorkItemCardSkeleton } from '@/integrations/promo-tarefas';
+import type { WorkItem, WorkItemStatus } from '@/integrations/promo-tarefas';
 import { cn } from '@/lib/utils';
 
 

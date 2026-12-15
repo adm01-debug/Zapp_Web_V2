@@ -44,10 +44,15 @@ Reconciliação com o código desta data; o retrato de 05/09 abaixo continua com
 | WhatsApp (Evolution GO) | Hostinger `evolution-go-rxj2` | edge `connection-health-check` → `connection_health_logs` + alerta em `EvolutionDisconnectBanner` (realtime em `whatsapp_connections.status`) |
 | Jobs (pg_cron) | Supabase Cloud | `cron.job_run_details` — 6 jobs ativos **lidos de `cron.job` em 2026-09-05**: `avatars-refresh` (hora em hora), `gmail-incremental-sync` (5 min), `cleanup-link-preview-cache` (03:00), `vacuum-contacts-daily` (03:30), `cleanup-edge-rate-limits` (a cada 15 min), `vacuum-messages-post-expurgo` (anual). Os dois `vacuum-*` foram criados direto no banco (sem migration no repo); `purge-processed-webhook-events` (`supabase/migrations/_foreign/20260612141500`) é do Supabase self-hosted (AtomicaBR): `evolution_webhook_events` não existe neste banco, então **não se aplica aqui** (ver `supabase/migrations/_foreign/README.md`) |
 
-**O que ainda não existe hoje:** monitor externo com cadência de um minuto para medir o SLO, alerta
-automático quando `connection-health-check` marca instância `disconnected` (a edge só roda
-quando alguém abre Diagnóstico/Monitoramento — `src/hooks/system/useDiagnosticsData.ts:241`,
-`src/components/monitoring/hooks/useMonitoringActions.ts:17`), e página de status.
+**Monitor operacional no servidor (C-E35 `20261205200000`):** `ops_alert_check()` roda a cada
+10 min no pg_cron, mede disco, conexões, atraso de WAL e WhatsApp caído, e grava/ fecha o
+alerta em `warroom_alerts` (mesma tabela que a War Room lê). **O que ainda não existe hoje:**
+monitor externo com cadência de um minuto para medir o SLO, e página de status pública. O
+alerta de instância `disconnected` continua dependendo da edge `connection-health-check` rodar
+(a edge só é acionada quando alguém abre Diagnóstico/Monitoramento —
+`src/hooks/system/useDiagnosticsData.ts:241`, `src/components/monitoring/hooks/useMonitoringActions.ts:17`;
+o `ops_alert_check` relê `connection_health_logs` na última hora, então detecta a queda assim que
+houver amostra).
 
 ## SLOs propostos (janela de 30 dias)
 

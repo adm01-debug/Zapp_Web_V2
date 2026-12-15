@@ -11,6 +11,7 @@
  * que expõe `scrollToMessage` e imprime as props de destaque que o ChatPanel passa — nada além
  * disso é mockado no caminho sob teste.
  */
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -45,6 +46,9 @@ vi.mock('@/integrations/supabase/client', () => {
     supabase: {
       rpc: () => consulta,
       from: () => consulta,
+      // useAutomationSuggestions invoca a edge 400 ms depois de montar; sem isto o timer dispara
+      // com o teste ainda em andamento e o run acusa rejeição não tratada (flake de tempo).
+      functions: { invoke: async () => ({ data: null, error: null }) },
       storage: { from: () => ({ upload: vi.fn(), getPublicUrl: () => ({ data: null }), remove: vi.fn() }) },
     },
   };
@@ -129,7 +133,7 @@ vi.mock('../useChatMediaSending', () => ({
 vi.mock('@/hooks/chat/useConversationActions', () => ({
   useConversationActions: () => ({ isFavorite: () => false, favoriteContact: vi.fn(), unfavoriteContact: vi.fn(), snoozeConversation: vi.fn() }),
 }));
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: () => ({ createAndGetId: async () => null }),
   tomorrowAtNine: () => new Date(),
 }));
@@ -181,7 +185,10 @@ const arquivo = {
 /** Aba controlada: troca de aba de verdade, como o RealtimeInboxView faz. */
 function Harness({ messages }: { messages: Message[] }) {
   const [aba, setAba] = useState<ConversationTab>('files');
+  // O ChatPanel monta a "Próxima melhor ação", que lê pelo React Query (P1-8).
+  const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false } } }));
   return (
+    <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <ConversationTabContent
         activeTab={aba}
@@ -192,6 +199,7 @@ function Harness({ messages }: { messages: Message[] }) {
         <ChatPanel conversation={conversation} messages={messages} onSendMessage={vi.fn()} />
       </ConversationTabContent>
     </TooltipProvider>
+    </QueryClientProvider>
   );
 }
 

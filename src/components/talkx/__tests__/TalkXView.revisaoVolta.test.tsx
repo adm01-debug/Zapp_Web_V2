@@ -22,6 +22,16 @@ vi.mock('@/hooks/crm/useContactCustomFields', () => ({ useContactCustomFields: (
 vi.mock('@/hooks/integrations/useTalkXInsights', () => ({
   useTalkXInsights: () => ({ data: undefined, isLoading: false, isError: false, error: null }),
 }));
+
+// X120: a revisao consulta as checagens do servidor; aqui nao ha rascunho gravado.
+// X133 — o passo de entrega lê o horário de não perturbe e o limite diário das
+// Configurações do Talk X; aqui sem configurações gravadas.
+vi.mock('@/hooks/integrations/useTalkXSettings', () => ({
+  useTalkXSettings: () => ({ data: [], isLoading: false, isError: false }),
+}));
+vi.mock('@/hooks/integrations/useTalkXLaunchChecks', () => ({
+  useTalkXLaunchChecks: () => ({ checks: null, blockers: [], isLoading: false }),
+}));
 // X131 — o rail do wizard lê o resumo pelo servidor (react-query); este teste prova a volta à
 // revisão, não o resumo, então a consulta fica dublada (mesmo dublê do teste de layout).
 vi.mock('@/hooks/integrations/useTalkXCampaignSummary', () => ({
@@ -70,6 +80,7 @@ vi.mock('@/components/talkx/useCampaignEditor', async (importOriginal) => {
         setScheduleTimezone: vi.fn(),
         sendWindowEnabled: false, setSendWindowEnabled: vi.fn(), sendWindowStart: '08:00', setSendWindowStart: vi.fn(),
         sendWindowEnd: '18:00', setSendWindowEnd: vi.fn(), businessHoursOnly: false, setBusinessHoursOnly: vi.fn(),
+        sendWeekdays: [0, 1, 2, 3, 4, 5, 6], setSendWeekdays: vi.fn(), respectDnd: true, setRespectDnd: vi.fn(),
         respectSuppression: true, setRespectSuppression: vi.fn(),
         confirmConsent: true, setConfirmConsent: vi.fn(), confirmContent: true, setConfirmContent: vi.fn(),
         confirmSuppression: true, setConfirmSuppression: vi.fn(),

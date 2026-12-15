@@ -19,6 +19,11 @@ import React from 'react';
 
 const banco = vi.hoisted(() => ({ provedores: [] as unknown[] }));
 
+// IA-149: a configuração de provedores só monta para admin.
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: () => ({ isAdmin: true, isSupervisor: true, loading: false }),
+}));
+
 vi.mock('@/integrations/supabase/client', () => {
   const cadeia = (tabela: string) => {
     const builder: Record<string, unknown> = {};

@@ -8,13 +8,27 @@ import {
 } from "./effect-reconcile.ts";
 
 import {
-  isRecord, normalizePhone, resolveEventJid,
+  isRecord, maskJidForLog, normalizePhone, resolveEventJid,
   getConnectionByInstance, getContactByPhone, fetchProfilePicFromApi, persistProfilePicture,
 } from "./evolution-helpers.ts";
 import { persistMediaToStorage, persistMediaViaApi, persistBase64Media, parseMessageContent } from "./evolution-media.ts";
 import { downloadMediaWithEgressPolicy, SMALL_MEDIA_DOWNLOAD_MAX_BYTES } from "./media-egress.ts";
 import type { EvolutionDbClient, EvolutionRow } from "./evolution-types.ts";
-import { capabilityFlagKeyForFunction } from "./ai-feature-flags.ts";
+import {
+  buildDeadLetterSnapshot,
+  classifyIngestFailure,
+  recordWebhookFailure,
+  type ReplayArgs,
+} from "./webhook-dead-letter.ts";
+
+/** Desfecho do processamento de uma mensagem recebida. */
+export interface InboundResult {
+  ok: boolean;
+  retryable: boolean;
+}
+
+const INBOUND_OK: InboundResult = { ok: true, retryable: false };
+import { capabilityFlagKeyForFunction, isAiBotPaused } from "./ai-feature-flags.ts";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // X030 — opt-out por palavra configurável + autoresposta pelo token da instância
@@ -161,25 +175,32 @@ export function extractInteractiveResponseId(
   message: Record<string, unknown> | undefined,
 ): string | null {
   if (!isRecord(message)) return null;
-  const read = (node: unknown, key: string): string | null => {
+  // O GO serializa os ids com o casing do pb.go (`selectedButtonID`, `paramsJSON`).
+  const read = (node: unknown, ...keys: string[]): string | null => {
     if (!isRecord(node)) return null;
-    const value = node[key];
-    return typeof value === "string" && value.length > 0 ? value : null;
+    for (const key of keys) {
+      const value = node[key];
+      if (typeof value === "string" && value.length > 0) return value;
+    }
+    return null;
   };
-  const button = read(message.buttonsResponseMessage, "selectedButtonId") ??
-    read(message.buttonsResponseMessage, "selectedId");
+  const button = read(message.buttonsResponseMessage, "selectedButtonId", "selectedButtonID", "selectedId");
   if (button) return button;
-  const template = read(message.templateButtonReplyMessage, "selectedId");
+  const template = read(message.templateButtonReplyMessage, "selectedId", "selectedID");
   if (template) return template;
   const list = message.listResponseMessage;
-  const listId = read(list, "selectedRowId") ??
-    read(isRecord(list) ? list.singleSelectReply : null, "selectedRowId");
+  const listId = read(list, "selectedRowId", "selectedRowID") ??
+    read(isRecord(list) ? list.singleSelectReply : null, "selectedRowId", "selectedRowID");
   if (listId) return listId;
   const interactive = message.interactiveResponseMessage;
   if (isRecord(interactive)) {
-    const native = interactive.nativeFlowResponseMessage;
+    // GO (encoding/json): o oneof não tem tag json, então vem aninhado em
+    // `InteractiveResponseMessage.NativeFlowResponseMessage` (WAWebProtobufsE2E.pb.go).
+    const goOneof = interactive.InteractiveResponseMessage;
+    const native = interactive.nativeFlowResponseMessage ??
+      (isRecord(goOneof) ? goOneof.NativeFlowResponseMessage ?? goOneof.nativeFlowResponseMessage : undefined);
     if (isRecord(native)) {
-      const params = native.paramsJson;
+      const params = native.paramsJson ?? native.paramsJSON;
       if (typeof params === "string" && params) {
         try {
           const parsed = JSON.parse(params) as { id?: unknown; buttonId?: unknown };
@@ -363,6 +384,33 @@ export function awayClientMessageId(contactId: string, dayKey: string): string {
   return `${raw.slice(0, 8)}-${raw.slice(8, 12)}-4${raw.slice(13, 16)}-a${raw.slice(17, 20)}-${raw.slice(20, 32)}`;
 }
 
+/**
+ * PD-79 também nos envios automáticos do webhook (ausência e chatbot L1): carimbo
+ * durável `mark_outbound_post_started` ANTES do POST ao provedor, igual à edge
+ * `message-delivery`. Sem ele, a varredura de `sending` (20261113171400) não teria
+ * como saber se o POST saiu. Devolve `true` quando pode seguir para o provedor:
+ * carimbo gravado, ou RPC ainda inexistente (pré-DDL: PGRST202/42883, mesmo
+ * comportamento da edge). Qualquer outro erro = nada saiu, não envia.
+ */
+export async function markWebhookPostStarted(
+  supabase: EvolutionDbClient,
+  messageId: string,
+  claimToken: string,
+  tag: string,
+): Promise<boolean> {
+  const { error } = await supabase.rpc("mark_outbound_post_started", {
+    p_message_id: messageId,
+    p_claim_token: claimToken,
+  });
+  if (!error) return true;
+  if (error.code === "PGRST202" || error.code === "42883") {
+    console.error(`[${tag}] mark_outbound_post_started indisponível (pré-DDL):`, error.code);
+    return true;
+  }
+  console.error(`[${tag}] mark_outbound_post_started falhou — envio cancelado antes do POST:`, error.code);
+  return false;
+}
+
 /** Terminal sem reenvio para a linha claimada (igual à edge oficial). */
 async function failAwayClaim(supabase: EvolutionDbClient, messageId: string, claimToken: string): Promise<void> {
   const { error } = await supabase.rpc("fail_outbound_message", {
@@ -502,6 +550,10 @@ export async function sendAwayMessageIfNeeded(
     let externalId: string | null = null;
     try {
       const instanceToken = await resolveInstanceToken(supabase, instancia);
+      if (!(await markWebhookPostStarted(supabase, messageId, claimToken, "AWAY"))) {
+        await failAwayClaim(supabase, messageId, claimToken);
+        return;
+      }
       providerPostAttempted = true;
       const resp = await evoFetch(evolutionUrl, evolutionKey, `/message/sendText/${instancia}`, {
         number: telefone,
@@ -761,6 +813,10 @@ async function enviarRespostaDoBot(
     let externalId: string | null = null;
     try {
       const instanceToken = await resolveInstanceToken(supabase, instancia);
+      if (!(await markWebhookPostStarted(supabase, messageId, claimToken, "CHATBOT-L1"))) {
+        await failBotClaim(supabase, messageId, claimToken);
+        return;
+      }
       providerPostAttempted = true;
       const resp = await evoFetch(evolutionUrl, evolutionKey, `/message/sendText/${instancia}`, {
         number: telefone,
@@ -839,6 +895,13 @@ export async function triggerChatbotL1IfNeeded(
     // Portão 2: flag de capacidade. Ausência/erro = desligado.
     if (!await readChatbotL1Flag(supabase)) return;
 
+    // Portão 2b (SL-010 / IA-009 §2.3): pausa DESTA conexão (`ai.bot.<connectionId>`).
+    // Pausa é explícita: linha ausente não pausa nada, então as outras conexões
+    // continuam respondendo — é o aceite do cartão ("pausar uma sem derrubar as
+    // outras"). Fica junto do portão de capacidade porque os dois decidem o mesmo:
+    // se este bot fala agora.
+    if (await isAiBotPaused(params.connectionId)) return;
+
     // Portão 1: a conexão precisa de um fluxo `ai_l1` ATIVO.
     const { data: fluxo, error: fluxoErr } = await supabase.from("chatbot_flows")
       .select("id").eq("whatsapp_connection_id", params.connectionId)
@@ -880,19 +943,93 @@ export async function triggerChatbotL1IfNeeded(
       console.warn("[CHATBOT-L1] edge recusou o gatilho:", resp.status);
       return;
     }
-    const payload = await resp.json().catch(() => null) as { handled?: unknown; response?: unknown } | null;
+    const payload = await resp.json().catch(() => null) as
+      { handled?: unknown; response?: unknown; transfer_to_human?: unknown; transfer_reason?: unknown } | null;
     const resposta = typeof payload?.response === "string" ? payload.response.trim() : "";
-    // Transferência para humano / nada a responder: o atendente assume.
-    if (payload?.handled !== true || resposta.length === 0) return;
 
-    await enviarRespostaDoBot(supabase, {
-      contactId: params.contactId,
-      connectionId: params.connectionId,
-      clientMessageId,
-      texto: resposta,
-    });
+    // IA-107: a recusa do bot (`transfer_to_human`) era descartada aqui e a conversa
+    // seguia sem dono, com o cliente sem ninguém. A transferência roda pelo caminho
+    // oficial (`transfer_conversation`), DEPOIS do texto (o cliente precisa saber que
+    // alguém vai atendê-lo).
+    if (payload?.handled === true && resposta.length > 0) {
+      await enviarRespostaDoBot(supabase, {
+        contactId: params.contactId,
+        connectionId: params.connectionId,
+        clientMessageId,
+        texto: resposta,
+      });
+    }
+    if (payload?.transfer_to_human === true) {
+      const motivo = typeof payload.transfer_reason === "string" ? payload.transfer_reason.trim() : "";
+      await transferirParaHumanoSeObrigatorio(supabase, {
+        contactId: params.contactId,
+        connectionId: params.connectionId,
+        note: motivo.length > 0 ? motivo : null,
+      });
+    }
   } catch (err) {
     console.error("[CHATBOT-L1] erro inesperado no gatilho:", err instanceof Error ? err.message : String(err));
+  }
+}
+
+/**
+ * IA-107 — executa a transferência que o bot pediu (`transfer_to_human: true`).
+ *
+ * Regras, na ordem:
+ *  1. conversa já assumida por atendente não é puxada de volta — quem já está
+ *     com ela continua; o bot desistiu, o humano não.
+ *  2. com fila na regra de roteamento da conexão, vai para essa fila pelo
+ *     `transfer_conversation` (que grava o evento com o motivo do bot);
+ *  3. sem regra de fila, a conversa volta para a espera sem dono (`open`), que é
+ *     o estado "aguardando atendimento" da inbox — melhor que ficar invisível.
+ *
+ * Falha aqui não derruba o webhook: a mensagem recebida já está gravada.
+ */
+async function transferirParaHumanoSeObrigatorio(
+  supabase: EvolutionDbClient,
+  params: { contactId: string; connectionId: string; note: string | null },
+): Promise<void> {
+  const { data: contato, error: contatoErr } = await supabase.from("contacts")
+    .select("assigned_to, conversation_status")
+    .eq("id", params.contactId)
+    .maybeSingle();
+  if (contatoErr) {
+    console.warn("[IA-107] leitura do contato falhou; transferencia nao executada:", contatoErr.message);
+    return;
+  }
+  if (!contato) return;
+  if (contato.assigned_to) return; // ja tem atendente: nao puxar de volta
+
+  const { data: regras, error: regraErr } = await supabase.from("channel_routing_rules")
+    .select("queue_id")
+    .eq("channel_connection_id", params.connectionId)
+    .eq("is_active", true)
+    .limit(1);
+  if (regraErr) {
+    console.warn("[IA-107] leitura da regra de fila falhou:", regraErr.message);
+  }
+  const filaDaRegra = Array.isArray(regras) && regras.length > 0
+    ? (regras[0] as { queue_id?: string | null }).queue_id ?? null
+    : null;
+
+  if (filaDaRegra) {
+    const { error: transfErr } = await supabase.rpc("transfer_conversation", {
+      p_contact_id: params.contactId,
+      p_to_agent_id: null,
+      p_to_queue_id: filaDaRegra,
+      p_note: params.note,
+    });
+    if (transfErr) {
+      console.warn("[IA-107] transfer_conversation falhou:", transfErr.message);
+    }
+    return;
+  }
+
+  const { error: esperaErr } = await supabase.from("contacts")
+    .update({ conversation_status: "open" })
+    .eq("id", params.contactId);
+  if (esperaErr) {
+    console.warn("[IA-107] devolver a conversa para a espera falhou:", esperaErr.message);
   }
 }
 
@@ -942,7 +1079,7 @@ export async function handleOutgoingWhatsAppMessage(
 
   const phone = normalizePhone(bestJid ?? undefined);
   if (!phone || bestJid?.includes('@g.us')) {
-    console.log(`[FROM_ME] Ignored message ${externalId}: unresolved recipient`, { bestJid });
+    console.log(`[FROM_ME] Ignored message ${externalId}: unresolved recipient`, { bestJid: maskJidForLog(bestJid) });
     return;
   }
 
@@ -952,6 +1089,9 @@ export async function handleOutgoingWhatsAppMessage(
   const message = data.message as Record<string, unknown> | undefined;
   const parsed = parseMessageContent(message, data);
   if (parsed.messageType === 'reaction') return;
+  // L-02: resposta a botão/lista vinda do nosso aparelho não é mensagem do
+  // agente; gravá-la poderia herdar o external_id de um texto 'sending'.
+  if (parsed.interactiveReply) return;
   if (!parsed.content && parsed.messageType === 'text') return;
 
   let { mediaUrl } = parsed;
@@ -965,10 +1105,12 @@ export async function handleOutgoingWhatsAppMessage(
     ? new Date((data.messageTimestamp as number) * 1000).toISOString() : new Date().toISOString();
 
   const recentCutoff = new Date(Date.now() - 60_000).toISOString();
+  // Só 'sending' é pendente: linha 'failed' ou resolvida à mão também fica com
+  // external_id NULL e, sem o filtro, roubaria o external_id da mensagem nova.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: pendingMessageInitial, error: pendingMsgError } = await (supabase.from('messages') as any).select('id, manually_resolved_at')
     .eq('contact_id', contact.id).eq('sender', 'agent').eq('message_type', parsed.messageType)
-    .is('external_id', null).gte('created_at', recentCutoff)
+    .eq('status', 'sending').is('external_id', null).gte('created_at', recentCutoff)
     .order('created_at', { ascending: true }).limit(1).maybeSingle();
   let pendingMessage = pendingMessageInitial;
   // 42703 = coluna ainda não existe (pre-DDL): re-query sem manually_resolved_at.
@@ -977,7 +1119,7 @@ export async function handleOutgoingWhatsAppMessage(
     pendingColumnExists = false;
     const { data: fbPending } = await supabase.from('messages').select('id')
       .eq('contact_id', contact.id).eq('sender', 'agent').eq('message_type', parsed.messageType)
-      .is('external_id', null).gte('created_at', recentCutoff)
+      .eq('status', 'sending').is('external_id', null).gte('created_at', recentCutoff)
       .order('created_at', { ascending: true }).limit(1).maybeSingle();
     pendingMessage = fbPending as typeof pendingMessage;
   } else if (pendingMsgError) {
@@ -1016,7 +1158,7 @@ export async function handleIncomingMessage(
   supabase: EvolutionDbClient, instance: string, data: Record<string, unknown>,
   key: { remoteJid?: string; remoteJidAlt?: string; participant?: string; participantAlt?: string; fromMe: boolean; id: string },
   supabaseUrl: string, supabaseServiceKey: string
-) {
+): Promise<InboundResult> {
   const payloadKey = isRecord(data.key) ? data.key : null;
   const bestJid = resolveEventJid(key, payloadKey, data);
 
@@ -1042,12 +1184,12 @@ export async function handleIncomingMessage(
 
   const phone = normalizePhone(bestJid ?? undefined);
   if (!phone || bestJid?.includes('@g.us')) {
-    console.log(`[INCOMING] Ignored message ${key.id}: unresolved sender`, { bestJid });
-    return;
+    console.log(`[INCOMING] Ignored message ${key.id}: unresolved sender`, { bestJid: maskJidForLog(bestJid) });
+    return INBOUND_OK;
   }
   const message = data.message as Record<string, unknown> | undefined;
   const parsed = parseMessageContent(message, data);
-  if (parsed.messageType === 'reaction') return;
+  if (parsed.messageType === 'reaction') return INBOUND_OK;
 
   let { mediaUrl } = parsed;
   let { content } = parsed;
@@ -1063,11 +1205,11 @@ export async function handleIncomingMessage(
   // linha fantasma vazia — mesmo guard que o caminho de saída já tem.
   if (!content && messageType === 'text' && !mediaUrl) {
     console.log(`[INCOMING] Ignored empty message ${key.id}`);
-    return;
+    return INBOUND_OK;
   }
 
   const connection = await getConnectionByInstance(supabase, instance);
-  if (!connection) return;
+  if (!connection) return INBOUND_OK;
 
   if (messageType === 'sticker') {
     mediaUrl = await handleStickerMedia(supabase, instance, data, message, key);
@@ -1088,7 +1230,7 @@ export async function handleIncomingMessage(
   // (ux_messages_dedup, preservando status/conteudo de mensagem apagada).
   // Antes eram 3-5 round-trips sem atomicidade; falha no meio deixava contato
   // sem mensagem ou relink parcial.
-  const { data: txRows, error: txError } = await supabase.rpc('ingest_inbound_message', {
+  const replayArgs: ReplayArgs = {
     p_connection_id: connection.id,
     p_phone: phone,
     p_push_name: (data.pushName as string) || null,
@@ -1097,18 +1239,62 @@ export async function handleIncomingMessage(
     p_media_url: mediaUrl,
     p_external_id: key.id,
     p_created_at: messageCreatedAt,
-  });
+  };
+  const { data: txRows, error: txError } = await supabase.rpc('ingest_inbound_message', replayArgs);
   if (txError) {
-    console.error('[INCOMING] ingest_inbound_message failed:', { code: txError.code, message: txError.message, externalId: key.id, bestJid, phone: phone ? `${phone.substring(0, 6)}***` : null, messageType });
-    return;
+    // Sem telefone/bestJid no log: o identificador fica no hash da dead-letter.
+    console.error('[INCOMING] ingest_inbound_message failed:', { code: txError.code, externalId: key.id, messageType });
+    const kind = classifyIngestFailure(txError.code);
+    const recorded = await recordWebhookFailure(supabase, {
+      externalId: key.id,
+      eventType: 'messages.upsert',
+      instance,
+      errorMessage: txError.message,
+      errorCode: txError.code ?? null,
+      snapshot: buildDeadLetterSnapshot({
+        event: 'messages.upsert',
+        instance,
+        messageId: key.id,
+        fromMe: key.fromMe,
+        messageType,
+        messageTimestamp: data.messageTimestamp,
+      }),
+      replayArgs,
+    });
+    // Sem registro na dead-letter nao ha prova do evento: pede reenvio (503)
+    // mesmo em falha permanente — nada some so com console.error.
+    return { ok: false, retryable: kind === 'transient' || !recorded };
   }
   const tx = (Array.isArray(txRows) ? txRows[0] : txRows) as {
     contact_id: string; contact_name: string | null; assigned_to: string | null; avatar_url: string | null;
     contact_created: boolean; message_id: string | null; outcome: 'inserted' | 'updated' | 'duplicate';
   } | null;
   if (!tx?.contact_id) {
-    console.error('[INCOMING] ingest_inbound_message returned no contact', { externalId: key.id, phone: phone ? `${phone.substring(0, 6)}***` : null });
-    return;
+    console.error('[INCOMING] ingest_inbound_message returned no contact', { externalId: key.id, messageType });
+    // A RPC respondeu sem contato: nao da para dizer que e permanente — pode ser
+    // corrida de conexao. Registra a evidencia e deixa o provedor reenviar.
+    const recorded = await recordWebhookFailure(supabase, {
+      externalId: key.id,
+      eventType: 'messages.upsert',
+      instance,
+      errorMessage: 'ingest_inbound_message nao retornou contato',
+      errorCode: null,
+      snapshot: buildDeadLetterSnapshot({
+        event: 'messages.upsert',
+        instance,
+        messageId: key.id,
+        fromMe: key.fromMe,
+        messageType,
+        messageTimestamp: data.messageTimestamp,
+      }),
+      replayArgs,
+    });
+    if (!recorded) {
+      // A dead-letter tambem falhou: sem prova do evento, o reenvio do
+      // provedor e a unica chance da mensagem.
+      console.error('[INCOMING] dead-letter indisponivel para evento sem contato:', { externalId: key.id });
+    }
+    return { ok: false, retryable: true };
   }
 
   // Avatar fica fora da transacao: chamada externa a Evolution GO.
@@ -1122,7 +1308,7 @@ export async function handleIncomingMessage(
 
   if (tx.outcome === 'duplicate' || !tx.message_id) {
     console.warn(`[INCOMING] Duplicate silently ignored (race condition): ${key.id}`);
-    return;
+    return INBOUND_OK;
   }
 
   // PK-09: carteira por regra no contato que CHEGA. A tela da carteira promete
@@ -1162,7 +1348,9 @@ export async function handleIncomingMessage(
     : interactiveResponseId === TALKX_OPTOUT_BUTTON_ID
     ? TALKX_OPTOUT_BUTTON_ID
     : messageType === 'text' && content
-    ? await resolveOptOutKeyword(supabase, content)
+    // L-02: em resposta de botão/lista a palavra é casada com o id, não com o
+    // rótulo que o cliente tocou (um botão "Sair" de outro fluxo não é opt-out).
+    ? await resolveOptOutKeyword(supabase, interactiveResponseId ?? content)
     : null;
 
   // E57: opt-out automatico por palavra-chave (gateado por campanha recente 30 dias)
@@ -1297,6 +1485,7 @@ export async function handleIncomingMessage(
       }, supabaseUrl);
     }
   }
+  return INBOUND_OK;
 }
 
 /**
@@ -1409,12 +1598,52 @@ export async function handleStickerMedia(
 }
 
 // deno-lint-ignore no-explicit-any
+/**
+ * Grava `failed` SOMENTE se a linha ainda estiver em `processing`.
+ *
+ * Antes isto era um `update` cru: a Edge ja tinha gravado o estado real (por
+ * exemplo `unavailable`, quando nenhum provedor tem credencial utilizavel) e o
+ * webhook o sobrescrevia com `failed` — que a trava do IA-124 considera
+ * reivindicavel. Resultado em producao (14/11 -> 02/12): a mesma mensagem era
+ * reivindicada em cada evento seguinte e a chamada recusada era paga de novo,
+ * ~600 vezes por dia, 5.331 no total, com zero transcricoes.
+ *
+ * O `eq('transcription_status', 'processing')` preserva qualquer estado terminal
+ * que a Edge tenha escrito e mantem o `failed` para o caso em que a Edge nao
+ * chegou a gravar nada (erro de rede, 5xx sem corpo, timeout do fetch).
+ */
+async function marcarFalhaSemApagarTerminal(
+  supabase: EvolutionDbClient,
+  messageId: string,
+): Promise<void> {
+  await supabase
+    .from('messages')
+    .update({ transcription_status: 'failed' })
+    .eq('id', messageId)
+    .eq('transcription_status', 'processing');
+}
+
 export async function handleAudioTranscription(supabase: EvolutionDbClient, _contactId: string, messageId: string, mediaUrl: string, supabaseUrl: string, supabaseServiceKey: string) {
   const { data: globalSetting } = await supabase.from('global_settings')
     .select('value').eq('key', 'auto_transcription_enabled').maybeSingle();
   if (globalSetting?.value === 'false') return;
 
-  await supabase.from('messages').update({ transcription_status: 'processing' }).eq('id', messageId);
+  // IA-124 — trava atômica antes de pagar o provedor. Só reivindica a mensagem
+  // que ainda não tem texto e não está em andamento: 'pending' (DEFAULT da coluna),
+  // NULL ou 'failed'. Um evento 'updated' ou uma reentrega concorrente enquanto a
+  // 1ª transcrição está em 'processing' (ou já 'completed') devolve 0 linhas e
+  // NÃO chama a Edge de novo. Erro na trava também não chama: sem trava, sem gasto.
+  const { data: claimed, error: claimErr } = await supabase.from('messages')
+    .update({ transcription_status: 'processing' })
+    .eq('id', messageId)
+    .is('transcription', null)
+    .or('transcription_status.is.null,transcription_status.in.(pending,failed)')
+    .select('id');
+  if (claimErr) {
+    console.warn('[evolution-webhook] trava da transcrição falhou; Edge não chamada', { messageId, error: claimErr.message });
+    return;
+  }
+  if (!Array.isArray(claimed) || claimed.length === 0) return;
 
   try {
     const response = await fetch(`${supabaseUrl}/functions/v1/ai-transcribe-audio`, {
@@ -1434,12 +1663,12 @@ export async function handleAudioTranscription(supabase: EvolutionDbClient, _con
       if (text) {
         await supabase.from('messages').update({ transcription: text, transcription_status: 'completed' }).eq('id', messageId);
       } else {
-        await supabase.from('messages').update({ transcription_status: 'failed' }).eq('id', messageId);
+        await marcarFalhaSemApagarTerminal(supabase, messageId);
       }
     } else {
-      await supabase.from('messages').update({ transcription_status: 'failed' }).eq('id', messageId);
+      await marcarFalhaSemApagarTerminal(supabase, messageId);
     }
   } catch {
-    await supabase.from('messages').update({ transcription_status: 'failed' }).eq('id', messageId);
+    await marcarFalhaSemApagarTerminal(supabase, messageId);
   }
 }

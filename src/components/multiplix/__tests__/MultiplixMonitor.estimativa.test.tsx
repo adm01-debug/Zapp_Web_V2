@@ -31,6 +31,12 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
+// EVO-3: a Sala de retornos passou a usar `useMyWorkItems` (exige AuthProvider).
+// O botao de criar tarefa tem teste proprio; aqui basta um stub que nao puxe o auth.
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
+
 import { MultiplixMonitor } from '@/components/multiplix/MultiplixMonitor';
 
 const DISPATCH = {
@@ -71,6 +77,11 @@ function renderMonitor() {
 beforeEach(() => {
   invoke.mockReset();
 });
+// EVO-3: a Sala de retornos usa `useMyWorkItems`, que exige AuthProvider.
+// O botao de criar tarefa tem teste proprio; aqui basta um stub sem auth.
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
 
 describe('MultiplixMonitor — estimativa do disparo (F50)', () => {
   it('mostra mensagens (aptos x blocos), versoes de roteiro e caracteres de voz vindos da edge', async () => {

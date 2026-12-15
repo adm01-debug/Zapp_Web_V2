@@ -2,9 +2,9 @@
 
 > Gerado em 2026-09-08 · Commit base: `80f139c6` · Graphify: 12.097 nodes
 >
-> **⚠️ Correções pendentes (auditoria de 2026-09-29):** `TalkXSegmentBuilder.tsx` e
-> `TalkXCampaignReport.tsx` citados abaixo **não existem** (builder é inline em `TalkXSegments.tsx`;
-> `completed/cancelled` abrem o Monitor). `TalkXCampaignPaused.tsx` (TL-075) **passou a existir** e já está
+> **⚠️ Correções pendentes (auditoria de 2026-09-29):** `TalkXSegmentBuilder.tsx` citado abaixo
+> **não existe** (builder é inline em `TalkXSegments.tsx`). `TalkXCampaignReport.tsx` existe em `report/` e está
+> ligado em `TalkXView.tsx`: `completed` abre o relatório (`?screen=report`); `cancelled` abre o Monitor. `TalkXCampaignPaused.tsx` (TL-075) **passou a existir** e já está
 > ligado em `TalkXView.tsx`: `paused` abre a tela própria (antes abria `TalkXCampaignRunning`). "Lidas/`read_at` E87 ✅" e "Tempo médio E88 ✅"
 > são falsos (`read_at` não existe). "E94 ✅ via `ContactImportDialog`": arquivo apagado em `ef300d1`. "E97 ✅": há
 > 11 `AlertDialog` diretos. "Ajuda não implementada": `TalkXHelp` existe (Dialog estático). O diagrama de estados
@@ -70,6 +70,22 @@ graph TD
 | Fila por segmento | `talkx_campaign_segments` | E75 |
 | Insights / IA | heurísticas reais (rótulo "Insights"); IA só com flag | **E92 ✅** |
 | **NÃO implementar** | Homens/Mulheres, RFM, "+32% engajamento", "Média de 8.1k" | — |
+
+---
+
+## RPCs sem chamador (C8, 2026-12-09) — não religar
+
+Existem no banco, estão documentadas e **ficam sem chamador, sem drop**. Cada uma tem a versão integrada ao lado.
+
+| RPC / tabela | Substituída por | Regra |
+|---|---|---|
+| `talkx_campaign_send_payload` | helper TS `supabase/functions/_shared/talkx-interactive-send.ts`, usado em `talkx-send/process-recipient.ts:516-518` e `:683` | Espelho SQL (teste/diagnóstico). O envio real usa o TS; se divergirem, **vale o TS**. Não ligar as duas. |
+| `talkx_increment_delivered` | `record_talkx_recipient_receipt(p_external_id, p_connection_id, p_event)` | Entrega conta uma vez por destinatário, junto do recibo, na mesma transação. Único caminho que altera `talkx_campaigns.delivered_count`. Chamar a antiga por fora duplica a entrega (não é idempotente). |
+| `talkx_template_library_kpis` | `talkx_template_library_stats(p_days, p_top)` (X091) | A antiga usa média simples de taxas por campanha, sem base mínima (F08: ranking só com 50+ enviados) e janela fixa de 90 dias. |
+| `talkx_template_metrics` | `talkx_template_stats(p_template_id, p_from, p_to)` (X091) | Entrega e duração são métricas da campanha (`talkx_campaign_report`), não do template. Taxa de entrega no cartão do template = estender `talkx_template_stats`, não religar esta. |
+| `campaign_ab_variants` (tabela) | `talkx_template_variants` + `talkx_campaigns.ab_*`, `decide_talkx_ab_winner`, `set_talkx_campaign_ab` | Legado do módulo antigo de campanhas (FK para `public.campaigns`). |
+
+`talkx_ai_requests` **não** é órfã: a edge `talkx-ai` usa o nome por constante (`TABELA_TRILHA`, `supabase/functions/talkx-ai/index.ts:44`), o que o detector de órfãos por texto não enxerga.
 
 ---
 

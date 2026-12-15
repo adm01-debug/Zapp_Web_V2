@@ -85,3 +85,33 @@ describe('sidebarSections — migração do localStorage (etapa 44)', () => {
     expect(DEFAULT_OPEN_SECTIONS).toContain('delivery');
   });
 });
+
+// Seções restauradas em 2026-11-12 (Memória da conversa e Atendimento): valores
+// conhecidos que começam recolhidos — não entram no default aberto.
+describe('sidebarSections — memoria e atendimento (2026-11-12)', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('memoria e atendimento são conhecidas e persistem ao reabrir', () => {
+    saveSidebarState(['memoria', 'atendimento']);
+    expect(getStoredSidebarState()).toEqual(['memoria', 'atendimento']);
+  });
+
+  it('começam recolhidas: ficam fora do default aberto', () => {
+    expect(DEFAULT_OPEN_SECTIONS).not.toContain('memoria');
+    expect(DEFAULT_OPEN_SECTIONS).not.toContain('atendimento');
+  });
+});
+
+// Campos personalizados (2026-12-01): valor conhecido que começa recolhido.
+describe('sidebarSections — campos (2026-12-01)', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('campos é conhecida e persiste ao reabrir', () => {
+    saveSidebarState(['professional', 'campos']);
+    expect(getStoredSidebarState()).toEqual(['professional', 'campos']);
+  });
+
+  it('começa recolhida: fica fora do default aberto', () => {
+    expect(DEFAULT_OPEN_SECTIONS).not.toContain('campos');
+  });
+});

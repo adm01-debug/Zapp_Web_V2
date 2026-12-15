@@ -1,0 +1,50 @@
+# docs:
+#   gatilho: PR para main, push em main e execução manual.
+#   prova: Contratos estáticos e suites locais de automação em fixtures isoladas.
+#   falha: O job falha; nenhum patch, commit, publicação ou deploy é executado.
+#   avisa: O check fica vermelho no GitHub para o autor da PR e mantenedores.
+name: Automação local
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: automation-local-${{ github.workflow }}-${{ github.ref }}
+  # E98: cancelar em PR e desejavel; em push para a main mataria guarda vivo no meio.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# E97: sem `-u` e `pipefail`, um `run:` multi-linha segue depois do primeiro comando que
+# falha e o gate passa sem ter testado nada.
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+jobs:
+  contracts:
+    name: Contratos da automação local
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout sem credenciais persistentes
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Garante ripgrep para o inventario de repo
+        run: command -v rg || sudo apt-get install -y ripgrep
+      - name: Valida perfis, aliases e encadeamentos
+        run: node scripts/automation.mjs doctor --static
+      - name: Executa suites registradas de automação
+        run: node scripts/automation.mjs test
+      - name: Suites explícitas para o inventário de CI existente
+        run: node --test --test-concurrency=1 scripts/automation.unit.mjs scripts/graphify-local.unit.mjs scripts/db-audit/talkx-kit-usage.test.mjs scripts/inventario/gerar-repo.unit.mjs

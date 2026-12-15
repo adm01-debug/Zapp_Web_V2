@@ -12,9 +12,10 @@ import React from 'react';
  *
  * O que estes testes provam, no DOM renderizado (não em mock do componente):
  *  - o cartão é um botão com nome acessível e `tabIndex=0` (alcançável por Tab);
- *  - `Enter` e `Espaço` abrem o documento (`window.open` espiado) e o `Espaço` não rola a conversa;
+ *  - `Enter` e `Espaço` abrem o visualizador interno (`MediaPreviewDialog`, ARQ-NP3 — política D2:
+ *    arquivo só dentro do ZAPP, nunca `window.open` em nova aba) e o `Espaço` não rola a conversa;
  *  - a tecla de um botão INTERNO (Baixar) não abre o documento junto — sem isso, o `keydown`
- *    subiria até o contêiner e um `Enter` no Baixar abriria a aba além de baixar;
+ *    subiria até o contêiner e um `Enter` no Baixar abriria o visualizador além de baixar;
  *  - o quadro do vídeo abre a tela cheia pelo `Enter`, e com erro de carregamento deixa de ser
  *    botão (não fica um botão inerte na ordem de tabulação).
  */
@@ -78,6 +79,13 @@ vi.mock('@/components/ui/tooltip', () => ({
   TooltipContent: ({ children }: React.PropsWithChildren) => React.createElement('div', null, children),
 }));
 
+// ARQ-NP3: o visualizador interno é testado à parte (MediaPreviewDialog.test.tsx); aqui só
+// verificamos que o cartão do documento o abre (open=true, item correto), com um dublê simples.
+vi.mock('../media-gallery/MediaPreviewDialog', () => ({
+  MediaPreviewDialog: ({ open, item }: { open: boolean; item: { filename: string } | null }) =>
+    open ? React.createElement('div', { role: 'dialog', 'aria-label': `Visualizar ${item?.filename ?? ''}` }) : null,
+}));
+
 import { DocumentPreview, VideoPreview } from '../MediaPreview';
 
 function renderDocumento() {
@@ -100,7 +108,7 @@ describe('U2 — documento do balão abre pelo teclado', () => {
     expect(cartao.getAttribute('class')).toContain('focus-visible:ring-2');
   });
 
-  it('Enter no cartão abre o documento em nova aba', () => {
+  it('Enter no cartão abre o visualizador interno (não window.open)', async () => {
     const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
     renderDocumento();
 
@@ -109,12 +117,12 @@ describe('U2 — documento do balão abre pelo teclado', () => {
     expect(document.activeElement).toBe(cartao);
     fireEvent.keyDown(cartao, { key: 'Enter' });
 
-    expect(abrir).toHaveBeenCalledWith('https://cdn.test/contrato.pdf', '_blank', 'noopener,noreferrer');
+    expect(await screen.findByRole('dialog', { name: 'Visualizar contrato.pdf' })).toBeInTheDocument();
+    expect(abrir).not.toHaveBeenCalled();
     abrir.mockRestore();
   });
 
-  it('Espaço abre o documento e o preventDefault evita rolar a conversa', () => {
-    const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
+  it('Espaço abre o visualizador interno e o preventDefault evita rolar a conversa', async () => {
     renderDocumento();
 
     const cartao = screen.getByRole('button', { name: 'Abrir documento contrato.pdf' });
@@ -122,19 +130,16 @@ describe('U2 — documento do balão abre pelo teclado', () => {
     const naoConsumido = fireEvent.keyDown(cartao, { key: ' ' });
 
     expect(naoConsumido).toBe(false);
-    expect(abrir).toHaveBeenCalledTimes(1);
-    abrir.mockRestore();
+    expect(await screen.findByRole('dialog', { name: 'Visualizar contrato.pdf' })).toBeInTheDocument();
   });
 
-  it('tecla no botão Baixar não abre o documento junto', () => {
-    const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
+  it('tecla no botão Baixar não abre o visualizador junto', () => {
     renderDocumento();
 
     const baixar = screen.getByRole('button', { name: 'Baixar contrato.pdf' });
     fireEvent.keyDown(baixar, { key: 'Enter' });
 
-    expect(abrir).not.toHaveBeenCalled();
-    abrir.mockRestore();
+    expect(screen.queryByRole('dialog', { name: 'Visualizar contrato.pdf' })).not.toBeInTheDocument();
   });
 });
 

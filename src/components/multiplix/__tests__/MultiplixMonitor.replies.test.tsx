@@ -12,6 +12,8 @@ const h = vi.hoisted(() => ({
   invoke: vi.fn(),
   contacts: [] as { id: string; phone: string }[],
   openContactChat: vi.fn(),
+  create: vi.fn(),
+  isCreating: false,
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -35,6 +37,12 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 vi.mock('@/components/catalog/useSendProduct', () => ({ openContactChat: h.openContactChat }));
+
+// EVO-3: a Sala de retornos passou a usar `useMyWorkItems` (exige AuthProvider).
+// O botao de criar tarefa tem teste proprio; aqui basta um stub que nao puxe o auth.
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: h.create, isCreating: h.isCreating }),
+}));
 
 // Hook de retornos e invokeMultiplixDispatch ficam REAIS; so os demais hooks do monitor sao stub.
 vi.mock('@/hooks/integrations/useMultiplixDispatches', async (importOriginal) => ({
@@ -73,6 +81,8 @@ function renderMonitor() {
 beforeEach(() => {
   h.invoke.mockReset();
   h.openContactChat.mockReset();
+  h.create.mockReset();
+  h.isCreating = false;
   h.contacts = [];
 });
 
@@ -148,5 +158,47 @@ describe('MultiplixMonitor — Sala de retornos (F84)', () => {
     renderMonitor();
     expect(await screen.findByText('Carregando retornos…')).toBeInTheDocument();
     expect(screen.queryByText('Nenhum retorno neste disparo ainda')).toBeNull();
+  });
+
+  it('EVO-3: criar tarefa do retorno leva a empresa, o contato e a prioridade alta', async () => {
+    h.contacts = [{ id: 'c-alfa', phone: '+5511999990001' }];
+    h.invoke.mockResolvedValue(statusBody([
+      row({ recipient_id: 'r1', company_name: 'Alfa', destino_e164: '+5511999990001', replied_at: '2026-10-10T12:00:00Z', reply_attribution: 'linked' }),
+    ]));
+
+    renderMonitor();
+    const linha = await screen.findByTestId('reply-row');
+    fireEvent.click(within(linha).getByRole('button', { name: /criar tarefa de retorno para Alfa/i }));
+
+    expect(h.create).toHaveBeenCalledTimes(1);
+    expect(h.create).toHaveBeenCalledWith(expect.objectContaining({
+      title: 'Retornar para Alfa',
+      contactId: 'c-alfa',
+      priority: 'high',
+      status: 'todo',
+    }));
+  });
+
+  it('EVO-3: retorno sem contato unico nao oferece criar tarefa', async () => {
+    h.contacts = [];
+    h.invoke.mockResolvedValue(statusBody([
+      row({ recipient_id: 'r1', company_name: 'Alfa', replied_at: '2026-10-10T12:00:00Z', reply_attribution: 'inferred' }),
+    ]));
+
+    renderMonitor();
+    const linha = await screen.findByTestId('reply-row');
+    expect(within(linha).queryByRole('button', { name: /criar tarefa/i })).toBeNull();
+  });
+
+  it('EVO-3: botao de criar tarefa fica travado enquanto a criacao roda', async () => {
+    h.contacts = [{ id: 'c-alfa', phone: '+5511999990001' }];
+    h.isCreating = true;
+    h.invoke.mockResolvedValue(statusBody([
+      row({ recipient_id: 'r1', company_name: 'Alfa', destino_e164: '+5511999990001', replied_at: '2026-10-10T12:00:00Z', reply_attribution: 'linked' }),
+    ]));
+
+    renderMonitor();
+    const linha = await screen.findByTestId('reply-row');
+    expect(within(linha).getByRole('button', { name: /criar tarefa de retorno para Alfa/i })).toBeDisabled();
   });
 });

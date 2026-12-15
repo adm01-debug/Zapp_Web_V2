@@ -175,6 +175,7 @@ describe('useTeamMemberDetails — colegas via RPC segura get_team_profiles', ()
     expect(f.from).not.toHaveBeenCalled();
     expect(result.current.memberProfile).toEqual({
       id: 'p-2',
+      user_id: 'u-2',
       name: 'Bruno Lima',
       email: 'bruno@promo.test',
       phone: null,
@@ -195,6 +196,8 @@ describe('useTeamMemberDetails — colegas via RPC segura get_team_profiles', ()
     expect(f.from).not.toHaveBeenCalled();
     // Ordem da lista preservada e o perfil de fora da conversa (p-9) descartado.
     expect(members.map((m) => m.id)).toEqual(['p-1', 'p-2']);
+    // F73: o auth user id segue junto — é a chave do mapa de presença.
+    expect(members.map((m) => m.user_id)).toEqual(['u-1', 'u-2']);
   });
 
   it('preserva os campos da RPC e devolve birthday null para quem não tem cadastro', () => {

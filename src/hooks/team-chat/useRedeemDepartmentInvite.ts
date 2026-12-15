@@ -26,9 +26,8 @@ import { queryKeys } from './queryKeys';
  * que a CRIAÇÃO gravava na tabela legada `department_invites` enquanto o ACEITE
  * (esta RPC) lê `department_invitations`. Fechado em 01/11/2026: a criação passou
  * a usar a RPC `create_department_invite`, que grava em `department_invitations`.
- * A montagem no bloqueio "Conteúdo Protegido" do
- * `TeamChatPanel` é de outra PR (ver `EnterDepartmentByCode` + corpo da PR,
- * dependência da PR1987 que detém o painel).
+ * Quem chama é o `EnterDepartmentByCode`, montado no bloqueio "Conteúdo
+ * Protegido" do `TeamChatPanel` (C-03).
  */
 export const REDEEM_INVITE_ERROR_MESSAGES: Record<string, string> = {
   invalid_or_expired_code: 'Código inválido ou expirado',

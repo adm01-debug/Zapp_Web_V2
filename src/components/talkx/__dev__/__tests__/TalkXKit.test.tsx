@@ -112,7 +112,7 @@ describe('boundary respeita o estado forçado (X055)', () => {
     return render(
       <TalkXQueryBoundary
         query={saudavel}
-        entity="campanhas"
+        entity="as campanhas"
         onRetry={vi.fn()}
         skeleton={<div>esqueleto</div>}
         isEmpty={false}

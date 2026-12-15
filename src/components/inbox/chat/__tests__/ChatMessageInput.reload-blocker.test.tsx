@@ -3,6 +3,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { ChatMessageInput } from '../ChatMessageInput';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+// E02: o compositor consulta a janela de manutencao do WhatsApp via react-query.
+// Este arquivo testa o bloqueio de recarga; a janela fica inativa (sem rede) e o
+// QueryClient evita que o hook derrube a montagem.
+const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 import { haBloqueioRecarga } from '@/lib/reload-blockers';
 
 // Ferramentas decorativas do campo (anexo/atalhos/catalogo) puxam AuthProvider e
@@ -52,9 +58,11 @@ function Harness({ inicial = '', ...overrides }: { inicial?: string } & Partial<
     ...overrides,
   };
   return (
-    <TooltipProvider>
-      <ChatMessageInput {...props} />
-    </TooltipProvider>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <ChatMessageInput {...props} />
+      </TooltipProvider>
+    </QueryClientProvider>
   );
 }
 

@@ -18,7 +18,7 @@ import { summarizePlaywrightResult } from './results.mjs';
 import { collectPlaywrightInventory } from './collection.mjs';
 import { createTlsMaterial, preflightTlsTools, tlsEnvironment, tlsMounts, installDriverTlsTrust, TLS_ORIGIN, TLS_PUBLIC } from './tls.mjs';
 import { CATALOG_EXECUTOR_OPTIONS, PROVIDER_CATALOG_SQL, parseCatalog, parseProviderDiagnostic } from './provider-diagnostics.mjs';
-import { restoreRoutineOwnership } from './routine-ownership.mjs';
+import { OWNERSHIP_ROUTINES, restoreRoutineOwnership } from './routine-ownership.mjs';
 import { QR_SEED_PATH, validateQrSeedProof } from './qr-contract.mjs';
 import { prepareCompilationNetwork } from './compilation-network.mjs';
 import { pullPinnedImage } from './pull-image.mjs';
@@ -448,7 +448,10 @@ export async function runLogin({ outputDirectory, command = spawnSync, scope = '
     const bunPath = realpathSync(required(execute('which', ['bun']), 'bun-unavailable'));
     if (!statSync(bunPath).isFile() || !existsSync(path.join(ROOT, 'node_modules/@playwright/test/package.json'))) throw new Error('dependencies-not-installed');
     const playwrightVersion = JSON.parse(readFileSync(path.join(ROOT, 'node_modules/@playwright/test/package.json'), 'utf8')).version;
-    if (playwrightVersion !== '1.64.1') throw new Error('playwright-image-version-mismatch');
+    // A versao instalada tem de casar com a tag do driver pinado em images.lock.json.
+    // Derivar do lock evita mais um pin literal divergindo a cada bump do Playwright.
+    const expectedPlaywrightVersion = images.driver.match(/playwright:v([^-]+)-/)?.[1];
+    if (playwrightVersion !== expectedPlaywrightVersion) throw new Error('playwright-image-version-mismatch');
     if (ORIGIN !== TLS_ORIGIN) throw new Error('tls-origin-mismatch');
     const tlsTools = preflightTlsTools({ directory: path.join(runRoot, 'tls-tools'), command: execute });
     mountTargets.push(...prepareMountTargets(ROOT, [
@@ -638,6 +641,18 @@ export async function runLogin({ outputDirectory, command = spawnSync, scope = '
         volumeName: databaseVolume.source, networkNamespace: network.network_namespace, allowedWritableSources: writable });
       if (!routineOwnership.confirmed) {
         console.error('[ownership] reason:', routineOwnership.reason);
+        // O motivo sozinho nao diz QUAL rotina reprovou: o hash observado ia so para
+        // routine-ownership.json (artefato), e sem baixar o artefato ninguem conseguia
+        // diagnosticar (foi o caso de 01-02/12/2026, grupo authenticated inteiro parado).
+        // `before` e emitido pelo SQL ANTES do DO que levanta a excecao, entao existe
+        // mesmo em sql-process-failed. Hash de definicao nao e segredo.
+        for (const [index, row] of (routineOwnership.before ?? []).entries()) {
+          const esperado = OWNERSHIP_ROUTINES[index];
+          const bate = row.definition_sha256 === esperado.definition_sha256;
+          if (bate && row.security_definer === true && (row.owner === 'postgres' || row.owner === 'supabase_admin')) continue;
+          console.error(`[ownership] ${esperado.signature} owner=${row.owner} secdef=${row.security_definer} `
+            + `hash=${bate ? 'ok' : `${row.definition_sha256} (esperado ${esperado.definition_sha256})`}`);
+        }
         throw new Error('routine-ownership-failed');
       }
     }

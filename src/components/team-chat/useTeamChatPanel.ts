@@ -4,9 +4,14 @@ import { useAuth } from '@/hooks/auth/useAuth';
 import { useTextToSpeech } from '@/hooks/communication/useTextToSpeech';
 import { useUserSettings } from '@/hooks/system/useUserSettings';
 import { useSendTeamMessage, useDeleteTeamMessage, useEditTeamMessage, useToggleMuteConversation, TeamMessage, TeamConversation } from '@/hooks/chat/useTeamChat';
-import { useRenameConversation, useRemoveConversationMember, useLeaveConversation, useDeleteConversation } from '@/hooks/team-chat/useTeamChatMutations';
+import { useRenameConversation, useRemoveConversationMember, useSetTeamMemberRole, useLeaveConversation, useDeleteConversation, useSetTeamMemberFlags } from '@/hooks/team-chat/useTeamChatMutations';
 import { useTeamMessages, type TeamMessageEvent } from '@/hooks/team-chat/useTeamMessages';
 import { useTeamMessageReactions } from '@/hooks/team-chat/useTeamMessageReactions';
+import { useTeamTyping } from '@/hooks/team-chat/useTeamTyping';
+import {
+  useTeamMessageSearch,
+  TEAM_MESSAGE_SEARCH_MIN_CHARS,
+} from '@/hooks/team-chat/useTeamMessageSearch';
 // eslint-disable-next-line no-restricted-imports
 import { supabase } from '@/integrations/supabase/client';
 import { uploadTeamMedia, TEAM_CHAT_FILES_BUCKET } from '@/hooks/team-chat/uploadTeamMedia';
@@ -14,9 +19,8 @@ import { toast } from 'sonner';
 
 const log = getLogger('TeamChatPanel');
 
-/** Mínimo de caracteres para a busca ir ao servidor, e teto de linhas que a RPC devolve. */
-const MIN_SEARCH_CHARS = 2;
-const SEARCH_LIMIT = 100;
+/** Mínimo de caracteres para a busca ir ao servidor, (o teto de linhas da RPC vive no hook). */
+const MIN_SEARCH_CHARS = TEAM_MESSAGE_SEARCH_MIN_CHARS;
 
 function useDebounce<T>(value: T, delay: number): T {
   const [debounced, setDebounced] = useState<T>(value);
@@ -54,6 +58,22 @@ export function resolveAudioUploadFormat(blob: Blob): { extension: string; conte
 export function useTeamChatPanel(conversation: TeamConversation) {
   const { profile } = useAuth();
   const [text, setText] = useState('');
+  // F85: o hook do "digitando" existia e era testado, mas ninguém o usava — o
+  // grupo nunca mostrava quem estava escrevendo. Aqui ele passa a transmitir de
+  // verdade: `sendTyping` é chamado só quando o campo cruza a fronteira
+  // vazio ↔ com texto (o throttle de 2 s do hook cuida das teclas seguintes).
+  const { typingLabel, sendTyping } = useTeamTyping(
+    conversation.id,
+    profile?.id ?? null,
+    profile?.name ?? '',
+  );
+  const estavaDigitandoRef = useRef(false);
+  useEffect(() => {
+    const digitando = text.trim().length > 0;
+    if (digitando === estavaDigitandoRef.current) return;
+    estavaDigitandoRef.current = digitando;
+    sendTyping(digitando);
+  }, [text, sendTyping]);
   const [replyTo, setReplyTo] = useState<TeamMessage | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editText, setEditText] = useState('');
@@ -64,6 +84,8 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   const [isRecordingAudio, setIsRecordingAudio] = useState(false);
   const [showScrollDown, setShowScrollDown] = useState(false);
   const [showStats, setShowStats] = useState(false);
+  // Arquivos da Equipe: painel dos anexos da conversa (useTeamFiles).
+  const [showFiles, setShowFiles] = useState(false);
   const [showTransferDialog, setShowTransferDialog] = useState(false);
   const [olderMessages, setOlderMessages] = useState<TeamMessage[]>([]);
   const [oldestCursor, setOldestCursor] = useState<{ createdAt: string; id: string } | null>(null);
@@ -112,8 +134,10 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   const muteMutation = useToggleMuteConversation();
   const renameConvMutation = useRenameConversation();
   const removeMemberMutation = useRemoveConversationMember();
+  const setMemberRoleMutation = useSetTeamMemberRole();
   const leaveMutation = useLeaveConversation();
   const deleteConvMutation = useDeleteConversation();
+  const flagsMutation = useSetTeamMemberFlags();
   const reactions = useTeamMessageReactions(conversation.id);
 
   const { settings, isLoading: settingsLoading } = useUserSettings();
@@ -142,6 +166,20 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   const isGroupCreator = useMemo(() => {
     return !!(profile?.id && conversation.created_by === profile.id);
   }, [profile, conversation.created_by]);
+
+  // A RPC remove_team_member aceita dono (member_role) OU criador. Quem virou dono
+  // pela promoção do leave_team_group não é o created_by e precisa remover membros.
+  const canManageMembers = useMemo(() => {
+    if (isGroupCreator) return true;
+    const me = conversation.members?.find(m => m.profile_id === profile?.id);
+    return me?.member_role === 'owner';
+  }, [isGroupCreator, conversation.members, profile?.id]);
+
+  // A RPC transfer_team_conversation_ownership só aceita grupo e exige criador/
+  // dono ou admin/supervisor; o criador precisa dela para poder sair do grupo.
+  const canTransferOwnership = conversation.type === 'group' && (isGroupCreator || canTransfer);
+  const conversationPinned = !!conversation.pinned_by_me;
+  const conversationArchived = !!conversation.archived_by_me;
 
   const ttsOptions = useMemo(() => ({
     initialVoiceId: settingsLoading ? undefined : settings.tts_voice_id,
@@ -255,92 +293,22 @@ export function useTeamChatPanel(conversation: TeamConversation) {
 
   const debouncedSearchQuery = useDebounce(searchQuery, 400);
 
-  // SL-082 (F69) — a busca filtrava SÓ o que já estava carregado (as mensagens
-  // mais novas + as páginas abertas): um termo que existia numa mensagem antiga
-  // nunca era achado, e o contador contava só o subconjunto local. Agora o termo
-  // vai ao servidor pela RPC `search_team_messages` (que varre a conversa
-  // inteira) e a lista exibida durante a busca é o resultado dela.
+  // SL-082 (F69) / SL-016 -- a busca deixou de filtrar so a janela carregada: o
+  // termo vai ao servidor pela RPC `search_team_messages`. A consulta, o recorte
+  // preso a termo+conversa, o erro separado de "nao achou" e o retry ja existiam
+  // prontos em `useTeamMessageSearch`, que ficou sem consumidor (C-04) enquanto o
+  // painel mantinha uma copia inline da mesma logica. Uma fonte so: o hook.
   const searchTerm = debouncedSearchQuery.trim();
-  // O recorte salvo carrega a CONVERSA a que pertence, não só o termo: o painel é
-  // o MESMO componente quando o atendente troca de conversa (não tem `key`) e o
-  // termo digitado continua, então um registro só vale para a tela se a conversa
-  // e o termo atuais forem os que o produziram.
-  const [serverSearch, setServerSearch] = useState<{ conversationId: string; term: string; results: TeamMessage[] } | null>(null);
-  // SL-082 (refazer) — a falha da RPC ficava guardada como `results: []`, ou seja,
-  // o mesmo estado de "a busca não achou nada": a tela anunciava "Nenhuma
-  // mensagem encontrada" quando na verdade o servidor falhou. O erro é um estado
-  // SEPARADO (e preso ao termo que o produziu), para a tela poder dizer a verdade.
-  // A falha também é presa à conversa que a produziu: com o mesmo termo digitado,
-  // a falha da conversa A não pode aparecer na conversa B enquanto a busca de B
-  // ainda estava em voo.
-  const [serverSearchError, setServerSearchError] = useState<{ conversationId: string; term: string; message: string } | null>(null);
 
-  // Tentar de novo: refaz a consulta do MESMO termo.
-  const [retryCount, setRetryCount] = useState(0);
+  const buscaServidor = useTeamMessageSearch(
+    conversation.id,
+    searchTerm,
+    searchTerm.length >= MIN_SEARCH_CHARS,
+  );
 
-  useEffect(() => {
-    if (!searchTerm || searchTerm.length < MIN_SEARCH_CHARS) return;
-    // A conversa da requisição é lida aqui, ao disparar: é ela, junto com o termo,
-    // que diz se a resposta ainda interessa ao que está na tela.
-    const conversationId = conversation.id;
-    let cancelado = false;
-    void (async () => {
-      const { data, error } = await supabase.rpc('search_team_messages', {
-        p_conversation_id: conversationId,
-        p_query: searchTerm,
-        p_limit: SEARCH_LIMIT,
-      });
-      if (cancelado) return;
-      if (error) {
-        log.error('Erro ao buscar mensagens no servidor', error);
-        // Nada de `results: []` aqui: lista vazia é resultado de busca legítimo,
-        // falha do servidor não. Limpar o resultado anterior evita que ele seja
-        // exibido como se fosse a resposta deste termo.
-        setServerSearch(null);
-        setServerSearchError({ conversationId, term: searchTerm, message: 'Não foi possível buscar as mensagens. Tente novamente.' });
-        return;
-      }
-      // Busca que deu certo limpa o erro anterior: o painel é o MESMO componente
-      // quando o atendente troca de conversa (o termo digitado continua), então o
-      // aviso de falha não pode ficar na tela por cima do resultado que chegou.
-      setServerSearchError(null);
-      // A RPC devolve o recorte de busca (id, remetente, conteúdo, data): o
-      // TeamMessageItem compõe a linha a partir daqui, sem mídia/recibo — a
-      // mensagem de resultado é texto puro.
-      const rows = (data ?? []) as {
-        id: string; sender_id: string; content: string; created_at: string; sender_name: string | null;
-      }[];
-      setServerSearch({
-        conversationId,
-        term: searchTerm,
-        results: rows.map(row => ({
-          id: row.id,
-          conversation_id: conversationId,
-          sender_id: row.sender_id,
-          content: row.content,
-          message_type: 'text',
-          media_url: null,
-          media_type: null,
-          reply_to_id: null,
-          is_edited: false,
-          status: null,
-          created_at: row.created_at,
-          updated_at: row.created_at,
-          sender: { id: row.sender_id, name: row.sender_name ?? 'Usuário', avatar_url: null },
-        })),
-      });
-    })();
-    return () => { cancelado = true; };
-  }, [searchTerm, conversation.id, retryCount]);
-
-  const retrySearch = useCallback(() => {
-    setServerSearch(null);
-    setServerSearchError(null);
-    setRetryCount(c => c + 1);
-  }, []);
+  const retrySearch = buscaServidor.retry;
 
   const searchActive = searchTerm.length > 0;
-  // Abaixo do mínimo o servidor não é consultado e a lista carregada continua na tela.
   const searchBelowMinChars = searchActive && searchTerm.length < MIN_SEARCH_CHARS;
   // `isSearching` separa "buscando" de "nada encontrado" na tela: mostrar
   // "Nenhuma mensagem encontrada" enquanto a resposta ainda está em voo é
@@ -351,21 +319,18 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   // tela: com o mesmo termo digitado, o aviso e os resultados que a busca da
   // conversa anterior deixou não podem aparecer na conversa atual enquanto a
   // busca dela ainda está pendente.
-  const serverSearchMatches = serverSearch?.conversationId === conversation.id
-    && serverSearch?.term === searchTerm;
-  const searchError = searchActive
-    && !searchBelowMinChars
-    && serverSearchError?.conversationId === conversation.id
-    && serverSearchError.term === searchTerm;
-  const isSearching = searchActive && !searchBelowMinChars && !searchError && !serverSearchMatches;
-  // O servidor devolveu o teto da RPC: há mais do que isto, e o contador diz "100+".
-  const searchIsCapped = serverSearchMatches && (serverSearch?.results.length ?? 0) >= SEARCH_LIMIT;
+  const searchError = searchActive && !searchBelowMinChars && buscaServidor.isError;
+  // O hook marca `isSearching` assim que o pedido do termo atual sai: entre trocar
+  // o termo e a resposta chegar, `results` ainda guarda o termo ANTERIOR e nao
+  // pode ir para a tela como se fosse o resultado deste.
+  const isSearching = searchActive && !searchBelowMinChars && !searchError && buscaServidor.isSearching;
+  const searchIsCapped = buscaServidor.isCapped;
 
   const filteredMessages = useMemo(() => {
     if (!searchActive || searchBelowMinChars) return messages;
-    if (!serverSearchMatches || !serverSearch) return [];
-    return serverSearch.results;
-  }, [messages, searchActive, searchBelowMinChars, serverSearchMatches, serverSearch]);
+    if (isSearching) return [];
+    return buscaServidor.results ?? [];
+  }, [messages, searchActive, searchBelowMinChars, isSearching, buscaServidor.results]);
 
   const checkNearBottom = useCallback(() => {
     const el = scrollRef.current;
@@ -382,7 +347,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     }
   }, []);
 
-  const handleSend = useCallback(async () => {
+  const handleSend = useCallback(async (mentionedProfileIds: string[] = []) => {
     const content = text.trim();
     if (!content || !profile?.id) return;
     setText('');
@@ -393,6 +358,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
         conversationId: conversation.id,
         content,
         replyToId: reply?.id,
+        mentionedProfileIds,
       });
     } catch (err) {
       log.error('Erro ao enviar mensagem', err);
@@ -536,10 +502,16 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     canTransfer,
     canTransferDepartment,
     isGroupCreator,
+    canManageMembers,
+    canTransferOwnership,
+    conversationPinned,
+    conversationArchived,
     isFetchingOlder,
     hasOlderMessages,
     fetchOlderMessages,
     showStats,
+    showFiles,
+    setShowFiles,
     setShowStats,
     showTransferDialog,
     setShowTransferDialog,
@@ -547,6 +519,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     setShowGroupManagement,
     text,
     setText,
+    typingLabel,
     replyTo,
     setReplyTo,
     editingId,
@@ -583,8 +556,10 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     muteMutation,
     renameConvMutation,
     removeMemberMutation,
+    setMemberRoleMutation,
     leaveMutation,
     deleteConvMutation,
+    flagsMutation,
     tts,
     reactions,
   };

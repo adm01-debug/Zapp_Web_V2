@@ -138,7 +138,7 @@ before(() => {
 });
 
 after(() => {
-  if (containerOk) docker(['rm', '-f', CONTAINER]);
+  if (containerOk) docker(['rm', '-f', '-v', CONTAINER]);
 });
 
 // ── relogio local por fuso (espelha localClockInTimezone do edge) ────────────

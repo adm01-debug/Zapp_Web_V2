@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Target, Check } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { DashboardCard, SectionHeader, VerTodasButton } from './DashboardCard';
+import { OwnPeriodBadge } from './OwnPeriodBadge';
 import { useGoalsDashboard } from '@/hooks/analytics/useGoalsDashboard';
 import { GoalsConfigDialog } from '../GoalsConfigDialog';
 import { cn } from '@/lib/utils';
@@ -23,7 +24,7 @@ function buildFallbackChallenges(stats: DailyGoalsStats) {
   return [
     { label: 'Responder 10 mensagens', done: stats.totalConversations >= 10 },
     { label: 'Resolver 5 conversas', done: stats.resolvedToday >= 5 },
-    { label: 'Tempo médio < 3min', done: stats.avgResponseTime !== null && stats.avgResponseTime < 180 },
+    { label: 'Tempo mediano < 3min', done: stats.avgResponseTime !== null && stats.avgResponseTime < 180 },
     { label: 'Sem pendências às 18h', done: stats.pendingConversations === 0 },
   ];
 }
@@ -58,7 +59,13 @@ export function DailyGoalsCard({ onSeeAll, stats }: DailyGoalsCardProps) {
 
   return (
     <DashboardCard testid="goals-card" className="min-h-[259px]">
-      <SectionHeader icon={Target} title={title} tileSize={44} right={<VerTodasButton onClick={onSeeAll} />} />
+      <SectionHeader
+        icon={Target}
+        title={title}
+        tileSize={44}
+        badge={<OwnPeriodBadge label="Sempre hoje" detail="Não segue o período do topo: as metas e desafios são sempre do dia de hoje." />}
+        right={<VerTodasButton onClick={onSeeAll} />}
+      />
       {showEmptyState ? (
         <div className="flex-1 flex flex-col items-center justify-center gap-2 min-h-[160px]">
           <p className="text-xs text-muted-foreground">Nenhuma meta configurada ainda</p>

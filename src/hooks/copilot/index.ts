@@ -58,6 +58,9 @@ export type { AudioTranscriptionResult } from './useAudioTranscription';
 export { useImageAnalysis } from './useImageAnalysis';
 export type { ImageAnalysisResult } from './useImageAnalysis';
 
+export { useProductRecommendation } from './useProductRecommendation';
+export type { ProductRecommendationItem, ProductRecommendationResult } from './useProductRecommendation';
+
 export { usePdfExtraction } from './usePdfExtraction';
 export type { PdfExtractionResult } from './usePdfExtraction';
 
@@ -128,3 +131,30 @@ export { useAiJudge } from './useAiJudge';
 
 // ── Fase 15 (CV-141-150) — Métricas ──────────────────────────────────────────
 export { useCostDashboard } from './useCostDashboard';
+
+// ── CV-125-140 — Aprendizado do RADAR ────────────────────────────────────────
+export { useTrainingMode } from './useTrainingMode';
+export type { SuggestionExplanation, UseTrainingModeResult } from './useTrainingMode';
+export { useABTest } from './useABTest';
+export type { ABVariant, ABTestConfig } from './useABTest';
+export { useEmergencyStop } from './useEmergencyStop';
+export type { EmergencyStopResult, UseEmergencyStopOptions } from './useEmergencyStop';
+export { useRolePlaySimulator } from './useRolePlaySimulator';
+export type {
+  RolePlayCharacter,
+  RolePlayMessage,
+  RolePlaySession,
+  RolePlaySimulatorState,
+} from './useRolePlaySimulator';
+export { useConversionFunnelAnalysis } from './useConversionFunnelAnalysis';
+export type {
+  ConversionFunnel,
+  ConversionFunnelAnalysisState,
+  FunnelStage,
+} from './useConversionFunnelAnalysis';
+export { useContinuousImprovement } from './useContinuousImprovement';
+export type {
+  ContinuousImprovementState,
+  ImprovementGap,
+  UseContinuousImprovementOptions,
+} from './useContinuousImprovement';

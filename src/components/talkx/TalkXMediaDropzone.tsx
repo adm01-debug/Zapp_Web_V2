@@ -22,9 +22,16 @@ import {
  * envio ao bucket `talkx-media` saem daqui pelo MESMO módulo
  * (`useTalkXMediaUpload`) que o wizard (X129) usa.
  *
- * Enquanto o bucket e as colunas de metadados não existem no banco (X061/X083),
- * o componente ainda não está montado em nenhuma tela: o valor que sai daqui é
- * exatamente o que o editor vai persistir quando a trilha de banco fechar.
+ * Montado em duas telas: o wizard de campanha (X129, `TalkXCampaignWizard.tsx`)
+ * e o editor de template (X095, `TalkXTemplateEditor.tsx`). As duas persistem
+ * `media_url` + `media_type`; os outros 4 campos de `TalkxMediaValue` dependem de
+ * a camada de persistência carregá-los (a RPC de snapshot do template só tem
+ * `p_media_url`/`p_media_type`).
+ *
+ * Pré-condições de banco, conferidas em 02/12/2026: bucket `talkx-media` existe e é
+ * privado, com `file_size_limit = 16777216` (16 MB); `talkx_templates` tem as 6
+ * colunas de metadados. A referência nua `talkx-media/<caminho>` que sai daqui é
+ * assinada no envio por `talkx-send/process-recipient.ts:90-110` (X062).
  *
  * "Usar link" é a alternativa secundária para os templates antigos que já
  * guardam uma URL `https://`.

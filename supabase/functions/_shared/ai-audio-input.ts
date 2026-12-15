@@ -33,6 +33,8 @@
  */
 
 import { parseApprovedStorageUrl } from "./ssrf.ts";
+import { sniffAudioFormat } from "./ai-attachment-guard.ts";
+import { readAudioMetadata } from "./ai-audio-metadata.ts";
 
 /** Teto do áudio embutido: 5 MiB — o mesmo limite que o app aplica ao subir o meme. */
 export const MAX_INLINE_AUDIO_BYTES = 5 * 1024 * 1024;
@@ -53,6 +55,7 @@ export type AiAudioInputErrorCode =
   | "AUDIO_STORAGE_UNAVAILABLE"
   | "AUDIO_DOWNLOAD_FAILED"
   | "AUDIO_TOO_LARGE"
+  | "AUDIO_TOO_LONG"
   | "AUDIO_TYPE_INVALID"
   | "AUDIO_FORMAT_UNSUPPORTED";
 
@@ -62,6 +65,7 @@ const ERROR_STATUS: Record<AiAudioInputErrorCode, number> = {
   AUDIO_STORAGE_UNAVAILABLE: 500,
   AUDIO_DOWNLOAD_FAILED: 502,
   AUDIO_TOO_LARGE: 413,
+  AUDIO_TOO_LONG: 413,
   AUDIO_TYPE_INVALID: 415,
   AUDIO_FORMAT_UNSUPPORTED: 415,
 };
@@ -77,6 +81,11 @@ export interface AiAudioInputErrorDetails {
   status?: number | null;
   bucket?: string | null;
   path?: string | null;
+  /** IA-122 — duração medida e o teto, quando a recusa foi por tempo. */
+  durationSeconds?: number | null;
+  limitSeconds?: number | null;
+  channels?: number | null;
+  limitChannels?: number | null;
 }
 
 /**
@@ -92,6 +101,11 @@ export class AiAudioInputError extends Error {
   readonly status_http: number | null;
   readonly bucket: string | null;
   readonly path: string | null;
+  /** IA-122 — medidos quando a recusa foi por duração ou por canais. */
+  readonly durationSeconds: number | null;
+  readonly limitSeconds: number | null;
+  readonly channels: number | null;
+  readonly limitChannels: number | null;
 
   constructor(
     code: AiAudioInputErrorCode,
@@ -108,6 +122,10 @@ export class AiAudioInputError extends Error {
     this.status_http = details.status ?? null;
     this.bucket = details.bucket ?? null;
     this.path = details.path ?? null;
+    this.durationSeconds = details.durationSeconds ?? null;
+    this.limitSeconds = details.limitSeconds ?? null;
+    this.channels = details.channels ?? null;
+    this.limitChannels = details.limitChannels ?? null;
   }
 
   toJSON(): Record<string, unknown> {
@@ -122,6 +140,10 @@ export class AiAudioInputError extends Error {
       httpStatus: this.status_http,
       bucket: this.bucket,
       path: this.path,
+      durationSeconds: this.durationSeconds,
+      limitSeconds: this.limitSeconds,
+      channels: this.channels,
+      limitChannels: this.limitChannels,
     };
   }
 }
@@ -137,7 +159,22 @@ export interface InlineAudio {
   /** De onde veio (o objeto do Storage). */
   bucket: string;
   path: string;
+  /** IA-122 — duração, canais e taxa lidos dos bytes (não do que o cliente diz). */
+  duracaoSegundos: number | null;
+  canais: number | null;
+  taxaAmostragem: number | null;
 }
+
+/**
+ * Teto de DURAÇÃO do áudio (IA-122). Um arquivo de pouco mais de 4 MiB em
+ * 44,1 kHz estéreo passa pelo limite de bytes e ainda assim tem mais de uma
+ * hora — custo alto no provedor e resultado ruim. 10 minutos cobrem o caso de
+ * uso (meme de áudio de WhatsApp, que raramente passa de 1 minuto).
+ */
+export const MAX_AUDIO_DURATION_SECONDS = 10 * 60;
+
+/** Canais acima disso (mais que estéreo) não são áudio de meme. */
+export const MAX_AUDIO_CHANNELS = 2;
 
 /**
  * Identidade sob a qual o objeto do Storage é baixado (mesma decisão R2-INF-022
@@ -523,6 +560,34 @@ export async function toInlineAudio(
       );
     }
 
+    // IA-133 — depois do teto e do vazio: os BYTES precisam ser do formato
+    // declarado. Um HTML/PDF servido como audio/mpeg não vai ao provedor.
+    if (sniffAudioFormat(bytes) !== format) {
+      throw new AiAudioInputError(
+        "AUDIO_FORMAT_UNSUPPORTED",
+        `Conteudo do arquivo nao e ${format} (declarado ${mime}) (${bucket}/${path}).`,
+        { contentType: mime, bucket, path },
+      );
+    }
+
+    // IA-122 — a duração e os canais são CONFERIDOS nos bytes. Antes só o
+    // tamanho em bytes limitava, e um arquivo longo e comprimido passava.
+    const meta = readAudioMetadata(bytes, format);
+    if (meta.channels !== null && meta.channels > MAX_AUDIO_CHANNELS) {
+      throw new AiAudioInputError(
+        "AUDIO_FORMAT_UNSUPPORTED",
+        `Audio com ${meta.channels} canais; o limite e ${MAX_AUDIO_CHANNELS} (mono/estereo) (${bucket}/${path}).`,
+        { channels: meta.channels, limitChannels: MAX_AUDIO_CHANNELS, bucket, path },
+      );
+    }
+    if (meta.durationSeconds !== null && meta.durationSeconds > MAX_AUDIO_DURATION_SECONDS) {
+      throw new AiAudioInputError(
+        "AUDIO_TOO_LONG",
+        `Audio de ${Math.round(meta.durationSeconds)}s excede o limite de ${MAX_AUDIO_DURATION_SECONDS}s (${bucket}/${path}).`,
+        { durationSeconds: meta.durationSeconds, limitSeconds: MAX_AUDIO_DURATION_SECONDS, bucket, path },
+      );
+    }
+
     return {
       data: bytesToBase64(bytes),
       format,
@@ -530,6 +595,9 @@ export async function toInlineAudio(
       bytes: bytes.byteLength,
       bucket,
       path,
+      duracaoSegundos: meta.durationSeconds,
+      canais: meta.channels,
+      taxaAmostragem: meta.sampleRate,
     };
   } finally {
     clearTimeout(timer);

@@ -101,6 +101,8 @@ supabase/.temp/
 *.backup
 *_backup*
 *_old*
+# Migrations versionadas: podem citar "backup"/"old" no nome (ex.: L-39 mfa_backup_codes).
+!supabase/migrations/*.sql
 *.orig
 *.suo
 *.ntvs*
@@ -138,3 +140,13 @@ docs/contexto/*
 !docs/contexto/regras/
 docs/contexto/regras/*
 !docs/contexto/regras/manual/
+
+# CI local (scripts/ci/ci-local.mjs): logs e segredos ficam só na máquina
+.ci-local/
+.env.ci.local
+audit-report.txt
+audit-status.txt
+
+# Estado local privado dos novos adaptadores de automação
+/.tools/repo-automation/
+/.tools/graphify/local-state/

@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Forward, Search, Users, User, Check, MessageSquare, Phone, Send, Loader2, Paperclip, AlertTriangle, RotateCcw } from 'lucide-react';
+import { Forward, Search, Users, User, Check, MessageSquare, Phone, Send, Loader2, Paperclip, AlertTriangle, RotateCcw, ShieldAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -18,6 +18,7 @@ import { Message } from '@/types/chat';
 import { useForwardMessage, type ForwardCallback } from '@/hooks/chat/useForwardMessage';
 import type { ForwardMediaItem } from '@/hooks/chat/useForwardMedia';
 import { forwardConfirmMessage, forwardLimitError, needsForwardConfirmation } from '@/lib/forward-limits';
+import { useMediaPrivacy } from '@/hooks/copilot/useMediaPrivacy';
 
 export interface ForwardMessageDialogProps {
   open: boolean;
@@ -51,17 +52,46 @@ export function ForwardMessageDialog({
   const itemCount = items && items.length > 0 ? items.length : 1;
   const fwd = useForwardMessage({ open, allowGroups, itemCount, onForward, onOpenChange });
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [privacidadeOpen, setPrivacidadeOpen] = useState(false);
+
+  // CV-110: arquivo recebido do cliente pode ser documento pessoal (contrato, NF, CPF, boleto).
+  // Antes de reenviar para outros contatos, o vendedor confirma.
+  const midiaParaChecar = useMemo(() => {
+    if (items && items.length > 0) {
+      return items.map((item) => ({ filename: item.filename, captionOrOcr: item.caption ?? undefined }));
+    }
+    if (!message) return null;
+    return {
+      filename: message.mediaUrl?.split('?')[0].split('/').pop(),
+      captionOrOcr: message.content,
+    };
+  }, [items, message]);
+  const privacidade = useMediaPrivacy({ media: midiaParaChecar });
 
   const limitReason = forwardLimitError(itemCount, fwd.totalSelected);
   const limitBlocked = limitReason !== null;
 
-  const handleSubmit = () => {
-    if (limitBlocked || fwd.totalSelected === 0) return;
+  /** Segue para o volume (≥20 envios pede confirmação) e, só então, envia. */
+  const prosseguir = () => {
     if (needsForwardConfirmation(itemCount, fwd.totalSelected)) {
       setConfirmOpen(true);
       return;
     }
     void fwd.handleForward();
+  };
+
+  const handleSubmit = () => {
+    if (limitBlocked || fwd.totalSelected === 0) return;
+    if (privacidade.requiresConfirmation) {
+      setPrivacidadeOpen(true);
+      return;
+    }
+    prosseguir();
+  };
+
+  const confirmarPrivacidade = () => {
+    setPrivacidadeOpen(false);
+    prosseguir();
   };
 
   const confirmAndSend = () => {
@@ -216,6 +246,27 @@ export function ForwardMessageDialog({
             )}
           </Tabs>
 
+          {/* CV-110: aviso de privacidade do que está sendo reenviado. */}
+          {privacidade.reasons.length > 0 && (
+            <div
+              data-testid="forward-privacidade-aviso"
+              role="status"
+              className="mx-4 mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3"
+            >
+              <div className="flex items-start gap-2">
+                <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                <div className="min-w-0">
+                  <p className="text-sm text-foreground">Pode conter dado pessoal do cliente</p>
+                  <ul className="text-xs text-muted-foreground space-y-0.5">
+                    {privacidade.reasons.map((motivo) => (
+                      <li key={motivo}>{motivo}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Etapa 38: progresso "X/Y enviados" honesto, anunciado para leitores de tela. */}
           {fwd.progress && (
             <p className="px-4 pt-2 text-xs text-muted-foreground tabular-nums" aria-live="polite">
@@ -281,6 +332,29 @@ export function ForwardMessageDialog({
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* CV-110: segundo clique obrigatório quando o risco é alto. */}
+      <AlertDialog open={privacidadeOpen} onOpenChange={setPrivacidadeOpen}>
+        <AlertDialogContent data-testid="forward-privacidade-confirmar">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Reenviar documento do cliente?</AlertDialogTitle>
+            <AlertDialogDescription asChild>
+              <div>
+                <p>Este conteúdo parece ter dado pessoal do cliente. Reenviar sem autorização dele pode violar a LGPD.</p>
+                <ul className="mt-2 space-y-0.5 text-left">
+                  {privacidade.reasons.map((motivo) => (
+                    <li key={motivo}>• {motivo}</li>
+                  ))}
+                </ul>
+              </div>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmarPrivacidade}>Encaminhar mesmo assim</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {/* Etapa 39: confirmação explícita a partir de 20 envios. */}
       <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>

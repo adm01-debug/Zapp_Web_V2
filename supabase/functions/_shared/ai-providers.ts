@@ -17,6 +17,11 @@
  * cancelamento), porque desarmar na chegada dos headers deixava um corpo
  * travado pendurar a chamada para sempre.
  *
+ * IA-016: os adaptadores que aceitam endpoint configurável (`callOpenAICompatible`
+ * e `callCustomWebhook`) NÃO fazem `fetch` cru: passam por `validatedAiFetch`,
+ * que recusa destino fora da política, resolve e fixa o DNS (anti-rebinding) e
+ * revalida cada redirect antes de reenviar o `Authorization`.
+ *
  * IA-041/IA-042: `classifyFailure` diz se a falha é transitória, permanente ou
  * de estado desconhecido, e `withRetry` só retenta a transitória (5xx, 408, 429,
  * AbortError/TypeError de fetch) com backoff exponencial de **jitter completo**
@@ -26,6 +31,14 @@
 
 import { filterConfigBody, filterExtraBody, filterHeaders } from "./ai-routing.ts";
 import { secureRandomFloat } from "./secure-random.ts";
+import {
+  assertAiProviderEndpoint,
+  type AiHostResolver,
+  validatedAiFetch,
+} from "./ai-provider-egress.ts";
+
+/** Endpoint fixo do gateway Lovable (o mesmo host vinculado ao `LOVABLE_API_KEY`). */
+export const LOVABLE_AI_ENDPOINT = "https://ai.gateway.lovable.dev/v1/chat/completions";
 
 /**
  * IA-TIMEOUT-001 — prazo do provedor tem de cobrir a leitura do corpo.
@@ -75,7 +88,7 @@ export async function callLovableAI(params: {
   toolChoice?: unknown;
   stream?: boolean;
   /** Teto de tempo opcional da requisição (ms). Ausente = comportamento de hoje. */
-  options?: { timeoutMs?: number };
+  options?: { timeoutMs?: number; dns?: AiHostResolver };
 }): Promise<Response> {
   const body: Record<string, unknown> = {
     model: params.model || 'google/gemini-3-flash-preview',
@@ -93,7 +106,7 @@ export async function callLovableAI(params: {
     : null;
 
   try {
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const response = await fetch(LOVABLE_AI_ENDPOINT, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${params.apiKey}`,
@@ -122,9 +135,12 @@ export async function callOpenAICompatible(params: {
   stream?: boolean;
   config?: Record<string, unknown>;
   /** Teto de tempo opcional da requisição (ms). Ausente = comportamento de hoje. */
-  options?: { timeoutMs?: number };
+  options?: { timeoutMs?: number; dns?: AiHostResolver };
 }): Promise<Response> {
   const config = params.config ?? {};
+  // IA-016: defesa em profundidade — o dispatch já recusa o endpoint inválido com
+  // ProviderConfigError; aqui o adaptador nunca faz fetch para destino fora da política.
+  assertAiProviderEndpoint(params.endpoint);
 
   // Só as chaves de geração liberadas pelo filtro entram no corpo, e entram
   // ANTES dos campos do código: `model` e `messages` decididos pelo servidor
@@ -154,12 +170,14 @@ export async function callOpenAICompatible(params: {
     : null;
 
   try {
-    const response = await fetch(params.endpoint, {
+    // IA-016: egress validado (política + DNS + redirect). `validatedAiFetch` já
+    // aplica `redirect: "manual"`; o signal do prazo vai junto em cada salto.
+    const response = await validatedAiFetch(params.endpoint, {
       method: "POST",
       headers,
       body: JSON.stringify(body),
       ...(timer !== null ? { signal: controller.signal } : {}),
-    });
+    }, params.options?.dns ? { resolver: params.options.dns } : {});
     if (timer === null) return response;
     return comPrazoAteOCorpo(response, () => { clearTimeout(timer); });
   } catch (erro) {
@@ -174,9 +192,11 @@ export async function callCustomWebhook(params: {
   messages: Array<{ role: string; content: unknown }>;
   config?: Record<string, unknown>;
   /** Teto de tempo opcional da requisição (ms). Ausente = comportamento de hoje. */
-  options?: { timeoutMs?: number };
+  options?: { timeoutMs?: number; dns?: AiHostResolver };
 }): Promise<Response> {
   const config = params.config ?? {};
+  // IA-016: mesma guarda de destino do adaptador OpenAI-compatível.
+  assertAiProviderEndpoint(params.endpoint);
 
   // Mesma regra dos demais: config.headers só passa pela allowlist, e o
   // Content-Type do código é aplicado por último.
@@ -198,17 +218,18 @@ export async function callCustomWebhook(params: {
     : null;
 
   try {
-    const response = await fetch(params.endpoint, {
+    // IA-016: egress validado (política + DNS + redirect). `validatedAiFetch` já
+    // aplica `redirect: "manual"`; o signal do prazo vai junto em cada salto.
+    const response = await validatedAiFetch(params.endpoint, {
       method: "POST",
       headers,
-      // extra_body filtrado entra primeiro e `messages` do código por último:
       // a configuração do webhook não pode reescrever as mensagens enviadas.
       body: JSON.stringify({
         ...filterExtraBody(config.extra_body),
         messages: params.messages,
       }),
       ...(timer !== null ? { signal: controller.signal } : {}),
-    });
+    }, params.options?.dns ? { resolver: params.options.dns } : {});
     if (timer === null) return response;
     return comPrazoAteOCorpo(response, () => { clearTimeout(timer); });
   } catch (erro) {

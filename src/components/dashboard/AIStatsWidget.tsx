@@ -28,6 +28,10 @@ const TrendIndicator = ({ trend, label, periodDays }: { trend: TrendData; label:
   const getTooltipMessage = () => {
     if (trend.direction === 'stable') return `${label} manteve-se estável nos últimos ${periodDays} dias comparado ao período anterior`;
     const direction = trend.direction === 'up' ? 'aumentou' : 'diminuiu';
+    // DASH-074: sem amostra no período anterior não existe base para "%".
+    if (trend.semBase) {
+      return `${label} ${direction} ${Math.abs(trend.change)} no período; o período anterior não tinha registro para comparar`;
+    }
     const absPercentage = Math.abs(trend.percentage).toFixed(1);
     return `${label} ${direction} ${absPercentage}% nos últimos ${periodDays} dias${isSignificant ? ' (mudança significativa!)' : ''}`;
   };
@@ -48,7 +52,7 @@ const TrendIndicator = ({ trend, label, periodDays }: { trend: TrendData; label:
     <TooltipProvider><TooltipUI><TooltipTrigger asChild>
       <motion.div className={cn("flex items-center gap-0.5 cursor-help", colorClass, isSignificant && "animate-pulse")} initial={{ opacity: 0, x: -5 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3 }}>
         <Icon className={cn("w-3 h-3", isSignificant && "drop-shadow-[0_0_3px_currentColor]")} />
-        <span className={cn("text-3xs font-medium", isSignificant && "font-bold")}>{isUp ? '+' : ''}{trend.percentage.toFixed(0)}%</span>
+        <span className={cn("text-3xs font-medium", isSignificant && "font-bold")}>{isUp ? '+' : ''}{trend.semBase ? Math.abs(trend.change) : `${trend.percentage.toFixed(0)}%`}</span>
       </motion.div>
     </TooltipTrigger><TooltipContent side="top" className="max-w-[200px] text-xs"><p>{getTooltipMessage()}</p></TooltipContent></TooltipUI></TooltipProvider>
   );
@@ -63,7 +67,7 @@ const chartConfig = {
 export function AIStatsWidget() {
   const [selectedPeriod, setSelectedPeriod] = useState<PeriodOption>(7);
   const [visibleSentiments, setVisibleSentiments] = useState<Set<SentimentType>>(new Set(['positive', 'negative', 'neutral']));
-  const { data: stats, isLoading } = useAIStats(selectedPeriod);
+  const { data: stats, isLoading, isError, refetch } = useAIStats(selectedPeriod);
 
   const toggleSentiment = (sentiment: SentimentType) => {
     setVisibleSentiments(prev => {
@@ -78,6 +82,26 @@ export function AIStatsWidget() {
       <Card className="border-secondary/20 bg-card">
         <CardHeader className="pb-3"><Skeleton className="h-6 w-40" /></CardHeader>
         <CardContent><div className="grid grid-cols-2 gap-3">{[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-20" />)}</div></CardContent>
+      </Card>
+    );
+  }
+
+  // DASH-073/DASH-088: erro da query (ex.: RPC dashboard_sentiment_alerts) sem
+  // dado em cache não pode virar "0 análises / 0 alertas". Refetch que falha
+  // mantém o dado anterior, então só cai aqui quando não há nada para mostrar.
+  if (isError && stats === undefined) {
+    return (
+      <Card className="border-secondary/20 bg-card">
+        <CardHeader className="pb-3">
+          <CardTitle className="font-display text-lg text-foreground">Inteligência Artificial</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div data-testid="ai-stats-erro" role="alert" className="py-6 flex flex-col items-center gap-2 text-muted-foreground">
+            <AlertTriangle className="w-5 h-5 text-destructive" aria-hidden="true" />
+            <p className="text-sm">Não foi possível carregar as estatísticas de IA.</p>
+            <Button variant="outline" size="sm" className="h-7 text-xs" onClick={() => { void refetch(); }}>Tentar de novo</Button>
+          </div>
+        </CardContent>
       </Card>
     );
   }
@@ -97,6 +121,11 @@ export function AIStatsWidget() {
     { label: 'Negativo', value: stats?.negativeSentiment || 0, color: 'bg-destructive' },
   ];
   const total = sentimentData.reduce((acc, s) => acc + s.value, 0) || 1;
+  // DASH-068: total vem da contagem exata (activeAlertsCount); a lista é cortada em 5.
+  // Math.max protege contra contagem que falhou (vira 0) ou defasada em relação à lista.
+  const alertsList = stats?.activeAlerts ?? [];
+  const alertsTotal = Math.max(stats?.activeAlertsCount ?? 0, alertsList.length);
+  const alertsHidden = Math.max(alertsTotal - Math.min(3, alertsList.length), 0);
 
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.5 }}>
@@ -141,17 +170,17 @@ export function AIStatsWidget() {
             ))}
           </div>
 
-          {stats?.activeAlerts && stats.activeAlerts.length > 0 && (
+          {stats && alertsTotal > 0 && (
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="mb-4 p-3 rounded-xl bg-destructive/10 border border-destructive/30">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <div className="relative"><Bell className="w-4 h-4 text-destructive" /><span className="absolute -top-1 -right-1 w-2 h-2 bg-destructive rounded-full animate-pulse" /></div>
-                  <span className="text-sm font-medium text-destructive">{stats.activeAlerts.length} Alerta{stats.activeAlerts.length > 1 ? 's' : ''} Ativo{stats.activeAlerts.length > 1 ? 's' : ''}</span>
+                  <span className="text-sm font-medium text-destructive">{alertsTotal} Alerta{alertsTotal > 1 ? 's' : ''} Ativo{alertsTotal > 1 ? 's' : ''}</span>
                 </div>
                 <span className="text-3xs text-muted-foreground">Últimas 24h</span>
               </div>
               <div className="space-y-1">
-                {stats.activeAlerts.slice(0, 3).map((alert) => (
+                {alertsList.slice(0, 3).map((alert) => (
                   <div key={alert.id} className="flex items-center justify-between text-xs">
                     <span className="text-foreground truncate max-w-[150px]">{alert.contact_name || 'Cliente'}</span>
                     <div className="flex items-center gap-2">
@@ -160,7 +189,7 @@ export function AIStatsWidget() {
                     </div>
                   </div>
                 ))}
-                {stats.activeAlerts.length > 3 && <p className="text-3xs text-muted-foreground text-center pt-1">+{stats.activeAlerts.length - 3} mais alertas</p>}
+                {alertsHidden > 0 && <p className="text-3xs text-muted-foreground text-center pt-1">+{alertsHidden} mais alerta{alertsHidden > 1 ? 's' : ''}</p>}
               </div>
             </motion.div>
           )}

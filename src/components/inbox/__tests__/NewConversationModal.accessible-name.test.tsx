@@ -97,6 +97,7 @@ const baseHook = (overrides: Record<string, unknown> = {}) => ({
   connections: CONNECTIONS,
   selectedConnection: 'conn-1',
   setSelectedConnection: vi.fn(),
+  effectiveConnectionId: 'conn-1',
   handleSend: vi.fn(),
   resetForm: vi.fn(),
   ...overrides,
@@ -167,7 +168,9 @@ describe('N-032 — botões de modo expõem aria-pressed', () => {
 });
 
 describe('N-032 — envio sem conexão conectada', () => {
-  const prontoParaEnviar = { mode: 'new', newPhone: '+5511999999999', messageText: 'Oi', connections: [] };
+  const prontoParaEnviar = {
+    mode: 'new', newPhone: '+5511999999999', messageText: 'Oi', connections: [], effectiveConnectionId: null,
+  };
 
   it('sem conexão o motivo aparece e o botão Enviar fica desabilitado', () => {
     hookValue.current = baseHook(prontoParaEnviar);
@@ -178,10 +181,17 @@ describe('N-032 — envio sem conexão conectada', () => {
   });
 
   it('com conexão conectada, o mesmo formulário libera o botão Enviar', () => {
-    hookValue.current = baseHook({ ...prontoParaEnviar, connections: CONNECTIONS });
+    hookValue.current = baseHook({ ...prontoParaEnviar, connections: CONNECTIONS, effectiveConnectionId: 'conn-1' });
     renderar();
 
     expect(screen.queryByText('Nenhuma conexão WhatsApp conectada')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Enviar/ })).toBeEnabled();
+  });
+
+  it('E41: com conexões listadas mas sem conexão efetiva definida, o botão Enviar fica desabilitado', () => {
+    hookValue.current = baseHook({ ...prontoParaEnviar, connections: CONNECTIONS, effectiveConnectionId: null });
+    renderar();
+
+    expect(screen.getByRole('button', { name: /Enviar/ })).toBeDisabled();
   });
 });

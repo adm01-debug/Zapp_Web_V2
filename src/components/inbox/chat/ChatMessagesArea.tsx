@@ -382,7 +382,7 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
         </div>
       )}
       {showHistoryStart && (
-        <div className={cn(OLDER_ROW_CLASS, 'sticky top-0 z-10')}>
+        <div className={cn(OLDER_ROW_CLASS, 'sticky top-0 z-10 pointer-events-none')}>
           <p role="status" data-testid="history-start" className="text-2xs uppercase tracking-wider font-semibold text-muted-foreground/80 bg-muted/50 backdrop-blur-sm px-3 py-1 rounded-full border border-border/30 shadow-sm">
             Início do histórico da conversa
           </p>

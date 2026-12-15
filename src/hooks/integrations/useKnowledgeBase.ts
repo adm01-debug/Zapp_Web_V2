@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react';
 import { supabase, SUPABASE_URL } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/ui/use-toast';
 import { parseSupabaseStorageObjectUrl } from '@/lib/storage_object_reference';
+import { queryClient } from '@/lib/queryClient';
 
 export interface Article {
   id: string;
@@ -35,6 +36,16 @@ export const CATEGORY_LABELS: Record<string, string> = {
 
 /** Bucket dos arquivos da Base de Conhecimento. */
 export const KB_STORAGE_BUCKET = 'whatsapp-media';
+
+/**
+ * IA-090: a busca da base (`useKnowledgeBaseSearch`) fica em cache por termo.
+ * Excluir, despublicar ou editar um artigo invalida esse cache para que o
+ * conteúdo revogado não reapareça na tela. Singleton do app (o mesmo do
+ * provider), sem `useQueryClient` — o hook também roda fora de provider.
+ */
+function invalidarBuscaDaBase() {
+  void queryClient.invalidateQueries({ queryKey: ['knowledge-base-search'] });
+}
 
 /** Validade da URL assinada gravada no upload (1 dia). */
 const KB_SIGNED_URL_TTL_SECONDS = 60 * 60 * 24;
@@ -88,6 +99,7 @@ export function useKnowledgeBase() {
       if (error) { toast({ title: 'Erro', description: error.message, variant: 'destructive' }); return false; }
       toast({ title: 'Artigo criado!' });
     }
+    invalidarBuscaDaBase();
     fetchData();
     return true;
   }, [fetchData]);
@@ -101,6 +113,7 @@ export function useKnowledgeBase() {
       return false;
     }
     toast({ title: 'Artigo removido' });
+    invalidarBuscaDaBase();
     fetchData();
     return true;
   }, [fetchData]);
@@ -149,7 +162,7 @@ export function useKnowledgeBase() {
     // A linha guarda o objeto no Storage (`file_url`); sem ela não há o que remover.
     const { data: row, error: readError } = await supabase
       .from('knowledge_base_files')
-      .select('id, file_url')
+      .select('id, file_url, article_id')
       .eq('id', id)
       .maybeSingle();
     if (readError || !row) {
@@ -157,19 +170,30 @@ export function useKnowledgeBase() {
       return false;
     }
 
-    // A RLS de `knowledge_base_files` decide quem pode excluir (admin/supervisor).
-    // `.select('id')` confere as linhas atingidas: DELETE barrado pela RLS não dá
-    // erro, devolve zero linhas — e zero linhas não é sucesso (senão o objeto
-    // seria removido de um arquivo que continua na base).
-    const { data: removidas, error: deleteError } = await supabase
-      .from('knowledge_base_files')
-      .delete()
-      .eq('id', id)
-      .select('id');
+    // IA-090: revogar a FONTE revoga o artigo que o `ai-kb-ingest` publicou a
+    // partir dela. A FK `knowledge_base_files.article_id → knowledge_base_articles`
+    // tem ON DELETE CASCADE: excluir o artigo leva a linha do arquivo junto. Sem
+    // artigo vinculado, exclui só a linha do arquivo, como antes.
+    // A RLS decide quem pode excluir (admin/supervisor). `.select('id')` confere
+    // as linhas atingidas: DELETE barrado pela RLS não dá erro, devolve zero
+    // linhas — e zero linhas não é sucesso (senão o objeto seria removido de um
+    // arquivo que continua na base).
+    const { data: removidas, error: deleteError } = row.article_id
+      ? await supabase
+        .from('knowledge_base_articles')
+        .delete()
+        .eq('id', row.article_id)
+        .select('id')
+      : await supabase
+        .from('knowledge_base_files')
+        .delete()
+        .eq('id', id)
+        .select('id');
     if (deleteError || !removidas || removidas.length === 0) {
       toast({ title: 'Erro ao excluir arquivo', description: deleteError?.message ?? 'Nada foi excluído — verifique a permissão.', variant: 'destructive' });
       return false;
     }
+    invalidarBuscaDaBase();
 
     // Lista de PERMITIDOS: só o bucket/origem desta base. Referência estranha não
     // vira remoção de objeto.

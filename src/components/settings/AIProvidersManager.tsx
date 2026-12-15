@@ -1,14 +1,71 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Brain, Plus } from 'lucide-react';
+import { AlertTriangle, Brain, Plus, RefreshCw, ShieldAlert } from 'lucide-react';
+import { useUserRole } from '@/hooks/system/useUserRole';
 import { useAIProviders } from './ai-providers/useAIProviders';
 import { AIProviderCard } from './ai-providers/AIProviderCard';
 import { purposesLosingDefaultProvider } from './ai-providers/deletionImpact';
 import { AIProviderFormDialog } from './ai-providers/AIProviderFormDialog';
 import { AIProviderHealthPanel } from './ai-providers/AIProviderHealthPanel';
 
+/**
+ * IA-149 — separa administração de operação. A aba "Gestão IA" monta para staff
+ * (SettingsView), mas a CONFIGURAÇÃO de provedores é só do admin: é o que a RLS
+ * de `ai_providers` já exige (has_role admin). O supervisor continua com o
+ * painel de saúde (operação), que lê `ai_usage_logs` e é liberado a ele.
+ */
 export function AIProvidersManager() {
+  const { isAdmin, loading, rolesLoadError, refetch } = useUserRole();
+
+  return (
+    <div className="space-y-6">
+      {loading ? (
+        <div className="space-y-3" aria-busy="true" aria-label="Carregando permissões">
+          <Skeleton className="h-7 w-72" />
+          <Skeleton className="h-4 w-96" />
+        </div>
+      ) : rolesLoadError ? (
+        // Falha ao ler user_roles não é "sem permissão" (PE-96): mostra o erro e deixa tentar de novo.
+        <Card className="border-destructive/40" role="alert">
+          <CardContent className="p-4 flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
+            <div className="space-y-2">
+              <p className="font-medium">Não foi possível verificar suas permissões</p>
+              <p className="text-sm text-muted-foreground">
+                A configuração de provedores depende do seu papel. Tente de novo; se persistir, recarregue a página.
+              </p>
+              <Button variant="outline" size="sm" className="gap-2" onClick={() => { void refetch(); }}>
+                <RefreshCw className="w-4 h-4" />
+                Tentar de novo
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      ) : isAdmin ? (
+        <AIProvidersConfigSection />
+      ) : (
+        <Card className="border-border/60">
+          <CardContent className="p-4 flex items-start gap-3">
+            <ShieldAlert className="w-5 h-5 text-muted-foreground shrink-0 mt-0.5" />
+            <div>
+              <p className="font-medium">Configuração de provedores restrita a administradores</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                Você acompanha a saúde dos provedores abaixo. Para criar, editar ou remover um provedor, fale com um administrador.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Health Monitoring */}
+      <AIProviderHealthPanel />
+    </div>
+  );
+}
+
+/** CRUD de provedores — só montado para admin (o hook nem roda para os demais). */
+function AIProvidersConfigSection() {
   const {
     providers, isLoading, dialogOpen, setDialogOpen, editingId,
     form, setForm, testing, saveMutation, deleteMutation,
@@ -90,9 +147,6 @@ export function AIProvidersManager() {
         onSave={() => saveMutation.mutate(form)}
         toggleUseFor={toggleUseFor}
       />
-
-      {/* Health Monitoring */}
-      <AIProviderHealthPanel />
     </div>
   );
 }

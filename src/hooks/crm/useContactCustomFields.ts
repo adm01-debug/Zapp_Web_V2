@@ -14,17 +14,24 @@ export interface CustomField {
 
 export function useContactCustomFields(contactId: string | undefined) {
   const [fields, setFields] = useState<CustomField[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  // Começa carregando quando já há contato: sem isso a tela mostra "vazio" no
+  // primeiro quadro, antes do efeito disparar a leitura.
+  const [isLoading, setIsLoading] = useState(Boolean(contactId));
+  // Falha de leitura exposta à tela: antes só ia para o log e a lista ficava
+  // vazia, indistinguível de "nenhum campo".
+  const [isError, setIsError] = useState(false);
 
   const fetchFields = useCallback(async () => {
     if (!contactId) return;
     setIsLoading(true);
+    setIsError(false);
     try {
       const { data, error } = await ContactService.fetchCustomFields(contactId);
       if (error) throw error;
       setFields((data || []) as CustomField[]);
     } catch (err) {
       log.error('Error fetching custom fields:', err);
+      setIsError(true);
     } finally {
       setIsLoading(false);
     }
@@ -67,5 +74,5 @@ export function useContactCustomFields(contactId: string | undefined) {
     }
   }, []);
 
-  return { fields, isLoading, addField, removeField, refetch: fetchFields };
+  return { fields, isLoading, isError, addField, removeField, refetch: fetchFields };
 }

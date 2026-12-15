@@ -21,7 +21,10 @@ const card = readFileSync(resolve(raiz, 'src/components/contacts/ContactCard.tsx
 
 describe('contrato: acessibilidade dos cards de contato (axe)', () => {
   it('o checkbox de selecao do card tem nome acessivel', () => {
-    const bloco = card.match(/<Checkbox[\s\S]{0,400}?\/>/)?.[0] ?? '';
+    // Sem teto de caracteres: o `className` do checkbox cresceu (ponteiro grosso,
+    // tamanhos por breakpoint) e passou de 400, o que fazia o match voltar vazio
+    // e o teste reprovar com o `aria-label` no lugar.
+    const bloco = card.match(/<Checkbox[\s\S]*?\/>/)?.[0] ?? '';
     expect(bloco).not.toBe('');
     expect(bloco).toMatch(/aria-label=\{/);
   });

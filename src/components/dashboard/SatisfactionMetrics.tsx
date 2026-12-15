@@ -1,11 +1,13 @@
 import { useState, useMemo } from 'react';
 import { MessageCircle, Users, Crown, TrendingUp, BarChart3, Star, Layers, X, Lightbulb, Calendar, User, Minus } from 'lucide-react';
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { useSatisfactionBreakdown } from '@/hooks/business/useCSAT';
-import { useNPSSurveys } from '@/hooks/business/useNPSSurveys';
+import { useNPSMetrics, useNPSSurveys, NPS_SURVEY_LIMIT } from '@/hooks/business/useNPSSurveys';
 import { DashboardCard, SectionHeader, CardSelect, PrimaryButton, InitialsAvatar } from './overview/DashboardCard';
 import { DashboardKpiCard } from './overview/DashboardKpiCard';
+import { SatisfactionAgentRanking } from './SatisfactionAgentRanking';
 import { CHART_TICK_FONT_SIZE_SM, CHART_TOOLTIP_FONT_SIZE } from '@/lib/chart-theme';
 
 const PERIOD_OPTIONS = [
@@ -17,7 +19,7 @@ const PERIOD_OPTIONS = [
 function EmptyBlock({ icon: Icon, title, sub, action }: { icon: React.ElementType; title: string; sub: string; action?: React.ReactNode }) {
   return (
     <div className="flex flex-col items-center py-8 text-muted-foreground gap-2">
-      <Icon className="w-9 h-9 text-primary-glow/70" strokeWidth={1.6} />
+      <Icon className="w-9 h-9 text-[hsl(var(--primary-text)/0.7)]" strokeWidth={1.6} />
       <p className="text-sm font-semibold text-foreground text-center">{title}</p>
       <p className="text-xs text-center max-w-[360px] leading-snug">{sub}</p>
       {action && <div className="mt-2">{action}</div>}
@@ -28,7 +30,7 @@ function EmptyBlock({ icon: Icon, title, sub, action }: { icon: React.ElementTyp
 /** Lado direito do KPI hero quando não há dado: ícone + rótulo (mockup Satisfação). */
 function KpiEmptyAside({ icon: Icon, label }: { icon: React.ElementType; label: string }) {
   return (
-    <div className="flex flex-col items-center gap-1 w-[100px] text-muted-foreground/70">
+    <div className="flex flex-col items-center gap-1 w-[100px] text-muted-foreground">
       <Icon className="w-6 h-6" strokeWidth={1.6} />
       <span className="text-2xs text-center leading-tight">{label}</span>
     </div>
@@ -44,25 +46,19 @@ export function SatisfactionMetrics() {
   const [chartMode, setChartMode] = useState('both');
   const [queueMode, setQueueMode] = useState('csat');
   const [topN, setTopN] = useState('5');
+  // C16: a lista do card mostra só o Top N; o ranking completo (com o resto da
+  // equipe e a posição de cada um) abre no diálogo.
+  const [rankingAberto, setRankingAberto] = useState(false);
   const { data: breakdown, isLoading, isError, refetch } = useSatisfactionBreakdown(periodDays as 7 | 30 | 90);
-  const { surveys: npsSurveys } = useNPSSurveys();
+  const { surveys: npsSurveys, isTruncated: npsTruncado } = useNPSSurveys();
+  // NPS do período agregado no banco (DASH-034): a leitura local de até 500 linhas
+  // não dava conta de períodos com mais respostas que isso.
+  const { metrics: npsPeriodo } = useNPSMetrics(periodDays);
 
-  // react-hooks/purity acusa `Date.now()` (mesmo fora do useMemo) mas não `new Date()`
-  // (mesmo padrão já usado em GreetingBanner.tsx) — daí getTime() em vez de Date.now().
-  const now = new Date().getTime();
-  const npsScore = useMemo(() => {
-    if (!npsSurveys?.length) return null;
-    const cutoffMs = periodDays * 86400000;
-    const filtered = npsSurveys.filter(s => now - Date.parse(s.created_at) <= cutoffMs);
-    if (!filtered.length) return null;
-    const promoters = filtered.filter(s => s.score >= 9).length;
-    const detractors = filtered.filter(s => s.score <= 6).length;
-    return Math.round(((promoters - detractors) / filtered.length) * 100);
-  }, [npsSurveys, periodDays, now]);
+  const npsScore = npsPeriodo ? Math.round(npsPeriodo.npsScore) : null;
 
   const hasCsat = (breakdown?.totalResponses ?? 0) > 0;
   const hasQueue = (breakdown?.byQueue?.length ?? 0) > 0;
-  const hasTimeline = breakdown?.timeline?.some(t => t.csatPercent !== null) ?? false;
   // A V2 não envia pesquisa NPS (CSAT automático é o PD-34): sem nenhuma linha na
   // tabela, o KPI de NPS fica sem número — o rótulo tem de dizer isso, não "sem
   // respostas no período".
@@ -70,10 +66,51 @@ export function SatisfactionMetrics() {
 
   // `t.date` já vem formatado ('dd/MM') de useSatisfactionBreakdown — não é ISO,
   // reformatar com date-fns aqui lança RangeError (Invalid time value).
+  // DASH-063: NPS diário (−100 a 100) a partir das respostas já lidas, na mesma janela de
+  // dias locais da timeline de CSAT (início do dia de hoje − (período − 1)), chave 'dd/MM'.
+  // A lista vem do mais novo ao mais antigo com teto de NPS_SURVEY_LIMIT: se truncou, o dia
+  // da resposta mais antiga carregada (e os anteriores) pode estar incompleto e fica null.
+  // `cortouDias` só é verdadeiro quando o corte tira algum dia da janela: se as respostas lidas
+  // já começam antes do início do período, o teto não deixou nenhum dia da série sem ponto.
+  const { porDia: npsPorDia, cortouDias: npsCortouDias } = useMemo(() => {
+    const porDia = new Map<string, number>();
+    const lista = npsSurveys ?? [];
+    if (lista.length === 0) return { porDia, cortouDias: false };
+    const inicio = new Date();
+    inicio.setHours(0, 0, 0, 0);
+    inicio.setDate(inicio.getDate() - (periodDays - 1));
+    let corte = inicio.getTime();
+    let cortouDias = false;
+    if (npsTruncado) {
+      const diaParcial = new Date(lista[lista.length - 1].created_at);
+      diaParcial.setHours(0, 0, 0, 0);
+      diaParcial.setDate(diaParcial.getDate() + 1);
+      cortouDias = diaParcial.getTime() > inicio.getTime();
+      corte = Math.max(corte, diaParcial.getTime());
+    }
+    const baldes = new Map<string, { promotores: number; detratores: number; total: number }>();
+    for (const s of lista) {
+      const quando = new Date(s.created_at);
+      if (quando.getTime() < corte) continue;
+      const chave = format(quando, 'dd/MM');
+      const b = baldes.get(chave) ?? { promotores: 0, detratores: 0, total: 0 };
+      b.total += 1;
+      if (s.score >= 9) b.promotores += 1;
+      else if (s.score <= 6) b.detratores += 1;
+      baldes.set(chave, b);
+    }
+    for (const [chave, b] of baldes) porDia.set(chave, Math.round(((b.promotores - b.detratores) / b.total) * 100));
+    return { porDia, cortouDias };
+  }, [npsSurveys, npsTruncado, periodDays]);
+
   const timelineData = (breakdown?.timeline ?? []).map(t => ({
     date: t.date,
     CSAT: t.csatPercent != null ? Math.round(t.csatPercent) : null,
+    NPS: npsPorDia.get(t.date) ?? null,
   }));
+  const mostrarNps = chartMode === 'both';
+  // Em 'Somente CSAT' só o CSAT conta: NPS sozinho não pode trocar o vazio por gráfico vazio.
+  const hasTimeline = timelineData.some(t => t.CSAT !== null || (mostrarNps && t.NPS !== null));
 
   const distributionData = (breakdown?.distribution ?? []).map(d => ({
     nota: `Nota ${d.rating}`, count: d.count,
@@ -107,7 +144,9 @@ export function SatisfactionMetrics() {
         />
         <DashboardKpiCard index={1} size="hero" label="NPS" value={npsScore != null ? String(npsScore) : '—'}
           valueClassName={npsScore != null ? getNPSColor(npsScore) : 'text-muted-foreground'}
-          delta={npsScore != null ? null : { text: hasNpsSurveys ? 'sem respostas no período' : 'nenhuma pesquisa enviada ainda', tone: 'muted' }}
+          delta={npsScore != null
+            ? { text: `${npsPeriodo!.totalResponses} respostas no período`, tone: 'muted' }
+            : { text: hasNpsSurveys ? 'sem respostas no período' : 'nenhuma pesquisa enviada ainda', tone: 'muted' }}
           tile="blue" icon={Users} bars={null} barsColor="blue" chart="bars"
           aside={npsScore == null ? <KpiEmptyAside icon={BarChart3} label={hasNpsSurveys ? 'Sem respostas no período' : 'Sem pesquisas enviadas'} /> : undefined}
         />
@@ -164,15 +203,21 @@ export function SatisfactionMetrics() {
                 <div
                   className="h-full w-full"
                   role="img"
-                  aria-label={`Evolução da satisfação: ${timelineData.length} pontos de CSAT e NPS`}
+                  aria-label={`Evolução da satisfação: ${timelineData.length} pontos de ${mostrarNps ? 'CSAT e NPS' : 'CSAT'}`}
                 >
                   <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={timelineData} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+                    <LineChart data={timelineData} margin={{ top: 8, right: mostrarNps ? 24 : 8, left: -12, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border)/0.4)" vertical={false} />
                     <XAxis dataKey="date" tick={{ fontSize: CHART_TICK_FONT_SIZE_SM, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fontSize: CHART_TICK_FONT_SIZE_SM, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} />
+                    <YAxis yAxisId="csat" tick={{ fontSize: CHART_TICK_FONT_SIZE_SM, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} />
+                    {mostrarNps && (
+                      <YAxis yAxisId="nps" orientation="right" tick={{ fontSize: CHART_TICK_FONT_SIZE_SM, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} domain={[-100, 100]} ticks={[-100, -50, 0, 50, 100]} />
+                    )}
                     <Tooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 8, fontSize: CHART_TOOLTIP_FONT_SIZE }} />
-                    <Line type="monotone" dataKey="CSAT" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3, strokeWidth: 0, fill: 'hsl(var(--primary))' }} connectNulls />
+                    <Line yAxisId="csat" type="monotone" dataKey="CSAT" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3, strokeWidth: 0, fill: 'hsl(var(--primary))' }} connectNulls />
+                    {mostrarNps && (
+                      <Line yAxisId="nps" type="monotone" dataKey="NPS" stroke="hsl(var(--dash-green))" strokeWidth={2} dot={{ r: 3, strokeWidth: 0, fill: 'hsl(var(--dash-green))' }} connectNulls />
+                    )}
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
@@ -182,6 +227,11 @@ export function SatisfactionMetrics() {
               <span className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-primary" />CSAT</span>
               {chartMode === 'both' && <span className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-dash-green" />NPS</span>}
             </div>
+            {mostrarNps && npsCortouDias && (
+              <p className="mt-2 text-center text-2xs text-muted-foreground" data-testid="sat-nps-truncado">
+                NPS diário baseado nas últimas {NPS_SURVEY_LIMIT} respostas; dias mais antigos ficam sem ponto.
+              </p>
+            )}
           </DashboardCard>
 
           <DashboardCard testid="sat-distribution-card" variant="comfortable">
@@ -256,6 +306,16 @@ export function SatisfactionMetrics() {
                       <span className={cn('font-semibold tabular-nums', getCSATColor(a.csatPercent))}>{Math.round(a.csatPercent)}%</span>
                     </div>
                   ))}
+                  {breakdown.byAgent.length > Number.parseInt(topN) && (
+                    <button
+                      type="button"
+                      data-testid="sat-agents-ver-todos"
+                      onClick={() => setRankingAberto(true)}
+                      className="w-full pt-1 text-2xs font-semibold text-[hsl(var(--primary-text))] hover:underline"
+                    >
+                      Ver ranking completo ({breakdown.byAgent.length} agentes)
+                    </button>
+                  )}
                 </div>
               )}
             </div>
@@ -266,7 +326,7 @@ export function SatisfactionMetrics() {
               <div className="flex items-start gap-3">
                 <div className="w-11 h-11 rounded-xl bg-dash-tile-blue flex items-center justify-center shrink-0"><Lightbulb className="w-5 h-5 text-white" /></div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-bold text-primary-glow">Dica</p>
+                  <p className="text-sm font-bold text-[hsl(var(--primary-text))]">Dica</p>
                   <p className="text-[13px] text-muted-foreground mt-0.5 leading-snug">Incentive seus clientes a avaliarem os atendimentos. A satisfação do cliente ajuda a identificar pontos de melhoria e reconhecer sua equipe.</p>
                 </div>
                 <button onClick={() => setTipDismissed(true)} className="shrink-0 w-7 h-7 rounded-md flex items-center justify-center hover:bg-muted/60"><X className="w-4 h-4 text-muted-foreground" /></button>
@@ -275,6 +335,17 @@ export function SatisfactionMetrics() {
           )}
         </div>
       </div>
+
+      <SatisfactionAgentRanking
+        open={rankingAberto}
+        onOpenChange={setRankingAberto}
+        agents={(breakdown?.byAgent ?? []).map((a) => ({
+          agentId: a.agentId,
+          agentName: a.agentName,
+          csat: Math.round(a.csatPercent),
+          responses: a.responses,
+        }))}
+      />
     </div>
   );
 }

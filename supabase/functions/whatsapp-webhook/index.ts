@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import { z } from "npm:zod@3.23.8";
-import { getCorsHeaders, jsonResponse, errorResponse, Logger, requireEnv } from "../_shared/validation.ts";
+import { getCorsHeaders, jsonResponse, errorResponse, Logger, requireEnv, enforceRateLimit, getClientIP } from "../_shared/validation.ts";
 import { verifyMetaWebhookSignature } from "../_shared/hmac-validation.ts";
 import { shouldUpdateStatus } from "../_shared/evolution-helpers.ts";
 import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
@@ -96,6 +96,12 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
 
   // Handle webhook events (POST request)
   if (req.method === 'POST') {
+    // M-E30: limite por IP ANTES de ler o corpo e do HMAC. Folgado (600/min)
+    // porque a Meta entrega de poucos IPs (recibos de campanha em rajada); com
+    // 429 ela reenvia. O GET de verificação acima fica sem limite.
+    const rl = await enforceRateLimit(`whatsapp-webhook:${getClientIP(req)}`, 600, 60_000, { req });
+    if (!rl.allowed) return errorResponse('Too many requests', 429, req, 60);
+
     try {
       // R2-API-021: HMAC BLOQUEANTE antes de qualquer efeito. O HMAC cobre os
       // bytes crus do corpo, então req.text() vem primeiro e o JSON sai dele —
@@ -202,7 +208,9 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
                   status: status.status,
                   status_updated_at: timestampToIso(status.timestamp),
                 })
-                .eq('id', target.id);
+                .eq('id', target.id)
+                // C110: recibo não sobrescreve a resolução manual do operador.
+                .is('manually_resolved_at', null);
               if (updateError) {
                 log.error("Error updating message status", { messageId: status.id, error: updateError.message });
                 throw new Error(`messages update failed: ${updateError.message}`);

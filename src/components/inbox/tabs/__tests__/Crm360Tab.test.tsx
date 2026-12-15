@@ -82,7 +82,7 @@ function tokenDeTexto(el: Element): string {
   throw new Error(`link sem cor de texto resolvível: "${cls}"`);
 }
 
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: () => ({ create: mockCreateTask, byDue: { overdue:[], today:[], tomorrow:[], upcoming:[], noDue:[], done7d:[], doneOlder:[] }, isLoading: false }),
 }));
 

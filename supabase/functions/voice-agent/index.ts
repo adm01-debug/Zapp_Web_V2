@@ -1,13 +1,14 @@
 import { requireAiIdentity } from "../_shared/ai-auth.ts";
 import { handleCors, errorResponse, jsonResponse, Logger } from "../_shared/validation.ts";
 import { generateWithRouting } from "../_shared/ai-generate.ts";
+import { parseModelOutput, VOICE_AGENT_ACTIONS, VoiceAgentRawOutput } from "../_shared/ai-response-contracts.ts";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 
 const TranscriptSchema = z.object({
   transcript: z.string().min(1).max(2000).transform(s => s.trim()),
 });
 
-const VALID_ACTIONS = new Set(['search', 'filter', 'navigate', 'sort', 'clear', 'answer']);
+const VALID_ACTIONS = new Set<string>(VOICE_AGENT_ACTIONS);
 const VALID_ROUTES = new Set([
   'inbox', 'dashboard', 'contacts', 'campaigns', 'team', 'settings',
   'sentiment-alerts', 'chatbot-builder', 'queues', 'knowledge-base',
@@ -184,22 +185,41 @@ Deno.serve(async (req) => {
     };
     const toolCall = aiData.choices?.[0]?.message?.tool_calls?.[0];
 
-    let rawResult: Record<string, unknown>;
+    let result: Record<string, unknown>;
     if (toolCall?.function?.arguments) {
-      try { rawResult = JSON.parse(toolCall.function.arguments); } catch {
-        rawResult = { action: 'answer', response: 'Desculpe, não entendi o comando.' };
+      // IA-025: os argumentos da ferramenta passam pelo contrato. JSON quebrado
+      // ou ação/resposta fora do schema NÃO viram 'answer' silencioso: a
+      // resposta sai com `state: 'invalid_output'` e o motivo fica no log.
+      let parsedArgs: unknown = undefined;
+      try { parsedArgs = JSON.parse(toolCall.function.arguments); } catch { /* tratado abaixo */ }
+      const validated = parsedArgs === undefined ? null : parseModelOutput(VoiceAgentRawOutput, parsedArgs);
+      if (validated?.ok) {
+        result = { ...sanitizeResult(validated.data as Record<string, unknown>), state: 'ok' };
+      } else {
+        log.warn('Saída do modelo fora do contrato', {
+          errors: validated ? validated.errors.map((e) => `${e.path || 'raiz'}: ${e.message}`) : ['JSON inválido nos argumentos da ferramenta'],
+        });
+        const rawResponse = (parsedArgs && typeof parsedArgs === 'object') ? (parsedArgs as Record<string, unknown>).response : undefined;
+        result = {
+          action: 'answer',
+          response: typeof rawResponse === 'string' && rawResponse.trim() !== '' ? rawResponse.slice(0, 500) : 'Desculpe, não entendi o comando.',
+          data: {},
+          state: 'invalid_output',
+        };
       }
     } else {
+      // Modelo respondeu em texto puro, sem a ferramenta: continua valendo como
+      // 'answer'; só a resposta VAZIA é saída inválida.
       const content = aiData.choices?.[0]?.message?.content || '';
+      let rawResult: Record<string, unknown>;
       try { rawResult = JSON.parse(content); } catch {
         rawResult = { action: 'answer', response: content || 'Desculpe, não entendi.' };
       }
+      // Sanitize ALL AI output before returning to client
+      result = { ...sanitizeResult(rawResult), state: content.trim() === '' ? 'invalid_output' : 'ok' };
     }
 
-    // Sanitize ALL AI output before returning to client
-    const result = sanitizeResult(rawResult);
-
-    log.done(200, { action: result.action });
+    log.done(200, { action: result.action, state: result.state });
     return jsonResponse(result, 200, req);
   } catch (error: unknown) {
     const msg = error instanceof Error ? error.message : 'Unknown error';

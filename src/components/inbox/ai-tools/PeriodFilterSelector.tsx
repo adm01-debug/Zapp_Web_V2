@@ -5,6 +5,7 @@ import { Calendar as CalendarComponent } from '@/components/ui/calendar';
 import { CalendarDays, X } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
+import { getPeriodCutoff } from './periodCutoff';
 
 // ── Shared types & constants ──
 
@@ -90,11 +91,8 @@ export function filterMessagesByPeriod<T extends PeriodMessage>(
     return messages.filter((m) => new Date(m.created_at) >= sessionStart);
   }
 
-  const now = new Date();
-  const dayMap: Record<string, number> = { today: 0, '3d': 3, '7d': 7, '14d': 14, '30d': 30, '90d': 90 };
-  const days = dayMap[period];
-  if (days !== undefined) {
-    const cutoff = days === 0 ? startOfDay(now) : startOfDay(new Date(now.getTime() - days * DAY_MS));
+  const cutoff = getPeriodCutoff(period);
+  if (cutoff) {
     return messages.filter((m) => new Date(m.created_at) >= cutoff);
   }
 

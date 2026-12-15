@@ -9,7 +9,9 @@ import { SUPABASE_URL, SUPABASE_STORAGE_KEY } from './supabase-env';
  * `mockTalkXBackend(page, tela)` carrega `e2e/fixtures/talkx-demo/<tela>.json`
  * e intercepta, via `page.route`, as chamadas do módulo:
  *   - `rest/v1/talkx_*`            → GET devolve a fixture da tela; escrita → 403
- *   - `rest/v1/rpc/talkx_*`        → escrita não prevista (403)
+ *   - `rest/v1/rpc/talkx_*`        → escrita não prevista (403), exceto as RPCs de
+ *     LEITURA de RPCS_LEITURA_FIXTURE quando a fixture da tela traz a resposta em
+ *     `rpc.<nome>` (POST, nome exato) e `talkx_overview_stats` (derivada da fixture)
  *   - `functions/v1/talkx-*        → escrita não prevista (403)
  *
  * Qualquer escrita não prevista é bloqueada com o corpo `{ "message": "escrita não prevista" }`
@@ -31,7 +33,30 @@ import { SUPABASE_URL, SUPABASE_STORAGE_KEY } from './supabase-env';
 
 export const ESCRITA_NAO_PREVISTA = 'escrita não prevista';
 
-export type TalkXDemoData = Record<string, unknown[]>;
+/**
+ * Coleções `talkx_*` (arrays) e, opcionalmente, `rpc`: respostas prontas das RPCs
+ * de leitura da tela (`{ "talkx_campaign_report": {...} }`).
+ */
+export type TalkXDemoData = Record<string, unknown>;
+
+/**
+ * RPCs de LEITURA que a fixture pode responder (X004: telas 13 e 14). Lista por
+ * nome exato — nunca por prefixo — para start/pause/cancel continuarem em 403.
+ */
+export const RPCS_LEITURA_FIXTURE = [
+  'talkx_campaign_report',
+  'talkx_campaign_heatmap',
+  'talkx_campaign_queue_by_segment',
+  'talkx_campaign_segment_progress',
+  'talkx_benchmarks',
+] as const;
+
+function respostaRpcDaFixture(data: TalkXDemoData, nome: string): { ok: true; valor: unknown } | { ok: false } {
+  if (!(RPCS_LEITURA_FIXTURE as readonly string[]).includes(nome)) return { ok: false };
+  const rpc = data.rpc;
+  if (!rpc || typeof rpc !== 'object' || Array.isArray(rpc) || !(nome in rpc)) return { ok: false };
+  return { ok: true, valor: (rpc as Record<string, unknown>)[nome] };
+}
 
 const here = import.meta.dirname;
 const demoDir = join(here, 'talkx-demo');
@@ -226,7 +251,8 @@ export async function mockTalkXBackend(page: Page, tela: string) {
   });
 
   // A Visão geral lê seus KPIs por RPC. Ela é uma leitura determinística da
-  // fixture; as demais RPCs talkx_* continuam bloqueadas como escrita imprevista.
+  // fixture. As RPCs de leitura de RPCS_LEITURA_FIXTURE respondem o que a fixture
+  // traz em `rpc.<nome>`; sem a chave, e para as demais RPCs talkx_*, 403.
   await page.route(/\/rest\/v1\/rpc\/talkx_[a-z_]+/, async (route) => {
     const pathname = new URL(route.request().url()).pathname;
     if (pathname.endsWith('/talkx_overview_stats') && route.request().method() === 'POST') {
@@ -237,6 +263,11 @@ export async function mockTalkXBackend(page: Page, tela: string) {
         contentType: 'application/json',
         body: JSON.stringify(overviewStatsFromFixture(data, body)),
       });
+    }
+    const nome = pathname.split('/').pop() ?? '';
+    const resposta = route.request().method() === 'POST' ? respostaRpcDaFixture(data, nome) : { ok: false as const };
+    if (resposta.ok) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(resposta.valor) });
     }
     return writeBlocked(route);
   });

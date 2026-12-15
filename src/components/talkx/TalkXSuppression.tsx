@@ -6,12 +6,13 @@ import { fromTable } from '@/lib/supabaseHelpers';
 import { escapeOrFilterValue } from '@/lib/postgrestFilters';
 import { useDebounce } from '@/hooks/performance/useTimingHooks';
 import { useAuth } from '@/hooks/auth/useAuth';
+import { useDownloadPermission } from '@/hooks/system/useDownloadPermission';
 // X181: "Ver contato" usa o mesmo mecanismo de produto que as Tarefas e o
 // Catálogo já usam (evento `open-contact-chat` + view do inbox). O TalkXView
 // pode sobrescrever passando `onOpenContact`.
 import { openContactChat } from '@/components/catalog/useSendProduct';
 import { toast } from 'sonner';
-import { ShieldBan, Plus, Trash2, Search, UserX, ShieldCheck, Settings, ListChecks, X, AlertTriangle, UserPlus, UserMinus, PencilLine, FileInput, FileOutput, Activity, Pencil, Eye, Megaphone, RotateCcw, Save } from 'lucide-react';
+import { ShieldBan, Plus, Trash2, Search, UserX, ShieldCheck, Settings, ListChecks, X, AlertTriangle, UserPlus, UserMinus, PencilLine, FileInput, FileOutput, Activity, Pencil, Eye, Megaphone, RotateCcw, Save, History } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { TalkXDialogShell } from './kit/dialogs';
 import { Input } from '@/components/ui/input';
@@ -31,13 +32,21 @@ import {
   type TalkXSuppressionStat,
 } from '@/hooks/integrations/useTalkXSuppression';
 import { fetchAllTalkXPages } from '@/hooks/talkx/paginacao';
+import { useTalkXSuppressionList, type TalkXSuppressionListRow } from '@/hooks/integrations/useTalkXSuppression';
 import { ProtectionGauge } from './suppression/ProtectionGauge';
+import { SuppressionReasonsDialog } from './suppression/SuppressionReasonsDialog';
+import { TalkXSuppressionLedgerDialog } from './suppression/TalkXSuppressionLedgerDialog';
+import { SuppressionImportDialog, type SuppressionImportPayload } from './suppression/SuppressionImportDialog';
+import { baixarListaDeSupressao, chaveDoTelefone } from './suppression/talkxSuppressionFile';
+import { useTalkXSuppressionReasons } from '@/hooks/integrations/useTalkXSuppressionReasons';
 import { PRESETS_DO_MOCK } from './kit/dialogPresets';
 
 type ReasonCode = 'opt_out' | 'invalid_number' | 'manual' | 'lgpd' | 'no_commercial_permission' | 'bounce';
+/** X070: `reason_code` aponta para o catálogo `talkx_suppression_reasons`, que aceita motivos novos. */
+type ReasonCodeValue = ReasonCode | (string & {});
 type SuppressionStatus = 'suprimido' | 'expirado' | 'removido';
 type ExpiryChoice = 'never' | '30' | '90' | 'date';
-type EditReasonChoice = ReasonCode | 'keep';
+type EditReasonChoice = ReasonCodeValue | 'keep';
 type EditExpiryChoice = ExpiryChoice | 'keep';
 
 interface BlacklistEntry {
@@ -46,18 +55,23 @@ interface BlacklistEntry {
   /** Telefone da própria supressão: preenchido quando o bloqueio é feito sem contato (eixo do telefone). */
   phone: string | null;
   reason: string | null;
-  reason_code: ReasonCode | null;
+  reason_code: ReasonCodeValue | null;
   blocked_by: string | null;
   created_at: string;
   origin: string;
   campaign_id: string | null;
+  /** Nome da campanha de origem (vem da RPC da lista). */
+  campaign_name?: string | null;
   expires_at: string | null;
   removed_by: string | null;
   removed_at: string | null;
+  /** Rótulo do motivo calculado no servidor (fallback do `reason`). */
+  reason_label?: string | null;
   contacts: { name: string; phone: string; company: string | null; avatar_url: string | null } | null;
 }
 
-const REASONS = ['Opt-out solicitado', 'Número inválido / bounce', 'Reclamação de spam', 'Sem permissão comercial', 'LGPD / revogação de consentimento', 'Bloqueio manual', 'Outro'];
+/** Opção "Outro" do seletor do Adicionar: texto livre, sem `reason_code` (o gatilho deriva da origem). */
+const OTHER_REASON = '__outro';
 
 // Motivos do enum do banco (`talkx_blacklist_reason`, M:20260910090000) com os
 // rótulos que esta tela já usa. A edição grava os dois: `reason_code` (enum, o
@@ -109,6 +123,29 @@ function displayName(entry: Pick<BlacklistEntry, 'phone' | 'contacts'>): string 
   return entry.contacts?.name ?? displayPhone(entry);
 }
 
+/** X176 — linha de `talkx_suppression_list` no formato que a tabela já desenha. */
+function listRowToEntry(row: TalkXSuppressionListRow): BlacklistEntry {
+  return {
+    id: row.id,
+    contact_id: row.contact_id,
+    phone: row.phone,
+    reason: row.reason,
+    reason_code: row.reason_code as ReasonCodeValue | null,
+    blocked_by: null,
+    created_at: row.created_at,
+    origin: row.origin,
+    campaign_id: row.campaign_id,
+    campaign_name: row.campaign_name,
+    expires_at: row.expires_at,
+    removed_by: null,
+    removed_at: row.removed_at,
+    reason_label: row.reason_label,
+    contacts: row.contact_id || row.contact_name
+      ? { name: row.contact_name ?? '', phone: row.phone ?? '', company: null, avatar_url: row.contact_avatar }
+      : null,
+  };
+}
+
 function localDateInput(date: Date): string {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -145,7 +182,7 @@ function expiryToIso(choice: ExpiryChoice, date: string, now: number = Date.now(
   return new Date(now + Number(choice) * 24 * 60 * 60 * 1000).toISOString();
 }
 
-function isProtectedReason(code: ReasonCode): boolean {
+function isProtectedReason(code: ReasonCodeValue): boolean {
   return code === 'opt_out' || code === 'lgpd';
 }
 
@@ -261,7 +298,8 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
   const [addTab, setAddTab] = useState<'contact' | 'phone'>('contact');
   const [addContactId, setAddContactId] = useState('');
   const [addPhone, setAddPhone] = useState('');
-  const [addReason, setAddReason] = useState(REASONS[0]);
+  // Code do motivo escolhido no Adicionar ('' = o primeiro ativo do catálogo).
+  const [addReason, setAddReason] = useState('');
   const [addCustomReason, setAddCustomReason] = useState('');
   const [addOrigin, setAddOrigin] = useState<'manual'|'lgpd'>('manual');
   const [contactSearch, setContactSearch] = useState('');
@@ -290,7 +328,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
     setAddPhone('');
     setAddContactId('');
     setContactSearch('');
-    setAddReason(REASONS[0]);
+    setAddReason('');
     setAddCustomReason('');
     setAddOrigin('manual');
   };
@@ -299,6 +337,15 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
   // O filtro e a página entram na chave da consulta, então cada recorte tem o
   // seu próprio resultado (a resposta de uma página antiga não sobrescreve a nova).
   const [showHistory, setShowHistory] = useState(false);
+  const [showLedger, setShowLedger] = useState(false);
+  // X176 — "Saiba mais" era `href="#"` (link morto): agora abre a explicação do comportamento.
+  const [showHelp, setShowHelp] = useState(false);
+  // E53 — importar/exportar a lista em CSV (o inventário marcava só o "Adicionar"
+  // individual; quem chega com planilha de opt-outs não tinha por onde entrar).
+  const [showImport, setShowImport] = useState(false);
+  // X183 — exportar a lista expõe telefones; mesma guarda de LGPD que os outros
+  // exports do Talk X (TalkXTemplates, TalkXCampaignReport).
+  const { canDownload } = useDownloadPermission();
   const [historyPage, setHistoryPage] = useState(1);
   const [historyPageSize, setHistoryPageSize] = useState(ACTIVITY_HISTORY_PAGE_SIZE);
   const [historyType, setHistoryType] = useState<SuppressionActivityEventType | 'all'>('all');
@@ -307,44 +354,27 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
     limit: historyPageSize, page: historyPage - 1, eventType: historyType, enabled: showHistory,
   });
 
-  const { data: blacklist = [], isLoading, isError, error, refetch } = useQuery({
-    queryKey: ['talkx-blacklist', search],
-    queryFn: async () => {
-      // HZ2-013 — sem `.range()` o PostgREST devolvia só a primeira fatia (teto
-      // de linhas do projeto): a lista de supressão parava em 1000 linhas sem
-      // avisar. A ordem desempata por `id` para a fatia não repetir/perder linha
-      // entre páginas quando duas supressões têm o mesmo `created_at`.
-      const base = (embed: string) => supabase
-        .from('talkx_blacklist')
-        .select(`*, ${embed}(name, phone, company, avatar_url)`)
-        .is('removed_at', null)
-        .order('created_at', { ascending: false })
-        .order('id', { ascending: false });
-      const q = search.trim().toLowerCase();
-      if (!q) {
-        return fetchAllTalkXPages<BlacklistEntry>((from, to) => base('contacts').range(from, to));
-      }
-      // Um `.or()` não mistura colunas da supressão com colunas do contato:
-      // duas consultas filtradas no servidor, cada uma com o seu grupo, unidas por id.
-      // O join interno só entra na consulta do contato — a de colunas próprias
-      // precisa manter as supressões por telefone avulso (sem contato).
-      const qDigits = q.replace(/\D/g, '');
-      const phoneQuery = qDigits.length > 0 && /^[\d\s()+.-]+$/.test(q);
-      const term = escapeOrFilterValue(`%${q}%`);
-      const ownFilter = phoneQuery
-        ? `reason.ilike.${term},phone.ilike.${escapeOrFilterValue(`%${qDigits}%`)}`
-        : `reason.ilike.${term}`;
-      const [own, joined] = await Promise.all([
-        fetchAllTalkXPages<BlacklistEntry>((from, to) => base('contacts').or(ownFilter).range(from, to)),
-        fetchAllTalkXPages<BlacklistEntry>((from, to) => base('contacts!inner')
-          .or(`name.ilike.${term},phone.ilike.${term}`, { referencedTable: 'contacts' })
-          .range(from, to)),
-      ]);
-      const byId = new Map<string, BlacklistEntry>();
-      for (const row of [...own, ...joined]) byId.set(row.id, row);
-      return [...byId.values()].sort((x, y) => y.created_at.localeCompare(x.created_at));
-    },
+  // X176 — a lista vem de `talkx_suppression_list` (busca, origem, motivo,
+  // ordenação, status e paginação no servidor). Antes a tela puxava a tabela
+  // inteira em páginas de 1000 e não abria acima do teto do PostgREST.
+  const debouncedSearch = useDebounce(search.trim(), CONTACT_SEARCH_DEBOUNCE_MS);
+  // Os filtros entram na chave da consulta como estão (origem/motivo), então a
+  // RPC repete exatamente o que a tela mostra.
+  const list = useTalkXSuppressionList({
+    busca: debouncedSearch || null,
+    origens: filterValues.origin !== 'all' ? [filterValues.origin] : null,
+    motivos: filterValues.motivo !== 'all' ? [filterValues.motivo] : null,
+    status: 'suprimido',
+    ordenacao: 'data',
+    direcao: 'desc',
+    limite: pageSize,
+    offset: (page - 1) * pageSize,
   });
+  const { isLoading, isError, error, refetch } = list;
+  const total = list.total;
+  // A tabela, a seleção e os modais seguem trabalhando com a lista de linhas;
+  // o que vem do servidor é só a página atual (o `total` cuida da paginação).
+  const blacklist: BlacklistEntry[] = useMemo(() => list.rows.map(listRowToEntry), [list.rows]);
 
   const { data: availableContacts = [] } = useQuery({
     queryKey: ['contacts-for-blacklist', debouncedContactSearch],
@@ -372,28 +402,37 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
     [blacklist, addPhoneKey],
   );
 
-  /** Uso por motivo: quantos registros ativos da lista carregam cada rótulo. */
+  // X070 — catálogo de motivos (`talkx_suppression_reasons`): seletor do
+  // Adicionar e modal "Gerenciar motivos". Sem catálogo, os motivos do sistema.
+  const reasonsCatalog = useTalkXSuppressionReasons();
+  const { reasons: catalogReasons, activeReasons } = reasonsCatalog;
+  const addReasonCode = addReason === OTHER_REASON || activeReasons.some((r) => r.code === addReason)
+    ? addReason
+    : (activeReasons[0]?.code ?? OTHER_REASON);
+
+  /**
+   * Uso por motivo: registros ativos por `reason_code`. Linha antiga sem code
+   * cai no motivo de mesmo rótulo — os rótulos do seed diferem do texto
+   * histórico, então contar só pelo texto zerava o uso.
+   */
   const reasonUsage = useMemo(() => {
     const usage = new Map<string, number>();
     for (const b of blacklist) {
-      const label = (b.reason ?? '').trim() || 'Sem motivo';
-      usage.set(label, (usage.get(label) ?? 0) + 1);
+      const text = (b.reason ?? '').trim();
+      const code = b.reason_code ?? catalogReasons.find((r) => r.label === text)?.code;
+      if (code) usage.set(code, (usage.get(code) ?? 0) + 1);
     }
     return usage;
-  }, [blacklist]);
-
-  const filtered = useMemo(() => {
-    let r = blacklist;
-    if (filterValues.origin !== 'all') r = r.filter((b) => b.origin === filterValues.origin);
-    if (filterValues.motivo !== 'all') r = r.filter((b) => (b.reason ?? '').toLowerCase().includes(filterValues.motivo.toLowerCase()));
-    return r;
-  }, [blacklist, filterValues.origin, filterValues.motivo]);
+  }, [blacklist, catalogReasons]);
 
   const filterDefs = useMemo(() => [
     { key: 'origin', label: 'Todas as origens', allLabel: 'Todas as origens', options: Object.entries(SUPPRESSION_ORIGIN).map(([v, m]) => ({ value: v, label: m.label })) },
   ], []);
 
-  const paged = filtered.slice((page - 1) * pageSize, page * pageSize);
+  // X176 — a busca já foi aplicada no servidor, então "nenhum resultado" depende
+  // de haver termo OU filtro ativo: sem isso o vazio seria o estado da consulta.
+  const filteredOrSearched = Boolean(search.trim()) || hasActive;
+  const paged = blacklist;
   const pageIds = paged.map((b) => b.id);
   const allOnPageSelected = pageIds.length > 0 && pageIds.every((id) => selected.has(id));
   const toggleAllOnPage = () => {
@@ -447,7 +486,11 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
 
   const addMutation = useMutation({
     mutationFn: async () => {
-      const finalReason = addReason === 'Outro' ? addCustomReason || 'Outro' : addReason;
+      const chosen = activeReasons.find((r) => r.code === addReasonCode);
+      const finalReason = chosen ? chosen.label : addCustomReason.trim() || 'Outro';
+      // X070: o motivo do catálogo vai como `reason_code`. Origem LGPD continua
+      // gravando 'lgpd' (o que o motor lê); "Outro" deixa o gatilho derivar da origem.
+      const reasonCode = addOrigin === 'lgpd' ? 'lgpd' : chosen?.code;
       // Telefone avulso vai com TODOS os dígitos válidos (10 a 15). `addPhoneKey`
       // corta para os últimos 11 só para comparar duplicado — usá-lo aqui salvava
       // `5511998877665` truncado e a supressão não batia nas funções de banco que
@@ -455,12 +498,73 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
       const payload = addTab === 'phone'
         ? { phone: phoneDigits(addPhone), contact_id: null, reason: finalReason, blocked_by: profile?.id ?? null, origin: addOrigin }
         : { contact_id: addContactId, reason: finalReason, blocked_by: profile?.id ?? null, origin: addOrigin };
-      const { error } = await fromTable('talkx_blacklist').insert(payload);
+      const { error } = await fromTable('talkx_blacklist').insert(reasonCode ? { ...payload, reason_code: reasonCode } : payload);
       if (error) throw error;
     },
     onSuccess: () => { invalidateList(); toast.success('Contato adicionado à lista de supressão'); setShowAdd(false); resetAddForm(); },
     onError: (e: Error & { code?: string }) => toast.error(e.code === '23505' ? 'Este contato já está na lista de supressão' : `Erro: ${e.message}`),
   });
+
+  /**
+   * E53 — gravação em massa. Usa o MESMO formato do "Adicionar" (`phone` com
+   * todos os dígitos, `blocked_by` do perfil, `reason` + `reason_code`), em lotes
+   * de 100. O lote pode bater no índice único de telefone ativo quando outra
+   * aba suprimiu o número no meio do caminho; nesse caso cai linha a linha para
+   * não perder o arquivo inteiro por causa de um repetido.
+   */
+  const importMutation = useMutation({
+    mutationFn: async ({ rows, reasonCode }: { rows: SuppressionImportPayload[]; reasonCode: string }) => {
+      const code = reasonCode || undefined;
+      const linhas = rows.map((r) => ({
+        phone: r.telefone.replace(/\D/g, ''),
+        contact_id: null,
+        reason: r.motivo || 'Importado de planilha',
+        blocked_by: profile?.id ?? null,
+        origin: 'list',
+        ...(code ? { reason_code: code } : {}),
+      }));
+      let inseridos = 0;
+      let falhas = 0;
+      const LOTE = 100;
+      for (let i = 0; i < linhas.length; i += LOTE) {
+        const lote = linhas.slice(i, i + LOTE);
+        const { error } = await fromTable('talkx_blacklist').insert(lote);
+        if (!error) { inseridos += lote.length; continue; }
+        if (error.code !== '23505') throw error;
+        for (const linha of lote) {
+          const { error: erroLinha } = await fromTable('talkx_blacklist').insert(linha);
+          if (erroLinha) falhas++; else inseridos++;
+        }
+      }
+      return { inseridos, falhas };
+    },
+    onSuccess: () => { invalidateList(); },
+  });
+
+  /** Chaves já suprimidas — o diálogo usa para não contar duas vezes o mesmo número. */
+  const chavesSuprimidas = useMemo(() => {
+    const set = new Set<string>();
+    for (const b of blacklist) {
+      const chave = chaveDoTelefone(b.contacts?.phone ?? b.phone ?? '');
+      if (chave) set.add(chave);
+    }
+    return set;
+  }, [blacklist]);
+
+  /** E53 — a planilha sai com os campos que a própria tela mostra, para auditar/migrar. */
+  const exportarLista = () => {
+    const ativos = blacklist.filter((b) => suppressionStatus(b) === 'suprimido');
+    if (ativos.length === 0) { toast.error('Não há contatos suprimidos para exportar'); return; }
+    baixarListaDeSupressao(ativos.map((b) => ({
+      telefone: (b.contacts?.phone ?? b.phone ?? '').replace(/\D/g, ''),
+      nome: b.contacts?.name ?? null,
+      motivo: b.reason_label ?? b.reason ?? null,
+      origem: SUPPRESSION_ORIGIN[b.origin as keyof typeof SUPPRESSION_ORIGIN]?.label ?? b.origin,
+      expiraEm: b.expires_at,
+      adicionadoEm: b.created_at,
+    })));
+    toast.success(`${ativos.length} contato(s) exportado(s)`);
+  };
 
   const addReady = addTab === 'phone' ? Boolean(addPhoneKey) && !addPhoneDuplicate : Boolean(addContactId);
 
@@ -472,14 +576,20 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
 
   // "Desfazer" do aviso de remoção (10 s): devolve a linha ao estado ativo.
   const restoreMutation = useMutation({
-    mutationFn: async (ids: string[]) => updateEntries(ids, { removed_by: null, removed_at: null }),
+    mutationFn: async (ids: string[]) => updateEntries(ids, { removed_by: null, removed_at: null, removal_reason: null }),
     onSuccess: () => { invalidateList(); toast.success('Contato de volta à lista de supressão'); },
     onError: (e: Error) => toast.error(`Erro: ${e.message}`),
   });
 
+  // X071 — a remoção é soft delete (o banco recusa DELETE) e grava o motivo
+  // digitado em `removal_reason`, que fica na linha e na trilha de auditoria.
   const removeMutation = useMutation({
-    mutationFn: async (ids: string[]) => updateEntries(ids, { removed_by: profile?.id ?? null, removed_at: new Date().toISOString() }),
-    onSuccess: (_data, ids) => {
+    mutationFn: async ({ ids, reason }: { ids: string[]; reason: string }) => updateEntries(ids, {
+      removed_by: profile?.id ?? null,
+      removed_at: new Date().toISOString(),
+      removal_reason: reason.trim() || null,
+    }),
+    onSuccess: (_data, { ids }) => {
       invalidateList();
       setRemoving(null);
       setSelectedIds(new Set<string>());
@@ -493,7 +603,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
 
   // Reativar vale para Removido e Expirado: volta a ativo sem prazo (nunca expira).
   const reactivateMutation = useMutation({
-    mutationFn: async (entry: BlacklistEntry) => updateEntries([entry.id], { removed_by: null, removed_at: null, expires_at: null }),
+    mutationFn: async (entry: BlacklistEntry) => updateEntries([entry.id], { removed_by: null, removed_at: null, expires_at: null, removal_reason: null }),
     onSuccess: () => { invalidateList(); toast.success('Supressão reativada'); },
     onError: (e: Error) => toast.error(`Erro: ${e.message}`),
   });
@@ -536,7 +646,8 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
     }
     const payload: Record<string, unknown> = {};
     if (editReason !== 'keep') {
-      const label = REASON_CODES.find((r) => r.code === editReason)?.label ?? editReason;
+      const label = REASON_CODES.find((r) => r.code === editReason)?.label
+        ?? catalogReasons.find((r) => r.code === editReason)?.label ?? editReason;
       payload.reason = label;
       payload.reason_code = editReason;
     }
@@ -612,10 +723,10 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
             entity="os contatos suprimidos"
             onRetry={() => refetch()}
             skeleton={<div className="p-4"><TalkXSkeletonRows rows={5} /></div>}
-            isEmpty={blacklist.length === 0 && !search.trim()}
+            isEmpty={blacklist.length === 0 && !filteredOrSearched}
             empty={<div className="p-4"><TalkXEmptyState icon={ShieldCheck} title="Nenhum contato na lista de supressão" description="Contatos suprimidos são automaticamente excluídos de todos os envios de campanhas, segmentos e automações." /></div>}
           >
-           {filtered.length === 0 ? (<div className="p-4"><TalkXEmptyState icon={Search} title="Nenhum resultado" /></div>)
+           {paged.length === 0 ? (<div className="p-4"><TalkXEmptyState icon={Search} title="Nenhum resultado" /></div>)
            : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] border-collapse">
@@ -634,13 +745,13 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
                         <Td>
                           <div className="flex items-center gap-2.5">
                             <div className="w-8 h-8 rounded-full bg-dash-red/10 flex items-center justify-center text-xs font-bold text-dash-red shrink-0">{b.contacts?.avatar_url ? <img src={b.contacts.avatar_url} alt="" className="w-full h-full rounded-full object-cover" loading="lazy" decoding="async" /> : (b.contacts?.name || '?')[0].toUpperCase()}</div>
-                            <div className="min-w-0"><p className="text-[13px] font-medium text-foreground truncate">{b.contacts?.name ?? 'Sem contato vinculado'}</p><p className="text-2xs text-foreground-secondary truncate">{b.contacts?.company}</p></div>
+                            <div className="min-w-0"><p className="text-[13px] font-medium text-foreground truncate">{b.contacts?.name || 'Sem contato vinculado'}</p><p className="text-2xs text-foreground-secondary truncate">{b.contacts?.company}</p></div>
                           </div>
                         </Td>
                         <Td><span className="text-xs text-foreground-secondary">{displayPhone(b)}</span></Td>
                         <Td><Pill label={om.label} tone={om.tone} /></Td>
                         <Td><span className="text-xs text-foreground-secondary max-w-[180px] block truncate">{b.reason || '—'}</span></Td>
-                        <Td><span className="text-2xs text-foreground-secondary">{b.campaign_id ? 'Campanha' : '—'}</span></Td>
+                        <Td><span className="text-2xs text-foreground-secondary">{b.campaign_name ?? (b.campaign_id ? 'Campanha' : '—')}</span></Td>
                         <Td><span className="text-xs text-foreground-secondary">{fmtDateTime(b.created_at)}</span></Td>
                         <Td><Pill label={status.label} tone={status.tone} dot /></Td>
                         <Td className="text-right">
@@ -654,7 +765,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
             </div>
           )}
           </TalkXQueryBoundary>
-          {filtered.length > 0 && <div className="px-4 pb-4 pt-2 border-t border-border/50"><TalkXPagination page={page} pageSize={pageSize} total={filtered.length} onPage={setPage} onPageSize={(n) => { setPageSize(n); setPage(1); }} noun="contatos suprimidos" /></div>}
+          {total > 0 && <div className="px-4 pb-4 pt-2 border-t border-border/50"><TalkXPagination page={page} pageSize={pageSize} total={total} onPage={setPage} onPageSize={(n) => { setPageSize(n); setPage(1); }} noun="contatos suprimidos" /></div>}
         </section>
       </div>
 
@@ -664,6 +775,15 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
           <div className="flex flex-col gap-2">
             <RailAction icon={Plus} color="blue" title="Adicionar contato" subtitle="Inserir manualmente" onClick={() => setShowAdd(true)} />
             <RailAction icon={Settings} color="violet" title="Gerenciar motivos" subtitle="Personalizar categorias" onClick={() => setShowReasons(true)} />
+            {/* X176 — a lista acima mostra só quem ESTÁ suprimido (`removed_at IS NULL`).
+                A RPC `talkx_suppression_list` separa no banco os expirados e os
+                removidos, com busca e paginação no servidor. */}
+            <RailAction icon={History} color="blue" title="Histórico da supressão" subtitle="Expirados e quem saiu da lista" onClick={() => setShowLedger(true)} />
+            {/* E53 — planilha: importar em massa e levar a lista para auditar. */}
+            <RailAction icon={FileInput} color="blue" title="Importar lista" subtitle="Planilha CSV de telefones" onClick={() => setShowImport(true)} />
+            {canDownload && (
+              <RailAction icon={FileOutput} color="green" title="Exportar lista" subtitle="CSV dos suprimidos de hoje" onClick={exportarLista} />
+            )}
           </div>
         </RailCard>
 
@@ -686,7 +806,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
         </RailCard>
         <div className="rounded-xl border border-dash-amber/30 bg-dash-amber/10 p-3 flex items-start gap-2.5">
           <AlertTriangle className="w-4 h-4 text-dash-amber shrink-0 mt-0.5" />
-          <p className="text-xs text-foreground-secondary">Contatos suprimidos são automaticamente excluídos de <b className="text-foreground">todos</b> os envios de campanhas, segmentos e automações. <a href="#" className="text-[hsl(var(--primary-text))] underline">Saiba mais →</a></p>
+          <p className="text-xs text-foreground-secondary">Contatos suprimidos são automaticamente excluídos de <b className="text-foreground">todos</b> os envios de campanhas, segmentos e automações. <a href="#" onClick={(e) => { e.preventDefault(); setShowHelp(true); }} className="text-[hsl(var(--primary-text))] underline">Saiba mais →</a></p>
         </div>
 
         <RailCard icon={Activity} color="violet" title="Atividade recente" subtitle="Últimas mudanças na lista de supressão">
@@ -772,11 +892,14 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
             </div>
             <div>
               <Label className="text-xs text-foreground-secondary">Motivo</Label>
-              <Select value={addReason} onValueChange={setAddReason}>
-                <SelectTrigger className="mt-1.5 bg-input/40 border-border/70"><SelectValue /></SelectTrigger>
-                <SelectContent>{REASONS.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}</SelectContent>
+              <Select value={addReasonCode} onValueChange={setAddReason}>
+                <SelectTrigger aria-label="Motivo" className="mt-1.5 bg-input/40 border-border/70"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {activeReasons.map((r) => <SelectItem key={r.code} value={r.code}>{r.label}</SelectItem>)}
+                  <SelectItem value={OTHER_REASON}>Outro</SelectItem>
+                </SelectContent>
               </Select>
-              {addReason === 'Outro' && <Textarea value={addCustomReason} onChange={(e) => setAddCustomReason(e.target.value)} placeholder="Descreva o motivo…" className="mt-2 bg-input/40 border-border/70" rows={2} />}
+              {addReasonCode === OTHER_REASON && <Textarea value={addCustomReason} onChange={(e) => setAddCustomReason(e.target.value)} placeholder="Descreva o motivo…" className="mt-2 bg-input/40 border-border/70" rows={2} />}
             </div>
           </div>
       </TalkXDialogShell>
@@ -796,6 +919,10 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
                 <SelectContent>
                   {editing?.bulk && <SelectItem value="keep">Manter atual</SelectItem>}
                   {REASON_CODES.map((r) => <SelectItem key={r.code} value={r.code}>{r.label}</SelectItem>)}
+                  {/* Linha com motivo criado no catálogo: mantém o motivo atual como opção. */}
+                  {editReason !== 'keep' && !REASON_CODES.some((r) => r.code === editReason) && (
+                    <SelectItem value={editReason}>{catalogReasons.find((r) => r.code === editReason)?.label ?? editReason}</SelectItem>
+                  )}
                 </SelectContent>
               </Select>
             </div>
@@ -822,7 +949,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
       <TalkXConfirmDialog
         open={!!removing}
         onClose={() => setRemoving(null)}
-        onConfirm={() => (removing ? removeMutation.mutateAsync(removing.ids) : false)}
+        onConfirm={({ reason }) => (removing ? removeMutation.mutateAsync({ ids: removing.ids, reason }) : false)}
         title={removingIsBulk ? `Remover ${removingEntries.length} contatos da lista?` : PRESETS_DO_MOCK.removerSupressao.title}
         subtitle={removingIsBulk ? `Remover ${removingEntries.length} contatos da lista` : PRESETS_DO_MOCK.removerSupressao.subtitle}
         description={removingIsBulk ? `Deseja remover ${removingEntries.length} contatos da lista de supressão?` : PRESETS_DO_MOCK.removerSupressao.description}
@@ -832,6 +959,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
         iconColor={PRESETS_DO_MOCK.removerSupressao.iconColor}
         details={removingDetails}
         checks={removingNeedsCheck ? [{ id: 'confirmacao', label: removingIsBulk ? 'Confirmo que esta seleção pediu para sair ou revogou o consentimento (LGPD).' : 'Confirmo que este contato pediu para sair ou revogou o consentimento (LGPD).' }] : []}
+        reasonField={{ label: 'Motivo da remoção', placeholder: 'Ex.: cliente pediu para voltar a receber', required: true }}
         confirmLabel={PRESETS_DO_MOCK.removerSupressao.confirmLabel}
         cancelLabel={PRESETS_DO_MOCK.removerSupressao.cancelLabel}
         loading={removeMutation.isPending}
@@ -841,7 +969,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
       <TalkXDialogShell open={showHistory} onClose={() => setShowHistory(false)} title="Atividade recente" className="max-w-xl">
         <div className="space-y-3 py-1">
           <Select value={historyType} onValueChange={(v) => { setHistoryType(v as SuppressionActivityEventType | 'all'); setHistoryPage(1); }}>
-            <SelectTrigger className="bg-input/40 border-border/70"><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Tipo de atividade" className="bg-input/40 border-border/70"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos os tipos</SelectItem>
               {SUPPRESSION_ACTIVITY_EVENT_TYPES.map((t) => <SelectItem key={t} value={t}>{ACTIVITY_FILTER_LABELS[t]}</SelectItem>)}
@@ -870,30 +998,37 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
         </div>
       </TalkXDialogShell>
 
-      {/* Modal gerenciar motivos */}
-      <TalkXDialogShell
-        open={showReasons}
-        onClose={() => setShowReasons(false)}
-        title="Motivos de supressão"
-        className="max-w-md"
-        footer={<GhostButton onClick={() => setShowReasons(false)}>Fechar</GhostButton>}
-      >
-        <ul className="divide-y divide-border/50 rounded-lg border border-border/60 max-h-72 overflow-auto">
-          {REASONS.map((r) => {
-            const usos = reasonUsage.get(r) ?? 0;
-            return (
-              <li key={r} className="flex items-center justify-between gap-3 px-3 py-2">
-                <div className="min-w-0">
-                  <p className="text-[13px] font-medium text-foreground truncate">{r}</p>
-                  <p className="text-2xs text-foreground-secondary">{usos === 1 ? '1 registro' : `${fmtInt(usos)} registros`}</p>
-                </div>
-                <Pill label="Sistema" tone="muted" />
-              </li>
-            );
-          })}
-        </ul>
-        <p className="text-2xs text-foreground-secondary">Criar, renomear e desativar categorias depende da tabela de motivos do módulo (ainda não criada).</p>
+      {/* X176 — "Saiba mais": explicação do comportamento real da lista (origens, prazo e estado) */}
+      <TalkXDialogShell open={showHelp} onClose={() => setShowHelp(false)} title="Como funciona a lista de supressão" className="max-w-xl">
+        <div className="space-y-3 py-1 text-xs text-foreground-secondary">
+          <p>Quem está nesta lista é excluído dos envios de campanhas, segmentos e automações — a exclusão vale no momento do disparo, não é só uma marcação visual.</p>
+          <ul className="list-disc space-y-1.5 pl-4">
+            <li><b className="text-foreground">Origem:</b> bloqueio manual, opt-out solicitado, opt-out automático, número inválido, LGPD ou sem permissão comercial.</li>
+            <li><b className="text-foreground">Prazo:</b> a entrada pode expirar em uma data escolhida, em N dias, ou nunca expirar.</li>
+            <li><b className="text-foreground">Situação:</b> só conta como supressão ativa enquanto não expirou e não foi removida; Expirado e Removido saem do bloqueio.</li>
+            <li><b className="text-foreground">Motivos protegidos:</b> opt-out e LGPD exigem confirmação extra para remover ou reduzir o bloqueio.</li>
+            <li><b className="text-foreground">Reativar:</b> devolve a entrada ao estado ativo, sem prazo de expiração.</li>
+          </ul>
+          <p>O histórico completo — quem entrou, quem saiu e o que expirou — fica em <b className="text-foreground">Histórico da supressão</b>.</p>
+        </div>
       </TalkXDialogShell>
+
+      {/* X176 — histórico da supressão pelo servidor (RPC `talkx_suppression_list`) */}
+      {showLedger && <TalkXSuppressionLedgerDialog open onClose={() => setShowLedger(false)} />}
+      {showImport && (
+        <SuppressionImportDialog
+          open
+          onClose={() => setShowImport(false)}
+          reasons={activeReasons}
+          jaSuprimidos={chavesSuprimidas}
+          onImport={(rows, reasonCode) => importMutation.mutateAsync({ rows, reasonCode })}
+        />
+      )}
+
+      {/* Modal gerenciar motivos (X070: catálogo `talkx_suppression_reasons`) */}
+      {showReasons && (
+        <SuppressionReasonsDialog open onClose={() => setShowReasons(false)} catalog={reasonsCatalog} usage={reasonUsage} />
+      )}
     </div>
   );
 }

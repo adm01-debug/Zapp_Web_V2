@@ -30,7 +30,12 @@ import { describe, expect, it, vi } from 'vitest';
 const { mockFrom } = vi.hoisted(() => ({ mockFrom: vi.fn() }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: (...args: unknown[]) => mockFrom(...args) },
+  // X176 — a RPC da trilha responde 404 (migration pendente) para o teste
+  // exercitar o caminho de consulta antiga, que segue como rede de segurança.
+  supabase: {
+    from: (...args: unknown[]) => mockFrom(...args),
+    rpc: () => Promise.resolve({ data: null, error: { message: 'Could not find the function public.talkx_suppression_activity' } }),
+  },
 }));
 
 import * as modulo from '@/hooks/integrations/useTalkXSuppression';
@@ -111,7 +116,9 @@ describe('Talk X · supressão — o hook morto saiu do módulo (TL-002)', () =>
     construtor.order.mockReturnValue(construtor);
     mockFrom.mockReturnValue(construtor);
 
-    const pagina = await modulo.fetchTalkXSuppressionActivity({ limit: 5, page: 0 });
+    // X176 — `all` vai pela RPC; o caminho antigo responde o filtro por tipo
+    // (e é a rede de segurança quando a função ainda não existe no banco).
+    const pagina = await modulo.fetchTalkXSuppressionActivity({ limit: 5, page: 0, eventType: 'suppression_add' });
 
     expect(mockFrom).toHaveBeenCalledWith('talkx_campaign_events');
     expect(construtor.select).toHaveBeenCalledWith(

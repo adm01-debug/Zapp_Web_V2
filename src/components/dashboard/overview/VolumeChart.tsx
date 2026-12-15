@@ -7,6 +7,7 @@ import {
 } from 'recharts';
 import { CHART_TICK_FONT_SIZE_SM } from '@/lib/chart-theme';
 import { DashboardCard, SectionHeader, CardSelect } from './DashboardCard';
+import { OwnPeriodBadge } from './OwnPeriodBadge';
 import { useTodayHourlyVolume } from '@/hooks/dashboard/useTodayHourlyVolume';
 import { useDemandPrediction } from '@/hooks/business/useDemandPrediction';
 
@@ -83,6 +84,7 @@ export function VolumeChart({ queueId, agentId }: VolumeChartProps = {}) {
       <SectionHeader
         icon={BarChart3}
         title="Volume de Atendimentos"
+        badge={<OwnPeriodBadge label="Período próprio" detail="Segue fila e agente do topo, mas o período é o do seletor deste cartão." />}
         subtitle="Comparativo de conversas ao longo do tempo"
         tileSize={44}
         right={(

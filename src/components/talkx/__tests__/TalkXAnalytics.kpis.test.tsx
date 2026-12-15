@@ -106,7 +106,9 @@ describe('TalkXAnalytics — filtros e KPIs da RPC (X185)', () => {
   it('cada filtro da barra vira argumento da RPC', async () => {
     wrap(<TalkXAnalytics campaigns={campaigns} />);
     await waitFor(() => expect(rpcMock).toHaveBeenCalled());
-    expect(rpcMock.mock.calls[0][0]).toBe('talkx_overview_stats');
+    // Sem depender de ORDEM: o rail tem painéis com RPC própria (ex.: as
+    // recomendações medidas no servidor), e qualquer um deles pode resolver primeiro.
+    await waitFor(() => expect(rpcMock.mock.calls.map((c) => c[0])).toContain('talkx_overview_stats'));
     // padrão: 30 dias, sem canal/origem/equipe.
     const base = lastArgs();
     expect(dias(base.p_from as string, base.p_to as string)).toBeGreaterThan(29);
@@ -245,8 +247,10 @@ describe('TalkXAnalytics — filtros e KPIs da RPC (X185)', () => {
     // Período + comparativo, e as seções de ranking e top segmentos (RPCs próprias, que
     // aqui também falham) mostram cada uma o seu erro em vez de sumir caladas.
     expect(screen.getByText('Não foi possível carregar as campanhas do ranking')).toBeTruthy();
+    // +1: o painel "Medido no servidor" (talkx_insights) também tem RPC própria e,
+    // falhando junto, mostra o seu próprio erro com retentar.
     expect(screen.queryAllByText('Tentar novamente').length).toBe(
-      2 + 1 + (screen.queryByTestId('talkx-top-segmentos') ? 1 : 0),
+      2 + 1 + 1 + (screen.queryByTestId('talkx-top-segmentos') ? 1 : 0),
     );
   });
 
@@ -280,5 +284,22 @@ describe('TalkXAnalytics — filtros e KPIs da RPC (X185)', () => {
         .forEach((label) => expect(screen.getAllByText(label).length).toBeGreaterThan(0));
     });
     expect(screen.getAllByTestId('kpi-card')).toHaveLength(5);
+  });
+
+  it('X073: conversões do período vão para o funil, e sem o campo o degrau diz "sem dados ainda"', async () => {
+    const funil = () => screen.getByRole('img', { name: /Funil da campanha/ }).getAttribute('aria-label') ?? '';
+
+    wrap(<TalkXAnalytics campaigns={campaigns} />);
+    await waitFor(() => expect(funil()).toContain('Conversões: sem dados ainda'));
+    screen.getByText('Funil da campanha');
+
+    // Mesma resposta com o campo que a X073 acrescenta à RPC.
+    document.body.innerHTML = '';
+    rpcMock.mockResolvedValue({
+      data: statsPayload({ current: { ...statsPayload().current, conversions: 7 } }),
+      error: null,
+    });
+    wrap(<TalkXAnalytics campaigns={campaigns} />);
+    await waitFor(() => expect(funil()).toMatch(/Conversões: 7 /));
   });
 });

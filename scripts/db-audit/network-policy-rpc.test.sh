@@ -41,7 +41,7 @@ fail() { printf '[FAIL] %s\n' "$1" >&2; exit 1; }
 remove_container() {
   local name="$1"
   if [[ "$name" =~ ^zapp-v2-netpolicy-(test|mut)-[0-9]+$ ]]; then
-    docker rm -f "$name" >/dev/null 2>&1 || true
+    docker rm -f -v "$name" >/dev/null 2>&1 || true
   fi
 }
 cleanup() { remove_container "$main_container"; remove_container "$mut_container"; }

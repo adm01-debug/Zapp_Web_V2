@@ -194,6 +194,9 @@ async function mockTalkMe(page: Page, registro: Registro, scenario: Scenario): P
     querObjetoUnico(route) ? { onboarding_completed: true } : [{ onboarding_completed: true }],
   ));
 
+  // `useFeatureFlag` (#3683) decide pela RPC `evaluate_feature_flags`; só a linha da tabela
+  // não liga mais a chave. Sem este mock o catch-all devolve null e o TALK ME some.
+  await page.route(/\/rest\/v1\/rpc\/evaluate_feature_flags/, (route) => json(route, ['inbox.talk-me']));
   await page.route(/\/rest\/v1\/feature_flags/, (route) => json(route, [{
     key: 'inbox.talk-me',
     enabled: true,

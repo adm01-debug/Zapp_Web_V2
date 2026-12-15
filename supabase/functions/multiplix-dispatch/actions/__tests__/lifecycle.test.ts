@@ -173,7 +173,15 @@ function tableBuilder(table: string, state: FakeState): any {
   b.eq = (c: string, v: unknown) => { eqs.push([c, v]); return b; };
   b.range = (from: number, to: number) => { range = [from, to]; return b; };
   b.limit = (n: number) => { range = [0, Math.max(0, n - 1)]; return b; };
-  b.insert = () => { state.insertCalls += 1; return b; };
+  b.insert = (rowsIn?: Row | Row[]) => {
+    state.insertCalls += 1;
+    // F79: o guard do `confirm` cria o bloco de texto de um rascunho antigo.
+    if (table === 'multiplix_blocks' && rowsIn) {
+      const list = Array.isArray(rowsIn) ? rowsIn : [rowsIn];
+      for (const r of list) state.blocks.push({ id: `nb${state.blocks.length + 1}`, ...r });
+    }
+    return b;
+  };
   b.maybeSingle = () => Promise.resolve(rows());
   b.single = () => Promise.resolve(rows());
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -299,6 +307,60 @@ Deno.test('F51 confirm: revisao desatualizada (versao != dispatch_version atual)
     `erro nomeado esperado, recebido ${JSON.stringify(json)}`,
   );
   assert(staleState.items.length === 0, 'revisao desatualizada nao pode materializar item');
+});
+
+// ---------------------------------------------------------------------------
+// F79 — resgate do rascunho antigo (sem bloco) no confirm
+// ---------------------------------------------------------------------------
+
+Deno.test('F79 confirm: rascunho antigo sem bloco materializa o texto do espelho', async () => {
+  const state = makeState({
+    blocks: [],
+    dispatch: {
+      id: DISPATCH_ID,
+      created_by: PROFILE_ID,
+      status: 'draft',
+      dispatch_version: 1,
+      scheduled_at: null,
+      whatsapp_connection_id: CONN_ID,
+      total_recipients: 2,
+      message_template: 'Ola {nome}, seu brinde saiu!',
+    },
+  });
+  const res = await handleConfirm(
+    makeCtx(state, { dispatch_id: DISPATCH_ID, dispatch_version: 1 }),
+  );
+  assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+  assert(state.blocks.length === 1, `esperado 1 bloco, recebido ${state.blocks.length}`);
+  const block = state.blocks[0];
+  assert(block.block_type === 'text', `bloco deve ser text, recebido ${String(block.block_type)}`);
+  assert(
+    (block.content as Row)?.text === 'Ola {nome}, seu brinde saiu!',
+    `texto do espelho deve ir para o bloco, recebido ${JSON.stringify(block.content)}`,
+  );
+  // 2 destinatarios x 1 bloco = 2 mensagens (o envio sai do bloco, nao do espelho).
+  assert(state.items.length === 2, `esperado 2 itens, recebido ${state.items.length}`);
+});
+
+Deno.test('F79 confirm: rascunho que ja tem bloco nao ganha bloco extra', async () => {
+  const state = makeState({
+    dispatch: {
+      id: DISPATCH_ID,
+      created_by: PROFILE_ID,
+      status: 'draft',
+      dispatch_version: 1,
+      scheduled_at: null,
+      whatsapp_connection_id: CONN_ID,
+      total_recipients: 2,
+      message_template: 'Ola {nome}!',
+    },
+  });
+  const res = await handleConfirm(
+    makeCtx(state, { dispatch_id: DISPATCH_ID, dispatch_version: 1 }),
+  );
+  assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+  assert(state.insertCalls === 0, `nao pode inserir nada, houve ${state.insertCalls} insert(s)`);
+  assert(state.blocks.length === 3, `blocos devem continuar 3, ha ${state.blocks.length}`);
 });
 
 // ---------------------------------------------------------------------------

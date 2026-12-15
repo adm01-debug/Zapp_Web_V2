@@ -294,6 +294,31 @@ describe('R2-AUTH-032 — papéis entram no contador sensível e nos filtros', (
     expect(screen.getByText('role_revoked')).toBeInTheDocument();
   });
 
+  it('filtro "Tentativas fora do escopo da caixa de entrada" consulta a ação e mostra o rótulo em pt-BR', async () => {
+    estado.dados = [
+      { id: 'sc1', action: 'unauthorized_inbox_scope_access', entity_type: 'inbox_scope', entity_id: null, user_id: 'uid1', details: { scope: 'all' }, ip_address: null, user_agent: null, created_at: new Date().toISOString() },
+    ];
+    render(<AuditLogDashboard />);
+    await waitFor(() => expect(valorDoCartao('Total de Logs')).toBe('1'));
+
+    fireEvent.click(screen.getByText('Tentativas fora do escopo da caixa de entrada'));
+
+    await waitFor(() =>
+      expect(estado.chamadas.eq).toContainEqual(['action', 'unauthorized_inbox_scope_access'])
+    );
+    expect(screen.getByText('Tentativa de acesso a escopo da caixa de entrada')).toBeInTheDocument();
+  });
+
+  it('filtro de tentativas fora do escopo sem registros mostra "Nenhuma tentativa indevida registrada"', async () => {
+    estado.dados = [];
+    render(<AuditLogDashboard />);
+    await waitFor(() => expect(valorDoCartao('Total de Logs')).toBe('0'));
+
+    fireEvent.click(screen.getByText('Tentativas fora do escopo da caixa de entrada'));
+
+    expect(await screen.findByText('Nenhuma tentativa indevida registrada')).toBeInTheDocument();
+  });
+
   it('filtro "Usuários" cobre entity_type user e user_roles', async () => {
     render(<AuditLogDashboard />);
     await waitFor(() => expect(valorDoCartao('Total de Logs')).toBe('6'));

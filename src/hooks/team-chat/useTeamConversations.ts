@@ -56,6 +56,7 @@ export function useTeamConversations() {
       const enriched: TeamConversation[] = conversations.map(conv => {
         const members = ((allMembers || []).filter(m => m.conversation_id === conv.id)) as unknown as TeamMember[];
         const inbox = inboxMap.get(conv.id);
+        const me = members.find(m => m.profile_id === profile.id);
 
         let displayName = conv.name;
         if (conv.type === 'direct' && !conv.name) {
@@ -97,6 +98,9 @@ export function useTeamConversations() {
           members,
           last_message: lastMsg,
           unread_count: Number(inbox?.unread_count ?? 0),
+          // Fixar/arquivar são da membership de quem está logado, não da conversa.
+          pinned_by_me: !!me?.is_pinned,
+          archived_by_me: !!me?.is_archived,
         };
       });
 

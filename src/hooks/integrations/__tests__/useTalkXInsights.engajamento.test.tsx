@@ -38,6 +38,9 @@ const h = vi.hoisted(() => {
       };
       return q;
     },
+    // X075: este arquivo prova as regras LOCAIS (fallback do hook). A RPC
+    // `talkx_insights` responde "ausente" para o hook usar exatamente esse caminho.
+    rpc: () => Promise.resolve({ data: null, error: { code: 'PGRST202' } }),
   };
 
   return { state, client };

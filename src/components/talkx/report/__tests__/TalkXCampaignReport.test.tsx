@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';
@@ -10,8 +10,18 @@ const { state } = vi.hoisted(() => ({
   state: {
     recipients: [] as unknown[],
     report: null as unknown,
+    segments: [] as unknown[],
+    heatmap: null as unknown,
+    heatmapError: null as unknown,
   },
 }));
+const { pdfBuilder, toastError } = vi.hoisted(() => ({
+  pdfBuilder: vi.fn(),
+  toastError: vi.fn(),
+}));
+
+vi.mock('@/lib/talkxReportPdf', () => ({ buildTalkXCampaignPdfBlob: pdfBuilder }));
+vi.mock('sonner', () => ({ toast: { error: toastError, success: vi.fn() } }));
 
 vi.mock('@/hooks/system/useDownloadPermission', () => ({
   useDownloadPermission: () => ({ canDownload: false, isLoading: false }),
@@ -38,7 +48,15 @@ vi.mock('@/lib/supabaseHelpers', () => {
     fromTable,
     supabase: {
       from: fromTable,
-      rpc: () => Promise.resolve({ data: state.report, error: null }),
+      rpc: (name: string) => {
+        if (name === 'talkx_campaign_heatmap') {
+          return Promise.resolve({ data: state.heatmapError ? null : state.heatmap, error: state.heatmapError });
+        }
+        if (name === 'talkx_campaign_segment_progress') {
+          return Promise.resolve({ data: state.segments, error: null });
+        }
+        return Promise.resolve({ data: state.report, error: null });
+      },
       channel: realtimeChannel,
       removeChannel: vi.fn(),
     },
@@ -54,7 +72,18 @@ vi.mock('../TalkXReportFunnel', () => ({
   TalkXReportFunnel: () => React.createElement('div', { 'data-testid': 'funnel' }),
 }));
 vi.mock('../TalkXReportHeatmap', () => ({
-  TalkXReportHeatmap: () => React.createElement('div', { 'data-testid': 'heatmap' }),
+  TalkXReportHeatmap: ({ matrix, metric, onMetricChange }: {
+    matrix: number[][]; metric: string; onMetricChange: (m: string) => void;
+  }) =>
+    React.createElement(
+      'div',
+      {
+        'data-testid': 'heatmap',
+        'data-metric': metric,
+        'data-sum': String(matrix.flat().reduce((a, b) => a + b, 0)),
+      },
+      React.createElement('button', { type: 'button', onClick: () => onMetricChange('sent') }, 'métrica envios'),
+    ),
 }));
 
 describe('talkxReportData', () => {
@@ -109,6 +138,32 @@ describe('talkxReportData', () => {
       const grid = talkxReportHeatmapFromTimestamps(['2026-10-05T10:00:00Z'], 'America/Sao_Paulo');
       expect(grid[0][7]).toBe(1);
     });
+    it('domingo cai na linha 6, nao na linha 0 — guarda do mapeamento de dia', () => {
+      // 2026-10-11T10:00:00Z e domingo 07h em Sao_Paulo. A tabela WEEKDAY_INDEX
+      // (talkxReportData.ts:29) usa Segunda=0 ... Domingo=6, ao contrario do
+      // getDay() do JS, que comeca no domingo. Sem esta guarda, trocar as duas
+      // convencoes joga o envio de domingo na linha da segunda e ninguem ve.
+      const grid = talkxReportHeatmapFromTimestamps(['2026-10-11T10:00:00Z'], 'America/Sao_Paulo');
+      expect(grid[6][7]).toBe(1);
+      expect(grid[0][7]).toBe(0);
+    });
+    it('terca cai na linha 1 — fecha o intervalo entre segunda e domingo', () => {
+      const grid = talkxReportHeatmapFromTimestamps(['2026-10-06T10:00:00Z'], 'America/Sao_Paulo');
+      expect(grid[1][7]).toBe(1);
+      expect(grid[0][7]).toBe(0);
+      expect(grid[6][7]).toBe(0);
+    });
+    it('a semana inteira mapeia uma linha distinta por dia', () => {
+      // 2026-10-05 e segunda; sete dias seguidos cobrem as 7 linhas, uma vez cada.
+      const semana = [
+        '2026-10-05T10:00:00Z', '2026-10-06T10:00:00Z', '2026-10-07T10:00:00Z',
+        '2026-10-08T10:00:00Z', '2026-10-09T10:00:00Z', '2026-10-10T10:00:00Z',
+        '2026-10-11T10:00:00Z',
+      ];
+      const grid = talkxReportHeatmapFromTimestamps(semana, 'America/Sao_Paulo');
+      expect(grid.map((linha) => linha[7])).toEqual([1, 1, 1, 1, 1, 1, 1]);
+      expect(grid.flat().reduce((a, b) => a + b, 0)).toBe(7);
+    });
     it('ignora valores null e undefined', () => {
       const grid = talkxReportHeatmapFromTimestamps([null, undefined], 'America/Sao_Paulo');
       expect(grid.flat().every((v) => v === 0)).toBe(true);
@@ -147,13 +202,16 @@ describe('TalkXCampaignReport', () => {
   beforeEach(() => {
     state.recipients = [];
     state.report = null;
+    state.segments = [];
+    state.heatmap = null;
+    state.heatmapError = null;
   });
 
-  function renderReport() {
+  function renderReport(campanha: TalkXCampaign = campaign, creators?: Record<string, string>) {
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     return render(
       <QueryClientProvider client={qc}>
-        <TalkXCampaignReport campaign={campaign} onBack={vi.fn()} />
+        <TalkXCampaignReport campaign={campanha} creators={creators} onBack={vi.fn()} />
       </QueryClientProvider>,
     );
   }
@@ -166,6 +224,94 @@ describe('TalkXCampaignReport', () => {
     renderReport();
     expect(screen.getByText('Campanha Teste')).toBeInTheDocument();
   });
+  it('mostra o nome do Responsável quando a campanha tem dono e o mapa de criadores chega', async () => {
+    // TalkXCampaignReport.tsx:327 só desenha "Responsável" com campaign.owner E
+    // creators[owner]. Nenhum teste passava a prop creators, então o campo podia
+    // sumir da tela sem nada reclamar.
+    state.report = {
+      kpis: {
+        total_recipients: 100, sent_count: 100, delivered_count: 90,
+        read_count: 50, failed_count: 5, outcome_unknown_count: 5,
+        delivery_rate_pct: 90, duration_secs: 300,
+      },
+    };
+    renderReport({ ...campaign, owner: 'user-7' }, { 'user-7': 'Joaquim Ataides' });
+    expect(await screen.findByText('Responsável')).toBeInTheDocument();
+    expect(screen.getByText('Joaquim Ataides')).toBeInTheDocument();
+  });
+
+  it('omite o Responsável quando o dono não está no mapa de criadores', async () => {
+    state.report = {
+      kpis: {
+        total_recipients: 100, sent_count: 100, delivered_count: 90,
+        read_count: 50, failed_count: 5, outcome_unknown_count: 5,
+        delivery_rate_pct: 90, duration_secs: 300,
+      },
+    };
+    renderReport({ ...campaign, owner: 'user-7' }, { 'outro-user': 'Alguem' });
+    await screen.findByText('Resumo da Campanha');
+    expect(screen.queryByText('Responsável')).toBeNull();
+  });
+
+  it('cartão "Resumo da Campanha" mostra os rótulos e os números dos KPIs', async () => {
+    // Os rótulos vivem em TalkXCampaignReport.tsx:247-254 e o cartão em :315.
+    // Nenhum teste da main afirmava nenhum deles: o cartão podia perder campos
+    // em silêncio.
+    state.report = {
+      kpis: {
+        total_recipients: 100, sent_count: 100, delivered_count: 90,
+        read_count: 50, failed_count: 5, outcome_unknown_count: 7,
+        delivery_rate_pct: 90, duration_secs: 300,
+      },
+    };
+    renderReport();
+    expect(await screen.findByText('Resumo da Campanha')).toBeInTheDocument();
+    for (const rotulo of ['Destinatários', 'Enviados', 'Entregues', 'Respostas', 'Lidas', 'Falhas', 'A confirmar', 'Duração']) {
+      expect(screen.getByText(rotulo)).toBeInTheDocument();
+    }
+    // "A confirmar" = outcome_unknown_count: o numero tem de vir do KPI, nao de
+    // outro campo. 7 e distinto de todos os outros valores deste fixture.
+    expect(screen.getByText('7')).toBeInTheDocument();
+    expect(screen.getByText('Fuso do relatório')).toBeInTheDocument();
+  });
+
+  it('mini-barras dos KPIs: só Enviados, Entregues e Respostas recebem sparkline (T13-023)', async () => {
+    // A série do relatório é montada a partir de talkx_recipients.sent_at, então
+    // não existe série para Lidas/Falhas/A confirmar/Duração. O cartão não pode
+    // inventar barra para quem não tem fonte.
+    state.report = {
+      kpis: {
+        total_recipients: 100, sent_count: 100, delivered_count: 90,
+        read_count: 50, failed_count: 5, outcome_unknown_count: 7,
+        delivery_rate_pct: 90, duration_secs: 300,
+      },
+    };
+    state.recipients = [
+      { sent_at: '2026-10-05T10:00:00Z', delivered_at: '2026-10-05T10:00:05Z', replied_at: null },
+      { sent_at: '2026-10-06T10:00:00Z', delivered_at: '2026-10-06T10:00:05Z', replied_at: '2026-10-06T11:00:00Z' },
+      { sent_at: '2026-10-07T10:00:00Z', delivered_at: null, replied_at: null },
+    ];
+    renderReport();
+    expect(await screen.findByText('Resumo da Campanha')).toBeInTheDocument();
+    const barras = await screen.findAllByTestId('kpi-bars');
+    expect(barras).toHaveLength(3);
+    barras.forEach((b) => expect(b.querySelectorAll('div').length).toBeGreaterThan(0));
+  });
+
+  it('mini-barras: sem série de envios o cartão não desenha sparkline nenhum', async () => {
+    state.report = {
+      kpis: {
+        total_recipients: 100, sent_count: 100, delivered_count: 90,
+        read_count: 50, failed_count: 5, outcome_unknown_count: 7,
+        delivery_rate_pct: 90, duration_secs: 300,
+      },
+    };
+    state.recipients = [];
+    renderReport();
+    expect(await screen.findByText('Resumo da Campanha')).toBeInTheDocument();
+    expect(screen.queryAllByTestId('kpi-bars')).toHaveLength(0);
+  });
+
   it('renderiza os três cartões gráficos quando KPIs estão disponíveis', async () => {
     state.report = {
       kpis: {
@@ -190,5 +336,108 @@ describe('TalkXCampaignReport', () => {
     renderReport();
     const perf = await screen.findByTestId('performance');
     expect(perf.getAttribute('data-has-conversion')).toBe('false');
+  });
+  it('falha ao gerar o PDF avisa o usuário e libera o botão', async () => {
+    state.report = {
+      kpis: {
+        total_recipients: 100, sent_count: 100, delivered_count: 90,
+        read_count: 50, failed_count: 5, outcome_unknown_count: 5,
+        delivery_rate_pct: 90, duration_secs: 300,
+      },
+    };
+    pdfBuilder.mockRejectedValueOnce(new Error('chunk jspdf indisponível'));
+    renderReport();
+    fireEvent.click(await screen.findByRole('button', { name: 'PDF' }));
+    await waitFor(() => expect(toastError).toHaveBeenCalledWith('Não foi possível gerar o PDF. Tente novamente.'));
+    expect(screen.getByRole('button', { name: 'PDF' })).toBeEnabled();
+  });
+
+  it('monta os cards órfãos resgatados (Fila por Segmento e Linha do Tempo Operacional)', async () => {
+    state.segments = [
+      { segment_id: 's1', position: 1, total: 2, sent: 2, delivered: 2, failed: 0, remaining: 0, percent: 100, status: 'done', total_segments: 1, pending_segments: 0 },
+    ];
+    state.report = {
+      kpis: {
+        total_recipients: 2, sent_count: 2, delivered_count: 2,
+        read_count: 1, failed_count: 0, outcome_unknown_count: 0,
+        delivery_rate_pct: 100, duration_secs: 60,
+      },
+    };
+    renderReport();
+    expect(await screen.findByText('Fila por Segmento')).toBeInTheDocument();
+    expect(screen.getByText('Linha do Tempo Operacional')).toBeInTheDocument();
+  });
+  describe('X074 — mapa de Envios vem da RPC talkx_campaign_heatmap', () => {
+    const kpis = {
+      total_recipients: 3, sent_count: 3, delivered_count: 3,
+      read_count: 0, failed_count: 0, outcome_unknown_count: 0,
+      delivery_rate_pct: 100, duration_secs: 60,
+    };
+    // Amostra do cliente: 1 envio. A RPC conta a campanha inteira: 500.
+    const amostra = [{ sent_at: '2026-10-05T10:00:00Z', delivered_at: null, replied_at: '2026-10-05T11:00:00Z' }];
+    // X074: a mesma célula traz o balde de resposta (responded_*), e a soma de
+    // responded é só 40 para não coincidir com o 500 dos envios.
+    const rpc = {
+      campaign_id: 'camp-test-1', tz: 'America/Sao_Paulo',
+      cells: [
+        { dow: 1, hour: 7, sent: 500, delivered: 480, replied: 40, responded_dow: 1, responded_hour: 18, responded: 40 },
+      ],
+    };
+
+    async function abrirEnvios() {
+      fireEvent.click(await screen.findByRole('button', { name: 'métrica envios' }));
+      return screen.getByTestId('heatmap');
+    }
+
+    it('com a métrica Envios, a grade é a da RPC (campanha inteira), não a da amostra', async () => {
+      state.report = { kpis };
+      state.recipients = amostra;
+      state.heatmap = rpc;
+      renderReport();
+      const heatmap = await abrirEnvios();
+      expect(heatmap.getAttribute('data-metric')).toBe('sent');
+      await waitFor(() => expect(screen.getByTestId('heatmap').getAttribute('data-sum')).toBe('500'));
+    });
+
+    it('métrica Respostas usa a grade de responded_* da RPC (hora da resposta, campanha inteira)', async () => {
+      state.report = { kpis };
+      state.recipients = amostra;
+      state.heatmap = rpc;
+      renderReport();
+      const heatmap = await screen.findByTestId('heatmap');
+      expect(heatmap.getAttribute('data-metric')).toBe('replied');
+      // 40 da RPC, não 1 da amostra do cliente
+      await waitFor(() => expect(screen.getByTestId('heatmap').getAttribute('data-sum')).toBe('40'));
+    });
+
+    it('RPC antiga sem responded_* → métrica Respostas volta para a hora do replied_at da amostra', async () => {
+      state.report = { kpis };
+      state.recipients = amostra;
+      state.heatmap = { campaign_id: 'camp-test-1', tz: 'America/Sao_Paulo', cells: [{ dow: 1, hour: 7, sent: 500, delivered: 480, replied: 40 }] };
+      renderReport();
+      const heatmap = await screen.findByTestId('heatmap');
+      expect(heatmap.getAttribute('data-metric')).toBe('replied');
+      // a grade de respostas do servidor estaria zerada; melhor a amostra do que uma tela vazia
+      await waitFor(() => expect(screen.getByTestId('heatmap').getAttribute('data-sum')).toBe('1'));
+    });
+
+    it('fuso da campanha diferente do fuso da RPC → volta para a amostra', async () => {
+      state.report = { kpis };
+      state.recipients = amostra;
+      state.heatmap = rpc;
+      renderReport({ ...campaign, schedule_timezone: 'America/Manaus' });
+      await abrirEnvios();
+      await waitFor(() => expect(screen.getByTestId('heatmap').getAttribute('data-sum')).toBe('1'));
+    });
+
+    it('RPC com erro de permissão (42501) → volta para a amostra sem quebrar a tela', async () => {
+      state.report = { kpis };
+      state.recipients = amostra;
+      state.heatmapError = { code: '42501', message: 'not found' };
+      renderReport();
+      await abrirEnvios();
+      await waitFor(() => expect(screen.getByTestId('heatmap').getAttribute('data-sum')).toBe('1'));
+      expect(screen.getByText('Resumo da Campanha')).toBeInTheDocument();
+    });
   });
 });

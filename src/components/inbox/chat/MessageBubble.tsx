@@ -258,14 +258,14 @@ export const MessageBubble = memo(function MessageBubble({
 
                 {message.type === 'image' && message.mediaUrl && (
                   <div className={cn("overflow-hidden relative", message.content ? "mb-1.5 -mx-1 -mt-0.5 rounded-xl" : "w-full")}>
-                    <MessageImage src={message.mediaUrl} />
+                    <MessageImage src={message.mediaUrl} messageId={message.id} />
                     <QuarantineBadge messageId={message.id} className="absolute m-1.5 left-0 top-0" />
                   </div>
                 )}
 
                 {message.type === 'video' && message.mediaUrl && (
                   <div className="mb-1.5 relative">
-                    <VideoPreview url={message.mediaUrl} caption={message.content} isSent={isSent} />
+                    <VideoPreview url={message.mediaUrl} caption={message.content} isSent={isSent} messageId={message.id} />
                     <QuarantineBadge messageId={message.id} className="absolute m-1.5 left-0 top-0" />
                   </div>
                 )}
@@ -282,7 +282,7 @@ export const MessageBubble = memo(function MessageBubble({
 
                 {message.type === 'document' && message.mediaUrl && (
                   <div className="mb-1.5">
-                    <DocumentPreview url={message.mediaUrl} fileName={searchQuery && highlightedMessageIds?.has(message.id) && message.content ? '' : (message.content || 'documento')} isSent={isSent} />
+                    <DocumentPreview url={message.mediaUrl} fileName={searchQuery && highlightedMessageIds?.has(message.id) && message.content ? '' : (message.content || 'documento')} isSent={isSent} messageId={message.id} />
                     <QuarantineBadge messageId={message.id} className="mt-1" />
                     {searchQuery && highlightedMessageIds?.has(message.id) && message.content && (
                       <p className="text-xs mt-1 px-1"><HighlightedText text={message.content} query={searchQuery} /></p>
@@ -301,7 +301,7 @@ export const MessageBubble = memo(function MessageBubble({
 
                 {message.type === 'sticker' && message.mediaUrl && (
                   <div className="mb-1 group/sticker relative">
-                    <MessageImage src={message.mediaUrl} alt="Sticker" />
+                    <MessageImage src={message.mediaUrl} alt="Sticker" messageId={message.id} />
                     <QuarantineBadge messageId={message.id} className="absolute top-1 left-1" />
                     {!isSent && (
                       <button
@@ -327,7 +327,19 @@ export const MessageBubble = memo(function MessageBubble({
                             let category = 'recebidas';
                             try {
                               const { data: classifyData, error: classifyErr } = await supabase.functions.invoke('classify-sticker', { body: { image_url: message.mediaUrl } });
-                              if (!classifyErr && classifyData?.category) category = classifyData.category;
+                              // IA-025: o classificador devolve, alem de `category`, o ESTADO.
+                              // Fora de 'ok' (`provider_error`, `input_error`, `low_confidence`...)
+                              // nao ha conclusao — gravar `category` ali seria tomar falha tecnica
+                              // por categoria real. A figurinha entra como 'recebidas' e o toast
+                              // diz que a classificacao nao veio. Resposta SEM `state` mantem o
+                              // comportamento anterior.
+                              const estado = (classifyData as { state?: string } | null)?.state;
+                              const classificacaoOk = classifyErr ? false : estado === undefined || estado === 'ok';
+                              if (classificacaoOk && classifyData?.category) category = classifyData.category;
+                              else if (!classificacaoOk) {
+                                log.warn('Classificacao da figurinha nao concluida; salva como recebidas');
+                                toast({ title: 'Figurinha salva, mas a classificacao com IA nao foi concluida.' });
+                              }
                             } catch (err) { log.error('Unexpected error in MessageBubble:', err); }
                             // Y29 P0-03: a cópia nasce e fica no bucket privado; a biblioteca
                             // guarda SÓ o locator durável dela.

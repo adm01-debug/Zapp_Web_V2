@@ -50,33 +50,70 @@ function SentimentResult({ sentiment }: { sentiment: unknown }) {
     : <span className="text-muted-foreground">—</span>;
 }
 
-function TrendText({ trend, label }: { trend?: { direction: 'up' | 'down' | 'stable'; percentage: number }; label: string }) {
+function TrendText({ trend, label }: { trend?: { direction: 'up' | 'down' | 'stable'; percentage: number; change?: number; semBase?: boolean }; label: string }) {
   if (!trend || trend.direction === 'stable') return <p className="text-xs text-muted-foreground">{label}</p>;
   const up = trend.direction === 'up';
   const Arrow = up ? TrendingUp : TrendingDown;
+  // DASH-074: período anterior sem amostra não tem base para "%". Mostra a
+  // diferença absoluta ("+3 no período") em vez de um "100%" inventado.
+  const semBase = trend.semBase === true;
   return (
     <div className="text-right">
       <p className={cn('flex items-center justify-end gap-1 text-[13px] font-semibold', up ? 'text-dash-green' : 'text-dash-red')}>
-        <Arrow className="w-3.5 h-3.5" />{up ? '+' : '-'}{Math.round(trend.percentage)}%
+        <Arrow className="w-3.5 h-3.5" />
+        {semBase ? `${up ? '+' : '-'}${Math.abs(trend.change ?? 0)} no período` : `${up ? '+' : '-'}${Math.round(trend.percentage)}%`}
       </p>
       <p className="text-xs text-muted-foreground">{label}</p>
     </div>
   );
 }
 
+/**
+ * DASH-088: estado de erro distinto do vazio. Falha de consulta sem dado em
+ * cache não pode aparecer como "Nenhuma análise", "Nenhum modelo" ou "0".
+ * O clique não sobe para o card (alguns cards navegam no onClick).
+ */
+function TentarDeNovo({ onRetry, testid }: { onRetry?: () => unknown; testid: string }) {
+  return (
+    <button
+      type="button"
+      data-testid={testid}
+      onClick={(e) => { e.stopPropagation(); void onRetry?.(); }}
+      className="text-xs font-semibold text-[hsl(var(--primary-text))] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+    >
+      Tentar de novo
+    </button>
+  );
+}
+
+/** Falhou e não há dado anterior para mostrar (um refetch que falha mantém o dado). */
+const falhouSemDado = (q: { isError?: boolean; data?: unknown }) => Boolean(q.isError) && q.data === undefined;
+
 export function AIQuickAccess({ onNavigateTab }: { onNavigateTab?: (tab: string) => void }) {
   const handleFeatureClick = useAIFeatureNavigation();
-  const { data: aiStats } = useAIStats(30);
-  const { data: provider } = useActiveAIProvider();
+  const aiStatsQ = useAIStats(30);
+  const providerQ = useActiveAIProvider();
+  const aiStats = aiStatsQ.data;
+  const provider = providerQ.data;
   const [insightPeriod, setInsightPeriod] = useState<InsightPeriod>('24h');
   // DASH-CONTROLS-001: os dois cards da linha final leem conversation_analyses —
   // a lista recente e os insights mudam quando o período selecionado muda.
-  const { data: recentAnalyses = [] } = useRecentAnalyses(5);
-  const { data: insights } = useAIInsights(insightPeriod);
+  const recentQ = useRecentAnalyses(5);
+  const insightsQ = useAIInsights(insightPeriod);
+  const recentAnalyses = recentQ.data ?? [];
+  const insights = insightsQ.data;
+  const aiStatsErro = falhouSemDado(aiStatsQ);
+  const providerErro = falhouSemDado(providerQ);
+  const recentErro = falhouSemDado(recentQ);
+  const insightsErro = falhouSemDado(insightsQ);
 
+  // DASH-033: leitura incompleta de conversation_analyses vira erro no hook (useAIStats),
+  // então cai em `aiStatsErro` e os cards mostram "—", nunca 0 como se fosse o total real.
   const totalAnalyses = aiStats?.totalAnalyses ?? 0;
   const analysesTrend = aiStats?.trends.analyses;
-  const activeAlerts = aiStats?.activeAlerts?.length ?? 0;
+  // DASH-068: `activeAlerts` é a lista truncada em 5 — o card mostra o total
+  // real contado no servidor, com a lista servindo só de prévia no widget.
+  const activeAlerts = aiStats?.activeAlertsCount ?? aiStats?.activeAlerts?.length ?? 0;
   const alertsTrend = aiStats?.trends.negative;
 
   return (
@@ -89,7 +126,12 @@ export function AIQuickAccess({ onNavigateTab }: { onNavigateTab?: (tab: string)
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-[13px] text-muted-foreground">Modelo de IA Ativo</p>
-            {provider ? (
+            {providerErro ? (
+              <>
+                <p className="text-lg font-bold text-foreground truncate leading-tight mt-0.5">Não foi possível carregar</p>
+                <TentarDeNovo testid="ai-model-erro" onRetry={providerQ.refetch} />
+              </>
+            ) : provider ? (
               <>
                 <p className="text-lg font-bold text-foreground truncate leading-tight mt-0.5">{provider.model ?? provider.name}</p>
                 <p className="text-xs text-muted-foreground truncate">{provider.description ?? provider.name}</p>
@@ -113,11 +155,13 @@ export function AIQuickAccess({ onNavigateTab }: { onNavigateTab?: (tab: string)
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-[13px] text-muted-foreground">Análises Disponíveis</p>
-            <p className="text-3xl font-bold text-foreground tabular-nums leading-none mt-1">{totalAnalyses.toLocaleString('pt-BR')}</p>
-            <p className="text-xs text-muted-foreground mt-1">Processamentos este mês</p>
+            <p className="text-3xl font-bold text-foreground tabular-nums leading-none mt-1">{aiStatsErro ? '—' : totalAnalyses.toLocaleString('pt-BR')}</p>
+            {aiStatsErro
+              ? <TentarDeNovo testid="ai-analyses-erro" onRetry={aiStatsQ.refetch} />
+              : <p className="text-xs text-muted-foreground mt-1">Processamentos este mês</p>}
           </div>
           <div className="flex items-center gap-3 shrink-0 border-l border-border/60 pl-4">
-            <TrendText trend={analysesTrend} label="vs. mês anterior" />
+            {!aiStatsErro && <TrendText trend={analysesTrend} label="vs. mês anterior" />}
             <ChevronRight className="w-5 h-5 text-muted-foreground" />
           </div>
         </DashboardCard>
@@ -129,11 +173,13 @@ export function AIQuickAccess({ onNavigateTab }: { onNavigateTab?: (tab: string)
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-[13px] text-muted-foreground">Alertas de Sentimento</p>
-            <p className="text-3xl font-bold text-foreground tabular-nums leading-none mt-1">{activeAlerts}</p>
-            <p className="text-xs text-muted-foreground mt-1">Conversas com sentimento negativo</p>
+            <p className="text-3xl font-bold text-foreground tabular-nums leading-none mt-1">{aiStatsErro ? '—' : activeAlerts}</p>
+            {aiStatsErro
+              ? <TentarDeNovo testid="ai-alerts-erro" onRetry={aiStatsQ.refetch} />
+              : <p className="text-xs text-muted-foreground mt-1">Conversas com sentimento negativo</p>}
           </div>
           <div className="flex items-center gap-3 shrink-0 border-l border-border/60 pl-4">
-            <TrendText trend={alertsTrend} label="vs. ontem" />
+            {!aiStatsErro && <TrendText trend={alertsTrend} label="vs. ontem" />}
             <ChevronRight className="w-5 h-5 text-muted-foreground" />
           </div>
         </DashboardCard>
@@ -155,7 +201,7 @@ export function AIQuickAccess({ onNavigateTab }: { onNavigateTab?: (tab: string)
                 </div>
                 <p className="text-sm text-muted-foreground line-clamp-2 mt-1.5 leading-snug">{feature.description}</p>
                 <div className="flex items-center justify-between mt-4">
-                  <span className="text-sm font-semibold text-primary-glow">{FEATURE_CTA[feature.id] ?? 'Acessar'} →</span>
+                  <span className="text-sm font-semibold text-[hsl(var(--primary-text))]">{FEATURE_CTA[feature.id] ?? 'Acessar'} →</span>
                   <div className="w-10 h-10 rounded-full bg-muted/50 border border-border/60 hover:bg-primary/20 hover:border-primary/40 flex items-center justify-center transition-colors">
                     <ArrowRight className="w-[18px] h-[18px] text-foreground" />
                   </div>
@@ -175,7 +221,13 @@ export function AIQuickAccess({ onNavigateTab }: { onNavigateTab?: (tab: string)
           <div className="rounded-lg bg-muted/20 border border-border/40 px-4 h-10 grid grid-cols-[2fr_1.4fr_1fr_0.8fr_auto] items-center text-xs font-semibold text-muted-foreground">
             <span>Conversa</span><span>Tipo de análise</span><span>Resultado</span><span>Data</span><span className="w-6" />
           </div>
-          {recentAnalyses.length === 0 ? (
+          {recentErro ? (
+            <div data-testid="ai-recent-erro" role="alert" className="py-10 flex flex-col items-center text-muted-foreground gap-2">
+              <Clock className="w-10 h-10 opacity-30" />
+              <p className="text-sm font-medium text-foreground">Não foi possível carregar as análises</p>
+              <TentarDeNovo testid="ai-recent-retry" onRetry={recentQ.refetch} />
+            </div>
+          ) : recentAnalyses.length === 0 ? (
             <div className="py-10 flex flex-col items-center text-muted-foreground gap-2">
               <Clock className="w-10 h-10 opacity-30" />
               <p className="text-sm font-medium text-foreground">Nenhuma análise recente</p>
@@ -199,7 +251,13 @@ export function AIQuickAccess({ onNavigateTab }: { onNavigateTab?: (tab: string)
           <SectionHeader icon={Lightbulb} title="Insights de IA" subtitle="Principais insights do período" tileSize={44} size="lg"
             right={<CardSelect name="Período insights" value={insightPeriod} onValueChange={(v) => setInsightPeriod(v as InsightPeriod)} options={INSIGHT_PERIODS} testid="ai-insights-period" />}
           />
-          {!insights || insights.total === 0 ? (
+          {insightsErro ? (
+            <div data-testid="ai-insights-erro" role="alert" className="py-10 flex flex-col items-center text-muted-foreground gap-2">
+              <Lightbulb className="w-9 h-9 opacity-30" />
+              <p className="text-sm font-medium text-foreground">Não foi possível carregar os insights</p>
+              <TentarDeNovo testid="ai-insights-retry" onRetry={insightsQ.refetch} />
+            </div>
+          ) : !insights || insights.total === 0 ? (
             <div className="py-10 flex flex-col items-center text-muted-foreground gap-2">
               <Lightbulb className="w-9 h-9 opacity-30" />
               <p className="text-sm font-medium text-foreground">Sem insights ainda</p>

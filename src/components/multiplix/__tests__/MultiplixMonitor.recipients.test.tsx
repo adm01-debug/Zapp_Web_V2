@@ -52,6 +52,12 @@ vi.mock('@/hooks/integrations/useMultiplixDispatches', () => ({
   useMultiplixEstimate: () => ({ data: undefined, isError: false }),
 }));
 
+// EVO-3: a Sala de retornos passou a usar `useMyWorkItems` (exige AuthProvider).
+// O botao de criar tarefa tem teste proprio; aqui basta um stub que nao puxe o auth.
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
+
 import { MultiplixMonitor } from '@/components/multiplix/MultiplixMonitor';
 
 function recipientRow(id: string) {
@@ -79,6 +85,11 @@ beforeEach(() => {
   h.recipients = { rows: [], total: null, truncated: false };
   h.recipientsError = null;
 });
+// EVO-3: a Sala de retornos usa `useMyWorkItems`, que exige AuthProvider.
+// O botao de criar tarefa tem teste proprio; aqui basta um stub sem auth.
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
+  useMyWorkItems: () => ({ create: vi.fn(), isCreating: false }),
+}));
 
 describe('MultiplixMonitor — falha x vazio na lista de destinatarios (R2-MOD-022)', () => {
   it('mostra a falha de leitura e NUNCA o vazio confirmado quando a consulta rejeita', () => {

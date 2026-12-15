@@ -73,6 +73,9 @@ export interface TeamConversation {
   members?: TeamMember[];
   last_message?: TeamMessage | null;
   unread_count?: number;
+  /** Preferências da membership do usuário logado (`team_conversation_members`). */
+  pinned_by_me?: boolean;
+  archived_by_me?: boolean;
 }
 
 export interface TeamMember {
@@ -82,6 +85,8 @@ export interface TeamMember {
   joined_at: string;
   last_read_at: string | null;
   is_muted: boolean;
+  is_pinned?: boolean;
+  is_archived?: boolean;
   member_role?: TeamMemberRole;
   profile?: {
     id: string;

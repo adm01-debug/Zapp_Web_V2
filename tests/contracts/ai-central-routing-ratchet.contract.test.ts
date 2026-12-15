@@ -145,6 +145,15 @@ const DIVIDA_IA_033: readonly string[] = [
 const DESPACHANTE_LOVABLE_AI = 'supabase/functions/_shared/ai-providers.ts';
 
 /**
+ * Guarda de egress do IA-017 (#3502): `AI_PROVIDER_SECRET_HOSTS` lista o host de cada
+ * credencial para que a chave de um provedor não saia para o endpoint de outro. O endereço
+ * aparece aí como DADO da allowlist, nunca como destino de `fetch` — é o oposto de uma
+ * dívida: é o que impede a `LOVABLE_API_KEY` de vazar para qualquer endpoint cadastrado.
+ * Fica fora da `DIVIDA_IA_033` de propósito, porque aquela lista precisa chegar a zero.
+ */
+const GUARDA_DE_EGRESS = 'supabase/functions/_shared/ai-provider-egress.ts';
+
+/**
  * Rótulos de RELATÓRIO (não são exceções: a asserção continua exigindo lista vazia). Serve
  * para que o vermelho diga de quem é cada pendência, em vez de só acusar "alguém".
  */
@@ -181,7 +190,10 @@ describe('(1) o gateway antigo não é referenciado por nenhum produtor', () => 
 
   it('a URL ai.gateway.lovable.dev só aparece no despachante do lovable_ai e na dívida declarada do IA-033', () => {
     const infratores = comReferencia(/ai\.gateway\.lovable\.dev/).filter(
-      (caminho) => caminho !== DESPACHANTE_LOVABLE_AI && !DIVIDA_IA_033.includes(caminho),
+      (caminho) =>
+        caminho !== DESPACHANTE_LOVABLE_AI
+        && caminho !== GUARDA_DE_EGRESS
+        && !DIVIDA_IA_033.includes(caminho),
     );
     expect(
       infratores,

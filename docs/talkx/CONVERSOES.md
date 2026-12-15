@@ -73,7 +73,7 @@ depreciação no log. Depois da data-limite, só o esquema v1 é aceito.
 | `recipient_id`  | string   | sim         | vem do parâmetro `r` da URL do link                               |
 | `value`         | number   | não         | valor da conversão; `texto`/negativo/não-finito → **422**          |
 | `external_ref`  | string   | **sim no v1** | identidade estável do evento; entra na assinatura v1 e é a chave de idempotência — no legado permanece opcional até a data-limite |
-| `source`        | string   | não         | canal (padrão `"webhook"`)                                        |
+| `source`        | string   | não         | `whatsapp`, `manual`, `import`, `api`, `checkout` ou `deal` (padrão `"deal"` = venda fechada); outro valor → **400** |
 | `link_id`       | string   | não         | link clicado; rejeitado se for de outra campanha                  |
 | `currency`      | string   | não         | moeda (padrão `"BRL"`)                                            |
 | `occurred_at`   | string   | não         | instante da conversão (ISO 8601)                                  |
@@ -85,7 +85,7 @@ depreciação no log. Depois da data-limite, só o esquema v1 é aceito.
 | ------ | ------------------------------------- | ------------------------------------------------ |
 | 200    | `{ "success": true, "campaign_id": ... }` | conversão gravada                            |
 | 200    | `{ "duplicate": true, "campaign_id": ... }` | `external_ref` repetido — **não** duplica   |
-| 400    | —                                     | JSON inválido, `action` != `"convert"`, `recipient_id` ausente ou `external_ref` ausente/vazio no v1 |
+| 400    | — / `{ "error": "invalid_source", "accepted": [...] }` | JSON inválido, `action` != `"convert"`, `recipient_id` ausente, `external_ref` ausente/vazio no v1 ou `source` fora da lista |
 | 401    | —                                     | autenticação ausente/inválida/vencida           |
 | 404    | —                                     | `recipient_id` não encontrado                   |
 | 413    | —                                     | corpo acima de 4 KB                             |

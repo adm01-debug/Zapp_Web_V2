@@ -7,11 +7,15 @@ import { supabase } from '@/integrations/supabase/client';
 import {
   useMultiplixDispatch, useMultiplixRecipients, useMultiplixDispatchAction,
   useConfirmMultiplixDispatch, MultiplixDispatchEdgeError,
-  fetchMultiplixRecipientsTotal, useMultiplixEstimate,
+  fetchMultiplixRecipientsTotal, useMultiplixEstimate, invokeMultiplixSend,
   type MultiplixRecipientRow,
 } from '@/hooks/integrations/useMultiplixDispatches';
+import { multiplixActionErrorCode, multiplixActionErrorText } from '@/hooks/integrations/multiplixActionErrors';
+import { confirmResumeByStatus } from '@/hooks/integrations/multiplixResume';
 import { useMultiplixReplies, type MultiplixReplyAttribution } from '@/hooks/integrations/useMultiplixReplies';
 import { openContactChat } from '@/components/catalog/useSendProduct';
+import { useMyWorkItems } from '@/integrations/promo-tarefas';
+import { ListChecks } from 'lucide-react';
 import {
   IconTile, StatusPill, fmtInt, pct, fmtDateTime,
 } from '@/components/talkx/talkxShared';
@@ -69,24 +73,20 @@ function dispatchLoadErrorText(error: unknown): string {
 /**
  * F49 — a revalidacao que o `confirm` roda ANTES de congelar devolve erro
  * NOMEADO (a RPC recusa a materializacao inteira, nunca deixa fila pela metade).
- * Sem esta traducao o operador leria o codigo cru da edge
- * ("multiplix_confirm_no_blocks") e nao saberia o que corrigir — e o disparo
- * continua sem enviar nada enquanto isso.
+ * Sem a traducao (`multiplixActionErrorText`, compartilhada com o composer) o
+ * operador leria o codigo cru da edge ("multiplix_confirm_no_blocks") e nao
+ * saberia o que corrigir.
  */
-const CONFIRM_BLOCKERS: Record<string, string> = {
-  multiplix_confirm_no_recipients: 'o disparo ficou sem destinatário',
-  multiplix_confirm_no_eligible_recipients: 'nenhum destinatário está apto a receber',
-  multiplix_confirm_no_blocks: 'o disparo ainda não tem bloco de mensagem',
-  multiplix_confirm_connection_required: 'o disparo não tem conexão de envio definida',
-  multiplix_confirm_connection_unavailable: 'a conexão de envio do disparo está desconectada',
-};
-
 function confirmErrorMessage(error: unknown): string {
-  const code = error instanceof MultiplixDispatchEdgeError ? error.code : null;
-  const blocker = code ? CONFIRM_BLOCKERS[code] : undefined;
-  if (blocker) return `Não foi possível iniciar: ${blocker}.`;
-  return error instanceof Error ? error.message : 'Erro ao confirmar disparo';
+  return multiplixActionErrorText(error, 'Não foi possível iniciar o disparo agora. Tente de novo em instantes.');
 }
+
+/**
+ * Legado pausado pela 20261005150259 SEM fila: "Retomar" nao existe para ele —
+ * gerar a fila e enviar e decisao irreversivel e passa pelo `confirm`, como um
+ * rascunho (regras.md §8). O banco recusa o atalho (multiplix_dispatch_confirm_required).
+ */
+const LEGACY_UNQUEUED_PAUSE_REASON = 'legacy_queue_unmaterialized';
 
 const REPLY_ATTRIBUTION_TEXT: Record<MultiplixReplyAttribution, string> = {
   linked: 'Respondeu à mensagem do disparo',
@@ -101,6 +101,34 @@ const REPLY_ATTRIBUTION_TEXT: Record<MultiplixReplyAttribution, string> = {
  */
 function ReturnsRoom({ dispatchId }: { dispatchId: string }) {
   const { replies, status, error, isRefreshing, refetch } = useMultiplixReplies(dispatchId);
+  /**
+   * EVO-3 — "resposta vira tarefa": o retorno pode nascer como item do Meu Dia
+   * sem sair da tela e reabrir a conversa. A tarefa fica ligada ao contato (a
+   * ficha mostra junto) e o titulo ja diz de qual disparo ela veio.
+   */
+  const tarefas = useMyWorkItems();
+  // `isPending`, nunca `isCreating`: a mesma acao roda duas vezes seguidas e o segundo clique
+  // criava tarefa duplicada no Meu Dia (a RPC de retorno ja e idempotente, a de tarefa nao).
+  const [criandoTarefa, setCriandoTarefa] = useState<string | null>(null);
+  // `MultiplixReply` e agregado por destinatario: a chave da linha e
+  // `recipient_id` (nao existe `id` no retorno).
+  const criarTarefaDaResposta = async (r: { recipient_id: string; contact_id?: string | null; company_name?: string | null; replied_at?: string | null }) => {
+    if (criandoTarefa) return;
+    setCriandoTarefa(r.recipient_id);
+    try {
+      await tarefas.create({
+        title: `Retornar para ${r.company_name || 'empresa do disparo'}`,
+        contactId: r.contact_id ?? null,
+        description: r.replied_at
+          ? `Respondeu ao disparo em ${fmtDateTime(r.replied_at)}.`
+          : 'Respondeu ao disparo.',
+        priority: 'high',
+        status: 'todo',
+      });
+    } finally {
+      setCriandoTarefa(null);
+    }
+  };
   return (
     <section aria-label="Retornos" className="rounded-2xl bg-card border border-border/70 overflow-hidden">
       <div className="flex items-center justify-between px-4 py-3 border-b border-border/50">
@@ -149,8 +177,21 @@ function ReturnsRoom({ dispatchId }: { dispatchId: string }) {
               {r.contact_id && (
                 <button
                   type="button"
+                  onClick={() => void criarTarefaDaResposta(r)}
+                  disabled={criandoTarefa === r.recipient_id || tarefas.isCreating}
+                  aria-busy={criandoTarefa === r.recipient_id || tarefas.isCreating}
+                  aria-label={`Criar tarefa de retorno para ${r.company_name || 'a empresa'}`}
+                  className="h-8 px-3 rounded-lg border border-border bg-background text-foreground-secondary text-xs font-semibold shrink-0 inline-flex items-center gap-1 transition-colors motion-safe:duration-150 hover:bg-muted/40 disabled:opacity-60"
+                >
+                  <ListChecks className="w-3.5 h-3.5" aria-hidden="true" />
+                  Criar tarefa
+                </button>
+              )}
+              {r.contact_id && (
+                <button
+                  type="button"
                   onClick={() => openContactChat(r.contact_id as string)}
-                  className="h-8 px-3 rounded-lg border border-primary/40 bg-primary/10 text-primary-glow text-xs font-semibold shrink-0 transition-colors motion-safe:duration-150 hover:bg-primary/20"
+                  className="h-8 px-3 rounded-lg border border-primary/40 bg-primary/10 text-[hsl(var(--primary-text))] text-xs font-semibold shrink-0 transition-colors motion-safe:duration-150 hover:bg-primary/20"
                 >
                   Abrir conversa
                 </button>
@@ -203,6 +244,12 @@ export function MultiplixMonitor({ dispatchId, onBack }: Props) {
   const [confirmPause, setConfirmPause] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [confirmResume, setConfirmResume] = useState(false);
+  // Retomar um disparo PAUSADO e um clique so (decisao do dono, 2026-11-13 — a
+  // mesma regra do Talk X): a fila ja existe e o envio so continua de onde
+  // parou. O ref e o espelho sincrono do `resuming`: um duplo clique no mesmo
+  // render nao manda dois pedidos ao worker.
+  const [resuming, setResuming] = useState(false);
+  const resumingRef = useRef(false);
 
   // F80: a leitura do disparo tem TRES estados na tela — carregando, erro e pronto.
   // Antes so o `data` era lido: qualquer falha (disparo removido, sem permissao,
@@ -294,7 +341,41 @@ export function MultiplixMonitor({ dispatchId, onBack }: Props) {
       await action.mutateAsync({ dispatchId, action: a });
       qc.invalidateQueries({ queryKey: ['multiplix-dispatch', dispatchId] });
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : 'Erro ao atualizar disparo');
+      toast.error(multiplixActionErrorText(e, 'Não foi possível atualizar o disparo agora. Tente de novo em instantes.'));
+    }
+  };
+
+  /**
+   * Retomar = um clique (regras.md §8), sem esperar o LOTE: o worker so responde
+   * depois de processar um lote inteiro (minutos) e o gateway corta em ~150 s.
+   * O pedido sai e a retomada e confirmada pela transicao de status no servidor
+   * (paused -> sending), com espera limitada — um toast so, o primeiro resultado.
+   */
+  const resumeDispatch = async () => {
+    if (resumingRef.current) return;
+    resumingRef.current = true;
+    setResuming(true);
+    try {
+      const outcome = await confirmResumeByStatus({
+        request: invokeMultiplixSend(dispatchId, 'start'),
+        readStatus: async () => (await refetchDispatch()).data?.status,
+        onLateError: (lateError) => console.error('multiplix-send start (depois da retomada) falhou:', lateError),
+      });
+      qc.invalidateQueries({ queryKey: ['multiplix-dispatch', dispatchId] });
+      if (outcome.kind === 'resumed') {
+        toast.success('Disparo retomado');
+      } else if (outcome.kind === 'pending') {
+        toast.info('Retomada pedida. O status do disparo atualiza em instantes.');
+      } else {
+        toast.error(multiplixActionErrorText(outcome.error, 'Não foi possível retomar o disparo agora. Tente de novo em instantes.'));
+        // Sem fila (o banco exige confirmacao): o caminho certo e o "Iniciar" com dialogo.
+        if (multiplixActionErrorCode(outcome.error) === 'multiplix_dispatch_confirm_required') {
+          setConfirmResume(true);
+        }
+      }
+    } finally {
+      resumingRef.current = false;
+      setResuming(false);
     }
   };
 
@@ -352,7 +433,9 @@ export function MultiplixMonitor({ dispatchId, onBack }: Props) {
   // F10: 'scheduled' nao mostra "Iniciar" — quem inicia e o cron quando o
   // horario chega; antes disso o operador so cancela.
   const isDraft = dispatch.status === 'draft';
-  const canStart = isPaused || isDraft;
+  // Legado pausado sem fila: mostra "Iniciar" (com confirmacao) no lugar de "Retomar".
+  const isLegacyUnqueued = isPaused && dispatch.pause_reason === LEGACY_UNQUEUED_PAUSE_REASON;
+  const needsConfirmToStart = isDraft || isLegacyUnqueued;
   const isDone = dispatch.status === 'completed' || dispatch.status === 'completed_with_failures'
     || dispatch.status === 'cancelled' || dispatch.status === 'failed';
 
@@ -370,8 +453,11 @@ export function MultiplixMonitor({ dispatchId, onBack }: Props) {
    */
   const startDraft = async () => {
     try {
-      await confirmDispatch.mutateAsync({ dispatchId, dispatchVersion: dispatch.dispatch_version });
+      const confirmed = await confirmDispatch.mutateAsync({ dispatchId, dispatchVersion: dispatch.dispatch_version });
       qc.invalidateQueries({ queryKey: ['multiplix-dispatch', dispatchId] });
+      toast.success(confirmed.status === 'scheduled'
+        ? 'Disparo confirmado e agendado.'
+        : 'Disparo confirmado. O envio começa em instantes.');
     } catch (e) {
       toast.error(confirmErrorMessage(e));
     }
@@ -396,7 +482,9 @@ export function MultiplixMonitor({ dispatchId, onBack }: Props) {
             <StatusPill status={dispatch.status} map={DISPATCH_STATUS} />
             {!isDone && (<>
               {isRunning && <button type="button" onClick={() => setConfirmPause(true)} className="h-9 px-3.5 rounded-lg border border-dash-amber/40 bg-dash-amber/10 text-dash-amber text-xs font-semibold flex items-center gap-1.5 hover:bg-dash-amber/20"><Pause className="w-4 h-4" />Pausar</button>}
-              {canStart && <button type="button" onClick={() => setConfirmResume(true)} className="h-9 px-3.5 rounded-lg border border-primary/40 bg-primary/10 text-primary-glow text-xs font-semibold flex items-center gap-1.5 hover:bg-primary/20"><Play className="w-4 h-4" />{isPaused ? 'Retomar' : 'Iniciar'}</button>}
+              {isPaused && !isLegacyUnqueued && <button type="button" onClick={() => { void resumeDispatch(); }} disabled={resuming} aria-busy={resuming} className="h-9 px-3.5 rounded-lg border border-primary/40 bg-primary/10 text-[hsl(var(--primary-text))] text-xs font-semibold flex items-center gap-1.5 hover:bg-primary/20 disabled:opacity-60 disabled:cursor-not-allowed"><Play className="w-4 h-4" />{resuming ? 'Retomando…' : 'Retomar'}</button>}
+              {/* Iniciar um RASCUNHO (ou um legado pausado SEM fila) continua confirmando: congela publico/blocos e gera a fila, sem volta. */}
+              {needsConfirmToStart && <button type="button" onClick={() => setConfirmResume(true)} className="h-9 px-3.5 rounded-lg border border-primary/40 bg-primary/10 text-[hsl(var(--primary-text))] text-xs font-semibold flex items-center gap-1.5 hover:bg-primary/20"><Play className="w-4 h-4" />Iniciar</button>}
               <button type="button" onClick={() => setConfirmCancel(true)} className="h-9 px-3.5 rounded-lg border border-dash-red/40 bg-dash-red/10 text-dash-red text-xs font-semibold flex items-center gap-1.5 hover:bg-dash-red/20"><Square className="w-4 h-4" />Cancelar</button>
             </>)}
           </div>
@@ -416,7 +504,7 @@ export function MultiplixMonitor({ dispatchId, onBack }: Props) {
         </span>
         <div className="flex items-center justify-between text-2xs text-foreground-secondary">
           <span>{progress}% concluído · {fmtInt(processed)} de {fmtInt(dispatch.total_recipients)}</span>
-          {isRunning && <span className="text-primary-glow font-medium motion-safe:animate-pulse">Enviando agora…</span>}
+          {isRunning && <span className="text-[hsl(var(--primary-text))] font-medium motion-safe:animate-pulse">Enviando agora…</span>}
           {dispatch.completed_at && <span>Concluído em {fmtDateTime(dispatch.completed_at)}</span>}
         </div>
         {/* F80: a contagem de "sem WhatsApp" pode falhar sozinha (o servidor sem o
@@ -434,13 +522,17 @@ export function MultiplixMonitor({ dispatchId, onBack }: Props) {
         {isPaused && dispatch.pause_reason && (
           <p className="text-2xs text-dash-amber flex items-center gap-1.5 mt-2">
             <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-            {dispatch.pause_reason === 'daily_limit'
+            {dispatch.pause_reason === LEGACY_UNQUEUED_PAUSE_REASON
+              ? 'Disparo antigo sem fila de envio: use “Iniciar” e confirme para gerar a fila e começar o envio.'
+              : dispatch.pause_reason === 'daily_limit'
               ? 'Pausado automaticamente: limite diário da conexão atingido'
               : dispatch.pause_reason === 'connection_lost'
                 ? 'Pausado automaticamente: conexão do WhatsApp caiu'
                 : dispatch.pause_reason === 'outside_window'
                   ? 'Pausado automaticamente: fora da janela de envio'
-                  : `Pausado automaticamente: ${dispatch.pause_reason}`}
+                  : dispatch.pause_reason === 'instance_paused'
+                    ? 'Pausado automaticamente: a instância do WhatsApp foi pausada; o envio retoma sozinho quando ela voltar'
+                    : `Pausado automaticamente: ${dispatch.pause_reason}`}
           </p>
         )}
       </div>
@@ -554,8 +646,8 @@ export function MultiplixMonitor({ dispatchId, onBack }: Props) {
         <AlertDialogFooter><AlertDialogCancel>Voltar</AlertDialogCancel><AlertDialogAction onClick={async () => { await runAction('cancel'); setConfirmCancel(false); }}>Cancelar disparo</AlertDialogAction></AlertDialogFooter></AlertDialogContent>
       </AlertDialog>
       <AlertDialog open={confirmResume} onOpenChange={setConfirmResume}>
-        <AlertDialogContent><AlertDialogHeader><AlertDialogTitle>{isPaused ? 'Retomar disparo?' : 'Iniciar disparo?'}</AlertDialogTitle><AlertDialogDescription>{isPaused ? 'O envio continua de onde parou.' : 'Isso congela o público e os blocos revisados, gera a fila do disparo e envia mensagens reais no WhatsApp para os destinatários — sem volta.'}</AlertDialogDescription></AlertDialogHeader>
-        <AlertDialogFooter><AlertDialogCancel>Cancelar</AlertDialogCancel><AlertDialogAction disabled={action.isPending || confirmDispatch.isPending} onClick={async () => { if (isDraft) { await startDraft(); } else { await runAction('start'); } setConfirmResume(false); }}>{isPaused ? 'Retomar' : 'Iniciar agora'}</AlertDialogAction></AlertDialogFooter></AlertDialogContent>
+        <AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Iniciar disparo?</AlertDialogTitle><AlertDialogDescription>Isso congela o público e os blocos revisados, gera a fila do disparo e envia mensagens reais no WhatsApp para os destinatários — sem volta.</AlertDialogDescription></AlertDialogHeader>
+        <AlertDialogFooter><AlertDialogCancel>Cancelar</AlertDialogCancel><AlertDialogAction disabled={action.isPending || confirmDispatch.isPending} onClick={async () => { await startDraft(); setConfirmResume(false); }}>Iniciar agora</AlertDialogAction></AlertDialogFooter></AlertDialogContent>
       </AlertDialog>
     </div>
   );

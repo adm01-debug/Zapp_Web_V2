@@ -27,7 +27,6 @@ vi.mock('@/hooks/system/useUserRole', () => ({
     permissions: [],
     isAdmin: false,
     isSupervisor: true,
-    isSpecialAgent: false,
     hasRole: (r: string) => r === 'supervisor',
     loading: false,
     permissionsLoading: false,
@@ -46,7 +45,7 @@ vi.mock('@/components/notifications/PushNotificationToggle', () => ({ PushNotifi
 vi.mock('@/components/notifications/ScreenProtectionToggle', () => ({ ScreenProtectionToggle: () => null }));
 vi.mock('@/components/notifications/SoundVolumeControl', () => ({ SoundVolumeControl: () => null }));
 vi.mock('@/components/notifications/NotificationsPopover', () => ({ NotificationsPopover: () => null }));
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItemsBadge: () => 0,
   useMyWorkItemsBadgeInfo: () => ({ count: 0, hasOverdue: false }),
 }));
@@ -60,6 +59,12 @@ vi.mock('@/components/queues/SLADashboard', () => ({
 }));
 vi.mock('@/components/sla/SLAHistoryDashboard', () => ({
   SLAHistoryDashboard: () => <div data-testid="corpo-sla-historico" />,
+}));
+vi.mock('@/components/sla/SLAAlertHistoryPanel', () => ({
+  SLAAlertHistoryPanel: () => <div data-testid="corpo-alertas-sla" />,
+}));
+vi.mock('@/components/sla/SLAAlertPreferencesCard', () => ({
+  SLAAlertPreferencesCard: () => <div data-testid="prefs-alertas-sla" />,
 }));
 vi.mock('@/components/dashboard/FloatingParticles', () => ({ FloatingParticles: () => null }));
 vi.mock('@/components/effects/AuroraBorealis', () => ({ AuroraBorealis: () => null }));

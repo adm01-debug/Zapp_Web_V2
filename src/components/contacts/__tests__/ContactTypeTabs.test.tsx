@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, within, waitFor, fireEvent } from '@testing-library/react';
 import { ContactTypeTabs } from '../ContactTypeTabs';
 
 vi.mock('framer-motion', async (importOriginal) => {
@@ -33,5 +33,38 @@ describe('ContactTypeTabs', () => {
     renderTabs({ all: 3104, cliente: 1234 });
     const counts = screen.getAllByTestId('tab-count').map(el => el.textContent);
     expect(counts).toEqual(['3.104', '1.234']);
+  });
+
+  // CT-020: no celular as 7 abas não cabem; o trilho rola, mas sem sinal visual o
+  // usuário não descobre as abas cortadas. A dica depende do trilho real, não de breakpoint.
+  function medirTrilho(scrollWidth: number, clientWidth: number, scrollLeft = 0) {
+    const trilho = screen.getByRole('tablist');
+    Object.defineProperty(trilho, 'scrollWidth', { configurable: true, value: scrollWidth });
+    Object.defineProperty(trilho, 'clientWidth', { configurable: true, value: clientWidth });
+    Object.defineProperty(trilho, 'scrollLeft', { configurable: true, writable: true, value: scrollLeft });
+    fireEvent.scroll(trilho);
+  }
+
+  it('mostra a dica de rolagem à direita quando abas ficam escondidas', async () => {
+    renderTabs({ all: 0 });
+    medirTrilho(600, 320);
+    await waitFor(() => expect(screen.getByTestId('tabs-scroll-hint-right')).toBeInTheDocument());
+    expect(screen.queryByTestId('tabs-scroll-hint-left')).toBeNull();
+  });
+
+  it('troca a dica de lado conforme a rolagem', async () => {
+    renderTabs({ all: 0 });
+    medirTrilho(600, 320, 140);
+    await waitFor(() => expect(screen.getByTestId('tabs-scroll-hint-left')).toBeInTheDocument());
+    expect(screen.getByTestId('tabs-scroll-hint-right')).toBeInTheDocument();
+  });
+
+  it('sem overflow não mostra dica nenhuma', async () => {
+    renderTabs({ all: 0 });
+    expect(screen.queryByTestId('tabs-scroll-hint-right')).toBeNull();
+    medirTrilho(320, 320);
+    await waitFor(() => expect(screen.queryByTestId('tabs-scroll-hint-right')).toBeNull());
+    expect(screen.queryByTestId('tabs-scroll-hint-left')).toBeNull();
+    expect(screen.getAllByTestId('tab-count')).toHaveLength(1);
   });
 });

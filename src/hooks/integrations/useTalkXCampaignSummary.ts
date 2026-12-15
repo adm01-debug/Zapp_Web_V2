@@ -43,6 +43,11 @@ export interface TalkXCampaignSummaryInput {
   rules?: SegmentRules | null;
   /** Segmentos salvos do recorte (o servidor resolve as regras deles). */
   segmentIds?: string[] | null;
+  /**
+   * X125 — origem CRM 360: o público é o universo dos contatos vinculados ao
+   * CRM, contado no servidor por `talkx_crm360_contact_count`.
+   */
+  crm360?: boolean | null;
   enabled?: boolean;
 }
 
@@ -75,20 +80,28 @@ function summaryCountsFromServer(payload: TalkXAudienceCountPayload): TalkXCampa
 export function useTalkXCampaignSummary({
   rules = null,
   segmentIds = null,
+  crm360 = false,
   enabled = true,
 }: TalkXCampaignSummaryInput = {}): TalkXCampaignSummary {
-  // A chave é o conteúdo (as regras mudam a cada tecla digitada), não a
-  // identidade do objeto: um novo `{ groups }` no mesmo recorte não refaz a
+  // A chave e o conteudo (as regras mudam a cada tecla digitada), nao a
+  // identidade do objeto: um novo `{ groups }` no mesmo recorte nao refaz a
   // consulta.
   const rulesKey = JSON.stringify(rules ?? null);
   const segmentsKey = JSON.stringify(segmentIds ?? null);
 
   const query = useQuery({
-    queryKey: ['talkx-campaign-summary', rulesKey, segmentsKey],
+    queryKey: ['talkx-campaign-summary', rulesKey, segmentsKey, crm360 ? 'crm360' : 'zapp'],
     enabled,
     staleTime: 15_000,
     queryFn: async () => {
       const rpc = supabase.rpc.bind(supabase) as unknown as TalkXAudienceRpc;
+      // X125 - CRM 360 tem fonte propria: o universo de contatos vinculados.
+      if (crm360) {
+        const { data, error } = await rpc('talkx_crm360_contact_count', {});
+        if (error) throw new Error(error.message);
+        const eligible = toCount(data);
+        return { total: eligible, eligible, suppressed: 0 };
+      }
       const { data, error } = await rpc('talkx_resolve_audience', {
         p_rules: { groups: rules?.groups ?? [] },
         p_segment_ids: segmentIds && segmentIds.length > 0 ? segmentIds : null,
@@ -100,7 +113,6 @@ export function useTalkXCampaignSummary({
       return summaryCountsFromServer(data as TalkXAudienceCountPayload);
     },
   });
-
   const counts = query.data ?? { total: 0, eligible: 0, suppressed: 0 };
 
   return {

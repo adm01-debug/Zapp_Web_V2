@@ -63,7 +63,7 @@ function entradaBase(): StatsInput {
       { id: 'prev4', sender: 'agent', agentId: 'u1', at: at(2026, 9, 26, 11, 0) },
     ],
     calls: [
-      { id: 'call1', direction: 'inbound', status: 'ended', agentId: 'u1', at: at(2026, 10, 2, 14, 0), talkSeconds: 120, durationSeconds: 150 },
+      { id: 'call1', direction: 'inbound', status: 'ended', agentId: 'u1', at: at(2026, 10, 2, 14, 0), talkSeconds: 120, durationSeconds: 150, answeredAt: at(2026, 10, 2, 14, 0) },
       { id: 'call2', direction: 'inbound', status: 'missed', agentId: null, at: at(2026, 10, 3, 14, 0), talkSeconds: null, durationSeconds: 12 },
       { id: 'call3', direction: 'outbound', status: 'answered', agentId: 'u2', at: at(2026, 10, 5, 14, 0), talkSeconds: 300, durationSeconds: 320 },
       { id: 'call4', direction: 'outbound', status: 'busy', agentId: 'u2', at: at(2026, 10, 6, 14, 0), talkSeconds: null, durationSeconds: 8 },
@@ -310,7 +310,7 @@ describe('ligações (S077)', () => {
   it('total, atendidas, perdidas e tempo falado', () => {
     const s = base();
     expect(s.calls.total).toBe(4);
-    expect(s.calls.answered).toBe(2); // `ended` com talkSeconds + `answered`
+    expect(s.calls.answered).toBe(2); // `ended` com `answered_at` + `answered`
     expect(s.calls.missed).toBe(1); // status `missed`
     expect(s.calls.unanswered).toBe(2); // perdida + ocupada
     expect(s.calls.talkSecondsTotal).toBe(420); // 120 + 300

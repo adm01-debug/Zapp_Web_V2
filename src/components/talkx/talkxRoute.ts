@@ -20,7 +20,7 @@ export {
 } from './talkxWizardRoute';
 export { parseTalkXWizardRoute };
 
-export const TALKX_TABS = ['overview', 'segments', 'templates', 'suppression', 'analytics'] as const;
+export const TALKX_TABS = ['overview', 'segments', 'templates', 'suppression', 'monitor', 'analytics'] as const;
 export type TalkXTab = (typeof TALKX_TABS)[number];
 
 // `tab=campaigns` é alias de `overview`: a listagem de campanhas mora na Visão geral
@@ -86,6 +86,13 @@ export function parseTalkXRoute(search: string): ParsedTalkXRoute {
     if (resolved) tab = resolved;
     else needsNormalization = true; // duplicado ou desconhecido: não escolhe aba por conta própria
   }
+
+  // X145 — `?screen=monitor` é o endereço antigo do Monitor (tela cheia, sem abas).
+  // O link gravado continua abrindo o Monitor, agora pela aba; sem isso o endereço
+  // cairia na Visão geral. Só vale quando a URL não traz `tab` (com `tab=` explícito
+  // a aba digitada manda).
+  const screenRoute = parseTalkXScreenRoute(search);
+  if (rawTab === undefined && screenRoute.route?.screen === 'monitor') tab = 'monitor';
 
   let sub: string | undefined;
   if (rawSub !== undefined) {
@@ -164,7 +171,7 @@ export function replaceTalkXOpenRoute(target: TalkXOpenTarget): void {
 
 // --- Screen routing (TL-152): campaign monitor screen via ?screen= ---
 
-export type TalkXScreen = 'monitor' | 'scheduled' | 'running' | 'paused';
+export type TalkXScreen = 'monitor' | 'scheduled' | 'running' | 'paused' | 'report';
 export type TalkXScreenTarget = TalkXScreen | 'wizard';
 
 export type TalkXRoute = {
@@ -177,14 +184,14 @@ export type ParsedTalkXScreenRoute = {
   needsNormalization: boolean;
 };
 
-const SCREENS = new Set<string>(['monitor', 'scheduled', 'running', 'paused']);
+const SCREENS = new Set<string>(['monitor', 'scheduled', 'running', 'paused', 'report']);
 const CAMPAIGN_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/;
 
 /**
  * A situação da campanha decide a tela de acompanhamento.
- * `paused` tem tela própria (TalkXCampaignPaused, X156/T13) e `completed`/`cancelled` caem no monitor em
- * leitura (X143: a tela de relatório ainda não existe; sem tela própria, o
- * endereço nunca é `?screen=report`).
+ * `paused` tem tela própria (TalkXCampaignPaused, X156/T13); `completed` abre o
+ * relatório (TalkXCampaignReport, tela 14 — X143/X163). `cancelled` segue no
+ * monitor em leitura: o relatório ainda não mostra os "não enviados" (X163).
  */
 export function screenForStatus(status: string | null | undefined): TalkXScreenTarget {
   switch (status) {
@@ -197,6 +204,7 @@ export function screenForStatus(status: string | null | undefined): TalkXScreenT
     case 'paused':
       return 'paused';
     case 'completed':
+      return 'report';
     case 'cancelled':
       return 'monitor';
     default:
@@ -253,4 +261,68 @@ export function formatTalkXRoute(current: URL, route: TalkXRoute | null): string
 
 export function replaceTalkXRoute(route: TalkXRoute | null): void {
   window.history.replaceState(null, '', formatTalkXRoute(new URL(window.location.href), route));
+}
+
+// --- Abas da Tela 13 (X157) -----------------------------------------------
+// A campanha pausada tem telas próprias dentro da mesma página; a aba vive em
+// `&ptab=` para o operador poder mandar o link de "Agendamentos" ou "Histórico"
+// a outra pessoa. Mesmo rigor do resto do módulo: duplicado ou desconhecido não
+// escolhe aba por conta própria — cai na Visão Geral e o endereço é reescrito.
+
+export const TALKX_PAUSED_TABS = [
+  'visao-geral',
+  'segmentos',
+  'destinatarios',
+  'mensagens',
+  'agendamentos',
+  'analises',
+  'historico',
+  'configuracoes',
+] as const;
+export type TalkXPausedTab = (typeof TALKX_PAUSED_TABS)[number];
+
+/** Rótulo de cada aba, na ordem do kit (faixa de abas da Tela 13). */
+export const TALKX_PAUSED_TAB_LABELS: Record<TalkXPausedTab, string> = {
+  'visao-geral': 'Visão Geral',
+  segmentos: 'Segmentos',
+  destinatarios: 'Destinatários',
+  mensagens: 'Mensagens',
+  agendamentos: 'Agendamentos',
+  analises: 'Análises',
+  historico: 'Histórico',
+  configuracoes: 'Configurações',
+};
+
+export type ParsedTalkXPausedTabRoute = {
+  tab: TalkXPausedTab;
+  /** `ptab` duplicado/desconhecido: reescrever o endereço sem criar entrada de histórico. */
+  needsNormalization: boolean;
+};
+
+function isPausedTab(value: string): value is TalkXPausedTab {
+  return (TALKX_PAUSED_TABS as readonly string[]).includes(value);
+}
+
+export function parseTalkXPausedTabRoute(search: string): ParsedTalkXPausedTabRoute {
+  const raw = readSingle(new URLSearchParams(search), 'ptab');
+  if (raw === undefined) return { tab: 'visao-geral', needsNormalization: false };
+  if (raw === null || !isPausedTab(raw)) return { tab: 'visao-geral', needsNormalization: true };
+  return { tab: raw, needsNormalization: false };
+}
+
+export function formatTalkXPausedTabRoute(current: URL, tab: TalkXPausedTab): string {
+  const url = new URL(current.href);
+  // A aba canônica é a Visão Geral: `&ptab=visao-geral` polui o endereço sem mudar nada.
+  if (tab === 'visao-geral') url.searchParams.delete('ptab');
+  else url.searchParams.set('ptab', tab);
+  return `${url.pathname}${url.search}${url.hash}`;
+}
+
+export function goPausedTab(tab: TalkXPausedTab): void {
+  window.history.pushState(null, '', formatTalkXPausedTabRoute(new URL(window.location.href), tab));
+  window.dispatchEvent(new PopStateEvent('popstate'));
+}
+
+export function replaceTalkXPausedTabRoute(tab: TalkXPausedTab): void {
+  window.history.replaceState(null, '', formatTalkXPausedTabRoute(new URL(window.location.href), tab));
 }

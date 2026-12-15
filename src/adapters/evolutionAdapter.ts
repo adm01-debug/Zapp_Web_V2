@@ -17,6 +17,10 @@ export function jidToPhone(jid: string): string {
 }
 
 const CAMPOS_ENTREGA_PD79 = { delivery_post_started_at: null, manually_resolved_at: null } as const;
+// Coluna da migration 20261128190000 (LGPD-1, expurgo por prazo) em messages e contacts. Item
+// sintético do banco externo nunca foi anonimizado. Por spread, como a PD-79: o tipo gerado antigo
+// não tem a coluna e o novo exige.
+const CAMPOS_LGPD1 = { anonymized_at: null } as const;
 
 /**
  * Convert an EvolutionMessage into the frontend's RealtimeMessage shape.
@@ -75,6 +79,7 @@ export function evolutionToRealtimeMessage(evo: EvolutionMessage): NormalizedRea
     transcribed_at: null,
     // Colunas da migration 20261111160000. Por spread: o tipo gerado antigo não as tem e o novo exige.
     ...CAMPOS_ENTREGA_PD79,
+    ...CAMPOS_LGPD1,
   };
 }
 
@@ -199,6 +204,7 @@ export function derivedToConversationContact(dc: DerivedContact): ConversationCo
     is_lid_legacy: false,
     // Contato derivado do WhatsApp nao esta no cadastro: nunca recebeu o selo VIP.
     is_vip: false,
+    ...CAMPOS_LGPD1,
   };
 }
 

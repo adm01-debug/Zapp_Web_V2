@@ -28,8 +28,24 @@ vi.mock('@/integrations/supabase/client', () => ({
 vi.mock('../../AISuggestions', () => ({
   AISuggestions: () => <div>mock-ai-suggestions</div>,
 }));
+vi.mock('@/hooks/copilot/useCopilotSellerSettings', () => ({
+  useCopilotSellerSettings: () => ({ optedIn: true, isLoading: false, isError: false, isSaving: false, setOptedIn: vi.fn() }),
+}));
+vi.mock('../../copilot/SupervisorReviewCard', () => ({ SupervisorReviewCard: () => <div>mock-supervisor-review</div> }));
+vi.mock('../../copilot/ConversationOutcomeCard', () => ({ ConversationOutcomeCard: () => <div>mock-outcome</div> }));
+vi.mock('../AssistantAgendaCard', () => ({
+  AssistantAgendaCard: () => <div>mock-assistant-agenda</div>,
+}));
 vi.mock('../../ConversationSummary', () => ({ ConversationSummary: () => <div>mock-summary</div> }));
 vi.mock('../../ObjectionDetector', () => ({ ObjectionDetector: () => <div>mock-objections</div> }));
+vi.mock('../../contact-details/AIInsightsWidget', () => ({
+  AIInsightsWidget: ({ contactId }: { contactId: string }) => <div>mock-ai-insights {contactId}</div>,
+}));
+vi.mock('../../KnowledgeBaseSearchPanel', () => ({
+  KnowledgeBaseSearchPanel: ({ onInsertText }: { onInsertText: (text: string) => void }) => (
+    <button onClick={() => onInsertText('artigo da base')}>mock-kb-usar</button>
+  ),
+}));
 
 function chain() {
   const q: Record<string, unknown> = {};

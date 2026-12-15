@@ -41,6 +41,16 @@ vi.mock('@/hooks/integrations/useGmail', () => ({
   }),
 }));
 
+const signaturesState = vi.hoisted(() => ({
+  signatures: [] as Array<{ id: string; name: string; html: string; is_default: boolean }>,
+}));
+vi.mock('@/hooks/integrations/useEmailSignatures', () => ({
+  useEmailSignatures: () => ({
+    signatures: signaturesState.signatures,
+    defaultSignature: signaturesState.signatures.find(signature => signature.is_default) ?? null,
+  }),
+}));
+
 function makeMessage(overrides: Partial<EmailMessage> = {}): EmailMessage {
   return {
     id: 'm1', thread_id: 't1', gmail_message_id: 'g1', gmail_account_id: 'a1',
@@ -57,6 +67,7 @@ function makeMessage(overrides: Partial<EmailMessage> = {}): EmailMessage {
 describe('EmailComposer — inicialização e comportamento de envio', () => {
   beforeEach(() => {
     localStorage.clear();
+    signaturesState.signatures = [];
     sendEmailMutateAsync.mockReset().mockResolvedValue({});
     replyEmailMutateAsync.mockReset().mockResolvedValue({});
     saveDraftMutateAsync.mockReset().mockResolvedValue({ draft_id: 'draft-1' });
@@ -167,6 +178,44 @@ describe('EmailComposer — inicialização e comportamento de envio', () => {
     expect(onSent).toHaveBeenCalled();
     expect(onClose).toHaveBeenCalled();
     expect(replyEmailMutateAsync).not.toHaveBeenCalled();
+  });
+
+  it('assinatura padrão: aplicada uma vez no envio, com separador, e removível no seletor', async () => {
+    signaturesState.signatures = [
+      { id: 's1', name: 'Comercial', html: '<p>Att, Maria</p>', is_default: true },
+      { id: 's2', name: 'Suporte', html: '<p>Equipe Suporte</p>', is_default: false },
+    ];
+    render(<EmailComposer mode="new" defaultTo="dest@email.com" onClose={vi.fn()} />);
+    // O mock de framer-motion recria o tipo do componente a cada render: sempre rebuscar o select.
+    const select = () => screen.getByRole('combobox', { name: 'Assinatura' });
+    await waitFor(() => expect(select()).toHaveValue('s1'));
+    expect(screen.getByTestId('email-composer-signature')).toHaveTextContent('Att, Maria');
+
+    fireEvent.change(select(), { target: { value: 's2' } });
+    expect(screen.getByTestId('email-composer-signature')).toHaveTextContent('Equipe Suporte');
+    fireEvent.change(select(), { target: { value: '__none__' } });
+    expect(screen.queryByTestId('email-composer-signature')).not.toBeInTheDocument();
+    fireEvent.change(select(), { target: { value: 's1' } });
+
+    fireEvent.change(screen.getByPlaceholderText('Assunto do email'), { target: { value: 'Com assinatura' } });
+    fireEvent.click(screen.getByRole('button', { name: /enviar/i }));
+    await waitFor(() => expect(sendEmailMutateAsync).toHaveBeenCalledTimes(1));
+    const payload = sendEmailMutateAsync.mock.calls[0][0];
+    expect(payload.html_body).toContain('-- <br><p>Att, Maria</p>');
+    expect(payload.text_body).toContain('-- \nAtt, Maria');
+  });
+
+  it('assinatura padrão não é aplicada sobre rascunho restaurado', async () => {
+    signaturesState.signatures = [{ id: 's1', name: 'Comercial', html: '<p>Att, Maria</p>', is_default: true }];
+    const key = emailDraftSessionKey({ accountId: 'acc-sig', mode: 'new' });
+    writeEmailDraftSession(key, {
+      draftId: 'draft-remote', to: 'cliente@example.com', cc: '', bcc: '', subject: 'Rascunho antigo',
+      body: 'Texto salvo', isUsingHtml: false, attachmentNames: [], updatedAt: new Date().toISOString(),
+    });
+    render(<EmailComposer accountId="acc-sig" mode="new" onClose={vi.fn()} />);
+    await act(async () => { await Promise.resolve(); });
+    expect(screen.getByRole('combobox', { name: 'Assinatura' })).toHaveValue('__none__');
+    expect(screen.queryByTestId('email-composer-signature')).not.toBeInTheDocument();
   });
 
   it('modo reply: handleSend chama replyEmail.mutateAsync com thread_id', async () => {

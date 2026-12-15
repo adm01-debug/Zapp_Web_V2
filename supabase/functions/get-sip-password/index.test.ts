@@ -9,8 +9,8 @@
 //
 // Run with: deno test --config scripts/ci/deno.json --frozen --allow-env supabase/functions/get-sip-password/index.test.ts
 
-import { assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
-import { provisionamentoSip, handleGetSipPassword, type GetSipCallerClient } from "./index.ts";
+import { assert, assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
+import { provisionamentoSip, handleGetSipPassword, type GetSipCallerClient, type GetSipPasswordDeps } from "./index.ts";
 
 const semEnv = () => undefined;
 const comEnv = (vars: Record<string, string>) => (key: string) => vars[key];
@@ -94,4 +94,72 @@ Deno.test("rate limit por USUARIO pos-auth: conta comprometida trocando de IP ->
 
   assertEquals(res.status, 429);
   assertEquals(keys, ["sip-pwd:9.9.9.9", `sip-pwd:user:${USER}`]);
+});
+
+// ── Ramal próprio por atendente (Vault) com fallback para a linha compartilhada ──
+
+const SEGREDO_PROPRIO = "senha-propria-do-atendente-XYZ";
+const SEGREDO_COMPARTILHADO = "senha-compartilhada-ABC";
+
+/** Roda o handler autenticado, com SIP_PASSWORD compartilhada e logs capturados. */
+async function chamarAutenticado(credentialsFn: NonNullable<GetSipPasswordDeps["credentialsFn"]>) {
+  const logs: string[] = [];
+  const originais = { log: console.log, error: console.error, warn: console.warn, info: console.info };
+  const capturar = (...args: unknown[]) => { logs.push(args.map((a) => (typeof a === "string" ? a : JSON.stringify(a))).join(" ")); };
+  console.log = capturar; console.error = capturar; console.warn = capturar; console.info = capturar;
+  Deno.env.set("SIP_PASSWORD", SEGREDO_COMPARTILHADO);
+  Deno.env.delete("SIP_USER");
+  try {
+    const res = await handleGetSipPassword(postSip({ "x-forwarded-for": "9.9.9.9", Authorization: "Bearer x.y.z" }), {
+      requireAuthFn: async () => ({ userId: USER }),
+      client: fakeClient(USER, { id: "p1", is_active: true }),
+      enforceRateLimit: () => Promise.resolve({ allowed: true }),
+      credentialsFn,
+    });
+    return { res, body: await res.json(), logs };
+  } finally {
+    Object.assign(console, originais);
+    Deno.env.delete("SIP_PASSWORD");
+  }
+}
+
+Deno.test("ramal próprio: atendente com credencial recebe ramal e senha DELE, não a compartilhada", async () => {
+  const pedidos: string[] = [];
+  const { res, body } = await chamarAutenticado((profileId) => {
+    pedidos.push(profileId);
+    return Promise.resolve({ ramal: "1042", sip_password: SEGREDO_PROPRIO });
+  });
+
+  assertEquals(res.status, 200);
+  assertEquals(pedidos, ["p1"]);
+  assertEquals(body.user, "1042");
+  assertEquals(body.password, SEGREDO_PROPRIO);
+  assertEquals(body.profileId, "p1");
+  assertEquals(body.wsPort, 8089);
+});
+
+Deno.test("sem credencial cadastrada: cai na linha compartilhada (SIP_PASSWORD + phone1)", async () => {
+  const { res, body } = await chamarAutenticado(() => Promise.resolve(null));
+
+  assertEquals(res.status, 200);
+  assertEquals(body.user, "phone1");
+  assertEquals(body.password, SEGREDO_COMPARTILHADO);
+});
+
+Deno.test("erro da RPC: 503 com código estável e sem entregar nenhuma senha", async () => {
+  const { res, body } = await chamarAutenticado(() => Promise.reject(new Error("vault indisponivel")));
+
+  assertEquals(res.status, 503);
+  assertEquals(body.code, "SIP_CREDENTIAL_ERROR");
+  assertEquals(JSON.stringify(body).includes(SEGREDO_COMPARTILHADO), false);
+  assertEquals(JSON.stringify(body).includes(SEGREDO_PROPRIO), false);
+});
+
+Deno.test("a senha do atendente não vai para o log (nem no sucesso nem no erro)", async () => {
+  const ok = await chamarAutenticado(() => Promise.resolve({ ramal: "1042", sip_password: SEGREDO_PROPRIO }));
+  assertEquals(ok.logs.some((l) => l.includes(SEGREDO_PROPRIO)), false);
+
+  const erro = await chamarAutenticado(() => Promise.reject(new Error("vault indisponivel")));
+  assert(erro.logs.some((l) => l.includes("SIP_CREDENTIAL") || l.includes("credencial SIP")), "o erro deve ficar logado");
+  assertEquals(erro.logs.some((l) => l.includes(SEGREDO_PROPRIO) || l.includes(SEGREDO_COMPARTILHADO)), false);
 });

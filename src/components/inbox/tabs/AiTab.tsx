@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import {
-  Sparkles, MessageSquare, FileText, ShieldQuestion, Zap, Package, Smile, Meh, Frown, AlertTriangle, ChevronRight, Brain, Lightbulb,
+  Sparkles, MessageSquare, FileText, ShieldQuestion, Zap, Package, Smile, Meh, Frown, AlertTriangle, ChevronRight, Brain, Lightbulb, BookOpen, GraduationCap,
 } from 'lucide-react';
 import { normalizeSentiment, type Sentiment } from '@/lib/ai-vocabulary';
 import { cn } from '@/lib/utils';
@@ -11,14 +11,23 @@ import { useNextBestAction } from '@/hooks/chat/useNextBestAction';
 import { useRecommendedProducts } from '@/hooks/chat/useRecommendedProducts';
 import { useContactLeadScore } from '@/hooks/crm/useContactCrm360';
 import { SectionCard } from './SectionCard';
+import { AssistantAgendaCard } from './AssistantAgendaCard';
+import { AssistantAskCard } from './AssistantAskCard';
 import { AISuggestions } from '../AISuggestions';
 import { ConversationSummary } from '../ConversationSummary';
 import { ObjectionDetector } from '../ObjectionDetector';
+import { UniversityHelp } from '../UniversityHelp';
 import { CopilotPanel } from '../copilot/CopilotPanel';
 import { LiveSuggestions } from '../copilot/LiveSuggestions';
+import { KnowledgeBaseSearchPanel } from '../KnowledgeBaseSearchPanel';
+import { AIInsightsWidget } from '../contact-details/AIInsightsWidget';
 import { useCopilotSession } from '@/hooks/copilot/useCopilotSession';
 import { useLiveSuggestions } from '@/hooks/copilot/useLiveSuggestions';
+import { useCopilotSellerSettings } from '@/hooks/copilot/useCopilotSellerSettings';
+import { SupervisorReviewCard } from '../copilot/SupervisorReviewCard';
+import { ConversationOutcomeCard } from '../copilot/ConversationOutcomeCard';
 import { EmptyState } from '@/components/ui/empty-state';
+import { markAiDraftOrigin } from '@/lib/aiDraftOrigin';
 import type { Conversation, Message } from '@/types/chat';
 
 const SENTIMENT_CONFIG: Record<Sentiment, { label: string; icon: typeof Smile; className: string }> = {
@@ -39,6 +48,12 @@ export function AiTab({ conversation, messages, onUseSuggestion }: AiTabProps) {
   const contactId = conversation.contact.id;
   const contactName = conversation.contact.name;
   const [showAllActions, setShowAllActions] = useState(false);
+  // IA-080: só o que a IA gerou entra na trilha gerar → usar → enviar; base de
+  // conhecimento e catálogo continuam usando `onUseSuggestion` sem marca.
+  const usarSugestaoIA = (text: string) => {
+    markAiDraftOrigin(contactId, text, 'aba_ia');
+    onUseSuggestion(text);
+  };
 
   const { data: latestAnalysis, isError: analysisError, refetch: refetchAnalysis } = useLatestAnalysis(contactId);
   const { actions: nextActions, loading: nextActionsLoading } = useNextBestAction(contactId, contactName);
@@ -46,6 +61,9 @@ export function AiTab({ conversation, messages, onUseSuggestion }: AiTabProps) {
 
   const { session, refresh: refreshSession } = useCopilotSession(contactId);
   const live = useLiveSuggestions(session?.id ?? null, refreshSession);
+  // CV-116: vendedor que desligou o RADAR não vê o painel do motor (o gatilho do banco
+  // também deixou de gerar tick para os contatos dele).
+  const { optedIn: radarLigado } = useCopilotSellerSettings();
 
   const interesses = useMemo(() => conversation.contact.tags ?? [], [conversation.contact.tags]);
   const { data: products = [], isLoading: productsLoading } = useRecommendedProducts(contactId, interesses);
@@ -106,27 +124,56 @@ export function AiTab({ conversation, messages, onUseSuggestion }: AiTabProps) {
         )}
       </div>
 
-      <SectionCard icon={Brain} title="Copiloto B·R·I·N·D·E" tone="purple">
-        <CopilotPanel conversation={conversation} messages={messages} />
-      </SectionCard>
+      {radarLigado ? (
+        <>
+          <SectionCard icon={Brain} title="Copiloto B·R·I·N·D·E" tone="purple">
+            <CopilotPanel conversation={conversation} messages={messages} />
+          </SectionCard>
 
-      <SectionCard icon={Lightbulb} title="Plays em tempo real" tone="purple">
-        <LiveSuggestions
-          suggestions={live.suggestions}
-          loading={live.loading}
-          onUse={onUseSuggestion}
-          onUseSplit={(parts) => onUseSuggestion(parts.join('\n'))}
-          onRefresh={() => {
-            refreshSession();
-            live.refresh();
-          }}
-        />
-      </SectionCard>
+          <SectionCard icon={Lightbulb} title="Plays em tempo real" tone="purple">
+            <LiveSuggestions
+              suggestions={live.suggestions}
+              loading={live.loading}
+              onUse={usarSugestaoIA}
+              onUseSplit={(parts) => usarSugestaoIA(parts.join('\n'))}
+              onRefresh={() => {
+                refreshSession();
+                live.refresh();
+              }}
+            />
+          </SectionCard>
+        </>
+      ) : (
+        <p data-testid="radar-desligado" className="text-xs text-muted-foreground rounded-lg border border-border bg-muted/20 p-3">
+          Copiloto RADAR desligado nas suas preferências (Configurações &gt; Assistente).
+        </p>
+      )}
+
+      <SupervisorReviewCard contactId={contactId} messages={messages} />
+
+      <ConversationOutcomeCard contactId={contactId} />
+
+      <AssistantAskCard contactId={contactId} contactName={contactName} />
+
+      <AssistantAgendaCard
+        contactId={contactId}
+        contactName={contactName}
+        lastContactMessage={lastContactMessages[lastContactMessages.length - 1] ?? null}
+      />
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+        {/* Restaurados em 2026-11-12 (saíram como órfãos na #1886). */}
+        <SectionCard icon={Sparkles} title="Insights da IA" subtitle="Ações, abordagem DISC e última interação do CRM" tone="purple">
+          <AIInsightsWidget contactId={contactId} />
+        </SectionCard>
+
+        <SectionCard icon={BookOpen} title="Base de conhecimento" subtitle="Pesquise artigos e use na resposta" tone="blue">
+          <KnowledgeBaseSearchPanel onInsertText={onUseSuggestion} />
+        </SectionCard>
+
         <SectionCard icon={MessageSquare} title="Sugestão de resposta" tone="blue">
           <p className="text-xs text-muted-foreground -mt-1">Gere uma sugestão de resposta com base nas últimas mensagens.</p>
-          <AISuggestions messages={messages} contactName={contactName} contactId={contactId} onSelectSuggestion={onUseSuggestion} />
+          <AISuggestions messages={messages} contactName={contactName} contactId={contactId} onSelectSuggestion={usarSugestaoIA} />
         </SectionCard>
 
         <SectionCard icon={FileText} title="Resumo da conversa" tone="blue">
@@ -139,7 +186,16 @@ export function AiTab({ conversation, messages, onUseSuggestion }: AiTabProps) {
             contactName={contactName}
             lastMessages={lastContactMessages}
             allMessages={allMessagesForObjections}
-            onSelectSuggestion={onUseSuggestion}
+            onSelectSuggestion={usarSugestaoIA}
+          />
+        </SectionCard>
+
+        <SectionCard icon={GraduationCap} title="Ajuda dos universitários" subtitle="Resposta a partir das mensagens selecionadas" tone="blue">
+          <UniversityHelp
+            contactId={contactId}
+            contactName={contactName}
+            messages={allMessagesForObjections}
+            onSelectSuggestion={usarSugestaoIA}
           />
         </SectionCard>
 

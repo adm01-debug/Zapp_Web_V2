@@ -23,6 +23,23 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
  * Este arquivo prova o que o usuário vê e o que vai para o banco.
  */
 
+/** Linha da RPC `talkx_suppression_list` — o contrato do servidor. */
+type RawRow = Record<string, unknown> & {
+  contacts?: { name?: string; phone?: string; company?: string | null; avatar_url?: string | null } | null;
+};
+
+const toRpcRow = (r: RawRow): Record<string, unknown> => ({
+  ...r,
+  contact_name: r.contacts?.name ?? null,
+  contact_email: null,
+  contact_avatar: r.contacts?.avatar_url ?? null,
+  phone: r.phone ?? r.contacts?.phone ?? null,
+  reason_label: null,
+  reason_tone: null,
+  campaign_name: null,
+  status: 'suprimido',
+});
+
 const BL = [
   {
     id: 'bl-1',
@@ -56,6 +73,17 @@ const h = vi.hoisted(() => ({
   inserts: [] as Record<string, unknown>[],
   insertError: null as { code?: string; message: string } | null,
 }));
+
+// X176 — a lista vem da RPC `talkx_suppression_list`.
+vi.mock('@/hooks/integrations/useTalkXSuppression', async (importOriginal) => {
+  const orig = await importOriginal<Record<string, unknown>>();
+  return {
+    ...orig,
+    useTalkXSuppressionList: () => ({ rows: BL.map(toRpcRow), total: BL.length, isLoading: false, isError: false, error: null, refetch: vi.fn() }),
+    useTalkXSuppressionActivity: () => ({ isLoading: false, isError: false, items: [], total: 0, refetch: vi.fn() }),
+    useTalkXSuppressionStats: () => ({ data: undefined, isLoading: false }),
+  };
+});
 
 vi.mock('@/integrations/supabase/client', () => {
   const contactsChain = () => {
@@ -101,6 +129,11 @@ vi.mock('@/lib/supabaseHelpers', () => ({
 
 vi.mock('@/hooks/auth/useAuth', () => ({
   useAuth: () => ({ user: { id: 'auth-user-1' }, profile: { id: 'profile-1' }, session: {}, loading: false }),
+}));
+
+// X183 — "Exportar lista" expõe telefones; a tela só a mostra com can_download.
+vi.mock('@/hooks/system/useDownloadPermission', () => ({
+  useDownloadPermission: () => ({ canDownload: true, isLoading: false }),
 }));
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }));
@@ -149,31 +182,31 @@ describe('TalkXSuppression · Ações da lista no rail (X182/T06-053)', () => {
     expect(screen.getByRole('button', { name: /Gerenciar motivos/ })).toBeTruthy();
   });
 
-  it('não promete importar nem exportar em nenhum ponto do card', async () => {
+  it('importar e exportar são ações vivas do card (E53 implementado)', async () => {
     renderView();
 
     await screen.findByText('Ações da lista');
 
-    // O Zapp não importa nem exporta: fora as ações desabilitadas, também sai o
-    // subtítulo e o aviso "ainda não estão disponíveis".
-    expect(screen.queryByRole('button', { name: /Importar/i })).toBeNull();
-    expect(screen.queryByRole('button', { name: /Exportar/i })).toBeNull();
-    expect(screen.queryByText(/Importar, exportar/i)).toBeNull();
+    // A guarda anterior (remover os botões desabilitados que prometiam arquivo)
+    // caiu quando o E53 entrou: as ações abrem o diálogo de importação e geram
+    // o CSV — o caminho real está em `TalkXSuppression.importExport.test.tsx`.
+    expect(screen.getByRole('button', { name: /Importar lista/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Exportar lista/i })).toBeTruthy();
     expect(screen.queryByText(/ainda não estão disponíveis/i)).toBeNull();
   });
 
-  it('não oferece nenhuma ação de arquivo no card, nem desabilitada (regra: nada entra nem sai por arquivo)', async () => {
+  it('o card não promete nada além das cinco ações que existem', async () => {
     renderView();
 
     const card = (await screen.findByText('Ações da lista')).closest('section');
     expect(card).toBeTruthy();
 
-    // O card fica só com as duas ações vivas: nenhum botão e nenhum texto do
-    // card pode prometer importar/exportar/baixar arquivo (CSV, XLSX, TXT).
-    const botoes = Array.from(card!.querySelectorAll('button')).map((b) => b.textContent ?? '');
-    expect(botoes).toHaveLength(2);
-    expect(botoes.join(' ')).not.toMatch(/importar|exportar|csv|xlsx|txt|arquivo|baixar|planilha/i);
-    expect(card!.textContent ?? '').not.toMatch(/importar|exportar|csv|xlsx|txt|arquivo|baixar|planilha/i);
+    // Cinco ações vivas: adicionar, motivos, histórico, importar e exportar.
+    // Nenhuma desabilitada e nenhum texto de "%s em breve".
+    const botoes = Array.from(card!.querySelectorAll('button'));
+    expect(botoes.map((b) => b.textContent ?? '')).toHaveLength(5);
+    expect(botoes.every((b) => !b.hasAttribute('disabled'))).toBe(true);
+    expect(card!.textContent ?? '').not.toMatch(/em breve|desabilitad|indisponível/i);
   });
 
   it('tira o "Adicionar contato" da barra de filtros: ele passa a ser a ação do card', async () => {

@@ -64,7 +64,11 @@ const AssetSchema = z.object({ asset_id: z.string().uuid().nullish() }).passthro
 
 const ContentSchema = z
   .object({
-    text: z.string().max(20_000).nullish(),
+    // F79: o texto do bloco e a MESMA mensagem do `message_template`, cujo teto
+    // e 65.536 (DraftCreateSchema aqui e MAX_TEXT_CHARS do kernel). Com 20.000 o
+    // editor aceitava uma mensagem que `blocks.upsert` recusava: o rascunho nao
+    // conseguia ser atualizado e o operador perdia o texto.
+    text: z.string().max(65_536).nullish(),
     voice: VoiceSchema.nullish(),
     media: MediaSchema.nullish(),
     asset: AssetSchema.nullish(),

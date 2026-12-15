@@ -8,6 +8,7 @@ import {
 import { toast } from 'sonner';
 import { supabase } from '@/lib/supabaseHelpers';
 import { useUserRole } from '@/hooks/system/useUserRole';
+import { openContactChat } from '@/lib/openContactChat';
 
 interface TalkXRecipientRowActionsProps {
   recipient: {
@@ -96,9 +97,9 @@ export function TalkXRecipientRowActions({ recipient, onActionDone }: TalkXRecip
   const handleOpenChat = useCallback(() => {
     const contactId = recipient.contact_id;
     if (!contactId) return;
-    const appWindow = window as Window & { __pendingOpenContactId?: string };
-    appWindow.__pendingOpenContactId = contactId;
-    window.dispatchEvent(new CustomEvent('open-contact-chat', { detail: { contactId } }));
+    // Leva o operador ao inbox e entrega o contato por evento (com retry enquanto
+    // a view monta). Só disparar o evento não mudava a tela dentro do Talk X.
+    openContactChat(contactId);
   }, [recipient.contact_id]);
 
   const doRetry = useCallback(async () => {

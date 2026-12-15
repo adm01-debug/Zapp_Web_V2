@@ -1,4 +1,6 @@
+import React from 'react';
 import { renderHook, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TestQueryWrapper } from '@/test/mocks/queryClient';
@@ -51,6 +53,7 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 
 import { useTeamMessages } from '@/hooks/team-chat/useTeamMessages';
+import { queryKeys } from '@/hooks/team-chat/queryKeys';
 
 function linha(over: Record<string, unknown> = {}) {
   return {
@@ -149,6 +152,34 @@ describe('useTeamMessages — página e marcação de leitura por RPC (SL-016)',
 
     const marcas = h.rpc.mock.calls.filter(c => c[0] === 'mark_team_conversation_read');
     expect(marcas).toHaveLength(1);
+  });
+
+  it('F83: leitura gravada invalida o total do badge Teams; falha não invalida', async () => {
+    h.page = [linha({ id: 'm-2', sender_id: 'profile-2', content: 'oi' })];
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    qc.setQueryData(queryKeys.unreadTotal('profile-1'), 3);
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <QueryClientProvider client={qc}>{children}</QueryClientProvider>
+    );
+
+    renderHook(() => useTeamMessages('conv-1'), { wrapper });
+
+    await waitFor(() =>
+      expect(qc.getQueryState(queryKeys.unreadTotal('profile-1'))?.isInvalidated).toBe(true),
+    );
+
+    h.readError = { message: 'rls' };
+    const qcFalha = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    qcFalha.setQueryData(queryKeys.unreadTotal('profile-1'), 3);
+    const wrapperFalha = ({ children }: { children: React.ReactNode }) => (
+      <QueryClientProvider client={qcFalha}>{children}</QueryClientProvider>
+    );
+    renderHook(() => useTeamMessages('conv-1'), { wrapper: wrapperFalha });
+    await waitFor(() =>
+      expect(h.rpc.mock.calls.filter(c => c[0] === 'mark_team_conversation_read')).toHaveLength(2),
+    );
+    await new Promise((r) => setTimeout(r, 20));
+    expect(qcFalha.getQueryState(queryKeys.unreadTotal('profile-1'))?.isInvalidated).toBe(false);
   });
 
   it('não marca leitura quando só existem mensagens próprias', async () => {

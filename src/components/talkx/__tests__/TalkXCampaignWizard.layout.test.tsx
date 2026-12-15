@@ -58,6 +58,16 @@ vi.mock('@/hooks/crm/useContactCustomFields', () => ({
 vi.mock('@/hooks/integrations/useTalkXInsights', () => ({
   useTalkXInsights: () => ({ data: undefined, isLoading: false, isError: false, error: null }),
 }));
+
+// X120: a revisao consulta as checagens do servidor; aqui nao ha rascunho gravado.
+// X133 — o passo de entrega lê o horário de não perturbe e o limite diário das
+// Configurações do Talk X; aqui sem configurações gravadas.
+vi.mock('@/hooks/integrations/useTalkXSettings', () => ({
+  useTalkXSettings: () => ({ data: [], isLoading: false, isError: false }),
+}));
+vi.mock('@/hooks/integrations/useTalkXLaunchChecks', () => ({
+  useTalkXLaunchChecks: () => ({ checks: null, blockers: [], isLoading: false }),
+}));
 // X051: a revisão do wizard resolve o disparo pelo controlador único
 // (`useTalkXLifecycle` → `useTalkX`, que usa react-query). Sem a porta mockada o
 // passo 4 cairia em "No QueryClient set"; este teste anda pelos quatro passos e
@@ -91,6 +101,11 @@ vi.mock('@/hooks/integrations/useTalkXCampaignSummary', () => ({
 // `importOriginal` mantém os helpers puros do módulo (`buildTalkxLinkPlaceholder`),
 // que o wizard usa para montar as variáveis conhecidas do editor.
 vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
+// X076/IA-161 — StepMessage agora chama useTalkxAi (useMutation); dublamos aqui
+// porque este teste não exerce a funcionalidade de IA, só a navegação pelo stepper.
+vi.mock('@/hooks/talkx/useTalkxAi', () => ({
+  useTalkxAi: () => ({ mutate: vi.fn(), isPending: false }),
+}));
 vi.mock('@/hooks/integrations/useTalkXLinks', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/hooks/integrations/useTalkXLinks')>();
   return {
@@ -103,6 +118,13 @@ vi.mock('@/hooks/integrations/useTalkXLinks', async (importOriginal) => {
     }),
   };
 });
+
+// X076 — variacao de mensagem por IA: o wizard chama useTalkxAi() no passo
+// Mensagem; sem este mock o render do StepMessage lanca erro quando o hook
+// nao existe em main (factory resolve sem arquivo fisico no Vitest).
+vi.mock('@/hooks/talkx/useTalkxAi', () => ({
+  useTalkxAi: () => ({ mutate: vi.fn(), isPending: false, isError: false, data: undefined }),
+}));
 
 import { TalkXCampaignWizard } from '@/components/talkx/TalkXCampaignWizard';
 import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';
@@ -145,6 +167,7 @@ function editorState() {
     sendWindowEnabled: false, setSendWindowEnabled: vi.fn(),
     sendWindowStart: '08:00', setSendWindowStart: vi.fn(), sendWindowEnd: '18:00', setSendWindowEnd: vi.fn(),
     businessHoursOnly: false, setBusinessHoursOnly: vi.fn(), toggleSchedule: vi.fn(),
+    sendWeekdays: [0, 1, 2, 3, 4, 5, 6], setSendWeekdays: vi.fn(), respectDnd: true, setRespectDnd: vi.fn(),
     confirmConsent: true, setConfirmConsent: vi.fn(),
     confirmContent: true, setConfirmContent: vi.fn(),
     confirmSuppression: true, setConfirmSuppression: vi.fn(),

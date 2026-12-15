@@ -38,6 +38,8 @@ describe('useDashboardKpi — migration do período ainda não aplicada', () => 
     expect(rpc).toHaveBeenNthCalledWith(1, 'dashboard_kpi', { p_from: '2026-10-06T03:00:00.000Z', p_until: null, p_queue: 'q1', p_agent: null });
     expect(rpc).toHaveBeenNthCalledWith(2, 'dashboard_kpi', { p_since: '2026-10-06T03:00:00.000Z', p_queue: 'q1', p_agent: undefined });
     expect(result.current.data?.resolvedToday).toBe(3);
+    // Assinatura antiga não recebe o fim do período: a tela precisa saber para avisar (etapa 028).
+    expect(result.current.data?.periodEndHonored).toBe(false);
   });
 
   it('outro erro da assinatura nova (ex.: permissão) NÃO é engolido nem mascarado pelo fallback', async () => {

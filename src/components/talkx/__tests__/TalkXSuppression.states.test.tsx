@@ -42,6 +42,25 @@ vi.mock('@/lib/supabaseHelpers', () => ({
   },
 }));
 
+// X176: a lista e a trilha vêm de RPC. Aqui a RPC da lista falha (erro exclusivo)
+// e a da trilha responde vazia — o que este teste mede é o erro da LISTA.
+vi.mock('@/hooks/integrations/useTalkXSuppression', async (importOriginal) => {
+  const orig = await importOriginal<Record<string, unknown>>();
+  return {
+    ...orig,
+    useTalkXSuppressionList: () => ({
+      rows: [],
+      total: 0,
+      isLoading: false,
+      isError: true,
+      error: new Error('falha exclusiva X047b'),
+      refetch: async () => undefined,
+    }),
+    useTalkXSuppressionActivity: () => ({ isLoading: false, isError: false, items: [], total: 0, refetch: async () => undefined }),
+    useTalkXSuppressionStats: () => ({ data: undefined, isLoading: false, isError: false, error: null, refetch: async () => undefined }),
+  };
+});
+
 vi.mock('@/hooks/auth/useAuth', () => ({
   useAuth: () => ({ profile: { id: 'user-1', full_name: 'QA' }, user: { id: 'user-1' }, session: null, loading: false }),
 }));

@@ -155,9 +155,17 @@ const EDGE = resolve(ROOT, 'supabase/functions');
 const stripComments = (src: string) =>
   src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
 
+/**
+ * Diretórios de dependências baixadas: `deno test`/`deno cache` cria
+ * `supabase/functions/node_modules`, que não é código das edge functions e não
+ * pode entrar na varredura (nem na contagem).
+ */
+const IGNORAR = new Set(['node_modules']);
+
 function tsFiles(dir: string): string[] {
   const out: string[] = [];
   for (const entry of readdirSync(dir)) {
+    if (IGNORAR.has(entry)) continue;
     const full = resolve(dir, entry);
     if (statSync(full).isDirectory()) out.push(...tsFiles(full));
     else if (full.endsWith('.ts')) out.push(full);
@@ -203,7 +211,12 @@ const OLD_REGEX = /\[\\s\\S\]\*|\[\\s\\S\]\+/;
 
 function scan() {
   const hits: Array<{ id: string; file: string; line: number; text: string }> = [];
-  for (const file of tsFiles(EDGE)) {
+  // Produtor LEGADO é código de PRODUÇÃO. Arquivo de teste dentro de
+  // `supabase/functions/` (ex.: `ai-auto-tag/queue-routing.test.ts`) escreve o
+  // vocabulário antigo de propósito, justamente para provar a conversão — contá-lo
+  // como produtor faz o inventário pinado divergir a cada teste novo. O `tsFiles`
+  // segue varrendo tudo, porque é ele que confere a cobertura contra o glob.
+  for (const file of tsFiles(EDGE).filter((f) => !f.endsWith('.test.ts'))) {
     const src = stripComments(readFileSync(file, 'utf8'));
     src.split('\n').forEach((line, i) => {
       for (const { id, re } of PRODUCER_PATTERNS) {

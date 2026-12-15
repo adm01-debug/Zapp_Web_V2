@@ -17,10 +17,13 @@
 //      `calls.end_reason`; ele e traduzido para o vocabulario canonico.
 //   7. **Reexecucao nao apaga dado bom.** Campo sem valor novo na origem nao sobrescreve com null.
 //
+// Onda 0 da remocao do Bitrix24: o handler fica desligado (OPTIONS segue com CORS; o resto
+// responde 410 antes da autenticacao). Os testes das funcoes puras acima continuam valendo.
+//
 // Run with: deno test --config scripts/ci/deno.json --frozen --allow-env supabase/functions/sync-call-records/index.test.ts
 
 import { assertEquals, assert } from "https://deno.land/std@0.224.0/testing/asserts.ts";
-import { dadosDaReconciliacao, escolherCandidata, janelaDoCasamento } from "./index.ts";
+import { dadosDaReconciliacao, escolherCandidata, handleSyncCallRecords, janelaDoCasamento } from "./index.ts";
 
 const BASE = new Date("2026-10-03T14:00:00.000Z");
 
@@ -113,4 +116,38 @@ Deno.test("T72: a atualizacao nunca carrega id nem colunas de criacao", () => {
   assert(!campos.includes("id"));
   assert(!campos.includes("started_at"));
   assert(!campos.includes("direction"));
+});
+
+const ORIGIN = "https://zapp-web-v2.vercel.app";
+
+Deno.test("Bitrix desativado: OPTIONS segue respondendo o preflight CORS", async () => {
+  const resposta = await handleSyncCallRecords(new Request("https://edge.test/sync-call-records", {
+    method: "OPTIONS",
+    headers: { Origin: ORIGIN },
+  }));
+  assertEquals(resposta.status, 200);
+  assertEquals(resposta.headers.get("Access-Control-Allow-Origin"), ORIGIN);
+});
+
+Deno.test("Bitrix desativado: POST e GET respondem 410 sem autenticar nem chamar fetch", async () => {
+  const original = globalThis.fetch;
+  const chamadas: string[] = [];
+  globalThis.fetch = ((input: RequestInfo | URL) => {
+    chamadas.push(String(input));
+    return Promise.reject(new Error("a edge desativada nao pode fazer fetch"));
+  }) as typeof fetch;
+  try {
+    for (const method of ["POST", "GET"]) {
+      const resposta = await handleSyncCallRecords(new Request("https://edge.test/sync-call-records", {
+        method,
+        headers: { Origin: ORIGIN },
+        body: method === "POST" ? "{}" : undefined,
+      }));
+      assertEquals(resposta.status, 410, method);
+      assertEquals((await resposta.json()).error, "Integração Bitrix24 desativada");
+    }
+    assertEquals(chamadas, []);
+  } finally {
+    globalThis.fetch = original;
+  }
 });

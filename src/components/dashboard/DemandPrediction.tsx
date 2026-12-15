@@ -14,6 +14,7 @@ import {
 } from 'recharts';
 import { CHART_LABEL_FONT_SIZE } from '@/lib/chart-theme';
 import { useDemandPrediction, PredictionPoint } from '@/hooks/business/useDemandPrediction';
+import { useOnlineCapacity } from '@/hooks/business/useOnlineCapacity';
 
 interface DemandPredictionProps {
   data?: PredictionPoint[];
@@ -21,9 +22,15 @@ interface DemandPredictionProps {
   className?: string;
 }
 
-export function DemandPrediction({ data: externalData, currentCapacity = 35, className }: DemandPredictionProps) {
-  const { data, insights } = useDemandPrediction(externalData, currentCapacity);
+export function DemandPrediction({ data: externalData, currentCapacity, className }: DemandPredictionProps) {
+  const onlineCapacity = useOnlineCapacity();
+  // `null` = sem referência (lista de operacionais ou canal de presença ainda
+  // sem resposta). Sem referência o card não acusa risco nenhum.
+  const capacidade = currentCapacity ?? onlineCapacity;
+  const { data, insights, backtest, methodology, isLoading, isError } = useDemandPrediction(externalData, capacidade ?? undefined);
   const [hoveredPoint, setHoveredPoint] = useState<PredictionPoint | null>(null);
+  // Carregando ou erro: a série está vazia; não mostrar tendência/capacidade/gráfico inventados a partir de zeros.
+  const semDados = isLoading || isError;
 
   interface TooltipPayload { payload: PredictionPoint; }
 
@@ -36,20 +43,16 @@ export function DemandPrediction({ data: externalData, currentCapacity = 35, cla
         {point.actual !== undefined && (
           <div className="text-sm flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-primary" />
-            <span>Atual: {point.actual}</span>
+            <span>Observado: {point.actual}</span>
           </div>
         )}
-        {point.isPrediction && (
-          <>
-            <div className="text-sm flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-secondary" />
-              <span>Previsto: {point.predicted}</span>
-            </div>
-            <div className="text-xs text-muted-foreground mt-1">
-              Intervalo: {point.lower} - {point.upper}
-            </div>
-          </>
-        )}
+        <div className="text-sm flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-secondary" />
+          <span>Estimado: {point.predicted}</span>
+        </div>
+        <div className="text-xs text-muted-foreground mt-1">
+          Faixa 7 dias: {point.lower} - {point.upper}
+        </div>
       </div>
     );
   };
@@ -63,22 +66,22 @@ export function DemandPrediction({ data: externalData, currentCapacity = 35, cla
             Previsão de Demanda
             <Badge variant="outline" className="ml-2 gap-1">
               <Sparkles className="w-3 h-3" />
-              IA
+              Heurística
             </Badge>
           </CardTitle>
           <Tooltip>
             <TooltipTrigger>
               <Info className="w-4 h-4 text-muted-foreground" />
             </TooltipTrigger>
-            <TooltipContent className="max-w-xs">
-              Previsão baseada em padrões históricos e tendências sazonais. 
-              A área sombreada indica o intervalo de confiança de 95%.
+            <TooltipContent className="max-w-xs" data-testid="demand-methodology">
+              {methodology} Não é modelo estatístico: serve como referência, não como garantia.
             </TooltipContent>
           </Tooltip>
         </div>
       </CardHeader>
       
       <CardContent>
+        {!semDados && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
           <InsightCard label="Tendência" value={insights.trend === 'up' ? 'Subindo' : 'Descendo'}
             icon={insights.trend === 'up' ? TrendingUp : TrendingDown}
@@ -86,16 +89,41 @@ export function DemandPrediction({ data: externalData, currentCapacity = 35, cla
           <InsightCard label="Pico Previsto" value={`${insights.maxPredicted} msgs`}
             subValue={`às ${insights.peakTime}`} icon={Clock} />
           <InsightCard label="Média Prevista" value={`${Math.round(insights.avgPredicted)} msgs`} icon={Minus} />
-          <InsightCard label="Capacidade" value={insights.capacityRisk ? 'Em Risco' : 'OK'}
-            icon={insights.capacityRisk ? AlertTriangle : TrendingUp}
-            color={insights.capacityRisk ? 'text-destructive' : 'text-success'}
-            alert={insights.capacityRisk} />
+          <InsightCard label="Capacidade"
+            value={insights.capacityRisk === null ? 'Sem referência' : insights.capacityRisk ? 'Em Risco' : 'OK'}
+            subValue={capacidade === null
+              ? 'aguardando a presença dos atendentes'
+              : `${capacidade} atendente${capacidade === 1 ? '' : 's'} online`}
+            icon={insights.capacityRisk === null ? Info : insights.capacityRisk ? AlertTriangle : TrendingUp}
+            color={insights.capacityRisk === null
+              ? 'text-muted-foreground'
+              : insights.capacityRisk ? 'text-destructive' : 'text-success'}
+            alert={insights.capacityRisk === true} />
         </div>
+        )}
 
+        <p className="text-xs text-muted-foreground mb-3" data-testid="demand-backtest">
+          {isLoading
+            ? 'Carregando histórico de mensagens…'
+            : isError
+              ? 'Não foi possível carregar o histórico de mensagens agora.'
+              : backtest && backtest.n > 0
+                ? `Erro médio nas últimas ${backtest.n} horas completas: ${backtest.mae} msgs${backtest.mape !== null ? ` (${backtest.mape}%)` : ' (sem mensagens observadas para calcular %)'}`
+                : 'Sem horas completas de hoje para medir o erro da estimativa.'}
+        </p>
+
+        {semDados ? (
+          <div
+            className={cn('h-64 rounded-lg bg-muted/30', isLoading && 'animate-pulse')}
+            data-testid="demand-sem-dados"
+            aria-hidden="true"
+          />
+        ) : (
+        <>
         <div
           className="h-64"
           role="img"
-          aria-label={`Previsão de demanda: ${data.length} pontos, com dados reais, média e intervalo de confiança`}
+          aria-label={`Previsão de demanda: ${data.length} pontos, com o observado de hoje, a estimativa pela média de 7 dias e a faixa mín–máx`}
         >
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
@@ -131,11 +159,13 @@ export function DemandPrediction({ data: externalData, currentCapacity = 35, cla
         </div>
 
         <div className="flex items-center justify-center gap-6 mt-4 text-xs text-muted-foreground">
-          <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-primary" /><span>Dados Reais</span></div>
-          <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-secondary border-dashed border-t-2 border-secondary" /><span>Média 7 dias</span></div>
-          <div className="flex items-center gap-2"><div className="w-3 h-3 bg-secondary/20 rounded" /><span>Intervalo de Confiança</span></div>
+          <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-primary" /><span>Observado (hoje)</span></div>
+          <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-secondary border-dashed border-t-2 border-secondary" /><span>Estimado (média 7 dias, mesma hora)</span></div>
+          <div className="flex items-center gap-2"><div className="w-3 h-3 bg-secondary/20 rounded" /><span>Faixa (mín–máx 7 dias)</span></div>
           <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-destructive border-dashed border-t-2 border-destructive" /><span>Capacidade Máxima</span></div>
         </div>
+        </>
+        )}
       </CardContent>
     </Card>
   );

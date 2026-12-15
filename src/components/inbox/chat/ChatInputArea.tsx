@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Message } from '@/types/chat';
 // CV-061 — ghost text overlay (texto fantasma)
@@ -6,6 +6,10 @@ import { GhostTextOverlay, GhostTextHint } from '@/components/copilot/GhostTextO
 // CV-063..070 — painel RADAR da Fase 7 (respostas sugeridas, ditado, sugestão de anexo)
 import { RadarPhase7Panel } from '@/components/copilot/RadarPhase7Panel';
 import { RadarPhase8to15Panel } from '@/components/copilot/RadarPhase8to15Panel';
+// CV-089/CV-090 — kit por ocasião e gatilho de mockup (cartões que faltavam na tela)
+import { RadarPhase9Panel } from '@/components/copilot/RadarPhase9Panel';
+// CV-125-140 — treino, role-play, funil e melhoria continua
+import { RadarLearningPanel } from '@/components/copilot/RadarLearningPanel';
 import type { QuickReplyTemplate } from '@/hooks/chat/useQuickReplies';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -13,12 +17,15 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { AnimatePresence, motion } from 'framer-motion';
 import { RichTextToolbar } from './RichTextToolbar';
 import { AIRewriteButton } from './AIRewriteButton';
-import { MentionAutocomplete, useMentions } from './MentionAutocomplete';
+import { markAiDraftOrigin } from '@/lib/aiDraftOrigin';
+import { MentionAutocomplete } from './MentionAutocomplete';
+import { useMentions } from './mentions';
 import { MarkdownPreview } from './MarkdownPreview';
 import { SlashCommands, SlashCommand } from '../SlashCommands';
 import { AudioRecorder } from '../AudioRecorder';
 import { FileUploaderRef } from '../FileUploader';
 import { SecondaryToolbar, TertiaryToolsMenu } from './ChatInputToolbars';
+import { AutomationSuggestionsBar } from './AutomationSuggestionsBar';
 import { StickerPicker } from '../StickerPicker';
 import { CustomEmojiPicker } from '../CustomEmojiPicker';
 import { RichTextToggle } from './RichTextToolbar';
@@ -30,6 +37,12 @@ import { InputPreviewBars } from './InputPreviewBars';
 import { useChatInputLogic, setNativeValue } from './useChatInputLogic';
 import { ConnectionHealthBanner } from './ConnectionHealthBanner';
 import { useConnectionHealthBanner } from '@/hooks/inbox/useConnectionHealthBanner';
+import { useMensagemBloqueadaPorManutencao } from '@/hooks/inbox/useMensagemBloqueadaPorManutencao';
+import { RadarBoundary } from '@/components/inbox/copilot/RadarBoundary';
+
+// CV-051..060 — painel RADAR ao vivo (Fases 4-6), sob demanda. Sem sessao do motor
+// (capacidade ai.capability.copilot_live desligada) ele nao renderiza nada.
+const RadarLive = lazy(() => import('@/components/inbox/copilot/RadarLive'));
 
 interface QuickReplyItem {
   id: string;
@@ -109,6 +122,9 @@ export function ChatInputArea(props: ChatInputAreaProps) {
     conversationId = '',
   } = props;
 
+  // CV-125-140 — painel de aprendizado (treino, role-play, funil, melhoria)
+  const [learningOpen, setLearningOpen] = useState(false);
+
   // CV-063..070 — entradas do painel RADAR Fase 7
   const radarMessages = useMemo(
     () => messages.slice(-20).map((m) => ({ content: m.content ?? '', sender: m.sender })),
@@ -123,14 +139,41 @@ export function ChatInputArea(props: ChatInputAreaProps) {
     [quickReplies],
   );
   const lastClientMessage = radarMessages.filter((m) => m.sender === 'contact').slice(-1)[0]?.content;
+  // Id da ultima mensagem do contato: muda a cada mensagem recebida e e o sinal
+  // que faz o RADAR procurar a sessao que o motor acabou de criar (RadarLive).
+  const lastContactMessageId = useMemo(
+    () => [...messages].reverse().find((m) => m.sender === 'contact')?.id,
+    [messages],
+  );
   // CV-071..150 — dias desde a última mensagem do cliente (risco de perda, Fase 8)
   const daysSinceLastContact = useMemo(() => {
     const ultima = [...messages].reverse().find((m) => m.sender === 'contact');
     const ts = ultima?.timestamp ? new Date(ultima.timestamp).getTime() : NaN;
     return Number.isFinite(ts) ? Math.max(0, Math.floor((Date.now() - ts) / 86_400_000)) : 0; // eslint-disable-line react-hooks/purity
   }, [messages]);
+  // CV-077 / CV-093 — sinais de tempo: estagnação (minutos parado) e
+  // speed-to-lead (relógio desde a primeira mensagem sem resposta do atendente).
+  const ultimaMensagemEm = useMemo(() => {
+    const ts = messages[messages.length - 1]?.timestamp;
+    return ts ? new Date(ts).getTime() : NaN;
+  }, [messages]);
+  const primeiraDoClienteEm = useMemo(() => {
+    const primeira = messages.find((m) => m.sender === 'contact');
+    return primeira?.timestamp ? new Date(primeira.timestamp) : null;
+  }, [messages]);
+  const ultimaDoAtendenteEm = useMemo(() => {
+    const ultima = [...messages].reverse().find((m) => m.sender !== 'contact');
+    return ultima?.timestamp ? new Date(ultima.timestamp) : null;
+  }, [messages]);
+  const minutesSinceLastMessage = useMemo(() => {
+    if (!Number.isFinite(ultimaMensagemEm)) return undefined;
+    return Math.max(0, Math.floor((Date.now() - ultimaMensagemEm) / 60_000)); // eslint-disable-line react-hooks/purity
+  }, [ultimaMensagemEm]);
 
   const connectionBanner = useConnectionHealthBanner(instanceName);
+  // E02 — janela de manutenção do WhatsApp: trava o envio com o motivo em vez de
+  // deixar o agente apertar Enter e a mensagem sumir sem explicação.
+  const manutencao = useMensagemBloqueadaPorManutencao(true);
 
 
   const logic = useChatInputLogic({
@@ -218,14 +261,61 @@ export function ChatInputArea(props: ChatInputAreaProps) {
       )}
 
       {!logic.isMobile && !editingMessage && (
+        <>
+          <div className="px-4">
+            <button
+              type="button"
+              onClick={() => setLearningOpen((v) => !v)}
+              aria-expanded={learningOpen}
+              className="text-[11px] text-muted-foreground underline-offset-2 hover:underline"
+            >
+              {learningOpen ? 'Ocultar treino do RADAR' : 'Treino, role-play e funil do RADAR'}
+            </button>
+          </div>
+          {learningOpen && (
+            <RadarLearningPanel
+              className="mx-4 mt-1"
+              vendorId={contactId || 'default'}
+            />
+          )}
+        </>
+      )}
+
+      {!logic.isMobile && !editingMessage && (
         <RadarPhase8to15Panel
           className="px-4 pt-2"
           lastClientMessage={lastClientMessage ?? ''}
           draftText={inputValue}
           daysSinceLastContact={daysSinceLastContact}
+          minutesSinceLastMessage={minutesSinceLastMessage}
+          firstClientMessageAt={primeiraDoClienteEm}
+          lastAgentMessageAt={ultimaDoAtendenteEm}
           clientName={contactName}
-          onInsertText={(text) => setNativeValue(inputRef, text)}
+          contactId={contactId}
+          onInsertText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
         />
+      )}
+
+      {!logic.isMobile && !editingMessage && (
+        <RadarPhase9Panel
+          className="px-4 pt-2"
+          lastClientMessage={lastClientMessage ?? ''}
+          messages={radarMessages}
+          onDraftText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
+        />
+      )}
+
+      {!logic.isMobile && !editingMessage && contactId && (
+        <RadarBoundary>
+          <Suspense fallback={null}>
+            <RadarLive
+              className="px-4 pt-2"
+              contactId={contactId}
+              lastContactMessageId={lastContactMessageId}
+              onDraftText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
+            />
+          </Suspense>
+        </RadarBoundary>
       )}
 
       <div className={cn("px-4 py-3 border-t border-border bg-inbox-panel", logic.isMobile && "px-2.5 py-2 safe-area-bottom")}>
@@ -236,6 +326,14 @@ export function ChatInputArea(props: ChatInputAreaProps) {
         </AnimatePresence>
 
         <SlashCommands inputValue={inputValue} onSelectCommand={onSlashCommand} onClose={onCloseSlashCommands} isOpen={showSlashCommands} />
+
+        {!editingMessage && (
+          <AutomationSuggestionsBar
+            contactId={contactId}
+            lastInboundMessageId={lastContactMessageId}
+            onSelect={(text) => setNativeValue(inputRef, text)}
+          />
+        )}
 
         {/* Regra dos três níveis (regras.md §4.2): o atendente sempre sabe que a conexão caiu. */}
         <ConnectionHealthBanner banner={connectionBanner} />
@@ -263,11 +361,23 @@ export function ChatInputArea(props: ChatInputAreaProps) {
                 ghostSuffix={ghostSuffix}
                 hidden={!ghostSuffix}
               />
+              {/* E02 — aviso da janela de manutenção, com o fim no fuso do app */}
+              {manutencao.bloqueada && manutencao.motivo && (
+                <div
+                  data-testid="manutencao-composer-banner"
+                  role="status"
+                  className="mb-1 px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 text-xs text-amber-700 dark:text-amber-300"
+                >
+                  {manutencao.motivo}
+                </div>
+              )}
               <textarea ref={inputRef} value={inputValue}
                 onChange={(e) => { onInputChange(e); checkForMention(e.target.value, e.target.selectionStart ?? 0); }}
                 onKeyDown={(e) => {
                   // CV-061 — intercepta Tab/Esc para o ghost text antes de repassar
                   if (onGhostKeyDown?.(e as React.KeyboardEvent<HTMLTextAreaElement>)) return;
+                  // E02 — dentro da janela de manutenção o Enter não envia; o rascunho fica.
+                  if (manutencao.bloqueada && e.key === 'Enter' && !e.shiftKey) return;
                   onKeyDown(e);
                 }}
                 onBlur={onBlur} onPaste={logic.handlePaste}
@@ -341,7 +451,7 @@ export function ChatInputArea(props: ChatInputAreaProps) {
           <Tooltip>
             <TooltipTrigger asChild>
               <Button onClick={logic.handleSendWithAnimation}
-                disabled={(!logic.hasText && !editingMessage) || logic.isOverLimit || isSending}
+                disabled={(!logic.hasText && !editingMessage) || logic.isOverLimit || isSending || manutencao.bloqueada}
                 size="icon"
                 className={cn("w-11 h-11 rounded-[10px] shrink-0 disabled:opacity-40 touch-manipulation active:scale-95 transition-all",
                   "bg-primary hover:bg-primary/90 text-primary-foreground",

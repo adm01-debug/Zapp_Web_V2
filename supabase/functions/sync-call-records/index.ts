@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
-import { handleCors, errorResponse, jsonResponse, requireEnv, Logger } from "../_shared/validation.ts";
+import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, enforceRateLimit, getClientIP } from "../_shared/validation.ts";
 import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
 
 /**
@@ -142,22 +142,44 @@ type RegistroBitrix = {
   CALL_RECORD_URL?: string;
 };
 
+/**
+ * Bitrix24 desligado (onda 0, G0 jurídico). A chave de ambiente permite religar sem
+ * deploy de código e deixa o contrato exercitar o fluxo normal atrás do desligamento
+ * (`BITRIX_INTEGRACAO_DESATIVADA=false`). Ausente = DESLIGADA.
+ */
+function integracaoDesativada(): boolean {
+  const bruto = (Deno.env.get("BITRIX_INTEGRACAO_DESATIVADA") ?? "true").trim().toLowerCase();
+  return bruto !== "false";
+}
+
 export async function handleSyncCallRecords(req: Request) {
   // (o Deno.serve fica no fim, sob import.meta.main: importar este modulo num teste
   //  nao pode subir um servidor na porta 8000.)
   const logger = new Logger("sync-call-records");
   const preflight = handleCors(req);
   if (preflight) return preflight;
+  if (integracaoDesativada()) return errorResponse('Integração Bitrix24 desativada', 410, req);
 
   if (req.method !== "POST") return errorResponse("Method not allowed", 405, req);
 
+  // M-E30: limite por IP antes de comparar o Bearer (o N8N chama a cada 5 min).
+  const rl = await enforceRateLimit(`sync-call-records:${getClientIP(req)}`, 30, 60_000, { req });
+  if (!rl.allowed) return errorResponse("Too many requests", 429, req, 60);
+
   try {
-    // Quem chama e o N8N: exige a service_role (segredo que ja existe, nenhum novo).
+    // A-056 (etapa 034): quem chama e o N8N, e a senha de entrada e um segredo
+    // DEDICADO a esta integracao -- nao mais a service_role, que ignora toda a RLS
+    // e por isso nao pode ficar guardada numa ferramenta de terceiro. A service_role
+    // continua sendo usada logo abaixo para ESCREVER no banco; ela so deixou de ser
+    // a credencial de entrada. Mesmo padrao de _shared/cron-secret-auth.ts.
+    // Deliberadamente NAO aceita os dois segredos: enquanto a service_role for aceita,
+    // ela continua tendo de existir no N8N, e o problema permanece.
     const authHeader = req.headers.get("Authorization") ?? "";
     const token = authHeader.replace(/^Bearer\s+/i, "");
-    const serviceRole = requireEnv("SUPABASE_SERVICE_ROLE_KEY");
-    if (!token || !timingSafeStringEqual(token, serviceRole)) return errorResponse("Unauthorized", 401, req);
+    const sharedSecret = requireEnv("SYNC_CALLS_SHARED_SECRET");
+    if (!token || !timingSafeStringEqual(token, sharedSecret)) return errorResponse("Unauthorized", 401, req);
 
+    const serviceRole = requireEnv("SUPABASE_SERVICE_ROLE_KEY");
     const supabase = createClient(requireEnv("SUPABASE_URL"), serviceRole, { auth: { persistSession: false } });
 
     const webhook = Deno.env.get("BITRIX_WEBHOOK_URL");
@@ -171,6 +193,9 @@ export async function handleSyncCallRecords(req: Request) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ FILTER: { ">=CALL_START_DATE": desde }, SORT: "CALL_START_DATE", ORDER: "DESC" }),
+      // S08-005: o N8N chama isto a cada 5 min; sem prazo um Bitrix lento
+      // pendura a reconciliacao e as chamadas do dia ficam sem conciliar.
+      signal: AbortSignal.timeout(15_000),
     });
 
     if (!resposta.ok) {

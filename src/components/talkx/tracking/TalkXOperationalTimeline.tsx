@@ -52,14 +52,29 @@ function TimelineRow({ item }: { item: TalkXTimelineItem }) {
   );
 }
 
-export function TalkXOperationalTimeline({ campaignId }: { campaignId: string }) {
+export interface TalkXOperationalTimelineProps {
+  campaignId: string;
+  /** Título do card. A tela 13 usa "Linha do Tempo da Campanha". */
+  title?: string;
+  /**
+   * Restringe o card e o painel aos tipos informados. Vazio/ausente = todos os tipos.
+   * A tela 13 passa `TIMELINE_LIFECYCLE_KINDS` (X160): evento por destinatário não entra.
+   */
+  kinds?: readonly string[];
+}
+
+export function TalkXOperationalTimeline({
+  campaignId, title = 'Linha do Tempo Operacional', kinds = [],
+}: TalkXOperationalTimelineProps) {
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState('all');
+  const restritos = kinds.length > 0;
+  const opcoes = restritos ? KINDS.filter((option) => kinds.includes(option.value)) : KINDS;
 
   // O painel tem o próprio filtro: enquanto ele não é aberto, não consulta nada.
-  const card = useTalkXCampaignTimeline(campaignId);
+  const card = useTalkXCampaignTimeline(campaignId, { kinds: [...kinds] });
   const panel = useTalkXCampaignTimeline(campaignId, {
-    kinds: kind === 'all' ? [] : [kind],
+    kinds: kind === 'all' ? [...kinds] : [kind],
     enabled: open,
   });
 
@@ -68,12 +83,12 @@ export function TalkXOperationalTimeline({ campaignId }: { campaignId: string })
   return (
     <section className="rounded-2xl border border-border/70 bg-card p-4">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <p className="text-[15px] font-bold text-foreground">Linha do Tempo Operacional</p>
+        <p className="text-[15px] font-bold text-foreground">{title}</p>
         {card.items.length > 0 && (
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="inline-flex items-center gap-1 text-2xs font-semibold text-primary-glow hover:text-primary"
+            className="inline-flex items-center gap-1 text-2xs font-semibold text-[hsl(var(--primary-text))] hover:text-primary"
           >
             Ver todos
             <ArrowRight className="h-3.5 w-3.5" />
@@ -83,7 +98,7 @@ export function TalkXOperationalTimeline({ campaignId }: { campaignId: string })
 
       <TalkXQueryBoundary
         query={{ isLoading: card.isLoading, isFetching: card.isFetching, isError: card.isError, error: card.error }}
-        entity="atividades da campanha"
+        entity="as atividades da campanha"
         onRetry={() => { void card.refetch(); }}
         skeleton={<TalkXSkeletonRows rows={3} />}
         isEmpty={card.items.length === 0}
@@ -103,14 +118,14 @@ export function TalkXOperationalTimeline({ campaignId }: { campaignId: string })
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-md">
           <SheetHeader className="space-y-3 border-b border-border/60 px-4 py-3 text-left">
-            <SheetTitle className="text-[15px]">Linha do Tempo Operacional</SheetTitle>
+            <SheetTitle className="text-[15px]">{title}</SheetTitle>
             <Select value={kind} onValueChange={setKind}>
-              <SelectTrigger className="h-8 w-full bg-input/40 text-xs">
+              <SelectTrigger aria-label="Tipo de evento da linha do tempo" className="h-8 w-full bg-input/40 text-xs">
                 <SelectValue placeholder="Todos os tipos" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Todos os tipos</SelectItem>
-                {KINDS.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}
+                {opcoes.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}
               </SelectContent>
             </Select>
           </SheetHeader>
@@ -118,7 +133,7 @@ export function TalkXOperationalTimeline({ campaignId }: { campaignId: string })
           <div className="flex-1 overflow-y-auto px-4 py-3">
             <TalkXQueryBoundary
               query={{ isLoading: panel.isLoading, isFetching: panel.isFetching, isError: panel.isError, error: panel.error }}
-              entity="atividades da campanha"
+              entity="as atividades da campanha"
               onRetry={() => { void panel.refetch(); }}
               skeleton={<TalkXSkeletonRows rows={5} />}
               isEmpty={panel.items.length === 0}

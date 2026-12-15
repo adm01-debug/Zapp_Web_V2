@@ -125,8 +125,14 @@ nessa condição passaram a 24.
 
 ### Rollback
 
-`SELECT public.apply_pg_cron_escalonamento(true);` — devolve os 9 jobs aos horários originais.
+`SELECT public.apply_pg_cron_escalonamento(true);` — devolve os 8 jobs aos horários originais.
 É um `SELECT`, não uma migration nova. **Provado** no harness.
+
+> Atualização (09/12/2026): a função cobre **8 jobs**, não 9. O `vacuum-messages-post-expurgo`
+> (`VACUUM FULL` anual, resíduo de uma tarefa pontual) foi removido do cron e da lista pela migration
+> `20261006202215`. A função segue só com `service_role` e continua abortando inteira se algum dos
+> 8 nomes sumir do `cron.job` (intencional). O harness de prova abaixo ainda semeia os 9 originais:
+> ele reproduz a migration `20261002541230` como foi aplicada.
 
 ### Prova
 

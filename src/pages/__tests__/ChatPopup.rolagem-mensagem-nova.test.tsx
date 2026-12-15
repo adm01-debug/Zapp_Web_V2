@@ -99,6 +99,8 @@ const CONTACT_ROW = {
 // O popup busca o contato em `contacts`; nenhum teste fala com a rede.
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
+    // useConversationActions (favoritos/adiamento) lê o usuário ao montar.
+    auth: { getUser: async () => ({ data: { user: null }, error: null }) },
     from: () => ({
       select: () => ({ eq: () => ({ single: async () => ({ data: CONTACT_ROW, error: null }) }) }),
     }),

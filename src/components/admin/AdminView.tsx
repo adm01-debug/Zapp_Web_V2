@@ -13,8 +13,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { PasswordStrengthMeter } from '@/components/auth/PasswordStrengthMeter';
 import {
   Shield, Users, Search, Crown, UserCog, User, History, RefreshCw,
-  UserPlus, Building, Loader2,
-  AlertTriangle, CalendarClock, ChevronLeft, ChevronRight,
+  UserPlus, Building, Building2, Loader2,
+  AlertTriangle, CalendarClock, ChevronLeft, ChevronRight, Power, Fingerprint,
   type LucideIcon,
 } from 'lucide-react';
 import { useUserRole, AppRole } from '@/hooks/system/useUserRole';
@@ -25,6 +25,9 @@ import { AdminAuditTable } from './AdminAuditTable';
 import { VoipRamalField } from './VoipRamalField';
 import { SectionErrorBoundary } from '@/components/ui/section-error-boundary';
 import { CronJobsTab } from './CronJobsTab';
+import { AiKillSwitchTab } from './AiKillSwitchTab';
+import { IdentidadesTab } from './IdentidadesTab';
+import { DepartamentosTab } from './DepartamentosTab';
 
 const roleIconMap = { admin: Crown, supervisor: UserCog, agent: User } as const;
 const roleLabelMap = { admin: 'Administrador', supervisor: 'Supervisor', agent: 'Atendente' } as const;
@@ -44,7 +47,7 @@ function normalizarLimiteChats(valor: number): number {
 
 type GoogleServiceKey = 'google_sheets' | 'google_docs' | 'google_calendar' | 'google_drive';
 
-type AdminTab = 'users' | 'audit' | 'crm' | 'cron';
+type AdminTab = 'users' | 'audit' | 'identidades' | 'departamentos' | 'crm' | 'cron' | 'ia';
 
 // SL-160/P2-3.4: a integração com Google Calendar não existe no produto (não há OAuth
 // nem sincronização em src/ ou supabase/functions — só a tela de demonstração, fora dos
@@ -191,8 +194,18 @@ export function AdminView() {
   const abas: ReadonlyArray<readonly [AdminTab, LucideIcon, string]> = [
     ['users', Users, `Usuários (${users.length})`],
     ['audit', History, 'Auditoria'],
+    // `get_identity_matrix` cruza auth.users com user_roles/permissions e nao tinha tela:
+    // a aba Usuarios mostra o papel em cache de `profiles`, nunca o que as policies aplicam.
+    // A RPC aceita admin e supervisor (42501 para os demais) — mesma faixa desta tela.
+    ['identidades', Fingerprint, 'Identidades'],
+    // `departments_overview` conta membros, filas e conversas de CADA departamento e
+    // nao tinha tela: a gestao do app abre um departamento por vez. A RPC exige
+    // `is_admin` (42501 para supervisor), por isso a aba so aparece para admin.
+    ...(isAdmin ? ([['departamentos', Building2, 'Departamentos']] as const) : []),
     ['crm', Building, 'CRM 360°'],
     ...(isAdmin ? ([['cron', CalendarClock, 'Tarefas agendadas']] as const) : []),
+    // IA-009: só admin grava em `feature_flags` (RLS); supervisor nem vê a aba.
+    ...(isAdmin ? ([['ia', Power, 'Desligar IA']] as const) : []),
   ];
 
   const navegarNasAbas = (event: KeyboardEvent<HTMLButtonElement>, tab: AdminTab) => {
@@ -495,6 +508,14 @@ export function AdminView() {
             </div>
           )}
         </div>
+      ) : activeTab === 'identidades' ? (
+        <SectionErrorBoundary key="identidades" sectionName="Identidades">
+          <IdentidadesTab />
+        </SectionErrorBoundary>
+      ) : activeTab === 'departamentos' && isAdmin ? (
+        <SectionErrorBoundary key="departamentos" sectionName="Departamentos">
+          <DepartamentosTab />
+        </SectionErrorBoundary>
       ) : activeTab === 'crm' ? (
         <SectionErrorBoundary key="crm" sectionName="CRM Admin">
           <AdminCRMDashboard />
@@ -502,6 +523,10 @@ export function AdminView() {
       ) : activeTab === 'cron' && isAdmin ? (
         <SectionErrorBoundary key="cron" sectionName="Tarefas agendadas">
           <CronJobsTab />
+        </SectionErrorBoundary>
+      ) : activeTab === 'ia' && isAdmin ? (
+        <SectionErrorBoundary key="ia" sectionName="Desligar IA">
+          <AiKillSwitchTab users={users} />
         </SectionErrorBoundary>
       ) : null}
       </div>

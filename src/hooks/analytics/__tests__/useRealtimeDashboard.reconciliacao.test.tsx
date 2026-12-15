@@ -100,6 +100,9 @@ type Chamada = { metodo: string; args: unknown[] };
  * conferir a forma da query de produção (ex.: ordem antes do corte). */
 const consultasFeitas: Array<{ table: string; chamadas: Chamada[] }> = [];
 
+/** Chamadas de RPC feitas pelo hook (DASH-036). */
+const rpcFeitas: Array<{ fn: string; args: Record<string, unknown> }> = [];
+
 function resultadoQuery(table: string, chamadas: Chamada[]) {
   const select = chamadas.find(c => c.metodo === 'select');
   const ehContagem = (select?.args[1] as { head?: boolean } | undefined)?.head === true;
@@ -129,6 +132,8 @@ function makeBuilder(table: string) {
     };
   }
   builder.then = (resolve: (valor: unknown) => unknown, reject?: (erro: unknown) => unknown) => {
+    // `then` pode estar no builder, nunca numa Promise devolvida aqui: o teste devolve
+    // o próprio builder, então nunca devolva `lib`. (A resposta é thenable.)
     const resposta = Promise.resolve().then(() => resultadoQuery(table, chamadas));
     const liberado = segurarContagens ? portaoAtual().then(() => resposta) : resposta;
     return liberado.then(resolve, reject);
@@ -139,6 +144,15 @@ function makeBuilder(table: string) {
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (table: string) => makeBuilder(table),
+    // DASH-036: conversas ativas vêm contadas do banco.
+    rpc: (fn: string, args: Record<string, unknown>) => {
+      rpcFeitas.push({ fn, args });
+      return Promise.resolve(
+        fn === 'dashboard_active_conversations'
+          ? { data: { activeConversations: 0 }, error: null }
+          : { data: null, error: { message: `rpc ${fn} ausente` } }
+      );
+    },
     channel: (topic: string) => mockChannel(topic),
     removeChannel: (...args: unknown[]) => mockRemoveChannel(...args),
   },
@@ -336,22 +350,21 @@ describe('useRealtimeDashboard — conexão, lote, janela e fronteira snapshot/e
     expect(result.current.unreadMessages).toBe(2);
   });
 
-  it('conversas ativas: a consulta leva ordem determinística com desempate ANTES do corte de 5000', async () => {
+  it('conversas ativas: contadas no servidor, sem baixar mensagens', async () => {
     renderHook(() => useRealtimeDashboard({ agentId: 'agente-1' }));
     await resolverMicrotasks();
 
-    // A consulta de conversas ativas é a única que lista `contact_id` sem `head`.
-    const consulta = consultasFeitas.find(
+    // Vermelho antes (DASH-036): o hook listava `messages` da última hora com
+    // `.limit(5000)` e contava `contact_id` no navegador — acima de 5.000
+    // mensagens na hora o número travava.
+    const listaDeMensagens = consultasFeitas.find(
       c => c.table === 'messages' && c.chamadas.some(x => x.metodo === 'not')
     );
-    expect(consulta).toBeDefined();
-    const metodos = consulta!.chamadas.map(c => c.metodo);
+    expect(listaDeMensagens).toBeUndefined();
 
-    // Sem `.order()` o corte devolve subconjunto arbitrário; o desempate por id
-    // evita dois empates de created_at caírem em ordens diferentes.
-    const ordens = consulta!.chamadas.filter(c => c.metodo === 'order');
-    expect(ordens.map(o => o.args[0])).toEqual(['created_at', 'id']);
-    expect(ordens.every(o => (o.args[1] as { ascending?: boolean }).ascending === false)).toBe(true);
-    expect(metodos.indexOf('order')).toBeLessThan(metodos.lastIndexOf('limit'));
+    const chamada = rpcFeitas.find(c => c.fn === 'dashboard_active_conversations');
+    expect(chamada).toBeDefined();
+    expect(chamada!.args).toMatchObject({ p_agent_id: 'agente-1' });
+    expect(typeof (chamada!.args as { p_since?: unknown }).p_since).toBe('string');
   });
 });

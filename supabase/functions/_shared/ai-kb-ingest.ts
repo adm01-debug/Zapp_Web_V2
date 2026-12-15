@@ -53,6 +53,10 @@ export const KB_TEXT_EXTENSIONS = [
 /** Teto do texto extraído que vira artigo (o resto é descartado com honestidade). */
 export const KB_MAX_TEXT_CHARS = 200_000;
 
+/** IA-133 — teto do ARQUIVO baixado para extração (o bucket aceita até 25 MiB;
+ *  texto acima disso já seria truncado em KB_MAX_TEXT_CHARS). */
+export const MAX_KB_FILE_BYTES = 10 * 1024 * 1024;
+
 const MIME_TO_EXT: Record<string, string> = {
   "text/plain": "txt",
   "text/markdown": "md",
@@ -182,4 +186,85 @@ export function buildKbArticle(fileName: string, text: string): { title: string;
   const withoutExt = name.replace(/\.[^.]+$/, "").trim();
   const title = (withoutExt || name || "Documento enviado").slice(0, 200);
   return { title, content: text };
+}
+
+// ---------------------------------------------------------------------------
+// IA-083 — ingestão rastreável: hash, trechos e origem.
+//
+// Sem isto o pipeline publicava o artigo e esquecia de onde ele veio: não dava
+// para (a) saber se o MESMO documento já foi ingerido, (b) detectar que o
+// arquivo mudou, (c) citar o trecho exato que sustenta uma resposta da IA.
+// Tudo aqui é determinístico: os mesmos bytes produzem os mesmos trechos e o
+// mesmo hash, então reingestão é comparável.
+// ---------------------------------------------------------------------------
+
+/** Tamanho-alvo de um trecho (caracteres). Cabe folgado em qualquer provedor. */
+export const KB_CHUNK_TARGET_CHARS = 1_200;
+
+/** Sobreposição entre trechos: o começo do próximo repete o fim do anterior
+ *  para uma frase cortada não virar dois trechos sem sentido. */
+export const KB_CHUNK_OVERLAP_CHARS = 200;
+
+export interface KbChunk {
+  index: number;
+  content: string;
+  charStart: number;
+  charEnd: number;
+}
+
+/**
+ * Quebra o texto em trechos recuperáveis, cortando em fim de frase/parágrafo
+ * quando possível e nunca no meio de um espaço em branco puro.
+ */
+export function chunkKbText(
+  text: string,
+  target: number = KB_CHUNK_TARGET_CHARS,
+  overlap: number = KB_CHUNK_OVERLAP_CHARS,
+): KbChunk[] {
+  const limite = Math.max(1, Math.floor(target));
+  const sobreposicao = Math.max(0, Math.min(Math.floor(overlap), limite - 1));
+  const total = text.length;
+  const chunks: KbChunk[] = [];
+  let inicio = 0;
+
+  while (inicio < total) {
+    let fim = Math.min(inicio + limite, total);
+    if (fim < total) {
+      const janela = text.slice(inicio, fim);
+      // Prefere o último fim de frase na metade final da janela.
+      const recuo = janela.lastIndexOf('. ');
+      const fimFrase = recuo >= Math.floor(limite / 2) ? inicio + recuo + 1 : -1;
+      if (fimFrase > inicio) {
+        fim = fimFrase;
+      } else {
+        const branco = janela.search(/\s+\S*$/);
+        if (branco > 0) fim = inicio + branco;
+      }
+    }
+
+    const conteudo = text.slice(inicio, fim).trim();
+    if (conteudo.length > 0) {
+      chunks.push({ index: chunks.length, content: conteudo, charStart: inicio, charEnd: fim });
+    }
+
+    if (fim >= total) break;
+    inicio = Math.max(inicio + 1, fim - sobreposicao);
+  }
+
+  return chunks;
+}
+
+/** sha256 em hex minúsculo do texto NORMALIZADO (só o conteúdo importa). */
+export async function sha256Text(text: string): Promise<string> {
+  const dados = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest("SHA-256", dados);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+/** Origem legível para auditoria: `bucket/caminho`. */
+export function kbSourceOrigin(bucket: string, objectPath: string): string {
+  const caminho = typeof objectPath === "string" ? objectPath.replace(/^\/+/, "") : "";
+  return caminho ? `${bucket}/${caminho}` : bucket;
 }

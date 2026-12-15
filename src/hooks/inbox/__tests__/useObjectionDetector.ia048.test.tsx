@@ -100,4 +100,41 @@ describe('useObjectionDetector — descarte de resposta superada (IA-048)', () =
     expect(toastMock.success).not.toHaveBeenCalled();
     expect(result.current.rewritingIdx).toBeNull();
   });
+
+  // IA-185 — cancelamento durante a geração: desmontar com a análise em voo
+  // descarta a resposta (sem toast nem estado do contato que sumiu da tela).
+  it('desmontar com a análise em voo NÃO dispara toast de sucesso', async () => {
+    const pending = deferred<{ data: unknown; error: unknown }>();
+    invokeMock.mockReturnValue(pending.promise);
+
+    const { result, unmount } = renderDetector('contact-A');
+    act(() => { void result.current.analyze(); });
+    expect(invokeMock).toHaveBeenCalledTimes(1);
+
+    unmount();
+
+    await act(async () => {
+      pending.resolve(objectionsPayload('preço'));
+    });
+
+    expect(toastMock.success).not.toHaveBeenCalled();
+    expect(toastMock.error).not.toHaveBeenCalled();
+  });
+
+  it('desmontar com a análise em voo que FALHA também não dispara toast de erro', async () => {
+    let rejectInvoke!: (err: Error) => void;
+    invokeMock.mockReturnValue(new Promise((_res, rej) => { rejectInvoke = rej; }));
+
+    const { result, unmount } = renderDetector('contact-A');
+    act(() => { void result.current.analyze(); });
+
+    unmount();
+
+    await act(async () => {
+      rejectInvoke(new Error('rede caiu'));
+    });
+
+    expect(toastMock.error).not.toHaveBeenCalled();
+    expect(toastMock.success).not.toHaveBeenCalled();
+  });
 });

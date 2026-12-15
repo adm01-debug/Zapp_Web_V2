@@ -133,7 +133,7 @@ export function InternalNotesPanel({ contactId }: { contactId: string }) {
                         {format(new Date(note.created_at), "dd/MM HH:mm", { locale: ptBR })}
                       </span>
                     </div>
-                    <p className="text-sm">{renderNoteContent(note.content)}</p>
+                    <p className="text-sm whitespace-pre-wrap">{renderNoteContent(note.content)}</p>
                   </motion.div>
                 ))}
               </AnimatePresence>

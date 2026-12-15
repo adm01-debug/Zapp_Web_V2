@@ -16,6 +16,10 @@ import { useTalkXAnalytics, variacaoPct, variacaoPontos, ANALYTICS_REFETCH_MS } 
 import { AnalyticsPerformanceChart } from './analytics/AnalyticsPerformanceChart';
 import type { PerformancePeriod, PerformancePoint } from './analytics/AnalyticsPerformanceChart';
 import { AnalyticsFunnel } from './analytics/AnalyticsFunnel';
+import { TalkXCampaignRevenuePanel } from './analytics/TalkXCampaignRevenueCard';
+import { TalkXCampaignLogsPanel } from './analytics/TalkXCampaignLogsCard';
+import { TalkXCampaignPacePanel } from './analytics/TalkXCampaignPaceCard';
+import { TalkXServerInsightsCard } from './tracking/TalkXServerInsightsCard';
 import type { FunnelStep } from './analytics/AnalyticsFunnel';
 import { goTab, pushTalkXWizardRoute } from './talkxRoute';
 import { CHART_TICK_FONT_SIZE, CHART_TICK_FONT_SIZE_SM, CHART_TOOLTIP_FONT_SIZE, CHART_LABEL_FONT_SIZE } from '@/lib/chart-theme';
@@ -228,16 +232,20 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
     staleTime: 300_000,
   });
 
-  // X186: degraus do funil da campanha. Conversão por mensagem ainda não é medida pela
-  // plataforma (etapa de banco X073): a fonte entra como `null` e a tela mostra "sem dados
-  // ainda" — nunca um zero que não foi medido (A9).
+  // X186: degraus do funil da campanha. Conversões vêm da RPC desde a X073
+  // (`current.conversions`); se a resposta ainda não trouxer o campo (cache antigo ou banco
+  // sem a migration), entra `null` e a tela mostra "sem dados ainda" — nunca um zero que
+  // não foi medido (A9).
+  const conversoesAtribuidas = typeof analytics?.current?.conversions === 'number'
+    ? analytics.current.conversions
+    : null;
   const funnelSteps = useMemo<FunnelStep[]>(() => ([
     { key: 'sent', label: 'Enviadas', value: stats.sent, token: 'primary' },
     { key: 'delivered', label: 'Entregues', value: stats.delivered, token: 'dash-green' },
     { key: 'read', label: 'Lidas', value: stats.read, token: 'info' },
     { key: 'replied', label: 'Respostas', value: repliedTotal, token: 'violeta' },
-    { key: 'conversions', label: 'Conversões', value: null, token: 'dash-amber' },
-  ]), [stats, repliedTotal]);
+    { key: 'conversions', label: 'Conversões', value: conversoesAtribuidas, token: 'dash-amber' },
+  ]), [stats, repliedTotal, conversoesAtribuidas]);
 
   // X186: série diária do gráfico de performance. O período é o do seletor próprio do
   // gráfico; por padrão acompanha a barra quando ela usa 7/30/90 dias.
@@ -258,9 +266,9 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
         p_to: new Date(pageLoadTime).toISOString(),
       });
       if (error) throw error;
-      // `daily` é contada no servidor pelos carimbos de envio, entrega e resposta.
-      // `conversions` só passa a existir depois da etapa de banco X073: enquanto o campo
-      // não vier, a série fica nula (o gráfico mostra "sem dados ainda"), nunca zero.
+      // `daily` é contada no servidor pelos carimbos de envio, entrega, resposta, leitura
+      // e conversão (X073). Campo ausente na resposta fica nulo (o gráfico mostra "sem
+      // dados ainda"), nunca zero; presente é dado medido, inclusive zero legítimo.
       const daily = (data as unknown as { daily?: Array<Record<string, unknown>> } | null)?.daily ?? [];
       return daily.map((row): PerformancePoint => ({
         day: String(row.day ?? ''),
@@ -321,7 +329,7 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
     return (
       <TalkXQueryBoundary
         query={{ isLoading, isError }}
-        entity="as analytics"
+        entity="as analytics do período"
         skeleton={<TalkXSkeletonRows rows={6} />}
         isEmpty={campaigns.length === 0}
         empty={<TalkXEmptyState icon={BarChart3} title="Nenhuma campanha para analisar" description="Execute pelo menos uma campanha para ver os analytics." />}
@@ -404,7 +412,7 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
         {analyticsError && !current ? (
           // Erro do servidor não é "sem dados": a tela diz que falhou e oferece retentar.
           <div className="col-span-full">
-            <TalkXErrorState entity="estatísticas do período" onRetry={() => { void refetchAnalytics(); }} />
+            <TalkXErrorState entity="as estatísticas do período" onRetry={() => { void refetchAnalytics(); }} />
           </div>
         ) : analyticsPending && !current ? (
           Array.from({ length: 5 }).map((_, i) => <KpiCardSkeleton key={i} />)
@@ -534,7 +542,7 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
             </div>
           </div>
           {rankingIsError ? (
-            <TalkXErrorState entity="campanhas do ranking" onRetry={() => { void refetchRanking(); }} />
+            <TalkXErrorState entity="as campanhas do ranking" onRetry={() => { void refetchRanking(); }} />
           ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] border-collapse">
@@ -568,7 +576,7 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
             </div>
           </div>
           {topSegmentsIsError ? (
-            <TalkXErrorState entity="segmentos" onRetry={() => { void refetchTopSegments(); }} />
+            <TalkXErrorState entity="os segmentos" onRetry={() => { void refetchTopSegments(); }} />
           ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[500px] border-collapse">
@@ -615,6 +623,16 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
               ))}
             </div>
           )}
+          {/* X041: retorno da campanha (conversões, receita e ROI) — lido do
+              servidor em talkx_campaign_revenue, com investimento editável. */}
+          <div className="mb-4">
+            <TalkXCampaignRevenuePanel campaignId={selectedCampaignId} />
+          </div>
+          {/* X018: orçamento de envio da conexão (por minuto e por dia) — lido do
+              servidor em talkx_campaign_pace, que exige admin/supervisor. */}
+          <div className="mb-4">
+            <TalkXCampaignPacePanel campaignId={selectedCampaignId} />
+          </div>
           {panelLoading ? (
             <div className="space-y-2">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-9 bg-muted/40 rounded-lg animate-pulse" />)}</div>
           ) : (
@@ -643,6 +661,12 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
               {(panelRecipients?.length ?? 0) >= 200 && <p className="text-2xs text-muted-foreground text-center mt-2">Exibindo primeiros 200 registros.</p>}
             </div>
           )}
+          {/* C-11/X033: log de entrega — uma linha por etapa/tentativa do motor
+              (talkx_campaign_logs, admin/supervisor). É a resposta para "por que
+              este destinatário não recebeu?", que o status final não dá. */}
+          <div className="mt-4">
+            <TalkXCampaignLogsPanel campaignId={selectedCampaignId} />
+          </div>
         </section>
       )}
 
@@ -681,11 +705,17 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
                 priority={insight.priority}
                 applyLabel={insight.applyLabel}
                 onApply={insight.action ? () => runInsightAction(insight.action) : undefined}
+                explicacao={insight}
               />
             ))}
           </div>
         </section>
       )}
+
+          {/* As recomendações acima são contadas NO NAVEGADOR, por amostra de campanhas.
+              Este painel traz as mesmas regras medidas no banco (RPC talkx_insights)
+              sobre o período inteiro, com a amostra de cada uma. */}
+          <TalkXServerInsightsCard from={range.from} to={range.to} />
 
           {/* X185: comparativo de PERÍODOS no rail, com seletor próprio. Três linhas
               (campanhas enviadas, taxa de resposta, receita) em 2 colunas e variação. */}
@@ -704,7 +734,7 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
             </select>
             <div className="space-y-2">
               {compareError && !compareStats ? (
-                <TalkXErrorState entity="estatísticas do comparativo" onRetry={() => { void refetchCompare(); }} />
+                <TalkXErrorState entity="as estatísticas do comparativo" onRetry={() => { void refetchCompare(); }} />
               ) : compareRows.map((row) => (
                 <div key={row.label} className="grid grid-cols-2 gap-2 items-center rounded-lg border border-border/60 bg-input/20 px-3 py-2">
                   <div className="min-w-0">

@@ -53,8 +53,10 @@ vi.mock('@/hooks/chat/useTeamChat', () => ({
 vi.mock('@/hooks/team-chat/useTeamChatMutations', () => ({
   useRenameConversation: () => ({ mutateAsync: vi.fn() }),
   useRemoveConversationMember: () => ({ mutateAsync: vi.fn() }),
+  useSetTeamMemberRole: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
   useLeaveConversation: () => ({ mutateAsync: vi.fn() }),
   useDeleteConversation: () => ({ mutateAsync: vi.fn() }),
+  useSetTeamMemberFlags: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
 }));
 
 vi.mock('@/hooks/team-chat/useTeamMessages', () => ({
@@ -65,9 +67,16 @@ vi.mock('@/hooks/team-chat/useTeamMessageReactions', () => ({
   useTeamMessageReactions: () => ({ aggregate: () => [], toggle: vi.fn() }),
 }));
 
-vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { rpc: h.rpc, from: vi.fn(), storage: { from: vi.fn() } },
-}));
+vi.mock('@/integrations/supabase/client', () => {
+  // F85: o painel passou a abrir o canal de "digitando" (useTeamTyping).
+  const canal: Record<string, unknown> = {};
+  canal.on = () => canal;
+  canal.subscribe = () => canal;
+  canal.send = vi.fn(() => Promise.resolve('ok'));
+  return {
+    supabase: { rpc: h.rpc, from: vi.fn(), storage: { from: vi.fn() }, channel: () => canal, removeChannel: () => Promise.resolve('ok') },
+  };
+});
 
 const convA = { id: 'conv-a', type: 'group' } as TeamConversation;
 const convB = { id: 'conv-b', type: 'group' } as TeamConversation;
@@ -146,6 +155,39 @@ describe('useTeamChatPanel — busca server-side (SL-082)', () => {
     expect(result.current.isSearching).toBe(false);
     // A lista vazia não é o veredito da busca: o aviso de erro é.
     expect(result.current.filteredMessages).toEqual([]);
+  });
+
+  it('exibe o trecho em volta do termo quando o servidor manda snippet (A7B)', async () => {
+    h.rpc.mockResolvedValue({
+      data: [{
+        id: 'm-longa', sender_id: 'user-3',
+        content: 'reuniao de alinhamento com o cliente sobre o contrato de renovacao anual e os prazos de entrega combinados',
+        snippet: '...cliente sobre o contrato de renovacao anual e os prazos...',
+        created_at: '2026-01-05T09:00:00+00:00', sender_name: 'Ana',
+      }],
+      error: null,
+    });
+
+    const { result } = renderHook(() => useTeamChatPanel(convA));
+    act(() => { result.current.setSearchQuery('contrato'); });
+    await esperarDebounce();
+
+    // Mensagem longa nao cabe na linha: o que aparece e o recorte do servidor.
+    expect(result.current.filteredMessages[0].content).toBe('...cliente sobre o contrato de renovacao anual e os prazos...');
+    expect(result.current.filteredMessages[0].content).not.toBe('reuniao de alinhamento com o cliente sobre o contrato de renovacao anual e os prazos de entrega combinados');
+  });
+
+  it('sem snippet (base sem a migration) cai no conteudo inteiro', async () => {
+    h.rpc.mockResolvedValue({
+      data: [{ id: 'm-antiga', sender_id: 'user-3', content: 'contrato assinado', created_at: '2026-01-05T09:00:00+00:00', sender_name: 'Ana' }],
+      error: null,
+    });
+
+    const { result } = renderHook(() => useTeamChatPanel(convA));
+    act(() => { result.current.setSearchQuery('contrato'); });
+    await esperarDebounce();
+
+    expect(result.current.filteredMessages[0].content).toBe('contrato assinado');
   });
 
   it('a falha some quando a busca seguinte é bem-sucedida', async () => {

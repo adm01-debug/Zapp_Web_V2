@@ -22,6 +22,11 @@ import {
 } from "../_shared/schemas.ts";
 import { parseApprovedStorageUrl } from "../_shared/ssrf.ts";
 import { logAiUsageDetached } from "../_shared/ai-usage.ts";
+import { parseModelOutput, TranscriptionProviderOutput } from "../_shared/ai-response-contracts.ts";
+import {
+  transcreverViaOpenRouter,
+  OPENROUTER_STT_MODEL_PADRAO,
+} from "./openrouter-stt.ts";
 import { detectMediaKind } from "../_shared/messaging/media.ts";
 import {
   createClient,
@@ -164,7 +169,7 @@ async function downloadAudio(
   }
   const buffer = await data.arrayBuffer();
   if (buffer.byteLength > MAX_AUDIO_SIZE) {
-    return { error: "Audio file too large (max 25MB)" };
+    return { error: "Arquivo de áudio grande demais (máximo 25 MB)" };
   }
   return { buffer, contentType: data.type || "audio/ogg" };
 }
@@ -178,7 +183,15 @@ export interface TranscriptionState {
 /** Gravação do estado da transcrição (`processing` → `completed`/`failed`). */
 export type TranscriptionWrite = {
   transcription?: string | null;
-  status: "processing" | "completed" | "failed";
+  /**
+   * `unavailable` e TERMINAL: nenhum provedor tem credencial utilizavel, entao
+   * repetir nao muda o resultado ate alguem trocar a chave. A trava do webhook
+   * (`evolution-webhook-messages.ts`) so reivindica `null`/`pending`/`failed`,
+   * entao este status para o laco de reentrega em vez de pagar a mesma chamada
+   * recusada a cada evento. `failed` continua sendo o estado de falha que VALE
+   * repetir (429, 400, timeout, resposta vazia).
+   */
+  status: "processing" | "completed" | "failed" | "unavailable";
 };
 
 /**
@@ -404,6 +417,126 @@ export function resolveTranscriptionAudioFormat(
  * `fetch` ao provedor) pode ser injetado. Em produção nada é passado e o handler
  * usa as implementações reais — por isso o teste chama o handler REAL.
  */
+interface FallbackOpenRouterArgs {
+  req: Request;
+  log: Logger;
+  apiKey: string;
+  audioBytes: Uint8Array;
+  mimeType: string;
+  languageCode: string | null;
+  messageId: string | null;
+  userId: string | null;
+  persistState: (write: TranscriptionWrite) => Promise<boolean>;
+  /** Por que o provedor principal não atendeu (`ausente` ou `elevenlabs_http_401`). */
+  motivoEntrada: string;
+  sttTimeoutMs?: number;
+  fetch?: typeof fetch;
+}
+
+/**
+ * Transcrição pelo OpenRouter quando o provedor principal não pode atender.
+ *
+ * Só é chamado em dois casos — credencial do ElevenLabs AUSENTE ou RECUSADA
+ * (401/403). Recusa de áudio (400) e rate limit (429) NÃO caem aqui: repetir em
+ * outro provedor duplicaria o custo sem resolver a causa.
+ *
+ * Diferente do ElevenLabs, esta rota devolve `usage` com tokens reais: a linha do
+ * ledger mede o que foi gasto em vez de declarar `usage_unknown`.
+ */
+async function responderComOpenRouter(args: FallbackOpenRouterArgs): Promise<Response> {
+  const { req, log } = args;
+  const modelo = Deno.env.get("OPENROUTER_STT_MODEL")?.trim() || OPENROUTER_STT_MODEL_PADRAO;
+  const sinal = AbortSignal.timeout(args.sttTimeoutMs ?? STT_TIMEOUT_MS);
+  const inicio = Date.now();
+
+  const resultado = await transcreverViaOpenRouter({
+    audio: args.audioBytes,
+    mimeType: args.mimeType,
+    idioma: args.languageCode,
+    apiKey: args.apiKey,
+    modelo,
+    fetchImpl: args.fetch,
+    signal: sinal,
+  });
+  const duracao = Date.now() - inicio;
+
+  if (resultado.ok) {
+    // `Number.isFinite` no lugar de comparar com `null`: a régua de lint trata
+    // `algoToken !== null` como comparação de credencial (falso positivo).
+    const tokensMedidos = Number.isFinite(resultado.tokensIn) && Number.isFinite(resultado.tokensOut);
+    await logAiUsageDetached({
+      functionName: "ai-transcribe-audio",
+      userId: args.userId,
+      model: resultado.modelo,
+      inputTokens: resultado.tokensIn ?? undefined,
+      outputTokens: resultado.tokensOut ?? undefined,
+      durationMs: duracao,
+      status: "success",
+      usageUnknown: !tokensMedidos,
+      metadata: {
+        provider: "openrouter",
+        endpoint: "/api/v1/chat/completions",
+        billing_unit: "token",
+        fallback_from: args.motivoEntrada,
+        input_bytes: args.audioBytes.byteLength,
+      },
+    });
+    await args.persistState({ transcription: resultado.texto, status: "completed" });
+    log.done(200, { transcriptionLength: resultado.texto.length, provider: "openrouter" });
+    return jsonResponse(
+      {
+        transcription: resultado.texto,
+        messageId: args.messageId,
+        words: [],
+        audio_events: [],
+        speakers: [],
+      },
+      200,
+      req,
+    );
+  }
+
+  await logAiUsageDetached({
+    functionName: "ai-transcribe-audio",
+    userId: args.userId,
+    model: modelo,
+    durationMs: duracao,
+    status: "error",
+    errorMessage: `openrouter_${resultado.motivo}_${resultado.httpStatus ?? "sem_http"}`,
+    usageUnknown: true,
+    metadata: {
+      provider: "openrouter",
+      endpoint: "/api/v1/chat/completions",
+      billing_unit: "token",
+      fallback_from: args.motivoEntrada,
+      http_status: resultado.httpStatus,
+      input_bytes: args.audioBytes.byteLength,
+    },
+  });
+  // Producao 14/11 -> 02/12: 5.331 chamadas, 100% HTTP 401 nos DOIS provedores e
+  // zero transcricoes. Cada evento do webhook reivindicava a mesma mensagem de
+  // novo porque `failed` e reivindicavel, somando ~600 chamadas por dia contra
+  // uma chave que ninguem ia aceitar. Credencial recusada/ausente nas duas
+  // pontas e estado TERMINAL; o resto continua `failed` e volta a ser tentado.
+  const credencialRecusada = (http: number | null | undefined) => http === 401 || http === 403;
+  const semCredencialUtilizavel = credencialRecusada(resultado.httpStatus)
+    && (args.motivoEntrada === "ausente" || /_(401|403)$/.test(args.motivoEntrada));
+  await args.persistState({ status: semCredencialUtilizavel ? "unavailable" : "failed" });
+  log.error("OpenRouter STT falhou", {
+    motivo: resultado.motivo,
+    httpStatus: resultado.httpStatus,
+    detalhe: resultado.detalhe,
+  });
+  return jsonResponse(
+    {
+      error:
+        "Não foi possível transcrever o áudio: nenhum provedor de transcrição aceitou a chamada.",
+    },
+    502,
+    req,
+  );
+}
+
 export interface TranscribeAudioDeps {
   /** Resolve a identidade do chamador (default: `requireAiIdentityOrService`). */
   authorize?: (req: Request) => Promise<AiIdentity | Response>;
@@ -574,7 +707,13 @@ export async function handleTranscribeAudio(
     log.info("Starting transcription", { messageId, languageCode });
     const readEnv = deps.env ?? requireEnv;
     const ELEVENLABS_API_KEY = readEnv("ELEVENLABS_API_KEY");
-    if (!ELEVENLABS_API_KEY) {
+    // Fallback OpenRouter: a chave existe no projeto mas o provedor principal
+    // pode estar sem credencial válida (é o caso de produção desde 14/11).
+    const OPENROUTER_API_KEY = readEnv("OPENROUTER_API_KEY");
+    if (!ELEVENLABS_API_KEY && !OPENROUTER_API_KEY) {
+      // Sem nenhuma credencial o retry automatico nunca da certo: estado
+      // terminal para o webhook nao reivindicar a mesma mensagem de novo.
+      await persistState({ status: "unavailable" });
       return errorResponse("Transcription provider is unavailable", 500, req);
     }
 
@@ -597,7 +736,7 @@ export async function handleTranscribeAudio(
     const { buffer: audioBuffer, contentType } = downloadResult;
 
     if (audioBuffer.byteLength > MAX_AUDIO_SIZE) {
-      return errorResponse("Audio file too large (max 25MB)", 400, req);
+      return errorResponse("Arquivo de áudio grande demais (máximo 25 MB)", 400, req);
     }
 
     // Determine correct MIME type and file extension — SL-195a: os magic bytes do
@@ -617,10 +756,41 @@ export async function handleTranscribeAudio(
       typeSource: source,
     });
 
+    // Fallback: o áudio já está em memória, então trocar de provedor não custa
+    // outro download. Usado quando a chave principal falta ou é recusada.
+    const transcreverPeloFallback = (motivo: string) =>
+      responderComOpenRouter({
+        req,
+        log,
+        apiKey: OPENROUTER_API_KEY as string,
+        audioBytes: new Uint8Array(audioBuffer),
+        mimeType,
+        languageCode: languageCode ?? null,
+        messageId: messageId ?? null,
+        userId: identity.userId ?? null,
+        persistState,
+        motivoEntrada: motivo,
+        sttTimeoutMs: deps.sttTimeoutMs,
+        fetch: deps.fetch,
+      });
+
+    if (!ELEVENLABS_API_KEY) {
+      if (!OPENROUTER_API_KEY) {
+        return errorResponse("Transcription provider is unavailable", 500, req);
+      }
+      log.warn("Sem chave do provedor principal; transcrevendo pelo OpenRouter", {
+        messageId,
+      });
+      // Mesmo estado observável do caminho principal: o cliente vê `processing`
+      // em vez de um silêncio até a resposta.
+      await persistState({ status: "processing" });
+      return await transcreverPeloFallback("elevenlabs_ausente");
+    }
+
     const formData = new FormData();
     formData.append("file", audioBlob, fileName);
     formData.append("model_id", "scribe_v2");
-    formData.append("language_code", languageCode ?? "pt");
+    formData.append("language_code", languageCode ?? "por");
     formData.append("tag_audio_events", String(tagAudioEvents));
     formData.append("diarize", String(enableDiarization));
 
@@ -689,8 +859,18 @@ export async function handleTranscribeAudio(
         await persistState({ status: "failed" });
         return errorResponse("Rate limit exceeded.", 429, req);
       }
-      if (response.status === 401) {
-        await persistState({ status: "failed" });
+      if (response.status === 401 || response.status === 403) {
+        // Credencial recusada: repetir no mesmo provedor não adianta e a chave
+        // continua inválida até alguém trocá-la. O fallback é o único caminho.
+        if (OPENROUTER_API_KEY) {
+          log.warn("ElevenLabs recusou a credencial; transcrevendo pelo OpenRouter", {
+            status: response.status,
+            messageId,
+          });
+          return await transcreverPeloFallback(`elevenlabs_http_${response.status}`);
+        }
+        // Credencial recusada e sem fallback: terminal, nao reivindicavel.
+        await persistState({ status: "unavailable" });
         return errorResponse("Invalid ElevenLabs API key.", 401, req);
       }
 
@@ -716,8 +896,20 @@ export async function handleTranscribeAudio(
       return errorResponse("Failed to transcribe audio", 500, req);
     }
 
-    const data = await response.json();
-    const transcription = typeof data.text === "string" ? data.text : "";
+    // IA-025: `text` ausente ou que não é string é saída inválida do provedor
+    // — vira `failed`, nunca `completed` vazio. String vazia (áudio sem fala)
+    // continua válida, como no caminho OpenRouter.
+    const validated = parseModelOutput(TranscriptionProviderOutput, await response.json());
+    if (!validated.ok) {
+      log.error("Resposta do provedor de transcrição fora do contrato", {
+        errors: validated.errors.map((e) => `${e.path || "(raiz)"}: ${e.message}`),
+        messageId,
+      });
+      await persistState({ status: "failed" });
+      return jsonResponse({ error: "Resposta do provedor de transcrição inválida" }, 502, req);
+    }
+    const data = validated.data as { text: string; words?: unknown[]; audio_events?: unknown[]; speakers?: unknown[] };
+    const transcription = data.text;
     // O SERVIDOR grava o texto: a re-execução reusa isto (não paga de novo).
     await persistState({ transcription, status: "completed" });
     log.done(200, { transcriptionLength: transcription.length });

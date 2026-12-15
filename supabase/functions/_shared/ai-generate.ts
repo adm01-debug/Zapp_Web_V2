@@ -80,6 +80,7 @@ import {
   type AiPurpose,
   type AiRoutingErrorCode,
 } from "./ai-routing.ts";
+import { redactAiMessages } from "./redact-pii.ts";
 import {
   AiCapabilityError,
   assertCapabilities,
@@ -93,11 +94,18 @@ import {
   callLovableAI,
   callOpenAICompatible,
   classifyFailure,
+  LOVABLE_AI_ENDPOINT,
   withRetry,
 } from "./ai-providers.ts";
 import { extractTokenUsage, logAiUsage } from "./ai-usage.ts";
 import { releaseBudget, reserveBudget, settleBudget } from "./ai-budget.ts";
+import {
+  validateAiProviderEndpoint,
+  validateAiProviderSecretBinding,
+  type AiHostResolver,
+} from "./ai-provider-egress.ts";
 import { admitAiProviderCall } from "./ai-circuit.ts";
+import { isAiProviderEnabled } from "./ai-feature-flags.ts";
 
 /**
  * Teto de tempo padrão do TEXTO PURO (mesmo valor do gateway antigo — IA-032).
@@ -202,13 +210,55 @@ export const AI_CIRCUIT_OPEN_STATUS = "circuit_open";
  */
 export const AI_REQUEST_ERROR_STATUS = "request_error";
 
+/**
+ * `status` do ledger para tentativa NEGADA pelo kill switch de provedor
+ * (SL-010 / IA-009 §2.2): o provedor está desligado em `feature_flags`, então ele
+ * NUNCA foi chamado. Usa o `status` que o próprio ledger já trata como "sem
+ * chamada paga" (`ai-usage.ts`), para o desligamento não consumir a quota de quem
+ * chamou.
+ */
+export const AI_DISABLED_STATUS = "denied";
+
+/**
+ * `status` do ledger para tentativa NEGADA pela RESERVA de orçamento (IA-044): o
+ * teto de reservas vivas do dono estourou, então o provedor NUNCA foi chamado.
+ *
+ * Antes esta linha era gravada como `'error'`, e isso causava três defeitos de uma
+ * vez, todos medidos em produção em 02/12/2026 (7 dias de `ai_usage_logs`:
+ * 3.574 negações de orçamento, 3.009 bloqueios de circuito e apenas 4 erros reais
+ * de provedor no `copilot-live`):
+ *
+ *  1. o circuito (IA-050) conta `'error'` como desfecho de provedor, então 5
+ *     negações seguidas ABRIAM o circuito do provedor — exatamente o que o
+ *     comentário de `AI_CIRCUIT_OPEN_STATUS` diz que não pode acontecer, e com o
+ *     mesmo efeito de travar: `circuit_open` é ignorado na derivação, então só um
+ *     `success` fecha — e o orçamento negava quase todos;
+ *  2. `linhaConsomeQuota` (`ai-usage.ts`) isenta só os status "sem chamada ao
+ *     provedor", então a negação CONSUMIA a cota diária de quem chamou, por uma
+ *     chamada que não aconteceu;
+ *  3. o relatório contava a negação como falha de provedor.
+ *
+ * `budget_denied` já estava no vocabulário de `STATUS_SEM_CHAMADA` (`ai-usage.ts`)
+ * — faltava usá-lo aqui.
+ */
+export const AI_BUDGET_DENIED_STATUS = "budget_denied";
+
+/**
+ * Código estável do bloqueio por provedor DESLIGADO (SL-010 / IA-009 §2.2).
+ * Diferente de orçamento e circuito: aqui não houve falha nem limite — a
+ * infraestrutura paga foi desligada de propósito. Sai como HTTP 503 com ESTE
+ * código, explícito, nunca resposta vazia apresentada como sucesso.
+ */
+export const AI_DISABLED_ERROR_CODE = "AI_DISABLED";
+
 /** Todo código de erro que um desfecho do despacho pode carregar. */
 export type AiGenerateErrorCode =
   | AiRoutingErrorCode
   | AiCapabilityErrorCode
   | typeof AI_TIMEOUT_ERROR_CODE
   | typeof AI_BUDGET_ERROR_CODE
-  | typeof AI_CIRCUIT_OPEN_ERROR_CODE;
+  | typeof AI_CIRCUIT_OPEN_ERROR_CODE
+  | typeof AI_DISABLED_ERROR_CODE;
 
 /** Tentativas extras do `withRetry` e base do backoff (igual ao ai-proxy). */
 const RETRY_MAX = 2;
@@ -233,15 +283,60 @@ export const DEFAULT_AI_BUDGET_TOKENS = 200_000;
  *
  * Pura e determinística (não lê relógio nem ambiente) — por isso é testável direto.
  */
+/**
+ * Teto de tokens que UMA imagem ocupa na janela de visão. O base64 da imagem NÃO é
+ * texto: contar caractere por caractere estourava a reserva com qualquer foto acima de
+ * ~590 KB (200k de teto ÷ 4 chars por token) e devolvia 429 sem nem chamar o modelo.
+ * 1600 é o custo de uma imagem de ~1,15 MP nos provedores de visão que o roteador usa
+ * — limite superior de propósito: estimar a mais só reduz a folga da reserva, e o
+ * `settleBudget` corrige depois com o uso medido.
+ */
+export const VISION_TOKENS_POR_IMAGEM = 1_600;
+
+/**
+ * Troca cada parte `image_url` por um marcador e conta quantas imagens havia, para a
+ * estimativa cobrar VISÃO por imagem em vez de cobrar o base64 por caractere. Pura;
+ * nunca lança; corta ciclo (pelo caminho) e profundidade para não travar em estrutura
+ * exótica — nesse caso cai no comportamento antigo.
+ */
+function separarImagens(messages: unknown): { texto: unknown; imagens: number } {
+  let imagens = 0;
+  const noCaminho = new WeakSet<object>();
+  const limpa = (valor: unknown, nivel: number): unknown => {
+    if (nivel > 8 || valor === null || typeof valor !== "object") return valor;
+    if (noCaminho.has(valor as object)) return null;
+    noCaminho.add(valor as object);
+    try {
+      if (Array.isArray(valor)) return valor.map((item) => limpa(item, nivel + 1));
+      const obj = valor as Record<string, unknown>;
+      if (obj.type === "image_url") {
+        imagens++;
+        return { type: "image_url" };
+      }
+      const saida: Record<string, unknown> = {};
+      for (const [chave, item] of Object.entries(obj)) saida[chave] = limpa(item, nivel + 1);
+      return saida;
+    } finally {
+      noCaminho.delete(valor as object);
+    }
+  };
+  try {
+    return { texto: limpa(messages, 0), imagens };
+  } catch {
+    return { texto: messages, imagens: 0 };
+  }
+}
+
 export function estimateAiTokens(messages: unknown, maxTokens: number | null | undefined): number {
+  const { texto, imagens } = separarImagens(messages);
   let serialized = "";
   try {
-    serialized = JSON.stringify(messages) ?? "";
+    serialized = JSON.stringify(texto) ?? "";
   } catch {
     // Circular/exótico não pode derrubar o despacho: sem medida da entrada, fica a saída.
     serialized = "";
   }
-  const inputTokens = Math.ceil(serialized.length / 4);
+  const inputTokens = Math.ceil(serialized.length / 4) + imagens * VISION_TOKENS_POR_IMAGEM;
   const bruto = typeof maxTokens === "number" && Number.isFinite(maxTokens) ? maxTokens : 1024;
   const outputTokens = Math.ceil(bruto);
   return Math.max(1, inputTokens + outputTokens);
@@ -358,6 +453,13 @@ export interface GenerateParams {
    * `DEFAULT_AI_BUDGET_TOKENS`. `<= 0` DESLIGA a reserva e a IA segue.
    */
   budgetTokens?: number;
+  /**
+   * IA-016 — resolver DNS do egress validado. Ausente em produção (o
+   * `validatedAiFetch` usa `denoAiHostResolver`); o contrato offline injeta um
+   * resolver fixo porque um endpoint de teste não existe em DNS. A política de
+   * egress não muda: só a consulta DNS deixa de depender da rede do CI.
+   */
+  dns?: AiHostResolver;
 }
 
 /** Desfecho da chamada, com a mesma forma que o consumidor antigo já tratava. */
@@ -479,14 +581,36 @@ async function loadProviders(): Promise<{ rows: AiProviderRow[]; loadError: stri
   }
 }
 
+/**
+ * Endpoint do provedor validado (IA-016) ou falha de configuração ANTES do fetch:
+ * só https público, sem credencial embutida, IP literal, porta não padrão ou
+ * hostname interno. A mensagem não repete a URL.
+ */
+function requireEndpoint(raw: string, label: string): string {
+  const result = validateAiProviderEndpoint(raw);
+  if (!result.ok) {
+    throw new ProviderConfigError(`Endpoint inválido para o provedor ${label}: ${result.reason}.`);
+  }
+  return raw;
+}
+
 /** Segredo do provedor ou falha de configuração (nunca chamar sem chave). */
-function requireSecret(secretName: string | null, label: string): string {
+function requireSecret(secretName: string | null, label: string, endpoint: string): string {
   if (!secretName) {
     throw new ProviderConfigError(`api_key_secret_name nao configurado para o provedor ${label}.`);
   }
-  const value = Deno.env.get(secretName);
+  // IA-EGRESS-001: o nome vem do banco (configurável). Só passa nome que esteja
+  // na ALLOWLIST explícita de credenciais de provedor — `SUPABASE_SERVICE_ROLE_KEY`
+  // e qualquer outro secret (de infraestrutura ou não enumerado) não pode virar
+  // credencial de provedor e sair pelo endpoint.
+  // IA-017: além do nome, a chave só sai para o host do próprio provedor.
+  const secretValidation = validateAiProviderSecretBinding(secretName, endpoint);
+  if (!secretValidation.ok) {
+    throw new ProviderConfigError(`Nome de secret inválido para o provedor ${label}: ${secretValidation.reason}.`);
+  }
+  const value = Deno.env.get(secretValidation.value);
   if (!value) {
-    throw new ProviderConfigError(`Segredo ${secretName} nao encontrado nos secrets (Deno.env) para o provedor ${label}.`);
+    throw new ProviderConfigError(`Segredo ${secretValidation.value} nao encontrado nos secrets (Deno.env) para o provedor ${label}.`);
   }
   return value;
 }
@@ -501,6 +625,8 @@ interface DispatchArgs {
   extraBody: Record<string, unknown> | null;
   temperature: number | null;
   timeoutMs: number;
+  /** IA-016 - resolver DNS do egress validado; injetavel para contrato sem rede. */
+  dns?: AiHostResolver;
 }
 
 /**
@@ -515,7 +641,7 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
 
   switch (provider.provider_type) {
     case "lovable_ai": {
-      const apiKey = requireSecret("LOVABLE_API_KEY", label);
+      const apiKey = requireSecret("LOVABLE_API_KEY", label, LOVABLE_AI_ENDPOINT);
       // Só o que o adaptador monta: ele não aceita `config`, então temperature/extraBody
       // não têm por onde viajar neste ramo.
       return () =>
@@ -525,7 +651,7 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
           model: args.model ?? undefined,
           tools,
           toolChoice,
-          options: { timeoutMs: args.timeoutMs },
+          options: { timeoutMs: args.timeoutMs, dns: args.dns },
         });
     }
     case "openai_compatible":
@@ -533,7 +659,8 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
       if (!provider.api_endpoint) {
         throw new ProviderConfigError(`Endpoint da API nao configurado para o provedor ${label}.`);
       }
-      const apiKey = requireSecret(provider.api_key_secret_name, label);
+      const endpoint = requireEndpoint(provider.api_endpoint, label);
+      const apiKey = requireSecret(provider.api_key_secret_name, label, endpoint);
       const raw = asPlainObject(provider.config);
       // Ordem: allowlist do config do provedor, depois o extraBody do chamador filtrado;
       // `headers` e `temperature` explícitos vencem (config não pode sobrescrever).
@@ -543,7 +670,6 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
         headers: filterHeaders(raw["headers"]),
       };
       if (args.temperature !== null) config["temperature"] = args.temperature;
-      const endpoint = provider.api_endpoint;
       return () =>
         callOpenAICompatible({
           endpoint,
@@ -553,16 +679,27 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
           tools,
           toolChoice,
           config,
-          options: { timeoutMs: args.timeoutMs },
+          options: { timeoutMs: args.timeoutMs, dns: args.dns },
         });
     }
     case "custom_webhook": {
       if (!provider.api_endpoint) {
         throw new ProviderConfigError(`Endpoint nao configurado para o provedor ${label}.`);
       }
-      const endpoint = provider.api_endpoint;
+      const endpoint = requireEndpoint(provider.api_endpoint, label);
       const secretName = provider.api_key_secret_name;
-      const apiKey = secretName ? Deno.env.get(secretName) ?? undefined : undefined;
+      // IA-EGRESS-001: o webhook também recebe a chave por cabeçalho. O NOME vem do
+      // banco (configurável) e só passa se estiver na allowlist de credenciais de
+      // provedor — sem isso, um nome de secret de infraestrutura sairia daqui.
+      let apiKey: string | undefined;
+      if (secretName) {
+        // IA-017: a chave só vai ao webhook se o host dele for o do provedor da chave.
+        const secretValidation = validateAiProviderSecretBinding(secretName, endpoint);
+        if (!secretValidation.ok) {
+          throw new ProviderConfigError(`Nome de secret inválido para o provedor ${label}: ${secretValidation.reason}.`);
+        }
+        apiKey = Deno.env.get(secretValidation.value) ?? undefined;
+      }
       const raw = asPlainObject(provider.config);
       const config: Record<string, unknown> = {
         ...filterExtraBody(raw),
@@ -575,7 +712,7 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
       // IA-041: o webhook recebe o MESMO prazo por capacidade dos demais ramos
       // (interface congelada `options?: { timeoutMs?: number }`), fechando o teto
       // que antes não existia neste ramo.
-      return () => callCustomWebhook({ endpoint, apiKey, messages: args.messages, config, options: { timeoutMs: args.timeoutMs } });
+      return () => callCustomWebhook({ endpoint, apiKey, messages: args.messages, config, options: { timeoutMs: args.timeoutMs, dns: args.dns } });
     }
     case "custom_agent":
       // Tipo sem caminho de chamada neste módulo: falha explícita, nunca um chute.
@@ -818,6 +955,37 @@ export async function generateWithRouting(params: GenerateParams): Promise<Gener
   rotaProviderType = provider.provider_type ?? null;
   rotaModelRequested = model;
 
+  // --- SL-010 / IA-009 §2.2: provedor DESLIGADO barra antes de gastar ---------
+  // A leitura é feita a cada chamada (sem cache: o TTL do `useFeatureFlag` é do
+  // cliente). Só o `false` explícito do operador bloqueia: leitura não confiável não
+  // derruba toda a IA (nesse cenário o portão de capacidade, esse sim fechado, é quem
+  // barra). O provedor nem é tocado e a linha do ledger sai como `denied` — o status
+  // que `ai-usage.ts` já trata como "sem chamada paga", para o desligamento não
+  // consumir a quota. Fica ANTES da checagem de capacidade e da reserva de orçamento
+  // pelo mesmo motivo: desligado é para não gastar. Atendimento humano intacto — o
+  // consumidor recebe `ok:false` explícito (503 + AI_DISABLED) e segue o fluxo dele.
+  const provedorLiberado = await isAiProviderEnabled(provider.provider_type);
+  if (!provedorLiberado) {
+    const motivo = `Provedor de IA (${provider.provider_type}) desligado em feature_flags.`;
+    await logUsage({
+      model,
+      status: AI_DISABLED_STATUS,
+      errorMessage: motivo,
+      providerId,
+      providerName,
+      modelSubstituted,
+    });
+    return finish(
+      false,
+      failureResponse(503, AI_DISABLED_ERROR_CODE, motivo),
+      null,
+      providerId,
+      providerName,
+      model,
+      AI_DISABLED_ERROR_CODE,
+    );
+  }
+
   // --- (3) capacidades: só quando o chamador declarou a necessidade -----------
   if (need !== null) {
     try {
@@ -878,13 +1046,20 @@ export async function generateWithRouting(params: GenerateParams): Promise<Gener
     callFn = buildDispatch({
       provider,
       model,
+      // L-40 — nada sai para o provedor com CPF/CNPJ/cartão legível, venha a mensagem
+      // do navegador ou de um job de servidor. A máscara roda DENTRO do servidor porque
+      // o cliente é justamente quem não pode ser confiado (bundle velho, integração).
       // A política do servidor vai na posição 0; as mensagens do cliente não são mutadas.
-      messages: composeMessages(system, messages as Array<{ role: string; content: unknown }>),
+      messages: composeMessages(
+        system,
+        redactAiMessages(messages) as Array<{ role: string; content: unknown }>,
+      ),
       tools,
       toolChoice: params.toolChoice,
       extraBody,
       temperature,
       timeoutMs,
+      dns: params.dns,
     });
   } catch (err) {
     if (err instanceof ProviderConfigError) {
@@ -930,7 +1105,8 @@ export async function generateWithRouting(params: GenerateParams): Promise<Gener
     const motivo = `Orcamento de IA esgotado para ${functionName} (${reserva.usedTokens}/${reserva.limitTokens} tokens).`;
     await logUsage({
       model,
-      status: "error",
+      // NÃO é `'error'`: o provedor não foi chamado. Ver `AI_BUDGET_DENIED_STATUS`.
+      status: AI_BUDGET_DENIED_STATUS,
       errorMessage: motivo,
       providerId,
       providerName,

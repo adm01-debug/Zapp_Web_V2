@@ -37,7 +37,7 @@ Resumo das regras no `AGENTS.md`; aqui está o detalhe. Errar o banco já causou
 | URL | `https://tnnnlkbymytvtqngbbqh.supabase.co` |
 | Dashboard | https://supabase.com/dashboard/project/tnnnlkbymytvtqngbbqh |
 | PostgreSQL | 17.6 |
-| MCP para SQL | **`SUPABASE - ZAPP WEB V2 - MCP`** (`db_query` via `mcp_exec`, service_role; multi-statement = 1 transação; timeout 120s) |
+| MCP para SQL | **`SUPABASE - ZAPP WEB V2 - MCP`** (`db_query` via `mcp_exec`, service_role; multi-statement = 1 transação; timeout 120s). `mcp_exec`/`mcp_exec_many` são infra do gateway (SQL arbitrário, EXECUTE só `postgres`/`service_role`): aparecem como órfãs no inventário por uso externo; nunca chamar do front |
 | Ledger | `supabase_migrations.schema_migrations` |
 
 ### Bancos que NÃO são deste projeto (não escrever neles)
@@ -64,6 +64,14 @@ Resumo das regras no `AGENTS.md`; aqui está o detalhe. Errar o banco já causou
    fora do ledger), mas nenhuma execução verde com `apply=true` foi observada desde a correção — confira
    o último run antes de contar com ele. Ele conecta como `postgres`, que não é superuser: `REVOKE` de
    grant do `supabase_admin` e `CREATE INDEX` em `cron.*` só pelo SQL Editor.
+   **`idx_job_run_details_jobid_start` virou obsoleto — não abra chamado no Supabase.** A
+   `20261118200000` deixa um `RAISE WARNING` dizendo que o índice depende de `supabase_admin`, e o
+   comentário dela afirma que o ganho "só vem com o chamado". Medido no banco oficial em 19/11/2026:
+   a causa raiz (C1, varredura sequencial) foi fechada pelo lock + janela da `20261117110000`, não
+   pelo índice. Falhas de `talkx-scheduler-1min` por dia: 16/11 = 47 de 1.398 (3,36%); de 17/11 em
+   diante = **0 de 3.020**. A tabela está estável em ~84 mil linhas e 81 MB por causa da retenção de
+   7 dias (job `cron-historico-retencao-7d`, jobid 35). O `WARNING` no log daquele apply é histórico,
+   não pendência.
 2. **Versão sem colisão:** antes de criar arquivo ou aplicar DDL, no mesmo turno: `SELECT max(version)`
    no ledger, `ls supabase/migrations | tail` e busca de PRs abertas tocando `supabase/migrations/`.
    Para reservar de forma atômica: `SELECT supabase_migrations.reserve_migration_version('<sessao>', '<motivo>')`
@@ -101,3 +109,30 @@ Resumo das regras no `AGENTS.md`; aqui está o detalhe. Errar o banco já causou
 
 Sessões paralelas commitam no mesmo repo e no mesmo banco: re-sync antes de editar, conferir
 `max(version)` antes de registrar migration.
+
+## Funções de rede, lockout e papel — qual é a fonte de decisão (verificado no banco oficial em 2026-12-09)
+
+Estas funções existem no banco sem consumidor em `src/`, `supabase/functions/`, `api/` ou `server/`
+(só em `types.ts` e em fixtures de teste). **Não ligue nenhuma delas a UI ou edge nova**: a regra
+canônica vive em outro lugar e ligá-las duplicaria e divergiria dela. Nada é dropado.
+
+| Função | Status | Quem decide de verdade |
+|---|---|---|
+| `is_ip_blocked`, `is_ip_whitelisted` | superada, mantida como primitiva `service_role` | `resolve_network_policy` (usada por `auth-login` e `requireAuth`): IP bloqueado e não liberado nega; whitelist isenta só o bloqueio de IP, não país/cidade |
+| `is_country_blocked`, `is_country_allowed` | superada, mantida como primitiva `service_role` | `resolve_network_policy`: país ausente em modo ativo nega (falha fechada); os helpers liberam país nulo (fail-open) |
+| `get_own_lockout_status` | superada, só `service_role` | edge `auth-login` (`record_failed_login`/`consume_login_gate`) devolve o estado do lock; admin destrava por `admin_unlock_login`. Reabrir para `anon`/`authenticated` reintroduz enumeração de lockout (migration `20260924221209`) |
+| `get_profile_role_for_check` | infra, `authenticated`: só o próprio papel ou, para admin/supervisor, o de outro | papel efetivo = `user_roles` + `role_permissions` (`user_has_permission`, `useUserRole`). `profiles.role` é espelho legado |
+| `log_unauthorized_inbox_scope` | **integrada**, `authenticated` | `useInboxScopePermissions` → `useInboxFilters`: 'Mostrar todos' exige `inbox.view_all`; filtrar por outro atendente exige `inbox.view_department` ou `view_all`; tentativa negada é auditada (1/h por usuário+escopo, `audit_logs.action = 'unauthorized_inbox_scope_access'`, visível a admin na aba Auditoria) |
+## Funções legadas ou de reparo, sem chamador no app (não religar sem decisão)
+
+Conferido em 2026-12-09 (nenhuma é chamada em `src/`, `supabase/functions/`, `api/`, `server/` ou por outra função):
+
+- `notify_due_reminders()` — **legada**. O aviso de lembrete vencido é `notify_due_tasks()` (cron `tasks-notify-due`,
+  lê `conversation_tasks.remind_at`); `reminders` foi unificada em `conversation_tasks`
+  (`20260928140000`) e o cron `notify-due-reminders` foi desagendado (`20260928140100`). Religar geraria aviso duplicado.
+- `backfill_reminders_to_conversation_tasks()` — **helper de reparo** de uma migração já concluída (R2-DB-005).
+  Só `service_role`: `SELECT public.backfill_reminders_to_conversation_tasks();`. Teste: `scripts/db-audit/reminders-migracao-identidade.test.sh`.
+- `goal_target_at(uuid, timestamptz)` — forma unitária da vigência de metas; o app usa a variante em lote
+  `goal_target_at_period(uuid[], timestamptz)` (`src/hooks/analytics/useGoalsDashboard.ts`).
+- `register_conversation_ownership(uuid, uuid, integer)` — **superada** por `hold_conversation` (a conexão vem do contato,
+  não do cliente). Não usar como porta de assunção.

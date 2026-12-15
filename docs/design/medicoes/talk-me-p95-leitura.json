@@ -1,0 +1,13 @@
+{
+  "dimensao": "P95",
+  "rpc": "talk_me_list_waiting",
+  "itens": 500,
+  "amostra": 25,
+  "p95Ms": 19.316,
+  "medianaMs": 13.087,
+  "minMs": 11.883,
+  "maxMs": 21.72,
+  "limiar": "p95 leitura <= 200 ms",
+  "condicoes": "postgres:17-alpine descartavel, 500 contatos elegiveis, SET ROLE authenticated, tempo medido no banco (sem rede entre app e banco)",
+  "commit": "29a1cd415dcf"
+}

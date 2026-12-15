@@ -32,7 +32,7 @@ postgres_image="${TALKX_CAMPAIGN_SEGMENTS_RPC_TEST_POSTGRES_IMAGE:-postgres:17-a
 container_name="talkx-campaign-segments-rpc-test-$$"
 test_password="talkx_campaign_segments_rpc_test_only"
 
-cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
@@ -63,7 +63,7 @@ expect_error() {
 
 start_postgres() {
   for attempt in 1 2 3; do
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
     # wal_level=logical: a X057a faz ALTER PUBLICATION ADD TABLE (Realtime).
     if ! docker run -d --name "$container_name" -e POSTGRES_PASSWORD="$test_password" \
          "$postgres_image" postgres -c wal_level=logical >/dev/null; then

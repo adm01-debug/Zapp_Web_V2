@@ -21,6 +21,14 @@ vi.mock('@/integrations/supabase/client', () => {
   return { supabase: { from: () => query, channel: () => channel, removeChannel: vi.fn() } };
 });
 vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
+const settings = vi.hoisted(() => ({ optedIn: true }));
+vi.mock('@/hooks/copilot/useCopilotSellerSettings', () => ({
+  useCopilotSellerSettings: () => ({ optedIn: settings.optedIn, isLoading: false, isError: false, isSaving: false, setOptedIn: vi.fn() }),
+}));
+vi.mock('@/hooks/copilot/useCopilotHelpRequests', () => ({
+  useRequestHelp: () => ({ pedidoAberto: false, isLoading: false, enviando: false, chamarGestor: vi.fn() }),
+}));
+vi.mock('@/hooks/system/useUserRole', () => ({ useUserRole: () => ({ isSupervisor: false }) }));
 
 import RadarLive from '../RadarLive';
 import { RadarPanel, type RadarPanelProps } from '../RadarPanel';
@@ -82,6 +90,42 @@ describe('RadarLive', () => {
     render(<RadarLive contactId="c1" onDraftText={vi.fn()} />);
     expect(await screen.findByRole('complementary', { name: /RADAR Copiloto/i })).toBeTruthy();
     expect(screen.getAllByText('Negociando').length).toBeGreaterThan(0);
+  });
+
+  // `copilot_sessions` nao esta no Realtime e a assinatura de insights exige um
+  // sessionId: sem esta reconsulta o painel so aparecia ao reabrir a conversa.
+  it('acha a sessao criada apos a mensagem recebida, sem reabrir a conversa', async () => {
+    maybeSingle.mockResolvedValueOnce({ data: null, error: null });
+    const { container, rerender } = render(
+      <RadarLive contactId="c1" onDraftText={vi.fn()} lastContactMessageId="m1" />,
+    );
+    await waitFor(() => expect(maybeSingle).toHaveBeenCalled());
+    expect(container.innerHTML).toBe('');
+
+    // Mensagem nova do contato: o motor criou a sessao no tick dela.
+    maybeSingle.mockResolvedValueOnce({ data: LINHA, error: null });
+    rerender(<RadarLive contactId="c1" onDraftText={vi.fn()} lastContactMessageId="m2" />);
+    expect(await screen.findByRole('complementary', { name: /RADAR Copiloto/i })).toBeTruthy();
+  });
+
+  // CV-116: o vendedor que desligou o copiloto nao ve o painel, mesmo com sessao antiga.
+  it('opt-out do vendedor nao renderiza o painel mesmo com sessao', async () => {
+    settings.optedIn = false;
+    try {
+      maybeSingle.mockResolvedValueOnce({ data: LINHA, error: null });
+      const { container } = render(<RadarLive contactId="c1" onDraftText={vi.fn()} />);
+      await waitFor(() => expect(maybeSingle).toHaveBeenCalled());
+      expect(container.innerHTML).toBe('');
+    } finally {
+      settings.optedIn = true;
+    }
+  });
+
+  // CV-123: vendedor ve o botao "Chamar gestor" no cabecalho do painel.
+  it('mostra o botao Chamar gestor para o vendedor', async () => {
+    maybeSingle.mockResolvedValueOnce({ data: LINHA, error: null });
+    render(<RadarLive contactId="c1" onDraftText={vi.fn()} />);
+    expect(await screen.findByRole('button', { name: 'Chamar gestor' })).toBeTruthy();
   });
 });
 

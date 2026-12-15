@@ -150,6 +150,47 @@ vi.mock('@/hooks/auth/useAuth', () => ({
   useAuth: () => ({ profile: { id: 'user-1', full_name: 'QA' }, user: { id: 'user-1' }, session: null, loading: false }),
 }));
 
+// X176: a lista da Supressão vem da RPC `talkx_suppression_list` (paginada no
+// servidor). O mock emula a função aplicando `limite`/`offset` sobre os dados do
+// cenário — é o que a tela envia depois de trocar o tamanho de página.
+vi.mock('@/hooks/integrations/useTalkXSuppression', async (orig) => {
+  const actual = await orig<typeof import('@/hooks/integrations/useTalkXSuppression')>();
+  return {
+    ...actual,
+    useTalkXSuppressionList: (o: { limite?: number; offset?: number } = {}) => {
+      const limite = o.limite ?? 10;
+      const offset = o.offset ?? 0;
+      const rows = dados.blacklist.slice(offset, offset + limite).map((b) => ({
+        id: b.id as string,
+        contact_id: b.contact_id as string,
+        contact_name: (b.contacts as { name?: string } | null)?.name ?? null,
+        contact_email: null,
+        contact_avatar: (b.contacts as { avatar_url?: string | null } | null)?.avatar_url ?? null,
+        phone: (b.contacts as { phone?: string } | null)?.phone ?? null,
+        origin: b.origin as string,
+        reason_code: null,
+        reason_label: b.reason as string,
+        reason_tone: null,
+        reason: b.reason as string,
+        campaign_id: null,
+        campaign_name: null,
+        created_at: b.created_at as string,
+        expires_at: null,
+        removed_at: null,
+        status: 'suprimido',
+      }));
+      return {
+        rows,
+        total: dados.blacklist.length,
+        isLoading: false,
+        isError: false,
+        error: null,
+        refetch: vi.fn(),
+      };
+    },
+  };
+});
+
 import { TalkXTemplates } from '../TalkXTemplates';
 import { TalkXSegments } from '../TalkXSegments';
 import { TalkXSuppression } from '../TalkXSuppression';

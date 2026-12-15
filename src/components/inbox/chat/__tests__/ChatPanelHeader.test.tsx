@@ -8,9 +8,23 @@ import { BrowserRouter } from 'react-router-dom';
 
 // R2-SLA-003: o cabeçalho deve resolver o prazo granular de primeira resposta
 // pelo hook useApplicableSLA (fonte única da hierarquia), em vez do literal 5.
-const mocks = vi.hoisted(() => ({ useApplicableSLA: vi.fn() }));
+const mocks = vi.hoisted(() => ({ useApplicableSLA: vi.fn(), useBusinessHoursCheck: vi.fn() }));
 
 vi.mock('@/hooks/sla/useApplicableSLA', () => ({ useApplicableSLA: mocks.useApplicableSLA }));
+vi.mock('@/hooks/business/useBusinessHoursCheck', () => ({ useBusinessHoursCheck: mocks.useBusinessHoursCheck }));
+vi.mock('@/hooks/crm/useExternalContact360', () => ({
+  // Mesmo padrao de ContactHeaderSection.test.tsx:8-10: o hook real desce ate
+  // useAuth e exigiria AuthProvider. Com data null o CrmBadges nao renderiza
+  // selo nenhum, entao as assercoes deste arquivo seguem intactas.
+  useExternalContact360: () => ({ data: null }),
+}));
+
+vi.mock('@/hooks/inbox/useConversationHold', () => ({
+  useConversationHold: () => ({
+    isHeld: false, temConexao: false, isLoading: false,
+    pausarRobo: vi.fn(), liberarRobo: vi.fn(), isSaving: false,
+  }),
+}));
 vi.mock('@/hooks/ui/use-mobile', () => ({ useIsMobile: () => false }));
 vi.mock('@/lib/popupManager', () => ({ openChatPopup: vi.fn() }));
 vi.mock('@/components/inbox/SLAIndicator', () => ({
@@ -106,6 +120,9 @@ describe('ChatPanelHeader', () => {
       data: { firstResponseMinutes: 2, resolutionMinutes: 30, ruleName: 'Granular', ruleId: 'r-1' },
       isLoading: false,
     });
+    // Sem configuracao de horario para a conexao: o selo nao aparece (mesmo
+    // contrato de BusinessHoursBadge: null/undefined => nao renderiza).
+    mocks.useBusinessHoursCheck.mockReturnValue({ data: null, isError: false });
   });
 
   it('renders contact name', () => {
@@ -396,6 +413,50 @@ describe('ChatPanelHeader', () => {
     );
     expect(screen.queryByRole('heading', { level: 3 })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument();
+  });
+
+  // -- Selo de horario comercial no cabecalho do chat ---------------------
+  // Antes: BusinessHoursBadge so existia no painel de detalhes do contato, entao
+  // quem atendia pelo chat nao via se a instancia estava fora do horario.
+
+  it('mostra o selo "Fechado" quando a conexao esta fora do horario comercial', () => {
+    mocks.useBusinessHoursCheck.mockReturnValue({ data: false, isError: false });
+    const conv = {
+      ...mockConversation,
+      contact: { ...mockConversation.contact, whatsapp_connection_id: 'conn-1' },
+    } as unknown as Conversation;
+    render(
+      <Wrapper>
+        <ChatPanelHeader {...baseProps} conversation={conv} />
+      </Wrapper>
+    );
+    expect(screen.getByText('Fechado')).toBeInTheDocument();
+    expect(mocks.useBusinessHoursCheck).toHaveBeenCalledWith('conn-1');
+  });
+
+  it('mostra o selo "Aberto" quando a conexao esta dentro do horario comercial', () => {
+    mocks.useBusinessHoursCheck.mockReturnValue({ data: true, isError: false });
+    const conv = {
+      ...mockConversation,
+      contact: { ...mockConversation.contact, whatsapp_connection_id: 'conn-1' },
+    } as unknown as Conversation;
+    render(
+      <Wrapper>
+        <ChatPanelHeader {...baseProps} conversation={conv} />
+      </Wrapper>
+    );
+    expect(screen.getByText('Aberto')).toBeInTheDocument();
+  });
+
+  it('nao inventa selo quando a conexao nao tem horario configurado', () => {
+    mocks.useBusinessHoursCheck.mockReturnValue({ data: null, isError: false });
+    render(
+      <Wrapper>
+        <ChatPanelHeader {...baseProps} />
+      </Wrapper>
+    );
+    expect(screen.queryByText('Aberto')).not.toBeInTheDocument();
+    expect(screen.queryByText('Fechado')).not.toBeInTheDocument();
   });
 
   it('N-048: axe heading-order não tem violações', async () => {

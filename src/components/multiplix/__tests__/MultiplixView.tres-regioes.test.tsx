@@ -6,6 +6,23 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
+// F60/F75: os blocos com dados proprios (conexao de envio e publicos salvos) tem
+// teste proprio; aqui ficam de fora para nao exigir rede/QueryClient.
+// EVO-2: a pressão de contato consulta o servidor (React Query). Estes casos
+// montam a view sem provider; a empresa não está acionada, então a lista vazia
+// é a resposta — e o alerta não aparece.
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
+
+vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({ MultiplixConnectionPicker: () => null }));
+vi.mock('@/hooks/integrations/useMultiplixSendConnections', () => ({
+  useMultiplixSendConnections: () => ({ data: [], isLoading: false, isError: false }),
+}));
+vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
+
 vi.mock('@tanstack/react-virtual', () => ({
   useVirtualizer: (options: { count: number; estimateSize: (i: number) => number }) => {
     const size = options.estimateSize(0);
@@ -90,6 +107,14 @@ async function selecionarEmpresaA() {
   fireEvent.click(await screen.findByLabelText('Selecionar Empresa A'));
 }
 
+// EVO-2: o componente consulta a pressao de contato no servidor; aqui nao ha
+// QueryClient nem RPC, entao o hook entra vazio (nenhuma empresa acionada).
+vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
+  useMultiplixPressao: () => ({ data: [], isError: false }),
+  acionadasNaJanela: (rows: unknown[]) => rows,
+  descreverPressao: () => '',
+}));
+
 describe('MultiplixView — 3 regiões simultâneas + rodapé (TL-006)', () => {
   beforeEach(() => {
     h.createDispatch.mockReset();
@@ -143,6 +168,8 @@ describe('MultiplixView — 3 regiões simultâneas + rodapé (TL-006)', () => {
         companyIds: ['c1'],
         startNow: true,
         confirmOverLimit: false,
+        // F60: sem escolha no compositor, a conexao e a automatica.
+        whatsappConnectionId: null,
       }),
     );
     expect(await screen.findByTestId('monitor')).toHaveTextContent('monitor:d9');

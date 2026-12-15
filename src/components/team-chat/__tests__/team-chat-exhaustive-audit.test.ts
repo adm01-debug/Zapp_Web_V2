@@ -65,7 +65,8 @@ describe('Team Chat — Exhaustive Audit', () => {
     });
 
     it('should clear draft on send', () => {
-      expect(inputSrc).toContain('draft.clearDraft()');
+      // A limpeza pode vir do destructuring (`clearDraft()`) ou do objeto (`draft.clearDraft()`).
+      expect(inputSrc).toMatch(/\b(?:draft\.)?clearDraft\(\)/);
       expect(draftHookSrc).toContain('localStorage.removeItem(draftKey)');
     });
 
@@ -259,8 +260,13 @@ describe('Team Chat — Exhaustive Audit', () => {
     it('should filter messages by search query', () => {
       // A busca deixou de filtrar só as mensagens carregadas: o termo vai ao
       // servidor pela RPC `search_team_messages` (varre a conversa inteira).
-      expect(panelHookSrc).toMatch(/supabase\.rpc\('search_team_messages'/);
-      expect(panelHookSrc).toMatch(/p_query: searchTerm/);
+      // A RPC passou a viver no hook `useTeamMessageSearch` (uma fonte so: o painel
+      // consome o hook, C-04 deixou de ter implementacao sem consumidor). A prova
+      // de COMPORTAMENTO continua em useTeamChatPanel.search-antigas.test.tsx.
+      expect(panelHookSrc).toMatch(/useTeamMessageSearch\(/);
+      const searchHookSrc = readSrc('hooks/team-chat/useTeamMessageSearch.ts');
+      expect(searchHookSrc).toMatch(/supabase\.rpc\('search_team_messages'/);
+      expect(searchHookSrc).toMatch(/p_query: term/);
     });
 
     it('should show result count', () => {
@@ -662,8 +668,13 @@ describe('Team Chat — Exhaustive Audit', () => {
       expect(panelSrc).not.toContain('forward');
     });
 
-    it('GAP: no typing indicators', () => {
-      expect(panelSrc).not.toMatch(/typing.*indicator/i);
+    // F85/TC-78 (06/12/2026): a lacuna fechou — `useTeamTyping` (existente e
+    // testado, mas sem consumidor) passou a ser usado pelo painel, que anuncia
+    // "fulano está digitando..." numa região viva acima do campo.
+    it('typing indicators are wired through the panel (F85)', () => {
+      expect(panelSrc).toMatch(/team-typing-indicator/);
+      expect(panelSrc).toMatch(/typingLabel/);
+      expect(panelHookSrc).toMatch(/useTeamTyping\(/);
     });
 
     it('GAP: no online/offline presence', () => {
@@ -689,12 +700,13 @@ describe('Team Chat — Exhaustive Audit', () => {
       expect(panelSrc).not.toMatch(/pinnedMessages|isPinned/i);
     });
 
-    it('FIXED: Mute toggle is functional, Pin/Archive marked as disabled', () => {
+    it('FIXED: Mute, Pin and Archive toggles are functional (F66)', () => {
       expect(headerSrc).toContain('onToggleMute');
       expect(headerSrc).toContain('Ativar notificações');
       expect(headerSrc).toContain('Silenciar');
-      // Pin and Archive are disabled until backend support is added
-      expect(headerSrc).toMatch(/disabled.*Fixar conversa/s);
+      expect(headerSrc).toContain('onTogglePin');
+      expect(headerSrc).toContain('onToggleArchive');
+      expect(headerSrc).not.toMatch(/disabled.*Fixar conversa/s);
     });
 
     it('FIXED: TTS is now integrated (was a gap)', () => {

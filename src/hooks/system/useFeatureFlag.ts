@@ -10,6 +10,8 @@ export interface FeatureFlag {
 }
 
 export const FEATURE_FLAGS_QUERY_KEY = ['feature-flags'] as const;
+/** Chaves que o BANCO considera ligadas para ESTE usuário (`evaluate_feature_flags`). */
+export const EVALUATED_FEATURE_FLAGS_QUERY_KEY = ['feature-flags-evaluated'] as const;
 
 // Uma unica query compartilhada por todos os consumidores (mesmo padrao de useUserRole):
 // N chamadas a useFeatureFlag() custam 1 fetch, revalidado a cada 5 min.
@@ -32,12 +34,65 @@ export function useFeatureFlags() {
   });
 }
 
+/** RPC que ainda não está em `types.ts` (a migration é de outra trilha). */
+type EvaluateFeatureFlagsRpc = (
+  name: string
+) => Promise<{ data: unknown; error: { message: string } | null }>;
+
+/**
+ * Chaves ligadas PARA O USUÁRIO DA SESSÃO, resolvidas no banco.
+ *
+ * A leitura da tabela acima não serve sozinha por dois motivos, os dois medidos
+ * em produção:
+ *
+ * 1. `feature_flags` tem RLS com uma única policy de SELECT
+ *    (`feature_flags_select_admin_supervisor` = `is_admin_or_supervisor(auth.uid())`).
+ *    Para um atendente a consulta volta VAZIA e SEM ERRO — então toda chave caía
+ *    no `fallback` e flags ligadas (`inbox.talk-me`, `crm.integration`,
+ *    `inbox.status-fsm`) chegavam desligadas a quem mais usa o produto.
+ * 2. A tabela tem `allowed_roles`, `allowed_user_ids`, `blocked_user_ids`,
+ *    `rollout_percentage` e `expires_at`, e nada disso era lido: `enabled` sozinho
+ *    ligava a chave para todos.
+ *
+ * `evaluate_feature_flags()` (SECURITY DEFINER, EXECUTE para `authenticated`)
+ * aplica as cinco regras com a identidade de quem chama e devolve só as chaves
+ * ligadas para ele — inclusive o sorteio estável do rollout.
+ */
+export function useEvaluatedFeatureFlags() {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: EVALUATED_FEATURE_FLAGS_QUERY_KEY,
+    queryFn: async (): Promise<string[]> => {
+      const rpc = supabase.rpc.bind(supabase) as unknown as EvaluateFeatureFlagsRpc;
+      const { data, error } = await rpc('evaluate_feature_flags');
+      if (error) throw new Error(error.message);
+      return (data ?? []) as string[];
+    },
+    enabled: !!user,
+    staleTime: 5 * 60 * 1000,
+    refetchInterval: 5 * 60 * 1000,
+  });
+}
+
 // fallback vale enquanto a query carrega ou falha: a flag nunca "pisca" para o
 // estado oposto ao que o codigo chamador considera seguro.
 export function useFeatureFlag(key: string, fallback = false): boolean {
   const { data, isError } = useFeatureFlags();
-  // Erro (inclusive refetch que falhou) volta ao fallback, nao ao cache antigo.
+  const { data: ligadas, isError: erroAvaliacao } = useEvaluatedFeatureFlags();
+  const linha = !isError && data ? data.find((f) => f.key === key) : undefined;
+
+  if (ligadas && !erroAvaliacao) {
+    if (ligadas.includes(key)) return true;
+    // Chave que o usuário VÊ na tabela e que a avaliação não ligou: desligada de
+    // propósito (ou fora do rollout / expirada). Não pode virar `fallback`, senão
+    // um desligamento explícito reapareceria ligado em quem usa `fallback = true`.
+    if (linha) return false;
+    // Sem linha visível (chave que ainda não existe, ou tabela barrada pelo RLS):
+    // mesmo contrato de antes — quem chama decide o padrão.
+    return fallback;
+  }
+  // Avaliação indisponível (carregando ou com erro): comportamento anterior, para
+  // não derrubar quem já lia a tabela.
   if (isError || !data) return fallback;
-  const flag = data.find((f) => f.key === key);
-  return flag ? flag.enabled : fallback;
+  return linha ? linha.enabled : fallback;
 }

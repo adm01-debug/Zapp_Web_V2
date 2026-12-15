@@ -49,6 +49,20 @@ vi.mock('@/hooks/integrations/useTalkXOverviewStats', () => ({
   },
 }));
 
+// X078 — o recorte da lista no servidor (`useTalkXCampaignList`) tem prova própria
+// (`TalkXOverview.serverList.test.tsx`); aqui a tela roda no modo memória e o hook
+// é neutralizado para não exigir `QueryClientProvider`.
+vi.mock('@/hooks/integrations/useTalkXCampaignList', () => ({
+  TALKX_CAMPAIGN_DEFAULT_PAGE_SIZE: 10,
+  TALKX_CAMPAIGN_PAGE_SIZES: [10, 20, 50],
+  useTalkXCampaignList: () => ({
+    campaigns: [], rows: [], totalCount: 0, totalPages: 1, page: 1, pageSize: 10,
+    pageSizeOptions: [10, 20, 50], goToPage: vi.fn(), setPageSize: vi.fn(),
+    isLive: false, isLoading: false, isFetching: false, isError: false, error: null,
+    hasNextPage: false, hasPreviousPage: false, refetch: vi.fn(),
+  }),
+}));
+
 // X051 — a Visão geral deixou de ter handler próprio de ciclo de vida e monta o
 // controlador único (`useTalkXLifecycle`), que lê as operações em `useTalkX`.
 // Esta prova é da barra de filtros: o hook de dados entra falso, como os dois

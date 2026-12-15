@@ -18,7 +18,7 @@ import { primaryNav, sidebarGroups, advancedNav } from './sidebarNavConfig';
 import { useUserRole } from '@/hooks/system/useUserRole';
 import { NavigationService } from '@/services/navigation.service';
 import { NotificationsPopover } from '@/components/notifications/NotificationsPopover';
-import { useMyWorkItemsBadgeInfo } from '@/hooks/tasks/useMyWorkItems';
+import { useMyWorkItemsBadgeInfo } from '@/integrations/promo-tarefas';
 import { useUnreadEmailCount } from '@/hooks/gmail/useUnreadEmailCount';
 
 interface SidebarProps {

@@ -4,14 +4,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import type { ContactMediaItem } from '@/hooks/chat/useContactMedia';
 import { FileCard } from '../FileCard';
-import { FILE_ACTION_BUTTON, FILE_ACTION_BUTTON_DISABLED } from '../fileActionButton';
+import { FILE_ACTION_BUTTON } from '../fileActionButton';
 
 /**
  * A07a — área de toque dos botões de ação do cartão de arquivo no celular.
  *
  * Este teste guarda três coisas da classe compartilhada: (1) o botão VISÍVEL
  * continua de 28 px; (2) a área clicável só cresce sob ponteiro de toque —
- * `(pointer: coarse)`, o mesmo critério de `src/components/tasks/shared/pointerMedia.ts`
+ * `(pointer: coarse)`, o mesmo critério de `src/vendor/promo-tarefas/components/tasks/shared/pointerMedia.ts`
  * —, então no mouse nada muda; e (3) ela chega a 44 px de altura sem invadir o
  * vizinho (o vão entre os botões é de 4 px). A geometria é conferida na classe;
  * a prova na tela, com toque emulado, é a etapa A07b.
@@ -111,7 +111,7 @@ describe('FILE_ACTION_BUTTON (A07a)', () => {
   });
 
   it('usa o mesmo critério de ponteiro de toque do projeto', () => {
-    const criterioDoProjeto = ler('../../tasks/shared/pointerMedia.ts');
+    const criterioDoProjeto = ler('../../../vendor/promo-tarefas/components/tasks/shared/pointerMedia.ts');
     expect(semEspaco(criterioDoProjeto)).toContain(semEspaco('(pointer: coarse)'));
     expect(semEspaco(FILE_ACTION_BUTTON)).toContain(semEspaco('(pointer: coarse)'));
   });
@@ -160,14 +160,7 @@ describe('FILE_ACTION_BUTTON (A07a)', () => {
 
     expect(screen.getByRole('button', { name: 'Visualizar' }).className).toBe(FILE_ACTION_BUTTON);
     expect(screen.getByRole('button', { name: 'Mais ações' }).className).toBe(FILE_ACTION_BUTTON);
-
-    // o "Encaminhar" (desabilitado) mantém o cinza e o ponteiro barrado, sem herdar o hover da base
-    const encaminhar = screen.getByRole('button', { name: 'Encaminhar' });
-    expect(encaminhar).toBeDisabled();
-    expect(encaminhar.className).toBe(FILE_ACTION_BUTTON_DISABLED);
-    expect(FILE_ACTION_BUTTON_DISABLED).toContain('disabled:text-muted-foreground/50');
-    expect(FILE_ACTION_BUTTON_DISABLED).toContain('cursor-not-allowed');
-    expect(FILE_ACTION_BUTTON_DISABLED).toContain('disabled:hover:bg-transparent');
-    expect(FILE_ACTION_BUTTON_DISABLED).toContain('disabled:hover:text-muted-foreground/50');
+    // B3: o "Encaminhar" agora funciona e usa a mesma constante dos outros botões
+    expect(screen.getByRole('button', { name: 'Encaminhar' }).className).toBe(FILE_ACTION_BUTTON);
   });
 });

@@ -42,10 +42,13 @@ import { TeamHighlightCard } from './overview/TeamHighlightCard';
 import { AIToolsCard } from './overview/AIToolsCard';
 import { CsatCard } from './overview/CsatCard';
 import { SentimentTrendCard } from './overview/SentimentTrendCard';
+import { SentimentStatsCard } from './overview/SentimentStatsCard';
 import { GamificationSection } from './overview/GamificationSection';
 import { WidgetConfigSheet } from './WidgetConfigSheet';
 import { useDashboardWidgets } from '@/hooks/analytics/useDashboardWidgets';
+import { invalidateDashboardIndicators } from '@/lib/dashboard/refreshIndicators';
 import { useUserRole } from '@/hooks/system/useUserRole';
+import { DailyBriefStrip } from './DailyBriefStrip';
 import { SectionErrorBoundary } from '@/components/ui/section-error-boundary';
 
 const OVERVIEW_TAB = 'overview';
@@ -95,6 +98,12 @@ export function DashboardView() {
   const isStaff = isAdmin || isSupervisor;
   const visibleTabs = isStaff ? DASHBOARD_TABS : DASHBOARD_TABS.filter(t => AGENT_TAB_VALUES.has(t.value));
   const [tab, setTab] = useState(OVERVIEW_TAB);
+  // DASH-016: perder o papel (staff → agente) enquanto a aba aberta é de gestão não pode
+  // deixar a tela numa aba invisível — o `Tabs` já não tem gatilho para ela e o conteúdo
+  // continuava montado lendo dados da operação inteira. Volta para a Visão Geral no
+  // próprio render (reset derivado), sem effect que pisca a aba antiga antes de corrigir.
+  if (!visibleTabs.some(t => t.value === tab)) setTab(OVERVIEW_TAB);
+  const activeTab = visibleTabs.some(t => t.value === tab) ? tab : OVERVIEW_TAB;
   const [filters, setFilters] = useDashboardUrlFilters();
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [csatPeriod, setCsatPeriod] = useState<'today' | 'week' | 'month'>('month');
@@ -124,7 +133,7 @@ export function DashboardView() {
   // Instância única de useSLAMetrics('today') — só Equipe em Destaque consome
   // (etapa 68); "Agora" usa slaBreachedToday de useDashboardKpi (fallback já
   // documentado no ledger, useApplicableSLA/useSLACalculation são por-contato).
-  const { data: slaMetrics } = useSLAMetrics('today');
+  const { data: slaMetrics, isError: slaMetricsError } = useSLAMetrics('today');
   const slaRateByAgent = new Map((slaMetrics?.byAgent ?? []).map((a) => [a.agentId, a.overallRate]));
   const queryClient = useQueryClient();
   // Instância ÚNICA da personalização da Visão Geral: o painel "Personalizar"
@@ -142,12 +151,10 @@ export function DashboardView() {
 
   const handleRefresh = async () => {
     setIsRefreshing(true);
-    await refetch();
-    // Chaves das hooks da Fase 5-7 (ainda não existem antes delas — invalidateQueries
-    // é um no-op seguro para queryKey sem cache correspondente).
-    queryClient.invalidateQueries({ queryKey: ['dashboard-kpi'] });
-    queryClient.invalidateQueries({ queryKey: ['recent-conversation-events'] });
-    queryClient.invalidateQueries({ queryKey: ['today-hourly-volume'] });
+    // DASH-047: o botão atualiza TODOS os indicadores do painel, não só as 3
+    // chaves que estavam aqui — o mapa evento → query vive em
+    // src/lib/dashboard/refreshIndicators.ts.
+    await Promise.all([refetch(), invalidateDashboardIndicators(queryClient)]);
     setTimeout(() => setIsRefreshing(false), 500);
   };
 
@@ -181,13 +188,13 @@ export function DashboardView() {
 
       <div className="space-y-2.5">
         <DashboardHeader
-          filters={tab === OVERVIEW_TAB ? (
+          filters={activeTab === OVERVIEW_TAB ? (
             <DashboardFilters filters={filters} onFiltersChange={setFilters} onRefresh={handleRefresh} isRefreshing={isRefreshing} showTeamFilters={isStaff} />
           ) : null}
         />
 
-        <Tabs value={tab} onValueChange={setTab}>
-          <DashboardTabs tabs={visibleTabs} activeTab={tab} />
+        <Tabs value={activeTab} onValueChange={setTab}>
+          <DashboardTabs tabs={visibleTabs} activeTab={activeTab} />
 
         <TabsContent value="overview" className="space-y-2.5 mt-2.5">
           {/* Shell da Visão Geral — placeholders com altura-alvo para o CP1 medir o ritmo vertical.
@@ -198,6 +205,9 @@ export function DashboardView() {
               <GreetingBanner personal={!isStaff} />
             </SectionErrorBoundary>
           </div>
+          <SectionErrorBoundary sectionName="Resumo do dia">
+            <DailyBriefStrip />
+          </SectionErrorBoundary>
           {/* Personalização da Visão Geral: monta o WidgetConfigSheet (antes
               existia o componente, mas nada o abria). Fica no topo da aba,
               disponível para staff e agente — o layout persiste por navegador. */}
@@ -216,12 +226,15 @@ export function DashboardView() {
           </div>
           <DashboardZone id="numeros" title={filters.period === 'today' ? 'Números de hoje' : 'Números do período'}>
           <div data-testid="dash-kpis">
-            {/* E34: Resolvidas / Tempo de Resposta / SLA seguem o período do filtro (início do
-                período, via p_since). A RPC `dashboard_kpi` ainda NÃO recebe o fim (p_until):
-                num período que já terminou (ontem, intervalo passado) a contagem vai do início
-                até agora — o aviso diz isso em vez de deixar o rótulo sugerir o contrário. */}
+            {/* E34: Resolvidas / Tempo de Resposta / SLA seguem o período do filtro. A assinatura
+                nova da RPC `dashboard_kpi` recebe o fim (p_until); só no fallback para a assinatura
+                antiga (só p_since) um período que já terminou conta do início até agora — o aviso
+                aparece apenas nesse caso (`periodEndHonored === false`, etapa 028). */}
+            <p className="text-2xs text-muted-foreground mb-1.5" data-testid="dash-kpis-scope-note">
+              O filtro do topo vale para estes números; cartões com selo usam período próprio.
+            </p>
             <SectionErrorBoundary sectionName="Indicadores">
-            {(filters.period === 'yesterday' || filters.period === 'custom') && (
+            {(filters.period === 'yesterday' || filters.period === 'custom') && kpi?.periodEndHonored === false && (
               <p className="text-2xs text-muted-foreground mb-1.5" data-testid="dash-kpis-period-notice">
                 Resolvidas, tempo de resposta e SLA contam do início do período selecionado até agora — o fim do período ainda não limita esses indicadores.
               </p>
@@ -231,7 +244,7 @@ export function DashboardView() {
           </div>
           </DashboardZone>
           {isStaff && (
-            <DashboardZone id="evolucao" title="Últimos 7 dias">
+            <DashboardZone id="evolucao" title="Últimos 7 dias · não segue o filtro do topo">
               <SectionErrorBoundary sectionName="KPIs dos últimos 7 dias">
                 <DailyMetricsKpis />
               </SectionErrorBoundary>
@@ -280,6 +293,7 @@ export function DashboardView() {
                   timeRange={timeRange}
                   onTimeRangeChange={setTimeRange}
                   slaRateByAgent={slaRateByAgent}
+                  slaError={slaMetricsError && !slaMetrics}
                 />
               </SectionErrorBoundary>
             )}
@@ -300,6 +314,9 @@ export function DashboardView() {
             </SectionErrorBoundary>
             <SectionErrorBoundary sectionName="Tendência de sentimento">
               <SentimentTrendCard />
+            </SectionErrorBoundary>
+            <SectionErrorBoundary sectionName="Sentimento em números">
+              <SentimentStatsCard />
             </SectionErrorBoundary>
           </div>
           <div data-testid="dash-gamification">

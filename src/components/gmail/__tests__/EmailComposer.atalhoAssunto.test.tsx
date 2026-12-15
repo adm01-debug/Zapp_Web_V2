@@ -44,6 +44,10 @@ vi.mock('@/hooks/integrations/useGmail', () => ({
   }),
 }));
 
+vi.mock('@/hooks/integrations/useEmailSignatures', () => ({
+  useEmailSignatures: () => ({ signatures: [], defaultSignature: null }),
+}));
+
 import { toast } from 'sonner';
 
 describe('EmailComposer — atalho do compositor x exigência de assunto (R2-COM-008)', () => {

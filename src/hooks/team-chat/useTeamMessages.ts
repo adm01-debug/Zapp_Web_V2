@@ -187,11 +187,14 @@ export function useTeamMessages(conversationId: string | null, onEvent?: (event:
       }
 
       markedRef.current = cacheKey;
+      // F83: o badge "Teams" com o módulo fechado lê a própria chave; sem isto
+      // ele voltaria com a contagem de antes da leitura até o próximo evento.
+      void queryClient.invalidateQueries({ queryKey: queryKeys.unreadTotal(profile.id) });
     };
 
     void persistir();
     return () => { cancelado = true; };
-  }, [conversationId, profile, pagina]);
+  }, [conversationId, profile, pagina, queryClient]);
 
   return { messages, isLoading: query.isLoading, isError: query.isError, refetch: query.refetch };
 }

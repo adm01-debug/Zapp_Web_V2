@@ -18,7 +18,7 @@ test_password="talkx_suppress_phone_test_only"
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-talkx-suppress-phone-[0-9]+-[0-9]+$ ]]; then
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   fi
 }
 trap cleanup EXIT INT TERM

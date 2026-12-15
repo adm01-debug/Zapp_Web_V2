@@ -46,6 +46,7 @@ export { QuoteDraftCard } from './QuoteDraftCard';
 
 // CV-088 — upsell
 export { UpsellCard } from './UpsellCard';
+export { ProductRecommendationCard } from './ProductRecommendationCard';
 
 // CV-091 — termômetro de lead
 export { LeadThermometerBadge } from './LeadThermometerBadge';
@@ -55,3 +56,7 @@ export { PurchaseSignalAlert } from './PurchaseSignalAlert';
 
 // CV-122 — coaching tip
 export { CoachingTipBanner } from './CoachingTipBanner';
+
+// CV-125-140 — painel de aprendizado (treino, role-play, funil, melhoria)
+export { RadarLearningPanel } from './RadarLearningPanel';
+export type { RadarLearningPanelProps } from './RadarLearningPanel';

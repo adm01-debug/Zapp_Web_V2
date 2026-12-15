@@ -42,6 +42,8 @@ type Chamada = {
 };
 
 interface FakeConfig {
+  /** Código de erro de `mark_outbound_post_started` (undefined = sucesso). */
+  markErro?: string;
   /** Linha de `feature_flags` devolvida pela leitura da flag (ausente = null). */
   flag?: { enabled: boolean } | null;
   /** Erro devolvido pela leitura da flag. */
@@ -99,6 +101,11 @@ function fakeSupabase(chamadas: Chamada[], cfg: FakeConfig) {
         return { data: cfg.respostaExistente ? [{ id: "bot-msg-1" }] : [], error: null };
       case "away_messages":
         return { data: null, error: null }; // ausência desligada neste dublê
+      // IA-107: destino da transferência.
+      case "contacts":
+        return { data: { assigned_to: transferenciaAssumida ? "agent-9" : null, conversation_status: "open" }, error: null };
+      case "channel_routing_rules":
+        return { data: filaDaConexao ? [{ queue_id: filaDaConexao, channel_connection_id: null }] : [], error: null };
       case "talkx_optout_keywords":
         return { data: [], error: null };
       default:
@@ -159,6 +166,11 @@ function fakeSupabase(chamadas: Chamada[], cfg: FakeConfig) {
           };
         case "get_instance_token":
           return { data: "token-inst-bot", error: null };
+        case "mark_outbound_post_started":
+          if (cfg.markErro) return { data: null, error: { code: cfg.markErro, message: "falha do carimbo (fixture)" } };
+          return { data: true, error: null };
+        case "transfer_conversation":
+          return { data: "contact-1", error: null };
         case "complete_outbound_message":
           return { data: [{ id: "bot-msg-1" }], error: null };
         default:
@@ -191,6 +203,9 @@ let fetchCalls: Array<{ url: string; init: RequestInit }> = [];
 let assinaturaValida: boolean | null = null;
 let statusEdge = 200;
 let payloadEdge: Record<string, unknown> = { handled: true, response: "Resposta do bot." };
+/** IA-107 */
+let transferenciaAssumida = false;
+let filaDaConexao: string | null = null;
 
 async function hmacHex(corpo: string, segredo: string): Promise<string> {
   const chave = await crypto.subtle.importKey(
@@ -263,7 +278,12 @@ function chamadasEdge() {
 }
 
 function chamadasProvedor() {
-  return fetchCalls.filter((c) => !c.url.includes("/functions/v1/chatbot-l1"));
+  // O gate de pausa por conexão (SL-010 §2.3) lê `feature_flags` no PostgREST antes de
+  // responder: é leitura de BANCO, não envio ao provedor — não entra na conta de
+  // "1 POST ao provedor" (que é o `sendText` da instância Evolution).
+  return fetchCalls.filter((c) =>
+    !c.url.includes("/functions/v1/chatbot-l1") && !c.url.includes("/rest/v1/feature_flags")
+  );
 }
 
 function insertResposta(chamadas: Chamada[]) {
@@ -496,4 +516,149 @@ Deno.test("CHATBOT-L1: a flag lida é a chave de capacidade canônica da edge", 
   const ausente: Chamada[] = [];
   const semFlag = await readChatbotL1Flag(fakeSupabase(ausente, { flag: null }) as unknown as EvolutionDbClient);
   assertEquals(semFlag, false, "ausência da linha = desligado");
+});
+
+// P1-1 (auditoria Conversas 2026-11-13): carimbo PD-79 antes do POST também no chatbot L1.
+Deno.test("CHATBOT-L1: carimba mark_outbound_post_started antes do POST ao provedor", async () => {
+  resetOptOutKeywordCache();
+  instalarFetchFalso();
+  statusEdge = 200;
+  payloadEdge = { handled: true, response: "Resposta do bot." };
+  try {
+    prepararAmbiente();
+    const chamadas: Chamada[] = [];
+    await rodarRecebida(chamadas, { flag: { enabled: true }, fluxo: { id: "flow-1" } });
+    const carimbo = rpcs(chamadas, "mark_outbound_post_started");
+    assertEquals(carimbo.length, 1, "carimba 1x");
+    assertEquals(carimbo[0].args?.p_message_id, "bot-msg-1");
+    assertEquals(carimbo[0].args?.p_claim_token, "token-claim-bot");
+    assertEquals(chamadasProvedor().length, 1, "envia");
+  } finally {
+    restaurarFetch();
+  }
+});
+
+Deno.test("CHATBOT-L1: carimbo recusado NÃO chama o provedor e encerra a linha", async () => {
+  resetOptOutKeywordCache();
+  instalarFetchFalso();
+  statusEdge = 200;
+  payloadEdge = { handled: true, response: "Resposta do bot." };
+  try {
+    prepararAmbiente();
+    const chamadas: Chamada[] = [];
+    await rodarRecebida(chamadas, { flag: { enabled: true }, fluxo: { id: "flow-1" }, markErro: "P0001" });
+    assertEquals(chamadasProvedor().length, 0, "nada sai para o provedor");
+    assertEquals(rpcs(chamadas, "fail_outbound_message").length, 1, "linha terminal (nada saiu)");
+  } finally {
+    restaurarFetch();
+  }
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IA-107 — transferência real para humano
+//
+// Antes: o bot devolvia `transfer_to_human = true` e o webhook descartava — a
+// conversa seguia sem dono e o cliente ficava sem ninguém. Agora a recusa executa
+// a transferência pelo caminho oficial.
+// ─────────────────────────────────────────────────────────────────────────────
+
+function ultimaAtualizacaoConversa(chamadas: Chamada[]): Record<string, unknown> | null {
+  const ups = chamadas.filter((c) => c.tipo === "update" && c.tabela === "contacts");
+  return (ups.at(-1)?.values as Record<string, unknown>) ?? null;
+}
+
+Deno.test("IA-107: bot desiste com fila na regra de roteamento → transfer_conversation para a fila", async () => {
+  resetOptOutKeywordCache();
+  instalarFetchFalso();
+  statusEdge = 200;
+  payloadEdge = { handled: false, response: "", transfer_to_human: true, transfer_reason: "Pedido fora da base" };
+  transferenciaAssumida = false;
+  filaDaConexao = "fila-suporte";
+  try {
+    prepararAmbiente();
+    const chamadas: Chamada[] = [];
+    await rodarRecebida(chamadas, { flag: { enabled: true }, fluxo: { id: "flow-1" } });
+    const transferencias = rpcs(chamadas, "transfer_conversation");
+    assertEquals(transferencias.length, 1, "1 transferencia executada");
+    assertEquals(transferencias[0].args?.p_to_queue_id, "fila-suporte", "vai para a fila da regra");
+    assertEquals(transferencias[0].args?.p_note, "Pedido fora da base", "motivo do bot vai para o evento");
+    assertEquals(chamadasProvedor().length, 0, "sem resposta do bot nada sai para o provedor");
+  } finally {
+    restaurarFetch();
+    filaDaConexao = null;
+  }
+});
+
+Deno.test("IA-107: sem regra de fila a conversa volta para a espera sem dono (open)", async () => {
+  resetOptOutKeywordCache();
+  instalarFetchFalso();
+  statusEdge = 200;
+  payloadEdge = { handled: false, response: "", transfer_to_human: true };
+  transferenciaAssumida = false;
+  filaDaConexao = null;
+  try {
+    prepararAmbiente();
+    const chamadas: Chamada[] = [];
+    await rodarRecebida(chamadas, { flag: { enabled: true }, fluxo: { id: "flow-1" } });
+    assertEquals(rpcs(chamadas, "transfer_conversation").length, 0, "sem fila nao ha transferencia por fila");
+    assertEquals(ultimaAtualizacaoConversa(chamadas), { conversation_status: "open" }, "conversa volta para a espera");
+  } finally {
+    restaurarFetch();
+  }
+});
+
+Deno.test("IA-107: resposta do bot + transferencia — cliente recebe o texto E a conversa entra na espera", async () => {
+  resetOptOutKeywordCache();
+  instalarFetchFalso();
+  statusEdge = 200;
+  payloadEdge = { handled: true, response: "Vou te passar para um atendente.", transfer_to_human: true };
+  transferenciaAssumida = false;
+  filaDaConexao = null;
+  try {
+    prepararAmbiente();
+    const chamadas: Chamada[] = [];
+    await rodarRecebida(chamadas, { flag: { enabled: true }, fluxo: { id: "flow-1" } });
+    assertEquals(ultimaAtualizacaoConversa(chamadas), { conversation_status: "open" }, "transferencia executada");
+    assertEquals(chamadasProvedor().length, 1, "a fala de transferencia chega ao cliente");
+  } finally {
+    restaurarFetch();
+  }
+});
+
+Deno.test("IA-107: conversa ja assumida por atendente nao e puxada de volta", async () => {
+  resetOptOutKeywordCache();
+  instalarFetchFalso();
+  statusEdge = 200;
+  payloadEdge = { handled: false, response: "", transfer_to_human: true };
+  transferenciaAssumida = true;
+  filaDaConexao = "fila-suporte";
+  try {
+    prepararAmbiente();
+    const chamadas: Chamada[] = [];
+    await rodarRecebida(chamadas, { flag: { enabled: true }, fluxo: { id: "flow-1" } });
+    assertEquals(rpcs(chamadas, "transfer_conversation").length, 0, "nada de transferir por cima");
+    assertEquals(ultimaAtualizacaoConversa(chamadas), null, "nem mexe no status da conversa");
+  } finally {
+    restaurarFetch();
+    transferenciaAssumida = false;
+    filaDaConexao = null;
+  }
+});
+
+Deno.test("IA-107: resposta normal (sem transferencia) nao toca em contatos nem em transfer_conversation", async () => {
+  resetOptOutKeywordCache();
+  instalarFetchFalso();
+  statusEdge = 200;
+  payloadEdge = { handled: true, response: "Resposta do bot.", transfer_to_human: false };
+  transferenciaAssumida = false;
+  filaDaConexao = null;
+  try {
+    prepararAmbiente();
+    const chamadas: Chamada[] = [];
+    await rodarRecebida(chamadas, { flag: { enabled: true }, fluxo: { id: "flow-1" } });
+    assertEquals(rpcs(chamadas, "transfer_conversation").length, 0, "sem transferencia");
+    assertEquals(ultimaAtualizacaoConversa(chamadas), null, "contato intocado");
+  } finally {
+    restaurarFetch();
+  }
 });

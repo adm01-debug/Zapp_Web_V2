@@ -9,6 +9,7 @@ import { ConversationHeatmap } from './ConversationHeatmap';
 import { PeriodComparison } from './PeriodComparison';
 import { DemandForecast } from './DemandForecast';
 import { AbandonmentRate } from './AbandonmentRate';
+import { ScheduledReportsManager } from './ScheduledReportsManager';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { motion } from 'framer-motion';
@@ -22,9 +23,11 @@ import {
 import {
   BarChart3, TrendingUp, Users, MessageSquare, Tag, Calendar,
   ArrowUpRight, ArrowDownRight, Clock, GitCompare, Flame, GitPullRequest,
-  UserX, Gauge,
+  UserX, Gauge, Mail, Download,
 } from 'lucide-react';
 import { format } from 'date-fns';
+import { baixarCsv } from '@/utils/csvExport';
+import { Button } from '@/components/ui/button';
 
 const PERIOD_OPTIONS = [
   { value: '7', label: 'Últimos 7 dias' },
@@ -72,6 +75,19 @@ export function AdvancedReportsView() {
               {PERIOD_OPTIONS.map(opt => <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>)}
             </SelectContent>
           </Select>
+          {/* L-03: `getExportData()` era montado pelo hook e nunca consumido — o
+              relatório não saía do app. Exporta só contagem por dia (sem dado pessoal). */}
+          <Button
+            variant="outline"
+            size="sm"
+            className="gap-2"
+            onClick={() => baixarCsv(getExportData())}
+            disabled={isLoading || isError || chartData.daily.length === 0}
+            aria-label="Exportar relatório em CSV"
+          >
+            <Download className="w-4 h-4" />
+            Exportar CSV
+          </Button>
           <Select value={selectedAgent} onValueChange={setSelectedAgent}>
             <SelectTrigger aria-label="Agente" className="w-40"><Users className="w-4 h-4 mr-2" /><SelectValue placeholder="Agente" /></SelectTrigger>
             <SelectContent>
@@ -137,7 +153,7 @@ export function AdvancedReportsView() {
 
       {/* Charts */}
       <Tabs defaultValue="messages" className="space-y-4">
-        <TabsList className="grid w-full max-w-3xl grid-cols-7">
+        <TabsList className="grid w-full max-w-4xl grid-cols-8">
           <TabsTrigger value="messages" className="gap-2"><MessageSquare className="w-4 h-4" />Mensagens</TabsTrigger>
           <TabsTrigger value="agents" className="gap-2"><Users className="w-4 h-4" />Agentes</TabsTrigger>
           <TabsTrigger value="contacts" className="gap-2"><Tag className="w-4 h-4" />Contatos</TabsTrigger>
@@ -145,6 +161,7 @@ export function AdvancedReportsView() {
           <TabsTrigger value="comparison" className="gap-2"><GitPullRequest className="w-4 h-4" />Comparativo</TabsTrigger>
           <TabsTrigger value="forecast" className="gap-2"><Gauge className="w-4 h-4" />Previsão</TabsTrigger>
           <TabsTrigger value="abandonment" className="gap-2"><UserX className="w-4 h-4" />Abandono</TabsTrigger>
+          <TabsTrigger value="schedules" className="gap-2"><Mail className="w-4 h-4" />Agendados</TabsTrigger>
         </TabsList>
 
         <TabsContent value="messages" className="space-y-4">
@@ -188,6 +205,13 @@ export function AdvancedReportsView() {
 
         <TabsContent value="abandonment" className="space-y-4">
           <AbandonmentRate />
+        </TabsContent>
+
+        {/* RES-limpeza: esta tela existia pronta (CRUD completo, chips de destinatário,
+            editar e "enviar agora") mas nenhuma rota a montava — o gerenciador de
+            relatórios agendados só aparecia dentro do card do Dashboard. */}
+        <TabsContent value="schedules" className="space-y-4">
+          <ScheduledReportsManager />
         </TabsContent>
       </Tabs>
     </div>

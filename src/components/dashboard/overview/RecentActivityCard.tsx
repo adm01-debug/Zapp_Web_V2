@@ -2,6 +2,7 @@ import { History } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { DashboardCard, SectionHeader, VerTodasButton } from './DashboardCard';
+import { OwnPeriodBadge } from './OwnPeriodBadge';
 import { getInitials, getAvatarColor } from '@/lib/avatar-colors';
 import { navigateToView } from '@/hooks/system/useNavigationHistory';
 import type { ConversationEventItem } from '@/hooks/dashboard/useRecentConversationEvents';
@@ -17,6 +18,7 @@ export function RecentActivityCard({ items }: RecentActivityCardProps) {
       <SectionHeader
         icon={History}
         title="Atividade Recente"
+        badge={<OwnPeriodBadge label="Fora do filtro" detail="Não segue o período nem a fila/agente do topo: mostra os eventos mais recentes." />}
         tileSize={44}
         right={<VerTodasButton onClick={() => navigateToView('audit-logs')} />}
       />

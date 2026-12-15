@@ -34,8 +34,12 @@ const ANON_KEY = 'anon-key-de-teste';
 const USER_TOKEN = 'jwt-do-chamador-de-teste';
 const ENDPOINT = `${ORIGIN}/storage/v1/object/${BUCKET}/${PATH}`;
 
-/** Bytes "de imagem" (assinatura RIFF/WEBP + resto) para conferir o base64. */
-const IMAGE_BYTES = new Uint8Array([0x52, 0x49, 0x46, 0x46, 0x00, 0x01, 0x02, 0xff, 0xfe, 0x7f]);
+/** Bytes "de imagem" (assinatura RIFF/WEBP real — IA-133: os bytes decidem o tipo). */
+const IMAGE_BYTES = new Uint8Array([
+  0x52, 0x49, 0x46, 0x46, 0x00, 0x01, 0x02, 0xff, 0x57, 0x45, 0x42, 0x50, 0xfe, 0x7f,
+]);
+/** Assinatura PNG real. */
+const PNG_BYTES = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x01]);
 const IMAGE_BASE64 = Buffer.from(IMAGE_BYTES).toString('base64');
 
 const MIB = 1024 * 1024;
@@ -115,7 +119,7 @@ describe('toInlineImage — caminho autenticado do Storage', () => {
 
   it('normaliza o mime com parâmetros do content-type', async () => {
     fetchMock.mockResolvedValue(
-      storageResponse(IMAGE_BYTES, { contentType: 'IMAGE/PNG; charset=binary' }),
+      storageResponse(PNG_BYTES, { contentType: 'IMAGE/PNG; charset=binary' }),
     );
 
     const result = await toInlineImage(PUBLIC_URL, { storageIdentity: { kind: 'service' } });
@@ -222,9 +226,9 @@ describe('toInlineImage — limite de 4 MiB (obrigatório pela decisão)', () =>
   });
 
   it('aceita exatamente o limite (4 MiB) e devolve os bytes medidos', async () => {
-    fetchMock.mockResolvedValue(
-      storageResponse(new Uint8Array(MAX_INLINE_IMAGE_BYTES), { contentType: 'image/webp' }),
-    );
+    const noLimite = new Uint8Array(MAX_INLINE_IMAGE_BYTES);
+    noLimite.set(IMAGE_BYTES, 0);
+    fetchMock.mockResolvedValue(storageResponse(noLimite, { contentType: 'image/webp' }));
 
     const result = await toInlineImage(PUBLIC_URL, { storageIdentity: { kind: 'service' } });
 
@@ -382,15 +386,27 @@ describe('toInlineImage — erros tipados do Storage', () => {
 
 describe('toInlineImage — data URL já pronta (sem rede)', () => {
   it('devolve a data URL como está, sem nenhuma chamada de fetch', async () => {
-    const dataUrl = `data:image/png;base64,${Buffer.from([1, 2, 3, 4, 5]).toString('base64')}`;
+    const dataUrl = `data:image/png;base64,${Buffer.from(PNG_BYTES).toString('base64')}`;
 
     const result = await toInlineImage(dataUrl);
 
     expect(result.dataUrl).toBe(dataUrl);
     expect(result.mime).toBe('image/png');
-    expect(result.bytes).toBe(5);
+    expect(result.bytes).toBe(PNG_BYTES.byteLength);
     expect(result.bucket).toBeNull();
     expect(result.path).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('data URL percent-encoded: cada %XX é um byte (PNG com %89 não vira MISMATCH)', async () => {
+    const payload = Array.from(PNG_BYTES, (b) => `%${b.toString(16).padStart(2, '0').toUpperCase()}`).join('');
+    const dataUrl = `data:image/png,${payload}`;
+
+    const result = await toInlineImage(dataUrl);
+
+    expect(result.mime).toBe('image/png');
+    expect(result.bytes).toBe(PNG_BYTES.byteLength);
+    expect(result.dataUrl).toBe(dataUrl);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -506,5 +522,63 @@ describe('toInlineImage — storageIdentity (R2-INF-022: download privado sob a 
     const headers = init.headers as Record<string, string>;
     expect(headers.apikey).toBe(SERVICE_KEY);
     expect(headers.Authorization).toBe(`Bearer ${SERVICE_KEY}`);
+  });
+});
+
+describe('toInlineImage — IA-133: os bytes decidem o tipo', () => {
+  it('SVG/HTML servido como image/png vira IMAGE_CONTENT_MISMATCH (415)', async () => {
+    fetchMock.mockResolvedValue(
+      storageResponse('<svg xmlns="http://www.w3.org/2000/svg"><script>x()</script></svg>', {
+        contentType: 'image/png',
+      }),
+    );
+
+    const error = await errorFrom(toInlineImage(PUBLIC_URL, { storageIdentity: { kind: 'service' } }));
+
+    expect(error.code).toBe('IMAGE_CONTENT_MISMATCH');
+    expect(error.status).toBe(415);
+    expect(error.contentType).toBe('image/png');
+  });
+
+  it('content-type image/svg+xml é recusado antes de ler o corpo (IMAGE_TYPE_INVALID)', async () => {
+    fetchMock.mockResolvedValue(storageResponse('<svg/>', { contentType: 'image/svg+xml' }));
+
+    const error = await errorFrom(toInlineImage(PUBLIC_URL, { storageIdentity: { kind: 'service' } }));
+
+    expect(error.code).toBe('IMAGE_TYPE_INVALID');
+  });
+
+  it('JPEG real gravado como image/png vai com o mime dos bytes (não perde a imagem)', async () => {
+    const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10]);
+    fetchMock.mockResolvedValue(storageResponse(jpeg, { contentType: 'image/png' }));
+
+    const result = await toInlineImage(PUBLIC_URL, { storageIdentity: { kind: 'service' } });
+
+    expect(result.mime).toBe('image/jpeg');
+    expect(result.dataUrl).toBe(`data:image/jpeg;base64,${Buffer.from(jpeg).toString('base64')}`);
+  });
+
+  it('data:image/svg+xml é IMAGE_TYPE_INVALID sem rede', async () => {
+    const error = await errorFrom(toInlineImage('data:image/svg+xml;base64,PHN2Zy8+'));
+
+    expect(error.code).toBe('IMAGE_TYPE_INVALID');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('data URL image/png com bytes que não são imagem é IMAGE_CONTENT_MISMATCH', async () => {
+    const dataUrl = `data:image/png;base64,${Buffer.from('<html>oi</html>').toString('base64')}`;
+
+    const error = await errorFrom(toInlineImage(dataUrl));
+
+    expect(error.code).toBe('IMAGE_CONTENT_MISMATCH');
+  });
+
+  it('data URL com mime trocado (WEBP declarado como png) sai com o mime real', async () => {
+    const dataUrl = `data:image/png;base64,${IMAGE_BASE64}`;
+
+    const result = await toInlineImage(dataUrl);
+
+    expect(result.mime).toBe('image/webp');
+    expect(result.dataUrl).toBe(`data:image/webp;base64,${IMAGE_BASE64}`);
   });
 });

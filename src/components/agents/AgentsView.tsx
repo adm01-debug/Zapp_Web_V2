@@ -7,8 +7,7 @@ import { InviteAgentDialog } from '@/components/agents/InviteAgentDialog';
 import { ConfigurePermissionsDialog } from '@/components/agents/ConfigurePermissionsDialog';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { useAgents } from '@/hooks/crm/useAgents';
-import { useAgentPendingCounts } from '@/hooks/agents/useAgentPendingCounts';
-import { useAgentRecentSends } from '@/hooks/agents/useAgentRecentSends';
+import { useAgentWorkload } from '@/hooks/agents/useAgentWorkload';
 import { useConnectionsHealth } from '@/hooks/connections/useConnectionsHealth';
 import { ConnectionsHeader } from '@/components/agents/ConnectionsHeader';
 import { FloatingParticles } from '@/components/dashboard/FloatingParticles';
@@ -30,14 +29,15 @@ import {
   SendHorizontal,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { describeAccessError } from '@/lib/rlsError';
 import { getAvatarColor, getInitials } from '@/lib/avatar-colors';
 
 export function AgentsView() {
   const { agents, stats, isLoading, refetch } = useAgents();
-  // Carga de cada atendente (pendentes + último envio) numa consulta agregada para TODA a
-  // equipe — nunca uma consulta por atendente. O supervisor vê a sobrecarga sem procurar.
-  const { pendingCounts, isLoading: pendingLoading, error: pendingError, refetch: refetchPending } = useAgentPendingCounts();
-  const { recentSends, isLoading: sendsLoading, error: sendsError, refetch: refetchSends } = useAgentRecentSends();
+  // Carga de cada atendente (pendentes + último envio) agregada NO BANCO pela RPC
+  // `agent_workload()`: uma linha por atendente para TODA a equipe, nunca uma consulta
+  // por atendente nem milhares de contatos e mensagens baixados para contar aqui.
+  const { workload, isLoading: workloadLoading, error: workloadError, refetch: refetchWorkload } = useAgentWorkload();
   // Saúde das conexões do WhatsApp: mesma fonte da tela de Conexões (store global,
   // uma única inscrição de realtime compartilhada), para o supervisor ver de relance
   // se alguma instância caiu.
@@ -55,16 +55,15 @@ export function AgentsView() {
         (agent.email?.toLowerCase().includes(search.toLowerCase()) ?? false)
       )
       .sort((a, b) =>
-        (pendingCounts[b.id] ?? 0) - (pendingCounts[a.id] ?? 0) ||
+        (workload[b.id]?.waiting_chats ?? 0) - (workload[a.id]?.waiting_chats ?? 0) ||
         a.name.localeCompare(b.name, 'pt-BR')
       ),
-    [agents, pendingCounts, search]
+    [agents, workload, search]
   );
 
   const handleRefresh = () => {
     refetch();
-    refetchPending();
-    refetchSends();
+    refetchWorkload();
     refreshConnections();
   };
 
@@ -75,7 +74,7 @@ export function AgentsView() {
     { label: 'Chats Ativos', value: stats.totalActiveChats ?? '—', color: undefined as string | undefined, icon: MessageSquare as React.ElementType },
   ];
 
-  if (isLoading || pendingLoading || sendsLoading) {
+  if (isLoading || workloadLoading) {
     return (
       <div className="space-y-6 relative bg-background w-full min-w-0">
         <AuroraBorealis />
@@ -197,8 +196,8 @@ export function AgentsView() {
             const maxChats = agent.max_chats || 5;
             // Capacidade indisponível (leitura falhou) não vira "0/5": mostra '—'.
             const capacityPercent = agent.activeChats === null ? null : (agent.activeChats / maxChats) * 100;
-            const pending = pendingCounts[agent.id] ?? 0;
-            const lastSend = recentSends[agent.id] ?? null;
+            const pending = workload[agent.id]?.waiting_chats ?? 0;
+            const lastSend = workload[agent.id]?.last_send_at ?? null;
 
             return (
               <StaggeredItem key={agent.id}>
@@ -269,10 +268,10 @@ export function AgentsView() {
                           Pendentes
                         </span>
                         <span
-                          className={cn('font-medium', pending > 0 && !pendingError ? 'text-warning' : 'text-muted-foreground')}
-                          title={pendingError ? 'Não foi possível carregar as pendências' : undefined}
+                          className={cn('font-medium', pending > 0 && !workloadError ? 'text-warning' : 'text-muted-foreground')}
+                          title={workloadError ? describeAccessError(workloadError) : undefined}
                         >
-                          {pendingError ? '—' : `${pending} ${pending === 1 ? 'conversa' : 'conversas'}`}
+                          {workloadError ? '—' : `${pending} ${pending === 1 ? 'conversa' : 'conversas'}`}
                         </span>
                       </div>
                       <div className="flex items-center justify-between">
@@ -283,14 +282,14 @@ export function AgentsView() {
                         <span
                           className="font-medium text-foreground"
                           title={
-                            sendsError
-                              ? 'Não foi possível carregar os envios'
+                            workloadError
+                              ? describeAccessError(workloadError)
                               : lastSend
                                 ? new Date(lastSend).toLocaleString('pt-BR')
                                 : undefined
                           }
                         >
-                          {sendsError
+                          {workloadError
                             ? '—'
                             : lastSend
                               ? formatDistanceToNow(new Date(lastSend), { addSuffix: true, locale: ptBR })

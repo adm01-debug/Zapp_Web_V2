@@ -48,7 +48,6 @@ vi.mock('@/hooks/system/useUserRole', () => ({
     permissions: ['multiplix.dispatch.create'],
     isAdmin: false,
     isSupervisor: true,
-    isSpecialAgent: false,
     hasRole: (r: string) => r === 'supervisor',
     loading: false,
     permissionsLoading: false,
@@ -56,7 +55,7 @@ vi.mock('@/hooks/system/useUserRole', () => ({
   }),
 }));
 
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItemsBadge: () => 0,
   useMyWorkItemsBadgeInfo: () => ({ count: 0, hasOverdue: false }),
 }));

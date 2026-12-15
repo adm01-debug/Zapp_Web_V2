@@ -210,4 +210,39 @@ describe('UniversityHelp — anúncio de carregamento e erro', () => {
     expect(alert).toHaveTextContent('Erro ao gerar resposta');
     expect(alert).toHaveTextContent('Falha ao consultar a IA');
   });
+
+  // IA-144 — atalho Ctrl/⌘+Enter limitado à ferramenta ativa.
+  it('Ctrl+Enter fora do painel (ex.: campo de notas) não dispara a geração', () => {
+    const generateResponse = vi.fn();
+    universityHelp.value = baseProps({ selectedIds: new Set(['m1']), generateResponse });
+    render(
+      <>
+        <textarea aria-label="notas" />
+        <div role="dialog" tabIndex={-1}>
+          <UniversityHelp contactId="c1" messages={[]} />
+        </div>
+      </>,
+    );
+
+    fireEvent.keyDown(screen.getByLabelText('notas'), { key: 'Enter', ctrlKey: true });
+    fireEvent.keyDown(document.body, { key: 'Enter', ctrlKey: true });
+    expect(generateResponse).not.toHaveBeenCalled();
+  });
+
+  it('Ctrl+Enter com o foco no dialog ou dentro do painel dispara a geração', () => {
+    const generateResponse = vi.fn();
+    universityHelp.value = baseProps({ selectedIds: new Set(['m1']), generateResponse });
+    render(
+      <div role="dialog" tabIndex={-1}>
+        <UniversityHelp contactId="c1" messages={[]} />
+      </div>,
+    );
+
+    // Foco inicial do ToolPanel fica no próprio container do dialog.
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Enter', ctrlKey: true });
+    expect(generateResponse).toHaveBeenCalledTimes(1);
+
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Só cliente' }), { key: 'Enter', metaKey: true });
+    expect(generateResponse).toHaveBeenCalledTimes(2);
+  });
 });

@@ -3,10 +3,10 @@ import { render, screen, fireEvent, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { TasksTab } from '../TasksTab';
-import type { WorkItem, WorkItemStatus } from '@/hooks/tasks/workItem.types';
+import type { WorkItem, WorkItemStatus } from '@/integrations/promo-tarefas';
 
 const mockUseMyWorkItems = vi.fn();
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({ useMyWorkItems: (...a: unknown[]) => mockUseMyWorkItems(...a) }));
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({ useMyWorkItems: (...a: unknown[]) => mockUseMyWorkItems(...a) }));
 vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ profile: { id: 'me', name: 'Agente' } }) }));
 
 function makeItem(id: string, status: WorkItemStatus, title: string, extra: Partial<WorkItem> = {}): WorkItem {

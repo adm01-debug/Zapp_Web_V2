@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Plus, Bookmark, Star, StarOff, Pencil, Trash2, Zap, BarChart3, X, MoreVertical, Users, Shield, Check, Database, Search,
-  Archive, AlertTriangle, PowerOff, Tag, RefreshCw, LayoutList, LayoutGrid,
+  Archive, AlertTriangle, PowerOff, Tag, RefreshCw, LayoutList, LayoutGrid, RotateCcw, FileClock,
 } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
@@ -10,8 +10,17 @@ import { DashboardKpiCard, type KpiDelta } from '@/components/dashboard/overview
 import { cn } from '@/lib/utils';
 import { useTalkXSegments, emptyRules, RULE_FIELDS, RULE_OPS, useAudienceEstimate, countAudience, DEFAULT_SEGMENT_LIBRARY_FILTERS, SEGMENT_LIBRARY_PAGE_SIZE_DEFAULT, SEGMENT_LIBRARY_OWNER_NONE, parseSegmentLibraryFilters, readSegmentLibraryPageSize, readSegmentLibraryPageSizeFromUrl, saveSegmentLibraryPageSize, syncSegmentLibraryUrl, clearSegmentLibraryUrl, type SegmentRule, type SegmentLibraryFilters, type TalkXSegment, type TalkXSegmentLibraryStats, type TalkXSegmentLibraryMonth, type TalkXSegmentBulkAction, type TalkXSegmentBulkResult } from '@/hooks/integrations/useTalkXSegments';
 import { RailCard, MetaRow, TalkXEmptyState, TalkXSkeletonRows, FilterBarV2, TalkXPagination, Th, Td, KpiCardSkeleton, TalkXConfirmDialog, TalkXBulkBar, fmtInt, fmtDateTime, fmtAgo } from './talkxShared';
-import { TalkXQueryBoundary } from './kit/states';
+import { TalkXCrmUnavailableState, TalkXQueryBoundary } from './kit/states';
+import { ServiceStatusSheet } from './kit/ServiceStatusSheet';
+import { useTalkXServiceStatus } from '@/hooks/integrations/useTalkXServiceStatus';
 import { TalkXSegmentBuilder } from './segments/TalkXSegmentBuilder';
+import { SegmentTagsBlock } from './segments/SegmentTagsBlock';
+import { SegmentVersionsBlock } from './segments/SegmentVersionsBlock';
+import { SegmentCountTrendBlock } from './segments/SegmentCountTrendBlock';
+import { useSegmentCountTrend } from '@/hooks/integrations/useTalkXSegmentCountHistory';
+import type { TalkXSegmentVersion } from '@/hooks/integrations/useTalkXSegmentVersions';
+import { SegmentAudienceTabs } from './segments/SegmentAudienceTabs';
+import { openContactChat } from '@/lib/openContactChat';
 import { SegmentSideList } from './segments/SegmentSideList';
 import type { SegmentBuilderContent } from './segments/segmentBuilderReducer';
 import { validateSegmentRules } from './segments/segmentValidation';
@@ -28,6 +37,8 @@ interface EditingSeed extends SegmentBuilderContent { id: string | null }
 export function TalkXSegments({ onUseCampaign }: Props) {
   const {
     segments, isLoading, isError, error, refetch, createSegment, updateSegment, deleteSegment,
+    // X101 — ciclo de vida: rascunho, publicação versionada, descarte e arquivo.
+    saveSegmentDraft, publishSegment, discardSegmentDraft, archiveSegment, restoreSegment,
     libraryStats = null, libraryStatsLoading = false, libraryStatsError = null, refetchLibraryStats = () => {},
     // X114 — seleção/ações em massa. Defaults só para os mocks de tela que
     // injetam um hook mínimo: o hook real sempre devolve os seis.
@@ -35,6 +46,11 @@ export function TalkXSegments({ onUseCampaign }: Props) {
     selectedIds = [], toggleSelect = () => {}, selectAll = () => {}, clearSelection = () => {}, runBulkAction = async () => [], isBulkRunning = false,
     refreshEstimates = { mutate: (_: TalkXSegment[]) => {} },
   } = useTalkXSegments();
+  // X048 — sinal do CRM 360 para os segmentos de origem CRM 360°. Só `false`
+  // (o CRM não respondeu) mostra o aviso; checando ou sem sinal (`null`) não acusa.
+  const serviceStatus = useTalkXServiceStatus({ crm: true });
+  const crmUnavailable = serviceStatus.crm?.available === false;
+  const [serviceStatusOpen, setServiceStatusOpen] = useState(false);
   const [bulkResult, setBulkResult] = useState<TalkXSegmentBulkResult[] | null>(null);
   const [bulkTag, setBulkTag] = useState('');
   // X115 — o recorte da biblioteca (busca, origem, status, proprietário e página) vive
@@ -55,7 +71,14 @@ export function TalkXSegments({ onUseCampaign }: Props) {
   const [saving, setSaving] = useState(false);
   // X112 — alternância lista/grade da biblioteca de segmentos.
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
-  const selectedRowRef = useRef<HTMLTableRowElement | null>(null);
+  // Volta o foco para onde o usuário clicou ao fechar o painel. Vale para a linha
+  // da tabela E para o cartão da grade (só um dos dois está em tela por vez), por
+  // isso HTMLElement: com HTMLTableRowElement o cartão não podia registrar o ref e
+  // o Esc na grade largava o foco no <body>.
+  const selectedRowRef = useRef<HTMLElement | null>(null);
+  // Ref de callback (e não o objeto direto) porque o mesmo alvo é um <tr> na lista
+  // e uma <div> na grade — só um está em tela por vez.
+  const bindSelectedRow = useCallback((el: HTMLElement | null) => { selectedRowRef.current = el; }, []);
   // TL-134: gaveta "Meus segmentos" (<xl) e guarda de edição suja do construtor
   // (o construtor registra a guarda via onGuardChange a cada render).
   const [sideListOpen, setSideListOpen] = useState(false);
@@ -100,7 +123,7 @@ export function TalkXSegments({ onUseCampaign }: Props) {
   useEffect(() => {
     if (!selected || activeEditing) return;
     const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !e.defaultPrevented) closePanel(); // eslint-disable-line local/no-secret-compare
+      if (e.key === 'Escape' && !e.defaultPrevented) closePanel();
     };
     document.addEventListener('keydown', handler);
     return () => document.removeEventListener('keydown', handler);
@@ -197,6 +220,11 @@ export function TalkXSegments({ onUseCampaign }: Props) {
   useEffect(() => {
     const listIds = new Set(segments.map((s) => s.id));
     segments.forEach((s) => seenInListRef.current.add(s.id));
+    // O painel de detalhe lê `selected`, que é uma cópia da linha: se o segmento
+    // saiu da lista (apagado aqui, em outra aba ou por ação em massa) o painel
+    // continuava aberto mostrando dados que já não existem, com os botões Editar /
+    // Usar em campanha apontando para um id morto.
+    if (selected && seenInListRef.current.has(selected.id) && !listIds.has(selected.id)) setSelected(null);
     const ghosts = selectedIds.filter((id) => seenInListRef.current.has(id) && !listIds.has(id));
     if (ghosts.length === 0) return;
     const stillAlive = selectedIds.filter((id) => listIds.has(id));
@@ -261,7 +289,7 @@ export function TalkXSegments({ onUseCampaign }: Props) {
   useEffect(() => {
     if (!activeEditing) return;
     const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !e.defaultPrevented) { // eslint-disable-line local/no-secret-compare
+      if (e.key === 'Escape' && !e.defaultPrevented) {
         const guard = builderGuardRef.current;
         if (guard) { guard(closeBuilder); } else { closeBuilder(); }
       }
@@ -270,37 +298,147 @@ export function TalkXSegments({ onUseCampaign }: Props) {
     return () => document.removeEventListener('keydown', handler);
   }, [activeEditing, closeBuilder]);
 
-  const save = async (draft: SegmentBuilderContent) => {
-    if (saving) return;
-    if (!draft.name.trim()) return;
+  /** Confere o rascunho antes de qualquer escrita; devolve `false` quando recusado. */
+  const draftValido = (draft: SegmentBuilderContent) => {
+    if (!draft.name.trim()) return false;
     // Uma condição em branco não pode ir para o banco: recusa com o número exato
     // do que falta em vez de deixar o botão sem efeito e sem aviso.
     const rulesError = validateSegmentRules(draft.rules);
     if (rulesError) {
       toast.error(rulesError);
-      return;
+      return false;
     }
+    return true;
+  };
+
+  /**
+   * X101 — salvar rascunho: grava `draft_rules` sem mexer nas regras publicadas.
+   * Segmento novo nasce com status `draft` e não entra em campanha até ser publicado.
+   */
+  const saveDraft = async (draft: SegmentBuilderContent) => {
+    if (saving) return;
+    if (!draftValido(draft)) return;
     setSaving(true);
     try {
-      const count = await countAudience(draft.rules);
-      const currentId = activeEditing?.id ?? null;
-      if (currentId) {
+      const current = activeEditing?.id ? segments.find((s) => s.id === activeEditing.id) : null;
+      const payload = await saveSegmentDraft.mutateAsync({
+        id: current?.id ?? null,
+        expectedRevision: current?.revision ?? null,
+        draft: {
+          name: draft.name,
+          description: draft.description || null,
+          rules: draft.rules,
+        },
+      });
+      // O segmento novo só existe agora no banco: guardar o id no rascunho aberto
+      // evita que o próximo "Salvar rascunho" crie uma segunda linha.
+      if (!current) setEditing((prev) => (prev ? { ...prev, id: payload.id } : prev));
+      const linha = segments.find((s) => s.id === payload.id);
+      // `updated_at` novo: o rail escolhe entre a cópia em tela e a da lista pelo
+      // carimbo, e o servidor acabou de gravar — sem isto o detalhe reabriria velho.
+      if (linha) setSelected({
+        ...linha,
+        updated_at: new Date().toISOString(),
+        revision: payload.revision,
+        status: payload.status as TalkXSegment['status'],
+        draft_saved_at: payload.draft_saved_at,
+      });
+      closeBuilder();
+    } catch (e) {
+      toast.error(`Erro ao salvar rascunho: ${e instanceof Error ? e.message : String(e)}`);
+    } finally { setSaving(false); }
+  };
+
+  /**
+   * X101 — publicar: a regra sai do rascunho para o ar numa transação, com revisão
+   * nova, contagem de público pelo motor e uma versão no histórico. Sem mudança de
+   * regra (só nome/descrição do cartão) não há o que publicar: atualiza o rótulo
+   * direto, sem inventar revisão.
+   */
+  const save = async (draft: SegmentBuilderContent) => {
+    if (saving) return;
+    if (!draftValido(draft)) return;
+    setSaving(true);
+    try {
+      const current = activeEditing?.id ? segments.find((s) => s.id === activeEditing.id) : null;
+      const regraMudou = !current || JSON.stringify(current.rules ?? {}) !== JSON.stringify(draft.rules);
+      if (current && !regraMudou) {
         // O rail de detalhe lê `selected`: guardar a linha devolvida pelo banco
         // evita mostrar — e reabrir no construtor — a cópia que estava em tela
         // antes de salvar.
-        const saved = await updateSegment.mutateAsync({ id: currentId, name: draft.name, description: draft.description || null, rules: draft.rules, estimated_count: count });
+        const saved = await updateSegment.mutateAsync({ id: current.id, name: draft.name, description: draft.description || null });
         setSelected(saved);
-      } else {
-        await createSegment.mutateAsync({ name: draft.name, description: draft.description || null, rules: draft.rules, estimated_count: count });
+        closeBuilder();
+        return;
       }
+      const rascunho = await saveSegmentDraft.mutateAsync({
+        id: current?.id ?? null,
+        expectedRevision: current?.revision ?? null,
+        draft: { name: draft.name, description: draft.description || null, rules: draft.rules },
+      });
+      await publishSegment.mutateAsync({
+        id: rascunho.id,
+        expectedRevision: rascunho.revision,
+        note: current ? `Publicado pela biblioteca em ${new Date().toLocaleString('pt-BR')}` : 'Primeira publicação',
+      });
+      const linha = segments.find((s) => s.id === rascunho.id);
+      if (linha) setSelected({
+        ...linha,
+        updated_at: new Date().toISOString(),
+        revision: rascunho.revision + 1,
+        name: draft.name,
+        description: draft.description || null,
+        rules: draft.rules,
+        draft_saved_at: null,
+      });
       closeBuilder();
     } catch (e) {
-      // Erro real do banco (RLS, rede) precisa chegar ao usuário.
-      toast.error(`Erro ao salvar segmento: ${e instanceof Error ? e.message : String(e)}`);
+      // Erro real do banco (RLS, rede, guarda) precisa chegar ao usuário.
+      toast.error(`Erro ao publicar segmento: ${e instanceof Error ? e.message : String(e)}`);
     } finally { setSaving(false); }
   };
 
   const toggleFav = async (s: TalkXSegment) => { await updateSegment.mutateAsync({ id: s.id, is_favorite: !s.is_favorite }); };
+
+  // X101 — arquivar/restaurar/descartar rascunho: sempre pela RPC. A guarda de uso
+  // roda no servidor e o erro volta traduzido com o nome da campanha que bloqueia.
+  const fecharSeSelecionado = (id: string) => {
+    if (selected?.id === id) setSelected(null);
+  };
+  const arquivarSegmento = (s: TalkXSegment) => {
+    archiveSegment.mutate(s.id, { onSuccess: () => fecharSeSelecionado(s.id) });
+  };
+  const restaurarSegmento = (s: TalkXSegment) => {
+    restoreSegment.mutate(s.id, { onSuccess: () => fecharSeSelecionado(s.id) });
+  };
+  const descartarRascunho = (s: TalkXSegment) => {
+    discardSegmentDraft.mutate(s.id, { onSuccess: () => fecharSeSelecionado(s.id) });
+  };
+
+  /**
+   * X110 — carregar uma revisão antiga como rascunho. Não publica: a regra antiga
+   * só entra no ar quando o operador mandar publicar, e a revisão esperada é a de
+   * hoje — quem publicou no meio faz isto voltar `stale_segment` em vez de sobrescrever.
+   */
+  const [restaurandoVersao, setRestaurandoVersao] = useState(false);
+  const carregarVersao = async (alvo: TalkXSegment, version: TalkXSegmentVersion) => {
+    if (restaurandoVersao) return;
+    setRestaurandoVersao(true);
+    try {
+      await saveSegmentDraft.mutateAsync({
+        id: alvo.id,
+        expectedRevision: alvo.revision ?? null,
+        draft: {
+          name: alvo.name,
+          description: alvo.description ?? null,
+          rules: version.rules,
+        },
+      });
+      toast.success(`Versão ${version.version_no} carregada como rascunho. Publique para aplicar.`);
+    } catch (e) {
+      toast.error(`Erro ao carregar a versão: ${e instanceof Error ? e.message : String(e)}`);
+    } finally { setRestaurandoVersao(false); }
+  };
 
   // TL-134: a lista lateral troca de segmento/novo passando pela guarda de edição
   // suja do construtor (diálogo quando há edição não salva; direto quando limpo).
@@ -387,8 +525,8 @@ export function TalkXSegments({ onUseCampaign }: Props) {
         <nav aria-label="Abas superiores de segmentos" className="flex gap-1 border-b border-border/50 pb-2">
           <button type="button" aria-current="page" className="h-8 px-3 rounded-lg text-xs font-semibold bg-primary/10 text-primary">Segmentos</button>
           <button type="button" disabled className="h-8 px-3 rounded-lg text-xs text-muted-foreground opacity-50 cursor-not-allowed">Regras Avançadas</button>
-          <button type="button" className="h-8 px-3 rounded-lg text-xs text-foreground-secondary hover:bg-muted/50">Audiências</button>
-          <button type="button" className="h-8 px-3 rounded-lg text-xs text-foreground-secondary hover:bg-muted/50">Modelos</button>
+          <button type="button" disabled className="h-8 px-3 rounded-lg text-xs text-muted-foreground opacity-50 cursor-not-allowed">Audiências</button>
+          <button type="button" disabled className="h-8 px-3 rounded-lg text-xs text-muted-foreground opacity-50 cursor-not-allowed">Modelos</button>
           <button type="button" disabled className="h-8 px-3 rounded-lg text-xs text-muted-foreground opacity-50 cursor-not-allowed">Insights com IA</button>
         </nav>
         {/* TL-134 (X099): SEM `key` de propósito — a troca de segmento repõe o
@@ -399,8 +537,26 @@ export function TalkXSegments({ onUseCampaign }: Props) {
           saving={saving}
           existingNames={existingNames}
           onSave={(draft) => void save(draft)}
+          onSaveDraft={(draft) => void saveDraft(draft)}
           onCancel={closeBuilder}
           onGuardChange={(g) => { builderGuardRef.current = g; }}
+          audienceTabs={activeEditing.id ? (
+            <SegmentAudienceTabs
+              segment={segments.find((s) => s.id === activeEditing.id) ?? selectedSegment ?? {
+                id: activeEditing.id, name: activeEditing.name, description: null, origin: 'zapp', status: 'active',
+                is_favorite: false, rules: activeEditing.rules, estimated_count: 0, last_used_at: null, created_by: null,
+                created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
+              }}
+              others={segments.filter((s) => s.id !== activeEditing.id)}
+              onOpenContact={(contact) => openContactChat(contact.id)}
+              activeTab={route?.subtab === 'overlap' ? 'overlap' : 'preview'}
+              onTabChange={(next) => {
+                const nextRoute = { ...(route ?? { segmentId: activeEditing.id, mode: 'edit' as const }), subtab: next === 'overlap' ? 'overlap' as const : null };
+                setRoute(nextRoute);
+                replaceTalkXSegmentsRoute(nextRoute);
+              }}
+            />
+          ) : null}
           sideList={<SegmentSideList {...sideListProps} />}
           sideListButton={(
             <button
@@ -444,6 +600,18 @@ export function TalkXSegments({ onUseCampaign }: Props) {
         >
           {libraryStats ? <LibraryKpis stats={libraryStats} /> : <LibraryKpiSkeleton />}
         </TalkXQueryBoundary>
+
+        {/* X048 — aviso, não bloqueio: a lista vem das tabelas locais e continua
+            utilizável; só os segmentos CRM 360° podem estar desatualizados. */}
+        {crmUnavailable && (
+          <div data-testid="talkx-segments-crm-unavailable">
+            <TalkXCrmUnavailableState
+              description="Segmentos de origem CRM 360° podem estar desatualizados até o CRM voltar."
+              onViewStatus={() => setServiceStatusOpen(true)}
+            />
+            <ServiceStatusSheet open={serviceStatusOpen} onOpenChange={setServiceStatusOpen} status={serviceStatus} />
+          </div>
+        )}
 
         <FilterBarV2
           search={search} onSearch={setSearch} placeholder="Buscar segmentos…"
@@ -509,14 +677,17 @@ export function TalkXSegments({ onUseCampaign }: Props) {
                 const originLabel = s.origin === 'crm360' ? 'CRM 360°' : s.origin === 'zapp' ? 'ZAPP' : 'Personalizado';
                 const statusLabel = s.status === 'active' ? 'Ativo' : s.status === 'inactive' ? 'Inativo' : 'Rascunho';
                 return (
-                  <div key={s.id} data-testid="segment-card" role="button" tabIndex={0} onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); setSelected(s); } /* eslint-disable-line local/no-secret-compare */ }} onClick={() => setSelected(s)} className={cn('bg-card border border-border/70 rounded-xl p-3 cursor-pointer hover:bg-muted/20 transition-colors space-y-2', selected?.id === s.id && 'ring-1 ring-primary')}>
+                  <div key={s.id} data-testid="segment-card" role="button" tabIndex={0} ref={selected?.id === s.id ? bindSelectedRow : null} onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); setSelected(s); } }} onClick={() => setSelected(s)} className={cn('bg-card border border-border/70 rounded-xl p-3 cursor-pointer hover:bg-muted/20 transition-colors space-y-2', selected?.id === s.id && 'ring-1 ring-primary')}>
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-sm font--semibold text-foreground line-clamp-2">{s.name}</p>
+                      <p className="text-sm font-semibold text-foreground line-clamp-2">{s.name}</p>
                       <button type="button" onClick={(e) => { e.stopPropagation(); void toggleFav(s); }} aria-label={s.is_favorite ? 'Remover favorito' : 'Favoritar'} className="shrink-0 text-muted-foreground hover:text-dash-amber">{s.is_favorite ? <Star className="w-4 h-4 text-dash-amber fill-dash-amber" /> : <StarOff className="w-4 h-4" />}</button>
                     </div>
+                    <p className="text-2xs text-foreground-secondary line-clamp-2">{s.description || 'Sem descrição'}</p>
                     <div className="flex flex-wrap gap-1">
                       <Pill label={originLabel} tone={s.origin === 'crm360' ? 'violet' : 'info'} />
                       <Pill label={statusLabel} tone={s.status === 'active' ? 'success' : 'muted'} dot />
+                      {s.draft_saved_at && !s.archived_at && <Pill label="Alterações não publicadas" tone="warning" />}
+                      {s.archived_at && <Pill label="Arquivado" tone="muted" />}
                     </div>
                     <p className="text-xs text-foreground-secondary">{rulesFlat.length === 0 ? 'Toda a base' : `${rulesFlat.length} critério${rulesFlat.length === 1 ? '' : 's'}`}</p>
                     <p className="text-sm font-bold text-foreground">{s.estimated_count != null ? fmtInt(s.estimated_count) : '—'} <span className="text-2xs text-foreground-secondary font-normal">contatos</span></p>
@@ -533,12 +704,18 @@ export function TalkXSegments({ onUseCampaign }: Props) {
                 </tr></thead>
                 <tbody>
                   {paged.map((s) => (
-                    <tr key={s.id} data-testid="segment-card" ref={selected?.id === s.id ? selectedRowRef : null} tabIndex={0} onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); setSelected(s); } /* eslint-disable-line local/no-secret-compare */ }} className={cn('border-b border-border/40 hover:bg-muted/20 cursor-pointer transition-colors', selected?.id === s.id && 'bg-primary/5')} onClick={() => setSelected(s)}>
+                    <tr key={s.id} data-testid="segment-card" ref={selected?.id === s.id ? bindSelectedRow : null} tabIndex={0} onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); setSelected(s); } }} className={cn('border-b border-border/40 hover:bg-muted/20 cursor-pointer transition-colors', selected?.id === s.id && 'bg-primary/5')} onClick={() => setSelected(s)}>
                       <Td><div onClick={(e) => e.stopPropagation()}><input type="checkbox" checked={selectedIds.includes(s.id)} onChange={() => toggleSelect(s.id)} aria-label={`Selecionar ${s.name}`} className="w-3.5 h-3.5 accent-primary cursor-pointer" /></div></Td>
                       <Td><button type="button" onClick={(e) => { e.stopPropagation(); void toggleFav(s); }} aria-label={s.is_favorite ? 'Remover favorito' : 'Favoritar'} className="text-muted-foreground hover:text-dash-amber">{s.is_favorite ? <Star className="w-4 h-4 text-dash-amber fill-dash-amber" /> : <StarOff className="w-4 h-4" />}</button></Td>
                       <Td>
                         <p className="text-sm font-semibold text-foreground">{s.name}</p>
                         <p className="text-2xs text-foreground-secondary truncate max-w-[220px]">{s.description || 'Sem descrição'}</p>
+                        {/* X101 — o rascunho pendente avisa aqui e não em coluna nova:
+                            a tabela já tem 8 colunas e a informação é secundária. */}
+                        <div className="flex flex-wrap gap-1 mt-1">
+                          {s.draft_saved_at && !s.archived_at && <Pill label="Alterações não publicadas" tone="warning" />}
+                          {s.archived_at && <Pill label="Arquivado" tone="muted" />}
+                        </div>
                       </Td>
                       <Td><Pill label={s.origin === 'crm360' ? 'CRM 360°' : s.origin === 'zapp' ? 'ZAPP' : 'Personalizado'} tone={s.origin === 'crm360' ? 'violet' : 'info'} /></Td>
                       <Td>
@@ -553,7 +730,7 @@ export function TalkXSegments({ onUseCampaign }: Props) {
                       </Td>
                       <Td><span className="text-sm font-bold text-foreground">{s.estimated_count != null ? fmtInt(s.estimated_count) : '—'}</span><span className="text-2xs text-foreground-secondary ml-1">contatos</span></Td>
                       <Td><span className="text-xs text-foreground-secondary">{s.last_used_at ? fmtAgo(s.last_used_at) : 'Nunca'}</span></Td>
-                      <Td><ProgressBar value={Math.min(100, ((s.estimated_count ?? 0) / Math.max(...segments.map((x) => x.estimated_count ?? 0), 1)) * 100)} tone="info" height={6} className="w-[80px]" /></Td>
+                      <Td><ProgressBar value={Math.min(100, ((s.estimated_count ?? 0) / Math.max(...segments.map((x) => x.estimated_count ?? 0), 1)) * 100)} tone="info" height={6} className="w-[80px]" label={`Tamanho estimado do segmento ${s.name ?? s.id}`} /></Td>
                       <Td className="text-right">
                         <div onClick={(e) => e.stopPropagation()}>
                           <DropdownMenu>
@@ -565,6 +742,15 @@ export function TalkXSegments({ onUseCampaign }: Props) {
                               <DropdownMenuItem onClick={() => onUseCampaign([s.id])}><Zap className="w-4 h-4 mr-2" />Usar em campanha</DropdownMenuItem>
                               <DropdownMenuItem onClick={() => openEdit(s)}><Pencil className="w-4 h-4 mr-2" />Editar</DropdownMenuItem>
                               <DropdownMenuItem onClick={() => toggleFav(s)}>{s.is_favorite ? <StarOff className="w-4 h-4 mr-2" /> : <Star className="w-4 h-4 mr-2" />}{s.is_favorite ? 'Remover favorito' : 'Favoritar'}</DropdownMenuItem>
+                              {/* X101 — rascunho pendente: o operador precisa ver e poder descartar. */}
+                              {s.draft_saved_at && !s.archived_at && (
+                                <DropdownMenuItem onClick={() => descartarRascunho(s)}>
+                                  <FileClock className="w-4 h-4 mr-2" />Descartar rascunho
+                                </DropdownMenuItem>
+                              )}
+                              {s.archived_at
+                                ? <DropdownMenuItem onClick={() => restaurarSegmento(s)}><RotateCcw className="w-4 h-4 mr-2" />Restaurar</DropdownMenuItem>
+                                : <DropdownMenuItem onClick={() => arquivarSegmento(s)}><Archive className="w-4 h-4 mr-2" />Arquivar</DropdownMenuItem>}
                               <DropdownMenuSeparator />
                               <DropdownMenuItem className="text-dash-red" onClick={() => setDeleting(s)}><Trash2 className="w-4 h-4 mr-2" />Excluir</DropdownMenuItem>
                             </DropdownMenuContent>
@@ -585,7 +771,7 @@ export function TalkXSegments({ onUseCampaign }: Props) {
       {/* Detail rail */}
       <div className="space-y-4 min-w-0">
         {selected ? (
-          <SegmentDetailRail s={selectedSegment!} onEdit={() => openEdit(selectedSegment!)} onCampaign={() => onUseCampaign([selectedSegment!.id])} onClose={closePanel} onFavorite={() => updateSegment.mutateAsync({ id: selectedSegment!.id, is_favorite: !selectedSegment!.is_favorite })} />
+          <SegmentDetailRail s={selectedSegment!} others={segments.filter((x) => x.id !== selectedSegment!.id)} onEdit={() => openEdit(selectedSegment!)} onCampaign={() => onUseCampaign([selectedSegment!.id])} onClose={closePanel} onFavorite={() => updateSegment.mutateAsync({ id: selectedSegment!.id, is_favorite: !selectedSegment!.is_favorite })} onRestoreVersion={(v) => void carregarVersao(selectedSegment!, v)} restoringVersion={restaurandoVersao} />
         ) : (
           <RailCard icon={Bookmark} title="Selecione um segmento" subtitle="Clique em um segmento para ver os detalhes e ações disponíveis.">
             <p className="text-xs text-foreground-secondary">Os segmentos permitem direcionar suas campanhas para grupos específicos de contatos com base em regras de comportamento e dados do CRM.</p>
@@ -754,11 +940,18 @@ function describeRule(rule: SegmentRule): string {
   return `${fieldLabel} ${opLabel} ${rule.value}`;
 }
 
-function SegmentDetailRail({ s, onEdit, onCampaign, onClose, onFavorite }: {
-  s: TalkXSegment; onEdit: () => void; onCampaign: () => void; onClose: () => void;
-  onFavorite: () => void;
+function SegmentDetailRail({ s, others, onEdit, onCampaign, onClose, onFavorite, onRestoreVersion, restoringVersion }: {
+  s: TalkXSegment; others: TalkXSegment[]; onEdit: () => void; onCampaign: () => void; onClose: () => void;
+  onFavorite: () => void; onRestoreVersion: (version: TalkXSegmentVersion) => void; restoringVersion?: boolean;
 }) {
-  const { data: est, refetch: refetchEst } = useAudienceEstimate(s.rules, true);
+  const { data: est, refetch: refetchEst, isFetching: estFetching } = useAudienceEstimate(s.rules, true);
+  // X108 — números do servidor: a contagem de agora vem da RPC (est) e a variação da
+  // série diária gravada pela rotina (X103). Sem série, cai na última contagem publicada.
+  const { data: tendencia } = useSegmentCountTrend(s.id);
+  const contagemAgora = est?.count != null ? fmtInt(est.count) : s.estimated_count != null ? fmtInt(s.estimated_count) : '—';
+  const deltaResumo = tendencia?.delta != null && tendencia.delta !== 0
+    ? ` (${tendencia.delta > 0 ? '+' : '−'}${fmtInt(Math.abs(tendencia.delta))} em ${tendencia.windowDays} dias)`
+    : '';
   const rulesFlat = (s.rules?.groups ?? []).flatMap((g) => g.rules);
   const originLabel = s.origin === 'crm360' ? 'Dados do CRM 360°, sincronizado' : s.origin === 'zapp' ? 'Dados do ZAPP, em tempo real' : 'Personalizado';
   return (
@@ -775,6 +968,10 @@ function SegmentDetailRail({ s, onEdit, onCampaign, onClose, onFavorite }: {
         <div className="flex items-center gap-2 flex-wrap">
           <Pill label={s.status === 'active' ? 'Ativo' : s.status === 'inactive' ? 'Inativo' : 'Rascunho'} tone={s.status === 'active' ? 'success' : 'muted'} dot />
           {s.is_favorite && <Pill label="⭐ Favorito" tone="warning" />}
+          {/* X101 — sem este aviso o operador edita, vê o número velho no cartão e
+              não sabe que a regra nova está gravada esperando publicação. */}
+          {s.draft_saved_at && !s.archived_at && <Pill label="Alterações não publicadas" tone="warning" />}
+          {s.archived_at && <Pill label="Arquivado" tone="muted" />}
         </div>
         {rulesFlat.length > 0 && (
           <div>
@@ -782,16 +979,63 @@ function SegmentDetailRail({ s, onEdit, onCampaign, onClose, onFavorite }: {
             {rulesFlat.slice(0, 5).map((r) => (
               <p key={r.id} className="text-xs text-foreground-secondary py-0.5">{describeRule(r)}</p>
             ))}
+            {/* Acima de 5 o painel cortava em silêncio: o usuário não tinha como
+                saber que o segmento filtra por mais coisas do que ele está lendo. */}
+            {rulesFlat.length > 5 && (
+              <p className="text-2xs text-muted-foreground py-0.5">+{rulesFlat.length - 5} critério{rulesFlat.length - 5 === 1 ? '' : 's'} — abra em Editar segmento</p>
+            )}
           </div>
         )}
-        <MetaRow label="Público estimado" value={<span className="font-bold text-sm">{est?.count != null ? fmtInt(est.count) : s.estimated_count != null ? fmtInt(s.estimated_count) : '—'} contatos</span>} />
+        {/* X108 — o resumo do segmento era só o número de agora: sem a variação não
+            havia como saber se o público cresce ou murcha antes de usar em campanha. */}
+        <MetaRow label="Público estimado" value={<span className="font-bold text-sm">{contagemAgora} contatos{deltaResumo}</span>} />
         <MetaRow label="Origem" value={originLabel} />
+        <MetaRow label="Criado em" value={s.created_at ? fmtDateTime(s.created_at) : '—'} />
+        {/* X101 — revisão publicada e quando: é a prova de qual regra está no ar. */}
+        {typeof s.revision === 'number' && s.revision > 0 && (
+          <MetaRow label="Revisão publicada" value={<span>v{s.revision}{s.published_at ? ` · ${fmtDateTime(s.published_at)}` : ''}</span>} />
+        )}
+        {s.draft_saved_at && <MetaRow label="Rascunho salvo" value={fmtDateTime(s.draft_saved_at)} />}
         <MetaRow label="Último uso" value={s.last_used_at ? fmtDateTime(s.last_used_at) : 'Nunca'} />
+        {/* A amostra já vinha do hook (useAudienceEstimate) e era mostrada no
+            construtor e no wizard, mas nunca aqui: conferir quem cai no segmento
+            exigia abrir o construtor. */}
+        {est?.sample && est.sample.length > 0 && (
+          <div>
+            <p className="text-xs font-semibold text-foreground mb-1">Amostra de contatos (5)</p>
+            {est.sample.map((c) => (
+              <div key={c.id} className="flex items-center gap-2 py-1">
+                <InitialsAvatar name={c.name || '?'} size={24} />
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-foreground truncate">{c.name}</p>
+                  <p className="text-2xs text-foreground-secondary truncate">{c.phone}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        {/* X109 — público paginado e sobreposição com os outros segmentos.
+            O clique no contato abre a conversa no inbox (mesmo caminho do CRM). */}
+        <SegmentAudienceTabs
+          segment={s}
+          others={others}
+          onOpenContact={(contact) => openContactChat(contact.id)}
+        />
+        {/* X157 — tags mais usadas por quem já recebeu campanha deste segmento.
+            A RPC `talkx_segment_tags` existia sem nenhuma tela lendo (C-11). */}
+        <SegmentTagsBlock segmentId={s.id} />
+        {/* X103/X108 — dia a dia do tamanho do público (rotina diária grava; aqui só lê). */}
+        <SegmentCountTrendBlock segmentId={s.id} />
+        {/* X110 — o histórico era gravado desde a X101 e não tinha leitor. */}
+        <SegmentVersionsBlock segmentId={s.id} currentRevision={s.revision ?? null} onRestore={onRestoreVersion} restoring={restoringVersion} />
         <div className="flex flex-col gap-2 mt-1">
           <PrimaryButton icon={Zap} onClick={onCampaign} disabled={s.status !== 'active'} className="w-full justify-center">Usar em campanha</PrimaryButton>
           {s.status !== 'active' && <p className="text-xs text-destructive text-center">Segmento inativo: não pode ser usado em campanha.</p>}
           <GhostButton icon={Pencil} onClick={onEdit} className="w-full justify-center">Editar segmento</GhostButton>
-          <GhostButton icon={RefreshCw} onClick={() => refetchEst()} className="w-full justify-center">Recontar público</GhostButton>
+          {/* Sem disabled/spinner o botão aceitava clique duplo e não dava sinal
+              nenhum de que estava contando. O isFetching é do mesmo hook já usado
+              no construtor (TalkXSegmentBuilder) e no wizard. */}
+          <GhostButton icon={RefreshCw} onClick={() => refetchEst()} disabled={estFetching} className={cn('w-full justify-center', estFetching && 'opacity-60 [&_svg]:motion-safe:animate-spin')}>{estFetching ? 'Recontando…' : 'Recontar público'}</GhostButton>
           <GhostButton icon={s.is_favorite ? StarOff : Star} onClick={onFavorite} className="w-full justify-center">{s.is_favorite ? 'Desfavoritar' : 'Favoritar'}</GhostButton>
         </div>
       </div>

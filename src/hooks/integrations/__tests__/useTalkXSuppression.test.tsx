@@ -21,9 +21,17 @@ const h = vi.hoisted(() => ({
   entries: [] as Record<string, unknown>[],
   contacts: [] as Record<string, unknown>[],
   count: null as number | null,
+  /** `talkx_suppression_activity` como ausente (404), para exercitar o caminho antigo. */
+  rpcAusente: true,
 }));
 
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: vi.fn() } }));
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: {
+    rpc: () => Promise.resolve(h.rpcAusente
+      ? { data: null, error: { message: 'Could not find the function public.talkx_suppression_activity' } }
+      : { data: null, error: null }),
+  },
+}));
 
 vi.mock('@/lib/supabaseHelpers', () => ({
   fromTable: (table: string) => {
@@ -63,7 +71,10 @@ describe('useTalkXSuppressionActivity · consulta da trilha', () => {
   });
 
   it('restringe aos tipos da trilha, ordena por created_at desc com desempate por id e pede a fatia', async () => {
-    const { result } = renderHook(() => useTalkXSuppressionActivity({ limit: 5, page: 2 }), { wrapper: wrapper() });
+    // X176 — o caminho antigo (eventos + rótulo em consultas separadas) segue
+    // vivo para o filtro por tipo e como rede de segurança: aqui ele é exercido
+    // direto, e o caminho da RPC está em `TalkXSuppression.atividade.test.tsx`.
+    const { result } = renderHook(() => useTalkXSuppressionActivity({ limit: 5, page: 2, eventType: 'suppression_add' }), { wrapper: wrapper() });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
 
     expect(callsOf('talkx_campaign_events', 'in')[0].args).toEqual(['event_type', SUPPRESSION_ACTIVITY_EVENT_TYPES]);
@@ -72,7 +83,8 @@ describe('useTalkXSuppressionActivity · consulta da trilha', () => {
       ['id', { ascending: false }],
     ]);
     expect(callsOf('talkx_campaign_events', 'range')[0].args).toEqual([10, 14]);
-    expect(callsOf('talkx_campaign_events', 'eq')).toHaveLength(0);
+    // Mesmo com o tipo fixo, a fatia é a mesma: a página vem do servidor.
+    expect(callsOf('talkx_campaign_events', 'eq').map((c) => c.args)).toEqual([['event_type', 'suppression_add']]);
   });
 
   it('filtra por tipo só quando o tipo não é "all"', async () => {
@@ -85,7 +97,7 @@ describe('useTalkXSuppressionActivity · consulta da trilha', () => {
     h.entries = [{ id: 'bl-1', contact_id: 'c1', phone: null }];
     h.contacts = [{ id: 'c1', email: 'a@x.com', phone: '5511999990001' }];
 
-    const page = await fetchTalkXSuppressionActivity();
+    const page = await fetchTalkXSuppressionActivity({ eventType: 'suppression_remove' });
 
     expect(callsOf('talkx_blacklist', 'is')).toHaveLength(0);
     expect(page.items[0]).toMatchObject({ id: 'ev-1', action: 'remove', contactLabel: 'a@x.com', actorName: 'Ana' });
@@ -94,10 +106,10 @@ describe('useTalkXSuppressionActivity · consulta da trilha', () => {
   it('usa a contagem exata do servidor e, sem ela, o que a página prova existir', async () => {
     h.events = [{ id: 'ev-1', event_type: 'suppression_add', message: null, entity_id: null, created_at: '2026-09-01T10:00:00Z', actor: null }];
     h.count = 87;
-    expect((await fetchTalkXSuppressionActivity({ limit: 5, page: 1 })).total).toBe(87);
+    expect((await fetchTalkXSuppressionActivity({ limit: 5, page: 1, eventType: 'suppression_add' })).total).toBe(87);
 
     h.count = null;
-    expect((await fetchTalkXSuppressionActivity({ limit: 5, page: 1 })).total).toBe(6);
+    expect((await fetchTalkXSuppressionActivity({ limit: 5, page: 1, eventType: 'suppression_add' })).total).toBe(6);
   });
 
   it('não consulta com enabled=false', async () => {

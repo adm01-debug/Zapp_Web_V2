@@ -15,11 +15,12 @@ import { describe, expect, it } from 'vitest';
  * 3,0:1 escuro no banner; 2,99:1 / 2,45:1 no botao reconectar), region e
  * page-has-heading-one (alvo `html`, do shell/documento).
  */
+// RB-007: o módulo Tarefas passou a viver em `src/vendor/promo-tarefas`.
 const raiz = resolve(__dirname, '../..');
 
 describe('contrato: acessibilidade da tela de tarefas (axe)', () => {
   it('o campo de adicionar tarefa tem nome acessivel proprio (nao so title)', () => {
-    const q = readFileSync(resolve(raiz, 'src/components/tasks/shared/QuickAdd.tsx'), 'utf8');
+    const q = readFileSync(resolve(raiz, 'src/vendor/promo-tarefas/components/tasks/shared/QuickAdd.tsx'), 'utf8');
     const bloco = q.match(/data-testid="quick-add-input"([\s\S]{0,900})/)?.[1] ?? '';
     expect(bloco).not.toBe('');
     expect(bloco).toMatch(/aria-label=/);

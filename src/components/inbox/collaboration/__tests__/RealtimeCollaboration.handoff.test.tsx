@@ -48,7 +48,7 @@ vi.mock('@/lib/logger', () => ({
 vi.mock('../ViewersIndicator', () => ({ ViewersIndicator: () => null }));
 vi.mock('../InternalNotesPanel', () => ({ InternalNotesPanel: () => null }));
 
-type OnHandoff = (agentId: string, comment: string) => Promise<HandoffResult>;
+type OnHandoff = (agentId: string, comment: string, briefing?: string) => Promise<HandoffResult>;
 let capturedOnHandoff: OnHandoff | null = null;
 let capturedQueueId: string | null | undefined;
 vi.mock('../HandoffDialog', () => ({
@@ -183,6 +183,69 @@ describe('RealtimeCollaboration — handleHandoff pelo painel do contato', () =>
     expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['contact-notes'] });
     expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['internal-notes', CONTACT_ID] });
     expect(mocks.warn).not.toHaveBeenCalled();
+  });
+
+  describe('briefing automático (IA-100)', () => {
+    const BRIEFING = 'Briefing automático:\nResumo: Cliente quer 500 canecas';
+
+    function mockNoteTables(noteInserts: Record<string, unknown>[]) {
+      mockTables({
+        profiles: () => ({
+          select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: { id: 'me-profile' }, error: null }) }) }),
+        }),
+        contact_notes: () => ({
+          insert: (row: Record<string, unknown>) => {
+            noteInserts.push(row);
+            return Promise.resolve({ error: null });
+          },
+        }),
+      });
+    }
+
+    it('comentário + briefing: a nota leva os dois; a RPC recebe só o comentário', async () => {
+      renderComponent();
+      mocks.rpc.mockResolvedValue({ data: 'evt-1', error: null });
+      const noteInserts: Record<string, unknown>[] = [];
+      mockNoteTables(noteInserts);
+
+      await expect(capturedOnHandoff!('agent-1', 'cliente vip', BRIEFING)).resolves.toEqual({ noteSaved: true });
+
+      expect(noteInserts).toEqual([
+        { contact_id: CONTACT_ID, author_id: 'me-profile', content: `Transferido: cliente vip\n\n${BRIEFING}` },
+      ]);
+      expect(mocks.rpcCalls[0].args.p_note).toBe('cliente vip');
+    });
+
+    it('sem comentário e com briefing: grava a nota "Transferido." + briefing; RPC sem note', async () => {
+      renderComponent();
+      mocks.rpc.mockResolvedValue({ data: 'evt-1', error: null });
+      const noteInserts: Record<string, unknown>[] = [];
+      mockNoteTables(noteInserts);
+
+      await expect(capturedOnHandoff!('agent-1', '  ', BRIEFING)).resolves.toEqual({ noteSaved: true });
+
+      expect(noteInserts).toEqual([
+        { contact_id: CONTACT_ID, author_id: 'me-profile', content: `Transferido.\n\n${BRIEFING}` },
+      ]);
+      expect(mocks.rpcCalls[0].args.p_note).toBeUndefined();
+    });
+
+    it('falha da nota com briefing: o log não leva o conteúdo (dado de cliente)', async () => {
+      renderComponent();
+      mocks.rpc.mockResolvedValue({ data: 'evt-1', error: null });
+      mockTables({
+        profiles: () => ({
+          select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: { id: 'me-profile' }, error: null }) }) }),
+        }),
+        contact_notes: () => ({
+          insert: () => Promise.resolve({ error: new Error('permission denied') }),
+        }),
+      });
+
+      await expect(capturedOnHandoff!('agent-1', '', BRIEFING)).resolves.toEqual({ noteSaved: false });
+      expect(mocks.warn).toHaveBeenCalledTimes(1);
+      expect(JSON.stringify(mocks.warn.mock.calls)).not.toContain('canecas');
+    });
   });
 
   it('transferência gravada mas insert da nota falha: sucesso parcial noteSaved=false', async () => {

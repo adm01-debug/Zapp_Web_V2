@@ -47,7 +47,7 @@ vi.mock('@/lib/logger', () => ({
 }));
 
 import { OnboardingChecklist } from '@/components/onboarding/OnboardingChecklist';
-import { ModeSwitcher } from '@/components/tasks/shared/ModeSwitcher';
+import { ModeSwitcher } from '@/integrations/promo-tarefas';
 
 /** Encadeamento do query builder do Supabase usado pelos passos do checklist. */
 function chain(result: unknown) {

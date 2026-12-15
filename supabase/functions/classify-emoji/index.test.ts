@@ -32,6 +32,13 @@
 //   deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/classify-emoji/index.test.ts
 
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
+import { setAiHostResolverForContracts } from "../_shared/ai-provider-egress.ts";
+// IA-016 — o adaptador do provedor sai por `validatedAiFetch`, que resolve o DNS do
+// endpoint (anti-rebinding). Este contrato roda com `--allow-net=127.0.0.1` (sem DNS
+// público) e o endpoint do provedor aqui é dublado, então a resolução é FIXADA num IP
+// público. A política de egress continua aplicada: o endereço ainda passa por
+// `isBlockedIpAddress`; só a consulta DNS deixa de depender da rede do CI.
+setAiHostResolverForContracts(() => Promise.resolve(["93.184.216.34"] as const));
 
 type Handler = (req: Request) => Promise<Response>;
 
@@ -70,8 +77,8 @@ const JWT_USUARIO = "jwt-usuario-sintetico";
 const USER_ID = "11111111-2222-4333-8444-555555555555";
 const ANON_KEY = "anon-key-sintetica";
 const SERVICE_KEY = "service-role-sintetica-1234567890";
-const PROVIDER_ENDPOINT = "https://provedor-visao.test/v1/chat/completions";
-const PROVIDER_SECRET_NAME = "CHAVE_VISAO_TESTE";
+const PROVIDER_ENDPOINT = "https://api.openai.com/v1/chat/completions";
+const PROVIDER_SECRET_NAME = "OPENAI_API_KEY";
 const MODELO_VISAO = "modelo-visao-teste";
 
 /** PNG mínimo (conteúdo irrelevante: o base64 é o que importa). */
@@ -199,9 +206,15 @@ function withFetch(rotas: Rotas) {
       ]));
     }
 
-    // RPCs de cota compartilhada (`ai_rate_limit_hit`) e orçamento
-    // (`ai_budget_reserve`): erro de infraestrutura → ambas falham ABERTO por
-    // desenho (ai-guards.ts / ai-budget.ts), então a execução segue.
+    // RPC de cota compartilhada (`ai_rate_limit_hit`): janela nova → 0 hits,
+    // veredito "permitido" da fonte atômica. REV-RL: erro aqui FECHA o guard
+    // (503) e não é mais um caminho válido do stub.
+    if (url.includes("/rest/v1/rpc/ai_rate_limit_hit")) {
+      return Promise.resolve(new Response("0", { status: 200, headers: { "content-type": "application/json" } }));
+    }
+
+    // RPC de orçamento (`ai_budget_reserve`): erro de infraestrutura → falha
+    // ABERTO por desenho (ai-budget.ts), então a execução segue.
     if (url.includes("/rest/v1/rpc/")) {
       return Promise.resolve(
         json({ code: "PGRST000", message: "rpc indisponivel no stub" }, 400),
@@ -244,7 +257,7 @@ function withFetch(rotas: Rotas) {
     }
 
     // Provedor de visão — desfecho controlado pelo caso.
-    if (url.startsWith("https://provedor-visao.test/")) {
+    if (url.startsWith("https://api.openai.com/")) {
       const responder = rotas.provedor ??
         (() => new Response("sem stub de provedor", { status: 599 }));
       return Promise.resolve(responder());
@@ -296,7 +309,7 @@ const downloadsDoStorage = (calls: Chamada[]) =>
 
 /** POSTs ao provedor de IA. */
 const chamadasAoProvedor = (calls: Chamada[]) =>
-  calls.filter((c) => c.url.startsWith("https://provedor-visao.test/"));
+  calls.filter((c) => c.url.startsWith("https://api.openai.com/"));
 
 /** Inserts do registrador em `ai_usage_logs`. */
 const insertsDeLog = (calls: Chamada[]) =>

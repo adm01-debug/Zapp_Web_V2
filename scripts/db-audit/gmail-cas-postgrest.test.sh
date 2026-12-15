@@ -31,7 +31,7 @@ cleanup() {
       printf '[FAIL] cleanup: ID inválido de %s; estado em %s\n' "$kind" "$run_dir" >&2
       failed=1
     elif { [[ "$kind" == network ]] && docker network rm "$id" >/dev/null 2>&1; } ||
-         { [[ "$kind" != network ]] && docker rm -f "$id" >/dev/null 2>&1; }; then
+         { [[ "$kind" != network ]] && docker rm -f -v "$id" >/dev/null 2>&1; }; then
       rm -f "$file" || failed=1
     else
       printf '[FAIL] cleanup: não removi %s %s; estado em %s\n' "$kind" "$id" "$run_dir" >&2

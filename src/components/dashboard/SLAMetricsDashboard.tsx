@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Target, CheckCircle2, XCircle, TrendingUp, Info, AlertCircle, RefreshCw } from 'lucide-react';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import { Button } from '@/components/ui/button';
 import { useSLAMetrics, type PeriodFilter } from '@/hooks/sla/useSLAMetrics';
 import { useSLAHistory } from '@/hooks/sla/useSLAHistory';
@@ -9,14 +9,9 @@ import { DashboardKpiCard, type KpiDelta } from './overview/DashboardKpiCard';
 import { SLAAgentTable } from './sla/SLAAgentTable';
 import { SLASummaryCard } from './sla/SLASummaryCard';
 import { SLAConfigTable } from './sla/SLAConfigTable';
+import { SLOLatencyCard } from './sla/SLOLatencyCard';
 import { getSLARateTone, SLA_RATE_TEXT_CLASS } from './sla/slaRate';
-
-const KPI_HELP: Record<string, string> = {
-  'Taxa Geral SLA': 'Percentual de conversas cuja 1ª resposta ficou dentro do prazo definido no SLA aplicável.',
-  'No Prazo': 'Quantidade de conversas cuja 1ª resposta foi enviada dentro do prazo de SLA.',
-  'Violações': 'Quantidade de conversas cuja 1ª resposta ultrapassou o prazo de SLA.',
-  'Total Conversas': 'Total de conversas com SLA aplicável no período selecionado.',
-};
+import { KpiDefinitionHelp } from './KpiDefinitionHelp';
 
 function trendToDelta(trend: { direction: 'up' | 'down' | 'stable'; percentage: number } | undefined, invert = false): KpiDelta {
   if (!trend || trend.direction === 'stable') return null;
@@ -24,16 +19,6 @@ function trendToDelta(trend: { direction: 'up' | 'down' | 'stable'; percentage: 
   return { pct: Math.round(positive ? trend.percentage : -trend.percentage), invert, label: 'vs. semana anterior' };
 }
 
-function HelpIcon({ text }: { text: string }) {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <span className="inline-flex text-muted-foreground/70 hover:text-foreground cursor-help"><Info className="w-3.5 h-3.5" /></span>
-      </TooltipTrigger>
-      <TooltipContent side="bottom" className="max-w-[240px] text-xs">{text}</TooltipContent>
-    </Tooltip>
-  );
-}
 
 /** R2-SLA-001 — "no prazo" no dia: o denominador é a conversa avaliada; a pendente NÃO é sucesso. */
 export function SLAMetricsDashboard() {
@@ -58,7 +43,9 @@ export function SLAMetricsDashboard() {
       rate: days.map((d) => Math.round(d.slaRate)),
       // R2-SLA-001: denominador = conversa com desfecho de 1ª resposta (avaliada). Antes era
       // `totalConversations - totalBreaches`, que contava a pendente como "no prazo".
-      onTime: days.map((d) => Math.max(d.evaluatedConversations - d.totalBreaches, 0)),
+      // DASH-021: a violação de resolução é contada no dia do fechamento, não no da abertura —
+      // por isso o "no prazo" usa só a 1ª resposta, senão conversa de outro dia vazaria aqui.
+      onTime: days.map((d) => Math.max(d.evaluatedConversations - d.firstResponseBreaches, 0)),
       breached: days.map((d) => d.totalBreaches),
       total: days.map((d) => d.totalConversations),
     };
@@ -105,7 +92,7 @@ export function SLAMetricsDashboard() {
         <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
           <DashboardKpiCard
             index={0} size="hero" chart="line"
-            label="Taxa Geral SLA" labelAdornment={<HelpIcon text={KPI_HELP['Taxa Geral SLA']} />}
+            label="Taxa Geral SLA" labelAdornment={<KpiDefinitionHelp label="Taxa Geral SLA" groupId="sla" />}
             value={loading || !hasSample ? '—' : `${overallRate}%`}
             valueClassName={loading || !hasSample ? undefined : SLA_RATE_TEXT_CLASS[rateTone]}
             delta={trendToDelta(history?.trends.overall)}
@@ -113,7 +100,7 @@ export function SLAMetricsDashboard() {
           />
           <DashboardKpiCard
             index={1} size="hero" chart="line"
-            label="No Prazo" labelAdornment={<HelpIcon text={KPI_HELP['No Prazo']} />}
+            label="No Prazo" labelAdornment={<KpiDefinitionHelp label="No Prazo" groupId="sla" />}
             value={loading || !hasSample ? '—' : String(onTime)}
             valueClassName={loading || !hasSample ? undefined : 'text-dash-green'}
             delta={trendToDelta(history?.trends.overall)}
@@ -121,7 +108,7 @@ export function SLAMetricsDashboard() {
           />
           <DashboardKpiCard
             index={2} size="hero" chart="line"
-            label="Violações" labelAdornment={<HelpIcon text={KPI_HELP['Violações']} />}
+            label="Violações" labelAdornment={<KpiDefinitionHelp label="Violações" groupId="sla" />}
             value={loading || !hasSample ? '—' : String(breached)}
             valueClassName={loading || !hasSample ? undefined : 'text-dash-red'}
             delta={trendToDelta(history?.trends.firstResponse, true)}
@@ -129,7 +116,7 @@ export function SLAMetricsDashboard() {
           />
           <DashboardKpiCard
             index={3} size="hero" chart="line"
-            label="Total Conversas" labelAdornment={<HelpIcon text={KPI_HELP['Total Conversas']} />}
+            label="Total Conversas" labelAdornment={<KpiDefinitionHelp label="Total Conversas" groupId="sla" />}
             value={loading ? '—' : String(total)}
             delta={null}
             tile="blue" icon={TrendingUp} bars={sparklines.total} barsColor="blue"
@@ -151,6 +138,7 @@ export function SLAMetricsDashboard() {
             <SLAConfigTable />
           </div>
         </div>
+        <SLOLatencyCard />
       </div>
     </TooltipProvider>
   );

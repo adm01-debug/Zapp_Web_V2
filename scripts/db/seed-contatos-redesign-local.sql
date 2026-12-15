@@ -3,7 +3,8 @@
 -- (docs/plans/PLANO_CONTATOS_REDESIGN_100_ETAPAS_2026-10-12.md).
 --
 -- O QUE E: DML puro (nenhum DDL, nenhuma funcao, nenhum GRANT). NAO e migration e
--- NAO entra em supabase/migrations/. Insere ~40 contatos de teste no banco LOCAL
+-- NAO entra em supabase/migrations/. Insere ~170 contatos de teste no banco LOCAL
+-- (40 casos de borda escritos a mao + 130 gerados, CT-003: 150+ contatos realistas)
 -- para o visual do modulo Contatos ser avaliado como sera em producao: nomes curtos
 -- e de 60+ caracteres, [E2E] e emoji, com e sem e-mail, para os cards mostrarem foto
 -- (SVG embutido em data URI), iniciais (sem avatar) e a queda para iniciais quando a
@@ -48,6 +49,13 @@ declare
     $a5$data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238b5cf6'/><stop offset='1' stop-color='%237c3aed'/></linearGradient></defs><rect width='64' height='64' rx='32' fill='url(%23g)'/><circle cx='32' cy='25' r='11' fill='white' fill-opacity='.9'/><path d='M12 58c2-12 10-18 20-18s18 6 20 18z' fill='white' fill-opacity='.9'/></svg>$a5$,
     $a6$data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%233b82f6'/><stop offset='1' stop-color='%2306b6d4'/></linearGradient></defs><rect width='64' height='64' rx='32' fill='url(%23g)'/><circle cx='32' cy='25' r='11' fill='white' fill-opacity='.9'/><path d='M12 58c2-12 10-18 20-18s18 6 20 18z' fill='white' fill-opacity='.9'/></svg>$a6$
   ];
+  -- CT-003: nomes, sobrenomes e empresas ficticios (so ASCII) para os contatos 41-170.
+  v_nomes text[] := array['Alice','Bernardo','Camila','Daniel','Eduarda','Felipe','Giovana','Henrique',
+    'Isabela','Julio','Karina','Leonardo','Mariana','Nicolas','Olivia','Pedro','Rafaela','Samuel','Tatiana','Vitor'];
+  v_sobren text[] := array['Almeida','Barbosa','Cardoso','Dias','Esteves','Freitas','Gomes','Honorato',
+    'Ito','Junqueira','Lima','Mendes','Nogueira','Oliveira','Pereira'];
+  v_empresas text[] := array['Brindes Aurora Ltda','Grafica Ponto Certo','Comercial Horizonte',
+    'Logistica Rota Sul','Papelaria Central','Textil Bom Fio','Metalurgica Uniao','Agencia Vitrine'];
   v_ip text;
 begin
   -- ------------------------------------------------------------------- travas
@@ -129,6 +137,27 @@ begin
     (39, '🎁 Presentes do Ze - brindes personalizados',      'parceiro', 'presentes@exemplo.local', 3, false),
     (40, '⭐ Brindes Estrela - contato com emoji no nome',   'cliente',   null,               4, false)
   ) as t(n, nm, ct, em, av, lg)
+  on conflict do nothing;
+
+  -- CT-003: mais 130 contatos (41-170) com variedade realista, para a lista passar de
+  -- 150. Todos visiveis (telefone de 11 digitos, sem legado), sem URL quebrada (a
+  -- checagem 'retrato quebrado = 3' fica so com os casos de borda acima).
+  --   tipo: roda pelos 6 tipos canonicos + sem tipo (g % 7)
+  --   e-mail: 2 de cada 3 · retrato SVG: 1 de cada 4 (o resto cai nas iniciais)
+  --   empresa: 1 de cada 5
+  insert into public.contacts (id, name, phone, email, avatar_url, contact_type, is_lid_legacy, company)
+  select
+    ('d9000000-0000-4000-8000-' || lpad(g::text, 12, '0'))::uuid,
+    v_nomes[1 + g % 20] || ' ' || v_sobren[1 + (g / 20) % 15],
+    '5599000' || lpad(g::text, 4, '0'),
+    case when g % 3 <> 0
+      then lower(v_nomes[1 + g % 20] || '.' || v_sobren[1 + (g / 20) % 15]) || g || '@exemplo.local'
+    end,
+    case when g % 4 = 0 then v_av[1 + g % 6] end,
+    (array['cliente','fornecedor','transportadora','colaborador','prestador_servico','parceiro',null])[1 + g % 7],
+    false,
+    case when g % 5 = 0 then v_empresas[1 + (g / 5) % 8] end
+  from generate_series(41, 170) as g
   on conflict do nothing;
 
   raise notice 'seed-contatos-redesign: contatos de teste no banco = %',

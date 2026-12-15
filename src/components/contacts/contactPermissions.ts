@@ -13,7 +13,8 @@ import type { Contact } from './types';
  * (o item aparecia para todos e o erro só surgia no clique, PR #1187).
  *
  * `undefined` (RPC ainda não respondeu ou falhou) mantém o comportamento
- * anterior à correção: item visível. Só esconde quando o servidor diz que não.
+ * anterior à correção: item visível. Só esconde quando o servidor diz que não
+ * — e, desde SEC-RLS-03, contato sem linha na resposta já chega como `false`.
  */
 export function canDeleteContact(contact: Pick<Contact, 'can_delete'>): boolean {
   return contact.can_delete !== false;

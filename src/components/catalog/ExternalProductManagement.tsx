@@ -46,6 +46,7 @@ const SendProductDialog = lazy(() =>
 import { ModuleHeader, fmtAgo, AlertCard, TalkXPagination, TalkXTable, StatusPill, fmtDateTime, type TalkXColumn, type PillTone } from '@/components/talkx/talkxShared';
 import { CatalogRail } from './CatalogRail';
 import { useCatalogRecentSends } from '@/hooks/integrations/useCatalogRecentSends';
+import { useCatalogSendCounts } from '@/hooks/integrations/useCatalogSendCounts';
 import { CatalogKpiStrip, CategoryChips, AdvancedFilterChips, countAdvancedFilters, matchesAnySelected, DEFAULT_ADVANCED_FILTERS, CatalogErrorState, countLabel, useRateLimitCooldown, CatalogDialogFallback, type AdvancedFilters } from './catalogShared';
 const CatalogAdvancedFilters = lazy(() =>
   import('./CatalogAdvancedFilters').then((m) => ({ default: m.CatalogAdvancedFilters }))
@@ -283,6 +284,8 @@ export const ExternalProductManagement: React.FC = () => {
 
   // E56 — recentes/mais enviados do rail (catalog_send_events).
   const { recent: recentSends, topSent } = useCatalogRecentSends();
+  // CT-49 — envios hoje / 7 dias (view catalog_send_stats).
+  const { data: sendCounts } = useCatalogSendCounts();
 
   // CT-70 — com "reduzir movimento" ligado, nada entra animando.
   const prefersReducedMotion = useReducedMotion();
@@ -991,6 +994,7 @@ export const ExternalProductManagement: React.FC = () => {
               onApplyFilter={handleKpiSelect}
               recentSends={recentSends}
               topSent={topSent}
+              sendCounts={sendCounts}
               onOpenProduct={handleOpenProductFromRail}
               onApplyLowStock={handleApplyLowStock}
             />
@@ -1147,6 +1151,7 @@ export const ExternalProductManagement: React.FC = () => {
         onApplyFilter={handleKpiSelect}
         recentSends={recentSends}
         topSent={topSent}
+        sendCounts={sendCounts}
         onOpenProduct={handleOpenProductFromRail}
         onApplyLowStock={handleApplyLowStock}
       />

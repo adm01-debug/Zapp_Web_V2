@@ -33,5 +33,13 @@ describe('TeamHighlightCard', () => {
   it('sem SLA para o agente, mostra travessão em vez de quebrar', () => {
     render(<TeamHighlightCard agents={[agent()]} timeRange="week" onTimeRangeChange={vi.fn()} slaRateByAgent={new Map()} />);
     expect(screen.getByText('—')).toBeInTheDocument();
+    expect(screen.queryByTestId('team-sla-erro')).not.toBeInTheDocument();
+  });
+
+  it('DASH-088: falha da consulta de SLA mostra aviso, distinto do "—" de falta de amostra', () => {
+    render(<TeamHighlightCard agents={[agent()]} timeRange="week" onTimeRangeChange={vi.fn()} slaRateByAgent={new Map()} slaError />);
+    expect(screen.getByTestId('team-sla-erro')).toHaveTextContent('SLA indisponível');
+    // O ranking continua visível — só a coluna de SLA é afetada.
+    expect(screen.getAllByTestId('team-row')).toHaveLength(1);
   });
 });

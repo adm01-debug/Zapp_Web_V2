@@ -20,6 +20,7 @@ import {
   extractKbText,
   isKbTextExtractable,
   kbExtension,
+  MAX_KB_FILE_BYTES,
   resolveKbStorageObject,
 } from "../_shared/ai-kb-ingest.ts";
 
@@ -65,7 +66,9 @@ interface Capturas {
   statuses: string[];
   articles: Record<string, unknown>[];
   downloads: string[];
+  /** Inserts por tabela: o mesmo laço grava knowledge_base_articles e knowledge_base_chunks. */
   inserts: number;
+  insertsPorTabela: Record<string, number>;
   links: Record<string, unknown>[];
   deletes: string[];
   roleChecks: string[];
@@ -95,6 +98,7 @@ function clienteFalso(estado: Estado): { supabase: SupabaseClient; capturas: Cap
     articles: [],
     downloads: [],
     inserts: 0,
+    insertsPorTabela: {},
     links: [],
     deletes: [],
     roleChecks: [],
@@ -155,7 +159,8 @@ function clienteFalso(estado: Estado): { supabase: SupabaseClient; capturas: Cap
     };
     builder.insert = (row: Record<string, unknown>) => {
       capturas.inserts += 1;
-      capturas.articles.push(row);
+      capturas.insertsPorTabela[_table] = (capturas.insertsPorTabela[_table] ?? 0) + 1;
+      if (_table === "knowledge_base_articles") capturas.articles.push(row);
       return {
         select: () => ({
           single: () =>
@@ -290,7 +295,7 @@ Deno.test("R2-API-054: documento de texto vira artigo publicado e o arquivo fech
   // O conteúdo foi extraído de verdade...
   assertEquals(capturas.downloads, ["whatsapp-media/kb/manual.md"]);
   // ...virou UM artigo publicado (é o que a IA lê)...
-  assertEquals(capturas.inserts, 1);
+  assertEquals(capturas.insertsPorTabela.knowledge_base_articles ?? 0, 1);
   const artigo = capturas.articles[0];
   assertEquals(artigo.title, "manual");
   assertEquals(artigo.content, texto);
@@ -316,7 +321,7 @@ Deno.test("R2-API-054: formato sem extrator local NÃO vira artigo — fica 'uns
     assertEquals(body.articleId, null);
   });
 
-  assertEquals(capturas.inserts, 0, "nada pode ser publicado como conhecimento");
+  assertEquals(capturas.insertsPorTabela.knowledge_base_articles ?? 0, 0, "nada pode ser publicado como conhecimento");
   assertEquals(capturas.downloads.length, 0, "não vale baixar o que não sabe extrair");
   assertEquals(capturas.statuses, ["processing", "unsupported"]);
 });
@@ -380,7 +385,7 @@ Deno.test("R2-API-054: se só o update completed falha, remove o artigo para nã
   });
 
   assertEquals(capturas.claims, 1, "a reivindicação processing não pode falhar neste teste");
-  assertEquals(capturas.inserts, 1, "o artigo foi criado antes da falha terminal");
+  assertEquals(capturas.insertsPorTabela.knowledge_base_articles ?? 0, 1, "o artigo foi criado antes da falha terminal");
   assertEquals(capturas.deletes, [ARTICLE_ID], "artigo publicado é removido no rollback compensatório");
   assertEquals(capturas.statuses, ["processing", "failed"]);
 });
@@ -506,4 +511,59 @@ Deno.test("R2-API-054: resolução de objeto do storage usa lista de PERMITIDOS"
     resolveKbStorageObject(`${SUPABASE_URL}/storage/v1/object/public/whatsapp-media/kb/../fora.md`, SUPABASE_URL),
     { bucket: "whatsapp-media", objectPath: "fora.md" },
   );
+});
+
+// ─── IA-133 — ingestão segura: teto de tamanho e bytes que não são texto ────
+
+Deno.test("IA-133: arquivo acima do teto fica 'unsupported' com motivo e NÃO vira artigo", async () => {
+  const estado: Estado = { file: arquivo(), bytes: new Uint8Array(MAX_KB_FILE_BYTES + 1).fill(0x61) };
+  const { supabase, capturas } = clienteFalso(estado);
+
+  await comAmbiente(async () => {
+    const resp = await handleAiKbIngest(pedido(FILE_ID), { supabase });
+    assertEquals(resp.status, 200);
+    const body = await corpo(resp);
+    assertEquals(body.status, "unsupported");
+    assertEquals(body.articleId, null);
+    assert(String(body.reason).includes(`limite de ${MAX_KB_FILE_BYTES} bytes`), String(body.reason));
+  });
+
+  assertEquals(capturas.inserts, 0);
+  assertEquals(capturas.statuses, ["processing", "unsupported"]);
+});
+
+Deno.test("IA-133: binário (PDF) renomeado como .md fica 'unsupported' sem extrair", async () => {
+  const pdf = new TextEncoder().encode("%PDF-1.7\n1 0 obj << >> endobj");
+  const estado: Estado = { file: arquivo(), bytes: pdf };
+  const { supabase, capturas } = clienteFalso(estado);
+
+  await comAmbiente(async () => {
+    const resp = await handleAiKbIngest(pedido(FILE_ID), { supabase });
+    const body = await corpo(resp);
+    assertEquals(body.status, "unsupported");
+    assert(String(body.reason).startsWith("conteudo binario"), String(body.reason));
+  });
+
+  assertEquals(capturas.inserts, 0);
+});
+
+Deno.test("IA-133: arquivo com NUL nos primeiros bytes é binário; texto puro segue virando artigo", async () => {
+  const comNul = new Uint8Array([0x61, 0x62, 0x00, 0x63]);
+  const estado: Estado = { file: arquivo(), bytes: comNul };
+  const { supabase, capturas } = clienteFalso(estado);
+
+  await comAmbiente(async () => {
+    const body = await corpo(await handleAiKbIngest(pedido(FILE_ID), { supabase }));
+    assertEquals(body.status, "unsupported");
+  });
+  assertEquals(capturas.inserts, 0);
+
+  // Mesmo arquivo sem o NUL (texto puro, com acento) segue virando artigo.
+  const texto = new TextEncoder().encode("abc — prazo de 5 dias úteis");
+  const limpo = clienteFalso({ file: arquivo(), bytes: texto });
+  await comAmbiente(async () => {
+    const body = await corpo(await handleAiKbIngest(pedido(FILE_ID), { supabase: limpo.supabase }));
+    assertEquals(body.status, "completed");
+  });
+  assertEquals(limpo.capturas.insertsPorTabela.knowledge_base_articles ?? 0, 1);
 });

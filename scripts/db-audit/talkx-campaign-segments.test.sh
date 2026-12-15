@@ -42,7 +42,7 @@ postgres_image="${TALKX_CAMPAIGN_SEGMENTS_TEST_POSTGRES_IMAGE:-postgres:17-alpin
 container_name="talkx-campaign-segments-test-$$"
 test_password="talkx_campaign_segments_test_only"
 
-cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
@@ -71,7 +71,7 @@ expect_error() {
 
 start_postgres() {
   for attempt in 1 2 3; do
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
     # wal_level=logical: as operacoes de ALTER PUBLICATION da migration (parte 5)
     # so tem semantica real de Realtime com wal_level adequado; replica apenas
     # emite WARNING. O servidor definitivo sobe com logical.

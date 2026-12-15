@@ -2,7 +2,8 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
-import { goalPeriodRange } from '@/lib/localDay';
+import { goalPeriodRange, appDayKey } from '@/lib/localDay';
+import { contarAtendidosNoPeriodo, contarEncerramentosNoPeriodo, taxaDeResolucao } from './goalCounts';
 import { MessageSquare, Users, CheckCircle2 } from 'lucide-react';
 
 export interface Goal {
@@ -30,10 +31,44 @@ const DEFAULT_GOALS = {
   resolution_rate: { daily: 80, weekly: 80, monthly: 85 },
 };
 
-function getGoalTarget(
+/** Linha de `goals_configurations` como o hook lê (alvo VIGENTE + referência ao histórico). */
+export interface GoalConfigurationRow {
+  id: string;
+  goal_type: string;
+  daily_target: number;
+  weekly_target: number;
+  monthly_target: number;
+  is_active: boolean | null;
+}
+
+/** DASH-056: alvo que VALIA no início do período (histórico), para o progresso passado
+ *  não ser recalculado com o alvo de hoje. `at` = começo do recorte escolhido. */
+export interface GoalTargetAtPeriod {
+  goal_configuration_id: string;
+  daily_target: number;
+  weekly_target: number;
+  monthly_target: number;
+  is_active: boolean;
+}
+
+export function getGoalTarget(
   goalType: string, period: string,
-  customGoals?: Array<{ goal_type: string; daily_target: number; weekly_target: number; monthly_target: number; is_active: boolean | null }>
+  customGoals?: GoalConfigurationRow[],
+  historical?: GoalTargetAtPeriod[],
 ): number {
+  // Vigência do período primeiro; sem ela (histórico ainda não lido), o alvo de hoje.
+  const atPeriod = historical?.find(h => {
+    const config = customGoals?.find(c => c.id === h.goal_configuration_id);
+    return config?.goal_type === goalType && h.is_active;
+  });
+  if (atPeriod) {
+    switch (period) {
+      case 'today': return atPeriod.daily_target;
+      case 'week': return atPeriod.weekly_target;
+      case 'month': return atPeriod.monthly_target;
+      default: return atPeriod.daily_target;
+    }
+  }
   const customGoal = customGoals?.find(g => g.goal_type === goalType && (g.is_active ?? false));
   if (customGoal) {
     switch (period) {
@@ -78,9 +113,21 @@ export function useGoalsDashboard() {
 
   // A MESMA janela de período do aviso de conquista (useGoalNotifications), inclusive a
   // semana de segunda a domingo — as duas telas não podem contar recortes diferentes.
-  const dateRange = useMemo(() => goalPeriodRange(period), [period]);
+  // DASH-057: `dateRange` acompanha a virada do dia local; sem isso a tela aberta
+  // antes da meia-noite seguia mostrando (e mandando ao servidor) o recorte de ontem.
+  // O `dayTick` não entra no cálculo: ele existe só para forçar o recálculo.
+  const [dayTick, setDayTick] = useState(() => appDayKey(new Date()));
+  useEffect(() => {
+    const id = setInterval(() => {
+      const hoje = appDayKey(new Date());
+      setDayTick(prev => (prev === hoje ? prev : hoje));
+    }, 60_000);
+    return () => clearInterval(id);
+  }, []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const dateRange = useMemo(() => goalPeriodRange(period), [period, dayTick]);
 
-  const { data: profile } = useQuery({
+  const { data: profile, isLoading: loadingProfile } = useQuery({
     queryKey: ['my-profile', user?.id],
     queryFn: async () => {
       if (!user?.id) return null;
@@ -107,50 +154,65 @@ export function useGoalsDashboard() {
     enabled: !!profile?.id,
   });
 
+  // DASH-054: atendimento no período (conversa respondida), não contato criado no período.
   const { data: contactsCount, isLoading: loadingContacts } = useQuery({
-    queryKey: ['goals-contacts', period, profile?.id],
+    queryKey: ['goals-handled', period, profile?.id],
     queryFn: async () => {
       if (!profile?.id) return 0;
-      const { count, error } = await supabase.from('contacts').select('id', { count: 'exact', head: true })
-        .eq('assigned_to', profile.id).gte('created_at', dateRange.from.toISOString()).lte('created_at', dateRange.to.toISOString());
-      if (error) throw error;
-      return count ?? 0;
+      return contarAtendidosNoPeriodo(profile.id, dateRange.from, dateRange.to);
     },
     enabled: !!profile?.id,
   });
 
-  const { data: resolvedContactsCount, isLoading: loadingAnalyses } = useQuery({
-    queryKey: ['goals-resolved-contacts', period, profile?.id],
+  // DASH-053: encerramentos feitos pelo perfil no período (fato operacional).
+  const { data: closuresCount, isLoading: loadingClosures } = useQuery({
+    queryKey: ['goals-closures', period, profile?.id],
     queryFn: async () => {
       if (!profile?.id) return 0;
-      const { count, error } = await supabase.from('contacts').select('id', { count: 'exact', head: true })
-        .eq('assigned_to', profile.id)
-        .eq('conversation_status', 'resolved')
-        .gte('created_at', dateRange.from.toISOString())
-        .lte('created_at', dateRange.to.toISOString());
-      if (error) throw error;
-      return count ?? 0;
+      return contarEncerramentosNoPeriodo(profile.id, dateRange.from, dateRange.to);
     },
     enabled: !!profile?.id,
   });
 
-  const { data: customGoals } = useQuery({
+  const { data: customGoals, isFetched: configLoaded } = useQuery({
     queryKey: ['goals-config', profile?.id],
     queryFn: async () => {
       if (!profile?.id) return [];
       const { data, error } = await supabase.from('goals_configurations').select('*').eq('profile_id', profile.id);
       if (error) throw error;
-      return data || [];
+      return (data || []) as GoalConfigurationRow[];
     },
     enabled: !!profile?.id,
+  });
+
+  // DASH-056: alvo VIGENTE no instante de referência do período. Antes, mudar a meta reescrevia
+  // o passado: o progresso de ontem era medido com o alvo de hoje. A RPC devolve NULL quando a
+  // configuração não tinha versão naquele instante — aí o alvo atual continua valendo.
+  const referencia = dateRange.to;
+  const { data: historical } = useQuery({
+    queryKey: ['goals-config-vigente', profile?.id, referencia.toISOString(), customGoals?.map(c => c.id).join(',')],
+    queryFn: async () => {
+      const ids = (customGoals || []).map(c => c.id);
+      if (ids.length === 0) return [];
+      const { data, error } = await supabase.rpc('goal_target_at_period', {
+        p_goal_configuration_ids: ids,
+        p_at: referencia.toISOString(),
+      });
+      if (error) throw error;
+      return (data || []) as GoalTargetAtPeriod[];
+    },
+    // Só depois de a config carregar (antes disso a lista de ids é vazia) e quando existe
+    // meta configurada; sem config, o padrão do tipo responde e a vigência é irrelevante.
+    enabled: !!profile?.id && configLoaded && (customGoals?.length ?? 0) > 0,
   });
 
   const goals = useMemo((): Goal[] => {
     const messagesSent = messagesCount ?? 0;
     const contactsHandled = contactsCount ?? 0;
-    const resolvedContacts = resolvedContactsCount ?? 0;
-    const hasResolutionData = contactsHandled > 0;
-    const resolutionRate = hasResolutionData ? Math.round((resolvedContacts / contactsHandled) * 100) : 0;
+    // Encerramentos sem leitura (erro) não viram 0%: a taxa fica sem dado e sai da média.
+    const taxa = closuresCount === undefined ? null : taxaDeResolucao(closuresCount, contactsHandled);
+    const hasResolutionData = taxa !== null;
+    const resolutionRate = taxa ?? 0;
 
     // E42: bug de precedência — `!x === false` avalia (!x) === false, então
     // "sem config" (x undefined) virava SEMPRE inativo em vez de "usar
@@ -163,30 +225,39 @@ export function useGoalsDashboard() {
     const allGoals: Goal[] = [];
     if (isMessageGoalActive) {
       allGoals.push({ id: 'messages-sent', label: 'Mensagens Enviadas', description: 'Total de mensagens enviadas no período',
-        target: getGoalTarget('messages_sent', period, customGoals), current: messagesSent, unit: 'mensagens',
+        target: getGoalTarget('messages_sent', period, customGoals, historical), current: messagesSent, unit: 'mensagens',
         icon: MessageSquare, color: 'hsl(var(--primary))', priority: 'high' });
     }
     if (isContactGoalActive) {
-      allGoals.push({ id: 'contacts-handled', label: 'Contatos Atendidos', description: 'Novos contatos atribuídos a você',
-        target: getGoalTarget('contacts_handled', period, customGoals), current: contactsHandled, unit: 'contatos',
+      allGoals.push({ id: 'contacts-handled', label: 'Contatos Atendidos', description: 'Conversas com cliente que você respondeu no período',
+        target: getGoalTarget('contacts_handled', period, customGoals, historical), current: contactsHandled, unit: 'contatos',
         icon: Users, color: 'hsl(var(--chart-2))', priority: 'high' });
     }
     if (isResolutionGoalActive) {
-      allGoals.push({ id: 'resolution-rate', label: 'Taxa de Resolução', description: 'Percentual de conversas resolvidas',
-        target: getGoalTarget('resolution_rate', period, customGoals), current: resolutionRate, unit: '%',
+      allGoals.push({ id: 'resolution-rate', label: 'Taxa de Resolução', description: 'Encerramentos feitos por você sobre as conversas atendidas no período',
+        target: getGoalTarget('resolution_rate', period, customGoals, historical), current: resolutionRate, unit: '%',
         icon: CheckCircle2, color: 'hsl(var(--chart-3))', priority: 'medium', hasData: hasResolutionData });
     }
     return allGoals;
-  }, [messagesCount, contactsCount, resolvedContactsCount, period, customGoals]);
+  }, [messagesCount, contactsCount, closuresCount, period, customGoals, historical]);
 
+  // DASH-055: alvo 0 (config inválida ou sem default) não divide por zero. A meta
+  // continua ativa, mas sai do denominador — antes `current / 0` virava NaN e o
+  // progresso geral da tela virava "NaN%".
   const overallProgress = useMemo(() => {
-    const active = goals.filter(g => g.hasData !== false);
+    const active = goals.filter(g => g.hasData !== false && Number.isFinite(g.target) && g.target > 0);
     if (active.length === 0) return 0;
-    return Math.round(active.reduce((acc, g) => acc + Math.min((g.current / g.target) * 100, 100), 0) / active.length);
+    const soma = active.reduce((acc, g) => acc + Math.min((Math.max(0, g.current) / g.target) * 100, 100), 0);
+    return Math.round(soma / active.length);
   }, [goals]);
 
-  const completedGoals = useMemo(() => goals.filter(g => g.current >= g.target).length, [goals]);
-  const isLoading = loadingMessages || loadingContacts || loadingAnalyses;
+  const completedGoals = useMemo(
+    // DASH-055: alvo 0 nunca está "cumprido" (0 >= 0 não prova nada).
+    () => goals.filter(g => Number.isFinite(g.target) && g.target > 0 && g.current >= g.target).length,
+    [goals],
+  );
+  // Inclui o perfil: as contagens só habilitam depois dele, então sem isto a tela mostraria 0% antes dos dados.
+  const isLoading = loadingProfile || loadingMessages || loadingContacts || loadingClosures;
 
   useEffect(() => {
     if (isLoading || goals.length === 0) return;
@@ -197,7 +268,9 @@ export function useGoalsDashboard() {
       previousOverallComplete.current = true;
     } else if (!allGoalsCompleted) { previousOverallComplete.current = false; }
 
-    const currentCompletedIds = new Set(goals.filter(g => g.current >= g.target).map(g => g.id));
+    const currentCompletedIds = new Set(
+      goals.filter(g => Number.isFinite(g.target) && g.target > 0 && g.current >= g.target).map(g => g.id),
+    );
     currentCompletedIds.forEach(id => {
       if (!previousCompletedGoals.current.has(id)) {
         const goal = goals.find(g => g.id === id);

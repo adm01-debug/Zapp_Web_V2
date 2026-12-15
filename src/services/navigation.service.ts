@@ -127,9 +127,16 @@ export class NavigationService {
           // publico a que se destinam nao alcancava. `supervisao` e STAFF
           // (supervisor e admin); `admin` fica com Usuarios e Auditoria.
           { id: 'supervisao', icon: ShieldCheck, label: 'Supervisão', roles: STAFF_ROLES },
+          // Numeros que o banco ja calculava sem tela: `ops_metrics` e `get_send_metrics`
+          // (espera por fila, volume por conexao, saude do envio). As duas RPCs exigem
+          // admin/supervisor — o item usa o mesmo filtro (STAFF_ROLES).
+          { id: 'operacao', icon: Activity, label: 'Operação', roles: STAFF_ROLES },
           { id: 'admin', icon: UserCog, label: 'Admin', roles: ADMIN_ONLY },
           // HZ1-06: números da busca global. A RPC que alimenta a tela nega quem
           // não é admin/supervisor — o item usa o mesmo filtro (STAFF_ROLES).
+          // CV-143: serie diaria do copiloto RADAR. A RPC de recalculo exige
+          // admin/supervisor; o item usa o mesmo filtro (STAFF_ROLES).
+          { id: 'copilot-retention', icon: BarChart3, label: 'Retenção Copiloto', roles: STAFF_ROLES },
           { id: 'search-insights', icon: SearchCheck, label: 'Insights de Busca', roles: STAFF_ROLES },
           { id: 'themes', icon: Palette, label: 'Skins', roles: STAFF_ROLES },
           { id: 'docs', icon: BookOpen, label: 'Documentação', roles: STAFF_ROLES },

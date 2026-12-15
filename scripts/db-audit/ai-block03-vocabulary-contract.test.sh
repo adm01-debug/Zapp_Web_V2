@@ -40,7 +40,7 @@ target_container=""
 remove_container() {
   local name="$1"
   if [[ "$name" =~ ^zapp-v2-aivocab-[a-z0-9]+-test-[0-9]+$ ]]; then
-    docker rm -f "$name" >/dev/null 2>&1 || true
+    docker rm -f -v "$name" >/dev/null 2>&1 || true
   fi
 }
 

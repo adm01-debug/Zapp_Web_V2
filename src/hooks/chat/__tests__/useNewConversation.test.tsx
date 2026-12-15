@@ -37,7 +37,7 @@ vi.mock('@/integrations/supabase/client', () => ({
           return {
             maybeSingle: async () => ({ data: mocks.existingContact, error: null }),
             // usado pelo useEffect de conexões (whatsapp_connections): encadeado com .then
-            then: (cb: (v: unknown) => void) => cb({ data: [] }),
+            then: (cb: (v: unknown) => void) => cb({ data: [{ id: 'conn-1', name: 'Principal', instance_id: 'inst-1', is_default: true }] }),
           };
         },
         or: () => ({
@@ -88,12 +88,12 @@ describe('useNewConversation — criação de contato e invalidação de contado
       await result.current.handleSend();
     });
 
-    // payload do insert: telefone LIMPO (só dígitos) + nome + connection null
+    // payload do insert: telefone LIMPO (só dígitos) + nome + conexão padrão (E41)
     expect(mocks.insertPayloads).toHaveLength(1);
     expect(mocks.insertPayloads[0]).toEqual(expect.objectContaining({
       name: 'Fulano de Teste',
       phone: '11999990000',
-      whatsapp_connection_id: null,
+      whatsapp_connection_id: 'conn-1',
     }));
 
     // a checagem de duplicidade consultou o telefone LIMPO, não o formatado
@@ -108,7 +108,7 @@ describe('useNewConversation — criação de contato e invalidação de contado
       contactId: 'novo-id',
       content: 'Olá',
       messageType: 'text',
-      whatsappConnectionId: null,
+      whatsappConnectionId: 'conn-1',
     }));
     expect(onStarted).toHaveBeenCalledWith('novo-id');
     expect(onClose).toHaveBeenCalledOnce();

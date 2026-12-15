@@ -12,6 +12,7 @@ import { AutoTagOutput, buildAiEnvelope, parseModelOutput } from "../_shared/ai-
 import { normalizeSentiment, normalizeOperationalPriority } from "../_shared/ai-vocabulary.ts";
 import { normalizeScore } from "../_shared/ai-values.ts";
 import { parseJsonObject } from "../_shared/ai-json.ts";
+import { evaluateQueueSuggestion, isQueueUuid, type QueueDecision } from "../_shared/ai-queue-policy.ts";
 
 /**
  * Seam de teste (mesmo padrão das outras edge functions): tudo que o handler
@@ -70,6 +71,9 @@ export async function handleAiAutoTag(
     if (!parsed.success) return validationErrorResponse(parsed, req);
 
     const { contactId, messages: inputMessages } = parsed.data;
+    // IA-102 — simulação: calcula a classificação e a decisão de fila sem
+    // gravar nada (etiquetas, contato, notificações). Consome a cota de IA.
+    const dryRun = parsed.data.dryRun === true;
     let validContactId = contactId && isValidUUID(contactId) ? contactId : null;
 
     const env = deps.env ?? requireEnv;
@@ -119,12 +123,22 @@ export async function handleAiAutoTag(
       )
       .join('\n');
 
-    const { data: queues } = await supabase
+    // IA-102 — só filas ativas E não pausadas entram no prompt; é também a lista
+    // que a política usa para aceitar a sugestão. Erro na leitura = lista vazia
+    // (fail-closed: nenhuma fila é aplicada).
+    const { data: queues, error: queuesError } = await supabase
       .from('queues')
       .select('id, name, description')
-      .eq('is_active', true);
+      .eq('is_active', true)
+      .eq('paused', false);
+    if (queuesError) {
+      log.warn("Failed to load queues for AI routing", { error: queuesError.message });
+    }
+    const allowedQueueIds = new Set<string>(
+      queuesError ? [] : (queues ?? []).map((q: { id: string }) => q.id),
+    );
 
-    const queueList = queues && queues.length > 0
+    const queueList = !queuesError && queues && queues.length > 0
       ? queues.map((q: { name: string; id: string; description: string | null }) =>
           `- "${q.name}" (${q.id}): ${q.description || 'Sem descrição'}`
         ).join('\n')
@@ -226,7 +240,8 @@ Responda APENAS em JSON:
     }
 
     let tagsReplaced = false;
-    if (validContactId) {
+    let queueDecision: QueueDecision | null = null;
+    if (validContactId && !dryRun) {
       // Uma única transação no banco (IA-028): apaga SOMENTE as etiquetas de IA
       // e insere as novas, preservando etiqueta humana. O par anterior (delete
       // seguido de insert) não era atômico e ignorava {error} nos dois awaits.
@@ -268,11 +283,14 @@ Responda APENAS em JSON:
       if (updatedSentiment.value) updateData.ai_sentiment = updatedSentiment.value;
       if (updatedPriority.value) updateData.ai_priority = updatedPriority.value;
 
-      const suggestedQueueId = typeof result.suggested_queue_id === 'string'
-        ? result.suggested_queue_id
-        : null;
+      const suggestedQueueId = result.suggested_queue_id;
+      let canRouteToQueue = false;
+      let linkedQueueIds: string[] | null = null;
+      let linkLookupFailed = false;
 
-      if (suggestedQueueId && isValidUUID(suggestedQueueId)) {
+      // Consultas só quando a sugestão já passou pelas regras baratas da
+      // política (UUID e fila ativa/não pausada oferecida ao prompt).
+      if (isQueueUuid(suggestedQueueId) && allowedQueueIds.has(suggestedQueueId)) {
         // Este client roda com service_role (bypassa RLS e o trigger
         // trg_prevent_contact_queue_hijack, que só restringe role=authenticated).
         // Sem esta checagem, a sugestão da IA (prompt-injetável via mensagens do
@@ -280,7 +298,7 @@ Responda APENAS em JSON:
         const { data: isAdmin } = await supabase
           .rpc('is_admin_or_supervisor', { _user_id: __uid });
 
-        let canRouteToQueue = Boolean(isAdmin);
+        canRouteToQueue = Boolean(isAdmin);
         if (!canRouteToQueue) {
           const { data: profile } = await supabase
             .from('profiles')
@@ -301,11 +319,42 @@ Responda APENAS em JSON:
         }
 
         if (canRouteToQueue) {
-          updateData.queue_id = suggestedQueueId;
+          // IA-102 — vínculo fila × conexão do contato. Conexão sem vínculo (ou
+          // contato sem conexão) não restringe; erro de leitura não aplica.
+          const { data: contactRow, error: contactLookupError } = await supabase
+            .from('contacts')
+            .select('whatsapp_connection_id')
+            .eq('id', validContactId)
+            .maybeSingle();
+          const connectionId = (contactRow as { whatsapp_connection_id?: string | null } | null)
+            ?.whatsapp_connection_id ?? null;
+          if (contactLookupError) {
+            linkLookupFailed = true;
+          } else if (connectionId) {
+            const { data: links, error: linksError } = await supabase
+              .from('whatsapp_connection_queues')
+              .select('queue_id')
+              .eq('whatsapp_connection_id', connectionId);
+            if (linksError) linkLookupFailed = true;
+            else linkedQueueIds = (links ?? []).map((l: { queue_id: string }) => l.queue_id);
+          }
         }
       }
 
-      if (Object.keys(updateData).length > 0) {
+      queueDecision = evaluateQueueSuggestion({
+        suggestedQueueId,
+        allowedQueueIds,
+        linkedQueueIdsForConnection: linkedQueueIds,
+        canRoute: canRouteToQueue,
+        linkLookupFailed,
+      });
+      if (queueDecision.apply) {
+        updateData.queue_id = suggestedQueueId as string;
+      } else if (queueDecision.reason !== 'no_suggestion') {
+        log.info("queue suggestion not applied", { reason: queueDecision.reason });
+      }
+
+      if (!dryRun && Object.keys(updateData).length > 0) {
         const { error: contactError } = await supabase
           .from('contacts')
           .update(updateData)
@@ -318,7 +367,7 @@ Responda APENAS em JSON:
         }
       }
 
-      if (result.requires_immediate_attention === true && updatedPriority.value === 'urgent') {
+      if (!dryRun && result.requires_immediate_attention === true && updatedPriority.value === 'urgent') {
         const { data: admins } = await supabase
           .from('user_roles')
           .select('user_id')
@@ -350,7 +399,12 @@ Responda APENAS em JSON:
         capability: 'ai-auto-tag',
         status: 'ok',
         data: result,
-        evidence: { tagCount: tagPayload.length, tagsReplaced },
+        evidence: {
+          tagCount: tagPayload.length,
+          tagsReplaced,
+          ...(queueDecision ? { queueDecision } : {}),
+          ...(dryRun ? { dryRun: true } : {}),
+        },
       }),
       // Compatibilidade com o front: a chave `tags` segue no topo da resposta.
       tags: validated.data.tags,

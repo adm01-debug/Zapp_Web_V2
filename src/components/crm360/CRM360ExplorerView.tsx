@@ -21,7 +21,11 @@ import { PageHeader } from '@/components/layout/PageHeader';
 export function CRM360ExplorerView() {
   const { isSupervisor, loading: roleLoading } = useUserRole();
   const crmIntegrationEnabled = useCRMIntegrationEnabled();
-  const [activeTab, setActiveTab] = useState<string>(TABS[0].id);
+  // ES-30: "Abrir no CRM" (e-mail, contatos, qualquer módulo) chega aqui como
+  // `/?view=crm360&crmCompany=<nome>`; a busca inicial usa o mesmo filtro do campo
+  // de busca da aba, para a empresa abrir já localizada em vez de lista completa.
+  const [initialSearch] = useState(() => new URLSearchParams(window.location.search).get('crmCompany')?.trim() ?? '');
+  const [activeTab, setActiveTab] = useState<string>(() => (initialSearch ? 'companies' : TABS[0].id));
   const [companyDialogOpen, setCompanyDialogOpen] = useState(false);
   const [contactDialogOpen, setContactDialogOpen] = useState(false);
   const [editingCompany, setEditingCompany] = useState<Record<string, unknown> | null>(null);
@@ -138,6 +142,7 @@ export function CRM360ExplorerView() {
                       tabConfig={tab}
                       onRowClick={tab.editable ? (row) => handleRowClick(tab.id, row) : undefined}
                       onCreateClick={tab.editable ? () => handleCreateClick(tab.id) : undefined}
+                      initialSearch={tab.id === 'companies' ? initialSearch : undefined}
                     />
                   </CardContent>
                 </Card>

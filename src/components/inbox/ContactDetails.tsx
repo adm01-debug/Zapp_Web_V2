@@ -4,18 +4,24 @@ import { buildEditContactShape } from './contact-details/editContactShape';
 import { Conversation } from '@/types/chat';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { PanelRightClose, Brain, Send } from 'lucide-react';
+import { PanelRightClose, Brain, Send, Building2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ContactHeaderSection } from './contact-details/ContactHeaderSection';
 import { ContactSidebarSections } from './contact-details/sidebar/ContactSidebarSections';
 import { SidebarSection } from './contact-details/sidebar/SidebarSection';
 import { ContactIntelligencePanel } from './contact-details/ContactIntelligencePanel';
+import { ExternalContact360Panel } from './contact-details/ExternalContact360Panel';
 import { ContactDeliveryPanel } from './contact-details/ContactDeliveryPanel';
+import { ConversationMemorySection } from './contact-details/ConversationMemorySection';
+import { AtendimentoSection } from './contact-details/AtendimentoSection';
+import { SlaTimelineSection } from './contact-details/SlaTimelineSection';
+import { ContactCustomFieldsSection } from './contact-details/ContactCustomFieldsSection';
 import { useContactEnrichedData } from '@/hooks/crm/useContactEnrichedData';
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
 import { useContactQuickActions } from '@/hooks/inbox/useContactQuickActions';
 import { Accordion } from '@/components/ui/accordion';
 import { getStoredSidebarState, saveSidebarState } from './contact-details/sidebar/sidebarSections';
+import { CRMSyncButton } from './CRMAutoSync';
 
 interface ContactDetailsProps {
   conversation: Conversation;
@@ -65,7 +71,9 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
 
   const quickActions = useContactQuickActions(contact);
 
-  // Bloquear grava via useContactQuickActions (bloqueio real na Evolution);
+  // Bloquear/Desbloquear grava via useContactQuickActions: bloqueio real na
+  // Evolution + estado no banco (RPC set_contact_blocked, com autor e instante
+  // na trilha contact_block_audit). O item do menu alterna pelo estado do banco.
   // Arquivar delega ao archiveContact, que grava `conversation_status: 'archived'`
   // pelo helper canônico (semântica única: NÃO mexe em assigned_to) e cujo
   // Desfazer devolve o status anterior. VIP não existe mais: a função de tags de
@@ -74,7 +82,7 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
     switch (action) {
       case 'edit': setEditDialogOpen(true); break;
       case 'archive': void archiveContact(contact.id); break;
-      case 'block': void quickActions.block(); break;
+      case 'block': void quickActions.alternarBloqueio(); break;
     }
   };
 
@@ -89,6 +97,13 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
         <div className="flex items-center gap-2">
           <div className="w-1 h-5 rounded-full bg-primary" />
           <h3 className="font-semibold text-foreground text-sm">Detalhes do Contato</h3>
+          {/* O botão manual de sincronização com o CRM existia com dois testes
+              próprios (`crm-desligado`, `dica-focavel`) e nunca tinha tela: o
+              `CRMAutoSync` renderizado no ChatPanel é nulo (o gatilho de banco já
+              enfileira toda closure). Aqui fica o caminho manual. */}
+          <TooltipProvider>
+            <CRMSyncButton conversation={conversation} />
+          </TooltipProvider>
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -105,13 +120,14 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
       <div className="flex-1 min-h-0 flex flex-col">
         <AnimatePresence>
           {showCompactHeader && (
-            <ContactHeaderSection contact={{ ...contact, avatar: contact.avatar ?? undefined, email: contact.email ?? undefined }} enrichedData={enrichedData} conversation={conversation} onQuickAction={handleQuickAction} isCompact />
+            <ContactHeaderSection contact={{ ...contact, avatar: contact.avatar ?? undefined, email: contact.email ?? undefined }} enrichedData={enrichedData} conversation={conversation} onQuickAction={handleQuickAction} isContactBlocked={quickActions.isBlocked} isCompact />
           )}
         </AnimatePresence>
 
         <ContactHeaderSection
           contact={{ ...contact, avatar: contact.avatar ?? undefined, email: contact.email ?? undefined }} enrichedData={enrichedData} conversation={conversation}
           onQuickAction={handleQuickAction} hasExpandedSections={accordionValue.length > 0}
+          isContactBlocked={quickActions.isBlocked}
           onCollapseAll={() => { setAccordionValue([]); saveSidebarState([]); }}
         />
 
@@ -124,7 +140,7 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
             <SidebarSection
               index={3} value="intelligence" tone="blue"
               icon={<Brain />} title="Inteligência comercial"
-              subtitle="Risco de churn e melhores horários de contato"
+              subtitle="Briefing, risco de churn e melhores horários de contato"
             >
               <ContactIntelligencePanel contactId={contact.id} />
             </SidebarSection>
@@ -135,6 +151,28 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
             >
               <ContactDeliveryPanel contactId={contact.id} />
             </SidebarSection>
+            {/* Resgate: a visao 360 do CRM externo (empresa, decisores, historico
+                de interacoes, canais) tinha hook e tipos na main desde sempre, mas
+                nenhuma tela. Recolhida por padrao, igual as vizinhas: o
+                useExternalContact360 so consulta quando a secao abre. */}
+            <SidebarSection
+              index={5} value="crm360" tone="purple"
+              icon={<Building2 />} title="Visão 360 do CRM"
+              subtitle="Empresa, decisores, histórico de interações e canais"
+            >
+              <ExternalContact360Panel contactId={contact.id} />
+            </SidebarSection>
+            {/* Restaurados (2026-11-12): começam recolhidos e só buscam dado ao abrir. */}
+            <ConversationMemorySection contactId={contact.id} index={6} />
+            <AtendimentoSection contactId={contact.id} phone={contact.phone} name={contact.name} index={7} />
+            {/* Resgate: a linha do tempo de SLA (marcos reais de `conversation_sla`
+                + transferências de `conversation_events`) tinha lib, hook e testes na
+                main desde 12/10, mas nenhuma tela. Recolhida por padrão, como as
+                vizinhas: a leitura só acontece quando o atendente abre a seção. */}
+            <SlaTimelineSection contactId={contact.id} index={8} />
+            {/* Campos personalizados: tabela e hook já existiam, faltava a tela de edição.
+                Recolhida por padrão: a leitura só acontece quando a seção abre. */}
+            <ContactCustomFieldsSection contactId={contact.id} index={9} />
           </Accordion>
         </div>
       </div>

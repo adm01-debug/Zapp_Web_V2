@@ -37,8 +37,10 @@ vi.mock('@/hooks/chat/useTeamChat', () => ({
 vi.mock('@/hooks/team-chat/useTeamChatMutations', () => ({
   useRenameConversation: () => ({ mutateAsync: vi.fn() }),
   useRemoveConversationMember: () => ({ mutateAsync: vi.fn() }),
+  useSetTeamMemberRole: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
   useLeaveConversation: () => ({ mutateAsync: vi.fn() }),
   useDeleteConversation: () => ({ mutateAsync: vi.fn() }),
+  useSetTeamMemberFlags: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
 }));
 
 vi.mock('@/hooks/team-chat/useTeamMessages', () => ({
@@ -49,9 +51,17 @@ vi.mock('@/hooks/team-chat/useTeamMessageReactions', () => ({
   useTeamMessageReactions: () => ({}),
 }));
 
-vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: vi.fn(), storage: { from: vi.fn() } },
-}));
+vi.mock('@/integrations/supabase/client', () => {
+  // F85: o painel passou a abrir o canal de "digitando" (useTeamTyping) — o mock
+  // precisa do canal, senão o renderHook morre em `supabase.channel is not a function`.
+  const canal: Record<string, unknown> = {};
+  canal.on = () => canal;
+  canal.subscribe = () => canal;
+  canal.send = vi.fn(() => Promise.resolve('ok'));
+  return {
+    supabase: { from: vi.fn(), storage: { from: vi.fn() }, channel: () => canal, removeChannel: () => Promise.resolve('ok') },
+  };
+});
 
 const conversa = (type: TeamConversation['type']): TeamConversation => ({
   id: 'conv-a',

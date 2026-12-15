@@ -8,10 +8,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Clock, MessageSquare, Bell, Palette, RefreshCw,
   Keyboard, Volume2, ArrowRight, Package, Globe, TrendingUp, Settings,
-  MessageSquareHeart, Bot, Brain, Users,
+  MessageSquareHeart, Bot, Brain, Users, UserRound, ShieldCheck, Mail,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { AIProvidersManager } from '@/components/settings/AIProvidersManager';
+import { AssistantProfileSettings } from '@/components/settings/AssistantProfileSettings';
 import { CSATAutoConfig } from '@/components/settings/CSATAutoConfig';
 import { ChatbotL1Config } from '@/components/settings/ChatbotL1Config';
 import { LanguageSelector } from '@/components/settings/LanguageSelector';
@@ -28,6 +29,8 @@ import { ScheduleSettings } from '@/components/settings/ScheduleSettings';
 import { MessagesSettings } from '@/components/settings/MessagesSettings';
 import { AutomationSettings } from '@/components/settings/AutomationSettings';
 import { AppearanceSettings } from '@/components/settings/AppearanceSettings';
+import { DevicesPanel } from '@/components/security/DevicesPanel';
+import { EmailSignaturesSettings } from '@/components/settings/EmailSignaturesSettings';
 import { PageTemplate } from '@/components/layout/PageTemplate';
 import { useUserSettings } from '@/hooks/system/useUserSettings';
 import { useOnboarding } from '@/hooks/ui/useOnboarding';
@@ -46,6 +49,7 @@ const TABS_META: Record<string, { label: string; icon: LucideIcon; staffOnly: bo
   followup: { label: 'Follow-up', icon: ArrowRight, staffOnly: true },
   'chatbot-l1': { label: 'Chatbot L1', icon: Bot, staffOnly: true },
   'ai-providers': { label: 'Gestão IA', icon: Brain, staffOnly: true },
+  'assistant-profile': { label: 'Assistente', icon: UserRound, staffOnly: false },
   csat: { label: 'CSAT', icon: MessageSquareHeart, staffOnly: true },
   nps: { label: 'NPS', icon: TrendingUp, staffOnly: true },
   notifications: { label: 'Notificações', icon: Bell, staffOnly: false },
@@ -54,6 +58,12 @@ const TABS_META: Record<string, { label: string; icon: LucideIcon; staffOnly: bo
   sounds: { label: 'Sons', icon: Volume2, staffOnly: false },
   global: { label: 'Global', icon: Globe, staffOnly: true },
   media: { label: 'Mídia', icon: Package, staffOnly: true },
+  // `DevicesPanel` (sessoes Auth + dispositivos do proprio usuario) so existia
+  // dentro da view `security`, que e STAFF_ROLES: quem e agente nao alcancava a
+  // propria lista de logins nem o botao de encerrar. Aqui a aba e pessoal.
+  devices: { label: 'Dispositivos', icon: ShieldCheck, staffOnly: false },
+  // Assinatura e dado pessoal (RLS por dono em email_signatures): todo papel autenticado.
+  'email-signatures': { label: 'Assinatura de e-mail', icon: Mail, staffOnly: false },
 };
 
 // Grupos logicos montados olhando o CONTEUDO de cada painel (nao o nome):
@@ -64,10 +74,11 @@ const TABS_META: Record<string, { label: string; icon: LucideIcon; staffOnly: bo
 // de midia. A ordem das abas dentro do grupo preserva a ordem original da barra.
 const TAB_GROUPS: { id: string; label: string; icon: LucideIcon; tabs: string[] }[] = [
   { id: 'atendimento', label: 'Atendimento', icon: MessageSquare, tabs: ['schedule', 'messages', 'automation', 'routing', 'followup'] },
-  { id: 'ia', label: 'Inteligência artificial', icon: Bot, tabs: ['chatbot-l1', 'ai-providers'] },
+  { id: 'ia', label: 'Inteligência artificial', icon: Bot, tabs: ['chatbot-l1', 'ai-providers', 'assistant-profile'] },
   { id: 'qualidade', label: 'Qualidade', icon: MessageSquareHeart, tabs: ['csat', 'nps'] },
   { id: 'aparencia', label: 'Aparência', icon: Palette, tabs: ['notifications', 'appearance', 'shortcuts', 'sounds'] },
   { id: 'sistema', label: 'Sistema', icon: Settings, tabs: ['global', 'media'] },
+  { id: 'conta', label: 'Conta e segurança', icon: ShieldCheck, tabs: ['devices', 'email-signatures'] },
 ];
 
 export function SettingsView() {
@@ -290,6 +301,18 @@ export function SettingsView() {
             <AIProvidersManager />
           </TabsContent>
         )}
+
+        <TabsContent value="assistant-profile">
+          <AssistantProfileSettings />
+        </TabsContent>
+
+        <TabsContent value="devices">
+          <DevicesPanel />
+        </TabsContent>
+
+        <TabsContent value="email-signatures">
+          <EmailSignaturesSettings />
+        </TabsContent>
       </Tabs>
       )}
     </PageTemplate>

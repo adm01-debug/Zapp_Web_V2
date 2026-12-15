@@ -22,7 +22,6 @@ import { format } from 'date-fns';
 import { appDayEnd, appDayStart, appMonthStart } from '@/lib/localDay';
 import { ptBR } from 'date-fns/locale';
 import { useAgents } from '@/hooks/crm/useAgents';
-import { useUserRole } from '@/hooks/system/useUserRole';
 import { useQueues } from '@/hooks/business/useQueues';
 import { FILTER_OPTIONS } from './ContactTypeFilter';
 import { InboxSavedFiltersMenu } from './InboxSavedFiltersMenu';
@@ -52,6 +51,11 @@ interface InboxFiltersProps {
   filters: InboxFiltersState;
   onFiltersChange: (filters: InboxFiltersState) => void;
   showAll?: boolean;
+  /**
+   * Permissão `inbox.view_all` (não o papel): libera "Mostrar todos" e o filtro por agente.
+   * Sem ela os dois controles não aparecem.
+   */
+  canViewAll?: boolean;
   onShowAllChange?: (v: boolean) => void;
   selectedContactType?: string | null;
   onContactTypeChange?: (v: string | null) => void;
@@ -79,7 +83,7 @@ const DATE_PRESETS = [
 
 export function InboxFilters({
   filters, onFiltersChange,
-  showAll = false, onShowAllChange,
+  showAll = false, canViewAll = false, onShowAllChange,
   selectedContactType = null, onContactTypeChange,
   selectedQueueId = null, onQueueChange,
   onRefetch, isRefetching = false,
@@ -87,9 +91,8 @@ export function InboxFilters({
 }: InboxFiltersProps) {
   const [isOpen, setIsOpen] = useState(false);
   const { agents } = useAgents();
-  const { isAdmin, isSupervisor } = useUserRole();
   const { queues } = useQueues();
-  const canShowAll = isAdmin || isSupervisor;
+  const canShowAll = canViewAll;
 
   const activeFiltersCount =
     filters.status.length +

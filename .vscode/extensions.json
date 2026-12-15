@@ -13,8 +13,7 @@
     "gruntfuggly.todo-tree",
     "github.copilot",
     "ms-vscode.vscode-typescript-next",
-    "wayou.vscode-todo-highlight",
-    "ms-edgedevtools.vscode-edge-devtools"
+    "wayou.vscode-todo-highlight"
   ],
   "unwantedRecommendations": []
 }

@@ -31,13 +31,13 @@ const SUPABASE_URL = "https://projeto-teste.supabase.co";
 // convergir para a mesma chave UUID canônica em minúsculas.
 const PROVIDER_ID = "A1111111-B222-4333-8444-55555555555F";
 const PROVIDER_KEY = PROVIDER_ID.toLowerCase();
-const PROVIDER_ENDPOINT = "https://provedor-teste.invalid/v1/chat/completions";
+const PROVIDER_ENDPOINT = "https://api.openai.com/v1/chat/completions";
 const PROVEDOR = {
   id: PROVIDER_ID,
   name: "Provedor Teste",
   provider_type: "openai_compatible",
   api_endpoint: PROVIDER_ENDPOINT,
-  api_key_secret_name: "TEST_PROVIDER_KEY",
+  api_key_secret_name: "OPENAI_API_KEY",
   model: "modelo-teste",
   system_prompt: null,
   config: null,
@@ -52,7 +52,7 @@ function stubEnv(): () => void {
   const envs = {
     SUPABASE_URL,
     SUPABASE_SERVICE_ROLE_KEY: "service-role-key-de-teste",
-    TEST_PROVIDER_KEY: "chave-de-teste",
+    OPENAI_API_KEY: "chave-de-teste",
   };
   for (const [nome, valor] of Object.entries(envs)) {
     prev[nome] = Deno.env.get(nome);
@@ -74,6 +74,11 @@ interface EstadoStub {
   /** Status/body que o ENDPOINT DO PROVEDOR devolve. */
   providerStatus: number;
   providerBody: unknown;
+  /**
+   * Linhas de `feature_flags` visíveis para o gate de provedor (SL-010). Ausente
+   * (`undefined`) = tabela vazia, que é "o operador não desligou" — nada bloqueia.
+   */
+  flags?: Array<{ key: string; enabled: boolean }>;
 }
 
 interface Contadores {
@@ -82,6 +87,8 @@ interface Contadores {
   leiturasLedger: number;
   consultasLedger: string[];
   insertsLog: Array<Record<string, unknown>>;
+  /** Leituras do gate de provedor em `feature_flags` (SL-010). */
+  leiturasFlags: number;
 }
 
 function stubFetch(estado: EstadoStub): { contadores: Contadores; restaurar: () => void } {
@@ -91,6 +98,7 @@ function stubFetch(estado: EstadoStub): { contadores: Contadores; restaurar: () 
     leiturasLedger: 0,
     consultasLedger: [],
     insertsLog: [],
+    leiturasFlags: 0,
   };
   const original = globalThis.fetch;
   globalThis.fetch = ((input: string | URL | Request, init?: RequestInit) => {
@@ -134,6 +142,15 @@ function stubFetch(estado: EstadoStub): { contadores: Contadores; restaurar: () 
         });
       }
       return Promise.resolve(json([], 201));
+    }
+    if (url.includes("/rest/v1/feature_flags")) {
+      contadores.leiturasFlags++;
+      // Fiel ao PostgREST: `.maybeSingle()` devolve UM OBJETO (ou null), nunca lista —
+      // é o que o gate de provedor consome (SL-010 e IA-009 §2.2).
+      const filtro = new URL(url).searchParams.get("key");
+      const chave = filtro?.startsWith("eq.") ? filtro.slice(3) : null;
+      const linha = (estado.flags ?? []).find((flag) => flag.key === chave) ?? null;
+      return Promise.resolve(json(linha));
     }
     return Promise.reject(new Error(`fetch nao esperado no teste: ${metodo} ${url}`));
   }) as typeof fetch;
@@ -184,6 +201,15 @@ function ledgerComErros(quantidade: number, idadeMs: number, passoMs = 1_000) {
   }));
 }
 
+/**
+ * IA-016 — o adaptador passou a sair por `validatedAiFetch`, que resolve o DNS do
+ * endpoint (anti-rebinding). Este contrato roda sem rede (`--allow-net=127.0.0.1`)
+ * e o endpoint do provedor aqui é fictício, então o resolver é injetado com um IP
+ * PÚBLICO fixo. A política de egress continua aplicada — só a consulta DNS deixa
+ * de depender da rede do CI.
+ */
+const dnsPublico = () => Promise.resolve(["93.184.216.34"] as const);
+
 function chamarGenerate() {
   return generateWithRouting({
     purpose: "tagging",
@@ -192,6 +218,7 @@ function chamarGenerate() {
     messages: [{ role: "user", content: "oi" }],
     // Orçamento desligado no teste: isola o circuito (reserva é da IA-044).
     budgetTokens: 0,
+    dns: dnsPublico,
   });
 }
 
@@ -568,4 +595,137 @@ Deno.test("IA-050: deriveCircuitVerdict — limiar, janela, cooldown e o que NÃ
     ).state,
     "closed",
   );
+});
+
+// ---------------------------------------------------------------------------
+// (SL-010) Kill switch por PROVEDOR: `ai.provider.<nome>` = false bloqueia a
+// chamada ANTES de gastar token, e o bloqueio entra no ledger como 'denied'.
+// ---------------------------------------------------------------------------
+Deno.test("SL-010: provedor desligado em feature_flags bloqueia SEM chamar o provedor", async () => {
+  const restaurarEnv = stubEnv();
+  const estado: EstadoStub = {
+    ledger: [],
+    probeHits: 1,
+    providerStatus: 200,
+    providerBody: SUCESSO_PROVEDOR,
+    // A chave que a migration da IA-009 §2.2 semeia para 'openai_compatible'.
+    flags: [{ key: "ai.provider.openai", enabled: false }],
+  };
+  const { contadores, restaurar } = stubFetch(estado);
+  try {
+    const resultado = await chamarGenerate();
+
+    assertEquals(resultado.ok, false, "provedor desligado tinha de devolver falha explícita");
+    assertEquals(resultado.errorCode, "AI_DISABLED", "o código tem de dizer que foi o operador");
+    assertEquals(resultado.response.status, 503, "desligamento responde 503, não 200");
+    assertEquals(resultado.data, null, "nada do provedor pode ser devolvido como dado");
+    assertEquals(
+      contadores.provedor,
+      0,
+      "com o provedor desligado NENHUMA chamada pode chegar ao endpoint (sem custo)",
+    );
+    assert(contadores.leiturasFlags > 0, "o gate tinha de consultar feature_flags");
+    assertEquals(contadores.leiturasLedger, 0, "o gate vem antes da leitura do circuito");
+
+    assertEquals(contadores.insertsLog.length, 1, "o desligamento tinha de ser auditado");
+    assertEquals(
+      contadores.insertsLog[0]?.status,
+      "denied",
+      "'denied' é o status sem chamada ao provedor (não consome quota nem abre circuito)",
+    );
+    assertLogComProvider(contadores, "denied");
+  } finally {
+    restaurar();
+    restaurarEnv();
+  }
+});
+
+Deno.test("SL-010: sem linha em feature_flags o provedor continua liberado (zero regressão)", async () => {
+  const restaurarEnv = stubEnv();
+  // `flags` ausente = tabela vazia em produção hoje. A ausência NÃO pode bloquear.
+  const estado: EstadoStub = {
+    ledger: ledgerComErros(2, 5_000),
+    probeHits: 1,
+    providerStatus: 200,
+    providerBody: SUCESSO_PROVEDOR,
+  };
+  const { contadores, restaurar } = stubFetch(estado);
+  try {
+    const resultado = await chamarGenerate();
+    assertEquals(resultado.ok, true, "sem semente o provedor tinha de responder normalmente");
+    assertEquals(contadores.provedor, 1, "a chamada tinha de chegar ao provedor");
+    assert(contadores.leiturasFlags > 0, "o gate consulta a chave mesmo quando ela não existe");
+    assertLogComProvider(contadores, "success");
+  } finally {
+    restaurar();
+    restaurarEnv();
+  }
+});
+
+// ──────────────────────────────────────────────────────────────────────────────────
+// IA-044 × IA-050 — negação de ORÇAMENTO não é falha de provedor.
+//
+// O defeito medido em produção (7 dias até 02/12/2026, `ai_usage_logs`): o
+// `copilot-live` teve 3.574 negações de orçamento, 3.009 bloqueios de circuito e
+// apenas 4 erros REAIS de provedor. A negação era gravada como `'error'`, o circuito
+// conta `'error'` como desfecho de provedor, e 5 negações seguidas abriam o circuito
+// do DeepSeek. Como `circuit_open` é ignorado na derivação, só um `success` fechava —
+// e o orçamento negava quase todas as chamadas, então o circuito ficava preso aberto.
+// ──────────────────────────────────────────────────────────────────────────────────
+
+Deno.test("IA-044: negação de orçamento (budget_denied) NÃO abre o circuito", async () => {
+  const { deriveCircuitVerdict } = await import("./ai-circuit.ts");
+  const { AI_BUDGET_DENIED_STATUS } = await import("./ai-generate.ts");
+  const agora = Date.now();
+  const iso = (idadeMs: number) => new Date(agora - idadeMs).toISOString();
+  const cfg = { failureThreshold: 5, windowMs: 300_000, cooldownMs: 60_000 };
+
+  assertEquals(AI_BUDGET_DENIED_STATUS, "budget_denied");
+
+  // 10 negações seguidas: mais que o dobro do limiar, e o circuito segue FECHADO.
+  const soNegacoes = Array.from({ length: 10 }, (_, i) => ({
+    status: AI_BUDGET_DENIED_STATUS,
+    created_at: iso(1_000 * (i + 1)),
+  }));
+  const veredito = deriveCircuitVerdict(soNegacoes, agora, cfg);
+  assertEquals(veredito.state, "closed", "orçamento negado não é desfecho de provedor");
+  assertEquals(veredito.consecutiveFailures, 0);
+
+  // Controle negativo: as MESMAS 10 linhas como 'error' (o comportamento de antes)
+  // abrem o circuito. É a prova de que o teste mede a mudança de status.
+  assertEquals(
+    deriveCircuitVerdict(
+      soNegacoes.map((l) => ({ ...l, status: "error" })),
+      agora,
+      cfg,
+    ).state,
+    "open",
+  );
+
+  // E a negação no topo não ESCONDE a falha real de provedor logo abaixo: ela é
+  // ignorada, não encerra a sequência (diferente de `success`).
+  const comFalhaReal = [
+    { status: AI_BUDGET_DENIED_STATUS, created_at: iso(500) },
+    ...Array.from({ length: 5 }, (_, i) => ({ status: "error", created_at: iso(1_000 * (i + 1)) })),
+  ];
+  const aindaAbre = deriveCircuitVerdict(comFalhaReal, agora, cfg);
+  assertEquals(aindaAbre.state, "open", "falha real de provedor continua abrindo o circuito");
+  assertEquals(aindaAbre.consecutiveFailures, 5);
+});
+
+Deno.test("IA-044: budget_denied não consome quota nem entra como chamada paga", async () => {
+  const { contaParaQuota, linhaConsomeQuota } = await import("./ai-usage.ts");
+  const { AI_BUDGET_DENIED_STATUS } = await import("./ai-generate.ts");
+
+  // `linhaConsomeQuota` recebe `Pick<LinhaDeConsumo, "status" | "attempt">`: literal com
+  // campo a mais nao compila (TS2353). `contaParaQuota` recebe a linha inteira.
+  const paraQuota = { status: AI_BUDGET_DENIED_STATUS, attempt: 1 };
+  const linha = { id: "l1", ...paraQuota };
+  assertEquals(linhaConsomeQuota(paraQuota), false, "chamada que não aconteceu não gasta cota diária");
+  assertEquals(contaParaQuota(linha).cobra, false);
+  assertEquals(contaParaQuota(linha).motivo, "sem_chamada_ao_provedor");
+
+  // Controle negativo: com 'error' (o comportamento de antes) a negação consumia a
+  // cota diária do vendedor por uma chamada que nunca saiu.
+  assertEquals(linhaConsomeQuota({ status: "error", attempt: 1 }), true);
 });

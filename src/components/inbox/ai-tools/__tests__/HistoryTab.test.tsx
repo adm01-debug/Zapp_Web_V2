@@ -73,3 +73,27 @@ describe('HistoryTab (IA-026)', () => {
     expect(screen.getByText('Nenhuma análise anterior')).toBeInTheDocument();
   });
 });
+
+describe('HistoryTab — rótulo do sentimento no histórico (C16)', () => {
+  it('cada análise exibe o emoji do sentimento, não só o percentual', () => {
+    render(<HistoryTab analyses={[analiseCompleta]} historyLoading={false} onLoadHistory={vi.fn()} />);
+
+    const selos = screen.getAllByTestId('analise-historico-sentimento');
+    expect(selos).toHaveLength(1);
+    expect(selos[0].textContent?.trim()).not.toBe('');
+    expect(screen.getByText('82%')).toBeInTheDocument();
+  });
+
+  it('sentimento desconhecido não inventa rótulo nem quebra a linha', () => {
+    render(
+      <HistoryTab
+        analyses={[{ ...analiseCompleta, sentiment: 'indefinido' }]}
+        historyLoading={false}
+        onLoadHistory={vi.fn()}
+      />,
+    );
+
+    // O componente cai no nível neutro (fallback documentado) — a linha continua lá.
+    expect(screen.getByText('Resumo salvo')).toBeInTheDocument();
+  });
+});

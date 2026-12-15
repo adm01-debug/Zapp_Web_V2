@@ -49,7 +49,7 @@ vi.mock('@/hooks/chat/useConversationActions', () => ({
     snoozeConversation: vi.fn(),
   }),
 }));
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: () => ({ createAndGetId: vi.fn() }),
   tomorrowAtNine: () => new Date('2026-10-07T09:00:00.000Z'),
 }));
@@ -188,5 +188,39 @@ describe('ChatInputArea — painel RADAR fases 8-15 (CV-071..150)', () => {
     );
 
     expect(screen.queryByText(/Objeção:/i)).not.toBeInTheDocument();
+  });
+});
+
+describe('ChatInputArea — painel RADAR fase 9 (CV-089/CV-090)', () => {
+  beforeEach(() => {
+    cleanup();
+    Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 1024 });
+  });
+
+  it('exibe o kit por ocasião quando a conversa cita o evento (CV-089)', () => {
+    render(<Harness messages={[msgCliente('Preciso de 200 canecas para o evento corporativo')]} />);
+
+    expect(screen.getByText('Kit Executivo')).toBeInTheDocument();
+  });
+
+  it('exibe o gatilho de mockup quando o cliente pede para ver como fica (CV-090)', () => {
+    render(<Harness messages={[msgCliente('como ficaria com meu logo?')]} />);
+
+    expect(screen.getByText('Momento ideal para mockup')).toBeInTheDocument();
+  });
+
+  it('no mobile os dois cartões da fase 9 não aparecem', () => {
+    Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 375 });
+    render(<Harness messages={[msgCliente('Preciso de 200 canecas para o evento corporativo')]} />);
+
+    expect(screen.queryByText('Kit Executivo')).not.toBeInTheDocument();
+    expect(screen.queryByText('Momento ideal para mockup')).not.toBeInTheDocument();
+  });
+
+  it('o cartão de upsell aparece uma única vez (o da fase 9 saiu)', () => {
+    render(<Harness messages={[msgCliente('quero 500 canecas personalizadas')]} />);
+
+    expect(screen.queryByText(/Oportunidade de upsell/i)).not.toBeInTheDocument();
+    expect(screen.queryAllByText(/Oportunidade de upgrade/i).length).toBeLessThanOrEqual(1);
   });
 });

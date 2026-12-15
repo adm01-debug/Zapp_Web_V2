@@ -17,9 +17,10 @@ const f = vi.hoisted(() => {
     insert: vi.fn(() => Promise.resolve({ data: null, error: null })),
   };
   return {
-    // get_department_whatsapp_mode devolve TEXTO puro (QA5-09); o default fica no formato real.
+    // get_department_whatsapp_config (F10) devolve TABLE(mode, instance_id, has_api_key);
+    // E37 passou a usar essa RPC porque `get_department_whatsapp_mode` so traz o modo.
     rpc: vi.fn((_name: string, _args?: Record<string, unknown>) =>
-      Promise.resolve({ data: 'none' as unknown, error: null as unknown })),
+      Promise.resolve({ data: [{ mode: 'none', instance_id: null, has_api_key: false }] as unknown, error: null as unknown })),
     from: vi.fn(() => builder),
     builder,
     auth: { getUser: vi.fn(() => Promise.resolve({ data: { user: { id: 'auth-uid' } }, error: null })) },
@@ -63,7 +64,7 @@ describe('useDepartmentWhatsAppCredentials — nome do parâmetro da RPC', () =>
     });
 
     expect(f.rpc).toHaveBeenCalledTimes(1);
-    expect(f.rpc).toHaveBeenCalledWith('get_department_whatsapp_mode', {
+    expect(f.rpc).toHaveBeenCalledWith('get_department_whatsapp_config', {
       p_department_id: 'dep-1',
     });
   });

@@ -5,10 +5,15 @@
 // `mode`), para não derrubar o que as outras trilhas do módulo escrevem ali
 // (sub do módulo, wizard/step de uma campanha).
 
+/** Sub-aba do público (Prévia/Contatos ou Sobreposição) exposta no endereço. */
+export type TalkXSegmentsSubtab = 'preview' | 'overlap';
+
 export type TalkXSegmentsRoute = {
   /** Segmento aberto no construtor; `null` = segmento novo, ainda sem id. */
   segmentId: string | null;
   mode: 'edit' | 'new';
+  /** X109 — sub-aba aberta no público do segmento; ausente = padrão. */
+  subtab?: TalkXSegmentsSubtab | null;
 };
 
 export type ParsedTalkXSegmentsRoute = {
@@ -36,6 +41,7 @@ export function parseTalkXSegmentsRoute(search: string): ParsedTalkXSegmentsRout
   const tab = readSingle(params, 'tab');
   const rawSegment = readSingle(params, 'segment');
   const rawMode = readSingle(params, 'mode');
+  const rawSubtab = readSingle(params, 'segsuaba');
 
   // Sem nenhum dos dois parâmetros ninguém pediu construtor: a biblioteca é a tela.
   if (rawSegment === undefined && rawMode === undefined) {
@@ -48,10 +54,16 @@ export function parseTalkXSegmentsRoute(search: string): ParsedTalkXSegmentsRout
     return { route: null, needsNormalization: true };
   }
 
+  // Sub-aba inválida (ou duplicada) é endereço ambíguo: normaliza para o padrão.
+  if (rawSubtab !== undefined && rawSubtab !== 'preview' && rawSubtab !== 'overlap') {
+    return { route: null, needsNormalization: true };
+  }
+  const subtab: TalkXSegmentsSubtab | null = rawSubtab === 'overlap' ? 'overlap' : null;
+
   if (rawMode === 'new') {
     // `mode=new` abre o construtor VAZIO; um segmento junto seria contraditório.
     if (rawSegment !== undefined) return { route: null, needsNormalization: true };
-    return { route: { segmentId: null, mode: 'new' }, needsNormalization: false };
+    return { route: { segmentId: null, mode: 'new', ...(subtab ? { subtab } : {}) }, needsNormalization: false };
   }
 
   // `mode` só pode ser edit ou new; ausente com um segmento na URL, o endereço
@@ -67,7 +79,7 @@ export function parseTalkXSegmentsRoute(search: string): ParsedTalkXSegmentsRout
 
   // `segment=<id>` sozinho abre o construtor do segmento; o endereço canônico
   // carrega o `mode=edit` explícito, por isso pede reescrita.
-  return { route: { segmentId: rawSegment, mode: 'edit' }, needsNormalization: rawMode === undefined };
+  return { route: { segmentId: rawSegment, mode: 'edit', ...(subtab ? { subtab } : {}) }, needsNormalization: rawMode === undefined };
 }
 
 export function formatTalkXSegmentsRoute(current: URL, route: TalkXSegmentsRoute | null): string {
@@ -78,9 +90,12 @@ export function formatTalkXSegmentsRoute(current: URL, route: TalkXSegmentsRoute
     if (route.segmentId) url.searchParams.set('segment', route.segmentId);
     else url.searchParams.delete('segment');
     url.searchParams.set('mode', route.mode);
+    if (route.subtab === 'overlap') url.searchParams.set('segsuaba', 'overlap');
+    else url.searchParams.delete('segsuaba');
   } else {
     url.searchParams.delete('segment');
     url.searchParams.delete('mode');
+    url.searchParams.delete('segsuaba');
   }
   return `${url.pathname}${url.search}${url.hash}`;
 }

@@ -4,7 +4,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { AISuggestions } from '../AISuggestions';
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { functions: { invoke: vi.fn(async () => ({ data: { suggestions: [] }, error: null })) } },
+  supabase: { functions: { invoke: vi.fn(async () => ({ data: { suggestions: [{ type: 'direct', text: 'ok', emoji: '✓', source: null }] }, error: null })) } },
 }));
 vi.mock('@/hooks/ui/use-toast', () => ({ useToast: () => ({ toast: vi.fn() }) }));
 vi.mock('@/lib/logger', () => ({

@@ -20,9 +20,12 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { User, Users, Send, ArrowRight, Loader2 } from 'lucide-react';
+import { Checkbox } from '@/components/ui/checkbox';
 import { cn } from '@/lib/utils';
 import { useAgents } from '@/hooks/crm/useAgents';
 import { useQueues } from '@/hooks/business/useQueues';
+import { useConversationMemory } from '@/hooks/crm/useConversationMemory';
+import { buildHandoffBriefing } from './collaboration/handoffBriefing';
 
 /**
  * Destinos suportados pelo backend da Inbox. `connection` foi removido
@@ -40,6 +43,12 @@ export interface TransferDialogProps {
   /** contacts.queue_id do contato sendo transferido. null/undefined = sem fila. */
   queueId?: string | null;
   /**
+   * Contato da conversa — alimenta só o briefing automático (IA-100). Sem ele
+   * (ou no lote, `scope='bulk'`, onde não há um contato único) o briefing não
+   * aparece e nada muda para quem chama.
+   */
+  contactId?: string;
+  /**
    * 'single' (padrão) — diálogo de UMA conversa: `queueId` é a fila DELA, então
    *   contato sem fila só pode ser assumido por você mesmo
    *   (trg_prevent_contact_assignee_hijack, decisão de produto de 2026-09-24).
@@ -51,10 +60,18 @@ export interface TransferDialogProps {
   scope?: 'single' | 'bulk';
 }
 
-export function TransferDialog({ open, onOpenChange, onTransfer, queueId, scope = 'single' }: TransferDialogProps) {
+export function TransferDialog({ open, onOpenChange, onTransfer, queueId, contactId, scope = 'single' }: TransferDialogProps) {
   const [transferType, setTransferType] = useState<TransferTargetType>('agent');
   const [selectedTarget, setSelectedTarget] = useState<string>('');
   const [message, setMessage] = useState('');
+  const [attachBriefing, setAttachBriefing] = useState(true);
+
+  // IA-100: a foto da memória da conversa vai junto com a transferência, como
+  // faz o HandoffDialog do painel do contato. Só consulta com o diálogo aberto
+  // e só para uma conversa (no lote não existe um contato único).
+  const briefingContactId = scope === 'single' && contactId ? contactId : '';
+  const { memory, status: memoryStatus } = useConversationMemory(open ? briefingContactId : '');
+  const briefing = memoryStatus === 'ok' ? buildHandoffBriefing(memory) : null;
 
   const { agents, isLoading: loadingAgents } = useAgents();
   const { queues, loading: loadingQueues } = useQueues();
@@ -85,7 +102,12 @@ export function TransferDialog({ open, onOpenChange, onTransfer, queueId, scope 
     const attemptId = ++transferAttemptRef.current;
     setIsTransferring(true);
     try {
-      await onTransfer(transferType, selectedTarget, message || undefined);
+      // O briefing entra na mesma nota da RPC (`p_note`), como no HandoffDialog.
+      const notaLivre = message.trim();
+      const note = [notaLivre, attachBriefing && briefing ? briefing : null]
+        .filter(Boolean)
+        .join('\n\n');
+      await onTransfer(transferType, selectedTarget, note || undefined);
       if (attemptId !== transferAttemptRef.current) return;
       onOpenChange(false);
       setSelectedTarget('');
@@ -273,6 +295,41 @@ export function TransferDialog({ open, onOpenChange, onTransfer, queueId, scope 
               onChange={(e) => setMessage(e.target.value)}
               rows={3}
             />
+          </div>
+
+          <div className="rounded-lg border border-border p-3 space-y-2">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium">Briefing automático</p>
+              {memoryStatus === 'error' && (
+                <span className="text-xs text-muted-foreground">Não foi possível ler a memória</span>
+              )}
+            </div>
+            {memoryStatus === 'loading' ? (
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <Loader2 className="w-3 h-3 animate-spin" /> Lendo a memória da conversa…
+              </div>
+            ) : !briefing ? (
+              <p className="text-xs text-muted-foreground">
+                Sem memória desta conversa — a nota vai só com a mensagem.
+              </p>
+            ) : (
+              <>
+                <pre
+                  className="max-h-32 overflow-y-auto rounded bg-muted/40 p-2 text-xs whitespace-pre-wrap font-sans"
+                  data-testid="transfer-briefing"
+                >
+                  {briefing}
+                </pre>
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    id="transfer-attach-briefing"
+                    checked={attachBriefing}
+                    onCheckedChange={(checked) => setAttachBriefing(checked === true)}
+                  />
+                  <label htmlFor="transfer-attach-briefing" className="text-xs">Anexar briefing à nota</label>
+                </div>
+              </>
+            )}
           </div>
 
           {/* Actions */}

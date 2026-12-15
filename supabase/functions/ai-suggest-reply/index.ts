@@ -5,6 +5,7 @@ import { extractUserIdFromRequest } from "../_shared/ai-usage.ts";
 import { generateWithRouting, type GenerateParams, type GenerateResult } from "../_shared/ai-generate.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
 import { SuggestedRepliesEnvelope, buildAiEnvelope, parseModelOutput } from "../_shared/ai-response-contracts.ts";
+import { podeEnviar, blocoContextoContato } from "../_shared/ai-contexto-contato.ts";
 
 /**
  * Seam de teste (mesmo padrão do `ai-auto-tag`): o handler exportado recebe os
@@ -13,6 +14,9 @@ import { SuggestedRepliesEnvelope, buildAiEnvelope, parseModelOutput } from "../
  * REAL. Sem este seam, o defeito de contrato do `ai-suggest-reply` não teria
  * como ser provado sem provedor de IA e credencial de banco.
  */
+/** IA-019 ? finalidade desta funcao para a allowlist de contexto. */
+const SUGGEST_FINALIDADE = "suggest_reply";
+
 export interface AiSuggestReplyDeps {
   /** Resolve a identidade do chamador (default: `requireAuth`). */
   authorize?: (req: Request) => Promise<{ userId: string } | Response>;
@@ -110,25 +114,29 @@ export async function handleAiSuggestReply(
       }
 
       if (visibleContactId) {
-        const { data: notes } = await supabase
-          .from('contact_notes')
-          .select('content')
-          .eq('contact_id', visibleContactId)
-          .order('created_at', { ascending: false })
-          .limit(5);
-
-        if (notes && notes.length > 0) {
-          knowledgeContext += `\n\nNOTAS DO CONTATO:\n${notes.map((n: { content: string }) => n.content).join('\n')}`;
+        // IA-019 ? allowlist por finalidade antes de buscar: fonte fora da
+        // finalidade nem e consultada (nao adianta ter o dado em maos).
+        let notes: Array<{ content?: unknown; category?: unknown; is_done?: unknown }> | null = null;
+        if (podeEnviar(SUGGEST_FINALIDADE, "notes")) {
+          const { data } = await supabase
+            .from('contact_notes')
+            .select('content, category, is_done')
+            .eq('contact_id', visibleContactId)
+            .order('created_at', { ascending: false })
+            .limit(20);
+          notes = data;
         }
 
-        const { data: customFields } = await supabase
-          .from('contact_custom_fields')
-          .select('field_name, field_value')
-          .eq('contact_id', visibleContactId);
-
-        if (customFields && customFields.length > 0) {
-          knowledgeContext += `\n\nDADOS DO CONTATO:\n${customFields.map((f: { field_name: string; field_value: string | null }) => `${f.field_name}: ${f.field_value}`).join('\n')}`;
+        let customFields: Array<{ field_name?: unknown; field_value?: unknown }> | null = null;
+        if (podeEnviar(SUGGEST_FINALIDADE, "custom_fields")) {
+          const { data } = await supabase
+            .from('contact_custom_fields')
+            .select('field_name, field_value')
+            .eq('contact_id', visibleContactId);
+          customFields = data;
         }
+
+        knowledgeContext += blocoContextoContato(SUGGEST_FINALIDADE, notes, customFields);
       }
     } catch (e) {
       log.warn("Error fetching knowledge base", { error: e instanceof Error ? e.message : String(e) });

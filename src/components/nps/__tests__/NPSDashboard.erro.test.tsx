@@ -51,17 +51,31 @@ describe('NPSDashboard — falha de leitura', () => {
     expect(refetch).toHaveBeenCalledTimes(1);
   });
 
-  it('teto de leitura atingido avisa em que base o número se apoia', () => {
+  it('indicador vindo do banco não avisa truncamento, mesmo com a lista cheia', () => {
+    mockUseNPSSurveys.mockReturnValue(stateWith({
+      surveys: [{ id: 's1', contact_id: 'c1', agent_id: null, score: 10, feedback: null, survey_type: 'manual', created_at: '2026-10-10T12:00:00.000Z' }],
+      metrics: { totalResponses: 1200, promoters: 700, passives: 200, detractors: 300, npsScore: 33, avgScore: 7.9 },
+      isTruncated: true,
+      isMetricTruncated: false,
+    }));
+
+    render(<NPSDashboard />);
+
+    expect(screen.queryByTestId('nps-truncation-notice')).not.toBeInTheDocument();
+    expect(screen.getByText('NPS Score')).toBeInTheDocument();
+  });
+
+  it('cálculo local (RPC indisponível) avisa em que base o número se apoia', () => {
     mockUseNPSSurveys.mockReturnValue(stateWith({
       surveys: [{ id: 's1', contact_id: 'c1', agent_id: null, score: 10, feedback: null, survey_type: 'manual', created_at: '2026-10-10T12:00:00.000Z' }],
       metrics: { totalResponses: 500, promoters: 400, passives: 50, detractors: 50, npsScore: 70, avgScore: 8.9 },
       isTruncated: true,
+      isMetricTruncated: true,
     }));
 
     render(<NPSDashboard />);
 
     expect(screen.getByTestId('nps-truncation-notice')).toHaveTextContent('Baseado nas últimas 500 respostas');
-    expect(screen.getByText('NPS Score')).toBeInTheDocument();
   });
 
   it('com respostas dentro do teto não há aviso de recorte', () => {

@@ -72,7 +72,7 @@ export function SLAMetricCards({ data, periodLabel, sparkOverall, sparkFR, spark
               {semAmostra ? (
                 <p data-testid="sla-metric-sem-dados" className="flex-1 text-xs text-muted-foreground">{SEM_AMOSTRA_LABEL}</p>
               ) : (
-                <Progress value={data.overallRate} className="h-2 flex-1" />
+                <Progress value={data.overallRate} aria-label="Taxa geral de SLA" className="h-2 flex-1" />
               )}
               {sparkOverall.length >= 2 && <Sparkline data={sparkOverall} width={64} height={20} color="hsl(var(--primary))" />}
             </div>

@@ -43,6 +43,8 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/integrations/supabase/client', () =>({
   supabase: {
     rpc: mocks.rpc,
+    // useConversationActions (favoritos/adiamento) lê o usuário ao montar.
+    auth: { getUser: async () => ({ data: { user: null }, error: null }) },
     from: mocks.from,
     storage: { from: vi.fn() },
   },
@@ -187,6 +189,17 @@ vi.mock('../chat/ChatQuickRepliesPopover', () => ({ ChatQuickRepliesPopover: () 
 vi.mock('../chat/ChatSearchBar', () => ({ ChatSearchBar: () => null }));
 vi.mock('../chat/UnconfirmedMessagesPanel', () => ({ UnconfirmedMessagesPanel: () => null }));
 vi.mock('../WhisperMode', () => ({ WhisperMode: () => null }));
+// IA-100: o diálogo passou a ler a memória do contato para o briefing da nota.
+// Aqui o contrato é a escrita atômica (`transfer_conversation`), então a leitura
+// é neutralizada; o briefing tem teste próprio em TransferDialog.test.tsx.
+vi.mock('@/hooks/crm/useConversationMemory', () => ({
+  useConversationMemory: () => ({ memory: null, status: 'ok' }),
+  hasMemoryContent: () => false,
+  parseConversationMemory: () => null,
+  toMemoryItemList: () => [],
+  memoryItemText: () => '',
+}));
+
 vi.mock('../NextBestActionEngine', () => ({ NextBestActionEngine: () => null }));
 vi.mock('../AIConversationAssistant', () => ({ AIConversationAssistant: () => null }));
 vi.mock('../CloseConversationDialog', () => ({ CloseConversationDialog: () => null }));
@@ -265,6 +278,8 @@ describe('ChatPanel → TransferDialog — contrato de transferência (#88)', ()
       p_to_agent_id: 'colega-profile',
       p_to_queue_id: undefined,
       p_note: 'Cliente pediu urgência',
+      // P0-3: compare-and-set do dono que a tela mostra (40001 se mudou de mão).
+      p_expected_agent_id: 'me-profile',
     });
     // Nenhuma escrita solta: update+evento vivem dentro da transação da função.
     expect(mocks.from).not.toHaveBeenCalled();
@@ -292,6 +307,8 @@ describe('ChatPanel → TransferDialog — contrato de transferência (#88)', ()
       p_to_agent_id: undefined,
       p_to_queue_id: 'queue-2',
       p_note: 'Fila com contexto',
+      // P0-3: compare-and-set do dono que a tela mostra (40001 se mudou de mão).
+      p_expected_agent_id: 'me-profile',
     });
     expect(mocks.from).not.toHaveBeenCalled();
 

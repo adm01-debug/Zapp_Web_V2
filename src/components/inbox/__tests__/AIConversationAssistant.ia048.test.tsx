@@ -175,3 +175,137 @@ describe('AIConversationAssistant — descarte e efeito no servidor (IA-048)', (
     expect(checkAlertMock).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('AIConversationAssistant — histórico do período no servidor (IA-062)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    refetchMock.mockResolvedValue(undefined);
+    invokeMock.mockResolvedValue({ data: envelope, error: null });
+  });
+
+  it('período em dias com contato: não manda o array da tela, manda o corte e libera com menos de 5 na tela', async () => {
+    render(
+      <AIConversationAssistant
+        messages={messages.slice(0, 2)}
+        contactId="contact-A"
+        contactName="contact-A"
+        isOpen
+        onClose={vi.fn()}
+      />,
+    );
+
+    const botao = screen.getByRole('button', { name: /Analisar \(histórico do período\)/ });
+    expect(botao).not.toBeDisabled();
+    expect(screen.queryByText(/Mínimo de 5 mensagens/)).not.toBeInTheDocument();
+
+    fireEvent.click(botao);
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
+
+    const body = invokeMock.mock.calls[0][1].body;
+    expect(body).not.toHaveProperty('messages');
+    expect(body.periodDays).toBe(7);
+    expect(body.contactId).toBe('contact-A');
+    const corte = new Date(body.periodStart);
+    expect(corte.getHours()).toBe(0);
+    expect(Date.now() - corte.getTime()).toBeGreaterThanOrEqual(7 * 24 * 60 * 60 * 1000);
+  });
+
+  it('"qualquer data" continua mandando as mensagens da tela, sem corte', async () => {
+    renderAssistant('contact-A');
+    fireEvent.click(screen.getByRole('button', { name: 'Remover filtro de data' }));
+
+    fireEvent.click(screen.getByRole('button', { name: /Analisar \(6 msgs\)/ }));
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
+
+    const body = invokeMock.mock.calls[0][1].body;
+    expect(body.messages).toHaveLength(6);
+    expect(body).not.toHaveProperty('periodStart');
+    expect(body.periodDays).toBeNull();
+  });
+});
+
+describe('AIConversationAssistant — cancelamento e disparo repetido (IA-185)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    refetchMock.mockResolvedValue(undefined);
+  });
+
+  // Cancelamento durante a geração: fechar o painel ANTES de a IA
+  // responder descarta a resposta (guarda isMountedRef). O desmonte durante o
+  // `await refetch()` não é fixado aqui: é regra de negócio em aberto.
+  it('desmontar com a análise em voo não aplica, não revalida, nem dispara toast/alerta', async () => {
+    const pending = deferred<{ data: unknown; error: unknown }>();
+    invokeMock.mockReturnValue(pending.promise);
+
+    const { unmount } = renderAssistant('contact-A');
+    fireEvent.click(screen.getByText(/Analisar \(/));
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
+
+    unmount();
+
+    await act(async () => { pending.resolve({ data: envelope, error: null }); });
+
+    expect(refetchMock).not.toHaveBeenCalled();
+    expect(checkAlertMock).not.toHaveBeenCalled();
+    expect(toastMock.success).not.toHaveBeenCalled();
+    expect(toastMock.error).not.toHaveBeenCalled();
+  });
+
+  it('duplo clique com a análise em voo faz UMA só chamada à IA', async () => {
+    const pending = deferred<{ data: unknown; error: unknown }>();
+    invokeMock.mockReturnValue(pending.promise);
+
+    renderAssistant('contact-A');
+    const botao = screen.getByRole('button', { name: /Analisar \(/ });
+    fireEvent.click(botao);
+    await waitFor(() => expect(botao).toBeDisabled());
+    expect(botao).toHaveTextContent('Analisando...');
+    fireEvent.click(botao);
+
+    await act(async () => { pending.resolve({ data: envelope, error: null }); });
+
+    expect(await screen.findByText('Reanalisar conversa')).toBeInTheDocument();
+    expect(invokeMock).toHaveBeenCalledTimes(1);
+    expect(checkAlertMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+
+describe('AIConversationAssistant — anexos no contexto da análise (IA-139)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    refetchMock.mockResolvedValue(undefined);
+  });
+
+  it('envia a transcrição do áudio mascarada no content, no lugar de "[Áudio]"', async () => {
+    invokeMock.mockResolvedValue({ data: envelope, error: null });
+    const comAudio = [
+      ...messages,
+      {
+        id: 'audio-1',
+        sender: 'contact' as const,
+        content: '[Áudio]',
+        type: 'audio',
+        transcription: 'meu cpf é 123.456.789-09, pode mandar a proposta',
+        created_at: new Date().toISOString(),
+      },
+    ];
+    render(
+      <AIConversationAssistant messages={comAudio} contactId="c1" contactName="c1" isOpen onClose={vi.fn()} />,
+    );
+    // IA-062: com período em dias quem lê o histórico é o servidor; o
+    // enriquecimento do front vale quando a tela manda as mensagens.
+    fireEvent.click(screen.getByRole('button', { name: 'Remover filtro de data' }));
+    fireEvent.click(screen.getByRole('button', { name: /Analisar \(7 msgs\)/ }));
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
+
+    const body = invokeMock.mock.calls[0][1].body as { messages: Array<{ id: string; content: string; type: string }> };
+    const audio = body.messages.find((m) => m.id === 'audio-1');
+    expect(audio?.type).toBe('audio');
+    expect(audio?.content.startsWith('Áudio transcrito: ')).toBe(true);
+    expect(audio?.content).toContain('pode mandar a proposta');
+    expect(audio?.content).not.toContain('123.456.789');
+    // texto puro continua igual
+    expect(body.messages.find((m) => m.id === 'm0')?.content).toBe('Mensagem 0');
+  });
+});

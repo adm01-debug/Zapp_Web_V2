@@ -225,7 +225,7 @@ with s as (
 ), visiveis as (
   select * from s where deleted_at is null and is_lid_legacy = false and phone ~ '^[0-9]{10,15}$'
 )
-select '~40 contatos',              case when (select count(*) from s) between 38 and 45 then 'OK' else 'FALHA' end
+select '150+ contatos',             case when (select count(*) from s) >= 150 then 'OK' else 'FALHA' end
 union all select '7 grupos de tipo', case when (select count(distinct coalesce(contact_type,'__sem_tipo__')) from s) >= 7 then 'OK' else 'FALHA' end
 union all select 'com e-mail',       case when (select count(*) from s where email is not null) > 0 then 'OK' else 'FALHA' end
 union all select 'sem e-mail',       case when (select count(*) from s where email is null) > 0 then 'OK' else 'FALHA' end
@@ -242,7 +242,7 @@ union all select 'nome [E2E]',       case when (select count(*) from s where nam
 union all select 'nome com emoji',   case when (select count(*) from s where name ~ '[^[:ascii:]]') > 0 then 'OK' else 'FALHA' end
 union all select 'sem etiquetas (recurso removido)', case when (select count(*) from s where tags is not null and tags <> '{}') = 0 then 'OK' else 'FALHA' end
 union all select 'ids unicos',       case when (select count(*) from s) = (select count(distinct id) from s) then 'OK' else 'FALHA' end
-union all select 'visiveis na lista', case when (select count(*) from visiveis) between 36 and 43 then 'OK' else 'FALHA' end;
+union all select 'visiveis na lista', case when (select count(*) from visiveis) >= 148 then 'OK' else 'FALHA' end;
 SQL
 )"
 printf '%s\n' "$CHECKS" | sed 's/|/ — /'

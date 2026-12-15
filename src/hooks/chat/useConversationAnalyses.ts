@@ -17,6 +17,10 @@ export interface ConversationAnalysis {
   customer_satisfaction: number;
   message_count: number;
   created_at: string;
+  /** Instante da análise (IA-070: referência de frescura para linhas antigas). */
+  analyzed_at?: string;
+  /** Recorte analisado; `lastMessageAt` é a impressão digital (IA-070). */
+  coverage?: { lastMessageAt?: string | null; fingerprint?: string; messageCount?: number } | null;
 }
 
 export function useConversationAnalyses(contactId: string | null) {

@@ -80,6 +80,17 @@ vi.mock('@/integrations/supabase/client', () => {
   };
 });
 
+// X176: a lista e a trilha agora são RPCs; este arquivo prova os KPIs, então
+// as duas leem o mock que já existia (a RPC devolve `h.stats`, que só importa aqui).
+vi.mock('@/hooks/integrations/useTalkXSuppression', async (importOriginal) => {
+  const real = await importOriginal<typeof import('@/hooks/integrations/useTalkXSuppression')>();
+  return {
+    ...real,
+    useTalkXSuppressionList: () => ({ rows: [], total: 0, isLoading: false, isError: false, error: null, refetch: vi.fn() }),
+    useTalkXSuppressionActivity: () => ({ items: [], total: 0, isLoading: false, isError: false, error: null, refetch: vi.fn() }),
+  };
+});
+
 vi.mock('@/lib/supabaseHelpers', () => ({
   fromTable: () => ({
     insert: () => Promise.resolve({ error: null }),
@@ -175,7 +186,9 @@ describe('TalkXSuppression · KPIs da supressão (X179)', () => {
     await waitFor(() => expect(valueOf(protegidasCard)).toBe('126'));
 
     // A janela é parâmetro da RPC (30 dias é o padrão da etapa).
-    expect(h.rpcCalls[0]).toEqual({ fn: 'talkx_suppression_stats', args: { p_days: 30 } });
+    // A lista (X176) e a trilha também passam pela RPC: procura a de KPIs.
+    expect(h.rpcCalls.find((c) => c.fn === 'talkx_suppression_stats'))
+      .toEqual({ fn: 'talkx_suppression_stats', args: { p_days: 30 } });
   });
 
   it('período anterior zerado esconde a variação e o card vizinho mostra "+12%"', async () => {

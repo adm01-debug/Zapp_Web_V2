@@ -174,7 +174,10 @@ describe('consumidores de front do vocabulário canônico (IA-021/IA-022)', () =
 
   it('ChurnPredictionDashboard delega o cálculo ao consumidor canônico churnRisk', () => {
     const source = read('src/components/ai/ChurnPredictionDashboard.tsx');
-    expect(source).toMatch(/import\s*\{\s*computeChurnRisk\s*\}\s*from\s*'\.\/churnRisk'/);
+    // O que importa é a DELEGAÇÃO: `computeChurnRisk` vem de `./churnRisk`. Não
+    // importa se divide o `import` com outro nome do mesmo módulo (hoje
+    // `CHURN_INDEX_METHOD`, do rótulo de origem do índice).
+    expect(source).toMatch(/import\s*\{[^}]*\bcomputeChurnRisk\b[^}]*\}\s*from\s*'\.\/churnRisk'/);
     expect(source).toMatch(/\.map\(\(contact\)\s*=>\s*computeChurnRisk\(contact, now\)\)/);
   });
 });

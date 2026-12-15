@@ -11,11 +11,12 @@ import { SlashCommands, SlashCommand } from '../SlashCommands';
 import { AudioRecorder } from '../AudioRecorder';
 import { FileUploader, FileUploaderRef } from '../FileUploader';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Send, Smile, Plus } from 'lucide-react';
+import { Send, Smile, Plus, WifiOff } from 'lucide-react';
 import { AIEnhanceButton } from './AIEnhanceButton';
 import { InputExtraTools } from './InputExtraTools';
 import { toast } from '@/hooks/ui/use-toast';
 import { useIsMobile } from '@/hooks/ui/use-mobile';
+import { useWhatsAppMaintenanceWindow } from '@/hooks/integrations/useWhatsAppMaintenanceWindow';
 
 interface QuickReply {
   id: string;
@@ -69,6 +70,17 @@ export const ChatMessageInput = forwardRef<ChatMessageInputRef, ChatMessageInput
   const fileUploaderRef = useRef<FileUploaderRef>(null);
   const isMobile = useIsMobile();
 
+  // E02 — trava honesta do compositor: durante a janela de manutencao do WhatsApp
+  // (protecao contra bloqueio da Meta) o envio e barrado COM o motivo na tela. Antes,
+  // o agente escrevia, apertava enviar e nada acontecia: a edge `evolution-api` era a
+  // unica a conhecer a janela (index.ts:333-351) e recusava em silencio do ponto de vista
+  // da conversa. O hook consulta a mesma edge que bloqueia, entao o motivo e o do servidor.
+  const janela = useWhatsAppMaintenanceWindow(true);
+  const envioTravado = janela.active;
+  const motivoTrava = janela.active
+    ? `WhatsApp em manutenção até ${new Date(janela.until as string).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })} — envio bloqueado para proteger o número.`
+    : null;
+
   // Ha texto escrito e ainda nao enviado? Enquanto isso for verdade, um recarregamento
   // silencioso da aba (monitor de versao com a aba oculta) apagaria a mensagem em edicao.
   const mensagemEmEdicao = inputValue.trim().length > 0;
@@ -101,9 +113,23 @@ export const ChatMessageInput = forwardRef<ChatMessageInputRef, ChatMessageInput
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (showSlashCommands && (e.key === 'Enter' || e.key === 'ArrowUp' || e.key === 'ArrowDown')) return;
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onSend(); }
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (envioTravado) return; onSend(); }
     if (e.key === 'Escape' && showSlashCommands) onCloseSlashCommands();
   };
+
+  // E02 — o motivo tem de chegar ao operador antes da tentativa, nao depois. O envio e
+  // barrado no mesmo ponto em que o botao e a tecla Enter passam.
+  const tentarEnviar = useCallback(() => {
+    if (envioTravado) {
+      toast({
+        variant: 'destructive',
+        title: 'Envio bloqueado',
+        description: motivoTrava ?? 'WhatsApp indisponível no momento.',
+      });
+      return;
+    }
+    onSend();
+  }, [envioTravado, motivoTrava, onSend]);
 
   const extraTools = (
     <InputExtraTools
@@ -129,6 +155,16 @@ export const ChatMessageInput = forwardRef<ChatMessageInputRef, ChatMessageInput
       </AnimatePresence>
 
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={cn("glass-strong border-t border-border/50", isMobile ? "p-2 safe-area-bottom" : "p-4")}>
+        {motivoTrava && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="mb-2 flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-2xs text-destructive"
+          >
+            <WifiOff className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{motivoTrava}</span>
+          </div>
+        )}
         <div className="flex items-end gap-1">
           <FileUploader ref={fileUploaderRef} instanceName={contactId} recipientNumber={contactPhone} contactId={contactId} connectionId={undefined}
             replyToId={replyToMessage?.id ?? null}
@@ -172,7 +208,8 @@ export const ChatMessageInput = forwardRef<ChatMessageInputRef, ChatMessageInput
           </div>
 
           <div className="flex-shrink-0">
-            <Button onClick={onSend} disabled={!inputValue.trim()} size="icon"
+            <Button onClick={tentarEnviar} disabled={!inputValue.trim() || envioTravado} size="icon"
+              title={motivoTrava ?? undefined}
               className={cn("text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all disabled:opacity-50 touch-manipulation active:scale-95", isMobile ? "w-10 h-10 rounded-full" : "w-9 h-9")}
               style={{ background: 'var(--gradient-primary)' }} aria-label="Enviar mensagem">
               <Send className="w-4 h-4" />

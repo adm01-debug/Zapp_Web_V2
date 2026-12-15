@@ -54,11 +54,30 @@ function bearerTokenDoPedido(req: Request): string {
   return header.slice(7).trim();
 }
 
-/** Categoria válida a partir do que o provedor respondeu (senão `outros`). */
-function normalizarCategoria(content: unknown): string {
-  const rawCategory = (typeof content === 'string' && content !== '' ? content : 'outros')
-    .trim().toLowerCase().replace(/[^a-záàãâéêíóôõúç ]/g, '').trim();
-  return AUDIO_CATEGORIES.includes(rawCategory) ? rawCategory : 'outros';
+/**
+ * Categoria a partir do que o provedor respondeu (IA-025). Resposta vazia ou
+ * fora da lista NÃO vira `outros` como se fosse conclusão: sai com
+ * `state: 'low_confidence'` e o motivo em `error_code`.
+ */
+function normalizarCategoria(content: unknown):
+  | { category: string; state: 'ok' }
+  | { category: 'outros'; state: 'low_confidence'; error_code: 'EMPTY_RESPONSE' | 'INVALID_CATEGORY' } {
+  if (typeof content !== 'string' || content.trim() === '') {
+    return { category: 'outros', state: 'low_confidence', error_code: 'EMPTY_RESPONSE' };
+  }
+  const rawCategory = content.trim().toLowerCase().replace(/[^a-záàãâéêíóôõúç ]/g, '').trim();
+  return AUDIO_CATEGORIES.includes(rawCategory)
+    ? { category: rawCategory, state: 'ok' }
+    : { category: 'outros', state: 'low_confidence', error_code: 'INVALID_CATEGORY' };
+}
+
+/** Resposta de saída inválida do modelo: falha, nunca categoria (IA-025). */
+function respostaSaidaInvalida(errorCode: string, req: Request): Response {
+  return jsonResponse(
+    { category: 'outros', basis: 'none', degraded: true, state: 'low_confidence', error_code: errorCode },
+    200,
+    req,
+  );
 }
 
 export async function handleClassifyAudioMeme(req: Request): Promise<Response> {
@@ -117,12 +136,18 @@ ${REGRA_VIRAL}`;
     }
 
     const result = gen.data as { choices?: Array<{ message?: { content?: string } }> };
-    const category = normalizarCategoria(result.choices?.[0]?.message?.content);
+    const normalized = normalizarCategoria(result.choices?.[0]?.message?.content);
+    if (normalized.state !== 'ok') {
+      log.warn("Saída do modelo fora do contrato", { basis: 'metadata', error_code: normalized.error_code });
+      return respostaSaidaInvalida(normalized.error_code, req);
+    }
+    const category = normalized.category;
     log.done(200, { category, basis: 'metadata', degraded: Boolean(errorCode) });
     return jsonResponse(
       {
         category,
         basis: 'metadata',
+        state: 'ok',
         ...(errorCode ? { degraded: true, error_code: errorCode } : { degraded: false }),
       },
       200,
@@ -215,9 +240,14 @@ ${REGRA_VIRAL}`;
       if (gen.ok && gen.data) {
         const conteudo = (gen.data as { choices?: Array<{ message?: { content?: string } }> })
           .choices?.[0]?.message?.content;
-        const category = normalizarCategoria(conteudo);
+        const normalized = normalizarCategoria(conteudo);
+        if (normalized.state !== 'ok') {
+          log.warn("Saída do modelo fora do contrato", { basis: 'audio_content', error_code: normalized.error_code });
+          return respostaSaidaInvalida(normalized.error_code, req);
+        }
+        const category = normalized.category;
         log.done(200, { category, basis: 'audio_content', audioBytes: audio.bytes });
-        return jsonResponse({ category, basis: 'audio_content' }, 200, req);
+        return jsonResponse({ category, basis: 'audio_content', state: 'ok' }, 200, req);
       }
 
       // Sem provedor que declare áudio, NADA foi enviado: o som não foi

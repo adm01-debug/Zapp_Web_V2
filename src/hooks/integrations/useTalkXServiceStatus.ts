@@ -16,23 +16,42 @@
  * Isolado em `src/hooks` (e não em `src/components`): a camada de apresentação não
  * fala com o Supabase direto.
  *
+ * `crm.available` (opt-in com `{ crm: true }`, só nas telas que dependem do CRM —
+ * hoje Segmentos): ação `availability` da edge `crm-integration`, aberta a qualquer
+ * operador autenticado, que testa o CRM 360 externo e devolve SÓ o booleano.
+ * Mesmo tri-estado: a edge responde `false` quando o CRM não respondeu; qualquer
+ * falha da própria chamada (401, 429, 503 "não configurado", rede) vira `null` —
+ * sem resposta confiável não se acusa "CRM indisponível". Sem o opt-in, `crm`
+ * não vem e o painel mostra "Não monitorado" (nenhuma chamada ao CRM externo).
+ *
  * Fora desta entrega (não há sinal no código atual, então não foi inventado):
- *  - `crm` (`ok | unavailable | not_configured`): depende do sinal de disponibilidade
- *    de CAP-092, ainda parcial no inventário (só o selo do vínculo);
  *  - `realtime`: nenhum canal do módulo expõe o estado da conexão de tempo real.
  */
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { callCRMIntegration } from '@/lib/crmIntegration';
 
 export interface TalkXServiceStatus {
   whatsapp: {
     /** `true` ativa · `false` sem conexão ativa · `null` ainda não se sabe. */
     connected: boolean | null;
   };
+  /** Só presente com `{ crm: true }`. */
+  crm?: {
+    /** `true` CRM 360 respondeu · `false` não respondeu · `null` ainda não se sabe. */
+    available: boolean | null;
+  };
 }
 
-export function useTalkXServiceStatus(): TalkXServiceStatus {
+export interface TalkXServiceStatusOptions {
+  /** Checa também o CRM 360 (uma chamada à edge `crm-integration` por montagem). */
+  crm?: boolean;
+}
+
+export function useTalkXServiceStatus(options: TalkXServiceStatusOptions = {}): TalkXServiceStatus {
+  const checkCrm = options.crm === true;
   const [connected, setConnected] = useState<boolean | null>(null);
+  const [crmAvailable, setCrmAvailable] = useState<boolean | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -56,5 +75,27 @@ export function useTalkXServiceStatus(): TalkXServiceStatus {
     return () => { cancelled = true; };
   }, []);
 
-  return { whatsapp: { connected } };
+  useEffect(() => {
+    if (!checkCrm) return undefined;
+    let cancelled = false;
+
+    const check = async () => {
+      try {
+        const { data } = await callCRMIntegration<{ external_reachable?: unknown }>('availability');
+        if (cancelled) return;
+        const reachable = data?.external_reachable;
+        setCrmAvailable(reachable === true ? true : reachable === false ? false : null);
+      } catch {
+        // Falha da chamada ≠ "CRM indisponível": fica indeterminado.
+        if (!cancelled) setCrmAvailable(null);
+      }
+    };
+
+    void check();
+    return () => { cancelled = true; };
+  }, [checkCrm]);
+
+  return checkCrm
+    ? { whatsapp: { connected }, crm: { available: crmAvailable } }
+    : { whatsapp: { connected } };
 }

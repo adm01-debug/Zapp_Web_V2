@@ -44,7 +44,7 @@ postgres_image="${TALKX_BLACKLIST_REALTIME_TEST_POSTGRES_IMAGE:-postgres:17-alpi
 container_name="talkx-blacklist-realtime-test-$$"
 test_password="talkx_blacklist_realtime_test_only"
 
-cleanup() { docker rm -f "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
@@ -61,7 +61,7 @@ case_done() { CASES_SEEN["$1"]=1; }
 
 start_postgres() {
   for attempt in 1 2 3; do
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
     # wal_level=logical: `alter publication ... add table (colunas)` so tem semantica real
     # de Realtime com wal_level adequado; caso contrario o servidor emite apenas WARNING.
     if ! docker run -d --name "$container_name" -e POSTGRES_PASSWORD="$test_password" \

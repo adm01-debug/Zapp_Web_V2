@@ -1,10 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { useConnectionsRealtime, type ConnectionsChange } from '@/hooks/inbox/useConnectionsRealtime';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { WifiOff, RefreshCw, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { useConnectionAlertPreferences } from '@/hooks/system/useConnectionAlertPreferences';
+import { useWhatsAppMaintenanceWindow } from '@/hooks/integrations/useWhatsAppMaintenanceWindow';
+import { APP_TIMEZONE } from '@/lib/localDay';
 
 interface DisconnectedInstance {
   id: string;
@@ -23,6 +26,11 @@ export function EvolutionDisconnectBanner() {
   // por onde o aviso sai). Enquanto a leitura esta em voo o padrao e LIGADO, igual a
   // coluna no banco — assim um aviso real nao e escondido por uma resposta pendente.
   const { preferences } = useConnectionAlertPreferences();
+  // SL-017: a janela de manutenção (proteção contra bloqueio da Meta) aparece
+  // ANTES do clique. Só consulta a edge quando a faixa está visível.
+  const janela = useWhatsAppMaintenanceWindow(
+    disconnected.length > 0 && !dismissed && preferences.alert_on_disconnected,
+  );
 
   const fetchStatus = async () => {
     const { data, error } = await supabase
@@ -39,20 +47,40 @@ export function EvolutionDisconnectBanner() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch-on-mount padrão do banner, sem estado derivado de props para sincronizar.
     void fetchStatus();
-
-    // Real-time updates on connection status changes
-    const channel = supabase
-      .channel('disconnect-banner')
-      .on(
-        'postgres_changes',
-        { event: 'UPDATE', schema: 'public', table: 'whatsapp_connections' },
-        () => { void fetchStatus(); }
-      )
-      .subscribe();
-
-    return () => { supabase.removeChannel(channel); };
   }, []);
+
+  // Real-time das mudanças de status. Antes o canal tinha nome FIXO
+  // ('disconnect-banner') e, como o gerente de conexões abria o mesmo tipo de
+  // canal, as duas telas brigavam pela assinatura; agora o tópico é único por
+  // montagem e o cleanup fecha o canal.
+  //
+  // Filtro por conexão ANTES do refetch: a faixa só exibe `status =
+  // 'disconnected'`, então INSERT/UPDATE de outra situação (ex.: 'connected',
+  // 'connecting', QR renovado) não disparam `fetchStatus` — sem tempestade de
+  // refetch a cada evento da tabela. UPDATE que ENTRA ou SAI de 'disconnected'
+  // refaz a leitura; DELETE só refaz quando era uma das conexões exibidas.
+  const desconectadasRef = useRef<DisconnectedInstance[]>([]);
+  useEffect(() => { desconectadasRef.current = disconnected; }, [disconnected]);
+  useConnectionsRealtime({
+    // Sem o aviso "conectado": a faixa só precisa do refetch filtrado; o dono
+    // do aviso é o gerente de conexões (duas montagens anunciavam em dobro).
+    announce: false,
+    onChange: (payload: ConnectionsChange) => {
+      if (payload.eventType === 'INSERT') {
+        if ((payload.new as { status?: string } | null)?.status !== 'disconnected') return;
+      } else if (payload.eventType === 'UPDATE') {
+        const antes = (payload.old as { status?: string } | null)?.status;
+        const agora = (payload.new as { status?: string } | null)?.status;
+        if (agora !== 'disconnected' && antes !== 'disconnected') return;
+      } else {
+        const idRemovido = (payload.old as { id?: string } | null)?.id;
+        if (idRemovido && !desconectadasRef.current.some((d) => d.id === idRemovido)) return;
+      }
+      void fetchStatus();
+    },
+  });
 
   const handleReconnect = async (conn: DisconnectedInstance) => {
     setReconnecting(conn.instance_id);
@@ -119,15 +147,26 @@ export function EvolutionDisconnectBanner() {
                 ? `⚠️ Conexão "${disconnected[0].instance_id}" está desconectada!`
                 : `⚠️ ${disconnected.length} conexões estão desconectadas!`}
             </span>{' '}
-            <span className="text-xs">Mensagens não serão enviadas/recebidas.</span>
+            {janela.active && janela.until ? (
+              <span className="text-xs" id="evolution-banner-janela" data-testid="evolution-banner-janela">
+                WhatsApp em pausa de proteção contra bloqueio da Meta até{' '}
+                {new Date(janela.until).toLocaleString('pt-BR', {
+                  timeZone: APP_TIMEZONE, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
+                })}{' '}
+                — não tente reconectar.
+              </span>
+            ) : (
+              <span className="text-xs">Mensagens não serão enviadas/recebidas.</span>
+            )}
           </div>
           {disconnected.length === 1 && (
             <button
               onClick={() => handleReconnect(disconnected[0])}
-              disabled={reconnecting === disconnected[0].instance_id}
+              disabled={reconnecting === disconnected[0].instance_id || janela.active}
+              aria-describedby={janela.active ? 'evolution-banner-janela' : undefined}
               className="shrink-0 px-3 py-1 bg-white text-red-800 hover:bg-red-100 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 disabled:opacity-50"
             >
-              <RefreshCw className={cn('w-3 h-3', reconnecting && 'animate-spin')} />
+              <RefreshCw className={cn('w-3 h-3', reconnecting === disconnected[0].instance_id && 'animate-spin')} />
               Reconectar
             </button>
           )}

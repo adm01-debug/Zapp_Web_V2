@@ -27,6 +27,8 @@ beforeAll(() => {
  */
 
 const { state, mockCampaign } = vi.hoisted(() => {
+  // X144 - o pico de respostas vem do bloco reply_peak do painel do servidor.
+  const replyPeak = { last_10_min: 0, previous_10_min: 0 };
   const campaign = {
     id: 'c1',
     name: 'Campanha Segmento',
@@ -68,9 +70,31 @@ const { state, mockCampaign } = vi.hoisted(() => {
       // Destinatários (aba N-131): linhas que a RPC `talkx_campaign_recipients_page` filtra.
       recipients: [] as Array<Record<string, unknown>>,
       rpcCalls: [] as Array<{ fn: string; args: Record<string, unknown> }>,
+      replyPeak,
+      series: [] as Array<{ t: string; sent: number; delivered: number; replied: number; failed: number }>,
     },
   };
 });
+
+// X144 — a aba Resultados lê a série e o pico de respostas do painel do servidor.
+vi.mock('@/hooks/integrations/useTalkXMonitorPanel', () => ({
+  useTalkXMonitorPanel: () => ({
+    panel: {
+      kpis: { sent: 0, delivered: 0, replied: 0, failed: 0, optouts: 0, to_confirm: 0, skipped: 0, remaining: 0, total: 0, delivery_rate_pct: null, optout_rate_pct: null },
+      vs_yesterday: null,
+      forecast: null,
+      spark: null,
+      series: state.series,
+      reply_peak: state.replyPeak,
+      health: { worker_state: 'running', pause_reason: null, last_activity_at: null, rate_per_minute: null, recommendation_code: 'ok' },
+    },
+    isLoading: false,
+    isFetching: false,
+    isError: false,
+    error: null,
+    refetch: vi.fn(),
+  }),
+}));
 
 vi.mock('@/hooks/integrations/useTalkX', () => ({
   useTalkX: () => ({
@@ -186,6 +210,9 @@ function escolher(rotuloDoSelect: string, opcao: string) {
 
 describe('TalkXCampaignRunning · Segmento e Pico de Respostas', () => {
   beforeEach(() => {
+    state.replyPeak.last_10_min = 0;
+    state.replyPeak.previous_10_min = 0;
+    state.series = [];
     state.rows = {
       '-1': SEGMENTOS,
       2000: { data: [], error: null },
@@ -259,18 +286,9 @@ describe('TalkXCampaignRunning · Segmento e Pico de Respostas', () => {
   });
 
   it('Visão Geral: mostra o Pico de Respostas com o % calculado quando o aumento é relevante', async () => {
-    const agora = Date.now();
-    const recentes = new Date(agora - 3 * 60_000).toISOString();   // últimos 10 min
-    const anteriores = new Date(agora - 15 * 60_000).toISOString(); // 10–20 min atrás
-    state.rows[2000] = {
-      data: [
-        { sent_at: recentes, delivered_at: null, replied_at: recentes },
-        { sent_at: recentes, delivered_at: null, replied_at: recentes },
-        { sent_at: recentes, delivered_at: null, replied_at: recentes },
-        { sent_at: anteriores, delivered_at: null, replied_at: anteriores },
-      ],
-      error: null,
-    };
+    // 3 respostas agora vs. 1 antes → +200%, calculado de verdade (nada fixo).
+    state.replyPeak.last_10_min = 3;
+    state.replyPeak.previous_10_min = 1;
 
     renderView();
 
@@ -281,16 +299,9 @@ describe('TalkXCampaignRunning · Segmento e Pico de Respostas', () => {
   });
 
   it('Visão Geral: sem aumento relevante o cartão do Pico de Respostas não aparece', async () => {
-    const agora = Date.now();
-    const recentes = new Date(agora - 3 * 60_000).toISOString();
-    const anteriores = new Date(agora - 15 * 60_000).toISOString();
-    state.rows[2000] = {
-      data: [
-        { sent_at: recentes, delivered_at: null, replied_at: recentes },   // 1 agora
-        { sent_at: anteriores, delivered_at: null, replied_at: anteriores }, // 1 antes → 0%
-      ],
-      error: null,
-    };
+    // 1 resposta agora vs. 1 antes → 0%: sem aumento relevante.
+    state.replyPeak.last_10_min = 1;
+    state.replyPeak.previous_10_min = 1;
 
     renderView();
 
@@ -299,10 +310,9 @@ describe('TalkXCampaignRunning · Segmento e Pico de Respostas', () => {
   });
 
   it('Visão Geral: sem resposta no período anterior não há % honesto — o cartão não aparece', async () => {
-    state.rows[2000] = {
-      data: [{ sent_at: new Date(Date.now() - 3 * 60_000).toISOString(), delivered_at: null, replied_at: new Date(Date.now() - 3 * 60_000).toISOString() }],
-      error: null,
-    };
+    // Respostas agora, nenhuma antes → divisão sem base: o cartão não aparece.
+    state.replyPeak.last_10_min = 1;
+    state.replyPeak.previous_10_min = 0;
 
     renderView();
 
@@ -310,3 +320,4 @@ describe('TalkXCampaignRunning · Segmento e Pico de Respostas', () => {
     expect(screen.queryByText('Pico de Respostas')).toBeNull();
   });
 });
+

@@ -9,6 +9,39 @@ import { conversationTabCountsKey } from '@/hooks/chat/useConversationTabCounts'
 
 export type ContactNoteCategory = 'note' | 'fact' | 'objection' | 'promise';
 
+/**
+ * IA-093 — ciclo de vida do compromisso. `is_done` continua sendo a verdade de
+ * "cumprida"; o estado descreve a negociacao (cancelada nunca esta cumprida).
+ */
+export type PromiseStatus = 'proposta' | 'confirmada' | 'alterada' | 'cancelada' | 'cumprida';
+
+export const PROMISE_STATUS_LABEL: Record<PromiseStatus, string> = {
+  proposta: 'Proposta',
+  confirmada: 'Confirmada',
+  alterada: 'Alterada',
+  cancelada: 'Cancelada',
+  cumprida: 'Cumprida',
+};
+
+/** Ordem de navegacao do seletor de estado (as 4 transicoes da regra de negocio). */
+export const PROMISE_STATUS_FLOW: PromiseStatus[] = ['proposta', 'confirmada', 'alterada', 'cancelada'];
+
+/** Estado de uma nota lida do banco. Ausencia (coluna nova) = proposta. */
+export function promiseStatusOf(note: { promise_status?: string | null; is_done: boolean }): PromiseStatus {
+  if (note.is_done) return 'cumprida';
+  const st = note.promise_status as PromiseStatus | null | undefined;
+  return st && st in PROMISE_STATUS_LABEL ? st : 'proposta';
+}
+
+/** Campos de compromisso aceitos na gravacao. */
+export interface PromiseFields {
+  promise_status?: PromiseStatus;
+  promise_condition?: string | null;
+  promise_owner_id?: string | null;
+}
+
+export type ContactNoteUpdate = Partial<{ content: string; is_done: boolean; is_pinned: boolean; due_date: string | null }> & PromiseFields;
+
 export interface ContactNote {
   id: string;
   contact_id: string;
@@ -25,6 +58,16 @@ export interface ContactNote {
   due_date: string | null;
   created_at: string;
   updated_at: string;
+  /** IA-093 — condicao do compromisso; null quando incondicional. */
+  promise_condition?: string | null;
+  /** IA-093 — quem assumiu; null = quem registrou a nota. */
+  promise_owner_id?: string | null;
+  /** IA-093 — ciclo de vida; ausente nas linhas lidas antes da coluna existir. */
+  promise_status?: PromiseStatus;
+  owner?: {
+    id: string;
+    name: string | null;
+  } | null;
   author?: {
     id: string;
     name: string;
@@ -86,9 +129,9 @@ export function useContactNotes(contactId: string, options?: { category?: Contac
   };
 
    const addNoteMutation = useMutation({
-     mutationFn: ({ content, category, dueDate, isPinned }: { content: string; category?: ContactNoteCategory; dueDate?: string | null; isPinned?: boolean }) => {
+     mutationFn: ({ content, category, dueDate, isPinned, promise }: { content: string; category?: ContactNoteCategory; dueDate?: string | null; isPinned?: boolean; promise?: PromiseFields }) => {
        if (!profile?.id) throw new Error('Perfil não encontrado');
-       return ContactService.addNote(contactId, profile.id, content, { category, dueDate, isPinned });
+       return ContactService.addNote(contactId, profile.id, content, { category, dueDate, isPinned, ...promise });
      },
     onSuccess: () => {
       invalidate();
@@ -127,7 +170,7 @@ export function useContactNotes(contactId: string, options?: { category?: Contac
   });
 
   const updateNoteMutation = useMutation({
-    mutationFn: ({ id, updates }: { id: string; updates: Partial<{ content: string; is_done: boolean; is_pinned: boolean; due_date: string | null }> }) =>
+    mutationFn: ({ id, updates }: { id: string; updates: ContactNoteUpdate }) =>
       ContactService.updateNote(id, updates),
     onSuccess: (updated) => {
       // Aplica a linha confirmada pelo banco no cache já: a tela mostra o texto novo / a nota
@@ -145,6 +188,9 @@ export function useContactNotes(contactId: string, options?: { category?: Contac
               ...(typeof (updated as { is_pinned?: boolean }).is_pinned === 'boolean' ? { is_pinned: (updated as { is_pinned?: boolean }).is_pinned as boolean } : {}),
               due_date: updated.due_date,
               updated_at: updated.updated_at,
+              ...(('promise_status' in (updated as object)) ? { promise_status: (updated as { promise_status?: PromiseStatus }).promise_status } : {}),
+              ...(('promise_condition' in (updated as object)) ? { promise_condition: (updated as { promise_condition?: string | null }).promise_condition } : {}),
+              ...(('promise_owner_id' in (updated as object)) ? { promise_owner_id: (updated as { promise_owner_id?: string | null }).promise_owner_id } : {}),
             }
             : n)),
         );
@@ -161,20 +207,50 @@ export function useContactNotes(contactId: string, options?: { category?: Contac
     },
   });
 
-  const addNote = useCallback((content: string, category?: ContactNoteCategory, dueDate?: string | null, isPinned?: boolean) => {
-    return addNoteMutation.mutateAsync({ content, category, dueDate, isPinned });
+  const addNote = useCallback((content: string, category?: ContactNoteCategory, dueDate?: string | null, isPinned?: boolean, promise?: PromiseFields) => {
+    return addNoteMutation.mutateAsync({ content, category, dueDate, isPinned, promise });
   }, [addNoteMutation]);
 
   const deleteNote = useCallback((noteId: string) => {
     return deleteNoteMutation.mutateAsync(noteId);
   }, [deleteNoteMutation]);
 
-  const updateNote = useCallback((id: string, updates: Partial<{ content: string; is_done: boolean; is_pinned: boolean; due_date: string | null }>) => {
+  const updateNote = useCallback((id: string, updates: ContactNoteUpdate) => {
     return updateNoteMutation.mutateAsync({ id, updates });
   }, [updateNoteMutation]);
 
+  /** Concluir uma promessa grava `cumprida` junto; desmarcar volta para `confirmada`,
+   *  que e o estado natural de um compromisso que ainda vale. */
   const toggleNoteDone = useCallback((note: ContactNote) => {
-    return updateNoteMutation.mutateAsync({ id: note.id, updates: { is_done: !note.is_done } });
+    const done = !note.is_done;
+    return updateNoteMutation.mutateAsync({
+      id: note.id,
+      updates: note.category === 'promise'
+        ? { is_done: done, promise_status: done ? 'cumprida' : 'confirmada' }
+        : { is_done: done },
+    });
+  }, [updateNoteMutation]);
+
+  /** Move o compromisso no ciclo de vida. Cancelar tambem encerra o `is_done`
+   *  (cancelada nao e cumprida) para o banco nao recusar pela constraint. */
+  const setPromiseStatus = useCallback((id: string, status: PromiseStatus) => {
+    return updateNoteMutation.mutateAsync({
+      id,
+      updates: status === 'cancelada'
+        ? { promise_status: status, is_done: false }
+        : { promise_status: status },
+    });
+  }, [updateNoteMutation]);
+
+  /** Grava condicao e responsavel do compromisso (string vazia vira null). */
+  const setPromiseDetails = useCallback((id: string, details: { promise_condition?: string | null; promise_owner_id?: string | null }) => {
+    return updateNoteMutation.mutateAsync({
+      id,
+      updates: {
+        ...(details.promise_condition !== undefined ? { promise_condition: details.promise_condition?.trim() ? details.promise_condition.trim() : null } : {}),
+        ...(details.promise_owner_id !== undefined ? { promise_owner_id: details.promise_owner_id } : {}),
+      },
+    });
   }, [updateNoteMutation]);
 
   /** Edita SÓ o texto da nota (conteúdo); o autor é quem manda a requisição e a RLS
@@ -213,6 +289,8 @@ export function useContactNotes(contactId: string, options?: { category?: Contac
     editNote,
     toggleNoteDone,
     togglePin,
+    setPromiseStatus,
+    setPromiseDetails,
     /** true quando as notas carregadas expõem `is_pinned` (coluna existe no banco). */
     pinSupported,
     isAdding: addNoteMutation.isPending,

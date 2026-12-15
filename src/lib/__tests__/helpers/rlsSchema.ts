@@ -203,6 +203,14 @@ export function snapshotDoManifest(): string {
  */
 const cacheTransito = new Map<string, Set<string>>();
 
+/** Tabelas `public.*` que o manifest do banco real registra (com ou sem policy). */
+function tabelasDoManifest(): string[] {
+  const manifest = JSON.parse(
+    readFileSync(join(process.cwd(), 'supabase', 'schema-manifest.json'), 'utf8'),
+  ) as { policies?: Record<string, string> };
+  return [...new Set(Object.keys(manifest.policies ?? {}).map((chave) => `public.${chave.split('.')[0]}`))];
+}
+
 export function tabelasComPolicyPosterior(snapshotIso: string = snapshotDoManifest()): Set<string> {
   const guardado = cacheTransito.get(snapshotIso);
   if (guardado) return guardado;
@@ -210,11 +218,26 @@ export function tabelasComPolicyPosterior(snapshotIso: string = snapshotDoManife
   const dir = join(process.cwd(), 'supabase', 'migrations');
   const tocadas = new Set<string>();
   const operacao = /\bPOLICY\b[\s\S]{0,140}?\bON\s+(?:public\s*\.\s*)?"?([A-Za-z_]\w*)/gi;
+  const migracoes: string[] = [];
   for (const nome of readdirSync(dir).filter((arquivo) => arquivo.endsWith('.sql')).sort()) {
-    const versao = nome.slice(0, 14);
-    if (!/^\d{14}$/.test(versao) || versao <= limite) continue;
     const sql = semComentarios(readFileSync(join(dir, nome), 'utf8'));
-    for (const op of sql.matchAll(operacao)) tocadas.add(`public.${op[1].toLowerCase()}`);
+    const versao = nome.slice(0, 14);
+    const posterior = /^\d{14}$/.test(versao) && versao > limite;
+    if (posterior) {
+      for (const op of sql.matchAll(operacao)) tocadas.add(`public.${op[1].toLowerCase()}`);
+    }
+    migracoes.push(sql);
+  }
+  const citadaEmAlguma = (tabela: string) => {
+    const nome = tabela.split('.').pop()!;
+    const re = new RegExp(`(?<![A-Za-z0-9_])"?${nome}"?(?![A-Za-z0-9_])`, 'i');
+    return migracoes.some((sql) => re.test(sql));
+  };
+  // Tabela cujo nome nao aparece em NENHUMA migration foi criada fora do repositorio: as
+  // policies do manifest vieram do banco vivo. Nao ha paridade a exigir — o registro dessa
+  // excecao fica com `docs/DB-INVENTORY.md` (status `roadmap`), nao com este guarda.
+  for (const tabela of tabelasDoManifest()) {
+    if (!citadaEmAlguma(tabela)) tocadas.add(tabela);
   }
   cacheTransito.set(snapshotIso, tocadas);
   return tocadas;

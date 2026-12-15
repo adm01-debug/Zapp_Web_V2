@@ -73,6 +73,8 @@ describe('useDashboardKpi — período escolhido (E34)', () => {
     expect(result.current.data?.deltaResolvedPct).toBe(25);
     // avgResponse 100 x 120, com 6 e 7 respondidas (>= 5)
     expect(result.current.data?.deltaResponsePct).toBe(-17);
+    // Assinatura nova respondeu: o fim do período limitou a conta (etapa 028).
+    expect(result.current.data?.periodEndHonored).toBe(true);
   });
 
   it('trocar o período muda a chave e refaz a consulta (período novo não reaproveita cache)', async () => {

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { ChurnPredictionDashboard } from '../ChurnPredictionDashboard';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -46,7 +46,9 @@ describe('ChurnPredictionDashboard', () => {
 
     it('renders subtitle', async () => {
       render(<ChurnPredictionDashboard />);
-      expect(screen.getByText(/Análise preditiva/)).toBeInTheDocument();
+      // IA-142: a regra local não é apresentada como "análise preditiva".
+      expect(screen.getByText(/calculado por regra — não é previsão validada/i)).toBeInTheDocument();
+      expect(screen.queryByText(/Análise preditiva/)).not.toBeInTheDocument();
     });
 
     it('renders update button', () => {
@@ -56,7 +58,7 @@ describe('ChurnPredictionDashboard', () => {
 
     it('renders AI analysis button', () => {
       render(<ChurnPredictionDashboard />);
-      expect(screen.getByText('Análise IA')).toBeInTheDocument();
+      expect(screen.getByText('Recalcular por regras')).toBeInTheDocument();
     });
 
     it('renders stats cards', async () => {
@@ -204,11 +206,11 @@ describe('ChurnPredictionDashboard', () => {
       });
 
       render(<ChurnPredictionDashboard />);
-      await screen.findByText('80%');
-      fireEvent.click(screen.getByText('Análise IA'));
+      await screen.findByText('80/100');
+      fireEvent.click(screen.getByText('Recalcular por regras'));
 
       for (const { riskScore, classe } of niveis) {
-        const badge = await screen.findByText(`${riskScore}%`);
+        const badge = await screen.findByText(`${riskScore}/100`);
         const linha = badge.closest('div.flex');
         expect(linha).not.toBeNull();
         const barra = linha!.querySelector('[role="progressbar"]') as HTMLElement;
@@ -225,12 +227,12 @@ describe('ChurnPredictionDashboard', () => {
   describe('AI analysis', () => {
     it('renders AI button', () => {
       render(<ChurnPredictionDashboard />);
-      expect(screen.getByText('Análise IA')).toBeInTheDocument();
+      expect(screen.getByText('Recalcular por regras')).toBeInTheDocument();
     });
 
     it('AI button is clickable', async () => {
       render(<ChurnPredictionDashboard />);
-      const btn = screen.getByText('Análise IA');
+      const btn = screen.getByText('Recalcular por regras');
       expect(btn.closest('button')).not.toBeDisabled();
     });
   });
@@ -311,19 +313,19 @@ describe('ChurnPredictionDashboard', () => {
       });
 
       render(<ChurnPredictionDashboard />);
-      // Espera a leitura local terminar (o c1 fica com 80% no cálculo do cliente).
-      await screen.findByText('80%');
+      // Espera a leitura local terminar (o c1 fica com 80/100 no cálculo do cliente).
+      await screen.findByText('80/100');
       // O c2 tem score local 0, então não aparece antes da análise de IA.
       expect(screen.queryByText('João Santos')).not.toBeInTheDocument();
 
-      fireEvent.click(screen.getByText('Análise IA'));
+      fireEvent.click(screen.getByText('Recalcular por regras'));
 
-      // Após o clique o número exibido é o do backend (88%), não o local (0).
-      await screen.findByText('88%');
+      // Após o clique o número exibido é o do backend (88/100), não o local (0).
+      await screen.findByText('88/100');
       expect(screen.getByText('João Santos')).toBeInTheDocument();
       expect(screen.getByText('45d sem contato')).toBeInTheDocument();
       expect(screen.getByText('Calculado pelo backend')).toBeInTheDocument();
-      expect(toast.success).toHaveBeenCalledWith('Análise de IA aplicada a 1 contato(s).');
+      expect(toast.success).toHaveBeenCalledWith('Recálculo por regras aplicado a 1 contato(s).');
     });
 
     it('mantém os números locais quando o backend falha (sem dizer que deu certo)', async () => {
@@ -333,14 +335,14 @@ describe('ChurnPredictionDashboard', () => {
       });
 
       render(<ChurnPredictionDashboard />);
-      await screen.findByText('80%');
+      await screen.findByText('80/100');
 
-      fireEvent.click(screen.getByText('Análise IA'));
+      fireEvent.click(screen.getByText('Recalcular por regras'));
 
       await waitFor(() => expect(supabase.functions.invoke).toHaveBeenCalledTimes(1));
-      expect(screen.getByText('80%')).toBeInTheDocument();
-      expect(screen.queryByText('88%')).not.toBeInTheDocument();
-      expect(toast.error).toHaveBeenCalledWith('A análise de IA não pôde ser aplicada; os números locais foram mantidos.');
+      expect(screen.getByText('80/100')).toBeInTheDocument();
+      expect(screen.queryByText('88/100')).not.toBeInTheDocument();
+      expect(toast.error).toHaveBeenCalledWith('O recálculo por regras não pôde ser aplicado; os números locais foram mantidos.');
       expect(toast.success).not.toHaveBeenCalled();
     });
 
@@ -351,13 +353,13 @@ describe('ChurnPredictionDashboard', () => {
       });
 
       render(<ChurnPredictionDashboard />);
-      await screen.findByText('80%');
+      await screen.findByText('80/100');
 
-      fireEvent.click(screen.getByText('Análise IA'));
+      fireEvent.click(screen.getByText('Recalcular por regras'));
 
       await waitFor(() => expect(supabase.functions.invoke).toHaveBeenCalledTimes(1));
-      expect(screen.getByText('80%')).toBeInTheDocument();
-      expect(toast.error).toHaveBeenCalledWith('A IA não devolveu resultados de churn; os números locais foram mantidos.');
+      expect(screen.getByText('80/100')).toBeInTheDocument();
+      expect(toast.error).toHaveBeenCalledWith('O servidor não devolveu resultados de churn; os números locais foram mantidos.');
       expect(toast.success).not.toHaveBeenCalled();
     });
 
@@ -379,14 +381,49 @@ describe('ChurnPredictionDashboard', () => {
       });
 
       render(<ChurnPredictionDashboard />);
-      await screen.findByText('80%');
+      await screen.findByText('80/100');
 
-      fireEvent.click(screen.getByText('Análise IA'));
+      fireEvent.click(screen.getByText('Recalcular por regras'));
 
-      await waitFor(() => expect(toast.error).toHaveBeenCalledWith('A IA não devolveu resultados para os contatos carregados; os números locais foram mantidos.'));
-      expect(screen.getByText('80%')).toBeInTheDocument();
-      expect(screen.queryByText('99%')).not.toBeInTheDocument();
+      await waitFor(() => expect(toast.error).toHaveBeenCalledWith('O servidor não devolveu resultados para os contatos carregados; os números locais foram mantidos.'));
+      expect(screen.getByText('80/100')).toBeInTheDocument();
+      expect(screen.queryByText('99/100')).not.toBeInTheDocument();
       expect(toast.success).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('Origem do score (IA-142)', () => {
+    beforeEach(() => {
+      vi.mocked(supabase.functions.invoke).mockReset();
+      vi.mocked(supabase.functions.invoke).mockResolvedValue({ data: null, error: { message: 'not found' } });
+    });
+
+    it('sem análise do servidor, toda linha diz "Calculado por regra" (regra local) e nenhuma "Gerado por IA"', async () => {
+      render(<ChurnPredictionDashboard />);
+      await screen.findByText('80/100');
+
+      const selos = screen.getAllByText('Calculado por regra');
+      expect(selos.length).toBeGreaterThan(0);
+      for (const selo of selos) {
+        expect(selo.closest('[aria-label]')?.getAttribute('aria-label')).toMatch(/Regra local/);
+      }
+      expect(screen.queryByText('Gerado por IA')).not.toBeInTheDocument();
+    });
+
+    it('depois de "Recalcular por regras" a linha do servidor segue "Calculado por regra", com o detalhe do servidor', async () => {
+      vi.mocked(supabase.functions.invoke).mockResolvedValueOnce({
+        data: { results: [{ contactId: 'c2', riskScore: 88, riskLevel: 'critical', daysSinceLastMessage: 45, reasons: ['x'] }] },
+        error: null,
+      });
+      render(<ChurnPredictionDashboard />);
+      await screen.findByText('80/100');
+      fireEvent.click(screen.getByText('Recalcular por regras'));
+
+      const score = await screen.findByText('88/100');
+      const linha = score.closest('div.flex') as HTMLElement;
+      const selo = within(linha).getByText('Calculado por regra');
+      expect(selo.closest('[aria-label]')?.getAttribute('aria-label')).toMatch(/servidor.*heurística/);
+      expect(screen.queryByText('Gerado por IA')).not.toBeInTheDocument();
     });
   });
 });

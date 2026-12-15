@@ -33,6 +33,10 @@ import { UnconfirmedMessagesPanel } from './chat/UnconfirmedMessagesPanel';
 import { useChatPanelHandlers } from './chat/useChatPanelHandlers';
 import type { TransferTargetType } from './TransferDialog';
 import { fillQuickReplyVariables } from './template-utils';
+import { transferConversation, transferErrorMessage } from '@/lib/inbox/transferConversation';
+import { useConversationActions } from '@/hooks/chat/useConversationActions';
+import { markAiDraftOrigin, clearAiDraftOrigin, discardAiDraftOriginUnlessText, type AiDraftSource } from '@/lib/aiDraftOrigin';
+import { useGhostText } from '@/hooks/copilot/useGhostText';
 
 const WhisperMode = lazy(() => import('./WhisperMode').then(m => ({ default: m.WhisperMode })));
 const NextBestActionEngine = lazy(() => import('./NextBestActionEngine').then(m => ({ default: m.NextBestActionEngine })));
@@ -109,29 +113,50 @@ interface MaybeSupabaseAuth {
   ) => { data?: { subscription?: { unsubscribe?: () => void } } } | undefined;
 }
 
-function useLoggedAgentIdentity(): LoggedAgentIdentity | null {
+/**
+ * `resolved` diz se a primeira leitura da sessão já terminou (com ou sem
+ * identidade; o nome do perfil pode chegar depois). A presença de digitação só abre o canal depois disso: abrir com a
+ * chave provisória e reabrir com a real gerava um par abrir/fechar por conversa.
+ */
+function useLoggedAgentIdentity(): { identity: LoggedAgentIdentity | null; resolved: boolean } {
   const [identity, setIdentity] = useState<LoggedAgentIdentity | null>(null);
+  const [resolved, setResolved] = useState(false);
 
   useEffect(() => {
     const auth = (supabase as { auth?: MaybeSupabaseAuth }).auth;
     let cancelled = false;
 
+    // Cada `apply` ganha um número: um nome de perfil que chega atrasado nunca
+    // sobrescreve a identidade de uma sessão mais nova (troca de usuário).
+    let seq = 0;
     const apply = async (user: LoggedAgentUser | null | undefined) => {
+      const mine = ++seq;
       if (!user?.id) {
-        if (!cancelled) setIdentity(null);
+        if (!cancelled) { setIdentity(null); setResolved(true); }
         return;
       }
+      const userId = user.id;
       const metadataName = typeof user.user_metadata?.name === 'string' ? user.user_metadata.name.trim() : '';
-      let name = metadataName || user.email || '';
+      const fallbackName = metadataName || user.email || '';
+      // O canal abre assim que o `user.id` é conhecido: a chave da presença só
+      // depende dele. O nome do perfil chega depois e atualiza o payload SEM
+      // reabrir o canal — uma consulta lenta (ou travada) a `profiles` não pode
+      // deixar a conversa sem presença nem sem o aviso de "contato digitando".
+      if (!cancelled) {
+        setIdentity((prev) => (prev?.userId === userId ? prev : { userId, name: fallbackName }));
+        setResolved(true);
+      }
       try {
-        const { data } = await supabase.from('profiles').select('name').eq('user_id', user.id).maybeSingle();
-        if (data?.name) name = data.name;
+        const { data } = await supabase.from('profiles').select('name').eq('user_id', userId).maybeSingle();
+        const name = data?.name || fallbackName;
+        if (!cancelled && mine === seq) {
+          setIdentity((prev) => (prev?.userId === userId && prev.name === name ? prev : { userId, name }));
+        }
       } catch (err) {
         // Sem o nome do perfil a identidade continua correta e o rótulo cai nos
         // metadados (ou no e-mail); a falha não é engolida em silêncio.
         log.warn('[ChatPanel] nome do perfil indisponível para a presença de digitação', err);
       }
-      if (!cancelled) setIdentity({ userId: user.id, name });
     };
 
     void (async () => {
@@ -140,10 +165,14 @@ function useLoggedAgentIdentity(): LoggedAgentIdentity | null {
         response = await auth?.getSession?.();
       } catch (err) {
         log.error('[ChatPanel] falha ao ler a sessão para a presença de digitação', err);
+        if (!cancelled) setResolved(true);
         return;
       }
       // Cliente mockado sem `auth` (consumidores de teste isolados): sem identidade.
-      if (!response) return;
+      if (!response) {
+        if (!cancelled) setResolved(true);
+        return;
+      }
       if (response.error) log.warn('[ChatPanel] sessão indisponível para a presença de digitação', response.error);
       await apply(response.data?.session?.user ?? null);
     })();
@@ -158,7 +187,7 @@ function useLoggedAgentIdentity(): LoggedAgentIdentity | null {
     };
   }, []);
 
-  return identity;
+  return { identity, resolved };
 }
 
 type DialogKey = 'quickReplies' | 'slashCommands' | 'transferDialog' | 'scheduleDialog' | 
@@ -229,9 +258,10 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
   // presença de todos os agentes e `conversation.assignedTo?.name` exibia o nome do
   // agente ATRIBUÍDO à conversa — normalmente quem está olhando a tela — como se
   // fosse o colega que digita.
-  const loggedAgent = useLoggedAgentIdentity();
+  const { identity: loggedAgent, resolved: loggedAgentResolved } = useLoggedAgentIdentity();
   const { isContactTyping, isColleagueTyping, typingUsers, handleTypingStart, handleTypingStop } = useTypingPresence({
     conversationId: conversation.id, currentUserId: loggedAgent?.userId, currentUserName: loggedAgent?.name || undefined,
+    enabled: loggedAgentResolved,
   });
   const { quickReplies: dbQuickReplies, incrementUseCount } = useQuickReplies();
   const { settings, updateSettings, saveSettings } = useUserSettings();
@@ -265,12 +295,42 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
     });
   }, [conversation.id]);
 
+  // IA-080: sugestão de IA inserida no rascunho fica marcada por contato até o
+  // envio confirmado; trocar de conversa descarta a marca.
+  const contactIdAtual = conversation.contact.id;
+  const usarSugestaoIA = useCallback((text: string, source: AiDraftSource) => {
+    markAiDraftOrigin(contactIdAtual, text, source);
+    handlers.setInputValue(text);
+  }, [contactIdAtual, handlers]);
+  // Template, resposta rápida e base de conhecimento substituem o rascunho sem
+  // vir da IA: a marca antiga não pode ser comparada com esse texto no envio.
+  const substituirRascunho = useCallback((text: string) => {
+    discardAiDraftOriginUnlessText(contactIdAtual, text);
+    handlers.setInputValue(text);
+  }, [contactIdAtual, handlers]);
+  useEffect(() => () => clearAiDraftOrigin(contactIdAtual), [contactIdAtual]);
+
+  // CV-061/CV-062: o texto fantasma na caixa de digitação. O overlay cinza e a dica do Tab já
+  // existem no ChatInputArea (props `ghostSuffix`/`onGhostKeyDown`); faltava quem calculasse o
+  // sufixo. Usa a mesma edge das sugestões do composer (`ai-suggest-reply`, AISuggestions.tsx),
+  // que também não depende do opt-in do motor RADAR.
+  const ghost = useGhostText({
+    inputValue: handlers.inputValue,
+    contactId: conversation.contact.id,
+    contactName: conversation.contact.name,
+    messages,
+    onAccept: (texto) => usarSugestaoIA(texto, 'sugestao_ia'),
+    selectionEnd: handlers.inputRef.current?.selectionEnd ?? undefined,
+    // Esc com o menu de comandos aberto fecha o menu, não o ghost.
+    commandMenuOpen: dialogs.slashCommands,
+  });
+
   useEffect(() => {
     if (!pendingDraft) return;
-    handlers.setInputValue(pendingDraft);
+    substituirRascunho(pendingDraft);
     handlers.inputRef.current?.focus();
     onDraftConsumed?.();
-  }, [pendingDraft, onDraftConsumed, handlers]);
+  }, [pendingDraft, onDraftConsumed, handlers, substituirRascunho]);
 
   const canGenerateSummary = messages.length >= 10;
 
@@ -366,7 +426,7 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
 
   const handleQuickReply = (reply: { id: string; title: string; shortcut: string; content: string; category: string }) => {
     // {{nome}}, {{empresa}}, {{atendente}}... saem preenchidos com os dados desta conversa.
-    handlers.setInputValue(fillQuickReplyVariables(reply.content, conversation.contact, loggedAgent?.name)); closeDialog('quickReplies'); incrementUseCount(reply.id);
+    substituirRascunho(fillQuickReplyVariables(reply.content, conversation.contact, loggedAgent?.name)); closeDialog('quickReplies'); incrementUseCount(reply.id);
   };
 
   // Contrato do TransferDialog (item 88 / R2-INB-009): só agent|queue; a nota
@@ -375,15 +435,17 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
   // transação): se a RPC falha, NADA persiste — o callback rejeita, o diálogo
   // exibe erro e permanece aberto. Não há estado otimista nem escrita solta.
   const handleTransfer = async (type: TransferTargetType, targetId: string, message?: string) => {
-    const { error } = await supabase.rpc('transfer_conversation', {
-      p_contact_id: conversation.contact.id,
-      p_to_agent_id: type === 'agent' ? targetId : undefined,
-      p_to_queue_id: type === 'queue' ? targetId : undefined,
-      p_note: message ?? undefined,
+    const { error } = await transferConversation({
+      contactId: conversation.contact.id,
+      toAgentId: type === 'agent' ? targetId : undefined,
+      toQueueId: type === 'queue' ? targetId : undefined,
+      note: message ?? undefined,
+      // Compare-and-set: o dono que esta tela mostra (null = sem dono). Mudou? 40001, nada é gravado.
+      expectedAgentId: conversation.contact.assigned_to ?? null,
     });
     if (error) {
       log.error('Failed to transfer conversation:', error);
-      toast({ title: 'Erro ao transferir', description: 'Não foi possível transferir a conversa.', variant: 'destructive' });
+      toast({ title: 'Erro ao transferir', description: transferErrorMessage(error, 'Não foi possível transferir a conversa.'), variant: 'destructive' });
       throw error;
     }
     toast({ title: 'Chat transferido!', description: type === 'agent' ? 'O chat foi transferido para outro atendente.' : 'O chat foi transferido para outra fila.' });
@@ -426,6 +488,10 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
     if (files.length > 0 && fileUploaderRef.current) fileUploaderRef.current.handleExternalFiles(files);
   };
 
+  // "Assumir"/"Devolver à fila" (RPCs assume_conversation /
+  // return_conversation_to_queue, existentes desde outubro e nunca ligadas na UI).
+  const { assumeConversation, returnToQueue, profileId } = useConversationActions();
+
   const ambient = useAmbientColor(conversation.sentiment);
 
   return (
@@ -446,18 +512,20 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
             onCloseConversation={() => openDialog('closeDialog')}
             onArchive={onArchiveConversation}
             onReopenConversation={onReopenConversation}
+            onAssumeConversation={assumeConversation} onReturnToQueue={returnToQueue}
+            currentProfileId={profileId}
             isFavorite={isFavorite} onToggleFavorite={onToggleFavorite}
             lastMessages={lastContactMessages}
             allMessages={allMessagesForHeader}
             pinnedConversations={pinnedConversations} onSelectPinned={onSelectPinned}
-            onSelectSuggestion={(text) => handlers.setInputValue(text)} />
+            onSelectSuggestion={(text) => usarSugestaoIA(text, 'ferramenta_ia')} />
         )}
 
         <ChatSearchBar messages={messages} isOpen={activeTool === 'chatSearch'}
           onClose={() => { handleSetActiveTool('chatSearch'); setTimeout(() => handlers.inputRef.current?.focus(), 150); }}
           onNavigateToMessage={(id) => messagesAreaRef.current?.scrollToMessage(id)}
           onHighlightChange={(ids, activeId) => { setHighlightedMessageIds(ids); setActiveHighlightId(activeId); }}
-          onSearchQueryChange={setSearchQuery} />
+          onSearchQueryChange={setSearchQuery} hasOlderMessages={hasOlderMessages} />
 
         {/* ChatAssignedBar removida da renderização — conteúdo migrou para o chip
             de agente + estrela em ChatPanelHeader (fase 2, redesign carvão). */}
@@ -504,8 +572,9 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
           onSendSticker={(url) => handleSendSticker(url, handlers.replyToMessage?.id ?? null)}
           onSendAudioMeme={(url) => handleSendAudioMeme(url, handlers.replyToMessage?.id ?? null)} onSendCustomEmoji={(url) => handleSendCustomEmoji(url, handlers.replyToMessage?.id ?? null)}
           signatureEnabled={signatureEnabled} signatureName={agentName} onToggleSignature={toggleSignature}
-          onOpenCatalog={() => openDialog('catalogDirect')} onSelectSuggestion={(text) => handlers.setInputValue(text)} onSelectTemplate={(text) => handlers.setInputValue(text)}
+          onOpenCatalog={() => openDialog('catalogDirect')} onSelectSuggestion={(text) => usarSugestaoIA(text, 'sugestao_ia')} onSelectTemplate={substituirRascunho}
           fileUploaderRef={fileUploaderRef} inputRef={handlers.inputRef}
+          ghostSuffix={ghost.ghostSuffix} onGhostKeyDown={ghost.handleKeyDown}
           onOpenTransfer={() => openDialog('transferDialog')} />
 
         <ChatDialogs
@@ -524,7 +593,7 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
       <ChatToolPanels
         activeTool={activeTool} onSetActiveTool={handleSetActiveTool}
         messages={messages} contactId={conversation.contact.id}
-        contactName={conversation.contact.name} onSelectSuggestion={(text) => handlers.setInputValue(text)}
+        contactName={conversation.contact.name} onSelectSuggestion={(text) => usarSugestaoIA(text, 'ferramenta_ia')}
       />
     </div>
   );

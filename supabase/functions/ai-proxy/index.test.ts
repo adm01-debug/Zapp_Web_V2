@@ -20,6 +20,16 @@
 // Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/ai-proxy/index.test.ts
 import { handleAiProxy } from "./index.ts";
 
+/**
+ * IA-016 — o adaptador `openai_compatible` passou a sair por `validatedAiFetch`,
+ * que resolve o DNS do endpoint (anti-rebinding). Este contrato roda sem rede
+ * (`--allow-net=127.0.0.1`) e o endpoint de teste não existe em DNS, então o
+ * handler recebe um resolver fixo de IP PÚBLICO — a política de egress continua
+ * sendo aplicada, só a consulta DNS deixa de depender da rede do CI.
+ */
+const dnsPublico = () => Promise.resolve(["93.184.216.34"] as const);
+const chamarProxy = (req: Request) => handleAiProxy(req, { dns: dnsPublico });
+
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
@@ -56,6 +66,15 @@ function withFetch(routes: Route[]) {
         headers: { "content-type": "application/json" },
       }));
     }
+    // IA-058: o guard pergunta à RPC `ai_capability_blocked` se a capacidade está pausada.
+    // Nenhuma capacidade pausada aqui: `false` mantém os cenários existentes intactos.
+    if (alvo.pathname.endsWith("/rest/v1/rpc/ai_capability_blocked")) {
+      chamadas.push({ metodo, url, corpo });
+      return Promise.resolve(new Response(JSON.stringify(false), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      }));
+    }
     if (!route) {
       chamadas.push({ metodo, url: `SEM_STUB ${url}`, corpo });
       return Promise.resolve(new Response("nao stubado", { status: 599 }));
@@ -75,7 +94,7 @@ const ENV_KEYS = [
   "SUPABASE_URL",
   "SUPABASE_ANON_KEY",
   "SUPABASE_SERVICE_ROLE_KEY",
-  "OPENAI_TEST_KEY",
+  "OPENAI_API_KEY",
 ] as const;
 
 function withEnv(values: Partial<Record<(typeof ENV_KEYS)[number], string>>, fn: () => Promise<void>) {
@@ -97,7 +116,7 @@ const ENV_OK = {
   SUPABASE_URL: "https://stub.supabase.co",
   SUPABASE_ANON_KEY: "anon-key-de-teste",
   SUPABASE_SERVICE_ROLE_KEY: "service-role-key-de-teste",
-  OPENAI_TEST_KEY: "sk-teste-do-provedor",
+  OPENAI_API_KEY: "sk-teste-do-provedor",
 };
 
 const USER = "20000000-0000-0000-0000-00000000000a";
@@ -112,7 +131,7 @@ const PROVIDER_ROW = {
   name: "OpenAI (diagnostico)",
   provider_type: "openai_compatible",
   api_endpoint: "https://api.openai.com/v1/chat/completions",
-  api_key_secret_name: "OPENAI_TEST_KEY",
+  api_key_secret_name: "OPENAI_API_KEY",
   model: MODELO_DO_SERVIDOR,
   system_prompt: null,
   // O modelo do cliente está LIBERADO no config: sem a correção o proxy usava
@@ -157,7 +176,11 @@ const ROTA_POLICY = {
   match: "/rest/v1/rpc/resolve_network_policy",
   body: [{ allowed: true, reason: null, rate_limit_max_requests: 30, rate_limit_window_seconds: 60 }],
 };
-const ROTAS_BASE = [ROTA_AUTH, ROTA_POLICY, ROTA_RATE, ROTA_PROVIDERS, ROTA_PROFILES, ROTA_USAGE, ROTA_OPENAI];
+// SL-010 / IA-009 2.2: o gate de provedor le `feature_flags` (service role) antes
+// de chamar o provedor. Ausencia de linha e o padrao "o operador nao desligou"
+// (`readCapabilityFlag` devolve true), entao `[]` preserva o fluxo normal.
+const ROTA_FEATURE_FLAGS = { match: "/rest/v1/feature_flags", body: [] };
+const ROTAS_BASE = [ROTA_AUTH, ROTA_POLICY, ROTA_RATE, ROTA_PROVIDERS, ROTA_PROFILES, ROTA_USAGE, ROTA_OPENAI, ROTA_FEATURE_FLAGS];
 
 function makeRequest(body: unknown): Request {
   return new Request("https://stub.supabase.co/functions/v1/ai-proxy", {
@@ -178,10 +201,11 @@ function corpoTeste(extra: Record<string, unknown> = {}): Record<string, unknown
 
 const paraOpenAI = (chamadas: Chamada[]) =>
   chamadas.filter((c) => new URL(c.url.replace(/^SEM_STUB /, "")).hostname === "api.openai.com");
+const semPrefixoStub = (c: Chamada) => new URL(c.url.replace(/^SEM_STUB /, ""));
 const insertsDeUso = (chamadas: Chamada[]) =>
-  chamadas.filter((c) => c.metodo === "POST" && new URL(c.url).pathname === "/rest/v1/ai_usage_logs");
+  chamadas.filter((c) => c.metodo === "POST" && semPrefixoStub(c).pathname === "/rest/v1/ai_usage_logs");
 const chamadasDePapel = (chamadas: Chamada[]) =>
-  chamadas.filter((c) => new URL(c.url).pathname === "/rest/v1/rpc/is_admin_or_supervisor");
+  chamadas.filter((c) => semPrefixoStub(c).pathname === "/rest/v1/rpc/is_admin_or_supervisor");
 
 /** A linha recebida pelo PostgREST (supabase-js manda objeto ou [objeto]). */
 function linhaDeUso(chamadas: Chamada[]): Record<string, unknown> {
@@ -198,7 +222,7 @@ Deno.test("R2-API-032 caso 1: usuário comum + test:true → 403 sem NENHUMA cha
   await withEnv(ENV_OK, async () => {
     const stub = withFetch([...ROTAS_BASE, ROTA_PAPEL_NEGADO]);
     try {
-      const res = await handleAiProxy(makeRequest(corpoTeste()));
+      const res = await chamarProxy(makeRequest(corpoTeste()));
       assert(res.status === 403, `esperado 403 para usuário sem papel, veio ${res.status}`);
       assert(
         paraOpenAI(stub.chamadas).length === 0,
@@ -218,7 +242,7 @@ Deno.test("R2-API-032 caso 2: RPC de papel com erro → 503 (falha fechada) sem 
   await withEnv(ENV_OK, async () => {
     const stub = withFetch([...ROTAS_BASE, ROTA_PAPEL_ERRO]);
     try {
-      const res = await handleAiProxy(makeRequest(corpoTeste()));
+      const res = await chamarProxy(makeRequest(corpoTeste()));
       assert(res.status === 503, `RPC de papel falhando tem de dar 503, veio ${res.status}`);
       assert(
         paraOpenAI(stub.chamadas).length === 0,
@@ -235,7 +259,7 @@ Deno.test("R2-API-032 caso 3: admin + test:true → 200, UMA chamada paga e UMA 
   await withEnv(ENV_OK, async () => {
     const stub = withFetch([...ROTAS_BASE, ROTA_PAPEL_OK]);
     try {
-      const res = await handleAiProxy(makeRequest(corpoTeste({ requestId: REQUEST_ID })));
+      const res = await chamarProxy(makeRequest(corpoTeste({ requestId: REQUEST_ID })));
       assert(res.status === 200, `esperado 200 no diagnóstico autorizado, veio ${res.status}`);
       const corpo = await res.json() as { ok: boolean; provider_id: string };
       assert(corpo.ok === true && corpo.provider_id === PROVIDER_ID, `resposta inesperada: ${JSON.stringify(corpo)}`);
@@ -267,7 +291,7 @@ Deno.test("R2-API-032 caso 4: conteúdo/modelo do cliente NÃO atravessam o diag
   await withEnv(ENV_OK, async () => {
     const stub = withFetch([...ROTAS_BASE, ROTA_PAPEL_OK]);
     try {
-      const res = await handleAiProxy(makeRequest(corpoTeste({
+      const res = await chamarProxy(makeRequest(corpoTeste({
         model: MODELO_DO_CLIENTE,
         tools: [{ type: "function", function: { name: "ferramenta_do_cliente" } }],
         tool_choice: "auto",
@@ -307,7 +331,7 @@ Deno.test("R2-API-032 caso 5 (controlo): test:false do MESMO usuário comum segu
   await withEnv(ENV_OK, async () => {
     const stub = withFetch([...ROTAS_BASE, ROTA_PAPEL_NEGADO]);
     try {
-      const res = await handleAiProxy(makeRequest({
+      const res = await chamarProxy(makeRequest({
         messages: [{ role: "user", content: "ola" }],
         test: false,
       }));
@@ -348,7 +372,7 @@ Deno.test("SL-014 caso 6: provider_id do cliente fora do diagnostico → 400 sem
   await withEnv(ENV_OK, async () => {
     const stub = withFetch(ROTAS_BASE);
     try {
-      const res = await handleAiProxy(makeRequest({
+      const res = await chamarProxy(makeRequest({
         messages: [{ role: "user", content: "ola" }],
         provider_id: PROVIDER_ID,
       }));
@@ -380,7 +404,7 @@ Deno.test("SL-014 caso 7: model do cliente nao atravessa o fluxo normal (modelo 
   await withEnv(ENV_OK, async () => {
     const stub = withFetch(ROTAS_BASE);
     try {
-      const res = await handleAiProxy(makeRequest({
+      const res = await chamarProxy(makeRequest({
         messages: [{ role: "user", content: "ola" }],
         // O modelo do cliente esta LIBERADO em `config.allowed_models`: sem a
         // correcao o proxy o usava — e e isso que deixa este caso vermelho.
@@ -393,6 +417,61 @@ Deno.test("SL-014 caso 7: model do cliente nao atravessa o fluxo normal (modelo 
       assert(
         enviado.model === MODELO_DO_SERVIDOR,
         `o modelo tem de ser o do cadastro do provedor (${MODELO_DO_SERVIDOR}), veio ${String(enviado.model)}`,
+      );
+    } finally {
+      stub.restore();
+    }
+  });
+});
+
+// IA-016/IA-017: o diagnóstico recusa endpoint fora da política e chave em host
+// alheio como falha de configuração (MISSING_KEY), sem nenhum fetch ao destino.
+Deno.test("IA-016/IA-017: endpoint inválido ou host alheio à chave → MISSING_KEY sem chamar o destino", async () => {
+  for (const [endpoint, motivo] of [
+    ["http://api.openai.com/v1/chat/completions", "Endpoint inválido"],
+    ["https://evil.example.com/v1/chat/completions", "secret não pode ser enviado a este host"],
+  ] as const) {
+    for (const tipo of ["openai_compatible", "custom_webhook"]) {
+      await withEnv(ENV_OK, async () => {
+        const linha = { ...PROVIDER_ROW, provider_type: tipo, api_endpoint: endpoint };
+        const stub = withFetch([...ROTAS_BASE.filter((r) => r !== ROTA_PROVIDERS), { match: "/rest/v1/ai_providers", body: [linha] }, ROTA_PAPEL_OK]);
+        try {
+          const res = await chamarProxy(makeRequest(corpoTeste()));
+          const corpo = await res.json() as { ok: boolean; code: string; detail: string };
+          assert(corpo.ok === false && corpo.code === "MISSING_KEY", `${tipo} ${endpoint}: ${JSON.stringify(corpo)}`);
+          assert(corpo.detail.includes(motivo), `${tipo} ${endpoint}: motivo inesperado ${corpo.detail}`);
+          const destino = new URL(endpoint).hostname;
+          const saidas = stub.chamadas.filter((c) => semPrefixoStub(c).hostname === destino);
+          assert(saidas.length === 0, `${tipo} ${endpoint}: nenhum fetch pode sair ao destino (${saidas.length})`);
+        } finally {
+          stub.restore();
+        }
+      });
+    }
+  }
+});
+
+Deno.test("IA-058: modalidade e finalidade REAIS vao ao log de consumo", async () => {
+  await withEnv(ENV_OK, async () => {
+    const stub = withFetch(ROTAS_BASE);
+    try {
+      const res = await chamarProxy(makeRequest({
+        messages: [{ role: "user", content: [{ type: "text", text: "o que ? isso?" }] }],
+      }));
+      assert(res.status === 200, `esperado 200, veio ${res.status}`);
+      const linha = linhaDeUso(stub.chamadas);
+      assert(
+        linha.status === "success",
+        `o caminho de vis?o grava consumo com sucesso, veio ${JSON.stringify(linha.status)}`,
+      );
+      const metadata = (linha.metadata ?? {}) as Record<string, unknown>;
+      assert(
+        metadata.modality === "vision",
+        `a modalidade REAL vai ao log (vision), veio ${JSON.stringify(metadata.modality)}`,
+      );
+      assert(
+        metadata.purpose === "copilot",
+        `a finalidade do pedido vai ao log (copilot, o padr?o do schema), veio ${JSON.stringify(metadata.purpose)}`,
       );
     } finally {
       stub.restore();

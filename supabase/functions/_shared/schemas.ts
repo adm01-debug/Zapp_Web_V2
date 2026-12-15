@@ -5,7 +5,7 @@
 import { z } from "npm:zod@3.23.8";
 // E45: a lista de ações válidas do `evolution-api` NÃO é reescrita aqui — vem
 // dos conjuntos que o próprio handler usa para autorizar (fonte única).
-import { CONTROL_ACTIONS, READ_ACTIONS, SEND_ACTIONS } from "./evolution-control-authz.ts";
+import { CONTROL_ACTIONS, MESSAGE_AUTHOR_ACTIONS, READ_ACTIONS, SEND_ACTIONS } from "./evolution-control-authz.ts";
 import { allowedOriginFor } from "./cors-origins.ts";
 
 export { z };
@@ -71,6 +71,45 @@ export function measureConversationContext(
   };
 }
 
+/** IA-070 — impressão digital do recorte analisado, gravada em `coverage`. */
+export type ConversationContextFingerprint = {
+  lastMessageAt: string | null;
+  lastMessageId: string | null;
+  fingerprint: string;
+};
+
+/**
+ * Impressão digital determinística do recorte (IA-070): o instante da mensagem
+ * mais nova e um hash curto (FNV-1a 32 bits, hex) de `id|created_at` em ordem.
+ * Com isso o frontend sabe se chegaram mensagens DEPOIS da análise e rotula a
+ * análise como desatualizada. Não altera `measureConversationContext` (o
+ * envelope `context` continua com o mesmo contrato).
+ */
+export function fingerprintConversationContext(
+  messages: Array<{ id?: string; created_at?: string }>,
+): ConversationContextFingerprint {
+  let lastMessageAt: string | null = null;
+  let lastMessageId: string | null = null;
+  let lastMs = -Infinity;
+  let hash = 0x811c9dc5;
+  for (const m of messages) {
+    const id = typeof m.id === 'string' ? m.id : '';
+    const createdAt = typeof m.created_at === 'string' ? m.created_at : '';
+    const key = `${id}|${createdAt};`;
+    for (let i = 0; i < key.length; i++) {
+      hash ^= key.charCodeAt(i);
+      hash = Math.imul(hash, 0x01000193) >>> 0;
+    }
+    const ms = Date.parse(createdAt);
+    if (Number.isFinite(ms) && ms > lastMs) {
+      lastMs = ms;
+      lastMessageAt = new Date(ms).toISOString();
+      lastMessageId = id || null;
+    }
+  }
+  return { lastMessageAt, lastMessageId, fingerprint: (hash >>> 0).toString(16).padStart(8, '0') };
+}
+
 /** Refinamento compartilhado: recusa o contexto que estoura os tetos agregados. */
 function withConversationBudget<T extends z.ZodTypeAny>(schema: T): T {
   return schema.superRefine((payload: unknown, ctx: z.RefinementCtx) => {
@@ -119,12 +158,18 @@ export const AiEnhanceMessageSchema = z.object({
 });
 
 export const AiConversationAnalysisSchema = withConversationBudget(z.object({
-  messages: z.array(MessageSchema).min(5, "Conversation must have at least 5 messages").max(200),
+  /** IA-062: opcional quando vierem `contactId` + `periodDays` — aí o servidor
+   *  busca o histórico do período no banco (RLS) em vez de usar só o que estava
+   *  carregado na tela. Sem os dois, continua obrigatório (mínimo de 5). */
+  messages: z.array(MessageSchema).max(200).optional(),
   contactName: z.string().max(200).optional(),
   contactId: z.string().uuid().optional().nullable(),
   /** Recorte pedido pelo usuário na UI (PeriodFilterSelector) — antes era
    *  descartado e o modelo analisava sem saber a janela de tempo. */
   periodDays: z.number().int().min(1).max(365).optional(),
+  /** IA-062: início do recorte calculado pelo cliente (meia-noite local), para o
+   *  servidor cortar no mesmo instante que a tela. Ausente → agora - periodDays. */
+  periodStart: z.string().datetime({ offset: true }).optional(),
   /** IA-048: identidade da requisição, ecoada no envelope para o cliente
    *  descartar resposta superada. Opcional (compatibilidade com cliente antigo). */
   requestId: z.string().uuid("requestId must be a valid UUID").optional(),
@@ -135,11 +180,23 @@ export const AiConversationAnalysisSchema = withConversationBudget(z.object({
    *  rename dos dois lados. Token opaco é permitido (não é data). */
   contextVersion: z.string().max(200).optional(),
   periodKey: z.string().max(200).optional(),
+}).superRefine((p, ctx) => {
+  const serverPeriod = Boolean(p.contactId) && typeof p.periodDays === 'number';
+  if (!serverPeriod && (p.messages?.length ?? 0) < 5) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['messages'],
+      message: "Conversation must have at least 5 messages",
+    });
+  }
 }));
 
 export const AiAutoTagSchema = z.object({
   contactId: z.string().uuid().optional().nullable(),
   messages: z.array(MessageSchema).max(100).optional(),
+  // IA-102 — simulação: devolve a classificação e a decisão de fila sem gravar
+  // etiquetas, contato ou notificações (consome a cota de IA normalmente).
+  dryRun: z.boolean().optional(),
 });
 
 export const AiChurnAnalysisSchema = z.object({
@@ -309,11 +366,15 @@ export const ElevenLabsVoiceDesignCreateSchema = z.object({
 });
 
 // ─── Transcription schemas ───────────────────────────────────
-const ALLOWED_LANGUAGES = ['por', 'eng', 'spa', 'fra', 'deu', 'ita', 'jpn', 'kor', 'zho', 'ara', 'hin', 'rus'] as const;
+/** IA-121 — idiomas anunciados da transcrição (ISO-639-3). Exportado para o
+ *  teste de contrato percorrer cada um até o provedor. */
+export const ALLOWED_LANGUAGES = ['por', 'eng', 'spa', 'fra', 'deu', 'ita', 'jpn', 'kor', 'zho', 'ara', 'hin', 'rus'] as const;
 export const TranscribeAudioSchema = z.object({
-  audioUrl: z.string().url("Invalid audio URL").max(2048),
+  audioUrl: z.string().url("URL do áudio inválida").max(2048),
   messageId: z.string().max(100).optional(),
-  languageCode: z.enum(ALLOWED_LANGUAGES).optional().default('por'),
+  languageCode: z.enum(ALLOWED_LANGUAGES, {
+    errorMap: () => ({ message: `Idioma não suportado: use um de ${ALLOWED_LANGUAGES.join(', ')}` }),
+  }).optional().default('por'),
   enableDiarization: z.boolean().optional().default(false),
   tagAudioEvents: z.boolean().optional().default(true),
 });
@@ -406,7 +467,10 @@ export const DetectNewDeviceSchema = z.object({
 
 // ─── Scheduled Report ────────────────────────────────────────
 export const ScheduledReportSchema = z.object({
-  reportId: z.string().uuid("reportId must be a valid UUID"),
+  reportId: z.string().uuid("reportId must be a valid UUID").optional(),
+  configId: z.string().uuid("configId must be a valid UUID").optional(),
+}).refine((body) => (body.configId !== undefined) !== (body.reportId !== undefined), {
+  message: "Informe exatamente um campo: configId (dashboard) ou reportId (legado)",
 });
 
 // ─── Gmail Send ──────────────────────────────────────────────
@@ -700,7 +764,17 @@ export function validationErrorResponse(
       'Content-Type': 'application/json',
       'Access-Control-Allow-Origin': allowedOriginFor(req),
       'x-contract-version': String(contractVersion),
+      // Mesmo conjunto de SECURITY_HEADERS em validation.ts (duplicado aqui,
+      // não importado, para manter este módulo importável em Node p/ testes).
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'X-XSS-Protection': '1; mode=block',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+      'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
       'Cache-Control': 'no-store',
+      'Content-Security-Policy-Report-Only':
+        "default-src 'none'; script-src 'none'; object-src 'none'; report-uri /csp-report",
       Vary: 'Origin',
     },
   });
@@ -776,15 +850,17 @@ export const AvatarsRefreshHeadersSchema = z.object({
 // src/hooks/evolution/useEvolutionApiCore.ts:29). O schema valida o CORPO:
 // quando `action` vem nele, tem de ser uma ação que o handler implementa.
 //
-// A lista NÃO é reescrita aqui de propósito: `CONTROL_ACTIONS ∪ SEND_ACTIONS ∪
-// READ_ACTIONS` já é a fonte única usada para autorizar, e o teste
+// A lista NÃO é reescrita aqui de propósito: `CONTROL_ACTIONS ∪
+// MESSAGE_AUTHOR_ACTIONS ∪ SEND_ACTIONS ∪ READ_ACTIONS` já é a fonte única usada
+// para autorizar, e o teste
 // `_shared/__tests__/evolution-control-authz.test.ts` ("matriz é exaustiva")
-// prova, lendo o fonte do handler, que os três conjuntos cobrem exatamente
+// prova, lendo o fonte do handler, que os quatro conjuntos cobrem exatamente
 // todos os `action === '...'` de `evolution-api/index.ts`. Duplicar os 113
 // literais criaria uma segunda lista para dessincronizar (uma ação nova no
 // handler seria recusada em 422 até alguém lembrar de copiá-la para cá).
 export const EVOLUTION_API_ACTIONS: readonly string[] = [
   ...CONTROL_ACTIONS,
+  ...MESSAGE_AUTHOR_ACTIONS,
   ...SEND_ACTIONS,
   ...READ_ACTIONS,
 ].sort();
@@ -815,28 +891,75 @@ export const EvolutionApiRequestSchema = z.object({
   }).nullish(),
   instanceName: z.string().max(200).nullish(),
   instance: z.string().max(200).nullish(),
+  // offer-call: duração limitada como no offerCallSchema da Evolution v2 (1 a 15 s).
+  callDuration: z.number().int().min(1, 'callDuration mínimo: 1 s').max(15, 'callDuration máximo: 15 s (offerCallSchema da Evolution v2)').nullish(),
+  isVideo: z.boolean().nullish(),
 }).passthrough().superRefine((value, ctx) => {
   const raw = (value as { instanceName?: unknown; instance?: unknown });
-  const candidate = raw.instanceName ?? raw.instance;
-  if (typeof candidate !== 'string' || candidate.length === 0) return;
+  // `instanceName: ""` com `instance` preenchido é ambíguo: o handler escolhe a
+  // instância por `instanceName || instance` (string vazia é falsy) e usaria o
+  // segundo campo. Recusa em vez de adivinhar qual dos dois vale.
+  if (raw.instanceName === '' && typeof raw.instance === 'string' && raw.instance.length > 0) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['instanceName'],
+      message: 'instanceName vazio com instance preenchido — envie só um dos dois.',
+    });
+    return;
+  }
+  // Valida EXATAMENTE o valor que o handler usa (resolveEvolutionInstanceName).
+  // Antes a checagem olhava `instanceName ?? instance` e o handler usava
+  // `instanceName || instance`: com `instanceName: ""` a validação via a string
+  // vazia (e pulava) enquanto o handler montava a URL com `instance` sem checagem.
+  const candidate = resolveEvolutionInstanceName(raw);
+  if (candidate.length === 0) return;
   if (INSTANCE_NAME_PATTERN.test(candidate)) return;
   ctx.addIssue({
     code: z.ZodIssueCode.custom,
-    path: [raw.instanceName != null ? 'instanceName' : 'instance'],
+    path: [typeof raw.instanceName === 'string' && raw.instanceName.length > 0 ? 'instanceName' : 'instance'],
     message: 'Nome de instância inválido — use apenas letras, números, "-" e "_" (até 128 caracteres).',
   });
 });
 
 /**
+ * Instância alvo de uma chamada à `evolution-api`: fonte ÚNICA usada tanto pela
+ * validação do schema quanto pelo handler, para que o valor validado seja o
+ * mesmo que vira path/query da URL do provedor. `instanceName` tem precedência;
+ * `instance` é o alias legado. Tipos não-string viram '' (o schema já os recusa).
+ */
+export function resolveEvolutionInstanceName(body: { instanceName?: unknown; instance?: unknown }): string {
+  if (typeof body.instanceName === 'string' && body.instanceName.length > 0) return body.instanceName;
+  if (typeof body.instance === 'string' && body.instance.length > 0) return body.instance;
+  return '';
+}
+
+/**
+ * JID de grupo do WhatsApp (`<dígitos>@g.us`, ou o formato antigo
+ * `<dígitos>-<dígitos>@g.us`). Usado onde o JID vira query string da URL do
+ * provedor (`group-invite-code`): fora desse formato é payload inválido.
+ */
+export const GROUP_JID_PATTERN = /^[0-9]{1,32}(-[0-9]{1,32})?@g\.us$/;
+
+/**
+ * Número ou JID de contato aceito onde o valor vira query string da URL do
+ * provedor (`fetch-profile-picture`): dígitos (com `+` opcional) ou JID de
+ * usuário/LID/grupo. Qualquer outro caractere (`&`, `#`, `/`, espaço) é recusado.
+ */
+export const WHATSAPP_NUMBER_OR_JID_PATTERN = /^\+?[0-9]{1,32}(-[0-9]{1,32})?(@(s\.whatsapp\.net|c\.us|lid|g\.us))?$/;
+
+/**
  * Ações globais — as ÚNICAS que não operam sobre uma instância (E17).
  * `list-instances` lista todas as instâncias da GO; `bootstrap-instance-token`
  * migra o token legado para o Vault; `reconcile-instances` compara o provedor
- * com whatsapp_connections (só leitura, só nomes). Todas as demais exigem o alvo.
+ * com whatsapp_connections (só leitura, só nomes); `maintenance-status` (SL-017)
+ * lê a janela de manutenção, que vale para todas as instâncias. Todas as demais
+ * exigem o alvo.
  */
 export const EVOLUTION_API_INSTANCE_FREE_ACTIONS: readonly string[] = [
   'list-instances',
   'bootstrap-instance-token',
   'reconcile-instances',
+  'maintenance-status',
 ];
 
 /** `instance` (instanceName) é obrigatória para a ação? */

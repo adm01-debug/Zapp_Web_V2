@@ -50,6 +50,8 @@ vi.mock('@/integrations/supabase/client', () => ({
     storage: {
       from: () => ({ upload: vi.fn(), getPublicUrl: () => ({ data: { publicUrl: '' } }), remove: vi.fn() }),
     },
+    // useConversationActions (favoritos/adiamento) lê o usuário ao montar.
+    auth: { getUser: async () => ({ data: { user: null }, error: null }) },
     functions: { invoke: vi.fn(async () => ({ data: null, error: null })) },
     channel: () => ({ on: () => ({ subscribe: () => ({}) }) }),
     removeChannel: vi.fn(),

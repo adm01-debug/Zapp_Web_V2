@@ -1,13 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { startOfDay, startOfWeek, startOfMonth } from 'date-fns';
-import { fetchAllRows } from '@/lib/fetchAllRows';
-import {
-  firstResponseRatePctOrZero,
-  tallyFirstResponse,
-  type FirstResponseFields,
-  type FirstResponseTally,
-} from './slaFirstResponse';
+import { appDayKey, appDayStart, appDayStartOfKey, appMonthStart, appShiftDayKey } from '@/lib/localDay';
 
 export type PeriodFilter = 'today' | 'week' | 'month' | 'all';
 
@@ -42,107 +35,113 @@ export interface SLADashboardData {
   byAgent: AgentSLAMetric[];
 }
 
-/** Linhas de `conversation_sla` usadas no cálculo (o join traz o agente dono do contato). */
-interface SLAMetricsRow extends FirstResponseFields {
-  id: string;
-  contacts: { assigned_to: string | null } | null;
+/** Resposta da RPC DASH-031: totais do SLA já contados no servidor. */
+interface SLAMetricsRpc {
+  overall?: {
+    totalConversations?: number | null;
+    evaluated?: number | null;
+    onTime?: number | null;
+    breached?: number | null;
+    pending?: number | null;
+  } | null;
+  byAgent?: Array<{
+    agentId: string;
+    evaluated?: number | null;
+    onTime?: number | null;
+    breached?: number | null;
+    pending?: number | null;
+  }> | null;
 }
 
-/** Tamanho de página da leitura (o teto do PostgREST por requisição é 1000). */
-const SLA_PAGE_SIZE = 1000;
+/** Nome e avatar do agente para exibição; sem perfil, o rótulo genérico de antes. */
+function profileOf(profiles: { id: string; name: string | null; avatar_url: string | null }[], agentId: string) {
+  const profile = profiles.find(p => p.id === agentId);
+  return { agentName: profile?.name || 'Agente', avatarUrl: profile?.avatar_url || undefined };
+}
+
+/** Métrica de 1ª resposta a partir dos contadores prontos (mesma conta do tally). */
+function metricFromCounts(evaluated: number, onTime: number, breached: number, pending: number): SLAMetric {
+  return {
+    total: evaluated,
+    onTime,
+    breached,
+    pending,
+    rate: evaluated > 0 ? Math.round((onTime / evaluated) * 1000) / 10 : 0,
+  };
+}
 
 /**
- * Início do recorte de cada período do seletor ("Hoje", "Esta Semana", "Este Mês", "Todos").
+ * Início do recorte de cada período do seletor ("Hoje", "Esta Semana", "Este Mês", "Todos"),
+ * no fuso do app (America/Sao_Paulo) — o mesmo das RPCs —, não no fuso do navegador.
  * `null` = sem limite inferior — é o que o rótulo "Todos" promete (R2-SLA-002); antes o recorte
  * parava em 365 dias e os registros mais antigos sumiam do total anunciado.
  */
 export function getPeriodStart(period: PeriodFilter, now: Date = new Date()): Date | null {
   switch (period) {
-    case 'today': return startOfDay(now);
-    case 'week': return startOfWeek(now, { weekStartsOn: 1 });
-    case 'month': return startOfMonth(now);
+    case 'today': return appDayStart(0, now);
+    case 'week': {
+      // Semana de SEGUNDA a domingo (a do SLA); `appWeekStart` começa no domingo e não serve aqui.
+      const key = appDayKey(now);
+      const diaDaSemana = new Date(`${key}T00:00:00.000Z`).getUTCDay();
+      return appDayStartOfKey(appShiftDayKey(key, -((diaDaSemana + 6) % 7)));
+    }
+    case 'month': return appMonthStart(now);
     case 'all': return null;
   }
 }
 
 /**
- * Métrica de 1ª resposta a partir do MESMO tally que o histórico usa (R2-SLA-001): o denominador é
- * sempre `no prazo + violadas` e a pendente não entra em nenhum dos dois lados da conta.
+ * DASH-031: os totais vêm agregados do servidor (`sla_first_response_metrics`), com a
+ * mesma elegibilidade do `slaFirstResponse.ts`. Antes a tela baixava todas as linhas de
+ * `conversation_sla` do período (paginadas de 1.000 em 1.000) só para somar no navegador.
  */
-function buildMetric(tally: FirstResponseTally): SLAMetric {
-  return {
-    total: tally.evaluated,
-    onTime: tally.onTime,
-    breached: tally.breached,
-    pending: tally.pending,
-    rate: firstResponseRatePctOrZero(tally),
-  };
-}
-
 async function fetchSLAMetrics(period: PeriodFilter): Promise<SLADashboardData> {
   const start = getPeriodStart(period);
   const startIso = start ? start.toISOString() : null;
 
-  const [slaRead, profilesResult] = await Promise.all([
-    // Leitura paginada: sem `.range()` o PostgREST corta a consulta no teto de linhas do projeto
-    // e o total do período passa a ser calculado sobre uma amostra.
-    fetchAllRows<SLAMetricsRow>(
-      (from, to) => {
-        const base = supabase
-          .from('conversation_sla')
-          .select('*, contacts!inner(assigned_to)');
-        const scoped = startIso ? base.gte('created_at', startIso) : base;
-        // Ordem por chave única (`id`): sem ordem determinística a leitura paginada pode
-        // repetir ou pular linhas.
-        return scoped.order('id', { ascending: true }).range(from, to);
-      },
-      { pageSize: SLA_PAGE_SIZE }
-    ),
+  const [metricsResult, profilesResult] = await Promise.all([
+    supabase.rpc('sla_first_response_metrics', { p_since: startIso ?? undefined }),
     supabase.from('profiles').select('id, name, avatar_url'),
   ]);
 
-  if (slaRead.incomplete) {
-    throw slaRead.error ?? new Error('Leitura de conversation_sla excedeu o teto de paginação');
-  }
-  if (profilesResult.error) throw profilesResult.error;
+  if (metricsResult.error) throw metricsResult.error;
 
-  const slaData = slaRead.rows;
-  const profiles = profilesResult.data || [];
+  // Nome/avatar são enfeite: falhar ao ler os perfis não pode esconder o total de SLA.
+  const profiles = profilesResult.error ? [] : profilesResult.data || [];
+  const rpc = (metricsResult.data ?? {}) as SLAMetricsRpc;
+  const g = rpc.overall ?? {};
 
-  // Overall — uma conta só, a mesma que o histórico usa (R2-SLA-001).
-  const tallyOverall = tallyFirstResponse(slaData);
-  const firstResponse = buildMetric(tallyOverall);
-  const totalConversations = slaData.length;
+  const firstResponse = metricFromCounts(
+    Number(g.evaluated ?? 0),
+    Number(g.onTime ?? 0),
+    Number(g.breached ?? 0),
+    Number(g.pending ?? 0),
+  );
+  const totalConversations = Number(g.totalConversations ?? firstResponse.total + firstResponse.pending);
 
   const overall = {
     firstResponse,
     totalConversations,
-    hasSample: tallyOverall.evaluated > 0,
+    hasSample: firstResponse.total > 0,
     overallRate: firstResponse.rate,
   };
 
-  // By agent — mesmo critério, por agente.
-  const rowsByAgent = new Map<string, SLAMetricsRow[]>();
-
-  for (const sla of slaData) {
-    const agentId = sla.contacts?.assigned_to;
-    if (!agentId) continue;
-
-    const rows = rowsByAgent.get(agentId);
-    if (rows) rows.push(sla);
-    else rowsByAgent.set(agentId, [sla]);
-  }
-
-  const byAgent: AgentSLAMetric[] = Array.from(rowsByAgent.entries())
-    .map(([agentId, rows]) => {
-      const profile = profiles.find(p => p.id === agentId);
-      const fr = buildMetric(tallyFirstResponse(rows));
+  // By agent — mesma conta, por agente. DASH-022: a autoria é a do instante do fato
+  // (resolvida dentro da RPC), nunca o `assigned_to` atual.
+  const byAgent: AgentSLAMetric[] = (rpc.byAgent ?? [])
+    .filter(row => row.agentId && Number(row.evaluated ?? 0) + Number(row.pending ?? 0) > 0)
+    .map(row => {
+      const firstResponseAgent = metricFromCounts(
+        Number(row.evaluated ?? 0),
+        Number(row.onTime ?? 0),
+        Number(row.breached ?? 0),
+        Number(row.pending ?? 0),
+      );
       return {
-        agentId,
-        agentName: profile?.name || 'Agente',
-        avatarUrl: profile?.avatar_url || undefined,
-        firstResponse: fr,
-        overallRate: fr.rate,
+        agentId: row.agentId,
+        ...profileOf(profiles, row.agentId),
+        firstResponse: firstResponseAgent,
+        overallRate: firstResponseAgent.rate,
       };
     })
     .sort((a, b) => b.overallRate - a.overallRate);
@@ -151,12 +150,14 @@ async function fetchSLAMetrics(period: PeriodFilter): Promise<SLADashboardData> 
 }
 
 export const useSLAMetrics = (period: PeriodFilter = 'today') => {
-  const { data = null, isLoading: loading } = useQuery({
+  // DASH-088: isError/error/refetch expostos para o consumidor separar falha de
+  // falta de amostra. A forma de data/loading não muda.
+  const { data = null, isLoading: loading, isError, error, refetch } = useQuery({
     queryKey: ['sla-metrics', period],
     queryFn: () => fetchSLAMetrics(period),
     staleTime: 30_000,
     refetchInterval: 60_000,
   });
 
-  return { data, loading };
+  return { data, loading, isError, error, refetch };
 };

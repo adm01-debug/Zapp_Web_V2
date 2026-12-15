@@ -20,6 +20,18 @@ import { fireEvent, render, screen } from '@testing-library/react';
  * `closest('[role="button"]')` devolve o cartão.
  */
 
+// A biblioteca de templates passou a ler a permissao de download (exportar CSV/JSON
+// e importar). Sem AuthProvider no render, useAuth lanca; o mock mantem o foco
+// do teste no que ele mede.
+vi.mock('@/hooks/system/useDownloadPermission', () => ({
+  useDownloadPermission: () => ({ canDownload: true, isLoading: false }),
+}));
+// Mesma razao do mock acima: sem AuthProvider no render o `useUserRole`
+// (useAuth) lanca. O papel nao participa do que este teste mede.
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: () => ({ isAdmin: false, isSupervisor: false }),
+}));
+
 vi.mock('@/hooks/integrations/useTalkXSettings', () => ({
   useTalkXSettings: () => ({
     data: [
@@ -33,6 +45,39 @@ vi.mock('@/hooks/integrations/useTalkXSettings', () => ({
     refetch: vi.fn(),
   }),
   useTalkXSettingUpdate: () => ({ mutate: vi.fn(), isPending: false }),
+}));
+
+// O painel "Jobs de dados" (talkx_data_jobs) tem consulta própria: sem provider de
+// react-query neste render, o mock mantém o foco do teste nos controles da tela 17.
+vi.mock('@/hooks/integrations/useTalkXDataJobs', () => ({
+  useTalkXDataJobs: () => ({ data: [], isLoading: false, error: null, refetch: vi.fn() }),
+}));
+
+// Mesma razão: o painel "Motor do Talk X" (talkx_engine_cron_runs) também consulta por
+// conta própria.
+vi.mock('@/hooks/integrations/useTalkXEngineCronRuns', () => ({
+  useTalkXEngineCronRuns: () => ({ data: [], isLoading: false, error: null, refetch: vi.fn() }),
+  TALKX_CRON_RUNS_LIMIT: 60,
+}));
+
+// Mesma razão: o painel "Palavras de saída" (talkx_optout_keywords) também consulta por
+// conta própria.
+vi.mock('@/hooks/integrations/useTalkXOptoutKeywords', () => ({
+  useTalkXOptoutKeywords: () => ({ data: [], isLoading: false, error: null, refetch: vi.fn() }),
+  useTalkXOptoutKeywordMutations: () => ({
+    adicionar: { mutate: vi.fn(), isPending: false },
+    alterar: { mutate: vi.fn(), isPending: false },
+    excluir: { mutate: vi.fn(), isPending: false },
+  }),
+  normalizarPalavra: (valor: string) => valor.trim().toLowerCase().replace(/\s+/g, ' '),
+}));
+
+// Mesma razão: o painel "Vínculo em lote com o CRM 360" (X036) consulta os
+// vínculos pendentes por conta própria, e o resto do módulo segue real.
+vi.mock('@/hooks/integrations/useTalkXCrmLinkBatch', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/hooks/integrations/useTalkXCrmLinkBatch')>()),
+  useTalkXCrmLinkIssues: () => ({ data: [], isLoading: false, error: null, refetch: vi.fn() }),
+  useRunCrmLinkBatch: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 
 vi.mock('@/hooks/integrations/useTalkXTemplates', () => ({

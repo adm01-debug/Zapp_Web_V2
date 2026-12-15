@@ -117,7 +117,7 @@ for (const scenario of scenarios) test(`E83: ${scenario.name}`, async () => {
       if (conditionAllows(conditionOf(alert), {
         'failure()': status === 'failure', 'success()': status === 'success',
         'cancelled()': status === 'cancelled', 'always()': true,
-        'steps.checkout.outcome': 'success',
+        'steps.checkout.outcome': 'success', 'github.ref': 'refs/heads/main',
       })) await execute(alertBody, alert, group);
     }
     const statuses = Object.values(scenario.statuses);

@@ -27,6 +27,12 @@ const mocks = vi.hoisted(() => ({
   ],
 }));
 
+// X095: o editor de template monta o dropzone, que lê o perfil para montar o caminho
+// `talkx-media/<profile_id>/...` do upload.
+vi.mock('@/hooks/auth/useAuth', () => ({
+  useAuth: () => ({ profile: { id: 'profile-1' } }),
+}));
+
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), info: vi.fn(), success: vi.fn() } }));
 
 vi.mock('@/hooks/integrations/useTalkX', () => ({
@@ -59,6 +65,15 @@ vi.mock('@/hooks/integrations/useTalkXTemplates', () => ({
     deleteVariant: vi.fn(),
     countVariantRecipients: vi.fn(),
   }),
+}));
+
+// A janela "Testar template" escolhe a conexão que envia (react-query real no
+// componente): aqui a lista vem fixa, sem rede.
+vi.mock('@/hooks/connections/useConnectionOptions', () => ({
+  useConnectionOptions: () => ({ data: [{ id: 'conn-1', name: 'WhatsApp 1', instance_id: 'i1' }], isLoading: false }),
+}));
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: () => ({ isAdmin: true, isSupervisor: false }),
 }));
 
 import { TalkXTemplateEditor } from '../TalkXTemplateEditor';
@@ -108,4 +123,28 @@ describe('X094 — campos do editor (descrição) e trilha dentro do shell', () 
     expect(trilha).toHaveTextContent('Campanhas');
     expect(trilha).toHaveTextContent('Templates');
   });
+
+  // X095 — o template era o único lugar onde a mídia entrava só por URL colada.
+  // O dropzone (o mesmo do wizard) passou a ser montado quando o template tem mídia.
+  it('mídia do template entra pelo dropzone, não por URL colada (X095)', () => {
+    renderEditor();
+
+    expect(screen.queryByText(/Adicionar mídia/)).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: /^Imagem$/ }));
+
+    expect(screen.getByText(/Adicionar mídia/)).toBeTruthy();
+  });
 });
+
+describe('TalkXTemplateEditor — diálogo "Testar template" (X050)', () => {
+  it('tem descrição acessível e o campo "Número de destino" é rotulado', () => {
+    renderEditor();
+    fireEvent.click(screen.getByRole('button', { name: /^Testar$/ }));
+    const dialogo = screen.getByRole('dialog', { name: 'Testar template' });
+    const id = dialogo.getAttribute('aria-describedby');
+    expect(document.getElementById(id ?? '')?.textContent).toBe('Envia a mensagem personalizada para um número via WhatsApp.');
+    expect(screen.getByLabelText('Número de destino').getAttribute('placeholder')).toBe('5541999001234');
+  });
+});
+

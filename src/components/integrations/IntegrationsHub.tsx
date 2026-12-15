@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Zap, Bug, ArrowRight, Building2 } from 'lucide-react';
+import { Zap, Bug, ArrowRight } from 'lucide-react';
 import { N8nIntegrationView } from './N8nIntegrationView';
 import { GmailIntegrationCard } from './GmailIntegrationCard'; // E45
 import { SentryIntegrationView } from './SentryIntegrationView';
@@ -31,15 +31,6 @@ const integrations = [
     foreground: 'text-violeta-foreground',
     // R2-API-047: tela de demonstração — não há SDK, validação de DSN nem API de métricas reais.
     status: 'demo' as const,
-  },
-  {
-    id: 'bitrix24' as const,
-    name: 'Bitrix24',
-    description: 'CRM completo com sincronização de leads, contatos, negócios e telefonia VoIP.',
-    icon: Building2,
-    color: 'bg-[hsl(var(--chart-10))]',
-    foreground: 'text-primary-foreground',
-    status: 'available' as const,
   },
 ];
 

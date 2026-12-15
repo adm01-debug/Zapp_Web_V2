@@ -56,6 +56,17 @@ export interface TalkXCampaign {
   // V26 — versão do template (talkx_template_versions.id) que originou a
   // mensagem. Opcional até o types-sync canônico após a migration da coluna.
   template_version_id?: string | null;
+  // X119/X130 — botoes ou enquete da mensagem (migration 20261129190000).
+  // Opcional ate o types-sync canonico rodar sobre o banco com a migration.
+  interactive?: { buttons?: unknown[]; poll?: unknown } | null;
+  // X065 — teste A/B da campanha (migration 20261118190000). Opcionais ate o
+  // types-sync canonico rodar sobre o banco com a migration aplicada.
+  ab_enabled?: boolean | null;
+  ab_metric?: 'reply_rate' | 'click_rate' | 'delivery_rate' | null;
+  ab_min_sample?: number | null;
+  ab_winner_variant_id?: string | null;
+  ab_winner_decided_at?: string | null;
+  ab_winner_decided_by?: string | null;
   send_window_start?: string | null;
   send_window_end?: string | null;
   business_hours_only?: boolean;
@@ -90,6 +101,41 @@ export interface TalkXCampaign {
   recurrence_next_campaign_id?: string | null;
   recurrence_closed_at?: string | null;
   recurrence_closed_reason?: string | null;
+}
+
+/** Linha crua do embed `talkx_campaign_segments` do PostgREST. */
+type LinhaDeSegmentoDaCampanha = { segment_id?: string | null; position?: number | null };
+
+/**
+ * X057 — deriva `segment_ids` (na ordem de `position`) a partir do embed de
+ * `talkx_campaign_segments` e descarta a chave crua.
+ *
+ * A IDA já existia: o wizard manda `segment_ids` no payload,
+ * `save_talkx_campaign_draft` valida (1 a 10, sem repetição, só segmento
+ * `active`) e chama `talkx_sync_campaign_segments`, que grava a lista ordenada
+ * na tabela. A VOLTA não existia: `public.talkx_campaigns` NÃO tem coluna
+ * `segment_ids`, então `campaign.segment_ids` chegava sempre `undefined` e os
+ * dois leitores caíam no `segment_id` espelhado (o primeiro da lista) —
+ * reabrir uma campanha de 3 segmentos mostrava 1
+ * (`useCampaignEditor.ts`, semente de `segmentIds`) e o card do agendamento
+ * dizia "1 segmento(s)" (`TalkXCampaignScheduled.tsx`).
+ *
+ * Lista vazia volta como `null`, e não `[]`, porque os dois leitores usam
+ * `campaign.segment_ids ?? (campaign.segment_id ? [campaign.segment_id] : …)`:
+ * com `[]` o `??` não cairia no fallback legado e a campanha antiga (que tem
+ * só `segment_id`, sem linha na tabela) perderia o segmento na tela.
+ */
+export function comSegmentIdsDoEmbed<T extends Record<string, unknown>>(row: T): T {
+  const { talkx_campaign_segments: embed, ...resto } = row as T & {
+    talkx_campaign_segments?: LinhaDeSegmentoDaCampanha[] | null;
+  };
+  // Sem embed (payload de realtime, fixture antiga) nada é derivado nem apagado.
+  if (!Array.isArray(embed)) return row;
+  const ids = [...embed]
+    .sort((a, b) => (a?.position ?? 0) - (b?.position ?? 0))
+    .map((linha) => linha?.segment_id)
+    .filter((id): id is string => typeof id === 'string' && id !== '');
+  return { ...resto, segment_ids: ids.length > 0 ? ids : null } as unknown as T;
 }
 
 export type TalkXRecurrenceFrequency = 'daily' | 'weekly';
@@ -229,12 +275,18 @@ export function useTalkX() {
   const campaignsQuery = useQuery({
     queryKey: ['talkx-campaigns'],
     queryFn: async () => {
+      // X057 — o embed traz a lista ordenada de segmentos de
+      // `talkx_campaign_segments` (a coluna `segment_ids` não existe em
+      // `talkx_campaigns`); `comSegmentIdsDoEmbed` a converte em
+      // `campaign.segment_ids` para os dois leitores da tela.
       const { data, error } = await supabase
         .from('talkx_campaigns')
-        .select('*')
+        .select('*, talkx_campaign_segments(segment_id, position)')
         .order('created_at', { ascending: false });
       if (error) throw error;
-      return (data ?? []) as unknown as TalkXCampaign[];
+      return (data ?? []).map((row) =>
+        comSegmentIdsDoEmbed(row as unknown as Record<string, unknown>),
+      ) as unknown as TalkXCampaign[];
     },
     // Fallback polling quando o canal realtime nao esta conectado
     refetchInterval: isLive ? false : 15_000,

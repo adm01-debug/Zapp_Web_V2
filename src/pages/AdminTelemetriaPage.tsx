@@ -10,6 +10,11 @@ import { Activity, RefreshCw, Trash2, CalendarIcon, AlertTriangle } from "lucide
 import { TelemetryCharts } from "@/components/admin/telemetry/TelemetryCharts";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ClientErrorsPanel } from "./admin-telemetria/ClientErrorsPanel";
+import { CrmSyncHealthPanel } from "./admin-telemetria/CrmSyncHealthPanel";
+import { AudioRepairPanel } from "./admin-telemetria/AudioRepairPanel";
+import { OperationsMetricsPanel } from "./admin-telemetria/OperationsMetricsPanel";
+import { SystemHealthPanel } from "./admin-telemetria/SystemHealthPanel";
+import { AiJobsPanel } from "./admin-telemetria/AiJobsPanel";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -113,6 +118,11 @@ export default function AdminTelemetriaPage() {
         <TabsList aria-label="Seção da telemetria">
           <TabsTrigger value="consultas">Consultas</TabsTrigger>
           <TabsTrigger value="navegador">Navegador</TabsTrigger>
+          <TabsTrigger value="crm-sync">Sincronização CRM</TabsTrigger>
+          <TabsTrigger value="audios">Áudios recebidos</TabsTrigger>
+          <TabsTrigger value="operacao">Operação</TabsTrigger>
+          <TabsTrigger value="saude">Saúde do sistema</TabsTrigger>
+          <TabsTrigger value="fila-ia">Fila de IA</TabsTrigger>
         </TabsList>
 
         <TabsContent value="consultas" className="space-y-6 mt-4">
@@ -199,6 +209,26 @@ export default function AdminTelemetriaPage() {
 
         <TabsContent value="navegador" className="space-y-6 mt-4">
           <ClientErrorsPanel />
+        </TabsContent>
+
+        <TabsContent value="crm-sync" className="space-y-6 mt-4">
+          <CrmSyncHealthPanel />
+        </TabsContent>
+
+        <TabsContent value="audios" className="space-y-6 mt-4">
+          <AudioRepairPanel />
+        </TabsContent>
+
+        <TabsContent value="operacao" className="space-y-6 mt-4">
+          <OperationsMetricsPanel />
+        </TabsContent>
+
+        <TabsContent value="saude" className="space-y-6 mt-4">
+          <SystemHealthPanel />
+        </TabsContent>
+
+        <TabsContent value="fila-ia" className="space-y-6 mt-4">
+          <AiJobsPanel />
         </TabsContent>
       </Tabs>
     </div>

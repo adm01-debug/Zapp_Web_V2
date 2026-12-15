@@ -53,6 +53,8 @@ vi.mock('@/integrations/supabase/client', () => ({
       subscribe: vi.fn().mockReturnValue({ unsubscribe: vi.fn() }),
     }),
     removeChannel: vi.fn(),
+    // `inbox_wait_summary` (espera medida no cartão): sem fila nenhuma medida neste cenário.
+    rpc: vi.fn().mockResolvedValue({ data: [], error: null }),
     from: vi.fn().mockImplementation((table: string) => {
       if (table === 'queues') {
         return {

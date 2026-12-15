@@ -15,6 +15,8 @@ import type { SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import { evoFetch, extractMessageId } from "../_shared/evolution-send.ts";
 import { DEFAULT_SCHEDULE_TIMEZONE, deliveryWindowStatus, type DndSetting } from "../_shared/talkx-window.ts";
 import { pauseReasonForWindow } from "../_shared/talkx-resume-policy.ts";
+import { isInstancePaused } from "../_shared/instance_pause.ts";
+import { AUTO_PAUSE_MINUTES, AUTO_PAUSE_REASON, PROVIDER_RATE_LIMIT_STATUS } from "../_shared/instance-pause-actions.ts";
 import { resolvePrivateBucketUrl } from "../_shared/evolution-api-proxy.ts";
 import { liveTalkXInstanceId } from "../_shared/talkx-delivery-connection.ts";
 import {
@@ -25,6 +27,14 @@ import {
   sleep,
 } from "../_shared/messaging/index.ts";
 import type { Logger } from "../_shared/validation.ts";
+import {
+  isTalkxInteractive,
+  isInteractiveRejection,
+  type TalkxInteractive,
+  talkxInteractiveEndpoint,
+  talkxInteractivePayload,
+  talkxInteractiveReserveText,
+} from "../_shared/talkx-interactive-send.ts";
 import {
   EFFECT_TALKX_RECIPIENT_SEND,
   enqueueEffectReconcile,
@@ -274,6 +284,30 @@ async function enqueueRecipientReconciliation(
   }
 }
 
+/**
+ * X130: POST do interativo. Fica aqui (e nao num helper generico) porque usa o
+ * mesmo `evoFetch` de retry/timeout/conexao do resto do envio.
+ */
+async function postTalkxInteractive(
+  evolutionUrl: string,
+  evolutionKey: string,
+  instanceId: string,
+  params: { number: string; text: string; interactive: TalkxInteractive },
+  signal?: AbortSignal,
+  instanceToken?: string,
+): Promise<Response> {
+  return await evoFetch(
+    evolutionUrl,
+    evolutionKey,
+    `${talkxInteractiveEndpoint(params.interactive)}/${instanceId}`,
+    talkxInteractivePayload(params.interactive, { number: params.number, text: params.text }),
+    undefined,
+    undefined,
+    signal,
+    instanceToken,
+  );
+}
+
 export async function processRecipient(
   deps: ProcessRecipientDeps,
   recipient: ProcessRecipientRow,
@@ -351,7 +385,34 @@ export async function processRecipient(
       ? recipient.personalized_message
       : null;
     let variant: { id: string; content: string; media_url: string | null; media_type: string | null; weight?: number } | null = null;
-    if (existingVid) {
+
+    // X020 — PRECEDÊNCIA A/B: se o texto próprio da campanha difere do conteúdo
+    // do template, vale o texto da campanha e NENHUMA variante é usada.
+    //
+    // A checagem vem ANTES de olhar `existingVid`, e não só no ramo do sorteio.
+    // `snapshot_talkx_campaign_audience` atribui variante sempre que o A/B está
+    // ligado e o template tem variantes (20261118190000, v_ab) — sem comparar
+    // textos. Enquanto `variant_id` não chegava até aqui a precedência era
+    // respeitada por acidente: `existingVid` era sempre nulo. Fazer a coluna
+    // chegar (nesta mesma PR) abriria um caminho que ignora a X020 e enviaria o
+    // texto da variante a quem editou a mensagem da campanha.
+    let campaignOverridesTemplate = false;
+    if (campaign.template_id) {
+      const { data: templateRow, error: templateError } = await supabase
+        .from('talkx_templates').select('content').eq('id', campaign.template_id).maybeSingle();
+      if (templateError) throw new Error(`talkx_template_lookup_failed: ${templateError.message}`);
+      const templateContent = (templateRow as { content?: unknown } | null)?.content;
+      const campaignTemplateText = typeof campaign.message_template === "string" ? campaign.message_template : "";
+      campaignOverridesTemplate = campaignTemplateText.trim().length > 0
+        && campaignTemplateText !== templateContent;
+    }
+
+    if (campaignOverridesTemplate) {
+      // Texto próprio vence: segue sem variante, e o `p_variant_id` abaixo vai
+      // nulo — contabilizar a variante atribuída seria creditar à variante uma
+      // mensagem que ela não enviou.
+      variant = null;
+    } else if (existingVid) {
       const { data: vData, error: vErr } = await supabase
         .from('talkx_template_variants').select('id,content,media_url,media_type,weight')
         .eq('id', existingVid).single();
@@ -366,19 +427,7 @@ export async function processRecipient(
         variant = vData;
       }
     } else if (campaign.template_id) {
-      // X020 — PRECEDÊNCIA A/B: se o texto próprio da campanha difere do
-      // conteúdo do template, vale o texto da campanha e NENHUMA variante é
-      // sorteada. Só com o texto igual (ou vazio) a variante decide.
-      const { data: templateRow, error: templateError } = await supabase
-        .from('talkx_templates').select('content').eq('id', campaign.template_id).maybeSingle();
-      if (templateError) throw new Error(`talkx_template_lookup_failed: ${templateError.message}`);
-      const templateContent = (templateRow as { content?: unknown } | null)?.content;
-      const campaignTemplateText = typeof campaign.message_template === "string" ? campaign.message_template : "";
-      const campaignOverridesTemplate = campaignTemplateText.trim().length > 0
-        && campaignTemplateText !== templateContent;
-      if (!campaignOverridesTemplate) {
-        variant = await pickVariant(supabase, campaign.template_id as string, recipient.id as string);
-      }
+      variant = await pickVariant(supabase, campaign.template_id as string, recipient.id as string);
     }
 
     const contentToSend = legacyPersonalizedMessage ?? variant?.content ?? campaign.message_template;
@@ -442,7 +491,7 @@ export async function processRecipient(
       p_personalized_message: calculatedMessage,
       p_media_url: candidateMediaUrl,
       p_media_type: candidateMediaType,
-      p_variant_id: variant?.id ?? existingVid,
+      p_variant_id: campaignOverridesTemplate ? null : (variant?.id ?? existingVid),
     });
     if (snapshotError) throw new Error(`talkx_message_snapshot_failed: ${snapshotError.message}`);
     const snapshot = Array.isArray(snapshotRows) ? snapshotRows[0] as Record<string, unknown> | undefined : undefined;
@@ -461,7 +510,17 @@ export async function processRecipient(
   }
   const recipientHasMedia = effectiveMediaUrl !== null && effectiveMediaType !== null;
 
+  // X064/X130: botoes ou enquete da campanha + o texto que o cliente le quando
+  // o aparelho nao exibe o interativo. `interactive` e da CAMPANHA (nao do
+  // destinatario): o snapshot pessoal so guarda o texto.
+  const campaignInteractive = isTalkxInteractive(campaign.interactive) ? campaign.interactive : null;
+  const reserveText = campaignInteractive
+    ? talkxInteractiveReserveText(campaignInteractive, personalizedMsg)
+    : personalizedMsg;
+
   let providerPostAttempted = false;
+  // X064: true quando o interativo foi recusado e a mensagem saiu como texto.
+  let sendInteractiveFellBack = false;
   // IA-047: id do provedor quando ELE respondeu mas a CONFIRMAÇÃO no banco
   // falhou. Vive fora do try para que o catch (quarentena) possa enfileirar a
   // reconciliação com o id conhecido. Fica `null` quando nem chegamos a recebê-lo.
@@ -500,13 +559,19 @@ export async function processRecipient(
       .maybeSingle();
     if (beforeSendConnectionError) throw new Error(`talkx_connection_state_lookup_failed: ${beforeSendConnectionError.message}`);
     const beforeSendInstanceId = liveTalkXInstanceId(beforeSendConnection);
-    if (beforeSend?.status !== "sending" || !beforeSendWindowStatus.allowed || !beforeSendInstanceId) {
+    // C121: instância pausada pelo operador/sistema — a campanha pausa junto (volta sozinha).
+    const beforeSendInstancePaused = beforeSendInstanceId
+      ? await isInstancePaused(supabase, beforeSendInstanceId)
+      : false;
+    if (beforeSend?.status !== "sending" || !beforeSendWindowStatus.allowed || !beforeSendInstanceId || beforeSendInstancePaused) {
       if (beforeSend?.status === "sending") {
         // V03: mesmo cuidado do mid-loop — o motivo gravado diz se a pausa
         // foi da janela ou da conexão (era nulo nos dois casos).
         const autoPauseReason = !beforeSendWindowStatus.allowed
           ? pauseReasonForWindow(beforeSendWindowStatus)
-          : "connection_lost";
+          : !beforeSendInstanceId
+          ? "connection_lost"
+          : "instance_paused";
         const { error: pauseError } = await supabase.rpc("transition_talkx_campaign", {
           p_campaign_id: campaignId,
           p_action: "pause",
@@ -568,6 +633,12 @@ export async function processRecipient(
     const abortCtrl = new AbortController();
     sendTimeout = setTimeout(() => abortCtrl.abort(), 20_000);
 
+    // X130: quando a campanha tem CTA, o provedor recebe os botoes junto da
+    // mensagem. Sem midia e com interativo, o envio e o de botoes/enquete; com
+    // midia, o CTA vai como `caption` do proprio midia (o provedor nao aceita
+    // botoes junto de midia por esta rota).
+    const sendInteractive = campaignInteractive !== null && !recipientHasMedia;
+
     if (recipientHasMedia) {
       const mediaEndpoint = getMediaEndpoint(effectiveMediaType!);
       const mediaSource = (effectiveMediaUrl !== campaign.media_url)
@@ -593,6 +664,26 @@ export async function processRecipient(
           },
         undefined, undefined, abortCtrl.signal, instanceToken ?? undefined,
       );
+    } else if (sendInteractive) {
+      await markProviderDispatch();
+      providerPostAttempted = true;
+      sendResponse = await postTalkxInteractive(evolutionUrl, evolutionKey, beforeSendInstanceId, {
+        number: phone,
+        interactive: campaignInteractive!,
+        text: personalizedMsg,
+      }, abortCtrl.signal, instanceToken ?? undefined);
+      // Fallback (X064): o provedor recusou o interativo (aparelho/versao que
+      // nao aceita). O cliente recebe o texto reserva com os links e as opcoes
+      // escritas, em vez de ficar sem a mensagem.
+      if (isInteractiveRejection(sendResponse.status)) {
+        await sendResponse.body?.cancel().catch(() => {});
+        sendInteractiveFellBack = true;
+        sendResponse = await evoFetch(evolutionUrl, evolutionKey,
+          `/message/sendText/${beforeSendInstanceId}`,
+          { number: phone, text: reserveText || personalizedMsg, delay: 0 },
+          undefined, undefined, abortCtrl.signal, instanceToken ?? undefined,
+        );
+      }
     } else {
       await markProviderDispatch();
       providerPostAttempted = true;
@@ -610,6 +701,29 @@ export async function processRecipient(
     if (sendResponse.status >= 500) {
       throw new Error(`talkx_provider_outcome_unknown: HTTP ${sendResponse.status}`);
     }
+    // C121/IP1: limite de envio do provedor numa campanha tambem pausa a instancia.
+    // Quarto e ultimo caminho de entrega (achado do Codex na #3144): o talkx-send
+    // chama o provedor direto por evoFetch, sem passar pelo proxy da evolution-api,
+    // pelo message-delivery nem pelo multiplix-send.
+    // A pausa vem ANTES de interpretar o corpo: o provedor pode devolver o limite com
+    // corpo vazio ou em texto, e a leitura JSON abaixo lanca nesse caso (o destinatario
+    // vai para quarentena), deixando a instancia liberada. Achado do Devin nesta PR.
+    // Seguro porque a campanha SEMPRE tem conexao fixa (campaign.whatsapp_connection_id)
+    // e o talkx-scheduler retoma campanha pausada por instancia: 'instance_paused' esta
+    // em AUTO_RESUME_REASONS (_shared/talkx-resume-policy.ts:35) e a retomada so a
+    // mantem pausada enquanto is_instance_paused responder true.
+    // Falha ao registrar a pausa nao altera o tratamento do destinatario.
+    if (sendResponse.status === PROVIDER_RATE_LIMIT_STATUS && beforeSendInstanceId) {
+      const { error: autoPauseError } = await supabase.rpc("auto_pause_instance", {
+        p_instance: beforeSendInstanceId,
+        p_minutes: AUTO_PAUSE_MINUTES,
+        p_reason: AUTO_PAUSE_REASON,
+      });
+      if (autoPauseError) {
+        log.warn("auto_pause_instance falhou", { correlationId, campaignId, code: autoPauseError.code });
+      }
+    }
+
     let sendResult: Record<string, unknown>;
     try {
       sendResult = await sendResponse.json();

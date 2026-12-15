@@ -20,7 +20,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { useWorkItemNotifications } from '@/hooks/tasks/useWorkItemNotifications';
+import { useWorkItemNotifications } from '@/integrations/promo-tarefas';
 import type { Notification } from '@/hooks/system/useNotifications';
 
 interface ReminderNotificationActionsProps {

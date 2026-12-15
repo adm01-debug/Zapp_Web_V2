@@ -9,6 +9,12 @@ import { usePurchaseSignals } from '@/hooks/copilot/usePurchaseSignals';
 import { useSpeedToLead } from '@/hooks/copilot/useSpeedToLead';
 import { Thermometer, Zap, CheckCircle2 } from 'lucide-react';
 
+/**
+ * @deprecated Superado por `RadarPhase8to15Panel`, que e o unico montado
+ * (via ChatInputArea). Speed-to-lead foi portado para la; termometro e sinais
+ * de compra ja estavam la. Este painel nao e renderizado em lugar nenhum.
+ */
+
 const TEMP_COLORS: Record<string, string> = {
   cold: 'text-blue-500',
   warm: 'text-yellow-500',

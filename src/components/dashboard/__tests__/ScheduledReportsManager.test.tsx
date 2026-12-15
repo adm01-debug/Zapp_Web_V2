@@ -9,6 +9,7 @@ import { ScheduledReportsManager } from '../ScheduledReportsManager';
 const mocks = vi.hoisted(() => ({
   configs: [] as Array<Record<string, unknown>>,
   mutate: vi.fn(),
+  deleteMutate: vi.fn(),
 }));
 
 vi.mock('@/hooks/dashboard/useScheduledReportConfigs', () => ({
@@ -17,8 +18,13 @@ vi.mock('@/hooks/dashboard/useScheduledReportConfigs', () => ({
     isLoading: false,
     createConfig: { mutate: mocks.mutate, isPending: false },
     toggleActive: { mutate: vi.fn() },
-    deleteConfig: { mutate: vi.fn() },
+    sendNow: { mutate: vi.fn(), isPending: false },
+    deleteConfig: { mutate: mocks.deleteMutate },
   }),
+}));
+
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: () => ({ isSupervisor: false }),
 }));
 
 describe('ScheduledReportsManager — frequência "Personalizada"', () => {
@@ -34,8 +40,8 @@ describe('ScheduledReportsManager — frequência "Personalizada"', () => {
     fireEvent.change(screen.getByPlaceholderText('Ex: Relatório semanal de performance'), {
       target: { value: 'Fechamento do mês' },
     });
-    fireEvent.change(screen.getByPlaceholderText('email1@empresa.com, email2@empresa.com'), {
-      target: { value: 'gestor@empresa.com' },
+    fireEvent.change(screen.getByPlaceholderText('email1@promobrindes.com.br, email2@promobrindes.com.br'), {
+      target: { value: 'gestor@promobrindes.com.br' },
     });
     fireEvent.click(screen.getByText('Criar relatório'));
 
@@ -43,7 +49,7 @@ describe('ScheduledReportsManager — frequência "Personalizada"', () => {
     expect(mocks.mutate.mock.calls[0][0]).toMatchObject({
       name: 'Fechamento do mês',
       frequency: 'custom',
-      recipients: ['gestor@empresa.com'],
+      recipients: ['gestor@promobrindes.com.br'],
     });
   });
 
@@ -53,7 +59,7 @@ describe('ScheduledReportsManager — frequência "Personalizada"', () => {
       name: 'Fechamento do mês',
       report_type: 'performance',
       frequency: 'custom',
-      recipients: ['gestor@empresa.com'],
+      recipients: ['gestor@promobrindes.com.br'],
       is_active: true,
       created_at: '2026-10-08T12:00:00.000Z',
     });
@@ -63,5 +69,44 @@ describe('ScheduledReportsManager — frequência "Personalizada"', () => {
     const linha = screen.getByText('Fechamento do mês').closest('div')!.parentElement as HTMLElement;
     expect(within(linha).getByText('Personalizada')).toBeInTheDocument();
     expect(within(linha).queryByText('custom')).not.toBeInTheDocument();
+  });
+});
+
+describe('ScheduledReportsManager — exclusão pede confirmação', () => {
+  beforeEach(() => {
+    mocks.configs.length = 0;
+    mocks.deleteMutate.mockClear();
+    mocks.configs.push({
+      id: 'cfg-1',
+      name: 'Fechamento do mês',
+      report_type: 'performance',
+      frequency: 'weekly',
+      recipients: ['gestor@promobrindes.com.br'],
+      is_active: true,
+      created_at: '2026-10-08T12:00:00.000Z',
+    });
+  });
+
+  it('clicar na lixeira abre o diálogo e NÃO exclui antes de confirmar', () => {
+    render(<ScheduledReportsManager />);
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir relatório Fechamento do mês' }));
+    expect(screen.getByRole('alertdialog')).toBeInTheDocument();
+    expect(mocks.deleteMutate).not.toHaveBeenCalled();
+  });
+
+  it('"Cancelar" fecha o diálogo sem excluir', () => {
+    render(<ScheduledReportsManager />);
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir relatório Fechamento do mês' }));
+    fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Cancelar' }));
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    expect(mocks.deleteMutate).not.toHaveBeenCalled();
+  });
+
+  it('"Excluir" no diálogo chama deleteConfig.mutate com o id', () => {
+    render(<ScheduledReportsManager />);
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir relatório Fechamento do mês' }));
+    fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Excluir' }));
+    expect(mocks.deleteMutate).toHaveBeenCalledTimes(1);
+    expect(mocks.deleteMutate).toHaveBeenCalledWith('cfg-1');
   });
 });

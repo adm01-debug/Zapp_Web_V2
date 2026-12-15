@@ -1,4 +1,4 @@
-// G3: o `voice-changer` endurecido — teto no cabeçalho, conteúdo real, ledger e
+﻿// G3: o `voice-changer` endurecido — teto no cabeçalho, conteúdo real, ledger e
 // 504. Só `handleVoiceChanger` é importado: o teste NUNCA sobe servidor nem fala
 // com provedor de verdade (fetch é dublado; rede real daria 599 e falharia).
 //
@@ -124,10 +124,13 @@ const ROTA_RATE_LIMIT = {
   match: "/rest/v1/rpc/consume_rate_limit",
   body: [{ allowed: true, remaining: 9 }],
 };
+// REV-RL: cota compartilhada (`ai_rate_limit_hit`) — janela nova devolve 0 hits
+// ("permitido" da fonte atômica). Erro aqui FECHA o guard com 503.
+const ROTA_AI_QUOTA = { match: "/rest/v1/rpc/ai_rate_limit_hit", rawBody: "0" };
 const ROTA_AUDIO_OK = { match: PROVIDER, body: oggBytes(128) };
 const ROTA_LEDGER = { match: "/rest/v1/ai_usage_logs", status: 201, body: {} };
 const ROTA_FLAG_ON = { match: "/rest/v1/feature_flags", body: { enabled: true } };
-const ROTAS_OK = [ROTA_AUTH, ROTA_NETPOLICY, ROTA_PROFILE, ROTA_RATE_LIMIT, ROTA_AUDIO_OK, ROTA_LEDGER, ROTA_FLAG_ON];
+const ROTAS_OK = [ROTA_AUTH, ROTA_NETPOLICY, ROTA_PROFILE, ROTA_RATE_LIMIT, ROTA_AI_QUOTA, ROTA_AUDIO_OK, ROTA_LEDGER, ROTA_FLAG_ON];
 
 function makeRequest(
   form: FormData,

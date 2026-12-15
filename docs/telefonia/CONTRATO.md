@@ -11,7 +11,7 @@ documento casa com o código citado.
 
 `'voip' | 'whatsapp'`.
 
-Backfill aplicado na migration `20260926800000_calls_telefonia_v2.sql` (reversionada três vezes — ver `docs/design/TELEFONIA_STATUS.md`):
+Backfill aplicado na migration `supabase/migrations/20260926800000_calls_telefonia_v2.sql` (reversionada três vezes — ver `docs/design/TELEFONIA_STATUS.md`):
 `whatsapp_connection_id IS NOT NULL → 'whatsapp'`, senão `'voip'`.
 Evidência no banco oficial antes do backfill: 21 linhas → **10 `whatsapp` / 11 `voip`** (a única trilha que
 preenche `whatsapp_connection_id` é o webhook da Evolution; o SIP nunca preenche).
@@ -93,10 +93,10 @@ ringing | answered | ended | missed | busy | failed | cancelled | declined
 
 ## 8. RPCs do contrato
 
-Base: migration `20260926800000_calls_telefonia_v2.sql`. Depois dela, o contrato recebeu
-`20260926900000_fix_set_call_agent_notes_null_profile.sql` e `20260927100000_fix_set_call_agent_notes_null_owner.sql`
-(as 2 correções de segurança de anotação), `20261002531230_t26_record_incoming_call_event_direction.sql` (T26, `p_direction`)
-e `20261004172554_fecha_record_incoming_call_event.sql` (fecha o `EXECUTE` anônimo — M-DB-02).
+Base: migration `supabase/migrations/20260926800000_calls_telefonia_v2.sql`. Depois dela, o contrato recebeu
+`supabase/migrations/20260926900000_fix_set_call_agent_notes_null_profile.sql` e `supabase/migrations/20260927100000_fix_set_call_agent_notes_null_owner.sql`
+(as 2 correções de segurança de anotação), `supabase/migrations/20261002531230_t26_record_incoming_call_event_direction.sql` (T26, `p_direction`)
+e `supabase/migrations/20261004172554_fecha_record_incoming_call_event.sql` (fecha o `EXECUTE` anônimo — M-DB-02).
 
 | RPC | Papel |
 |---|---|

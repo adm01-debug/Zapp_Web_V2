@@ -5,6 +5,8 @@ import { render, screen, fireEvent } from '@testing-library/react';
 const roleState = { isAdmin: false, isSupervisor: false };
 vi.mock('@/hooks/system/useUserRole', () => ({ useUserRole: () => roleState }));
 
+vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ user: { id: 'user-teste' } }) }));
+
 vi.mock('@/hooks/system/useUserSettings', () => ({
   useUserSettings: () => ({
     settings: {},
@@ -59,6 +61,9 @@ vi.mock('@/components/settings/ScheduleSettings', () => ({ ScheduleSettings: () 
 vi.mock('@/components/settings/MessagesSettings', () => ({ MessagesSettings: () => <div data-testid="stub-messages" /> }));
 vi.mock('@/components/settings/AutomationSettings', () => ({ AutomationSettings: () => <div data-testid="stub-automation" /> }));
 vi.mock('@/components/settings/AppearanceSettings', () => ({ AppearanceSettings: () => <div data-testid="stub-appearance" /> }));
+vi.mock('@/components/settings/AssistantProfileSettings', () => ({ AssistantProfileSettings: () => <div data-testid="stub-assistant-profile" /> }));
+vi.mock('@/components/security/DevicesPanel', () => ({ DevicesPanel: () => <div data-testid="stub-devices" /> }));
+vi.mock('@/components/settings/EmailSignaturesSettings', () => ({ EmailSignaturesSettings: () => <div data-testid="stub-email-signatures" /> }));
 
 import { SettingsView } from '../SettingsView';
 
@@ -136,18 +141,19 @@ describe('SettingsView — agrupamento em dois niveis', () => {
     roleState.isSupervisor = false;
   });
 
-  const GRUPOS = ['Atendimento', 'Inteligência artificial', 'Qualidade', 'Aparência', 'Sistema'];
-  // As 15 abas que o staff ve (11 restritas + 4 pessoais). Se uma ficar fora de
+  const GRUPOS = ['Atendimento', 'Inteligência artificial', 'Qualidade', 'Aparência', 'Sistema', 'Conta e segurança'];
+  // As 18 abas que o staff ve (11 restritas + 7 pessoais). Se uma ficar fora de
   // qualquer grupo, o teste abaixo nao a encontra ao percorrer os grupos.
   const TODAS_ABAS_STAFF = [
     'Horário', 'Mensagens', 'Automação', 'Roteamento', 'Follow-up',
-    'Chatbot L1', 'Gestão IA',
+    'Chatbot L1', 'Gestão IA', 'Assistente',
     'CSAT', 'NPS',
     'Global', 'Mídia',
     'Notificações', 'Aparência', 'Atalhos', 'Sons',
+    'Dispositivos', 'Assinatura de e-mail',
   ];
 
-  it('staff: barra de categorias mostra os 5 grupos logicos', () => {
+  it('staff: barra de categorias mostra os 6 grupos logicos', () => {
     roleState.isAdmin = true;
     render(<SettingsView />);
     for (const label of GRUPOS) {
@@ -155,7 +161,7 @@ describe('SettingsView — agrupamento em dois niveis', () => {
     }
   });
 
-  it('staff: percorrer os grupos expoe as 15 abas, sem aba orfa e sem duplicata', () => {
+  it('staff: percorrer os grupos expoe as 18 abas, sem aba orfa e sem duplicata', () => {
     roleState.isAdmin = true;
     render(<SettingsView />);
     const vistas: string[] = [];
@@ -179,7 +185,7 @@ describe('SettingsView — agrupamento em dois niveis', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Inteligência artificial' }));
 
     const abas = screen.getAllByRole('tab').map((el) => el.textContent ?? '');
-    expect(abas).toEqual(['Chatbot L1', 'Gestão IA']);
+    expect(abas).toEqual(['Chatbot L1', 'Gestão IA', 'Assistente']);
     expect(abas).not.toContain(abaRemovida);
     expect(abas.some((t) => /tag|etiqueta/i.test(t))).toBe(false);
   });
@@ -204,7 +210,7 @@ describe('SettingsView — agrupamento em dois niveis', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Inteligência artificial' }));
     expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual([
-      'Chatbot L1', 'Gestão IA',
+      'Chatbot L1', 'Gestão IA', 'Assistente',
     ]);
 
     fireEvent.click(screen.getByRole('button', { name: 'Qualidade' }));
@@ -212,5 +218,39 @@ describe('SettingsView — agrupamento em dois niveis', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Sistema' }));
     expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Global', 'Mídia']);
+  });
+});
+
+// `DevicesPanel` (sessoes Auth do proprio usuario + encerrar) so era alcancavel
+// pela view `security`, que e STAFF_ROLES: um agente nao via os proprios logins.
+// Os testes abaixo travam o alcance pessoal da aba.
+describe('SettingsView — aba Dispositivos (pessoal)', () => {
+  beforeEach(() => {
+    roleState.isAdmin = false;
+    roleState.isSupervisor = false;
+  });
+
+  it('agente alcanca o grupo Conta e seguranca e a aba Dispositivos', () => {
+    render(<SettingsView />);
+    fireEvent.click(screen.getByRole('button', { name: 'Conta e segurança' }));
+    expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Dispositivos', 'Assinatura de e-mail']);
+  });
+
+  it('o painel monta sem guard de staff (agente ve o proprio DevicesPanel)', () => {
+    render(<SettingsView />);
+    expect(screen.getByTestId('stub-devices')).toBeInTheDocument();
+  });
+
+  it('a aba Assinatura de e-mail e pessoal: monta para o agente sem guard de staff', () => {
+    render(<SettingsView />);
+    expect(screen.getByTestId('stub-email-signatures')).toBeInTheDocument();
+  });
+
+  it('staff tambem ve a aba (a aba e pessoal, nao staff-only)', () => {
+    roleState.isAdmin = true;
+    render(<SettingsView />);
+    fireEvent.click(screen.getByRole('button', { name: 'Conta e segurança' }));
+    expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Dispositivos', 'Assinatura de e-mail']);
+    expect(screen.getByTestId('stub-devices')).toBeInTheDocument();
   });
 });

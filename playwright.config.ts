@@ -57,11 +57,14 @@ export default defineConfig({
   },
   projects: [
     {
-      // Casos Chromium deslogados: auth.spec.ts e tarefas-quadro.spec.ts.
+      // Casos Chromium deslogados: auth.spec.ts, tarefas-quadro.spec.ts,
+      // dashboard-smoke.spec.ts (E46/DASH-094, sessão falsa + backend mockado) e
+      // busca-global-paleta.spec.ts (Y09/Y10/Y12: installFakeSession + mockAppShell,
+      // mesmo desenho deslogado — ver testIgnore de chromium-authenticated abaixo).
       // Tarefas usa sessão falsa e a guarda R1 exige coletor sem storageState
-      // nem setup. Ambos continuam executáveis no CI público sem credenciais.
+      // nem setup. Todos continuam executáveis no CI público sem credenciais.
       name: 'chromium',
-      testMatch: [/auth\.spec\.ts/, /tarefas-quadro\.spec\.ts/],
+      testMatch: [/auth\.spec\.ts/, /tarefas-quadro\.spec\.ts/, /dashboard-smoke\.spec\.ts/, /busca-global-paleta\.spec\.ts/],
       use: { ...devices['Desktop Chrome'] },
     },
     {
@@ -131,7 +134,7 @@ export default defineConfig({
       // As specs do módulo MAPA (E71-E74) ficam de fora: usam sessão FALSA e não
       // podem depender do login real — ver o projeto `chromium-mapa` abaixo.
       name: 'chromium-authenticated',
-      testIgnore: /auth\.spec\.ts|auth\.setup\.ts|conversation\.spec\.ts|messaging\.spec\.ts|location-picker\.spec\.ts|contact-address\.spec\.ts|contact-map-pin\.spec\.ts|contacts-snapshots\.spec\.ts|a11y-contraste\.spec\.ts|a11y-toque-44px\.spec\.ts|talkx-launch\.spec\.ts|talkx-visual\.spec\.ts|telefonia\.spec\.ts|tarefas-quadro\.spec\.ts|tarefas-linha-de-base\.spec\.ts|multiplix-responsivo\.spec\.ts/,
+      testIgnore: /auth\.spec\.ts|auth\.setup\.ts|conversation\.spec\.ts|messaging\.spec\.ts|location-picker\.spec\.ts|contact-address\.spec\.ts|contact-map-pin\.spec\.ts|contacts-snapshots\.spec\.ts|a11y-contraste\.spec\.ts|a11y-toque-44px\.spec\.ts|a11y-dashboard-abas\.spec\.ts|talkx-launch\.spec\.ts|talkx-visual\.spec\.ts|telefonia\.spec\.ts|tarefas-quadro\.spec\.ts|tarefas-linha-de-base\.spec\.ts|multiplix-responsivo\.spec\.ts|contatos-linha-de-base-jornada1\.spec\.ts|dashboard-smoke\.spec\.ts|busca-global-paleta\.spec\.ts/,
       retries: RETRIES_LOGADOS,
       dependencies: ['setup'],
       use: {
@@ -171,11 +174,19 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], storageState: { cookies: [], origins: [] } },
     },
     {
+      // CT-001 do PLANO_CONTATOS_POR_JORNADA: linha de base (cliques e segundos) de
+      // Contatos até a conversa aberta. Sessão FALSA, backend mockado e rede real
+      // barrada — DESLOGADO (sem `setup`, sem secrets). Só mede; não entra no job de PR.
+      name: 'chromium-contatos-linha-de-base',
+      testMatch: /contatos-linha-de-base-jornada1\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], storageState: { cookies: [], origins: [] } },
+    },
+    {
       // E98/a11y: axe-core na tela de contatos com sessao FALSA (installFakeSession)
       // e backend mockado — DESLOGADO (sem setup, sem secrets), mesmo padrao de
       // chromium-contacts-visual. Roda no job e2e do ci.yml.
       name: 'chromium-a11y',
-      testMatch: /a11y-(contraste|config-admin|toque-44px|fab-cabecalho)\.spec\.ts/,
+      testMatch: /a11y-(contraste|config-admin|toque-44px|fab-cabecalho|telefonia|dashboard-abas)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'] },
     },
     {
@@ -251,7 +262,34 @@ export default defineConfig({
     {
       name: 'firefox-email-navy',
       testMatch: /email-navy-visual\.spec\.ts/,
-      use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 900 }, colorScheme: 'dark' },
+      // O Firefox desta spec morria com `Page crashed` / `Target crashed` no runner:
+      // 2 falhas numa execucao, 4 na seguinte, 6 na outra, sempre em testes
+      // diferentes e so neste projeto (chromium-email-navy e webkit-email-navy
+      // nunca falham). Nao e asserção: as mensagens sao crash do processo de
+      // conteudo, e os `element(s) not found` vem da aba ja morta.
+      // A spec e' pesada (app em tema escuro, 1280x900, screenshots fullPage) e o
+      // Firefox a divide em varios processos de conteudo; com 2 workers no mesmo
+      // runner de 2 nucleos, um deles e' derrubado por falta de memoria.
+      // Um unico processo de conteudo elimina o filho que morre, sem afrouxar
+      // nenhuma asserção: todo teste continua rodando e medindo o mesmo.
+      // Restou 1 falha por execucao; o runner headless nao tem GPU, entao a
+      // rasterizacao por software tira o WebRender/DMABUF do caminho em vez de
+      // apostar que o processo de conteudo aguenta o pico.
+      use: {
+        ...devices['Desktop Firefox'],
+        viewport: { width: 1280, height: 900 },
+        colorScheme: 'dark',
+        launchOptions: {
+          firefoxUserPrefs: {
+            'dom.ipc.processCount': 1,
+            'browser.tabs.remote.autostart': false,
+            'fission.autostart': false,
+            'gfx.webrender.software': true,
+            'gfx.webrender.all': false,
+            'layers.acceleration.disabled': true,
+          },
+        },
+      },
     },
     {
       name: 'webkit-email-navy',
@@ -361,7 +399,7 @@ export default defineConfig({
       // test-server-only; production still requires the build env and the
       // feature flag.  Without it, a complete CRM fixture can never reach the
       // panel and falsely validates only the disabled state.
-      command: `VITE_CRM_INTEGRATION_ENABLED=true bun run dev -- --host 127.0.0.1 --port ${porta} --strictPort`,
+      command: `VITE_A11Y_AUDIT_CONTINUO=off VITE_CRM_INTEGRATION_ENABLED=true bun run dev -- --host 127.0.0.1 --port ${porta} --strictPort`,
       url,
       env: {
         ...process.env,
@@ -369,6 +407,12 @@ export default defineConfig({
         // conter o caminho da integração para que specs possam exercitá-lo
         // com rotas locais determinísticas.
         VITE_CRM_INTEGRATION_ENABLED: process.env.VITE_CRM_INTEGRATION_ENABLED ?? 'true',
+        // A auditoria continua do @axe-core/react do APP nao entra sob E2E. Ela
+        // reaudita a arvore React a cada ciclo de render, no mesmo processo de
+        // conteudo e no mesmo `window.axe` em que as specs rodam o axe delas.
+        // Nenhuma cobertura se perde: quem AFIRMA acessibilidade sao as specs,
+        // cada uma injetando o proprio axe.
+        VITE_A11Y_AUDIT_CONTINUO: 'off',
       },
       // Fora do CI o desenvolvedor costuma ja' ter o dev server no ar: reusar
       // a propria porta e' o comportamento util. O que nao pode acontecer e'

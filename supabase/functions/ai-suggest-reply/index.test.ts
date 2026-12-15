@@ -26,6 +26,12 @@ import { assert, assertEquals } from "https://deno.land/std@0.224.0/testing/asse
 import { handleAiSuggestReply, type AiSuggestReplyDeps } from "./index.ts";
 import type { GenerateParams, GenerateResult } from "../_shared/ai-generate.ts";
 
+// O client da bancada ? criado na carga do modulo de producao: o ambiente precisa
+// existir ANTES do import para o banco falso ser construido de verdade (IA-019).
+Deno.env.set("SUPABASE_URL", "https://banco-falso-de-teste.supabase.co");
+Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-role-falsa-de-teste");
+Deno.env.set("SUPABASE_ANON_KEY", "anon-falsa-de-teste");
+
 const REQUEST_ID = "8c0f0d3a-1b2c-4d5e-8f90-1a2b3c4d5e6f";
 
 /** Resposta sintética do provedor: `content` é o texto cru que o modelo devolveu. */
@@ -512,5 +518,129 @@ Deno.test("sem resultado de busca, nenhum artigo entra no prompt", async () => {
   } finally {
     Deno.env.delete("SUPABASE_URL");
     Deno.env.delete("SUPABASE_SERVICE_ROLE_KEY");
+  }
+});
+
+/**
+ * IA-019 ? allowlist por finalidade e protecao de nota interna.
+ *
+ * Prova, chamando o HANDLER REAL com o `fetch` global e o provedor
+ * substituidos, que o contexto do contato enviado ao modelo respeita a
+ * finalidade: campo cadastral/sensivel nao sai, nota de tarefa/promessa nao
+ * sai, nota e campo de atendimento continuam saindo (nada do atendimento foi
+ * perdido), e documento dentro do texto permitido sai mascarado.
+ */
+const CONTATO_UUID = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+
+type NotaFalsa = { id: string; contact_id: string; author_id: string; content: string; category: string; is_done: boolean; created_at: string };
+
+const NOTAS_FALSAS: NotaFalsa[] = [
+  { id: "n1", contact_id: CONTATO_UUID, author_id: "p1", content: "Cliente prefere entrega no periodo da manha (NOTA-OK-1)", category: "note", is_done: false, created_at: "2026-12-05T10:00:00Z" },
+  { id: "n2", contact_id: CONTATO_UUID, author_id: "p1", content: "Vai fechar pedido de 500 unidades (FATO-OK-2)", category: "fact", is_done: false, created_at: "2026-12-05T09:00:00Z" },
+  { id: "n3", contact_id: CONTATO_UUID, author_id: "p1", content: "Achou o frete caro (OBJECAO-OK-3)", category: "objection", is_done: false, created_at: "2026-12-05T08:00:00Z" },
+  { id: "n4", contact_id: CONTATO_UUID, author_id: "p1", content: "TAREFA-INTERNA-4: ligar para o financeiro sobre boleto", category: "promise", is_done: false, created_at: "2026-12-05T07:00:00Z" },
+  { id: "n5", contact_id: CONTATO_UUID, author_id: "p1", content: "TAREFA-CONCLUIDA-5: enviar catalogo", category: "promise", is_done: true, created_at: "2026-12-05T06:00:00Z" },
+  { id: "n6", contact_id: CONTATO_UUID, author_id: "p1", content: "Cartao do cliente 4111 1111 1111 1111 (NOTA-CARTAO-6)", category: "note", is_done: false, created_at: "2026-12-05T05:00:00Z" },
+];
+
+const CAMPOS_FALSOS = [
+  { field_name: "Segmento", field_value: "CAMPOK-SEGMENTO-7" },
+  { field_name: "CPF", field_value: "52998224725-CPF-NAO-PODE-SAIR" },
+  { field_name: "Endereco", field_value: "Rua Sigilosa 100 -ENDERECO-NAO-PODE-SAIR" },
+  { field_name: "Data de nascimento", field_value: "1990-01-01 -ANIVERSARIO-NAO-PODE-SAIR" },
+  { field_name: "Observacao comercial", field_value: "Prefere atendimento CAMPOK-OBS-8" },
+];
+
+function ligarContatoFalso(opcoes: { notasFalham?: boolean } = {}) {
+  const chamadas: ChamadaFetch[] = [];
+  const fetchOriginal = globalThis.fetch;
+  const urlAnterior = Deno.env.get("SUPABASE_URL");
+  const chaveAnterior = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  Deno.env.set("SUPABASE_URL", "https://banco-falso-de-teste.supabase.co");
+  Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-role-falsa-de-teste");
+
+  const json = (payload: unknown, status = 200) =>
+    new Response(JSON.stringify(payload), { status, headers: { "Content-Type": "application/json" } });
+
+  globalThis.fetch = (entrada: string | URL | Request, init?: RequestInit): Promise<Response> => {
+    const url = String(entrada instanceof Request ? entrada.url : entrada);
+    const method = (init?.method ?? "GET").toUpperCase();
+    let corpo: unknown = null;
+    try {
+      if (typeof init?.body === "string" && init.body.length > 0) corpo = JSON.parse(init.body);
+    } catch {
+      corpo = init?.body ?? null;
+    }
+    chamadas.push({ url, method, corpo });
+
+    if (url.includes("/rest/v1/rpc/search_knowledge_base")) return Promise.resolve(json([]));
+    if (url.includes("/rest/v1/contact_notes")) {
+      if (opcoes.notasFalham) return Promise.resolve(json([], 500));
+      return Promise.resolve(json(NOTAS_FALSAS));
+    }
+    if (url.includes("/rest/v1/contact_custom_fields")) return Promise.resolve(json(CAMPOS_FALSOS));
+    if (url.includes("/rest/v1/contacts")) return Promise.resolve(json({ id: CONTATO_UUID }));
+    return Promise.resolve(json([]));
+  };
+
+  return {
+    chamadas,
+    desligar: () => {
+      globalThis.fetch = fetchOriginal;
+      if (urlAnterior === undefined) Deno.env.delete("SUPABASE_URL"); else Deno.env.set("SUPABASE_URL", urlAnterior);
+      if (chaveAnterior === undefined) Deno.env.delete("SUPABASE_SERVICE_ROLE_KEY"); else Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", chaveAnterior);
+    },
+  };
+}
+
+Deno.test("IA-019: nota e campo de atendimento chegam ao modelo; tarefa, cadastro e cartao nao", async () => {
+  const banco = ligarContatoFalso();
+  try {
+    const { generate, seen } = fakeProvider(TRES_VALIDAS);
+    const res = await handleAiSuggestReply(
+      pedido(corpo({ contactId: CONTATO_UUID })),
+      { ...SEM_DONO, authorize: () => Promise.resolve({ userId: "0f1e2d3c-4b5a-4978-8899-aabbccddeeff" }), generate },
+    );
+    assertEquals(res.status, 200);
+    const system = String(seen[0].system ?? "");
+
+    // Continua chegando (nada do atendimento foi perdido).
+    assert(system.includes("NOTA-OK-1"), "nota de atendimento precisa continuar no prompt");
+    assert(system.includes("FATO-OK-2"), "fato do contato precisa continuar no prompt");
+    assert(system.includes("OBJECAO-OK-3"), "objecao precisa continuar no prompt");
+    assert(system.includes("CAMPOK-SEGMENTO-7"), "campo comercial precisa continuar no prompt");
+    assert(system.includes("CAMPOK-OBS-8"), "observacao comercial precisa continuar no prompt");
+
+    // Nao sai.
+    assert(!system.includes("TAREFA-INTERNA-4"), "promessa/tarefa da equipe nao vai ao modelo");
+    assert(!system.includes("TAREFA-CONCLUIDA-5"), "tarefa concluida nao vai ao modelo");
+    assert(!system.includes("52998224725"), "CPF nao vai ao modelo");
+    assert(!system.includes("CPF-NAO-PODE-SAIR"), "campo CPF nem e lido para o prompt");
+    assert(!system.includes("Sigilosa"), "endereco nao vai ao modelo");
+    assert(!system.includes("ANIVERSARIO-NAO-PODE-SAIR"), "data de nascimento nao vai ao modelo");
+    assert(!system.includes("4111 1111 1111 1111"), "numero de cartao sai mascarado");
+    assert(system.includes("NOTA-CARTAO-6"), "o resto da nota com cartao continua utilizavel");
+
+    // Consulta: so o que a finalidade permite foi BUSCADO (allowlist antes do banco).
+    assert(banco.chamadas.some((c) => c.url.includes("/rest/v1/contact_notes")), "notas precisam ser buscadas para suggest_reply");
+    assert(banco.chamadas.some((c) => c.url.includes("/rest/v1/contact_custom_fields")), "campos precisam ser buscados para suggest_reply");
+  } finally {
+    banco.desligar();
+  }
+});
+
+Deno.test("IA-019: falha ao ler notas nao derruba a sugestao (resposta segue 200)", async () => {
+  const banco = ligarContatoFalso({ notasFalham: true });
+  try {
+    const { generate, seen } = fakeProvider(TRES_VALIDAS);
+    const res = await handleAiSuggestReply(
+      pedido(corpo({ contactId: CONTATO_UUID })),
+      { ...SEM_DONO, generate },
+    );
+    assertEquals(res.status, 200);
+    const system = String(seen[0].system ?? "");
+    assert(!system.includes("NOTA-OK-1"), "sem leitura de nota nao ha nota no prompt");
+  } finally {
+    banco.desligar();
   }
 });

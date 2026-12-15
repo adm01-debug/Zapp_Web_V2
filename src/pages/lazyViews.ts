@@ -1,5 +1,9 @@
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import React from 'react';
+// Tarefas = cópia vendor do promo-tarefas: a ponte registra o adaptador do Zapp antes de
+// qualquer tela do módulo montar (o import dinâmico abaixo aponta o componente real,
+// que é o que o layout-guard audita).
+import '@/integrations/promo-tarefas';
 
 // Lazy-loaded views with automatic retry (3 attempts with backoff)
 export const RealtimeInboxView = lazyWithRetry(() => import('@/components/inbox/RealtimeInboxView').then(m => ({ default: m.RealtimeInboxView })));
@@ -13,12 +17,13 @@ export const SettingsView = lazyWithRetry(() => import('@/components/settings/Se
 export const ClientWalletView = lazyWithRetry(() => import('@/components/wallet/ClientWalletView').then(m => ({ default: m.ClientWalletView })));
 export const AdminView = lazyWithRetry(() => import('@/components/admin/AdminView').then(m => ({ default: m.AdminView })));
 export const SupervisaoView = lazyWithRetry(() => import('@/components/admin/SupervisaoView').then(m => ({ default: m.SupervisaoView })));
+export const OperacaoView = lazyWithRetry(() => import('@/components/operacao/OperacaoView').then(m => ({ default: m.OperacaoView })));
 export const ProductManagement = lazyWithRetry(() => import('@/components/catalog/ExternalProductManagement').then(m => ({ default: m.ExternalProductManagement })));
 export const GroupsView = lazyWithRetry(() => import('@/components/groups/GroupsView').then(m => ({ default: m.GroupsView })));
 export const TranscriptionsHistoryView = lazyWithRetry(() => import('@/components/transcriptions/TranscriptionsHistoryView').then(m => ({ default: m.TranscriptionsHistoryView })));
 export const AdvancedReportsView = lazyWithRetry(() => import('@/components/reports/AdvancedReportsView').then(m => ({ default: m.AdvancedReportsView })));
 export const SecurityView = lazyWithRetry(() => import('@/components/security/SecurityView').then(m => ({ default: m.SecurityView })));
-export const TasksModule = lazyWithRetry(() => import('@/components/tasks/TasksModule').then(m => ({ default: m.TasksModule })));
+export const TasksModule = lazyWithRetry(() => import('@/vendor/promo-tarefas/components/tasks/TasksModule').then(m => ({ default: m.TasksModule })));
 export const SystemFeaturesView = lazyWithRetry(() => import('@/components/docs/SystemFeaturesView').then(m => ({ default: m.SystemFeaturesView })));
 export const ChatbotFlowsView = lazyWithRetry(() => import('@/components/chatbot/ChatbotFlowsView').then(m => ({ default: m.ChatbotFlowsView })));
 export const AutomationsManager = lazyWithRetry(() => import('@/components/automations/AutomationsManager').then(m => ({ default: m.AutomationsManager })));
@@ -51,6 +56,8 @@ export const GmailWebhookMonitor = lazyWithRetry(() => import('@/components/admi
 export const MediaMigrationTool = lazyWithRetry(() => import('@/components/admin/MediaMigrationTool').then(m => ({ default: m.MediaMigrationTool })));
 export const CRM360ExplorerView = lazyWithRetry(() => import('@/components/crm360/CRM360ExplorerView').then(m => ({ default: m.CRM360ExplorerView })));
 export const AIUsageDashboard = lazyWithRetry(() => import('@/components/admin/AIUsageDashboard').then(m => ({ default: m.AIUsageDashboard })));
+// CV-143: serie diaria do agregado do copiloto RADAR (copilot_retention_aggregates).
+export const CopilotRetentionPage = lazyWithRetry(() => import('@/pages/admin/CopilotRetentionPage').then(m => ({ default: m.CopilotRetentionPage })));
 export const SearchInsightsView = lazyWithRetry(() => import('@/components/admin/SearchInsightsView').then(m => ({ default: m.SearchInsightsView })));
 export const TalkXView = lazyWithRetry(() => import('@/components/talkx/TalkXView'));
 // X055 — prancha de referência do Talk X: só alcançável por ?view=talkx-kit

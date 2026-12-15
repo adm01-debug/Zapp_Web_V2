@@ -19,7 +19,7 @@ test_dir=$(mktemp -d)
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-mapa-f1-test-[0-9]+$ ]]; then
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   fi
   rm -rf "$test_dir"
 }

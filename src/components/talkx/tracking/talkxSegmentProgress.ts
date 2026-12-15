@@ -47,6 +47,8 @@ export interface TalkXSegmentProgressItem {
   percent: number;
   /** Barra verde: público 100% processado. */
   done: boolean;
+  /** `done` / `running` / `pending` da RPC — a tela 13 mostra como coluna Status. */
+  status: 'done' | 'running' | 'pending' | string;
 }
 
 /**
@@ -93,6 +95,7 @@ export function toSegmentProgressItems(
         remaining: row.remaining,
         percent,
         done: row.status === 'done' || percent === 100,
+        status: row.status,
       };
     })
     .sort((a, b) => a.position - b.position);

@@ -14,6 +14,13 @@ import { useStallDetector } from '@/hooks/copilot/useStallDetector';
 import { useLossRiskDetector } from '@/hooks/copilot/useLossRiskDetector';
 import { AlertTriangle, Shield, Flame } from 'lucide-react';
 
+/**
+ * @deprecated Superado por `RadarPhase8to15Panel`, que e o unico montado
+ * (via ChatInputArea). Battlecard e stall detector foram portados para la;
+ * este painel fica como referencia historica e nao e renderizado em lugar
+ * nenhum. Nao adicione funcionalidade aqui.
+ */
+
 export interface RadarPhase8PanelProps {
   lastClientMessage: string;
   draftText: string;

@@ -25,6 +25,43 @@ interface NPSMetrics {
 }
 
 /**
+ * NPS agregado no banco sobre um período em dias (`nps_metrics`, DASH-034).
+ * Devolve `null` quando não há resposta no período — o KPI precisa dizer "sem
+ * respostas no período" em vez de mostrar 0, que é um NPS válido.
+ */
+export function useNPSMetrics(periodDays: number) {
+  const [metrics, setMetrics] = useState<NPSMetrics | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let vivo = true;
+    // `new Date()` em vez de Date.now(): react-hooks/purity (mesmo padrão do Consumer).
+    const desde = new Date(new Date().getTime() - periodDays * 86400000).toISOString();
+
+    void (async () => {
+      const { data, error: falha } = await supabase.rpc('nps_metrics', { p_from: desde });
+      if (!vivo) return;
+      if (falha) {
+        setError(mensagemDoErro(falha, 'Falha ao calcular o NPS do período'));
+        setMetrics(null);
+      } else {
+        const m = mapMetricas((data as Record<string, unknown>[] | null)?.[0]);
+        setMetrics(m && m.totalResponses > 0 ? m : null);
+        setError(null);
+      }
+      setIsLoading(false);
+    })();
+
+    return () => {
+      vivo = false;
+    };
+  }, [periodDays]);
+
+  return { metrics, isLoading, error };
+}
+
+/**
  * Teto de linhas lidas do PostgREST (`.limit`). A agregação deste hook é feita no
  * cliente, então ela só enxerga as respostas mais recentes até este teto — o
  * consumidor precisa avisar o usuário quando o teto é atingido (o painel mostra
@@ -43,9 +80,23 @@ function mensagemDoErro(err: unknown, padrao: string): string {
   return padrao;
 }
 
+/** Linha de `nps_metrics()` → métricas do painel. */
+const mapMetricas = (l: Record<string, unknown> | undefined): NPSMetrics | null =>
+  l
+    ? {
+        totalResponses: Number(l.total_responses ?? 0),
+        promoters: Number(l.promoters ?? 0),
+        passives: Number(l.passives ?? 0),
+        detractors: Number(l.detractors ?? 0),
+        npsScore: Number(l.nps_score ?? 0),
+        avgScore: Number(l.avg_score ?? 0),
+      }
+    : null;
+
 export function useNPSSurveys() {
   const [surveys, setSurveys] = useState<NPSSurvey[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [serverMetrics, setServerMetrics] = useState<NPSMetrics | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isTruncated, setIsTruncated] = useState(false);
   const isMountedRef = useRef(true);
@@ -68,11 +119,17 @@ export function useNPSSurveys() {
         .limit(NPS_SURVEY_LIMIT);
 
       if (fetchError) throw fetchError;
+      const rows = (data as NPSSurvey[]) || [];
       if (isMountedRef.current) {
-        const rows = (data as NPSSurvey[]) || [];
         setSurveys(rows);
         setIsTruncated(rows.length >= NPS_SURVEY_LIMIT);
       }
+      // DASH-034: NPS agregado no banco sobre TODAS as respostas.
+      const agg = await supabase.rpc('nps_metrics');
+      if (isMountedRef.current) {
+        setServerMetrics(mapMetricas(!agg.error ? (agg.data as Record<string, unknown>[] | null)?.[0] : undefined));
+      }
+      if (agg.error) log.warn('nps_metrics falhou; usando NPS local sobre a lista', agg.error);
     } catch (err) {
       log.error('Error fetching NPS surveys:', err);
       if (isMountedRef.current) {
@@ -80,6 +137,7 @@ export function useNPSSurveys() {
         // painel exibia NPS 0 e contadores zerados como se fossem dado real.
         setError(mensagemDoErro(err, 'Falha ao carregar as pesquisas NPS'));
         setIsTruncated(false);
+        setServerMetrics(null);
       }
     } finally {
       if (isMountedRef.current) {
@@ -131,7 +189,7 @@ export function useNPSSurveys() {
   // já registrada em scripts/ci/eslint-baseline.json, cuja alteração exige aprovação
   // explícita. Quando o baseline for regerado, a remoção deste trecho é segura.
 
-  const metrics: NPSMetrics = useMemo(() => {
+  const metricasLocais: NPSMetrics = useMemo(() => {
     const total = surveys.length;
     if (total === 0) {
       return { totalResponses: 0, promoters: 0, passives: 0, detractors: 0, npsScore: 0, avgScore: 0 };
@@ -146,5 +204,8 @@ export function useNPSSurveys() {
     return { totalResponses: total, promoters, passives, detractors, npsScore, avgScore };
   }, [surveys]);
 
-  return { surveys, isLoading, error, isTruncated, metrics, createSurvey, refetch: fetchSurveys };
+  const metrics = serverMetrics ?? metricasLocais;
+  const isMetricTruncated = serverMetrics === null && isTruncated;
+
+  return { surveys, isLoading, error, isTruncated, isMetricTruncated, metrics, createSurvey, refetch: fetchSurveys };
 }

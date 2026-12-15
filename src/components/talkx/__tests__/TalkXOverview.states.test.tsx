@@ -30,6 +30,20 @@ const f = vi.hoisted(() => ({
   refetchCampaigns: vi.fn(),
 }));
 
+// X078 — a lista da Visão geral é recortada no servidor por `useTalkXCampaignList`;
+// a prova é do que depende do hook real, então aqui ele é neutralizado (sem
+// `QueryClientProvider` a consulta não monta).
+vi.mock('@/hooks/integrations/useTalkXCampaignList', () => ({
+  TALKX_CAMPAIGN_DEFAULT_PAGE_SIZE: 10,
+  TALKX_CAMPAIGN_PAGE_SIZES: [10, 20, 50],
+  useTalkXCampaignList: () => ({
+    campaigns: [], rows: [], totalCount: 0, totalPages: 1, page: 1, pageSize: 10,
+    pageSizeOptions: [10, 20, 50], goToPage: () => {}, setPageSize: () => {},
+    isLive: false, isLoading: false, isFetching: false, isError: false, error: null,
+    hasNextPage: false, hasPreviousPage: false, refetch: async () => ({ data: undefined }),
+  }),
+}));
+
 vi.mock('@/hooks/integrations/useTalkX', () => ({
   useTalkX: () => ({
     campaigns: f.campaigns,

@@ -87,11 +87,22 @@ function bitrixProviderErrorResponse(result: { status: number; message: string }
   return jsonResponse({ success: false, portal, error: message }, result.status, req);
 }
 
+/**
+ * Bitrix24 desligado (onda 0, G0 jurídico). A chave de ambiente permite religar sem
+ * deploy de código e deixa o contrato exercitar o fluxo normal atrás do desligamento
+ * (`BITRIX_INTEGRACAO_DESATIVADA=false`). Ausente = DESLIGADA.
+ */
+function integracaoDesativada(): boolean {
+  const bruto = (Deno.env.get("BITRIX_INTEGRACAO_DESATIVADA") ?? "true").trim().toLowerCase();
+  return bruto !== "false";
+}
+
 // Handler exportado (padrao das edges do repo): o teste chama ESTE handler com
 // um Request real; o servidor so sobe quando o arquivo roda como entrypoint.
 export async function handleBitrixApi(req: Request): Promise<Response> {
   const cors = handleCors(req);
   if (cors) return cors;
+  if (integracaoDesativada()) return errorResponse('Integração Bitrix24 desativada', 410, req);
 
   const log = new Logger("bitrix-api");
 

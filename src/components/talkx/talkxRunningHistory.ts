@@ -8,6 +8,15 @@
  * zeros — dez minutos sem envio dão ritmo zero.
  */
 
+/** Ponto de `series` da RPC `talkx_monitor_panel` (X140) — `t` é o início do bucket. */
+export interface PanelSeriesPoint {
+  t: string;
+  sent: number;
+  delivered: number;
+  replied?: number;
+  failed?: number;
+}
+
 export interface MinuteBucket {
   /** Rótulo curto `MM-DD HH:mm`. */
   time: string;
@@ -54,6 +63,25 @@ export function recentMinuteSeries(
     out.push({ time: key.slice(5), Enviadas: v.Enviadas, Entregues: v.Entregues });
   }
   return out;
+}
+
+/**
+ * Série por minuto a partir dos pontos de `talkx_monitor_panel` (`series`) — X144.
+ *
+ * Mesmo formato de `recentMinuteSeries` (rótulo `MM-DD HH:mm`), mas a contagem vem
+ * das colunas `sent`/`delivered` já somadas no banco: a tela não lê mais 2.000
+ * linhas de `talkx_recipients` para desenhar o gráfico.
+ */
+export function panelSeriesToMinutes(points: readonly PanelSeriesPoint[] | undefined): MinuteBucket[] {
+  if (!points?.length) return [];
+  return points.map((p) => {
+    const d = new Date(p.t);
+    return {
+      time: Number.isNaN(d.getTime()) ? p.t : minuteKey(d).slice(5),
+      Enviadas: p.sent ?? 0,
+      Entregues: p.delivered ?? 0,
+    };
+  });
 }
 
 /**

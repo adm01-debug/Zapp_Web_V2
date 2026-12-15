@@ -23,6 +23,7 @@ import {
 } from "../_shared/evolution-webhook-messages.ts";
 import { WebhookSecurityService, timingSafeEqual } from "../_shared/hmac-validation.ts";
 import type { EvolutionDbClient } from "../_shared/evolution-types.ts";
+import { recordQrAttempt, type QrAttemptsDb } from "../_shared/qr-attempts.ts";
 
 // ---------------------------------------------------------------------------
 // Gate de autenticidade (R2-API-021 — fail-closed por padrão)
@@ -93,7 +94,12 @@ async function resolveInstanceToken(instanceName: string): Promise<string | null
   }
 }
 
-export async function handleEvolutionWebhook(req: Request): Promise<Response> {
+export interface EvolutionWebhookDeps {
+  /** Injeção para teste: substitui o client do banco (produção usa getDb()). */
+  supabase?: SupabaseClient;
+}
+
+export async function handleEvolutionWebhook(req: Request, _injected?: EvolutionWebhookDeps): Promise<Response> {
   const corsResponse = handleCors(req);
   if (corsResponse) return corsResponse;
   const corsHeaders = getCorsHeaders(req);
@@ -195,7 +201,7 @@ export async function handleEvolutionWebhook(req: Request): Promise<Response> {
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
     // Cast unico (ver evolution-types.ts): comparar o client real com EvolutionDbClient
     // a cada chamada de handler estoura o TS2589 do Deno. Uma vez so, aqui, sai barato.
-    const supabase = getDb();
+    const supabase = _injected?.supabase ?? getDb();
     const db = supabase as unknown as EvolutionDbClient;
 
     let payload: WebhookPayload = rawBody as WebhookPayload;
@@ -213,6 +219,10 @@ export async function handleEvolutionWebhook(req: Request): Promise<Response> {
 
     console.log('Evolution webhook received:', payload.event, '->', event, instance);
 
+    // Uma mensagem que falhou de forma TRANSITÓRIA no ingest pede reenvio do
+    // provedor (5xx). O flag atravessa os handlers e é lido no fim do try.
+    let inboundRetryable = false;
+
     if (event === 'connection.update') await handleConnectionUpdate(db, instance, baseData);
 
     if (event === 'qrcode.updated') {
@@ -222,9 +232,16 @@ export async function handleEvolutionWebhook(req: Request): Promise<Response> {
           .update({ qr_code: qrCode, status: 'qr_pending', updated_at: new Date().toISOString() })
           .eq('instance_id', instance);
       } else if (!isRecord(baseData.qrcode)) {
+        // Histórico de QR: expiração real só conta se a conexão estava em
+        // qr_pending (evita duplicar em evento repetido da GO).
+        const { data: prevQr } = await supabase.from('whatsapp_connections')
+          .select('id, status').eq('instance_id', instance).maybeSingle();
         await supabase.from('whatsapp_connections')
           .update({ qr_code: null, status: 'disconnected', updated_at: new Date().toISOString() })
           .eq('instance_id', instance);
+        if (prevQr?.status === 'qr_pending' && typeof prevQr.id === 'string') {
+          await recordQrAttempt(db as unknown as QrAttemptsDb, prevQr.id, 'expired');
+        }
       }
     }
 
@@ -281,7 +298,8 @@ export async function handleEvolutionWebhook(req: Request): Promise<Response> {
 
         if (!key.fromMe) {
           console.log(`[MSG_UPSERT] -> handleIncomingMessage for ${externalId}`);
-          await handleIncomingMessage(db, instance, { ...baseData, ...entry }, key, supabaseUrl, supabaseServiceKey);
+          const inbound = await handleIncomingMessage(db, instance, { ...baseData, ...entry }, key, supabaseUrl, supabaseServiceKey);
+          if (!inbound.ok && inbound.retryable) inboundRetryable = true;
         } else {
           console.log(`[MSG_UPSERT] -> handleOutgoingWhatsAppMessage for ${externalId}`);
           await handleOutgoingWhatsAppMessage(db, instance, { ...baseData, ...entry }, key);
@@ -323,6 +341,17 @@ export async function handleEvolutionWebhook(req: Request): Promise<Response> {
     if (event === 'chats.set') await handleChatsSet(db, instance, data);
     if (event === 'messages.edited' || event === 'messages.edit') await handleMessagesEdited(db, instance, data, baseData);
 
+    if (inboundRetryable) {
+      // Falha TRANSITÓRIA ao gravar a mensagem recebida: o evento já está na
+      // dead-letter (webhook_failures) e o 503 pede o reenvio do provedor —
+      // responder 200 aqui perderia a mensagem em silêncio. Falha PERMANENTE
+      // (payload inválido) fica só na dead-letter e responde 200: reenviar não
+      // muda o resultado.
+      return new Response(JSON.stringify({ error: 'Falha temporaria ao gravar a mensagem recebida; reenvie o evento.' }), {
+        status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     return new Response(JSON.stringify({ success: true }), {
       status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
@@ -332,5 +361,5 @@ export async function handleEvolutionWebhook(req: Request): Promise<Response> {
 }
 
 if (import.meta.main) {
-  serve(handleEvolutionWebhook);
+  serve((req: Request) => handleEvolutionWebhook(req));
 }

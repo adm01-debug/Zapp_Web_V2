@@ -1,4 +1,4 @@
-import { distinctCompanyNames, distinctNameSuggestions, emailCompanySocials, escapeIlikeExact, externalParticipantEmail, handleCRMIntegrationRequest, MAX_NAME_SUGGESTIONS, resolveContactLookup, resolveContactLookupBatch } from './index.ts';
+import { checkExternalAvailability, distinctCompanyNames, distinctNameSuggestions, emailCompanySocials, escapeIlikeExact, externalParticipantEmail, handleCRMIntegrationRequest, MAX_NAME_SUGGESTIONS, resolveContactLookup, resolveContactLookupBatch } from './index.ts';
 
 function assertStatus(actual: number, expected: number) {
   if (actual !== expected) throw new Error(`expected HTTP ${expected}, got ${actual}`);
@@ -422,15 +422,16 @@ Deno.test('service credential cannot drive the sidebar contact lookup', async ()
 });
 
 Deno.test('cron credential is scoped to worker and health actions', async () => {
-  Deno.env.set('SUPABASE_SERVICE_ROLE_KEY', 'test-service-key');
-  Deno.env.set('SUPABASE_URL', 'https://tnnnlkbymytvtqngbbqh.supabase.co');
-  Deno.env.set('CRON_SECRET', 'test-cron-secret');
-  const response = await handleCRMIntegrationRequest(new Request('https://edge.invalid', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-cron-secret': 'test-cron-secret' },
-    body: JSON.stringify({ action: 'rpc', rpc: 'get_contact_360_by_phone', params: { p_phone: '5511999990000' } }),
-  }));
-  assertStatus(response.status, 403);
+  await withCronSecretEnv('test-cron-secret', async () => {
+    Deno.env.set('SUPABASE_SERVICE_ROLE_KEY', 'test-service-key');
+    Deno.env.set('SUPABASE_URL', 'https://tnnnlkbymytvtqngbbqh.supabase.co');
+    const response = await handleCRMIntegrationRequest(new Request('https://edge.invalid', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-cron-secret': 'test-cron-secret' },
+      body: JSON.stringify({ action: 'rpc', rpc: 'get_contact_360_by_phone', params: { p_phone: '5511999990000' } }),
+    }));
+    assertStatus(response.status, 403);
+  });
 });
 
 Deno.test('service credential cannot drive the scoped Email company context', async () => {
@@ -536,6 +537,19 @@ async function withLinkEnv(fn: () => Promise<void>) {
   }
 }
 
+/** Garante que CRON_SECRET fica com o valor dado durante o teste e restaura o anterior (isola testes que setam o env sem restaurar). */
+async function withCronSecretEnv<T>(value: string | null, fn: () => Promise<T>): Promise<T> {
+  const previous = Deno.env.get('CRON_SECRET');
+  if (value === null) Deno.env.delete('CRON_SECRET');
+  else Deno.env.set('CRON_SECRET', value);
+  try {
+    return await fn();
+  } finally {
+    if (previous === undefined) Deno.env.delete('CRON_SECRET');
+    else Deno.env.set('CRON_SECRET', previous);
+  }
+}
+
 const LINK_ROTA_AUTH: LinkRoute = { match: '/auth/v1/user', body: { id: LINK_USER_ID, aud: 'authenticated' } };
 const LINK_ROTA_RATE: LinkRoute = { match: '/rest/v1/rpc/consume_rate_limit', body: { allowed: true, remaining: 59 } };
 const LINK_ROTA_FLAG: LinkRoute = { match: '/rest/v1/feature_flags', body: { enabled: true } };
@@ -569,7 +583,7 @@ Deno.test('matriz de permissões: atendente SEM a permissão nomeada recebe 403 
     // A thread, a conta e o contato desta fixture EXISTEM — o pedido idêntico
     // com a permissão concedida passa da visibilidade (teste logo abaixo).
     const stub = withLinkFetch([
-      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_NEGADA,
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_ROTA_FLAG, LINK_PERMISSAO_NEGADA,
       LINK_ROTA_THREAD, LINK_ROTA_CONTA, LINK_ROTA_CONTATO,
     ]);
     try {
@@ -593,7 +607,7 @@ Deno.test('matriz de permissões: atendente SEM a permissão nomeada recebe 403 
 Deno.test('matriz de permissões: o mesmo pedido com a permissão concedida passa da visibilidade (o objeto protegido existe)', async () => {
   await withLinkEnv(async () => {
     const stub = withLinkFetch([
-      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA,
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA,
       LINK_ROTA_THREAD, LINK_ROTA_CONTA, LINK_ROTA_CONTATO, LINK_ROTA_MENSAGENS,
     ]);
     try {
@@ -616,7 +630,7 @@ Deno.test('matriz de permissões: o mesmo pedido com a permissão concedida pass
 Deno.test('matriz de permissões: atendente AUTORIZADO recebe 404 quando a thread não pertence à conta informada', async () => {
   await withLinkEnv(async () => {
     const stub = withLinkFetch([
-      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA,
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA,
       { match: '/rest/v1/email_threads', body: { id: LINK_THREAD_ID, gmail_account_id: LINK_OTHER_ACCOUNT_ID, contact_id: LINK_CONTACT_ID } },
       LINK_ROTA_CONTA, LINK_ROTA_CONTATO, LINK_ROTA_MENSAGENS,
     ]);
@@ -636,7 +650,7 @@ Deno.test('matriz de permissões: atendente AUTORIZADO recebe 404 quando a threa
 Deno.test('matriz de permissões: atendente AUTORIZADO recebe 404 quando o contato da thread não é visível', async () => {
   await withLinkEnv(async () => {
     const stub = withLinkFetch([
-      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA,
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA,
       LINK_ROTA_THREAD, LINK_ROTA_CONTA,
       { match: '/rest/v1/contacts', body: null }, LINK_ROTA_MENSAGENS,
     ]);
@@ -656,7 +670,7 @@ Deno.test('matriz de permissões: atendente AUTORIZADO recebe 404 quando o conta
 Deno.test('matriz de permissões: sem permissão a resposta é 403 e não 404 para thread inexistente (não vaza existência)', async () => {
   await withLinkEnv(async () => {
     const stub = withLinkFetch([
-      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_NEGADA,
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_ROTA_FLAG, LINK_PERMISSAO_NEGADA,
       { match: '/rest/v1/email_threads', body: null }, { match: '/rest/v1/gmail_accounts', body: null },
     ]);
     try {
@@ -709,7 +723,7 @@ function stringList(value: unknown): string[] | null {
 
 Deno.test('sugestões: atendente SEM view_contacts recebe 403 e o CRM externo não é lido', async () => {
   await withLinkEnv(async () => {
-    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_PERMISSAO_NEGADA]);
+    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_NEGADA]);
     try {
       const response = await handleCRMIntegrationRequest(namesRequest('companyNames'));
       assertStatus(response.status, 403);
@@ -723,7 +737,7 @@ Deno.test('sugestões: atendente SEM view_contacts recebe 403 e o CRM externo n�
 
 Deno.test('sugestões de empresa: atendente COM view_contacts recebe só strings distintas, sem linha de contato', async () => {
   await withLinkEnv(async () => {
-    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_PERMISSAO_CONCEDIDA, NAMES_ROTA_EMPRESAS]);
+    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA, NAMES_ROTA_EMPRESAS]);
     try {
       const response = await handleCRMIntegrationRequest(namesRequest('companyNames'));
       assertStatus(response.status, 200);
@@ -745,7 +759,7 @@ Deno.test('sugestões de empresa: atendente COM view_contacts recebe só strings
 
 Deno.test('sugestões de cargo: lê contacts.cargo (não salespeople.role) e devolve só strings, sem linha de contato', async () => {
   await withLinkEnv(async () => {
-    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_PERMISSAO_CONCEDIDA, NAMES_ROTA_CARGOS]);
+    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA, NAMES_ROTA_CARGOS]);
     try {
       const response = await handleCRMIntegrationRequest(namesRequest('roleNames'));
       assertStatus(response.status, 200);
@@ -775,15 +789,16 @@ Deno.test('sugestões de cargo: lê contacts.cargo (não salespeople.role) e dev
 });
 
 Deno.test('sugestões de cargo: credencial de cron não pode ler as sugestões', async () => {
-  Deno.env.set('SUPABASE_SERVICE_ROLE_KEY', 'test-service-key');
-  Deno.env.set('SUPABASE_URL', 'https://sb-testref.supabase.co');
-  Deno.env.set('CRON_SECRET', 'test-cron-secret');
-  const response = await handleCRMIntegrationRequest(new Request('https://edge.invalid', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-cron-secret': 'test-cron-secret' },
-    body: JSON.stringify({ action: 'roleNames' }),
-  }));
-  assertStatus(response.status, 403);
+  await withCronSecretEnv('test-cron-secret', async () => {
+    Deno.env.set('SUPABASE_SERVICE_ROLE_KEY', 'test-service-key');
+    Deno.env.set('SUPABASE_URL', 'https://sb-testref.supabase.co');
+    const response = await handleCRMIntegrationRequest(new Request('https://edge.invalid', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-cron-secret': 'test-cron-secret' },
+      body: JSON.stringify({ action: 'roleNames' }),
+    }));
+    assertStatus(response.status, 403);
+  });
 });
 
 Deno.test('sugestões: credencial de serviço não pode ler as sugestões', async () => {
@@ -799,7 +814,7 @@ Deno.test('sugestões: credencial de serviço não pode ler as sugestões', asyn
 
 Deno.test('sugestões: parâmetro extra é recusado para a leitura estreita não virar o `select` genérico', async () => {
   await withLinkEnv(async () => {
-    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_PERMISSAO_CONCEDIDA, NAMES_ROTA_CARGOS]);
+    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA, NAMES_ROTA_CARGOS]);
     try {
       const response = await handleCRMIntegrationRequest(new Request('https://stub.supabase.co/functions/v1/crm-integration', {
         method: 'POST',
@@ -836,4 +851,271 @@ Deno.test('sugestões: nome da empresa usa fantasia → CRM → razão, sem camp
   if (JSON.stringify([...nomes].sort()) !== JSON.stringify(['Só CRM', 'Só Razao'])) {
     throw new Error(`prioridade de nome falhou: ${JSON.stringify(nomes)}`);
   }
+});
+
+// ── X038 · attributesBatch: atributos comerciais do CRM 360 em lote ────────────
+//
+// O job da X038 só tem valor se a Edge (a) recusar lote inválido, (b) exigir a
+// permissão de ver contatos, (c) montar as linhas juntando o vínculo local
+// (`crm_contact_links`) com o cadastro do CRM e (d) mandar o lote para a RPC que
+// grava na projeção. Os testes abaixo exercitam o HANDLER REAL com a rede
+// dublada na fronteira, como os testes da matriz de permissões acima.
+
+const ATTR_CONTATO_A = '95000000-0000-4000-8000-00000000000a';
+const ATTR_CONTATO_B = '95000000-0000-4000-8000-00000000000b';
+
+function attributesRequest(body: Record<string, unknown>) {
+  return new Request('https://stub.supabase.co/functions/v1/crm-integration', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer token-sintetico-do-atendente', 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+const ATTR_ROTA_PERMISSAO: LinkRoute = {
+  match: '/rest/v1/rpc/user_has_permission', body: true,
+};
+const ATTR_ROTA_VINCULOS: LinkRoute = {
+  match: '/rest/v1/crm_contact_links',
+  body: [
+    { zapp_contact_id: ATTR_CONTATO_A, external_contact_id: 'crm-a' },
+    { zapp_contact_id: ATTR_CONTATO_B, external_contact_id: 'crm-b' },
+  ],
+};
+const ATTR_ROTA_CRM_CONTATOS: LinkRoute = {
+  match: '/rest/v1/contacts',
+  body: [
+    { id: 'crm-a', relationship_stage: 'cliente', relationship_score: 80, sentiment: 'positivo', source: 'indicacao' },
+    // crm-b não veio na resposta do CRM: fica fora do lote, sem zerar o que já existe
+  ],
+};
+const ATTR_ROTA_GRAVAR: LinkRoute = {
+  match: '/rest/v1/rpc/talkx_apply_contact_attributes_batch', body: 1,
+};
+
+Deno.test('X038 attributesBatch: lote inválido é recusado antes de qualquer leitura', async () => {
+  await withLinkEnv(async () => {
+    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG]);
+    try {
+      const response = await handleCRMIntegrationRequest(attributesRequest({ action: 'attributesBatch', contactIds: ['nao-e-uuid'] }));
+      assertStatus(response.status, 400);
+      const leituras = stub.seen.filter((url) => /crm_contact_links|talkx_apply/.test(url));
+      if (leituras.length > 0) throw new Error(`lote inválido não pode chegar no banco: ${leituras.join(', ')}`);
+    } finally {
+      stub.restore();
+    }
+  });
+});
+
+Deno.test('X038 attributesBatch: sem permissão de ver contatos a Edge responde 403', async () => {
+  await withLinkEnv(async () => {
+    const stub = withLinkFetch([
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG,
+      { match: '/rest/v1/rpc/user_has_permission', body: false },
+      ATTR_ROTA_VINCULOS,
+    ]);
+    try {
+      const response = await handleCRMIntegrationRequest(attributesRequest({
+        action: 'attributesBatch', contactIds: [ATTR_CONTATO_A],
+      }));
+      assertStatus(response.status, 403);
+      const leituras = stub.seen.filter((url) => /crm_contact_links|talkx_apply/.test(url));
+      if (leituras.length > 0) throw new Error(`sem permissão não pode ler vínculo nem gravar: ${leituras.join(', ')}`);
+    } finally {
+      stub.restore();
+    }
+  });
+});
+
+Deno.test('X038 attributesBatch: grava só quem o CRM devolveu, com os campos traduzidos', async () => {
+  await withLinkEnv(async () => {
+    const original = globalThis.fetch;
+    const stub = withLinkFetch([
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, ATTR_ROTA_PERMISSAO, ATTR_ROTA_VINCULOS, ATTR_ROTA_CRM_CONTATOS,
+      ATTR_ROTA_GRAVAR,
+    ]);
+    const semInterceptar = globalThis.fetch;
+    const capturado: unknown[] = [];
+    globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : (input as Request).url;
+      if (url.includes('talkx_apply_contact_attributes_batch')) capturado.push(JSON.parse(String(init?.body ?? '{}')));
+      return semInterceptar(input as RequestInfo, init);
+    }) as typeof fetch;
+    try {
+      const response = await handleCRMIntegrationRequest(attributesRequest({
+        action: 'attributesBatch', contactIds: [ATTR_CONTATO_A, ATTR_CONTATO_B],
+      }));
+      assertStatus(response.status, 200);
+      const body = await response.json() as { data?: { received: number; linked: number; updated: number } };
+      if (body.data?.linked !== 1 || body.data?.updated !== 1) {
+        throw new Error(`esperado 1 vínculo e 1 linha gravada, veio: ${JSON.stringify(body.data)}`);
+      }
+      const payload = capturado[0] as { p_rows?: Record<string, unknown>[] } | undefined;
+      const linha = payload?.p_rows?.[0] ?? {};
+      if (linha.contact_id !== ATTR_CONTATO_A || linha.relationship_stage !== 'cliente' ||
+        linha.relationship_score !== 80 || linha.lead_source !== 'indicacao') {
+        throw new Error(`linha montada errada: ${JSON.stringify(linha)}`);
+      }
+      // crm-b não existe na resposta do CRM: não pode entrar como linha vazia que apagaria dado.
+      if ((payload?.p_rows?.length ?? 0) !== 1) {
+        throw new Error(`o lote não pode inventar linha para contato sem resposta do CRM: ${JSON.stringify(payload?.p_rows)}`);
+      }
+    } finally {
+      globalThis.fetch = original;
+      stub.restore();
+    }
+  });
+});
+
+Deno.test('X038 attributesBatch: contato sem vínculo com o CRM não gera gravação', async () => {
+  await withLinkEnv(async () => {
+    const stub = withLinkFetch([
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, ATTR_ROTA_PERMISSAO,
+      { match: '/rest/v1/crm_contact_links', body: [] },
+    ]);
+    try {
+      const response = await handleCRMIntegrationRequest(attributesRequest({
+        action: 'attributesBatch', contactIds: [ATTR_CONTATO_A],
+      }));
+      assertStatus(response.status, 200);
+      const body = await response.json() as { data?: { linked: number; updated: number } };
+      if (body.data?.linked !== 0 || body.data?.updated !== 0) {
+        throw new Error(`sem vínculo nada pode ser gravado: ${JSON.stringify(body.data)}`);
+      }
+      const gravacoes = stub.seen.filter((url) => url.includes('talkx_apply_contact_attributes_batch'));
+      if (gravacoes.length > 0) throw new Error('chamou a RPC de escrita sem vínculo');
+    } finally {
+      stub.restore();
+    }
+  });
+});
+
+// X048 — sinal de disponibilidade do CRM para operadores (não-admin).
+Deno.test('availability returns only the reachable flag when the external CRM answers', async () => {
+  const result = await checkExternalAvailability(() => Promise.resolve({ data: { found: false }, error: null }));
+  if (result.external_reachable !== true) throw new Error('expected external_reachable=true');
+  if (Object.keys(result).join(',') !== 'external_reachable') throw new Error(`unexpected keys: ${Object.keys(result)}`);
+});
+
+Deno.test('availability reports false (never throws) when the external RPC returns an error', async () => {
+  const result = await checkExternalAvailability(() => Promise.resolve({ data: null, error: { code: 'PGRST301' } }));
+  if (result.external_reachable !== false) throw new Error('expected external_reachable=false');
+  if ('queue' in result) throw new Error('availability must not expose queue health');
+});
+
+Deno.test('availability reports false (never throws) when the external call rejects', async () => {
+  const result = await checkExternalAvailability(() => Promise.reject(new Error('network down')));
+  if (result.external_reachable !== false) throw new Error('expected external_reachable=false');
+});
+
+Deno.test('cron credential cannot drive the availability action', async () => {
+  await withCronSecretEnv('test-cron-secret', async () => {
+    Deno.env.set('SUPABASE_SERVICE_ROLE_KEY', 'test-service-key');
+    Deno.env.set('SUPABASE_URL', 'https://tnnnlkbymytvtqngbbqh.supabase.co');
+    const response = await handleCRMIntegrationRequest(new Request('https://edge.invalid', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-cron-secret': 'test-cron-secret' },
+      body: JSON.stringify({ action: 'availability' }),
+    }));
+    assertStatus(response.status, 403);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// X036 ? vínculo em lote ZAPP -> CRM 360 com trilha.
+//
+// A outbox só vinculava contato que já tinha trocado mensagem; contato sem
+// interação nunca era ligado (`crm_contact_links` com 0 linhas em produção) e o
+// público "clientes do CRM" não se resolvia. O lote: fila do banco -> CRM por
+// telefone -> vínculo pela RPC guardada, ou falha na trilha `talkx_crm_link_issues`.
+// ---------------------------------------------------------------------------
+
+const X036_SEM_VINCULO = '96000000-0000-4000-8000-000000000001';
+
+const X036_ROTA_PERMISSAO: LinkRoute = { match: '/rest/v1/rpc/is_admin_or_supervisor', body: true };
+const X036_ROTA_FILA: LinkRoute = {
+  match: '/rest/v1/rpc/talkx_run_crm_link_batch',
+  body: {
+    queued: 1,
+    rows: [{ contact_id: X036_SEM_VINCULO, normalized_phone: '5511988887777', phone: '+55 11 98888-7777' }],
+  },
+};
+
+function x036Request(body: Record<string, unknown>) {
+  return new Request('https://stub.supabase.co/functions/v1/crm-integration', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer token-sintetico-do-atendente', 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+Deno.test('X036 linkBatch: sem permissão de administrador a Edge responde 403 e não lê a fila', async () => {
+  await withLinkEnv(async () => {
+    const stub = withLinkFetch([
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG,
+      { match: '/rest/v1/rpc/is_admin_or_supervisor', body: false },
+    ]);
+    try {
+      const response = await handleCRMIntegrationRequest(x036Request({ action: 'linkBatch', limit: 10 }));
+      assertStatus(response.status, 403);
+      const leituras = stub.seen.filter((url) => /talkx_run_crm_link_batch|talkx_record/.test(url));
+      if (leituras.length > 0) throw new Error(`sem permissão não pode tocar a fila: ${leituras.join(', ')}`);
+    } finally {
+      stub.restore();
+    }
+  });
+});
+
+Deno.test('X036 linkBatch: lote inválido não chega ao banco', async () => {
+  await withLinkEnv(async () => {
+    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, X036_ROTA_PERMISSAO]);
+    try {
+      for (const limit of [0, 101, -1]) {
+        const response = await handleCRMIntegrationRequest(x036Request({ action: 'linkBatch', limit }));
+        assertStatus(response.status, 400);
+      }
+      const leituras = stub.seen.filter((url) => /talkx_run_crm_link_batch/.test(url));
+      if (leituras.length > 0) throw new Error(`lote inválido não pode consultar a fila: ${leituras.join(', ')}`);
+    } finally {
+      stub.restore();
+    }
+  });
+});
+
+Deno.test('X036 linkBatch: CRM com um contato gera vínculo e leva o resultado à trilha', async () => {
+  await withLinkEnv(async () => {
+    const stub = withLinkFetch([
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, X036_ROTA_PERMISSAO, X036_ROTA_FILA,
+      { match: '/rest/v1/rpc/talkx_record_crm_link_batch_result', body: { received: 1, linked: 1, issues: 0 } },
+    ]);
+    const semInterceptar = globalThis.fetch;
+    const capturado: Array<{ p_rows?: Record<string, unknown>[] }> = [];
+    // O CRM externo é outra origem: a rota do PostgREST do projeto não a cobre.
+    const externo = 'https://pgxfvjmuubtbowutlide.supabase.co/rest/v1/rpc/get_companies_by_phones_batch';
+    globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : (input as Request).url;
+      if (url.includes('talkx_record_crm_link_batch_result')) capturado.push(JSON.parse(String(init?.body ?? '{}')));
+      if (url === externo) {
+        return Promise.resolve(new Response(JSON.stringify({
+          '5511988887777': [{ externalContactId: 'crm-contato-1', companyId: 'crm-empresa-9' }],
+        }), { status: 200, headers: { 'content-type': 'application/json' } }));
+      }
+      return semInterceptar(input as RequestInfo, init);
+    }) as typeof fetch;
+    try {
+      const response = await handleCRMIntegrationRequest(x036Request({ action: 'linkBatch', limit: 10 }));
+      assertStatus(response.status, 200);
+      const linhas = capturado[0]?.p_rows ?? [];
+      if (linhas.length !== 1) throw new Error(`esperado 1 linha de resultado, veio: ${JSON.stringify(linhas)}`);
+      if (linhas[0].status !== 'linked' || linhas[0].external_contact_id !== 'crm-contato-1') {
+        throw new Error(`vínculo não foi levado ao banco: ${JSON.stringify(linhas[0])}`);
+      }
+      if (linhas[0].normalized_phone !== '5511988887777') {
+        throw new Error(`telefone normalizado perdido: ${JSON.stringify(linhas[0])}`);
+      }
+    } finally {
+      globalThis.fetch = semInterceptar;
+      stub.restore();
+    }
+  });
 });

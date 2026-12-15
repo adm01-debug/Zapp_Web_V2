@@ -60,6 +60,16 @@ export class ContactService {
   }
 
   /**
+   * Linha completa de vários contatos por id, numa única consulta (sem N+1).
+   * Usada para resolver uma seleção (ex.: mesclagem) que sobreviveu à troca de
+   * página/filtro: o selecionado pode não estar mais na lista carregada.
+   */
+  static async getByIds(ids: string[]) {
+    if (!ids.length) return { data: [] as Contact[], error: null };
+    return supabase.from('contacts').select('*').in('id', ids);
+  }
+
+  /**
    * Retorna a data da última mensagem para cada contact_id da lista.
    * Usa a RPC get_last_message_dates (GROUP BY contact_id, MAX created_at)
    * para evitar truncação pelo limit padrão do PostgREST numa query plana.
@@ -143,8 +153,31 @@ export class ContactService {
     }
 
     const authorsMap = new Map(authors.map(a => [a.id, a]));
+
+    // IA-093: o responsavel pelo compromisso pode ser outra pessoa. Busca os perfis
+    // que ainda nao vieram como autor, numa segunda consulta.
+    const ownerIds = [...new Set(
+      (data || [])
+        .map(n => (n as { promise_owner_id?: string | null }).promise_owner_id)
+        .filter((id): id is string => !!id && !authorsMap.has(id)),
+    )];
+    const ownersMap = new Map<string, { id: string; name: string | null }>();
+    if (ownerIds.length > 0) {
+      const { data: ownerRows } = await supabase
+        .from('profiles')
+        .select('id, name')
+        .in('id', ownerIds);
+      for (const row of ownerRows || []) ownersMap.set(row.id, { id: row.id, name: row.name });
+    }
+
     return (data || []).map(note => ({
       ...note,
+      ...(() => {
+        const ownerId = (note as { promise_owner_id?: string | null }).promise_owner_id;
+        if (!ownerId) return {};
+        const perfil = authorsMap.get(ownerId) ?? ownersMap.get(ownerId);
+        return { owner: perfil ? { id: perfil.id, name: perfil.name ?? null } : null };
+      })(),
       // Autor sempre definido: sem perfil correspondente, usa o mesmo placeholder
       // da V3 ("Usuário removido") em vez de deixar `author` undefined na tela.
       author: authorsMap.get(note.author_id) ?? {
@@ -159,7 +192,14 @@ export class ContactService {
     contactId: string,
     authorId: string,
     content: string,
-    options?: { category?: string; dueDate?: string | null; isPinned?: boolean },
+    options?: {
+      category?: string;
+      dueDate?: string | null;
+      isPinned?: boolean;
+      promise_status?: string;
+      promise_condition?: string | null;
+      promise_owner_id?: string | null;
+    },
   ) {
     const { data, error } = await supabase
       .from('contact_notes')
@@ -173,6 +213,11 @@ export class ContactService {
         // enviamos `is_pinned: false`: o `DEFAULT false` da coluna já cobre, e o campo
         // ausente mantém o INSERT válido antes de a coluna existir em produção.
         ...(options?.isPinned === true ? { is_pinned: true } : {}),
+        // IA-093: so manda os campos de compromisso quando vieram — mantem o INSERT
+        // valido para as outras categorias e antes da migration existir.
+        ...(options?.promise_status ? { promise_status: options.promise_status } : {}),
+        ...(options?.promise_condition !== undefined ? { promise_condition: options.promise_condition } : {}),
+        ...(options?.promise_owner_id !== undefined ? { promise_owner_id: options.promise_owner_id } : {}),
       })
       .select()
       .single();
@@ -190,7 +235,10 @@ export class ContactService {
 
    static async updateNote(
      noteId: string,
-     updates: Partial<{ content: string; is_done: boolean; is_pinned: boolean; due_date: string | null }>,
+     updates: Partial<{
+       content: string; is_done: boolean; is_pinned: boolean; due_date: string | null;
+       promise_status: string; promise_condition: string | null; promise_owner_id: string | null;
+     }>,
      ) {
      const { data, error } = await supabase.from('contact_notes').update(updates).eq('id', noteId).select().single();
      if (error) throw error;

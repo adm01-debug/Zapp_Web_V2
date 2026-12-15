@@ -27,6 +27,9 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
+    // O ChatPanel consome useConversationActions (favoritos/adiamento), que lê o
+    // usuário no efeito de montagem: sem `auth`, o mock estoura fora do teste.
+    auth: { getUser: async () => ({ data: { user: null }, error: null }) },
     storage: { from: mocks.storageFrom },
     from: () => ({
       update: () => ({ eq: () => ({ error: null }) }),

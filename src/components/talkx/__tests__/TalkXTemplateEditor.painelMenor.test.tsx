@@ -52,6 +52,9 @@ vi.mock('@/hooks/integrations/useTalkXTemplateStats', () => ({
 vi.mock('@/hooks/integrations/useTalkX', () => ({
   useTalkX: () => ({ campaigns: [] }),
 }));
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: () => ({ isAdmin: true, isSupervisor: false }),
+}));
 
 import { TalkXTemplateEditor } from '../TalkXTemplateEditor';
 

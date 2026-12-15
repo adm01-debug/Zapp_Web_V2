@@ -48,7 +48,7 @@ vi.mock('@/hooks/chat/useConversationActions', () => ({
   }),
 }));
 
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: () => ({ createAndGetId: vi.fn() }),
   tomorrowAtNine: () => new Date('2026-10-06T09:00:00.000Z'),
 }));

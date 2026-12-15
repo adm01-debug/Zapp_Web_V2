@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, fireEvent, within, cleanup } from '@testing-library/react';
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query';
 import { NotesTab } from '../NotesTab';
 import type { ContactNote } from '@/hooks/crm/useContactNotes';
@@ -12,6 +12,7 @@ const mockDeleteNote = vi.fn();
 const mockToggleNoteDone = vi.fn();
 const mockCreateTask = vi.fn();
 const mockOnTabChange = vi.fn();
+const mockBanner = vi.fn((_props: { contactId: string; promessasRegistradas: string[] }) => null);
 
 vi.mock('@/hooks/crm/useContactNotes', async () => {
   const actual = await vi.importActual<typeof import('@/hooks/crm/useContactNotes')>('@/hooks/crm/useContactNotes');
@@ -20,11 +21,15 @@ vi.mock('@/hooks/crm/useContactNotes', async () => {
 // A aba Notas lê tarefas de useMyWorkItems (hook unificado). Mockar o hook antigo
 // (@/hooks/chat/useConversationTasks) não tem efeito: o hook real rodava e estourava
 // "useAuth must be used within an AuthProvider" nos 6 testes.
-vi.mock('@/hooks/tasks/useMyWorkItems', () => ({
+vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
   useMyWorkItems: (...args: unknown[]) => mockUseMyWorkItems(...args),
 }));
 vi.mock('@/hooks/crm/useContactSummaryNote', () => ({
   useContactSummaryNote: (...args: unknown[]) => mockUseContactSummaryNote(...args),
+}));
+
+vi.mock('@/components/inbox/contact-details/ImportarPromessasBanner', () => ({
+  ImportarPromessasBanner: (props: { contactId: string; promessasRegistradas: string[] }) => mockBanner(props),
 }));
 
 const NOTES: ContactNote[] = [
@@ -32,9 +37,14 @@ const NOTES: ContactNote[] = [
   { id: 'n2', contact_id: 'c1', author_id: 'me', content: '[Preço] acha caro', category: 'objection', is_done: false, due_date: null, created_at: '2026-09-02T10:00:00Z', updated_at: '2026-09-02T10:00:00Z' },
 ];
 
-function renderTab(notes: ContactNote[] = NOTES, openTasks: Array<{ id: string; title: string; due_date: string | null }> = []) {
+function renderTab(
+  notes: ContactNote[] = NOTES,
+  openTasks: Array<{ id: string; title: string; due_date: string | null }> = [],
+  estado: { isLoading?: boolean; error?: Error | null } = {},
+) {
   mockUseContactNotes.mockReturnValue({
     allNotes: notes, addNote: mockAddNote, deleteNote: mockDeleteNote, toggleNoteDone: mockToggleNoteDone, currentProfileId: 'me',
+    ...estado, refetch: vi.fn(),
   });
   mockUseMyWorkItems.mockReturnValue({
     byDue: { overdue: openTasks, today: [], tomorrow: [], upcoming: [], noDue: [], done7d: [], doneOlder: [] },
@@ -56,6 +66,20 @@ describe('NotesTab', () => {
   it('mostra a nota na categoria correta', () => {
     renderTab();
     expect(screen.getByText('nota qualquer')).toBeInTheDocument();
+  });
+
+  it('entrega ao banner de importação o contato e os textos das promessas já registradas (IA-093)', () => {
+    const promise: ContactNote = { id: 'n9', contact_id: 'c1', author_id: 'me', content: 'Enviar catálogo', category: 'promise', is_done: false, due_date: null, created_at: '2026-09-03T10:00:00Z', updated_at: '2026-09-03T10:00:00Z' };
+    renderTab([...NOTES, promise]);
+    expect(mockBanner).toHaveBeenCalledWith({ contactId: 'c1', promessasRegistradas: ['Enviar catálogo'] });
+  });
+
+  it('não monta o banner de importação enquanto as notas carregam nem quando a leitura falhou', () => {
+    renderTab([], [], { isLoading: true });
+    expect(mockBanner).not.toHaveBeenCalled();
+    cleanup();
+    renderTab([], [], { error: new Error('falhou') });
+    expect(mockBanner).not.toHaveBeenCalled();
   });
 
   it('extrai a tag entre colchetes de uma objeção', () => {
@@ -94,6 +118,48 @@ describe('NotesTab', () => {
     renderTab([promise]);
 
     expect(screen.getByText('30/09/2026')).toBeTruthy();
+  });
+
+  describe('promessa: quem prometeu e situação (IA-093)', () => {
+    const base: ContactNote = { id: 'p1', contact_id: 'c1', author_id: 'me', content: 'Enviar amostra', category: 'promise', is_done: false, due_date: null, created_at: '2026-09-03T10:00:00Z', updated_at: '2026-09-03T10:00:00Z' };
+
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 9, 15, 12, 0));
+    });
+    afterEach(() => vi.useRealTimers());
+
+    it('mostra quem prometeu', () => {
+      renderTab([{ ...base, author: { id: 'me', name: 'Ana', avatar_url: null } }]);
+      expect(screen.getByText('Por: Ana')).toBeInTheDocument();
+    });
+
+    it("author ausente mostra 'Você' (fallback)", () => {
+      renderTab([base]);
+      expect(screen.getByText('Por: Você')).toBeInTheDocument();
+    });
+
+    it('promessa aberta com prazo passado mostra "Vencida" sem misturar com a data', () => {
+      renderTab([{ ...base, due_date: '2026-10-10T00:00:00.000Z' }]);
+      expect(screen.getByText('Vencida')).toBeInTheDocument();
+      expect(screen.getByText('10/10/2026')).toBeInTheDocument();
+    });
+
+    it('promessa concluída com prazo passado não mostra "Vencida"', () => {
+      renderTab([{ ...base, is_done: true, due_date: '2026-10-10T00:00:00.000Z' }]);
+      expect(screen.queryByText('Vencida')).not.toBeInTheDocument();
+    });
+
+    it('prazo hoje (data sem hora) ainda não está vencido', () => {
+      renderTab([{ ...base, due_date: '2026-10-15T00:00:00.000Z' }]);
+      expect(screen.getByText('15/10/2026')).toBeInTheDocument();
+      expect(screen.queryByText('Vencida')).not.toBeInTheDocument();
+    });
+
+    it('promessa sem prazo não mostra "Vencida"', () => {
+      renderTab([base]);
+      expect(screen.queryByText('Vencida')).not.toBeInTheDocument();
+    });
   });
 
   it('sem tarefas abertas mostra o resumo honesto (sem lista duplicada)', () => {

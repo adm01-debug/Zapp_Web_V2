@@ -4,8 +4,8 @@ Ler quando for confirmar um deploy, mexer em env vars do Vercel, domínio ou dep
 
 | O que | Valor |
 |---|---|
-| Projeto | `zapp_web_v2` (ID `prj_…`: Vercel → Settings → General, ou `mcp__Vercel__list_projects`) |
-| Team | `juca1` (ID `team_…`: Vercel → Team Settings, ou `mcp__Vercel__list_teams`) |
+| Projeto | `zapp_web_v2` — ID `prj_J4wb8egzz8iL1CJnSOXJDtqnbvRp` (confirmado com `vercel project inspect zapp_web_v2`) |
+| Team | `tipromos-projects` (`team_RYtxTa2SnebW6ylLtaurvM2K`, plano Hobby) — `zapp_web_v2` ficou preso aqui em 09/12 (transferência pendente na Vercel); `zapp_web_v3` e o legado `zapp-web` já estão em `promo-brindes-2027` |
 | Alias de projeto V2 | `https://zapp-web-v2.vercel.app` (é o `FALLBACK_ORIGIN` em `supabase/functions/_shared/cors-origins.ts`) |
 | Domínio principal | `https://zappweb.app.br` serve a **V3**, não este projeto (`/version.json` lá expõe contrato V3 com `gitSha`/`releaseId`; o alias acima expõe o contrato V2 com `buildId` igual ao SHA da `main`). O workflow `front-release-targets.yml` monitora as duas trilhas separadamente. |
 | Preview URL pattern | `https://zappwebv2-{hash}-juca1.vercel.app` |
@@ -13,6 +13,7 @@ Ler quando for confirmar um deploy, mexer em env vars do Vercel, domínio ou dep
 | Framework / build / output | Vite + React · `bun run build` · `dist/` · Node 24.x |
 | Ignorar build | `sh scripts/vercel/ignore-build.sh` |
 | MCP Vercel | ferramentas `mcp__Vercel__*` — escrita = ação de produção |
+| CLI Vercel | `vercel` (v59) autenticada como `tipromo`; use `--scope tipromos-projects`. `vercel whoami` confirma sem abrir login |
 | Projeto legado | `zapp-web` (outro `prj_…`, listado no mesmo team) ainda existe; **não é o projeto atual** |
 
 ## Deploy, env vars e pendências
@@ -38,9 +39,46 @@ superado pela regra acima (deploy automático no push da `main`).
 - Baseline de vars esperadas: `scripts/ci/vercel-env-baseline.json`; snapshot "antes":
   `docs/audits/vercel-snapshot-2026-10-18-antes.json`.
 
+### Conta bloqueada por fatura (estado de 2026-12-08)
+
+`vercel deploy --prod` falha com `Your team has an overdue balance. Please add a valid payment method to reactivate your account.`
+e o check `Vercel` das PRs reporta `Account is blocked.` Não é restrição de segurança nem problema de código: a team `tipromos-projects`
+está com fatura em atraso. Enquanto isso durar, merge em `main` **não** gera deploy e o front fica preso no último build
+(em 2026-12-08 estava em `0fa5432b86`, de 07/12). O `front-release-targets.yml` acusa exatamente essa defasagem — o
+vermelho dele é sintoma, não regressão. Destrava em https://vercel.com/teams/tipromos-projects/settings/billing; depois do pagamento,
+`vercel deploy --prod` a partir do clone no commit da `main` recoloca o front no ar.
+
 ### Pendências de Vercel (dependem de ação no dashboard)
 
 1. Redirect: apex canônico, `www` → apex.
 2. Remover 17 vars de integração morta + 5 chaves de servidor + `VITE_*` não lidas.
 3. Pausar e apagar o projeto legado `zapp-web`.
 4. Trocar `FALLBACK_ORIGIN` para o domínio próprio 7 dias depois do DNS estabilizar.
+
+### Diagnóstico de `DEPLOYMENT_PAUSED` (14/12/2026)
+
+Sintoma: `https://zapp-web-v2.vercel.app/` e `/version.json` respondem **HTTP 503**, e o workflow
+`front-release-targets.yml` reprova em toda `main` com `version.json HTTP 503`.
+
+Causa medida, não deduzida — o cabeçalho da resposta diz qual é o motivo:
+
+```
+$ curl -sD - -o /dev/null https://zapp-web-v2.vercel.app/version.json
+HTTP/2 503
+server: Vercel
+x-vercel-error: DEPLOYMENT_PAUSED
+```
+
+Corpo: `The deployment is currently unavailable` / `DEPLOYMENT_PAUSED`.
+
+`DEPLOYMENT_PAUSED` é pausa do **time** na Vercel (`tipromos-projects`, plano Hobby), não erro de
+código e não erro do build. Por isso:
+
+- nenhuma PR consegue deixar o check `Vercel` verde — não existe correção de código para isso;
+- a `main` serve código velho por mais que mergeie;
+- `front-release-targets` fica vermelho em todo push, o que dispara o `notifica-falha-main`.
+
+**O que destrava:** ação na conta Vercel (retomar o deploy pausado / ajustar o limite do plano), feita
+pelo dono. Não há token Vercel nas credenciais do projeto, então não dá para resolver por API daqui.
+Enquanto isso, todo PR sai com `Vercel` vermelho herdado: ele não é requisito de merge e não deve ser
+tratado como regressão da PR.

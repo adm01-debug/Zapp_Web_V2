@@ -29,10 +29,26 @@ export interface GetSipCallerClient {
   };
 }
 
+/** Credencial SIP própria do atendente (RPC `get_voip_profile_credentials`, só service_role). */
+export interface SipCredential { ramal: string; sip_password: string }
+
 export interface GetSipPasswordDeps {
   enforceRateLimit?: (key: string, maxRequests: number, windowMs: number) => PromiseLike<{ allowed: boolean }>;
   client?: GetSipCallerClient;
   requireAuthFn?: (req: Request) => Promise<{ userId: string } | Response>;
+  /** Busca a credencial do atendente no Vault. 0 linhas = sem credencial (usa a linha compartilhada).
+   *  Lança em erro da RPC. Padrão: client service_role + `get_voip_profile_credentials`. */
+  credentialsFn?: (profileId: string) => Promise<SipCredential | null>;
+}
+
+// Lê public.voip_profile_credentials pela RPC (a tabela não tem grant: só as RPCs SECURITY DEFINER a alcançam).
+async function fetchProfileCredential(profileId: string): Promise<SipCredential | null> {
+  const admin = createClient(requireEnv('SUPABASE_URL'), requireEnv('SUPABASE_SERVICE_ROLE_KEY'));
+  const { data, error } = await admin.rpc('get_voip_profile_credentials', { p_profile_id: profileId });
+  if (error) throw new Error(error.message);
+  const row = (Array.isArray(data) ? data[0] : data) as Partial<SipCredential> | null | undefined;
+  if (!row || typeof row.ramal !== 'string' || typeof row.sip_password !== 'string' || !row.ramal || !row.sip_password) return null;
+  return { ramal: row.ramal, sip_password: row.sip_password };
 }
 
 export async function handleGetSipPassword(req: Request, deps: GetSipPasswordDeps = {}): Promise<Response> {
@@ -68,6 +84,24 @@ export async function handleGetSipPassword(req: Request, deps: GetSipPasswordDep
     // comprometida mesmo distribuindo requests entre IPs/isolates.
     const userRl = await rateLimit(`sip-pwd:user:${userId}`, 10, 60_000);
     if (!userRl.allowed) return errorResponse("Rate limit exceeded", 429, req);
+
+    // Ramal próprio (Vault): cada atendente tem a sua senha, então duas sessões
+    // não se derrubam. Sem credencial cadastrada (ou perfil inexistente — mesma
+    // resposta, sem oráculo) cai na linha compartilhada abaixo. A senha nunca vai
+    // para o log: só o profileId e a mensagem de erro da RPC.
+    let own: SipCredential | null;
+    try {
+      own = await (deps.credentialsFn ?? fetchProfileCredential)(profile.id);
+    } catch (credError) {
+      log.error('Falha ao ler credencial SIP do atendente', { profileId: profile.id, error: credError instanceof Error ? credError.message : 'unknown' });
+      log.done(503);
+      return jsonResponse({ error: 'Credencial SIP indisponível', code: 'SIP_CREDENTIAL_ERROR' }, 503, req);
+    }
+    if (own) {
+      const { server, wsPort } = provisionamentoSip();
+      log.done(200);
+      return jsonResponse({ server, user: own.ramal, wsPort, password: own.sip_password, profileId: profile.id }, 200, req);
+    }
 
     // Secret ausente é erro de configuração, não falha de runtime: responde 503
     // com código estável em vez de estourar 500 genérico (requireEnv lançava).

@@ -1,45 +1,63 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
-import { Loader2, CheckCircle2, XCircle, RefreshCw, Users, Briefcase, Phone } from 'lucide-react';
+import { parseEdgeError } from '@/lib/invokeEdge';
+import { Loader2, RefreshCw, Users, Briefcase, Phone } from 'lucide-react';
 import { useBitrixApi } from '@/hooks/integrations/useBitrixApi';
 
+const FALHA_CONEXAO = 'Falha na conexão com Bitrix24';
+
+/**
+ * A URL do webhook do Bitrix24 é o segredo `BITRIX_WEBHOOK_URL` da edge
+ * `bitrix-api`: a tela não grava configuração. Antes ela pedia URL e domínio que
+ * ficavam só no estado local e eram ignorados, e o teste validava o segredo do
+ * servidor — o admin achava que tinha configurado e não tinha.
+ */
+function mensagemDeFalha(message: string): string {
+  if (message === 'Forbidden') return 'Apenas administradores ou supervisores podem testar a conexão.';
+  if (message === 'Unauthorized') return 'Sessão expirada. Entre de novo para testar a conexão.';
+  return message;
+}
+
 export function BitrixIntegrationView() {
-  const [webhookUrl, setWebhookUrl] = useState('');
-  const [domain, setDomain] = useState('');
   const [testing, setTesting] = useState(false);
   const [connectionStatus, setConnectionStatus] = useState<'idle' | 'connected' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const { syncContactsFromBitrix, loading: syncLoading } = useBitrixApi();
 
-  const handleTestConnection = async () => {
-    if (!webhookUrl) {
-      toast.error('Informe a URL do Webhook');
-      return;
-    }
+  const falhar = (message: string) => {
+    const texto = mensagemDeFalha(message);
+    setConnectionStatus('error');
+    setErrorMessage(texto);
+    toast.error(texto);
+  };
 
+  const handleTestConnection = async () => {
     setTesting(true);
     setConnectionStatus('idle');
+    setErrorMessage(null);
 
     try {
       const { data, error } = await supabase.functions.invoke('bitrix-api', {
         body: { action: 'list', entityType: 'lead', filters: { LIMIT: 1 } }
       });
 
-      if (error || data?.error) {
-        setConnectionStatus('error');
-        toast.error('Falha na conexão com Bitrix24');
+      // Com status não-2xx o SDK devolve data=null e uma mensagem genérica: o texto
+      // da edge (ex.: segredo não configurado) só vem lendo o corpo do erro.
+      if (error) {
+        const parsed = await parseEdgeError(error, FALHA_CONEXAO);
+        falhar(parsed.message || FALHA_CONEXAO);
+      } else if (data?.error) {
+        falhar(typeof data.error === 'string' ? data.error : FALHA_CONEXAO);
       } else {
         setConnectionStatus('connected');
         toast.success('Conexão com Bitrix24 estabelecida!');
       }
     } catch {
-      setConnectionStatus('error');
-      toast.error('Erro ao testar conexão');
+      falhar('Erro ao testar conexão');
     } finally {
       setTesting(false);
     }
@@ -68,34 +86,19 @@ export function BitrixIntegrationView() {
       {/* Configuração */}
       <Card className="border-secondary/30">
         <CardHeader>
-          <CardTitle className="text-base">Configuração do Webhook</CardTitle>
+          <CardTitle className="text-base">Configuração no servidor</CardTitle>
           <CardDescription className="text-xs">
-            Configure a URL do webhook do Bitrix24. Acesse Bitrix24 → Aplicativos → Webhooks → Webhook de entrada para obter a URL.
+            A URL do webhook do Bitrix24 fica guardada com segurança no servidor e é cadastrada pelo administrador do sistema. O botão abaixo verifica essa configuração.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="webhook-url">URL do Webhook</Label>
-            <Input
-              id="webhook-url"
-              placeholder="https://seudominio.bitrix24.com.br/rest/1/xxxxxxxxxxxxxxx/"
-              value={webhookUrl}
-              onChange={(e) => setWebhookUrl(e.target.value)}
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="domain">Domínio Bitrix24</Label>
-            <Input
-              id="domain"
-              placeholder="seudominio.bitrix24.com.br"
-              value={domain}
-              onChange={(e) => setDomain(e.target.value)}
-            />
-          </div>
-          <Button onClick={handleTestConnection} disabled={testing || !webhookUrl}>
+          <Button onClick={handleTestConnection} disabled={testing}>
             {testing ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <RefreshCw className="w-4 h-4 mr-2" />}
             Testar Conexão
           </Button>
+          {errorMessage && (
+            <p role="alert" className="text-sm text-destructive">{errorMessage}</p>
+          )}
         </CardContent>
       </Card>
 
@@ -123,8 +126,8 @@ export function BitrixIntegrationView() {
             <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/30">
               <Briefcase className="w-5 h-5 text-primary mt-0.5" />
               <div>
-                <p className="text-sm font-medium">Sincronização</p>
-                <p className="text-xs text-muted-foreground">Sync bidirecional de dados</p>
+                <p className="text-sm font-medium">Importar contatos</p>
+                <p className="text-xs text-muted-foreground">Importar contatos do Bitrix24</p>
               </div>
             </div>
           </div>

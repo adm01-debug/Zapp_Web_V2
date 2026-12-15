@@ -44,6 +44,10 @@ export const SECRETS_EXIGIDOS = [
   'EVOLUTION_API_KEY',
   'EVOLUTION_INSTANCE_TOKEN',
   'RESEND_API_KEY',
+  // BLOQUEANTE: sem este nome o talkx-link responde 503 no GET (clique) e no POST
+  // (conversao), entao {{link}} nunca vira URL rastreavel. Medido em 2026-12-05 como
+  // AUSENTE em producao (docs/talkx/recovery/evidence/X023/preflight-2026-12-05.json).
+  'TALKX_CONVERT_SECRET',
   'TALKX_LINK_IP_SALT',
   'TALKX_LINK_BASE_URL',
 ];

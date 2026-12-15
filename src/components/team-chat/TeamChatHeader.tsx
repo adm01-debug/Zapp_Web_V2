@@ -33,6 +33,7 @@ import {
   Volume2,
   Pencil,
   LogOut,
+  Paperclip,
 } from 'lucide-react';
 
 const SPEED_OPTIONS = [0.75, 1.0, 1.25, 1.5] as const;
@@ -44,6 +45,8 @@ interface TeamChatHeaderProps {
   speed: number;
   showSearch: boolean;
   showStats?: boolean;
+  showPerformance?: boolean;
+  showFiles?: boolean;
   isMuted?: boolean;
   canTransfer?: boolean;
   /** Move a conversa de departamento (RPC guardada). Vem de `useTeamChatPanel`. */
@@ -51,15 +54,22 @@ interface TeamChatHeaderProps {
   isGroupCreator?: boolean;
   onBack: () => void;
   onToggleDetails?: () => void;
-  onToggleSearch: () => void;
+  onToggleSearch?: () => void;
   onToggleStats?: () => void;
-  onAddMembers: () => void;
+  onTogglePerformance?: () => void;
+  onToggleFiles?: () => void;
+  onAddMembers?: () => void;
   onVoiceChange: (voiceId: string) => void;
   onSpeedChange: (speed: number) => void;
   onToggleMute?: () => void;
   onTransfer?: () => void;
   onRenameGroup?: () => void;
   onLeaveGroup?: () => void;
+  /** Fixar/arquivar da membership do usuário; sem callback o item não aparece. */
+  pinned?: boolean;
+  archived?: boolean;
+  onTogglePin?: () => void;
+  onToggleArchive?: () => void;
 }
 
 export function TeamChatHeader({
@@ -69,6 +79,8 @@ export function TeamChatHeader({
   speed,
   showSearch,
   showStats,
+  showPerformance,
+  showFiles,
   isMuted,
   canTransfer,
   canTransferDepartment,
@@ -77,6 +89,8 @@ export function TeamChatHeader({
   onToggleDetails,
   onToggleSearch,
   onToggleStats,
+  onTogglePerformance,
+  onToggleFiles,
   onAddMembers,
   onVoiceChange: _onVoiceChange,
   onSpeedChange,
@@ -84,6 +98,10 @@ export function TeamChatHeader({
   onTransfer,
   onRenameGroup,
   onLeaveGroup,
+  pinned,
+  archived,
+  onTogglePin,
+  onToggleArchive,
 }: TeamChatHeaderProps) {
   const isGroup = conversation.type === 'group';
   // O diálogo fica montado com o cabeçalho para sobreviver ao erro do banco
@@ -113,6 +131,7 @@ export function TeamChatHeader({
       </div>
 
       <div className="flex items-center gap-0.5">
+        {onToggleSearch && (
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
@@ -129,6 +148,7 @@ export function TeamChatHeader({
           </TooltipTrigger>
           <TooltipContent side="bottom">Buscar mensagens (⌘K)</TooltipContent>
         </Tooltip>
+        )}
 
         {onToggleStats !== undefined && (
           <Tooltip>
@@ -149,23 +169,45 @@ export function TeamChatHeader({
           </Tooltip>
         )}
 
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="w-9 h-9 text-muted-foreground/40 cursor-not-allowed"
-              disabled
-              aria-label="Performance (em breve)"
-            >
-              <Activity className="w-[18px] h-[18px]" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom">Performance (em breve)</TooltipContent>
-        </Tooltip>
+        {onToggleFiles !== undefined && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className={cn('w-9 h-9 text-muted-foreground hover:text-foreground hover:bg-muted', showFiles && 'text-primary bg-primary/10')}
+                onClick={onToggleFiles}
+                aria-label={showFiles ? 'Fechar arquivos da equipe' : 'Ver arquivos da equipe'}
+                aria-pressed={showFiles}
+              >
+                <Paperclip className="w-[18px] h-[18px]" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">Arquivos</TooltipContent>
+          </Tooltip>
+        )}
 
-        {isGroup && (
+        {onTogglePerformance && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className={cn('w-9 h-9 text-muted-foreground hover:text-foreground hover:bg-muted', showPerformance && 'text-primary bg-primary/10')}
+                onClick={onTogglePerformance}
+                aria-label={showPerformance ? 'Fechar performance' : 'Ver performance'}
+                aria-pressed={showPerformance}
+              >
+                <Activity className="w-[18px] h-[18px]" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">Performance</TooltipContent>
+          </Tooltip>
+        )}
+
+        {isGroup && onAddMembers && (
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
@@ -229,10 +271,10 @@ export function TeamChatHeader({
                 )}
               </DropdownMenuItem>
             )}
-            {canTransfer && onTransfer && (
+            {isGroup && canTransfer && onTransfer && (
               <DropdownMenuItem onClick={onTransfer}>
                 <ArrowLeftRight className="w-4 h-4 mr-2" />
-                Transferir departamento
+                Transferir propriedade
               </DropdownMenuItem>
             )}
             {canTransferDepartment && (
@@ -247,7 +289,8 @@ export function TeamChatHeader({
                 Renomear grupo
               </DropdownMenuItem>
             )}
-            {isGroup && !isGroupCreator && onLeaveGroup && (
+            {/* leave_team_group promove outro dono quando sai o último: o criador também sai. */}
+            {isGroup && onLeaveGroup && (
               <DropdownMenuItem onClick={onLeaveGroup} className="text-destructive focus:text-destructive">
                 <LogOut className="w-4 h-4 mr-2" />
                 Sair do grupo
@@ -277,15 +320,19 @@ export function TeamChatHeader({
                 </button>
               ))}
             </div>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem disabled className="opacity-50">
-              <Pin className="w-4 h-4 mr-2" />
-              Fixar conversa
-            </DropdownMenuItem>
-            <DropdownMenuItem disabled className="opacity-50">
-              <Archive className="w-4 h-4 mr-2" />
-              Arquivar
-            </DropdownMenuItem>
+            {(onTogglePin || onToggleArchive) && <DropdownMenuSeparator />}
+            {onTogglePin && (
+              <DropdownMenuItem onClick={onTogglePin}>
+                <Pin className="w-4 h-4 mr-2" />
+                {pinned ? 'Desafixar conversa' : 'Fixar conversa'}
+              </DropdownMenuItem>
+            )}
+            {onToggleArchive && (
+              <DropdownMenuItem onClick={onToggleArchive}>
+                <Archive className="w-4 h-4 mr-2" />
+                {archived ? 'Desarquivar' : 'Arquivar'}
+              </DropdownMenuItem>
+            )}
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

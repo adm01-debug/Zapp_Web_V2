@@ -1,6 +1,7 @@
 import { Clock, Filter, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { KpiDictionaryDialog } from './KpiDictionaryDialog';
 
 interface DashboardToolbarProps {
   onRefresh?: () => void;
@@ -20,6 +21,7 @@ export function DashboardToolbar({ onRefresh, onFilter, isLoading, lastUpdated }
       </div>
 
       <div className="flex items-center gap-2">
+        <KpiDictionaryDialog />
         {onFilter && (
           <Button variant="outline" size="sm" onClick={onFilter} className="gap-2" aria-label="Filtrar">
             <Filter className="w-4 h-4" />

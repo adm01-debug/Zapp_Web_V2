@@ -10,6 +10,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { QUEUE_DISTRIBUTIONS, type QueueDistribution } from './queueDistribution';
 // Paleta do seletor de cor da fila (tokens do `tokens.css`): vive em `queueColors.ts`
 // para o `EditQueueDialog` usar a MESMA lista sem depender deste módulo — as telas
 // de teste mockam este diálogo inteiro.
@@ -18,7 +20,7 @@ import { QUEUE_COLORS } from './queueColors';
 interface CreateQueueDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onSubmit: (queue: { name: string; description: string; color: string }) => void;
+  onSubmit: (queue: { name: string; description: string; color: string; distribution: QueueDistribution }) => void;
 }
 
 
@@ -26,6 +28,7 @@ export function CreateQueueDialog({ open, onOpenChange, onSubmit }: CreateQueueD
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [color, setColor] = useState(QUEUE_COLORS[0]);
+  const [distribution, setDistribution] = useState<QueueDistribution>('least_busy');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -34,10 +37,11 @@ export function CreateQueueDialog({ open, onOpenChange, onSubmit }: CreateQueueD
 
     setLoading(true);
     try {
-      await onSubmit({ name, description, color });
+      await onSubmit({ name, description, color, distribution });
       setName('');
       setDescription('');
       setColor(QUEUE_COLORS[0]);
+      setDistribution('least_busy');
       onOpenChange(false);
     } finally {
       setLoading(false);
@@ -73,6 +77,26 @@ export function CreateQueueDialog({ open, onOpenChange, onSubmit }: CreateQueueD
               className="bg-muted/20 border-border/30 resize-none"
               rows={3}
             />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="create-queue-distribution" className="text-foreground">Método de distribuição</Label>
+            <Select
+              value={distribution}
+              onValueChange={(v) => setDistribution(QUEUE_DISTRIBUTIONS.find((d) => d.value === v)?.value ?? 'least_busy')}
+            >
+              <SelectTrigger id="create-queue-distribution" className="bg-muted/20 border-border/30">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {QUEUE_DISTRIBUTIONS.map((d) => (
+                  <SelectItem key={d.value} value={d.value}>{d.label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground">
+              {QUEUE_DISTRIBUTIONS.find((d) => d.value === distribution)?.help}
+            </p>
           </div>
 
           <div className="space-y-2">

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
@@ -9,6 +10,8 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { useAgents } from '@/hooks/crm/useAgents';
 import { useAuth } from '@/hooks/auth/useAuth';
+import { useConversationMemory } from '@/hooks/crm/useConversationMemory';
+import { buildHandoffBriefing } from './handoffBriefing';
 
 /** Resultado de um handoff: a atribuição sempre ocorreu quando o callback
  * resolve; `noteSaved=false` sinaliza sucesso PARCIAL (a nota interna não
@@ -25,15 +28,23 @@ interface HandoffDialogProps {
    * `trg_prevent_contact_assignee_hijack` só permite atribuir para o próprio
    * usuário — a lista precisa refletir isso, como no `TransferDialog`. */
   queueId?: string | null;
-  onHandoff: (agentId: string, comment: string) => Promise<HandoffResult>;
+  /** `briefing` só vem quando o atendente manteve "Anexar briefing à nota". */
+  onHandoff: (agentId: string, comment: string, briefing?: string) => Promise<HandoffResult>;
 }
 
-// `contactId` continua no contrato do componente (o chamador o informa), mas o
-// diálogo não lê dado de contato: quem resolve o destino é o `onHandoff`.
-export function HandoffDialog({ open, onOpenChange, queueId, onHandoff }: HandoffDialogProps) {
+// `contactId` alimenta só o briefing automático (memória da conversa, IA-100);
+// quem resolve o destino da transferência é o `onHandoff`.
+export function HandoffDialog({ open, onOpenChange, contactId, queueId, onHandoff }: HandoffDialogProps) {
   const [selectedAgent, setSelectedAgent] = useState<string | null>(null);
   const [comment, setComment] = useState('');
+  const [attachBriefing, setAttachBriefing] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Só consulta com o diálogo aberto: ele fica montado no painel do contato e
+  // não deve ler `conversation_memory` a cada abertura do painel. O hook sai
+  // cedo com id vazio e reconsulta quando o id volta (cada abertura).
+  const { memory, status: memoryStatus, recarregar: reloadMemory } = useConversationMemory(open ? contactId : '');
+  const briefing = memoryStatus === 'ok' ? buildHandoffBriefing(memory) : null;
 
   // Mesma fonte e mesmo filtro do TransferDialog: presença real
   // (online/ausente) e, para contato SEM fila, só você mesmo (decisão de
@@ -53,10 +64,13 @@ export function HandoffDialog({ open, onOpenChange, queueId, onHandoff }: Handof
     if (!selectedAgent) return;
     setIsSubmitting(true);
     try {
-      const result = await onHandoff(selectedAgent, comment);
+      const result = attachBriefing && briefing
+        ? await onHandoff(selectedAgent, comment, briefing)
+        : await onHandoff(selectedAgent, comment);
       onOpenChange(false);
       setSelectedAgent(null);
       setComment('');
+      setAttachBriefing(true);
       if (result.noteSaved) {
         toast.success('Conversa transferida com sucesso!');
       } else {
@@ -129,6 +143,41 @@ export function HandoffDialog({ open, onOpenChange, queueId, onHandoff }: Handof
                 )}
               </div>
             </ScrollArea>
+          </div>
+          <div className="space-y-2">
+            <p className="text-sm font-medium">Briefing automático</p>
+            {memoryStatus === 'loading' ? (
+              <div className="flex items-center gap-2" role="status" aria-live="polite">
+                <Loader2 className="w-4 h-4 motion-safe:animate-spin text-muted-foreground" aria-hidden="true" />
+                <span className="text-xs text-muted-foreground">Carregando memória da conversa…</span>
+              </div>
+            ) : memoryStatus === 'error' ? (
+              <div role="alert" className="flex items-center justify-between gap-2">
+                <p className="text-xs text-destructive">Não foi possível carregar a memória da conversa.</p>
+                <Button variant="outline" size="sm" onClick={reloadMemory}>
+                  Tentar novamente
+                </Button>
+              </div>
+            ) : !briefing ? (
+              <p className="text-xs text-muted-foreground">Sem memória registrada para este contato.</p>
+            ) : (
+              <>
+                <pre
+                  data-testid="handoff-briefing"
+                  className="max-h-32 overflow-y-auto whitespace-pre-wrap rounded-lg border bg-muted/40 p-2 text-xs font-sans"
+                >
+                  {briefing}
+                </pre>
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    id="handoff-attach-briefing"
+                    checked={attachBriefing}
+                    onCheckedChange={(checked) => setAttachBriefing(checked === true)}
+                  />
+                  <label htmlFor="handoff-attach-briefing" className="text-xs">Anexar briefing à nota</label>
+                </div>
+              </>
+            )}
           </div>
           <div className="space-y-2">
             <label htmlFor="handoff-comment" className="text-sm font-medium">Comentário (opcional)</label>

@@ -116,6 +116,12 @@ vi.mock('@/components/security/MfaAdminNudge', () => ({ MfaAdminNudge: () => nul
 vi.mock('@/components/performance/HotRoutePrefetcher', () => ({
   HotRoutePrefetcher: () => null,
 }));
+// E43: o sincronizador de flavor da Evolution roda uma query e não desenha nada.
+// No app real ele fica dentro do `QueryClientProvider`; este dublê entrega o
+// mesmo comportamento (nada na tela) sem depender do provider.
+vi.mock('@/components/evolution/EvolutionFlavorSync', () => ({
+  EvolutionFlavorSync: () => null,
+}));
 
 // O ponto que RECEBE a view — é aqui que a regressão é observada. O dublê
 // publica `currentView` no DOM para a asserção ler o que o shell de verdade

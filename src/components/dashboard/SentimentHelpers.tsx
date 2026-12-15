@@ -11,6 +11,7 @@ import { ptBR } from 'date-fns/locale';
 // refresh (react-refresh/only-export-components). Este arquivo fica com os
 // componentes e segue reexportando o tipo `SentimentData` que já era daqui.
 export type { SentimentData } from '@/hooks/dashboard/useSentimentTrend';
+import type { SentimentStats } from './sentimentStats';
 
 export function SentimentIcon({ score }: { score: number }) {
   if (score >= 0.3) return <Smile className="w-5 h-5 text-success" />;
@@ -48,7 +49,7 @@ export function TrendIndicator({ current, previous }: { current: number; previou
   );
 }
 
-export function SentimentStatsCards({ stats }: { stats: { avgScore: number; totalAlerts: number; avgPositive: number; avgNegative: number; recentAvg: number; previousAvg: number } }) {
+export function SentimentStatsCards({ stats }: { stats: SentimentStats }) {
   return (
     <div className="grid grid-cols-4 gap-3">
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="p-3 rounded-lg bg-muted/50">

@@ -1,11 +1,13 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { Send, Search, Loader2, ListChecks, ChevronDown } from 'lucide-react';
+import { Send, Search, Loader2, ListChecks, ChevronDown, Wand2, TriangleAlert } from 'lucide-react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { ModuleHeader, StatusPill, fmtInt, fmtDateTime } from '@/components/talkx/talkxShared';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+import { TalkXMessageEditor } from '@/components/talkx/TalkXMessageEditor';
+import { interpretarFrase } from '@/lib/multiplix-frase';
+import type { MultiplixFraseResultado } from '@/lib/multiplix-frase';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -21,8 +23,14 @@ import {
   useMultiplixRamos, useMultiplixUfs, useMultiplixSearch, useMultiplixCount, MultiplixOverLimitError,
   type MultiplixSearchFilters, type MultiplixAudienceRow,
 } from '@/hooks/integrations/useMultiplixAudience';
-import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
+import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, confirmCreatedDraft, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
+import { updateMultiplixDraft, upsertMultiplixTextBlock } from '@/hooks/integrations/useMultiplixReview';
+import { useMultiplixPressao, acionadasNaJanela, descreverPressao } from '@/hooks/integrations/useMultiplixPressao';
 import { MultiplixMonitor } from './MultiplixMonitor';
+import { MultiplixReviewPanel } from './MultiplixReviewPanel';
+import { MultiplixConnectionPicker } from './MultiplixConnectionPicker';
+import { useMultiplixSendConnections } from '@/hooks/integrations/useMultiplixSendConnections';
+import { MultiplixSavedAudiences } from './MultiplixSavedAudiences';
 
 const DISPATCH_STATUS: Record<string, { label: string; tone: 'success' | 'danger' | 'warning' | 'info' | 'violet' | 'muted' }> = {
   draft: { label: 'Rascunho', tone: 'muted' },
@@ -60,6 +68,23 @@ const PLACEHOLDER_CHIPS = [
   { token: '{{empresa}}', label: 'Empresa', acao: 'inserir a empresa' },
   { token: '{{saudacao}}', label: 'Saudação', acao: 'inserir a saudação' },
 ];
+
+/**
+ * F76 — variáveis que o envio resolve sem depender do snapshot do disparo: os
+ * chips acima e as datas do `personalize` do kernel (`_shared/multiplix-content.ts`).
+ * Só alimenta o AVISO de variável desconhecida no editor; não bloqueia o envio,
+ * porque `variables_snapshot` pode trazer outras chaves válidas.
+ */
+const MULTIPLIX_KNOWN_VARIABLES = ['{{empresa}}', '{{saudacao}}', '{{data}}', '{{data_atual}}'] as const;
+
+/**
+ * F76 — teto da mensagem do Multiplix = o que o backend do Multiplix aceita:
+ * `message_template` `.max(65_536)` em `supabase/functions/multiplix-dispatch/index.ts`,
+ * `length(p_template) > 65536` na RPC `multiplix_create_draft` e
+ * `MAX_TEXT_CHARS = 65_536` em `supabase/functions/_shared/messaging/evolution-go.ts`.
+ * Não é o 4096 do Talk X (`MESSAGE_LIMIT` em `talkx/useCampaignEditor.ts`).
+ */
+const MULTIPLIX_MESSAGE_MAX_CHARS = 65_536;
 
 const PAGE_SIZE = 50;
 // Maior pagina que o servidor aceita: `SearchParamsSchema.page_size` em
@@ -112,7 +137,19 @@ export default function MultiplixView() {
   const [ramoBusca, setRamoBusca] = useState('');
   const [uf, setUf] = useState('');
   const [term, setTerm] = useState('');
+  // EVO-1: a frase digitada e o que o parser entendeu dela (nulo = nada interpretado).
+  const [frase, setFrase] = useState('');
+  const [fraseLida, setFraseLida] = useState<MultiplixFraseResultado | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
+  // F75: empresas EXCLUÍDAS do disparo. Exclusão vence inclusão (mesma regra do
+  // `applyExclusions` da edge): "selecionar todos", público aplicado e o envio
+  // nunca trazem de volta uma empresa excluída.
+  const [excluded, setExcluded] = useState<Set<string>>(new Set());
+  // F60: conexão de envio escolhida; `null` = automática (comportamento anterior).
+  const [whatsappConnectionId, setWhatsappConnectionId] = useState<string | null>(null);
+  // F60/F76: `max_chars` declarado da conexão escolhida vira o teto do compositor.
+  const { data: sendConnectionsData } = useMultiplixSendConnections();
+  const sendConnections = sendConnectionsData ?? [];
   // F72: a composição vive na região 02 da própria tela (antes, só dentro do
   // MultiplixComposerDialog, que o Radix não montava fechado).
   const [name, setName] = useState('');
@@ -121,6 +158,13 @@ export default function MultiplixView() {
   const [confirmStartOpen, setConfirmStartOpen] = useState(false);
   const [overLimit, setOverLimit] = useState<{ count: number; limit: number | null; startNow: boolean } | null>(null);
   const [monitorId, setMonitorId] = useState<string | null>(null);
+  // F79: o rascunho SALVO desta composição. Enquanto ele existe, a região 03
+  // mostra aptidão/revisão/prévia reais e "Salvar rascunho" atualiza o MESMO
+  // disparo (nunca cria outro). `draftBlockId` é o bloco de texto devolvido pela
+  // prévia/upsert — é ele que recebe o texto editado, pois o ENVIO materializa
+  // de `multiplix_blocks` e não do campo de texto da tabela.
+  const [draftId, setDraftId] = useState<string | null>(null);
+  const [draftBlockId, setDraftBlockId] = useState<string | null>(null);
   const [rows, setRows] = useState<MultiplixAudienceRow[]>([]);
   const [page, setPage] = useState(0);
   const [submittedFilters, setSubmittedFilters] = useState<MultiplixSearchFilters>({});
@@ -145,7 +189,14 @@ export default function MultiplixView() {
   const searchVersionRef = useRef(0);
   const submittedFiltersRef = useRef<MultiplixSearchFilters>({});
   const dispatches = useMultiplixDispatchesList();
+  // F79: o rascunho salvo invalida a revisão do servidor. Um contador na
+  // `queryKey` força o recálculo sem exigir `QueryClientProvider` — os testes
+  // antigos desta tela montam o componente sem provider e não podem quebrar.
+  const [reviewVersion, setReviewVersion] = useState(0);
   const selectableRows = rows.slice(0, POLICY_MAX_IDS);
+  // F75: linhas excluídas não entram no "selecionar todas as visíveis".
+  const includableRows = selectableRows.filter((r) => !excluded.has(r.company_id));
+  const allVisibleSelected = includableRows.length > 0 && includableRows.every((r) => selected.has(r.company_id));
 
   // F74: a tabela de publico pode passar de 5.000 linhas (o total vem do
   // servidor em `count`); sem virtualizacao cada linha vira um <tr> no DOM e a
@@ -202,6 +253,19 @@ export default function MultiplixView() {
     return [...byId.values()];
   }, [recentRows, olderRows]);
   const hasMoreHistory = historyTotal !== null && historyRows.length < historyTotal;
+  // F81 — filtros do histórico. Recortam as linhas JÁ carregadas (a lista é
+  // paginada no servidor), então o rodapé diz isso e "Carregar mais antigos"
+  // continua valendo para trazer mais disparos ao recorte.
+  const [historySearch, setHistorySearch] = useState('');
+  const [historyStatus, setHistoryStatus] = useState('all');
+  const historyFiltrados = useMemo(() => {
+    const termo = historySearch.trim().toLowerCase();
+    return historyRows.filter((d) => {
+      if (historyStatus !== 'all' && d.status !== historyStatus) return false;
+      if (!termo) return true;
+      return d.name.toLowerCase().includes(termo);
+    });
+  }, [historyRows, historySearch, historyStatus]);
 
   const loadOlder = async () => {
     setLoadingOlder(true);
@@ -325,11 +389,66 @@ export default function MultiplixView() {
     if (hasSearched) buscarAposDigitar();
   };
 
+  // F75: excluir tira a empresa da seleção e a mantém fora até "Incluir de novo".
+  const toggleExclude = (companyId: string) => {
+    if (excluded.has(companyId)) {
+      setExcluded((prev) => { const next = new Set(prev); next.delete(companyId); return next; });
+      return;
+    }
+    setExcluded((prev) => new Set(prev).add(companyId));
+    setSelected((prev) => {
+      if (!prev.has(companyId)) return prev;
+      const next = new Set(prev);
+      next.delete(companyId);
+      return next;
+    });
+  };
+
+  // F75: público salvo aplicado UNE à seleção atual (sem mexer em `rows` nem na
+  // versão da busca), respeitando exclusões e o teto de política.
+  const applySavedAudience = (companyIds: string[]) => {
+    const next = new Set(selected);
+    let added = 0;
+    let cut = 0;
+    for (const id of companyIds) {
+      if (excluded.has(id) || next.has(id)) continue;
+      if (next.size >= POLICY_MAX_IDS) { cut += 1; continue; }
+      next.add(id);
+      added += 1;
+    }
+    setSelected(next);
+    if (cut > 0) {
+      toast.error(`Limite de ${fmtInt(POLICY_MAX_IDS)} empresas por disparo: ${fmtInt(cut)} empresa(s) do público ficaram de fora.`);
+    } else {
+      toast.success(`${fmtInt(added)} empresa(s) do público adicionada(s) à seleção.`);
+    }
+  };
+
   const toggleRole = (value: RoleValue) => {
     setRoles((prev) => (prev.includes(value) ? prev.filter((r) => r !== value) : [...prev, value]));
   };
 
+  /**
+   * EVO-1 — transforma a frase em filtros e MOSTRA o que entendeu. Não consulta o
+   * público e não dispara nada: quem busca continua sendo o botão "Buscar". Filtro
+   * que a frase não mencionou fica como está (a frase soma ao que o operador já
+   * escolheu nos controles; nunca zera o trabalho dele).
+   */
+  const interpretar = () => {
+    const lido = interpretarFrase(
+      frase,
+      ramoOpcoes,
+      (ufs ?? []).map((u) => u.uf),
+    );
+    setFraseLida(lido);
+    if (lido.filtros.roles?.length) setRoles(lido.filtros.roles);
+    if (lido.filtros.ramo) setRamo(lido.filtros.ramo);
+    if (lido.filtros.uf) setUf(lido.filtros.uf);
+    if (lido.filtros.search) setTerm(lido.filtros.search);
+  };
+
   const toggleRow = (companyId: string) => {
+    if (excluded.has(companyId)) return;
     setSelected((prev) => {
       if (prev.has(companyId)) {
         const next = new Set(prev);
@@ -348,12 +467,11 @@ export default function MultiplixView() {
   // carregadas" (o que o operador ve na tela). O conjunto inteiro do filtro tem
   // botao proprio (selectAllResults) com o N do servidor.
   const toggleAllVisible = () => {
-    const allSelected = selectableRows.length > 0 && selectableRows.every((r) => selected.has(r.company_id));
-    if (allSelected) { setSelected(new Set()); return; }
+    if (allVisibleSelected) { setSelected(new Set()); return; }
     if (rows.length > POLICY_MAX_IDS) {
       toast.error(`O servidor aceita no máximo ${fmtInt(POLICY_MAX_IDS)} empresas por disparo. Foram selecionadas as primeiras ${fmtInt(POLICY_MAX_IDS)} linhas carregadas — refine o filtro para pegar o restante.`);
     }
-    setSelected(new Set(selectableRows.map((r) => r.company_id)));
+    setSelected(new Set(includableRows.map((r) => r.company_id)));
   };
 
   // F74: "Selecionar todos os N resultados" — N vem do SERVIDOR (`count`, F47)
@@ -396,7 +514,7 @@ export default function MultiplixView() {
       // pagina de "Carregar mais" (misturar 50 e 200 pularia linhas).
       setPage(0);
       setLastPageFull(false);
-      setSelected(new Set(unique.map((r) => r.company_id)));
+      setSelected(new Set(unique.map((r) => r.company_id).filter((id) => !excluded.has(id))));
       if (total > POLICY_MAX_IDS) {
         toast.error(`O servidor aceita no máximo ${fmtInt(POLICY_MAX_IDS)} empresas por disparo. Foram selecionadas as primeiras ${fmtInt(unique.length)} — refine o filtro para pegar o restante.`);
       }
@@ -431,28 +549,98 @@ export default function MultiplixView() {
   // F78 (TL-010): a exigencia de titulo continua sobre o titulo EFETIVO
   // (digitado ou sugestao) — a edge exige `name` nao vazio.
   const tituloEfetivo = name.trim() || suggestedName;
-  const canSubmit = messageTemplate.trim().length > 0 && selected.size > 0 && tituloEfetivo.length > 0;
+  // F76/F60: o teto do texto é o da CONEXÃO escolhida quando ele é menor que o
+  // do Multiplix — a conexão com `max_chars` declarado recusa o item no worker, e
+  // o compositor não pode deixar isso passar só no disparo. Sem conexão escolhida
+  // (automática) ou sem `max_chars` declarado vale o teto do Multiplix.
+  const maxCharsDaConexao = whatsappConnectionId
+    ? sendConnections.find((c) => c.id === whatsappConnectionId)?.capabilities.max_chars
+    : undefined;
+  const messageMaxChars = typeof maxCharsDaConexao === 'number' && Number.isFinite(maxCharsDaConexao) && maxCharsDaConexao > 0
+    ? Math.min(maxCharsDaConexao, MULTIPLIX_MESSAGE_MAX_CHARS)
+    : MULTIPLIX_MESSAGE_MAX_CHARS;
+
+  // F76: acima de messageMaxChars o disparo não sai. Conta o texto
+  // SEM trim — a mesma base do contador do editor (`value.length`), para o botão
+  // nunca travar com o contador dentro do limite (nem o contrário).
+  const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.length <= messageMaxChars && selected.size > 0 && tituloEfetivo.length > 0;
+
 
   // F08: manda os company_ids; a edge re-resolve sob o JWT e cria na transacao.
   const submit = async (startNow: boolean, confirmOverLimit = false) => {
     if (!canSubmit) return;
+    const texto = messageTemplate.trim();
     try {
+      // F79: rascunho já salvo nesta tela -> atualiza o MESMO disparo. O texto
+      // vai para o BLOCO (fonte do envio); `message_template` é só o espelho.
+      if (draftId) {
+        await updateMultiplixDraft(draftId, {
+          name: tituloEfetivo,
+          messageTemplate: texto,
+          whatsappConnectionId,
+        });
+        const blockId = await upsertMultiplixTextBlock({ dispatchId: draftId, text: texto, blockId: draftBlockId });
+        setDraftBlockId(blockId);
+        // A revisão é do servidor: depois de salvar, o que está na tela
+        // (aptidão/revisão/prévia) tem de ser recalculado com o texto novo.
+        setReviewVersion((version) => version + 1);
+
+        if (!startNow) {
+          toast.success('Rascunho atualizado.');
+          dispatches.refetch();
+          return;
+        }
+        const start = await confirmCreatedDraft(draftId);
+        if (start.confirmed) {
+          toast.success(
+            start.status === 'scheduled'
+              ? 'Disparo confirmado e agendado. O envio começa na hora marcada.'
+              : 'Disparo confirmado. O envio começa em instantes.',
+          );
+        } else {
+          toast.error(`Rascunho salvo, mas não foi iniciado: ${start.message}`);
+        }
+        setMonitorId(draftId);
+        return;
+      }
+
       const result = await createDispatch.mutateAsync({
         name: tituloEfetivo,
-        messageTemplate: messageTemplate.trim(),
-        companyIds: Array.from(selected),
+        messageTemplate: texto,
+        companyIds: Array.from(selected).filter((id) => !excluded.has(id)),
         startNow,
         confirmOverLimit,
+        whatsappConnectionId,
       });
-      toast.success(
-        startNow
-          ? `Disparo criado para ${result.recipientCount} contato(s). Envio iniciando…`
-          : `Disparo salvo como rascunho (${result.recipientCount} contato(s)).`,
-      );
+      // Um toast so: o inicio passa pelo confirm (regras.md §8) e, se ele
+      // recusar, o rascunho fica salvo e o motivo vem em PT-BR (nunca o codigo).
+      if (!startNow) {
+        toast.success(`Disparo salvo como rascunho (${result.recipientCount} contato(s)).`);
+        // F79: permanece na tela com o rascunho salvo, para o painel 03 mostrar
+        // aptidão, revisão e prévia REAIS antes de iniciar. Antes a tela ia
+        // direto ao monitor e a conferência real nunca acontecia.
+        setDraftId(result.id);
+        setDraftBlockId(null);
+        setReviewVersion((version) => version + 1);
+        dispatches.refetch();
+        return;
+      }
+      if (result.start?.confirmed) {
+        toast.success(
+          result.start.status === 'scheduled'
+            ? `Disparo confirmado e agendado para ${result.recipientCount} contato(s).`
+            : `Disparo confirmado para ${result.recipientCount} contato(s). O envio começa em instantes.`,
+        );
+      } else {
+        toast.error(`Disparo salvo como rascunho, mas não foi iniciado: ${result.start?.message ?? 'tente de novo pelo monitor.'}`);
+      }
       setName('');
       setMessageTemplate('');
       setSelected(new Set());
+      setWhatsappConnectionId(null);
       dispatches.refetch();
+      setDraftId(null);
+      setDraftBlockId(null);
       setMonitorId(result.id);
     } catch (e) {
       // F17: acima do teto, o servidor recusa e devolve o numero real.
@@ -464,10 +652,26 @@ export default function MultiplixView() {
     }
   };
 
+  /** F79: começa uma composição nova, sem tocar no rascunho já salvo. */
+  const startNewDraft = () => {
+    setDraftId(null);
+    setDraftBlockId(null);
+    setName('');
+    setMessageTemplate('');
+    setSelected(new Set());
+    setWhatsappConnectionId(null);
+    setPreviewCompanyId('');
+  };
+
   const insertPlaceholder = (token: string) => setMessageTemplate((prev) => `${prev}${prev && !prev.endsWith(' ') ? ' ' : ''}${token}`);
 
   // Regiao 03: previa derivada da selecao (sem efeito de sincronizacao).
   const selectedRows = useMemo(() => rows.filter((r) => selected.has(r.company_id)), [rows, selected]);
+
+  // EVO-2: a empresa que já recebeu mensagem nos últimos dias é anunciada
+  // ANTES do disparo. O cálculo é do servidor; aqui só se filtra as acionadas.
+  const pressao = useMultiplixPressao(selectedRows.map((r) => r.company_id));
+  const jaAcionadas = useMemo(() => acionadasNaJanela(pressao.data ?? []), [pressao.data]);
   const previewRow = selectedRows.find((r) => r.company_id === previewCompanyId) ?? selectedRows[0] ?? null;
   const previewText = messageTemplate.replace(/\{\{\s*empresa\s*\}\}/gi, previewRow?.company_name ?? '{{empresa}}');
 
@@ -490,22 +694,59 @@ export default function MultiplixView() {
 
       {historyRows.length > 0 && (
         <div className="rounded-2xl border border-border bg-card p-4">
-          <p className="text-sm font-semibold text-foreground mb-3 flex items-center gap-1.5">
-            <ListChecks className="w-4 h-4" />
-            <span>Disparos recentes</span>
-            {/* TL-043/F81: sem o total do servidor ao lado, a página de 50 se
-                passava pela história inteira. */}
-            {historyTotal !== null && (
-              <span className="text-xs font-normal text-muted-foreground tabular-nums">
-                {fmtInt(historyRows.length)} de {fmtInt(historyTotal)}
-              </span>
-            )}
-          </p>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+              <ListChecks className="w-4 h-4" />
+              <span>Disparos recentes</span>
+              {/* TL-043/F81: sem o total do servidor ao lado, a página de 50 se
+                  passava pela história inteira. */}
+              {historyTotal !== null && (
+                <span className="text-xs font-normal text-muted-foreground tabular-nums">
+                  {fmtInt(historyRows.length)} de {fmtInt(historyTotal)}
+                </span>
+              )}
+            </p>
+            {/* F81 — filtro por nome e por status do disparo. */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  value={historySearch}
+                  onChange={(e) => setHistorySearch(e.target.value)}
+                  aria-label="Filtrar disparos por nome"
+                  placeholder="Filtrar por nome..."
+                  className="h-8 w-[10rem] pl-7 text-xs"
+                />
+              </div>
+              <Select value={historyStatus} onValueChange={setHistoryStatus}>
+                <SelectTrigger aria-label="Filtrar disparos por status" className="h-8 w-auto bg-input/40 border-border/70 text-xs min-w-[8rem]">
+                  <SelectValue placeholder="Todos" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todos os status</SelectItem>
+                  {Object.entries(DISPATCH_STATUS).map(([valor, cfg]) => (
+                    <SelectItem key={valor} value={valor}>{cfg.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {(historySearch.trim() !== '' || historyStatus !== 'all') && (
+                <span className="text-2xs text-muted-foreground tabular-nums" data-testid="historico-filtrado-contagem">
+                  {fmtInt(historyFiltrados.length)} de {fmtInt(historyRows.length)} carregados
+                </span>
+              )}
+            </div>
+          </div>
           {/* Lista todos os disparos carregados, com rolagem. Antes o `slice(0, 8)`
               escondia do 9o em diante: o dado vinha do servidor e nao tinha
               nenhum caminho de clique para o monitor. */}
           <div className="divide-y divide-border/40 max-h-[22.5rem] overflow-auto">
-            {historyRows.map((d) => (
+            {historyFiltrados.length === 0 && (
+              <p className="py-4 text-center text-xs text-muted-foreground">
+                Nenhum disparo carregado combina com o filtro
+                {hasMoreHistory ? ' — carregue mais antigos para ampliar a busca.' : '.'}
+              </p>
+            )}
+            {historyFiltrados.map((d) => (
               <button
                 key={d.id}
                 type="button"
@@ -547,6 +788,73 @@ export default function MultiplixView() {
           </div>
 
           <div className="flex flex-col gap-3 border-b border-border p-4">
+            {/* EVO-1 — seleção por linguagem natural, COM conferência (especificação §12).
+                A frase só produz filtros; nada é consultado nem disparado ao apertar Enter.
+                O que foi entendido aparece em chips e o resto fica na busca livre — o
+                operador confere antes de buscar. */}
+            <form
+              className="flex flex-col gap-1"
+              onSubmit={(e) => {
+                e.preventDefault();
+                interpretar();
+              }}
+            >
+              <label htmlFor="multiplix-frase" className="text-xs text-muted-foreground">
+                Descrever o público
+              </label>
+              <div className="flex gap-2">
+                <Input
+                  id="multiplix-frase"
+                  aria-label="Descrever o público em uma frase"
+                  value={frase}
+                  onChange={(e) => setFrase(e.target.value)}
+                  placeholder="ex.: fornecedores de embalagens de São Paulo"
+                  autoComplete="off"
+                />
+                <Button
+                  type="submit"
+                  variant="outline"
+                  size="icon"
+                  aria-label="Interpretar a frase em filtros"
+                  disabled={!frase.trim()}
+                >
+                  <Wand2 className="h-4 w-4" />
+                </Button>
+              </div>
+              <p className="text-2xs text-muted-foreground">
+                Vira filtro para você conferir. Não envia nada.
+              </p>
+            </form>
+
+            {fraseLida && (
+              <div className="flex flex-wrap items-center gap-1.5" data-testid="multiplix-frase-entendido">
+                <span className="text-2xs text-muted-foreground">Entendi:</span>
+                {fraseLida.entendidos.length === 0 && (
+                  <span className="text-2xs text-muted-foreground">nada ainda — refine a frase</span>
+                )}
+                {fraseLida.entendidos.map((e) => (
+                  <span
+                    key={e.campo}
+                    className="rounded-full border border-border bg-muted px-2 py-0.5 text-2xs text-foreground"
+                  >
+                    {e.rotulo}: {e.valor}
+                  </span>
+                ))}
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  className="h-6 px-2 text-2xs"
+                  onClick={() => {
+                    setFraseLida(null);
+                    setFrase('');
+                  }}
+                >
+                  limpar
+                </Button>
+              </div>
+            )}
+
             <div className="flex flex-col gap-1">
               <span className="text-xs text-muted-foreground">Público</span>
               <Popover>
@@ -630,6 +938,13 @@ export default function MultiplixView() {
             </Button>
           </div>
 
+          <MultiplixSavedAudiences
+            ruleFilters={submittedFilters}
+            selectedIds={Array.from(selected)}
+            excludedIds={Array.from(excluded)}
+            onApply={applySavedAudience}
+          />
+
           {!hasSearched && (
             <p className="px-4 pt-3 text-sm text-muted-foreground" data-testid="multiplix-empty-hint">
               Escolha os filtros e clique em Buscar para ver o público.
@@ -676,7 +991,7 @@ export default function MultiplixView() {
                     <TableRow>
                       <TableHead className="w-10">
                         <Checkbox
-                          checked={selectableRows.length > 0 && selectableRows.every((r) => selected.has(r.company_id))}
+                          checked={allVisibleSelected}
                           onCheckedChange={toggleAllVisible}
                           aria-label="Selecionar todas as empresas visíveis"
                         />
@@ -697,6 +1012,7 @@ export default function MultiplixView() {
                     {virtualRows.map((virtualRow) => {
                       const row = rows[virtualRow.index];
                       if (!row) return null;
+                      const isExcluded = excluded.has(row.company_id);
                       return (
                         <TableRow
                           key={row.company_id}
@@ -707,10 +1023,24 @@ export default function MultiplixView() {
                             <Checkbox
                               checked={selected.has(row.company_id)}
                               onCheckedChange={() => toggleRow(row.company_id)}
+                              disabled={isExcluded}
                               aria-label={`Selecionar ${row.company_name}`}
                             />
                           </TableCell>
-                          <TableCell className="font-medium">{row.company_name}</TableCell>
+                          <TableCell className="font-medium">
+                            <span className={isExcluded ? 'text-muted-foreground line-through' : undefined}>{row.company_name}</span>
+                            {/* F75: exclusão explícita do disparo (vence seleção e público aplicado). */}
+                            <Button
+                              type="button"
+                              variant="link"
+                              size="sm"
+                              className="h-auto px-1 py-0 text-2xs"
+                              aria-label={isExcluded ? `Incluir ${row.company_name} de novo` : `Excluir ${row.company_name} do disparo`}
+                              onClick={() => toggleExclude(row.company_id)}
+                            >
+                              {isExcluded ? 'Incluir de novo' : 'Excluir'}
+                            </Button>
+                          </TableCell>
                           <TableCell>{row.ramo_atividade}</TableCell>
                           <TableCell>{row.uf ?? '—'}</TableCell>
                           <TableCell>
@@ -763,6 +1093,14 @@ export default function MultiplixView() {
 
           <div className="mt-auto border-t border-border p-4">
             <p className="text-sm text-foreground"><strong>{selected.size}</strong> empresa(s) selecionada(s)</p>
+            {excluded.size > 0 && (
+              <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground" data-testid="multiplix-excluidas">
+                <span><strong>{fmtInt(excluded.size)}</strong> empresa(s) excluída(s) do disparo</span>
+                <Button type="button" variant="link" size="sm" className="h-auto p-0 text-xs" onClick={() => setExcluded(new Set())}>
+                  Limpar exclusões
+                </Button>
+              </p>
+            )}
             <p className="mt-1 text-2xs text-muted-foreground">Seleção limitada a {fmtInt(POLICY_MAX_IDS)} empresas por disparo.</p>
           </div>
         </div>
@@ -797,14 +1135,24 @@ export default function MultiplixView() {
             </p>
           </div>
 
+          <div className="px-4 pb-4">
+            <MultiplixConnectionPicker
+              value={whatsappConnectionId}
+              onChange={setWhatsappConnectionId}
+              messageLength={messageTemplate.trim().length}
+            />
+          </div>
+
           <div className="flex flex-col gap-1 px-4 pb-4">
             <span className="text-xs text-muted-foreground">Mensagem</span>
-            <Textarea
-              aria-label="Mensagem"
+            <TalkXMessageEditor
+              ariaLabel="Mensagem"
               value={messageTemplate}
-              onChange={(e) => setMessageTemplate(e.target.value)}
+              onChange={setMessageTemplate}
               placeholder="Olá {{empresa}}, {{saudacao}}!"
               rows={7}
+              limit={messageMaxChars}
+              knownVariables={MULTIPLIX_KNOWN_VARIABLES}
             />
             <div className="flex flex-wrap gap-2 pt-1">
               {PLACEHOLDER_CHIPS.map((chip) => (
@@ -869,18 +1217,23 @@ export default function MultiplixView() {
           </div>
 
           <div className="flex flex-col gap-3 p-4">
-            <p className="text-center text-2xs uppercase tracking-wider text-muted-foreground">Prévia da mensagem · não enviada</p>
-            {previewRow ? (
-              <div className="ml-3 rounded-xl border border-border bg-muted/20 p-3 text-sm text-foreground whitespace-pre-wrap break-words">
-                {previewText}
-              </div>
-            ) : (
-              <p className="text-sm text-muted-foreground">Selecione ao menos uma empresa para ver a prévia.</p>
-            )}
+            {/* F79: aptidão + revisão + prévia reais (edge); a prévia local é
+                apenas o fallback enquanto o rascunho não existe. */}
+            <MultiplixReviewPanel
+              dispatchId={draftId}
+              companyId={previewRow?.company_id ?? null}
+              fallbackText={previewRow ? previewText : ''}
+              hasSelection={Boolean(previewRow)}
+              refreshKey={reviewVersion}
+            />
           </div>
 
           <div className="mt-auto border-t border-border p-4">
-            <p className="text-2xs text-muted-foreground">Prévia local: as variáveis são substituídas no envio.</p>
+            <p className="text-2xs text-muted-foreground">
+              {draftId
+                ? 'Rascunho salvo: a prévia usa o mesmo texto que o envio usa.'
+                : 'Prévia local: as variáveis são substituídas no envio.'}
+            </p>
             <p className="mt-1 text-2xs text-muted-foreground">Os destinatários não se veem.</p>
           </div>
         </div>
@@ -890,15 +1243,23 @@ export default function MultiplixView() {
       <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 shadow-lg">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-foreground">{name.trim() || 'Novo disparo'}</p>
+          {draftId && (
+            <p className="text-2xs text-muted-foreground">Rascunho salvo · as alterações atualizam este disparo</p>
+          )}
         </div>
         <div className="flex flex-wrap gap-2">
+          {draftId && (
+            <Button variant="ghost" disabled={busy} onClick={startNewDraft}>
+              Novo disparo
+            </Button>
+          )}
           <Button variant="outline" disabled={busy || !canSubmit} onClick={() => void submit(false)}>
             {busy ? <Loader2 className="h-4 w-4 motion-safe:animate-spin" /> : null}
-            Salvar rascunho
+            {draftId ? 'Atualizar rascunho' : 'Salvar rascunho'}
           </Button>
           <Button disabled={busy || !canSubmit} onClick={() => setConfirmStartOpen(true)}>
             {busy ? <Loader2 className="h-4 w-4 motion-safe:animate-spin" /> : null}
-            Salvar e iniciar agora
+            {draftId ? 'Iniciar agora' : 'Salvar e iniciar agora'}
           </Button>
         </div>
       </div>
@@ -908,8 +1269,33 @@ export default function MultiplixView() {
           <AlertDialogHeader>
             <AlertDialogTitle>Iniciar disparo agora?</AlertDialogTitle>
             <AlertDialogDescription>
-              Isso envia mensagens reais no WhatsApp para {selected.size} empresa(s) — sem volta. Confirma?
+              {/* F78: o número que vale é o de MENSAGENS (contatos × blocos), o mesmo
+                  do card da composição. Antes mostrava só as empresas selecionadas,
+                  então quem confirmava via um número menor do que o enviado. */}
+              Isso envia <strong>{messageCountLabel}</strong> no WhatsApp para{' '}
+              {contactCount} empresa{contactCount === 1 ? '' : 's'} — sem volta. Confirma?
             </AlertDialogDescription>
+            {jaAcionadas.length > 0 && (
+              <div
+                data-testid="multiplix-pressao-aviso"
+                className="rounded-md border border-warning/40 bg-warning/10 p-2 text-xs text-foreground"
+              >
+                <p className="flex items-center gap-1.5 font-semibold">
+                  <TriangleAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                  {jaAcionadas.length} empresa(s) já foram acionadas recentemente
+                </p>
+                <ul className="mt-1 list-disc pl-5">
+                  {jaAcionadas.slice(0, 5).map((r) => (
+                    <li key={r.company_id}>
+                      <strong>{r.empresa ?? 'Empresa'}</strong> — {descreverPressao(r)}
+                    </li>
+                  ))}
+                </ul>
+                {jaAcionadas.length > 5 && (
+                  <p className="mt-1 text-muted-foreground">+{jaAcionadas.length - 5} outra(s) empresa(s).</p>
+                )}
+              </div>
+            )}
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>

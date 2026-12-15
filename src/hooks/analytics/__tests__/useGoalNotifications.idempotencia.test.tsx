@@ -116,6 +116,8 @@ vi.mock('@/integrations/supabase/client', () => {
   return {
     supabase: {
       from: (table: string) => new Builder(table),
+      // DASH-054: contatos atendidos vêm de `answeredTodayCount` da RPC dashboard_kpi.
+      rpc: () => Promise.resolve({ data: { answeredTodayCount: h.state.contatos }, error: null }),
       auth: {
         onAuthStateChange: vi.fn().mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } }),
         getSession: vi.fn().mockResolvedValue({ data: { session: null } }),

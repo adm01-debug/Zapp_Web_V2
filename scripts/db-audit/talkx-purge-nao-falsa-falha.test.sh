@@ -55,7 +55,7 @@ cid="talkx-x126-$RANDOM$RANDOM"
 rb="${TMPDIR:-/tmp}/rollback-x126-$RANDOM.sql"
 cleanup() {
   if [[ "$cid" =~ ^talkx-x126-[0-9]+$ ]]; then
-    docker rm -f "$cid" >/dev/null 2>&1 || true
+    docker rm -f -v "$cid" >/dev/null 2>&1 || true
   fi
   rm -f "$rb" 2>/dev/null || true
 }

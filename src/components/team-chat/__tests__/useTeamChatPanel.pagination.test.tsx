@@ -61,8 +61,10 @@ vi.mock('@/hooks/chat/useTeamChat', () => ({
 vi.mock('@/hooks/team-chat/useTeamChatMutations', () => ({
   useRenameConversation: () => ({ mutateAsync: vi.fn() }),
   useRemoveConversationMember: () => ({ mutateAsync: vi.fn() }),
+  useSetTeamMemberRole: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
   useLeaveConversation: () => ({ mutateAsync: vi.fn() }),
   useDeleteConversation: () => ({ mutateAsync: vi.fn() }),
+  useSetTeamMemberFlags: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
 }));
 
 vi.mock('@/hooks/team-chat/useTeamMessages', () => ({

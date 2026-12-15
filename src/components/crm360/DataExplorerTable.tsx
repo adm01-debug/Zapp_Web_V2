@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -28,12 +28,13 @@ interface DataExplorerTableProps {
   tabConfig: TabConfig;
   onRowClick?: (row: Record<string, unknown>) => void;
   onCreateClick?: () => void;
+  /** ES-30 — busca aplicada ao montar (deep link "Abrir no CRM"). */
+  initialSearch?: string;
 }
 
-export function DataExplorerTable({ tabConfig, onRowClick, onCreateClick }: DataExplorerTableProps) {
+export function DataExplorerTable({ tabConfig, onRowClick, onCreateClick, initialSearch = '' }: DataExplorerTableProps) {
   const browser = useExternalTableBrowser(tabConfig.id as ExternalTableName);
-  const [searchInput, setSearchInput] = useState('');
-
+  const [searchInput, setSearchInput] = useState(initialSearch);
   const totalPages = Math.max(1, Math.ceil(browser.totalRecords / browser.pageSize));
 
   const handleSearch = useCallback(() => {
@@ -48,6 +49,23 @@ export function DataExplorerTable({ tabConfig, onRowClick, onCreateClick }: Data
       value: `%${searchInput.trim()}%`,
     });
   }, [searchInput, tabConfig.searchColumn, browser]);
+
+  // O recorte do deep link é aplicado uma única vez, na montagem. A guarda fica num
+  // ref (e não em `filters.length`) porque o usuário pode limpar a busca depois:
+  // com uma guarda baseada no estado, limpar reaplicaria o filtro inicial em loop.
+  const { addFilter: aplicarFiltroInicial } = browser;
+  const filtroInicialAplicado = useRef(false);
+  useEffect(() => {
+    if (filtroInicialAplicado.current) return;
+    const termo = initialSearch.trim();
+    if (!termo || !tabConfig.searchColumn) return;
+    filtroInicialAplicado.current = true;
+    aplicarFiltroInicial({
+      column: tabConfig.searchColumn,
+      operator: 'ilike',
+      value: `%${termo}%`,
+    });
+  }, [aplicarFiltroInicial, initialSearch, tabConfig.searchColumn]);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
     if (e.key === 'Enter') handleSearch();

@@ -55,7 +55,7 @@ const ENDPOINT_AUDIO = 'https://openrouter.ai/api/v1/chat/completions';
 const MODELO_AUDIO = 'google/gemini-3.8-flash';
 
 /** Provedor PADRÃO de texto (DeepSeek): só pode receber o modo por metadados. */
-const ENDPOINT_TEXTO_PADRAO = 'https://api.deepseek.test/v1/chat/completions';
+const ENDPOINT_TEXTO_PADRAO = 'https://api.deepseek.com/v1/chat/completions';
 const MODELO_TEXTO_PADRAO = 'deepseek-v4-flash';
 
 /** Bytes servidos pelo Storage espião (cabeçalho ID3 — conteúdo irrelevante). */
@@ -84,7 +84,7 @@ const H = vi.hoisted(() => ({
   }>,
   servers: [] as Array<(req: Request) => Promise<Response>>,
   fetchMode: 'ok' as 'ok' | 'http500' | 'throw',
-  audioMode: 'ok' as 'ok' | 'ok2' | 'http404' | 'badType' | 'ogg' | 'tooLarge',
+  audioMode: 'ok' as 'ok' | 'ok2' | 'http404' | 'badType' | 'ogg' | 'tooLarge' | 'htmlComoMp3',
   /** Respostas do provedor, consumidas em ordem (permite "mesmo nome, conteúdos diferentes"). */
   contents: ['risada'] as Array<string | null>,
 }));
@@ -134,6 +134,9 @@ vi.stubGlobal('Deno', {
   serve: (handler: (req: Request) => Promise<Response>): void => {
     H.servers.push(handler);
   },
+  // IA-016: com o egress validado o adaptador resolve o DNS do host do provedor
+  // antes de enviar; rede dublada, então o resolver devolve um IP público.
+  resolveDns: async () => ['93.184.216.34'],
 });
 
 /** Resposta do Storage espião para o GET de download, conforme `H.audioMode`. */
@@ -153,6 +156,11 @@ function respostaDeAudio(): Response {
       });
     case 'tooLarge':
       return new Response(new Uint8Array(MAX_INLINE_AUDIO_BYTES + 1), {
+        status: 200,
+        headers: { 'content-type': 'audio/mpeg' },
+      });
+    case 'htmlComoMp3':
+      return new Response('<html>nao e audio</html>', {
         status: 200,
         headers: { 'content-type': 'audio/mpeg' },
       });
@@ -240,8 +248,12 @@ function linha(over: Record<string, unknown> = {}): Record<string, unknown> {
     id: 'p-base',
     name: 'Base',
     provider_type: 'openai_compatible',
-    api_endpoint: 'https://api.base.test/v1/chat/completions',
-    api_key_secret_name: 'BASE_KEY',
+    // IA-017 (#3502): o par secret↔host tem de existir em
+    // `AI_PROVIDER_SECRET_HOSTS` (`_shared/ai-provider-egress.ts`), senão
+    // `requireSecret` recusa com ProviderConfigError antes do fetch dublado.
+    // A rede é dublada aqui, então o host só precisa casar com o vínculo.
+    api_endpoint: 'https://api.groq.com/openai/v1/chat/completions',
+    api_key_secret_name: 'GROQ_API_KEY',
     model: 'modelo-base',
     system_prompt: null,
     config: {},
@@ -393,6 +405,14 @@ describe('(1) ai-audio-input: download AUTENTICADO e limites', () => {
     H.audioMode = 'tooLarge';
     await expect(toInlineAudio(MEME_PUBLIC_URL, { supabaseUrl: SUPABASE_BASE, storageIdentity: identity }))
       .rejects.toBeInstanceOf(AiAudioInputError);
+  });
+
+  it('IA-133: bytes que não são mp3 servidos como audio/mpeg não vão ao provedor', async () => {
+    const identity = { kind: 'user' as const, bearerToken: JWT_USUARIO_TESTE, anonKey: ANON_KEY_FICTICIA };
+
+    H.audioMode = 'htmlComoMp3';
+    await expect(toInlineAudio(MEME_PUBLIC_URL, { supabaseUrl: SUPABASE_BASE, storageIdentity: identity }))
+      .rejects.toMatchObject({ code: 'AUDIO_FORMAT_UNSUPPORTED' });
   });
 
   it('corpo chunked SEM content-length: para de puxar e cancela ao passar do teto', async () => {

@@ -86,7 +86,9 @@ export function useQueues() {
          description: queue.description,
          color: queue.color || '#3B82F6',
          max_wait_time_minutes: queue.max_wait_time_minutes || 30,
-         priority: queue.priority || 0
+         priority: queue.priority || 0,
+         // DIST-CFG: sem valor, o PostgREST omite a coluna e vale o default do banco.
+         distribution: queue.distribution,
        });
        if (error) throw error;
 
@@ -121,9 +123,13 @@ export function useQueues() {
       await fetchQueues();
     } catch (err) {
       log.error('Error updating queue:', err);
+      // PAR-077: o trigger queues_prevent_overflow_cycle recusa ciclo de transbordo com 23514.
+      const overflowCycle = (err as { code?: string } | null)?.code === '23514';
       toast({
-        title: 'Erro ao atualizar fila',
-        description: 'Não foi possível atualizar a fila.',
+        title: overflowCycle ? 'Transbordo em ciclo' : 'Erro ao atualizar fila',
+        description: overflowCycle
+          ? 'A fila de transbordo escolhida leva de volta a esta fila. Escolha outra.'
+          : 'Não foi possível atualizar a fila.',
         variant: 'destructive'
       });
       throw err;

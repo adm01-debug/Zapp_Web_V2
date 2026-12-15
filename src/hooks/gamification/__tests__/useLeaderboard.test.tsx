@@ -23,6 +23,17 @@ const h = vi.hoisted(() => ({
   consultasConquistas: [] as Array<{ col: string; val: unknown[] }>,
   canais: [] as Array<{ topico: string; evento: string; filtro: unknown; cb: () => void }>,
   canaisRemovidos: 0,
+  // DASH-060: presença real (agent_presence, por auth user id) e o par profile→user.
+  teamProfiles: [] as Array<{ id: string; user_id: string }>,
+  presence: {} as Record<string, string>,
+}));
+
+vi.mock('@/hooks/crm/useTeamProfiles', () => ({
+  useTeamProfiles: () => ({ data: h.teamProfiles }),
+}));
+
+vi.mock('@/hooks/crm/useAgentPresence', () => ({
+  useAgentPresenceMap: () => h.presence,
 }));
 
 vi.mock('@/lib/logger', () => ({
@@ -134,6 +145,11 @@ function estado(rows: Row[] = [linha()], achievements: Row[] = []) {
   h.consultasConquistas = [];
   h.canais = [];
   h.canaisRemovidos = 0;
+  h.teamProfiles = [
+    { id: ANA, user_id: 'user-ana' },
+    { id: BRUNO, user_id: 'user-bruno' },
+  ];
+  h.presence = {};
   vi.clearAllMocks();
 }
 
@@ -170,6 +186,7 @@ describe('useLeaderboard — leitura do servidor', () => {
   });
 
   it('mapeia a linha da RPC para o modelo da tela', async () => {
+    h.presence = { 'user-ana': 'online' };
     const { result } = await montar();
 
     expect(result.current.agents[0]).toMatchObject({
@@ -442,5 +459,71 @@ describe('useLeaderboard — amostra ausente vira null (não 0)', () => {
 
     expect(result.current.agents).toHaveLength(TEAM_FETCH_LIMIT);
     expect(logWarn).toHaveBeenCalledWith(expect.stringContaining('truncado'));
+  });
+});
+
+describe('useLeaderboard — rank anterior real (bug: previousRank sempre igual ao rank)', () => {
+  beforeEach(() => estado());
+
+  it('após o rank mudar numa releitura, previousRank guarda o rank ANTERIOR, não o atual recalculado', async () => {
+    // 1ª leitura: Bruno em 2º, Ana em 1º. Sem leitura anterior, previousRank cai no
+    // fallback (= rank atual) — não há variação ficticia na carga inicial.
+    estado([linha({ profile_id: ANA, rank: 1 }), linha({ profile_id: BRUNO, name: 'Bruno', rank: 2 })]);
+    const { result } = await montar();
+
+    expect(result.current.agents.find((a) => a.profile_id === BRUNO)).toMatchObject({ rank: 2, previousRank: 2 });
+
+    // 2ª leitura (ex.: refresh/realtime): Bruno sobe para 1º. Se o bug persistisse,
+    // previousRank seria recalculado como o rank NOVO (1) e a seta de subida nunca
+    // apareceria. Corrigido, previousRank tem de ser o rank da leitura anterior (2).
+    h.rpcRows = [linha({ profile_id: BRUNO, name: 'Bruno', rank: 1 }), linha({ profile_id: ANA, rank: 2 })];
+    await act(async () => { void result.current.handleRefresh(); });
+    await waitFor(() => expect(result.current.isRefreshing).toBe(false));
+
+    const bruno = result.current.agents.find((a) => a.profile_id === BRUNO);
+    expect(bruno).toMatchObject({ rank: 1, previousRank: 2 });
+  });
+});
+
+describe('useLeaderboard — presença real, não conta ativa (DASH-060)', () => {
+  beforeEach(() => estado());
+
+  it('is_online=true da RPC (conta ativa) sem presença registrada → offline', async () => {
+    estado([linha({ is_online: true })]);
+    const { result } = await montar();
+    expect(result.current.agents[0].isOnline).toBe(false);
+  });
+
+  it('perfil mapeado com presença "online" → online, mesmo com is_online=false na RPC', async () => {
+    estado([linha({ is_online: false })]);
+    h.presence = { 'user-ana': 'online' };
+    const { result } = await montar();
+    expect(result.current.agents[0].isOnline).toBe(true);
+  });
+
+  it('presença "away" não conta como online (igual aos KPIs do dashboard)', async () => {
+    h.presence = { 'user-ana': 'away' };
+    const { result } = await montar();
+    expect(result.current.agents[0].isOnline).toBe(false);
+  });
+
+  it('perfil fora de get_team_profiles (inativo/sem par) → offline, mesmo com presença de outro', async () => {
+    estado([linha({ profile_id: 'perfil-inativo' })]);
+    h.presence = { 'user-ana': 'online' };
+    const { result } = await montar();
+    expect(result.current.agents[0].isOnline).toBe(false);
+  });
+
+  it('presença que muda depois da leitura atualiza isOnline sem nova chamada à RPC', async () => {
+    const hook = await montar();
+    expect(hook.result.current.agents[0].isOnline).toBe(false);
+    expect(h.rpcCalls).toHaveLength(1);
+
+    h.presence = { 'user-ana': 'online' };
+    hook.rerender();
+
+    expect(hook.result.current.agents[0].isOnline).toBe(true);
+    expect(h.rpcCalls).toHaveLength(1);
+    expect(h.canais).toHaveLength(1);
   });
 });

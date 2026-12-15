@@ -1101,6 +1101,43 @@ export function identidadeDaAcao(linha: LinhaDeConsumo): string | null {
   return null;
 }
 
+/**
+ * IA-054 — status que NÃO consomem a quota diária (nenhuma chamada ao provedor).
+ * Exportado para a guarda filtrar no servidor com a MESMA lista desta regra.
+ */
+export const STATUS_FORA_DA_QUOTA: readonly string[] = [...STATUS_SEM_CHAMADA];
+
+/**
+ * IA-054 — maior `attempt` que ainda conta como AÇÃO na quota. `attempt` só é
+ * gravado pelo servidor (`ai_jobs.attempt_count`, que o `claim_ai_jobs`
+ * incrementa: 1ª execução = 1); `attempt > 1` é retry da fila da MESMA ação.
+ * Linha sem `attempt` (chamada direta por HTTP) conta.
+ */
+export const QUOTA_ATTEMPT_MAXIMO = 1;
+
+/**
+ * IA-054 — a linha consome quota? A quota conta AÇÃO, não cobrança, e usa SÓ
+ * campos gerados pelo servidor — nunca `request_id` (vem do header do cliente:
+ * repetir o mesmo uuid faria o dia inteiro valer 1 ação).
+ *
+ * - status sem chamada ao provedor (negada, rate limit, orçamento, circuito) = 0;
+ * - retry da fila (`attempt > 1`) = 0 — a 1ª tentativa já contou a ação;
+ * - todo o resto = 1 por linha, com ou sem tokens medidos. NÃO usa
+ *   `contaParaQuota().cobra`: ação calculada (`registrarAcaoCalculada`,
+ *   usage_unknown) ou stream sem medição virariam bypass.
+ *
+ * Fallback: o `ai-proxy` grava UMA linha por pedido (status `fallback` = quem
+ * atendeu); não existe linha separada do salto, então ela conta como a ação.
+ *
+ * É a mesma regra que `enforceAiGuards` aplica como filtro no servidor
+ * (contagem exata, sem baixar linhas); esta função existe para testá-la.
+ */
+export function linhaConsomeQuota(linha: Pick<LinhaDeConsumo, "status" | "attempt">): boolean {
+  if (STATUS_SEM_CHAMADA.has((linha.status ?? "").toLowerCase())) return false;
+  const tentativa = linha.attempt ?? null;
+  return tentativa === null || tentativa <= QUOTA_ATTEMPT_MAXIMO;
+}
+
 /** Totais reconciliados de um conjunto de linhas de consumo. */
 export interface ReconciliacaoDeConsumo {
   /** Intenções distintas do usuário — NUNCA o número de linhas. */
@@ -1250,8 +1287,21 @@ export async function registrarAcaoCalculada(acao: {
 // `source` viaja junto da tarifa escolhida para o relatório poder dizer se o
 // número é ESTIMATIVA INTERNA ou CUSTO RECONCILIADO com o extrato do provedor.
 
-/** Grandezas que se cobram, uma a uma (não se converte entre elas). */
-export type UnidadeCobravel = "token" | "character" | "second" | "request";
+/**
+ * Grandezas que se cobram, uma a uma (não se converte entre elas).
+ *
+ * `input_token` e `output_token` existem porque o fornecedor cobra preços
+ * DIFERENTES por token de entrada e de saída (a saída sai de 4x a 14x mais
+ * caro). `token` sobrevive como preço único: é o caminho dos modelos cujo
+ * fornecedor não expõe as duas pontas e o das linhas antigas.
+ */
+export type UnidadeCobravel =
+  | "token"
+  | "input_token"
+  | "output_token"
+  | "character"
+  | "second"
+  | "request";
 
 /** Uma linha de tarifa, como vem da tabela `ai_model_prices`. */
 export interface TarifaDeModelo {
@@ -1326,6 +1376,49 @@ export interface CustoCalculado {
   tarifa: TarifaDeModelo | null;
   fonte: string | null;
   motivo: string;
+}
+
+/**
+ * Custo de uma chamada que tem tokens de entrada e de saída.
+ *
+ * Cobra cada ponta pelo preço dela e cai no preço único (`token`) só quando o
+ * modelo não tem as duas tarifas — nesse caso `granularidade` diz qual caminho
+ * foi usado, para o relatório nunca apresentar estimativa como medição.
+ *
+ * Sem nenhuma das duas: `custo: null` com motivo, jamais zero.
+ */
+export function calcularCustoPorPonta(
+  tarifas: TarifaDeModelo[],
+  consulta: { model: string; em: string | Date; tokensIn: number; tokensOut: number },
+): CustoCalculado & { granularidade: "entrada_saida" | "preco_unico" | null } {
+  const porPonta = (unidade: "input_token" | "output_token", quantidade: number) =>
+    calcularCusto(tarifas, { model: consulta.model, unit: unidade, em: consulta.em, quantidade });
+
+  const entrada = porPonta("input_token", consulta.tokensIn);
+  const saida = porPonta("output_token", consulta.tokensOut);
+
+  if (entrada.custo !== null && saida.custo !== null) {
+    if (entrada.moeda !== saida.moeda) {
+      // Somar moedas diferentes é a única coisa pior que não somar.
+      return { custo: null, moeda: null, tarifa: null, fonte: null, motivo: "moedas_divergentes", granularidade: null };
+    }
+    return {
+      custo: Number((entrada.custo + saida.custo).toFixed(8)),
+      moeda: entrada.moeda,
+      tarifa: entrada.tarifa,
+      fonte: entrada.fonte,
+      motivo: consulta.tokensIn + consulta.tokensOut === 0 ? "zero_medido" : "calculado",
+      granularidade: "entrada_saida",
+    };
+  }
+
+  const unico = calcularCusto(tarifas, {
+    model: consulta.model,
+    unit: "token",
+    em: consulta.em,
+    quantidade: consulta.tokensIn + consulta.tokensOut,
+  });
+  return { ...unico, granularidade: unico.custo === null ? null : "preco_unico" };
 }
 
 /**

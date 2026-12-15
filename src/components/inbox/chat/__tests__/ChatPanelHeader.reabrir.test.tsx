@@ -20,8 +20,24 @@ import { BrowserRouter } from 'react-router-dom';
 
 const mocks = vi.hoisted(() => ({ useApplicableSLA: vi.fn() }));
 
+// ChatPanelHeader renderiza o BusinessHoursBadge; sem mock o hook real
+// exigiria QueryClientProvider no wrapper deste arquivo.
+vi.mock('@/hooks/business/useBusinessHoursCheck', () => ({ useBusinessHoursCheck: () => ({ data: null, isError: false }) }));
 vi.mock('@/hooks/sla/useApplicableSLA', () => ({ useApplicableSLA: mocks.useApplicableSLA }));
+vi.mock('@/hooks/inbox/useConversationHold', () => ({
+  useConversationHold: () => ({
+    isHeld: false, temConexao: false, isLoading: false,
+    pausarRobo: vi.fn(), liberarRobo: vi.fn(), isSaving: false,
+  }),
+}));
 vi.mock('@/hooks/ui/use-mobile', () => ({ useIsMobile: () => false }));
+vi.mock('@/hooks/crm/useExternalContact360', () => ({
+  // Mesmo padrao de ContactHeaderSection.test.tsx:8-10: o hook real desce ate
+  // useAuth e exigiria AuthProvider. Com data null o CrmBadges nao renderiza
+  // selo nenhum, entao as assercoes deste arquivo seguem intactas.
+  useExternalContact360: () => ({ data: null }),
+}));
+
 vi.mock('@/lib/popupManager', () => ({ openChatPopup: vi.fn() }));
 vi.mock('@/components/inbox/SLAIndicator', () => ({ SLAIndicator: () => null }));
 vi.mock('@/components/inbox/VoiceSelector', () => ({ VoiceSelector: () => null }));
@@ -158,5 +174,17 @@ describe('ChatPanelHeader — reabrir/desarquivar', () => {
 
     await waitFor(() => expect(screen.getByRole('alert')).toBeInTheDocument());
     expect(screen.getByRole('alertdialog')).toBeInTheDocument();
+  });
+});
+
+describe('ChatPanelHeader — item "Arquivar" só para conversa arquivável', () => {
+  it.each(['open', 'resolved'])('%s mostra "Arquivar"', (status) => {
+    renderHeader(status);
+    expect(screen.getByRole('button', { name: 'Arquivar' })).toBeInTheDocument();
+  });
+
+  it.each(['archived', 'waiting'])('%s não mostra "Arquivar"', (status) => {
+    renderHeader(status);
+    expect(screen.queryByRole('button', { name: 'Arquivar' })).not.toBeInTheDocument();
   });
 });

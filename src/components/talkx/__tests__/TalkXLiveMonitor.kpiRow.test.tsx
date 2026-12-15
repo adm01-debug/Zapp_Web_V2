@@ -77,7 +77,26 @@ vi.mock('@/hooks/integrations/useTalkXConnectionStatus', () => ({
   useTalkXConnectionStatus: () => ({ status: null, label: null, loading: false }),
 }));
 
+vi.mock('@/hooks/integrations/useTalkXRecipientsPage', () => ({
+  useTalkXRecipientsPage: (args: { status?: string | null }) => {
+    if (args?.status) h.statusFilters.push(String(args.status));
+    return {
+      rows: [],
+      kpis: { total: 0, sent: 0, delivered: 0, failed: 0, pending: 0, outcome_unknown: 0 },
+      total: 0,
+      hasMore: false,
+      isLoading: false,
+      isFetchingMore: false,
+      isError: false,
+      error: null,
+      loadMore: vi.fn(),
+      refetch: vi.fn(),
+    };
+  },
+}));
+
 vi.mock('@/hooks/integrations/useTalkXMonitor', () => ({
+
   useTalkXMonitor: () => ({
     rateByMinute: [
       { label: '14:00', Enviadas: 10, Entregues: 8 },

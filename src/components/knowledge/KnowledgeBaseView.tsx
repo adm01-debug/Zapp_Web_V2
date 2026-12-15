@@ -261,7 +261,7 @@ export function KnowledgeBaseView() {
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir arquivo da base?</AlertDialogTitle>
             <AlertDialogDescription>
-              O arquivo <strong>{fileToDelete?.name}</strong> sai da base de conhecimento e o objeto correspondente é removido do armazenamento. Não pode ser desfeito.
+              O arquivo <strong>{fileToDelete?.name}</strong> sai da base de conhecimento e o objeto correspondente é removido do armazenamento. O artigo gerado a partir dele também é excluído e deixa de alimentar a IA. Não pode ser desfeito.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

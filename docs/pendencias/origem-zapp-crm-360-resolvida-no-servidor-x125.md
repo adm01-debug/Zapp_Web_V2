@@ -1,0 +1,60 @@
+# X125 — Origem ZAPP / CRM 360 resolvida no servidor
+
+- **Estado**: PARCIAL (revisto em 10/12/2026)
+- **Prioridade**: P1
+- **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
+
+## Descrição e origem
+
+Origem ZAPP / CRM 360 resolvida no servidor.
+
+> Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/01-talkx-multiplix.md` (3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)).
+
+## Estado real conferido
+
+- **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
+- **Planejado**: Ambas as origens
+- **Existe hoje** (evidência da auditoria): ZAPP via talkx_resolve_audience; CRM 360 sem dado
+- **Falta**: (revisto 10/12/2026) Refutado pela lente 2 (ligação). As peças citadas existem em main (bada3fac7e é ancestral de origin/main @ dee4d1fe92, commit confere) e as 3 funções/migration estão registradas em produção. Mas a cadeia UI→gate está quebrada: o card "CRM 360°"…
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Camadas afetadas
+
+banco
+
+## Regras de negócio aplicáveis
+
+Ver `docs/pendencias/_regras-de-negocio.md` (consolidado na Fase 0). Conferir no item específico na Fase 2.
+
+## Raio de impacto
+
+Público CRM indisponível
+
+## Dependências
+
+X036, X038
+
+## Critério de aceite
+
+- Ambas as origens
+- Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Implementado (2026-12-05)
+
+`supabase/migrations/20261205181000_x125_origem_crm360_no_servidor.sql` + UI do wizard.
+
+- **Causa raiz**: a campanha já aceitava `audience_source='crm360'` no CHECK, no editor e no hook,
+  mas nenhum caminho do servidor tratava esse valor — `snapshot_talkx_campaign_audience` caía no
+  ramo `contacts` (visibilidade pessoal), não no universo CRM 360. Na UI o cartão CRM 360° ficava
+  `disabled` com "Vinculação CRM 360° não configurada".
+- **Correção**: `talkx_crm360_contact_count()`, `talkx_crm360_contact_ids(p_limit, p_after)` (keyset,
+  ≤1000/página) e `talkx_crm360_contact_eligible(uuid)`; `snapshot_talkx_campaign_audience` ganhou o
+  ramo `crm360` (universo inteiro materializado respeitando `respect_suppression` e A/B quando não há
+  filtro; com filtro, o universo vira restrição no caminho normal).
+- **UI**: o cartão CRM 360° sai do `disabled`, mostra a contagem de vinculados e o resumo do rail vem
+  de `talkx_crm360_contact_count` (com a origem na `queryKey`), em vez de "?".
+- **Verificado** (Postgres descartável): universo = 3; paginação keyset 2+1; snapshot
+  `{"eligible":2,"suppressed":1}` com 2 destinatários; `anon` barrado por GRANT. Não-regressão:
+  origem `contacts` continua com 2 destinatários; crm360 **com** filtro restringe dentro do universo
+  (1 destinatário); revisão errada continua barrada. UI: 9/9 no teste do resumo.
+- **Pendente de produção**: a migration precisa ser promovida (regra 8 — DDL).

@@ -10,7 +10,7 @@ tmp_dir="$(mktemp -d)"
 started=0
 cleanup() {
   if [[ "$started" == 1 ]]; then
-    docker rm -f "$container_name" >/dev/null 2>&1 || true
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   fi
   rm -rf -- "$tmp_dir"
 }

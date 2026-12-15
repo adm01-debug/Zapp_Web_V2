@@ -35,6 +35,18 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: vi.fn() },
 }));
 
+// IA-100: a memória da conversa é injetada para o teste do briefing.
+const memoryMock = vi.hoisted(() => ({
+  value: { memory: null as unknown, status: 'empty' as string },
+}));
+vi.mock('@/hooks/crm/useConversationMemory', () => ({
+  // Espelha o contrato real: id vazio = "o hook sai cedo" (sem memória).
+  useConversationMemory: (contactId: string) => (contactId
+    ? { ...memoryMock.value, loading: memoryMock.value.status === 'loading', rowId: null, recarregar: vi.fn() }
+    : { memory: null, status: 'empty', loading: false, rowId: null, recarregar: vi.fn() }),
+  hasMemoryContent: () => true,
+}));
+
 import { TransferDialog } from '@/components/inbox/TransferDialog';
 
 function renderDialog(queueId: string | null | undefined) {
@@ -164,5 +176,73 @@ describe('TransferDialog — acessibilidade (N-044)', () => {
 
     const results = await axe(container, { runOnly: { type: 'rule', values: ['aria-input-field-name'] } });
     expect(results).toHaveNoViolations();
+  });
+});
+
+describe('TransferDialog — briefing automático na transferência (IA-100)', () => {
+  const memoria = {
+    cumulativeSummary: 'Cliente quer 500 canecas para o fim do mês.',
+    promisesMade: [{ texto: 'Enviar orçamento até sexta', origem: 'humano', natureza: 'declarado', autorProfileId: null, em: null }],
+    pendingItems: [],
+    facts: [],
+    objectionsHandled: [],
+  };
+
+  it('sem contato informado não lê a memória nem mostra o painel', () => {
+    memoryMock.value = { memory: memoria, status: 'ok' };
+    const onTransfer = vi.fn();
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={queryClient}>
+        <TransferDialog open onOpenChange={vi.fn()} onTransfer={onTransfer} queueId="queue-1" />
+      </QueryClientProvider>
+    );
+
+    expect(screen.queryByTestId('transfer-briefing')).not.toBeInTheDocument();
+    memoryMock.value = { memory: null, status: 'empty' };
+  });
+
+  it('anexa o briefing à nota quando o contato tem memória', async () => {
+    memoryMock.value = { memory: memoria, status: 'ok' };
+    const onTransfer = vi.fn().mockResolvedValue(undefined);
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={queryClient}>
+        <TransferDialog open onOpenChange={vi.fn()} onTransfer={onTransfer} queueId="queue-1" contactId="contato-1" />
+      </QueryClientProvider>
+    );
+
+    expect(screen.getByTestId('transfer-briefing')).toHaveTextContent('Enviar orçamento até sexta');
+
+    fireEvent.click(screen.getByRole('button', { name: /Colega Um/ }));
+    fireEvent.change(screen.getByPlaceholderText(/mensagem para o próximo atendente/i), { target: { value: 'Assumindo o pedido' } });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^Transferir/ })); });
+
+    // A nota leva a mensagem do atendente e, abaixo, o briefing.
+    await waitFor(() => expect(onTransfer).toHaveBeenCalledTimes(1));
+    const nota = onTransfer.mock.calls[0][2] as string;
+    expect(nota).toContain('Assumindo o pedido');
+    expect(nota).toContain('Briefing automático:');
+    expect(nota).toContain('Enviar orçamento até sexta');
+
+    memoryMock.value = { memory: null, status: 'empty' };
+  });
+
+  it('sem memória, a nota vai só com a mensagem (nada de briefing vazio)', async () => {
+    memoryMock.value = { memory: null, status: 'empty' };
+    const onTransfer = vi.fn().mockResolvedValue(undefined);
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={queryClient}>
+        <TransferDialog open onOpenChange={vi.fn()} onTransfer={onTransfer} queueId="queue-1" contactId="contato-2" />
+      </QueryClientProvider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Colega Um/ }));
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^Transferir/ })); });
+
+    await waitFor(() => expect(onTransfer).toHaveBeenCalledTimes(1));
+    // Sem mensagem e sem briefing, a RPC recebe `undefined` (não uma nota em branco).
+    expect(onTransfer.mock.calls[0][2]).toBeUndefined();
   });
 });

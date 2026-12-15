@@ -16,7 +16,7 @@ export type TalkXInsightAction = 'new-campaign' | 'templates' | 'campaigns';
 /** Estrutura de um insight heurístico */
 export interface TalkXInsight {
   id: string;
-  type: 'timing' | 'template' | 'reactivation' | 'links';
+  type: 'timing' | 'template' | 'reactivation' | 'links' | 'segment';
   title: string;
   description: string;
   priority: 'high' | 'medium' | 'low';
@@ -412,6 +412,141 @@ export interface TalkXInsightsReport {
   estimatedLiftPct: number | null;
 }
 
+/** Uma linha de `insights` como a RPC `public.talkx_insights` a devolve. */
+export interface ServerInsight {
+  id?: string | null;
+  type?: string | null;
+  priority?: string | null;
+  action?: string | null;
+  sample?: number | null;
+  params?: Record<string, unknown> | null;
+}
+
+export interface ServerInsightsPayload {
+  insights?: ServerInsight[] | null;
+  summary?: { rule_count?: number | null; estimated_lift_pct?: number | null } | null;
+}
+
+/** Tradução do vocabulário da RPC para o da tela (título, texto, destino do botão). */
+const SERVER_INSIGHT_COPY: Record<
+  string,
+  { type: TalkXInsight['type']; title: string; applyLabel: string; action: TalkXInsightAction }
+> = {
+  'best-window': { type: 'timing', title: 'Janela de horário com mais respostas', applyLabel: 'Aplicar sugestão', action: 'new-campaign' },
+  'segment-lift': { type: 'segment', title: 'Campanhas com segmento respondem mais', applyLabel: 'Ver segmentos', action: 'new-campaign' },
+  'best-template': { type: 'template', title: 'Mensagem com maior taxa de resposta', applyLabel: 'Ver templates', action: 'templates' },
+  'low-clicks': { type: 'links', title: 'Taxa de cliques abaixo do esperado', applyLabel: 'Ver campanhas', action: 'campaigns' },
+};
+
+const pct = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+const fmtPct = (v: unknown): string => (pct(v) ?? 0).toFixed(1) + '%';
+
+/** Envios da faixa de 2h: `reply_rate_pct` é a taxa e `params.rate` a fração (0-1). */
+function ratePct(v: unknown): number | null {
+  const n = pct(v);
+  if (n === null) return null;
+  return n <= 1 ? n * 100 : n;
+}
+
+const fmtHour = (n: number) => String(n).padStart(2, '0') + ':00';
+
+/** Texto da recomendação, montado só com os números que a RPC devolveu. */
+function serverInsightDescription(insight: ServerInsight, windowDays: number): string | null {
+  const p = insight.params ?? {};
+  const sample = pct(insight.sample) ?? 0;
+  switch (insight.action) {
+    case 'prefill_send_window': {
+      const h = pct(p.hour);
+      if (h === null) return null;
+      const hEnd = (h + 2) % 24;
+      return (
+        'Nos últimos ' + windowDays + ' dias, envios entre ' + fmtHour(h) + ' e ' + fmtHour(hEnd) +
+        ' responderam ' + fmtPct(ratePct(p.reply_rate_pct)) +
+        ' (média geral ' + fmtPct(ratePct(p.avg_reply_rate_pct)) +
+        ', amostra: ' + sample + ' envios). É correlação histórica, não garantia de resultado.'
+      );
+    }
+    case 'open_segments':
+      return (
+        'Campanhas com segmento responderam ' + fmtPct(p.with_segment_reply_rate_pct) +
+        ' contra ' + fmtPct(p.without_segment_reply_rate_pct) + ' das sem segmento (' +
+        sample + ' campanhas comparadas). Vale refinar o público antes de disparar.'
+      );
+    case 'open_template': {
+      const sent = pct(p.sent) ?? 0;
+      const campaigns = pct(p.campaigns) ?? 0;
+      return (
+        'O template usado respondeu ' + fmtPct(ratePct(p.reply_rate_pct)) +
+        ', acima da média de ' + fmtPct(ratePct(p.avg_reply_rate_pct)) +
+        ' (' + sent + ' envios em ' + campaigns + ' campanhas). Reutilize o tom nas próximas.'
+      );
+    }
+    case 'review_clicks': {
+      const low = pct(p.low_click_campaigns) ?? 0;
+      const done = pct(p.completed_campaigns) ?? sample;
+      return (
+        low + ' de ' + done + ' campanhas concluídas em ' + windowDays +
+        ' dias ficaram abaixo de ' + fmtPct(p.max_rate_pct ?? 5) + ' de cliques. A taxa média ficou em ' +
+        fmtPct(p.avg_click_rate_pct) + '. Experimente posicionar o link antes do corpo da mensagem.'
+      );
+    }
+    default:
+      return null;
+  }
+}
+
+/**
+ * X075: traduz o JSON de `public.talkx_insights` para o formato da tela.
+ * Devolve `null` quando o payload não é o da RPC (função ausente/erro), para o
+ * chamador cair na leitura local em vez de exibir a tela vazia. Regra cujo texto
+ * não pode ser montado com os números devolvidos é descartada, não inventada.
+ */
+export function mapServerInsights(
+  payload: ServerInsightsPayload | null | undefined,
+  windowDays: number = INSIGHTS_WINDOW_DAYS,
+): TalkXInsightsReport | null {
+  if (!payload || !Array.isArray(payload.insights)) return null;
+
+  const insights: TalkXInsight[] = [];
+  for (const row of payload.insights) {
+    const copy = row.id ? SERVER_INSIGHT_COPY[row.id] : undefined;
+    if (!copy) continue;
+    const description = serverInsightDescription(row, windowDays);
+    if (!description) continue;
+    insights.push({
+      id: String(row.id),
+      type: copy.type,
+      priority: row.priority === 'high' || row.priority === 'low' ? row.priority : 'medium',
+      title: copy.title,
+      description,
+      applyLabel: copy.applyLabel,
+      action: copy.action,
+      meta: { ...(row.params ?? {}), sample: pct(row.sample), origem: 'servidor' },
+    });
+  }
+
+  return {
+    insights,
+    estimatedLiftPct: pct(payload.summary?.estimated_lift_pct),
+  };
+}
+
+/**
+ * X075: lê as recomendações de `public.talkx_insights` (regras no servidor).
+ * Devolve `null` quando a RPC não pode ser usada (função ausente, sem sessão ou
+ * erro), para o chamador cair na leitura local em vez de exibir a tela vazia.
+ */
+export async function fetchServerInsights(windowDays: number = INSIGHTS_WINDOW_DAYS): Promise<TalkXInsightsReport | null> {
+  const to = new Date();
+  const from = new Date(to.getTime() - windowDays * 86_400_000);
+  const res = await supabase.rpc('talkx_insights', {
+    p_from: from.toISOString(),
+    p_to: to.toISOString(),
+  });
+  if (res.error) return null;
+  return mapServerInsights((res.data ?? null) as ServerInsightsPayload | null, windowDays);
+}
+
 /**
  * E92: hook com insights heurísticos sobre campanhas Talk X.
  * Cache de 1 h. Sem chamada a IA externa — cálculo local sobre dados reais.
@@ -424,6 +559,12 @@ export function useTalkXInsights(windowDays: number = INSIGHTS_WINDOW_DAYS) {
   const query = useQuery({
     queryKey: ['talkx-insights', windowDays],
     queryFn: async (): Promise<TalkXInsightsReport> => {
+      // X075: as regras (janela, segmento, template, cliques) saíram do cliente
+      // para public.talkx_insights — a RPC já filtra pelas campanhas visíveis ao
+      // chamador. A leitura local continua como fallback: RPC ausente (banco à
+      // frente do deploy) ou com erro não pode zerar a tela.
+      const server = await fetchServerInsights(windowDays);
+      if (server) return server;
       const raw = await fetchInsightData(windowDays);
       return { insights: buildInsights(raw, windowDays), estimatedLiftPct: estimateLiftPct(raw) };
     },

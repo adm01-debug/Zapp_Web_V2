@@ -42,7 +42,7 @@ pass() { printf '[PASS] %s\n' "$1"; }
 
 test_password='talkx_v19_test_only'
 cid="talkx-v19-$RANDOM$RANDOM"
-cleanup() { if [[ "$cid" =~ ^talkx-v19-[0-9]+$ ]]; then docker rm -f "$cid" >/dev/null 2>&1 || true; fi; }
+cleanup() { if [[ "$cid" =~ ^talkx-v19-[0-9]+$ ]]; then docker rm -f -v "$cid" >/dev/null 2>&1 || true; fi; }
 trap cleanup EXIT INT TERM
 
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'

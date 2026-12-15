@@ -56,11 +56,13 @@ export interface TalkXMessageEditorProps {
   footer?: React.ReactNode;
   onKeyDown?: React.KeyboardEventHandler<HTMLTextAreaElement>;
   className?: string;
+  /** Nome acessível do textarea (quem não tem `<label>` visível ligado a ele). */
+  ariaLabel?: string;
 }
 
 export const TalkXMessageEditor = React.forwardRef<TalkXMessageEditorHandle, TalkXMessageEditorProps>(
   function TalkXMessageEditor(
-    { value, onChange, placeholder, rows = 7, disabled = false, limit, knownVariables, footer, onKeyDown, className },
+    { value, onChange, placeholder, rows = 7, disabled = false, limit, knownVariables, footer, onKeyDown, className, ariaLabel },
     ref,
   ) {
     const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -189,6 +191,7 @@ export const TalkXMessageEditor = React.forwardRef<TalkXMessageEditorHandle, Tal
               da UA, então os dois quebram palavra longa no mesmo ponto. */}
           <textarea
             ref={textareaRef}
+            aria-label={ariaLabel}
             value={value}
             onChange={(event) => onChange(event.target.value)}
             onScroll={syncScroll}

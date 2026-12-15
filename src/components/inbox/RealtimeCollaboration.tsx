@@ -9,6 +9,7 @@ import { conversationTabCountsKey } from '@/hooks/chat/useConversationTabCounts'
 import { ViewersIndicator } from './collaboration/ViewersIndicator';
 import { InternalNotesPanel } from './collaboration/InternalNotesPanel';
 import { HandoffDialog, type HandoffResult } from './collaboration/HandoffDialog';
+import { transferConversation, transferErrorMessage } from '@/lib/inbox/transferConversation';
 
 interface RealtimeCollaborationProps {
   contactId: string;
@@ -26,16 +27,20 @@ export function RealtimeCollaboration({ contactId, className }: RealtimeCollabor
   // fila, o guard só permite atribuir para o próprio usuário (mesma regra do
   // TransferDialog). Em erro/falha fica `undefined` → tratado como sem fila,
   // o lado conservador (nunca oferece um destino que o trigger vai recusar).
-  const { data: contactQueueId } = useQuery({
-    queryKey: ['contact-queue-id', contactId],
+  // O mesmo SELECT traz o dono atual (`assigned_to`): ele vai para a RPC como
+  // `p_expected_agent_id` (compare-and-set — se outro atendente transferiu antes,
+  // a RPC recusa com 40001 em vez de sobrescrever).
+  const { data: contactRouting } = useQuery({
+    queryKey: ['contact-queue-owner', contactId],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('contacts')
-        .select('queue_id')
+        .select('queue_id, assigned_to')
         .eq('id', contactId)
         .maybeSingle();
       if (error) throw error;
-      return ((data as { queue_id?: string | null } | null)?.queue_id ?? null) as string | null;
+      const row = data as { queue_id?: string | null; assigned_to?: string | null } | null;
+      return { queueId: row?.queue_id ?? null, assignedTo: row?.assigned_to ?? null };
     },
     enabled: UUID_RE.test(contactId),
   });
@@ -50,20 +55,27 @@ export function RealtimeCollaboration({ contactId, className }: RealtimeCollabor
   // interna é checada à parte porque o painel lê `contact_notes`: se só ela
   // falhar, o retorno `{ noteSaved: false }` faz o diálogo avisar o sucesso
   // parcial em vez de esconder a perda.
-  const handleHandoff = async (agentId: string, comment: string): Promise<HandoffResult> => {
+  // O `briefing` (IA-100, foto da memória da conversa) vai só para a nota
+  // interna, nunca para o `note` da RPC: o evento de transferência fica igual.
+  const handleHandoff = async (agentId: string, comment: string, briefing?: string): Promise<HandoffResult> => {
     if (!UUID_RE.test(contactId)) {
       throw new Error('ID de contato inválido para transferência.');
     }
 
     const trimmedComment = comment.trim();
 
-    const { data: eventId, error: transferError } = await supabase.rpc('transfer_conversation', {
-      p_contact_id: contactId,
-      p_to_agent_id: agentId,
-      p_to_queue_id: undefined,
-      p_note: trimmedComment || undefined,
+    const { data: eventId, error: transferError } = await transferConversation({
+      contactId,
+      toAgentId: agentId,
+      note: trimmedComment || undefined,
+      // Dono lido do banco (null = sem dono); sem leitura ainda, sem compare-and-set.
+      expectedAgentId: contactRouting ? contactRouting.assignedTo : undefined,
     });
-    if (transferError) throw transferError;
+    if (transferError) {
+      // 40001: alguém transferiu/assumiu antes — o diálogo mostra a mensagem clara.
+      if (transferError.code === '40001') throw new Error(transferErrorMessage(transferError, ''));
+      throw transferError;
+    }
     if (!eventId) {
       throw new Error('Nenhuma transferência foi gravada.');
     }
@@ -74,11 +86,13 @@ export function RealtimeCollaboration({ contactId, className }: RealtimeCollabor
     // sido salva. `contact-notes` é invalidado pela família porque a chave
     // inclui o id do usuário (ver `contactNotesKey`).
     void queryClient.invalidateQueries({ queryKey: conversationTabCountsKey(contactId) });
+    void queryClient.invalidateQueries({ queryKey: ['contact-queue-owner', contactId] });
     void queryClient.invalidateQueries({ queryKey: ['contact-notes'] });
     void queryClient.invalidateQueries({ queryKey: ['internal-notes', contactId] });
 
     let noteSaved = true;
-    if (trimmedComment) {
+    const trimmedBriefing = briefing?.trim() ?? '';
+    if (trimmedComment || trimmedBriefing) {
       const { data: profile, error: profileError } = await supabase
         .from('profiles')
         .select('id')
@@ -93,7 +107,9 @@ export function RealtimeCollaboration({ contactId, className }: RealtimeCollabor
         const { error } = await supabase.from('contact_notes').insert({
           contact_id: contactId,
           author_id: profile.id,
-          content: `Transferido: ${trimmedComment}`,
+          content: [trimmedComment ? `Transferido: ${trimmedComment}` : 'Transferido.', trimmedBriefing]
+            .filter(Boolean)
+            .join('\n\n'),
         });
         noteError = error ?? null;
       }
@@ -117,7 +133,7 @@ export function RealtimeCollaboration({ contactId, className }: RealtimeCollabor
         </Button>
       </div>
       <InternalNotesPanel contactId={contactId} />
-      <HandoffDialog open={handoffOpen} onOpenChange={setHandoffOpen} contactId={contactId} queueId={contactQueueId} onHandoff={handleHandoff} />
+      <HandoffDialog open={handoffOpen} onOpenChange={setHandoffOpen} contactId={contactId} queueId={contactRouting?.queueId} onHandoff={handleHandoff} />
     </div>
   );
 }

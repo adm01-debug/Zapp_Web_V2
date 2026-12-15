@@ -14,37 +14,41 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 
 | Tela | Vazio | Carregando (esqueleto) | Erro de consulta | CRM 360 indisponível | WhatsApp desconectado | Sem permissão |
 |---|---|---|---|---|---|---|
-| `src/components/talkx/TalkXAnalytics.tsx` | `327` | `325`, `410` | `322` | — | — | — |
+| `src/components/talkx/TalkXAnalytics.tsx` | `335` | `333`, `418` | `330` | — | — | — |
 | `src/components/talkx/TalkXAudienceFilters.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXCampaignPaused.tsx` | `177` | `174` | `170` | — | — | — |
-| `src/components/talkx/TalkXCampaignRunning.tsx` | — | `176`, `477`, `568`, `834` | `170`, `323`, `473`, `562`, `830` | — | — | — |
+| `src/components/talkx/TalkXCampaignPaused.tsx` | `222` | `219` | `215` | — | — | — |
+| `src/components/talkx/TalkXCampaignRunning.tsx` | — | `182`, `476`, `589`, `873` | `176`, `309`, `472`, `583`, `869` | — | — | — |
 | `src/components/talkx/TalkXCampaignScheduled.tsx` | `121` | `118` | `114` | — | — | — |
-| `src/components/talkx/TalkXCampaignWizard.tsx` | — | — | — | — | `424` | — |
+| `src/components/talkx/TalkXCampaignWizard.tsx` | — | — | — | — | `441` | — |
 | `src/components/talkx/TalkXContactSelector.tsx` | — | — | — | — | — | — |
+| `src/components/talkx/TalkXCrm360UniversePreview.tsx` | `55` | `53` | `49` | — | — | — |
 | `src/components/talkx/TalkXHelp.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXInteractiveEditor.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXLiveMonitor.tsx` | `161`, `289` | `159`, `241`, `287`, `320` | `155`, `237`, `283`, `316` | — | — | — |
+| `src/components/talkx/TalkXLiveMonitor.tsx` | `224` | `222`, `290` | `218`, `286` | — | — | — |
 | `src/components/talkx/TalkXMediaDropzone.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXMessageEditor.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXMessagePreview.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXOverview.tsx` | `312`, `338` | `305`, `307` | `297` | — | — | — |
+| `src/components/talkx/TalkXOverview.tsx` | `457`, `526` | `450`, `452`, `509` | `442`, `514` | — | — | — |
 | `src/components/talkx/TalkXScheduleTimeline.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXSegments.tsx` | `502`, `504` | `427`, `500`, `609` | `437`, `496` | — | — | — |
-| `src/components/talkx/TalkXSettings.tsx` | — | `32` | `28` | — | — | — |
-| `src/components/talkx/TalkXSuppression.tsx` | `616`, `618` | `614`, `694`, `850` | `610` | — | — | — |
-| `src/components/talkx/TalkXTemplateEditor.tsx` | — | `519` | `515` | — | — | — |
-| `src/components/talkx/TalkXTemplates.tsx` | `322`, `326`, `333` | `293`, `320`, `362`, `396` | `316` | — | — | — |
-| `src/components/talkx/TalkXView.tsx` | — | `60`, `446` | — | — | `590` | — |
-| `src/components/talkx/TalkXWizardDelivery.tsx` | — | — | — | — | `65` | — |
+| `src/components/talkx/TalkXSegments.tsx` | `670`, `672` | `583`, `668`, `795` | `593`, `664` | `608` | — | — |
+| `src/components/talkx/TalkXSettings.tsx` | — | `36` | `32` | — | — | — |
+| `src/components/talkx/TalkXSuppression.tsx` | `727`, `729` | `725`, `814`, `978` | `721` | — | — | — |
+| `src/components/talkx/TalkXTemplateApprovalControl.tsx` | — | — | — | — | — | — |
+| `src/components/talkx/TalkXTemplateEditor.tsx` | — | `614` | `610` | — | — | — |
+| `src/components/talkx/TalkXTemplateImportDialog.tsx` | — | — | — | — | — | — |
+| `src/components/talkx/TalkXTemplateTestDialog.tsx` | — | — | — | — | — | — |
+| `src/components/talkx/TalkXTemplates.tsx` | `436`, `440`, `447` | `388`, `434`, `476`, `510` | `430` | — | — | — |
+| `src/components/talkx/TalkXView.tsx` | `466` | `63`, `463`, `596` | `459` | — | `750` | — |
+| `src/components/talkx/TalkXWizardDelivery.tsx` | — | — | — | — | `105` | — |
 
 ## Resumo
 
-- **Vazio**: 8 de 22 telas
-- **Carregando (esqueleto)**: 12 de 22 telas
-- **Erro de consulta**: 11 de 22 telas
-- **CRM 360 indisponível**: 0 de 22 telas
-- **WhatsApp desconectado**: 3 de 22 telas
-- **Sem permissão**: 0 de 22 telas
+- **Vazio**: 10 de 26 telas
+- **Carregando (esqueleto)**: 13 de 26 telas
+- **Erro de consulta**: 13 de 26 telas
+- **CRM 360 indisponível**: 1 de 26 telas
+- **WhatsApp desconectado**: 3 de 26 telas
+- **Sem permissão**: 0 de 26 telas
 
 ## Como usar
 
@@ -64,6 +68,6 @@ forçado antes da consulta real. Implementação (arquivo:linha):
 - `src/components/talkx/kit/forcedState.ts:63`
 - `src/components/talkx/kit/forcedState.ts:72`
 - `src/components/talkx/kit/states.tsx:9`
-- `src/components/talkx/kit/states.tsx:327`
+- `src/components/talkx/kit/states.tsx:374`
 
-Estados sem nenhuma tela adotando: CRM 360 indisponível, Sem permissão.
+Estados sem nenhuma tela adotando: Sem permissão.

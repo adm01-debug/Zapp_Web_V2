@@ -3,18 +3,36 @@
 // Antes desta tela, uma campanha `paused` abria `TalkXCampaignRunning` sob o
 // título "Campanha em Andamento": não havia nome da campanha, data da pausa,
 // banner de pausa nem confirmação para retomar/encerrar.
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ChevronLeft, Pause, Play, RefreshCw, Square } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useTalkX, type TalkXCampaign } from '@/hooks/integrations/useTalkX';
+import { useTalkXMonitorPanel } from '@/hooks/integrations/useTalkXMonitorPanel';
+import { useTalkXSegmentProgress } from '@/hooks/integrations/useTalkXSegmentProgress';
 import { fromTable, supabase } from '@/lib/supabaseHelpers';
 import {
-  AlertCard, IconTile, TalkXConfirmDialog, TalkXEmptyState, TalkXQueryBoundary, TalkXSkeletonRows,
+  AlertCard, IconTile, TalkXEmptyState, TalkXQueryBoundary, TalkXSkeletonRows,
   fmtDateTime,
 } from './talkxShared';
+import {
+  TalkXLifecycleDialog,
+  useTalkXLifecycleWith,
+  type TalkXLifecycleIntent,
+  type TalkXLifecycleOptions,
+} from './useTalkXLifecycle';
 import { TalkXSentSummaryChart } from './tracking/TalkXSentSummaryChart';
+import { TalkXOperationalTimeline } from './tracking/TalkXOperationalTimeline';
+import { TIMELINE_LIFECYCLE_KINDS } from './tracking/talkxTimelineCopy';
 import { TalkXKeyMetricsCard } from './tracking/TalkXKeyMetricsCard';
+import { TalkXCampaignPausedOverview } from './tracking/TalkXCampaignPausedOverview';
+import { TalkXResumeChecklist } from './tracking/TalkXResumeChecklist';
+import { useTalkXResumeChecklist } from '@/hooks/integrations/useTalkXResumeChecklist';
+import {
+  TALKX_PAUSED_TABS, TALKX_PAUSED_TAB_LABELS, goPausedTab, parseTalkXPausedTabRoute,
+  replaceTalkXPausedTabRoute, type TalkXPausedTab,
+} from './talkxRoute';
+import { TalkXPausedTabsPanel } from './tracking/TalkXPausedTabsPanel';
 import {
   SUMMARY_WINDOWS,
   buildSentSummaryPoints,
@@ -26,6 +44,25 @@ import {
   benchmarksFromJson,
   keyMetricsFromCampaign,
 } from './tracking/talkxKeyMetrics';
+
+// X051: o diálogo único mantém o vocabulário desta tela ("Encerrar"). Constante de
+// módulo — o controlador pede objeto estável para não recalcular o texto a cada render.
+const PAUSED_LIFECYCLE_COPY: TalkXLifecycleOptions['copy'] = {
+  cancel: {
+    title: 'Encerrar campanha?',
+    description: 'Os destinatários restantes não receberão a mensagem. Esta ação não pode ser desfeita.',
+    confirmLabel: 'Encerrar',
+    cancelLabel: 'Voltar',
+    pendingLabel: 'Encerrando…',
+  },
+};
+
+/** Erro em português no lugar do texto cru da Edge (ex.: "non-2xx status code"). */
+function pausedLifecycleError(intent: TalkXLifecycleIntent): string {
+  if (intent.kind === 'resume') return 'Erro ao retomar a campanha.';
+  if (intent.kind === 'cancel') return 'Erro ao encerrar a campanha.';
+  return 'Não foi possível concluir a ação.';
+}
 
 interface Props {
   campaignId: string;
@@ -39,7 +76,7 @@ interface Props {
 export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatusChange }: Props) {
   const {
     campaigns, isLoading, isFetching, isError, error, refetchCampaigns,
-    startCampaign, cancelCampaign,
+    startCampaign, pauseCampaign, cancelCampaign, updateCampaign,
   } = useTalkX();
   // Deriva sempre da consulta: a linha do banco é a única fonte do status.
   const campaign = campaigns.find((c) => c.id === campaignId) ?? null;
@@ -51,17 +88,53 @@ export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatus
     if (campaign && campaign.status !== 'paused') onStatusChange(campaign);
   }, [campaign, onStatusChange]);
 
-  const [resumeOpen, setResumeOpen] = useState(false);
-  const [endOpen, setEndOpen] = useState(false);
-  const [resuming, setResuming] = useState(false);
-  const [ending, setEnding] = useState(false);
-  // Recusa da retomada explicada no modal (o toast da recusa já vem do hook).
-  const [resumeError, setResumeError] = useState<string | null>(null);
+  // X051: retomar e encerrar passam pelo controlador único do ciclo de vida (o
+  // mesmo das outras 4 telas), com as operações deste `useTalkX` — um só canal
+  // realtime. Retomar é um clique (decisão do dono, 2026-11-13); o aviso de
+  // sucesso/erro é o do próprio `startCampaign`. Encerrar abre o diálogo único;
+  // o erro fica dentro dele para tentar de novo.
+  const lifecycle = useTalkXLifecycleWith(
+    { startCampaign, pauseCampaign, cancelCampaign, updateCampaign },
+    {
+      onSuccess: (intent) => {
+        if (intent.kind !== 'cancel') return;
+        toast.warning('Campanha encerrada.');
+        onBack();
+      },
+      errorMessage: pausedLifecycleError,
+      copy: PAUSED_LIFECYCLE_COPY,
+    },
+  );
 
   // Painéis X160 — dados do painel + RPC de benchmarks (T13-050…T13-066).
   // Best-effort por fonte: o painel nunca apaga o cabeçalho nem as ações; fonte
   // indisponível vira série vazia / métricas da linha / valores sem comparativo.
   const [summaryWindow, setSummaryWindow] = useState<TalkXSummaryWindow>('24h');
+  // X158 — filtro de público da Visão Geral. `null` = "Todos os segmentos" (o
+  // painel recebe `p_segment_id = NULL`, a campanha inteira).
+  const [segmentId, setSegmentId] = useState<string | null>(null);
+  const overviewPanel = useTalkXMonitorPanel(campaign?.id, { segmentId, refetchInterval: false });
+  const segmentProgress = useTalkXSegmentProgress(campaign?.id);
+  // X159: "Checklist para retomar" — cinco itens; o hook só lê com a campanha pausada.
+  const resumeChecklist = useTalkXResumeChecklist(campaign);
+  const segmentNamesQuery = useQuery({
+    queryKey: ['talkx-paused-queue-segment', campaign?.id ?? null],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('talkx_campaign_queue_by_segment', {
+        p_campaign_id: campaign?.id ?? '',
+      });
+      if (error) throw error;
+      const rows = (data as unknown as { by_segment?: Array<{ segment_id: string | null; segment_name: string }> } | null)
+        ?.by_segment ?? [];
+      return Object.fromEntries(
+        rows
+          .filter((row) => row.segment_id && row.segment_name)
+          .map((row) => [row.segment_id as string, row.segment_name]),
+      );
+    },
+    enabled: !!campaign,
+    staleTime: 60_000,
+  });
   const panelsQuery = useQuery({
     queryKey: ['talkx-paused-panels', campaign?.id ?? null, summaryWindow],
     queryFn: async () => {
@@ -122,54 +195,26 @@ export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatus
   const panelsLoading = panelsQuery.isLoading;
   const panels = panelsQuery.data;
 
-  const handleResume = useCallback(async () => {
-    if (!campaign || resuming) return false;
-    setResuming(true);
-    setResumeError(null);
-    try {
-      // `startCampaign` valida o corpo da resposta (a recusa por janela de envio
-      // volta 200 com ok:false), mostra o toast do erro e devolve false quando o
-      // servidor recusou — por isso aqui não há segundo toast (não duplicar).
-      const started = await startCampaign(campaign.id);
-      // Fecha o modal só com o aceite do servidor: na recusa o operador continua
-      // no modal, com o motivo à vista, para tentar de novo.
-      if (started) {
-        setResumeOpen(false);
-      } else {
-        setResumeError('O servidor não aceitou a retomada. Confira a janela de envio e tente de novo.');
-      }
-      return started;
-    } catch {
-      // O hook trata o próprio erro, mas se a chamada lançar o operador precisa
-      // ver: o modal continua aberto para tentar de novo.
-      toast.error('Erro ao retomar a campanha.');
-      return false;
-    } finally {
-      setResuming(false);
-    }
-  }, [campaign, resuming, startCampaign]);
-
-  const handleEnd = useCallback(async () => {
-    if (!campaign || ending) return false;
-    setEnding(true);
-    try {
-      await cancelCampaign(campaign.id);
-      setEndOpen(false);
-      toast.warning('Campanha encerrada.');
-      onBack();
-      return true;
-    } catch {
-      toast.error('Erro ao encerrar a campanha.');
-      return false;
-    } finally {
-      setEnding(false);
-    }
-  }, [campaign, ending, cancelCampaign, onBack]);
+  // X157 — a aba aberta mora no endereço (`&ptab=`): recarregar ou compartilhar
+  // o link mantém a aba. `goPausedTab` faz pushState e dispara `popstate`, então
+  // o estado é sempre lido da URL, nunca escrito por fora dela.
+  const [tab, setTab] = useState<TalkXPausedTab>(() => parseTalkXPausedTabRoute(window.location.search).tab);
+  useEffect(() => {
+    const sync = () => {
+      const parsed = parseTalkXPausedTabRoute(window.location.search);
+      setTab(parsed.tab);
+      // `ptab` duplicado/desconhecido: reescreve o endereço sem criar histórico.
+      if (parsed.needsNormalization) replaceTalkXPausedTabRoute(parsed.tab);
+    };
+    sync();
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
 
   return (
     <TalkXQueryBoundary
       query={{ isLoading, isFetching, isError, error }}
-      entity="campanhas"
+      entity="as campanhas"
       onRetry={() => { void refetchCampaigns(); }}
       skeleton={<TalkXSkeletonRows rows={3} variant="cards" />}
       isEmpty={!campaign}
@@ -223,17 +268,63 @@ export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatus
             </p>
           </AlertCard>
 
-          {/* Painéis de acompanhamento (X160): série real do painel + benchmarks */}
-          <TalkXSentSummaryChart
-            points={panels?.points ?? []}
-            windowId={summaryWindow}
-            onWindowChange={setSummaryWindow}
-            pausedAt={campaign.paused_at ?? null}
-            loading={panelsLoading}
-          />
-          <TalkXKeyMetricsCard
-            metrics={panels?.metrics ?? keyMetricsFromCampaign(campaign, null)}
-            benchmarks={panels?.benchmarks ?? { ...KEY_METRICS_NO_BASELINE }}
+          {/* X157 — faixa das 8 abas do kit, cada uma com endereço */}
+          <div className="rounded-xl border border-border/70 bg-card/60 p-1 overflow-x-auto">
+            <div role="tablist" aria-label="Abas da campanha pausada" className="flex items-center gap-1 min-w-max">
+              {TALKX_PAUSED_TABS.map((id) => {
+                const active = id === tab;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => goPausedTab(id)}
+                    className={`h-8 px-3 rounded-lg text-2xs font-semibold whitespace-nowrap transition-colors ${
+                      active
+                        ? 'bg-primary/15 text-primary border border-primary/40'
+                        : 'text-foreground-secondary border border-transparent hover:bg-muted/40'
+                    }`}
+                  >
+                    {TALKX_PAUSED_TAB_LABELS[id]}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Conteúdo da aba (X157). Visão Geral reúne X158 (KPIs, anel e
+              segmentos) e X160 (série, benchmarks, checklist e resumo). */}
+          <TalkXPausedTabsPanel
+            tab={tab}
+            campaign={campaign}
+            onTab={goPausedTab}
+            timelineTitle="Linha do Tempo da Campanha"
+            timelineKinds={TIMELINE_LIFECYCLE_KINDS}
+            overview={(
+              <TalkXCampaignPausedOverview
+                campaign={campaign}
+                spark={overviewPanel.panel?.spark ?? null}
+                segments={segmentProgress.data}
+                segmentNames={segmentNamesQuery.data}
+                segmentsLoading={segmentProgress.isLoading}
+                segmentsError={segmentProgress.isError}
+                onRetrySegments={() => { void segmentProgress.refetch(); }}
+                segmentId={segmentId}
+                onSegmentChange={setSegmentId}
+              />
+            )}
+            summary={{
+              points: panels?.points ?? [],
+              windowId: summaryWindow,
+              onWindowChange: setSummaryWindow,
+              pausedAt: campaign.paused_at ?? null,
+              loading: panelsLoading,
+            }}
+            metrics={{
+              metrics: panels?.metrics ?? keyMetricsFromCampaign(campaign, null),
+              benchmarks: panels?.benchmarks ?? { ...KEY_METRICS_NO_BASELINE },
+            }}
           />
 
           {/* Ações */}
@@ -242,14 +333,20 @@ export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatus
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={() => { setResumeError(null); setResumeOpen(true); }}
-                className="h-9 px-4 rounded-lg border border-primary/40 bg-primary/10 text-primary text-xs font-semibold flex items-center gap-2 hover:bg-primary/20"
+                onClick={() => lifecycle.request({ kind: 'resume', target: { id: campaign.id, name: campaign.name } })}
+                disabled={lifecycle.isPending}
+                aria-busy={lifecycle.pendingKind === 'resume'}
+                className="h-9 px-4 rounded-lg border border-primary/40 bg-primary/10 text-primary text-xs font-semibold flex items-center gap-2 hover:bg-primary/20 disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                <Play className="w-4 h-4" />Retomar campanha
+                <Play className="w-4 h-4" />{lifecycle.pendingKind === 'resume' ? 'Retomando…' : 'Retomar campanha'}
               </button>
               <button
                 type="button"
-                onClick={() => setEndOpen(true)}
+                onClick={() => lifecycle.request({
+                  kind: 'cancel',
+                  target: { id: campaign.id, name: campaign.name },
+                  details: [{ label: 'Campanha', value: campaign.name }],
+                })}
                 className="h-9 px-4 rounded-lg border border-destructive/30 bg-destructive/8 text-destructive text-xs font-semibold flex items-center gap-2 hover:bg-destructive/15 ml-auto"
               >
                 <Square className="w-4 h-4" />Encerrar campanha
@@ -257,34 +354,8 @@ export function TalkXCampaignPaused({ campaignId, onBack, pausedByName, onStatus
             </div>
           </div>
 
-          {/* Modal: Retomar */}
-          <TalkXConfirmDialog
-            open={resumeOpen}
-            onClose={() => { setResumeOpen(false); setResumeError(null); }}
-            onConfirm={() => handleResume()}
-            icon={Play}
-            iconColor="blue"
-            title="Retomar campanha?"
-            entityName={campaign.name}
-            description={resumeError ?? 'Os envios serão continuados a partir de onde pararam. Contatos já processados não são reenviados.'}
-            confirmLabel="Retomar"
-            loading={resuming}
-          />
-
-          {/* Modal: Encerrar */}
-          <TalkXConfirmDialog
-            open={endOpen}
-            onClose={() => setEndOpen(false)}
-            onConfirm={() => handleEnd()}
-            icon={Square}
-            iconColor="red"
-            tone="danger"
-            title="Encerrar campanha?"
-            entityName={campaign.name}
-            description="Os destinatários restantes não receberão a mensagem. Esta ação não pode ser desfeita."
-            confirmLabel="Encerrar"
-            loading={ending}
-          />
+          {/* Diálogo único do ciclo de vida (encerrar) */}
+          <TalkXLifecycleDialog controller={lifecycle} />
         </div>
       ) : null}
     </TalkXQueryBoundary>

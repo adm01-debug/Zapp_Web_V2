@@ -10,9 +10,17 @@ type SubTab = 'active' | 'completed' | 'all';
 interface GoalsTableProps {
   goals: Goal[];
   onConfigure: () => void;
+  /** Título do card; acompanha o período escolhido (dia/semana/mês). */
+  title?: string;
+  subtitle?: string;
 }
 
-export function GoalsTable({ goals, onConfigure }: GoalsTableProps) {
+export function GoalsTable({
+  goals,
+  onConfigure,
+  title = 'Metas do dia',
+  subtitle = 'Acompanhe o progresso das suas metas ativas.',
+}: GoalsTableProps) {
   const [subTab, setSubTab] = useState<SubTab>('active');
   const reducedMotion = useReducedMotion();
 
@@ -38,8 +46,8 @@ export function GoalsTable({ goals, onConfigure }: GoalsTableProps) {
     <DashboardCard testid="goals-table-card" variant="comfortable">
       <SectionHeader
         icon={Target}
-        title="Metas do dia"
-        subtitle="Acompanhe o progresso das suas metas ativas."
+        title={title}
+        subtitle={subtitle}
         tileSize={44}
         size="lg"
         right={(
@@ -110,7 +118,7 @@ export function GoalsTable({ goals, onConfigure }: GoalsTableProps) {
                     <td className="pr-2">
                       <div className="flex items-center gap-3">
                         <div className="w-9 h-9 rounded-[10px] bg-primary/15 flex items-center justify-center shrink-0">
-                          <Icon className="w-[18px] h-[18px] text-primary-glow" />
+                          <Icon className="w-[18px] h-[18px] text-[hsl(var(--primary-text))]" />
                         </div>
                         <div className="min-w-0">
                           <p className="text-sm font-semibold text-foreground truncate">{goal.label}</p>

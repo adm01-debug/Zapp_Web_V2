@@ -3,6 +3,7 @@ import { TrendingUp } from 'lucide-react';
 import { AreaChart, Area, XAxis, YAxis, ResponsiveContainer } from 'recharts';
 import { CHART_TICK_FONT_SIZE_SM } from '@/lib/chart-theme';
 import { DashboardCard, SectionHeader, CardSelect } from './DashboardCard';
+import { OwnPeriodBadge } from './OwnPeriodBadge';
 import { useRealSentimentData } from '@/hooks/dashboard/useSentimentTrend';
 
 const LEGEND = [
@@ -20,6 +21,7 @@ export function SentimentTrendCard() {
       <SectionHeader
         icon={TrendingUp}
         title="Tendência de Sentimento"
+        badge={<OwnPeriodBadge label="Período próprio" detail="Não segue o período nem a fila/agente do topo: usa o seletor deste cartão." />}
         tileSize={34}
         right={(
           <CardSelect

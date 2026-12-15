@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { TeamConversation } from '@/hooks/chat/useTeamChat';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,10 +8,18 @@ import { format } from 'date-fns';
 import { Skeleton } from '@/components/ui/skeleton';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AddMembersDialog } from './AddMembersDialog';
+import { GroupManagementDialog } from './GroupManagementDialog';
+import { TransferConversationDialog } from './TransferConversationDialog';
 import { TeamChatHeader } from './TeamChatHeader';
 import { TeamChatInputArea } from './TeamChatInputArea';
 import { TeamMessageItem } from './TeamMessageItem';
+import { TeamPerformancePanel } from './TeamPerformancePanel';
 import { useTeamChatPanel } from './useTeamChatPanel';
+import { EnterDepartmentByCode } from './EnterDepartmentByCode';
+import { RequestDepartmentAccess } from './RequestDepartmentAccess';
+import { TeamChatAnnouncer, TeamChatSkipLink } from './TeamChatA11y';
+import { TeamFilesPanel } from './TeamFilesPanel';
+import { ParticipantStatsGraph } from './ParticipantStatsGraph';
 
 /* eslint-disable react-hooks/refs, react-hooks/immutability */
 
@@ -73,14 +81,31 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
     }
   };
 
+  // E87 — o leitor de tela ouve a mensagem de outra pessoa assim que ela chega.
+  // A primeira carga entra silenciosa (o histórico não é novidade); só o id novo fala.
+  const ultimaDeOutro = useMemo(() => {
+    const outras = s.messages.filter((m) => m.sender_id !== s.profile?.id);
+    return outras[outras.length - 1] ?? null;
+  }, [s.messages, s.profile?.id]);
+  const [anuncio, setAnuncio] = useState('');
+  const anunciadaRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!ultimaDeOutro) return;
+    if (anunciadaRef.current === null) { anunciadaRef.current = ultimaDeOutro.id; return; }
+    if (anunciadaRef.current === ultimaDeOutro.id) return;
+    anunciadaRef.current = ultimaDeOutro.id;
+    const autor = ultimaDeOutro.sender?.name ?? 'um colega';
+    const corpo = ultimaDeOutro.content?.trim() || (ultimaDeOutro.message_type !== 'text' ? 'anexo' : '');
+    setAnuncio(corpo ? `Nova mensagem de ${autor}: ${corpo}` : `Nova mensagem de ${autor}`);
+  }, [ultimaDeOutro]);
+
   // E68: locked view for non-members of department channels
   if (!isChannelMember) {
     return (
       <div className="flex flex-col h-full w-full relative">
         <TeamChatHeader conversation={conversation} showDetails={showDetails} voiceId={s.tts.voiceId} speed={s.tts.speed}
           showSearch={false} isMuted={s.isMuted} onBack={onBack} onToggleDetails={onToggleDetails}
-          onToggleSearch={() => {}} onAddMembers={() => {}} onVoiceChange={s.tts.setVoiceId} onSpeedChange={s.tts.setSpeed}
-          onToggleMute={() => {}} />
+          onVoiceChange={s.tts.setVoiceId} onSpeedChange={s.tts.setSpeed} />
         <div className="flex-1 flex flex-col items-center justify-center gap-4 p-8 bg-muted/5">
           <div className="rounded-full bg-muted p-4">
             <Lock className="w-8 h-8 text-muted-foreground" aria-hidden />
@@ -88,9 +113,11 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
           <div className="text-center">
             <h3 className="text-base font-semibold text-foreground">Conteúdo Protegido</h3>
             <p className="text-sm text-muted-foreground mt-1 max-w-xs">
-              Este canal é exclusivo para membros do departamento. Solicite um convite ao administrador.
+              Este canal é exclusivo para membros do departamento. Peça acesso aos responsáveis ou, se já tiver um código de convite, digite abaixo.
             </p>
           </div>
+          <RequestDepartmentAccess departmentId={String(convAny.department_id)} />
+          <EnterDepartmentByCode />
         </div>
       </div>
     );
@@ -98,10 +125,22 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
 
   return (
     <div className="flex flex-col h-full w-full relative">
+      {/* E86 — skip link para a lista de mensagens: sem ele, teclado e leitor de
+          tela atravessam cabeçalho, busca e toolbar a cada mensagem nova. */}
+      <TeamChatSkipLink />
+      <TeamChatAnnouncer message={anuncio} />
       <TeamChatHeader conversation={conversation} showDetails={showDetails} voiceId={s.tts.voiceId} speed={s.tts.speed}
-        showSearch={s.showSearch} isMuted={s.isMuted} onBack={onBack} onToggleDetails={onToggleDetails}
+        showSearch={s.showSearch} showPerformance={s.showStats} isMuted={s.isMuted} onBack={onBack} onToggleDetails={onToggleDetails}
         canTransferDepartment={s.canTransferDepartment}
+        isGroupCreator={s.isGroupCreator} canTransfer={s.canTransferOwnership}
+        onRenameGroup={() => s.setShowGroupManagement(true)} onLeaveGroup={() => s.setShowGroupManagement(true)}
+        onTransfer={() => s.setShowTransferDialog(true)}
+        pinned={s.conversationPinned} archived={s.conversationArchived}
+        onTogglePin={() => s.flagsMutation.mutate({ conversationId: conversation.id, is_pinned: !s.conversationPinned })}
+        onToggleArchive={() => s.flagsMutation.mutate({ conversationId: conversation.id, is_archived: !s.conversationArchived })}
         onToggleSearch={() => { s.setShowSearch(!s.showSearch); if (s.showSearch) s.setSearchQuery(''); }}
+        onTogglePerformance={() => s.setShowStats(!s.showStats)}
+        showFiles={s.showFiles} onToggleFiles={() => s.setShowFiles(!s.showFiles)}
         onAddMembers={() => s.setShowAddMembers(true)} onVoiceChange={s.tts.setVoiceId} onSpeedChange={s.tts.setSpeed}
         onToggleMute={() => s.muteMutation.mutate({ conversationId: conversation.id, muted: !s.isMuted })} />
 
@@ -121,7 +160,17 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
         )}
       </AnimatePresence>
 
-      <div ref={s.scrollRef} className="flex-1 overflow-auto p-4 space-y-1 bg-muted/5" onScroll={handleScroll} role="log" aria-label="Mensagens da conversa" aria-live="polite">
+      {s.showStats && (
+        <>
+          <TeamPerformancePanel conversationId={conversation.id} />
+          {/* Por participante: barra de enviadas/entregues/lidas da conversa. */}
+          <ParticipantStatsGraph conversationId={conversation.id} />
+        </>
+      )}
+
+      {s.showFiles && <TeamFilesPanel />}
+
+      <div ref={s.scrollRef} id="team-chat-messages" tabIndex={-1} className="flex-1 overflow-auto p-4 space-y-1 bg-muted/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring" onScroll={handleScroll} role="log" aria-label="Mensagens da conversa" aria-live="polite">
         {s.isLoading ? (
           <div className="space-y-3">{Array.from({ length: 4 }).map((_, i) => <div key={i} className={cn("flex", i % 2 === 0 ? "justify-start" : "justify-end")}><Skeleton className="h-10 rounded-2xl" style={{ width: 120 + (i % 3) * 60 }} /></div>)}</div>
         ) : s.searchError ? (
@@ -189,6 +238,12 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
 
       {s.showScrollDown && <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-10"><Button size="icon" variant="secondary" className="rounded-full shadow-lg h-8 w-8" onClick={s.scrollToBottom} aria-label="Voltar ao final"><ArrowDown className="w-4 h-4" /></Button></div>}
 
+      {/* F85: quem está digitando aparece acima do campo, como no WhatsApp. */}
+      <p role="status" aria-live="polite" data-testid="team-typing-indicator"
+        className="px-4 pb-1 text-xs italic text-muted-foreground min-h-[1rem] empty:hidden">
+        {s.typingLabel ?? ''}
+      </p>
+
       <TeamChatInputArea conversationId={conversation.id} text={s.text} setText={s.setText} replyTo={s.replyTo}
         isRecordingAudio={s.isRecordingAudio} isPending={s.sendMutation.isPending} onSend={s.handleSend}
         onCancelReply={() => s.setReplyTo(null)} onRecordToggle={() => s.setIsRecordingAudio(!s.isRecordingAudio)}
@@ -196,6 +251,25 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
         onSendCustomEmoji={s.handleSendCustomEmoji} onFileSent={s.handleFileSent} />
 
       <AddMembersDialog open={s.showAddMembers} onOpenChange={s.setShowAddMembers} conversation={conversation} />
+
+      {s.showGroupManagement && (
+        <GroupManagementDialog key={conversation.id} open onOpenChange={s.setShowGroupManagement}
+          conversation={conversation} isGroupCreator={s.isGroupCreator} canManageMembers={s.canManageMembers}
+          currentUserId={s.profile?.id ?? ''}
+          isRenamePending={s.renameConvMutation.isPending} isLeavePending={s.leaveMutation.isPending}
+          isRoleChangePending={s.setMemberRoleMutation.isPending}
+          onRename={name => s.renameConvMutation.mutate({ conversationId: conversation.id, name })}
+          onRemoveMember={profileId => s.removeMemberMutation.mutate({ conversationId: conversation.id, profileId })}
+          onChangeMemberRole={(profileId, role) => s.setMemberRoleMutation.mutate({ conversationId: conversation.id, profileId, role })}
+          onLeave={() => s.leaveMutation.mutate({ conversationId: conversation.id }, {
+            onSuccess: () => { s.setShowGroupManagement(false); onBack(); },
+          })} />
+      )}
+
+      {s.showTransferDialog && s.profile && (
+        <TransferConversationDialog key={conversation.id} open onOpenChange={s.setShowTransferDialog}
+          conversation={conversation} currentUserId={s.profile.id} />
+      )}
     </div>
   );
 }

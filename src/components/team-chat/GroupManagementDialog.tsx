@@ -23,19 +23,38 @@ import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { UserMinus, LogOut, Users, Trash2 } from 'lucide-react';
-import type { TeamConversation } from '@/hooks/team-chat/teamChatTypes';
+import type { TeamConversation, TeamMemberRole } from '@/hooks/team-chat/teamChatTypes';
 
 interface MemberItem {
   id: string;
   name: string | null;
   avatar_url?: string | null;
+  role?: TeamMemberRole;
 }
+
+/** Vocabulário do CHECK `team_conversation_members_member_role_check` em PT-BR. */
+const ROLE_LABEL: Record<TeamMemberRole, string> = {
+  owner: 'Dono',
+  admin: 'Admin',
+  member: 'Membro',
+};
+
+const ROLE_OPTIONS: TeamMemberRole[] = ['owner', 'admin', 'member'];
 
 interface Props {
   open: boolean;
   onOpenChange: (v: boolean) => void;
   conversation: TeamConversation;
+  /** Renomear e excluir: a RLS de UPDATE/DELETE em team_conversations exige o created_by. */
   isGroupCreator: boolean;
+  /** Remover membro: a RPC remove_team_member aceita dono (member_role) ou criador. */
+  canManageMembers?: boolean;
+  /**
+   * Mudar o papel de um membro (RPC `set_team_member_role`). Sem a prop o papel
+   * aparece só como selo — nunca um controle que o banco recusaria.
+   */
+  onChangeMemberRole?: (profileId: string, role: TeamMemberRole) => void;
+  isRoleChangePending?: boolean;
   currentUserId: string;
   isRenamePending?: boolean;
   isRemovePending?: boolean;
@@ -52,18 +71,41 @@ export function GroupManagementDialog({
   onOpenChange,
   conversation,
   isGroupCreator,
+  canManageMembers = isGroupCreator,
   currentUserId,
   isRenamePending,
   isLeavePending,
   isDeletePending,
+  isRoleChangePending,
   onRename,
   onRemoveMember,
+  onChangeMemberRole,
   onLeave,
   onDelete,
 }: Props) {
   const [name, setName] = useState(conversation.name ?? '');
 
-  const members = (conversation.members ?? []) as unknown as MemberItem[];
+  // `members` são linhas de team_conversation_members: o id do membro para "você" e
+  // para a remoção é o profile_id (o id da linha não casa com nada na RLS).
+  const members: MemberItem[] = (conversation.members ?? []).map(m => ({
+    id: m.profile_id,
+    name: m.profile?.name ?? null,
+    avatar_url: m.profile?.avatar_url ?? null,
+    role: m.member_role,
+  }));
+
+  // A RPC leave_team_group promove o membro mais antigo quando sai o último dono e
+  // exclui o grupo quando sai o único membro: o aviso de saída diz o que vai acontecer.
+  const membros = conversation.members ?? [];
+  const eu = membros.find(m => m.profile_id === currentUserId);
+  const souMembro = !!eu;
+  const souDono = eu?.member_role === 'owner';
+  const donos = membros.filter(m => m.member_role === 'owner').length;
+  const saidaAviso = membros.length <= 1
+    ? 'Você é o único membro: o grupo e as mensagens serão excluídos.'
+    : souDono && donos === 1
+      ? 'Você é o único dono: o membro mais antigo passa a ser o dono do grupo.'
+      : 'Você precisará ser adicionado novamente para participar.';
 
   const handleRename = () => {
     const trimmed = name.trim();
@@ -132,12 +174,35 @@ export function GroupManagementDialog({
                           </AvatarFallback>
                         </Avatar>
                         <span className="flex-1 text-sm truncate">{displayName}</span>
+                        {/*
+                          O papel já existia no banco (`member_role`) e na regra das RPCs,
+                          mas a lista não o mostrava nem deixava mudar: promover ou rebaixar
+                          só dava por transferência total da posse. Quem pode gerenciar vê o
+                          seletor (que já mostra o papel); os demais vêem o selo.
+                        */}
+                        {canManageMembers && !isMe && onChangeMemberRole ? (
+                          <select
+                            aria-label={`Papel de ${displayName}`}
+                            value={member.role ?? 'member'}
+                            disabled={isRoleChangePending}
+                            onChange={e => onChangeMemberRole(member.id, e.target.value as TeamMemberRole)}
+                            className="h-6 rounded border border-input bg-background px-1 text-3xs text-muted-foreground disabled:opacity-50"
+                          >
+                            {ROLE_OPTIONS.map(papel => (
+                              <option key={papel} value={papel}>{ROLE_LABEL[papel]}</option>
+                            ))}
+                          </select>
+                        ) : member.role ? (
+                          <span className="text-3xs text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
+                            {ROLE_LABEL[member.role]}
+                          </span>
+                        ) : null}
                         {isMe && (
                           <span className="text-3xs text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
                             você
                           </span>
                         )}
-                        {isGroupCreator && !isMe && (
+                        {canManageMembers && !isMe && (
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
                               <Button
@@ -178,7 +243,7 @@ export function GroupManagementDialog({
             </>
           )}
 
-          {!isGroupCreator && (
+          {souMembro && (
             <>
               <Separator />
               <AlertDialog>
@@ -197,8 +262,7 @@ export function GroupManagementDialog({
                   <AlertDialogHeader>
                     <AlertDialogTitle>Sair do grupo</AlertDialogTitle>
                     <AlertDialogDescription>
-                      Sair de <strong>{conversation.name}</strong>? Você precisará
-                      ser adicionado novamente para participar.
+                      Sair de <strong>{conversation.name}</strong>? {saidaAviso}
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>

@@ -22,13 +22,17 @@ ruim() { echo "  [FALHOU] $*"; FALHAS=$((FALHAS+1)); }
 command -v docker >/dev/null || { echo "docker ausente"; exit 2; }
 [[ -f "$MIG" ]] || { echo "migration nao encontrada: $MIG"; exit 2; }
 
-docker rm -f "$NAME" >/dev/null 2>&1 || true
+docker rm -f -v "$NAME" >/dev/null 2>&1 || true
 docker run -d --name "$NAME" -e POSTGRES_PASSWORD=teste -e POSTGRES_DB=teste "$IMG" >/dev/null
-trap 'docker rm -f "$NAME" >/dev/null 2>&1 || true' EXIT
+trap 'docker rm -f -v "$NAME" >/dev/null 2>&1 || true' EXIT
 
 consec=0
 for _ in $(seq 1 90); do
-  if docker exec "$NAME" pg_isready -U postgres -d teste >/dev/null 2>&1; then
+  # A imagem oficial sobe um servidor TEMPORARIO (so socket) antes do definitivo:
+  # pg_isready isolado acerta essa janela. Exigir o marcador do init + query viva
+  # remove o flake sem afrouxar nenhum contrato.
+  if docker logs "$NAME" 2>&1 | grep -q 'PostgreSQL init process complete; ready for start up.' &&
+     docker exec "$NAME" psql -X -Atq -U postgres -d teste -c 'SELECT 1' >/dev/null 2>&1; then
     consec=$((consec + 1))
     [[  "$consec" -ge 3 ]] && break
   else

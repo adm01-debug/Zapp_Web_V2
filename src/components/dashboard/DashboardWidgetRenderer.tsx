@@ -70,7 +70,8 @@ export function buildStatsCards(stats: DashboardStats) {
       iconBg: 'bg-primary/15',
     },
     {
-      title: 'Tempo Médio de Resposta',
+      // Mediana do período (dashboard_kpi.avgResponseToday é percentile_cont(0.5)) — DASH-029.
+      title: 'Tempo Mediano de Resposta',
       value: formatResponseTime(stats.avgResponseTime),
       change: stats.avgResponseTime !== null && stats.avgResponseTime < 180 ? 'Dentro do SLA' : stats.avgResponseTime !== null ? 'Acima do SLA' : 'Sem dados',
       changeType: (stats.avgResponseTime !== null && stats.avgResponseTime < 180 ? 'positive' : 'negative') as 'positive' | 'negative',
@@ -356,7 +357,7 @@ function QueuesWidget({ stats }: { stats: DashboardStats }) {
                       </div>
                     </div>
                     <div className="relative">
-                      <Progress value={progressPercent} className="h-2.5 bg-muted" />
+                      <Progress value={progressPercent} aria-label={`Atendentes online da fila ${queue.name}`} className="h-2.5 bg-muted" />
                       <motion.div className="absolute inset-0 rounded-full opacity-30" style={{ background: `linear-gradient(90deg, ${queue.color}, transparent)`, width: `${progressPercent}%` }} animate={{ opacity: [0.3, 0.5, 0.3] }} transition={{ duration: 2, repeat: Infinity }} />
                     </div>
                   </motion.div>

@@ -5,7 +5,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
-import { TrendingUp, TrendingDown, Minus, AlertTriangle, RefreshCw, Target, Clock, Calendar } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, AlertTriangle, RefreshCw, Target, Clock, Calendar, CheckCircle } from 'lucide-react';
 import { useSLAHistory, HistoryPeriod } from '@/hooks/sla/useSLAHistory';
 import { cn } from '@/lib/utils';
 import { SLARateChart, SLAViolationsChart, SLABestWorstDays } from './SLACharts';
@@ -34,7 +34,7 @@ const TrendIndicator = ({ trend, inverse = false, label }: { trend: { direction:
 
 export const SLAHistoryDashboard = () => {
   const [period, setPeriod] = useState<HistoryPeriod>('30d');
-  const { data, loading } = useSLAHistory(period);
+  const { data, loading, isError } = useSLAHistory(period);
   const queryClient = useQueryClient();
 
   if (loading) {
@@ -47,8 +47,10 @@ export const SLAHistoryDashboard = () => {
     );
   }
 
-  // Erro de consulta: `data` só é null depois do carregamento; o hook devolve sempre um objeto.
-  if (!data) {
+  // Erro de consulta: DASH-088 — o sinal é o `isError` do hook (não a ausência de `data`,
+  // que também acontece antes do primeiro carregamento). Sem dado e sem erro = vazio.
+  // `!data` estreita `data` para não-nulo no restante do componente (tsc).
+  if (isError || !data) {
     return (
       <Card data-testid="sla-history-erro" className="p-8 text-center">
         <AlertTriangle className="h-12 w-12 mx-auto mb-4 text-destructive" />
@@ -72,6 +74,8 @@ export const SLAHistoryDashboard = () => {
   const summaryCards = [
     { icon: Target, color: 'primary', label: 'Taxa SLA Geral', value: `${data.totals.overallSLARate.toFixed(1)}%`, extra: <TrendIndicator trend={data.trends.overall} label="vs período anterior" /> },
     { icon: Clock, color: 'warning', label: 'Violações 1ª Resposta', value: data.totals.firstResponseBreaches, extra: <TrendIndicator trend={data.trends.firstResponse} inverse label="vs período anterior" /> },
+    // DASH-021: o desfecho de resolução passou a ser gravado no fechamento da conversa.
+    { icon: CheckCircle, color: 'destructive', label: 'Violações Resolução', value: data.totals.resolutionBreaches, extra: <p className="text-sm text-muted-foreground mt-1">fechamentos fora do prazo</p> },
     { icon: Calendar, color: 'info', label: 'Total Conversas', value: data.totals.totalConversations, extra: <p className="text-sm text-muted-foreground mt-1">{data.totals.totalBreaches} violações totais</p> },
   ];
 

@@ -19,9 +19,12 @@
   bloqueio ativo tende a estender o bloqueio, não encurtá-lo. O sistema recusa essas ações no
   servidor enquanto `global_settings.whatsapp_maintenance_until` estiver no futuro: a edge
   `evolution-api` barra `connect`/`restart-instance`/`disconnect`/`create-instance`/
-  `create-connection` e devolve `{ error: true, message }` com o motivo e o fim da janela. **Os
-  botões continuam visíveis** — o que existe é a recusa da edge, anunciada com esse motivo (faixa
-  global de conexões e lista de conexões). Recusa sem motivo ("Erro ao reconectar") é falha de
+  `create-connection` e devolve `{ error: true, message }` com o motivo e o fim da janela. A faixa
+  global de conexões avisa **antes** do clique (SL-017): lê a janela pela edge
+  (`evolution-api/maintenance-status`, só `{ until, active }`), mostra "WhatsApp em pausa de
+  proteção contra bloqueio da Meta até DD/MM HH:mm — não tente reconectar" e desabilita o
+  Reconectar dela. A lista de conexões **continua com os botões ativos** — lá o que existe é a
+  recusa da edge, anunciada com o motivo. Recusa sem motivo ("Erro ao reconectar") é falha de
   transporte, não licença para insistir; nenhuma mensagem é perdida por causa da janela.
 - **Não trocar de aparelho/reinstalar o WhatsApp** no celular vinculado durante o bloqueio.
 - **Não criar uma segunda instância "provisória"** sem decisão explícita — ver E04 no plano
@@ -39,9 +42,11 @@
    where key = 'whatsapp_maintenance_until';
    ```
    Isso bloqueia as ações na edge `evolution-api` (recusa com o motivo, no lugar de erro genérico).
-   A UI **não** desabilita os botões: `global_settings` só é legível por admin/supervisor, então
-   quem informa o motivo é a própria edge. Botão desabilitado, aviso sumido ou silêncio são outra
-   coisa (falha de transporte/tela), nunca sinal verde.
+   `global_settings` só é legível por admin/supervisor, então quem informa a janela é a edge: a
+   faixa global de conexões consulta `evolution-api/maintenance-status` a cada minuto (só com
+   conexão caída), mostra o fim da janela e desabilita o Reconectar dela. A lista de conexões não
+   desabilita botões — depende da recusa da edge. Aviso sumido ou silêncio (falha da leitura cai
+   em "sem janela") nunca é sinal verde: o bloqueio de verdade continua na edge.
 3. **Avisar o time** que o WhatsApp está fora e por quê (mensagens não param de chegar, só não
    são entregues — conferir depois quem escreveu sem resposta).
 4. **Decidir sobre número reserva** (swap de instância) — só com decisão explícita, ver E04 do

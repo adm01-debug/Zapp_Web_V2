@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { toast } from 'sonner';
 import { log } from '@/lib/logger';
+import { nextScheduledSend } from '@/lib/scheduledReportSchedule';
 
 // Mesma forma simples de `src/lib/emailRecipients.ts` (SIMPLE_EMAIL_RE): exige
 // domínio com ponto e recusa espaços, vírgula, `;` e `<>`.
@@ -33,15 +34,13 @@ const EMPTY_REPORT: Partial<ScheduledReport> = {
   is_active: true,
 };
 
+/** 08:00 de Brasília, a mesma regra da edge (DASH-082); outra frequência fica no instante atual. */
 function calculateNextSendAt(frequency: string): string {
   const now = new Date();
-  const next = new Date(now);
-  switch (frequency) {
-    case 'daily': next.setDate(next.getDate() + 1); next.setHours(8, 0, 0, 0); break;
-    case 'weekly': next.setDate(next.getDate() + ((1 + 7 - next.getDay()) % 7 || 7)); next.setHours(8, 0, 0, 0); break;
-    case 'monthly': next.setMonth(next.getMonth() + 1, 1); next.setHours(8, 0, 0, 0); break;
+  if (frequency === 'daily' || frequency === 'weekly' || frequency === 'monthly') {
+    return nextScheduledSend(frequency, now) ?? now.toISOString();
   }
-  return next.toISOString();
+  return now.toISOString();
 }
 
 export function useScheduledReports() {

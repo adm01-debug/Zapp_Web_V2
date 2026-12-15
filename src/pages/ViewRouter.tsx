@@ -56,6 +56,7 @@ const VIEW_MAP: Record<string, React.LazyExoticComponent<React.ComponentType<Rec
   'transcriptions': Views.TranscriptionsHistoryView,
   'admin': Views.AdminView,
   'supervisao': Views.SupervisaoView,
+  'operacao': Views.OperacaoView,
 'sentiment': Views.SentimentAlertsDashboard,
   'reports': Views.AdvancedReportsView,
   'security': Views.SecurityView,
@@ -92,6 +93,7 @@ const VIEW_MAP: Record<string, React.LazyExoticComponent<React.ComponentType<Rec
   'media-migration': Views.MediaMigrationTool,
   'crm360': Views.CRM360ExplorerView,
   'ai-usage': Views.AIUsageDashboard,
+  'copilot-retention': Views.CopilotRetentionPage,
   'search-insights': Views.SearchInsightsView,
   'sla': Views.SLADashboardView,
   'talkx': Views.TalkXView,
@@ -139,7 +141,14 @@ export function ViewRouter({ currentView, userId, canGoBack, canGoForward, onGoB
     }
     if (!authorized) {
       if (currentView === 'talkx') {
-        return <TalkXNoPermissionState />;
+        // X048 — o botao "Falar com o administrador" só é desenhado quando a acao
+        // existe (kit/states.tsx). Sem a prop, a tela de sem-permissao do Talk X
+        // ficava sem saida nenhuma para o atendente.
+        return (
+          <TalkXNoPermissionState
+            onContactAdmin={onNavigateTo ? () => onNavigateTo('team-chat') : undefined}
+          />
+        );
       }
       return <RestrictedView onNavigateTo={onNavigateTo} />;
     }

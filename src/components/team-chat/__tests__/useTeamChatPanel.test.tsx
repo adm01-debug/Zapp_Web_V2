@@ -38,8 +38,10 @@ vi.mock('@/hooks/chat/useTeamChat', () => ({
 vi.mock('@/hooks/team-chat/useTeamChatMutations', () => ({
   useRenameConversation: () => ({ mutateAsync: vi.fn() }),
   useRemoveConversationMember: () => ({ mutateAsync: vi.fn() }),
+  useSetTeamMemberRole: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
   useLeaveConversation: () => ({ mutateAsync: vi.fn() }),
   useDeleteConversation: () => ({ mutateAsync: vi.fn() }),
+  useSetTeamMemberFlags: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
 }));
 
 vi.mock('@/hooks/team-chat/useTeamMessages', () => ({
@@ -50,9 +52,17 @@ vi.mock('@/hooks/team-chat/useTeamMessageReactions', () => ({
   useTeamMessageReactions: () => ({}),
 }));
 
-vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: vi.fn(), storage: { from: vi.fn() } },
-}));
+vi.mock('@/integrations/supabase/client', () => {
+  // F85: o painel passou a abrir o canal de "digitando" (useTeamTyping) — o mock
+  // precisa do canal, senão o renderHook morre em `supabase.channel is not a function`.
+  const canal: Record<string, unknown> = {};
+  canal.on = () => canal;
+  canal.subscribe = () => canal;
+  canal.send = vi.fn(() => Promise.resolve('ok'));
+  return {
+    supabase: { from: vi.fn(), storage: { from: vi.fn() }, channel: () => canal, removeChannel: () => Promise.resolve('ok') },
+  };
+});
 
 const convA = { id: 'conv-a' } as TeamConversation;
 const convB = { id: 'conv-b' } as TeamConversation;
@@ -87,5 +97,29 @@ describe('useTeamChatPanel — estado por conversa (R2-AUTH-010)', () => {
 
     expect(result.current.text).toBe('continuo aqui');
     expect(result.current.replyTo?.id).toBe('msg-2');
+  });
+});
+
+describe('useTeamChatPanel — canManageMembers (F46)', () => {
+  const grupo = (created_by: string | null, role: 'owner' | 'member') => ({
+    id: 'conv-g', type: 'group', created_by,
+    members: [{ id: 'm-1', conversation_id: 'conv-g', profile_id: 'user-1', member_role: role }],
+  }) as unknown as TeamConversation;
+
+  it('criador gerencia membros', () => {
+    const { result } = renderHook(() => useTeamChatPanel(grupo('user-1', 'member')));
+    expect(result.current.isGroupCreator).toBe(true);
+    expect(result.current.canManageMembers).toBe(true);
+  });
+
+  it('dono promovido pelo leave_team_group (não criador) também gerencia membros', () => {
+    const { result } = renderHook(() => useTeamChatPanel(grupo('user-saiu', 'owner')));
+    expect(result.current.isGroupCreator).toBe(false);
+    expect(result.current.canManageMembers).toBe(true);
+  });
+
+  it('membro comum não gerencia', () => {
+    const { result } = renderHook(() => useTeamChatPanel(grupo('user-saiu', 'member')));
+    expect(result.current.canManageMembers).toBe(false);
   });
 });

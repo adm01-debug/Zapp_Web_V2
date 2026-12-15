@@ -64,9 +64,11 @@ interface SectionHeaderProps {
   tileColor?: keyof typeof sectionTileColor;
   /** Ícone em cor sólida sem tile (mockup "Destaque do dia" ★ amarelo). */
   iconClassName?: string;
+  /** Selo ao lado do título (ex.: `OwnPeriodBadge`), na mesma linha — não muda a altura do cabeçalho. */
+  badge?: ReactNode;
 }
 
-export function SectionHeader({ icon: Icon, title, subtitle, tileSize, right, size = 'md', tileColor = 'blue', iconClassName }: SectionHeaderProps) {
+export function SectionHeader({ icon: Icon, title, subtitle, tileSize, right, size = 'md', tileColor = 'blue', iconClassName, badge }: SectionHeaderProps) {
   const lg = size === 'lg';
   return (
     <div className={cn('flex items-center gap-3', lg ? 'mb-4' : 'mb-2')}>
@@ -86,7 +88,14 @@ export function SectionHeader({ icon: Icon, title, subtitle, tileSize, right, si
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <p className={cn('font-bold text-foreground truncate', lg ? 'text-lg tracking-[-0.01em]' : 'text-[15px]')}>{title}</p>
+        {badge ? (
+          <div className="flex items-center gap-1.5 min-w-0">
+            <p className={cn('font-bold text-foreground truncate min-w-0', lg ? 'text-lg tracking-[-0.01em]' : 'text-[15px]')}>{title}</p>
+            {badge}
+          </div>
+        ) : (
+          <p className={cn('font-bold text-foreground truncate', lg ? 'text-lg tracking-[-0.01em]' : 'text-[15px]')}>{title}</p>
+        )}
         {subtitle && <p className={cn('text-foreground-secondary truncate', lg ? 'text-[13px] mt-0.5' : 'text-xs')}>{subtitle}</p>}
       </div>
       {right}
@@ -275,17 +284,20 @@ interface GhostButtonProps {
   className?: string;
   title?: string;
   size?: 'sm' | 'md';
+  /** Usa semântica nativa para impedir ações inválidas, inclusive por teclado. */
+  disabled?: boolean;
 }
 
 /** Botão bordado dos mockups ("Exportar", ícone download, chevron circular). */
-export function GhostButton({ children, onClick, icon: Icon, className, title, size = 'md' }: GhostButtonProps) {
+export function GhostButton({ children, onClick, icon: Icon, className, title, size = 'md', disabled = false }: GhostButtonProps) {
   const h = size === 'sm' ? 'h-8 text-xs' : 'h-9 text-[13px]';
   return (
     <button
       type="button"
       title={title}
       onClick={onClick}
-      className={cn('inline-flex items-center gap-2 rounded-lg border border-border/70 bg-input/40 text-foreground font-medium hover:bg-muted/50 transition-colors shrink-0', h, children ? 'px-3.5' : 'w-9 justify-center', className)}
+      disabled={disabled}
+      className={cn('inline-flex items-center gap-2 rounded-lg border border-border/70 bg-input/40 text-foreground font-medium hover:bg-muted/50 transition-colors shrink-0 disabled:pointer-events-none disabled:cursor-not-allowed', h, children ? 'px-3.5' : 'w-9 justify-center', className)}
     >
       {Icon && <Icon className="w-4 h-4" />}
       {children}
@@ -294,11 +306,19 @@ export function GhostButton({ children, onClick, icon: Icon, className, title, s
 }
 
 /** Barra de progresso fina dos mockups (h-1.5/h-2, fundo muted, fill colorido). */
-export function ProgressBar({ value, tone = 'info', className, height = 6 }: { value: number; tone?: keyof typeof pillTone; className?: string; height?: 4 | 6 | 8 }) {
+export function ProgressBar({ value, tone = 'info', className, height = 6, label }: { value: number; tone?: keyof typeof pillTone; className?: string; height?: 4 | 6 | 8; label?: string }) {
   const fill = { success: 'bg-dash-green', danger: 'bg-dash-red', warning: 'bg-dash-amber', info: 'bg-primary', violet: 'bg-violeta', muted: 'bg-muted-foreground' }[tone];
   const pct = Math.max(0, Math.min(100, value));
   return (
-    <div className={cn('w-full rounded-full bg-muted/50 overflow-hidden', className)} style={{ height }}>
+    <div
+      className={cn('w-full rounded-full bg-muted/50 overflow-hidden', className)}
+      style={{ height }}
+      role="progressbar"
+      aria-label={label}
+      aria-valuenow={Math.round(pct)}
+      aria-valuemin={0}
+      aria-valuemax={100}
+    >
       <div className={cn('h-full rounded-full transition-[width] duration-500', fill)} style={{ width: `${pct}%` }} />
     </div>
   );

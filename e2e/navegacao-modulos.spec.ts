@@ -1,5 +1,5 @@
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { PRODUCT_NAME } from '../src/lib/productName';
@@ -79,6 +79,14 @@ interface ItemNav {
   /** Percurso de Tarefas: mesmo menu/título, superfícies Lista e Quadro distintas. */
   modo?: 'Lista' | 'Quadro';
   /**
+   * Selo textual da entrada na barra lateral DESKTOP. O selo entra no nome
+   * acessível do botão — `Multiplix (novo)`, contrato de
+   * `src/components/layout/SidebarNavItem.tsx` (`accessibleLabel`) travado em
+   * `src/components/layout/__tests__/Sidebar.test.tsx`. O menu móvel não pinta o
+   * selo: lá o nome continua sendo só o `label`.
+   */
+  selo?: string;
+  /**
    * Entrada que a barra lateral só mostra para ADMINISTRADOR
    * (`src/services/navigation.service.ts`: `crm360` na linha 70 e `admin` na 121,
    * os dois com `roles: ADMIN_ONLY`). O usuário sintético do conjunto local é
@@ -98,7 +106,7 @@ const PRIMARIOS: ItemNav[] = [
   { id: 'team-chat', label: 'Teams' },
   { id: 'email-chat', label: 'Email' },
   { id: 'contacts', label: 'Contatos' },
-  { id: 'multiplix', label: 'Multiplix' },
+  { id: 'multiplix', label: 'Multiplix', selo: 'NOVO' },
   { id: 'catalog', label: 'Catálogo' },
   { id: 'voip', label: 'Telefonia' },
   { id: 'tasks', label: 'Tarefas', modo: 'Quadro' },
@@ -474,6 +482,16 @@ interface Ocorrencia {
    * resposta EXATA que a produziu (endpoint + status), em vez de com o status solto.
    */
   url?: string;
+  /**
+   * Texto complementar de uma mensagem de console escrita com substituição (`%s`):
+   * o `msg.text()` do Playwright entrega o FORMATO, não os argumentos, então o
+   * relato dizia "component (`%s`)" sem nomear o culpado (foi o que aconteceu com
+   * o aviso de setState no render, medido em 12/12). Aqui ficam os argumentos
+   * já resolvidos, curtos e legíveis, para o veredito nomear a peça.
+   */
+  detalhe?: string;
+  /** argumentos ainda sendo lidos; `julgar` espera antes de relatar */
+  detalhePendente?: Promise<string | undefined>;
   /** prova da tolerância: só entra aqui com status e corpo medidos na resposta */
   tolerada?: OcorrenciaTolerada;
 }
@@ -502,7 +520,20 @@ function observar(page: Page): Trafego {
     if (msg.type() !== 'error') return;
     const localizacao = msg.location();
     const url = localizacao.url ? localizacao.url.split('?')[0] : undefined;
-    trafego.ruido.push({ tipo: 'console', texto: msg.text(), ...(url ? { url } : {}) });
+    const ocorrencia: Ocorrencia = { tipo: 'console', texto: msg.text(), ...(url ? { url } : {}) };
+    // `console.error('... %s ...', a, b)` sai com o FORMATO no texto: os nomes
+    // vivem nos argumentos. Sem eles, o relato de um aviso como o "Cannot update
+    // a component while rendering a different component" (12/12) não diz QUAL
+    // par de peças disparou e o culpado fica por descobrir a cada rodada.
+    if (ocorrencia.texto.includes('%s') && msg.args().length > 0) {
+      ocorrencia.detalhePendente = Promise.all(msg.args().map((arg) => arg.jsonValue().catch(() => undefined)))
+        .then((valores) => {
+          const legiveis = valores.filter((valor): valor is string => typeof valor === 'string' && valor.length > 0);
+          return legiveis.length > 0 ? legiveis.join(' › ').slice(0, 160) : undefined;
+        })
+        .catch(() => undefined);
+    }
+    trafego.ruido.push(ocorrencia);
   });
   page.on('pageerror', (err) => {
     trafego.ruido.push({ tipo: 'pageerror', texto: err.message });
@@ -541,11 +572,14 @@ function statusDaOcorrencia(texto: string): number {
 }
 
 /** Agrupa por tipo + início do texto, para o relato caber na tela. */
-function resumir(itens: { tipo?: string; texto?: string; motivo?: string; url?: string; metodo?: string }[]): string[] {
+function resumir(
+  itens: { tipo?: string; texto?: string; motivo?: string; url?: string; metodo?: string; detalhe?: string }[],
+): string[] {
   const contagem = new Map<string, number>();
   for (const item of itens) {
     const texto = item.texto ?? `${item.metodo} ${item.url} — ${item.motivo}`;
-    const chave = `${item.tipo ?? 'cancelada'} :: ${texto.replace(/[?&][^ ]*/g, '').slice(0, 140)}`;
+    const detalhe = item.detalhe ? ` ‹${item.detalhe}›` : '';
+    const chave = `${item.tipo ?? 'cancelada'} :: ${texto.replace(/[?&][^ ]*/g, '').slice(0, 140)}${detalhe}`;
     contagem.set(chave, (contagem.get(chave) ?? 0) + 1);
   }
   return Array.from(contagem.entries())
@@ -612,7 +646,16 @@ async function julgar(
   }
 
   const medidas = await lacunasMedidas(page);
-  return classificar(fatia, medidas, respostasJustificadas(trafego.ruido, medidas), trafego.ruido);
+  const resultado = classificar(fatia, medidas, respostasJustificadas(trafego.ruido, medidas), trafego.ruido);
+  // Os argumentos da mensagem são lidos de forma assíncrona; o veredito já está
+  // fechado, então só o RELATO espera por eles (nunca o julgamento).
+  for (const ocorrencia of [...resultado.reprovam, ...resultado.lacunas, ...resultado.defeitos]) {
+    if (!ocorrencia.detalhePendente) continue;
+    const detalhe = await ocorrencia.detalhePendente;
+    ocorrencia.detalhePendente = undefined;
+    if (detalhe) ocorrencia.detalhe = detalhe;
+  }
+  return resultado;
 }
 
 /** URL da ocorrência: do próprio texto (resposta) ou da localização da mensagem (console). */
@@ -817,14 +860,33 @@ interface CancelamentoLocal {
  * Cancelamentos do CONJUNTO LOCAL, exatos e medidos. Não são HTTP >= 400 do app:
  * o navegador bloqueia o script de debug do Speed Insights por ORB antes de haver
  * resposta, porque a rodada local não roda dentro da infraestrutura da Vercel.
+ * Desde o #2713 (46a025733) o navegador do conjunto isolado roda em rede só-loopback
+ * (network-proof: loopback_only=true): os dois únicos hosts externos do boot — o
+ * Speed Insights (src/lib/speed-insights.ts) e a folha de fontes do index.html —
+ * caem com net::ERR_INTERNET_DISCONNECTED (medido no run 43252583272, celular).
  * Qualquer outro script, URL ou motivo continua reprovando.
  */
+const URL_FONTES_INDEX_HTML =
+  'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&family=Outfit:wght@100..900&family=JetBrains+Mono:wght@400;500&display=swap';
+
 const CANCELAMENTOS_DO_CONJUNTO_LOCAL: CancelamentoLocal[] = [
   {
     metodo: 'GET',
     url: 'https://va.vercel-scripts.com/v1/speed-insights/script.debug.js',
     motivo: 'net::ERR_BLOCKED_BY_ORB',
     sintoma: 'Speed Insights debug externo é bloqueado por ORB no navegador local antes de responder',
+  },
+  {
+    metodo: 'GET',
+    url: 'https://va.vercel-scripts.com/v1/speed-insights/script.debug.js',
+    motivo: 'net::ERR_INTERNET_DISCONNECTED',
+    sintoma: 'Speed Insights debug externo não sai da rede só-loopback do conjunto isolado',
+  },
+  {
+    metodo: 'GET',
+    url: URL_FONTES_INDEX_HTML,
+    motivo: 'net::ERR_INTERNET_DISCONNECTED',
+    sintoma: 'folha de fontes do index.html não sai da rede só-loopback do conjunto isolado',
   },
 ];
 
@@ -893,7 +955,7 @@ async function conferirSuperficieAdicionada(page: Page, item: ItemNav): Promise<
     await expect(principal.getByRole('heading', { name: 'Insights de Busca', exact: true })).toBeVisible();
     await expect(principal.getByRole('combobox', { name: 'Período', exact: true })).toBeVisible();
     await expect(principal.getByRole('button', { name: 'Atualizar insights de busca', exact: true })).toBeVisible();
-    const tabelaPronta = principal.getByText('Mais buscadas', { exact: true });
+    const tabelaPronta = principal.getByText('Cliques por tipo de resultado', { exact: true });
     const carregando = principal.locator('[aria-busy="true"]');
     await expect(tabelaPronta.or(carregando)).toBeVisible();
     await expect(principal.getByRole('alert')).toHaveCount(0);
@@ -1124,8 +1186,12 @@ async function abrirSecaoDesktop(page: Page, secao: string): Promise<void> {
 
 async function clicarDesktop(page: Page, item: ItemNav): Promise<void> {
   const nav = page.getByRole('navigation', { name: MENU_DESKTOP });
-  const botao = nav.getByRole('button', { name: item.label, exact: true }).first();
-  await botao.click();
+  const nome = item.selo ? `${item.label} (${item.selo.toLocaleLowerCase('pt-BR')})` : item.label;
+  const botao = nav.getByRole('button', { name: nome, exact: true }).first();
+  // Teto curto e mensagem própria: sem ele, uma entrada ausente pendurava o
+  // clique até o teto do TESTE (22 min) com só o locator no log.
+  await expect(botao, `a entrada "${nome}" não está na barra lateral`).toBeVisible({ timeout: 10_000 });
+  await botao.click({ timeout: 10_000 });
   await expect(
     botao,
     `a entrada "${item.label}" da barra lateral não virou a view ativa`,
@@ -1594,11 +1660,37 @@ test.describe('Guarda da varredura: ruído novo REPROVA', () => {
           url: 'https://va.vercel-scripts.com/v1/speed-insights/script.debug.js',
           motivo: 'net::ERR_FAILED',
         },
+        {
+          metodo: 'GET',
+          url: 'https://va.vercel-scripts.com/v1/speed-insights/script.debug.js',
+          motivo: 'net::ERR_INTERNET_DISCONNECTED',
+        },
+        { metodo: 'GET', url: URL_FONTES_INDEX_HTML, motivo: 'net::ERR_INTERNET_DISCONNECTED' },
+        { metodo: 'GET', url: URL_FONTES_INDEX_HTML, motivo: 'net::ERR_FAILED' },
+        {
+          metodo: 'GET',
+          url: 'https://fonts.googleapis.com/css2?family=Roboto&display=swap',
+          motivo: 'net::ERR_INTERNET_DISCONNECTED',
+        },
+        { metodo: 'GET', url: 'https://cdn.exemplo.com/lib.js', motivo: 'net::ERR_INTERNET_DISCONNECTED' },
         { metodo: 'GET', url: `${HOST_LOCAL}/functions/v1/get-sip-password`, motivo: 'net::ERR_ABORTED' },
       ],
     };
 
-    expect(resumir(canceladasSemProva(trafego)), 'cancelamento não medido passou pela varredura').toHaveLength(2);
+    expect(
+      canceladasSemProva(trafego).map((c) => `${c.url} ${c.motivo}`),
+      'cancelamento não medido passou pela varredura',
+    ).toEqual([
+      'https://va.vercel-scripts.com/v1/speed-insights/script.debug.js net::ERR_FAILED',
+      `${URL_FONTES_INDEX_HTML} net::ERR_FAILED`,
+      'https://fonts.googleapis.com/css2?family=Roboto&display=swap net::ERR_INTERNET_DISCONNECTED',
+      'https://cdn.exemplo.com/lib.js net::ERR_INTERNET_DISCONNECTED',
+      `${HOST_LOCAL}/functions/v1/get-sip-password net::ERR_ABORTED`,
+    ]);
+    expect(
+      readFileSync(join(process.cwd(), 'index.html'), 'utf8'),
+      'a tolerância das fontes vale só para a URL que o index.html carrega',
+    ).toContain(`href="${URL_FONTES_INDEX_HTML}" rel="stylesheet"`);
   });
 
   test('console.error sem resposta justificada REPROVA (status solto não tolera)', () => {
@@ -1922,6 +2014,19 @@ async function verifyConcurrentDeviceSession(page: Page, request: APIRequestCont
  */
 test('o motor SIP conclui o provisionamento autenticado ao abrir Telefonia no ambiente isolado', async ({ page }) => {
   await isolatedHttpEnvironment();
+  // O storageState do setup pode trazer a trava "SIP não configurado"
+  // (`SIP_NOT_CONFIGURED_STORAGE_KEY`, src/lib/calls/sipProvisioning.ts): o login
+  // do setup já provisiona na aba líder e, quando o 503 chega antes de o estado
+  // ser salvo, toda sessão herdada nasce travada por 30 min — a aba não chama a
+  // função e esta prova expirava sem POST. A prova é o provisionamento real,
+  // então a página entra sem a trava herdada.
+  await page.addInitScript(() => {
+    try {
+      window.localStorage.removeItem('zapp:sip-nao-configurado-ate');
+    } catch {
+      /* sem localStorage: não há trava herdada para remover */
+    }
+  });
   const observation = observeIsolatedFunctionPosts(page, 'get-sip-password');
   try {
     await abrirApp(page);

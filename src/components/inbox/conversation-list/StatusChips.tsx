@@ -4,7 +4,7 @@ import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { ConversationWithMessages } from '@/hooks/chat/useRealtimeMessages';
-import type { ChipCounts } from '@/hooks/inbox/chipCounts';
+import { countByChip, type ChipCounts } from '@/hooks/inbox/chipCounts';
 
 export type MainTab = 'open' | 'resolved' | 'search';
 export type SubTab = 'attending' | 'waiting';
@@ -34,34 +34,13 @@ export function StatusChips({ conversations, counts: providedCounts, chipTab, on
   // lista, que usa profileId em useInboxFilters).
   const { profile } = useAuth();
 
-  const calculatedCounts = useMemo(() => {
-    if (providedCounts) return providedCounts;
-    const source = conversations ?? [];
-    const profileId = profile?.id;
-    // Arquivadas saem dos contadores de lista ativa: o status persiste em
-    // contacts.conversation_status ('archived'), não no proxy "sem mensagens".
-    const openConversations = source.filter(
-      c => c.messages.length > 0 && c.contact.conversation_status !== 'archived'
-    );
-
-    const attending = openConversations.filter(c => profileId != null && c.contact.assigned_to === profileId);
-    const waiting = openConversations.filter(c => !c.contact.assigned_to);
-    const unread = openConversations.filter(c => {
-      const unreadMessages = (c.contact as unknown as { unread_messages?: number }).unread_messages ?? 0;
-      return (c.unreadCount ?? 0) > 0 || unreadMessages > 0;
-    });
-    const resolved = source.filter(c => c.messages.length === 0);
-    const archived = source.filter(c => c.contact.conversation_status === 'archived');
-
-    return {
-      all: openConversations.length,
-      unread: unread.length,
-      attending: attending.length,
-      waiting: waiting.length,
-      resolved: resolved.length,
-      archived: archived.length,
-    };
-  }, [conversations, providedCounts, profile?.id]);
+  // Sem `counts`, conta com as MESMAS regras da lista (chipCounts.ts): o estado
+  // persistido em contacts.conversation_status decide Aguardando, Resolvidas e
+  // Arquivadas — nada de derivar "Resolvidas" por `messages.length === 0`.
+  const calculatedCounts = useMemo(
+    () => providedCounts ?? countByChip(conversations ?? [], profile?.id),
+    [conversations, providedCounts, profile?.id],
+  );
 
   const chips: { id: ChipTab; label: string; count: number; icon?: LucideIcon }[] = [
     { id: 'all', label: 'Todas', count: calculatedCounts.all },

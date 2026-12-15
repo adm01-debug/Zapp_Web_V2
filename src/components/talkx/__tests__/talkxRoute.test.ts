@@ -10,6 +10,10 @@ import {
   replaceTalkXRoute,
   replaceTalkXOpenRouteCleanup,
   screenForStatus,
+  TALKX_PAUSED_TABS,
+  formatTalkXPausedTabRoute,
+  parseTalkXPausedTabRoute,
+  replaceTalkXPausedTabRoute,
   type TalkXRoute,
 } from '@/components/talkx/talkxRoute';
 
@@ -28,6 +32,25 @@ describe('Talk X route contract (X052)', () => {
     expect(parsed.needsNormalization).toBe(false);
   });
 
+  // X145: o Monitor passou a ser aba; o endereço antigo (?screen=monitor sem tab)
+  // continua abrindo o Monitor em vez de cair na Visão geral.
+  it('tab=monitor é aba conhecida e não pede normalização', () => {
+    const parsed = parseTalkXRoute('?view=talkx&tab=monitor&campaign=c9');
+    expect(parsed.tab).toBe('monitor');
+    expect(parsed.campaign).toBe('c9');
+    expect(parsed.needsNormalization).toBe(false);
+  });
+
+  it('?screen=monitor sem tab abre a aba Monitor (link antigo)', () => {
+    const parsed = parseTalkXRoute('?view=talkx&campaign=c9&screen=monitor');
+    expect(parsed.tab).toBe('monitor');
+    expect(parsed.needsNormalization).toBe(false);
+  });
+
+  it('tab explícito vence o screen=monitor antigo', () => {
+    const parsed = parseTalkXRoute('?view=talkx&tab=analytics&campaign=c9&screen=monitor');
+    expect(parsed.tab).toBe('analytics');
+  });
   it('tab=campaigns é alias de overview', () => {
     const parsed = parseTalkXRoute('?view=talkx&tab=campaigns');
     expect(parsed.tab).toBe('overview');
@@ -172,10 +195,10 @@ describe('Talk X screen routing (TL-152)', () => {
     expect(unknown.needsNormalization).toBe(true);
   });
 
-  it('?screen=report é normalização (sem tela de relatório: não reescreve para outra tela)', () => {
+  it('?screen=report abre o relatório (tela 14, X163)', () => {
     const report = parseTalkXScreenRoute('?campaign=cmp_1&screen=report');
-    expect(report.route).toBeNull();
-    expect(report.needsNormalization).toBe(true);
+    expect(report.route).toEqual({ campaignId: 'cmp_1', screen: 'report' });
+    expect(report.needsNormalization).toBe(false);
   });
 
   it('campaign malformado é normalização', () => {
@@ -220,10 +243,45 @@ describe('Talk X screen routing (TL-152)', () => {
     expect(screenForStatus('scheduled')).toBe('scheduled');
     expect(screenForStatus('sending')).toBe('running');
     expect(screenForStatus('paused')).toBe('paused');
-    expect(screenForStatus('completed')).toBe('monitor');
+    expect(screenForStatus('completed')).toBe('report');
     expect(screenForStatus('cancelled')).toBe('monitor');
     expect(screenForStatus(null)).toBe('monitor');
     expect(screenForStatus(undefined)).toBe('monitor');
     expect(screenForStatus('unknown')).toBe('monitor');
+  });
+});
+
+describe('Talk X abas da Tela 13 (X157)', () => {
+  it('sem ptab abre a Visão Geral e não normaliza nada', () => {
+    expect(parseTalkXPausedTabRoute('')).toEqual({ tab: 'visao-geral', needsNormalization: false });
+  });
+
+  it('lê cada uma das 8 abas, na ordem do kit', () => {
+    expect(TALKX_PAUSED_TABS).toEqual([
+      'visao-geral', 'segmentos', 'destinatarios', 'mensagens',
+      'agendamentos', 'analises', 'historico', 'configuracoes',
+    ]);
+    for (const aba of TALKX_PAUSED_TABS) {
+      expect(parseTalkXPausedTabRoute(`?ptab=${aba}`)).toEqual({ tab: aba, needsNormalization: false });
+    }
+  });
+
+  it('aba desconhecida ou duplicada cai na Visão Geral e pede normalização', () => {
+    expect(parseTalkXPausedTabRoute('?ptab=resumo-do-dia')).toEqual({ tab: 'visao-geral', needsNormalization: true });
+    expect(parseTalkXPausedTabRoute('?ptab=historico&ptab=configuracoes')).toEqual({ tab: 'visao-geral', needsNormalization: true });
+  });
+
+  it('format escreve ptab e omite a aba canônica', () => {
+    const source = new URL('https://zapp.example/talkx?campaign=cmp_1&screen=paused');
+    expect(formatTalkXPausedTabRoute(source, 'historico')).toBe('/talkx?campaign=cmp_1&screen=paused&ptab=historico');
+    expect(formatTalkXPausedTabRoute(source, 'visao-geral')).toBe('/talkx?campaign=cmp_1&screen=paused');
+  });
+
+  it('replace grava a aba sem perder a campanha aberta', () => {
+    window.history.replaceState(null, '', '/talkx?campaign=cmp_1&screen=paused&ptab=historico');
+    replaceTalkXPausedTabRoute('agendamentos');
+    expect(window.location.search).toBe('?campaign=cmp_1&screen=paused&ptab=agendamentos');
+    replaceTalkXPausedTabRoute('visao-geral');
+    expect(window.location.search).toBe('?campaign=cmp_1&screen=paused');
   });
 });

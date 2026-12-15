@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Monitor, Smartphone, LogOut, AlertCircle } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Monitor, Smartphone, LogOut, AlertCircle, Download } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
@@ -12,6 +13,7 @@ import { SessionCard, DeviceCard } from './DeviceCard';
 
 export function DevicesPanel() {
   const { devices, sessions, loading, currentDeviceId, trustDevice, removeDevice, endSession, endAllOtherSessions } = useDeviceDetection();
+  const navigate = useNavigate();
   const [processingDevice, setProcessingDevice] = useState<string | null>(null);
   const [processingSession, setProcessingSession] = useState<string | null>(null);
 
@@ -63,7 +65,7 @@ export function DevicesPanel() {
           ) : (
             <div className="space-y-3">
               {sessions.map((session) => (
-                <SessionCard key={session.id} session={{ ...session, device_id: session.device_id ?? '', ip_address: session.ip_address ?? '' }} device={(() => { const d = devices.find(d => d.id === session.device_id); return d ? { ...d, device_name: d.device_name ?? '', browser: d.browser ?? '', os: d.os ?? '' } : undefined; })()} isCurrentSession={session.device_id === currentDeviceId} isProcessing={processingSession === session.id} onEndSession={handleEndSession} />
+                <SessionCard key={session.id} session={{ ...session, device_id: session.device_id ?? '', ip_address: session.ip_address ?? '' }} device={(() => { const d = devices.find(d => d.id === session.device_id); return d ? { ...d, device_name: d.device_name ?? '', browser: d.browser ?? '', os: d.os ?? '' } : undefined; })()} isCurrentSession={session.is_current} isProcessing={processingSession === session.id} onEndSession={handleEndSession} />
               ))}
             </div>
           )}
@@ -87,6 +89,16 @@ export function DevicesPanel() {
               ))}
             </div>
           )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2"><Download className="w-5 h-5" />Instalar aplicativo</CardTitle>
+          <CardDescription>Use o Zapp como aplicativo neste aparelho: abre direto da tela inicial, mais rápido e em tela cheia, sem a barra do navegador</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Button onClick={() => navigate('/install')}><Download className="w-4 h-4 mr-2" />Ver como instalar o aplicativo</Button>
         </CardContent>
       </Card>
 

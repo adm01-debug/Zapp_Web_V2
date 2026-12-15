@@ -28,6 +28,7 @@ const EXPORTED_NAMES = [
   'TALKX_CHANNELS',
   'TEMPLATE_CATEGORIES',
   'TEMPLATE_STATUS',
+  'TIPS',
   'VARIABLE_KEYS',
   'fmtInt',
   'fmtPct',
@@ -41,6 +42,9 @@ const EXPORTED_NAMES = [
   'fmtDurationShort',
   'barsByDay',
   'personalizePreview',
+  // L-24 — o formulário de campos personalizados do contato avisa quando o nome
+  // é uma variável built-in (o mesmo conjunto que o envio real ignora).
+  'RESERVED_PLACEHOLDER_KEYS',
   'IconTile',
   'ModuleHeader',
   'ModuleBreadcrumb',

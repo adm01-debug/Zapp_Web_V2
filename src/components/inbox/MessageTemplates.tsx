@@ -9,14 +9,21 @@ import { HOVER_REVEAL_TAP } from './hoverActions';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useMessageTemplates, type Template } from '@/hooks/chat/useMessageTemplates';
 import { useAuth } from '@/hooks/auth/useAuth';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { TemplatesWithVariables } from './TemplatesWithVariables';
 
 interface MessageTemplatesProps {
   onSelectTemplate: (content: string) => void;
+  /**
+   * Dados do contato da conversa aberta: preenchem `{{nome}}`, `{{empresa}}` e
+   * `{{cargo}}` já na inserção, em vez de o atendente trocar à mão.
+   */
+  contactData?: { name?: string; company?: string; job_title?: string };
 }
 
 const categories = ['general', 'saudacao', 'despedida', 'suporte', 'vendas'];
 
-export function MessageTemplates({ onSelectTemplate }: MessageTemplatesProps) {
+export function MessageTemplates({ onSelectTemplate, contactData }: MessageTemplatesProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [editingTemplate, setEditingTemplate] = useState<Template | null>(null);
@@ -56,7 +63,7 @@ export function MessageTemplates({ onSelectTemplate }: MessageTemplatesProps) {
 
   return (
     <>
-      <Button variant="ghost" size="icon" onClick={() => setIsOpen(true)} className="text-muted-foreground hover:text-primary hover:bg-primary/10" title="Templates de mensagem">
+      <Button variant="ghost" size="icon" onClick={() => setIsOpen(true)} data-testid="abrir-templates" className="text-muted-foreground hover:text-primary hover:bg-primary/10" title="Templates de mensagem">
         <FileText className="h-5 w-5" />
       </Button>
 
@@ -66,6 +73,44 @@ export function MessageTemplates({ onSelectTemplate }: MessageTemplatesProps) {
             <DialogTitle className="flex items-center gap-2"><FileText className="h-5 w-5 text-primary" />Templates de Mensagem</DialogTitle>
           </DialogHeader>
 
+          <Tabs defaultValue="simples" className="flex-1 flex flex-col overflow-hidden">
+          <TabsList className="mb-3 w-full">
+            <TabsTrigger value="simples" className="flex-1" data-testid="aba-templates-simples">Simples</TabsTrigger>
+            <TabsTrigger value="variaveis" className="flex-1" data-testid="aba-templates-variaveis">Com variáveis</TabsTrigger>
+          </TabsList>
+          <TabsContent value="variaveis" className="mt-0 overflow-y-auto">
+            <TemplatesWithVariables
+              templates={templates}
+              contactData={contactData}
+              // A aba grava na MESMA tabela do editor simples (`message_templates`)
+              // via hook — antes o "Salvar" só escrevia no log e a edição se perdia.
+              onSaveTemplate={async (dados) => {
+                if (!dados.title || !dados.content) return;
+                const salvo = dados.id
+                  ? await updateTemplate({
+                      id: dados.id,
+                      title: dados.title,
+                      content: dados.content,
+                      category: dados.category ?? 'geral',
+                      shortcut: dados.shortcut ?? null,
+                      use_count: templates.find((t) => t.id === dados.id)?.use_count ?? 0,
+                    })
+                  : await addTemplate({
+                      title: dados.title,
+                      content: dados.content,
+                      category: dados.category ?? 'geral',
+                      shortcut: dados.shortcut ?? '',
+                    });
+                if (salvo) await fetchTemplates();
+              }}
+              onUseTemplate={(template, content) => {
+                onSelectTemplate(content);
+                void incrementUseCount(template as Template);
+                setIsOpen(false);
+              }}
+            />
+          </TabsContent>
+          <TabsContent value="simples" className="mt-0 flex-1 flex flex-col overflow-hidden">
           <div className="flex items-center gap-2 mb-4">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -132,6 +177,8 @@ export function MessageTemplates({ onSelectTemplate }: MessageTemplatesProps) {
               </div>
             )}
           </div>
+          </TabsContent>
+          </Tabs>
         </DialogContent>
       </Dialog>
     </>

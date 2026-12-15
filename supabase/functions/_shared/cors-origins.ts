@@ -8,8 +8,8 @@
 
 // W61: origens exatas canonicas de producao. Atualizadas em sincronia com
 // scripts/edge-deploy/allowed-origins.json. URLs de deployment/preview do projeto
-// (zappwebv2-<hash|branch>-juca1.vercel.app) continuam em ORIGIN_PATTERNS; o alias
-// padrao do projeto (zappwebv2-juca1.vercel.app) nao entra de proposito.
+// (zappwebv2-<hash|branch>-promo-brindes-2027.vercel.app) continuam em ORIGIN_PATTERNS; o alias
+// padrao do projeto (zappwebv2-promo-brindes-2027.vercel.app) nao entra de proposito.
 export const EXACT_ALLOWED_ORIGINS = new Set([
   'https://zapp-web-v2.vercel.app',
   'https://zappweb.app.br',
@@ -20,7 +20,7 @@ export const EXACT_ALLOWED_ORIGINS = new Set([
 export const FALLBACK_ORIGIN = 'https://zapp-web-v2.vercel.app';
 
 export const ORIGIN_PATTERNS = [
-  /^https:\/\/zappwebv2-[a-z0-9-]+-juca1\.vercel\.app$/,
+  /^https:\/\/zappwebv2-[a-z0-9-]+-promo-brindes-2027\.vercel\.app$/,
 ];
 
 // Z020: origens localhost são aceitáveis apenas fora de produção.

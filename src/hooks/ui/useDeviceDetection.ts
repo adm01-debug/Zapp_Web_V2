@@ -24,12 +24,11 @@ interface UserSession {
   device_id: string | null;
   ip_address: string | null;
   user_agent: string | null;
-  is_active: boolean | null;
   auth_session_id: string | null;
   started_at: string;
   last_activity_at: string;
-  expires_at: string;
-  ended_at: string | null;
+  /** Verdade do servidor: esta é a sessão do JWT que fez a chamada. */
+  is_current: boolean;
 }
 
 interface SessionAuthIdRow {
@@ -79,15 +78,19 @@ export function useDeviceDetection() {
     }
   }, [user]);
 
-  // Fetch user sessions
+  // Fetch user sessions — pela RPC `my_active_sessions` (SECURITY DEFINER), nao por
+  // select em `user_sessions`. Duas coisas que o select nao tinha:
+  //  - junta com `auth.sessions` e descarta a sessao que o Auth ja expirou (o flag
+  //    `is_active` da tabela continua true nesse caso: sessao fantasma na tela);
+  //  - devolve `is_current` pelo claim `session_id` do JWT, a MESMA verdade que a
+  //    Edge `revoke-auth-sessions` usa no scope `others`. Sem isso a tela marcava a
+  //    sessao atual por `device_id`, e duas sessoes no mesmo aparelho viravam duas
+  //    "sessao atual" — nenhuma com botao Encerrar.
   const fetchSessions = useCallback(async () => {
     if (!user) return;
 
     try {
-      const { data, error } = await fromTable('user_sessions')
-        .select('id, device_id, ip_address, started_at, auth_session_id')
-        .eq('is_active', true)
-        .order('last_activity_at', { ascending: false });
+      const { data, error } = await supabase.rpc('my_active_sessions');
 
       if (error) throw error;
       setSessions((data ?? []) as UserSession[]);

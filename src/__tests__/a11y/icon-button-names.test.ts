@@ -27,7 +27,7 @@ const baseline: IconButtonFinding[] = JSON.parse(
   fs.readFileSync(BASELINE_PATH, "utf8"),
 ).findings;
 
-const TETO_BASELINE = 46;
+const TETO_BASELINE = 45;
 
 const scan = (src: string) => scanSource(src, "Sintetico.tsx");
 

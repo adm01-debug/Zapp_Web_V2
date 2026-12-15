@@ -38,7 +38,7 @@ const PREVIEW_DEFAULT_TIMEZONE = "America/Sao_Paulo";
 
 // Mesmo conjunto de talkx-send/_shared/messaging/personalize.ts — um campo
 // customizado com um desses nomes nunca pode sequestrar o placeholder built-in.
-const RESERVED_PLACEHOLDER_KEYS = new Set([
+export const RESERVED_PLACEHOLDER_KEYS = new Set([
   "saudacao", "link", "nome", "nome_completo", "apelido", "empresa",
   "vendedor", "data_atual", "data", "telefone",
 ]);

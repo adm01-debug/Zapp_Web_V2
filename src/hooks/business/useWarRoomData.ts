@@ -46,7 +46,7 @@ export interface WarRoomDataOptions {
 }
 
 /** Linha do RPC `warroom_agent_today` (números agregados no banco, não no cliente). */
-interface WarRoomAgentRpcRow {
+export interface WarRoomAgentRpcRow {
   id: string;
   name: string;
   avatar: string | null;
@@ -58,7 +58,7 @@ interface WarRoomAgentRpcRow {
 }
 
 /** Linha do RPC `warroom_queue_stats`. */
-interface WarRoomQueueRpcRow {
+export interface WarRoomQueueRpcRow {
   id: string;
   name: string;
   color: string | null;

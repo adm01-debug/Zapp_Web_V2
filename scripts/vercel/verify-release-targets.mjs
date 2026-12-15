@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { execFileSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -19,6 +20,14 @@ export const TARGETS = Object.freeze({
     url: 'https://zappweb.app.br',
     frame: 'SAMEORIGIN',
     robots: null,
+  }),
+  // Virada de producao: o dominio principal servindo o build do V2. Ligado pela
+  // variable ZAPP_PROD_TARGET=v2 do repositorio; nunca roda junto com o alvo v3.
+  dominio: Object.freeze({
+    label: 'V2 - dominio principal',
+    url: 'https://zappweb.app.br',
+        frame: 'DENY',
+        robots: 'noindex, nofollow',
   }),
 });
 
@@ -40,7 +49,7 @@ export function parseArgs(argv) {
     args[match[1]] = match[2];
   }
   const target = args.target;
-  if (!Object.hasOwn(TARGETS, target)) throw new Error('--target deve ser v2 ou v3');
+  if (!Object.hasOwn(TARGETS, target)) throw new Error('--target deve ser v2, v3 ou dominio');
   // Flag omitida (sem --expected-sha=) e flag passada vazia (--expected-sha=, ex.:
   // GITHUB_SHA falhou ao expandir) nao sao a mesma coisa: a segunda e erro de uso,
   // nao "nao verificar o deploy" silenciosamente.
@@ -58,6 +67,19 @@ export function parseArgs(argv) {
   };
 }
 
+// Run atrasado na fila (push antigo ou agendado): o alias já pode estar num commit
+// mais novo da main. Isso não é divergência quando o SHA esperado é ancestral do
+// publicado. Falha fechada: qualquer erro de git conta como "não é ancestral".
+export function gitEhAncestral(ancestral, descendente) {
+  try {
+    execFileSync('git', ['fetch', '--quiet', '--no-tags', '--filter=tree:0', 'origin', 'main'], { stdio: 'ignore', timeout: 60_000 });
+    execFileSync('git', ['merge-base', '--is-ancestor', ancestral, descendente], { stdio: 'ignore', timeout: 10_000 });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function assetSeguro(value, field) {
   if (typeof value !== 'string' || !ASSET.test(value) || value.includes('..')) {
     throw new Error(`${field} inválido`);
@@ -67,7 +89,7 @@ function assetSeguro(value, field) {
 
 export function validarVersao(target, body, { expectedSha = null, now = Date.now() } = {}) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('version.json inválido');
-  if (target === 'v2') {
+  if (target === 'v2' || target === 'dominio') {
     if (!SHA.test(body.buildId ?? '')) throw new Error('V2 buildId inválido');
     if (expectedSha && body.buildId !== expectedSha) {
       throw new Error(`V2 ainda em ${body.buildId.slice(0, 12)}; esperado ${expectedSha.slice(0, 12)}`);
@@ -130,7 +152,7 @@ async function resposta(fetchImpl, url, kind, requestTimeoutMs, consume) {
   }
 }
 
-async function umaTentativa({ target, expectedSha, fetchImpl, now, requestTimeoutMs }) {
+async function umaTentativa({ target, expectedSha, fetchImpl, now, requestTimeoutMs, ancestralImpl }) {
   const config = TARGETS[target];
   const nonce = `${now}-${Math.random().toString(16).slice(2)}`;
   const version = await resposta(fetchImpl, `${config.url}/version.json?verify=${nonce}`, 'version.json', requestTimeoutMs, async (versionRes) => {
@@ -143,6 +165,10 @@ async function umaTentativa({ target, expectedSha, fetchImpl, now, requestTimeou
 
     let body;
     try { body = await versionRes.json(); } catch { throw new Error('version.json não é JSON válido'); }
+    if ((target === 'v2' || target === 'dominio') && expectedSha && SHA.test(body?.buildId ?? '') && body.buildId !== expectedSha
+      && ancestralImpl(expectedSha, body.buildId)) {
+      return validarVersao(target, body, { now });
+    }
     return validarVersao(target, body, { expectedSha, now });
   });
 
@@ -180,12 +206,13 @@ export async function verificarAlvo({
   sleepImpl = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   nowImpl = () => Date.now(),
   requestTimeoutMs = REQUEST_TIMEOUT_MS,
+  ancestralImpl = gitEhAncestral,
 } = {}) {
   if (!Object.hasOwn(TARGETS, target)) return { ok: false, target, error: 'alvo inválido' };
   let error = 'falha desconhecida';
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
-      const result = await umaTentativa({ target, expectedSha, fetchImpl, now: nowImpl(), requestTimeoutMs });
+      const result = await umaTentativa({ target, expectedSha, fetchImpl, now: nowImpl(), requestTimeoutMs, ancestralImpl });
       return { ok: true, attempt, ...result };
     } catch (cause) {
       error = cause instanceof Error ? cause.message : 'falha não identificada';

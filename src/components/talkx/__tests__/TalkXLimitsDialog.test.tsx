@@ -131,6 +131,18 @@ describe('TalkXLimitsDialog · Editar limites (X006 mantido)', () => {
     expect(onSave).not.toHaveBeenCalled();
   });
 
+  it('mínimo maior que o máximo é recusado: avisa a mensagem certa e não salva nem diverge do digitado', () => {
+    const { onSave } = renderDialog();
+
+    const spinbuttons = screen.getAllByRole('spinbutton');
+    fireEvent.change(spinbuttons[0], { target: { value: '50' } });
+    fireEvent.change(spinbuttons[1], { target: { value: '10' } });
+    fireEvent.click(screen.getByRole('button', { name: /Salvar Limites/i }));
+
+    expect(toastError).toHaveBeenCalledWith('Intervalo mínimo não pode ser maior que o máximo.');
+    expect(onSave).not.toHaveBeenCalled();
+  });
+
   it('o payload leva só as chaves da lista branca da RPC (chave extra é recusada pelo servidor)', () => {
     const { onSave } = renderDialog();
 
@@ -138,18 +150,89 @@ describe('TalkXLimitsDialog · Editar limites (X006 mantido)', () => {
 
     const limits = onSave.mock.calls[0][0] as Record<string, unknown>;
     expect(Object.keys(limits).sort()).toEqual([
-      'business_hours_only', 'send_interval_max', 'send_interval_min',
-      'send_window_end', 'send_window_start', 'speed_profile',
+      'business_hours_only', 'respect_dnd', 'send_interval_max', 'send_interval_min',
+      'send_weekdays', 'send_window_end', 'send_window_start', 'speed_profile',
     ]);
+  });
+
+  it('limitsPayload nunca diverge do digitado: min > max não é mais ajustado em silêncio', () => {
+    const payload = limitsPayload({
+      speedProfile: 'moderate', intervalMin: 50, intervalMax: 10,
+      windowStart: '', windowEnd: '', businessHoursOnly: false,
+      sendWeekdays: [0, 1, 2, 3, 4, 5, 6], respectDnd: true,
+    });
+    // Antes do fix: Math.max(50, 10) virava send_interval_max=50000, igual ao
+    // mínimo — o 10 digitado nunca chegava ao banco. Agora grava exatamente o
+    // que foi digitado; a UI (TalkXLimitsDialog) é quem bloqueia o salvamento.
+    expect(payload.send_interval_min).toBe(50000);
+    expect(payload.send_interval_max).toBe(10000);
   });
 
   it('janela em branco vira null (o par precisa ser válido no servidor)', () => {
     const payload = limitsPayload({
       speedProfile: 'moderate', intervalMin: 8, intervalMax: 20,
       windowStart: '', windowEnd: '', businessHoursOnly: true,
+      sendWeekdays: [0, 1, 2, 3, 4, 5, 6], respectDnd: true,
     });
     expect(payload.send_window_start).toBeNull();
     expect(payload.send_window_end).toBeNull();
     expect(payload.business_hours_only).toBe(true);
+  });
+
+  // X060 — dias da semana e "não perturbe" por campanha.
+  it('abre com todos os dias marcados e DND ligado quando a campanha não restringe', () => {
+    renderDialog();
+    for (const label of ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']) {
+      expect(screen.getByRole('button', { name: label }).getAttribute('aria-pressed')).toBe('true');
+    }
+    expect((screen.getByRole('checkbox', { name: /não perturbe/i }) as HTMLInputElement).checked).toBe(true);
+  });
+
+  it('todos os dias marcados enviam send_weekdays [] (sem restrição; JSON null a RPC recusa)', () => {
+    const { onSave } = renderDialog();
+    fireEvent.click(screen.getByRole('button', { name: /Salvar Limites/i }));
+    const limits = onSave.mock.calls[0][0] as TalkXLimitsPayload;
+    expect(limits.send_weekdays).toEqual([]);
+    expect(limits.respect_dnd).toBe(true);
+  });
+
+  it('desmarcar sábado e domingo envia send_weekdays [1..5]', () => {
+    const { onSave } = renderDialog();
+    fireEvent.click(screen.getByRole('button', { name: 'Sáb' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Dom' }));
+    expect(screen.getByRole('button', { name: 'Sáb' }).getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(screen.getByRole('button', { name: /Salvar Limites/i }));
+    const limits = onSave.mock.calls[0][0] as TalkXLimitsPayload;
+    expect(limits.send_weekdays).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it('desligar o "não perturbe" envia respect_dnd false', () => {
+    const { onSave } = renderDialog();
+    fireEvent.click(screen.getByRole('checkbox', { name: /não perturbe/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Salvar Limites/i }));
+    const limits = onSave.mock.calls[0][0] as TalkXLimitsPayload;
+    expect(limits.respect_dnd).toBe(false);
+  });
+
+  it('nenhum dia marcado é recusado: avisa e não salva (viraria "todos os dias" no servidor)', () => {
+    const { onSave } = renderDialog();
+    for (const label of ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']) {
+      fireEvent.click(screen.getByRole('button', { name: label }));
+    }
+    fireEvent.click(screen.getByRole('button', { name: /Salvar Limites/i }));
+    expect(toastError).toHaveBeenCalledWith('Escolha ao menos um dia de envio.');
+    expect(onSave).not.toHaveBeenCalled();
+  });
+
+  it('campanha com dias gravados abre com eles marcados e mantém o valor ao salvar', () => {
+    const onSave = vi.fn();
+    const initial = limitsDraftFromCampaign({ ...CAMPAIGN, send_weekdays: [5, 1, 3, 1], respect_dnd: false });
+    render(<Harness initial={initial} onSave={onSave} />);
+    expect(screen.getByRole('button', { name: 'Ter' }).getAttribute('aria-pressed')).toBe('false');
+    expect((screen.getByRole('checkbox', { name: /não perturbe/i }) as HTMLInputElement).checked).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: /Salvar Limites/i }));
+    const limits = onSave.mock.calls[0][0] as TalkXLimitsPayload;
+    expect(limits.send_weekdays).toEqual([1, 3, 5]);
+    expect(limits.respect_dnd).toBe(false);
   });
 });

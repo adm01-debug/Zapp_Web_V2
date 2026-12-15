@@ -16,82 +16,89 @@ import type { ReactNode } from 'react';
  * Verde depois: a linha mostra o telefone da própria supressão e a busca a encontra.
  */
 
-vi.mock('@/integrations/supabase/client', () => {
-  const rows = [
-    {
-      id: 'bl-phone',
-      contact_id: null,
-      phone: '5511988887777',
-      reason: 'Bloqueio manual',
-      blocked_by: null,
-      created_at: '2026-09-20T10:00:00.000Z',
-      origin: 'manual',
-      campaign_id: null,
-      removed_by: null,
-      removed_at: null,
-      contacts: null,
-    },
-    {
-      id: 'bl-contact',
-      contact_id: 'c1',
-      phone: null,
-      reason: 'Opt-out solicitado',
-      blocked_by: null,
-      created_at: '2026-09-19T10:00:00.000Z',
-      origin: 'optout',
-      campaign_id: null,
-      removed_by: null,
-      removed_at: null,
-      contacts: { name: 'Ana Souza', phone: '+5511977776666', company: 'ACME', avatar_url: null },
-    },
-  ];
+// X176 — a lista vem da RPC `talkx_suppression_list`; o mock emula a RPC com a
+// mesma semântica do servidor: termo só de dígito casa o telefone, texto casa nome.
+const RAW = [
+  {
+    id: 'bl-phone',
+    contact_id: null,
+    contact_name: null,
+    contact_email: null,
+    contact_avatar: null,
+    phone: '5511988887777',
+    reason: 'Bloqueio manual',
+    reason_code: 'manual',
+    reason_label: 'Bloqueio manual',
+    reason_tone: 'info',
+    created_at: '2026-09-20T10:00:00.000Z',
+    origin: 'manual',
+    campaign_id: null,
+    campaign_name: null,
+    expires_at: null,
+    removed_at: null,
+    status: 'suprimido',
+  },
+  {
+    id: 'bl-contact',
+    contact_id: 'c1',
+    contact_name: 'Ana Souza',
+    contact_email: null,
+    contact_avatar: null,
+    phone: '+5511977776666',
+    reason: 'Opt-out solicitado',
+    reason_code: 'opt_out',
+    reason_label: 'Opt-out solicitado',
+    reason_tone: 'destructive',
+    created_at: '2026-09-19T10:00:00.000Z',
+    origin: 'optout',
+    campaign_id: null,
+    campaign_name: null,
+    expires_at: null,
+    removed_at: null,
+    status: 'suprimido',
+  },
+];
 
-  // A busca por termo passou a ser feita NA CONSULTA (`.or()` no servidor), então
-  // o mock precisa emular o PostgREST: `contacts!inner` só deixa passar linha com
-  // contato e cada `.or()` restringe as linhas pelo termo do seu grupo.
-  const matches = (r: Record<string, unknown>, o: { filter: string; table?: string }): boolean => {
-    const terms = [...o.filter.matchAll(/ilike\."%(.+?)%"/g)].map((m) => m[1].toLowerCase());
-    const contact = r.contacts as { name?: string | null; phone?: string | null } | null;
-    return terms.some((t) => (o.table === 'contacts'
-      ? (contact?.name ?? '').toLowerCase().includes(t) || (contact?.phone ?? '').includes(t)
-      : ((r.phone as string | null) ?? '').includes(t) || ((r.reason as string | null) ?? '').toLowerCase().includes(t)));
-  };
+const h = vi.hoisted(() => ({ listArgs: [] as Record<string, unknown>[] }));
 
-  const chain = (data: unknown[]) => {
-    let rows = data;
-    let joinInner = false;
-    const ors: { filter: string; table?: string }[] = [];
-    const self: Record<string, unknown> = {};
-    self.select = (fields?: string) => { if (String(fields ?? '').includes('contacts!inner')) joinInner = true; return self; };
-    self.is = (col: string, val: unknown) => { rows = rows.filter((r) => (r as Record<string, unknown>)[col] === val); return self; };
-    self.not = () => self;
-    self.eq = () => self;
-    self.or = (filter: string, opts?: { referencedTable?: string }) => { ors.push({ filter, table: opts?.referencedTable }); return self; };
-    self.order = () => self;
-    // HZ2-013: a lista fecha a consulta com `.range()`; sem isso a cadeia emulada
-    // quebra e a tela fica sem linhas.
-    self.range = () => self;
-    self.limit = () => Promise.resolve({ data: [], error: null });
-    self.then = (resolve: (v: unknown) => unknown, reject?: (e: unknown) => unknown) => {
-      let out = rows;
-      if (joinInner) out = out.filter((r) => (r as Record<string, unknown>).contacts);
-      for (const o of ors) out = out.filter((r) => matches(r as Record<string, unknown>, o));
-      return Promise.resolve({ data: out, error: null }).then(resolve, reject);
-    };
-    return self;
-  };
-
-  return {
-    supabase: {
-      from: (table: string) => (table === 'talkx_blacklist' ? chain(rows) : chain([])),
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: {
+    from: () => {
+      const self: Record<string, unknown> = {};
+      self.select = () => self;
+      self.not = () => self;
+      self.or = () => self;
+      self.order = () => self;
+      self.limit = () => Promise.resolve({ data: [], error: null });
+      self.then = (resolve: (v: unknown) => unknown) => Promise.resolve({ data: [], error: null }).then(resolve);
+      return self;
     },
-  };
-});
+    rpc: (name: string, args: Record<string, unknown> = {}) => {
+      if (name === 'talkx_suppression_list') {
+        h.listArgs.push(args);
+        const term = String(args.p_busca ?? '').trim().toLowerCase();
+        const digits = term.replace(/\D/g, '');
+        const rows = RAW.filter((r) => {
+          if (!term) return true;
+          const name = (r.contact_name ?? '').toLowerCase();
+          const tel = (r.phone ?? '').replace(/\D/g, '');
+          if (!/[a-z]/.test(term)) return digits !== '' && tel.includes(digits);
+          return name.includes(term) || tel.includes(term);
+        });
+        return Promise.resolve({ data: { total: rows.length, rows }, error: null });
+      }
+      if (name === 'talkx_suppression_stats') return Promise.resolve({ data: {}, error: null });
+      if (name === 'talkx_suppression_activity') return Promise.resolve({ data: { total: 0, rows: [] }, error: null });
+      return Promise.resolve({ data: null, error: null });
+    },
+  },
+}));
 
 vi.mock('@/lib/supabaseHelpers', () => ({
   fromTable: () => {
     const self: Record<string, unknown> = {};
     self.insert = () => Promise.resolve({ error: null });
+    self.select = () => ({ in: () => Promise.resolve({ data: [], error: null }) });
     return self;
   },
 }));

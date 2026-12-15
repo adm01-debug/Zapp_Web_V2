@@ -332,7 +332,7 @@ test('R2-INF-023: trava atômica de versão da projeção (Postgres descartável
     console.log('[OK] R2-INF-023 verificado: trava de versão atômica, lock real, ACL e rollback');
   } finally {
     try {
-      docker(['rm', '-f', CONTAINER]);
+      docker(['rm', '-f', '-v', CONTAINER]);
     } catch {
       /* container já removido ou nunca subiu */
     }

@@ -67,17 +67,32 @@ de aprovação aparece).
 
 Continuação prevista: **Bloco 06 (IA-051..IA-060)**.
 
-### Bloco 06 — estado de IA-058: DESIGN_ONLY
+### Bloco 06 — estado de IA-058: runtime entregue
 
-**IA-058 ([M] Alertar sobre consumo anômalo) não está implementada em operação.** O que existe
-é o **projeto** — [`PROJETO_IA058_ALERTAS_DE_CONSUMO_ANOMALO_2026-10-03.md`](../audits/PROJETO_IA058_ALERTAS_DE_CONSUMO_ANOMALO_2026-10-03.md),
-publicado em #1839 —, que fixa escopos, sinais, limiares, a identidade do incidente
-(deduplicação) e o formato do bloqueio por capacidade, para não projetar no vazio (F60, ledger
-de uso, preços versionados e limite por janela já medidos no repositório).
+**IA-058 ([M] Alertar sobre consumo anômalo) está implementada em operação.** O projeto
+([`PROJETO_IA058_ALERTAS_DE_CONSUMO_ANOMALO_2026-10-03.md`](../audits/PROJETO_IA058_ALERTAS_DE_CONSUMO_ANOMALO_2026-10-03.md),
+publicado em #1839) fixou escopos, sinais, limiares, a identidade do incidente (deduplicação) e o
+formato do bloqueio por capacidade; a migration `20261205185000_ia058_alerta_consumo_anomalo.sql` executa
+esse desenho.
 
-**Estado: DESIGN_ONLY (projeto), distinto de runtime.**
+O contrato anterior — `tests/contracts/ia058-design-only.contract.test.ts` — existia para impedir que um
+**projeto** fosse contado como alerta funcionando. Ele deixou de ser verdade aqui e virou
+`tests/contracts/ia058-runtime.contract.test.ts`, que cobra o oposto: o runtime existe, está agendado, o
+guard recusa a chamada bloqueada e a UI dá o caminho de retomada.
 
-**Nenhum alerta e nenhum bloqueio de capacidade existem em operação por essa entrega:** o
-próprio documento declara que o mecanismo é futuro e que nada foi implementado nesta etapa.
-Contar o projeto como alerta disponível falsearia o estado do produto — a implementação do
-mecanismo é trabalho separado, ainda não realizado.
+**O que roda:** `ai_alert_tick(60)` a cada 15 minutos avalia a janela fechada anterior (gasto por usuário e
+departamento, taxa de erro por capacidade) contra `ai_alert_thresholds`, com amostra mínima; o incidente é
+deduplicado por `(escopo, alvo, sinal, janela)` e a repetição soma ocorrências em vez de abrir outro. Sinal
+de erro acima do limiar em escopo `capacidade` **pausa** o par `(modalidade, finalidade)` em
+`ai_capability_blocks`; `enforceAiCapabilityBlock` (em `_shared/ai-guards.ts`) responde 503
+`AI_CAPABILITY_BLOCKED` e a mesma capacidade em outra modalidade segue atendendo.
+
+**A retomada é manual e com motivo:** `ai_capability_unblock(modality, purpose, motivo)` exige permissão de
+admin/supervisor, recusa motivo vazio, grava quem liberou e fecha o incidente de origem. Não há liberação
+automática — a causa precisa ser tratada antes, senão o gasto volta.
+
+**Na tela:** a aba **Alertas** do `AIUsageDashboard` mostra as capacidades pausadas com o motivo da pausa e os
+incidentes abertos, com as ações Reconhecer, Resolver e Liberar.
+
+**Pendência de produção:** a migration é DDL e aguarda promoção autorizada pelo dono. Até lá o código das
+edges apenas consulta a RPC de checagem (que devolve liberado quando a função não existe) e o tick não roda.

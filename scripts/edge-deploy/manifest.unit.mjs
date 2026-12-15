@@ -68,6 +68,18 @@ test('serializeManifest keeps the orphan allowlist Prettier-compatible', () => {
   assert.match(serialized, /"orphan_allowlist": \["sicoob-bridge", "sicoob-bridge-reply"\]/);
 });
 
+test('buildDeploymentManifest ignora node_modules dentro de supabase/functions (X023)', async (t) => {
+  // O `deno check`/cache local cria `supabase/functions/node_modules`. Sem o filtro, o
+  // preflight morria com "Function directory missing index.ts: node_modules" antes de
+  // medir qualquer coisa ? nenhum paridade de deploy era provada.
+  const root = await createFixture();
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(path.join(root, 'supabase', 'functions', 'node_modules', 'algum-pacote'), { recursive: true });
+
+  const manifest = await buildDeploymentManifest({ repoRoot: root });
+  assert.deepEqual(manifest.functions.map((f) => f.name), ['alpha', 'beta']);
+});
+
 test('buildDeploymentManifest rejects config for a missing function', async (t) => {
   const root = await createFixture();
   t.after(() => rm(root, { recursive: true, force: true }));

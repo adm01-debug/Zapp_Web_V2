@@ -37,6 +37,7 @@ const withQuery = (ui: React.ReactElement) => (
 const fetchVariants = vi.fn();
 const fetchVersionHistory = vi.fn();
 const saveVariant = vi.fn();
+const saveVariantsBatch = vi.fn();
 const deleteVariant = vi.fn();
 const countVariantRecipients = vi.fn();
 
@@ -51,9 +52,13 @@ vi.mock('@/hooks/integrations/useTalkXTemplates', () => ({
     fetchVersionHistory,
     fetchVariants,
     saveVariant,
+    saveVariantsBatch,
     deleteVariant,
     countVariantRecipients,
   }),
+}));
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: () => ({ isAdmin: true, isSupervisor: false }),
 }));
 
 import { TalkXTemplateEditor } from '../TalkXTemplateEditor';
@@ -347,21 +352,26 @@ describe('R2-MOD-024 — variante do template ativo continua salvando e excluind
     fetchVariants.mockImplementation((id: string) => Promise.resolve(
       id === 'tpl-A' ? [variant('var-A', 'tpl-A', 'variante do ativo')] : [],
     ));
-    saveVariant.mockImplementationOnce(() => pendingSave.promise).mockResolvedValue(undefined);
+    // X085: uma variante existente + a nova saem numa chamada so (lote transacional),
+    // entao a corrida se prova no lote: nenhuma gravacao extra depois da troca.
+    saveVariantsBatch.mockImplementationOnce(() => pendingSave.promise).mockResolvedValue({ saved_count: 2 });
 
     renderEditor();
     fireEvent.click(variantsToggle());
     await flush();
 
     fireEvent.click(screen.getAllByRole('button', { name: '+ Adicionar variante B' })[0]);
-    expect(saveVariant).toHaveBeenCalledTimes(1);
-    expect(saveVariant).toHaveBeenCalledWith('tpl-A', expect.objectContaining({ id: 'var-A', template_id: 'tpl-A' }));
+    expect(saveVariantsBatch).toHaveBeenCalledTimes(1);
+    expect(saveVariantsBatch).toHaveBeenCalledWith('tpl-A', expect.arrayContaining([
+      expect.objectContaining({ id: 'var-A' }),
+    ]));
 
     switchToB();
     await act(async () => { pendingSave.resolve(); await pendingSave.promise; });
     await flush();
 
-    expect(saveVariant).toHaveBeenCalledTimes(1);
+    expect(saveVariantsBatch).toHaveBeenCalledTimes(1);
+    expect(saveVariant).not.toHaveBeenCalled();
   });
 });
 

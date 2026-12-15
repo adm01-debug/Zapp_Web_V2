@@ -47,7 +47,9 @@ function ColHead({ icon: Icon, label, align = 'left' }: { icon?: typeof MessageS
 
 export function AgentPerformancePanel({ onNavigateTab }: { onNavigateTab?: (tab: string) => void }) {
   const { agents, isLoading, timeRange, setTimeRange } = useLeaderboard();
-  const { data: slaData } = useSLAMetrics('week');
+  const { data: slaData, isError: slaIsError } = useSLAMetrics('week');
+  // DASH-088: falha da consulta de SLA ≠ agente sem amostra (os dois mostram "—").
+  const slaErro = slaIsError && !slaData;
   const [sortKey, setSortKey] = useState<SortKey>('resolved');
 
   // SLA real por agente — cruzamento confirmado no schema:
@@ -141,6 +143,7 @@ export function AgentPerformancePanel({ onNavigateTab }: { onNavigateTab?: (tab:
             </div>
           ) : (
             <div className="overflow-x-auto -mx-1">
+              {slaErro && <p data-testid="team-ranking-sla-erro" role="status" className="text-2xs text-dash-amber mb-1 px-1">SLA indisponível — não foi possível carregar as métricas de SLA.</p>}
               <table className="w-full text-[13px] border-separate border-spacing-y-1.5 px-1">
                 <thead>
                   <tr>
@@ -186,7 +189,7 @@ export function AgentPerformancePanel({ onNavigateTab }: { onNavigateTab?: (tab:
                           {sla === null ? <span className="text-muted-foreground">—</span> : (
                             <div className="w-[110px]">
                               <div className={cn('text-xs font-bold tabular-nums mb-1', slaTone === 'success' ? 'text-dash-green' : slaTone === 'warning' ? 'text-dash-amber' : 'text-dash-red')}>{Math.round(sla)}%</div>
-                              <ProgressBar value={sla} tone={slaTone === 'success' ? 'success' : slaTone === 'warning' ? 'warning' : 'danger'} height={4} />
+                              <ProgressBar value={sla} tone={slaTone === 'success' ? 'success' : slaTone === 'warning' ? 'warning' : 'danger'} height={4} label={`SLA de ${a.name}`} />
                             </div>
                           )}
                         </td>
@@ -230,7 +233,7 @@ export function AgentPerformancePanel({ onNavigateTab }: { onNavigateTab?: (tab:
                 ))}
               </div>
               <div className="mt-4 rounded-xl bg-primary/10 border border-primary/25 p-3.5 flex items-start gap-3">
-                <Quote className="w-5 h-5 text-primary-glow shrink-0" />
+                <Quote className="w-5 h-5 text-[hsl(var(--primary-text))] shrink-0" />
                 <p className="text-[13px] text-foreground leading-snug">"Trabalho em equipe transforma atendimento em resultados."</p>
               </div>
             </DashboardCard>

@@ -60,11 +60,42 @@ const { state, captured } = vi.hoisted(() => {
       campaignList: [campaign] as unknown[],
       // Resposta por `limit(n)`: 2000 = histórico de envios.
       rows: {} as Record<number, { data: unknown; error: null }>,
+      // X144: a série vem pronta do painel (`series`: sent/delivered por minuto).
+      series: [] as Array<{ t: string; sent: number; delivered: number; replied: number; failed: number }>,
     },
     // O que o componente PEDE ao servidor: colunas/window do `order` e os `limit`.
-    captured: { orders: [] as Array<[string, unknown]>, limits: [] as number[] },
+    captured: {
+      orders: [] as Array<[string, unknown]>,
+      limits: [] as number[],
+      panel: [] as Array<Record<string, unknown>>,
+    },
   };
 });
+
+// X144 — o histórico da aba Resultados é a série do painel do servidor, não 2.000
+// linhas de `talkx_recipients` somadas no navegador. O mock registra o que a tela
+// pede (`p_window_minutes`) e devolve a série controlada pelo teste.
+vi.mock('@/hooks/integrations/useTalkXMonitorPanel', () => ({
+  useTalkXMonitorPanel: (_id: string | null | undefined, opts?: Record<string, unknown>) => {
+    captured.panel.push(opts ?? {});
+    return {
+      panel: {
+        kpis: { sent: 0, delivered: 0, replied: 0, failed: 0, optouts: 0, to_confirm: 0, skipped: 0, remaining: 0, total: 0, delivery_rate_pct: null, optout_rate_pct: null },
+        vs_yesterday: null,
+        forecast: null,
+        spark: null,
+        series: state.series,
+        reply_peak: { last_10_min: 0, previous_10_min: 0 },
+        health: { worker_state: 'running', pause_reason: null, last_activity_at: null, rate_per_minute: null, recommendation_code: 'ok' },
+      },
+      isLoading: false,
+      isFetching: false,
+      isError: false,
+      error: null,
+      refetch: vi.fn(),
+    };
+  },
+}));
 
 vi.mock('@/hooks/integrations/useTalkX', () => ({
   useTalkX: () => ({
@@ -153,32 +184,31 @@ describe('janela e ritmo do histórico — TalkXCampaignRunning / Resultados (R2
   beforeEach(() => {
     state.campaignList = state.campaignList.length ? state.campaignList : [];
     state.rows = { 2000: { data: [], error: null } };
+    state.series = [];
     captured.orders = [];
     captured.limits = [];
+    captured.panel = [];
   });
 
-  it('pede os envios MAIS RECENTES (sent_at decrescente, teto 2000) — o envio 2001+ entra na série', async () => {
-    state.rows[2000] = { data: [{ sent_at: new Date().toISOString(), delivered_at: null }], error: null };
+  it('pede a série ao painel do servidor (janela de 20 min) — o envio 2001+ entra na série', async () => {
+    state.series = [{ t: minutesAgo(0), sent: 1, delivered: 0, replied: 0, failed: 0 }];
 
     renderView();
 
-    await waitFor(() => expect(captured.limits).toContain(2000));
-    const porSentAt = captured.orders.filter(([col]) => col === 'sent_at');
-    expect(porSentAt.length).toBeGreaterThan(0);
-    for (const [, opts] of porSentAt) {
-      expect(opts).toEqual({ ascending: false });
-    }
+    // Nenhuma leitura de destinatários com teto fixo: a série é agregada no banco.
+    expect(captured.limits).not.toContain(2000);
+    await waitFor(() => expect(captured.panel.some((o) => o.windowMinutes === 20)).toBe(true));
   });
 
   it('dez minutos sem envio: ritmo zero e prazo INDISPONÍVEL, sem previsão otimista', async () => {
-    // Dois minutos com envio, ambos FORA da janela dos últimos 10 minutos.
-    state.rows[2000] = {
-      data: [
-        { sent_at: minutesAgo(45), delivered_at: null },
-        { sent_at: minutesAgo(46), delivered_at: null },
-      ],
-      error: null,
-    };
+    // Série com 20 minutos consecutivos, todos zerados (nenhum envio recente).
+    state.series = Array.from({ length: 20 }, (_, i) => ({
+      t: minutesAgo(19 - i),
+      sent: 0,
+      delivered: 0,
+      replied: 0,
+      failed: 0,
+    }));
 
     renderView();
     fireEvent.click(screen.getByRole('button', { name: 'Resultados' }));
@@ -190,11 +220,14 @@ describe('janela e ritmo do histórico — TalkXCampaignRunning / Resultados (R2
   });
 
   it('envios no minuto atual: ritmo medido sobre 10 minutos consecutivos e prazo calculado', async () => {
-    const agora = new Date();
-    state.rows[2000] = {
-      data: Array.from({ length: 20 }, () => ({ sent_at: agora.toISOString(), delivered_at: null })),
-      error: null,
-    };
+    // 20 envios no último bucket / janela de 10 minutos = 2 msgs/min (não 20).
+    state.series = Array.from({ length: 20 }, (_, i) => ({
+      t: minutesAgo(19 - i),
+      sent: i === 19 ? 20 : 0,
+      delivered: 0,
+      replied: 0,
+      failed: 0,
+    }));
 
     renderView();
     fireEvent.click(screen.getByRole('button', { name: 'Resultados' }));

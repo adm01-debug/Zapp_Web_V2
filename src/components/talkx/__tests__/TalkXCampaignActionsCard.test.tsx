@@ -172,9 +172,14 @@ describe('TalkXCampaignActionsCard · Configurações Atuais (X154)', () => {
     const { rerender } = render(<TalkXCampaignActionsCard campaign={campaignBase} {...handlers()} />);
     expect(screen.queryByText('Dias de envio')).toBeNull();
 
-    rerender(<TalkXCampaignActionsCard campaign={{ ...campaignBase, send_days: ['mon', 'tue', 'wed', 'thu', 'fri'] }} {...handlers()} />);
+    // X060: a coluna real é `send_weekdays` (0=dom … 6=sáb).
+    rerender(<TalkXCampaignActionsCard campaign={{ ...campaignBase, send_weekdays: [1, 2, 3, 4, 5] }} {...handlers()} />);
     expect(screen.getByText('Dias de envio')).toBeTruthy();
     expect(screen.getByText('Dias úteis (seg a sex)')).toBeTruthy();
+
+    // Seg a sáb não é "dias úteis": lista os dias.
+    rerender(<TalkXCampaignActionsCard campaign={{ ...campaignBase, send_weekdays: [1, 2, 3, 4, 5, 6] }} {...handlers()} />);
+    expect(screen.getByText('Seg, Ter, Qua, Qui, Sex, Sáb')).toBeTruthy();
   });
 
   it('cada ação chama o handler do seu botão', () => {

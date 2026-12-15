@@ -50,6 +50,7 @@ vi.mock('@/hooks/integrations/useTalkXSuppression', () => ({
     'suppression_import',
     'suppression_export',
   ],
+  useTalkXSuppressionList: () => ({ rows: h.rows.map((r) => toRpcRow(r as RawRow)), total: h.rows.length, isLoading: false, isError: false, error: null, refetch: vi.fn() }),
   useTalkXSuppressionActivity: () => ({
     isLoading: false,
     isError: false,
@@ -150,6 +151,23 @@ function linha(over: Record<string, unknown>): Record<string, unknown> {
   };
 }
 
+/** Linha da RPC `talkx_suppression_list` — o contrato do servidor. */
+type RawRow = Record<string, unknown> & {
+  contacts?: { name?: string; phone?: string; company?: string | null; avatar_url?: string | null } | null;
+};
+
+const toRpcRow = (r: RawRow): Record<string, unknown> => ({
+  ...r,
+  contact_name: r.contacts?.name ?? null,
+  contact_email: null,
+  contact_avatar: r.contacts?.avatar_url ?? null,
+  phone: r.phone ?? r.contacts?.phone ?? null,
+  reason_label: null,
+  reason_tone: null,
+  campaign_name: null,
+  status: r.removed_at ? 'removido' : 'suprimido',
+});
+
 const contato = (name: string, phone: string) => ({ name, phone, company: null, avatar_url: null });
 
 const ATIVO = linha({
@@ -211,6 +229,12 @@ const abrirMenu = (nome: string) =>
 function escolher(combobox: HTMLElement, opcao: string) {
   fireEvent.pointerDown(combobox, { button: 0, ctrlKey: false, pointerType: 'mouse' });
   fireEvent.click(screen.getByRole('option', { name: opcao }));
+}
+
+/** X071 — a remoção exige o motivo digitado no modal. */
+const MOTIVO_REMOCAO = 'Cliente pediu para voltar a receber';
+function preencherMotivoRemocao(dialog: HTMLElement, texto = MOTIVO_REMOCAO) {
+  fireEvent.change(within(dialog).getByRole('textbox', { name: 'Motivo da remoção' }), { target: { value: texto } });
 }
 
 beforeEach(() => {
@@ -373,12 +397,15 @@ describe('X181 — ações de linha, seleção em massa e modais (TL-167)', () =
     expect(confirmar).toBeDisabled();
 
     fireEvent.click(within(dialog).getByRole('checkbox'));
+    // X071 — confirmação marcada não basta: falta o motivo da remoção.
+    expect(confirmar).toBeDisabled();
+    preencherMotivoRemocao(dialog, `  ${MOTIVO_REMOCAO}  `);
     expect(confirmar).toBeEnabled();
     fireEvent.click(confirmar);
 
     await waitFor(() => expect(h.updates).toHaveLength(1));
     expect(h.updates[0].ids).toEqual(['bl-2']);
-    expect(h.updates[0].payload).toMatchObject({ removed_by: 'profile-1' });
+    expect(h.updates[0].payload).toMatchObject({ removed_by: 'profile-1', removal_reason: MOTIVO_REMOCAO });
     expect(h.updates[0].payload.removed_at).toBeTruthy();
 
     // "Desfazer" (10 s) devolve a linha ao estado ativo — removed_at nulo.
@@ -389,7 +416,7 @@ describe('X181 — ações de linha, seleção em massa e modais (TL-167)', () =
     (comDesfazer![1] as { action: { onClick: () => void } }).action.onClick();
 
     await waitFor(() => expect(h.updates).toHaveLength(2));
-    expect(h.updates[1].payload).toEqual({ removed_by: null, removed_at: null });
+    expect(h.updates[1].payload).toEqual({ removed_by: null, removed_at: null, removal_reason: null });
     expect(h.updates[1].ids).toEqual(['bl-2']);
   });
 
@@ -403,7 +430,7 @@ describe('X181 — ações de linha, seleção em massa e modais (TL-167)', () =
 
     await waitFor(() => expect(h.updates).toHaveLength(1));
     expect(h.updates[0].ids).toEqual(['bl-3']);
-    expect(h.updates[0].payload).toEqual({ removed_by: null, removed_at: null, expires_at: null });
+    expect(h.updates[0].payload).toEqual({ removed_by: null, removed_at: null, expires_at: null, removal_reason: null });
   });
 
   it('selecionar 3 linhas e remover manda os 3 ids em uma única atualização', async () => {
@@ -419,10 +446,12 @@ describe('X181 — ações de linha, seleção em massa e modais (TL-167)', () =
     const dialog = await screen.findByRole('alertdialog');
     // a seleção tem um opt-out: a confirmação é obrigatória
     fireEvent.click(within(dialog).getByRole('checkbox'));
+    preencherMotivoRemocao(dialog);
     fireEvent.click(within(dialog).getByRole('button', { name: 'Remover' }));
 
     await waitFor(() => expect(h.updates).toHaveLength(1));
     expect(h.updates[0].ids.slice().sort()).toEqual(['bl-1', 'bl-2', 'bl-3']);
+    expect(h.updates[0].payload).toMatchObject({ removal_reason: MOTIVO_REMOCAO });
   });
 
   it('"Alterar motivo" da barra de massa atualiza a seleção inteira de uma vez', async () => {
@@ -497,6 +526,22 @@ describe('X181 — ações de linha, seleção em massa e modais (TL-167)', () =
     expect(input.value).toBe(expected);
   });
 
+  it('X071 — motivo só com espaços mantém o Remover travado e nada chega ao banco', async () => {
+    renderView();
+    await screen.findByText('Ana Souza');
+
+    abrirMenu('Ana Souza');
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Remover da lista' }));
+
+    const dialog = await screen.findByRole('alertdialog');
+    const confirmar = within(dialog).getByRole('button', { name: 'Remover' });
+    expect(confirmar).toBeDisabled();
+    preencherMotivoRemocao(dialog, '   ');
+    expect(confirmar).toBeDisabled();
+    fireEvent.click(confirmar);
+    expect(h.updates).toHaveLength(0);
+  });
+
   it('erro da mutação aparece em aviso, não em sucesso', async () => {
     h.updateError = new Error('permissão negada');
     renderView();
@@ -509,5 +554,14 @@ describe('X181 — ações de linha, seleção em massa e modais (TL-167)', () =
       expect(toastError).toHaveBeenCalledWith(expect.stringContaining('permissão negada'))
     );
     expect(toastSuccess).not.toHaveBeenCalled();
+  });
+
+  it('"Saiba mais" abre a explicação — não é mais link morto (X176)', async () => {
+    renderView();
+    await screen.findByText('Ana Souza');
+
+    fireEvent.click(screen.getByRole('link', { name: /Saiba mais/i }));
+
+    expect(await screen.findByText('Como funciona a lista de supressão')).toBeTruthy();
   });
 });

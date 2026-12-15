@@ -35,6 +35,7 @@ export function UniversityHelp({ contactId, contactName, messages, onSelectSugge
   } = useUniversityHelp(contactId, contactName, messages);
 
   const responseRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (response && responseRef.current) {
@@ -42,9 +43,14 @@ export function UniversityHelp({ contactId, contactName, messages, onSelectSugge
     }
   }, [response]);
 
-  // Keyboard shortcut
+  // Atalho Ctrl/⌘+Enter restrito à ferramenta ativa (IA-144): o listener fica em
+  // `window` para funcionar com o foco no próprio dialog (estado logo após abrir),
+  // mas só age se o alvo estiver dentro do painel. Sem isso, Ctrl+Enter em outro
+  // campo da tela (ex.: notas) também disparava a geração de IA.
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
+      const escopo = rootRef.current?.closest('[role="dialog"]') ?? rootRef.current;
+      if (!escopo || !(e.target instanceof Node) || !escopo.contains(e.target)) return;
       if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && selectedIds.size > 0 && !loading) {
         e.preventDefault();
         generateResponse();
@@ -61,7 +67,7 @@ export function UniversityHelp({ contactId, contactName, messages, onSelectSugge
   ];
 
   return (
-    <div className="space-y-3">
+    <div ref={rootRef} className="space-y-3">
       <PeriodFilterSelector
         period={periodFilter.analysisPeriod}
         onPeriodChange={periodFilter.setAnalysisPeriod}
@@ -91,7 +97,7 @@ export function UniversityHelp({ contactId, contactName, messages, onSelectSugge
           <button type="button" onClick={selectAll} className="text-3xs text-primary hover:underline font-medium">
             {selectedIds.size === filteredMessages.length && filteredMessages.length > 0 ? 'Limpar' : 'Todos'}
           </button>
-          <Badge variant="outline" className="text-[9px] h-4 px-1.5 font-semibold tabular-nums">
+          <Badge variant="outline" className="text-3xs h-4 px-1.5 font-semibold tabular-nums">
             {selectedIds.size}/{filteredMessages.length}
           </Badge>
         </div>
@@ -106,7 +112,7 @@ export function UniversityHelp({ contactId, contactName, messages, onSelectSugge
               <label key={m.id} className={`flex items-start gap-2 p-2 rounded-lg cursor-pointer transition-all ${isSelected ? 'bg-primary/5 ring-1 ring-primary/20' : 'hover:bg-muted/20'}`}>
                 <Checkbox checked={isSelected} onCheckedChange={() => toggleMessage(m.id)} className="mt-0.5 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <Badge variant="outline" className={`text-[9px] px-1.5 py-0 h-4 mb-0.5 ${isAgent ? 'text-primary border-primary/30 bg-primary/5' : 'text-warning border-warning/30 bg-warning/5'}`}>
+                  <Badge variant="outline" className={`text-3xs px-1.5 py-0 h-4 mb-0.5 ${isAgent ? 'text-primary border-primary/30 bg-primary/5' : 'text-warning border-warning/30 bg-warning/5'}`}>
                     {isAgent ? '🧑‍💼 Atendente' : '👤 Cliente'}
                   </Badge>
                   <p className="text-2xs text-foreground line-clamp-2 leading-snug">{m.content}</p>
@@ -132,7 +138,7 @@ export function UniversityHelp({ contactId, contactName, messages, onSelectSugge
           rótulo do botão (que muda enquanto a resposta é gerada). */}
       <p role="status" aria-live="polite" className="sr-only">{loading ? 'Gerando resposta...' : ''}</p>
       {selectedIds.size > 0 && !loading && !response && (
-        <p className="text-[9px] text-muted-foreground text-center">⌘/Ctrl + Enter para gerar rapidamente</p>
+        <p className="text-3xs text-muted-foreground text-center">⌘/Ctrl + Enter para gerar rapidamente</p>
       )}
 
       {error && !response && (

@@ -10,8 +10,12 @@ type CapturedQuery = {
 
 const f = vi.hoisted(() => ({
   create: vi.fn(), update: vi.fn(), saveDraft: vi.fn(), replace: vi.fn(), snapshot: vi.fn(), start: vi.fn(), log: vi.fn(),
+  gravarAb: vi.fn(async (input: { expectedRevision: number }) => ({ revision: input.expectedRevision + 1 })),
+  // X133 — RPC de limites (dias de envio / não perturbe). Devolve TABLE (array).
+  updateLimits: vi.fn(async (input: { expectedRevision: number }) => [{ campaign_id: 'draft-1', revision: input.expectedRevision + 1 }]),
   resolveAudience: vi.fn(async (_rules: unknown, _limit?: number) => [] as unknown[]),
   countAudience: vi.fn(async (_rules: unknown) => 0),
+  supabaseFrom: vi.fn(),
   // Histórico de versões: consumido pelo TalkXTemplateEditor (renderizado nesta
   // suíte). O wizard NÃO o usa: resolve a versão por current_version_id.
   fetchVersionHistory: vi.fn(async (_templateId: string) => [] as { id: string; version_number: number }[]),
@@ -22,9 +26,18 @@ const f = vi.hoisted(() => ({
   // V25 — usuário logado (profiles.id) e segmentos do passo 1.
   profile: { id: 'profile-1', name: 'Ana Silva', email: 'ana@example.com' } as { id: string; name: string; email: string } | null,
   segments: [] as { id: string; name: string; description: string; status: string; estimated_count: number }[],
+  segmentsError: null as Error | null,
+  segmentsLoading: false,
   // X124 — perfis devolvidos pela consulta de responsáveis (admin/supervisor ativos).
   owners: [] as { id: string; name: string | null; email: string | null }[],
+  // Total da uniao de segmentos. `undefined` cai no padrao (>= 1); um teste que
+  // precise do zero atribui 0 aqui, senao o gate do passo 1 nunca e exercido.
+  segmentUnionTotal: undefined as number | undefined,
+  queryErrors: {} as Record<string, Error>,
   queryCalls: [] as CapturedQuery[],
+  // X125 — universo real de contatos elegíveis via CRM 360 (RPC talkx_crm360_contact_count).
+  // `undefined` cai no default do switch do mock de useQuery (sem dado), igual aos demais.
+  crm360ContactCount: undefined as number | undefined,
 }));
 
 vi.mock('@/hooks/integrations/useTalkX', () => ({
@@ -33,6 +46,7 @@ vi.mock('@/hooks/integrations/useTalkX', () => ({
     campaigns: [],
     createCampaign: { mutateAsync: f.create },
     updateCampaign: { mutateAsync: f.update },
+    updateCampaignLimits: { mutateAsync: f.updateLimits },
     saveDraftCampaign: {
       mutateAsync: async (input: { campaignId: string | null; expectedRevision: number | null; creationKey: string | null; payload: Record<string, unknown> }) => {
         const { campaignId, expectedRevision, payload } = input;
@@ -58,7 +72,13 @@ vi.mock('@/hooks/integrations/useTalkXSegments', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/hooks/integrations/useTalkXSegments')>();
   return {
     ...actual,
-    useTalkXSegments: () => ({ segments: f.segments }),
+    useTalkXSegments: () => ({
+      segments: f.segmentsError ? [] : f.segments,
+      isLoading: f.segmentsLoading,
+      isError: !!f.segmentsError,
+      error: f.segmentsError,
+      refetch: vi.fn(),
+    }),
     resolveAudience: f.resolveAudience,
     countAudience: f.countAudience,
   };
@@ -84,24 +104,51 @@ vi.mock('@/hooks/integrations/useTalkXTemplates', () => ({
   }),
 }));
 vi.mock('@/hooks/integrations/useTalkXEvents', () => ({ useTalkXEventLogger: () => f.log }));
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: vi.fn() } }));
+
+// X065: a configuracao do A/B NAO vai no payload do rascunho — a RPC
+// `save_talkx_campaign_draft` nao conhece as colunas e descartaria em silencio.
+// O editor chama `set_talkx_campaign_ab`, e e isso que estes testes provam.
+vi.mock('@/hooks/integrations/useTalkXAbStats', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  gravarTalkXCampaignAb: f.gravarAb,
+}));
+// X121: o lancamento confirma no servidor antes de disparar (RPC propria).
+vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: f.supabaseFrom, rpc: vi.fn(async () => ({ data: null, error: null })) } }));
 vi.mock('@/lib/supabaseHelpers', () => ({ fromTable: vi.fn() }));
 vi.mock('@/hooks/system/useCRMIntegrationEnabled', () => ({ useCRMIntegrationEnabled: () => false }));
 vi.mock('@/hooks/crm/useExternalContact360Batch', () => ({ useExternalContact360Batch: () => ({ batchData: new Map(), lookup: () => undefined, isLoading: false, isConfigured: false }) }));
 vi.mock('@tanstack/react-query', () => ({
-  useQuery: (options: { queryKey?: unknown[]; queryFn?: CapturedQuery['queryFn'] }) => {
+  useQuery: (options: { queryKey?: unknown[]; queryFn?: CapturedQuery['queryFn']; enabled?: boolean }) => {
     f.queryCalls.push({ queryKey: options.queryKey ?? [], queryFn: options.queryFn });
     const key = String(options.queryKey?.[0]);
-    const data = key === 'wa-connections-talkx' ? f.connections
+    const error = f.queryErrors[key] ?? null;
+    const data = error ? undefined
+      : key === 'wa-connections-talkx' ? f.connections
       : key === 'talkx-audience-contacts' ? f.contacts
         : key === 'talkx-audience-count' ? f.contacts.length
-          : key === 'talkx-owner-profiles' ? f.owners
-            : key === 'talkx-draft-recipient-ids' ? f.persistedRecipientIds?.map((recipient) => recipient.contact_id)
-              : undefined;
-    return { data, isFetching: false };
+          : key === 'talkx-wizard-segment-union-total' ? (f.segmentUnionTotal ?? (f.contacts.length || 1))
+            : key === 'talkx-owner-profiles' ? f.owners
+              : key === 'talkx-draft-recipient-ids' ? f.persistedRecipientIds?.map((recipient) => recipient.contact_id)
+                : key === 'talkx-crm360-contact-count' ? f.crm360ContactCount
+                  : undefined;
+    return {
+      data,
+      error,
+      isError: !!error,
+      isSuccess: !error && data !== undefined,
+      isLoading: options.enabled !== false && !error && data === undefined,
+      isFetching: false,
+      refetch: vi.fn(async () => ({ data, error })),
+    };
   },
   useMutation: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
-  useQueryClient: () => ({ invalidateQueries: vi.fn(), setQueryData: vi.fn(), getQueryData: vi.fn() }),
+  QueryClient: class {
+    removeQueries = vi.fn();
+    invalidateQueries = vi.fn();
+    setQueryData = vi.fn();
+    getQueryData = vi.fn();
+  },
+  useQueryClient: () => ({ invalidateQueries: vi.fn(), setQueryData: vi.fn(), getQueryData: vi.fn(), removeQueries: vi.fn() }),
 }));
 
 import { AUDIENCE_PREVIEW_LIMIT, localToUTCInTimezone, useCampaignEditor } from '@/components/talkx/useCampaignEditor';
@@ -151,10 +198,16 @@ describe('useCampaignEditor — draft integrity', () => {
     f.templates = [];
     f.profile = { id: 'profile-1', name: 'Ana Silva', email: 'ana@example.com' };
     f.segments = [];
+    f.segmentsError = null;
+    f.segmentsLoading = false;
+    f.queryErrors = {};
+    f.segmentUnionTotal = undefined;
+    f.crm360ContactCount = undefined;
     f.connections = [{ id: 'connection-1', name: 'Principal', status: 'connected', instance_id: 'evolution-principal' }];
     f.queryCalls.length = 0;
     f.resolveAudience.mockResolvedValue(f.contacts);
     f.countAudience.mockResolvedValue(f.contacts.length);
+    f.supabaseFrom.mockReset();
     window.sessionStorage.clear();
     window.history.replaceState(null, '', '/');
   });
@@ -206,6 +259,24 @@ describe('useCampaignEditor — draft integrity', () => {
     expect(capturedQuery('talkx-audience-count')).toBeDefined();
   });
 
+  // X125 — o gate do cartão "CRM 360°" precisa ler o universo real de contatos
+  // vinculados (talkx_crm360_contact_count), não "segmentos salvos com
+  // origin=crm360" (métrica que fica zerada mesmo com contato elegível).
+  it('o gate do CRM 360 le a contagem real de contatos vinculados, nao segmentos salvos (X125)', () => {
+    f.crm360ContactCount = 7;
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+
+    expect(result.current.crm360Connected).toBe(7);
+    expect(capturedQuery('talkx-crm360-contact-count')).toBeDefined();
+  });
+
+  it('o gate do CRM 360 fica fechado (0) sem contato vinculado, nao undefined/NaN', () => {
+    f.crm360ContactCount = undefined;
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+
+    expect(result.current.crm360Connected).toBe(0);
+  });
+
   it('does not offer a stale or instance-less WhatsApp connection for campaign delivery', () => {
     f.connections = [
       { id: 'offline', name: 'Offline', status: 'disconnected', instance_id: 'evolution-offline' },
@@ -216,6 +287,188 @@ describe('useCampaignEditor — draft integrity', () => {
     expect(result.current.connections).toEqual([]);
     expect(result.current.connectionId).toBe('');
     expect(result.current.canProceed[1]).toBe(false);
+  });
+
+  // X065 — antes disto nenhum fluxo da UI ligava o teste A/B: a campanha nascia
+  // com `ab_enabled` falso e o painel de resultado devolvia null. E os campos
+  // NAO podem ir no payload do rascunho: `save_talkx_campaign_draft` nao conhece
+  // essas colunas e os descartaria em silencio (medido no banco ao vivo).
+  it('não manda os campos A/B no payload do rascunho', async () => {
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => { result.current.setName('Campanha'); result.current.toggleContact('contact-1'); });
+
+    await act(async () => { await result.current.handleSave('draft'); });
+
+    const payload = f.create.mock.calls[0]?.[0] ?? {};
+    expect(payload).not.toHaveProperty('ab_enabled');
+    expect(payload).not.toHaveProperty('ab_metric');
+    expect(payload).not.toHaveProperty('ab_min_sample');
+  });
+
+  it('grava a configuração A/B pela RPC própria, com a revisão do rascunho', async () => {
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => {
+      result.current.setName('Campanha com A/B');
+      result.current.toggleContact('contact-1');
+      result.current.setAbEnabled(true);
+      result.current.setAbMetric('click_rate');
+      result.current.setAbMinSample(120);
+    });
+
+    await act(async () => { await result.current.handleSave('draft'); });
+
+    expect(f.gravarAb).toHaveBeenCalledWith({
+      campaignId: 'draft-1',
+      expectedRevision: 1,
+      abEnabled: true,
+      abMetric: 'click_rate',
+      abMinSample: 120,
+    });
+  });
+
+  // A coluna tem CHECK (ab_min_sample >= 1 AND <= 1000000): o editor fecha na
+  // faixa antes de o banco recusar o save.
+  it('amostra mínima inválida é fechada na faixa que o banco aceita', async () => {
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => {
+      result.current.setName('Campanha A/B');
+      result.current.toggleContact('contact-1');
+      result.current.setAbEnabled(true);
+      result.current.setAbMinSample(0);
+    });
+
+    await act(async () => { await result.current.handleSave('draft'); });
+
+    expect(f.gravarAb).toHaveBeenCalledWith(expect.objectContaining({ abMinSample: 1 }));
+  });
+
+  // O snapshot da audiencia le `ab_enabled` para atribuir a variante por
+  // destinatario: gravar depois dele atribuiria com a flag velha.
+  it('a configuração A/B é gravada ANTES do snapshot da audiência', async () => {
+    const ordem: string[] = [];
+    f.gravarAb.mockImplementationOnce(async (input: { expectedRevision: number }) => {
+      ordem.push('ab'); return { revision: input.expectedRevision + 1 };
+    });
+    f.snapshot.mockImplementationOnce(async () => { ordem.push('snapshot'); return { suppressed: 0 }; });
+
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => { result.current.setName('Campanha'); result.current.toggleContact('contact-1'); result.current.setAbEnabled(true); });
+    await act(async () => { await result.current.handleSave('draft'); });
+
+    expect(ordem).toEqual(['ab', 'snapshot']);
+  });
+
+  // X133 — dias de envio e "não perturbe". `save_talkx_campaign_draft` não
+  // conhece as colunas; elas vão pela RPC de limites, só quando mudam.
+  it('sem mudança de dias/DND a RPC de limites não é chamada (não queima revisão)', async () => {
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => { result.current.setName('Campanha'); result.current.toggleContact('contact-1'); });
+    await act(async () => { await result.current.handleSave('draft'); });
+
+    expect(f.updateLimits).not.toHaveBeenCalled();
+    const payload = f.create.mock.calls[0]?.[0] ?? {};
+    expect(payload).not.toHaveProperty('send_weekdays');
+    expect(payload).not.toHaveProperty('respect_dnd');
+  });
+
+  it('mudar dias e DND grava pela RPC de limites com o ritmo do rascunho e adota a revisão devolvida', async () => {
+    const ordem: string[] = [];
+    f.updateLimits.mockImplementationOnce(async (input: { expectedRevision: number }) => {
+      ordem.push('limites'); return [{ campaign_id: 'draft-1', revision: input.expectedRevision + 1 }];
+    });
+    f.snapshot.mockImplementationOnce(async (input: { expectedRevision: number }) => {
+      ordem.push(`snapshot@${input.expectedRevision}`); return { eligible: 1, suppressed: 0 };
+    });
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => {
+      result.current.setName('Campanha dias úteis');
+      result.current.toggleContact('contact-1');
+      result.current.setSendWeekdays([5, 1, 2, 3, 4]);
+      result.current.setRespectDnd(false);
+      result.current.setSendInterval([10, 25]);
+      result.current.setTypingDelay([2, 5]);
+    });
+
+    await act(async () => { await result.current.handleSave('draft'); });
+
+    expect(f.updateLimits).toHaveBeenCalledTimes(1);
+    const draft = f.create.mock.calls[0]?.[0] as Record<string, unknown>;
+    expect(f.updateLimits).toHaveBeenCalledWith({
+      id: 'draft-1',
+      expectedRevision: 1,
+      limits: {
+        send_weekdays: [1, 2, 3, 4, 5],
+        respect_dnd: false,
+        // Sem o ritmo a RPC voltaria os intervalos para a faixa do perfil.
+        speed_profile: draft.speed_profile,
+        send_interval_min: 10000,
+        send_interval_max: 25000,
+        typing_delay_min: 2000,
+        typing_delay_max: 5000,
+      },
+    });
+    // O snapshot usa a revisão que a RPC de limites devolveu (1 → 2).
+    expect(ordem).toEqual(['limites', 'snapshot@2']);
+    expect(result.current.draftRevision).toBe(2);
+
+    // Segundo save sem mudança nas regras: não chama de novo.
+    act(() => { result.current.setName('Campanha dias úteis 2'); });
+    await act(async () => { await result.current.handleSave('draft'); });
+    expect(f.updateLimits).toHaveBeenCalledTimes(1);
+  });
+
+  it('voltar para todos os dias envia send_weekdays [] (JSON null a RPC recusa)', async () => {
+    const campaign = { id: 'c-dias', name: 'Existente', revision: 4, status: 'draft', send_weekdays: [1, 2, 3, 4, 5], respect_dnd: true, audience_source: 'contacts', audience_filters: { contact_ids: ['contact-1'] } } as unknown as Parameters<typeof useCampaignEditor>[0];
+    f.persistedRecipientIds = [{ contact_id: 'contact-1' }];
+    const { result } = renderHook(() => useCampaignEditor(campaign, vi.fn()));
+    expect(result.current.sendWeekdays).toEqual([1, 2, 3, 4, 5]);
+    act(() => { result.current.setSendWeekdays([0, 1, 2, 3, 4, 5, 6]); });
+
+    await act(async () => { await result.current.handleSave('draft'); });
+
+    expect(f.updateLimits).toHaveBeenCalledWith(expect.objectContaining({
+      id: 'c-dias',
+      expectedRevision: 5,
+      limits: expect.objectContaining({ send_weekdays: [], respect_dnd: true }),
+    }));
+  });
+
+  it('nenhum dia marcado bloqueia o passo 3 e não grava "todos os dias" por engano', async () => {
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => { result.current.setName('Campanha'); result.current.toggleContact('contact-1'); result.current.setSendWeekdays([]); });
+    expect(result.current.canProceed[3]).toBe(false);
+
+    await act(async () => { await result.current.handleSave('draft'); });
+    expect(f.updateLimits).not.toHaveBeenCalled();
+  });
+
+  // X065/BUG: `set_talkx_campaign_ab` entrou DEPOIS da criacao e ANTES do ponto
+  // em que o editor guardava o id. Falhando ela, o id da campanha recem-criada
+  // se perdia e a retentativa repetia o caminho de CRIACAO com a mesma chave.
+  // `save_talkx_campaign_draft` compara 29 campos do payload no replay
+  // (`draft_step` entre eles): qualquer edicao no meio estouraria
+  // `talkx_draft_creation_key_payload_conflict` e o editor travaria para sempre
+  // numa campanha que ja existia no servidor.
+  it('a campanha criada nao se perde quando a gravacao do A/B falha', async () => {
+    f.gravarAb.mockRejectedValueOnce(new Error('talkx_campaign_role_required'));
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => {
+      result.current.setName('Campanha com A/B');
+      result.current.toggleContact('contact-1');
+      result.current.setAbEnabled(true);
+    });
+
+    await expect(result.current.handleSave('draft')).rejects.toThrow('talkx_campaign_role_required');
+    expect(f.create).toHaveBeenCalledTimes(1);
+
+    // Segundo save: tem de ATUALIZAR a campanha criada, nunca criar de novo.
+    await act(async () => { await result.current.handleSave('draft'); });
+
+    expect(f.create).toHaveBeenCalledTimes(1);
+    expect(f.saveDraft).toHaveBeenLastCalledWith(expect.objectContaining({
+      campaignId: 'draft-1',
+      creationKey: null,
+    }));
   });
 
   it('creates one draft and asks the server for the audience snapshot on later saves (X017)', async () => {
@@ -750,6 +1003,52 @@ describe('useCampaignEditor — draft integrity', () => {
     expect(f.start).toHaveBeenCalledWith('draft-1');
   });
 
+  it('registers the three confirmations and the author before starting (X121)', async () => {
+    f.start.mockResolvedValue(true);
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => {
+      result.current.setName('Campanha de teste');
+      result.current.toggleContact('contact-1');
+      result.current.setMessageTemplate('Olá {{nome}}');
+      result.current.setConfirmConsent(true);
+      result.current.setConfirmContent(true);
+      result.current.setConfirmSuppression(true);
+    });
+
+    await act(async () => {
+      await result.current.handleSave('launch');
+    });
+
+    const rpc = supabase.rpc as unknown as ReturnType<typeof vi.fn>;
+    if (!rpc.mock.calls.some(([name]) => name === 'confirm_talkx_campaign_launch')) {
+      throw new Error('o lancamento nao registrou as confirmacoes no servidor');
+    }
+    const args = rpc.mock.calls.find(([name]) => name === 'confirm_talkx_campaign_launch')![1];
+    if (args.p_confirmations.consent !== true || args.p_confirmations.content !== true || args.p_confirmations.suppression !== true) {
+      throw new Error('as tres confirmacoes precisam ir gravadas');
+    }
+  });
+
+  it('does not start the campaign when the launch confirmation fails (X121)', async () => {
+    f.start.mockResolvedValue(true);
+    const rpc = supabase.rpc as unknown as ReturnType<typeof vi.fn>;
+    rpc.mockResolvedValueOnce({ data: null, error: { code: '40001', message: 'revisão velha' } });
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => {
+      result.current.setName('Campanha de teste');
+      result.current.toggleContact('contact-1');
+      result.current.setMessageTemplate('Olá {{nome}}');
+      result.current.setConfirmConsent(true);
+      result.current.setConfirmContent(true);
+      result.current.setConfirmSuppression(true);
+    });
+
+    await act(async () => {
+      await expect(result.current.handleSave('launch')).rejects.toBeTruthy();
+    });
+    expect(f.start).not.toHaveBeenCalled();
+  });
+
   it('rejects direct launch when required review confirmations or content are missing', async () => {
     const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
     act(() => {
@@ -790,10 +1089,16 @@ describe('useCampaignEditor — V25 (responsável, nome mínimo, segmentos ativo
     f.templates = [];
     f.profile = { id: 'profile-1', name: 'Ana Silva', email: 'ana@example.com' };
     f.segments = [];
+    f.segmentsError = null;
+    f.segmentsLoading = false;
+    f.queryErrors = {};
+    f.segmentUnionTotal = undefined;
+    f.crm360ContactCount = undefined;
     f.connections = [{ id: 'connection-1', name: 'Principal', status: 'connected', instance_id: 'evolution-principal' }];
     f.queryCalls.length = 0;
     f.resolveAudience.mockResolvedValue(f.contacts);
     f.countAudience.mockResolvedValue(f.contacts.length);
+    f.supabaseFrom.mockReset();
     window.sessionStorage.clear();
     window.history.replaceState(null, '', '/');
   });
@@ -815,6 +1120,106 @@ describe('useCampaignEditor — V25 (responsável, nome mínimo, segmentos ativo
 
     act(() => result.current.setName('abcd'));
     expect(result.current.canProceed[1]).toBe(true);
+  });
+
+  it('não trata falha na contagem da audiência como zero válido nem permite avançar/lançar', async () => {
+    f.queryErrors['talkx-audience-count'] = new Error('banco indisponível');
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+
+    act(() => { result.current.setName('Campanha'); result.current.toggleContact('contact-1'); });
+
+    expect(result.current.audienceQueryError?.message).toBe('banco indisponível');
+    expect(result.current.canProceed[1]).toBe(false);
+    await act(async () => {
+      await expect(result.current.handleSave('launch')).rejects.toThrow('Revise público, mensagem, agendamento e confirmações');
+    });
+    expect(f.saveDraft).not.toHaveBeenCalled();
+    expect(f.start).not.toHaveBeenCalled();
+  });
+
+  it('não aceita uma conexão salva sem conseguir confirmar que ela está ativa', () => {
+    f.queryErrors['wa-connections-talkx'] = new Error('timeout');
+    const campaign = {
+      id: 'campaign-existing',
+      status: 'draft',
+      name: 'Campanha',
+      audience_source: 'contacts',
+      whatsapp_connection_id: 'connection-1',
+    } as never;
+    const { result } = renderHook(() => useCampaignEditor(campaign, vi.fn()));
+
+    expect(result.current.connectionQueryError?.message).toBe('timeout');
+    expect(result.current.canProceed[1]).toBe(false);
+  });
+
+  it('propaga erro do Supabase na leitura de conexões em vez de convertê-lo em lista vazia', async () => {
+    const chain = {
+      select: vi.fn(() => chain),
+      eq: vi.fn(() => chain),
+      not: vi.fn(() => chain),
+      neq: vi.fn(async () => ({ data: null, error: { message: 'RLS bloqueou a leitura' } })),
+    };
+    f.supabaseFrom.mockReturnValue(chain);
+    renderHook(() => useCampaignEditor(null, vi.fn()));
+
+    const query = capturedQuery('wa-connections-talkx');
+    if (!query?.queryFn) throw new Error('consulta de conexões sem queryFn');
+    await expect(query.queryFn({ signal: new AbortController().signal })).rejects.toThrow('RLS bloqueou a leitura');
+  });
+
+  it('não avança com erro da RPC de união de segmentos nem usa a estimativa velha do segmento', () => {
+    f.queryErrors['talkx-wizard-segment-union-total'] = new Error('RPC indisponível');
+    f.segments = [{ id: 'seg-1', name: 'VIP', description: '', status: 'active', estimated_count: 12 }];
+    const campaign = {
+      id: 'campaign-segment',
+      status: 'draft',
+      name: 'Campanha',
+      audience_source: 'segment',
+      segment_ids: ['seg-1'],
+      whatsapp_connection_id: 'connection-1',
+    } as never;
+    const { result } = renderHook(() => useCampaignEditor(campaign, vi.fn()));
+
+    expect(result.current.audienceQueryError?.message).toBe('RPC indisponível');
+    expect(result.current.canProceed[1]).toBe(false);
+  });
+
+  // O gate `(segmentUnionTotal ?? 0) > 0` tem de travar o passo 1 quando a RPC
+  // responde zero: segmento que existe mas nao casa com ninguem nao vira campanha.
+  // Sem este caso o fake devolvia sempre >= 1 e o bloqueio nunca era exercido.
+  it('não avança quando a união dos segmentos volta zero contato', () => {
+    f.segmentUnionTotal = 0;
+    f.segments = [{ id: 'seg-1', name: 'VIP', description: '', status: 'active', estimated_count: 12 }];
+    const campaign = {
+      id: 'campaign-segment-vazio',
+      status: 'draft',
+      name: 'Campanha',
+      audience_source: 'segment',
+      segment_ids: ['seg-1'],
+      whatsapp_connection_id: 'connection-1',
+    } as never;
+    const { result } = renderHook(() => useCampaignEditor(campaign, vi.fn()));
+
+    expect(result.current.audienceQueryError ?? null).toBeNull();
+    expect(result.current.canProceed[1]).toBe(false);
+  });
+
+  it('não lança quando o snapshot do servidor volta sem nenhum elegível', async () => {
+    f.snapshot.mockResolvedValue({ eligible: 0, suppressed: 3, skipped_invalid: 0 });
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => {
+      result.current.setName('Campanha de teste');
+      result.current.toggleContact('contact-1');
+      result.current.setMessageTemplate('Olá {{nome}}');
+      result.current.setConfirmConsent(true);
+      result.current.setConfirmContent(true);
+      result.current.setConfirmSuppression(true);
+    });
+
+    await act(async () => {
+      await expect(result.current.handleSave('launch')).rejects.toThrow('não tem contatos elegíveis');
+    });
+    expect(f.start).not.toHaveBeenCalled();
   });
 
   it('mostra o aviso de nome curto apenas com 1–2 caracteres', () => {
@@ -990,10 +1395,16 @@ describe('useCampaignEditor — V26 (editor de mensagem, só-mídia e versão do
     f.templates = [];
     f.profile = { id: 'profile-1', name: 'Ana Silva', email: 'ana@example.com' };
     f.segments = [];
+    f.segmentsError = null;
+    f.segmentsLoading = false;
+    f.queryErrors = {};
+    f.segmentUnionTotal = undefined;
+    f.crm360ContactCount = undefined;
     f.connections = [{ id: 'connection-1', name: 'Principal', status: 'connected', instance_id: 'evolution-principal' }];
     f.queryCalls.length = 0;
     f.resolveAudience.mockResolvedValue(f.contacts);
     f.countAudience.mockResolvedValue(f.contacts.length);
+    f.supabaseFrom.mockReset();
     // clearAllMocks não remove implementações: zera explicitamente entre testes.
     f.fetchVersionHistory.mockResolvedValue([]);
     window.sessionStorage.clear();
@@ -1231,10 +1642,16 @@ describe('useCampaignEditor — E73 (saída do wizard antes do autosave)', () =>
     f.templates = [];
     f.profile = { id: 'profile-1', name: 'Ana Silva', email: 'ana@example.com' };
     f.segments = [];
+    f.segmentsError = null;
+    f.segmentsLoading = false;
+    f.queryErrors = {};
+    f.segmentUnionTotal = undefined;
+    f.crm360ContactCount = undefined;
     f.connections = [{ id: 'connection-1', name: 'Principal', status: 'connected', instance_id: 'evolution-principal' }];
     f.queryCalls.length = 0;
     f.resolveAudience.mockResolvedValue(f.contacts);
     f.countAudience.mockResolvedValue(f.contacts.length);
+    f.supabaseFrom.mockReset();
     window.sessionStorage.clear();
     window.history.replaceState(null, '', '/');
   });
@@ -1348,10 +1765,16 @@ describe('useCampaignEditor — X123 (autosave desde o passo 1, uso do segmento 
     f.templates = [];
     f.profile = { id: 'profile-1', name: 'Ana Silva', email: 'ana@example.com' };
     f.segments = [];
+    f.segmentsError = null;
+    f.segmentsLoading = false;
+    f.queryErrors = {};
+    f.segmentUnionTotal = undefined;
+    f.crm360ContactCount = undefined;
     f.connections = [{ id: 'connection-1', name: 'Principal', status: 'connected', instance_id: 'evolution-principal' }];
     f.queryCalls.length = 0;
     f.resolveAudience.mockResolvedValue(f.contacts);
     f.countAudience.mockResolvedValue(f.contacts.length);
+    f.supabaseFrom.mockReset();
     window.sessionStorage.clear();
     window.history.replaceState(null, '', '/');
   });

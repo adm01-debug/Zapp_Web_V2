@@ -22,6 +22,15 @@
 //
 // Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/classify-sticker/index.test.ts
 
+import { setAiHostResolverForContracts } from "../_shared/ai-provider-egress.ts";
+
+// IA-016 — o adaptador do provedor sai por `validatedAiFetch`, que resolve o DNS do
+// endpoint (anti-rebinding). Este contrato roda com `--allow-net=127.0.0.1` (sem DNS
+// público) e o endpoint do provedor aqui é dublado, então a resolução é FIXADA num IP
+// público. A política de egress continua aplicada: o endereço ainda passa por
+// `isBlockedIpAddress`; só a consulta DNS deixa de depender da rede do CI.
+setAiHostResolverForContracts(() => Promise.resolve(["93.184.216.34"] as const));
+
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
 }
@@ -42,13 +51,13 @@ const ANON_KEY = "anon-key-de-teste";
 const SERVICE_ROLE = "service-role-de-teste";
 const USER_ID = "30000000-0000-0000-0000-00000000000b";
 const RUN_ID = "9f4c1e2a-1b3d-4c5e-8a7b-0d1e2f3a4b5c";
-const ENDPOINT_VISAO = "https://provedor-visao.teste/v1/chat/completions";
+const ENDPOINT_VISAO = "https://api.openai.com/v1/chat/completions";
 
 const ENV_OK = {
   SUPABASE_URL: BASE,
   SUPABASE_ANON_KEY: ANON_KEY,
   SUPABASE_SERVICE_ROLE_KEY: SERVICE_ROLE,
-  TEST_VISION_KEY: "chave-visao-de-teste",
+  OPENAI_API_KEY: "chave-visao-de-teste",
 };
 const ENV_KEYS = Object.keys(ENV_OK) as Array<keyof typeof ENV_OK>;
 
@@ -59,7 +68,7 @@ const PROVEDOR_VISAO = [{
   name: "Visao",
   provider_type: "openai_compatible",
   api_endpoint: ENDPOINT_VISAO,
-  api_key_secret_name: "TEST_VISION_KEY",
+  api_key_secret_name: "OPENAI_API_KEY",
   model: "modelo-visao",
   system_prompt: null,
   config: { capabilities: { modalities: ["vision"] } },
@@ -116,10 +125,10 @@ function instalarEspiao(): Espiao {
         headers: { "content-type": "application/json" },
       }));
 
-    if (alvo.hostname !== "stub.supabase.co" && alvo.hostname !== "provedor-visao.teste") {
+    if (alvo.hostname !== "stub.supabase.co" && alvo.hostname !== "api.openai.com") {
       return json({ error: "host_sem_stub" }, 599);
     }
-    if (alvo.hostname === "provedor-visao.teste") {
+    if (alvo.hostname === "api.openai.com") {
       return json({
         model: "modelo-visao",
         choices: [{ message: { content: "riso" } }],

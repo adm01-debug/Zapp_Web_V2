@@ -16,6 +16,7 @@ import { Sparkles, BarChart3, PackageCheck, Star, Truck, Send, Flame, Zap, Exter
 import { RailCard, RailAction, MetaRow, IconTile, RecentList, fmtInt, fmtAgo, AlertCard, TipCard } from '@/components/talkx/talkxShared';
 import type { PillTone, RecentItem } from '@/components/talkx/talkxShared';
 import type { CatalogSendEventRow, CatalogTopSent } from '@/hooks/integrations/useCatalogRecentSends';
+import type { CatalogSendCounts } from '@/hooks/integrations/useCatalogSendCounts';
 import { ProductThumb, CATALOG_FOCUS_VISIBLE } from './catalogShared';
 import type { CatalogStats } from '@/hooks/integrations/useExternalCatalog';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -40,7 +41,7 @@ export const CATALOG_RAIL_SYNC_ALERT_DAYS = 3;
 export const CATALOG_RAIL_TIPS = [
   'Use "Enviar" no card para mandar o produto direto no WhatsApp do contato.',
   'Filtre por "Em destaque" para montar uma seleção pronta antes da reunião.',
-  'O filtro "Novidades" mostra o que entrou nos últimos 30 dias — bom para prospecção.',
+  'O filtro "Novidades" traz o que o fornecedor marcou como novidade e ainda está no prazo — bom para prospecção.',
   'Estoque baixo aparece no rail: priorize esses brindes antes que acabem.',
   'Abra o produto pelo card para ver cores, prazo e quantidade mínima antes de enviar.',
 ] as const;
@@ -111,6 +112,8 @@ export interface CatalogRailProps {
    * mantém o rail puro e testável sem QueryClientProvider. */
   recentSends?: CatalogSendEventRow[];
   topSent?: CatalogTopSent[];
+  /** CT-49 — vem de useCatalogSendCounts no pai (view catalog_send_stats). */
+  sendCounts?: CatalogSendCounts;
   /** Reabre o envio do mesmo produto — o pai resolve o produto completo
    * via fetchProduct(id), já que catalog_send_events guarda só id/nome. */
   onOpenProduct?: (productId: string) => void;
@@ -152,7 +155,7 @@ function RailBanner({ products, onApplyFilter }: Pick<CatalogRailProps, 'product
       <button
         type="button"
         onClick={() => onApplyFilter?.('new_30d')}
-        className={`mt-3 text-[13px] font-semibold text-primary-glow hover:underline ${CATALOG_FOCUS_VISIBLE}`}
+        className={`mt-3 text-[13px] font-semibold text-[hsl(var(--primary-text))] hover:underline ${CATALOG_FOCUS_VISIBLE}`}
       >
         {CATALOG_RAIL_COPY.bannerCta} →
       </button>
@@ -331,6 +334,17 @@ function RailRecentSends({ recentSends, topSent, onOpenProduct }: Pick<CatalogRa
   );
 }
 
+/** CT-49 — "Envios hoje / 7 dias". Só aparece com ao menos 1 envio na semana. */
+function RailSendCounts({ sendCounts }: Pick<CatalogRailProps, 'sendCounts'>) {
+  if (!sendCounts || sendCounts.last7Days < 1) return null;
+  return (
+    <RailCard icon={Send} color="green" title="Envios do catálogo">
+      <MetaRow label="Hoje" value={<span className="tabular-nums">{fmtInt(sendCounts.today)}</span>} />
+      <MetaRow label="Últimos 7 dias" value={<span className="tabular-nums">{fmtInt(sendCounts.last7Days)}</span>} />
+    </RailCard>
+  );
+}
+
 /** CT-21 — "Ações rápidas" do rail. "Gerenciar no PromoGifts" abre o painel
  * público em nova aba. "Importar planilha" e "Gerenciar categorias" NÃO entram:
  * não existe URL pública confirmada para elas no repo (a regra do plano é nada
@@ -418,7 +432,7 @@ function RailAlerts({ stats, nowMs, dismissed, onDismiss, onApplyLowStock }: {
   );
 }
 
-export function CatalogRail({ stats, loading, products, onApplyFilter, recentSends, topSent, onOpenProduct, onApplyLowStock }: CatalogRailProps) {
+export function CatalogRail({ stats, loading, products, onApplyFilter, recentSends, topSent, sendCounts, onOpenProduct, onApplyLowStock }: CatalogRailProps) {
   // Relógio capturado UMA vez, no inicializador de estado (nunca no corpo do
   // render): o alerta de sync não muda sozinho entre re-renders e o teste
   // controla o valor com data fixa.
@@ -447,6 +461,7 @@ export function CatalogRail({ stats, loading, products, onApplyFilter, recentSen
       />
       <RailMonthlyChart stats={stats} loading={loading} />
       <RailCounts stats={stats} loading={loading} onApplyFilter={onApplyFilter} />
+      <RailSendCounts sendCounts={sendCounts} />
       <RailRecentSends recentSends={recentSends} topSent={topSent} onOpenProduct={onOpenProduct} />
       <TipCard tip={CATALOG_RAIL_TIPS[tipIndex]} />
     </div>

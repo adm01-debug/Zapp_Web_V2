@@ -172,3 +172,71 @@ describe('DashboardView — filtros do topo só na aba em que valem (L6)', () =>
     expect(screen.queryByTestId('stub-filters')).not.toBeInTheDocument();
   });
 });
+
+describe('DashboardView — aviso do fim do período só quando a RPC não o respeita (etapa 028)', () => {
+  beforeEach(() => {
+    vi.mocked(useDashboardKpi).mockImplementation(() => ({ data: undefined }) as never);
+  });
+
+  it('ontem + fallback (periodEndHonored=false): mostra o aviso', () => {
+    vi.mocked(useDashboardKpi).mockImplementation(() => ({ data: { periodEndHonored: false } }) as never);
+    renderWithProviders('/?period=yesterday');
+    expect(screen.getByTestId('dash-kpis-period-notice')).toBeInTheDocument();
+  });
+
+  it('ontem + assinatura nova (periodEndHonored=true): o aviso não aparece', () => {
+    vi.mocked(useDashboardKpi).mockImplementation(() => ({ data: { periodEndHonored: true } }) as never);
+    renderWithProviders('/?period=yesterday');
+    expect(screen.queryByTestId('dash-kpis-period-notice')).not.toBeInTheDocument();
+  });
+
+  it('ontem sem dado de KPI (carregando/erro): o aviso não aparece', () => {
+    renderWithProviders('/?period=yesterday');
+    expect(screen.queryByTestId('dash-kpis-period-notice')).not.toBeInTheDocument();
+  });
+
+  it('a zona de números diz que o filtro vale para ela e que cartões com selo têm período próprio', () => {
+    renderWithProviders('/');
+    expect(screen.getByTestId('dash-kpis-scope-note')).toHaveTextContent('cartões com selo usam período próprio');
+  });
+});
+
+describe('DashboardView — aba de gestão aberta cai para a Visão Geral ao perder o papel (DASH-016)', () => {
+  beforeEach(() => {
+    roleState.isAdmin = false;
+    roleState.isSupervisor = true;
+  });
+
+  it('supervisor na aba Métricas SLA perde o papel: a aba de gestão sai de cena e a Visão Geral assume', () => {
+    const { rerender } = renderWithProviders();
+    fireEvent.mouseDown(screen.getByRole('tab', { name: 'Métricas SLA' }));
+    expect(screen.getByTestId('stub-sla')).toBeInTheDocument();
+
+    roleState.isSupervisor = false;
+    rerender(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <MemoryRouter initialEntries={['/']}>
+          <DashboardView />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+
+    // A aba de gestão não fica órfã (sem gatilho na barra) mostrando a operação inteira.
+    expect(screen.queryByTestId('stub-sla')).not.toBeInTheDocument();
+    expect(screen.getByTestId('dash-tabs')).not.toHaveTextContent('Métricas SLA');
+    expect(screen.getByTestId('stub-greeting')).toBeInTheDocument();
+
+    // E o estado não fica preso na aba de gestão: voltando a ser staff, quem manda é a
+    // última aba escolhida de verdade (a Visão Geral), não a que sumiu.
+    roleState.isSupervisor = true;
+    rerender(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <MemoryRouter initialEntries={['/']}>
+          <DashboardView />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+    expect(screen.getByTestId('stub-greeting')).toBeInTheDocument();
+    expect(screen.queryByTestId('stub-sla')).not.toBeInTheDocument();
+  });
+});

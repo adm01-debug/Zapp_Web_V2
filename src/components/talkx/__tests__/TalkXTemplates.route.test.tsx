@@ -34,6 +34,18 @@ const mocks = vi.hoisted(() => {
   };
 });
 
+// A biblioteca de templates passou a ler a permissao de download (exportar CSV/JSON
+// e importar). Sem AuthProvider no render, useAuth lanca; o mock mantem o foco
+// do teste no que ele mede.
+vi.mock('@/hooks/system/useDownloadPermission', () => ({
+  useDownloadPermission: () => ({ canDownload: true, isLoading: false }),
+}));
+// Mesma razao do mock acima: sem AuthProvider no render o `useUserRole`
+// (useAuth) lanca. O papel nao participa do que este teste mede.
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: () => ({ isAdmin: false, isSupervisor: false }),
+}));
+
 vi.mock('sonner', () => ({ toast: { error: mocks.toastError, info: vi.fn(), success: vi.fn() } }));
 
 vi.mock('@/hooks/integrations/useTalkX', () => ({
@@ -94,6 +106,10 @@ afterEach(() => {
   abrirBiblioteca();
 });
 
+function abrirSelect(alvo: HTMLElement) {
+  fireEvent.pointerDown(alvo, { button: 0, ctrlKey: false, pointerType: 'mouse' });
+}
+
 describe('TalkXTemplates — o editor de template vive no endereço (X094)', () => {
   it('link direto (e F5) abre o editor no template do endereço', async () => {
     abrirEditorNoEndereco('tpl_1');
@@ -133,7 +149,8 @@ describe('TalkXTemplates — o editor de template vive no endereço (X094)', () 
     abrirBiblioteca();
     render(<TalkXTemplates onUseTemplate={vi.fn()} />);
 
-    fireEvent.click(screen.getAllByLabelText('Editar')[0]);
+    abrirSelect(screen.getByRole('button', { name: 'Ações de Promoção do mês' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Editar' }));
 
     await waitFor(() => expect(editorAberto()).toBe(true));
     expect(search().get('template')).toBe('tpl_1');

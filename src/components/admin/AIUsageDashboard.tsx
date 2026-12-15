@@ -10,6 +10,8 @@ import { useAIUsageDashboard, FUNCTION_COLORS, FUNCTION_LABELS } from '@/hooks/a
 import type { TimeFilter } from '@/hooks/analytics/useAIUsageDashboard';
 import { AIUsageLogsTab } from './AIUsageLogsTab';
 import { AIUsageUsersTab } from './AIUsageUsersTab';
+import { AIBudgetTab } from './AIBudgetTab';
+import { AIAnomaliasTab } from './AIAnomaliasTab';
 
 export function AIUsageDashboard() {
   const {
@@ -87,6 +89,8 @@ export function AIUsageDashboard() {
         <TabsList>
           <TabsTrigger value="overview">Visão Geral</TabsTrigger>
           <TabsTrigger value="users">Por Usuário</TabsTrigger>
+          <TabsTrigger value="budget">Orçamento</TabsTrigger>
+          <TabsTrigger value="anomalias">Alertas</TabsTrigger>
           <TabsTrigger value="logs">Logs Detalhados</TabsTrigger>
         </TabsList>
 
@@ -152,6 +156,8 @@ export function AIUsageDashboard() {
         </TabsContent>
 
         <TabsContent value="users" className="space-y-4"><AIUsageUsersTab userUsage={userUsage} profileMap={profileMap as Map<string, { name?: string; email?: string }>} /></TabsContent>
+        <TabsContent value="budget" className="space-y-4"><AIBudgetTab /></TabsContent>
+        <TabsContent value="anomalias" className="space-y-4"><AIAnomaliasTab /></TabsContent>
         <TabsContent value="logs"><AIUsageLogsTab logs={logs} logsTotal={logsTotal} logsPage={logsPage} setLogsPage={setLogsPage} isLoading={isLoadingLogs} logsError={logsError} onRetry={refetch} profileMap={profileMap as Map<string, { name?: string; email?: string }>} /></TabsContent>
       </Tabs>
 
@@ -182,6 +188,10 @@ export function AIUsageDashboard() {
           {custoTexto.interno && <> • interno {custoTexto.interno}</>}
           {custoTexto.reconciliado && <> • reconciliado {custoTexto.reconciliado}</>}
           {custoTexto.semTarifa > 0 && <> • {custoTexto.semTarifa.toLocaleString()} chamadas sem tarifa aplicável</>}
+          {/* Falta de preço e falta de coleta sao problemas distintos: dizer
+              "sem tarifa" para transcrever audio mandaria cadastrar um preco
+              de token que nunca seria usado. */}
+          {custoTexto.semUnidade > 0 && <> • {custoTexto.semUnidade.toLocaleString()} chamadas sem grandeza medida no log (voz/áudio)</>}
         </p>
       )}
     </div>

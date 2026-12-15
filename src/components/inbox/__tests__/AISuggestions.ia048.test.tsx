@@ -120,4 +120,65 @@ describe('AISuggestions — resposta não sobrevive à troca de contato (IA-048)
 
     expect(await screen.findByText(/Sugestão do contato Ana/)).toBeInTheDocument();
   });
+
+  // IA-185 — cancelamento durante a geração e disparo repetido.
+  it('desmontar com sugestões em voo não aplica nada nem dispara toast', async () => {
+    const pending = deferred<{ data: unknown; error: unknown }>();
+    invokeMock.mockReturnValue(pending.promise);
+    const onSelect = vi.fn();
+
+    const { unmount } = render(
+      <AISuggestions messages={messages} contactName="Ana" contactId="contact-A" onSelectSuggestion={onSelect} />,
+    );
+    fireEvent.click(screen.getByTitle('Sugestões de IA'));
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
+
+    unmount();
+
+    await act(async () => {
+      pending.resolve({ data: { suggestions: suggestionFor('Ana') }, error: null });
+    });
+
+    expect(toastFn).not.toHaveBeenCalled();
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it('desmontar com a geração em voo que FALHA não dispara toast de erro', async () => {
+    let rejectInvoke!: (err: Error) => void;
+    invokeMock.mockReturnValue(new Promise((_res, rej) => { rejectInvoke = rej; }));
+
+    const { unmount } = render(
+      <AISuggestions messages={messages} contactName="Ana" contactId="contact-A" onSelectSuggestion={vi.fn()} />,
+    );
+    fireEvent.click(screen.getByTitle('Sugestões de IA'));
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
+
+    unmount();
+
+    await act(async () => {
+      rejectInvoke(new Error('rede caiu'));
+    });
+
+    expect(toastFn).not.toHaveBeenCalled();
+  });
+
+  it('duplo clique com a geração em voo faz UMA só chamada à IA', async () => {
+    const pending = deferred<{ data: unknown; error: unknown }>();
+    invokeMock.mockReturnValue(pending.promise);
+
+    render(
+      <AISuggestions messages={messages} contactName="Ana" contactId="contact-A" onSelectSuggestion={vi.fn()} />,
+    );
+    const botao = screen.getByTitle('Sugestões de IA');
+    fireEvent.click(botao);
+    await waitFor(() => expect(botao).toBeDisabled());
+    fireEvent.click(botao);
+
+    await act(async () => {
+      pending.resolve({ data: { suggestions: suggestionFor('Ana') }, error: null });
+    });
+
+    expect(invokeMock).toHaveBeenCalledTimes(1);
+    expect(await screen.findAllByText(/Sugestão do contato Ana/)).toHaveLength(1);
+  });
 });

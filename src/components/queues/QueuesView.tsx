@@ -26,6 +26,7 @@ import { AddMemberDialog } from './AddMemberDialog';
 import { QueueGoalsDialog } from './QueueGoalsDialog';
 import { QueueAlertsDisplay } from './QueueAlertsDisplay';
 import { QueueCard } from './QueueCard';
+import { useInboxWaitSummary } from '@/hooks/queues/useInboxWaitSummary';
 
 /**
  * Texto do alerta por métrica. O valor é sempre o que a RPC mediu (`waiting_contacts`,
@@ -49,6 +50,8 @@ export function QueuesView() {
   const { queues, loading, createQueue, updateQueue, deleteQueue, addMember, removeMember } = useQueues();
   const { goals } = useQueueGoals();
   const { metrics } = useQueueGoalMetrics();
+  // Espera medida pelo servidor: uma chamada para todas as filas visíveis.
+  const { porFila: esperaPorFila, loading: esperaCarregando, erro: esperaErro } = useInboxWaitSummary();
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [addMemberDialogOpen, setAddMemberDialogOpen] = useState(false);
@@ -143,6 +146,8 @@ export function QueuesView() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {queues.map((queue) => (
           <QueueCard key={queue.id} queue={queue} alertCount={getQueueAlertCount(queue.id)}
+            espera={esperaPorFila[queue.id]} esperaCarregando={esperaCarregando} esperaErro={esperaErro}
+            overflowQueueName={queue.overflow_queue_id ? (queues.find((q) => q.id === queue.overflow_queue_id)?.name ?? null) : null}
             onAddMember={(q) => { setSelectedQueue(q); setAddMemberDialogOpen(true); }}
             onRemoveMember={(queueId, profileId) => removeMember(queueId, profileId)}
             onSetGoals={(q) => { setSelectedQueue(q); setGoalsDialogOpen(true); }}
@@ -159,7 +164,7 @@ export function QueuesView() {
       </div>
 
       <CreateQueueDialog open={createDialogOpen} onOpenChange={setCreateDialogOpen} onSubmit={createQueue} />
-      {selectedQueue && <EditQueueDialog open={editDialogOpen} onOpenChange={setEditDialogOpen} queue={selectedQueue} onSubmit={(id, updates) => updateQueue(id, updates)} />}
+      {selectedQueue && <EditQueueDialog open={editDialogOpen} onOpenChange={setEditDialogOpen} queue={selectedQueue} availableQueues={queues.map((q) => ({ id: q.id, name: q.name }))} onSubmit={(id, updates) => updateQueue(id, updates)} />}
       {selectedQueue && <AddMemberDialog open={addMemberDialogOpen} onOpenChange={setAddMemberDialogOpen} queueId={selectedQueue.id} existingMemberIds={selectedQueue.members.map(m => m.profile_id)} onAddMember={(profileId) => addMember(selectedQueue.id, profileId)} />}
       {selectedQueue && <QueueGoalsDialog open={goalsDialogOpen} onOpenChange={setGoalsDialogOpen} queueId={selectedQueue.id} queueName={selectedQueue.name} queueColor={selectedQueue.color} />}
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>

@@ -1,13 +1,13 @@
 /**
  * CV-051–060 — Painel RADAR flutuante.
- * Pop-up encãixado no Chat Panel: arrastável, 3 modos, mobile bottom drawer,
- * "ãão perturbe", acessibilidade, atalhos de teclado, indicador de pensamento.
+ * Pop-up encaixado no Chat Panel: arrastável, 3 modos, mobile bottom drawer,
+ * "não perturbe", acessibilidade, atalhos de teclado, indicador de pensamento.
  */
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { X, Minimize2, Maximize2, Minus, BellOff, Bell, RefreshCw, Radar } from 'lucide-react';
+import { X, Minimize2, Maximize2, Minus, BellOff, Bell, RefreshCw, Radar, LifeBuoy } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SALE_STAGE_META } from '@/data/copilot/sale-stages';
-import type { RadarMode, RadarCardId } from '@/hooks/copilot/useRadarPanel';
+import type { RadarMode, RadarCardId, RadarInsight } from '@/hooks/copilot/useRadarPanel';
 import type { CopilotSessionState } from '@/hooks/copilot/useCopilotSession';
 import type { LiveSuggestion } from '@/hooks/copilot/useLiveSuggestions';
 import {
@@ -19,6 +19,8 @@ import {
   ProductsCard,
   DecisionMakerCard,
 } from './RadarCards';
+import { OccasionAlert } from './OccasionAlert';
+import { BrindeMeter } from './BrindeMeter';
 
 // ─── Props ────────────────────────────────────────────────
 export interface RadarPanelProps {
@@ -49,6 +51,18 @@ export interface RadarPanelProps {
   suggestedProducts?: string[];
 
   conversationId?: string;
+  /**
+   * CV-055 — insights que JA sairam de cena nesta conversa, do mais novo ao mais antigo.
+   * Renderizado AQUI dentro, e nao como irmao no ChatInputArea: no desktop o painel e
+   * `position: fixed` e arrastavel, entao um irmao ficava preso a caixa de digitacao e
+   * nao acompanhava o painel (revisao do Devin e do Codex na #3222).
+   */
+  historico?: RadarInsight[];
+  /** CV-123 — "Chamar gestor": abre um pedido de ajuda ao supervisor nesta conversa. */
+  onRequestHelp?: () => void;
+  /** Já existe pedido aberto nesta conversa (botão desabilitado). */
+  helpPending?: boolean;
+  helpSending?: boolean;
   className?: string;
 }
 
@@ -84,6 +98,10 @@ export function RadarPanel({
   alerts = [],
   suggestedProducts = [],
   conversationId,
+  historico,
+  onRequestHelp,
+  helpPending = false,
+  helpSending = false,
   className,
 }: RadarPanelProps) {
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -229,6 +247,23 @@ export function RadarPanel({
             <span className="font-semibold">Próximo passo:</span> {nextStep}
           </p>
         )}
+        {!isDnd && !!historico?.length && (
+          <section
+            aria-label="Insights anteriores desta conversa"
+            className="border-t border-border/40 px-3 py-1.5"
+          >
+            <h4 className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+              Antes nesta conversa
+            </h4>
+            <ol className="space-y-1">
+              {historico.map((insight) => (
+                <li key={insight.id} className="line-clamp-2 text-[11px] leading-snug text-muted-foreground">
+                  {insight.text}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
       </div>
     );
   }
@@ -293,6 +328,20 @@ export function RadarPanel({
         >
           {isDnd ? <Bell className="h-3.5 w-3.5" /> : <BellOff className="h-3.5 w-3.5" />}
         </button>
+
+        {/* Chamar gestor (CV-123) */}
+        {onRequestHelp && (
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); onRequestHelp(); }}
+            disabled={helpPending || helpSending}
+            className="text-muted-foreground hover:text-foreground transition-colors disabled:opacity-40"
+            title={helpPending ? 'Gestor já chamado nesta conversa' : 'Chamar gestor'}
+            aria-label={helpPending ? 'Gestor já chamado' : 'Chamar gestor'}
+          >
+            <LifeBuoy className="h-3.5 w-3.5" />
+          </button>
+        )}
 
         {/* Refresh */}
         {onRefresh && (
@@ -360,12 +409,12 @@ export function RadarPanel({
               {session && (
                 <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
                   <span className="rounded bg-muted px-1.5 py-0.5 font-bold">{SALE_STAGE_META[session.stage].label}</span>
-                  <div className="flex gap-0.5">
-                    {(['B','R','I','N','D','E'] as const).map((l) => (
-                      <span key={l} className={cn('font-bold text-[10px]', session.brinde_state[l] ? 'text-primary' : 'text-muted-foreground/30')}>{l}</span>
-                    ))}
-                  </div>
+                  {/* CV-032: no modo mini o medidor mostra o mesmo estado com tooltip. */}
+                  <BrindeMeter state={session.brinde_state} evidence={session.brinde_evidence} />
                 </div>
+              )}
+              {session?.occasion && (
+                <OccasionAlert occasion={session.occasion} className="mt-1" />
               )}
             </div>
           )}
@@ -391,6 +440,9 @@ export function RadarPanel({
                       <BrindeCard
                         key="brinde"
                         brindeState={session?.brinde_state ?? null}
+                        brindeEvidence={session?.brinde_evidence ?? null}
+                        stage={session?.stage ?? null}
+                        onSelectQuestion={onUseSuggestion}
                         collapsed={isCollapsed}
                         onToggle={() => onToggleCard('brinde')}
                       />
@@ -411,6 +463,9 @@ export function RadarPanel({
                       <NextStepCard
                         key="next_step"
                         nextStep={nextStep ?? null}
+                        stage={session?.stage ?? null}
+                        brindeState={session?.brinde_state ?? null}
+                        onUsePlay={onUseSuggestion}
                         collapsed={isCollapsed}
                         onToggle={() => onToggleCard('next_step')}
                       />
@@ -447,6 +502,29 @@ export function RadarPanel({
                     return null;
                 }
               })}
+              {/* Historico DENTRO do contedor que rola (revisao do Codex na #3226): o
+                  painel e `fixed` em `top-20` e nao tem altura maxima nem rolagem
+                  propria, entao uma secao IRMA desta div, com os cartoes expandidos
+                  ocupando `calc(100vh-180px)`, caia abaixo da area visivel e nao havia
+                  como rolar ate ela. Fica so em normal/focus: o modo `mini` ja corta de
+                  proposito (`suggestions.slice(0, 1)`). */}
+              {!!historico?.length && (
+                <section
+                  aria-label="Insights anteriores desta conversa"
+                  className="border-t border-border/40 px-1 pt-1.5"
+                >
+                  <h4 className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    Antes nesta conversa
+                  </h4>
+                  <ol className="space-y-1">
+                    {historico.map((insight) => (
+                      <li key={insight.id} className="line-clamp-2 text-[11px] leading-snug text-muted-foreground">
+                        {insight.text}
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              )}
             </div>
           )}
         </>

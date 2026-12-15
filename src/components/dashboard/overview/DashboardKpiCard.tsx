@@ -5,6 +5,7 @@ import { TrendingUp, TrendingDown } from 'lucide-react';
 import { motion, useMotionValue, animate, useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Skeleton, SkeletonRegion } from '@/components/ui/skeleton';
+import { startWidgetClock, finishWidgetClock } from '@/lib/widgetLatency';
 
 interface CountUpProps {
   value: string;
@@ -61,7 +62,9 @@ interface KpiBarsProps {
   size?: KpiSize;
 }
 
-function KpiBars({ bars, color, size = 'compact' }: KpiBarsProps) {
+// Exportado para as telas que montam os próprios cartões (Relatório da Campanha)
+// desenharem o mesmo sparkline sem duplicar a geometria.
+export function KpiBars({ bars, color, size = 'compact' }: KpiBarsProps) {
   const reducedMotion = useReducedMotion();
   const dims = chartDims[size];
   if (!bars) return <div style={{ width: dims.w, height: dims.h }} className="shrink-0" data-testid="kpi-bars-empty" />;
@@ -226,6 +229,15 @@ export function DashboardKpiCard({
   const reducedMotion = useReducedMotion();
   const hero = size === 'hero';
 
+  // DASH-040: o card mede a própria latência — do mount até a primeira exibição de
+  // dado real (fim do skeleton). Sem `isLoading` o dado já veio no primeiro render e a
+  // medição fecha no mesmo tick.
+  const widgetId = testid ?? `kpi-${label}`;
+  startWidgetClock(widgetId);
+  useEffect(() => {
+    if (!isLoading) finishWidgetClock(widgetId);
+  }, [isLoading, widgetId]);
+
   if (isLoading) {
     if (!hero) {
       return (
@@ -283,7 +295,16 @@ export function DashboardKpiCard({
             <Icon className="w-[18px] h-[18px] text-white/90" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-medium text-foreground-secondary truncate">{label}</p>
+            {labelAdornment ? (
+              // DASH-029: o compacto também mostra o adorno (antes só o hero o renderizava e o
+              // tooltip da mediana/p90 da Visão Geral nunca aparecia).
+              <div className="flex items-center gap-1 text-xs font-medium text-foreground-secondary">
+                <span className="truncate">{label}</span>
+                {labelAdornment}
+              </div>
+            ) : (
+              <p className="text-xs font-medium text-foreground-secondary truncate">{label}</p>
+            )}
             <p data-testid="kpi-value" className={cn('text-2xl font-bold tabular-nums text-foreground leading-tight', valueClassName)}>
               <CountUp value={value} />
             </p>

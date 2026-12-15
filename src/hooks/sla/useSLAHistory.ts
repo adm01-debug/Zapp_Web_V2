@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { startOfDay, subDays, format, eachDayOfInterval } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { fetchAllRows } from '@/lib/fetchAllRows';
+import { appDayKey, appDayStart, appShiftDayKey } from '@/lib/localDay';
 import {
   firstResponseRatePctOrZero,
   sumFirstResponseTallies,
@@ -16,6 +17,8 @@ interface DailyViolation {
   date: string;
   dateLabel: string;
   firstResponseBreaches: number;
+  /** Fechamentos do dia avaliados que estouraram o prazo de resolução (DASH-021). */
+  resolutionBreaches: number;
   totalBreaches: number;
   /** Conversas do dia com SLA: avaliadas + pendentes. */
   totalConversations: number;
@@ -36,6 +39,8 @@ interface SLAHistoryData {
   dailyData: DailyViolation[];
   totals: {
     firstResponseBreaches: number;
+    /** Fechamentos do período avaliados que estouraram o prazo de resolução (DASH-021). */
+    resolutionBreaches: number;
     totalBreaches: number;
     totalConversations: number;
     evaluatedConversations: number;
@@ -65,6 +70,7 @@ interface SLAHistoryRow {
   created_at: string;
   first_response_at: string | null;
   first_response_breached: boolean | null;
+  resolution_breached: boolean | null;
 }
 
 /**
@@ -73,7 +79,14 @@ interface SLAHistoryRow {
  * (R2-SLA-002 — "a janela histórica contém um dia extra").
  */
 export function historyWindowStart(period: HistoryPeriod, now: Date = new Date()): Date {
-  return startOfDay(subDays(now, PERIOD_DAYS[period] - 1));
+  return appDayStart(PERIOD_DAYS[period] - 1, now);
+}
+
+/** Chaves `yyyy-MM-dd` (fuso do app) dos dias da janela, do mais antigo até hoje. */
+export function historyDayKeys(period: HistoryPeriod, now: Date = new Date()): string[] {
+  const hoje = appDayKey(now);
+  const dias = PERIOD_DAYS[period];
+  return Array.from({ length: dias }, (_, i) => appShiftDayKey(hoje, i - (dias - 1)));
 }
 
 function calcTrend(
@@ -95,7 +108,8 @@ function calcTrend(
 }
 
 async function fetchSLAHistory(period: HistoryPeriod): Promise<SLAHistoryData> {
-  const startDate = historyWindowStart(period);
+  const now = new Date();
+  const startDate = historyWindowStart(period, now);
 
   // Leitura paginada: sem `.range()` o PostgREST devolve só a primeira página e o total do
   // período fica subcontado em silêncio. A ordem por chave única (`id`) mantém a paginação
@@ -104,7 +118,7 @@ async function fetchSLAHistory(period: HistoryPeriod): Promise<SLAHistoryData> {
     (from, to) =>
       supabase
         .from('conversation_sla')
-        .select('id, created_at, first_response_at, first_response_breached')
+        .select('id, created_at, first_response_at, first_response_breached, resolution_breached')
         .gte('created_at', startDate.toISOString())
         .order('created_at', { ascending: true })
         .order('id', { ascending: true })
@@ -116,15 +130,15 @@ async function fetchSLAHistory(period: HistoryPeriod): Promise<SLAHistoryData> {
     throw read.error ?? new Error('Leitura de conversation_sla excedeu o teto de paginação');
   }
 
-  const allDays = eachDayOfInterval({ start: startDate, end: new Date() });
   const dailyMap = new Map<string, DailyViolation>();
 
-  allDays.forEach(day => {
-    const dateKey = format(day, 'yyyy-MM-dd');
+  historyDayKeys(period, now).forEach(dateKey => {
     dailyMap.set(dateKey, {
       date: dateKey,
-      dateLabel: format(day, 'dd MMM', { locale: ptBR }),
+      // `parseISO` de uma data pura dá a meia-noite local do MESMO dia civil: o rótulo bate com a chave.
+      dateLabel: format(parseISO(dateKey), 'dd MMM', { locale: ptBR }),
       firstResponseBreaches: 0,
+      resolutionBreaches: 0,
       totalBreaches: 0,
       totalConversations: 0,
       evaluatedConversations: 0,
@@ -137,7 +151,7 @@ async function fetchSLAHistory(period: HistoryPeriod): Promise<SLAHistoryData> {
   // amostra pelo desfecho da 1ª resposta — respondida no prazo, violada ou pendente (R2-SLA-001).
   const rowsByDay = new Map<string, SLAHistoryRow[]>();
   for (const record of read.rows) {
-    const dateKey = format(new Date(record.created_at), 'yyyy-MM-dd');
+    const dateKey = appDayKey(record.created_at);
     if (!dailyMap.has(dateKey)) continue;
     const rows = rowsByDay.get(dateKey);
     if (rows) rows.push(record);
@@ -153,7 +167,13 @@ async function fetchSLAHistory(period: HistoryPeriod): Promise<SLAHistoryData> {
     day.evaluatedConversations = tally.evaluated;
     day.pendingConversations = tally.pending;
     day.firstResponseBreaches = tally.breached;
-    day.totalBreaches = tally.breached;
+    // DASH-021: a resolução só conta quando o backend gravou o desfecho de fechamento
+    // (`resolution_breached`). Antes o histórico ignorava a resolução inteira porque ninguém
+    // gravava a coluna; sem desfecho, a linha é resolução no prazo (não vira violação).
+    day.resolutionBreaches = (rowsByDay.get(dateKey) ?? []).filter(
+      record => record.resolution_breached === true
+    ).length;
+    day.totalBreaches = tally.breached + day.resolutionBreaches;
     day.totalConversations = tally.evaluated + tally.pending;
     // Dia sem nenhuma conversa avaliada fica com taxa 0 — nunca 100 (desempenho perfeito sem
     // resposta avaliada). Quem precisa distinguir o caso olha `evaluatedConversations`.
@@ -163,10 +183,12 @@ async function fetchSLAHistory(period: HistoryPeriod): Promise<SLAHistoryData> {
   const dailyData = Array.from(dailyMap.values());
 
   const totalTally = sumFirstResponseTallies(Array.from(tallyByDay.values()));
+  const resolutionBreaches = dailyData.reduce((soma, dia) => soma + dia.resolutionBreaches, 0);
 
   const totals = {
     firstResponseBreaches: totalTally.breached,
-    totalBreaches: totalTally.breached,
+    resolutionBreaches,
+    totalBreaches: totalTally.breached + resolutionBreaches,
     totalConversations: totalTally.evaluated + totalTally.pending,
     evaluatedConversations: totalTally.evaluated,
     pendingConversations: totalTally.pending,
@@ -194,12 +216,14 @@ async function fetchSLAHistory(period: HistoryPeriod): Promise<SLAHistoryData> {
 }
 
 export const useSLAHistory = (period: HistoryPeriod = '30d') => {
-  const { data = null, isLoading: loading } = useQuery({
+  // DASH-088: isError/error/refetch expostos para a tela separar falha de falta de amostra
+  // (mesmo contrato do useSLAMetrics). A forma de data/loading não muda.
+  const { data = null, isLoading: loading, isError, error, refetch } = useQuery({
     queryKey: ['sla-history', period],
     queryFn: () => fetchSLAHistory(period),
     staleTime: 60_000,
     refetchInterval: 120_000,
   });
 
-  return { data, loading };
+  return { data, loading, isError, error, refetch };
 };

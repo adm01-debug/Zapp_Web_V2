@@ -853,6 +853,13 @@ export function buildQueryPhrase(filters: AudienceFilters | null): string {
 /** Linha do summary — o "quem entra" por destinatario (F79). */
 export interface SummaryRow {
   recipient_id: string;
+  /**
+   * F79: a empresa do Singu que originou a linha. A tela de prévia escolhe a
+   * empresa (`MultiplixAudienceRow.company_id`) e precisa do `recipient_id`
+   * correspondente para pedir a prévia REAL; sem este campo só sobraria casar
+   * por nome, que não é chave.
+   */
+  company_id: string | null;
   company_name: string | null;
   destino_e164: string | null;
   bucket: EligibilityBucket;
@@ -895,6 +902,7 @@ export function summarize(recipients: RecipientRow[], filters: AudienceFilters):
 
     rows.push({
       recipient_id: row.id,
+      company_id: asString(row.company_id),
       company_name: asString(row.company_name_snapshot),
       destino_e164: asString(row.destino_e164),
       bucket,
