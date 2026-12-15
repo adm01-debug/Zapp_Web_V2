@@ -1,6 +1,6 @@
 # C-E35 — Alertas operacionais (conexões, disco, backup, erro de edge)
 
-- **Estado**: ENTREGUE (revisto em 10/12/2026)
+- **Estado**: PARCIAL (revisto em 10/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.2 PLANO_MELHORIAS_50_ETAPAS_2026-09-20 e PLANO_CORRECOES_50_ETAPAS_2026-09-16
 
@@ -15,8 +15,7 @@ Alertas operacionais (conexões, disco, backup, erro de edge).
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Alertas + runbook
 - **Existe hoje** (evidência da auditoria): Só detector de pg_cron no Talk X (20261009180000_pg_cron_detector_timeouts_e_falhas_seguidas.sql); nada de disco/conexões/backup
-- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
-- **Nota**: PR #3713 mergeada (`444ab9a33b11`); a migration `supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql` está em `origin/main`.
+- **Falta**: (revisto 10/12/2026) Tentei as 3 lentes. (1) Está em main: confirmado — supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql está em origin/main (HEAD dee4d1fe92b5), chegou pelo PR #3713 (gh api repos/adm01-debug/Zapp_Web_V2/pulls/3713 → merged=true,…
 ## Entregue (05/12/2026)
 
 - `supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql`:
@@ -42,20 +41,16 @@ Evidência: `bash scripts/db-audit/ce35-ops-alertas.test.sh` -> `[OK] C-E35: ale
 no servidor`; `bash scripts/db-audit/replay-local.sh` -> `REPLAY=verde` (1186 ok, 25 falhas
 esperadas, 0 inesperadas).
 
-### Produção (conferido em 12/12/2026)
+### O que ainda depende do dono
 
-- `20261205200000` está em `supabase_migrations.schema_migrations`.
-- `public.ops_health_snapshot()` e `public.ops_alert_check()` existem (sem argumentos).
-- Job `ce35-ops-alertas` no pg_cron, `active = true`, `*/10 * * * *`.
-
-Não há mais nada dependendo do dono neste item.
+- Promover a migration a produção (regra 8: DDL só entra pelo caminho de release).
 - Erro de edge como sinal de alerta segue coberto pelo detector do Talk X
   (`20261009180000_pg_cron_detector_timeouts_e_falhas_seguidas.sql`) e pela War Room; um sinal
   `ops:` próprio para edge exigiria tabela de falhas por função, fora do escopo deste item.
 
 ## Verificação byte-a-byte (histórico)
 
-- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
 
