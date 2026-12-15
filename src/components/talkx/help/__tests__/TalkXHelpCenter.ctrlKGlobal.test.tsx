@@ -10,11 +10,6 @@ import { CTRL_K_LOCAL_ATTRIBUTE } from '@/hooks/ui/ctrlKLocal';
 import { TalkXHelpCenter } from '../TalkXHelpCenter';
 import type { TalkXHelpRoute } from '../talkxHelpRoute';
 
-// A secao "Mais vistos" consulta o banco por `useQuery`; estes testes cuidam da
-// navegacao/busca/atalho da Ajuda, e o render da secao tem teste proprio em
-// src/components/talkx/__tests__/TalkXHelp.test.tsx.
-vi.mock('../../TalkXHelp', () => ({ TalkXHelp: () => <div data-testid="stub-talkx-help" /> }));
-
 // Defeito (E2E talkx.spec.ts:108, instável no webkit; reproduzido 20/20 em
 // navegador real): o registry global de atalhos é montado pelo shell ANTES da
 // Ajuda e escuta a janela em captura, como a Ajuda. O `stopPropagation` da

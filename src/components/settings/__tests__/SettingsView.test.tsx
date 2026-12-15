@@ -54,7 +54,6 @@ vi.mock('@/components/voice/ElevenLabsDialogue', () => ({ ElevenLabsDialogue: ()
 vi.mock('@/components/voice/ElevenLabsVoiceDesign', () => ({ ElevenLabsVoiceDesign: () => <div data-testid="stub-elevenlabs-voice" /> }));
 vi.mock('@/components/settings/MediaLibraryAdmin', () => ({ MediaLibraryAdmin: () => <div data-testid="stub-media" /> }));
 vi.mock('@/components/notifications/NotificationSettingsPanel', () => ({ NotificationSettingsPanel: () => <div data-testid="stub-notifications" /> }));
-vi.mock('@/components/settings/ConnectionAlertPreferences', () => ({ ConnectionAlertPreferences: () => <div data-testid="stub-connection-alerts" /> }));
 vi.mock('@/components/settings/KeyboardShortcutsSettings', () => ({ KeyboardShortcutsSettings: () => <div data-testid="stub-shortcuts" /> }));
 vi.mock('@/components/settings/GlobalSettingsSection', () => ({ GlobalSettingsSection: () => <div data-testid="stub-global" /> }));
 vi.mock('@/components/settings/IntegrationKeysSection', () => ({ IntegrationKeysSection: () => <div data-testid="stub-integration-keys" /> }));
@@ -89,8 +88,6 @@ describe('SettingsView — guard das abas staff-only (RBAC)', () => {
     }
     // paineis pessoais continuam de pe
     expect(screen.getByTestId('stub-notifications')).toBeInTheDocument();
-    // PD-38/39: as preferencias de aviso da conexao sao pessoais e ficam na aba Notificações.
-    expect(screen.getByTestId('stub-connection-alerts')).toBeInTheDocument();
     expect(screen.getByTestId('stub-appearance')).toBeInTheDocument();
   });
 

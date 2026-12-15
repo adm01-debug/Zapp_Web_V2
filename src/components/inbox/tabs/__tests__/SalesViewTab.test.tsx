@@ -13,13 +13,6 @@ vi.mock('@/hooks/crm/useContactCrm360', () => ({
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
-// A faixa de atividade lê o banco por `useContactStats`; aqui interessa só que a
-// seção está montada na aba (o render da faixa tem teste próprio em ContactStatsStrip.test.tsx).
-vi.mock('@/hooks/crm/useContactStats', () => ({
-  useContactStats: () => ({ data: undefined, isLoading: true }),
-  contactStatsKey: (contactId: string | null | undefined) => ['contact-stats', contactId] as const,
-}));
-
 const EMPTY_CRM360: Crm360Result = {
   openDeals: [],
   stages: [],
@@ -66,8 +59,6 @@ describe('SalesViewTab', () => {
     renderTab();
 
     expect(screen.getByTestId('commercial-summary-strip')).toBeInTheDocument();
-    expect(screen.getByText('Atividade do contato')).toBeInTheDocument();
-    expect(screen.getByTestId('contact-stats-strip')).toBeInTheDocument();
     expect(screen.getByText('Propostas')).toBeInTheDocument();
     expect(screen.getByText('Em aberto')).toBeInTheDocument();
     expect(screen.getByText('Nenhuma proposta em aberto')).toBeInTheDocument();

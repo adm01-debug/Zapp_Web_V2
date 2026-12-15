@@ -20,6 +20,13 @@ import { useSpeedToLead } from '@/hooks/copilot/useSpeedToLead';
 import { useCoachingTip } from '@/hooks/copilot/useCoachingTip';
 import { useGuardrails } from '@/hooks/copilot/useGuardrails';
 import { useProductRecommendation } from '@/hooks/copilot/useProductRecommendation';
+// CV-076 / CV-078 / CV-087 — oferta de troca, alternativa de quantidade mínima
+// e estimativa de frete, feitos junto das Fases 8-15 mas nunca montados em
+// nenhum painel.
+import { useTradeOffer } from '@/hooks/copilot/useTradeOffer';
+import { useMinQuantityAlternative } from '@/hooks/copilot/useMinQuantityAlternative';
+import { useFreightEstimate } from '@/hooks/copilot/useFreightEstimate';
+import { useContactCrmAttributes } from '@/hooks/crm/useContactCrmAttributes';
 
 import { ObjectionHandlerCard } from './ObjectionHandlerCard';
 import { DiscountGuardrailBanner } from './DiscountGuardrailBanner';
@@ -32,7 +39,7 @@ import { CoachingTipBanner } from './CoachingTipBanner';
 import { ProductRecommendationCard } from './ProductRecommendationCard';
 
 import { useCallback, useState } from 'react';
-import { ShieldAlert, Shield, Zap, AlertTriangle } from 'lucide-react';
+import { ShieldAlert, Shield, Zap, AlertTriangle, ArrowLeftRight, Package, Truck } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface RadarPhase8to15PanelProps {
@@ -99,6 +106,13 @@ export function RadarPhase8to15Panel({
   const battleCard = useBattleCard({ clientText: lastClientMessage });
   const stall = useStallDetector({ lastClientMessage, minutesSinceLastMessage });
   const speedToLead = useSpeedToLead({ firstClientMessageAt, lastAgentMessageAt });
+  const tradeOffer = useTradeOffer({ clientText: lastClientMessage });
+  const minQtyAlternative = useMinQuantityAlternative({ lastClientMessage });
+  // CV-087 — o estado do contato já existe pronto na projeção de CRM (RPC
+  // `talkx_contact_attributes_batch`, só não tinha nenhuma tela consumindo o
+  // frete). Sem contato ou sem UF cadastrada, o hook retorna available:false.
+  const crmAttrs = useContactCrmAttributes(contactId);
+  const freight = useFreightEstimate({ stateCode: crmAttrs.data?.state ?? null });
   // CV-105 — recomendação por IA. Fica sob demanda de propósito: cada clique é
   // uma chamada de edge paga, então o card só pede o payload quando o atendente
   // aperta. O gatilho é a última mensagem do cliente, a mesma fonte do resto
@@ -127,7 +141,10 @@ export function RadarPhase8to15Panel({
     upsell.length > 0 ||
     purchaseSignals.length > 0 ||
     (coachingTips.length > 0 && !coachingDismissed) ||
-    guardrailViolations.length > 0;
+    guardrailViolations.length > 0 ||
+    tradeOffer.triggered ||
+    minQtyAlternative !== null ||
+    freight.available;
 
   if (!hasContent) return null;
 
@@ -196,6 +213,53 @@ export function RadarPhase8to15Panel({
               Ignorar
             </button>
           </div>
+        </div>
+      )}
+
+      {/* Quantidade abaixo do mínimo (CV-078) */}
+      {minQtyAlternative && (
+        <div className="rounded-lg border border-indigo-500/30 bg-indigo-50/50 dark:bg-indigo-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <Package className="w-3.5 h-3.5 shrink-0 text-indigo-500" />
+            <span className="text-xs font-medium text-foreground/80">Quantidade abaixo do mínimo</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{minQtyAlternative.draftLine}</p>
+          <button
+            type="button"
+            className="mt-1 text-xs text-primary hover:underline"
+            onClick={() => onInsertText(minQtyAlternative.draftLine)}
+          >
+            Usar sugestão
+          </button>
+        </div>
+      )}
+
+      {/* Oferta de troca de valor (CV-076) */}
+      {tradeOffer.triggered && (
+        <div className="rounded-lg border border-violet-500/30 bg-violet-50/50 dark:bg-violet-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <ArrowLeftRight className="w-3.5 h-3.5 shrink-0 text-violet-500" />
+            <span className="text-xs font-medium text-foreground/80">Peça algo em troca da concessão</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{tradeOffer.tradeScript}</p>
+          <button
+            type="button"
+            className="mt-1 text-xs text-primary hover:underline"
+            onClick={() => onInsertText(tradeOffer.tradeScript)}
+          >
+            Usar script de troca
+          </button>
+        </div>
+      )}
+
+      {/* Estimativa de frete (CV-087) */}
+      {freight.available && (
+        <div className="rounded-lg border border-sky-500/30 bg-sky-50/50 dark:bg-sky-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <Truck className="w-3.5 h-3.5 shrink-0 text-sky-500" />
+            <span className="text-xs font-medium text-foreground/80">Frete estimado: {freight.estimatedRange}</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{freight.note}</p>
         </div>
       )}
 

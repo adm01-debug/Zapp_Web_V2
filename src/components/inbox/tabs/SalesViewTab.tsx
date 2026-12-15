@@ -1,8 +1,7 @@
-import { Activity, CircleDollarSign, FileText } from 'lucide-react';
+import { CircleDollarSign, FileText } from 'lucide-react';
 import { OpenDealsList } from './OpenDealsList';
 import { SectionCard } from './SectionCard';
 import { CommercialSummaryStrip } from './CommercialSummaryStrip';
-import { ContactStatsStrip } from './ContactStatsStrip';
 import { useContactCrm360 } from '@/hooks/crm/useContactCrm360';
 import type { ConversationTab } from '../chat/ConversationTabs';
 
@@ -33,19 +32,6 @@ export function SalesViewTab({ contactId, onTabChange }: SalesViewTabProps) {
         action={{ label: 'Ver no CRM →', onClick: () => onTabChange('crm') }}
       >
         <CommercialSummaryStrip contactId={contactId} />
-      </SectionCard>
-
-      {/* Resgate: `ContactStatsStrip` + `useContactStats` + `ContactService.fetchStats`
-          estavam completos na main desde 2026-10, com teste próprio, mas nenhuma tela
-          os montava. A faixa cabe aqui: mensagens, tempo médio de resposta, atendimentos
-          e CSAT do contato, com a variação dos últimos 30 dias. */}
-      <SectionCard
-        icon={Activity}
-        title="Atividade do contato"
-        subtitle="Últimos 30 dias comparados aos 30 anteriores"
-        tone="green"
-      >
-        <ContactStatsStrip contactId={contactId} />
       </SectionCard>
 
       <SectionCard icon={FileText} title="Propostas em aberto" tone="blue">

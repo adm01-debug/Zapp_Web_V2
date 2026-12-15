@@ -4,7 +4,6 @@ import { ArrowLeft, BookOpen, ChevronRight, HelpCircle, Rocket, Search } from 'l
 import { cn } from '@/lib/utils';
 
 import { IconTile } from '../kit/primitives';
-import { TalkXHelp } from '../TalkXHelp';
 import { TalkXHelpArticle, TalkXHelpRow } from './TalkXHelpArticle';
 import {
   HELP_ALL_TOPICS,
@@ -399,17 +398,6 @@ export function TalkXHelpCenter({ route, onRouteChange, onClose }: TalkXHelpCent
 
           {!search.isSearching && !topicList && (
             <>
-              {/* N-135: "Mais vistos" vinha da RPC `talkx_help_top_topics` sem tela
-                  nenhuma — a tabela `talkx_help_views` ficava vazia porque ninguém
-                  registrava a abertura. Clicar aqui grava a visualização e abre o artigo. */}
-              <TalkXHelp
-                days={30}
-                onOpenArticle={(articleId) => {
-                  const doc = [...articles, ...guides].find((d) => d.id === articleId);
-                  if (doc) openArticle(doc);
-                }}
-              />
-
               <section className="space-y-3">
                 <div className="flex items-end justify-between gap-3">
                   <div>

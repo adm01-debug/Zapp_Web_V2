@@ -1,14 +1,9 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { useState } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 import { TalkXHelpCenter } from '../TalkXHelpCenter';
 import type { TalkXHelpRoute } from '../talkxHelpRoute';
-
-// A secao "Mais vistos" consulta o banco por `useQuery`; estes testes cuidam da
-// navegacao/busca/atalho da Ajuda, e o render da secao tem teste proprio em
-// src/components/talkx/__tests__/TalkXHelp.test.tsx.
-vi.mock('../../TalkXHelp', () => ({ TalkXHelp: () => <div data-testid="stub-talkx-help" /> }));
 
 // Defeito: no Esc com a busca escrita, a Ajuda limpava o campo e voltava sem
 // devolver o foco. Quem estava num resultado da lista ficava sem cursor (o
