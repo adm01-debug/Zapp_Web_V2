@@ -38,3 +38,8 @@ Nenhuma registrada.
 
 - Contagem + autosave no servidor
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação 12/12/2026
+
+- Implementação aberta: PR #3850 (`feat(multiplix): rascunho salvo passa a se autosalvar (F78)`).
+- Continua **PARCIAL** até a #3850 entrar. Não reimplementar.
