@@ -30,3 +30,22 @@ describe('CT-086 lixeira de contatos', () => {
     expect(mensagemDeErro(null)).toBe('Não foi possível concluir a ação na lixeira.');
   });
 });
+/**
+ * Decisão do dono (15/12/2026, TAREFA do coordenador): nada é apagado.
+ * O expurgo definitivo foi desligado no banco; a tela precisa dizer isso em
+ * linguagem de negócio e nunca oferecer o caminho de apagar.
+ */
+describe('CT-086 expurgo desligado', () => {
+  it('traduz a recusa do servidor em "está desligado", não em erro técnico', () => {
+    expect(mensagemDeErro({
+      message: 'O expurgo definitivo da lixeira está desligado: contatos excluídos ficam guardados para sempre e podem ser restaurados.',
+    })).toBe('Apagar de vez está desligado: os contatos excluídos ficam guardados e podem ser restaurados.');
+    expect(mensagemDeErro({
+      message: 'CT-086: o expurgo definitivo da lixeira de contatos esta desligado por decisao do dono; nenhum contato e apagado.',
+    })).toBe('Apagar de vez está desligado: os contatos excluídos ficam guardados e podem ser restaurados.');
+  });
+
+  it('não classifica nada como Expurgável quando o servidor manda days_left NULL', () => {
+    expect(classificarPrazo(null)).toBe('Aguardando');
+  });
+});
