@@ -43,11 +43,9 @@ Nenhuma registrada.
 
 - **12/12/2026** — Fechado ENTREGUE com verificação byte-a-byte no código de `origin/main`.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (12/12/2026)
-- **Planejado**: Cor estável por pessoa
-- **Existe hoje**: `src/lib/avatar-colors.ts:11-28` — paleta de 8 pares `bg`/`text` e `hashName` (hash de 32 bits do nome) com `getAvatarColor(name)` escolhendo `hash % PALETTES.length`; `getInitials` (:30-39) devolve iniciais estáveis.
-- **Uso real**: 18 componentes consomem `getAvatarColor`/`getInitials` (ex.: `ContactCompareDialog.tsx:12,103`, `ContactMapView.tsx:9,205`, `ContactNotes.tsx:16,328`, `ContactPortrait.tsx:2`).
-- **Verificação byte-a-byte**: feita em 12/12/2026 — a mesma pessoa recebe sempre a mesma cor, em qualquer tela; nada pendente.
-## Histórico
-- **12/12/2026** — Fechado ENTREGUE com verificação byte-a-byte no código de `origin/main`.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->
+- **Planejado**: Cor estável  <!-- main -->
+- **Existe hoje** (evidência da auditoria): Avatar + iniciais existem  <!-- main -->
+- **Falta**: Cor estável por pessoa  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

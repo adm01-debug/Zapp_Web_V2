@@ -49,11 +49,5 @@ A importação de promessas foi entregue por outra rodada (IA-093):
 
 **Falta (escopo real)**: o verificador que confere estoque, prazo e desconto no catálogo *antes* de a IA sugerir a promessa. Hoje a promessa de IA entra no registro sem confirmação e o humano confirma — o que já impede promessa de IA virar fato consumado, mas não impede a sugestão em si.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: PARCIAL (reverificado 12/12/2026)
-## Reverificação 12/12/2026
-A importação de promessas foi entregue por outra rodada (IA-093):
-- `src/components/inbox/contact-details/ImportarPromessasBanner.tsx` — banner que oferece a importação ao atendente.
-- `src/hooks/crm/useSincronizarPromessas.ts:26` → RPC `sincronizar_promessas_da_memoria`; cada item vira `contact_notes` de categoria `promise`, e a promessa de origem humana nasce `confirmada` enquanto a de IA nasce sem confirmação (`:6-7`).
-- Migration `supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql`.
-**Falta (escopo real)**: o verificador que confere estoque, prazo e desconto no catálogo *antes* de a IA sugerir a promessa. Hoje a promessa de IA entra no registro sem confirmação e o humano confirma — o que já impede promessa de IA virar fato consumado, mas não impede a sugestão em si.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: NÃO IMPLEMENTADO  <!-- main -->

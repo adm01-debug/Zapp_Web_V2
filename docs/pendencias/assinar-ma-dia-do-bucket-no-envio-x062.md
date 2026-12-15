@@ -42,18 +42,24 @@ X061
 ## Implementado (2026-12-05)
 
 O upload sobe para `talkx-media`, e o envio (`supabase/functions/talkx-send`) assina o objeto
-antes de chamar o provedor. O que faltava não era código, era o bucket é criado em X061
+antes de chamar o provedor. O que faltava não era código, era o bucket ? criado em X061
 (`20261204090000_x061_bucket_talkx_media.sql`, mergeado).
 
 - `parseTalkxMediaReference` (process-recipient.ts:74-86): aceita a referência nua
-  `talkx-media/<caminho>` e recusa `..`, `\`, `\0` e segmento vazio é caminho inseguro nunca vira
+  `talkx-media/<caminho>` e recusa `..`, `\`, `\0` e segmento vazio ? caminho inseguro nunca vira
   objeto assinado.
 - `resolveTalkxMediaUrl` (process-recipient.ts:97-113): URL completa de bucket privado também
-  é assinada (300 s); a falha de assinatura **sobe** é nunca se envia a URL crua de um objeto privado.
+  é assinada (300 s); a falha de assinatura **sobe** ? nunca se envia a URL crua de um objeto privado.
 - `mediaFileNameFromReference` (process-recipient.ts:126-147): para `document`, o provedor recebe o
   nome do último segmento, sem query/fragmento (decodeURIComponent), sem inventar nome fixo.
 - Mesmo resolvedor serve o envio de campanha, o envio por destinatário e o `action=test`.
 
-**Verificado**: `deno test` em `supabase/functions/talkx-send/index.test.ts` é 69 passaram, 0 falharam,
+**Verificado**: `deno test` em `supabase/functions/talkx-send/index.test.ts` ? 69 passaram, 0 falharam,
 com 9 casos X062 (travessia, `\`, segmento vazio, URL completa, falha do Storage elevando 502 sem POST
 ao provedor, e o documento chegando com URL assinada + nome).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [r4062] antes de chamar o provedor. O que faltava não era código, era o bucket é criado em X061
+- [r4062]   `talkx-media/<caminho>` e recusa `..`, `\`, `\0` e segmento vazio é caminho inseguro nunca vira
+- [r4062]   é assinada (300 s); a falha de assinatura **sobe** é nunca se envia a URL crua de um objeto privado.
+**Verificado**: `deno test` em `supabase/functions/talkx-send/index.test.ts` é 69 passaram, 0 falharam,  <!-- r4062 -->

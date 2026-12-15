@@ -45,12 +45,8 @@ Nenhuma registrada.
 
 - **12/12/2026** — Fechado ENTREGUE com verificação byte-a-byte no código de `origin/main`.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (12/12/2026)
-- **Existe hoje**: `kit/dialogs.tsx` (TalkXConfirmDialog) com shell único + `kit/dialogPresets.ts` com `PRESETS_DO_MOCK` (:33), `PRESETS_DO_PRODUTO` (:72) e `DIALOG_PRESETS` (:142).
-- **Espera uniforme**: `dialogs.tsx:127` (`pending`), `:130-131` (trava síncrona por ref contra duplo clique) e `:138-140` (`loading = loadingProp || pending` desabilita o botão confirma enquanto o chamador aguarda).
-- **Uso real em produção**: `TalkXTemplateEditor.tsx:33,290,425,498,668` (descartar alterações, excluir variante, restaurar versão) e `TalkXTemplates.tsx:28,544-545` (excluir template).
-- **Testes**: `kit/__tests__/dialogPresets.test.tsx` cobre todos os `DIALOG_PRESETS`.
-- **Verificação byte-a-byte**: feita em 12/12/2026 — presets e espera já existem e são usados; nada pendente.
-## Histórico
-- **12/12/2026** — Fechado ENTREGUE com verificação byte-a-byte no código de `origin/main`.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->
+- **Existe hoje** (evidência da auditoria): kit/dialogs.tsx (TalkXConfirmDialog)  <!-- main -->
+- **Falta**: Presets e espera uniformes  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

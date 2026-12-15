@@ -1,4 +1,4 @@
-# SL-206 — Presets de filtros e deep link écontact=/émessage= na Inbox
+# SL-206 — Presets de filtros e deep link ?contact=/?message= na Inbox
 
 - **Estado**: NÃO IMPLEMENTADO
 - **Prioridade**: P3
@@ -6,7 +6,7 @@
 
 ## Descrição e origem
 
-Presets de filtros e deep link écontact=/émessage= na Inbox.
+Presets de filtros e deep link ?contact=/?message= na Inbox.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/06-inbox-arquivos-design.md` (3.12 Segunda leva (cartões SL do recorte Inbox/Design System/Acessibilidade)).
 
@@ -38,3 +38,7 @@ Nenhuma registrada.
 
 - salvar filtros; link direto
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+# SL-206 — Presets de filtros e deep link écontact=/émessage= na Inbox  <!-- r4062 -->
+- [r4062] Presets de filtros e deep link écontact=/émessage= na Inbox.

@@ -49,11 +49,5 @@ Confirmado por evidência negativa explícita, não por ausência de busca:
 
 **Falta**: função que exporte os dados de um contato (JSON), caminho de exclusão a pedido e trilha de auditoria com SLA de 15 dias.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: NÃO IMPLEMENTADO (reverificado 12/12/2026 — confirmado)
-## Reverificação 12/12/2026
-Confirmado por evidência negativa explícita, não por ausência de busca:
-- `supabase/functions` não tem nenhuma função de LGPD/exportação (`ls | grep -i "lgpd|export|titular"`: zero).
-- `grep` por `portabilidade`, `direito_do_titular` e `exportar_dados` em `supabase/functions` e `supabase/migrations`: zero resultados.
-- O que existe é retenção automática por prazo (LGPD-1, `supabase/migrations/20261204200000_lgpd1_gatilho_aceita_expurgo.sql`, anonimização com tombstone), que **não** atende pedido de titular.
-**Falta**: função que exporte os dados de um contato (JSON), caminho de exclusão a pedido e trilha de auditoria com SLA de 15 dias.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: NÃO IMPLEMENTADO  <!-- main -->

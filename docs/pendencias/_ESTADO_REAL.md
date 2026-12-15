@@ -173,3 +173,126 @@ Nenhum dos dois aparece como item de pendência, e os dois foram achados olhando
 Ao fechar um item, atualize a linha `- **Estado**:` do arquivo dele **no mesmo PR do fix** (regra
 do `AGENTS.md`). Ao reverificar em lote, registre a prova no próprio item, como foi feito nos
 itens marcados `✅ ENTREGUE (reverificado em …)`.
+
+<!-- secao recuperada de main (consolidacao 2026-12-19): ## Dois defeitos VIVOS em produção, achados em 02/12 (não estavam no backlog) -->
+
+Nenhum dos dois aparece como item de pendência, e os dois foram achados olhando o estado real:
+
+1. **Transcrição de áudio morta há 18 dias.** `ai-transcribe-audio` acumulou **5.331 chamadas com
+   HTTP 401** desde 14/11 (~600/dia, **zero** transcrições): os dois provedores recusam a
+   credencial (`elevenlabs_http_401` e, no fallback, `openrouter_http_401`). Quem chama é o webhook
+   do WhatsApp, então **todo áudio de cliente desde 14/11 chegou sem transcrição**. O volume era um
+   defeito à parte: a Edge gravava `failed`, que a trava do IA-124 reivindica, então cada evento da
+   mesma mensagem pagava a chamada recusada de novo (788 áudios em 7 dias → ~4.200 chamadas).
+   Corrigido (estado terminal `unavailable`, o webhook não sobrescreve mais o terminal, e a UI
+   deixou de mostrar selo nenhum). **Falta trocar as duas chaves no painel do Supabase — só o dono
+   faz isso.**
+2. **`run_queue_rebalance` falha em 100% das execuções.** **288 falhas em 24 h, 0 sucessos**, de 5
+   em 5 minutos: `resolve_contact_guard_actor()` levanta `authentication_required` porque na
+   Supabase Cloud o papel `postgres` (dono dos jobs do pg_cron) **não é superusuário**
+   (`pg_roles.rolsuper = false`, conferido), então o ramo "job interno" da guarda nunca vale lá — e
+   o replay da CI roda como superusuário, por isso não pegou. Já existe correção pronta de outra
+   sessão na **PR #3476** (o comando do job entra pelo ramo service_role, sem afrouxar a guarda).
+   Conferido: `postgres` É membro de `service_role`, e a guarda lê o GUC `role`
+   (`current_setting('role')`), que `SET LOCAL ROLE` altera. **É migration em produção: espera a
+   decisão do dono.**
+
+
+<!-- secao recuperada de r4034 (consolidacao 2026-12-19): ## Dois defeitos VIVOS em produção, achados em 02/12 (não estavam no backlog) -->
+
+Nenhum dos dois aparece como item de pendência, e os dois foram achados olhando o estado real:
+
+1. **Transcrição de áudio morta há 18 dias.** `ai-transcribe-audio` acumulou **5.331 chamadas com
+   HTTP 401** desde 14/11 (~600/dia, **zero** transcrições): os dois provedores recusam a
+   credencial (`elevenlabs_http_401` e, no fallback, `openrouter_http_401`). Quem chama é o webhook
+   do WhatsApp, então **todo áudio de cliente desde 14/11 chegou sem transcrição**. O volume era um
+   defeito à parte: a Edge gravava `failed`, que a trava do IA-124 reivindica, então cada evento da
+   mesma mensagem pagava a chamada recusada de novo (788 áudios em 7 dias → ~4.200 chamadas).
+   Corrigido (estado terminal `unavailable`, o webhook não sobrescreve mais o terminal, e a UI
+   deixou de mostrar selo nenhum). **Falta trocar as duas chaves no painel do Supabase — só o dono
+   faz isso.**
+2. **`run_queue_rebalance` falha em 100% das execuções.** **288 falhas em 24 h, 0 sucessos**, de 5
+   em 5 minutos: `resolve_contact_guard_actor()` levanta `authentication_required` porque na
+   Supabase Cloud o papel `postgres` (dono dos jobs do pg_cron) **não é superusuário**
+   (`pg_roles.rolsuper = false`, conferido), então o ramo "job interno" da guarda nunca vale lá — e
+   o replay da CI roda como superusuário, por isso não pegou. Já existe correção pronta de outra
+   sessão na **PR #3476** (o comando do job entra pelo ramo service_role, sem afrouxar a guarda).
+   Conferido: `postgres` É membro de `service_role`, e a guarda lê o GUC `role`
+   (`current_setting('role')`), que `SET LOCAL ROLE` altera. **É migration em produção: espera a
+   decisão do dono.**
+
+
+<!-- secao recuperada de r4037 (consolidacao 2026-12-19): ## Dois defeitos VIVOS em produção, achados em 02/12 (não estavam no backlog) -->
+
+Nenhum dos dois aparece como item de pendência, e os dois foram achados olhando o estado real:
+
+1. **Transcrição de áudio morta há 18 dias.** `ai-transcribe-audio` acumulou **5.331 chamadas com
+   HTTP 401** desde 14/11 (~600/dia, **zero** transcrições): os dois provedores recusam a
+   credencial (`elevenlabs_http_401` e, no fallback, `openrouter_http_401`). Quem chama é o webhook
+   do WhatsApp, então **todo áudio de cliente desde 14/11 chegou sem transcrição**. O volume era um
+   defeito à parte: a Edge gravava `failed`, que a trava do IA-124 reivindica, então cada evento da
+   mesma mensagem pagava a chamada recusada de novo (788 áudios em 7 dias → ~4.200 chamadas).
+   Corrigido (estado terminal `unavailable`, o webhook não sobrescreve mais o terminal, e a UI
+   deixou de mostrar selo nenhum). **Falta trocar as duas chaves no painel do Supabase — só o dono
+   faz isso.**
+2. **`run_queue_rebalance` falha em 100% das execuções.** **288 falhas em 24 h, 0 sucessos**, de 5
+   em 5 minutos: `resolve_contact_guard_actor()` levanta `authentication_required` porque na
+   Supabase Cloud o papel `postgres` (dono dos jobs do pg_cron) **não é superusuário**
+   (`pg_roles.rolsuper = false`, conferido), então o ramo "job interno" da guarda nunca vale lá — e
+   o replay da CI roda como superusuário, por isso não pegou. Já existe correção pronta de outra
+   sessão na **PR #3476** (o comando do job entra pelo ramo service_role, sem afrouxar a guarda).
+   Conferido: `postgres` É membro de `service_role`, e a guarda lê o GUC `role`
+   (`current_setting('role')`), que `SET LOCAL ROLE` altera. **É migration em produção: espera a
+   decisão do dono.**
+
+
+<!-- secao recuperada de r4062 (consolidacao 2026-12-19): ## Dois defeitos VIVOS em produção, achados em 02/12 (não estavam no backlog) -->
+
+Nenhum dos dois aparece como item de pendência, e os dois foram achados olhando o estado real:
+
+1. **Transcrição de áudio morta há 18 dias.** `ai-transcribe-audio` acumulou **5.331 chamadas com
+   HTTP 401** desde 14/11 (~600/dia, **zero** transcrições): os dois provedores recusam a
+   credencial (`elevenlabs_http_401` e, no fallback, `openrouter_http_401`). Quem chama é o webhook
+   do WhatsApp, então **todo áudio de cliente desde 14/11 chegou sem transcrição**. O volume era um
+   defeito à parte: a Edge gravava `failed`, que a trava do IA-124 reivindica, então cada evento da
+   mesma mensagem pagava a chamada recusada de novo (788 áudios em 7 dias → ~4.200 chamadas).
+   Corrigido (estado terminal `unavailable`, o webhook não sobrescreve mais o terminal, e a UI
+   deixou de mostrar selo nenhum). **Falta trocar as duas chaves no painel do Supabase — só o dono
+   faz isso.**
+2. **`run_queue_rebalance` falha em 100% das execuções.** **288 falhas em 24 h, 0 sucessos**, de 5
+   em 5 minutos: `resolve_contact_guard_actor()` levanta `authentication_required` porque na
+   Supabase Cloud o papel `postgres` (dono dos jobs do pg_cron) **não é superusuário**
+   (`pg_roles.rolsuper = false`, conferido), então o ramo "job interno" da guarda nunca vale lá — e
+   o replay da CI roda como superusuário, por isso não pegou. Já existe correção pronta de outra
+   sessão na **PR #3476** (o comando do job entra pelo ramo service_role, sem afrouxar a guarda).
+   Conferido: `postgres` É membro de `service_role`, e a guarda lê o GUC `role`
+   (`current_setting('role')`), que `SET LOCAL ROLE` altera. **É migration em produção: espera a
+   decisão do dono.**
+
+
+<!-- secao recuperada de r4073 (consolidacao 2026-12-19): ## Dois defeitos VIVOS em produção, achados em 02/12 (não estavam no backlog) -->
+
+Nenhum dos dois aparece como item de pendência, e os dois foram achados olhando o estado real:
+
+1. **Transcrição de áudio morta há 18 dias.** `ai-transcribe-audio` acumulou **5.331 chamadas com
+   HTTP 401** desde 14/11 (~600/dia, **zero** transcrições): os dois provedores recusam a
+   credencial (`elevenlabs_http_401` e, no fallback, `openrouter_http_401`). Quem chama é o webhook
+   do WhatsApp, então **todo áudio de cliente desde 14/11 chegou sem transcrição**. O volume era um
+   defeito à parte: a Edge gravava `failed`, que a trava do IA-124 reivindica, então cada evento da
+   mesma mensagem pagava a chamada recusada de novo (788 áudios em 7 dias → ~4.200 chamadas).
+   Corrigido (estado terminal `unavailable`, o webhook não sobrescreve mais o terminal, e a UI
+   deixou de mostrar selo nenhum). **Falta trocar as duas chaves no painel do Supabase — só o dono
+   faz isso.**
+2. **`run_queue_rebalance` falha em 100% das execuções.** **288 falhas em 24 h, 0 sucessos**, de 5
+   em 5 minutos: `resolve_contact_guard_actor()` levanta `authentication_required` porque na
+   Supabase Cloud o papel `postgres` (dono dos jobs do pg_cron) **não é superusuário**
+   (`pg_roles.rolsuper = false`, conferido), então o ramo "job interno" da guarda nunca vale lá — e
+   o replay da CI roda como superusuário, por isso não pegou. Já existe correção pronta de outra
+   sessão na **PR #3476** (o comando do job entra pelo ramo service_role, sem afrouxar a guarda).
+   Conferido: `postgres` É membro de `service_role`, e a guarda lê o GUC `role`
+   (`current_setting('role')`), que `SET LOCAL ROLE` altera. **É migration em produção: espera a
+   decisão do dono.**
+
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+## Dois defeitos VIVOS em produção, achados em 02/12 (não estavam no backlog)  <!-- main -->

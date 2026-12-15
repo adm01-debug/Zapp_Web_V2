@@ -42,3 +42,6 @@ Nenhuma registrada.
 ## Verificacao (13/12/2026)
 
 `src/components/ui/empty-state.tsx` e o componente unico: `grep -rln "EmptyState" src/ --include=*.tsx` fora de testes encontra 53 arquivos consumidores, todos usando o mesmo componente (nao ha variantes paralelas de estado vazio).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->

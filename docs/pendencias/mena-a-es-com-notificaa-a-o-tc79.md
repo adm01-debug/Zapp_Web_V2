@@ -86,8 +86,3 @@ F47
 
 - Implementação aberta: PR #3846 (`feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47)`) — autocomplete de membros + `notify_team_mentions`. Ainda não mergeada (fila).
 - Continua **PARCIAL** até a #3846 entrar. Não reimplementar.
-
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-## Reverificação 12/12/2026
-- Implementação aberta: PR #3846 (`feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47)`) — autocomplete de membros + `notify_team_mentions`. Ainda não mergeada (fila).
-- Continua **PARCIAL** até a #3846 entrar. Não reimplementar.

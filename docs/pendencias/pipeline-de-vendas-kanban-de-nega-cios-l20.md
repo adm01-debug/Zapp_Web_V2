@@ -48,5 +48,8 @@ módulo de Tarefas, com `sales_deals`/`deal_activities` lidos no Contato 360 (`O
 
 Reabrir um Kanban de negócios separado é decisão de produto nova, não recuperação de trabalho anterior.
 
-<!-- recuperado de r4062 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Existe hoje** (evidência da auditoria): Tela removida; éview=pipeline redireciona para Tarefas (src/hooks/system/useNavigationHistory.ts:115-121, CHANGELOG 07/10); sales_deals/deal_activities só lidos no Contato 360/Histórico (src/components/inbox/tabs/OpenDealsList.tsx); pipeline_stages não existe mais no catálogo
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: DIVERGENTE  <!-- main -->
+- **Falta**: atualizar docs (ou reabrir gestão de negócios)  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->
+- **Existe hoje** (evidência da auditoria): Tela removida; éview=pipeline redireciona para Tarefas (src/hooks/system/useNavigationHistory.ts:115-121, CHANGELOG 07/10); sales_deals/deal_activities só lidos no Contato 360/Histórico (src/components/inbox/tabs/OpenDealsList.tsx); pipeline_stages não existe mais no catálogo  <!-- r4062 -->

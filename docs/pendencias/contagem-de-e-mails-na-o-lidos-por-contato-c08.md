@@ -55,3 +55,7 @@ Prova: `npx vitest run src/components/inbox/__tests__/RealtimeInboxView.emailChi
 - segundo consumidor: `src/components/inbox/contact-details/ContactActionButtons.tsx:146-148`, badge `contact-email-unread-badge` (`:108`);
 - provas na suíte: `src/components/inbox/__tests__/RealtimeInboxView.emailChip.test.tsx` e `contact-details/__tests__/ContactActionButtons.email-a11y.test.tsx`.
 - O `Falta: ligar ao badge do contato` descrevia o estado de 12/10/2026; o badge foi ligado depois.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: ✅ IMPLEMENTADO  <!-- main -->
+- **Falta**: ligar ao badge do contato  <!-- main -->

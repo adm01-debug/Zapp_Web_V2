@@ -45,8 +45,5 @@ Item documental e jurídico: nomear DPO, escrever RIPD e registro de atividades 
 
 **Falta**: o dono indicar quem é o DPO. Sem esse nome não há como fechar RIPD nem registro de atividades.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: BLOQUEADO (12/12/2026 — decisão do dono)
-## Reverificação 12/12/2026
-Item documental e jurídico: nomear DPO, escrever RIPD e registro de atividades (art. 37 LGPD). `docs/LGPD-RETENTION-POLICY.md:350` ainda traz DPO "[A definir]".
-**Falta**: o dono indicar quem é o DPO. Sem esse nome não há como fechar RIPD nem registro de atividades.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: NÃO IMPLEMENTADO  <!-- main -->

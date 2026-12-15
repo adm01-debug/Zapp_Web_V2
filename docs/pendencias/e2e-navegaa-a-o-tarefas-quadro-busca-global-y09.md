@@ -44,9 +44,3 @@ E09
 - `e2e/navegacao-modulos.spec.ts` existe (94 KB) e **roda** na suíte logada: `playwright.config.ts:137` define o projeto `chromium-authenticated` e o `testIgnore` dele (l.138) não exclui esse spec; `.github/workflows/e2e-logado.yml:51-57` o executa nos shards `authenticated-1-of-3 … 3-of-3`.
 - A afirmação "só roda por dispatch" está desatualizada. O que falta é o conjunto local seedado (8 abas) e os 22 comportamentos por clique — o critério de aceite do item.
 - Continua **PARCIAL** pelo critério de aceite, não por falta de spec.
-
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-## Reverificação 12/12/2026
-- `e2e/navegacao-modulos.spec.ts` existe (94 KB) e **roda** na suíte logada: `playwright.config.ts:137` define o projeto `chromium-authenticated` e o `testIgnore` dele (l.138) não exclui esse spec; `.github/workflows/e2e-logado.yml:51-57` o executa nos shards `authenticated-1-of-3 … 3-of-3`.
-- A afirmação "só roda por dispatch" está desatualizada. O que falta é o conjunto local seedado (8 abas) e os 22 comportamentos por clique — o critério de aceite do item.
-- Continua **PARCIAL** pelo critério de aceite, não por falta de spec.

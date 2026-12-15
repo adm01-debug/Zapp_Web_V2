@@ -42,3 +42,8 @@ token adm.
 ## Conclusão da conferência (13/12/2026)
 
 A auditoria de 12/10 marcava "leitura ao vivo 403" — o token usado não tinha `administration: read`. Com leitura autenticada, a política **está aplicada**: `enforce_admins: true` (nem admin mergeia sem os checks) e os 4 checks obrigatórios batem com o baseline versionado. Não há merge com bypass.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: DIVERGENTE  <!-- main -->
+- **Falta**: Marcar com evidência adm.  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

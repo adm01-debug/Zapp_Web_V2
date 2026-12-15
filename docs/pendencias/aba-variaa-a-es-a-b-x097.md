@@ -40,6 +40,5 @@ X065
 - Lado a lado, vencedora
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: IMPLEMENTADO
-- **Fechamento (13/12/2026)**: o resultado por variante e a escolha da vencedora JA existem: `src/components/talkx/tracking/TalkXAbTestResults.tsx` (taxa por variante, menor amostra exigida, aviso de amostra insuficiente e acao “Decidir vencedora” via `decide_talkx_ab_winner`), ligado em `src/components/talkx/TalkXCampaignRunning.tsx:619` e `src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx:63`; a edicao lado a lado das variantes esta em `src/components/talkx/TalkXTemplateEditor.tsx` (variantes em lote) e as tabelas/RPCs vieram nas migrations X065 `20261118190000_talkx_x065_ab_campanha.sql` e `20261119010000_talkx_set_campaign_ab.sql`. Cobertura: `src/components/talkx/__tests__/TalkXAbTestResults.test.tsx`, `TalkXTemplateEditor.variantsBatch.test.tsx` e `TalkXWizardDelivery.ab.test.tsx`. Nada a implementar.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->

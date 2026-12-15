@@ -49,15 +49,17 @@ O card dava duas saídas — remover do doc ou implementar. A saída tomada foi 
 - `AutomationSettings.tsx:47-58` não promete distribuição: aponta a aba Roteamento, e o teste `settings/__tests__/AutomationSettings.test.tsx:236-244` trava que os controles falsos (*Habilitar atribuição automática*, *Método de distribuição*) não voltem;
 - a coluna `user_settings.auto_assignment_method` fica só no banco/tipos, sem leitor.
 
-<!-- recuperado de r4034 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ✅ ENTREGUE (implementado por outro caminho; conferido em 13/12/2026)
-- **Falta**: nada funcional. Sobra limpeza opcional dos 3 campos legados de `user_settings` (exige DDL).
-- **Verificado em 13/12/2026**: a configuração de distribuição existe **na fila**, não em
-  `user_settings`: `src/components/queues/CreateQueueDialog.tsx` e `EditQueueDialog.tsx` expõem
-  "Método de distribuição" (`round_robin` / `least_busy` / `skill`), `QueueCard.tsx` mostra o método
-  ativo e há testes (`EditQueueDialog.roteamento.test.tsx`, `QueueCard.roteamento.test.tsx`).
-  No banco de produção existem as funções que executam cada método: `auto_assign_contact`,
-  `auto_assign_to_queue_agent`, `reassign_overloaded_agents` (menor carga),
-  `reassign_absent_agents`, `skill_based_assign` (por habilidade).
-  Os campos `auto_assignment_enabled` / `auto_assignment_method` / `inactivity_timeout` de
-  `user_settings` são legado sem leitor — não são anunciados em UI.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: DIVERGENTE  <!-- main -->
+- **Falta**: remover do doc ou implementar  <!-- main -->
+- **Estado**: ✅ ENTREGUE (implementado por outro caminho; conferido em 13/12/2026)  <!-- r4034 -->
+- **Falta**: nada funcional. Sobra limpeza opcional dos 3 campos legados de `user_settings` (exige DDL).  <!-- r4034 -->
+- **Verificado em 13/12/2026**: a configuração de distribuição existe **na fila**, não em  <!-- r4034 -->
+- [r4034]   `user_settings`: `src/components/queues/CreateQueueDialog.tsx` e `EditQueueDialog.tsx` expõem
+- [r4034]   "Método de distribuição" (`round_robin` / `least_busy` / `skill`), `QueueCard.tsx` mostra o método
+- [r4034]   ativo e há testes (`EditQueueDialog.roteamento.test.tsx`, `QueueCard.roteamento.test.tsx`).
+- [r4034]   No banco de produção existem as funções que executam cada método: `auto_assign_contact`,
+- [r4034]   `auto_assign_to_queue_agent`, `reassign_overloaded_agents` (menor carga),
+- [r4034]   `reassign_absent_agents`, `skill_based_assign` (por habilidade).
+- [r4034]   Os campos `auto_assignment_enabled` / `auto_assignment_method` / `inactivity_timeout` de
+- [r4034]   `user_settings` são legado sem leitor — não são anunciados em UI.

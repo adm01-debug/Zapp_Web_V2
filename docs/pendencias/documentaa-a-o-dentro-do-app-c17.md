@@ -1,9 +1,10 @@
 # C-17 — Documentação dentro do app
 
-- **Estado**: ENTREGUE (revisto em 10/12/2026)
+- **Estado**: ENTREGUE (13/12/2026 — PR #3520 na main; remoção conferida no código)
   - "Carrinho de compras" e "Hook do carrinho" saíram do catálogo (`featuresSectionsData.ts`, seção 13): não existem no app.
   - Mantidos por existirem: CSAT 1-5 (`useCSAT.ts`) e "Agendar mensagem" — cron `dispatch-scheduled-messages` ativo em produção (SELECT em `cron.job`, 01/12/2026).
   - Fora: o envio automático da pesquisa CSAT ao cliente não tem emissor (nenhuma edge chama `claim_due_csat_surveys`); o catálogo não anuncia esse envio, então não foi mexido.
+  - Conferido em 13/12/2026: "Carrinho de compras" e "Hook do carrinho" não estão mais no catálogo e há teste que trava a ausência (`src/components/docs/__tests__/featuresSectionsData.test.ts:152`); "Agendar mensagem para envio futuro" segue listado (:222).
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 5. Achados fora dos planos (varredura de código)
 
@@ -18,9 +19,8 @@ Documentação dentro do app.
 - **Estado reportado pela auditoria** (12/10/2026): DIVERGENTE.
 - **Planejado**: —
 - **Existe hoje** (evidência da auditoria): Ver divergência 18 (featuresSectionsData.ts:143-155,220,382-399)
-- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
-- **Nota**: PR #3520 mergeada (`d8956015c52b`, `merged=true`), commit ancestral de `origin/main`.
-- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
+- **Falta**: (revisto 10/12/2026) A fusão em main do PR #3520 (commit d8956015c5, confirmado via `gh api repos/adm01-debug/Zapp_Web_V2/pulls/3520` → merged=true, merged_at=2026-12-02T05:32:11Z, base.ref=main) e a remoção de "Carrinho de compras"/"Hook do carrinho" da seção 13…
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
 
@@ -43,12 +43,9 @@ Nenhuma registrada.
 - —
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-<!-- recuperado de r4034 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (13/12/2026 — PR #3520 na main; remoção conferida no código)
-  - Conferido em 13/12/2026: "Carrinho de compras" e "Hook do carrinho" não estão mais no catálogo e há teste que trava a ausência (`src/components/docs/__tests__/featuresSectionsData.test.ts:152`); "Agendar mensagem para envio futuro" segue listado (:222).
-
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (revisto em 10/12/2026)
-- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
-- **Nota**: PR #3520 mergeada (`d8956015c52b`, `merged=true`), commit ancestral de `origin/main`.
-- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL (revisto em 10/12/2026)  <!-- main -->
+- **Estado**: ENTREGUE (revisto em 10/12/2026)  <!-- r4037 -->
+- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).  <!-- r4037 -->
+- **Nota**: PR #3520 mergeada (`d8956015c52b`, `merged=true`), commit ancestral de `origin/main`.  <!-- r4037 -->
+- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.  <!-- r4037 -->

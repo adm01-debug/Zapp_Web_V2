@@ -40,6 +40,5 @@ Nenhuma registrada.
 - Prancha de referência
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ✅ IMPLEMENTADO (13/12/2026)
-- **Conferido em 13/12/2026 (`main`)**: a prancha e a matriz existem e são geradas/verificadas — `docs/talkx/ESTADOS.md` (matriz tela × estado com `arquivo:linha` de cada célula), gerado por `scripts/talkx/gen-estados.mjs` com modo `--check` que falha quando o arquivo diverge do código (rodado em 13/12/2026: responde "gen-estados: ESTADOS.md bate com o código"); a prancha vive em `src/components/talkx/__dev__/TalkXKit.tsx` (rota `?view=talkx-kit`, só em DEV ou com `VITE_TALKX_KIT=1`) com o estado forçado por URL em `src/components/talkx/kit/forcedState.ts` (`?talkxState=empty|loading|error|crm|wa|perm`) e teste próprio em `__dev__/__tests__/TalkXKit.test.tsx`. Histórico: commit `f93fad943769` ("prancha de referência TalkXKit, estado forçado por URL e ESTADOS.md (X055)").
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: NÃO IMPLEMENTADO  <!-- main -->

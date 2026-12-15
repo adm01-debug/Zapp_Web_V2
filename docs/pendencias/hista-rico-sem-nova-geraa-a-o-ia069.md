@@ -43,3 +43,8 @@ Nenhuma registrada.
 
 - 12/12/2026 — filtro e comparação entregues em `src/components/inbox/ai-tools/HistoryTab.tsx`;
   abrir uma análise continua sendo `onLoadHistory` (clique no card), sem parar no botão Analisar.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->
+- **Falta**: Acesso independente do botão gerar; comparar  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

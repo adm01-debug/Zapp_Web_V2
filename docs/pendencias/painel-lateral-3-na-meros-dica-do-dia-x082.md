@@ -43,8 +43,6 @@ X072–X075
 
 - 12/12/2026 — números do rail e dica do dia com avanço conferidos (item já estava pronto).
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (reverificado em 12/12/2026)
-- **Verificação byte-a-byte**: feita em 12/12/2026 — o rail mostra números reais no `KpiCard` (`TalkXOverview.tsx:636-642`: campanhas, mensagens enviadas, taxa de sucesso, segmentos salvos) e a dica do dia em `:124-128` + `:660` (`TipCard` com `TIPS[tipIndex]`, índice por dia e seta "›" avançando o offset).
-## Histórico
-- 12/12/2026 — números do rail e dica do dia com avanço conferidos (item já estava pronto).
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

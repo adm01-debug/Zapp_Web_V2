@@ -57,7 +57,7 @@ marcado IA-062) e `loadPeriodMessages` paginado por RLS; `ai-conversation-analys
 usa o recorte do servidor; `AIConversationAssistant.tsx:123` envia só `periodStart`/`periodDays`.
 Nada pendente neste item.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (verificado no código em 13/12/2026)
-- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
-- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: ENTREGUE (verificado no código em 13/12/2026)  <!-- r4080 -->
+- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).  <!-- r4080 -->
+- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.  <!-- r4080 -->

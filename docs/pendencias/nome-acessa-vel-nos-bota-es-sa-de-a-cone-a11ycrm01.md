@@ -17,7 +17,7 @@ O estado anterior deste item (`PARCIAL`) vinha da auditoria de
 sessão, e o documento ficou para trás.
 
 - **Lacuna que o documento declarava**: 2 aria-labels (fechar da ficha e adicionar nota)
-- **Prova de hoje**: Os 2 botões apontados têm nome acessível hoje: src/components/contacts/ContactDetailPanel.tsx:548-552 (<button onClick={onClose} aria-label="Fechar detalhes do contato">) e src/components/contacts/ContactNotes.tsx:246-249 (Button size="icon" com aria-label={showInput é 'Fechar nova nota' : 'Nova nota'}). Os caminhos da auditoria (src/components/crm/) não existem mais; os arquivos vivem em src/components/contacts/. Demais botões de ícone da ficha e das notas também têm aria-label (ContactDetailPanel.tsx:522,536,714; ContactNotes.tsx:272,349,400,413,427).
+- **Prova de hoje**: Os 2 botões apontados têm nome acessível hoje: src/components/contacts/ContactDetailPanel.tsx:548-552 (<button onClick={onClose} aria-label="Fechar detalhes do contato">) e src/components/contacts/ContactNotes.tsx:246-249 (Button size="icon" com aria-label={showInput ? 'Fechar nova nota' : 'Nova nota'}). Os caminhos da auditoria (src/components/crm/) não existem mais; os arquivos vivem em src/components/contacts/. Demais botões de ícone da ficha e das notas também têm aria-label (ContactDetailPanel.tsx:522,536,714; ContactNotes.tsx:272,349,400,413,427).
 
 Conferido por reverificação com refutação adversarial: a afirmação "já está pronto" foi
 submetida a duas lentes independentes (ligação ponta a ponta e cobertura do escopo) e
@@ -52,3 +52,6 @@ Nenhuma registrada.
 
 - aria-label
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Prova de hoje**: Os 2 botões apontados têm nome acessível hoje: src/components/contacts/ContactDetailPanel.tsx:548-552 (<button onClick={onClose} aria-label="Fechar detalhes do contato">) e src/components/contacts/ContactNotes.tsx:246-249 (Button size="icon" com aria-label={showInput é 'Fechar nova nota' : 'Nova nota'}). Os caminhos da auditoria (src/components/crm/) não existem mais; os arquivos vivem em src/components/contacts/. Demais botões de ícone da ficha e das notas também têm aria-label (ContactDetailPanel.tsx:522,536,714; ContactNotes.tsx:272,349,400,413,427).  <!-- r4062 -->

@@ -85,6 +85,48 @@ dono (painel)
 - Alertas + runbook
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (revisto em 10/12/2026)
-- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
+<!-- secao recuperada de main (consolidacao 2026-12-19): ## O que ainda depende do dono -->
+
+- Promover a migration a produção (regra 8: DDL só entra pelo caminho de release).
+- Erro de edge como sinal de alerta segue coberto pelo detector do Talk X
+  (`20261009180000_pg_cron_detector_timeouts_e_falhas_seguidas.sql`) e pela War Room; um sinal
+  `ops:` próprio para edge exigiria tabela de falhas por função, fora do escopo deste item.
+
+
+<!-- secao recuperada de r4034 (consolidacao 2026-12-19): ## O que ainda depende do dono -->
+
+- Promover a migration a produção (regra 8: DDL só entra pelo caminho de release).
+- Erro de edge como sinal de alerta segue coberto pelo detector do Talk X
+  (`20261009180000_pg_cron_detector_timeouts_e_falhas_seguidas.sql`) e pela War Room; um sinal
+  `ops:` próprio para edge exigiria tabela de falhas por função, fora do escopo deste item.
+
+
+<!-- secao recuperada de r4037 (consolidacao 2026-12-19): ## O que ainda depende do dono -->
+
+- Promover a migration a produção (regra 8: DDL só entra pelo caminho de release).
+- Erro de edge como sinal de alerta segue coberto pelo detector do Talk X
+  (`20261009180000_pg_cron_detector_timeouts_e_falhas_seguidas.sql`) e pela War Room; um sinal
+  `ops:` próprio para edge exigiria tabela de falhas por função, fora do escopo deste item.
+
+
+<!-- secao recuperada de r4062 (consolidacao 2026-12-19): ## O que ainda depende do dono -->
+
+- Promover a migration a produção (regra 8: DDL só entra pelo caminho de release).
+- Erro de edge como sinal de alerta segue coberto pelo detector do Talk X
+  (`20261009180000_pg_cron_detector_timeouts_e_falhas_seguidas.sql`) e pela War Room; um sinal
+  `ops:` próprio para edge exigiria tabela de falhas por função, fora do escopo deste item.
+
+
+<!-- secao recuperada de r4073 (consolidacao 2026-12-19): ## O que ainda depende do dono -->
+
+- Promover a migration a produção (regra 8: DDL só entra pelo caminho de release).
+- Erro de edge como sinal de alerta segue coberto pelo detector do Talk X
+  (`20261009180000_pg_cron_detector_timeouts_e_falhas_seguidas.sql`) e pela War Room; um sinal
+  `ops:` próprio para edge exigiria tabela de falhas por função, fora do escopo deste item.
+
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+### O que ainda depende do dono  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->
+- **Estado**: ENTREGUE (revisto em 10/12/2026)  <!-- r4080 -->
+- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).  <!-- r4080 -->

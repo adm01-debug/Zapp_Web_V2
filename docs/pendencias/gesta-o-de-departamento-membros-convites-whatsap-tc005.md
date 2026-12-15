@@ -51,13 +51,5 @@ Falso negativo: a cadeia inteira está no `src/`.
 
 Nada a implementar. O `@ts-expect-error` citado pela auditoria foi removido em rodada anterior.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: IMPLEMENTADO (reverificado 12/12/2026 — falso negativo da auditoria)
-## Reverificação 12/12/2026
-Falso negativo: a cadeia inteira está no `src/`.
-- `src/components/team-chat/TeamChatPanel.tsx:103-121` — canal de departamento bloqueado mostra "Conteúdo Protegido" com `RequestDepartmentAccess` **e** `EnterDepartmentByCode`. É a saída que o E68 pedia (antes o usuário ficava sem caminho).
-- `src/components/team-chat/RequestDepartmentAccess.tsx:24` + `src/hooks/team-chat/useRequestDepartmentAccess.ts:36` → RPC `request_department_access`.
-- `src/components/team-chat/EnterDepartmentByCode.tsx:11` + `src/hooks/team-chat/useRedeemDepartmentInvite.ts:8` — o agente de fora digita o código do convite e entra no departamento.
-- `src/hooks/team-chat/useDepartmentManagement.ts:122` (`get_department_whatsapp_config`) e `:286` (`set_department_whatsapp_config`) — WhatsApp por departamento via RPC, sem depender da tabela `department_whatsapp_configs` (que não existe).
-- `src/components/team-chat/TeamChatView.tsx:11` — quem vê a gestão é decidido no banco por `is_admin_or_supervisor`.
-Nada a implementar. O `@ts-expect-error` citado pela auditoria foi removido em rodada anterior.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: NÃO IMPLEMENTADO  <!-- main -->

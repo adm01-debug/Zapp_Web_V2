@@ -43,8 +43,3 @@ Nenhuma registrada.
 
 - Implementação aberta: PR #3850 (`feat(multiplix): rascunho salvo passa a se autosalvar (F78)`).
 - Continua **PARCIAL** até a #3850 entrar. Não reimplementar.
-
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-## Reverificação 12/12/2026
-- Implementação aberta: PR #3850 (`feat(multiplix): rascunho salvo passa a se autosalvar (F78)`).
-- Continua **PARCIAL** até a #3850 entrar. Não reimplementar.

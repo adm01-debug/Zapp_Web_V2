@@ -42,10 +42,14 @@ L-15
 ## Evidência da entrega
 
 - `public/manifest.json`: `start_url: "/"`, `scope: "/"`, ícones 192/512 `any` e 192/512 `maskable` (+ favicon) e **4
-  shortcuts** — `Chat /éview=inbox`, `Teams /éview=team-chat`, `Email /éview=email-chat`, `Contatos /éview=contacts`,
+  shortcuts** — `Chat /?view=inbox`, `Teams /?view=team-chat`, `Email /?view=email-chat`, `Contatos /?view=contacts`,
   cada um com `name`, `short_name`, `description`, `url` e `icons` 192/512. Os arquivos existem em `public/icons/`.
-- Os `éview=` são rotas reais: `src/hooks/system/useNavigationHistory.ts:142-159` (`getViewFromUrl`) lê `éview=`, e
+- Os `?view=` são rotas reais: `src/hooks/system/useNavigationHistory.ts:142-159` (`getViewFromUrl`) lê `?view=`, e
   `setViewParam` (L.170-190) é a única fonte que escreve a URL; o estado inicial da navegação nasce em
   `getViewFromUrl(defaultView)` (L.249) — o atalho abre direto na view pedida.
 - Teste do manifest: `src/__tests__/pwa-manifest-shortcuts.test.ts` → **4/4 verdes** (valida os atalhos e os ícones).
 - Nenhuma lacuna residual: o único "Falta" da auditoria já era `—`.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [r4062]   shortcuts** — `Chat /éview=inbox`, `Teams /éview=team-chat`, `Email /éview=email-chat`, `Contatos /éview=contacts`,
+- Os `éview=` são rotas reais: `src/hooks/system/useNavigationHistory.ts:142-159` (`getViewFromUrl`) lê `éview=`, e  <!-- r4062 -->

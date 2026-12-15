@@ -46,3 +46,6 @@ fundida em Tarefas em 07/10/2026 (ver L-20). O que existe e continua funcionando
 `handleLabelsAssociation` (`supabase/functions/_shared/evolution-webhook-handlers.ts:273-295`) grava a
 etiqueta do WhatsApp como tag `wa:<id>:<nome>` no contato. Não há trabalho parcial a retomar; mapear
 etiqueta → estágio exigiria criar estágios, o que é decisão de produto nova.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: NÃO IMPLEMENTADO  <!-- main -->

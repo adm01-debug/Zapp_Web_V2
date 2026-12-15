@@ -43,11 +43,9 @@ Nenhuma registrada.
 
 - **12/12/2026** — Fechado ENTREGUE com verificação byte-a-byte no código de `origin/main`.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (12/12/2026)
-- **Planejado**: Ficha do módulo com estado “sem vínculo Singu”
-- **Existe hoje**: a aba `singu` do painel (`ContactDetailPanel.tsx:208` `TAB_ORDER`, `:213` rótulo “Perfil Singu”, `:221` ícone) tem os três estados explícitos: `singu-desligado` (:334), `singu-erro` (:345) e `singu-nao-encontrado` (:356), além de `singu-loading` (:323, `data-testid`) e do perfil carregado via `sidebar.data?.singu_profile` (:319).
-- **Marcador de origem**: `singuOrigem` (:85, `:638`) indica que o contato veio do Singu.
-- **Verificação byte-a-byte**: feita em 12/12/2026 — contato sem vínculo vê estado honesto em vez de aba vazia; nada pendente.
-## Histórico
-- **12/12/2026** — Fechado ENTREGUE com verificação byte-a-byte no código de `origin/main`.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->
+- **Planejado**: Explicar e oferecer vínculo  <!-- main -->
+- **Existe hoje** (evidência da auditoria): Estado "não vinculado" + "Buscar no CRM" no sidebar do inbox  <!-- main -->
+- **Falta**: Ficha do módulo  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

@@ -48,23 +48,10 @@ Nenhuma registrada.
 
 - **12/12/2026** — Fechado ENTREGUE; sort registrado como fora de escopo por falta de contrato de URL.
 
-<!-- recuperado de r4034 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (12/12/2026)
-- **Existe hoje**: `src/hooks/voice/voiceActionPlan.ts` devolve parâmetros que a tela realmente consome — `search` manda `q` para a inbox (:60-75, com o comentário de que a tela de contatos não lê `q` e por isso não é usada), `filter` traduz status/não lidas/tipo em `params` e separa `applied` de `ignored` (:77-129), `clear` remove os filtros ativos contando quantos saíram (:131-145).
-
-<!-- recuperado de r4047 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Sort**: declarado indisponível de forma honesta (:118-123) — nenhuma lista lê parâmetro de ordenação pela URL, então o comando não anuncia o que não faz. Não é pendência de UI, é ausência de contrato de URL; quando existir, o mesmo switch passa a usá-lo.
-- **Verificação byte-a-byte**: feita em 12/12/2026 — busca e filtro por voz mudam o estado real da inbox; nada pendente para o critério de aceite do item.
-## Histórico
-- **12/12/2026** — Fechado ENTREGUE; sort registrado como fora de escopo por falta de contrato de URL.
-
-<!-- recuperado de r4062 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-**IMPLEMENTADO** — `planVoiceAction` (`src/hooks/voice/voiceActionPlan.ts`) transforma `search` em `éq=`, `filter` em `éstatus/étags/éagent/éfrom/éto/étype` (só os que a inbox consome) e `clear` na remoção desses params; `useVoiceAgent` grava na URL real (`setSearchParams`) antes de navegar. Quando a view não lê o parâmetro, o plano devolve `applied: false` com aviso, em vez de anunciar sucesso. `sort` é declarado indisponível de forma honesta (nenhuma lista ordena por URL). Cobertura: `src/hooks/voice/__tests__/voiceActionPlan.test.ts`.
-
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (12/12/2026, reverificado)
-- **Existe hoje**: `src/hooks/voice/voiceActionPlan.ts` (consumido por `src/components/layout/VoiceActionBridge.tsx`) devolve parâmetros que a tela realmente consome — `search` manda `q` para a inbox (:60-75, com o comentário de que a tela de contatos não lê `q` e por isso não é usada), `filter` traduz status/não lidas/tipo em `params` e separa `applied` de `ignored` (:77-129), `clear` remove os filtros ativos contando quantos saíram (:131-145).
-- **Sort**: declarado indisponível de forma honesta (:118-123) — nenhuma lista lê parâmetro de ordenação pela URL, então o comando não anuncia o que não faz. Não é pendência de UI, é ausência de contrato de URL; quando existir, o mesmo switch passa a usá-lo.
-- **Verificação byte-a-byte**: feita em 12/12/2026 — busca e filtro por voz mudam o estado real da inbox; nada pendente para o critério de aceite do item.
-## Histórico
-- **12/12/2026** — Fechado ENTREGUE; sort registrado como fora de escopo por falta de contrato de URL.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: IMPLEMENTADO (reverificado 12/12/2026)  <!-- main -->
+- **Existe hoje** (evidência da auditoria): src/components/layout/VoiceActionBridge.tsx + src/hooks/voice/voiceActionPlan.ts (navega)  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->
+- **Estado**: ENTREGUE (12/12/2026)  <!-- r4034 -->
+- **Existe hoje**: `src/hooks/voice/voiceActionPlan.ts` devolve parâmetros que a tela realmente consome — `search` manda `q` para a inbox (:60-75, com o comentário de que a tela de contatos não lê `q` e por isso não é usada), `filter` traduz status/não lidas/tipo em `params` e separa `applied` de `ignored` (:77-129), `clear` remove os filtros ativos contando quantos saíram (:131-145).  <!-- r4034 -->
+**IMPLEMENTADO** — `planVoiceAction` (`src/hooks/voice/voiceActionPlan.ts`) transforma `search` em `éq=`, `filter` em `éstatus/étags/éagent/éfrom/éto/étype` (só os que a inbox consome) e `clear` na remoção desses params; `useVoiceAgent` grava na URL real (`setSearchParams`) antes de navegar. Quando a view não lê o parâmetro, o plano devolve `applied: false` com aviso, em vez de anunciar sucesso. `sort` é declarado indisponível de forma honesta (nenhuma lista ordena por URL). Cobertura: `src/hooks/voice/__tests__/voiceActionPlan.test.ts`.  <!-- r4062 -->

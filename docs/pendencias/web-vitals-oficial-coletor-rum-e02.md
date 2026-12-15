@@ -44,3 +44,6 @@ Nenhuma registrada.
 O coletor esta ligado no boot do app: `src/main.tsx:41` faz `void import("./lib/speed-insights").then((m) => m.initSpeedInsights())`, e `src/lib/speed-insights.ts:33` carrega `@vercel/speed-insights` com fallback logado quando indisponivel.
 
 Metricas e orcamentos cobertos por testes dedicados: `web-vitals-coleta.test.ts`, `web-vitals-budget.test.ts`, `web-vitals-cls-inp.test.ts`, `web-vitals-fcp-tti.test.ts`.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->

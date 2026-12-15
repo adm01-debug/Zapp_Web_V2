@@ -41,5 +41,5 @@ L-12
 - IMPROVEMENT P3.5 ✅
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-<!-- recuperado de r4037 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Falta**: só ligar a coleta (reverificado 12/12/2026 — a tela `SatisfactionMetrics.tsx` está pronta ponta a ponta, sem mock, e o upstream de L-12 **já está em produção**: crons `csat-dispatch-tick` e `csat-reply-capture-tick` ativos, trigger `trg_enqueue_csat_on_closure` ligado. O gap que resta é `csat_auto_config` vazia — decisão de custo do dono, não código. `csat_surveys` com 0 linhas é consequência direta disso. L-13 (NPS periódico) continua separado: não tem job/cron.)
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Falta**: só ligar a coleta (reverificado 12/12/2026 — a tela `SatisfactionMetrics.tsx` está pronta ponta a ponta, sem mock, e o upstream de L-12 **já está em produção**: crons `csat-dispatch-tick` e `csat-reply-capture-tick` ativos, trigger `trg_enqueue_csat_on_closure` ligado. O gap que resta é `csat_auto_config` vazia — decisão de custo do dono, não código. `csat_surveys` com 0 linhas é consequência direta disso. L-13 (NPS periódico) continua separado: não tem job/cron.)  <!-- r4037 -->

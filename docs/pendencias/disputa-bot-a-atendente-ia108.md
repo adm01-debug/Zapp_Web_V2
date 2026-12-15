@@ -102,5 +102,5 @@ com estado de espera e erro preso no menu.
   (`queue_members`). Num contato sem fila, "Assumir" fica indisponível na
   prática — é o contrato original da RPC, preservado de propósito.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-  Furo: a posse só nasce de ação explícita (assumir, transferir, "Pausar o robô"); humano que responde sem assumir, em conversa sem `assigned_to`, não pausa o bot (`supabase/functions/_shared/evolution-webhook-messages.ts:885` só barra por `assigned_to`; `docs/audits/funcionalidades-pendentes-2026-11-28/03-ia.md:104`). Coberto pelas PRs abertas #3900 (“fix(ia): bot pausa quando atendente responde conversa sem posse”) e #3896 (mesmo fix, segunda tentativa); ambas MERGEABLE e BLOCKED por CI herdada em 13/12/2026 — não abrir outra por cima. Testes não reexecutados.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [main]   Furo: a posse só nasce de ação explícita (assumir, transferir, "Pausar o robô"); humano que responde sem assumir, em conversa sem `assigned_to`, não pausa o bot (`supabase/functions/_shared/evolution-webhook-messages.ts:885` só barra por `assigned_to`; `docs/audits/funcionalidades-pendentes-2026-11-28/03-ia.md:104`). Coberto por outra PR. Testes não reexecutados.

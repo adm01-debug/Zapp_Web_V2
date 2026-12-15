@@ -43,11 +43,9 @@ Nenhuma registrada.
 
 - **12/12/2026** — Fechado ENTREGUE com verificação byte-a-byte no código de `origin/main`.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (12/12/2026)
-- **Planejado**: Rota própria + breadcrumb do construtor de segmentos
-- **Existe hoje**: rota em `TalkXSegments.tsx:60` (`parseTalkXSegmentsRoute`), `:90,94` (`openBuilder`/`closeBuilder`), `:133,144` (sincronização com a URL) e `:267-281` (leitura/escrita dos parâmetros).
-- **Breadcrumb**: `TalkXView.tsx:642` (`ModuleBreadcrumb`) e `:661-663` (`ModuleHeader breadcrumb`); componente em `kit/primitives.tsx:46`.
-- **Verificação byte-a-byte**: feita em 12/12/2026 — o construtor deixou de ser inline: tem rota própria e trilha no cabeçalho; nada pendente.
-## Histórico
-- **12/12/2026** — Fechado ENTREGUE com verificação byte-a-byte no código de `origin/main`.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->
+- **Planejado**: Rota própria  <!-- main -->
+- **Existe hoje** (evidência da auditoria): Construtor inline em TalkXSegments.tsx  <!-- main -->
+- **Falta**: Rota  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

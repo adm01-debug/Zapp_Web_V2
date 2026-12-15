@@ -44,3 +44,8 @@ CT-10
 O checkbox estava aberto por falta de "prova com envio real". A prova existe no banco: os 2 eventos de
 envio do catálogo têm `contact_id` preenchido, ou seja, o caminho perfil → catálogo → envio grava o
 contato certo. Coberto por `src/components/contacts/__tests__/CT51_52_sendProduct.test.tsx`.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: DIVERGENTE  <!-- main -->
+- **Falta**: Prova com envio real  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

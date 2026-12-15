@@ -59,7 +59,7 @@ Nenhuma registrada.
 
 `useGoalsDashboard.ts:95-133` já faz as três contagens com
 `select('id', { count: 'exact', head: true })` + `.gte/.lte` no período e devolve
-`count éé 0` — nenhuma linha é transportada e o teto de 1.000 do PostgREST não
+`count ?? 0` — nenhuma linha é transportada e o teto de 1.000 do PostgREST não
 existe mais nesse caminho. O comentário no próprio hook registra o motivo.
 Nenhuma RPC é necessária: a contagem exata já é agregada pelo PostgREST para
 **qualquer** volume, e as metas também são por-agente (uma RPC com `group by`
@@ -67,3 +67,6 @@ teria o mesmo custo com mais superfície de permissão).
 
 Nada alterado — conferido no código e nos testes existentes
 (`useGoalsDashboard.test.tsx` cobre contagem acima de 1.000).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [r4062] `count éé 0` — nenhuma linha é transportada e o teto de 1.000 do PostgREST não

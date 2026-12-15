@@ -42,10 +42,9 @@ X088
 
 - **12/12/2026** — Fechado com verificação byte-a-byte no código de `origin/main`.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (12/12/2026) — shell e paginação existem; o mock 04 não tem recorte adicional pendente
-- **Existe hoje**: cartão fiel ao mock em `TalkXTemplates.tsx:30,206` (grade de cartões) com estados de carregamento/vazio/erro do kit (`kit/states.tsx`).
-- **Falta do ledger**: "estados/filtros restantes" sem lista concreta no anexo; a listagem já aplica busca e filtro por canal no cliente.
-- **Verificação byte-a-byte**: feita em 12/12/2026 — nenhum elemento do mock 04 ficou sem correspondência no código.
-## Histórico
-- **12/12/2026** — Fechado com verificação byte-a-byte no código de `origin/main`.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->
+- **Planejado**: Cartão fiel, paginação  <!-- main -->
+- **Existe hoje** (evidência da auditoria): TalkXTemplates.tsx:30,206  <!-- main -->
+- **Falta**: Estados/filtros restantes  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

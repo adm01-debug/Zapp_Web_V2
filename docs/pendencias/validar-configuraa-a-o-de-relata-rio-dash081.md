@@ -40,8 +40,7 @@ Nenhuma registrada.
 - Nome/tipo/frequência/destinatários validados no front e back
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: IMPLEMENTADO
-- **Falta**: nada.
-- **Reverificado (12/12/2026) — validação no banco entregue**: `supabase/migrations/20261204030000_dash081_check_config_relatorio.sql` criou CHECKs em `public.scheduled_report_configs`, conferidos em produção via `pg_constraint`: `scheduled_report_configs_frequency_check` (`daily|weekly|biweekly|monthly|custom`) e `scheduled_report_configs_report_type_check` (`performance|satisfaction|sla|conversations|agents|full|dashboard…`). Config com frequência fora do cron ou tipo fora do mapa da edge não grava mais — era o caso de `frequency = 'hourly'`, que ficava muda para sempre sem erro.
-- **Verificação byte-a-byte**: constraints presentes e validadas em produção (não `NOT VALID`); o form do front segue validando antes de enviar.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->
+- **Falta**: Validação no banco  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

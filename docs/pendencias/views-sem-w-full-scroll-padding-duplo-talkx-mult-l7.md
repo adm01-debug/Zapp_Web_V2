@@ -60,3 +60,6 @@ Escopo do card conferido item a item em 14/12/2026 (as 7 fatias L6–L30 sao o m
   e `ContactCombobox.tsx` (botao do contato).
 
 Nenhuma view perdeu funcionalidade; nenhum elemento mudou de comportamento fora do foco.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->

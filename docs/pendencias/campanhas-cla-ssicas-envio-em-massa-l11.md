@@ -46,9 +46,12 @@ Campanha aparece "enviando" para sempre e ninguém recebe
 
 ## Dependências
 
-decisão de produto (manter só Talk Xé)
+decisão de produto (manter só Talk X?)
 
 ## Critério de aceite
 
 - FORGOTTEN #1, CSF 35; Talk X é outro subsistema
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [r4062] decisão de produto (manter só Talk Xé)

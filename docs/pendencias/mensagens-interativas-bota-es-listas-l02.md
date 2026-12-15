@@ -3,7 +3,7 @@
 - **Estado**: IMPLEMENTADO (01/12/2026) — PR 3489
   - Envio já estava publicado (`useChatPanelHandlers.ts` → `sendRichOutboundMessage` 'buttons'/'list'; `message-delivery` monta `/message/sendButtons` e `/message/sendList`).
   - Resposta do cliente: `parseMessageContent` (`_shared/evolution-media.ts`) passou a ler `buttonsResponseMessage`, `templateButtonReplyMessage`, `listResponseMessage` e `interactiveResponseMessage` e grava o texto tocado (antes o inbox mostrava o id cru). O id aceita o casing do GO (`selectedButtonID`, `selectedRowID`, `paramsJSON`). O opt-out continua casado pelo id, nunca pelo rótulo, e a resposta interativa vinda do nosso aparelho (FROM_ME) segue descartada.
-  - Fora: ensaio real na Evolution GO (botões aparecem no aparelhoé payload real de resposta confirma o casing — fixtures são sintéticas); o clique no botão dentro do inbox ainda só mostra toast.
+  - Fora: ensaio real na Evolution GO (botões aparecem no aparelho? payload real de resposta confirma o casing — fixtures são sintéticas); o clique no botão dentro do inbox ainda só mostra toast.
 - **Prioridade**: P1
 - **Anexo**: 08 · **Seção**: 3.1 Inbox / Chat
 
@@ -41,3 +41,6 @@ validar suporte de botões na Evolution GO
 
 - IMPROVEMENT P2.6 ✅; CSF lista botões/listas na Evolution
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [r4062]   - Fora: ensaio real na Evolution GO (botões aparecem no aparelhoé payload real de resposta confirma o casing — fixtures são sintéticas); o clique no botão dentro do inbox ainda só mostra toast.

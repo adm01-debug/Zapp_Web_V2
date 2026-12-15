@@ -44,3 +44,8 @@ Banco local
 Não é trabalho perdido — é trabalho **não validado**. O runbook está escrito e conferido; o que falta é
 rodar as duas receitas SQL contra um banco descartável e anexar a saída. Não executo contra produção
 porque uma delas apaga contato (regra de dado destrutivo).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: DIVERGENTE  <!-- main -->
+- **Falta**: Executar as 2 receitas em banco local e registrar  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

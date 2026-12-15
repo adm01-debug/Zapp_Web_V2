@@ -1110,9 +1110,25 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 1089. [SEC-SAIDAS-03](<figurinha-p-bucket-pa-blico-jwt-para-host-na-o-v-secsaidas03.md>) — Figurinha p/ bucket público; JWT para host não validado · **P3** · CONCLUIDO
 1090. [SEC-FRONTEND-01](<figurinha-p-bucket-pa-blico-jwt-para-host-na-o-v-secfrontend01.md>) — Figurinha p/ bucket público; JWT para host não validado · **P3** · CONCLUIDO
 
-<!-- recuperado de r4062 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-97. [X057](<va-rios-segmentos-por-campanha-x057.md>) — Vários segmentos por campanha · **P1** · é IMPLEMENTADO
-111. [IA-019](<minimizar-dados-enviados-ao-modelo-ia019.md>) — Minimizar dados enviados ao modelo · **P1** · é IMPLEMENTADO
-146. [SL-062](<departments-whatsapp-api-key-a-vault-sl062.md>) — departments.whatsapp_api_key → Vault · **P1** · é IMPLEMENTADO
-683. [SL-206](<presets-de-filtros-e-deep-link-contact-message-n-sl206.md>) — Presets de filtros e deep link écontact=/émessage= na Inbox · **P3** · NAO_INICIADO
-1030. [F87](<push-a-abre-conversa-cid-na-url-f87.md>) — Push → abre conversa / écid= na URL · **P3** · BLOQUEADO
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [main] 194. [X183](<importar-csv-xlsx-txt-e-exportar-x183.md>) — Importar CSV/XLSX/TXT e exportar · **P2** · NAO_INICIADO · depende: X177
+- [main] 803. [IA-069](<hista-rico-sem-nova-geraa-a-o-ia069.md>) — Histórico sem nova geração · **P3** · PARCIAL
+- [main] 840. [FASE1](<metas-delta-progresso-geral-sparklines-kebab-aa--fase1.md>) — Metas: delta "Progresso Geral", sparklines, kebab "Ações" · **P3** · PARCIAL
+- [main] 937. [L6](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l6.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
+- [main] 938. [L7](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l7.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
+- [main] 939. [L9](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l9.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
+- [main] 940. [L11](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l11.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
+- [main] 941. [L20](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l20.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
+- [main] 942. [L25](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l25.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
+- [main] 943. [L30](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l30.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
+- [main] 1009. [L-10](<distribuia-a-o-automa-tica-por-user-settings-rou-l10.md>) — Distribuição automática por user_settings (round-robin/aleatório/menor carga, timeout) · **P3** · DIVERGENTE
+- [main] 1014. [I-1265](<reaa-a-o-cross-team-no-team-chat-i1265.md>) — Reação cross-team no Team Chat · **P3** · DIVERGENTE
+- [main] 1015. [I-1266](<get-team-messages-page-quebrada-recursa-o-tcm-se-i1266.md>) — get_team_messages_page quebrada / recursão tcm_select_own · **P3** · DIVERGENTE
+- [main] 1016. [I-1267](<guards-multiplix-fail-open-i1267.md>) — Guards Multiplix fail-open · **P3** · DIVERGENTE
+- [main] 1017. [I-382](<status-por-fase-do-plano-talk-x-100-i382.md>) — Status por fase do plano Talk X 100 · **P3** · DIVERGENTE
+- [main] 1018. [I-378](<auto-delete-de-branch-pa-s-merge-i378.md>) — Auto-delete de branch pós-merge · **P3** · DIVERGENTE
+- [r4062] 97. [X057](<va-rios-segmentos-por-campanha-x057.md>) — Vários segmentos por campanha · **P1** · é IMPLEMENTADO
+- [r4062] 111. [IA-019](<minimizar-dados-enviados-ao-modelo-ia019.md>) — Minimizar dados enviados ao modelo · **P1** · é IMPLEMENTADO
+- [r4062] 146. [SL-062](<departments-whatsapp-api-key-a-vault-sl062.md>) — departments.whatsapp_api_key → Vault · **P1** · é IMPLEMENTADO
+- [r4062] 683. [SL-206](<presets-de-filtros-e-deep-link-contact-message-n-sl206.md>) — Presets de filtros e deep link écontact=/émessage= na Inbox · **P3** · NAO_INICIADO
+- [r4062] 1030. [F87](<push-a-abre-conversa-cid-na-url-f87.md>) — Push → abre conversa / écid= na URL · **P3** · BLOQUEADO

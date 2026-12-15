@@ -42,7 +42,7 @@ entregue. A outra — **"capacidade padrão de 35 (constante no código) removid
   react-query cuida só da lista de operacionais (dado remoto), e a contagem sai de um
   `useMemo` sobre a presença, que re-renderiza sozinha. `null` = sem referência (lista ainda
   não chegou, erro de leitura, ou canal de presença sem resposta) — nunca mais 0 por acidente.
-- `useDemandPrediction` perdeu o default: `currentCapacityé: number` e
+- `useDemandPrediction` perdeu o default: `currentCapacity?: number` e
   `capacityRisk: boolean | null`, com `null` quando nenhuma capacidade foi informada.
 - O card "Capacidade" ganhou o terceiro estado: "Sem referência" ·
   "aguardando a presença dos atendentes", sem ícone de alerta e sem borda vermelha.
@@ -99,3 +99,6 @@ Nenhuma registrada.
   online, via `useOnlineCapacity()`; `currentCapacity` continua aceito como override.
   O card mostra quantos atendentes estão online.
 - Validado: `tsc --noEmit` limpo; `vitest run src/components/dashboard` → **254/254**.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- `useDemandPrediction` perdeu o default: `currentCapacityé: number` e  <!-- r4062 -->

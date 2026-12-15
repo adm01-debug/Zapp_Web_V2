@@ -21,7 +21,7 @@ ficou para trás.
 
 Conferido com refutação adversarial: a afirmação "já está pronto" foi submetida a lentes
 independentes (ligação ponta a ponta e cobertura do critério de aceite) e **nenhuma
-conseguiu derrubá-la** (é voto(s), 0 refutação(ões)). Um item cujo componente
+conseguiu derrubá-la** (? voto(s), 0 refutação(ões)). Um item cujo componente
 existisse sem estar ligado, ou cuja entrega cobrisse só parte do critério, teria voltado
 para "ainda falta".
 
@@ -53,3 +53,6 @@ X027
 
 - Pesos = 100, métrica, vencedor
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [r4062] conseguiu derrubá-la** (é voto(s), 0 refutação(ões)). Um item cujo componente

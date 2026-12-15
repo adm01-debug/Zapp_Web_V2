@@ -1,6 +1,6 @@
 # X125 — Origem ZAPP / CRM 360 resolvida no servidor
 
-- **Estado**: ENTREGUE (código em `main`, RPCs em produção — conferido em 13/12/2026)
+- **Estado**: IMPLEMENTADO (conferido em 15/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 
@@ -15,8 +15,15 @@ Origem ZAPP / CRM 360 resolvida no servidor.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Ambas as origens
 - **Existe hoje** (evidência da auditoria): ZAPP via talkx_resolve_audience; CRM 360 sem dado
-- **Falta**: (revisto 10/12/2026) Refutado pela lente 2 (ligação). As peças citadas existem em main (bada3fac7e é ancestral de origin/main @ dee4d1fe92, commit confere) e as 3 funções/migration estão registradas em produção. Mas a cadeia UI→gate está quebrada: o card "CRM 360°"…
+- **Falta**: — (conferido em 15/12/2026; nada pendente — ver "Conferência de 15/12/2026")
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Conferência de 15/12/2026
+
+- A frase "a cadeia UI→gate está quebrada" estava truncada no card. Conferida ponta a ponta: `src/components/talkx/TalkXCampaignWizard.tsx:459` (SourceCard 'CRM 360°') desabilita por `crm360Connected`, que vem de `crm360CountQuery` em `useCampaignEditor.ts:1376` → RPC `talkx_crm360_contact_count`.
+- Servidor em `origin/main`: `supabase/migrations/20261205181000_x125_origem_crm360_no_servidor.sql` cria `talkx_crm360_contact_count`, `talkx_crm360_contact_ids`, `talkx_crm360_contact_eligible` e faz `snapshot_talkx_campaign_audience` materializar `audience_source='crm360'` (linhas 272 e 355).
+- Prévia do universo: `src/components/talkx/TalkXCrm360UniversePreview.tsx`.
+- `npx vitest run src/components/talkx/__tests__/TalkXCampaignWizard.resumo-servidor.test.tsx` → 9/9 pass, incluindo o caso em que o número vem da RPC e não da seleção local (15/12/2026).
 
 ## Camadas afetadas
 
@@ -63,12 +70,8 @@ X036, X038
   Universo real hoje: **1 contato elegível** em `crm_contact_links` — o card fica habilitado, o volume
   baixo é ausência de vinculação de CRM, não falha da cadeia UI→RPC.
 
-<!-- recuperado de r4047 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Produção (13/12/2026)**: as 4 funções existem em `tnnnlkbymytvtqngbbqh` —
-  `talkx_crm360_contact_count()`, `talkx_crm360_contact_ids(p_limit,p_after)`,
-  `talkx_crm360_contact_eligible(p_contact_id p)` e `snapshot_talkx_campaign_audience(p_campaign_id,p_expected_revision)`.
-  Universo real hoje: **1 contato elegível** em `crm_contact_links` — o card fica habilitado, o volume
-  baixo é ausência de vinculação de CRM, não falha da cadeia UI→RPC.
-
-<!-- recuperado de r4062 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-  de `talkx_crm360_contact_count` (com a origem na `queryKey`), em vez de "é".
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Pendente de produção**: a migration precisa ser promovida (regra 8 — DDL).  <!-- main -->
+- [r4062]   de `talkx_crm360_contact_count` (com a origem na `queryKey`), em vez de "é".
+- **Estado**: ENTREGUE (código em `main`, RPCs em produção — conferido em 13/12/2026)  <!-- r4080 -->
+- **Falta**: (revisto 10/12/2026) Refutado pela lente 2 (ligação). As peças citadas existem em main (bada3fac7e é ancestral de origin/main @ dee4d1fe92, commit confere) e as 3 funções/migration estão registradas em produção. Mas a cadeia UI→gate está quebrada: o card "CRM 360°"…  <!-- r4080 -->

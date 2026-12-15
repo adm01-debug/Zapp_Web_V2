@@ -46,11 +46,13 @@ Nenhuma registrada.
 - vigilância de branches mortas em `.github/workflows/branch-hygiene-audit.yml`.
 - O `Falta: fechar issue` era acompanhamento de issue, não trabalho de código; a configuração e a guarda já entregam o comportamento.
 
-<!-- recuperado de r4034 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ✅ ENTREGUE (conferido ao vivo na API em 13/12/2026)
-- **Falta**: nada no código — issue #378 fechada.
-- **Verificado em 13/12/2026**: `gh api repos/adm01-debug/Zapp_Web_V2` devolve
-  `delete_branch_on_merge=true` e `allow_auto_merge=true`; o baseline
-  `scripts/ci/github-settings-baseline.json` declara o mesmo e é conferido pelo
-  `github-settings-guard.mjs`; a higiene roda em `.github/workflows/branch-hygiene-audit.yml`.
-  A issue #378 foi fechada.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: DIVERGENTE  <!-- main -->
+- **Falta**: fechar issue  <!-- main -->
+- **Estado**: ✅ ENTREGUE (conferido ao vivo na API em 13/12/2026)  <!-- r4034 -->
+- **Falta**: nada no código — issue #378 fechada.  <!-- r4034 -->
+- **Verificado em 13/12/2026**: `gh api repos/adm01-debug/Zapp_Web_V2` devolve  <!-- r4034 -->
+- [r4034]   `delete_branch_on_merge=true` e `allow_auto_merge=true`; o baseline
+- [r4034]   `scripts/ci/github-settings-baseline.json` declara o mesmo e é conferido pelo
+- [r4034]   `github-settings-guard.mjs`; a higiene roda em `.github/workflows/branch-hygiene-audit.yml`.
+- [r4034]   A issue #378 foi fechada.

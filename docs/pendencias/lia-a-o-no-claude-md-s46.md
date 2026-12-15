@@ -60,6 +60,8 @@ Joaquim (arquivo protegido)
 - Lição correta
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-<!-- recuperado de r4037 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: IMPLEMENTADO
-- **Falta**: nada
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->
+- **Falta**: Atualizar texto  <!-- main -->
+- **Estado**: IMPLEMENTADO  <!-- r4037 -->
+- **Falta**: nada  <!-- r4037 -->

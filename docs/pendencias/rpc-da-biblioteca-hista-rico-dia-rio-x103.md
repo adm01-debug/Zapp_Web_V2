@@ -64,10 +64,3 @@ Verificação: `node --test scripts/db-audit/talkx-segment-count-history.test.mj
 Aplicada via MCP: cron `talkx-segment-library-history-daily` (diário 07:47 UTC, 10 min depois de
 `talkx-segment-counts-daily`). O retrato diário de `talkx_segment_library_history` deixou de ficar
 parado em 23/10/2026. Primeiro run à 07:47 UTC de 13/12.
-
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-## Aplicado em produção (12/12/2026)
-`20261209031400_talkx_segment_library_history_cron.sql` estava mergeada e **não aplicada** (drift).
-Aplicada via MCP: cron `talkx-segment-library-history-daily` (diário 07:47 UTC, 10 min depois de
-`talkx-segment-counts-daily`). O retrato diário de `talkx_segment_library_history` deixou de ficar
-parado em 23/10/2026. Primeiro run à 07:47 UTC de 13/12.

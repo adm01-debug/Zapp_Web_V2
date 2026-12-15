@@ -46,3 +46,8 @@ está concluído: **50 etapas com marcador histórico de entrega (commit `(X<NNN
 `DONE_VERIFIED`** na avaliação verificada, e por isso não contam. A fonte é `P046.json`, atualizada
 12/12/2026, não mais 03/10. O que resta não é código: é reavaliar essas 50 etapas e marcar cada uma
 `DONE_VERIFIED` só depois de conferir a entrega.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: DIVERGENTE  <!-- main -->
+- **Falta**: Reauditar P046 ou mudar a fonte; hoje nada entregue depois de 03/10 conta  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

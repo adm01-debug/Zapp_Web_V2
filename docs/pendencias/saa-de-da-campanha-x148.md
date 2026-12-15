@@ -80,7 +80,7 @@ leitor; falta ligar".
   - A recomendação também enriquece a derivação **local** (campanha em `sending` sem
     painel não perde falha alta/entrega baixa só porque o painel ainda não chegou).
 - `src/components/talkx/tracking/TalkXHealthCard.tsx` — prop `server` no interface.
-- `src/components/talkx/TalkXLiveMonitor.tsx:302` — `server={monitorPanelé.health éé null}`.
+- `src/components/talkx/TalkXLiveMonitor.tsx:302` — `server={monitorPanel?.health ?? null}`.
 - `src/components/talkx/__tests__/TalkXHealthCard.test.tsx` — 4 casos novos em "estado do
   servidor (X148)": servidor vence a local, recomendação vira alerta + botão, alerta de
   qualidade não troca o selo, `worker_state` desconhecido cai na regra local.
@@ -92,3 +92,6 @@ verdes** (inclui os 24 do `TalkXHealthCard`); `npx tsc --noEmit -p tsconfig.app.
 **Sem migration nova**: a coluna já existe e está em produção.
 
 **Estado**: ✅ IMPLEMENTADO.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- `src/components/talkx/TalkXLiveMonitor.tsx:302` — `server={monitorPanelé.health éé null}`.  <!-- r4062 -->

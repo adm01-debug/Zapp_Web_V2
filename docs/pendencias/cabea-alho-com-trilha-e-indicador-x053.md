@@ -43,8 +43,6 @@ X052
 
 - 12/12/2026 — trilha de navegação no cabeçalho conferida (item já estava pronto).
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (reverificado em 12/12/2026)
-- **Verificação byte-a-byte**: feita em 12/12/2026 — trilha no cabeçalho: `TalkXView.tsx:642` (`ModuleBreadcrumb` com o nome da campanha no Monitor e clique em "Campanhas" voltando à lista) e `:661-663` (`ModuleHeader breadcrumb={moduleTrail(...)}`, que monta a trilha por aba/sub-visão). O indicador "Ao vivo" continua em `ActiveCampaignIndicator` no `right` do mesmo cabeçalho. Componente: `kit/primitives.tsx:46` (`ModuleBreadcrumb`, `nav aria-label="Trilha de navegação"`).
-## Histórico
-- 12/12/2026 — trilha de navegação no cabeçalho conferida (item já estava pronto).
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

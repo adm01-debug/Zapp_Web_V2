@@ -1,7 +1,7 @@
 # E46 — Smoke E2E do Dashboard
 
 - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3500
-  `e2e/dashboard-smoke.spec.ts` no projeto deslogado `chromium` (já no job E2E da PR em `ci.yml`; 4/4 verdes local em 01/12/2026): `éview=dashboard` carrega `dash-header`, `dash-tabs` e `dash-kpis` com o valor de `dashboard_kpi` do mock ("Resolvidas Hoje" = 37); troca de aba sem erro de página e sem seção no fallback do `SectionErrorBoundary` depois que as requisições da aba terminam; `dashboard_contact_counts` negada (403/42501) mostra `dash-error` e "Tentar de novo" recupera os KPIs. A spec afirma que nenhuma requisição escapou para a rede real.
+  `e2e/dashboard-smoke.spec.ts` no projeto deslogado `chromium` (já no job E2E da PR em `ci.yml`; 4/4 verdes local em 01/12/2026): `?view=dashboard` carrega `dash-header`, `dash-tabs` e `dash-kpis` com o valor de `dashboard_kpi` do mock ("Resolvidas Hoje" = 37); troca de aba sem erro de página e sem seção no fallback do `SectionErrorBoundary` depois que as requisições da aba terminam; `dashboard_contact_counts` negada (403/42501) mostra `dash-error` e "Tentar de novo" recupera os KPIs. A spec afirma que nenhuma requisição escapou para a rede real.
   Fora: backend mockado — não prova dados reais nem RLS (suíte logada).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.8 Resíduos/débitos do Dashboard e auditoria A11Y
@@ -40,3 +40,6 @@ Nenhuma registrada.
 
 - Spec Playwright
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [r4062]   `e2e/dashboard-smoke.spec.ts` no projeto deslogado `chromium` (já no job E2E da PR em `ci.yml`; 4/4 verdes local em 01/12/2026): `éview=dashboard` carrega `dash-header`, `dash-tabs` e `dash-kpis` com o valor de `dashboard_kpi` do mock ("Resolvidas Hoje" = 37); troca de aba sem erro de página e sem seção no fallback do `SectionErrorBoundary` depois que as requisições da aba terminam; `dashboard_contact_counts` negada (403/42501) mostra `dash-error` e "Tentar de novo" recupera os KPIs. A spec afirma que nenhuma requisição escapou para a rede real.

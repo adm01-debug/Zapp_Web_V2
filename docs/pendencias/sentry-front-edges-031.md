@@ -45,8 +45,5 @@ Bloqueio técnico medido: **não existe nenhum pacote `@sentry/*` no `package.js
 
 Instrumentar front e edges de verdade exige dependência nova e um projeto/DSN Sentry (conta + custo) — aviso obrigatório antes de instalar, e regra 8 para o segredo.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: BLOQUEADO (12/12/2026 — dependência nova + conta)
-## Reverificação 12/12/2026
-Bloqueio técnico medido: **não existe nenhum pacote `@sentry/*` no `package.json`**. Só existe a tela de configuração `SentryIntegrationView.tsx`, que não instrumenta nada.
-Instrumentar front e edges de verdade exige dependência nova e um projeto/DSN Sentry (conta + custo) — aviso obrigatório antes de instalar, e regra 8 para o segredo.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: NÃO IMPLEMENTADO  <!-- main -->

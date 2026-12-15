@@ -47,9 +47,5 @@ Não há nenhum secret de WhatsApp/N8N/Evolution nos workflows (os secrets em us
 
 **Falta**: webhook de WhatsApp (N8N/Evolution) e o secret correspondente. Mexer em workflow + segredo é regra 8 — PR aberta e dono chamado, sem merge automático.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: BLOQUEADO (12/12/2026 — infra/segredo, regra 8)
-## Reverificação 12/12/2026
-Existe `.github/workflows/notifica-falha-main.yml`, mas ele **só abre/comenta issue** com o label `falha-main`; não há passo de WhatsApp.
-Não há nenhum secret de WhatsApp/N8N/Evolution nos workflows (os secrets em uso são `SUPABASE_ACCESS_TOKEN`, `DESTINO_URL`, `CRON_SECRET`, `SETTINGS_GUARD_TOKEN`, `VERCEL_READONLY_TOKEN`, `TYPES_SYNC_PR_TOKEN`, `SUPABASE_DB_URL`, `PREVIEW_EGRESS_*`, `EXTERNAL_SUPABASE_*`).
-**Falta**: webhook de WhatsApp (N8N/Evolution) e o secret correspondente. Mexer em workflow + segredo é regra 8 — PR aberta e dono chamado, sem merge automático.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: NÃO IMPLEMENTADO  <!-- main -->

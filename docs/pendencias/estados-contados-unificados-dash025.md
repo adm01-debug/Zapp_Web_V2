@@ -46,6 +46,5 @@ Nenhuma registrada.
 `supabase_migrations.schema_migrations`. Verificado no `pg_get_functiondef` de
 `public.dashboard_contact_counts`: `myActive` voltou a exigir `conversation_status = 'open'`.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ✅ IMPLEMENTADO (13/12/2026)
-- **Conferido em 13/12/2026 (produção)**: a versão vigente de `public.dashboard_contact_counts` em `tnnnlkbymytvtqngbbqh` usa `conversation_status = 'open'` em `myActive`; a migration `20261209040000` consta como aplicada em `supabase_migrations.schema_migrations` e o guard `scripts/ci/dashboard-contact-counts-myactive.unit.mjs` (presente na `main`) passa `2/2` sobre o corpo vigente. A PR #3774 (#3857) que carregava o conserto está MERGED. Com o RPC, rodado sob claims de staff, `myActive` passou de 31 (predicado regredido) para 29: exatamente 2 conversas `assigned_to`/dono com status `resolved` deixaram de contar. Efeito prático: "Minhas ativas" só conta aberta.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->

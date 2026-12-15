@@ -45,9 +45,5 @@ Implementação pronta na PR **#3824**
 (`supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql`,
 que também atualiza este documento). Não refazer: acompanhar #3824.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: PARCIAL — corrigido na PR #3824 (aguarda merge; DDL = dono)
-## Encaminhamento (13/12/2026)
-Implementação pronta na PR **#3824**
-(`supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql`,
-que também atualiza este documento). Não refazer: acompanhar #3824.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->

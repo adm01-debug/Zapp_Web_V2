@@ -49,3 +49,8 @@ cinco itens de push/SW como `disabled`. Nenhum arquivo de outro agente ficou pel
 
 **Para reativar** (decisão do dono, custo recorrente de infraestrutura): criar o service worker, trocar o
 VAPID fixo por env, criar tabela de inscrições com RLS, uma edge que envie e ligar os dois gates.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: DIVERGENTE  <!-- main -->
+- **Falta**: decidir: reativar (SW + armazenamento de inscrição + envio) ou retirar dos docs  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

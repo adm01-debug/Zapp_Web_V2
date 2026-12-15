@@ -52,3 +52,6 @@ A tela que usa os tres e `src/components/team-chat/department-management/Departm
 As RPCs de segredo (`get_department_whatsapp_credentials`, `get_department_whatsapp_api_key`) sao `service_role`-only e ficaram sem consumidor de proposito: a tela passou a usar `get_department_whatsapp_config` (que ja devolve `has_api_key` sem expor o segredo). O proprio teste `__tests__/useDepartmentWhatsAppCredentials.contrato-rpc.test.tsx` documenta essa troca. Edge-only sem chamador e o desenho correto, nao pendencia.
 
 Nada mais a fazer no escopo do card. Roteamento de envio pelo `whatsapp_instance_id` do departamento continua dependendo de `docs/agentes/evolution-go.md` (infra), nao desta tela.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->

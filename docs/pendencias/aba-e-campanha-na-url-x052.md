@@ -43,13 +43,9 @@ Nenhuma registrada.
 
 - 12/12/2026 — `?campaign=` com a tela de acompanhamento conferido no código (item já estava pronto).
 
-<!-- recuperado de r4062 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: Já PRONTO
-- **Planejado**: talkxRoute com campaign=<id> é **entregue** em 28/11/2026
-- **Falta**: é
-
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (reverificado em 12/12/2026)
-- **Verificação byte-a-byte**: feita em 12/12/2026 — `talkxRoute.ts:103,113` lê e grava `?campaign=`; `TalkXView.tsx:187-210` abre a tela da campanha a partir do endereço ao montar e `:314-331` (`writeScreenRoute`) grava `?campaign=&screen=` (e `?tab=monitor` no Monitor) tanto por push (abrir) como por replace (transição). Recarregar a página segura a tela; voltar retorna à lista.
-## Histórico
-- 12/12/2026 — `?campaign=` com a tela de acompanhamento conferido no código (item já estava pronto).
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: J? PRONTO  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->
+- **Estado**: Já PRONTO  <!-- r4062 -->
+- **Planejado**: talkxRoute com campaign=<id> é **entregue** em 28/11/2026  <!-- r4062 -->
+- **Falta**: é  <!-- r4062 -->

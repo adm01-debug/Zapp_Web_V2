@@ -40,8 +40,7 @@ Nenhuma registrada.
 - Contagem distinta
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: IMPLEMENTADO
-- **Falta**: nada.
-- **Reverificado (12/12/2026) — entregue**: a RPC `public.dashboard_active_conversations(p_since, p_agent_id)` existe em produção (migration `20261204100000_dash036_contagem_ativas.sql`) e faz a contagem distinta no servidor: `count(DISTINCT m.contact_id)` sobre `messages`. O `useRealtimeDashboard` passou a chamá-la (ver `src/hooks/analytics/__tests__/useRealtimeDashboard.escopo.test.tsx:108`), substituindo o `.limit(5000)` + `distinct` no cliente, que truncava a contagem para bases grandes.
-- **Verificação byte-a-byte**: `pg_proc.prosrc` da função em produção confirma `count(DISTINCT m.contact_id)` com filtro `m.contact_id IS NOT NULL` e recorte opcional de agente.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: NÃO IMPLEMENTADO  <!-- main -->
+- **Falta**: RPC  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

@@ -47,11 +47,5 @@ titular`), que é o item-gêmeo LGPD-2: `supabase/migrations/20261212180000_lgpd
 `DataSubjectRequestsSection.tsx` ligado no `ContactDetails` e teste em
 `src/lib/lgpd/__tests__/dataSubjectRequests.test.ts`. Não implementar de novo: acompanhar #3871.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: PARCIAL — corrigido na PR #3871 (aguarda merge; DDL/exclusão de dado = dono)
-## Encaminhamento (13/12/2026)
-A lacuna tem implementação pronta na PR **#3871** (`feat(lgpd): portabilidade e exclusão a pedido do
-titular`), que é o item-gêmeo LGPD-2: `supabase/migrations/20261212180000_lgpd2_portabilidade_e_exclusao_a_pedido.sql`,
-`src/lib/lgpd/dataSubjectRequests.ts`, `src/hooks/crm/useDataSubjectRequests.ts`,
-`DataSubjectRequestsSection.tsx` ligado no `ContactDetails` e teste em
-`src/lib/lgpd/__tests__/dataSubjectRequests.test.ts`. Não implementar de novo: acompanhar #3871.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->

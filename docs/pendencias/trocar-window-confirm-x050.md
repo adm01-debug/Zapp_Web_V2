@@ -43,8 +43,6 @@ X049
 
 - 12/12/2026 — ledger fechado: `confirm()` do navegador já tinha sido trocado pelo diálogo do kit.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (reverificado em 12/12/2026)
-- **Verificação byte-a-byte**: feita em 12/12/2026 — não sobrou `window.confirm` no código (única menção são comentários de histórico em `kit/useTalkXConfirm.tsx:14` e `useTalkXLifecycle.tsx:25`). As telas confirmam pelo kit: `kit/useTalkXConfirm.tsx:49` (`confirmar(preset)` + `dialogo`, montado sobre `TalkXConfirmDialog`) usado em `TalkXTemplateEditor.tsx:34,96`, e `TalkXConfirmDialog` direto em `TalkXSuppression.tsx:949`, `TalkXLinksManager.tsx:253`, `TalkXSegments.tsx:477` e `TalkXOverview.tsx:667`.
-## Histórico
-- 12/12/2026 — ledger fechado: `confirm()` do navegador já tinha sido trocado pelo diálogo do kit.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

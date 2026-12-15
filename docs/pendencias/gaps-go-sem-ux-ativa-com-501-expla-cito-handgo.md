@@ -44,3 +44,8 @@ Nenhuma registrada.
 O card pedia "501 explícito" para funcionalidades GO que existissem só no papel. O estado mudou: as telas
 GO têm UX ativa, então não há nada a marcar como 501. O handoff original está superado — mantê-lo aberto
 faria outro agente "implementar" um 501 para algo que funciona.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: DIVERGENTE  <!-- main -->
+- **Falta**: Ver §4  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

@@ -44,10 +44,12 @@ Nenhuma registrada.
 - `gh issue view 1265` → **CLOSED** (*toggle_team_reaction aceita reação cross-team*);
 - `supabase/migrations/20260930260000_team_reaction_membership_guard.sql` está na main.
 
-<!-- recuperado de r4034 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ✅ ENTREGUE (conferido no banco de produção em 13/12/2026)
-- **Falta**: nada no código — a issue #1265 do GitHub pode ser fechada.
-- **Verificado em 13/12/2026**: `pg_get_functiondef(public.toggle_team_reaction)` em produção
-  (projeto `tnnnlkbymytvtqngbbqh`) contém `RAISE EXCEPTION 'not_member'` — o guard de membership
-  da migration `20260930260000_team_reaction_membership_guard.sql` está aplicado. Os triggers
-  `team_reactions_dedup_guard` e `team_reactions_force_conversation_id` existem.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: DIVERGENTE  <!-- main -->
+- **Falta**: fechar issue  <!-- main -->
+- **Estado**: ✅ ENTREGUE (conferido no banco de produção em 13/12/2026)  <!-- r4034 -->
+- **Falta**: nada no código — a issue #1265 do GitHub pode ser fechada.  <!-- r4034 -->
+- **Verificado em 13/12/2026**: `pg_get_functiondef(public.toggle_team_reaction)` em produção  <!-- r4034 -->
+- [r4034]   (projeto `tnnnlkbymytvtqngbbqh`) contém `RAISE EXCEPTION 'not_member'` — o guard de membership
+- [r4034]   da migration `20260930260000_team_reaction_membership_guard.sql` está aplicado. Os triggers
+- [r4034]   `team_reactions_dedup_guard` e `team_reactions_force_conversation_id` existem.

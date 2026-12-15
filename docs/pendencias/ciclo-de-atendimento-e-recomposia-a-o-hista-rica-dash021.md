@@ -44,10 +44,3 @@ Nenhuma registrada.
 via MCP: RPC `record_sla_resolution_outcome(uuid, timestamptz)`, trigger `trg_sla_desfecho_resolucao`
 em `contacts` e o backfill de `conversation_sla` — **6 linhas** afetadas no apply. Os dois objetos
 existem em produção e a migration está registrada em `supabase_migrations.schema_migrations`.
-
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-## Aplicado em produção (12/12/2026)
-`20261209120000_dash021_desfecho_resolucao_sla.sql` estava mergeada e **não aplicada** (drift). Aplicada
-via MCP: RPC `record_sla_resolution_outcome(uuid, timestamptz)`, trigger `trg_sla_desfecho_resolucao`
-em `contacts` e o backfill de `conversation_sla` — **6 linhas** afetadas no apply. Os dois objetos
-existem em produção e a migration está registrada em `supabase_migrations.schema_migrations`.

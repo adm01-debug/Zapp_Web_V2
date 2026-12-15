@@ -43,8 +43,6 @@ X052
 
 - 12/12/2026 — busca global abrindo campanha/segmento/template direto conferida (item já estava pronto).
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ENTREGUE (reverificado em 12/12/2026)
-- **Verificação byte-a-byte**: feita em 12/12/2026 — `useTalkXCommandItems.ts:25` (`openTalkXItem`) grava o endereço do item antes de trocar de módulo e dispara `popstate` quando o Talk X já está aberto. Campanha: `:98-99` (`replaceTalkXRoute({ campaignId })`, limpando `segment/mode/template/ttab` obsoletos). Segmento: `:119-120` e template: `:137-138` (`replaceTalkXOpenRoute`). O item certo abre direto, sem passar pela Visão geral.
-## Histórico
-- 12/12/2026 — busca global abrindo campanha/segmento/template direto conferida (item já estava pronto).
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

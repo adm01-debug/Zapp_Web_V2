@@ -45,6 +45,7 @@ Nenhuma registrada.
 - Rota além de ?view=
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-<!-- recuperado de r4062 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Planejado**: Rota além de éview=
-- Rota além de éview=
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->
+- **Planejado**: Rota além de éview=  <!-- r4062 -->
+- Rota além de éview=  <!-- r4062 -->

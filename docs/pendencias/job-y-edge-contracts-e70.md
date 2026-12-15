@@ -40,6 +40,5 @@ Nenhuma registrada.
 - Separar Deno/Go do lint
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: ✅ IMPLEMENTADO (13/12/2026)
-- **Conferido em 13/12/2026 (`main`)**: o job existe e é obrigatório — `.github/workflows/ci.yml:267` define `edge-contracts` (`deno test` só em `supabase/functions`), e `ci.yml:475` o lista em `needs` do `ci-gate`, com o resultado conferido em `ci.yml:483`. Histórico: commit `532aa09bae6d` ("feat: E70 — job Edge contracts separado do node-scripts", #2297). O run `49154238525` (main, 13/12) mostra `✅ Edge contracts` concluído com sucesso: o job roda de verdade a cada PR.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: NÃO IMPLEMENTADO  <!-- main -->

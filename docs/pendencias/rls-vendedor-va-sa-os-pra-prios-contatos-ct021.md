@@ -45,8 +45,5 @@ A parte técnica foi entregue: `supabase/migrations/20260929810000_contacts_can_
 
 **Falta**: decidir o que acontece com os **318 contatos sem dono** e com os vendedores sem departamento. Ligar a RLS antes dessa decisão esconde conversa de quem está atendendo hoje.
 
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-- **Estado**: BLOQUEADO (12/12/2026 — decisão de negócio)
-## Reverificação 12/12/2026
-A parte técnica foi entregue: `supabase/migrations/20260929810000_contacts_can_edit_contact_hoisted_params.sql:54-68` traz `can_edit_contact` com os parâmetros içados, que é a base da carteira por vendedor.
-**Falta**: decidir o que acontece com os **318 contatos sem dono** e com os vendedores sem departamento. Ligar a RLS antes dessa decisão esconde conversa de quem está atendendo hoje.
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: NÃO IMPLEMENTADO  <!-- main -->

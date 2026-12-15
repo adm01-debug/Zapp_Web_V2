@@ -1,7 +1,7 @@
 # T77 — Responsivo (<1280 Sheet, 390 px)
 
 - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3517
-  - Abaixo de 1280px o detalhe da ligação abre num Sheet (`TelefoniaView.tsx`); fechar pelo botão, Esc ou clique fora limpa o `écall`. O slot empilhado fica com o discador/ligação ativa. A partir de 1280px nada muda.
+  - Abaixo de 1280px o detalhe da ligação abre num Sheet (`TelefoniaView.tsx`); fechar pelo botão, Esc ou clique fora limpa o `?call`. O slot empilhado fica com o discador/ligação ativa. A partir de 1280px nada muda.
   - Abaixo de 640px o histórico vira lista de `CallRowMobile` (seleção, Esc e setas como na tabela). Hook novo `src/hooks/ui/useMediaQuery.ts`. KPIs em 2 colunas já existiam (`CallsKpiGrid.tsx`).
   - Provas: `TelefoniaView.responsivo.test.tsx`, `CallRowMobile.test.tsx` (com axe) e `useMediaQuery.test.ts`. Fora: conferência visual em navegador e E2E em viewport estreito — NÃO VERIFICADO.
 - **Prioridade**: P2
@@ -41,3 +41,6 @@ SL-106
 
 - Painel vira Sheet, CallRowMobile, KPIs 2 col
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [r4062]   - Abaixo de 1280px o detalhe da ligação abre num Sheet (`TelefoniaView.tsx`); fechar pelo botão, Esc ou clique fora limpa o `écall`. O slot empilhado fica com o discador/ligação ativa. A partir de 1280px nada muda.

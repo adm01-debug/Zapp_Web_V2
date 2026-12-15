@@ -71,9 +71,3 @@ Nenhuma registrada.
 `20261209110500_slaesc_aviso_ao_escalonar.sql` estava mergeada e **não aplicada** (drift). Aplicada via
 MCP: coluna `sla_violations.notified_at` e RPC `notify_sla_violations()` (grant só para `service_role`,
 `PUBLIC` revogado). Conferido em produção: coluna presente e função com `prosecdef`.
-
-<!-- recuperado de r4080 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
-## Aplicado em produção (12/12/2026)
-`20261209110500_slaesc_aviso_ao_escalonar.sql` estava mergeada e **não aplicada** (drift). Aplicada via
-MCP: coluna `sla_violations.notified_at` e RPC `notify_sla_violations()` (grant só para `service_role`,
-`PUBLIC` revogado). Conferido em produção: coluna presente e função com `prosecdef`.
