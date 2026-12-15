@@ -77,4 +77,13 @@ export default tseslint.config(
     plugins: { local: { rules: { "no-secret-compare": noSecretCompare } } },
     rules: { "local/no-secret-compare": "error" },
   },
+  {
+    // Vendor do kit de tarefas: supabase/functions/_shared/promo-tarefas/ e copia
+    // byte-a-byte do pacote publicado (adm01-debug/promo-tarefas). A fonte da verdade e
+    // o repo do kit e scripts/check-promo-tarefas.mjs reprova edicao local, entao lint
+    // daqui viraria divida que ninguem pode corrigir sem quebrar o vendor. Mesmo
+    // criterio que ja vale para o src/vendor/. O typecheck continua valendo.
+    files: ['supabase/functions/_shared/promo-tarefas/**/*.ts'],
+    rules: { '@typescript-eslint/no-explicit-any': 'off' },
+  },
 );
