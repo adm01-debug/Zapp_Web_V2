@@ -11280,6 +11280,21 @@
         "manual"
       ],
       "reason": "Mede p95 de leitura e de claim do TALK ME em Postgres descartavel (exige Docker, fora da CI). Referencias: docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md e docs/design/medicoes/talk-me-p95-*.json."
+    },
+    {
+      "id": "legacy-590540655caabee0",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml (passo 'Simular RPCs de departamento reconstruiveis do zero'). O dispatcher não executa esta operação."
     }
   ],
   "ci": [

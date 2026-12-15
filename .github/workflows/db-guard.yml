@@ -258,6 +258,18 @@ jobs:
           chmod +x "$HOME/.local/bin/docker"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
+      # add_department_member / remove_department_member / delete_department_invite existiam SO
+      # no banco canonico: nenhuma migration da main as criava, entao o schema nao era
+      # reconstruivel do zero. A migration 20261214090000 recria as tres com o corpo literal de
+      # producao; o contrato executa as RPCs de verdade (montar membro, recusar auto-remocao,
+      # recusar membro fora do departamento, apagar convite, auditoria) e a MUTACAO abre o
+      # portao de papel — o contrato tem de encerrar nao-zero.
+      - name: Simular RPCs de departamento reconstruiveis do zero
+        env:
+          RPC_DEPARTAMENTO_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/rpc-departamento-reconstruivel.test.sh
+
       - name: Provar filtro de consultas do snapshot no PostgreSQL 17
         env:
           SNAPSHOT_STATS_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
