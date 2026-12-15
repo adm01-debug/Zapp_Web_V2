@@ -108,5 +108,11 @@ verify_jwt = false
 # exige x-cron-secret igual ao segredo dedicado do Vault
 # (cliente_respondeu_outbox_drain_cron_secret). Sem o header certo responde 401
 # e nao le a fila.
+[functions.eventos-despachante]
+verify_jwt = false
+
+[functions.eventos-inbox]
+verify_jwt = false
+
 [functions.cliente-respondeu-despachar]
 verify_jwt = false
