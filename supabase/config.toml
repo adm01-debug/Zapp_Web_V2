@@ -102,3 +102,9 @@ verify_jwt = true
 # lê a fila. O smoke trata esta função como auth interna (espera 401 anônimo).
 [functions.ai-usage-outbox-drain]
 verify_jwt = false
+# Kit de eventos (promo-tarefas 0.19.5) — despachante da outbox. Chamado pelo
+# pg_cron a cada minuto com x-cron-secret igual a PROMO_EVENTOS_CRON_SECRET; sem
+# o header responde 401. Segredos por destino ficam em PROMO_EVENTOS_* (o nome
+# vem de evento_destinos.segredo_env). Deploy com verify_jwt = false.
+[functions.eventos-despachante]
+verify_jwt = false
