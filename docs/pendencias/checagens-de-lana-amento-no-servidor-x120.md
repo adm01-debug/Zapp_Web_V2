@@ -69,3 +69,9 @@ O que restava era o registro, não o trabalho.
 <!-- origem main --> - RPC `talkx_campaign_launch_checks` em main (PR #3441, `merge_commit f5373f7c76`, `is-ancestor` = true) e confirmada em produção: `prosecdef=true`, `anon_can_exec=false`, `auth_can_exec=true`.
 <!-- origem main --> - Consumo no cliente: `src/components/talkx/TalkXWizardDelivery.tsx:424` (a mesma conferência roda no servidor sobre o rascunho gravado) e `src/components/talkx/TalkXCampaignScheduled.tsx:215,482` (o selo "pronta" depende do estado real).
 <!-- origem main --> - `npx vitest run src/components/talkx/__tests__/TalkXCampaignScheduled.test.tsx` → 28/28 pass (15/12/2026).
+<main perdedor> - **Estado**: ENTREGUE (verificado no código em 13/12/2026)
+<main perdedor> ## Fechamento (13/12/2026)
+<main perdedor> Confirmado no código atual da `main`: `src/components/talkx/TalkXWizardDelivery.tsx:23` importa
+<main perdedor> `useTalkXLaunchChecks` e `:428` consome `serverChecks`/`serverBlockers`, que travam o lançamento —
+<main perdedor> o servidor é a fonte da verdade e o cliente não decide sozinho. RPC `talkx_campaign_launch_checks`
+<main perdedor> e hook com teste já em `main`. Nada pendente neste item.

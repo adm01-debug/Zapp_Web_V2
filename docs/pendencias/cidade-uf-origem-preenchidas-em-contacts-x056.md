@@ -67,3 +67,7 @@ Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que 
 <!-- origem 4080 --> ## Promovido a produção (12/12/2026)
 <!-- origem 4080 --> A nota "pendente de produção" deste item estava obsoleta. Audit de drift em 12/12/2026: **0 migrations
 <!-- origem 4080 --> da `main` fora de produção** (1268 = 1268) e 0 migrations aplicadas sem arquivo na `main`.
+<main perdedor> - **Estado**: IMPLEMENTADO
+<main perdedor> ## Promovido a produção (12/12/2026)
+<main perdedor> A nota "pendente de produção" deste item estava obsoleta. Audit de drift em 12/12/2026: **0 migrations
+<main perdedor> da `main` fora de produção** (1268 = 1268) e 0 migrations aplicadas sem arquivo na `main`.
