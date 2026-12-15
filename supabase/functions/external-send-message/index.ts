@@ -601,7 +601,7 @@ async function handleSend(payload: SendPayload, ctx: SendCtx): Promise<Response>
 
 interface MirrorCtx {
   audience: Audience;
-  connectionId: string | null;
+  instanceId: string | null;
   destination: string;
   kind: OutboundKind;
   text: string | null;
@@ -616,13 +616,14 @@ interface MirrorCtx {
  * aqui e log, nunca desfaz o envio.
  */
 async function mirrorToInbox(supabase: SupabaseClient, m: MirrorCtx): Promise<void> {
-  if (m.connectionId === null) {
+  const connectionId = await connectionForInstance(supabase, m.instanceId);
+  if (connectionId === null) {
     console.warn("[external-send-message] conexao fora do catalogo: historico nao espelhado", { ref: m.destination });
     return;
   }
 
   const base: Record<string, unknown> = {
-    whatsapp_connection_id: m.connectionId,
+    whatsapp_connection_id: connectionId,
     content: m.text ?? "",
     message_type: m.kind === "text" ? "text" : m.kind,
     sender: "agent",
@@ -1015,11 +1016,32 @@ const MAX_MIRROR_ROWS = 200;
  * Unica porta de escrita do colaborador: espelho do DP. Nao existe cadastro
  * manual no Zapp (o dono do dado e o DP), por isso a acao nao aceita `project`.
  */
+/** Sistema dono do espelho de colaboradores: so ele escreve (bloqueio 4). */
+const DP_SYSTEM = "departamento_pessoal";
+
+/**
+ * Escrita no espelho/grupos e do DP. A chave legada compartilhada continua
+ * aceita na transicao (registrada no log), mas chave de outro sistema nao.
+ */
+function adminGate(identity: SystemIdentity, req: Request): Response | null {
+  if (identity.legacy) {
+    console.warn("[external-send-message] escrita administrativa na chave legada compartilhada");
+    return null;
+  }
+  if (identity.project !== DP_SYSTEM) {
+    return errorResponse("acao administrativa restrita ao Departamento Pessoal", 403, req);
+  }
+  return null;
+}
+
 async function syncCollaborators(
   payload: SendPayload,
+  identity: SystemIdentity,
   supabase: SupabaseClient,
   req: Request,
 ): Promise<Response> {
+  const negado = adminGate(identity, req);
+  if (negado !== null) return negado;
   const inputs = Array.isArray(payload.collaborators) ? payload.collaborators : [];
   if (inputs.length === 0) return errorResponse("collaborators obrigatorio", 400, req);
   if (inputs.length > MAX_MIRROR_ROWS) {
@@ -1046,10 +1068,13 @@ async function syncCollaborators(
 
 async function upsertGroup(
   payload: SendPayload,
+  identity: SystemIdentity,
   supabase: SupabaseClient,
   req: Request,
 ): Promise<Response> {
-  const alvo = await projetoDoPayload(payload, supabase, req);
+  const negado = adminGate(identity, req);
+  if (negado !== null) return negado;
+  const alvo = await projetoDoPayload(payload, identity, supabase, req);
   if ("response" in alvo) return alvo.response;
   const project = alvo.project;
   const record = payload as Record<string, unknown>;
@@ -1077,23 +1102,28 @@ async function upsertGroup(
   return jsonResponse({ ok: true, group: data }, 200, req);
 }
 
+/**
+ * Catalogo de destinos do projeto. Nunca devolve telefone nem JID de pessoa:
+ * quem envia escolhe por id/e-mail, entao numero de colaborador nao circula.
+ */
 async function listIdentities(
   payload: SendPayload,
+  identity: SystemIdentity,
   supabase: SupabaseClient,
   req: Request,
 ): Promise<Response> {
-  const alvo = await projetoDoPayload(payload, supabase, req);
+  const alvo = await projetoDoPayload(payload, identity, supabase, req);
   if ("response" in alvo) return alvo.response;
   const project = alvo.project;
 
   const [collaborators, groups] = await Promise.all([
     supabase
       .from("external_collaborators")
-      .select("dp_colaborador_id,email,full_name,phone_e164,wa_jid,instance_id,active,synced_at")
+      .select("dp_colaborador_id,email,full_name,active,synced_at")
       .order("email"),
     supabase
       .from("external_groups")
-      .select("group_key,display_name,wa_jid,instance_id,active")
+      .select("group_key,display_name,active")
       .eq("project", project)
       .order("group_key"),
   ]);
