@@ -86,7 +86,12 @@ begin
       'zapp_conexao_id',   'zapp',
       'singu_contato_id',  new.id::text
     ),
-    'sinal:' || new.id::text || ':' || new.conversation_status_changed_at::text,
+    -- Chave por ENCERRAMENTO, nao por contato: encerrar ? reabrir ? encerrar de novo e
+    -- um sinal novo. clock_timestamp() e o relogio da transacao em curso; agora
+    -- (nao conversation_status_changed_at, que so a RPC atualiza e fica NULL em
+    -- UPDATE direto de service_role). zapp_ultimo_sinal_em evita repetir dentro do
+    -- MESMO encerramento.
+    'sinal:' || new.id::text || ':' || clock_timestamp()::text,
     1
   );
 
