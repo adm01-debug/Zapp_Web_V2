@@ -111,6 +111,8 @@ vi.mock('@/integrations/supabase/client', () => {
     let eqValue: unknown;
     const builder: Record<string, unknown> = {
       select: () => builder,
+      // Audit ZAPP-15: listagem esconde conexão desativada (`is('removed_at', null)`).
+      is: () => builder,
       eq: (column: string, value: unknown) => {
         h.eqFilters.push({ table, column, value });
         eqValue = value;
