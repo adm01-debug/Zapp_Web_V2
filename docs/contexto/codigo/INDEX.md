@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1adfb3f23f653bed5c42d9255567d673cb5f0f2e` (2026-12-15T19:58:24Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `01000e424c008986c4174c88c3c6d5a741ca537a` (2026-12-15T21:24:22Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15453 |
 | arquivos_codigo | 5614 |
-| linhas_codigo | 1029922 |
+| linhas_codigo | 1029943 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -433,7 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 103028 nós · 175561 arestas · 9145 comunidades · grafo do commit `1adfb3f2`
+- 103028 nós · 175561 arestas · 9145 comunidades · grafo do commit `01000e42`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), lucide-react (1244), react (1069), client.ts (995), vitest (912), TalkXSuppression.tsx (820), ref_node_fs (749), validation.ts (660), DashboardView.tsx (644), cn (643), vendor/promo-tarefas/index.ts (626), @tanstack/react-query (613)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -578,6 +578,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `01000e42` fix(infra): deploy de escopo publica só a função pedida (#4155)
 - 2026-12-15 `1adfb3f2` feat(cliente-respondeu): ativar consumidor em uma chamada (#4137)
 - 2026-12-15 `135f86d3` feat(ia-tools): comparar duas geracoes no historico de IA (IA-069) (#4106)
 - 2026-12-15 `8362b7af` feat(copilot): liga script de 1ª resposta e follow-up do RADAR (CV-094/095/096) (#3962)
@@ -592,7 +593,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `262cf4c2` fix(a11y): restaura guard de foco visível nos 4 componentes (recupera #3980) (#4021)
 - 2026-12-15 `8cbaf4ca` fix(docs): catalogo in-app para de anunciar pagamento PIX, avatar IA e versionamento inexistentes (#4033)
 - 2026-12-15 `ca40b17f` chore(docs): fecha 6 cards P1 defasados com prova na main (#4028)
-- 2026-12-14 `3acb553d` fix(db-guard): l39 espera o Postgres real antes de usar o banco compartilhado (#4006)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

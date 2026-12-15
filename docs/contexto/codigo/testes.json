@@ -2878,11 +2878,11 @@
   {
    "arquivo": "scripts/edge-deploy/deploy-plan.unit.mjs",
    "tipo": "unit",
-   "linhas": 97,
+   "linhas": 114,
    "testa": [
     "scripts/edge-deploy/deploy-plan.mjs"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "scripts/edge-deploy/deployment-record.unit.mjs",

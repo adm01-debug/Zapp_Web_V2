@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1adfb3f23f653bed5c42d9255567d673cb5f0f2e",
+  "commit": "01000e424c008986c4174c88c3c6d5a741ca537a",
   "branch": "main",
-  "data_commit": "2026-12-15T19:58:24Z",
+  "data_commit": "2026-12-15T21:24:22Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "01000e42",
+    "data": "2026-12-15",
+    "assunto": "fix(infra): deploy de escopo publica só a função pedida (#4155)"
+   },
    {
     "sha": "1adfb3f2",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "744af02d",
     "data": "2026-12-13",
     "assunto": "docs(ledger): recenso por campo Estado e causa raiz do CI travado (#3954)"
-   },
-   {
-    "sha": "a2188152",
-    "data": "2026-12-13",
-    "assunto": "feat(contatos): teto de 3 no comparar e no mesclar (CT-084) (#3858)"
    }
   ],
-  "arquivos_mudados_7d": 1152,
+  "arquivos_mudados_7d": 1155,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 5
+    "commits": 4
    }
   ]
  },
  "contagens": {
   "arquivos_total": 15453,
   "arquivos_codigo": 5614,
-  "linhas_codigo": 1029922,
+  "linhas_codigo": 1029943,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -680,7 +680,7 @@
   },
   "scripts/edge-deploy": {
    "arquivos": 32,
-   "linhas": 4938
+   "linhas": 4959
   },
   "scripts/eslint": {
    "arquivos": 2,

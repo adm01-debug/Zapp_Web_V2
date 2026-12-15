@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1adfb3f23f653bed5c42d9255567d673cb5f0f2e",
+  "sha": "01000e424c008986c4174c88c3c6d5a741ca537a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-15 21:20 UTC",
+  "generated_at": "2026-12-15 22:43 UTC",
   "files_total": 15302,
   "code_files": 8772,
-  "code_lines": 1325987
+  "code_lines": 1326008
  },
  "version": "1.3.2",
- "facts_hash": "38825b938eccd687",
+ "facts_hash": "ee7e07890f97ce96",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -84296,7 +84296,7 @@
   {
    "module": "scripts",
    "files": 522,
-   "lines": 110176,
+   "lines": 110197,
    "tables": [
     "a",
     "alem_do_limite",
@@ -331529,7 +331529,7 @@
   },
   "scripts/edge-deploy/deploy-plan.mjs": {
    "path": "scripts/edge-deploy/deploy-plan.mjs",
-   "lines": 96,
+   "lines": 100,
    "exports": [
     "function montarPlano",
     "function digestDoPlano",
@@ -331546,7 +331546,7 @@
   },
   "scripts/edge-deploy/deploy-plan.unit.mjs": {
    "path": "scripts/edge-deploy/deploy-plan.unit.mjs",
-   "lines": 97,
+   "lines": 114,
    "doc": "E57: o modo de ensaio precisa publicar um plano que nao minta. O ponto delicado desta etapa: o digest local (source_sha256 do manifesto) e o digest remoto (ezbr_sha256 do bundle publicado) sao objetos DIFERENTES. Um plano que os comparasse para dizer \"inalterada\" afirmaria uma igualdade que ninguem …"
   },
   "scripts/edge-deploy/deployment-record.mjs": {
@@ -466799,10 +466799,21 @@
   }
  },
  "git": {
-  "sha": "1adfb3f23f653bed5c42d9255567d673cb5f0f2e",
+  "sha": "01000e424c008986c4174c88c3c6d5a741ca537a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "01000e42",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(infra): deploy de escopo publica só a função pedida (#4155)",
+    "files": [
+     ".github/workflows/deploy-functions.yml",
+     "scripts/edge-deploy/deploy-plan.mjs",
+     "scripts/edge-deploy/deploy-plan.unit.mjs"
+    ]
+   },
    {
     "sha": "1adfb3f2",
     "date": "2026-12-15",
@@ -467648,18 +467659,6 @@
     "files": [
      "src/components/inbox/ChatPanel.tsx",
      "src/components/inbox/__tests__/ChatPanel.ghost-text.test.tsx"
-    ]
-   },
-   {
-    "sha": "2390d95e",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(inbox): avisa antes de reenviar documento do cliente (CV-110) (#3914)",
-    "files": [
-     "src/components/inbox/ForwardMessageDialog.tsx",
-     "src/components/inbox/__tests__/ForwardMessageDialog.privacidade.test.tsx",
-     "src/components/inbox/tabs/__tests__/FilesTab.encaminhar-fora-do-filtro.test.tsx",
-     "src/hooks/copilot/useMediaPrivacy.ts"
     ]
    }
   ],

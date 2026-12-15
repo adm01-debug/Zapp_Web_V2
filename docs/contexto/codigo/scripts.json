@@ -4630,7 +4630,7 @@
   {
    "arquivo": "scripts/edge-deploy/deploy-plan.mjs",
    "descricao": "E57 (auditoria de GitHub Actions, 2026-10-01): o workflow nao tem modo de ensaio. Um dispatch ou publica, ou nao faz nada -- nao existe \"mostre o que",
-   "linhas": 96,
+   "linhas": 100,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
