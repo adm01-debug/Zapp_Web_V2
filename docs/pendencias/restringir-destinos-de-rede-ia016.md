@@ -1,6 +1,6 @@
 # IA-016 — Restringir destinos de rede
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3502 (parcial: texto + redirect)
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3502 (parcial: texto + redirect)
   - O dispatch (`ai-generate.ts`, `ai-proxy/index.ts`) valida `api_endpoint` com `validateAiProviderEndpoint` (https, sem credencial, sem IP literal/privado, porta padrão, sem host interno) e falha como `ProviderConfigError` antes de qualquer fetch; os adaptadores `callOpenAICompatible`/`callCustomWebhook` repetem a guarda e usam `redirect: "manual"` (3xx volta como erro permanente, sem seguir nem repassar a chave).
   - Fora: validação por DNS resolvido/rede privada por resolução (`validatedAiFetch`) continua desligada até haver prova de `Deno.resolveDns` no Edge Runtime.
 - **Prioridade**: P2
@@ -66,3 +66,10 @@ Nenhuma registrada.
 
 - Política de egress (HTTPS, DNS, redirect, rede privada) em toda chamada
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3502) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3502 (parcial: texto + redirect)

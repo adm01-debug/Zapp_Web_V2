@@ -1,6 +1,6 @@
 # M-E30 — Rate limit nas edges expostas
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3521
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3521
   - `enforceRateLimit` por IP antes de ler o corpo/verificar assinatura em `elevenlabs-webhook` (120/min), `gmail-webhook` (300/min, antes do OIDC), `whatsapp-webhook` (600/min, só POST; o GET de verificação da Meta fica livre) e `sync-call-records` (30/min, antes do Bearer); estourou → 429 + `Retry-After: 60`.
   - Prova: `supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts` (9 casos: 429 sem nenhum efeito e caminho liberado até o gate 401); 8 falham sem o fix.
   - Fora: o limite é por IP e Meta/Pub/Sub saem de poucos IPs; pico acima do limite atrasa (o provedor reenvia), não perde. Deploy em produção depende do merge + `deploy-functions.yml`.
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Limite em todo webhook
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3521) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3521

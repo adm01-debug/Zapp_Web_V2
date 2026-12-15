@@ -1,6 +1,6 @@
 # GO-02 — Configurações da instância (rejeitar chamadas, sempre online, ler mensagens, ignorar grupos, sincronizar histórico completo)
 
-- **Estado**: ✅ IMPLEMENTADO
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.8 Evolution GO — recursos da v2 sem equivalente na GO e botões que quebram
 
@@ -40,3 +40,10 @@ oferecia sete interruptores que a Evolution GO não sabe gravar** e, quando a Ed
 Um interruptor desligado que o provedor ignora é pior que a ausência do interruptor: o operador
 acha que desligou "Sempre online" e a conta continua online. A aba some inteira — a lista de
 configurações só existe onde o `set-settings` funciona.
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO

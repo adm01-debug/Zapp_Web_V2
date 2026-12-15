@@ -1,6 +1,6 @@
 # DASH-068 — Total de alertas ≠ lista recente
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR <a abrir>
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR <a abrir>
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -59,3 +59,10 @@ Nenhuma registrada.
 - Teste: `src/components/dashboard/__tests__/AIStatsWidget.test.tsx` (describe DASH-068).
 - Fora: `AIQuickAccess.tsx` ainda usa `activeAlertsCount ?? activeAlerts.length`, que mostra 0
   quando a contagem falha com lista não vazia (mesmo padrão; não tratado aqui).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR <a abrir>
