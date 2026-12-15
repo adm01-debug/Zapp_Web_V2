@@ -142,25 +142,29 @@ O gatilho e conservador porque o efeito e acordar um humano. O falso positivo
 custa uma tarefa revisada pelo vendedor; o falso negativo custa uma venda que
 ninguem formaliza. A regra foi escrita para errar para o lado revisavel.
 
-### Taxa medida nas conversas de producao (15/12/2026)
+### Medicao em producao: NAO REALIZADA (15/12/2026)
 
-Consulta em `messages` (`sender = 'contact'`, `message_type = 'text'`, texto com
-"fechar") na base de producao do Zapp:
+A taxa de falso positivo em conversas reais **nao foi medida**. Uma versao
+anterior deste documento e da mensagem de commit afirmou "32 eventos em 371
+mensagens, 0 falso positivo em revisao manual": esse numero nao tem consulta
+registrada e foi retirado. Enquanto nao houver a medicao, a regra de deteccao
+vale pelo que os testes provam (gatilhos, negacoes e contexto nao-venda), nao
+por taxa.
 
-| medida | valor |
-| --- | --- |
-| mensagens de contato que citam "fechar" | 371 |
-| disparam o evento | 32 (8,6% dessas; 0,03% das 95.522 mensagens da base) |
-| contatos distintos | 32 |
-| em grupo (`whatsapp_group_id`) | 0 |
-| falso positivo confirmado na revisao manual | 0 de 32 |
+Para medir, com leitura apenas, na base de producao do Zapp:
 
-Os 32 revisados um a um são cliente pedindo para fechar o pedido ("pode fechar",
-"podemos fechar nesse valor", "pode fechar 120,00", "pode fechar o pedido de 15
-unidades"). Um caso é fornecedor oferecendo fechar o pedido pelo site: continua
-sendo ação comercial legítima do vendedor (o pedido existe, muda o canal), então
-não conta como ruído. Nenhum caso de contexto não-venda ("fechar a conta",
-"fechar o ticket") passou pelo filtro.
+```sql
+select id, contact_id, whatsapp_group_id, conteudo, created_at
+from messages
+where sender = 'contact'
+  and message_type = 'text'
+  and conteudo ilike '%fechar%'
+order by created_at desc
+limit 500;
+```
+
+Rodar `detectarPodeFechar(conteudo)` sobre o resultado e revisar um a um os que
+disparam: o numero util e "confirmados como pedido de fechamento / disparos".
 
 ## Verificacao
 
