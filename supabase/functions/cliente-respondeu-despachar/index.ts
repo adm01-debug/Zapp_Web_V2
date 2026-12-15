@@ -11,13 +11,17 @@
  *     A linha nasce de um TRIGGER em `messages` quando `sender='contact'`, uma por
  *     sistema consumidor ativo — cobre Baileys e Cloud API (Meta) sem duplicar regra.
  *   - destinos: `public.cliente_respondeu_endpoints` (sistema, url, segredo no Vault).
- *     Nenhuma URL fica no codigo: ativar consumidor = inserir a linha.
+ *     Nenhuma URL fica no codigo: ativar consumidor = `POST ?acao=destino`
+ *     (`{sistema, url, segredo}`), que grava o segredo no Vault e faz upsert da linha.
  *   - este handler le o lote pendente, POSTA em cada destino e da baixa
  *     (`entregue` / `tentativas+1` / `esgotado` no teto de 5).
  *
  * CONTRATO v1 (o do mural): ids `zapp_mensagem_id`, `zapp_conversa_id` + opcionais
  * `zapp_conexao_id`, `singu_empresa_id`, `singu_contato_id`, `gifts_orcamento_id`;
  * dados `recebido_em`, `canal`; chave `resposta:{zapp_mensagem_id}`.
+ * O consumidor confere o segredo no header `x-internal-secret`, valida `x-zapp-evento` e
+ * `x-zapp-versao` e responde 2xx. O sistema da propria requisicao vai em `sistema`, para
+ * o receptor logar de quem veio sem consultar a tabela de destinos.
  * NUNCA sai texto da mensagem, telefone ou nome — o corpo e montado por
  * `montarEvento`, que so copia campos de id/metadado da linha da fila.
  *
@@ -90,6 +94,7 @@ export function montarEvento(p: Pendente): Record<string, unknown> {
   return {
     evento: "cliente.respondeu",
     versao: "1",
+    sistema: p.sistema,
     chave: `resposta:${p.zapp_mensagem_id}`,
     ocorrido_em: p.recebido_em,
     dados: {
@@ -355,6 +360,92 @@ async function limiteDaRequisicao(req: Request): Promise<number> {
   return LIMITE_PADRAO;
 }
 
+/**
+ * Corpo do cadastro de consumidor. Devolve `{ sistema, url, segredo }` ou a mensagem de
+ * recusa. PURA e exportada para o teste provar as recusas sem rede.
+ */
+export function validarDestino(
+  corpo: unknown,
+): { ok: true; destino: Destino } | { ok: false; erro: string } {
+  if (corpo === null || typeof corpo !== "object") {
+    return { ok: false, erro: "Corpo deve ser um objeto JSON." };
+  }
+  const c = corpo as Record<string, unknown>;
+  const sistema = typeof c.sistema === "string" ? c.sistema.trim() : "";
+  const url = typeof c.url === "string" ? c.url.trim() : "";
+  const segredo = typeof c.segredo === "string" ? c.segredo : "";
+  if (!/^[a-z][a-z0-9_-]{1,40}$/.test(sistema)) {
+    return {
+      ok: false,
+      erro: "sistema deve casar ^[a-z][a-z0-9_-]{1,40}$ (minimo 2 caracteres).",
+    };
+  }
+  if (!/^https:\/\//.test(url)) return { ok: false, erro: "url deve comecar com https://." };
+  if (segredo.length < 32) return { ok: false, erro: "segredo deve ter ao menos 32 caracteres." };
+  return {
+    ok: true,
+    destino: { sistema, url, segredo_vault_nome: `${sistema}_cliente_respondeu_secret` },
+  };
+}
+
+/**
+ * Ativa um consumidor do evento. Faz as duas escritas que a ativacao exigia a mao:
+ * guarda o segredo no Vault (nome derivado do sistema) e faz upsert em
+ * `cliente_respondeu_endpoints`. O segredo nunca volta na resposta.
+ */
+async function cadastrarDestino(req: Request): Promise<Response> {
+  let corpo: unknown;
+  try {
+    corpo = await req.json();
+  } catch {
+    return errorResponse("JSON invalido", 400, req);
+  }
+  const validado = validarDestino(corpo);
+  if (!validado.ok) return errorResponse(validado.erro, 400, req);
+  const { sistema, url, segredo_vault_nome } = validado.destino;
+  const segredo = (corpo as Record<string, unknown>).segredo as string;
+
+  try {
+    const gravado = await cadastrarDestinoNoBanco({ sistema, url, segredo_vault_nome, segredo });
+    return jsonResponse({ ok: true, ...gravado }, 200, req);
+  } catch (erro) {
+    return internalErrorResponse(erro, req);
+  }
+}
+
+export interface DestinoGravado {
+  sistema: string;
+  url: string;
+  ativo: boolean;
+  segredo_atualizado: boolean;
+}
+
+/** RPC `cadastrar_cliente_respondeu_destino` (migration 20261219140000): Vault + upsert. */
+async function cadastrarDestinoNoBanco(
+  p: { sistema: string; url: string; segredo_vault_nome: string; segredo: string },
+): Promise<DestinoGravado> {
+  const resp = await fetch(`${baseUrl()}/rest/v1/rpc/cadastrar_cliente_respondeu_destino`, {
+    method: "POST",
+    headers: { ...headersServico(), "Content-Type": "application/json" },
+    body: JSON.stringify({
+      p_sistema: p.sistema,
+      p_url: p.url,
+      p_segredo_vault_nome: p.segredo_vault_nome,
+      p_segredo: p.segredo,
+    }),
+  });
+  if (!resp.ok) {
+    throw new Error(`cadastrar destino: HTTP ${resp.status} ${await resp.text()}`);
+  }
+  const linha = (await resp.json()) as Record<string, unknown>;
+  return {
+    sistema: String(linha.sistema),
+    url: String(linha.url),
+    ativo: Boolean(linha.ativo),
+    segredo_atualizado: Boolean(linha.segredo_atualizado),
+  };
+}
+
 export async function handleClienteRespondeuDespachar(
   req: Request,
   deps: ClienteRespondeuDeps = {},
@@ -377,6 +468,11 @@ export async function handleClienteRespondeuDespachar(
   if (!autorizado) return errorResponse("Unauthorized", 401, req);
 
   if (req.method !== "POST") return errorResponse("Method not allowed", 405, req);
+
+  const url = new URL(req.url);
+  if (url.searchParams.get("acao") === "destino") {
+    return cadastrarDestino(req);
+  }
 
   const limite = await limiteDaRequisicao(req);
   try {
