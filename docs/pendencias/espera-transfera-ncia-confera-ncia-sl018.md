@@ -38,3 +38,6 @@ Decisão do dono + provedor
 
 - Lacuna herdada (fora das 100 etapas)
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Falta**: Decidir se entra no produto (reverificado 10/12/2026 — confirmado: zero hold/transfer/conferência de chamada SIP em toda a camada de telefonia, só mute/DTMF. `calls-access.test.ts:263` já marca `it.todo`. Decisão do dono: entra no roadmap, e o provedor SIP (Evolution GO) suporta REFER/attended transferé)  <!-- r4062 -->

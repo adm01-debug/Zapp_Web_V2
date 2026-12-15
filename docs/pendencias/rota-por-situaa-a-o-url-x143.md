@@ -52,3 +52,6 @@ Nenhuma registrada.
 
 - screenForStatus
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Prova de hoje**: screenForStatus existe em src/components/talkx/talkxRoute.ts:196-213 e já mapeia paused→'paused' e completed→'report' (não mais Andamento/Monitor). A rota por URL existe: parseTalkXScreenRoute (talkxRoute.ts:220), formatTalkXRoute/replaceTalkXRoute com history.replaceState (talkxRoute.ts:262-263) e o parâmetro éscreen= validado contra SCREENS (talkxRoute.ts:187). Está LIGADO: src/components/talkx/TalkXView.tsx:30 importa screenForStatus, :189 usa `parsedScreen.route.screen éé screenForStatus(campaign.status)` e :204-212 despacha para scheduled/running/paused/report. Teste cobrindo: src/components/talkx/__tests__/talkxRoute.test.ts:237-246.  <!-- r4062 -->

@@ -48,3 +48,28 @@ Nenhuma registrada.
 
 - CSF 12.1–12.2 ✅ (CSATSurveyDialog), README "CSAT (pesquisa de satisfação)"
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Aplicado em produção (12/12/2026)
+
+As duas migrations do ciclo estavam mergeadas na `main` mas **nunca aplicadas** no projeto oficial
+(`tnnnlkbymytvtqngbbqh`) — a produção parava em `20261209160000`. Aplicadas via MCP e registradas em
+`supabase_migrations.schema_migrations`:
+
+- `20261209031000_csat_enfileirar_e_despachar.sql` — trigger `trg_enqueue_csat_on_closure`, RPCs
+  `get_csat_dispatch_cron_secret` / `fn_enqueue_csat_on_closure` / `trigger_csat_dispatch`, cron
+  `csat-dispatch-tick` (1 min) e `csat-reply-capture-tick` (2 min).
+- `20261209170000_csat_nota_nao_reabre_conversa.sql` — a nota "1".."5" do CSAT não reabre a conversa.
+
+Verificado depois do apply: os 3 runs mais recentes do `csat-dispatch-tick` terminaram `succeeded`, e
+o tick **não chama a edge** enquanto `csat_auto_config` está vazio (nenhum disparo acidental). A edge
+`csat-dispatch` está publicada (HTTP 401 sem header de auth, não 404). `csat_auto_config` = 0 linhas,
+`csat_surveys` = 0 linhas.
+
+Falta só **ligar** a configuração (qualquer linha em `csat_auto_config` passa a enviar mensagem real ao
+cliente) e um ensaio com um contato de teste — decisão de negócio, não de código.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: IMPLEMENTADO (reverificado em produção em 12/12/2026) — só o liga/desliga é decisão do dono  <!-- r4080 -->
+- **Reverificado (12/12/2026)**: o ciclo ponta a ponta entrou no `main` — #3761 (`feat(csat): pesquisa de satisfação ponta a ponta (enfileirar, enviar e funil)`, mergeada em 2026-12-10T22:22:27Z) e #3782 (`fix(csat): nota 1 a 5 do cliente não reabre a conversa encerrada`, mergeada em 2026-12-10T10:06:13Z).  <!-- r4080 -->
+- [r4080]   Conferido no banco de **produção** (`tnnnlkbymytvtqngbbqh`, consultas de leitura em 12/12/2026): `cron.job` tem `csat-dispatch-tick` (`* * * * *`, `active = true`) e `csat-reply-capture-tick` (`*/2 * * * *`, `active = true`); as funções `claim_due_csat_surveys`, `fn_capture_csat_replies`, `fn_enqueue_csat_on_closure`, `trigger_csat_dispatch` e `get_csat_dispatch_cron_secret` existem; o trigger `trg_enqueue_csat_on_closure` está ligado (`tgenabled = 'O'`) em `conversation_closures`.
+- [r4080]   O que falta **não é código**: `csat_auto_config` está vazia e o trigger devolve `NEW` sem enfileirar quando não há linha habilitada (`fn_enqueue_csat_on_closure`, `IF NOT FOUND OR COALESCE(v_cfg.is_enabled, false) IS NOT TRUE`). Por isso `csat_surveys` está com 0 linhas: o funil está armado e desligado. Basta uma linha com `is_enabled = true`, `delay_minutes`, `message_template` e `whatsapp_connection_id` — decisão de custo/operação do dono (cada encerramento passa a disparar uma mensagem).
+- **Falta**: envio da pesquisa no encerramento + captura da nota no webhook  <!-- r4080 -->

@@ -38,3 +38,21 @@ Série histórica
 
 - KPIs com delta e barras
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- secao recuperada de r4073 (consolidacao 2026-12-19): ## Reverificação 12/12/2026 — entregue -->
+
+- **Mini-barras**: `GoalsDashboard.tsx` calcula `riskBars/progressBars/doneBars` com o % real de cada meta (sem série inventada).
+- **(1) Snapshot de período anterior** — `previousPeriodRange()` em `useGoalsDashboard.ts` devolve a janela imediatamente anterior do mesmo tamanho (ontem / semana passada / mês passado). A query `goals-previous` refaz as três contagens (mensagens enviadas, atendidos via `dashboard_kpi`, encerramentos via `conversation_closures`) nessa janela e `overallDelta` compara o progresso geral atual com o anterior **nos alvos atuais**, para medir evolução do trabalho e não mudança de régua. Período anterior zerado devolve `null` (a tela não mostra variação inventada).
+- **(2) Menu de ações (kebab)** — botão "Ações das metas" com: Configurar metas (abre o `GoalsConfigDialog`, que já contém o histórico), Exportar em CSV (arquivo `metas-<período>-<data>.csv` gerado a partir dos números da tela) e Copiar resumo (texto com período, realizado/alvo e situação).
+- **Testes**: `useGoalsDashboard.test.tsx` cobre delta +100% com período anterior pela metade e o caso sem base; `GoalsDashboard.test.tsx` cobre exportação (Blob `text/csv` + download) e cópia do resumo.
+
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: IMPLEMENTADO  <!-- r4073 -->
+- **Estado reportado pela auditoria** (12/10/2026): PARCIAL com `delta={null}, bars={null}`.  <!-- r4073 -->
+- **Falta reportada**: snapshot de período anterior; menu de ações.  <!-- r4073 -->
+## Reverificação 12/12/2026 — entregue  <!-- r4073 -->
+- [r4073] UI + hook de analytics (leitura)
+- [r4073] Ver `docs/pendencias/_regras-de-negocio.md`. Alvos vigentes vêm de `getGoalTarget` (DASH-056); alvo 0 fica fora da média (DASH-055).
+- KPIs com delta e barras — atendido.  <!-- r4073 -->
+- Integração de ponta a ponta (banco → hook → UI), sem regressão e sem perder dado.  <!-- r4073 -->

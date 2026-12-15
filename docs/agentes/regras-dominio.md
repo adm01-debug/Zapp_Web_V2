@@ -25,6 +25,20 @@ Ler quando mexer em Talk X/campanhas, contatos, convites de departamento ou no i
   `useContactsKpi(includeLegacy)` repete o filtro para KPI Total == aba "Todos".
 - Mudar o critério = mudar os três juntos: migration + `CONTACT_VISIBLE_PHONE_PATTERN` em
   `src/hooks/crm/contactsAggregates.ts` + `scripts/db-audit/contacts-legacy-visibility.test.sh`.
+- **Seis tipos canônicos, e só eles**: `cliente`, `fornecedor`, `transportadora`, `colaborador`,
+  `prestador_servico`, `parceiro` (`CONTACT_TYPES` em `src/utils/whatsappFileTypes.ts:285`). `Lead`,
+  `Sicoob Gifts` e `Outros` foram **extintos** pelas decisões D2/D4 do plano Contatos 100 — spec antiga
+  que ainda os cita está substituída; não reintroduzir tipo.
+- **Sicoob (decisão D2)**: a ponte Sicoob está desligada — trigger `notify_sicoob_on_reply` dropado
+  (`20260929380000`) e edges `sicoob-bridge*` órfãs. Não recriar canal, trigger, tipo de contato nem
+  webhook Sicoob; resposta ao cliente é pelo WhatsApp normal.
+- **Excluir contato = RPC `delete_contact(p_id)`** (ou `delete_contacts(p_ids[])` em lote), nunca `DELETE`
+  direto na tabela: a RPC faz soft delete (`contacts.deleted_at = now()`), checa `can_edit_contact` e
+  apaga as marcas do copiloto na mesma transação (LGPD, CV-115). Front chama em
+  `src/components/contacts/useContactsCRUD.ts:251`.
+- **Ícone e cor de cada tipo têm fonte única**: `src/components/contacts/contactTypeConfig.tsx`
+  (`CONFIG` por tipo, sempre token do `tokens.css`, nunca hex/HSL solto) e a ordem canônica em
+  `contactTypeOrder.ts`. Componente novo não duplica cor/ícone — importa daqui.
 
 ## Convites de departamento (Team Chat)
 
@@ -41,7 +55,9 @@ Ler quando mexer em Talk X/campanhas, contatos, convites de departamento ou no i
   fundo preto no light/alto-contraste.
 - Renomear rótulo ≠ renomear id: ids internos de aba (`orders`, `history`) ficam; quem renomear id
   precisa de `TAB_REDIRECTS` em `useInboxUIState.ts` (precedente `reminders → tasks`). Estatísticas de
-  contato não têm série histórica — não reintroduzir % de variação sem query real.
+  contato não têm série histórica própria: só mostre % de variação quando a janela anterior vier de
+  query real no banco (precedente `#1640`, SalesView/Journey) — nunca derive de série inexistente nem
+  hardcode o número. A lição antiga ("não reintroduzir %") virou falso-negativo depois de `#1640`.
 
 ## Assinatura de e-mail
 
@@ -51,3 +67,6 @@ Ler quando mexer em Talk X/campanhas, contatos, convites de departamento ou no i
   sanitizado com `sanitizeEmailHtml` antes de salvar. O compositor (`EmailComposer`) anexa a padrão ao final
   (separador `-- `) em e-mail novo, resposta e encaminhamento; não aplica sobre rascunho restaurado; o
   seletor "Assinatura" troca ou remove antes de enviar.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [main]   contato não têm série histórica — não reintroduzir % de variação sem query real.

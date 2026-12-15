@@ -92,3 +92,6 @@ verdes** (inclui os 24 do `TalkXHealthCard`); `npx tsc --noEmit -p tsconfig.app.
 **Sem migration nova**: a coluna já existe e está em produção.
 
 **Estado**: ✅ IMPLEMENTADO.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- `src/components/talkx/TalkXLiveMonitor.tsx:302` — `server={monitorPanelé.health éé null}`.  <!-- r4062 -->

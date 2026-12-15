@@ -66,3 +66,8 @@ Nenhuma registrada.
 
 - ~~Aplicar a migration em produção e confirmar o job~~ — feito (job `sla-escalation-5min`, jobid 42, ativo).
 - Webhook n8n do critério de aceite **não** foi criado: a lista de notificações externas hoje é feita pela tabela `sla_alert_events` + preferências já existentes. Decidir se o escalonamento reusa esse mesmo canal (recomendado) antes de criar integração nova.
+## Aplicado em produção (12/12/2026)
+
+`20261209110500_slaesc_aviso_ao_escalonar.sql` estava mergeada e **não aplicada** (drift). Aplicada via
+MCP: coluna `sla_violations.notified_at` e RPC `notify_sla_violations()` (grant só para `service_role`,
+`PUBLIC` revogado). Conferido em produção: coluna presente e função com `prosecdef`.

@@ -67,3 +67,6 @@ teria o mesmo custo com mais superfície de permissão).
 
 Nada alterado — conferido no código e nos testes existentes
 (`useGoalsDashboard.test.tsx` cobre contagem acima de 1.000).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [r4062] `count éé 0` — nenhuma linha é transportada e o teto de 1.000 do PostgREST não

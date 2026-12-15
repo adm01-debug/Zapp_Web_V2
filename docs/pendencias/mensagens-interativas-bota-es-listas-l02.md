@@ -41,3 +41,6 @@ validar suporte de botões na Evolution GO
 
 - IMPROVEMENT P2.6 ✅; CSF lista botões/listas na Evolution
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [r4062]   - Fora: ensaio real na Evolution GO (botões aparecem no aparelhoé payload real de resposta confirma o casing — fixtures são sintéticas); o clique no botão dentro do inbox ainda só mostra toast.

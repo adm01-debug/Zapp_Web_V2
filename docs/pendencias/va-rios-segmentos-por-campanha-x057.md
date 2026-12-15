@@ -67,3 +67,10 @@ de campanhas (`src/hooks/integrations/useTalkX.ts:284`) passou a pedir o embed
 `talkx_campaign_segments(segment_id, position)` e `comSegmentIdsDoEmbed` (`useTalkX.ts:128`) deriva a lista
 na ordem de `position`; `useCampaignEditor.ts:474` lê `campaign.segment_ids ?? ...`. Prova:
 `src/hooks/integrations/__tests__/useTalkX.segmentosDaCampanha.test.tsx`.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: é IMPLEMENTADO  <!-- r4062 -->
+## Entregue (05/12/2026) é conferido contra o codigo e provado  <!-- r4062 -->
+- [r4062]   `segment_id = primeiro` para leitores antigos é `20261009032420_x057b_rpc_segmentos.sql`.
+- [r4062] destinatarios e primeiro segmento por contato) é ambos 7/7 verdes.
+- [r4062] na ordem de `position`; `useCampaignEditor.ts:474` lê `campaign.segment_ids éé ...`. Prova:

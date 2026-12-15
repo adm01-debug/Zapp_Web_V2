@@ -38,3 +38,9 @@ Nenhuma registrada.
 
 - Baseline + aperto semanal
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: ENTREGUE  <!-- r4037 -->
+- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).  <!-- r4037 -->
+- **Nota**: item duplicado de 016. Pisos por arquivo/pasta em `vitest.config.ts:44-61` (comentário citando SL-123 na linha 47), entregues pela PR #1911.  <!-- r4037 -->
+- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.  <!-- r4037 -->

@@ -38,3 +38,8 @@ X143
 
 - Monitor como aba
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: Já PRONTO  <!-- r4062 -->
+- **Planejado**: Monitor como aba é **entregue** em 28/11/2026  <!-- r4062 -->
+- **Falta**: é  <!-- r4062 -->

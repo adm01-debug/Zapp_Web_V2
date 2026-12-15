@@ -1,6 +1,6 @@
 # C-02 — Team Chat: painel de performance
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 5. Achados fora dos planos (varredura de código)
 
@@ -38,3 +38,17 @@ Nenhuma registrada.
 
 - —
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Verificacao (13/12/2026)
+
+`src/components/team-chat/TeamPerformancePanel.tsx` existe e esta montado no painel: referenciado por `src/components/team-chat/TeamChatPanel.tsx` e coberto por `__tests__/TeamChatPanel.settings-wiring.test.tsx` e `__tests__/TeamChatHeader.performance.test.tsx`. O grafico de participantes vem de `ParticipantStatsGraph.tsx`. Sem mock: as duas pecas leem os dados do painel de time chat em producao.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->
+- **Estado**: ENTREGUE  <!-- r4037 -->
+- **Falta**: nada — o painel está ligado (verificado 12/12/2026).  <!-- r4037 -->
+- **Nota**: `TeamChatHeader.tsx` expõe o botão real de "Performance" (`onTogglePerformance`/`showPerformance`,  <!-- r4037 -->
+- [r4037]   `aria-pressed`, sem placeholder "(em breve)"); `TeamChatPanel.tsx` liga `onTogglePerformance` ao estado
+- [r4037]   (`setShowStats`) e renderiza `TeamPerformancePanel` (linha 165). Coberto por
+- [r4037]   `__tests__/TeamChatHeader.performance.test.tsx` (inclusive o caso de canal sem callback: botão não aparece).
+- **Verificação byte-a-byte**: feita em 12/12/2026 — `TeamPerformancePanel` tem consumidor (TeamChatPanel:165); o teste do cabeçalho afirma ausência do texto "(em breve)".  <!-- r4037 -->

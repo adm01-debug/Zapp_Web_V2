@@ -1,6 +1,6 @@
 # C-08 — Contagem de e-mails não lidos por contato
 
-- **Estado**: ✅ IMPLEMENTADO
+- **Estado**: ✅ ENTREGUE (13/12/2026 — verificado na main)
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 5. Achados fora dos planos (varredura de código)
 
@@ -15,7 +15,7 @@ Contagem de e-mails não lidos por contato.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: PLANO_EMAIL_ALERTAS U02 (área 04)
 - **Existe hoje** (evidência da auditoria): src/hooks/gmail/useContactUnreadEmails.ts só em teste
-- **Falta**: ligar ao badge do contato
+- **Falta**: nada — o badge existe e está ligado nas duas telas
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -48,3 +48,14 @@ o módulo de E-mail na conversa do contato (`abrirEmailDoContato`, L.226, `navig
 
 Prova: `npx vitest run src/components/inbox/__tests__/RealtimeInboxView.emailChip.test.tsx src/hooks/gmail`
 — **26/26 verdes** (contagem certa no chip, clique levando ao e-mail, e nenhum chip com 0 ou erro).
+
+## Verificação (13/12/2026)
+
+- `src/hooks/gmail/useContactUnreadEmails.ts` é consumido por `src/components/inbox/RealtimeInboxView.tsx:26,228`, que repassa a contagem ao chip `src/components/inbox/chat/EmailUnreadChip.tsx` via `ConversationTabs.tsx:145`;
+- segundo consumidor: `src/components/inbox/contact-details/ContactActionButtons.tsx:146-148`, badge `contact-email-unread-badge` (`:108`);
+- provas na suíte: `src/components/inbox/__tests__/RealtimeInboxView.emailChip.test.tsx` e `contact-details/__tests__/ContactActionButtons.email-a11y.test.tsx`.
+- O `Falta: ligar ao badge do contato` descrevia o estado de 12/10/2026; o badge foi ligado depois.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: ✅ IMPLEMENTADO  <!-- main -->
+- **Falta**: ligar ao badge do contato  <!-- main -->

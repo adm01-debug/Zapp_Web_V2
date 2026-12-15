@@ -1,6 +1,6 @@
 # GO-04 — Sincronizar histórico da conexão
 
-- **Estado**: DIVERGENTE
+- **Estado**: ✅ ENTREGUE (conferido no código em 13/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 05 · **Seção**: 3.8 Evolution GO — recursos da v2 sem equivalente na GO e botões que quebram
 
@@ -15,8 +15,13 @@ Sincronizar histórico da conexão.
 - **Estado reportado pela auditoria** (12/10/2026): DIVERGENTE.
 - **Planejado**: sync-all-messages → notSupported com HTTP 200 (supabase/functions/_shared/evolution-sync-actions.ts:158, 339-340)
 - **Existe hoje** (evidência da auditoria): Sim. "Sincronizar Histórico" (ConnectionCard.tsx:151-153)
-- **Falta**: —
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Falta**: nada no código — o comportamento é o esperado no provedor GO (histórico vem por webhook).
+- **Verificado em 13/12/2026**: `src/components/connections/ConnectionsView.tsx` `handleSyncHistory`
+  checa `data?.notSupported || data?.success === false` e mostra `toast.warning` explicando que o
+  provedor é Evolution GO, em vez do antigo "Sincronização concluída! 0 mensagens"; `historyNotSupported`
+  esconde a ação nos cartões. No backend, `goHistoryNotSupported` (`evolution-sync-actions.ts`) devolve
+  `{ success: false, notSupported: true, message }` — é o contrato que a UI consome. O raio de impacto
+  descrito no card (toast mentindo) não existe mais.
 
 ## Camadas afetadas
 
@@ -38,3 +43,8 @@ Nenhuma registrada.
 
 - sync-all-messages → notSupported com HTTP 200 (supabase/functions/_shared/evolution-sync-actions.ts:158, 339-340)
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: DIVERGENTE  <!-- main -->
+- **Falta**: —  <!-- main -->
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).  <!-- main -->

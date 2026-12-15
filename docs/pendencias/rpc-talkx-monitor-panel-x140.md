@@ -52,3 +52,7 @@ Nenhuma registrada.
 
 - KPIs, séries, saúde do worker
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Lacuna que o documento declarava**: é (Existe hoje: Nada)  <!-- r4062 -->
+- **Falta**: é  <!-- r4062 -->

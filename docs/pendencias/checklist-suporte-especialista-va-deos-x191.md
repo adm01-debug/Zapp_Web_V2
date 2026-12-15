@@ -63,3 +63,8 @@ N40 + gravação dos vídeos
   quebra a tela).
 - `TalkXHelp.tsx` (diálogo antigo, fora do ciclo de vida desde a X189) foi mantido
   e passou a usar o mesmo fetcher ? a tela roteada é quem entrega o recurso.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+## Entrega (13/12/2026) é leitura de artigo e ranking da grade  <!-- r4062 -->
+- `help/talkxTopTopics.ts` (novo): fonte única do ranking é `fetchTalkXTopTopics`,  <!-- r4062 -->
+- [r4062]   e passou a usar o mesmo fetcher é a tela roteada é quem entrega o recurso.

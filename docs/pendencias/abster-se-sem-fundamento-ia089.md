@@ -28,6 +28,8 @@ Abster-se sem fundamento.
 - PR #3486 mergeou em main (`merge_commit b5060e067`, `git merge-base --is-ancestor` = true).
 - Substância: `supabase/functions/chatbot-l1/index.ts` devolve `{handled:false}` quando não há fundamento, com `index.test.ts` cobrindo o caminho.
 
+- **Nota**: PR #3486 mergeada (`b5060e067ce0`, `merged=true`), commit ancestral de `origin/main`; o caminho `{ handled: false, ... }` do agente está em `supabase/functions/ai-assistant/index.ts`.
+
 ## Camadas afetadas
 
 banco, UI
@@ -48,3 +50,15 @@ Nenhuma registrada.
 
 - Distinguir ausência de dado e falha
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Fechamento (13/12/2026)
+
+Confirmado em `supabase/functions/chatbot-l1/index.ts`: `abstainNoGrounding` (linha 380) separa
+falha de busca (`reason:'kb_unavailable'`, sem chamar a IA) de base sem artigo relevante
+(`reason:'no_kb_match'`); o fallback dos 5 artigos publicados não existe mais. Nada pendente.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [r4062]   - Consulta da base: a RPC `search_knowledge_base` usa `websearch_to_tsquery` (AND de todas as palavras) — com o fallback removido, "Oi, qual o prazo de entrega para São Pauloé" não achava o artigo e o bot se absteria quase sempre. A edge (`buildKbSearchQuery`) agora envia só os termos significativos (minúsculas, sem pontuação, sem saudação/palavra de função PT-BR, ≥3 letras, até 12) unidos por ` or ` → `'praz' | 'entreg' | 'paul'` (conferido só-leitura em produção). Mensagem sem termo (ex.: "Oi, bom dia") não chama a RPC.
+- **Estado**: ENTREGUE (verificado no código em 13/12/2026)  <!-- r4080 -->
+- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).  <!-- r4080 -->
+- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.  <!-- r4080 -->

@@ -27,6 +27,8 @@ Buscar histórico do período no servidor.
 - Substância: `src/components/inbox/ai-tools/periodCutoff.ts`, `src/components/inbox/AIConversationAssistant.tsx:72` (o servidor é quem lê o histórico do período).
 - `npx vitest run src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx` → 8/8 pass, incluindo o `describe` "histórico do período no servidor (IA-062)" (15/12/2026).
 
+- **Nota**: PR #3493 mergeada (`676f3154bfdd`, `merged=true`), commit ancestral de `origin/main`.
+
 ## Camadas afetadas
 
 banco
@@ -47,3 +49,15 @@ Nenhuma registrada.
 
 - Mensagens do período resolvidas no servidor com paginação
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Fechamento (13/12/2026)
+
+Confirmado no código atual: `_shared/ai-conversation-pipeline.ts:82-89` (`resolvePeriodSince`,
+marcado IA-062) e `loadPeriodMessages` paginado por RLS; `ai-conversation-analysis/index.ts:49`
+usa o recorte do servidor; `AIConversationAssistant.tsx:123` envia só `periodStart`/`periodDays`.
+Nada pendente neste item.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: ENTREGUE (verificado no código em 13/12/2026)  <!-- r4080 -->
+- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).  <!-- r4080 -->
+- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.  <!-- r4080 -->

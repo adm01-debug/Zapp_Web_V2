@@ -1,6 +1,6 @@
 # E-09 — Consolidar EmptyState em 1 componente
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 3.10 Engenharia (100 etapas Cline, REFACTORING_REPORT, ADRs, audit_report)
 
@@ -38,3 +38,10 @@ Nenhuma registrada.
 
 - ADR-005; REFACTORING #4
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Verificacao (13/12/2026)
+
+`src/components/ui/empty-state.tsx` e o componente unico: `grep -rln "EmptyState" src/ --include=*.tsx` fora de testes encontra 53 arquivos consumidores, todos usando o mesmo componente (nao ha variantes paralelas de estado vazio).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: PARCIAL  <!-- main -->

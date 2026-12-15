@@ -58,3 +58,9 @@ sai para o provedor em `_shared/ai-generate.ts` (`redactAiMessages`) e no `ai-pr
 
 Prova: `supabase/functions/ai-suggest-reply/index.test.ts` (bloco IA-019) ? handler real, banco e
 provedor falsos: 23/23 casos verdes (`deno test`).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: é IMPLEMENTADO  <!-- r4062 -->
+- [r4062] é a decisao de QUAL fonte de contexto entrava no prompt é foi entregue aqui:
+- [r4062]   serve de marca de privacidade é na tela ele significa "fixada no topo" (`ContactNotes.tsx:29`).
+- [r4062] Prova: `supabase/functions/ai-suggest-reply/index.test.ts` (bloco IA-019) é handler real, banco e

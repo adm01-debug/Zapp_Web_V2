@@ -72,3 +72,17 @@ Nenhuma registrada.
 
 - (plano Team Chat — área 03)
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- secao recuperada de r4034 (consolidacao 2026-12-19): ## Implementação — 13/12/2026 -->
+
+- **Gap da auditoria (12/10)**: 10 RPCs de Team Chat com "0 referências em src/"; a busca era feita só nas mensagens já carregadas (`TeamChatPanel.tsx:106-115`), então mensagem antiga nunca era achada.
+- **Hoje, os 10 têm consumidor de front**: `get_team_inbox` e `get_team_messages_page` em `src/hooks/team-chat/useTeamMessages.ts:72` e `teamChatTypes.ts:18-20`; `search_team_messages` em `src/components/team-chat/useTeamChatPanel.ts:323`; `toggle_team_reaction`, `mark_team_conversation_read`, `leave_team_group`, `remove_team_member`, `set_team_member_pref`, `set_team_member_role` e `transfer_team_conversation_department` — 1 chamada cada em `src/` fora de `types.ts` (contagem de 13/12/2026).
+- **Testes que provam**: `src/components/team-chat/__tests__/useTeamChatPanel.search.test.tsx`, `useTeamChatPanel.search-antigas.test.tsx:144` e `team-chat-exhaustive-audit.test.ts:262-263`.
+- **Dívida registrada, não apagada**: `src/hooks/team-chat/useTeamMessageSearch.ts` é um hook de busca pronto que nenhum componente consome (o painel chama a RPC inline). Não foi removido — é trabalho parcial de outro agente. A unificação (painel passando a usar o hook) fica como item de refactor, não como gap funcional.
+
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Estado**: ENTREGUE em 13/12/2026  <!-- r4034 -->
+- **Falta**: migrar o front ou dropar  <!-- r4034 -->
+## Implementação — 13/12/2026  <!-- r4034 -->
+- [r4062] painel: `row.snippet éé row.content`. Base sem a migration aplicada devolve

@@ -38,3 +38,6 @@ CI
 
 - Verde na main
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- **Falta**: Nada — reverificado em 10/12/2026 (resistiu a refutacao adversarial): e2e/talkx.spec.ts:213-280 — teste "wizard advances to step 2 (Mensagem) after filling step 1" existe e verifica step via URL (éstep=2) e troca de corpo (StepMessage), não só o label do stepper. Workflow "E2E logado" (que roda talkx.spec.ts nos projects firefox-talkx/webkit-talkx…  <!-- r4062 -->

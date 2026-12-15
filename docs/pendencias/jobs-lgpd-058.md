@@ -76,3 +76,6 @@ mantém `jobs=3`.
 **Conferido em produção (14/12/2026):** as três rotinas de expurgo estão em `pg_proc` —
 `ai_rate_limit_purge`, `purge_talkx_expired_data` e `purge_voice_command_logs`. A DDL da regra 8 já
 foi aplicada; a pendência de migration deste card era falsa.
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [r4062] Levantamento (função → agendadaé):

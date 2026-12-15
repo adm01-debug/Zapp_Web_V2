@@ -57,3 +57,9 @@ antes de chamar o provedor. O que faltava não era código, era o bucket ? criad
 **Verificado**: `deno test` em `supabase/functions/talkx-send/index.test.ts` ? 69 passaram, 0 falharam,
 com 9 casos X062 (travessia, `\`, segmento vazio, URL completa, falha do Storage elevando 502 sem POST
 ao provedor, e o documento chegando com URL assinada + nome).
+
+<!-- Linhas exclusivas de versoes anteriores, recuperadas de forma que nenhuma fique fora da main (consolidacao 2026-12-19). -->
+- [r4062] antes de chamar o provedor. O que faltava não era código, era o bucket é criado em X061
+- [r4062]   `talkx-media/<caminho>` e recusa `..`, `\`, `\0` e segmento vazio é caminho inseguro nunca vira
+- [r4062]   é assinada (300 s); a falha de assinatura **sobe** é nunca se envia a URL crua de um objeto privado.
+**Verificado**: `deno test` em `supabase/functions/talkx-send/index.test.ts` é 69 passaram, 0 falharam,  <!-- r4062 -->
