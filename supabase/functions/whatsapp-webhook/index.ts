@@ -267,13 +267,23 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
                 };
                 const aviso = avisarFormalizacao(sinal)
                   .then((resultado) => {
-                    if (resultado.status === "falhou" || resultado.status === "desligado") {
-                      log.warn("pode-fechar: formalizacao nao avisada", {
+                    if (resultado.status === "falhou" || resultado.status === "sem_segredo") {
+                      // A dead-letter e o registro visivel para a operacao; o log aqui
+                      // existe para o caso raro de a propria dead-letter falhar.
+                      log.warn("pode-fechar: evento nao enfileirado", {
                         gatilho,
                         externalId: message.id,
                         status: resultado.status,
-                        http: resultado.http ?? null,
+                        eventId: resultado.eventId ?? null,
+                        visivelNaDeadLetter: resultado.visivel ?? false,
                         motivo: resultado.motivo ?? null,
+                      });
+                    } else {
+                      log.info("pode-fechar: evento na outbox de eventos", {
+                        gatilho,
+                        externalId: message.id,
+                        status: resultado.status,
+                        eventId: resultado.eventId ?? null,
                       });
                     }
                   })
