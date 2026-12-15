@@ -1,6 +1,6 @@
 # X176 — RPCs de leitura da supressão
 
-- **Estado**: ✅ IMPLEMENTADO
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.15 Talk X — Fase 14 · Supressão e Analytics (X176–X188: 0 concluídos)
 
@@ -62,3 +62,10 @@ na busca), `.paginacao.test.tsx` (total 1500 do servidor e offset na página 2),
 do rail e do histórico), `.phoneOnly.test.tsx` e `.search.test.tsx`. `tsc --noEmit` sem erros.
 
 Pendente: a migration entra em produção pela PR #3632 (regra 8).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO

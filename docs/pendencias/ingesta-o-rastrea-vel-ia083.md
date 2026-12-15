@@ -1,6 +1,6 @@
 # IA-083 — Ingestão rastreável
 
-- **Estado**: ✅ IMPLEMENTADO
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -53,3 +53,10 @@ Nenhuma registrada.
 **Formato PDF/DOCX — não implementado de propósito.** O próprio módulo declara a regra 2: *"formato sem extrator local NÃO vira artigo — a tela diz isso"*. Extrair PDF exige dependência binária (pdfjs/deno-dom) rodando em edge, com custo e risco de memória; hoje o arquivo fica `unsupported` e a UI avisa. Fica registrado como evolução, não como pendência escondida.
 
 **Validação**: Postgres 17 descartável — migration aplica, **é idempotente**, unique `(article_id, chunk_index)` e check `char_end > char_start` recusam linha errada, `ON DELETE CASCADE` limpa os trechos. `deno test _shared` → **1110 passed**. `deno check` do handler RC=0. `ai-kb-ingest-chunks.test.ts` cobre hash (vetor SHA-256 `abc`), cobertura sem buraco entre trechos e sobreposição exata.
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO

@@ -1,6 +1,7 @@
 # T75 — Motion sob reduced-motion
 
 - **Estado**: PARCIAL
+- **Em andamento**: PR #3940 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 03 · **Seção**: 3.1 Telefonia — plano vivo T01–T100 (+ itens operacionais)
 
