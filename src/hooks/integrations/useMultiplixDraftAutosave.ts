@@ -54,18 +54,6 @@ export interface UseMultiplixDraftAutosaveResult {
   error: string | null;
 }
 
-interface EstadoAtual {
-  draftId: string | null;
-  name: string;
-  text: string;
-  whatsappConnectionId: string | null;
-  blockId: string | null;
-  enabled: boolean;
-  maxChars: number | undefined;
-  assinatura: string;
-  assinaturaSalva: string;
-}
-
 export function useMultiplixDraftAutosave({
   draftId,
   name,
@@ -99,38 +87,31 @@ export function useMultiplixDraftAutosave({
   }
   const assinaturaSalva = baseline?.draftId === draftId ? baseline.key : assinaturaConteudo;
 
-  // O que está na tela AGORA. Fica em ref para o listener de `visibilitychange`
-  // (registrado uma vez) e o timer sempre lerem o estado do render corrente.
-  const estadoAtualRef = useRef<EstadoAtual>({
-    draftId, name, text, whatsappConnectionId, blockId, enabled, maxChars, assinatura: assinaturaConteudo, assinaturaSalva,
-  });
-  estadoAtualRef.current = {
-    draftId, name, text, whatsappConnectionId, blockId, enabled, maxChars, assinatura: assinaturaConteudo, assinaturaSalva,
-  };
-
+  // `useStableCallback` guarda a versão do render corrente numa ref: o timer e o
+  // listener de `visibilitychange` (registrados uma vez) sempre executam o
+  // `gravar` mais recente, sem precisar re-registrar a cada tecla.
   const gravar = useStableCallback(async () => {
-    const atual = estadoAtualRef.current;
-    if (!atual.draftId || !atual.enabled) return;
-    if (atual.assinatura === atual.assinaturaSalva) return;
+    if (!draftId || !enabled) return;
+    if (assinaturaConteudo === assinaturaSalva) return;
     if (salvandoRef.current) return;
 
-    const texto = atual.text.trim();
+    const texto = text.trim();
     // Rascunho inválido não sobrescreve o que está salvo no servidor.
-    if (texto.length === 0 || atual.name.trim().length === 0) return;
-    if (atual.maxChars !== undefined && atual.text.length > atual.maxChars) return;
+    if (texto.length === 0 || name.trim().length === 0) return;
+    if (maxChars !== undefined && text.length > maxChars) return;
 
     salvandoRef.current = true;
     setStatus('saving');
     setError(null);
     try {
-      await updateMultiplixDraft(atual.draftId, {
-        name: atual.name.trim(),
+      await updateMultiplixDraft(draftId, {
+        name: name.trim(),
         messageTemplate: texto,
-        whatsappConnectionId: atual.whatsappConnectionId,
+        whatsappConnectionId,
       });
-      const novoBloco = await upsertMultiplixTextBlock({ dispatchId: atual.draftId, text: texto, blockId: atual.blockId });
+      const novoBloco = await upsertMultiplixTextBlock({ dispatchId: draftId, text: texto, blockId });
       notificarBlocoSalvo(novoBloco);
-      setBaseline({ draftId: atual.draftId, key: atual.assinatura });
+      setBaseline({ draftId, key: assinaturaConteudo });
       setStatus('saved');
       notificarSalvo();
     } catch (e) {
