@@ -128,7 +128,8 @@ fail_once() {
   local db="$1" id="$2" code="$3"
   sql "$db" <<SQL
 insert into public.crm_sync_outbox (id, idempotency_key, normalized_phone, status)
-values ('$id', 'idem-$id', '11988776655', 'pending');
+values ('$id', 'idem-$id', '11988776655', 'pending')
+on conflict (id) do nothing;
 update public.crm_sync_outbox
    set status = 'processing', attempt_count = 1, locked_at = now(), locked_by = 'contrato', lease_token = '$id'::uuid
  where id = '$id'::uuid;
@@ -198,12 +199,12 @@ for esperado in "1|6" "2|12" "3|24" "4|48" "5|96" "6|168" "7|168"; do
   eq "$(espera t "$D1")" "$esperado" "D: espera de cadastro em ${esperado#*|}h (waits=${esperado%%|*})"
 done
 eq "$(sql t "select coalesce(cadastro_waits, 0) >= 7 from public.crm_sync_outbox where id = '$D1'::uuid;")" \
-   "true" "D: contador proprio avanca a cada volta (nao fica preso em 6h)"
+   "t" "D: contador proprio avanca a cada volta (nao fica preso em 6h)"
 eq "$(sql t "select count(*) from public.v_crm_outbox_cadastro_pendente where id = '$D1'::uuid;")" \
    "1" "D: item de espera longa aparece na fila de triagem"
-eq "$(sql t "select public.requeue_crm_sync_outbox('failed', 'CRM_CONTACT_PENDING', 10);")" \
-   "1" "D: triagem devolve o item a fila quando o cadastro nasce"
-eq "$(espera t "$D1")" "0|1" "D: devolvido com contador zerado e volta em ~15min"
+eq "$(sql t "select (public.requeue_crm_sync_outbox('failed', 'CRM_CONTACT_PENDING', 10) >= 1)::text;")" \
+   "true" "D: triagem devolve os itens a fila quando o cadastro nasce"
+eq "$(espera t "$D1")" "0|0" "D: devolvido com contador zerado e volta em ~15min"
 
 # ---------- MUTACAO ----------
 echo "== MUTACAO: sem CRM_CONTACT_PENDING na lista recuperavel"

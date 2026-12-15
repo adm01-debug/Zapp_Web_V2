@@ -152,6 +152,47 @@ docker exec -i "$container" psql -U postgres -d t2 -q -v ON_ERROR_STOP=1 < "$mig
 eq "$(psql_q t2 -c "select count(*) from pg_constraint where contype='c' and pg_get_constraintdef(oid) like '%project%'" | tr -d ' ')" "0" "BLOCO C: CHECK substituida (nao convivem)"
 eq "$(psql_q t2 -c "select count(*) from pg_constraint where contype='f' and pg_get_constraintdef(oid) like '%external_projects%'" | tr -d ' ')" "3" "BLOCO C: FK no lugar da CHECK"
 
+# --- BLOCO D: chave por sistema (20261218140000) --------------------------------
+keys="$repo_root/supabase/migrations/20261218140000_external_project_keys.sql"
+[[ -f "$keys" ]] || fail "migration de chaves ausente: $keys"
+grep -q "api_key_hash" "$keys" && pass "D: chave guardada como hash" || fail "D: coluna de hash ausente"
+if grep -q "api_key\b.*text" "$keys"; then fail "D: guarda a chave em claro"; fi
+pass "D: nenhuma coluna com a chave em claro"
+
+docker exec -i "$container" psql -U postgres -d t -q -v ON_ERROR_STOP=1 < "$keys" >/dev/null
+pass "D: chave por sistema aplicada"
+docker exec -i "$container" psql -U postgres -d t -q -v ON_ERROR_STOP=1 < "$keys" >/dev/null
+pass "D: reaplicado (idempotente)"
+
+eq "$(psql_q t -c "select relrowsecurity::text from pg_class where oid='public.external_project_keys'::regclass" | tr -d ' ')" \
+   "true" "D: RLS ligada na tabela de chaves"
+eq "$(psql_q t -c "select count(*) from pg_policies where schemaname='public' and policyname like 'external_project_keys\_%'" | tr -d ' ')" \
+   "1" "D: uma policy de leitura, sem duplicata no reapply"
+eq "$(psql_q t -c "select has_table_privilege('authenticated','public.external_project_keys','select')::text" | tr -d ' ')" \
+   "true" "D: authenticated le o cadastro de chaves"
+eq "$(psql_q t -c "select has_table_privilege('anon','public.external_project_keys','select')::text" | tr -d ' ')" \
+   "false" "D: anon nao le chave"
+
+chave=$(printf 'a%.0s' $(seq 1 64))
+docker exec -i "$container" psql -U postgres -d t -q -v ON_ERROR_STOP=1 \
+  -c "insert into public.external_project_keys (project, api_key_hash) values ('promo_gifts', '$chave')" >/dev/null
+pass "D: chave do Gifts cadastrada"
+if docker exec -i "$container" psql -U postgres -d t -q -c \
+   "insert into public.external_project_keys (project, api_key_hash) values ('promo_supply', '$chave')" >/dev/null 2>&1; then
+  fail "D: a mesma chave foi aceita por dois sistemas"
+fi
+pass "D: hash unico - uma chave nao vale para dois sistemas"
+if docker exec -i "$container" psql -U postgres -d t -q -c \
+   "insert into public.external_project_keys (project, api_key_hash) values ('promo_zapp', 'nao-e-hash')" >/dev/null 2>&1; then
+  fail "D: hash fora do formato sha256 foi aceito"
+fi
+pass "D: hash fora do formato sha256 recusado"
+if docker exec -i "$container" psql -U postgres -d t -q -c \
+   "insert into public.external_project_keys (project, api_key_hash) values ('sistema_fantasma', '$(printf 'b%.0s' $(seq 1 64))')" >/dev/null 2>&1; then
+  fail "D: sistema fora do cadastro ganhou chave"
+fi
+pass "D: chave so para sistema cadastrado (FK)"
+
 # --- MUTACAO -------------------------------------------------------------------
 # A migration existe por dois motivos: tirar o CHECK de 3 valores e ligar a FK ao
 # cadastro. A mutacao mata o DROP do CHECK (o resto fica igual), entao a FK

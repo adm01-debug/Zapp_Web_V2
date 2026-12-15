@@ -377,6 +377,9 @@ async function handleRequest(req: Request): Promise<Response> {
     if (action === "sync_collaborators") return await syncCollaborators(payload, identity, supabase, req);
     if (action === "upsert_group") return await upsertGroup(payload, identity, supabase, req);
     if (action === "list") return await listIdentities(payload, identity, supabase, req);
+    if (action === "upsert_project_key") {
+      return await upsertProjectKey(payload, identity, supabase, req);
+    }
     if (action !== "send") return errorResponse(`action desconhecida: ${action}`, 400, req);
     return await handleSend(payload, {
       supabase,
@@ -1072,6 +1075,52 @@ const MAX_MIRROR_ROWS = 200;
  * Unica porta de escrita do colaborador: espelho do DP. Nao existe cadastro
  * manual no Zapp (o dono do dado e o DP), por isso a acao nao aceita `project`.
  */
+const CHAVE_SISTEMA_BYTES = 32;
+
+/** Chave de sistema: 32 bytes aleatorios em hex (256 bits). */
+export function newSystemKey(): string {
+  const bytes = new Uint8Array(CHAVE_SISTEMA_BYTES);
+  crypto.getRandomValues(bytes);
+  return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * Provisiona/rotaciona a chave de um sistema. So a chave do canal (legada) faz
+ * isso: chave de sistema nao cria chave de outro. A chave em claro aparece UMA
+ * vez, na resposta; depois o banco so tem o hash.
+ */
+async function upsertProjectKey(
+  payload: SendPayload,
+  identity: SystemIdentity,
+  supabase: SupabaseClient,
+  req: Request,
+): Promise<Response> {
+  if (!identity.legacy) {
+    return errorResponse("apenas a chave do canal provisiona sistemas", 403, req);
+  }
+  const record = payload as Record<string, unknown>;
+  const project = asString(record.project, 40);
+  if (project === null) return errorResponse("project obrigatorio", 400, req);
+  const catalogo = await loadProjectCatalog(supabase);
+  if (!catalogo.has(project)) return errorResponse("project invalido", 400, req);
+
+  const chave = newSystemKey();
+  const { error } = await supabase.from("external_project_keys").upsert({
+    project,
+    api_key_hash: await sha256Hex(chave),
+    active: true,
+    note: asString(record.note, 160),
+    updated_at: new Date().toISOString(),
+  }, { onConflict: "project" });
+  if (error) return errorResponse(`nao foi possivel gravar a chave: ${error.message}`, 400, req);
+  return jsonResponse({
+    ok: true,
+    project,
+    key: chave,
+    aviso: "guarde agora: o banco so tem o hash; chamar de novo rotaciona e invalida esta",
+  }, 200, req);
+}
+
 /** Sistema dono do espelho de colaboradores: so ele escreve (bloqueio 4). */
 const DP_SYSTEM = "departamento_pessoal";
 
