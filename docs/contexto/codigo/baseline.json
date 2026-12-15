@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8a635d6d93c38ea1f43605af59c2a4f9b7175ed6",
+  "commit": "01b502529612e254fe2afc78eab8aa92545c8ff7",
   "branch": "main",
-  "data_commit": "2026-12-15T07:43:55Z",
+  "data_commit": "2026-12-15T09:27:54Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "01b50252",
+    "data": "2026-12-15",
+    "assunto": "docs(ledger): uniao sem perda das 15 PRs de ledger em conflito (#4101)"
+   },
    {
     "sha": "8a635d6d",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "4d7d93cb",
     "data": "2026-12-13",
     "assunto": "feat(contatos): lixeira de 30 dias com restaurar e apagar de vez (CT-086/CT-087) (#3948)"
-   },
-   {
-    "sha": "5d888a62",
-    "data": "2026-12-13",
-    "assunto": "refactor(team-chat): busca do servidor passa a ter uma fonte so (C-04) (#3933)"
    }
   ],
-  "arquivos_mudados_7d": 1386,
+  "arquivos_mudados_7d": 1628,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -203,18 +203,18 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 25
    },
    {
-    "arquivo": "ESTADO.md",
-    "mudancas": 23
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 24
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
+    "arquivo": "ESTADO.md",
     "mudancas": 23
    },
    {
@@ -266,10 +266,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 7
    },
@@ -294,7 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "playwright.config.ts",
+    "arquivo": "docs/agentes/vercel-deploy.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/pendencias/alerta-da-sua-te-logada-e83.md",
     "mudancas": 6
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15437,
+  "arquivos_total": 15444,
   "arquivos_codigo": 5610,
   "linhas_codigo": 1028851,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 3099,
   "workflows": 26,
   "scripts": 472,
-  "docs_md": 4021
+  "docs_md": 4028
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

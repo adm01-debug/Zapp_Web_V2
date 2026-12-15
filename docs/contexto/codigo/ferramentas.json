@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (4949)",
-   "Markdown (4021)",
+   "Markdown (4028)",
    "SQL (3182)",
    "JSON (1942)",
    "JavaScript (540)",
@@ -1515,7 +1515,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/pendencias",
-   "arquivos_md": 1096
+   "arquivos_md": 1101
   },
   {
    "pasta": "docs/_arquivo",
@@ -1527,7 +1527,7 @@
   },
   {
    "pasta": "docs/audits",
-   "arquivos_md": 200
+   "arquivos_md": 201
   },
   {
    "pasta": "docs/reconciliation",
@@ -1614,6 +1614,10 @@
    "arquivos_md": 2
   },
   {
+   "pasta": "docs/crm-integration",
+   "arquivos_md": 2
+  },
+  {
    "pasta": "docs/dashboard",
    "arquivos_md": 2
   },
@@ -1628,10 +1632,6 @@
   {
    "pasta": "docs/team-chat",
    "arquivos_md": 2
-  },
-  {
-   "pasta": "docs/crm-integration",
-   "arquivos_md": 1
   },
   {
    "pasta": "docs/design-system",
