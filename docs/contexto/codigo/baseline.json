@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "584d8a8fbb352db0983ba2c434c8359d854c7074",
+  "commit": "d7675dc19eb2258dc3e1fd793396314220e5c2a7",
   "branch": "main",
-  "data_commit": "2026-12-15T08:05:47-03:00",
+  "data_commit": "2026-12-15T08:24:45-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d7675dc1",
+    "data": "2026-12-15",
+    "assunto": "test(db-guard): prova em banco a lixeira de contatos com o expurgo desligado (CT-086) (#4117)"
+   },
    {
     "sha": "584d8a8f",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "c99ee033",
     "data": "2026-12-13",
     "assunto": "feat(journey): aba Journey mostra foto e nome real de quem agiu (S063) (#3907)"
-   },
-   {
-    "sha": "15c02820",
-    "data": "2026-12-13",
-    "assunto": "feat(copilot): liga kit por ocasião e gatilho de mockup no input do chat (CV-089/CV-090) (#3906)"
    }
   ],
-  "arquivos_mudados_7d": 1630,
+  "arquivos_mudados_7d": 1631,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15446,
+  "arquivos_total": 15447,
   "arquivos_codigo": 5611,
   "linhas_codigo": 1028862,
   "rotas": 21,
@@ -330,7 +330,7 @@
   "cron_jobs": 52,
   "testes": 3100,
   "workflows": 26,
-  "scripts": 472,
+  "scripts": 473,
   "docs_md": 4028
  },
  "por_pasta": {

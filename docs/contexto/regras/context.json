@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "584d8a8fbb352db0983ba2c434c8359d854c7074",
+  "sha": "d7675dc19eb2258dc3e1fd793396314220e5c2a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-15 11:07 UTC",
-  "files_total": 15295,
+  "generated_at": "2026-12-15 11:26 UTC",
+  "files_total": 15296,
   "code_files": 8767,
   "code_lines": 1324574
  },
@@ -465718,10 +465718,21 @@
   }
  },
  "git": {
-  "sha": "584d8a8fbb352db0983ba2c434c8359d854c7074",
+  "sha": "d7675dc19eb2258dc3e1fd793396314220e5c2a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d7675dc1",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "test(db-guard): prova em banco a lixeira de contatos com o expurgo desligado (CT-086) (#4117)",
+    "files": [
+     ".github/workflows/db-guard.yml",
+     "scripts/automation.config.json",
+     "scripts/db-audit/ct086-contact-trash.test.sh"
+    ]
+   },
    {
     "sha": "584d8a8f",
     "date": "2026-12-15",
@@ -466576,29 +466587,6 @@
      "docs/pendencias/e2e-quick-controls-volume-spec-ts-b1a-b5-q05.md",
      "docs/pendencias/e2e-quick-controls-volume-spec-ts-b1a-b5-s46.md"
     ]
-   },
-   {
-    "sha": "ec45c846",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47) (#3846)",
-    "files": [
-     "docs/pendencias/mena-a-es-com-notificaa-a-o-f86.md",
-     "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
-     "docs/pendencias/set-profile-department-request-department-access-f47.md",
-     "src/components/inbox/chat/ChatInputArea.tsx",
-     "src/components/inbox/chat/MentionAutocomplete.tsx",
-     "src/components/inbox/chat/__tests__/MentionAutocomplete.tc79.test.tsx",
-     "src/components/inbox/chat/__tests__/MentionAutocomplete.test.tsx",
-     "src/components/inbox/chat/mentions.ts",
-     "src/components/team-chat/TeamChatInputArea.tsx",
-     "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
-     "src/components/team-chat/useTeamChatPanel.ts",
-     "src/hooks/team-chat/__tests__/useSendTeamMessage.tc79.test.tsx",
-     "src/hooks/team-chat/useTeamChatMutations.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -466619,12 +466607,8 @@
     3
    ],
    [
-    "docs/pendencias/mena-a-es-com-notificaa-a-o-f86.md",
-    3
-   ],
-   [
-    "src/components/inbox/chat/ChatInputArea.tsx",
-    3
+    "scripts/automation.config.json",
+    2
    ],
    [
     "src/components/contacts/ContactsTrashDialog.tsx",
@@ -466680,6 +466664,10 @@
    ],
    [
     "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
+    2
+   ],
+   [
+    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md",
     2
    ]
   ]
