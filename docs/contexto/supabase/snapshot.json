@@ -57068,9 +57068,13 @@
             {
               "file": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 19,
+          "code_total_files": 20,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -57185,9 +57189,13 @@
             {
               "file": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 19,
+          "code_total_files": 20,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -58678,9 +58686,13 @@
             {
               "file": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.contacts_trash",
@@ -63216,7 +63228,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 89,
+          "code_total_files": 90,
           "cron": [],
           "db": [
             "public.archive_talkx_template",
@@ -63892,7 +63904,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 38,
+          "code_total_files": 39,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -65851,7 +65863,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 465,
+          "code_total_files": 466,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -72744,9 +72756,13 @@
             {
               "file": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
