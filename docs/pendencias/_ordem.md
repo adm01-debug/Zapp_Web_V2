@@ -1177,3 +1177,15 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 <!-- origem 4029 --> 972. [092](<bundle-secret-guard-pa-s-deploy-092.md>) — bundle-secret-guard pós-deploy · **P3** · PARCIAL
 <!-- origem 4029 --> 996. [C-04](<team-chat-rpcs-e37a-e49-sem-consumidor-c04.md>) — Team Chat: RPCs E37–E49 sem consumidor · **P3** · PARCIAL
 <!-- origem 4029 --> 999. [C-10](<paina-is-crm-no-detalhe-do-contato-c10.md>) — Painéis CRM no detalhe do contato · **P3** · PARCIAL
+
+<!-- origem 3987 --> 918. [F08](<verificaa-a-es-visuais-do-claude-f08.md>) — Verificações visuais do Claude · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 919. [V02](<verificaa-a-es-visuais-do-claude-v02.md>) — Verificações visuais do Claude · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 920. [A07B](<verificaa-a-es-visuais-do-claude-a07b.md>) — Verificações visuais do Claude · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 927. [068](<economia-em-aba-oculta-preservar-rascunho-ensaio-068.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 928. [098](<economia-em-aba-oculta-preservar-rascunho-ensaio-098.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 929. [005](<economia-em-aba-oculta-preservar-rascunho-ensaio-005.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 930. [009](<economia-em-aba-oculta-preservar-rascunho-ensaio-009.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 931. [035](<economia-em-aba-oculta-preservar-rascunho-ensaio-035.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 932. [041](<economia-em-aba-oculta-preservar-rascunho-ensaio-041.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 933. [044](<economia-em-aba-oculta-preservar-rascunho-ensaio-044.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO
+<!-- origem 3987 --> 934. [050](<economia-em-aba-oculta-preservar-rascunho-ensaio-050.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · IMPLEMENTADO

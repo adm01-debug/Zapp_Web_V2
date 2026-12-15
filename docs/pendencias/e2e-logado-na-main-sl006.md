@@ -56,3 +56,6 @@ Nenhuma registrada.
 O run `e2e-logado.yml` da `main` voltou **verde** — `49461430632`, `8cbaf4ca0`, 15/12/2026 04:14 UTC. Todos os jobs passaram: `authenticated-1-of-3`, `authenticated-2-of-3`, `authenticated-3-of-3`, `deslogado-principal`, `deslogado-secundario` e `Recuperacao da suite logada`. Antes disso, `49433854652` (`3acb553d7`, 15/12 00:57) e `49420948474` (`b7902c332`, 14/12 23:36) tambem verdes.
 
 Era exatamente a evidencia que faltava nos tres cards (E09, SL-006, E83): nenhum defeito de codigo, so ausencia de run posterior a #3535. O alerta segue em `.github/workflows/e2e-logado.yml:177` com `(failure() || cancelled()) && ?` e o contrato `scripts/ci/marcador-specs.unit.mjs` nao mudou.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ⚠️ REABERTO (02/12/2026) — era ✅ JÁ PRONTO em 28/11/2026
