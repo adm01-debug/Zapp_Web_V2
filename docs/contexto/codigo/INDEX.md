@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3acb553d7dd6c8ad31ebd01c6e0f38d412aad037` (2026-12-14T23:45:13Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8cbaf4ca006e7f02c6445aedf06b333c815fa5f5` (2026-12-15T03:09:27Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15436 |
 | arquivos_codigo | 5610 |
-| linhas_codigo | 1028836 |
+| linhas_codigo | 1028851 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -431,15 +431,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102520 nós · 174866 arestas · 9121 comunidades · grafo do commit `3acb553d`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), TalkXSuppression.tsx (1587), cn (1384), lucide-react (1261), react (1211), vitest (922), validation.ts (678), @tanstack/react-query (493), src/lib/localDay.ts (482), ref_https (470), DashboardView.tsx (439), ref_node_fs (423)
+- 102526 nós · 174873 arestas · 9072 comunidades · grafo do commit `8cbaf4ca`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5503), react (1410), lucide-react (1091), cn (1043), vitest (929), ref_node_fs (666), chat.ts (550), validation.ts (524), framer-motion (477), e2e-isolated-runtime.unit.mjs (463), useTalkXSegments.ts (429), useUserRole (407)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/DB-INVENTORY.md (32)
 - supabase/deployment-manifest.json (32)
-- docs/talkx/ESTADOS.md (30)
+- docs/DB-INVENTORY.md (31)
+- docs/talkx/ESTADOS.md (28)
 - ESTADO.md (23)
 - docs/pendencias/_ordem.md (23)
 - scripts/automation.config.json (17)
@@ -576,6 +576,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `8cbaf4ca` fix(docs): catalogo in-app para de anunciar pagamento PIX, avatar IA e versionamento inexistentes (#4033)
+- 2026-12-15 `ca40b17f` chore(docs): fecha 6 cards P1 defasados com prova na main (#4028)
 - 2026-12-14 `3acb553d` fix(db-guard): l39 espera o Postgres real antes de usar o banco compartilhado (#4006)
 - 2026-12-14 `b7902c33` docs(ledger): sincroniza 65 cards ja entregues e marca F86/TC-79 como pendencia real (#3995)
 - 2026-12-14 `66a24aed` docs(ledger): confirma em producao 9 pendencias de banco declaradas falsas (#4002)
@@ -589,8 +591,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `a2188152` feat(contatos): teto de 3 no comparar e no mesclar (CT-084) (#3858)
 - 2026-12-13 `b78c711b` chore(pendencias): fechar 055, CT-025, 092 e 039 com evidencia (#3856)
 - 2026-12-13 `7e05125e` feat(radar): jogadas vencedoras no cartão "Próximo passo" (#3918)
-- 2026-12-13 `cd8db8ef` feat(contatos): pontuação de engajamento do cabeçalho vem de dados reais (#3916)
-- 2026-12-13 `ee4e0fbb` feat(copilot): liga o texto fantasma (ghost text) na caixa de digitação (CV-061/CV-062) (#3913)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

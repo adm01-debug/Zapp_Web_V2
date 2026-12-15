@@ -6971,11 +6971,11 @@
   {
    "arquivo": "src/components/docs/__tests__/featuresSectionsData.test.ts",
    "tipo": "unit",
-   "linhas": 35,
+   "linhas": 44,
    "testa": [
     "src/components/docs/featuresSectionsData.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/docs/__tests__/SystemFeaturesView.a11y.test.tsx",

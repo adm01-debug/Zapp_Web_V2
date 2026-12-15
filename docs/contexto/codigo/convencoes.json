@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(docs): catalogo in-app para de anunciar pagamento PIX, avatar IA e versionamento inexistentes (#4033)",
+   "chore(docs): fecha 6 cards P1 defasados com prova na main (#4028)",
    "fix(db-guard): l39 espera o Postgres real antes de usar o banco compartilhado (#4006)",
    "docs(ledger): sincroniza 65 cards ja entregues e marca F86/TC-79 como pendencia real (#3995)",
-   "docs(ledger): confirma em producao 9 pendencias de banco declaradas falsas (#4002)",
-   "fix(talk-me): mede o p95 de leitura e de claim e fecha 049/088 (#3990)",
-   "test(contatos): regera a baseline visual da tabela depois da Lixeira (CT-086) (#3992)"
+   "docs(ledger): confirma em producao 9 pendencias de banco declaradas falsas (#4002)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

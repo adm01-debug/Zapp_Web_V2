@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3acb553d7dd6c8ad31ebd01c6e0f38d412aad037",
+  "commit": "8cbaf4ca006e7f02c6445aedf06b333c815fa5f5",
   "branch": "main",
-  "data_commit": "2026-12-14T23:45:13Z",
+  "data_commit": "2026-12-15T03:09:27Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "8cbaf4ca",
+    "data": "2026-12-15",
+    "assunto": "fix(docs): catalogo in-app para de anunciar pagamento PIX, avatar IA e versionamento inexistentes (#4033)"
+   },
+   {
+    "sha": "ca40b17f",
+    "data": "2026-12-15",
+    "assunto": "chore(docs): fecha 6 cards P1 defasados com prova na main (#4028)"
+   },
    {
     "sha": "3acb553d",
     "data": "2026-12-14",
@@ -121,19 +131,9 @@
     "sha": "ec45c846",
     "data": "2026-12-12",
     "assunto": "feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47) (#3846)"
-   },
-   {
-    "sha": "4a000ed1",
-    "data": "2026-12-12",
-    "assunto": "feat(supervisao): dar consumidor a crisis_room_alerts e entity_versions (#3763)"
-   },
-   {
-    "sha": "c4ed5b2c",
-    "data": "2026-12-12",
-    "assunto": "fix(build): reabre folga do budget total-assets para 4280 KB (destrava a fila de merge) (#3865)"
    }
   ],
-  "arquivos_mudados_7d": 1378,
+  "arquivos_mudados_7d": 1383,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 582
+    "mudancas": 580
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -198,16 +198,16 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 32
-   },
-   {
     "arquivo": "supabase/deployment-manifest.json",
     "mudancas": 32
    },
    {
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 31
+   },
+   {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 30
+    "mudancas": 28
    },
    {
     "arquivo": "ESTADO.md",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 291
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 6
+    "commits": 5
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15436,
   "arquivos_codigo": 5610,
-  "linhas_codigo": 1028836,
+  "linhas_codigo": 1028851,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -764,7 +764,7 @@
   },
   "src/components": {
    "arquivos": 2497,
-   "linhas": 421520
+   "linhas": 421535
   },
   "src/config": {
    "arquivos": 3,
