@@ -47,7 +47,14 @@ Nenhuma registrada.
 ## Verificação (13/12/2026)
 - `gh issue view 1265` → **CLOSED** (*toggle_team_reaction aceita reação cross-team*);
 - `supabase/migrations/20260930260000_team_reaction_membership_guard.sql` está na main.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: DIVERGENTE
 <!-- origem 3844 --> - **Falta**: fechar issue
+<!-- origem 3963 --> - **Estado**: DIVERGENTE
+<!-- origem 3963 --> - **Falta**: fechar issue
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 4073 --> - **Estado**: ✅ ENTREGUE (13/12/2026 — issue #1265 fechada)
+<!-- origem 4073 --> - **Falta**: nada — issue fechada e guarda de membership na main
+<!-- origem 4073 --> ## Verificação (13/12/2026)
+<!-- origem 4073 --> - `gh issue view 1265` → **CLOSED** (*toggle_team_reaction aceita reação cross-team*);
+<!-- origem 4073 --> - `supabase/migrations/20260930260000_team_reaction_membership_guard.sql` está na main.

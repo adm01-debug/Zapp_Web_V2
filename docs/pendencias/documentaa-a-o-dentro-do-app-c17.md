@@ -49,3 +49,8 @@ Nenhuma registrada.
 <!-- origem 3853 --> - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
 <!-- origem 3853 --> - **Nota**: PR #3520 mergeada (`d8956015c52b`, `merged=true`), commit ancestral de `origin/main`.
 <!-- origem 3853 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
+<!-- origem 3963 --> - **Estado**: PARCIAL (revisto em 10/12/2026)
+<!-- origem 4013 --> - **Estado**: ENTREGUE (revisto em 10/12/2026)
+<!-- origem 4013 --> - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
+<!-- origem 4013 --> - **Nota**: PR #3520 mergeada (`d8956015c52b`, `merged=true`), commit ancestral de `origin/main`.
+<!-- origem 4013 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.

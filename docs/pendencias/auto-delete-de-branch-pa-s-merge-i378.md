@@ -52,7 +52,15 @@ Nenhuma registrada.
   `scripts/ci/github-settings-baseline.json` declara o mesmo e é conferido pelo
   `github-settings-guard.mjs`; a higiene roda em `.github/workflows/branch-hygiene-audit.yml`.
   A issue #378 foi fechada.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: DIVERGENTE
 <!-- origem 3844 --> - **Falta**: fechar issue
+<!-- origem 3963 --> - **Estado**: DIVERGENTE
+<!-- origem 3963 --> - **Falta**: fechar issue
+<!-- origem 4034 --> - **Estado**: ✅ ENTREGUE (conferido ao vivo na API em 13/12/2026)
+<!-- origem 4034 --> - **Falta**: nada no código — issue #378 fechada.
+<!-- origem 4034 --> - **Verificado em 13/12/2026**: `gh api repos/adm01-debug/Zapp_Web_V2` devolve
+<!-- origem 4034 -->   `delete_branch_on_merge=true` e `allow_auto_merge=true`; o baseline
+<!-- origem 4034 -->   `scripts/ci/github-settings-baseline.json` declara o mesmo e é conferido pelo
+<!-- origem 4034 -->   `github-settings-guard.mjs`; a higiene roda em `.github/workflows/branch-hygiene-audit.yml`.
+<!-- origem 4034 -->   A issue #378 foi fechada.

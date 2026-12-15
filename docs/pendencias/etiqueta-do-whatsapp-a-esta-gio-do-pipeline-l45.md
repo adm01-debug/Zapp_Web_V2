@@ -49,3 +49,4 @@ etiqueta → estágio exigiria criar estágios, o que é decisão de produto nov
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO
+<!-- origem 3963 --> - **Estado**: NÃO IMPLEMENTADO
