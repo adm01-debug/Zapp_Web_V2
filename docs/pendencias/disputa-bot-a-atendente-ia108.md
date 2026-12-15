@@ -230,4 +230,3 @@ mas nenhuma cobria o caminho do celular. Consolidadas aqui, sem descartar nenhum
 **Medição desta rodada (produção, 18/12/2026):** `conversation_ownership` = **0 linhas** e
 **877** mensagens `sender = 'agent'` nos últimos 7 dias — o furo segue vivo em produção até
 esta entrega subir.
-
