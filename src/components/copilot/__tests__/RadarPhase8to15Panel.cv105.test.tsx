@@ -7,13 +7,6 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 const edge = vi.hoisted(() => ({ invokeEdge: vi.fn() }));
 vi.mock('@/lib/invokeEdge', () => ({ invokeEdge: edge.invokeEdge }));
 
-// CV-087: o painel agora também lê o estado do contato (useContactCrmAttributes,
-// via React Query) para a estimativa de frete. Sem contactId nestes testes, dublamos
-// para não exigir um QueryClientProvider real.
-vi.mock('@/hooks/crm/useContactCrmAttributes', () => ({
-  useContactCrmAttributes: () => ({ data: null, isLoading: false, isError: false, error: null }),
-}));
-
 import { RadarPhase8to15Panel } from '../RadarPhase8to15Panel';
 
 describe('CV-105 integrado ao RADAR fases 8-15', () => {

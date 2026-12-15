@@ -10,13 +10,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
-// CV-087: o painel agora também lê o estado do contato (useContactCrmAttributes,
-// via React Query) para a estimativa de frete. Sem contactId nestes testes, dublamos
-// para não exigir um QueryClientProvider real.
-vi.mock('@/hooks/crm/useContactCrmAttributes', () => ({
-  useContactCrmAttributes: () => ({ data: null, isLoading: false, isError: false, error: null }),
-}));
-
 import { RadarPhase8to15Panel } from '../RadarPhase8to15Panel';
 
 // O painel monta a recomendação por IA (CV-105), que chama a edge ao clicar.
