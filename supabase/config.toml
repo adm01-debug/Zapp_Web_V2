@@ -135,3 +135,10 @@ verify_jwt = false
 [functions.cliente-respondeu-despachar]
 verify_jwt = false
 
+# Canal oficial de mensagens automatizadas do ecossistema Promo Brindes
+# (Singu/DP/Fator X -> WhatsApp de cliente, colaborador e grupo de trabalho).
+# Autenticacao propria: x-cron-secret do Vault (get_zapp_send_cron_secret) ou
+# service_role. JWT de usuario nao libera. O smoke trata a funcao como auth
+# interna (espera 401 anonimo).
+[functions.zapp-send]
+verify_jwt = false
