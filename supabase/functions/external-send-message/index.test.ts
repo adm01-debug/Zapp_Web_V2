@@ -5,6 +5,7 @@
  */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
+  adminGate,
   authorize,
   claimAttempt,
   destinationFor,
@@ -12,6 +13,7 @@ import {
   instanceByConnectionFor,
   isDeliverableNumber,
   mirrorRowFrom,
+  newSystemKey,
   parseAudience,
   parseProject,
   projetoDaChave,
@@ -19,6 +21,7 @@ import {
   sha256Hex,
   resolveInstance,
   sendThroughTransport,
+  type SystemIdentity,
 } from "./index.ts";
 
 const SECRET = "s".repeat(32);
@@ -134,6 +137,25 @@ async function chavesDeExemplo() {
     { project: "departamento_pessoal", api_key_hash: await sha256Hex("d".repeat(40)) },
   ];
 }
+
+Deno.test("escrita administrativa so com a chave do Departamento Pessoal", () => {
+  const chaveLegada: SystemIdentity = { project: null, legacy: true };
+  const dp: SystemIdentity = { project: "departamento_pessoal", legacy: false };
+  const outro: SystemIdentity = { project: "promo_supply", legacy: false };
+  const req = new Request("https://x/y", { method: "POST" });
+
+  assertEquals(adminGate(chaveLegada, req), null);
+  assertEquals(adminGate(dp, req), null);
+  assertEquals(adminGate(outro, req)?.status, 403);
+});
+
+Deno.test("chave de sistema nasce aleatoria em 256 bits e so o hash vai ao banco", async () => {
+  const a = newSystemKey();
+  const b = newSystemKey();
+  assertEquals(/^[0-9a-f]{64}$/.test(a), true);
+  assertEquals(a === b, false);
+  assertEquals(/^[0-9a-f]{64}$/.test(await sha256Hex(a)), true);
+});
 
 Deno.test("chave de um sistema identifica so aquele sistema", async () => {
   const chaves = await chavesDeExemplo();

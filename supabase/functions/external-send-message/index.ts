@@ -368,7 +368,11 @@ async function handleRequest(req: Request): Promise<Response> {
     return errorResponse("canal nao configurado: nenhuma chave de sistema cadastrada", 503, req);
   }
   const identity = await identifySystem(req, chaves);
-  if (identity === null) return errorResponse("nao autorizado", 401, req);
+  if (identity === null) {
+    // Chave ausente ou errada: o log e o unico rastro possivel dessa chamada.
+    console.warn("[external-send-message] chave de sistema recusada (401)");
+    return errorResponse("nao autorizado", 401, req);
+  }
 
   const payload = raw as SendPayload;
 
@@ -1128,12 +1132,16 @@ const DP_SYSTEM = "departamento_pessoal";
  * Escrita no espelho/grupos e do DP. A chave legada compartilhada continua
  * aceita na transicao (registrada no log), mas chave de outro sistema nao.
  */
-function adminGate(identity: SystemIdentity, req: Request): Response | null {
+export function adminGate(identity: SystemIdentity, req: Request): Response | null {
   if (identity.legacy) {
     console.warn("[external-send-message] escrita administrativa na chave legada compartilhada");
     return null;
   }
   if (identity.project !== DP_SYSTEM) {
+    console.warn(
+      "[external-send-message] escrita administrativa recusada (403):",
+      identity.project,
+    );
     return errorResponse("acao administrativa restrita ao Departamento Pessoal", 403, req);
   }
   return null;
