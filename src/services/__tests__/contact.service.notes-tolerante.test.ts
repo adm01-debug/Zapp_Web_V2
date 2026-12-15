@@ -18,6 +18,8 @@ vi.mock('@/integrations/supabase/client', () => {
       select: (...args: unknown[]) => { if (table === 'contact_notes') h.selectArgs.push(args); return q; },
       insert: (payload: Record<string, unknown>) => { h.insertPayloads.push(payload); return q; },
       eq: () => q,
+      // Audit ZAPP-18: nota excluída vira arquivada — a leitura filtra `deleted_at`.
+      is: () => q,
       in: () => q,
       order: () => q,
       range: () => q,

@@ -23,6 +23,8 @@ interface Resultado { data: unknown; error: unknown }
 function tabela(resultado: Resultado) {
   const builder = {
     select: () => builder,
+    // Audit ZAPP-16: as listas só mostram o que está ativo (`is('deleted_at', null)`).
+    is: () => builder,
     order: () => Promise.resolve(resultado),
   };
   return builder;
@@ -67,7 +69,7 @@ describe('useKnowledgeBase — leitura inicial', () => {
 
   it('rejeição de rede não deixa loading preso e preenche `error`', async () => {
     mocks.from.mockImplementation(() => ({
-      select: () => ({ order: () => Promise.reject(new Error('Failed to fetch')) }),
+      select: () => ({ is: () => ({ order: () => Promise.reject(new Error('Failed to fetch')) }) }),
     }));
 
     const { result } = renderHook(() => useKnowledgeBase());
