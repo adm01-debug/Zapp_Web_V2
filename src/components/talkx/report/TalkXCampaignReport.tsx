@@ -1,13 +1,9 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { toast } from 'sonner';
 import { ChevronLeft, ExternalLink, FileBarChart2, Lightbulb } from 'lucide-react';
 
 import { fromTable, supabase } from '@/lib/supabaseHelpers';
 import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';
-import { downloadFileWithPermission } from '@/lib/downloadFile';
-import { buildTalkXCampaignCsvBlob } from '@/lib/talkxCsv';
-import { buildTalkXCampaignPdfBlob } from '@/lib/talkxReportPdf';
 import { IconTile, MetaRow, RailCard, TalkXQueryBoundary, TalkXSkeletonRows, fmtDurationShort, fmtInt, type TalkXQueryLike } from '../talkxShared';
 import { KpiBars } from '@/components/dashboard/overview/DashboardKpiCard';
 import { TalkXReportFunnel } from './TalkXReportFunnel';
