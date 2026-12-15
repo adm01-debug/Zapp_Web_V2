@@ -67,6 +67,8 @@ vi.mock('@/hooks/integrations/useTalkXSuppression', () => ({
   useTalkXSuppressionList: () => ({
     rows: h.rows, total: h.rows.length, isLoading: false, isError: false, error: null, refetch: vi.fn(),
   }),
+  // X183 — o "Exportar lista" pagina a RPC até fechar o filtro inteiro.
+  fetchTalkXSuppressionList: async () => ({ rows: h.rows.map((row) => ({ ...row })), total: h.rows.length }),
   useTalkXSuppressionActivity: () => ({ isLoading: false, isError: false, items: [], total: 0, refetch: vi.fn() }),
   useTalkXSuppressionStats: () => ({ data: undefined, isLoading: false }),
 }));
@@ -163,7 +165,7 @@ describe('E53 — importar lista de supressão', () => {
       '5511911112222;repetida no arquivo',
     ].join('\n');
 
-    const input = within(dialog).getByLabelText('Arquivo CSV da lista de supressão');
+    const input = within(dialog).getByLabelText('Arquivo CSV ou TXT da lista de supressão');
     fireEvent.change(input, { target: { files: [arquivo(csv)] } });
 
     await waitFor(() => expect(within(dialog).getByText('Entram')).toBeTruthy());
@@ -192,11 +194,11 @@ describe('E53 — importar lista de supressão', () => {
     await waitFor(() => expect(screen.getByText(/1 contato\(s\) adicionado\(s\)/i)).toBeTruthy());
   });
 
-  it('recusa arquivo que não é CSV antes de qualquer gravação', async () => {
+  it('recusa arquivo que não é CSV nem TXT antes de qualquer gravação', async () => {
     renderView();
     fireEvent.click(screen.getByRole('button', { name: /Importar lista/i }));
     const dialog = await screen.findByRole('dialog');
-    const input = within(dialog).getByLabelText('Arquivo CSV da lista de supressão');
+    const input = within(dialog).getByLabelText('Arquivo CSV ou TXT da lista de supressão');
     fireEvent.change(input, {
       target: { files: [new File(['x'], 'lista.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })] },
     });
