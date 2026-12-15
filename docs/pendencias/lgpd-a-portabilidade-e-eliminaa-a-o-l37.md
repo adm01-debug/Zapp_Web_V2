@@ -1,6 +1,7 @@
 # L-37 — LGPD — portabilidade e eliminação
 
-- **Estado**: PARCIAL — corrigido na PR #3871 (aguarda merge; DDL/exclusão de dado = dono)
+- **Estado**: PARCIAL
+- **Em andamento**: PR #3902 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 3.8 Segurança, LGPD e IA
 

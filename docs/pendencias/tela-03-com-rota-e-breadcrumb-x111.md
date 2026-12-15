@@ -1,6 +1,7 @@
 # X111 — Tela 03 com rota e breadcrumb
 
-- **Estado**: ENTREGUE em 13/12/2026
+- **Estado**: PARCIAL
+- **Em andamento**: PR #3899 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.10 Talk X — Fase 9 · Segmentos (X099–X117: 1 concluído, 18 pendentes)
 
