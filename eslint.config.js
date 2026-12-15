@@ -86,4 +86,14 @@ export default tseslint.config(
     files: ['supabase/functions/_shared/promo-tarefas/**/*.ts'],
     rules: { '@typescript-eslint/no-explicit-any': 'off' },
   },
+  {
+    // Componentes do vendor do kit em src/vendor/promo-tarefas/: copia byte-a-byte do
+    // pacote publicado, entao estas duas regras (que dependem do app consumidor, nao do
+    // kit) nao podem ser corrigidas sem quebrar o vendor. O typecheck continua valendo.
+    files: ['src/vendor/promo-tarefas/**/*.{ts,tsx}'],
+    rules: {
+      'react-hooks/set-state-in-effect': 'off',
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 );
