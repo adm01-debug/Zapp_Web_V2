@@ -43,7 +43,9 @@ function formatDate(value: string | null): string {
 }
 
 function DataSubjectRequestsBody({ contactId }: { contactId: string }) {
-  const { isAdmin } = useUserRole();
+  // O banco libera exportar/decidir para `is_admin_or_supervisor`; a tela tem de
+  // casar com isso, senão o supervisor vê "sem permissão" para o que ele PODE fazer.
+  const { isAdmin, isSupervisor } = useUserRole();
   const {
     requests, isLoading, isError, refetch,
     exportData, isExporting,
@@ -53,7 +55,7 @@ function DataSubjectRequestsBody({ contactId }: { contactId: string }) {
 
   const pending = requests.filter((request) => request.status === 'pending');
 
-  if (!isAdmin) {
+  if (!isAdmin && !isSupervisor) {
     return (
       <SidebarEmpty
         cause="lgpd-sem-permissao"
