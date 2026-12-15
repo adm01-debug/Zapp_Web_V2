@@ -20,6 +20,11 @@
 --    do destino ja entra agora para `eventos_publicar` nao recusar por
 --    `sem_destino` (a publicacao falhada ficaria perdida na fila de falhas).
 -- -----------------------------------------------------------------------------
+-- url era NOT NULL no modelo; o destino sem url (aguardando deploy do receptor)
+-- nao pode ser entregue, e e o despachante que garante isso. O check de formato
+-- continua valendo para url preenchida.
+alter table public.evento_destinos alter column url drop not null;
+
 insert into public.evento_destinos (nome, url, tipos, segredo_env, nome_chave)
 values
   ('champions', null, array['cliente.respondeu', 'cliente.sinalizou_fechamento'],
@@ -27,11 +32,6 @@ values
   ('gifts', null, array['cliente.respondeu'],
    'PROMO_EVENTOS_GIFTS', 'ativa')
 on conflict (nome) do nothing;
-
--- url era NOT NULL no modelo; o destino sem url (aguardando deploy do receptor)
--- nao pode ser entregue, e e o despachante que garante isso. O check de formato
--- continua valendo para url preenchida.
-alter table public.evento_destinos alter column url drop not null;
 
 -- -----------------------------------------------------------------------------
 -- 2. Gatilho na mensagem de ENTRADA do contato. A tabela `messages` guarda o que
