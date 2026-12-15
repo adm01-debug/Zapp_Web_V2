@@ -1,6 +1,6 @@
 # DASH-025 — Estados contados unificados
 
-- **Estado**: ✅ IMPLEMENTADO (13/12/2026)
+- **Estado**: ✅ IMPLEMENTADO (14/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

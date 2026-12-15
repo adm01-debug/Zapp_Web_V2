@@ -1,6 +1,7 @@
 # F93 — Guards do banco regenerados
 
-- **Estado**: IMPLEMENTADO
+- **Estado**: PARCIAL
+- **Em andamento**: PR #3886 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.19 Multiplix — plano de finalização (F01–F100)
 

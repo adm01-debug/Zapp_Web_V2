@@ -1,6 +1,7 @@
 # CT-040 — Contato sem vínculo Singu
 
-- **Estado**: ENTREGUE (12/12/2026)
+- **Estado**: PARCIAL
+- **Em andamento**: PR #3899 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 

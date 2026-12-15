@@ -51,5 +51,5 @@ Hoje o Speed Insights esta ligado e provado:
 O motivo original do item era "o painel estava habilitado mas sem nada instrumentando" ? fechado.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3844 --> - **Estado**: PARCIAL
-<!-- origem 3844 --> - **Falta**: Habilitar
+<!-- origem 3969 --> - **Estado**: PARCIAL
+<!-- origem 3969 --> - **Falta**: Habilitar
