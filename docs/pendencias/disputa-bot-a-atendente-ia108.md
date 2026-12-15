@@ -1,8 +1,8 @@
 # IA-108 — Disputa bot × atendente
 
-- **Estado**: PARCIAL (reverificado em 09/12/2026)
+- **Estado**: RESOLVIDO (15/12/2026) — gatilho em produção + posse registrada no envio do inbox
 - **Reverificado (09/12/2026)**: lease de posse entregue e aplicado (`supabase/migrations/20261129160000_ia108_lease_de_posse_bot_atendente.sql`, `20261129161000`, `20261129162000`, `20261204150000`); `supabase/functions/chatbot-l1/index.ts:158-166` consulta `conversation_owner` (fail-closed) e `src/components/inbox/chat/ChatPanelHeader.tsx:328,338,354` expõe Assumir/Devolver/Pausar o robô. "NÃO IMPLEMENTADO" e "migrations não aplicadas" abaixo estão desatualizados.
-  Furo: a posse só nasce de ação explícita (assumir, transferir, "Pausar o robô"); humano que responde sem assumir, em conversa sem `assigned_to`, não pausa o bot (`supabase/functions/_shared/evolution-webhook-messages.ts:885` só barra por `assigned_to`; `docs/audits/funcionalidades-pendentes-2026-11-28/03-ia.md:104`). Coberto por outra PR. Testes não reexecutados.
+  Furo: a posse só nasce de ação explícita (assumir, transferir, "Pausar o robô"); humano que responde sem assumir, em conversa sem `assigned_to`, não pausa o bot (`supabase/functions/_shared/evolution-webhook-messages.ts:885` só barra por `assigned_to`; `docs/audits/funcionalidades-pendentes-2026-11-28/03-ia.md:104`). Coberto pela migration `20261209181000_bot_pausa_quando_humano_responde.sql` (resgate em PR própria da rodada de 15/12, origem #3896/#3900); guard `scripts/ci/bot-pausa-humano.unit.mjs` roda verde (7/7).
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -101,3 +101,78 @@ com estado de espera e erro preso no menu.
 - `assume_conversation` exige que quem chama pertença à fila do contato
   (`queue_members`). Num contato sem fila, "Assumir" fica indisponível na
   prática — é o contrato original da RPC, preservado de propósito.
+
+## Atendente que responde sem assumir (09/12/2026)
+
+**Furo.** A posse só nascia de ação explícita (assumir, transferir, "Pausar o robô").
+Atendente que respondia numa conversa sem atribuição não registrava nada, e a posse
+de 30 min vencia no meio do atendimento: o `chatbot-l1` voltava a responder.
+
+**Correção.** Migration `20261209181000_bot_pausa_quando_humano_responde.sql`: gatilho
+`trg_messages_pausa_bot_humano` (AFTER INSERT em `messages`) chama
+`hold_conversation(contato, 30)` — mesma função e mesma janela do "Assumir"; cada
+resposta renova a janela. Erro vira WARNING e nunca barra a gravação da mensagem.
+
+**O que distingue humano de bot.** `sender = 'agent' AND agent_id IS NOT NULL` não
+basta: o bot L1 e a mensagem de ausência gravam `agent_id` = dono da conexão. O que
+separa é a sessão: o atendente grava por `enqueue_outbound_message` com o JWT dele
+(`auth.uid()` válido); bot, ausência, automações, follow-up e eco do celular gravam
+com a service key (`auth.uid()` nulo). O gatilho só age com `auth.uid()` e com
+`agent_id` igual ao perfil dele.
+
+**Limites conhecidos.** Mensagem agendada (`dispatch_scheduled_messages`) personifica
+o criador por claims e, ao disparar, também pausa o bot por 30 min. Resposta digitada
+direto no celular (eco `fromMe` via webhook, service key) não registra posse.
+
+Prova: `scripts/db-audit/bot-pausa-humano.test.sh` (Postgres 16 descartável) e guard
+`scripts/ci/bot-pausa-humano.unit.mjs`. Migration **aplicada em produção** (ledger
+`20261209181000`; `trg_messages_pausa_bot_humano` existe com `proacl` só `postgres` e
+`service_role`).
+
+## Produção provou o furo que sobrou (15/12/2026)
+
+**Sintoma medido no banco de produção.** `conversation_ownership` com **0 linhas**, mesmo
+com **423** mensagens de agente elegíveis gravadas depois da migration.
+
+| Medição (produção) | Valor |
+|---|---|
+| `messages` total | 95.522 |
+| `sender = 'agent'` | 10.435 |
+| Elegíveis ao gatilho (`agent_id` + `contact_id` preenchidos) | 5.751 |
+| Elegíveis gravadas após a migration | 423 |
+| Dessas, com `client_message_id` (envio pelo navegador) | **0** |
+| Dessas, vindas do webhook (service key) | **423** |
+| `conversation_ownership` | **0** |
+| Contatos sem `whatsapp_connection_id` entre as elegíveis | 0 |
+
+**Causa raiz.** O envio do inbox não insere em `messages` pelo PostgREST: ele chama
+`enqueue_outbound_message` (SECURITY DEFINER, grava `sender='agent'`, `agent_id` = perfil do
+JWT), e a linha só aparece quando a Edge `message-delivery` despacha, com **service key** —
+`auth.uid()` nulo, e o gatilho devolve `NEW` sem agir. Em dezembro as mensagens de agente do
+navegador deixaram de existir por INSERT direto (`com_client_id` por mês: 08=0, 09=389,
+10=515, 11=29, 12=**0**), então o gatilho ficou sem nenhum caminho onde houvesse identidade.
+
+**Correção.** A posse passa a ser registrada **onde o JWT está**: `src/services/outbound-message.service.ts`
+chama `hold_conversation(contato, 30)` depois do despacho bem-sucedido, em
+`sendOutboundMessage` e em `sendRichOutboundMessage` (texto e mensagens estruturadas —
+poll, contato, botões, lista). Mesma função e mesma janela de 30 min do "Assumir": nenhuma
+regra nova no banco. Melhor esforço — erro na RPC vira `console.warn` e o envio já entregue
+não falha.
+
+### Evidência
+
+| Verificação | Resultado |
+|---|---|
+| `npx vitest run src/services/__tests__/outbound-message.service.test.ts` | **23/23** (4 casos novos do IA-108c) |
+| `node scripts/ci/bot-pausa-humano.unit.mjs` | **7/7** |
+| `npx eslint` nos arquivos tocados | limpo |
+| `npx tsc -b` | limpo |
+| Gatilho em produção (função × migration, byte a byte) | idêntica |
+| `conversation_ownership` antes da correção | 0 linhas (defeito provado) |
+
+### Limites que continuam
+
+- Resposta digitada direto no celular (eco `fromMe` do webhook, service key) não registra
+  posse — não existe identidade humana nesse caminho.
+- Envio feito por Edge/automação sem JWT também não registra.
+
