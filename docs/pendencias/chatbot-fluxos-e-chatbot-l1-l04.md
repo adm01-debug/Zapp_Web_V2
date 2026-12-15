@@ -1,6 +1,7 @@
 # L-04 — Chatbot / fluxos e Chatbot L1
 
 - **Estado**: ✅ ENTREGUE (reverificado em 05/12/2026)
+- **Em andamento**: PR #3781 + PR #3880 + PR #3952 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P1
 - **Anexo**: 08 · **Seção**: 3.2 Automação, chatbot e atendimento automático
 
