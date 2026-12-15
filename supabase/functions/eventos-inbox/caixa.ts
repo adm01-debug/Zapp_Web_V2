@@ -20,7 +20,10 @@
  *  - dado pessoal: entram nome, e-mail e telefone do recorte publico do DP. CPF, salario,
  *    endereco, conta e PIX nao vem no recorte e nunca sao inferidos aqui.
  */
-import type { CaixaDeEntrada, Envelope } from '../_shared/promo-tarefas/eventos.ts';
+import type {
+  CaixaDeEntrada,
+  Envelope,
+} from "../_shared/promo-tarefas/eventos.ts";
 
 export type ClienteRpc = {
   rpc(
@@ -30,16 +33,16 @@ export type ClienteRpc = {
 };
 
 const TIPOS_DE_COLABORADOR = new Set([
-  'colaborador.criado',
-  'colaborador.atualizado',
-  'colaborador.desligado',
+  "colaborador.criado",
+  "colaborador.atualizado",
+  "colaborador.desligado",
 ]);
 
 /** Caixa do kit, escrita direto no supabase-js do sistema. */
 export function criarCaixaSupabase(cliente: ClienteRpc): CaixaDeEntrada {
   return {
     async receber(e) {
-      const { data, error } = await cliente.rpc('eventos_receber', {
+      const { data, error } = await cliente.rpc("eventos_receber", {
         p_evento_id: e.evento_id,
         p_tipo: e.tipo,
         p_origem: e.origem,
@@ -54,7 +57,7 @@ export function criarCaixaSupabase(cliente: ClienteRpc): CaixaDeEntrada {
 }
 
 function texto(valor: unknown): string | null {
-  if (typeof valor !== 'string') return null;
+  if (typeof valor !== "string") return null;
   const t = valor.trim();
   return t.length > 0 ? t : null;
 }
@@ -64,11 +67,14 @@ function texto(valor: unknown): string | null {
  * (12 a 15 digitos, sem `+`). Sem telefone no recorte o campo fica nulo e o envio
  * pula o destinatario — nunca se adivinha numero a partir do e-mail.
  */
-export function telefoneDoEvento(dados: Record<string, unknown>): string | null {
-  const cru = dados.telefone ?? dados.phone ?? dados.whatsapp ?? dados.celular ?? dados.telefone_celular;
+export function telefoneDoEvento(
+  dados: Record<string, unknown>,
+): string | null {
+  const cru = dados.telefone ?? dados.phone ?? dados.whatsapp ??
+    dados.celular ?? dados.telefone_celular;
   const s = texto(cru);
   if (!s) return null;
-  const digitos = s.replace(/\D/g, '');
+  const digitos = s.replace(/\D/g, "");
   return digitos.length >= 12 && digitos.length <= 15 ? digitos : null;
 }
 
@@ -81,7 +87,9 @@ export interface ColaboradorEspelhado {
 }
 
 /** Traduz o envelope do DP para a linha do espelho. `null` = evento sem dado suficiente. */
-export function colaboradorDoEnvelope(e: Envelope): ColaboradorEspelhado | null {
+export function colaboradorDoEnvelope(
+  e: Envelope,
+): ColaboradorEspelhado | null {
   if (!TIPOS_DE_COLABORADOR.has(e.tipo)) return null;
   const dados = (e.dados ?? {}) as Record<string, unknown>;
   const dpId = texto(e.ids?.dp_colaborador_id) ?? texto(dados.colaborador_id);
@@ -92,7 +100,7 @@ export function colaboradorDoEnvelope(e: Envelope): ColaboradorEspelhado | null 
     email,
     full_name: texto(dados.nome_social) ?? texto(dados.nome),
     phone_e164: telefoneDoEvento(dados),
-    active: e.tipo !== 'colaborador.desligado',
+    active: e.tipo !== "colaborador.desligado",
   };
 }
 
@@ -110,7 +118,7 @@ export function comEspelhoDeColaboradores(
       if (!novo) return false;
       const linha = colaboradorDoEnvelope(e);
       if (!linha) return true;
-      const { error } = await cliente.rpc('external_sync_colaborador', {
+      const { error } = await cliente.rpc("external_sync_colaborador", {
         p_dp_colaborador_id: linha.dp_colaborador_id,
         p_email: linha.email,
         p_full_name: linha.full_name,
