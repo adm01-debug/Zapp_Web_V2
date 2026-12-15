@@ -51,3 +51,6 @@ Nenhuma registrada.
   saídas existem e o relatório cita os valores medidos; sem elas, a ausência literal continua obrigatória.
 - **Não é p95 de produção**: os números descrevem o motor de banco com volume sintético de 500 contatos,
   medidos no banco. Latência de produção (rede + PostgREST + UI) segue não medida.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL
