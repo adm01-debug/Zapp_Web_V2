@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # IA-108c (docs/pendencias/disputa-bot-a-atendente-ia108.md): o bot pausa quando
-# um atendente RESPONDE numa conversa sem atribuição. Migration testada:
+# um atendente RESPONDE numa conversa sem atribuição. Migrations testadas:
 #   supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql
+#   supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql
 #
 # Roda em PostgreSQL 16 descartável, com tabelas mínimas e as funções REAIS de
 # posse extraídas dos arquivos de migration (conversation_ownership/conversation_owner de
@@ -16,7 +17,10 @@
 #   FALHA    — contato fora do escopo, hold_conversation quebrada e tabela de posse
 #              ausente viram WARNING e a mensagem É gravada.
 #   PRIVS    — a função do gatilho não tem EXECUTE para anon/authenticated.
-#   REAPLICA — a migration é idempotente.
+#   APARELHO — hold_conversation_from_device: grava posse 'agent' com o dono do evento,
+#              dono desconhecido não apaga o dono gravado, não encurta posse mais longa,
+#              valida prazo/identificadores, é SECURITY DEFINER e só service_role executa.
+#   REAPLICA — as duas migrations são idempotentes.
 #
 # Uso: bash scripts/db-audit/bot-pausa-humano.test.sh
 #      Com docker: BOT_PAUSA_TEST_POSTGRES_IMAGE=postgres:16-alpine (default)
@@ -28,6 +32,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 mig_dir="$repo_root/supabase/migrations"
 migration="$mig_dir/20261209181000_bot_pausa_quando_humano_responde.sql"
+migration_device="$mig_dir/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql"
 postgres_image="${BOT_PAUSA_TEST_POSTGRES_IMAGE:-postgres:16-alpine}"
 pg_bin="${BOT_PAUSA_PG_BIN:-/usr/lib/postgresql/16/bin}"
 pg_port="${BOT_PAUSA_PG_PORT:-5517}"
@@ -176,6 +181,9 @@ assert_eq "ANTES: humano responde e a posse NÃO nasce (o furo)" ninguem "$(owne
 # ── aplica a migration real ──────────────────────────────────────────────────
 qf "$migration" >/dev/null
 ok "migration 20261209181000 aplicada"
+qf "$migration_device" >/dev/null
+q "GRANT EXECUTE ON FUNCTION public.hold_conversation_from_device(uuid, uuid, uuid, integer) TO service_role;" >/dev/null
+ok "migration 20261212100000 aplicada"
 
 # ── DEPOIS ───────────────────────────────────────────────────────────────────
 out="$(human_insert "$C_SEM" "$P_H")"
@@ -241,8 +249,62 @@ done
 assert_eq "função do gatilho é SECURITY DEFINER com search_path fixo" "t|t" \
   "$(q "SELECT (prosecdef)::text || '|' || (proconfig @> ARRAY['search_path=public, pg_temp'])::text FROM pg_proc WHERE proname='messages_pausa_bot_quando_humano_responde';" | sed 's/true/t/g;s/false/f/g')"
 
+# ── APARELHO: resposta digitada no celular (eco fromMe do webhook) ───────────
+P_U='10000000-0000-0000-0000-0000000000a3'   # perfil dono da conexão
+C_DISP='30000000-0000-0000-0000-000000000010'
+C_DISP2='30000000-0000-0000-0000-000000000011'
+C_DISP3='30000000-0000-0000-0000-000000000012'
+C_DISP4='30000000-0000-0000-0000-000000000013'
+q "INSERT INTO public.contacts (id, whatsapp_connection_id) VALUES
+     ('$C_DISP','$CONN'),('$C_DISP2','$CONN'),('$C_DISP3','$CONN'),('$C_DISP4','$CONN');" >/dev/null
+dev_rpc() { # contato dono minutos -> saida do psql
+  q "BEGIN; $botsess SELECT public.hold_conversation_from_device('$1', '$CONN', $2, $3); COMMIT;"
+}
+dev_rpc "$C_DISP" "'$P_O'" 30 >/dev/null
+assert_eq "aparelho: conversation_owner = agent" agent "$(owner_of "$C_DISP")"
+assert_eq "aparelho: dono gravado é o da conexão" "$P_O" "$(q "SELECT owner_user_id FROM public.conversation_ownership WHERE contact_id='$C_DISP';")"
+assert_eq "aparelho: janela de ~30 min" t "$(q "SELECT held_until BETWEEN now() + interval '29 minutes' AND now() + interval '31 minutes' FROM public.conversation_ownership WHERE contact_id='$C_DISP';")"
+
+dev_rpc "$C_DISP2" null 30 >/dev/null
+assert_eq "aparelho: sem dono no evento ainda registra posse" agent "$(owner_of "$C_DISP2")"
+assert_eq "aparelho: sem dono no evento, owner_user_id nulo" "" "$(q "SELECT coalesce(owner_user_id::text,'') FROM public.conversation_ownership WHERE contact_id='$C_DISP2';")"
+dev_rpc "$C_DISP2" "'$P_O'" 30 >/dev/null
+assert_eq "aparelho: dono chega depois e preenche a posse" "$P_O" "$(q "SELECT owner_user_id FROM public.conversation_ownership WHERE contact_id='$C_DISP2';")"
+
+dev_rpc "$C_DISP3" "'$P_O'" 30 >/dev/null
+q "UPDATE public.conversation_ownership SET held_until = now() + interval '120 minutes' WHERE contact_id='$C_DISP3';" >/dev/null
+dev_rpc "$C_DISP3" null 30 >/dev/null
+assert_eq "aparelho: posse mais longa não é encurtada" t "$(q "SELECT held_until > now() + interval '119 minutes' FROM public.conversation_ownership WHERE contact_id='$C_DISP3';")"
+assert_eq "aparelho: dono já gravado sobrevive a evento sem dono" "$P_O" "$(q "SELECT owner_user_id FROM public.conversation_ownership WHERE contact_id='$C_DISP3';")"
+
+dev_rpc "$C_DISP4" "'$P_O'" 30 >/dev/null
+dev_rpc "$C_DISP4" "'$P_O'" 30 >/dev/null
+assert_eq "aparelho: eco repetido mantém 1 linha de posse" 1 "$(rows_of "$C_DISP4")"
+
+out="$(dev_rpc "$C_DISP4" "'$P_O'" 0 || true)"
+assert_contains "aparelho: prazo 0 é recusado" "fora de 1..720" "$out"
+out="$(dev_rpc "$C_DISP4" "'$P_O'" 721 || true)"
+assert_contains "aparelho: prazo acima de 720 é recusado" "fora de 1..720" "$out"
+out="$(q "BEGIN; $botsess SELECT public.hold_conversation_from_device(NULL, '$CONN', NULL, 30); COMMIT;" || true)"
+assert_contains "aparelho: contato nulo é recusado" "contato e conexao obrigatorios" "$out"
+
+out="$(q "BEGIN; SET LOCAL ROLE authenticated; SET LOCAL request.jwt.claims='{\"role\":\"authenticated\"}';
+   SET LOCAL request.jwt.claim.sub='$U_H'; SELECT public.hold_conversation_from_device('$C_DISP4', '$CONN', NULL, 30); COMMIT;" || true)"
+assert_contains "aparelho: authenticated NÃO executa a RPC" "permission denied" "$out"
+assert_eq "aparelho: RPC é SECURITY DEFINER com search_path fixo" "t|t" \
+  "$(q "SELECT (prosecdef)::text || '|' || (proconfig @> ARRAY['search_path=public, pg_temp'])::text FROM pg_proc WHERE proname='hold_conversation_from_device';" | sed 's/true/t/g;s/false/f/g')"
+for role in anon authenticated; do
+  assert_eq "aparelho: RPC sem EXECUTE para $role" f \
+    "$(q "SELECT has_function_privilege('$role', 'public.hold_conversation_from_device(uuid, uuid, uuid, integer)', 'EXECUTE')")"
+done
+assert_eq "aparelho: RPC com EXECUTE para service_role" t \
+  "$(q "SELECT has_function_privilege('service_role', 'public.hold_conversation_from_device(uuid, uuid, uuid, integer)', 'EXECUTE')")"
+
 # ── REAPLICA ─────────────────────────────────────────────────────────────────
 qf "$migration" >/dev/null
+qf "$migration_device" >/dev/null
+assert_eq "reaplicar as migrations mantém 1 RPC de posse pelo aparelho" 1 \
+  "$(q "SELECT count(*) FROM pg_proc WHERE proname='hold_conversation_from_device';")"
 assert_eq "reaplicar a migration mantém 1 gatilho" 1 "$(q "SELECT count(*) FROM pg_trigger WHERE tgname='trg_messages_pausa_bot_humano' AND NOT tgisinternal;")"
 
 printf '\n%d verificações OK\n' "$passed"
