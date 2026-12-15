@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 15:16 UTC
+
+- **functions** adicionado (1): `public.cadastrar_cliente_respondeu_destino(p_sistema text, p_url text, p_segredo_vault_nome text, p_segredo text)`
+
 ## 2026-12-15 13:16 UTC
 
 - **colunas** adicionado (24): `public.cliente_respondeu_endpoints.ativo`, `public.cliente_respondeu_endpoints.created_at`, `public.cliente_respondeu_endpoints.id`, `public.cliente_respondeu_endpoints.segredo_vault_nome`, `public.cliente_respondeu_endpoints.sistema`, `public.cliente_respondeu_endpoints.updated_at`, `public.cliente_respondeu_endpoints.url`, `public.cliente_respondeu_outbox.canal`, `public.cliente_respondeu_outbox.created_at`, `public.cliente_respondeu_outbox.entregue_em`, `public.cliente_respondeu_outbox.esgotado_em`, `public.cliente_respondeu_outbox.gifts_orcamento_id`, `public.cliente_respondeu_outbox.id`, `public.cliente_respondeu_outbox.recebido_em`, `public.cliente_respondeu_outbox.singu_contato_id`, `public.cliente_respondeu_outbox.singu_empresa_id`, `public.cliente_respondeu_outbox.sistema`, `public.cliente_respondeu_outbox.status`, `public.cliente_respondeu_outbox.tentativas`, `public.cliente_respondeu_outbox.ultimo_erro`, `public.cliente_respondeu_outbox.ultimo_http_status`, `public.cliente_respondeu_outbox.zapp_conexao_id`, `public.cliente_respondeu_outbox.zapp_conversa_id`, `public.cliente_respondeu_outbox.zapp_mensagem_id`

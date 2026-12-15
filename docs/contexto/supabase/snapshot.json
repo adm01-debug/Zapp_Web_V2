@@ -57294,6 +57294,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_sistema text, p_url text, p_segredo_vault_nome text, p_segredo text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Ativa/atualiza um consumidor de cliente.respondeu numa chamada: segredo no Vault + upsert em cliente_respondeu_endpoints. Idempotente. Execute apenas para service_role.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "058e31fc61666fcb",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "cadastrar_cliente_respondeu_destino",
+        "owner": "postgres",
+        "returns": "TABLE(sistema text, url text, ativo boolean, segredo_atualizado boolean)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "xp_amount bigint",
         "callers": {
           "code": [
