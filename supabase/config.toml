@@ -110,3 +110,9 @@ verify_jwt = false
 # e nao le a fila.
 [functions.cliente-respondeu-despachar]
 verify_jwt = false
+
+# Porta de mensagens dos outros sistemas. Quem chama e servidor, com a chave do
+# sistema em x-cron-secret, sem JWT de usuario. Sem chave valida a funcao recusa
+# antes de ler o corpo (401); cadastro de chaves ilegivel responde 503.
+[functions.external-send-message]
+verify_jwt = false
