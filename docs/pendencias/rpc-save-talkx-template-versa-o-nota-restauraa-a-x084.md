@@ -1,6 +1,6 @@
 # X084 — RPC save_talkx_template (versão, nota, restauração)
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+- **Estado**: ENTREGUE — IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.9 Talk X — Fase 8 · Templates (X083–X098: 0 concluídos)
 
@@ -72,3 +72,10 @@ nem para ser lida — exatamente o "versões sem nota" do plano.
 **262 arquivos / 2370 testes verdes**; `npx tsc --noEmit -p tsconfig.app.json` → **0 erros**.
 
 **Estado**: ✅ IMPLEMENTADO.
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)

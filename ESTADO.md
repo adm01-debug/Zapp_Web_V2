@@ -21,12 +21,12 @@ partir do código e falha quando:
 
 | Grupo | Edges |
 |---|---|
-| A | 65 |
+| A | 72 |
 | B | 2 |
-| C | 6 |
-| D | 8 |
-| E | 17 |
-| **total** | **98** |
+| C | 7 |
+| D | 7 |
+| E | 11 |
+| **total** | **99** |
 
 ## Tabela
 
@@ -52,6 +52,7 @@ partir do código e falha quando:
 | `ai-suggest-reply` | A | `src/components/inbox/AISuggestions.tsx:104` · `supabase/functions/assistant-gateway/index.ts:40` |
 | `ai-transcribe-audio` | A | `src/components/inbox/AudioMessagePlayer.tsx:71` · `supabase/functions/_shared/evolution-webhook-messages.ts:1649` |
 | `ai-usage-outbox-drain` | C | `supabase/migrations/20261103223000_ai_usage_outbox_drain_cron.sql:64` · `supabase/config.toml:103` |
+| `cliente-respondeu-despachar` | C | `supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql:248` · `supabase/config.toml:125` |
 | `approve-password-reset` | A | `src/components/security/PasswordResetRequestsPanel.tsx:32` · `src/components/security/PasswordResetRequestsPanel.tsx:51` · `src/hooks/security/usePasswordResetRequests.ts:51` · `src/hooks/security/usePasswordResetRequests.ts:72` |
 | `auth-login` | A | `src/lib/serverLogin.ts:129` · `supabase/config.toml:39` |
 | `auto-close-conversations` | C | `supabase/migrations/20261130150000_auto_close_conversations_cron.sql:74` |
@@ -79,8 +80,8 @@ partir do código e falha quando:
 | `elevenlabs-tts-stream` | A | `src/hooks/voice/playTtsAudio.ts:165` |
 | `elevenlabs-voice-design` | A | `src/components/voice/ElevenLabsVoiceDesign.tsx:32` |
 | `elevenlabs-webhook` | D | `supabase/config.toml:29` |
-| `eventos-despachante` | D | `supabase/migrations/20261215021100_promo_eventos_despachante_cron.sql` (pg_cron, `x-cron-secret`) |
-| `eventos-inbox` | D | `supabase/config.toml` (`verify_jwt = false`) · chamada por outro sistema com HMAC em `x-webhook-signature` |
+| `eventos-despachante` | D | `supabase/config.toml:110` (`verify_jwt = false`); disparo por pg_cron em `supabase/migrations/20261215021100_promo_eventos_despachante_cron.sql` (`x-cron-secret`) |
+| `eventos-inbox` | D | `supabase/config.toml:117` (`verify_jwt = false`) · chamada por outro sistema com HMAC em `x-webhook-signature` |
 | `evolution-api` | A | `src/components/monitoring/MonitoringConnectionsList.tsx:38` · `src/components/monitoring/MonitoringConnectionsList.tsx:54` · `src/hooks/groups/actions.ts:107` |
 | `evolution-sync` | A | `src/components/connections/ConnectionsView.tsx:111` |
 | `evolution-webhook` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:31` · `src/components/monitoring/hooks/useMonitoringActions.ts:60` · `supabase/functions/_shared/evolution-go-routes.ts:263` · `supabase/functions/_shared/evolution-sync-actions.ts:227` · `supabase/functions/_shared/evolution-sync-actions.ts:300` · `supabase/functions/evolution-api/index.ts:714` · `supabase/functions/evolution-api/index.ts:920` · `supabase/functions/webhook-diagnostic/index.ts:96` · `supabase/functions/webhook-diagnostic/index.ts:169` · `supabase/functions/webhook-diagnostic/index.ts:304` · `supabase/functions/webhook-diagnostic/index.ts:314` · `supabase/config.toml:8` |

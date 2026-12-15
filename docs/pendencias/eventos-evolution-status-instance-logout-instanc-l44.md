@@ -1,6 +1,7 @@
 # L-44 — Eventos Evolution STATUS_INSTANCE, LOGOUT_INSTANCE, SEND_MESSAGE_UPDATE
 
 - **Estado**: NÃO IMPLEMENTADO
+- **Em andamento**: PR #3927 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 3.9 Telefonia e webhooks
 

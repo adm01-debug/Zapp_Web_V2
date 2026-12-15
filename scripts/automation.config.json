@@ -34,6 +34,21 @@
   },
   "registrations": [
     {
+      "id": "legacy-check-migrations",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-migrations.mjs"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-migrations.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "confere o ledger de migrations contra supabase/migrations; roda sob demanda, fora da CI"
+    },
+    {
       "id": "legacy-5cac766e1d7cf9be",
       "kind": "legacy",
       "files": [
@@ -11280,6 +11295,21 @@
         "manual"
       ],
       "reason": "Mede p95 de leitura e de claim do TALK ME em Postgres descartavel (exige Docker, fora da CI). Referencias: docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md e docs/design/medicoes/talk-me-p95-*.json."
+    },
+    {
+      "id": "legacy-4290a87a47bd1bef",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ct086-contact-trash.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/ct086-contact-trash.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
