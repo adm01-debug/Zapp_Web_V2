@@ -140,13 +140,17 @@ export async function handleWebhookDiagnostic(req: Request, _injected?: WebhookD
     for (const conn of instances) {
       const diag: Record<string, unknown> = { instance: conn.instance_id };
       diag.connectionResolved = conn.resolvedConnectionId !== null;
+      // E20: rotas de instância abaixo — o token da conexão acompanha a chamada
+      // (sem ele a GO atende pela instância da credencial global).
+      const connInstanceToken = await resolveInstanceToken(supabase, conn.instance_id);
 
       // 2a. Check instance status - try multiple endpoints
       try {
         let state = 'unknown';
         const statusRes = await evoFetch(evolutionUrl, evolutionKey,
           `/instance/connectionState/${conn.instance_id}`, undefined,
-          (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(10000) }), 'GET');
+          (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(10000) }), 'GET',
+          undefined, connInstanceToken ?? undefined);
         if (statusRes.ok) {
           const statusData = await statusRes.json();
           state = extractConnectionState(statusData);
@@ -309,7 +313,8 @@ export async function handleWebhookDiagnostic(req: Request, _injected?: WebhookD
               })
             : await fetch(`${evolutionUrl}/webhook/set/${conn.instance_id}`, {
             method: 'POST',
-            headers: { apikey: evolutionKey, 'Content-Type': 'application/json' },
+            // E20: rota de instância — token da conexão quando existir.
+            headers: { apikey: connInstanceToken ?? evolutionKey, 'Content-Type': 'application/json' },
             body: JSON.stringify({
               url: `${supabaseUrl}/functions/v1/evolution-webhook`,
               webhookByEvents: false,
