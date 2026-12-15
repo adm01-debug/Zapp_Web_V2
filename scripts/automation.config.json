@@ -11282,6 +11282,22 @@
       "reason": "Mede p95 de leitura e de claim do TALK ME em Postgres descartavel (exige Docker, fora da CI). Referencias: docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md e docs/design/medicoes/talk-me-p95-*.json."
     },
     {
+      "id": "legacy-external-send-porta",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/external-send-porta.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/external-send-porta.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco da porta external-send-message (cadastro, chaves, espelho e repetição). Exige Docker com Postgres descartável, portanto fora da CI."
+    },
+    {
       "id": "legacy-4290a87a47bd1bef",
       "kind": "legacy",
       "files": [

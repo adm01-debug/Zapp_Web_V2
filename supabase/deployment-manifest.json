@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "8247c1066dbc70bd0928c498580fd24404de43a9c89987ca4971f85164e8001d"
+    "sha256": "16bb39968475d1cb90f98d87ff707243eb13853bf273c6f57b1536cd7cab2495"
   },
   "summary": {
-    "function_count": 97,
-    "source_file_count": 201,
+    "function_count": 98,
+    "source_file_count": 202,
     "verify_jwt_true": 80,
-    "verify_jwt_false": 17
+    "verify_jwt_false": 18
   },
   "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
   "source_files": [
@@ -758,6 +758,11 @@
       "path": "supabase/functions/external-db-proxy/index.ts",
       "bytes": 9426,
       "sha256": "48fadc4dbbbe328ea3414601e7f62841cfde321f0e28f6010fc21a7d3a9d4a89"
+    },
+    {
+      "path": "supabase/functions/external-send-message/index.ts",
+      "bytes": 45959,
+      "sha256": "59d09511faf251f6c357dce7da7386e4f02f2f1e76857c1b72f3b90dafba8f9a"
     },
     {
       "path": "supabase/functions/fetch-link-preview/index.ts",
@@ -2322,6 +2327,41 @@
       ]
     },
     {
+      "name": "external-send-message",
+      "entrypoint": "supabase/functions/external-send-message/index.ts",
+      "verify_jwt": false,
+      "source_sha256": "316b72176c614b6a28e759fabbcb624792f9b3d67a486295ffb7a14853188f7e",
+      "source_files": [
+        "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/cron-secret-auth.ts",
+        "supabase/functions/_shared/evolution-go-routes.ts",
+        "supabase/functions/_shared/evolution-helpers.ts",
+        "supabase/functions/_shared/evolution-instance-token.ts",
+        "supabase/functions/_shared/evolution-send.ts",
+        "supabase/functions/_shared/evolution-types.ts",
+        "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/media-egress.ts",
+        "supabase/functions/_shared/messaging/eligibility.ts",
+        "supabase/functions/_shared/messaging/errors.ts",
+        "supabase/functions/_shared/messaging/evolution-go.ts",
+        "supabase/functions/_shared/messaging/index.ts",
+        "supabase/functions/_shared/messaging/media.ts",
+        "supabase/functions/_shared/messaging/personalize.ts",
+        "supabase/functions/_shared/messaging/phone.ts",
+        "supabase/functions/_shared/messaging/timing.ts",
+        "supabase/functions/_shared/messaging/types.ts",
+        "supabase/functions/_shared/multiplix-eligibility.ts",
+        "supabase/functions/_shared/rate-limit-log.ts",
+        "supabase/functions/_shared/redact-pii.ts",
+        "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
+        "supabase/functions/_shared/talkx-window.ts",
+        "supabase/functions/_shared/validation.ts",
+        "supabase/functions/external-send-message/index.ts"
+      ]
+    },
+    {
       "name": "fetch-link-preview",
       "entrypoint": "supabase/functions/fetch-link-preview/index.ts",
       "verify_jwt": true,
@@ -3176,5 +3216,5 @@
       ]
     }
   ],
-  "manifest_sha256": "d53ffb2f5e043302829686c97e440631870559dddbcebb4d772a81411d967f4d"
+  "manifest_sha256": "ff7398a9a84e472a9410d3f0aab25591352ef9241f21a3e92bce6c711af90c79"
 }

@@ -1,31 +1,29 @@
 /**
- * Contrato do gate e do endereco do canal. Sem rede e sem banco: o que importa
- * aqui e que a edge nunca vire relay aberto de WhatsApp e que numero invalido
- * nao chegue na Evolution.
+ * Contrato da porta dos sistemas: quem entra, por qual projeto, para quem manda e
+ * o que acontece quando a chamada se repete. Sem rede e sem banco.
  */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   adminGate,
-  authorize,
   claimAttempt,
+  countResults,
   destinationFor,
+  handleRequest,
   identifySystem,
-  instanceByConnectionFor,
+  indexMirror,
   isDeliverableNumber,
+  legacyMaySend,
   mirrorRowFrom,
-  newSystemKey,
   parseAudience,
   parseProject,
   projetoDaChave,
   recipientFromMirror,
-  sha256Hex,
   resolveInstance,
+  resultOfRefusedClaim,
   sendThroughTransport,
+  sha256Hex,
   type SystemIdentity,
 } from "./index.ts";
-
-const SECRET = "s".repeat(32);
-const SERVICE = "k".repeat(40);
 
 function reqWith(headers: Record<string, string>): Request {
   return new Request("https://x.test/functions/v1/external-send-message", {
@@ -34,38 +32,8 @@ function reqWith(headers: Record<string, string>): Request {
   });
 }
 
-Deno.test("sem segredo configurado a edge falha fechada (503)", () => {
-  const result = authorize(reqWith({}), []);
-  assertEquals(result.ok, false);
-  if (!result.ok) assertEquals(result.status, 503);
-});
-
-Deno.test("segredo curto nao autoriza nada", () => {
-  const result = authorize(reqWith({ "x-cron-secret": "abc" }), ["abc"]);
-  assertEquals(result.ok, false);
-});
-
-Deno.test("segredo correto autoriza e segredo errado nao", () => {
-  const ok = authorize(reqWith({ "x-cron-secret": SECRET }), [SECRET]);
-  assertEquals(ok.ok, true);
-
-  const wrong = authorize(reqWith({ "x-cron-secret": "x".repeat(32) }), [SECRET]);
-  assertEquals(wrong.ok, false);
-  if (!wrong.ok) assertEquals(wrong.status, 401);
-});
-
-Deno.test("service_role e CRON_SECRET nao sao credencial de outro sistema (401)", () => {
-  const bearer = authorize(reqWith({ Authorization: `Bearer ${SERVICE}` }), [SECRET]);
-  assertEquals(bearer.ok, false);
-  if (!bearer.ok) assertEquals(bearer.status, 401);
-
-  const cron = authorize(reqWith({ "x-cron-secret": SERVICE }), [SECRET]);
-  assertEquals(cron.ok, false);
-  if (!cron.ok) assertEquals(cron.status, 401);
-});
-
 Deno.test("project fora do cadastro e recusado", () => {
-  // Espelho do seed de `external_projects` (migration 20261218120000).
+  // Espelho do seed de `external_projects` (migration 20261214140000).
   const catalogo = new Set([
     "promo_gifts",
     "promo_champions",
@@ -123,18 +91,13 @@ Deno.test("resolveInstance respeita linha > rota > padrao e devolve null sem nen
   assertEquals(resolveInstance(null, "  ", null), null);
 });
 
-Deno.test("group_jids deixou de ser aceito: grupo so por apelido do projeto", () => {
-  // Contrato novo (mural 303): `group_jids` cru alcancava grupo de cliente.
-  const payload = { action: "send", group_jids: ["120363000000000000@g.us"] };
-  assertEquals("group_jids" in payload, true);
-});
-
 const CATALOGO = new Set(["promo_gifts", "promo_supply", "departamento_pessoal"]);
 
 async function chavesDeExemplo() {
   return [
-    { project: "promo_gifts", api_key_hash: await sha256Hex("g".repeat(40)) },
-    { project: "departamento_pessoal", api_key_hash: await sha256Hex("d".repeat(40)) },
+    { project: "promo_gifts", api_key_hash: await sha256Hex("g".repeat(40)), active: true },
+    { project: "departamento_pessoal", api_key_hash: await sha256Hex("d".repeat(40)), active: true },
+    { project: "promo_supply", api_key_hash: await sha256Hex("p".repeat(40)), active: false },
   ];
 }
 
@@ -144,17 +107,9 @@ Deno.test("escrita administrativa so com a chave do Departamento Pessoal", () =>
   const outro: SystemIdentity = { project: "promo_supply", legacy: false };
   const req = new Request("https://x/y", { method: "POST" });
 
-  assertEquals(adminGate(chaveLegada, req), null);
+  assertEquals(adminGate(chaveLegada, req)?.status, 403);
   assertEquals(adminGate(dp, req), null);
   assertEquals(adminGate(outro, req)?.status, 403);
-});
-
-Deno.test("chave de sistema nasce aleatoria em 256 bits e so o hash vai ao banco", async () => {
-  const a = newSystemKey();
-  const b = newSystemKey();
-  assertEquals(/^[0-9a-f]{64}$/.test(a), true);
-  assertEquals(a === b, false);
-  assertEquals(/^[0-9a-f]{64}$/.test(await sha256Hex(a)), true);
 });
 
 Deno.test("chave de um sistema identifica so aquele sistema", async () => {
@@ -178,6 +133,21 @@ Deno.test("segredo legado compartilhado sobrevive so como identidade sem projeto
   assertEquals(legado, { project: null, legacy: true });
 });
 
+Deno.test("chave desligada nao identifica ninguem, nem quando e igual ao segredo compartilhado", async () => {
+  const chaves = await chavesDeExemplo();
+  const req = reqWith({ "x-cron-secret": "p".repeat(40) });
+  assertEquals(await identifySystem(req, chaves, ""), null);
+  assertEquals(await identifySystem(req, chaves, "p".repeat(40)), null);
+});
+
+Deno.test("segredo compartilhado so fala por sistema sem chave propria", async () => {
+  const chaves = await chavesDeExemplo();
+  assertEquals(legacyMaySend("singu", chaves), true);
+  assertEquals(legacyMaySend("promo_gifts", chaves), false);
+  // Desligar a chave propria nao reabre o caminho antigo.
+  assertEquals(legacyMaySend("promo_supply", chaves), false);
+});
+
 Deno.test("payload nao escolhe projeto quando a chave ja identifica o sistema", () => {
   const identidade = { project: "promo_gifts", legacy: false };
   assertEquals(projetoDaChave({}, identidade, CATALOGO), { project: "promo_gifts" });
@@ -195,6 +165,11 @@ Deno.test("payload nao escolhe projeto quando a chave ja identifica o sistema", 
   );
 });
 
+Deno.test("sistema desligado no cadastro nao envia nem com a propria chave", () => {
+  const identidade = { project: "fator_x", legacy: false };
+  assertEquals(projetoDaChave({}, identidade, CATALOGO), { erro: "projeto_desligado" });
+});
+
 Deno.test("na chave legada o payload declara o projeto e slug invalido e 400", () => {
   const legado = { project: null, legacy: true };
   assertEquals(projetoDaChave({ project: "promo_supply" }, legado, CATALOGO), {
@@ -209,17 +184,17 @@ Deno.test("na chave legada o payload declara o projeto e slug invalido e 400", (
 function claimTable(estado: {
   insert: { data: { id: string } | null; error: { code?: string; message: string } | null };
   read?: { data: Record<string, unknown> | null; error: { code?: string; message: string } | null };
-  reopen?: { error: { code?: string; message: string } | null };
+  reabertas?: Array<{ id: string }>;
 }) {
-  const reabertos: Array<{ id: string; status: string }> = [];
+  const reabertos: Array<{ id: string; status: string; claimed_at: string }> = [];
   return {
     reabertos,
     table: {
       insert: () => Promise.resolve(estado.insert),
       read: () => Promise.resolve(estado.read ?? { data: null, error: null }),
-      reopen: (id: string, status: string) => {
-        reabertos.push({ id, status });
-        return Promise.resolve(estado.reopen ?? { error: null });
+      reopen: (id: string, lido: { status: string; claimed_at: string }) => {
+        reabertos.push({ id, ...lido });
+        return Promise.resolve({ data: estado.reabertas ?? [{ id }], error: null });
       },
     },
   };
@@ -229,7 +204,7 @@ const TENTATIVA = {
   request_id: "req-1",
   project: "promo_gifts" as const,
   audience: "collaborator" as const,
-  recipient_ref: "vendedor@promobrindes.com.br",
+  recipient_ref: "vendedor@example.com",
   instance_id: null,
   metadata: null,
 };
@@ -243,7 +218,7 @@ Deno.test("claim novo entra em sending", async () => {
 Deno.test("repeticao de envio ja confirmado responde sent_before (duplicate)", async () => {
   const { table } = claimTable({
     insert: { data: null, error: { code: "23505", message: "duplicate key" } },
-    read: { data: { id: "id-1", status: "sent", created_at: new Date().toISOString() }, error: null },
+    read: { data: { id: "id-1", status: "sent", claimed_at: new Date().toISOString() }, error: null },
   });
   const resultado = await claimAttempt(table, TENTATIVA);
   assertEquals(resultado.ok, false);
@@ -252,16 +227,42 @@ Deno.test("repeticao de envio ja confirmado responde sent_before (duplicate)", a
 
 Deno.test("tentativa que falhou e reaproveitada em vez de virar duplicate eterno", async () => {
   const agora = Date.now();
+  const lidoEm = new Date(agora - 60_000).toISOString();
   const { table, reabertos } = claimTable({
     insert: { data: null, error: { code: "23505", message: "duplicate key" } },
     read: {
-      data: { id: "id-1", status: "failed", created_at: new Date(agora - 60_000).toISOString() },
+      data: { id: "id-1", status: "failed", claimed_at: lidoEm },
       error: null,
     },
   });
   const resultado = await claimAttempt(table, TENTATIVA, agora);
   assertEquals(resultado.ok, true);
-  assertEquals(reabertos, [{ id: "id-1", status: "failed" }]);
+  assertEquals(reabertos, [{ id: "id-1", status: "failed", claimed_at: lidoEm }]);
+});
+
+Deno.test("quem perde a corrida da reabertura nao envia: volta como duplicate", async () => {
+  const { table } = claimTable({
+    insert: { data: null, error: { code: "23505", message: "duplicate key" } },
+    read: { data: { id: "id-1", status: "failed", claimed_at: new Date().toISOString() }, error: null },
+    reabertas: [],
+  });
+  const resultado = await claimAttempt(table, TENTATIVA);
+  assertEquals(resultado.ok === false ? resultado.reason : null, "in_flight");
+});
+
+Deno.test("repeticao conta como duplicate, e so erro de banco conta como falha", () => {
+  const results = [
+    resultOfRefusedClaim("a", "sent_before"),
+    resultOfRefusedClaim("b", "in_flight"),
+    resultOfRefusedClaim("c", "error"),
+    { ref: "d", status: "sent" },
+  ];
+  assertEquals(results.slice(0, 3), [
+    { ref: "a", status: "duplicate", state: "sent" },
+    { ref: "b", status: "duplicate", state: "sending" },
+    { ref: "c", status: "failed", error_code: "claim_failed" },
+  ]);
+  assertEquals(countResults(results), { failed: 1, duplicate: 2 });
 });
 
 Deno.test("envio em curso nao e reenviado; lease vencido reabre", async () => {
@@ -269,7 +270,7 @@ Deno.test("envio em curso nao e reenviado; lease vencido reabre", async () => {
   const recente = claimTable({
     insert: { data: null, error: { code: "23505", message: "duplicate key" } },
     read: {
-      data: { id: "id-1", status: "sending", created_at: new Date(agora - 30_000).toISOString() },
+      data: { id: "id-1", status: "sending", claimed_at: new Date(agora - 30_000).toISOString() },
       error: null,
     },
   });
@@ -279,7 +280,7 @@ Deno.test("envio em curso nao e reenviado; lease vencido reabre", async () => {
   const presa = claimTable({
     insert: { data: null, error: { code: "23505", message: "duplicate key" } },
     read: {
-      data: { id: "id-1", status: "sending", created_at: new Date(agora - 3_600_000).toISOString() },
+      data: { id: "id-1", status: "sending", claimed_at: new Date(agora - 3_600_000).toISOString() },
       error: null,
     },
   });
@@ -297,7 +298,7 @@ Deno.test("erro de banco no claim e erro, nunca duplicate", async () => {
 });
 
 Deno.test("destinatario do espelho sai por JID/telefone do colaborador, nunca do payload", () => {
-  const pedido = { ref: "a@promobrindes.com.br", chave: "email" as const, valor: "a@promobrindes.com.br" };
+  const pedido = { ref: "a@example.com", chave: "email" as const, valor: "a@example.com" };
   assertEquals(
     recipientFromMirror(pedido, { wa_jid: "5511999999999@s.whatsapp.net", instance_id: "promo" }),
     { target: { ref: pedido.ref, destination: "5511999999999@s.whatsapp.net", instanceId: "promo" } },
@@ -314,26 +315,30 @@ Deno.test("destinatario do espelho sai por JID/telefone do colaborador, nunca do
   });
 });
 
-Deno.test("conexao sem instance_id nao entra no mapa (grupo cai na instancia padrao)", () => {
-  const map = instanceByConnectionFor([
-    { id: "a", instance_id: "promo-brindes" },
-    { id: "b", instance_id: null },
-    { id: null, instance_id: "outra" },
-    { id: "c", instance_id: "  " },
-  ]);
-  assertEquals([...map.keys()], ["a"]);
-  assertEquals(map.get("a"), "promo-brindes");
+Deno.test("e-mail repetido: vale a linha do DP, inclusive quando ela diz desligado", () => {
+  const antiga = { email: "a@example.com", dp_colaborador_id: null, active: true };
+  const doDp = { email: "A@example.com", dp_colaborador_id: "dp-1", active: false };
+  for (const ordem of [[antiga, doDp], [doDp, antiga]]) {
+    const linha = indexMirror(ordem).porEmail.get("a@example.com");
+    assertEquals(linha, doDp);
+    assertEquals(
+      recipientFromMirror({ ref: "r", chave: "email", valor: "a@example.com" }, linha),
+      { rejected: { ref: "r", code: "colaborador_desligado" } },
+    );
+  }
+  const inativa = { ...antiga, active: false };
+  assertEquals(indexMirror([inativa, antiga]).porEmail.get("a@example.com"), antiga);
 });
 
 Deno.test("espelho do DP: normaliza, herda desligado e descarta linha sem chave", () => {
   const now = "2026-12-15T00:00:00.000Z";
   const row = mirrorRowFrom({
     dp_colaborador_id: "dp-42",
-    email: "  Fulano@PromoBrindes.com.br ",
+    email: "  Fulano@Example.com ",
     full_name: "Fulano",
     phone: "+55 (11) 99999-9999",
   }, now);
-  assertEquals(row?.email, "fulano@promobrindes.com.br");
+  assertEquals(row?.email, "fulano@example.com");
   assertEquals(row?.phone_e164, "5511999999999");
   assertEquals(row?.active, true);
   assertEquals(row?.source, "departamento_pessoal");
@@ -403,8 +408,211 @@ Deno.test("sem token de conexao a chamada de outra instancia morre antes da rede
   }
 });
 
-Deno.test("supply entra no mesmo canal (projeto finalizado de outro agente)", () => {
-  const catalogo = new Set(["promo_supply", "promo_gifts"]);
-  assertEquals(parseProject("promo_supply", catalogo), "promo_supply");
-  assertEquals(parseProject("promo_gifts", catalogo), "promo_gifts");
+// --- A porta inteira, com banco e provedor de mentira -----------------------------
+
+const LEGADO = "L".repeat(32);
+const URL_BANCO = "https://banco.test";
+const URL_EVO = "https://evo.test";
+
+interface Porta {
+  chamar: (body: unknown, chave?: string) => Promise<{ status: number; body: Record<string, unknown> }>;
+  enviadas: () => number;
+  log: Array<Record<string, unknown>>;
+  falharProvedor: (falhar: boolean) => void;
+  derrubarChaves: () => void;
+}
+
+/** PostgREST minimo: filtros `eq`/`in` em memoria, unique do log e UPDATE condicional. */
+async function comPorta(corpo: (porta: Porta) => Promise<void>): Promise<void> {
+  const log: Array<Record<string, unknown>> = [];
+  const tabelas: Record<string, Array<Record<string, unknown>>> = {
+    external_project_keys: await chavesDeExemplo(),
+    external_projects: ["promo_gifts", "promo_supply", "departamento_pessoal", "singu"]
+      .map((slug) => ({ slug, ativo: true })),
+    external_groups: ["promo_gifts", "singu"]
+      .map((project) => ({ project, group_key: "equipe", wa_jid: "1@g.us", active: true })),
+    whatsapp_connections: [{ id: "c1", instance_id: "PRINCIPAL", is_default: true }],
+    external_message_log: log,
+  };
+  let enviadas = 0;
+  let provedorFalha = false;
+  let chavesFora = false;
+
+  const json = (valor: unknown, status = 200) =>
+    new Response(JSON.stringify(valor), {
+      status,
+      headers: { "content-type": "application/json", "content-range": "0-0/0" },
+    });
+
+  const fetchFalso = async (entrada: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    const req = new Request(entrada, init);
+    const url = new URL(req.url);
+    await new Promise((resolve) => setTimeout(resolve, 1));
+    if (url.origin === URL_EVO) {
+      enviadas += 1;
+      return provedorFalha ? json({}, 500) : json({ key: { id: `M${enviadas}` } });
+    }
+    const tabela = url.pathname.replace("/rest/v1/", "");
+    if (chavesFora && tabela === "external_project_keys") return json({ message: "fora" }, 500);
+    if (tabela.startsWith("rpc/")) return json("t".repeat(20));
+    const linhas = tabelas[tabela] ?? [];
+    const filtradas = linhas.filter((linha) =>
+      [...url.searchParams].every(([coluna, filtro]) => {
+        if (filtro.startsWith("eq.")) return String(linha[coluna]) === filtro.slice(3);
+        if (filtro.startsWith("in.(")) return filtro.slice(4, -1).split(",").includes(String(linha[coluna]));
+        return true;
+      })
+    );
+    const unico = (req.headers.get("accept") ?? "").includes("pgrst.object");
+    if (req.method === "POST") {
+      const nova = await req.json() as Record<string, unknown>;
+      if (tabela !== "external_message_log") return json([nova], 201);
+      const repetida = log.some((l) =>
+        l.project === nova.project && l.request_id === nova.request_id && l.recipient_ref === nova.recipient_ref
+      );
+      if (repetida) return json({ code: "23505", message: "duplicate key" }, 409);
+      const gravada = { id: `id-${log.length + 1}`, claimed_at: new Date().toISOString(), ...nova };
+      log.push(gravada);
+      return json(unico ? gravada : [gravada], 201);
+    }
+    if (req.method === "PATCH") {
+      const mudanca = await req.json() as Record<string, unknown>;
+      // Sem await entre filtrar e gravar: equivale ao lock de linha do banco.
+      const alvo = filtradas.filter((linha) =>
+        [...url.searchParams].every(([c, f]) => !f.startsWith("eq.") || String(linha[c]) === f.slice(3))
+      );
+      for (const linha of alvo) Object.assign(linha, mudanca);
+      return json(alvo.map((l) => ({ id: l.id })));
+    }
+    return json(unico ? filtradas[0] ?? null : filtradas);
+  };
+
+  const env: Record<string, string> = {
+    SUPABASE_URL: URL_BANCO,
+    SUPABASE_SERVICE_ROLE_KEY: "chave-de-teste",
+    EVOLUTION_API_URL: URL_EVO,
+    EVOLUTION_API_KEY: "chave-de-teste",
+    EXTERNAL_SEND_SECRET: LEGADO,
+  };
+  const envAnterior = Object.keys(env).map((nome) => [nome, Deno.env.get(nome)] as const);
+  const fetchAnterior = globalThis.fetch;
+  for (const [nome, valor] of Object.entries(env)) Deno.env.set(nome, valor);
+  globalThis.fetch = fetchFalso;
+  try {
+    await corpo({
+      log,
+      enviadas: () => enviadas,
+      falharProvedor: (falhar) => { provedorFalha = falhar; },
+      derrubarChaves: () => { chavesFora = true; },
+      chamar: async (body, chave) => {
+        const res = await handleRequest(
+          new Request("https://x.test/functions/v1/external-send-message", {
+            method: "POST",
+            headers: { "content-type": "application/json", ...(chave ? { "x-cron-secret": chave } : {}) },
+            body: JSON.stringify(body),
+          }),
+        );
+        return { status: res.status, body: await res.json() };
+      },
+    });
+  } finally {
+    globalThis.fetch = fetchAnterior;
+    for (const [nome, valor] of envAnterior) {
+      if (valor === undefined) Deno.env.delete(nome);
+      else Deno.env.set(nome, valor);
+    }
+  }
+}
+
+const GIFTS = "g".repeat(40);
+const DP = "d".repeat(40);
+const envio = (request_id: string, extra: Record<string, unknown> = {}) => ({
+  action: "send",
+  audience: "group",
+  group_keys: ["equipe"],
+  text: "oi",
+  request_id,
+  ...extra,
 });
+
+/** Os timers do supabase-js nao sao deste teste. */
+const portaTest = (nome: string, fn: () => Promise<void>) =>
+  Deno.test({ name: nome, fn, sanitizeOps: false, sanitizeResources: false });
+
+portaTest("porta: sem chave 401, chave desligada 401, cadastro de chaves fora do ar 503", () =>
+  comPorta(async (porta) => {
+    assertEquals((await porta.chamar({})).status, 401);
+    assertEquals((await porta.chamar(envio("r"), "p".repeat(40))).status, 401);
+    assertEquals((await porta.chamar(envio("r"), "z".repeat(40))).status, 401);
+    porta.derrubarChaves();
+    assertEquals((await porta.chamar(envio("r"), GIFTS)).status, 503);
+    assertEquals(porta.enviadas(), 0);
+  }));
+
+portaTest("porta: repetir devolve duplicate com contador certo e nao reenvia", () =>
+  comPorta(async (porta) => {
+    const primeira = await porta.chamar(envio("r1"), GIFTS);
+    assertEquals([primeira.status, primeira.body.delivered, primeira.body.duplicate], [200, 1, 0]);
+    const segunda = await porta.chamar(envio("r1"), GIFTS);
+    assertEquals(
+      [segunda.body.ok, segunda.body.delivered, segunda.body.failed, segunda.body.duplicate],
+      [true, 0, 0, 1],
+    );
+    assertEquals(segunda.body.results, [{ ref: "equipe", status: "duplicate", state: "sent" }]);
+    assertEquals(porta.enviadas(), 1);
+  }));
+
+portaTest("porta: retentativas simultaneas de uma falha enviam uma vez so", () =>
+  comPorta(async (porta) => {
+    porta.falharProvedor(true);
+    assertEquals((await porta.chamar(envio("r2"), GIFTS)).body.failed, 1);
+    porta.falharProvedor(false);
+    const respostas = await Promise.all(Array.from({ length: 6 }, () => porta.chamar(envio("r2"), GIFTS)));
+    assertEquals(porta.enviadas(), 2); // 1 que falhou + 1 retentativa
+    const soma = (campo: string) => respostas.reduce((t, r) => t + Number(r.body[campo]), 0);
+    assertEquals([soma("delivered"), soma("failed"), soma("duplicate")], [1, 0, 5]);
+    assertEquals(porta.log.map((l) => l.status), ["sent"]);
+  }));
+
+portaTest("porta: o mesmo request_id em outro sistema e outro envio", () =>
+  comPorta(async (porta) => {
+    assertEquals((await porta.chamar(envio("r3"), GIFTS)).body.delivered, 1);
+    assertEquals((await porta.chamar(envio("r3", { project: "singu" }), LEGADO)).body.delivered, 1);
+  }));
+
+portaTest("porta: segredo compartilhado envia por quem nao tem chave e nao faz mais nada", () =>
+  comPorta(async (porta) => {
+    assertEquals((await porta.chamar(envio("r4", { project: "singu" }), LEGADO)).status, 200);
+    assertEquals((await porta.chamar(envio("r5", { project: "promo_gifts" }), LEGADO)).status, 403);
+    assertEquals((await porta.chamar(envio("r6", { project: "promo_supply" }), LEGADO)).status, 403);
+    for (const action of ["sync_collaborators", "upsert_group", "list", "upsert_collaborator", "upsert_project_key"]) {
+      assertEquals((await porta.chamar({ action, project: "singu" }, LEGADO)).status, 403, action);
+    }
+    assertEquals(porta.enviadas(), 1);
+  }));
+
+portaTest("porta: telefone e JID soltos sao recusados e a recusa fica registrada", () =>
+  comPorta(async (porta) => {
+    const pessoa = await porta.chamar(
+      { action: "send", recipients: [{ phone: "5500000000000" }], text: "oi", request_id: "r7" },
+      GIFTS,
+    );
+    assertEquals([pessoa.status, pessoa.body.failed], [400, 1]);
+    assertEquals(pessoa.body.results, [{ ref: "phone", status: "failed", error_code: "telefone_nao_aceito" }]);
+    const grupo = await porta.chamar(
+      { action: "send", audience: "group", group_jids: ["1@g.us"], text: "oi", request_id: "r8" },
+      GIFTS,
+    );
+    assertEquals(grupo.status, 400);
+    assertEquals(porta.log.map((l) => l.error_code), ["telefone_nao_aceito", "group_jid_nao_aceito"]);
+    assertEquals(porta.enviadas(), 0);
+  }));
+
+portaTest("porta: cadastro antigo de colaborador responde 200 sem gravar; espelho so com a chave do DP", () =>
+  comPorta(async (porta) => {
+    const antigo = await porta.chamar({ action: "upsert_collaborator", email: "a@example.com" }, GIFTS);
+    assertEquals([antigo.status, antigo.body.ignored], [200, true]);
+    const linhas = { action: "sync_collaborators", collaborators: [{ dp_colaborador_id: "1", email: "a@example.com" }] };
+    assertEquals((await porta.chamar(linhas, GIFTS)).status, 403);
+    assertEquals((await porta.chamar(linhas, DP)).status, 200);
+  }));

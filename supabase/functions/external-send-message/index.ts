@@ -91,7 +91,7 @@ export interface SendPayload {
   text?: string;
   media?: { url?: string; mimetype?: string; fileName?: string };
   recipients?: RecipientInput[];
-  /** Apelido registrado em `external_groups` ou o nome exato do grupo no Zapp. */
+  /** Apelido cadastrado em `external_groups` do proprio projeto. */
   group_keys?: string[];
   request_id?: string;
   metadata?: Record<string, unknown>;
@@ -305,7 +305,7 @@ export function resolveInstance(
 // modulo e um `Deno.serve` no topo abriria porta inexistente na CI.
 if (import.meta.main) Deno.serve(handleRequest);
 
-async function handleRequest(req: Request): Promise<Response> {
+export async function handleRequest(req: Request): Promise<Response> {
   const preflight = handleCors(req);
   if (preflight) return preflight;
   if (req.method !== "POST") return errorResponse("metodo nao permitido", 405, req);
@@ -491,7 +491,7 @@ async function handleSend(payload: SendPayload, ctx: SendCtx): Promise<Response>
     : await resolveCollaborators(supabase, payload);
   const targets = resolved.targets;
 
-  if (targets.length > MAX_RECIPIENTS) {
+  if (targets.length + resolved.rejected.length > MAX_RECIPIENTS) {
     return errorResponse(`no maximo ${MAX_RECIPIENTS} destinatarios por chamada`, 400, req);
   }
 

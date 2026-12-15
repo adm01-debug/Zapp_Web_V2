@@ -4,44 +4,58 @@ Toda mensagem aos colaboradores da Promo Brindes sai pelo WhatsApp do Zapp Web �
 no contato individual **e** no grupo de trabalho. O Bitrix24 nao e canal de
 mensagem (DD-02): nao existe mais ponte de mensageria por ele.
 
-## Duas camadas, uma porta cada
-
-| Camada | Edge | Para quem |
-|---|---|---|
-| Transporte | `integration-messages` (#4018) | numero cru: `POST /messages/send-text`, `/messages/send-media`, `GET /health` |
-| Endereco + idempotencia + auditoria | `external-send-message` (esta) | colaborador do espelho do DP, grupo de trabalho cadastrado do projeto, sem duplicar em retentativa |
-
-As duas usam o **mesmo transporte**: `evoFetch` de `_shared/evolution-send.ts`,
-com o token da conexao (`resolveInstanceToken`). Nao existe segunda chamada a
-Evolution em nenhuma delas — mudar transporte e uma mudanca nos dois de uma vez.
-
-Se voce so tem o numero do WhatsApp, use a camada de transporte. Nesta camada o
-destinatario e sempre uma **pessoa cadastrada** (colaborador) ou um **grupo
-cadastrado do seu projeto**: numero avulso nao entra (ver "Recusas").
+Esta porta entrega para **pessoa cadastrada** (colaborador do espelho do DP) ou
+**grupo cadastrado do seu sistema**, sem duplicar em retentativa. Numero avulso
+nao entra (ver "Recusas"). O envio usa o mesmo transporte do resto do Zapp
+(`evoFetch`, com o token da conexao).
 
 ## Projetos e chaves
 
 `project` e o slug do sistema consumidor e a autoridade e o **cadastro**
 `public.external_projects` (`slug`, `nome`, `ativo`), nao uma lista no codigo:
 as tabelas `external_*` apontam para ele por FK e a edge le os slugs com
-`ativo = true` (cache de 60 s).
+`ativo = true` a cada chamada.
 
-Semente (migration `20261218120000`): `promo_gifts`, `promo_champions`,
+Semente (migration `20261214140000`): `promo_gifts`, `promo_champions`,
 `promo_zapp`, `promo_supply`, `departamento_pessoal`, `fator_x`, `singu`,
 `lalamove`, `promo_finance`, `loggi_flow`, `brindes_sicoob`, `fast_gravacoes`,
 `task_gifts`, `promo_estoki`, `promo_design`, `promo_ecossistema`.
 
-Sistema novo entra por `INSERT` no cadastro (ou pela tela, admin), **sem**
-migration e **sem** deploy desta edge. Desligar e `ativo = false`: a FK preserva
-o historico de envio e a edge passa a recusar o slug. `project` fora do cadastro
-responde 400 `projeto_invalido`; cadastro ilegivel responde 503 (fail closed).
+Sistema novo entra por `INSERT` no cadastro, **sem** migration e **sem** deploy
+desta edge. Desligar e `ativo = false`: a FK preserva
+o historico de envio e a chave daquele sistema passa a receber 403
+`projeto_desligado`. Cadastro ilegivel responde 503 (falha fechada).
 
 Cada sistema tem a **propria chave** em `public.external_project_keys`
 (`project`, `api_key_hash` sha256, `active`, `note`). A chave define quem esta
 chamando; o `project` do payload so pode coincidir com ela (divergir = 403
-`projeto_divergente`). Provisionar/rotacionar e a acao `upsert_project_key`
-(abaixo) — a chave em claro aparece **uma unica vez**, na resposta; no banco fica
-so o hash.
+`projeto_divergente`). No banco fica so o hash.
+
+### Cadastrar, trocar ou desligar uma chave
+
+Feito pelo dono do canal no SQL Editor do projeto do Zapp. A chave em claro
+aparece **uma unica vez**, no resultado: copie direto para o segredo do sistema,
+nunca para chat, mural, commit ou log. Rodar de novo troca a chave.
+
+```sql
+with nova as (
+  select '<slug>'::text as project, encode(extensions.gen_random_bytes(32), 'hex') as chave
+), gravada as (
+  insert into public.external_project_keys (project, api_key_hash, note)
+  select project, encode(extensions.digest(chave, 'sha256'), 'hex'), 'producao' from nova
+  on conflict (project) do update
+    set api_key_hash = excluded.api_key_hash, active = true, updated_at = now()
+  returning project
+)
+select project, chave from nova join gravada using (project);
+```
+
+Desligar vale na chamada seguinte e nao apaga nada:
+
+```sql
+update public.external_project_keys set active = false, updated_at = now()
+where project = '<slug>';
+```
 
 ## Contrato
 
@@ -54,13 +68,23 @@ Content-Type: application/json
 O header continua sendo `x-cron-secret` para nao quebrar quem ja integrou, mas o
 valor agora e a **chave do seu sistema** (minimo 16 caracteres). `CRON_SECRET` e
 a `service_role` sao credenciais internas do Zapp e **nao** valem como credencial
-de outro sistema. Sem nenhuma chave cadastrada a edge responde `503` (falha
-fechada); chave desconhecida responde `401`.
+de outro sistema.
 
-`EXTERNAL_SEND_SECRET` (segredo compartilhado antigo) ainda e aceito **so na
-transicao**: identifica a chamada sem projeto, escreve no log um aviso e nao
-libera acao administrativa. Ele sai de cena quando todos os consumidores tiverem
-chave propria.
+| Situacao | Resposta |
+|---|---|
+| sem chave, chave desconhecida ou desligada | `401` |
+| chave de um sistema declarando outro `project` | `403` `projeto_divergente` |
+| sistema com `ativo = false` | `403` `projeto_desligado` |
+| cadastro de sistemas ou de chaves ilegivel | `503` — guarde na fila e repita |
+
+### Transicao do segredo compartilhado
+
+`EXTERNAL_SEND_SECRET` (segredo compartilhado antigo) ainda e aceito **so para
+`send`**, com `project` declarado, e **so para sistema que ainda nao tem linha em
+`external_project_keys`**. Cadastrou a chave propria, o segredo compartilhado
+deixa de valer para aquele sistema, mesmo que a chave seja desligada depois.
+Qualquer outra acao com ele responde `403`. Ele sai de cena quando todos os
+consumidores tiverem chave.
 
 ## Enviar para colaborador
 
@@ -69,7 +93,7 @@ chave propria.
   "action": "send",
   "project": "promo_gifts",
   "audience": "collaborator",
-  "recipients": [{ "email": "fulano@promobrindes.com.br" }],
+  "recipients": [{ "email": "fulano@example.com" }],
   "text": "Ola! ...",
   "request_id": "gifts-orcamento-1234"
 }
@@ -110,20 +134,26 @@ JID nunca entram no log.
 | `group_jids` cru | `group_jid_nao_aceito` | grupo so por chave cadastrada do projeto |
 | destinatario sem `collaborator_id`/`email` | `destinatario_invalido` | nao ha o que resolver |
 | e-mail/ID fora do espelho | `colaborador_desconhecido` | colaborador nao cadastrado no DP |
+| colaborador desligado no DP | `colaborador_desligado` | nao recebe mensagem interna |
+| colaborador sem numero no DP | `colaborador_sem_whatsapp` | nao ha destino |
 
 Cada recusa entra em `external_message_log` com status `failed`, entao o
 consumidor ve na resposta o que nao saiu e por que.
 
 ## Idempotencia
 
-`external_message_log (request_id, recipient_ref)` e unico. A primeira chamada
-reivindica a linha (lease de 5 min) e envia; repetir com o mesmo `request_id`:
+`external_message_log (project, request_id, recipient_ref)` e unico. A primeira
+chamada reivindica a linha e envia; repetir com o mesmo `request_id`:
 
 | Estado da linha | Resultado |
 |---|---|
-| `sent` | `duplicate` / `sent_before` — nao reenvia |
-| `sending` recente | `failed` / `in_flight` — outra chamada esta enviando |
-| `failed` ou lease vencido | a **mesma** linha e reaberta e o envio acontece |
+| `sent` | `duplicate`, `state: "sent"` — nao reenvia |
+| `sending` ha menos de 10 min | `duplicate`, `state: "sending"` — outra chamada esta enviando |
+| `failed`, ou `sending` ha mais de 10 min | a **mesma** linha e reaberta e o envio acontece |
+
+`duplicate` nao entra em `failed`. Se varias retentativas chegam juntas, so uma
+reabre a linha e envia; as outras recebem `duplicate`. Com `state: "sending"` o
+desfecho ainda nao e conhecido: repita depois para confirmar.
 
 Sem `request_id` a edge gera um e a retentativa duplica — mande sempre um id
 estavel (id do orcamento, id do alerta, data do fechamento).
@@ -135,7 +165,7 @@ estavel (id do orcamento, id do alerta, data do fechamento).
   "ok": true, "request_id": "...", "project": "promo_gifts",
   "audience": "collaborator", "instance_id": "PRINCIPAL",
   "delivered": 1, "failed": 0, "duplicate": 0,
-  "results": [{ "ref": "fulano@promobrindes.com.br", "status": "sent", "message_id": "..." }]
+  "results": [{ "ref": "fulano@example.com", "status": "sent", "message_id": "..." }]
 }
 ```
 
@@ -153,8 +183,8 @@ responde `403`):
 {
   "action": "sync_collaborators",
   "collaborators": [
-    { "dp_colaborador_id": "123", "email": "fulano@promobrindes.com.br",
-      "full_name": "Fulano", "phone": "5511999999999", "active": true }
+    { "dp_colaborador_id": "123", "email": "fulano@example.com",
+      "full_name": "Fulano", "phone": "<DDI+DDD+numero>", "active": true }
   ]
 }
 ```
@@ -167,16 +197,13 @@ Ate 200 linhas por chamada.
 
 | Acao | Campos | Quem pode |
 |---|---|---|
-| `upsert_group` | `project`, `group_key`, `display_name`, `wa_jid` (`...@g.us`), `instance_id`, `active` | chave do `departamento_pessoal` (dono do endereco) |
-| `list` | `project` — devolve colaboradores (id, e-mail, nome, `active`) e grupos do projeto | chave do proprio projeto |
-| `upsert_project_key` | `project`, `note` — devolve `key` em claro uma vez | **so** o `EXTERNAL_SEND_SECRET` do canal (chave de sistema responde 403) |
+| `upsert_group` | `group_key`, `display_name`, `wa_jid` (`...@g.us`), `instance_id`, `active` | chave do `departamento_pessoal`, para os grupos do proprio DP |
+| `list` | devolve `dp_colaborador_id` e `active` dos colaboradores e os grupos do sistema | chave do proprio sistema |
+| `upsert_collaborator` | contrato antigo: responde `200` com `ignored: true` e nao grava | chave do proprio sistema |
 
-`upsert_project_key` e o unico caminho que fala com `EXTERNAL_SEND_SECRET` depois
-do bootstrap: um sistema nao pode cunhar chave para outro, e o DP nao pode cunhar
-chave nenhuma — quem provisiona e o dono do canal e a chave aparece uma vez.
-
-Nao existe DELETE: desligar e `active: false`. `list` nunca devolve telefone,
-JID de colaborador nem a chave — so o endereco logico.
+Grupo dos demais sistemas e cadastrado por admin ou supervisor do Zapp em
+`external_groups`. Nao existe DELETE: desligar e `active: false`. `list` nunca
+devolve nome, e-mail, telefone nem JID.
 
 ## Tabelas
 
