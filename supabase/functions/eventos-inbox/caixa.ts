@@ -23,8 +23,10 @@
 import type { CaixaDeEntrada, Envelope } from '../_shared/promo-tarefas/eventos.ts';
 
 export type ClienteRpc = {
-  // deno-lint-ignore no-explicit-any
-  rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: any; error: any }>;
+  rpc(
+    fn: string,
+    args: Record<string, unknown>,
+  ): PromiseLike<{ data: unknown; error: unknown }>;
 };
 
 const TIPOS_DE_COLABORADOR = new Set([
