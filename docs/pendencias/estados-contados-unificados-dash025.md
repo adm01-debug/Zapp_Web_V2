@@ -1,6 +1,6 @@
 # DASH-025 — Estados contados unificados
 
-- **Estado**: ✅ IMPLEMENTADO (13/12/2026)
+- **Estado**: ✅ IMPLEMENTADO (14/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -40,12 +40,9 @@ Nenhuma registrada.
 - myActive só ativos
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3844 --> - **Estado**: PARCIAL
-<!-- origem 3970 --> - **Em andamento**: PR #3884 (trata deste item; conferir o estado antes de refazer)
-<!-- origem 3982 --> - **Estado**: ✅ IMPLEMENTADO (14/12/2026)
-<!-- origem 3982 --> ## Verifica??o ? 14/12/2026
-<!-- origem 3982 --> Resolvido pela PR #3774, j? mergeada:
-<!-- origem 3982 --> - `gh pr view 3774` ? `MERGED` em `2026-12-10T09:53:44Z`.
-<!-- origem 3982 --> - `supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql` est? em `origin/main` (confirmado por `git ls-tree -r origin/main`).
-<!-- origem 3982 --> - Guard citado no card (`scripts/ci/`) acompanha a migration na mesma PR.
+## Verifica??o ? 14/12/2026
+Resolvido pela PR #3774, j? mergeada:
+- `gh pr view 3774` ? `MERGED` em `2026-12-10T09:53:44Z`.
+- `supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql` est? em `origin/main` (confirmado por `git ls-tree -r origin/main`).
+- Guard citado no card (`scripts/ci/`) acompanha a migration na mesma PR.
+<!-- origem 3942 --> - **Estado**: PARCIAL
