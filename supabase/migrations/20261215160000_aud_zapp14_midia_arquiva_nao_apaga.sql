@@ -8,13 +8,17 @@
 --   ALTER TABLE public.stickers      DROP COLUMN IF EXISTS archived_at, DROP COLUMN IF EXISTS archived_by;
 --   ALTER TABLE public.audio_memes   DROP COLUMN IF EXISTS archived_at, DROP COLUMN IF EXISTS archived_by;
 --   ALTER TABLE public.custom_emojis DROP COLUMN IF EXISTS archived_at, DROP COLUMN IF EXISTS archived_by;
---   (e recriar as policies de DELETE originais)
+--   (e recriar as policies de DELETE originais:
+--     stickers "Authenticated users can delete stickers" e "Users can delete own stickers",
+--     audio_memes "Users can delete own audio memes",
+--     custom_emojis "Authenticated users can delete custom emojis")
 
 SET LOCAL lock_timeout = '3s';
 
 DO $mig$
 DECLARE
   t text;
+  pol text;
 BEGIN
   FOREACH t IN ARRAY ARRAY['stickers', 'audio_memes', 'custom_emojis'] LOOP
     IF NOT EXISTS (
@@ -32,7 +36,17 @@ BEGIN
 
     EXECUTE format('CREATE INDEX IF NOT EXISTS idx_%I_archived_at ON public.%I (archived_at)', t, t);
 
-    -- DELETE de verdade: so system admin (service_role).
+    -- Revoga as policies de DELETE para authenticated (cada tabela tem a sua, com nomes e
+    -- criterios diferentes) e deixa so o system admin (service_role) apagando.
+    FOREACH pol IN ARRAY ARRAY[
+      'Authenticated users can delete stickers',
+      'Users can delete own stickers',
+      'Users can delete own audio memes',
+      'Authenticated users can delete custom emojis'
+    ] LOOP
+      EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', pol, t);
+    END LOOP;
+
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', t || '_delete_service_only', t);
     EXECUTE format(
       'CREATE POLICY %I ON public.%I FOR DELETE TO service_role USING (true)',
