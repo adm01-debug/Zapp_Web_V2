@@ -7,10 +7,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 /**
- * Confirmação em duas etapas da exclusão da conexão (paridade V3 -> V2,
- * t_a369905d): um clique apagava a instância na Evolution e o vínculo local.
- * Etapa 1 = abrir o diálogo; etapa 2 = digitar o nome exato da conexão para
- * liberar a ação. O texto explica o efeito real e que não há volta.
+ * Confirmacao em duas etapas da desativacao da conexao (paridade V3 -> V2,
+ * t_a369905d). Etapa 1 = abrir o dialogo; etapa 2 = digitar o nome exato da
+ * conexao para liberar a acao.
+ *
+ * ZAPP-15: antes isto apagava a instancia na Evolution e o vinculo local, e o
+ * DELETE levava por cascade regras de carteira, grupos, horarios, ausencias,
+ * reputacao do numero e logs de saude. Agora a conexao e desconectada e
+ * arquivada (removed_at): o historico fica para auditoria.
  */
 interface ConnectionDeleteDialogProps {
   open: boolean;
@@ -39,8 +43,8 @@ export function ConnectionDeleteDialog({
         <AlertDialogHeader>
           <AlertDialogTitle className="text-destructive">Desativar {connectionName}?</AlertDialogTitle>
           <AlertDialogDescription>
-            Isso apaga a instância desta conexão na Evolution API e o vínculo local.{' '}
-            <strong>Não pode ser desfeito.</strong>
+            A conexao deixa de enviar e receber mensagens e sai das listas. A instancia e o
+            historico ficam guardados para auditoria. Para voltar a usar este numero, conecte-o de novo.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <div className="space-y-2">
@@ -62,7 +66,7 @@ export function ConnectionDeleteDialog({
             onClick={onConfirm}
             className="bg-destructive hover:bg-destructive/90"
           >
-            Excluir conexão
+            Desativar conexao
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
