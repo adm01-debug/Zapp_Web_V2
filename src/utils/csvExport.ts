@@ -1,12 +1,10 @@
 /**
- * Exportação CSV dos relatórios (L-03).
+ * Montagem de CSV dos relat?rios (L-03).
  *
- * `useReportsData().getExportData()` já montava título, colunas, linhas e resumo —
- * mas nenhuma tela consumia, então o usuário não tinha como tirar o relatório.
- * Aqui a montagem é separada da descarga: `montarCsv` é pura (testável) e
- * `baixarCsv` só dispara o download no browser.
+ * `montarCsv` ? pura e test?vel; formata o texto que a tela mostra/copia.
+ * Audit ZAPP-24: a descarga (`baixarCsv`) saiu ? nenhum relat?rio sai do sistema.
  *
- * Separador `;` + BOM: é o que o Excel em pt-BR abre com uma coluna por campo.
+ * Separador `;` + BOM: ? o que o Excel em pt-BR abre com uma coluna por campo.
  */
 
 export interface CsvColumn {
