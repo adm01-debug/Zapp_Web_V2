@@ -176,44 +176,53 @@ Deno.test("auth: segredo do Vault indisponível falha fechado (401)", async () =
 // ── envio ─────────────────────────────────────────────────────────────────
 
 Deno.test("contato: enfileira, claima, envia pela instância da conexão e completa", async () => {
-  const chamadas: Chamada[] = [];
-  const pedidos: { url: string; init: RequestInit }[] = [];
-  const { handleZappSend } = await import("./index.ts");
-  const res = await handleZappSend(request(CORPO_CONTATO), {
-    supabase: fakeClient({
-      conexao: { id: "conn-1", instance_id: "PRINCIPAL", created_by: "user-1" },
-      contatoExistente: "contato-1",
-      claim: CLAIM_OK,
-    }, chamadas) as never,
-    serviceKey: SERVICE_KEY,
-    readVaultSecret: async () => "segredo",
-    env: { evolutionUrl: "https://evo.teste", evolutionKey: "key" },
-    fetch: async (url, init) => {
-      pedidos.push({ url, init });
-      return new Response(JSON.stringify({ key: { id: "EXT-1" } }), { status: 201 });
-    },
-  });
+  // O flavor é estado GLOBAL do processo: outro arquivo de teste da mesma suíte
+  // pode ter ligado `v2` e o tradutor deixaria de converter para a rota GO.
+  const flavorAnterior = Deno.env.get("EVOLUTION_API_FLAVOR");
+  Deno.env.delete("EVOLUTION_API_FLAVOR");
+  try {
+    const chamadas: Chamada[] = [];
+    const pedidos: { url: string; init: RequestInit }[] = [];
+    const { handleZappSend } = await import("./index.ts");
+    const res = await handleZappSend(request(CORPO_CONTATO), {
+      supabase: fakeClient({
+        conexao: { id: "conn-1", instance_id: "PRINCIPAL", created_by: "user-1" },
+        contatoExistente: "contato-1",
+        claim: CLAIM_OK,
+      }, chamadas) as never,
+      serviceKey: SERVICE_KEY,
+      readVaultSecret: async () => "segredo",
+      env: { evolutionUrl: "https://evo.teste", evolutionKey: "key" },
+      fetch: async (url, init) => {
+        pedidos.push({ url, init });
+        return new Response(JSON.stringify({ key: { id: "EXT-1" } }), { status: 201 });
+      },
+    });
 
-  const corpo = await res.json();
-  assertEquals(res.status, 200);
-  assertEquals(corpo.ok, true);
-  assertEquals(corpo.message_id, "msg-99");
-  assertEquals(corpo.external_id, "EXT-1");
+    const corpo = await res.json();
+    assertEquals(res.status, 200);
+    assertEquals(corpo.ok, true);
+    assertEquals(corpo.message_id, "msg-99");
+    assertEquals(corpo.external_id, "EXT-1");
 
-  const insert = chamadas.find((c) => c.tipo === "insert" && c.nome === "messages");
-  assert(insert);
-  const linha = insert.valores as Record<string, unknown>;
-  assertEquals(linha.client_message_id, CORPO_CONTATO.chave_idempotencia);
-  assertEquals(linha.contact_id, "contato-1");
-  assertEquals(linha.sender, "agent");
-  assertEquals(linha.status, "sending");
+    const insert = chamadas.find((c) => c.tipo === "insert" && c.nome === "messages");
+    assert(insert);
+    const linha = insert.valores as Record<string, unknown>;
+    assertEquals(linha.client_message_id, CORPO_CONTATO.chave_idempotencia);
+    assertEquals(linha.contact_id, "contato-1");
+    assertEquals(linha.sender, "agent");
+    assertEquals(linha.status, "sending");
 
-  assertEquals(chamadas.some((c) => c.nome === "complete_outbound_message"), true);
-  assertEquals(chamadas.some((c) => c.nome === "fail_outbound_message"), false);
-  // Sem `EVOLUTION_API_FLAVOR=v2` o evoFetch traduz a rota v2 para a GO
-  // (`/message/sendText/{instancia}` → `/send/text`, instância escolhida pelo
-  // token): o mesmo caminho que o message-delivery usa em produção.
-  assertEquals(pedidos[0].url, "https://evo.teste/send/text");
+    assertEquals(chamadas.some((c) => c.nome === "complete_outbound_message"), true);
+    assertEquals(chamadas.some((c) => c.nome === "fail_outbound_message"), false);
+    // Sem `EVOLUTION_API_FLAVOR=v2` o evoFetch traduz a rota v2 para a GO
+    // (`/message/sendText/{instancia}` → `/send/text`, instância escolhida pelo
+    // token): o mesmo caminho que o message-delivery usa em produção.
+    assertEquals(pedidos[0].url, "https://evo.teste/send/text");
+  } finally {
+    if (flavorAnterior === undefined) Deno.env.delete("EVOLUTION_API_FLAVOR");
+    else Deno.env.set("EVOLUTION_API_FLAVOR", flavorAnterior);
+  }
 });
 
 Deno.test("grupo: envia para o JID do grupo resolvido pelo nome", async () => {
