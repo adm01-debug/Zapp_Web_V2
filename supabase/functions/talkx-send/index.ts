@@ -258,6 +258,9 @@ export async function handleTalkxSend(
       if (!testInstanceId) {
         return new Response(JSON.stringify({ error: "Nenhuma instancia WhatsApp ativa na conexao" }), { status: 400, headers });
       }
+      // E20: os envios do teste são rota de instância — o token da conexão vai
+      // junto, senão a GO envia pela instância da credencial global.
+      const testInstanceToken = await resolveInstanceToken(supabase, testInstanceId);
       // X067: limite de envios de teste — 5 por janela de 10 minutos.
       const { data: limitRow } = await supabase
         .from("talkx_settings").select("value").eq("key", "test_send_limit").maybeSingle();
@@ -389,11 +392,15 @@ export async function handleTalkxSend(
                 caption: personalizedText,
                 ...(testFileName ? { fileName: testFileName } : {}),
               },
+            undefined,
+            undefined,
+            undefined,
+            testInstanceToken ?? undefined,
           );
         } else {
           sendRes = await evoFetch(evolutionUrl, evolutionKey, `/message/sendText/${testInstanceId}`, {
             number: cleanPhone, text: personalizedText,
-          });
+          }, undefined, undefined, undefined, testInstanceToken ?? undefined);
         }
         if (!sendRes.ok) {
           const errBody = await sendRes.text().catch(() => '');
