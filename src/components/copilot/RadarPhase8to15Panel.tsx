@@ -20,6 +20,11 @@ import { useSpeedToLead } from '@/hooks/copilot/useSpeedToLead';
 import { useCoachingTip } from '@/hooks/copilot/useCoachingTip';
 import { useGuardrails } from '@/hooks/copilot/useGuardrails';
 import { useProductRecommendation } from '@/hooks/copilot/useProductRecommendation';
+// CV-094 / CV-095 / CV-096 — follow-up e script de primeira resposta, feitos
+// junto das Fases 8-15 mas nunca montados em nenhum painel.
+import { useFirstResponseScript } from '@/hooks/copilot/useFirstResponseScript';
+import { useFollowUpTiming } from '@/hooks/copilot/useFollowUpTiming';
+import { useFollowUpContent } from '@/hooks/copilot/useFollowUpContent';
 
 import { ObjectionHandlerCard } from './ObjectionHandlerCard';
 import { DiscountGuardrailBanner } from './DiscountGuardrailBanner';
@@ -32,7 +37,7 @@ import { CoachingTipBanner } from './CoachingTipBanner';
 import { ProductRecommendationCard } from './ProductRecommendationCard';
 
 import { useCallback, useState } from 'react';
-import { ShieldAlert, Shield, Zap, AlertTriangle } from 'lucide-react';
+import { ShieldAlert, Shield, Zap, AlertTriangle, MessageCircle, Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface RadarPhase8to15PanelProps {
@@ -52,6 +57,10 @@ interface RadarPhase8to15PanelProps {
   lastAgentMessageAt?: Date | string | null;
   /** CV-139 — contato da conversa; habilita "Sugerir tratamento ao catálogo" na objeção. */
   contactId?: string;
+  /** CV-094/096 — histórico recente da conversa (script de 1ª resposta e follow-up). */
+  messages?: Array<{ content: string; sender: string }>;
+  /** CV-094 — true quando esta é a primeira mensagem do cliente na conversa. */
+  isFirstMessage?: boolean;
   className?: string;
 }
 
@@ -68,6 +77,8 @@ export function RadarPhase8to15Panel({
   firstClientMessageAt,
   lastAgentMessageAt,
   contactId,
+  messages = [],
+  isFirstMessage = false,
   className,
 }: RadarPhase8to15PanelProps) {
   const [objectionDismissed, setObjectionDismissed] = useState(false);
@@ -99,6 +110,10 @@ export function RadarPhase8to15Panel({
   const battleCard = useBattleCard({ clientText: lastClientMessage });
   const stall = useStallDetector({ lastClientMessage, minutesSinceLastMessage });
   const speedToLead = useSpeedToLead({ firstClientMessageAt, lastAgentMessageAt });
+  const firstResponse = useFirstResponseScript({ isFirstMessage, contactName: clientName || undefined });
+  const followUpTiming = useFollowUpTiming({ lastClientMessage, leadTemperature: thermometer.temperature });
+  const followUpContent = useFollowUpContent({ messages, contactName: clientName || undefined, daysSinceContact: daysSinceLastContact });
+  const showFollowUp = !isFirstMessage && daysSinceLastContact >= 1;
   // CV-105 — recomendação por IA. Fica sob demanda de propósito: cada clique é
   // uma chamada de edge paga, então o card só pede o payload quando o atendente
   // aperta. O gatilho é a última mensagem do cliente, a mesma fonte do resto
@@ -127,7 +142,9 @@ export function RadarPhase8to15Panel({
     upsell.length > 0 ||
     purchaseSignals.length > 0 ||
     (coachingTips.length > 0 && !coachingDismissed) ||
-    guardrailViolations.length > 0;
+    guardrailViolations.length > 0 ||
+    Boolean(firstResponse) ||
+    showFollowUp;
 
   if (!hasContent) return null;
 
@@ -196,6 +213,42 @@ export function RadarPhase8to15Panel({
               Ignorar
             </button>
           </div>
+        </div>
+      )}
+
+      {/* Script de primeira resposta (CV-094) */}
+      {firstResponse && (
+        <div className="rounded-lg border border-blue-500/30 bg-blue-50/50 dark:bg-blue-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <MessageCircle className="w-3.5 h-3.5 shrink-0 text-blue-500" />
+            <span className="text-xs font-medium text-foreground/80">Primeira resposta sugerida</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{firstResponse.rendered}</p>
+          <button
+            type="button"
+            className="mt-1 text-xs text-primary hover:underline"
+            onClick={() => onInsertText(firstResponse.rendered)}
+          >
+            Usar mensagem
+          </button>
+        </div>
+      )}
+
+      {/* Follow-up: timing + conteúdo (CV-095/CV-096) */}
+      {showFollowUp && (
+        <div className="rounded-lg border border-teal-500/30 bg-teal-50/50 dark:bg-teal-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 shrink-0 text-teal-500" />
+            <span className="text-xs font-medium text-foreground/80">{followUpTiming.reason}</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{followUpContent.body}</p>
+          <button
+            type="button"
+            className="mt-1 text-xs text-primary hover:underline"
+            onClick={() => onInsertText(followUpContent.body)}
+          >
+            Usar follow-up
+          </button>
         </div>
       )}
 
