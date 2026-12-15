@@ -91,3 +91,9 @@ Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que 
 <!-- origem 4080 --> ## Reverificação 12/12/2026
 <!-- origem 4080 --> - Implementação aberta: PR #3846 (`feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47)`) — autocomplete de membros + `notify_team_mentions`. Ainda não mergeada (fila).
 <!-- origem 4080 --> - Continua **PARCIAL** até a #3846 entrar. Não reimplementar.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<arquivo lote2> - **Estado**: IMPLEMENTADO
+<arquivo lote2> ## Reverificação 12/12/2026
+<arquivo lote2> - Implementação aberta: PR #3846 (`feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47)`) — autocomplete de membros + `notify_team_mentions`. Ainda não mergeada (fila).
+<arquivo lote2> - Continua **PARCIAL** até a #3846 entrar. Não reimplementar.

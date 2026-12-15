@@ -53,3 +53,10 @@ dono
 <!-- origem 3870 --> Existe `.github/workflows/notifica-falha-main.yml`, mas ele **só abre/comenta issue** com o label `falha-main`; não há passo de WhatsApp.
 <!-- origem 3870 --> Não há nenhum secret de WhatsApp/N8N/Evolution nos workflows (os secrets em uso são `SUPABASE_ACCESS_TOKEN`, `DESTINO_URL`, `CRON_SECRET`, `SETTINGS_GUARD_TOKEN`, `VERCEL_READONLY_TOKEN`, `TYPES_SYNC_PR_TOKEN`, `SUPABASE_DB_URL`, `PREVIEW_EGRESS_*`, `EXTERNAL_SUPABASE_*`).
 <!-- origem 3870 --> **Falta**: webhook de WhatsApp (N8N/Evolution) e o secret correspondente. Mexer em workflow + segredo é regra 8 — PR aberta e dono chamado, sem merge automático.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<arquivo lote2> - **Estado**: BLOQUEADO (12/12/2026 — infra/segredo, regra 8)
+<arquivo lote2> ## Reverificação 12/12/2026
+<arquivo lote2> Existe `.github/workflows/notifica-falha-main.yml`, mas ele **só abre/comenta issue** com o label `falha-main`; não há passo de WhatsApp.
+<arquivo lote2> Não há nenhum secret de WhatsApp/N8N/Evolution nos workflows (os secrets em uso são `SUPABASE_ACCESS_TOKEN`, `DESTINO_URL`, `CRON_SECRET`, `SETTINGS_GUARD_TOKEN`, `VERCEL_READONLY_TOKEN`, `TYPES_SYNC_PR_TOKEN`, `SUPABASE_DB_URL`, `PREVIEW_EGRESS_*`, `EXTERNAL_SUPABASE_*`).
+<arquivo lote2> **Falta**: webhook de WhatsApp (N8N/Evolution) e o secret correspondente. Mexer em workflow + segredo é regra 8 — PR aberta e dono chamado, sem merge automático.

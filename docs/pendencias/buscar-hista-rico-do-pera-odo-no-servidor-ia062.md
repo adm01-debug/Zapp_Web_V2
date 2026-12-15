@@ -62,3 +62,8 @@ Nada pendente neste item.
 <!-- origem main --> - PR #3493 mergeou em main (`merge_commit 676f3154bf`, `git merge-base --is-ancestor` = true).
 <!-- origem main --> - Substância: `src/components/inbox/ai-tools/periodCutoff.ts`, `src/components/inbox/AIConversationAssistant.tsx:72` (o servidor é quem lê o histórico do período).
 <!-- origem main --> - `npx vitest run src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx` → 8/8 pass, incluindo o `describe` "histórico do período no servidor (IA-062)" (15/12/2026).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<arquivo lote2> - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
+<arquivo lote2> - **Nota**: PR #3493 mergeada (`676f3154bfdd`, `merged=true`), commit ancestral de `origin/main`.
+<arquivo lote2> - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.

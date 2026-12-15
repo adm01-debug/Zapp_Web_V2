@@ -49,3 +49,9 @@ Nenhuma registrada.
 <!-- origem 3853 --> - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
 <!-- origem 3853 --> - **Nota**: PR #3520 mergeada (`d8956015c52b`, `merged=true`), commit ancestral de `origin/main`.
 <!-- origem 3853 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<arquivo lote2> - **Estado**: ENTREGUE (revisto em 10/12/2026)
+<arquivo lote2> - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
+<arquivo lote2> - **Nota**: PR #3520 mergeada (`d8956015c52b`, `merged=true`), commit ancestral de `origin/main`.
+<arquivo lote2> - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.

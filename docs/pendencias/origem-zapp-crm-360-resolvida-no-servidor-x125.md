@@ -78,3 +78,12 @@ X036, X038
 <!-- origem 3902 -->   Universo real hoje: **1 contato elegível** em `crm_contact_links` — o card fica habilitado, o volume
 <!-- origem 3902 -->   baixo é ausência de vinculação de CRM, não falha da cadeia UI→RPC.
 <!-- origem 3970 --> - **Em andamento**: PR #3849 + PR #3902 (trata deste item; conferir o estado antes de refazer)
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<arquivo lote2> - **Estado**: ENTREGUE (código em `main`, RPCs em produção — conferido em 13/12/2026)
+<arquivo lote2> - **Falta**: (revisto 10/12/2026) Refutado pela lente 2 (ligação). As peças citadas existem em main (bada3fac7e é ancestral de origin/main @ dee4d1fe92, commit confere) e as 3 funções/migration estão registradas em produção. Mas a cadeia UI→gate está quebrada: o card "CRM 360°"…
+<arquivo lote2> - **Produção (13/12/2026)**: as 4 funções existem em `tnnnlkbymytvtqngbbqh` —
+<arquivo lote2>   `talkx_crm360_contact_count()`, `talkx_crm360_contact_ids(p_limit,p_after)`,
+<arquivo lote2>   `talkx_crm360_contact_eligible(p_contact_id p)` e `snapshot_talkx_campaign_audience(p_campaign_id,p_expected_revision)`.
+<arquivo lote2>   Universo real hoje: **1 contato elegível** em `crm_contact_links` — o card fica habilitado, o volume
+<arquivo lote2>   baixo é ausência de vinculação de CRM, não falha da cadeia UI→RPC.

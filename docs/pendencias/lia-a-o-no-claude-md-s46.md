@@ -48,3 +48,20 @@ Joaquim (arquivo protegido)
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: PARCIAL
 <!-- origem 3844 --> - **Falta**: Atualizar texto
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<arquivo lote2> - **Estado**: IMPLEMENTADO
+<arquivo lote2> - **Falta**: nada
+<arquivo lote2> ## Entrega (12/12/2026)
+<arquivo lote2> - `CLAUDE.md` hoje tem 11 bytes, conteúdo `@AGENTS.md`: a "Lição de UI (2026-10-02)" não existe mais
+<arquivo lote2>   nesse arquivo, ela vive em `docs/agentes/regras-dominio.md` (seção `## UI`), que o `AGENTS.md` cita e
+<arquivo lote2>   que o guard `scripts/ci/check-claude-md-integrity.mjs` valida (seções obrigatórias + proibição de
+<arquivo lote2>   encolhimento >30%). Não há arquivo protegido do dono no caminho: a dependência "Joaquim (arquivo
+<arquivo lote2>   protegido)" citada na auditoria deixou de existir.
+<arquivo lote2> - Texto corrigido em `docs/agentes/regras-dominio.md`: a lição antiga ("estatísticas de contato não têm
+<arquivo lote2>   série histórica — não reintroduzir % de variação sem query real") virou falso-negativo depois da
+<arquivo lote2>   #1640 (SalesView/Journey passou a mostrar % real por janelas). O texto novo mantém a proibição do que
+<arquivo lote2>   era o problema real — derivar % de série inexistente ou hardcodar o número — e autoriza o % quando a
+<arquivo lote2>   janela anterior vier de query real no banco, citando `#1640` como precedente.
+<arquivo lote2> - Efeito: o agente que lê `AGENTS.md` → `docs/agentes/regras-dominio.md` não remove mais variação
+<arquivo lote2>   legítima do painel; e não reintroduz variação inventada.

@@ -49,3 +49,14 @@ Nenhuma registrada.
 <!-- origem 3982 --> - `gh pr view 3774` ? `MERGED` em `2026-12-10T09:53:44Z`.
 <!-- origem 3982 --> - `supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql` est? em `origin/main` (confirmado por `git ls-tree -r origin/main`).
 <!-- origem 3982 --> - Guard citado no card (`scripts/ci/`) acompanha a migration na mesma PR.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<arquivo lote2> - **Estado**: IMPLEMENTADO
+<arquivo lote2> - **Falta**: nada.
+<arquivo lote2> - **Reverificado (12/12/2026) — correção mergeada e viva**: a regressão de 10/12/2026 foi corrigida pela PR **#3774** (merge `0a3b2a7`, branch `claude/fix-dash025-myactive-open-261209-1230`), que criou `supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql`. Conferido em produção via `pg_proc.prosrc`: o `myActive` de `public.dashboard_contact_counts` hoje é `assigned_to = public.get_profile_id_for_user(auth.uid()) AND conversation_status = 'open'` — só conversa aberta. A proteção contra reintrodução existe na `main` em `scripts/ci/dashboard-contact-counts-myactive.unit.mjs` (falha se a última migration que redefine a função não mantiver `= 'open'`).
+<arquivo lote2> - **Verificação byte-a-byte**: última migration que define a função é `20261209040000`; o corpo em produção bate com ela (DASH-013 `pending` pela CTE `fila`, DASH-051 denominador do `slaRate`, trava E33, `deleted_at IS NULL` preservados).
+<arquivo lote2> ## Aplicado em produção (12/12/2026)
+<arquivo lote2> `20261209040000_dash025_myactive_open_restaurar.sql` estava mergeada na `main` e **não aplicada** em
+<arquivo lote2> `tnnnlkbymytvtqngbbqh` (drift: produção parava em `20261209160000`). Aplicada via MCP e registrada em
+<arquivo lote2> `supabase_migrations.schema_migrations`. Verificado no `pg_get_functiondef` de
+<arquivo lote2> `public.dashboard_contact_counts`: `myActive` voltou a exigir `conversation_status = 'open'`.
