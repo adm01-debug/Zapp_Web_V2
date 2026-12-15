@@ -53,6 +53,7 @@ vi.mock('@/hooks/integrations/useEvolutionApi', () => ({
     connectInstance: vi.fn(),
     getInstanceStatus: vi.fn(),
     deleteInstance: (...args: unknown[]) => mocks.deleteInstance(...args),
+    disconnectInstance: (...args: unknown[]) => mocks.disconnectInstance(...args),
   }),
 }));
 
