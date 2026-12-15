@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Com tasks em layout:'full', Lista e Agenda recebem o padding por dentro
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Falta**: Padding/scroll nas raízes de Lista, Agenda, cabeçalho e KPIs
+<!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3977 --> - **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3517
+<!-- origem 3977 --> ## Conferencia de 13/12/2026
+<!-- origem 3977 --> Censo automatico do ledger contra a `main`: a PR citada no estado (#3517) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
