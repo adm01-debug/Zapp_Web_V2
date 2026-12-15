@@ -95,6 +95,31 @@ trouxer, a coluna fica nula e o upsert **nunca apaga** um telefone já cadastrad
 migration do canal de envio e a ordem entre as duas migrations não é garantida. Sem a tabela o efeito é
 ignorado e a caixa continua gravada; depois do replay nada se perde.
 
+### Lado emissor (fila de saída)
+
+O Zapp **consome** nesta etapa, mas a malha só fecha se ele também puder emitir. A migration
+`20261218091000_promo_eventos_outbox.sql` é a cópia literal do modelo do kit (`sql/promo_eventos_modelo.sql`,
+RB-004 Parte 7 §3) e entrega:
+
+- `public.evento_destinos` — quem assina quais tipos (guarda só o **nome** da env var do segredo).
+- `public.outbox` + `public.outbox_entregas` — evento e uma entrega por destino, com `chave_unica` (idempotência
+  do emissor) e `status` `pendente/enviando/enviado/erro/morto`.
+- `public.eventos_publicar(...)`, `public.eventos_reservar_lote(p_limite)` (claim com `skip locked` + lease de
+  5 min), `public.eventos_finalizar(...)`, `public.eventos_reenfileirar(...)`,
+  `public.eventos_reprocessar_entrada(...)`, `public.eventos_reenviar_janela(...)`,
+  `public.eventos_republicar_sem_destino(...)` — todos `security definer`, `search_path = ''`, execução só de
+  `service_role`.
+- `public.evento_publicacao_falha` — publicar tipo que nenhum destino assina não é mais silêncio.
+- `public.evento_fila_saude` — pendentes, com erro, mortos, publicações sem destino e idade da fila por destino.
+
+Desvio único em relação ao modelo: o bloco `public.eventos_receber` do kit foi **omitido** — esta PR já cria a
+versão do Zapp, que grava a caixa e aplica o efeito de colaborador. O `create or replace` do kit, entrando
+depois, apagaria o efeito.
+
+Para emitir: cadastrar a linha em `evento_destinos` (`nome`, `tipos`, `segredo_env`) e chamar
+`select public.eventos_publicar('colaborador.atualizado', 'zapp', '<ids>'::jsonb, '<dados>'::jsonb)`. O despacho
+(HMAC no destino) é do despachante do kit; o Zapp ainda não roda um — quem precisar de entrega de saída
+contrata isso no mural.
 ## Diagnóstico
 
 ```sql
