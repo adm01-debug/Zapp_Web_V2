@@ -295,9 +295,9 @@ async function sendToProvider(
   path: string,
   payload: Record<string, unknown>,
 ): Promise<Response> {
-  const token = deps.instanceTokenOverride !== undefined
-    ? deps.instanceTokenOverride
-    : await resolveInstanceToken(deps.client, instance);
+  // Sem override (undefined ou null) o token vem da conexao via RPC.
+  const token = deps.instanceTokenOverride ??
+    await resolveInstanceToken(deps.client, instance);
   return await evoFetch(
     deps.evolutionUrl as string,
     deps.evolutionKey as string,
