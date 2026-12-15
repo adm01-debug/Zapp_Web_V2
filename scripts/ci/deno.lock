@@ -4,8 +4,8 @@
     "jsr:@std/assert@1": "1.0.19",
     "jsr:@std/internal@^1.0.12": "1.0.14",
     "npm:@supabase/supabase-js@2.87.1": "2.87.1",
-    "npm:@types/node@25.9.9": "25.9.9",
     "npm:qrcode@1.5.3": "1.5.3",
+    "npm:tslib@2.8.1": "2.8.1",
     "npm:zod@3.23.8": "3.23.8"
   },
   "jsr": {
@@ -403,7 +403,7 @@
   },
   "workspace": {
     "dependencies": [
-      "npm:@types/node@25.9.9"
+      "npm:tslib@2.8.1"
     ]
   }
 }
