@@ -36,6 +36,20 @@ reexports. Reconferência por `from '.*/<Nome>'`:
 | `inbox/TemplatesWithVariables.tsx` | aba "Com variáveis" de `inbox/MessageTemplates.tsx`, gravando em `message_templates` | `MessageTemplates.aba-variaveis-c16.test.tsx` |
 | `inbox/UniversityHelp.tsx` | `inbox/tabs/AiTab.tsx` (seção "Ajuda dos universitários") | `AiTab.test.tsx` |
 
+### Religados na varredura de 13/12/2026 (varredura por basename de import)
+
+| Arquivo | Onde passou a ser usado | Evidência |
+|---|---|---|
+| `inbox/tabs/ContactStatsStrip.tsx` | `inbox/tabs/SalesViewTab.tsx`, card "Atividade do contato" (mensagens, tempo médio, atendimentos, CSAT dos últimos 30 dias) | `SalesViewTab.test.tsx` + `ContactStatsStrip.test.tsx` |
+| `settings/ConnectionAlertPreferences.tsx` (PD-38/39) | `settings/SettingsView.tsx`, aba **Notificações** — as quatro preferências de aviso da saúde da conexão de WhatsApp | `SettingsView.test.tsx` + `ConnectionAlertPreferences.test.tsx` |
+| `talkx/TalkXHelp.tsx` (N-135) | `talkx/help/TalkXHelpCenter.tsx`, bloco "Mais vistos" na tela inicial da Ajuda | `talkx/__tests__/TalkXHelp.test.tsx` |
+
+`ConnectionAlertPreferences` fechava um ciclo quebrado: o `EvolutionDisconnectBanner`
+lia a preferência (`alert_on_degraded`/`alert_on_disconnected`) que **nenhuma tela
+gravava**. `TalkXHelp` idem: a RPC `talkx_help_top_topics` e a tabela
+`talkx_help_views` existem em produção (0 linhas) porque ninguém registrava a
+abertura — agora o clique grava por `recordTalkXHelpView`.
+
 ### Tinham consumidor (falso positivo da auditoria)
 
 `inbox/ai-tools/ToneSelector.tsx`, `inbox/ToolPanel.tsx`, `reports/ScheduledReportsManager.tsx`

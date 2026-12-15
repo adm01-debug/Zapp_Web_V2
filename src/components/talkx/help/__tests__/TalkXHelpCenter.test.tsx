@@ -6,6 +6,7 @@ import { HELP_EXAMPLE_QUERIES } from '../talkxHelpIndex';
 import { TalkXHelpCenter } from '../TalkXHelpCenter';
 import type { TalkXHelpRoute } from '../talkxHelpRoute';
 
+<<<<<<< HEAD
 // N-135 - a Ajuda agora fala com o Supabase (ranking + registro de leitura).
 // O setup de teste barra `fetch` para `supabase.co`, entao o modulo e mockado
 // inteiro: sem isto a tela quebra no import do cliente.
@@ -22,6 +23,12 @@ beforeEach(() => {
   supabaseMock.rpc.mockResolvedValue({ data: [], error: null });
   supabaseMock.insert.mockResolvedValue({ error: null });
 });
+=======
+// A secao "Mais vistos" consulta o banco por `useQuery`; estes testes cuidam da
+// navegacao/busca/atalho da Ajuda, e o render da secao tem teste proprio em
+// src/components/talkx/__tests__/TalkXHelp.test.tsx.
+vi.mock('../../TalkXHelp', () => ({ TalkXHelp: () => <div data-testid="stub-talkx-help" /> }));
+>>>>>>> 086a1e2906f (feat(ui): religa tres recursos prontos que ficaram sem tela (C-16))
 
 const SEARCH_PLACEHOLDER = 'O que você precisa de ajuda hoje?';
 
