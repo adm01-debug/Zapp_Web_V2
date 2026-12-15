@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "e29d8edec8b364412fdfb7fc97b30bd8647bf5ba9cc0a347ff677bf0dd9e4ac5"
+    "sha256": "fadc4bf9ebf6306c4c284f21fec6d89bcf8813fbb71a57b162c15421cc837dc5"
   },
   "summary": {
-    "function_count": 97,
-    "source_file_count": 208,
+    "function_count": 98,
+    "source_file_count": 210,
     "verify_jwt_true": 80,
-    "verify_jwt_false": 17
+    "verify_jwt_false": 18
   },
   "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
   "source_files": [
@@ -768,6 +768,16 @@
       "path": "supabase/functions/eventos-despachante/index.ts",
       "bytes": 1259,
       "sha256": "d9bfb8731a141e9a1aded417c4ff0c321e9ad5a3ab32eea23a38adf03a51a0e2"
+    },
+    {
+      "path": "supabase/functions/eventos-inbox/caixa.ts",
+      "bytes": 4493,
+      "sha256": "73006559649a6f3f10653f2c6c39a1f199e238a079ef9f027db7b802150eea35"
+    },
+    {
+      "path": "supabase/functions/eventos-inbox/index.ts",
+      "bytes": 2541,
+      "sha256": "268a5191d57295cc466eb60fef74fc9ec4b6a018d8eb2b88cdec5559ba6d185e"
     },
     {
       "path": "supabase/functions/evolution-api/index.ts",
@@ -2236,6 +2246,22 @@
       ]
     },
     {
+      "name": "eventos-inbox",
+      "entrypoint": "supabase/functions/eventos-inbox/index.ts",
+      "verify_jwt": false,
+      "source_sha256": "3f8cb0fda85e711041ab788f48ebf42be17cb397862cf993b3fffcf37e8b34c0",
+      "source_files": [
+        "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+        "supabase/functions/_shared/promo-tarefas/contrato.ts",
+        "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+        "supabase/functions/_shared/promo-tarefas/envelope.ts",
+        "supabase/functions/_shared/promo-tarefas/eventos.ts",
+        "supabase/functions/_shared/promo-tarefas/http.ts",
+        "supabase/functions/eventos-inbox/caixa.ts",
+        "supabase/functions/eventos-inbox/index.ts"
+      ]
+    },
+    {
       "name": "evolution-api",
       "entrypoint": "supabase/functions/evolution-api/index.ts",
       "verify_jwt": true,
@@ -3211,5 +3237,5 @@
       ]
     }
   ],
-  "manifest_sha256": "fe370a9c9e9ca64adebba32eab688f8db5fdad35f64d3175e4aaf925f3b84273"
+  "manifest_sha256": "e33b49a8a13a267deca2d65f6ffcdaeee5bcca9ba607e0cdcf466d7e6105fe82"
 }

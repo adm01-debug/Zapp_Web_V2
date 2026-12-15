@@ -103,31 +103,22 @@ verify_jwt = true
 [functions.ai-usage-outbox-drain]
 verify_jwt = false
 
-# ---------------------------------------------------------------------------
-# Porta unica de mensageria do ecossistema (Joaquim, 14/12/2026: toda mensagem
-# a colaborador ou grupo de trabalho sai pelo Zapp Web V2).
-# Autenticacao interna: Bearer ZAPP_INTEGRATION_API_KEY / chave zk_live_ por
-# cliente / x-cron-secret. Nenhuma aceita JWT de usuario, entao verify_jwt=false
-# e a funcao responde 401 fail-closed antes de tocar no banco.
-[functions.integration-messages]
-verify_jwt = false
-
-# Camada de endereco (colaborador por e-mail, grupo por group_key) + ledger de
-# idempotencia por request_id. Mesmo gate: EXTERNAL_SEND_SECRET no header.
-[functions.external-send-message]
-verify_jwt = false
-
-# Recado de maquina a colaborador/grupo (x-zapp-notify-secret). Fail-closed.
-[functions.zapp-notify]
-verify_jwt = false
-
-# Webhooks de saida do Zapp para os sistemas internos (assinatura HMAC).
-# Drenado por cron com x-cron-secret.
-[functions.webhook-dispatch]
+# cliente.respondeu v1 (despachante da outbox de resposta de cliente). Mesmo
+# desenho de auth interna da ai-usage-outbox-drain: verify_jwt=false e a porta
+# exige x-cron-secret igual ao segredo dedicado do Vault
+# (cliente_respondeu_outbox_drain_cron_secret). Sem o header certo responde 401
+# e nao le a fila.
+[functions.cliente-respondeu-despachar]
 verify_jwt = false
 
 [functions.eventos-despachante]
 verify_jwt = false
 
 [functions.eventos-inbox]
+# cliente.respondeu v1 (despachante da outbox de resposta de cliente). Mesmo
+# desenho de auth interna da ai-usage-outbox-drain: verify_jwt=false e a porta
+# exige x-cron-secret igual ao segredo dedicado do Vault
+# (cliente_respondeu_outbox_drain_cron_secret). Sem o header certo responde 401
+# e nao le a fila.
+[functions.cliente-respondeu-despachar]
 verify_jwt = false
