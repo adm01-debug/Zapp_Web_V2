@@ -75,10 +75,10 @@ DECLARE p record; t text;
 BEGIN
   FOREACH t IN ARRAY ARRAY['knowledge_base_articles', 'knowledge_base_files'] LOOP
     FOR p IN
-      SELECT policyname FROM pg_policy
+      SELECT polname FROM pg_policy
       WHERE polrelid = format('public.%I', t)::regclass AND polcmd = 'd'
     LOOP
-      EXECUTE format('DROP POLICY %I ON public.%I', p.policyname, t);
+      EXECUTE format('DROP POLICY %I ON public.%I', p.polname, t);
     END LOOP;
     EXECUTE format('REVOKE DELETE ON public.%I FROM authenticated, anon', t);
   END LOOP;

@@ -57,10 +57,10 @@ DO $$
 DECLARE p record;
 BEGIN
   FOR p IN
-    SELECT policyname FROM pg_policy
+    SELECT polname FROM pg_policy
     WHERE polrelid = 'public.contact_notes'::regclass AND polcmd = 'd'
   LOOP
-    EXECUTE format('DROP POLICY %I ON public.contact_notes', p.policyname);
+    EXECUTE format('DROP POLICY %I ON public.contact_notes', p.polname);
   END LOOP;
 END;
 $$;
