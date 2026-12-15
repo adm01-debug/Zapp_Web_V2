@@ -646,8 +646,8 @@
     },
     {
       "path": "supabase/functions/cliente-respondeu-despachar/index.ts",
-      "bytes": 13557,
-      "sha256": "d2233d8ae7b6d1f663d2ef18ab488cd62f83cd3ed3dea8a47dd867dbafb47368"
+      "bytes": 17071,
+      "sha256": "baffc93e37d8afc63bbb6185a5199747fdc6de95c1d89e49264b11527fb638ae"
     },
     {
       "path": "supabase/functions/connection-health-check/index.ts",
@@ -1867,7 +1867,7 @@
       "name": "cliente-respondeu-despachar",
       "entrypoint": "supabase/functions/cliente-respondeu-despachar/index.ts",
       "verify_jwt": false,
-      "source_sha256": "f243178879babf44deb7e47d06a5f15c7b2450ae357c78e95ef71da85c01a9f5",
+      "source_sha256": "925976a32b886f9581aa7a9f2ca4fadb40edcb23985589ea13ed362ffe060dcb",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/cron-secret-auth.ts",
@@ -3176,5 +3176,5 @@
       ]
     }
   ],
-  "manifest_sha256": "d53ffb2f5e043302829686c97e440631870559dddbcebb4d772a81411d967f4d"
+  "manifest_sha256": "bde3cac41a33b8c905bb735bc1288b2c0bddd25a057e7fd71e195d9a44dbcb95"
 }

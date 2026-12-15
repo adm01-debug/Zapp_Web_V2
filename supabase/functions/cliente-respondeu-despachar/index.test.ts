@@ -14,6 +14,7 @@ import {
   MAX_TENTATIVAS,
   montarEvento,
   normalizarLimite,
+  validarDestino,
   type Destino,
   type Pendente,
 } from "./index.ts";
@@ -144,4 +145,44 @@ Deno.test("limite preso a [1, LIMITE_MAXIMO]", () => {
   assertEquals(normalizarLimite(99999), 200);
   assertEquals(normalizarLimite("50"), 50);
   assertEquals(normalizarLimite("abc"), 100);
+});
+
+Deno.test("(g) cadastro de consumidor valida sistema/url/segredo", () => {
+  const bom = validarDestino({
+    sistema: "champions",
+    url: "https://champions.local/functions/v1/cliente-respondeu-receber",
+    segredo: "x".repeat(32),
+  });
+  assert(bom.ok);
+  if (bom.ok) {
+    assertEquals(bom.destino.sistema, "champions");
+    assertEquals(bom.destino.segredo_vault_nome, "champions_cliente_respondeu_secret");
+  }
+
+  // sistema fora do padrao, url sem https e segredo curto sao recusados.
+  assertEquals(validarDestino({ sistema: "Champions", url: "https://a.local", segredo: "y".repeat(32) }).ok, false);
+  assertEquals(validarDestino({ sistema: "c", url: "https://a.local", segredo: "y".repeat(32) }).ok, false);
+  assertEquals(validarDestino({ sistema: "gifts", url: "http://a.local", segredo: "y".repeat(32) }).ok, false);
+  assertEquals(validarDestino({ sistema: "gifts", url: "https://a.local", segredo: "curto" }).ok, false);
+  assertEquals(validarDestino(null).ok, false);
+});
+
+Deno.test("(h) cadastro exige x-cron-secret mesmo em ?acao=destino", async () => {
+  const req = new Request("https://zapp.local/cliente-respondeu-despachar?acao=destino", {
+    method: "POST",
+    body: JSON.stringify({ sistema: "gifts", url: "https://g.local/x", segredo: "z".repeat(32) }),
+    headers: { "content-type": "application/json" },
+  });
+  const resp = await handleClienteRespondeuDespachar(req, { cronSecret: SEGREDO });
+  assertEquals(resp.status, 401);
+});
+
+Deno.test("(i) cadastro recusa corpo invalido antes de tocar no banco", async () => {
+  const req = new Request("https://zapp.local/cliente-respondeu-despachar?acao=destino", {
+    method: "POST",
+    body: JSON.stringify({ sistema: "gifts", url: "ftp://g.local/x", segredo: "z".repeat(32) }),
+    headers: { "content-type": "application/json", "x-cron-secret": SEGREDO },
+  });
+  const resp = await handleClienteRespondeuDespachar(req, { cronSecret: SEGREDO });
+  assertEquals(resp.status, 400);
 });
