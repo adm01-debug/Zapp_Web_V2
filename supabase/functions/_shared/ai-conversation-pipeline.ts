@@ -94,6 +94,48 @@ export function resolvePeriodSince(periodDays: number, periodStart?: string | nu
 }
 
 /**
+ * IA-062 — janela de leitura do histórico no servidor. `null` em `since`/«until»
+ * significa “sem corte” (Qualquer data); `lastInteraction` pede a leitura até o
+ * início da última sessão contínua (mesmo gap de 4h da tela).
+ */
+export interface MessageWindow {
+  since?: string | null;
+  until?: string | null;
+  lastInteraction?: boolean;
+}
+
+/** Mesmo intervalo que a tela trata como “mesma interação” (PeriodFilterSelector). */
+const SESSION_GAP_MS = 4 * 60 * 60 * 1000;
+
+/**
+ * IA-062 — traduz o recorte escolhido no seletor para a janela que o servidor lê.
+ * `days` é o comportamento antigo (`periodStart` ou `agora - periodDays`); `custom`
+ * usa as duas pontas; `all` não corta nada; `last_interaction` delega ao leitor
+ * (só se sabe onde a sessão começou lendo de trás para frente).
+ */
+export function resolveMessageWindow(input: {
+  periodMode?: string | null;
+  periodDays?: number | null;
+  periodStart?: string | null;
+  periodEnd?: string | null;
+}, now: Date = new Date()): MessageWindow {
+  const modo = input.periodMode ?? (typeof input.periodDays === 'number' ? 'days' : 'all');
+  if (modo === 'all') return {};
+  if (modo === 'last_interaction') return { lastInteraction: true };
+  if (modo === 'custom') {
+    // Data inválida não pode virar “sem corte” silencioso: nesse caso o cliente
+    // errou o cálculo e a tela mostraria um recorte que o servidor ignorou.
+    const since = input.periodStart ? Date.parse(input.periodStart) : NaN;
+    const until = input.periodEnd ? Date.parse(input.periodEnd) : NaN;
+    return {
+      since: Number.isNaN(since) ? null : new Date(since).toISOString(),
+      until: Number.isNaN(until) ? null : new Date(until).toISOString(),
+    };
+  }
+  return { since: resolvePeriodSince(input.periodDays ?? 1, input.periodStart, now) };
+}
+
+/**
  * IA-062 — histórico do período buscado no SERVIDOR, não só o que a tela tinha
  * carregado. O `client` deve ser o autenticado do usuário (`createAuthedClient`):
  * quem decide o que ele pode ler é a RLS de `messages`.
@@ -110,29 +152,126 @@ export async function loadPeriodMessages(
   sinceIso: string,
   cap: number = CONTEXT_LIMITS.maxMessages,
 ): Promise<ConversationTurn[]> {
-  const newestFirst: Array<{ id?: string | null; sender?: string | null; content?: string | null; created_at?: string | null }> = [];
+  return loadWindowMessages(client, contactId, { since: sinceIso }, cap);
+}
+
+/**
+ * IA-062 — leitura da janela resolvida: `since`/«until» opcionais e o modo
+ * “última interação”, que para de página quando encontra o gap de sessão.
+ * O resto (paginação, tetos do contrato, máscara de documento, ordem
+ * cronológica) é exatamente o de `loadPeriodMessages`.
+ */
+export async function loadWindowMessages(
+  client: SupabaseClient,
+  contactId: string,
+  window: MessageWindow,
+  cap: number = CONTEXT_LIMITS.maxMessages,
+): Promise<ConversationTurn[]> {
+  const newestFirst: MessageRow[] = [];
   for (let offset = 0; offset < cap; offset += PERIOD_PAGE_SIZE) {
     const end = Math.min(offset + PERIOD_PAGE_SIZE, cap) - 1;
-    const { data, error } = await client
+    let query = client
       .from('messages')
-      .select('id, sender, content, message_type, created_at')
+      .select('id, sender, content, message_type, caption, media_filename, transcription, created_at')
       .eq('contact_id', contactId)
-      .gte('created_at', sinceIso)
       .or('is_deleted.is.null,is_deleted.eq.false')
-      .in('sender', ['agent', 'contact'])
+      .in('sender', ['agent', 'contact']);
+    if (window.since) query = query.gte('created_at', window.since);
+    if (window.until) query = query.lte('created_at', window.until);
+    const { data, error } = await query
       .order('created_at', { ascending: false })
       .range(offset, end);
     if (error) throw new Error(`Falha ao ler o histórico do período: ${error.message}`);
     const page = Array.isArray(data) ? data : [];
     newestFirst.push(...page);
+    // “Última interação”: a sessão termina no primeiro intervalo maior que o
+    // gap; a mensagem anterior a ele já é a conversa de outro dia.
+    if (window.lastInteraction && page.length >= 2) {
+      for (let i = 0; i < page.length - 1; i++) {
+        const novo = Date.parse(page[i]?.created_at ?? '');
+        const velho = Date.parse(page[i + 1]?.created_at ?? '');
+        if (!Number.isNaN(novo) && !Number.isNaN(velho) && novo - velho > SESSION_GAP_MS) {
+          newestFirst.length = newestFirst.length - page.length + i + 1;
+          return toTurns(newestFirst);
+        }
+      }
+    }
     if (page.length < end - offset + 1) break;
   }
 
-  // Teto agregado: mantém as mais NOVAS que cabem; o resto (mais antigo) sai.
+  return toTurns(newestFirst);
+}
+
+/** Linha lida de `messages` — traz o que o enriquecimento de mídia precisa. */
+interface MessageRow {
+  id?: string | null;
+  sender?: string | null;
+  content?: string | null;
+  message_type?: string | null;
+  caption?: string | null;
+  media_filename?: string | null;
+  transcription?: string | null;
+  created_at?: string | null;
+}
+
+/** Prefixo da transcrição de áudio (mesmo texto do front, IA-139). */
+const AUDIO_PREFIX = 'Áudio transcrito: ';
+/** Teto da transcrição incluída por áudio. */
+const MAX_TRANSCRIPTION = 1000;
+const MEDIA_PLACEHOLDERS = new Set(['[Áudio]', '[Imagem]', '[Vídeo]', '[Documento]', '[Arquivo]']);
+
+const textoLimpo = (valor: string | null | undefined): string =>
+  typeof valor === 'string' ? valor.trim() : '';
+
+function truncarTexto(texto: string, max: number): string {
+  return texto.length > max ? `${texto.slice(0, max - 1)}…` : texto;
+}
+
+/**
+ * IA-139 levado para o servidor (IA-062): quando o histórico é lido do banco, o
+ * áudio entrava como "[Audio]" e o documento só pelo nome. Usa transcrição e
+ * legenda que já existem na mensagem, sem duplicar o que o webhook já gravou
+ * no `content`. Máscara de PII continua sendo aplicada depois, em `toTurns`.
+ */
+export function enrichTurnContent(row: MessageRow): string {
+  const content = typeof row.content === 'string' ? row.content : '';
+  const tipo = row.message_type ?? 'text';
+  const placeholder = MEDIA_PLACEHOLDERS.has(content.trim());
+
+  if (tipo === 'audio' || tipo === 'ptt') {
+    const transcricao = textoLimpo(row.transcription);
+    if (!transcricao) return content;
+    return AUDIO_PREFIX + truncarTexto(transcricao, MAX_TRANSCRIPTION);
+  }
+
+  if (tipo === 'document' || tipo === 'file') {
+    const nome = textoLimpo(row.media_filename);
+    if (!nome) return content;
+    const legenda = textoLimpo(row.caption);
+    const texto = legenda && legenda !== nome
+      ? legenda
+      : !placeholder && content.trim() !== nome ? content.trim() : '';
+    return truncarTexto(
+      texto ? `Documento ${nome}: ${texto}` : `Documento ${nome}`,
+      CONTEXT_LIMITS.maxSingleMessageChars,
+    );
+  }
+
+  if ((tipo === 'image' || tipo === 'video') && placeholder) {
+    const legenda = textoLimpo(row.caption);
+    if (!legenda) return content;
+    return truncarTexto(`${tipo === 'image' ? 'Imagem' : 'Vídeo'} com legenda: ${legenda}`, CONTEXT_LIMITS.maxSingleMessageChars);
+  }
+
+  return content;
+}
+
+/** Tetos do contrato + máscara, na ordem cronológica. As mais novas ganham a vaga. */
+function toTurns(newestFirst: MessageRow[]): ConversationTurn[] {
   const kept: ConversationTurn[] = [];
   let totalChars = 0;
   for (const row of newestFirst) {
-    const content = (typeof row.content === 'string' ? row.content : '').slice(0, CONTEXT_LIMITS.maxSingleMessageChars);
+    const content = enrichTurnContent(row).slice(0, CONTEXT_LIMITS.maxSingleMessageChars);
     if (totalChars + content.length > CONTEXT_LIMITS.maxTotalChars) break;
     totalChars += content.length;
     kept.push({
