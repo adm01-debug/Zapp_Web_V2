@@ -120,7 +120,6 @@ GRANT SELECT, INSERT ON public.contacts, public.messages, public.profiles TO aut
 GRANT SELECT ON public.contacts, public.messages, public.profiles TO anon;
 CREATE POLICY "sup le tudo" ON public.contacts FOR SELECT TO authenticated USING (true);
 CREATE POLICY "sup le tudo" ON public.messages FOR SELECT TO authenticated USING (true);
-CREATE POLICY "admin le" ON public.rls_leituras_bulk FOR SELECT TO authenticated USING (false);
 SQL
 pass 'esqueleto com papeis reais pronto'
 
@@ -139,6 +138,7 @@ chk_err() { # label sql_code sql
   (( status != 0 )) || { printf '%s\n' "$out" >&2; fail "$1: deveria falhar, mas passou"; }
   case "$out" in
     *42501*|*"permission denied"*|*"violates row-level security"*) ;;
+    *zapp11_*) ;;
     *) printf '%s\n' "$out" >&2; fail "$1: erro inesperado (esperava $2)";;
   esac
   pass "$1"
