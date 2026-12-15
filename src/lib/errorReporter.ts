@@ -6,6 +6,7 @@
 import { logAudit } from '@/lib/audit';
 import { getSessionId } from '@/lib/logger';
 import { redactPII, redactPIIValue } from '@/lib/redactPII';
+import { enviarEventoSentry } from '@/lib/sentryTransport';
 
 // Global injetado pelo define do Vite; ausente em jsdom/vitest — o typeof
 // guard evita ReferenceError em qualquer teste que importe os boundaries.
@@ -80,5 +81,14 @@ export function reportClientError(
       buildId: BUILD_ID.slice(0, 12),
       sessionId: getSessionId(),
     }) as Record<string, unknown>,
+  });
+  // Espelho externo (sl056): no-op sem `VITE_SENTRY_DSN`. Fire-and-forget — o envio
+  // ao Sentry nunca pode atrasar nem quebrar o caminho que já grava em `audit_logs`.
+  void enviarEventoSentry({
+    level: 'error',
+    message,
+    stack: safeStack,
+    tags: { ...(source ? { source } : {}), buildId: BUILD_ID.slice(0, 12) },
+    extra: { ...context, path: window.location.pathname, sessionId: getSessionId() },
   });
 }
