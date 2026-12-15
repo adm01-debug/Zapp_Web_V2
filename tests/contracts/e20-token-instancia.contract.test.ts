@@ -18,6 +18,7 @@ const arquivos = [
   'supabase/functions/recover-corrupted-audios/index.ts',
   'supabase/functions/recover-message-media/index.ts',
   'supabase/functions/talkx-send/index.ts',
+  'supabase/functions/webhook-diagnostic/index.ts',
 ];
 
 // Bloco de cada chamada `evoFetch(...)`, com parênteses balanceados.
