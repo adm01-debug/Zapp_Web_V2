@@ -951,9 +951,13 @@ export async function handleIntegrationMessagesRequest(
     return await handleSend(req, deps, "media");
   }
   // Contrato "projeto/audiencia" usado pelos sistemas (Supply, Singu, DP, Loggi).
-  // Mesma assinatura da `external-send-message`; o path fica aqui para nao criar
-  // uma segunda porta (manifest e config.toml sao gerados por edge).
-  if (path.endsWith("/external-send-message")) {
+  // Responde na raiz da edge e em `/external-send-message`: o slug da function e o
+  // primeiro segmento da URL, entao a raiz e o caminho que os consumidores alcancam
+  // trocando so `ZAPP_API_URL`.
+  const segments = path.split("/");
+  const isProjectPath = path.endsWith("/external-send-message") ||
+    segments[segments.length - 1] === "integration-messages";
+  if (isProjectPath) {
     if (method === "GET") return await handleProjectList(req, deps);
     if (method === "POST") return await handleProjectSend(req, deps);
   }

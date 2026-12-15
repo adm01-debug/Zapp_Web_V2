@@ -217,6 +217,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
   /external-send-message:
+    description: |
+      Mesmo contrato servido na raiz da edge (`GET /` e `POST /`): o slug da function
+      e o primeiro segmento da URL, entao quem ja aponta para uma porta de envio troca
+      so `ZAPP_API_URL` e mantem o corpo.
     get:
       tags: [mensagens]
       summary: Lista os grupos de trabalho que o Zapp conhece (contrato dos sistemas)

@@ -126,10 +126,14 @@ de envio com regra propria:
 
 | Chamada | O que faz |
 | --- | --- |
-| `GET /external-send-message` | lista os grupos que o Zapp conhece (`{groups, count}`) - o chamador precisa do nome exato |
-| `POST` com `action: "send"` | envia para `recipients[]` (audiencia `collaborator`) ou `group_keys[]`/`group_jids[]` (audiencia `group`) |
+| `GET /` ou `GET /external-send-message` | lista os grupos que o Zapp conhece (`{groups, count}`) - o chamador precisa do nome exato |
+| `POST /` ou `POST /external-send-message`, `action: "send"` | envia para `recipients[]` (audiencia `collaborator`) ou `group_keys[]`/`group_jids[]` (audiencia `group`) |
 | `POST` com `action: "list"` | mesma resposta do `GET` |
 | `POST` com `action: "sync_collaborators"` / `"upsert_group"` | `501 action_not_implemented`: colaborador e dado do DP e grupo e cadastro do Zapp - a porta de envio nao escreve cadastro |
+
+O slug da function e o primeiro segmento da URL, entao quem ja aponta para uma porta de envio troca so
+`ZAPP_API_URL` (a raiz da edge responde o contrato). `/external-send-message` continua aceito para quem
+monta o caminho completo.
 
 Regras que valem nesse path:
 
