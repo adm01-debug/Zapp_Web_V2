@@ -139,19 +139,6 @@ export function useCRUD<T extends BaseEntity>(config: CRUDConfig<T>) {
     onError: () => toast.error(messages.error || 'Erro ao atualizar registro'),
   });
 
-  const deleteMutation = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await fromTable(tableName)
-        .delete()
-        .eq('id', id);
-      if (error) throw error;
-    },
-    onSuccess: () => { 
-      queryClient.invalidateQueries({ queryKey }); 
-      toast.success(messages.deleteSuccess || 'Registro removido!'); 
-    },
-    onError: () => toast.error(messages.error || 'Erro ao remover registro'),
-  });
 
   const softDeleteMutation = useMutation({
     mutationFn: async (id: string) => {
@@ -166,13 +153,19 @@ export function useCRUD<T extends BaseEntity>(config: CRUDConfig<T>) {
     },
   });
 
-  const bulkDelete = async (ids: string[]) => {
+  /**
+   * ZAPP-20: nao existe exclusao fisica neste hook. "Excluir" aqui e ARQUIVAR
+   * (carimba `softDeleteColumn`), que e o padrao do produto: nenhuma linha some,
+   * nem individual nem em lote. Antes desta funcao havia um DELETE real
+   * disponivel para qualquer tabela, com a lista de ids recebida da tela.
+   */
+  const bulkArchive = async (ids: string[]) => {
     const { error } = await fromTable(tableName)
-      .delete()
+      .update({ [softDeleteColumn]: new Date().toISOString() } as Record<string, unknown>)
       .in('id', ids);
     if (error) throw error;
     queryClient.invalidateQueries({ queryKey });
-    toast.success(`${ids.length} registros removidos!`);
+    toast.success(`${ids.length} registros arquivados!`);
   };
 
   return {
@@ -180,12 +173,14 @@ export function useCRUD<T extends BaseEntity>(config: CRUDConfig<T>) {
     useGetById, 
     create: createMutation.mutate, 
     update: updateMutation.mutate,
-    delete: deleteMutation.mutate, 
-    softDelete: softDeleteMutation.mutate, 
-    bulkDelete,
+    /** ZAPP-20: mesmo que `softDelete`; o nome antigo continua aceito. */
+    delete: softDeleteMutation.mutate,
+    softDelete: softDeleteMutation.mutate,
+    bulkDelete: bulkArchive,
+    bulkArchive,
     isCreating: createMutation.isPending, 
     isUpdating: updateMutation.isPending, 
-    isDeleting: deleteMutation.isPending,
+    isDeleting: softDeleteMutation.isPending,
   };
 }
 
