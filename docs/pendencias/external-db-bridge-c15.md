@@ -38,3 +38,9 @@ Nenhuma registrada.
 
 - —
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificacao (13/12/2026)
+
+`grep` por `external-db-bridge` fora da propria pasta retorna zero chamadores: o front usa `external-db-proxy` (`src/lib/externalProxy.ts:33`), e o proxy nao invoca o bridge.
+
+**Nao remover sem antes confirmar chamador externo.** A funcao e `service_role` com allowlist de tabelas (`TABLE_ALLOWLIST`) e de RPCs (`RPC_ALLOWLIST`) em `supabase/functions/external-db-bridge/index.ts:6-20`, o que a torna um ponto de acesso plausivel para automacoes externas (n8n/CRM). O card continua aberto apenas pela decisao "remover ou usar": a resposta correta hoje e **manter e declarar como bridge de terceiros**, nao apagar.
