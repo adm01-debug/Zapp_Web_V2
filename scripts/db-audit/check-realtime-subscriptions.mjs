@@ -196,6 +196,16 @@ export function extractRealtimeSubscriptions(source, fileName = 'fixture.ts') {
   return { subscriptions, unresolved };
 }
 
+// O `vendor-sync` copia o pacote `promo-tarefas` inteiro. `adapters/supabaseTarefas.ts` é o
+// adapter de dados do host Promo (tabela `tarefas`); o Zapp não o adota — a fonte ativa é
+// `supabaseConversationTasks`, registrada em `src/integrations/promo-tarefas/index.ts`. Sem
+// consumidor no Zapp a subscription não executa, e `public.tarefas` não existe no nosso banco:
+// exigi-la na publicação realtime seria exigir uma tabela que o sistema não tem. O arquivo segue
+// coberto pelo `conferir()` de `scripts/check-promo-tarefas.mjs` (cópia idêntica ao lock).
+const ARQUIVOS_DE_OUTRO_HOST = new Set([
+  path.join('vendor', 'promo-tarefas', 'adapters', 'supabaseTarefas.ts'),
+]);
+
 function sourceFiles(root) {
   const files = [];
   const visit = directory => {
@@ -209,7 +219,9 @@ function sourceFiles(root) {
     }
   };
   visit(root);
-  return files.sort((a, b) => a.localeCompare(b));
+  return files
+    .filter(file => !ARQUIVOS_DE_OUTRO_HOST.has(path.relative(root, file)))
+    .sort((a, b) => a.localeCompare(b));
 }
 
 export function evaluateRealtimeSubscriptions(root = 'src', baseline = loadRealtimeBaseline()) {
