@@ -17,6 +17,12 @@ const h = vi.hoisted(() => ({
   metricsError: null as { message: string; code?: string } | null,
   pending: false,
   rpcCalls: [] as Array<{ fn: string; args: Record<string, unknown> }>,
+  /** DASH-022 — linhas da RPC de autoria (por agente E por fila). */
+  byActor: [] as Array<Record<string, unknown>>,
+  byActorError: null as { message: string; code?: string } | null,
+  /** Nomes das filas; a tabela delas é enfeite. */
+  queues: [] as Array<{ id: string; name: string | null }>,
+  queuesError: null as { message: string } | null,
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -30,6 +36,13 @@ vi.mock('@/integrations/supabase/client', () => ({
         onRejected?: (e: unknown) => unknown
       ) => {
         if (h.pending) return new Promise(() => {});
+        // DASH-022 (eixo fila): o nome da fila é enfeite — falhar aqui não pode zerar número.
+        if (table === 'queues') {
+          const resposta = h.queuesError
+            ? { data: null, error: h.queuesError }
+            : { data: h.queues, error: null };
+          return Promise.resolve(resposta).then(onFulfilled, onRejected);
+        }
         if (table !== 'profiles') {
           return Promise.resolve({ data: [], error: null }).then(onFulfilled, onRejected);
         }
@@ -42,6 +55,14 @@ vi.mock('@/integrations/supabase/client', () => ({
     },
     rpc: (fn: string, args: Record<string, unknown>) => {
       h.rpcCalls.push({ fn, args });
+      // DASH-022: a RPC de autoria alimenta só o eixo fila; as métricas do topo
+      // continuam vindo de `sla_first_response_metrics`.
+      if (fn === 'sla_first_response_by_actor') {
+        const resposta = h.byActorError
+          ? { data: null, error: h.byActorError }
+          : { data: h.byActor, error: null };
+        return Promise.resolve(resposta);
+      }
       if (h.metricsError) {
         return Promise.resolve({ data: null, error: h.metricsError });
       }
@@ -81,6 +102,10 @@ describe('useSLAMetrics (DASH-031 — totais agregados no servidor)', () => {
     h.metricsError = null;
     h.pending = false;
     h.rpcCalls = [];
+    h.byActor = [];
+    h.byActorError = null;
+    h.queues = [];
+    h.queuesError = null;
   });
 
   it('usa os contadores da RPC e calcula a taxa sobre as avaliadas', async () => {
@@ -205,6 +230,55 @@ describe('useSLAMetrics (DASH-031 — totais agregados no servidor)', () => {
     await waitFor(() => expect(result.current.loading).toBe(false));
 
     expect(result.current.data?.overall.totalConversations).toBe(50000);
-    expect(h.rpcCalls.map((c) => c.fn)).not.toContain('sla_first_response_by_actor');
+    // DASH-022: o eixo fila é agregado no servidor (uma linha por agente/fila), não baixando
+    // linhas de conversation_sla — o total do topo continua vindo só da RPC de métricas.
+    expect(h.rpcCalls.filter((c) => c.fn === 'sla_first_response_by_actor')).toHaveLength(1);
+    expect(h.rpcCalls.map((c) => c.fn)).not.toContain('conversation_sla');
+  });
+
+  it('DASH-022 (eixo fila): agrega a RPC de autoria por queue_id e nomeia a fila', async () => {
+    h.queues = [
+      { id: 'q1', name: 'Comercial' },
+      { id: 'q2', name: 'Suporte' },
+    ];
+    h.metrics = resposta({ totalConversations: 6, evaluated: 6, onTime: 3, breached: 3, pending: 0 });
+    h.byActor = [
+      { agent_id: 'a1', queue_id: 'q1', evaluated: 2, on_time: 1, breached: 1, pending: 0 },
+      { agent_id: 'a2', queue_id: 'q1', evaluated: 1, on_time: 0, breached: 1, pending: 0 },
+      { agent_id: 'a3', queue_id: 'q2', evaluated: 3, on_time: 2, breached: 1, pending: 1 },
+      { agent_id: 'a1', queue_id: null, evaluated: 1, on_time: 1, breached: 0, pending: 0 },
+    ];
+
+    const { result } = renderHook(() => useSLAMetrics('all'), { wrapper: createWrapper() });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    const filas = result.current.data?.byQueue ?? [];
+    // Ordenado por volume (avaliadas + pendentes): Suporte 4, Comercial 3, Sem fila 1.
+    expect(filas.map((f) => f.queueName)).toEqual(['Suporte', 'Comercial', 'Sem fila']);
+    expect(filas[0].firstResponse).toEqual({ total: 3, onTime: 2, breached: 1, pending: 1, rate: 66.7 });
+    expect(filas[1].firstResponse).toEqual({ total: 3, onTime: 1, breached: 2, pending: 0, rate: 33.3 });
+    expect(filas[2]).toMatchObject({ queueId: '', queueName: 'Sem fila', overallRate: 100 });
+  });
+
+  it('DASH-022 (eixo fila): sem nome da fila usa rótulo neutro em vez de quebrar', async () => {
+    h.metrics = resposta({ totalConversations: 1, evaluated: 1, onTime: 1, breached: 0, pending: 0 });
+    h.byActor = [{ agent_id: 'a1', queue_id: 'q-removida', evaluated: 1, on_time: 1, breached: 0, pending: 0 }];
+
+    const { result } = renderHook(() => useSLAMetrics('today'), { wrapper: createWrapper() });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(result.current.data?.byQueue[0].queueName).toBe('Fila removida');
+  });
+
+  it('DASH-022 (eixo fila): RPC de autoria falhando não derruba as métricas do topo', async () => {
+    h.metrics = resposta({ totalConversations: 3, evaluated: 3, onTime: 2, breached: 1, pending: 0 });
+    h.byActorError = { message: 'function does not exist', code: 'PGRST202' };
+
+    const { result } = renderHook(() => useSLAMetrics('today'), { wrapper: createWrapper() });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(result.current.isError).toBe(false);
+    expect(result.current.data?.overall.totalConversations).toBe(3);
+    expect(result.current.data?.byQueue).toEqual([]);
   });
 });

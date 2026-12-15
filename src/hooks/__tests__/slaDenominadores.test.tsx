@@ -87,6 +87,9 @@ vi.mock('@/integrations/supabase/client', () => ({
     // (migration validada em produção): mesma elegibilidade do `slaFirstResponse.ts`, autoria pelo
     // `assigned_to` (aqui as fixtures não têm evento de transferência).
     rpc: vi.fn((fn: string) => {
+      // DASH-022 (eixo fila): a RPC de autoria alimenta só a tabela por fila; este teste
+      // mede os denominadores do topo e do eixo agente.
+      if (fn === 'sla_first_response_by_actor') return Promise.resolve({ data: [], error: null });
       if (fn !== 'sla_first_response_metrics') {
         return Promise.resolve({ data: null, error: { message: 'rpc ausente' } });
       }

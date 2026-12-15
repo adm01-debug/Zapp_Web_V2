@@ -1,9 +1,9 @@
 # DASH-022 — Autoria e fila do momento do fato
 
-- **Estado**: PARCIAL — autoria entregue; resta visao por fila (decisao de produto)
+- **Estado**: IMPLEMENTADO — autoria no servidor (09/12) + visão por fila na tela de SLA (15/12)
 - **Reverificado (09/12/2026)**: `src/hooks/sla/useSLAMetrics.ts:103,129` já usa a RPC `sla_first_response_metrics` (`supabase/migrations/20261204091000_dash031_sla_metricas_agregadas.sql`) e não lê mais `contacts.assigned_to`; migrations `20261129170000`, `20261204091000` e `20261206234500` estão no ledger.
   Defeito: o filtro de evento (`20261204091000...sql:53`, `20261129170000...sql:55`, `20261206234500...sql:54`) usa `('agent','transfer','queue_transfer','transfer_to_human')`, mas `trg_log_assignment_change` (`20260409100431_b1be1682-6494-4659-a9f4-6290237840fc.sql:43-60`) grava `assign`, `unassign`, `transfer` e `queue_transfer`; `agent` e `transfer_to_human` não existem e `assign` fica de fora, então a autoria cai no dono atual. Coberto por outra PR.
-  Eixo fila: `sla_first_response_by_actor` devolve `queue_id`, mas nenhuma tela o consome. O texto abaixo é o da auditoria original e pode estar defasado em relação a este parágrafo.
+  Eixo fila: **fechado em 15/12/2026** — `sla_first_response_by_actor` devolve `queue_id`, mas nenhuma tela o consumia; agora `src/hooks/sla/useSLAMetrics.ts` chama a RPC e agrega por fila (`byQueue`), e `src/components/queues/SLAQueueTable.tsx` mostra "SLA por Fila" logo abaixo de "SLA por Agente" em `/sla`. A fila exibida é a do instante do fato, não a fila atual do contato. Provado por `src/hooks/__tests__/useSLAMetrics.test.tsx` (casos "DASH-022 (eixo fila)": agragação por `queue_id`, "Sem fila", "Fila removida" e RPC ausente não derrubando o topo) e pelos 420 testes verdes de `src/components/queues`, `src/components/dashboard` e `src/hooks/__tests__`. O texto abaixo é o da auditoria original e pode estar defasado em relação a este parágrafo.
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

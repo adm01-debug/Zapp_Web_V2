@@ -28,6 +28,7 @@ vi.mock('@/hooks/sla/useSLAMetrics', () => ({
         overallRate: 85,
       },
       byAgent: [],
+      byQueue: [],
     },
   }),
 }));
@@ -38,6 +39,7 @@ vi.mock('@/hooks/sla/useSLAHistory', () => ({
 
 // Filhos pesados: isolam a composicao da tela propria do SLADashboard.
 vi.mock('../SLAMetricCards', () => ({ SLAMetricCards: () => <div data-testid="metric-cards" /> }));
+vi.mock('../SLAQueueTable', () => ({ SLAQueueTable: () => <div data-testid="queue-table" /> }));
 vi.mock('../SLAAgentTable', () => ({ SLAAgentTable: () => <div data-testid="agent-table" /> }));
 vi.mock('@/components/settings/SLAConfigurationManager', () => ({ SLAConfigurationManager: () => null }));
 vi.mock('@/components/settings/SLARulesManager', () => ({ SLARulesManager: () => null }));

@@ -12,6 +12,8 @@ vi.mock('@/hooks/sla/useSLAMetrics', () => ({
       },
       overallRate: 85.5,
       totalConversations: 500,
+      byAgent: [],
+      byQueue: [],
     },
     loading: false,
   }),
