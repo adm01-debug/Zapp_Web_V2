@@ -1,5 +1,5 @@
 -- =============================================================================
--- Zapp_Web_V2 -- publica `cliente.respondeu` e `cliente.sinalizou_fechamento` no
+-- Zapp_Web_V2 -- destinos e funcao de publicacao de `cliente.respondeu` / `cliente.sinalizou_fechamento` no
 -- barramento de eventos (kit promo-tarefas), como dono desses dois tipos.
 --
 -- Por que existe: o registro central (`contratos/registro.json` do promo-tarefas)
@@ -44,6 +44,16 @@ on conflict (nome) do nothing;
 --    Conteudo da mensagem NAO vai no evento: quem consome busca na origem. O que
 --    vai e o fato (qual mensagem, qual contato, que canal).
 -- -----------------------------------------------------------------------------
+
+
+-- NOTA (rebase na main de 15/12): `cliente.respondeu` ja tem fonte no Zapp pelo
+-- `trg_cliente_respondeu_outbox` (`20261219130000_cliente_respondeu_outbox_v1.sql`),
+-- que enfileira em `cliente_respondeu_outbox` para a edge `cliente-respondeu-despachar`.
+-- Manter um segundo gatilho na MESMA mensagem faria o Champions e o Gifts receberem
+-- o evento duas vezes. A funcao abaixo ficou no banco so para nao quebrar a
+-- rollback/auditoria deste arquivo; NENHUM gatilho a chama.
+-- Rollback completo: drop function if exists public.zapp_publicar_cliente_respondeu();
+
 create or replace function public.zapp_publicar_cliente_respondeu()
 returns trigger
 language plpgsql
@@ -93,14 +103,6 @@ $$;
 
 comment on function public.zapp_publicar_cliente_respondeu() is
   'Publica cliente.respondeu no barramento (kit promo-tarefas) para cada mensagem de entrada com external_id.';
-
-drop trigger if exists trg_zapp_publicar_cliente_respondeu on public.messages;
-create trigger trg_zapp_publicar_cliente_respondeu
-  after insert on public.messages
-  for each row
-  when (new.sender = 'contact')
-  execute function public.zapp_publicar_cliente_respondeu();
-
 -- -----------------------------------------------------------------------------
 -- 3. Gatilho auxiliar: `cliente.sinalizou_fechamento` continua sem fonte no Zapp.
 --    Quem sinaliza fechamento hoje e o `clientes.sinalizou_fechamento` do CRM

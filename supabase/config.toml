@@ -103,6 +103,14 @@ verify_jwt = true
 [functions.ai-usage-outbox-drain]
 verify_jwt = false
 
+# cliente.respondeu v1 (despachante da outbox de resposta de cliente). Mesmo
+# desenho de auth interna da ai-usage-outbox-drain: verify_jwt=false e a porta
+# exige x-cron-secret igual ao segredo dedicado do Vault
+# (cliente_respondeu_outbox_drain_cron_secret). Sem o header certo responde 401
+# e nao le a fila.
+[functions.cliente-respondeu-despachar]
+verify_jwt = false
+
 # Barramento de eventos (kit promo-tarefas v0.19.17). Acrescentado no FIM do arquivo
 # de proposito: o guard docs-estado-registry-convention cita `supabase/config.toml:<linha>`
 # e qualquer insercao no meio desloca as ancoras das outras edges.
