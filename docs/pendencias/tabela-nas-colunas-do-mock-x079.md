@@ -49,4 +49,4 @@ Crit?rio de aceite cumprido e conferido no c?digo de `origin/main`:
 - Tabela montada sobre o `TalkXTable` do kit (`TalkXOverview.tsx:533`).
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3942 --> - **Estado**: PARCIAL

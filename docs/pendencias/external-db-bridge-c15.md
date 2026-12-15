@@ -67,11 +67,8 @@ allowlist aponta para tabelas de OUTRO banco. Decisao do dono: apagar (uma vez,
 com o manifesto) ou manter como esta.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3844 --> - **Estado**: PARCIAL
-<!-- origem 3844 --> - **Falta**: remover ou usar
-<!-- origem 3939 --> ## Reverificacao (13/12/2026)
-<!-- origem 3939 --> `grep` por `external-db-bridge` fora da propria pasta retorna zero chamadores: o front usa `external-db-proxy` (`src/lib/externalProxy.ts:33`), e o proxy nao invoca o bridge.
-<!-- origem 3939 --> **Nao remover sem antes confirmar chamador externo.** A funcao e `service_role` com allowlist de tabelas (`TABLE_ALLOWLIST`) e de RPCs (`RPC_ALLOWLIST`) em `supabase/functions/external-db-bridge/index.ts:6-20`, o que a torna um ponto de acesso plausivel para automacoes externas (n8n/CRM). O card continua aberto apenas pela decisao "remover ou usar": a resposta correta hoje e **manter e declarar como bridge de terceiros**, nao apagar.
+<!-- origem 3969 --> - **Estado**: PARCIAL
+<!-- origem 3969 --> - **Falta**: remover ou usar
 <!-- origem 3982 --> - **Estado**: OBSOLETO
 <!-- origem 3982 --> ## Decisao ? 14/12/2026: mantida, nao removida
 <!-- origem 3982 --> O card pedia "remover ou usar". Decidido: **manter**.

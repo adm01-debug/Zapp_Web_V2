@@ -57,5 +57,5 @@ antes da instrumentacao, esse numero era zero datapoints em 90 dias.
 origem). Quando os dados reais forem lidos, os dois fecham juntos.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3844 --> - **Estado**: PARCIAL
-<!-- origem 3844 --> - **Falta**: Medir e ajustar
+<!-- origem 3969 --> - **Estado**: PARCIAL
+<!-- origem 3969 --> - **Falta**: Medir e ajustar
