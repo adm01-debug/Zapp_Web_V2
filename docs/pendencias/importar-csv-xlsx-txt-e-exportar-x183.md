@@ -29,6 +29,7 @@ Importar CSV/XLSX/TXT e exportar.
 - `src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts` — +3 casos de TXT (cabeçalho/comentário, tab e `;` com motivo, inválido + repetido). Rodado: 13/13 no arquivo.
 - `src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx` — import/export seguem verdes com o caminho novo (3/3).
 - Regressão `bun run vitest run src/components/talkx` → 214 arquivos / 1831 testes passando.
+- **Reverifica??o do resgate (19/12/2026)**: os 3 arquivos de teste rodados de novo nesta worktree sobre a main `8a635d6d93c` ? 20/20 casos verdes (hook 4, arquivo 13, componente 3).
 - `bun run tsc --noEmit -p tsconfig.app.json` limpo; `bun run lint` (ratchet) → novas = 0.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
