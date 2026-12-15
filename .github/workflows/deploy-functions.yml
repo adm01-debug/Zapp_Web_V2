@@ -507,9 +507,18 @@ jobs:
           EVIDENCE_DIR="$RUNNER_TEMP/edge-deployment-evidence"
           mkdir -p "$EVIDENCE_DIR"
           DEPLOY_LOG="$EVIDENCE_DIR/deploy-output.log"
-          if [ -n "$FN" ]; then
-            echo "Deploy da funcao: $FN"
-            supabase functions deploy "$FN" --project-ref "$PROJECT_REF" 2>&1 | tee "$DEPLOY_LOG"
+          # 15/12/2026 (run 49546045212): o ramo do escopo chamava `deploy "$FN"`
+          # sem `--slug`. O CLI 2.115/2.116 interpreta o argumento posicional como
+          # DIRETORIO do projeto -- o caminho resolvia para supabase/functions/<FN>,
+          # que nao existe, e o CLI caia em "bundla TUDO". Reproduzido localmente:
+          # o pacote ia inteiro ao ar e a attestation morria depois com
+          # "Remote function set mismatch; extra=[external-send-message]".
+          # Os slugs vem do plano (deploy-plan.mjs); vazio = TODAS (push na main).
+          SLUGS="$(node -e 'const p=require(process.argv[1]);process.stdout.write((p.slugs??[]).join(" "))' "$EVIDENCE_DIR/deploy-plan.json")"
+          if [ -n "$SLUGS" ]; then
+            echo "Deploy das funcoes do escopo: $SLUGS"
+            # shellcheck disable=SC2086 # lista de slugs separada por espaco, por contrato
+            supabase functions deploy --slug $SLUGS --project-ref "$PROJECT_REF" 2>&1 | tee "$DEPLOY_LOG"
           else
             echo "Deploy de TODAS as funcoes"
             supabase functions deploy --project-ref "$PROJECT_REF" 2>&1 | tee "$DEPLOY_LOG"

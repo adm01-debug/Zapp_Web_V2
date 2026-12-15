@@ -41,6 +41,11 @@ export function montarPlano({ manifesto, remoto, escopo = '' } = {}) {
     escopo: alvo === '' ? '(total)' : alvo,
     total: linhas.length,
     novas: linhas.filter((l) => l.situacao.startsWith('nova')).length,
+    // 15/12/2026: o CLI `supabase functions deploy` SEM `--slug` publica TODAS as
+    // funcoes do diretorio, nao so' as do escopo. Publicar no escopo errado e' o
+    // que faz a attestation achar "Remote function set mismatch". O nome para o
+    // CLI sai do entrypoint (`<dir>/index.ts`), nao de uma transformacao do slug.
+    slugs: locais.map((f) => String(f.entrypoint ?? '').split('/').at(-2)).filter(Boolean),
     linhas,
   };
 }
