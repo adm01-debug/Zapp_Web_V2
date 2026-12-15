@@ -1,6 +1,6 @@
 # F99 — Grafo + CHANGELOG do módulo
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.19 Multiplix — plano de finalização (F01–F100)
 
@@ -38,3 +38,17 @@ Nenhuma registrada.
 
 - CHANGELOG_MULTIPLIX.md
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Verificacao ? 14/12/2026
+
+O arquivo existe e esta registrado por teste:
+
+- `docs/multiplix/CHANGELOG_MULTIPLIX.md` (29 linhas) presente em `origin/main`.
+- `src/__tests__/multiplix-changelog-registry.test.ts:30` aponta
+  `docs/multiplix/CHANGELOG_MULTIPLIX.md` como fonte do modulo e `:77` exige que o indice
+  publique o link ? ou seja, remover o arquivo reprova a suite.
+- `docs/talkx/CHANGELOG_TALKX.md` e `docs/catalogo/CHANGELOG_CATALOGO.md` seguem o mesmo
+  padrao, entao o card esta satisfeito como os demais modulos.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: PARCIAL

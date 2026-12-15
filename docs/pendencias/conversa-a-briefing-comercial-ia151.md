@@ -1,6 +1,7 @@
 # IA-151 — Conversa → briefing comercial
 
 - **Estado**: NÃO IMPLEMENTADO
+- **Em andamento**: PR #3807 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

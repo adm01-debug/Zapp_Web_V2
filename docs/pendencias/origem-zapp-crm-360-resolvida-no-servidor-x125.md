@@ -65,3 +65,8 @@ X036, X038
   origem `contacts` continua com 2 destinatários; crm360 **com** filtro restringe dentro do universo
   (1 destinatário); revisão errada continua barrada. UI: 9/9 no teste do resumo.
 - **Pendente de produção**: a migration precisa ser promovida (regra 8 — DDL).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: PARCIAL (revisto em 10/12/2026)
+<!-- origem 3942 --> - **Falta**: (revisto 10/12/2026) Refutado pela lente 2 (ligação). As peças citadas existem em main (bada3fac7e é ancestral de origin/main @ dee4d1fe92, commit confere) e as 3 funções/migration estão registradas em produção. Mas a cadeia UI→gate está quebrada: o card "CRM 360°"…
+<!-- origem 3970 --> - **Em andamento**: PR #3849 + PR #3902 (trata deste item; conferir o estado antes de refazer)

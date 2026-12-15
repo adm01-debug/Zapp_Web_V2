@@ -48,3 +48,8 @@ Nenhuma registrada.
 
 - CSF 12.1–12.2 ✅ (CSATSurveyDialog), README "CSAT (pesquisa de satisfação)"
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: PARCIAL (reverificado em 09/12/2026)
+<!-- origem 3942 --> - **Falta**: envio da pesquisa no encerramento + captura da nota no webhook
+<!-- origem 3970 --> - **Em andamento**: PR #3879 (trata deste item; conferir o estado antes de refazer)
