@@ -29,7 +29,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useGroupsManager, GROUP_CATEGORIES } from '@/hooks/chat/useGroupsManager';
 import { GroupEphemeralDialog, JoinGroupByInviteDialog } from './GroupEvolutionDialogs';
 import { useIsUnsupported } from '@/hooks/evolution/useUnsupportedActions';
-import { lerBroadcastPendente } from '@/lib/broadcastPendente';
+import { consumirBroadcastPendente, lerBroadcastPendente } from '@/lib/broadcastPendente';
 
 export function GroupsView() {
   // Lido do link externo antes dos outros estados: define a seleção inicial dos
@@ -58,13 +58,27 @@ export function GroupsView() {
   // grupos entra como estado inicial do hook; o diálogo de broadcast já nasce
   // aberto com o texto do emissor. Se os grupos sumiram, avisa em vez de abrir
   // um broadcast para ninguém.
+  // O pedido do link vale para esta montagem: consumido aqui, sair e voltar para
+  // a tela de grupos nao reaplica a selecao nem o texto de um broadcast ja enviado.
+  useEffect(() => {
+    consumirBroadcastPendente();
+  }, []);
+
   const avisoGruposRef = useRef(false);
   useEffect(() => {
     if (avisoGruposRef.current || !pedidoDoLink) return;
     if (isLoading || groups.length === 0) return;
     avisoGruposRef.current = true;
     if (!groups.some((g) => pedidoDoLink.grupos.includes(g.id))) {
-      toast.error('Os grupos do link não estão mais disponíveis.');
+      toast.error('Os grupos do link nao estao mais disponiveis.');
+      return;
+    }
+    // Diz de onde veio o pedido: o atendente confere antes de enviar em massa.
+    const meta = pedidoDoLink.meta;
+    if (meta?.origem) {
+      toast.info(`Broadcast solicitado por ${meta.origem}${meta.ref ? ` (${meta.ref})` : ''}`, {
+        description: 'Confira os grupos e o texto antes de enviar.',
+      });
     }
   }, [groups, isLoading, pedidoDoLink]);
 
