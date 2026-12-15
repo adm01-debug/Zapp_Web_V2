@@ -406,8 +406,8 @@
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/eventos.ts",
-      "bytes": 12551,
-      "sha256": "b9f76fcd546c6a596816818e8450faeeea981094cfb228ecb52bd25c1fd512f5"
+      "bytes": 12521,
+      "sha256": "3d5f20a15ef61998e1c2efa1c79e8fdd01361f3ff1c00dd56aa13b844131ccae"
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/http.ts",
@@ -2250,7 +2250,7 @@
       "name": "eventos-despachante",
       "entrypoint": "supabase/functions/eventos-despachante/index.ts",
       "verify_jwt": false,
-      "source_sha256": "45c84230414931521d06ce0a886a368947e0c44f03250ad5fac6b434f9b5bfac",
+      "source_sha256": "05ecdcae0f91ee87094d7169847456c95743a11dfb94940773f29e05311be6e6",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -2265,7 +2265,7 @@
       "name": "eventos-inbox",
       "entrypoint": "supabase/functions/eventos-inbox/index.ts",
       "verify_jwt": false,
-      "source_sha256": "766e77e0020172e9b3078873ea2089191c53e104fe1e6817483b9533aa39f393",
+      "source_sha256": "8aa8b3c31a1a3621f36326eea7a40b5e435ad240d6ef9abf7b4f258d2eca66c1",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -3254,5 +3254,5 @@
       ]
     }
   ],
-  "manifest_sha256": "8e7cedccca2afb9ac38e7b1a5454ce8d88a1ae75487fe635b69262c25710a6ff"
+  "manifest_sha256": "88fc2e61bdf6304b8803cf58837e600f7ec573486e2a484cd8fdde8eeb883a3e"
 }
