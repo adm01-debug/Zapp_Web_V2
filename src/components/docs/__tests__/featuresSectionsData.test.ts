@@ -13,6 +13,15 @@ describe('featuresSectionsData — só anuncia o que existe (C-17)', () => {
     expect(todos).not.toContain('Hook do carrinho');
   });
 
+  // L-21 / L-22 / L-23 — o mesmo defeito do C-17 para três itens que já não existem
+  // no app: pagamento PIX no chat (PaymentMessage), gerador de avatar por IA
+  // (AIAvatarGenerator) e versionamento de registros (useVersions/VersionHistory).
+  it('não lista pagamento PIX, avatar por IA nem versionamento de registros', () => {
+    expect(todos).not.toContain('Mensagem de pagamento (PIX, status)');
+    expect(todos).not.toContain('Gerador de avatar por IA');
+    expect(todos).not.toContain('Versionamento de registros');
+  });
+
   it('mantém os itens que existem de verdade', () => {
     for (const item of [
       'Pesquisa de satisfação (1-5 estrelas)',
