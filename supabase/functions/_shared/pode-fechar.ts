@@ -38,7 +38,10 @@ export const GATILHOS: ReadonlyArray<{ nome: string; padrao: RegExp }> = [
   // generico "pode fechar".
   { nome: "ja_pode_fechar", padrao: /\bja (pode|podemos) (fechar|emitir)\b/ },
   { nome: "fecha_pedido", padrao: /\bfecha (o|esse|este) pedido\b/ },
-  { nome: "pode_emitir_pedido", padrao: /\bpode (emitir|gerar|mandar|enviar) (o )?pedido\b/ },
+  {
+    nome: "pode_emitir_pedido",
+    padrao: /\bpode (emitir|gerar|mandar|enviar) (o )?pedido\b/,
+  },
   { nome: "pode_fechar", padrao: /\bpode(mos)? fechar\b/ },
 ];
 
@@ -63,6 +66,22 @@ export const CONDICIONAIS: ReadonlyArray<RegExp> = [
   /\bcaso\b[^.]{0,40}\bpode(mos)? fechar\b/,
 ];
 
+/**
+ * Contexto que NAO e venda: o cliente pede para encerrar o atendimento, o
+ * chamado ou o ticket, nao o pedido. Sem esta guarda "pode fechar a conta"
+ * acordava o vendedor por um ticket.
+ */
+export const CONTEXTOS_NAO_VENDA: ReadonlyArray<RegExp> = [
+  /\bfechar (a|o|essa|esse|este|esta|as|os) (conta|chamado|ticket|atendimento|suporte|caso|protocolo)\b/,
+  /\bfecha (a|o|essa|esse|este|esta|as|os) (conta|chamado|ticket|atendimento|suporte|caso|protocolo)\b/,
+  /\b(emitir|gerar|mandar|enviar) (o )?(boleto|nota|nf|nfe)\b/,
+];
+
+/** Objeto imediatamente depois do verbo: se nao for venda, o gatilho nao vale. */
+export const OBJETOS_NAO_VENDA: ReadonlyArray<RegExp> = [
+  /^(a|o|essa|esse|este|esta|as|os) (conta|chamado|ticket|atendimento|suporte|caso|protocolo)\b/,
+];
+
 /** Minusculas, sem acento, sem pontuacao e com espaco simples. */
 export function normalizarTexto(texto: string): string {
   return texto
@@ -76,10 +95,12 @@ export function normalizarTexto(texto: string): string {
 
 /**
  * Devolve o nome do gatilho encontrado, ou `null`.
- * `null` cobre texto vazio, mensagem sem texto (midia), negacao explicita e
- * condicional.
+ * `null` cobre texto vazio, mensagem sem texto (midia), negacao explicita,
+ * condicional e contexto que nao e venda (fechar conta/chamado/ticket).
  */
-export function detectarPodeFechar(texto: string | null | undefined): string | null {
+export function detectarPodeFechar(
+  texto: string | null | undefined,
+): string | null {
   if (!texto) return null;
   const normalizado = normalizarTexto(texto);
   if (!normalizado) return null;
@@ -89,8 +110,15 @@ export function detectarPodeFechar(texto: string | null | undefined): string | n
   for (const condicional of CONDICIONAIS) {
     if (condicional.test(normalizado)) return null;
   }
+  for (const contexto of CONTEXTOS_NAO_VENDA) {
+    if (contexto.test(normalizado)) return null;
+  }
   for (const gatilho of GATILHOS) {
-    if (gatilho.padrao.test(normalizado)) return gatilho.nome;
+    const achado = gatilho.padrao.exec(normalizado);
+    if (!achado) continue;
+    const resto = normalizado.slice(achado.index + achado[0].length).trim();
+    if (OBJETOS_NAO_VENDA.some((objeto) => objeto.test(resto))) return null;
+    return gatilho.nome;
   }
   return null;
 }
@@ -126,7 +154,10 @@ export interface ResultadoPublicacao {
   motivo?: string;
 }
 
-export function montarPublicacao(sinal: SinalPodeFechar, gatilho: string): ParametrosPublicacao {
+export function montarPublicacao(
+  sinal: SinalPodeFechar,
+  gatilho: string,
+): ParametrosPublicacao {
   return {
     p_tipo: TIPO_EVENTO,
     p_origem: ORIGEM_EVENTO,
@@ -167,10 +198,15 @@ export async function publicarSinalPodeFechar(
   try {
     const { data, error } = await chamar(montarPublicacao(sinal, gatilho));
     if (error) return { status: "falhou", motivo: error.message };
-    const eventoId = typeof data === "string" && data.trim() !== "" ? data : null;
+    const eventoId = typeof data === "string" && data.trim() !== ""
+      ? data
+      : null;
     if (!eventoId) return { status: "sem_destino", eventoId: null };
     return { status: "publicado", eventoId };
   } catch (erro) {
-    return { status: "falhou", motivo: erro instanceof Error ? erro.message : String(erro) };
+    return {
+      status: "falhou",
+      motivo: erro instanceof Error ? erro.message : String(erro),
+    };
   }
 }
