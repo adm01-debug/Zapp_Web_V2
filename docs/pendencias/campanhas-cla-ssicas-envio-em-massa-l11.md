@@ -46,7 +46,7 @@ Campanha aparece "enviando" para sempre e ninguém recebe
 
 ## Dependências
 
-decisão de produto (manter só Talk X?)
+decisão de produto (manter só Talk Xé)
 
 ## Critério de aceite
 

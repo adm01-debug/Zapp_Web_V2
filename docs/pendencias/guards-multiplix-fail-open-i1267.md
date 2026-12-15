@@ -1,6 +1,6 @@
 # I-1267 — Guards Multiplix fail-open
 
-- **Estado**: DIVERGENTE
+- **Estado**: ✅ ENTREGUE (conferido no banco de produção em 13/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 3.11 Issues abertas do GitHub (15)
 
@@ -16,7 +16,13 @@ Guards Multiplix fail-open.
 - **Planejado**: issue MÉDIO
 - **Existe hoje** (evidência da auditoria): Corrigido em 20260930300000_multiplix_guards_fail_closed.sql
 - **Falta**: fechar issue
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Verificado em 13/12/2026**: `supabase/migrations/20260930300000_multiplix_guards_fail_closed.sql`
+  traz o predicado fail-closed (`current_user <> 'authenticated'` + `RAISE EXCEPTION
+  'multiplix_guard_auth_role_undefined'` quando a claim falta) nos dois triggers. Em produção,
+  `pg_get_functiondef` das duas funções contém a exceção: `enforce_multiplix_dispatch_mutability`
+  = true, `enforce_multiplix_recipient_mutability` = true (consulta em `pg_proc` do projeto
+  `tnnnlkbymytvtqngbbqh`, 13/12/2026).
+- **Falta**: nada no código — a issue #1267 do GitHub pode ser fechada.
 
 ## Camadas afetadas
 
@@ -38,3 +44,10 @@ Nenhuma registrada.
 
 - issue MÉDIO
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- recuperado de r4073 (consolidacao 2026-12-19: linhas exclusivas dessa versao do card) -->
+- **Estado**: ✅ ENTREGUE (13/12/2026 — migration na main + issue fechada)
+- **Falta**: nada — correção em migration e issue #1267 fechada
+## Verificação (13/12/2026)
+- `supabase/migrations/20260930300000_multiplix_guards_fail_closed.sql` existe na main;
+- `gh issue view 1267` → **CLOSED**.

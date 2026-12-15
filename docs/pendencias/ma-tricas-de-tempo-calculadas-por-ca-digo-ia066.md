@@ -45,7 +45,7 @@ Antes o prompt da análise só dizia ao modelo para "considerar o tempo de respo
 estimava a espera. Agora a conta é feita em código, sobre os `created_at` reais.
 
 **`supabase/functions/_shared/ai-conversation-pipeline.ts`**
-- `ConversationTurn` ganhou `created_at?: string`.
+- `ConversationTurn` ganhou `created_até: string`.
 - `computeConversationTiming(turns)` devolve:
   - `totalMinutes` — da primeira à última mensagem do recorte;
   - `avgCustomerWaitMinutes` / `maxCustomerWaitMinutes` — da **primeira** mensagem do

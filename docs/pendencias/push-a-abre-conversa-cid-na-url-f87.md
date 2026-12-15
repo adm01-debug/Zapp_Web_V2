@@ -1,4 +1,4 @@
-# F87 — Push → abre conversa / ?cid= na URL
+# F87 — Push → abre conversa / écid= na URL
 
 - **Estado**: BLOQUEADO
 - **Prioridade**: P3
@@ -6,7 +6,7 @@
 
 ## Descrição e origem
 
-Push → abre conversa / ?cid= na URL.
+Push → abre conversa / écid= na URL.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/03-telefonia-teamchat.md` (3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação).
 

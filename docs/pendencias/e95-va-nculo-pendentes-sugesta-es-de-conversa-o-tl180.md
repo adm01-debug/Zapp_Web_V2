@@ -21,7 +21,7 @@ E95 vínculo/pendentes/sugestões de conversão.
 ## Implementação (07/12/2026)
 
 O badge existia (`src/components/talkx/TalkXContactSelector.tsx`) mas começava com
-`if (!crmInfo?.company_name) return null`: com o CRM ligado, contato **vinculado**,
+`if (!crmInfoé.company_name) return null`: com o CRM ligado, contato **vinculado**,
 contato **sem vínculo** e contato **ainda carregando** produziam o mesmo resultado —
 nada. O pendente de vínculo era invisível justamente na lista onde ele é resolvido.
 

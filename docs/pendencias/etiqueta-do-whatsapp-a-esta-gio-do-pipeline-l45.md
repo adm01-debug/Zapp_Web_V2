@@ -1,6 +1,6 @@
 # L-45 — Etiqueta do WhatsApp → estágio do pipeline
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: OBSOLETO — dependia do pipeline removido em 07/10/2026 (L-20); a etiqueta continua gravada como tag
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 3.9 Telefonia e webhooks
 
@@ -38,3 +38,11 @@ L-20
 
 - EVOLUTION_WEBHOOKS_DOCUMENTATION §10.2 ("usado para sincronizar o Pipeline de Vendas")
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conclusão da conferência (13/12/2026)
+
+O destino prometido por este item — "sincronizar o Pipeline de Vendas" — não existe mais: a tela foi
+fundida em Tarefas em 07/10/2026 (ver L-20). O que existe e continua funcionando é o que o handler já faz:
+`handleLabelsAssociation` (`supabase/functions/_shared/evolution-webhook-handlers.ts:273-295`) grava a
+etiqueta do WhatsApp como tag `wa:<id>:<nome>` no contato. Não há trabalho parcial a retomar; mapear
+etiqueta → estágio exigiria criar estágios, o que é decisão de produto nova.

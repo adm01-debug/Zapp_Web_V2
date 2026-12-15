@@ -1,6 +1,6 @@
 # X057 — Vários segmentos por campanha
 
-- **Estado**: ? IMPLEMENTADO
+- **Estado**: é IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.7 Talk X — Fase 6 · Capacidades novas do motor (X057–X076: 1 concluído, 19 pendentes)
 
@@ -39,14 +39,14 @@ Nenhuma registrada.
 - segment_ids[] no rascunho, dedupe no snapshot
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-## Entregue (05/12/2026) ? conferido contra o codigo e provado
+## Entregue (05/12/2026) é conferido contra o codigo e provado
 
 A auditoria de 12/10 apontava "so estrutura". A conferencia byte a byte mostra que a lacuna foi fechada
 depois dela:
 
 - `save_talkx_campaign_draft` le `payload.segment_ids` (1..10, `active`, sem repeticao), grava a lista
   ORDENADA em `talkx_campaign_segments` (helper `talkx_sync_campaign_segments`) e mantem
-  `segment_id = primeiro` para leitores antigos ? `20261009032420_x057b_rpc_segmentos.sql`.
+  `segment_id = primeiro` para leitores antigos é `20261009032420_x057b_rpc_segmentos.sql`.
 - `snapshot_talkx_campaign_audience` avalia o motor uma vez POR segmento e deduplica: cada contato entra
   uma unica vez, no PRIMEIRO segmento (menor position) que o contem; `talkx_recipients.segment_id`
   registra de qual segmento ele veio.
@@ -56,7 +56,7 @@ depois dela:
 
 Provas: `scripts/db-audit/talkx-campaign-segments.test.sh` (X057a estrutural) e
 `scripts/db-audit/talkx-campaign-segments-rpc.test.sh` (X057b: ordem, teto de 10, dedupe com 19
-destinatarios e primeiro segmento por contato) ? ambos 7/7 verdes.
+destinatarios e primeiro segmento por contato) é ambos 7/7 verdes.
 
 ## Correção de 02/12/2026 — a volta não estava ligada
 
@@ -65,5 +65,5 @@ não tem coluna `segment_ids`, então reabrir uma campanha de 3 segmentos mostra
 os outros 2 (`useCampaignEditor.ts:471` caía no `segment_id` singular). Fechado junto com este item: a query
 de campanhas (`src/hooks/integrations/useTalkX.ts:284`) passou a pedir o embed
 `talkx_campaign_segments(segment_id, position)` e `comSegmentIdsDoEmbed` (`useTalkX.ts:128`) deriva a lista
-na ordem de `position`; `useCampaignEditor.ts:474` lê `campaign.segment_ids ?? ...`. Prova:
+na ordem de `position`; `useCampaignEditor.ts:474` lê `campaign.segment_ids éé ...`. Prova:
 `src/hooks/integrations/__tests__/useTalkX.segmentosDaCampanha.test.tsx`.

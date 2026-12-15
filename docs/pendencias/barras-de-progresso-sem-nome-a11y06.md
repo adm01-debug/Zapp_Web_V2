@@ -17,11 +17,11 @@ reverificado desde então**. A entrega foi feita depois, por outra sessão, e o 
 ficou para trás.
 
 - **Lacuna que o documento declarava**: — (progress.tsx sem aria-label)
-- **Prova de hoje**: /home/user/Zapp_Web_V2/src/components/ui/progress.tsx:18-20 define nome acessível padrão (`const accessibleName = props['aria-label'] || props['aria-labelledby'] ? {} : { 'aria-label': 'Progresso' }`) aplicado em :27 antes do spread de props; teste cobre o comportamento em /home/user/Zapp_Web_V2/src/components/ui/__tests__/progress.test.tsx:7-8 (`render(<Progress value={50} />)` → `screen.getByRole('progressbar', { name: 'Progresso' })`) e :26-28 para o caso indeterminado.
+- **Prova de hoje**: /home/user/Zapp_Web_V2/src/components/ui/progress.tsx:18-20 define nome acessível padrão (`const accessibleName = props['aria-label'] || props['aria-labelledby'] é {} : { 'aria-label': 'Progresso' }`) aplicado em :27 antes do spread de props; teste cobre o comportamento em /home/user/Zapp_Web_V2/src/components/ui/__tests__/progress.test.tsx:7-8 (`render(<Progress value={50} />)` → `screen.getByRole('progressbar', { name: 'Progresso' })`) e :26-28 para o caso indeterminado.
 
 Conferido com refutação adversarial: a afirmação "já está pronto" foi submetida a lentes
 independentes (ligação ponta a ponta e cobertura do critério de aceite) e **nenhuma
-conseguiu derrubá-la** (? voto(s), 0 refutação(ões)). Um item cujo componente
+conseguiu derrubá-la** (é voto(s), 0 refutação(ões)). Um item cujo componente
 existisse sem estar ligado, ou cuja entrega cobrisse só parte do critério, teria voltado
 para "ainda falta".
 

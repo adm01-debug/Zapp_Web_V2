@@ -62,7 +62,7 @@ reexports. Reconferência por `from '.*/<Nome>'`:
 | `hooks/team-chat/useTeamPresence.ts` | Presença de equipe já é entregue por `useAgentPresenceMap` (`hooks/crm/useAgentPresence.ts:191`) + `teamPresence.ts`, usados em `TeamMemberProfileHeader.tsx:55` e `TeamMemberDetails.tsx:48`. Um canal de presence por conversa seria um terceiro caminho. |
 | `hooks/team-chat/useTeamMessageSearch.ts` | A busca no histórico completo já está no próprio painel (`components/team-chat/useTeamChatPanel.ts:323`, RPC `search_team_messages`) — o hook é a mesma consulta em paralelo. |
 
-## Reconferencia 16/12/2026 ? os dois ultimos orfaos sem justificativa nesta lista
+## Reconferencia 16/12/2026 é os dois ultimos orfaos sem justificativa nesta lista
 
 Varredura de importadores em `origin/main` (`grep` por nome do arquivo em `src/**/*.{ts,tsx}`):
 

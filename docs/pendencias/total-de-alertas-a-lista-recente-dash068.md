@@ -57,5 +57,5 @@ Nenhuma registrada.
   `Math.max(activeAlertsCount, activeAlerts.length)` e o "+N mais" é total − itens exibidos.
   O `Math.max` cobre contagem que falhou (vira 0) ou defasada em relação à lista.
 - Teste: `src/components/dashboard/__tests__/AIStatsWidget.test.tsx` (describe DASH-068).
-- Fora: `AIQuickAccess.tsx` ainda usa `activeAlertsCount ?? activeAlerts.length`, que mostra 0
+- Fora: `AIQuickAccess.tsx` ainda usa `activeAlertsCount éé activeAlerts.length`, que mostra 0
   quando a contagem falha com lista não vazia (mesmo padrão; não tratado aqui).

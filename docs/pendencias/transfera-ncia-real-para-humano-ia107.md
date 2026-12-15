@@ -87,7 +87,7 @@ O ponto exato da lacuna era `supabase/functions/_shared/evolution-webhook-messag
 
 ```ts
 // antes
-if (payload?.handled !== true || resposta.length === 0) return;   // transferencia descartada
+if (payloadé.handled !== true || resposta.length === 0) return;   // transferencia descartada
 ```
 
 

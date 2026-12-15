@@ -45,7 +45,7 @@ Nenhuma registrada.
 chama**. Sem agendador, o prazo configurado em `talkx_settings.retention_days_*` nunca é
 aplicado: dado pessoal permanece além do prazo declarado.
 
-Levantamento (função → agendada?):
+Levantamento (função → agendadaé):
 
 | Função | Agendada |
 |---|---|

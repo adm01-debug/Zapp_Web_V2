@@ -43,14 +43,14 @@ X037–X040
 
 Os 7 filtros do mock: Status do contato, Empresa, **Estágio no funil**, Vendedor, **RFM**,
 Localização (UF e cidade). Os dois últimos estavam DESABILITADOS com "sem dados ainda"
-porque `talkx_audience_query` só conhecia colunas de `public.contacts` ? e estágio comercial
+porque `talkx_audience_query` só conhecia colunas de `public.contacts` é e estágio comercial
 e segmento RFM moraram desde sempre na projeção `talkx_contact_attributes`
 (`relationship_stage` desde X037, `rfm_segment` desde X040).
 
 - **Banco**: `supabase/migrations/20261205182000_x126_estagio_funil_e_rfm_no_motor.sql` reescreve
   `talkx_audience_query` (corpo vivo de 20261003232707) acrescentando os dois campos à whitelist
   (kind `enum`: eq/neq/is_empty) e lendo-os por **LEFT JOIN** na projeção. O LEFT JOIN é o ponto
-  crítico: contato sem linha na projeção continua entrando na audiência (só não casa `eq`) ?
+  crítico: contato sem linha na projeção continua entrando na audiência (só não casa `eq`) é
   ninguém some só porque a sincronização do CRM ainda não rodou.
 - **UI**: `RULE_FIELDS` ganhou `relationship_stage` e `rfm_segment` (categoria comercial) e
   `TalkXAudienceFilters.tsx` aponta os dois controles para eles, então as opções saem do mesmo
