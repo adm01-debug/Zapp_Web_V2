@@ -1132,7 +1132,7 @@ const DP_SYSTEM = "departamento_pessoal";
  * Escrita no espelho/grupos e do DP. A chave legada compartilhada continua
  * aceita na transicao (registrada no log), mas chave de outro sistema nao.
  */
-function adminGate(identity: SystemIdentity, req: Request): Response | null {
+export function adminGate(identity: SystemIdentity, req: Request): Response | null {
   if (identity.legacy) {
     console.warn("[external-send-message] escrita administrativa na chave legada compartilhada");
     return null;
