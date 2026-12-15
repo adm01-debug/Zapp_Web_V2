@@ -5,18 +5,6 @@ project_id = "tnnnlkbymytvtqngbbqh"
 # Ferramenta administrativa NUNCA entra: o front chama via
 # supabase.functions.invoke, que ja manda o JWT da sessao.
 
-
-# Barramento de eventos (kit promo-tarefas v0.19.17): o inbox e chamado pelos
-# sistemas vizinhos (Champions, Gifts, Supply, Finance, Estoki, DP) e o despachante
-# pelo cron do pg_cron. Nenhum dos dois recebe JWT: a autenticacao do inbox e a
-# assinatura HMAC (PROMO_EVENTOS_WEBHOOK_SECRETS) e a do despachante e o
-# x-cron-secret (PROMO_EVENTOS_CRON_SECRET), verificados dentro da funcao.
-[functions.eventos-inbox]
-verify_jwt = false
-
-[functions.eventos-despachante]
-verify_jwt = false
-
 [functions.evolution-webhook]
 verify_jwt = false
 
@@ -113,4 +101,16 @@ verify_jwt = true
 # (ai_usage_outbox_drain_cron_secret). Sem o header certo responde 401 e não
 # lê a fila. O smoke trata esta função como auth interna (espera 401 anônimo).
 [functions.ai-usage-outbox-drain]
+verify_jwt = false
+
+# Barramento de eventos (kit promo-tarefas v0.19.17). Acrescentado no FIM do arquivo
+# de proposito: o guard docs-estado-registry-convention cita `supabase/config.toml:<linha>`
+# e qualquer insercao no meio desloca as ancoras das outras edges.
+# O inbox recebe webhook dos sistemas vizinhos (Champions, Gifts, Supply, Finance,
+# Estoki, DP) e autentica por HMAC (PROMO_EVENTOS_WEBHOOK_SECRETS); o despachante
+# e chamado pelo pg_cron e autentica por x-cron-secret (PROMO_EVENTOS_CRON_SECRET).
+[functions.eventos-inbox]
+verify_jwt = false
+
+[functions.eventos-despachante]
 verify_jwt = false
