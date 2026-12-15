@@ -187,13 +187,21 @@ export function useKnowledgeBase() {
     if (row.article_id) {
       // O artigo gerado pelo documento acompanha o arquivo; falha aqui não desfaz
       // o arquivamento do arquivo, mas é anunciada em vez de escondida.
-      const { error: artigoError } = await supabase
+      // `.select('id')` confere as linhas atingidas: trigger/RLS que barre o UPDATE
+      // devolve `error` nulo com zero linhas — sem a conferência a falha passava
+      // como sucesso.
+      const { data: artigosArquivados, error: artigoError } = await supabase
         .from('knowledge_base_articles')
         .update(carimbo)
         .eq('id', row.article_id)
-        .is('deleted_at', null);
-      if (artigoError) {
-        toast({ title: 'Arquivo excluído, mas o artigo vinculado não foi arquivado', description: artigoError.message, variant: 'destructive' });
+        .is('deleted_at', null)
+        .select('id');
+      if (artigoError || !artigosArquivados || artigosArquivados.length === 0) {
+        toast({
+          title: 'Arquivo excluído, mas o artigo vinculado não foi arquivado',
+          description: artigoError?.message ?? 'Nenhum artigo foi arquivado: verifique a permissão.',
+          variant: 'destructive',
+        });
       }
     }
     invalidarBuscaDaBase();

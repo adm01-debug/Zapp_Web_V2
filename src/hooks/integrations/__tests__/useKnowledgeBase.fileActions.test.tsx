@@ -53,6 +53,8 @@ function montarTabelas(opts: {
   readError?: { message: string } | null;
 } = {}) {
   // Audit ZAPP-16: excluir é ARQUIVAR — `update({deleted_at,...}).eq().is().select('id')`.
+  // Arquivo e artigo usam a MESMA cadeia (inclusive `.select('id')`), então cada
+  // tabela recebe um resultado próprio: a ordem das chamadas não escolhe o valor.
   const arquivar = (table: string) => (payload: Record<string, unknown>) => {
     const chain: Record<string, unknown> = {
       eq: (coluna: string, valor: string) => {
@@ -62,7 +64,7 @@ function montarTabelas(opts: {
         return chain;
       },
       is: () => chain,
-      select: () => mocks.arquivaResult(),
+      select: () => mocks.arquivaResult(table),
     };
     return chain;
   };
@@ -86,7 +88,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   montarTabelas({ row: { id: 'arquivo-1', file_url: OBJETO } });
   mocks.getUser.mockResolvedValue({ data: { user: { id: 'auth-user' } } });
-  mocks.arquivaResult.mockResolvedValue({ data: [{ id: 'arquivo-1' }], error: null });
+  mocks.arquivaResult.mockImplementation(async () => ({ data: [{ id: 'arquivo-1' }], error: null }));
   mocks.remove.mockResolvedValue({ error: null });
 });
 
@@ -110,7 +112,7 @@ describe('useKnowledgeBase.deleteFile — arquiva a linha e o artigo gerado', ()
   });
 
   it('UPDATE negado (RLS) vira erro visível', async () => {
-    mocks.arquivaResult.mockResolvedValue({ data: null, error: { message: 'rls denied' } });
+    mocks.arquivaResult.mockImplementation(async () => ({ data: null, error: { message: 'rls denied' } }));
     const { result } = renderHook(() => useKnowledgeBase());
 
     let aceito: boolean | undefined;
@@ -125,7 +127,7 @@ describe('useKnowledgeBase.deleteFile — arquiva a linha e o artigo gerado', ()
   });
 
   it('UPDATE barrado sem erro (zero linhas) NÃO é sucesso', async () => {
-    mocks.arquivaResult.mockResolvedValue({ data: [], error: null });
+    mocks.arquivaResult.mockImplementation(async () => ({ data: [], error: null }));
     const { result } = renderHook(() => useKnowledgeBase());
 
     let aceito: boolean | undefined;
@@ -149,7 +151,7 @@ describe('useKnowledgeBase.deleteFile — arquiva a linha e o artigo gerado', ()
     });
 
     expect(aceito).toBe(false);
-    expect(mocks.arquivaEqu).not.toHaveBeenCalled();
+    expect(mocks.arquivaEq).not.toHaveBeenCalled();
     expect(mocks.arquivaPayload).not.toHaveBeenCalled();
     expect(mocks.toast).toHaveBeenCalledWith(
       expect.objectContaining({ title: 'Erro ao excluir arquivo', variant: 'destructive' })
@@ -177,11 +179,11 @@ describe('useKnowledgeBase.deleteFile — revoga o artigo gerado pela fonte (IA-
 
   it('falha ao arquivar o artigo é anunciada sem desfazer o arquivamento do arquivo', async () => {
     montarTabelas({ row: { id: 'arquivo-1', file_url: OBJETO, article_id: 'artigo-9' } });
-    let chamadas = 0;
-    mocks.arquivaResult.mockImplementation(async () => {
-      chamadas += 1;
-      return chamadas === 1 ? { data: [{ id: 'arquivo-1' }], error: null } : { data: null, error: { message: 'rls denied' } };
-    });
+    mocks.arquivaResult.mockImplementation(async (table: string) =>
+      table === 'knowledge_base_files'
+        ? { data: [{ id: 'arquivo-1' }], error: null }
+        : { data: null, error: { message: 'rls denied' } }
+    );
     const { result } = renderHook(() => useKnowledgeBase());
 
     let aceito: boolean | undefined;
@@ -190,6 +192,22 @@ describe('useKnowledgeBase.deleteFile — revoga o artigo gerado pela fonte (IA-
     });
 
     expect(aceito).toBe(true);
+    expect(mocks.toast).toHaveBeenCalledWith(
+      expect.objectContaining({ title: expect.stringContaining('artigo vinculado não foi arquivado'), variant: 'destructive' })
+    );
+  });
+
+  it('artigo com UPDATE barrado sem erro (zero linhas) também é anunciado', async () => {
+    montarTabelas({ row: { id: 'arquivo-1', file_url: OBJETO, article_id: 'artigo-9' } });
+    mocks.arquivaResult.mockImplementation(async (table: string) =>
+      table === 'knowledge_base_files' ? { data: [{ id: 'arquivo-1' }], error: null } : { data: [], error: null }
+    );
+    const { result } = renderHook(() => useKnowledgeBase());
+
+    await act(async () => {
+      await result.current.deleteFile('arquivo-1');
+    });
+
     expect(mocks.toast).toHaveBeenCalledWith(
       expect.objectContaining({ title: expect.stringContaining('artigo vinculado não foi arquivado'), variant: 'destructive' })
     );
