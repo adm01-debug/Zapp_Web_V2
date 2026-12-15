@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d7675dc19eb2258dc3e1fd793396314220e5c2a7",
+  "sha": "1894f86edaf4f5c2bfddf9e20fa12fbd54a5dfd9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-15 11:26 UTC",
+  "generated_at": "2026-12-15 11:46 UTC",
   "files_total": 15296,
   "code_files": 8767,
   "code_lines": 1324574
@@ -465718,10 +465718,20 @@
   }
  },
  "git": {
-  "sha": "d7675dc19eb2258dc3e1fd793396314220e5c2a7",
+  "sha": "1894f86edaf4f5c2bfddf9e20fa12fbd54a5dfd9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "1894f86e",
+    "date": "2026-12-15",
+    "author": "dependabot[bot]",
+    "subject": "⬆️ ci: bump the codeql-action group across 1 directory with 3 updates (#3999)",
+    "files": [
+     ".github/workflows/codeql.yml",
+     ".github/workflows/scorecard.yml"
+    ]
+   },
    {
     "sha": "d7675dc1",
     "date": "2026-12-15",
@@ -466575,27 +466585,11 @@
     "files": [
      "e2e/navegacao-modulos.spec.ts"
     ]
-   },
-   {
-    "sha": "9cb528e2",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(ledger): fecha T3, Q05/S46 e IA-130 já entregues na main (#3874)",
-    "files": [
-     "docs/pendencias/bota-o-sync-crm-com-a-ltimo-sync-sem-crm-t3.md",
-     "docs/pendencias/comandos-realmente-executados-ia130.md",
-     "docs/pendencias/e2e-quick-controls-volume-spec-ts-b1a-b5-q05.md",
-     "docs/pendencias/e2e-quick-controls-volume-spec-ts-b1a-b5-s46.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    3
-   ],
-   [
-    "docs/pendencias/e2e-quick-controls-volume-spec-ts-b1a-b5-s46.md",
     3
    ],
    [
@@ -466668,6 +466662,10 @@
    ],
    [
     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md",
+    2
+   ],
+   [
+    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md",
     2
    ]
   ]

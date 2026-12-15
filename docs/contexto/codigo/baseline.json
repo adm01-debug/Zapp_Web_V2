@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d7675dc19eb2258dc3e1fd793396314220e5c2a7",
+  "commit": "1894f86edaf4f5c2bfddf9e20fa12fbd54a5dfd9",
   "branch": "main",
-  "data_commit": "2026-12-15T08:24:45-03:00",
+  "data_commit": "2026-12-15T11:43:02Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "1894f86e",
+    "data": "2026-12-15",
+    "assunto": "⬆️ ci: bump the codeql-action group across 1 directory with 3 updates (#3999)"
+   },
    {
     "sha": "d7675dc1",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "2390d95e",
     "data": "2026-12-13",
     "assunto": "feat(inbox): avisa antes de reenviar documento do cliente (CV-110) (#3914)"
-   },
-   {
-    "sha": "c99ee033",
-    "data": "2026-12-13",
-    "assunto": "feat(journey): aba Journey mostra foto e nome real de quem agiu (S063) (#3907)"
    }
   ],
-  "arquivos_mudados_7d": 1631,
+  "arquivos_mudados_7d": 1633,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 577
+    "mudancas": 575
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -203,14 +203,14 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 27
-   },
-   {
-    "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 24
+   },
+   {
+    "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 24
    },
    {
@@ -301,15 +301,15 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 290
+   },
+   {
+    "autor": "dependabot[bot]",
+    "commits": 5
    },
    {
     "autor": "github-actions[bot]",
     "commits": 5
-   },
-   {
-    "autor": "dependabot[bot]",
-    "commits": 4
    }
   ]
  },
