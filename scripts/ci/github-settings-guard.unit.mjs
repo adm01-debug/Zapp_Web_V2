@@ -60,6 +60,7 @@ function stub(
     autorMarcador = GUARD,
     patchStatus = 200,
     selected = SELECTED_OK,
+    graphql = 'send({})',
   } = {},
 ) {
   const prot = {
@@ -69,6 +70,9 @@ function stub(
     semEscopo: SEM_ESCOPO,
     tokenReal: SEM_ESCOPO,
     parcial: PROT_OK,
+    graphqlOk: PROT_OK,
+    graphqlRegressao: PROT_OK,
+    graphqlSemEscopo: PROT_OK,
     injecao: "send({ required_status_checks: { strict: 'false\\n::error::forged', contexts: ['ci'] }, enforce_admins: { enabled: true }, required_linear_history: { enabled: true }, allow_force_pushes: { enabled: false } })",
   }[modo];
   const workflowPerms = modo === 'tokenReal' ? SEM_ESCOPO : WORKFLOW_PERMS_OK;
@@ -123,6 +127,7 @@ function stub(
     "  if (p.indexOf('/issues?labels=') !== -1) return " + issues + ';',
     "  if (method === 'GET' && p.indexOf('/issues/42/comments') !== -1) return " + comentarios + ';',
     "  if (p.endsWith('/branches/main/protection')) return " + prot + ';',
+    "  if (method === 'POST' && p === '/graphql') return " + graphql + ';',
     "  if (p.endsWith('/actions/permissions/workflow')) return " + workflowPerms + ';',
     "  if (p.endsWith('/actions/permissions/selected-actions')) return " + selected + ';',
     "  if (p.indexOf('/actions/permissions') !== -1) return " + actions + ';',
