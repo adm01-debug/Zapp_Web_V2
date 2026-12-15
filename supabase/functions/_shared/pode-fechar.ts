@@ -43,18 +43,18 @@ export interface ResultadoAviso {
 
 /** Gatilhos aceitos, avaliados sobre o texto normalizado. */
 const GATILHOS: ReadonlyArray<{ nome: string; padrao: RegExp }> = [
-  { nome: "pode_fechar", padrao: /pode(mos)? fechar/ },
-  { nome: "fecha_pedido", padrao: /fecha (o|esse|este) pedido/ },
-  { nome: "pode_emitir_pedido", padrao: /pode (emitir|gerar|mandar|enviar) (o )?pedido/ },
-  { nome: "ja_pode_fechar", padrao: /ja (pode|podemos) (fechar|emitir)/ },
+  { nome: "pode_fechar", padrao: /\bpode(mos)? fechar\b/ },
+  { nome: "fecha_pedido", padrao: /\bfecha (o|esse|este) pedido\b/ },
+  { nome: "pode_emitir_pedido", padrao: /\bpode (emitir|gerar|mandar|enviar) (o )?pedido\b/ },
+  { nome: "ja_pode_fechar", padrao: /\bja (pode|podemos) (fechar|emitir)\b/ },
 ];
 
 /** Negacoes: presentes, o sinal NAO e emitido. */
 const NEGACOES: ReadonlyArray<RegExp> = [
-  /nao (pode|podemos|quero|vou|da) (fechar|emitir)/,
-  /nao (e|eh) para fechar/,
-  /nao fecha/,
-  /ainda nao/,
+  /\bnao (pode|podemos|quero|vou|da) (fechar|emitir)\b/,
+  /\bnao (e|eh) para fechar\b/,
+  /\bnao fecha\b/,
+  /\bainda nao\b/,
 ];
 
 /** Minusculas, sem acento, sem pontuacao e com espaco simples. */
