@@ -78,7 +78,9 @@ export const sections: FeatureSection[] = [
       "Score de sentimento por conversa", "Tendência de sentimento",
       "Alertas configuráveis por threshold", "Detecção de sentimento consecutivo negativo",
       "Dashboard de alertas de sentimento", "Widget de estatísticas IA",
-      "Acesso rápido IA no dashboard", "Gerador de avatar por IA", "Predição de demanda"
+      // L-22: "Gerador de avatar por IA" saiu — AIAvatarGenerator foi removido e nada
+      // equivalente existe hoje em src/ (nem componente, nem edge de geração de avatar).
+      "Acesso rápido IA no dashboard", "Predição de demanda"
     ]
   },
   {
@@ -89,7 +91,9 @@ export const sections: FeatureSection[] = [
       "Notas privadas por contato", "Tipo de contato",
       "Mesclagem de contatos duplicados",
       "Busca e filtros avançados", "Filtros salvos", "Scroll infinito na lista",
-      "Ações em bulk", "Versionamento de registros"
+      // L-23: "Versionamento de registros" saiu — useVersions e VersionHistory foram
+      // removidos; nenhuma tela lê ou restaura versões hoje.
+      "Ações em bulk"
     ]
   },
   {
@@ -153,7 +157,9 @@ export const sections: FeatureSection[] = [
     // carrinho nem hook de carrinho no app (nenhum useCart/carrinho em src/).
     items: [
       "Catálogo de produtos", "Card de produto", "Gerenciamento de produtos (CRUD)",
-      "Mensagem de produto no chat", "Mensagem de pagamento (PIX, status)",
+      // L-21: "Mensagem de pagamento (PIX, status)" saiu — PaymentMessage foi removido
+      // junto com o carrinho (C-17); não há pagamento no chat.
+      "Mensagem de produto no chat",
       "Gerenciador de templates WhatsApp"
     ]
   },
