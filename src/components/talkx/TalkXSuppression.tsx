@@ -32,7 +32,7 @@ import {
   type TalkXSuppressionStat,
 } from '@/hooks/integrations/useTalkXSuppression';
 import { fetchAllTalkXPages } from '@/hooks/talkx/paginacao';
-import { useTalkXSuppressionList, type TalkXSuppressionListRow } from '@/hooks/integrations/useTalkXSuppression';
+import { useTalkXSuppressionList, fetchTalkXSuppressionList, type TalkXSuppressionListRow } from '@/hooks/integrations/useTalkXSuppression';
 import { ProtectionGauge } from './suppression/ProtectionGauge';
 import { SuppressionReasonsDialog } from './suppression/SuppressionReasonsDialog';
 import { TalkXSuppressionLedgerDialog } from './suppression/TalkXSuppressionLedgerDialog';
@@ -96,6 +96,8 @@ const SUPPRESSION_STATUS: Record<SuppressionStatus, { label: string; tone: 'dang
 // e espera antes de ir ao servidor, para não disparar uma consulta por tecla.
 const ADD_CONTACT_LIST_LIMIT = 50;
 const CONTACT_SEARCH_DEBOUNCE_MS = 300;
+/** X183 — teto de linhas por chamada da RPC `talkx_suppression_list` (1..200). */
+const TALKX_SUPPRESSION_EXPORT_PAGE_SIZE = 200;
 
 /**
  * Situação da linha: removida (soft delete `removed_at`) vence a expiração;
@@ -551,19 +553,54 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
     return set;
   }, [blacklist]);
 
-  /** E53 — a planilha sai com os campos que a própria tela mostra, para auditar/migrar. */
-  const exportarLista = () => {
-    const ativos = blacklist.filter((b) => suppressionStatus(b) === 'suprimido');
-    if (ativos.length === 0) { toast.error('Não há contatos suprimidos para exportar'); return; }
-    baixarListaDeSupressao(ativos.map((b) => ({
-      telefone: (b.contacts?.phone ?? b.phone ?? '').replace(/\D/g, ''),
-      nome: b.contacts?.name ?? null,
-      motivo: b.reason_label ?? b.reason ?? null,
-      origem: SUPPRESSION_ORIGIN[b.origin as keyof typeof SUPPRESSION_ORIGIN]?.label ?? b.origin,
-      expiraEm: b.expires_at,
-      adicionadoEm: b.created_at,
-    })));
-    toast.success(`${ativos.length} contato(s) exportado(s)`);
+  /**
+   * E53 — a planilha sai com os campos que a própria tela mostra, para auditar/migrar.
+   *
+   * X183 — exporta a lista INTEIRA do recorte atual (busca + filtros), não só a
+   * página aberta: a tela lê uma página por vez da RPC (teto de 200 linhas por
+   * chamada), então aqui percorre as páginas até o `total` do servidor.
+   */
+  const [exporting, setExporting] = useState(false);
+  const exportarLista = async () => {
+    if (exporting) return;
+    setExporting(true);
+    try {
+      const filtros = {
+        busca: debouncedSearch || null,
+        origens: filterValues.origin !== 'all' ? [filterValues.origin] : null,
+        motivos: filterValues.motivo !== 'all' ? [filterValues.motivo] : null,
+        status: 'suprimido' as const,
+        ordenacao: 'data' as const,
+        direcao: 'desc' as const,
+      };
+      const todas: BlacklistEntry[] = [];
+      let offset = 0;
+      let total = 0;
+      do {
+        const pagina = await fetchTalkXSuppressionList({ ...filtros, limite: TALKX_SUPPRESSION_EXPORT_PAGE_SIZE, offset });
+        total = pagina.total;
+        todas.push(...pagina.rows.map(listRowToEntry));
+        offset += pagina.rows.length;
+        // Servidor devolveu menos que o pedido sem alcançar o total: evita laço infinito.
+        if (pagina.rows.length === 0) break;
+      } while (offset < total);
+
+      const ativos = todas.filter((b) => suppressionStatus(b) === 'suprimido');
+      if (ativos.length === 0) { toast.error('Não há contatos suprimidos para exportar'); return; }
+      baixarListaDeSupressao(ativos.map((b) => ({
+        telefone: (b.contacts?.phone ?? b.phone ?? '').replace(/\D/g, ''),
+        nome: b.contacts?.name ?? null,
+        motivo: b.reason_label ?? b.reason ?? null,
+        origem: SUPPRESSION_ORIGIN[b.origin as keyof typeof SUPPRESSION_ORIGIN]?.label ?? b.origin,
+        expiraEm: b.expires_at,
+        adicionadoEm: b.created_at,
+      })));
+      toast.success(`${ativos.length} contato(s) exportado(s)`);
+    } catch (e) {
+      toast.error(`Erro ao exportar: ${(e as Error).message}`);
+    } finally {
+      setExporting(false);
+    }
   };
 
   const addReady = addTab === 'phone' ? Boolean(addPhoneKey) && !addPhoneDuplicate : Boolean(addContactId);
