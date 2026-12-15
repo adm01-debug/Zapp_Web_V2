@@ -98,7 +98,7 @@ ignorado e a caixa continua gravada; depois do replay nada se perde.
 ### Lado emissor (fila de saída)
 
 O Zapp **consome** nesta etapa, mas a malha só fecha se ele também puder emitir. A migration
-`20261218091000_promo_eventos_outbox.sql` é a cópia literal do modelo do kit (`sql/promo_eventos_modelo.sql`,
+`20261218092100_promo_eventos_outbox.sql` é a cópia literal do modelo do kit (`sql/promo_eventos_modelo.sql`,
 RB-004 Parte 7 §3) e entrega:
 
 - `public.evento_destinos` — quem assina quais tipos (guarda só o **nome** da env var do segredo).
