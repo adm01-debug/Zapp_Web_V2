@@ -57,3 +57,8 @@ X037–X040
   normalizando UF; id inexistente ignorado; lote sem `city` não apaga o existente; lote vazio
   devolve 0. Suíte: 261 arquivos / 2344 testes verdes, `tsc --noEmit` limpo.
 - **Pendente de produção**: a migration precisa ser promovida (regra 8 — DDL).
+
+## Promovido a produção (12/12/2026)
+
+A nota "pendente de produção" deste item estava obsoleta. Audit de drift em 12/12/2026: **0 migrations
+da `main` fora de produção** (1268 = 1268) e 0 migrations aplicadas sem arquivo na `main`.
