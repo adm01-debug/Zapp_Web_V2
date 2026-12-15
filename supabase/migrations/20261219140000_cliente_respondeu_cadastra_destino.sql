@@ -70,16 +70,16 @@ begin
 
   insert into public.cliente_respondeu_endpoints as d (sistema, url, segredo_vault_nome, ativo)
   values (p_sistema, p_url, p_segredo_vault_nome, true)
-  on conflict (sistema) do update
+  on conflict on constraint cliente_respondeu_endpoints_sistema_key do update
     set url = excluded.url,
         segredo_vault_nome = excluded.segredo_vault_nome,
         ativo = true,
         updated_at = now();
 
   return query
-  select d.sistema, d.url, d.ativo, v_atualizou
-  from public.cliente_respondeu_endpoints d
-  where d.sistema = p_sistema;
+  select e.sistema, e.url, e.ativo, v_atualizou
+  from public.cliente_respondeu_endpoints e
+  where e.sistema = p_sistema;
 end;
 $function$;
 

@@ -421,7 +421,7 @@ export interface DestinoGravado {
 }
 
 /** RPC `cadastrar_cliente_respondeu_destino` (migration 20261219140000): Vault + upsert. */
-async function cadastrarDestinoNoBanco(
+export async function cadastrarDestinoNoBanco(
   p: { sistema: string; url: string; segredo_vault_nome: string; segredo: string },
 ): Promise<DestinoGravado> {
   const resp = await fetch(`${baseUrl()}/rest/v1/rpc/cadastrar_cliente_respondeu_destino`, {
@@ -437,7 +437,12 @@ async function cadastrarDestinoNoBanco(
   if (!resp.ok) {
     throw new Error(`cadastrar destino: HTTP ${resp.status} ${await resp.text()}`);
   }
-  const linha = (await resp.json()) as Record<string, unknown>;
+  // `returns table` faz o PostgREST responder um ARRAY de linhas, nao um objeto.
+  const linhas = (await resp.json()) as Record<string, unknown>[];
+  const linha = Array.isArray(linhas) ? linhas[0] : (linhas as Record<string, unknown>);
+  if (!linha) {
+    throw new Error("cadastrar destino: RPC nao retornou linha");
+  }
   return {
     sistema: String(linha.sistema),
     url: String(linha.url),

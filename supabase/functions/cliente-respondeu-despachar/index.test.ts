@@ -1,4 +1,4 @@
-// `cliente.respondeu` v1 — despachante.
+﻿// `cliente.respondeu` v1 — despachante.
 //
 // Prova (a) fail-closed sem `x-cron-secret`; (b) o body do evento obedece ao contrato
 // v1 (ids + recebido_em/canal, sem texto/telefone/nome, chave resposta:{id});
@@ -9,6 +9,7 @@
 // Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/cliente-respondeu-despachar/index.test.ts
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import {
+  cadastrarDestinoNoBanco,
   drenar,
   handleClienteRespondeuDespachar,
   MAX_TENTATIVAS,
@@ -186,3 +187,30 @@ Deno.test("(i) cadastro recusa corpo invalido antes de tocar no banco", async ()
   const resp = await handleClienteRespondeuDespachar(req, { cronSecret: SEGREDO });
   assertEquals(resp.status, 400);
 });
+
+Deno.test("(j) RPC returns table vem como ARRAY e vira destino, nao undefined", async () => {
+  const original = globalThis.fetch;
+  // PostgREST responde ARRAY para funcao `returns table` — foi o que quebrou em producao.
+  globalThis.fetch = (() =>
+    Promise.resolve(
+      new Response(
+        JSON.stringify([{ sistema: "gifts", url: "https://g.local/x", ativo: true, segredo_atualizado: true }]),
+        { status: 200, headers: { "content-type": "application/json" } },
+      ),
+    )) as typeof fetch;
+  try {
+    const gravado = await cadastrarDestinoNoBanco({
+      sistema: "gifts",
+      url: "https://g.local/x",
+      segredo_vault_nome: "gifts_cliente_respondeu_secret",
+      segredo: "z".repeat(32),
+    });
+    assertEquals(gravado.sistema, "gifts");
+    assertEquals(gravado.url, "https://g.local/x");
+    assertEquals(gravado.ativo, true);
+    assertEquals(gravado.segredo_atualizado, true);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
