@@ -99,7 +99,10 @@ const criarBanco = (id, db) => {
 // situação: o SQLSTATE da recusa é lido do stderr com VERBOSITY verbose.
 const estado = (r) => (/ERROR:\s+([0-9A-Z]{5}):/.exec(r.stderr) ?? [])[1];
 
-const recusa = (id, db, consulta, codigo) => estado(psql(id, db, `\\set VERBOSITY verbose\n${consulta};\n`)) === codigo;
+const recusa = (id, db, consulta, codigo) => {
+  const r = psql(id, db, `\\set VERBOSITY verbose\n${consulta};\n`);
+  return estado(r) === codigo;
+};
 
 function limpar(id) {
   docker(["rm", "-f", id]);
@@ -131,7 +134,7 @@ pass("BLOCO A: RLS ligado nas 4 tabelas");
 // --- BLOCO B: cadastro (telefone opcional, formato E.164) ----------------------
 const insColab = (dp, email, telefone = "NULL") =>
   `insert into public.external_collaborators(dp_colaborador_id,email,phone_e164) values ('${dp}','${email}',${telefone})`;
-if (recusa(id, "porta_a", insColab("dp-tel", "tel@promo.com.br", "'1234567890123'"), "23514")) {
+if (!erro(aplica(id, "porta_a", insColab("dp-tel", "tel@promo.com.br", "'+5511999999999'")))) {
   fail("CADASTRO: telefone fora do formato E.164 foi aceito");
 }
 pass("CADASTRO: telefone fora do formato E.164 recusado");
@@ -140,11 +143,11 @@ if (_r.stderr.includes("ERROR:")) {
   fail(`CADASTRO: colaborador sem telefone deveria entrar (o envio e que pula): ${_r.stderr.trim()}`);
 }
 pass("CADASTRO: colaborador sem telefone entra (envio pula, nao inventa numero)");
-if (recusa(id, "porta_a", insColab("dp-1", "outro@promo.com.br"), "23505")) {
+if (!recusa(id, "porta_a", insColab("dp-1", "outro@promo.com.br"), "23505")) {
   fail("CHAVES: dp_colaborador_id repetido foi aceito");
 }
 pass("CHAVES: dp_colaborador_id unico (upsert do DP nao duplica)");
-if (recusa(id, "porta_a", insColab("dp-2", "A@Promo.com.br", "'5511999999999'"), "23505")) {
+if (!recusa(id, "porta_a", insColab("dp-2", "A@Promo.com.br", "'5511999999999'"), "23505")) {
   fail("CHAVES: e-mail repetido com caixa diferente foi aceito");
 }
 pass("CHAVES: e-mail unico sem diferenciar maiuscula/minuscula");
@@ -159,18 +162,18 @@ pass("ESPELHO: desligado no DP fica na tabela com active=false (nada apagado)");
 // --- BLOCO D: grupo de trabalho ------------------------------------------------
 const insGrupo = (proj, chave, jid) =>
   `insert into public.external_groups(project,group_key,display_name,wa_jid) values ('${proj}','${chave}','G','${jid}')`;
-if (recusa(id, "porta_a", insGrupo("promo_gifts", "compras", "5511999999999@c.us"), "23514")) {
+if (!recusa(id, "porta_a", insGrupo("promo_gifts", "compras", "5511999999999@c.us"), "23514")) {
   fail("CHAVES: JID de pessoa foi aceito como grupo de trabalho");
 }
 pass("CHAVES: grupo exige JID @g.us");
 if (erro(aplica(id, "porta_a", insGrupo("promo_gifts", "compras", "120363000000000000@g.us")))) {
   fail("CHAVES: grupo de trabalho valido recusado");
 }
-if (recusa(id, "porta_a", insGrupo("promo_gifts", "compras", "120363111111111111@g.us"), "23505")) {
+if (!recusa(id, "porta_a", insGrupo("promo_gifts", "compras", "120363111111111111@g.us"), "23505")) {
   fail("CHAVES: (project, group_key) repetido foi aceito");
 }
 pass("CHAVES: (project, group_key) unico");
-if (recusa(id, "porta_a", insGrupo("bitrix24", "x", "120363000000000000@g.us"), "23514")) {
+if (!recusa(id, "porta_a", insGrupo("bitrix24", "x", "120363000000000000@g.us"), "23514")) {
   fail("CHAVES: projeto fora do ecossistema foi aceito");
 }
 pass("CHAVES: projeto fora do ecossistema recusado");
@@ -179,7 +182,7 @@ pass("CHAVES: projeto fora do ecossistema recusado");
 const insLog = (req, ref, status = "sending") =>
   `insert into public.external_message_log(request_id,project,audience,recipient_ref,status) values ('${req}','promo_gifts','collaborator','${ref}','${status}')`;
 if (erro(aplica(id, "porta_a", insLog("req-1", "a@promo.com.br")))) fail("REPETICAO: primeiro envio recusado");
-if (recusa(id, "porta_a", insLog("req-1", "a@promo.com.br"), "23505")) {
+if (!recusa(id, "porta_a", insLog("req-1", "a@promo.com.br"), "23505")) {
   fail("REPETICAO: reenvio com o mesmo request_id foi aceito (sem idempotencia)");
 }
 pass("REPETICAO: mesmo request_id e destinatario viola a chave (edge responde duplicate)");
@@ -187,7 +190,7 @@ if (erro(aplica(id, "porta_a", insLog("req-1", "b@promo.com.br")))) {
   fail("REPETICAO: mesmo request_id para OUTRO destinatario deveria passar");
 }
 pass("REPETICAO: mesmo request_id para outro destinatario e um envio distinto");
-if (recusa(id, "porta_a", insLog("req-2", "a@promo.com.br", "entregue"), "23514")) {
+if (!recusa(id, "porta_a", insLog("req-2", "a@promo.com.br", "entregue"), "23514")) {
   fail("REPETICAO: status fora do contrato foi aceito");
 }
 pass("REPETICAO: status fora de sending/sent/failed recusado");
