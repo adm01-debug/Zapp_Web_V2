@@ -2315,7 +2315,7 @@ begin
 
   -- Espelho do calendário do DP V3 (DD-89): o mesmo caminho assinado do inbox,
   -- com a trava 1 acima garantindo que o evento repetido não aplica duas vezes.
-  if p_tipo in ('calendario.feriado.criado', 'calendario.feriado.removido') then
+  if p_tipo in ('calendario.feriado.criado', 'calendario.feriado.alterado', 'calendario.feriado.removido') then
     if nullif(p_dados->>'data', '') is null then
       raise exception 'calendario_feriado_sem_data' using errcode = '22023';
     end if;
@@ -2355,6 +2355,44 @@ begin
         on conflict (data, coalesce(lower(btrim(uf)), ''), coalesce(lower(btrim(cidade)), '')) where dp_feriado_id is null
         do update set nome = excluded.nome, origem = excluded.origem, removido_em = null, atualizado_em = now();
       end if;
+    elsif p_tipo = 'calendario.feriado.alterado' then
+      -- `alterado` regrava a linha daquele id (data, nome, origem, uf, cidade) e
+      -- NÃO mexe em `removido_em`: feriado removido segue removido (só `criado`
+      -- reativa). Sem id não há como saber qual linha mudou.
+      if v_fer_id is null then
+        raise exception 'calendario_feriado_alterado_sem_id' using errcode = '22023';
+      end if;
+      update public.tarefa_feriados
+         set data = v_fer_data, nome = nullif(p_dados->>'nome', ''), origem = nullif(p_dados->>'origem', ''),
+             uf = v_fer_uf, cidade = v_fer_cidade, atualizado_em = now()
+       where dp_feriado_id = v_fer_id;
+      if not found then
+        -- Id que o espelho não conhece (evento fora de ordem): a linha antiga
+        -- (sem id) do dia e lugar de destino é este feriado e ganha o id, no
+        -- estado em que está; sem ela, entra uma linha nova.
+        update public.tarefa_feriados
+           set dp_feriado_id = v_fer_id, nome = nullif(p_dados->>'nome', ''), origem = nullif(p_dados->>'origem', ''),
+               atualizado_em = now()
+         where dp_feriado_id is null and data = v_fer_data
+           and coalesce(lower(btrim(uf)), '') = coalesce(lower(v_fer_uf), '')
+           and coalesce(lower(btrim(cidade)), '') = coalesce(lower(v_fer_cidade), '');
+      end if;
+      if not found then
+        insert into public.tarefa_feriados (dp_feriado_id, data, nome, origem, uf, cidade)
+        values (v_fer_id, v_fer_data, nullif(p_dados->>'nome', ''), nullif(p_dados->>'origem', ''), v_fer_uf, v_fer_cidade)
+        on conflict (dp_feriado_id) where dp_feriado_id is not null do update
+          set data = excluded.data, nome = excluded.nome, origem = excluded.origem,
+              uf = excluded.uf, cidade = excluded.cidade, atualizado_em = now();
+      end if;
+      -- O feriado mudou para um dia e lugar onde já havia linha antiga (sem id):
+      -- vale a linha com id; a antiga sai de cena por `removido_em`, nunca apagada.
+      -- Só quando a linha com id está ativa — removida, ela não substitui ninguém.
+      update public.tarefa_feriados set removido_em = now(), atualizado_em = now()
+       where dp_feriado_id is null and removido_em is null and data = v_fer_data
+         and coalesce(lower(btrim(uf)), '') = coalesce(lower(v_fer_uf), '')
+         and coalesce(lower(btrim(cidade)), '') = coalesce(lower(v_fer_cidade), '')
+         and exists (select 1 from public.tarefa_feriados f
+                      where f.dp_feriado_id = v_fer_id and f.removido_em is null);
     else
       -- Remoção nunca apaga: marca `removido_em` só no feriado daquele id.
       if v_fer_id is not null then

@@ -19,6 +19,10 @@
 create table if not exists public.pode_fechar_sinais (
   id            uuid primary key default gen_random_uuid(),
   external_id   text not null unique,
+  -- ids internos do Zapp: casam a trilha com o evento (ids.zapp_mensagem_id /
+  -- ids.zapp_conversa_id) sem depender do wamid, que a Meta reentrega.
+  mensagem_id   uuid,
+  conversa_id   uuid,
   telefone      text not null,
   connection_id text,
   gatilho       text not null,
@@ -35,7 +39,8 @@ create index if not exists pode_fechar_sinais_pendentes_idx
   where status <> 'publicado';
 
 create or replace view public.pode_fechar_sinais_pendentes as
-select id, external_id, telefone, gatilho, status, motivo, evento_id, recebido_em, criado_em
+select id, external_id, mensagem_id, conversa_id, telefone, gatilho, status,
+       motivo, evento_id, recebido_em, criado_em
   from public.pode_fechar_sinais
  where status <> 'publicado'
  order by criado_em desc;
