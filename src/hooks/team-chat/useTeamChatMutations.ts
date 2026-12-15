@@ -67,8 +67,9 @@ export function useDeleteTeamMessage() {
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: queryKeys.messages(data.conversationId) });
+      // O `inbox` do chat interno (a raiz e `inbox()`) carrega `get_team_inbox` e as
+      // previas: e ele que muda quando a ultima mensagem e apagada.
       queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
-      queryClient.invalidateQueries({ queryKey: queryKeys.previews() });
     },
     onError: () => { toast({ title: 'Erro ao excluir mensagem', variant: 'destructive' }); },
   });

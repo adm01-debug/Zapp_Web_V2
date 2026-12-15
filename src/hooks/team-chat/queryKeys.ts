@@ -30,11 +30,6 @@ export const queryKeys = {
   unreadTotal: (profileId: string): QueryKey => ['team-unread-total', profileId],
   messages: (conversationId: string | null): QueryKey => ['team-messages', conversationId],
   /**
-   * ZAPP-21: previa da conversa (`get_team_conversation_previews`). Apagar uma mensagem
-   * muda a previa, entao a exclusao logica invalida a lista e o `inbox` abaixo.
-   */
-  previews: (): QueryKey => ['team-conversation-previews'],
-  /**
    * Estado de leitura agregado (view `team_message_read_state`). A raiz
    * (sem `idsKey`) é a chave que a invalidação por prefixo usa quando chega
    * recibo ao vivo; a chave da query acrescenta os ids próprios da página,

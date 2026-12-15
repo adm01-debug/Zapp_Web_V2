@@ -58,7 +58,11 @@ export const TeamMessageItem = memo(function TeamMessageItem({
   onSaveEdit, onCancelEdit, setEditText, onToggleReaction,
 }: Props) {
   const [showDeleteAlert, setShowDeleteAlert] = useState(false);
-  const hasMedia = !!(msg.media_url || (msg.media_bucket && msg.media_path));
+  // ZAPP-21: mensagem apagada continua na conversa como "Mensagem apagada" ? sem texto,
+  // sem midia e sem edicao; a linha e o conteudo ficam no banco para auditoria.
+  const isDeleted = !!msg.deleted_at;
+  const hasMedia = !isDeleted && !!(msg.media_url && (msg.media_bucket && msg.media_path || !msg.media_bucket)
+    || msg.media_url || (msg.media_bucket && msg.media_path));
   const cleanText = msg.content?.replace(/\[.*?\]/g, '').replace(/https?:\/\/\S+/g, '').trim();
   const DEFAULT_CAPTIONS = ['🎨 Figurinha', '🎵 Áudio meme', '😀 Emoji', '🎤 Mensagem de áudio'];
   const hasReactions = reactions.length > 0;
@@ -271,9 +275,10 @@ export const TeamMessageItem = memo(function TeamMessageItem({
       <AlertDialog open={showDeleteAlert} onOpenChange={setShowDeleteAlert}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Excluir mensagem?</AlertDialogTitle>
+            <AlertDialogTitle>Apagar mensagem?</AlertDialogTitle>
             <AlertDialogDescription>
-              Esta ação não pode ser desfeita. A mensagem será removida permanentemente.
+              A mensagem fica marcada como &quot;Mensagem apagada&quot; para os participantes desta
+              conversa. O conteúdo não desaparece do histórico.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -282,7 +287,7 @@ export const TeamMessageItem = memo(function TeamMessageItem({
               onClick={() => { onDelete(); setShowDeleteAlert(false); }}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Excluir
+              Apagar
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
