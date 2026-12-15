@@ -1,6 +1,6 @@
 # I-1267 — Guards Multiplix fail-open
 
-- **Estado**: DIVERGENTE
+- **Estado**: ✅ ENTREGUE (13/12/2026 — migration na main + issue fechada)
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 3.11 Issues abertas do GitHub (15)
 
@@ -15,7 +15,7 @@ Guards Multiplix fail-open.
 - **Estado reportado pela auditoria** (12/10/2026): DIVERGENTE.
 - **Planejado**: issue MÉDIO
 - **Existe hoje** (evidência da auditoria): Corrigido em 20260930300000_multiplix_guards_fail_closed.sql
-- **Falta**: fechar issue
+- **Falta**: nada — correção em migration e issue #1267 fechada
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -38,3 +38,8 @@ Nenhuma registrada.
 
 - issue MÉDIO
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Verificação (13/12/2026)
+
+- `supabase/migrations/20260930300000_multiplix_guards_fail_closed.sql` existe na main;
+- `gh issue view 1267` → **CLOSED**.

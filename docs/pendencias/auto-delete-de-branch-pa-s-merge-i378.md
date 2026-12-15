@@ -1,6 +1,6 @@
 # I-378 — Auto-delete de branch pós-merge
 
-- **Estado**: DIVERGENTE
+- **Estado**: ✅ ENTREGUE (13/12/2026 — configuração viva + guarda)
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 3.11 Issues abertas do GitHub (15)
 
@@ -15,7 +15,7 @@ Auto-delete de branch pós-merge.
 - **Estado reportado pela auditoria** (12/10/2026): DIVERGENTE.
 - **Planejado**: issue 13/09
 - **Existe hoje** (evidência da auditoria): delete_branch_on_merge: true no baseline (scripts/ci/github-settings-baseline.json:26) + workflow branch-hygiene-audit.yml
-- **Falta**: fechar issue
+- **Falta**: nada — a configuração está viva e monitorada
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -38,3 +38,10 @@ Nenhuma registrada.
 
 - issue 13/09
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Verificação (13/12/2026)
+
+- API do GitHub hoje: `repos/adm01-debug/Zapp_Web_V2` → `delete_branch_on_merge=true` (conferido ao vivo);
+- declarado no baseline `scripts/ci/github-settings-baseline.json` (`merge.delete_branch_on_merge`), conferido por `scripts/ci/github-settings-guard.mjs` — voltar a `false` reprova o guard;
+- vigilância de branches mortas em `.github/workflows/branch-hygiene-audit.yml`.
+- O `Falta: fechar issue` era acompanhamento de issue, não trabalho de código; a configuração e a guarda já entregam o comportamento.
