@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1276,
+ "migrations": 1277,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -184,6 +184,7 @@
   "backfill_reminders_to_conversation_tasks",
   "backoff_scheduled_report",
   "bump_conversation_updated_at",
+  "cadastrar_cliente_respondeu_destino",
   "can_access_realtime_topic",
   "can_delete_contacts",
   "can_edit_contact",

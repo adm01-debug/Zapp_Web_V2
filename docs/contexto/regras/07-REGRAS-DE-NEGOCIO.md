@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `135f86d300` · branch `main` · 2026-12-15 19:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1adfb3f23f` · branch `main` · 2026-12-15 21:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1215,7 +1215,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transfer_team_conversation_department` | not_authorized | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `transfer_team_conversation_department` | conversation_not_found | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `transfer_team_conversation_department` | not_a_department_conversation | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| … +826 linhas — lista completa em `context.json` | | |
+| … +830 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3522,6 +3522,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const context = ctx ?? {}; const destination = typeof recipient?.destination === "string" ? recipient.destination.trim() : ""; // 1) Sem destino (ou marcado inválido): nada mais é avaliável. if (destination === "") { return { class: "no_destination", reason: "missing_destination" }; } if (context.destinationValid === false) { return { class: "no_destination", reason: "invalid_destination" }; } // 2) Opt-out (talkx_blacklist) — bloqueio duro, domina o transitório. if (isBlacklisted(destination, c …
   ```
+- **validarDestino(corpo: unknown,)** — `supabase/functions/cliente-respondeu-despachar/index.ts`
+  ```
+  ok: true; destino: Destino
+  ```
 - **generateLiveSuggestion(opts: { lastClientMessage?: string; draftText?: string; saleStage?: string; userId: string; profile?: { atividade?: stri)** — `supabase/functions/copilot-live/index.ts`
   ```
   content: string; modelVersion: string
@@ -4843,7 +4847,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +2013 linhas — lista completa em `context.json` | |
+| … +2015 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4923,7 +4927,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25061 testes em 2700 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25065 testes em 2700 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

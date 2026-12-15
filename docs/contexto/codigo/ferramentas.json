@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (4953)",
    "Markdown (4029)",
-   "SQL (3184)",
+   "SQL (3185)",
    "JSON (1942)",
    "JavaScript (540)",
    "Shell (270)",
@@ -2336,6 +2336,10 @@
     "arquivos": 1
    },
    {
+    "host": "a.local",
+    "arquivos": 1
+   },
+   {
     "host": "api.github.test",
     "arquivos": 1
    },
@@ -2521,6 +2525,10 @@
    },
    {
     "host": "fresh.test",
+    "arquivos": 1
+   },
+   {
+    "host": "g.local",
     "arquivos": 1
    },
    {
@@ -2901,6 +2909,10 @@
    },
    {
     "host": "zapp-web-v2.vercel.app.example.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "zapp.local",
     "arquivos": 1
    },
    {

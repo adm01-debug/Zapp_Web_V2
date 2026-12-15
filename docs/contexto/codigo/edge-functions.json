@@ -1279,7 +1279,7 @@
    "nome": "cliente-respondeu-despachar",
    "entrada": "supabase/functions/cliente-respondeu-despachar/index.ts",
    "arquivos": 1,
-   "linhas": 394,
+   "linhas": 495,
    "verify_jwt": false,
    "metodos": [
     "POST"

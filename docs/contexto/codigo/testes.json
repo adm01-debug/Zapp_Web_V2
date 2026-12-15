@@ -26369,11 +26369,11 @@
   {
    "arquivo": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
    "tipo": "unit",
-   "linhas": 148,
+   "linhas": 217,
    "testa": [
     "supabase/functions/cliente-respondeu-despachar/index.ts"
    ],
-   "casos": 8
+   "casos": 12
   },
   {
    "arquivo": "supabase/functions/connection-health-check/index.test.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "135f86d30013342bdb9bd3a8d8c1ff966580f185",
+  "commit": "1adfb3f23f653bed5c42d9255567d673cb5f0f2e",
   "branch": "main",
-  "data_commit": "2026-12-15T17:55:18Z",
+  "data_commit": "2026-12-15T19:58:24Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "1adfb3f2",
+    "data": "2026-12-15",
+    "assunto": "feat(cliente-respondeu): ativar consumidor em uma chamada (#4137)"
+   },
    {
     "sha": "135f86d3",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "a2188152",
     "data": "2026-12-13",
     "assunto": "feat(contatos): teto de 3 no comparar e no mesclar (CT-084) (#3858)"
-   },
-   {
-    "sha": "b78c711b",
-    "data": "2026-12-13",
-    "assunto": "chore(pendencias): fechar 055, CT-025, 092 e 039 com evidencia (#3856)"
    }
   ],
-  "arquivos_mudados_7d": 1151,
+  "arquivos_mudados_7d": 1152,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "ESTADO.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
@@ -231,10 +231,6 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 10
    },
    {
@@ -250,6 +246,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/schema-catalog.json",
+    "mudancas": 9
+   },
+   {
     "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
     "mudancas": 8
    },
@@ -259,10 +259,6 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 7
    },
    {
@@ -286,15 +282,19 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/agentes/vercel-deploy.md",
     "mudancas": 6
    },
    {
     "arquivo": "docs/pendencias/alerta-da-sua-te-logada-e83.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/pendencias/e2e-logado-verde-e09.md",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15452,
+  "arquivos_total": 15453,
   "arquivos_codigo": 5614,
-  "linhas_codigo": 1029752,
+  "linhas_codigo": 1029922,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -326,7 +326,7 @@
   "hooks": 609,
   "edge_functions": 97,
   "tabelas": 241,
-  "migrations": 1276,
+  "migrations": 1277,
   "cron_jobs": 53,
   "testes": 3102,
   "workflows": 26,
@@ -840,7 +840,7 @@
   },
   "supabase/functions": {
    "arquivos": 475,
-   "linhas": 143893
+   "linhas": 144063
   },
   "tailwind.config.ts": {
    "arquivos": 1,

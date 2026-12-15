@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 21:20 UTC
+
+- **functions** alterado (1): `public.cadastrar_cliente_respondeu_destino(p_sistema text, p_url text, p_segredo_vault_nome text, p_segredo text)`
+
 ## 2026-12-15 15:16 UTC
 
 - **functions** adicionado (1): `public.cadastrar_cliente_respondeu_destino(p_sistema text, p_url text, p_segredo_vault_nome text, p_segredo text)`

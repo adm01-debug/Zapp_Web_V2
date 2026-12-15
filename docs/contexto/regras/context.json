@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "135f86d30013342bdb9bd3a8d8c1ff966580f185",
+  "sha": "1adfb3f23f653bed5c42d9255567d673cb5f0f2e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-15 19:54 UTC",
-  "files_total": 15301,
-  "code_files": 8771,
-  "code_lines": 1325724
+  "generated_at": "2026-12-15 21:20 UTC",
+  "files_total": 15302,
+  "code_files": 8772,
+  "code_lines": 1325987
  },
  "version": "1.3.2",
- "facts_hash": "2123f0f0356d928e",
+ "facts_hash": "38825b938eccd687",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3184,
+   ".sql": 3185,
    ".tsx": 2707,
    ".ts": 2241,
    ".mjs": 512,
@@ -39218,6 +39218,27 @@
      "vault"
     ]
    },
+   "cadastrar_cliente_respondeu_destino": {
+    "args": "p_sistema text, p_url text, p_segredo_vault_nome text, p_segredo text",
+    "returns": "table (\n  sistema text,\n  url text,\n  ativo boolean,\n  segredo_atualizado boolean\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_existente uuid; v_atualizou boolean := false; begin if p_sistema is null or p_sistema !~ '^[a-z][a-z0-9_-]{1,40}$' then raise exception 'sistema invalido: %', p_sistema using errcode = 'invalid_parameter_value'; end if; if p_url is null or p_url !~ '^https://' then raise exception 'url precisa comecar com https://' using errcode = 'invalid_parameter_value'; end if; if p_segredo is null or length(p_segredo) < 32 then raise exception 'segredo precisa de ao menos 32 caracteres' using errcode = 'invalid_parameter_value'; end if; if p_segredo_vault_nome is null or btrim(p_segredo_vault_nome) = '' then raise exception 'segredo_vault_nome obrigatorio' using errcode = 'invalid_parameter_va …",
+    "raises": [
+     "sistema invalido: %",
+     "url precisa comecar com https://",
+     "segredo precisa de ao menos 32 caracteres",
+     "segredo_vault_nome obrigatorio"
+    ],
+    "tables": [
+     "cliente_respondeu_endpoints",
+     "set",
+     "v_existente",
+     "vault"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -52752,6 +52773,7 @@
    "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
    "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
    "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
+   "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -70661,6 +70683,22 @@
     "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cadastrar_cliente_respondeu_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cadastrar_cliente_respondeu_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -76579,6 +76617,26 @@
     "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
    },
    {
+    "function": "cadastrar_cliente_respondeu_destino",
+    "msg": "sistema invalido: %",
+    "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
+   },
+   {
+    "function": "cadastrar_cliente_respondeu_destino",
+    "msg": "url precisa comecar com https://",
+    "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
+   },
+   {
+    "function": "cadastrar_cliente_respondeu_destino",
+    "msg": "segredo precisa de ao menos 32 caracteres",
+    "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
+   },
+   {
+    "function": "cadastrar_cliente_respondeu_destino",
+    "msg": "segredo_vault_nome obrigatorio",
+    "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
+   },
+   {
     "function": "espera_contem",
     "msg": "LA FALHOU [%]: \"%\" nao contem \"%\"",
     "src": "supabase/tests/admin_unlock_login_autorizacao.sql"
@@ -78212,6 +78270,8 @@
     "doc": "",
     "errors": [
      "baixa:${resp.status}",
+     "cadastrar destino: HTTP ${resp.status} ${await resp.text()}",
+     "cadastrar destino: RPC nao retornou linha",
      "destinos:${resp.status}",
      "leitura:${resp.status}"
     ],
@@ -86037,7 +86097,7 @@
   {
    "module": "supabase/functions",
    "files": 475,
-   "lines": 143893,
+   "lines": 144063,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -86283,8 +86343,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1276,
-   "lines": 134416,
+   "files": 1277,
+   "lines": 134509,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -105749,6 +105809,14 @@
    {
     "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
     "msg": "baixa:${resp.status}"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
+    "msg": "cadastrar destino: HTTP ${resp.status} ${await resp.text()}"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
+    "msg": "cadastrar destino: RPC nao retornou linha"
    },
    {
     "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
@@ -149859,6 +149927,12 @@
     "name": "eligibility",
     "params": "recipient: EligibilityRecipient | null | undefined, ctx?: EligibilityContext | null,",
     "body": "const context = ctx ?? {}; const destination = typeof recipient?.destination === \"string\" ? recipient.destination.trim() : \"\"; // 1) Sem destino (ou marcado inválido): nada mais é avaliável. if (destination === \"\") { return { class: \"no_destination\", reason: \"missing_destination\" }; } if (context.destinationValid === false) { return { class: \"no_destination\", reason: \"invalid_destination\" }; } // 2) Opt-out (talkx_blacklist) — bloqueio duro, domina o transitório. if (isBlacklisted(destination, c …"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
+    "name": "validarDestino",
+    "params": "corpo: unknown,",
+    "body": "ok: true; destino: Destino"
    },
    {
     "file": "supabase/functions/copilot-live/index.ts",
@@ -242577,6 +242651,22 @@
     "name": "limite preso a [1, LIMITE_MAXIMO]"
    },
    {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+    "name": "(g) cadastro de consumidor valida sistema/url/segredo"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+    "name": "(h) cadastro exige x-cron-secret mesmo em ?acao=destino"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+    "name": "(i) cadastro recusa corpo invalido antes de tocar no banco"
+   },
+   {
+    "file": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+    "name": "(j) RPC returns table vem como ARRAY e vira destino, nao undefined"
+   },
+   {
     "file": "supabase/functions/connection-health-check/index.test.ts",
     "name": "E24: cada conexão consulta o provedor com o token DELA, nunca com a chave global"
    },
@@ -272232,6 +272322,27 @@
      "vault"
     ]
    },
+   "cadastrar_cliente_respondeu_destino": {
+    "args": "p_sistema text, p_url text, p_segredo_vault_nome text, p_segredo text",
+    "returns": "table (\n  sistema text,\n  url text,\n  ativo boolean,\n  segredo_atualizado boolean\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_existente uuid; v_atualizou boolean := false; begin if p_sistema is null or p_sistema !~ '^[a-z][a-z0-9_-]{1,40}$' then raise exception 'sistema invalido: %', p_sistema using errcode = 'invalid_parameter_value'; end if; if p_url is null or p_url !~ '^https://' then raise exception 'url precisa comecar com https://' using errcode = 'invalid_parameter_value'; end if; if p_segredo is null or length(p_segredo) < 32 then raise exception 'segredo precisa de ao menos 32 caracteres' using errcode = 'invalid_parameter_value'; end if; if p_segredo_vault_nome is null or btrim(p_segredo_vault_nome) = '' then raise exception 'segredo_vault_nome obrigatorio' using errcode = 'invalid_parameter_va …",
+    "raises": [
+     "sistema invalido: %",
+     "url precisa comecar com https://",
+     "segredo precisa de ao menos 32 caracteres",
+     "segredo_vault_nome obrigatorio"
+    ],
+    "tables": [
+     "cliente_respondeu_endpoints",
+     "set",
+     "v_existente",
+     "vault"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -278487,6 +278598,26 @@
     "function": "purge_contacts",
     "msg": "O expurgo definitivo da lixeira está desligado: contatos excluídos ficam guardados para sempre e podem ser restaurados.",
     "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
+   },
+   {
+    "function": "cadastrar_cliente_respondeu_destino",
+    "msg": "sistema invalido: %",
+    "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
+   },
+   {
+    "function": "cadastrar_cliente_respondeu_destino",
+    "msg": "url precisa comecar com https://",
+    "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
+   },
+   {
+    "function": "cadastrar_cliente_respondeu_destino",
+    "msg": "segredo precisa de ao menos 32 caracteres",
+    "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
+   },
+   {
+    "function": "cadastrar_cliente_respondeu_destino",
+    "msg": "segredo_vault_nome obrigatorio",
+    "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
    },
    {
     "function": "espera_contem",
@@ -287869,6 +288000,7 @@
    "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
    "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
    "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
+   "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -288011,6 +288143,7 @@
    "backfill_reminders_to_conversation_tasks",
    "backoff_scheduled_report",
    "bump_conversation_updated_at",
+   "cadastrar_cliente_respondeu_destino",
    "can_access_realtime_topic",
    "can_delete_contacts",
    "can_edit_contact",
@@ -306066,6 +306199,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cadastrar_cliente_respondeu_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cadastrar_cliente_respondeu_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
    },
    {
     "kind": "grant",
@@ -444723,7 +444872,7 @@
   },
   "supabase/functions/cliente-respondeu-despachar/index.test.ts": {
    "path": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
-   "lines": 148,
+   "lines": 217,
    "is_test": true,
    "params": [
     {
@@ -444740,12 +444889,16 @@
     "(d) 5xx incrementa tentativas e esgota no teto",
     "(e) segredo ausente no Vault nao entrega e conta falha recuperavel",
     "(f) sistema sem destino ativo nao entrega e continua pendente",
-    "limite preso a [1, LIMITE_MAXIMO]"
+    "limite preso a [1, LIMITE_MAXIMO]",
+    "(g) cadastro de consumidor valida sistema/url/segredo",
+    "(h) cadastro exige x-cron-secret mesmo em ?acao=destino",
+    "(i) cadastro recusa corpo invalido antes de tocar no banco",
+    "(j) RPC returns table vem como ARRAY e vira destino, nao undefined"
    ]
   },
   "supabase/functions/cliente-respondeu-despachar/index.ts": {
    "path": "supabase/functions/cliente-respondeu-despachar/index.ts",
-   "lines": 394,
+   "lines": 495,
    "exports": [
     "const LIMITE_PADRAO",
     "const LIMITE_MAXIMO",
@@ -444758,6 +444911,9 @@
     "function montarEvento",
     "function drenar",
     "function normalizarLimite",
+    "function validarDestino",
+    "interface DestinoGravado",
+    "function cadastrarDestinoNoBanco",
     "function handleClienteRespondeuDespachar"
    ],
    "env": [
@@ -444766,6 +444922,8 @@
    ],
    "errors": [
     "baixa:${resp.status}",
+    "cadastrar destino: HTTP ${resp.status} ${await resp.text()}",
+    "cadastrar destino: RPC nao retornou linha",
     "destinos:${resp.status}",
     "leitura:${resp.status}"
    ],
@@ -444804,6 +444962,13 @@
    "rule_comments": [
     "sistema consumidor ativo — cobre Baileys e Cloud API (Meta) sem duplicar regra.",
     "* `limite` e inteiro em [1, LIMITE_MAXIMO]; qualquer coisa ilegivel vira o padrao. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "validarDestino",
+     "params": "corpo: unknown,",
+     "body": "ok: true; destino: Destino"
+    }
    ],
    "uses_service_role": true
   },
@@ -462552,6 +462717,11 @@
    "lines": 260,
    "uses_service_role": true
   },
+  "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql": {
+   "path": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql",
+   "lines": 93,
+   "uses_service_role": true
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -466629,10 +466799,23 @@
   }
  },
  "git": {
-  "sha": "135f86d30013342bdb9bd3a8d8c1ff966580f185",
+  "sha": "1adfb3f23f653bed5c42d9255567d673cb5f0f2e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "1adfb3f2",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(cliente-respondeu): ativar consumidor em uma chamada (#4137)",
+    "files": [
+     "docs/integracoes/cliente-respondeu-v1.md",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+     "supabase/functions/cliente-respondeu-despachar/index.ts",
+     "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
+    ]
+   },
    {
     "sha": "135f86d3",
     "date": "2026-12-15",
@@ -467478,22 +467661,28 @@
      "src/components/inbox/tabs/__tests__/FilesTab.encaminhar-fora-do-filtro.test.tsx",
      "src/hooks/copilot/useMediaPrivacy.ts"
     ]
-   },
-   {
-    "sha": "c99ee033",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(journey): aba Journey mostra foto e nome real de quem agiu (S063) (#3907)",
-    "files": [
-     "src/components/inbox/tabs/JourneyTab.tsx",
-     "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
     3
+   ],
+   [
+    "docs/integracoes/cliente-respondeu-v1.md",
+    2
+   ],
+   [
+    "supabase/deployment-manifest.json",
+    2
+   ],
+   [
+    "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/cliente-respondeu-despachar/index.ts",
+    2
    ],
    [
     "docs/pendencias/hista-rico-sem-nova-geraa-a-o-ia069.md",
@@ -467553,22 +467742,6 @@
    ],
    [
     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md",
-    2
-   ],
-   [
-    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md",
-    2
-   ],
-   [
-    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md",
-    2
-   ],
-   [
-    "docs/pendencias/atividade-recente-x184.md",
-    2
-   ],
-   [
-    "docs/pendencias/autoria-e-fila-do-momento-do-fato-dash022.md",
     2
    ]
   ]
