@@ -117,9 +117,15 @@ export function ContactNotes({ contactId, className }: ContactNotesProps) {
     // autor continua no banco (RLS de UPDATE), então a nota de colega não muda:
     // o UPDATE volta sem erro e sem linha — por isso o pedido de volta
     // (`select('id')`) e a confirmação antes de mexer na tela.
+    // `deleted_by` sai do mesmo id de perfil que decide quem pode excluir
+    // (`currentProfileId`), não de `user.id` (id de auth) — assim a trilha
+    // aponta para o perfil e nunca fica nula quando o autor é conhecido.
     const { data, error } = await supabase
       .from('contact_notes')
-      .update({ deleted_at: new Date().toISOString(), deleted_by: user?.id ?? null })
+      .update({
+        deleted_at: new Date().toISOString(),
+        deleted_by: currentProfileId ?? user?.id ?? null,
+      })
       .eq('id', noteId)
       .is('deleted_at', null)
       .select('id');
