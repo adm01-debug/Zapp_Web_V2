@@ -58,16 +58,26 @@ consumidor fora do ar não perde evento.
 
 ## 4. Como ativar um consumidor
 
-Nenhuma URL está no código. Ativar = duas linhas (uma no Vault, uma na tabela):
+Nenhuma URL está no código. **Ativar = uma chamada** na edge despachante (a mesma que drena,
+autenticada por `x-cron-secret` — o segredo do cron está no Vault, nome
+`cliente_respondeu_outbox_drain_cron_secret`):
 
-```sql
-select vault.create_secret('<segredo-combinado-com-o-consumidor>', 'champions_secret');
-
-insert into public.cliente_respondeu_endpoints (sistema, url, segredo_vault_nome)
-values ('champions', 'https://<host-do-champions>/functions/v1/cliente-respondeu-receber', 'champions_secret');
+```bash
+curl -X POST "https://<projeto>.supabase.co/functions/v1/cliente-respondeu-despachar?acao=destino" \
+  -H "x-cron-secret: <segredo do Vault>" -H "content-type: application/json" \
+  -d '{"sistema":"champions","url":"https://<host-do-champions>/functions/v1/cliente-respondeu-receber","segredo":"<32+ caracteres>"}'
 ```
 
-Desativar = `update ... set ativo = false`. A fila do sistema desativado **para** (as linhas ficam
+Resposta `{"ok":true,"sistema":"champions","url":...,"ativo":true,"segredo_atualizado":true}`.
+A chamada grava o segredo no Vault (nome `<sistema>_cliente_respondeu_secret`) e faz upsert do
+destino — idempotente, reativado se estava desligado, e reutilizável para trocar a URL ou girar
+o segredo. O segredo **nunca** volta na resposta.
+
+O jeito manual continua valendo (RPC `cadastrar_cliente_respondeu_destino` da migration
+`20261219140000`, ou `vault.create_secret` + `insert`), mas exige as duas escritas e o nome do
+segredo no Vault precisa bater.
+
+Desativar = `update public.cliente_respondeu_endpoints set ativo = false where sistema = '...'`. A fila do sistema desativado **para** (as linhas ficam
 `pendente`) e volta a drenar quando ele reativar. Consumidor novo recebe a partir da ativação — não há
 backfill de histórico.
 
@@ -81,6 +91,9 @@ backfill de histórico.
 | `x-zapp-evento` | `cliente.respondeu` |
 | `x-zapp-versao` | `1` |
 | `x-internal-secret` | segredo do Vault daquele sistema |
+
+O corpo traz também `sistema` (champions/gifts) e `chave` (`resposta:<zapp_mensagem_id>`) — o
+receptor deve **deduplicar pela chave** e responder `2xx` só depois de registrar.
 
 Resposta `2xx` = entregue. `5xx`/rede = retry no próximo tick, até **5 tentativas**, depois `esgotado`
 (consultável em `cliente_respondeu_outbox.status`).
