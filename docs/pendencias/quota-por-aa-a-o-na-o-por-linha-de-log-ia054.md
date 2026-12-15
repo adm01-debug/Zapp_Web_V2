@@ -1,6 +1,6 @@
 # IA-054 — Quota por ação (não por linha de log)
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3491
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3491
   - A cota diária de `enforceAiGuards` (`_shared/ai-guards.ts`) conta ações com contagem EXATA no servidor (HEAD + `count=exact`, sem baixar linhas — não depende de `max_rows`), só com campos gravados pelo servidor. Regra testável em `linhaConsomeQuota` (`_shared/ai-usage.ts`):
     - não consomem: `denied`/`skipped`/`rate_limited`/`budget_denied`/`circuit_open` (sem chamada ao provedor) e retry da fila (`attempt > 1`; `claim_ai_jobs` incrementa, 1ª execução = 1);
     - consomem: `success`, `error`, `request_error`, `fallback`, `cancelled`, ação calculada e stream sem medição; linha sem `attempt` (chamada HTTP) conta.
@@ -48,3 +48,10 @@ Nenhuma registrada.
 
 - Separar ação, tentativa e cobrança na quota
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3491) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3491

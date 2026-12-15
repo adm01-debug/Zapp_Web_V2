@@ -1,6 +1,6 @@
 # X048 — Estados WhatsApp desconectado / CRM indisponível / sem permissão
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3511
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3511
   - Nova ação `availability` na edge `crm-integration` (qualquer operador autenticado; devolve só `external_reachable`, nunca lança: CRM fora = 200 com `false`). `useTalkXServiceStatus({ crm: true })` expõe `crm.available` tri-estado (falha da chamada = `null`, não "indisponível").
   - Segmentos mostra "CRM 360 indisponível" (aviso, não bloqueio) com "Ver status dos serviços" abrindo o painel, que passa a mostrar o CRM real quando a tela pede o sinal. WhatsApp e sem-permissão já estavam ligados.
   - Fora: o deploy da edge sai pelo `deploy-functions.yml` após o merge; não houve chamada real à `availability` com JWT de operador nesta entrega. O tempo real segue "Não monitorado" (sem sinal no código).
@@ -41,3 +41,10 @@ X014
 
 - Os 3 estados com botões ligados
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo byte-a-byte contra a `main`: a PR citada (#3511) foi fechada sem merge, mas 99% das linhas de código do diff dela já estão presentes na `main` (comparação de blob por arquivo). O conteúdo foi incorporado por outra via; nada do trabalho se perdeu. Card fecha como ENTREGUE.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3511

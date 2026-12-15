@@ -42,3 +42,8 @@ Nenhuma registrada.
 ## Histórico
 
 - 12/12/2026 — feita em 12/12/2026 — teto de 3 aplicado nos dois fluxos: ContactCompareDialog.tsx:57 corta em MAX_CONTATOS_COMPARACAO e ContactMergeDialog.tsx:73 recusa fora de 2..MAX_CONTATOS_MESCLAGEM (constantes em contactSelectionLimits.ts:2-3), com o botão Mesclar desabilitado acima de 3 em ContactToolbar.tsx:202. A prévia campo a campo já existia. Testes: ContactToolbar.test.tsx (8 verdes) + 484 verdes em src/components/contacts; tsc limpo; lint novas=0.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3844 --> - **Falta**: Limite 3
+<!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).

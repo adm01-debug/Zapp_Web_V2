@@ -112,3 +112,7 @@ registrada fazia o cron reenviar a cada 2 min. "Liberar ciclo" é ação manual 
 admin, só enquanto o lease (`claimed_until`) ainda vale. Trocar o filtro por
 `consecutive_failures = 0 OR next_send_at <= now()` (retomada após o backoff) é
 DDL: não foi feito aqui.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> **Não verificado**: migration ainda não aplicada em produção (`db push`
+<!-- origem 3844 --> pendente) e a Edge não deployada.
