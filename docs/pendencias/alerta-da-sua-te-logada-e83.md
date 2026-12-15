@@ -1,6 +1,6 @@
 # E83 — Alerta da suíte logada
 
-- **Estado**: ⚠️ REABERTO (02/12/2026) — era ✅ JÁ PRONTO em 28/11/2026
+- **Estado**: ✅ ENTREGUE (verificado em 15/12/2026) — run verde do `e2e-logado.yml` na `main` (`49461430632`, `8cbaf4ca0`)
 
 - **Atualização 07/12/2026**: o código do alerta está correto e presente —
   `.github/workflows/e2e-logado.yml:177` usa `(failure() || cancelled()) && …`, que cobre o
@@ -58,3 +58,10 @@ E09
 
 - Issue [e2e-logado] em falha, fecha ao recuperar
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Fechamento (15/12/2026, verificado)
+
+O run `e2e-logado.yml` da `main` voltou **verde** — `49461430632`, `8cbaf4ca0`, 15/12/2026 04:14 UTC — com os tres shards `authenticated-*` e os dois `deslogado-*` em `success`. Era a unica prova pendente deste item.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ⚠️ REABERTO (02/12/2026) — era ✅ JÁ PRONTO em 28/11/2026

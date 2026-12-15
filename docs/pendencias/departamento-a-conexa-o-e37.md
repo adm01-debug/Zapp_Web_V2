@@ -1,6 +1,6 @@
 # E37 — Departamento → conexão
 
-- **Estado**: ✅ IMPLEMENTADO
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.7 Multi-conexão Evolution GO (50)
 
@@ -42,3 +42,10 @@ Departamento → conexão.
 
 - [x] Salvar usa o contrato real (RPC) e o botão informa sucesso ou recusa
 - [x] Integração de ponta a ponta (banco → hook → UI), sem regressão
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO
