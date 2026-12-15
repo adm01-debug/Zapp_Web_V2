@@ -1,6 +1,6 @@
 # SL-229 — Web Vitals reais × alvos
 
-- **Estado**: PARCIAL
+- **Estado**: PARCIAL (instrumenta??o entregue; resta ler dado real)
 - **Prioridade**: P3
 - **Anexo**: 07 · **Seção**: 3.2 PLANO_MELHORIAS_50_ETAPAS_2026-09-20 e PLANO_CORRECOES_50_ETAPAS_2026-09-16
 
@@ -15,7 +15,7 @@ Web Vitals reais × alvos.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Comparar Vercel Analytics com alvos
 - **Existe hoje** (evidência da auditoria): src/lib/speed-insights.ts lazy; nenhum relatório de comparação
-- **Falta**: Medir e ajustar
+- **Falta**: ~~instrumentar~~ entregue; falta **ler os numeros reais** (ver "Reconcilia??o")
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -38,3 +38,24 @@ Nenhuma registrada.
 
 - Comparar Vercel Analytics com alvos
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reconcilia??o (13/12/2026)
+
+**Instrumentacao entregue** (era o que impedia qualquer comparacao):
+
+- `src/main.tsx:41` liga o coletor; `src/lib/speed-insights.ts` injeta o
+  `@vercel/speed-insights` em tempo ocioso; `src/lib/web-vitals.ts` mede
+  LCP, FID, CLS, INP, TTFB, FCP e TTI **com alvos** (`getRating`) e unidade
+  certa (CLS e adimensional). Ha teste em `web-vitals-coleta.test.ts`.
+
+**O que ainda falta (e por que nao se fecha por codigo):** comparar os valores
+reais com os alvos exige trafego de producao no painel da Vercel. Nao existe
+script no repo que puxe `vercel.speed_insights.*` e gere relatorio de comparacao ?
+antes da instrumentacao, esse numero era zero datapoints em 90 dias.
+
+**Duplicata declarada**: este item e o mesmo de ``web-vitals-reais-a-alvos-me36.md` e de `web-vitals-reais-e47.md`` (texto identico, mesma
+origem). Quando os dados reais forem lidos, os dois fecham juntos.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3844 --> - **Falta**: Medir e ajustar

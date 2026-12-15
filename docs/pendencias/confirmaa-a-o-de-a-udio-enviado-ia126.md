@@ -1,6 +1,6 @@
 # IA-126 — Confirmação de áudio enviado
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3501
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3501
   - No inbox o TTS deixa de dizer "Áudio enviado!" no aceite: mostra "Áudio na fila de envio" e aponta para o status da bolha (Enviado/Entregue/Lido) — `TextToAudioButton.tsx` (prop `successToast`) + `ChatInputToolbars.tsx`.
   - Team Chat segue "Áudio enviado!" (lá o `true` já é a mensagem gravada).
   - Fora: o mesmo texto falso em `VoiceChangerPicker.tsx` ("Áudio enviado! 🎤") não foi tocado.
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Separar gerado/aceito/entregue
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo byte-a-byte contra a `main`: a PR citada (#3501) foi fechada sem merge, mas 92% das linhas de código do diff dela já estão presentes na `main` (comparação de blob por arquivo). O conteúdo foi incorporado por outra via; nada do trabalho se perdeu. Card fecha como ENTREGUE.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3501

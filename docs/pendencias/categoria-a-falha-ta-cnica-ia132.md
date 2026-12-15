@@ -48,3 +48,6 @@ Os tres classificadores ja devolvem `state` + `error_code` no payload, sem trans
 - `supabase/functions/classify-audio-meme/index.ts:64-77,99` — `degraded:true` + `state` + `error_code`, com o comentario explicito de que falha tecnica NAO vira categoria.
 
 Nenhuma linha de codigo alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL
