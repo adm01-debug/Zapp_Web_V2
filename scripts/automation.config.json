@@ -11282,6 +11282,51 @@
       "reason": "Mede p95 de leitura e de claim do TALK ME em Postgres descartavel (exige Docker, fora da CI). Referencias: docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md e docs/design/medicoes/talk-me-p95-*.json."
     },
     {
+      "id": "legacy-external-projetos-ecossistema",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/external-projetos-ecossistema.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/external-projetos-ecossistema.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato do canal de mensagem do ecossistema (CHECK de `project` nas 4 tabelas external_*): exige Docker/postgres descartavel, portanto fora da CI; roda no mesmo padrao dos demais *.test.sh de scripts/db-audit. Referencia: docs/integracoes/canal-mensagens-zapp.md."
+    },
+    {
+      "id": "legacy-crm-outbox-cadastro-pendente",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato da fila crm_sync_outbox: interacao encerrada com motivo de cadastro e RETIDA (nao vira dead_letter). Exige Docker/postgres descartavel, portanto fora da CI; mesmo padrao dos demais *.test.sh de scripts/db-audit."
+    },
+    {
+      "id": "legacy-external-projects-cadastro",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/external-projects-cadastro.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/external-projects-cadastro.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato do cadastro de sistemas do canal (public.external_projects): FK no lugar do CHECK de `project` nas 3 tabelas external_*, sistema novo entra por INSERT. Exige Docker/postgres descartavel, portanto fora da CI; mesmo padrao dos demais *.test.sh de scripts/db-audit."
+    },
+    {
       "id": "legacy-4290a87a47bd1bef",
       "kind": "legacy",
       "files": [
@@ -11295,37 +11340,6 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
-    },
-    {
-      "id": "legacy-d8792671af107aa0",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/bot-pausa-humano.unit.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/ci/bot-pausa-humano.unit.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Guard da migration IA-108c (gatilho que pausa o bot quando o atendente responde); roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-50891dab90f45a23",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/bot-pausa-humano.test.sh"
-      ],
-      "manual": [
-        "bash",
-        "scripts/db-audit/bot-pausa-humano.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Teste de banco descartável (Postgres 16) da migration IA-108c: humano responde e a posse nasce, bot não. Sem vínculo automático hoje; execução manual controlada. O dispatcher não executa esta operação."
     }
   ],
   "ci": [

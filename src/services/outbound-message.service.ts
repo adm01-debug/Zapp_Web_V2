@@ -460,7 +460,6 @@ export async function sendOutboundMessage(
     await sendThrottle.wait();
     const result = await enqueueAndDispatch(input, clientMessageId, key);
     clearPendingAction(key, clientMessageId);
-    registrarPosseDoEnvio(input.contactId);
     return result;
   } catch (erro) {
     // "WhatsApp desconectado" é traduzido AQUI, uma vez para todos os envios.
@@ -470,28 +469,6 @@ export async function sendOutboundMessage(
     // da ação e uma tentativa deliberada igual em outra aba nunca mandaria.
     crossTabSendDedupe.release(dedupeKey);
   }
-}
-
-/**
- * IA-108c — atendente respondeu, o robô pausa.
- *
- * O gatilho `trg_messages_pausa_bot_humano` cobre quem insere a mensagem pelo
- * navegador, mas o envio do inbox passa pela fila `enqueue_outbound_message` e
- * pela Edge antes de a mensagem aparecer em `messages`; nesses caminhos o
- * gatilho não vê o JWT do atendente e a posse nunca nasce. Registrada aqui, onde
- * o JWT está de fato na sessão, reaproveitando o MESMO `hold_conversation` e a
- * MESMA janela de 30 min das portas de assunção — nada de regra duplicada.
- * Melhor esforço: perder a posse não pode derrubar um WhatsApp já enviado.
- */
-function registrarPosseDoEnvio(contactId: string): void {
-  void supabase
-    .rpc('hold_conversation', { p_contact_id: contactId, p_minutes: 30 })
-    .then(
-      ({ error }) => {
-        if (error) console.warn('[IA-108c] posse do envio não registrada:', error.message);
-      },
-      () => undefined,
-    );
 }
 
 async function dispatchQueuedMessage(
@@ -579,7 +556,6 @@ async function sendRichOutboundMessageInner(
       aposentarIdDeReenvio(clientMessageId, result);
       concluirVooReenvio(key, voo, result);
     }
-    registrarPosseDoEnvio(input.contactId);
     return result;
   } catch (erroDispatch) {
     if (voo) falharVooReenvio(key, voo, erroDispatch);

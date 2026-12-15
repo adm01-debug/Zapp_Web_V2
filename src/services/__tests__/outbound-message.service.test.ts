@@ -116,7 +116,7 @@ describe('sendOutboundMessage', () => {
     await expect(sendOutboundMessage(input)).rejects.toThrow('network timeout');
     await expect(sendOutboundMessage(input)).resolves.toMatchObject({ id: queued.id, idempotent: true });
 
-    const ids = rpc.mock.calls.filter(([nome]) => nome === 'enqueue_outbound_message').map(([, args]) => args.p_client_message_id);
+    const ids = rpc.mock.calls.map(([, args]) => args.p_client_message_id);
     expect(ids).toEqual(['0c5d8df5-430d-4f46-8c0a-764be035116a', '0c5d8df5-430d-4f46-8c0a-764be035116a']);
   });
 
@@ -346,9 +346,7 @@ describe('sendOutboundMessage', () => {
     const waitSpy = vi.spyOn(sendThrottle, 'wait').mockImplementation(async () => {
       ordem.push('throttle');
     });
-    rpc.mockImplementation(async (name: string, args: { p_client_message_id?: string }) => {
-      // IA-108c: a posse é registrada depois do despacho e não faz parte da ordem de envio.
-      if (name === 'hold_conversation') return { data: null, error: null };
+    rpc.mockImplementation(async (_name: string, args: { p_client_message_id: string }) => {
       ordem.push(`enqueue:${args.p_client_message_id}`);
       return {
         data: { id: `srv-${args.p_client_message_id}`, status: 'sending', external_id: null },
@@ -416,7 +414,7 @@ describe('sendOutboundMessage', () => {
       .resolves.toMatchObject({ id: 'srv-online', status: 'sent' });
 
     // Ação NOVA: id novo no enqueue e um despacho de verdade (nada de idempotent).
-    const ids = rpc.mock.calls.filter(([nome]) => nome === 'enqueue_outbound_message').map(([, args]) => args.p_client_message_id);
+    const ids = rpc.mock.calls.map(([, args]) => args.p_client_message_id);
     expect(ids).toEqual(['acao-2']);
     expect(invoke).toHaveBeenCalledWith('message-delivery', expect.objectContaining({
       body: { messageId: 'srv-online' },
@@ -443,7 +441,7 @@ describe('sendOutboundMessage', () => {
     const input = { contactId: 'contato-duplo', content: 'clique duplo' };
     await Promise.all([sendOutboundMessage(input), sendOutboundMessage(input)]);
 
-    const ids = rpc.mock.calls.filter(([nome]) => nome === 'enqueue_outbound_message').map(([, args]) => args.p_client_message_id);
+    const ids = rpc.mock.calls.map(([, args]) => args.p_client_message_id);
     expect(ids).toEqual(['duplo-1', 'duplo-1']);
   });
 
@@ -464,7 +462,7 @@ describe('sendOutboundMessage', () => {
     await expect(sendOutboundMessage(input)).rejects.toThrow('gateway fora do ar');
     await expect(sendOutboundMessage(input)).resolves.toMatchObject({ id: 'srv-retry', idempotent: true });
 
-    const ids = rpc.mock.calls.filter(([nome]) => nome === 'enqueue_outbound_message').map(([, args]) => args.p_client_message_id);
+    const ids = rpc.mock.calls.map(([, args]) => args.p_client_message_id);
     expect(ids).toEqual(['retry-1', 'retry-1']);
   });
 
@@ -492,71 +490,7 @@ describe('sendOutboundMessage', () => {
     });
     await expect(sendOutboundMessage(input)).resolves.toMatchObject({ id: 'srv-ttl' });
 
-    const ids = rpc.mock.calls.filter(([nome]) => nome === 'enqueue_outbound_message').map(([, args]) => args.p_client_message_id);
+    const ids = rpc.mock.calls.map(([, args]) => args.p_client_message_id);
     expect(ids).toEqual(['ttl-1', 'ttl-1', 'ttl-2']);
-  });
-
-  // IA-108c — o atendente respondeu: a posse nasce com ele, então o robô pausa.
-  describe('IA-108c posse do envio (bot pausa quando humano responde)', () => {
-    it('registra a posse do atendente com hold_conversation depois de enviar', async () => {
-      rpc.mockResolvedValue({ data: { id: 'srv-posse', status: 'sending', external_id: null }, error: null });
-      invoke.mockResolvedValue({
-        data: { messageId: 'srv-posse', status: 'sent', externalId: 'provider-posse', idempotent: false }, error: null,
-      });
-
-      await expect(sendOutboundMessage({ contactId: 'contato-posse', content: 'assumindo' }))
-        .resolves.toMatchObject({ id: 'srv-posse' });
-
-      expect(rpc).toHaveBeenCalledWith('hold_conversation', {
-        p_contact_id: 'contato-posse',
-        p_minutes: 30,
-      });
-    });
-
-    it('não registra posse quando o envio nem chegou a sair', async () => {
-      rpc.mockResolvedValue({ data: null, error: new Error('message_contact_not_authorized') });
-
-      await expect(sendOutboundMessage({ contactId: 'contato-negado', content: 'oi' }))
-        .rejects.toThrow('message_contact_not_authorized');
-
-      expect(rpc).not.toHaveBeenCalledWith('hold_conversation', expect.anything());
-    });
-
-    it('posse que falha não derruba o envio já entregue', async () => {
-      rpc.mockImplementation(async (name: string) => {
-        if (name === 'hold_conversation') return { data: null, error: new Error('contato fora do escopo') };
-        return { data: { id: 'srv-sem-posse', status: 'sending', external_id: null }, error: null };
-      });
-      invoke.mockResolvedValue({
-        data: { messageId: 'srv-sem-posse', status: 'sent', externalId: null, idempotent: false }, error: null,
-      });
-      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-
-      await expect(sendOutboundMessage({ contactId: 'contato-fora', content: 'oi' }))
-        .resolves.toMatchObject({ id: 'srv-sem-posse' });
-      await vi.waitFor(() => expect(warn).toHaveBeenCalled());
-    });
-
-    it('mensagem estruturada também registra a posse', async () => {
-      rpc.mockImplementation(async (name: string) => {
-        if (name === 'hold_conversation') return { data: null, error: null };
-        return { data: { id: 'srv-rico', status: 'sending', external_id: null }, error: null };
-      });
-      invoke.mockResolvedValue({
-        data: { messageId: 'srv-rico', status: 'sent', externalId: null, idempotent: false }, error: null,
-      });
-
-      await sendRichOutboundMessage({
-        contactId: 'contato-rico',
-        displayContent: 'Escolha',
-        messageType: 'buttons',
-        deliveryPayload: { buttons: [] },
-      });
-
-      expect(rpc).toHaveBeenCalledWith('hold_conversation', {
-        p_contact_id: 'contato-rico',
-        p_minutes: 30,
-      });
-    });
   });
 });
