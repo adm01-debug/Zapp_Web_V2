@@ -93,6 +93,40 @@ function clientes(
   };
 }
 
+/**
+ * Cliente privilegiado "espião": registra a lista de colunas pedida no
+ * `select` e a janela passada ao `range` — é o que prova o teto do ZAPP-08.
+ */
+function bridgeEspiao(
+  estado: Estado,
+  capturas: { roleChecks: Array<{ fn: string; args: Record<string, unknown> }>; tables: string[]; selects: string[]; ranges: Array<[number, number]> },
+): ExternalDbBridgeInjected {
+  const from = (table: string) => {
+    capturas.tables.push(table);
+    const builder: Record<string, unknown> = {};
+    const chain = () => builder;
+    builder.select = (cols: string) => {
+      capturas.selects.push(cols);
+      return builder;
+    };
+    builder.filter = chain;
+    builder.order = chain;
+    builder.limit = chain;
+    builder.range = (from_: number, to: number) => {
+      capturas.ranges.push([from_, to]);
+      return builder;
+    };
+    builder.then = (onFulfilled: (v: unknown) => unknown) =>
+      Promise.resolve({ data: estado.rows ?? [], error: null, count: (estado.rows ?? []).length })
+        .then(onFulfilled);
+    return builder;
+  };
+  return {
+    userClient: userClientFalso(estado, { roleChecks: capturas.roleChecks, tables: [] }),
+    adminClient: { from } as unknown as SupabaseClient,
+  };
+}
+
 function pedido(
   body: Record<string, unknown>,
   opts: { bearer?: string | null } = {},
@@ -200,4 +234,85 @@ Deno.test("Y27 P0-01: admin com tabela FORA da allowlist continua sendo negado (
   assertEquals(resp.status, 403);
   assert((await corpo(resp)).error !== undefined);
   assertEquals(capturas.tables, [], "a allowlist barra antes de consultar");
+});
+
+// ─── Auditoria §2.7, ZAPP-08 — teto de leitura por chamada ────────────────
+// A credencial do bridge é service_role: sem teto e com offset livre, paginar
+// extraía `clientes`/`evolution_*` inteiros. O teste captura o que a query
+// privilegiada pediu de fato (lista de colunas e janela `range`).
+
+Deno.test("ZAPP-08: limit de 1000 é reduzido a 100 linhas", async () => {
+  const estado: Estado = { userId: ADMIN_ID, isAdmin: true, rows: [] };
+  const capturas = { roleChecks: [], tables: [], selects: [] as string[], ranges: [] as Array<[number, number]> };
+  const injetado = bridgeEspiao(estado, capturas);
+
+  const resp = await handleExternalDbBridge(pedido(SELECT_CLIENTES), injetado);
+
+  assertEquals(resp.status, 200);
+  assertEquals(capturas.ranges, [[0, 99]]);
+});
+
+Deno.test("ZAPP-08: sem limit, o padrão é 50 linhas", async () => {
+  const estado: Estado = { userId: ADMIN_ID, isAdmin: true, rows: [] };
+  const capturas = { roleChecks: [], tables: [], selects: [] as string[], ranges: [] as Array<[number, number]> };
+  const injetado = bridgeEspiao(estado, capturas);
+
+  await handleExternalDbBridge(pedido({ action: "select", table: "clientes" }), injetado);
+
+  assertEquals(capturas.ranges, [[0, 49]]);
+});
+
+Deno.test("ZAPP-08: offset acima da janela de 1000 é recusado sem consultar", async () => {
+  const estado: Estado = { userId: ADMIN_ID, isAdmin: true, rows: [] };
+  const capturas = { roleChecks: [], tables: [], selects: [] as string[], ranges: [] as Array<[number, number]> };
+  const injetado = bridgeEspiao(estado, capturas);
+
+  const resp = await handleExternalDbBridge(
+    pedido({ action: "select", table: "clientes", offset: 5000, limit: 100 }),
+    injetado,
+  );
+
+  assertEquals(resp.status, 400);
+  assertEquals(capturas.tables, []);
+});
+
+Deno.test("ZAPP-08: offset 500 com limit 100 vira a janela [500, 599]", async () => {
+  const estado: Estado = { userId: ADMIN_ID, isAdmin: true, rows: [] };
+  const capturas = { roleChecks: [], tables: [], selects: [] as string[], ranges: [] as Array<[number, number]> };
+  const injetado = bridgeEspiao(estado, capturas);
+
+  await handleExternalDbBridge(
+    pedido({ action: "select", table: "clientes", offset: 500, limit: 100 }),
+    injetado,
+  );
+
+  assertEquals(capturas.ranges, [[500, 599]]);
+});
+
+Deno.test("ZAPP-08: select com sintaxe estranha (`*`, `tabela(col)`, `a b`) é recusado", async () => {
+  const estado: Estado = { userId: ADMIN_ID, isAdmin: true, rows: [] };
+  const capturas = { roleChecks: [], tables: [], selects: [] as string[], ranges: [] as Array<[number, number]> };
+  const injetado = bridgeEspiao(estado, capturas);
+
+  for (const select of ["a b", "id,nome sobrenome", "col desc"]) {
+    const resp = await handleExternalDbBridge(
+      pedido({ action: "select", table: "clientes", params: { select } }),
+      injetado,
+    );
+    assertEquals(resp.status, 400, `select '${select}' deveria ser recusado`);
+  }
+  assertEquals(capturas.tables, []);
+});
+
+Deno.test("ZAPP-08: lista de colunas simples é repassada sem `*`", async () => {
+  const estado: Estado = { userId: ADMIN_ID, isAdmin: true, rows: [] };
+  const capturas = { roleChecks: [], tables: [], selects: [] as string[], ranges: [] as Array<[number, number]> };
+  const injetado = bridgeEspiao(estado, capturas);
+
+  await handleExternalDbBridge(
+    pedido({ action: "select", table: "clientes", params: { select: "id,nome" } }),
+    injetado,
+  );
+
+  assertEquals(capturas.selects, ["id,nome"]);
 });
