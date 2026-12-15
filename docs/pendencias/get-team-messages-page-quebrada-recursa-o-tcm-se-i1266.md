@@ -1,6 +1,6 @@
 # I-1266 — get_team_messages_page quebrada / recursão tcm_select_own
 
-- **Estado**: DIVERGENTE
+- **Estado**: ✅ ENTREGUE (13/12/2026 — issue fechada)
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 3.11 Issues abertas do GitHub (15)
 
@@ -15,7 +15,7 @@ get_team_messages_page quebrada / recursão tcm_select_own.
 - **Estado reportado pela auditoria** (12/10/2026): DIVERGENTE.
 - **Planejado**: issue ALTO
 - **Existe hoje** (evidência da auditoria): Corrigido em 20260930280000_team_rpc_ambiguity_and_tcm_recursion.sql (a própria migration diz "nenhum chamador em src/")
-- **Falta**: fechar issue (RPC segue sem uso — C-04)
+- **Falta**: nada — issue #1266 fechada; uso da RPC é acompanhado pelo C-04
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -38,3 +38,8 @@ Nenhuma registrada.
 
 - issue ALTO
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Verificação (13/12/2026)
+
+- `gh issue view 1266` → **CLOSED** (*get_team_messages_page quebrada e tcm_select_own com recursão infinita*);
+- o `Falta: fechar issue` era acompanhamento; o uso (ou não) da RPC segue no card C-04.
