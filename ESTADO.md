@@ -80,8 +80,8 @@ partir do código e falha quando:
 | `elevenlabs-tts-stream` | A | `src/hooks/voice/playTtsAudio.ts:165` |
 | `elevenlabs-voice-design` | A | `src/components/voice/ElevenLabsVoiceDesign.tsx:32` |
 | `elevenlabs-webhook` | D | `supabase/config.toml:29` |
-| `eventos-despachante` | D | `supabase/migrations/20261215021100_promo_eventos_despachante_cron.sql` (pg_cron, `x-cron-secret`) |
-| `eventos-inbox` | D | `supabase/config.toml` (`verify_jwt = false`) · chamada por outro sistema com HMAC em `x-webhook-signature` |
+| `eventos-despachante` | D | `supabase/config.toml:110` (`verify_jwt = false`); disparo por pg_cron em `supabase/migrations/20261215021100_promo_eventos_despachante_cron.sql` (`x-cron-secret`) |
+| `eventos-inbox` | D | `supabase/config.toml:117` (`verify_jwt = false`) · chamada por outro sistema com HMAC em `x-webhook-signature` |
 | `evolution-api` | A | `src/components/monitoring/MonitoringConnectionsList.tsx:38` · `src/components/monitoring/MonitoringConnectionsList.tsx:54` · `src/hooks/groups/actions.ts:107` |
 | `evolution-sync` | A | `src/components/connections/ConnectionsView.tsx:111` |
 | `evolution-webhook` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:31` · `src/components/monitoring/hooks/useMonitoringActions.ts:60` · `supabase/functions/_shared/evolution-go-routes.ts:263` · `supabase/functions/_shared/evolution-sync-actions.ts:227` · `supabase/functions/_shared/evolution-sync-actions.ts:300` · `supabase/functions/evolution-api/index.ts:714` · `supabase/functions/evolution-api/index.ts:920` · `supabase/functions/webhook-diagnostic/index.ts:96` · `supabase/functions/webhook-diagnostic/index.ts:169` · `supabase/functions/webhook-diagnostic/index.ts:304` · `supabase/functions/webhook-diagnostic/index.ts:314` · `supabase/config.toml:8` |
