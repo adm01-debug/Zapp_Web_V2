@@ -15,9 +15,9 @@ function erro(r: { erros: string[] }): string {
   return r.erros.join(' | ');
 }
 
-Deno.test('o registro tem os 45 contratos da espinha e dos acrescimos', () => {
+Deno.test('o registro tem os 47 contratos da espinha e dos acrescimos', () => {
   const tipos = tiposRegistrados();
-  assertEquals(tipos.length, 45);   // 35 v1 + concluida v2, cancelada v2, reaberta v1, atrasada v1, compra.emitida v2, singu.carteira.transferida v1, tarefa.aviso v1, tarefa.solicitada v1
+  assertEquals(tipos.length, 47);   // 35 v1 + concluida v2, cancelada v2, reaberta v1, atrasada v1, compra.emitida v2, singu.carteira.transferida v1, tarefa.aviso v1, tarefa.solicitada v1
   for (
     const t of [
       'orcamento.criado', 'pedido.criado', 'os.aberta', 'os.fechada', 'compra.emitida',
@@ -724,4 +724,59 @@ Deno.test('tarefa.atrasada v1: sem prazo, sem dia ou com dias_uteis_atraso 0 ou 
   }
   const data = validarContrato('tarefa.atrasada', 1, { ids: TAREFA_IDS, dados: { ...TAREFA_ATRASADA.dados, dia: '28/12/2026' } });
   assertEquals(data.ok, false);
+});
+
+// --- 0.19.7: Fator X nos pedidos, item estruturado, feriado alterado e sinal de fechamento ---
+Deno.test('pedido.formalizado e pedido.cancelado vao tambem ao Fator X; SDR de origem e opcional', () => {
+  for (const tipo of ['pedido.formalizado', 'pedido.cancelado']) {
+    assert(registroDo(tipo, 1)!.destinos.includes('Fator_X_V2'), tipo);
+  }
+  const base = {
+    ids: { champions_pedido_id: UUID_A, singu_empresa_id: UUID_A, singu_contato_id: UUID_B, dp_colaborador_id: UUID_A },
+    dados: { numero: 'PED-1001', formalizado_em: AGORA, meio: 'email_link' },
+  };
+  assertEquals(validarContrato('pedido.formalizado', 1, base).ok, true);
+  const comSdr = validarContrato('pedido.formalizado', 1, { ...base, ids: { ...base.ids, dp_sdr_colaborador_id: UUID_B } });
+  assertEquals(comSdr.ok, true, erro(comSdr));
+});
+
+Deno.test('pedido.criado: item com gifts_item_id e personalizacoes passa; sem eles continua passando', () => {
+  assertEquals(validarContrato('pedido.criado', 1, PEDIDO_CRIADO).ok, true);
+  const item = {
+    ...PEDIDO_CRIADO.dados.item, gifts_item_id: UUID_A, gifts_variante_id: UUID_B,
+    personalizacoes: [{ gifts_tecnica_id: UUID_A, gifts_area_id: UUID_A, quantidade: 100 }],
+  };
+  const r = validarContrato('pedido.criado', 1, { ...PEDIDO_CRIADO, dados: { ...PEDIDO_CRIADO.dados, item } });
+  assertEquals(r.ok, true, erro(r));
+  const texto = validarContrato('pedido.criado', 1, {
+    ...PEDIDO_CRIADO, dados: { ...PEDIDO_CRIADO.dados, item: { ...item, personalizacoes: ['laser + silk'] } },
+  });
+  assertEquals(texto.ok, false);
+});
+
+Deno.test('calendario.feriado.alterado: mesmo formato do criado, do DP para os mesmos destinos', () => {
+  assertEquals(registroDo('calendario.feriado.alterado', 1)!.destinos, registroDo('calendario.feriado.criado', 1)!.destinos);
+  const ok = validarContrato('calendario.feriado.alterado', 1, {
+    ids: { dp_feriado_id: UUID_A }, dados: { data: '2026-12-25', nome: 'Natal', origem: 'nacional' },
+  });
+  assertEquals(ok.ok, true, erro(ok));
+  assertEquals(validarContrato('calendario.feriado.alterado', 1, { ids: {}, dados: { data: '2026-12-25' } }).ok, false);
+});
+
+Deno.test('cliente.sinalizou_fechamento: so ids e gatilho; texto, telefone ou nome reprovam', () => {
+  const sinal = {
+    ids: { zapp_mensagem_id: UUID_A, zapp_conversa_id: UUID_B, zapp_conexao_id: UUID_A },
+    dados: { gatilho: 'quero_fechar', recebido_em: AGORA },
+  };
+  const r = validarContrato('cliente.sinalizou_fechamento', 1, sinal);
+  assertEquals(r.ok, true, erro(r));
+  assertEquals(registroDo('cliente.sinalizou_fechamento', 1)!.destinos, ['Promo_Champions_V2.1']);
+  for (const extra of ['texto', 'telefone', 'nome']) {
+    const ruim = validarContrato('cliente.sinalizou_fechamento', 1, { ...sinal, dados: { ...sinal.dados, [extra]: 'x' } });
+    assertEquals(ruim.ok, false, extra);
+  }
+  const semConexao = validarContrato('cliente.sinalizou_fechamento', 1, {
+    ...sinal, ids: { zapp_mensagem_id: UUID_A, zapp_conversa_id: UUID_B },
+  });
+  assertEquals(semConexao.ok, false);
 });
