@@ -1,28 +1,50 @@
 /**
- * Sinal "pode fechar" do cliente no WhatsApp -> formalizacao da venda.
+ * Sinal "pode fechar" do cliente no WhatsApp -> evento para o dono da formalizacao.
  *
- * Regra de negocio (CONTRATO do coordenador, mural 14/12/2026 20:22): venda
- * fechada e SEMPRE por e-mail, e quem formaliza e o Champions — dono do pedido
- * e do e-mail de formalizacao. O Zapp e o canal onde o cliente responde "pode
- * fechar"; ele NAO formaliza, NAO cria pedido e NAO envia e-mail ao cliente
- * (trava K7 do manual). O papel desta rotina e so: detectar o sinal na entrada
- * e avisar o dono da formalizacao, para o closer ser acionado e o e-mail ser
- * reenviado.
+ * Regra de negocio (CONTRATO do coordenador, mural 14/12/2026 20:22, revisado em
+ * 15/12/2026 01:17): venda fechada e SEMPRE por e-mail, e quem formaliza e o
+ * Champions ? dono do pedido e do e-mail de formalizacao. O Zapp e o canal onde o
+ * cliente responde "pode fechar"; ele NAO formaliza, NAO cria pedido e NAO envia
+ * e-mail ao cliente (trava K7 do manual). O papel desta rotina e so: detectar o
+ * sinal na entrada e emitir o FATO na outbox de eventos, para o dono da carteira
+ * criar a TAREFA do vendedor responsavel e reenviar o e-mail de formalizacao.
  *
- * Falha aqui NUNCA pode derrubar a entrada da mensagem: a ingestao ja aconteceu
- * e o texto do cliente ja esta na conversa. Sem `CHAMPIONS_PODE_FECHAR_URL` (ou
- * sem o segredo) configurado, a rotina nao chama ninguem (fail-open) e devolve o
- * motivo ao chamador — o atendimento segue normalmente.
+ * Por que outbox e nao POST direto (CORRIGIR de 15/12 01:17): aviso entre sistemas
+ * e EVENTO DO KIT ? grava na outbox generica (`public.outbox_events`), com
+ * envelope, assinatura HMAC e idempotencia por `(origem, event_id)`. O despachante
+ * entrega, tenta de novo e morre na dead-letter; uma chamada HTTP com segredo
+ * proprio (`x-zapp-secret`) e contrato fora do registro nao tinha entrega garantida
+ * nem retentativa ? se o Champions estivesse fora do ar, o sinal se perdia.
+ *
+ * Falha aqui NUNCA pode derrubar a entrada da mensagem: a ingestao ja aconteceu e o
+ * texto do cliente ja esta na conversa. Mas falha tambem NAO pode ser silencio
+ * (CORRIGIR de 15/12, item 2): todo erro que impede o evento de existir grava uma
+ * linha em `public.webhook_failures` ? dead-letter que a operacao ve na tela e
+ * reprocessa. Sem `EVENTOS_HMAC_SECRET` nada e gravado (fail-closed: assinatura de
+ * mentira e pior que nao gravar) e a dead-letter registra o motivo.
  *
  * Por que a deteccao e conservadora: a acao disparada e um aviso humano, nao um
- * efeito automatico no pedido; ainda assim, negacao explicita ("nao pode
- * fechar", "ainda nao") e descartada para nao acionar o closer por engano.
+ * efeito automatico no pedido; negacao explicita ("nao pode fechar", "ainda nao") e
+ * contexto que nao e venda ("pode fechar a conta") sao descartados para nao acionar
+ * o vendedor por engano.
  */
 
-export const EVENTO_PODE_FECHAR = "venda.pode_fechar.v1";
-export const HEADER_SEGREDO = "x-zapp-secret";
+/**
+ * Tipo do evento. PROPOSTO ao coordenador para registro no kit (mural
+ * 16/12/2026): `cliente.sinalizou_fechamento` ? fato do cliente, verbo no
+ * passado, sem prometer efeito (o Zapp nao formaliza). Ate o registro, o tipo
+ * viaja no envelope e o `versao` acompanha a evolucao do `dados`.
+ */
+export const TIPO_EVENTO = "cliente.sinalizou_fechamento";
+export const VERSAO_EVENTO = 1;
+/** Produtor do evento: forma com `event_id` a chave de idempotencia da outbox. */
+export const ORIGEM_EVENTO = "whatsapp-webhook";
+/** Segredo HMAC do canal de eventos (compartilhado com os despachantes). */
+export const SEGREDO_ENV = "EVENTOS_HMAC_SECRET";
 export const TIMEOUT_MS = 8_000;
 export const JANELA_DEDUPE_MS = 30 * 60 * 1_000;
+/** `endpoint` da dead-letter: agrupa o que a operacao precisa ver desta rotina. */
+export const ENDPOINT_DEAD_LETTER = "pode-fechar";
 
 export interface SinalPodeFechar {
   telefone: string;
