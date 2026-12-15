@@ -9446,7 +9446,7 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatPanelHeader.assumir.test.tsx",
    "tipo": "unit",
-   "linhas": 160,
+   "linhas": 163,
    "testa": [
     "src/components/inbox/chat/ChatPanelHeader.tsx",
     "src/components/ui/tooltip.tsx",
@@ -9457,7 +9457,7 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatPanelHeader.barra-acoes-c16.test.tsx",
    "tipo": "unit",
-   "linhas": 170,
+   "linhas": 173,
    "testa": [
     "src/components/inbox/chat/ChatPanelHeader.tsx",
     "src/components/ui/tooltip.tsx",
@@ -9468,7 +9468,7 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx",
    "tipo": "unit",
-   "linhas": 120,
+   "linhas": 123,
    "testa": [
     "src/components/inbox/chat/ChatPanelHeader.tsx",
     "src/components/ui/tooltip.tsx",
@@ -9479,7 +9479,7 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
    "tipo": "unit",
-   "linhas": 188,
+   "linhas": 191,
    "testa": [
     "src/components/inbox/chat/ChatPanelHeader.tsx",
     "src/components/ui/tooltip.tsx",
@@ -9490,7 +9490,7 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
    "tipo": "unit",
-   "linhas": 157,
+   "linhas": 160,
    "testa": [
     "src/components/inbox/chat/ChatPanelHeader.tsx",
     "src/components/ui/tooltip.tsx",
@@ -9501,13 +9501,13 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
    "tipo": "unit",
-   "linhas": 424,
+   "linhas": 472,
    "testa": [
     "src/components/inbox/chat/ChatPanelHeader.tsx",
     "src/components/ui/tooltip.tsx",
     "src/types/chat.ts"
    ],
-   "casos": 22
+   "casos": 25
   },
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatQuickRepliesPopover.a11y.test.tsx",
@@ -9714,7 +9714,7 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx",
    "tipo": "unit",
-   "linhas": 352,
+   "linhas": 355,
    "testa": [
     "src/components/inbox/chat/ChatPanelHeader.tsx",
     "src/components/inbox/chat/MessageHoverToolbar.tsx",

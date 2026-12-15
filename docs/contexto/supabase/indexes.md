@@ -347,6 +347,16 @@ Uso e tamanho em `stats.md`.
 | public.entity_versions | entity_versions_entity_type_entity_id_version_number_key | btree | entity_type, entity_id, version_number | sim | sim |  |
 | public.entity_versions | entity_versions_pkey | btree | id | sim | sim |  |
 | public.entity_versions | idx_versions_date | btree | created_at | não | sim |  |
+| public.external_channel_routing | external_channel_routing_pkey | btree | id | sim | sim |  |
+| public.external_channel_routing | external_channel_routing_project_audience_key | btree | project, audience | sim | sim |  |
+| public.external_collaborators | external_collaborators_pkey | btree | id | sim | sim |  |
+| public.external_collaborators | external_collaborators_project_email_key | btree | project, email | sim | sim |  |
+| public.external_groups | external_groups_pkey | btree | id | sim | sim |  |
+| public.external_groups | external_groups_project_key_key | btree | project, group_key | sim | sim |  |
+| public.external_message_log | external_message_log_pkey | btree | id | sim | sim |  |
+| public.external_message_log | external_message_log_project_created_idx | btree | project, created_at | não | sim |  |
+| public.external_message_log | external_message_log_request_recipient_key | btree | request_id, recipient_ref | sim | sim |  |
+| public.external_message_log | external_message_log_status_idx | btree | status, created_at | não | sim | `(status <> 'sent'::text)` |
 | public.favorite_contacts | favorite_contacts_contact_id_user_id_key | btree | contact_id, user_id | sim | sim |  |
 | public.favorite_contacts | favorite_contacts_pkey | btree | id | sim | sim |  |
 | public.favorite_contacts | idx_favorite_contacts_contact_id | btree | contact_id | não | sim |  |

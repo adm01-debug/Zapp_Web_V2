@@ -4089,6 +4089,7 @@
   ],
   "src/components/inbox/chat/ChatPanelHeader.tsx": [
    "src/components/contacts/contactTypeConfig.tsx",
+   "src/components/inbox/BusinessHoursBadge.tsx",
    "src/components/inbox/SLAIndicator.tsx",
    "src/components/inbox/SpeedSelector.tsx",
    "src/components/inbox/TypingIndicator.tsx",

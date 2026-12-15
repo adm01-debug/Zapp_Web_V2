@@ -5573,7 +5573,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -5769,7 +5769,7 @@
     "ChatPanelHeader"
    ],
    "export_default": null,
-   "linhas": 419,
+   "linhas": 423,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useApplicableSLA",

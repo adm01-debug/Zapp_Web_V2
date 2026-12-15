@@ -1288,3 +1288,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261212090000 | [tc79_notify_team_mentions](migrations/20261212090000_tc79_notify_team_mentions.sql) | 0 |
 | 20261212100000 | [ia108c_posse_pelo_eco_do_aparelho](migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql) | 0 |
 | 20261213173000 | [ct086_lixeira_de_contatos](migrations/20261213173000_ct086_lixeira_de_contatos.sql) | 0 |
+| 20261214120000 | [external_send_message](migrations/20261214120000_external_send_message.sql) | 0 |

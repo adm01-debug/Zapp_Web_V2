@@ -15602,6 +15602,513 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "external_channel_routing",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "project",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "external_channel_routing",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "audience",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "external_channel_routing",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "instance_id",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "external_channel_routing",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "enabled",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "external_channel_routing",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "external_channel_routing",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "external_channel_routing",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "external_collaborators",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "project",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "external_collaborators",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "external_collaborators",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "full_name",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "external_collaborators",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "phone_e164",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "external_collaborators",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "wa_jid",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "external_collaborators",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "instance_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "external_collaborators",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "active",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "external_collaborators",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "external_collaborators",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "external_collaborators",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "external_groups",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "project",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "external_groups",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "group_key",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "external_groups",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "display_name",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "external_groups",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "wa_jid",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "external_groups",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "instance_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "external_groups",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "active",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "external_groups",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "external_groups",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "external_groups",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "request_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "project",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "audience",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'whatsapp'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "channel",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recipient_ref",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "instance_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "provider_message_id",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "error_code",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "metadata",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "completed_at",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "favorite_contacts",
         "type": "uuid"
       },
@@ -43204,6 +43711,299 @@
         "schema": "public",
         "table": "entity_versions",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "audience"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (audience = ANY (ARRAY['collaborator'::text, 'group'::text]))",
+        "name": "external_channel_routing_audience_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_channel_routing",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "external_channel_routing_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_channel_routing",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "project",
+          "audience"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (project, audience)",
+        "name": "external_channel_routing_project_audience_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_channel_routing",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "project"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (project = ANY (ARRAY['promo_gifts'::text, 'promo_champions'::text, 'promo_zapp'::text, 'promo_supply'::text]))",
+        "name": "external_channel_routing_project_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_channel_routing",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "phone_e164"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (phone_e164 IS NULL OR phone_e164 ~ '^[0-9]{12,15}$'::text)",
+        "name": "external_collaborators_phone_e164_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_collaborators",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "external_collaborators_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_collaborators",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "project"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (project = ANY (ARRAY['promo_gifts'::text, 'promo_champions'::text, 'promo_zapp'::text, 'promo_supply'::text]))",
+        "name": "external_collaborators_project_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_collaborators",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "project",
+          "email"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (project, email)",
+        "name": "external_collaborators_project_email_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_collaborators",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "wa_jid"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (wa_jid ~~ '%@g.us'::text)",
+        "name": "external_groups_jid_is_group",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_groups",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "external_groups_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_groups",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "project"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (project = ANY (ARRAY['promo_gifts'::text, 'promo_champions'::text, 'promo_zapp'::text, 'promo_supply'::text]))",
+        "name": "external_groups_project_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_groups",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "project",
+          "group_key"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (project, group_key)",
+        "name": "external_groups_project_key_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_groups",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "audience"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (audience = ANY (ARRAY['collaborator'::text, 'group'::text]))",
+        "name": "external_message_log_audience_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "external_message_log_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "project"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (project = ANY (ARRAY['promo_gifts'::text, 'promo_champions'::text, 'promo_zapp'::text, 'promo_supply'::text]))",
+        "name": "external_message_log_project_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "request_id",
+          "recipient_ref"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (request_id, recipient_ref)",
+        "name": "external_message_log_request_recipient_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['sending'::text, 'sent'::text, 'failed'::text]))",
+        "name": "external_message_log_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_message_log",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -85893,6 +86693,152 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX external_channel_routing_pkey ON public.external_channel_routing USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "external_channel_routing_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "external_channel_routing"
+      },
+      {
+        "columns": [
+          "project",
+          "audience"
+        ],
+        "definition": "CREATE UNIQUE INDEX external_channel_routing_project_audience_key ON public.external_channel_routing USING btree (project, audience)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "external_channel_routing_project_audience_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "external_channel_routing"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX external_collaborators_pkey ON public.external_collaborators USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "external_collaborators_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "external_collaborators"
+      },
+      {
+        "columns": [
+          "project",
+          "email"
+        ],
+        "definition": "CREATE UNIQUE INDEX external_collaborators_project_email_key ON public.external_collaborators USING btree (project, email)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "external_collaborators_project_email_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "external_collaborators"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX external_groups_pkey ON public.external_groups USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "external_groups_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "external_groups"
+      },
+      {
+        "columns": [
+          "project",
+          "group_key"
+        ],
+        "definition": "CREATE UNIQUE INDEX external_groups_project_key_key ON public.external_groups USING btree (project, group_key)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "external_groups_project_key_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "external_groups"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX external_message_log_pkey ON public.external_message_log USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "external_message_log_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "external_message_log"
+      },
+      {
+        "columns": [
+          "project",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX external_message_log_project_created_idx ON public.external_message_log USING btree (project, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "external_message_log_project_created_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "external_message_log"
+      },
+      {
+        "columns": [
+          "request_id",
+          "recipient_ref"
+        ],
+        "definition": "CREATE UNIQUE INDEX external_message_log_request_recipient_key ON public.external_message_log USING btree (request_id, recipient_ref)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "external_message_log_request_recipient_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "external_message_log"
+      },
+      {
+        "columns": [
+          "status",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX external_message_log_status_idx ON public.external_message_log USING btree (status, created_at DESC) WHERE (status <> 'sent'::text)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "external_message_log_status_idx",
+        "predicate": "(status <> 'sent'::text)",
+        "schema": "public",
+        "table": "external_message_log"
+      },
+      {
+        "columns": [
           "contact_id",
           "user_id"
         ],
@@ -93479,6 +94425,30 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.department_audit_logs.dept_audit_select_own_dept",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.external_channel_routing.external_channel_routing_admin_all",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.external_collaborators.external_collaborators_admin_all",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.external_groups.external_groups_admin_all",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.external_message_log.external_message_log_admin_read",
         "severity": "BAIXA"
       },
       {
@@ -101374,6 +102344,11 @@
         "name": "ct086_lixeira_de_contatos",
         "statements": null,
         "version": "20261213173000"
+      },
+      {
+        "name": "external_send_message",
+        "statements": null,
+        "version": "20261214120000"
       }
     ],
     "policies": [
@@ -103969,6 +104944,54 @@
         "table": "entity_versions",
         "using": null,
         "with_check": "false"
+      },
+      {
+        "cmd": "ALL",
+        "name": "external_channel_routing_admin_all",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "external_channel_routing",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": "is_admin_or_supervisor(auth.uid())"
+      },
+      {
+        "cmd": "ALL",
+        "name": "external_collaborators_admin_all",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "external_collaborators",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": "is_admin_or_supervisor(auth.uid())"
+      },
+      {
+        "cmd": "ALL",
+        "name": "external_groups_admin_all",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "external_groups",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": "is_admin_or_supervisor(auth.uid())"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "external_message_log_admin_read",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "external_message_log",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": null
       },
       {
         "cmd": "INSERT",
@@ -110593,6 +111616,66 @@
         "is_partition": false,
         "kind": "table",
         "name": "entity_versions",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "external_channel_routing",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "external_collaborators",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "external_groups",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "external_message_log",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

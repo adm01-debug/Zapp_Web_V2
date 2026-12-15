@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "66a24aed376e6b1ea9b75d498489125e486d6e54",
+  "commit": "b7902c332542bf00f4fc60d3969203663a414107",
   "branch": "main",
-  "data_commit": "2026-12-14T17:32:15Z",
+  "data_commit": "2026-12-14T19:22:36Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b7902c33",
+    "data": "2026-12-14",
+    "assunto": "docs(ledger): sincroniza 65 cards ja entregues e marca F86/TC-79 como pendencia real (#3995)"
+   },
    {
     "sha": "66a24aed",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "99bb9355",
     "data": "2026-12-12",
     "assunto": "feat(multiplix): filtros por nome e status no histórico de disparos (F81) (#3861)"
-   },
-   {
-    "sha": "53d86e6b",
-    "data": "2026-12-12",
-    "assunto": "fix(rls): talkx_test_sends_owner_admin_read usa is_admin() (F12/R9) (#3801)"
    }
   ],
-  "arquivos_mudados_7d": 1372,
+  "arquivos_mudados_7d": 1378,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 872
+    "mudancas": 880
    },
    {
     "pasta": "src/components/talkx",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 283
+    "mudancas": 282
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -211,15 +211,15 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15436,
   "arquivos_codigo": 5610,
-  "linhas_codigo": 1028752,
+  "linhas_codigo": 1028822,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -764,7 +764,7 @@
   },
   "src/components": {
    "arquivos": 2497,
-   "linhas": 421450
+   "linhas": 421520
   },
   "src/config": {
    "arquivos": 3,

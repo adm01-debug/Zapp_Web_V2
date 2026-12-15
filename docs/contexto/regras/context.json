@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "66a24aed376e6b1ea9b75d498489125e486d6e54",
+  "sha": "b7902c332542bf00f4fc60d3969203663a414107",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-14 21:28 UTC",
+  "generated_at": "2026-12-15 00:14 UTC",
   "files_total": 15285,
   "code_files": 8765,
-  "code_lines": 1324337
+  "code_lines": 1324407
  },
  "version": "1.3.2",
- "facts_hash": "34a0c21c442f87b1",
+ "facts_hash": "7b7ef977f0a64ce5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -84205,7 +84205,7 @@
   {
    "module": "src/components",
    "files": 2497,
-   "lines": 421450,
+   "lines": 421520,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -176666,6 +176666,18 @@
    {
     "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
     "name": "N-048: não renderiza h3 para o nome do contato (heading level correto)"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
+    "name": "mostra o selo "
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
+    "name": "mostra o selo "
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
+    "name": "nao inventa selo quando a conexao nao tem horario configurado"
    },
    {
     "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
@@ -354090,7 +354102,7 @@
   },
   "src/components/inbox/chat/ChatPanelHeader.tsx": {
    "path": "src/components/inbox/chat/ChatPanelHeader.tsx",
-   "lines": 419,
+   "lines": 423,
    "exports": [
     "const ChatPanelHeader"
    ],
@@ -355373,7 +355385,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatPanelHeader.assumir.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatPanelHeader.assumir.test.tsx",
-   "lines": 160,
+   "lines": 163,
    "is_test": true,
    "params": [
     {
@@ -355394,7 +355406,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatPanelHeader.barra-acoes-c16.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatPanelHeader.barra-acoes-c16.test.tsx",
-   "lines": 170,
+   "lines": 173,
    "is_test": true,
    "doc": "C16 — a barra de ações rápidas do cabeçalho do chat precisa estar montada. `ChatHeaderToolbar` foi escrito e nunca importado: as mesmas ações existiam só dentro do menu \"Mais ações\". Aqui prova-se que a barra: - aparece no desktop e NÃO no celular (lá a entrada continua o menu); - os botões chamam o …",
    "tests": [
@@ -355407,7 +355419,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx",
-   "lines": 120,
+   "lines": 123,
    "is_test": true,
    "tests": [
     "ChatPanelHeader: selos do CRM",
@@ -355418,7 +355430,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
-   "lines": 188,
+   "lines": 191,
    "is_test": true,
    "errors": [
     ")).toBeInTheDocument());\n    expect(screen.getByRole("
@@ -355438,7 +355450,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
-   "lines": 157,
+   "lines": 160,
    "is_test": true,
    "rule_comments": [
     "6) recusa por permissão aparece no menu em vez de sumir em silêncio."
@@ -355457,7 +355469,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
-   "lines": 424,
+   "lines": 472,
    "is_test": true,
    "rule_comments": [
     "R2-SLA-003: o cabeçalho deve resolver o prazo granular de primeira resposta",
@@ -355486,6 +355498,9 @@
     "R2-SLA-003: usa o padrão seguro enquanto o prazo aplicável ainda não chegou",
     "N-048: nome longo tem title com o texto completo e o heading é h2",
     "N-048: não renderiza h3 para o nome do contato (heading level correto)",
+    "mostra o selo ",
+    "mostra o selo ",
+    "nao inventa selo quando a conexao nao tem horario configurado",
     "N-048: axe heading-order não tem violações"
    ]
   },
@@ -356134,7 +356149,7 @@
   },
   "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx",
-   "lines": 352,
+   "lines": 355,
    "is_test": true,
    "rule_comments": [
     "Reportar no balão; \"Adicionar tag\" no header). No header a regra segue de pé:"
@@ -465650,10 +465665,40 @@
   }
  },
  "git": {
-  "sha": "66a24aed376e6b1ea9b75d498489125e486d6e54",
+  "sha": "b7902c332542bf00f4fc60d3969203663a414107",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b7902c33",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(ledger): sincroniza 65 cards ja entregues e marca F86/TC-79 como pendencia real (#3995)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/ca-digo-morto-de-ui-c16.md",
+     "docs/pendencias/contabilizar-streaming-e-cancelamentos-ia053.md",
+     "docs/pendencias/e2e-quick-controls-volume-spec-ts-b1a-b5-s46.md",
+     "docs/pendencias/e2e-telefonia-no-ci-t86.md",
+     "docs/pendencias/elegibilidade-a-nica-de-sla-dash051.md",
+     "docs/pendencias/mensagem-de-ausa-ncia-hora-rio-de-atendimento-l07.md",
+     "docs/pendencias/painel-01-completo-f73.md",
+     "docs/pendencias/replay-integral-verde-ce20.md",
+     "docs/pendencias/replay-integral-verde-me24.md",
+     "docs/pendencias/reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-126.md",
+     "docs/pendencias/reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-ia125.md",
+     "docs/pendencias/testes-reais-contratos-de-provedor-isolamento-co-183.md",
+     "docs/pendencias/testes-reais-contratos-de-provedor-isolamento-co-ia181.md",
+     "src/components/inbox/chat/ChatPanelHeader.tsx",
+     "src/components/inbox/chat/__tests__/ChatPanelHeader.assumir.test.tsx",
+     "src/components/inbox/chat/__tests__/ChatPanelHeader.barra-acoes-c16.test.tsx",
+     "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx",
+     "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
+     "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
+     "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
+     "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx"
+    ]
+   },
    {
     "sha": "66a24aed",
     "date": "2026-12-14",
@@ -466309,27 +466354,24 @@
      "docs/pendencias/e2e-telefonia-y11.md",
      "docs/pendencias/edge-multiplix-prepare-voice-f65.md"
     ]
-   },
-   {
-    "sha": "41463c82",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): reverifica 9 itens P2 do lote6 (#3818)",
-    "files": [
-     "docs/pendencias/18-22-checks-funcionais-por-clique-36054.md",
-     "docs/pendencias/18-22-checks-funcionais-por-clique-fid53.md",
-     "docs/pendencias/18-22-checks-funcionais-por-clique-sl077.md",
-     "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
-     "docs/pendencias/banco-limpo-replay-ledger-permissa-es-x196.md",
-     "docs/pendencias/conjunto-de-avaliaa-a-o-pt-br-200-casos-ia188.md",
-     "docs/pendencias/contabilizar-streaming-e-cancelamentos-ia053.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
     4
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    2
+   ],
+   [
+    "docs/pendencias/e2e-quick-controls-volume-spec-ts-b1a-b5-s46.md",
+    2
+   ],
+   [
+    "docs/pendencias/e2e-telefonia-no-ci-t86.md",
+    2
    ],
    [
     "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct086.md",
@@ -466364,47 +466406,35 @@
     2
    ],
    [
-    "docs/agentes/vercel-deploy.md",
+    "docs/pendencias/ca-digo-morto-de-ui-c16.md",
     1
    ],
    [
-    "docs/pendencias/bucket-privado-talkx-media-x061.md",
+    "docs/pendencias/contabilizar-streaming-e-cancelamentos-ia053.md",
     1
    ],
    [
-    "docs/pendencias/execua-a-o-idempotente-dash084.md",
+    "docs/pendencias/elegibilidade-a-nica-de-sla-dash051.md",
     1
    ],
    [
-    "docs/pendencias/jobs-lgpd-058.md",
+    "docs/pendencias/mensagem-de-ausa-ncia-hora-rio-de-atendimento-l07.md",
     1
    ],
    [
-    "docs/pendencias/rfm-calculado-localmente-x040.md",
+    "docs/pendencias/painel-01-completo-f73.md",
     1
    ],
    [
-    "docs/pendencias/va-nculo-em-lote-zappa-crm-360-com-trilha-x036.md",
+    "docs/pendencias/replay-integral-verde-ce20.md",
     1
    ],
    [
-    "docs/pendencias/worker-de-sincronizaa-a-o-outbox-a-crm-crmr2.md",
+    "docs/pendencias/replay-integral-verde-me24.md",
     1
    ],
    [
-    "docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md",
-    1
-   ],
-   [
-    "docs/design/medicoes/talk-me-p95-claim.json",
-    1
-   ],
-   [
-    "docs/design/medicoes/talk-me-p95-leitura.json",
-    1
-   ],
-   [
-    "docs/pendencias/_ordem.md",
+    "docs/pendencias/reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-126.md",
     1
    ]
   ]

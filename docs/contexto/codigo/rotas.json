@@ -2556,6 +2556,7 @@
     "useBattleCard",
     "useBiasChecker",
     "useBrandColors",
+    "useBusinessHoursCheck",
     "useCRMIntegrationEnabled",
     "useCallback",
     "useCatalogBootstrapQuery",
@@ -2793,6 +2794,7 @@
     "useBattleCard",
     "useBiasChecker",
     "useBrandColors",
+    "useBusinessHoursCheck",
     "useCRMIntegrationEnabled",
     "useCatalogFavorites",
     "useCatalogRecentSends",
@@ -2975,6 +2977,7 @@
    "tabelas": [
     "ai_conversation_tags",
     "audio_memes",
+    "business_hours",
     "catalog_favorites",
     "catalog_send_events",
     "contact_custom_fields",
@@ -3042,6 +3045,7 @@
     "get_team_profiles",
     "hold_conversation",
     "increment_custom_emoji_use",
+    "is_within_business_hours",
     "list_message_attempts",
     "list_message_attempts_admin",
     "log_audit_event",
@@ -3135,7 +3139,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 534
+   "arquivos_puxados": 536
   },
   {
    "protegida": false,
@@ -7310,6 +7314,7 @@
     "useBattleCard",
     "useBiasChecker",
     "useBrandColors",
+    "useBusinessHoursCheck",
     "useCRMIntegrationEnabled",
     "useCallback",
     "useCatalogBootstrapQuery",
@@ -7555,6 +7560,7 @@
     "useBattleCard",
     "useBiasChecker",
     "useBrandColors",
+    "useBusinessHoursCheck",
     "useCRMIntegrationEnabled",
     "useCatalogFavorites",
     "useCatalogRecentSends",
@@ -7744,6 +7750,7 @@
    "tabelas": [
     "ai_conversation_tags",
     "audio_memes",
+    "business_hours",
     "catalog_favorites",
     "catalog_send_events",
     "channel_connections_safe",
@@ -7818,6 +7825,7 @@
     "get_team_profiles",
     "hold_conversation",
     "increment_custom_emoji_use",
+    "is_within_business_hours",
     "list_message_attempts",
     "list_message_attempts_admin",
     "log_audit_event",
@@ -7914,7 +7922,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 569
+   "arquivos_puxados": 571
   },
   {
    "id": "omnichannel",

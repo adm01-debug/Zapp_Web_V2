@@ -2992,7 +2992,7 @@
    "modulo": "components/inbox",
    "arquivos": 282,
    "testes": 374,
-   "linhas": 49684,
+   "linhas": 49688,
    "itens_menu": [
     "Chat"
    ],
@@ -5857,6 +5857,7 @@
     "useBattleCard",
     "useBiasChecker",
     "useBrandColors",
+    "useBusinessHoursCheck",
     "useCRMIntegrationEnabled",
     "useCatalogFavorites",
     "useCatalogRecentSends",
@@ -6071,6 +6072,7 @@
    "tabelas": [
     "ai_conversation_tags",
     "audio_memes",
+    "business_hours",
     "catalog_favorites",
     "catalog_send_events",
     "channel_connections",
@@ -6148,6 +6150,7 @@
     "get_team_profiles",
     "hold_conversation",
     "increment_custom_emoji_use",
+    "is_within_business_hours",
     "list_message_attempts",
     "list_message_attempts_admin",
     "log_audit_event",
