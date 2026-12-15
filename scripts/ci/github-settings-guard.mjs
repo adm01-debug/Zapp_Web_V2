@@ -147,6 +147,41 @@ function fonteDaLeituraAdmin() {
   return 'GITHUB_TOKEN (SETTINGS_GUARD_TOKEN ausente — W11 pendente)';
 }
 
+// W18: os mesmos campos de merge do baseline existem no GraphQL (Repository.squashMergeAllowed
+// e afins), que responde a tokens sem push/admin. O REST segue como fonte principal; o GraphQL
+// cobre SO o que o REST nao devolveu e, se ele tambem nao devolver, o campo continua
+// "nao verificavel" — nunca vira divergencia.
+const MERGE_GRAPHQL = {
+  allow_squash_merge: 'squashMergeAllowed',
+  allow_merge_commit: 'mergeCommitAllowed',
+  allow_rebase_merge: 'rebaseMergeAllowed',
+  allow_auto_merge: 'autoMergeAllowed',
+  delete_branch_on_merge: 'deleteBranchOnMerge',
+  squash_merge_commit_title: 'squashMergeCommitTitle',
+  squash_merge_commit_message: 'squashMergeCommitMessage',
+};
+
+async function lerMergePeloGraphql(campos) {
+  const sel = campos.map((c) => MERGE_GRAPHQL[c]).filter(Boolean);
+  if (sel.length === 0) return {};
+  const query = `query($owner:String!,$name:String!){repository(owner:$owner,name:$name){${sel.join(' ')}}}`;
+  try {
+    const dados = await gh('POST', '/graphql', { query, variables: { owner: OWNER, name: REPO_NAME } }, adminToken);
+    const repo = dados?.data?.repository;
+    if (!repo || typeof repo !== 'object') return {};
+    const lidos = {};
+    for (const campo of campos) {
+      const chave = MERGE_GRAPHQL[campo];
+      const valor = chave ? repo[chave] : undefined;
+      if (valor !== undefined && valor !== null) lidos[campo] = valor;
+    }
+    return lidos;
+  } catch {
+    // GraphQL sem escopo (403/404) ou fora do ar: segue o comportamento anterior (ponto cego).
+    return {};
+  }
+}
+
 // ---------------------------------------------------------------- checagens
 // Cada checagem devolve { campo, esperado, encontrado } ou lança NaoVerificavel.
 // `restauravel` diz se o guard sabe desfazer a divergência sozinho.
