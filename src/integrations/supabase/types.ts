@@ -14147,7 +14147,7 @@ export type Database = {
         Returns: string
       }
       contacts_trash: {
-        Args: { p_search?: string | null; p_limit?: number | null; p_offset?: number | null }
+        Args: { p_search?: string; p_limit?: number | null; p_offset?: number | null }
         Returns: {
           id: string
           name: string
