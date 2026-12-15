@@ -158,3 +158,17 @@ select public.eventos_aplicar_efeito_colaborador('colaborador.atualizado',
 select dp_colaborador_id, email, phone_e164, active from public.external_collaborators
  where dp_colaborador_id = 'teste-efeito';
 ```
+## Como atualizar o kit
+
+`src/vendor/promo-tarefas` está pinado na **0.3.1** — é o que a tela em produção usa — enquanto as pastas de
+edge e de SQL seguem o kit (0.19.6). O lock não guarda versão por pasta, então a `versao` registrada é a do
+kit mais novo, não a de `src`. Sincronize **sempre com escopo explícito**:
+
+```bash
+node ~/projetos/promo-tarefas/scripts/vendor-sync.mjs . \
+  --pastas=edge/_shared/promo-tarefas,edge/eventos-inbox,edge/eventos-despachante,sql
+```
+
+Sem `--pastas` o `vendor-sync` substitui `src/vendor/promo-tarefas` inteiro pela versão do kit e regride a
+UI; a atualização de `src` é frente própria. Depois de sincronizar, reinjete o registro `src` do lock da
+`main`, senão `scripts/check-promo-tarefas.mjs` reprova os arquivos daquela pasta, e rode o check.
