@@ -21,11 +21,20 @@ garante idempotencia e deixa o registro de envio.
 
 ## Projetos aceitos
 
-`project` e o slug do sistema consumidor. O CHECK das tabelas `external_*` e a
-lista do codigo sao a mesma: `promo_gifts`, `promo_champions`, `promo_zapp`,
-`promo_supply`, `departamento_pessoal`, `fator_x`, `singu`, `lalamove`,
-`promo_finance`, `loggi_flow`. Outro sistema entra com PR que acrescenta o slug
-nos dois lados (o teste percorre a lista para nao divergirem).
+`project` e o slug do sistema consumidor e a autoridade e o **cadastro**
+`public.external_projects` (`slug`, `nome`, `ativo`), nao uma lista no codigo:
+as tres tabelas `external_*` apontam para ele por FK e a edge le os slugs com
+`ativo = true` (cache de 60 s).
+
+Semente (migration `20261218120000`): `promo_gifts`, `promo_champions`,
+`promo_zapp`, `promo_supply`, `departamento_pessoal`, `fator_x`, `singu`,
+`lalamove`, `promo_finance`, `loggi_flow`, `brindes_sicoob`, `fast_gravacoes`,
+`task_gifts`, `promo_estoki`, `promo_design`, `promo_ecossistema`.
+
+Sistema novo entra por `INSERT` no cadastro (ou pela tela, admin), **sem**
+migration e **sem** deploy desta edge. Desligar e `ativo = false`: a FK preserva
+o historico de envio e a edge passa a recusar o slug. `project` fora do cadastro
+responde 400 `project invalido`; cadastro ilegivel responde 503 (fail closed).
 
 ## Contrato
 
