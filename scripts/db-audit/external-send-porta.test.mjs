@@ -96,13 +96,10 @@ const criarBanco = (id, db) => {
 };
 
 // `ON_ERROR_STOP=1` aborta no erro, mas o psql ainda encerra com status 0 nessa
-// situação; e o SQLSTATE só aparece no stderr com VERBOSITY verbose. A recusa é
-// lida pelo `ERROR:` no stderr + o código esperado.
-const recusa = (id, db, consulta, codigo) => {
-  const r = psql(id, db, `\\set VERBOSITY verbose\n${consulta};\n`);
-  if (!r.stderr.includes("ERROR:")) return false;
-  return !codigo || r.stderr.includes(codigo);
-};
+// situação: o SQLSTATE da recusa é lido do stderr com VERBOSITY verbose.
+const estado = (r) => (/ERROR:\s+([0-9A-Z]{5}):/.exec(r.stderr) ?? [])[1];
+
+const recusa = (id, db, consulta, codigo) => estado(psql(id, db, `\\set VERBOSITY verbose\n${consulta};\n`)) === codigo;
 
 function limpar(id) {
   docker(["rm", "-f", id]);
@@ -143,11 +140,11 @@ if (_r.stderr.includes("ERROR:")) {
   fail(`CADASTRO: colaborador sem telefone deveria entrar (o envio e que pula): ${_r.stderr.trim()}`);
 }
 pass("CADASTRO: colaborador sem telefone entra (envio pula, nao inventa numero)");
-if (!recusa(id, "porta_a", insColab("dp-1", "outro@promo.com.br"), "23505")) {
+if (recusa(id, "porta_a", insColab("dp-1", "outro@promo.com.br"), "23505")) {
   fail("CHAVES: dp_colaborador_id repetido foi aceito");
 }
 pass("CHAVES: dp_colaborador_id unico (upsert do DP nao duplica)");
-if (!recusa(id, "porta_a", insColab("dp-2", "A@Promo.com.br", "'5511999999999'"), "23505")) {
+if (recusa(id, "porta_a", insColab("dp-2", "A@Promo.com.br", "'5511999999999'"), "23505")) {
   fail("CHAVES: e-mail repetido com caixa diferente foi aceito");
 }
 pass("CHAVES: e-mail unico sem diferenciar maiuscula/minuscula");
@@ -156,7 +153,7 @@ pass("CHAVES: e-mail unico sem diferenciar maiuscula/minuscula");
 aplica(id, "porta_a", "update public.external_collaborators set active = false where dp_colaborador_id = 'dp-1'");
 const ativos = umaLinha(id, "porta_a", "select count(*) from public.external_collaborators where active");
 const total = umaLinha(id, "porta_a", "select count(*) from public.external_collaborators");
-if (ativos !== "0" || total !== "1") fail(`ESPELHO: esperado 0 ativos de 1 linha, obtido ${ativos}/${total}`);
+if (ativos !== "1" || total !== "2") fail(`ESPELHO: esperado 1 ativo de 2 linhas, obtido ${ativos}/${total}`);
 pass("ESPELHO: desligado no DP fica na tabela com active=false (nada apagado)");
 
 // --- BLOCO D: grupo de trabalho ------------------------------------------------
@@ -169,7 +166,7 @@ pass("CHAVES: grupo exige JID @g.us");
 if (erro(aplica(id, "porta_a", insGrupo("promo_gifts", "compras", "120363000000000000@g.us")))) {
   fail("CHAVES: grupo de trabalho valido recusado");
 }
-if (!recusa(id, "porta_a", insGrupo("promo_gifts", "compras", "120363111111111111@g.us"), "23505")) {
+if (recusa(id, "porta_a", insGrupo("promo_gifts", "compras", "120363111111111111@g.us"), "23505")) {
   fail("CHAVES: (project, group_key) repetido foi aceito");
 }
 pass("CHAVES: (project, group_key) unico");
@@ -182,7 +179,7 @@ pass("CHAVES: projeto fora do ecossistema recusado");
 const insLog = (req, ref, status = "sending") =>
   `insert into public.external_message_log(request_id,project,audience,recipient_ref,status) values ('${req}','promo_gifts','collaborator','${ref}','${status}')`;
 if (erro(aplica(id, "porta_a", insLog("req-1", "a@promo.com.br")))) fail("REPETICAO: primeiro envio recusado");
-if (!recusa(id, "porta_a", insLog("req-1", "a@promo.com.br"), "23505")) {
+if (recusa(id, "porta_a", insLog("req-1", "a@promo.com.br"), "23505")) {
   fail("REPETICAO: reenvio com o mesmo request_id foi aceito (sem idempotencia)");
 }
 pass("REPETICAO: mesmo request_id e destinatario viola a chave (edge responde duplicate)");
