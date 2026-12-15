@@ -1,6 +1,6 @@
 # 001 — Hooks de commit
 
-- **Estado**: OBSOLETO
+- **Estado**: ✅ IMPLEMENTADO (13/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 07 · **Seção**: 3.5 Paridade V1/V3 (100) — blocos da área (1, 2, 4, 5, 6, 10); blocos 3/7/8/9 resumidos
 
@@ -39,22 +39,24 @@ regra "sem dependência nova"
 - husky + lint-staged + commitlint
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-## Decisao ? 14/12/2026: lint-staged nao entra
-
-O card pedia decidir se `lint-staged` era necessario. Decidido: **nao**.
-
-- `package.json:140` traz `husky ^9.1.7` e `:37` o `prepare` `husky || true`;
-  `.husky/commit-msg` roda `scripts/ci/commit-msg-lint.mjs` e `.husky/pre-commit`
-  roda `node scripts/ci/lint-ratchet.mjs --staged`.
-- `lint-ratchet --staged` ja e um gate de lint por arquivo em stage, ou seja, a funcao
-  que `lint-staged` cumpriria (lint so do que vai ser commitado) esta atendida sem
-  dependencia nova ? que e regra explicita do repo.
-- O que `lint-staged` acrescentaria e orquestracao de multi-comando por glob (prettier
-  + eslint por tipo de arquivo). Este repo nao usa prettier como gate de commit, logo
-  o ganho seria zero e o custo seria uma dependencia nova.
-
-Pendencia encerrada por decisao tecnica: husky + commit-msg lint + lint-ratchet no
-pre-commit cobrem o criterio; `lint-staged` fica fora por regra "sem dependencia nova".
-
-<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3844 --> - **Estado**: PARCIAL
+## Conferência de 13/12/2026 — fechado
+- `.husky/` tem os três ganchos: `commit-msg`, `pre-commit` e `pre-push`.
+- `commit-msg` chama `scripts/ci/commit-msg-lint.mjs "$1"` — a função do commitlint **sem dependência nova** (o próprio hook documenta: "as regras da 2ª leva proíbem instalar lint-staged/commitlint").
+- `pre-commit` já faz o papel do lint-staged: `node scripts/ci/lint-ratchet.mjs --staged` **só nos arquivos do commit** (segundos), e o ratchet do repositório inteiro continua no `pre-push` e no job de CI — registrado no comentário do hook ("rodar tudo a cada commit levava 10-17 min sob carga").
+- **Decisão sobre o "Falta: decidir se lint-staged é necessário"**: **não é**. O `lint-staged` faria exatamente `lint-ratchet --staged` sobre os arquivos staged, que o `pre-commit` já executa; adicioná-lo traria dependência nova com zero ganho, contra a regra da 2ª leva.
+- `grep -n "lint-staged" package.json` → **zero ocorrências** (intencional).
+<!-- origem 3942 --> - **Estado**: PARCIAL
+<!-- origem 3982 --> - **Estado**: OBSOLETO
+<!-- origem 3982 --> ## Decisao ? 14/12/2026: lint-staged nao entra
+<!-- origem 3982 --> O card pedia decidir se `lint-staged` era necessario. Decidido: **nao**.
+<!-- origem 3982 --> - `package.json:140` traz `husky ^9.1.7` e `:37` o `prepare` `husky || true`;
+<!-- origem 3982 -->   `.husky/commit-msg` roda `scripts/ci/commit-msg-lint.mjs` e `.husky/pre-commit`
+<!-- origem 3982 -->   roda `node scripts/ci/lint-ratchet.mjs --staged`.
+<!-- origem 3982 --> - `lint-ratchet --staged` ja e um gate de lint por arquivo em stage, ou seja, a funcao
+<!-- origem 3982 -->   que `lint-staged` cumpriria (lint so do que vai ser commitado) esta atendida sem
+<!-- origem 3982 -->   dependencia nova ? que e regra explicita do repo.
+<!-- origem 3982 --> - O que `lint-staged` acrescentaria e orquestracao de multi-comando por glob (prettier
+<!-- origem 3982 -->   + eslint por tipo de arquivo). Este repo nao usa prettier como gate de commit, logo
+<!-- origem 3982 -->   o ganho seria zero e o custo seria uma dependencia nova.
+<!-- origem 3982 --> Pendencia encerrada por decisao tecnica: husky + commit-msg lint + lint-ratchet no
+<!-- origem 3982 --> pre-commit cobrem o criterio; `lint-staged` fica fora por regra "sem dependencia nova".
