@@ -102,3 +102,15 @@ verify_jwt = true
 # lê a fila. O smoke trata esta função como auth interna (espera 401 anônimo).
 [functions.ai-usage-outbox-drain]
 verify_jwt = false
+
+# API de mensageria para os sistemas internos da Promo (contrato em
+# docs/integracoes/zapp-messaging-api.yaml). Auth propria: Bearer
+# ZAPP_INTEGRATION_API_KEY em tempo constante; sem o segredo responde 401.
+# Substitui o caminho morto do Bitrix24 e o public-api desativado (410).
+[functions.integration-messages]
+verify_jwt = false
+
+# Porta unica do recado de maquina para colaborador/grupo (zapp-notify@v1).
+# Auth propria: header x-zapp-notify-secret (ZAPP_NOTIFY_SECRET), fail-closed.
+[functions.zapp-notify]
+verify_jwt = false
