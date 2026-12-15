@@ -56,9 +56,20 @@ CREATE TRIGGER whatsapp_connections_marca_remocao
   BEFORE UPDATE ON public.whatsapp_connections
   FOR EACH ROW EXECUTE FUNCTION public.whatsapp_connections_marca_remocao();
 
--- Sem DELETE: a policy criada em 20260319134839 e endurecida em 20261126011000
--- sai, e o privilegio tambem (RLS nao e a unica porta).
+-- Sem DELETE: as policies criadas em 20260319134839 e endurecidas em
+-- 20261126011000 continuam DROPADAS e o privilegio tambem sai (RLS nao e a
+-- unica porta). As policies sao recriadas APENAS para dizer `false`: enquanto
+-- uma policy puder permitir DELETE, um GRANT futuro (ou um reset que reaplique
+-- 20260319134839) reabre a exclusao fisica. Com `USING (false)` e sem o
+-- privilegio, nada apaga a linha — e o DELETE sem policy nenhuma nao fica como
+-- "porta aberta" caso o RLS de outro ambiente esteja desligado.
 DROP POLICY IF EXISTS "Admins can delete connections" ON public.whatsapp_connections;
 DROP POLICY IF EXISTS "Supervisors can delete connections" ON public.whatsapp_connections;
 REVOKE DELETE ON public.whatsapp_connections FROM authenticated;
 REVOKE DELETE ON public.whatsapp_connections FROM anon;
+CREATE POLICY "Admins can delete connections"
+  ON public.whatsapp_connections FOR DELETE TO authenticated
+  USING (false);
+CREATE POLICY "Supervisors can delete connections"
+  ON public.whatsapp_connections FOR DELETE TO authenticated
+  USING (false);
