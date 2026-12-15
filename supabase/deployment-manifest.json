@@ -7,9 +7,9 @@
     "sha256": "07b4ab71c424433be13cc25340d8f4f9f3fd1751a12392f6c6736b5829bfeb91"
   },
   "summary": {
-    "function_count": 99,
-    "source_file_count": 210,
-    "verify_jwt_true": 80,
+    "function_count": 101,
+    "source_file_count": 216,
+    "verify_jwt_true": 82,
     "verify_jwt_false": 19
   },
   "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
@@ -385,9 +385,24 @@
       "sha256": "06d8210b450bcc14a6752c19155540f425a536fb102650aa2646669cc161002b"
     },
     {
+      "path": "supabase/functions/_shared/promo-tarefas/api.ts",
+      "bytes": 3127,
+      "sha256": "60edcf34dee299e17a14acacc8612a6bc2e4f68586ec76f93e45b78513376576"
+    },
+    {
       "path": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
       "bytes": 6604,
       "sha256": "b83c1e995b5b7e4c4c607013da70661b404e15dca3755db47c4e9acad4a4d1a2"
+    },
+    {
+      "path": "supabase/functions/_shared/promo-tarefas/banco.ts",
+      "bytes": 3375,
+      "sha256": "48b02f930ae17c045f7ffb61827479d75969634cae2c4f9a01bcfede1dbf361c"
+    },
+    {
+      "path": "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+      "bytes": 1508,
+      "sha256": "8aaa2187cd58f3917ab6c4134851c699c7bff5e2ad26287c474fc1116421a686"
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -413,6 +428,11 @@
       "path": "supabase/functions/_shared/promo-tarefas/http.ts",
       "bytes": 3195,
       "sha256": "2e8cc4abb3aac7050d1d8d56ec8b68b66b72ba4f71e17c9c2f8ad808900fe766"
+    },
+    {
+      "path": "supabase/functions/_shared/promo-tarefas/inbox.ts",
+      "bytes": 2301,
+      "sha256": "f9522dac7a88e2b1c4a4814a511f131e557d1b42d7a501b6468cc1f4b2c1250a"
     },
     {
       "path": "supabase/functions/_shared/qr-attempts.ts",
@@ -1023,6 +1043,16 @@
       "path": "supabase/functions/talkx-storage-purge/index.ts",
       "bytes": 10829,
       "sha256": "e5156088cd5b0460cfb69c7ff32e9e6439a1874d0e6ed194520bb5c7bf44382a"
+    },
+    {
+      "path": "supabase/functions/tarefas-api/index.ts",
+      "bytes": 892,
+      "sha256": "004a0c22edb19ec9c40384dfaaa00f38a6421478e0b0b15d1abfc6f031070fcc"
+    },
+    {
+      "path": "supabase/functions/tarefas-inbox/index.ts",
+      "bytes": 1134,
+      "sha256": "8bc01d0fcf6d359c038739f7ef579373aacdaca3ea64f6c1e8ea4a7139339468"
     },
     {
       "path": "supabase/functions/voice-agent/index.ts",
@@ -3107,6 +3137,38 @@
       ]
     },
     {
+      "name": "tarefas-api",
+      "entrypoint": "supabase/functions/tarefas-api/index.ts",
+      "verify_jwt": true,
+      "source_sha256": "59f2c11f384b209553027997e51624520c778e7b2ff7a6e6c2d3e4c34848d42a",
+      "source_files": [
+        "supabase/functions/_shared/promo-tarefas/api.ts",
+        "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+        "supabase/functions/_shared/promo-tarefas/banco.ts",
+        "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+        "supabase/functions/_shared/promo-tarefas/http.ts",
+        "supabase/functions/tarefas-api/index.ts"
+      ]
+    },
+    {
+      "name": "tarefas-inbox",
+      "entrypoint": "supabase/functions/tarefas-inbox/index.ts",
+      "verify_jwt": true,
+      "source_sha256": "7e8bcd76d1b2e7b14f8e012cb96042eb5da6c24961c12385bcfa5b86da8e9d85",
+      "source_files": [
+        "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+        "supabase/functions/_shared/promo-tarefas/banco.ts",
+        "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+        "supabase/functions/_shared/promo-tarefas/contrato.ts",
+        "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+        "supabase/functions/_shared/promo-tarefas/envelope.ts",
+        "supabase/functions/_shared/promo-tarefas/eventos.ts",
+        "supabase/functions/_shared/promo-tarefas/http.ts",
+        "supabase/functions/_shared/promo-tarefas/inbox.ts",
+        "supabase/functions/tarefas-inbox/index.ts"
+      ]
+    },
+    {
       "name": "voice-agent",
       "entrypoint": "supabase/functions/voice-agent/index.ts",
       "verify_jwt": true,
@@ -3254,5 +3316,5 @@
       ]
     }
   ],
-  "manifest_sha256": "8e7cedccca2afb9ac38e7b1a5454ce8d88a1ae75487fe635b69262c25710a6ff"
+  "manifest_sha256": "8fb349dd6ba0a2c1798f4189980dee46cee0333b723f37af176b5164a452368e"
 }
