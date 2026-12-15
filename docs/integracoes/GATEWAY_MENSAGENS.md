@@ -5,13 +5,13 @@ Zapp Web V2** — contato individual e grupo de trabalho. Nenhum sistema interno
 Evolution; todos chamam esta edge.
 
 Contrato publicado: [`zapp-messaging-api.yaml`](./zapp-messaging-api.yaml).
-Contrato executavel: `supabase/functions/integration-messages/index.test.ts` (16 testes, offline).
+Contrato executavel: `supabase/functions/integration-messages/index.test.ts` (24 testes, offline).
 
 ## O que esta entregue (v1)
 
 | Peca | Onde | Para que serve |
 | --- | --- | --- |
-| Edge `integration-messages` | `supabase/functions/integration-messages/` | porta unica: `POST /messages/send-text`, `POST /messages/send-media`, `GET /health` |
+| Edge `integration-messages` | `supabase/functions/integration-messages/` | porta unica: `POST /messages/send-text`, `POST /messages/send-media`, `POST/GET /external-send-message`, `GET /health` |
 | Fila canonica | `enqueue_integration_outbound_message` / `enqueue_integration_group_outbound_message` | a mensagem entra em `public.messages` (status `sending`) e aparece no inbox, com status e recibo |
 | Worker | edge `message-delivery` (chamada in-process) | entrega pela Evolution com a identidade tecnica do cliente |
 | Ledger de pedidos | `public.integration_message_requests` | idempotencia persistida (`Idempotency-Key`) e rastreio do pedido ate o status final |
@@ -117,6 +117,42 @@ Midia: `send-media` aceita base64 puro (com `mimetype`), data URI ou URL `https:
 sobe para o bucket privado `whatsapp-media` em `integration/<data>/<uuid>.<ext>`; a fila guarda a URL e o
 worker assina (`createSignedUrl`, 300s) antes de mandar para a Evolution. Aceita jpeg/png/webp.
 
+## Contrato `project/audience` (`/external-send-message`)
+
+Os sistemas do ecossistema (Supply, Singu, DP, Loggi, Brindes) ja chamam a assinatura
+`{action, project, audience, text, media, recipients, group_keys, group_jids, request_id}`. Essa
+assinatura e servida **nesta mesma edge**, em `/external-send-message`, para nao existir uma segunda porta
+de envio com regra propria:
+
+| Chamada | O que faz |
+| --- | --- |
+| `GET /external-send-message` | lista os grupos que o Zapp conhece (`{groups, count}`) - o chamador precisa do nome exato |
+| `POST` com `action: "send"` | envia para `recipients[]` (audiencia `collaborator`) ou `group_keys[]`/`group_jids[]` (audiencia `group`) |
+| `POST` com `action: "list"` | mesma resposta do `GET` |
+| `POST` com `action: "sync_collaborators"` / `"upsert_group"` | `501 action_not_implemented`: colaborador e dado do DP e grupo e cadastro do Zapp - a porta de envio nao escreve cadastro |
+
+Regras que valem nesse path:
+
+- `project` tem de ser o slug do proprio cliente da chave. Outro valor responde `403 project_not_allowed`
+  (um sistema nao manda mensagem "em nome" de outro).
+- `recipients[].phone` tem prioridade; `recipients[].email` e resolvido para o telefone cadastrado em
+  `contacts` - **nunca** se infere numero a partir do e-mail. Sem telefone: `recipient_unresolved` (422) no
+  item, sem derrubar o resto do lote.
+- `group_keys` casa com `whatsapp_groups.name`; `group_jids` casa com `whatsapp_groups.group_id`. Nome ou JID
+  fora do cadastro: `recipient_unresolved`.
+- Lote maximo de 50 destinatarios (`400 too_many_recipients`).
+- Idempotencia por `request_id` + destinatario: retry do mesmo lote devolve `status: "duplicate"` no item,
+  sem reenviar. `request_id` ausente vira UUID novo a cada chamada.
+- `dry_run: true` resolve e valida os destinatarios sem abrir pedido nem enfileirar (`status: "dry_run"`).
+- `x-cron-secret` e aceito como a credencial unica do contrato antigo (equivale ao Bearer
+  `ZAPP_INTEGRATION_API_KEY`), nunca como segredo por sistema.
+- Midia nesse path e **URL `https://` ja publicada** (nao aceita base64); o tipo na fila vem do `mimetype`
+  (`image`, `video`, `audio`, `document`).
+
+Resposta: `{ok, request_id, project, audience, delivered, failed, duplicate, dry_run, results[{ref, status,
+message_id, error_code}]}`. `ok: false` so significa "algum item falhou" - o HTTP continua 200 com os
+demais entregues.
+
 ## Codigos de erro (estaveis)
 
 | Codigo | HTTP | Acao do chamador |
@@ -137,6 +173,10 @@ worker assina (`createSignedUrl`, 300s) antes de mandar para a Evolution. Aceita
 | `delivery_failed` | 502 | fila nao aceitou o pedido |
 | `not_found` | 404 | pedido ou rota inexistente |
 | `internal_error` | 500 | erro interno: repetir com a mesma `Idempotency-Key` |
+| `project_not_allowed` | 403 | chave de um sistema tentando enviar por outro `project` |
+| `recipient_unresolved` | 422 | destinatario sem telefone no Zapp ou grupo fora do cadastro |
+| `too_many_recipients` | 400 | lote acima de 50: dividir |
+| `action_not_implemented` | 501 | `sync_collaborators`/`upsert_group` nao sao da porta de envio |
 
 ## Diagnostico (somente leitura)
 
@@ -158,5 +198,7 @@ from public.messages where status = 'sending' order by created_at limit 20;
 - SMS (`channel: "sms"` responde `501 channel_not_implemented`) — etapas do plano de 102 passos.
 - Edge `integration-admin` (criar/rotacionar chave pela UI) e pagina de Configuracoes > Integracoes.
 - Webhooks de evento por cliente (falha de entrega avisando o sistema de origem).
+- Cadastro de colaborador/grupo pela porta de envio (`sync_collaborators`/`upsert_group` respondem 501 de
+  proposito: colaborador e do DP, grupo e do Zapp).
 
 Nada disso esta implementado pela metade: o caminho acima e o unico, e ele esta coberto por teste.

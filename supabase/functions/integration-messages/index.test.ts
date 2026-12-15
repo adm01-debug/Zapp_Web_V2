@@ -515,3 +515,190 @@ Deno.test("toda resposta de erro do contrato sai em JSON com codigo", async () =
   assert(res.status === 422, `status esperado 422, veio ${res.status}`);
   assert(codeOf(await bodyOf(res)) === "recipient_suppressed", "codigo perdido na resposta");
 });
+/* ------------------------------------------------------------------ *
+ * Contrato "projeto/audiencia" (`/external-send-message`)
+ * Usado por Supply, Singu, DP, Loggi e Brindes: a mesma assinatura da
+ * `external-send-message`, servida por esta edge para nao abrir uma
+ * segunda porta de envio.
+ * ------------------------------------------------------------------ */
+
+const COLLAB_EMAIL = "fulano@promobrindes.com.br";
+const COLLAB_PHONE = "5511988887777";
+
+function projectBody(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    action: "send",
+    project: "lalamove",
+    audience: "collaborator",
+    text: "Bom dia",
+    request_id: "req-1",
+    recipients: [{ email: COLLAB_EMAIL }],
+    ...overrides,
+  };
+}
+
+Deno.test("project/audience: projeto diferente do cliente e 403 e nao toca no banco", async () => {
+  const { deps, rpcCalls } = makeHarness({
+    mode: "client-key",
+    collaborators: { [COLLAB_EMAIL]: COLLAB_PHONE },
+  });
+  const res = await handleIntegrationMessagesRequest(
+    post("/external-send-message", projectBody({ project: "promo_supply" }), { clientKey: CLIENT_KEY }),
+    deps,
+  );
+  assert(res.status === 403, `projeto de outro sistema deveria ser 403, veio ${res.status}`);
+  assert(codeOf(await bodyOf(res)) === "project_not_allowed", "codigo errado");
+  assert(!rpcCalls.some((call) => call.fn === "integration_begin_request"), "nao pode abrir pedido");
+});
+
+Deno.test("project/audience: colaborador sem telefone no Zapp vira recipient_unresolved", async () => {
+  const { deps, delivered } = makeHarness({
+    mode: "client-key",
+    collaborators: { "semnumero@promobrindes.com.br": null },
+  });
+  const res = await handleIntegrationMessagesRequest(
+    post(
+      "/external-send-message",
+      projectBody({ recipients: [{ email: "semnumero@promobrindes.com.br" }] }),
+      { clientKey: CLIENT_KEY },
+    ),
+    deps,
+  );
+  const body = await bodyOf(res);
+  assert(res.status === 200, `lote com falha parcial responde 200, veio ${res.status}`);
+  assert(body.ok === false, "ok precisa ser false quando algum destinatario falha");
+  assert(body.failed === 1 && body.delivered === 0, `contadores errados: ${JSON.stringify(body)}`);
+  const results = body.results as Record<string, unknown>[];
+  assert(results[0].error_code === "recipient_unresolved", `codigo errado: ${JSON.stringify(results[0])}`);
+  assert(delivered.length === 0, "nada pode ser despachado");
+});
+
+Deno.test("project/audience: grupo por nome so sai se o Zapp conhecer o grupo", async () => {
+  const { deps, delivered } = makeHarness({ mode: "client-key" });
+
+  const ok = await handleIntegrationMessagesRequest(
+    post(
+      "/external-send-message",
+      projectBody({ audience: "group", recipients: [], group_keys: ["TI Promo"] }),
+      { clientKey: CLIENT_KEY },
+    ),
+    deps,
+  );
+  const okBody = await bodyOf(ok);
+  assert(okBody.delivered === 1, `grupo conhecido deveria enfileirar: ${JSON.stringify(okBody)}`);
+  assert(delivered.length === 1, "despacho in-process esperado");
+
+  const falha = await handleIntegrationMessagesRequest(
+    post(
+      "/external-send-message",
+      projectBody({ audience: "group", recipients: [], group_keys: ["Grupo Fantasma"] }),
+      { clientKey: CLIENT_KEY },
+    ),
+    deps,
+  );
+  const falhaBody = await bodyOf(falha);
+  assert(falhaBody.failed === 1, `grupo inexistente deveria falhar: ${JSON.stringify(falhaBody)}`);
+  assert(
+    (falhaBody.results as Record<string, unknown>[])[0].error_code === "recipient_unresolved",
+    "grupo inexistente precisa ser recipient_unresolved",
+  );
+});
+
+Deno.test("project/audience: retry com o mesmo request_id nao duplica mensagem", async () => {
+  const { deps, delivered, rpcCalls } = makeHarness({
+    mode: "client-key",
+    collaborators: { [COLLAB_EMAIL]: COLLAB_PHONE },
+    replayAfterFirst: true,
+  });
+  const body = projectBody({ recipients: [{ phone: COLLAB_PHONE }] });
+
+  const primeira = await bodyOf(
+    await handleIntegrationMessagesRequest(
+      post("/external-send-message", body, { clientKey: CLIENT_KEY }),
+      deps,
+    ),
+  );
+  assert(primeira.delivered === 1, `primeira chamada deveria entregar: ${JSON.stringify(primeira)}`);
+
+  const segunda = await bodyOf(
+    await handleIntegrationMessagesRequest(
+      post("/external-send-message", body, { clientKey: CLIENT_KEY }),
+      deps,
+    ),
+  );
+  assert(segunda.duplicate === 1, `replay deveria ser duplicate: ${JSON.stringify(segunda)}`);
+  assert(segunda.delivered === 0, "replay nao pode entregar de novo");
+  assert(delivered.length === 1, `despacho duplicado: ${delivered.length}`);
+  const enqueues = rpcCalls.filter((call) => call.fn.startsWith("enqueue_integration_"));
+  assert(enqueues.length === 1, `fila tocada ${enqueues.length} vezes`);
+});
+
+Deno.test("project/audience: dry_run valida os destinatarios sem enfileirar", async () => {
+  const { deps, delivered, rpcCalls } = makeHarness({
+    mode: "client-key",
+    collaborators: { [COLLAB_EMAIL]: COLLAB_PHONE },
+  });
+  const body = await bodyOf(
+    await handleIntegrationMessagesRequest(
+      post(
+        "/external-send-message",
+        projectBody({ dry_run: true, recipients: [{ email: COLLAB_EMAIL }, { email: "semnumero@promobrindes.com.br" }] }),
+        { clientKey: CLIENT_KEY },
+      ),
+      deps,
+    ),
+  );
+  assert(body.dry_run === true, "dry_run precisa voltar na resposta");
+  const results = body.results as Record<string, unknown>[];
+  assert(results.some((row) => row.status === "dry_run"), `destinatario valido deveria ser dry_run: ${JSON.stringify(results)}`);
+  assert(results.some((row) => row.status === "failed"), "destinatario invalido continua failed");
+  assert(delivered.length === 0, "dry_run nao despacha");
+  assert(!rpcCalls.some((call) => call.fn === "integration_begin_request"), "dry_run nao abre pedido");
+});
+
+Deno.test("project/audience: x-cron-secret autentica como o segredo unico antigo", async () => {
+  const { deps, delivered } = makeHarness({
+    mode: "legacy",
+    collaborators: { [COLLAB_EMAIL]: COLLAB_PHONE },
+  });
+  const res = await handleIntegrationMessagesRequest(
+    new Request(
+      "https://zapp.example.com/functions/v1/integration-messages/external-send-message",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-cron-secret": KEY },
+        body: JSON.stringify(projectBody({ project: "legacy-bearer" })),
+      },
+    ),
+    deps,
+  );
+  assert(res.status === 200, `x-cron-secret deveria autorizar, veio ${res.status}`);
+  assert((await bodyOf(res)).delivered === 1, "mensagem nao enfileirada");
+  assert(delivered.length === 1, "despacho esperado");
+});
+
+Deno.test("project/audience: action list devolve os grupos do Zapp", async () => {
+  const { deps } = makeHarness({ mode: "client-key" });
+  const res = await handleIntegrationMessagesRequest(
+    new Request(
+      "https://zapp.example.com/functions/v1/integration-messages/external-send-message",
+      { method: "GET", headers: { "x-zapp-key": CLIENT_KEY } },
+    ),
+    deps,
+  );
+  const body = await bodyOf(res);
+  assert(res.status === 200, `list deveria responder 200, veio ${res.status}`);
+  assert(body.count === 1, `count errado: ${JSON.stringify(body)}`);
+  const groups = body.groups as Record<string, unknown>[];
+  assert(groups[0].name === "TI Promo", "nome do grupo perdido");
+});
+
+Deno.test("project/audience: sync_collaborators nao e responsabilidade da porta de envio", async () => {
+  const { deps } = makeHarness({ mode: "client-key" });
+  const res = await handleIntegrationMessagesRequest(
+    post("/external-send-message", projectBody({ action: "sync_collaborators" }), { clientKey: CLIENT_KEY }),
+    deps,
+  );
+  assert(res.status === 501, `acao fora de escopo deveria ser 501, veio ${res.status}`);
+  assert(codeOf(await bodyOf(res)) === "action_not_implemented", "codigo errado");
+});
