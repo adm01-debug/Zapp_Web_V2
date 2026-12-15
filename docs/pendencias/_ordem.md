@@ -10,6 +10,12 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 > descreve lacuna real (F86 e TC-79: `notify_team_mentions` não existe em produção, autocomplete não
 > persiste o `profile_id`).
 
+> **Sincronização 18/12/2026:** 16 cards cujo veredito de outro agente havia ficado fora da
+> `main` foram recuperados da branch de origem (o card traz o `- **Estado**:` conferido e a
+> evidência no corpo; a `main` carregava o estado antigo da auditoria de 11/10). A coluna de estado
+> desta lista foi realinhada a esses cards. Recuperados: I-378, L-10, I-1265, I-1266, I-1267, I-382,
+> IA-069, X183, FASE1 e L6/L7/L9/L11/L20/L25/L30.
+
 1. [DASH-083](<cadeia-de-execua-a-o-dos-relata-rios-dash083.md>) — Cadeia de execução dos relatórios · **P0** · ✅ JÁ PRONTO
 2. [WA-00](<fazer-atender-ligaa-a-o-whatsapp-com-a-udio-no-s-wa00.md>) — Fazer/atender ligação WhatsApp com áudio no sistema · **P0** · NAO_INICIADO
 3. [WA-A](<caminho-a-a-meta-calling-api-recomendado-waa.md>) — Caminho A — Meta Calling API (recomendado) · **P0** · NAO_INICIADO
@@ -1021,16 +1027,16 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 1006. [HAND-GO](<gaps-go-sem-ux-ativa-com-501-expla-cito-handgo.md>) — "Gaps GO sem UX ativa, com 501 explícito" · **P3** · DIVERGENTE
 1007. [M-E07](<pola-tica-de-merge-enforce-admins-me07.md>) — Política de merge / enforce_admins · **P3** · DIVERGENTE
 1008. [E08](<pola-tica-de-merge-enforce-admins-e08.md>) — Política de merge / enforce_admins · **P3** · DIVERGENTE
-1009. [L-10](<distribuia-a-o-automa-tica-por-user-settings-rou-l10.md>) — Distribuição automática por user_settings (round-robin/aleatório/menor carga, timeout) · **P3** · ✅
+1009. [L-10](<distribuia-a-o-automa-tica-por-user-settings-rou-l10.md>) — Distribuição automática por user_settings (round-robin/aleatório/menor carga, timeout) · **P3** · ✅ ENTREGUE
 1010. [L-16](<internacionalizaa-a-o-pt-en-es-l16.md>) — Internacionalização PT/EN/ES · **P3** · DIVERGENTE
 1011. [L-21](<carrinho-de-compras-e-mensagem-de-pagamento-pix--l21.md>) — Carrinho de compras e mensagem de pagamento PIX no chat · **P3** · DIVERGENTE
 1012. [L-22](<avatar-gerado-por-ia-l22.md>) — Avatar gerado por IA · **P3** · DIVERGENTE
 1013. [L-23](<versionamento-de-registros-hista-rico-de-versa-e-l23.md>) — Versionamento de registros (histórico de versões) · **P3** · DIVERGENTE
-1014. [I-1265](<reaa-a-o-cross-team-no-team-chat-i1265.md>) — Reação cross-team no Team Chat · **P3** · ✅
-1015. [I-1266](<get-team-messages-page-quebrada-recursa-o-tcm-se-i1266.md>) — get_team_messages_page quebrada / recursão tcm_select_own · **P3** · ✅
-1016. [I-1267](<guards-multiplix-fail-open-i1267.md>) — Guards Multiplix fail-open · **P3** · ✅
-1017. [I-382](<status-por-fase-do-plano-talk-x-100-i382.md>) — Status por fase do plano Talk X 100 · **P3** · ✅
-1018. [I-378](<auto-delete-de-branch-pa-s-merge-i378.md>) — Auto-delete de branch pós-merge · **P3** · ✅
+1014. [I-1265](<reaa-a-o-cross-team-no-team-chat-i1265.md>) — Reação cross-team no Team Chat · **P3** · ✅ ENTREGUE
+1015. [I-1266](<get-team-messages-page-quebrada-recursa-o-tcm-se-i1266.md>) — get_team_messages_page quebrada / recursão tcm_select_own · **P3** · ✅ ENTREGUE
+1016. [I-1267](<guards-multiplix-fail-open-i1267.md>) — Guards Multiplix fail-open · **P3** · ✅ ENTREGUE
+1017. [I-382](<status-por-fase-do-plano-talk-x-100-i382.md>) — Status por fase do plano Talk X 100 · **P3** · ✅ OBSOLETO
+1018. [I-378](<auto-delete-de-branch-pa-s-merge-i378.md>) — Auto-delete de branch pós-merge · **P3** · ✅ ENTREGUE
 1019. [X191](<checklist-suporte-especialista-va-deos-x191.md>) — Checklist, suporte, especialista, vídeos · **P3** · BLOQUEADO
 1020. [X200](<release-e-encerramento-x200.md>) — Release e encerramento · **P3** · BLOQUEADO · depende: X198, X199
 1021. [F100](<handoff-aceite-f100.md>) — Handoff + aceite · **P3** · BLOQUEADO
