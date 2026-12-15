@@ -108,3 +108,7 @@ com estado de espera e erro preso no menu.
 <!-- origem 3844 --> - **Falta**: Lease de posse
 <!-- origem 3970 --> - **Em andamento**: PR #3840 + PR #3883 + PR #3947 (trata deste item; conferir o estado antes de refazer)
 <!-- origem 4080 -->   Furo: a posse só nasce de ação explícita (assumir, transferir, "Pausar o robô"); humano que responde sem assumir, em conversa sem `assigned_to`, não pausa o bot (`supabase/functions/_shared/evolution-webhook-messages.ts:885` só barra por `assigned_to`; `docs/audits/funcionalidades-pendentes-2026-11-28/03-ia.md:104`). Coberto pelas PRs abertas #3900 (“fix(ia): bot pausa quando atendente responde conversa sem posse”) e #3896 (mesmo fix, segunda tentativa); ambas MERGEABLE e BLOCKED por CI herdada em 13/12/2026 — não abrir outra por cima. Testes não reexecutados.
+<lote1> - **Estado**: PARCIAL (reverificado em 09/12/2026)
+<lote1>   Furo: a posse só nasce de ação explícita (assumir, transferir, "Pausar o robô"); humano que responde sem assumir, em conversa sem `assigned_to`, não pausa o bot (`supabase/functions/_shared/evolution-webhook-messages.ts:885` só barra por `assigned_to`; `docs/audits/funcionalidades-pendentes-2026-11-28/03-ia.md:104`). Coberto pelas PRs abertas #3900 (“fix(ia): bot pausa quando atendente responde conversa sem posse”) e #3896 (mesmo fix, segunda tentativa); ambas MERGEABLE e BLOCKED por CI herdada em 13/12/2026 — não abrir outra por cima. Testes não reexecutados.
+<lote1> - **Existe hoje** (evidência da auditoria): Nada
+<lote1> - **Falta**: Lease de posse
