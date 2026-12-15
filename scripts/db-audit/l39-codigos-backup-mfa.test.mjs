@@ -117,12 +117,6 @@ before(() => {
 
 after(() => {
   docker(['rm', '-f', '-v', CONTAINER]);
-  // O `remove` do docker-shim apaga o banco, mas no CI o psql do teste chegou a
-  // falhar com "role \"authenticated\" does not exist" nos testes seguintes ao A
-  // da PR #4002: um initdb ainda em andamento no CLUSTER compartilhado segura a
-  // conclusao do `rm`. Uma consulta depois da limpeza espera o servidor terminar
-  // de responder; no banco ja removido ela falha em silencio sem mascarar nada.
-  psql('SELECT count(*) FROM pg_roles');
 });
 
 // O `pg_isready` responde durante o initdb, no socket temporario que o proprio
@@ -133,18 +127,10 @@ function dormir(ms) {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 }
 
-// O `docker exec` sai 0 mas o servidor ainda esta em initdb: no CI o script de
-// entrada da imagem roda uma segunda instancia que fica de pe no socket Unix e
-// e derrubada logo depois. "SELECT 1" responde nesse intervalo e o psql seguinte
-// morre com "connection to server on socket ... failed" -- foi assim que o teste
-// A falhou na PR #4002, com o log mostrando esse psql imediatamente apos o
-// IA-118 passar. Ler o catalogo do usuario resolve so quando o initdb terminou
-// de criar o cluster de verdade; exigir duas respostas seguidas cobre o reinicio.
 function iniciarBanco() {
   let pronto = 0;
   for (let i = 0; i < 90 && pronto < 2; i += 1) {
-    const r = psql('SELECT count(*) FROM pg_roles');
-    if (r.status === 0 && /^\d+$/.test(r.stdout.trim())) pronto += 1;
+    if (psql('SELECT 1').status === 0) pronto += 1;
     else { pronto = 0; dormir(1000); }
   }
   assert.ok(pronto >= 2, 'postgres descartavel nao ficou pronto de forma estavel');
