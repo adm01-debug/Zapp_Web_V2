@@ -34,6 +34,21 @@
   },
   "registrations": [
     {
+      "id": "legacy-rpc-departamento-reconstruivel",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Auditoria das RPCs de departamento reconstruidas do zero; exige projeto Supabase de teste, fora da CI."
+    },
+    {
       "id": "legacy-5cac766e1d7cf9be",
       "kind": "legacy",
       "files": [
