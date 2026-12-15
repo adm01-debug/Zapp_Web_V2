@@ -27,6 +27,7 @@
 import { assert, assertEquals, assertNotEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { handleWhatsappWebhook } from "./index.ts";
 import { limparDedupe } from "../_shared/pode-fechar.ts";
+import { verifyHmacSignature } from "../_shared/hmac-validation.ts";
 
 Deno.test("verificação GET da Meta aceita só o token correto e devolve o challenge", async () => {
   await withEnv({ WHATSAPP_VERIFY_TOKEN: "token-de-teste" }, async () => {
@@ -124,6 +125,8 @@ interface ConfigDb {
   channelConnections: LinhaChannelConnection[];
   messages: LinhaMensagem[];
   rpcStatus?: number;
+  /** Forca o POST em `outbox_events` a falhar (dead-letter tem de aparecer). */
+  outboxStatus?: number;
 }
 
 const eqParam = (u: URL, key: string): string | null => {
@@ -200,6 +203,15 @@ function installFakeDb(config: ConfigDb) {
         message_id: "c0ffee00-0000-4000-8000-000000000002",
         outcome: "inserted",
       }]));
+    }
+
+    if (u.pathname === "/rest/v1/outbox_events" && method === "POST") {
+      const status = config.outboxStatus ?? 201;
+      return Promise.resolve(status >= 400 ? json({ message: "outbox recusou" }, status) : json([], 201));
+    }
+
+    if (u.pathname === "/rest/v1/webhook_failures" && method === "POST") {
+      return Promise.resolve(json([], 201));
     }
 
     return Promise.resolve(json({ error: "rota nao stubada" }, 599));
@@ -579,37 +591,56 @@ Deno.test("(i) contato sem profile.name (ou sem profile) não descarta o lote: a
 // ---------------------------------------------------------------------------
 const ENV_PODE_FECHAR = {
   ...ENV,
-  CHAMPIONS_PODE_FECHAR_URL: "https://champions.local/pode-fechar",
-  CHAMPIONS_PODE_FECHAR_SECRET: "segredo-do-aviso",
+  EVENTOS_HMAC_SECRET: "segredo-do-canal-de-eventos",
 };
 
-const avisosDeFormalizacao = (calls: Chamada[]) =>
-  calls.filter((c) => c.method === "POST" && c.path === "/pode-fechar");
+const eventosNaOutbox = (calls: Chamada[]) =>
+  calls.filter((c) => c.method === "POST" && c.path === "/rest/v1/outbox_events");
 
-Deno.test("(j) 'pode fechar' avisa o dono da formalizacao e ainda responde 200 se o aviso falhar", async () => {
+const falhasRegistradas = (calls: Chamada[]) =>
+  calls.filter((c) => c.method === "POST" && c.path === "/rest/v1/webhook_failures");
+
+Deno.test("(j) 'pode fechar' emite o evento assinado na outbox e responde 200 mesmo se a outbox falhar", async () => {
   await withEnv(ENV_PODE_FECHAR, async () => {
     limparDedupe();
     const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [] });
     try {
       const envelope = envelopeInbound().replace("oi, tudo bem?", "pode fechar");
       const res = await handleWhatsappWebhook(await postAssinado(envelope));
-      // O stub devolve 599 para a rota do Champions: mesmo assim a Meta recebe 200,
-      // porque a mensagem ja foi ingerida e o aviso e pos-processamento.
       assertEquals(res.status, 200);
       assertEquals((await res.json() as { ingested: number }).ingested, 1);
 
-      const avisos = avisosDeFormalizacao(db.calls);
-      assertEquals(avisos.length, 1, `esperava 1 aviso, vieram ${avisos.length}`);
-      const corpo = avisos[0].body as Record<string, unknown>;
-      assertEquals(corpo.evento, "venda.pode_fechar.v1");
-      assertEquals(corpo.telefone, "5511987654321");
-      assertEquals(corpo.nome, "Maria Silva");
-      assertEquals(corpo.texto, "pode fechar");
-      assertEquals(corpo.externalId, "wamid.INBOUND-1");
-      assertEquals(corpo.connectionId, CONN_ID);
-      assert(typeof corpo.recebidoEm === "string" && corpo.recebidoEm.length > 0);
+      const eventos = eventosNaOutbox(db.calls);
+      assertEquals(eventos.length, 1, `esperava 1 evento na outbox, vieram ${eventos.length}`);
+      const linha = eventos[0].body as Record<string, unknown>;
+      assertEquals(linha.origem, "whatsapp-webhook");
+      assertEquals(linha.tipo, "cliente.sinalizou_fechamento");
+      assertEquals(linha.algoritmo, "sha256");
+      assertEquals(String(linha.event_id).length, 36);
+      assertEquals(/^[0-9a-f]{64}$/.test(String(linha.assinatura)), true, "assinatura tem de ser hex de 64");
 
-      // O aviso e adicional: a ingestao continua sendo a unica escrita obrigatoria.
+      const payload = linha.payload as { corpo: string; gatilho: string };
+      assertEquals(payload.gatilho, "pode_fechar");
+      const corpo = JSON.parse(payload.corpo) as Record<string, unknown>;
+      assertEquals(corpo.tipo, "cliente.sinalizou_fechamento");
+      assertEquals(corpo.versao, 1);
+      assertEquals(corpo.origem, "whatsapp-webhook");
+      assertEquals(corpo.evento_id, linha.event_id);
+      const dados = corpo.dados as Record<string, unknown>;
+      assertEquals(dados.telefone, "5511987654321");
+      assertEquals(dados.nome, "Maria Silva");
+      assertEquals(dados.texto, "pode fechar");
+      assertEquals(dados.external_id, "wamid.INBOUND-1");
+      assertEquals(dados.connection_id, CONN_ID);
+
+      // A assinatura cobre os bytes canonicos guardados em `payload.corpo`.
+      assertEquals(
+        await verifyHmacSignature(payload.corpo, String(linha.assinatura), "segredo-do-canal-de-eventos"),
+        true,
+      );
+
+      // Nothing e enviado ao cliente e nada e formalizado: a ingestao continua sendo
+      // a unica escrita obrigatoria.
       assertEquals(rpcCalls(db.calls).length, 1);
     } finally {
       db.restore();
@@ -617,7 +648,30 @@ Deno.test("(j) 'pode fechar' avisa o dono da formalizacao e ainda responde 200 s
   });
 });
 
-Deno.test("(k) negacao explicita do cliente nao avisa ninguem", async () => {
+Deno.test("(j2) outbox fora do ar vira dead-letter visivel, sem 5xx para a Meta", async () => {
+  await withEnv(ENV_PODE_FECHAR, async () => {
+    limparDedupe();
+    const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [], outboxStatus: 500 });
+    try {
+      const envelope = envelopeInbound().replace("oi, tudo bem?", "pode fechar");
+      const res = await handleWhatsappWebhook(await postAssinado(envelope));
+      assertEquals(res.status, 200, "a Meta nao pode reentregar o lote por falha de pos-processamento");
+
+      const falhas = falhasRegistradas(db.calls);
+      assertEquals(falhas.length, 1, `esperava 1 dead-letter, vieram ${falhas.length}`);
+      const falha = falhas[0].body as Record<string, unknown>;
+      assertEquals(falha.endpoint, "pode-fechar");
+      assertEquals(falha.event_type, "cliente.sinalizou_fechamento");
+      assertEquals(falha.resolved, false);
+      assertEquals(String(falha.error_message).includes("HTTP 500"), true);
+      assertEquals(typeof falha.payload_sha256, "string");
+    } finally {
+      db.restore();
+    }
+  });
+});
+
+Deno.test("(k) negacao explicita do cliente nao emite evento", async () => {
   await withEnv(ENV_PODE_FECHAR, async () => {
     limparDedupe();
     const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [] });
@@ -625,7 +679,23 @@ Deno.test("(k) negacao explicita do cliente nao avisa ninguem", async () => {
       const envelope = envelopeInbound().replace("oi, tudo bem?", "nao pode fechar ainda");
       const res = await handleWhatsappWebhook(await postAssinado(envelope));
       assertEquals(res.status, 200);
-      assertEquals(avisosDeFormalizacao(db.calls).length, 0);
+      assertEquals(eventosNaOutbox(db.calls).length, 0);
+      assertEquals(falhasRegistradas(db.calls).length, 0);
+    } finally {
+      db.restore();
+    }
+  });
+});
+
+Deno.test("(k2) 'pode fechar a conta' fecha ticket, nao pedido ? nenhum evento", async () => {
+  await withEnv(ENV_PODE_FECHAR, async () => {
+    limparDedupe();
+    const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [] });
+    try {
+      const envelope = envelopeInbound().replace("oi, tudo bem?", "pode fechar a conta");
+      const res = await handleWhatsappWebhook(await postAssinado(envelope));
+      assertEquals(res.status, 200);
+      assertEquals(eventosNaOutbox(db.calls).length, 0);
     } finally {
       db.restore();
     }

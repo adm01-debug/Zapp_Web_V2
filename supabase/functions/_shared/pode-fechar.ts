@@ -81,6 +81,11 @@ const CONTEXTOS_NAO_VENDA: ReadonlyArray<RegExp> = [
   /\bfecha (a|o) (conta|chamado|ticket|atendimento|suporte|caso|protocolo)\b/,
 ];
 
+/** Objeto imediatamente depois do verbo: se nao for venda, o gatilho nao vale. */
+const OBJETOS_NAO_VENDA: ReadonlyArray<RegExp> = [
+  /^(a|o|essa|esse|este|esta|as|os) (conta|chamado|ticket|atendimento|suporte|caso|protocolo)\b/,
+];
+
 /** Minusculas, sem acento, sem pontuacao e com espaco simples. */
 export function normalizarTexto(texto: string): string {
   return texto
@@ -108,7 +113,11 @@ export function detectarPodeFechar(texto: string | null | undefined): string | n
     if (contexto.test(normalizado)) return null;
   }
   for (const gatilho of GATILHOS) {
-    if (gatilho.padrao.test(normalizado)) return gatilho.nome;
+    const achado = gatilho.padrao.exec(normalizado);
+    if (!achado) continue;
+    const resto = normalizado.slice(achado.index + achado[0].length).trim();
+    if (OBJETOS_NAO_VENDA.some((objeto) => objeto.test(resto))) return null;
+    return gatilho.nome;
   }
   return null;
 }
