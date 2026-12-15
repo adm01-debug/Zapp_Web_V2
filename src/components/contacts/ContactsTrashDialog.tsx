@@ -36,21 +36,14 @@ function excluidoHa(deletedAt: string): string {
  *
  * Antes disso o único caminho de volta de um contato excluído era SQL manual
  * (`restore_contact` tinha zero ocorrências no código). Aqui ficam as duas ações
- * do desenho de retenção: restaurar (mesma permissão de quem excluiu) e apagar
- * de vez (só admin/supervisor, só depois dos 30 dias). O prazo exibido vem do
- * servidor — a tela nunca recalcula a data de expurgo.
+ * do desenho de retenção: restaurar (mesma permissão de quem excluiu) e nada mais.
+ * O dono decidiu guardar tudo: não existe expurgo, então não há botão de apagar
+ * de vez nem prazo na tela — o contato excluído fica guardado para sempre.
  */
 export function ContactsTrashDialog({ open, onOpenChange, onChanged }: ContactsTrashDialogProps) {
   const [busca, setBusca] = useState('');
-  const [confirmacao, setConfirmacao] = useState<ContactTrashRow | null>(null);
-  const { isSupervisor } = useUserRole();
   const { rows, isLoading, isError, refetch } = useContactsTrash(busca);
-  const { restaurar, expurgar } = useContactsTrashActions(onChanged);
-
-  const expurgaveis = useMemo(
-    () => rows.filter((row) => classificarPrazo(row.days_left) === 'Expurgavel').length,
-    [rows],
-  );
+  const { restaurar } = useContactsTrashActions(onChanged);
 
   const aoRestaurar = (row: ContactTrashRow) => {
     restaurar.mutate([row.id], {
@@ -59,20 +52,7 @@ export function ContactsTrashDialog({ open, onOpenChange, onChanged }: ContactsT
     });
   };
 
-  const aoExpurgar = () => {
-    if (!confirmacao) return;
-    const alvo = confirmacao;
-    expurgar.mutate([alvo.id], {
-      onSuccess: () => {
-        toast.success(`${alvo.name} foi apagado de vez.`);
-        setConfirmacao(null);
-      },
-      onError: (erro) => {
-        toast.error(mensagemDeErro(erro));
-        setConfirmacao(null);
-      },
-    });
-  };
+  const aoExpurgarRemovido = null;
 
   return (
     <>
