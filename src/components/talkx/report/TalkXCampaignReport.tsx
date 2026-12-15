@@ -117,7 +117,6 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
   const timeZone = campaign.schedule_timezone || DEFAULT_TIMEZONE;
   const [granularity, setGranularity] = useState<TalkXReportGranularity>('day');
   const [heatmapMetric, setHeatmapMetric] = useState<TalkXReportHeatmapMetric>('replied');
-  const [pdfLoading, setPdfLoading] = useState(false);
   const [segmentId, setSegmentId] = useState<string | null>(null);
   const { canDownload } = useDownloadPermission();
   const { enviar: enviarRelatorioPorEmail, isSending: emailSending } = useTalkXReportEmail();
@@ -258,24 +257,9 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
   const handleGranularity = useCallback((next: TalkXReportGranularity) => setGranularity(next), []);
   const handleMetric = useCallback((next: TalkXReportHeatmapMetric) => setHeatmapMetric(next), []);
 
-  const handleCsvExport = useCallback(() => {
-    const blob = buildTalkXCampaignCsvBlob(campaign, kpis, recipients);
-    downloadFileWithPermission(blob, `relatorio-${campaign.id}.csv`, { canDownload });
-  }, [campaign, kpis, recipients, canDownload]);
-
-  const handlePdfExport = useCallback(async () => {
-    if (pdfLoading) return;
-    setPdfLoading(true);
-    try {
-      const blob = await buildTalkXCampaignPdfBlob(campaign, kpis);
-      downloadFileWithPermission(blob, `relatorio-${campaign.id}.pdf`, { canDownload });
-    } catch {
-      toast.error('Não foi possível gerar o PDF. Tente novamente.');
-    } finally {
-      setPdfLoading(false);
-    }
-  }, [campaign, kpis, canDownload, pdfLoading]);
-
+  // Audit ZAPP-23: os botoes CSV/PDF sairam. A lista de resultados nao pode ser
+  // exportada para fora do sistema (regra "proibido exportar"), nem pelo gate
+  // can_download: o dado fica na tela.
   const boundaryQuery: TalkXQueryLike = {
     isLoading: reportQuery.isLoading,
     isFetching: reportQuery.isFetching,
