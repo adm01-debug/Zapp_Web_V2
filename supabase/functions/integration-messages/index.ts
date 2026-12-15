@@ -21,10 +21,12 @@
  * tempo constante. Sem o secret a edge responde 401 - nunca abre por falta de
  * configuracao.
  *
- * Sem ledger nesta entrega: `client_message_id` e validado e correlacionado nos
- * logs, mas a deduplicacao persistente exige tabela propria (DDL), que fica
- * para a proxima PR. Ate la, um retry do chamador pode duplicar a mensagem - o
- * Lalamove ja evita reenvio cego das ambiguidades.
+ * Idempotencia: o chamador manda `Idempotency-Key` (header) ou
+ * `client_message_id`/`request_id` no corpo. A chave e guardada junto do
+ * `message_id` do provedor por 10 minutos; retentativa com a mesma chave
+ * devolve o MESMO `message_id` com `idempotent: true` e nao reenvia no
+ * WhatsApp. O cache e em memoria do isolate (sem DDL) e cobre o retry do
+ * chamador; a deduplicacao duravel em tabela e da camada de auditoria (#4017).
  */
 
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
@@ -58,6 +60,89 @@ const MAX_BODY_BYTES = 12 * 1024 * 1024; // 12 MB: print de trajeto cabe
 const MAX_TEXT = 4096;
 const MAX_CAPTION = 1024;
 const GROUP_JID = /^\d{10,25}@g\.us$/;
+const MAX_IDEMPOTENCY_KEY = 200;
+/** Janela de deduplicacao: retry do chamador vem em segundos/minutos. */
+export const IDEMPOTENCY_TTL_MS = 10 * 60 * 1000;
+const MAX_IDEMPOTENCY_ENTRIES = 2000;
+
+/** Resposta ja produzida para uma chave de idempotencia. */
+export interface IdempotentReply {
+  status: number;
+  body: Record<string, unknown>;
+}
+
+export interface IdempotencyStore {
+  get: (key: string) => IdempotentReply | undefined;
+  set: (key: string, reply: IdempotentReply) => void;
+}
+
+/**
+ * Cache de idempotencia do isolate: `Map` com TTL e sem infra. Nao sobrevive a
+ * troca de isolate; a deduplicacao duravel (tabela) e da #4017.
+ */
+export function createIdempotencyStore(
+  now: () => number = () => Date.now(),
+): IdempotencyStore {
+  const entries = new Map<
+    string,
+    { expiresAt: number; reply: IdempotentReply }
+  >();
+  return {
+    get(key) {
+      const hit = entries.get(key);
+      if (!hit) return undefined;
+      if (hit.expiresAt <= now()) {
+        entries.delete(key);
+        return undefined;
+      }
+      return hit.reply;
+    },
+    set(key, reply) {
+      const at = now();
+      if (entries.size >= MAX_IDEMPOTENCY_ENTRIES) {
+        for (const [k, v] of entries) {
+          if (v.expiresAt <= at) entries.delete(k);
+        }
+        const oldest = entries.keys().next();
+        if (!oldest.done) entries.delete(oldest.value);
+      }
+      entries.set(key, { expiresAt: at + IDEMPOTENCY_TTL_MS, reply });
+    },
+  };
+}
+
+/** Store do isolate: usado quando `deps.idempotencyStore` nao e injetado. */
+const defaultIdempotencyStore = createIdempotencyStore();
+
+/**
+ * Chave de idempotencia: header `Idempotency-Key` (padrao de mercado) ou
+ * `client_message_id`/`request_id` do corpo. Sem chave nao ha deduplicacao.
+ */
+export function idempotencyKey(
+  req: Request,
+  body: Record<string, unknown>,
+): string | null {
+  const header = req.headers.get("Idempotency-Key") ??
+    req.headers.get("idempotency-key") ?? "";
+  const fromBody = typeof body.client_message_id === "string"
+    ? body.client_message_id
+    : typeof body.request_id === "string"
+    ? body.request_id
+    : "";
+  const raw = header.trim() || fromBody.trim();
+  return raw ? raw.slice(0, MAX_IDEMPOTENCY_KEY) : null;
+}
+
+function replayIfSeen(
+  store: IdempotencyStore,
+  cacheKey: string,
+  req: Request,
+): Response | null {
+  const seen = store.get(cacheKey);
+  if (!seen) return null;
+  console.log("[integration-messages] retentativa reconhecida: nao reenviado");
+  return jsonResponse({ ...seen.body, idempotent: true }, seen.status, req);
+}
 
 export interface ConnectionRow {
   instance_id: string | null;
@@ -94,6 +179,7 @@ export interface EdgeDeps {
   integrationKey: string | null;
   defaultInstance: string | null;
   instanceTokenOverride?: string | null;
+  idempotencyStore?: IdempotencyStore;
   now?: () => Date;
 }
 
@@ -209,9 +295,9 @@ async function sendToProvider(
   path: string,
   payload: Record<string, unknown>,
 ): Promise<Response> {
-  const token = deps.instanceTokenOverride !== undefined
-    ? deps.instanceTokenOverride
-    : await resolveInstanceToken(deps.client, instance);
+  // Sem override (undefined ou null) o token vem da conexao via RPC.
+  const token = deps.instanceTokenOverride ??
+    await resolveInstanceToken(deps.client, instance);
   return await evoFetch(
     deps.evolutionUrl as string,
     deps.evolutionKey as string,
@@ -240,6 +326,14 @@ async function handleSendText(req: Request, deps: EdgeDeps): Promise<Response> {
 
   const destination = parseDestination(body.number);
   if (!destination) return fail("invalid_number", 400, req);
+
+  const store = deps.idempotencyStore ?? defaultIdempotencyStore;
+  const cacheKey = idempotencyKey(req, body);
+  const cacheSlot = cacheKey ? `send-text:${cacheKey}` : null;
+  if (cacheSlot) {
+    const replay = replayIfSeen(store, cacheSlot, req);
+    if (replay) return replay;
+  }
 
   const text = typeof body.text === "string" ? body.text : "";
   if (!text.trim() || text.length > MAX_TEXT) {
@@ -277,11 +371,9 @@ async function handleSendText(req: Request, deps: EdgeDeps): Promise<Response> {
       String(body.client_message_id ?? "-")
     } id=${messageId ?? "-"}`,
   );
-  return jsonResponse(
-    { message_id: messageId ?? "", status: "queued", idempotent: false },
-    202,
-    req,
-  );
+  const reply = { message_id: messageId ?? "", status: "queued" };
+  if (cacheSlot) store.set(cacheSlot, { status: 202, body: reply });
+  return jsonResponse({ ...reply, idempotent: false }, 202, req);
 }
 
 async function handleSendMedia(
@@ -293,6 +385,14 @@ async function handleSendMedia(
 
   const destination = parseDestination(body.number);
   if (!destination) return fail("invalid_number", 400, req);
+
+  const store = deps.idempotencyStore ?? defaultIdempotencyStore;
+  const cacheKey = idempotencyKey(req, body);
+  const cacheSlot = cacheKey ? `send-media:${cacheKey}` : null;
+  if (cacheSlot) {
+    const replay = replayIfSeen(store, cacheSlot, req);
+    if (replay) return replay;
+  }
 
   const media = typeof body.media === "string" ? body.media : "";
   const mimetype = typeof body.mimetype === "string" ? body.mimetype : "";
@@ -338,11 +438,9 @@ async function handleSendMedia(
       String(body.client_message_id ?? "-")
     } id=${messageId ?? "-"}`,
   );
-  return jsonResponse(
-    { message_id: messageId ?? "", status: "queued", idempotent: false },
-    202,
-    req,
-  );
+  const reply = { message_id: messageId ?? "", status: "queued" };
+  if (cacheSlot) store.set(cacheSlot, { status: 202, body: reply });
+  return jsonResponse({ ...reply, idempotent: false }, 202, req);
 }
 
 async function handleHealth(req: Request, deps: EdgeDeps): Promise<Response> {

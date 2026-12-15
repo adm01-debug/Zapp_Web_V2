@@ -20,9 +20,13 @@ info:
     comparada em tempo constante. Sem o secret configurado a edge responde 401 -
     nunca abre por falta de configuracao.
 
-    Sem ledger nesta versao: `client_message_id` e correlacionado nos logs, mas a
-    deduplicacao persistente exige tabela propria e fica para a proxima entrega.
-    Um retry do chamador pode duplicar a mensagem.
+    Idempotencia: o chamador manda `Idempotency-Key` (header) ou
+    `client_message_id`/`request_id` no corpo. A chave e guardada com o
+    `message_id` do provedor por 10 minutos; retentativa com a mesma chave
+    devolve o MESMO `message_id` com `idempotent: true` e nao reenvia no
+    WhatsApp. A janela e por tipo de rota (`send-text` e `send-media` tem
+    caches separados). A deduplicacao duravel em tabela e da camada de
+    auditoria (#4017); ate la o cache vive no isolate da edge.
 
     Codigos de erro estao estaveis: o cliente mapeia codigo -> acao
     (`invalid_number`/`instance_unavailable` -> fallback imediato,
@@ -42,6 +46,8 @@ paths:
       tags: [mensagens]
       summary: Envia texto para um colaborador ou para um grupo de trabalho
       operationId: sendText
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
@@ -107,6 +113,8 @@ paths:
       tags: [mensagens]
       summary: Envia imagem (base64) para colaborador ou grupo
       operationId: sendMedia
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
@@ -188,6 +196,15 @@ components:
       type: http
       scheme: bearer
       description: Secret `ZAPP_INTEGRATION_API_KEY` do projeto Supabase do Zapp.
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema:
+        type: string
+        maxLength: 200
+      description: 'Chave de idempotencia do envio. Equivale a `client_message_id`/`request_id` do corpo; o header vence quando os dois vem. Repetir a mesma chave em 10 minutos devolve o mesmo `message_id` com `idempotent: true` e nao reenvia.'
   schemas:
     SendTextRequest:
       type: object
@@ -206,7 +223,7 @@ components:
           description: Conexao desejada. Ausente usa a primeira conexao `connected`.
         client_message_id:
           type: string
-          description: Chave de idempotencia do chamador (correlacionada nos logs).
+          description: 'Chave de idempotencia do chamador. Repetir a mesma chave em 10 minutos devolve o mesmo `message_id` com `idempotent: true`, sem reenviar no WhatsApp.'
         correlation:
           type: string
           description: Liga a mensagem ao evento de origem.
@@ -235,6 +252,7 @@ components:
           type: string
         client_message_id:
           type: string
+          description: 'Chave de idempotencia do chamador. Repetir a mesma chave em 10 minutos devolve o mesmo `message_id` com `idempotent: true`, sem reenviar no WhatsApp. A chave de `send-media` nao colide com a de `send-text`.'
         correlation:
           type: string
         expires_at:
@@ -252,7 +270,7 @@ components:
           const: queued
         idempotent:
           type: boolean
-          description: Sempre `false` nesta versao (sem ledger).
+          description: '`false` no primeiro envio; `true` quando a chave ja foi usada dentro da janela e a mensagem NAO foi reenviada.'
     Health:
       type: object
       required: [connection, pending, provider]
