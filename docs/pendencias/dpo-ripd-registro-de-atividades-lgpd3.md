@@ -1,6 +1,6 @@
 # LGPD-3 — DPO, RIPD, registro de atividades
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: BLOQUEADO (12/12/2026 — decisão do dono)
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.8 LGPD, backup, observabilidade e segurança operacional
 
@@ -38,3 +38,9 @@ dono
 
 - Processos e docs
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação 12/12/2026
+
+Item documental e jurídico: nomear DPO, escrever RIPD e registro de atividades (art. 37 LGPD). `docs/LGPD-RETENTION-POLICY.md:350` ainda traz DPO "[A definir]".
+
+**Falta**: o dono indicar quem é o DPO. Sem esse nome não há como fechar RIPD nem registro de atividades.
