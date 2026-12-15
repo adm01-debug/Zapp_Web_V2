@@ -5,8 +5,10 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { Button } from '@/components/ui/button';
 import { useSLAMetrics, type PeriodFilter } from '@/hooks/sla/useSLAMetrics';
 import { useSLAHistory } from '@/hooks/sla/useSLAHistory';
+import { useSLAByQueue } from '@/hooks/sla/useSLAByQueue';
 import { DashboardKpiCard, type KpiDelta } from './overview/DashboardKpiCard';
 import { SLAAgentTable } from './sla/SLAAgentTable';
+import { SLAByQueueTable } from './sla/SLAByQueueTable';
 import { SLASummaryCard } from './sla/SLASummaryCard';
 import { SLAConfigTable } from './sla/SLAConfigTable';
 import { SLOLatencyCard } from './sla/SLOLatencyCard';
@@ -25,6 +27,8 @@ export function SLAMetricsDashboard() {
   const [period, setPeriod] = useState<PeriodFilter>('week');
   const { data, loading } = useSLAMetrics(period);
   const { data: history } = useSLAHistory('30d');
+  // DASH-022 (eixo fila): a RPC por ator já devolve a fila do fato; aqui ela vira tabela.
+  const { data: filas, loading: filasLoading } = useSLAByQueue(period);
   const queryClient = useQueryClient();
 
   // Nunca 100% sem amostra: sem 1ª resposta avaliada a taxa não existe (o hook expõe `hasSample`).
@@ -123,7 +127,10 @@ export function SLAMetricsDashboard() {
           />
         </div>
         <div className="grid grid-cols-1 xl:grid-cols-[2fr_1fr] gap-4">
-          <SLAAgentTable agents={agents} />
+          <div className="space-y-4">
+            <SLAAgentTable agents={agents} />
+            <SLAByQueueTable rows={filas} loading={filasLoading} />
+          </div>
           <div className="space-y-4">
             <SLASummaryCard
               periodFilter={period}
