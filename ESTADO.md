@@ -54,21 +54,21 @@ partir do código e falha quando:
 | `ai-usage-outbox-drain` | C | `supabase/migrations/20261103223000_ai_usage_outbox_drain_cron.sql:64` · `supabase/config.toml:108` |
 | `cliente-respondeu-despachar` | C | `supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql:248` · `supabase/config.toml:130` |
 | `approve-password-reset` | A | `src/components/security/PasswordResetRequestsPanel.tsx:32` · `src/components/security/PasswordResetRequestsPanel.tsx:51` · `src/hooks/security/usePasswordResetRequests.ts:51` · `src/hooks/security/usePasswordResetRequests.ts:72` |
-| `auth-login` | A | `src/lib/serverLogin.ts:129` · `supabase/config.toml:42` |
+| `auth-login` | A | `src/lib/serverLogin.ts:129` · `supabase/config.toml:49` |
 | `auto-close-conversations` | C | `supabase/migrations/20261130150000_auto_close_conversations_cron.sql:74` |
 | `automation-suggest-reply` | A | `src/hooks/chat/useAutomationSuggestions.ts:192` |
 | `batch-fetch-avatars` | A | `src/hooks/chat/useNewConversation.ts:157` · `src/hooks/chat/useNewConversation.ts:165` · `src/hooks/inbox/useInboxBulkActions.ts:323` · `supabase/migrations/20260828200100_cron_avatars_refresh_hourly.sql:11` · `supabase/migrations/20260902000200_fix_cron_avatars_refresh_key.sql:10` · `supabase/migrations/20260930250000_reschedule_cron_secrets_l5.sql:74` · `supabase/migrations/20260930390000_endurece_l5_contrato_e_jobs.sql:130` · `supabase/migrations/20260930430000_cron_sem_dml_direto_v2.sql:161` · `supabase/config.toml:26` |
 | `chatbot-l1` | A | `src/components/settings/ChatbotL1Config.tsx:235` · `supabase/functions/_shared/evolution-webhook-messages.ts:642` |
 | `classify-audio-meme` | A | `src/components/settings/media-library/AIGenerateDialog.tsx:59` · `src/hooks/communication/useAudioMemes.ts:250` |
 | `classify-emoji` | A | `src/hooks/integrations/useCustomEmojis.ts:142` |
-| `classify-sticker` | A | `src/components/inbox/chat/MessageBubble.tsx:329` · `src/hooks/sticker-picker/useStickerPicker.ts:148` · `supabase/functions/_shared/evolution-webhook-messages.ts:1598` |
+| `classify-sticker` | A | `src/components/inbox/chat/MessageBubble.tsx:329` · `src/hooks/sticker-picker/useStickerPicker.ts:148` · `supabase/functions/_shared/evolution-webhook-messages.ts:1615` |
 | `cleanup-rate-limit-logs` | A | `src/hooks/security/useLimpezaSeguranca.ts:67` |
 | `connection-health-check` | A | `src/components/connections/ConnectionsView.tsx:136` · `src/components/diagnostics/ConnectionHealthPanel.tsx:95` · `src/components/monitoring/hooks/useMonitoringActions.ts:18` · `supabase/migrations/20260924100800_schedule_connection_health_check_cron.sql:16` · `supabase/migrations/20260930250000_reschedule_cron_secrets_l5.sql:56` · `supabase/migrations/20260930390000_endurece_l5_contrato_e_jobs.sql:87` · `supabase/migrations/20260930430000_cron_sem_dml_direto_v2.sql:116` · `supabase/config.toml:23` |
 | `copilot-live` | E | — sem chamador no repositório — |
 | `create-user` | A | `src/components/admin/useAdminData.ts:496` |
-| `crm-integration` | A | `src/lib/crmIntegration.ts:20` · `supabase/migrations/20261016011302_crm_sync_outbox_cron.sql:34` · `supabase/config.toml:65` |
+| `crm-integration` | A | `src/lib/crmIntegration.ts:20` · `supabase/migrations/20261016011302_crm_sync_outbox_cron.sql:34` · `supabase/config.toml:72` |
 | `csat-dispatch` | C | `supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql:264` |
-| `csp-report` | D | `supabase/config.toml:68` |
+| `csp-report` | D | `supabase/config.toml:75` |
 | `detect-new-device` | A | `src/lib/avisoDispositivo.ts:117` |
 | `elevenlabs-agent-token` | E | — sem chamador no repositório — |
 | `elevenlabs-dialogue` | A | `src/components/voice/ElevenLabsDialogue.tsx:63` |
@@ -106,12 +106,12 @@ partir do código e falha quando:
 | `multiplix-dispatch` | A | `src/hooks/integrations/useMultiplixDispatches.ts:134` |
 | `multiplix-send` | A | `src/hooks/integrations/useMultiplixDispatches.ts:413` · `supabase/migrations/20260927320000_multiplix_cron_scheduler.sql:63` · `supabase/migrations/20260929610000_multiplix_cron_window_and_limits.sql:149` |
 | `multiplix-voices` | E | — sem chamador no repositório — |
-| `promogifts-catalog` | A | `src/hooks/integrations/useCatalogQuickSearch.ts:12` · `src/hooks/integrations/useExternalCatalog.ts:182` · `supabase/config.toml:47` |
-| `public-api` | D | `supabase/config.toml:38` |
+| `promogifts-catalog` | A | `src/hooks/integrations/useCatalogQuickSearch.ts:12` · `src/hooks/integrations/useExternalCatalog.ts:182` · `supabase/config.toml:54` |
+| `public-api` | D | `supabase/config.toml:45` |
 | `recover-corrupted-audios` | A | `src/hooks/admin/useReparoAudios.ts:150` |
 | `recover-message-media` | A | `src/hooks/inbox/useRecuperarMidia.ts:81` |
 | `revoke-auth-sessions` | A | `src/components/admin/ForceLogoutButton.tsx:40` · `src/hooks/ui/useDeviceDetection.ts:134` · `src/hooks/ui/useDeviceDetection.ts:165` · `src/hooks/ui/useDeviceDetection.ts:176` · `src/pages/ResetPassword.tsx:168` |
-| `searchbox-budget-alert` | C | `supabase/migrations/20261002601230_searchbox_budget_alert_cron.sql:70` · `supabase/migrations/20261006235031_searchbox_budget_alert_email_ledger.sql:82` · `supabase/config.toml:78` |
+| `searchbox-budget-alert` | C | `supabase/migrations/20261002601230_searchbox_budget_alert_cron.sql:70` · `supabase/migrations/20261006235031_searchbox_budget_alert_email_ledger.sql:82` · `supabase/config.toml:85` |
 | `send-email` | E | — sem chamador no repositório — |
 | `send-rate-limit-alert` | E | — sem chamador no repositório — |
 | `send-scheduled-report` | A | `src/hooks/chat/useScheduledReports.ts:150` |
