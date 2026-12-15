@@ -1765,6 +1765,7 @@ jobs:
           testes=(
             scripts/db-audit/contacts-stats-series-rpc.test.sh
             scripts/db-audit/ct086-contact-trash.test.sh
+            scripts/db-audit/ct086-lixeira-contatos.test.sh
             scripts/db-audit/conversation-closures-reopen-same-day.test.sh
             scripts/db-audit/crisis-room-snapshot.test.sh
             scripts/db-audit/cron-remocao-vacuum-messages.test.sh
