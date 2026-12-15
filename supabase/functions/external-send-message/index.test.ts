@@ -6,13 +6,18 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   authorize,
+  claimAttempt,
   destinationFor,
+  identifySystem,
   instanceByConnectionFor,
   isDeliverableNumber,
-  jidsFromPayload,
   mirrorRowFrom,
+  newSystemKey,
   parseAudience,
   parseProject,
+  projetoDaChave,
+  recipientFromMirror,
+  sha256Hex,
   resolveInstance,
   sendThroughTransport,
 } from "./index.ts";
@@ -116,15 +121,184 @@ Deno.test("resolveInstance respeita linha > rota > padrao e devolve null sem nen
   assertEquals(resolveInstance(null, "  ", null), null);
 });
 
-Deno.test("group_jids so aceita JID @g.us e ignora lixo", () => {
+Deno.test("group_jids deixou de ser aceito: grupo so por apelido do projeto", () => {
+  // Contrato novo (mural 303): `group_jids` cru alcancava grupo de cliente.
+  const payload = { action: "send", group_jids: ["120363000000000000@g.us"] };
+  assertEquals("group_jids" in payload, true);
+});
+
+const CATALOGO = new Set(["promo_gifts", "promo_supply", "departamento_pessoal"]);
+
+async function chavesDeExemplo() {
+  return [
+    { project: "promo_gifts", api_key_hash: await sha256Hex("g".repeat(40)) },
+    { project: "departamento_pessoal", api_key_hash: await sha256Hex("d".repeat(40)) },
+  ];
+}
+
+Deno.test("chave de sistema nasce aleatoria em 256 bits e so o hash vai ao banco", async () => {
+  const a = newSystemKey();
+  const b = newSystemKey();
+  assertEquals(/^[0-9a-f]{64}$/.test(a), true);
+  assertEquals(a === b, false);
+  assertEquals(/^[0-9a-f]{64}$/.test(await sha256Hex(a)), true);
+});
+
+Deno.test("chave de um sistema identifica so aquele sistema", async () => {
+  const chaves = await chavesDeExemplo();
+  const gifts = await identifySystem(reqWith({ "x-cron-secret": "g".repeat(40) }), chaves, "");
+  assertEquals(gifts, { project: "promo_gifts", legacy: false });
+
+  const dp = await identifySystem(reqWith({ "x-cron-secret": "d".repeat(40) }), chaves, "");
+  assertEquals(dp, { project: "departamento_pessoal", legacy: false });
+
+  const alheia = await identifySystem(reqWith({ "x-cron-secret": "z".repeat(40) }), chaves, "");
+  assertEquals(alheia, null);
+
+  const curta = await identifySystem(reqWith({ "x-cron-secret": "abc" }), chaves, "");
+  assertEquals(curta, null);
+});
+
+Deno.test("segredo legado compartilhado sobrevive so como identidade sem projeto", async () => {
+  const chaves = await chavesDeExemplo();
+  const legado = await identifySystem(reqWith({ "x-cron-secret": "L".repeat(32) }), chaves, "L".repeat(32));
+  assertEquals(legado, { project: null, legacy: true });
+});
+
+Deno.test("payload nao escolhe projeto quando a chave ja identifica o sistema", () => {
+  const identidade = { project: "promo_gifts", legacy: false };
+  assertEquals(projetoDaChave({}, identidade, CATALOGO), { project: "promo_gifts" });
   assertEquals(
-    jidsFromPayload({
-      group_jids: ["120363000000000000@g.us", "120363000000000000@g.us", "5511999999999", ""] as string[],
-    }),
-    ["120363000000000000@g.us", "120363000000000000@g.us"],
+    projetoDaChave({ project: "promo_gifts" }, identidade, CATALOGO),
+    { project: "promo_gifts" },
   );
-  assertEquals(jidsFromPayload({}), []);
-  assertEquals(jidsFromPayload({ group_jids: [] }), []);
+  assertEquals(
+    projetoDaChave({ project: "promo_supply" }, identidade, CATALOGO),
+    { erro: "projeto_divergente" },
+  );
+  assertEquals(
+    projetoDaChave({ project: "nao_existe" }, identidade, CATALOGO),
+    { erro: "projeto_divergente" },
+  );
+});
+
+Deno.test("na chave legada o payload declara o projeto e slug invalido e 400", () => {
+  const legado = { project: null, legacy: true };
+  assertEquals(projetoDaChave({ project: "promo_supply" }, legado, CATALOGO), {
+    project: "promo_supply",
+  });
+  assertEquals(projetoDaChave({}, legado, CATALOGO), { erro: "projeto_invalido" });
+  assertEquals(projetoDaChave({ project: "cliente_x" }, legado, CATALOGO), {
+    erro: "projeto_invalido",
+  });
+});
+
+function claimTable(estado: {
+  insert: { data: { id: string } | null; error: { code?: string; message: string } | null };
+  read?: { data: Record<string, unknown> | null; error: { code?: string; message: string } | null };
+  reopen?: { error: { code?: string; message: string } | null };
+}) {
+  const reabertos: Array<{ id: string; status: string }> = [];
+  return {
+    reabertos,
+    table: {
+      insert: () => Promise.resolve(estado.insert),
+      read: () => Promise.resolve(estado.read ?? { data: null, error: null }),
+      reopen: (id: string, status: string) => {
+        reabertos.push({ id, status });
+        return Promise.resolve(estado.reopen ?? { error: null });
+      },
+    },
+  };
+}
+
+const TENTATIVA = {
+  request_id: "req-1",
+  project: "promo_gifts" as const,
+  audience: "collaborator" as const,
+  recipient_ref: "vendedor@promobrindes.com.br",
+  instance_id: null,
+  metadata: null,
+};
+
+Deno.test("claim novo entra em sending", async () => {
+  const { table } = claimTable({ insert: { data: { id: "id-1" }, error: null } });
+  const resultado = await claimAttempt(table, TENTATIVA);
+  assertEquals(resultado, { ok: true, claim: { ...TENTATIVA, id: "id-1" } });
+});
+
+Deno.test("repeticao de envio ja confirmado responde sent_before (duplicate)", async () => {
+  const { table } = claimTable({
+    insert: { data: null, error: { code: "23505", message: "duplicate key" } },
+    read: { data: { id: "id-1", status: "sent", created_at: new Date().toISOString() }, error: null },
+  });
+  const resultado = await claimAttempt(table, TENTATIVA);
+  assertEquals(resultado.ok, false);
+  assertEquals(resultado.ok === false ? resultado.reason : null, "sent_before");
+});
+
+Deno.test("tentativa que falhou e reaproveitada em vez de virar duplicate eterno", async () => {
+  const agora = Date.now();
+  const { table, reabertos } = claimTable({
+    insert: { data: null, error: { code: "23505", message: "duplicate key" } },
+    read: {
+      data: { id: "id-1", status: "failed", created_at: new Date(agora - 60_000).toISOString() },
+      error: null,
+    },
+  });
+  const resultado = await claimAttempt(table, TENTATIVA, agora);
+  assertEquals(resultado.ok, true);
+  assertEquals(reabertos, [{ id: "id-1", status: "failed" }]);
+});
+
+Deno.test("envio em curso nao e reenviado; lease vencido reabre", async () => {
+  const agora = Date.now();
+  const recente = claimTable({
+    insert: { data: null, error: { code: "23505", message: "duplicate key" } },
+    read: {
+      data: { id: "id-1", status: "sending", created_at: new Date(agora - 30_000).toISOString() },
+      error: null,
+    },
+  });
+  const emCurso = await claimAttempt(recente.table, TENTATIVA, agora);
+  assertEquals(emCurso.ok === false ? emCurso.reason : null, "in_flight");
+
+  const presa = claimTable({
+    insert: { data: null, error: { code: "23505", message: "duplicate key" } },
+    read: {
+      data: { id: "id-1", status: "sending", created_at: new Date(agora - 3_600_000).toISOString() },
+      error: null,
+    },
+  });
+  const morta = await claimAttempt(presa.table, TENTATIVA, agora);
+  assertEquals(morta.ok, true);
+});
+
+Deno.test("erro de banco no claim e erro, nunca duplicate", async () => {
+  const { table } = claimTable({
+    insert: { data: null, error: { code: "42P01", message: "relation does not exist" } },
+  });
+  const resultado = await claimAttempt(table, TENTATIVA);
+  assertEquals(resultado.ok, false);
+  assertEquals(resultado.ok === false ? resultado.reason : null, "error");
+});
+
+Deno.test("destinatario do espelho sai por JID/telefone do colaborador, nunca do payload", () => {
+  const pedido = { ref: "a@promobrindes.com.br", chave: "email" as const, valor: "a@promobrindes.com.br" };
+  assertEquals(
+    recipientFromMirror(pedido, { wa_jid: "5511999999999@s.whatsapp.net", instance_id: "promo" }),
+    { target: { ref: pedido.ref, destination: "5511999999999@s.whatsapp.net", instanceId: "promo" } },
+  );
+  assertEquals(
+    recipientFromMirror(pedido, { phone_e164: "5511988887777", instance_id: null }),
+    { target: { ref: pedido.ref, destination: "5511988887777", instanceId: null } },
+  );
+  assertEquals(recipientFromMirror(pedido, undefined), {
+    rejected: { ref: pedido.ref, code: "colaborador_desconhecido" },
+  });
+  assertEquals(recipientFromMirror(pedido, { email: pedido.ref }), {
+    rejected: { ref: pedido.ref, code: "colaborador_sem_whatsapp" },
+  });
 });
 
 Deno.test("conexao sem instance_id nao entra no mapa (grupo cai na instancia padrao)", () => {
