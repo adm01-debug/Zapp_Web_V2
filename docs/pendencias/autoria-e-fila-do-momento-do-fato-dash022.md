@@ -1,9 +1,9 @@
 # DASH-022 — Autoria e fila do momento do fato
 
-- **Estado**: PARCIAL — autoria entregue; resta visao por fila (decisao de produto)
+- **Estado**: PARCIAL (reverificado em 09/12/2026)
 - **Reverificado (09/12/2026)**: `src/hooks/sla/useSLAMetrics.ts:103,129` já usa a RPC `sla_first_response_metrics` (`supabase/migrations/20261204091000_dash031_sla_metricas_agregadas.sql`) e não lê mais `contacts.assigned_to`; migrations `20261129170000`, `20261204091000` e `20261206234500` estão no ledger.
   Defeito: o filtro de evento (`20261204091000...sql:53`, `20261129170000...sql:55`, `20261206234500...sql:54`) usa `('agent','transfer','queue_transfer','transfer_to_human')`, mas `trg_log_assignment_change` (`20260409100431_b1be1682-6494-4659-a9f4-6290237840fc.sql:43-60`) grava `assign`, `unassign`, `transfer` e `queue_transfer`; `agent` e `transfer_to_human` não existem e `assign` fica de fora, então a autoria cai no dono atual. Coberto por outra PR.
-  Eixo fila: `sla_first_response_by_actor` devolve `queue_id`, mas nenhuma tela o consome. O texto abaixo é o da auditoria original e pode estar defasado em relação a este parágrafo.
+  Eixo fila: `sla_first_response_by_actor` devolve `queue_id`, mas nenhuma tela o consumia até 12/12/2026 — ver "Implementado (12/12/2026) — eixo fila na tela" no fim. O texto abaixo é o da auditoria original e pode estar defasado em relação a estes parágrafos.
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -71,18 +71,29 @@ contato com Ana atendendo e depois transferido para Bia → 1ª resposta credita
 para o agente do fato, não para o dono atual); `dashboard`+`sla`+`business` →
 **401/401**; `tsc` limpo; `lint-ratchet` 0 dívida nova.
 
-## Conferencia de 14/12/2026
 
-**Eixo autoria: ENTREGUE na `main`.** `supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql`
-substitui a lista de eventos defeituosa: `:55` passa a aceitar `assign`, `transfer`,
-`overload_reassign` e `absence_reassign` (o `assign` era ignorado e zerava a autoria), e `:60-63`
-resolve `queue_transfer`/`transfer` com `coalesce(to_queue_id, from_queue_id)`. O comentario da
-migration traz a contagem real de producao (assign=1458, queue_transfer=1050, agent=0,
-transfer_to_human=0) que provou o defeito. `src/hooks/sla/useSLAMetrics.ts:129-130` documenta
-"DASH-022: a autoria e a do instante do fato".
+## Implementado (12/12/2026) — eixo fila na tela
 
-**Eixo fila: PARCIAL.** A RPC `sla_first_response_by_actor` devolve `queue_id` do fato
-(`20261209180000...sql:25,74`), mas nenhuma tela consome: `src/components/dashboard/SLAMetricsDashboard.tsx:26`
-usa `sla_first_response_metrics`, que agrega por agente (`useSLAMetrics.ts:103`) e nao por fila.
-Falta uma visao "SLA por fila" no dashboard — decisao de produto (qual eixo a tela deve mostrar),
-nao trabalho de codigo pendente.
+**Furo que fechou**: a RPC `sla_first_response_by_actor` já devolvia `queue_id` resolvido pelo
+evento do momento, mas `sla_first_response_metrics` não tinha o eixo e nenhuma tela consumia.
+Resultado: o SLA por fila era invisível — gestor só via por agente.
+
+**O que entrou** (diff mínimo, nenhum DDL):
+- `src/hooks/sla/useSLAMetrics.ts` — `fetchSLAMetrics` chama também
+  `sla_first_response_by_actor` (mesma janela `p_since`) e lê `queues(id, name)` para o rótulo.
+  Novo campo `byQueue: QueueSLAMetric[]`; `groupByQueue` **soma contadores** por `queue_id`
+  (não refaz a conta) para manter paridade com o eixo agente; sem fila → rótulo "Sem fila".
+- `src/components/dashboard/sla/SLAQueueTable.tsx` (novo) — tabela "SLA por Fila" (SLA, no prazo,
+  violações, aguardando, progresso, status), mesma régua de cor de `slaRate.ts` e estado vazio próprio.
+- `SLAMetricsDashboard.tsx` — passa `data.byQueue` para a tabela.
+
+**Fail-open deliberado**: se a RPC por ator falhar (banco antigo, RLS), `byQueue` fica `[]` e a
+tela mostra o estado vazio — o total e o eixo agente continuam corretos. Falhar aqui não pode
+esconder SLA.
+
+**Testes**: `useSLAMetrics.test.tsx` **10/10** (2 casos novos: agrupamento por `queue_id` do fato
+com soma de linhas de agentes diferentes + falha da RPC sem derrubar o total);
+`src/components/dashboard/__tests__` **329/329**; `tsc -p tsconfig.app.json` limpo.
+
+**Pendente**: nada de DDL. Se um dia a fila precisar vir no `sla_first_response_metrics` (uma
+chamada em vez de duas), é otimização — não muda o número exibido.

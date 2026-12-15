@@ -7,6 +7,7 @@ import { useSLAMetrics, type PeriodFilter } from '@/hooks/sla/useSLAMetrics';
 import { useSLAHistory } from '@/hooks/sla/useSLAHistory';
 import { DashboardKpiCard, type KpiDelta } from './overview/DashboardKpiCard';
 import { SLAAgentTable } from './sla/SLAAgentTable';
+import { SLAQueueTable } from './sla/SLAQueueTable';
 import { SLASummaryCard } from './sla/SLASummaryCard';
 import { SLAConfigTable } from './sla/SLAConfigTable';
 import { SLOLatencyCard } from './sla/SLOLatencyCard';
@@ -35,6 +36,7 @@ export function SLAMetricsDashboard() {
   const pending = data?.overall.firstResponse.pending ?? 0;
   const total = data?.overall.totalConversations ?? 0;
   const agents = data?.byAgent ?? [];
+  const queues = data?.byQueue ?? [];
 
   const sparklines = useMemo(() => {
     const days = history?.dailyData ?? [];
@@ -124,6 +126,7 @@ export function SLAMetricsDashboard() {
         </div>
         <div className="grid grid-cols-1 xl:grid-cols-[2fr_1fr] gap-4">
           <SLAAgentTable agents={agents} />
+          <SLAQueueTable queues={queues} />
           <div className="space-y-4">
             <SLASummaryCard
               periodFilter={period}
