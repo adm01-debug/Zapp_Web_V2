@@ -92,6 +92,7 @@ BEGIN
         updated_at      = now()
   RETURNING la.attempt_count, la.locked_until
   INTO v_new_count, v_locked_until;
+
   IF v_locked_until IS NULL AND v_new_count >= v_max_attempts THEN
     v_locked_until := now() + (
       POWER(2, LEAST(v_new_count - v_max_attempts, 10))::INTEGER * INTERVAL '1 minute'
@@ -138,13 +139,6 @@ BEGIN
 END;
 $function$;
 
-  RETURN QUERY SELECT
-    (v_locked_until IS NOT NULL AND v_locked_until > now()),
-    v_locked_until,
-    v_new_count;
-END;
-$function$;
-
 
 -- (6) admin_unlock_login: zera o contador SEM apagar a linha da trilha.
 -- Contrato, autorizacao e auditoria iguais aos da 20261016005650; muda so o
@@ -169,22 +163,21 @@ BEGIN
     RAISE EXCEPTION 'invalid_email' USING ERRCODE = '22023';
   END IF;
 
-  UPDATE public.login_attempts la
-     SET cleared_at     = now(),
-         cleared_reason = 'admin_unlock',
-         attempt_count  = 0,
-         updated_at     = now()
-   WHERE la.email = v_email
-  RETURNING la.id, la.attempt_count, la.locked_until
-  INTO v_attempt_id, v_attempts, v_locked_until;
+  SELECT la.id, la.attempt_count, la.locked_until
+    INTO v_attempt_id, v_attempts, v_locked_until
+    FROM public.login_attempts la
+   WHERE la.email = v_email;
 
   IF NOT FOUND THEN
     RETURN;
   END IF;
 
   UPDATE public.login_attempts
-     SET locked_until = NULL,
-         updated_at   = now()
+     SET cleared_at     = now(),
+         cleared_reason = 'admin_unlock',
+         locked_until   = NULL,
+         attempt_count  = 0,
+         updated_at     = now()
    WHERE id = v_attempt_id;
 
   INSERT INTO public.audit_logs (user_id, action, entity_type, entity_id, details)
@@ -208,7 +201,7 @@ $$;
 REVOKE EXECUTE ON FUNCTION public.admin_unlock_login(text) FROM PUBLIC, anon;
 GRANT  EXECUTE ON FUNCTION public.admin_unlock_login(text) TO authenticated;
 
--- (7) retencao de 90 dias: carimba o vencimento, nao apaga (decicao do dono)
+-- (7) retencao de 90 dias: carimba o vencimento, nao apaga (decisao do dono)
 SELECT cron.unschedule(jobid)
   FROM cron.job
  WHERE jobname = 'login-attempts-retention-90d';
