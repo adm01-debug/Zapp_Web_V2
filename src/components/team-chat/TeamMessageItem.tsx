@@ -58,7 +58,10 @@ export const TeamMessageItem = memo(function TeamMessageItem({
   onSaveEdit, onCancelEdit, setEditText, onToggleReaction,
 }: Props) {
   const [showDeleteAlert, setShowDeleteAlert] = useState(false);
-  const hasMedia = !!(msg.media_url || (msg.media_bucket && msg.media_path));
+  // ZAPP-21: mensagem apagada continua na conversa como "Mensagem apagada" ? sem texto,
+  // sem midia e sem edicao; a linha e o conteudo ficam no banco para auditoria.
+  const isDeleted = !!msg.deleted_at;
+  const hasMedia = !isDeleted && !!(msg.media_url || (msg.media_bucket && msg.media_path));
   const cleanText = msg.content?.replace(/\[.*?\]/g, '').replace(/https?:\/\/\S+/g, '').trim();
   const DEFAULT_CAPTIONS = ['🎨 Figurinha', '🎵 Áudio meme', '😀 Emoji', '🎤 Mensagem de áudio'];
   const hasReactions = reactions.length > 0;
@@ -169,16 +172,21 @@ export const TeamMessageItem = memo(function TeamMessageItem({
                       </div>
                     )}
                     {hasMedia && <MediaContent msg={msg} />}
-                    {msg.content && (!hasMedia || msg.media_type === 'document') && (
+                    {isDeleted && (
+                      <div className="text-sm leading-relaxed italic opacity-80 flex items-center gap-1.5">
+                        <Trash2 className="w-3.5 h-3.5" aria-hidden /> Mensagem apagada
+                      </div>
+                    )}
+                    {!isDeleted && msg.content && (!hasMedia || msg.media_type === 'document') && (
                       <div className="text-sm leading-relaxed whitespace-pre-wrap break-words">
                         <MarkdownPreview text={msg.content} className="inline" />
                       </div>
                     )}
-                    {msg.content && hasMedia && msg.media_type !== 'document' && !DEFAULT_CAPTIONS.includes(msg.content) && (
+                    {!isDeleted && msg.content && hasMedia && msg.media_type !== 'document' && !DEFAULT_CAPTIONS.includes(msg.content) && (
                       <p className="text-sm leading-relaxed whitespace-pre-wrap break-words mt-1">{msg.content}</p>
                     )}
                     <div className={cn('flex items-center gap-1 mt-1', isMine ? 'justify-end' : 'justify-between')}>
-                      {cleanText && (
+                      {cleanText && !isDeleted && (
                         <button
                           onClick={onTtsToggle}
                           className={cn(
@@ -199,7 +207,7 @@ export const TeamMessageItem = memo(function TeamMessageItem({
                       )}
                       <div className="flex items-center gap-1">
                         <span className={cn('text-3xs tabular-nums opacity-70 font-medium', isMine ? 'text-primary-foreground' : 'text-muted-foreground')}>
-                          {formatTime(msg.created_at)}{msg.is_edited && ' · editado'}
+                          {formatTime(msg.created_at)}{msg.is_edited && !isDeleted && ' · editado'}
                         </span>
                         {isMine && displayStatus && tickLabel && (
                           <span
@@ -224,7 +232,7 @@ export const TeamMessageItem = memo(function TeamMessageItem({
                       </div>
                     </div>
 
-                    {onToggleReaction && (
+                    {onToggleReaction && !isDeleted && (
                       <div className={cn('absolute -bottom-3 left-2 right-2 flex', isMine ? 'justify-end' : 'justify-start')}>
                         <TeamReactionBar reactions={reactions} onToggle={onToggleReaction} isMine={isMine} />
                       </div>
@@ -239,17 +247,17 @@ export const TeamMessageItem = memo(function TeamMessageItem({
           <ContextMenuItem onClick={onReply} className="gap-2">
             <Reply className="w-3.5 h-3.5" aria-hidden /> Responder
           </ContextMenuItem>
-          {msg.content && (
+          {!isDeleted && msg.content && (
             <ContextMenuItem onClick={onCopy} className="gap-2">
               <Copy className="w-3.5 h-3.5" aria-hidden /> Copiar
             </ContextMenuItem>
           )}
-          {cleanText && (
+          {!isDeleted && cleanText && (
             <ContextMenuItem onClick={onTtsToggle} className="gap-2">
               <Volume2 className="w-3.5 h-3.5" aria-hidden /> {ttsIsPlaying ? 'Parar' : 'Ouvir'}
             </ContextMenuItem>
           )}
-          {isMine && !isEditing && (
+          {isMine && !isEditing && !isDeleted && (
             <>
               <ContextMenuSeparator />
               {!hasMedia && (
@@ -271,9 +279,10 @@ export const TeamMessageItem = memo(function TeamMessageItem({
       <AlertDialog open={showDeleteAlert} onOpenChange={setShowDeleteAlert}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Excluir mensagem?</AlertDialogTitle>
+            <AlertDialogTitle>Apagar mensagem?</AlertDialogTitle>
             <AlertDialogDescription>
-              Esta ação não pode ser desfeita. A mensagem será removida permanentemente.
+              A mensagem fica marcada como &quot;Mensagem apagada&quot; para os participantes desta
+              conversa. O conteúdo não desaparece do histórico.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -282,7 +291,7 @@ export const TeamMessageItem = memo(function TeamMessageItem({
               onClick={() => { onDelete(); setShowDeleteAlert(false); }}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Excluir
+              Apagar
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
