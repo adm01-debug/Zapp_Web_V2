@@ -1,6 +1,7 @@
 # SL-084 — Testes do módulo
 
 - **Estado**: PARCIAL
+- **Em andamento**: PR #3878 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 

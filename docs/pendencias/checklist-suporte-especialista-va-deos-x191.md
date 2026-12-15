@@ -63,3 +63,7 @@ N40 + gravação dos vídeos
   quebra a tela).
 - `TalkXHelp.tsx` (diálogo antigo, fora do ciclo de vida desde a X189) foi mantido
   e passou a usar o mesmo fetcher ? a tela roteada é quem entrega o recurso.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: BLOQUEADO
+<!-- origem 3844 --> - **Falta**: Tudo

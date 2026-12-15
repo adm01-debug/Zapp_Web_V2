@@ -1,6 +1,6 @@
 # IA-073 — Proteger números/condições
 
-- **Estado**: ✅ IMPLEMENTADO e publicado (conferido em 01/12/2026: `ai-enhance-message` v673 em produção importa `_shared/preservar-numeros.ts`)
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO e publicado (conferido em 01/12/2026: `ai-enhance-message` v673 em produção importa `_shared/preservar-numeros.ts`)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -77,3 +77,10 @@ Falhas herdadas (idênticas com e sem esta mudança, conferido por `git stash`):
 Casos travados no teste: preço trocado é acusado e o aviso cita o valor; prazo que
 sumiu ("5 dias" → "em breve") reprova; data alterada (12/03 → 12/04) reprova; `12/03`
 é lido como data, não como "12" e "03"; acrescentar "18h" não reprova mas é reportado.
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO e publicado (conferido em 01/12/2026: `ai-enhance-message` v673 em produção importa `_shared/preservar-numeros.ts`)
