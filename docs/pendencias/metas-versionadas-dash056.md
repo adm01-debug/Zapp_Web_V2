@@ -1,6 +1,6 @@
 # DASH-056 — Metas versionadas
 
-- **Estado**: ✅ IMPLEMENTADO (verificado em 2026-12-09)
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO (verificado em 2026-12-09)
 - **Prioridade**: P3
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -49,3 +49,9 @@ teste `useGoalsDashboard.vigencia.test.tsx`); o histórico tem tela (`GoalsHisto
 `useGoalsHistory.ts`). `goal_target_at(uuid, timestamptz)` é a forma unitária da mesma regra, mantida no banco sem
 chamador: a variante em lote atende o dashboard sem N consultas.
 
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO (verificado em 2026-12-09)

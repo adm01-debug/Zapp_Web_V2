@@ -43,3 +43,6 @@ flag
 
 A busca global ja cobre CRM. `src/components/inbox/useGlobalSearchData.ts:293` devolve resultados `type: 'contact'` (tabela `contacts`, com tags) e `:302-330` devolve `type: 'crm'` via RPC externa `search_contacts_advanced`, deduplicando por telefone e resolvendo o vinculo local em `crm_contact_links`. O `CommandPalette` continua so navegacao por desenho: ele e o command-K de views, nao a busca de dados.
 Nenhuma linha de codigo alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO

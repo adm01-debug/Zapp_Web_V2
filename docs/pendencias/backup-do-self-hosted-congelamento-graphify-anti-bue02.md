@@ -1,6 +1,6 @@
 # BU-E02 — Backup do self-hosted, congelamento, graphify antigo
 
-- **Estado**: JÁ PRONTO
+- **Estado**: ENTREGUE — JÁ PRONTO
 - **Prioridade**: P3
 - **Anexo**: 07 · **Seção**: 3.4 Plano de Banco Único (201) — trilha "banco único" Singu
 
@@ -38,3 +38,10 @@ Nenhuma registrada.
 
 - —
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado JA PRONTO e campo Falta sem lacuna. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: JÁ PRONTO
