@@ -1,6 +1,7 @@
 # IA-074 — Conferir promessas antes de sugerir
 
-- **Estado**: PARCIAL (reverificado 12/12/2026)
+- **Estado**: NÃO IMPLEMENTADO
+- **Em andamento**: PR #3842 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
