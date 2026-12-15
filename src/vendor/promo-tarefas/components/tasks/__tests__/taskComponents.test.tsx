@@ -27,6 +27,7 @@ import { TasksBoardMode } from '../board/TasksBoardMode';
 import { TasksFilterBar } from '../shared/TasksFilterBar';
 import type { BucketsByDue } from '../../../hooks/tasks/workItemAggregates';
 import type { WorkItem, WorkItemStatus } from '../../../hooks/tasks/workItem.types';
+import type { ColunaConfig } from '../../../hooks/tasks/colunasPorTime';
 
 /** O `onDragEnd` que o quadro registrou (preenchido pelo mock do dnd). */
 const dnd = vi.hoisted(() => ({
@@ -188,7 +189,7 @@ describe('Tarefas — componentes dos três modos', () => {
       destination: { droppableId: 'doing', index: 2 },
     });
 
-    expect(onMove).toHaveBeenCalledWith(alvo, 'doing', { index: 2 });
+    expect(onMove).toHaveBeenCalledWith(alvo, 'doing', { index: 2, coluna_id: 'doing' });
     cleanup();
   });
 
@@ -226,7 +227,55 @@ describe('Tarefas — componentes dos três modos', () => {
 
     // O Quadro repassa o índice JÁ traduzido (2 = entre A e B na coluna completa),
     // que é o que o hook usa para persistir a ordem real.
-    expect(onMove).toHaveBeenCalledWith(x, 'todo', { index: 2 });
+    expect(onMove).toHaveBeenCalledWith(x, 'todo', { index: 2, coluna_id: 'todo' });
+    cleanup();
+  });
+
+  it('A-02: quadro com 7 colunas próprias (2 "Fazendo") mostra todas em ordem e move entre as duas sem mudar o status', () => {
+    const COLUNAS_TIME: ColunaConfig[] = [
+      { id: 'col-backlog',      quadro_id: 'q1', nome: 'Backlog',       status: 'backlog',   posicao: 0, limite_cartoes: null, ativo: true },
+      { id: 'col-a-fazer',      quadro_id: 'q1', nome: 'A fazer',       status: 'todo',      posicao: 1, limite_cartoes: null, ativo: true },
+      { id: 'col-gravacao',     quadro_id: 'q1', nome: 'Em gravação',   status: 'doing',     posicao: 2, limite_cartoes: null, ativo: true },
+      { id: 'col-conferencia',  quadro_id: 'q1', nome: 'Conferência',   status: 'doing',     posicao: 3, limite_cartoes: null, ativo: true },
+      { id: 'col-aguardando',   quadro_id: 'q1', nome: 'Aguardando',    status: 'waiting',   posicao: 4, limite_cartoes: null, ativo: true },
+      { id: 'col-feito',        quadro_id: 'q1', nome: 'Feito',         status: 'done',      posicao: 5, limite_cartoes: null, ativo: true },
+      { id: 'col-descartado',   quadro_id: 'q1', nome: 'Descartado',    status: 'cancelled', posicao: 6, limite_cartoes: null, ativo: true },
+    ];
+    const onMove = vi.fn();
+    const alvo = item({ id: 'g1', status: 'doing', coluna_id: 'col-gravacao' });
+
+    const { container } = render(
+      <TooltipProvider>
+        <TasksBoardMode
+          byStatus={{ ...byStatusVazio, doing: [alvo] }}
+          colunas={COLUNAS_TIME}
+          isLoading={false}
+          onMove={onMove}
+          onReorder={vi.fn()}
+          onOpen={vi.fn()}
+          onDelete={vi.fn()}
+          onCreate={vi.fn()}
+        />
+      </TooltipProvider>
+    );
+
+    // As 7 colunas do time aparecem, na ordem de posição configurada.
+    const colunasRenderizadas = Array.from(container.querySelectorAll('[data-coluna-id]'));
+    expect(colunasRenderizadas.map(el => el.getAttribute('data-coluna-id'))).toEqual(COLUNAS_TIME.map(c => c.id));
+    expect(colunasRenderizadas.map(el => el.textContent)).toEqual(
+      expect.arrayContaining(COLUNAS_TIME.map(c => expect.stringContaining(c.nome))),
+    );
+
+    // Arrasta g1 de "Em gravação" para "Conferência" — as DUAS são status "doing".
+    expect(dnd.onDragEnd).toBeTypeOf('function');
+    dnd.onDragEnd?.({
+      draggableId: 'g1',
+      source: { droppableId: 'col-gravacao', index: 0 },
+      destination: { droppableId: 'col-conferencia', index: 0 },
+    });
+
+    // Muda a coluna, NÃO o status (critério de aceite da etapa A-02).
+    expect(onMove).toHaveBeenCalledWith(alvo, 'doing', { index: 0, coluna_id: 'col-conferencia' });
     cleanup();
   });
 
