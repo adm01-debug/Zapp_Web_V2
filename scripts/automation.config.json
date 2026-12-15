@@ -94,6 +94,21 @@
       "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "migrations-ledger-guard",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-migrations.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-migrations.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guarda do ledger de migrations (ordem, nomes e repeticao de DDL). Existe no repo desde a malha de eventos; o disparo no CI ainda nao foi ligado, entao roda manual. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "rb007-promo-tarefas-vendor",
       "kind": "test",
       "files": [
