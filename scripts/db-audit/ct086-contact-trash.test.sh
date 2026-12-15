@@ -120,6 +120,10 @@ CREATE TABLE public.contact_deletion_audit (
   performed_at timestamptz DEFAULT now()
 );
 CREATE TABLE public.copilot_sessions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), contact_id uuid);
+CREATE TABLE public.copilot_feedback (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), contact_id uuid);
+CREATE TABLE public.copilot_help_requests (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), contact_id uuid);
+CREATE TABLE public.copilot_outcomes (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), contact_id uuid);
+CREATE TABLE public.copilot_conversation_scores (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), contact_id uuid);
 
 -- Helpers de permissao no MESMO contrato das versoes vigentes (5 args, admin=booleano).
 CREATE FUNCTION public.get_visible_agent_ids(p_user uuid) RETURNS SETOF uuid

@@ -492,6 +492,12 @@ jobs:
           CONTACTS_F1_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/contacts-soft-delete-and-status.test.sh
 
+      - name: Simular a lixeira de contatos 30 dias (CT-086 - listar, restaurar e expurgar)
+        env:
+          CT086_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/ct086-contact-trash.test.sh
+
       - name: Simular contatos legados fora por padrão (include_legacy)
         env:
           CONTACTS_F5_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
