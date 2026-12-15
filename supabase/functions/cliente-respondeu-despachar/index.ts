@@ -18,6 +18,9 @@
  * CONTRATO v1 (o do mural): ids `zapp_mensagem_id`, `zapp_conversa_id` + opcionais
  * `zapp_conexao_id`, `singu_empresa_id`, `singu_contato_id`, `gifts_orcamento_id`;
  * dados `recebido_em`, `canal`; chave `resposta:{zapp_mensagem_id}`.
+ * O consumidor confere o segredo no header `x-internal-secret`, valida `x-zapp-evento` e
+ * `x-zapp-versao` e responde 2xx. O sistema da propria requisicao vai em `sistema`, para
+ * o receptor logar de quem veio sem consultar a tabela de destinos.
  * NUNCA sai texto da mensagem, telefone ou nome — o corpo e montado por
  * `montarEvento`, que so copia campos de id/metadado da linha da fila.
  *
@@ -90,6 +93,7 @@ export function montarEvento(p: Pendente): Record<string, unknown> {
   return {
     evento: "cliente.respondeu",
     versao: "1",
+    sistema: p.sistema,
     chave: `resposta:${p.zapp_mensagem_id}`,
     ocorrido_em: p.recebido_em,
     dados: {
