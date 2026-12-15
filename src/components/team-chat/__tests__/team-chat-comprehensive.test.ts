@@ -24,19 +24,25 @@ const f = vi.hoisted(() => {
   const inserts: Array<{ table: string; payload: Record<string, unknown> }> = [];
   const updates: Array<{ table: string; payload: Record<string, unknown> }> = [];
   const deletes: Array<{ table: string }> = [];
+  // ZAPP-21: exclusao logica passa por RPC (`soft_delete_team_message`).
+  const rpcs: Array<{ fn: string; args: Record<string, unknown> }> = [];
   // Falha injetada na fronteira do banco (o cliente real responde `{ data, error }`).
   const banco = { erro: null as { message: string } | null };
   // Estado do resolvedor de URL assinada (fronteira de rede): o componente REAL
   // (MediaContent) tem de reagir a cada estado dele.
   const storage = { resolvido: true, carregando: false };
   return {
-    inserts, updates, deletes, banco, storage,
+    inserts, updates, deletes, rpcs, banco, storage,
     perfil: { id: 'eu', role: 'admin' } as { id: string; role: string } | null,
   };
 });
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
+    rpc: (fn: string, args: Record<string, unknown>) => {
+      f.rpcs.push({ fn, args });
+      return Promise.resolve(f.banco.erro ? { data: null, error: f.banco.erro } : { data: { ok: true }, error: null });
+    },
     from: (table: string) => {
       const no: Record<string, unknown> = {};
       no.insert = (payload: Record<string, unknown>) => {
@@ -207,6 +213,7 @@ describe('Team Chat — persistência e invalidação das mutations', () => {
     f.inserts.length = 0;
     f.updates.length = 0;
     f.deletes.length = 0;
+    f.rpcs.length = 0;
     f.banco.erro = null;
     f.perfil = { id: 'eu', role: 'admin' };
     vi.clearAllMocks();
@@ -286,7 +293,7 @@ describe('Team Chat — persistência e invalidação das mutations', () => {
     expect(invalidar).toHaveBeenCalledWith({ queryKey: ['team-messages', 'conv-a'] });
   });
 
-  it('useDeleteTeamMessage apaga a mensagem e invalida as duas listas', async () => {
+  it('useDeleteTeamMessage apaga de forma logica: RPC, sem DELETE, invalida as duas listas', async () => {
     const { invalidar, wrapper } = clienteDeTeste();
     const { result } = renderHook(() => useDeleteTeamMessage(), { wrapper });
 
@@ -294,9 +301,55 @@ describe('Team Chat — persistência e invalidação das mutations', () => {
       await result.current.mutateAsync({ messageId: 'msg-1', conversationId: 'conv-a' });
     });
 
-    expect(f.deletes).toEqual([{ table: 'team_messages' }]);
+    // ZAPP-21: nada e apagado de verdade; a linha e o conteudo ficam para auditoria.
+    expect(f.rpcs).toEqual([{ fn: 'soft_delete_team_message', args: { p_message_id: 'msg-1' } }]);
+    expect(f.deletes).toEqual([]);
     expect(invalidar).toHaveBeenCalledWith({ queryKey: ['team-messages', 'conv-a'] });
     expect(invalidar).toHaveBeenCalledWith({ queryKey: ['team-conversations'] });
+  });
+
+  it('useDeleteTeamMessage avisa quando a RPC recusa a exclusao logica', async () => {
+    f.banco.erro = { message: 'not_author' };
+    const { invalidar, wrapper } = clienteDeTeste();
+    const { result } = renderHook(() => useDeleteTeamMessage(), { wrapper });
+
+    await act(async () => {
+      await expect(result.current.mutateAsync({ messageId: 'msg-1', conversationId: 'conv-a' })).rejects.toBeTruthy();
+    });
+
+    expect(invalidar).not.toHaveBeenCalled();
+    expect(toast).toHaveBeenCalledWith({ title: 'Erro ao excluir mensagem', variant: 'destructive' });
+  });
+});
+
+describe('Team Chat — mensagem apagada (ZAPP-21)', () => {
+  beforeEach(() => { vi.clearAllMocks(); });
+
+  it('mostra o rótulo "Mensagem apagada" e esconde texto, mídia e edição', () => {
+    render(createElement(TeamMessageItem, propsDaMensagem(mensagem({
+      content: 'segredo do cliente',
+      media_url: 'https://exemplo.test/foto.png',
+      media_type: 'image',
+      is_edited: true,
+      deleted_at: '2026-10-04T11:00:00',
+    }))));
+
+    expect(screen.getByText('Mensagem apagada')).toBeInTheDocument();
+    expect(screen.queryByText('segredo do cliente')).toBeNull();
+    expect(screen.queryByAltText('Imagem enviada')).toBeNull();
+    expect(screen.queryByText(/editado/)).toBeNull();
+  });
+
+  it('não oferece Excluir nem Editar para mensagem já apagada', () => {
+    render(createElement(TeamMessageItem, propsDaMensagem(mensagem({
+      content: 'oi',
+      sender_id: 'eu',
+      deleted_at: '2026-10-04T11:00:00',
+    }))));
+
+    expect(screen.queryByRole('menuitem', { name: /excluir/i })).toBeNull();
+    expect(screen.queryByRole('menuitem', { name: /editar/i })).toBeNull();
+    expect(screen.getByRole('menuitem', { name: /responder/i })).toBeInTheDocument();
   });
 });
 
