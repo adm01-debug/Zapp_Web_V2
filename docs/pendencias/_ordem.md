@@ -203,7 +203,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 191. [X130](<bota-es-na-campanha-x130.md>) — Botões na campanha · **P2** · IMPLEMENTADO · depende: X063, X064
 192. [X149](<card-fila-por-segmento-x149.md>) — Card "Fila por segmento" · **P2** · ✅ ENTREGUE (reverificado em 02/12/2026) · depende: X058
 193. [X177](<importar-exportar-em-lote-rpc-x177.md>) — Importar/exportar em lote (RPC) · **P2** · NAO_INICIADO · depende: X176
-194. [X183](<importar-csv-xlsx-txt-e-exportar-x183.md>) — Importar CSV/XLSX/TXT e exportar · **P2** · NAO_INICIADO · depende: X177
+194. [X183](<importar-csv-xlsx-txt-e-exportar-x183.md>) — Importar CSV/XLSX/TXT e exportar · **P2** · PARCIAL · depende: X177
 195. [F65](<edge-multiplix-prepare-voice-f65.md>) — Edge multiplix-prepare-voice · **P2** · NAO_INICIADO
 196. [F77](<blocos-de-voz-ia-gravaa-a-o-arquivo-f77.md>) — Blocos de voz IA / gravação / arquivo · **P2** · NAO_INICIADO · depende: F65
 197. [F85](<registrar-envio-como-interaa-a-o-no-singu-f85.md>) — Registrar envio como interação no Singu · **P2** · NAO_INICIADO
@@ -815,7 +815,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 800. [IA-057](<indicadores-de-saa-de-dos-provedores-ia057.md>) — Indicadores de saúde dos provedores · **P3** · PARCIAL
 801. [IA-061](<resumo-a-ana-lise-aprofundada-unificados-ia061.md>) — Resumo × análise aprofundada unificados · **P3** · PARCIAL
 802. [IA-064](<datas-e-sessa-es-padronizadas-ia064.md>) — Datas e sessões padronizadas · **P3** · PARCIAL
-803. [IA-069](<hista-rico-sem-nova-geraa-a-o-ia069.md>) — Histórico sem nova geração · **P3** · PARCIAL
+803. [IA-069](<hista-rico-sem-nova-geraa-a-o-ia069.md>) — Histórico sem nova geração · **P3** · ENTREGUE
 804. [IA-071](<modos-de-tom-harmonizados-ia071.md>) — Modos de tom harmonizados · **P3** · PARCIAL
 805. [IA-076](<selea-a-o-de-contexto-transparente-ia076.md>) — Seleção de contexto transparente · **P3** · PARCIAL
 806. [IA-106](<contexto-correto-para-o-bot-ia106.md>) — Contexto correto para o bot · **P3** · PARCIAL
@@ -852,7 +852,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 837. [DASH-081](<validar-configuraa-a-o-de-relata-rio-dash081.md>) — Validar configuração de relatório · **P3** · PARCIAL
 838. [DASH-087](<endurecer-alteraa-a-es-dash087.md>) — Endurecer alterações · **P3** · PARCIAL
 839. [DASH-095](<testes-de-concorra-ncia-realtime-dash095.md>) — Testes de concorrência/realtime · **P3** · PARCIAL
-840. [FASE1](<metas-delta-progresso-geral-sparklines-kebab-aa--fase1.md>) — Metas: delta "Progresso Geral", sparklines, kebab "Ações" · **P3** · PARCIAL
+840. [FASE1](<metas-delta-progresso-geral-sparklines-kebab-aa--fase1.md>) — Metas: delta "Progresso Geral", sparklines, kebab "Ações" · **P3** · IMPLEMENTADO
 841. [FASE3](<sla-deltas-no-prazo-total-fase3.md>) — SLA: deltas "No Prazo"/"Total" · **P3** · PARCIAL
 842. [RES-LIMPEZA](<componentes-sem-uso-reslimpeza.md>) — Componentes sem uso · **P3** · PARCIAL
 843. [E47](<web-vitals-reais-e47.md>) — Web Vitals reais · **P3** · PARCIAL
@@ -949,13 +949,13 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 934. [050](<economia-em-aba-oculta-preservar-rascunho-ensaio-050.md>) — Economia em aba oculta, preservar rascunho, ensaio de reversão, rastreabilidade, revisão autenticada online · **P3** · PARCIAL
 935. [FID-54](<mobile-390-e-light-com-print-fid54.md>) — Mobile 390 e light com print · **P3** · PARCIAL
 936. [L27](<layout-guard-verde-l27.md>) — layout-guard verde · **P3** · PARCIAL
-937. [L6](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l6.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
-938. [L7](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l7.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
-939. [L9](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l9.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
-940. [L11](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l11.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
-941. [L20](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l20.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
-942. [L25](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l25.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
-943. [L30](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l30.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · PARCIAL
+937. [L6](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l6.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · ENTREGUE
+938. [L7](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l7.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · ENTREGUE
+939. [L9](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l9.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · ENTREGUE
+940. [L11](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l11.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · ENTREGUE
+941. [L20](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l20.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · ENTREGUE
+942. [L25](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l25.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · ENTREGUE
+943. [L30](<views-sem-w-full-scroll-padding-duplo-talkx-mult-l30.md>) — Views sem w-full, scroll/padding duplo (TalkX/Multiplix), header sticky, guard de outline, fechamento visual · **P3** · ENTREGUE
 944. [T33](<13-15px-9px-baseline-24-09-guard-de-fama-lia-pes-t33.md>) — 13/15px, 9px, baseline 24/09, guard de família/peso · **P3** · PARCIAL
 945. [T34](<13-15px-9px-baseline-24-09-guard-de-fama-lia-pes-t34.md>) — 13/15px, 9px, baseline 24/09, guard de família/peso · **P3** · PARCIAL
 946. [T39](<13-15px-9px-baseline-24-09-guard-de-fama-lia-pes-t39.md>) — 13/15px, 9px, baseline 24/09, guard de família/peso · **P3** · PARCIAL
@@ -1021,16 +1021,16 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 1006. [HAND-GO](<gaps-go-sem-ux-ativa-com-501-expla-cito-handgo.md>) — "Gaps GO sem UX ativa, com 501 explícito" · **P3** · DIVERGENTE
 1007. [M-E07](<pola-tica-de-merge-enforce-admins-me07.md>) — Política de merge / enforce_admins · **P3** · DIVERGENTE
 1008. [E08](<pola-tica-de-merge-enforce-admins-e08.md>) — Política de merge / enforce_admins · **P3** · DIVERGENTE
-1009. [L-10](<distribuia-a-o-automa-tica-por-user-settings-rou-l10.md>) — Distribuição automática por user_settings (round-robin/aleatório/menor carga, timeout) · **P3** · DIVERGENTE
+1009. [L-10](<distribuia-a-o-automa-tica-por-user-settings-rou-l10.md>) — Distribuição automática por user_settings (round-robin/aleatório/menor carga, timeout) · **P3** · ✅
 1010. [L-16](<internacionalizaa-a-o-pt-en-es-l16.md>) — Internacionalização PT/EN/ES · **P3** · DIVERGENTE
 1011. [L-21](<carrinho-de-compras-e-mensagem-de-pagamento-pix--l21.md>) — Carrinho de compras e mensagem de pagamento PIX no chat · **P3** · DIVERGENTE
 1012. [L-22](<avatar-gerado-por-ia-l22.md>) — Avatar gerado por IA · **P3** · DIVERGENTE
 1013. [L-23](<versionamento-de-registros-hista-rico-de-versa-e-l23.md>) — Versionamento de registros (histórico de versões) · **P3** · DIVERGENTE
-1014. [I-1265](<reaa-a-o-cross-team-no-team-chat-i1265.md>) — Reação cross-team no Team Chat · **P3** · DIVERGENTE
-1015. [I-1266](<get-team-messages-page-quebrada-recursa-o-tcm-se-i1266.md>) — get_team_messages_page quebrada / recursão tcm_select_own · **P3** · DIVERGENTE
-1016. [I-1267](<guards-multiplix-fail-open-i1267.md>) — Guards Multiplix fail-open · **P3** · DIVERGENTE
-1017. [I-382](<status-por-fase-do-plano-talk-x-100-i382.md>) — Status por fase do plano Talk X 100 · **P3** · DIVERGENTE
-1018. [I-378](<auto-delete-de-branch-pa-s-merge-i378.md>) — Auto-delete de branch pós-merge · **P3** · DIVERGENTE
+1014. [I-1265](<reaa-a-o-cross-team-no-team-chat-i1265.md>) — Reação cross-team no Team Chat · **P3** · ✅
+1015. [I-1266](<get-team-messages-page-quebrada-recursa-o-tcm-se-i1266.md>) — get_team_messages_page quebrada / recursão tcm_select_own · **P3** · ✅
+1016. [I-1267](<guards-multiplix-fail-open-i1267.md>) — Guards Multiplix fail-open · **P3** · ✅
+1017. [I-382](<status-por-fase-do-plano-talk-x-100-i382.md>) — Status por fase do plano Talk X 100 · **P3** · ✅
+1018. [I-378](<auto-delete-de-branch-pa-s-merge-i378.md>) — Auto-delete de branch pós-merge · **P3** · ✅
 1019. [X191](<checklist-suporte-especialista-va-deos-x191.md>) — Checklist, suporte, especialista, vídeos · **P3** · BLOQUEADO
 1020. [X200](<release-e-encerramento-x200.md>) — Release e encerramento · **P3** · BLOQUEADO · depende: X198, X199
 1021. [F100](<handoff-aceite-f100.md>) — Handoff + aceite · **P3** · BLOQUEADO
