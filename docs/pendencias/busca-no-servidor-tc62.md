@@ -53,3 +53,6 @@ F42
 
 - search_team_messages, achar fora das 50 primeiras
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> conseguiu derrubá-la** (é voto(s), 0 refutação(ões)). Um item cujo componente

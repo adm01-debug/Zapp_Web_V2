@@ -44,3 +44,7 @@ Nenhuma registrada.
 <!-- origem 3853 --> - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
 <!-- origem 3853 --> - **Nota**: item duplicado de 016. Pisos por arquivo/pasta em `vitest.config.ts:44-61` (comentário citando SL-123 na linha 47), entregues pela PR #1911.
 <!-- origem 3853 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
+<!-- origem 4013 --> - **Estado**: ENTREGUE
+<!-- origem 4013 --> - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
+<!-- origem 4013 --> - **Nota**: item duplicado de 016. Pisos por arquivo/pasta em `vitest.config.ts:44-61` (comentário citando SL-123 na linha 47), entregues pela PR #1911.
+<!-- origem 4013 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.

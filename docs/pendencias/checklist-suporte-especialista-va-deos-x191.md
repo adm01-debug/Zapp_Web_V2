@@ -67,3 +67,6 @@ N40 + gravação dos vídeos
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: BLOQUEADO
 <!-- origem 3844 --> - **Falta**: Tudo
+<!-- origem 4062 --> ## Entrega (13/12/2026) é leitura de artigo e ranking da grade
+<!-- origem 4062 --> - `help/talkxTopTopics.ts` (novo): fonte única do ranking é `fetchTalkXTopTopics`,
+<!-- origem 4062 -->   e passou a usar o mesmo fetcher é a tela roteada é quem entrega o recurso.

@@ -52,3 +52,4 @@ A importação de promessas foi entregue por outra rodada (IA-093):
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO
 <!-- origem 3970 --> - **Em andamento**: PR #3842 (trata deste item; conferir o estado antes de refazer)
+<!-- origem 3963 --> - **Estado**: NÃO IMPLEMENTADO

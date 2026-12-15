@@ -55,7 +55,6 @@ Banco local
   `talkx_test_sends_owner_admin_read` passou a usar `is_admin()` no lugar de `profiles.role`.
   Pendente por decisão: não há job de cron chamando o expurgo automático aos 30 dias — hoje o expurgo só
   acontece pelo botão na tela (admin/supervisor).
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: PARCIAL
 <!-- origem 3977 --> - **Estado**: ENTREGUE — IMPLEMENTADO (UI e RPC prontas; migration aguardando a fila de banco)

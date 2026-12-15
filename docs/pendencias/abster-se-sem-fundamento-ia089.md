@@ -24,6 +24,8 @@ Abster-se sem fundamento.
 - **Nota**: PR #3486 mergeada (`b5060e067ce0`, `merged=true`), commit ancestral de `origin/main`; o caminho `{ handled: false, ... }` do agente está em `supabase/functions/ai-assistant/index.ts`.
 - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
 
+- **Nota**: PR #3486 mergeada (`b5060e067ce0`, `merged=true`), commit ancestral de `origin/main`; o caminho `{ handled: false, ... }` do agente está em `supabase/functions/ai-assistant/index.ts`.
+
 ## Camadas afetadas
 
 banco, UI
@@ -62,3 +64,9 @@ falha de busca (`reason:'kb_unavailable'`, sem chamar a IA) de base sem artigo r
 <!-- origem main --> ## Conferência de 15/12/2026
 <!-- origem main --> - PR #3486 mergeou em main (`merge_commit b5060e067`, `git merge-base --is-ancestor` = true).
 <!-- origem main --> - Substância: `supabase/functions/chatbot-l1/index.ts` devolve `{handled:false}` quando não há fundamento, com `index.test.ts` cobrindo o caminho.
+<!-- origem 3963 --> - **Estado**: PARCIAL (revisto em 10/12/2026)
+<!-- origem 3963 --> - **Falta**: (revisto 10/12/2026) PR #3486 realmente mergeou em main (merge_commit b5060e067, merged_at 2026-12-01T05:18:51Z, base.ref=main, `git merge-base --is-ancestor b5060e067 origin/main` = true, HEAD atual dee4d1fe92). As linhas citadas existem em main (index.ts:182 `{handled:false,…
+<!-- origem 4013 --> - **Estado**: ENTREGUE (verificado no código em 13/12/2026)
+<!-- origem 4013 --> - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
+<!-- origem 4013 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
+<!-- origem 4062 -->   - Consulta da base: a RPC `search_knowledge_base` usa `websearch_to_tsquery` (AND de todas as palavras) — com o fallback removido, "Oi, qual o prazo de entrega para São Pauloé" não achava o artigo e o bot se absteria quase sempre. A edge (`buildKbSearchQuery`) agora envia só os termos significativos (minúsculas, sem pontuação, sem saudação/palavra de função PT-BR, ≥3 letras, até 12) unidos por ` or ` → `'praz' | 'entreg' | 'paul'` (conferido só-leitura em produção). Mensagem sem termo (ex.: "Oi, bom dia") não chama a RPC.
