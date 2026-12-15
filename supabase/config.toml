@@ -102,3 +102,9 @@ verify_jwt = true
 # lê a fila. O smoke trata esta função como auth interna (espera 401 anônimo).
 [functions.ai-usage-outbox-drain]
 verify_jwt = false
+
+[functions.eventos-despachante]
+verify_jwt = false
+
+[functions.eventos-inbox]
+verify_jwt = false
