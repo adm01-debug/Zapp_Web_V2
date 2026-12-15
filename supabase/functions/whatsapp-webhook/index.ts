@@ -273,7 +273,10 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
                 const publicacao = publicarSinalPodeFechar(
                   sinal,
                   gatilho,
-                  (parametros) => supabase.rpc("eventos_publicar", parametros),
+                  async (parametros) => {
+                    const { data, error } = await supabase.rpc("eventos_publicar", parametros);
+                    return { data, error };
+                  },
                 )
                   .then(async (resultado) => {
                     if (resultado.status !== "publicado") {
