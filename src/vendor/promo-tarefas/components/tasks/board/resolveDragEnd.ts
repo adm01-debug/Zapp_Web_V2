@@ -12,17 +12,20 @@
 
 import type { DropResult } from '@hello-pangea/dnd';
 import type {
-  WorkItem,
   WorkItemStatus,
   TransitionBlockReason,
 } from '../../../hooks/tasks/workItem.types';
-import { canTransition, precisaMotivoDeEspera } from '../../../hooks/tasks/workItemMachine';
+import { precisaMotivoDeEspera } from '../../../hooks/tasks/workItemMachine';
+import { validarMovimento, type BloqueioDeColuna, type ColunaConfig } from '../../../hooks/tasks/colunasPorTime';
+import type { WorkItemEquipe } from '../../../hooks/tasks/workItemExtra.types';
 
 /** Opções levadas ao `onMove` — mesmo shape de `MoveOpts` (`index` persiste a
- *  ordem das duas colunas; `waitingReason` alimenta o portão do Aguardando). */
+ *  ordem das duas colunas; `waitingReason` alimenta o portão do Aguardando;
+ *  `coluna_id` grava a coluna nova mesmo quando o status não muda — A-02). */
 export interface DragEndMoveOpts {
   index: number;
   waitingReason?: string;
+  coluna_id?: string;
 }
 
 /**
@@ -30,16 +33,16 @@ export interface DragEndMoveOpts {
  *  - `reorder`     — arrasto DENTRO da mesma coluna: recalcula `position` 0..n-1;
  *  - `move`        — transição de coluna liberada: leva item, destino e opts;
  *  - `need_reason` — Aguardando sem motivo: abre o Sheet em vez de escrever no banco;
- *  - `blocked`     — a máquina de estados recusou (`wip_full`, `invalid_transition`…).
+ *  - `blocked`     — a máquina de estados ou o teto da coluna (A-02) recusou.
  *
  * `null` (nada a fazer) cobre o arrasto cancelado sem destino e o id que não está
  * em nenhuma coluna.
  */
 export type DragEndResolution =
   | { action: 'reorder'; positions: Array<{ id: string; position: number }> }
-  | { action: 'move'; item: WorkItem; to: WorkItemStatus; opts: DragEndMoveOpts }
-  | { action: 'need_reason'; item: WorkItem }
-  | { action: 'blocked'; reason: TransitionBlockReason };
+  | { action: 'move'; item: WorkItemEquipe; to: WorkItemStatus; opts: DragEndMoveOpts }
+  | { action: 'need_reason'; item: WorkItemEquipe }
+  | { action: 'blocked'; reason: TransitionBlockReason | BloqueioDeColuna };
 
 /**
  * Traduz um índice do RECORTE visível para a posição na coluna COMPLETA.
@@ -56,8 +59,8 @@ export type DragEndResolution =
  * completa — os ocultos ficam onde estavam.
  */
 export function indiceDeDestino(
-  visiveis: WorkItem[],
-  completas: WorkItem[],
+  visiveis: WorkItemEquipe[],
+  completas: WorkItemEquipe[],
   indiceVisivel: number,
 ): number {
   if (indiceVisivel >= visiveis.length) return completas.length;
@@ -69,33 +72,44 @@ export function indiceDeDestino(
 /**
  * Decide o que fazer com o resultado de um arrasto do Quadro.
  *
- * @param result       resultado do `onDragEnd` do `@hello-pangea/dnd`
- * @param byStatus     as 6 colunas visíveis (a origem do item sai daqui)
- * @param doingCount   contagem REAL de "Fazendo" para a trava de WIP; sem ela,
- *                     cai na própria coluna visível (mesma regra da prop do Quadro)
- * @param fullByStatus as colunas SEM o recorte do filtro (lista completa do hook);
- *                     quando vem, o índice de destino é traduzido por ela (#423)
+ * A-02: a origem/destino do arrasto é a COLUNA (`droppableId` = `coluna.id`,
+ * não mais o status — duas colunas podem ter o mesmo status), então o veredito
+ * passa pela MESMA regra pura de `colunasPorTime` (`validarMovimento`) que já
+ * cobre a vitrine `TarefasExemplo`. Para o time sem colunas próprias
+ * (`colunasPadraoTrilho`), `coluna.id === coluna.status`, então o resultado é
+ * idêntico ao de antes da etapa.
+ *
+ * @param result        resultado do `onDragEnd` do `@hello-pangea/dnd`
+ * @param colunas       as colunas do quadro (origem e destino saem daqui)
+ * @param porColuna     cartões agrupados por `coluna.id` (`agruparPorColuna`)
+ * @param doingCount    contagem REAL de "Fazendo" para a trava de WIP; sem ela,
+ *                       soma as colunas com status `doing` (mesma regra de antes)
+ * @param porColunaCompleta cartões SEM o recorte do filtro (lista completa do
+ *                       hook); quando vem, o índice de destino é traduzido por
+ *                       ela (#423)
  */
 export function resolveDragEnd(
   result: DropResult,
-  byStatus: Record<WorkItemStatus, WorkItem[]>,
+  colunas: readonly ColunaConfig[],
+  porColuna: Record<string, WorkItemEquipe[]>,
   doingCount?: number,
-  fullByStatus?: Record<WorkItemStatus, WorkItem[]>,
+  porColunaCompleta?: Record<string, WorkItemEquipe[]>,
 ): DragEndResolution | null {
   const { source, destination } = result;
   if (!destination) return null;
 
-  const fromStatus = source.droppableId as WorkItemStatus;
-  const toStatus = destination.droppableId as WorkItemStatus;
-  const item = Object.values(byStatus)
+  const origem = colunas.find(c => c.id === source.droppableId);
+  const destino = colunas.find(c => c.id === destination.droppableId);
+  if (!origem || !destino) return null;
+  const item = Object.values(porColuna)
     .flat()
     .find((i) => i.id === result.draggableId);
   if (!item) return null;
 
   // Reordenação dentro da mesma coluna: o WIP não se aplica (é o caso que a
   // etapa 52 destravou — reorganizar a própria coluna "Fazendo" cheia).
-  if (fromStatus === toStatus) {
-    const coluna = [...(byStatus[fromStatus] ?? [])];
+  if (origem.id === destino.id) {
+    const coluna = [...(porColuna[origem.id] ?? [])];
     const [movido] = coluna.splice(source.index, 1);
     if (!movido) return null;
     coluna.splice(destination.index, 0, movido);
@@ -106,12 +120,18 @@ export function resolveDragEnd(
   }
 
   // Aguardando sem motivo não escreve no banco — abre o Sheet pedindo o motivo.
-  if (precisaMotivoDeEspera(item.waiting_reason, toStatus)) {
+  if (precisaMotivoDeEspera(item.waiting_reason, destino.status)) {
     return { action: 'need_reason', item };
   }
 
-  const check = canTransition(fromStatus, toStatus, {
-    doingCount: doingCount ?? byStatus.doing.length,
+  const doingReal = doingCount ?? colunas
+    .filter(c => c.status === 'doing')
+    .reduce((n, c) => n + (porColuna[c.id]?.length ?? 0), 0);
+  const check = validarMovimento({
+    item,
+    destino,
+    naColuna: (porColuna[destino.id] ?? []).length,
+    doingCount: doingReal,
     waitingReason: item.waiting_reason ?? undefined,
   });
   if (!check.ok) return { action: 'blocked', reason: check.reason };
@@ -119,15 +139,16 @@ export function resolveDragEnd(
   return {
     action: 'move',
     item,
-    to: toStatus,
+    to: destino.status,
     opts: {
       // O índice de destino vai junto para persistir a ordem das duas colunas.
       // Com filtro (#423) ele é traduzido do recorte visível para a coluna
       // completa — é nessa que o hook reinsere o item.
-      index: fullByStatus
-        ? indiceDeDestino(byStatus[toStatus] ?? [], fullByStatus[toStatus] ?? [], destination.index)
+      index: porColunaCompleta
+        ? indiceDeDestino(porColuna[destino.id] ?? [], porColunaCompleta[destino.id] ?? [], destination.index)
         : destination.index,
-      ...(toStatus === 'waiting' && item.waiting_reason
+      coluna_id: destino.id,
+      ...(destino.status === 'waiting' && item.waiting_reason
         ? { waitingReason: item.waiting_reason }
         : {}),
     },

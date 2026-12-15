@@ -141,8 +141,17 @@ export function generateClientTaskId(): string | null {
   return typeof c?.randomUUID === 'function' ? c.randomUUID() : null;
 }
 
+/**
+ * Patch aceito por `update`: tudo do `WorkItemInput` MENOS `status`.
+ *
+ * Mudanca de coluna e exclusiva de `move()` (valida transicao, motivo de espera
+ * e WIP); antes o tipo prometia `status` e `toDbPatch`/`toItemPatch` o
+ * descartavam em silencio — quem passasse `status` achava que tinha movido.
+ */
+export type UpdatePatch = Omit<Partial<WorkItemInput>, 'status'>;
+
 /** Patch de `update` no vocabulario do banco (sem `status`: quem move e `move`). */
-function toDbPatch(patch: Partial<WorkItemInput>): TaskUpdate {
+function toDbPatch(patch: UpdatePatch): TaskUpdate {
   const out: TaskUpdate = {};
   if (patch.title !== undefined)         out.title = patch.title;
   if (patch.description !== undefined)   out.description = patch.description;
@@ -155,7 +164,7 @@ function toDbPatch(patch: Partial<WorkItemInput>): TaskUpdate {
 }
 
 /** Patch equivalente no tipo do front (para o update otimista). */
-function toItemPatch(patch: Partial<WorkItemInput>): Partial<WorkItem> {
+function toItemPatch(patch: UpdatePatch): Partial<WorkItem> {
   const out: Partial<WorkItem> = {};
   if (patch.title !== undefined)         out.title = patch.title;
   if (patch.description !== undefined)   out.description = patch.description;
@@ -319,7 +328,7 @@ export function useMyWorkItems(opts: UseMyWorkItemsOpts = {}) {
 
   // update (otimista)
   const updateMutation = useMutation({
-    mutationFn: async ({ id, patch }: { id: string; patch: Partial<WorkItemInput> }) => {
+    mutationFn: async ({ id, patch }: { id: string; patch: UpdatePatch }) => {
       if (patch.remindAt !== undefined) assertRemindNotInPast(patch.remindAt);
       await fonte.atualizar(id, toDbPatch(patch));
     },
@@ -329,9 +338,10 @@ export function useMyWorkItems(opts: UseMyWorkItemsOpts = {}) {
       patchCache((list) => list.map((i) => (i.id === id ? { ...i, ...itemPatch } : i)));
       return { snapshot };
     },
-    onError: (err: Error & { blocked?: string }, _vars, ctx) => {
+    onError: (err: Error & { blocked?: string; hint?: string }, _vars, ctx) => {
       if (ctx) rollback(ctx.snapshot);
       if (err.blocked === 'remind_in_past') toast.error('O horario do aviso ja passou');
+      else if (err.hint === 'prazo_travado') toast.error('So quem criou a tarefa ou o chefe do responsavel muda o prazo');
       else toast.error('Erro ao atualizar tarefa');
     },
     onSettled: () => invalidate(),
@@ -546,7 +556,7 @@ export function useMyWorkItems(opts: UseMyWorkItemsOpts = {}) {
     // IA-047: as duas passam por `createOnce`, que deduplica pelo `clientTaskId`.
     create:   async (input: WorkItemInput) => { await createOnce(input); },
     createAndGetId: (input: WorkItemInput) => createOnce(input),
-    update:   (id: string, patch: Partial<WorkItemInput>) => updateMutation.mutateAsync({ id, patch }),
+    update:   (id: string, patch: UpdatePatch) => updateMutation.mutateAsync({ id, patch }),
     move:     (item: WorkItem, to: WorkItemStatus, opts?: MoveOpts) =>
                 moveMutation.mutateAsync({ item, to, opts }),
     reorder:  (positions: Array<{ id: string; position: number }>) =>

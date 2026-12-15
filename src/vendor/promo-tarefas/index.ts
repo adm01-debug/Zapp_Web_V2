@@ -75,3 +75,15 @@ export {
   type TransitionBlockReason,
 } from './hooks/tasks/workItem.types';
 export { PRIORITY_LABELS } from './hooks/tasks/workItemLabels';
+
+// Peças do RB-002: colunas por time, prazo em horas úteis, checklist obrigatório,
+// raias/lote/filtros salvos, delegar/comentários/anexos e recorrência
+export * from './hooks/tasks/colunasPorTime';
+export * from './hooks/tasks/horasUteis';
+export * from './hooks/tasks/prazoUtil';
+export * from './hooks/tasks/checklistObrigatorio';
+export * from './hooks/tasks/quadroAvancado';
+export * from './hooks/tasks/colaboracao';
+export * from './hooks/tasks/recorrencia';
+export type { ItemChecklist, WorkItemEquipe } from './hooks/tasks/workItemExtra.types';
+export { TarefasExemplo, type TarefasExemploProps } from './components/tasks/exemplo/TarefasExemplo';
