@@ -40,10 +40,7 @@ patch-id diferente dos 8 639 da `main`; para cada uma, arquivo novo **fora da ma
 | `claude/feat-filaper-alerta-dispensa-persistida-261213-0225`, `fea-filaper` | `filaper_queue_alert_dismissals` / `filaper_dispensas_de_alerta_de_fila` | PRs abertas **#3845** e **#4055** (`20261212070000_filaper_dispensa_alerta_de_fila.sql`, `20261213150000_filaper_profile_id_aponta_para_profiles.sql`) |
 | `claude/feat-resgate-x041-x075-261206-1700` | `PaymentLinksView.tsx`, `usePaymentLinks.ts`, `useAgentPendingCounts.ts`, `useAgentRecentSends.ts` | feature de pagamento **removida do produto de propósito** (L-21/X-041: `PaymentMessage` saiu) — resgatar reintroduziria tela morta |
 
-Sobra uma peça não recuperada por ser **obsoleta**: `scripts/db-audit/ct086-lixeira-contatos.test.sh` testa as
-RPCs com o nome antigo (`restore_contact`, `list_deleted_contacts`); a main usa `restore_contacts`/`contacts_trash`/
-`purge_contacts`, então o script falharia por construção. A feature está provada pelo
-`src/services/__tests__/contactTrash.service.test.ts` que está na main.
+**Errata (19:05, mesma sessao):** este laudo classificou o teste de banco do CT-086 (`scripts/db-audit/ct086-lixeira-contatos.test.sh`, da branch nunca empurrada `claude/feat-lixeira-contatos-261212-2303`) como **obsoleto por construcao**. Era leitura errada: o que mudou foram os NOMES das RPCs (`list_deleted_contacts` -> `contacts_trash`, `expire_deleted_contacts` -> `purge_contacts`, `restore_contact(id)` -> `restore_contacts(uuid[])`, `*_retention_days` -> `contact_trash_purge_after`), nao o que ele prova ? e ele e a UNICA prova em banco do CT-086, porque a `main` so tem `src/services/__tests__/contactTrash.service.test.ts` (servico TypeScript, nenhuma assercao de permissao/RPC/ACL). Portado para a API real e para o desenho que subiu (o expurgo e `DELETE` protegido por FK, nao anonimizacao por varredura) na **PR #4082**: 12/12 assercoes verdes em `postgres:17-alpine` descartavel, `check-test-inventory` OK e `actionlint` limpo; fica aberta aguardando o dono por tocar `.github/workflows/db-guard.yml` (regra 8).
 
 ### 2.3 Worktrees locais (60 varridas)
 
