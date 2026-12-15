@@ -32,6 +32,9 @@ verify_jwt = false
 # Kill switch: endpoint legado preservado somente para responder 410 sem tocar
 # em banco, Evolution ou credenciais. Nao reativar sem ADR, credenciais hashadas,
 # escopo por tenant e rate limit distribuido.
+[functions.integration-messages]
+verify_jwt = false
+
 [functions.public-api]
 verify_jwt = false
 
