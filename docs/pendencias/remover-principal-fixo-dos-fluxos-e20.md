@@ -38,3 +38,21 @@ E16
 
 - —
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Rodada 2 — call-sites que sobraram (18/12/2026)
+
+A rodada anterior fechou 9 arquivos. A varredura de toda `supabase/functions` por
+rota de instância (`/message/send*`, `/chat/getBase64FromMediaMessage`,
+`/chat/findContacts`, `/webhook/set`, `/instance/connectionState`) achou 4
+call-sites que ainda saíam só com a key global:
+
+- `_shared/evolution-sync-actions.ts` — `findContacts`, `/webhook/set` do
+  `setupWebhook` e do `fullSync`;
+- `evolution-sync/index.ts` — repassa o token ao `setupWebhook`;
+- `talkx-send/index.ts` — envio de teste (texto e mídia);
+- `webhook-diagnostic/index.ts` — `connectionState` e `webhook/set` do auto-fix
+  (uma resolução por conexão do laço, usada nas duas chamadas).
+
+Já cobertos: `evolution-api` (tudo passa pelo `proxy`, que resolve o token por
+`instance`), `csat-dispatch`, `message-delivery`,
+`talkx-send/process-recipient` e `connection-health-check` (falha fechado sem
+token). O fallback de `evolution-send.ts` continua: removê-lo depende do dono.
