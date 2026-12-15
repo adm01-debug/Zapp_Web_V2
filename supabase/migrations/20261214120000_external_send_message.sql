@@ -84,9 +84,11 @@ ALTER TABLE public.external_groups ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.external_channel_routing ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.external_message_log ENABLE ROW LEVEL SECURITY;
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.external_collaborators TO authenticated;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.external_groups TO authenticated;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.external_channel_routing TO authenticated;
+-- Sem DELETE para authenticated: apagar endereco do canal e operacao de
+-- service_role (o historico em external_message_log referencia o destinatario).
+GRANT SELECT, INSERT, UPDATE ON public.external_collaborators TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.external_groups TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.external_channel_routing TO authenticated;
 GRANT SELECT ON public.external_message_log TO authenticated;
 GRANT ALL ON public.external_collaborators TO service_role;
 GRANT ALL ON public.external_groups TO service_role;
@@ -114,20 +116,6 @@ CREATE POLICY external_message_log_admin_read ON public.external_message_log
   FOR SELECT TO authenticated
   USING (public.is_admin_or_supervisor(auth.uid()));
 
--- Endereco conhecido dos colaboradores do CRM Promo Champions (nome + e-mail).
--- Telefone entra depois, por upsert na edge: sem numero a linha existe mas nao
--- recebe, que e o estado correto enquanto o dado nao chega.
-INSERT INTO public.external_collaborators (project, email, full_name, active)
-VALUES
-  ('promo_champions', 'adm01@promobrindes.com.br',     'Administrador',  true),
-  ('promo_champions', 'andriele@promobrindes.com.br',  'Andriele',       true),
-  ('promo_champions', 'comercial09@promobrindes.com.br','Leandro',       true),
-  ('promo_champions', 'danyelle@promobrindes.com.br',  'Danyelle',       true),
-  ('promo_champions', 'gabryelly@promobrindes.com.br', 'Gabryelly',      true),
-  ('promo_champions', 'guilherme@promobrindes.com.br', 'Guilherme',      true),
-  ('promo_champions', 'henrique@promobrindes.com.br',  'Henrique',       true),
-  ('promo_champions', 'leticia@promobrindes.com.br',   'Leticia',        true),
-  ('promo_champions', 'sirlei@promobrindes.com.br',    'Sirlei',         true),
-  ('promo_champions', 'ti@promobrindes.com.br',        'TI',             true),
-  ('promo_champions', 'vanessa@promobrindes.com.br',   'Vanessa',        true)
-ON CONFLICT (project, email) DO NOTHING;
+-- Sem INSERT de dados pessoais nesta migration: o repositorio e publico.
+-- O endereco do colaborador (nome + e-mail + telefone) e dado do Departamento
+-- Pessoal e entra pela edge, evento colaborador.* — nunca por seed aqui.
