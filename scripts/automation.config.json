@@ -10152,6 +10152,23 @@
       "reason": "Script pré-existente no main, fora do escopo do harness de automação local; segue acionado manualmente pelo fluxo atual."
     },
     {
+      "id": "check-migrations-guard",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-migrations.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-migrations.mjs",
+        "--ledger",
+        "supabase/migrations/ledger.json"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guard de migrations preservado nesta branch: valida corpo vazio, project_ref do ledger e imutabilidade por sha256. Ainda sem ledger versionado, roda manual; entra no fluxo quando o ledger existir."
+    },
+    {
       "id": "legacy-af89d668475b8fd6",
       "kind": "legacy",
       "files": [
