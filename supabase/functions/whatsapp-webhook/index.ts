@@ -5,6 +5,11 @@ import { getCorsHeaders, jsonResponse, errorResponse, Logger, requireEnv, enforc
 import { verifyMetaWebhookSignature } from "../_shared/hmac-validation.ts";
 import { shouldUpdateStatus } from "../_shared/evolution-helpers.ts";
 import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
+import {
+  detectarPodeFechar,
+  publicarSinalPodeFechar,
+  type SinalPodeFechar,
+} from "../_shared/pode-fechar.ts";
 
 const WhatsAppStatusSchema = z.object({
   id: z.string().max(500),
@@ -250,6 +255,67 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
               if (rpcError) {
                 log.error("ingest_inbound_message failed", { externalId: message.id, error: rpcError.message });
                 throw new Error(`ingest_inbound_message failed: ${rpcError.message}`);
+              }
+              // "Pode fechar" do cliente -> evento do kit (cliente.sinalizou_fechamento@v1).
+              // A mensagem ja foi ingerida acima: falha aqui nunca pode virar 500 (a Meta
+              // reenviaria o lote), e o desfecho fica em pode_fechar_sinais — o sinal nao
+              // some em silencio (K7: quem formaliza e o Champions; o Zapp so avisa).
+              const gatilho = detectarPodeFechar(body);
+              if (gatilho) {
+                const sinal: SinalPodeFechar = {
+                  telefone: phone,
+                  nome: value.contacts?.[0]?.profile?.name ?? null,
+                  texto: body ?? "",
+                  externalId: message.id,
+                  connectionId,
+                  recebidoEm: timestampToIso(message.timestamp),
+                };
+                const publicacao = publicarSinalPodeFechar(
+                  sinal,
+                  gatilho,
+                  (parametros) => supabase.rpc("eventos_publicar", parametros),
+                )
+                  .then(async (resultado) => {
+                    if (resultado.status !== "publicado") {
+                      log.warn("pode-fechar: sinal nao publicado no kit", {
+                        gatilho,
+                        externalId: message.id,
+                        status: resultado.status,
+                        motivo: resultado.motivo ?? null,
+                      });
+                    }
+                    const { error: trilhaError } = await supabase
+                      .from("pode_fechar_sinais")
+                      .upsert(
+                        {
+                          external_id: message.id,
+                          telefone: phone,
+                          connection_id: connectionId,
+                          gatilho,
+                          texto: body ?? "",
+                          status: resultado.status,
+                          evento_id: resultado.eventoId ?? null,
+                          motivo: resultado.motivo ?? null,
+                          recebido_em: timestampToIso(message.timestamp),
+                        },
+                        { onConflict: "external_id", ignoreDuplicates: true },
+                      );
+                    if (trilhaError) {
+                      log.error("pode-fechar: trilha nao gravada", {
+                        externalId: message.id,
+                        error: trilhaError.message,
+                      });
+                    }
+                  })
+                  .catch((erro) => {
+                    log.error("pode-fechar: erro inesperado", {
+                      externalId: message.id,
+                      error: erro instanceof Error ? erro.message : String(erro),
+                    });
+                  });
+                const runtime = (globalThis as { EdgeRuntime?: { waitUntil?: (p: Promise<unknown>) => void } }).EdgeRuntime;
+                if (runtime?.waitUntil) runtime.waitUntil(publicacao);
+                else await publicacao;
               }
               ingested++;
             }

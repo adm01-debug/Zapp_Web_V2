@@ -34,10 +34,12 @@ export interface SinalPodeFechar {
 
 /** Gatilhos aceitos, avaliados sobre o texto normalizado. */
 export const GATILHOS: ReadonlyArray<{ nome: string; padrao: RegExp }> = [
-  { nome: "pode_fechar", padrao: /\bpode(mos)? fechar\b/ },
+  // Ordem = especificidade: "ja pode fechar" e um gatilho proprio antes do
+  // generico "pode fechar".
+  { nome: "ja_pode_fechar", padrao: /\bja (pode|podemos) (fechar|emitir)\b/ },
   { nome: "fecha_pedido", padrao: /\bfecha (o|esse|este) pedido\b/ },
   { nome: "pode_emitir_pedido", padrao: /\bpode (emitir|gerar|mandar|enviar) (o )?pedido\b/ },
-  { nome: "ja_pode_fechar", padrao: /\bja (pode|podemos) (fechar|emitir)\b/ },
+  { nome: "pode_fechar", padrao: /\bpode(mos)? fechar\b/ },
 ];
 
 /** Negacoes: presentes, o sinal NAO e emitido. */
