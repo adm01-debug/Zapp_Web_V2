@@ -363,10 +363,17 @@ export async function handleClienteRespondeuDespachar(
   if (cors) return cors;
 
   // Autorizacao primeiro: sem credencial de cron nao se toca na fila.
-  const cronSecret = deps.cronSecret !== undefined ? deps.cronSecret : await lerSegredoDoCron();
+  const segredoDoJob = deps.cronSecret ?? await lerSegredoDoCron();
   const headerDoCron = req.headers.get("x-cron-secret");
-  const autorizado = cronSecret !== "" && headerDoCron !== null &&
-    timingSafeStringEqual(headerDoCron, cronSecret);
+  // Fail-closed: segredo do Vault vazio e header ausente nunca autorizam. A comparacao do
+  // valor e sempre a timing-safe; o tamanho so vira decisao quando o header existe.
+  if (headerDoCron === null) {
+    return errorResponse("Unauthorized", 401, req);
+  }
+  if (segredoDoJob.length === 0) {
+    return errorResponse("Unauthorized", 401, req);
+  }
+  const autorizado = timingSafeStringEqual(headerDoCron, segredoDoJob);
   if (!autorizado) return errorResponse("Unauthorized", 401, req);
 
   if (req.method !== "POST") return errorResponse("Method not allowed", 405, req);
