@@ -62,7 +62,6 @@ export const TeamMessageItem = memo(function TeamMessageItem({
   // sem midia e sem edicao; a linha e o conteudo ficam no banco para auditoria.
   const isDeleted = !!msg.deleted_at;
   const hasMedia = !isDeleted && !!(msg.media_url || (msg.media_bucket && msg.media_path));
-    || msg.media_url || (msg.media_bucket && msg.media_path));
   const cleanText = msg.content?.replace(/\[.*?\]/g, '').replace(/https?:\/\/\S+/g, '').trim();
   const DEFAULT_CAPTIONS = ['🎨 Figurinha', '🎵 Áudio meme', '😀 Emoji', '🎤 Mensagem de áudio'];
   const hasReactions = reactions.length > 0;
@@ -115,8 +114,8 @@ export const TeamMessageItem = memo(function TeamMessageItem({
                     : 'bg-card border border-border/50 text-foreground rounded-tl-none',
                 )}
               >
-                    {onToggleReaction && !isDeleted && (
-                {onToggleReaction && !isDeleted && (
+                {onToggleReaction && (
+                  <TeamQuickReactionBarWrapper onToggle={onToggleReaction} isMine={isMine} />
                 )}
 
                 {!isMine && conversationType === 'group' && (
@@ -253,7 +252,7 @@ export const TeamMessageItem = memo(function TeamMessageItem({
               <Copy className="w-3.5 h-3.5" aria-hidden /> Copiar
             </ContextMenuItem>
           )}
-                      {cleanText && !isDeleted && (
+          {!isDeleted && cleanText && (
             <ContextMenuItem onClick={onTtsToggle} className="gap-2">
               <Volume2 className="w-3.5 h-3.5" aria-hidden /> {ttsIsPlaying ? 'Parar' : 'Ouvir'}
             </ContextMenuItem>
