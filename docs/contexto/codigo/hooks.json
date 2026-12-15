@@ -13805,7 +13805,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 58,
+   "usado_por": 57,
    "usado_por_arquivos": [
     "src/components/CommandPalette.tsx",
     "src/components/admin/AdminUsersTable.tsx",
@@ -13823,7 +13823,6 @@
     "src/components/connections/NumberReputationMonitor.tsx",
     "src/components/connections/SyncCredentialAction.tsx",
     "src/components/contacts/ContactConsentPanel.tsx",
-    "src/components/contacts/ContactsTrashDialog.tsx",
     "src/components/contacts/ContactsView.tsx",
     "src/components/crm360/CRM360ExplorerView.tsx",
     "src/components/csat/CSATDashboard.tsx",
@@ -13836,7 +13835,8 @@
     "src/components/inbox/contact-details/LeadRiskScorePanel.tsx",
     "src/components/inbox/contact-details/WhatsAppCatalogSection.tsx",
     "src/components/inbox/copilot/RadarLive.tsx",
-    "src/components/inbox/copilot/SupervisorReviewCard.tsx"
+    "src/components/inbox/copilot/SupervisorReviewCard.tsx",
+    "src/components/inbox/useGlobalSearchData.ts"
    ],
    "coberto_por_testes": 7
   },

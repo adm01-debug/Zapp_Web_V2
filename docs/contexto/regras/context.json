@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "01b502529612e254fe2afc78eab8aa92545c8ff7",
+  "sha": "584d8a8fbb352db0983ba2c434c8359d854c7074",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-15 10:18 UTC",
-  "files_total": 15293,
-  "code_files": 8765,
-  "code_lines": 1324436
+  "generated_at": "2026-12-15 11:07 UTC",
+  "files_total": 15295,
+  "code_files": 8767,
+  "code_lines": 1324574
  },
  "version": "1.3.2",
- "facts_hash": "094e48692a589fc9",
+ "facts_hash": "31460151de4085e7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3182,
-   ".tsx": 2705,
+   ".sql": 3183,
+   ".tsx": 2706,
    ".ts": 2239,
    ".mjs": 512,
    ".py": 125,
@@ -38901,10 +38901,10 @@
     "args": "p_deleted_at timestamptz",
     "returns": "timestamptz",
     "lang": "sql",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "SELECT p_deleted_at + interval '30 days';",
+    "body": "SELECT NULL::timestamptz;",
     "raises": [],
     "tables": []
    },
@@ -38912,10 +38912,10 @@
     "args": "p_search text DEFAULT NULL, p_limit integer DEFAULT 200, p_offset integer DEFAULT 0",
     "returns": "TABLE(\n  id uuid,\n  name text,\n  phone text,\n  company text,\n  deleted_at timestamptz,\n  purge_after timestamptz,\n  days_left integer\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_search text := nullif(btrim(coalesce(p_search, '')), ''); BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sem sessao autenticada.' USING ERRCODE = 'insufficient_privilege'; END IF; RETURN QUERY SELECT c.id, c.name, c.phone, c.company, c.deleted_at, public.contact_trash_purge_after(c.deleted_at) AS purge_after, GREATEST(0, ceil(extract(epoch FROM (public.contact_trash_purge_after(c.deleted_at) - now())) / 86400))::integer AS days_left FROM public.contacts c WHERE c.deleted_at IS NOT NULL AND public.can_edit_contact( c.assigned_to, c.queue_id, (SELECT array_agg(v) FROM public.get_visible_agent_ids(auth.uid()) v), (SELECT public.get_profile_id_for_user(auth.uid())), (SELECT public.i …",
+    "body": "DECLARE v_search text := nullif(btrim(coalesce(p_search, '')), ''); BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sem sessao autenticada.' USING ERRCODE = 'insufficient_privilege'; END IF; RETURN QUERY SELECT c.id, c.name, c.phone, c.company, c.deleted_at, public.contact_trash_purge_after(c.deleted_at) AS purge_after, CASE WHEN public.contact_trash_purge_after(c.deleted_at) IS NULL THEN NULL ELSE GREATEST(0, ceil(extract(epoch FROM (public.contact_trash_purge_after(c.deleted_at) - now())) / 86400))::integer END AS days_left FROM public.contacts c WHERE c.deleted_at IS NOT NULL AND public.can_edit_contact( c.assigned_to, c.queue_id, (SELECT array_agg(v) FROM public.get_visible_agent_ids(a …",
     "raises": [
      "Sem sessao autenticada."
     ],
@@ -38947,25 +38947,15 @@
     "args": "p_ids uuid[]",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_ids uuid[]; v_count integer := 0; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sem sessao autenticada.' USING ERRCODE = 'insufficient_privilege'; END IF; IF NOT coalesce((SELECT public.is_admin_or_supervisor(auth.uid())), false) THEN RAISE EXCEPTION 'Expurgo definitivo exige admin ou supervisor.' USING ERRCODE = 'insufficient_privilege'; END IF; IF p_ids IS NULL OR array_length(p_ids, 1) IS NULL THEN RETURN 0; END IF; SELECT array_agg(c.id) INTO v_ids FROM public.contacts c WHERE c.id = ANY(p_ids) AND c.deleted_at IS NOT NULL AND public.contact_trash_purge_after(c.deleted_at) <= now(); IF v_ids IS NULL THEN RAISE EXCEPTION 'Nenhum contato elegivel: o expurgo definitivo so libe …",
+    "body": "BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sem sessao autenticada.' USING ERRCODE = 'insufficient_privilege'; END IF; RAISE EXCEPTION 'O expurgo definitivo da lixeira está desligado: contatos excluídos ficam guardados para sempre e podem ser restaurados.' USING ERRCODE = 'feature_not_supported'; END;",
     "raises": [
      "Sem sessao autenticada.",
-     "Expurgo definitivo exige admin ou supervisor.",
-     "Nenhum contato elegivel: o expurgo definitivo so libera depois de 30 dias na lixeira.",
-     "Expurgo bloqueado: o contato ainda tem vinculos (conversas/mensagens) que precisam de tratamento antes."
+     "O expurgo definitivo da lixeira está desligado: contatos excluídos ficam guardados para sempre e podem ser restaurados."
     ],
-    "tables": [
-     "contacts",
-     "copilot_conversation_scores",
-     "copilot_feedback",
-     "copilot_help_requests",
-     "copilot_outcomes",
-     "copilot_sessions",
-     "v_ids"
-    ]
+    "tables": []
    },
    "uid": {
     "args": "",
@@ -52483,6 +52473,7 @@
    "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
    "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql",
    "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
+   "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -70310,6 +70301,22 @@
     "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "purge_contacts",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "contact_trash_purge_after",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -76203,11 +76210,6 @@
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
    },
    {
-    "function": "contacts_trash",
-    "msg": "Sem sessao autenticada.",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
-   },
-   {
     "function": "restore_contacts",
     "msg": "Sem sessao autenticada.",
     "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
@@ -76218,24 +76220,19 @@
     "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
    },
    {
+    "function": "contacts_trash",
+    "msg": "Sem sessao autenticada.",
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
+   },
+   {
     "function": "purge_contacts",
     "msg": "Sem sessao autenticada.",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
    },
    {
     "function": "purge_contacts",
-    "msg": "Expurgo definitivo exige admin ou supervisor.",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
-   },
-   {
-    "function": "purge_contacts",
-    "msg": "Nenhum contato elegivel: o expurgo definitivo so libera depois de 30 dias na lixeira.",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
-   },
-   {
-    "function": "purge_contacts",
-    "msg": "Expurgo bloqueado: o contato ainda tem vinculos (conversas/mensagens) que precisam de tratamento antes.",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
+    "msg": "O expurgo definitivo da lixeira está desligado: contatos excluídos ficam guardados para sempre e podem ser restaurados.",
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
    },
    {
     "function": "espera_contem",
@@ -80398,7 +80395,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2499,
+  "components_count": 2500,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -84204,8 +84201,8 @@
   },
   {
    "module": "src/components",
-   "files": 2497,
-   "lines": 421535,
+   "files": 2498,
+   "lines": 421520,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -85351,7 +85348,7 @@
   {
    "module": "src/services",
    "files": 41,
-   "lines": 6191,
+   "lines": 6217,
    "tables": [
     "ai_conversation_tags",
     "audit_logs",
@@ -85914,8 +85911,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1274,
-   "lines": 134029,
+   "files": 1275,
+   "lines": 134156,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -107430,11 +107427,11 @@
    },
    {
     "file": "src/components/contacts/ContactsTrashDialog.tsx",
-    "text": "do desenho de retenção: restaurar (mesma permissão de quem excluiu) e apagar"
+    "text": "do desenho de retenção: restaurar (mesma permissão de quem excluiu) e nada mais."
    },
    {
     "file": "src/components/contacts/ContactsTrashDialog.tsx",
-    "text": "de vez (só admin/supervisor, só depois dos 30 dias). O prazo exibido vem do"
+    "text": "de vez nem prazo na tela — o contato excluído fica guardado para sempre."
    },
    {
     "file": "src/components/contacts/ContactsView.tsx",
@@ -112869,6 +112866,10 @@
     "text": "(`contacts_trash`), que lê a única fonte da regra (`contact_trash_purge_after`)."
    },
    {
+    "file": "src/services/contactTrash.service.ts",
+    "text": "* NULL = não existe prazo: o expurgo está desligado por decisão do dono. */"
+   },
+   {
     "file": "src/services/inbox.service.ts",
     "text": "* A leitura NÃO pode ser um `select().not()` sem `range`: o PostgREST devolve só a"
    },
@@ -115995,6 +115996,10 @@
    {
     "file": "supabase/migrations/20261205185000_ia058_alerta_consumo_anomalo.sql",
     "text": "from por_funcao order by chamadas desc limit p_top) f), '[]'::jsonb)"
+   },
+   {
+    "file": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
+    "text": "4064 (\"LGPD é eliminação\") cai na mesma regra."
    }
   ],
   "db_constraints": [
@@ -165266,6 +165271,14 @@
    {
     "file": "src/components/contacts/__tests__/ContactsTableDesign.test.tsx",
     "name": "ZD-064 · o painel de colunas volta a mostrar a coluna desligada"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactsTrashDialog.semExpurgo.test.tsx",
+    "name": "CT-086 lixeira sem expurgo"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactsTrashDialog.semExpurgo.test.tsx",
+    "name": "não oferece "
    },
    {
     "file": "src/components/contacts/__tests__/ContactsView.contratoFonte.test.ts",
@@ -235172,6 +235185,18 @@
     "name": "nunca esconde a falha: mensagem desconhecida sobe como veio"
    },
    {
+    "file": "src/services/__tests__/contactTrash.service.test.ts",
+    "name": "CT-086 expurgo desligado"
+   },
+   {
+    "file": "src/services/__tests__/contactTrash.service.test.ts",
+    "name": "traduz a recusa do servidor em "
+   },
+   {
+    "file": "src/services/__tests__/contactTrash.service.test.ts",
+    "name": "não classifica nada como Expurgável quando o servidor manda days_left NULL"
+   },
+   {
     "file": "src/services/__tests__/evolution.service.test.ts",
     "name": "getEvolutionInstances"
    },
@@ -271485,10 +271510,10 @@
     "args": "p_deleted_at timestamptz",
     "returns": "timestamptz",
     "lang": "sql",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "SELECT p_deleted_at + interval '30 days';",
+    "body": "SELECT NULL::timestamptz;",
     "raises": [],
     "tables": []
    },
@@ -271496,10 +271521,10 @@
     "args": "p_search text DEFAULT NULL, p_limit integer DEFAULT 200, p_offset integer DEFAULT 0",
     "returns": "TABLE(\n  id uuid,\n  name text,\n  phone text,\n  company text,\n  deleted_at timestamptz,\n  purge_after timestamptz,\n  days_left integer\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_search text := nullif(btrim(coalesce(p_search, '')), ''); BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sem sessao autenticada.' USING ERRCODE = 'insufficient_privilege'; END IF; RETURN QUERY SELECT c.id, c.name, c.phone, c.company, c.deleted_at, public.contact_trash_purge_after(c.deleted_at) AS purge_after, GREATEST(0, ceil(extract(epoch FROM (public.contact_trash_purge_after(c.deleted_at) - now())) / 86400))::integer AS days_left FROM public.contacts c WHERE c.deleted_at IS NOT NULL AND public.can_edit_contact( c.assigned_to, c.queue_id, (SELECT array_agg(v) FROM public.get_visible_agent_ids(auth.uid()) v), (SELECT public.get_profile_id_for_user(auth.uid())), (SELECT public.i …",
+    "body": "DECLARE v_search text := nullif(btrim(coalesce(p_search, '')), ''); BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sem sessao autenticada.' USING ERRCODE = 'insufficient_privilege'; END IF; RETURN QUERY SELECT c.id, c.name, c.phone, c.company, c.deleted_at, public.contact_trash_purge_after(c.deleted_at) AS purge_after, CASE WHEN public.contact_trash_purge_after(c.deleted_at) IS NULL THEN NULL ELSE GREATEST(0, ceil(extract(epoch FROM (public.contact_trash_purge_after(c.deleted_at) - now())) / 86400))::integer END AS days_left FROM public.contacts c WHERE c.deleted_at IS NOT NULL AND public.can_edit_contact( c.assigned_to, c.queue_id, (SELECT array_agg(v) FROM public.get_visible_agent_ids(a …",
     "raises": [
      "Sem sessao autenticada."
     ],
@@ -271531,25 +271556,15 @@
     "args": "p_ids uuid[]",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_ids uuid[]; v_count integer := 0; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sem sessao autenticada.' USING ERRCODE = 'insufficient_privilege'; END IF; IF NOT coalesce((SELECT public.is_admin_or_supervisor(auth.uid())), false) THEN RAISE EXCEPTION 'Expurgo definitivo exige admin ou supervisor.' USING ERRCODE = 'insufficient_privilege'; END IF; IF p_ids IS NULL OR array_length(p_ids, 1) IS NULL THEN RETURN 0; END IF; SELECT array_agg(c.id) INTO v_ids FROM public.contacts c WHERE c.id = ANY(p_ids) AND c.deleted_at IS NOT NULL AND public.contact_trash_purge_after(c.deleted_at) <= now(); IF v_ids IS NULL THEN RAISE EXCEPTION 'Nenhum contato elegivel: o expurgo definitivo so libe …",
+    "body": "BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sem sessao autenticada.' USING ERRCODE = 'insufficient_privilege'; END IF; RAISE EXCEPTION 'O expurgo definitivo da lixeira está desligado: contatos excluídos ficam guardados para sempre e podem ser restaurados.' USING ERRCODE = 'feature_not_supported'; END;",
     "raises": [
      "Sem sessao autenticada.",
-     "Expurgo definitivo exige admin ou supervisor.",
-     "Nenhum contato elegivel: o expurgo definitivo so libera depois de 30 dias na lixeira.",
-     "Expurgo bloqueado: o contato ainda tem vinculos (conversas/mensagens) que precisam de tratamento antes."
+     "O expurgo definitivo da lixeira está desligado: contatos excluídos ficam guardados para sempre e podem ser restaurados."
     ],
-    "tables": [
-     "contacts",
-     "copilot_conversation_scores",
-     "copilot_feedback",
-     "copilot_help_requests",
-     "copilot_outcomes",
-     "copilot_sessions",
-     "v_ids"
-    ]
+    "tables": []
    },
    "uid": {
     "args": "",
@@ -277783,11 +277798,6 @@
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
    },
    {
-    "function": "contacts_trash",
-    "msg": "Sem sessao autenticada.",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
-   },
-   {
     "function": "restore_contacts",
     "msg": "Sem sessao autenticada.",
     "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
@@ -277798,24 +277808,19 @@
     "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
    },
    {
+    "function": "contacts_trash",
+    "msg": "Sem sessao autenticada.",
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
+   },
+   {
     "function": "purge_contacts",
     "msg": "Sem sessao autenticada.",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
    },
    {
     "function": "purge_contacts",
-    "msg": "Expurgo definitivo exige admin ou supervisor.",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
-   },
-   {
-    "function": "purge_contacts",
-    "msg": "Nenhum contato elegivel: o expurgo definitivo so libera depois de 30 dias na lixeira.",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
-   },
-   {
-    "function": "purge_contacts",
-    "msg": "Expurgo bloqueado: o contato ainda tem vinculos (conversas/mensagens) que precisam de tratamento antes.",
-    "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
+    "msg": "O expurgo definitivo da lixeira está desligado: contatos excluídos ficam guardados para sempre e podem ser restaurados.",
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
    },
    {
     "function": "espera_contem",
@@ -287139,6 +287144,7 @@
    "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
    "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
    "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
+   "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -305252,6 +305258,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "purge_contacts",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "contact_trash_purge_after",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
    },
    {
     "kind": "grant",
@@ -341921,13 +341943,13 @@
   },
   "src/components/contacts/ContactsTrashDialog.tsx": {
    "path": "src/components/contacts/ContactsTrashDialog.tsx",
-   "lines": 198,
+   "lines": 132,
    "exports": [
     "function ContactsTrashDialog"
    ],
    "rule_comments": [
-    "do desenho de retenção: restaurar (mesma permissão de quem excluiu) e apagar",
-    "de vez (só admin/supervisor, só depois dos 30 dias). O prazo exibido vem do"
+    "do desenho de retenção: restaurar (mesma permissão de quem excluiu) e nada mais.",
+    "de vez nem prazo na tela — o contato excluído fica guardado para sempre."
    ]
   },
   "src/components/contacts/ContactsView.tsx": {
@@ -343179,6 +343201,19 @@
     "a coluna Ações expõe Conversar, menu e abrir ficha em icones de 30px",
     "ZD-064 · o painel de colunas esconde Cargo mas mantém Contato",
     "ZD-064 · o painel de colunas volta a mostrar a coluna desligada"
+   ]
+  },
+  "src/components/contacts/__tests__/ContactsTrashDialog.semExpurgo.test.tsx": {
+   "path": "src/components/contacts/__tests__/ContactsTrashDialog.semExpurgo.test.tsx",
+   "lines": 51,
+   "is_test": true,
+   "rule_comments": [
+    "Mock no limite do módulo de dados: o componente real roda, só as linhas da",
+    "não pode oferecer o caminho de apagar nem prometer prazo de expurgo."
+   ],
+   "tests": [
+    "CT-086 lixeira sem expurgo",
+    "não oferece "
    ]
   },
   "src/components/contacts/__tests__/ContactsView.contratoFonte.test.ts": {
@@ -429448,7 +429483,7 @@
   },
   "src/services/contactTrash.service.ts": {
    "path": "src/services/contactTrash.service.ts",
-   "lines": 58,
+   "lines": 64,
    "exports": [
     "interface ContactTrashRow",
     "type TrashStatus",
@@ -429471,7 +429506,8 @@
    ],
    "rule_comments": [
     "* O prazo NÃO é recalculado aqui: `purge_after` e `days_left` vêm do servidor",
-    "(`contacts_trash`), que lê a única fonte da regra (`contact_trash_purge_after`)."
+    "(`contacts_trash`), que lê a única fonte da regra (`contact_trash_purge_after`).",
+    "* NULL = não existe prazo: o expurgo está desligado por decisão do dono. */"
    ]
   },
   "src/services/deadLetter.service.ts": {
@@ -430234,17 +430270,21 @@
   },
   "src/services/__tests__/contactTrash.service.test.ts": {
    "path": "src/services/__tests__/contactTrash.service.test.ts",
-   "lines": 32,
+   "lines": 52,
    "is_test": true,
    "rule_comments": [
-    "* CT-086 — regra de retenção na tela. O número de dias vem do servidor"
+    "* CT-086 — regra de retenção na tela. O número de dias vem do servidor",
+    "linguagem de negócio e nunca oferecer o caminho de apagar."
    ],
    "tests": [
     "CT-086 lixeira de contatos",
     "mantém ",
     "libera o expurgo definitivo no último dia (0 ou vencido)",
     "traduz a recusa do servidor em mensagem de negócio",
-    "nunca esconde a falha: mensagem desconhecida sobe como veio"
+    "nunca esconde a falha: mensagem desconhecida sobe como veio",
+    "CT-086 expurgo desligado",
+    "traduz a recusa do servidor em ",
+    "não classifica nada como Expurgável quando o servidor manda days_left NULL"
    ]
   },
   "src/services/__tests__/evolution.service.test.ts": {
@@ -461593,6 +461633,14 @@
     "SELECT p_deleted_at + interval '30 days';"
    ]
   },
+  "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql": {
+   "path": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
+   "lines": 127,
+   "rule_comments": [
+    "4064 (\"LGPD é eliminação\") cai na mesma regra."
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -465670,10 +465718,23 @@
   }
  },
  "git": {
-  "sha": "01b502529612e254fe2afc78eab8aa92545c8ff7",
+  "sha": "584d8a8fbb352db0983ba2c434c8359d854c7074",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "584d8a8f",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(contatos): desliga o expurgo definitivo da lixeira de contatos (CT-086) (#4111)",
+    "files": [
+     "src/components/contacts/ContactsTrashDialog.tsx",
+     "src/components/contacts/__tests__/ContactsTrashDialog.semExpurgo.test.tsx",
+     "src/services/__tests__/contactTrash.service.test.ts",
+     "src/services/contactTrash.service.ts",
+     "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
+    ]
+   },
    {
     "sha": "01b50252",
     "date": "2026-12-15",
@@ -466538,36 +466599,6 @@
      "src/integrations/supabase/types.ts",
      "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
     ]
-   },
-   {
-    "sha": "4a000ed1",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(supervisao): dar consumidor a crisis_room_alerts e entity_versions (#3763)",
-    "files": [
-     ".github/workflows/db-guard.yml",
-     "docs/DB-INVENTORY.md",
-     "docs/pendencias/desligar-sicoob-bridge-d2-c10011.md",
-     "scripts/automation.config.json",
-     "scripts/db-audit/README.md",
-     "scripts/db-audit/c12-entity-versions-crisis-alerts.test.sh",
-     "src/components/admin/CrisisAlertsPanel.tsx",
-     "src/components/admin/CrisisRoom.tsx",
-     "src/components/admin/PlaybookHistoryDialog.tsx",
-     "src/components/admin/PlaybooksManager.tsx",
-     "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx",
-     "src/components/admin/__tests__/CrisisRoom.canais.test.tsx",
-     "src/components/admin/__tests__/CrisisRoom.metricas.test.tsx",
-     "src/components/admin/__tests__/PlaybookHistoryDialog.test.tsx",
-     "src/components/admin/__tests__/PlaybooksManager.historico.test.tsx",
-     "src/hooks/admin/__tests__/useEntityVersions.test.tsx",
-     "src/hooks/admin/useEntityVersions.ts",
-     "src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx",
-     "src/hooks/business/useCrisisRoomAlerts.ts",
-     "supabase/migrations/20261209032200_crisis_room_alerts_dedupe.sql",
-     "supabase/migrations/20261209032210_entity_versions_playbooks.sql",
-     "supabase/migrations/20261209032220_comment_sicoob_contact_mapping.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -466594,6 +466625,18 @@
    [
     "src/components/inbox/chat/ChatInputArea.tsx",
     3
+   ],
+   [
+    "src/components/contacts/ContactsTrashDialog.tsx",
+    2
+   ],
+   [
+    "src/services/__tests__/contactTrash.service.test.ts",
+    2
+   ],
+   [
+    "src/services/contactTrash.service.ts",
+    2
    ],
    [
     "docs/agentes/vercel-deploy.md",
@@ -466637,18 +466680,6 @@
    ],
    [
     "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
-    2
-   ],
-   [
-    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md",
-    2
-   ],
-   [
-    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md",
-    2
-   ],
-   [
-    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md",
     2
    ]
   ]

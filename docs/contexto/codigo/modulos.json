@@ -1581,8 +1581,8 @@
   {
    "modulo": "components/contacts",
    "arquivos": 61,
-   "testes": 69,
-   "linhas": 11452,
+   "testes": 70,
+   "linhas": 11386,
    "itens_menu": [
     "Contatos"
    ],
@@ -19547,7 +19547,7 @@
    "modulo": "services",
    "arquivos": 19,
    "testes": 0,
-   "linhas": 2857,
+   "linhas": 2863,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

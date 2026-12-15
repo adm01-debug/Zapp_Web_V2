@@ -2859,12 +2859,11 @@
     "ContactsTrashDialog"
    ],
    "export_default": null,
-   "linhas": 198,
+   "linhas": 132,
    "dominio": "components/contacts",
    "hooks_locais": [
     "useContactsTrash",
-    "useContactsTrashActions",
-    "useUserRole"
+    "useContactsTrashActions"
    ],
    "tabelas": [],
    "edges": [],
@@ -14361,7 +14360,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 64,
+   "usado_por": 63,
    "orfao": false
   },
   {

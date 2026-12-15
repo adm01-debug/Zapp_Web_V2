@@ -1930,12 +1930,10 @@
    "src/hooks/contacts/useContactSource.ts"
   ],
   "src/components/contacts/ContactsTrashDialog.tsx": [
-   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/hooks/contacts/useContactsTrash.ts",
-   "src/hooks/system/useUserRole.ts",
    "src/services/contactTrash.service.ts"
   ],
   "src/components/contacts/ContactsView.tsx": [

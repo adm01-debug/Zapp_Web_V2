@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `01b5025296` · branch `main` · 2026-12-15 10:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `584d8a8fbb` · branch `main` · 2026-12-15 11:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1214,7 +1214,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transfer_team_conversation_department` | not_authorized | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `transfer_team_conversation_department` | conversation_not_found | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `transfer_team_conversation_department` | not_a_department_conversation | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| … +828 linhas — lista completa em `context.json` | | |
+| … +826 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4920,7 +4920,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25039 testes em 2697 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25044 testes em 2698 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5224,7 +5224,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useSLAHistory.test.tsx` | 17 | useSLAHistory · initializes with loading state · fetches data for 7d period · fetches data for 30d period … |
 | `src/hooks/__tests__/useSLANotifications.contract.test.ts` | 17 | useSLANotifications — contrato do payload · estouro marca o alerta de erro com a ação Abrir conversa e 10s de exibição · estouro já marcado no INSERT também avisa (dedupe é do hook, não do clique) · estouro que já vinha marcado na linha anterior não repete o aviso … |
 | `src/hooks/analytics/__tests__/useAIBudgetSummary.test.ts` | 17 | normalizarResumo · devolve estrutura vazia quando a RPC não retorna nada · converte números em texto e ignora itens inválidos · ordena funções por reservado e dias por data … |
-| … +2397 linhas — lista completa em `context.json` | | |
+| … +2398 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5608,8 +5608,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | snapshot da prop foi capturado antes dele e nao pode sobrescreve-lo — senao | `src/components/contacts/ContactKanbanView.tsx` |
 | Item so aparece quando o usuario pode excluir ESTE contato (a permissao | `src/components/contacts/ContactListItem.tsx` |
 | `total_count` vem do servidor sobre o filtro inteiro (antes do LIMIT), não | `src/components/contacts/ContactToolbar.tsx` |
-| do desenho de retenção: restaurar (mesma permissão de quem excluiu) e apagar | `src/components/contacts/ContactsTrashDialog.tsx` |
-| de vez (só admin/supervisor, só depois dos 30 dias). O prazo exibido vem do | `src/components/contacts/ContactsTrashDialog.tsx` |
+| do desenho de retenção: restaurar (mesma permissão de quem excluiu) e nada mais. | `src/components/contacts/ContactsTrashDialog.tsx` |
+| de vez nem prazo na tela — o contato excluído fica guardado para sempre. | `src/components/contacts/ContactsTrashDialog.tsx` |
 | deve ser bloqueado -- mesma semântica do item avulso (`undefined` = segue | `src/components/contacts/ContactsView.tsx` |
 | permissão habilita; seleção sem informação não bloqueia. | `src/components/contacts/ContactsView.tsx` |
 | * Mesclar não tem permissão por contato: a RPC `merge_contacts_atomic` recusa | `src/components/contacts/ContactsView.tsx` |
@@ -5758,4 +5758,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | R2-INB-014: `writeText` pode rejeitar (permissão negada / contexto inseguro). Sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | `zappMotion` (`deliberate` + `ease.standard`) — o kit não carrega prazo solto. | `src/components/inbox/chat/motion/DrawLine.tsx` |
 | * Prazo do realce, em ms — derivado de `zappDurations` (nada solto no kit). */ | `src/components/inbox/chat/motion/FlashRing.tsx` |
-| … +1992 linhas — lista completa em `context.json` | |
+| … +1994 linhas — lista completa em `context.json` | |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "01b502529612e254fe2afc78eab8aa92545c8ff7",
+  "commit": "584d8a8fbb352db0983ba2c434c8359d854c7074",
   "branch": "main",
-  "data_commit": "2026-12-15T09:27:54Z",
+  "data_commit": "2026-12-15T08:05:47-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "584d8a8f",
+    "data": "2026-12-15",
+    "assunto": "fix(contatos): desliga o expurgo definitivo da lixeira de contatos (CT-086) (#4111)"
+   },
    {
     "sha": "01b50252",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "15c02820",
     "data": "2026-12-13",
     "assunto": "feat(copilot): liga kit por ocasião e gatilho de mockup no input do chat (CV-089/CV-090) (#3906)"
-   },
-   {
-    "sha": "4d7d93cb",
-    "data": "2026-12-13",
-    "assunto": "feat(contatos): lixeira de 30 dias com restaurar e apagar de vez (CT-086/CT-087) (#3948)"
    }
   ],
-  "arquivos_mudados_7d": 1628,
+  "arquivos_mudados_7d": 1630,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 159
+    "mudancas": 161
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15444,
-  "arquivos_codigo": 5610,
-  "linhas_codigo": 1028851,
+  "arquivos_total": 15446,
+  "arquivos_codigo": 5611,
+  "linhas_codigo": 1028862,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -326,9 +326,9 @@
   "hooks": 609,
   "edge_functions": 96,
   "tabelas": 239,
-  "migrations": 1274,
+  "migrations": 1275,
   "cron_jobs": 52,
-  "testes": 3099,
+  "testes": 3100,
   "workflows": 26,
   "scripts": 472,
   "docs_md": 4028
@@ -763,8 +763,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2497,
-   "linhas": 421535
+   "arquivos": 2498,
+   "linhas": 421520
   },
   "src/config": {
    "arquivos": 3,
@@ -820,7 +820,7 @@
   },
   "src/services": {
    "arquivos": 41,
-   "linhas": 6191
+   "linhas": 6217
   },
   "src/styles": {
    "arquivos": 10,

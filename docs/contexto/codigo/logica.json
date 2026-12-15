@@ -6474,7 +6474,7 @@
     "restoreContacts"
    ],
    "export_default": null,
-   "linhas": 58,
+   "linhas": 64,
    "tabelas": [],
    "rpcs": [
     "contacts_trash",

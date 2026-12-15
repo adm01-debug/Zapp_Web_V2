@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2604,
- "arestas": 9130,
+ "arestas": 9128,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -78,11 +78,11 @@
   },
   {
    "arquivo": "src/hooks/system/useUserRole.ts",
-   "importado_por": 65
+   "importado_por": 64
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 64
+   "importado_por": 63
   },
   {
    "arquivo": "src/components/ui/switch.tsx",

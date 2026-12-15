@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `01b502529612e254fe2afc78eab8aa92545c8ff7` (2026-12-15T09:27:54Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `584d8a8fbb352db0983ba2c434c8359d854c7074` (2026-12-15T08:05:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4949), Markdown (4028), SQL (3182), JSON (1942), JavaScript (540), Shell (269), Python (125), YAML (43)
+- linguagens: TypeScript (4950), Markdown (4028), SQL (3183), JSON (1942), JavaScript (540), Shell (269), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15444 |
-| arquivos_codigo | 5610 |
-| linhas_codigo | 1028851 |
+| arquivos_total | 15446 |
+| arquivos_codigo | 5611 |
+| linhas_codigo | 1028862 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 609 |
 | edge_functions | 96 |
 | tabelas | 239 |
-| migrations | 1274 |
+| migrations | 1275 |
 | cron_jobs | 52 |
-| testes | 3099 |
+| testes | 3100 |
 | workflows | 26 |
 | scripts | 472 |
 | docs_md | 4028 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (943), src/pages (36), src/features (2)
 - hooks: src/hooks (522), src/components (74), src/contexts (2)
 - servicos_logica: src/lib (169), src/services (22), src/utils (9)
-- testes: co-localizado (__tests__) (2336), outro (267), co-localizado (*.test) (221)
+- testes: co-localizado (__tests__) (2337), outro (267), co-localizado (*.test) (221)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (321), scripts/ci (43), scripts/e2e-isolated (41)
@@ -431,14 +431,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 102952 nós · 175413 arestas · 9176 comunidades · grafo do commit `01b50252`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), TalkXSuppression.tsx (1663), react (1531), utils.ts (1073), client.ts (958), vitest (841), ref_node_fs (680), cn (632), DashboardView.tsx (604), validation.ts (572), @tanstack/react-query (558), ref_https (465)
+- 102959 nós · 175408 arestas · 9076 comunidades · grafo do commit `584d8a8f`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), TalkXSuppression.tsx (1392), vitest (1323), react (1281), cn (894), ref_node_fs (724), tooltip.tsx (712), @tanstack/react-query (693), schemas.ts (602), DashboardView.tsx (600), validation.ts (599), useAuth (539)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (32)
-- docs/DB-INVENTORY.md (29)
+- docs/DB-INVENTORY.md (28)
 - docs/talkx/ESTADOS.md (25)
 - docs/pendencias/_ordem.md (24)
 - ESTADO.md (23)
@@ -576,6 +576,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `584d8a8f` fix(contatos): desliga o expurgo definitivo da lixeira de contatos (CT-086) (#4111)
 - 2026-12-15 `01b50252` docs(ledger): uniao sem perda das 15 PRs de ledger em conflito (#4101)
 - 2026-12-15 `8a635d6d` chore(ledger): fecha E09, SL-006 e E83 com o run verde do e2e-logado na main (#4087)
 - 2026-12-15 `ebfeb634` docs(integracoes): proposta de contrato da mensagem automatica a cliente (#4081)
@@ -590,7 +591,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `a050fb12` feat(talkx): Ajuda registra leitura e a grade vira ranking com 30+ leituras (#3934)
 - 2026-12-14 `10b54f86` feat(dispositivos): entrada para instalar o app (#3984)
 - 2026-12-14 `4b7fa4c0` docs(ledger): fecha 6 cards conferidos no codigo (5 de a11y + envio agendado L01) (#3978)
-- 2026-12-14 `2c1c81d3` feat(relatorios): exportar relatorio avancado em CSV (L-03) (#3919)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
