@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "fadc4bf9ebf6306c4c284f21fec6d89bcf8813fbb71a57b162c15421cc837dc5"
+    "sha256": "8247c1066dbc70bd0928c498580fd24404de43a9c89987ca4971f85164e8001d"
   },
   "summary": {
-    "function_count": 98,
-    "source_file_count": 210,
+    "function_count": 97,
+    "source_file_count": 201,
     "verify_jwt_true": 80,
-    "verify_jwt_false": 18
+    "verify_jwt_false": 17
   },
   "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
   "source_files": [
@@ -370,11 +370,6 @@
       "sha256": "616d504f1e8416ee08556c562a76ba2a7f547a9b18e2a2a9c64b986d2555a74a"
     },
     {
-      "path": "supabase/functions/_shared/pode-fechar.ts",
-      "bytes": 7628,
-      "sha256": "8ca9baf8f8cc0e95e145eb0612fcbf059a7f938ca6b1318da67e067fa3eb8d50"
-    },
-    {
       "path": "supabase/functions/_shared/postgrest-filters.ts",
       "bytes": 849,
       "sha256": "5570aa4f0459b218bd557d52d08ed7eb24b133ef65233c80589d5fffd725a4b8"
@@ -383,36 +378,6 @@
       "path": "supabase/functions/_shared/preservar-numeros.ts",
       "bytes": 5976,
       "sha256": "06d8210b450bcc14a6752c19155540f425a536fb102650aa2646669cc161002b"
-    },
-    {
-      "path": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
-      "bytes": 6604,
-      "sha256": "b83c1e995b5b7e4c4c607013da70661b404e15dca3755db47c4e9acad4a4d1a2"
-    },
-    {
-      "path": "supabase/functions/_shared/promo-tarefas/contrato.ts",
-      "bytes": 5855,
-      "sha256": "d0002b666b3a1564a40008b88ca7fb66da78a244e38c911431a2ad327273b3e8"
-    },
-    {
-      "path": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-      "bytes": 106985,
-      "sha256": "1cc5c345aadad3ea178b3e1e7eae9f65c4dfa9003ed8b5e2191d1efcb4756f1d"
-    },
-    {
-      "path": "supabase/functions/_shared/promo-tarefas/envelope.ts",
-      "bytes": 6434,
-      "sha256": "fce784aaad9ad7b9750c7ccc251e527cabad47edccaf54bf8190aafc038c3f88"
-    },
-    {
-      "path": "supabase/functions/_shared/promo-tarefas/eventos.ts",
-      "bytes": 12551,
-      "sha256": "b9f76fcd546c6a596816818e8450faeeea981094cfb228ecb52bd25c1fd512f5"
-    },
-    {
-      "path": "supabase/functions/_shared/promo-tarefas/http.ts",
-      "bytes": 3195,
-      "sha256": "2e8cc4abb3aac7050d1d8d56ec8b68b66b72ba4f71e17c9c2f8ad808900fe766"
     },
     {
       "path": "supabase/functions/_shared/qr-attempts.ts",
@@ -680,6 +645,11 @@
       "sha256": "0a55ad677fa500a11f2932cf437fa529703fce6c898a66f12d021ee01816c0f1"
     },
     {
+      "path": "supabase/functions/cliente-respondeu-despachar/index.ts",
+      "bytes": 13557,
+      "sha256": "d2233d8ae7b6d1f663d2ef18ab488cd62f83cd3ed3dea8a47dd867dbafb47368"
+    },
+    {
       "path": "supabase/functions/connection-health-check/index.ts",
       "bytes": 59416,
       "sha256": "27b63dc6227f9db046978d70a90033092e4e3ab662986cfd4946b16131c4ceaa"
@@ -763,21 +733,6 @@
       "path": "supabase/functions/elevenlabs-webhook/index.ts",
       "bytes": 8242,
       "sha256": "8998bcf197cae7388bb7e04e543ecc956879eae5ed43c59e4bbaf77306ef347d"
-    },
-    {
-      "path": "supabase/functions/eventos-despachante/index.ts",
-      "bytes": 1259,
-      "sha256": "d9bfb8731a141e9a1aded417c4ff0c321e9ad5a3ab32eea23a38adf03a51a0e2"
-    },
-    {
-      "path": "supabase/functions/eventos-inbox/caixa.ts",
-      "bytes": 4493,
-      "sha256": "73006559649a6f3f10653f2c6c39a1f199e238a079ef9f027db7b802150eea35"
-    },
-    {
-      "path": "supabase/functions/eventos-inbox/index.ts",
-      "bytes": 2541,
-      "sha256": "268a5191d57295cc466eb60fef74fc9ec4b6a018d8eb2b88cdec5559ba6d185e"
     },
     {
       "path": "supabase/functions/evolution-api/index.ts",
@@ -1061,8 +1016,8 @@
     },
     {
       "path": "supabase/functions/whatsapp-webhook/index.ts",
-      "bytes": 15371,
-      "sha256": "87780088159f42439b565011078788181a23246938b974af26b509df1e53e7dc"
+      "bytes": 12116,
+      "sha256": "81bd1030b69feb91454b9a752b40c0115000eaa0856f5cf3fdb06b1ac754c9c7"
     }
   ],
   "functions": [
@@ -1909,6 +1864,22 @@
       ]
     },
     {
+      "name": "cliente-respondeu-despachar",
+      "entrypoint": "supabase/functions/cliente-respondeu-despachar/index.ts",
+      "verify_jwt": false,
+      "source_sha256": "f243178879babf44deb7e47d06a5f15c7b2450ae357c78e95ef71da85c01a9f5",
+      "source_files": [
+        "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/cron-secret-auth.ts",
+        "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/rate-limit-log.ts",
+        "supabase/functions/_shared/redact-pii.ts",
+        "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/validation.ts",
+        "supabase/functions/cliente-respondeu-despachar/index.ts"
+      ]
+    },
+    {
       "name": "connection-health-check",
       "entrypoint": "supabase/functions/connection-health-check/index.ts",
       "verify_jwt": false,
@@ -2228,37 +2199,6 @@
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/_shared/webhook-signature.ts",
         "supabase/functions/elevenlabs-webhook/index.ts"
-      ]
-    },
-    {
-      "name": "eventos-despachante",
-      "entrypoint": "supabase/functions/eventos-despachante/index.ts",
-      "verify_jwt": false,
-      "source_sha256": "f6d4020848d72f949b05efbcc98cfbbba47fb0258606414a0b20390e9882f358",
-      "source_files": [
-        "supabase/functions/_shared/promo-tarefas/assinatura.ts",
-        "supabase/functions/_shared/promo-tarefas/contrato.ts",
-        "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-        "supabase/functions/_shared/promo-tarefas/envelope.ts",
-        "supabase/functions/_shared/promo-tarefas/eventos.ts",
-        "supabase/functions/_shared/promo-tarefas/http.ts",
-        "supabase/functions/eventos-despachante/index.ts"
-      ]
-    },
-    {
-      "name": "eventos-inbox",
-      "entrypoint": "supabase/functions/eventos-inbox/index.ts",
-      "verify_jwt": false,
-      "source_sha256": "3f8cb0fda85e711041ab788f48ebf42be17cb397862cf993b3fffcf37e8b34c0",
-      "source_files": [
-        "supabase/functions/_shared/promo-tarefas/assinatura.ts",
-        "supabase/functions/_shared/promo-tarefas/contrato.ts",
-        "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-        "supabase/functions/_shared/promo-tarefas/envelope.ts",
-        "supabase/functions/_shared/promo-tarefas/eventos.ts",
-        "supabase/functions/_shared/promo-tarefas/http.ts",
-        "supabase/functions/eventos-inbox/caixa.ts",
-        "supabase/functions/eventos-inbox/index.ts"
       ]
     },
     {
@@ -3217,7 +3157,7 @@
       "name": "whatsapp-webhook",
       "entrypoint": "supabase/functions/whatsapp-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "92fa5510c6a3088ce710cd39d958cdc219c43c00d12b66fe01897338c501ba54",
+      "source_sha256": "aabff40d8f0862d691b82fcd0627e40eb4b07a1724aeb7f7badddc616c19310f",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/cron-secret-auth.ts",
@@ -3227,7 +3167,6 @@
         "supabase/functions/_shared/evolution-types.ts",
         "supabase/functions/_shared/hmac-validation.ts",
         "supabase/functions/_shared/media-egress.ts",
-        "supabase/functions/_shared/pode-fechar.ts",
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-policy.ts",
@@ -3237,5 +3176,5 @@
       ]
     }
   ],
-  "manifest_sha256": "e33b49a8a13a267deca2d65f6ffcdaeee5bcca9ba607e0cdcf466d7e6105fe82"
+  "manifest_sha256": "d53ffb2f5e043302829686c97e440631870559dddbcebb4d772a81411d967f4d"
 }

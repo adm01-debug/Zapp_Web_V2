@@ -23,17 +23,6 @@ partir do código e falha quando:
 |---|---|
 | A | 72 |
 | B | 2 |
-<<<<<<< HEAD
-| C | 6 |
-| D | 7 |
-| E | 11 |
-| **total** | **98** |
-=======
-| C | 7 |
-| D | 6 |
-| E | 17 |
-| **total** | **97** |
->>>>>>> origin/main
 
 ## Tabela
 
