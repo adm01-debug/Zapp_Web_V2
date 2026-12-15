@@ -158,3 +158,5 @@ mantém a lista honesta.
 - `tarefas-api`
 - `tarefas-inbox`
 - `voice-copilot-action`
+
+| `zapp-send` | D | `supabase/config.toml:136` |
