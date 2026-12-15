@@ -154,15 +154,24 @@ describe('useCRUD', () => {
     expect(mockFrom).toHaveBeenCalledWith('test_table');
   });
 
-  it('bulkDelete calls delete with multiple ids', async () => {
+  it('bulkDelete arquiva (update com deleted_at) em vez de apagar', async () => {
+    const updateIn = vi.fn().mockResolvedValue({ error: null });
+    const deleteIn = vi.fn().mockResolvedValue({ error: null });
+    const deleteSpy = vi.fn().mockReturnValue({ in: deleteIn });
+    mockFrom.mockReturnValue({
+      update: vi.fn().mockReturnValue({ in: updateIn }),
+      delete: deleteSpy,
+    });
     const { result } = renderHook(
       () => useCRUD<TestEntity>({ tableName: 'test_table' }),
       { wrapper: createWrapper() }
     );
-
     await act(async () => {
       await result.current.bulkDelete(['id1', 'id2', 'id3']);
     });
+    expect(updateIn).toHaveBeenCalledWith('id', ['id1', 'id2', 'id3']);
+    expect(deleteSpy).not.toHaveBeenCalled();
+  });
 
     expect(mockFrom).toHaveBeenCalledWith('test_table');
   });
