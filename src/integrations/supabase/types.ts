@@ -16421,6 +16421,10 @@ export type Database = {
         }
         Returns: number
       }
+      soft_delete_team_message: {
+        Args: { p_message_id: string }
+        Returns: Json
+      }
       snapshot_talkx_campaign_audience: {
         Args: { p_campaign_id: string; p_expected_revision: number }
         Returns: Json
