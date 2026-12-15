@@ -1,6 +1,6 @@
 # X052 — Aba e campanha na URL
 
-- **Estado**: J? PRONTO
+- **Estado**: Já PRONTO
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.6 Talk X — Fase 5 · Kit, estados, modais, navegação (X042–X056: 6 concluídos, 9 pendentes)
 
@@ -13,9 +13,9 @@ Aba e campanha na URL.
 ## Estado real conferido
 
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
-- **Planejado**: talkxRoute com campaign=<id> ? **entregue** em 28/11/2026
+- **Planejado**: talkxRoute com campaign=<id> é **entregue** em 28/11/2026
 - **Existe hoje** (evidência da auditoria): talkxTabRoute.ts (aba/sub) e talkxWizardRoute.ts; monitor/agendada/andamento só em useState (TalkXView.tsx:50-52)
-- **Falta**: ?
+- **Falta**: é
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

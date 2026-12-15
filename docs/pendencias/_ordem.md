@@ -106,7 +106,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 100. 94. [X036](<va-nculo-em-lote-zappa-crm-360-com-trilha-x036.md>) — Vínculo em lote ZAPP↔CRM 360 com trilha · **P1** · ✅ IMPLEMENTADO
 95. [X041](<nega-cio-ganho-vira-conversa-o-receita-e-roi-x041.md>) — Negócio ganho vira conversão; receita e ROI · **P1** · ✅ IMPLEMENTADO
 96. [X056](<cidade-uf-origem-preenchidas-em-contacts-x056.md>) — Cidade/UF/origem preenchidas em contacts · **P1** · IMPLEMENTADO · depende: X037, X040
-97. [X057](<va-rios-segmentos-por-campanha-x057.md>) — Vários segmentos por campanha · **P1** · ? IMPLEMENTADO
+97. [X057](<va-rios-segmentos-por-campanha-x057.md>) — Vários segmentos por campanha · **P1** · é IMPLEMENTADO
 98. [X062](<assinar-ma-dia-do-bucket-no-envio-x062.md>) — Assinar mídia do bucket no envio · **P1** · IMPLEMENTADO · depende: X061
 99. [X095](<envio-de-arquivo-no-lugar-da-url-x095.md>) — Envio de arquivo no lugar da URL · **P1** · IMPLEMENTADO · depende: X061
 100. [X100](<compilador-de-regras-v2-no-servidor-x100.md>) — Compilador de regras v2 no servidor · **P1** · IMPLEMENTADO (05/12/2026) · depende: X037, X040
@@ -120,7 +120,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 108. [X156](<tela-13-campanha-pausada-x156.md>) — Tela 13 "Campanha pausada" · **P1** · ENTREGUE (02/12/2026) · depende: X143
 109. [F89](<integraa-a-o-da-fila-contra-banco-f89.md>) — Integração da fila contra banco · **P1** · ENTREGUE (02/12/2026)
 110. [IA-009](<kill-switch-desligar-ia-no-servidor-ia009.md>) — Kill switch (desligar IA no servidor) · **P1** · IMPLEMENTADO (01/12/2026)
-111. [IA-019](<minimizar-dados-enviados-ao-modelo-ia019.md>) — Minimizar dados enviados ao modelo · **P1** · ? IMPLEMENTADO
+111. [IA-019](<minimizar-dados-enviados-ao-modelo-ia019.md>) — Minimizar dados enviados ao modelo · **P1** · é IMPLEMENTADO
 112. [IA-049](<registro-de-consumo-nunca-perdido-ia049.md>) — Registro de consumo nunca perdido · **P1** · ✅ IMPLEMENTADO
 113. [IA-054](<quota-por-aa-a-o-na-o-por-linha-de-log-ia054.md>) — Quota por ação (não por linha de log) · **P1** · IMPLEMENTADO (01/12/2026)
 114. [IA-058](<alerta-de-consumo-ana-malo-ia058.md>) — Alerta de consumo anômalo · **P1** · ✅ IMPLEMENTADO
@@ -155,7 +155,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 143. [ARQ-39](<prova-autenticada-da-ca-pia-na-storage-leitura-d-arq39.md>) — Prova autenticada da cópia na Storage + leitura de mídia recebida · **P1** · IMPLEMENTADO
 144. [C-E35](<alertas-operacionais-conexa-es-disco-backup-erro-ce35.md>) — Alertas operacionais (conexões, disco, backup, erro de edge) · **P1** · IMPLEMENTADO
 145. [058](<jobs-lgpd-058.md>) — Jobs LGPD · **P1** · IMPLEMENTADO (migration de agendamento)
-146. [SL-062](<departments-whatsapp-api-key-a-vault-sl062.md>) — departments.whatsapp_api_key → Vault · **P1** · ? IMPLEMENTADO
+146. [SL-062](<departments-whatsapp-api-key-a-vault-sl062.md>) — departments.whatsapp_api_key → Vault · **P1** · é IMPLEMENTADO
 147. [L-04](<chatbot-fluxos-e-chatbot-l1-l04.md>) — Chatbot / fluxos e Chatbot L1 · **P1** · ENTREGUE
 148. [L-05](<automaa-a-es-gena-ricas-regras-gatilhoa-aa-a-o-l05.md>) — Automações genéricas (regras gatilho→ação) · **P1** · IMPLEMENTADO (05/12/2026)
 149. [L-06](<sequa-ncias-de-follow-up-l06.md>) — Sequências de follow-up · **P1** · IMPLEMENTADO (05/12/2026)
@@ -695,7 +695,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 680. [SL-172](<starbackground-sl172.md>) — StarBackground · **P3** · NAO_INICIADO
 681. [SL-197](<tentativas-por-mensagem-message-attempts-sl197.md>) — Tentativas por mensagem (message_attempts) · **P3** · NAO_INICIADO
 682. [SL-201](<recursos-exclusivos-da-go-mute-pin-de-chat-carro-sl201.md>) — Recursos exclusivos da GO (mute/pin de chat, carrossel, link, enquetes, comunidades, newsletter) · **P3** · NAO_INICIADO
-683. [SL-206](<presets-de-filtros-e-deep-link-contact-message-n-sl206.md>) — Presets de filtros e deep link ?contact=/?message= na Inbox · **P3** · NAO_INICIADO
+683. [SL-206](<presets-de-filtros-e-deep-link-contact-message-n-sl206.md>) — Presets de filtros e deep link écontact=/émessage= na Inbox · **P3** · NAO_INICIADO
 684. [E53](<resumo-de-drift-em-1-linha-e53.md>) — Resumo de drift em 1 linha · **P3** · NAO_INICIADO
 685. [E67](<cache-do-bun-e67.md>) — Cache do Bun · **P3** · NAO_INICIADO
 686. [E69](<paralelizar-ci-yml-e69.md>) — Paralelizar ci.yml · **P3** · NAO_INICIADO
@@ -1042,7 +1042,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 1027. [RES-GEOM](<geometria-card-search-box-resgeom.md>) — Geometria; card Search Box · **P3** · BLOQUEADO
 1028. [E53](<geometria-card-search-box-e53.md>) — Geometria; card Search Box · **P3** · BLOQUEADO
 1029. [T93](<snapshot-final-do-banco-t93.md>) — Snapshot final do banco · **P3** · BLOQUEADO
-1030. [F87](<push-a-abre-conversa-cid-na-url-f87.md>) — Push → abre conversa / ?cid= na URL · **P3** · BLOQUEADO
+1030. [F87](<push-a-abre-conversa-cid-na-url-f87.md>) — Push → abre conversa / écid= na URL · **P3** · BLOQUEADO
 1031. [AC-002](<certificaa-a-o-visual-contra-refera-ncia-ac002.md>) — Certificação visual contra referência · **P3** · BLOQUEADO
 1032. [AC-010](<certificaa-a-o-visual-contra-refera-ncia-ac010.md>) — Certificação visual contra referência · **P3** · BLOQUEADO
 1033. [100](<verificaa-a-o-final-em-produa-a-o-100.md>) — Verificação final em produção · **P3** · BLOQUEADO

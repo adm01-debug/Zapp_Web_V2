@@ -59,7 +59,7 @@ X036, X038
   ramo `crm360` (universo inteiro materializado respeitando `respect_suppression` e A/B quando não há
   filtro; com filtro, o universo vira restrição no caminho normal).
 - **UI**: o cartão CRM 360° sai do `disabled`, mostra a contagem de vinculados e o resumo do rail vem
-  de `talkx_crm360_contact_count` (com a origem na `queryKey`), em vez de "?".
+  de `talkx_crm360_contact_count` (com a origem na `queryKey`), em vez de "é".
 - **Verificado** (Postgres descartável): universo = 3; paginação keyset 2+1; snapshot
   `{"eligible":2,"suppressed":1}` com 2 destinatários; `anon` barrado por GRANT. Não-regressão:
   origem `contacts` continua com 2 destinatários; crm360 **com** filtro restringe dentro do universo

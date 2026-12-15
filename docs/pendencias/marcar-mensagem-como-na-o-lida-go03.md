@@ -50,7 +50,7 @@ A lacuna da auditoria (`/chat/markMessageAsUnread` sem rota em `evolution-api/in
 - **GO** — `isGoFlavor` responde `200 { notSupported: true }` (`goActionNotSupported`, L.24), sem I/O no provedor e sem
   alimentar o circuit breaker.
 - **Front trata o `notSupported`** — `src/components/inbox/chat/MessageHoverToolbar.tsx:130-135`: a marcação local no
-  Zapp (`markUnreadInZapp`) acontece **antes**; `res?.notSupported` só registra log ("mantida só no Zapp") e exceção do
+  Zapp (`markUnreadInZapp`) acontece **antes**; `resó.notSupported` só registra log ("mantida só no Zapp") e exceção do
   provedor vira `log.warn`. O atendente recebe `toast.success('Marcada como não lida')` — nunca erro na tela.
 - **Hook** — `src/hooks/evolution/useEvolutionMessaging.ts:71-72` (`markMessageAsUnread` → `callApi('mark-unread', …)`).
 - **Menu de contexto** — `src/components/inbox/MessageContextActions.tsx:100-112,170`.

@@ -14,7 +14,7 @@ Pipeline de Vendas (Kanban de negócios).
 
 - **Estado reportado pela auditoria** (12/10/2026): DIVERGENTE.
 - **Planejado**: FORGOTTEN #3, CSF 37 (SalesPipelineView)
-- **Existe hoje** (evidência da auditoria): Tela removida; ?view=pipeline redireciona para Tarefas (src/hooks/system/useNavigationHistory.ts:115-121, CHANGELOG 07/10); sales_deals/deal_activities só lidos no Contato 360/Histórico (src/components/inbox/tabs/OpenDealsList.tsx); pipeline_stages não existe mais no catálogo
+- **Existe hoje** (evidência da auditoria): Tela removida; éview=pipeline redireciona para Tarefas (src/hooks/system/useNavigationHistory.ts:115-121, CHANGELOG 07/10); sales_deals/deal_activities só lidos no Contato 360/Histórico (src/components/inbox/tabs/OpenDealsList.tsx); pipeline_stages não existe mais no catálogo
 - **Falta**: atualizar docs (ou reabrir gestão de negócios)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 

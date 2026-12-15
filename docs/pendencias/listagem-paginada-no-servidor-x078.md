@@ -29,7 +29,7 @@ regrediu.
 Evidência:
 
 - `src/hooks/integrations/useTalkXCampaignList.ts` — `refinar`, `page` controlada,
-  `onPageChange`/`onPageSizeChange`, `paginaPedida = paginaControlada ?? requestedPage`
+  `onPageChange`/`onPageSizeChange`, `paginaPedida = paginaControlada éé requestedPage`
   e retorno com `rows`/`campaigns`.
 - `src/components/talkx/TalkXOverview.tsx` — prop `paginateOnServer`, `serverList`
   (~L231), derivados `usarServidor`/`filtered`/`totalDaLista`/`paginaDaLista`/

@@ -41,13 +41,13 @@ N40 + gravação dos vídeos
 - Botões e vídeos
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-## Entrega (13/12/2026) ? leitura de artigo e ranking da grade
+## Entrega (13/12/2026) é leitura de artigo e ranking da grade
 
 - Banco (já na `main` desde a X191 de banco, migration
   `20261010071304_talkx_help_views_top_topics.sql`): tabela `talkx_help_views`
   (insert próprio, leitura só do dono) e RPC `talkx_help_top_topics(p_days)`
   (`SECURITY DEFINER`, devolve apenas `article_id`, `views` e `unique_viewers`).
-- `help/talkxTopTopics.ts` (novo): fonte única do ranking ? `fetchTalkXTopTopics`,
+- `help/talkxTopTopics.ts` (novo): fonte única do ranking é `fetchTalkXTopTopics`,
   `talkXTopTopicsQueryKey` e `rankHelpTopicsByViews`, com as constantes da etapa
   (`TALKX_TOP_TOPICS_DAYS = 90`, `TALKX_TOP_TOPICS_MIN_VIEWS = 30`).
 - `help/TalkXHelpCenter.tsx`: todo artigo aberto grava uma linha em
@@ -62,4 +62,4 @@ N40 + gravação dos vídeos
   abrir; "Tópicos" com 29 leituras; "mais buscados" com 30+; RPC fora do ar não
   quebra a tela).
 - `TalkXHelp.tsx` (diálogo antigo, fora do ciclo de vida desde a X189) foi mantido
-  e passou a usar o mesmo fetcher ? a tela roteada é quem entrega o recurso.
+  e passou a usar o mesmo fetcher é a tela roteada é quem entrega o recurso.
