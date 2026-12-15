@@ -99,7 +99,7 @@ partir do código e falha quando:
 | `gmail-sync` | A | `src/hooks/integrations/useGmailLabels.ts:127` · `src/hooks/integrations/useGmailLabels.ts:175` · `src/hooks/integrations/useGmailLabels.ts:216` |
 | `gmail-webhook` | A | `src/components/admin/GmailWebhookMonitor.tsx:230` · `supabase/config.toml:14` |
 | `health` | A | `src/hooks/admin/useSaudeSistema.ts:122` |
-| `integration-messages` | D | `supabase/config.toml:110` |
+| `integration-messages` | D | `supabase/config.toml:116` |
 | `invite-user` | A | `src/components/agents/InviteAgentDialog.tsx:48` · `supabase/config.toml:96` |
 | `message-delivery` | A | `src/lib/invokeEdge.ts:24` · `src/services/outbound-message.service.ts:479` · `supabase/config.toml:49` |
 | `metrics` | A | `src/hooks/admin/useSaudeSistema.ts:158` |

@@ -33,7 +33,7 @@ const h = vi.hoisted(() => {
     renameConvMutation: { isPending: false },
     removeMemberMutation: { isPending: false },
     leaveMutation: { isPending: false },
-    deleteConvMutation: { isPending: false },
+    archiveConvMutation: { isPending: false },
     showScrollDown: false,
     text: '', setText: vi.fn(), replyTo: null, setReplyTo: vi.fn(),
     editingId: null, editText: '', setEditText: vi.fn(),
