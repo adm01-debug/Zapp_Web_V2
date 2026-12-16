@@ -70,7 +70,7 @@ describe('useDeepLinkTelefone — contato encontrado', () => {
     });
     irPara('?view=inbox&telefone=%2B55%20(11)%2098765-4321&origem=supply&ref=OC-9');
     renderHook(() => useDeepLinkTelefone());
-    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-1', null));
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-1', { rascunho: null }));
     expect(searchContacts).toHaveBeenCalledWith(
       expect.objectContaining({ search_term: '5511987654321' }),
     );
@@ -85,8 +85,8 @@ describe('useDeepLinkTelefone — contato encontrado', () => {
     irPara('?view=inbox&telefone=11987654321');
     renderHook(() => useDeepLinkTelefone());
     // Não abre a conversa do contato de sufixo: trata como telefone sem contato.
-    await waitFor(() => expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', null));
-    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-novo', null));
+    await waitFor(() => expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', { rascunho: null }));
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-novo', { rascunho: null }));
     expect(openContactChat).not.toHaveBeenCalledWith('c-outro', expect.anything());
   });
 });
@@ -96,8 +96,8 @@ describe('useDeepLinkTelefone — contato ausente ou falha', () => {
     searchContacts.mockResolvedValue({ data: [], error: null });
     irPara('?view=inbox&telefone=11987654321');
     renderHook(() => useDeepLinkTelefone());
-    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-novo', null));
-    expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', null);
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-novo', { rascunho: null }));
+    expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', { rascunho: null });
     expect(toastMock.success).toHaveBeenCalledWith('Contato criado para este telefone.');
   });
 
@@ -135,7 +135,7 @@ describe('useDeepLinkTelefone — texto pré-preenchido', () => {
     irPara('?view=inbox&telefone=11987654321&texto=Ol%C3%A1%2C%20seu%20t%C3%ADtulo%20venceu');
     renderHook(() => useDeepLinkTelefone());
     await waitFor(() =>
-      expect(openContactChat).toHaveBeenCalledWith('c-1', 'Olá, seu título venceu'),
+      expect(openContactChat).toHaveBeenCalledWith('c-1', { rascunho: 'Olá, seu título venceu' }),
     );
   });
 
@@ -146,7 +146,7 @@ describe('useDeepLinkTelefone — texto pré-preenchido', () => {
     });
     irPara('?view=inbox&telefone=11987654321');
     renderHook(() => useDeepLinkTelefone());
-    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-1', null));
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-1', { rascunho: null }));
   });
 
   it('texto só com espaços vale como ausente', async () => {
@@ -156,7 +156,7 @@ describe('useDeepLinkTelefone — texto pré-preenchido', () => {
     });
     irPara('?view=inbox&telefone=11987654321&texto=%20%20%20');
     renderHook(() => useDeepLinkTelefone());
-    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-1', null));
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-1', { rascunho: null }));
   });
 
   it('corta texto acima de 2000 caracteres', async () => {
@@ -167,7 +167,7 @@ describe('useDeepLinkTelefone — texto pré-preenchido', () => {
     irPara(`?view=inbox&telefone=11987654321&texto=${'a'.repeat(2500)}`);
     renderHook(() => useDeepLinkTelefone());
     await waitFor(() => expect(openContactChat).toHaveBeenCalled());
-    expect(openContactChat.mock.calls[0][1]).toHaveLength(2000);
+    expect(openContactChat.mock.calls[0][1].rascunho).toHaveLength(2000);
   });
 
   it('tira ?texto= e ?nome= da URL junto com os outros parâmetros', async () => {
@@ -190,27 +190,27 @@ describe('useDeepLinkTelefone — criação do contato', () => {
     irPara('?view=inbox&telefone=11987654321&nome=Fornecedor%20Alfa&origem=supply');
     renderHook(() => useDeepLinkTelefone());
     await waitFor(() =>
-      expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', 'Fornecedor Alfa'),
+      expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', { rascunho: 'Fornecedor Alfa' }),
     );
   });
 
   it('nome só com espaços vale como ausente', async () => {
     irPara('?view=inbox&telefone=11987654321&nome=%20%20');
     renderHook(() => useDeepLinkTelefone());
-    await waitFor(() => expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', null));
+    await waitFor(() => expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', { rascunho: null }));
   });
 
   it('leva o texto do link para a conversa do contato criado', async () => {
     irPara('?view=inbox&telefone=11987654321&texto=Ol%C3%A1');
     renderHook(() => useDeepLinkTelefone());
-    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-novo', 'Olá'));
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-novo', { rascunho: 'Olá' }));
   });
 
   it('abre sem anunciar criação quando o contato já existia (corrida)', async () => {
     criarContatoDoDeepLink.mockResolvedValue({ ok: true, contactId: 'c-ja-existia', criado: false });
     irPara('?view=inbox&telefone=11987654321');
     renderHook(() => useDeepLinkTelefone());
-    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-ja-existia', null));
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-ja-existia', { rascunho: null }));
     expect(toastMock.success).not.toHaveBeenCalled();
   });
 

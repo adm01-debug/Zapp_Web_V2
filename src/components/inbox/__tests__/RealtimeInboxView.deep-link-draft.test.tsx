@@ -147,7 +147,7 @@ describe('RealtimeInboxView — rascunho do deep link chega ao painel de convers
     expect(rascunhoNoPainel()).toBe('');
 
     act(() => {
-      openContactChat(CONTATO, 'Olá! Sobre o pedido 123, segue a cobrança.');
+      openContactChat(CONTATO, { rascunho: 'Olá! Sobre o pedido 123, segue a cobrança.' });
     });
 
     await waitFor(() =>
