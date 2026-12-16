@@ -38,7 +38,7 @@ migration="$repo_root/supabase/migrations/20261209031600_ia093_sincronizar_prome
 arq_antiga="$repo_root/supabase/migrations/20261205191000_ia093_compromissos_estados.sql"
 arq_profile="$repo_root/supabase/migrations/20260928140000_tasks_unify_reminders_kanban.sql"
 arq_visible="$repo_root/supabase/migrations/20260909200000_harden_inbox_contact_authorization.sql"
-postgres_image="${SINCPROM_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${SINCPROM_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-sincprom-test-$$"
 sem_correcao="${ZAPP_SINCPROM_SEM_CORRECAO:-0}"
 

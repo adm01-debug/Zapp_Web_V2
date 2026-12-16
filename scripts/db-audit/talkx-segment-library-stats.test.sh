@@ -43,7 +43,7 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261009063248_talkx_segment_library_stats.sql"
 cron_migration="$repo_root/supabase/migrations/20261209031400_talkx_segment_library_history_cron.sql"
-postgres_image="${TALKX_SEGMENT_LIBRARY_STATS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_SEGMENT_LIBRARY_STATS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-segment-library-stats-test-$$"
 test_password="talkx_segment_library_stats_test_only"
 

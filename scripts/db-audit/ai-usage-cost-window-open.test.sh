@@ -22,7 +22,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 base_migration="$repo_root/supabase/migrations/20261003102707_ia055_custo_no_relatorio.sql"
 migration="$repo_root/supabase/migrations/20261006200459_ia_usage_cost_janela_aberta.sql"
-postgres_image="${AI_USAGE_COST_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${AI_USAGE_COST_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-ai-cost-window-test-$$"
 
 cleanup() {

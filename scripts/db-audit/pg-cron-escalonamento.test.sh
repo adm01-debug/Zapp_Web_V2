@@ -12,7 +12,7 @@
 # F. falha alto se um job sumiu, em vez de aplicar meia escala.
 set -euo pipefail
 
-IMG="${PG_CRON_ESCALONAMENTO_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+IMG="${PG_CRON_ESCALONAMENTO_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 NAME="pg-cron-esc-$$"
 MIG="${1:?uso: $0 <caminho da migration>}"
 FALHAS=0

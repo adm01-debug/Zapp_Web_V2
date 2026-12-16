@@ -10,7 +10,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261006152414_team_chat_direct_conversation_race_guard.sql"
-postgres_image="${TEAM_DIRECT_RACE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TEAM_DIRECT_RACE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-team-direct-race-test-$$"
 HOLD="${TEAM_DIRECT_RACE_TEST_HOLD:-4}"
 OFFSET="${TEAM_DIRECT_RACE_TEST_OFFSET:-1.5}"

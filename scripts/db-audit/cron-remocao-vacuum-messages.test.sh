@@ -22,7 +22,7 @@
 # Uso: bash scripts/db-audit/cron-remocao-vacuum-messages.test.sh <migration da remocao>
 set -euo pipefail
 
-IMG="${CRON_REMOCAO_VACUUM_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+IMG="${CRON_REMOCAO_VACUUM_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 NAME="cron-rm-vac-$$"
 MIG="${1:?uso: $0 <caminho da migration que remove o job residual>}"
 RAIZ="$(cd "$(dirname "$0")/../.." && pwd)"
