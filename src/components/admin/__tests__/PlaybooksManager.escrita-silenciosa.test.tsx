@@ -37,6 +37,11 @@ const escritaAceita = () => ({
   select: async () => ({ data: [{ id: PLAYBOOK.id }], error: null }),
 });
 
+const ultimoResultado = () => {
+  const resultados = escritaUpdate.mock.results;
+  return resultados[resultados.length - 1]?.value;
+};
+
 const escritaUpdate = vi.fn();
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -47,12 +52,12 @@ vi.mock('@/integrations/supabase/client', () => ({
         select: () => ({ order: async () => ({ data: [PLAYBOOK], error: null }) }),
         update: (payload: Record<string, unknown>) => {
           escritaUpdate(payload);
-          return { eq: () => escritaUpdate.mock.results.at(-1)?.value };
+          return { eq: () => ultimoResultado() };
         },
         delete: () => ({
           eq: () => {
             escritaUpdate({ op: 'delete' });
-            return escritaUpdate.mock.results.at(-1)?.value;
+            return ultimoResultado();
           },
         }),
       };
