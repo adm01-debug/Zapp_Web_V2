@@ -5,7 +5,8 @@
 import { travaDoErro, type BancoTarefas, type ResultadoAtualizacao, type ResultadoDoEvento } from './banco.ts';
 
 export interface ClienteRpc {
-  rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: unknown; error: unknown }>;
+  // deno-lint-ignore no-explicit-any
+  rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: any; error: any }>;
 }
 
 export function criarBancoSupabase(cliente: ClienteRpc): BancoTarefas {
