@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ad733cfbcb9bff9f397b83294994316ff6bce546",
+  "sha": "7189c7aa9199794160f89f6d966062685242957a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-15 23:53 UTC",
-  "files_total": 15309,
-  "code_files": 8779,
-  "code_lines": 1326665
+  "generated_at": "2026-12-16 00:59 UTC",
+  "files_total": 15311,
+  "code_files": 8781,
+  "code_lines": 1326916
  },
  "version": "1.3.2",
- "facts_hash": "e0356f5b1d9989ea",
+ "facts_hash": "6e3bb6adbf5392a9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -370,7 +370,7 @@
   "languages": {
    ".sql": 3185,
    ".tsx": 2709,
-   ".ts": 2246,
+   ".ts": 2248,
    ".mjs": 512,
    ".py": 125,
    ".cjs": 19,
@@ -86096,8 +86096,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 475,
-   "lines": 144063,
+   "files": 477,
+   "lines": 144314,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -86231,6 +86231,7 @@
     "assistant-gateway.ts: AssistantCapability, ASSISTANT_CAPABILITIES, CAPABILITY_LABELS, ContextSource, IntentSignals, normalizeQuery",
     "assistant-playbook.ts: AssistantAtuacao, ASSISTANT_ATUACOES, AssistantPlaybook, playbookFor, playbookPromptBlock",
     "connection-audit.ts: ConnectionAuditEntry, writeConnectionAuditLog",
+    "conteudo-para-ia.ts: MAX_CONTEUDO_MENSAGEM, MAX_TRANSCRICAO, MensagemComAnexo, conteudoParaIA",
     "contract-kit.ts: VersionedSchemas, SchemaInput, ParseOk, ParseFail, ParseResult, contractHeaders",
     "contracts.ts: ContractVersion, V1_SUNSET, getContractVersion, deprecationHeaders, parseVersioned",
     "copilot-tick.ts: COPILOT_TICK_KIND, COPILOT_FUNCTION_NAME, COPILOT_CAPABILITY_KEY, MAX_NEW_MESSAGES, MAX_CONTEXT_MESSAGES, CopilotTickError",
@@ -86240,8 +86241,7 @@
     "deno-types.ts: JsonRecord",
     "edge-boot.ts: EdgeInjected, EdgeBoot, bootEdge",
     "effect-reconcile.ts: EFFECT_RECONCILE_KIND, EFFECT_RECONCILE_FUNCTION, EFFECT_TALKX_RECIPIENT_SEND, EFFECT_MESSAGE_SEND, EffectReconcileError, EffectReconcilePayload",
-    "email-font-stack.ts: EMAIL_FONT_STACK",
-    "evolution-api-proxy.ts: normalizeGoSendResponse, normalizeGoResponse, proxyToEvolution, CONFIGURED_MEDIA_HOST_SUFFIXES, outboundMediaEgressPolicy, resolveAllowedMediaEgressUrl"
+    "email-font-stack.ts: EMAIL_FONT_STACK"
    ],
    "docs": [
     "ai-attachment-guard.ts: IA-133 — guarda comum de anexos enviados à IA: os BYTES decidem o tipo. Antes, imagem, áudio e arquivo da base de conhecimento confiavam só no `content-type` ou na extensão declarados. Um SVG (conteúdo ativo) passava como imagem, e um binário com extensão `.txt` virava artigo. Puro TypeScript, sem D …",
@@ -86297,6 +86297,7 @@
     "supabase/functions/_shared/assistant-playbook.test.ts",
     "supabase/functions/_shared/assistant-playbook.ts",
     "supabase/functions/_shared/connection-audit.ts",
+    "supabase/functions/_shared/conteudo-para-ia.ts",
     "supabase/functions/_shared/contract-kit.ts",
     "supabase/functions/_shared/contracts.ts",
     "supabase/functions/_shared/copilot-tick.ts",
@@ -86337,8 +86338,7 @@
     "supabase/functions/_shared/observability.ts",
     "supabase/functions/_shared/postgrest-filters.ts",
     "supabase/functions/_shared/preservar-numeros.ts",
-    "supabase/functions/_shared/qr-attempts.ts",
-    "supabase/functions/_shared/rate-limit-log.ts"
+    "supabase/functions/_shared/qr-attempts.ts"
    ]
   },
   {
@@ -89989,6 +89989,7 @@
    ],
    "messages": [
     "agent_id",
+    "caption",
     "client_message_id",
     "contact_id",
     "content",
@@ -113588,6 +113589,10 @@
    },
    {
     "file": "supabase/functions/_shared/ai-conversation-pipeline.ts",
+    "text": "conversa que hoje analisa não pode passar a ser cortada por causa disso."
+   },
+   {
+    "file": "supabase/functions/_shared/ai-conversation-pipeline.ts",
     "text": "limit); o que muda é a PROJEÇÃO de colunas que cada prompt aproveita — por"
    },
    {
@@ -113977,6 +113982,10 @@
    {
     "file": "supabase/functions/_shared/connection-audit.ts",
     "text": "* Regra de ouro: falha de auditoria NUNCA bloqueia (nem mascara) a ação"
+   },
+   {
+    "file": "supabase/functions/_shared/conteudo-para-ia.ts",
+    "text": "como o nome do arquivo. Esta é a mesma regra, com os tetos do contrato do"
    },
    {
     "file": "supabase/functions/_shared/contract-kit.ts",
@@ -130283,6 +130292,16 @@
     "value": "1"
    },
    {
+    "file": "supabase/functions/_shared/conteudo-para-ia.ts",
+    "name": "MAX_CONTEUDO_MENSAGEM",
+    "value": "5000"
+   },
+   {
+    "file": "supabase/functions/_shared/conteudo-para-ia.ts",
+    "name": "MAX_TRANSCRICAO",
+    "value": "1000"
+   },
+   {
     "file": "supabase/functions/_shared/copilot-tick.ts",
     "name": "COPILOT_TICK_KIND",
     "value": "\"copilot.tick\""
@@ -145076,6 +145095,48 @@
     "field": "tipo",
     "value": "qualidade",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/conteudo-para-ia.ts",
+    "field": "tipo",
+    "value": "audio",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/conteudo-para-ia.ts",
+    "field": "tipo",
+    "value": "ptt",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/conteudo-para-ia.ts",
+    "field": "tipo",
+    "value": "document",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/conteudo-para-ia.ts",
+    "field": "tipo",
+    "value": "file",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/conteudo-para-ia.ts",
+    "field": "tipo",
+    "value": "image",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/conteudo-para-ia.ts",
+    "field": "tipo",
+    "value": "video",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/conteudo-para-ia.ts",
+    "field": "tipo",
+    "value": "image",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/_shared/copilot-tick.ts",
@@ -239894,6 +239955,54 @@
     "name": "GmailSendActionSchema rejeita mais de 25MB agregados mesmo com anexos individuais validos"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+    "name": "IA-139: imagem recebida entrega legenda fora do content"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+    "name": "IA-139: documento recebido entrega nome e legenda"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+    "name": "IA-139: documento sem legenda mantém o nome no content"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+    "name": "IA-139: texto puro não ganha legenda nem arquivo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+    "name": "IA-139: áudio com transcrição vira "
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+    "name": "IA-139: áudio sem transcrição fica como está"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+    "name": "IA-139: documento vira "
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+    "name": "IA-139: documento só com nome não repete o nome como legenda"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+    "name": "IA-139: imagem com legenda vira "
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+    "name": "IA-139: texto continua inalterado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+    "name": "IA-139: recorte por período enriquece o áudio com a transcrição"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+    "name": "IA-139: recorte por período mantém a conversa que já caiba no teto"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/media-egress.test.ts",
     "name": "media-egress: resolveMediaEgressUrl rejeita destinos fora da política"
    },
@@ -283208,22 +283317,28 @@
       "escreve:src/components/admin/VoipRamalField.tsx"
      ],
      "audio": [
-      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts"
+      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts",
+      "compara:supabase/functions/_shared/conteudo-para-ia.ts"
      ],
      "ptt": [
-      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts"
+      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts",
+      "compara:supabase/functions/_shared/conteudo-para-ia.ts"
      ],
      "document": [
-      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts"
+      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts",
+      "compara:supabase/functions/_shared/conteudo-para-ia.ts"
      ],
      "file": [
-      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts"
+      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts",
+      "compara:supabase/functions/_shared/conteudo-para-ia.ts"
      ],
      "image": [
-      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts"
+      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts",
+      "compara:supabase/functions/_shared/conteudo-para-ia.ts"
      ],
      "video": [
-      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts"
+      "compara:src/components/inbox/ai-tools/conteudoParaIA.ts",
+      "compara:supabase/functions/_shared/conteudo-para-ia.ts"
      ],
      "assumir": [
       "compara:src/components/inbox/chat/ChatPanelHeader.tsx",
@@ -433428,7 +433543,7 @@
   },
   "supabase/functions/_shared/ai-conversation-pipeline.ts": {
    "path": "supabase/functions/_shared/ai-conversation-pipeline.ts",
-   "lines": 882,
+   "lines": 890,
    "exports": [
     "interface ConversationTurn",
     "function resolveVisibleContactId",
@@ -433508,12 +433623,15 @@
      "whatsapp_connection_id"
     ],
     "messages": [
+     "caption",
      "contact_id",
      "content",
      "created_at",
      "id",
+     "media_filename",
      "message_type",
-     "sender"
+     "sender",
+     "transcription"
     ],
     "conversation_analyses": [
      "contact_id"
@@ -433630,6 +433748,7 @@
    "rule_comments": [
     "código novo (limite 3%) exatamente nesses trechos; este módulo é a cópia",
     "carregado. O `client` deve ser o autenticado do usuário (`createAuthedClient`):",
+    "conversa que hoje analisa não pode passar a ser cortada por causa disso.",
     "limit); o que muda é a PROJEÇÃO de colunas que cada prompt aproveita — por",
     "`profiles.role` também não (o papel de permissão vive em `user_roles`).",
     "o handler deve responder o envelope `status:'cancelled'` canônico, nunca um"
@@ -435269,6 +435388,67 @@
     "* Regra de ouro: falha de auditoria NUNCA bloqueia (nem mascara) a ação"
    ]
   },
+  "supabase/functions/_shared/conteudo-para-ia.ts": {
+   "path": "supabase/functions/_shared/conteudo-para-ia.ts",
+   "lines": 67,
+   "exports": [
+    "const MAX_CONTEUDO_MENSAGEM",
+    "const MAX_TRANSCRICAO",
+    "interface MensagemComAnexo",
+    "function conteudoParaIA"
+   ],
+   "params": [
+    {
+     "name": "MAX_CONTEUDO_MENSAGEM",
+     "value": "5000"
+    },
+    {
+     "name": "MAX_TRANSCRICAO",
+     "value": "1000"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "audio",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "ptt",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "document",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "file",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "image",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "video",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "image",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "como o nome do arquivo. Esta é a mesma regra, com os tetos do contrato do"
+   ],
+   "doc": "IA-139 (servidor) — anexo no contexto da análise, no recorte por período. O enriquecimento nasceu no cliente (`src/components/inbox/ai-tools/conteudoParaIA.ts`) e só valia quando a TELA mandava as mensagens. `loadPeriodMessages` lê direto do banco e recebia `content` cru: áudio entrava como `[Áudio] …"
+  },
   "supabase/functions/_shared/contract-kit.ts": {
    "path": "supabase/functions/_shared/contract-kit.ts",
    "lines": 124,
@@ -436321,7 +436501,7 @@
   },
   "supabase/functions/_shared/evolution-media.ts": {
    "path": "supabase/functions/_shared/evolution-media.ts",
-   "lines": 308,
+   "lines": 323,
    "exports": [
     "function isValidMediaBytes",
     "function persistMediaToStorage",
@@ -436918,7 +437098,7 @@
   },
   "supabase/functions/_shared/evolution-webhook-messages.ts": {
    "path": "supabase/functions/_shared/evolution-webhook-messages.ts",
-   "lines": 1675,
+   "lines": 1687,
    "exports": [
     "interface InboundResult",
     "interface OptOutKeyword",
@@ -437035,6 +437215,10 @@
     },
     {
      "table": "contacts",
+     "op": "update"
+    },
+    {
+     "table": "messages",
      "op": "update"
     },
     {
@@ -440139,7 +440323,7 @@
   },
   "supabase/functions/_shared/__tests__/evolution-media.interactive-reply.test.ts": {
    "path": "supabase/functions/_shared/__tests__/evolution-media.interactive-reply.test.ts",
-   "lines": 91,
+   "lines": 97,
    "is_test": true,
    "doc": "L-02 — resposta do cliente a botão/lista chega legível no inbox. `parseMessageContent` devolve o texto que o cliente tocou (tipo 'text', `interactiveReply: true`) nos quatro formatos, em camelCase v2/Baileys e no casing do pb.go do GO. Sem rótulo, o content fica vazio e o webhook cai para o id (`ext …",
    "tests": [
@@ -440659,6 +440843,28 @@
     "GmailSendActionSchema rejeita CRLF em destinatario, assunto e nome de anexo",
     "GmailSendActionSchema aceita operacoes de thread e rascunho com ids seguros",
     "GmailSendActionSchema rejeita mais de 25MB agregados mesmo com anexos individuais validos"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+   "lines": 143,
+   "is_test": true,
+   "rule_comments": [
+    "* Client mínimo que devolve as páginas de `messages` já montadas. */"
+   ],
+   "tests": [
+    "IA-139: imagem recebida entrega legenda fora do content",
+    "IA-139: documento recebido entrega nome e legenda",
+    "IA-139: documento sem legenda mantém o nome no content",
+    "IA-139: texto puro não ganha legenda nem arquivo",
+    "IA-139: áudio com transcrição vira ",
+    "IA-139: áudio sem transcrição fica como está",
+    "IA-139: documento vira ",
+    "IA-139: documento só com nome não repete o nome como legenda",
+    "IA-139: imagem com legenda vira ",
+    "IA-139: texto continua inalterado",
+    "IA-139: recorte por período enriquece o áudio com a transcrição",
+    "IA-139: recorte por período mantém a conversa que já caiba no teto"
    ]
   },
   "supabase/functions/_shared/__tests__/media-egress.test.ts": {
@@ -467120,10 +467326,27 @@
   }
  },
  "git": {
-  "sha": "ad733cfbcb9bff9f397b83294994316ff6bce546",
+  "sha": "7189c7aa9199794160f89f6d966062685242957a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7189c7aa",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(ia139): anexo no contexto da analise — legenda, nome de arquivo e transcricao por periodo (#4089)",
+    "files": [
+     "ESTADO.md",
+     "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/evolution-media.interactive-reply.test.ts",
+     "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+     "supabase/functions/_shared/ai-conversation-pipeline.ts",
+     "supabase/functions/_shared/conteudo-para-ia.ts",
+     "supabase/functions/_shared/evolution-media.ts",
+     "supabase/functions/_shared/evolution-webhook-messages.ts"
+    ]
+   },
    {
     "sha": "ad733cfb",
     "date": "2026-12-15",
@@ -467982,30 +468205,27 @@
      "src/components/inbox/copilot/__tests__/RadarCards.jogadas.test.tsx",
      "src/data/copilot/winning-plays.ts"
     ]
-   },
-   {
-    "sha": "cd8db8ef",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(contatos): pontuação de engajamento do cabeçalho vem de dados reais (#3916)",
-    "files": [
-     "src/components/inbox/__tests__/ContactDetails.mobile-iniciais-sentimento.test.tsx",
-     "src/components/inbox/contact-details/ContactHeaderSection.tsx",
-     "src/components/inbox/contact-details/__tests__/ContactHeaderSection.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/deployment-manifest.json",
+    3
+   ],
    [
     "docs/pendencias/_ordem.md",
     3
    ],
    [
-    "docs/integracoes/cliente-respondeu-v1.md",
+    "ESTADO.md",
     2
    ],
    [
-    "supabase/deployment-manifest.json",
+    "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
+    2
+   ],
+   [
+    "docs/integracoes/cliente-respondeu-v1.md",
     2
    ],
    [
@@ -468066,14 +468286,6 @@
    ],
    [
     "docs/pendencias/alertas-de-fila-persistidos-filaper.md",
-    2
-   ],
-   [
-    "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
-    2
-   ],
-   [
-    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md",
     2
    ]
   ]

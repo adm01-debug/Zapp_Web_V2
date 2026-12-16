@@ -12153,6 +12153,7 @@
    "supabase/functions/_shared/ai-response-contracts.ts",
    "supabase/functions/_shared/ai-routing.ts",
    "supabase/functions/_shared/ai-values.ts",
+   "supabase/functions/_shared/conteudo-para-ia.ts",
    "supabase/functions/_shared/redact-pii.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/validation.ts"

@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2341)",
+   "co-localizado (__tests__) (2342)",
    "outro (267)",
    "co-localizado (*.test) (222)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ia139): anexo no contexto da analise — legenda, nome de arquivo e transcricao por periodo (#4089)",
    "feat(link): deeplink para conversa do colaborador abre a conversa certa (#4109)",
    "fix(infra): deploy de escopo publica só a função pedida (#4155)",
    "feat(cliente-respondeu): ativar consumidor em uma chamada (#4137)",
-   "feat(ia-tools): comparar duas geracoes no historico de IA (IA-069) (#4106)",
-   "feat(copilot): liga script de 1ª resposta e follow-up do RADAR (CV-094/095/096) (#3962)"
+   "feat(ia-tools): comparar duas geracoes no historico de IA (IA-069) (#4106)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

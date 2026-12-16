@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3105,
+ "total": 3106,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2797
+  "unit": 2798
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2341
+   "arquivos": 2342
   },
   {
    "padrao": "outro",
@@ -25249,7 +25249,7 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/evolution-media.interactive-reply.test.ts",
    "tipo": "unit",
-   "linhas": 91,
+   "linhas": 97,
    "testa": [
     "supabase/functions/_shared/evolution-media.ts",
     "supabase/functions/_shared/evolution-webhook-messages.ts"
@@ -25509,6 +25509,17 @@
    "linhas": 88,
    "testa": [
     "supabase/functions/_shared/schemas.ts"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+   "tipo": "unit",
+   "linhas": 143,
+   "testa": [
+    "supabase/functions/_shared/ai-conversation-pipeline.ts",
+    "supabase/functions/_shared/conteudo-para-ia.ts",
+    "supabase/functions/_shared/evolution-media.ts"
    ],
    "casos": 12
   },
@@ -29993,7 +30004,7 @@
   "supabase/functions/_shared/ai-capabilities.ts": 2,
   "supabase/functions/_shared/ai-circuit.ts": 1,
   "supabase/functions/_shared/ai-citations.ts": 1,
-  "supabase/functions/_shared/ai-conversation-pipeline.ts": 5,
+  "supabase/functions/_shared/ai-conversation-pipeline.ts": 6,
   "supabase/functions/_shared/ai-feature-flags.ts": 2,
   "supabase/functions/_shared/ai-generate.ts": 19,
   "supabase/functions/_shared/ai-guards.ts": 3,
@@ -30011,6 +30022,7 @@
   "supabase/functions/_shared/ai-vocabulary.ts": 7,
   "supabase/functions/_shared/assistant-gateway.ts": 2,
   "supabase/functions/_shared/assistant-playbook.ts": 1,
+  "supabase/functions/_shared/conteudo-para-ia.ts": 1,
   "supabase/functions/_shared/contract-kit.ts": 1,
   "supabase/functions/_shared/contracts.ts": 1,
   "supabase/functions/_shared/copilot-tick.ts": 2,
@@ -30025,7 +30037,7 @@
   "supabase/functions/_shared/evolution-go-token-sync.ts": 1,
   "supabase/functions/_shared/evolution-helpers.ts": 17,
   "supabase/functions/_shared/evolution-instance-token.ts": 7,
-  "supabase/functions/_shared/evolution-media.ts": 2,
+  "supabase/functions/_shared/evolution-media.ts": 3,
   "supabase/functions/_shared/evolution-send.ts": 4,
   "supabase/functions/_shared/evolution-session-routes.ts": 1,
   "supabase/functions/_shared/evolution-sync-actions.ts": 2,

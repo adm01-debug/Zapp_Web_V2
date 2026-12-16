@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ad733cfbcb9bff9f397b83294994316ff6bce546",
+  "commit": "7189c7aa9199794160f89f6d966062685242957a",
   "branch": "main",
-  "data_commit": "2026-12-15T23:19:22Z",
+  "data_commit": "2026-12-16T00:50:58Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7189c7aa",
+    "data": "2026-12-16",
+    "assunto": "feat(ia139): anexo no contexto da analise — legenda, nome de arquivo e transcricao por periodo (#4089)"
+   },
    {
     "sha": "ad733cfb",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "4b7fa4c0",
     "data": "2026-12-14",
     "assunto": "docs(ledger): fecha 6 cards conferidos no codigo (5 de a11y + envio agendado L01) (#3978)"
-   },
-   {
-    "sha": "2c1c81d3",
-    "data": "2026-12-14",
-    "assunto": "feat(relatorios): exportar relatorio avancado em CSV (L-03) (#3919)"
    }
   ],
-  "arquivos_mudados_7d": 1167,
+  "arquivos_mudados_7d": 1173,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 575
+    "mudancas": 574
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 282
+    "mudancas": 288
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15460,
-  "arquivos_codigo": 5621,
-  "linhas_codigo": 1030600,
+  "arquivos_total": 15462,
+  "arquivos_codigo": 5623,
+  "linhas_codigo": 1030851,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 1277,
   "cron_jobs": 53,
-  "testes": 3105,
+  "testes": 3106,
   "workflows": 26,
   "scripts": 473,
   "docs_md": 4029
@@ -839,8 +839,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 475,
-   "linhas": 144063
+   "arquivos": 477,
+   "linhas": 144314
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -882,7 +882,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/evolution-webhook-messages.ts",
-   "linhas": 1675
+   "linhas": 1687
   },
   {
    "arquivo": "scripts/ci/ci-local.mjs",

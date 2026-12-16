@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ad733cfbcb9bff9f397b83294994316ff6bce546` (2026-12-15T23:19:22Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7189c7aa9199794160f89f6d966062685242957a` (2026-12-16T00:50:58Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4960), Markdown (4029), SQL (3185), JSON (1942), JavaScript (540), Shell (270), Python (125), YAML (43)
+- linguagens: TypeScript (4962), Markdown (4029), SQL (3185), JSON (1942), JavaScript (540), Shell (270), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15460 |
-| arquivos_codigo | 5621 |
-| linhas_codigo | 1030600 |
+| arquivos_total | 15462 |
+| arquivos_codigo | 5623 |
+| linhas_codigo | 1030851 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 241 |
 | migrations | 1277 |
 | cron_jobs | 53 |
-| testes | 3105 |
+| testes | 3106 |
 | workflows | 26 |
 | scripts | 473 |
 | docs_md | 4029 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (943), src/pages (36), src/features (2)
 - hooks: src/hooks (522), src/components (74), src/contexts (2)
 - servicos_logica: src/lib (172), src/services (22), src/utils (9)
-- testes: co-localizado (__tests__) (2341), outro (267), co-localizado (*.test) (222)
+- testes: co-localizado (__tests__) (2342), outro (267), co-localizado (*.test) (222)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (322), scripts/ci (43), scripts/e2e-isolated (41)
@@ -433,16 +433,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 103063 nós · 175657 arestas · 9053 comunidades · grafo do commit `ad733cfb`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), lucide-react (1182), react (1171), vitest (1171), client.ts (1148), TalkXSuppression.tsx (1129), ref_node_fs (744), useTeamChatPanel.ts (734), DashboardView.tsx (603), schemas.ts (591), ref_https (552), validation.ts (550)
+- 103073 nós · 175680 arestas · 9050 comunidades · grafo do commit `7189c7aa`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), lucide-react (1724), vitest (1479), react (1165), @tanstack/react-query (826), ExternalProductManagement.tsx (790), validation.ts (700), ref_node_fs (690), client.ts (668), chat.ts (660), DashboardView.tsx (647), TalkXSuppression.tsx (557)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (34)
-- ESTADO.md (24)
+- supabase/deployment-manifest.json (35)
+- ESTADO.md (25)
 - docs/pendencias/_ordem.md (24)
-- docs/talkx/ESTADOS.md (24)
+- docs/talkx/ESTADOS.md (23)
 - docs/DB-INVENTORY.md (20)
 - scripts/automation.config.json (18)
 - src/integrations/supabase/types.ts (14)
@@ -578,6 +578,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `7189c7aa` feat(ia139): anexo no contexto da analise — legenda, nome de arquivo e transcricao por periodo (#4089)
 - 2026-12-15 `ad733cfb` feat(link): deeplink para conversa do colaborador abre a conversa certa (#4109)
 - 2026-12-15 `01000e42` fix(infra): deploy de escopo publica só a função pedida (#4155)
 - 2026-12-15 `1adfb3f2` feat(cliente-respondeu): ativar consumidor em uma chamada (#4137)
@@ -592,7 +593,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `8a635d6d` chore(ledger): fecha E09, SL-006 e E83 com o run verde do e2e-logado na main (#4087)
 - 2026-12-15 `ebfeb634` docs(integracoes): proposta de contrato da mensagem automatica a cliente (#4081)
 - 2026-12-15 `262cf4c2` fix(a11y): restaura guard de foco visível nos 4 componentes (recupera #3980) (#4021)
-- 2026-12-15 `8cbaf4ca` fix(docs): catalogo in-app para de anunciar pagamento PIX, avatar IA e versionamento inexistentes (#4033)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
