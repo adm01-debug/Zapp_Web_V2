@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "9cbb0ddbca36d436a7d94873b308f594307c1d8df2e966035894e7afb6c7190a"
+    "sha256": "27a69e606cfee25d9267688d95007cfb6f6bb7c5a9915bd125008de7c6b3538d"
   },
   "summary": {
-    "function_count": 103,
-    "source_file_count": 219,
+    "function_count": 104,
+    "source_file_count": 220,
     "verify_jwt_true": 82,
-    "verify_jwt_false": 21
+    "verify_jwt_false": 22
   },
   "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
   "source_files": [
@@ -1108,6 +1108,11 @@
       "path": "supabase/functions/whatsapp-webhook/index.ts",
       "bytes": 16737,
       "sha256": "0b8037dd46086ebdc2de23700b155ca17b1a17c8eca9a7d172572ce34ae55ef8"
+    },
+    {
+      "path": "supabase/functions/zapp-send/index.ts",
+      "bytes": 20827,
+      "sha256": "2f8f7b7372443c80a8c939c0eae21b55e1abf05746c4829ee0f52c299f65a6e4"
     }
   ],
   "functions": [
@@ -3384,7 +3389,27 @@
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/whatsapp-webhook/index.ts"
       ]
+    },
+    {
+      "name": "zapp-send",
+      "entrypoint": "supabase/functions/zapp-send/index.ts",
+      "verify_jwt": false,
+      "source_sha256": "c4f094292809cad20a10d3f56bb464d3ca6beafe155b12091652ce7561907766",
+      "source_files": [
+        "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/cron-secret-auth.ts",
+        "supabase/functions/_shared/edge-boot.ts",
+        "supabase/functions/_shared/evolution-go-routes.ts",
+        "supabase/functions/_shared/evolution-instance-token.ts",
+        "supabase/functions/_shared/evolution-send.ts",
+        "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/rate-limit-log.ts",
+        "supabase/functions/_shared/redact-pii.ts",
+        "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/validation.ts",
+        "supabase/functions/zapp-send/index.ts"
+      ]
     }
   ],
-  "manifest_sha256": "8094ec3f49eff981bb5dba650b76722bf2f4daafbff7773abec2a83106c0a371"
+  "manifest_sha256": "0aed8d2e2916b337314d3440e7fe265612e017ca6d69f4a8355c46b398be15d9"
 }
