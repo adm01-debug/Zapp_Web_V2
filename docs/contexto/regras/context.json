@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "01000e424c008986c4174c88c3c6d5a741ca537a",
+  "sha": "ad733cfbcb9bff9f397b83294994316ff6bce546",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-15 22:43 UTC",
-  "files_total": 15302,
-  "code_files": 8772,
-  "code_lines": 1326008
+  "generated_at": "2026-12-15 23:53 UTC",
+  "files_total": 15309,
+  "code_files": 8779,
+  "code_lines": 1326665
  },
  "version": "1.3.2",
- "facts_hash": "ee7e07890f97ce96",
+ "facts_hash": "e0356f5b1d9989ea",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3185,
-   ".tsx": 2707,
-   ".ts": 2241,
+   ".tsx": 2709,
+   ".ts": 2246,
    ".mjs": 512,
    ".py": 125,
    ".cjs": 19,
@@ -77151,7 +77151,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 68
+    "deps_count": 70
    },
    {
     "path": "*",
@@ -77210,7 +77210,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 176
+    "deps_count": 181
    },
    {
     "path": "/2fa",
@@ -77401,7 +77401,7 @@
      "sla_first_response_metrics",
      "user_has_permission"
     ],
-    "deps_count": 105
+    "deps_count": 107
    },
    {
     "path": "/sla/history",
@@ -77438,7 +77438,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 97
+    "deps_count": 99
    },
    {
     "path": "/verify-email",
@@ -80827,7 +80827,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2501,
+  "components_count": 2503,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -84296,7 +84296,7 @@
   {
    "module": "scripts",
    "files": 522,
-   "lines": 110197,
+   "lines": 110198,
    "tables": [
     "a",
     "alem_do_limite",
@@ -84633,8 +84633,8 @@
   },
   {
    "module": "src/components",
-   "files": 2499,
-   "lines": 421868,
+   "files": 2501,
+   "lines": 422110,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -84983,7 +84983,7 @@
   {
    "module": "src/hooks",
    "files": 1200,
-   "lines": 190304,
+   "lines": 190314,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -85338,8 +85338,8 @@
   },
   {
    "module": "src/lib",
-   "files": 325,
-   "lines": 42649,
+   "files": 330,
+   "lines": 43032,
    "tables": [
     "contacts",
     "conversation_tasks",
@@ -85358,6 +85358,7 @@
     "avatar-colors.ts: getAvatarColor, getInitials",
     "avisoDispositivo.ts: extrairSessionIdDoToken, gerarImpressaoDispositivo, infoDoNavegador, notificarDispositivoNovo",
     "birthday.ts: MemberBirthday, BirthdayInfo, getBirthdayInfo",
+    "broadcastPendente.ts: MetaLinkExterno, BroadcastPendente, guardarBroadcastPendente, consumirBroadcastPendente, lerBroadcastPendente, limparBroadcastPendente",
     "cfImages.ts: CF_IMAGES_HOST, CF_VARIANT_WIDTHS, cfImagesSrcSet",
     "chart-theme.ts: CHART_TICK_FONT_SIZE, CHART_TICK_FONT_SIZE_SM, CHART_TICK_FONT_SIZE_LG, CHART_TOOLTIP_FONT_SIZE, CHART_LABEL_FONT_SIZE",
     "chartColors.ts: CHART_COLORS, CHART_PALETTE, CHART_PALETTE_MINI, STATUS_PALETTE, SENTIMENT_PALETTE, CHART_GRADIENTS",
@@ -85371,6 +85372,7 @@
     "crossTabSendDedupe.ts: SEND_DEDUPE_CHANNEL_NAME, SEND_DEDUPE_WINDOW_MS, SendDedupeClaim, CrossTabSendDedupe, CrossTabSendDedupeOptions, createCrossTabSendDedupe",
     "dashboard-kpi-dictionary.ts: KpiUnit, KpiDefinition, KpiGroup, KPI_DICTIONARY, KPI_DEFINITIONS, findKpiGroup",
     "debounce.ts: debounce, useDebouncedCallback",
+    "deepLinkZapp.ts: DEEP_LINK_TEXTO_MAX, DEEP_LINK_GRUPOS_MAX, DestinoDeepLinkZapp, normalizarTelefoneDeepLink, normalizarGruposDeepLink, normalizarTextoDeepLink",
     "deployment-update.ts: AcaoNaAtualizacao, decidirAcaoNaAtualizacao, startDeploymentUpdateMonitor, APP_BUILD_ID",
     "downloadFile.ts: DownloadFileOptions, notifyDownloadBlocked, downloadFileWithPermission",
     "edgeAuthHeaders.ts: edgeAuthHeaders",
@@ -85385,9 +85387,7 @@
     "emailPagination.ts: collectEmailPages, chunkEmailIds",
     "emailRecipients.ts: ReplyRecipients, extractEmailAddress, parseEmailAddressList, invalidEmailTokens, resolveReplyRecipients, prefixEmailSubject",
     "emailRichText.ts: emailHtmlToText",
-    "emailThreadQuery.ts: EMAIL_THREAD_PAGE_SIZE, EmailThreadStateFilter, EmailThreadPeriodFilter, EmailThreadListFilters, EmailThreadListQuery, EmailThreadQueryDescriptor",
-    "engagementScore.ts: engagementScore, engagementLevel",
-    "errorReporter.ts: shouldReport, resetErrorReporterForTests, reportClientError"
+    "emailThreadQuery.ts: EMAIL_THREAD_PAGE_SIZE, EmailThreadStateFilter, EmailThreadPeriodFilter, EmailThreadListFilters, EmailThreadListQuery, EmailThreadQueryDescriptor"
    ],
    "docs": [
     "a11y.ts: Accessibility utility for screen reader announcements via ARIA live regions. Uses the live regions added in AppShell.tsx.",
@@ -85395,7 +85395,7 @@
     "authenticatedUserId.ts: Id do usuário autenticado lido da sessão que o `supabase-js` persiste no `localStorage` (`sb-<ref>-auth-token`). Leitura síncrona e sem rede: serve a quem precisa saber \"de quem é esta máquina agora\" fora do React (fila de envio offline, volume de mídia por usuário).",
     "avatar-colors.ts: Deterministic avatar color palette based on name. Returns HSL-based Tailwind-compatible classes for consistent, unique avatar colors.",
     "birthday.ts: HZ-28 (paridade V3->V2, doc 26): a RPC segura `get_team_birthdays` devolve SO o dia e o mes do aniversario — o ano nao chega ao front. Por isso aqui se trabalha com `{ day, month }` e a idade nao existe em lugar nenhum: nao ha o que mostrar nem o que recalcular.",
-    "cfImages.ts: E37 — srcSet do Cloudflare Images fora do catálogo. O helper vivia privado dentro de `catalogShared.tsx` (usado só pelo `ProductThumb`), então nenhum outro ponto do app — em especial o Inbox — conseguia usar as variantes do CF Images. Aqui ele passa a ser exportado, sem mudança de comportamento. Dev …"
+    "broadcastPendente.ts: Broadcast de grupos que chega junto do link externo (`?view=groups&grupos=`). A tela de grupos é carregada sob demanda: o pedido do link fica guardado aqui até ela montar e consumir uma vez. Guardar módulo (e não state global) mantém a sele??o de destinatários independente de qualquer provider."
    ],
    "deps": [
     "@hookform/resolvers",
@@ -85448,6 +85448,7 @@
     "src/lib/avatar-colors.ts",
     "src/lib/avisoDispositivo.ts",
     "src/lib/birthday.ts",
+    "src/lib/broadcastPendente.ts",
     "src/lib/cfImages.ts",
     "src/lib/chart-theme.ts",
     "src/lib/chartColors.ts",
@@ -85461,6 +85462,7 @@
     "src/lib/crossTabSendDedupe.ts",
     "src/lib/dashboard-kpi-dictionary.ts",
     "src/lib/debounce.ts",
+    "src/lib/deepLinkZapp.ts",
     "src/lib/deployment-update.ts",
     "src/lib/downloadFile.ts",
     "src/lib/edgeAuthHeaders.ts",
@@ -85513,9 +85515,7 @@
     "src/lib/openContactChat.ts",
     "src/lib/parseUserAgent.ts",
     "src/lib/pdfThumbnail.ts",
-    "src/lib/plural.ts",
-    "src/lib/popupManager.ts",
-    "src/lib/postLoginRedirect.ts"
+    "src/lib/plural.ts"
    ]
   },
   {
@@ -85780,7 +85780,7 @@
   {
    "module": "src/services",
    "files": 41,
-   "lines": 6217,
+   "lines": 6238,
    "tables": [
     "ai_conversation_tags",
     "audit_logs",
@@ -101443,6 +101443,10 @@
     "msg": "Informe o link ou o código do convite."
    },
    {
+    "file": "src/components/groups/GroupsView.tsx",
+    "msg": "Os grupos do link nao estao mais disponiveis."
+   },
+   {
     "file": "src/components/inbox/AIConversationAssistant.tsx",
     "msg": "A IA não devolveu uma análise válida; nada foi exibido."
    },
@@ -102697,6 +102701,10 @@
    {
     "file": "src/components/sla/SLAEscalationPanel.tsx",
     "msg": "Não foi possível rodar a varredura de SLA agora."
+   },
+   {
+    "file": "src/components/system/EntradaDeepLinkZapp.tsx",
+    "msg": "Nenhum contato com o telefone do link"
    },
    {
     "file": "src/components/talkx/TalkXCampaignPaused.tsx",
@@ -129155,6 +129163,16 @@
     "value": "2"
    },
    {
+    "file": "src/lib/deepLinkZapp.ts",
+    "name": "DEEP_LINK_TEXTO_MAX",
+    "value": "2000"
+   },
+   {
+    "file": "src/lib/deepLinkZapp.ts",
+    "name": "DEEP_LINK_GRUPOS_MAX",
+    "value": "50"
+   },
+   {
     "file": "src/lib/deployment-update.ts",
     "name": "CHECK_INTERVAL_MS",
     "value": "10"
@@ -129373,6 +129391,11 @@
     "file": "src/lib/pdfThumbnail.ts",
     "name": "PDF_THUMBNAIL_LARGURA_PADRAO",
     "value": "320"
+   },
+   {
+    "file": "src/lib/rascunhoExterno.ts",
+    "name": "VALIDADE_MS",
+    "value": "10"
    },
    {
     "file": "src/lib/redactPII.ts",
@@ -150785,6 +150808,10 @@
    {
     "file": "src/lib/mapboxCostGuard.ts",
     "line": "const POLL_INTERVAL_MS = 5 * 60 * 1000;"
+   },
+   {
+    "file": "src/lib/rascunhoExterno.ts",
+    "line": "const VALIDADE_MS = 10 * 60 * 1000;"
    },
    {
     "file": "src/lib/assistant/dailyBrief.ts",
@@ -191439,6 +191466,30 @@
     "name": "COM DADOS: mostra a taxa real"
    },
    {
+    "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+    "name": "EntradaDeepLinkZapp"
+   },
+   {
+    "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+    "name": "abre a conversa do contato do link com o texto pronto"
+   },
+   {
+    "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+    "name": "não abre nada quando o telefone não é de nenhum contato"
+   },
+   {
+    "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+    "name": "avisa na tela quando o telefone do link nao e de nenhum contato"
+   },
+   {
+    "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+    "name": "leva os grupos do link para o broadcast"
+   },
+   {
+    "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+    "name": "ignora link sem destinatário"
+   },
+   {
     "file": "src/components/talkx/TalkXHelp.test.tsx",
     "name": "TalkXHelp (N-135)"
    },
@@ -226603,6 +226654,66 @@
     "name": "CSAT e NPS declaram o denominador que justifica "
    },
    {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "normalizarTelefoneDeepLink"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "formata para 55 + DDD + número"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "recusa o que não é telefone brasileiro completo"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "normalizarGruposDeepLink"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "aceita só UUID, sem repetir e em minúsculas"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "respeita o teto de grupos"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "normalizarTextoDeepLink"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "apara as pontas e corta no teto"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "lerDestinoDeepLink"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "lê telefone, texto, origem e ref"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "lê grupos para o broadcast"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "temDestinoDeepLink"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "só considera link com destinatário"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "urlSemDestinoDeepLink"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "remove o link e preserva a view"
+   },
+   {
     "file": "src/lib/__tests__/deployment-update.test.ts",
     "name": "decidirAcaoNaAtualizacao"
    },
@@ -227333,6 +227444,46 @@
    {
     "file": "src/lib/__tests__/engagementScore.test.ts",
     "name": "classifica as faixas"
+   },
+   {
+    "file": "src/lib/__tests__/entradaLinkPendente.test.ts",
+    "name": "rascunho externo"
+   },
+   {
+    "file": "src/lib/__tests__/entradaLinkPendente.test.ts",
+    "name": "entrega o texto uma única vez, ao contato do link"
+   },
+   {
+    "file": "src/lib/__tests__/entradaLinkPendente.test.ts",
+    "name": "ignora contato ou texto vazio"
+   },
+   {
+    "file": "src/lib/__tests__/entradaLinkPendente.test.ts",
+    "name": "expira depois de 10 minutos"
+   },
+   {
+    "file": "src/lib/__tests__/entradaLinkPendente.test.ts",
+    "name": "broadcast pendente"
+   },
+   {
+    "file": "src/lib/__tests__/entradaLinkPendente.test.ts",
+    "name": "entrega os grupos e o texto uma única vez"
+   },
+   {
+    "file": "src/lib/__tests__/entradaLinkPendente.test.ts",
+    "name": "ler não consome: o estado inicial do componente pode ler mais de uma vez"
+   },
+   {
+    "file": "src/lib/__tests__/entradaLinkPendente.test.ts",
+    "name": "sem grupo não guarda pedido"
+   },
+   {
+    "file": "src/lib/__tests__/entradaLinkPendente.test.ts",
+    "name": "origem do link"
+   },
+   {
+    "file": "src/lib/__tests__/entradaLinkPendente.test.ts",
+    "name": "leva origem e ref do link junto do pedido de broadcast"
    },
    {
     "file": "src/lib/__tests__/errorReporter.test.ts",
@@ -279230,6 +279381,10 @@
     "limit": "200"
    },
    {
+    "file": "src/services/contact.service.ts",
+    "limit": "25"
+   },
+   {
     "file": "src/services/message-unread.service.ts",
     "limit": "1"
    },
@@ -324203,7 +324358,7 @@
   },
   "scripts/ci/command-palette-contacts.unit.mjs": {
    "path": "scripts/ci/command-palette-contacts.unit.mjs",
-   "lines": 426,
+   "lines": 427,
    "errors": [
     "PRIVATE-SOURCE",
     "não deve carregar lista nem gravar dados"
@@ -348981,9 +349136,12 @@
   },
   "src/components/groups/GroupsView.tsx": {
    "path": "src/components/groups/GroupsView.tsx",
-   "lines": 360,
+   "lines": 392,
    "exports": [
     "function GroupsView"
+   ],
+   "errors": [
+    "Os grupos do link nao estao mais disponiveis."
    ]
   },
   "src/components/groups/groupEvolutionOptions.ts": {
@@ -350317,7 +350475,7 @@
   },
   "src/components/inbox/RealtimeInboxView.tsx": {
    "path": "src/components/inbox/RealtimeInboxView.tsx",
-   "lines": 575,
+   "lines": 587,
    "exports": [
     "function RealtimeInboxView"
    ],
@@ -363223,7 +363381,7 @@
   },
   "src/components/layout/AppShell.tsx": {
    "path": "src/components/layout/AppShell.tsx",
-   "lines": 169,
+   "lines": 173,
    "exports": [
     "const AppShell"
    ]
@@ -372108,6 +372266,39 @@
    ],
    "side_effects": [
     ".add('dark'"
+   ]
+  },
+  "src/components/system/EntradaDeepLinkZapp.tsx": {
+   "path": "src/components/system/EntradaDeepLinkZapp.tsx",
+   "lines": 89,
+   "exports": [
+    "function EntradaDeepLinkZapp"
+   ],
+   "errors": [
+    "Nenhum contato com o telefone do link"
+   ]
+  },
+  "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx": {
+   "path": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+   "lines": 105,
+   "is_test": true,
+   "params": [
+    {
+     "name": "GRUPO",
+     "value": "'11111111-1111-4111-8111-111111111111'"
+    },
+    {
+     "name": "CONTATO",
+     "value": "'contato-1'"
+    }
+   ],
+   "tests": [
+    "EntradaDeepLinkZapp",
+    "abre a conversa do contato do link com o texto pronto",
+    "não abre nada quando o telefone não é de nenhum contato",
+    "avisa na tela quando o telefone do link nao e de nenhum contato",
+    "leva os grupos do link para o broadcast",
+    "ignora link sem destinatário"
    ]
   },
   "src/components/talkx/TalkXAnalytics.tsx": {
@@ -393549,7 +393740,7 @@
   },
   "src/hooks/chat/useGroupsManager.ts": {
    "path": "src/hooks/chat/useGroupsManager.ts",
-   "lines": 86,
+   "lines": 96,
    "exports": [
     "function useGroupsManager"
    ],
@@ -419032,6 +419223,19 @@
    ],
    "doc": "HZ-28 (paridade V3->V2, doc 26): a RPC segura `get_team_birthdays` devolve SO o dia e o mes do aniversario — o ano nao chega ao front. Por isso aqui se trabalha com `{ day, month }` e a idade nao existe em lugar nenhum: nao ha o que mostrar nem o que recalcular."
   },
+  "src/lib/broadcastPendente.ts": {
+   "path": "src/lib/broadcastPendente.ts",
+   "lines": 55,
+   "exports": [
+    "interface MetaLinkExterno",
+    "interface BroadcastPendente",
+    "function guardarBroadcastPendente",
+    "function consumirBroadcastPendente",
+    "function lerBroadcastPendente",
+    "function limparBroadcastPendente"
+   ],
+   "doc": "Broadcast de grupos que chega junto do link externo (`?view=groups&grupos=`). A tela de grupos é carregada sob demanda: o pedido do link fica guardado aqui até ela montar e consumir uma vez. Guardar módulo (e não state global) mantém a sele??o de destinatários independente de qualquer provider."
+  },
   "src/lib/cfImages.ts": {
    "path": "src/lib/cfImages.ts",
    "lines": 49,
@@ -419486,6 +419690,32 @@
    "hooks": [
     "useDebouncedCallback"
    ]
+  },
+  "src/lib/deepLinkZapp.ts": {
+   "path": "src/lib/deepLinkZapp.ts",
+   "lines": 91,
+   "exports": [
+    "const DEEP_LINK_TEXTO_MAX",
+    "const DEEP_LINK_GRUPOS_MAX",
+    "interface DestinoDeepLinkZapp",
+    "function normalizarTelefoneDeepLink",
+    "function normalizarGruposDeepLink",
+    "function normalizarTextoDeepLink",
+    "function lerDestinoDeepLink",
+    "function temDestinoDeepLink",
+    "function urlSemDestinoDeepLink"
+   ],
+   "params": [
+    {
+     "name": "DEEP_LINK_TEXTO_MAX",
+     "value": "2000"
+    },
+    {
+     "name": "DEEP_LINK_GRUPOS_MAX",
+     "value": "50"
+    }
+   ],
+   "doc": "Entrada por link no Zapp: `?view=inbox&telefone=` e `?view=groups&grupos=`. O Promo_Finance_V2 abre o Zapp por link em vez de mandar `wa.me`: sem número o WhatsApp pessoal de quem clicou escolhia o destinatário, a mensagem saía de um celular particular e não ficava registrada. O link só entrega o co …"
   },
   "src/lib/deployment-update.ts": {
    "path": "src/lib/deployment-update.ts",
@@ -420674,7 +420904,7 @@
   },
   "src/lib/openContactChat.ts": {
    "path": "src/lib/openContactChat.ts",
-   "lines": 61,
+   "lines": 68,
    "exports": [
     "function openContactChat"
    ]
@@ -420846,6 +421076,25 @@
      "params": "failureCount: number, error: unknown",
      "body": "if (isPermanentQueryError(error)) return false; return failureCount < 2;"
     }
+   ]
+  },
+  "src/lib/rascunhoExterno.ts": {
+   "path": "src/lib/rascunhoExterno.ts",
+   "lines": 42,
+   "exports": [
+    "function guardarRascunhoExterno",
+    "function consumirRascunhoExterno",
+    "function limparRascunhoExterno"
+   ],
+   "params": [
+    {
+     "name": "VALIDADE_MS",
+     "value": "10"
+    }
+   ],
+   "doc": "Rascunho que chega junto do link externo (`?telefone=&texto=`). O link abre a conversa por evento, não por rota: o texto precisa esperar a inbox selecionar o contato. Guardar por contato evita que um link para o contato A apareça no compositor do contato B quando o atendente clica rápido em duas con …",
+   "temporal": [
+    "const VALIDADE_MS = 10 * 60 * 1000;"
    ]
   },
   "src/lib/realtimeTopic.ts": {
@@ -422138,6 +422387,38 @@
     "CSAT e NPS declaram o denominador que justifica "
    ]
   },
+  "src/lib/__tests__/deepLinkZapp.test.ts": {
+   "path": "src/lib/__tests__/deepLinkZapp.test.ts",
+   "lines": 99,
+   "is_test": true,
+   "params": [
+    {
+     "name": "GRUPO_A",
+     "value": "'11111111-1111-4111-8111-111111111111'"
+    },
+    {
+     "name": "GRUPO_B",
+     "value": "'22222222-2222-4222-8222-222222222222'"
+    }
+   ],
+   "tests": [
+    "normalizarTelefoneDeepLink",
+    "formata para 55 + DDD + número",
+    "recusa o que não é telefone brasileiro completo",
+    "normalizarGruposDeepLink",
+    "aceita só UUID, sem repetir e em minúsculas",
+    "respeita o teto de grupos",
+    "normalizarTextoDeepLink",
+    "apara as pontas e corta no teto",
+    "lerDestinoDeepLink",
+    "lê telefone, texto, origem e ref",
+    "lê grupos para o broadcast",
+    "temDestinoDeepLink",
+    "só considera link com destinatário",
+    "urlSemDestinoDeepLink",
+    "remove o link e preserva a view"
+   ]
+  },
   "src/lib/__tests__/deployment-update.test.ts": {
    "path": "src/lib/__tests__/deployment-update.test.ts",
    "lines": 213,
@@ -422472,6 +422753,39 @@
     "com pouco histórico ainda devolve número real (nunca null)",
     "engagementLevel",
     "classifica as faixas"
+   ]
+  },
+  "src/lib/__tests__/entradaLinkPendente.test.ts": {
+   "path": "src/lib/__tests__/entradaLinkPendente.test.ts",
+   "lines": 89,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CONTATO_A",
+     "value": "'contato-a'"
+    },
+    {
+     "name": "CONTATO_B",
+     "value": "'contato-b'"
+    }
+   ],
+   "rule_comments": [
+    "* Caso que este teste protege: o texto do link deve aparecer UMA vez, na conversa"
+   ],
+   "temporal": [
+    "vi.advanceTimersByTime(10 * 60 * 1000 + 1);"
+   ],
+   "tests": [
+    "rascunho externo",
+    "entrega o texto uma única vez, ao contato do link",
+    "ignora contato ou texto vazio",
+    "expira depois de 10 minutos",
+    "broadcast pendente",
+    "entrega os grupos e o texto uma única vez",
+    "ler não consome: o estado inicial do componente pode ler mais de uma vez",
+    "sem grupo não guarda pedido",
+    "origem do link",
+    "leva origem e ref do link junto do pedido de broadcast"
    ]
   },
   "src/lib/__tests__/errorReporter.test.ts": {
@@ -430309,7 +430623,7 @@
   },
   "src/services/contact.service.ts": {
    "path": "src/services/contact.service.ts",
-   "lines": 373,
+   "lines": 394,
    "exports": [
     "type Contact",
     "const CONTACT_NOTES_PAGE_SIZE",
@@ -430380,11 +430694,17 @@
     {
      "table": "messages",
      "op": "select"
+    },
+    {
+     "table": "contacts",
+     "op": "select"
     }
    ],
    "table_cols": {
     "contacts": [
-     "id"
+     "id",
+     "is_lid_legacy",
+     "phone"
     ],
     "profiles": [
      "avatar_url",
@@ -430447,7 +430767,8 @@
    ],
    "pagination": [
     "1",
-    "200"
+    "200",
+    "25"
    ]
   },
   "src/services/contactTrash.service.ts": {
@@ -466799,10 +467120,32 @@
   }
  },
  "git": {
-  "sha": "01000e424c008986c4174c88c3c6d5a741ca537a",
+  "sha": "ad733cfbcb9bff9f397b83294994316ff6bce546",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ad733cfb",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(link): deeplink para conversa do colaborador abre a conversa certa (#4109)",
+    "files": [
+     "scripts/ci/command-palette-contacts.unit.mjs",
+     "src/components/groups/GroupsView.tsx",
+     "src/components/inbox/RealtimeInboxView.tsx",
+     "src/components/layout/AppShell.tsx",
+     "src/components/system/EntradaDeepLinkZapp.tsx",
+     "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+     "src/hooks/chat/useGroupsManager.ts",
+     "src/lib/__tests__/deepLinkZapp.test.ts",
+     "src/lib/__tests__/entradaLinkPendente.test.ts",
+     "src/lib/broadcastPendente.ts",
+     "src/lib/deepLinkZapp.ts",
+     "src/lib/openContactChat.ts",
+     "src/lib/rascunhoExterno.ts",
+     "src/services/contact.service.ts"
+    ]
+   },
    {
     "sha": "01000e42",
     "date": "2026-12-15",
@@ -467649,16 +467992,6 @@
      "src/components/inbox/__tests__/ContactDetails.mobile-iniciais-sentimento.test.tsx",
      "src/components/inbox/contact-details/ContactHeaderSection.tsx",
      "src/components/inbox/contact-details/__tests__/ContactHeaderSection.test.tsx"
-    ]
-   },
-   {
-    "sha": "ee4e0fbb",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(copilot): liga o texto fantasma (ghost text) na caixa de digitação (CV-061/CV-062) (#3913)",
-    "files": [
-     "src/components/inbox/ChatPanel.tsx",
-     "src/components/inbox/__tests__/ChatPanel.ghost-text.test.tsx"
     ]
    }
   ],

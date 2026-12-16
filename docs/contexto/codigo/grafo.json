@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2605,
- "arestas": 9135,
+ "nos": 2609,
+ "arestas": 9145,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 246
+   "importado_por": 247
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -537,7 +537,7 @@
   {
    "modulo": "lib",
    "depende_de": 12,
-   "importado_por": 107
+   "importado_por": 108
   },
   {
    "modulo": "components/ui",
@@ -586,13 +586,13 @@
   },
   {
    "modulo": "components/layout",
-   "depende_de": 18,
+   "depende_de": 19,
    "importado_por": 18
   },
   {
    "modulo": "services",
    "depende_de": 8,
-   "importado_por": 27
+   "importado_por": 28
   },
   {
    "modulo": "components/dashboard",

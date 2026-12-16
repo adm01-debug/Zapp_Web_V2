@@ -4351,7 +4351,7 @@
    "hooks_exportados": [
     "useGroupsManager"
    ],
-   "linhas": 86,
+   "linhas": 96,
    "dominio": "hooks/chat",
    "tabelas": [
     "whatsapp_connections",

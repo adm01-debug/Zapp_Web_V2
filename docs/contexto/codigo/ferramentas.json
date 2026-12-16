@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4953)",
+   "TypeScript (4960)",
    "Markdown (4029)",
    "SQL (3185)",
    "JSON (1942)",
@@ -1964,6 +1964,10 @@
     "arquivos": 9
    },
    {
+    "host": "zapp.example",
+    "arquivos": 9
+   },
+   {
     "host": "cdn.exemplo",
     "arquivos": 8
    },
@@ -1977,10 +1981,6 @@
    },
    {
     "host": "mmg.whatsapp.net",
-    "arquivos": 8
-   },
-   {
-    "host": "zapp.example",
     "arquivos": 8
    },
    {

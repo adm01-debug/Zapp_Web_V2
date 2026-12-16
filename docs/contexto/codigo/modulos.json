@@ -2920,7 +2920,7 @@
    "modulo": "components/groups",
    "arquivos": 3,
    "testes": 4,
-   "linhas": 584,
+   "linhas": 616,
    "itens_menu": [
     "Grupos"
    ],
@@ -2995,7 +2995,7 @@
    "modulo": "components/inbox",
    "arquivos": 282,
    "testes": 374,
-   "linhas": 49841,
+   "linhas": 49853,
    "itens_menu": [
     "Chat"
    ],
@@ -3933,7 +3933,7 @@
    "modulo": "components/layout",
    "arquivos": 18,
    "testes": 11,
-   "linhas": 1535,
+   "linhas": 1539,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5060,6 +5060,7 @@
     "components/mobile",
     "components/notifications",
     "components/onboarding",
+    "components/system",
     "components/theme",
     "components/ui",
     "components/voice",
@@ -8184,6 +8185,59 @@
    ]
   },
   {
+   "modulo": "components/system",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 89,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [
+    "useNavigationHistory"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [
+    "ai_conversation_tags",
+    "contact_custom_fields",
+    "contact_notes",
+    "contacts",
+    "conversation_sla",
+    "csat_surveys",
+    "messages",
+    "profiles"
+   ],
+   "rpcs": [
+    "can_delete_contacts",
+    "contacts_count_by_type",
+    "get_last_message_dates",
+    "search_contacts"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/layout"
+   ],
+   "depende_de_modulos": [
+    "lib",
+    "services"
+   ],
+   "pacotes_externos": [
+    "sonner"
+   ]
+  },
+  {
    "modulo": "components/talkx",
    "arquivos": 143,
    "testes": 215,
@@ -10463,7 +10517,7 @@
    "modulo": "hooks/chat",
    "arquivos": 54,
    "testes": 57,
-   "linhas": 9617,
+   "linhas": 9627,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15897,9 +15951,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 127,
+   "arquivos": 130,
    "testes": 0,
-   "linhas": 12125,
+   "linhas": 12320,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16053,6 +16107,7 @@
     "components/settings",
     "components/shared",
     "components/sla",
+    "components/system",
     "components/talkx",
     "components/team-chat",
     "components/theme",
@@ -16147,7 +16202,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 124,
+   "testes": 126,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -19550,7 +19605,7 @@
    "modulo": "services",
    "arquivos": 19,
    "testes": 0,
-   "linhas": 2863,
+   "linhas": 2884,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -19674,6 +19729,7 @@
     "components/mobile",
     "components/monitoring",
     "components/omnichannel",
+    "components/system",
     "hooks/auth",
     "hooks/business",
     "hooks/chat",

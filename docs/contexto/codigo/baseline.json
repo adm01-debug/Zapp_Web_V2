@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "01000e424c008986c4174c88c3c6d5a741ca537a",
+  "commit": "ad733cfbcb9bff9f397b83294994316ff6bce546",
   "branch": "main",
-  "data_commit": "2026-12-15T21:24:22Z",
+  "data_commit": "2026-12-15T23:19:22Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ad733cfb",
+    "data": "2026-12-15",
+    "assunto": "feat(link): deeplink para conversa do colaborador abre a conversa certa (#4109)"
+   },
    {
     "sha": "01000e42",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "2c1c81d3",
     "data": "2026-12-14",
     "assunto": "feat(relatorios): exportar relatorio avancado em CSV (L-03) (#3919)"
-   },
-   {
-    "sha": "744af02d",
-    "data": "2026-12-13",
-    "assunto": "docs(ledger): recenso por campo Estado e causa raiz do CI travado (#3954)"
    }
   ],
-  "arquivos_mudados_7d": 1155,
+  "arquivos_mudados_7d": 1167,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 884
+    "mudancas": 885
    },
    {
     "pasta": "src/components/talkx",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15453,
-  "arquivos_codigo": 5614,
-  "linhas_codigo": 1029943,
+  "arquivos_total": 15460,
+  "arquivos_codigo": 5621,
+  "linhas_codigo": 1030600,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
-  "modulos": 151,
+  "modulos": 152,
   "componentes": 988,
   "hooks": 609,
   "edge_functions": 97,
   "tabelas": 241,
   "migrations": 1277,
   "cron_jobs": 53,
-  "testes": 3102,
+  "testes": 3105,
   "workflows": 26,
   "scripts": 473,
   "docs_md": 4029
@@ -656,7 +656,7 @@
   },
   "scripts/ci": {
    "arquivos": 237,
-   "linhas": 51163
+   "linhas": 51164
   },
   "scripts/db": {
    "arquivos": 2,
@@ -763,8 +763,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2499,
-   "linhas": 421868
+   "arquivos": 2501,
+   "linhas": 422110
   },
   "src/config": {
    "arquivos": 3,
@@ -784,7 +784,7 @@
   },
   "src/hooks": {
    "arquivos": 1200,
-   "linhas": 190304
+   "linhas": 190314
   },
   "src/i18n": {
    "arquivos": 2,
@@ -795,8 +795,8 @@
    "linhas": 17858
   },
   "src/lib": {
-   "arquivos": 325,
-   "linhas": 42649
+   "arquivos": 330,
+   "linhas": 43032
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -820,7 +820,7 @@
   },
   "src/services": {
    "arquivos": 41,
-   "linhas": 6217
+   "linhas": 6238
   },
   "src/styles": {
    "arquivos": 10,

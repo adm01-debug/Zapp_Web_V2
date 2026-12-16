@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3102,
+ "total": 3105,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2794
+  "unit": 2797
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2338
+   "arquivos": 2341
   },
   {
    "padrao": "outro",
@@ -1055,7 +1055,7 @@
   {
    "arquivo": "scripts/ci/command-palette-contacts.unit.mjs",
    "tipo": "unit",
-   "linhas": 426,
+   "linhas": 427,
    "testa": [],
    "casos": 14
   },
@@ -13580,6 +13580,17 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+   "tipo": "unit",
+   "linhas": 105,
+   "testa": [
+    "src/components/system/EntradaDeepLinkZapp.tsx",
+    "src/lib/broadcastPendente.ts",
+    "src/lib/openContactChat.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/components/talkx/__dev__/__tests__/TalkXKit.test.tsx",
    "tipo": "unit",
    "linhas": 203,
@@ -22593,6 +22604,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/lib/__tests__/deepLinkZapp.test.ts",
+   "tipo": "unit",
+   "linhas": 99,
+   "testa": [
+    "src/lib/deepLinkZapp.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/lib/__tests__/deployment-update.test.ts",
    "tipo": "unit",
    "linhas": 213,
@@ -22744,6 +22764,16 @@
     "src/lib/engagementScore.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/lib/__tests__/entradaLinkPendente.test.ts",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "src/lib/broadcastPendente.ts",
+    "src/lib/rascunhoExterno.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/lib/__tests__/errorReporter.test.ts",
@@ -29065,6 +29095,7 @@
   "src/components/sla/SLAEscalationPanel.tsx": 1,
   "src/components/sla/SLAHistoryDashboard.tsx": 1,
   "src/components/sla/slaAlertLabels.ts": 1,
+  "src/components/system/EntradaDeepLinkZapp.tsx": 1,
   "src/components/talkx/TalkXAnalytics.tsx": 7,
   "src/components/talkx/TalkXAudienceFilters.tsx": 1,
   "src/components/talkx/TalkXCampaignPaused.tsx": 2,
@@ -29746,6 +29777,7 @@
   "src/lib/authenticatedUserId.ts": 1,
   "src/lib/avatar-colors.ts": 1,
   "src/lib/avisoDispositivo.ts": 1,
+  "src/lib/broadcastPendente.ts": 2,
   "src/lib/calls/MediaTransport.ts": 1,
   "src/lib/calls/WhatsAppCallAdapter.ts": 2,
   "src/lib/calls/WhatsAppCallEngine.ts": 1,
@@ -29777,6 +29809,7 @@
   "src/lib/crossTabSendDedupe.ts": 3,
   "src/lib/dashboard-kpi-dictionary.ts": 1,
   "src/lib/dashboard/refreshIndicators.ts": 1,
+  "src/lib/deepLinkZapp.ts": 1,
   "src/lib/deployment-update.ts": 1,
   "src/lib/downloadFile.ts": 1,
   "src/lib/edgeAuthHeaders.ts": 2,
@@ -29832,6 +29865,7 @@
   "src/lib/notificationDedupe.ts": 2,
   "src/lib/offlineQueue.ts": 4,
   "src/lib/omnichannel/execucaoDeCanais.ts": 1,
+  "src/lib/openContactChat.ts": 1,
   "src/lib/parseUserAgent.ts": 1,
   "src/lib/pdfThumbnail.ts": 1,
   "src/lib/plural.ts": 1,
@@ -29842,6 +29876,7 @@
   "src/lib/quarantineStore.ts": 3,
   "src/lib/queryClient.ts": 2,
   "src/lib/queryRetry.ts": 1,
+  "src/lib/rascunhoExterno.ts": 1,
   "src/lib/realtimeTopic.ts": 1,
   "src/lib/redactPII.ts": 1,
   "src/lib/reload-blockers.ts": 4,

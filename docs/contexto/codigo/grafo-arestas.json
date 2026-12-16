@@ -3130,7 +3130,8 @@
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/chat/useGroupsManager.ts",
-   "src/hooks/evolution/useUnsupportedActions.ts"
+   "src/hooks/evolution/useUnsupportedActions.ts",
+   "src/lib/broadcastPendente.ts"
   ],
   "src/components/inbox/AIConversationAssistant.tsx": [
    "src/components/inbox/ai-tools/AnalysisTabs.tsx",
@@ -3662,6 +3663,7 @@
    "src/hooks/ui/use-mobile.tsx",
    "src/hooks/ui/useGlobalSearchShortcut.ts",
    "src/hooks/ui/usePullToRefresh.ts",
+   "src/lib/rascunhoExterno.ts",
    "src/lib/utils.ts"
   ],
   "src/components/inbox/RealtimeStatusBadge.tsx": [
@@ -5415,6 +5417,7 @@
    "src/components/layout/ZenModeToggle.tsx",
    "src/components/mobile/MobileShell.tsx",
    "src/components/onboarding/OnboardingChecklist.tsx",
+   "src/components/system/EntradaDeepLinkZapp.tsx",
    "src/components/ui/route-loading-bar.tsx",
    "src/contexts/LayoutContext.tsx",
    "src/hooks/crm/useAgentPresence.ts",
@@ -7057,6 +7060,13 @@
   ],
   "src/components/sla/slaAlertLabels.ts": [
    "src/hooks/sla/useSlaAlertEvents.ts"
+  ],
+  "src/components/system/EntradaDeepLinkZapp.tsx": [
+   "src/lib/broadcastPendente.ts",
+   "src/lib/deepLinkZapp.ts",
+   "src/lib/logger.ts",
+   "src/lib/openContactChat.ts",
+   "src/services/contact.service.ts"
   ],
   "src/components/talkx/TalkXAnalytics.tsx": [
    "src/components/talkx/analytics/AnalyticsFunnel.tsx",
@@ -11456,7 +11466,8 @@
    "src/lib/crossTabDrainLock.ts"
   ],
   "src/lib/openContactChat.ts": [
-   "src/hooks/system/useNavigationHistory.ts"
+   "src/hooks/system/useNavigationHistory.ts",
+   "src/lib/rascunhoExterno.ts"
   ],
   "src/lib/pdfThumbnail.ts": [
    "src/lib/logger.ts"
@@ -12006,6 +12017,7 @@
   "src/services/contact.service.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/deepLinkZapp.ts",
    "src/lib/fetchAllRows.ts"
   ],
   "src/services/contactTrash.service.ts": [
