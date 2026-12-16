@@ -1495,7 +1495,10 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
         finalStickerUrl = await resolvePrivateBucketUrl(
           callerClient,
           finalStickerUrl,
-          ['whatsapp-media'],
+          // SEC-SAIDAS_DE_INFORMACAO-04: `stickers` deixou de ser público; a URL
+          // que chega pode ser locator do bucket interno ou o antigo
+          // /object/public/ dele, e as duas formas precisam sair assinadas.
+          ['whatsapp-media', 'stickers'],
           supabaseUrl
         );
       }
