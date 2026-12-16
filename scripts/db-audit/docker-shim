@@ -130,7 +130,7 @@ _liberar_roles_do_docker_real() {
     return 0
   fi
   for role in anon authenticated service_role; do
-    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || true
+    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\";" >/dev/null 2>&1 || true
   done
   _marcar_liberado "$cname"
   return 0
