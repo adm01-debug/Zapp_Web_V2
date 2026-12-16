@@ -191,6 +191,8 @@
 | public.nps_surveys | agent_id | public.profiles | id | NO ACTION | NO ACTION |
 | public.nps_surveys | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.number_reputation | whatsapp_connection_id | public.whatsapp_connections | id | CASCADE | NO ACTION |
+| public.outbox_entregas | destino | public.evento_destinos | nome | NO ACTION | NO ACTION |
+| public.outbox_entregas | evento_id | public.outbox | evento_id | NO ACTION | NO ACTION |
 | public.passkey_credentials | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.password_reset_requests | reviewed_by | auth.users | id | NO ACTION | NO ACTION |
 | public.password_reset_requests | user_id | auth.users | id | CASCADE | NO ACTION |
@@ -214,6 +216,8 @@
 | public.queues | overflow_queue_id | public.queues | id | SET NULL | NO ACTION |
 | public.rate_limit_logs | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.reconnection_logs | connection_id | public.whatsapp_connections | id | CASCADE | NO ACTION |
+| public.regras_tarefa | coluna_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
+| public.regras_tarefa | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
 | public.reminders | contact_id | public.contacts | id | SET NULL | NO ACTION |
 | public.reminders | migrated_task_id | public.conversation_tasks | id | SET NULL | NO ACTION |
 | public.reminders | profile_id | public.profiles | id | CASCADE | NO ACTION |
@@ -302,6 +306,25 @@
 | public.talkx_test_sends | campaign_id | public.talkx_campaigns | id | NO ACTION | NO ACTION |
 | public.talkx_test_sends | connection_id | public.whatsapp_connections | id | NO ACTION | NO ACTION |
 | public.talkx_test_sends | template_id | public.talkx_templates | id | NO ACTION | NO ACTION |
+| public.tarefa_anexos | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_checklist | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_colunas | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
+| public.tarefa_comentarios | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_eventos | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_motivos_cancelamento | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
+| public.tarefa_papeis_vagos | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_robo_execucoes | robo_id | public.tarefa_robos | id | NO ACTION | NO ACTION |
+| public.tarefa_robo_execucoes | tarefa_alerta_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_robo_execucoes | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_robo_passos | execucao_id | public.tarefa_robo_execucoes | id | NO ACTION | NO ACTION |
+| public.tarefa_robo_versoes | robo_id | public.tarefa_robos | id | NO ACTION | NO ACTION |
+| public.tarefa_robos | coluna_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
+| public.tarefa_robos | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
+| public.tarefa_robos | regra_id | public.regras_tarefa | id | NO ACTION | NO ACTION |
+| public.tarefas | coluna_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
+| public.tarefas | coluna_retida_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
+| public.tarefas | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
+| public.tarefas | regra_id | public.regras_tarefa | id | NO ACTION | NO ACTION |
 | public.team_conversation_members | conversation_id | public.team_conversations | id | CASCADE | NO ACTION |
 | public.team_conversation_members | profile_id | public.profiles | id | CASCADE | NO ACTION |
 | public.team_conversations | created_by | public.profiles | id | NO ACTION | NO ACTION |

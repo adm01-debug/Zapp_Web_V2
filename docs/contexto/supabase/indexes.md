@@ -11,6 +11,13 @@ Uso e tamanho em `stats.md`.
 | public._rb_message_reactions_contato_20261007001008 | _rb_message_reactions_contato_20261007001008_pkey | btree | reaction_id | sim | sim |  |
 | public._rb_message_reactions_one_per_agent_20261107121000 | _rb_message_reactions_one_per_agent_20261107121000_pkey | btree | id | sim | sim |  |
 | public._zapp_mig133_log | _zapp_mig133_log_pkey | btree | version | sim | sim |  |
+| public.acesso_papeis | acesso_papeis_colaborador_id_sistema_papel_key | btree | colaborador_id, sistema, papel | sim | sim |  |
+| public.acesso_papeis | acesso_papeis_papel_idx | btree | papel | não | sim | `ativo` |
+| public.acesso_papeis | acesso_papeis_pkey | btree | id | sim | sim |  |
+| public.acesso_usuario | acesso_usuario_auth_user_id_key | btree | auth_user_id | sim | sim |  |
+| public.acesso_usuario | acesso_usuario_chefe_idx | btree | chefe_id | não | sim |  |
+| public.acesso_usuario | acesso_usuario_departamento_idx | btree | departamento_id | não | sim |  |
+| public.acesso_usuario | acesso_usuario_pkey | btree | colaborador_id | sim | sim |  |
 | public.agent_achievements | agent_achievements_pkey | btree | id | sim | sim |  |
 | public.agent_achievements | idx_agent_achievements_earned_at | btree | earned_at | não | sim |  |
 | public.agent_achievements | idx_agent_achievements_profile | btree | profile_id | não | sim |  |
@@ -353,6 +360,12 @@ Uso e tamanho em `stats.md`.
 | public.entity_versions | entity_versions_entity_type_entity_id_version_number_key | btree | entity_type, entity_id, version_number | sim | sim |  |
 | public.entity_versions | entity_versions_pkey | btree | id | sim | sim |  |
 | public.entity_versions | idx_versions_date | btree | created_at | não | sim |  |
+| public.evento_destinos | evento_destinos_pkey | btree | nome | sim | sim |  |
+| public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
+| public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
+| public.evento_publicacao_falha | evento_publicacao_falha_aberta_idx | btree | tipo, id | não | sim | `(republicado_em IS NULL)` |
+| public.evento_publicacao_falha | evento_publicacao_falha_pkey | btree | id | sim | sim |  |
+| public.evento_publicacao_falha | evento_publicacao_falha_vez_idx | btree | criado_em | não | sim |  |
 | public.external_channel_routing | external_channel_routing_pkey | btree | id | sim | sim |  |
 | public.external_channel_routing | external_channel_routing_project_audience_key | btree | project, audience | sim | sim |  |
 | public.external_collaborators | external_collaborators_pkey | btree | id | sim | sim |  |
@@ -523,6 +536,11 @@ Uso e tamanho em `stats.md`.
 | public.number_reputation | number_reputation_pkey | btree | id | sim | sim |  |
 | public.number_reputation | number_reputation_whatsapp_connection_id_key | btree | whatsapp_connection_id | sim | sim |  |
 | public.ops_alert_thresholds | ops_alert_thresholds_pkey | btree | sinal | sim | sim |  |
+| public.outbox | outbox_pkey | btree | evento_id | sim | sim |  |
+| public.outbox | outbox_tipo_chave_idx | btree | tipo, chave_unica | sim | sim | `(chave_unica IS NOT NULL)` |
+| public.outbox | outbox_tipo_idx | btree | tipo, ocorrido_em | não | sim |  |
+| public.outbox_entregas | outbox_entregas_pkey | btree | evento_id, destino | sim | sim |  |
+| public.outbox_entregas | outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` |
 | public.outbox_events | idx_outbox_events_pendentes | btree | created_at | não | sim | `(processed_at IS NULL)` |
 | public.outbox_events | outbox_events_origem_event_id_unico | btree | origem, event_id | sim | sim |  |
 | public.outbox_events | outbox_events_pkey | btree | id | sim | sim |  |
@@ -544,6 +562,9 @@ Uso e tamanho em `stats.md`.
 | public.pinned_conversations | pinned_conversations_pkey | btree | id | sim | sim |  |
 | public.playbooks | idx_playbooks_created_by | btree | created_by | não | sim |  |
 | public.playbooks | playbooks_pkey | btree | id | sim | sim |  |
+| public.pode_fechar_sinais | pode_fechar_sinais_external_id_key | btree | external_id | sim | sim |  |
+| public.pode_fechar_sinais | pode_fechar_sinais_pendentes_idx | btree | criado_em | não | sim | `(status <> 'publicado'::text)` |
+| public.pode_fechar_sinais | pode_fechar_sinais_pkey | btree | id | sim | sim |  |
 | public.products | idx_products_active | btree | is_active | não | sim |  |
 | public.products | idx_products_category | btree | category | não | sim |  |
 | public.products | idx_products_whatsapp_connection_id | btree | whatsapp_connection_id | não | sim |  |
@@ -584,6 +605,11 @@ Uso e tamanho em `stats.md`.
 | public.reconnection_logs | reconnection_logs_connection_created_idx | btree | connection_id, created_at | não | sim |  |
 | public.reconnection_logs | reconnection_logs_created_at_idx | btree | created_at | não | sim |  |
 | public.reconnection_logs | reconnection_logs_pkey | btree | id | sim | sim |  |
+| public.regras_tarefa | regras_tarefa_coluna_id_idx | btree | coluna_id | não | sim |  |
+| public.regras_tarefa | regras_tarefa_conclusao_idx | btree | evento_conclusao | não | sim | `ativa` |
+| public.regras_tarefa | regras_tarefa_evento_idx | btree | evento | não | sim | `ativa` |
+| public.regras_tarefa | regras_tarefa_pkey | btree | id | sim | sim |  |
+| public.regras_tarefa | regras_tarefa_quadro_id_idx | btree | quadro_id | não | sim |  |
 | public.reminders | idx_reminders_contact_id | btree | contact_id | não | sim |  |
 | public.reminders | idx_reminders_due_pending | btree | remind_at | não | sim | `((is_dismissed = false) AND (notified_at IS NULL))` |
 | public.reminders | idx_reminders_migrated_task_id | btree | migrated_task_id | não | sim |  |
@@ -786,6 +812,57 @@ Uso e tamanho em `stats.md`.
 | public.talkx_test_sends | idx_talkx_test_sends_connection_id | btree | connection_id | não | sim |  |
 | public.talkx_test_sends | idx_talkx_test_sends_template_id | btree | template_id | não | sim |  |
 | public.talkx_test_sends | talkx_test_sends_pkey | btree | id | sim | sim |  |
+| public.tarefa_anexos | tarefa_anexos_pkey | btree | id | sim | sim |  |
+| public.tarefa_anexos | tarefa_anexos_tarefa_idx | btree | tarefa_id | não | sim |  |
+| public.tarefa_carteira | tarefa_carteira_pkey | btree | singu_empresa_id | sim | sim |  |
+| public.tarefa_checklist | tarefa_checklist_pkey | btree | id | sim | sim |  |
+| public.tarefa_checklist | tarefa_checklist_tarefa_idx | btree | tarefa_id, posicao | não | sim |  |
+| public.tarefa_colunas | tarefa_colunas_pkey | btree | id | sim | sim |  |
+| public.tarefa_colunas | tarefa_colunas_quadro_idx | btree | quadro_id, posicao | não | sim |  |
+| public.tarefa_comentarios | tarefa_comentarios_pkey | btree | id | sim | sim |  |
+| public.tarefa_comentarios | tarefa_comentarios_tarefa_idx | btree | tarefa_id, criado_em | não | sim |  |
+| public.tarefa_config | tarefa_config_pkey | btree | chave | sim | sim |  |
+| public.tarefa_eventos | tarefa_eventos_pkey | btree | seq | sim | sim |  |
+| public.tarefa_eventos | tarefa_eventos_tarefa_idx | btree | tarefa_id, seq | não | sim |  |
+| public.tarefa_feriados | tarefa_feriados_data_ativos_idx | btree | data | não | sim | `(removido_em IS NULL)` |
+| public.tarefa_feriados | tarefa_feriados_dp_feriado_id_uk | btree | dp_feriado_id | sim | sim | `(dp_feriado_id IS NOT NULL)` |
+| public.tarefa_feriados | tarefa_feriados_pkey | btree | id | sim | sim |  |
+| public.tarefa_feriados | tarefa_feriados_sem_id_uk | btree | data | sim | sim | `(dp_feriado_id IS NULL)` |
+| public.tarefa_inbox | tarefa_inbox_pkey | btree | evento_id | sim | sim |  |
+| public.tarefa_modelos_aviso | tarefa_modelos_aviso_pkey | btree | id | sim | sim |  |
+| public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_pkey | btree | id | sim | sim |  |
+| public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_quadro_id_idx | btree | quadro_id | não | sim |  |
+| public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_uidx | btree |  | sim | sim |  |
+| public.tarefa_papeis_vagos | tarefa_papeis_vagos_aberta_uidx | btree | papel, escopo | sim | sim | `(fechada_em IS NULL)` |
+| public.tarefa_papeis_vagos | tarefa_papeis_vagos_pkey | btree | tarefa_id | sim | sim |  |
+| public.tarefa_quadros | tarefa_quadros_pkey | btree | id | sim | sim |  |
+| public.tarefa_quadros | tarefa_quadros_sistema_idx | btree | sistema, posicao | não | sim | `ativo` |
+| public.tarefa_quadros | tarefa_quadros_slug_uidx | btree | sistema, slug | sim | sim | `(slug IS NOT NULL)` |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_chave_unica_key | btree | chave_unica | sim | sim |  |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_fila_idx | btree | proxima_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'erro'::text]))` |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_pkey | btree | id | sim | sim |  |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_robo_id_idx | btree | robo_id | não | sim |  |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_tarefa_alerta_id_idx | btree | tarefa_alerta_id | não | sim |  |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_tarefa_idx | btree | tarefa_id, criado_em | não | sim |  |
+| public.tarefa_robo_passos | tarefa_robo_passos_execucao_idx | btree | execucao_id, tentativa, ordem | não | sim |  |
+| public.tarefa_robo_passos | tarefa_robo_passos_pkey | btree | id | sim | sim |  |
+| public.tarefa_robo_versoes | tarefa_robo_versoes_pkey | btree | robo_id, versao | sim | sim |  |
+| public.tarefa_robos | tarefa_robos_coluna_id_idx | btree | coluna_id | não | sim |  |
+| public.tarefa_robos | tarefa_robos_evento_idx | btree | evento | não | sim | `(ativo AND (gatilho = 'evento'::text))` |
+| public.tarefa_robos | tarefa_robos_pkey | btree | id | sim | sim |  |
+| public.tarefa_robos | tarefa_robos_quadro_id_idx | btree | quadro_id | não | sim |  |
+| public.tarefa_robos | tarefa_robos_quadro_idx | btree | quadro_id, gatilho | não | sim | `ativo` |
+| public.tarefa_robos | tarefa_robos_regra_id_idx | btree | regra_id | não | sim |  |
+| public.tarefa_rodizio_posicao | tarefa_rodizio_posicao_pkey | btree | chave | sim | sim |  |
+| public.tarefa_times_dp | tarefa_times_dp_pkey | btree | dp_departamento | sim | sim |  |
+| public.tarefas | tarefas_chave_idempotencia_uidx | btree | chave_idempotencia | sim | sim | `(chave_idempotencia IS NOT NULL)` |
+| public.tarefas | tarefas_coluna_id_idx | btree | coluna_id | não | sim |  |
+| public.tarefas | tarefas_coluna_retida_id_idx | btree | coluna_retida_id | não | sim |  |
+| public.tarefas | tarefas_pkey | btree | id | sim | sim |  |
+| public.tarefas | tarefas_quadro_idx | btree | quadro_id, coluna_id, posicao | não | sim |  |
+| public.tarefas | tarefas_regra_idx | btree | regra_id | não | sim |  |
+| public.tarefas | tarefas_responsavel_idx | btree | responsavel_id, status | não | sim |  |
+| public.tarefas | tarefas_time_fila_idx | btree | time_id, status | não | sim | `(responsavel_id IS NULL)` |
 | public.team_chat_media_acl_r2_db_020_rb | team_chat_media_acl_r2_db_020_rb_pkey | btree | message_id | sim | sim |  |
 | public.team_conversation_members | idx_team_conv_members_conv_muted | btree | conversation_id, is_muted | não | sim | `(is_muted = true)` |
 | public.team_conversation_members | idx_team_conv_members_profile_id | btree | profile_id | não | sim |  |

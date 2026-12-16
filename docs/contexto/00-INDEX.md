@@ -1,6 +1,6 @@
 # CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO
 
-> Gerado automaticamente por indice.py · 2026-12-16 14:06 UTC · HEAD `e15b81e275` · Não edite à mão.
+> Gerado automaticamente por indice.py · 2026-12-16 14:13 UTC · HEAD `e15b81e275` · Não edite à mão.
 
 Um sistema, três fontes de verdade, três produtores independentes. **Leia este arquivo e vá direto à fonte certa.** Cada fato tem um dono: se duas fontes discordarem, vale o dono.
 
@@ -8,9 +8,9 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 
 | Preciso de… | Fonte (dona do fato) | Onde ler | Estado |
 |---|---|---|---|
-| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 3 min atrás |
-| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | parcial · 48 min atrás · ⚠️ 1 erro(s) de coleta no manifest (erros); 1 seção(ões) com erro em errors.md |
-| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 0 min atrás |
+| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 10 min atrás |
+| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | parcial · 0 min atrás · ⚠️ 1 erro(s) de coleta no manifest (erros); 1 seção(ões) com erro em errors.md |
+| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 7 min atrás |
 
 ## Ordem de leitura antes de qualquer tarefa ou planejamento
 
@@ -67,6 +67,8 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/bkp_261023/team_messages.md`
 - `docs/contexto/supabase/tables/bkp_261023/user_settings.md`
 - `docs/contexto/supabase/tables/ops/hermes_change_log.md`
+- `docs/contexto/supabase/tables/public/acesso_papeis.md`
+- `docs/contexto/supabase/tables/public/acesso_usuario.md`
 - `docs/contexto/supabase/tables/public/agent_achievements.md`
 - `docs/contexto/supabase/tables/public/agent_mini_game_xp_daily.md`
 - `docs/contexto/supabase/tables/public/agent_presence.md`
@@ -106,9 +108,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/public/catalog_rate_limits.md`
 - `docs/contexto/supabase/tables/public/catalog_send_events.md`
 - `docs/contexto/supabase/tables/public/channel_connections.md`
-- `docs/contexto/supabase/tables/public/channel_routing_rules.md`
-- `docs/contexto/supabase/tables/public/chatbot_executions.md`
-- … +204
+- … +233
 
 </details>
 

@@ -7,6 +7,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 |---|---|---|---|---|---|---|
 | ops.hermes_change_log | service_role_full_hermes_change_log | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public._rb_message_reactions_one_per_agent_20261107121000 | No client access to reaction rollback backup | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
+| public.acesso_papeis | acesso_papeis_ler_proprio | SELECT | PERMISSIVE | authenticated | `(colaborador_id = tarefas_meu_colaborador_id())` |  |
+| public.acesso_usuario | acesso_usuario_ler_proprio | SELECT | PERMISSIVE | authenticated | `(auth_user_id = auth.uid())` |  |
 | public.agent_achievements | Only admins can insert achievements directly | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |
 | public.agent_achievements | Users can view own or admin all achievements | SELECT | PERMISSIVE | authenticated | `((profile_id IN ( SELECT profiles.id    FROM profiles   WHERE (profiles.user_id = ( SELECT auth.uid() AS uid)))) OR is_admin_or_supervisor(( SELECT auth.uid() AS uid)))` |  |
 | public.agent_presence | Authenticated can read all presence | SELECT | PERMISSIVE | authenticated | `true` |  |
@@ -378,6 +380,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.rate_limit_logs | Admins can insert rate limit logs | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |
 | public.rate_limit_logs | Admins can view rate limit logs | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |  |
 | public.reconnection_logs | Staff can view reconnection logs | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |  |
+| public.regras_tarefa | regras_tarefa_ler | SELECT | PERMISSIVE | authenticated | `(tarefas_meu_colaborador_id() IS NOT NULL)` |  |
 | public.reminders | Users can manage own reminders | ALL | PERMISSIVE | authenticated | `(profile_id IN ( SELECT profiles.id    FROM profiles   WHERE (profiles.user_id = ( SELECT auth.uid() AS uid))))` |  |
 | public.role_permissions | Admin supervisor can view role permissions | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |  |
 | public.role_permissions | Admins can manage role permissions | ALL | PERMISSIVE | authenticated | `is_admin(( SELECT auth.uid() AS uid))` | `is_admin(( SELECT auth.uid() AS uid))` |
@@ -484,6 +487,28 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.talkx_templates | talkx_templates_update | UPDATE | PERMISSIVE | authenticated | `((created_by = ( SELECT p.id    FROM profiles p   WHERE (p.user_id = ( SELECT auth.uid() AS uid))  LIMIT 1)) OR is_admin_or_supervisor(( SELECT auth.uid() AS uid)))` | `((created_by = ( SELECT p.id    FROM profiles p   WHERE (p.user_id = ( SELECT auth.uid() AS uid))  LIMIT 1)) OR is_admin_or_supervisor(( SELECT auth.uid() AS uid)))` |
 | public.talkx_test_sends | talkx_test_sends_owner_admin_read | SELECT | PERMISSIVE | authenticated | `((( SELECT auth.uid() AS uid) = created_by) OR is_admin(( SELECT auth.uid() AS uid)))` |  |
 | public.talkx_test_sends | talkx_test_sends_service_role_write | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.tarefa_anexos | tarefa_anexos_criar | INSERT | PERMISSIVE | authenticated |  | `((enviado_por_id = tarefas_meu_colaborador_id()) AND tarefas_pode_na_tarefa('editar'::text, tarefa_id))` |
+| public.tarefa_anexos | tarefa_anexos_ler | SELECT | PERMISSIVE | authenticated | `tarefas_pode_na_tarefa('ler'::text, tarefa_id)` |  |
+| public.tarefa_checklist | tarefa_checklist_criar | INSERT | PERMISSIVE | authenticated |  | `tarefas_pode_na_tarefa('editar'::text, tarefa_id)` |
+| public.tarefa_checklist | tarefa_checklist_editar | UPDATE | PERMISSIVE | authenticated | `tarefas_pode_na_tarefa('editar'::text, tarefa_id)` | `(tarefas_pode_na_tarefa('editar'::text, tarefa_id) AND ((feito_por_id IS NULL) OR (feito_por_id = tarefas_meu_colaborador_id())))` |
+| public.tarefa_checklist | tarefa_checklist_ler | SELECT | PERMISSIVE | authenticated | `tarefas_pode_na_tarefa('ler'::text, tarefa_id)` |  |
+| public.tarefa_colunas | tarefa_colunas_ler | SELECT | PERMISSIVE | authenticated | `tarefas_pode_ver_quadro(quadro_id)` |  |
+| public.tarefa_comentarios | tarefa_comentarios_criar | INSERT | PERMISSIVE | authenticated |  | `((autor_tipo = 'pessoa'::text) AND (robo_id IS NULL) AND (autor_id = tarefas_meu_colaborador_id()) AND tarefas_pode_na_tarefa('comentar'::text, tarefa_id))` |
+| public.tarefa_comentarios | tarefa_comentarios_ler | SELECT | PERMISSIVE | authenticated | `tarefas_pode_na_tarefa('ler'::text, tarefa_id)` |  |
+| public.tarefa_config | tarefa_config_ler | SELECT | PERMISSIVE | authenticated | `(tarefas_meu_colaborador_id() IS NOT NULL)` |  |
+| public.tarefa_eventos | tarefa_eventos_ler | SELECT | PERMISSIVE | authenticated | `tarefas_pode_na_tarefa('ler'::text, tarefa_id)` |  |
+| public.tarefa_feriados | tarefa_feriados_ler | SELECT | PERMISSIVE | authenticated | `(removido_em IS NULL)` |  |
+| public.tarefa_modelos_aviso | tarefa_modelos_aviso_ler | SELECT | PERMISSIVE | authenticated | `(tarefas_meu_colaborador_id() IS NOT NULL)` |  |
+| public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_ler | SELECT | PERMISSIVE | authenticated | ` CASE     WHEN (quadro_id IS NULL) THEN (tarefas_meu_colaborador_id() IS NOT NULL)     ELSE tarefas_pode_ver_quadro(quadro_id) END` |  |
+| public.tarefa_quadros | tarefa_quadros_ler | SELECT | PERMISSIVE | authenticated | `tarefas_pode_ver_quadro(id)` |  |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_ler | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM tarefa_robos r   WHERE (r.id = tarefa_robo_execucoes.robo_id)))` |  |
+| public.tarefa_robo_passos | tarefa_robo_passos_ler | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM tarefa_robo_execucoes e   WHERE (e.id = tarefa_robo_passos.execucao_id)))` |  |
+| public.tarefa_robo_versoes | tarefa_robo_versoes_ler | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM tarefa_robos r   WHERE (r.id = tarefa_robo_versoes.robo_id)))` |  |
+| public.tarefa_robos | tarefa_robos_ler | SELECT | PERMISSIVE | authenticated | `((quadro_id IS NOT NULL) AND tarefas_pode_ver_quadro(quadro_id))` |  |
+| public.tarefa_times_dp | tarefa_times_dp_ler | SELECT | PERMISSIVE | authenticated | `(tarefas_meu_colaborador_id() IS NOT NULL)` |  |
+| public.tarefas | tarefas_criar | INSERT | PERMISSIVE | authenticated |  | `((criado_por_id = tarefas_meu_colaborador_id()) AND (regra_id IS NULL) AND (conclusao = 'manual'::text) AND ((chave_idempotencia IS NULL) OR starts_with(chave_idempotencia, (('tela:'::text \|\| (criado_por_id)::text) \|\| ':'::text))))` |
+| public.tarefas | tarefas_editar | UPDATE | PERMISSIVE | authenticated | `tarefas_pode('editar'::text, responsavel_id, criado_por_id, time_id)` | `tarefas_pode('editar'::text, responsavel_id, criado_por_id, time_id)` |
+| public.tarefas | tarefas_ler | SELECT | PERMISSIVE | authenticated | `tarefas_pode('ler'::text, responsavel_id, criado_por_id, time_id)` |  |
 | public.team_conversation_members | tcm_delete_own_or_admin | DELETE | PERMISSIVE | authenticated | `(((profile_id = current_profile_id()) OR is_admin_or_supervisor(( SELECT auth.uid() AS uid))) AND (NOT is_last_team_conversation_owner(conversation_id, profile_id)))` |  |
 | public.team_conversation_members | tcm_insert_member | INSERT | PERMISSIVE | authenticated |  | `can_insert_team_conversation_member(conversation_id, profile_id, member_role)` |
 | public.team_conversation_members | tcm_select_own | SELECT | PERMISSIVE | authenticated | `is_team_conversation_member(( SELECT auth.uid() AS uid), conversation_id)` |  |
@@ -601,5 +626,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | storage.objects | talkx_media_select_proprio_ou_admin | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'talkx-media'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR is_admin_or_supervisor(auth.uid())))` |  |
 | storage.objects | talkx_media_update | UPDATE | PERMISSIVE | authenticated | `((bucket_id = 'talkx-media'::text) AND ((storage.foldername(name))[1] = (talkx_current_profile_id())::text))` | `((bucket_id = 'talkx-media'::text) AND ((storage.foldername(name))[1] = (talkx_current_profile_id())::text))` |
 | storage.objects | talkx_media_update_proprio_prefixo | UPDATE | PERMISSIVE | authenticated | `((bucket_id = 'talkx-media'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))` | `((bucket_id = 'talkx-media'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))` |
+| storage.objects | tarefas_anexos_enviar | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'tarefas-anexos'::text) AND tarefas_pode_no_anexo('editar'::text, name))` |
+| storage.objects | tarefas_anexos_ler | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'tarefas-anexos'::text) AND tarefas_pode_no_anexo('ler'::text, name))` |  |
 | storage.objects | team_chat_files_insert | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'team-chat-files'::text) AND ((storage.foldername(name))[1] = (current_profile_id())::text))` |
 | storage.objects | whatsapp media readable via visible message | SELECT | PERMISSIVE | authenticated | `((bucket_id = ANY (ARRAY['whatsapp-media'::text, 'audio-messages'::text])) AND (EXISTS ( SELECT 1    FROM messages m   WHERE ((m.media_url IS NOT NULL) AND (is_contact_visible_to_user(m.contact_id, auth.uid()) IS TRUE) AND (((m.contact_id)::text = (storage.foldername(objects.name))[1]) OR ((m.sender = 'contact'::text) AND ((storage.foldername(objects.name))[1] = m.message_type))) AND (("right"(m.media_url, length(((('/'::text \|\| objects.bucket_id) \|\| '/'::text) \|\| objects.name))) = ((('/'::text \|\| objects.bucket_id) \|\| '/'::text) \|\| objects.name)) OR (POSITION(((((('/'::text \|\| objects.bucket_id) \|\| '/'::text) \|\| objects.name) \|\| '?'::text)) IN (m.media_url)) > 0) OR ("right"(m.media_url, length(((('/'::text \|\| objects.bucket_id) \|\| '/'::text) \|\| replace(objects.name, ' '::text, '%20'::text)))) = ((('/'::text \|\| objects.bucket_id) \|\| '/'::text) \|\| replace(objects.name, ' '::text, '%20'::text))) OR (POSITION(((((('/'::text \|\| objects.bucket_id) \|\| '/'::text) \|\| replace(objects.name, ' '::text, '%20'::text)) \|\| '?'::text)) IN (m.media_url)) > 0))))))` |  |

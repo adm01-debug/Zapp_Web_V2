@@ -39,6 +39,7 @@
 | supabase_realtime | public.talkx_recipients | full |
 | supabase_realtime | public.talkx_segments | default |
 | supabase_realtime | public.talkx_templates | default |
+| supabase_realtime | public.tarefas | default |
 | supabase_realtime | public.team_conversation_members | default |
 | supabase_realtime | public.team_conversations | default |
 | supabase_realtime | public.team_message_reactions | default |

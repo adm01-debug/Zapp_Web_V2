@@ -1292,3 +1292,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261217090000 | [external_projetos_ecossistema](migrations/20261217090000_external_projetos_ecossistema.sql) | 1 |
 | 20261218120000 | [external_projects_cadastro](migrations/20261218120000_external_projects_cadastro.sql) | 12 |
 | 20261218140000 | [external_project_keys](migrations/20261218140000_external_project_keys.sql) | 10 |
+| 20261219150000 | [promo_tarefas_agendado](migrations/20261219150000_promo_tarefas_agendado.sql) | 369 |
+| 20261219160000 | [promo_eventos](migrations/20261219160000_promo_eventos.sql) | 55 |
+| 20261219160100 | [promo_eventos_despachante_cron](migrations/20261219160100_promo_eventos_despachante_cron.sql) | 1 |
+| 20261219160200 | [pode_fechar_sinais](migrations/20261219160200_pode_fechar_sinais.sql) | 8 |
