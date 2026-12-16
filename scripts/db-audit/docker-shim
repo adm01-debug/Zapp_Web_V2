@@ -22,7 +22,11 @@ PG_HOST="${POSTGRES_SERVICE_HOST:-localhost}"
 PG_PORT="${POSTGRES_SERVICE_PORT:-5432}"
 PG_PASS="${POSTGRES_SERVICE_PASS:-shim_test_password}"
 PG_USER="${POSTGRES_SERVICE_USER:-postgres}"
-STATE="${DOCKER_SHIM_STATE_DIR:-/tmp/docker-shim-state}"
+DOCKER_SHIM_STATE_DIR="${DOCKER_SHIM_STATE_DIR:-/tmp/docker-shim-state}"
+STATE="$DOCKER_SHIM_STATE_DIR"
+# Outside `$STATE` on purpose: the owner's cleanup wipes `$STATE/<name>.*` and a
+# name-scoped memory there would be erased with it.
+RELEASED="${STATE}.released"
 
 if [[ "${SKIP_DOCKER_SHIM:-}" == "1" ]]; then
   exec "$DOCKER_REAL" "$@"
@@ -38,6 +42,17 @@ _sanitize() {
 }
 
 _has_state() { [[ -f "$STATE/$1.db" ]]; }
+
+# Records, per container name, that the cluster-wide fixture roles were released.
+# Lives outside `$STATE`: the stateful cleanup wipes `$STATE/<name>.*`, and a
+# memory kept there would be erased with it.
+_marcar_liberado() {
+  local cname="$1" role
+  mkdir -p "$RELEASED" 2>/dev/null || true
+  for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
+    : > "$RELEASED/$cname.$role" 2>/dev/null || true
+  done
+}
 
 # Containers started with SKIP_DOCKER_SHIM=1 run on the real docker, but their
 # init creates the `anon`/`authenticated`/`service_role` fixtures in the CATALOG
@@ -69,6 +84,17 @@ _remover_container_sem_estado() {
   # Never touch roles on behalf of a container that does not exist (already
   # removed, wrong name). The `if !` matters: the shim runs under the contract's
   # `set -e`, and a bare failing inspect would abort the owner's rm.
+  # `rm` is idempotent: a name whose release already happened stays silent, both
+  # when the stateful cleanup released it (`_marcar_liberado`) and when the same
+  # `rm` runs twice (contract `trap` plus its own cleanup).
+  local role
+  for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
+    [[ -e "$RELEASED/$cname.$role" ]] || break
+  done
+  [[ -e "$RELEASED/$cname.$role" ]] && return 0
+  # Never release roles on behalf of a container that does not exist (already
+  # removed, wrong name). The `if !` matters: the shim runs under the contract's
+  # `set -e`, and a bare failing inspect would abort the owner's rm.
   if ! "$DOCKER_REAL" container inspect "$cname" >/dev/null 2>&1; then
     return 0
   fi
@@ -77,10 +103,23 @@ _remover_container_sem_estado() {
   if (( ! force )) && [[ "$("$DOCKER_REAL" container inspect -f '{{.State.Running}}' "$cname" 2>/dev/null)" == "true" ]]; then
     return 0
   fi
-  local role
+  # The same container can be removed twice (contract `trap` plus its own
+  # cleanup). Once a run released the roles for that name, repeating the DROP
+  # would hit roles the *next* contract already created -- `DROP ROLE IF EXISTS
+  # anon CASCADE` does not care that `anon` was rebuilt.
   for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
-    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || true
+    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || continue
+    # `$RELEASED` sits OUTSIDE `$STATE`: the owner's cleanup wipes
+    # `$STATE/<name>.*`, and a memory kept there would be erased with it.
+    # `DOCKER_SHIM_STATE_DIR` is pinned to an empty string instead of inheriting
+    # the parent's `set -e`/errexit, and `mkdir` is kept away from `&&` so a
+    # failing write can never abort the owner's rm.
+    mkdir -p "$RELEASED" 2>/dev/null
+    # Plain `|| true`: a marker is best-effort and must never abort the
+    # owner's rm.
+    : > "$RELEASED/$cname.$role" || true
   done
+  _marcar_liberado "$cname"
   return 0
 }
 
@@ -267,6 +306,7 @@ case "${1:-}" in
       _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\";" > /dev/null 2>&1 || true
     done < <(comm -23 <(printf '%s\n' "$cur" | sort) <(printf '%s\n' "$old" | sort))
     rm -f "$STATE/$cname.db" "$STATE/$cname.roles"
+    _marcar_liberado "$cname"
     ;;
 
   pull|tag)
