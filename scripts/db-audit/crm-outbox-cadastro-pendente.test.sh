@@ -226,7 +226,10 @@ for _ in $(seq 1 60); do
   sleep 1
 done
 [[ "$pronto" == "1" ]] || fail "Postgres da mutacao nao subiu"
-trap 'docker rm -f "$container" "$mut_container" >/dev/null 2>&1 || true' EXIT
+# `$mut_container` ainda não é o nome usado pelo shim (container="$mut_container"
+# vem depois); liberar `$container` aqui evita `docker rm <nome> <nome>`, que o
+# shim resolvia com um único DROP e deixava o banco da mutação para trás.
+trap 'docker rm -f "$container" >/dev/null 2>&1 || true; docker rm -f "$mut_container" >/dev/null 2>&1 || true' EXIT
 container="$mut_container"
 mkdir -p /tmp/crm-outbox-mut
 mut=/tmp/crm-outbox-mut/migration.sql
