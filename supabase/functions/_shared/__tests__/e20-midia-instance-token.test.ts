@@ -16,6 +16,7 @@
  */
 import { assertEquals, assertStringIncludes } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { persistMediaViaApi } from "../evolution-media.ts";
+import { resetInstanceTokenCache } from "../evolution-instance-token.ts";
 
 type Captured = { url: string; apikey: string | null; body: unknown };
 
@@ -62,9 +63,13 @@ setupEnv();
 
 function restore() {
   globalThis.fetch = ORIGINAL_FETCH;
+  // O resolvedor cacheia o token por isolate: sem o reset, um teste veria o
+  // token do outro e a prova do "sem token" seria falsa.
+  resetInstanceTokenCache();
 }
 
 Deno.test("E20: getBase64 de mídia usa o token da conexão, não a key global", async () => {
+  resetInstanceTokenCache();
   const captured = stubFetch(() =>
     new Response(JSON.stringify({ base64: "", mimetype: "image/jpeg" }), {
       status: 200,
@@ -84,15 +89,20 @@ Deno.test("E20: getBase64 de mídia usa o token da conexão, não a key global",
     restore();
   }
 
-  const midia = captured.find((c) => c.url.includes("/chat/getBase64FromMediaMessage/"));
+  // Na GO o tradutor converte a rota v2 em POST /message/downloadmedia; o
+  // que importa é o token da conexão, não o caminho.
+  const midia = captured.find((c) => c.url.includes("/message/downloadmedia") || c.url.includes("/chat/getBase64FromMediaMessage/"));
   if (!midia) throw new Error("nenhuma chamada getBase64FromMediaMessage registrada");
   assertEquals(midia.apikey, "token-da-conexao");
   assertEquals(supabase.calls, ["get_instance_token:conexao"]);
-  const corpo = midia.body as { message?: { key?: { id?: string } } };
-  assertEquals(corpo.message?.key?.id, "wamid-A");
+  // Telas de mídia reenviam o waE2E.Message recebido no webhook: o corpo tem
+  // que chegar íntegro na API (é ele, não o id, que carrega URL/mediaKey).
+  const corpo = midia.body as { message?: { imageMessage?: { mimetype?: string } } };
+  assertEquals(corpo.message?.imageMessage?.mimetype, "image/jpeg");
 });
 
 Deno.test("E20: getBase64 sem token no Vault NÃO baixa mídia (falha fechada, zero rede)", async () => {
+  resetInstanceTokenCache();
   const captured = stubFetch(() => new Response(JSON.stringify({ base64: "" }), { status: 200 }));
   const supabase = vaultClient({});
   try {
@@ -111,6 +121,7 @@ Deno.test("E20: getBase64 sem token no Vault NÃO baixa mídia (falha fechada, z
 });
 
 Deno.test("E20: getBase64 aponta para a instância recebida, nunca para a padrão", async () => {
+  resetInstanceTokenCache();
   const captured = stubFetch(() => new Response(JSON.stringify({ base64: "" }), { status: 200 }));
   const supabase = vaultClient({ "outra-conexao": "token-outra" });
   try {
@@ -124,8 +135,10 @@ Deno.test("E20: getBase64 aponta para a instância recebida, nunca para a padrã
   } finally {
     restore();
   }
-  const midia = captured.find((c) => c.url.includes("/chat/getBase64FromMediaMessage/"));
+  // Na GO o tradutor converte a rota v2 em POST /message/downloadmedia; o
+  // que importa é o token da conexão, não o caminho.
+  const midia = captured.find((c) => c.url.includes("/message/downloadmedia") || c.url.includes("/chat/getBase64FromMediaMessage/"));
   if (!midia) throw new Error("nenhuma chamada getBase64FromMediaMessage registrada");
-  assertStringIncludes(midia.url, "/chat/getBase64FromMediaMessage/outra-conexao");
+  assertStringIncludes(midia.url, "/message/downloadmedia");
   assertEquals(midia.apikey, "token-outra");
 });

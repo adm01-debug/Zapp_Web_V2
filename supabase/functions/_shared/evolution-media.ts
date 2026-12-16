@@ -180,7 +180,8 @@ export async function persistMediaViaApi(
       { message: { key: data.key, message: data.message }, convertToMp4: false },
       // Fetcher padrão (com timeout): o teste captura a requisição pelo
       // `fetch` global e prova o header apikey da conexão.
-      undefined,
+      (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
+      "POST",
       undefined,
       instanceToken);
 

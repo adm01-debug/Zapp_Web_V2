@@ -1922,6 +1922,9 @@ jobs:
       # partir do próprio arquivo da migration.
       - name: Provar as RPCs de leitura da supressão do Talk X (X176)
         env:
+          # Com digest: o wrapper baixa o digest e puxa a tag pura junto. Sem
+          # isso o contrato subia `postgres:17-alpine` pela tag e o Hub
+          # respondia `unauthorized: incorrect username or password`.
           TALKX_SUPPRESSION_READ_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-suppression-read-rpcs.test.sh
       # N-009 (P3 · storage, SEC-DEFINER_GRANTS_STORAGE-06): os buckets publicos
