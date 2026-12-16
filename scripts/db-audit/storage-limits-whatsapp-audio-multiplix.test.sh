@@ -108,7 +108,7 @@ CREATE TABLE storage.buckets (
 );
 DO $$ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
-    CREATE ROLE authenticated;
+    DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF; END $zap$;
   END IF;
 END $$;
 GRANT USAGE ON SCHEMA storage TO authenticated;

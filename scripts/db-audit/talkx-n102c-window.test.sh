@@ -50,9 +50,9 @@ done
 
 # ---- roles + fixture minimo (so as colunas que a funcao le) ----
 psql_test >/dev/null <<'SQL'
-CREATE ROLE service_role NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE anon NOLOGIN;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
 
 CREATE TABLE public.talkx_campaigns (
   id uuid PRIMARY KEY,
