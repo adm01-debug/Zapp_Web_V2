@@ -37,7 +37,6 @@ export type IntegrationAuthorizeOutcome =
   | { ok: true; client: IntegrationClientContext }
   | { ok: false; error: IntegrationContractError };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type SupabaseLike = {
   rpc: (
     name: string,

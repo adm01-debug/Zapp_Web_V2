@@ -127,7 +127,6 @@ export interface ConnectionRow {
 
 /** MÃƒÂ­nimo do client Supabase que a edge usa (permite teste com stub). */
 export interface EdgeClient {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   rpc: (fn: string, args?: Record<string, unknown>) => Promise<{ data: unknown; error: { message?: string } | null }>;
   from: (table: string) => {
     select: (
