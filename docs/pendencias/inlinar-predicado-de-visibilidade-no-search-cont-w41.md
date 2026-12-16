@@ -1,6 +1,6 @@
 # W4-1 — Inlinar predicado de visibilidade no search_contacts
 
-- **Estado**: PARCIAL — corrigido na PR #3824 (aguarda merge; DDL = dono)
+- **Estado**: PARCIAL
 - **Prioridade**: P2
 - **Anexo**: 04 · **Seção**: 3.11 Auditorias Y14 (a11y), Y24 (RLS) e W4 (performance) — sem correção versionada
 
@@ -38,9 +38,3 @@ Nenhuma registrada.
 
 - -53% a -66%
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
-
-## Encaminhamento (13/12/2026)
-
-Implementação pronta na PR **#3824**
-(`supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql`,
-que também atualiza este documento). Não refazer: acompanhar #3824.
