@@ -137,13 +137,14 @@ _reconciliar_roles_com_baseline() {
 # dele, e derrubá-los quebra o passo em curso (foi o que derrubou o step "Provar
 # bloqueio de login por cidade", cuja mutação sobe um segundo container).
 _liberar_roles_do_docker_real() {
-  local cname="" force=0 arg role
+  local cname="" force=0 tem_nome=0 arg role
   for arg in "$@"; do
     [[ "$arg" == -* ]] && continue
     cname="$arg"
+    tem_nome=1
     break
   done
-  [[ -n "$cname" ]] || return 0
+  (( tem_nome )) || return 0
   [[ -e "$STATE/$cname.liberado" || -e "$RELEASED/$cname.liberado" ]] && return 0
   _shim_tem_container_ativo && return 0
   # `rm` é idempotente: o container pode já ter sido removido pelo cleanup do
