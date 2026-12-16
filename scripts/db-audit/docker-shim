@@ -25,6 +25,9 @@ PG_PASS="${POSTGRES_SERVICE_PASS:-shim_test_password}"
 PG_USER="${POSTGRES_SERVICE_USER:-postgres}"
 DOCKER_SHIM_STATE_DIR="${DOCKER_SHIM_STATE_DIR:-/tmp/docker-shim-state}"
 STATE="$DOCKER_SHIM_STATE_DIR"
+# Outside `$STATE` on purpose: the owner's cleanup wipes `$STATE/<name>.*` and a
+# name-scoped memory there would be erased with it.
+RELEASED="${STATE}.released"
 
 if [[ "${SKIP_DOCKER_SHIM:-}" == "1" ]]; then
   exec "$DOCKER_REAL" "$@"
@@ -48,6 +51,8 @@ _marcar_liberado() {
   local cname="$1"
   mkdir -p "$STATE" 2>/dev/null || true
   : > "$STATE/$cname.liberado" 2>/dev/null || true
+  mkdir -p "$RELEASED" 2>/dev/null || true
+  : > "$RELEASED/$cname.liberado" 2>/dev/null || true
 }
 
 # Algum container do shim está vivo? Enquanto houver um, as roles
@@ -139,7 +144,7 @@ _liberar_roles_do_docker_real() {
     break
   done
   [[ -n "$cname" ]] || return 0
-  [[ -e "$STATE/$cname.liberado" ]] && return 0
+  [[ -e "$STATE/$cname.liberado" || -e "$RELEASED/$cname.liberado" ]] && return 0
   _shim_tem_container_ativo && return 0
   # `rm` é idempotente: o container pode já ter sido removido pelo cleanup do
   # próprio contrato. Não tocar em role nesse caso.
@@ -209,7 +214,7 @@ case "${1:-}" in
     if [[ ! -f "$STATE/.baseline.roles" ]]; then
       if ! _svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" > "$STATE/.baseline.roles" 2>/dev/null; then
         rm -f "$STATE/.baseline.roles"
-        printf 'docker-shim: falha ao capturar baseline de roles; criação abortada\n' >&2
+        printf 'docker-shim: falha ao capturar snapshot de roles; criação abortada\n' >&2
         exit 1
       fi
     fi
