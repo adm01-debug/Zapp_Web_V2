@@ -209,9 +209,10 @@ async function sendToProvider(
   path: string,
   payload: Record<string, unknown>,
 ): Promise<Response> {
-  const token = deps.instanceTokenOverride !== undefined
-    ? deps.instanceTokenOverride
-    : await resolveInstanceToken(deps.client, instance);
+  const override = deps.instanceTokenOverride;
+  const token = (override === null || override === undefined)
+    ? await resolveInstanceToken(deps.client, instance)
+    : override;
   return await evoFetch(
     deps.evolutionUrl as string,
     deps.evolutionKey as string,
