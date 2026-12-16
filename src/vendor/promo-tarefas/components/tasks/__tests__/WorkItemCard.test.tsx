@@ -57,11 +57,11 @@ describe('WorkItemCard — estados, ações, teclado e kebab', () => {
     const { rerender } = render(
       <WorkItemCard item={item({ status: 'todo' })} mode="list" onToggleDone={onToggleDone} />
     );
-    expect(screen.getByRole('checkbox', { name: 'Concluir tarefa' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Concluir tarefa' })).toBeTruthy();
 
     rerender(<WorkItemCard item={item({ status: 'done' })} mode="list" onToggleDone={onToggleDone} />);
 
-    const reabrir = screen.getByRole('checkbox', { name: 'Reabrir tarefa' });
+    const reabrir = screen.getByRole('button', { name: 'Reabrir tarefa' });
     expect(screen.getByText('Ligar para o cliente').className).toContain('line-through');
     fireEvent.click(reabrir);
     expect(onToggleDone).toHaveBeenCalledTimes(1);
@@ -129,7 +129,7 @@ describe('WorkItemCard — estados, ações, teclado e kebab', () => {
 
     // A tecla borbulha do checkbox até o article; a guarda de alvo impede que o card
     // trate o Enter/`x` do filho como atalho do PRÓPRIO card.
-    const checkbox = screen.getByRole('checkbox', { name: 'Concluir tarefa' });
+    const checkbox = screen.getByRole('button', { name: 'Concluir tarefa' });
     fireEvent.keyDown(checkbox, { key: 'Enter' });
     fireEvent.keyDown(checkbox, { key: 'x' });
 
@@ -142,7 +142,7 @@ describe('WorkItemCard — estados, ações, teclado e kebab', () => {
     const onToggleDone = vi.fn();
     render(<WorkItemCard item={item()} mode="list" onOpen={onOpen} onToggleDone={onToggleDone} />);
 
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Concluir tarefa' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Concluir tarefa' }));
     expect(onToggleDone).toHaveBeenCalledTimes(1);
     expect(onOpen).not.toHaveBeenCalled();
 
