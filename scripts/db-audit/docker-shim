@@ -88,7 +88,16 @@ _remover_container_sem_estado() {
   for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
     if [[ -e "$RELEASED/$cname.$role" ]]; then repeated=1; continue; fi
     _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || continue
-    mkdir -p "$RELEASED" 2>/dev/null && : > "$RELEASED/$cname.$role" 2>/dev/null || true
+    # `$RELEASED` sits OUTSIDE `$STATE`: the owner's cleanup wipes
+    # `$STATE/<name>.*`, and a memory kept there would be erased with it.
+    # `DOCKER_SHIM_STATE_DIR` is pinned to an empty string instead of inheriting
+    # the parent's `set -e`/errexit, and `mkdir` is kept away from `&&` so a
+    # failing write can never abort the owner's rm.
+    mkdir -p "$RELEASED" 2>/dev/null
+    # `2>&1-` closes this command's stderr BEFORE it runs: a `2>/dev/null`
+    # redirection would still open the caller's stderr (a closed pipe in the
+    # contract's cleanup) and a redirection error would abort the owner's rm.
+    : > "$RELEASED/$cname.$role" 2>&1- || true
   done
   # `docker rm` already ran for this name once: the real docker must not run
   # again (it would report "No such container"), but the caller still expects a
