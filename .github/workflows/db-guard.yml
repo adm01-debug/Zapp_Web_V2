@@ -482,34 +482,6 @@ jobs:
           SECDEF_GUARD_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/secdef-guard-check.test.sh
 
-      # O docker-shim compartilha um único PostgreSQL entre os steps do job, mas é
-      # stateless para containers criados ANTES dele: o snapshot de roles só existe
-      # para `run --name` feito depois do "Instalar docker-shim". Medido no run
-      # 49675729220 (job 153011484858, step 46): os testes iniciados antes do shim
-      # deixaram `anon`, `authenticated` e `service_role` registrados, e o
-      # `CREATE ROLE anon` do guard canônico morreu com `role "anon" already exists`
-      # (exit 3) — o contrato nunca foi provado. Dropar aqui só essas roles de
-      # fixture é seguro: cada contrato cria as suas do zero no início do script.
-      - name: Limpar roles herdadas pelos contratos anteriores ao docker-shim
-        run: |
-          set -Eeuo pipefail
-          if ! command -v docker >/dev/null 2>&1; then
-            echo 'docker indisponivel; limpeza de roles nao se aplica'
-            exit 0
-          fi
-          port="${POSTGRES_SERVICE_PORT:-5432}"
-          # psql roda DENTRO do container real: o host do runner nao tem cliente
-          # nem acesso direto a porta do servidor (o shim e que faz o roteamento).
-          container="$(docker ps --filter "publish=${port}" --format '{{.Names}}' | head -1)"
-          if [[ -z "$container" ]]; then
-            echo 'nenhum PostgreSQL descartavel ativo; limpeza de roles nao se aplica'
-            exit 0
-          fi
-          for role in anon authenticated service_role outro_dono zz_pai; do
-            docker exec "$container" psql -X -q -U postgres -d postgres \
-              -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || true
-          done
-          echo "roles herdadas limpas em $container"
 
       # Resgate de claude/feat-talkx-x070-suppression-reasons-261101-2230 (nunca mergeada). A X070
       # existe na main (20261108100000_talkx_suppression_reasons.sql), mas o
