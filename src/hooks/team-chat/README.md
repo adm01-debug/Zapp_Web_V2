@@ -52,7 +52,7 @@ Storage.
 | `useLeaveConversation`             | `useTeamChatMutations.ts`    | rpc     | `leave_team_group`                     |
 | `useTransferConversation`          | `useTeamChatMutations.ts`    | rpc     | `transfer_team_conversation_ownership` |
 | `useTransferConversationDepartment` | `useTeamChatMutations.ts`   | rpc     | `transfer_team_conversation_department` |
-| `useArchiveConversation`          | `useTeamChatMutations.ts`    | rpc     | `archive_team_conversation`            |
+| `useDeleteConversation`            | `useTeamChatMutations.ts`    | tabela  | `team_conversations`                   |
 | `useAddConversationMembers`        | `useTeamChatMembers.ts`      | tabela  | `team_conversation_members`            |
 | `useTeamMemberDetails`             | `useTeamMemberDetails.ts`    | rpc     | `get_team_birthdays`                   |
 | `useTeamPerformance`               | `useTeamPerformance.ts`      | tabela  | `team_messages`                        |

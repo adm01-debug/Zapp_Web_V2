@@ -26,7 +26,14 @@ verify_jwt = false
 [functions.batch-fetch-avatars]
 verify_jwt = false
 
+<<<<<<< HEAD
 [functions.integration-messages]
+=======
+# L-04: tick do motor de fluxos do Chatbot (retoma execucao pausada em Aguardar).
+# O cron `chatbot-engine-resume` manda x-cron-secret do Vault (`get_chatbot_engine_cron_secret`),
+# nao um JWT; a guarda interna tambem aceita usuario autenticado.
+[functions.chatbot-engine]
+>>>>>>> bb24e4dae42 (feat(chatbot): motor de fluxos L-04 executa o grafo, conta execucao e retoma Aguardar)
 verify_jwt = false
 
 [functions.elevenlabs-webhook]
@@ -133,15 +140,5 @@ verify_jwt = false
 # (cliente_respondeu_outbox_drain_cron_secret). Sem o header certo responde 401
 # e nao le a fila.
 [functions.cliente-respondeu-despachar]
-# API de mensageria para os sistemas internos da Promo (contrato em
-# docs/integracoes/zapp-messaging-api.yaml). Auth propria: Bearer
-# ZAPP_INTEGRATION_API_KEY em tempo constante; sem o segredo responde 401.
-# Substitui o caminho morto do Bitrix24 e o public-api desativado (410).
-[functions.integration-messages]
-verify_jwt = false
-
-# Porta unica do recado de maquina para colaborador/grupo (zapp-notify@v1).
-# Auth propria: header x-zapp-notify-secret (ZAPP_NOTIFY_SECRET), fail-closed.
-[functions.zapp-notify]
 verify_jwt = false
 

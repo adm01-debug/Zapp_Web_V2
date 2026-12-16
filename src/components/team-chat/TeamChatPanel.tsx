@@ -258,14 +258,10 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
           currentUserId={s.profile?.id ?? ''}
           isRenamePending={s.renameConvMutation.isPending} isLeavePending={s.leaveMutation.isPending}
           isRoleChangePending={s.setMemberRoleMutation.isPending}
-          isArchivePending={s.archiveConvMutation.isPending}
           onRename={name => s.renameConvMutation.mutate({ conversationId: conversation.id, name })}
           onRemoveMember={profileId => s.removeMemberMutation.mutate({ conversationId: conversation.id, profileId })}
           onChangeMemberRole={(profileId, role) => s.setMemberRoleMutation.mutate({ conversationId: conversation.id, profileId, role })}
           onLeave={() => s.leaveMutation.mutate({ conversationId: conversation.id }, {
-            onSuccess: () => { s.setShowGroupManagement(false); onBack(); },
-          })}
-          onArchive={() => s.archiveConvMutation.mutate({ conversationId: conversation.id }, {
             onSuccess: () => { s.setShowGroupManagement(false); onBack(); },
           })} />
       )}

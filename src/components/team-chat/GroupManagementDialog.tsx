@@ -45,7 +45,7 @@ interface Props {
   open: boolean;
   onOpenChange: (v: boolean) => void;
   conversation: TeamConversation;
-  /** Renomear e arquivar: a RLS de UPDATE em team_conversations exige o created_by. */
+  /** Renomear e excluir: a RLS de UPDATE/DELETE em team_conversations exige o created_by. */
   isGroupCreator: boolean;
   /** Remover membro: a RPC remove_team_member aceita dono (member_role) ou criador. */
   canManageMembers?: boolean;
@@ -59,11 +59,11 @@ interface Props {
   isRenamePending?: boolean;
   isRemovePending?: boolean;
   isLeavePending?: boolean;
-  isArchivePending?: boolean;
+  isDeletePending?: boolean;
   onRename: (name: string) => void;
   onRemoveMember: (profileId: string) => void;
   onLeave: () => void;
-  onArchive?: () => void;
+  onDelete?: () => void;
 }
 
 export function GroupManagementDialog({
@@ -75,13 +75,13 @@ export function GroupManagementDialog({
   currentUserId,
   isRenamePending,
   isLeavePending,
-  isArchivePending,
+  isDeletePending,
   isRoleChangePending,
   onRename,
   onRemoveMember,
   onChangeMemberRole,
   onLeave,
-  onArchive,
+  onDelete,
 }: Props) {
   const [name, setName] = useState(conversation.name ?? '');
 
@@ -279,7 +279,7 @@ export function GroupManagementDialog({
             </>
           )}
 
-          {isGroupCreator && onArchive && (
+          {isGroupCreator && onDelete && (
             <>
               <Separator />
               <AlertDialog>
@@ -288,26 +288,26 @@ export function GroupManagementDialog({
                     type="button"
                     variant="ghost"
                     className="w-full justify-start gap-2 text-destructive hover:text-destructive hover:bg-destructive/10"
-                    disabled={isArchivePending}
+                    disabled={isDeletePending}
                   >
                     <Trash2 className="w-4 h-4" aria-hidden />
-                    {isArchivePending ? 'Arquivando...' : 'Arquivar grupo'}
+                    {isDeletePending ? 'Excluindo…' : 'Excluir grupo'}
                   </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Arquivar grupo</AlertDialogTitle>
+                    <AlertDialogTitle>Excluir grupo permanentemente</AlertDialogTitle>
                     <AlertDialogDescription>
-                      Arquivar <strong>{conversation.name || 'este grupo'}</strong>? Ele sai da sua lista de conversas, mas as mensagens e os membros ficam guardados para consulta e auditoria.
+                      Excluir <strong>{conversation.name || 'este grupo'}</strong>? Todas as mensagens e membros serão removidos. Essa ação não pode ser desfeita.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
                     <AlertDialogAction
                       className="bg-destructive hover:bg-destructive/90"
-                      onClick={onArchive}
+                      onClick={onDelete}
                     >
-                      Arquivar
+                      Excluir permanentemente
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>

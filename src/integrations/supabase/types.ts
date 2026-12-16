@@ -13483,10 +13483,6 @@ export type Database = {
       }
     }
     Functions: {
-      archive_team_conversation: {
-        Args: { p_conversation_id: string }
-        Returns: Json
-      }
       accept_department_invite: { Args: { p_code: string }; Returns: Json }
       add_agent_xp: {
         Args: { p_profile_id: string; p_xp: number }
