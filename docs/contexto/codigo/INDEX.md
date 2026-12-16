@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `68b456f9d7dcf80dd4a1e8a6737b77c0332c59ff` (2026-12-16T04:10:31Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `51364d39fa35d0c5dc16ed7a75a71c74892da4f0` (2026-12-16T07:52:59Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15513 |
 | arquivos_codigo | 5655 |
-| linhas_codigo | 1038861 |
+| linhas_codigo | 1038959 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -440,16 +440,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 103968 nós · 177821 arestas · 9165 comunidades · grafo do commit `68b456f9`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), react (1308), TalkXSuppression.tsx (1217), vitest (1128), @tanstack/react-query (778), utils.ts (776), ref_node_fs (691), cn (672), useTeamChatPanel.ts (632), validation.ts (616), DashboardView.tsx (576), ExternalProductManagement.tsx (501)
+- 103970 nós · 177852 arestas · 9123 comunidades · grafo do commit `51364d39`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5505), lucide-react (1125), utils.ts (988), react (918), sonner (878), vitest (726), ref_node_fs (655), validation.ts (602), cn (570), ExternalProductManagement.tsx (531), DashboardView.tsx (481), framer-motion (466)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (38)
-- ESTADO.md (27)
-- docs/pendencias/_ordem.md (24)
-- docs/talkx/ESTADOS.md (23)
+- ESTADO.md (26)
+- docs/pendencias/_ordem.md (25)
+- docs/talkx/ESTADOS.md (22)
 - scripts/automation.config.json (20)
 - docs/DB-INVENTORY.md (19)
 - src/integrations/supabase/types.ts (13)
@@ -585,6 +585,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `51364d39` fix(team-chat): logar CHANNEL_ERROR e revalidar na re-inscricao (F88/TC-81) (#4004)
 - 2026-12-16 `68b456f9` docs(ledger): corrige o C16 sobre o MetricComponents estar consumido (#3998)
 - 2026-12-16 `1179e43a` test(telefonia): prova o escopo do histórico de chamadas (T43/T45) em vez de it.todo (#3979)
 - 2026-12-16 `6ee9bfdd` feat(canal-externo): porta unica de mensagens do ecossistema pelo WhatsApp — unifica #4143 e #4148 (#4164)
@@ -599,7 +600,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `1aa70b97` feat(integracoes): emite cliente.respondeu v1 a cada resposta de cliente (#4115)
 - 2026-12-15 `33fb4e5d` docs(ledger): fecha E15 e F17 com prova conferida na main (#3959)
 - 2026-12-15 `1894f86e` ⬆️ ci: bump the codeql-action group across 1 directory with 3 updates (#3999)
-- 2026-12-15 `d7675dc1` test(db-guard): prova em banco a lixeira de contatos com o expurgo desligado (CT-086) (#4117)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

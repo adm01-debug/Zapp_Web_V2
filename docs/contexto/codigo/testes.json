@@ -22099,14 +22099,17 @@
   {
    "arquivo": "src/hooks/team-chat/__tests__/useTeamChatRealtimeChannelErrors.test.tsx",
    "tipo": "unit",
-   "linhas": 151,
+   "linhas": 219,
    "testa": [
+    "src/hooks/chat/useTeamChatNotifications.ts",
     "src/hooks/team-chat/useTeamConversations.ts",
     "src/hooks/team-chat/useTeamMessageReactions.ts",
     "src/hooks/team-chat/useTeamMessages.ts",
+    "src/hooks/team-chat/useTeamPresence.ts",
+    "src/hooks/team-chat/useTeamReadState.ts",
     "src/hooks/team-chat/useTeamTyping.ts"
    ],
-   "casos": 5
+   "casos": 9
   },
   {
    "arquivo": "src/hooks/team-chat/__tests__/useTeamConversations.inbox.test.tsx",
@@ -22214,7 +22217,7 @@
   {
    "arquivo": "src/hooks/team-chat/__tests__/useTeamReadState.test.tsx",
    "tipo": "unit",
-   "linhas": 153,
+   "linhas": 154,
    "testa": [
     "src/hooks/team-chat/useTeamReadState.ts"
    ],
@@ -29543,7 +29546,7 @@
   "src/hooks/chat/useScheduledReports.ts": 2,
   "src/hooks/chat/useTeamChat.ts": 18,
   "src/hooks/chat/useTeamChatDraft.ts": 3,
-  "src/hooks/chat/useTeamChatNotifications.ts": 6,
+  "src/hooks/chat/useTeamChatNotifications.ts": 7,
   "src/hooks/chat/useTypingPresence.ts": 5,
   "src/hooks/chat/useWhisperCount.ts": 2,
   "src/hooks/chat/useWhisperMessagesMutation.ts": 1,
@@ -29839,7 +29842,8 @@
   "src/hooks/team-chat/useTeamMessageReactions.ts": 4,
   "src/hooks/team-chat/useTeamMessages.ts": 5,
   "src/hooks/team-chat/useTeamPerformance.ts": 1,
-  "src/hooks/team-chat/useTeamReadState.ts": 1,
+  "src/hooks/team-chat/useTeamPresence.ts": 1,
+  "src/hooks/team-chat/useTeamReadState.ts": 2,
   "src/hooks/team-chat/useTeamTyping.ts": 2,
   "src/hooks/team-chat/useTeamUnreadTotal.ts": 1,
   "src/hooks/ui/ctrlKLocal.ts": 1,
@@ -30461,7 +30465,6 @@
    "src/hooks/system/useSupabaseMutation.ts",
    "src/hooks/team-chat/useParticipantStats.ts",
    "src/hooks/team-chat/useTeamMessageSearch.ts",
-   "src/hooks/team-chat/useTeamPresence.ts",
    "src/hooks/ui/useDensity.ts",
    "src/hooks/ui/useKeyboardNavigation.ts",
    "src/hooks/ui/usePrefetchOnHover.ts",

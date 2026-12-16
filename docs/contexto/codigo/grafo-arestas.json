@@ -11109,12 +11109,15 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/team-chat/useTeamPresence.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/team-chat/useTeamReadState.ts": [
    "src/hooks/team-chat/queryKeys.ts",
    "src/hooks/team-chat/teamMessageStatus.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts",
+   "src/lib/realtimeTopic.ts"
   ],
   "src/hooks/team-chat/useTeamTyping.ts": [
    "src/integrations/supabase/client.ts",

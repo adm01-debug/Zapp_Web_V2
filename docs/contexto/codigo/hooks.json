@@ -4987,7 +4987,7 @@
     "useActiveTeamChatConversationId",
     "useTeamChatNotifications"
    ],
-   "linhas": 283,
+   "linhas": 289,
    "dominio": "hooks/chat",
    "tabelas": [
     "team_conversation_members"
@@ -5010,7 +5010,7 @@
     "src/components/team-chat/TeamChatView.tsx",
     "src/hooks/chat/index.ts"
    ],
-   "coberto_por_testes": 6
+   "coberto_por_testes": 7
   },
   {
    "arquivo": "src/hooks/chat/useTypingPresence.ts",
@@ -14297,7 +14297,7 @@
    "hooks_exportados": [
     "useTeamPresence"
    ],
-   "linhas": 38,
+   "linhas": 45,
    "dominio": "hooks/team-chat",
    "tabelas": [],
    "rpcs": [],
@@ -14310,14 +14310,14 @@
    ],
    "usado_por": 0,
    "usado_por_arquivos": [],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/team-chat/useTeamReadState.ts",
    "hooks_exportados": [
     "useTeamReadState"
    ],
-   "linhas": 121,
+   "linhas": 137,
    "dominio": "hooks/team-chat",
    "tabelas": [
     "team_message_read_state"
@@ -14336,7 +14336,7 @@
    "usado_por_arquivos": [
     "src/hooks/team-chat/useTeamMessages.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/team-chat/useTeamTyping.ts",

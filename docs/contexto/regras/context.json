@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "68b456f9d7dcf80dd4a1e8a6737b77c0332c59ff",
+  "sha": "51364d39fa35d0c5dc16ed7a75a71c74892da4f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-16 04:28 UTC",
+  "generated_at": "2026-12-16 07:54 UTC",
   "files_total": 15362,
   "code_files": 8825,
-  "code_lines": 1340621
+  "code_lines": 1340719
  },
  "version": "1.3.2",
- "facts_hash": "aad063f6b429296d",
+ "facts_hash": "beceb34c4cece14b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -91533,7 +91533,7 @@
   {
    "module": "src/hooks",
    "files": 1200,
-   "lines": 190314,
+   "lines": 190412,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -149138,6 +149138,18 @@
    },
    {
     "file": "src/hooks/chat/useTeamChatNotifications.ts",
+    "field": "status",
+    "value": "CHANNEL_ERROR",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/chat/useTeamChatNotifications.ts",
+    "field": "status",
+    "value": "TIMED_OUT",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/chat/useTeamChatNotifications.ts",
     "field": "type",
     "value": "NOTIFICATION_CLICK",
     "kind": "compara"
@@ -151334,6 +151346,36 @@
    },
    {
     "file": "src/hooks/team-chat/useTeamPresence.ts",
+    "field": "status",
+    "value": "CHANNEL_ERROR",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/team-chat/useTeamPresence.ts",
+    "field": "status",
+    "value": "TIMED_OUT",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/team-chat/useTeamPresence.ts",
+    "field": "status",
+    "value": "SUBSCRIBED",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/team-chat/useTeamReadState.ts",
+    "field": "status",
+    "value": "CHANNEL_ERROR",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/team-chat/useTeamReadState.ts",
+    "field": "status",
+    "value": "TIMED_OUT",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/team-chat/useTeamReadState.ts",
     "field": "status",
     "value": "SUBSCRIBED",
     "kind": "compara"
@@ -233702,6 +233744,22 @@
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamChatRealtimeChannelErrors.test.tsx",
+    "name": "useTeamReadState loga CHANNEL_ERROR no canal do estado de leitura"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatRealtimeChannelErrors.test.tsx",
+    "name": "useTeamReadState usa canal exclusivo e revalida so na re-inscricao (F88)"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatRealtimeChannelErrors.test.tsx",
+    "name": "useTeamPresence loga CHANNEL_ERROR no canal de presenca"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatRealtimeChannelErrors.test.tsx",
+    "name": "useTeamChatNotifications loga CHANNEL_ERROR no canal de novas mensagens"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamChatRealtimeChannelErrors.test.tsx",
     "name": "nao loga quando o canal assina com sucesso"
    },
    {
@@ -294388,7 +294446,8 @@
       "compara:src/hooks/realtime/useSupabaseRealtime.ts",
       "compara:src/hooks/team-chat/useTeamMessageReactions.ts",
       "compara:src/hooks/team-chat/useTeamMessages.ts",
-      "compara:src/hooks/team-chat/useTeamPresence.ts"
+      "compara:src/hooks/team-chat/useTeamPresence.ts",
+      "compara:src/hooks/team-chat/useTeamReadState.ts"
      ],
      "na": [
       "compara:src/components/inbox/contact-details/SlaTimelineSection.tsx",
@@ -294681,19 +294740,25 @@
       "compara:src/lib/journey/mappers.ts"
      ],
      "CHANNEL_ERROR": [
+      "compara:src/hooks/chat/useTeamChatNotifications.ts",
       "compara:src/hooks/communication/useAudioMemes.ts",
       "compara:src/hooks/realtime/useSupabaseRealtime.ts",
       "compara:src/hooks/team-chat/useTeamConversations.ts",
       "compara:src/hooks/team-chat/useTeamMessageReactions.ts",
       "compara:src/hooks/team-chat/useTeamMessages.ts",
+      "compara:src/hooks/team-chat/useTeamPresence.ts",
+      "compara:src/hooks/team-chat/useTeamReadState.ts",
       "compara:src/hooks/team-chat/useTeamTyping.ts"
      ],
      "TIMED_OUT": [
+      "compara:src/hooks/chat/useTeamChatNotifications.ts",
       "compara:src/hooks/communication/useAudioMemes.ts",
       "compara:src/hooks/realtime/useSupabaseRealtime.ts",
       "compara:src/hooks/team-chat/useTeamConversations.ts",
       "compara:src/hooks/team-chat/useTeamMessageReactions.ts",
       "compara:src/hooks/team-chat/useTeamMessages.ts",
+      "compara:src/hooks/team-chat/useTeamPresence.ts",
+      "compara:src/hooks/team-chat/useTeamReadState.ts",
       "compara:src/hooks/team-chat/useTeamTyping.ts"
      ],
      "offer": [
@@ -322106,20 +322171,20 @@
     "kind": "status",
     "msg": "valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
+     "compara:src/hooks/chat/useTeamChatNotifications.ts",
      "compara:src/hooks/communication/useAudioMemes.ts",
      "compara:src/hooks/realtime/useSupabaseRealtime.ts",
-     "compara:src/hooks/team-chat/useTeamConversations.ts",
-     "compara:src/hooks/team-chat/useTeamMessageReactions.ts"
+     "compara:src/hooks/team-chat/useTeamConversations.ts"
     ]
    },
    {
     "kind": "status",
     "msg": "valor `TIMED_OUT` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
+     "compara:src/hooks/chat/useTeamChatNotifications.ts",
      "compara:src/hooks/communication/useAudioMemes.ts",
      "compara:src/hooks/realtime/useSupabaseRealtime.ts",
-     "compara:src/hooks/team-chat/useTeamConversations.ts",
-     "compara:src/hooks/team-chat/useTeamMessageReactions.ts"
+     "compara:src/hooks/team-chat/useTeamConversations.ts"
     ]
    },
    {
@@ -408389,7 +408454,7 @@
   },
   "src/hooks/chat/useTeamChatNotifications.ts": {
    "path": "src/hooks/chat/useTeamChatNotifications.ts",
-   "lines": 283,
+   "lines": 289,
    "exports": [
     "function getActiveTeamChatConversationId",
     "function subscribeActiveTeamChatConversation",
@@ -408425,6 +408490,16 @@
     {
      "field": "state",
      "value": "suspended",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "CHANNEL_ERROR",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "TIMED_OUT",
      "kind": "compara"
     },
     {
@@ -430738,7 +430813,7 @@
   },
   "src/hooks/team-chat/useTeamPresence.ts": {
    "path": "src/hooks/team-chat/useTeamPresence.ts",
-   "lines": 38,
+   "lines": 45,
    "exports": [
     "interface PresenceUser",
     "function useTeamPresence"
@@ -430747,6 +430822,16 @@
     "team-presence-${conversationId}"
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "CHANNEL_ERROR",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "TIMED_OUT",
+     "kind": "compara"
+    },
     {
      "field": "status",
      "value": "SUBSCRIBED",
@@ -430759,7 +430844,7 @@
   },
   "src/hooks/team-chat/useTeamReadState.ts": {
    "path": "src/hooks/team-chat/useTeamReadState.ts",
-   "lines": 121,
+   "lines": 137,
    "exports": [
     "interface TeamMessageReadState",
     "type TeamReadStateMap",
@@ -430783,6 +430868,23 @@
    },
    "channels": [
     "team-read-state-${conversationId}"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "CHANNEL_ERROR",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "TIMED_OUT",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "SUBSCRIBED",
+     "kind": "compara"
+    }
    ],
    "rule_comments": [
     "e esbarra no limite de cabeçalho do gateway."
@@ -431174,7 +431276,7 @@
   },
   "src/hooks/team-chat/__tests__/useTeamChatRealtimeChannelErrors.test.tsx": {
    "path": "src/hooks/team-chat/__tests__/useTeamChatRealtimeChannelErrors.test.tsx",
-   "lines": 151,
+   "lines": 219,
    "is_test": true,
    "tests": [
     "canais Realtime do Team Chat — log de CHANNEL_ERROR (E91)",
@@ -431182,6 +431284,10 @@
     "useTeamMessages loga CHANNEL_ERROR no canal da conversa",
     "useTeamTyping loga CHANNEL_ERROR no canal de digitacao",
     "useTeamMessageReactions loga CHANNEL_ERROR no canal de reacoes",
+    "useTeamReadState loga CHANNEL_ERROR no canal do estado de leitura",
+    "useTeamReadState usa canal exclusivo e revalida so na re-inscricao (F88)",
+    "useTeamPresence loga CHANNEL_ERROR no canal de presenca",
+    "useTeamChatNotifications loga CHANNEL_ERROR no canal de novas mensagens",
     "nao loga quando o canal assina com sucesso"
    ]
   },
@@ -431356,7 +431462,7 @@
   },
   "src/hooks/team-chat/__tests__/useTeamReadState.test.tsx": {
    "path": "src/hooks/team-chat/__tests__/useTeamReadState.test.tsx",
-   "lines": 153,
+   "lines": 154,
    "is_test": true,
    "tests": [
     "useTeamReadState — estado real de leitura por mensagem própria",
@@ -482338,10 +482444,26 @@
   }
  },
  "git": {
-  "sha": "68b456f9d7dcf80dd4a1e8a6737b77c0332c59ff",
+  "sha": "51364d39fa35d0c5dc16ed7a75a71c74892da4f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "51364d39",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(team-chat): logar CHANNEL_ERROR e revalidar na re-inscricao (F88/TC-81) (#4004)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/realtime-robusto-f88.md",
+     "docs/pendencias/realtime-robusto-tc81.md",
+     "src/hooks/chat/useTeamChatNotifications.ts",
+     "src/hooks/team-chat/__tests__/useTeamChatRealtimeChannelErrors.test.tsx",
+     "src/hooks/team-chat/__tests__/useTeamReadState.test.tsx",
+     "src/hooks/team-chat/useTeamPresence.ts",
+     "src/hooks/team-chat/useTeamReadState.ts"
+    ]
+   },
    {
     "sha": "68b456f9",
     "date": "2026-12-16",
@@ -483294,38 +483416,6 @@
      "src/components/security/__tests__/DevicesPanel.instalar-app.test.tsx",
      "src/components/security/__tests__/DevicesPanel.sessao-atual.test.tsx"
     ]
-   },
-   {
-    "sha": "4b7fa4c0",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(ledger): fecha 6 cards conferidos no codigo (5 de a11y + envio agendado L01) (#3978)",
-    "files": [
-     "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
-     "docs/pendencias/abas-da-conversa-sem-nome-1536-px-a11ycrm02.md",
-     "docs/pendencias/alertas-de-fila-persistidos-filaper.md",
-     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md",
-     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md",
-     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md",
-     "docs/pendencias/atividade-recente-x184.md",
-     "docs/pendencias/autoria-e-fila-do-momento-do-fato-dash022.md",
-     "docs/pendencias/barras-de-progresso-sem-nome-38-na-s-y1702.md",
-     "docs/pendencias/bota-es-sa-a-cone-sem-nome-a11y04.md",
-     "docs/pendencias/bota-es-sa-de-a-cone-sem-nome-142-na-s-y1701.md",
-     "docs/pendencias/busca-crm-no-globalsearch-commandpalette-lovt3.md",
-     "docs/pendencias/busca-sema-ntica-embeddings-da-base-de-conhecime-l41.md",
-     "docs/pendencias/ca-lculo-local-na-o-consome-cota-de-ia-b9.md",
-     "docs/pendencias/capacidades-contrato-revisados-t92.md",
-     "docs/pendencias/categoria-a-falha-ta-cnica-ia132.md",
-     "docs/pendencias/checklist-de-teclado-executado-e-gravado-arq47.md",
-     "docs/pendencias/cobertura-ala-m-de-src-lib-e-src-services-e07.md",
-     "docs/pendencias/cobertura-do-motor-sip-t85.md",
-     "docs/pendencias/combobox-de-filtros-sem-nome-acessa-vel-a11y02.md",
-     "docs/pendencias/contexto-correto-para-o-bot-ia106.md",
-     "docs/pendencias/envio-de-mensagem-agendada-l01.md",
-     "docs/pendencias/lote-singu-com-campos-novos-ct023.md",
-     "docs/pendencias/lote-singu-com-campos-novos-ct024.md"
-    ]
    }
   ],
   "hot_files": [
@@ -483338,16 +483428,16 @@
     5
    ],
    [
+    "docs/pendencias/_ordem.md",
+    4
+   ],
+   [
     "scripts/automation.config.json",
     4
    ],
    [
     "supabase/config.toml",
     4
-   ],
-   [
-    "docs/pendencias/_ordem.md",
-    3
    ],
    [
     "docs/pendencias/ca-digo-morto-de-ui-c16.md",
@@ -483398,15 +483488,15 @@
     2
    ],
    [
-    "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
-    2
-   ],
-   [
-    "docs/pendencias/abas-da-conversa-sem-nome-1536-px-a11ycrm02.md",
-    2
-   ],
-   [
     "docs/pendencias/abster-se-sem-fundamento-ia089.md",
+    2
+   ],
+   [
+    "docs/pendencias/alerta-da-sua-te-logada-e83.md",
+    2
+   ],
+   [
+    "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
     2
    ]
   ]

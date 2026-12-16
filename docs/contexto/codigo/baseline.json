@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "68b456f9d7dcf80dd4a1e8a6737b77c0332c59ff",
+  "commit": "51364d39fa35d0c5dc16ed7a75a71c74892da4f0",
   "branch": "main",
-  "data_commit": "2026-12-16T04:10:31Z",
+  "data_commit": "2026-12-16T07:52:59Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "51364d39",
+    "data": "2026-12-16",
+    "assunto": "fix(team-chat): logar CHANNEL_ERROR e revalidar na re-inscricao (F88/TC-81) (#4004)"
+   },
    {
     "sha": "68b456f9",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "b7902c33",
     "data": "2026-12-14",
     "assunto": "docs(ledger): sincroniza 65 cards ja entregues e marca F86/TC-79 como pendencia real (#3995)"
-   },
-   {
-    "sha": "66a24aed",
-    "data": "2026-12-14",
-    "assunto": "docs(ledger): confirma em producao 9 pendencias de banco declaradas falsas (#4002)"
    }
   ],
-  "arquivos_mudados_7d": 1269,
+  "arquivos_mudados_7d": 1231,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 574
+    "mudancas": 562
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 208
+    "mudancas": 205
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -203,15 +203,15 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15513,
   "arquivos_codigo": 5655,
-  "linhas_codigo": 1038861,
+  "linhas_codigo": 1038959,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -788,7 +788,7 @@
   },
   "src/hooks": {
    "arquivos": 1200,
-   "linhas": 190314
+   "linhas": 190412
   },
   "src/i18n": {
    "arquivos": 2,
