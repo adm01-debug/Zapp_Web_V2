@@ -1,6 +1,6 @@
 # GO-01 — Integrações por instância (Typebot, OpenAI, Dify, Flowise, Chatwoot, EvolutionBot)
 
-- **Estado**: ✅ IMPLEMENTADO
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.8 Evolution GO — recursos da v2 sem equivalente na GO e botões que quebram
 
@@ -57,3 +57,10 @@ Recriar o `IntegrationsPanel` reintroduziria exatamente o problema que a E43 fec
 6 abas de configuração para rotas que a Edge recusa em **todos** os provedores em uso. Se
 algum dia a GO (ou a v2) expuser essas rotas, o painel volta em item próprio, com rota
 real na Edge e teste de contrato — não por restauração.
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO

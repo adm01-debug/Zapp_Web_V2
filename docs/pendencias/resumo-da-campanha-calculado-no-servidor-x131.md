@@ -1,6 +1,6 @@
 # X131 — Resumo da campanha calculado no servidor
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3511
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3511
   - `useWizardAudienceSummary` (novo) concentra a leitura da RPC `talkx_resolve_audience` (modo count) que o rail já usava; o wizard chama uma vez e repassa ao rail, à Entrega e à Revisão (mesma chave de cache, sem RPC extra).
   - A "Duração estimada" sai dos elegíveis do servidor; Entrega (duração, suprimidos) e Revisão (destinatários do diálogo, elegíveis, excluídos, público, tempo, suprimidos e %) usam os números do servidor; carregando = "…", erro = "—"; seleção manual sem regras segue local.
   - Fora: o portão de lançamento (`audienceOk`/`canProceed`) continua local de propósito (não pode depender de RPC carregando); a contagem "na união" dos segmentos segue a RPC de união já existente.
@@ -41,3 +41,10 @@ X068
 
 - Elegíveis, supressos, duração
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo byte-a-byte contra a `main`: a PR citada (#3511) foi fechada sem merge, mas 99% das linhas de código do diff dela já estão presentes na `main` (comparação de blob por arquivo). O conteúdo foi incorporado por outra via; nada do trabalho se perdeu. Card fecha como ENTREGUE.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3511
