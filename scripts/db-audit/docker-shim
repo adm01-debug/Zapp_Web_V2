@@ -25,7 +25,6 @@ PG_PASS="${POSTGRES_SERVICE_PASS:-shim_test_password}"
 PG_USER="${POSTGRES_SERVICE_USER:-postgres}"
 DOCKER_SHIM_STATE_DIR="${DOCKER_SHIM_STATE_DIR:-/tmp/docker-shim-state}"
 STATE="$DOCKER_SHIM_STATE_DIR"
-RELEASED="${STATE}.released"
 
 if [[ "${SKIP_DOCKER_SHIM:-}" == "1" ]]; then
   exec "$DOCKER_REAL" "$@"
@@ -140,7 +139,7 @@ _liberar_roles_do_docker_real() {
     break
   done
   [[ -n "$cname" ]] || return 0
-  [[ -e "$STATE/$cname.liberado" || -e "$RELEASED/$cname.liberado" ]] && return 0
+  [[ -e "$STATE/$cname.liberado" ]] && return 0
   _shim_tem_container_ativo && return 0
   # `rm` é idempotente: o container pode já ter sido removido pelo cleanup do
   # próprio contrato. Não tocar em role nesse caso.
@@ -157,10 +156,6 @@ _liberar_roles_do_docker_real() {
     _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\";" >/dev/null 2>&1 || true
   done
   _marcar_liberado "$cname"
-  # Marcador fora de `$STATE`: o `rm` sem estado do mesmo nome roda de novo no
-  # cleanup do contrato (trap + limpeza própria) e não pode repetir o DROP.
-  mkdir -p "$RELEASED" 2>/dev/null || true
-  : > "$RELEASED/$cname.liberado" 2>/dev/null || true
   return 0
 }
 
