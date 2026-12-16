@@ -82,6 +82,29 @@ _outro_container_ativo() {
   return 1
 }
 
+# Um container do shim É um database `shim_<nome>` no cluster: não existe
+# container real para inspecionar. A pergunta que importa para as roles é se
+# ainda há database de OUTRO container vivo -- é ele quem usa
+# `anon`/`authenticated`/`service_role` e quem cria a dependência que faz o
+# `DROP ROLE` falhar em silêncio. Sem isto o primeiro `rm` de um trap com dois
+# containers acha que é o último, tenta dropar as roles com dependência no
+# database do outro e deixa `authenticated`/`service_role` vazando (run do
+# step "Provar guard canônico de gamificação": `role "authenticated" already
+# exists`). Em caso de falha de leitura devolve "ativo", que preserva as roles em
+# vez de arriscar as de um container em uso.
+_banco_shim_ativo_para() {
+  local exclui="${1:-}" lista datname
+  if ! lista="$(_svc -d postgres -tAX -c "SELECT datname FROM pg_database WHERE strpos(datname, 'shim_') = 1" 2>/dev/null)"; then
+    return 0
+  fi
+  while IFS= read -r datname; do
+    [[ -z "$datname" ]] && continue
+    [[ -n "$exclui" && "$datname" == "$exclui" ]] && continue
+    return 0
+  done <<< "$lista"
+  return 1
+}
+
 # Devolve o cluster ao estado do baseline (tirado antes do primeiro container do
 # shim). Só roda com o shim vazio: com outro container vivo, as roles pertencem a
 # ele.
@@ -190,7 +213,7 @@ case "${1:-}" in
         exit 1
       fi
     fi
-    if ! _outro_container_ativo "$cname"; then
+    if ! _banco_shim_ativo_para "$db"; then
       _reconciliar_roles_com_baseline
     fi
     if ! roles_before="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
@@ -351,7 +374,7 @@ case "${1:-}" in
     # Ainda há outro container do shim vivo: `anon`/`authenticated`/`service_role`
     # são do cluster e pertencem a ele. Só o banco deste container sai agora; as
     # roles são liberadas quando o shim fica vazio.
-    if _outro_container_ativo "$cname"; then
+    if _banco_shim_ativo_para ""; then
       rm -f "$STATE/$cname.db" "$STATE/$cname.roles"
       _marcar_liberado "$cname"
     else
