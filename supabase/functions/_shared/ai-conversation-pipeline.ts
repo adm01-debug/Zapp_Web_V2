@@ -36,6 +36,7 @@ import { buildAiEnvelope, type ContractIssue } from "./ai-response-contracts.ts"
 import type { NormalizedNumber } from "./ai-values.ts";
 import { CONTEXT_CONTRACT_VERSION, CONTEXT_LIMITS, type ConversationContextBudget } from "./schemas.ts";
 import { redactDocumentos } from "./redact-pii.ts";
+import { conteudoParaIA } from "./conteudo-para-ia.ts";
 
 /** Uma mensagem da conversa, como o corpo da requisição entrega. */
 export interface ConversationTurn {
@@ -214,65 +215,20 @@ interface MessageRow {
   created_at?: string | null;
 }
 
-/** Prefixo da transcrição de áudio (mesmo texto do front, IA-139). */
-const AUDIO_PREFIX = 'Áudio transcrito: ';
-/** Teto da transcrição incluída por áudio. */
-const MAX_TRANSCRIPTION = 1000;
-const MEDIA_PLACEHOLDERS = new Set(['[Áudio]', '[Imagem]', '[Vídeo]', '[Documento]', '[Arquivo]']);
-
-const textoLimpo = (valor: string | null | undefined): string =>
-  typeof valor === 'string' ? valor.trim() : '';
-
-function truncarTexto(texto: string, max: number): string {
-  return texto.length > max ? `${texto.slice(0, max - 1)}…` : texto;
-}
-
-/**
- * IA-139 levado para o servidor (IA-062): quando o histórico é lido do banco, o
- * áudio entrava como "[Audio]" e o documento só pelo nome. Usa transcrição e
- * legenda que já existem na mensagem, sem duplicar o que o webhook já gravou
- * no `content`. Máscara de PII continua sendo aplicada depois, em `toTurns`.
- */
-export function enrichTurnContent(row: MessageRow): string {
-  const content = typeof row.content === 'string' ? row.content : '';
-  const tipo = row.message_type ?? 'text';
-  const placeholder = MEDIA_PLACEHOLDERS.has(content.trim());
-
-  if (tipo === 'audio' || tipo === 'ptt') {
-    const transcricao = textoLimpo(row.transcription);
-    if (!transcricao) return content;
-    return AUDIO_PREFIX + truncarTexto(transcricao, MAX_TRANSCRIPTION);
-  }
-
-  if (tipo === 'document' || tipo === 'file') {
-    const nome = textoLimpo(row.media_filename);
-    if (!nome) return content;
-    const legenda = textoLimpo(row.caption);
-    const texto = legenda && legenda !== nome
-      ? legenda
-      : !placeholder && content.trim() !== nome ? content.trim() : '';
-    return truncarTexto(
-      texto ? `Documento ${nome}: ${texto}` : `Documento ${nome}`,
-      CONTEXT_LIMITS.maxSingleMessageChars,
-    );
-  }
-
-  if ((tipo === 'image' || tipo === 'video') && placeholder) {
-    const legenda = textoLimpo(row.caption);
-    if (!legenda) return content;
-    return truncarTexto(`${tipo === 'image' ? 'Imagem' : 'Vídeo'} com legenda: ${legenda}`, CONTEXT_LIMITS.maxSingleMessageChars);
-  }
-
-  return content;
-}
-
 /** Tetos do contrato + máscara, na ordem cronológica. As mais novas ganham a vaga. */
 function toTurns(newestFirst: MessageRow[]): ConversationTurn[] {
   const kept: ConversationTurn[] = [];
   let totalChars = 0;
   for (const row of newestFirst) {
-    const content = enrichTurnContent(row).slice(0, CONTEXT_LIMITS.maxSingleMessageChars);
-    if (totalChars + content.length > CONTEXT_LIMITS.maxTotalChars) break;
+    const original = (typeof row.content === 'string' ? row.content : '').slice(0, CONTEXT_LIMITS.maxSingleMessageChars);
+    // IA-139: anexo entra como conteúdo enriquecido; se o enriquecimento não
+    // couber no teto agregado, a mensagem volta ao `content` original — a mesma
+    // conversa que hoje analisa não pode passar a ser cortada por causa disso.
+    let content = conteudoParaIA(row).slice(0, CONTEXT_LIMITS.maxSingleMessageChars);
+    if (totalChars + content.length > CONTEXT_LIMITS.maxTotalChars) {
+      if (totalChars + original.length > CONTEXT_LIMITS.maxTotalChars) break;
+      content = original;
+    }
     totalChars += content.length;
     kept.push({
       id: row.id ?? undefined,
