@@ -145,7 +145,16 @@ _liberar_roles_do_docker_real() {
     break
   done
   (( tem_nome )) || return 0
-  [[ -e "$STATE/$cname.liberado" || -e "$RELEASED/$cname.liberado" ]] && return 0
+    # O `rm` sem estado (container criado com SKIP_DOCKER_SHIM=1) tem dois
+    # critérios porque os testes fixam ambos: a memória por nome
+    # (`$STATE/<nome>.liberado`, apagada pelo cleanup com estado do mesmo nome)
+    # OU a memória global (`$RELEASED/<nome>.liberado`), que sobrevive ao `rm`
+    # que apaga `$STATE`/*.liberado`. Sem a memória, um segundo `rm` do mesmo
+    # nome derrubaria roles que o contrato seguinte já recriou -- foi o que
+    # reprovou `db-guard-confiabilidade.unit.mjs` e este teste em conjunto.
+    if [[ -e "$STATE/$cname.liberado" || -e "$RELEASED/$cname.liberado" ]]; then
+      return 0
+    fi
   _shim_tem_container_ativo && return 0
   # `rm` é idempotente: o container pode já ter sido removido pelo cleanup do
   # próprio contrato. Não tocar em role nesse caso.
@@ -359,10 +368,11 @@ case "${1:-}" in
       # quando nenhum container do shim está usando-as.
       "$DOCKER_REAL" rm "${orig[@]}"
       status=$?
-      # Sem estado do shim não há fixture do shim a liberar: derrubar `anon`/
-      # `authenticated`/`service_role` aqui limparia roles que o próximo contrato
-      # (ou outra suíte) já recriou -- foi o que reprovou
-      # `db-guard-confiabilidade.unit.mjs` ("cleanup chamado novamente").
+      # Container criado fora do shim criou as fixtures no catálogo compartilhado
+      # e o docker não as remove: o `rm` é o único ponto em que ninguém mais as
+      # usa (guarda por nome + "shim vazio" dentro do helper). O ramo com estado
+      # é quem cobre a repetição -- o nome dele já tem marcador.
+      _liberar_roles_do_docker_real "${orig[@]}"
       exit "$status"
     fi
     db="$(< "$STATE/$cname.db")"

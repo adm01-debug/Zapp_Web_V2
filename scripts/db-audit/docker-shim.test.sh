@@ -140,7 +140,7 @@ grep -q 'DROP ROLE IF EXISTS "anon"' "$TMPDIR_TEST/psql.log" \
 # Com um container do shim vivo as roles pertencem a ele: nada de DROP.
 "$SHIM" run --name shim_vivo postgres:17-alpine >/dev/null
 >"$TMPDIR_TEST/psql.log"
-"$SHIM" rm -f real_skip_container >/dev/null 2>&1 || true
+"$SHIM" rm -f killed_container >/dev/null 2>&1 || true
 [[ ! -s "$TMPDIR_TEST/psql.log" ]] \
   && ok "rm sem estado com container do shim vivo: nao mexe em roles" \
   || fail "rm sem estado com container do shim vivo: mexeu em roles"
