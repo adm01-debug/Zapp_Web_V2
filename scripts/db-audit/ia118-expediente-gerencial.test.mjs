@@ -226,6 +226,9 @@ test('E — conexão desconectada não participa da régua', () => {
 });
 
 test('F — anon é recusado; authenticated e service_role passam', () => {
+  // Role e do CLUSTER: na suite completa outro teste pode ter removido o `anon`
+  // entre o PRE_SQL e aqui. Recria de forma idempotente antes de exercitar a recusa.
+  psql('DO $$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;');
   const erro = psqlErro(`SELECT count(*) FROM public.managerial_shift_window();`, { comoRole: 'anon' });
   assert.match(erro, /managerial_shift_window|permission denied/i);
   limparHorarios();
