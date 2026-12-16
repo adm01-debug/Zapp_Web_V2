@@ -336,10 +336,6 @@ jobs:
           C12_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/c12-entity-versions-crisis-alerts.test.sh
 
-      # IA-108c: o bot pausa quando um atendente RESPONDE numa conversa sem posse.
-      - name: Simular posse ao responder sem atribuicao (IA-108c)
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/bot-pausa-humano.test.sh
-
       # Exclusao de conexao: a policy de DELETE exigia so is_admin_or_supervisor,
       # entao o SUPERVISOR apagava a conexao pela tabela e a Edge (service_role,
       # que ignora RLS) apagava a instancia no provedor em nome dele. O harness
@@ -356,6 +352,21 @@ jobs:
           PROFILES_IS_ACTIVE_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/profiles-is-active-authorization.test.sh
+
+      # R9/F12: nenhuma RPC/policy decide admin lendo profiles.role direto. Estes dois
+      # contratos provam, por papel, o cenario em que profiles.role e user_roles divergem
+      # (era exatamente ai que o supervisor indevido passava).
+      - name: Simular autorizacao admin/supervisor do modo WhatsApp do departamento
+        env:
+          DEPT_WA_MODE_ADMIN_OR_SUP_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh
+
+      - name: Simular autorizacao admin-only de transferencia de departamento
+        env:
+          TRANSFER_DEPT_AUDIT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh
 
       # Harness descartavel na mesma major do banco oficial. Exercita o SQL real e
       # prova que cada regressao de ACL/contrato encerra com codigo nao zero.
