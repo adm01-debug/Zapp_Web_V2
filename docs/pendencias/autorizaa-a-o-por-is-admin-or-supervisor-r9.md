@@ -38,3 +38,14 @@ Nenhuma registrada.
 
 - Nada lê profiles.role
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação 12/12/2026
+
+- **`create_department_invite` já não lê `profiles.role`**: `supabase/migrations/20261108090000_fix_create_department_invite_search_path.sql:29` autoriza por `public.is_admin(auth.uid())` (antes, `20261003272707_reconcile_local_replay_with_canonical.sql:342`).
+- **Ainda leem `profiles.role`** — critério "Nada lê profiles.role" não cumprido:
+  - `20261010024534_request_department_access_rpc.sql:52`
+  - `20261011131142_request_department_access_rpc.sql:48`
+  - `20261013140359_crisis_room_snapshot.sql:78` e `:88`
+  - `20261107143000_reconciliar_rls_department_policies.sql:38`
+- **Em execução por outro agente**: PR #3817 (`fix(rls): migra transfer_dept, dept_audit e whatsapp_mode para is_admin…`) — cobre 3 consumidores, não os 4 acima.
+- Continua **PARCIAL**: os leitores restantes são os listados. Não reabrir como "não implementado".
