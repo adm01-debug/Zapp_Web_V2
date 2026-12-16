@@ -18,7 +18,7 @@
 | # | coluna | tipo | nullable | default | identity/generated | comentário |
 |---|---|---|---|---|---|---|
 | 1 | `nome` | `text` | não |  |  |  |
-| 2 | `url` | `text` | não |  |  |  |
+| 2 | `url` | `text` | sim |  |  | Endereco da edge receptora. NULO = destino cadastrado mas sem receptor publicado ainda: o despachante pula e o evento fica na outbox (nada de entrega para lugar nenhum). |
 | 3 | `tipos` | `text[]` | não | `'{}'::text[]` |  |  |
 | 4 | `segredo_env` | `text` | não |  |  |  |
 | 5 | `nome_chave` | `text` | não | `'ativa'::text` |  |  |

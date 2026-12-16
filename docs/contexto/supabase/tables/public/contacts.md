@@ -137,6 +137,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | 46 | `blocked_by` | `uuid` | sim |  |  | auth.uid() (claim `sub`) de quem bloqueou. NULL quando não bloqueado (ou no backfill da etiqueta legada, que não tem autor). |
 | 47 | `phone_search_digits` | `text` | sim | `regexp_replace(COALESCE(phone, ''::text), '[^0-9]'::text, ''::text, 'g'::text)` | s | Somente dígitos de phone, gerados para busca consistente sem alterar o formato exibido. |
 | 48 | `anonymized_at` | `timestamp with time zone` | sim |  |  |  |
+| 49 | `zapp_ultimo_sinal_em` | `timestamp with time zone` | sim |  |  | Ultima vez que o Zapp publicou cliente.sinalizou_fechamento para este contato (evita repetir evento em encerramento repetido). Escrito so pelo gatilho do barramento. |
 
 
 ## Constraints
@@ -295,6 +296,8 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | trg_redact_crm_sync_on_contact_delete | BEFORE | DELETE | ROW | enabled | public.redact_crm_sync_on_contact_delete |
 | trg_run_automations_on_tag_added | AFTER | UPDATE | ROW | enabled | public.trg_run_automations_on_tag_added |
 | trg_sla_desfecho_resolucao | AFTER | UPDATE | ROW | enabled | public.trg_sla_desfecho_resolucao |
+| trg_zapp_limpa_sinal_ao_reabrir | BEFORE | UPDATE | ROW | enabled | public.zapp_limpar_sinal_ao_reabrir |
+| trg_zapp_publica_sinalizou_fechamento | BEFORE | UPDATE | ROW | enabled | public.zapp_publicar_sinalizou_fechamento |
 | update_contacts_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

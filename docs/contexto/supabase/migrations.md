@@ -1296,3 +1296,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261219160000 | [promo_eventos](migrations/20261219160000_promo_eventos.sql) | 55 |
 | 20261219160100 | [promo_eventos_despachante_cron](migrations/20261219160100_promo_eventos_despachante_cron.sql) | 1 |
 | 20261219160200 | [pode_fechar_sinais](migrations/20261219160200_pode_fechar_sinais.sql) | 8 |
+| 20261219195000 | [integ_zapp_publica_sinalizou_fechamento](migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql) | 9 |
+| 20261219196000 | [integ_zapp_destinos_barramento](migrations/20261219196000_integ_zapp_destinos_barramento.sql) | 3 |

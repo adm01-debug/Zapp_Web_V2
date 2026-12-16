@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 15:11 UTC
+
+- **colunas** adicionado (1): `public.contacts.zapp_ultimo_sinal_em`
+- **colunas** alterado (1): `public.evento_destinos.url`
+- **functions** adicionado (2): `public.zapp_limpar_sinal_ao_reabrir()`, `public.zapp_publicar_sinalizou_fechamento()`
+- **functions** alterado (1): `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`
+- **migrations** adicionado (2): `20261219195000_integ_zapp_publica_sinalizou_fechamento`, `20261219196000_integ_zapp_destinos_barramento`
+- **triggers** adicionado (2): `public.contacts.trg_zapp_limpa_sinal_ao_reabrir`, `public.contacts.trg_zapp_publica_sinalizou_fechamento`
+- **vault secrets (nomes)** adicionado (2): `promo_eventos_cron_secret`, `promo_eventos_despachante_url`
+
 ## 2026-12-16 14:13 UTC
 
 - **colunas** adicionado (316): `public.acesso_papeis.ativo`, `public.acesso_papeis.atualizado_em`, `public.acesso_papeis.colaborador_id`, `public.acesso_papeis.desde`, `public.acesso_papeis.id`, `public.acesso_papeis.origem_evento_id`, `public.acesso_papeis.papel`, `public.acesso_papeis.sistema`, `public.acesso_papeis.valido_ate`, `public.acesso_usuario.ativo`, `public.acesso_usuario.atualizado_em`, `public.acesso_usuario.auth_user_id`, `public.acesso_usuario.cargo_id`, `public.acesso_usuario.chefe_id`, `public.acesso_usuario.colaborador_id`, `public.acesso_usuario.departamento_id`, `public.acesso_usuario.dp_atualizado_em`, `public.acesso_usuario.email`, `public.acesso_usuario.situacao`, `public.acesso_usuario.valido_ate`, `public.evento_destinos.ativo`, `public.evento_destinos.criado_em`, `public.evento_destinos.max_tentativas`, `public.evento_destinos.nome`, `public.evento_destinos.nome_chave`, `public.evento_destinos.segredo_env`, `public.evento_destinos.tipos`, `public.evento_destinos.url`, `public.evento_fila_saude.ativo`, `public.evento_fila_saude.com_erro`, `public.evento_fila_saude.destino`, `public.evento_fila_saude.idade_minutos`, `public.evento_fila_saude.mortos`, `public.evento_fila_saude.pendentes`, `public.evento_fila_saude.sem_destino`, `public.evento_inbox.dados`, `public.evento_inbox.evento_id`, `public.evento_inbox.ids`, `public.evento_inbox.ocorrido_em`, `public.evento_inbox.origem` … (+276)
