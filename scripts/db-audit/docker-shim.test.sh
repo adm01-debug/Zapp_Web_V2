@@ -65,6 +65,7 @@ if printf '%s' "$query" | grep -qi "rolname"; then
 fi
 exit 0
 ENDPSQL
+sed -i "s|\$TMPDIR_TEST_LOG|$TMPDIR_TEST|g" "$BIN_DIR/psql"
 chmod +x "$BIN_DIR/psql"
 
 export PATH="$BIN_DIR:$PATH"
