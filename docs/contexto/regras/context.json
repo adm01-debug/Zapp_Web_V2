@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e15b81e275823f1b90a4a13ec845b306964823b0",
+  "sha": "f881ea3d99188f1d9ce4b8b068dd9cdc5346c256",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-16 14:03 UTC",
-  "files_total": 15363,
-  "code_files": 8826,
-  "code_lines": 1344491
+  "generated_at": "2026-12-16 14:50 UTC",
+  "files_total": 15365,
+  "code_files": 8828,
+  "code_lines": 1344674
  },
  "version": "1.3.2",
- "facts_hash": "62f867d136be5b07",
+ "facts_hash": "5fc3f0c535cff576",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3198,
+   ".sql": 3200,
    ".tsx": 2709,
    ".ts": 2278,
    ".mjs": 514,
@@ -31397,6 +31397,24 @@
     "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
    },
    {
+    "name": "trg_zapp_publica_sinalizou_fechamento",
+    "when": "BEFORE UPDATE",
+    "table": "contacts",
+    "function": "zapp_publicar_sinalizou_fechamento",
+    "condition": "new.conversation_status = 'resolved' and old.conversation_status is distinct from 'resolved'",
+    "each": "row",
+    "src": "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql"
+   },
+   {
+    "name": "trg_zapp_limpa_sinal_ao_reabrir",
+    "when": "BEFORE UPDATE",
+    "table": "contacts",
+    "function": "zapp_limpar_sinal_ao_reabrir",
+    "condition": "old.conversation_status = 'resolved' and new.conversation_status is distinct from 'resolved'",
+    "each": "row",
+    "src": "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -43570,6 +43588,31 @@
     "tables": [
      "evento_inbox"
     ]
+   },
+   "zapp_publicar_sinalizou_fechamento": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_tipo text := 'cliente.sinalizou_fechamento'; v_chave text; begin if new.zapp_ultimo_sinal_em is not null then return new; end if; select m.external_id into v_chave from public.messages m where m.contact_id = new.id and m.external_id is not null and btrim(m.external_id) <> '' order by m.created_at desc limit 1; if v_chave is null then return new; end if; perform public.eventos_publicar( v_tipo, 'zapp', jsonb_build_object( 'gatilho', 'conversa_encerrada', 'recebido_em', now(), 'canal', 'whatsapp' ), jsonb_build_object( 'zapp_mensagem_id', v_chave, 'zapp_conversa_id', new.id::text, 'zapp_conexao_id', 'zapp', 'singu_contato_id', new.id::text ), 'sinal:' || new.id::text || ':' || clock_ …",
+    "raises": [],
+    "tables": [
+     "messages",
+     "v_chave"
+    ]
+   },
+   "zapp_limpar_sinal_ao_reabrir": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin new.zapp_ultimo_sinal_em := null; return new; end;",
+    "raises": [],
+    "tables": []
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -57856,6 +57899,8 @@
    "supabase/migrations/20261219160100_promo_eventos_despachante_cron.sql",
    "supabase/migrations/20261219160200_pode_fechar_sinais.sql",
    "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
+   "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
+   "supabase/migrations/20261219196000_integ_zapp_destinos_barramento.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -84595,6 +84640,8 @@
    "column:external_project_keys.api_key_hash": "sha256 hex da chave enviada em x-cron-secret; a chave em claro nao existe no banco.",
    "table:cliente_respondeu_endpoints": "Consumidores de cliente.respondeu v1. Cada linha = um sistema (champions, gifts, ...). ",
    "table:cliente_respondeu_outbox": "Fila duravel de cliente.respondeu v1: uma linha por (mensagem de cliente, sistema consumidor). ",
+   "column:contacts.zapp_ultimo_sinal_em": "Ultima vez que o Zapp publicou cliente.sinalizou_fechamento para este contato (evita repetir evento em encerramento repetido). Escrito so pelo gatilho do barramento.",
+   "column:evento_destinos.url": "Endereco da edge receptora. NULO = destino cadastrado mas sem receptor publicado ainda: o despachante pula e o evento fica na outbox (nada de entrega para lugar nenhum).",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -94009,8 +94056,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1287,
-   "lines": 139660,
+   "files": 1289,
+   "lines": 139843,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -272766,6 +272813,24 @@
     "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
    },
    {
+    "name": "trg_zapp_publica_sinalizou_fechamento",
+    "when": "BEFORE UPDATE",
+    "table": "contacts",
+    "function": "zapp_publicar_sinalizou_fechamento",
+    "condition": "new.conversation_status = 'resolved' and old.conversation_status is distinct from 'resolved'",
+    "each": "row",
+    "src": "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql"
+   },
+   {
+    "name": "trg_zapp_limpa_sinal_ao_reabrir",
+    "when": "BEFORE UPDATE",
+    "table": "contacts",
+    "function": "zapp_limpar_sinal_ao_reabrir",
+    "condition": "old.conversation_status = 'resolved' and new.conversation_status is distinct from 'resolved'",
+    "each": "row",
+    "src": "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -284939,6 +285004,31 @@
     "tables": [
      "evento_inbox"
     ]
+   },
+   "zapp_publicar_sinalizou_fechamento": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_tipo text := 'cliente.sinalizou_fechamento'; v_chave text; begin if new.zapp_ultimo_sinal_em is not null then return new; end if; select m.external_id into v_chave from public.messages m where m.contact_id = new.id and m.external_id is not null and btrim(m.external_id) <> '' order by m.created_at desc limit 1; if v_chave is null then return new; end if; perform public.eventos_publicar( v_tipo, 'zapp', jsonb_build_object( 'gatilho', 'conversa_encerrada', 'recebido_em', now(), 'canal', 'whatsapp' ), jsonb_build_object( 'zapp_mensagem_id', v_chave, 'zapp_conversa_id', new.id::text, 'zapp_conexao_id', 'zapp', 'singu_contato_id', new.id::text ), 'sinal:' || new.id::text || ':' || clock_ …",
+    "raises": [],
+    "tables": [
+     "messages",
+     "v_chave"
+    ]
+   },
+   "zapp_limpar_sinal_ao_reabrir": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin new.zapp_ultimo_sinal_em := null; return new; end;",
+    "raises": [],
+    "tables": []
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -301426,6 +301516,7 @@
    "supabase/migrations/20261219160000_promo_eventos.sql",
    "supabase/migrations/20261219160200_pode_fechar_sinais.sql",
    "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
+   "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -302090,6 +302181,8 @@
    "whisper_messages_valida_audio_path",
    "z296_aplicar_rollback",
    "z296_hits",
+   "zapp_limpar_sinal_ao_reabrir",
+   "zapp_publicar_sinalizou_fechamento",
    "zz_prova_ok",
    "zz_prova_secd"
   ],
@@ -480312,6 +480405,15 @@
    "lines": 191,
    "uses_service_role": true
   },
+  "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql": {
+   "path": "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
+   "lines": 149,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261219196000_integ_zapp_destinos_barramento.sql": {
+   "path": "supabase/migrations/20261219196000_integ_zapp_destinos_barramento.sql",
+   "lines": 34
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 181,
@@ -484420,10 +484522,20 @@
   }
  },
  "git": {
-  "sha": "e15b81e275823f1b90a4a13ec845b306964823b0",
+  "sha": "f881ea3d99188f1d9ce4b8b068dd9cdc5346c256",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f881ea3d",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "feat(zapp): publica o sinal de fechamento na malha de eventos (#4179)",
+    "files": [
+     "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
+     "supabase/migrations/20261219196000_integ_zapp_destinos_barramento.sql"
+    ]
+   },
    {
     "sha": "e15b81e2",
     "date": "2026-12-16",
@@ -485379,16 +485491,6 @@
      "scripts/automation.config.json",
      "scripts/ci/talk-me-closure-dimensions.unit.mjs",
      "scripts/perf/talk-me-p95.test.sh"
-    ]
-   },
-   {
-    "sha": "507039c1",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "test(contatos): regera a baseline visual da tabela depois da Lixeira (CT-086) (#3992)",
-    "files": [
-     "e2e/__screenshots__/contacts-table-dark-linux.png",
-     "e2e/__screenshots__/contacts-table-light-linux.png"
     ]
    }
   ],

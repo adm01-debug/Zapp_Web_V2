@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e15b81e275` · branch `main` · 2026-12-16 14:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f881ea3d99` · branch `main` · 2026-12-16 14:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -906,6 +906,8 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | trg_sla_desfecho_resolucao | AFTER UPDATE OF CONVERSATION_STATUS | `contacts` | `trg_sla_desfecho_resolucao` |  |
 | trg_cliente_respondeu_outbox | AFTER INSERT | `messages` | `cliente_respondeu_outbox_enfileirar` |  |
 | evento_inbox_colaborador | AFTER INSERT | `evento_inbox` | `evento_inbox_efeito_colaborador` |  |
+| trg_zapp_publica_sinalizou_fechamento | BEFORE UPDATE | `contacts` | `zapp_publicar_sinalizou_fechamento` | `new.conversation_status = 'resolved' and old.conversation_status is distinct from 'resolved'` |
+| trg_zapp_limpa_sinal_ao_reabrir | BEFORE UPDATE | `contacts` | `zapp_limpar_sinal_ao_reabrir` | `old.conversation_status = 'resolved' and new.conversation_status is distinct from 'resolved'` |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
 | tarefas_conferir_checklist | BEFORE UPDATE | `tarefas` | `tarefas_conferir_checklist` |  |

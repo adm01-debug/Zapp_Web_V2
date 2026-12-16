@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e15b81e275823f1b90a4a13ec845b306964823b0",
+  "commit": "f881ea3d99188f1d9ce4b8b068dd9cdc5346c256",
   "branch": "main",
-  "data_commit": "2026-12-16T14:02:22Z",
+  "data_commit": "2026-12-16T14:49:12Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f881ea3d",
+    "data": "2026-12-16",
+    "assunto": "feat(zapp): publica o sinal de fechamento na malha de eventos (#4179)"
+   },
    {
     "sha": "e15b81e2",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "8cbaf4ca",
     "data": "2026-12-15",
     "assunto": "fix(docs): catalogo in-app para de anunciar pagamento PIX, avatar IA e versionamento inexistentes (#4033)"
-   },
-   {
-    "sha": "ca40b17f",
-    "data": "2026-12-15",
-    "assunto": "chore(docs): fecha 6 cards P1 defasados com prova na main (#4028)"
    }
   ],
-  "arquivos_mudados_7d": 1192,
+  "arquivos_mudados_7d": 1194,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15514,
+  "arquivos_total": 15516,
   "arquivos_codigo": 5655,
   "linhas_codigo": 1038961,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 609,
   "edge_functions": 103,
   "tabelas": 276,
-  "migrations": 1287,
+  "migrations": 1289,
   "cron_jobs": 56,
   "testes": 3118,
   "workflows": 26,

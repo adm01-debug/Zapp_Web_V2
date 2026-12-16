@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1287,
+ "migrations": 1289,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -827,7 +827,9 @@
   "warroom_queue_stats",
   "webhook_dead_letter_fila",
   "whisper_messages_somente_is_read",
-  "whisper_messages_valida_audio_path"
+  "whisper_messages_valida_audio_path",
+  "zapp_limpar_sinal_ao_reabrir",
+  "zapp_publicar_sinalizou_fechamento"
  ],
  "triggers": [
   {
@@ -1088,6 +1090,20 @@
    "evento": "update of conversation_status",
    "tabela": "contacts",
    "funcao": "trg_sla_desfecho_resolucao"
+  },
+  {
+   "nome": "trg_zapp_limpa_sinal_ao_reabrir",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "contacts",
+   "funcao": "zapp_limpar_sinal_ao_reabrir"
+  },
+  {
+   "nome": "trg_zapp_publica_sinalizou_fechamento",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "contacts",
+   "funcao": "zapp_publicar_sinalizou_fechamento"
   },
   {
    "nome": "update_contacts_updated_at",
@@ -9887,6 +9903,13 @@
      "pk": false,
      "default": null,
      "ref": "whatsapp_connections"
+    },
+    "zapp_ultimo_sinal_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     }
    },
    "rls": true,
@@ -10081,7 +10104,9 @@
     "whatsapp_connection_id": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "zapp_ultimo_sinal_em"
+    ],
     "so_no_types": [
      "consent_status"
     ]
@@ -10125,6 +10150,8 @@
     "trg_redact_crm_sync_on_contact_delete",
     "trg_run_automations_on_tag_added",
     "trg_sla_desfecho_resolucao",
+    "trg_zapp_limpa_sinal_ao_reabrir",
+    "trg_zapp_publica_sinalizou_fechamento",
     "update_contacts_updated_at"
    ],
    "sem_rls": false,
@@ -15350,7 +15377,7 @@
     },
     "url": {
      "tipo": "text",
-     "nn": true,
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
