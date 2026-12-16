@@ -128,7 +128,7 @@ export function useDeepLinkTelefone(): void {
           criado: criacao.criado,
           comTexto: texto !== null,
         });
-        openContactChat(criacao.contactId, texto);
+        openContactChat(criacao.contactId, { rascunho: texto });
         return;
       }
       log.info('[deep-link-telefone] abrindo conversa', {
