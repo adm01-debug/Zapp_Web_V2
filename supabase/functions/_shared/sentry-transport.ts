@@ -84,7 +84,7 @@ export function parseDsn(dsn: string | null | undefined): DsnSentry | null {
   if (!dsn) return null;
   const bruto = dsn.trim();
   if (!bruto.startsWith('https://')) return null;
-  const m = /^https:\/\/([^@\/\s]+)@([^\/\s]+)\/(\d+)$/.exec(bruto);
+  const m = /^https:\/\/([^@/\s]+)@([^/\s]+)\/(\d+)$/.exec(bruto);
   if (!m) return null;
   const [, chavePublica, host, projectId] = m;
   return {

@@ -416,8 +416,8 @@
     },
     {
       "path": "supabase/functions/_shared/sentry-transport.ts",
-      "bytes": 6774,
-      "sha256": "a9a09ab24049b24c85d27d06646f4cd767dba1051f89490eedea9d2b3f14532f"
+      "bytes": 6772,
+      "sha256": "30ae8f8bc27d622b46bc95cdda87f72cefe3b8b801dfb791606ce864ab9cbfc9"
     },
     {
       "path": "supabase/functions/_shared/ssrf.ts",
@@ -2483,7 +2483,7 @@
       "name": "health",
       "entrypoint": "supabase/functions/health/index.ts",
       "verify_jwt": true,
-      "source_sha256": "e1788c11fd910152088fb617dd02b83eeca39d84a6fb805c85b5deb03c7b15e4",
+      "source_sha256": "28a1acaea878e3c56e5382c17737bcbc9629136f9229b6fc7ff8c46e77069005",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -2543,7 +2543,7 @@
       "name": "metrics",
       "entrypoint": "supabase/functions/metrics/index.ts",
       "verify_jwt": true,
-      "source_sha256": "93a47215c63288c8d6af48e70b04225253383893f26816814b82e48041fabf81",
+      "source_sha256": "1e53a86196fec043815d9e663143fc4ea6839d4aaaef90c6e226190fb1d694d7",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -2867,7 +2867,7 @@
       "name": "status",
       "entrypoint": "supabase/functions/status/index.ts",
       "verify_jwt": true,
-      "source_sha256": "301dcdcbc14b62fa09f65e8dae36f1909b399555d93b58ae91946972a39157ce",
+      "source_sha256": "2c53d2cbe39ca7857a6fbca53ac56ea9a85472919b20f992bc13275bbcf8453a",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -3184,5 +3184,5 @@
       ]
     }
   ],
-  "manifest_sha256": "e4067bd4f266fdbf9e55fab77f8bdb2d5653812f31f5071c63621d11c7d848b7"
+  "manifest_sha256": "14353c93dbfea9e2c95bf6911daee4280955d912a85ee9d0b893cde4640b3cee"
 }
