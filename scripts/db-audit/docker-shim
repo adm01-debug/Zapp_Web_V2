@@ -62,6 +62,17 @@ _shim_tem_container_ativo() {
   return 1
 }
 
+# Mesmo que acima, ignorando o container que está sendo removido agora.
+_outro_container_ativo() {
+  local cname="$1" f
+  for f in "$STATE"/*.db; do
+    [[ -e "$f" ]] || continue
+    [[ "$(basename "$f" .db)" == "$cname" ]] && continue
+    return 0
+  done
+  return 1
+}
+
 # `docker rm` de um container que o shim não conhece (criado com
 # SKIP_DOCKER_SHIM=1): o init da imagem criou as fixtures no catálogo do cluster
 # e ninguém mais as limpa. Sem isso a role sobrevive ao container e o `CREATE ROLE
@@ -140,6 +151,18 @@ case "${1:-}" in
     if ! mkdir -p "$STATE"; then
       printf 'docker-shim: diretório de estado indisponível; criação abortada\n' >&2
       exit 1
+    fi
+    # Baseline do cluster limpo, tirado ANTES do primeiro container do shim. O
+    # `rm` do último container compara as roles com ele -- não com o snapshot do
+    # próprio container. Dois containers vivos ao mesmo tempo (o teste de cidade
+    # sobe main + mutação) herdam os roles um do outro: comparar com o snapshot
+    # local deixaria `authenticated`/`service_role` vazando para o próximo job.
+    if [[ ! -f "$STATE/.baseline.roles" ]]; then
+      if ! _svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" > "$STATE/.baseline.roles" 2>/dev/null; then
+        rm -f "$STATE/.baseline.roles"
+        printf 'docker-shim: falha ao capturar baseline de roles; criação abortada\n' >&2
+        exit 1
+      fi
     fi
     if ! roles_before="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
       printf 'docker-shim: falha ao capturar snapshot de roles; criação abortada\n' >&2
@@ -273,18 +296,32 @@ case "${1:-}" in
       [[ -z "$aux" ]] && continue
       _svc -d postgres -c "DROP DATABASE IF EXISTS \"$aux\" WITH (FORCE);" > /dev/null 2>&1 || true
     done < <(_svc -d postgres -tAX -c "SELECT datname FROM pg_database WHERE strpos(datname, '${db}__') = 1" 2>/dev/null)
-    if ! cur="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
-      printf 'docker-shim: falha ao listar roles atuais; limpeza de roles abortada e estado preservado\n' >&2
-      exit 1
+    # Ainda há outro container do shim vivo: `anon`/`authenticated`/`service_role`
+    # são do cluster e pertencem a ele. Só o banco deste container sai agora; as
+    # roles são liberadas quando o shim fica vazio.
+    if _outro_container_ativo "$cname"; then
+      rm -f "$STATE/$cname.db" "$STATE/$cname.roles"
+      _marcar_liberado "$cname"
+    else
+      if ! cur="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
+        printf 'docker-shim: falha ao listar roles atuais; limpeza de roles abortada e estado preservado\n' >&2
+        exit 1
+      fi
+      # Baseline do cluster limpo (tirado antes do primeiro container). Sem ele --
+      # estado gravado por uma versão anterior do shim -- cai no snapshot local, que
+      # é o comportamento histórico.
+      if ! baseline="$(cat -- "$STATE/.baseline.roles" 2>/dev/null)"; then
+        baseline="$old"
+      fi
+      while IFS= read -r role; do
+        [[ -z "$role" ]] && continue
+        [[ "$role" == pg_* ]] && continue  # nunca dropar roles built-in do PostgreSQL (pg_read_all_settings, pg_create_subscription, etc.)
+        [[ "$role" == "postgres" ]] && continue  # superusuário padrão não pode ser dropado
+        _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\";" > /dev/null 2>&1 || true
+      done < <(comm -23 <(printf '%s\n' "$cur" | sort) <(printf '%s\n' "$baseline" | sort))
+      rm -f "$STATE/$cname.db" "$STATE/$cname.roles" "$STATE/.baseline.roles"
+      rm -f "$STATE"/*.liberado 2>/dev/null || true
     fi
-    while IFS= read -r role; do
-      [[ -z "$role" ]] && continue
-      [[ "$role" == pg_* ]] && continue  # nunca dropar roles built-in do PostgreSQL (pg_read_all_settings, pg_create_subscription, etc.)
-      [[ "$role" == "postgres" ]] && continue  # superusuário padrão não pode ser dropado
-      _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\";" > /dev/null 2>&1 || true
-    done < <(comm -23 <(printf '%s\n' "$cur" | sort) <(printf '%s\n' "$old" | sort))
-    rm -f "$STATE/$cname.db" "$STATE/$cname.roles"
-    _marcar_liberado "$cname"
     ;;
 
   pull|tag)

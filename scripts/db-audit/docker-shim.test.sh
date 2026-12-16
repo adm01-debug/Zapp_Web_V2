@@ -120,22 +120,31 @@ fi
 
 # ── 5b. docker rm de container CRIADO FORA do shim (SKIP_DOCKER_SHIM=1) ───────
 # Esses contratos criam `anon`/`authenticated`/`service_role` no catalogo do
-# cluster compartilhado. O shim NAO pode derruba-las no rm de um container sem
-# estado: a role pertence ao cluster, nao ao container, e outro contrato (ou o
-# passo seguinte do mesmo job) ainda vai usa-la. Foi o que quebrou o job
-# "Contrato DB offline" (mutacao com `CREATE ROLE anon` -> role "anon" already
-# exists). O rm apenas delega ao docker real.
+# cluster compartilhado e o init nao as remove. O `rm` e o unico ponto em que
+# ninguem mais as usa, entao o shim libera as tres -- MAS so quando nao ha
+# container do shim vivo: enquanto houver um, as roles sao dele e derruba-las
+# quebra o passo em curso (step "Provar bloqueio de login por cidade", cuja
+# mutacao sobe um segundo container -> `role "anon" already exists`).
 >"$TMPDIR_TEST/psql.log"
 >"$TMPDIR_TEST/docker.log"
 "$SHIM" rm -f real_skip_container \
   && ok "rm sem estado: sai com 0" \
   || fail "rm sem estado: saiu com erro"
-[[ ! -s "$TMPDIR_TEST/psql.log" ]] \
-  && ok "rm sem estado: nao mexe nas roles do cluster" \
-  || fail "rm sem estado: mexeu nas roles do cluster"
 grep -q "rm -f real_skip_container" "$TMPDIR_TEST/docker.log" \
   && ok "rm sem estado: delega o rm ao DOCKER_REAL" \
   || fail "rm sem estado: nao delegou o rm"
+grep -q 'DROP ROLE IF EXISTS "anon"' "$TMPDIR_TEST/psql.log" \
+  && ok "rm sem estado com shim vazio: libera as fixtures do cluster" \
+  || fail "rm sem estado com shim vazio: nao liberou as fixtures"
+
+# Com um container do shim vivo as roles pertencem a ele: nada de DROP.
+"$SHIM" run --name shim_vivo postgres:17-alpine >/dev/null
+>"$TMPDIR_TEST/psql.log"
+"$SHIM" rm -f real_skip_container >/dev/null 2>&1 || true
+[[ ! -s "$TMPDIR_TEST/psql.log" ]] \
+  && ok "rm sem estado com container do shim vivo: nao mexe em roles" \
+  || fail "rm sem estado com container do shim vivo: mexeu em roles"
+"$SHIM" rm -f shim_vivo >/dev/null 2>&1 || true
 
 # Container que nao existe: nada a limpar, e o rm ainda vai ao real.
 >"$TMPDIR_TEST/psql.log"
@@ -143,14 +152,6 @@ grep -q "rm -f real_skip_container" "$TMPDIR_TEST/docker.log" \
 [[ ! -s "$TMPDIR_TEST/psql.log" ]] \
   && ok "rm de container inexistente: nao mexe em roles" \
   || fail "rm de container inexistente: mexeu em roles"
-
-# Container apenas parado (docker kill, nao removido) com `rm -f`: idem, o rm
-# delegado derruba o container e o shim nao toca nas roles.
->"$TMPDIR_TEST/psql.log"
-"$SHIM" rm -f killed_container 2>/dev/null || true
-[[ ! -s "$TMPDIR_TEST/psql.log" ]] \
-  && ok "rm -f de container existente: nao mexe em roles" \
-  || fail "rm -f de container existente: mexeu em roles"
 
 # `docker rm` sem -f num container rodando nao remove nada: as roles ficam.
 >"$TMPDIR_TEST/psql.log"
