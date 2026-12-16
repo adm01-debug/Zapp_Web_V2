@@ -26,7 +26,14 @@ verify_jwt = false
 [functions.batch-fetch-avatars]
 verify_jwt = false
 
+<<<<<<< HEAD
 [functions.integration-messages]
+=======
+# L-04: tick do motor de fluxos do Chatbot (retoma execucao pausada em Aguardar).
+# O cron `chatbot-engine-resume` manda x-cron-secret do Vault (`get_chatbot_engine_cron_secret`),
+# nao um JWT; a guarda interna tambem aceita usuario autenticado.
+[functions.chatbot-engine]
+>>>>>>> b0df6adc828 (feat(chatbot): reaplica motor L-04, ledger antiperda e keyset do team-chat sobre a main)
 verify_jwt = false
 
 [functions.elevenlabs-webhook]
@@ -51,13 +58,6 @@ verify_jwt = true
 # valida novamente o JWT e deriva o agente da sessao antes de obter um lease.
 [functions.message-delivery]
 verify_jwt = true
-
-# Canal de mensagem dos outros sistemas Promo (Gifts, Champions, automacoes).
-# Quem chama e servidor-a-servidor com x-cron-secret (EXTERNAL_SEND_SECRET), sem
-# JWT de usuario; o gateway recusaria antes de a guarda interna rodar. A funcao
-# falha fechada (503) quando o segredo nao esta configurado e exige >=16 chars.
-[functions.external-send-message]
-verify_jwt = false
 
 # Gateway com autenticacao interna obrigatoria: JWT de usuario/service_role ou
 # x-cron-secret para o worker. verify_jwt=false permite o cron externo; a funcao
