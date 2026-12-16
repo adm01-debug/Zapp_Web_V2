@@ -1,4 +1,4 @@
--- 20261219160300_eventos_inbox_colaborador (renumerada de 20261215021300 em 16/12/2026: versao maior que as ja aplicadas)
+-- 20261215021300_eventos_inbox_colaborador
 --
 -- Efeito do Zapp na caixa de entrada da malha de eventos: manter o ESPELHO de
 -- colaboradores (`external_collaborators`) atualizado. O DP V3 e o dono do dado;

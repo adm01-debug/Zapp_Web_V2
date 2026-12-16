@@ -1,4 +1,4 @@
--- 20261219160100_promo_eventos_despachante_cron (renumerada de 20261215021100 em 16/12/2026: versao maior que as ja aplicadas)
+-- 20261215021100_promo_eventos_despachante_cron
 --
 -- Job que acorda o despachante do kit de eventos a cada minuto (o despachante
 -- reserva com SKIP LOCKED; sem chamada, a outbox nao anda).

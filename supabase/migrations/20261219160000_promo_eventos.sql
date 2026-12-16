@@ -1,4 +1,4 @@
--- 20261219160000_promo_eventos (renumerada de 20261215021000 em 16/12/2026: versao maior que as ja aplicadas)
+-- 20261215021000_promo_eventos
 --
 -- Adocao do KIT DE EVENTOS do promo-tarefas (RB-004) no Zapp_Web_V2.
 --

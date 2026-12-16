@@ -1,4 +1,4 @@
--- 20261219160200_pode_fechar_sinais (renumerada de 20261215021200 em 16/12/2026: versao maior que as ja aplicadas)
+-- 20261215021200_pode_fechar_sinais
 --
 -- Trilha do sinal "pode fechar" detectado na entrada do WhatsApp.
 --
