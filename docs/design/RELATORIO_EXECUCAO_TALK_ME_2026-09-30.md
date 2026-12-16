@@ -146,3 +146,7 @@ Enquanto o spec E2E dedicado e os artefatos visuais não existirem, a cobertura 
 - Uma reversão de interface não devolve automaticamente contatos já aceitos para a fila.
 - A operação pode interromper novas entradas mudando `inbox.talk-me` para `false`.
 - Aceites reais de clientes não são usados como teste técnico. O contrato descartável cobre a mutação e a concorrência sem interferir na operação.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> | P95 | p95 de leitura/claim | Nenhuma série de latência foi coletada. | Ausente: p95 de leitura e de claim não medidos. |
+<!-- origem 3844 --> A amostra de 33 itens, a navegação sintética com 500 itens e o registro da faixa 091–100 durante a publicação comprovam implementação e deploy, não operação validada. Enquanto P95, PILOT, HUMAN e OBSERVATION seguirem sem evidência individual, permanecem pendências explícitas de fechamento operacional.

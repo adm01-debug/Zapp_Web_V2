@@ -1,6 +1,6 @@
 # IA-100 — Passagem de atendimento com evidências
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3492
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3492
   - O diálogo "Transferir" do painel do contato (HandoffDialog) monta um briefing automático com a `conversation_memory` (resumo, promessas, pendências, fatos e objeções, até 5 itens por lista). Tem os estados carregando, erro com nova tentativa e vazio, e o checkbox "Anexar briefing à nota", que vem ligado.
   - O briefing vai para a nota interna (`contact_notes`) junto com o comentário. Sem comentário, a nota fica "Transferido." + briefing. A RPC `transfer_conversation` continua recebendo só o comentário.
   - TransferDialog do chat **também** passa a anexar o briefing (fechado em 06/12/2026):
@@ -47,3 +47,10 @@ IA-093
 
 - Briefing automático na transferência
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3492) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3492

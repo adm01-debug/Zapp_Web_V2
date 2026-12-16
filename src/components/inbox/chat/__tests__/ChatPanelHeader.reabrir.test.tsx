@@ -20,6 +20,9 @@ import { BrowserRouter } from 'react-router-dom';
 
 const mocks = vi.hoisted(() => ({ useApplicableSLA: vi.fn() }));
 
+// ChatPanelHeader renderiza o BusinessHoursBadge; sem mock o hook real
+// exigiria QueryClientProvider no wrapper deste arquivo.
+vi.mock('@/hooks/business/useBusinessHoursCheck', () => ({ useBusinessHoursCheck: () => ({ data: null, isError: false }) }));
 vi.mock('@/hooks/sla/useApplicableSLA', () => ({ useApplicableSLA: mocks.useApplicableSLA }));
 vi.mock('@/hooks/inbox/useConversationHold', () => ({
   useConversationHold: () => ({

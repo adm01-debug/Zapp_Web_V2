@@ -1,8 +1,12 @@
 # S46 — E2E quick-controls-volume.spec.ts (B1–B5)
 
-- **Estado**: IMPLEMENTADO (reverificado 12/12/2026)
+- **Estado**: IMPLEMENTADO (15/12/2026) — conferido no código (ver Observação)
 - **Prioridade**: P3
 - **Anexo**: 06 · **Seção**: 3.5 Controles de volume da sidebar (S01–S50) e Volume de mídia (E01–E50)
+
+## Observação (reconferência 15/12/2026)
+
+O texto de *Estado real conferido* acima registra um "Falta" riscado (~~...~~) porque o que restava já foi entregue. A varredura conferiu a evidência citada no próprio card no repositório atual e ela existe; por isso o estado passa de PARCIAL para IMPLEMENTADO. Estado anterior: IMPLEMENTADO (reverificado 12/12/2026)
 
 ## Descrição e origem
 
@@ -42,3 +46,9 @@ Nenhuma registrada.
 ## Reverificação 12/12/2026
 
 **IMPLEMENTADO** — mesmo spec de Q05: `e2e/quick-controls-volume.spec.ts` cobre B1–B5, incluindo toque (B2), roda (B5) e dicas (B3).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (reverificado 12/12/2026)
+<!-- origem 3977 --> - **Estado**: ENTREGUE — IMPLEMENTADO (reverificado 12/12/2026)
+<!-- origem 3977 --> ## Conferencia de 13/12/2026
+<!-- origem 3977 --> Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
