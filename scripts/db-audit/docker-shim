@@ -37,6 +37,35 @@ _sanitize() {
 
 _has_state() { [[ -f "$STATE/$1.db" ]]; }
 
+# Contenedores iniciados com SKIP_DOCKER_SHIM=1 rodam no docker real, mas o seu
+# init cria `anon`/`authenticated`/`service_role` de fixture no CATALOGO do
+# cluster compartilhado do job -- role nao pertence a banco nem a container.
+# Quando o dono e removido (`docker rm`), o shim assume o rm e desfaz esse efeito
+# global; sem isso a role sobrevive ate o proximo contrato e o `CREATE ROLE anon`
+# dele morre com `role "anon" already exists` (run 49680710644, job 153028944451,
+# step "Provar guard canonico de gamificacao"). Só roda depois de confirmar que o
+# container alvo existe -- nunca em nome de um container inexistente.
+_REMOVER_ROLES_FIXTURE=(anon authenticated service_role)
+_remover_container_sem_estado() {
+  local cname="" arg
+  for arg in "$@"; do
+    [[ "$arg" == -* ]] && continue
+    cname="$arg"
+    break
+  done
+  [[ -n "$cname" ]] || return 0
+  # `|| true` e obrigatorio: o shim roda sob `set -e` dos contratos, e o
+  # inspect que falha num container inexistente abortaria o rm do dono.
+  if ! "$DOCKER_REAL" container inspect "$cname" >/dev/null 2>&1; then
+    return 0
+  fi
+  local role
+  for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
+    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || true
+  done
+  return 0
+}
+
 case "${1:-}" in
 
   run)
@@ -162,6 +191,14 @@ case "${1:-}" in
       esac
     done
     if [[ -z "$cname" ]] || ! _has_state "$cname"; then
+      # Sem estado do shim: o container foi criado com SKIP_DOCKER_SHIM=1 (docker
+      # real) e e o unico que pode ter publicado a porta do servico. O `--rm -d`
+      # do teste o encerra, mas nao desfaz o efeito global do init: as roles
+      # anon/authenticated/service_role vivem no CATALOGO do cluster, nao no
+      # container (medido no run 49680710644: "role \"anon\" already exists" no
+      # secdef-guard-check, que roda depois). Dropar aqui, logo apos o rm do
+      # dono das roles, e o unico ponto em que ninguem mais as usa.
+      _remover_container_sem_estado "${orig[@]}"
       exec "$DOCKER_REAL" rm "${orig[@]}"
     fi
     db="$(< "$STATE/$cname.db")"
