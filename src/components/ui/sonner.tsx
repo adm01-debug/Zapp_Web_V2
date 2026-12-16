@@ -1,43 +1,10 @@
-import { useEffect, useState } from 'react';
-
 import { useTheme } from '@/hooks/ui/useTheme';
 import { Toaster as Sonner, toast } from 'sonner';
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
-/**
- * DASH-089: o `<Toaster>` é lazy e o `toast()` da telefonia sai antes de o chunk
- * montar, no boot. O sonner guarda esse aviso e o `<ol>` o desenha no primeiro
- * render do Toaster — antes de o `useEffect` do próprio sonner marcar
- * `data-styled`, que é o que dá cor ao título. Por uma pintura o texto ficava
- * com `color: inherit` sobre o fundo do layout (1,02:1, axe `color-contrast`).
- * Um render sem toast estilizado resolve: o que estava na fila pinta já com
- * estilo, e nada do que chega depois muda.
- */
-const aguardarPrimeiraPinturaComEstilo = (): Promise<void> =>
-  new Promise<void>((resolve) => {
-    if (typeof requestAnimationFrame !== 'function') {
-      setTimeout(resolve, 0);
-      return;
-    }
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
-  });
-
 const Toaster = ({ ...props }: ToasterProps) => {
   const { resolvedTheme } = useTheme();
-  const [estiloPronto, setEstiloPronto] = useState(false);
-
-  useEffect(() => {
-    let vivo = true;
-    void aguardarPrimeiraPinturaComEstilo().then(() => {
-      if (vivo) setEstiloPronto(true);
-    });
-    return () => {
-      vivo = false;
-    };
-  }, []);
-
-  if (!estiloPronto) return null;
 
   return (
     <Sonner
