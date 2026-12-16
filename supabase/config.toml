@@ -127,6 +127,15 @@ verify_jwt = false
 [functions.eventos-inbox]
 verify_jwt = false
 
+# Recebedor de eventos do kit promo-tarefas que APLICA o evento (tarefas_processar_evento:
+# colaborador.*, calendario.feriado.*, regras de tarefa). Caller e o despachante de outro
+# SISTEMA (DP V3...), que so manda a assinatura HMAC (x-webhook-signature + x-timestamp),
+# sem JWT: com verify_jwt = true o gateway devolvia 401 antes de a funcao conferir a assinatura.
+# Segredo: PROMO_TAREFAS_WEBHOOK_SECRETS. Sem segredo a edge e fail-closed e nao grava nada.
+# tarefas-api continua com JWT (quem chama e o usuario logado).
+[functions.tarefas-inbox]
+verify_jwt = false
+
 # cliente.respondeu v1 (despachante da outbox de resposta de cliente). Mesmo
 # desenho de auth interna da ai-usage-outbox-drain: verify_jwt=false e a porta
 # exige x-cron-secret igual ao segredo dedicado do Vault
