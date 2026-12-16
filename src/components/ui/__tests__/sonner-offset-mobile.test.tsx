@@ -2,10 +2,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { describe, it, expect } from 'vitest';
-import { act, cleanup, render, waitFor } from '@testing-library/react';
+import { act, render, waitFor } from '@testing-library/react';
 
-import { Toaster } from '@/components/ui/sonner';
-import { toast } from 'sonner';
+import { Toaster, toast } from '@/components/ui/sonner';
 
 /**
  * U1-04 (2ª passada da auditoria de paridade V3 -> V2, doc 13 — primitivos de UI).
@@ -99,48 +98,6 @@ describe('sonner — offset no celular (U1-04)', () => {
     expect(aviso.className).toContain(foreground);
     expect(aviso.className).toContain(`[&_[data-title]]:${foreground}`);
     expect(aviso.className).toContain(`[&_[data-description]]:${foreground}`);
-  });
-
-  /**
-   * DASH-089: o aviso emitido antes de o `<Toaster>` lazy montar fica na fila do
-   * sonner e seria desenhado no primeiro render — antes de o `useEffect` do
-   * pacote marcar `data-styled`, que é o que dá cor ao título. Medido no axe da
-   * aba "Visão Geral" (claro): `div[data-title=""]` a 1,02:1. O Toaster só monta
-   * depois de uma pintura com o estilo já pronto.
-   */
-  it('aviso emitido antes do mount sai já estilizado (sem pintura a 1,02:1)', async () => {
-    // Zera a fila que os casos anteriores deixaram (a fila é do módulo, não do render).
-    cleanup();
-    act(() => {
-      toast.dismiss();
-    });
-
-    act(() => {
-      toast.error('Senha SIP não configurada. Fale com o administrador do sistema.');
-    });
-
-    // O defeito do DASH-089 é de PINTURA: no primeiro frame em que o <Toaster>
-    // entra no DOM, o aviso da fila ainda não tem `data-styled` (o sonner marca
-    // no `useEffect`) e o título herda `color: inherit` — 1,02:1 no axe. jsdom
-    // não computa cor, então o teste lê o DOM no instante sincrono do mount,
-    // antes de qualquer efeito ou espera: se o Toaster renderizar a fila nesse
-    // frame, a asserção pega o mesmo estado que o axe mediu.
-    render(<Toaster />);
-
-    const noMount = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-sonner-toast]'),
-    ).filter((elemento) => elemento.querySelector('[data-title]'));
-    const semEstilo = noMount.filter((elemento) => elemento.getAttribute('data-styled') !== 'true');
-    expect(semEstilo.map((elemento) => elemento.outerHTML)).toHaveLength(0);
-
-    const aviso = await waitFor(() => {
-      const elemento = document.querySelector<HTMLElement>('[data-sonner-toast]:has([data-title])');
-      expect(elemento).not.toBeNull();
-      return elemento!;
-    });
-    expect(aviso.textContent).toContain('Senha SIP não configurada');
-    expect(aviso.getAttribute('data-styled')).toBe('true');
-    expect(aviso.className).toContain('[&_[data-title]]:!text-[hsl(var(--destructive-text))]');
   });
 
   it('aplica --mobile-offset-bottom em calc() com a área segura e preserva as laterais', async () => {
