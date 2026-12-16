@@ -46,11 +46,9 @@ jobs:
           echo "imagem=$imagem" >> "$GITHUB_OUTPUT"
 
       - name: Entrar no GHCR
-        uses: docker/login-action@9780b0c442fbb1119b7281cf80744314f03ff7ae # v3.3.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
 
       - name: Copiar do Docker Hub para o GHCR
         env:
