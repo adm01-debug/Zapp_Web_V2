@@ -57,22 +57,3 @@ envio passa pelo pipeline oficial. **Paridade confirmada com o banco**: a tabela
 `chatbot_executions` tem as 8 colunas no OpenAPI de produção.
 
 Nenhuma alteração de código foi necessária neste item.
-
-## L-04 - motor de fluxos do Chatbot (14/12/2026)
-
-O buraco descrito acima ("evolution-webhook nao aciona chatbot", "falta ligar o recebimento de
-mensagem ao motor de fluxos") foi fechado com o motor de fluxos L-04, que estava pronto no disco
-e nunca tinha chegado a `main`:
-
-- `supabase/functions/_shared/chatbot-engine.ts` + `chatbot-engine-runtime.ts` executam o grafo
-  salvo em `chatbot_flows.nodes/edges`; `evolution-webhook-messages.ts` chama o motor antes do
-  `chatbot-l1`, e quando o fluxo responde o L1 nao fala (dois bots na mesma conversa).
-- `chatbot_executions` passa a ter escritor: conexao, prazo de retomada, passos e avisos.
-- `execution_count`/`last_executed_at` sao incrementados por `bump_chatbot_flow_execution`.
-- Cron `chatbot-engine-resume` (minuto a minuto) retoma execucao parada num no Aguardar pela edge
-  `chatbot-engine`; ela tambem aceita POST `{flowId, contactId, message?}` para gatilho `webhook`
-  vindo de outro sistema.
-
-**Coberto**: palavra-chave, primeira mensagem, menu e webhook.
-**Continua sem executor**: gatilho **Agendado** - precisa de lista de destinatarios por disparo, e
-o cadastro do fluxo nao tem esse campo. O aviso da tela (`ChatbotHonestNotice`) diz exatamente isso.

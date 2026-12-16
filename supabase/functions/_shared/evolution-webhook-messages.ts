@@ -29,7 +29,6 @@ export interface InboundResult {
 
 const INBOUND_OK: InboundResult = { ok: true, retryable: false };
 import { capabilityFlagKeyForFunction, isAiBotPaused } from "./ai-feature-flags.ts";
-import { triggerChatbotEngineIfNeeded } from "./chatbot-engine-runtime.ts";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // X030 — opt-out por palavra configurável + autoresposta pelo token da instância
@@ -744,7 +743,7 @@ async function enqueueBotReconcile(
  * mensagem de ausência (mesmo contrato oficial, mesmo token de instância). NUNCA
  * lança: a resposta automática não pode derrubar o webhook.
  */
-export async function enviarRespostaDoBot(
+async function enviarRespostaDoBot(
   supabase: EvolutionDbClient,
   params: { contactId: string; connectionId: string; clientMessageId: string; texto: string },
 ): Promise<void> {
@@ -986,7 +985,7 @@ export async function triggerChatbotL1IfNeeded(
  *
  * Falha aqui não derruba o webhook: a mensagem recebida já está gravada.
  */
-export async function transferirParaHumanoSeObrigatorio(
+async function transferirParaHumanoSeObrigatorio(
   supabase: EvolutionDbClient,
   params: { contactId: string; connectionId: string; note: string | null },
 ): Promise<void> {
@@ -1488,24 +1487,14 @@ export async function handleIncomingMessage(
     // conteúdo (o contrato da edge exige `message` não-vazio) e fora do opt-out
     // (o contato acabou de pedir para sair). NUNCA lança: falha aqui não pode
     // derrubar o processamento da mensagem recebida.
-    // L-04: motor dos FLUXOS visuais do Chatbot (chatbot_flows.nodes/edges). Roda
-    // antes do L1 e, quando responde, é dono da conversa: dois bots não falam com
-    // o mesmo cliente. Falha aqui devolve `false` e o L1 segue normalmente.
     if (!optOutKeyword && messageType === 'text' && typeof content === 'string' && content.trim()) {
-      const paramsDoBot = {
+      await triggerChatbotL1IfNeeded(supabase, {
         connectionId: connection.id,
         contactId: tx.contact_id,
         inboundMessageId: tx.message_id,
         content,
         assignedTo: tx.assigned_to ?? null,
-      };
-      const fluxoRespondeu = await triggerChatbotEngineIfNeeded(supabase, paramsDoBot, {
-        sendText: (envio) => enviarRespostaDoBot(supabase, envio),
-        transfer: (pedido) => transferirParaHumanoSeObrigatorio(supabase, pedido),
-      });
-      if (!fluxoRespondeu) {
-        await triggerChatbotL1IfNeeded(supabase, paramsDoBot, supabaseUrl);
-      }
+      }, supabaseUrl);
     }
   }
   return INBOUND_OK;

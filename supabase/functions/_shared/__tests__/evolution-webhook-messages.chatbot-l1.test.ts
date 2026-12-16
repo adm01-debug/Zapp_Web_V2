@@ -399,11 +399,8 @@ Deno.test("CHATBOT-L1: conexão sem fluxo ai_l1 ativo não responde", async () =
     const chamadas: Chamada[] = [];
     await rodarRecebida(chamadas, { flag: { enabled: true }, fluxo: null });
     assertEquals(chamadasEdge().length, 0, "sem fluxo ativo → nada responde");
-    // L-04: o motor de fluxos consulta `chatbot_flows` ANTES do L1 (trigger_type in
-    // first_message/keyword/menu). A leitura do ai_l1 é a que filtra por 'ai_l1'.
     const leituraFluxo = chamadas.find(
-      (c) => c.tipo === "select" && c.tabela === "chatbot_flows" &&
-        c.filtros?.some(([coluna, valor]) => coluna === "trigger_type" && valor === "ai_l1"),
+      (c) => c.tipo === "select" && c.tabela === "chatbot_flows",
     );
     assert(leituraFluxo, "consulta o fluxo da conexão");
     assertEquals(
