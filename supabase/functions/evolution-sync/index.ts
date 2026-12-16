@@ -130,7 +130,6 @@ export async function handleEvolutionSync(
     }
 
     if (action === 'setup-webhook') {
-      // E20: `/webhook/set` é rota de instância — token da conexão junto.
       return await setupWebhook(evolutionApiUrl, evolutionApiKey, instanceName, requireEnv('SUPABASE_URL'), body.webhookUrl, corsHeaders,
         await resolveInstanceToken(supabase, instanceName));
     }
