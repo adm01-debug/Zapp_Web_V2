@@ -109,7 +109,11 @@ for (const [name, second] of variants) {
 
 function fixture(t, { previous = ['postgres', 'existing_role'], current = [...previous, 'new_role'], snapshot = 'valid' } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'db-guard-regression-'));
+  // `$RELEASED` vive ao lado de `$STATE` (fora dele) para sobreviver ao cleanup
+  // do último container: cada fixture precisa do seu próprio diretório, senão a
+  // memória de um teste silencia o DROP do teste seguinte.
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  t.after(() => fs.rmSync(`${dir}/state.released`, { recursive: true, force: true }));
   const bin = path.join(dir, 'bin');
   const stateDir = path.join(dir, 'state');
   fs.mkdirSync(bin); fs.mkdirSync(stateDir);
