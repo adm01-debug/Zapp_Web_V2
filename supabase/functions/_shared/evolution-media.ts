@@ -160,6 +160,7 @@ export async function persistMediaViaApi(
   contactId?: string,
 ): Promise<string | null> {
   try {
+    console.error(`[MEDIA] entrou persistMediaViaApi instance=${instance} data=${JSON.stringify(data).slice(0,120)}`);
     const evolutionUrl = Deno.env.get('EVOLUTION_API_URL');
     const evolutionKey = Deno.env.get('EVOLUTION_API_KEY');
     if (!evolutionUrl || !evolutionKey) return null;
@@ -178,6 +179,7 @@ export async function persistMediaViaApi(
       instanceToken ?? undefined);
 
     if (!resp.ok) { console.error(`[MEDIA] getBase64 API error (${resp.status})`); return null; }
+    console.error(`[MEDIA] base64 ok ${instance} url=${baseUrl} token=${instanceToken ? 'sim' : 'nao'}`);
 
     const result = await resp.json();
     const media = extractBase64Media(result);
