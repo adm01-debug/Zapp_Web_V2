@@ -11321,16 +11321,6 @@
       "manual": [
         "sh",
         "scripts/db-audit/external-projetos-ecossistema.test.sh"
-    },
-    {
-      "id": "legacy-f2a987901277a416",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/ct086-lixeira-contatos.test.sh"
-      ],
-      "manual": [
-        "sh",
-        "scripts/db-audit/ct086-lixeira-contatos.test.sh"
       ],
       "triggers": [
         "manual"
@@ -11366,9 +11356,6 @@
         "manual"
       ],
       "reason": "Contrato do cadastro de sistemas do canal (public.external_projects): FK no lugar do CHECK de `project` nas 3 tabelas external_*, sistema novo entra por INSERT. Exige Docker/postgres descartavel, portanto fora da CI; mesmo padrao dos demais *.test.sh de scripts/db-audit."
-    },
-    {
-      "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-4290a87a47bd1bef",
