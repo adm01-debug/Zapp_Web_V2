@@ -24,9 +24,9 @@ partir do código e falha quando:
 | A | 72 |
 | B | 2 |
 | C | 7 |
-| D | 8 |
+| D | 10 |
 | E | 13 |
-| **total** | **103** |
+| **total** | **104** |
 
 ## Tabela
 
@@ -135,6 +135,7 @@ partir do código e falha quando:
 | `webhook-diagnostic` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:79` |
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
+| `zapp-notify` | D | `supabase/config.toml:145` |
 
 ## Órfãs (13) — GATE B
 
