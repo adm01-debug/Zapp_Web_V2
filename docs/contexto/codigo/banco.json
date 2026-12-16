@@ -34853,6 +34853,7 @@
     "evolution-api",
     "evolution-webhook",
     "health",
+    "integration-messages",
     "message-delivery",
     "migrate-media-storage",
     "multiplix-send",

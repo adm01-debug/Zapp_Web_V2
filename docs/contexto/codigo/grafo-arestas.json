@@ -12848,6 +12848,11 @@
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validation.ts"
   ],
+  "supabase/functions/integration-messages/index.ts": [
+   "supabase/functions/_shared/evolution-instance-token.ts",
+   "supabase/functions/_shared/evolution-send.ts",
+   "supabase/functions/_shared/validation.ts"
+  ],
   "supabase/functions/invite-user/index.ts": [
    "supabase/functions/_shared/validation.ts"
   ],

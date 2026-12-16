@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4caf0f28fa` · branch `main` · 2026-12-16 01:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4388bf7be6` · branch `main` · 2026-12-16 03:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `MessageTemplate` (TS) | formal \| informal \| promo |  | `src/components/catalog/sendProductUtils.ts` |
 | `SendMode` (TS) | product \| variant |  | `src/components/catalog/sendProductUtils.ts` |
 | `EDGE_CONDITIONS` (TS) | { value: 'true', label: 'Verdadeiro' }, { value: 'false', label: 'Falso' }, |  | `src/components/chatbot/chatbotNodeConfig.ts` |
-| … +505 linhas — lista completa em `context.json` | | | |
+| … +507 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

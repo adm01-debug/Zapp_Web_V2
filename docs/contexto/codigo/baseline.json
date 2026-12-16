@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4caf0f28fac0dcac4bcb21b6fcee430ab6da9deb",
+  "commit": "4388bf7be6cfbf60bccf779e1de3ea5be2819fd9",
   "branch": "main",
-  "data_commit": "2026-12-15T22:46:56-03:00",
+  "data_commit": "2026-12-16T00:03:07-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4388bf7b",
+    "data": "2026-12-16",
+    "assunto": "feat(integration-messages): restaura edge de envio unificado de mensagens — recupera #4141 (#4163)"
+   },
    {
     "sha": "4caf0f28",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "a050fb12",
     "data": "2026-12-14",
     "assunto": "feat(talkx): Ajuda registra leitura e a grade vira ranking com 30+ leituras (#3934)"
-   },
-   {
-    "sha": "10b54f86",
-    "data": "2026-12-14",
-    "assunto": "feat(dispositivos): entrada para instalar o app (#3984)"
    }
   ],
-  "arquivos_mudados_7d": 1268,
+  "arquivos_mudados_7d": 1266,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 292
    },
    {
     "autor": "dependabot[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 4
+    "commits": 3
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 15499,
-  "arquivos_codigo": 5650,
-  "linhas_codigo": 1036123,
+  "arquivos_total": 15501,
+  "arquivos_codigo": 5652,
+  "linhas_codigo": 1036933,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -324,11 +324,11 @@
   "modulos": 152,
   "componentes": 988,
   "hooks": 609,
-  "edge_functions": 101,
+  "edge_functions": 102,
   "tabelas": 247,
   "migrations": 1281,
   "cron_jobs": 54,
-  "testes": 3115,
+  "testes": 3116,
   "workflows": 26,
   "scripts": 474,
   "docs_md": 4032
@@ -843,8 +843,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 503,
-   "linhas": 149309
+   "arquivos": 505,
+   "linhas": 150119
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -971,7 +971,7 @@
  ],
  "qualidade": {
   "any": 435,
-  "console_log": 517,
+  "console_log": 519,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 101,
+ "total": 102,
  "verify_jwt_false": [
   "ai-usage-outbox-drain",
   "auth-login",
@@ -17,6 +17,7 @@
   "evolution-webhook",
   "gmail-cron-sync",
   "gmail-webhook",
+  "integration-messages",
   "public-api",
   "searchbox-budget-alert",
   "send-scheduled-report",
@@ -2443,6 +2444,37 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 3
+  },
+  {
+   "nome": "integration-messages",
+   "entrada": "supabase/functions/integration-messages/index.ts",
+   "arquivos": 1,
+   "linhas": 434,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [
+    "whatsapp_connections"
+   ],
+   "rpcs": [],
+   "env": [
+    "EVOLUTION_API_KEY",
+    "EVOLUTION_API_URL",
+    "EVOLUTION_INSTANCE_NAME",
+    "ZAPP_INTEGRATION_API_KEY"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "evolution-instance-token.ts",
+    "evolution-send.ts",
+    "validation.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
   },
   {
    "nome": "invite-user",

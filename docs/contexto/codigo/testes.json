@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3115,
+ "total": 3116,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2807
+  "unit": 2808
  },
  "onde_ficam": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 230
+   "arquivos": 231
   },
   {
    "padrao": "tests/",
@@ -26909,6 +26909,15 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/integration-messages/index.test.ts",
+   "tipo": "unit",
+   "linhas": 376,
+   "testa": [
+    "supabase/functions/integration-messages/index.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "supabase/functions/invite-user/index.test.ts",
    "tipo": "unit",
    "linhas": 278,
@@ -30249,6 +30258,7 @@
   "supabase/functions/gmail-sync/index.ts": 4,
   "supabase/functions/gmail-webhook/index.ts": 5,
   "supabase/functions/health/index.ts": 1,
+  "supabase/functions/integration-messages/index.ts": 1,
   "supabase/functions/invite-user/index.ts": 1,
   "supabase/functions/message-delivery/index.ts": 1,
   "supabase/functions/metrics/index.ts": 1,

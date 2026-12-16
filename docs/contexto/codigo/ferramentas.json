@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4988)",
+   "TypeScript (4990)",
    "Markdown (4032)",
    "SQL (3192)",
    "JSON (1942)",
@@ -1290,7 +1290,7 @@
   {
    "arquivo": "ESTADO.md",
    "titulo": "ESTADO.md — o que está ligado e quem chama",
-   "linhas": 159
+   "linhas": 160
   },
   {
    "arquivo": "FEATURE_REGISTRY.md",
@@ -1752,7 +1752,8 @@
    "WEBHOOK_SECRET",
    "WHATSAPP_APP_SECRET",
    "WHATSAPP_VERIFY_TOKEN",
-   "ZAPP_BUILD_ID"
+   "ZAPP_BUILD_ID",
+   "ZAPP_INTEGRATION_API_KEY"
   ],
   "usadas_no_python": [
    "AI_CONTEXT_INDEX",
@@ -2972,7 +2973,8 @@
    "VITE_SENTRY_ENVIRONMENT",
    "WEBHOOK_SECRET",
    "WHATSAPP_APP_SECRET",
-   "WHATSAPP_VERIFY_TOKEN"
+   "WHATSAPP_VERIFY_TOKEN",
+   "ZAPP_INTEGRATION_API_KEY"
   ],
   "webhooks_recebidos": [
    "ai-usage-outbox-drain",
@@ -2988,6 +2990,7 @@
    "evolution-webhook",
    "gmail-cron-sync",
    "gmail-webhook",
+   "integration-messages",
    "public-api",
    "searchbox-budget-alert",
    "send-scheduled-report",
