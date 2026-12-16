@@ -31,8 +31,12 @@ cat > "$BIN_DIR/docker" << 'ENDFAKE'
 #!/usr/bin/env bash
 printf '%s\n' "$*" >> "$TMPDIR_TEST_LOG/docker.log"
 # Container declarado ausente: o shim nao pode limpar roles em nome dele.
-if [[ "${1:-}" == "container" && "${2:-}" == "inspect" && "${*: -1}" == "missing_container" ]]; then
-  exit 1
+if [[ "${1:-}" == "container" && "${2:-}" == "inspect" ]]; then
+  case "${*: -1}" in
+    missing_container) exit 1 ;;
+    killed_container) printf 'true\n'; exit 0 ;;   # docker kill nao remove o container
+    *) printf 'false\n'; exit 0 ;;
+  esac
 fi
 exit 0
 ENDFAKE
@@ -138,6 +142,22 @@ grep -q "rm -f real_skip_container" "$TMPDIR_TEST/docker.log" \
 [[ ! -s "$TMPDIR_TEST/psql.log" ]] \
   && ok "rm de container inexistente: nao mexe em roles" \
   || fail "rm de container inexistente: mexeu em roles"
+
+# Container apenas parado (container kill, nao removido): as roles continuam em
+# uso por ele. Dropar aqui derrubaria o proximo contrato com
+# `role "anon" already exists` (run 49694907299, step do secdef-guard).
+>"$TMPDIR_TEST/psql.log"
+"$SHIM" rm -f killed_container 2>/dev/null || true
+[[ ! -s "$TMPDIR_TEST/psql.log" ]] \
+  && ok "rm de container ainda existente: nao mexe em roles" \
+  || fail "rm de container ainda existente: mexeu em roles"
+
+# `docker rm` sem -f num container rodando nao remove nada: as roles ficam.
+>"$TMPDIR_TEST/psql.log"
+"$SHIM" rm killed_container 2>/dev/null || true
+[[ ! -s "$TMPDIR_TEST/psql.log" ]] \
+  && ok "rm sem -f de container rodando: nao mexe em roles" \
+  || fail "rm sem -f de container rodando: mexeu em roles"
 
 # ── 6. docker logs de container sem estado → passa pro real ───────────────────
 >"$TMPDIR_TEST/docker.log"
