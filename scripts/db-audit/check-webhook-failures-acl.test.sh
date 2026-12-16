@@ -89,13 +89,13 @@ docker info >/dev/null 2>&1 || fail 'Docker daemon nao esta acessivel'
 docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=acl_test_only "$postgres_image" >/dev/null
 wait_for_postgres || fail "PostgreSQL descartavel ($postgres_image) nao ficou pronto"
 
-psql_file /dev/stdin <<'SQL'
+docker exec -i "$container_name" psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres <<'SQL'
   DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $$;
   DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $$;
   DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $$;
   DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'zapp_agente_leitura') THEN CREATE ROLE zapp_agente_leitura NOLOGIN; END IF; END $$;
   ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated, service_role;
-' >/dev/null
+SQL
 
 psql_sql 'DROP TABLE IF EXISTS public.webhook_failures CASCADE;' >/dev/null
 psql_file "$original_migration" >/dev/null
