@@ -1,4 +1,4 @@
-// `cliente.respondeu` v1 — despachante.
+﻿// `cliente.respondeu` v1 — despachante.
 //
 // Prova (a) fail-closed sem `x-cron-secret`; (b) o body do evento obedece ao contrato
 // v1 (ids + recebido_em/canal, sem texto/telefone/nome, chave resposta:{id});
@@ -9,11 +9,13 @@
 // Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/cliente-respondeu-despachar/index.test.ts
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import {
+  cadastrarDestinoNoBanco,
   drenar,
   handleClienteRespondeuDespachar,
   MAX_TENTATIVAS,
   montarEvento,
   normalizarLimite,
+  validarDestino,
   type Destino,
   type Pendente,
 } from "./index.ts";
@@ -145,3 +147,70 @@ Deno.test("limite preso a [1, LIMITE_MAXIMO]", () => {
   assertEquals(normalizarLimite("50"), 50);
   assertEquals(normalizarLimite("abc"), 100);
 });
+
+Deno.test("(g) cadastro de consumidor valida sistema/url/segredo", () => {
+  const bom = validarDestino({
+    sistema: "champions",
+    url: "https://champions.local/functions/v1/cliente-respondeu-receber",
+    segredo: "x".repeat(32),
+  });
+  assert(bom.ok);
+  if (bom.ok) {
+    assertEquals(bom.destino.sistema, "champions");
+    assertEquals(bom.destino.segredo_vault_nome, "champions_cliente_respondeu_secret");
+  }
+
+  // sistema fora do padrao, url sem https e segredo curto sao recusados.
+  assertEquals(validarDestino({ sistema: "Champions", url: "https://a.local", segredo: "y".repeat(32) }).ok, false);
+  assertEquals(validarDestino({ sistema: "c", url: "https://a.local", segredo: "y".repeat(32) }).ok, false);
+  assertEquals(validarDestino({ sistema: "gifts", url: "http://a.local", segredo: "y".repeat(32) }).ok, false);
+  assertEquals(validarDestino({ sistema: "gifts", url: "https://a.local", segredo: "curto" }).ok, false);
+  assertEquals(validarDestino(null).ok, false);
+});
+
+Deno.test("(h) cadastro exige x-cron-secret mesmo em ?acao=destino", async () => {
+  const req = new Request("https://zapp.local/cliente-respondeu-despachar?acao=destino", {
+    method: "POST",
+    body: JSON.stringify({ sistema: "gifts", url: "https://g.local/x", segredo: "z".repeat(32) }),
+    headers: { "content-type": "application/json" },
+  });
+  const resp = await handleClienteRespondeuDespachar(req, { cronSecret: SEGREDO });
+  assertEquals(resp.status, 401);
+});
+
+Deno.test("(i) cadastro recusa corpo invalido antes de tocar no banco", async () => {
+  const req = new Request("https://zapp.local/cliente-respondeu-despachar?acao=destino", {
+    method: "POST",
+    body: JSON.stringify({ sistema: "gifts", url: "ftp://g.local/x", segredo: "z".repeat(32) }),
+    headers: { "content-type": "application/json", "x-cron-secret": SEGREDO },
+  });
+  const resp = await handleClienteRespondeuDespachar(req, { cronSecret: SEGREDO });
+  assertEquals(resp.status, 400);
+});
+
+Deno.test("(j) RPC returns table vem como ARRAY e vira destino, nao undefined", async () => {
+  const original = globalThis.fetch;
+  // PostgREST responde ARRAY para funcao `returns table` — foi o que quebrou em producao.
+  globalThis.fetch = (() =>
+    Promise.resolve(
+      new Response(
+        JSON.stringify([{ sistema: "gifts", url: "https://g.local/x", ativo: true, segredo_atualizado: true }]),
+        { status: 200, headers: { "content-type": "application/json" } },
+      ),
+    )) as typeof fetch;
+  try {
+    const gravado = await cadastrarDestinoNoBanco({
+      sistema: "gifts",
+      url: "https://g.local/x",
+      segredo_vault_nome: "gifts_cliente_respondeu_secret",
+      segredo: "z".repeat(32),
+    });
+    assertEquals(gravado.sistema, "gifts");
+    assertEquals(gravado.url, "https://g.local/x");
+    assertEquals(gravado.ativo, true);
+    assertEquals(gravado.segredo_atualizado, true);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
