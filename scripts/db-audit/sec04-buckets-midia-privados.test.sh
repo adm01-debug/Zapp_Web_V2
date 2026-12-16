@@ -50,8 +50,8 @@ CREATE TABLE storage.objects (
   name text NOT NULL
 );
 ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
-GRANT USAGE ON SCHEMA storage TO authenticated;
-GRANT SELECT ON storage.objects TO authenticated;
+GRANT USAGE ON SCHEMA storage TO authenticated, anon;
+GRANT SELECT ON storage.objects TO authenticated, anon;
 ALTER TABLE storage.objects FORCE ROW LEVEL SECURITY;
 -- estado efetivo pre-migration: os tres buckets publicos.
 INSERT INTO storage.buckets(id, name, public) VALUES
@@ -87,6 +87,6 @@ done
 lidos="$(psql_test -Atqc "BEGIN; SET LOCAL ROLE authenticated; SET LOCAL request.jwt.claim.sub = '60000000-0000-0000-0000-000000000001'; SELECT count(*) FROM storage.objects WHERE bucket_id = 'stickers'; COMMIT;")"
 [[ "$lidos" == '1' ]] || fail 'SEC-04: usuario autenticado perdeu a leitura de stickers'
 # --- anon nao le (sem public e sem sessao) ---
-anonimo="$(psql_test -Atqc "BEGIN; SET LOCAL ROLE authenticated; SELECT count(*) FROM storage.objects WHERE bucket_id = 'stickers'; COMMIT;")"
+anonimo="$(psql_test -Atqc "BEGIN; SET LOCAL ROLE anon; SELECT count(*) FROM storage.objects WHERE bucket_id = 'stickers'; COMMIT;")"
 [[ "$anonimo" == '0' ]] || fail 'SEC-04: leitura anonima de stickers ainda resolve'
 printf '[OK] SEC-04: audio-memes, custom-emojis e stickers nao sao mais servidos sem sessao.\n'
