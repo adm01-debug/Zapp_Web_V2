@@ -151,7 +151,7 @@ Deno.test("SEC-EDGE_FUNCTIONS-02: admin lê evolution_messages como antes", asyn
     if (stub.externalUrls.length !== 1 || !stub.externalUrls[0].includes("/rest/v1/evolution_messages")) {
       throw new Error(`consulta externa inesperada: ${stub.externalUrls.join(", ")}`);
     }
-    if (!stub.externalUrls[0].includes("limit=500")) {
+    if (!stub.externalUrls[0].includes("limit=100")) {
       throw new Error(`limite pedido não chegou ao banco externo: ${stub.externalUrls[0]}`);
     }
   } finally {
