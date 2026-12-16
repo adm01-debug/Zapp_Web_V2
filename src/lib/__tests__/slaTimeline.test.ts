@@ -217,6 +217,22 @@ describe('buildSlaMilestones — transferências e linhas inválidas', () => {
     expect(transfers[0]).toMatchObject({ deadlineAt: null, durationMs: null, status: 'na', limitMinutes: null });
   });
 
+  it('IA-089: o motivo gravado no evento de transferência chega ao marco', () => {
+    const events: SlaTimelineEvent[] = [
+      { id: 'e1', event_type: 'transfer', created_at: iso(T0 + 90_000), metadata: { note: 'no_grounding' } },
+      { id: 'e2', event_type: 'transfer', created_at: iso(T0 + 120_000), metadata: null },
+      { id: 'e3', event_type: 'transfer', created_at: iso(T0 + 150_000), metadata: { note: '   ' } },
+      { id: 'e4', event_type: 'transfer', created_at: iso(T0 + 180_000), metadata: { note: 42 } },
+    ];
+    const transfers = buildSlaMilestones([], events, LIMITS, T0).filter((m) => m.kind === 'transfer');
+
+    // Motivo só vira texto quando o evento realmente gravou texto não vazio.
+    expect(transfers.find((m) => m.id === 'transfer-e1')?.note).toBe('no_grounding');
+    expect(transfers.find((m) => m.id === 'transfer-e2')?.note).toBeNull();
+    expect(transfers.find((m) => m.id === 'transfer-e3')?.note).toBeNull();
+    expect(transfers.find((m) => m.id === 'transfer-e4')?.note).toBeNull();
+  });
+
   it('data inválida não rende marco inventado', () => {
     const milestones = buildSlaMilestones(
       [row('r1', { first_message_at: 'não é data' })],
