@@ -66,20 +66,20 @@ _remover_container_sem_estado() {
   for arg in "$@"; do
     [[ "$arg" == "-f" || "$arg" == "--force" ]] && force=1
   done
-  # Never touch roles on behalf of a container that does not exist (already
-  # removed, wrong name). The `if !` matters: the shim runs under the contract's
-  # `set -e`, and a bare failing inspect would abort the owner's rm.
-  if ! "$DOCKER_REAL" container inspect "$cname" >/dev/null 2>&1; then
-    return 0
-  fi
   # Without -f, `docker rm` refuses a running container: the owner's output stays
   # the real error instead of a removal that silently did not happen.
   if (( ! force )) && [[ "$("$DOCKER_REAL" container inspect -f '{{.State.Running}}' "$cname" 2>/dev/null)" == "true" ]]; then
     return 0
   fi
+  # The same container can be removed twice (contract `trap` plus its own
+  # cleanup). Once a run released the roles for that name, repeating the DROP
+  # would hit roles the *next* contract already created -- `DROP ROLE IF EXISTS
+  # anon CASCADE` does not care that `anon` was rebuilt.
   local role
   for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
-    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || true
+    [[ -e "$STATE/.released/$cname.$role" ]] && continue
+    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || continue
+    mkdir -p "$STATE/.released" 2>/dev/null && : > "$STATE/.released/$cname.$role" 2>/dev/null || true
   done
   return 0
 }
