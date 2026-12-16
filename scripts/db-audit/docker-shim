@@ -7,7 +7,9 @@
 #   logs N             -> fake "PostgreSQL ready" output (wait_for_postgres)
 #   exec N psql ...    -> psql directly against the service's isolated DB
 #   exec N pg_isready  -> pg_isready against the shared service (W51)
-#   rm [-f] N          -> DROP DB + DROP new roles since snapshot
+#   rm [-f] N          -> DROP DB + DROP new roles since snapshot; containers
+#                         created outside the shim also release the fixture
+#                         roles from the shared cluster (cluster-wide, not per DB)
 #   pull               -> no-op (service image is already running)
 #   tag                -> no-op
 #   image inspect      -> exit 0 (pretend image local; bypasses pre_pull_images)
@@ -36,6 +38,36 @@ _sanitize() {
 }
 
 _has_state() { [[ -f "$STATE/$1.db" ]]; }
+
+# Containers started with SKIP_DOCKER_SHIM=1 run on the real docker, but their
+# init creates the `anon`/`authenticated`/`service_role` fixtures in the CATALOG
+# of the job's shared cluster -- a role belongs to neither a database nor a
+# container. The owner's `docker rm` is the only point where nobody else is using
+# them, so the shim takes that rm over and undoes the global effect first.
+# Without it the role outlives its container and the next contract's
+# `CREATE ROLE anon` dies with `role "anon" already exists` (run 49680710644,
+# job 153028944451, step "Provar guard canonico de gamificacao").
+_REMOVER_ROLES_FIXTURE=(anon authenticated service_role)
+_remover_container_sem_estado() {
+  local cname="" arg
+  for arg in "$@"; do
+    [[ "$arg" == -* ]] && continue
+    cname="$arg"
+    break
+  done
+  [[ -n "$cname" ]] || return 0
+  # Never touch roles on behalf of a container that does not exist (already
+  # removed, wrong name). The `if !` matters: the shim runs under the contract's
+  # `set -e`, and a bare failing inspect would abort the owner's rm.
+  if ! "$DOCKER_REAL" container inspect "$cname" >/dev/null 2>&1; then
+    return 0
+  fi
+  local role
+  for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
+    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || true
+  done
+  return 0
+}
 
 # Banco pedido pelo teste. O default do container (`t`, `postgres` ou o próprio
 # banco isolado) continua mapeado para `$db`. Um banco auxiliar (ex.: `-d t3`
@@ -188,6 +220,10 @@ case "${1:-}" in
       esac
     done
     if [[ -z "$cname" ]] || ! _has_state "$cname"; then
+      # Container unknown to the shim: created with SKIP_DOCKER_SHIM=1, so the
+      # real docker owns it and its rm is the cue to release the cluster-wide
+      # fixture roles (see _remover_container_sem_estado).
+      _remover_container_sem_estado "${orig[@]}"
       exec "$DOCKER_REAL" rm "${orig[@]}"
     fi
     db="$(< "$STATE/$cname.db")"
