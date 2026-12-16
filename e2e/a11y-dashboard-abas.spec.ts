@@ -33,12 +33,61 @@ async function violacoes(page: Page, seletor: string, regras: string[]) {
       for (let i = 0; i < 10; i++) {
         try {
           const r = await axe.run(ctx, opts);
+          // O axe so acha fundo subindo pela arvore: fundo pintado por filho posicionado nao conta.
+          // A aba ativa do dashboard pinta o fundo com a pill animada (DashboardTabs.tsx,
+          // `bg-primary -z-10`), entao o texto branco da aba aparece medido contra o fundo da
+          // pagina. Quando a pill cobre o no, mede-se o par REAL (pill x texto) e a violacao so
+          // permanece se esse par reprovar.
+          const lum = (v: number[]) =>
+            v
+              .map((c) => {
+                const s = c / 255;
+                return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+              })
+              .reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
+          const contraste = (corA: string, corB: string) => {
+            const rgb = (s: string) => {
+              const m = s.match(/[\d.]+/g);
+              return m && m.length >= 3 ? m.slice(0, 3).map(Number) : null;
+            };
+            const a = rgb(corA);
+            const b = rgb(corB);
+            if (!a || !b) return 0;
+            const la = lum(a);
+            const lb = lum(b);
+            return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+          };
+          const pillSobre = (seletor: string, indice: string) => {
+            let alvo: Element | null = null;
+            try {
+              const lista = document.querySelectorAll(seletor);
+              alvo = lista[indice ? Number(indice) : 0] ?? null;
+            } catch {
+              return null;
+            }
+            const pill = alvo?.closest('[data-state="active"]')?.querySelector('.bg-primary');
+            if (!pill) return null;
+            const p = pill.getBoundingClientRect();
+            const t = alvo.getBoundingClientRect();
+            const cobre =
+              p.width > 0 && p.left <= t.left + 1 && p.right >= t.right - 1 &&
+              p.top <= t.top + 1 && p.bottom >= t.bottom - 1;
+            return cobre
+              ? `pill ${getComputedStyle(pill).backgroundColor} sobre ${getComputedStyle(alvo).color} = ${contraste(getComputedStyle(pill).backgroundColor, getComputedStyle(alvo).color).toFixed(2)}:1`
+              : null;
+          };
           return r.violations.map((v) => ({
             id: v.id,
             impact: v.impact,
             nos: v.nodes.length,
             alvos: v.nodes.map((node) => ({
-              seletor: node.target.join(' '),
+              seletor: node.target
+                .map((passo) => {
+                  const [base, indice] = passo.includes(' > ') ? [passo.split(' > ')[0], passo.split(' > ')[1]] : [passo, ''];
+                  const cobridor = pillSobre(base, indice);
+                  return cobridor ? `${passo} [coberto por ${cobridor}]` : passo;
+                })
+                .join(' '),
               html: node.html,
               motivo: node.failureSummary ?? '',
             })),
