@@ -121,7 +121,7 @@ partir do código e falha quando:
 | `sync-call-records` | D | `supabase/config.toml:90` |
 | `talkx-ai` | A | `src/hooks/talkx/useTalkxAi.ts:90` |
 | `talkx-data-jobs` | E | — sem chamador no repositório — |
-| `talkx-link` | A | `src/hooks/integrations/useTalkXLinks.ts:56` · `supabase/functions/talkx-send/index.ts:128` · `supabase/config.toml:75` |
+| `talkx-link` | A | `src/hooks/integrations/useTalkXLinks.ts:56` · `supabase/functions/talkx-send/index.ts:129` · `supabase/config.toml:75` |
 | `talkx-report` | E | — sem chamador no repositório — |
 | `talkx-scheduler` | E | — sem chamador no repositório — |
 | `talkx-send` | A | `src/hooks/integrations/useTalkX.ts:563` · `src/hooks/integrations/useTalkX.ts:579` · `src/hooks/integrations/useTalkX.ts:588` · `src/hooks/integrations/useTalkX.ts:597` · `src/hooks/integrations/useTalkXTemplates.ts:353` · `supabase/functions/talkx-scheduler/index.ts:346` · `supabase/migrations/20261001391230_talkx_engine_tick.sql:60` |
