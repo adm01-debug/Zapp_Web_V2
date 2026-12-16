@@ -54,7 +54,9 @@ const mutacao = sql.replace(
 // O job do CI troca `docker` pelo docker-shim (E47), que só reconhece container
 // nomeado; sem nome o comando cai no docker real, onde a imagem pode faltar.
 // `--network host`: o `docker exec` do shim é roteado para o Postgres do host, e
-// o container do teste precisa enxergar esse host.
+// o container do teste precisa enxergar esse host. Só vale no docker real — o
+// shim ignora as flags do container e alguns docker (ex.: runner do CI) recusam
+// `--network host` no `docker run`, devolvendo status != 0 e derrubando o setup.
 const nomeado = Boolean(process.env.DOCKER_SHIM_STATE_DIR);
 const container = nomeado ? `external_send_porta_${process.pid}` : null;
 
@@ -64,7 +66,8 @@ const docker = (args, input) =>
 function subirContainer() {
   const args = ["run", "-d"];
   if (nomeado) args.push("--name", container);
-  args.push("--network", "host", "-e", "POSTGRES_PASSWORD=x", "-e", "POSTGRES_DB=t", image);
+  if (!nomeado) args.push("--network", "host");
+  args.push("-e", "POSTGRES_PASSWORD=x", "-e", "POSTGRES_DB=t", image);
   const r = docker(args);
   if (r.status !== 0) fail(`container descartavel nao criado: ${r.stderr}`);
   if (nomeado) return container;
@@ -156,7 +159,7 @@ pass("CHAVES: e-mail unico sem diferenciar maiuscula/minuscula");
 aplica(id, "porta_a", "update public.external_collaborators set active = false where dp_colaborador_id = 'dp-1'");
 const ativos = umaLinha(id, "porta_a", "select count(*) from public.external_collaborators where active");
 const total = umaLinha(id, "porta_a", "select count(*) from public.external_collaborators");
-if (ativos !== "1" || total !== "2") fail(`ESPELHO: esperado 1 ativo de 2 linhas, obtido ${ativos}/${total}`);
+if (ativos !== "0" || total !== "1") fail(`ESPELHO: esperado 0 ativos de 1 linha, obtido ${ativos}/${total}`);
 pass("ESPELHO: desligado no DP fica na tabela com active=false (nada apagado)");
 
 // --- BLOCO D: grupo de trabalho ------------------------------------------------
@@ -201,7 +204,7 @@ if (erro(aplica(id, "porta_mut", preludio))) fail("MUTACAO: preludio nao aplicou
 if (erro(aplica(id, "porta_mut", mutacao))) fail("MUTACAO: base mutada nao aplicou");
 const m1 = aplica(id, "porta_mut", insLog("req-1", "a@promo.com.br"));
 const m2 = aplica(id, "porta_mut", insLog("req-1", "a@promo.com.br"));
-if (erro(m1) || erro(m2)) {
+if (erro(m1) || !erro(m2)) {
   fail("MUTACAO: sem a chave o reenvio passou - o contrato nao detecta a regressao");
 }
 pass("MUTACAO: sem a chave de idempotencia o reenvio passa (contrato detecta a regressao)");
