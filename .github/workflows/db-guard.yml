@@ -219,6 +219,16 @@ jobs:
       - name: Validar subscriptions contra a publicacao Realtime
         run: node scripts/db-audit/check-realtime-subscriptions.mjs
 
+      # Os contratos abaixo rodam no cluster compartilhado do docker-shim e
+      # passam a imagem do CI (com digest) adiante. Sem isso o runner so tem o
+      # digest, a tag pura `postgres:17-alpine` nao existe localmente e todo
+      # `docker run` da tag pura vai ao Docker Hub anonimo buscar a imagem --
+      # onde o IP do runner bate em toomanyrequests/unauthorized.
+      - name: Preparar imagem base do PostgreSQL (digest + alias de tag)
+        run: |
+          docker pull "$POSTGRES_TEST_IMAGE"
+          docker tag "$POSTGRES_TEST_IMAGE" postgres:17-alpine
+
       - name: Testar comparadores de catalogo, manifesto e migrations
         run: |
           testes_db=()
