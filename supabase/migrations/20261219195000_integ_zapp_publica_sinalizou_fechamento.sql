@@ -83,11 +83,14 @@ begin
       'recebido_em',  now(),
       'canal',        'whatsapp'
     ),
+    -- `singu_contato_id` NAO vai: `contacts` nao tem vinculo com o Singu (nenhuma
+    -- coluna singu_* na tabela), entao preencher com new.id::text declarava o id do
+    -- Zapp como id do Singu e o Champions casaria o contato errado. O campo e
+    -- opcional no contrato: ausente = o consumidor casa pelo telefone da conversa.
     jsonb_build_object(
       'zapp_mensagem_id',  v_chave,
       'zapp_conversa_id',  new.id::text,
-      'zapp_conexao_id',   'zapp',
-      'singu_contato_id',  new.id::text
+      'zapp_conexao_id',   'zapp'
     ),
     -- Chave por ENCERRAMENTO, nao por contato: encerrar ? reabrir ? encerrar de novo e
     -- um sinal novo. clock_timestamp() e o relogio da transacao em curso; agora
