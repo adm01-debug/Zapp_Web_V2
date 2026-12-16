@@ -359,7 +359,10 @@ case "${1:-}" in
       # quando nenhum container do shim está usando-as.
       "$DOCKER_REAL" rm "${orig[@]}"
       status=$?
-      _liberar_roles_do_docker_real "${orig[@]}"
+      # Sem estado do shim não há fixture do shim a liberar: derrubar `anon`/
+      # `authenticated`/`service_role` aqui limparia roles que o próximo contrato
+      # (ou outra suíte) já recriou -- foi o que reprovou
+      # `db-guard-confiabilidade.unit.mjs` ("cleanup chamado novamente").
       exit "$status"
     fi
     db="$(< "$STATE/$cname.db")"
