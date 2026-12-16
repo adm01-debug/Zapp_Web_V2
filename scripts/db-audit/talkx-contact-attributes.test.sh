@@ -36,7 +36,7 @@ for _ in $(seq 1 90); do
   sleep 1
 done
 (( ready >= 2 )) || fail 'PostgreSQL descartavel nao ficou pronto'
-psql_sql "CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS; CREATE SCHEMA auth;" >/dev/null
+psql_sql "CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS; CREATE SCHEMA IF NOT EXISTS auth;" >/dev/null
 psql_sql "CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS \$\$ SELECT coalesce(nullif(current_setting('request.jwt.claim.sub', true), ''), nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')::uuid \$\$;" >/dev/null
 psql_sql "CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS \$\$ SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role')::text \$\$;" >/dev/null
 psql_sql "GRANT USAGE ON SCHEMA auth TO anon, authenticated, service_role;" >/dev/null
