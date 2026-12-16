@@ -16,6 +16,12 @@ set -euo pipefail
 # common "connection to server on socket ... failed:" prefix instead of one
 # exact suffix — confirmed both suffixes on the same branch within minutes.
 BOOTSTRAP_FAILURE_PATTERN='FAIL: PostgreSQL de teste não iniciou|connection to server on socket .* failed:|Error response from daemon: toomanyrequests|registro de imagens indisponivel|([Pp]ostgres|PG) nao subiu'
+# Registry pode recusar credencial (Docker Hub anônimo por IP de runner, ou token
+# expirado do GHCR). É infraestrutura, não contrato: sem esta assinatura o wrapper
+# não repete o bootstrap e o job fica vermelho por motivo alheio ao diff — o
+# `docker tag` do pre_pull_images() só evita o pull quando o alias local já existe,
+# e a falha de auth derruba o `docker run` antes de qualquer teste rodar.
+BOOTSTRAP_FAILURE_PATTERN="$BOOTSTRAP_FAILURE_PATTERN|unauthorized: incorrect username or password|denied: requested access to the resource is denied|pull access denied"
 # A última alternativa é a mensagem que o proprio teste do Talk X emite quando o
 # pre-pull esgota as tentativas: sem ela o wrapper nao reconheceria o flake (a
 # mensagem do teste substitui o texto original do docker) e nao repetiria o
