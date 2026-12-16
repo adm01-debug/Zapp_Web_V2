@@ -54,10 +54,19 @@ _marcar_liberado() {
 # `anon`/`authenticated`/`service_role` do cluster pertencem a ele e o `rm` de um
 # container real (criado com SKIP_DOCKER_SHIM=1) não pode derrubá-las: o contrato
 # seguinte ainda as usa dentro do mesmo job.
+_container_do_shim_existe() {
+  # Um state file sobrevive ao container (o `--rm` do docker o remove antes de
+  # qualquer `docker rm` chegar ao shim). Contar state como "container vivo"
+  # trava a liberação das roles para sempre e o proximo contrato morre no
+  # `CREATE ROLE anon` (run 16823, step "Provar guard canonico de gamificacao").
+  "$DOCKER_REAL" container inspect "$1" >/dev/null 2>&1
+}
+
 _shim_tem_container_ativo() {
   local f
   for f in "$STATE"/*.db; do
-    [[ -e "$f" ]] && return 0
+    [[ -e "$f" ]] || continue
+    _container_do_shim_existe "$(basename "$f" .db)" && return 0
   done
   return 1
 }
@@ -68,9 +77,26 @@ _outro_container_ativo() {
   for f in "$STATE"/*.db; do
     [[ -e "$f" ]] || continue
     [[ "$(basename "$f" .db)" == "$cname" ]] && continue
-    return 0
+    _container_do_shim_existe "$(basename "$f" .db)" && return 0
   done
   return 1
+}
+
+# Devolve o cluster ao estado do baseline (tirado antes do primeiro container do
+# shim). Só roda com o shim vazio: com outro container vivo, as roles pertencem a
+# ele.
+_reconciliar_roles_com_baseline() {
+  local cur baseline role
+  [[ -f "$STATE/.baseline.roles" ]] || return 0
+  cur="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)" || return 0
+  baseline="$(cat -- "$STATE/.baseline.roles" 2>/dev/null)" || return 0
+  [[ "$cur" == "$baseline" ]] && return 0
+  while IFS= read -r role; do
+    [[ -z "$role" ]] && continue
+    [[ "$role" == pg_* ]] && continue  # roles built-in do PostgreSQL
+    [[ "$role" == "postgres" ]] && continue  # superusuario padrao
+    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\";" > /dev/null 2>&1 || true
+  done < <(comm -23 <(printf '%s\n' "$cur" | sort) <(printf '%s\n' "$baseline" | sort))
 }
 
 # `docker rm` de um container que o shim não conhece (criado com
@@ -163,6 +189,9 @@ case "${1:-}" in
         printf 'docker-shim: falha ao capturar baseline de roles; criação abortada\n' >&2
         exit 1
       fi
+    fi
+    if ! _outro_container_ativo "$cname"; then
+      _reconciliar_roles_com_baseline
     fi
     if ! roles_before="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
       printf 'docker-shim: falha ao capturar snapshot de roles; criação abortada\n' >&2
