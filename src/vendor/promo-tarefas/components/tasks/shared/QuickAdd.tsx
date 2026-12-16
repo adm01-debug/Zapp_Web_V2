@@ -352,7 +352,7 @@ export const QuickAdd = forwardRef<HTMLInputElement, Props>(function QuickAdd(
             placeholder={placeholder ?? 'Capturar uma tarefa…'}
             title="Atalhos: Ctrl+1 Hoje · Ctrl+2 Amanhã · Ctrl+3 Próx. semana · Ctrl+L Lembrete · Ctrl+@ Contato"
             aria-label="Adicionar tarefa"
-            className="flex-1 bg-transparent text-[15px] text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary/40 rounded-sm"
+            className="flex-1 bg-transparent text-[15px] text-foreground placeholder:text-muted-foreground outline-none"
             disabled={loading}
             onFocus={() => setFocoNaCaptura(true)}
           />
