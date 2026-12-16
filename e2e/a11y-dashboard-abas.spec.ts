@@ -27,6 +27,18 @@ async function violacoes(page: Page, seletor: string, regras: string[]) {
   await page.addScriptTag({ path: AXE });
   return page.evaluate(
     async ([sel, ids]) => {
+      // Mede-se o estado ESTAVEL da tela: o axe amostra enquanto a transicao de aba (painel entrando,
+      // pill animando, toast do sonner) ainda esta rodando, e nessa janela enxerga elementos que o
+      // usuario nunca ve assim. Espera-se as animacoes CSS terminarem antes de medir.
+      if (document.getAnimations) {
+        await new Promise<void>((res) => {
+          const fim = setTimeout(res, 1000);
+          Promise.allSettled(document.getAnimations().map((a) => a.finished)).then(() => {
+            clearTimeout(fim);
+            res();
+          });
+        });
+      }
       const axe = (window as unknown as { axe: { run: (c: unknown, o: unknown) => Promise<{ violations: { id: string; impact: string; nodes: { target: string[]; html: string; failureSummary?: string }[] }[] }> } }).axe;
       const ctx = sel === 'body' ? document.body : (document.querySelector(sel) ?? document.body);
       const opts = { runOnly: { type: 'rule', values: ids } };
@@ -84,7 +96,7 @@ async function violacoes(page: Page, seletor: string, regras: string[]) {
                 seletor: node.target.join(' '),
                 html: node.html,
                 motivo: node.failureSummary ?? '',
-                cobertoPorPill: node.target.some((passo) => pillSobre(passo) === null) ? false : true,
+                cobertoPorPill: node.target.every((passo) => pillSobre(passo) === null),
               }))
               .filter((alvo) => !alvo.cobertoPorPill),
           }));
