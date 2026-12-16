@@ -280,12 +280,8 @@ export function criarHandlerRecebedor(opts: {
 // Sobre o supabase-js do sistema (service_role, só na edge)
 // -----------------------------------------------------------------------------
 export interface ClienteRpcEventos {
-<<<<<<< HEAD
-  rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: unknown; error: unknown }>;
-=======
   // deno-lint-ignore no-explicit-any
   rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: any; error: any }>;
->>>>>>> origin/main
 }
 
 export function criarFilaSupabase(cliente: ClienteRpcEventos): FilaDeSaida {

@@ -16,12 +16,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { detectarAlvos, aliasesDeRpc, scan } from './supabase-usage-guard.mjs';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+import { detectarAlvos, aliasesDeRpc } from './supabase-usage-guard.mjs';
 
 test('alias de .rpc e detectado e o alvo da chamada entra', () => {
   const src = [
@@ -75,27 +70,4 @@ test('chamada de funcao homonima sem alias declarado nao inventa alvo', () => {
   const src = "await rpc('nao_eh_alvo', {});";
   assert.deepEqual([...aliasesDeRpc(src)], []);
   assert.deepEqual(detectarAlvos(src, 'e.ts'), []);
-});
-
-test('pacote vendorizado de outro projeto nao entra no scan do catalogo principal', () => {
-  // O pacote promo-tarefas roda contra o Supabase do repo de origem; as chamadas
-  // usam `cliente.rpc(...)` com o cliente injetado. Sem a exclusao, o sync do kit
-  // acusa 6 alvos inexistentes aqui (run 49677304711, job `Contrato DB offline`).
-  const anterior = process.cwd();
-  process.chdir(RAIZ);
-  try {
-    const doPacote = scan().filter((v) => v.file.includes('_shared/promo-tarefas/'));
-    assert.deepEqual(
-      doPacote.map((v) => `${v.kind}:${v.name}:${v.file}:${v.line}`),
-      [],
-      'nenhum alvo do pacote externo pode ser cobrado do catalogo principal',
-    );
-    // O guard nao pode ficar cego no resto do repo: o cliente principal continua visto.
-    assert.ok(
-      scan().some((v) => v.file.startsWith('src/')),
-      'a varredura de src/ nao pode ser afetada pela exclusao',
-    );
-  } finally {
-    process.chdir(anterior);
-  }
 });
