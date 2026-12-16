@@ -73,9 +73,16 @@ done
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
 CREATE SCHEMA auth;
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+-- Role vive no catalogo do cluster, nao no banco do container: `docker rm` nao a
+-- leva embora. O passo anterior cria as mesmas tres (external-projects-cadastro)
+-- e a reaplicacao da migration do ecossistema tambem, entao aqui a criacao e
+-- condicional -- senao `CREATE ROLE anon` morre com `role "anon" already exists`
+-- (run 49907892086, step "Provar guard canônico de gamificação").
+DO $roles$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF;
+END $roles$;
 GRANT USAGE ON SCHEMA public, auth TO anon, authenticated, service_role;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated, service_role;
 
