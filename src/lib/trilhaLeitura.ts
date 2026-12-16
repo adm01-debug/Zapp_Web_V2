@@ -1,6 +1,13 @@
 import { supabase } from '@/integrations/supabase/client';
 
 /**
+ * RPC criada pela migration de ZAPP-11 e ainda fora de `types.ts` (gerado).
+ * Mesmo padrao de `supabaseHelpers.fromTable`: cliente dinamico sem `any` solto.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type DynamicClient = { rpc: (fn: string, args: Record<string, unknown>) => any };
+
+/**
  * ZAPP-11 — limiar de leitura em lote, espelho de `public.zapp_bulk_read_limite()`.
  * Leitura acima disso entra em `rls_leituras_bulk` via `registrar_leitura_em_lote`.
  */
@@ -27,7 +34,7 @@ export async function registrarLeituraEmLote(
     linhas = ZAPP_BULK_READ_HARD_CAP;
   }
   try {
-    const { data, error } = await supabase.rpc('registrar_leitura_em_lote', {
+    const { data, error } = await (supabase as unknown as DynamicClient).rpc('registrar_leitura_em_lote', {
       p_tabela: tabela,
       p_linhas: linhas,
       p_origem: 'rest',
