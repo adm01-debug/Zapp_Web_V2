@@ -35,6 +35,7 @@ if [[ "${1:-}" == "container" && "${2:-}" == "inspect" ]]; then
   case "${*: -1}" in
     missing_container) exit 1 ;;
     killed_container) printf 'true\n'; exit 0 ;;   # docker kill nao remove o container
+    running_container) printf 'true\n'; exit 0 ;;
     *) printf 'false\n'; exit 0 ;;
   esac
 fi
@@ -143,18 +144,18 @@ grep -q "rm -f real_skip_container" "$TMPDIR_TEST/docker.log" \
   && ok "rm de container inexistente: nao mexe em roles" \
   || fail "rm de container inexistente: mexeu em roles"
 
-# Container apenas parado (container kill, nao removido): as roles continuam em
-# uso por ele. Dropar aqui derrubaria o proximo contrato com
-# `role "anon" already exists` (run 49694907299, step do secdef-guard).
+# Container apenas parado (container kill, nao removido) com `rm -f`: o dono
+# remove o container, entao a limpeza das roles ali e o caso esperado -- o que
+# nao pode acontecer e `docker kill` sozinho (teste abaixo).
 >"$TMPDIR_TEST/psql.log"
 "$SHIM" rm -f killed_container 2>/dev/null || true
-[[ ! -s "$TMPDIR_TEST/psql.log" ]] \
-  && ok "rm de container ainda existente: nao mexe em roles" \
-  || fail "rm de container ainda existente: mexeu em roles"
+grep -q 'DROP ROLE IF EXISTS "anon"' "$TMPDIR_TEST/psql.log" \
+  && ok "rm -f de container existente: limpa as roles (o container sai do cluster)" \
+  || fail "rm -f de container existente: nao limpou as roles"
 
 # `docker rm` sem -f num container rodando nao remove nada: as roles ficam.
 >"$TMPDIR_TEST/psql.log"
-"$SHIM" rm killed_container 2>/dev/null || true
+"$SHIM" rm running_container 2>/dev/null || true
 [[ ! -s "$TMPDIR_TEST/psql.log" ]] \
   && ok "rm sem -f de container rodando: nao mexe em roles" \
   || fail "rm sem -f de container rodando: mexeu em roles"
