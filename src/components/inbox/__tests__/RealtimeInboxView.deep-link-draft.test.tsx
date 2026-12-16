@@ -92,6 +92,7 @@ vi.mock('../ChatPanel', () => ({
 import { RealtimeInboxView } from '../RealtimeInboxView';
 // Caminho de produção, de propósito não substituído.
 import { openContactChat } from '@/lib/openContactChat';
+import { limparRascunhoExterno } from '@/lib/rascunhoExterno';
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 const CONTATO = '11111111-1111-1111-1111-111111111111';
@@ -136,6 +137,7 @@ function rascunhoNoPainel(): string | null {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  limparRascunhoExterno();
   mocks.inbox = baseInbox();
   (window as unknown as { __pendingOpenContactChat?: unknown }).__pendingOpenContactChat = undefined;
 });

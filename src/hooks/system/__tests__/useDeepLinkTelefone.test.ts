@@ -85,7 +85,7 @@ describe('useDeepLinkTelefone — contato encontrado', () => {
     irPara('?view=inbox&telefone=11987654321');
     renderHook(() => useDeepLinkTelefone());
     // Não abre a conversa do contato de sufixo: trata como telefone sem contato.
-    await waitFor(() => expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', { rascunho: null }));
+    await waitFor(() => expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', null));
     await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-novo', { rascunho: null }));
     expect(openContactChat).not.toHaveBeenCalledWith('c-outro', expect.anything());
   });
@@ -97,7 +97,7 @@ describe('useDeepLinkTelefone — contato ausente ou falha', () => {
     irPara('?view=inbox&telefone=11987654321');
     renderHook(() => useDeepLinkTelefone());
     await waitFor(() => expect(openContactChat).toHaveBeenCalledWith('c-novo', { rascunho: null }));
-    expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', { rascunho: null });
+    expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', null);
     expect(toastMock.success).toHaveBeenCalledWith('Contato criado para este telefone.');
   });
 
@@ -190,14 +190,14 @@ describe('useDeepLinkTelefone — criação do contato', () => {
     irPara('?view=inbox&telefone=11987654321&nome=Fornecedor%20Alfa&origem=supply');
     renderHook(() => useDeepLinkTelefone());
     await waitFor(() =>
-      expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', { rascunho: 'Fornecedor Alfa' }),
+      expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', 'Fornecedor Alfa'),
     );
   });
 
   it('nome só com espaços vale como ausente', async () => {
     irPara('?view=inbox&telefone=11987654321&nome=%20%20');
     renderHook(() => useDeepLinkTelefone());
-    await waitFor(() => expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', { rascunho: null }));
+    await waitFor(() => expect(criarContatoDoDeepLink).toHaveBeenCalledWith('5511987654321', null));
   });
 
   it('leva o texto do link para a conversa do contato criado', async () => {
