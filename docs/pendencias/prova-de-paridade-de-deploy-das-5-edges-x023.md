@@ -1,6 +1,6 @@
 # X023 — Prova de paridade de deploy das 5 edges
 
-- **Estado**: ✅ IMPLEMENTADO
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.3 Talk X — Fase 2 · Motor seguro (X010–X023: 11 concluídos, 3 pendentes)
 
@@ -78,3 +78,10 @@ apareça já no preflight e não só em produção. Testes do diretório: `manif
 
 O item fica concluído no que é engenharia: a prova existe e passa no que depende do repositório.
 A criação dos 3 secrets é operação de segredo em produção (regra 8) e foi escalada ao dono.
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO
