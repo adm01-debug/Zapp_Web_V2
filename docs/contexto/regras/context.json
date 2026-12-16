@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "16a818c87a8cc2c8b40ec0fdaa0d653c683248f0",
+  "sha": "e15b81e275823f1b90a4a13ec845b306964823b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-16 13:08 UTC",
+  "generated_at": "2026-12-16 14:03 UTC",
   "files_total": 15363,
   "code_files": 8826,
   "code_lines": 1344491
  },
  "version": "1.3.2",
- "facts_hash": "9740de61fbee65c2",
+ "facts_hash": "62f867d136be5b07",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -20046,427 +20046,6 @@
     "comment": "",
     "origin": "migration"
    },
-   "evento_destinos": {
-    "columns": [
-     {
-      "name": "nome",
-      "type": "text primary key",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "url",
-      "type": "text not null check (url ~ '^https?://')",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "tipos",
-      "type": "text[] not null default '{}'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "segredo_env",
-      "type": "text not null check (segredo_env ~ '^PROMO_EVENTOS_[A-Z0-9_]+$')",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "nome_chave",
-      "type": "text not null default 'ativa' check (nome_chave ~ '^[a-z][a-z0-9_]*$')",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "ativo",
-      "type": "boolean not null default true",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "max_tentativas",
-      "type": "int not null check (max_tentativas between 1 and 20) set default 7",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "criado_em",
-      "type": "timestamptz not null default now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "outbox": {
-    "columns": [
-     {
-      "name": "evento_id",
-      "type": "uuid primary key default gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "tipo",
-      "type": "text not null check (tipo ~ '^[a-z0-9_]+(\\.[a-z0-9_]+)+$')",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "versao",
-      "type": "int not null default 1",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "origem",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "ocorrido_em",
-      "type": "timestamptz not null default now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "ids",
-      "type": "jsonb not null default '{}'::jsonb check (jsonb_typeof(ids) = 'object')",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "dados",
-      "type": "jsonb not null default '{}'::jsonb check (jsonb_typeof(dados) = 'object')",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "chave_unica",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "outbox_entregas": {
-    "columns": [
-     {
-      "name": "evento_id",
-      "type": "uuid not null references public.outbox(evento_id)",
-      "fk": "outbox.evento_id",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "destino",
-      "type": "text not null references public.evento_destinos(nome)",
-      "fk": "evento_destinos.nome",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "status",
-      "type": "text not null default 'pendente' check (status in ('pendente', 'enviando', 'erro', 'entregue', 'morto'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "tentativas",
-      "type": "int not null default 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "proxima_tentativa_em",
-      "type": "timestamptz not null default now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "reservado_em",
-      "type": "timestamptz",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "ultimo_erro",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "entregue_em",
-      "type": "timestamptz",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     }
-    ],
-    "constraints": [
-     "primary key (evento_id, destino)"
-    ],
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "evento_inbox": {
-    "columns": [
-     {
-      "name": "evento_id",
-      "type": "uuid primary key",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "tipo",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "origem",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "ocorrido_em",
-      "type": "timestamptz",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "ids",
-      "type": "jsonb not null default '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "dados",
-      "type": "jsonb not null default '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "recebido_em",
-      "type": "timestamptz not null default now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "processado_em",
-      "type": "timestamptz",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "evento_publicacao_falha": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "bigserial primary key",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "evento_id",
-      "type": "uuid",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "tipo",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "chave_negocio",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "origem",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "motivo",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "criado_em",
-      "type": "timestamptz not null default now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "versao",
-      "type": "int",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "pode_fechar_sinais": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "uuid primary key default gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-     },
-     {
-      "name": "external_id",
-      "type": "text not null unique",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-     },
-     {
-      "name": "mensagem_id",
-      "type": "uuid",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-     },
-     {
-      "name": "conversa_id",
-      "type": "uuid",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-     },
-     {
-      "name": "telefone",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-     },
-     {
-      "name": "connection_id",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-     },
-     {
-      "name": "gatilho",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-     },
-     {
-      "name": "texto",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-     },
-     {
-      "name": "status",
-      "type": "text not null check (status in ('publicado', 'sem_destino', 'falhou'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-     },
-     {
-      "name": "evento_id",
-      "type": "uuid",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-     },
-     {
-      "name": "motivo",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-     },
-     {
-      "name": "recebido_em",
-      "type": "timestamptz",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-     },
-     {
-      "name": "criado_em",
-      "type": "timestamptz not null default now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql",
-    "comment": "",
-    "origin": "migration"
-   },
    "external_projects": {
     "columns": [
      {
@@ -22636,6 +22215,427 @@
     ],
     "constraints": [],
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "evento_destinos": {
+    "columns": [
+     {
+      "name": "nome",
+      "type": "text primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "url",
+      "type": "text not null check (url ~ '^https?://')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "tipos",
+      "type": "text[] not null default '{}'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "segredo_env",
+      "type": "text not null check (segredo_env ~ '^PROMO_EVENTOS_[A-Z0-9_]+$')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "nome_chave",
+      "type": "text not null default 'ativa' check (nome_chave ~ '^[a-z][a-z0-9_]*$')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "ativo",
+      "type": "boolean not null default true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "max_tentativas",
+      "type": "int not null check (max_tentativas between 1 and 20) set default 7",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "outbox": {
+    "columns": [
+     {
+      "name": "evento_id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "tipo",
+      "type": "text not null check (tipo ~ '^[a-z0-9_]+(\\.[a-z0-9_]+)+$')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "versao",
+      "type": "int not null default 1",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "origem",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "ocorrido_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "ids",
+      "type": "jsonb not null default '{}'::jsonb check (jsonb_typeof(ids) = 'object')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "dados",
+      "type": "jsonb not null default '{}'::jsonb check (jsonb_typeof(dados) = 'object')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "chave_unica",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "outbox_entregas": {
+    "columns": [
+     {
+      "name": "evento_id",
+      "type": "uuid not null references public.outbox(evento_id)",
+      "fk": "outbox.evento_id",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "destino",
+      "type": "text not null references public.evento_destinos(nome)",
+      "fk": "evento_destinos.nome",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "status",
+      "type": "text not null default 'pendente' check (status in ('pendente', 'enviando', 'erro', 'entregue', 'morto'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "tentativas",
+      "type": "int not null default 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "proxima_tentativa_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "reservado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "ultimo_erro",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "entregue_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     }
+    ],
+    "constraints": [
+     "primary key (evento_id, destino)"
+    ],
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "evento_inbox": {
+    "columns": [
+     {
+      "name": "evento_id",
+      "type": "uuid primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "tipo",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "origem",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "ocorrido_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "ids",
+      "type": "jsonb not null default '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "dados",
+      "type": "jsonb not null default '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "recebido_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "processado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "evento_publicacao_falha": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "bigserial primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "evento_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "tipo",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "chave_negocio",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "origem",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "versao",
+      "type": "int",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "pode_fechar_sinais": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+     },
+     {
+      "name": "external_id",
+      "type": "text not null unique",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+     },
+     {
+      "name": "mensagem_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+     },
+     {
+      "name": "conversa_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+     },
+     {
+      "name": "telefone",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+     },
+     {
+      "name": "connection_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+     },
+     {
+      "name": "gatilho",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+     },
+     {
+      "name": "texto",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+     },
+     {
+      "name": "status",
+      "type": "text not null check (status in ('publicado', 'sem_destino', 'falhou'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+     },
+     {
+      "name": "evento_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+     },
+     {
+      "name": "recebido_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -31379,15 +31379,6 @@
     "src": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql"
    },
    {
-    "name": "evento_inbox_colaborador",
-    "when": "AFTER INSERT",
-    "table": "evento_inbox",
-    "function": "evento_inbox_efeito_colaborador",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
     "name": "trg_cliente_respondeu_outbox",
     "when": "AFTER INSERT",
     "table": "messages",
@@ -31395,6 +31386,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "name": "evento_inbox_colaborador",
+    "when": "AFTER INSERT",
+    "table": "evento_inbox",
+    "function": "evento_inbox_efeito_colaborador",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
    },
    {
     "name": "tarefas_antes_de_gravar",
@@ -42461,160 +42461,6 @@
     ],
     "tables": []
    },
-   "eventos_reservar_lote": {
-    "args": "p_limite int default 25",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v jsonb; begin with vez as ( select e.evento_id, e.destino from public.outbox_entregas e join public.evento_destinos d on d.nome = e.destino and d.ativo where (e.status in ('pendente', 'erro') and e.proxima_tentativa_em <= now()) or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes') order by e.proxima_tentativa_em limit greatest(coalesce(p_limite, 25), 1) for update of e skip locked ), reservadas as ( update public.outbox_entregas e set status = 'enviando', tentativas = e.tentativas + 1, reservado_em = now() from vez where e.evento_id = vez.evento_id and e.destino = vez.destino returning e.evento_id, e.destino, e.tentativas ) select coalesce(jsonb_agg(jsonb_bui …",
-    "raises": [],
-    "tables": [
-     "evento_destinos",
-     "of",
-     "outbox",
-     "outbox_entregas",
-     "reservadas",
-     "v",
-     "vez"
-    ]
-   },
-   "eventos_finalizar": {
-    "args": "p_evento_id uuid, p_destino text, p_ok boolean, p_erro text default null",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_status text; begin update public.outbox_entregas e set status = case when p_ok then 'entregue' when e.tentativas >= d.max_tentativas then 'morto' else 'erro' end, entregue_em = case when p_ok then now() else e.entregue_em end, ultimo_erro = case when p_ok then null else left(coalesce(p_erro, 'desconhecido'), 1000) end, proxima_tentativa_em = case when p_ok or e.tentativas >= d.max_tentativas then e.proxima_tentativa_em else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end, reservado_em = null from public.evento_destinos d where d.nome = e.destino and e.evento_id = p_evento_id and e.destino = p_destino and e.status = 'enviando' returning e.st …",
-    "raises": [],
-    "tables": [
-     "evento_destinos",
-     "outbox_entregas",
-     "v_status"
-    ]
-   },
-   "eventos_receber": {
-    "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
-    "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "begin insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados) values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb)) on conflict (evento_id) do nothing; return found; end;",
-    "raises": [],
-    "tables": [
-     "evento_inbox"
-    ]
-   },
-   "eventos_reenfileirar": {
-    "args": "p_evento_id uuid, p_destino text default null",
-    "returns": "int",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_n int; begin update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null where e.evento_id = p_evento_id and (p_destino is null or e.destino = p_destino) and e.status in ('erro', 'morto'); get diagnostics v_n = row_count; return v_n; end;",
-    "raises": [],
-    "tables": [
-     "outbox_entregas"
-    ]
-   },
-   "eventos_reprocessar_entrada": {
-    "args": "p_evento_id uuid",
-    "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "begin update public.evento_inbox i set processado_em = null where i.evento_id = p_evento_id and i.processado_em is not null; return found; end;",
-    "raises": [],
-    "tables": [
-     "evento_inbox"
-    ]
-   },
-   "eventos_reenviar_janela": {
-    "args": "p_destino text, p_de timestamptz, p_ate timestamptz",
-    "returns": "int",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_n int; begin if p_destino is null or p_de is null or p_ate is null or p_de > p_ate then raise exception 'janela_invalida' using errcode = '22023'; end if; update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null, entregue_em = null, ultimo_erro = 'reenvio_janela' where e.destino = p_destino and e.status = 'entregue' and e.entregue_em >= p_de and e.entregue_em <= p_ate; get diagnostics v_n = row_count; return v_n; end;",
-    "raises": [
-     "janela_invalida"
-    ],
-    "tables": [
-     "outbox_entregas"
-    ]
-   },
-   "eventos_republicar_sem_destino": {
-    "args": "p_tipo text default null, p_limite int default 500",
-    "returns": "int",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare r record; v_id uuid; v_n int := 0; begin if p_limite is null or p_limite < 1 then raise exception 'limite_invalido' using errcode = '22023'; end if; for r in select f.id, f.tipo, f.origem, f.dados, f.ids, f.chave_negocio, f.versao from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null and f.dados is not null and (p_tipo is null or f.tipo = p_tipo) and exists (select 1 from public.evento_destinos d where d.ativo and (f.tipo = any (d.tipos) or '*' = any (d.tipos))) order by f.id limit p_limite for update of f skip locked loop v_id := public.eventos_publicar(r.tipo, r.origem, r.dados, r.ids, r.chave_negocio, coalesce(r.versao, 1)); if v_id is n …",
-    "raises": [
-     "limite_invalido"
-    ],
-    "tables": [
-     "evento_destinos",
-     "evento_publicacao_falha",
-     "of"
-    ]
-   },
-   "external_sync_colaborador": {
-    "args": "p_dp_colaborador_id text, p_email text, p_full_name text, p_phone_e164 text, p_active boolean",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_fone text; begin if p_dp_colaborador_id is null or length(btrim(p_dp_colaborador_id)) = 0 then return; end if; if p_email is null or length(btrim(p_email)) = 0 then return; end if; if to_regclass('public.external_collaborators') is null then return; end if; v_fone := nullif(regexp_replace(coalesce(p_phone_e164, ''), '[^0-9]', '', 'g'), ''); if v_fone is not null and length(v_fone) in (10, 11) then v_fone := '55' || v_fone; end if; if v_fone is not null and v_fone !~ '^[0-9]{12,15}$' then v_fone := null; end if; begin insert into public.external_collaborators as c (dp_colaborador_id, email, full_name, phone_e164, active, source, synced_at, updated_at) values (btrim(p_dp_colaborador_ …",
-    "raises": [],
-    "tables": [
-     "external_collaborators",
-     "set"
-    ]
-   },
-   "eventos_aplicar_efeito_colaborador": {
-    "args": "p_tipo text, p_ids jsonb, p_dados jsonb",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_ids jsonb := coalesce(p_ids, '{}'::jsonb); v_dados jsonb := coalesce(p_dados, '{}'::jsonb); v_dp text; v_email text; v_nome text; v_fone text; begin if p_tipo not in ('colaborador.criado', 'colaborador.atualizado', 'colaborador.desligado') then return; end if; v_dp := nullif(btrim(coalesce(v_ids ->> 'dp_colaborador_id', v_dados ->> 'colaborador_id', '')), ''); v_email := nullif(btrim(coalesce(v_dados ->> 'email_corporativo', '')), ''); if v_dp is null or v_email is null then return; end if; v_nome := coalesce( nullif(btrim(coalesce(v_dados ->> 'nome_social', '')), ''), nullif(btrim(coalesce(v_dados ->> 'nome', '')), '') ); v_fone := coalesce( v_dados ->> 'telefone', v_dados ->> 'ph …",
-    "raises": [],
-    "tables": []
-   },
-   "evento_inbox_efeito_colaborador": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "begin begin perform public.eventos_aplicar_efeito_colaborador(new.tipo, new.ids, new.dados); exception when others then raise warning 'evento_inbox_efeito_colaborador: % falhou para %: %', new.tipo, new.evento_id, sqlerrm; end; return new; end;",
-    "raises": [],
-    "tables": []
-   },
-   "eventos_reaplicar_colaboradores": {
-    "args": "p_limite int default 500",
-    "returns": "int",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare r record; n int := 0; begin for r in select tipo, ids, dados from public.evento_inbox where tipo in ('colaborador.criado', 'colaborador.atualizado', 'colaborador.desligado') order by recebido_em desc limit greatest(1, least(coalesce(p_limite, 500), 5000)) loop perform public.eventos_aplicar_efeito_colaborador(r.tipo, r.ids, r.dados); n := n + 1; end loop; return n; end;",
-    "raises": [],
-    "tables": [
-     "evento_inbox"
-    ]
-   },
    "requeue_crm_sync_outbox": {
     "args": "p_status text DEFAULT 'failed', p_error_code text DEFAULT NULL, p_limit integer DEFAULT 500",
     "returns": "integer",
@@ -43569,6 +43415,160 @@
      "cron",
      "lateral",
      "pg_catalog"
+    ]
+   },
+   "eventos_reservar_lote": {
+    "args": "p_limite int default 25",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v jsonb; begin with vez as ( select e.evento_id, e.destino from public.outbox_entregas e join public.evento_destinos d on d.nome = e.destino and d.ativo where (e.status in ('pendente', 'erro') and e.proxima_tentativa_em <= now()) or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes') order by e.proxima_tentativa_em limit greatest(coalesce(p_limite, 25), 1) for update of e skip locked ), reservadas as ( update public.outbox_entregas e set status = 'enviando', tentativas = e.tentativas + 1, reservado_em = now() from vez where e.evento_id = vez.evento_id and e.destino = vez.destino returning e.evento_id, e.destino, e.tentativas ) select coalesce(jsonb_agg(jsonb_bui …",
+    "raises": [],
+    "tables": [
+     "evento_destinos",
+     "of",
+     "outbox",
+     "outbox_entregas",
+     "reservadas",
+     "v",
+     "vez"
+    ]
+   },
+   "eventos_finalizar": {
+    "args": "p_evento_id uuid, p_destino text, p_ok boolean, p_erro text default null",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_status text; begin update public.outbox_entregas e set status = case when p_ok then 'entregue' when e.tentativas >= d.max_tentativas then 'morto' else 'erro' end, entregue_em = case when p_ok then now() else e.entregue_em end, ultimo_erro = case when p_ok then null else left(coalesce(p_erro, 'desconhecido'), 1000) end, proxima_tentativa_em = case when p_ok or e.tentativas >= d.max_tentativas then e.proxima_tentativa_em else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end, reservado_em = null from public.evento_destinos d where d.nome = e.destino and e.evento_id = p_evento_id and e.destino = p_destino and e.status = 'enviando' returning e.st …",
+    "raises": [],
+    "tables": [
+     "evento_destinos",
+     "outbox_entregas",
+     "v_status"
+    ]
+   },
+   "eventos_receber": {
+    "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados) values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb)) on conflict (evento_id) do nothing; return found; end;",
+    "raises": [],
+    "tables": [
+     "evento_inbox"
+    ]
+   },
+   "eventos_reenfileirar": {
+    "args": "p_evento_id uuid, p_destino text default null",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n int; begin update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null where e.evento_id = p_evento_id and (p_destino is null or e.destino = p_destino) and e.status in ('erro', 'morto'); get diagnostics v_n = row_count; return v_n; end;",
+    "raises": [],
+    "tables": [
+     "outbox_entregas"
+    ]
+   },
+   "eventos_reprocessar_entrada": {
+    "args": "p_evento_id uuid",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin update public.evento_inbox i set processado_em = null where i.evento_id = p_evento_id and i.processado_em is not null; return found; end;",
+    "raises": [],
+    "tables": [
+     "evento_inbox"
+    ]
+   },
+   "eventos_reenviar_janela": {
+    "args": "p_destino text, p_de timestamptz, p_ate timestamptz",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n int; begin if p_destino is null or p_de is null or p_ate is null or p_de > p_ate then raise exception 'janela_invalida' using errcode = '22023'; end if; update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null, entregue_em = null, ultimo_erro = 'reenvio_janela' where e.destino = p_destino and e.status = 'entregue' and e.entregue_em >= p_de and e.entregue_em <= p_ate; get diagnostics v_n = row_count; return v_n; end;",
+    "raises": [
+     "janela_invalida"
+    ],
+    "tables": [
+     "outbox_entregas"
+    ]
+   },
+   "eventos_republicar_sem_destino": {
+    "args": "p_tipo text default null, p_limite int default 500",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare r record; v_id uuid; v_n int := 0; begin if p_limite is null or p_limite < 1 then raise exception 'limite_invalido' using errcode = '22023'; end if; for r in select f.id, f.tipo, f.origem, f.dados, f.ids, f.chave_negocio, f.versao from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null and f.dados is not null and (p_tipo is null or f.tipo = p_tipo) and exists (select 1 from public.evento_destinos d where d.ativo and (f.tipo = any (d.tipos) or '*' = any (d.tipos))) order by f.id limit p_limite for update of f skip locked loop v_id := public.eventos_publicar(r.tipo, r.origem, r.dados, r.ids, r.chave_negocio, coalesce(r.versao, 1)); if v_id is n …",
+    "raises": [
+     "limite_invalido"
+    ],
+    "tables": [
+     "evento_destinos",
+     "evento_publicacao_falha",
+     "of"
+    ]
+   },
+   "external_sync_colaborador": {
+    "args": "p_dp_colaborador_id text, p_email text, p_full_name text, p_phone_e164 text, p_active boolean",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_fone text; begin if p_dp_colaborador_id is null or length(btrim(p_dp_colaborador_id)) = 0 then return; end if; if p_email is null or length(btrim(p_email)) = 0 then return; end if; if to_regclass('public.external_collaborators') is null then return; end if; v_fone := nullif(regexp_replace(coalesce(p_phone_e164, ''), '[^0-9]', '', 'g'), ''); if v_fone is not null and length(v_fone) in (10, 11) then v_fone := '55' || v_fone; end if; if v_fone is not null and v_fone !~ '^[0-9]{12,15}$' then v_fone := null; end if; begin insert into public.external_collaborators as c (dp_colaborador_id, email, full_name, phone_e164, active, source, synced_at, updated_at) values (btrim(p_dp_colaborador_ …",
+    "raises": [],
+    "tables": [
+     "external_collaborators",
+     "set"
+    ]
+   },
+   "eventos_aplicar_efeito_colaborador": {
+    "args": "p_tipo text, p_ids jsonb, p_dados jsonb",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_ids jsonb := coalesce(p_ids, '{}'::jsonb); v_dados jsonb := coalesce(p_dados, '{}'::jsonb); v_dp text; v_email text; v_nome text; v_fone text; begin if p_tipo not in ('colaborador.criado', 'colaborador.atualizado', 'colaborador.desligado') then return; end if; v_dp := nullif(btrim(coalesce(v_ids ->> 'dp_colaborador_id', v_dados ->> 'colaborador_id', '')), ''); v_email := nullif(btrim(coalesce(v_dados ->> 'email_corporativo', '')), ''); if v_dp is null or v_email is null then return; end if; v_nome := coalesce( nullif(btrim(coalesce(v_dados ->> 'nome_social', '')), ''), nullif(btrim(coalesce(v_dados ->> 'nome', '')), '') ); v_fone := coalesce( v_dados ->> 'telefone', v_dados ->> 'ph …",
+    "raises": [],
+    "tables": []
+   },
+   "evento_inbox_efeito_colaborador": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin begin perform public.eventos_aplicar_efeito_colaborador(new.tipo, new.ids, new.dados); exception when others then raise warning 'evento_inbox_efeito_colaborador: % falhou para %: %', new.tipo, new.evento_id, sqlerrm; end; return new; end;",
+    "raises": [],
+    "tables": []
+   },
+   "eventos_reaplicar_colaboradores": {
+    "args": "p_limite int default 500",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare r record; n int := 0; begin for r in select tipo, ids, dados from public.evento_inbox where tipo in ('colaborador.criado', 'colaborador.atualizado', 'colaborador.desligado') order by recebido_em desc limit greatest(1, least(coalesce(p_limite, 500), 5000)) loop perform public.eventos_aplicar_efeito_colaborador(r.tipo, r.ids, r.dados); n := n + 1; end loop; return n; end;",
+    "raises": [],
+    "tables": [
+     "evento_inbox"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -54340,62 +54340,6 @@
     "src": "supabase/migrations/20261214120000_external_send_message.sql"
    },
    {
-    "name": "outbox_tipo_idx",
-    "table": "outbox",
-    "columns": "tipo, ocorrido_em",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "name": "outbox_tipo_chave_idx",
-    "table": "outbox",
-    "columns": "tipo, chave_unica",
-    "unique": true,
-    "where": "where chave_unica is not null",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "name": "outbox_entregas_vez_idx",
-    "table": "outbox_entregas",
-    "columns": "proxima_tentativa_em",
-    "unique": false,
-    "where": "where status in ('pendente', 'enviando', 'erro')",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "name": "evento_inbox_tipo_idx",
-    "table": "evento_inbox",
-    "columns": "tipo, recebido_em",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "name": "evento_publicacao_falha_vez_idx",
-    "table": "evento_publicacao_falha",
-    "columns": "criado_em desc",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "name": "evento_publicacao_falha_aberta_idx",
-    "table": "evento_publicacao_falha",
-    "columns": "tipo, id",
-    "unique": false,
-    "where": "where republicado_em is null",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "name": "pode_fechar_sinais_pendentes_idx",
-    "table": "pode_fechar_sinais",
-    "columns": "criado_em desc",
-    "unique": false,
-    "where": "where status <> 'publicado'",
-    "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-   },
-   {
     "name": "external_project_keys_hash_key",
     "table": "external_project_keys",
     "columns": "api_key_hash",
@@ -54714,6 +54658,62 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql"
+   },
+   {
+    "name": "outbox_tipo_idx",
+    "table": "outbox",
+    "columns": "tipo, ocorrido_em",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "name": "outbox_tipo_chave_idx",
+    "table": "outbox",
+    "columns": "tipo, chave_unica",
+    "unique": true,
+    "where": "where chave_unica is not null",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "name": "outbox_entregas_vez_idx",
+    "table": "outbox_entregas",
+    "columns": "proxima_tentativa_em",
+    "unique": false,
+    "where": "where status in ('pendente', 'enviando', 'erro')",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "name": "evento_inbox_tipo_idx",
+    "table": "evento_inbox",
+    "columns": "tipo, recebido_em",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "name": "evento_publicacao_falha_vez_idx",
+    "table": "evento_publicacao_falha",
+    "columns": "criado_em desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "name": "evento_publicacao_falha_aberta_idx",
+    "table": "evento_publicacao_falha",
+    "columns": "tipo, id",
+    "unique": false,
+    "where": "where republicado_em is null",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "name": "pode_fechar_sinais_pendentes_idx",
+    "table": "pode_fechar_sinais",
+    "columns": "criado_em desc",
+    "unique": false,
+    "where": "where status <> 'publicado'",
+    "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
    },
    {
     "name": "outbox_tipo_idx",
@@ -55373,17 +55373,17 @@
     "body": "WITH medido AS ( SELECT (s.first_message_at AT TIME ZONE 'America/Sao_Paulo')::date AS dia, EXTRACT(EPOCH FROM (s.first_response_at - s.first_message_at)) AS segundos, COALESCE(s.first_response_breached, false) AS estourou FROM public.conversation_sla s WHERE s.first_message_at IS NOT NULL AND s.first_response_at IS NOT NULL AND s.first_response_at >= s.first_message_at ) SELECT dia, COUNT(*)::int AS respondidas, ROUND(AVG(segundos))::int AS latencia_media_s, ROUND(percentile_cont(0.5) WITHIN GROUP (ORDER BY segundos))::int AS latencia_p50_s, ROUND(percentile_cont(0.9) WITHIN GROUP (ORDER BY s …",
     "src": "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql"
    },
+   "v_crm_outbox_cadastro_pendente": {
+    "body": "SELECT q.id, q.status, q.normalized_phone, q.cadastro_waits, q.attempt_count, q.last_error_code, q.available_at, q.created_at, q.updated_at FROM public.crm_sync_outbox q WHERE q.last_error_code IN ('CRM_CONTACT_NOT_FOUND', 'CRM_CONTACT_PENDING') AND q.status IN ('pending', 'failed')",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
    "evento_fila_saude": {
     "body": "select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null) as sem_destino, coalesce(round(extract(epoch from (now() - min(o.ocorrido_em) filter (where e.status in ('pendente', 'erro', 'enviando')))) / 60.0, 2), 0) as idade_minutos from public.evento_destinos d left join public.outbox_entregas …",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
    "pode_fechar_sinais_pendentes": {
     "body": "select id, external_id, mensagem_id, conversa_id, telefone, gatilho, status, motivo, evento_id, recebido_em, criado_em from public.pode_fechar_sinais where status <> 'publicado' order by criado_em desc",
-    "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-   },
-   "v_crm_outbox_cadastro_pendente": {
-    "body": "SELECT q.id, q.status, q.normalized_phone, q.cadastro_waits, q.attempt_count, q.last_error_code, q.available_at, q.created_at, q.updated_at FROM public.crm_sync_outbox q WHERE q.last_error_code IN ('CRM_CONTACT_NOT_FOUND', 'CRM_CONTACT_PENDING') AND q.status IN ('pending', 'failed')",
-    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+    "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
    },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
@@ -57844,10 +57844,6 @@
    "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql",
    "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
    "supabase/migrations/20261214120000_external_send_message.sql",
-   "supabase/migrations/20261215021000_promo_eventos.sql",
-   "supabase/migrations/20261215021100_promo_eventos_despachante_cron.sql",
-   "supabase/migrations/20261215021200_pode_fechar_sinais.sql",
-   "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql",
    "supabase/migrations/20261217090000_external_projetos_ecossistema.sql",
    "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql",
    "supabase/migrations/20261218120000_external_projects_cadastro.sql",
@@ -57856,6 +57852,10 @@
    "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
    "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql",
    "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
+   "supabase/migrations/20261219160000_promo_eventos.sql",
+   "supabase/migrations/20261219160100_promo_eventos_despachante_cron.sql",
+   "supabase/migrations/20261219160200_pode_fechar_sinais.sql",
+   "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -58197,12 +58197,6 @@
    "external_groups": "enabled",
    "external_channel_routing": "enabled",
    "external_message_log": "enabled",
-   "evento_destinos": "enabled",
-   "outbox": "enabled",
-   "outbox_entregas": "enabled",
-   "evento_inbox": "enabled",
-   "evento_publicacao_falha": "enabled",
-   "pode_fechar_sinais": "enabled",
    "external_projects": "enabled",
    "external_project_keys": "enabled",
    "cliente_respondeu_outbox": "enabled",
@@ -58230,6 +58224,12 @@
    "tarefa_robo_versoes": "enabled",
    "tarefa_robo_execucoes": "enabled",
    "tarefa_robo_passos": "enabled",
+   "evento_destinos": "enabled",
+   "outbox": "enabled",
+   "outbox_entregas": "enabled",
+   "evento_inbox": "enabled",
+   "evento_publicacao_falha": "enabled",
+   "pode_fechar_sinais": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "zz_prova_sem_rls": "enabled",
@@ -75791,262 +75791,6 @@
    {
     "kind": "revoke",
     "privs": "all",
-    "object": "eventos_publicar",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_publicar",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_reservar_lote",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_reservar_lote",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_finalizar",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_finalizar",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_receber",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_receber",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_reenfileirar",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_reenfileirar",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_reprocessar_entrada",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_reprocessar_entrada",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_reenviar_janela",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_reenviar_janela",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_republicar_sem_destino",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_republicar_sem_destino",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "evento_fila_saude",
-    "objkind": "table",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "evento_fila_saude",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "evento_publicacao_falha_id_seq",
-    "objkind": "sequence",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "usage",
-    "object": "evento_publicacao_falha_id_seq",
-    "objkind": "sequence",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pode_fechar_sinais",
-    "objkind": "table",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "all",
-    "object": "pode_fechar_sinais",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pode_fechar_sinais_pendentes",
-    "objkind": "table",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "pode_fechar_sinais_pendentes",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "external_sync_colaborador",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "external_sync_colaborador",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_aplicar_efeito_colaborador",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_aplicar_efeito_colaborador",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "evento_inbox_efeito_colaborador",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "evento_inbox_efeito_colaborador",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_reaplicar_colaboradores",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_reaplicar_colaboradores",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
     "object": "requeue_crm_sync_outbox",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -77003,6 +76747,262 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pode_fechar_sinais",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "pode_fechar_sinais",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pode_fechar_sinais_pendentes",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pode_fechar_sinais_pendentes",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "external_sync_colaborador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "external_sync_colaborador",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_aplicar_efeito_colaborador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_aplicar_efeito_colaborador",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_efeito_colaborador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evento_inbox_efeito_colaborador",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reaplicar_colaboradores",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reaplicar_colaboradores",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
    },
    {
     "kind": "revoke",
@@ -133778,196 +133778,6 @@
     "rule": "CONSTRAINT external_message_log_request_recipient_key UNIQUE (request_id, recipient_ref)"
    },
    {
-    "table": "evento_destinos",
-    "column": "nome",
-    "rule": "PK"
-   },
-   {
-    "table": "evento_destinos",
-    "column": "url",
-    "rule": "obrigatório; CHECK url ~ '^https?://'"
-   },
-   {
-    "table": "evento_destinos",
-    "column": "tipos",
-    "rule": "default '{}'"
-   },
-   {
-    "table": "evento_destinos",
-    "column": "segredo_env",
-    "rule": "obrigatório; CHECK segredo_env ~ '^PROMO_EVENTOS_[A-Z0-9_]+$'"
-   },
-   {
-    "table": "evento_destinos",
-    "column": "nome_chave",
-    "rule": "default 'ativa'; CHECK nome_chave ~ '^[a-z][a-z0-9_]*$'"
-   },
-   {
-    "table": "evento_destinos",
-    "column": "ativo",
-    "rule": "default true"
-   },
-   {
-    "table": "evento_destinos",
-    "column": "max_tentativas",
-    "rule": "default 7; CHECK max_tentativas between 1 and 20"
-   },
-   {
-    "table": "evento_destinos",
-    "column": "criado_em",
-    "rule": "default now()"
-   },
-   {
-    "table": "outbox",
-    "column": "evento_id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "outbox",
-    "column": "tipo",
-    "rule": "obrigatório; CHECK tipo ~ '^[a-z0-9_]+(\\.[a-z0-9_]+)+$'"
-   },
-   {
-    "table": "outbox",
-    "column": "versao",
-    "rule": "default 1"
-   },
-   {
-    "table": "outbox",
-    "column": "origem",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "outbox",
-    "column": "ocorrido_em",
-    "rule": "default now()"
-   },
-   {
-    "table": "outbox",
-    "column": "ids",
-    "rule": "default '{}'::jsonb; CHECK jsonb_typeof(ids) = 'object'"
-   },
-   {
-    "table": "outbox",
-    "column": "dados",
-    "rule": "default '{}'::jsonb; CHECK jsonb_typeof(dados) = 'object'"
-   },
-   {
-    "table": "outbox",
-    "column": "chave_unica",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "outbox_entregas",
-    "column": "evento_id",
-    "rule": "obrigatório; FK → outbox.evento_id"
-   },
-   {
-    "table": "outbox_entregas",
-    "column": "destino",
-    "rule": "obrigatório; FK → evento_destinos.nome"
-   },
-   {
-    "table": "outbox_entregas",
-    "column": "status",
-    "rule": "default 'pendente'; CHECK status in ('pendente', 'enviando', 'erro', 'entregue', 'morto')"
-   },
-   {
-    "table": "outbox_entregas",
-    "column": "tentativas",
-    "rule": "default 0"
-   },
-   {
-    "table": "outbox_entregas",
-    "column": "proxima_tentativa_em",
-    "rule": "default now()"
-   },
-   {
-    "table": "outbox_entregas",
-    "column": "(tabela)",
-    "rule": "primary key (evento_id, destino)"
-   },
-   {
-    "table": "evento_inbox",
-    "column": "evento_id",
-    "rule": "PK"
-   },
-   {
-    "table": "evento_inbox",
-    "column": "tipo",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "evento_inbox",
-    "column": "ids",
-    "rule": "default '{}'::jsonb"
-   },
-   {
-    "table": "evento_inbox",
-    "column": "dados",
-    "rule": "default '{}'::jsonb"
-   },
-   {
-    "table": "evento_inbox",
-    "column": "recebido_em",
-    "rule": "default now()"
-   },
-   {
-    "table": "evento_publicacao_falha",
-    "column": "id",
-    "rule": "PK"
-   },
-   {
-    "table": "evento_publicacao_falha",
-    "column": "tipo",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "evento_publicacao_falha",
-    "column": "motivo",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "evento_publicacao_falha",
-    "column": "criado_em",
-    "rule": "default now()"
-   },
-   {
-    "table": "pode_fechar_sinais",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "pode_fechar_sinais",
-    "column": "external_id",
-    "rule": "obrigatório; único"
-   },
-   {
-    "table": "pode_fechar_sinais",
-    "column": "telefone",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "pode_fechar_sinais",
-    "column": "gatilho",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "pode_fechar_sinais",
-    "column": "texto",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "pode_fechar_sinais",
-    "column": "status",
-    "rule": "obrigatório; CHECK status in ('publicado', 'sem_destino', 'falhou')"
-   },
-   {
-    "table": "pode_fechar_sinais",
-    "column": "criado_em",
-    "rule": "default now()"
-   },
-   {
     "table": "external_projects",
     "column": "slug",
     "rule": "PK"
@@ -134974,6 +134784,196 @@
    },
    {
     "table": "tarefa_robo_passos",
+    "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "evento_destinos",
+    "column": "nome",
+    "rule": "PK"
+   },
+   {
+    "table": "evento_destinos",
+    "column": "url",
+    "rule": "obrigatório; CHECK url ~ '^https?://'"
+   },
+   {
+    "table": "evento_destinos",
+    "column": "tipos",
+    "rule": "default '{}'"
+   },
+   {
+    "table": "evento_destinos",
+    "column": "segredo_env",
+    "rule": "obrigatório; CHECK segredo_env ~ '^PROMO_EVENTOS_[A-Z0-9_]+$'"
+   },
+   {
+    "table": "evento_destinos",
+    "column": "nome_chave",
+    "rule": "default 'ativa'; CHECK nome_chave ~ '^[a-z][a-z0-9_]*$'"
+   },
+   {
+    "table": "evento_destinos",
+    "column": "ativo",
+    "rule": "default true"
+   },
+   {
+    "table": "evento_destinos",
+    "column": "max_tentativas",
+    "rule": "default 7; CHECK max_tentativas between 1 and 20"
+   },
+   {
+    "table": "evento_destinos",
+    "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "outbox",
+    "column": "evento_id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "outbox",
+    "column": "tipo",
+    "rule": "obrigatório; CHECK tipo ~ '^[a-z0-9_]+(\\.[a-z0-9_]+)+$'"
+   },
+   {
+    "table": "outbox",
+    "column": "versao",
+    "rule": "default 1"
+   },
+   {
+    "table": "outbox",
+    "column": "origem",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "outbox",
+    "column": "ocorrido_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "outbox",
+    "column": "ids",
+    "rule": "default '{}'::jsonb; CHECK jsonb_typeof(ids) = 'object'"
+   },
+   {
+    "table": "outbox",
+    "column": "dados",
+    "rule": "default '{}'::jsonb; CHECK jsonb_typeof(dados) = 'object'"
+   },
+   {
+    "table": "outbox",
+    "column": "chave_unica",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "outbox_entregas",
+    "column": "evento_id",
+    "rule": "obrigatório; FK → outbox.evento_id"
+   },
+   {
+    "table": "outbox_entregas",
+    "column": "destino",
+    "rule": "obrigatório; FK → evento_destinos.nome"
+   },
+   {
+    "table": "outbox_entregas",
+    "column": "status",
+    "rule": "default 'pendente'; CHECK status in ('pendente', 'enviando', 'erro', 'entregue', 'morto')"
+   },
+   {
+    "table": "outbox_entregas",
+    "column": "tentativas",
+    "rule": "default 0"
+   },
+   {
+    "table": "outbox_entregas",
+    "column": "proxima_tentativa_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "outbox_entregas",
+    "column": "(tabela)",
+    "rule": "primary key (evento_id, destino)"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "evento_id",
+    "rule": "PK"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "tipo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "ids",
+    "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "dados",
+    "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "recebido_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "evento_publicacao_falha",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "evento_publicacao_falha",
+    "column": "tipo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evento_publicacao_falha",
+    "column": "motivo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evento_publicacao_falha",
+    "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "pode_fechar_sinais",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "pode_fechar_sinais",
+    "column": "external_id",
+    "rule": "obrigatório; único"
+   },
+   {
+    "table": "pode_fechar_sinais",
+    "column": "telefone",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pode_fechar_sinais",
+    "column": "gatilho",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pode_fechar_sinais",
+    "column": "texto",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pode_fechar_sinais",
+    "column": "status",
+    "rule": "obrigatório; CHECK status in ('publicado', 'sem_destino', 'falhou')"
+   },
+   {
+    "table": "pode_fechar_sinais",
     "column": "criado_em",
     "rule": "default now()"
    },
@@ -161715,14 +161715,6 @@
     "line": "SELECT p_deleted_at + interval '30 days';"
    },
    {
-    "file": "supabase/migrations/20261215021000_promo_eventos.sql",
-    "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
-   },
-   {
-    "file": "supabase/migrations/20261215021000_promo_eventos.sql",
-    "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
-   },
-   {
     "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
     "line": "and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')"
    },
@@ -161757,6 +161749,14 @@
    {
     "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
     "line": "v_resta := p_horas * interval '1 hour';"
+   },
+   {
+    "file": "supabase/migrations/20261219160000_promo_eventos.sql",
+    "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
+   },
+   {
+    "file": "supabase/migrations/20261219160000_promo_eventos.sql",
+    "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
    },
    {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -272748,15 +272748,6 @@
     "src": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql"
    },
    {
-    "name": "evento_inbox_colaborador",
-    "when": "AFTER INSERT",
-    "table": "evento_inbox",
-    "function": "evento_inbox_efeito_colaborador",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
     "name": "trg_cliente_respondeu_outbox",
     "when": "AFTER INSERT",
     "table": "messages",
@@ -272764,6 +272755,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "name": "evento_inbox_colaborador",
+    "when": "AFTER INSERT",
+    "table": "evento_inbox",
+    "function": "evento_inbox_efeito_colaborador",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
    },
    {
     "name": "tarefas_antes_de_gravar",
@@ -283830,160 +283830,6 @@
     ],
     "tables": []
    },
-   "eventos_reservar_lote": {
-    "args": "p_limite int default 25",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v jsonb; begin with vez as ( select e.evento_id, e.destino from public.outbox_entregas e join public.evento_destinos d on d.nome = e.destino and d.ativo where (e.status in ('pendente', 'erro') and e.proxima_tentativa_em <= now()) or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes') order by e.proxima_tentativa_em limit greatest(coalesce(p_limite, 25), 1) for update of e skip locked ), reservadas as ( update public.outbox_entregas e set status = 'enviando', tentativas = e.tentativas + 1, reservado_em = now() from vez where e.evento_id = vez.evento_id and e.destino = vez.destino returning e.evento_id, e.destino, e.tentativas ) select coalesce(jsonb_agg(jsonb_bui …",
-    "raises": [],
-    "tables": [
-     "evento_destinos",
-     "of",
-     "outbox",
-     "outbox_entregas",
-     "reservadas",
-     "v",
-     "vez"
-    ]
-   },
-   "eventos_finalizar": {
-    "args": "p_evento_id uuid, p_destino text, p_ok boolean, p_erro text default null",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_status text; begin update public.outbox_entregas e set status = case when p_ok then 'entregue' when e.tentativas >= d.max_tentativas then 'morto' else 'erro' end, entregue_em = case when p_ok then now() else e.entregue_em end, ultimo_erro = case when p_ok then null else left(coalesce(p_erro, 'desconhecido'), 1000) end, proxima_tentativa_em = case when p_ok or e.tentativas >= d.max_tentativas then e.proxima_tentativa_em else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end, reservado_em = null from public.evento_destinos d where d.nome = e.destino and e.evento_id = p_evento_id and e.destino = p_destino and e.status = 'enviando' returning e.st …",
-    "raises": [],
-    "tables": [
-     "evento_destinos",
-     "outbox_entregas",
-     "v_status"
-    ]
-   },
-   "eventos_receber": {
-    "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
-    "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "begin insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados) values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb)) on conflict (evento_id) do nothing; return found; end;",
-    "raises": [],
-    "tables": [
-     "evento_inbox"
-    ]
-   },
-   "eventos_reenfileirar": {
-    "args": "p_evento_id uuid, p_destino text default null",
-    "returns": "int",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_n int; begin update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null where e.evento_id = p_evento_id and (p_destino is null or e.destino = p_destino) and e.status in ('erro', 'morto'); get diagnostics v_n = row_count; return v_n; end;",
-    "raises": [],
-    "tables": [
-     "outbox_entregas"
-    ]
-   },
-   "eventos_reprocessar_entrada": {
-    "args": "p_evento_id uuid",
-    "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "begin update public.evento_inbox i set processado_em = null where i.evento_id = p_evento_id and i.processado_em is not null; return found; end;",
-    "raises": [],
-    "tables": [
-     "evento_inbox"
-    ]
-   },
-   "eventos_reenviar_janela": {
-    "args": "p_destino text, p_de timestamptz, p_ate timestamptz",
-    "returns": "int",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_n int; begin if p_destino is null or p_de is null or p_ate is null or p_de > p_ate then raise exception 'janela_invalida' using errcode = '22023'; end if; update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null, entregue_em = null, ultimo_erro = 'reenvio_janela' where e.destino = p_destino and e.status = 'entregue' and e.entregue_em >= p_de and e.entregue_em <= p_ate; get diagnostics v_n = row_count; return v_n; end;",
-    "raises": [
-     "janela_invalida"
-    ],
-    "tables": [
-     "outbox_entregas"
-    ]
-   },
-   "eventos_republicar_sem_destino": {
-    "args": "p_tipo text default null, p_limite int default 500",
-    "returns": "int",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare r record; v_id uuid; v_n int := 0; begin if p_limite is null or p_limite < 1 then raise exception 'limite_invalido' using errcode = '22023'; end if; for r in select f.id, f.tipo, f.origem, f.dados, f.ids, f.chave_negocio, f.versao from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null and f.dados is not null and (p_tipo is null or f.tipo = p_tipo) and exists (select 1 from public.evento_destinos d where d.ativo and (f.tipo = any (d.tipos) or '*' = any (d.tipos))) order by f.id limit p_limite for update of f skip locked loop v_id := public.eventos_publicar(r.tipo, r.origem, r.dados, r.ids, r.chave_negocio, coalesce(r.versao, 1)); if v_id is n …",
-    "raises": [
-     "limite_invalido"
-    ],
-    "tables": [
-     "evento_destinos",
-     "evento_publicacao_falha",
-     "of"
-    ]
-   },
-   "external_sync_colaborador": {
-    "args": "p_dp_colaborador_id text, p_email text, p_full_name text, p_phone_e164 text, p_active boolean",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_fone text; begin if p_dp_colaborador_id is null or length(btrim(p_dp_colaborador_id)) = 0 then return; end if; if p_email is null or length(btrim(p_email)) = 0 then return; end if; if to_regclass('public.external_collaborators') is null then return; end if; v_fone := nullif(regexp_replace(coalesce(p_phone_e164, ''), '[^0-9]', '', 'g'), ''); if v_fone is not null and length(v_fone) in (10, 11) then v_fone := '55' || v_fone; end if; if v_fone is not null and v_fone !~ '^[0-9]{12,15}$' then v_fone := null; end if; begin insert into public.external_collaborators as c (dp_colaborador_id, email, full_name, phone_e164, active, source, synced_at, updated_at) values (btrim(p_dp_colaborador_ …",
-    "raises": [],
-    "tables": [
-     "external_collaborators",
-     "set"
-    ]
-   },
-   "eventos_aplicar_efeito_colaborador": {
-    "args": "p_tipo text, p_ids jsonb, p_dados jsonb",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_ids jsonb := coalesce(p_ids, '{}'::jsonb); v_dados jsonb := coalesce(p_dados, '{}'::jsonb); v_dp text; v_email text; v_nome text; v_fone text; begin if p_tipo not in ('colaborador.criado', 'colaborador.atualizado', 'colaborador.desligado') then return; end if; v_dp := nullif(btrim(coalesce(v_ids ->> 'dp_colaborador_id', v_dados ->> 'colaborador_id', '')), ''); v_email := nullif(btrim(coalesce(v_dados ->> 'email_corporativo', '')), ''); if v_dp is null or v_email is null then return; end if; v_nome := coalesce( nullif(btrim(coalesce(v_dados ->> 'nome_social', '')), ''), nullif(btrim(coalesce(v_dados ->> 'nome', '')), '') ); v_fone := coalesce( v_dados ->> 'telefone', v_dados ->> 'ph …",
-    "raises": [],
-    "tables": []
-   },
-   "evento_inbox_efeito_colaborador": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "begin begin perform public.eventos_aplicar_efeito_colaborador(new.tipo, new.ids, new.dados); exception when others then raise warning 'evento_inbox_efeito_colaborador: % falhou para %: %', new.tipo, new.evento_id, sqlerrm; end; return new; end;",
-    "raises": [],
-    "tables": []
-   },
-   "eventos_reaplicar_colaboradores": {
-    "args": "p_limite int default 500",
-    "returns": "int",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare r record; n int := 0; begin for r in select tipo, ids, dados from public.evento_inbox where tipo in ('colaborador.criado', 'colaborador.atualizado', 'colaborador.desligado') order by recebido_em desc limit greatest(1, least(coalesce(p_limite, 500), 5000)) loop perform public.eventos_aplicar_efeito_colaborador(r.tipo, r.ids, r.dados); n := n + 1; end loop; return n; end;",
-    "raises": [],
-    "tables": [
-     "evento_inbox"
-    ]
-   },
    "requeue_crm_sync_outbox": {
     "args": "p_status text DEFAULT 'failed', p_error_code text DEFAULT NULL, p_limit integer DEFAULT 500",
     "returns": "integer",
@@ -284938,6 +284784,160 @@
      "cron",
      "lateral",
      "pg_catalog"
+    ]
+   },
+   "eventos_reservar_lote": {
+    "args": "p_limite int default 25",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v jsonb; begin with vez as ( select e.evento_id, e.destino from public.outbox_entregas e join public.evento_destinos d on d.nome = e.destino and d.ativo where (e.status in ('pendente', 'erro') and e.proxima_tentativa_em <= now()) or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes') order by e.proxima_tentativa_em limit greatest(coalesce(p_limite, 25), 1) for update of e skip locked ), reservadas as ( update public.outbox_entregas e set status = 'enviando', tentativas = e.tentativas + 1, reservado_em = now() from vez where e.evento_id = vez.evento_id and e.destino = vez.destino returning e.evento_id, e.destino, e.tentativas ) select coalesce(jsonb_agg(jsonb_bui …",
+    "raises": [],
+    "tables": [
+     "evento_destinos",
+     "of",
+     "outbox",
+     "outbox_entregas",
+     "reservadas",
+     "v",
+     "vez"
+    ]
+   },
+   "eventos_finalizar": {
+    "args": "p_evento_id uuid, p_destino text, p_ok boolean, p_erro text default null",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_status text; begin update public.outbox_entregas e set status = case when p_ok then 'entregue' when e.tentativas >= d.max_tentativas then 'morto' else 'erro' end, entregue_em = case when p_ok then now() else e.entregue_em end, ultimo_erro = case when p_ok then null else left(coalesce(p_erro, 'desconhecido'), 1000) end, proxima_tentativa_em = case when p_ok or e.tentativas >= d.max_tentativas then e.proxima_tentativa_em else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end, reservado_em = null from public.evento_destinos d where d.nome = e.destino and e.evento_id = p_evento_id and e.destino = p_destino and e.status = 'enviando' returning e.st …",
+    "raises": [],
+    "tables": [
+     "evento_destinos",
+     "outbox_entregas",
+     "v_status"
+    ]
+   },
+   "eventos_receber": {
+    "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados) values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb)) on conflict (evento_id) do nothing; return found; end;",
+    "raises": [],
+    "tables": [
+     "evento_inbox"
+    ]
+   },
+   "eventos_reenfileirar": {
+    "args": "p_evento_id uuid, p_destino text default null",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n int; begin update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null where e.evento_id = p_evento_id and (p_destino is null or e.destino = p_destino) and e.status in ('erro', 'morto'); get diagnostics v_n = row_count; return v_n; end;",
+    "raises": [],
+    "tables": [
+     "outbox_entregas"
+    ]
+   },
+   "eventos_reprocessar_entrada": {
+    "args": "p_evento_id uuid",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin update public.evento_inbox i set processado_em = null where i.evento_id = p_evento_id and i.processado_em is not null; return found; end;",
+    "raises": [],
+    "tables": [
+     "evento_inbox"
+    ]
+   },
+   "eventos_reenviar_janela": {
+    "args": "p_destino text, p_de timestamptz, p_ate timestamptz",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n int; begin if p_destino is null or p_de is null or p_ate is null or p_de > p_ate then raise exception 'janela_invalida' using errcode = '22023'; end if; update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null, entregue_em = null, ultimo_erro = 'reenvio_janela' where e.destino = p_destino and e.status = 'entregue' and e.entregue_em >= p_de and e.entregue_em <= p_ate; get diagnostics v_n = row_count; return v_n; end;",
+    "raises": [
+     "janela_invalida"
+    ],
+    "tables": [
+     "outbox_entregas"
+    ]
+   },
+   "eventos_republicar_sem_destino": {
+    "args": "p_tipo text default null, p_limite int default 500",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare r record; v_id uuid; v_n int := 0; begin if p_limite is null or p_limite < 1 then raise exception 'limite_invalido' using errcode = '22023'; end if; for r in select f.id, f.tipo, f.origem, f.dados, f.ids, f.chave_negocio, f.versao from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null and f.dados is not null and (p_tipo is null or f.tipo = p_tipo) and exists (select 1 from public.evento_destinos d where d.ativo and (f.tipo = any (d.tipos) or '*' = any (d.tipos))) order by f.id limit p_limite for update of f skip locked loop v_id := public.eventos_publicar(r.tipo, r.origem, r.dados, r.ids, r.chave_negocio, coalesce(r.versao, 1)); if v_id is n …",
+    "raises": [
+     "limite_invalido"
+    ],
+    "tables": [
+     "evento_destinos",
+     "evento_publicacao_falha",
+     "of"
+    ]
+   },
+   "external_sync_colaborador": {
+    "args": "p_dp_colaborador_id text, p_email text, p_full_name text, p_phone_e164 text, p_active boolean",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_fone text; begin if p_dp_colaborador_id is null or length(btrim(p_dp_colaborador_id)) = 0 then return; end if; if p_email is null or length(btrim(p_email)) = 0 then return; end if; if to_regclass('public.external_collaborators') is null then return; end if; v_fone := nullif(regexp_replace(coalesce(p_phone_e164, ''), '[^0-9]', '', 'g'), ''); if v_fone is not null and length(v_fone) in (10, 11) then v_fone := '55' || v_fone; end if; if v_fone is not null and v_fone !~ '^[0-9]{12,15}$' then v_fone := null; end if; begin insert into public.external_collaborators as c (dp_colaborador_id, email, full_name, phone_e164, active, source, synced_at, updated_at) values (btrim(p_dp_colaborador_ …",
+    "raises": [],
+    "tables": [
+     "external_collaborators",
+     "set"
+    ]
+   },
+   "eventos_aplicar_efeito_colaborador": {
+    "args": "p_tipo text, p_ids jsonb, p_dados jsonb",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_ids jsonb := coalesce(p_ids, '{}'::jsonb); v_dados jsonb := coalesce(p_dados, '{}'::jsonb); v_dp text; v_email text; v_nome text; v_fone text; begin if p_tipo not in ('colaborador.criado', 'colaborador.atualizado', 'colaborador.desligado') then return; end if; v_dp := nullif(btrim(coalesce(v_ids ->> 'dp_colaborador_id', v_dados ->> 'colaborador_id', '')), ''); v_email := nullif(btrim(coalesce(v_dados ->> 'email_corporativo', '')), ''); if v_dp is null or v_email is null then return; end if; v_nome := coalesce( nullif(btrim(coalesce(v_dados ->> 'nome_social', '')), ''), nullif(btrim(coalesce(v_dados ->> 'nome', '')), '') ); v_fone := coalesce( v_dados ->> 'telefone', v_dados ->> 'ph …",
+    "raises": [],
+    "tables": []
+   },
+   "evento_inbox_efeito_colaborador": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin begin perform public.eventos_aplicar_efeito_colaborador(new.tipo, new.ids, new.dados); exception when others then raise warning 'evento_inbox_efeito_colaborador: % falhou para %: %', new.tipo, new.evento_id, sqlerrm; end; return new; end;",
+    "raises": [],
+    "tables": []
+   },
+   "eventos_reaplicar_colaboradores": {
+    "args": "p_limite int default 500",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare r record; n int := 0; begin for r in select tipo, ids, dados from public.evento_inbox where tipo in ('colaborador.criado', 'colaborador.atualizado', 'colaborador.desligado') order by recebido_em desc limit greatest(1, least(coalesce(p_limite, 500), 5000)) loop perform public.eventos_aplicar_efeito_colaborador(r.tipo, r.ids, r.dados); n := n + 1; end loop; return n; end;",
+    "raises": [],
+    "tables": [
+     "evento_inbox"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -291697,17 +291697,17 @@
     "body": "WITH medido AS ( SELECT (s.first_message_at AT TIME ZONE 'America/Sao_Paulo')::date AS dia, EXTRACT(EPOCH FROM (s.first_response_at - s.first_message_at)) AS segundos, COALESCE(s.first_response_breached, false) AS estourou FROM public.conversation_sla s WHERE s.first_message_at IS NOT NULL AND s.first_response_at IS NOT NULL AND s.first_response_at >= s.first_message_at ) SELECT dia, COUNT(*)::int AS respondidas, ROUND(AVG(segundos))::int AS latencia_media_s, ROUND(percentile_cont(0.5) WITHIN GROUP (ORDER BY segundos))::int AS latencia_p50_s, ROUND(percentile_cont(0.9) WITHIN GROUP (ORDER BY s …",
     "src": "supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql"
    },
+   "v_crm_outbox_cadastro_pendente": {
+    "body": "SELECT q.id, q.status, q.normalized_phone, q.cadastro_waits, q.attempt_count, q.last_error_code, q.available_at, q.created_at, q.updated_at FROM public.crm_sync_outbox q WHERE q.last_error_code IN ('CRM_CONTACT_NOT_FOUND', 'CRM_CONTACT_PENDING') AND q.status IN ('pending', 'failed')",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
    "evento_fila_saude": {
     "body": "select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null) as sem_destino, coalesce(round(extract(epoch from (now() - min(o.ocorrido_em) filter (where e.status in ('pendente', 'erro', 'enviando')))) / 60.0, 2), 0) as idade_minutos from public.evento_destinos d left join public.outbox_entregas …",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
    "pode_fechar_sinais_pendentes": {
     "body": "select id, external_id, mensagem_id, conversa_id, telefone, gatilho, status, motivo, evento_id, recebido_em, criado_em from public.pode_fechar_sinais where status <> 'publicado' order by criado_em desc",
-    "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-   },
-   "v_crm_outbox_cadastro_pendente": {
-    "body": "SELECT q.id, q.status, q.normalized_phone, q.cadastro_waits, q.attempt_count, q.last_error_code, q.available_at, q.created_at, q.updated_at FROM public.crm_sync_outbox q WHERE q.last_error_code IN ('CRM_CONTACT_NOT_FOUND', 'CRM_CONTACT_PENDING') AND q.status IN ('pending', 'failed')",
-    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+    "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
    },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
@@ -293145,32 +293145,6 @@
      "type": "text NOT NULL CHECK (status IN ('sending', 'sent', 'failed'))"
     },
     {
-     "table": "outbox_entregas",
-     "column": "status",
-     "enum": "",
-     "allowed": [
-      "entregue",
-      "enviando",
-      "erro",
-      "morto",
-      "pendente"
-     ],
-     "default": "pendente",
-     "type": "text not null default 'pendente' check (status in ('pendente', 'enviando', 'erro', 'entregue', 'morto'))"
-    },
-    {
-     "table": "pode_fechar_sinais",
-     "column": "status",
-     "enum": "",
-     "allowed": [
-      "falhou",
-      "publicado",
-      "sem_destino"
-     ],
-     "default": "",
-     "type": "text not null check (status in ('publicado', 'sem_destino', 'falhou'))"
-    },
-    {
      "table": "cliente_respondeu_outbox",
      "column": "status",
      "enum": "",
@@ -293263,6 +293237,32 @@
      ],
      "default": "",
      "type": "text not null check (status in ('ok', 'pulado', 'sem_destino', 'erro', 'desfeito'))"
+    },
+    {
+     "table": "outbox_entregas",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "entregue",
+      "enviando",
+      "erro",
+      "morto",
+      "pendente"
+     ],
+     "default": "pendente",
+     "type": "text not null default 'pendente' check (status in ('pendente', 'enviando', 'erro', 'entregue', 'morto'))"
+    },
+    {
+     "table": "pode_fechar_sinais",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "falhou",
+      "publicado",
+      "sem_destino"
+     ],
+     "default": "",
+     "type": "text not null check (status in ('publicado', 'sem_destino', 'falhou'))"
     },
     {
      "table": "_zapp_mig133_log",
@@ -301416,9 +301416,6 @@
    "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
    "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
    "supabase/migrations/20261214120000_external_send_message.sql",
-   "supabase/migrations/20261215021000_promo_eventos.sql",
-   "supabase/migrations/20261215021200_pode_fechar_sinais.sql",
-   "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql",
    "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql",
    "supabase/migrations/20261218120000_external_projects_cadastro.sql",
    "supabase/migrations/20261218140000_external_project_keys.sql",
@@ -301426,6 +301423,9 @@
    "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
    "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql",
    "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
+   "supabase/migrations/20261219160000_promo_eventos.sql",
+   "supabase/migrations/20261219160200_pode_fechar_sinais.sql",
+   "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -319673,262 +319673,6 @@
    {
     "kind": "revoke",
     "privs": "all",
-    "object": "eventos_publicar",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_publicar",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_reservar_lote",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_reservar_lote",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_finalizar",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_finalizar",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_receber",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_receber",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_reenfileirar",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_reenfileirar",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_reprocessar_entrada",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_reprocessar_entrada",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_reenviar_janela",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_reenviar_janela",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_republicar_sem_destino",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_republicar_sem_destino",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "evento_fila_saude",
-    "objkind": "table",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "evento_fila_saude",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "evento_publicacao_falha_id_seq",
-    "objkind": "sequence",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "usage",
-    "object": "evento_publicacao_falha_id_seq",
-    "objkind": "sequence",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021000_promo_eventos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pode_fechar_sinais",
-    "objkind": "table",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "all",
-    "object": "pode_fechar_sinais",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pode_fechar_sinais_pendentes",
-    "objkind": "table",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "pode_fechar_sinais_pendentes",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "external_sync_colaborador",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "external_sync_colaborador",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_aplicar_efeito_colaborador",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_aplicar_efeito_colaborador",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "evento_inbox_efeito_colaborador",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "evento_inbox_efeito_colaborador",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "eventos_reaplicar_colaboradores",
-    "objkind": "function",
-    "roles": "public, anon, authenticated",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "eventos_reaplicar_colaboradores",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
     "object": "requeue_crm_sync_outbox",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -320885,6 +320629,262 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pode_fechar_sinais",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "pode_fechar_sinais",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pode_fechar_sinais_pendentes",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pode_fechar_sinais_pendentes",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "external_sync_colaborador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "external_sync_colaborador",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_aplicar_efeito_colaborador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_aplicar_efeito_colaborador",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_efeito_colaborador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evento_inbox_efeito_colaborador",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reaplicar_colaboradores",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reaplicar_colaboradores",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
    },
    {
     "kind": "revoke",
@@ -322648,10 +322648,6 @@
     "active"
    ],
    [
-    "evento_destinos",
-    "ativo"
-   ],
-   [
     "external_projects",
     "ativo"
    ],
@@ -322689,6 +322685,10 @@
    ],
    [
     "tarefa_robos",
+    "ativo"
+   ],
+   [
+    "evento_destinos",
     "ativo"
    ]
   ],
@@ -323441,18 +323441,6 @@
    "external_message_log": [
     "created_at"
    ],
-   "evento_destinos": [
-    "criado_em"
-   ],
-   "outbox": [],
-   "outbox_entregas": [],
-   "evento_inbox": [],
-   "evento_publicacao_falha": [
-    "criado_em"
-   ],
-   "pode_fechar_sinais": [
-    "criado_em"
-   ],
    "external_projects": [
     "created_at",
     "updated_at"
@@ -323528,6 +323516,18 @@
     "criado_em"
    ],
    "tarefa_robo_passos": [
+    "criado_em"
+   ],
+   "evento_destinos": [
+    "criado_em"
+   ],
+   "outbox": [],
+   "outbox_entregas": [],
+   "evento_inbox": [],
+   "evento_publicacao_falha": [
+    "criado_em"
+   ],
+   "pode_fechar_sinais": [
     "criado_em"
    ],
    "chave_mestra_registro": [
@@ -323650,12 +323650,12 @@
     "email"
    ],
    [
-    "pode_fechar_sinais",
-    "telefone"
-   ],
-   [
     "acesso_usuario",
     "email"
+   ],
+   [
+    "pode_fechar_sinais",
+    "telefone"
    ]
   ],
   "money_float": [],
@@ -480230,29 +480230,6 @@
    "lines": 164,
    "uses_service_role": true
   },
-  "supabase/migrations/20261215021000_promo_eventos.sql": {
-   "path": "supabase/migrations/20261215021000_promo_eventos.sql",
-   "lines": 546,
-   "temporal": [
-    "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,",
-    "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
-   ],
-   "uses_service_role": true
-  },
-  "supabase/migrations/20261215021100_promo_eventos_despachante_cron.sql": {
-   "path": "supabase/migrations/20261215021100_promo_eventos_despachante_cron.sql",
-   "lines": 42
-  },
-  "supabase/migrations/20261215021200_pode_fechar_sinais.sql": {
-   "path": "supabase/migrations/20261215021200_pode_fechar_sinais.sql",
-   "lines": 52,
-   "uses_service_role": true
-  },
-  "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql": {
-   "path": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql",
-   "lines": 191,
-   "uses_service_role": true
-  },
   "supabase/migrations/20261217090000_external_projetos_ecossistema.sql": {
    "path": "supabase/migrations/20261217090000_external_projetos_ecossistema.sql",
    "lines": 59
@@ -480310,6 +480287,29 @@
    "side_effects": [
     "notify"
    ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261219160000_promo_eventos.sql": {
+   "path": "supabase/migrations/20261219160000_promo_eventos.sql",
+   "lines": 546,
+   "temporal": [
+    "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,",
+    "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261219160100_promo_eventos_despachante_cron.sql": {
+   "path": "supabase/migrations/20261219160100_promo_eventos_despachante_cron.sql",
+   "lines": 42
+  },
+  "supabase/migrations/20261219160200_pode_fechar_sinais.sql": {
+   "path": "supabase/migrations/20261219160200_pode_fechar_sinais.sql",
+   "lines": 52,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql": {
+   "path": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
+   "lines": 191,
    "uses_service_role": true
   },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
@@ -484420,10 +484420,24 @@
   }
  },
  "git": {
-  "sha": "16a818c87a8cc2c8b40ec0fdaa0d653c683248f0",
+  "sha": "e15b81e275823f1b90a4a13ec845b306964823b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "e15b81e2",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "chore(db): renumera a malha de eventos acima das versões já aplicadas (#4178)",
+    "files": [
+     "docs/integracoes/EVENTOS_INBOX.md",
+     "docs/pendencias/pode-fechar-evento-kit.md",
+     "supabase/migrations/20261219160000_promo_eventos.sql",
+     "supabase/migrations/20261219160100_promo_eventos_despachante_cron.sql",
+     "supabase/migrations/20261219160200_pode_fechar_sinais.sql",
+     "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+    ]
+   },
    {
     "sha": "16a818c8",
     "date": "2026-12-16",
@@ -485376,21 +485390,6 @@
      "e2e/__screenshots__/contacts-table-dark-linux.png",
      "e2e/__screenshots__/contacts-table-light-linux.png"
     ]
-   },
-   {
-    "sha": "a050fb12",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(talkx): Ajuda registra leitura e a grade vira ranking com 30+ leituras (#3934)",
-    "files": [
-     "docs/pendencias/checklist-suporte-especialista-va-deos-x191.md",
-     "src/components/talkx/TalkXHelp.tsx",
-     "src/components/talkx/help/TalkXHelpCenter.tsx",
-     "src/components/talkx/help/__tests__/TalkXHelpCenter.test.tsx",
-     "src/components/talkx/help/__tests__/talkxTopTopics.test.ts",
-     "src/components/talkx/help/recordTalkXHelpView.ts",
-     "src/components/talkx/help/talkxTopTopics.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -485413,6 +485412,14 @@
    [
     "supabase/config.toml",
     4
+   ],
+   [
+    "docs/integracoes/EVENTOS_INBOX.md",
+    2
+   ],
+   [
+    "docs/pendencias/pode-fechar-evento-kit.md",
+    2
    ],
    [
     "docs/pendencias/ca-digo-morto-de-ui-c16.md",
@@ -485464,14 +485471,6 @@
    ],
    [
     "docs/pendencias/abster-se-sem-fundamento-ia089.md",
-    2
-   ],
-   [
-    "docs/pendencias/alerta-da-sua-te-logada-e83.md",
-    2
-   ],
-   [
-    "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
     2
    ]
   ]

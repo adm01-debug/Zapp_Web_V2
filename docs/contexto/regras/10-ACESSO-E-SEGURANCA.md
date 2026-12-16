@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `16a818c87a` · branch `main` · 2026-12-16 13:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e15b81e275` · branch `main` · 2026-12-16 14:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -1242,7 +1242,6 @@ Middleware matcher (Next.js): nenhum
 | `goals_configuration_history` | `is_active` |
 | `external_collaborators` | `active` |
 | `external_groups` | `active` |
-| `evento_destinos` | `ativo` |
 | `external_projects` | `ativo` |
 | `external_project_keys` | `active` |
 | `cliente_respondeu_endpoints` | `ativo` |
@@ -1253,6 +1252,7 @@ Middleware matcher (Next.js): nenhum
 | `acesso_papeis` | `ativo` |
 | `tarefa_modelos_aviso` | `ativo` |
 | `tarefa_robos` | `ativo` |
+| `evento_destinos` | `ativo` |
 
 ## Auditoria (colunas de rastreio)
 
@@ -1457,9 +1457,6 @@ Middleware matcher (Next.js): nenhum
 | `external_groups` | `created_at`, `updated_at` |
 | `external_channel_routing` | `created_at`, `updated_at` |
 | `external_message_log` | `created_at` |
-| `evento_destinos` | `criado_em` |
-| `evento_publicacao_falha` | `criado_em` |
-| `pode_fechar_sinais` | `criado_em` |
 | `external_projects` | `created_at`, `updated_at` |
 | `external_project_keys` | `created_at`, `updated_at` |
 | `cliente_respondeu_endpoints` | `created_at`, `updated_at` |
@@ -1482,6 +1479,9 @@ Middleware matcher (Next.js): nenhum
 | `tarefa_robos` | `atualizado_em`, `criado_em` |
 | `tarefa_robo_execucoes` | `criado_em` |
 | `tarefa_robo_passos` | `criado_em` |
+| `evento_destinos` | `criado_em` |
+| `evento_publicacao_falha` | `criado_em` |
+| `pode_fechar_sinais` | `criado_em` |
 | `chave_mestra_registro` | `criado_em` |
 | `chave_mestra_alvo` | `criado_em` |
 | `_rb_message_reactions_one_per_agent_20261107121000` | `created_at` |
@@ -1515,8 +1515,8 @@ Middleware matcher (Next.js): nenhum
 | `talkx_blacklist` | `phone` |
 | `department_invitations` | `email` |
 | `external_collaborators` | `email` |
-| `pode_fechar_sinais` | `telefone` |
 | `acesso_usuario` | `email` |
+| `pode_fechar_sinais` | `telefone` |
 
 ## Colunas de dinheiro (tipo importa: numeric ✅ / float ❌)
 

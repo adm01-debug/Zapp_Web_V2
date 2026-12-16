@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "16a818c87a8cc2c8b40ec0fdaa0d653c683248f0",
+  "commit": "e15b81e275823f1b90a4a13ec845b306964823b0",
   "branch": "main",
-  "data_commit": "2026-12-16T09:59:07-03:00",
+  "data_commit": "2026-12-16T14:02:22Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e15b81e2",
+    "data": "2026-12-16",
+    "assunto": "chore(db): renumera a malha de eventos acima das versões já aplicadas (#4178)"
+   },
    {
     "sha": "16a818c8",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "ca40b17f",
     "data": "2026-12-15",
     "assunto": "chore(docs): fecha 6 cards P1 defasados com prova na main (#4028)"
-   },
-   {
-    "sha": "3acb553d",
-    "data": "2026-12-14",
-    "assunto": "fix(db-guard): l39 espera o Postgres real antes de usar o banco compartilhado (#4006)"
    }
   ],
-  "arquivos_mudados_7d": 1188,
+  "arquivos_mudados_7d": 1192,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",

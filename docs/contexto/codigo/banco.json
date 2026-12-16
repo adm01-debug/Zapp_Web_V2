@@ -2315,7 +2315,7 @@
   {
    "nome": "promo-eventos-despachante-1min",
    "agenda": "* * * * *",
-   "migration": "20261215021100_promo_eventos_despachante_cron.sql"
+   "migration": "20261219160100_promo_eventos_despachante_cron.sql"
   },
   {
    "nome": "promo-tarefas-robos",
@@ -15360,7 +15360,7 @@
    "policies": [],
    "indices": [],
    "fks": [],
-   "criada_em": "20261215021000_promo_eventos.sql",
+   "criada_em": "20261219160000_promo_eventos.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -15436,7 +15436,7 @@
     }
    ],
    "fks": [],
-   "criada_em": "20261215021000_promo_eventos.sql",
+   "criada_em": "20261219160000_promo_eventos.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
@@ -15540,7 +15540,7 @@
     }
    ],
    "fks": [],
-   "criada_em": "20261215021000_promo_eventos.sql",
+   "criada_em": "20261219160000_promo_eventos.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -22203,7 +22203,7 @@
     }
    ],
    "fks": [],
-   "criada_em": "20261215021000_promo_eventos.sql",
+   "criada_em": "20261219160000_promo_eventos.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -22282,7 +22282,7 @@
     "destino->evento_destinos",
     "evento_id->outbox"
    ],
-   "criada_em": "20261215021000_promo_eventos.sql",
+   "criada_em": "20261219160000_promo_eventos.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -23292,7 +23292,7 @@
     }
    ],
    "fks": [],
-   "criada_em": "20261215021200_pode_fechar_sinais.sql",
+   "criada_em": "20261219160200_pode_fechar_sinais.sql",
    "usada_no_front": 0,
    "usada_em_edges": [
     "whatsapp-webhook"
