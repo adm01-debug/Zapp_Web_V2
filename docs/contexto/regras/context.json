@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1179e43a71784b418941def2cb28f7c48e2364fc",
+  "sha": "68b456f9d7dcf80dd4a1e8a6737b77c0332c59ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-16 03:51 UTC",
+  "generated_at": "2026-12-16 04:28 UTC",
   "files_total": 15362,
   "code_files": 8825,
   "code_lines": 1340621
@@ -482338,10 +482338,19 @@
   }
  },
  "git": {
-  "sha": "1179e43a71784b418941def2cb28f7c48e2364fc",
+  "sha": "68b456f9d7dcf80dd4a1e8a6737b77c0332c59ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "68b456f9",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "docs(ledger): corrige o C16 sobre o MetricComponents estar consumido (#3998)",
+    "files": [
+     "docs/pendencias/ca-digo-morto-de-ui-c16.md"
+    ]
+   },
    {
     "sha": "1179e43a",
     "date": "2026-12-16",
@@ -483317,19 +483326,6 @@
      "docs/pendencias/lote-singu-com-campos-novos-ct023.md",
      "docs/pendencias/lote-singu-com-campos-novos-ct024.md"
     ]
-   },
-   {
-    "sha": "2c1c81d3",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(relatorios): exportar relatorio avancado em CSV (L-03) (#3919)",
-    "files": [
-     "docs/pendencias/exportar-relata-rios-wizard-pdf-excel-csv-bota-o-l03.md",
-     "src/components/reports/AdvancedReportsView.tsx",
-     "src/components/reports/__tests__/AdvancedReportsView.exportCsv.test.tsx",
-     "src/utils/__tests__/csvExport.test.ts",
-     "src/utils/csvExport.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -483352,6 +483348,10 @@
    [
     "docs/pendencias/_ordem.md",
     3
+   ],
+   [
+    "docs/pendencias/ca-digo-morto-de-ui-c16.md",
+    2
    ],
    [
     ".github/workflows/db-guard.yml",
@@ -483407,10 +483407,6 @@
    ],
    [
     "docs/pendencias/abster-se-sem-fundamento-ia089.md",
-    2
-   ],
-   [
-    "docs/pendencias/alerta-da-sua-te-logada-e83.md",
     2
    ]
   ]

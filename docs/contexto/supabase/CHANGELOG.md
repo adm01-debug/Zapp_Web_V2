@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 04:26 UTC
+
+- **functions** alterado (1): `public.is_admin_or_supervisor(_user_id uuid)`
+
 ## 2026-12-15 21:20 UTC
 
 - **functions** alterado (1): `public.cadastrar_cliente_respondeu_destino(p_sistema text, p_url text, p_segredo_vault_nome text, p_segredo text)`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1179e43a71784b418941def2cb28f7c48e2364fc",
+  "commit": "68b456f9d7dcf80dd4a1e8a6737b77c0332c59ff",
   "branch": "main",
-  "data_commit": "2026-12-16T03:49:54Z",
+  "data_commit": "2026-12-16T04:10:31Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "68b456f9",
+    "data": "2026-12-16",
+    "assunto": "docs(ledger): corrige o C16 sobre o MetricComponents estar consumido (#3998)"
+   },
    {
     "sha": "1179e43a",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "66a24aed",
     "data": "2026-12-14",
     "assunto": "docs(ledger): confirma em producao 9 pendencias de banco declaradas falsas (#4002)"
-   },
-   {
-    "sha": "407ae3b6",
-    "data": "2026-12-14",
-    "assunto": "fix(talk-me): mede o p95 de leitura e de claim e fecha 049/088 (#3990)"
    }
   ],
-  "arquivos_mudados_7d": 1283,
+  "arquivos_mudados_7d": 1269,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 133
+    "mudancas": 129
    }
   ],
   "arquivos_mais_mudados_90d": [
