@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(telefonia): prova o escopo do histórico de chamadas (T43/T45) em vez de it.todo (#3979)",
    "feat(canal-externo): porta unica de mensagens do ecossistema pelo WhatsApp — unifica #4143 e #4148 (#4164)",
    "feat(integration-messages): restaura edge de envio unificado de mensagens — recupera #4141 (#4163)",
    "fix(ci): destrava gates da malha de eventos do kit (0.19.8) e leva o Zapp de 0.3.1 para o motor completo (#4165)",
-   "feat(ia139): anexo no contexto da analise — legenda, nome de arquivo e transcricao por periodo (#4089)",
-   "feat(link): deeplink para conversa do colaborador abre a conversa certa (#4109)"
+   "feat(ia139): anexo no contexto da analise — legenda, nome de arquivo e transcricao por periodo (#4089)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

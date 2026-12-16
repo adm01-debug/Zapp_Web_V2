@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6ee9bfdd2670403c8955692daf4ed724cd5a1866",
+  "sha": "1179e43a71784b418941def2cb28f7c48e2364fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-16 03:37 UTC",
+  "generated_at": "2026-12-16 03:51 UTC",
   "files_total": 15362,
   "code_files": 8825,
-  "code_lines": 1340599
+  "code_lines": 1340621
  },
  "version": "1.3.2",
- "facts_hash": "7a2bd8bbf1a2c70f",
+ "facts_hash": "aad063f6b429296d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -91184,7 +91184,7 @@
   {
    "module": "src/components",
    "files": 2501,
-   "lines": 422110,
+   "lines": 422132,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -169342,7 +169342,7 @@
    },
    {
     "file": "src/components/calls/__tests__/calls-access.test.ts",
-    "name": "T43/T45: "
+    "name": "T43/T45: o cliente repassa o escopo cru e a RPC rebaixa "
    },
    {
     "file": "src/components/calls/__tests__/calls-access.test.ts",
@@ -352425,7 +352425,7 @@
   },
   "src/components/calls/__tests__/calls-access.test.ts": {
    "path": "src/components/calls/__tests__/calls-access.test.ts",
-   "lines": 317,
+   "lines": 339,
    "is_test": true,
    "tables": [
     {
@@ -352489,7 +352489,7 @@
     "T91: os 4 métodos legados do ",
     "T11: o id da chamada não cai em PRNG previsível (",
     "Telefonia — asserções pendentes, com a etapa dona",
-    "T43/T45: ",
+    "T43/T45: o cliente repassa o escopo cru e a RPC rebaixa ",
     "Telefonia — lacunas herdadas (não cobertas pelas 100 etapas)",
     "espera, transferência e conferência de chamada",
     "Telefonia — SRTP explícito (SL-002)",
@@ -482338,10 +482338,19 @@
   }
  },
  "git": {
-  "sha": "6ee9bfdd2670403c8955692daf4ed724cd5a1866",
+  "sha": "1179e43a71784b418941def2cb28f7c48e2364fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "1179e43a",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "test(telefonia): prova o escopo do histórico de chamadas (T43/T45) em vez de it.todo (#3979)",
+    "files": [
+     "src/components/calls/__tests__/calls-access.test.ts"
+    ]
+   },
    {
     "sha": "6ee9bfdd",
     "date": "2026-12-16",
@@ -483321,15 +483330,6 @@
      "src/utils/__tests__/csvExport.test.ts",
      "src/utils/csvExport.ts"
     ]
-   },
-   {
-    "sha": "744af02d",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(ledger): recenso por campo Estado e causa raiz do CI travado (#3954)",
-    "files": [
-     "docs/pendencias/_RECENSO-2026-12-13.md"
-    ]
    }
   ],
   "hot_files": [
@@ -483398,10 +483398,6 @@
     2
    ],
    [
-    "docs/pendencias/_RECENSO-2026-12-13.md",
-    2
-   ],
-   [
     "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
     2
    ],
@@ -483411,6 +483407,10 @@
    ],
    [
     "docs/pendencias/abster-se-sem-fundamento-ia089.md",
+    2
+   ],
+   [
+    "docs/pendencias/alerta-da-sua-te-logada-e83.md",
     2
    ]
   ]

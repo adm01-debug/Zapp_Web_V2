@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6ee9bfdd2670403c8955692daf4ed724cd5a1866",
+  "commit": "1179e43a71784b418941def2cb28f7c48e2364fc",
   "branch": "main",
-  "data_commit": "2026-12-16T00:33:29-03:00",
+  "data_commit": "2026-12-16T03:49:54Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "1179e43a",
+    "data": "2026-12-16",
+    "assunto": "test(telefonia): prova o escopo do histórico de chamadas (T43/T45) em vez de it.todo (#3979)"
+   },
    {
     "sha": "6ee9bfdd",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "407ae3b6",
     "data": "2026-12-14",
     "assunto": "fix(talk-me): mede o p95 de leitura e de claim e fecha 049/088 (#3990)"
-   },
-   {
-    "sha": "507039c1",
-    "data": "2026-12-14",
-    "assunto": "test(contatos): regera a baseline visual da tabela depois da Lixeira (CT-086) (#3992)"
    }
   ],
-  "arquivos_mudados_7d": 1282,
+  "arquivos_mudados_7d": 1283,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15513,
   "arquivos_codigo": 5655,
-  "linhas_codigo": 1038839,
+  "linhas_codigo": 1038861,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2501,
-   "linhas": 422110
+   "linhas": 422132
   },
   "src/config": {
    "arquivos": 3,

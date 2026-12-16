@@ -4366,11 +4366,11 @@
   {
    "arquivo": "src/components/calls/__tests__/calls-access.test.ts",
    "tipo": "unit",
-   "linhas": 317,
+   "linhas": 339,
    "testa": [
     "src/lib/calls/adapters/SipCallAdapter.ts"
    ],
-   "casos": 21
+   "casos": 23
   },
   {
    "arquivo": "src/components/calls/__tests__/ContactPicker.test.tsx",
