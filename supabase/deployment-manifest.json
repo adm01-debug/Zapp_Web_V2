@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "6643e10cc873c725c904a2b3bf5e55ffd6740569a1c153c2e12d59d16280f68d"
+    "sha256": "ca2574e69354fe1131c3b727e329226729485fc8094b18e3b69177484b42547f"
   },
   "summary": {
     "function_count": 105,
     "source_file_count": 224,
-    "verify_jwt_true": 84,
-    "verify_jwt_false": 21
+    "verify_jwt_true": 82,
+    "verify_jwt_false": 23
   },
   "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
   "source_files": [
@@ -2321,8 +2321,8 @@
     {
       "name": "eventos-despachante",
       "entrypoint": "supabase/functions/eventos-despachante/index.ts",
-      "verify_jwt": true,
-      "source_sha256": "faa82f197c291d46ce8eb9aa98ce849cd3019d5d7df68831c4ae11b560795db7",
+      "verify_jwt": false,
+      "source_sha256": "45c84230414931521d06ce0a886a368947e0c44f03250ad5fac6b434f9b5bfac",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -2336,8 +2336,8 @@
     {
       "name": "eventos-inbox",
       "entrypoint": "supabase/functions/eventos-inbox/index.ts",
-      "verify_jwt": true,
-      "source_sha256": "8c7fde2f67cab6aa9c4fdefb69177b2a9626eaee3076def45fbe04412288768e",
+      "verify_jwt": false,
+      "source_sha256": "766e77e0020172e9b3078873ea2089191c53e104fe1e6817483b9533aa39f393",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -3469,5 +3469,5 @@
       ]
     }
   ],
-  "manifest_sha256": "558d9b83869960a112411c464f629ff25a8342a19464cb314c7e8383803c901f"
+  "manifest_sha256": "aae01de12f621f77d9ac92c0114a0bb87f54cb64857ce9f9c2f5c3fbe1703fe8"
 }
