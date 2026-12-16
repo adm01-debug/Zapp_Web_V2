@@ -25,7 +25,7 @@
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-postgres_image="${TALKX_SUPPRESSION_READ_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_SUPPRESSION_READ_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-suppression-read-test-$$"
 test_password="talkx_suppression_read_test_only"
 

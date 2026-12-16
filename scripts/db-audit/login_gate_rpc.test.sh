@@ -26,7 +26,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$(ls "$repo_root"/supabase/migrations/*_login_gate_rpc.sql | head -n1)"
-postgres_image="${LOGIN_GATE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${LOGIN_GATE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-login-gate-test-$$"
 bench_n="${LOGIN_GATE_BENCH_N:-1000}"
 bench_warmup="${LOGIN_GATE_BENCH_WARMUP:-100}"

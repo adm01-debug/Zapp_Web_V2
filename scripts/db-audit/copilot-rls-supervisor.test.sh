@@ -24,7 +24,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 autoria="$repo_root/supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
 join_fix="$repo_root/supabase/migrations/20261107163000_fix_copilot_rls_wrong_join_column.sql"
 migration="${COPILOT_RLS_TEST_MIGRATION:-$repo_root/supabase/migrations/20261115040000_copilot_rls_supervisor.sql}"
-postgres_image="${COPILOT_RLS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${COPILOT_RLS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-copilot-rls-test-$$"
 
 cleanup() {

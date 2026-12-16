@@ -29,7 +29,7 @@ base_migration="$(ls "$repo_root"/supabase/migrations/*_talkx_v4_x021_links_conv
 # o glob acha o arquivo.
 fix_migration="$(ls "$repo_root"/supabase/migrations/*_talkx_conversion_defaults_webhook.sql 2>/dev/null | head -1 || true)"
 
-pg_image="${TALKX_CONV_DEFAULTS_PG_IMAGE:-postgres:17-alpine}"
+pg_image="${TALKX_CONV_DEFAULTS_PG_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 pg_name="zapp-talkx-conv-defaults-$$"
 passed=0
 

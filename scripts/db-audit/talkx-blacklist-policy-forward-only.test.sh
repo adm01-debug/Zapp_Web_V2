@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${TALKX_BLACKLIST_POLICY_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_BLACKLIST_POLICY_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-talkx-blacklist-policy-$RANDOM-$$"
 test_password="talkx_blacklist_policy_test_only"
 

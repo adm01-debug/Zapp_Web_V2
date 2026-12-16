@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-postgres_image="${TALKX_LAUNCH_CHECKS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_LAUNCH_CHECKS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-launch-checks-test-$$"
 test_password="talkx_launch_checks_test_only"
 migration="$repo_root/supabase/migrations/20261010042500_talkx_campaign_launch_checks.sql"

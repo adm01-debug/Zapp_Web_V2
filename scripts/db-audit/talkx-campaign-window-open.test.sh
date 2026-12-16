@@ -24,7 +24,7 @@ set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 migration="${WINDOW_OPEN_TEST_MIGRATION:-$repo_root/supabase/migrations/20261011000003_20261010_talkx_campaigns_dnd_weekdays.sql}"
-postgres_image="${TALKX_WINDOW_OPEN_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_WINDOW_OPEN_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-window-open-test-$$"
 test_password="talkx_window_open_test_only"
 

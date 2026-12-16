@@ -17,7 +17,7 @@ set -euo pipefail
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 migration_prev="$repo_root/supabase/migrations/20261108201000_talkx_x074_analytics_rpcs.sql"
 migration_x074="$repo_root/supabase/migrations/20261205231000_x074_heatmap_hora_da_resposta.sql"
-postgres_image="${X074_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${X074_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="x074-heatmap-test-$$"
 
 cleanup() { if [ -n "${X074_KEEP:-}" ]; then docker rename "$container_name" x074dbg 2>/dev/null || true; else docker rm -f -v "$container_name" >/dev/null 2>&1 || true; fi; }

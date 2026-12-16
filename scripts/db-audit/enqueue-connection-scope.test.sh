@@ -18,7 +18,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20260930200000_enforce_enqueue_connection_scope.sql"
 group_migration="$repo_root/supabase/migrations/20261011155946_enqueue_group_outbound_message.sql"
-postgres_image="${ENQUEUE_SCOPE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${ENQUEUE_SCOPE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-enqueue-scope-test-$$"
 
 cleanup() {

@@ -47,7 +47,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="${1:-$repo_root/supabase/migrations/20260930350000_user_settings_sound_integridade.sql}"
-postgres_image="${SOUND_INTEGRITY_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${SOUND_INTEGRITY_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 
 main_container="zapp-v2-soundint-main-test-$$"
 mut_a_container="zapp-v2-soundint-muta-test-$$"

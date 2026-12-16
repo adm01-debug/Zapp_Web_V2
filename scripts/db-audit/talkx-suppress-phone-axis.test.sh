@@ -12,7 +12,7 @@ set -Eeuo pipefail
 #  d) mantém ACL: só service_role executa.
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${TALKX_SUPPRESS_PHONE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_SUPPRESS_PHONE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-talkx-suppress-phone-$RANDOM-$$"
 test_password="talkx_suppress_phone_test_only"
 

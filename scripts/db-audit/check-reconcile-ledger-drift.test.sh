@@ -5,7 +5,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20260829060000_reconcile_ledger_drift.sql"
 container_name="zapp-v2-ledger-reconcile-test-$$"
-postgres_image="${LEDGER_RECONCILE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${LEDGER_RECONCILE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 passed=0
 
 cleanup() {

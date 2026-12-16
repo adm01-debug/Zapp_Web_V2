@@ -10,7 +10,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20260930460000_harden_talk_me_client_table_privileges.sql"
 search_hardening_migration="$repo_root/supabase/migrations/20261020190001_talk_me_search_hardening.sql"
-postgres_image="${TALK_ME_ACL_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALK_ME_ACL_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-talk-me-acl-test-$$"
 tmp_dir="$(mktemp -d /tmp/zapp-v2-talk-me-acl.XXXXXX)"
 

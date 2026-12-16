@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${MESSAGE_DELIVERY_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${MESSAGE_DELIVERY_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-message-phase1-$RANDOM-$$"
 test_password="message_phase1_test_only"
 concurrency_dir=""

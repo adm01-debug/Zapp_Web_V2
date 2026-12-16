@@ -19,7 +19,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261012134000_auto_reconnect_logs.sql"
-postgres_image="${AUTO_RECONNECT_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${AUTO_RECONNECT_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-auto-reconnect-test-$$"
 
 cleanup() {

@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${NOTIFICATION_ATOMICITY_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${NOTIFICATION_ATOMICITY_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-notification-atomicity-$RANDOM-$$"
 test_password="notification_atomicity_test_only"
 

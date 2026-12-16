@@ -12,7 +12,7 @@ set -Eeuo pipefail
 #  4) revisão otimista, ownership e validação de whitelist/faixas funcionam.
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${TALKX_UPDATE_LIMITS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_UPDATE_LIMITS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-talkx-update-limits-$RANDOM-$$"
 test_password="talkx_update_limits_test_only"
 

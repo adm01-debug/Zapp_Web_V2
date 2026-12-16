@@ -19,7 +19,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261126011000_connections_delete_admin_only.sql"
 pre_state="$repo_root/supabase/migrations/20260319134839_76acd83b-182d-46f0-a127-4a9bdbd0ddee.sql"
-postgres_image="${CONN_DELETE_ADMIN_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${CONN_DELETE_ADMIN_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-conn-delete-admin-test-$$"
 
 cleanup() {

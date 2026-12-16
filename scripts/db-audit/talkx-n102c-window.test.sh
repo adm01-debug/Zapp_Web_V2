@@ -14,7 +14,7 @@ set -Eeuo pipefail
 # o script sai 1. GREEN: aplica a migration e os 4 passam.
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${TALKX_N102C_WINDOW_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_N102C_WINDOW_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-n102c-window-$RANDOM-$$"
 test_password="n102c_window_test_only"
 migration="$repo_root/supabase/migrations/20261011003008_talkx_n102c_window_open.sql"

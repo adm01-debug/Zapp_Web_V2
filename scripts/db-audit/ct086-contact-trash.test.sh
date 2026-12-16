@@ -29,7 +29,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration_file="$repo_root/supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
 off_migration_file="$repo_root/supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
-postgres_image="${CT086_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${CT086_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="ct086-contact-trash-sem-expurgo-test-$$"
 test_password="ct086_test_only"
 

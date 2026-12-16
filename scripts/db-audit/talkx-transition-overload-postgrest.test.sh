@@ -31,7 +31,7 @@ v12_lifecycle="$repo_root/supabase/migrations/20260930650000_talkx_v12_server_li
 guard_sql="$repo_root/scripts/db-audit/check-talkx-transition-contract.sql"
 deno_test="$repo_root/scripts/db-audit/talkx-transition-postgrest.test.ts"
 
-pg_image="${TALKX_TRANSITION_POSTGREST_PG_IMAGE:-postgres:17-alpine}"
+pg_image="${TALKX_TRANSITION_POSTGREST_PG_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 pgrst_image="${TALKX_TRANSITION_POSTGREST_IMAGE:-public.ecr.aws/supabase/postgrest:v14.5}"
 pg_name="zapp-talkx-transition-pg-$$"
 pgrst_name="zapp-talkx-transition-pgrst-$$"

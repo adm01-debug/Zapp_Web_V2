@@ -16,7 +16,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20260930190000_enforce_send_messages_permission_on_enqueue.sql"
 sender_origin_migration="$(ls "$repo_root"/supabase/migrations/*_messages_insert_update_sender_origin.sql 2>/dev/null | head -1)"
-postgres_image="${SEND_MESSAGES_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${SEND_MESSAGES_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-send-msg-test-$$"
 
 cleanup() {

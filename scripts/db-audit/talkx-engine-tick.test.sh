@@ -27,7 +27,7 @@ repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 migration="$repo_root/supabase/migrations/20261001391230_talkx_engine_tick.sql"
 prereq_worker_lease="$repo_root/supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql"
 prereq_completion="$repo_root/supabase/migrations/20260911170000_add_talkx_campaign_completion_rpc.sql"
-postgres_image="${TALKX_ENGINE_TICK_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_ENGINE_TICK_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-engine-tick-test-$$"
 test_password="talkx_engine_tick_test_only"
 

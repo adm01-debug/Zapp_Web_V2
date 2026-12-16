@@ -5,7 +5,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20260909200000_harden_inbox_contact_authorization.sql"
 runtime_contract="$repo_root/scripts/db-audit/inbox-contact-authorization-runtime.sql"
-postgres_image="${INBOX_AUTHZ_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${INBOX_AUTHZ_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-inbox-authz-test-$$"
 
 cleanup() {

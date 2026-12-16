@@ -30,7 +30,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="${1:-$repo_root/supabase/migrations/20260930150000_ai_block03_vocabulary_contract.sql}"
-postgres_image="${AI_VOCAB_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${AI_VOCAB_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 
 main_container="zapp-v2-aivocab-main-test-$$"
 mut_a_container="zapp-v2-aivocab-muta-test-$$"

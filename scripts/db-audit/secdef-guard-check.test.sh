@@ -10,7 +10,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261107153000_fix_gamification_streak_resolutions_guard.sql"
-postgres_image="${SECDEF_GUARD_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${SECDEF_GUARD_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-secdef-guard-test-$$"
 tmp_dir="$(mktemp -d /tmp/zapp-v2-secdef-guard-test.XXXXXX)"
 

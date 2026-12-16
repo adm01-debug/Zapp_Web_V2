@@ -27,7 +27,7 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration_prev="$repo_root/supabase/migrations/20260930330000_talkx_suppress_contact_phone_axis.sql"
 migration="$repo_root/supabase/migrations/20261002581230_talkx_v4_x029_optout.sql"
-postgres_image="${TALKX_OPTOUT_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_OPTOUT_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-optout-test-$$"
 test_password="talkx_optout_test_only"
 

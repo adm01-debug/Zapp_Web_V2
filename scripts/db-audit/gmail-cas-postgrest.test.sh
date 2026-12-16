@@ -8,7 +8,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migrations_dir="$repo_root/supabase/migrations"
 
-pg_image="${GMAIL_CAS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+pg_image="${GMAIL_CAS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 pgrst_image="${GMAIL_CAS_TEST_POSTGREST_IMAGE:-public.ecr.aws/supabase/postgrest:v14.5}"
 umask 077
 run_dir="$(mktemp -d "${TMPDIR:-/tmp}/zapp-gmail-cas.XXXXXX")"

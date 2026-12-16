@@ -13,7 +13,7 @@ set -Eeuo pipefail
 #   e) payload válido                 -> grava e incrementa revision (regressão).
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${TALKX_UPDATE_LIMITS_CASTS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_UPDATE_LIMITS_CASTS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-talkx-update-limits-casts-$RANDOM-$$"
 test_password="talkx_update_limits_casts_test_only"
 

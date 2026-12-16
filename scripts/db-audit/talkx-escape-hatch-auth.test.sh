@@ -13,7 +13,7 @@ set -Eeuo pipefail
 #   d) RPC (dono)                 -> continua funcionando (regressão).
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${TALKX_ESCAPE_HATCH_AUTH_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_ESCAPE_HATCH_AUTH_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-talkx-escape-hatch-auth-$RANDOM-$$"
 test_password="talkx_escape_hatch_auth_test_only"
 

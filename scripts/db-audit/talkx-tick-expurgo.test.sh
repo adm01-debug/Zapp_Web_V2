@@ -71,7 +71,7 @@ assert_not_has() {
 
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 docker info >/dev/null 2>&1 || fail 'Docker daemon nao acessivel'
-pg_image="${TALKX_MDB01_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+pg_image="${TALKX_MDB01_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 docker run --rm -d --name "$cid" -e POSTGRES_PASSWORD=talkx_mdb01_test_only "$pg_image" >/dev/null
 
 ready=false

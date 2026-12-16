@@ -18,7 +18,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 guard_sql="$repo_root/scripts/db-audit/check-live-invariants.sql"
 container_name="zapp-v2-live-invariants-test-$$"
-postgres_image="${LIVE_INVARIANTS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${LIVE_INVARIANTS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 passed=0
 
 cleanup() {

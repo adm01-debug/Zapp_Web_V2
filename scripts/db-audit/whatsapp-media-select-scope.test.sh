@@ -23,7 +23,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration_policy="$repo_root/supabase/migrations/20261011010000_fix_whatsapp_media_select_contact_scope.sql"
 migration_rpc="$repo_root/supabase/migrations/20261010211000_enqueue_outbound_message_media_url_scope.sql"
-postgres_image="${WHATSAPP_MEDIA_SCOPE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${WHATSAPP_MEDIA_SCOPE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-whatsapp-media-scope-test-$$"
 
 cleanup() {

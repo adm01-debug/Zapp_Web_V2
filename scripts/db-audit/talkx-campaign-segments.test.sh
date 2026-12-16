@@ -38,7 +38,7 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261002641230_talkx_v4_x057_segmentos.sql"
-postgres_image="${TALKX_CAMPAIGN_SEGMENTS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_CAMPAIGN_SEGMENTS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-campaign-segments-test-$$"
 test_password="talkx_campaign_segments_test_only"
 

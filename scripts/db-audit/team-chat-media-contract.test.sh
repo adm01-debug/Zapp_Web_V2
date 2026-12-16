@@ -39,7 +39,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migrations_dir="$repo_root/supabase/migrations"
 migration_file="20261007010651_team_chat_media_contract_locators.sql"
-postgres_image="${TEAM_CHAT_MEDIA_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TEAM_CHAT_MEDIA_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-team-chat-media-$$"
 
 # Migrations REAIS que montam o estado anterior, na ordem de versão.

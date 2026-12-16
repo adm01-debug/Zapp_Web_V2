@@ -19,7 +19,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20260930260000_team_reaction_membership_guard.sql"
-postgres_image="${TEAM_REACTION_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TEAM_REACTION_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-team-reaction-test-$$"
 
 cleanup() {

@@ -19,7 +19,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migrations_dir="$repo_root/supabase/migrations"
 f35="$migrations_dir/20261001261230_f35_multiplix_audiences.sql"
 migration="$migrations_dir/20261010101613_revoke_execute_public_multiplix_trigger.sql"
-postgres_image="${MULTIPLIX_REVOKE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${MULTIPLIX_REVOKE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-multiplix-revoke-test-$$"
 
 cleanup() {

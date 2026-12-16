@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${TALKX_HISTORY_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_HISTORY_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 precreate_runtime="${TALKX_HISTORY_PRECREATE_RUNTIME:-true}"
 invalid_prestate="${TALKX_HISTORY_INVALID_PRESTATE:-false}"
 invalid_live_prestate="${TALKX_HISTORY_INVALID_LIVE_PRESTATE:-false}"

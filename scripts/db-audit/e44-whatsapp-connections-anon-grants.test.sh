@@ -21,7 +21,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261009000118_revoke_whatsapp_connections_anon_grants.sql"
-postgres_image="${E44_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${E44_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-e44-grants-test-$$"
 passed=0
 

@@ -29,7 +29,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261218120000_external_projects_cadastro.sql"
 anterior="$repo_root/supabase/migrations/20261217090000_external_projetos_ecossistema.sql"
-image="${EXTERNAL_PROJECTS_CADASTRO_TEST_IMAGE:-postgres:17-alpine}"
+image="${EXTERNAL_PROJECTS_CADASTRO_TEST_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 
 ok=0
 pass() { ok=$((ok + 1)); echo "[OK] $*"; }

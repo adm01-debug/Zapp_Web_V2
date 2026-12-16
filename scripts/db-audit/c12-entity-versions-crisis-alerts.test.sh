@@ -21,7 +21,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 mig_versions="$repo_root/supabase/migrations/20261209032210_entity_versions_playbooks.sql"
 mig_crisis="$repo_root/supabase/migrations/20261209032200_crisis_room_alerts_dedupe.sql"
-postgres_image="${C12_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${C12_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-c12-entity-versions-test-$$"
 passed=0
 

@@ -48,7 +48,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # Override existe só para o teste de mutação local (rodar contra uma cópia
 # adulterada fora do repo); CI e uso normal apontam para o diretório real.
 migrations_dir="${DASH_RLS_TEST_MIGRATIONS_DIR:-$repo_root/supabase/migrations}"
-postgres_image="${DASH_RLS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${DASH_RLS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-dash-rls-test-$$"
 
 cleanup() {

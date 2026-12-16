@@ -47,7 +47,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261011094027_assume_return_conversation.sql"
-postgres_image="${ASSUME_RETURN_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${ASSUME_RETURN_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-assume-return-test-$$"
 tmp_base="${TMPDIR:-$repo_root/.tmp}"
 tmp_dir="$tmp_base/zapp-v2-assume-return-test.$$"

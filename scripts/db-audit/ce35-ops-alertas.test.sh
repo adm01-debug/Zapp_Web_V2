@@ -11,7 +11,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql"
-postgres_image="${CE35_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${CE35_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-ce35-test-$$"
 
 cleanup() {

@@ -65,7 +65,7 @@ for m in "${antes[@]}"; do
   [[ -f "$m" ]] || { echo "[FAIL] migration base nao encontrada: $m" >&2; exit 1; }
 done
 
-postgres_image="${PROFILES_CAN_DOWNLOAD_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${PROFILES_CAN_DOWNLOAD_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-can-download-test-$$"
 
 cleanup() {

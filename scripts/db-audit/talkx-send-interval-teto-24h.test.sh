@@ -11,7 +11,7 @@ set -Eeuo pipefail
 #  4) a RPC aceita 86400000 (24h exatos) e um valor normal (5000ms).
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${TALKX_SEND_INTERVAL_TETO_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_SEND_INTERVAL_TETO_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-talkx-teto-$RANDOM-$$"
 test_password="talkx_teto_24h_test_only"
 

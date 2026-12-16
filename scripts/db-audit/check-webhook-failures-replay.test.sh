@@ -12,7 +12,7 @@ replay_migration="$repo_root/supabase/migrations/20261126010000_webhook_failures
 acl_guard_sql="$repo_root/scripts/db-audit/check-webhook-failures-acl.sql"
 replay_guard_sql="$repo_root/scripts/db-audit/check-webhook-failures-replay.sql"
 container_name="zapp-v2-webhook-replay-test-$$"
-postgres_image="${WEBHOOK_REPLAY_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${WEBHOOK_REPLAY_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 passed=0
 
 cleanup() {

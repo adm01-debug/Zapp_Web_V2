@@ -8,7 +8,7 @@ set -Eeuo pipefail
 # recusa dos payloads inválidos (os mesmos limites que a edge valida).
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${MESSAGE_DELIVERY_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${MESSAGE_DELIVERY_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-interactive-$RANDOM-$$"
 test_password="interactive_test_only"
 

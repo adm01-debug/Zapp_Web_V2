@@ -22,7 +22,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261004185228_team_membership_bootstrap_owner_grants.sql"
 membership_auth_migration="$repo_root/supabase/migrations/20261030160000_tcm_insert_member_conversation_authorization.sql"
-postgres_image="${TEAM_MEMBERSHIP_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TEAM_MEMBERSHIP_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-team-membership-test-$$"
 
 cleanup() {

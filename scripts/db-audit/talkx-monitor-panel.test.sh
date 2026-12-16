@@ -13,7 +13,7 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261010060000_talkx_monitor_panel.sql"
-postgres_image="${TALKX_MONITOR_PANEL_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_MONITOR_PANEL_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-monitor-panel-test-$$"
 test_password="talkx_monitor_panel_test_only"
 
