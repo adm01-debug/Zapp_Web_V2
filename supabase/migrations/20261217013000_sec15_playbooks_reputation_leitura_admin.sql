@@ -17,6 +17,8 @@
 
 DROP POLICY IF EXISTS "Authenticated can view playbooks" ON public.playbooks;
 
+DROP POLICY IF EXISTS "Admins can view playbooks" ON public.playbooks;
+
 CREATE POLICY "Admins can view playbooks"
   ON public.playbooks
   FOR SELECT
@@ -24,6 +26,8 @@ CREATE POLICY "Admins can view playbooks"
   USING (public.is_admin_or_supervisor((SELECT auth.uid())));
 
 DROP POLICY IF EXISTS "Authenticated can view reputation" ON public.number_reputation;
+
+DROP POLICY IF EXISTS "Admins can view reputation" ON public.number_reputation;
 
 CREATE POLICY "Admins can view reputation"
   ON public.number_reputation
