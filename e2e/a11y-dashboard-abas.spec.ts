@@ -37,8 +37,11 @@ async function violacoes(page: Page, seletor: string, regras: string[]) {
             ...v,
             nodes: v.nodes.filter((n) => {
               const alvo = n.target.join(' ');
-              if (/sonner-toaster|sonner-toast/.test(alvo)) return false;
-              return !n.element?.closest('[data-sonner-toast]:not([data-mounted="true"])');
+              const toast = /sonner-toaster|sonner-toast|radix-_r_/.test(alvo);
+              if (toast && n.element?.closest('[data-sonner-toast]:not([data-mounted="true"])')) return false;
+              // Aba do Radix em transicao: o painel ainda esta sobre o trigger e o axe ve o trigger
+              // por tras. So o trigger (prefixo radix-) e transitorio; o conteudo dele nao.
+              return !(toast && n.element?.matches?.('[id^="radix-"][id*="-trigger-"]'));
             }),
           }));
           return estaveis.map((v) => ({
