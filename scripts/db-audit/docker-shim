@@ -25,7 +25,6 @@ PG_PASS="${POSTGRES_SERVICE_PASS:-shim_test_password}"
 PG_USER="${POSTGRES_SERVICE_USER:-postgres}"
 DOCKER_SHIM_STATE_DIR="${DOCKER_SHIM_STATE_DIR:-/tmp/docker-shim-state}"
 STATE="$DOCKER_SHIM_STATE_DIR"
-RELEASED="${STATE}.released"
 
 if [[ "${SKIP_DOCKER_SHIM:-}" == "1" ]]; then
   exec "$DOCKER_REAL" "$@"
@@ -42,15 +41,13 @@ _sanitize() {
 
 _has_state() { [[ -f "$STATE/$1.db" ]]; }
 
-# Marca, por nome de container, que as fixtures do cluster já foram liberadas.
-# Fica FORA de `$STATE`: o `rm` com estado apaga `$STATE/*.liberado` de propósito
-# (o mesmo nome pode reaparecer num cluster novo), e um marcador dentro de
-# `$STATE` era zerado pelo cleanup do shim antes do `rm` sem estado do mesmo nome
-# -- que então repetia os DROP ROLE (8 !== 5 no teste de confiabilidade).
+# Marca, por nome de container, que a limpeza daquele nome já aconteceu. Fica em
+# `$STATE` porque o `rm` com estado apaga `$STATE/<name>.db`/`.roles`, mas o
+# marcador continua valendo para o `rm` sem estado do mesmo nome.
 _marcar_liberado() {
   local cname="$1"
-  mkdir -p "$RELEASED" 2>/dev/null || true
-  : > "$RELEASED/$cname.liberado" 2>/dev/null || true
+  mkdir -p "$STATE" 2>/dev/null || true
+  : > "$STATE/$cname.liberado" 2>/dev/null || true
 }
 
 # Algum container do shim está vivo? Enquanto houver um, as roles
@@ -142,7 +139,7 @@ _liberar_roles_do_docker_real() {
     break
   done
   [[ -n "$cname" ]] || return 0
-  [[ -e "$STATE/$cname.liberado" || -e "$RELEASED/$cname.liberado" ]] && return 0
+  [[ -e "$STATE/$cname.liberado" ]] && return 0
   _shim_tem_container_ativo && return 0
   # `rm` é idempotente: o container pode já ter sido removido pelo cleanup do
   # próprio contrato. Não tocar em role nesse caso.
