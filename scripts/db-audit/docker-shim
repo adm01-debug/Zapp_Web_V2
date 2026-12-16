@@ -51,6 +51,7 @@ _marcar_liberado() {
   local cname="$1"
   mkdir -p "$RELEASED" 2>/dev/null || true
   : > "$RELEASED/$cname.liberado" 2>/dev/null || true
+  echo "MARK $RELEASED/$cname.liberado" >&2
 }
 
 # Algum container do shim está vivo? Enquanto houver um, as roles
@@ -379,6 +380,10 @@ case "${1:-}" in
     # roles são liberadas quando o shim fica vazio.
     if _banco_shim_ativo_para ""; then
       rm -f "$STATE/$cname.db" "$STATE/$cname.roles"
+      # Libera o nome: o `rm` sem estado do mesmo nome (o trap do contrato
+      # repete a limpeza) não pode dropar as roles que ainda são do outro
+      # container. O marcador fora de `$STATE` sobrevive ao `rm` final.
+      _marcar_liberado "$cname"
       # Marcar como liberado aqui silencia o `rm` sem estado do mesmo nome (o
       # trap do contrato repete a limpeza), e as fixtures que o container real
       # daquele nome criou no cluster nunca saem.
