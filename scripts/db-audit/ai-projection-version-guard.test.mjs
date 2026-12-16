@@ -132,9 +132,9 @@ const RESET = `DELETE FROM public.conversation_analyses WHERE contact_id='${CONT
 UPDATE public.contacts SET ai_sentiment=null, ai_priority=null, ai_projection_updated_at=null, ai_projection_analysis_id=null WHERE id='${CONTATO}';`;
 
 const PRE_SQL = `
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $role_guard$;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $role_guard$;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $role_guard$;
 
 -- Superfície mínima fiel ao banco real: as migrations aplicadas em seguida
 -- completam as colunas do bloco de IA.

@@ -34,9 +34,9 @@ GRANT USAGE ON SCHEMA auth TO PUBLIC;
 CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claim.role', true), '')::text
 $$;
-CREATE ROLE service_role NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE anon NOLOGIN;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN; END IF; END $role_guard$;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $role_guard$;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $role_guard$;
 
 CREATE TABLE public.talkx_campaigns (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

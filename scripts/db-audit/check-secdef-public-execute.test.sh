@@ -115,9 +115,9 @@ wait_for_postgres || fail "PostgreSQL descartavel ($postgres_image) nao ficou pr
 # Roles e default ACL do Supabase Cloud: postgres concede EXECUTE em public a
 # authenticated e service_role (pg_default_acl por schema) e PUBLIC vem do global.
 psql_sql "
-  CREATE ROLE anon NOLOGIN;
-  CREATE ROLE authenticated NOLOGIN;
-  CREATE ROLE service_role NOLOGIN BYPASSRLS;
+  DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $role_guard$;
+  DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $role_guard$;
+  DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $role_guard$;
   CREATE ROLE outro_dono NOLOGIN;
   GRANT CREATE ON SCHEMA public TO outro_dono;
   CREATE SCHEMA outro;

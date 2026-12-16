@@ -123,7 +123,7 @@ CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
 $$;
 CREATE ROLE anon;
 CREATE ROLE authenticated;
-CREATE ROLE service_role BYPASSRLS;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role BYPASSRLS; END IF; END $role_guard$;
 
 CREATE TABLE public.profiles (
   id uuid PRIMARY KEY,

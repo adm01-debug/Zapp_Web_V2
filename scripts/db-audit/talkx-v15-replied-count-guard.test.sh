@@ -43,7 +43,7 @@ $$;
 CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claim.role', true), '')::text
 $$;
-CREATE ROLE authenticated NOLOGIN;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $role_guard$;
 
 CREATE TABLE public.profiles (
   id uuid PRIMARY KEY,
