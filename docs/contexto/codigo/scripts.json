@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 473,
+ "total": 474,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -73,9 +73,18 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/check-migrations.mjs",
+   "descricao": "* check-migrations — o repositorio continua sendo a verdade do banco.",
+   "linhas": 198,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/check-promo-tarefas.mjs",
    "descricao": "* check-promo-tarefas — reprova edição local da cópia vendor do promo-tarefas.",
-   "linhas": 89,
+   "linhas": 149,
    "env": [],
    "npm_scripts": [
     "check:promo-tarefas"
@@ -2479,7 +2488,7 @@
   {
    "arquivo": "scripts/db-audit/runtime-config.test.sh",
    "descricao": null,
-   "linhas": 125,
+   "linhas": 127,
    "env": [
     "TEST_EVIDENCE_DIR"
    ],

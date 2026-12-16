@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7189c7aa9199794160f89f6d966062685242957a",
+  "commit": "4caf0f28fac0dcac4bcb21b6fcee430ab6da9deb",
   "branch": "main",
-  "data_commit": "2026-12-16T00:50:58Z",
+  "data_commit": "2026-12-15T22:46:56-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4caf0f28",
+    "data": "2026-12-15",
+    "assunto": "fix(ci): destrava gates da malha de eventos do kit (0.19.8) e leva o Zapp de 0.3.1 para o motor completo (#4165)"
+   },
    {
     "sha": "7189c7aa",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "10b54f86",
     "data": "2026-12-14",
     "assunto": "feat(dispositivos): entrada para instalar o app (#3984)"
-   },
-   {
-    "sha": "4b7fa4c0",
-    "data": "2026-12-14",
-    "assunto": "docs(ledger): fecha 6 cards conferidos no codigo (5 de a11y + envio agendado L01) (#3978)"
    }
   ],
-  "arquivos_mudados_7d": 1173,
+  "arquivos_mudados_7d": 1268,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 288
+    "mudancas": 310
    },
    {
     "pasta": "src/components/dashboard",
@@ -176,16 +176,16 @@
     "mudancas": 208
    },
    {
+    "pasta": "src/vendor/promo-tarefas",
+    "mudancas": 197
+   },
+   {
     "pasta": "src/components/contacts",
     "mudancas": 161
    },
    {
     "pasta": "src/hooks/__tests__",
     "mudancas": 159
-   },
-   {
-    "pasta": "src/vendor/promo-tarefas",
-    "mudancas": 148
    },
    {
     "pasta": "src/components/team-chat",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -215,15 +215,15 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
@@ -246,15 +246,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 9
-   },
-   {
     "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
     "mudancas": 8
    },
    {
     "arquivo": "src/components/team-chat/TeamChatPanel.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 8
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15462,
-  "arquivos_codigo": 5623,
-  "linhas_codigo": 1030851,
+  "arquivos_total": 15499,
+  "arquivos_codigo": 5650,
+  "linhas_codigo": 1036123,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -324,14 +324,14 @@
   "modulos": 152,
   "componentes": 988,
   "hooks": 609,
-  "edge_functions": 97,
-  "tabelas": 241,
-  "migrations": 1277,
-  "cron_jobs": 53,
-  "testes": 3106,
+  "edge_functions": 101,
+  "tabelas": 247,
+  "migrations": 1281,
+  "cron_jobs": 54,
+  "testes": 3115,
   "workflows": 26,
-  "scripts": 473,
-  "docs_md": 4029
+  "scripts": 474,
+  "docs_md": 4032
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -620,7 +620,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 81
+   "linhas": 100
   },
   "generate_audit_pdf.ts": {
    "arquivos": 1,
@@ -650,9 +650,13 @@
    "arquivos": 2,
    "linhas": 337
   },
+  "scripts/check-migrations.mjs": {
+   "arquivos": 1,
+   "linhas": 198
+  },
   "scripts/check-promo-tarefas.mjs": {
    "arquivos": 1,
-   "linhas": 89
+   "linhas": 149
   },
   "scripts/ci": {
    "arquivos": 237,
@@ -839,8 +843,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 477,
-   "linhas": 144314
+   "arquivos": 503,
+   "linhas": 149309
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -966,12 +970,12 @@
   }
  ],
  "qualidade": {
-  "any": 431,
-  "console_log": 515,
+  "any": 435,
+  "console_log": 517,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,
-  "arquivos_acima_500_linhas": 117
+  "arquivos_acima_500_linhas": 118
  },
  "todos": [
   {
@@ -1333,6 +1337,8 @@
    "talkx-report",
    "talkx-scheduler",
    "talkx-storage-purge",
+   "tarefas-api",
+   "tarefas-inbox",
    "voice-copilot-action"
   ],
   "edges_chamadas_sem_pasta": [],
@@ -1372,6 +1378,9 @@
    "multiplix_search_audience",
    "record_incoming_call_event",
    "sync_interaction_from_zapp",
+   "tarefas_api_atualizar",
+   "tarefas_api_listar",
+   "tarefas_processar_evento",
    "zapp_catalog_stats"
   ],
   "componentes_orfaos": [

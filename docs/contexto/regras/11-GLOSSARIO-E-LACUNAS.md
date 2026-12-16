@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7189c7aa91` · branch `main` · 2026-12-16 00:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4caf0f28fa` · branch `main` · 2026-12-16 01:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -11,6 +11,8 @@
 | `_rb_message_reactions_one_per_agent_20261107121000` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | types.ts |
 | `_zapp_fn_before` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | types.ts |
 | `_zapp_mig133_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | types.ts |
+| `acesso_papeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `agent_achievements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `agent_mini_game_xp_daily` | [RLS-sem-policy: intencional] Acumulador diário de XP do mini-game. Escrito pelos triggers/edge functions via service_role; leitura pela RPC security-definer get_agent_mini_game_stats. | 7 colunas | migration |
 | `agent_presence` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
@@ -54,6 +56,8 @@
 | `channel_routing_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `chatbot_executions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `chatbot_flows` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `chave_mestra_alvo` | Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo. | 3 colunas | migration |
+| `chave_mestra_registro` | Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono. | 6 colunas | migration |
 | `city_whitelist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `client_wallet_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `cliente_respondeu_endpoints` | Consumidores de cliente.respondeu v1. Cada linha = um sistema (champions, gifts, ...).  | 7 colunas | migration |
@@ -107,6 +111,9 @@
 | `email_signatures` | Assinaturas de e-mail do proprio usuario (nome, HTML) com no maximo uma padrao por dono (indice unico parcial em user_id when is_default). Dono em user_id = auth.uid(); acesso so do dono. | 7 colunas | migration |
 | `email_threads` | Threads do Gmail sincronizadas por conta (gmail_accounts), com contato associado, atribuicao e remetente da ultima mensagem. | 20 colunas | migration |
 | `entity_versions` | Histórico imutável e numerado por entidade (entity_type + entity_id + version_number). Gravado só por gatilho SECURITY DEFINER (entity_versions_snapshot); hoje versiona playbooks (criar/editar/excluir, 50 versões por entidade). Leitura admin/supervisor; INSERT bloqueado para authenticated. | 8 colunas | migration |
+| `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `favorite_contacts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `feature_flags` | Feature flags globais (key -> enabled). Leitura por qualquer usuario autenticado, escrita apenas admin via RLS. Consumido por useFeatureFlag no front. | 11 colunas | migration |
 | `followup_executions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -151,6 +158,8 @@
 | `ops.hermes_change_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
 | `ops_alert_thresholds` | C-E35: limiares dos alertas operacionais (disco, conexoes, backup). Ajuste por UPDATE, sem deploy. | 6 colunas | migration |
 | `optout_call_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
+| `outbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `outbox_entregas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `outbox_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | types.ts |
 | `passkey_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
@@ -158,6 +167,7 @@
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `pinned_conversations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `playbooks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `pode_fechar_sinais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `products` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `profiles` | Perfil de atendente ligado a auth.users: nome, avatar, departamento e role em cache (fonte de verdade de permissao = user_roles + role_permissions). | 21 colunas | migration |
 | `prova_anterior` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
@@ -172,6 +182,7 @@
 | `rate_limit_configs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `rate_limit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `reconnection_logs` | Historico das tentativas de reconexao por conexao. Escrito pelo sistema (service_role); retencao de 30 dias. | 6 colunas | migration |
+| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
 | `reminders` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `role_permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `sales_deals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
@@ -227,6 +238,26 @@
 | `talkx_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 26 colunas | migration |
 | `talkx_test_send_claims` | [RLS-sem-policy: intencional] Claims para envios de teste do TalkX. Só service_role via talkx-send. | 5 colunas | migration |
 | `talkx_test_sends` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `tarefa_anexos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `tarefa_carteira` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `tarefa_checklist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `tarefa_colunas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `tarefa_comentarios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `tarefa_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
+| `tarefa_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `tarefa_feriados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `tarefa_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `tarefa_modelos_aviso` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `tarefa_motivos_cancelamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `tarefa_papeis_vagos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `tarefa_quadros` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
+| `tarefa_robo_execucoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `tarefa_robo_passos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `tarefa_robo_versoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
+| `tarefa_robos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
+| `tarefa_rodizio_posicao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
+| `tarefa_times_dp` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
+| `tarefas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 50 colunas | migration |
 | `team_chat_media_acl_r2_db_020_rb` | [RLS-sem-policy: intencional] Tabela de rebuild para ACL de mídia do Team Chat. Só service_role durante scripts de migração. | 5 colunas | migration |
 | `team_conversation_members` | Members of a team conversation with read/mute state | 9 colunas | migration |
 | `team_conversations` | Chat conversations between team members (direct, group, department) | 11 colunas | migration |
@@ -276,38 +307,7 @@
 | `MessageTemplate` (TS) | formal \| informal \| promo |  | `src/components/catalog/sendProductUtils.ts` |
 | `SendMode` (TS) | product \| variant |  | `src/components/catalog/sendProductUtils.ts` |
 | `EDGE_CONDITIONS` (TS) | { value: 'true', label: 'Verdadeiro' }, { value: 'false', label: 'Falso' }, |  | `src/components/chatbot/chatbotNodeConfig.ts` |
-| `PRESENCE_OPTIONS` (TS) | { value: 'available', label: 'Disponível (online)' }, { value: 'unavailable', label: 'Indisponível (offline)' }, |  | `src/components/connections/instancePresenceOptions.ts` |
-| `ContactViewMode` (TS) | grid \| list \| table \| map \| kanban \| analytics |  | `src/components/contacts/ContactViewSwitcher.tsx` |
-| `AlertLevel` (TS) | ok \| warning \| critical |  | `src/components/copilot/SpeedToLeadAlert.tsx` |
-| `TransparencyLabelVariant` (TS) | inline \| banner \| badge |  | `src/components/copilot/TransparencyLabel.tsx` |
-| `SystemHealthGrade` (TS) | excelente \| bom \| atencao \| critico |  | `src/components/dashboard/systemHealth.ts` |
-| `SystemHealthTone` (TS) | success \| info \| warning \| danger |  | `src/components/dashboard/systemHealth.ts` |
-| `SystemHealthItemStatus` (TS) | ok \| warn \| bad |  | `src/components/dashboard/systemHealth.ts` |
-| `SystemHealthItemId` (TS) | connections \| failures \| stalled |  | `src/components/dashboard/systemHealth.ts` |
-| `GoalStatusTone` (TS) | success \| primary \| warning \| destructive |  | `src/components/dashboard/goals/goalsStatus.ts` |
-| `TrendDirection` (TS) | up \| down \| neutral |  | `src/components/dashboard/metrics/types.ts` |
-| `MetricSize` (TS) | sm \| md \| lg \| xl |  | `src/components/dashboard/metrics/types.ts` |
-| `MetricVariant` (TS) | default \| success \| warning \| danger \| info |  | `src/components/dashboard/metrics/types.ts` |
-| `MOTIVATION_PHRASES` (TS) | 'Disciplina hoje, resultados amanhã.', 'Cada conversa é uma oportunidade.', 'Constância vence intensidade.', 'Um passo de cada vez, sempre em frente.', 'Excelência é hábito, não acidente.', 'Foco no cliente, resultado garantido.', 'Hoje é um bom dia para superar ontem.', |  | `src/components/dashboard/overview/motivationPhrases.ts` |
-| `SLARateTone` (TS) | success \| warning \| destructive |  | `src/components/dashboard/sla/slaRate.ts` |
-| `FeatureState` (TS) | active \| disabled |  | `src/components/docs/featuresSectionsData.ts` |
-| `AchievementType` (TS) | fast_response \| streak \| first_message \| resolution \| perfect_rating \| level_up \| daily_goal \| speed_demon \| achievement |  | `src/components/gamification/AchievementToast.tsx` |
-| `GameType` (TS) | speed-typing \| quiz \| response-match \| emoji-decode |  | `src/components/gamification/miniGamesData.ts` |
-| `EPHEMERAL_OPTIONS` (TS) | { value: '0', label: 'Desligado' }, { value: '86400', label: '24 horas' }, { value: '604800', label: '7 dias' }, { value: '7776000', label: '90 dias' }, |  | `src/components/groups/groupEvolutionOptions.ts` |
-| `MediaVolumeControlVariant` (TS) | bubble \| overlay \| sidebar |  | `src/components/inbox/MediaVolumeControl.tsx` |
-| `TransferTargetType` (TS) | agent \| queue |  | `src/components/inbox/TransferDialog.tsx` |
-| `ResultType` (TS) | message \| contact \| transcription \| action \| crm |  | `src/components/inbox/useGlobalSearchData.ts` |
-| `DateFilter` (TS) | all \| today \| 7days \| 30days \| 90days |  | `src/components/inbox/useGlobalSearchData.ts` |
-| `MediaTypeFilter` (TS) | all \| text \| image \| video \| audio \| document \| link |  | `src/components/inbox/useGlobalSearchData.ts` |
-| `AnalysisPeriod` (TS) | all \| last_interaction \| today \| 3d \| 7d \| 14d \| 30d \| 90d \| custom |  | `src/components/inbox/ai-tools/PeriodFilterSelector.tsx` |
-| `ConversationTab` (TS) | chat \| files \| ia \| crm \| orders \| history \| tasks \| notes |  | `src/components/inbox/chat/ConversationTabs.tsx` |
-| `DialogKey` (TS) | quickReplies \| slashCommands \| transferDialog \| scheduleDialog \| callDialog \| globalSearch \| chatSearch \| interactiveBuilder \| forwardDialog \| locationPicker \| aiAssistant \| catalogDirect \| whisper \| templatesWithVars \| realtimeTranscription \| closeDialog |  | `src/components/inbox/chat/dialogKeys.ts` |
-| `ActiveTool` (TS) | chatSearch \| objections \| university \| aiAssistant \| summary |  | `src/components/inbox/chat/dialogKeys.ts` |
-| `SendTimelineState` (TS) | done \| current \| pending \| error |  | `src/components/inbox/chat/messageSendTimeline.ts` |
-| `EstadoDeEnvio` (TS) | queued \| inFlight \| failed |  | `src/components/inbox/chat/messageSendTimeline.ts` |
-| `MorphState` (TS) | idle \| loading \| success \| error |  | `src/components/inbox/chat/motion/MorphButton.tsx` |
-| `MotionTone` (TS) | info \| primary \| success \| warning \| destructive \| whatsapp |  | `src/components/inbox/chat/motion/tone.ts` |
-| … +465 linhas — lista completa em `context.json` | | | |
+| … +505 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -349,7 +349,6 @@
 | status | valor `string` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-api/index.ts` |
 | status | valor `invalid_output` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/voice-agent/index.ts` |
 | status | valor `opt_in` para `consent_status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/adapters/evolutionAdapter.ts` |
-| status | valor `required` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/auth/ProtectedRoute.tsx` |
 | status | valor `ativo` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/crm360/CompanyFormDialog.tsx` |
 | status | valor `uploading` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/inbox/FileUploader.tsx`<br>`escreve:src/components/inbox/useFileUploadLogic.ts` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/inbox/collaboration/ViewersIndicator.tsx`<br>`compara:src/hooks/analytics/useRealtimeDashboard.ts`<br>`compara:src/hooks/chat/useTypingPresence.ts`<br>`compara:src/hooks/communication/useAudioMemes.ts` |
@@ -360,7 +359,6 @@
 | status | valor `qr_pending` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/omnichannel/OmnichannelInbox.tsx`<br>`compara:supabase/functions/_shared/evolution-webhook-handlers.ts`<br>`compara:supabase/functions/connection-health-check/index.ts`<br>`compara:supabase/functions/evolution-webhook/index.ts` |
 | status | valor `unmeasured` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/security/SecurityOverview.tsx` |
 | status | valor `on` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/SecurityOverview.tsx` |
-| status | valor `off` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/SecurityOverview.tsx` |
 | status | valor `enabled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/SecuritySettingsPanel.tsx`<br>`escreve:src/components/security/SecuritySettingsPanel.tsx` |
 | status | valor `fallback` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/settings/ai-providers/AIProviderHealthPanel.tsx`<br>`compara:supabase/functions/_shared/ai-usage.ts` |
 | status | valor `decided` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/talkx/TalkXCampaignRunning.tsx`<br>`compara:src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx`<br>`compara:src/hooks/integrations/useTalkXAbStats.ts`<br>`escreve:src/hooks/integrations/useTalkXAbStats.ts` |
@@ -462,6 +460,7 @@
 | rls | `gmail_oauth_states`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `link_preview_cache`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `messages`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/monitoring/hooks/useMonitoringActions.ts` |
+| rls | `pode_fechar_sinais`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `query_telemetry`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/pages/AdminTelemetriaPage.tsx` |
 | rls | `sla_alert_preferences`: acessada do front (1 arquivo(s)) sem RLS (disabled) | `src/hooks/sla/useSlaAlertPreferences.ts` |
 | rls | `sla_violations`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/sla/useSlaViolations.ts` |
@@ -615,8 +614,10 @@
 - `copilot_objection_catalog.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `scheduled_report_attempts.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `cliente_respondeu_outbox.ultimo_http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 166/246 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
+- 195/277 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

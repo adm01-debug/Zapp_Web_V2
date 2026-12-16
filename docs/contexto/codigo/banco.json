@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1277,
+ "migrations": 1281,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -113,8 +113,10 @@
  "views": [
   "catalog_send_stats",
   "channel_connections_safe",
+  "evento_fila_saude",
   "gmail_accounts_safe",
   "password_reset_requests_safe",
+  "pode_fechar_sinais_pendentes",
   "profiles_public",
   "searchbox_usage_daily",
   "slo_inbound_latency_daily",
@@ -289,9 +291,21 @@
   "ensure_single_default_filter",
   "entity_versions_snapshot",
   "evaluate_feature_flags",
+  "evento_inbox_efeito_colaborador",
+  "eventos_aplicar_efeito_colaborador",
+  "eventos_finalizar",
+  "eventos_publicar",
+  "eventos_reaplicar_colaboradores",
+  "eventos_receber",
+  "eventos_reenfileirar",
+  "eventos_reenviar_janela",
+  "eventos_reprocessar_entrada",
+  "eventos_republicar_sem_destino",
+  "eventos_reservar_lote",
   "expire_orphan_user_sessions",
   "expire_stale_agent_presence",
   "expire_user_sessions",
+  "external_sync_colaborador",
   "fail_crm_sync_outbox",
   "fail_outbound_message",
   "find_or_create_direct_conversation",
@@ -1181,6 +1195,13 @@
    "evento": "update",
    "tabela": "email_threads",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "evento_inbox_colaborador",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "evento_inbox",
+   "funcao": "evento_inbox_efeito_colaborador"
   },
   {
    "nome": "feature_flags_set_updated_at",
@@ -2166,6 +2187,11 @@
    "nome": "outbound-sending-sweeper",
    "agenda": "* * * * *",
    "migration": "20261113171400_varredura_mensagens_presas_em_enviando.sql"
+  },
+  {
+   "nome": "promo-eventos-despachante-1min",
+   "agenda": "* * * * *",
+   "migration": "20261215021100_promo_eventos_despachante_cron.sql"
   },
   {
    "nome": "purge-qr-attempts",
@@ -14928,6 +14954,256 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "evento_destinos": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "max_tentativas": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "7",
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "nome_chave": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'ativa'",
+     "ref": null
+    },
+    "segredo_env": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipos": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "url": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261215021000_promo_eventos.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "evento_inbox": {
+   "colunas": {
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "ids": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "ocorrido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "processado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "recebido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "evento_inbox_tipo_idx",
+     "colunas": "tipo, recebido_em",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261215021000_promo_eventos.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "evento_inbox_colaborador"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "evento_publicacao_falha": {
+   "colunas": {
+    "chave_negocio": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "dados": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigserial",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "ids": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "republicado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "versao": {
+     "tipo": "int",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "evento_publicacao_falha_aberta_idx",
+     "colunas": "tipo, id",
+     "unico": false
+    },
+    {
+     "nome": "evento_publicacao_falha_vez_idx",
+     "colunas": "criado_em desc",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261215021000_promo_eventos.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "favorite_contacts": {
    "colunas": {
     "contact_id": {
@@ -20946,6 +21222,166 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "outbox": {
+   "colunas": {
+    "chave_unica": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "ids": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "ocorrido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "versao": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "outbox_tipo_chave_idx",
+     "colunas": "tipo, chave_unica",
+     "unico": true
+    },
+    {
+     "nome": "outbox_tipo_idx",
+     "colunas": "tipo, ocorrido_em",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261215021000_promo_eventos.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "outbox_entregas": {
+   "colunas": {
+    "destino": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "evento_destinos"
+    },
+    "entregue_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "outbox"
+    },
+    "proxima_tentativa_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "reservado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pendente'",
+     "ref": null
+    },
+    "tentativas": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "ultimo_erro": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "outbox_entregas_vez_idx",
+     "colunas": "proxima_tentativa_em",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "destino->evento_destinos",
+    "evento_id->outbox"
+   ],
+   "criada_em": "20261215021000_promo_eventos.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "outbox_events": {
    "colunas": {
     "algoritmo": {
@@ -21842,6 +22278,119 @@
     "trg_playbooks_entity_versions",
     "update_playbooks_updated_at"
    ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "pode_fechar_sinais": {
+   "colunas": {
+    "connection_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "conversa_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "external_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gatilho": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "mensagem_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "recebido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "telefone": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "texto": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "pode_fechar_sinais_pendentes_idx",
+     "colunas": "criado_em desc",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261215021200_pode_fechar_sinais.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "whatsapp-webhook"
+   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -35309,6 +35858,26 @@
    "usada_em": 1
   },
   {
+   "nome": "eventos_finalizar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_publicar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_receber",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_reservar_lote",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "fail_crm_sync_outbox",
    "definida": true,
    "usada_em": 1
@@ -36306,6 +36875,21 @@
   {
    "nome": "talkx_upsert_link",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefas_api_atualizar",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefas_api_listar",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefas_processar_evento",
+   "definida": false,
    "usada_em": 1
   },
   {

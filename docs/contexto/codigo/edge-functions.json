@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 97,
+ "total": 101,
  "verify_jwt_false": [
   "ai-usage-outbox-drain",
   "auth-login",
@@ -12,6 +12,8 @@
   "crm-integration",
   "csp-report",
   "elevenlabs-webhook",
+  "eventos-despachante",
+  "eventos-inbox",
   "evolution-webhook",
   "gmail-cron-sync",
   "gmail-webhook",
@@ -98,6 +100,7 @@
   "supabase/functions/_shared/__tests__/messaging-errors.test.ts",
   "supabase/functions/_shared/__tests__/messaging-evolution-go.test.ts",
   "supabase/functions/_shared/__tests__/multiplix-eligibility.test.ts",
+  "supabase/functions/_shared/__tests__/pode-fechar.test.ts",
   "supabase/functions/_shared/__tests__/postgrest-filters.test.ts",
   "supabase/functions/_shared/__tests__/qr-attempts.test.ts",
   "supabase/functions/_shared/__tests__/r2-api-016-webhook-status-envelope.test.ts",
@@ -217,8 +220,29 @@
   "supabase/functions/_shared/notification-events.ts",
   "supabase/functions/_shared/observability.test.ts",
   "supabase/functions/_shared/observability.ts",
+  "supabase/functions/_shared/pode-fechar.ts",
   "supabase/functions/_shared/postgrest-filters.ts",
   "supabase/functions/_shared/preservar-numeros.ts",
+  "supabase/functions/_shared/promo-tarefas/api.ts",
+  "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+  "supabase/functions/_shared/promo-tarefas/banco.ts",
+  "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+  "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+  "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+  "supabase/functions/_shared/promo-tarefas/contrato.ts",
+  "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+  "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+  "supabase/functions/_shared/promo-tarefas/envelope.ts",
+  "supabase/functions/_shared/promo-tarefas/eventos.ts",
+  "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+  "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+  "supabase/functions/_shared/promo-tarefas/http.ts",
+  "supabase/functions/_shared/promo-tarefas/inbox.ts",
+  "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
+  "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
   "supabase/functions/_shared/providers/__tests__/registry.test.ts",
   "supabase/functions/_shared/providers/env.ts",
   "supabase/functions/_shared/providers/evolution/index.ts",
@@ -1851,6 +1875,63 @@
    "testes": 1
   },
   {
+   "nome": "eventos-despachante",
+   "entrada": "supabase/functions/eventos-despachante/index.ts",
+   "arquivos": 1,
+   "linhas": 26,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "PROMO_EVENTOS_CRON_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "eventos.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "eventos-inbox",
+   "entrada": "supabase/functions/eventos-inbox/index.ts",
+   "arquivos": 1,
+   "linhas": 34,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "PROMO_EVENTOS_ASSINATURA",
+    "PROMO_EVENTOS_CONTRATO",
+    "PROMO_EVENTOS_ENVELOPE",
+    "PROMO_EVENTOS_WEBHOOK_SECRETS",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "assinatura.ts",
+    "envelope.ts",
+    "eventos.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
    "nome": "evolution-api",
    "entrada": "supabase/functions/evolution-api/index.ts",
    "arquivos": 1,
@@ -3366,6 +3447,63 @@
    "testes": 1
   },
   {
+   "nome": "tarefas-api",
+   "entrada": "supabase/functions/tarefas-api/index.ts",
+   "arquivos": 1,
+   "linhas": 20,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "PROMO_TAREFAS_WEBHOOK_SECRETS",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "api.ts",
+    "assinatura.ts",
+    "bancoSupabase.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "tarefas-inbox",
+   "entrada": "supabase/functions/tarefas-inbox/index.ts",
+   "arquivos": 1,
+   "linhas": 23,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "PROMO_EVENTOS_ASSINATURA",
+    "PROMO_TAREFAS_WEBHOOK_SECRETS",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "assinatura.ts",
+    "bancoSupabase.ts",
+    "inbox.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
    "nome": "voice-agent",
    "entrada": "supabase/functions/voice-agent/index.ts",
    "arquivos": 1,
@@ -3572,7 +3710,7 @@
    "nome": "whatsapp-webhook",
    "entrada": "supabase/functions/whatsapp-webhook/index.ts",
    "arquivos": 1,
-   "linhas": 280,
+   "linhas": 375,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -3581,9 +3719,11 @@
    ],
    "tabelas": [
     "channel_connections",
-    "messages"
+    "messages",
+    "pode_fechar_sinais"
    ],
    "rpcs": [
+    "eventos_publicar",
     "ingest_inbound_message"
    ],
    "env": [
@@ -3597,6 +3737,7 @@
     "cron-secret-auth.ts",
     "evolution-helpers.ts",
     "hmac-validation.ts",
+    "pode-fechar.ts",
     "validation.ts"
    ],
    "chamada_pelo_front": [],

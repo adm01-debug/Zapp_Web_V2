@@ -12319,6 +12319,40 @@
    "supabase/functions/_shared/hmac-validation.ts",
    "supabase/functions/_shared/validation.ts"
   ],
+  "supabase/functions/_shared/pode-fechar.ts": [
+   "supabase/functions/_shared/promo-tarefas/contrato.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/api.ts": [
+   "supabase/functions/_shared/promo-tarefas/banco.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts": [
+   "supabase/functions/_shared/promo-tarefas/banco.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": [
+   "supabase/functions/_shared/promo-tarefas/contrato.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/contrato.ts": [
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/envelope.ts": [
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/contrato.ts",
+   "supabase/functions/_shared/promo-tarefas/envelope.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/http.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/inbox.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/banco.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
   "supabase/functions/_shared/providers/evolution/index.ts": [
    "supabase/functions/_shared/messaging/evolution-go.ts",
    "supabase/functions/_shared/providers/types.ts"
@@ -12723,6 +12757,14 @@
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/_shared/webhook-signature.ts"
   ],
+  "supabase/functions/eventos-despachante/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/eventos.ts"
+  ],
+  "supabase/functions/eventos-inbox/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/envelope.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts"
+  ],
   "supabase/functions/evolution-api/index.ts": [
    "supabase/functions/_shared/connection-audit.ts",
    "supabase/functions/_shared/cron-secret-auth.ts",
@@ -12994,6 +13036,16 @@
    "supabase/functions/_shared/hmac-validation.ts",
    "supabase/functions/_shared/validation.ts"
   ],
+  "supabase/functions/tarefas-api/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/api.ts",
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
+  ],
+  "supabase/functions/tarefas-inbox/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+   "supabase/functions/_shared/promo-tarefas/inbox.ts"
+  ],
   "supabase/functions/voice-agent/index.ts": [
    "supabase/functions/_shared/ai-auth.ts",
    "supabase/functions/_shared/ai-generate.ts",
@@ -13032,6 +13084,7 @@
    "supabase/functions/_shared/cron-secret-auth.ts",
    "supabase/functions/_shared/evolution-helpers.ts",
    "supabase/functions/_shared/hmac-validation.ts",
+   "supabase/functions/_shared/pode-fechar.ts",
    "supabase/functions/_shared/validation.ts"
   ]
  }

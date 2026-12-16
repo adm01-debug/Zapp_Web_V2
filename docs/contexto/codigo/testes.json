@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3106,
+ "total": 3115,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2798
+  "unit": 2807
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2342
+   "arquivos": 2343
   },
   {
    "padrao": "outro",
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 222
+   "arquivos": 230
   },
   {
    "padrao": "tests/",
@@ -25564,6 +25564,15 @@
    "casos": 10
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/pode-fechar.test.ts",
+   "tipo": "unit",
+   "linhas": 193,
+   "testa": [
+    "supabase/functions/_shared/pode-fechar.ts"
+   ],
+   "casos": 15
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/postgrest-filters.test.ts",
    "tipo": "unit",
    "linhas": 29,
@@ -26000,6 +26009,88 @@
     "supabase/functions/_shared/observability.ts"
    ],
    "casos": 22
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+   "tipo": "unit",
+   "linhas": 233,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+   "tipo": "unit",
+   "linhas": 146,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
+   ],
+   "casos": 20
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+   "tipo": "unit",
+   "linhas": 118,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 783,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/contrato.ts"
+   ],
+   "casos": 59
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+   "tipo": "unit",
+   "linhas": 368,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/envelope.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 25
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+   "tipo": "unit",
+   "linhas": 173,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/horasUteis.ts"
+   ],
+   "casos": 30
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+   "tipo": "unit",
+   "linhas": 200,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/api.ts",
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "supabase/functions/_shared/promo-tarefas/http.ts",
+    "supabase/functions/_shared/promo-tarefas/inbox.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/providers/__tests__/registry.test.ts",
@@ -27417,11 +27508,11 @@
   {
    "arquivo": "supabase/functions/whatsapp-webhook/index.test.ts",
    "tipo": "unit",
-   "linhas": 575,
+   "linhas": 671,
    "testa": [
     "supabase/functions/whatsapp-webhook/index.ts"
    ],
-   "casos": 11
+   "casos": 13
   },
   {
    "arquivo": "tests/contracts/_adv_edge_legacy_producers.test.ts",
@@ -30062,8 +30153,20 @@
   "supabase/functions/_shared/multiplix-eligibility.ts": 4,
   "supabase/functions/_shared/notification-events.ts": 2,
   "supabase/functions/_shared/observability.ts": 2,
+  "supabase/functions/_shared/pode-fechar.ts": 1,
   "supabase/functions/_shared/postgrest-filters.ts": 1,
   "supabase/functions/_shared/preservar-numeros.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/api.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 5,
+  "supabase/functions/_shared/promo-tarefas/banco.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/contrato.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/envelope.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": 4,
+  "supabase/functions/_shared/promo-tarefas/horasUteis.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/http.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/inbox.ts": 1,
   "supabase/functions/_shared/providers/evolution/index.ts": 1,
   "supabase/functions/_shared/providers/fake/index.ts": 1,
   "supabase/functions/_shared/providers/registry.ts": 1,
@@ -30343,7 +30446,11 @@
    "src/pages/admin/useTrustedDomains.ts"
   ],
   "edges": [
-   "ai-enhance-message"
+   "ai-enhance-message",
+   "eventos-despachante",
+   "eventos-inbox",
+   "tarefas-api",
+   "tarefas-inbox"
   ],
   "servicos": [
    "src/services/contact-merge.service.ts",

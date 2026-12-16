@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4962)",
-   "Markdown (4029)",
-   "SQL (3185)",
+   "TypeScript (4988)",
+   "Markdown (4032)",
+   "SQL (3192)",
    "JSON (1942)",
-   "JavaScript (540)",
+   "JavaScript (541)",
    "Shell (270)",
    "Python (125)",
    "YAML (43)"
@@ -1290,7 +1290,7 @@
   {
    "arquivo": "ESTADO.md",
    "titulo": "ESTADO.md — o que está ligado e quem chama",
-   "linhas": 153
+   "linhas": 159
   },
   {
    "arquivo": "FEATURE_REGISTRY.md",
@@ -1385,7 +1385,7 @@
   {
    "arquivo": "docs/DEPLOYMENT.md",
    "titulo": "🚀 Guia de Deploy - ZAPP-WEB",
-   "linhas": 349
+   "linhas": 358
   },
   {
    "arquivo": "docs/DISTRIBUTION-FALLBACKS.md",
@@ -1516,7 +1516,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/pendencias",
-   "arquivos_md": 1101
+   "arquivos_md": 1102
   },
   {
    "pasta": "docs/_arquivo",
@@ -1608,7 +1608,7 @@
   },
   {
    "pasta": "docs/integracoes",
-   "arquivos_md": 3
+   "arquivos_md": 5
   },
   {
    "pasta": "docs/telefonia",
@@ -1728,6 +1728,12 @@
    "PREVIEW_EGRESS_SHARED_SECRET",
    "PROMOGIFTS_SUPABASE_SERVICE_ROLE_KEY",
    "PROMOGIFTS_SUPABASE_URL",
+   "PROMO_EVENTOS_ASSINATURA",
+   "PROMO_EVENTOS_CONTRATO",
+   "PROMO_EVENTOS_CRON_SECRET",
+   "PROMO_EVENTOS_ENVELOPE",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
+   "PROMO_TAREFAS_WEBHOOK_SECRETS",
    "PROVIDER_UNDER_TEST",
    "RESEND_API_KEY",
    "SIP_PASSWORD",
@@ -2032,6 +2038,10 @@
     "arquivos": 5
    },
    {
+    "host": "exemplo.invalid",
+    "arquivos": 5
+   },
+   {
     "host": "fonts.googleapis.com",
     "arquivos": 5
    },
@@ -2061,10 +2071,6 @@
    },
    {
     "host": "evolution.invalid",
-    "arquivos": 4
-   },
-   {
-    "host": "exemplo.invalid",
     "arquivos": 4
    },
    {
@@ -2956,6 +2962,9 @@
    "MULTIPLIX_SCOPE_HMAC_SECRET",
    "OPENAI_API_KEY",
    "PREVIEW_EGRESS_SHARED_SECRET",
+   "PROMO_EVENTOS_CRON_SECRET",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
+   "PROMO_TAREFAS_WEBHOOK_SECRETS",
    "RESEND_API_KEY",
    "TALKX_CONVERT_SECRET",
    "VITE_ENABLE_GMAIL_INTEGRATION",
@@ -2974,6 +2983,8 @@
    "crm-integration",
    "csp-report",
    "elevenlabs-webhook",
+   "eventos-despachante",
+   "eventos-inbox",
    "evolution-webhook",
    "gmail-cron-sync",
    "gmail-webhook",
