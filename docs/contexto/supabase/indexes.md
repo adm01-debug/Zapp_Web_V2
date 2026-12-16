@@ -363,6 +363,9 @@ Uso e tamanho em `stats.md`.
 | public.external_message_log | external_message_log_project_created_idx | btree | project, created_at | não | sim |  |
 | public.external_message_log | external_message_log_request_recipient_key | btree | request_id, recipient_ref | sim | sim |  |
 | public.external_message_log | external_message_log_status_idx | btree | status, created_at | não | sim | `(status <> 'sent'::text)` |
+| public.external_project_keys | external_project_keys_hash_key | btree | api_key_hash | sim | sim |  |
+| public.external_project_keys | external_project_keys_pkey | btree | project | sim | sim |  |
+| public.external_projects | external_projects_pkey | btree | slug | sim | sim |  |
 | public.favorite_contacts | favorite_contacts_contact_id_user_id_key | btree | contact_id, user_id | sim | sim |  |
 | public.favorite_contacts | favorite_contacts_pkey | btree | id | sim | sim |  |
 | public.favorite_contacts | idx_favorite_contacts_contact_id | btree | contact_id | não | sim |  |

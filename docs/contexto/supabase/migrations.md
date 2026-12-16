@@ -1289,3 +1289,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261212100000 | [ia108c_posse_pelo_eco_do_aparelho](migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql) | 0 |
 | 20261213173000 | [ct086_lixeira_de_contatos](migrations/20261213173000_ct086_lixeira_de_contatos.sql) | 0 |
 | 20261214120000 | [external_send_message](migrations/20261214120000_external_send_message.sql) | 0 |
+| 20261217090000 | [external_projetos_ecossistema](migrations/20261217090000_external_projetos_ecossistema.sql) | 1 |
+| 20261218120000 | [external_projects_cadastro](migrations/20261218120000_external_projects_cadastro.sql) | 12 |
+| 20261218140000 | [external_project_keys](migrations/20261218140000_external_project_keys.sql) | 10 |

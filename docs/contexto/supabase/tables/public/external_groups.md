@@ -33,7 +33,7 @@
 |---|---|---|---|---|---|
 | external_groups_jid_is_group | CHECK | `CHECK (wa_jid ~~ '%@g.us'::text)` |  |  | sim |
 | external_groups_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| external_groups_project_check | CHECK | `CHECK (project = ANY (ARRAY['promo_gifts'::text, 'promo_champions'::text, 'promo_zapp'::text, 'promo_supply'::text]))` |  |  | sim |
+| external_groups_project_fk | FOREIGN KEY | `FOREIGN KEY (project) REFERENCES external_projects(slug) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | external_groups_project_key_key | UNIQUE | `UNIQUE (project, group_key)` |  |  | sim |
 
 

@@ -37,7 +37,7 @@
 |---|---|---|---|---|---|
 | external_message_log_audience_check | CHECK | `CHECK (audience = ANY (ARRAY['collaborator'::text, 'group'::text]))` |  |  | sim |
 | external_message_log_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| external_message_log_project_check | CHECK | `CHECK (project = ANY (ARRAY['promo_gifts'::text, 'promo_champions'::text, 'promo_zapp'::text, 'promo_supply'::text]))` |  |  | sim |
+| external_message_log_project_fk | FOREIGN KEY | `FOREIGN KEY (project) REFERENCES external_projects(slug) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | external_message_log_request_recipient_key | UNIQUE | `UNIQUE (request_id, recipient_ref)` |  |  | sim |
 | external_message_log_status_check | CHECK | `CHECK (status = ANY (ARRAY['sending'::text, 'sent'::text, 'failed'::text]))` |  |  | sim |
 

@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 13:18 UTC
+
+- **colunas** adicionado (11): `public.external_project_keys.active`, `public.external_project_keys.api_key_hash`, `public.external_project_keys.created_at`, `public.external_project_keys.note`, `public.external_project_keys.project`, `public.external_project_keys.updated_at`, `public.external_projects.ativo`, `public.external_projects.created_at`, `public.external_projects.nome`, `public.external_projects.slug`, `public.external_projects.updated_at`
+- **constraints** adicionado (8): `public.external_channel_routing.external_channel_routing_project_fk`, `public.external_groups.external_groups_project_fk`, `public.external_message_log.external_message_log_project_fk`, `public.external_project_keys.external_project_keys_api_key_hash_check`, `public.external_project_keys.external_project_keys_pkey`, `public.external_project_keys.external_project_keys_project_fkey`, `public.external_projects.external_projects_pkey`, `public.external_projects.external_projects_slug_chk`
+- **constraints** removido (3): `public.external_channel_routing.external_channel_routing_project_check`, `public.external_groups.external_groups_project_check`, `public.external_message_log.external_message_log_project_check`
+- **functions** alterado (1): `public.admin_cron_jobs_permitidos()`
+- **indexes** adicionado (3): `public.external_project_keys_hash_key`, `public.external_project_keys_pkey`, `public.external_projects_pkey`
+- **lints** adicionado (4): `policy_auth_fn_not_wrapped:public.external_project_keys.external_project_keys_admin_read`, `policy_auth_fn_not_wrapped:public.external_projects.external_projects_admin_insert`, `policy_auth_fn_not_wrapped:public.external_projects.external_projects_admin_read`, `policy_auth_fn_not_wrapped:public.external_projects.external_projects_admin_update`
+- **migrations** adicionado (3): `20261217090000_external_projetos_ecossistema`, `20261218120000_external_projects_cadastro`, `20261218140000_external_project_keys`
+- **policies (RLS)** adicionado (4): `public.external_project_keys.external_project_keys_admin_read`, `public.external_projects.external_projects_admin_insert`, `public.external_projects.external_projects_admin_read`, `public.external_projects.external_projects_admin_update`
+- **tabelas** adicionado (2): `public.external_project_keys`, `public.external_projects`
+
 ## 2026-12-16 04:26 UTC
 
 - **functions** alterado (1): `public.is_admin_or_supervisor(_user_id uuid)`

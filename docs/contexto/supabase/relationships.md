@@ -126,6 +126,10 @@
 | public.email_messages | thread_id | public.email_threads | id | CASCADE | NO ACTION |
 | public.email_threads | contact_id | public.contacts | id | SET NULL | NO ACTION |
 | public.email_threads | gmail_account_id | public.gmail_accounts | id | CASCADE | NO ACTION |
+| public.external_channel_routing | project | public.external_projects | slug | RESTRICT | CASCADE |
+| public.external_groups | project | public.external_projects | slug | RESTRICT | CASCADE |
+| public.external_message_log | project | public.external_projects | slug | RESTRICT | CASCADE |
+| public.external_project_keys | project | public.external_projects | slug | CASCADE | CASCADE |
 | public.favorite_contacts | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.favorite_contacts | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.feature_flags | updated_by | auth.users | id | SET NULL | NO ACTION |

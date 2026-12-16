@@ -227,6 +227,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.external_collaborators | external_collaborators_admin_all | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` | `is_admin_or_supervisor(auth.uid())` |
 | public.external_groups | external_groups_admin_all | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` | `is_admin_or_supervisor(auth.uid())` |
 | public.external_message_log | external_message_log_admin_read | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` |  |
+| public.external_project_keys | external_project_keys_admin_read | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` |  |
+| public.external_projects | external_projects_admin_insert | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor(auth.uid())` |
+| public.external_projects | external_projects_admin_read | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` |  |
+| public.external_projects | external_projects_admin_update | UPDATE | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` | `is_admin_or_supervisor(auth.uid())` |
 | public.favorite_contacts | Users can create own favorites | INSERT | PERMISSIVE | authenticated |  | `((user_id = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1    FROM contacts c   WHERE (c.id = favorite_contacts.contact_id))))` |
 | public.favorite_contacts | Users can delete own favorites | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.favorite_contacts | Users can update own favorites | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |

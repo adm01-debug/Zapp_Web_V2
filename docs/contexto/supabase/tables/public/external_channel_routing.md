@@ -32,7 +32,7 @@
 | external_channel_routing_audience_check | CHECK | `CHECK (audience = ANY (ARRAY['collaborator'::text, 'group'::text]))` |  |  | sim |
 | external_channel_routing_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | external_channel_routing_project_audience_key | UNIQUE | `UNIQUE (project, audience)` |  |  | sim |
-| external_channel_routing_project_check | CHECK | `CHECK (project = ANY (ARRAY['promo_gifts'::text, 'promo_champions'::text, 'promo_zapp'::text, 'promo_supply'::text]))` |  |  | sim |
+| external_channel_routing_project_fk | FOREIGN KEY | `FOREIGN KEY (project) REFERENCES external_projects(slug) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices
