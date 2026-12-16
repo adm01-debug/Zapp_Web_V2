@@ -1,6 +1,6 @@
 # IA-184 — Testes de injeção de prompt
 
-- **Estado**: ✅ IMPLEMENTADO (29/11/2026)
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO (29/11/2026)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -72,3 +72,10 @@ não é destruído) e conversa legítima de 3 linhas.
 Falhas herdadas, conferidas por `git stash` contra a `main` limpa:
 `ai-rate-limit-e-orcamento` (3), `ai-resilience-prazos-retry` (2),
 `ai-vision-modality` (2), `axe-contatos` (1), `telefonia-contrato-docs` (1).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO (29/11/2026)
