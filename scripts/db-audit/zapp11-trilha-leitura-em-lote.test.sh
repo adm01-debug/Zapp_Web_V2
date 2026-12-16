@@ -209,11 +209,19 @@ pass 'G1 migration idempotente (reaplicar nao duplica nem apaga)'
 
 # ── H) caminho real pela API (PostgREST) ───────────────────────────────────
 docker image inspect "$pgrst_image" >/dev/null 2>&1 || fail "imagem do PostgREST indisponivel ($pgrst_image)"
-docker run --rm -d --name "$pgrst_name" --network "$net_name" \
+# `docker run` sem checagem deixava o PostgREST nascer morto (imagem ok, create
+# ou start recusado) e o log acabava virando "encerrou antes de expor IP" — um
+# retry de bootstrap para uma falha real. O pull e o run precisam falar alto.
+if ! docker pull "$pgrst_image" >/dev/null 2>&1; then
+  fail "registro de imagens indisponivel para $pgrst_image"
+fi
+if ! run_out="$(docker run --rm -d --name "$pgrst_name" --network "$net_name" \
   -e PGRST_DB_URI="postgres://authenticator:zapp11_test_only@$pg_name:5432/postgres" \
   -e PGRST_DB_SCHEMAS=public -e PGRST_DB_ANON_ROLE=anon \
   -e PGRST_JWT_SECRET="$jwt_secret" -e PGRST_SERVER_PORT=3000 \
-  "$pgrst_image" >/dev/null
+  "$pgrst_image" 2>&1)"; then
+  fail "PostgREST nao subiu: $run_out"
+fi
 
 # O container pode sair sozinho entre o `run` e o `inspect` (postgrest ainda sem
 # a rede pronta, ou Postgres fechando). Sem o retry o teste morre com um
