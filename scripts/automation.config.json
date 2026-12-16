@@ -34,6 +34,21 @@
   },
   "registrations": [
     {
+      "id": "legacy-check-migrations",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-migrations.mjs"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-migrations.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "confere o ledger de migrations contra supabase/migrations; roda sob demanda, fora da CI"
+    },
+    {
       "id": "legacy-5cac766e1d7cf9be",
       "kind": "legacy",
       "files": [
