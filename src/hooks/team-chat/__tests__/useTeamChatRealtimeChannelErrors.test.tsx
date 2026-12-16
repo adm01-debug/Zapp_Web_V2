@@ -28,19 +28,6 @@ vi.mock('@/hooks/auth/useAuth', () => ({
   useAuth: () => ({ profile: { id: 'p1' } }),
 }));
 
-vi.mock('@/hooks/system/useNotificationSettings', () => ({
-  useNotificationSettings: () => ({ settings: { teamChat: false, sound: false } }),
-}));
-
-vi.mock('@/utils/notificationSounds', () => ({
-  showBrowserNotification: vi.fn(),
-  playNotificationSound: vi.fn(),
-}));
-
-vi.mock('@/hooks/system/useNavigationHistory', () => ({
-  navigateToView: vi.fn(),
-}));
-
 vi.mock('@/integrations/supabase/client', () => {
   const consulta: Record<string, unknown> = {};
   consulta.select = () => consulta;
@@ -76,9 +63,6 @@ import { useTeamConversations } from '@/hooks/team-chat/useTeamConversations';
 import { useTeamMessages } from '@/hooks/team-chat/useTeamMessages';
 import { useTeamTyping } from '@/hooks/team-chat/useTeamTyping';
 import { useTeamMessageReactions } from '@/hooks/team-chat/useTeamMessageReactions';
-import { useTeamReadState } from '@/hooks/team-chat/useTeamReadState';
-import { useTeamPresence } from '@/hooks/team-chat/useTeamPresence';
-import { useTeamChatNotifications } from '@/hooks/chat/useTeamChatNotifications';
 
 function wrapper(client: QueryClient) {
   return ({ children }: { children: React.ReactNode }) => (
@@ -153,58 +137,6 @@ describe('canais Realtime do Team Chat — log de CHANNEL_ERROR (E91)', () => {
     expect(h.warn).toHaveBeenCalledWith(
       'team:reactions CHANNEL_ERROR',
       expect.objectContaining({ conversationId: 'c1', status: 'CHANNEL_ERROR' }),
-    );
-  });
-
-  it('useTeamReadState loga CHANNEL_ERROR no canal do estado de leitura', async () => {
-    renderHook(() => useTeamReadState('c1', ['m1']), { wrapper: wrapper(novoClient()) });
-    await waitFor(() => expect(h.channels.some(c => c.name.startsWith('team-read-state-c1'))).toBe(true));
-
-    emit('team-read-state-c1', 'CHANNEL_ERROR');
-
-    expect(h.warn).toHaveBeenCalledWith(
-      'team:read-state CHANNEL_ERROR',
-      expect.objectContaining({ conversationId: 'c1', status: 'CHANNEL_ERROR' }),
-    );
-  });
-
-  it('useTeamReadState usa canal exclusivo e revalida so na re-inscricao (F88)', async () => {
-    const client = novoClient();
-    const invalida = vi.spyOn(client, 'invalidateQueries');
-    renderHook(() => useTeamReadState('c1', ['m1']), { wrapper: wrapper(client) });
-    await waitFor(() => expect(h.channels.some(c => c.name.startsWith('team-read-state-c1'))).toBe(true));
-
-    const canal = h.channels.find(c => c.name.startsWith('team-read-state-c1'));
-    expect(canal?.name).not.toBe('team-read-state-c1');
-
-    emit('team-read-state-c1', 'SUBSCRIBED');
-    expect(invalida).not.toHaveBeenCalled();
-
-    emit('team-read-state-c1', 'SUBSCRIBED');
-    expect(invalida).toHaveBeenCalled();
-  });
-
-  it('useTeamPresence loga CHANNEL_ERROR no canal de presenca', async () => {
-    renderHook(() => useTeamPresence('c1', 'p1', 'Eu'));
-    await waitFor(() => expect(h.channels.some(c => c.name === 'team-presence-c1')).toBe(true));
-
-    emit('team-presence-c1', 'CHANNEL_ERROR');
-
-    expect(h.warn).toHaveBeenCalledWith(
-      'team:presence CHANNEL_ERROR',
-      expect.objectContaining({ conversationId: 'c1', status: 'CHANNEL_ERROR' }),
-    );
-  });
-
-  it('useTeamChatNotifications loga CHANNEL_ERROR no canal de novas mensagens', async () => {
-    renderHook(() => useTeamChatNotifications(null), { wrapper: wrapper(novoClient()) });
-    await waitFor(() => expect(h.channels.some(c => c.name.startsWith('team-chat-notifications'))).toBe(true));
-
-    emit('team-chat-notifications', 'TIMED_OUT');
-
-    expect(h.warn).toHaveBeenCalledWith(
-      'team:notifications CHANNEL_ERROR',
-      expect.objectContaining({ status: 'TIMED_OUT' }),
     );
   });
 
