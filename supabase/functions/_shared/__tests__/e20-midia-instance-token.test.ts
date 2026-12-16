@@ -92,23 +92,22 @@ Deno.test("E20: getBase64 de mídia usa o token da conexão, não a key global",
   assertEquals(corpo.message?.key?.id, "wamid-A");
 });
 
-Deno.test("E20: getBase64 sem token no Vault não inventa credencial (apikey global, falha fechada)", async () => {
+Deno.test("E20: getBase64 sem token no Vault NÃO baixa mídia (falha fechada, zero rede)", async () => {
   const captured = stubFetch(() => new Response(JSON.stringify({ base64: "" }), { status: 200 }));
   const supabase = vaultClient({});
   try {
-    await persistMediaViaApi(
+    const url = await persistMediaViaApi(
       supabase,
       "conexao",
       { key: { id: "wamid-B" }, message: { imageMessage: { mimetype: "image/jpeg" } } },
       "image",
       "wamid-B",
     );
+    assertEquals(url, null);
   } finally {
     restore();
   }
-  const midia = captured.find((c) => c.url.includes("/chat/getBase64FromMediaMessage/"));
-  if (!midia) throw new Error("nenhuma chamada getBase64FromMediaMessage registrada");
-  assertEquals(midia.apikey, "key-global");
+  assertEquals(captured.length, 0, "sem token da conexão não pode haver chamada à API");
 });
 
 Deno.test("E20: getBase64 aponta para a instância recebida, nunca para a padrão", async () => {

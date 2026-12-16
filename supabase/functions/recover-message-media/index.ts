@@ -171,6 +171,7 @@ function buildPorts(req: Request, deps: RecoverDeps): RecoverPorts {
         const baseUrl = evolutionUrl.replace(/\/+$/, "");
         // E20: instancia por caminho + token da conexao, nunca so a global.
         const instanceToken = await resolveInstanceToken(service, instance);
+        if (!instanceToken) return null;
         const resp = await evoFetch(
           baseUrl,
           evolutionKey,
@@ -179,7 +180,7 @@ function buildPorts(req: Request, deps: RecoverDeps): RecoverPorts {
           (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
           undefined,
           undefined,
-          instanceToken ?? undefined,
+          instanceToken,
         );
         if (!resp.ok) return null;
         const result = await resp.json().catch(() => null);

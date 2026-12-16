@@ -160,7 +160,6 @@ export async function persistMediaViaApi(
   contactId?: string,
 ): Promise<string | null> {
   try {
-    console.error(`[MEDIA] entrou persistMediaViaApi instance=${instance} data=${JSON.stringify(data).slice(0,120)}`);
     const evolutionUrl = Deno.env.get('EVOLUTION_API_URL');
     const evolutionKey = Deno.env.get('EVOLUTION_API_KEY');
     if (!evolutionUrl || !evolutionKey) return null;
@@ -170,16 +169,22 @@ export async function persistMediaViaApi(
     // GO). Sem o token da conexao, a GO escolhe a instancia pela credencial
     // global e a midia baixada seria de OUTRA conexao.
     const instanceToken = await resolveInstanceToken(supabase, instance);
+    if (!instanceToken) {
+      // Sem token da conexão a GO responderia com a instância da credencial
+      // global. Melhor não baixar mídia do que gravar a mídia da outra conexão.
+      console.error(`[MEDIA] sem token para a conexão ${instance} — mídia não baixada`);
+      return null;
+    }
     const resp = await evoFetch(baseUrl, evolutionKey,
       `/chat/getBase64FromMediaMessage/${instance}`,
       { message: { key: data.key, message: data.message }, convertToMp4: false },
-      (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
+      // Fetcher padrão (com timeout): o teste captura a requisição pelo
+      // `fetch` global e prova o header apikey da conexão.
       undefined,
       undefined,
-      instanceToken ?? undefined);
+      instanceToken);
 
     if (!resp.ok) { console.error(`[MEDIA] getBase64 API error (${resp.status})`); return null; }
-    console.error(`[MEDIA] base64 ok ${instance} url=${baseUrl} token=${instanceToken ? 'sim' : 'nao'}`);
 
     const result = await resp.json();
     const media = extractBase64Media(result);
