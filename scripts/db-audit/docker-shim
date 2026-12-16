@@ -41,18 +41,62 @@ _sanitize() {
 
 _has_state() { [[ -f "$STATE/$1.db" ]]; }
 
-# Records, per container name, that the cluster-wide fixture roles were released.
-# Lives outside `$STATE`: the stateful cleanup wipes `$STATE/<name>.*`, and a
-# memory kept there would be erased with it.
+# Marca, por nome de container, que a limpeza daquele nome já aconteceu. Fica em
+# `$STATE` porque o `rm` com estado apaga `$STATE/<name>.db`/`.roles`, mas o
+# marcador continua valendo para o `rm` sem estado do mesmo nome.
 _marcar_liberado() {
-  local cname="$1" role
-  # Só o estado do shim. As roles `anon`/`authenticated`/`service_role` pertencem ao
-  # cluster e NUNCA são derrubadas nem remarcadas no rm de um container sem estado:
-  # outro contrato (ou o passo seguinte do mesmo job) pode estar usando-as.
+  local cname="$1"
   mkdir -p "$STATE" 2>/dev/null || true
-  for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
-    : > "$STATE/$cname.liberado.$role" 2>/dev/null || true
+  : > "$STATE/$cname.liberado" 2>/dev/null || true
+}
+
+# Algum container do shim está vivo? Enquanto houver um, as roles
+# `anon`/`authenticated`/`service_role` do cluster pertencem a ele e o `rm` de um
+# container real (criado com SKIP_DOCKER_SHIM=1) não pode derrubá-las: o contrato
+# seguinte ainda as usa dentro do mesmo job.
+_shim_tem_container_ativo() {
+  local f
+  for f in "$STATE"/*.db; do
+    [[ -e "$f" ]] && return 0
   done
+  return 1
+}
+
+# `docker rm` de um container que o shim não conhece (criado com
+# SKIP_DOCKER_SHIM=1): o init da imagem criou as fixtures no catálogo do cluster
+# e ninguém mais as limpa. Sem isso a role sobrevive ao container e o `CREATE ROLE
+# anon` do contrato seguinte morre com `role "anon" already exists` (run
+# 49680710644, step "Provar guard canônico de gamificação").
+#
+# Só libera quando o shim está vazio: com container do shim vivo os roles são
+# dele, e derrubá-los quebra o passo em curso (foi o que derrubou o step "Provar
+# bloqueio de login por cidade", cuja mutação sobe um segundo container).
+_liberar_roles_do_docker_real() {
+  local cname="" force=0 arg role
+  for arg in "$@"; do
+    [[ "$arg" == -* ]] && continue
+    cname="$arg"
+    break
+  done
+  [[ -n "$cname" ]] || return 0
+  [[ -e "$STATE/$cname.liberado" ]] && return 0
+  _shim_tem_container_ativo && return 0
+  # `rm` é idempotente: o container pode já ter sido removido pelo cleanup do
+  # próprio contrato. Não tocar em role nesse caso.
+  "$DOCKER_REAL" container inspect "$cname" >/dev/null 2>&1 || return 0
+  for arg in "$@"; do
+    [[ "$arg" == "-f" || "$arg" == "--force" ]] && force=1
+  done
+  # Sem -f o docker real recusa container em execução; o erro do dono deve
+  # aparecer igual, então não mexe no cluster.
+  if (( ! force )) && [[ "$("$DOCKER_REAL" container inspect -f '{{.State.Running}}' "$cname" 2>/dev/null)" == "true" ]]; then
+    return 0
+  fi
+  for role in anon authenticated service_role; do
+    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || true
+  done
+  _marcar_liberado "$cname"
+  return 0
 }
 
 # Banco pedido pelo teste. O default do container (`t`, `postgres` ou o próprio
@@ -206,14 +250,13 @@ case "${1:-}" in
       esac
     done
     if [[ -z "$cname" ]] || ! _has_state "$cname"; then
-      # Container desconhecido do shim: foi criado com SKIP_DOCKER_SHIM=1 e o docker
-      # real e o dono dele. O shim NAO mexe nas roles do cluster aqui: `anon`,
-      # `authenticated` e `service_role` pertencem ao cluster inteiro, e derruba-las
-      # no rm de um container poda o role que outro contrato ainda vai usar -- ou que
-      # o passo seguinte do mesmo job acaba de criar. Foi o que quebrou o job
-      # "Contrato DB offline" (step "Provar bloqueio de login por cidade", mutacao com
-      # `CREATE ROLE anon` -> role "anon" already exists).
-      exec "$DOCKER_REAL" rm "${orig[@]}"
+      # Container desconhecido do shim (criado com SKIP_DOCKER_SHIM=1): o docker
+      # real é o dono. Só libera as fixtures do cluster depois que ele sumiu e
+      # quando nenhum container do shim está usando-as.
+      "$DOCKER_REAL" rm "${orig[@]}"
+      status=$?
+      _liberar_roles_do_docker_real "${orig[@]}"
+      exit "$status"
     fi
     db="$(< "$STATE/$cname.db")"
     # A leitura abreviada com redirecionamento/|| não imprime o conteúdo no Bash.
