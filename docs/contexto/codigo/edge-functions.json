@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 102,
+ "total": 103,
  "verify_jwt_false": [
   "ai-usage-outbox-drain",
   "auth-login",
@@ -15,6 +15,7 @@
   "eventos-despachante",
   "eventos-inbox",
   "evolution-webhook",
+  "external-send-message",
   "gmail-cron-sync",
   "gmail-webhook",
   "integration-messages",
@@ -2127,6 +2128,48 @@
    "chamada_pelo_front": [
     "src/lib/externalProxy.ts"
    ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "external-send-message",
+   "entrada": "supabase/functions/external-send-message/index.ts",
+   "arquivos": 1,
+   "linhas": 1258,
+   "verify_jwt": false,
+   "metodos": [
+    "POST"
+   ],
+   "tabelas": [
+    "contacts",
+    "external_channel_routing",
+    "external_collaborators",
+    "external_groups",
+    "external_message_log",
+    "external_project_keys",
+    "external_projects",
+    "messages",
+    "whatsapp_connections",
+    "whatsapp_groups"
+   ],
+   "rpcs": [],
+   "env": [
+    "EVOLUTION_INSTANCE_NAME",
+    "EXTERNAL_SEND_SECRET"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "cron-secret-auth.ts",
+    "evolution-instance-token.ts",
+    "evolution-send.ts",
+    "index.ts",
+    "validation.ts"
+   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,

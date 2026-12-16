@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4388bf7be6cfbf60bccf779e1de3ea5be2819fd9",
+  "commit": "6ee9bfdd2670403c8955692daf4ed724cd5a1866",
   "branch": "main",
-  "data_commit": "2026-12-16T00:03:07-03:00",
+  "data_commit": "2026-12-16T00:33:29-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6ee9bfdd",
+    "data": "2026-12-16",
+    "assunto": "feat(canal-externo): porta unica de mensagens do ecossistema pelo WhatsApp — unifica #4143 e #4148 (#4164)"
+   },
    {
     "sha": "4388bf7b",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "507039c1",
     "data": "2026-12-14",
     "assunto": "test(contatos): regera a baseline visual da tabela depois da Lixeira (CT-086) (#3992)"
-   },
-   {
-    "sha": "a050fb12",
-    "data": "2026-12-14",
-    "assunto": "feat(talkx): Ajuda registra leitura e a grade vira ranking com 30+ leituras (#3934)"
    }
   ],
-  "arquivos_mudados_7d": 1266,
+  "arquivos_mudados_7d": 1282,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 310
+    "mudancas": 312
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "ESTADO.md",
@@ -214,11 +214,11 @@
     "mudancas": 23
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 19
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 20
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 19
    },
    {
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15501,
-  "arquivos_codigo": 5652,
-  "linhas_codigo": 1036933,
+  "arquivos_total": 15513,
+  "arquivos_codigo": 5655,
+  "linhas_codigo": 1038839,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -324,14 +324,14 @@
   "modulos": 152,
   "componentes": 988,
   "hooks": 609,
-  "edge_functions": 102,
-  "tabelas": 247,
-  "migrations": 1281,
+  "edge_functions": 103,
+  "tabelas": 253,
+  "migrations": 1286,
   "cron_jobs": 54,
-  "testes": 3116,
+  "testes": 3118,
   "workflows": 26,
-  "scripts": 474,
-  "docs_md": 4032
+  "scripts": 477,
+  "docs_md": 4033
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -667,8 +667,8 @@
    "linhas": 148
   },
   "scripts/db-audit": {
-   "arquivos": 103,
-   "linhas": 20257
+   "arquivos": 104,
+   "linhas": 20470
   },
   "scripts/db-tests": {
    "arquivos": 3,
@@ -843,8 +843,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 505,
-   "linhas": 150119
+   "arquivos": 507,
+   "linhas": 151812
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -917,6 +917,10 @@
    "linhas": 1264
   },
   {
+   "arquivo": "supabase/functions/external-send-message/index.ts",
+   "linhas": 1258
+  },
+  {
    "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
    "linhas": 1254
   },
@@ -963,19 +967,15 @@
   {
    "arquivo": "src/lib/journey/mappers.ts",
    "linhas": 1075
-  },
-  {
-   "arquivo": "src/components/catalog/catalogShared.tsx",
-   "linhas": 1066
   }
  ],
  "qualidade": {
   "any": 435,
-  "console_log": 519,
+  "console_log": 521,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,
-  "arquivos_acima_500_linhas": 118
+  "arquivos_acima_500_linhas": 119
  },
  "todos": [
   {
@@ -1358,6 +1358,7 @@
   "tabelas_com_drift_migration_vs_types": [
    "app_settings",
    "contacts",
+   "crm_sync_outbox",
    "edge_rate_limits",
    "feature_flags",
    "global_settings",

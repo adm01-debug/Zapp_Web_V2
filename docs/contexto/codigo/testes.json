@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3116,
+ "total": 3118,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2808
+  "unit": 2810
  },
  "onde_ficam": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 231
+   "arquivos": 233
   },
   {
    "padrao": "tests/",
@@ -2520,6 +2520,13 @@
     "scripts/db-audit/export-targeted-ledger-evidence.mjs"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "scripts/db-audit/external-send-porta.test.mjs",
+   "tipo": "unit",
+   "linhas": 213,
+   "testa": [],
+   "casos": 0
   },
   {
    "arquivo": "scripts/db-audit/gate1-pendente.test.mjs",
@@ -25101,11 +25108,11 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/crm-integration-contract.test.ts",
    "tipo": "contrato",
-   "linhas": 107,
+   "linhas": 128,
    "testa": [
     "supabase/functions/_shared/crm-integration-contract.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/cron-secret-authz-l5.test.ts",
@@ -26754,6 +26761,15 @@
     "supabase/functions/external-db-proxy/index.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/external-send-message/index.test.ts",
+   "tipo": "unit",
+   "linhas": 411,
+   "testa": [
+    "supabase/functions/external-send-message/index.ts"
+   ],
+   "casos": 29
   },
   {
    "arquivo": "supabase/functions/fetch-link-preview/__tests__/image-proxy.test.ts",
@@ -30248,6 +30264,7 @@
   "supabase/functions/evolution-webhook/index.ts": 4,
   "supabase/functions/external-db-bridge/index.ts": 2,
   "supabase/functions/external-db-proxy/index.ts": 1,
+  "supabase/functions/external-send-message/index.ts": 1,
   "supabase/functions/fetch-link-preview/index.ts": 2,
   "supabase/functions/get-call-recording/index.ts": 1,
   "supabase/functions/get-mapbox-token/index.ts": 1,

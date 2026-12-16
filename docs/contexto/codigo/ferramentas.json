@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4990)",
-   "Markdown (4032)",
-   "SQL (3192)",
+   "TypeScript (4992)",
+   "Markdown (4033)",
+   "SQL (3197)",
    "JSON (1942)",
-   "JavaScript (541)",
-   "Shell (270)",
+   "JavaScript (542)",
+   "Shell (273)",
    "Python (125)",
    "YAML (43)"
   ],
@@ -477,6 +477,7 @@
     "scripts/db-audit/conversation-tasks-events-insert-authorization.test.sh",
     "scripts/db-audit/copilot-rls-supervisor.test.sh",
     "scripts/db-audit/crisis-room-snapshot.test.sh",
+    "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     "scripts/db-audit/crm-sync-outbox-behavior.test.sh",
     "scripts/db-audit/cron-secret-l5-contract.test.sh",
     "scripts/db-audit/ct086-contact-trash.test.sh",
@@ -494,6 +495,8 @@
     "scripts/db-audit/email-rls-sem-ramo-admin.test.sh",
     "scripts/db-audit/email-signatures-rls.test.sh",
     "scripts/db-audit/enqueue-connection-scope.test.sh",
+    "scripts/db-audit/external-projects-cadastro.test.sh",
+    "scripts/db-audit/external-projetos-ecossistema.test.sh",
     "scripts/db-audit/f64-voz-assets-e-grants.test.sh",
     "scripts/db-audit/feature-flags-rollout.test.sh",
     "scripts/db-audit/gamification-marco-nao-bloqueia-envio.test.sh",
@@ -1290,7 +1293,7 @@
   {
    "arquivo": "ESTADO.md",
    "titulo": "ESTADO.md — o que está ligado e quem chama",
-   "linhas": 160
+   "linhas": 161
   },
   {
    "arquivo": "FEATURE_REGISTRY.md",
@@ -1591,6 +1594,10 @@
    "arquivos_md": 7
   },
   {
+   "pasta": "docs/integracoes",
+   "arquivos_md": 6
+  },
+  {
    "pasta": "docs/migration",
    "arquivos_md": 6
   },
@@ -1604,10 +1611,6 @@
   },
   {
    "pasta": "docs/evidencias",
-   "arquivos_md": 5
-  },
-  {
-   "pasta": "docs/integracoes",
    "arquivos_md": 5
   },
   {
@@ -1712,6 +1715,7 @@
    "EVOLUTION_VPS_SUPABASE_URL",
    "EVOLUTION_WEBHOOK_ENFORCE",
    "EVOLUTION_WEBHOOK_SECRET",
+   "EXTERNAL_SEND_SECRET",
    "GMAIL_CAS_JWT",
    "GMAIL_CAS_POSTGREST_URL",
    "GMAIL_OIDC_AUDIENCE",
@@ -2183,6 +2187,10 @@
     "arquivos": 3
    },
    {
+    "host": "x.test",
+    "arquivos": 3
+   },
+   {
     "host": "a.com",
     "arquivos": 2
    },
@@ -2224,6 +2232,10 @@
    },
    {
     "host": "evilzappweb.app.br",
+    "arquivos": 2
+   },
+   {
+    "host": "evo.test",
     "arquivos": 2
    },
    {
@@ -2320,10 +2332,6 @@
    },
    {
     "host": "x.invalid",
-    "arquivos": 2
-   },
-   {
-    "host": "x.test",
     "arquivos": 2
    },
    {
@@ -2500,10 +2508,6 @@
    },
    {
     "host": "evo.exemplo.com",
-    "arquivos": 1
-   },
-   {
-    "host": "evo.test",
     "arquivos": 1
    },
    {
@@ -2950,6 +2954,7 @@
    "EVOLUTION_VPS_SUPABASE_URL",
    "EVOLUTION_WEBHOOK_ENFORCE",
    "EVOLUTION_WEBHOOK_SECRET",
+   "EXTERNAL_SEND_SECRET",
    "GMAIL_CAS_JWT",
    "GMAIL_CAS_POSTGREST_URL",
    "GMAIL_OIDC_AUDIENCE",
@@ -2988,6 +2993,7 @@
    "eventos-despachante",
    "eventos-inbox",
    "evolution-webhook",
+   "external-send-message",
    "gmail-cron-sync",
    "gmail-webhook",
    "integration-messages",

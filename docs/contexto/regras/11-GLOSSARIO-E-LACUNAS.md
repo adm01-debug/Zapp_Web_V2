@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4388bf7be6` · branch `main` · 2026-12-16 03:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6ee9bfdd26` · branch `main` · 2026-12-16 03:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -95,7 +95,7 @@
 | `copilot_usage` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `crisis_room_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `crm_contact_links` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `crm_sync_outbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
+| `crm_sync_outbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `csat_auto_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `csat_surveys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `custom_emojis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -114,6 +114,12 @@
 | `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `external_channel_routing` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `external_collaborators` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `external_groups` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `external_message_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `external_project_keys` | Chave por sistema para o canal externo do Zapp; so o hash sha256 fica guardado. | 6 colunas | migration |
+| `external_projects` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `favorite_contacts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `feature_flags` | Feature flags globais (key -> enabled). Leitura por qualquer usuario autenticado, escrita apenas admin via RLS. Consumido por useFeatureFlag no front. | 11 colunas | migration |
 | `followup_executions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -301,13 +307,7 @@
 | `CanalDeSaida` (TS) | voip \| whatsapp |  | `src/components/calls/NewCallPanel.tsx` |
 | `PERIODOS` (TS) | { value: 'hoje', label: 'Hoje' }, { value: 'ontem', label: 'Ontem' }, { value: '7d', label: '7 dias' }, { value: '30d', label: '30 dias' }, { value: 'mes', label: 'Este mês' }, { value: 'mes_passado', label: 'Mês passado' }, |  | `src/components/calls/periodos.ts` |
 | `CatalogRailAlertId` (TS) | sync \| low_stock |  | `src/components/catalog/CatalogRail.tsx` |
-| `CatalogRailFilterKey` (TS) | in_stock \| featured \| new_30d |  | `src/components/catalog/CatalogRail.tsx` |
-| `CATALOG_RAIL_TIPS` (TS) | 'Use "Enviar" no card para mandar o produto direto no WhatsApp do contato.', 'Filtre por "Em destaque" para montar uma seleção pronta antes da reunião.', 'O filtro "Novidades" traz o que o fornecedor marcou como novidade e ainda está no prazo — bom para prospecção.', 'Estoque baixo aparece no rail: … |  | `src/components/catalog/CatalogRail.tsx` |
-| `ProductBadgeKind` (TS) | out \| bestseller \| new \| featured \| instock |  | `src/components/catalog/catalogShared.tsx` |
-| `MessageTemplate` (TS) | formal \| informal \| promo |  | `src/components/catalog/sendProductUtils.ts` |
-| `SendMode` (TS) | product \| variant |  | `src/components/catalog/sendProductUtils.ts` |
-| `EDGE_CONDITIONS` (TS) | { value: 'true', label: 'Verdadeiro' }, { value: 'false', label: 'Falso' }, |  | `src/components/chatbot/chatbotNodeConfig.ts` |
-| … +507 linhas — lista completa em `context.json` | | | |
+| … +514 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -617,7 +617,7 @@
 - `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 195/277 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
+- 200/283 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

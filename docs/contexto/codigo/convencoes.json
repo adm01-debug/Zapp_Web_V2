@@ -24,12 +24,12 @@
   "testes": [
    "co-localizado (__tests__) (2343)",
    "outro (267)",
-   "co-localizado (*.test) (231)"
+   "co-localizado (*.test) (233)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-audit (322)",
+   "scripts/db-audit (325)",
    "scripts/ci (43)",
    "scripts/e2e-isolated (41)"
   ],
@@ -46,7 +46,7 @@
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
- "barrels_index": 79,
+ "barrels_index": 80,
  "extensao_componentes": [
   ".tsx (988)"
  ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(canal-externo): porta unica de mensagens do ecossistema pelo WhatsApp — unifica #4143 e #4148 (#4164)",
    "feat(integration-messages): restaura edge de envio unificado de mensagens — recupera #4141 (#4163)",
    "fix(ci): destrava gates da malha de eventos do kit (0.19.8) e leva o Zapp de 0.3.1 para o motor completo (#4165)",
    "feat(ia139): anexo no contexto da analise — legenda, nome de arquivo e transcricao por periodo (#4089)",
-   "feat(link): deeplink para conversa do colaborador abre a conversa certa (#4109)",
-   "fix(infra): deploy de escopo publica só a função pedida (#4155)"
+   "feat(link): deeplink para conversa do colaborador abre a conversa certa (#4109)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

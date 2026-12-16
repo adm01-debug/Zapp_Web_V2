@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 474,
+ "total": 477,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1327,6 +1327,17 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
+   "descricao": "Outbox do CRM retem a interacao que depende de cadastro. O Singu (dono do dado de cliente) respondeu ao contrato do Zapp em 14/12:",
+   "linhas": 243,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-audit/crm-sync-outbox-behavior.test.sh",
    "descricao": "The official image briefly exposes a temporary bootstrap server before",
    "linhas": 470,
@@ -1477,7 +1488,7 @@
   {
    "arquivo": "scripts/db-audit/docker-shim.test.sh",
    "descricao": "W56: teste offline do docker-shim. Nao precisa de Docker real nem de Postgres real — usa stubs no PATH.",
-   "linhas": 164,
+   "linhas": 219,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -1583,6 +1594,28 @@
    "npm_scripts": [],
    "workflows": [
     "targeted-ledger-evidence.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/external-projects-cadastro.test.sh",
+   "descricao": "Cadastro dos sistemas consumidores (public.external_projects). Prova, em PostgreSQL descartavel, que a migration",
+   "linhas": 224,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/external-projetos-ecossistema.test.sh",
+   "descricao": "Projetos aceitos pelas tabelas external_* do canal de mensagem. Prova, em PostgreSQL descartável, que a migration",
+   "linhas": 162,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
    ],
    "orfao": false
   },

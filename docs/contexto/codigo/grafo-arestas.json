@@ -12805,6 +12805,13 @@
   "supabase/functions/external-db-proxy/index.ts": [
    "supabase/functions/_shared/validation.ts"
   ],
+  "supabase/functions/external-send-message/index.ts": [
+   "supabase/functions/_shared/cron-secret-auth.ts",
+   "supabase/functions/_shared/evolution-instance-token.ts",
+   "supabase/functions/_shared/evolution-send.ts",
+   "supabase/functions/_shared/messaging/index.ts",
+   "supabase/functions/_shared/validation.ts"
+  ],
   "supabase/functions/fetch-link-preview/index.ts": [
    "supabase/functions/_shared/ai-auth.ts",
    "supabase/functions/_shared/secure-egress.ts",

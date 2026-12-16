@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2629,
- "arestas": 9176,
+ "nos": 2630,
+ "arestas": 9181,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
-   "importado_por": 138
+   "importado_por": 139
   },
   {
    "arquivo": "src/hooks/auth/useAuth.tsx",

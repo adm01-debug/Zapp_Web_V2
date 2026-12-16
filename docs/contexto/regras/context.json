@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4388bf7be6cfbf60bccf779e1de3ea5be2819fd9",
+  "sha": "6ee9bfdd2670403c8955692daf4ed724cd5a1866",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-16 03:05 UTC",
-  "files_total": 15350,
-  "code_files": 8817,
-  "code_lines": 1338143
+  "generated_at": "2026-12-16 03:37 UTC",
+  "files_total": 15362,
+  "code_files": 8825,
+  "code_lines": 1340599
  },
  "version": "1.3.2",
- "facts_hash": "12cdbbddd27207e9",
+ "facts_hash": "7a2bd8bbf1a2c70f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,10 +368,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3192,
+   ".sql": 3197,
    ".tsx": 2709,
-   ".ts": 2276,
-   ".mjs": 513,
+   ".ts": 2278,
+   ".mjs": 514,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -390,7 +390,7 @@
     "elevenlabs-webhook",
     "public-api",
     "auth-login",
-    "message-delivery",
+    "external-send-message",
     "crm-integration",
     "csp-report",
     "talkx-link",
@@ -13110,12 +13110,20 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260908220000_harden_crm_sync_outbox_leases.sql"
+     },
+     {
+      "name": "cadastro_waits",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
      }
     ],
     "constraints": [
      "UNIQUE (closure_id)",
      "constraint crm_sync_outbox_payload_size CHECK (octet_length(payload::text) <= 20000) NOT VALID",
-     "constraint crm_sync_outbox_external_ids_bounded CHECK ( (external_interaction_id IS NULL OR length(external_interaction_id) BETWEEN 1 AND 200) AND (external_contact_id IS NULL OR length(external_contact_id) BETWEEN 1 AND 200) AND (external_company_id IS NULL OR length(external_company_id) BETWEEN 1 …"
+     "constraint crm_sync_outbox_external_ids_bounded CHECK ( (external_interaction_id IS NULL OR length(external_interaction_id) BETWEEN 1 AND 200) AND (external_contact_id IS NULL OR length(external_contact_id) BETWEEN 1 AND 200) AND (external_company_id IS NULL OR length(external_company_id) BETWEEN 1 …",
+     "constraint crm_sync_outbox_cadastro_waits_check CHECK (cadastro_waits >= 0)"
     ],
     "src": "supabase/migrations/20260908180000_crm_contact_links_and_sync_outbox.sql",
     "comment": "",
@@ -19710,6 +19718,334 @@
     "comment": "TC-79/F-86: quem foi mencionado em cada mensagem do Team Chat (append-only; a cascata leva consigo a mensagem excluída).",
     "origin": "migration"
    },
+   "external_collaborators": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "dp_colaborador_id",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "email",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "full_name",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "phone_e164",
+      "type": "text CHECK (phone_e164 IS NULL OR phone_e164 ~ '^[0-9]{12,15}$')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "wa_jid",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "instance_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "active",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "source",
+      "type": "text NOT NULL DEFAULT 'departamento_pessoal'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "synced_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT external_collaborators_dp_id_key UNIQUE (dp_colaborador_id)"
+    ],
+    "src": "supabase/migrations/20261214120000_external_send_message.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "external_groups": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "project",
+      "type": "text NOT NULL CHECK (project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply', 'departamento_pessoal', 'fator_x', 'singu', 'lalamove', 'promo_finance', 'loggi_flow'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "group_key",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "display_name",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "wa_jid",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "instance_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "active",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT external_groups_project_key_key UNIQUE (project, group_key)",
+     "CONSTRAINT external_groups_jid_is_group CHECK (wa_jid LIKE '%@g.us')"
+    ],
+    "src": "supabase/migrations/20261214120000_external_send_message.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "external_channel_routing": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "project",
+      "type": "text NOT NULL CHECK (project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply', 'departamento_pessoal', 'fator_x', 'singu', 'lalamove', 'promo_finance', 'loggi_flow'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "audience",
+      "type": "text NOT NULL CHECK (audience IN ('collaborator', 'group'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "instance_id",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "enabled",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT external_channel_routing_project_audience_key UNIQUE (project, audience)"
+    ],
+    "src": "supabase/migrations/20261214120000_external_send_message.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "external_message_log": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "request_id",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "project",
+      "type": "text NOT NULL CHECK (project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply', 'departamento_pessoal', 'fator_x', 'singu', 'lalamove', 'promo_finance', 'loggi_flow'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "audience",
+      "type": "text NOT NULL CHECK (audience IN ('collaborator', 'group'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "channel",
+      "type": "text NOT NULL DEFAULT 'whatsapp'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "recipient_ref",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "instance_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL CHECK (status IN ('sending', 'sent', 'failed'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "provider_message_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "error_code",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "metadata",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "completed_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT external_message_log_request_recipient_key UNIQUE (request_id, recipient_ref)"
+    ],
+    "src": "supabase/migrations/20261214120000_external_send_message.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "evento_destinos": {
     "columns": [
      {
@@ -20129,6 +20465,101 @@
     "constraints": [],
     "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql",
     "comment": "",
+    "origin": "migration"
+   },
+   "external_projects": {
+    "columns": [
+     {
+      "name": "slug",
+      "type": "text PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql"
+     },
+     {
+      "name": "nome",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql"
+     },
+     {
+      "name": "ativo",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT external_projects_slug_chk CHECK (slug ~ '^[a-z][a-z0-9_]{1,39}$')"
+    ],
+    "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "external_project_keys": {
+    "columns": [
+     {
+      "name": "project",
+      "type": "text PRIMARY KEY REFERENCES public.external_projects (slug) ON UPDATE CASCADE ON DELETE CASCADE",
+      "fk": "external_projects.slug",
+      "generated": "",
+      "src": "supabase/migrations/20261218140000_external_project_keys.sql"
+     },
+     {
+      "name": "api_key_hash",
+      "type": "text NOT NULL CHECK (api_key_hash ~ '^[0-9a-f]{64}$')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261218140000_external_project_keys.sql"
+     },
+     {
+      "name": "active",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261218140000_external_project_keys.sql"
+     },
+     {
+      "name": "note",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261218140000_external_project_keys.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261218140000_external_project_keys.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261218140000_external_project_keys.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261218140000_external_project_keys.sql",
+    "comment": "Chave por sistema para o canal externo do Zapp; so o hash sha256 fica guardado.",
     "origin": "migration"
    },
    "cliente_respondeu_endpoints": {
@@ -28945,6 +29376,126 @@
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
    },
    {
+    "name": "external_collaborators_admin_read",
+    "table": "external_collaborators",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_groups_admin_read",
+    "table": "external_groups",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_groups_admin_insert",
+    "table": "external_groups",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_groups_admin_update",
+    "table": "external_groups",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_channel_routing_admin_read",
+    "table": "external_channel_routing",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_channel_routing_admin_insert",
+    "table": "external_channel_routing",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_channel_routing_admin_update",
+    "table": "external_channel_routing",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_message_log_admin_read",
+    "table": "external_message_log",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_projects_admin_read",
+    "table": "external_projects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql"
+   },
+   {
+    "name": "external_projects_admin_insert",
+    "table": "external_projects",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql"
+   },
+   {
+    "name": "external_projects_admin_update",
+    "table": "external_projects",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql"
+   },
+   {
+    "name": "external_project_keys_admin_read",
+    "table": "external_project_keys",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261218140000_external_project_keys.sql"
+   },
+   {
     "name": "cliente_respondeu_outbox_service_role",
     "table": "cliente_respondeu_outbox",
     "cmd": "ALL",
@@ -34037,15 +34588,16 @@
     "args": "p_id uuid, p_lease_token uuid, p_error_code text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_rows integer; v_terminal boolean := p_error_code IN ( 'CRM_CONTACT_DELETED', 'CRM_IDENTITY_MISMATCH', 'CRM_CONTACT_NOT_FOUND', 'CRM_ALREADY_SYNCED' ); BEGIN UPDATE public.crm_sync_outbox SET status = CASE WHEN v_terminal OR attempt_count >= max_attempts THEN 'dead_letter' ELSE 'failed' END, available_at = now() + make_interval(secs => LEAST( 3600, (power(2, GREATEST(0, LEAST(attempt_count, 10) - 1)) * 30)::integer )), locked_at = NULL, locked_by = NULL, lease_token = NULL, last_error_code = left(p_error_code, 100), updated_at = now() WHERE id = p_id AND status = 'processing' AND lease_token = p_lease_token; GET DIAGNOSTICS v_rows = ROW_COUNT; IF v_rows <> 1 THEN RAISE EXCEPTION 'cr …",
+    "body": "DECLARE v_rows integer; v_esperas integer; v_terminal boolean := p_error_code IN ( 'CRM_CONTACT_DELETED', 'CRM_IDENTITY_MISMATCH', 'CRM_ALREADY_SYNCED' ); v_cadastro boolean := p_error_code IN ('CRM_CONTACT_NOT_FOUND', 'CRM_CONTACT_PENDING'); BEGIN SELECT cadastro_waits INTO v_esperas FROM public.crm_sync_outbox WHERE id = p_id AND status = 'processing' AND lease_token = p_lease_token; UPDATE public.crm_sync_outbox SET status = CASE WHEN v_terminal THEN 'dead_letter' WHEN v_cadastro THEN 'failed' WHEN attempt_count >= max_attempts THEN 'dead_letter' ELSE 'failed' END, available_at = CASE WHEN v_cadastro THEN now() + make_interval(secs => LEAST( 604800, (21600 * power(2, GREATEST(0, LEAST(COA …",
     "raises": [
      "crm_sync_outbox_lease_lost"
     ],
     "tables": [
-     "crm_sync_outbox"
+     "crm_sync_outbox",
+     "v_esperas"
     ]
    },
    "cleanup_crm_sync_outbox": {
@@ -42061,6 +42613,23 @@
     "raises": [],
     "tables": [
      "evento_inbox"
+    ]
+   },
+   "requeue_crm_sync_outbox": {
+    "args": "p_status text DEFAULT 'failed', p_error_code text DEFAULT NULL, p_limit integer DEFAULT 500",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_rows integer; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_status NOT IN ('failed', 'dead_letter') THEN RAISE EXCEPTION 'invalid_status' USING ERRCODE = '22023'; END IF; WITH d AS ( SELECT id, row_number() OVER (ORDER BY created_at) AS rn FROM public.crm_sync_outbox WHERE status = p_status AND (p_error_code IS NULL OR last_error_code = p_error_code) ORDER BY created_at LIMIT LEAST(GREATEST(COALESCE(p_limit, 500), 1), 5000) ) UPDATE public.crm_sync_outbox q SET status = 'pending', cadastro_waits = 0, available_at = now() + make_interval(secs => 900 + (d.rn * 30)::integer), locked_at = NULL, lo …",
+    "raises": [
+     "service_role_required",
+     "invalid_status"
+    ],
+    "tables": [
+     "crm_sync_outbox",
+     "d"
     ]
    },
    "cliente_respondeu_outbox_enfileirar": {
@@ -53732,6 +54301,30 @@
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
    },
    {
+    "name": "external_collaborators_email_key",
+    "table": "external_collaborators",
+    "columns": "lower(email",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_message_log_project_created_idx",
+    "table": "external_message_log",
+    "columns": "project, created_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_message_log_status_idx",
+    "table": "external_message_log",
+    "columns": "status, created_at DESC",
+    "unique": false,
+    "where": "WHERE status <> 'sent'",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
     "name": "outbox_tipo_idx",
     "table": "outbox",
     "columns": "tipo, ocorrido_em",
@@ -53786,6 +54379,14 @@
     "unique": false,
     "where": "where status <> 'publicado'",
     "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
+   },
+   {
+    "name": "external_project_keys_hash_key",
+    "table": "external_project_keys",
+    "columns": "api_key_hash",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261218140000_external_project_keys.sql"
    },
    {
     "name": "idx_cliente_respondeu_outbox_pendentes",
@@ -54456,6 +55057,10 @@
    "pode_fechar_sinais_pendentes": {
     "body": "select id, external_id, mensagem_id, conversa_id, telefone, gatilho, status, motivo, evento_id, recebido_em, criado_em from public.pode_fechar_sinais where status <> 'publicado' order by criado_em desc",
     "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
+   },
+   "v_crm_outbox_cadastro_pendente": {
+    "body": "SELECT q.id, q.status, q.normalized_phone, q.cadastro_waits, q.attempt_count, q.last_error_code, q.available_at, q.created_at, q.updated_at FROM public.crm_sync_outbox q WHERE q.last_error_code IN ('CRM_CONTACT_NOT_FOUND', 'CRM_CONTACT_PENDING') AND q.status IN ('pending', 'failed')",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
    },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
@@ -56915,10 +57520,15 @@
    "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
    "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql",
    "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
+   "supabase/migrations/20261214120000_external_send_message.sql",
    "supabase/migrations/20261215021000_promo_eventos.sql",
    "supabase/migrations/20261215021100_promo_eventos_despachante_cron.sql",
    "supabase/migrations/20261215021200_pode_fechar_sinais.sql",
    "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql",
+   "supabase/migrations/20261217090000_external_projetos_ecossistema.sql",
+   "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql",
+   "supabase/migrations/20261218120000_external_projects_cadastro.sql",
+   "supabase/migrations/20261218140000_external_project_keys.sql",
    "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
    "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
    "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql",
@@ -57259,12 +57869,18 @@
    "talkx_segment_count_history": "enabled",
    "mfa_backup_codes": "enabled",
    "team_message_mentions": "enabled",
+   "external_collaborators": "enabled",
+   "external_groups": "enabled",
+   "external_channel_routing": "enabled",
+   "external_message_log": "enabled",
    "evento_destinos": "enabled",
    "outbox": "enabled",
    "outbox_entregas": "enabled",
    "evento_inbox": "enabled",
    "evento_publicacao_falha": "enabled",
    "pode_fechar_sinais": "enabled",
+   "external_projects": "enabled",
+   "external_project_keys": "enabled",
    "cliente_respondeu_outbox": "enabled",
    "cliente_respondeu_endpoints": "enabled",
    "chave_mestra_registro": "enabled",
@@ -74785,6 +75401,70 @@
     "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select",
+    "object": "external_collaborators",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "external_groups",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "external_channel_routing",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "external_message_log",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "external_collaborators",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "external_groups",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "external_channel_routing",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "external_message_log",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "eventos_publicar",
@@ -75039,6 +75719,86 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "requeue_crm_sync_outbox",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "requeue_crm_sync_outbox",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fail_crm_sync_outbox",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fail_crm_sync_outbox",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "v_crm_outbox_cadastro_pendente",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "external_projects",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "external_projects",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "external_project_keys",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261218140000_external_project_keys.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "external_project_keys",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261218140000_external_project_keys.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "external_project_keys",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261218140000_external_project_keys.sql"
    },
    {
     "kind": "revoke",
@@ -81486,11 +82246,6 @@
     "src": "supabase/migrations/20261204250000_crm_outbox_cron_silencio.sql"
    },
    {
-    "function": "fail_crm_sync_outbox",
-    "msg": "crm_sync_outbox_lease_lost",
-    "src": "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql"
-   },
-   {
     "function": "trigger_ai_jobs_tick",
     "msg": "service_role_required",
     "src": "supabase/migrations/20261204270000_ai_jobs_tick_timeout.sql"
@@ -82014,6 +82769,21 @@
     "function": "restore_contacts",
     "msg": "Nenhum contato restaurado: sem permissao ou o contato nao esta na lixeira.",
     "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
+   },
+   {
+    "function": "requeue_crm_sync_outbox",
+    "msg": "service_role_required",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
+   {
+    "function": "requeue_crm_sync_outbox",
+    "msg": "invalid_status",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
+   {
+    "function": "fail_crm_sync_outbox",
+    "msg": "crm_sync_outbox_lease_lost",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
    },
    {
     "function": "contacts_trash",
@@ -82713,6 +83483,8 @@
    "table:sicoob_contact_mapping": "[Inativa: integração Sicoob desligada pela decisão D2 de 29/09/2026 (20260929380000). Vazia, sem consumidor; mantida sem drop. RLS admin/supervisor.]",
    "column:sla_violations.notified_at": "SLA-ESC: quando a faixa virou alerta em sla_alert_events. NULL = ainda nao avisada.",
    "table:team_message_mentions": "TC-79/F-86: quem foi mencionado em cada mensagem do Team Chat (append-only; a cascata leva consigo a mensagem excluída).",
+   "table:external_project_keys": "Chave por sistema para o canal externo do Zapp; so o hash sha256 fica guardado.",
+   "column:external_project_keys.api_key_hash": "sha256 hex da chave enviada em x-cron-secret; a chave em claro nao existe no banco.",
    "table:cliente_respondeu_endpoints": "Consumidores de cliente.respondeu v1. Cada linha = um sistema (champions, gifts, ...). ",
    "table:cliente_respondeu_outbox": "Fila duravel de cliente.respondeu v1: uma linha por (mensagem de cliente, sistema consumidor). ",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
@@ -84541,6 +85313,39 @@
     "idempotency": false
    },
    {
+    "name": "external-send-message",
+    "file": "supabase/functions/external-send-message/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "contacts",
+     "external_channel_routing",
+     "external_collaborators",
+     "external_groups",
+     "external_message_log",
+     "external_project_keys",
+     "external_projects",
+     "message_reactions",
+     "messages",
+     "profiles",
+     "whatsapp_connections",
+     "whatsapp_groups"
+    ],
+    "env": [
+     "EVOLUTION_INSTANCE_NAME",
+     "EXTERNAL_SEND_SECRET"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
+   },
+   {
     "name": "fetch-link-preview",
     "file": "supabase/functions/fetch-link-preview/index.ts",
     "methods": [
@@ -84873,7 +85678,7 @@
     "methods": [
      "POST?"
     ],
-    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "contacts",
      "message_reactions",
@@ -90040,8 +90845,8 @@
   },
   {
    "module": "scripts",
-   "files": 523,
-   "lines": 110456,
+   "files": 524,
+   "lines": 110669,
    "tables": [
     "a",
     "alem_do_limite",
@@ -91841,8 +92646,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 505,
-   "lines": 150119,
+   "files": 507,
+   "lines": 151812,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -91885,6 +92690,12 @@
     "email_labels",
     "email_messages",
     "email_threads",
+    "external_channel_routing",
+    "external_collaborators",
+    "external_groups",
+    "external_message_log",
+    "external_project_keys",
+    "external_projects",
     "feature_flags",
     "global_settings",
     "gmail_accounts",
@@ -91945,7 +92756,8 @@
     "webhook_failures",
     "webhook_rate_limits",
     "whatsapp_connection_queues",
-    "whatsapp_connections"
+    "whatsapp_connections",
+    "whatsapp_groups"
    ],
    "exports": [
     "ai-attachment-guard.ts: ALLOWED_INLINE_IMAGE_MIMES, sniffImageMime, sniffAudioFormat, isActiveImageMime, looksBinary",
@@ -92089,8 +92901,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1281,
-   "lines": 135340,
+   "files": 1286,
+   "lines": 135890,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -92998,6 +93810,7 @@
      "supabase/functions/copilot-live/index.ts",
      "supabase/functions/crm-integration/index.ts",
      "supabase/functions/evolution-api/index.ts",
+     "supabase/functions/external-send-message/index.ts",
      "supabase/functions/gmail-webhook/index.ts",
      "supabase/functions/message-delivery/index.ts",
      "supabase/functions/sentiment-alert/index.ts",
@@ -93458,6 +94271,51 @@
      "src/hooks/admin/useEntityVersions.ts"
     ]
    },
+   "external_channel_routing": {
+    "select": [
+     "supabase/functions/external-send-message/index.ts"
+    ]
+   },
+   "external_collaborators": {
+    "select": [
+     "supabase/functions/external-send-message/index.ts"
+    ],
+    "upsert": [
+     "supabase/functions/external-send-message/index.ts"
+    ]
+   },
+   "external_groups": {
+    "select": [
+     "supabase/functions/external-send-message/index.ts"
+    ],
+    "upsert": [
+     "supabase/functions/external-send-message/index.ts"
+    ]
+   },
+   "external_message_log": {
+    "insert": [
+     "supabase/functions/external-send-message/index.ts"
+    ],
+    "select": [
+     "supabase/functions/external-send-message/index.ts"
+    ],
+    "update": [
+     "supabase/functions/external-send-message/index.ts"
+    ]
+   },
+   "external_project_keys": {
+    "select": [
+     "supabase/functions/external-send-message/index.ts"
+    ],
+    "upsert": [
+     "supabase/functions/external-send-message/index.ts"
+    ]
+   },
+   "external_projects": {
+    "select": [
+     "supabase/functions/external-send-message/index.ts"
+    ]
+   },
    "fantasma": {
     "ref": [
      "scripts/ai-context/cenarios.mjs"
@@ -93834,7 +94692,8 @@
      "supabase/functions/_shared/evolution-sync-actions.ts",
      "supabase/functions/_shared/evolution-webhook-messages.ts",
      "supabase/functions/auto-close-conversations/index.ts",
-     "supabase/functions/csat-dispatch/index.ts"
+     "supabase/functions/csat-dispatch/index.ts",
+     "supabase/functions/external-send-message/index.ts"
     ],
     "upsert": [
      "supabase/functions/_shared/evolution-webhook-messages.ts",
@@ -95027,6 +95886,7 @@
      "supabase/functions/csat-dispatch/index.ts",
      "supabase/functions/evolution-api/index.ts",
      "supabase/functions/evolution-webhook/index.ts",
+     "supabase/functions/external-send-message/index.ts",
      "supabase/functions/health/index.ts",
      "supabase/functions/integration-messages/index.ts",
      "supabase/functions/message-delivery/index.ts",
@@ -95077,7 +95937,8 @@
    "whatsapp_groups": {
     "select": [
      "src/hooks/chat/useForwardMessage.ts",
-     "src/hooks/chat/useGroupsManager.ts"
+     "src/hooks/chat/useGroupsManager.ts",
+     "supabase/functions/external-send-message/index.ts"
     ],
     "upsert": [
      "src/hooks/groups/actions.ts"
@@ -95648,6 +96509,44 @@
     "change_summary",
     "entity_id",
     "entity_type"
+   ],
+   "external_channel_routing": [
+    "audience",
+    "enabled",
+    "instance_id",
+    "project"
+   ],
+   "external_collaborators": [
+    "active",
+    "dp_colaborador_id",
+    "email",
+    "full_name",
+    "phone_e164",
+    "synced_at"
+   ],
+   "external_groups": [
+    "active",
+    "display_name",
+    "group_key",
+    "instance_id",
+    "project",
+    "wa_jid"
+   ],
+   "external_message_log": [
+    "created_at",
+    "id",
+    "project",
+    "recipient_ref",
+    "request_id",
+    "status"
+   ],
+   "external_project_keys": [
+    "api_key_hash",
+    "project"
+   ],
+   "external_projects": [
+    "ativo",
+    "slug"
    ],
    "favorite_contacts": [
     "contact_id",
@@ -96358,6 +97257,7 @@
    ],
    "whatsapp_groups": [
     "avatar_url",
+    "group_id",
     "id",
     "name",
     "participant_count"
@@ -96550,6 +97450,9 @@
     "src/services/crm/singu-adapter.mock.ts",
     "src/services/crm/singu-adapter.ts"
    ],
+   "DOCKER_SHIM_STATE_DIR": [
+    "scripts/db-audit/external-send-porta.test.mjs"
+   ],
    "DRIFT_SCRIPT": [
     "scripts/db-audit/lote-pendente.mjs"
    ],
@@ -96668,6 +97571,8 @@
     "supabase/functions/connection-health-check/index.ts",
     "supabase/functions/evolution-api/index.ts",
     "supabase/functions/evolution-api/session-flavor-routes.test.ts",
+    "supabase/functions/external-send-message/index.test.ts",
+    "supabase/functions/external-send-message/index.ts",
     "supabase/functions/integration-messages/index.ts",
     "supabase/functions/multiplix-send/index.test.ts",
     "supabase/functions/multiplix-send/index.ts",
@@ -96681,6 +97586,7 @@
     "supabase/functions/evolution-api/index.ts",
     "supabase/functions/evolution-api/session-flavor-routes.test.ts",
     "supabase/functions/evolution-webhook/index.ts",
+    "supabase/functions/external-send-message/index.test.ts",
     "supabase/functions/multiplix-send/index.test.ts",
     "supabase/functions/multiplix-send/index.ts",
     "supabase/functions/talkx-send/index.ts",
@@ -96697,6 +97603,12 @@
    ],
    "EVOLUTION_WEBHOOK_SECRET": [
     "supabase/functions/evolution-webhook/index.ts"
+   ],
+   "EXTERNAL_SEND_PORTA_TEST_POSTGRES_IMAGE": [
+    "scripts/db-audit/external-send-porta.test.mjs"
+   ],
+   "EXTERNAL_SEND_SECRET": [
+    "supabase/functions/external-send-message/index.ts"
    ],
    "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY": [
     "scripts/db-audit/multiplix-audience-parity.mjs"
@@ -103538,6 +104450,11 @@
     "file": "supabase/functions/elevenlabs-sfx/request.ts",
     "name": "ElevenLabsMode",
     "values": "sfx | music"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "name": "OutboundKind",
+    "values": "text | image | video | audio | document"
    },
    {
     "file": "supabase/functions/gmail-sync/index.ts",
@@ -111325,6 +112242,10 @@
    {
     "file": "supabase/functions/_shared/crm-integration-contract.ts",
     "msg": "CRM_CONTACT_NOT_FOUND"
+   },
+   {
+    "file": "supabase/functions/_shared/crm-integration-contract.ts",
+    "msg": "CRM_CONTACT_PENDING"
    },
    {
     "file": "supabase/functions/_shared/crm-integration-contract.ts",
@@ -120003,6 +120924,10 @@
     "text": "Z020: origens localhost são aceitáveis apenas fora de produção."
    },
    {
+    "file": "supabase/functions/_shared/crm-integration-contract.ts",
+    "text": "em CRM_NOT_SYNCED gastava as 5 tentativas e enterrava a interacao. Apenas"
+   },
+   {
     "file": "supabase/functions/_shared/cron-secret-auth.ts",
     "text": "* Regra agora: `x-cron-secret` (segredo DEDICADO do job no Vault, lido por RPC"
    },
@@ -121513,6 +122438,14 @@
    {
     "file": "supabase/functions/external-db-proxy/index.ts",
     "text": "Infra-level errors (table/schema missing, permission denied on key) →"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "text": "* Teto por chamada: acima disso o chamador deve paginar. */"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "text": "regra de token de conexao que a porta dos sistemas usa na edge"
    },
    {
     "file": "supabase/functions/fetch-link-preview/index.ts",
@@ -128094,6 +129027,11 @@
    },
    {
     "table": "crm_sync_outbox",
+    "column": "cadastro_waits",
+    "rule": "default 0"
+   },
+   {
+    "table": "crm_sync_outbox",
     "column": "(tabela)",
     "rule": "UNIQUE (closure_id)"
    },
@@ -128106,6 +129044,11 @@
     "table": "crm_sync_outbox",
     "column": "(tabela)",
     "rule": "constraint crm_sync_outbox_external_ids_bounded CHECK ( (external_interaction_id IS NULL OR length(external_interaction_id) BETWEEN 1 AND 200) AND (external_contact_id IS NULL OR length(external_contact_id) BETWEEN 1 AND 200) AND (external_company_id IS NULL OR length(external_company_id) BETWEEN 1 …"
+   },
+   {
+    "table": "crm_sync_outbox",
+    "column": "(tabela)",
+    "rule": "constraint crm_sync_outbox_cadastro_waits_check CHECK (cadastro_waits >= 0)"
    },
    {
     "table": "catalog_favorites",
@@ -131538,6 +132481,191 @@
     "rule": "unique (message_id, mentioned_profile_id)"
    },
    {
+    "table": "external_collaborators",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "external_collaborators",
+    "column": "dp_colaborador_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "external_collaborators",
+    "column": "email",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "external_collaborators",
+    "column": "phone_e164",
+    "rule": "CHECK phone_e164 IS NULL OR phone_e164 ~ '^[0-9]{12,15}$'"
+   },
+   {
+    "table": "external_collaborators",
+    "column": "active",
+    "rule": "default true"
+   },
+   {
+    "table": "external_collaborators",
+    "column": "source",
+    "rule": "default 'departamento_pessoal'"
+   },
+   {
+    "table": "external_collaborators",
+    "column": "synced_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "external_collaborators",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "external_collaborators",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "external_collaborators",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT external_collaborators_dp_id_key UNIQUE (dp_colaborador_id)"
+   },
+   {
+    "table": "external_groups",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "external_groups",
+    "column": "project",
+    "rule": "obrigatório; CHECK project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply', 'departamento_pessoal', 'fator_x', 'singu', 'lalamove', 'promo_finance', 'loggi_flow')"
+   },
+   {
+    "table": "external_groups",
+    "column": "group_key",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "external_groups",
+    "column": "display_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "external_groups",
+    "column": "wa_jid",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "external_groups",
+    "column": "active",
+    "rule": "default true"
+   },
+   {
+    "table": "external_groups",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "external_groups",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "external_groups",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT external_groups_project_key_key UNIQUE (project, group_key)"
+   },
+   {
+    "table": "external_groups",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT external_groups_jid_is_group CHECK (wa_jid LIKE '%@g.us')"
+   },
+   {
+    "table": "external_channel_routing",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "external_channel_routing",
+    "column": "project",
+    "rule": "obrigatório; CHECK project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply', 'departamento_pessoal', 'fator_x', 'singu', 'lalamove', 'promo_finance', 'loggi_flow')"
+   },
+   {
+    "table": "external_channel_routing",
+    "column": "audience",
+    "rule": "obrigatório; CHECK audience IN ('collaborator', 'group')"
+   },
+   {
+    "table": "external_channel_routing",
+    "column": "instance_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "external_channel_routing",
+    "column": "enabled",
+    "rule": "default true"
+   },
+   {
+    "table": "external_channel_routing",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "external_channel_routing",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "external_channel_routing",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT external_channel_routing_project_audience_key UNIQUE (project, audience)"
+   },
+   {
+    "table": "external_message_log",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "external_message_log",
+    "column": "request_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "external_message_log",
+    "column": "project",
+    "rule": "obrigatório; CHECK project IN ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply', 'departamento_pessoal', 'fator_x', 'singu', 'lalamove', 'promo_finance', 'loggi_flow')"
+   },
+   {
+    "table": "external_message_log",
+    "column": "audience",
+    "rule": "obrigatório; CHECK audience IN ('collaborator', 'group')"
+   },
+   {
+    "table": "external_message_log",
+    "column": "channel",
+    "rule": "default 'whatsapp'"
+   },
+   {
+    "table": "external_message_log",
+    "column": "recipient_ref",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "external_message_log",
+    "column": "status",
+    "rule": "obrigatório; CHECK status IN ('sending', 'sent', 'failed')"
+   },
+   {
+    "table": "external_message_log",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "external_message_log",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT external_message_log_request_recipient_key UNIQUE (request_id, recipient_ref)"
+   },
+   {
     "table": "evento_destinos",
     "column": "nome",
     "rule": "PK"
@@ -131725,6 +132853,61 @@
    {
     "table": "pode_fechar_sinais",
     "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "external_projects",
+    "column": "slug",
+    "rule": "PK"
+   },
+   {
+    "table": "external_projects",
+    "column": "nome",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "external_projects",
+    "column": "ativo",
+    "rule": "default true"
+   },
+   {
+    "table": "external_projects",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "external_projects",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "external_projects",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT external_projects_slug_chk CHECK (slug ~ '^[a-z][a-z0-9_]{1,39}$')"
+   },
+   {
+    "table": "external_project_keys",
+    "column": "project",
+    "rule": "PK; FK → external_projects.slug"
+   },
+   {
+    "table": "external_project_keys",
+    "column": "api_key_hash",
+    "rule": "obrigatório; CHECK api_key_hash ~ '^[0-9a-f]{64}$'"
+   },
+   {
+    "table": "external_project_keys",
+    "column": "active",
+    "rule": "default true"
+   },
+   {
+    "table": "external_project_keys",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "external_project_keys",
+    "column": "updated_at",
     "rule": "default now()"
    },
    {
@@ -138243,6 +139426,41 @@
     "file": "supabase/functions/external-db-bridge/index.ts",
     "name": "MAX_IN_ITEMS",
     "value": "1000"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "name": "CATALOG_TTL_MS",
+    "value": "60"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "name": "MAX_RECIPIENTS",
+    "value": "50"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "name": "RETRY_SENDING_AFTER_MS",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "name": "RATE_LIMIT_POR_MINUTO",
+    "value": "600"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "name": "MAX_MIRROR_ROWS",
+    "value": "200"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "name": "CHAVE_SISTEMA_BYTES",
+    "value": "32"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "name": "DP_SYSTEM",
+    "value": "\"departamento_pessoal\""
    },
    {
     "file": "supabase/functions/fetch-link-preview/index.ts",
@@ -154615,6 +155833,132 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "sending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "sending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "duplicate",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "sending",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/get-call-recording/index.ts",
     "field": "recording_status",
     "value": "available",
@@ -158347,6 +159691,10 @@
    {
     "file": "supabase/functions/evolution-api/index.ts",
     "line": "await new Promise((r) => setTimeout(r, 2000));"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "line": "const RETRY_SENDING_AFTER_MS = 5 * 60 * 1000;"
    },
    {
     "file": "supabase/functions/fetch-link-preview/index.ts",
@@ -246122,6 +247470,10 @@
    },
    {
     "file": "supabase/functions/_shared/__tests__/crm-integration-contract.test.ts",
+    "name": "motivo de cadastro retem a interacao e duplicate e definitivo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/crm-integration-contract.test.ts",
     "name": "extracts a bounded stable identity from a 360 lookup"
    },
    {
@@ -252615,6 +253967,114 @@
    {
     "file": "supabase/functions/external-db-proxy/index.test.ts",
     "name": "SEC-EDGE_FUNCTIONS-02: admin atualiza a quarentena como antes"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "sem segredo configurado a edge falha fechada (503)"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "segredo curto nao autoriza nada"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "segredo correto autoriza e segredo errado nao"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "service_role e CRON_SECRET nao sao credencial de outro sistema (401)"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "project fora do cadastro e recusado"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "audience padrao e collaborator"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "telefone sem DDI ou com digito faltando nao passa"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "grupo so aceita JID @g.us; numero vira E.164"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "resolveInstance respeita linha > rota > padrao e devolve null sem nenhuma"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "group_jids deixou de ser aceito: grupo so por apelido do projeto"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "escrita administrativa so com a chave do Departamento Pessoal"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "chave de sistema nasce aleatoria em 256 bits e so o hash vai ao banco"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "chave de um sistema identifica so aquele sistema"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "segredo legado compartilhado sobrevive so como identidade sem projeto"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "payload nao escolhe projeto quando a chave ja identifica o sistema"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "na chave legada o payload declara o projeto e slug invalido e 400"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "claim novo entra em sending"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "repeticao de envio ja confirmado responde sent_before (duplicate)"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "tentativa que falhou e reaproveitada em vez de virar duplicate eterno"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "envio em curso nao e reenviado; lease vencido reabre"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "erro de banco no claim e erro, nunca duplicate"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "destinatario do espelho sai por JID/telefone do colaborador, nunca do payload"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "conexao sem instance_id nao entra no mapa (grupo cai na instancia padrao)"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "espelho do DP: normaliza, herda desligado e descarta linha sem chave"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "envio sai pelo mesmo transporte da porta (#4018): tradutor e token da conexao"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "sem token de conexao a chamada de outra instancia morre antes da rede"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "supply entra no mesmo canal (projeto finalizado de outro agente)"
    },
    {
     "file": "supabase/functions/fetch-link-preview/index.test.ts",
@@ -268075,6 +269535,126 @@
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
    },
    {
+    "name": "external_collaborators_admin_read",
+    "table": "external_collaborators",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_groups_admin_read",
+    "table": "external_groups",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_groups_admin_insert",
+    "table": "external_groups",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_groups_admin_update",
+    "table": "external_groups",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_channel_routing_admin_read",
+    "table": "external_channel_routing",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_channel_routing_admin_insert",
+    "table": "external_channel_routing",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_channel_routing_admin_update",
+    "table": "external_channel_routing",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_message_log_admin_read",
+    "table": "external_message_log",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "name": "external_projects_admin_read",
+    "table": "external_projects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql"
+   },
+   {
+    "name": "external_projects_admin_insert",
+    "table": "external_projects",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql"
+   },
+   {
+    "name": "external_projects_admin_update",
+    "table": "external_projects",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql"
+   },
+   {
+    "name": "external_project_keys_admin_read",
+    "table": "external_project_keys",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261218140000_external_project_keys.sql"
+   },
+   {
     "name": "cliente_respondeu_outbox_service_role",
     "table": "cliente_respondeu_outbox",
     "cmd": "ALL",
@@ -273167,15 +274747,16 @@
     "args": "p_id uuid, p_lease_token uuid, p_error_code text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_rows integer; v_terminal boolean := p_error_code IN ( 'CRM_CONTACT_DELETED', 'CRM_IDENTITY_MISMATCH', 'CRM_CONTACT_NOT_FOUND', 'CRM_ALREADY_SYNCED' ); BEGIN UPDATE public.crm_sync_outbox SET status = CASE WHEN v_terminal OR attempt_count >= max_attempts THEN 'dead_letter' ELSE 'failed' END, available_at = now() + make_interval(secs => LEAST( 3600, (power(2, GREATEST(0, LEAST(attempt_count, 10) - 1)) * 30)::integer )), locked_at = NULL, locked_by = NULL, lease_token = NULL, last_error_code = left(p_error_code, 100), updated_at = now() WHERE id = p_id AND status = 'processing' AND lease_token = p_lease_token; GET DIAGNOSTICS v_rows = ROW_COUNT; IF v_rows <> 1 THEN RAISE EXCEPTION 'cr …",
+    "body": "DECLARE v_rows integer; v_esperas integer; v_terminal boolean := p_error_code IN ( 'CRM_CONTACT_DELETED', 'CRM_IDENTITY_MISMATCH', 'CRM_ALREADY_SYNCED' ); v_cadastro boolean := p_error_code IN ('CRM_CONTACT_NOT_FOUND', 'CRM_CONTACT_PENDING'); BEGIN SELECT cadastro_waits INTO v_esperas FROM public.crm_sync_outbox WHERE id = p_id AND status = 'processing' AND lease_token = p_lease_token; UPDATE public.crm_sync_outbox SET status = CASE WHEN v_terminal THEN 'dead_letter' WHEN v_cadastro THEN 'failed' WHEN attempt_count >= max_attempts THEN 'dead_letter' ELSE 'failed' END, available_at = CASE WHEN v_cadastro THEN now() + make_interval(secs => LEAST( 604800, (21600 * power(2, GREATEST(0, LEAST(COA …",
     "raises": [
      "crm_sync_outbox_lease_lost"
     ],
     "tables": [
-     "crm_sync_outbox"
+     "crm_sync_outbox",
+     "v_esperas"
     ]
    },
    "cleanup_crm_sync_outbox": {
@@ -281193,6 +282774,23 @@
      "evento_inbox"
     ]
    },
+   "requeue_crm_sync_outbox": {
+    "args": "p_status text DEFAULT 'failed', p_error_code text DEFAULT NULL, p_limit integer DEFAULT 500",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_rows integer; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_status NOT IN ('failed', 'dead_letter') THEN RAISE EXCEPTION 'invalid_status' USING ERRCODE = '22023'; END IF; WITH d AS ( SELECT id, row_number() OVER (ORDER BY created_at) AS rn FROM public.crm_sync_outbox WHERE status = p_status AND (p_error_code IS NULL OR last_error_code = p_error_code) ORDER BY created_at LIMIT LEAST(GREATEST(COALESCE(p_limit, 500), 1), 5000) ) UPDATE public.crm_sync_outbox q SET status = 'pending', cadastro_waits = 0, available_at = now() + make_interval(secs => 900 + (d.rn * 30)::integer), locked_at = NULL, lo …",
+    "raises": [
+     "service_role_required",
+     "invalid_status"
+    ],
+    "tables": [
+     "crm_sync_outbox",
+     "d"
+    ]
+   },
    "cliente_respondeu_outbox_enfileirar": {
     "args": "",
     "returns": "trigger",
@@ -287881,11 +289479,6 @@
     "src": "supabase/migrations/20261204250000_crm_outbox_cron_silencio.sql"
    },
    {
-    "function": "fail_crm_sync_outbox",
-    "msg": "crm_sync_outbox_lease_lost",
-    "src": "supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql"
-   },
-   {
     "function": "trigger_ai_jobs_tick",
     "msg": "service_role_required",
     "src": "supabase/migrations/20261204270000_ai_jobs_tick_timeout.sql"
@@ -288411,6 +290004,21 @@
     "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
    },
    {
+    "function": "requeue_crm_sync_outbox",
+    "msg": "service_role_required",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
+   {
+    "function": "requeue_crm_sync_outbox",
+    "msg": "invalid_status",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
+   {
+    "function": "fail_crm_sync_outbox",
+    "msg": "crm_sync_outbox_lease_lost",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
+   {
     "function": "contacts_trash",
     "msg": "Sem sessao autenticada.",
     "src": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
@@ -288871,6 +290479,10 @@
    "pode_fechar_sinais_pendentes": {
     "body": "select id, external_id, mensagem_id, conversa_id, telefone, gatilho, status, motivo, evento_id, recebido_em, criado_em from public.pode_fechar_sinais where status <> 'publicado' order by criado_em desc",
     "src": "supabase/migrations/20261215021200_pode_fechar_sinais.sql"
+   },
+   "v_crm_outbox_cadastro_pendente": {
+    "body": "SELECT q.id, q.status, q.normalized_phone, q.cadastro_waits, q.attempt_count, q.last_error_code, q.available_at, q.created_at, q.updated_at FROM public.crm_sync_outbox q WHERE q.last_error_code IN ('CRM_CONTACT_NOT_FOUND', 'CRM_CONTACT_PENDING') AND q.status IN ('pending', 'failed')",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
    },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
@@ -289393,6 +291005,10 @@
    {
     "file": "supabase/functions/evolution-api/index.ts",
     "limit": "5000"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "limit": "1"
    },
    {
     "file": "supabase/functions/integration-messages/index.ts",
@@ -290290,6 +291906,18 @@
      ],
      "default": "bloqueada",
      "type": "text not null default 'bloqueada' check (status in ('bloqueada', 'liberada'))"
+    },
+    {
+     "table": "external_message_log",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "failed",
+      "sending",
+      "sent"
+     ],
+     "default": "",
+     "type": "text NOT NULL CHECK (status IN ('sending', 'sent', 'failed'))"
     },
     {
      "table": "outbox_entregas",
@@ -292131,10 +293759,12 @@
       "compara:src/lib/calls/callStatus.ts",
       "compara:src/pages/ChatPopup.tsx",
       "compara:src/services/outbound-message.service.ts",
+      "compara:supabase/functions/external-send-message/index.ts",
       "escreve:src/hooks/groups/actions.ts",
       "escreve:supabase/functions/ai-jobs-worker/index.ts",
       "escreve:supabase/functions/ai-transcribe-audio/index.ts",
       "escreve:supabase/functions/csat-dispatch/index.ts",
+      "escreve:supabase/functions/external-send-message/index.ts",
       "escreve:supabase/functions/send-scheduled-report/index.ts",
       "filtra:src/hooks/system/useDiagnosticsData.ts",
       "filtra:src/hooks/system/useSystemHealthSignals.ts"
@@ -292157,6 +293787,7 @@
       "compara:src/components/talkx/useCampaignRowActions.tsx",
       "compara:src/hooks/integrations/useTalkXAnalytics.ts",
       "compara:src/pages/ChatPopup.tsx",
+      "compara:supabase/functions/external-send-message/index.ts",
       "compara:supabase/functions/message-delivery/index.ts",
       "compara:supabase/functions/multiplix-send/index.ts",
       "compara:supabase/functions/talkx-send/index.ts",
@@ -292164,6 +293795,7 @@
       "escreve:src/components/talkx/__dev__/TalkXKit.tsx",
       "escreve:src/hooks/integrations/useTalkX.ts",
       "escreve:supabase/functions/_shared/evolution-webhook-messages.ts",
+      "escreve:supabase/functions/external-send-message/index.ts",
       "escreve:supabase/functions/talkx-send/_test-utils.ts",
       "escreve:supabase/functions/talkx-send/index.ts",
       "filtra:src/hooks/delivery/useUnconfirmedMessages.ts",
@@ -292526,12 +294158,14 @@
       "compara:src/components/catalog/CatalogBulkSendDialog.tsx",
       "compara:src/components/inbox/chat/messageUtils.tsx",
       "compara:src/components/talkx/TalkXAnalytics.tsx",
+      "compara:supabase/functions/external-send-message/index.ts",
       "escreve:src/components/inbox/MessageStatus.tsx",
       "escreve:src/hooks/chat/useMessageStatus.ts",
       "escreve:supabase/functions/_shared/effect-reconcile.ts",
       "escreve:supabase/functions/_shared/evolution-webhook-messages.ts",
       "escreve:supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
       "escreve:supabase/functions/csat-dispatch/index.ts",
+      "escreve:supabase/functions/external-send-message/index.ts",
       "escreve:supabase/functions/send-scheduled-report/index.ts",
       "escreve:supabase/functions/talkx-send/index.ts",
       "filtra:src/components/talkx/TalkXAnalytics.tsx",
@@ -293081,6 +294715,7 @@
      ],
      "duplicate": [
       "compara:src/hooks/dashboard/useScheduledReportConfigs.ts",
+      "compara:supabase/functions/external-send-message/index.ts",
       "compara:supabase/functions/talkx-link/index.ts",
       "escreve:supabase/functions/send-scheduled-report/index.ts"
      ],
@@ -295072,6 +296707,72 @@
     "SELECT": [],
     "INSERT": [],
     "UPDATE": [],
+    "DELETE": []
+   },
+   "external_channel_routing": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
+    "INSERT": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
+    "UPDATE": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
+    "DELETE": []
+   },
+   "external_collaborators": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "external_groups": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
+    "INSERT": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
+    "UPDATE": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
+    "DELETE": []
+   },
+   "external_message_log": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "external_project_keys": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "external_projects": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
+    "INSERT": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
+    "UPDATE": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
     "DELETE": []
    },
    "favorite_contacts": {
@@ -297719,6 +299420,7 @@
    "scripts/db-audit/check-webhook-failures-replay.sql",
    "scripts/db-audit/contracts/20260831120000.sql",
    "scripts/db-audit/crm-sync-outbox-contract.test.mjs",
+   "scripts/db-audit/external-send-porta.test.mjs",
    "scripts/db-audit/grants-baseline.sql",
    "scripts/db-audit/ia118-expediente-gerencial.test.mjs",
    "scripts/db-audit/inbox-contact-authorization-runtime.sql",
@@ -297907,6 +299609,8 @@
    "supabase/functions/evolution-webhook/index.ts",
    "supabase/functions/external-db-bridge/index.test.ts",
    "supabase/functions/external-db-bridge/index.ts",
+   "supabase/functions/external-send-message/index.test.ts",
+   "supabase/functions/external-send-message/index.ts",
    "supabase/functions/fetch-link-preview/__tests__/image-proxy.test.ts",
    "supabase/functions/fetch-link-preview/index.test.ts",
    "supabase/functions/fetch-link-preview/index.ts",
@@ -298479,9 +300183,13 @@
    "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
    "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
    "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
+   "supabase/migrations/20261214120000_external_send_message.sql",
    "supabase/migrations/20261215021000_promo_eventos.sql",
    "supabase/migrations/20261215021200_pode_fechar_sinais.sql",
    "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql",
+   "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql",
+   "supabase/migrations/20261218120000_external_projects_cadastro.sql",
+   "supabase/migrations/20261218140000_external_project_keys.sql",
    "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
    "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql",
    "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql",
@@ -298923,6 +300631,7 @@
    "replace_talkx_draft_recipients",
    "report_message",
    "request_department_access",
+   "requeue_crm_sync_outbox",
    "require_contact_edit_permission",
    "require_contact_global_admin",
    "reschedule_multiplix_item",
@@ -299161,7 +300870,7 @@
    "elevenlabs-webhook",
    "public-api",
    "auth-login",
-   "message-delivery",
+   "external-send-message",
    "crm-integration",
    "csp-report",
    "talkx-link",
@@ -316664,6 +318373,70 @@
     "src": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select",
+    "object": "external_collaborators",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "external_groups",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "external_channel_routing",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "external_message_log",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "external_collaborators",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "external_groups",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "external_channel_routing",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "external_message_log",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214120000_external_send_message.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "eventos_publicar",
@@ -316918,6 +318691,86 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "requeue_crm_sync_outbox",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "requeue_crm_sync_outbox",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fail_crm_sync_outbox",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fail_crm_sync_outbox",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "v_crm_outbox_cadastro_pendente",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "external_projects",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "external_projects",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261218120000_external_projects_cadastro.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "external_project_keys",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261218140000_external_project_keys.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "external_project_keys",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261218140000_external_project_keys.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "external_project_keys",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261218140000_external_project_keys.sql"
    },
    {
     "kind": "revoke",
@@ -318769,8 +320622,24 @@
     "is_active"
    ],
    [
+    "external_collaborators",
+    "active"
+   ],
+   [
+    "external_groups",
+    "active"
+   ],
+   [
     "evento_destinos",
     "ativo"
+   ],
+   [
+    "external_projects",
+    "ativo"
+   ],
+   [
+    "external_project_keys",
+    "active"
    ],
    [
     "cliente_respondeu_endpoints",
@@ -319539,6 +321408,21 @@
    "team_message_mentions": [
     "created_at"
    ],
+   "external_collaborators": [
+    "created_at",
+    "updated_at"
+   ],
+   "external_groups": [
+    "created_at",
+    "updated_at"
+   ],
+   "external_channel_routing": [
+    "created_at",
+    "updated_at"
+   ],
+   "external_message_log": [
+    "created_at"
+   ],
    "evento_destinos": [
     "criado_em"
    ],
@@ -319550,6 +321434,14 @@
    ],
    "pode_fechar_sinais": [
     "criado_em"
+   ],
+   "external_projects": [
+    "created_at",
+    "updated_at"
+   ],
+   "external_project_keys": [
+    "created_at",
+    "updated_at"
    ],
    "cliente_respondeu_endpoints": [
     "created_at",
@@ -319733,6 +321625,10 @@
    ],
    [
     "department_invitations",
+    "email"
+   ],
+   [
+    "external_collaborators",
     "email"
    ],
    [
@@ -321638,7 +323534,7 @@
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "195/277 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
+   "200/283 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -340389,6 +342285,20 @@
     "envelope autenticado descriptografa somente com a chave privada correspondente",
     "qualquer adulteracao no ciphertext falha fechado"
    ]
+  },
+  "scripts/db-audit/external-send-porta.test.mjs": {
+   "path": "scripts/db-audit/external-send-porta.test.mjs",
+   "lines": 213,
+   "is_test": true,
+   "env": [
+    "DOCKER_SHIM_STATE_DIR",
+    "EXTERNAL_SEND_PORTA_TEST_POSTGRES_IMAGE"
+   ],
+   "doc": "!/usr/bin/env node Contrato de banco da porta unica de mensagem (edge `external-send-message`). Prova, em PostgreSQL descartavel, as quatro garantias que o codigo da edge assume sobre o banco, e que nenhum outro teste cobre: CADASTRO - sem telefone nao ha envio: `phone_e164` aceita NULL mas recusa f …",
+   "temporal": [
+    "spawnSync(\"docker\", args, { encoding: \"utf8\", input, timeout: 120_000 });"
+   ],
+   "uses_service_role": true
   },
   "scripts/db-audit/extrair-consulta-ledger.mjs": {
    "path": "scripts/db-audit/extrair-consulta-ledger.mjs",
@@ -447361,7 +449271,7 @@
   },
   "supabase/functions/_shared/crm-integration-contract.ts": {
    "path": "supabase/functions/_shared/crm-integration-contract.ts",
-   "lines": 203,
+   "lines": 206,
    "exports": [
     "const CRM_RPC_ALLOWLIST",
     "const CRM_TABLE_ALLOWLIST",
@@ -447384,6 +449294,7 @@
    "errors": [
     "CRM_ALREADY_SYNCED",
     "CRM_CONTACT_NOT_FOUND",
+    "CRM_CONTACT_PENDING",
     "CRM_INVALID_RESPONSE",
     "CRM_NOT_SYNCED"
    ],
@@ -447414,6 +449325,9 @@
    "role_checks": [
     "anon",
     "service_role"
+   ],
+   "rule_comments": [
+    "em CRM_NOT_SYNCED gastava as 5 tentativas e enterrava a interacao. Apenas"
    ],
    "calc_fns": [
     {
@@ -451682,7 +453596,7 @@
   },
   "supabase/functions/_shared/__tests__/crm-integration-contract.test.ts": {
    "path": "supabase/functions/_shared/__tests__/crm-integration-contract.test.ts",
-   "lines": 107,
+   "lines": 128,
    "is_test": true,
    "errors": [
     "accepted invalid phone: ${String(value)}",
@@ -451716,6 +453630,7 @@
     "oversized phone accepted",
     "payload without found flag rejected",
     "query accepted",
+    "reason ${reason}: esperado ${code}, obtido ${obtido}",
     "sidebar RPC param injection accepted",
     "sidebar RPC short phone accepted",
     "string payload accepted",
@@ -451723,8 +453638,7 @@
     "unknown field accepted",
     "unknown param accepted",
     "unknown sort accepted",
-    "valid RPC rejected",
-    "valid contact identity rejected"
+    "valid RPC rejected"
    ],
    "tests": [
     "normalizes valid phones and rejects malformed values",
@@ -451735,6 +453649,7 @@
     "intelligence contact id is extracted only from a verifiable payload",
     "identifier validation rejects PostgREST injection syntax",
     "sync result contract rejects false success and malformed identifiers",
+    "motivo de cadastro retem a interacao e duplicate e definitivo",
     "extracts a bounded stable identity from a 360 lookup"
    ],
    "uses_service_role": true
@@ -460994,6 +462909,386 @@
      "body": "return typeof value === 'string' && /^[a-z_][a-z0-9_]*$/i.test(value)"
     }
    ]
+  },
+  "supabase/functions/external-send-message/index.test.ts": {
+   "path": "supabase/functions/external-send-message/index.test.ts",
+   "lines": 411,
+   "is_test": true,
+   "env": [
+    "EVOLUTION_INSTANCE_NAME",
+    "EVOLUTION_INSTANCE_TOKEN"
+   ],
+   "params": [
+    {
+     "name": "SERVICE",
+     "value": "\"k\""
+    }
+   ],
+   "doc": "Contrato do gate e do endereco do canal. Sem rede e sem banco: o que importa aqui e que a edge nunca vire relay aberto de WhatsApp e que numero invalido nao chegue na Evolution.",
+   "tests": [
+    "sem segredo configurado a edge falha fechada (503)",
+    "segredo curto nao autoriza nada",
+    "segredo correto autoriza e segredo errado nao",
+    "service_role e CRON_SECRET nao sao credencial de outro sistema (401)",
+    "project fora do cadastro e recusado",
+    "audience padrao e collaborator",
+    "telefone sem DDI ou com digito faltando nao passa",
+    "grupo so aceita JID @g.us; numero vira E.164",
+    "resolveInstance respeita linha > rota > padrao e devolve null sem nenhuma",
+    "group_jids deixou de ser aceito: grupo so por apelido do projeto",
+    "escrita administrativa so com a chave do Departamento Pessoal",
+    "chave de sistema nasce aleatoria em 256 bits e so o hash vai ao banco",
+    "chave de um sistema identifica so aquele sistema",
+    "segredo legado compartilhado sobrevive so como identidade sem projeto",
+    "payload nao escolhe projeto quando a chave ja identifica o sistema",
+    "na chave legada o payload declara o projeto e slug invalido e 400",
+    "claim novo entra em sending",
+    "repeticao de envio ja confirmado responde sent_before (duplicate)",
+    "tentativa que falhou e reaproveitada em vez de virar duplicate eterno",
+    "envio em curso nao e reenviado; lease vencido reabre",
+    "erro de banco no claim e erro, nunca duplicate",
+    "destinatario do espelho sai por JID/telefone do colaborador, nunca do payload",
+    "conexao sem instance_id nao entra no mapa (grupo cai na instancia padrao)",
+    "espelho do DP: normaliza, herda desligado e descarta linha sem chave",
+    "envio sai pelo mesmo transporte da porta (#4018): tradutor e token da conexao",
+    "sem token de conexao a chamada de outra instancia morre antes da rede",
+    "supply entra no mesmo canal (projeto finalizado de outro agente)"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/external-send-message/index.ts": {
+   "path": "supabase/functions/external-send-message/index.ts",
+   "lines": 1258,
+   "exports": [
+    "type Project",
+    "function loadProjectCatalog",
+    "const MAX_RECIPIENTS",
+    "function isDeliverableNumber",
+    "interface RecipientInput",
+    "interface SendPayload",
+    "type AuthzResult",
+    "function authorize",
+    "function sha256Hex",
+    "interface SystemIdentity",
+    "interface ProjectKeyRow",
+    "function identifySystem",
+    "function loadProjectKeys",
+    "function parseProject",
+    "function projetoDaChave",
+    "function recipientFromMirror",
+    "function parseAudience",
+    "function destinationFor",
+    "type OutboundKind",
+    "function resolveInstance",
+    "function instanceByConnectionFor",
+    "interface TransportResult",
+    "function sendThroughTransport",
+    "interface ErroDeBanco",
+    "interface ClaimTable",
+    "type ClaimAttemptResult",
+    "function claimAttempt",
+    "interface MirrorInput",
+    "interface MirrorRow",
+    "function mirrorRowFrom",
+    "function newSystemKey",
+    "function adminGate"
+   ],
+   "tables": [
+    {
+     "table": "external_projects",
+     "op": "select"
+    },
+    {
+     "table": "external_project_keys",
+     "op": "select"
+    },
+    {
+     "table": "whatsapp_connections",
+     "op": "select"
+    },
+    {
+     "table": "whatsapp_groups",
+     "op": "select"
+    },
+    {
+     "table": "messages",
+     "op": "insert"
+    },
+    {
+     "table": "contacts",
+     "op": "select"
+    },
+    {
+     "table": "external_channel_routing",
+     "op": "select"
+    },
+    {
+     "table": "external_collaborators",
+     "op": "select"
+    },
+    {
+     "table": "external_groups",
+     "op": "select"
+    },
+    {
+     "table": "external_message_log",
+     "op": "insert,select"
+    },
+    {
+     "table": "external_message_log",
+     "op": "select"
+    },
+    {
+     "table": "external_message_log",
+     "op": "update"
+    },
+    {
+     "table": "external_message_log",
+     "op": "select"
+    },
+    {
+     "table": "whatsapp_connections",
+     "op": "select"
+    },
+    {
+     "table": "external_message_log",
+     "op": "update"
+    },
+    {
+     "table": "external_message_log",
+     "op": "insert"
+    },
+    {
+     "table": "external_project_keys",
+     "op": "upsert"
+    },
+    {
+     "table": "external_collaborators",
+     "op": "select,upsert"
+    },
+    {
+     "table": "external_groups",
+     "op": "select,upsert"
+    },
+    {
+     "table": "external_collaborators",
+     "op": "select"
+    },
+    {
+     "table": "external_groups",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "external_projects": [
+     "ativo",
+     "slug"
+    ],
+    "external_project_keys": [
+     "api_key_hash",
+     "project"
+    ],
+    "whatsapp_connections": [
+     "id",
+     "instance_id",
+     "is_default"
+    ],
+    "whatsapp_groups": [
+     "group_id",
+     "id"
+    ],
+    "contacts": [
+     "id"
+    ],
+    "external_channel_routing": [
+     "audience",
+     "enabled",
+     "instance_id",
+     "project"
+    ],
+    "external_collaborators": [
+     "active",
+     "dp_colaborador_id",
+     "email",
+     "full_name",
+     "phone_e164",
+     "synced_at"
+    ],
+    "external_groups": [
+     "active",
+     "display_name",
+     "group_key",
+     "instance_id",
+     "project",
+     "wa_jid"
+    ],
+    "external_message_log": [
+     "created_at",
+     "id",
+     "project",
+     "recipient_ref",
+     "request_id",
+     "status"
+    ]
+   },
+   "env": [
+    "EVOLUTION_INSTANCE_NAME",
+    "EXTERNAL_SEND_SECRET"
+   ],
+   "enums": [
+    {
+     "name": "OutboundKind",
+     "values": "text | image | video | audio | document"
+    }
+   ],
+   "params": [
+    {
+     "name": "CATALOG_TTL_MS",
+     "value": "60"
+    },
+    {
+     "name": "MAX_RECIPIENTS",
+     "value": "50"
+    },
+    {
+     "name": "RETRY_SENDING_AFTER_MS",
+     "value": "5"
+    },
+    {
+     "name": "RATE_LIMIT_POR_MINUTO",
+     "value": "600"
+    },
+    {
+     "name": "MAX_MIRROR_ROWS",
+     "value": "200"
+    },
+    {
+     "name": "CHAVE_SISTEMA_BYTES",
+     "value": "32"
+    },
+    {
+     "name": "DP_SYSTEM",
+     "value": "\"departamento_pessoal\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "duplicate",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sending",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Teto por chamada: acima disso o chamador deve paginar. */",
+    "regra de token de conexao que a porta dos sistemas usa na edge"
+   ],
+   "temporal": [
+    "const RETRY_SENDING_AFTER_MS = 5 * 60 * 1000;"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/fetch-link-preview/index.test.ts": {
    "path": "supabase/functions/fetch-link-preview/index.test.ts",
@@ -475871,6 +478166,11 @@
     "SELECT p_deleted_at + interval '30 days';"
    ]
   },
+  "supabase/migrations/20261214120000_external_send_message.sql": {
+   "path": "supabase/migrations/20261214120000_external_send_message.sql",
+   "lines": 164,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261215021000_promo_eventos.sql": {
    "path": "supabase/migrations/20261215021000_promo_eventos.sql",
    "lines": 546,
@@ -475892,6 +478192,25 @@
   "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql": {
    "path": "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql",
    "lines": 191,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261217090000_external_projetos_ecossistema.sql": {
+   "path": "supabase/migrations/20261217090000_external_projetos_ecossistema.sql",
+   "lines": 59
+  },
+  "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql": {
+   "path": "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql",
+   "lines": 173,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261218120000_external_projects_cadastro.sql": {
+   "path": "supabase/migrations/20261218120000_external_projects_cadastro.sql",
+   "lines": 114,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261218140000_external_project_keys.sql": {
+   "path": "supabase/migrations/20261218140000_external_project_keys.sql",
+   "lines": 40,
    "uses_service_role": true
   },
   "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql": {
@@ -480019,10 +482338,39 @@
   }
  },
  "git": {
-  "sha": "4388bf7be6cfbf60bccf779e1de3ea5be2819fd9",
+  "sha": "6ee9bfdd2670403c8955692daf4ed724cd5a1866",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "6ee9bfdd",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "feat(canal-externo): porta unica de mensagens do ecossistema pelo WhatsApp — unifica #4143 e #4148 (#4164)",
+    "files": [
+     ".github/workflows/db-guard.yml",
+     "ESTADO.md",
+     "docs/integracoes/canal-mensagens-zapp.md",
+     "scripts/automation.config.json",
+     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
+     "scripts/db-audit/docker-shim",
+     "scripts/db-audit/docker-shim.test.sh",
+     "scripts/db-audit/external-projects-cadastro.test.sh",
+     "scripts/db-audit/external-projetos-ecossistema.test.sh",
+     "scripts/db-audit/external-send-porta.test.mjs",
+     "supabase/config.toml",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/crm-integration-contract.test.ts",
+     "supabase/functions/_shared/crm-integration-contract.ts",
+     "supabase/functions/external-send-message/index.test.ts",
+     "supabase/functions/external-send-message/index.ts",
+     "supabase/migrations/20261214120000_external_send_message.sql",
+     "supabase/migrations/20261217090000_external_projetos_ecossistema.sql",
+     "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql",
+     "supabase/migrations/20261218120000_external_projects_cadastro.sql",
+     "supabase/migrations/20261218140000_external_project_keys.sql"
+    ]
+   },
    {
     "sha": "4388bf7b",
     "date": "2026-12-16",
@@ -480982,43 +483330,32 @@
     "files": [
      "docs/pendencias/_RECENSO-2026-12-13.md"
     ]
-   },
-   {
-    "sha": "a2188152",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(contatos): teto de 3 no comparar e no mesclar (CT-084) (#3858)",
-    "files": [
-     "docs/pendencias/comparar-mesclar-2a-3-com-pra-via-ct084.md",
-     "docs/pendencias/comparar-mesclar-2a-3-com-pra-via-ct085.md",
-     "src/components/contacts/ContactCompareDialog.tsx",
-     "src/components/contacts/ContactMergeDialog.tsx",
-     "src/components/contacts/ContactToolbar.tsx",
-     "src/components/contacts/__tests__/ContactToolbar.test.tsx",
-     "src/components/contacts/contactSelectionLimits.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    5
+    6
    ],
    [
     "ESTADO.md",
+    5
+   ],
+   [
+    "scripts/automation.config.json",
     4
    ],
    [
     "supabase/config.toml",
-    3
-   ],
-   [
-    "scripts/automation.config.json",
-    3
+    4
    ],
    [
     "docs/pendencias/_ordem.md",
     3
+   ],
+   [
+    ".github/workflows/db-guard.yml",
+    2
    ],
    [
     "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
@@ -481074,10 +483411,6 @@
    ],
    [
     "docs/pendencias/abster-se-sem-fundamento-ia089.md",
-    2
-   ],
-   [
-    "docs/pendencias/alerta-da-sua-te-logada-e83.md",
     2
    ]
   ]
