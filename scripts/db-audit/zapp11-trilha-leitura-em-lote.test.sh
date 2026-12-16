@@ -115,7 +115,10 @@ $$;
 ALTER TABLE public.contacts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.messages ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
-GRANT USAGE ON SCHEMA public, auth TO anon, authenticated, service_role;
+-- O authenticator precisa de USAGE em public e auth para o PostgREST abrir a
+-- conexao; sem isso ele falha em `password authentication failed` e o job
+-- morre com uma mensagem que parece senha errada.
+GRANT USAGE ON SCHEMA public, auth TO authenticator, anon, authenticated, service_role;
 GRANT SELECT, INSERT ON public.contacts, public.messages, public.profiles TO authenticated;
 GRANT SELECT ON public.contacts, public.messages, public.profiles TO anon;
 CREATE POLICY "sup le tudo" ON public.contacts FOR SELECT TO authenticated USING (true);
