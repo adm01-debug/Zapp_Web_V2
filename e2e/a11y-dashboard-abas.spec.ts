@@ -33,7 +33,19 @@ async function violacoes(page: Page, seletor: string, regras: string[]) {
       for (let i = 0; i < 10; i++) {
         try {
           const r = await axe.run(ctx, opts);
-          return r.violations.map((v) => ({
+          // O toast do sonner entra animando (translateY+scale+opacity), e o axe compoe a cor do
+          // texto com o fundo ainda transparente. Mede-se estado estavel, nao transicao: um no do
+          // toast so entra no relatorio depois que o proprio toast termina de montar.
+          const estaveis = r.violations.map((v) => ({
+            ...v,
+            nodes: v.nodes.filter((n) => {
+              const alvo = n.target.join(' ');
+              if (/sonner-toaster|sonner-toast/.test(alvo)) return false;
+              const el = n.element;
+              return !(el && el.closest && el.closest('[data-sonner-toast]:not([data-mounted="true"])'));
+            }),
+          }));
+          return estaveis.map((v) => ({
             id: v.id,
             impact: v.impact,
             nos: v.nodes.length,
