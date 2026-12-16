@@ -8,7 +8,8 @@
  * inválida nunca vira silenciosamente "sem corte" no modo personalizado.
  */
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
-import { enrichTurnContent, loadWindowMessages, resolveMessageWindow } from './ai-conversation-pipeline.ts';
+import { loadWindowMessages, resolveMessageWindow } from './ai-conversation-pipeline.ts';
+import { conteudoParaIA } from './conteudo-para-ia.ts';
 
 const AGORA = new Date('2026-12-12T15:00:00.000Z');
 
@@ -137,12 +138,12 @@ Deno.test('IA-139 no servidor: áudio entra pela transcrição, mascarada', asyn
 
 Deno.test('IA-139 no servidor: documento usa o nome do arquivo', () => {
   assertEquals(
-    enrichTurnContent({ content: '[Documento]', message_type: 'document', media_filename: 'proposta.pdf' }),
+    conteudoParaIA({ content: '[Documento]', message_type: 'document', media_filename: 'proposta.pdf' }),
     'Documento proposta.pdf',
   );
   assertEquals(
-    enrichTurnContent({ content: '[Imagem]', message_type: 'image', caption: 'foto do produto' }),
+    conteudoParaIA({ content: '[Imagem]', message_type: 'image', caption: 'foto do produto' }),
     'Imagem com legenda: foto do produto',
   );
-  assertEquals(enrichTurnContent({ content: 'texto puro' }), 'texto puro');
+  assertEquals(conteudoParaIA({ content: 'texto puro' }), 'texto puro');
 });
