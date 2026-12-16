@@ -72,10 +72,11 @@ done
 (( ready_checks >= 2 )) || fail 'PostgreSQL descartavel nao ficou pronto de forma estavel'
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE SCHEMA auth;
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+-- Idempotente: a imagem do Postgres do replay pode ja trazer schema/roles do Supabase.
+CREATE SCHEMA IF NOT EXISTS auth;
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $$;
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $$;
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $$;
 GRANT USAGE ON SCHEMA public, auth TO anon, authenticated, service_role;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated, service_role;
 
