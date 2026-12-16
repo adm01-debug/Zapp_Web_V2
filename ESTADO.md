@@ -24,9 +24,9 @@ partir do código e falha quando:
 | A | 72 |
 | B | 2 |
 | C | 7 |
-| D | 8 |
+| D | 10 |
 | E | 13 |
-| **total** | **103** |
+| **total** | **104** |
 
 ## Tabela
 
@@ -159,4 +159,4 @@ mantém a lista honesta.
 - `tarefas-inbox`
 - `voice-copilot-action`
 
-| `zapp-send` | D | `supabase/config.toml:136` |
+| `zapp-send` | D | `supabase/config.toml:143` |
