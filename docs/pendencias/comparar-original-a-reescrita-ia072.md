@@ -1,6 +1,6 @@
 # IA-072 — Comparar original × reescrita
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3503
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3503
   - "Reescrever com IA" (AIRewriteButton, usado no compositor do inbox desktop/mobile e no chat interno) agora guarda a versão anterior: botão "Desfazer reescrita" (descartado com aviso se o campo foi editado depois) e "Comparar com o original" com diff por palavras (removido riscado, incluído destacado), em `src/lib/textDiff.ts` + `AITextDiffPreview.tsx`, sem dependência nova.
   - Fora: o AIEnhanceButton (que já tinha desfazer) não ganhou o "Comparar" — ele só é montado em testes (ChatMessageInput não é importado em produção). No desktop o botão vive no popover "⋯ Mais"; fechar o popover descarta o desfazer. Campo esvaziado (mensagem enviada ou apagada) também descarta, para os controles não voltarem na mensagem seguinte.
 - **Prioridade**: P2
@@ -40,3 +40,10 @@ Nenhuma registrada.
 
 - Diff, versão anterior e desfazer
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3503) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3503

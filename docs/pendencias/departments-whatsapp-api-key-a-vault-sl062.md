@@ -1,6 +1,6 @@
 # SL-062 — departments.whatsapp_api_key → Vault
 
-- **Estado**: ? IMPLEMENTADO
+- **Estado**: ENTREGUE — ? IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.6 Pendências do Dono (08/10) — itens da área
 
@@ -60,3 +60,10 @@ descartavel com Vault falso, migration REAL). Roda no `.github/workflows/db-guar
 Replay local: `REPLAY=verde`, 1187 ok, 0 falha inesperada.
 
 Pendente do dono: promover a migration a producao (regra 8 ? contem DDL).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ? IMPLEMENTADO

@@ -43,3 +43,6 @@ Nenhuma registrada.
 
 A intencao do card ja existe na `main` por implementacao propria das duas abas: `TasksTab.tsx:13-18` define `STATUS_GROUPS` com `icon` (Play/ListTodo/Hourglass/Inbox/CheckCircle2) e renderiza no cabecalho de cada grupo; `NotesTab.tsx` usa `NoteCategoryCard` com `icon` por categoria (FileText, Lightbulb, Handshake, Clock, BarChart3, AlertTriangle...) e `tone`. Reaproveitar o `CATEGORY_META` do Journey aqui nao acrescenta nada e criaria acoplamento entre dois vocabularios.
 Nenhuma linha de codigo alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO
