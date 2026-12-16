@@ -26,7 +26,7 @@ migrations_dir="$repo_root/supabase/migrations"
 old_migration="$migrations_dir/20260930700000_fix_whatsapp_storage_policies.sql"
 fix_migration_name="20261011003024_whatsapp_media_policies_sem_curinga_like.sql"
 fix_migration="$migrations_dir/$fix_migration_name"
-postgres_image="${WHATSAPP_MEDIA_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${WHATSAPP_MEDIA_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="whatsapp-media-policies-$$"
 test_password="whatsapp_media_test_only"
 

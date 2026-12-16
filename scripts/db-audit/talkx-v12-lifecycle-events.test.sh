@@ -12,7 +12,7 @@ set -Eeuo pipefail
 #           complete_talkx_campaign_if_drained grava 'completed'.
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${TALKX_V12_LIFECYCLE_EVENTS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_V12_LIFECYCLE_EVENTS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-talkx-v12-events-$RANDOM-$$"
 test_password="talkx_v12_test_only"
 

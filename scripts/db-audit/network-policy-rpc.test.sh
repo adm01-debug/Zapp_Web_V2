@@ -26,7 +26,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261004182245_resolve_network_policy_rpc.sql"
-postgres_image="${NETWORK_POLICY_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${NETWORK_POLICY_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 
 main_container="zapp-v2-netpolicy-test-$$"
 mut_container="zapp-v2-netpolicy-mut-$$"

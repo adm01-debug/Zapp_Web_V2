@@ -24,7 +24,7 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="${TALKX_RECURRENCE_TEST_MIGRATION:-$repo_root/supabase/migrations/20261006232024_talkx_campaign_recurrence.sql}"
-postgres_image="${TALKX_CAMPAIGN_RECURRENCE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_CAMPAIGN_RECURRENCE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-campaign-recurrence-test-$$"
 test_password="talkx_campaign_recurrence_test_only"
 
