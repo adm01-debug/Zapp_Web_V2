@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "1150af9a0437bb197cad3790776170fe9f7296edae139389db6a4ada64d7697f"
+    "sha256": "9cbb0ddbca36d436a7d94873b308f594307c1d8df2e966035894e7afb6c7190a"
   },
   "summary": {
-    "function_count": 102,
-    "source_file_count": 218,
+    "function_count": 103,
+    "source_file_count": 219,
     "verify_jwt_true": 82,
-    "verify_jwt_false": 20
+    "verify_jwt_false": 21
   },
   "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
   "source_files": [
@@ -883,6 +883,11 @@
       "path": "supabase/functions/health/index.ts",
       "bytes": 2703,
       "sha256": "e19559f206a47f361825778ac9836b4fa8dbf46ec79ad7dcad11a74159766e65"
+    },
+    {
+      "path": "supabase/functions/integration-messages/index.ts",
+      "bytes": 13398,
+      "sha256": "36394e203620948671fddf50895d628e324cab5622a79f849e03bc7ca1de1c6d"
     },
     {
       "path": "supabase/functions/invite-user/index.ts",
@@ -2643,6 +2648,24 @@
       ]
     },
     {
+      "name": "integration-messages",
+      "entrypoint": "supabase/functions/integration-messages/index.ts",
+      "verify_jwt": false,
+      "source_sha256": "3c39e3034b12e28f23eb1afae66bb50df3ab5927ca7148c0d129d5b67ac98b7d",
+      "source_files": [
+        "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/evolution-go-routes.ts",
+        "supabase/functions/_shared/evolution-instance-token.ts",
+        "supabase/functions/_shared/evolution-send.ts",
+        "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/rate-limit-log.ts",
+        "supabase/functions/_shared/redact-pii.ts",
+        "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/validation.ts",
+        "supabase/functions/integration-messages/index.ts"
+      ]
+    },
+    {
       "name": "invite-user",
       "entrypoint": "supabase/functions/invite-user/index.ts",
       "verify_jwt": true,
@@ -3363,5 +3386,5 @@
       ]
     }
   ],
-  "manifest_sha256": "c253860c165058e434c1576cded3dbe2f36b75a3a95674fe08abf40f40af7cb7"
+  "manifest_sha256": "8094ec3f49eff981bb5dba650b76722bf2f4daafbff7773abec2a83106c0a371"
 }
