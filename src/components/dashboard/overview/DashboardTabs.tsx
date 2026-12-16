@@ -28,6 +28,9 @@ export function DashboardTabs({ tabs, activeTab }: DashboardTabsProps) {
             <TabsTrigger
               key={value}
               value={value}
+              // O fundo do estado ativo e a pill em -z-10; sem stacking proprio o texto branco
+              // cai sobre o fundo claro da pagina (axe: 1,07:1).
+              style={{ zIndex: 0 }}
               className="relative isolate h-8 px-3 shrink-0 snap-start rounded-lg text-[13px] font-medium gap-1.5 text-foreground-secondary bg-card/40 border border-border/50 hover:bg-muted/60 data-[state=active]:bg-transparent data-[state=active]:text-white data-[state=active]:font-semibold data-[state=active]:border-transparent data-[state=active]:shadow-none"
             >
               {isActive && (
