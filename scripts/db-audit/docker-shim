@@ -8,8 +8,9 @@
 #   exec N psql ...    -> psql directly against the service's isolated DB
 #   exec N pg_isready  -> pg_isready against the shared service (W51)
 #   rm [-f] N          -> DROP DB + DROP new roles since snapshot; containers
-#                         created outside the shim also release the fixture
-#                         roles from the shared cluster (cluster-wide, not per DB)
+#                         created outside the shim keep their cluster-wide
+#                         fixtures (a role belongs to the cluster, so dropping
+#                         them here broke the next contract's CREATE ROLE)
 #   pull               -> no-op (service image is already running)
 #   tag                -> no-op
 #   image inspect      -> exit 0 (pretend image local; bypasses pre_pull_images)
@@ -24,9 +25,6 @@ PG_PASS="${POSTGRES_SERVICE_PASS:-shim_test_password}"
 PG_USER="${POSTGRES_SERVICE_USER:-postgres}"
 DOCKER_SHIM_STATE_DIR="${DOCKER_SHIM_STATE_DIR:-/tmp/docker-shim-state}"
 STATE="$DOCKER_SHIM_STATE_DIR"
-# Outside `$STATE` on purpose: the owner's cleanup wipes `$STATE/<name>.*` and a
-# name-scoped memory there would be erased with it.
-RELEASED="${STATE}.released"
 
 if [[ "${SKIP_DOCKER_SHIM:-}" == "1" ]]; then
   exec "$DOCKER_REAL" "$@"
@@ -48,79 +46,13 @@ _has_state() { [[ -f "$STATE/$1.db" ]]; }
 # memory kept there would be erased with it.
 _marcar_liberado() {
   local cname="$1" role
-  mkdir -p "$RELEASED" 2>/dev/null || true
+  # Só o estado do shim. As roles `anon`/`authenticated`/`service_role` pertencem ao
+  # cluster e NUNCA são derrubadas nem remarcadas no rm de um container sem estado:
+  # outro contrato (ou o passo seguinte do mesmo job) pode estar usando-as.
+  mkdir -p "$STATE" 2>/dev/null || true
   for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
-    : > "$RELEASED/$cname.$role" 2>/dev/null || true
+    : > "$STATE/$cname.liberado.$role" 2>/dev/null || true
   done
-}
-
-# Containers started with SKIP_DOCKER_SHIM=1 run on the real docker, but their
-# init creates the `anon`/`authenticated`/`service_role` fixtures in the CATALOG
-# of the job's shared cluster -- a role belongs to neither a database nor a
-# container. The owner's `docker rm` is the only point where nobody else is using
-# them, so the shim takes that rm over and undoes the global effect first.
-# Without it the role outlives its container and the next contract's
-# `CREATE ROLE anon` dies with `role "anon" already exists` (run 49680710644,
-# job 153028944451, step "Provar guard canonico de gamificacao").
-_REMOVER_ROLES_FIXTURE=(anon authenticated service_role)
-_remover_container_sem_estado() {
-  local cname="" arg
-  for arg in "$@"; do
-    [[ "$arg" == -* ]] && continue
-    cname="$arg"
-    break
-  done
-  [[ -n "$cname" ]] || return 0
-  # Only a real container removal releases cluster-wide state. `docker rm -f -v N`
-  # from another contract, and its own `cleanup` running twice, must release the
-  # roles once -- but `docker kill N` leaves N alive, so dropping the roles there
-  # makes the next `CREATE ROLE anon` die with `role "anon" already exists`
-  # (run 49694907299: step `Provar guard canonico de gamificacao`, right after
-  # `external-projects-cadastro`'s cleanup killed its container).
-  local force=0
-  for arg in "$@"; do
-    [[ "$arg" == "-f" || "$arg" == "--force" ]] && force=1
-  done
-  # Never touch roles on behalf of a container that does not exist (already
-  # removed, wrong name). The `if !` matters: the shim runs under the contract's
-  # `set -e`, and a bare failing inspect would abort the owner's rm.
-  # `rm` is idempotent: a name whose release already happened stays silent, both
-  # when the stateful cleanup released it (`_marcar_liberado`) and when the same
-  # `rm` runs twice (contract `trap` plus its own cleanup).
-  local role
-  for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
-    [[ -e "$RELEASED/$cname.$role" ]] || break
-  done
-  [[ -e "$RELEASED/$cname.$role" ]] && return 0
-  # Never release roles on behalf of a container that does not exist (already
-  # removed, wrong name). The `if !` matters: the shim runs under the contract's
-  # `set -e`, and a bare failing inspect would abort the owner's rm.
-  if ! "$DOCKER_REAL" container inspect "$cname" >/dev/null 2>&1; then
-    return 0
-  fi
-  # Without -f, `docker rm` refuses a running container: the owner's output stays
-  # the real error instead of a removal that silently did not happen.
-  if (( ! force )) && [[ "$("$DOCKER_REAL" container inspect -f '{{.State.Running}}' "$cname" 2>/dev/null)" == "true" ]]; then
-    return 0
-  fi
-  # The same container can be removed twice (contract `trap` plus its own
-  # cleanup). Once a run released the roles for that name, repeating the DROP
-  # would hit roles the *next* contract already created -- `DROP ROLE IF EXISTS
-  # anon CASCADE` does not care that `anon` was rebuilt.
-  for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
-    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || continue
-    # `$RELEASED` sits OUTSIDE `$STATE`: the owner's cleanup wipes
-    # `$STATE/<name>.*`, and a memory kept there would be erased with it.
-    # `DOCKER_SHIM_STATE_DIR` is pinned to an empty string instead of inheriting
-    # the parent's `set -e`/errexit, and `mkdir` is kept away from `&&` so a
-    # failing write can never abort the owner's rm.
-    mkdir -p "$RELEASED" 2>/dev/null
-    # Plain `|| true`: a marker is best-effort and must never abort the
-    # owner's rm.
-    : > "$RELEASED/$cname.$role" || true
-  done
-  _marcar_liberado "$cname"
-  return 0
 }
 
 # Banco pedido pelo teste. O default do container (`t`, `postgres` ou o próprio
@@ -274,10 +206,13 @@ case "${1:-}" in
       esac
     done
     if [[ -z "$cname" ]] || ! _has_state "$cname"; then
-      # Container unknown to the shim: created with SKIP_DOCKER_SHIM=1, so the
-      # real docker owns it and its rm is the cue to release the cluster-wide
-      # fixture roles (see _remover_container_sem_estado).
-      _remover_container_sem_estado "${orig[@]}"
+      # Container desconhecido do shim: foi criado com SKIP_DOCKER_SHIM=1 e o docker
+      # real e o dono dele. O shim NAO mexe nas roles do cluster aqui: `anon`,
+      # `authenticated` e `service_role` pertencem ao cluster inteiro, e derruba-las
+      # no rm de um container poda o role que outro contrato ainda vai usar -- ou que
+      # o passo seguinte do mesmo job acaba de criar. Foi o que quebrou o job
+      # "Contrato DB offline" (step "Provar bloqueio de login por cidade", mutacao com
+      # `CREATE ROLE anon` -> role "anon" already exists).
       exec "$DOCKER_REAL" rm "${orig[@]}"
     fi
     db="$(< "$STATE/$cname.db")"
