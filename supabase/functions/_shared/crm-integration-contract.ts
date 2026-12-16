@@ -46,13 +46,10 @@ export function parseSyncResult(value: unknown): ValidSyncResult {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('CRM_INVALID_RESPONSE');
   const candidate = value as Record<string, unknown>;
   if (candidate.synced === false) {
-    // Motivo de cadastro NAO e definitivo: o Singu cria cadastro pendente
-    // (origem=zapp) com a interacao dentro e ela entra quando o cadastro nasce.
-    // A fila retem o item nesses motivos (migration 20261218090000); colapsa-los
-    // em CRM_NOT_SYNCED gastava as 5 tentativas e enterrava a interacao. Apenas
-    // 'duplicate' e definitivo.
+    // sync_interaction_from_zapp recusa por dois motivos definitivos: telefone
+    // fora do CRM e interacao ja sincronizada. Colapsa-los em CRM_NOT_SYNCED
+    // fazia a fila repetir 5 vezes cada item antes do dead_letter.
     const reason = typeof candidate.reason === 'string' ? candidate.reason : '';
-    if (reason === 'contact_pending') throw new Error('CRM_CONTACT_PENDING');
     if (reason === 'contact_not_found') throw new Error('CRM_CONTACT_NOT_FOUND');
     if (reason === 'duplicate') throw new Error('CRM_ALREADY_SYNCED');
   }
