@@ -3,10 +3,16 @@
   "specifiers": {
     "jsr:@std/assert@1": "1.0.19",
     "jsr:@std/internal@^1.0.12": "1.0.14",
+<<<<<<< HEAD
     "npm:@supabase/supabase-js@2": "2.87.1",
     "npm:@supabase/supabase-js@2.87.1": "2.87.1",
     "npm:qrcode@1.5.3": "1.5.3",
     "npm:tslib@2.8.1": "2.8.1",
+=======
+    "npm:@supabase/supabase-js@2.87.1": "2.87.1",
+    "npm:@types/node@25.9.9": "25.9.9",
+    "npm:qrcode@1.5.3": "1.5.3",
+>>>>>>> e760b272be5 (fix(ia): analise do periodo leva transcricao, documento e legenda ao enriquecimento (IA-139))
     "npm:zod@3.23.8": "3.23.8"
   },
   "jsr": {
@@ -414,7 +420,7 @@
   },
   "workspace": {
     "dependencies": [
-      "npm:tslib@2.8.1"
+      "npm:@types/node@25.9.9"
     ]
   }
 }
