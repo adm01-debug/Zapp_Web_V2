@@ -26,7 +26,7 @@ Deno.test("IA-139: documento com legenda e sem fileName nao perde a legenda", ()
   assertEquals(r.messageType, "document");
   assertEquals(r.content, "contrato assinado");
   assertEquals(r.caption, "contrato assinado");
-  assertEquals(r.mediaFilename, undefined);
+  assertEquals(r.mediaFilename, null);
 });
 
 Deno.test("IA-139: imagem com legenda leva caption e mediaFilename", () => {
@@ -49,8 +49,8 @@ Deno.test("IA-139: documentWithCaptionMessage (v2) leva nome e legenda do intern
 Deno.test("IA-139: audio e texto continuam sem os campos de midia", () => {
   const audio = parse({ audioMessage: { url: "https://cdn/a.enc" } });
   assertEquals(audio.messageType, "audio");
-  assertEquals(audio.caption, undefined);
-  assertEquals(audio.mediaFilename, undefined);
+  assertEquals(audio.caption, null);
+  assertEquals(audio.mediaFilename, null);
   const texto = parse({ conversation: "bom dia" });
-  assertEquals(texto, { content: "bom dia", messageType: "text", mediaUrl: null });
+  assertEquals(texto, { content: "bom dia", messageType: "text", mediaUrl: null, caption: null, mediaFilename: null });
 });
