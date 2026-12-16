@@ -62,6 +62,11 @@ create table if not exists public.chave_mestra_alvo (
   constraint chave_mestra_alvo_tabela_qualificada check (tabela ~ '^[a-z_][a-z0-9_]*\.[a-z_][a-z0-9_]*$')
 );
 
+<<<<<<< HEAD
+create index if not exists chave_mestra_alvo_entidade_idx on public.chave_mestra_alvo (entidade);
+
+=======
+>>>>>>> origin/main
 comment on table public.chave_mestra_alvo is
   'Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo.';
 

@@ -109,6 +109,23 @@
       "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "kit-check-migrations",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-migrations.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-migrations.mjs",
+        "--ledger",
+        "supabase/migrations/ledger.json"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Gate do ledger de migrations que vem junto com o promo-tarefas pelo vendor-sync; roda pelo comando manual acima contra o ledger deste repositorio, nao pelo dispatcher."
+    },
+    {
       "id": "rb007-promo-tarefas-vendor",
       "kind": "test",
       "files": [

@@ -25,9 +25,25 @@ export const KEYWORDS_SUPORTADAS = [
 ] as const;
 
 /** Formatos conferidos; qualquer outro valor de `format` e reprovado pelo check. */
+<<<<<<< HEAD
+export const FORMATOS_SUPORTADOS = ['uuid', 'date-time', 'date'] as const;
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const DATA = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/** AAAA-MM-DD que existe no calendario (2026-02-30 nao existe). */
+function ehDataDeCalendario(texto: string): boolean {
+  const m = DATA.exec(texto);
+  if (!m) return false;
+  const [ano, mes, dia] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const d = new Date(Date.UTC(ano, mes - 1, dia));
+  return d.getUTCFullYear() === ano && d.getUTCMonth() === mes - 1 && d.getUTCDate() === dia;
+}
+=======
 export const FORMATOS_SUPORTADOS = ['uuid', 'date-time'] as const;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+>>>>>>> origin/main
 
 export interface ResultadoContrato {
   ok: boolean;
@@ -74,6 +90,10 @@ function conferir(esquema: Esquema, valor: unknown, caminho: string, erros: stri
   if (typeof esquema.format === 'string' && typeof valor === 'string') {
     if (esquema.format === 'uuid' && !UUID.test(valor)) erros.push(`${caminho}: nao e uuid`);
     if (esquema.format === 'date-time' && Number.isNaN(Date.parse(valor))) erros.push(`${caminho}: nao e data/hora`);
+<<<<<<< HEAD
+    if (esquema.format === 'date' && !ehDataDeCalendario(valor)) erros.push(`${caminho}: nao e data (AAAA-MM-DD)`);
+=======
+>>>>>>> origin/main
   }
 
   if (achado === 'object') {
