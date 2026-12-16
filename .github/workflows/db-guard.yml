@@ -2056,3 +2056,6 @@ jobs:
 
       - name: Provar x100_motor_whitelist
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh
+
+      - name: Provar absent_agents_use_presence
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/absent-agents-presence.test.sh
