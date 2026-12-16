@@ -138,7 +138,6 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.inbox = baseInbox();
   (window as unknown as { __pendingOpenContactChat?: unknown }).__pendingOpenContactChat = undefined;
-  (window as unknown as { __pendingOpenContactDraft?: unknown }).__pendingOpenContactDraft = undefined;
 });
 
 describe('RealtimeInboxView — rascunho do deep link chega ao painel de conversa', () => {
@@ -175,7 +174,7 @@ describe('RealtimeInboxView — rascunho do deep link chega ao painel de convers
     // Caso real do deep link: a chamada acontece no Index, antes de a Inbox existir,
     // então o evento se perde e só a janela carrega o rascunho.
     act(() => {
-      openContactChat(CONTATO, 'Motorista a caminho da coleta.');
+      openContactChat(CONTATO, { rascunho: 'Motorista a caminho da coleta.' });
     });
 
     render(buildUi());
