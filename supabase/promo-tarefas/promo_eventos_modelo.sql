@@ -110,8 +110,6 @@ end $$;
 drop index if exists public.outbox_entregas_vez_idx;
 create index if not exists outbox_entregas_vez_idx on public.outbox_entregas (proxima_tentativa_em)
   where status in ('pendente', 'enviando', 'erro');
--- A chave primária começa por evento_id; destino precisa do próprio índice (0.19.14).
-create index if not exists outbox_entregas_destino_idx on public.outbox_entregas (destino);
 
 -- -----------------------------------------------------------------------------
 -- 3. Inbox genérica do recebedor (o inbox de tarefas tem a sua: tarefa_inbox).

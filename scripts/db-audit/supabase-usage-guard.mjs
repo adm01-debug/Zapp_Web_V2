@@ -27,15 +27,6 @@ const BASELINE = path.join(ROOT, 'scripts/db-audit/known-violations.json');
 const SCAN_DIRS = ['src', 'supabase/functions'];
 const EXTS = new Set(['.ts', '.tsx', '.js', '.jsx']);
 
-// Cliente de OUTRO Supabase dentro do repo de origem (o pacote promo-tarefas e
-// vendorizado de adm01-debug/Promo_Tarefas_Integra-o_Sistemas, onde roda contra
-// o banco dele): o chamador passa o cliente por parametro (`cliente.rpc(...)`),
-// entao nenhuma chamada aponta para o banco principal deste projeto. Ignorar e
-// o mesmo que a regra ja faz com `externalSupabase`/`clientesSupabase`; sem isso
-// o sync do kit acusa 6 falsos positivos (medido no run 49677304711) e o job
-// `Contrato DB offline` fica vermelho em toda PR que sincroniza a versao nova.
-const SO_EM_PACOTE_EXTERNO = /supabase\/functions\/_shared\/promo-tarefas\//;
-
 // Receptores que NAO sao o banco principal deste projeto.
 const NON_MAIN = /(externalSupabase|getExternalSupabase\(\)|clientesSupabase|getClientesSupabase\(\)|extClient|externalClient|storage|Array)\s*\??\.?\s*$/;
 
@@ -126,10 +117,8 @@ export function scan() {
   const found = [];
   for (const dir of SCAN_DIRS) {
     for (const file of walk(dir)) {
-      const normalizado = file.split(path.sep).join('/');
-      if (SO_EM_PACOTE_EXTERNO.test(normalizado + '/')) continue;
       const src = fs.readFileSync(file, 'utf8');
-      found.push(...detectarAlvos(src, normalizado));
+      found.push(...detectarAlvos(src, file.split(path.sep).join('/')));
     }
   }
   return found;

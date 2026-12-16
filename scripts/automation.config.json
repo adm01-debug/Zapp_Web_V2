@@ -34,6 +34,21 @@
   },
   "registrations": [
     {
+      "id": "legacy-check-migrations",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-migrations.mjs"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-migrations.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "confere o ledger de migrations contra supabase/migrations; roda sob demanda, fora da CI"
+    },
+    {
       "id": "legacy-5cac766e1d7cf9be",
       "kind": "legacy",
       "files": [
@@ -92,23 +107,6 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "kit-check-migrations",
-      "kind": "legacy",
-      "files": [
-        "scripts/check-migrations.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/check-migrations.mjs",
-        "--ledger",
-        "supabase/migrations/ledger.json"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Gate do ledger de migrations que vem junto com o promo-tarefas pelo vendor-sync; roda pelo comando manual acima contra o ledger deste repositorio, nao pelo dispatcher."
     },
     {
       "id": "rb007-promo-tarefas-vendor",

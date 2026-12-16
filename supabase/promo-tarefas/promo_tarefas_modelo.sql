@@ -745,8 +745,6 @@ create table if not exists public.tarefa_motivos_cancelamento (
 create unique index if not exists tarefa_motivos_cancelamento_uidx
   on public.tarefa_motivos_cancelamento
   (coalesce(quadro_id, '00000000-0000-0000-0000-000000000000'::uuid), lower(btrim(motivo)));
--- Toda chave estrangeira tem índice inteiro começando por ela (0.19.14).
-create index if not exists tarefa_motivos_cancelamento_quadro_id_idx on public.tarefa_motivos_cancelamento (quadro_id);
 insert into public.tarefa_motivos_cancelamento (quadro_id, motivo, posicao)
 select null, m.motivo, m.posicao
   from (values ('Valor', 0), ('Prazo', 1), ('Atendimento', 2), ('Desistiu', 3)) as m(motivo, posicao)
@@ -792,8 +790,6 @@ create table if not exists public.regras_tarefa (
 );
 create index if not exists regras_tarefa_evento_idx on public.regras_tarefa (evento) where ativa;
 create index if not exists regras_tarefa_conclusao_idx on public.regras_tarefa (evento_conclusao) where ativa;
-create index if not exists regras_tarefa_quadro_id_idx on public.regras_tarefa (quadro_id);
-create index if not exists regras_tarefa_coluna_id_idx on public.regras_tarefa (coluna_id);
 
 -- -----------------------------------------------------------------------------
 -- 3. A tarefa (§2.2)
@@ -854,7 +850,6 @@ create index if not exists tarefas_responsavel_idx on public.tarefas (responsave
 create index if not exists tarefas_time_fila_idx on public.tarefas (time_id, status) where responsavel_id is null;
 create index if not exists tarefas_quadro_idx on public.tarefas (quadro_id, coluna_id, posicao);
 create index if not exists tarefas_regra_idx on public.tarefas (regra_id);
-create index if not exists tarefas_coluna_id_idx on public.tarefas (coluna_id);
 -- Prazo +-infinity nao tem medida de atraso e o app grava prazo pela API (0.15.0).
 -- not valid: linha antiga nao barra a reaplicacao; toda gravacao nova e conferida.
 do $$ begin
@@ -868,7 +863,6 @@ end $$;
 -- assim (o fato não se perde e o remetente não reenvia para sempre), mas fora
 -- da coluna: coluna_id fica nulo e coluna_retida_id guarda a coluna pedida.
 alter table public.tarefas add column if not exists coluna_retida_id uuid references public.tarefa_colunas(id);
-create index if not exists tarefas_coluna_retida_id_idx on public.tarefas (coluna_retida_id);
 -- A-06: resultado ao concluir (o quadro diz se é obrigatório), estimativa e tempo
 -- gasto (cronômetro iniciar/pausar, gravado no histórico; não mexe em pontos).
 alter table public.tarefas add column if not exists resultado text;
@@ -1478,13 +1472,13 @@ grant execute on function public.tarefas_varrer_atrasos(timestamptz) to service_
 -- expediente (feriado a propria funcao pula). So se o pg_cron existir; sem ele,
 -- nada e agendado e quem quiser chama tarefas_varrer_atrasos() por outro cron.
 -- cron.schedule com nome substitui o job de mesmo nome (reaplicavel).
--- Com pg_cron presente, erro ao agendar DERRUBA a migration (E093): antes virava
--- aviso e o motor ficava parado calado. Consulta: promo_tarefas_agenda_saude().
 do $$
 begin
   if exists (select 1 from pg_extension where extname = 'pg_cron') then
     perform cron.schedule('promo-tarefas-varrer-atrasos', '15 11 * * 1-5', 'select public.tarefas_varrer_atrasos()');
   end if;
+exception when others then
+  raise warning 'promo-tarefas: varredura de atrasos nao agendada no pg_cron: %', sqlerrm;
 end $$;
 
 -- -----------------------------------------------------------------------------
@@ -3052,10 +3046,6 @@ do $$ begin
 end $$;
 create index if not exists tarefa_robos_quadro_idx on public.tarefa_robos (quadro_id, gatilho) where ativo;
 create index if not exists tarefa_robos_evento_idx on public.tarefa_robos (evento) where ativo and gatilho = 'evento';
--- tarefa_robos_quadro_idx é parcial (where ativo): não serve à conferência da chave estrangeira.
-create index if not exists tarefa_robos_quadro_id_idx on public.tarefa_robos (quadro_id);
-create index if not exists tarefa_robos_coluna_id_idx on public.tarefa_robos (coluna_id);
-create index if not exists tarefa_robos_regra_id_idx on public.tarefa_robos (regra_id);
 
 -- Cada versão do robô fica guardada (quem mudou o quê, e qual versão rodou cada execução).
 create table if not exists public.tarefa_robo_versoes (
@@ -3087,8 +3077,6 @@ create table if not exists public.tarefa_robo_execucoes (
 create index if not exists tarefa_robo_execucoes_fila_idx
   on public.tarefa_robo_execucoes (proxima_em) where status in ('pendente', 'erro');
 create index if not exists tarefa_robo_execucoes_tarefa_idx on public.tarefa_robo_execucoes (tarefa_id, criado_em);
-create index if not exists tarefa_robo_execucoes_robo_id_idx on public.tarefa_robo_execucoes (robo_id);
-create index if not exists tarefa_robo_execucoes_tarefa_alerta_id_idx on public.tarefa_robo_execucoes (tarefa_alerta_id);
 
 create table if not exists public.tarefa_robo_passos (
   id           bigint generated always as identity primary key,
@@ -3613,51 +3601,10 @@ values ('robo_parado_sla_horas_uteis', '4'::jsonb,
         'Prazo (horas úteis) da tarefa "Tratar robô parado" que o coordenador recebe na 5ª falha (decisão do dono).')
 on conflict (chave) do nothing;
 
--- Sem `exception`: com pg_cron presente, erro ao agendar derruba a migration (E093).
 do $$ begin
   if exists (select 1 from pg_extension where extname = 'pg_cron') then
     perform cron.schedule('promo-tarefas-robos', '* * * * *', 'select public.tarefas_robos_rodar()');
   end if;
+exception when others then
+  raise warning 'promo-tarefas: executor de robôs não agendado no pg_cron: %', sqlerrm;
 end $$;
-
--- Saúde da agenda (E093): uma linha por job que o kit espera no pg_cron.
--- `agendado` = o job existe neste banco; `ativo` = existe e está ligado. Sem
--- pg_cron, devolve os jobs com agendado = false (é o sinal de que o hospedeiro
--- precisa chamar as funções por outro agendador). `ultima_execucao` e
--- `ultimo_status` vêm de cron.job_run_details, quando a tabela existe.
--- SECURITY DEFINER porque service_role não lê o schema `cron`; SQL dinâmico
--- porque o schema pode não existir. Só leitura, sem parâmetro e sem dado pessoal.
-create or replace function public.promo_tarefas_agenda_saude()
-returns table (nome text, agendado boolean, ativo boolean, ultima_execucao timestamptz, ultimo_status text)
-language plpgsql
-stable
-security definer
-set search_path = ''
-as $$
-declare
-  v_jobs constant text[] := array['promo-tarefas-varrer-atrasos', 'promo-tarefas-robos'];
-  v_historico text := 'null::timestamptz, null::text';
-  v_juncao text := '';
-begin
-  if not exists (select 1 from pg_catalog.pg_extension e where e.extname = 'pg_cron')
-     or pg_catalog.to_regclass('cron.job') is null then
-    return query select u, false, false, null::timestamptz, null::text
-                   from pg_catalog.unnest(v_jobs) as u;
-    return;
-  end if;
-  if pg_catalog.to_regclass('cron.job_run_details') is not null then
-    v_historico := 'r.start_time, r.status::text';
-    v_juncao := 'left join lateral (select d.start_time, d.status from cron.job_run_details d
-                                     where d.jobid = j.jobid order by d.runid desc limit 1) r on true';
-  end if;
-  return query execute
-    'select u, j.jobid is not null, coalesce(j.active, false), ' || v_historico || '
-       from pg_catalog.unnest($1) as u
-       left join lateral (select c.jobid, c.active from cron.job c
-                           where c.jobname = u and c.database = pg_catalog.current_database()
-                           order by c.active desc, c.jobid desc limit 1) j on true ' || v_juncao
-    using v_jobs;
-end;
-$$;
-revoke all on function public.promo_tarefas_agenda_saude() from public, anon, authenticated;
-grant execute on function public.promo_tarefas_agenda_saude() to service_role;
