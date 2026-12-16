@@ -44,6 +44,19 @@ _has_state() { [[ -f "$STATE/$1.db" ]]; }
 # Marca, por nome de container, que a limpeza daquele nome já aconteceu. Fica em
 # `$STATE` porque o `rm` com estado apaga `$STATE/<name>.db`/`.roles`, mas o
 # marcador continua valendo para o `rm` sem estado do mesmo nome.
+_remover_nome_do_estado() {
+  local cname="$1" tmp
+  [[ -f "$STATE/database.json" ]] || return 0
+  command -v jq >/dev/null 2>&1 || return 0
+  tmp="$(mktemp "$STATE/.db.XXXXXX")" || return 0
+  if jq --arg n "$cname" '.databases = [(.databases // [])[] | select(. != "shim_" + $n)]' \
+       "$STATE/database.json" > "$tmp" 2>/dev/null; then
+    mv -T -- "$tmp" "$STATE/database.json" || rm -f -- "$tmp"
+  else
+    rm -f -- "$tmp"
+  fi
+}
+
 _marcar_liberado() {
   local cname="$1"
   mkdir -p "$STATE" 2>/dev/null || true
@@ -375,11 +388,13 @@ case "${1:-}" in
     # são do cluster e pertencem a ele. Só o banco deste container sai agora; as
     # roles são liberadas quando o shim fica vazio.
     if _banco_shim_ativo_para ""; then
-      # Sem marcador `.liberado`: o `rm` sem estado do mesmo nome (trap do
-      # contrato) ainda precisa passar por `_liberar_roles_do_docker_real`, que
-      # já se protege com `_shim_tem_container_ativo`. Marcar aqui silenciava o
-      # DROP de um container real de mesmo nome e as roles vazavam.
+      # Só o banco sai: as roles são do cluster e o `rm` sem estado do mesmo nome
+      # (o trap do contrato repete a limpeza) ainda pode precisar delas.
       rm -f "$STATE/$cname.db" "$STATE/$cname.roles"
+      # O nome já entrou em `database.json`, logo `_banco_shim_ativo_para ""`
+      # continua verdadeiro e o `rm` seguinte cairia no ramo sem estado com o
+      # shim "vivo" -- o DROP das fixtures nunca rodaria.
+      _remover_nome_do_estado "$cname"
     else
       if ! cur="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
         printf 'docker-shim: falha ao listar roles atuais; limpeza de roles abortada e estado preservado\n' >&2
