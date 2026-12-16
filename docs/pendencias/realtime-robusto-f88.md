@@ -1,6 +1,6 @@
 # F88 — Realtime robusto
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 
@@ -14,9 +14,19 @@ Realtime robusto.
 
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: removeChannel + log de CHANNEL_ERROR + refetch on reconnect
-- **Existe hoje** (evidência da auditoria): removeChannel em 6 pontos; nenhum CHANNEL_ERROR (grep)
-- **Falta**: Completar
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Existe hoje** (14/12/2026): IMPLEMENTADO. Os seis canais Realtime do Team Chat
+  (`useTeamConversations`, `useTeamMessages`, `useTeamTyping`, `useTeamMessageReactions`,
+  `useTeamReadState`, `useTeamPresence`) e o canal de notificação (`useTeamChatNotifications`)
+  assinam com callback de status: `CHANNEL_ERROR`/`TIMED_OUT` vai para o logger
+  (`team:inbox`, `team:messages`, `team:typing`, `team:reactions`, `team:read-state`,
+  `team:presence`, `team:notifications`) e a leitura/consulta é revalidada na re-inscrição
+  (`jaInscrito`, sem refetch no primeiro `SUBSCRIBED`). Os tópicos `postgres_changes` usam
+  `uniqueRealtimeTopic` (uma instância por consumidor); presença mantém tópico estável, que é
+  requisito do estado compartilhado de presence.
+- **Evidência**: `src/hooks/team-chat/useTeamReadState.ts`, `useTeamPresence.ts`,
+  `src/hooks/chat/useTeamChatNotifications.ts` e a suíte
+  `src/hooks/team-chat/__tests__/useTeamChatRealtimeChannelErrors.test.tsx` (E91, 9 casos).
+- **Falta**: nada neste item.
 
 ## Camadas afetadas
 
