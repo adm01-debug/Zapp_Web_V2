@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `51364d39fa35d0c5dc16ed7a75a71c74892da4f0` (2026-12-16T07:52:59Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `16a818c87a8cc2c8b40ec0fdaa0d653c683248f0` (2026-12-16T09:59:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4992), Markdown (4033), SQL (3197), JSON (1942), JavaScript (542), Shell (273), Python (125), YAML (43)
+- linguagens: TypeScript (4992), Markdown (4033), SQL (3198), JSON (1942), JavaScript (542), Shell (273), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15513 |
+| arquivos_total | 15514 |
 | arquivos_codigo | 5655 |
-| linhas_codigo | 1038959 |
+| linhas_codigo | 1038961 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -45,9 +45,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 988 |
 | hooks | 609 |
 | edge_functions | 103 |
-| tabelas | 253 |
-| migrations | 1286 |
-| cron_jobs | 54 |
+| tabelas | 276 |
+| migrations | 1287 |
+| cron_jobs | 56 |
 | testes | 3118 |
 | workflows | 26 |
 | scripts | 477 |
@@ -389,6 +389,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `multiplix-send-trigger` */2 * * * * (20260927320000_multiplix_cron_scheduler.sql)
 - `outbound-sending-sweeper` * * * * * (20261113171400_varredura_mensagens_presas_em_enviando.sql)
 - `promo-eventos-despachante-1min` * * * * * (20261215021100_promo_eventos_despachante_cron.sql)
+- `promo-tarefas-robos` * * * * * (20261219150000_promo_tarefas_agendado.sql)
+- `promo-tarefas-varrer-atrasos` 15 11 * * 1-5 (20261219150000_promo_tarefas_agendado.sql)
 - `purge-qr-attempts` 25 3 * * * (20261015215658_qr_attempts_history.sql)
 - `reconnection-logs-retention-30d` 30 4 * * * (20261012134000_auto_reconnect_logs.sql)
 - `run_queue_rebalance` */5 * * * * (20261129130000_par078_rebalanceamento_automatico.sql)
@@ -431,7 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 10 — ex.: avatars, carriers, categories
 - tabelas_com_drift_migration_vs_types: 9 — ex.: app_settings, contacts, crm_sync_outbox
-- rpcs_sem_definicao: 16 — ex.: admin_set_role, complete_crm_sync_outbox, get_companies_by_phones_batch
+- rpcs_sem_definicao: 13 — ex.: admin_set_role, complete_crm_sync_outbox, get_companies_by_phones_batch
 - componentes_orfaos: 17 — ex.: analise-prs/resgate-261118-lote2/src/components/copilot/RadarPhase6Panel.tsx, src/components/calls/DialPad.tsx, src/components/cognitive/ProgressiveDisclosure.tsx
 - componentes_com_nome_duplicado: 41 — ex.: AchievementBadge, BreadcrumbItem, CommandGroup
 - scripts_orfaos: 1 — ex.: scripts/db-audit/n118-window-open-proof.test.sql
@@ -440,8 +442,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 103970 nós · 177852 arestas · 9123 comunidades · grafo do commit `51364d39`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5505), lucide-react (1125), utils.ts (988), react (918), sonner (878), vitest (726), ref_node_fs (655), validation.ts (602), cn (570), ExternalProductManagement.tsx (531), DashboardView.tsx (481), framer-motion (466)
+- 104100 nós · 178061 arestas · 9368 comunidades · grafo do commit `16a818c8`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5510), lucide-react (1402), TalkXSuppression.tsx (1370), react (1234), cn (1062), vitest (870), ref_node_fs (743), validation.ts (544), @tanstack/react-query (535), DashboardView.tsx (529), ExternalProductManagement.tsx (495), chat.ts (480)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -585,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `16a818c8` feat(motor-tarefas): instala e agenda o motor de tarefas no banco (#4175)
 - 2026-12-16 `51364d39` fix(team-chat): logar CHANNEL_ERROR e revalidar na re-inscricao (F88/TC-81) (#4004)
 - 2026-12-16 `68b456f9` docs(ledger): corrige o C16 sobre o MetricComponents estar consumido (#3998)
 - 2026-12-16 `1179e43a` test(telefonia): prova o escopo do histórico de chamadas (T43/T45) em vez de it.todo (#3979)
@@ -599,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `8362b7af` feat(copilot): liga script de 1ª resposta e follow-up do RADAR (CV-094/095/096) (#3962)
 - 2026-12-15 `1aa70b97` feat(integracoes): emite cliente.respondeu v1 a cada resposta de cliente (#4115)
 - 2026-12-15 `33fb4e5d` docs(ledger): fecha E15 e F17 com prova conferida na main (#3959)
-- 2026-12-15 `1894f86e` ⬆️ ci: bump the codeql-action group across 1 directory with 3 updates (#3999)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

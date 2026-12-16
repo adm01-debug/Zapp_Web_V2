@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `51364d39fa` · branch `main` · 2026-12-16 07:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `16a818c87a` · branch `main` · 2026-12-16 13:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4432,7 +4432,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_minute_start := statement_timestamp() - interval '1 minute';` | `supabase/migrations/20261006211601_mx04_cota_conexao_itens_e_legado.sql` |
 | `v_next_day_at := v_day_start + interval '1 day';` | `supabase/migrations/20261006211601_mx04_cota_conexao_itens_e_legado.sql` |
 | `AND created_at > now() - interval '1 hour';` | `supabase/migrations/20261006221242_recuperacao_anonima_pedido_reset.sql` |
-| … +154 linhas — lista completa em `context.json` | |
+| … +163 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4890,7 +4890,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +2032 linhas — lista completa em `context.json` | |
+| … +2033 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5498,6 +5498,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `notify` | `supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql` |
 | `notify_sla_violations` | `supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql` |
 | `notify_team_mentions` | `supabase/migrations/20261212090000_tc79_notify_team_mentions.sql` |
+| `notify` | `supabase/migrations/20261219150000_promo_tarefas_agendado.sql` |
 | `notify_sicoob_on_reply` | `supabase-export/BLOCO_01_schema_completo.sql` |
 | `notify_sicoob_on_reply` | `supabase-export/BLOCO_04_functions.sql` |
 | `notify_sicoob_on_reply` | `supabase-export/BLOCO_05_triggers.sql` |

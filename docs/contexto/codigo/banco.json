@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1286,
+ "migrations": 1287,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -17,7 +17,7 @@
   "supabase/migrations/_foreign/seed-talkx-connection.sql"
  ],
  "avisos": [
-  "61 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "64 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -483,6 +483,7 @@
   "prevent_contact_queue_hijack",
   "prevent_conversation_task_field_forgery",
   "prevent_profile_privilege_escalation",
+  "promo_tarefas_agenda_saude",
   "publish_talkx_segment",
   "purge_contacts",
   "purge_gmail_account_data",
@@ -720,6 +721,64 @@
   "talkx_upsert_link",
   "talkx_validate_interactive",
   "talkx_validate_template_variant_weights",
+  "tarefas_abrir_papel_vago",
+  "tarefas_ajustar_para_janela",
+  "tarefas_andar_dias_uteis",
+  "tarefas_antes_de_gravar",
+  "tarefas_api_atualizar",
+  "tarefas_api_listar",
+  "tarefas_aplicar_acesso",
+  "tarefas_aplicar_carteira",
+  "tarefas_aplicar_colaborador",
+  "tarefas_avaliar_condicao",
+  "tarefas_avaliar_folha",
+  "tarefas_condicao_data",
+  "tarefas_condicao_valida",
+  "tarefas_conferir_checklist",
+  "tarefas_conferir_coluna",
+  "tarefas_conferir_fechamento",
+  "tarefas_config",
+  "tarefas_cronometro",
+  "tarefas_dia_util",
+  "tarefas_dias_uteis_entre",
+  "tarefas_disponivel",
+  "tarefas_eh_dia_util",
+  "tarefas_fechar_papeis_preenchidos",
+  "tarefas_feriados_do_espelho",
+  "tarefas_horas_uteis_entre",
+  "tarefas_meu_colaborador_id",
+  "tarefas_ocupantes",
+  "tarefas_origem",
+  "tarefas_pode",
+  "tarefas_pode_mudar_prazo",
+  "tarefas_pode_na_tarefa",
+  "tarefas_pode_no_anexo",
+  "tarefas_pode_ver_quadro",
+  "tarefas_prazo_horas_uteis",
+  "tarefas_preencher_modelo",
+  "tarefas_processar_evento",
+  "tarefas_proximo_dia_util",
+  "tarefas_publicar_ponte",
+  "tarefas_registrar_evento",
+  "tarefas_resolver_responsavel",
+  "tarefas_responsavel_valido",
+  "tarefas_robo_acao",
+  "tarefas_robo_acao_valida",
+  "tarefas_robo_antes_de_gravar",
+  "tarefas_robo_enfileirar",
+  "tarefas_robo_executar",
+  "tarefas_robo_guardar_versao",
+  "tarefas_robos_disparar",
+  "tarefas_robos_disparar_comentario",
+  "tarefas_robos_reprocessar",
+  "tarefas_robos_rodar",
+  "tarefas_rodizio_escolher",
+  "tarefas_somar_dias_uteis",
+  "tarefas_somar_horas_uteis",
+  "tarefas_subtrair_dias_uteis",
+  "tarefas_ultimo_dia_util_ate",
+  "tarefas_valor",
+  "tarefas_varrer_atrasos",
   "team_message_receipts_update_guard",
   "team_messages_edit_guard",
   "team_messages_validate_reply_to",
@@ -1843,6 +1902,69 @@
    "funcao": "set_talkx_template_updated_at"
   },
   {
+   "nome": "tarefas_robos_disparar_comentario",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "tarefa_comentarios",
+   "funcao": "tarefas_robos_disparar_comentario"
+  },
+  {
+   "nome": "tarefas_robo_antes_de_gravar",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "tarefa_robos",
+   "funcao": "tarefas_robo_antes_de_gravar"
+  },
+  {
+   "nome": "tarefas_robo_guardar_versao",
+   "quando": "after",
+   "evento": "insert or update",
+   "tabela": "tarefa_robos",
+   "funcao": "tarefas_robo_guardar_versao"
+  },
+  {
+   "nome": "tarefas_antes_de_gravar",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "tarefas",
+   "funcao": "tarefas_antes_de_gravar"
+  },
+  {
+   "nome": "tarefas_conferir_checklist",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "tarefas",
+   "funcao": "tarefas_conferir_checklist"
+  },
+  {
+   "nome": "tarefas_conferir_coluna",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "tarefas",
+   "funcao": "tarefas_conferir_coluna"
+  },
+  {
+   "nome": "tarefas_conferir_fechamento",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "tarefas",
+   "funcao": "tarefas_conferir_fechamento"
+  },
+  {
+   "nome": "tarefas_registrar_evento",
+   "quando": "after",
+   "evento": "insert or update",
+   "tabela": "tarefas",
+   "funcao": "tarefas_registrar_evento"
+  },
+  {
+   "nome": "tarefas_robos_disparar",
+   "quando": "after",
+   "evento": "insert or update",
+   "tabela": "tarefas",
+   "funcao": "tarefas_robos_disparar"
+  },
+  {
    "nome": "update_team_conversations_updated_at",
    "quando": "before",
    "evento": "update",
@@ -2196,6 +2318,16 @@
    "migration": "20261215021100_promo_eventos_despachante_cron.sql"
   },
   {
+   "nome": "promo-tarefas-robos",
+   "agenda": "* * * * *",
+   "migration": "20261219150000_promo_tarefas_agendado.sql"
+  },
+  {
+   "nome": "promo-tarefas-varrer-atrasos",
+   "agenda": "15 11 * * 1-5",
+   "migration": "20261219150000_promo_tarefas_agendado.sql"
+  },
+  {
    "nome": "purge-qr-attempts",
    "agenda": "25 3 * * *",
    "migration": "20261015215658_qr_attempts_history.sql"
@@ -2460,6 +2592,205 @@
     "status": "string",
     "version": "string"
    },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "acesso_papeis": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "colaborador_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "desde": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "origem_evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "papel": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sistema": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valido_ate": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "acesso_papeis_ler_proprio",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "acesso_papeis_papel_idx",
+     "colunas": "papel",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "acesso_usuario": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "auth_user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cargo_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "chefe_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "colaborador_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "departamento_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "dp_atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "email": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "situacao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valido_ate": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "acesso_usuario_ler_proprio",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "acesso_usuario_chefe_idx",
+     "colunas": "chefe_id",
+     "unico": false
+    },
+    {
+     "nome": "acesso_usuario_departamento_idx",
+     "colunas": "departamento_id",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -24596,6 +24927,212 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "regras_tarefa": {
+   "colunas": {
+    "ativa": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "campos_travados": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "chave_negocio": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "checklist_modelo": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "coluna_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "tarefa_colunas"
+    },
+    "conclusao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'manual'",
+     "ref": null
+    },
+    "condicao": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "descricao_modelo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "evento": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "evento_conclusao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prazo_campo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prioridade": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'medium'",
+     "ref": null
+    },
+    "quadro_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "tarefa_quadros"
+    },
+    "responsavel": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{\"tipo\":\"fila\"}'::jsonb",
+     "ref": null
+    },
+    "sistema": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sla_horas_uteis": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "time_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "titulo_modelo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "regras_tarefa_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "regras_tarefa_coluna_id_idx",
+     "colunas": "coluna_id",
+     "unico": false
+    },
+    {
+     "nome": "regras_tarefa_conclusao_idx",
+     "colunas": "evento_conclusao",
+     "unico": false
+    },
+    {
+     "nome": "regras_tarefa_evento_idx",
+     "colunas": "evento",
+     "unico": false
+    },
+    {
+     "nome": "regras_tarefa_quadro_id_idx",
+     "colunas": "quadro_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "coluna_id->tarefa_colunas",
+    "quadro_id->tarefa_quadros"
+   ],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "reminders": {
    "colunas": {
     "contact_id": {
@@ -32471,6 +33008,2033 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "tarefa_anexos": {
+   "colunas": {
+    "caminho": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "enviado_por_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "hash_sha256": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tamanho_bytes": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tarefa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "tarefas"
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_anexos_criar",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tarefa_anexos_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "tarefa_anexos_tarefa_idx",
+     "colunas": "tarefa_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "tarefa_id->tarefas"
+   ],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_carteira": {
+   "colunas": {
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "origem_evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "singu_empresa_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "transferida_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "vendedor_colaborador_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_checklist": {
+   "colunas": {
+    "feito": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "feito_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "feito_por_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "item": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "obrigatorio": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "posicao": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "tarefa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "tarefas"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_checklist_criar",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tarefa_checklist_editar",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tarefa_checklist_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "tarefa_checklist_tarefa_idx",
+     "colunas": "tarefa_id, posicao",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "tarefa_id->tarefas"
+   ],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_colunas": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "limite_cartoes": {
+     "tipo": "int",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "posicao": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "quadro_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "tarefa_quadros"
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_colunas_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "tarefa_colunas_quadro_idx",
+     "colunas": "quadro_id, posicao",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "quadro_id->tarefa_quadros"
+   ],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_comentarios": {
+   "colunas": {
+    "autor_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "autor_tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pessoa'",
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "mencoes": {
+     "tipo": "uuid[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "robo_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tarefa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "tarefas"
+    },
+    "texto": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_comentarios_criar",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tarefa_comentarios_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "tarefa_comentarios_tarefa_idx",
+     "colunas": "tarefa_id, criado_em",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "tarefa_id->tarefas"
+   ],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "tarefas_robos_disparar_comentario"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_config": {
+   "colunas": {
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "chave": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "descricao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_config_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_eventos": {
+   "colunas": {
+    "autor_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "seq": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "tarefa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "tarefas"
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "versao": {
+     "tipo": "bigint",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_eventos_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "tarefa_eventos_tarefa_idx",
+     "colunas": "tarefa_id, seq",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "tarefa_id->tarefas"
+   ],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_feriados": {
+   "colunas": {
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "cidade": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "data": {
+     "tipo": "date",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "dp_feriado_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "removido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "uf": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_feriados_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "tarefa_feriados_data_ativos_idx",
+     "colunas": "data",
+     "unico": false
+    },
+    {
+     "nome": "tarefa_feriados_dp_feriado_id_uk",
+     "colunas": "dp_feriado_id",
+     "unico": true
+    },
+    {
+     "nome": "tarefa_feriados_sem_id_uk",
+     "colunas": "data, coalesce(lower(btrim(uf",
+     "unico": true
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_inbox": {
+   "colunas": {
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "processado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "recebido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "resultado": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_modelos_aviso": {
+   "colunas": {
+    "aprovado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "aprovado_por_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "canal": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'interno'",
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sistema": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "texto": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_modelos_aviso_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_motivos_cancelamento": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "posicao": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "quadro_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "tarefa_quadros"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_motivos_cancelamento_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "tarefa_motivos_cancelamento_quadro_id_idx",
+     "colunas": "quadro_id",
+     "unico": false
+    },
+    {
+     "nome": "tarefa_motivos_cancelamento_uidx",
+     "colunas": "coalesce(quadro_id, '00000000-0000-0000-0000-000000000000'::uuid",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "quadro_id->tarefa_quadros"
+   ],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_papeis_vagos": {
+   "colunas": {
+    "aberta_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "escopo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fechada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "papel": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sistema": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tarefa_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": "tarefas"
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "tarefa_papeis_vagos_aberta_uidx",
+     "colunas": "papel, escopo",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "tarefa_id->tarefas"
+   ],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_quadros": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "cargo_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "departamento_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "distribuicao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'fila'",
+     "ref": null
+    },
+    "exigir_resultado": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'regra'",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "limite_por_pessoa": {
+     "tipo": "int",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "posicao": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "sistema": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "slug": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "time_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'time'",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_quadros_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "tarefa_quadros_sistema_idx",
+     "colunas": "sistema, posicao",
+     "unico": false
+    },
+    {
+     "nome": "tarefa_quadros_slug_uidx",
+     "colunas": "sistema, slug",
+     "unico": true
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_robo_execucoes": {
+   "colunas": {
+    "chave_unica": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "gatilho": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "profundidade": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    },
+    "proxima_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "robo_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "tarefa_robos"
+    },
+    "robo_versao": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pendente'",
+     "ref": null
+    },
+    "tarefa_alerta_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "tarefas"
+    },
+    "tarefa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "tarefas"
+    },
+    "tentativas": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "terminada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ultimo_erro": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_robo_execucoes_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "tarefa_robo_execucoes_fila_idx",
+     "colunas": "proxima_em",
+     "unico": false
+    },
+    {
+     "nome": "tarefa_robo_execucoes_robo_id_idx",
+     "colunas": "robo_id",
+     "unico": false
+    },
+    {
+     "nome": "tarefa_robo_execucoes_tarefa_alerta_id_idx",
+     "colunas": "tarefa_alerta_id",
+     "unico": false
+    },
+    {
+     "nome": "tarefa_robo_execucoes_tarefa_idx",
+     "colunas": "tarefa_id, criado_em",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "robo_id->tarefa_robos",
+    "tarefa_alerta_id->tarefas",
+    "tarefa_id->tarefas"
+   ],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_robo_passos": {
+   "colunas": {
+    "acao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "detalhe": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "erro": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "execucao_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "tarefa_robo_execucoes"
+    },
+    "id": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "ordem": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tentativa": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_robo_passos_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "tarefa_robo_passos_execucao_idx",
+     "colunas": "execucao_id, tentativa, ordem",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "execucao_id->tarefa_robo_execucoes"
+   ],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_robo_versoes": {
+   "colunas": {
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gravado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "robo_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "tarefa_robos"
+    },
+    "versao": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_robo_versoes_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "robo_id->tarefa_robos"
+   ],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_robos": {
+   "colunas": {
+    "acoes": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "campo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "chave_negocio": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "coluna_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "tarefa_colunas"
+    },
+    "condicao": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "evento": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gatilho": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "quadro_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "tarefa_quadros"
+    },
+    "regra_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "regras_tarefa"
+    },
+    "sistema": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "versao": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_robos_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "tarefa_robos_coluna_id_idx",
+     "colunas": "coluna_id",
+     "unico": false
+    },
+    {
+     "nome": "tarefa_robos_evento_idx",
+     "colunas": "evento",
+     "unico": false
+    },
+    {
+     "nome": "tarefa_robos_quadro_id_idx",
+     "colunas": "quadro_id",
+     "unico": false
+    },
+    {
+     "nome": "tarefa_robos_quadro_idx",
+     "colunas": "quadro_id, gatilho",
+     "unico": false
+    },
+    {
+     "nome": "tarefa_robos_regra_id_idx",
+     "colunas": "regra_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "coluna_id->tarefa_colunas",
+    "quadro_id->tarefa_quadros",
+    "regra_id->regras_tarefa"
+   ],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "tarefas_robo_antes_de_gravar",
+    "tarefas_robo_guardar_versao"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_rodizio_posicao": {
+   "colunas": {
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "chave": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "ultimo_colaborador_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_times_dp": {
+   "colunas": {
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "dp_departamento": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "time_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_times_dp_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefas": {
+   "colunas": {
+    "avisado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "campos_travados": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "chave_idempotencia": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "coluna_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "tarefa_colunas"
+    },
+    "coluna_retida_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "tarefa_colunas"
+    },
+    "compra_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "concluida_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "conclusao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'manual'",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "criado_por_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cronometro_iniciado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "descricao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "estimativa_minutos": {
+     "tipo": "int",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "etiquetas": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "evento_conclusao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fim_previsto": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "iniciada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "inicio_previsto": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "item_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "lembrar_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo_cancelamento": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo_espera": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem_evento": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem_evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "os_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pedido_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "posicao": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "prazo": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prioridade": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'medium'",
+     "ref": null
+    },
+    "quadro_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "tarefa_quadros"
+    },
+    "recurso_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ref_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ref_tipo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "regra_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "regras_tarefa"
+    },
+    "responsavel_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "responsavel_origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resultado": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sistema": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sla_horas_uteis": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'todo'",
+     "ref": null
+    },
+    "status_mudou_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "tarefa_mae_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tarefa_mae_sistema": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tempo_gasto_minutos": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "time_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'avulsa'",
+     "ref": null
+    },
+    "titulo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "versao": {
+     "tipo": "bigint",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefas_criar",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tarefas_editar",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tarefas_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "tarefas_chave_idempotencia_uidx",
+     "colunas": "chave_idempotencia",
+     "unico": true
+    },
+    {
+     "nome": "tarefas_coluna_id_idx",
+     "colunas": "coluna_id",
+     "unico": false
+    },
+    {
+     "nome": "tarefas_coluna_retida_id_idx",
+     "colunas": "coluna_retida_id",
+     "unico": false
+    },
+    {
+     "nome": "tarefas_quadro_idx",
+     "colunas": "quadro_id, coluna_id, posicao",
+     "unico": false
+    },
+    {
+     "nome": "tarefas_regra_idx",
+     "colunas": "regra_id",
+     "unico": false
+    },
+    {
+     "nome": "tarefas_responsavel_idx",
+     "colunas": "responsavel_id, status",
+     "unico": false
+    },
+    {
+     "nome": "tarefas_time_fila_idx",
+     "colunas": "time_id, status",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "coluna_id->tarefa_colunas",
+    "coluna_retida_id->tarefa_colunas",
+    "quadro_id->tarefa_quadros",
+    "regra_id->regras_tarefa"
+   ],
+   "criada_em": "20261219150000_promo_tarefas_agendado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "tarefas_antes_de_gravar",
+    "tarefas_conferir_checklist",
+    "tarefas_conferir_coluna",
+    "tarefas_conferir_fechamento",
+    "tarefas_registrar_evento",
+    "tarefas_robos_disparar"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "team_chat_media_acl_r2_db_020_rb": {
    "colunas": {
     "media_bucket": {
@@ -37459,17 +40023,17 @@
   },
   {
    "nome": "tarefas_api_atualizar",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "tarefas_api_listar",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "tarefas_processar_evento",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {

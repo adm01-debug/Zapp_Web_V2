@@ -27566,7 +27566,7 @@
   {
    "arquivo": "tests/contracts/admin-cron-jobs-rpc.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 195,
+   "linhas": 197,
    "testa": [],
    "casos": 12
   },

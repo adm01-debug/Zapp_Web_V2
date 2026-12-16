@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "51364d39fa35d0c5dc16ed7a75a71c74892da4f0",
+  "commit": "16a818c87a8cc2c8b40ec0fdaa0d653c683248f0",
   "branch": "main",
-  "data_commit": "2026-12-16T07:52:59Z",
+  "data_commit": "2026-12-16T09:59:07-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "16a818c8",
+    "data": "2026-12-16",
+    "assunto": "feat(motor-tarefas): instala e agenda o motor de tarefas no banco (#4175)"
+   },
    {
     "sha": "51364d39",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "3acb553d",
     "data": "2026-12-14",
     "assunto": "fix(db-guard): l39 espera o Postgres real antes de usar o banco compartilhado (#4006)"
-   },
-   {
-    "sha": "b7902c33",
-    "data": "2026-12-14",
-    "assunto": "docs(ledger): sincroniza 65 cards ja entregues e marca F86/TC-79 como pendencia real (#3995)"
    }
   ],
-  "arquivos_mudados_7d": 1231,
+  "arquivos_mudados_7d": 1188,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15513,
+  "arquivos_total": 15514,
   "arquivos_codigo": 5655,
-  "linhas_codigo": 1038959,
+  "linhas_codigo": 1038961,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -325,9 +325,9 @@
   "componentes": 988,
   "hooks": 609,
   "edge_functions": 103,
-  "tabelas": 253,
-  "migrations": 1286,
-  "cron_jobs": 54,
+  "tabelas": 276,
+  "migrations": 1287,
+  "cron_jobs": 56,
   "testes": 3118,
   "workflows": 26,
   "scripts": 477,
@@ -852,7 +852,7 @@
   },
   "tests/contracts": {
    "arquivos": 101,
-   "linhas": 22115
+   "linhas": 22117
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -1379,9 +1379,6 @@
    "multiplix_search_audience",
    "record_incoming_call_event",
    "sync_interaction_from_zapp",
-   "tarefas_api_atualizar",
-   "tarefas_api_listar",
-   "tarefas_processar_evento",
    "zapp_catalog_stats"
   ],
   "componentes_orfaos": [
