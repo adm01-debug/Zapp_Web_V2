@@ -7544,6 +7544,21 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-sec15playbooksrep",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/sec15-playbooks-reputation-rls.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/sec15-playbooks-reputation-rls.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-dd129cf992285c52",
       "kind": "legacy",
       "files": [
