@@ -16,7 +16,6 @@ import { PriorityChip }  from './PriorityChip';
 import { DueChip }       from './DueChip';
 import { RemindChip }    from './RemindChip';
 import { ContactChip }   from './ContactChip';
-import { TaskCheckbox }  from './TaskCheckbox';
 import { AgingDot }      from './AgingDot';
 import { MoveToMenu, MoveTargets } from '../board/MoveToMenu';
 import { aceitaLembrete, MOTIVO_SEM_LEMBRETE } from './cardActions';
@@ -74,10 +73,15 @@ export const WorkItemCard = React.memo(function WorkItemCard({
   };
 
   // Peças montadas uma vez e usadas nos dois layouts (nada de copiar JSX).
-  // Etapa 069 (D16): o círculo vem do `TaskCheckbox`, a mesma peça da Lista,
-  // do Quadro, da Agenda e do modal — não há mais um segundo desenho aqui.
   const checkbox = (mode === 'list' || isAgenda) ? (
-    <TaskCheckbox done={isDone} onToggle={onToggleDone} className={isAgenda ? '' : 'mt-0.5'} />
+    <button
+      type="button"
+      onClick={(e) => { e.stopPropagation(); onToggleDone?.(); }}
+      className={`${isAgenda ? '' : 'mt-0.5'} h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors`}
+      aria-label={isDone ? 'Reabrir tarefa' : 'Concluir tarefa'}
+    >
+      {isDone && <span className="block h-2.5 w-2.5 rounded-sm bg-primary" />}
+    </button>
   ) : null;
 
   const titulo = (
