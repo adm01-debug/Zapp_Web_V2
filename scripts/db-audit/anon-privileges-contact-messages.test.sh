@@ -49,9 +49,9 @@ done
 (( ready_checks >= 3 )) || fail 'PostgreSQL descartavel nao estabilizou'
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $role_guard$;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $role_guard$;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $role_guard$;
 
 -- As 17 tabelas do achado SEC-RLS_CONTATOS_MENSAGENS-05 (colunas minimas: a ACL
 -- nao depende do formato da tabela).

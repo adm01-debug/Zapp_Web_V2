@@ -130,9 +130,9 @@ SET client_min_messages TO warning;
 -- Fase A: papeis. O bootstrap superuser e supabase_admin (como em Supabase);
 -- 'postgres' e criado como papel NAO-superuser e vira DONO do database (medido em
 -- producao) — e isso que lhe da CREATE no schema public sem ser superuser.
-CREATE ROLE service_role NOLOGIN NOSUPERUSER;
-CREATE ROLE authenticated NOLOGIN NOSUPERUSER;
-CREATE ROLE anon NOLOGIN NOSUPERUSER;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN NOSUPERUSER; END IF; END $role_guard$;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN NOSUPERUSER; END IF; END $role_guard$;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN NOSUPERUSER; END IF; END $role_guard$;
 CREATE ROLE authenticator LOGIN NOSUPERUSER NOINHERIT;
 CREATE ROLE talkx_owner NOLOGIN NOSUPERUSER;
 CREATE ROLE postgres LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;

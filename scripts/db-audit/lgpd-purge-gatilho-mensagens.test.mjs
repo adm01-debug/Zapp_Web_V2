@@ -123,9 +123,9 @@ const CHAMADA_DO_CRON = `RESET ALL; SELECT public.lgpd_purge_por_prazo(500)`;
  * NAO entra aqui porque quem a cria e a 20261128190000.
  */
 const PRE_SQL = `
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $role_guard$;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $role_guard$;
+DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $role_guard$;
 
 CREATE SCHEMA auth;
 

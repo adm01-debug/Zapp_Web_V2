@@ -78,10 +78,10 @@ done
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
 DO $$ BEGIN
-  CREATE ROLE anon NOLOGIN;
+  DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $role_guard$;
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 DO $$ BEGIN
-  CREATE ROLE authenticated NOLOGIN;
+  DO $role_guard$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $role_guard$;
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 CREATE SCHEMA auth;
