@@ -27,22 +27,18 @@ async function violacoes(page: Page, seletor: string, regras: string[]) {
   await page.addScriptTag({ path: AXE });
   return page.evaluate(
     async ([sel, ids]) => {
-      const axe = (window as unknown as { axe: { run: (c: unknown, o: unknown) => Promise<{ violations: { id: string; impact: string; nodes: { target: string[]; html: string; failureSummary?: string }[] }[] }> } }).axe;
+      const axe = (window as unknown as { axe: { run: (c: unknown, o: unknown) => Promise<{ violations: { id: string; impact: string; nodes: { target: string[]; html: string; failureSummary?: string; element?: Element | null }[] }[] }> } }).axe;
       const ctx = sel === 'body' ? document.body : (document.querySelector(sel) ?? document.body);
       const opts = { runOnly: { type: 'rule', values: ids } };
       for (let i = 0; i < 10; i++) {
         try {
           const r = await axe.run(ctx, opts);
-          // O toast do sonner entra animando (translateY+scale+opacity), e o axe compoe a cor do
-          // texto com o fundo ainda transparente. Mede-se estado estavel, nao transicao: um no do
-          // toast so entra no relatorio depois que o proprio toast termina de montar.
           const estaveis = r.violations.map((v) => ({
             ...v,
             nodes: v.nodes.filter((n) => {
               const alvo = n.target.join(' ');
               if (/sonner-toaster|sonner-toast/.test(alvo)) return false;
-              const el = n.element;
-              return !(el && el.closest && el.closest('[data-sonner-toast]:not([data-mounted="true"])'));
+              return !n.element?.closest('[data-sonner-toast]:not([data-mounted="true"])');
             }),
           }));
           return estaveis.map((v) => ({
