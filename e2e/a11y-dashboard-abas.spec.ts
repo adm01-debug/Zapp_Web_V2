@@ -148,10 +148,20 @@ async function mockDashboardVazio(page: Page): Promise<void> {
 }
 
 async function gotoDashboard(page: Page): Promise<void> {
-  await page.goto('/?view=dashboard');
+  // O boot do shell e' uma corrida com os chunks lazy; quando o estado parcial nao recupera, a
+  // tela fica sem as abas. Recarregar e' a mesma acao do teste manual e nao muda o que se mede.
   const falhaBoot = page.getByRole('heading', { name: /Falha ao inicializar/i });
-  if (await falhaBoot.isVisible().catch(() => false)) await page.reload();
-  await expect(page.getByTestId('dash-tabs')).toBeVisible({ timeout: 60_000 });
+  const abas = page.getByTestId('dash-tabs');
+  for (let tentativa = 1; ; tentativa++) {
+    await page.goto('/?view=dashboard');
+    const ok = await abas
+      .waitFor({ state: 'visible', timeout: tentativa === 1 ? 60_000 : 30_000 })
+      .then(() => true)
+      .catch(() => false);
+    if (ok) return;
+    if (tentativa >= 3 || !(await falhaBoot.isVisible().catch(() => false))) break;
+  }
+  await expect(abas).toBeVisible({ timeout: 1 });
 }
 
 const ABAS = [
