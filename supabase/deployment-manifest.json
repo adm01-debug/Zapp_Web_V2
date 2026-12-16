@@ -66,8 +66,8 @@
     },
     {
       "path": "supabase/functions/_shared/ai-conversation-pipeline.ts",
-      "bytes": 35855,
-      "sha256": "da1a51060a590967f04b6d2e8f78c8a95b2bc3e7b69d003fb46ee6d8e8b31501"
+      "bytes": 37818,
+      "sha256": "00c6a0ae5d9783b83438a499d7c3fccb47309d07fc3e05539735fed09738eb0c"
     },
     {
       "path": "supabase/functions/_shared/ai-feature-flags.ts",
@@ -271,8 +271,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-messages.ts",
-      "bytes": 80555,
-      "sha256": "213b927eebd2e82608e13cb2ddde6267ea3bac426828d6269cd524932de6ead6"
+      "bytes": 81363,
+      "sha256": "5c81020f1c63278df9481a7f533384e66bc034d0115fc5171ac3eeed004c3099"
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
@@ -1194,7 +1194,7 @@
       "name": "ai-conversation-analysis",
       "entrypoint": "supabase/functions/ai-conversation-analysis/index.ts",
       "verify_jwt": true,
-      "source_sha256": "6ce7a2b71b5877f443dbb4acda6f89d140039fdc893c967fe8729fd6c8da06cc",
+      "source_sha256": "a7356b7d5e94c30727fe202b2b4e8e08d8f2345b0bde768fffbc01b3de074043",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1229,7 +1229,7 @@
       "name": "ai-conversation-summary",
       "entrypoint": "supabase/functions/ai-conversation-summary/index.ts",
       "verify_jwt": true,
-      "source_sha256": "d1a063c917ac68f9f8ac622fbf51db338352aa3c9b707dc7068f30f1257198d8",
+      "source_sha256": "631599d2b25030cf7abd9cd052d7e4bdd95a7b3bd37e798358ac40a34e471cbc",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -2378,7 +2378,7 @@
       "name": "evolution-webhook",
       "entrypoint": "supabase/functions/evolution-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "5971c9863fa4c2bb09440be613ac3eb118889392e729393f7a237f236d03c4bd",
+      "source_sha256": "0527fc4ed3c80f7c55c8cbfa37fed74a1046817d842f033424a16f1a08bd51af",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -3386,5 +3386,5 @@
       ]
     }
   ],
-  "manifest_sha256": "8094ec3f49eff981bb5dba650b76722bf2f4daafbff7773abec2a83106c0a371"
+  "manifest_sha256": "5d749887a8ee454725b16db45463c2f6aaa3f3178d92c965ac93a08d97beb41e"
 }
