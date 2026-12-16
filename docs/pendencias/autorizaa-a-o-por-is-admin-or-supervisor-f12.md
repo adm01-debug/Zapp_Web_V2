@@ -39,7 +39,6 @@ Nenhuma registrada.
 - Nada lê profiles.role
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
-<<<<<<< HEAD
 ## Verificação — 14/12/2026
 
 - **Nada lê `profiles.role`**: `create_department_invite` decide por `public.is_admin_or_supervisor(auth.uid())` (`20261007012808:140`); em produção a versão ativa (`20261108090000_fix_create_department_invite_search_path.sql:26`) decide por `public.is_admin(auth.uid())`, que também lê `user_roles`.
@@ -47,10 +46,6 @@ Nenhuma registrada.
 - **Frontend**: `src/hooks/team-chat/useDepartmentManagement.ts` não lê papel para autorizar; as três ações viram `supabase.rpc(...)` e o erro volta para a UI.
 - **Provado**: `department-invite-contract-audit-vocabulary.test.sh` blocos B, E.2 e E.6 (PASS); `useDepartmentManagement.members-rpc.test.tsx` 4/4.
 
-<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem main --> - **Estado**: PARCIAL
-<!-- origem main --> - **Falta**: Migrar o restante
-=======
 ## Reverificação 12/12/2026
 
 - **`create_department_invite` já não lê `profiles.role`**: `supabase/migrations/20261108090000_fix_create_department_invite_search_path.sql:29` autoriza por `public.is_admin(auth.uid())` (antes, `20261003272707_reconcile_local_replay_with_canonical.sql:342`).
@@ -64,4 +59,3 @@ Nenhuma registrada.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3970 --> - **Em andamento**: PR #3817 (trata deste item; conferir o estado antes de refazer)
->>>>>>> origin/main
