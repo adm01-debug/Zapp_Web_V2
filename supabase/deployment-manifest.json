@@ -256,8 +256,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-sync-actions.ts",
-      "bytes": 17791,
-      "sha256": "e35339e0bc5f800a41ae2372f09214875e08540d8c1272287d8520ba5dfda3c0"
+      "bytes": 18569,
+      "sha256": "e11889f42ac75429e6ab4cacd2a0186f688fbb10750592ccc749571f7de85074"
     },
     {
       "path": "supabase/functions/_shared/evolution-types.ts",
@@ -811,8 +811,8 @@
     },
     {
       "path": "supabase/functions/evolution-sync/index.ts",
-      "bytes": 7004,
-      "sha256": "e673b3a21813af5d5adbf170e362b79472193807bfd1129fb6018a93da74a6be"
+      "bytes": 7223,
+      "sha256": "ef136f19a4cb8bdff377c70ad7d511ad31334e6f77d734f207f105b955652489"
     },
     {
       "path": "supabase/functions/evolution-webhook/index.ts",
@@ -1046,8 +1046,8 @@
     },
     {
       "path": "supabase/functions/talkx-send/index.ts",
-      "bytes": 72791,
-      "sha256": "c70e9dbf60ed105a112cfc9895da94a9e7a1f02fa70bad151c55a9c559579cac"
+      "bytes": 73291,
+      "sha256": "e1eeeeff4bf844b8c9a593caaff4438f8b04900106a039acd6a36943dc659fda"
     },
     {
       "path": "supabase/functions/talkx-send/process-recipient.ts",
@@ -1096,8 +1096,8 @@
     },
     {
       "path": "supabase/functions/webhook-diagnostic/index.ts",
-      "bytes": 18106,
-      "sha256": "1a992164c90f6b009652a849c18c430a3122656334d93462d4281569a530b13a"
+      "bytes": 18499,
+      "sha256": "72057fc3958213cbe5a4cc83d3e06b4866a7018011086018d79307947ca662f4"
     },
     {
       "path": "supabase/functions/webhook-replay/index.ts",
@@ -2327,7 +2327,7 @@
       "name": "evolution-api",
       "entrypoint": "supabase/functions/evolution-api/index.ts",
       "verify_jwt": true,
-      "source_sha256": "11b40f664d26311c3ed1e1fdb0d19b2cd4984ce0da155a3a21c12ce8eb2ac43c",
+      "source_sha256": "38b3a02891096c8a6f74b5eed8e722ee72e48728ec3384dcf3c82d05ec106368",
       "source_files": [
         "supabase/functions/_shared/connection-audit.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -2359,10 +2359,11 @@
       "name": "evolution-sync",
       "entrypoint": "supabase/functions/evolution-sync/index.ts",
       "verify_jwt": true,
-      "source_sha256": "48d61328ff9028e10241e21eac7b59b3a77a506f53a3523990bc651eac7225bb",
+      "source_sha256": "0dc8e5c3c8fe9735a68eb7d33daea772ef81fcb891eb41ef9c0bf685f6a34709",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/evolution-go-routes.ts",
+        "supabase/functions/_shared/evolution-instance-token.ts",
         "supabase/functions/_shared/evolution-send.ts",
         "supabase/functions/_shared/evolution-sync-actions.ts",
         "supabase/functions/_shared/evolution-types.ts",
@@ -3151,7 +3152,7 @@
       "name": "talkx-send",
       "entrypoint": "supabase/functions/talkx-send/index.ts",
       "verify_jwt": true,
-      "source_sha256": "25c6c48c7f51e1754d7e5f7aa327741fed09b129679e059c332a9b49d491844a",
+      "source_sha256": "67b6bf6bbcdc4370e78e636afb21c3c978881a747161322ef51bc449d608c24d",
       "source_files": [
         "supabase/functions/_shared/ai-jobs.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -3327,7 +3328,7 @@
       "name": "webhook-diagnostic",
       "entrypoint": "supabase/functions/webhook-diagnostic/index.ts",
       "verify_jwt": true,
-      "source_sha256": "523b39222d0531a73d3f2d541c0101077730221576fc6ebe5dcb8c27a7d855f9",
+      "source_sha256": "2346f66c09ad2c383ef1913df0f59730842d9a6e2cba6dcdc3b78703c89d6794",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/evolution-control-authz.ts",
@@ -3386,5 +3387,5 @@
       ]
     }
   ],
-  "manifest_sha256": "8094ec3f49eff981bb5dba650b76722bf2f4daafbff7773abec2a83106c0a371"
+  "manifest_sha256": "56b324381bc1fe4ca9f15c4a01692bd71989f7ab50b66f6f02f1e5865d925f04"
 }
