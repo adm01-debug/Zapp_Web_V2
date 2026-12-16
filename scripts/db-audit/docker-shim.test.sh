@@ -30,6 +30,10 @@ trap cleanup EXIT INT TERM
 cat > "$BIN_DIR/docker" << 'ENDFAKE'
 #!/usr/bin/env bash
 printf '%s\n' "$*" >> "$TMPDIR_TEST_LOG/docker.log"
+# Container declarado ausente: o shim nao pode limpar roles em nome dele.
+if [[ "${1:-}" == "container" && "${2:-}" == "inspect" && "${*: -1}" == "missing_container" ]]; then
+  exit 1
+fi
 exit 0
 ENDFAKE
 # O heredoc nao expande $TMPDIR_TEST dentro — injetar via sed
@@ -52,12 +56,16 @@ while [[ $# -gt 0 ]]; do
   esac
   shift 2>/dev/null || shift
 done
+if printf '%s' "$query" | grep -qi "DROP ROLE"; then
+  printf '%s\n' "$query" >> "$TMPDIR_TEST_LOG/psql.log"
+fi
 if printf '%s' "$query" | grep -qi "rolname"; then
   printf 'postgres\n'
   printf 'supabase_admin\n'
 fi
 exit 0
 ENDPSQL
+sed -i "s|\$TMPDIR_TEST_LOG|$TMPDIR_TEST|g" "$BIN_DIR/psql"
 chmod +x "$BIN_DIR/psql"
 
 export PATH="$BIN_DIR:$PATH"
@@ -104,6 +112,32 @@ fi
 [[ ! -f "$STATE_DIR/my_container.db" ]] \
   && ok "rm: remove arquivo de estado .db" \
   || fail "rm: nao removeu arquivo de estado .db"
+
+# ── 5b. docker rm de container CRIADO FORA do shim (SKIP_DOCKER_SHIM=1) ───────
+# E47: esses contratos criam `anon`/`authenticated`/`service_role` de fixture no
+# init, e role vive no catalogo do cluster compartilhado -- nao no container. O rm
+# do dono e o unico ponto em que ninguem mais usa as roles, entao o shim desfaz o
+# efeito global antes de delegar. Sem isso o proximo `CREATE ROLE anon` morre com
+# `role "anon" already exists` (run 49680710644).
+>"$TMPDIR_TEST/psql.log"
+"$SHIM" rm -f real_skip_container \
+  && ok "rm sem estado: sai com 0" \
+  || fail "rm sem estado: saiu com erro"
+for role in anon authenticated service_role; do
+  grep -q "DROP ROLE IF EXISTS \"$role\"" "$TMPDIR_TEST/psql.log" \
+    && ok "rm sem estado: remove a role de fixture $role" \
+    || fail "rm sem estado: nao removeu a role de fixture $role"
+done
+grep -q "rm -f real_skip_container" "$TMPDIR_TEST/docker.log" \
+  && ok "rm sem estado: delega o rm ao DOCKER_REAL" \
+  || fail "rm sem estado: nao delegou o rm"
+
+# Container que nao existe: nada a limpar, e o rm ainda vai ao real.
+>"$TMPDIR_TEST/psql.log"
+"$SHIM" rm -f missing_container 2>/dev/null || true
+[[ ! -s "$TMPDIR_TEST/psql.log" ]] \
+  && ok "rm de container inexistente: nao mexe em roles" \
+  || fail "rm de container inexistente: mexeu em roles"
 
 # ── 6. docker logs de container sem estado → passa pro real ───────────────────
 >"$TMPDIR_TEST/docker.log"
