@@ -1,6 +1,6 @@
 # IA-059 — Retirar dado sensível dos logs
 
-- **Estado**: ✅ IMPLEMENTADO
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -54,3 +54,10 @@ Nenhuma registrada.
 **Não implementado de propósito** — o critério "retenção" depende de política do dono, não de código: quanto tempo os logs do Supabase ficam guardados. A redação já cobre prompt/conversa; reter menos é uma decisão de negócio.
 
 **Validação**: `deno test supabase/functions/_shared/` → **1102 passed, 0 failed**.
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO

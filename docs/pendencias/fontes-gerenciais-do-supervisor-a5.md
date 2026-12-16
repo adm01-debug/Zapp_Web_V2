@@ -1,6 +1,6 @@
 # A5 — Fontes gerenciais do supervisor
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3485
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3485
   - O Copiloto do Supervisor (`src/components/admin/SupervisorCopilot.tsx`) passa a receber, por fila, aguardando, em atendimento, SLA estourado, em risco de SLA e espera média (RPC `warroom_queue_stats`, estado atual). Por agente, recebe conversas abertas/capacidade, resolvidas hoje, mediana da 1ª resposta e CSAT (RPC `warroom_agent_today`, dia em SP). Resolvido junto com o IA-117.
   - Falha, `[]` (sem permissão) ou campo `null` viram "não medido", nunca zero. A pergunta não cai se uma RPC falhar.
   - Fora: "motivos de encerramento" e "conversas sem resposta há mais de 1h" — fonte existe (`conversation_closures.close_reason` / `conversation_sla` `first_message_at`/`first_response_at`), ainda não ligada ao copiloto. "Tempo de atendimento" segue sem fonte. O contexto declara isso, e o modelo responde "não disponível" a essas perguntas.
@@ -42,3 +42,10 @@ Nenhuma registrada.
 
 - Métricas reais
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3485) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3485

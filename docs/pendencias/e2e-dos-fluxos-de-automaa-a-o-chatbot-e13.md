@@ -1,6 +1,7 @@
 # E-13 — E2E dos fluxos de automação/chatbot
 
 - **Estado**: NÃO IMPLEMENTADO
+- **Em andamento**: PR #3872 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 3.10 Engenharia (100 etapas Cline, REFACTORING_REPORT, ADRs, audit_report)
 
