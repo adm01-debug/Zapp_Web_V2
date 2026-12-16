@@ -1,6 +1,7 @@
 # 032 — Sentry front + edges
 
 - **Estado**: IMPLEMENTADO (reverificado em 15/12/2026)
+- **Histórico**: BLOQUEADO em 12/12/2026 (dependência nova + conta)
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.5 Paridade V1/V3 (100) — blocos da área (1, 2, 4, 5, 6, 10); blocos 3/7/8/9 resumidos
 
@@ -41,6 +42,17 @@ Sentry front + edges.
 
 ## O que falta (não é código)
 
+- SDK, túnel, release tagging, breadcrumbs catalog.
+- Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação 12/12/2026
+
+Bloqueio técnico medido: **não existe nenhum pacote `@sentry/*` no `package.json`**. Só existe a tela de configuração `SentryIntegrationView.tsx`, que não instrumenta nada.
+
+Instrumentar front e edges de verdade exige dependência nova e um projeto/DSN Sentry (conta + custo) — aviso obrigatório antes de instalar, e regra 8 para o segredo.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO
 Configurar `SENTRY_DSN` (secret das edges), `VITE_SENTRY_DSN` (build do front) e, opcionalmente, `SENTRY_RELEASE`/`SENTRY_ENVIRONMENT`. **Não verificado**: envio real a um projeto Sentry — não existe DSN neste repositório, então nenhum evento foi entregue de fato.
 
 A tela `SentryIntegrationView.tsx` continua marcada **Demonstração** de propósito: ela não persiste o DSN no banco (o DSN é env de build/deploy). O texto dela sobre "integração real" passa a valer só para *essa tela de configuração*, não para o transporte.

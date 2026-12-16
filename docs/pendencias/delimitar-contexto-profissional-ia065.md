@@ -1,6 +1,6 @@
 # IA-065 — Delimitar contexto profissional
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3506
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3506
   - A análise de conversa (ai-conversation-analysis) passa a receber o contexto operacional REAL do contato: fila, canal/conexão e cargo/departamento do atendente responsável (`loadOperationalContext` em `_shared/ai-conversation-pipeline.ts`, consultas separadas, falha vira `null` e não derruba a análise).
   - O prompt manda usar a fila/departamento real como departamento da conversa e citar nos pontos-chave os assuntos de outra área; o contexto usado fica gravado em `coverage.operational` (jsonb, sem DDL).
   - Fora: ai-conversation-summary (contexto próprio) não recebeu o mesmo bloco; nome/e-mail do atendente e `profiles.role` ficam fora do prompt de propósito. Efeito só vale após o deploy das edges (deploy-functions.yml).
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Departamento/papel/canal na análise
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3506) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3506

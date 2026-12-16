@@ -1,4 +1,5 @@
 import { navigateToView } from '@/hooks/system/useNavigationHistory';
+import { guardarRascunhoExterno } from './rascunhoExterno';
 
 /**
  * Timer da cadeia de retry de `openContactChat` que ainda está agendado.
@@ -25,8 +26,13 @@ function clearRetryTimer(): void {
  * evento (`open-contact-chat`, escutado em useRealtimeInbox) e o parâmetro de
  * URL só troca a view. É o mesmo mecanismo já usado por useContactsCRUD
  * .openContactChat — repetir a tentativa cobre a view do inbox ainda montando.
+ *
+ * `rascunho` é o texto que vem junto do link externo (`?telefone=&texto=`): em
+ * vez de abrir o compositor vazio, a mensagem já escrita espera o atendente
+ * revisar e enviar. Fica guardado por contato (lib/rascunhoExterno) para não
+ * aparecer no compositor de outra conversa.
  */
-export function openContactChat(contactId: string): void {
+export function openContactChat(contactId: string, opcoes: { rascunho?: string | null } = {}): void {
   // O retry abaixo agenda timers que podem disparar depois de o ambiente de
   // execução sair de cena (jsdom desmontado no fim da suíte, ou SSR onde
   // `window` nunca existiu). Sem esta guarda o callback estoura
@@ -37,6 +43,7 @@ export function openContactChat(contactId: string): void {
   // Uma chamada nova cancela a cadeia anterior: duas cadeias concorrentes
   // disputariam o mesmo `__pendingOpenContactId`.
   clearRetryTimer();
+  guardarRascunhoExterno(contactId, opcoes.rascunho);
   appWindow.__pendingOpenContactId = contactId;
   if (new URLSearchParams(window.location.search).get('view') !== 'inbox') {
     navigateToView('inbox');

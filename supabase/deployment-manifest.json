@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "e281325190a78e3b5972633a9a4b5ff8c332abfba4d7a4066c8d7e3fd89c7a18"
+    "sha256": "8247c1066dbc70bd0928c498580fd24404de43a9c89987ca4971f85164e8001d"
   },
   "summary": {
-    "function_count": 96,
-    "source_file_count": 201,
+    "function_count": 97,
+    "source_file_count": 202,
     "verify_jwt_true": 80,
-    "verify_jwt_false": 16
+    "verify_jwt_false": 17
   },
   "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
   "source_files": [
@@ -648,6 +648,11 @@
       "path": "supabase/functions/cleanup-rate-limit-logs/index.ts",
       "bytes": 6161,
       "sha256": "0a55ad677fa500a11f2932cf437fa529703fce6c898a66f12d021ee01816c0f1"
+    },
+    {
+      "path": "supabase/functions/cliente-respondeu-despachar/index.ts",
+      "bytes": 17430,
+      "sha256": "3d79d6b4ea93f1ac073f61be99b559431e408cef868af88568b9fba2f29a7fd3"
     },
     {
       "path": "supabase/functions/connection-health-check/index.ts",
@@ -1861,6 +1866,22 @@
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/cleanup-rate-limit-logs/index.ts"
+      ]
+    },
+    {
+      "name": "cliente-respondeu-despachar",
+      "entrypoint": "supabase/functions/cliente-respondeu-despachar/index.ts",
+      "verify_jwt": false,
+      "source_sha256": "fb146b089fa26981907b0caa411d92bc82ac01b4c50457974926ec31e25021d3",
+      "source_files": [
+        "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/cron-secret-auth.ts",
+        "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/rate-limit-log.ts",
+        "supabase/functions/_shared/redact-pii.ts",
+        "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/validation.ts",
+        "supabase/functions/cliente-respondeu-despachar/index.ts"
       ]
     },
     {
@@ -3163,5 +3184,5 @@
       ]
     }
   ],
-  "manifest_sha256": "05c0efaa442f6c4c6a6fb1988d1c67d422696c8cf798cc4bbaa398c04ac8fe3b"
+  "manifest_sha256": "e4067bd4f266fdbf9e55fab77f8bdb2d5653812f31f5071c63621d11c7d848b7"
 }

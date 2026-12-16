@@ -1,6 +1,6 @@
 # E43 — Remover ações que a GO não tem
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3495
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3495
   - As 4 entradas que a Evolution GO nunca atende somem depois do primeiro `notSupported` da Edge (o front não sabe o provedor): "Mensagens temporárias" no menu do grupo, "Ver convite" (entra direto com o código), o botão Enviar dos templates e a aba Presença das configurações da conexão. A marca fica em `src/hooks/evolution/useUnsupportedActions.ts` (global por ação, sessionStorage da aba).
   - Apagado o `src/components/inbox/MessageContextActions.tsx` (código morto, só os testes dele o montavam) e os 2 testes; `hover-actions-a11y.test.tsx` passou de 21 para 20 pontos e o baseline do ESLint perdeu as entradas do arquivo.
   - Fora: a primeira tentativa de cada ação ainda mostra o aviso (sem flag de provedor no front); as ~45 ações do levantamento original já tinham saído antes (IntegrationsPanel, wrappers GO-10, histórico, campos de configuração); o comentário da edge `evolution-api/index.ts:1522` que cita o componente apagado ficou (mexer na edge força deploy).
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Limpar ~45 ações
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3495) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3495
