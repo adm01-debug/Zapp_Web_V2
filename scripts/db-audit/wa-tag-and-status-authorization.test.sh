@@ -162,11 +162,11 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 
 # ── Estado ANTERIOR as migrations (fiel ao banco de 30/09) ─────────────────────────────
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
 
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 -- Contratos reais: sem claims, auth.role() e NULL (por isso o coalesce com session_user
 -- no guard privilegiado); auth.uid() le o claim sub.
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
