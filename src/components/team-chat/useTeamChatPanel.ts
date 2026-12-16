@@ -306,73 +306,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     searchTerm.length >= MIN_SEARCH_CHARS,
   );
 
-<<<<<<< HEAD
   const retrySearch = buscaServidor.retry;
-=======
-  useEffect(() => {
-    if (!searchTerm || searchTerm.length < MIN_SEARCH_CHARS) return;
-    // A conversa da requisição é lida aqui, ao disparar: é ela, junto com o termo,
-    // que diz se a resposta ainda interessa ao que está na tela.
-    const conversationId = conversation.id;
-    let cancelado = false;
-    void (async () => {
-      const { data, error } = await supabase.rpc('search_team_messages', {
-        p_conversation_id: conversationId,
-        p_query: searchTerm,
-        p_limit: SEARCH_LIMIT,
-      });
-      if (cancelado) return;
-      if (error) {
-        log.error('Erro ao buscar mensagens no servidor', error);
-        // Nada de `results: []` aqui: lista vazia é resultado de busca legítimo,
-        // falha do servidor não. Limpar o resultado anterior evita que ele seja
-        // exibido como se fosse a resposta deste termo.
-        setServerSearch(null);
-        setServerSearchError({ conversationId, term: searchTerm, message: 'Não foi possível buscar as mensagens. Tente novamente.' });
-        return;
-      }
-      // Busca que deu certo limpa o erro anterior: o painel é o MESMO componente
-      // quando o atendente troca de conversa (o termo digitado continua), então o
-      // aviso de falha não pode ficar na tela por cima do resultado que chegou.
-      setServerSearchError(null);
-      // A RPC devolve o recorte de busca (id, remetente, conteúdo, data): o
-      // TeamMessageItem compõe a linha a partir daqui, sem mídia/recibo — a
-      // mensagem de resultado é texto puro.
-      const rows = (data ?? []) as {
-        id: string; sender_id: string; content: string; created_at: string; sender_name: string | null;
-        snippet?: string | null;
-      }[];
-      setServerSearch({
-        conversationId,
-        term: searchTerm,
-        results: rows.map(row => ({
-          id: row.id,
-          conversation_id: conversationId,
-          sender_id: row.sender_id,
-          // A7B — o servidor devolve o trecho em volta do termo (mensagem longa
-          // não cabe na linha). `?? content` cobre base sem a migration aplicada.
-          content: row.snippet ?? row.content,
-          message_type: 'text',
-          media_url: null,
-          media_type: null,
-          reply_to_id: null,
-          is_edited: false,
-          status: null,
-          created_at: row.created_at,
-          updated_at: row.created_at,
-          sender: { id: row.sender_id, name: row.sender_name ?? 'Usuário', avatar_url: null },
-        })),
-      });
-    })();
-    return () => { cancelado = true; };
-  }, [searchTerm, conversation.id, retryCount]);
-
-  const retrySearch = useCallback(() => {
-    setServerSearch(null);
-    setServerSearchError(null);
-    setRetryCount(c => c + 1);
-  }, []);
->>>>>>> 1d1a29a4964 (feat(team-chat): indice keyset com id e trecho na busca (A7A/A7B))
 
   const searchActive = searchTerm.length > 0;
   const searchBelowMinChars = searchActive && searchTerm.length < MIN_SEARCH_CHARS;

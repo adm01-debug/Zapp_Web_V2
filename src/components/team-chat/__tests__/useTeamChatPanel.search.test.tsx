@@ -161,13 +161,8 @@ describe('useTeamChatPanel — busca server-side (SL-082)', () => {
     h.rpc.mockResolvedValue({
       data: [{
         id: 'm-longa', sender_id: 'user-3',
-<<<<<<< HEAD
         content: 'reuniao de alinhamento com o cliente sobre o contrato de renovacao anual e os prazos de entrega combinados',
         snippet: '...cliente sobre o contrato de renovacao anual e os prazos...',
-=======
-        content: 'reunião de alinhamento com o cliente sobre o contrato de renovação anual e os prazos de entrega combinados',
-        snippet: '…cliente sobre o contrato de renovação anual e os prazos…',
->>>>>>> 1d1a29a4964 (feat(team-chat): indice keyset com id e trecho na busca (A7A/A7B))
         created_at: '2026-01-05T09:00:00+00:00', sender_name: 'Ana',
       }],
       error: null,
@@ -177,20 +172,12 @@ describe('useTeamChatPanel — busca server-side (SL-082)', () => {
     act(() => { result.current.setSearchQuery('contrato'); });
     await esperarDebounce();
 
-<<<<<<< HEAD
     // Mensagem longa nao cabe na linha: o que aparece e o recorte do servidor.
     expect(result.current.filteredMessages[0].content).toBe('...cliente sobre o contrato de renovacao anual e os prazos...');
     expect(result.current.filteredMessages[0].content).not.toBe('reuniao de alinhamento com o cliente sobre o contrato de renovacao anual e os prazos de entrega combinados');
   });
 
   it('sem snippet (base sem a migration) cai no conteudo inteiro', async () => {
-=======
-    // Mensagem longa não cabe na linha: o que aparece é o recorte do servidor.
-    expect(result.current.filteredMessages[0].content).toBe('…cliente sobre o contrato de renovação anual e os prazos…');
-  });
-
-  it('sem snippet (base sem a migration) cai no conteúdo inteiro', async () => {
->>>>>>> 1d1a29a4964 (feat(team-chat): indice keyset com id e trecho na busca (A7A/A7B))
     h.rpc.mockResolvedValue({
       data: [{ id: 'm-antiga', sender_id: 'user-3', content: 'contrato assinado', created_at: '2026-01-05T09:00:00+00:00', sender_name: 'Ana' }],
       error: null,
