@@ -106,6 +106,20 @@ verify_jwt = true
 [functions.ai-usage-outbox-drain]
 verify_jwt = false
 
+# Kit de eventos (promo-tarefas 0.19.6) — despachante da outbox. Chamado pelo
+# pg_cron a cada minuto com x-cron-secret igual a PROMO_EVENTOS_CRON_SECRET; sem
+# o header responde 401. Segredos por destino ficam em PROMO_EVENTOS_* (o nome
+# vem de evento_destinos.segredo_env). Deploy com verify_jwt = false.
+[functions.eventos-despachante]
+verify_jwt = false
+
+# Recebedor da malha de eventos do kit promo-tarefas (contrato HMAC, sem JWT).
+# Caller e outro SISTEMA (DP V3, Finance...), nao um usuario: nao existe JWT para enviar.
+# Segredo: PROMO_EVENTOS_WEBHOOK_SECRETS (varios por virgula = rotacao sem parada).
+# Sem segredo a edge e fail-closed (500 sem_segredo) e nao grava nada.
+[functions.eventos-inbox]
+verify_jwt = false
+
 # cliente.respondeu v1 (despachante da outbox de resposta de cliente). Mesmo
 # desenho de auth interna da ai-usage-outbox-drain: verify_jwt=false e a porta
 # exige x-cron-secret igual ao segredo dedicado do Vault
@@ -113,3 +127,4 @@ verify_jwt = false
 # e nao le a fila.
 [functions.cliente-respondeu-despachar]
 verify_jwt = false
+
