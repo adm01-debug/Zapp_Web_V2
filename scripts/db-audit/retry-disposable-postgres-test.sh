@@ -85,7 +85,22 @@ pre_pull_images() {
     for tentativa in $(seq 1 "$PRE_PULL_ATTEMPTS"); do
       if docker image inspect "$imagem" >/dev/null 2>&1; then
         printf 'INFO: imagem já local: %s\n' "$imagem"
+        # A imagem pode existir só sob o digest enquanto o harness pede a tag pura
+        # (`docker run postgres:17-alpine`): sem o alias o run anuncia "Unable to find
+        # image ... locally", volta ao Hub e morre em falha de auth. Mesmo alias do
+        # caminho de pull abaixo.
+        if [[ "$imagem" == *@sha256:* ]]; then
+          docker tag "$imagem" "${imagem%%@*}" >/dev/null 2>&1 || true
+        fi
         break
+      fi
+      # O pré-pull baixa por DIGEST, mas os harnesses de scripts/db-audit ainda fazem
+      # `docker run postgres:17-alpine` — a TAG pura. Antes deste alias o run anunciava
+      # "Unable to find image ... locally" e ia ao Hub de novo, morrendo em falha de
+      # auth mesmo com a imagem já presente sob o digest. Medido no run 49903500441,
+      # step "Provar as RPCs de leitura da supressão do Talk X (X176)".
+      if [[ "$imagem" == *@sha256:* ]]; then
+        docker tag "$imagem" "${imagem%%@*}" >/dev/null 2>&1 || true
       fi
       # Para imagens ECR: ghcr.io vem como espelho (W57 – evita rate limit do ECR no primario).
       espelho="$(espelho_do_ecr "$imagem")"
