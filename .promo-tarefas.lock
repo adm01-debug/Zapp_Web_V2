@@ -5,7 +5,7 @@
   "pastas": {
     "src": {
       "destino": "src/vendor/promo-tarefas",
-      "hash": "f1e36e4cc33aeb7b5184f25b8a53836c58fd91d7937793c02adfbf7918eeaebe",
+      "hash": "31122a5fabdb58cde61f3e95b1c6640586e6ae13e86f5456224ef49c1df02a9a",
       "arquivos": {
         "adapter.ts": "5a744248f12b70e90331d13dc800cbebdf843562b975cad30c5300dc4c81cc49",
         "adapters/supabaseConversationTasks.ts": "19b538ee59a41bde479bbe1a6923fae1a3394e26a63775ed878e3d7b55400d36",
@@ -74,14 +74,14 @@
         "components/tasks/shared/BoardColumnSkeleton.tsx": "a16c3ed3cd0aab2a023dc6e000f81ee0057070e3832bf7d3e1647a43b3b6e4a6",
         "components/tasks/shared/ContactAvatar.tsx": "70d6732ddbe5fc3c16defec543fa7d756c1d71895d99a3bd38981e0e0c39ad72",
         "components/tasks/shared/ContactChip.tsx": "01a89c91d61649a6066e8193ae6281582dc9f13f117f5a479d7132b1f99357d6",
-        "components/tasks/shared/ContactCombobox.tsx": "2f963b3dd35cadc0e786ceac4d3fe7fdfeacbf56fa3f7719b51b3d446093142a",
+        "components/tasks/shared/ContactCombobox.tsx": "c64ff40cb2d6e3e9536e4892bc196ae38e88e461f6cdd112c65cba60512bd9e3",
         "components/tasks/shared/DateLabel.tsx": "8940fe6665f8d8993070c6accd1b6fccb4393ae26a611afd5de5e3d532b55123",
         "components/tasks/shared/DueChip.tsx": "20271c88ef4ad4be82decbdc03059429f6cd6fbc081138e645060205a0ee9292",
         "components/tasks/shared/ModeSwitcher.tsx": "874f5592193635424af78a7cecc78f273843e33900c1170bc534d0300c1899c8",
         "components/tasks/shared/NewTaskDialog.tsx": "298d773df7f8f9a0ffa320f07d64145f0bff0b7c66ed698868b4ed7ca65a4687",
         "components/tasks/shared/PriorityChip.tsx": "35a95ee1a5f0c69ec5f7fabf9ff828b75b1d003aa13eed3c5eb3cc0b5df83775",
         "components/tasks/shared/PriorityPill.tsx": "5709bef4cfa6ecd2fb8dbab89c77d9cee87a41799b1b59cd24cacbf1cda782bc",
-        "components/tasks/shared/QuickAdd.tsx": "29baba48d3273f0fb84a94f4af97fcb81ffdf7a18786aefea526ca6c788042d0",
+        "components/tasks/shared/QuickAdd.tsx": "72fe7c0444e5e1216e402274c71a99c78e98bbdd9fd7ae1f8a6a0a8f496db83b",
         "components/tasks/shared/RemindChip.tsx": "de8d37cb8ab174804308bec0d1d023b267307a757b7202d4e42b6d0546e83742",
         "components/tasks/shared/StatusPill.tsx": "9c63ec52613c7c3b30ef753fbd2f177d7dc7ce32cd7cbfe1b342e000ef74b7c0",
         "components/tasks/shared/TaskCheckbox.tsx": "bc7f14d0edb197cd39c5c26bb346cdcefb1eee726fe30d77526d4869267d34b6",
