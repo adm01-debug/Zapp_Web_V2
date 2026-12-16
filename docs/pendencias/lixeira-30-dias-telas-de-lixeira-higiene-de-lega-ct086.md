@@ -1,6 +1,6 @@
 # CT-086 — Lixeira 30 dias + telas de lixeira/higiene de legados
 
-- **Estado**: IMPLEMENTADO (UI, RPC e migration aplicadas; conferido em produção 14/12/2026)
+- **Estado**: IMPLEMENTADO (UI e RPC prontas; migration aguardando a fila de banco)
 - **Prioridade**: P2
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
@@ -26,14 +26,6 @@ Lixeira 30 dias + telas de lixeira/higiene de legados.
   migration entra pela fila de PRs de banco; até lá o botão é o único caminho e a tela mostra o erro de RPC ausente.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
-## Conferência em produção (14/12/2026)
-
-- `public.contacts_trash(p_search text, p_limit integer, p_offset integer)` **existe**.
-- `public.restore_contacts(p_ids uuid[])` **existe**.
-- `public.contact_trash_purge_after(p_deleted_at timestamptz)` **existe**.
-- Consulta a `pg_proc` em 14/12/2026. As RPCs da Lixeira já estão no banco de produção;
-  o aviso "migration aguardando a fila de banco" ficou obsoleto.
-
 ## Camadas afetadas
 
 UI
@@ -54,3 +46,25 @@ Banco local
 
 - Admin restaura/apaga de vez
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+- **Produção (13/12/2026, aplicado)**: as quatro funções existem no banco oficial e foram exercitadas com sessão
+  autenticada de admin — `contacts_trash(null,5,0)` devolveu 5 linhas (das 1022 com `deleted_at`),
+  `restore_contacts('{}')` e `purge_contacts('{}')` devolveram 0, `contact_trash_purge_after(now())` devolveu
+  `now() + 30 dias`. `purge_contacts` recusou um chamador sem papel de admin/supervisor (`42501`) e
+  `contacts_trash` recusou chamada sem sessão — as duas guardas funcionam. Migrations `20261213173000`
+  (CT-086) e `20261209063000` (F12/R9) registradas em `supabase_migrations.schema_migrations`; a policy
+  `talkx_test_sends_owner_admin_read` passou a usar `is_admin()` no lugar de `profiles.role`.
+  Pendente por decisão: não há job de cron chamando o expurgo automático aos 30 dias — hoje o expurgo só
+  acontece pelo botão na tela (admin/supervisor).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3977 --> - **Estado**: ENTREGUE — IMPLEMENTADO (UI e RPC prontas; migration aguardando a fila de banco)
+<!-- origem 3977 --> ## Conferencia de 13/12/2026
+<!-- origem 3977 --> Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+<!-- origem 4080 --> - **Estado**: IMPLEMENTADO (UI, RPC e migration aplicadas; conferido em produção 14/12/2026)
+<!-- origem 4080 --> ## Conferência em produção (14/12/2026)
+<!-- origem 4080 --> - `public.contacts_trash(p_search text, p_limit integer, p_offset integer)` **existe**.
+<!-- origem 4080 --> - `public.restore_contacts(p_ids uuid[])` **existe**.
+<!-- origem 4080 --> - `public.contact_trash_purge_after(p_deleted_at timestamptz)` **existe**.
+<!-- origem 4080 --> - Consulta a `pg_proc` em 14/12/2026. As RPCs da Lixeira já estão no banco de produção;
+<!-- origem 4080 -->   o aviso "migration aguardando a fila de banco" ficou obsoleto.
