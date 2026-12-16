@@ -23,7 +23,7 @@
 #   REAPLICA — as duas migrations são idempotentes.
 #
 # Uso: bash scripts/db-audit/bot-pausa-humano.test.sh
-#      Com docker: BOT_PAUSA_TEST_POSTGRES_IMAGE=postgres:16-alpine (default)
+#      Com docker: BOT_PAUSA_TEST_POSTGRES_IMAGE=postgres:17-alpine (default)
 #      Sem docker: usa os binários locais em BOT_PAUSA_PG_BIN (default /usr/lib/postgresql/16/bin)
 #                  e BOT_PAUSA_PG_PORT (default 5517); como root, o servidor roda como `postgres`.
 
@@ -33,7 +33,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 mig_dir="$repo_root/supabase/migrations"
 migration="$mig_dir/20261209181000_bot_pausa_quando_humano_responde.sql"
 migration_device="$mig_dir/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql"
-postgres_image="${BOT_PAUSA_TEST_POSTGRES_IMAGE:-postgres:16-alpine}"
+postgres_image="${BOT_PAUSA_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 pg_bin="${BOT_PAUSA_PG_BIN:-/usr/lib/postgresql/16/bin}"
 pg_port="${BOT_PAUSA_PG_PORT:-5517}"
 container_name="zapp-v2-bot-pausa-test-$$"
@@ -101,8 +101,8 @@ else
   pg_as "'$pg_bin/pg_ctl' -D '$tmp_dir/data' -o '-p $pg_port -k $tmp_dir -c listen_addresses=127.0.0.1' -l '$tmp_dir/pg.log' -w start >/dev/null"
 fi
 for _ in $(seq 1 60); do q 'select 1' >/dev/null 2>&1 && break; sleep 1; done
-[[ "$(q 'show server_version_num' | cut -c1-2)" == 16 ]] || fail "o banco descartável não é Postgres 16"
-ok "Postgres 16 descartável no ar"
+[[ "$(q 'show server_version_num' | cut -c1-2)" == 17 ]] || fail "o banco descartável não é Postgres 17"
+ok "Postgres 17 descartável no ar"
 
 # ── identificadores sintéticos ───────────────────────────────────────────────
 P_H='10000000-0000-0000-0000-0000000000a1'; U_H='20000000-0000-0000-0000-0000000000a1'   # atendente
