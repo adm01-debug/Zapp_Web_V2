@@ -55,7 +55,11 @@ interface FakeChain {
   maybeSingle: () => Promise<{ data: { id: string; is_active: boolean } | null; error: null }>;
 }
 
-function fakeClient(sub: string, profile: { id: string; is_active: boolean } | null): GetSipCallerClient {
+function fakeClient(
+  sub: string,
+  profile: { id: string; is_active: boolean } | null,
+  isAdmin = false,
+): GetSipCallerClient {
   const chain: FakeChain = {
     select: () => chain,
     eq: () => chain,
@@ -64,6 +68,12 @@ function fakeClient(sub: string, profile: { id: string; is_active: boolean } | n
   return {
     auth: { getClaims: () => Promise.resolve({ data: { claims: { sub } }, error: null }) },
     from: () => chain,
+    rpc: (fn: string) =>
+      Promise.resolve(
+        fn === 'is_admin_or_supervisor'
+          ? { data: isAdmin, error: null }
+          : { data: null, error: { message: `unexpected rpc ${fn}` } },
+      ),
   } as unknown as GetSipCallerClient;
 }
 
@@ -102,7 +112,10 @@ const SEGREDO_PROPRIO = "senha-propria-do-atendente-XYZ";
 const SEGREDO_COMPARTILHADO = "senha-compartilhada-ABC";
 
 /** Roda o handler autenticado, com SIP_PASSWORD compartilhada e logs capturados. */
-async function chamarAutenticado(credentialsFn: NonNullable<GetSipPasswordDeps["credentialsFn"]>) {
+async function chamarAutenticado(
+  credentialsFn: NonNullable<GetSipPasswordDeps["credentialsFn"]>,
+  opts: { isAdmin?: boolean; privilegedFn?: NonNullable<GetSipPasswordDeps["privilegedFn"]> } = {},
+) {
   const logs: string[] = [];
   const originais = { log: console.log, error: console.error, warn: console.warn, info: console.info };
   const capturar = (...args: unknown[]) => { logs.push(args.map((a) => (typeof a === "string" ? a : JSON.stringify(a))).join(" ")); };
@@ -112,9 +125,10 @@ async function chamarAutenticado(credentialsFn: NonNullable<GetSipPasswordDeps["
   try {
     const res = await handleGetSipPassword(postSip({ "x-forwarded-for": "9.9.9.9", Authorization: "Bearer x.y.z" }), {
       requireAuthFn: async () => ({ userId: USER }),
-      client: fakeClient(USER, { id: "p1", is_active: true }),
+      client: fakeClient(USER, { id: "p1", is_active: true }, opts.isAdmin ?? false),
       enforceRateLimit: () => Promise.resolve({ allowed: true }),
       credentialsFn,
+      ...(opts.privilegedFn ? { privilegedFn: opts.privilegedFn } : {}),
     });
     return { res, body: await res.json(), logs };
   } finally {
@@ -138,12 +152,56 @@ Deno.test("ramal próprio: atendente com credencial recebe ramal e senha DELE, n
   assertEquals(body.wsPort, 8089);
 });
 
-Deno.test("sem credencial cadastrada: cai na linha compartilhada (SIP_PASSWORD + phone1)", async () => {
-  const { res, body } = await chamarAutenticado(() => Promise.resolve(null));
+// SEC-SAIDAS_DE_INFORMACAO-05: a linha compartilhada é segredo ÚNICO da empresa. Antes
+// deste contrato qualquer conta ativa sem ramal recebia SIP_PASSWORD e podia registrar
+// softphone/rota externa. Agora só admin/supervisor recebe a compartilhada.
+Deno.test("SEC-05: admin/supervisor sem ramal próprio ainda recebe a linha compartilhada", async () => {
+  const { res, body } = await chamarAutenticado(() => Promise.resolve(null), { isAdmin: true });
 
   assertEquals(res.status, 200);
   assertEquals(body.user, "phone1");
   assertEquals(body.password, SEGREDO_COMPARTILHADO);
+});
+
+Deno.test("SEC-05: atendente (nao-admin) sem ramal NAO recebe a senha compartilhada", async () => {
+  const { res, body } = await chamarAutenticado(() => Promise.resolve(null), { isAdmin: false });
+
+  assertEquals(res.status, 409);
+  assertEquals(body.code, "SIP_NO_PERSONAL_CREDENTIAL");
+  assertEquals(JSON.stringify(body).includes(SEGREDO_COMPARTILHADO), false);
+});
+
+Deno.test("SEC-05: atendente com ramal proprio continua atendido mesmo sem papel de gestao", async () => {
+  const { res, body } = await chamarAutenticado(
+    () => Promise.resolve({ ramal: "1042", sip_password: SEGREDO_PROPRIO }),
+    { isAdmin: false },
+  );
+
+  assertEquals(res.status, 200);
+  assertEquals(body.password, SEGREDO_PROPRIO);
+});
+
+Deno.test("SEC-05: falha da RPC de papel -> 503, sem entregar segredo", async () => {
+  const { res, body } = await chamarAutenticado(() => Promise.resolve(null), {
+    privilegedFn: () => Promise.reject(new Error("rpc fora")),
+  });
+
+  assertEquals(res.status, 503);
+  assertEquals(body.code, "SIP_ROLE_ERROR");
+  assertEquals(JSON.stringify(body).includes(SEGREDO_COMPARTILHADO), false);
+});
+
+Deno.test("SEC-05: o gate de papel consulta a RPC com o userId autenticado", async () => {
+  const pedidos: string[] = [];
+  const { res } = await chamarAutenticado(() => Promise.resolve(null), {
+    privilegedFn: (uid) => {
+      pedidos.push(uid);
+      return Promise.resolve(true);
+    },
+  });
+
+  assertEquals(res.status, 200);
+  assertEquals(pedidos, [USER]);
 });
 
 Deno.test("erro da RPC: 503 com código estável e sem entregar nenhuma senha", async () => {
