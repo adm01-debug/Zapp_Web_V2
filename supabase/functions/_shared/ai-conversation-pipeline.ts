@@ -36,6 +36,7 @@ import { buildAiEnvelope, type ContractIssue } from "./ai-response-contracts.ts"
 import type { NormalizedNumber } from "./ai-values.ts";
 import { CONTEXT_CONTRACT_VERSION, CONTEXT_LIMITS, type ConversationContextBudget } from "./schemas.ts";
 import { redactDocumentos } from "./redact-pii.ts";
+import { conteudoParaIA } from "./conteudo-para-ia.ts";
 
 /** Uma mensagem da conversa, como o corpo da requisição entrega. */
 export interface ConversationTurn {
@@ -158,21 +159,12 @@ export async function loadPeriodMessages(
   sinceIso: string,
   cap: number = CONTEXT_LIMITS.maxMessages,
 ): Promise<ConversationTurn[]> {
-  const newestFirst: Array<{
-    id?: string | null;
-    sender?: string | null;
-    content?: string | null;
-    created_at?: string | null;
-    message_type?: string | null;
-    transcription?: string | null;
-    caption?: string | null;
-    media_filename?: string | null;
-  }> = [];
+  const newestFirst: Array<{ id?: string | null; sender?: string | null; content?: string | null; created_at?: string | null; message_type?: string | null; transcription?: string | null; caption?: string | null; media_filename?: string | null }> = [];
   for (let offset = 0; offset < cap; offset += PERIOD_PAGE_SIZE) {
     const end = Math.min(offset + PERIOD_PAGE_SIZE, cap) - 1;
     const { data, error } = await client
       .from('messages')
-      .select('id, sender, content, message_type, transcription, caption, media_filename, created_at')
+      .select('id, sender, content, message_type, created_at, transcription, caption, media_filename')
       .eq('contact_id', contactId)
       .gte('created_at', sinceIso)
       .or('is_deleted.is.null,is_deleted.eq.false')
@@ -189,8 +181,15 @@ export async function loadPeriodMessages(
   const kept: ConversationTurn[] = [];
   let totalChars = 0;
   for (const row of newestFirst) {
-    const content = conteudoDoTurno(row).slice(0, CONTEXT_LIMITS.maxSingleMessageChars);
-    if (totalChars + content.length > CONTEXT_LIMITS.maxTotalChars) break;
+    const original = (typeof row.content === 'string' ? row.content : '').slice(0, CONTEXT_LIMITS.maxSingleMessageChars);
+    // IA-139: anexo entra como conteúdo enriquecido; se o enriquecimento não
+    // couber no teto agregado, a mensagem volta ao `content` original — a mesma
+    // conversa que hoje analisa não pode passar a ser cortada por causa disso.
+    let content = conteudoParaIA(row).slice(0, CONTEXT_LIMITS.maxSingleMessageChars);
+    if (totalChars + content.length > CONTEXT_LIMITS.maxTotalChars) {
+      if (totalChars + original.length > CONTEXT_LIMITS.maxTotalChars) break;
+      content = original;
+    }
     totalChars += content.length;
     kept.push({
       id: row.id ?? undefined,
