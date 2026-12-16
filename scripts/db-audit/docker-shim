@@ -375,8 +375,11 @@ case "${1:-}" in
     # são do cluster e pertencem a ele. Só o banco deste container sai agora; as
     # roles são liberadas quando o shim fica vazio.
     if _banco_shim_ativo_para ""; then
+      # Sem marcador `.liberado`: o `rm` sem estado do mesmo nome (trap do
+      # contrato) ainda precisa passar por `_liberar_roles_do_docker_real`, que
+      # já se protege com `_shim_tem_container_ativo`. Marcar aqui silenciava o
+      # DROP de um container real de mesmo nome e as roles vazavam.
       rm -f "$STATE/$cname.db" "$STATE/$cname.roles"
-      _marcar_liberado "$cname"
     else
       if ! cur="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
         printf 'docker-shim: falha ao listar roles atuais; limpeza de roles abortada e estado preservado\n' >&2
