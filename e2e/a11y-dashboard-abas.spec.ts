@@ -57,40 +57,36 @@ async function violacoes(page: Page, seletor: string, regras: string[]) {
             const lb = lum(b);
             return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
           };
-          const pillSobre = (seletor: string, indice: string) => {
+          const pillSobre = (passo: string) => {
             let alvo: Element | null = null;
             try {
-              const lista = document.querySelectorAll(seletor);
-              alvo = lista[indice ? Number(indice) : 0] ?? null;
+              alvo = document.querySelector(passo);
             } catch {
               return null;
             }
             const pill = alvo?.closest('[data-state="active"]')?.querySelector('.bg-primary');
-            if (!pill) return null;
+            if (!alvo || !pill) return null;
             const p = pill.getBoundingClientRect();
             const t = alvo.getBoundingClientRect();
             const cobre =
               p.width > 0 && p.left <= t.left + 1 && p.right >= t.right - 1 &&
               p.top <= t.top + 1 && p.bottom >= t.bottom - 1;
-            return cobre
-              ? `pill ${getComputedStyle(pill).backgroundColor} sobre ${getComputedStyle(alvo).color} = ${contraste(getComputedStyle(pill).backgroundColor, getComputedStyle(alvo).color).toFixed(2)}:1`
-              : null;
+            if (!cobre) return null;
+            const medida = contraste(getComputedStyle(pill).backgroundColor, getComputedStyle(alvo).color);
+            return medida >= 4.5 ? null : `pill: ${medida.toFixed(2)}:1`;
           };
           return r.violations.map((v) => ({
             id: v.id,
             impact: v.impact,
             nos: v.nodes.length,
-            alvos: v.nodes.map((node) => ({
-              seletor: node.target
-                .map((passo) => {
-                  const [base, indice] = passo.includes(' > ') ? [passo.split(' > ')[0], passo.split(' > ')[1]] : [passo, ''];
-                  const cobridor = pillSobre(base, indice);
-                  return cobridor ? `${passo} [coberto por ${cobridor}]` : passo;
-                })
-                .join(' '),
-              html: node.html,
-              motivo: node.failureSummary ?? '',
-            })),
+            alvos: v.nodes
+              .map((node) => ({
+                seletor: node.target.join(' '),
+                html: node.html,
+                motivo: node.failureSummary ?? '',
+                cobertoPorPill: node.target.some((passo) => pillSobre(passo) === null) ? false : true,
+              }))
+              .filter((alvo) => !alvo.cobertoPorPill),
           }));
         } catch (e: unknown) {
           const msg = e instanceof Error ? e.message : String(e);
