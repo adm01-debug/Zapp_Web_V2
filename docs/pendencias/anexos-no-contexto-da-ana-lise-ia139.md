@@ -1,6 +1,5 @@
 # IA-139 - Anexos no contexto da análise
 
-<<<<<<< HEAD
 - **Estado**: PARCIAL (18/12/2026) — itens 1 e 2 entregues; restam a transcrição automática e o texto de PDF.
   - Feito: quando a TELA manda as mensagens (filtro "qualquer data" ou sem contato), a análise de conversa (Visão) recebe a transcrição do áudio ("Áudio transcrito: …", até 1000 caracteres), o nome/legenda do documento e a legenda de imagem/vídeo, mascarados por `mascararParaIA` (`src/components/inbox/ai-tools/conteudoParaIA.ts`, ligado em `AIConversationAssistant.tsx` e `ChatToolPanels.tsx`). Orçamento agregado de 110000 caracteres: acima disso as mensagens enriquecidas voltam ao texto original, das mais antigas para as mais novas, para nenhuma conversa que hoje analisa receber 422.
   - **Feito em 18/12/2026** (itens 1 e 2 da lista abaixo):
@@ -12,24 +11,12 @@
     1. ~~Recorte por período no servidor (IA-062)~~ — ENTREGUE em 18/12/2026 (ver acima).
     2. ~~Webhook gravar `media_filename` e `caption`~~ — ENTREGUE em 18/12/2026 (ver acima).
     3. Transcrição automática voltar a funcionar (100% `failed`/`pending`) — item próprio de transcrição; é o que dá conteúdo ao áudio no contexto.
-=======
-- **Estado**: PARCIAL (13/12/2026) - item 1 (recorte do período no servidor) **entregue** nesta rodada.
-  - Feito (tela, 01/12/2026): quando a TELA manda as mensagens, a análise recebe transcrição de áudio, nome do documento e legenda de imagem/vídeo, mascarados por `mascararParaIA` (`src/components/inbox/ai-tools/conteudoParaIA.ts`, ligado em `AIConversationAssistant.tsx` e `ChatToolPanels.tsx`). Orçamento agregado de 110000 caracteres.
-  - **Feito (servidor, 13/12/2026)**: `loadPeriodMessages` lia só `content`, então a análise do período (padrão "7 dias" com contato) perdia toda a mídia. Agora lê `transcription`, `caption` e `media_filename` e aplica o mesmo enriquecimento por `conteudoDoTurno` antes do truncamento e da máscara de PII.
-  - Falta, em ordem:
-<<<<<<< HEAD
-    1. Recorte por período no servidor (IA-062, padrão "7 dias" com contato): `loadPeriodMessages` em `supabase/functions/_shared/ai-conversation-pipeline.ts` lê só `content`; precisa ler `transcription`/`caption`/`media_filename` e aplicar o mesmo enriquecimento + máscara.
-    2. Webhook gravar `media_filename` e `caption` das mensagens recebidas (`supabase/functions/_shared/evolution-webhook-messages.ts`).
-    3. Transcrição automática voltar a funcionar (100% `failed`/`pending`) — item próprio de transcrição.
->>>>>>> e760b272be5 (fix(ia): analise do periodo leva transcricao, documento e legenda ao enriquecimento (IA-139))
     4. Texto extraído de PDF/documento: não existe coluna em `messages` (exige coluna e pipeline novos — decisão do dono).
 - **Em andamento**: PR #3950 (trata deste item; conferir o estado antes de refazer)
-=======
     1. ~~Recorte por período no servidor (IA-062)~~ - **fechado em 13/12/2026** (ver "Entrega").
     2. Webhook gravar `media_filename` e `caption` das mensagens recebidas (`supabase/functions/_shared/evolution-webhook-messages.ts`) - conferido em 13/12/2026: **nenhuma ocorrência** de `media_filename` nem `caption` no arquivo.
     3. Transcrição automática voltar a funcionar (100% `failed`/`pending`) - item próprio de transcrição.
     4. Texto extraído de PDF/documento: não existe coluna em `messages` (exige coluna e pipeline novos - decisão do dono).
->>>>>>> 1a658997acf (fix(ia): analise do periodo leva transcricao, documento e legenda ao enriquecimento (IA-139))
 - **Prioridade**: P2
 - **Anexo**: 02 - **Seção**: 3.1 Plano IA 200 etapas - itens pendentes
 
