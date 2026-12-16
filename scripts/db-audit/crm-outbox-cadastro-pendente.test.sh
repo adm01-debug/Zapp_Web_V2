@@ -208,34 +208,15 @@ eq "$(espera t "$D1")" "0|0" "D: devolvido com contador zerado e volta em ~15min
 
 # ---------- MUTACAO ----------
 echo "== MUTACAO: sem CRM_CONTACT_PENDING na lista recuperavel"
-# Container novo, nao um segundo banco no mesmo container: o docker-shim (E47)
-# reescreve todo `-d <banco>` para o banco isolado do container, entao um
-# `create database tm` nunca e usado e o bloco herda a tabela do BLOCO B --
-# medido no run 49577313031, step "Provar que a fila CRM retem interacao
-# dependente de cadastro": `relation "crm_sync_outbox" already exists`.
-mut_container="crm_outbox_mut_$$"
-if [[ -n "${DOCKER_SHIM_STATE_DIR:-}" ]]; then
-  docker run -d --name "$mut_container" -e POSTGRES_PASSWORD=x -e POSTGRES_DB=t "$image" >/dev/null \
-    || fail "container da mutacao nao criado"
-else
-  mut_container=$(docker run -d -e POSTGRES_PASSWORD=x -e POSTGRES_DB=t "$image")
-fi
-pronto=0
-for _ in $(seq 1 60); do
-  if docker exec "$mut_container" psql -U postgres -d t -q -t -c 'select 1' >/dev/null 2>&1; then pronto=1; break; fi
-  sleep 1
-done
-[[ "$pronto" == "1" ]] || fail "Postgres da mutacao nao subiu"
-trap 'docker rm -f "$container" "$mut_container" >/dev/null 2>&1 || true' EXIT
-container="$mut_container"
+docker exec "$container" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -qc "create database tm" >/dev/null
 mkdir -p /tmp/crm-outbox-mut
 mut=/tmp/crm-outbox-mut/migration.sql
 sed "/v_cadastro boolean/s/'CRM_CONTACT_PENDING'/'MOTIVO_NAO_RECUPERAVEL'/" "$migration" > "$mut"
-schema t
-apply t "$base"
-apply t "$mut"
-fail_once t "$B2" CRM_CONTACT_PENDING
-eq "$(state t "$B2")" "failed|1|0" "mutacao: sem o motivo na lista, a tentativa e consumida (teste detecta)"
+schema tm
+apply tm "$base"
+apply tm "$mut"
+fail_once tm "$B2" CRM_CONTACT_PENDING
+eq "$(state tm "$B2")" "failed|1|0" "mutacao: sem o motivo na lista, a tentativa e consumida (teste detecta)"
 rm -rf /tmp/crm-outbox-mut
 
 echo
