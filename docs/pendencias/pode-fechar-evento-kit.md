@@ -30,10 +30,10 @@ A primeira versão (`origin/copilot/feat-pode-fechar-avisa-formalizacao-261215-0
   `montarPublicacao`, `publicarSinalPodeFechar` (nunca lança).
 - `supabase/functions/whatsapp-webhook/index.ts` — hook após `ingest_inbound_message` publica o
   evento e grava a trilha, com `EdgeRuntime.waitUntil`.
-- `supabase/migrations/20261215021000_promo_eventos.sql` — modelo do kit de eventos (verbatim).
-- `supabase/migrations/20261215021100_promo_eventos_despachante_cron.sql` — cron 1/min do
+- `supabase/migrations/20261219160000_promo_eventos.sql` — modelo do kit de eventos (verbatim).
+- `supabase/migrations/20261219160100_promo_eventos_despachante_cron.sql` — cron 1/min do
   `eventos-despachante` com guardas de Vault.
-- `supabase/migrations/20261215021200_pode_fechar_sinais.sql` — trilha, view dos pendentes, RLS,
+- `supabase/migrations/20261219160200_pode_fechar_sinais.sql` — trilha, view dos pendentes, RLS,
   revoke de `anon`/`authenticated`.
 - `supabase/functions/eventos-despachante/` + `_shared/promo-tarefas/` — vendorizado do kit
   **0.19.8** (`.promo-tarefas.lock`), que ja traz o contrato
