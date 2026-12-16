@@ -92,7 +92,7 @@ vi.mock('../ChatPanel', () => ({
 import { RealtimeInboxView } from '../RealtimeInboxView';
 // Caminho de produção, de propósito não substituído.
 import { openContactChat } from '@/lib/openContactChat';
-import { guardarRascunhoExterno, limparRascunhoExterno, consumirRascunhoExterno } from '@/lib/rascunhoExterno';
+import { guardarRascunhoExterno, limparRascunhoExterno } from '@/lib/rascunhoExterno';
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 const CONTATO = '11111111-1111-1111-1111-111111111111';
@@ -148,13 +148,12 @@ describe('RealtimeInboxView — rascunho do deep link chega ao painel de convers
   // teste: publica o pendente no mock e força um render para a view enxergá-lo.
   function publicarPendente(ui: React.ReactElement, rerender: (ui: React.ReactElement) => void): void {
     mocks.inbox = { ...mocks.inbox, pendingContactId: CONTATO };
-    rerender(ui);
-    // eslint-disable-next-line no-console
-    console.log('DEBUG pendente=', JSON.stringify(mocks.inbox.pendingContactId),
-      'rascunho_restante=', JSON.stringify(consumirRascunhoExterno(CONTATO)));
+    rerender(buildUi());
   }
 
   it('rascunho do link chega ao ChatPanel quando a conversa abre', async () => {
+    const setSel = vi.fn();
+    void setSel;
     guardarRascunhoExterno(CONTATO, 'Olá! Sobre o pedido 123, segue a cobrança.');
     const ui = buildUi();
     const { rerender } = render(ui);
