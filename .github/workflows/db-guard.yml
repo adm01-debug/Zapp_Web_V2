@@ -1982,6 +1982,16 @@ jobs:
           BUCKETS_CHAT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/buckets-stickers-team-chat-files.test.sh
+      # SEC-SAIDAS_DE_INFORMACAO-04: audio-memes/custom-emojis/stickers estavam com
+      # storage.buckets.public = true e eram servidos para quem tivesse a URL, sem sessao. O
+      # contrato aplica a migration real num PostgreSQL 17 descartavel, prova a leitura anonima
+      # antes (RED), a recusa depois, e que avatars/whatsapp-media e a leitura com sessao intactos.
+      - name: SEC-04 - buckets de midia privados
+        env:
+          SEC04_RLS_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sec04-buckets-midia-privados.test.sh
+
       # t_d3c1981f (auditoria de paridade V3->V2, achado chat-2): RLS de
       # scheduled_messages/whisper_messages nao olhava a visibilidade do contato nem a
       # permissao de envio. O teste aplica a migration real num PostgreSQL 17 descartavel,
