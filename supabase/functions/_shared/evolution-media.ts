@@ -1,6 +1,7 @@
 // Shared media persistence helpers for Evolution API functions
 import { isRecord } from "./evolution-helpers.ts";
 import { evoFetch, extractBase64Media } from "./evolution-send.ts";
+import { resolveInstanceToken } from "./evolution-instance-token.ts";
 import { downloadMediaWithEgressPolicy } from "./media-egress.ts";
 import { resolveInstanceToken } from "./evolution-instance-token.ts";
 import type { EvolutionDbClient } from "./evolution-types.ts";

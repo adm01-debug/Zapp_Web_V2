@@ -31,6 +31,10 @@ async function getMediaBase64(
   instanceToken?: string | null,
 ): Promise<string | null> {
   try {
+    // E20: a rota é de instância — sem o token da conexão a GO responde com a
+    // instância da credencial global (ou 401), nunca com a de origem.
+    const instanceToken = await resolveInstanceToken(supabase, instanceName);
+    if (!instanceToken) return null;
     const resp = await evoFetch(evolutionUrl.replace(/\/+$/, ""), evolutionKey,
       `/chat/getBase64FromMediaMessage/${instanceName}`,
       { message: { key: { id: messageId } }, convertToMp4: false },

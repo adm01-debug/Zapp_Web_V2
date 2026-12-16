@@ -280,6 +280,7 @@ export async function fullSync(
   if (conn instanceof Response) return conn;
 
   // Import contacts (v2 e GO — shapes normalizados)
+  const instanceToken = await resolveInstanceToken(supabase, instanceName);
   let totalSynced = 0, totalSkipped = 0;
   try {
     const contactsList = await fetchEvolutionContacts(evolutionApiUrl, evolutionApiKey, instanceName,

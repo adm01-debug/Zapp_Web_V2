@@ -308,6 +308,9 @@ async function getBase64Fallback(
 ): Promise<string | null> {
   try {
     const baseUrl = evolutionUrl.replace(/\/+$/, "");
+    // E20: rota de instancia na GO — sem o token da conexao a midia vem de outra.
+    const instanceToken = await resolveInstanceToken(supabase, instance);
+    if (!instanceToken) return null;
     const resp = await evoFetch(baseUrl, evolutionKey,
       `/chat/getBase64FromMediaMessage/${instance}`,
       { message: { key: { id: externalId } }, convertToMp4: false },
