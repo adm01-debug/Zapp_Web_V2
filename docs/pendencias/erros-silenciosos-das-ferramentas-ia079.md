@@ -1,6 +1,6 @@
 # IA-079 — Erros silenciosos das ferramentas
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3506
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3506
   - Copiloto do Supervisor: falha ao ler filas/agentes/mensagens não chama a IA com zeros; erro do ai-proxy ou resposta vazia viram erro (texto destrutivo com role=alert + toast), não insight neutro.
   - Sugestões de IA: resposta 200 sem lista de sugestões vira erro (toast destrutivo, tom restaurado), como proteção extra ao 502 que o servidor já devolve.
   - Fora: o detector de objeções já tratava erro/vazio (useObjectionDetector) e não foi tocado; outras ferramentas de IA não listadas no item não foram revisadas aqui.
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Erro não vira "nenhuma objeção"
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3506) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3506

@@ -34,6 +34,21 @@
   },
   "registrations": [
     {
+      "id": "legacy-check-migrations",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-migrations.mjs"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-migrations.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "confere o ledger de migrations contra supabase/migrations; roda sob demanda, fora da CI"
+    },
+    {
       "id": "legacy-5cac766e1d7cf9be",
       "kind": "legacy",
       "files": [
@@ -11280,6 +11295,82 @@
         "manual"
       ],
       "reason": "Mede p95 de leitura e de claim do TALK ME em Postgres descartavel (exige Docker, fora da CI). Referencias: docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md e docs/design/medicoes/talk-me-p95-*.json."
+    },
+    {
+      "id": "legacy-external-send-porta",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/external-send-porta.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/external-send-porta.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco da porta external-send-message (cadastro, chaves, espelho e repeticao). Exige Docker com Postgres descartavel, portanto fora da CI."
+    },
+    {
+      "id": "legacy-external-projetos-ecossistema",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/external-projetos-ecossistema.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/external-projetos-ecossistema.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato do canal de mensagem do ecossistema (CHECK de `project` nas 4 tabelas external_*): exige Docker/postgres descartavel, portanto fora da CI; roda no mesmo padrao dos demais *.test.sh de scripts/db-audit. Referencia: docs/integracoes/canal-mensagens-zapp.md."
+    },
+    {
+      "id": "legacy-crm-outbox-cadastro-pendente",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato da fila crm_sync_outbox: interacao encerrada com motivo de cadastro e RETIDA (nao vira dead_letter). Exige Docker/postgres descartavel, portanto fora da CI; mesmo padrao dos demais *.test.sh de scripts/db-audit."
+    },
+    {
+      "id": "legacy-external-projects-cadastro",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/external-projects-cadastro.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/external-projects-cadastro.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato do cadastro de sistemas do canal (public.external_projects): FK no lugar do CHECK de `project` nas 3 tabelas external_*, sistema novo entra por INSERT. Exige Docker/postgres descartavel, portanto fora da CI; mesmo padrao dos demais *.test.sh de scripts/db-audit."
+    },
+    {
+      "id": "legacy-4290a87a47bd1bef",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ct086-contact-trash.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/ct086-contact-trash.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [

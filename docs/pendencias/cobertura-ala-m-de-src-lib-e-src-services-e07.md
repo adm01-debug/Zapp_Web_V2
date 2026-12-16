@@ -51,3 +51,6 @@ statements 35, functions 43, branches 31) sao medidos sobre o `include`; acresce
 componentes sem medir antes derrubaria a porcentagem global e reprovaria o CI de todas as PRs —
 o mesmo tipo de trava do piso tipografico. Ampliar exige medir, fixar pisos novos e alterar gate
 compartilhado: decisao do dono.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL
