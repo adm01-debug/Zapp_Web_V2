@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { OnboardingChecklist } from '@/components/onboarding/OnboardingChecklist';
 import { ViewRouter } from '@/pages/ViewRouter';
+import { EntradaDeepLinkZapp } from '@/components/system/EntradaDeepLinkZapp';
 import { ViewLoadingFallback } from '@/components/layout/ViewLoadingFallback';
 import { RouteLoadingBar } from '@/components/ui/route-loading-bar';
  const MobileShell = lazy(() => import('@/components/mobile/MobileShell').then(m => ({ default: m.MobileShell })));
@@ -134,6 +135,9 @@ export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppSh
           {/* T69: a chamada em curso vive no topo do main, acima do conteudo. */}
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
             <ActiveCallBar />
+            {/* Link externo (ex.: cobrança do Promo Finance) → abre a conversa
+                certa já com o texto do atendente pronto para revisão. */}
+            <EntradaDeepLinkZapp onNavigate={handleViewChange} />
             <div className="flex min-h-0 min-w-0 flex-1 items-stretch overflow-hidden">
 
            {!isMobile && showFloatingZenToggle && <ZenModeToggle isZen={isZen} toggleZen={toggleZen} />}

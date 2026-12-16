@@ -1,6 +1,6 @@
 # PAR-078 — Rebalanceamento de filas e escalonamento de SLA
 
-- **Estado**: ✅ IMPLEMENTADO (verificado em produção em 08/12/2026) — `run_queue_rebalance()` funciona e o **cron parou de falhar**: `cron.job_run_details` mostra 1022 falhas entre 01/12 00h e 05/12 20h e, depois disso, **1235 execuções `succeeded` seguidas** (a última em 08/12 20h), sem nenhuma nova falha. A `authentication_required` foi eliminada pela `20261204240000_run_queue_rebalance_tick.sql` (wrapper `SECURITY INVOKER`), não pela `20261129210100` — ver a seção "Correcao do tick" abaixo; a `20261129210100` **nunca foi aplicada e não é necessária**. As quatro migrations do item estão no ledger (`20261129130000`, `20261130170000`, `20261204240000`, `20261207010000`) e a RPC `queue_rebalance_cron_runs()` responde sob o gate `admin_required`, alimentando o painel de reatribuição
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO (verificado em produção em 08/12/2026) — `run_queue_rebalance()` funciona e o **cron parou de falhar**: `cron.job_run_details` mostra 1022 falhas entre 01/12 00h e 05/12 20h e, depois disso, **1235 execuções `succeeded` seguidas** (a última em 08/12 20h), sem nenhuma nova falha. A `authentication_required` foi eliminada pela `20261204240000_run_queue_rebalance_tick.sql` (wrapper `SECURITY INVOKER`), não pela `20261129210100` — ver a seção "Correcao do tick" abaixo; a `20261129210100` **nunca foi aplicada e não é necessária**. As quatro migrations do item estão no ledger (`20261129130000`, `20261130170000`, `20261204240000`, `20261207010000`) e a RPC `queue_rebalance_cron_runs()` responde sob o gate `admin_required`, alimentando o painel de reatribuição
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.4 Filas, SLA, War Room e Distribuição
 
@@ -127,3 +127,11 @@ Leitura direta de `cron.job_run_details` (somente leitura) em 08/12/2026 20h:
 O que **nao** foi feito e nao e necessario: a `20261129210100_par078_cron_rebalance_como_service_role.sql`. Ela foi substituida pela `20261204240000` e nunca entrou no ledger — o motivo esta na secao "Correcao do tick".
 
 Pendencia residual, fora do escopo deste item: criar uma tabela `sla_history` continua em aberto (o dado ja vive em `conversation_events` + `sla_alert_events` + `sla_violations`); nao duplicar sem decisao de produto.
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO (verificado em produção em 08/12/2026) — `run_queue_rebalance()` funciona e o **cron parou de falhar**: `cron.job_run_details` mostra 1022 falhas entre 01/12 00h e 05/12 20h e, depois disso, **1235 execuções `succeeded` seguidas** (a última em 08/12 20h), sem nenhuma nova falha. A `authentication_required` foi eliminada pela `20261204240000_run_queue_rebalance_tick.sql` (wrapper `SECURITY INVOKER`), não pela `20261129210100` — ver a seção "Correcao do tick" abaixo; a `20261129210100` **nunca foi aplicada e não é necessária**. As quatro migrations do item estão no ledger (`20261129130000`, `20261130170000`, `20261204240000`, `20261207010000`) e a RPC `queue_rebalance_cron_runs()` responde sob o gate `admin_required`, alimentando o painel de reatribuição
+<!-- origem 3970 --> - **Em andamento**: PR #3838 (trata deste item; conferir o estado antes de refazer)

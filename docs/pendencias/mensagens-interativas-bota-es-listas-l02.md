@@ -1,6 +1,6 @@
 # L-02 — Mensagens interativas (botões/listas)
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3489
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR 3489
   - Envio já estava publicado (`useChatPanelHandlers.ts` → `sendRichOutboundMessage` 'buttons'/'list'; `message-delivery` monta `/message/sendButtons` e `/message/sendList`).
   - Resposta do cliente: `parseMessageContent` (`_shared/evolution-media.ts`) passou a ler `buttonsResponseMessage`, `templateButtonReplyMessage`, `listResponseMessage` e `interactiveResponseMessage` e grava o texto tocado (antes o inbox mostrava o id cru). O id aceita o casing do GO (`selectedButtonID`, `selectedRowID`, `paramsJSON`). O opt-out continua casado pelo id, nunca pelo rótulo, e a resposta interativa vinda do nosso aparelho (FROM_ME) segue descartada.
   - Fora: ensaio real na Evolution GO (botões aparecem no aparelho? payload real de resposta confirma o casing — fixtures são sintéticas); o clique no botão dentro do inbox ainda só mostra toast.
@@ -41,3 +41,10 @@ validar suporte de botões na Evolution GO
 
 - IMPROVEMENT P2.6 ✅; CSF lista botões/listas na Evolution
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR 3489

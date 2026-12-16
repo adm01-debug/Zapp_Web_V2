@@ -1,6 +1,7 @@
 # E33 — Rate limit do webhook por instância
 
 - **Estado**: NÃO IMPLEMENTADO
+- **Em andamento**: PR #3911 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 05 · **Seção**: 3.7 Multi-conexão Evolution GO (50)
 
