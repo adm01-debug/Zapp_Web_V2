@@ -79,6 +79,13 @@ pre_pull_images() {
     for tentativa in $(seq 1 "$PRE_PULL_ATTEMPTS"); do
       if docker image inspect "$imagem" >/dev/null 2>&1; then
         printf 'INFO: imagem já local: %s\n' "$imagem"
+        # A imagem pode existir só sob o digest enquanto o harness pede a tag pura
+        # (`docker run postgres:17-alpine`): sem o alias o run anuncia "Unable to find
+        # image ... locally", volta ao Hub e morre com "unauthorized: incorrect username
+        # or password". Mesmo alias do caminho de pull abaixo.
+        if [[ "$imagem" == *@sha256:* ]]; then
+          docker tag "$imagem" "${imagem%%@*}" >/dev/null 2>&1 || true
+        fi
         break
       fi
       # O pré-pull baixa por DIGEST (a workflow injeta `postgres:17-alpine@sha256:...`),
