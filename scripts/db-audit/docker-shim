@@ -209,7 +209,7 @@ case "${1:-}" in
     if [[ ! -f "$STATE/.baseline.roles" ]]; then
       if ! _svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" > "$STATE/.baseline.roles" 2>/dev/null; then
         rm -f "$STATE/.baseline.roles"
-        printf 'docker-shim: falha ao capturar snapshot de roles; criação abortada\n' >&2
+        printf 'docker-shim: falha ao capturar baseline de roles; criação abortada\n' >&2
         exit 1
       fi
     fi
@@ -376,9 +376,7 @@ case "${1:-}" in
     # roles são liberadas quando o shim fica vazio.
     if _banco_shim_ativo_para ""; then
       rm -f "$STATE/$cname.db" "$STATE/$cname.roles"
-      # Marcar como liberado aqui silencia o `rm` sem estado do mesmo nome (o
-      # trap do contrato repete a limpeza), e as fixtures que o container real
-      # daquele nome criou no cluster nunca saem.
+      _marcar_liberado "$cname"
     else
       if ! cur="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
         printf 'docker-shim: falha ao listar roles atuais; limpeza de roles abortada e estado preservado\n' >&2
