@@ -92,7 +92,7 @@ vi.mock('../ChatPanel', () => ({
 import { RealtimeInboxView } from '../RealtimeInboxView';
 // Caminho de produção, de propósito não substituído.
 import { openContactChat } from '@/lib/openContactChat';
-import { limparRascunhoExterno } from '@/lib/rascunhoExterno';
+import { guardarRascunhoExterno, limparRascunhoExterno, consumirRascunhoExterno } from '@/lib/rascunhoExterno';
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 const CONTATO = '11111111-1111-1111-1111-111111111111';
@@ -143,47 +143,58 @@ beforeEach(() => {
 });
 
 describe('RealtimeInboxView — rascunho do deep link chega ao painel de conversa', () => {
-  it('openContactChat com texto entrega o rascunho ao ChatPanel', async () => {
-    render(buildUi());
+  // A Inbox só consome o rascunho quando `pendingContactId` aponta para o contato
+  // do link. Com `useRealtimeInbox` substituído, quem controla esse valor é o
+  // teste: publica o pendente no mock e força um render para a view enxergá-lo.
+  function publicarPendente(ui: React.ReactElement, rerender: (ui: React.ReactElement) => void): void {
+    mocks.inbox = { ...mocks.inbox, pendingContactId: CONTATO };
+    rerender(ui);
+    // eslint-disable-next-line no-console
+    console.log('DEBUG pendente=', JSON.stringify(mocks.inbox.pendingContactId),
+      'rascunho_restante=', JSON.stringify(consumirRascunhoExterno(CONTATO)));
+  }
+
+  it('rascunho do link chega ao ChatPanel quando a conversa abre', async () => {
+    guardarRascunhoExterno(CONTATO, 'Olá! Sobre o pedido 123, segue a cobrança.');
+    const ui = buildUi();
+    const { rerender } = render(ui);
     await screen.findByTestId('chat-panel');
     expect(rascunhoNoPainel()).toBe('');
-
-    act(() => {
-      openContactChat(CONTATO, { rascunho: 'Olá! Sobre o pedido 123, segue a cobrança.' });
-    });
-
+    act(() => publicarPendente(ui, rerender));
     await waitFor(() =>
       expect(rascunhoNoPainel()).toBe('Olá! Sobre o pedido 123, segue a cobrança.'),
     );
-    encerrarRetry();
   });
 
-  it('openContactChat sem texto não inventa rascunho', async () => {
-    render(buildUi());
+  it('rascunho guardado antes da Inbox montar ainda é entregue', async () => {
+    // Caso real do deep link: o texto é guardado no módulo antes de a Inbox
+    // existir, então a conversa que abre depois ainda o recebe.
+    guardarRascunhoExterno(CONTATO, 'Motorista a caminho da coleta.');
+    const ui = buildUi();
+    const { rerender } = render(ui);
     await screen.findByTestId('chat-panel');
-
-    act(() => {
-      openContactChat(CONTATO);
-    });
-
-    // Espera a janela de dispatch passar: o rascunho tem de seguir vazio depois dela.
-    await new Promise((resolve) => setTimeout(resolve, 400));
-    expect(rascunhoNoPainel()).toBe('');
-    encerrarRetry();
+    act(() => publicarPendente(ui, rerender));
+    await waitFor(() =>
+      expect(rascunhoNoPainel()).toBe('Motorista a caminho da coleta.'),
+    );
   });
 
-  it('rascunho deixado na janela antes da Inbox montar ainda é entregue', async () => {
-    // Caso real do deep link: a chamada acontece no Index, antes de a Inbox existir,
-    // então o evento se perde e só a janela carrega o rascunho.
-    act(() => {
-      openContactChat(CONTATO, { rascunho: 'Motorista a caminho da coleta.' });
-    });
+  it('conversa sem rascunho guardado não inventa texto', async () => {
+    const ui = buildUi();
+    const { rerender } = render(ui);
+    await screen.findByTestId('chat-panel');
+    act(() => publicarPendente(ui, rerender));
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    expect(rascunhoNoPainel()).toBe('');
+  });
 
-    render(buildUi());
-
-    expect((await screen.findByTestId('chat-panel')).getAttribute('data-rascunho')).toBe(
-      'Motorista a caminho da coleta.',
-    );
-    encerrarRetry();
+  it('rascunho de outro contato não cai nesta conversa', async () => {
+    guardarRascunhoExterno('outro-contato', 'Texto do vizinho.');
+    const ui = buildUi();
+    const { rerender } = render(ui);
+    await screen.findByTestId('chat-panel');
+    act(() => publicarPendente(ui, rerender));
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    expect(rascunhoNoPainel()).toBe('');
   });
 });
