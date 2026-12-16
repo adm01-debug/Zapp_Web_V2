@@ -56,10 +56,25 @@ _remover_container_sem_estado() {
     break
   done
   [[ -n "$cname" ]] || return 0
+  # Only a real container removal releases cluster-wide state. `docker rm -f -v N`
+  # from another contract, and its own `cleanup` running twice, must release the
+  # roles once -- but `docker kill N` leaves N alive, so dropping the roles there
+  # makes the next `CREATE ROLE anon` die with `role "anon" already exists`
+  # (run 49694907299: step `Provar guard canonico de gamificacao`, right after
+  # `external-projects-cadastro`'s cleanup killed its container).
+  local force=0
+  for arg in "$@"; do
+    [[ "$arg" == "-f" || "$arg" == "--force" ]] && force=1
+  done
   # Never touch roles on behalf of a container that does not exist (already
   # removed, wrong name). The `if !` matters: the shim runs under the contract's
   # `set -e`, and a bare failing inspect would abort the owner's rm.
   if ! "$DOCKER_REAL" container inspect "$cname" >/dev/null 2>&1; then
+    return 0
+  fi
+  # Without -f, `docker rm` refuses a running container: the owner's output stays
+  # the real error instead of a removal that silently did not happen.
+  if (( ! force )) && [[ "$("$DOCKER_REAL" container inspect -f '{{.State.Running}}' "$cname" 2>/dev/null)" == "true" ]]; then
     return 0
   fi
   local role
