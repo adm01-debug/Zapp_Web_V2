@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
-import { startOfDay, endOfDay, startOfMonth, endOfMonth } from 'date-fns';
+import { startOfDay, endOfDay, startOfMonth, endOfMonth, subDays } from 'date-fns';
 import { goalPeriodRange } from '@/lib/localDay';
 
 /**
@@ -186,6 +186,46 @@ const metaPorPeriodo = (goal_type: string, diario: number, semanal: number, mens
 
 const tresMetas = (alvo: number, is_active: boolean | null = true) =>
   ['messages_sent', 'contacts_handled', 'resolution_rate'].map((g) => meta(g, alvo, is_active));
+
+describe('useGoalsDashboard — AA delta do progresso vs período anterior', () => {
+  const msg = (id: string, d: Date) => ({ id, agent_id: PERFIL, sender: 'agent', created_at: horaAPartirDe(d) });
+
+  it('compara o progresso de hoje com o de ontem, mantendo os alvos atuais', async () => {
+    const hoje = agora();
+    const ontem = subDays(hoje, 1);
+    tabelas({
+      messages: [msg('h1', hoje), msg('h2', hoje), msg('h3', hoje), msg('h4', hoje), msg('o1', ontem), msg('o2', ontem)],
+      goals_configurations: [
+        meta('messages_sent', 4),
+        meta('contacts_handled', 10, false),
+        meta('resolution_rate', 100, false),
+      ],
+    });
+
+    const { result } = await esperarMetas();
+    expect(result.current.overallProgress).toBe(100);
+    await waitFor(() => expect(result.current.overallDelta).not.toBeNull());
+    // 4/4 hoje contra 2/4 ontem: dobrou o progresso (+100%), comparado no mesmo alvo.
+    expect(result.current.overallDelta).toEqual({ pct: 100, previous: 50 });
+  });
+
+  it('sem base no período anterior, não inventa variação percentual', async () => {
+    const hoje = agora();
+    tabelas({
+      messages: [msg('h1', hoje), msg('h2', hoje)],
+      goals_configurations: [
+        meta('messages_sent', 2),
+        meta('contacts_handled', 10, false),
+        meta('resolution_rate', 100, false),
+      ],
+    });
+
+    const { result } = await esperarMetas();
+    expect(result.current.overallProgress).toBe(100);
+    await waitFor(() => expect(h.queries.some((q) => q.table === 'messages' && q.filters.some((f) => f.op === 'lte'))).toBe(true));
+    expect(result.current.overallDelta).toBeNull();
+  });
+});
 
 describe('useGoalsDashboard — funções de cor (limites)', () => {
   it.each([

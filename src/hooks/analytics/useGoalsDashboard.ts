@@ -1,5 +1,8 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState, useMemo, useEffect, useRef } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { subDays, subMonths } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { goalPeriodRange, appDayKey } from '@/lib/localDay';
@@ -147,6 +150,17 @@ export function getProgressBgColor(percentage: number): string {
   return 'bg-destructive';
 }
 
+/** AA — janela imediatamente anterior, do mesmo tamanho (ontem / semana passada / mês passado). */
+export function previousPeriodRange(period: string, from: Date): { from: Date; to: Date } {
+  const to = new Date(from.getTime() - 1);
+  const inicio = period === 'month'
+    ? subMonths(from, 1)
+    : period === 'week'
+      ? subDays(from, 7)
+      : subDays(from, 1);
+  return { from: inicio, to };
+}
+
 export function useGoalsDashboard() {
   const [period, setPeriod] = useState('today');
   const [configDialogOpen, setConfigDialogOpen] = useState(false);
@@ -243,6 +257,23 @@ export function useGoalsDashboard() {
         contarEncerramentosNoPeriodo(profile.id, periodoAnterior.from, periodoAnterior.to),
       ]);
       return { messages: mensagens ?? 0, handled: atendidos, closures: encerramentos };
+  // AA — mesmas três contagens na janela ANTERIOR, para o delta do Progresso Geral.
+  // Comparação é com os alvos ATUAIS: se a meta mudou no meio, o número mostra evolução
+  // real do trabalho, não uma diferença de régua.
+  const prevRange = useMemo(() => previousPeriodRange(period, dateRange.from), [period, dateRange]);
+  const { data: previousCounts } = useQuery({
+    queryKey: ['goals-previous', period, profile?.id],
+    queryFn: async () => {
+      if (!profile?.id) return null;
+      const [messages, handled, closures] = await Promise.all([
+        supabase.from('messages').select('id', { count: 'exact', head: true })
+          .eq('agent_id', profile.id).eq('sender', 'agent')
+          .gte('created_at', prevRange.from.toISOString()).lte('created_at', prevRange.to.toISOString())
+          .then(({ count, error }) => { if (error) throw error; return count ?? 0; }),
+        contarAtendidosNoPeriodo(profile.id, prevRange.from, prevRange.to),
+        contarEncerramentosNoPeriodo(profile.id, prevRange.from, prevRange.to),
+      ]);
+      return { messages, handled, closures };
     },
     enabled: !!profile?.id,
   });
@@ -340,6 +371,26 @@ export function useGoalsDashboard() {
     () => goals.filter(g => Number.isFinite(g.target) && g.target > 0 && g.current >= g.target).length,
     [goals],
   );
+
+  // AA — variação do Progresso Geral contra a janela anterior. `null` enquanto não há
+  // base de comparação (período anterior zerado): melhor "sem dado" do que "+∞%" inventado.
+  const overallDelta = useMemo(() => {
+    if (!previousCounts) return null;
+    const prevResolution = taxaDeResolucao(previousCounts.closures, previousCounts.handled);
+    const prevCurrent: Record<string, number | null> = {
+      'messages-sent': previousCounts.messages,
+      'contacts-handled': previousCounts.handled,
+      'resolution-rate': prevResolution,
+    };
+    const active = goals.filter(g => g.hasData !== false && Number.isFinite(g.target) && g.target > 0);
+    const prevActive = active.filter(g => prevCurrent[g.id] != null);
+    if (prevActive.length === 0) return null;
+    const prevProgress = Math.round(
+      prevActive.reduce((acc, g) => acc + Math.min((Math.max(0, prevCurrent[g.id] as number) / g.target) * 100, 100), 0) / prevActive.length,
+    );
+    if (prevProgress <= 0) return null;
+    return { pct: Math.round(((overallProgress - prevProgress) / prevProgress) * 100), previous: prevProgress };
+  }, [goals, previousCounts, overallProgress]);
   // Inclui o perfil: as contagens só habilitam depois dele, então sem isto a tela mostraria 0% antes dos dados.
   const isLoading = loadingProfile || loadingMessages || loadingContacts || loadingClosures;
 
@@ -373,5 +424,6 @@ export function useGoalsDashboard() {
     showCelebration, setShowCelebration, celebrationData,
     goals, overallProgress, completedGoals, isLoading, dateRange,
     progressoAnterior, rotuloAnterior: rotuloPeriodoAnterior(period), atualizar,
+    goals, overallProgress, overallDelta, completedGoals, isLoading, dateRange,
   };
 }
