@@ -85,6 +85,11 @@ verify_jwt = false
 [functions.send-scheduled-report]
 verify_jwt = false
 
+# T72: quem chama e o N8N, com a service_role no Authorization. A funcao confere o token
+# por conta propria, entao o gate de JWT do gateway fica desligado aqui de proposito.
+[functions.sync-call-records]
+verify_jwt = false
+
 # T73: entrega audio de cliente. Exige JWT (padrao) e a RLS decide quem enxerga a chamada.
 [functions.get-call-recording]
 verify_jwt = true
@@ -130,25 +135,10 @@ verify_jwt = false
 [functions.cliente-respondeu-despachar]
 verify_jwt = false
 
-# Recebedor de eventos do kit promo-tarefas que APLICA o evento (tarefas_processar_evento:
-# colaborador.*, calendario.feriado.*, regras de tarefa). Caller e o despachante de outro
-# SISTEMA (DP V3...), que so manda a assinatura HMAC (x-webhook-signature + x-timestamp),
-# sem JWT: com verify_jwt = true o gateway devolvia 401 antes de a funcao conferir a assinatura.
-# Segredo: PROMO_TAREFAS_WEBHOOK_SECRETS. Sem segredo a edge e fail-closed e nao grava nada.
-[functions.tarefas-inbox]
-verify_jwt = false
 
-# Varredura de antivirus do anexo antes de subir ao bucket (E019). Quem chama e o
-# atendente logado: exige JWT. Segredos: CLAMAV_SCAN_URL e CLAMAV_SCAN_AUTH. Sem eles a edge
-# libera com aviso (nao bloqueia o atendimento por falta de configuracao).
-[functions.file-security-scanner]
-verify_jwt = true
-
-# Leitura/mudanca das tarefas por outro SISTEMA (ex.: "Minhas tarefas" do Zapp), sempre
-# por POST assinado. Mesmo desenho da tarefas-inbox: a autenticacao e a assinatura HMAC
-# (PROMO_TAREFAS_WEBHOOK_SECRETS, fail-closed). Com verify_jwt = true o gateway devolvia
-# 401 com "access-control-allow-origin: *" antes de a funcao conferir a assinatura, e o
-# smoke tratava a edge como reprovada em todo deploy. O texto antigo ("quem chama e o
-# usuario logado") descrevia um chamador que nunca existiu: nenhuma tela chama a edge.
-[functions.tarefas-api]
+# Recado interno entre sistemas (Zapp -> Evolution) sem acoplar o remetente ao
+# canal. Auth interna por header `x-zapp-notify-secret` comparado em tempo
+# constante com `ZAPP_NOTIFY_SECRET`; verify_jwt=false porque quem chama e outro
+# backend, nao um usuario logado. Sem o header certo responde 401.
+[functions.zapp-notify]
 verify_jwt = false
