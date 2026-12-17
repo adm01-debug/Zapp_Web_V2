@@ -1,7 +1,6 @@
 import { useState, useCallback } from 'react';
 import { supabase, SUPABASE_URL } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/ui/use-toast';
-import { parseSupabaseStorageObjectUrl } from '@/lib/storage_object_reference';
 import { queryClient } from '@/lib/queryClient';
 
 export interface Article {
@@ -50,18 +49,6 @@ function invalidarBuscaDaBase() {
 /** Validade da URL assinada gravada no upload (1 dia). */
 const KB_SIGNED_URL_TTL_SECONDS = 60 * 60 * 24;
 
-/**
- * Origem do Storage deste projeto — lista de PERMITIDOS. Sem ela, uma referência
- * de outro host não vira uma remoção de objeto por engano.
- */
-function kbStorageAllowedOrigins(): string[] {
-  try {
-    return [new URL(SUPABASE_URL).origin];
-  } catch {
-    return [];
-  }
-}
-
 export function useKnowledgeBase() {
   const [articles, setArticles] = useState<Article[]>([]);
   const [files, setFiles] = useState<KBFile[]>([]);
@@ -76,8 +63,10 @@ export function useKnowledgeBase() {
     setError(null);
     try {
       const [articlesRes, filesRes] = await Promise.all([
-        supabase.from('knowledge_base_articles').select('*').order('updated_at', { ascending: false }),
-        supabase.from('knowledge_base_files').select('*').order('created_at', { ascending: false }),
+        // Audit ZAPP-16: artigo/arquivo excluído vira arquivado (`deleted_at`);
+        // as listas só mostram o que está ativo.
+        supabase.from('knowledge_base_articles').select('*').is('deleted_at', null).order('updated_at', { ascending: false }),
+        supabase.from('knowledge_base_files').select('*').is('deleted_at', null).order('created_at', { ascending: false }),
       ]);
       if (articlesRes.data) setArticles(articlesRes.data.map((a) => ({ ...a, tags: a.tags || [] })) as Article[]);
       if (filesRes.data) setFiles(filesRes.data as KBFile[]);
@@ -107,9 +96,18 @@ export function useKnowledgeBase() {
   const deleteArticle = useCallback(async (id: string) => {
     // R2-API-053: o DELETE era descartado e a remoção era anunciada mesmo com error.
     // O sucesso só sai depois do aceite da persistência.
-    const { error } = await supabase.from('knowledge_base_articles').delete().eq('id', id);
-    if (error) {
-      toast({ title: 'Erro ao remover artigo', description: error.message, variant: 'destructive' });
+    // Audit ZAPP-16: nada é apagado. O artigo é arquivado (`deleted_at` +
+    // `deleted_by`) e sai das listas e da busca da IA; o conteúdo fica para
+    // auditoria. `.select('id')` confere as linhas atingidas: RLS/trigger que
+    // barrem o UPDATE devolvem zero linhas, que não é sucesso.
+    const { data: arquivadas, error } = await supabase
+      .from('knowledge_base_articles')
+      .update({ deleted_at: new Date().toISOString(), deleted_by: (await supabase.auth.getUser()).data.user?.id ?? null })
+      .eq('id', id)
+      .is('deleted_at', null)
+      .select('id');
+    if (error || !arquivadas || arquivadas.length === 0) {
+      toast({ title: 'Erro ao remover artigo', description: error?.message ?? 'A exclusão foi barrada: o artigo pode já estar arquivado.', variant: 'destructive' });
       return false;
     }
     toast({ title: 'Artigo removido' });
@@ -159,69 +157,56 @@ export function useKnowledgeBase() {
   }, [fetchData]);
 
   const deleteFile = useCallback(async (id: string): Promise<boolean> => {
-    // A linha guarda o objeto no Storage (`file_url`); sem ela não há o que remover.
+    // Audit ZAPP-16: excluir é ARQUIVAR. A linha vira `deleted_at`/`deleted_by`
+    // e sai das listas; o objeto no Storage fica (nada é removido do bucket).
+    // IA-090 preservado: revogar a FONTE revoga o artigo que o `ai-kb-ingest`
+    // publicou a partir dela — aqui o artigo é arquivado, não apagado, então a
+    // FK em cascade nunca chega a agir.
     const { data: row, error: readError } = await supabase
       .from('knowledge_base_files')
-      .select('id, file_url, article_id')
+      .select('id, article_id')
       .eq('id', id)
+      .is('deleted_at', null)
       .maybeSingle();
     if (readError || !row) {
       toast({ title: 'Erro ao excluir arquivo', description: readError?.message ?? 'Arquivo não encontrado.', variant: 'destructive' });
       return false;
     }
 
-    // IA-090: revogar a FONTE revoga o artigo que o `ai-kb-ingest` publicou a
-    // partir dela. A FK `knowledge_base_files.article_id → knowledge_base_articles`
-    // tem ON DELETE CASCADE: excluir o artigo leva a linha do arquivo junto. Sem
-    // artigo vinculado, exclui só a linha do arquivo, como antes.
-    // A RLS decide quem pode excluir (admin/supervisor). `.select('id')` confere
-    // as linhas atingidas: DELETE barrado pela RLS não dá erro, devolve zero
-    // linhas — e zero linhas não é sucesso (senão o objeto seria removido de um
-    // arquivo que continua na base).
-    const { data: removidas, error: deleteError } = row.article_id
-      ? await supabase
-        .from('knowledge_base_articles')
-        .delete()
-        .eq('id', row.article_id)
-        .select('id')
-      : await supabase
-        .from('knowledge_base_files')
-        .delete()
-        .eq('id', id)
-        .select('id');
-    if (deleteError || !removidas || removidas.length === 0) {
+    const carimbo = { deleted_at: new Date().toISOString(), deleted_by: (await supabase.auth.getUser()).data.user?.id ?? null };
+    const { data: arquivados, error: deleteError } = await supabase
+      .from('knowledge_base_files')
+      .update(carimbo)
+      .eq('id', id)
+      .is('deleted_at', null)
+      .select('id');
+    if (deleteError || !arquivados || arquivados.length === 0) {
       toast({ title: 'Erro ao excluir arquivo', description: deleteError?.message ?? 'Nada foi excluído — verifique a permissão.', variant: 'destructive' });
       return false;
     }
+    if (row.article_id) {
+      // O artigo gerado pelo documento acompanha o arquivo; falha aqui não desfaz
+      // o arquivamento do arquivo, mas é anunciada em vez de escondida.
+      // `.select('id')` confere as linhas atingidas: trigger/RLS que barre o UPDATE
+      // devolve `error` nulo com zero linhas — sem a conferência a falha passava
+      // como sucesso.
+      const { data: artigosArquivados, error: artigoError } = await supabase
+        .from('knowledge_base_articles')
+        .update(carimbo)
+        .eq('id', row.article_id)
+        .is('deleted_at', null)
+        .select('id');
+      if (artigoError || !artigosArquivados || artigosArquivados.length === 0) {
+        toast({
+          title: 'Arquivo excluído, mas o artigo vinculado não foi arquivado',
+          description: artigoError?.message ?? 'Nenhum artigo foi arquivado: verifique a permissão.',
+          variant: 'destructive',
+        });
+      }
+    }
     invalidarBuscaDaBase();
-
-    // Lista de PERMITIDOS: só o bucket/origem desta base. Referência estranha não
-    // vira remoção de objeto.
-    const reference = parseSupabaseStorageObjectUrl(
-      row.file_url ?? '',
-      [KB_STORAGE_BUCKET],
-      kbStorageAllowedOrigins()
-    );
-    if (!reference) {
-      fetchData();
-      toast({
-        title: 'Arquivo removido da base, mas o objeto não foi localizado para exclusão no Storage.',
-        variant: 'destructive',
-      });
-      return true;
-    }
-
-    const { error: removeError } = await supabase.storage.from(reference.bucket).remove([reference.path]);
     fetchData();
-    if (removeError) {
-      toast({
-        title: 'Arquivo removido da base, mas o objeto não pôde ser excluído do Storage.',
-        description: removeError.message,
-        variant: 'destructive',
-      });
-      return true;
-    }
-    toast({ title: 'Arquivo removido' });
+    toast({ title: 'Arquivo removido', description: 'O documento fica guardado no Storage para auditoria.' });
     return true;
   }, [fetchData]);
 
