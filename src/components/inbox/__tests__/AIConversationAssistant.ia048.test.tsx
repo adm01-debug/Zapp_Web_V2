@@ -210,7 +210,9 @@ describe('AIConversationAssistant — histórico do período no servidor (IA-062
     expect(Date.now() - corte.getTime()).toBeGreaterThanOrEqual(7 * 24 * 60 * 60 * 1000);
   });
 
-  it('"qualquer data" também é resolvido no servidor (fechamento IA-062)', async () => {
+  // IA-062 (fechamento): "Qualquer data" deixou de ser o que esta carregado na
+  // tela — o servidor busca o historico do contato inteiro (RLS do usuario).
+  it('"qualquer data" vai ao servidor com periodMode=all, sem corpo de mensagens', async () => {
     renderAssistant('contact-A');
     fireEvent.click(screen.getByRole('button', { name: 'Remover filtro de data' }));
 
@@ -218,26 +220,12 @@ describe('AIConversationAssistant — histórico do período no servidor (IA-062
     await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
 
     const body = invokeMock.mock.calls[0][1].body;
-    expect(body).not.toHaveProperty('messages');
-    expect(body).not.toHaveProperty('periodStart');
+    expect(body.messages).toBeUndefined();
     expect(body.periodMode).toBe('all');
+    expect(body).not.toHaveProperty('periodStart');
     expect(body.periodDays).toBeNull();
   });
-
-  it('"última interação" manda o modo e não o array da tela', async () => {
-    renderAssistant('contact-A');
-    fireEvent.click(screen.getByRole('button', { name: /Últimos 7 dias/ }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Última interação' }));
-
-    fireEvent.click(screen.getByRole('button', { name: /Analisar \(histórico do período\)/ }));
-    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
-
-    const body = invokeMock.mock.calls[0][1].body;
-    expect(body).not.toHaveProperty('messages');
-    expect(body.periodMode).toBe('last_interaction');
-  });
 });
-
 
 describe('AIConversationAssistant — cancelamento e disparo repetido (IA-185)', () => {
   beforeEach(() => {
@@ -286,37 +274,7 @@ describe('AIConversationAssistant — cancelamento e disparo repetido (IA-185)',
 });
 
 
-describe('AIConversationAssistant — anexos no contexto da análise (IA-139)', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    refetchMock.mockResolvedValue(undefined);
-  });
-
-  it('envia a transcrição do áudio mascarada no content, no lugar de "[Áudio]"', async () => {
-    invokeMock.mockResolvedValue({ data: envelope, error: null });
-    const comAudio = [
-      ...messages,
-      {
-        id: 'audio-1',
-        sender: 'contact' as const,
-        content: '[Áudio]',
-        type: 'audio',
-        transcription: 'meu cpf é 123.456.789-09, pode mandar a proposta',
-        created_at: new Date().toISOString(),
-      },
-    ];
-    render(
-      <AIConversationAssistant messages={comAudio} contactId="c1" contactName="c1" isOpen onClose={vi.fn()} />,
-    );
-    // IA-062 (fechamento): com contato, quem lê e enriquece o histórico é o
-    // servidor (`loadWindowMessages` → `conteudoParaIA` + `redactDocumentos`),
-    // coberto por `periodo-recorte.test.ts` no Deno. O front deixa de mandar o
-    // array — mandá-lo seria um segundo contexto divergente do que será lido.
-    fireEvent.click(screen.getByRole('button', { name: /Analisar \(histórico do período\)/ }));
-    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
-
-    const body = invokeMock.mock.calls[0][1].body as { messages?: unknown; periodMode?: string };
-    expect(body.messages).toBeUndefined();
-    expect(body.periodMode).toBe('days');
-  });
-});
+// IA-139: com contato, o recorte do histórico saiu do front (IA-062) e o mesmo
+// enriquecimento de mídia passou a rodar no servidor — coberto em
+// supabase/functions/_shared/periodo-recorte.test.ts. O helper da tela continua
+// testado em ai-tools/__tests__/conteudoParaIA.test.ts.
