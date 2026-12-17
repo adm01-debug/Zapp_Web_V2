@@ -3,6 +3,7 @@ import { Conversation, Message, InteractiveMessage, InteractiveButton, LocationM
 import { ExternalProductCatalog } from '@/components/catalog/ExternalProductCatalog';
 import type { ForwardCallback } from '@/hooks/chat/useForwardMessage';
 import type { TransferTargetType } from '../TransferDialog';
+import type { DialogKey, DialogState } from './dialogKeys';
 
 const TransferDialog = lazy(() => import('../TransferDialog').then(m => ({ default: m.TransferDialog })));
 const ScheduleMessageDialog = lazy(() => import('../ScheduleMessageDialog').then(m => ({ default: m.ScheduleMessageDialog })));
@@ -13,12 +14,6 @@ const LocationPicker = lazy(() => import('../LocationPicker').then(m => ({ defau
 const CloseConversationDialog = lazy(() => import('../CloseConversationDialog').then(m => ({ default: m.CloseConversationDialog })));
 const RealtimeTranscription = lazy(() => import('../RealtimeTranscription').then(m => ({ default: m.RealtimeTranscription })));
 
-type DialogKey = 'quickReplies' | 'slashCommands' | 'transferDialog' | 'scheduleDialog' |
-  'callDialog' | 'globalSearch' | 'chatSearch' | 'interactiveBuilder' | 'forwardDialog' |
-  'locationPicker' | 'aiAssistant' | 'catalogDirect' | 'whisper' | 'templatesWithVars' |
-  'realtimeTranscription' | 'closeDialog';
-
-type DialogState = Record<DialogKey, boolean>;
 
 interface ChatDialogsProps {
   dialogs: DialogState;
