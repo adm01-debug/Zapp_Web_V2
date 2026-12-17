@@ -5,15 +5,14 @@ import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import { TeamConversation } from '@/hooks/team-chat/teamChatTypes';
+import { TeamConversation, TeamMember } from '@/hooks/team-chat/teamChatTypes';
 import { useActiveDepartments, ActiveDepartment } from '@/hooks/team-chat/useActiveDepartments';
+import { useAgentPresenceMap, type PresenceStatus } from '@/hooks/crm/useAgentPresence';
 import { DepartmentManagementDialog } from './DepartmentManagementDialog';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useAgentPresenceMap } from '@/hooks/crm/useAgentPresence';
-import { PRESENCE_UI, presenceOf } from './teamPresence';
 
 // Mesmo padrão de carregamento da lista do Inbox (ConversationListSidebar).
 const SKELETON_WIDTHS = [
@@ -21,6 +20,26 @@ const SKELETON_WIDTHS = [
   { name: 91, msg: 80 }, { name: 65, msg: 48 }, { name: 78, msg: 65 },
   { name: 88, msg: 73 },
 ];
+
+/** F73/TC66 — rótulo acessível da bolinha de presença. */
+const PRESENCA_LABEL: Record<PresenceStatus, string> = {
+  online: 'Online',
+  away: 'Ausente',
+  offline: 'Offline',
+};
+
+/**
+ * F73/TC66 — em conversa direta a bolinha é do outro participante. Compara
+ * por auth id (TeamConversationList) e por profile id (TeamChatPanel).
+ */
+function presenceDoOutro(conv: TeamConversation, currentUserId?: string): string | null {
+  if (conv.type !== 'direct' || !currentUserId || !conv.members?.length) return null;
+  const ehEu = (m: TeamMember) =>
+    m.profile_id === currentUserId || m.profile?.id === currentUserId || m.profile?.user_id === currentUserId;
+  if (!conv.members.some(ehEu)) return null;
+  const outro = conv.members.find((m) => !ehEu(m));
+  return outro?.profile?.user_id ?? null;
+}
 
 type FilterType = 'all' | 'direct' | 'group' | 'department' | 'archived';
 
@@ -59,7 +78,6 @@ export function TeamConversationList({
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
 
   const { data: departments = [] } = useActiveDepartments(activeFilter === 'department' || !!managingDept);
-  // F73/TC66: presença real de `agent_presence` (chave = auth user id), não `is_active`.
   const presenceMap = useAgentPresenceMap();
 
   const filtered = (() => {
@@ -176,15 +194,9 @@ export function TeamConversationList({
             const dept = conv.department_id
               ? departments.find(d => d.id === conv.department_id)
               : undefined;
-            // Numa conversa direta a presença é do outro participante.
-            // `currentUserId` chega ora como profile id (TeamChatPanel), ora como auth
-            // user id (TeamChatView): exclui o próprio membro pelos dois identificadores.
-            const outroMembro = conv.type === 'direct'
-              ? conv.members?.find(m => m.profile_id !== currentUserId && m.profile?.user_id !== currentUserId)
-              : undefined;
-            const presencaOutro = conv.type === 'direct'
-              ? presenceOf(presenceMap, outroMembro?.profile?.user_id ?? null)
-              : null;
+            const outroUserId = presenceDoOutro(conv, currentUserId);
+            const presenca = outroUserId ? presenceMap[outroUserId] : undefined;
+            const presencaVisivel = presenca === 'online' || presenca === 'away';
 
             return (
               <div
@@ -217,15 +229,18 @@ export function TeamConversationList({
                       }
                     </AvatarFallback>
                   </Avatar>
-                  {presencaOutro && PRESENCE_UI[presencaOutro].dot && (
-                    <span
-                      data-testid="presence-dot"
-                      aria-hidden="true"
-                      className={cn(
-                        'absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-card',
-                        PRESENCE_UI[presencaOutro].dot,
-                      )}
-                    />
+                  {presencaVisivel && (
+                    <span className="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
+                      <span
+                        data-testid="presence-dot"
+                        aria-hidden="true"
+                        className={cn(
+                          'h-2.5 w-2.5 rounded-full ring-2 ring-background',
+                          presenca === 'online' ? 'bg-success' : 'bg-warning',
+                        )}
+                      />
+                      <span className="sr-only">{PRESENCA_LABEL[presenca]}</span>
+                    </span>
                   )}
                 </div>
 
@@ -235,9 +250,6 @@ export function TeamConversationList({
                       {conv.name ?? (conv.type === 'direct' ? 'Conversa direta' : 'Grupo')}
                     </span>
                     <div className="flex items-center gap-1 shrink-0">
-                      {presencaOutro && (
-                        <span className="sr-only">{PRESENCE_UI[presencaOutro].label}</span>
-                      )}
                       {conv.pinned_by_me && <Pin className="w-3 h-3 text-muted-foreground" aria-label="Fixada" />}
                       {conv.last_message && (
                         <span className="text-xs text-muted-foreground tabular-nums">
