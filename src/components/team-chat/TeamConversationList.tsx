@@ -310,7 +310,7 @@ export function TeamConversationList({
           onOpenChange={open => { if (!open) setManagingDept(null); }}
           department={managingDept}
           currentUserName={currentUserName ?? ''}
-          isAdmin={!!canManageDepartments}
+          isAdmin={typeof canManageDepartments === 'function' ? canManageDepartments(managingDept.id) : !!canManageDepartments}
         />
       )}
 
