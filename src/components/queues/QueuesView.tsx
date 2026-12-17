@@ -28,6 +28,7 @@ import { QueueAlertsDisplay } from './QueueAlertsDisplay';
 import { useQueueAlertDismissals, alertaDispensado, chaveDoAlerta } from '@/hooks/queues/useQueueAlertDismissals';
 import { QueueCard } from './QueueCard';
 import { useInboxWaitSummary } from '@/hooks/queues/useInboxWaitSummary';
+import { useQueueAlertDismissals } from '@/hooks/queues/useQueueAlertDismissals';
 
 /**
  * Texto do alerta por métrica. O valor é sempre o que a RPC mediu (`waiting_contacts`,
@@ -95,9 +96,7 @@ export function QueuesView() {
           queueName: metric.queue_name || queue.name,
           queueColor: queue.color,
           message: queueAlertMessage(def, value, target),
-          severity: def.direction === 'max'
-            ? (band >= 100 ? 'critical' : 'warning')
-            : (band <= 25 ? 'critical' : 'warning'),
+          severity,
           currentValue: value,
           threshold: target,
         });
@@ -140,7 +139,7 @@ export function QueuesView() {
         }
       />
 
-      {alerts.length > 0 && (
+      {(alerts.length > 0 || totalSilenciado > 0) && (
         <div className="space-y-2">
           <h2 className="text-sm font-medium text-muted-foreground flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Alertas Ativos ({alerts.length})</h2>
           <QueueAlertsDisplay alerts={alerts} onDismiss={(a) => { void dispensarAlerta(a); }} onNavigate={(queueId) => navigate(`/queue/${queueId}`)} />
