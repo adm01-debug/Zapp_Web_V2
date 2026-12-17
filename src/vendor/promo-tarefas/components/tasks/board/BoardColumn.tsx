@@ -8,21 +8,18 @@ import { QuickAdd }             from '../shared/QuickAdd';
 import type { WorkItem, WorkItemStatus } from '../../../hooks/tasks/workItem.types';
 import type { WorkItemInput }   from '../../../hooks/tasks/useMyWorkItems';
 import { WIP_LIMITS, KANBAN_COLUMNS } from '../../../hooks/tasks/workItem.types';
-import type { ColunaConfig } from '../../../hooks/tasks/colunasPorTime';
 import { splitDoneByRecency }   from '../../../hooks/tasks/workItemAggregates';
 import { formatWorkItemDate }   from '../../../hooks/tasks/workItemFormat';
 import type { WorkItemCardActions } from '../shared/cardActions';
 import { usePressaoLonga } from '../shared/pointerMedia';
 
 interface Props extends WorkItemCardActions {
-  /** A-02: a coluna do quadro (do time, ou a padrão — `coluna.id === coluna.status`
-   *  enquanto o time não tem colunas próprias, mesmo rótulo/limite de sempre). */
-  coluna: ColunaConfig;
+  status: WorkItemStatus;
   items: WorkItem[];
   isLoading: boolean;
   doingCount: number;
-  /** Etapa 52 (B8): coluna de origem do arrasto em curso (null = nenhuma). */
-  dragSourceColunaId: string | null;
+  /** Etapa 52 (B8): coluna de origem do arrasto em curso (null = nenhum). */
+  dragSourceStatus: WorkItemStatus | null;
   /** Etapa 81: ponteiro grosso desliga o arrasto — quem move é o `MoveToMenu`. */
   dragDisabled?: boolean;
   /** Etapa 094: pressão longa compartilhada pelo trilho; ao armar, todos os alvos aceitam drop. */
@@ -36,16 +33,11 @@ interface Props extends WorkItemCardActions {
 }
 
 export function BoardColumn({
-  coluna, items, isLoading, doingCount, dragSourceColunaId, dragDisabled = false, pressaoArrasto, shake = false, onOpen, onMoveTo, onDelete, onCreate,
+  status, items, isLoading, doingCount, dragSourceStatus, dragDisabled = false, pressaoArrasto, shake = false, onOpen, onMoveTo, onDelete, onCreate,
   onOpenContact, onRequestWaitingReason, onComplete, onReopen, onSnooze, onClearReminder, onOpenReminder,
 }: Props) {
-  const status = coluna.status;
-  // Subtítulo e política continuam vindo do significado do STATUS (KANBAN_COLUMNS);
-  // o rótulo é o da coluna (igual ao de sempre nas 5 padrão, o nome do time nas suas).
-  const padrao = KANBAN_COLUMNS.find(c => c.status === status);
-  const col   = { label: coluna.nome, subtitle: padrao?.subtitle ?? '', policy: padrao?.policy ?? '' };
-  // A coluna com teto próprio (A-02) usa o seu; sem um, vale o teto global do status (de sempre).
-  const limit = coluna.limite_cartoes != null ? { hard: coluna.limite_cartoes, soft: null } : WIP_LIMITS[status];
+  const col   = KANBAN_COLUMNS.find(c => c.status === status)!;
+  const limit = WIP_LIMITS[status];
   const hardFull  = limit.hard != null && doingCount >= limit.hard;
   const softOver  = limit.soft != null && items.length > limit.soft;
   // Etapa 082: o segmento visível nunca passa do teto — quem estourou o limite
@@ -61,11 +53,11 @@ export function BoardColumn({
   // (reorganizar dentro de "Fazendo" com 3/3), e recusa o que vem de fora.
   // Etapa 094: depois da pressão longa no toque, a coluna volta a aceitar a
   // soltura; antes `dragDisabled` mantinha o Droppable desligado até o fim.
-  const isDropDisabled = arrastoBloqueado || (hardFull && dragSourceColunaId !== coluna.id);
+  const isDropDisabled = arrastoBloqueado || (hardFull && dragSourceStatus !== status);
 
   // Etapa 096: com um arrasto em curso, a coluna Aguardando se realça em âmbar —
   // no toque isso só começa depois da pressão longa armar o arrasto.
-  const realceEspera = (!dragDisabled || pressao.armado) && dragSourceColunaId != null && status === 'waiting';
+  const realceEspera = (!dragDisabled || pressao.armado) && dragSourceStatus != null && status === 'waiting';
   // Etapa 095: a dica do alvo mostra a contagem do destino DEPOIS do drop (com o
   // teto do limite duro, nunca "4 de 3").
   const dicaSolta = limit.hard != null
@@ -98,7 +90,6 @@ export function BoardColumn({
     //     não caberia em 1280 com a sidebar aberta: 5 faixas dão ~180px cada).
     <div
       data-board-column={status}
-      data-coluna-id={coluna.id}
       {...(realceEspera ? { 'data-testid': 'board-waiting-emphasis' } : {})}
       className={[
         'flex flex-col min-w-0 md:min-w-[200px] xl:min-w-0 h-full min-h-0 rounded-[14px] border bg-card overflow-hidden',
@@ -179,7 +170,7 @@ export function BoardColumn({
       {!colapsada && (<>
 
       {/* cards */}
-      <Droppable droppableId={coluna.id} isDropDisabled={isDropDisabled}>
+      <Droppable droppableId={status} isDropDisabled={isDropDisabled}>
         {(provided, snapshot) => (
           <div
             ref={provided.innerRef}
