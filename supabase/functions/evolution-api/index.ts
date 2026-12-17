@@ -1571,6 +1571,21 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       return await proxy(`/chat/markChatUnread/${instance}`, 'POST', { chat: key.remoteJid, lastMessage: { key } });
     }
     if (action === 'archive-chat') return await proxy(`/message/archiveChat/${instance}`, 'POST', { lastMessage: body.lastMessage, chat: body.chat, archive: body.archive ?? true });
+    // GO-10 (chat controller): fixar/silenciar chat s? existem na Evolution GO
+    // (GO_GAPS ?"exclusivos GO": /chat/pin,unpin,mute,unmute). O tradutor leva
+    // /chat/pinChat|pin ? /chat/pin e assim por diante. Na v2 n?o h? endpoint:
+    // notSupported expl?cito em vez do 404 que alimenta o circuit breaker.
+    if (action === 'pin-chat' || action === 'unpin-chat' || action === 'mute-chat' || action === 'unmute-chat') {
+      if (!isGoFlavor) return goActionNotSupported(action, corsHeaders);
+      const chat = body.chat ?? (body.key as { remoteJid?: string } | undefined)?.remoteJid ?? body.number;
+      if (!chat) {
+        return new Response(JSON.stringify({ error: true, message: `${action} requer chat/number` }), {
+          status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      const route = ({ 'pin-chat': 'pinChat', 'unpin-chat': 'unpinChat', 'mute-chat': 'muteChat', 'unmute-chat': 'unmuteChat' } as const)[action];
+      return await proxy(`/chat/${route}/${instance}`, 'POST', { chat, duration: body.duration });
+    }
     if (action === 'delete-message') return await proxy(`/message/delete/${instance}`, 'DELETE', { id: body.id, remoteJid: body.remoteJid, fromMe: body.fromMe });
     if (action === 'update-message') return await proxy(`/message/update/${instance}`, 'PUT', { number: body.number, key: body.key, text: body.text });
 
