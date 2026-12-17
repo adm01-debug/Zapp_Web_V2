@@ -25,6 +25,7 @@ import { useProductRecommendation } from '@/hooks/copilot/useProductRecommendati
 import { useFirstResponseScript } from '@/hooks/copilot/useFirstResponseScript';
 import { useFollowUpTiming } from '@/hooks/copilot/useFollowUpTiming';
 import { useFollowUpContent } from '@/hooks/copilot/useFollowUpContent';
+import { useBriefingComercial } from '@/hooks/copilot/useBriefingComercial';
 
 import { ObjectionHandlerCard } from './ObjectionHandlerCard';
 import { DiscountGuardrailBanner } from './DiscountGuardrailBanner';
@@ -35,6 +36,7 @@ import { LeadThermometerBadge } from './LeadThermometerBadge';
 import { PurchaseSignalAlert } from './PurchaseSignalAlert';
 import { CoachingTipBanner } from './CoachingTipBanner';
 import { ProductRecommendationCard } from './ProductRecommendationCard';
+import { BriefingComercialCard } from './BriefingComercialCard';
 
 import { useCallback, useState } from 'react';
 import { ShieldAlert, Shield, Zap, AlertTriangle, MessageCircle, Clock } from 'lucide-react';
@@ -126,6 +128,15 @@ export function RadarPhase8to15Panel({
       context: clientName || undefined,
     });
   }, [clientName, lastClientMessage, produto]);
+  // IA-151 — briefing comercial extraído da conversa. Mesmo desenho sob demanda
+  // do CV-105: cada clique é uma chamada de edge paga.
+  const briefing = useBriefingComercial();
+  const pedirBriefing = useCallback(() => {
+    if (!lastClientMessage) return;
+    void briefing.gerar({
+      messages: [{ content: lastClientMessage, sender: 'contact' }],
+    });
+  }, [briefing, lastClientMessage]);
 
   // CV-105 e o termometro so dependem de haver mensagem do cliente. Antes, o
   // portao abaixo escondia o painel inteiro quando nenhum card de REGRA tinha
@@ -272,6 +283,19 @@ export function RadarPhase8to15Panel({
           error={produto.error}
           onRecommend={pedirRecomendacao}
           onUseSuggestion={onInsertText}
+        />
+      )}
+
+      {/* IA-151 — briefing comercial extraído por IA (sob demanda) */}
+      {lastClientMessage && (
+        <BriefingComercialCard
+          finalidade={briefing.finalidade}
+          publico={briefing.publico}
+          quantidade={briefing.quantidade}
+          orcamento={briefing.orcamento}
+          isLoading={briefing.isLoading}
+          error={briefing.error}
+          onGerar={pedirBriefing}
         />
       )}
 
