@@ -54,3 +54,15 @@ body {
   ::view-transition-old(root),
   ::view-transition-new(root) { animation-duration: 0.01ms !important; }
 }
+
+/*
+ * SEC-SAIDAS_DE_INFORMACAO-11: a impressão (Ctrl+P / "Salvar como PDF") tem de estar
+ * fechada SEMPRE, não só enquanto a proteção de tela está ligada. Antes o bloqueio era
+ * injetado pelo hook `useScreenProtection` e sumia no unmount (e o toggle do próprio
+ * usuário o desligava), então imprimir a conversa inteira era só abrir o diálogo do
+ * navegador. `@media print` vale para a impressão em qualquer aba, com ou sem o hook.
+ * Nenhuma tela do app imprime; o modo de impressão não tem o que mostrar.
+ */
+@media print {
+  html, body { display: none !important; }
+}
