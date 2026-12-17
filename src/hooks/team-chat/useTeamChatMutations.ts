@@ -58,17 +58,12 @@ export function useDeleteTeamMessage() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ messageId, conversationId }: { messageId: string; conversationId: string }) => {
-      // ZAPP-21: mensagem do chat interno nunca e apagada de verdade. A RPC marca
-      // `deleted_at`/`deleted_by`, congela o conteudo para auditoria e a pagina passa a
-      // devolver "Mensagem apagada", sem midia.
-      const { error } = await supabase.rpc('soft_delete_team_message', { p_message_id: messageId });
+      const { error } = await supabase.from('team_messages').delete().eq('id', messageId);
       if (error) throw error;
       return { conversationId };
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: queryKeys.messages(data.conversationId) });
-      // O `inbox` do chat interno (a raiz e `inbox()`) carrega `get_team_inbox` e as
-      // previas: e ele que muda quando a ultima mensagem e apagada.
       queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
     },
     onError: () => { toast({ title: 'Erro ao excluir mensagem', variant: 'destructive' }); },
@@ -430,19 +425,31 @@ export function useTransferConversationDepartment() {
   });
 }
 
-export function useDeleteConversation() {
+/**
+ * Arquiva o grupo em vez de apagar: o DELETE em team_conversations levava, por
+ * ON DELETE CASCADE, todas as mensagens, membros e reações — nenhuma interação
+ * some. A RPC grava na trilha de auditoria e responde not_authorized para quem
+ * não é criador nem admin/supervisor.
+ */
+export function useArchiveConversation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ conversationId }: { conversationId: string }) => {
-      const { error } = await supabase
-        .from('team_conversations')
-        .delete()
-        .eq('id', conversationId);
+      const { error } = await supabase.rpc('archive_team_conversation', {
+        p_conversation_id: conversationId,
+      });
       if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
+      toast({ title: 'Grupo arquivado', description: 'As mensagens continuam guardadas.' });
     },
-    onError: () => { toast({ title: 'Erro ao excluir grupo', variant: 'destructive' }); },
+    onError: (error: unknown) => {
+      const code = error instanceof Error ? error.message : (error as { message?: string } | null)?.message;
+      const msg = code === 'not_authorized'
+        ? 'Só quem criou o grupo ou um administrador pode arquivá-lo.'
+        : 'Erro ao arquivar grupo';
+      toast({ title: msg, variant: 'destructive' });
+    },
   });
 }

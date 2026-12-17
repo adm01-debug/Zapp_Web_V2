@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "52ddc9df8bcee1d953766d3e0a9255c693aa2f4b6088ac8fc81344aec6a05329"
+    "sha256": "9cbb0ddbca36d436a7d94873b308f594307c1d8df2e966035894e7afb6c7190a"
   },
   "summary": {
-    "function_count": 104,
-    "source_file_count": 220,
+    "function_count": 103,
+    "source_file_count": 219,
     "verify_jwt_true": 82,
-    "verify_jwt_false": 22
+    "verify_jwt_false": 21
   },
   "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
   "source_files": [
@@ -821,13 +821,13 @@
     },
     {
       "path": "supabase/functions/external-db-bridge/index.ts",
-      "bytes": 12589,
-      "sha256": "f46caabe801093dcf957733fee99b167317a21653aa9a21eadd867319f648746"
+      "bytes": 14426,
+      "sha256": "9bff6ad9b3b8b7fc819f52fdee5870fa3db66af6ffbd25b9638c765301a21fc8"
     },
     {
       "path": "supabase/functions/external-db-proxy/index.ts",
-      "bytes": 9426,
-      "sha256": "48fadc4dbbbe328ea3414601e7f62841cfde321f0e28f6010fc21a7d3a9d4a89"
+      "bytes": 10832,
+      "sha256": "7d608ea3ea1c25599482b2b3688b9ca14208e7a2af59a3de6235a0a037ee301a"
     },
     {
       "path": "supabase/functions/external-send-message/index.ts",
@@ -1108,11 +1108,6 @@
       "path": "supabase/functions/whatsapp-webhook/index.ts",
       "bytes": 16737,
       "sha256": "0b8037dd46086ebdc2de23700b155ca17b1a17c8eca9a7d172572ce34ae55ef8"
-    },
-    {
-      "path": "supabase/functions/zapp-notify/index.ts",
-      "bytes": 8395,
-      "sha256": "e8406380a46ee07ca58c0b7fe64bc3438ea2b4e8576e6f6d0b08351f7bf2c8e3"
     }
   ],
   "functions": [
@@ -2420,7 +2415,7 @@
       "name": "external-db-bridge",
       "entrypoint": "supabase/functions/external-db-bridge/index.ts",
       "verify_jwt": true,
-      "source_sha256": "47a47b25c8b041b773921193b1de757bd0edfad5a8b8d3c89b05dca109857bfd",
+      "source_sha256": "38de9c5eb8e318ae8153e2166fb9b6a5f01e3e90bdcbfce167a0f0a2254b9f1e",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/evolution-control-authz.ts",
@@ -2437,7 +2432,7 @@
       "name": "external-db-proxy",
       "entrypoint": "supabase/functions/external-db-proxy/index.ts",
       "verify_jwt": true,
-      "source_sha256": "72399f221c60a41b351f39b31e09d722d59927a3af97644f329ecacf822535fb",
+      "source_sha256": "5af5fcabef0ee04d739e3c528353e193012136303cd49643f3c548cd21aa02e4",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -3389,31 +3384,7 @@
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/whatsapp-webhook/index.ts"
       ]
-    },
-    {
-      "name": "zapp-notify",
-      "entrypoint": "supabase/functions/zapp-notify/index.ts",
-      "verify_jwt": false,
-      "source_sha256": "c8f2724350c857a263eaf2cf079a0fdedfa180840d248302387777980d32dc24",
-      "source_files": [
-        "supabase/functions/_shared/cors-origins.ts",
-        "supabase/functions/_shared/cron-secret-auth.ts",
-        "supabase/functions/_shared/edge-boot.ts",
-        "supabase/functions/_shared/evolution-go-routes.ts",
-        "supabase/functions/_shared/evolution-helpers.ts",
-        "supabase/functions/_shared/evolution-instance-token.ts",
-        "supabase/functions/_shared/evolution-send.ts",
-        "supabase/functions/_shared/evolution-types.ts",
-        "supabase/functions/_shared/hmac-validation.ts",
-        "supabase/functions/_shared/media-egress.ts",
-        "supabase/functions/_shared/rate-limit-log.ts",
-        "supabase/functions/_shared/redact-pii.ts",
-        "supabase/functions/_shared/request-policy.ts",
-        "supabase/functions/_shared/ssrf.ts",
-        "supabase/functions/_shared/validation.ts",
-        "supabase/functions/zapp-notify/index.ts"
-      ]
     }
   ],
-  "manifest_sha256": "c96ab8a040eb4ed969cd8e4dff5be0e7f083b94d4a5fc8e5fd05f3b4e622304f"
+  "manifest_sha256": "9df9bead562c3d15092e23d151f5dbfee9052cc40956ed7db198373c75182578"
 }

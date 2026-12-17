@@ -105,6 +105,9 @@ a fábrica sem argumento devolve a raiz (não um `undefined` no lugar do id):
 - `queryKeys.members(conversationId, memberIds)` — o último elemento é
   `memberIds.join(',')`, como na chave histórica.
 - `queryKeys.memberProfile(profileId)`
+- `queryKeys.mentions(profileId)` — menções ao próprio perfil
+  (`team_message_mentions`, TC-79); a raiz `['team-mentions']` é o prefixo que a
+  invalidação usa para alcançar qualquer perfil.
 - `queryKeys.teamBirthdays()` — aniversários da equipe (RPC `get_team_birthdays`): a
   RPC devolve a lista inteira de perfis ativos com dia/mês (nunca o ano), então a
   conversa — direta ou grupo — filtra o que já veio em cache.
