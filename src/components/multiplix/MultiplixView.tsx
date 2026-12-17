@@ -25,6 +25,7 @@ import {
 } from '@/hooks/integrations/useMultiplixAudience';
 import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, confirmCreatedDraft, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
 import { updateMultiplixDraft, upsertMultiplixTextBlock } from '@/hooks/integrations/useMultiplixReview';
+import { useMultiplixDraftAutosave } from '@/hooks/integrations/useMultiplixDraftAutosave';
 import { useMultiplixPressao, acionadasNaJanela, descreverPressao } from '@/hooks/integrations/useMultiplixPressao';
 import { MultiplixMonitor } from './MultiplixMonitor';
 import { MultiplixReviewPanel } from './MultiplixReviewPanel';
@@ -1380,6 +1381,19 @@ export default function MultiplixView() {
               {autosaveEstado === 'salvo' && `Rascunho salvo${autosaveEm ? ` às ${autosaveEm.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : ''} · as alterações atualizam este disparo`}
               {autosaveEstado === 'erro' && 'Não foi possível salvar automaticamente · use “Atualizar rascunho”'}
               {autosaveEstado === 'ocioso' && 'Rascunho salvo · as alterações atualizam este disparo'}
+            </p>
+          )}
+          {draftId && (
+            <p
+              data-testid="multiplix-autosave"
+              role="status"
+              aria-live="polite"
+              className={autosave.status === 'error' ? 'text-2xs text-destructive' : 'text-2xs text-muted-foreground'}
+            >
+              {autosave.status === 'saving' ? 'Salvando automaticamente…'
+                : autosave.status === 'saved' ? 'Rascunho salvo automaticamente'
+                : autosave.status === 'error' ? `Não foi possível salvar automaticamente${autosave.error ? ` (${autosave.error})` : ''}. Use "Atualizar rascunho".`
+                : ''}
             </p>
           )}
         </div>
