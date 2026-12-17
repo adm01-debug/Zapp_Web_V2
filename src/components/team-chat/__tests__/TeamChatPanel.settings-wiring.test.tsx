@@ -87,6 +87,8 @@ function renderPanel() {
   return render(<TeamChatPanel conversation={conversation} onBack={() => {}} />);
 }
 
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
+
 describe('TeamChatPanel — estados visuais da busca (SL-082)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
