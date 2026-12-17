@@ -380,8 +380,9 @@ export function RadarPhase8to15Panel({
         </div>
       )}
 
-      {/* Objeção detectada */}
-      {objection.detected && !objectionDismissed && (
+      {/* Objeção detectada. Só não aparece quando já há o card de quantidade
+          mínima (CV-078): os dois trazem o mesmo botão "Usar sugestão". */}
+      {objection.detected && !objectionDismissed && !minQty && (
         <ObjectionHandlerCard
           result={objection}
           onUseSuggestion={onInsertText}
