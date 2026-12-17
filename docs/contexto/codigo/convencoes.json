@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: reusa CATEGORY_META na aba Notas Z02 (#4238)",
    "docs(tc79): confere RPC e tabela de mencoes em producao (#4227)",
    "fix(types): espelha zapp_ultimo_sinal_em no contato derivado do WhatsApp (#4226)",
    "fix(lint): elimina as 4 violacoes do ratchet no alerta de credencial de IA (#4217)",
-   "fix(eventos): tarefas-inbox aceita o despachante de outro sistema (sem JWT) (#4180)",
-   "feat(multiplix): hook testavel do autosave do rascunho com 9 casos (F78) (#4118)"
+   "fix(eventos): tarefas-inbox aceita o despachante de outro sistema (sem JWT) (#4180)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

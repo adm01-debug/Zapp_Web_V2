@@ -5187,6 +5187,7 @@
    "src/hooks/crm/useContactSummaryNote.ts",
    "src/hooks/ui/use-toast.ts",
    "src/integrations/promo-tarefas/index.ts",
+   "src/lib/journey/model.ts",
    "src/lib/localDay.ts",
    "src/lib/utils.ts"
   ],
@@ -11434,6 +11435,7 @@
    "src/utils/whatsappFileTypes.ts"
   ],
   "src/lib/journey/model.ts": [
+   "src/hooks/crm/useContactNotes.ts",
    "src/lib/localDay.ts"
   ],
   "src/lib/journey/periodRange.ts": [

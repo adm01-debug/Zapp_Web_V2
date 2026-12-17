@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5ad28d78b6137f08d3bf2fa744113e5033767413` (2026-12-17T08:11:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ddb50091510d59986675d40bb3c9c32ff07cdb81` (2026-12-17T20:53:23-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15522 |
 | arquivos_codigo | 5661 |
-| linhas_codigo | 1039731 |
+| linhas_codigo | 1039751 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -125,7 +125,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks/auth | 0 | 0 | 8 | 20 | 3 | 5 |
 | hooks/business | 0 | 0 | 18 | 38 | 2 | 16 |
 | hooks/calls | 0 | 0 | 8 | 31 | 4 | 8 |
-| hooks/chat | 0 | 0 | 54 | 94 | 6 | 39 |
+| hooks/chat | 0 | 0 | 54 | 95 | 6 | 39 |
 | hooks/communication | 0 | 0 | 17 | 27 | 7 | 6 |
 | hooks/contacts | 0 | 0 | 7 | 23 | 2 | 10 |
 | hooks/copilot | 0 | 0 | 77 | 90 | 2 | 14 |
@@ -146,7 +146,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks/voice | 0 | 0 | 9 | 1 | 2 | 0 |
 | lib | 0 | 0 | 130 | 19 | 6 | 17 |
 | lib/calls | 0 | 0 | 22 | 2 | 1 | 0 |
-| lib/journey | 0 | 0 | 6 | 0 | 0 | 0 |
+| lib/journey | 0 | 0 | 6 | 13 | 2 | 9 |
 | pages | 2 | 17 | 18 | 643 | 58 | 150 |
 | pages/admin | 1 | 6 | 11 | 27 | 2 | 15 |
 | pages/admin-telemetria | 0 | 0 | 11 | 6 | 4 | 1 |
@@ -442,18 +442,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104140 nós · 178151 arestas · 9133 comunidades · grafo do commit `5ad28d78`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5505), react (1559), TalkXSuppression.tsx (1478), cn (1444), lucide-react (1117), button.tsx (939), vitest (923), ref_node_fs (683), useTeamChatPanel.ts (597), vendor/promo-tarefas/index.ts (592), DashboardView.tsx (558), e2e-isolated-runtime.unit.mjs (446)
+- 104141 nós · 178157 arestas · 9301 comunidades · grafo do commit `ddb50091`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), @tanstack/react-query (1370), lucide-react (1269), sonner (1150), vitest (1032), utils.ts (1020), ExternalProductManagement.tsx (723), validation.ts (696), ref_node_fs (679), DashboardView.tsx (624), cn (534), useTeamChatPanel.ts (514)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (39)
 - ESTADO.md (27)
-- docs/pendencias/_ordem.md (21)
+- docs/pendencias/_ordem.md (20)
 - docs/DB-INVENTORY.md (19)
-- docs/talkx/ESTADOS.md (19)
 - scripts/automation.config.json (19)
+- docs/talkx/ESTADOS.md (18)
 - src/integrations/supabase/types.ts (13)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
 - .github/workflows/db-guard.yml (11)
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-17 `ddb50091` feat: reusa CATEGORY_META na aba Notas Z02 (#4238)
 - 2026-12-17 `5ad28d78` docs(tc79): confere RPC e tabela de mencoes em producao (#4227)
 - 2026-12-17 `6d50a315` fix(types): espelha zapp_ultimo_sinal_em no contato derivado do WhatsApp (#4226)
 - 2026-12-17 `d9df182b` fix(lint): elimina as 4 violacoes do ratchet no alerta de credencial de IA (#4217)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `6ee9bfdd` feat(canal-externo): porta unica de mensagens do ecossistema pelo WhatsApp — unifica #4143 e #4148 (#4164)
 - 2026-12-16 `4388bf7b` feat(integration-messages): restaura edge de envio unificado de mensagens — recupera #4141 (#4163)
 - 2026-12-15 `4caf0f28` fix(ci): destrava gates da malha de eventos do kit (0.19.8) e leva o Zapp de 0.3.1 para o motor completo (#4165)
-- 2026-12-16 `7189c7aa` feat(ia139): anexo no contexto da analise — legenda, nome de arquivo e transcricao por periodo (#4089)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

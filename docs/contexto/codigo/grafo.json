@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2634,
- "arestas": 9194,
+ "arestas": 9196,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -608,7 +608,7 @@
   {
    "modulo": "hooks/crm",
    "depende_de": 10,
-   "importado_por": 21
+   "importado_por": 22
   },
   {
    "modulo": "hooks/inbox",

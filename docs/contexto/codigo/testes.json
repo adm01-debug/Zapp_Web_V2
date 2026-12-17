@@ -23876,11 +23876,11 @@
   {
    "arquivo": "src/lib/journey/__tests__/model.test.ts",
    "tipo": "unit",
-   "linhas": 258,
+   "linhas": 269,
    "testa": [
     "src/lib/journey/model.ts"
    ],
-   "casos": 22
+   "casos": 23
   },
   {
    "arquivo": "src/lib/journey/__tests__/periodRange.test.ts",

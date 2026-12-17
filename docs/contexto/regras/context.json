@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5ad28d78b6137f08d3bf2fa744113e5033767413",
+  "sha": "ddb50091510d59986675d40bb3c9c32ff07cdb81",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-17 12:15 UTC",
+  "generated_at": "2026-12-17 23:55 UTC",
   "files_total": 15371,
   "code_files": 8834,
-  "code_lines": 1345444
+  "code_lines": 1345464
  },
  "version": "1.3.2",
- "facts_hash": "368b85f3bbd59423",
+ "facts_hash": "e253baf679f18522",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -92348,7 +92348,7 @@
   {
    "module": "src/components",
    "files": 2504,
-   "lines": 422503,
+   "lines": 422506,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -93053,7 +93053,7 @@
   {
    "module": "src/lib",
    "files": 330,
-   "lines": 43032,
+   "lines": 43049,
    "tables": [
     "contacts",
     "conversation_tasks",
@@ -243666,6 +243666,14 @@
    },
    {
     "file": "src/lib/journey/__tests__/model.test.ts",
+    "name": "NOTE_CATEGORY_TO_JOURNEY"
+   },
+   {
+    "file": "src/lib/journey/__tests__/model.test.ts",
+    "name": "mapeia so a categoria note e usa o icone do CATEGORY_META"
+   },
+   {
+    "file": "src/lib/journey/__tests__/model.test.ts",
     "name": "TYPE_FILTER_OPTIONS"
    },
    {
@@ -377365,7 +377373,7 @@
   },
   "src/components/inbox/tabs/NotesTab.tsx": {
    "path": "src/components/inbox/tabs/NotesTab.tsx",
-   "lines": 463,
+   "lines": 466,
    "exports": [
     "function NotesTab"
    ],
@@ -443194,7 +443202,7 @@
   },
   "src/lib/journey/model.ts": {
    "path": "src/lib/journey/model.ts",
-   "lines": 346,
+   "lines": 352,
    "exports": [
     "type JourneyCategory",
     "type JourneyKind",
@@ -443205,6 +443213,7 @@
     "interface JourneyDay",
     "interface JourneyCategoryMeta",
     "const CATEGORY_META",
+    "const NOTE_CATEGORY_TO_JOURNEY",
     "const KIND_TO_CATEGORY",
     "type JourneyTypeFilterValue",
     "const TYPE_FILTER_OPTIONS",
@@ -443539,7 +443548,7 @@
   },
   "src/lib/journey/__tests__/model.test.ts": {
    "path": "src/lib/journey/__tests__/model.test.ts",
-   "lines": 258,
+   "lines": 269,
    "is_test": true,
    "rule_comments": [
     "Mesma regra do `localDay`: o dia é o do relógio do usuário, não a fatia UTC do ISO."
@@ -443554,6 +443563,8 @@
     "usa só as classes de cor do sistema (sem cor literal do Tailwind e sem token inexistente)",
     "o validador acima reprova cor literal (controle negativo: o teste não pode ser vazio)",
     "segue o mapa de cores decidido pelo dono (D02) com os tokens que já existem",
+    "NOTE_CATEGORY_TO_JOURNEY",
+    "mapeia so a categoria note e usa o icone do CATEGORY_META",
     "TYPE_FILTER_OPTIONS",
     "lista, na ordem do cartão, Todos + todas as categorias",
     "formatDayLabel — data do histórico no fuso local",
@@ -484817,10 +484828,22 @@
   }
  },
  "git": {
-  "sha": "5ad28d78b6137f08d3bf2fa744113e5033767413",
+  "sha": "ddb50091510d59986675d40bb3c9c32ff07cdb81",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ddb50091",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat: reusa CATEGORY_META na aba Notas Z02 (#4238)",
+    "files": [
+     "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
+     "src/components/inbox/tabs/NotesTab.tsx",
+     "src/lib/journey/__tests__/model.test.ts",
+     "src/lib/journey/model.ts"
+    ]
+   },
    {
     "sha": "5ad28d78",
     "date": "2026-12-17",
@@ -485741,19 +485764,6 @@
      "src/components/inbox/chat/ChatInputArea.tsx",
      "src/components/talkx/TalkXTemplateEditor.tsx"
     ]
-   },
-   {
-    "sha": "8cbaf4ca",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(docs): catalogo in-app para de anunciar pagamento PIX, avatar IA e versionamento inexistentes (#4033)",
-    "files": [
-     "docs/pendencias/avatar-gerado-por-ia-l22.md",
-     "docs/pendencias/carrinho-de-compras-e-mensagem-de-pagamento-pix--l21.md",
-     "docs/pendencias/versionamento-de-registros-hista-rico-de-versa-e-l23.md",
-     "src/components/docs/__tests__/featuresSectionsData.test.ts",
-     "src/components/docs/featuresSectionsData.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -485772,6 +485782,10 @@
    [
     "scripts/automation.config.json",
     3
+   ],
+   [
+    "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
+    2
    ],
    [
     "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
@@ -485826,15 +485840,11 @@
     2
    ],
    [
-    "docs/pendencias/avatar-gerado-por-ia-l22.md",
-    2
-   ],
-   [
-    "docs/pendencias/carrinho-de-compras-e-mensagem-de-pagamento-pix--l21.md",
-    2
-   ],
-   [
     "docs/pendencias/e2e-logado-na-main-sl006.md",
+    2
+   ],
+   [
+    "docs/pendencias/e2e-logado-verde-e09.md",
     2
    ]
   ]

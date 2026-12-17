@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5ad28d78b6137f08d3bf2fa744113e5033767413",
+  "commit": "ddb50091510d59986675d40bb3c9c32ff07cdb81",
   "branch": "main",
-  "data_commit": "2026-12-17T08:11:19-03:00",
+  "data_commit": "2026-12-17T20:53:23-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ddb50091",
+    "data": "2026-12-17",
+    "assunto": "feat: reusa CATEGORY_META na aba Notas Z02 (#4238)"
+   },
    {
     "sha": "5ad28d78",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "d7675dc1",
     "data": "2026-12-15",
     "assunto": "test(db-guard): prova em banco a lixeira de contatos com o expurgo desligado (CT-086) (#4117)"
-   },
-   {
-    "sha": "584d8a8f",
-    "data": "2026-12-15",
-    "assunto": "fix(contatos): desliga o expurgo definitivo da lixeira de contatos (CT-086) (#4111)"
    }
   ],
-  "arquivos_mudados_7d": 1111,
+  "arquivos_mudados_7d": 1094,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,15 +145,15 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 881
-   },
-   {
-    "pasta": "src/components/talkx",
-    "mudancas": 544
+    "mudancas": 882
    },
    {
     "pasta": "docs/reconciliation/reaudit",
     "mudancas": 538
+   },
+   {
+    "pasta": "src/components/talkx",
+    "mudancas": 535
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -207,19 +207,19 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 19
    },
    {
-    "arquivo": "docs/talkx/ESTADOS.md",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 19
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 19
+    "arquivo": "docs/talkx/ESTADOS.md",
+    "mudancas": 18
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15522,
   "arquivos_codigo": 5661,
-  "linhas_codigo": 1039731,
+  "linhas_codigo": 1039751,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2504,
-   "linhas": 422503
+   "linhas": 422506
   },
   "src/config": {
    "arquivos": 3,
@@ -800,7 +800,7 @@
   },
   "src/lib": {
    "arquivos": 330,
-   "linhas": 43032
+   "linhas": 43049
   },
   "src/main.tsx": {
    "arquivos": 1,

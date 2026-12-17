@@ -7808,14 +7808,15 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/components/contacts/ContactNotes.tsx",
     "src/components/email/EmailContactPanel.tsx",
     "src/components/inbox/collaboration/InternalNotesPanel.tsx",
     "src/components/inbox/tabs/NotesTab.tsx",
     "src/hooks/crm/index.ts",
-    "src/hooks/crm/useSincronizarPromessas.ts"
+    "src/hooks/crm/useSincronizarPromessas.ts",
+    "src/lib/journey/model.ts"
    ],
    "coberto_por_testes": 9
   },
