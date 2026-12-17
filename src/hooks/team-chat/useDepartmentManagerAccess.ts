@@ -17,32 +17,11 @@ import { queryKeys } from './queryKeys';
  * `false` para os demais.
  */
 
-/** Consulta o papel por departamento. Exige provider de cache — por isso e interno. */
-function useManagerQueries(ids: string[], userId: string | undefined) {
-  return useQueries({
-    queries: ids.map((departmentId) => ({
-      queryKey: queryKeys.departments.managerAccess(departmentId, userId),
-      queryFn: async () => {
-        if (!userId) return false;
-        const { data, error } = await supabase.rpc('is_department_manager_or_admin', {
-          _user_id: userId,
-          _department_id: departmentId,
-        });
-        return !error && data === true;
-      },
-      enabled: !!userId,
-      staleTime: 5 * 60 * 1000,
-    })),
-  });
-}
-
-interface Resultado {
-  canManage: (departmentId: string | null | undefined) => boolean;
-  isPending: boolean;
-}
-
-/** Consulta o papel por departamento. Exige provider de cache — por isso e `use*`. */
-function useConsultasDeGestor(ids: string[], userId: string | undefined, ligado: boolean): Resultado {
+/** Consulta o papel por departamento. So roda com provider de cache — `useQueries` lanca sem ele. */
+function useConsultaGestor(
+  ids: string[],
+  userId: string | undefined,
+): boolean | ((departmentId: string) => boolean) {
   const consultas = useQueries({
     queries: ids.map((departmentId) => ({
       queryKey: queryKeys.departments.managerAccess(departmentId, userId),
@@ -58,14 +37,12 @@ function useConsultasDeGestor(ids: string[], userId: string | undefined, ligado:
       staleTime: 5 * 60 * 1000,
     })),
   });
-  return {
-    canManage: (departmentId) => {
-      if (!departmentId) return false;
-      const index = ids.indexOf(departmentId);
-      return index >= 0 && consultas[index]?.data === true;
-    },
-    isPending: ligado && consultas.some((q) => q.isPending),
+  const porId = (departmentId: string): boolean => {
+    const index = ids.indexOf(departmentId);
+    return index >= 0 && consultas[index]?.data === true;
   };
+  if (consultas.some((q) => q.isPending)) return false;
+  return porId;
 }
 
 export function useDepartmentManagerAccess(
@@ -73,25 +50,23 @@ export function useDepartmentManagerAccess(
 ): Resultado {
   const { user } = useAuth();
   const isAdmin = useCRMAdminAccess();
-  const ids = useMemo(
-    () => Array.from(new Set(departmentIds.filter((id): id is string => !!id))).sort(),
-    [idsCrus(departmentIds)],
-  );
+  const chave = idsCrus(departmentIds);
+  const ids = useMemo(() => (chave ? chave.split('|') : []), [chave]);
   // `useQueries` lança sem provider de cache (mesmo com `enabled: false`): o contexto
   // decide. Sem cache so o admin global responde — o gestor nao aparece, a tela nao quebra.
   const temCache = !!useContext(QueryClientContext);
   const ligado = !!temCache && isAdmin !== true;
 
-  const consultas = useConsultasDeGestor(ids, user?.id, ligado);
+  // Admin global nao espera consulta; sem cache so ele responde.
+  const consultas = ligado ? useConsultaGestor(ids, user?.id) : false;
 
   return {
     canManage: (departmentId) => {
       if (!departmentId) return false;
-      // Admin global não espera consulta do departamento.
       if (isAdmin === true) return true;
-      return ligado && consultas.canManage(departmentId);
+      return typeof consultas === 'function' && consultas(departmentId);
     },
-    isPending: isAdmin === null || (ligado && consultas.isPending),
+    isPending: isAdmin === null,
   };
 }
 
