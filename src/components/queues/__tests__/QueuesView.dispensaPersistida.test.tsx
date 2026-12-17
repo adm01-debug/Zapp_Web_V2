@@ -52,7 +52,9 @@ function dispensasBuilder() {
     limit: vi.fn(() => Promise.resolve({ data: estado.dispensas, error: estado.erroDeLeitura })),
     then: (ok: (v: unknown) => unknown) =>
       Promise.resolve({ data: estado.dispensas, error: estado.erroDeLeitura }).then(ok),
-    insert: vi.fn((linhas: Record<string, unknown>[]) => {
+    insert: vi.fn((entrada: Record<string, unknown> | Record<string, unknown>[]) => {
+      // O hook grava uma linha por dispensa; o builder aceita linha solta.
+      const linhas = Array.isArray(entrada) ? entrada : [entrada];
       estado.inseridos.push(...linhas);
       // Append-only de verdade: o que foi gravado passa a voltar na leitura seguinte.
       estado.dispensas = [...linhas.map(l => ({ ...l, created_at: new Date().toISOString() })), ...estado.dispensas];
@@ -69,6 +71,7 @@ vi.mock('@/integrations/supabase/client', () => ({
       subscribe: vi.fn().mockReturnValue({ unsubscribe: vi.fn() }),
     }),
     removeChannel: vi.fn(),
+    auth: { getUser: vi.fn(() => Promise.resolve({ data: { user: { id: 'profile-1' } }, error: null })) },
     rpc: vi.fn().mockImplementation((fn: string) => Promise.resolve({
       // PM-02: as métricas reais vêm de `rpc_queue_goal_metrics`; `inbox_wait_summary` é outra leitura.
       data: fn === 'rpc_queue_goal_metrics' ? mockMetrics() : [],
@@ -185,9 +188,9 @@ describe('QueuesView — dispensa de alerta persistida (FILA-PER)', () => {
       severity: 'warning',
       metric_value: 8,
       threshold_value: 10,
+      // O autor da dispensa é o usuário logado; a coluna é NOT NULL e a RLS confere o mesmo id.
+      profile_id: 'profile-1',
     });
-    // Nada de `profile_id` no insert: quem decide é o default/gatilho do banco.
-    expect(Object.keys(estado.inseridos[0])).not.toContain('profile_id');
     await waitFor(() => {
       expect(screen.queryByText('8 contatos aguardando atendimento')).not.toBeInTheDocument();
     });

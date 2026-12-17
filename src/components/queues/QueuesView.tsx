@@ -61,7 +61,7 @@ export function QueuesView() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [queueToDelete, setQueueToDelete] = useState<QueueWithMembers | null>(null);
   // FILA-PER: a dispensa vem do banco (histórico por usuário), não de estado local.
-  const { maisRecente: dispensas, dismiss: dispensarAlerta, restore: reexibirAlerta } = useQueueAlertDismissals();
+  const { maisRecente: dispensas, erro: erroDispensa, dismiss: dispensarAlerta, restore: reexibirAlerta } = useQueueAlertDismissals();
 
   const { alerts, dispensados } = useMemo<{ alerts: QueueAlert[]; dispensados: QueueAlert[] }>(() => {
     const allAlerts: QueueAlert[] = [];
@@ -145,6 +145,10 @@ export function QueuesView() {
           <h2 className="text-sm font-medium text-muted-foreground flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Alertas Ativos ({alerts.length})</h2>
           <QueueAlertsDisplay alerts={alerts} onDismiss={(a) => { void dispensarAlerta(a); }} onNavigate={(queueId) => navigate(`/queue/${queueId}`)} />
         </div>
+      )}
+
+      {erroDispensa && (
+        <p className="text-xs text-destructive" data-testid="filaper-erro-dispensa">Histórico de dispensa indisponível: {erroDispensa}</p>
       )}
 
       {dispensados.length > 0 && (
