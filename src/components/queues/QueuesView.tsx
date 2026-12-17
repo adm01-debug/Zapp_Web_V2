@@ -25,6 +25,7 @@ import { EditQueueDialog } from './EditQueueDialog';
 import { AddMemberDialog } from './AddMemberDialog';
 import { QueueGoalsDialog } from './QueueGoalsDialog';
 import { QueueAlertsDisplay } from './QueueAlertsDisplay';
+import { useQueueAlertDismissals, alertaDispensado, chaveDoAlerta } from '@/hooks/queues/useQueueAlertDismissals';
 import { QueueCard } from './QueueCard';
 import { useInboxWaitSummary } from '@/hooks/queues/useInboxWaitSummary';
 
@@ -59,10 +60,12 @@ export function QueuesView() {
   const [selectedQueue, setSelectedQueue] = useState<QueueWithMembers | null>(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [queueToDelete, setQueueToDelete] = useState<QueueWithMembers | null>(null);
-  const [dismissedAlerts, setDismissedAlerts] = useState<Set<string>>(new Set());
+  // FILA-PER: a dispensa vai para o banco — antes ela morria no recarregamento e o alerta
+  // voltava. `maisRecente` guarda a última dispensa/reexibição por fila+tipo do usuário.
+  const { maisRecente, dismiss: dispensarAlerta, restore: reexibirAlerta } = useQueueAlertDismissals();
 
-  const alerts = useMemo<QueueAlert[]>(() => {
-    const allAlerts: QueueAlert[] = [];
+  const alertsBrutos = useMemo<QueueAlert[]>(() => {
+    const todos: QueueAlert[] = [];
     queues.forEach(queue => {
       const queueGoal = goals[queue.id];
       // Sem meta cadastrada (ou com alertas desligados) não há alerta.
@@ -87,25 +90,40 @@ export function QueuesView() {
         const band = worstCrossedGoalBand(percent, def.direction);
         if (band === null) return;
 
-        const alertKey = `${queue.id}-${def.alertType}`;
-        if (dismissedAlerts.has(alertKey)) return;
+        const severityAtual: QueueAlert['severity'] = def.direction === 'max'
+          ? (band >= 100 ? 'critical' : 'warning')
+          : (band <= 25 ? 'critical' : 'warning');
 
-        allAlerts.push({
+        todos.push({
           type: def.alertType,
           queueId: queue.id,
           queueName: metric.queue_name || queue.name,
           queueColor: queue.color,
           message: queueAlertMessage(def, value, target),
-          severity: def.direction === 'max'
-            ? (band >= 100 ? 'critical' : 'warning')
-            : (band <= 25 ? 'critical' : 'warning'),
+          severity: severityAtual,
           currentValue: value,
           threshold: target,
         });
       });
     });
-    return allAlerts;
-  }, [queues, goals, metrics, dismissedAlerts]);
+    return todos;
+  }, [queues, goals, metrics]);
+
+  // Visíveis x dispensados: o que o usuário pediu para esconder continua acessível em
+  // "dispensados" com o botão Reexibir, em vez de desaparecer sem volta.
+  const { alerts, alertsDispensados } = useMemo(() => {
+    const visiveis: QueueAlert[] = [];
+    const escondidos: QueueAlert[] = [];
+    alertsBrutos.forEach((a) => {
+      // Alerta que PIORA depois da dispensa volta sozinho.
+      if (alertaDispensado(maisRecente.get(chaveDoAlerta(a.queueId, a.type)), a.severity)) {
+        escondidos.push(a);
+      } else {
+        visiveis.push(a);
+      }
+    });
+    return { alerts: visiveis, alertsDispensados: escondidos };
+  }, [alertsBrutos, maisRecente]);
 
   const getQueueAlertCount = (queueId: string) => alerts.filter(a => a.queueId === queueId).length;
 
@@ -139,7 +157,25 @@ export function QueuesView() {
       {alerts.length > 0 && (
         <div className="space-y-2">
           <h2 className="text-sm font-medium text-muted-foreground flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Alertas Ativos ({alerts.length})</h2>
-          <QueueAlertsDisplay alerts={alerts} onDismiss={(a) => setDismissedAlerts(prev => new Set([...prev, `${a.queueId}-${a.type}`]))} onNavigate={(queueId) => navigate(`/queue/${queueId}`)} />
+          <QueueAlertsDisplay alerts={alerts} onDismiss={(a) => void dispensarAlerta(a)} onNavigate={(queueId) => navigate(`/queue/${queueId}`)} />
+        </div>
+      )}
+
+      {alertsDispensados.length > 0 && (
+        <div className="rounded-xl border border-border/40 bg-card px-4 py-3" data-testid="filaper-dispensados">
+          <p className="text-xs text-muted-foreground">
+            {alertsDispensados.length} alerta(s) dispensado(s) — volta a aparecer se o indicador piorar.
+          </p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {alertsDispensados.map((a) => (
+              <li key={`${a.queueId}-${a.type}`} className="flex items-center gap-2 rounded-lg border border-border/40 px-2 py-1">
+                <span className="text-2xs text-muted-foreground">{a.queueName}: {a.message}</span>
+                <Button variant="ghost" size="sm" className="h-6 px-2 text-2xs" onClick={() => void reexibirAlerta(a)}>
+                  Reexibir
+                </Button>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 
