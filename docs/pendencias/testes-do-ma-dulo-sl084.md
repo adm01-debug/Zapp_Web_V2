@@ -49,7 +49,6 @@ Nenhuma registrada.
 - **Restante registrado (não bloqueia o critério)**: 2 entradas de team-chat seguem no baseline — `TeamChatInputArea.tsx` e `TeamMemberProfileHeader.tsx` (`react-refresh/only-export-components`, warning de arquitetura de arquivo, não de teste).
 
 ## Histórico
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3878 --> - **Estado**: PARCIAL
 <!-- origem 3878 --> - **Em andamento**: PR #3878 (trata deste item; conferir o estado antes de refazer)
