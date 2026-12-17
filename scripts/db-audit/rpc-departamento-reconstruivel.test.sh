@@ -4,6 +4,7 @@
 # Producao tem public.add_department_member, public.remove_department_member e
 # public.delete_department_invite sem NENHUMA migration no repo. Este contrato
 # prova que a migration 20261215003000_rpc_departamento_reconstruivel.sql
+# prova que a migration 20261214090000_rpc_departamento_reconstruivel.sql
 # reconstroi as tres com o mesmo contrato de producao:
 #   - SECURITY DEFINER com search_path fixo em public;
 #   - leitura do chamador por public.current_profile_id();
@@ -21,6 +22,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261215003000_rpc_departamento_reconstruivel.sql"
+migration="$repo_root/supabase/migrations/20261214090000_rpc_departamento_reconstruivel.sql"
 postgres_image="${RPC_DEPARTAMENTO_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-v2-rpc-departamento-test-$$"
 passed=0
