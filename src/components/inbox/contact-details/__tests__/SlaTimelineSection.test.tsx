@@ -176,6 +176,27 @@ describe('SlaTimelineSection — a linha do tempo no painel do contato', () => {
     expect(screen.getAllByTestId('draw-line').length).toBeGreaterThan(0);
   });
 
+  it('IA-089: a transferência mostra o motivo que o bot gravou', async () => {
+    h.tables.conversation_events = {
+      data: [
+        { id: 'e1', event_type: 'transfer', created_at: iso(RECENT + 10 * MIN), metadata: { note: 'no_grounding' } },
+        { id: 'e2', event_type: 'queue_transfer', created_at: iso(RECENT + 12 * MIN), metadata: { note: 'motivo_estranho' } },
+        { id: 'e3', event_type: 'transfer', created_at: iso(RECENT + 14 * MIN), metadata: null },
+      ],
+      error: null,
+    };
+    renderSection();
+
+    expect(await screen.findByTestId('sla-timeline-list')).toBeInTheDocument();
+    // Código conhecido vira linguagem de tela; desconhecido aparece cru, nunca some.
+    expect(screen.getByTestId('sla-detail-transfer-e1')).toHaveTextContent('Motivo: bot sem base para responder');
+    expect(screen.getByTestId('sla-detail-transfer-e2')).toHaveTextContent('Motivo: motivo_estranho');
+    // Sem motivo gravado, o marco fica como antes: nada de "Motivo:" vazio.
+    expect(screen.getByTestId('sla-detail-transfer-e3')).not.toHaveTextContent('Motivo:');
+    // O motivo entra na mesma linha do instante: a altura do marco não muda.
+    expect(screen.getByTestId('sla-detail-transfer-e1').textContent).toContain(' · Motivo: ');
+  });
+
   it('cada trecho da linha pinta pela situação do marco acima dele', async () => {
     renderSection();
     await screen.findByTestId('sla-timeline-list');

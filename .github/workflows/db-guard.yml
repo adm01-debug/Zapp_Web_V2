@@ -66,9 +66,6 @@ jobs:
           --health-retries 10
     env:
       POSTGRES_TEST_IMAGE: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
-      # Contratos .test.mjs que sobem o proprio container leem esta variavel.
-      # Sem ela usariam a tag pura, ausente no runner (que so pre-baixa o digest).
-      ZAPP_DB_AUDIT_POSTGRES_IMAGE: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
       POSTGREST_TEST_IMAGE: ghcr.io/supabase/postgrest:v14.5@sha256:bb289d00570b569525e1e22fb77c49cd17c17ca3f41da9ee2b4351a35027551b
       # E47: coordenadas do serviço compartilhado, lidas pelo docker-shim.
       POSTGRES_SERVICE_HOST: localhost
@@ -219,16 +216,6 @@ jobs:
       - name: Validar subscriptions contra a publicacao Realtime
         run: node scripts/db-audit/check-realtime-subscriptions.mjs
 
-      # Os contratos abaixo rodam no cluster compartilhado do docker-shim e
-      # passam a imagem do CI (com digest) adiante. Sem isso o runner so tem o
-      # digest, a tag pura `postgres:17-alpine` nao existe localmente e todo
-      # `docker run` da tag pura vai ao Docker Hub anonimo buscar a imagem --
-      # onde o IP do runner bate em toomanyrequests/unauthorized.
-      - name: Preparar imagem base do PostgreSQL (digest + alias de tag)
-        run: |
-          docker pull "$POSTGRES_TEST_IMAGE"
-          docker tag "$POSTGRES_TEST_IMAGE" postgres:17-alpine
-
       - name: Testar comparadores de catalogo, manifesto e migrations
         run: |
           testes_db=()
@@ -365,6 +352,21 @@ jobs:
           PROFILES_IS_ACTIVE_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/profiles-is-active-authorization.test.sh
+
+      # R9/F12: nenhuma RPC/policy decide admin lendo profiles.role direto. Estes dois
+      # contratos provam, por papel, o cenario em que profiles.role e user_roles divergem
+      # (era exatamente ai que o supervisor indevido passava).
+      - name: Simular autorizacao admin/supervisor do modo WhatsApp do departamento
+        env:
+          DEPT_WA_MODE_ADMIN_OR_SUP_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh
+
+      - name: Simular autorizacao admin-only de transferencia de departamento
+        env:
+          TRANSFER_DEPT_AUDIT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh
 
       # Harness descartavel na mesma major do banco oficial. Exercita o SQL real e
       # prova que cada regressao de ACL/contrato encerra com codigo nao zero.
@@ -1862,10 +1864,6 @@ jobs:
     name: Replay local das migrations
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    # Os steps de contrato deste job passam esta imagem adiante por `${{ env.POSTGRES_TEST_IMAGE }}`.
-    # O valor e EXTRAIDO do script (fonte unica do digest, exigida pelo contrato X176 em
-    # `replay-migrations-guard.unit.mjs`): declarar o digest aqui o duplicava e o contrato
-    # reprovava. O step abaixo popula `POSTGRES_TEST_IMAGE` no `$GITHUB_ENV`.
     steps:
       - name: Baixar o codigo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -1873,19 +1871,6 @@ jobs:
           # fetch-depth: 0 para o `git diff` achar o merge-base do PR.
           fetch-depth: 0
           persist-credentials: false
-
-      - name: Publicar a imagem de teste a partir do replay-local.sh
-        run: |
-          # Sem esta variavel o harness dos contratos cai no padrao `postgres:17-alpine`
-          # (tag pura), o Docker Hub anonimo recusa com "unauthorized: incorrect username
-          # or password" e o step morre com "PostgreSQL de teste nao iniciou" -- foi o que
-          # derrubou o X176 no run 49903500441.
-          IMAGEM="$(grep -m1 -oE 'ghcr\.io/supabase/postgres:[0-9.]+@sha256:[0-9a-f]{64}' scripts/db-audit/replay-local.sh)"
-          if [ -z "$IMAGEM" ]; then
-            echo "::error::imagem de teste nao encontrada em scripts/db-audit/replay-local.sh"
-            exit 1
-          fi
-          echo "POSTGRES_TEST_IMAGE=$IMAGEM" >> "$GITHUB_ENV"
 
       - name: Detectar mudanca em supabase/migrations
         id: mudou

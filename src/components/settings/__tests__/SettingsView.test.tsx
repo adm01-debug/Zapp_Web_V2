@@ -54,6 +54,7 @@ vi.mock('@/components/voice/ElevenLabsDialogue', () => ({ ElevenLabsDialogue: ()
 vi.mock('@/components/voice/ElevenLabsVoiceDesign', () => ({ ElevenLabsVoiceDesign: () => <div data-testid="stub-elevenlabs-voice" /> }));
 vi.mock('@/components/settings/MediaLibraryAdmin', () => ({ MediaLibraryAdmin: () => <div data-testid="stub-media" /> }));
 vi.mock('@/components/notifications/NotificationSettingsPanel', () => ({ NotificationSettingsPanel: () => <div data-testid="stub-notifications" /> }));
+vi.mock('@/components/settings/ConnectionAlertPreferences', () => ({ ConnectionAlertPreferences: () => <div data-testid="stub-connection-alerts" /> }));
 vi.mock('@/components/settings/KeyboardShortcutsSettings', () => ({ KeyboardShortcutsSettings: () => <div data-testid="stub-shortcuts" /> }));
 vi.mock('@/components/settings/GlobalSettingsSection', () => ({ GlobalSettingsSection: () => <div data-testid="stub-global" /> }));
 vi.mock('@/components/settings/IntegrationKeysSection', () => ({ IntegrationKeysSection: () => <div data-testid="stub-integration-keys" /> }));
@@ -88,6 +89,8 @@ describe('SettingsView — guard das abas staff-only (RBAC)', () => {
     }
     // paineis pessoais continuam de pe
     expect(screen.getByTestId('stub-notifications')).toBeInTheDocument();
+    // PD-38/39: as preferencias de aviso da conexao sao pessoais e ficam na aba Notificações.
+    expect(screen.getByTestId('stub-connection-alerts')).toBeInTheDocument();
     expect(screen.getByTestId('stub-appearance')).toBeInTheDocument();
   });
 
@@ -142,7 +145,7 @@ describe('SettingsView — agrupamento em dois niveis', () => {
   });
 
   const GRUPOS = ['Atendimento', 'Inteligência artificial', 'Qualidade', 'Aparência', 'Sistema', 'Conta e segurança'];
-  // As 19 abas que o staff ve (11 restritas + 8 pessoais). Se uma ficar fora de
+  // As 18 abas que o staff ve (11 restritas + 7 pessoais). Se uma ficar fora de
   // qualquer grupo, o teste abaixo nao a encontra ao percorrer os grupos.
   const TODAS_ABAS_STAFF = [
     'Horário', 'Mensagens', 'Automação', 'Roteamento', 'Follow-up',
@@ -150,7 +153,7 @@ describe('SettingsView — agrupamento em dois niveis', () => {
     'CSAT', 'NPS',
     'Global', 'Mídia',
     'Notificações', 'Aparência', 'Atalhos', 'Sons',
-    'Meus dados', 'Dispositivos', 'Assinatura de e-mail',
+    'Dispositivos', 'Assinatura de e-mail',
   ];
 
   it('staff: barra de categorias mostra os 6 grupos logicos', () => {
@@ -161,7 +164,7 @@ describe('SettingsView — agrupamento em dois niveis', () => {
     }
   });
 
-  it('staff: percorrer os grupos expoe as 19 abas, sem aba orfa e sem duplicata', () => {
+  it('staff: percorrer os grupos expoe as 18 abas, sem aba orfa e sem duplicata', () => {
     roleState.isAdmin = true;
     render(<SettingsView />);
     const vistas: string[] = [];
@@ -233,7 +236,7 @@ describe('SettingsView — aba Dispositivos (pessoal)', () => {
   it('agente alcanca o grupo Conta e seguranca e a aba Dispositivos', () => {
     render(<SettingsView />);
     fireEvent.click(screen.getByRole('button', { name: 'Conta e segurança' }));
-    expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Meus dados', 'Dispositivos', 'Assinatura de e-mail']);
+    expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Dispositivos', 'Assinatura de e-mail']);
   });
 
   it('o painel monta sem guard de staff (agente ve o proprio DevicesPanel)', () => {
@@ -250,7 +253,7 @@ describe('SettingsView — aba Dispositivos (pessoal)', () => {
     roleState.isAdmin = true;
     render(<SettingsView />);
     fireEvent.click(screen.getByRole('button', { name: 'Conta e segurança' }));
-    expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Meus dados', 'Dispositivos', 'Assinatura de e-mail']);
+    expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Dispositivos', 'Assinatura de e-mail']);
     expect(screen.getByTestId('stub-devices')).toBeInTheDocument();
   });
 });
