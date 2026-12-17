@@ -463,7 +463,7 @@ export function RadarPhase8to15Panel({
           <button
             type="button"
             onClick={() => onInsertText(minQty.draftLine)}
-            className="mt-1.5 rounded-md bg-amber-600 px-2 py-1 text-3xs font-medium text-white hover:bg-amber-700"
+            className="mt-1.5 rounded-md bg-warning px-2 py-1 text-3xs font-medium text-warning-foreground hover:bg-warning/90"
           >
             Usar sugestão
           </button>
