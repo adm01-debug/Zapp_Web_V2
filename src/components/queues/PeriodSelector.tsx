@@ -47,7 +47,13 @@ export function PeriodSelector({ value, dateRange, onChange }: PeriodSelectorPro
 
   const handlePeriodChange = (period: PeriodOption) => {
     if (period === 'custom') {
-      setIsCustomOpen(true);
+      // Adiado para o proximo tick: abrir o Popover ainda dentro do clique que
+      // seleciona o item do DropdownMenu faz o DismissableLayer do Popover
+      // (recem-montado) tratar esse MESMO clique, ainda se propagando ate o
+      // document, como um clique "fora" dele e fecha-lo em seguida
+      // (regressao exposta pelo bump de @radix-ui/react-dismissable-layer
+      // 1.2.1 -> 1.2.4 em @radix-ui/react-popover, PR #3827).
+      setTimeout(() => setIsCustomOpen(true), 0);
       return;
     }
 
