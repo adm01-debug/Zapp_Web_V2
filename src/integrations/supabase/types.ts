@@ -13573,6 +13573,7 @@ export type Database = {
           p_department_id: string
           p_profile_id: string
         }
+        Args: { p_department_id: string; p_profile_id: string }
         Returns: Json
       }
       add_contact_tag: {
@@ -14368,6 +14369,10 @@ export type Database = {
       decrypt_gmail_token: { Args: { p_encrypted: string }; Returns: string }
       delete_contact: { Args: { p_id: string }; Returns: string }
       delete_contacts: { Args: { p_ids: string[] }; Returns: number }
+      delete_department_invite: {
+        Args: { p_invite_id: string }
+        Returns: Json
+      }
       delete_department: {
         Args: { p_department_id: string; p_move_to?: string }
         Returns: Json
@@ -16001,6 +16006,7 @@ export type Database = {
           p_department_id: string
           p_profile_id: string
         }
+        Args: { p_department_id: string; p_profile_id: string }
         Returns: Json
       }
       remove_team_member: {

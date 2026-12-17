@@ -190,6 +190,10 @@ export function useDeleteDepartmentInvite(departmentId: string) {
       if (error) throw error;
       const result = (data ?? null) as { ok?: boolean; error?: string } | null;
       if (!result?.ok) throw new Error(result?.error ?? 'revoke_department_invite_failed');
+      const { data, error } = await supabase.rpc('delete_department_invite', { p_invite_id: inviteId });
+      if (error) throw error;
+      const result = (data ?? null) as { ok?: boolean; error?: string } | null;
+      if (!result?.ok) throw new Error(result?.error ?? 'delete_department_invite_failed');
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.departments.invites(departmentId) });
