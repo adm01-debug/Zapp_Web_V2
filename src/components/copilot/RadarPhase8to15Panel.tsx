@@ -36,7 +36,6 @@ import { useAudioTone } from '@/hooks/copilot/useAudioTone';
 import { useBiasChecker } from '@/hooks/copilot/useBiasChecker';
 import { useCopilotSupervisor, type CopilotInsight } from '@/hooks/copilot/useCopilotSupervisor';
 import { useContactCrmAttributes } from '@/hooks/crm/useContactCrmAttributes';
-import { QueryClientContext } from '@tanstack/react-query';
 
 import { ObjectionHandlerCard } from './ObjectionHandlerCard';
 import { DiscountGuardrailBanner } from './DiscountGuardrailBanner';
@@ -48,9 +47,20 @@ import { PurchaseSignalAlert } from './PurchaseSignalAlert';
 import { CoachingTipBanner } from './CoachingTipBanner';
 import { ProductRecommendationCard } from './ProductRecommendationCard';
 
-import { useCallback, useContext, useState } from 'react';
+import { useCallback, useContext, useEffect, useState } from 'react';
 import { ShieldAlert, Shield, Zap, AlertTriangle, MessageCircle, Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
+
+/**
+ * Le a UF do contato sem derrubar o painel onde nao existe QueryClient.
+ * `useContactCrmAttributes` usa `useQuery`, que exige contexto mesmo com
+ * `enabled: false`; em preview e testes esse provider nao existe e o erro
+ * "No QueryClient set" matava o painel inteiro por causa do frete.
+ */
+function useUfDoContato(contactId: string | undefined | null): string | null {
+  const crmAttributes = useContactCrmAttributes(contactId);
+  return crmAttributes.data?.state ?? null;
+}
 
 interface RadarPhase8to15PanelProps {
   lastClientMessage: string;
@@ -144,12 +154,10 @@ export function RadarPhase8to15Panel({
   // CV-076/078/087
   const tradeOffer = useTradeOffer({ clientText: lastClientMessage });
   const minQty = useMinQuantityAlternative({ lastClientMessage });
-  // O painel aparece tambem em arvores sem QueryClient (preview e testes). La o
+  // O painel aparece tambem em arvores sem QueryClient (preview e testes). O
   // hook de CRM lancaria "No QueryClient set" e derrubaria TODO o painel so por
-  // causa do frete; aqui a UF fica indisponivel e o resto continua na tela.
-  const temQueryClient = useContext(QueryClientContext) !== undefined;
-  const crmAttributes = useContactCrmAttributes(temQueryClient ? contactId : null);
-  const ufContato = temQueryClient ? (crmAttributes.data?.state ?? null) : null;
+  // causa do frete, entao a UF vem de uma leitura que so acontece com provider.
+  const ufContato = useUfDoContato(contactId);
   const freight = useFreightEstimate({ stateCode: ufContato });
   // CV-102/117/121
   const tone = useAudioTone({ transcribedText: lastClientMessage });
