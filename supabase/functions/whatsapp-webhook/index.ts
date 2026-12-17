@@ -5,11 +5,6 @@ import { getCorsHeaders, jsonResponse, errorResponse, Logger, requireEnv, enforc
 import { verifyMetaWebhookSignature } from "../_shared/hmac-validation.ts";
 import { shouldUpdateStatus } from "../_shared/evolution-helpers.ts";
 import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
-import {
-  detectarPodeFechar,
-  publicarSinalPodeFechar,
-  type SinalPodeFechar,
-} from "../_shared/pode-fechar.ts";
 
 const WhatsAppStatusSchema = z.object({
   id: z.string().max(500),
@@ -59,13 +54,6 @@ const META_MESSAGE_TYPES = new Set([
   'vcard', 'ptt', 'link', 'template', 'interactive', 'order',
   'product', 'catalog',
 ]);
-
-/** Linha devolvida por `ingest_inbound_message` (setof). */
-interface IngestaoInbound {
-  message_id: string | null;
-  contact_id: string | null;
-  outcome: string | null;
-}
 
 // timestamp da Meta pode nao ser numerico: sem o guard, new Date(NaN) derrubava
 // o handler inteiro com 500 e perdia TODOS os eventos do lote.
@@ -249,9 +237,7 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
               // body presente mas vazio/so espacos nao e nullish: cai no mesmo
               // placeholder da coluna NOT NULL.
               const body = message.text?.body;
-              // O retorno do RPC traz `message_id` e `contact_id`: sao esses ids
-              // (nao o wamid) que alimentam o contrato `cliente.sinalizou_fechamento`.
-              const { data: ingerida, error: rpcError } = await supabase.rpc('ingest_inbound_message', {
+              const { error: rpcError } = await supabase.rpc('ingest_inbound_message', {
                 p_connection_id: connectionId,
                 p_phone: phone,
                 p_push_name: value.contacts?.[0]?.profile?.name ?? null,
@@ -264,87 +250,6 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
               if (rpcError) {
                 log.error("ingest_inbound_message failed", { externalId: message.id, error: rpcError.message });
                 throw new Error(`ingest_inbound_message failed: ${rpcError.message}`);
-              }
-              // "Pode fechar" do cliente -> evento do kit (cliente.sinalizou_fechamento@v1).
-              // A mensagem ja foi ingerida acima: falha aqui nunca pode virar 500 (a Meta
-              // reenviaria o lote), e o desfecho fica em pode_fechar_sinais — o sinal nao
-              // some em silencio (K7: quem formaliza e o Champions; o Zapp so avisa).
-              const gatilho = detectarPodeFechar(body);
-              // RPC de `setof` volta como array; o supabase-js pode devolver objeto
-              // unico em clientes antigos, entao aceita as duas formas.
-              const linha = Array.isArray(ingerida)
-                ? (ingerida[0] as IngestaoInbound | undefined)
-                : (ingerida as IngestaoInbound | null);
-              const mensagemId = linha?.message_id ?? null;
-              const conversaId = linha?.contact_id ?? null;
-              if (gatilho && (!mensagemId || !conversaId)) {
-                // Sem os ids internos nao ha chave de negocio: a reentrega da Meta
-                // (outcome `duplicate`) cai aqui e nao republica — o evento da
-                // primeira entrega ja existe com `sinal:{message_id}`.
-                log.warn("pode-fechar: sem ids internos, sinal nao publicado", {
-                  gatilho,
-                  externalId: message.id,
-                  outcome: linha?.outcome ?? null,
-                });
-              }
-              if (gatilho && mensagemId && conversaId) {
-                const sinal: SinalPodeFechar = {
-                  mensagemId,
-                  conversaId,
-                  conexaoId: connectionId,
-                  recebidoEm: timestampToIso(message.timestamp),
-                };
-                const publicacao = publicarSinalPodeFechar(
-                  sinal,
-                  gatilho,
-                  async (parametros) => {
-                    const { data, error } = await supabase.rpc("eventos_publicar", parametros);
-                    return { data, error };
-                  },
-                )
-                  .then(async (resultado) => {
-                    if (resultado.status !== "publicado") {
-                      log.warn("pode-fechar: sinal nao publicado no kit", {
-                        gatilho,
-                        externalId: message.id,
-                        status: resultado.status,
-                        motivo: resultado.motivo ?? null,
-                      });
-                    }
-                    const { error: trilhaError } = await supabase
-                      .from("pode_fechar_sinais")
-                      .upsert(
-                        {
-                          external_id: message.id,
-                          mensagem_id: mensagemId,
-                          conversa_id: conversaId,
-                          telefone: phone,
-                          connection_id: connectionId,
-                          gatilho,
-                          texto: body ?? "",
-                          status: resultado.status,
-                          evento_id: resultado.eventoId ?? null,
-                          motivo: resultado.motivo ?? null,
-                          recebido_em: timestampToIso(message.timestamp),
-                        },
-                        { onConflict: "external_id", ignoreDuplicates: true },
-                      );
-                    if (trilhaError) {
-                      log.error("pode-fechar: trilha nao gravada", {
-                        externalId: message.id,
-                        error: trilhaError.message,
-                      });
-                    }
-                  })
-                  .catch((erro) => {
-                    log.error("pode-fechar: erro inesperado", {
-                      externalId: message.id,
-                      error: erro instanceof Error ? erro.message : String(erro),
-                    });
-                  });
-                const runtime = (globalThis as { EdgeRuntime?: { waitUntil?: (p: Promise<unknown>) => void } }).EdgeRuntime;
-                if (runtime?.waitUntil) runtime.waitUntil(publicacao);
-                else await publicacao;
               }
               ingested++;
             }
