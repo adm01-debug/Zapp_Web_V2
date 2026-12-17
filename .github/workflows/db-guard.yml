@@ -401,6 +401,22 @@ jobs:
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/anon-privileges-contact-messages.test.sh
 
+      # CT-086 (lixeira de contatos): a migration 20261213173000 declara as 4 funcoes
+      # do ciclo lixeira -> restaurar -> expurgar. Sem prova executavel, um
+      # `create or replace` futuro pode reabrir o EXECUTE para anon, frouxar o filtro
+      # de can_edit_contact (agente volta a ver contato de outro dono) ou trocar o
+      # DELETE fisico por uma sequencia que deixa conversa orfa. O harness aplica a
+      # migration real em PostgreSQL 17 descartavel e prova, por papel, os 51
+      # invariantes (assinatura/volatilidade, escopo, busca, teto de pagina,
+      # restaurar, expurgo com FK bloqueante, sem sessao, ACL fechada).
+      # SKIP_DOCKER_SHIM=1 porque cria os papeis anon/authenticated/service_role
+      # (globais no cluster) e inicia container proprio.
+      - name: Simular ciclo da lixeira de contatos (CT-086)
+        env:
+          CT086_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/ct086-contact-trash.test.sh
+
       # N-127/N-127b (resgate): template do Talk X em campanha nao pode ser apagado —
       # o DELETE direto na tabela era aceito pela policy de dono/staff e a FK
       # ON DELETE SET NULL orfava a campanha. O harness prova o delta em PostgreSQL 17
