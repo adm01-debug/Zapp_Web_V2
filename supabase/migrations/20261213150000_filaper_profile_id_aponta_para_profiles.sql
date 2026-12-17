@@ -11,6 +11,18 @@
 --     tabelas que guardam `profile_id` (ex.: queue_members);
 --  3) normaliza no servidor quem ainda manda `auth.uid()` no insert, para que a tela em uso nao
 --     perca a dispensa enquanto o cliente nao é atualizado.
+-- FILA-PER — a dispensa de alerta de fila deixa de morrer no recarregamento.
+--
+-- Antes: `dismissedAlerts` era `useState<Set<string>>` em QueuesView — ao recarregar a tela o
+-- alerta voltava e nao havia quem dispensou, quando, nem qual era o valor medido.
+-- Agora: cada dispensa (e cada "reexibir") vira uma linha imutavel aqui. A tela le a dispensa
+-- mais recente por fila/tipo/usuario e so esconde quando a dispensa e do mesmo porte ou pior que
+-- o alerta atual — alerta que PIORA volta a aparecer sozinho. Append-only de proposito.
+--
+-- `profile_id` aponta para `profiles(id)`, e nao para `auth.users(id)`: em `profiles` o id NAO e
+-- o id do `auth.users` (o vinculo e `profiles.user_id`). O default e as policies usam
+-- `current_profile_id()`, o mesmo criterio de `queue_members`, e o gatilho normaliza quem ainda
+-- manda `auth.uid()` no insert, para a tela em uso nao perder a dispensa.
 
 create table if not exists public.queue_alert_dismissals (
   id uuid primary key default gen_random_uuid(),
