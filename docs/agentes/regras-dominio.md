@@ -70,3 +70,4 @@ Ler quando mexer em Talk X/campanhas, contatos, convites de departamento ou no i
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 -->   contato não têm série histórica — não reintroduzir % de variação sem query real.
+<!-- origem 3963 -->   contato não têm série histórica — não reintroduzir % de variação sem query real.
