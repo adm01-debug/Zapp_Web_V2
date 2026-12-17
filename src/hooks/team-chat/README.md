@@ -111,6 +111,10 @@ a fábrica sem argumento devolve a raiz (não um `undefined` no lugar do id):
 - `queryKeys.performance(conversationId)`
 - `queryKeys.participantStats(conversationId)`
 - `queryKeys.departments.list()`
+- `queryKeys.departments.managers(departmentId)` — quem administra o departamento
+  (tabela `department_managers`, TC-005/F47).
+- `queryKeys.departments.managerAccess(departmentId, profileId)` — resposta do RPC
+  `is_department_manager_or_admin` por departamento para aquele perfil.
 - `queryKeys.departments.members()` — mesma chave de `useDepartmentProfiles`
   (o id do departamento NÃO entra: a RPC `get_team_profiles` devolve a lista
   inteira e o cache é um só).
