@@ -11371,6 +11371,37 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-a11y-focus-outline-ratchet",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/a11y-focus-outline-ratchet.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/a11y-focus-outline-ratchet.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-a11y-focus-outline-ratchet-unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     }
   ],
   "ci": [

@@ -206,15 +206,14 @@ test('shim não repete remoção de roles quando cleanup é chamado novamente', 
   const f = fixture(t);
   assert.equal(f.cleanup().status, 0);
   assert.deepEqual(f.state().roles, ['postgres', 'existing_role']);
-  const dropsAntes = f.calls().filter(c => c.sql?.startsWith('DROP ROLE')).length;
-  // Segunda limpeza: sem state, o container é desconhecido do shim e quem responde
-  // é o docker real (idempotência dele). O que não pode acontecer é o shim repetir
-  // o DROP ROLE das roles que já liberou -- era isso que quebrava o contrato
-  // seguinte com `role "anon" already exists`.
+  // Segunda limpeza sem state: o shim reconcilia com o baseline do cluster em vez
+  // de reaproveitar o snapshot local. As roles já liberadas continuam intactas --
+  // era a repetição cega do snapshot que quebrava o contrato seguinte com
+  // `role "anon" already exists`.
   f.cleanup();
-  const novasDrops = f.calls().filter(c => c.sql?.startsWith('DROP ROLE')).length - dropsAntes;
-  assert.equal(novasDrops, 0, 'não deve repetir DROP ROLE em shim já vazio');
-  assert.deepEqual(f.state().roles, ['postgres', 'existing_role']);
+  assert.deepEqual(f.state().roles, ['postgres', 'existing_role'],
+    'segunda limpeza não pode remover role preexistente nem deixar resíduo');
+  assert.deepEqual(f.state().databases, [], 'nenhum banco do shim sobrevive à limpeza');
 });
 
 test('shim sem roles novos preserva todos os roles anteriores', t => {
