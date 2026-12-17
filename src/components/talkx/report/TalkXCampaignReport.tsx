@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { ChevronLeft, Download, ExternalLink, FileBarChart2, FileText, Lightbulb, Mail, Timer } from 'lucide-react';
 
 import { fromTable, supabase } from '@/lib/supabaseHelpers';
+import { useTalkXReportEmail } from '@/hooks/integrations/useTalkXReportEmail';
 import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';
 import { useDownloadPermission } from '@/hooks/system/useDownloadPermission';
 import { useTalkXReportEmail } from '@/hooks/integrations/useTalkXReportEmail';
@@ -257,6 +258,19 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
   const handleGranularity = useCallback((next: TalkXReportGranularity) => setGranularity(next), []);
   const handleMetric = useCallback((next: TalkXReportHeatmapMetric) => setHeatmapMetric(next), []);
 
+  // A edge `talkx-report` estava implantada e sem chamador no front. Só o
+  // proprietário da campanha recebe por e-mail (a edge devolve 403 para os outros).
+  const { sendReport, sending: emailSending } = useTalkXReportEmail();
+  const handleEmailReport = useCallback(async () => {
+    if (emailSending) return;
+    const resultado = await sendReport(campaign.id);
+    if (resultado.ok) {
+      toast.success(resultado.to ? `Relatório enviado para ${resultado.to}` : 'Relatório enviado por e-mail');
+    } else {
+      toast.error(resultado.message ?? 'Não foi possível enviar o relatório por e-mail. Tente de novo.');
+    }
+  }, [campaign.id, sendReport, emailSending]);
+
   // Audit ZAPP-23: os botoes CSV/PDF sairam. A lista de resultados nao pode ser
   // exportada para fora do sistema (regra "proibido exportar"), nem pelo gate
   // can_download: o dado fica na tela.
@@ -348,6 +362,16 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
               Abrir Monitor
             </button>
           )}
+          <button
+            type="button"
+            onClick={() => { void handleEmailReport(); }}
+            disabled={emailSending}
+            title="Envia este relatório por e-mail para quem criou a campanha"
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50 disabled:opacity-50"
+          >
+            <Mail className="w-4 h-4" />
+            {emailSending ? 'Enviando…' : 'E-mail'}
+          </button>
         </div>
       </div>
 
