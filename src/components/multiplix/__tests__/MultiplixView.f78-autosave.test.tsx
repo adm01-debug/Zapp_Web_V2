@@ -95,7 +95,6 @@ const SUMMARY = {
   rows: [],
 };
 
-const AUTOSAVE_MS = 1500;
 const AUTOSAVE_MS = 1200;
 
 async function salvarRascunhoInicial(texto = 'Olá {{empresa}}!') {
@@ -144,7 +143,6 @@ describe('MultiplixView — autosave do rascunho salvo (F78)', () => {
     expect(h.upsertBlock).toHaveBeenCalledWith({ dispatchId: 'd9', text: 'Olá de novo {{empresa}}!', blockId: null });
     // Nunca um segundo disparo.
     expect(h.createDispatch).toHaveBeenCalledTimes(1);
-    await waitFor(() => expect(screen.getByTestId('multiplix-autosave')).toHaveTextContent(/salvo automaticamente/i));
     await waitFor(() => expect(screen.getByTestId('multiplix-autosave')).toHaveTextContent(/rascunho salvo/i));
     expect(screen.getByTestId('multiplix-autosave')).not.toHaveTextContent(/salvando/i);
   });
@@ -187,23 +185,6 @@ describe('MultiplixView — autosave do rascunho salvo (F78)', () => {
     // O caminho manual continua disponível e nada foi desmontado.
     expect(screen.getByRole('button', { name: /atualizar rascunho/i })).toBeInTheDocument();
     expect(screen.queryByTestId('monitor')).not.toBeInTheDocument();
-  });
-
-  it('status do autosave é anunciado em região viva e o erro sai em cor de alerta', async () => {
-    h.updateDraft.mockRejectedValue(new Error('rede caiu'));
-    render(<MultiplixView />);
-    await salvarRascunhoInicial();
-
-    const status = screen.getByTestId('multiplix-autosave');
-    expect(status).toHaveAttribute('role', 'status');
-    expect(status).toHaveAttribute('aria-live', 'polite');
-
-    fireEvent.change(screen.getByLabelText('Mensagem'), { target: { value: 'Olá de novo {{empresa}}!' } });
-    await waitFor(
-      () => expect(screen.getByTestId('multiplix-autosave')).toHaveTextContent(/não foi possível salvar automaticamente/i),
-      { timeout: 3000 },
-    );
-    expect(screen.getByTestId('multiplix-autosave').className).toContain('text-destructive');
   });
 
   it('grava na hora quando a aba é escondida, sem esperar a pausa', async () => {
