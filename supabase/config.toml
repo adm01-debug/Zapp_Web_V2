@@ -26,9 +26,6 @@ verify_jwt = false
 [functions.batch-fetch-avatars]
 verify_jwt = false
 
-[functions.integration-messages]
-verify_jwt = false
-
 [functions.elevenlabs-webhook]
 verify_jwt = false
 
@@ -51,13 +48,6 @@ verify_jwt = true
 # valida novamente o JWT e deriva o agente da sessao antes de obter um lease.
 [functions.message-delivery]
 verify_jwt = true
-
-# Canal de mensagem dos outros sistemas Promo (Gifts, Champions, automacoes).
-# Quem chama e servidor-a-servidor com x-cron-secret (EXTERNAL_SEND_SECRET), sem
-# JWT de usuario; o gateway recusaria antes de a guarda interna rodar. A funcao
-# falha fechada (503) quando o segredo nao esta configurado e exige >=16 chars.
-[functions.external-send-message]
-verify_jwt = false
 
 # Gateway com autenticacao interna obrigatoria: JWT de usuario/service_role ou
 # x-cron-secret para o worker. verify_jwt=false permite o cron externo; a funcao
@@ -108,6 +98,7 @@ verify_jwt = true
 [functions.ai-usage-outbox-drain]
 verify_jwt = false
 
+
 # Kit de eventos (promo-tarefas 0.19.6) — despachante da outbox. Chamado pelo
 # pg_cron a cada minuto com x-cron-secret igual a PROMO_EVENTOS_CRON_SECRET; sem
 # o header responde 401. Segredos por destino ficam em PROMO_EVENTOS_* (o nome
@@ -139,3 +130,7 @@ verify_jwt = false
 [functions.tarefas-inbox]
 verify_jwt = false
 
+# Webhooks de saida do Zapp para os sistemas internos (assinatura HMAC).
+# Drenado por cron com x-cron-secret.
+[functions.webhook-dispatch]
+verify_jwt = false

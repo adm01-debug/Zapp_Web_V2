@@ -2,9 +2,9 @@
  * Contrato v1 do gateway de mensagens do Zapp Web V2 (`integration-send`).
  *
  * Um sistema interno da Promo (Promo Supply, Singu, Fator X, DP, Sentinela,
- * Visão, Loggi, Lalamove, Match, n8n) pede "mande esta mensagem para este
+ * VisÃ£o, Loggi, Lalamove, Match, n8n) pede "mande esta mensagem para este
  * colaborador ou para este grupo de trabalho" e o Zapp entrega pelo WhatsApp,
- * registrando o envio no histórico do inbox.
+ * registrando o envio no histÃ³rico do inbox.
  */
 
 export type IntegrationChannel = "whatsapp" | "auto";
@@ -36,24 +36,24 @@ export interface IntegrationContractError {
   message: string;
 }
 
-/** Códigos estáveis → HTTP. O cliente decide pelo `code`, nunca pela mensagem. */
+/** CÃ³digos estÃ¡veis â†’ HTTP. O cliente decide pelo `code`, nunca pela mensagem. */
 export const INTEGRATION_ERRORS = {
-  unauthorized: { status: 401, message: "Credencial de integração inválida" },
-  disabled: { status: 503, message: "Gateway de integração desligado" },
-  idempotency_key_required: { status: 400, message: "Cabeçalho Idempotency-Key (uuid) é obrigatório" },
-  idempotency_conflict: { status: 409, message: "Idempotency-Key reutilizada com outro conteúdo" },
-  invalid_body: { status: 400, message: "Corpo do pedido inválido" },
+  unauthorized: { status: 401, message: "Credencial de integraÃ§Ã£o invÃ¡lida" },
+  disabled: { status: 503, message: "Gateway de integraÃ§Ã£o desligado" },
+  idempotency_key_required: { status: 400, message: "CabeÃ§alho Idempotency-Key (uuid) Ã© obrigatÃ³rio" },
+  idempotency_conflict: { status: 409, message: "Idempotency-Key reutilizada com outro conteÃºdo" },
+  invalid_body: { status: 400, message: "Corpo do pedido invÃ¡lido" },
   payload_too_large: { status: 413, message: "Corpo do pedido acima do limite" },
-  channel_not_allowed: { status: 403, message: "Canal não liberado para este cliente" },
-  channel_not_implemented: { status: 501, message: "Canal ainda não suportado pelo gateway" },
+  channel_not_allowed: { status: 403, message: "Canal nÃ£o liberado para este cliente" },
+  channel_not_implemented: { status: 501, message: "Canal ainda nÃ£o suportado pelo gateway" },
   rate_limited: { status: 429, message: "Limite de envio por minuto atingido" },
-  invalid_recipient_phone: { status: 422, message: "Telefone do destinatário inválido" },
-  recipient_suppressed: { status: 422, message: "Destinatário pediu para não receber mensagens" },
-  message_group_not_found: { status: 404, message: "Grupo de trabalho não encontrado" },
-  message_group_not_deliverable: { status: 422, message: "Grupo sem JID válido para envio" },
-  no_connected_whatsapp_connection: { status: 503, message: "Nenhuma conexão WhatsApp conectada" },
+  invalid_recipient_phone: { status: 422, message: "Telefone do destinatÃ¡rio invÃ¡lido" },
+  recipient_suppressed: { status: 422, message: "DestinatÃ¡rio pediu para nÃ£o receber mensagens" },
+  message_group_not_found: { status: 404, message: "Grupo de trabalho nÃ£o encontrado" },
+  message_group_not_deliverable: { status: 422, message: "Grupo sem JID vÃ¡lido para envio" },
+  no_connected_whatsapp_connection: { status: 503, message: "Nenhuma conexÃ£o WhatsApp conectada" },
   delivery_failed: { status: 502, message: "Falha ao entregar a mensagem" },
-  not_found: { status: 404, message: "Pedido não encontrado" },
+  not_found: { status: 404, message: "Pedido nÃ£o encontrado" },
   internal_error: { status: 500, message: "Erro interno" },
 } as const;
 
@@ -68,7 +68,7 @@ export function integrationError(code: IntegrationErrorCode): IntegrationContrac
   return { code, status: entry.status, message: entry.message };
 }
 
-/** Mapeia a exceção SQL (RAISE EXCEPTION '<code>') para o código do contrato. */
+/** Mapeia a exceÃ§Ã£o SQL (RAISE EXCEPTION '<code>') para o cÃ³digo do contrato. */
 export function integrationErrorFromDatabase(message: string | null | undefined): IntegrationErrorCode {
   const raw = (message ?? "").trim();
   if (isIntegrationErrorCode(raw)) return raw;
@@ -93,7 +93,7 @@ function asTrimmedString(value: unknown, max: number): string | null {
   return trimmed;
 }
 
-/** Valida o corpo do pedido. Não resolve nada no banco. */
+/** Valida o corpo do pedido. NÃ£o resolve nada no banco. */
 export function parseIntegrationSendBody(
   input: unknown,
   options: { textOptional?: boolean } = {},
@@ -174,8 +174,8 @@ export function parseIntegrationSendBody(
 }
 
 /**
- * Hash estável do pedido: detecta reuso da mesma Idempotency-Key com outro
- * conteúdo (409) sem nunca guardar o texto da mensagem em claro na comparação.
+ * Hash estÃ¡vel do pedido: detecta reuso da mesma Idempotency-Key com outro
+ * conteÃºdo (409) sem nunca guardar o texto da mensagem em claro na comparaÃ§Ã£o.
  */
 export async function hashIntegrationRequest(
   value: IntegrationSendBody,
