@@ -26,9 +26,6 @@ verify_jwt = false
 [functions.batch-fetch-avatars]
 verify_jwt = false
 
-[functions.integration-messages]
-verify_jwt = false
-
 [functions.elevenlabs-webhook]
 verify_jwt = false
 
@@ -51,13 +48,6 @@ verify_jwt = true
 # valida novamente o JWT e deriva o agente da sessao antes de obter um lease.
 [functions.message-delivery]
 verify_jwt = true
-
-# Canal de mensagem dos outros sistemas Promo (Gifts, Champions, automacoes).
-# Quem chama e servidor-a-servidor com x-cron-secret (EXTERNAL_SEND_SECRET), sem
-# JWT de usuario; o gateway recusaria antes de a guarda interna rodar. A funcao
-# falha fechada (503) quando o segredo nao esta configurado e exige >=16 chars.
-[functions.external-send-message]
-verify_jwt = false
 
 # Gateway com autenticacao interna obrigatoria: JWT de usuario/service_role ou
 # x-cron-secret para o worker. verify_jwt=false permite o cron externo; a funcao
@@ -113,6 +103,7 @@ verify_jwt = true
 [functions.ai-usage-outbox-drain]
 verify_jwt = false
 
+
 # Kit de eventos (promo-tarefas 0.19.6) — despachante da outbox. Chamado pelo
 # pg_cron a cada minuto com x-cron-secret igual a PROMO_EVENTOS_CRON_SECRET; sem
 # o header responde 401. Segredos por destino ficam em PROMO_EVENTOS_* (o nome
@@ -141,5 +132,33 @@ verify_jwt = false
 # sem JWT: com verify_jwt = true o gateway devolvia 401 antes de a funcao conferir a assinatura.
 # Segredo: PROMO_TAREFAS_WEBHOOK_SECRETS. Sem segredo a edge e fail-closed e nao grava nada.
 # tarefas-api continua com JWT (quem chama e o usuario logado).
+
 [functions.tarefas-inbox]
+verify_jwt = false
+
+# ---------------------------------------------------------------------------
+# Porta unica de mensageria do ecossistema (Joaquim, 14/12/2026: toda mensagem
+# a colaborador ou grupo de trabalho sai pelo Zapp Web V2).
+# Autenticacao interna: Bearer ZAPP_INTEGRATION_API_KEY / chave zk_live_ por
+# cliente / x-cron-secret. Nenhuma aceita JWT de usuario, entao verify_jwt=false
+# e a funcao responde 401 fail-closed antes de tocar no banco.
+
+[functions.integration-messages]
+verify_jwt = false
+
+# Camada de endereco (colaborador por e-mail, grupo por group_key) + ledger de
+# idempotencia por request_id. Mesmo gate: EXTERNAL_SEND_SECRET no header.
+
+[functions.external-send-message]
+verify_jwt = false
+
+# Recado de maquina a colaborador/grupo (x-zapp-notify-secret). Fail-closed.
+
+[functions.zapp-notify]
+verify_jwt = false
+
+# Webhooks de saida do Zapp para os sistemas internos (assinatura HMAC).
+# Drenado por cron com x-cron-secret.
+
+[functions.webhook-dispatch]
 verify_jwt = false
