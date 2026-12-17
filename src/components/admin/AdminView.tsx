@@ -14,7 +14,8 @@ import { PasswordStrengthMeter } from '@/components/auth/PasswordStrengthMeter';
 import {
   Shield, Users, Search, Crown, UserCog, User, History, RefreshCw,
   UserPlus, Building, Building2, Loader2,
-  AlertTriangle, CalendarClock, ChevronLeft, ChevronRight, Power, Fingerprint, Share2, Network, Gauge,
+  AlertTriangle, CalendarClock, ChevronLeft, ChevronRight, Power, Fingerprint, Share2, Network,
+  Gauge,
   type LucideIcon,
 } from 'lucide-react';
 import { useUserRole, AppRole } from '@/hooks/system/useUserRole';
