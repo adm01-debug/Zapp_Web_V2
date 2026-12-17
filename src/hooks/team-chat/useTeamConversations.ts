@@ -32,7 +32,8 @@ export function useTeamConversations() {
       // vindo da tabela: o painel usa `created_by` para saber se o usuário criou
       // o grupo e a lista usa `avatar_url`. Os membros também seguem sendo
       // carregados — a lista de participantes e o estado de mute do painel saem
-      // de `members`.
+      // de `members`. `profile.user_id` é a chave do mapa de presença da lista
+      // (F73/TC66): sem ele a lista não tem como ler `agent_presence`.
       const [convResult, membersResult] = await Promise.all([
         supabase
           .from('team_conversations')
@@ -41,7 +42,7 @@ export function useTeamConversations() {
           .order('updated_at', { ascending: false }),
         supabase
           .from('team_conversation_members')
-          .select('*, profile:profiles(id, name, email, avatar_url, is_active)')
+          .select('*, profile:profiles(id, user_id, name, email, avatar_url, is_active)')
           .in('conversation_id', convIds),
       ]);
 
