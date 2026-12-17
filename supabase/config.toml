@@ -148,3 +148,12 @@ verify_jwt = false
 # Drenado por cron com x-cron-secret.
 [functions.webhook-dispatch]
 verify_jwt = false
+
+# Recebedor de eventos do kit promo-tarefas que APLICA o evento (tarefas_processar_evento:
+# colaborador.*, calendario.feriado.*, regras de tarefa). Caller e o despachante de outro
+# SISTEMA (DP V3...), que so manda a assinatura HMAC (x-webhook-signature + x-timestamp),
+# sem JWT: com verify_jwt = true o gateway devolvia 401 antes de a funcao conferir a assinatura.
+# Segredo: PROMO_TAREFAS_WEBHOOK_SECRETS. Sem segredo a edge e fail-closed e nao grava nada.
+# tarefas-api continua com JWT (quem chama e o usuario logado).
+[functions.tarefas-inbox]
+verify_jwt = false
