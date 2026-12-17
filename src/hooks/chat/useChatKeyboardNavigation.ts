@@ -33,17 +33,13 @@ export function useChatKeyboardNavigation({
       return;
     }
 
-    // If typing in input, don't trigger navigation shortcuts
-    if (isInputFocused && !event.ctrlKey && !event.metaKey) {
-      // Escape exits input focus and enters navigation mode
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        (target as HTMLElement).blur();
-        setIsNavigating(true);
-        setSelectedMessageIndex(messagesCount - 1);
-      }
-      return;
-    }
+    // Qualquer combinacao com modificador pertence ao atalho do sistema ou do app
+    // (Ctrl+K abre a busca), nao a navegacao por j/k — senao "Ctrl+K" virava "k".
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+    // Digitando no compositor: os atalhos de navegacao ficam quietos e Esc tambem. Tirar o
+    // foco do campo com Esc fazia o digitador perder o cursor no meio da mensagem.
+    if (isInputFocused) return;
 
     // Navigation mode shortcuts
     switch (event.key) {
