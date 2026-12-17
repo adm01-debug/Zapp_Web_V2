@@ -1,7 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { queryKeys } from './queryKeys';
-import { toast } from '@/hooks/ui/use-toast';
 
 export interface DepartmentProfile {
   id: string;
@@ -181,46 +180,16 @@ export function useCreateDepartmentInvite(departmentId: string) {
   });
 }
 
-/**
- * Revoga o convite pela RPC `public.delete_department_invite(p_invite_id)` (migration
- * 20261212000100). O cliente nao escreve mais em `department_audit_logs`: a policy de
- * INSERT foi revogada em 20261107143000 e o insert direto falhava em silencio, apagando
- * o registro de auditoria da revogacao (`actorName` fica na assinatura por compatibilidade
- * com quem chama; o ator da auditoria e resolvido dentro da RPC).
- */
-/**
- * Traduz a recusa das RPCs de membro/convite (`{ok:false, error}`) para o recado exibido
- * ao operador. O codigo vem do banco; texto desconhecido ou ausente cai no generico.
- */
-export function mensagemDoDepartamento(codigo?: string | null): string {
-  switch (codigo) {
-    case 'not_authorized':
-      return 'Apenas admin ou supervisor pode alterar os membros deste departamento.';
-    case 'cannot_remove_self':
-      return 'Você não pode tirar a si mesmo do departamento.';
-    case 'member_not_in_department':
-      return 'Esta pessoa não está neste departamento.';
-    case 'invite_not_found':
-      return 'Este convite já não existe.';
-    case 'profile_not_found':
-      return 'Pessoa não encontrada.';
-    default:
-      return 'Não foi possível concluir. Tente de novo.';
-  }
-}
-
 export function useDeleteDepartmentInvite(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
+    // A RPC apaga o convite e audita `invite_revoked` com o ator resolvido no banco.
+    // O `code` do convite nao vai para os details: e credencial de entrada no departamento.
     mutationFn: async ({ inviteId }: { inviteId: string; actorName: string }) => {
-      const { data, error } = await supabase.rpc('delete_department_invite', { p_invite_id: inviteId });
+      const { data, error } = await supabase.rpc('revoke_department_invite', { p_invite_id: inviteId });
       if (error) throw error;
-      // A RPC responde {ok:false, error} com HTTP 200.
       const result = (data ?? null) as { ok?: boolean; error?: string } | null;
-      if (!result?.ok) throw new Error(result?.error ?? 'delete_department_invite_failed');
-    },
-    onError: (erro: Error) => {
-      toast({ title: mensagemDoDepartamento(erro.message), variant: 'destructive' });
+      if (!result?.ok) throw new Error(result?.error ?? 'revoke_department_invite_failed');
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.departments.invites(departmentId) });
@@ -229,15 +198,11 @@ export function useDeleteDepartmentInvite(departmentId: string) {
   });
 }
 
-/**
- * Move o perfil para o departamento pela RPC `public.add_department_member` (migration
- * 20261212000100): a RPC atualiza `profiles.department_id` e grava a auditoria
- * `member_added` na mesma transacao. Antes o hook fazia UPDATE + insert de auditoria e
- * o insert era recusado pela RLS (sem policy de INSERT), sem erro visivel.
- */
 export function useAddDepartmentMember(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
+    // A RPC move o perfil de departamento e audita `member_added`; o INSERT direto em
+    // `department_audit_logs` foi revogado de authenticated em 20260928530000.
     mutationFn: async ({ profileId }: { profileId: string; profileName: string; actorName: string }) => {
       const { data, error } = await supabase.rpc('add_department_member', {
         p_department_id: departmentId,
@@ -247,9 +212,6 @@ export function useAddDepartmentMember(departmentId: string) {
       const result = (data ?? null) as { ok?: boolean; error?: string } | null;
       if (!result?.ok) throw new Error(result?.error ?? 'add_department_member_failed');
     },
-    onError: (erro: Error) => {
-      toast({ title: mensagemDoDepartamento(erro.message), variant: 'destructive' });
-    },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.departments.members() });
       qc.invalidateQueries({ queryKey: queryKeys.departments.audit(departmentId) });
@@ -257,15 +219,10 @@ export function useAddDepartmentMember(departmentId: string) {
   });
 }
 
-/**
- * Tira o perfil do departamento pela RPC `public.remove_department_member` (migration
- * 20261212000100), que atualiza `profiles.department_id` e grava a auditoria
- * `member_removed`. A RPC recusa remover a si mesmo (`cannot_remove_self`) e perfil que
- * nao esta naquele departamento.
- */
 export function useRemoveDepartmentMember(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
+    // A RPC desvincula o perfil e audita `member_removed` (mesma correcao do add).
     mutationFn: async ({ profileId }: { profileId: string; profileName: string; actorName: string }) => {
       const { data, error } = await supabase.rpc('remove_department_member', {
         p_department_id: departmentId,
@@ -274,9 +231,6 @@ export function useRemoveDepartmentMember(departmentId: string) {
       if (error) throw error;
       const result = (data ?? null) as { ok?: boolean; error?: string } | null;
       if (!result?.ok) throw new Error(result?.error ?? 'remove_department_member_failed');
-    },
-    onError: (erro: Error) => {
-      toast({ title: mensagemDoDepartamento(erro.message), variant: 'destructive' });
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.departments.members() });

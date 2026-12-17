@@ -27,12 +27,17 @@
 #   BLOCO C — o Rollback do próprio arquivo roda e devolve o estado anterior.
 #   BLOCO D — migration de compatibilidade valida os verbos emitidos pelo
 #             frontend (`add_member`, `delete_invite`) e preserva o legado.
+#   BLOCO E ? RPCs de membro e de exclusao de convite (20261214120000): o efeito e a
+#             auditoria canonica acontecem no banco (o INSERT de authenticated foi
+#             revogado em 20260928530000, entao o hook antigo nao auditava nada);
+#             membro comum nao autoriza e o codigo do convite nao vai para details.
 
 set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261007012808_department_invite_contract_audit_vocabulary.sql"
 compat_migration="$repo_root/supabase/migrations/20261030143745_team_chat_audit_actions_legacy_compat.sql"
+mig_membros="$repo_root/supabase/migrations/20261214120000_team_chat_membros_e_convite_rpc.sql"
 mig_e14="$repo_root/supabase/migrations/20260928500000_team_chat_e14_department_invitations_schema.sql"
 mig_e15="$repo_root/supabase/migrations/20260928510000_team_chat_e15_accept_department_invite_rpc.sql"
 mig_e16="$repo_root/supabase/migrations/20260928520000_team_chat_e16_create_department_invite_rpc.sql"
@@ -88,7 +93,7 @@ expect_error() {
 
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 docker info >/dev/null 2>&1 || fail 'Docker daemon nao esta acessivel'
-for f in "$migration" "$compat_migration" "$mig_e14" "$mig_e15" "$mig_e16" "$mig_e17"; do
+for f in "$migration" "$compat_migration" "$mig_membros" "$mig_e14" "$mig_e15" "$mig_e16" "$mig_e17"; do
   [[ -f "$f" ]] || fail "migration nao encontrada: $f"
 done
 
@@ -109,12 +114,11 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 cat > "$tmp_dir/pre.sql" <<'SQL'
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
-DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
-DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
-DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
-ALTER ROLE service_role BYPASSRLS;
+CREATE ROLE anon NOLOGIN;
+CREATE ROLE authenticated NOLOGIN;
+CREATE ROLE service_role NOLOGIN BYPASSRLS;
 
-CREATE SCHEMA IF NOT EXISTS auth;
+CREATE SCHEMA auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
   AS $$ SELECT coalesce(
        nullif(current_setting('request.jwt.claim.sub', true), ''),
@@ -469,5 +473,49 @@ expect_ok 'D.3 o verbo canonico invite_created continua aceito' \
   "INSERT INTO public.department_audit_logs(department_id, action, profile_id) VALUES ('$DEP1','invite_created','$P_ADM');"
 expect_ok 'D.4 verbos historicos existentes continuam aceitos' \
   "INSERT INTO public.department_audit_logs(department_id, action, profile_id) VALUES ('$DEP1','update_settings','$P_ADM');"
+
+printf '\n============ BLOCO E ? membros e convite pelas RPCs (auditoria no banco) ============\n'
+psql_file "$mig_membros" >/dev/null
+
+expect_value_as 'E.1 admin inclui membro pela RPC add_department_member' 'true' \
+  "$ADM" "SELECT (public.add_department_member('$DEP1','$P_MEMBRO'))->>'ok';"
+expect_value 'E.1b o perfil passou para o departamento' "$DEP1" \
+  "SELECT department_id::text FROM public.profiles WHERE id='$P_MEMBRO';"
+expect_value 'E.1c a auditoria member_added grava o ATOR em details.profile_name' 'ADM CANONICO' \
+  "SELECT details->>'profile_name' FROM public.department_audit_logs WHERE action='member_added' ORDER BY created_at DESC LIMIT 1;"
+expect_value 'E.1d a auditoria member_added grava quem foi incluido em details.member_name' 'MEMBRO' \
+  "SELECT details->>'member_name' FROM public.department_audit_logs WHERE action='member_added' ORDER BY created_at DESC LIMIT 1;"
+
+expect_value_as 'E.2 membro comum recebe not_authorized em add_department_member' 'not_authorized' \
+  "$MEMBRO" "SELECT (public.add_department_member('$DEP1','$P_MEMBRO2'))->>'error';"
+
+expect_value_as 'E.3 admin remove o membro pela RPC remove_department_member' 'true' \
+  "$ADM" "SELECT (public.remove_department_member('$DEP1','$P_MEMBRO'))->>'ok';"
+expect_value 'E.3b o perfil voltou a ficar sem departamento' '' \
+  "SELECT coalesce(department_id::text,'') FROM public.profiles WHERE id='$P_MEMBRO';"
+expect_value 'E.3c a auditoria member_removed foi gravada' 'member_removed' \
+  "SELECT action FROM public.department_audit_logs WHERE action='member_removed' ORDER BY created_at DESC LIMIT 1;"
+
+# o estado do MEMBRO3 vem dos blocos anteriores: zerar antes de provar o erro
+psql_sql "UPDATE public.profiles SET department_id = NULL WHERE id='$P_MEMBRO3';" >/dev/null
+expect_value_as 'E.4 remover quem nao e do departamento devolve not_member' 'not_member' \
+  "$ADM" "SELECT (public.remove_department_member('$DEP1','$P_MEMBRO3'))->>'error';"
+expect_value 'E.4b a recusa nao mexeu no perfil de quem nao era do departamento' '' \
+  "SELECT coalesce(department_id::text,'') FROM public.profiles WHERE id='$P_MEMBRO3';"
+
+# convite criado direto: no BLOCO C o rollback devolveu a RPC antiga (que autoriza por
+# profiles.role) e o ADM canonico vive em user_roles
+INV_E="$(psql_sql "INSERT INTO public.department_invitations(department_id, code, expires_at) VALUES ('$DEP2','REVOGA01', now() + interval '1 day') RETURNING id;" | tail -n1)"
+expect_value_as 'E.5 admin revoga o convite pela RPC revoke_department_invite' 'true' \
+  "$ADM" "SELECT (public.revoke_department_invite('$INV_E'))->>'ok';"
+expect_value 'E.5b o convite saiu de department_invitations' '0' \
+  "SELECT count(*) FROM public.department_invitations WHERE id='$INV_E';"
+expect_value 'E.5c a auditoria invite_revoked NAO leva o codigo do convite' 'false' \
+  "SELECT (details ? 'code')::text FROM public.department_audit_logs WHERE action='invite_revoked' ORDER BY created_at DESC LIMIT 1;"
+
+expect_value_as 'E.6 agente comum recebe not_authorized em revoke_department_invite' 'not_authorized' \
+  "$MEMBRO" "SELECT (public.revoke_department_invite('$INV_E'))->>'error';"
+
+printf '\n== BLOCO E: RPCs de membro e convite sem regressao ==\n'
 
 printf '\n== TODOS OS BLOCOS PASSARAM (A: defeito reproduzido · B: corrigido · C: rollback · D: compatibilidade live) ==\n'

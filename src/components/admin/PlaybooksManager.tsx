@@ -165,9 +165,9 @@ export function PlaybooksManager() {
         is_active: isActive,
       };
 
-      // `select('id')` devolve as linhas afetadas: a policy de escrita de `playbooks` filtra por
-      // dono, entao um UPDATE em playbook de outro perfil nao falha — volta vazio. Sem ler isso,
-      // a tela anunciava "atualizado" para uma alteracao que o banco descartou.
+      // A policy de UPDATE/DELETE filtra por is_admin_or_supervisor SEM levantar
+      // erro: a escrita de um agente comum volta { error: null } com zero linhas.
+      // Sem o `select('id')` a tela anunciava "Playbook atualizado" sem nada ter mudado.
       const { data: afetadas, error } = selectedPlaybook
         ? await supabase.from('playbooks').update(payload).eq('id', selectedPlaybook.id).select('id')
         : await supabase.from('playbooks').insert(payload).select('id');
@@ -176,8 +176,8 @@ export function PlaybooksManager() {
         toast.error('Erro ao salvar');
         return;
       }
-      if (selectedPlaybook && (afetadas?.length ?? 0) === 0) {
-        toast.error('Este playbook não pode ser alterado por você');
+      if (!afetadas || afetadas.length === 0) {
+        toast.error('Playbook não foi salvo — sem permissão de admin/supervisor ou registro removido.');
         return;
       }
       toast.success(selectedPlaybook ? 'Playbook atualizado' : 'Playbook criado');
@@ -195,13 +195,14 @@ export function PlaybooksManager() {
     deletingRef.current = true;
     setDeleting(true);
     try {
-      const { data: removidas, error } = await supabase.from('playbooks').delete().eq('id', alvo.id).select('id');
+      const { data: afetadas, error } = await supabase.from('playbooks').delete().eq('id', alvo.id).select('id');
       if (error) {
         toast.error('Erro ao remover');
         return;
       }
-      if ((removidas?.length ?? 0) === 0) {
-        toast.error('Este playbook não pode ser removido por você');
+      if (!afetadas || afetadas.length === 0) {
+        toast.error('Playbook não foi removido — sem permissão de admin/supervisor ou já não existia.');
+        setPendingDelete(null);
         return;
       }
       toast.success('Playbook removido');
