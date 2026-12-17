@@ -1,6 +1,6 @@
 # X055 — Prancha TalkXKit e matriz tela×estado
 
-- **Estado**: ✅ IMPLEMENTADO (13/12/2026)
+- **Estado**: NÃO IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.6 Talk X — Fase 5 · Kit, estados, modais, navegação (X042–X056: 6 concluídos, 9 pendentes)
 
@@ -16,7 +16,6 @@ Prancha TalkXKit e matriz tela×estado.
 - **Planejado**: Prancha de referência
 - **Existe hoje** (evidência da auditoria): Nada (sem __dev__/TalkXKit)
 - **Falta**: Criar
-- **Conferido em 13/12/2026 (`main`)**: a prancha e a matriz existem e são geradas/verificadas — `docs/talkx/ESTADOS.md` (matriz tela × estado com `arquivo:linha` de cada célula), gerado por `scripts/talkx/gen-estados.mjs` com modo `--check` que falha quando o arquivo diverge do código (rodado em 13/12/2026: responde "gen-estados: ESTADOS.md bate com o código"); a prancha vive em `src/components/talkx/__dev__/TalkXKit.tsx` (rota `?view=talkx-kit`, só em DEV ou com `VITE_TALKX_KIT=1`) com o estado forçado por URL em `src/components/talkx/kit/forcedState.ts` (`?talkxState=empty|loading|error|crm|wa|perm`) e teste próprio em `__dev__/__tests__/TalkXKit.test.tsx`. Histórico: commit `f93fad943769` ("prancha de referência TalkXKit, estado forçado por URL e ESTADOS.md (X055)").
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
