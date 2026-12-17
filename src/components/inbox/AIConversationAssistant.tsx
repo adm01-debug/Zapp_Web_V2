@@ -3,7 +3,9 @@ import { motion } from 'framer-motion';
 import { log } from '@/lib/logger';
 import { PeriodFilterSelector, usePeriodFilter, getPeriodDays } from './ai-tools/PeriodFilterSelector';
 import { getPeriodCutoff } from './ai-tools/periodCutoff';
-import { endOfDay } from 'date-fns';
+import { endOfDay, format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
+import { historyItemToAnalysis } from './ai-tools/HistoryTab';
 import {
   Loader2,
   AlertCircle,
@@ -16,6 +18,7 @@ import {
   RefreshCcw,
   X,
   Minus,
+  History,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
@@ -412,6 +415,36 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
       )}
 
       <ImageAnalysisPanel images={imagensDaConversa} conversationContext={contextoDaConversa} />
+
+      {/* IA-069 — histórico disponível antes de qualquer geração: abrir uma
+          análise antiga não chama a IA nem consome crédito. */}
+      {!analysis && !isLoading && !historyLoading && analyses.length > 0 && (
+        <section aria-label="Análises anteriores" className="space-y-2">
+          <div className="flex items-center gap-1.5">
+            <History className="h-3.5 w-3.5 text-muted-foreground" />
+            <h3 className="text-xs font-medium text-foreground">Análises anteriores</h3>
+            <span className="text-3xs text-muted-foreground">({analyses.length})</span>
+          </div>
+          {analyses.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setAnalysis(historyItemToAnalysis(item))}
+              className="flex w-full flex-col gap-1 rounded-xl border border-border/50 bg-muted/30 p-3 text-left transition-colors hover:bg-muted/50"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-3xs text-muted-foreground">
+                  {format(new Date(item.created_at), "dd 'de' MMM, HH:mm", { locale: ptBR })}
+                </span>
+                {item.sentiment_score != null && (
+                  <span className="text-3xs text-muted-foreground">{item.sentiment_score}%</span>
+                )}
+              </div>
+              <p className="line-clamp-2 text-xs leading-relaxed">{item.summary}</p>
+            </button>
+          ))}
+        </section>
+      )}
 
       {!analysis && !isLoading && canAnalyze && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-8 text-center">
