@@ -7,6 +7,12 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 const edge = vi.hoisted(() => ({ invokeEdge: vi.fn() }));
 vi.mock('@/lib/invokeEdge', () => ({ invokeEdge: edge.invokeEdge }));
 
+// O painel le os atributos de CRM do contato (React Query) para estimar frete.
+// Aqui a fronteira e so essa: sem contato nao ha consulta.
+vi.mock('@/hooks/crm/useContactCrmAttributes', () => ({
+  useContactCrmAttributes: () => ({ data: null, isLoading: false, isError: false, error: null }),
+}));
+
 import { RadarPhase8to15Panel } from '../RadarPhase8to15Panel';
 
 describe('IA-151 integrado ao RADAR fases 8-15', () => {

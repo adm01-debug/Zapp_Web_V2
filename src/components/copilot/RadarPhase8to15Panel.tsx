@@ -30,6 +30,15 @@ import { useFollowUpContent } from '@/hooks/copilot/useFollowUpContent';
 import { useAudioTone } from '@/hooks/copilot/useAudioTone';
 import { useBiasChecker } from '@/hooks/copilot/useBiasChecker';
 import { useCopilotSupervisor, type CopilotInsight } from '@/hooks/copilot/useCopilotSupervisor';
+import { useNegotiationGuard } from '@/hooks/copilot/useNegotiationGuard';
+import { useHonestUrgency } from '@/hooks/copilot/useHonestUrgency';
+import { useBriefingComercial } from '@/hooks/copilot/useBriefingComercial';
+// CV-076 / CV-078 / CV-087 — oferta em troca, alternativa de quantidade mínima
+// e frete estimado, feitos junto das Fases 8-15 mas nunca montados em nenhum painel.
+import { useTradeOffer } from '@/hooks/copilot/useTradeOffer';
+import { useMinQuantityAlternative } from '@/hooks/copilot/useMinQuantityAlternative';
+import { useFreightEstimate } from '@/hooks/copilot/useFreightEstimate';
+import { useContactCrmAttributes } from '@/hooks/crm/useContactCrmAttributes';
 
 import { ObjectionHandlerCard } from './ObjectionHandlerCard';
 import { DiscountGuardrailBanner } from './DiscountGuardrailBanner';
@@ -40,9 +49,10 @@ import { LeadThermometerBadge } from './LeadThermometerBadge';
 import { PurchaseSignalAlert } from './PurchaseSignalAlert';
 import { CoachingTipBanner } from './CoachingTipBanner';
 import { ProductRecommendationCard } from './ProductRecommendationCard';
+import { BriefingComercialCard } from './BriefingComercialCard';
 
 import { useCallback, useMemo, useState } from 'react';
-import { AlertTriangle, Clock, Ear, MessageCircle, MessageSquareWarning, Shield, ShieldAlert, Target, Zap } from 'lucide-react';
+import { AlertTriangle, Clock, Ear, Flame, MessageCircle, MessageSquareWarning, Scale, Shield, ShieldAlert, Target, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface RadarPhase8to15PanelProps {
@@ -119,7 +129,19 @@ export function RadarPhase8to15Panel({
   const followUpTiming = useFollowUpTiming({ lastClientMessage, leadTemperature: thermometer.temperature });
   const followUpContent = useFollowUpContent({ messages, contactName: clientName || undefined, daysSinceContact: daysSinceLastContact });
   const showFollowUp = !isFirstMessage && daysSinceLastContact >= 1;
+  const negotiationGuard = useNegotiationGuard({
+    sellerMessages: messages.filter((m) => m.sender !== 'contact'),
+    clientMessages: messages.filter((m) => m.sender === 'contact'),
+  });
+  const honestUrgency = useHonestUrgency({
+    daysUntilEvent: deadline.daysUntilEvent,
+    productionDays: deadline.productionDays,
+  });
   const audioTone = useAudioTone({ transcribedText: lastClientMessage });
+  const tradeOffer = useTradeOffer({ clientText: lastClientMessage });
+  const quantidadeAlternativa = useMinQuantityAlternative({ lastClientMessage });
+  const atributosContato = useContactCrmAttributes(contactId ?? null);
+  const frete = useFreightEstimate({ stateCode: atributosContato.data?.state ?? null });
   const biasCheck = useBiasChecker({ text: draftText });
   const supervisorInsights = useMemo<CopilotInsight[]>(() => {
     const list: CopilotInsight[] = [];
@@ -145,6 +167,15 @@ export function RadarPhase8to15Panel({
       context: clientName || undefined,
     });
   }, [clientName, lastClientMessage, produto]);
+  // IA-151 — briefing comercial extraído da conversa. Mesmo desenho sob demanda
+  // do CV-105: cada clique é uma chamada de edge paga.
+  const briefing = useBriefingComercial();
+  const pedirBriefing = useCallback(() => {
+    if (!lastClientMessage) return;
+    void briefing.gerar({
+      messages: [{ content: lastClientMessage, sender: 'contact' }],
+    });
+  }, [briefing, lastClientMessage]);
 
   // CV-105 e o termometro so dependem de haver mensagem do cliente. Antes, o
   // portao abaixo escondia o painel inteiro quando nenhum card de REGRA tinha
@@ -163,10 +194,15 @@ export function RadarPhase8to15Panel({
     (coachingTips.length > 0 && !coachingDismissed) ||
     guardrailViolations.length > 0 ||
     Boolean(firstResponse) ||
-    showFollowUp;
+    showFollowUp ||
+    negotiationGuard.alert ||
+    honestUrgency.hasRealUrgency ||
     (audioTone !== null && audioTone.tone !== 'neutral') ||
     biasCheck.hasIssues ||
-    supervisor.totalInsights > 1;
+    supervisor.totalInsights > 1 ||
+    tradeOffer.triggered ||
+    quantidadeAlternativa !== null ||
+    frete.available;
 
   if (!hasContent) return null;
 
@@ -298,6 +334,24 @@ export function RadarPhase8to15Panel({
         </div>
       )}
 
+      {/* Guarda de negociação (CV-116) */}
+      {negotiationGuard.alert && (
+        <div className="rounded-lg border border-orange-500/30 bg-orange-50/50 dark:bg-orange-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <Scale className="w-3.5 h-3.5 shrink-0 text-orange-500" />
+            <span className="text-xs font-medium text-foreground/80">Concessões sem reciprocidade</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{negotiationGuard.suggestion}</p>
+          <button
+            type="button"
+            className="mt-1 text-xs text-primary hover:underline"
+            onClick={() => onInsertText(negotiationGuard.script)}
+          >
+            Usar script de reancoragem
+          </button>
+        </div>
+      )}
+
       {/* Follow-up: timing + conteúdo (CV-095/CV-096) */}
       {showFollowUp && (
         <div className="rounded-lg border border-teal-500/30 bg-teal-50/50 dark:bg-teal-900/10 p-2.5">
@@ -313,6 +367,70 @@ export function RadarPhase8to15Panel({
           >
             Usar follow-up
           </button>
+        </div>
+      )}
+
+      {/* Urgência honesta (CV-084) */}
+      {honestUrgency.hasRealUrgency && (
+        <div className="rounded-lg border border-rose-500/30 bg-rose-50/50 dark:bg-rose-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <Flame className="w-3.5 h-3.5 shrink-0 text-rose-500" />
+            <span className="text-xs font-medium text-foreground/80">{honestUrgency.urgencyMessage}</span>
+          </div>
+          <button
+            type="button"
+            className="mt-1 text-xs text-primary hover:underline"
+            onClick={() => onInsertText(`${honestUrgency.urgencyMessage} ${honestUrgency.callToAction}`)}
+          >
+            Usar chamada para ação
+          </button>
+        </div>
+      )}
+
+      {/* Oferta em troca (CV-076) — desconto pedido sem contrapartida */}
+      {tradeOffer.triggered && (
+        <div className="rounded-lg border border-amber-500/30 bg-amber-50/50 dark:bg-amber-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <Scale className="w-3.5 h-3.5 shrink-0 text-amber-600" />
+            <span className="text-xs font-medium text-foreground/80">Peça algo em troca da concessão</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{tradeOffer.tradeScript}</p>
+          <button
+            type="button"
+            className="mt-1 text-xs text-primary hover:underline"
+            onClick={() => onInsertText(tradeOffer.tradeScript)}
+          >
+            Usar script de troca
+          </button>
+        </div>
+      )}
+
+      {/* Alternativa para quantidade abaixo do mínimo (CV-078) */}
+      {quantidadeAlternativa && (
+        <div className="rounded-lg border border-sky-500/30 bg-sky-50/50 dark:bg-sky-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-sky-600" />
+            <span className="text-xs font-medium text-foreground/80">Quantidade abaixo do mínimo</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{quantidadeAlternativa.draftLine}</p>
+          <button
+            type="button"
+            className="mt-1 text-xs text-primary hover:underline"
+            onClick={() => onInsertText(quantidadeAlternativa.draftLine)}
+          >
+            Usar sugestão
+          </button>
+        </div>
+      )}
+
+      {/* Frete estimado por UF do contato (CV-087) */}
+      {frete.available && (
+        <div className="rounded-lg border border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 shrink-0 text-emerald-600" />
+            <span className="text-xs font-medium text-foreground/80">Frete estimado: {frete.estimatedRange}</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{frete.note}</p>
         </div>
       )}
 
@@ -336,6 +454,19 @@ export function RadarPhase8to15Panel({
           error={produto.error}
           onRecommend={pedirRecomendacao}
           onUseSuggestion={onInsertText}
+        />
+      )}
+
+      {/* IA-151 — briefing comercial extraído por IA (sob demanda) */}
+      {lastClientMessage && (
+        <BriefingComercialCard
+          finalidade={briefing.finalidade}
+          publico={briefing.publico}
+          quantidade={briefing.quantidade}
+          orcamento={briefing.orcamento}
+          isLoading={briefing.isLoading}
+          error={briefing.error}
+          onGerar={pedirBriefing}
         />
       )}
 
