@@ -43,9 +43,6 @@ function formatDate(value: string | null): string {
 }
 
 function DataSubjectRequestsBody({ contactId }: { contactId: string }) {
-  // O banco libera exportar/decidir para `is_admin_or_supervisor`; a tela tem de
-  // casar com isso, senão o supervisor vê "sem permissão" para o que ele PODE fazer.
-  const { isAdmin, isSupervisor } = useUserRole();
   const { isAdmin } = useUserRole();
   const {
     requests, isLoading, isError, refetch,
@@ -56,7 +53,6 @@ function DataSubjectRequestsBody({ contactId }: { contactId: string }) {
 
   const pending = requests.filter((request) => request.status === 'pending');
 
-  if (!isAdmin && !isSupervisor) {
   if (!isAdmin) {
     return (
       <SidebarEmpty

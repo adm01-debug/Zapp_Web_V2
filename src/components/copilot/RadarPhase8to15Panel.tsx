@@ -25,11 +25,6 @@ import { useProductRecommendation } from '@/hooks/copilot/useProductRecommendati
 import { useFirstResponseScript } from '@/hooks/copilot/useFirstResponseScript';
 import { useFollowUpTiming } from '@/hooks/copilot/useFollowUpTiming';
 import { useFollowUpContent } from '@/hooks/copilot/useFollowUpContent';
-import { useBriefingComercial } from '@/hooks/copilot/useBriefingComercial';
-// CV-084 / CV-116 — guarda de negociação e urgência honesta, feitos junto das
-// Fases 8-15 mas nunca montados em nenhum painel.
-import { useNegotiationGuard } from '@/hooks/copilot/useNegotiationGuard';
-import { useHonestUrgency } from '@/hooks/copilot/useHonestUrgency';
 // CV-102 / CV-117 / CV-121 — análise de tom, verificação de viés e supervisor
 // de insights, feitos junto das Fases 8-15 mas nunca montados em nenhum painel.
 import { useAudioTone } from '@/hooks/copilot/useAudioTone';
@@ -45,10 +40,7 @@ import { LeadThermometerBadge } from './LeadThermometerBadge';
 import { PurchaseSignalAlert } from './PurchaseSignalAlert';
 import { CoachingTipBanner } from './CoachingTipBanner';
 import { ProductRecommendationCard } from './ProductRecommendationCard';
-import { BriefingComercialCard } from './BriefingComercialCard';
 
-import { useCallback, useState } from 'react';
-import { AlertTriangle, Clock, Flame, MessageCircle, Scale, Shield, ShieldAlert, Zap } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { AlertTriangle, Clock, Ear, MessageCircle, MessageSquareWarning, Shield, ShieldAlert, Target, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -127,14 +119,6 @@ export function RadarPhase8to15Panel({
   const followUpTiming = useFollowUpTiming({ lastClientMessage, leadTemperature: thermometer.temperature });
   const followUpContent = useFollowUpContent({ messages, contactName: clientName || undefined, daysSinceContact: daysSinceLastContact });
   const showFollowUp = !isFirstMessage && daysSinceLastContact >= 1;
-  const negotiationGuard = useNegotiationGuard({
-    sellerMessages: messages.filter((m) => m.sender !== 'contact'),
-    clientMessages: messages.filter((m) => m.sender === 'contact'),
-  });
-  const honestUrgency = useHonestUrgency({
-    daysUntilEvent: deadline.daysUntilEvent,
-    productionDays: deadline.productionDays,
-  });
   const audioTone = useAudioTone({ transcribedText: lastClientMessage });
   const biasCheck = useBiasChecker({ text: draftText });
   const supervisorInsights = useMemo<CopilotInsight[]>(() => {
@@ -161,15 +145,6 @@ export function RadarPhase8to15Panel({
       context: clientName || undefined,
     });
   }, [clientName, lastClientMessage, produto]);
-  // IA-151 — briefing comercial extraído da conversa. Mesmo desenho sob demanda
-  // do CV-105: cada clique é uma chamada de edge paga.
-  const briefing = useBriefingComercial();
-  const pedirBriefing = useCallback(() => {
-    if (!lastClientMessage) return;
-    void briefing.gerar({
-      messages: [{ content: lastClientMessage, sender: 'contact' }],
-    });
-  }, [briefing, lastClientMessage]);
 
   // CV-105 e o termometro so dependem de haver mensagem do cliente. Antes, o
   // portao abaixo escondia o painel inteiro quando nenhum card de REGRA tinha
@@ -189,8 +164,6 @@ export function RadarPhase8to15Panel({
     guardrailViolations.length > 0 ||
     Boolean(firstResponse) ||
     showFollowUp;
-    negotiationGuard.alert ||
-    honestUrgency.hasRealUrgency;
     (audioTone !== null && audioTone.tone !== 'neutral') ||
     biasCheck.hasIssues ||
     supervisor.totalInsights > 1;
@@ -307,24 +280,20 @@ export function RadarPhase8to15Panel({
         </div>
       )}
 
-          </button>
-        </div>
-      )}
-
-      {/* Guarda de negociação (CV-116) */}
-      {negotiationGuard.alert && (
-        <div className="rounded-lg border border-orange-500/30 bg-orange-50/50 dark:bg-orange-900/10 p-2.5">
+      {/* Script de primeira resposta (CV-094) */}
+      {firstResponse && (
+        <div className="rounded-lg border border-blue-500/30 bg-blue-50/50 dark:bg-blue-900/10 p-2.5">
           <div className="flex items-center gap-1.5">
-            <Scale className="w-3.5 h-3.5 shrink-0 text-orange-500" />
-            <span className="text-xs font-medium text-foreground/80">Concessões sem reciprocidade</span>
+            <MessageCircle className="w-3.5 h-3.5 shrink-0 text-blue-500" />
+            <span className="text-xs font-medium text-foreground/80">Primeira resposta sugerida</span>
           </div>
-          <p className="mt-0.5 text-xs text-muted-foreground">{negotiationGuard.suggestion}</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">{firstResponse.rendered}</p>
           <button
             type="button"
             className="mt-1 text-xs text-primary hover:underline"
-            onClick={() => onInsertText(negotiationGuard.script)}
+            onClick={() => onInsertText(firstResponse.rendered)}
           >
-            Usar script de reancoragem
+            Usar mensagem
           </button>
         </div>
       )}
@@ -343,23 +312,6 @@ export function RadarPhase8to15Panel({
             onClick={() => onInsertText(followUpContent.body)}
           >
             Usar follow-up
-          </button>
-        </div>
-      )}
-
-      {/* Urgência honesta (CV-084) */}
-      {honestUrgency.hasRealUrgency && (
-        <div className="rounded-lg border border-rose-500/30 bg-rose-50/50 dark:bg-rose-900/10 p-2.5">
-          <div className="flex items-center gap-1.5">
-            <Flame className="w-3.5 h-3.5 shrink-0 text-rose-500" />
-            <span className="text-xs font-medium text-foreground/80">{honestUrgency.urgencyMessage}</span>
-          </div>
-          <button
-            type="button"
-            className="mt-1 text-xs text-primary hover:underline"
-            onClick={() => onInsertText(`${honestUrgency.urgencyMessage} ${honestUrgency.callToAction}`)}
-          >
-            Usar chamada para ação
           </button>
         </div>
       )}
@@ -384,19 +336,6 @@ export function RadarPhase8to15Panel({
           error={produto.error}
           onRecommend={pedirRecomendacao}
           onUseSuggestion={onInsertText}
-        />
-      )}
-
-      {/* IA-151 — briefing comercial extraído por IA (sob demanda) */}
-      {lastClientMessage && (
-        <BriefingComercialCard
-          finalidade={briefing.finalidade}
-          publico={briefing.publico}
-          quantidade={briefing.quantidade}
-          orcamento={briefing.orcamento}
-          isLoading={briefing.isLoading}
-          error={briefing.error}
-          onGerar={pedirBriefing}
         />
       )}
 

@@ -1,5 +1,3 @@
-import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { subDays, subMonths } from 'date-fns';
@@ -91,51 +89,6 @@ export function getGoalTarget(
   }
 }
 
-/** FASE1: como o periodo anterior se chama no delta ("vs. ontem"). */
-export function rotuloPeriodoAnterior(period: string): string {
-  switch (period) {
-    case 'week': return 'semana anterior';
-    case 'month': return 'm\u00eas anterior';
-    default: return 'ontem';
-  }
-}
-
-/**
- * FASE1: progresso geral calculado sobre OUTRO recorte, com os alvos do recorte atual.
- *
- * Usa os mesmos `goals` (ids e alvos) so para saber quais metas existem e qual meta
- * cada contagem alimenta -- o progresso anterior tem de ser comparavel ao de agora,
- * entao o ALVO nao muda entre os dois lados da comparacao.
- *
- * Devolve `null` quando nao ha dado anterior nenhum: sem isso a primeira semana de
- * uso mostraria "+100%" (progresso de agora contra um recorte vazio), que e variacao
- * inventada -- o mesmo defeito que DASH-059 e este card querem eliminar.
- */
-export function progressoDoRecorte(
-  goals: Goal[],
-  counts: { messages: number; handled: number; closures: number },
-): number | null {
-  const temDado = counts.messages > 0 || counts.handled > 0 || counts.closures > 0;
-  if (!temDado) return null;
-
-  let soma = 0;
-  let n = 0;
-  for (const g of goals) {
-    let current: number | null = null;
-    if (g.id === 'messages-sent') current = counts.messages;
-    else if (g.id === 'contacts-handled') current = counts.handled;
-    else if (g.id === 'resolution-rate') current = taxaDeResolucao(counts.closures, counts.handled);
-
-    if (current === null) continue;
-    if (g.hasData === false) continue;
-    if (!Number.isFinite(g.target) || g.target <= 0) continue;
-    soma += Math.min((Math.max(0, current) / g.target) * 100, 100);
-    n += 1;
-  }
-  if (n === 0) return null;
-  return Math.round(soma / n);
-}
-
 export function getProgressColor(percentage: number): string {
   if (percentage >= 100) return 'text-success';
   if (percentage >= 75) return 'text-primary';
@@ -169,7 +122,6 @@ export function useGoalsDashboard() {
   const previousCompletedGoals = useRef<Set<string>>(new Set());
   const previousOverallComplete = useRef(false);
   const { user } = useAuth();
-  const queryClient = useQueryClient();
 
   // A MESMA janela de período do aviso de conquista (useGoalNotifications), inclusive a
   // semana de segunda a domingo — as duas telas não podem contar recortes diferentes.
@@ -186,15 +138,6 @@ export function useGoalsDashboard() {
   }, []);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const dateRange = useMemo(() => goalPeriodRange(period), [period, dayTick]);
-
-  // FASE1: recorte imediatamente anterior (ontem / semana passada / mes passado).
-  // `goalPeriodRange` aceita o instante de referencia, entao 1 ms antes do inicio do
-  // recorte atual cai exatamente no recorte anterior -- sem tabela de calendario e
-  // sem migration.
-  const periodoAnterior = useMemo(
-    () => goalPeriodRange(period, new Date(dateRange.from.getTime() - 1)),
-    [period, dateRange],
-  );
 
   const { data: profile, isLoading: loadingProfile } = useQuery({
     queryKey: ['my-profile', user?.id],
@@ -243,20 +186,6 @@ export function useGoalsDashboard() {
     enabled: !!profile?.id,
   });
 
-  // FASE1: as tres contagens do recorte anterior numa query so (roda em paralelo).
-  const { data: countsAnterior } = useQuery({
-    queryKey: ['goals-periodo-anterior', period, profile?.id],
-    queryFn: async () => {
-      if (!profile?.id) return null;
-      const [{ count: mensagens }, atendidos, encerramentos] = await Promise.all([
-        supabase.from('messages').select('id', { count: 'exact', head: true })
-          .eq('agent_id', profile.id).eq('sender', 'agent')
-          .gte('created_at', periodoAnterior.from.toISOString())
-          .lte('created_at', periodoAnterior.to.toISOString()),
-        contarAtendidosNoPeriodo(profile.id, periodoAnterior.from, periodoAnterior.to),
-        contarEncerramentosNoPeriodo(profile.id, periodoAnterior.from, periodoAnterior.to),
-      ]);
-      return { messages: mensagens ?? 0, handled: atendidos, closures: encerramentos };
   // AA — mesmas três contagens na janela ANTERIOR, para o delta do Progresso Geral.
   // Comparação é com os alvos ATUAIS: se a meta mudou no meio, o número mostra evolução
   // real do trabalho, não uma diferença de régua.
@@ -355,17 +284,6 @@ export function useGoalsDashboard() {
     return Math.round(soma / active.length);
   }, [goals]);
 
-  const progressoAnterior = useMemo(
-    () => (countsAnterior ? progressoDoRecorte(goals, countsAnterior) : null),
-    [goals, countsAnterior],
-  );
-
-  // FASE1: acao "Atualizar progresso" do kebab. Invalida tudo que alimenta a aba
-  // Metas (contagens do periodo, do periodo anterior e config) num refetch so.
-  const atualizar = useCallback(() => {
-    void queryClient.invalidateQueries({ predicate: (q) => String(q.queryKey[0] ?? '').startsWith('goals-') });
-  }, [queryClient]);
-
   const completedGoals = useMemo(
     // DASH-055: alvo 0 nunca está "cumprido" (0 >= 0 não prova nada).
     () => goals.filter(g => Number.isFinite(g.target) && g.target > 0 && g.current >= g.target).length,
@@ -422,8 +340,6 @@ export function useGoalsDashboard() {
   return {
     period, setPeriod, configDialogOpen, setConfigDialogOpen,
     showCelebration, setShowCelebration, celebrationData,
-    goals, overallProgress, completedGoals, isLoading, dateRange,
-    progressoAnterior, rotuloAnterior: rotuloPeriodoAnterior(period), atualizar,
     goals, overallProgress, overallDelta, completedGoals, isLoading, dateRange,
   };
 }

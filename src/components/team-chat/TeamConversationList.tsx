@@ -24,12 +24,12 @@ const SKELETON_WIDTHS = [
 
 type FilterType = 'all' | 'direct' | 'group' | 'department' | 'archived';
 
-const FILTERS: { value: FilterType; label: string }[] = [
-  { value: 'all', label: 'Todos' },
-  { value: 'direct', label: 'Diretas' },
-  { value: 'group', label: 'Grupos' },
-  { value: 'department', label: 'Deptos' },
-  { value: 'archived', label: 'Arquivadas' },
+const FILTERS: { key: FilterType; label: string }[] = [
+  { key: 'all', label: 'Todos' },
+  { key: 'direct', label: 'Diretas' },
+  { key: 'group', label: 'Grupos' },
+  { key: 'department', label: 'Deptos' },
+  { key: 'archived', label: 'Arquivadas' },
 ];
 
 interface Props {
@@ -38,8 +38,7 @@ interface Props {
   onSelect: (id: string) => void;
   onNewConversation?: () => void;
   currentUserId?: string;
-  /** `true`/`false` para todos, ou funcao por departamento (admin global ou gestor do depto). */
-  canManageDepartments?: boolean | ((departmentId: string) => boolean);
+  canManageDepartments?: boolean;
   currentUserName?: string;
   loading?: boolean;
 }
@@ -60,11 +59,6 @@ export function TeamConversationList({
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
 
   const { data: departments = [] } = useActiveDepartments(activeFilter === 'department' || !!managingDept);
-  // TC-005/F47: admin global administra todos; gestor administra so o dele.
-  const podeGerenciar = (departmentId: string) =>
-    typeof canManageDepartments === 'function'
-      ? canManageDepartments(departmentId)
-      : canManageDepartments === true;
   // F73/TC66: presença real de `agent_presence` (chave = auth user id), não `is_active`.
   const presenceMap = useAgentPresenceMap();
 
@@ -129,13 +123,13 @@ export function TeamConversationList({
       <div className="flex gap-1 px-3 pb-2 shrink-0" role="tablist" aria-label="Filtros de conversa">
         {FILTERS.map(f => (
           <button
-            key={f.value}
+            key={f.key}
             role="tab"
-            aria-selected={activeFilter === f.value}
-            onClick={() => setActiveFilter(f.value)}
+            aria-selected={activeFilter === f.key}
+            onClick={() => setActiveFilter(f.key)}
             className={cn(
               'px-2.5 py-1 rounded text-xs font-medium transition-colors',
-              activeFilter === f.value
+              activeFilter === f.key
                 ? 'bg-primary/15 text-primary'
                 : 'text-muted-foreground hover:text-foreground hover:bg-muted/50',
             )}
@@ -261,7 +255,7 @@ export function TeamConversationList({
                     <p className="text-xs text-muted-foreground truncate">
                       {conv.last_message?.content ?? (dept ? dept.name : '')}
                     </p>
-                    {conv.department_id && podeGerenciar(conv.department_id) && dept && (
+                    {conv.department_id && canManageDepartments && dept && (
                       <Button
                         size="icon"
                         variant="ghost"
@@ -286,7 +280,7 @@ export function TeamConversationList({
           onOpenChange={open => { if (!open) setManagingDept(null); }}
           department={managingDept}
           currentUserName={currentUserName ?? ''}
-          isAdmin={typeof canManageDepartments === 'function' ? canManageDepartments(managingDept.id) : !!canManageDepartments}
+          isAdmin={!!canManageDepartments}
         />
       )}
     </div>

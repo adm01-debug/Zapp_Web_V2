@@ -4,11 +4,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { AlertTriangle, KeyRound, RefreshCw } from 'lucide-react';
-import { useAIProviderCredentialAlert } from '@/hooks/settings/useAIProviderCredentialAlert';
-import {
-  DIAS_DA_JANELA,
-  agruparCredenciaisRecusadas,
-} from '@/components/settings/ai-providers/ai-provider-credential-alert';
 
 /**
  * Alerta de credencial RECUSADA por provedor de IA.
@@ -110,7 +105,6 @@ const formatoCurto = new Intl.DateTimeFormat('pt-BR', {
 const dia = (iso: string) => formatoCurto.format(new Date(iso));
 
 export function AIProviderCredentialAlert() {
-  const { linhas, isLoading, isError, refetch } = useAIProviderCredentialAlert();
   const desde = new Date(Date.now() - DIAS_DA_JANELA * 24 * 60 * 60 * 1000).toISOString();
 
   const { data: linhas = [], isLoading, isError, refetch } = useQuery({
