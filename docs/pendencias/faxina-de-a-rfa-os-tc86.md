@@ -1,6 +1,6 @@
 # TC-86 — Faxina de órfãos
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: BLOQUEADO
 - **Prioridade**: P3
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 
@@ -17,6 +17,11 @@ Faxina de órfãos.
 - **Existe hoje** (evidência da auditoria): src/i18n/team-chat.ts, TeamChatA11y.tsx, team-chat-tokens.css, scripts/team-chat-db-validate.mjs existem
 - **Falta**: Apagar ou ligar
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Conferencia de 13/12/2026
+
+- Mesmo item de `faxina-de-a-rfa-os-f92.md` (equival?ncia F/TC). `TeamChatA11y.tsx` est? montado em `TeamChatPanel.tsx:20` e `scripts/team-chat/team-chat-db-validate.mjs` roda no CI (`.github/workflows/ci.yml:185`) ? n?o s?o ?rf?os.
+- **?rf?os reais mantidos**: `src/i18n/team-chat.ts` e `src/styles/team-chat-tokens.css`; ligar o cat?logo depende da decis?o de escala de i18n (23 componentes + 23 testes de texto literal).
 
 ## Camadas afetadas
 
