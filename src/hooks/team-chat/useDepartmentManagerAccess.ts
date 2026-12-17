@@ -16,12 +16,23 @@ import { queryKeys } from './queryKeys';
  * `canManage` responde por departamento: `true` para admin global ou gestor nomeado,
  * `false` para os demais.
  */
+interface Resultado {
+  canManage: (departmentId: string) => boolean;
+  isPending: boolean;
+}
 
-/** Consulta o papel por departamento. So roda com provider de cache — `useQueries` lanca sem ele. */
-function useConsultaGestor(
-  ids: string[],
-  userId: string | undefined,
-): boolean | ((departmentId: string) => boolean) {
+/** Lista unica e estavel dos ids: o array de entrada muda de identidade a cada render. */
+function juntarIds(ids: (string | null | undefined)[]): string {
+  return Array.from(new Set(ids.filter((id): id is string => !!id)))
+    .sort()
+    .join('|');
+}
+
+/**
+ * Roda a consulta por departamento. Exige provider de cache: `useQueries` lanca sem
+ * ele, e `QueryClientContext` e o unico jeito de saber disso antes de chamar.
+ */
+function useConsultaDeGestor(ids: string[], userId: string | undefined) {
   const consultas = useQueries({
     queries: ids.map((departmentId) => ({
       queryKey: queryKeys.departments.managerAccess(departmentId, userId),
@@ -37,12 +48,14 @@ function useConsultaGestor(
       staleTime: 5 * 60 * 1000,
     })),
   });
-  const porId = (departmentId: string): boolean => {
+  return (departmentId: string): boolean => {
     const index = ids.indexOf(departmentId);
     return index >= 0 && consultas[index]?.data === true;
   };
-  if (consultas.some((q) => q.isPending)) return false;
-  return porId;
+}
+
+function useSemConsulta(): (departmentId: string) => boolean {
+  return () => false;
 }
 
 export function useDepartmentManagerAccess(
@@ -50,27 +63,23 @@ export function useDepartmentManagerAccess(
 ): Resultado {
   const { user } = useAuth();
   const isAdmin = useCRMAdminAccess();
-  const chave = idsCrus(departmentIds);
-  const ids = useMemo(() => (chave ? chave.split('|') : []), [chave]);
-  // `useQueries` lança sem provider de cache (mesmo com `enabled: false`): o contexto
-  // decide. Sem cache so o admin global responde — o gestor nao aparece, a tela nao quebra.
+  const juntos = juntarIds(departmentIds);
+  const ids = useMemo(() => (juntos ? juntos.split('|') : []), [juntos]);
+  // Sem cache so o admin global responde — o gestor nao aparece, a tela nao quebra.
   const temCache = !!useContext(QueryClientContext);
-  const ligado = !!temCache && isAdmin !== true;
 
-  // Admin global nao espera consulta; sem cache so ele responde.
-  const consultas = ligado ? useConsultaGestor(ids, user?.id) : false;
+  // Um hook por vez, nunca condicional: as duas variantes sao hooks proprios.
+  const comConsulta = useConsultaDeGestor(temCache ? ids : [], user?.id);
+  const semConsulta = useSemConsulta();
+  const ehGestor = temCache ? comConsulta : semConsulta;
 
   return {
     canManage: (departmentId) => {
       if (!departmentId) return false;
+      // Admin global nao espera consulta do departamento.
       if (isAdmin === true) return true;
-      return typeof consultas === 'function' && consultas(departmentId);
+      return ehGestor(departmentId);
     },
     isPending: isAdmin === null,
   };
-}
-
-/** Chave estavel (string) da lista de ids: o array muda de identidade a cada render. */
-function idsCrus(departmentIds: (string | null | undefined)[]): string {
-  return departmentIds.filter(Boolean).sort().join('|');
 }
