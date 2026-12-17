@@ -648,6 +648,15 @@ jobs:
         env:
           WHATSAPP_MEDIA_SCOPE_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/whatsapp-media-select-scope.test.sh
+      # B15 (docs/pendencias/rls-de-messages-a-ciclo-de-vida-bucket-audio-mem-b15.md): is_deleted e
+      # soft delete — o texto some da inbox mas o BINARIO seguia liberado, porque nenhuma das tres
+      # policies de midia privada olhava is_deleted. O passo prova o defeito antes da migration, o
+      # fechamento do ramo por mensagem depois dela, e que midia viva, is_deleted NULL e o ramo de
+      # admin seguem legiveis.
+      - name: Simular midia de mensagem apagada (B15)
+        env:
+          B15_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh
       - name: Simular troca atomica da conexao WhatsApp padrao (#174)
         env:
           WHATSAPP_DEFAULT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
