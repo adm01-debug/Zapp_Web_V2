@@ -12522,14 +12522,15 @@
   },
   {
    "modulo": "hooks/integrations",
-   "arquivos": 88,
-   "testes": 81,
-   "linhas": 15917,
+   "arquivos": 89,
+   "testes": 82,
+   "linhas": 16076,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
+    "useAnimationFrame",
     "useAppBootstrap",
     "useAudienceEstimate",
     "useAudiencePage",
@@ -12573,6 +12574,7 @@
     "useGmailLabelsManagement",
     "useGmailOAuth",
     "useGmailStoredDataCounts",
+    "useIdleCallback",
     "useKnowledgeBase",
     "useKnowledgeBaseSearch",
     "useMessageUpdateBatcher",
@@ -12585,6 +12587,7 @@
     "useMultiplixDispatch",
     "useMultiplixDispatchAction",
     "useMultiplixDispatchesList",
+    "useMultiplixDraftAutosave",
     "useMultiplixEstimate",
     "useMultiplixPressao",
     "useMultiplixRamos",
@@ -12613,6 +12616,7 @@
     "useSegmentLibraryStats",
     "useSegmentOverlap",
     "useSendToContact",
+    "useStableCallback",
     "useSyncToCRM",
     "useTalkX",
     "useTalkXAbStats",
@@ -12719,6 +12723,7 @@
     "useMultiplixDispatchesList",
     "useMultiplixEstimate",
     "useMultiplixRecipients",
+    "useMultiplixDraftAutosave",
     "useMultiplixPressao",
     "useMultiplixReplies",
     "useMultiplixSavedAudiences",
@@ -13038,6 +13043,7 @@
     "hooks/evolution",
     "hooks/gmail",
     "hooks/groups",
+    "hooks/performance",
     "hooks/system",
     "hooks/talkx",
     "hooks/ui",
@@ -13197,7 +13203,8 @@
    "importado_por_outros_modulos": [
     "components/talkx",
     "features/talk-me",
-    "hooks/analytics"
+    "hooks/analytics",
+    "hooks/integrations"
    ],
    "depende_de_modulos": [
     "lib"

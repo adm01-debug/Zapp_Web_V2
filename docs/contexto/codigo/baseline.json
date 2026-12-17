@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f881ea3d99188f1d9ce4b8b068dd9cdc5346c256",
+  "commit": "f9b809f04830aeab9f4d4f864c0345289837b66a",
   "branch": "main",
-  "data_commit": "2026-12-16T14:49:12Z",
+  "data_commit": "2026-12-17T05:17:52Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f9b809f0",
+    "data": "2026-12-17",
+    "assunto": "feat(multiplix): hook testavel do autosave do rascunho com 9 casos (F78) (#4118)"
+   },
    {
     "sha": "f881ea3d",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "262cf4c2",
     "data": "2026-12-15",
     "assunto": "fix(a11y): restaura guard de foco visível nos 4 componentes (recupera #3980) (#4021)"
-   },
-   {
-    "sha": "8cbaf4ca",
-    "data": "2026-12-15",
-    "assunto": "fix(docs): catalogo in-app para de anunciar pagamento PIX, avatar IA e versionamento inexistentes (#4033)"
    }
   ],
-  "arquivos_mudados_7d": 1194,
+  "arquivos_mudados_7d": 1137,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 205
+    "mudancas": 207
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -214,11 +214,11 @@
     "mudancas": 22
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 20
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 19
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 19
    },
    {
@@ -258,10 +258,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/multiplix/MultiplixView.tsx",
     "mudancas": 7
    },
@@ -280,6 +276,10 @@
    {
     "arquivo": "src/hooks/analytics/useAIStats.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 6
    },
    {
     "arquivo": "docs/agentes/vercel-deploy.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15516,
-  "arquivos_codigo": 5655,
-  "linhas_codigo": 1038961,
+  "arquivos_total": 15518,
+  "arquivos_codigo": 5657,
+  "linhas_codigo": 1039326,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 152,
   "componentes": 988,
-  "hooks": 609,
+  "hooks": 610,
   "edge_functions": 103,
   "tabelas": 276,
   "migrations": 1289,
   "cron_jobs": 56,
-  "testes": 3118,
+  "testes": 3119,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4033
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1200,
-   "linhas": 190412
+   "arquivos": 1202,
+   "linhas": 190777
   },
   "src/i18n": {
    "arquivos": 2,

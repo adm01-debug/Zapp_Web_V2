@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f881ea3d99` · branch `main` · 2026-12-16 14:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f9b809f048` · branch `main` · 2026-12-17 09:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `CanalDeSaida` (TS) | voip \| whatsapp |  | `src/components/calls/NewCallPanel.tsx` |
 | `PERIODOS` (TS) | { value: 'hoje', label: 'Hoje' }, { value: 'ontem', label: 'Ontem' }, { value: '7d', label: '7 dias' }, { value: '30d', label: '30 dias' }, { value: 'mes', label: 'Este mês' }, { value: 'mes_passado', label: 'Mês passado' }, |  | `src/components/calls/periodos.ts` |
 | `CatalogRailAlertId` (TS) | sync \| low_stock |  | `src/components/catalog/CatalogRail.tsx` |
-| … +514 linhas — lista completa em `context.json` | | | |
+| … +515 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

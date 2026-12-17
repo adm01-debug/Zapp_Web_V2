@@ -12,7 +12,7 @@
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (522)",
+   "src/hooks (523)",
    "src/components (74)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2343)",
+   "co-localizado (__tests__) (2344)",
    "outro (267)",
    "co-localizado (*.test) (233)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(multiplix): hook testavel do autosave do rascunho com 9 casos (F78) (#4118)",
    "feat(zapp): publica o sinal de fechamento na malha de eventos (#4179)",
    "chore(db): renumera a malha de eventos acima das versões já aplicadas (#4178)",
    "feat(motor-tarefas): instala e agenda o motor de tarefas no banco (#4175)",
-   "fix(team-chat): logar CHANNEL_ERROR e revalidar na re-inscricao (F88/TC-81) (#4004)",
-   "docs(ledger): corrige o C16 sobre o MetricComponents estar consumido (#3998)"
+   "fix(team-chat): logar CHANNEL_ERROR e revalidar na re-inscricao (F88/TC-81) (#4004)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

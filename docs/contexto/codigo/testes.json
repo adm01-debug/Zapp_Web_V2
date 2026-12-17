@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3118,
+ "total": 3119,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2810
+  "unit": 2811
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2343
+   "arquivos": 2344
   },
   {
    "padrao": "outro",
@@ -20883,6 +20883,16 @@
    "casos": 14
   },
   {
+   "arquivo": "src/hooks/integrations/__tests__/useMultiplixDraftAutosave.test.tsx",
+   "tipo": "unit",
+   "linhas": 206,
+   "testa": [
+    "src/hooks/integrations/useMultiplixDraftAutosave.ts",
+    "src/hooks/integrations/useMultiplixReview.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/hooks/integrations/__tests__/useMultiplixPressao.test.tsx",
    "tipo": "unit",
    "linhas": 98,
@@ -29700,8 +29710,10 @@
   "src/hooks/integrations/useModuleCommandItems.ts": 1,
   "src/hooks/integrations/useMultiplixAudience.ts": 3,
   "src/hooks/integrations/useMultiplixDispatches.ts": 9,
+  "src/hooks/integrations/useMultiplixDraftAutosave.ts": 1,
   "src/hooks/integrations/useMultiplixPressao.ts": 2,
   "src/hooks/integrations/useMultiplixReplies.ts": 1,
+  "src/hooks/integrations/useMultiplixReview.ts": 1,
   "src/hooks/integrations/useMultiplixSendConnections.ts": 1,
   "src/hooks/integrations/usePersonalStickers.ts": 3,
   "src/hooks/integrations/useQuarantineMedia.ts": 4,
@@ -30435,7 +30447,6 @@
    "src/hooks/integrations/useCatalogQuickSearch.ts",
    "src/hooks/integrations/useExternalEvolution.ts",
    "src/hooks/integrations/useMetaCAPIData.ts",
-   "src/hooks/integrations/useMultiplixReview.ts",
    "src/hooks/integrations/useMultiplixSavedAudiences.ts",
    "src/hooks/integrations/useQuarantineForMessage.ts",
    "src/hooks/integrations/useSyncToCRM.ts",

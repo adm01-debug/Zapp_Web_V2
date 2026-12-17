@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f881ea3d99188f1d9ce4b8b068dd9cdc5346c256",
+  "sha": "f9b809f04830aeab9f4d4f864c0345289837b66a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-16 14:50 UTC",
-  "files_total": 15365,
-  "code_files": 8828,
-  "code_lines": 1344674
+  "generated_at": "2026-12-17 09:07 UTC",
+  "files_total": 15367,
+  "code_files": 8830,
+  "code_lines": 1345039
  },
  "version": "1.3.2",
- "facts_hash": "5fc3f0c535cff576",
+ "facts_hash": "f0057120ba559699",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3200,
-   ".tsx": 2709,
-   ".ts": 2278,
+   ".tsx": 2710,
+   ".ts": 2279,
    ".mjs": 514,
    ".py": 125,
    ".cjs": 19,
@@ -90351,6 +90351,10 @@
     "file": "src/hooks/integrations/useMultiplixDispatches.ts"
    },
    {
+    "name": "useMultiplixDraftAutosave",
+    "file": "src/hooks/integrations/useMultiplixDraftAutosave.ts"
+   },
+   {
     "name": "useMultiplixPressao",
     "file": "src/hooks/integrations/useMultiplixPressao.ts"
    },
@@ -92687,8 +92691,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1200,
-   "lines": 190412,
+   "files": 1202,
+   "lines": 190777,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -104325,6 +104329,11 @@
     "file": "src/hooks/integrations/useGmailLabels.ts",
     "name": "GmailLabelMessageListVisibility",
     "values": "show | hide"
+   },
+   {
+    "file": "src/hooks/integrations/useMultiplixDraftAutosave.ts",
+    "name": "DraftAutosaveStatus",
+    "values": "idle | saving | saved | error"
    },
    {
     "file": "src/hooks/integrations/useMultiplixPressao.ts",
@@ -119389,6 +119398,14 @@
    {
     "file": "src/hooks/integrations/useMultiplixDispatches.ts",
     "text": "* F75: grava o publico (`rule` ou `static_list`) no servidor. */"
+   },
+   {
+    "file": "src/hooks/integrations/useMultiplixDraftAutosave.ts",
+    "text": "* Tempo de silêncio antes de salvar. Digitar não deve gerar uma chamada por tecla. */"
+   },
+   {
+    "file": "src/hooks/integrations/useMultiplixDraftAutosave.ts",
+    "text": "* `false` durante o salvamento/início manual — o autosave não pode competir. */"
    },
    {
     "file": "src/hooks/integrations/useMultiplixPressao.ts",
@@ -137780,6 +137797,11 @@
     "file": "src/hooks/integrations/useMultiplixDispatches.ts",
     "name": "RECIPIENT_MAX_PAGES",
     "value": "20"
+   },
+   {
+    "file": "src/hooks/integrations/useMultiplixDraftAutosave.ts",
+    "name": "AUTOSAVE_DELAY_MS",
+    "value": "1500"
    },
    {
     "file": "src/hooks/integrations/useMultiplixPressao.ts",
@@ -230016,6 +230038,46 @@
    {
     "file": "src/hooks/integrations/__tests__/useMultiplixDispatches.multiplix-audience.test.ts",
     "name": "sem sessão não chama a edge"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useMultiplixDraftAutosave.test.tsx",
+    "name": "useMultiplixDraftAutosave (F78)"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useMultiplixDraftAutosave.test.tsx",
+    "name": "não grava sem rascunho salvo — criar disparo continua explícito"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useMultiplixDraftAutosave.test.tsx",
+    "name": "não grava quando o conteúdo não mudou desde a carga"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useMultiplixDraftAutosave.test.tsx",
+    "name": "salva uma vez depois da pausa e deixa título + texto + conexão no servidor"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useMultiplixDraftAutosave.test.tsx",
+    "name": "digitar rápido gera uma única gravação"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useMultiplixDraftAutosave.test.tsx",
+    "name": "não salva durante envio/início manual e retoma quando libera"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useMultiplixDraftAutosave.test.tsx",
+    "name": "falha mostra erro, mantém o conteúdo sujo e reencontra a gravação na próxima edição"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useMultiplixDraftAutosave.test.tsx",
+    "name": "texto vazio não sobrescreve o rascunho bom no servidor"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useMultiplixDraftAutosave.test.tsx",
+    "name": "texto acima do teto da conexão espera a correção"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useMultiplixDraftAutosave.test.tsx",
+    "name": "esconder a aba grava na hora, sem esperar o debounce"
    },
    {
     "file": "src/hooks/integrations/__tests__/useMultiplixPressao.test.tsx",
@@ -422348,6 +422410,36 @@
     "invoke("
    ]
   },
+  "src/hooks/integrations/useMultiplixDraftAutosave.ts": {
+   "path": "src/hooks/integrations/useMultiplixDraftAutosave.ts",
+   "lines": 159,
+   "exports": [
+    "const AUTOSAVE_DELAY_MS",
+    "type DraftAutosaveStatus",
+    "interface UseMultiplixDraftAutosaveInput",
+    "interface UseMultiplixDraftAutosaveResult",
+    "function useMultiplixDraftAutosave"
+   ],
+   "enums": [
+    {
+     "name": "DraftAutosaveStatus",
+     "values": "idle | saving | saved | error"
+    }
+   ],
+   "params": [
+    {
+     "name": "AUTOSAVE_DELAY_MS",
+     "value": "1500"
+    }
+   ],
+   "rule_comments": [
+    "* Tempo de silêncio antes de salvar. Digitar não deve gerar uma chamada por tecla. */",
+    "* `false` durante o salvamento/início manual — o autosave não pode competir. */"
+   ],
+   "hooks": [
+    "useMultiplixDraftAutosave"
+   ]
+  },
   "src/hooks/integrations/useMultiplixPressao.ts": {
    "path": "src/hooks/integrations/useMultiplixPressao.ts",
    "lines": 103,
@@ -425842,6 +425934,23 @@
     "não inventa contagem: sem os números da edge devolve null, nunca 0",
     "resposta sem a lista de destinatários falha alto em vez de virar tela vazia",
     "sem sessão não chama a edge"
+   ]
+  },
+  "src/hooks/integrations/__tests__/useMultiplixDraftAutosave.test.tsx": {
+   "path": "src/hooks/integrations/__tests__/useMultiplixDraftAutosave.test.tsx",
+   "lines": 206,
+   "is_test": true,
+   "tests": [
+    "useMultiplixDraftAutosave (F78)",
+    "não grava sem rascunho salvo — criar disparo continua explícito",
+    "não grava quando o conteúdo não mudou desde a carga",
+    "salva uma vez depois da pausa e deixa título + texto + conexão no servidor",
+    "digitar rápido gera uma única gravação",
+    "não salva durante envio/início manual e retoma quando libera",
+    "falha mostra erro, mantém o conteúdo sujo e reencontra a gravação na próxima edição",
+    "texto vazio não sobrescreve o rascunho bom no servidor",
+    "texto acima do teto da conexão espera a correção",
+    "esconder a aba grava na hora, sem esperar o debounce"
    ]
   },
   "src/hooks/integrations/__tests__/useMultiplixPressao.test.tsx": {
@@ -484522,10 +484631,20 @@
   }
  },
  "git": {
-  "sha": "f881ea3d99188f1d9ce4b8b068dd9cdc5346c256",
+  "sha": "f9b809f04830aeab9f4d4f864c0345289837b66a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f9b809f0",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(multiplix): hook testavel do autosave do rascunho com 9 casos (F78) (#4118)",
+    "files": [
+     "src/hooks/integrations/__tests__/useMultiplixDraftAutosave.test.tsx",
+     "src/hooks/integrations/useMultiplixDraftAutosave.ts"
+    ]
+   },
    {
     "sha": "f881ea3d",
     "date": "2026-12-16",
@@ -485475,23 +485594,6 @@
      "docs/pendencias/va-nculo-em-lote-zappa-crm-360-com-trilha-x036.md",
      "docs/pendencias/worker-de-sincronizaa-a-o-outbox-a-crm-crmr2.md"
     ]
-   },
-   {
-    "sha": "407ae3b6",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(talk-me): mede o p95 de leitura e de claim e fecha 049/088 (#3990)",
-    "files": [
-     "docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md",
-     "docs/design/medicoes/talk-me-p95-claim.json",
-     "docs/design/medicoes/talk-me-p95-leitura.json",
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/p95-de-leitura-claim-desempenho-049.md",
-     "docs/pendencias/p95-de-leitura-claim-desempenho-088.md",
-     "scripts/automation.config.json",
-     "scripts/ci/talk-me-closure-dimensions.unit.mjs",
-     "scripts/perf/talk-me-p95.test.sh"
-    ]
    }
   ],
   "hot_files": [
@@ -485504,16 +485606,16 @@
     5
    ],
    [
-    "docs/pendencias/_ordem.md",
+    "supabase/config.toml",
     4
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    3
    ],
    [
     "scripts/automation.config.json",
-    4
-   ],
-   [
-    "supabase/config.toml",
-    4
+    3
    ],
    [
     "docs/integracoes/EVENTOS_INBOX.md",
@@ -485560,19 +485662,19 @@
     2
    ],
    [
-    "docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md",
-    2
-   ],
-   [
-    "docs/design/medicoes/talk-me-p95-claim.json",
-    2
-   ],
-   [
-    "docs/design/medicoes/talk-me-p95-leitura.json",
-    2
-   ],
-   [
     "docs/pendencias/abster-se-sem-fundamento-ia089.md",
+    2
+   ],
+   [
+    "docs/pendencias/alerta-da-sua-te-logada-e83.md",
+    2
+   ],
+   [
+    "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
+    2
+   ],
+   [
+    "docs/pendencias/avatar-gerado-por-ia-l22.md",
     2
    ]
   ]

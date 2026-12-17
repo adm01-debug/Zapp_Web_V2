@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2630,
- "arestas": 9184,
+ "nos": 2631,
+ "arestas": 9186,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -506,6 +506,7 @@
   "src/hooks/groups/index.ts",
   "src/hooks/inbox/index.ts",
   "src/hooks/integrations/index.ts",
+  "src/hooks/integrations/useMultiplixDraftAutosave.ts",
   "src/hooks/performance/index.ts",
   "src/hooks/reactions/index.ts",
   "src/hooks/realtime/index.ts",
@@ -566,7 +567,7 @@
   },
   {
    "modulo": "hooks/integrations",
-   "depende_de": 22,
+   "depende_de": 23,
    "importado_por": 30
   },
   {
