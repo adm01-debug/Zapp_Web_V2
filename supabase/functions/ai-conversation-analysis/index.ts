@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
     const parsed = parseBody(AiConversationAnalysisSchema, await req.json());
     if (!parsed.success) return validationErrorResponse(parsed, req);
 
-    const { contactName, contactId, periodDays, periodStart } = parsed.data;
+    const { contactName, contactId, periodDays, periodStart, periodMode, periodEnd } = parsed.data;
     // IA-048: identidade da requisição e versão do contexto declarada pelo cliente.
     const requestId = parsed.data.requestId ?? null;
     // `contextVersion` (nome semântico) ou `periodKey` (nome canônico do frontend):
@@ -42,11 +42,15 @@ Deno.serve(async (req) => {
     // Visibilidade do contato (IA-004): este client é service_role (bypassa RLS).
     const visibleContactId = await resolveVisibleContactId(req, contactId);
 
-    // IA-062: com contato visível e período em dias, o histórico do período vem
-    // do BANCO (cliente do usuário → RLS), não só do que a tela tinha carregado.
-    // Sem isso (qualquer data, personalizado, última interação), vale o corpo.
-    const messages = visibleContactId && typeof periodDays === 'number'
-      ? await loadPeriodMessages(await createAuthedClient(req), visibleContactId, resolvePeriodSince(periodDays, periodStart))
+    // IA-062: contato visível → a janela do recorte é resolvida e lida no BANCO
+    // (cliente do usuário → RLS), em vez de usar só o que a tela tinha carregado.
+    // Vale para os quatro modos do seletor: dias, qualquer data, personalizado e
+    // última interação. Sem `contactId` (compatibilidade), vale o corpo.
+    const janela = resolveMessageWindow({ periodMode, periodDays, periodStart, periodEnd });
+    const lidaDoServidor = Boolean(visibleContactId)
+      && (typeof periodDays === 'number' || periodMode === 'all' || periodMode === 'custom' || periodMode === 'last_interaction');
+    const messages = lidaDoServidor
+      ? await loadWindowMessages(await createAuthedClient(req), visibleContactId as string, janela)
       : (parsed.data.messages ?? []);
     if (messages.length < 5) {
       return jsonResponse(buildAiEnvelope({
