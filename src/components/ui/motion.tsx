@@ -13,10 +13,5 @@ export {
   MotionScale, MotionInteractive, SkeletonShimmer,
 } from './motion/components';
 
-export {
-  AnimatedCounter, AnimatedProgress, Presence, StaggerContainerEnhanced,
-  SlideTransition, HoverScale, AnimatedList, AnimatedListItem, Typewriter,
-} from './motion/effects';
-
 // Re-exports from framer-motion for convenience
 export { AnimatePresence, motion } from 'framer-motion';

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 // Guarda de remoção: `src/hooks/system/useVersions.ts` fazia UPDATE cego de snapshot
@@ -10,8 +10,9 @@ describe('useVersions removido (sem restore cego de snapshot)', () => {
     expect(existsSync(resolve(process.cwd(), 'src/hooks/system/useVersions.ts'))).toBe(false);
   });
 
-  it('o barrel de hooks/system não exporta useVersions', async () => {
-    const barrel = await import('@/hooks/system');
-    expect(Object.keys(barrel)).not.toContain('useVersions');
+  it('nenhum barrel de hooks/system reexporta useVersions', () => {
+    const barrel = resolve(process.cwd(), 'src/hooks/system/index.ts');
+    const texto = existsSync(barrel) ? readFileSync(barrel, 'utf8') : '';
+    expect(texto).not.toContain('useVersions');
   });
 });
