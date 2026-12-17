@@ -27,6 +27,7 @@
     "check:promo-tarefas": "node scripts/check-promo-tarefas.mjs",
     "db:guard": "node scripts/db-audit/supabase-usage-guard.mjs && node scripts/db-audit/check-migration-drift.mjs",
     "implicit-any-check": "node scripts/ci/implicit-any-ratchet.mjs",
+    "explicit-any-check": "node scripts/ci/explicit-any-ratchet.mjs",
     "preview": "vite preview",
     "test:contracts": "vitest run --config vitest.contracts.config.ts",
     "mutation:mapa": "node scripts/mutation/run-mapa.mjs",
