@@ -6,7 +6,7 @@ interface UseChatKeyboardNavigationProps {
   onReplyToMessage?: (index: number) => void;
   onReactToMessage?: (index: number) => void;
   onSendMessage?: () => void;
-  inputRef?: React.RefObject<HTMLTextAreaElement>;
+  inputRef?: React.RefObject<HTMLTextAreaElement | null>;
 }
 
 export function useChatKeyboardNavigation({
@@ -33,13 +33,24 @@ export function useChatKeyboardNavigation({
       return;
     }
 
-    // Qualquer combinacao com modificador pertence ao atalho do sistema ou do app
-    // (Ctrl+K abre a busca), nao a navegacao por j/k — senao "Ctrl+K" virava "k".
+    // Combinação com modificador NÃO pertence à navegação: o `switch` abaixo casa por
+    // `event.key`, então 'k'/'j' com Ctrl/Cmd seriam sequestrados com o foco fora de um
+    // input — justamente onde Ctrl+K é da busca global (GlobalKeyboardProvider.tsx:113 e
+    // useChatPanelHandlers.ts:534) e Ctrl+F é da busca da conversa. Única exceção é o
+    // Cmd/Ctrl+Enter, já tratado acima.
     if (event.ctrlKey || event.metaKey || event.altKey) return;
 
-    // Digitando no compositor: os atalhos de navegacao ficam quietos e Esc tambem. Tirar o
-    // foco do campo com Esc fazia o digitador perder o cursor no meio da mensagem.
-    if (isInputFocused) return;
+    // If typing in input, don't trigger navigation shortcuts
+    if (isInputFocused && !event.ctrlKey && !event.metaKey) {
+      // Escape exits input focus and enters navigation mode
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        (target as HTMLElement).blur();
+        setIsNavigating(true);
+        setSelectedMessageIndex(messagesCount - 1);
+      }
+      return;
+    }
 
     // Navigation mode shortcuts
     switch (event.key) {
