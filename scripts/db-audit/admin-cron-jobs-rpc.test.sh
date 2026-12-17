@@ -32,7 +32,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261011173000_admin_cron_jobs.sql"
-postgres_image="${ADMIN_CRON_JOBS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${ADMIN_CRON_JOBS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-admin-cron-jobs-test-$$"
 tmp_base="${TMPDIR:-$repo_root/.tmp}"
 tmp_dir="$tmp_base/zapp-v2-admin-cron-jobs-test.$$"

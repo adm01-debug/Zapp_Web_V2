@@ -41,7 +41,7 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261002631230_talkx_v4_x072_overview_stats.sql"
 migration_x073="$repo_root/supabase/migrations/20261011000014_talkx_v4_x073_overview_stats_reads_conversions.sql"
-postgres_image="${TALKX_OVERVIEW_STATS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_OVERVIEW_STATS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-overview-stats-test-$$"
 test_password="talkx_overview_stats_test_only"
 

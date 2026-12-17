@@ -21,7 +21,7 @@ set -euo pipefail
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 migration_x016="$repo_root/supabase/migrations/20261002391230_talkx_audience_rpc.sql"
 migration_x017="$repo_root/supabase/migrations/20261002421230_talkx_audience_snapshot.sql"
-postgres_image="${TALKX_AUDIENCE_SNAPSHOT_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_AUDIENCE_SNAPSHOT_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-audience-snapshot-test-$$"
 test_password="talkx_audience_snapshot_test_only"
 

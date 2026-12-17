@@ -20,7 +20,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261011154648_rls_scheduled_whisper_visibility.sql"
-postgres_image="${SCHEDULED_WHISPER_RLS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${SCHEDULED_WHISPER_RLS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-sched-whisper-rls-$$"
 tmp_parent="$repo_root/.tmp"
 mkdir -p "$tmp_parent"

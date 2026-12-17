@@ -28,7 +28,7 @@ set -euo pipefail
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 migration="${TALKX_N102_ACL_TEST_MIGRATION:-$repo_root/supabase/migrations/20261013085500_talkx_n102_window_fixes.sql}"
 guard_sql="$repo_root/scripts/db-audit/check-secdef-public-execute.sql"
-postgres_image="${TALKX_N102_ACL_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_N102_ACL_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 
 [[ -f "$migration" ]] || { printf 'FAIL: migration nao encontrada: %s\n' "$migration" >&2; exit 1; }
 [[ -f "$guard_sql" ]] || { printf 'FAIL: guarda nao encontrada: %s\n' "$guard_sql" >&2; exit 1; }
