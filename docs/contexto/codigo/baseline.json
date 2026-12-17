@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d9df182b5efad15521672089eeeae2ce9b0a3319",
+  "commit": "6d50a31502af0cdb764e71e7f461e980ca7c80e5",
   "branch": "main",
-  "data_commit": "2026-12-17T06:58:54-03:00",
+  "data_commit": "2026-12-17T07:42:00-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6d50a315",
+    "data": "2026-12-17",
+    "assunto": "fix(types): espelha zapp_ultimo_sinal_em no contato derivado do WhatsApp (#4226)"
+   },
    {
     "sha": "d9df182b",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "01b50252",
     "data": "2026-12-15",
     "assunto": "docs(ledger): uniao sem perda das 15 PRs de ledger em conflito (#4101)"
-   },
-   {
-    "sha": "8a635d6d",
-    "data": "2026-12-15",
-    "assunto": "chore(ledger): fecha E09, SL-006 e E83 com o run verde do e2e-logado na main (#4087)"
    }
   ],
-  "arquivos_mudados_7d": 1110,
+  "arquivos_mudados_7d": 1111,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 556
+    "mudancas": 555
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -262,10 +262,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/team-chat/useTeamChatPanel.ts",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "docs/pendencias/e2e-logado-verde-e09.md",
     "mudancas": 6
+   },
+   {
+    "arquivo": "docs/pendencias/execua-a-o-idempotente-dash084.md",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15522,
   "arquivos_codigo": 5661,
-  "linhas_codigo": 1039727,
+  "linhas_codigo": 1039731,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -764,7 +764,7 @@
   },
   "src/adapters": {
    "arquivos": 5,
-   "linhas": 644
+   "linhas": 647
   },
   "src/components": {
    "arquivos": 2504,
@@ -836,7 +836,7 @@
   },
   "src/types": {
    "arquivos": 13,
-   "linhas": 1482
+   "linhas": 1483
   },
   "src/utils": {
    "arquivos": 17,
