@@ -115,3 +115,22 @@ test('the repository has no unresolved or dead Realtime subscriptions', () => {
   assert.deepEqual(result.unresolved, []);
   assert.deepEqual(result.absentFromPublication, []);
 });
+
+test('a cópia vendor do Promo (tarefas) não vira exigência na publicação realtime do Zapp', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'realtime-vendor-'));
+  const ponte = path.join(root, 'integrations');
+  const outroHost = path.join(root, 'vendor', 'promo-tarefas', 'adapters');
+  fs.mkdirSync(ponte, { recursive: true });
+  fs.mkdirSync(outroHost, { recursive: true });
+  fs.writeFileSync(
+    path.join(ponte, 'fonte.ts'),
+    `supabase.channel('t').on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, handler);`,
+  );
+  fs.writeFileSync(
+    path.join(outroHost, 'supabaseTarefas.ts'),
+    `supabase.channel('t').on('postgres_changes', { event: '*', schema: 'public', table: 'tarefas' }, handler);`,
+  );
+  const result = evaluateRealtimeSubscriptions(root, ['public.messages']);
+  assert.deepEqual(result.subscriptions, ['public.messages']);
+  assert.deepEqual(result.absentFromPublication, []);
+});
