@@ -32,7 +32,6 @@ import {
 } from '@/hooks/integrations/useTalkXSuppression';
 import { fetchAllTalkXPages } from '@/hooks/talkx/paginacao';
 import { useTalkXSuppressionList, type TalkXSuppressionListRow } from '@/hooks/integrations/useTalkXSuppression';
-import { fetchTodasAsSuprimidas } from '@/hooks/integrations/talkxSuppressionExport';
 import { ProtectionGauge } from './suppression/ProtectionGauge';
 import { SuppressionReasonsDialog } from './suppression/SuppressionReasonsDialog';
 import { TalkXSuppressionLedgerDialog } from './suppression/TalkXSuppressionLedgerDialog';
