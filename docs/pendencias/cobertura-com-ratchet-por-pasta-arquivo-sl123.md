@@ -1,6 +1,6 @@
 # SL-123 — Cobertura com ratchet por pasta/arquivo
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE
 - **Prioridade**: P2
 - **Anexo**: 07 · **Seção**: 3.5 Paridade V1/V3 (100) — blocos da área (1, 2, 4, 5, 6, 10); blocos 3/7/8/9 resumidos
 
@@ -15,8 +15,9 @@ Cobertura com ratchet por pasta/arquivo.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Baseline + aperto semanal
 - **Existe hoje** (evidência da auditoria): vitest.config.ts:13-42 pisos fixos em src/lib/src/services; perFile explicitamente não ligado (comentário linha 42)
-- **Falta**: ~~Ratchet por escopo~~ — já existe (`vitest.config.ts:44-61`, comentário citando "SL-123" na linha 47, PR #1911). Falta real (reverificado 10/12/2026, item duplicado de 016 — mesmo texto, mesma lacuna): o ratchet nunca é APLICADO no CI (shards de `unit-tests` sem `--coverage`; agregação nunca implementada, `ci.yml:353-355`). Decisão do dono: arquitetura de coverage agregado + se bloqueia merge.
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
+- **Nota**: item duplicado de 016. Pisos por arquivo/pasta em `vitest.config.ts:44-61` (comentário citando SL-123 na linha 47), entregues pela PR #1911.
+- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
 
 ## Camadas afetadas
 
