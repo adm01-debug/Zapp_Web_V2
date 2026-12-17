@@ -210,17 +210,42 @@ describe('AIConversationAssistant — histórico do período no servidor (IA-062
     expect(Date.now() - corte.getTime()).toBeGreaterThanOrEqual(7 * 24 * 60 * 60 * 1000);
   });
 
-  it('"qualquer data" continua mandando as mensagens da tela, sem corte', async () => {
+  it('"qualquer data" também é resolvido no servidor (fechamento IA-062)', async () => {
     renderAssistant('contact-A');
     fireEvent.click(screen.getByRole('button', { name: 'Remover filtro de data' }));
 
-    fireEvent.click(screen.getByRole('button', { name: /Analisar \(6 msgs\)/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Analisar \(histórico do período\)/ }));
     await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
 
     const body = invokeMock.mock.calls[0][1].body;
-    expect(body.messages).toHaveLength(6);
+    expect(body).not.toHaveProperty('messages');
     expect(body).not.toHaveProperty('periodStart');
+    expect(body.periodMode).toBe('all');
     expect(body.periodDays).toBeNull();
+  });
+
+  it('"última interação" manda o modo e não o array da tela', async () => {
+    renderAssistant('contact-A');
+    fireEvent.click(screen.getByRole('button', { name: /Qualquer data/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Última interação' }));
+
+    fireEvent.click(screen.getByRole('button', { name: /Analisar \(histórico do período\)/ }));
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
+
+    const body = invokeMock.mock.calls[0][1].body;
+    expect(body).not.toHaveProperty('messages');
+    expect(body.periodMode).toBe('last_interaction');
+  });
+
+  it('período personalizado manda modo e fim do recorte', async () => {
+    renderAssistant('contact-A');
+    fireEvent.click(screen.getByRole('button', { name: /Qualquer data/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Personalizado' }));
+
+    fireEvent.click(screen.getByRole('button', { name: /Analisar \(histórico do período\)/ }));
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
+
+    expect(invokeMock.mock.calls[0][1].body.periodMode).toBe('custom');
   });
 });
 
@@ -291,7 +316,7 @@ describe('AIConversationAssistant — anexos no contexto da análise (IA-139)', 
       },
     ];
     render(
-      <AIConversationAssistant messages={comAudio} contactId="c1" contactName="c1" isOpen onClose={vi.fn()} />,
+      <AIConversationAssistant messages={comAudio} contactId="c1" contactName="c1" analysisContextOnly isOpen onClose={vi.fn()} />,
     );
     // IA-062: com período em dias quem lê o histórico é o servidor; o
     // enriquecimento do front vale quando a tela manda as mensagens.
