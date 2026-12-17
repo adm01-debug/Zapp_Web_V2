@@ -47,3 +47,9 @@ Nenhuma registrada.
 
 - validation.ts sem stack ao cliente; alerta fixed
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Histórico
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3911 --> - **Estado**: DIVERGENTE
+<!-- origem 3911 --> - **Em andamento**: PR #3911 (trata deste item; conferir o estado antes de refazer)
