@@ -6,6 +6,7 @@ import { callCRMIntegration } from '@/lib/crmIntegration';
 import { useSearchHistory } from '@/hooks/system/useSearchHistory';
 import { useUserRole } from '@/hooks/system/useUserRole';
 import { escapeOrFilterValue } from '@/lib/postgrestFilters';
+import { corDaEtiqueta } from '@/lib/tagColor';
 import { escapeLikeWildcards } from '@/lib/emailThreadQuery';
 import { getTagColor } from '@/lib/tag-colors';
 import { subDays, subMonths, startOfDay } from 'date-fns';
