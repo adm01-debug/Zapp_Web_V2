@@ -49,6 +49,11 @@ vi.mock('@/integrations/supabase/client', () => {
       (q._filters as Record<string, unknown>)[col] = val;
       return q;
     });
+    // Audit ZAPP-18/16: as leituras filtram `deleted_at` com `.is()`.
+    q.is = vi.fn((col: string, val: unknown) => {
+      (q._filters as Record<string, unknown>)[col] = val;
+      return q;
+    });
     q.in = vi.fn(() => q);
     q.order = vi.fn(() => q);
     q.limit = vi.fn(() => q);

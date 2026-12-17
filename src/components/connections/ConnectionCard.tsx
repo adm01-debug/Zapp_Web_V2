@@ -7,7 +7,7 @@ import {
   DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import {
-  Smartphone, MoreVertical, Trash2, Copy, QrCode, Wifi, WifiOff,
+  Smartphone, MoreVertical, Archive, Copy, QrCode, Wifi, WifiOff,
   Star, Clock, Loader2, RefreshCw, History, Link2, Settings,
   BatteryCharging, BatteryLow, BatteryMedium, BatteryFull, FileClock, HeartPulse, KeyRound, SlidersHorizontal,
 } from 'lucide-react';
@@ -257,7 +257,7 @@ export function ConnectionCard({
                       {/* F60: capacidades declaradas (lidas pelo worker do Multiplix). */}
                       <DropdownMenuItem onClick={() => setCapabilitiesOpen(true)}><SlidersHorizontal className="w-4 h-4 mr-2" />Capacidades de envio</DropdownMenuItem>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem className="text-destructive" onClick={() => setConfirmDelete(true)}><Trash2 className="w-4 h-4 mr-2" />Excluir</DropdownMenuItem>
+                      <DropdownMenuItem className="text-destructive" onClick={() => setConfirmDelete(true)}><Archive className="w-4 h-4 mr-2" />Desativar</DropdownMenuItem>
                     </>
                   )}
                 </DropdownMenuContent>

@@ -138,3 +138,4 @@ verify_jwt = false
 # tarefas-api continua com JWT (quem chama e o usuario logado).
 [functions.tarefas-inbox]
 verify_jwt = false
+

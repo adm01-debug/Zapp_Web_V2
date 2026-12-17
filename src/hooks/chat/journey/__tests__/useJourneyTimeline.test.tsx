@@ -31,6 +31,8 @@ vi.mock('@/integrations/supabase/client', () => {
     const listas: Array<[string, unknown[]]> = [];
     const maiores: Array<[string, string]> = [];
     const menores: Array<[string, string]> = [];
+    // `.is()` filtra só linhas em que a coluna é nula, como o PostgREST.
+    const nulos: Array<[string, unknown]> = [];
 
     const registrar = (metodo: string, args: unknown[]) => {
       estado.registros.push({ tabela, metodo, args });
@@ -46,7 +48,8 @@ vi.mock('@/integrations/supabase/client', () => {
       menores.every(([coluna, limite]) => {
         const atual = valorDe(linha, coluna);
         return typeof atual === 'string' && atual !== '' && atual <= limite;
-      });
+      }) &&
+      nulos.every(([coluna, alvo]) => (valorDe(linha, coluna) ?? null) === alvo);
 
     const responder = () => {
       if (estado.erro[tabela]) {
@@ -62,6 +65,8 @@ vi.mock('@/integrations/supabase/client', () => {
     cadeia.select = (colunas: string) => { registrar('select', [colunas]); return cadeia; };
     cadeia.eq = (coluna: string, valor: unknown) => { registrar('eq', [coluna, valor]); iguais.push([coluna, valor]); return cadeia; };
     cadeia.in = (coluna: string, valores: unknown[]) => { registrar('in', [coluna, valores]); listas.push([coluna, valores]); return cadeia; };
+    // Audit ZAPP-18: nota arquivada sai da jornada (`is('deleted_at', null)`).
+    cadeia.is = (coluna: string, valor: unknown) => { registrar('is', [coluna, valor]); nulos.push([coluna, valor]); return cadeia; };
     cadeia.gte = (coluna: string, limite: string) => { registrar('gte', [coluna, limite]); maiores.push([coluna, limite]); return cadeia; };
     cadeia.lte = (coluna: string, limite: string) => { registrar('lte', [coluna, limite]); menores.push([coluna, limite]); return cadeia; };
     cadeia.order = (coluna: string, opcoes: unknown) => { registrar('order', [coluna, opcoes]); return cadeia; };

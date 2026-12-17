@@ -20,12 +20,6 @@
 // (get_instance_token), com o mesmo fallback de transição da csat-dispatch. Nunca a
 // key global numa rota de instância — ver _shared/evolution-send.ts.
 //
-// Quem chama: sistemas FORA deste repositório (Lalamove V2, Promo Gifts,
-// automacoes n8n) - por isso nao ha chamador aqui dentro. O consumidor do Zapp
-// (`integration-messages`) tem o proprio token de integracao e responde a
-// terceiros com idempotencia; esta porta e o recado operacional de maquina para
-// maquina, com segredo unico e sem escrita na inbox.
-//
 // O QUE ESTA EDGE NÃO FAZ: gravar em `messages`. Ela não tem conversa/contato na inbox
 // do Zapp — é recado operacional (aviso, resumo, alerta), não atendimento. Gravar
 // mensagem sem conversa criaria contato fantasma e poluiria os indicadores de SLA.

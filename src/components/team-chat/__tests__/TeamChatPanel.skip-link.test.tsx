@@ -17,7 +17,7 @@ const h = vi.hoisted(() => ({
     showGroupManagement: false, setShowGroupManagement: vi.fn(),
     canTransfer: true, isGroupCreator: true,
     renameConvMutation: { isPending: false }, removeMemberMutation: { isPending: false },
-    leaveMutation: { isPending: false }, deleteConvMutation: { isPending: false },
+    leaveMutation: { isPending: false }, archiveConvMutation: { isPending: false },
     showScrollDown: false,
     text: '', setText: vi.fn(), replyTo: null, setReplyTo: vi.fn(),
     editingId: null, editText: '', setEditText: vi.fn(),
