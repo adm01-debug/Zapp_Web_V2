@@ -62,6 +62,18 @@ vi.mock('@/hooks/integrations/useTalkXSuppressionReasons', () => ({
   }),
 }));
 
+// X183: a exportação pagina no servidor em vez de mandar a página da tela.
+// Aqui ela devolve as próprias linhas do mock, para o teste continuar provando
+// o que chega ao CSV (telefone em dígitos, rótulo da origem, expirado de fora).
+vi.mock('@/hooks/integrations/talkxSuppressionExport', () => ({
+  TALKX_SUPPRESSION_EXPORT_PAGE: 200,
+  TALKX_SUPPRESSION_EXPORT_MAX: 20000,
+  fetchTodasAsSuprimidas: async () => {
+    const ativas = h.rows.filter((r) => !r.expires_at || new Date(String(r.expires_at)) > new Date());
+    return { rows: ativas, total: ativas.length, truncado: false };
+  },
+}));
+
 vi.mock('@/hooks/integrations/useTalkXSuppression', () => ({
   SUPPRESSION_ACTIVITY_EVENT_TYPES: ['suppression_add', 'suppression_remove', 'suppression_update', 'suppression_import', 'suppression_export'],
   useTalkXSuppressionList: () => ({

@@ -33,6 +33,7 @@ import {
 } from '@/hooks/integrations/useTalkXSuppression';
 import { fetchAllTalkXPages } from '@/hooks/talkx/paginacao';
 import { useTalkXSuppressionList, type TalkXSuppressionListRow } from '@/hooks/integrations/useTalkXSuppression';
+import { fetchTodasAsSuprimidas } from '@/hooks/integrations/talkxSuppressionExport';
 import { ProtectionGauge } from './suppression/ProtectionGauge';
 import { SuppressionReasonsDialog } from './suppression/SuppressionReasonsDialog';
 import { TalkXSuppressionLedgerDialog } from './suppression/TalkXSuppressionLedgerDialog';
@@ -343,6 +344,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
   // E53 — importar/exportar a lista em CSV (o inventário marcava só o "Adicionar"
   // individual; quem chega com planilha de opt-outs não tinha por onde entrar).
   const [showImport, setShowImport] = useState(false);
+  const [exportando, setExportando] = useState(false);
   // X183 — exportar a lista expõe telefones; mesma guarda de LGPD que os outros
   // exports do Talk X (TalkXTemplates, TalkXCampaignReport).
   const { canDownload } = useDownloadPermission();
@@ -551,19 +553,44 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
     return set;
   }, [blacklist]);
 
-  /** E53 — a planilha sai com os campos que a própria tela mostra, para auditar/migrar. */
-  const exportarLista = () => {
-    const ativos = blacklist.filter((b) => suppressionStatus(b) === 'suprimido');
-    if (ativos.length === 0) { toast.error('Não há contatos suprimidos para exportar'); return; }
-    baixarListaDeSupressao(ativos.map((b) => ({
-      telefone: (b.contacts?.phone ?? b.phone ?? '').replace(/\D/g, ''),
-      nome: b.contacts?.name ?? null,
-      motivo: b.reason_label ?? b.reason ?? null,
-      origem: SUPPRESSION_ORIGIN[b.origin as keyof typeof SUPPRESSION_ORIGIN]?.label ?? b.origin,
-      expiraEm: b.expires_at,
-      adicionadoEm: b.created_at,
-    })));
-    toast.success(`${ativos.length} contato(s) exportado(s)`);
+  /**
+   * E53 — a planilha sai com os campos que a própria tela mostra, para auditar/migrar.
+   *
+   * X183: a tela carrega UMA página por vez, então exportar `blacklist` mandava
+   * só o que estava na tela — com 1.200 opt-outs, a planilha saía com 25 linhas
+   * e o aviso dizia que estava tudo lá. Agora `fetchTodasAsSuprimidas` pagina no
+   * servidor com o mesmo filtro da tela e avisa quando o teto corta.
+   */
+  const exportarLista = async () => {
+    setExportando(true);
+    try {
+      const { rows, total, truncado } = await fetchTodasAsSuprimidas({
+        busca: debouncedSearch || null,
+        origens: filterValues.origin !== 'all' ? [filterValues.origin] : null,
+        motivos: filterValues.motivo !== 'all' ? [filterValues.motivo] : null,
+        status: 'suprimido',
+        ordenacao: 'data',
+        direcao: 'desc',
+      });
+      if (rows.length === 0) { toast.error('Não há contatos suprimidos para exportar'); return; }
+      baixarListaDeSupressao(rows.map((r) => ({
+        telefone: (r.phone ?? '').replace(/\D/g, ''),
+        nome: r.contact_name ?? null,
+        motivo: r.reason_label ?? r.reason ?? null,
+        origem: SUPPRESSION_ORIGIN[r.origin as keyof typeof SUPPRESSION_ORIGIN]?.label ?? r.origin,
+        expiraEm: r.expires_at,
+        adicionadoEm: r.created_at,
+      })));
+      if (truncado) {
+        toast.warning(`${rows.length} de ${total} contato(s) exportados — refine o filtro`);
+      } else {
+        toast.success(`${rows.length} contato(s) exportado(s)`);
+      }
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Não foi possível exportar a lista');
+    } finally {
+      setExportando(false);
+    }
   };
 
   const addReady = addTab === 'phone' ? Boolean(addPhoneKey) && !addPhoneDuplicate : Boolean(addContactId);
@@ -782,7 +809,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
             {/* E53 — planilha: importar em massa e levar a lista para auditar. */}
             <RailAction icon={FileInput} color="blue" title="Importar lista" subtitle="Planilha CSV de telefones" onClick={() => setShowImport(true)} />
             {canDownload && (
-              <RailAction icon={FileOutput} color="green" title="Exportar lista" subtitle="CSV dos suprimidos de hoje" onClick={exportarLista} />
+              <RailAction icon={FileOutput} color="green" title="Exportar lista" subtitle="CSV de TODOS os suprimidos do filtro" onClick={() => { if (!exportando) void exportarLista(); }} />
             )}
           </div>
         </RailCard>
