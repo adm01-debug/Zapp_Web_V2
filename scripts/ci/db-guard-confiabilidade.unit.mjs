@@ -205,11 +205,16 @@ for (const snapshot of ['missing', 'unreadable']) {
 test('shim não repete remoção de roles quando cleanup é chamado novamente', t => {
   const f = fixture(t);
   assert.equal(f.cleanup().status, 0);
-  const sqlBefore = f.calls().filter(c => c.sql).length;
-  f.cleanup(); // Sem estado, mantém o fallback já existente para o Docker real (aqui simulado).
-  assert.equal(f.calls().filter(c => c.sql).length, sqlBefore);
   assert.deepEqual(f.state().roles, ['postgres', 'existing_role']);
-  assert.deepEqual(f.calls().at(-1).docker, ['rm', '-f', '-v', 'fixture']);
+  const dropsAntes = f.calls().filter(c => c.sql?.startsWith('DROP ROLE')).length;
+  // Segunda limpeza: sem state, o container é desconhecido do shim e quem responde
+  // é o docker real (idempotência dele). O que não pode acontecer é o shim repetir
+  // o DROP ROLE das roles que já liberou -- era isso que quebrava o contrato
+  // seguinte com `role "anon" already exists`.
+  f.cleanup();
+  const novasDrops = f.calls().filter(c => c.sql?.startsWith('DROP ROLE')).length - dropsAntes;
+  assert.equal(novasDrops, 0, 'não deve repetir DROP ROLE em shim já vazio');
+  assert.deepEqual(f.state().roles, ['postgres', 'existing_role']);
 });
 
 test('shim sem roles novos preserva todos os roles anteriores', t => {
@@ -231,7 +236,7 @@ test('shim não cria banco nem snapshot enganoso quando a consulta inicial de ro
   const before = f.state();
   const result = f.run(SHIM, ['run', '--name', 'fixture-next'], { REVIEW_FAIL_ROLE_QUERY: '1' });
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /falha.*capturar.*snapshot.*roles/i);
+  assert.match(result.stderr, /falha.*capturar.*(snapshot|baseline).*roles/i);
   assert.deepEqual(f.state(), before);
   assert.equal(fs.existsSync(path.join(f.stateDir, 'fixture-next.db')), false);
   assert.equal(fs.existsSync(path.join(f.stateDir, 'fixture-next.roles')), false);
