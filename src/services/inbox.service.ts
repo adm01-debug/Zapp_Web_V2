@@ -1,6 +1,7 @@
 import { supabase } from '@/integrations/supabase/client';
 import { fetchAllRows } from '@/lib/fetchAllRows';
 import { getTagColor } from '@/lib/tag-colors';
+import { corDaEtiqueta } from '@/lib/tagColor';
 
 export interface InboxFilterTag {
   id: string;
@@ -36,6 +37,7 @@ export async function fetchInboxFilterTags(): Promise<InboxFilterTag[]> {
   return [...tagSet]
     .sort((a, b) => a.localeCompare(b))
     .map((name) => ({ id: name, name, color: getTagColor(name) }));
+    .map((name) => ({ id: name, name, color: corDaEtiqueta(name) }));
 }
 
 export interface InboxSilenceConversation {

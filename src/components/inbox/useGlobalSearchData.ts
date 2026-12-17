@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { log } from '@/lib/logger';
+import { corDaEtiqueta } from '@/lib/tagColor';
 import { supabase } from '@/integrations/supabase/client';
 import { useCRMIntegrationEnabled } from '@/hooks/system/useCRMIntegrationEnabled';
 import { callCRMIntegration } from '@/lib/crmIntegration';
@@ -160,6 +161,7 @@ export function useGlobalSearchData(open: boolean) {
           const tagSet = new Set<string>();
           data.forEach(c => (c.tags || []).forEach((t: string) => tagSet.add(t)));
           setAllTags([...tagSet].sort((a, b) => a.localeCompare(b)).map(name => ({ id: name, name, color: getTagColor(name) })));
+          setAllTags([...tagSet].sort((a, b) => a.localeCompare(b)).map(name => ({ id: name, name, color: corDaEtiqueta(name) })));
         }
       });
     }
