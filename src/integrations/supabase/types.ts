@@ -13563,15 +13563,13 @@ export type Database = {
       }
     }
     Functions: {
-<<<<<<< /tmp/ours.ts
       archive_team_conversation: {
         Args: { p_conversation_id: string }
         Returns: Json
-=======
+      }
       archive_media_item: {
         Args: { p_table: string; p_id: string }
         Returns: undefined
->>>>>>> /tmp/theirs.ts
       }
       accept_department_invite: { Args: { p_code: string }; Returns: Json }
       add_department_member: {

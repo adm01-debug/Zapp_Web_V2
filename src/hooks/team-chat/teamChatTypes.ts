@@ -90,6 +90,8 @@ export interface TeamMember {
   member_role?: TeamMemberRole;
   profile?: {
     id: string;
+    /** auth id — a bolinha de presenca compara por ele (F73/TC66). */
+    user_id?: string | null;
     name: string;
     email: string | null;
     avatar_url: string | null;
