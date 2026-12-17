@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 /**
@@ -37,7 +37,9 @@ describe('resíduos da remoção de Etiquetas (TRA-010)', () => {
   });
 
   it('o barril de hooks/crm não ensina hook removido (useTags)', () => {
-    expect(read('src/hooks/crm/index.ts')).not.toMatch(/useTags/);
+    // O barril foi apagado (órfão sem consumidor); se voltar, não pode ensinar useTags.
+    const barril = existsSync('src/hooks/crm/index.ts') ? read('src/hooks/crm/index.ts') : '';
+    expect(barril).not.toMatch(/useTags/);
   });
 
   it('o inventário não lista etiquetas de contato; mantém só o contrato externo do CRM', () => {
