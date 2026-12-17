@@ -91,6 +91,23 @@ node scripts/ci/implicit-any-ratchet.mjs --update-baseline
 git diff -- scripts/ci/implicit-any-baseline.json
 ```
 
+## any explícito ratchet (E-08)
+
+`explicit-any-ratchet.mjs` é o par do ratchet acima para o `any` **escrito à
+mão** (`: any`, `as any`, `<any>`, `any[]`) em `src/`, fora de testes, mocks e
+tipos gerados. O `noImplicitAny` só enxerga tipo **omitido**; este gate cobre o
+`any` declarado. Baseline em `explicit-any-baseline.json` (contagem atual: 49
+ocorrências em 26 arquivos). `src/` ausente ou varredura vazia são falha
+explícita (exit 2), nunca "zero ocorrências".
+
+```sh
+node scripts/ci/explicit-any-ratchet.mjs
+node scripts/ci/explicit-any-ratchet.mjs --update-baseline
+```
+
+O gate roda no job `Node CI Scripts` pelo teste `explicit-any-ratchet.unit.mjs`,
+cuja última verificação mede a árvore real do repositório contra o baseline.
+
 ## Budget de bundle
 
 `bundle-budget.mjs` lÃª `dist/index.html` apÃ³s o build, soma o gzip de todo
