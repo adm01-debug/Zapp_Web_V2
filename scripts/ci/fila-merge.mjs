@@ -29,13 +29,22 @@ const RAIZ = new URL('../../', import.meta.url);
 // Executa um comando com retry automático para erros transitórios de rede
 // (HTTP 504, Gateway Timeout, ECONNRESET, ETIMEDOUT). Erros permanentes
 // (403, 404, 422, auth) propagam imediatamente sem nenhum retry.
+// 17/12/2026: a fila passou ~10 h sem um unico run verde (9 sucessos em 100 runs).
+// Das 8 ultimas falhas, 7 eram `HTTP 502: 502 Bad Gateway` na consulta do `gh pr list`
+// e 502 nao estava nesta lista: o job morria na primeira tentativa, sem retry. 503 entra
+// pelo mesmo motivo (indisponibilidade momentanea do GraphQL, nao defeito do codigo).
+export function ehTransitorio(stderr) {
+  return /\b50[234]\b|Bad Gateway|Gateway Timeout|Service Unavailable|timeout expired|ECONNRESET|ETIMEDOUT|unexpected end of JSON/i
+    .test(String(stderr ?? ''));
+}
+
 function execComRetry(cmd, args, opts, { tentativas = 3, esperas = [5000, 10000, 20000] } = {}) {
   for (let i = 0; ; i++) {
     try {
       return execFileSync(cmd, args, opts);
     } catch (err) {
       const stderr = String(err.stderr ?? '');
-      const transitorio = /504|Gateway Timeout|timeout expired|ECONNRESET|ETIMEDOUT|unexpected end of JSON/i.test(stderr);
+      const transitorio = ehTransitorio(stderr);
       if (!transitorio || i >= tentativas - 1) throw err;
       const espera = esperas[i] ?? esperas.at(-1);
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, espera);
@@ -160,10 +169,30 @@ export function listaSaturada(prs, limite = LIMITE_PRS) {
   return prs.length >= limite;
 }
 
+// Campos baratos: pedidos para TODA PR aberta. `statusCheckRollup` fica de fora de
+// proposito — era ele que estourava o GraphQL com 171 PRs abertas (502/504 acima), e
+// `classificar` so o le DEPOIS do filtro barato.
+export const CAMPOS_LEVES = 'number,isDraft,isCrossRepository,baseRefName,headRefOid,autoMergeRequest,mergeStateStatus';
+
+// Espelha o primeiro filtro de `classificar`: quem ja sai como 'fora' por ser draft, nao
+// ter auto-merge, apontar para outra base ou estar em conflito nunca chega a olhar o
+// rollup. Mudou la, muda aqui — o teste prova o espelho.
+export function precisaDeRollup(pr) {
+  if (pr.isDraft || !pr.autoMergeRequest) return false;
+  if (pr.baseRefName && pr.baseRefName !== 'main') return false;
+  if (pr.mergeStateStatus === 'DIRTY') return false;
+  return true;
+}
+
+// Uma consulta pequena por PR da fila (hoje punhado) em vez de uma gigante por todas.
+export function rollupDeCada(prs, buscarRollup) {
+  return prs.map((pr) => (precisaDeRollup(pr) ? { ...pr, statusCheckRollup: buscarRollup(pr.number) } : pr));
+}
+
 async function decisaoAtual(repo) {
   const json = execComRetry(resolverExecutavel('gh'), [
     'pr', 'list', '--repo', repo, '--state', 'open', '--base', 'main', '--limit', String(LIMITE_PRS),
-    '--json', 'number,isDraft,isCrossRepository,baseRefName,headRefOid,autoMergeRequest,mergeStateStatus,statusCheckRollup',
+    '--json', CAMPOS_LEVES,
   ], { encoding: 'utf8' });
   const behindBy = async (head) => Number(execComRetry(resolverExecutavel('gh'), [
     'api', `repos/${repo}/compare/main...${head}`, '--jq', '.behind_by',
@@ -174,7 +203,10 @@ async function decisaoAtual(repo) {
   if (listaSaturada(lista)) {
     throw new Error(`fila-merge: ${lista.length} PRs abertas atingem o limite de ${LIMITE_PRS}; pagine a consulta antes de decidir`);
   }
-  const prs = await resolverDesconhecidos(lista, behindBy);
+  const buscarRollup = (numero) => JSON.parse(execComRetry(resolverExecutavel('gh'), [
+    'pr', 'view', String(numero), '--repo', repo, '--json', 'statusCheckRollup',
+  ], { encoding: 'utf8' })).statusCheckRollup ?? [];
+  const prs = await resolverDesconhecidos(rollupDeCada(lista, buscarRollup), behindBy);
   return decidir(prs, checksObrigatorios());
 }
 
