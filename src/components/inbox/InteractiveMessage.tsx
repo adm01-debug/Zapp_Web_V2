@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Phone, MessageSquare, ChevronRight, List, Check, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { buildHelloChamadaUrl } from '@/lib/helloWeb';
 import { InteractiveMessage as InteractiveMessageType, InteractiveButton, InteractiveListSection } from '@/types/chat';
 import {
   Dialog,
