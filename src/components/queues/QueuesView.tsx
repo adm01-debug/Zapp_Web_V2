@@ -61,7 +61,11 @@ export function QueuesView() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [queueToDelete, setQueueToDelete] = useState<QueueWithMembers | null>(null);
   // FILA-PER: a dispensa vem do banco (histórico por usuário), não de estado local.
+<<<<<<< HEAD
   const { maisRecente: dispensas, erro: erroDispensa, dismiss: dispensarAlerta, restore: reexibirAlerta } = useQueueAlertDismissals();
+=======
+  const { maisRecente: dispensas, dismiss: dispensarAlerta, restore: reexibirAlerta } = useQueueAlertDismissals();
+>>>>>>> 72e754eafc4 (feat: entrega o codigo real das 6 PRs em conflito (nao-doc))
 
   const { alerts, dispensados } = useMemo<{ alerts: QueueAlert[]; dispensados: QueueAlert[] }>(() => {
     const allAlerts: QueueAlert[] = [];
@@ -147,10 +151,13 @@ export function QueuesView() {
         </div>
       )}
 
+<<<<<<< HEAD
       {erroDispensa && (
         <p className="text-xs text-destructive" data-testid="filaper-erro-dispensa">Histórico de dispensa indisponível: {erroDispensa}</p>
       )}
 
+=======
+>>>>>>> 72e754eafc4 (feat: entrega o codigo real das 6 PRs em conflito (nao-doc))
       {dispensados.length > 0 && (
         <div className="flex items-center gap-2 text-xs text-muted-foreground" data-testid="filaper-dispensados">
           <span>{dispensados.length} alerta(s) dispensado(s) por você</span>
