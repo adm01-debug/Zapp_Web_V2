@@ -124,7 +124,7 @@ botsess="SET LOCAL ROLE service_role; SET LOCAL request.jwt.claims='{\"role\":\"
 
 # ── esquema mínimo + funções reais de posse ──────────────────────────────────
 q "
-CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
 CREATE SCHEMA auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS \$\$
   SELECT coalesce(nullif(current_setting('request.jwt.claim.sub', true), ''),
