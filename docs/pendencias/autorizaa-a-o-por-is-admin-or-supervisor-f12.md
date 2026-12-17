@@ -16,6 +16,7 @@ Autorização por is_admin_or_supervisor.
 - **Planejado**: Nada lê profiles.role
 - **Existe hoje** (evidência da auditoria): Membros/F10 migrados (20261004185228, 20261006213734); create_department_invite ainda usa profiles.role (20261003272707:342)
 - **Falta**: Nada no código do repositório; produção precisa aplicar `20261214120000` (RPCs de membro e convite) na próxima subida de migrations.
+- **Falta**: Membros e revogação de convite ainda sem RPC na `main`. A PR #3837 cobre os três fluxos, mas autoriza por `profiles.role` (espelho) — corrigir para `public.is_admin_or_supervisor()` antes do merge; patch verificado na branch `revisor/team-chat-rpc-membros-261214-1245`.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -59,3 +60,25 @@ Nenhuma registrada.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3970 --> - **Em andamento**: PR #3817 (trata deste item; conferir o estado antes de refazer)
+## Verificação — 14/12/2026
+
+- **Nada lê `profiles.role`**: `create_department_invite` decide por `public.is_admin_or_supervisor(auth.uid())` (`20261007012808:140`); em produção a versão ativa (`20261108090000_fix_create_department_invite_search_path.sql:26`) decide por `public.is_admin(auth.uid())`, que também lê `user_roles`.
+- **Membros e exclusão de convite**: `supabase/migrations/20261214120000_team_chat_membros_e_convite_rpc.sql` cria `add_department_member`, `remove_department_member` e `revoke_department_invite` com a mesma checagem — agente comum recebe `not_authorized`.
+- **Frontend**: `src/hooks/team-chat/useDepartmentManagement.ts` não lê papel para autorizar; as três ações viram `supabase.rpc(...)` e o erro volta para a UI.
+- **Provado**: `department-invite-contract-audit-vocabulary.test.sh` blocos B, E.2 e E.6 (PASS); `useDepartmentManagement.members-rpc.test.tsx` 4/4.
+
+- **RPC de membro/convite**: o codigo que fecha o `Falta` desta ficha (`20261214120000_team_chat_membros_e_convite_rpc.sql`) esta pronto e verificado na branch `revisor/team-chat-rpc-membros-261214-1245`; nao entrou aqui para nao conflitar com a PR #3837, que toca os mesmos arquivos `src/hooks/team-chat/useDepartmentManagement.ts` e `src/integrations/supabase/types.ts`.
+
+## Achado aberto — 14/12/2026
+
+A PR #3837 implementa as três RPCs, mas lê `profiles.role` para autorizar:
+
+```sql
+SELECT (role IN ('admin', 'supervisor')) INTO v_is_gestor FROM public.profiles WHERE id = v_caller;
+```
+
+`profiles.role` é espelho; a fonte é `user_roles`, lida por `public.is_admin_or_supervisor()
+` — a mesma função que `create_department_invite` usa (`20261007012808:140`). O contrato do
+módulo semeia um admin canônico com `profiles.role='agent'` e prova que essa leitura nega o
+admin: `scripts/db-audit/department-invite-contract-audit-vocabulary.test.sh` caso A.3d.
+Comentário registrado na PR #3837 em 14/12/2026.

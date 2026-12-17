@@ -50,3 +50,4 @@ Nenhuma registrada.
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem main --> - **Estado**: PARCIAL
 <!-- origem main --> - **Falta**: Unificar vocabulário
+- **RPC de membro/convite**: o codigo que fecha o `Falta` desta ficha (`20261214120000_team_chat_membros_e_convite_rpc.sql`) esta pronto e verificado na branch `revisor/team-chat-rpc-membros-261214-1245`; nao entrou aqui para nao conflitar com a PR #3837, que toca os mesmos arquivos `src/hooks/team-chat/useDepartmentManagement.ts` e `src/integrations/supabase/types.ts`.
