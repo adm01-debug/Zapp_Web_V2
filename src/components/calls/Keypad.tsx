@@ -38,7 +38,8 @@ interface KeypadProps {
  * campos da tela (busca de contato, anotacao).
  */
 export function Keypad({ onKey, disabled = false, mode, onBackspace }: KeypadProps) {
-  // T75: com movimento reduzido a tecla nao encolhe ao toque — o retorno tatil fica so na cor.
+  // T75: o teclado responde ao toque com `whileTap`; sob `prefers-reduced-motion`
+  // o gesto e suprimido (a tecla continua funcionando -- so nao se mexe).
   const reduzirMovimento = useReducedMotion();
   useEffect(() => {
     if (disabled) return;

@@ -52,12 +52,12 @@ export function DialPad({
   sipStatus, callStatus, callDuration, isMuted, currentNumber, callDirection, sipReason = null, numeroInicial = null,
   onConnect, onDisconnect, onCall, onHangUp, onAcceptIncoming, onToggleMute, onDTMF,
 }: DialPadProps) {
-  // T75: com movimento reduzido o bloco da chamada nasce no lugar (duracao 0) em vez de entrar.
-  const reduzirMovimento = useReducedMotion();
+  // T75: com movimento reduzido o bloco da chamada nasce no lugar e sai sem movimento.
   // T29: o clique-para-discar abre este painel ja preenchido. O numero entra como
   // estado INICIAL (o painel monta ao navegar para ?view=voip) em vez de um efeito
   // que chama setState - efeito aqui causaria render em cascata (e a guarda de
   // react-hooks do repo reprova, com razao).
+  const reduzirMovimento = useReducedMotion();
   const [number, setNumber] = useState(() => numeroInicial ?? '');
   const isInCall = callStatus === 'calling' || callStatus === 'ringing' || callStatus === 'active';
   const isIncomingRinging = callStatus === 'ringing' && callDirection === 'inbound';
@@ -116,10 +116,12 @@ export function DialPad({
       <AnimatePresence>
         {isInCall && (
           <motion.div
+            // T75: bloco da chamada entra/sai em 0,12 s; sob `prefers-reduced-motion`
+            // nasce no lugar e sai sem movimento.
             initial={reduzirMovimento ? false : { opacity: 0, scale: 0.95 }}
-            animate={reduzirMovimento ? {} : { opacity: 1, scale: 1 }}
-            exit={reduzirMovimento ? {} : { opacity: 0, scale: 0.95 }}
-            transition={reduzirMovimento ? { duration: 0 } : { duration: 0.12 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={reduzirMovimento ? undefined : { opacity: 0, scale: 0.95 }}
+            transition={{ duration: reduzirMovimento ? 0 : 0.12 }}
             className="w-full"
           >
             <Card className="border-primary/30 bg-primary/5">
