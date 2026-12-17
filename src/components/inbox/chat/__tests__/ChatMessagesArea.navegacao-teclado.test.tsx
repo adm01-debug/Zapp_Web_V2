@@ -54,11 +54,11 @@ beforeAll(() => {
 });
 
 vi.mock('../MessageBubble', () => ({
-  MessageBubble: ({ message, keyboardSelected }: { message: { id: string }; keyboardSelected?: boolean }) => (
+  MessageBubble: ({ message, selectedMessageId }: { message: { id: string }; selectedMessageId?: string | null }) => (
     <div
       data-testid="bubble"
       data-message-id={message.id}
-      data-kb={keyboardSelected ? '1' : '0'}
+      data-kb={selectedMessageId === message.id ? '1' : '0'}
       style={{ height: ALTURA_ITEM }}
     />
   ),

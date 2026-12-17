@@ -328,11 +328,12 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
     },
   }), [messages, virtualizer, acenderSeloEnviada]);
 
-  // C-16: navegação por teclado nas mensagens (↑/↓, j/k, Home/End, `r` responde).
-  // O hook existia pronto e testado, mas sem destaque na lista — `r` responderia a
-  // uma mensagem que o atendente não vê. Aqui o índice selecionado vira destaque
-  // na bolha e a lista acompanha a seleção.
-  const { selectedMessageIndex, isNavigating } = useChatKeyboardNavigation({
+  // C-16: navegação por teclado nas mensagens (↑/↓, j/k, Home/End, `r` responde,
+  // `e` reage). O hook e os testes existiam, mas nenhuma tela o usava: quem
+  // apertasse `r` responderia a uma mensagem que não estava destacada. O índice
+  // selecionado reaproveita o destaque de `selectedMessageId` (mesmo anel da
+  // busca), então não há segundo estado visual para manter em sincronia.
+  const { selectedMessageIndex } = useChatKeyboardNavigation({
     messagesCount: messages.length,
     onReplyToMessage: useCallback(
       (index: number) => {
@@ -343,18 +344,20 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
     ),
   });
 
-  const idMensagemDestacada =
-    isNavigating && selectedMessageIndex !== null
-      ? messages[selectedMessageIndex]?.id ?? null
-      : null;
+  const idSelecionadoPorTeclado = useMemo(
+    () => (selectedMessageIndex === null ? null : messages[selectedMessageIndex]?.id ?? null),
+    [selectedMessageIndex, messages],
+  );
+
+  const idDestacado = idSelecionadoPorTeclado ?? selectedMessageId ?? null;
 
   useEffect(() => {
-    if (!idMensagemDestacada) return;
-    const index = messages.findIndex(m => m.id === idMensagemDestacada);
+    if (!idSelecionadoPorTeclado) return;
+    const index = messages.findIndex(m => m.id === idSelecionadoPorTeclado);
     if (index === -1) return;
     isProgrammaticScrollRef.current = true;
     virtualizer.scrollToIndex(index, { align: 'center' });
-  }, [idMensagemDestacada, messages, virtualizer]);
+  }, [idSelecionadoPorTeclado, messages, virtualizer]);
 
   // conversationId é o id do contato: estável por toda a vida da conversa e
   // presente mesmo sem telefone. contactJid vem depois só por compatibilidade;
@@ -483,9 +486,8 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
                 ttsMessageId={ttsMessageId}
                 highlightedMessageIds={highlightedMessageIds}
                 activeHighlightId={activeHighlightId}
-                selectedMessageId={selectedMessageId}
+                selectedMessageId={idDestacado}
                 searchQuery={searchQuery}
-                keyboardSelected={idMensagemDestacada === message.id}
                 onSpeak={onSpeak}
                 onStop={onStop}
                 onReply={onReply}
