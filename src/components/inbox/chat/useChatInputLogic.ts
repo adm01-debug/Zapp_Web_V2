@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { useIsMobile } from '@/hooks/ui/use-mobile';
 import { AuthService } from '@/services/auth.service';
 import { log } from '@/lib/logger';
+import { registrarBloqueioRecarga } from '@/lib/reload-blockers';
 import {
   inboxDraftStorageKey,
   purgeLegacyInboxDrafts,
@@ -125,6 +126,15 @@ export function useChatInputLogic({
   // O rascunho antigo (`chat_draft_<contato>`, sem dono) sai sem leitura na montagem:
   // o texto gravado antes deste cartão não pertence a ninguém identificável.
   useEffect(() => { purgeLegacyInboxDrafts(); }, []);
+
+  // Texto escrito e ainda nao enviado (inclusive a edicao de uma mensagem ja enviada, que nao
+  // vira rascunho) segura o recarregamento silencioso do monitor de versao enquanto existir.
+  // A dependencia booleana mantem UM bloqueio por vez; esvaziar o campo ou desmontar libera.
+  const mensagemEmEdicao = inputValue.trim().length > 0;
+  useEffect(() => {
+    if (!mensagemEmEdicao) return;
+    return registrarBloqueioRecarga('mensagem-em-edicao');
+  }, [mensagemEmEdicao]);
 
   // Auto-save drafts
   useEffect(() => {
