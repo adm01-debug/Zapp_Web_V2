@@ -1,4 +1,5 @@
 import { getAvatarColor, getInitials } from '../../../lib/avatar-colors';
+import { CONTACT_TYPES, getContactTypeInfo } from '@/utils/whatsappFileTypes';
 
 // Rotulos dos 6 tipos canonicos de `contacts.contact_type` (mesmos valores da coluna).
 // Ficam aqui, e nao no `@/utils/whatsappFileTypes` do hospedeiro, porque o modulo e
