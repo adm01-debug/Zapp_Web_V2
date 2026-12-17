@@ -18,6 +18,7 @@ import { calculateContactHealth, type ContactHealth, type ContactHealthInput } f
 import { registrarHandoffExterno } from '@/lib/security/externalHandoff';
 import { ContactPortrait } from './ContactPortrait';
 import { ContactTypeBadge } from './ContactTypeBadge';
+import { registrarHandoffExterno } from '@/lib/security/externalHandoff';
 import { toContactDisplay } from './contactDisplay';
 import type { ContactItemProps } from './types';
 
