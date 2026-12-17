@@ -124,6 +124,8 @@ a fábrica sem argumento devolve a raiz (não um `undefined` no lugar do id):
 - `queryKeys.departments.audit(departmentId)`
 - `queryKeys.departments.whatsapp(departmentId)`
 - `queryKeys.departments.whatsappConexao(instanceId)`
+- `queryKeys.departments.managers(departmentId)` — TC-005/F47: quem administra o
+  departamento (a RLS libera a linha do próprio gestor e todas ao admin global).
 
 ## Upload de mídia
 

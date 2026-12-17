@@ -58,7 +58,8 @@ interface Props {
   onSelect: (id: string) => void;
   onNewConversation?: () => void;
   currentUserId?: string;
-  canManageDepartments?: boolean;
+  /** TC-005/F47: recebe o id do departamento da conversa — o papel de gestor é por departamento. */
+  canManageDepartments?: boolean | ((departmentId: string) => boolean);
   currentUserName?: string;
   loading?: boolean;
 }
@@ -273,7 +274,9 @@ export function TeamConversationList({
                     <p className="text-xs text-muted-foreground truncate">
                       {conv.last_message?.content ?? (dept ? dept.name : '')}
                     </p>
-                    {conv.department_id && canManageDepartments && dept && (
+                    {conv.department_id && dept && (typeof canManageDepartments === 'function'
+                      ? canManageDepartments(conv.department_id)
+                      : canManageDepartments) && (
                       <Button
                         size="icon"
                         variant="ghost"
