@@ -1,12 +1,12 @@
 /**
- * E53 — importar e exportar a lista de supressão em CSV.
+ * E53 — importar a lista de supressão em CSV.
  *
  * O inventário do Talk X marcava a importação como parcial: a tela 06 só tinha
  * "Adicionar contato" um por vez e nenhuma saída para a lista. O teste passa pelo
  * caminho do usuário: escolhe o arquivo, confere o resumo (entram / já na lista /
  * inválidas), confirma e verifica o payload ÚNICO que chega ao banco — telefone
  * só com dígitos, origem `list`, motivo do catálogo e autor do perfil. O export
- * confere as linhas entregues ao gerador do CSV.
+ * a saída da lista não existe mais (ZAPP-07): nada sai do sistema.
  */
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
@@ -148,6 +148,7 @@ describe('ZAPP-07 — a lista de supressão nao sai do sistema', () => {
   it('não hã botão de exportar a lista, mesmo com can_download liberado', async () => {
     h.rows = [linhaRpc({ id: 'bl-1', origin: 'optout', reason: 'Opt-out solicitado', phone: '5511987654321' })];
     renderView();
+    fireEvent.click(screen.getByRole('button', { name: /Importar lista/i }));
 
     const dialog = await screen.findByRole('dialog');
 
@@ -198,28 +199,5 @@ describe('ZAPP-07 — a lista de supressão nao sai do sistema', () => {
     });
     await waitFor(() => expect(within(dialog).getByRole('alert').textContent).toContain('.csv'));
     expect(h.inserts).toHaveLength(0);
-  });
-});
-
-describe('E53 — exportar lista de supressão', () => {
-  it('entrega ao CSV só os suprimidos ativos, com telefone em dígitos e rótulo da origem', async () => {
-    h.rows = [
-      linhaRpc({ id: 'bl-1', origin: 'optout', reason: 'Opt-out solicitado', phone: '5511987654321' }),
-      linhaRpc({ id: 'bl-2', origin: 'manual', phone: '5511911112222' }),
-      // Expirado não conta como supressão ativa — não vai para a planilha.
-      linhaRpc({ id: 'bl-3', phone: '5511933334444', expires_at: '2026-09-01T00:00:00.000Z' }),
-    ];
-    renderView();
-
-    fireEvent.click(screen.getByRole('button', { name: /Exportar lista/i }));
-
-    await waitFor(() => expect(baixarLista).toHaveBeenCalledTimes(1));
-    const linhas = baixarLista.mock.calls[0][0] as Array<Record<string, unknown>>;
-    expect(linhas).toHaveLength(2);
-    expect(linhas.map((l) => l.telefone)).toEqual(['5511987654321', '5511911112222']);
-    expect(linhas[0].origem).toBe('Opt-out solicitado');
-    // A importaão continua disponível; a exportaão da lista foi removida.
-    expect(await screen.findByRole('button', { name: /Importar lista/i })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Exportar lista/i })).toBeNull();
   });
 });

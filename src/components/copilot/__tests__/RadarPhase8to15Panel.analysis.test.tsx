@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
+// O painel le os atributos de CRM do contato (React Query) para estimar frete.
+// Aqui a fronteira e so essa: sem contato nao ha consulta.
+vi.mock('@/hooks/crm/useContactCrmAttributes', () => ({
+  useContactCrmAttributes: () => ({ data: null, isLoading: false, isError: false, error: null }),
+}));
+
 import { RadarPhase8to15Panel } from '../RadarPhase8to15Panel';
 
 describe('CV-102/117/121 — tom, viés e supervisor de insights no RADAR fases 8-15', () => {
