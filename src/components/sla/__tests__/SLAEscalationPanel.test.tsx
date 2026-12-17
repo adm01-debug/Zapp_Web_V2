@@ -64,6 +64,7 @@ const violacao = (extra: Partial<SlaViolation> = {}): SlaViolation => ({
   targetMinutes: 10,
   elapsedMinutes: 31,
   detectedAt: '2026-11-29T10:00:00.000Z',
+  notifiedAt: null,
   ...extra,
 });
 
