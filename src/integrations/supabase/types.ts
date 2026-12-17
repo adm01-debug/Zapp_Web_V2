@@ -15408,6 +15408,10 @@ export type Database = {
         Returns: undefined
       }
       accept_department_invite: { Args: { p_code: string }; Returns: Json }
+      add_department_member: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       add_agent_xp: {
         Args: { p_profile_id: string; p_xp: number }
         Returns: Json
@@ -16131,6 +16135,10 @@ export type Database = {
         Returns: number
       }
       count_searchbox_sessions_this_month: { Args: never; Returns: number }
+      delete_department_invite: {
+        Args: { p_invite_id: string }
+        Returns: Json
+      }
       create_department_invite: {
         Args: {
           p_department_id: string
@@ -18007,6 +18015,10 @@ export type Database = {
         Args: { p_message_id: string; p_note?: string; p_reason: string }
         Returns: string
       }
+      remove_department_member: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       request_department_access: {
         Args: { p_department_id: string }
         Returns: Json
@@ -18338,6 +18350,7 @@ export type Database = {
           id: string
           sender_id: string
           sender_name: string
+          snippet: string
         }[]
       }
       searchbox_budget_alert_tick: { Args: never; Returns: number }
