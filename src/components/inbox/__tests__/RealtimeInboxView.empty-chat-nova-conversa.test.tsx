@@ -7,7 +7,7 @@
  * mesmos números que a lista usa (`chipCounts`).
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { render, screen, fireEvent, within, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import type { Conversation } from '@/types/chat';
@@ -140,7 +140,7 @@ describe('t_16e19364 — estado vazio do Inbox', () => {
     expect(mocks.setShowNewConversation).toHaveBeenCalledWith(true);
   });
 
-  it('os contadores do estado vazio são os mesmos números da lista (chipCounts)', () => {
+  it('os contadores do estado vazio são os mesmos números da lista (chipCounts)', async () => {
     render(
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
@@ -149,7 +149,8 @@ describe('t_16e19364 — estado vazio do Inbox', () => {
       </QueryClientProvider>,
     );
 
-    expect(screen.getByTestId('inbox-empty-waiting')).toHaveTextContent('4 aguardando');
-    expect(screen.getByTestId('inbox-empty-unread')).toHaveTextContent('2 não lidas');
+    // os números contam até o valor (AnimatedNumber); o contrato é o valor final
+    await waitFor(() => expect(screen.getByTestId('inbox-empty-waiting')).toHaveTextContent('4 aguardando'), { timeout: 4000 });
+    await waitFor(() => expect(screen.getByTestId('inbox-empty-unread')).toHaveTextContent('2 não lidas'), { timeout: 4000 });
   });
 });
