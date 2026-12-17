@@ -204,9 +204,6 @@ export async function handleMigrateMediaStorage(
             permanentUrl = await getBase64Fallback(
               supabase, evolutionUrl, evolutionKey, inst,
               msg.external_id, msg.message_type, msg.id, log,
-              // E20: token da instância junto com o nome — a GO seleciona a
-              // conexão pela credencial.
-              await resolveInstanceToken(supabase, inst),
             );
             if (permanentUrl) break;
           }
@@ -304,17 +301,19 @@ async function getBase64Fallback(
   messageType: string,
   messageId: string,
   log: Logger,
-  instanceToken?: string | null,
 ): Promise<string | null> {
   try {
     const baseUrl = evolutionUrl.replace(/\/+$/, "");
+    // E20: rota de instancia na GO — sem o token da conexao a midia vem de outra.
+    const instanceToken = await resolveInstanceToken(supabase, instance);
+    if (!instanceToken) return null;
     const resp = await evoFetch(baseUrl, evolutionKey,
       `/chat/getBase64FromMediaMessage/${instance}`,
       { message: { key: { id: externalId } }, convertToMp4: false },
       (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
       undefined,
       undefined,
-      instanceToken ?? undefined);
+      instanceToken);
 
     if (!resp.ok) {
       log.warn(`getBase64 API error for ${messageId}`, { status: resp.status });

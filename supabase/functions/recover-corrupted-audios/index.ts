@@ -28,16 +28,21 @@ async function getMediaBase64(
   evolutionKey: string,
   instanceName: string,
   messageId: string,
-  instanceToken?: string | null,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  supabase: any,
 ): Promise<string | null> {
   try {
+    // E20: a rota é de instância — sem o token da conexão a GO responde com a
+    // instância da credencial global (ou 401), nunca com a de origem.
+    const instanceToken = await resolveInstanceToken(supabase, instanceName);
+    if (!instanceToken) return null;
     const resp = await evoFetch(evolutionUrl.replace(/\/+$/, ""), evolutionKey,
       `/chat/getBase64FromMediaMessage/${instanceName}`,
       { message: { key: { id: messageId } }, convertToMp4: false },
+      (u, o) => fetch(u, o),
       undefined,
       undefined,
-      undefined,
-      instanceToken ?? undefined);
+      instanceToken);
     if (!resp.ok) return null;
     const data = await resp.json();
     const media = extractBase64Media(data);
@@ -195,15 +200,13 @@ export async function handleRecoverCorruptedAudios(
           } catch { /* proceed to re-download */ }
         }
 
-        const audiosInstance = await resolveInstance(msg.whatsapp_connection_id, msg.external_id ?? msg.id);
+        const instanceName = await resolveInstance(msg.whatsapp_connection_id, msg.external_id ?? msg.id);
         const base64 = await getMediaBase64(
           evolutionUrl,
           evolutionKey,
-          audiosInstance,
+          instanceName,
           msg.external_id!,
-          // E20: token da conexão na rota de instância — sem ele a GO
-          // responde pela instância da credencial global.
-          await resolveInstanceToken(supabase as unknown as Parameters<typeof resolveInstanceToken>[0], audiosInstance),
+          supabase,
         );
         if (!base64) { results.failed++; results.errors.push(`${msg.external_id}: no base64 from API`); continue; }
 
