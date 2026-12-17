@@ -9386,6 +9386,7 @@ export type Database = {
           elapsed_minutes: number
           escalation_pct: number
           id: string
+          notified_at: string | null
           queue_id: string | null
           resolved_at: string | null
           resolved_by: string | null
@@ -9399,6 +9400,7 @@ export type Database = {
           elapsed_minutes: number
           escalation_pct: number
           id?: string
+          notified_at?: string | null
           queue_id?: string | null
           resolved_at?: string | null
           resolved_by?: string | null

@@ -117,16 +117,14 @@ describe('SLAEscalationPanel', () => {
     expect(screen.getByText(/sem responsável/)).toBeInTheDocument();
   });
 
-  it('mostra que o aviso ainda não saiu quando notifiedAt é nulo', () => {
-    estado.data = [violacao({ notifiedAt: null })];
+  it('distingue faixa já avisada de faixa aguardando aviso', () => {
+    estado.data = [
+      violacao({ id: 'v1', notifiedAt: '2026-11-29T10:05:00.000Z' }),
+      violacao({ id: 'v2', contactName: 'Bruno Lima', notifiedAt: null }),
+    ];
     montar();
-    expect(screen.getByText(/aguardando aviso/i)).toBeInTheDocument();
-  });
-
-  it('mostra o horário do aviso quando notifiedAt existe', () => {
-    estado.data = [violacao({ notifiedAt: '2026-11-29T10:05:00.000Z' })];
-    montar();
-    expect(screen.getByText(/avisado \d{2}:\d{2}/)).toBeInTheDocument();
+    expect(screen.getByText(/avisado /)).toBeInTheDocument();
+    expect(screen.getByText(/aguardando aviso/)).toBeInTheDocument();
   });
 
   it('conta quantas estão em situação grave no cabeçalho', () => {

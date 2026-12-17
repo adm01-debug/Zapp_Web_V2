@@ -225,6 +225,16 @@ export async function handleEvolutionWebhook(req: Request, _injected?: Evolution
 
     if (event === 'connection.update') await handleConnectionUpdate(db, instance, baseData);
 
+    // L-44: remetentes legados anunciam o mesmo fato de connection.update com
+    // outros nomes. Sem estes dois ramos o evento era descartado e a conexao
+    // seguia gravada como 'connected': o numero parava de receber depois de um
+    // logout remoto e a tela continuava verde. Reaproveita handleConnectionUpdate,
+    // que ja trata loggedOut/Banned como desconexao terminal.
+    if (event === 'status.instance') await handleConnectionUpdate(db, instance, baseData);
+    if (event === 'logout.instance') {
+      await handleConnectionUpdate(db, instance, { ...baseData, status: 'close', reason: 'loggedOut' });
+    }
+
     if (event === 'qrcode.updated') {
       const qrCode = (baseData.qrcode as Record<string, string>)?.base64;
       if (qrCode) {
