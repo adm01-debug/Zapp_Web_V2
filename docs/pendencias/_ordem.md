@@ -686,7 +686,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 671. [SL-174](<guard-de-layout-no-ci-trava-do-shell-sl174.md>) — Guard de layout no CI (trava do shell) · **P3** · NAO_INICIADO
 672. [L-CI](<guard-de-layout-no-ci-trava-do-shell-lci.md>) — Guard de layout no CI (trava do shell) · **P3** · NAO_INICIADO
 673. [T35](<media-a-o-renderizada-antes-depois-t35.md>) — Medição renderizada antes/depois · **P3** · NAO_INICIADO
-674. [T90](<trava-para-text-npx-12px-t90.md>) — Trava para text-[Npx] < 12px · **P3** · NAO_INICIADO · depende: E37
+674. [T90](<trava-para-text-npx-12px-t90.md>) — Trava para text-[Npx] < 12px · **P3** · IMPLEMENTADO · depende: E37
 675. [T100](<regra-de-tipografia-no-claude-md-t100.md>) — Regra de tipografia no CLAUDE.md · **P3** · NAO_INICIADO
 676. [CP2](<appheader-global-sea-a-o-atual-busca-a-k-pa-lula-cp2.md>) — AppHeader global (seção atual, busca ⌘K, pílula do usuário) · **P3** · NAO_INICIADO
 677. [CP3](<breadcrumbbar-teletransporte-cp3.md>) — BreadcrumbBar + "Teletransporte" · **P3** · NAO_INICIADO
@@ -959,7 +959,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 944. [T33](<13-15px-9px-baseline-24-09-guard-de-fama-lia-pes-t33.md>) — 13/15px, 9px, baseline 24/09, guard de família/peso · **P3** · PARCIAL
 945. [T34](<13-15px-9px-baseline-24-09-guard-de-fama-lia-pes-t34.md>) — 13/15px, 9px, baseline 24/09, guard de família/peso · **P3** · PARCIAL
 946. [T39](<13-15px-9px-baseline-24-09-guard-de-fama-lia-pes-t39.md>) — 13/15px, 9px, baseline 24/09, guard de família/peso · **P3** · PARCIAL
-947. [T2](<13-15px-9px-baseline-24-09-guard-de-fama-lia-pes-t2.md>) — 13/15px, 9px, baseline 24/09, guard de família/peso · **P3** · PARCIAL
+947. [T2](<13-15px-9px-baseline-24-09-guard-de-fama-lia-pes-t2.md>) — 13/15px, 9px, baseline 24/09, guard de família/peso · **P3** · IMPLEMENTADO
 948. [T3](<13-15px-9px-baseline-24-09-guard-de-fama-lia-pes-t3.md>) — 13/15px, 9px, baseline 24/09, guard de família/peso · **P3** · PARCIAL
 949. [T88](<13-15px-9px-baseline-24-09-guard-de-fama-lia-pes-t88.md>) — 13/15px, 9px, baseline 24/09, guard de família/peso · **P3** · PARCIAL
 950. [CP11](<qa-de-fidelidade-completo-cp11.md>) — QA de fidelidade completo · **P3** · PARCIAL
