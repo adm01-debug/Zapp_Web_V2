@@ -1607,10 +1607,14 @@ export async function handleStickerMedia(
       const evolutionUrl = Deno.env.get('EVOLUTION_API_URL');
       const evolutionKey = Deno.env.get('EVOLUTION_API_KEY');
       if (evolutionUrl && evolutionKey) {
+        // E20: rota de instância — leva o token da conexão, senão a GO escolhe a
+        // conexão pela credencial global e a chamada falha fechado.
+        const instanceToken = await resolveInstanceToken(supabase, instance);
         const resp = await evoFetch(evolutionUrl.replace(/\/+$/, ''), evolutionKey,
           `/chat/getBase64FromMediaMessage/${instance}`,
           { message: { key: data.key, message: data.message }, convertToMp4: false },
-          (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }));
+          (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
+          undefined, undefined, instanceToken ?? undefined);
         if (resp.ok) {
           const result = await resp.json();
           const media = extractBase64Media(result);
