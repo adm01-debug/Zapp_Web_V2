@@ -11,7 +11,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261011003020_revoke_anon_privileges_contact_messages.sql"
-postgres_image="${ANON_PRIVS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${ANON_PRIVS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-anon-privs-test-$$"
 tmp_dir="$(mktemp -d /tmp/zapp-v2-anon-privs.XXXXXX)"
 

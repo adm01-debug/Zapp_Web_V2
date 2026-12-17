@@ -1,6 +1,7 @@
 # C-02 — Team Chat: painel de performance
 
 - **Estado**: ENTREGUE
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 5. Achados fora dos planos (varredura de código)
 
@@ -50,3 +51,6 @@ Nenhuma registrada.
 <!-- origem 3939 --> - **Estado**: IMPLEMENTADO
 <!-- origem 3939 --> ## Verificacao (13/12/2026)
 <!-- origem 3939 --> `src/components/team-chat/TeamPerformancePanel.tsx` existe e esta montado no painel: referenciado por `src/components/team-chat/TeamChatPanel.tsx` e coberto por `__tests__/TeamChatPanel.settings-wiring.test.tsx` e `__tests__/TeamChatHeader.performance.test.tsx`. O grafico de participantes vem de `ParticipantStatsGraph.tsx`. Sem mock: as duas pecas leem os dados do painel de time chat em producao.
+## Verificacao (13/12/2026)
+
+`src/components/team-chat/TeamPerformancePanel.tsx` existe e esta montado no painel: referenciado por `src/components/team-chat/TeamChatPanel.tsx` e coberto por `__tests__/TeamChatPanel.settings-wiring.test.tsx` e `__tests__/TeamChatHeader.performance.test.tsx`. O grafico de participantes vem de `ParticipantStatsGraph.tsx`. Sem mock: as duas pecas leem os dados do painel de time chat em producao.

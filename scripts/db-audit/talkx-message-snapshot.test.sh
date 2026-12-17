@@ -8,7 +8,7 @@ migration="$repo_root/supabase/migrations/20260912120000_snapshot_talkx_recipien
 # as duas em ordem, este teste assertaria o comportamento antigo (COALESCE), que
 # e justamente o defeito corrigido.
 migration_variante="$repo_root/supabase/migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql"
-postgres_image="${TALKX_MESSAGE_SNAPSHOT_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_MESSAGE_SNAPSHOT_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-message-snapshot-test-$$"
 test_password="talkx_message_snapshot_test_only"
 

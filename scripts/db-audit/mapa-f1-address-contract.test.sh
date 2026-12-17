@@ -25,7 +25,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-image="${MAPA_F1_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+image="${MAPA_F1_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 docker run --rm -d --network none --name "$container_name" \
   -e POSTGRES_PASSWORD=mapa_f1_fixture_only "$image" >/dev/null
 

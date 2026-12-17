@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${CRM_OUTBOX_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${CRM_OUTBOX_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="crm-outbox-test-$RANDOM-$$"
 test_password="crm_outbox_test_only"
 

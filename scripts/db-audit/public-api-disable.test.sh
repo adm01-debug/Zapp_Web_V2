@@ -5,7 +5,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20260909180000_disable_legacy_public_api_token.sql"
 container_name="zapp-v2-public-api-disable-test-$$"
-postgres_image="${PUBLIC_API_DISABLE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${PUBLIC_API_DISABLE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 
 cleanup() {
   if [[ "$container_name" =~ ^zapp-v2-public-api-disable-test-[0-9]+$ ]]; then

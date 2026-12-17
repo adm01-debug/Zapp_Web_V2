@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-POSTGRES_IMAGE="${CATALOG_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+POSTGRES_IMAGE="${CATALOG_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 CONTAINER="zapp-v2-catalog-manifest-test-$$"
 TMP_DIR="$(mktemp -d /tmp/zapp-v2-catalog-manifest-test.XXXXXX)"
 
