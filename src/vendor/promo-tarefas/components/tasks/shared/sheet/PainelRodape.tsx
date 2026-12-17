@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import type { WorkItem } from '../../../../hooks/tasks/workItem.types';
 import { linkInternoDaTarefa, podeReabrir } from './rodape';
+import { copiarTexto } from '@/lib/clipboard';
 
 interface PainelRodapeProps {
   item: WorkItem;
@@ -44,7 +45,8 @@ export function PainelRodape({
   /** Etapa 142: copia o link interno da tarefa (navegação do próprio app). */
   async function copiarLink() {
     try {
-      await navigator.clipboard?.writeText(linkInternoDaTarefa(item.id, window.location));
+      const ok = await copiarTexto(linkInternoDaTarefa(item.id, window.location));
+      if (!ok) return;
       setCopiado(true);
     } catch {
       /* Área de transferência bloqueada (ex.: contexto sem permissão): o menu
