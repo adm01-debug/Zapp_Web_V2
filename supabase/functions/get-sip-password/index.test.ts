@@ -102,7 +102,10 @@ const SEGREDO_PROPRIO = "senha-propria-do-atendente-XYZ";
 const SEGREDO_COMPARTILHADO = "senha-compartilhada-ABC";
 
 /** Roda o handler autenticado, com SIP_PASSWORD compartilhada e logs capturados. */
-async function chamarAutenticado(credentialsFn: NonNullable<GetSipPasswordDeps["credentialsFn"]>) {
+async function chamarAutenticado(
+  credentialsFn: NonNullable<GetSipPasswordDeps["credentialsFn"]>,
+  privilegedFn: NonNullable<GetSipPasswordDeps["privilegedFn"]> = () => Promise.resolve(false),
+) {
   const logs: string[] = [];
   const originais = { log: console.log, error: console.error, warn: console.warn, info: console.info };
   const capturar = (...args: unknown[]) => { logs.push(args.map((a) => (typeof a === "string" ? a : JSON.stringify(a))).join(" ")); };
@@ -115,6 +118,7 @@ async function chamarAutenticado(credentialsFn: NonNullable<GetSipPasswordDeps["
       client: fakeClient(USER, { id: "p1", is_active: true }),
       enforceRateLimit: () => Promise.resolve({ allowed: true }),
       credentialsFn,
+      privilegedFn,
     });
     return { res, body: await res.json(), logs };
   } finally {
@@ -138,12 +142,12 @@ Deno.test("ramal próprio: atendente com credencial recebe ramal e senha DELE, n
   assertEquals(body.wsPort, 8089);
 });
 
-Deno.test("sem credencial cadastrada: cai na linha compartilhada (SIP_PASSWORD + phone1)", async () => {
+Deno.test("sem credencial cadastrada: 409 SIP_NO_PERSONAL_CREDENTIAL e nenhuma senha", async () => {
   const { res, body } = await chamarAutenticado(() => Promise.resolve(null));
 
-  assertEquals(res.status, 200);
-  assertEquals(body.user, "phone1");
-  assertEquals(body.password, SEGREDO_COMPARTILHADO);
+  assertEquals(res.status, 409);
+  assertEquals(body.code, "SIP_NO_PERSONAL_CREDENTIAL");
+  assertEquals(JSON.stringify(body).includes(SEGREDO_COMPARTILHADO), false);
 });
 
 Deno.test("erro da RPC: 503 com código estável e sem entregar nenhuma senha", async () => {

@@ -110,6 +110,32 @@ Deno.test("três sugestões válidas continuam sendo o resultado normal (200)", 
   assertEquals(seen[0].functionName, "ai-suggest-reply");
   // IA-048: e volta no corpo, para o cliente descartar resposta de outro contexto.
   assertEquals(body.requestId, REQUEST_ID);
+  // IA-074: a conferência roda para toda sugestão e volta no corpo, uma entrada
+  // por sugestão. Aqui nada é promessa: "saiu para entrega" é fato, não prazo.
+  assertEquals(body.promises.length, 3);
+  assertEquals(body.promises[0].tipo, "direct");
+  assertEquals(body.promises.map((p: { unverified: string[] }) => p.unverified), [[], [], []]);
+});
+
+Deno.test("IA-074: promessa sem fonte autorizada volta marcada como não confirmada (200)", async () => {
+  const { generate } = fakeProvider(JSON.stringify({
+    suggestions: [
+      { type: "direct", text: "João, tenho em estoque e entrego amanhã.", emoji: "✓", source: null },
+      { type: "empathetic", text: "João, entendo a espera.", emoji: "💬", source: null },
+      { type: "followup", text: "João, consigo um desconto para você. Posso fechar?", emoji: "❓", source: null },
+    ],
+  }));
+  const res = await handleAiSuggestReply(
+    pedido(corpo({ requestId: REQUEST_ID })),
+    { ...SEM_DONO, generate },
+  );
+
+  assertEquals(res.status, 200);
+  const body = await res.json();
+  // Sem fonte autorizada para `suggest_reply`, nada de promessa dada como certa.
+  assertEquals(body.promises[0].unverified, ["estoque", "entrega"]);
+  assertEquals(body.promises[1].unverified, []);
+  assertEquals(body.promises[2].unverified, ["desconto"]);
 });
 
 const FORMAS_INVALIDAS: Array<[string, string]> = [
@@ -326,7 +352,13 @@ Deno.test("o RPC é chamado com a última mensagem do cliente como query", async
     // Com o código anterior (tabela direta) este array é vazio: o teste falha.
     assertEquals(rpc.length, 1, `esperava 1 chamada ao RPC, vi: ${JSON.stringify(banco.chamadas)}`);
     const params = rpc[0].corpo as Record<string, unknown>;
-    assertEquals(params["search_query"], ULTIMA_DO_CLIENTE);
+    // IA-084: a consulta vai pré-processada (termos significativos unidos por OR),
+    // não a mensagem bruta — a RPC liga os termos com AND e perdia a pergunta.
+    assertEquals(
+      params["search_query"],
+      'última or "pergunta-mentira-7f3a" or entrega',
+      `query enviada ao RPC: ${JSON.stringify(params["search_query"])}`,
+    );
     assertEquals(params["max_results"], 5);
   } finally {
     banco.desligar();
@@ -489,7 +521,7 @@ Deno.test("com 12 artigos publicados, só os devolvidos por search_knowledge_bas
     );
     assertEquals(res.status, 200);
     assertEquals(chamadas.length, 1, "search_knowledge_base foi chamada uma vez");
-    assertEquals(chamadas[0].query, "Bom dia, cadê meu pedido?");
+    assertEquals(chamadas[0].query, "cadê or pedido");
     const systemPrompt = seen[0].system ?? "";
     assert(systemPrompt.includes("Como rastrear seu pedido"), "artigo 1 no prompt");
     assert(systemPrompt.includes("Política de devolução"), "artigo 2 no prompt");

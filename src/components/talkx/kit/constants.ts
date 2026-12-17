@@ -70,7 +70,13 @@ export const TEMPLATE_STATUS: Record<string, { label: string; tone: PillTone }> 
   approved: { label: 'Aprovado', tone: 'success' },
 };
 
-export const VARIABLE_KEYS = ['{{nome}}', '{{nome_completo}}', '{{apelido}}', '{{empresa}}', '{{saudacao}}', '{{vendedor}}', '{{data_atual}}', '{{link}}'] as const;
+/**
+ * X087 — catálogo de variáveis do Talk X. Tem de bater com o conjunto que o motor
+ * realmente resolve (`supabase/functions/_shared/messaging/personalize.ts:94-95`, reserved
+ * keys): `telefone` (telefone do contato) e `data` (mesma data de `data_atual`) resolvem
+ * no envio, então o editor não pode acusá-las como desconhecidas.
+ */
+export const VARIABLE_KEYS = ['{{nome}}', '{{nome_completo}}', '{{apelido}}', '{{empresa}}', '{{saudacao}}', '{{vendedor}}', '{{data_atual}}', '{{data}}', '{{telefone}}', '{{link}}'] as const;
 
 /**
  * A15 — Canal. O motor do Talk X envia só por WhatsApp, então o canal real é um

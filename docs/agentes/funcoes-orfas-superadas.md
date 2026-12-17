@@ -116,3 +116,33 @@ boa parte delas: filas/rate-limit/cache/log internos como `edge_rate_limits`, `c
 `voip_profile_credentials`, `ops_alert_thresholds`, `searchbox_budget_alert_cron`/`_emails`,
 `agent_mini_game_xp_daily` já documentada acima) — nenhuma dessas 21 expõe dado a `anon`/`authenticated` sem
 policy, não é risco de segurança real.
+
+**`ops_alert_thresholds` não é mais órfã (17/12/2026).** A tabela continua com RLS habilitada sem policy — nada
+mudou no perímetro —, mas agora tem tela em **Admin → Limiares**, pelas RPCs `limiares_ops_listar` /
+`limiar_ops_salvar` (`SECURITY DEFINER`, leitura para admin ou supervisor, escrita só admin, trilha em
+`audit_logs`). Mesmo caminho para `ai_alert_thresholds` (era só leitura) e `ai_model_prices` (INSERT barrado
+pela RLS): `limiares_ia_listar`/`limiar_ia_salvar` e `precos_modelo_ia_listar`/`preco_modelo_ia_registrar`.
+Migration `supabase/migrations/20261219216000_painel_limiares_ia_ops.sql`.
+
+## Edges sem caller no repositório — varredura de 18/12/2026
+
+Contrato `scripts/ci/edges-sem-caller.unit.mjs`: toda subpasta de `supabase/functions/` precisa de **chamador
+literal** (`'nome'`/`"nome"`/`` `nome` ``, ou `/functions/v1/<nome>`) em `src`, `supabase/functions` ou
+`supabase/migrations`, **ou** de uma linha nesta seção.
+
+Duas formas legítimas de chamada não deixam nome literal e o contrato já as reconhece: (a) edge pública
+(`[functions.<nome>]` com `verify_jwt = false` em `supabase/config.toml`) — quem chama é o emissor externo, e a
+URL fica no painel dele; (b) edge disparada por pg_cron com endereço no Vault (`'<nome_com_underlines>_url'` em
+`vault.decrypted_secrets`, como em `20261219160100_promo_eventos_despachante_cron.sql`).
+
+As abaixo **não têm nenhuma das duas** e ficam registradas. Nenhuma é removida — o código está completo e
+funcional; a decisão de ligar ou aposentar é do dono do produto.
+
+| Edge | Situação |
+|---|---|
+| `elevenlabs-agent-token` | Emite token efêmero para o agente ElevenLabs. O front usa `elevenlabs-tts` (`TextToAudioButton`, `VoiceSelector`) e `elevenlabs-sts` (`VoiceChanger`), mas nenhuma tela pede o token do agente. Fica pronta para quando o agente conversacional for ligado na inbox. |
+| `external-db-bridge` | Ponte de leitura/escrita no banco externo com allowlist de tabelas (`TABLE_ALLOWLIST`) e teto de linhas por chamada (ZAPP-08/09). O front consome o catálogo por `external-db-proxy`; a bridge fica como caminho de escrita, hoje sem tela que a use. |
+| `multiplix-voices` | F64 (voz Multiplix): lista as vozes liberadas para o chamador e assina o ativo do bucket privado `multiplix-voice`. Nenhum painel Multiplix ainda abre o seletor de voz. |
+| `send-rate-limit-alert` | Rotina interna de alerta de rate limit (R2-API-022) — escreve em `security_alerts`/`blocked_ips`/`notifications` com autorização própria. Chamada operacional, sem gatilho agendado ainda. |
+| `sync-call-records` | T72 — reconcilia registros de chamada com o Bitrix24 (`voximplant.statistic.get`), casando por `peer_number` + `started_at` (±90 s). Nenhum cron a agenda ainda. |
+| `voice-copilot-action` | Repassa ao `promogifts-catalog` o JWT do chamador para a busca por voz do copiloto. `VoiceActionBridge`/`VoiceCopilotFAB` estão montados, mas ainda não chamam esta edge. |

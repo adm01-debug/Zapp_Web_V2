@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import { motion } from 'framer-motion';
 import { log } from '@/lib/logger';
 import { PeriodFilterSelector, usePeriodFilter, getPeriodDays } from './ai-tools/PeriodFilterSelector';
-import { getPeriodCutoff } from './ai-tools/periodCutoff';
+import { buildServerPeriodPayload } from './ai-tools/periodCutoff';
 import {
   Loader2,
   AlertCircle,
@@ -15,8 +15,10 @@ import {
   RefreshCcw,
   X,
   Minus,
+  History,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useConversationAnalyses } from '@/hooks/chat/useConversationAnalyses';
@@ -25,6 +27,7 @@ import { withRetry } from '@/lib/retry';
 import { VisionIcon } from './ai-tools/VisionIcon';
 import { useAnalysisTts } from './ai-tools/useAnalysisTts';
 import { AnalysisTabs } from './ai-tools/AnalysisTabs';
+import { HistoryTab } from './ai-tools/HistoryTab';
 import { type AnalysisData, type AnalysisMessage, type AiEnvelope, aiEnvelopeErrorMessage, readAiErrorEnvelope, sentimentConfig } from './ai-tools/analysisConfigs';
 import { normalizeScore } from '@/lib/ai-values';
 import { buildPeriodKey, useAiRequestGeneration } from '@/lib/aiRequest/context';
@@ -69,9 +72,10 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
     handleDismissAutoplayWarning,
   } = useAnalysisTts();
 
-  // IA-062: período em dias com contato → o servidor busca o histórico do
-  // período no banco; o que está carregado na tela deixa de ser o limite.
-  const serverPeriod = Boolean(contactId) && getPeriodDays(analysisPeriod) !== null;
+  // IA-062: com contato, o servidor resolve QUALQUER recorte do seletor — inclusive
+  // "Qualquer data", "Personalizado" e "Última interação", que antes só existiam no
+  // que estava carregado na tela. O que está carregado deixa de ser o limite.
+  const serverPeriod = Boolean(contactId);
   const canAnalyze = serverPeriod || filteredMessages.length >= 5;
 
   // IA-048 — identidade da requisição: contato + período ESCOLHIDO. Não inclui
@@ -114,13 +118,13 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
         async () => {
           // IA-139 — transcrição/legenda/nome do anexo entram no contexto,
           // mascarados como o texto e dentro do orçamento agregado do contrato.
-          // Só vale quando a tela manda as mensagens: no recorte por período
-          // (IA-062) quem lê o histórico é o servidor, que ainda não enriquece.
+          // Vale para o caminho em que a tela manda as mensagens; quando quem lê
+          // o histórico é o servidor (IA-062), ele aplica o mesmo enriquecimento.
           const conteudos = serverPeriod ? [] : conteudosParaIA(filteredMessages);
           const { data, error } = await supabase.functions.invoke('ai-conversation-analysis', {
             body: {
               ...(serverPeriod
-                ? { periodStart: getPeriodCutoff(analysisPeriod)?.toISOString() }
+                ? buildServerPeriodPayload(analysisPeriod, customDateFrom, customDateTo)
                 : {
                   messages: filteredMessages.map((message, i) => ({
                     id: message.id,
@@ -210,7 +214,7 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
     } finally {
       if (isMountedRef.current && isRequestCurrent(request)) setIsLoading(false);
     }
-  }, [analysisPeriod, analyses, beginRequest, canAnalyze, checkAndTriggerAlert, contactId, contactName, filteredMessages, isRequestCurrent, refetch, serverPeriod]);
+  }, [analysisPeriod, analyses, beginRequest, canAnalyze, checkAndTriggerAlert, contactId, contactName, customDateFrom, customDateTo, filteredMessages, isRequestCurrent, refetch, serverPeriod]);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -392,6 +396,25 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
       )}
 
       <ImageAnalysisPanel images={imagensDaConversa} conversationContext={contextoDaConversa} />
+
+      {/* IA-069 ? o histórico abre sem passar pelo botão "Analisar": antes ele só existia
+          dentro das abas da análise carregada, então ver uma análise antiga exigia pagar
+          uma nova. Aqui ele aparece sempre que j? h? leitura salva na conversa. */}
+      {!analysis && !isLoading && analyses.length > 0 && (
+        <div className="space-y-2">
+          <div className="flex items-center gap-1.5">
+            <History className="h-3.5 w-3.5 text-muted-foreground" />
+            <span className="text-xs font-medium text-foreground">Análises anteriores</span>
+            <Badge variant="secondary" className="text-3xs">{analyses.length}</Badge>
+          </div>
+          <HistoryTab
+            analyses={analyses}
+            historyLoading={historyLoading}
+            onLoadHistory={setAnalysis}
+            messages={filteredMessages}
+          />
+        </div>
+      )}
 
       {!analysis && !isLoading && canAnalyze && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-8 text-center">

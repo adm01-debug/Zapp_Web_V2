@@ -2703,6 +2703,8 @@ export type Database = {
           contact_id: string
           content: string
           created_at: string
+          deleted_at: string | null
+          deleted_by: string | null
           due_date: string | null
           id: string
           is_done: boolean
@@ -2718,6 +2720,8 @@ export type Database = {
           contact_id: string
           content: string
           created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
           due_date?: string | null
           id?: string
           is_done?: boolean
@@ -2733,6 +2737,8 @@ export type Database = {
           contact_id?: string
           content?: string
           created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
           due_date?: string | null
           id?: string
           is_done?: boolean
@@ -4690,6 +4696,42 @@ export type Database = {
           },
         ]
       }
+      department_managers: {
+        Row: {
+          created_at: string
+          department_id: string
+          granted_by: string | null
+          profile_id: string
+        }
+        Insert: {
+          created_at?: string
+          department_id: string
+          granted_by?: string | null
+          profile_id: string
+        }
+        Update: {
+          created_at?: string
+          department_id?: string
+          granted_by?: string | null
+          profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "department_managers_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "department_managers_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       departments: {
         Row: {
           created_at: string
@@ -5739,6 +5781,8 @@ export type Database = {
           content_sha256: string | null
           created_at: string | null
           created_by: string | null
+          deleted_at: string | null
+          deleted_by: string | null
           embedding_status: string | null
           id: string
           is_published: boolean | null
@@ -5755,6 +5799,8 @@ export type Database = {
           content_sha256?: string | null
           created_at?: string | null
           created_by?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           embedding_status?: string | null
           id?: string
           is_published?: boolean | null
@@ -5771,6 +5817,8 @@ export type Database = {
           content_sha256?: string | null
           created_at?: string | null
           created_by?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           embedding_status?: string | null
           id?: string
           is_published?: boolean | null
@@ -5839,6 +5887,8 @@ export type Database = {
         Row: {
           article_id: string | null
           created_at: string | null
+          deleted_at: string | null
+          deleted_by: string | null
           extracted_text: string | null
           file_name: string
           file_size: number | null
@@ -5850,6 +5900,8 @@ export type Database = {
         Insert: {
           article_id?: string | null
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           extracted_text?: string | null
           file_name: string
           file_size?: number | null
@@ -5861,6 +5913,8 @@ export type Database = {
         Update: {
           article_id?: string | null
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           extracted_text?: string | null
           file_name?: string
           file_size?: number | null
@@ -7935,6 +7989,57 @@ export type Database = {
         }
         Relationships: []
       }
+      queue_alert_dismissals: {
+        Row: {
+          alert_type: string
+          created_at: string
+          id: string
+          kind: string
+          metric_value: number | null
+          profile_id: string
+          queue_id: string
+          severity: string
+          threshold_value: number | null
+        }
+        Insert: {
+          alert_type: string
+          created_at?: string
+          id?: string
+          kind?: string
+          metric_value?: number | null
+          profile_id?: string
+          queue_id: string
+          severity?: string
+          threshold_value?: number | null
+        }
+        Update: {
+          alert_type?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          metric_value?: number | null
+          profile_id?: string
+          queue_id?: string
+          severity?: string
+          threshold_value?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "queue_alert_dismissals_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "queue_alert_dismissals_queue_id_fkey"
+            columns: ["queue_id"]
+            isOneToOne: false
+            referencedRelation: "queues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       queue_goals: {
         Row: {
           alerts_enabled: boolean | null
@@ -9281,6 +9386,7 @@ export type Database = {
           elapsed_minutes: number
           escalation_pct: number
           id: string
+          notified_at: string | null
           queue_id: string | null
           resolved_at: string | null
           resolved_by: string | null
@@ -9294,6 +9400,7 @@ export type Database = {
           elapsed_minutes: number
           escalation_pct: number
           id?: string
+          notified_at?: string | null
           queue_id?: string | null
           resolved_at?: string | null
           resolved_by?: string | null
@@ -11860,6 +11967,8 @@ export type Database = {
           created_at: string
           id: string
           is_edited: boolean
+          deleted_at: string | null
+          deleted_by: string | null
           media_bucket: string | null
           media_path: string | null
           media_type: string | null
@@ -12587,6 +12696,9 @@ export type Database = {
           qr_code: string | null
           reconnect_interval_seconds: number
           reconnect_max_attempts: number
+          removed_at: string | null
+          removed_by: string | null
+          removed_reason: string | null
           retry_count: number | null
           status: string | null
           updated_at: string
@@ -12614,6 +12726,9 @@ export type Database = {
           qr_code?: string | null
           reconnect_interval_seconds?: number
           reconnect_max_attempts?: number
+          removed_at?: string | null
+          removed_by?: string | null
+          removed_reason?: string | null
           retry_count?: number | null
           status?: string | null
           updated_at?: string
@@ -12641,6 +12756,9 @@ export type Database = {
           qr_code?: string | null
           reconnect_interval_seconds?: number
           reconnect_max_attempts?: number
+          removed_at?: string | null
+          removed_by?: string | null
+          removed_reason?: string | null
           retry_count?: number | null
           status?: string | null
           updated_at?: string
@@ -13483,7 +13601,41 @@ export type Database = {
       }
     }
     Functions: {
+      is_department_manager: {
+        Args: { _user_id: string; _department_id: string }
+        Returns: boolean
+      }
+      is_department_manager_or_admin: {
+        Args: { _user_id: string; _department_id: string }
+        Returns: boolean
+      }
+      grant_department_manager: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
+      revoke_department_manager: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
+      archive_team_conversation: {
+        Args: { p_conversation_id: string }
+        Returns: Json
+      }
+      archive_media_item: {
+        Args: { p_table: string; p_id: string }
+        Returns: undefined
+      }
       accept_department_invite: { Args: { p_code: string }; Returns: Json }
+      revoke_department_invite: {
+        Args: {
+          p_invite_id: string
+        }
+        Returns: Json
+      }
+      add_department_member: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       add_agent_xp: {
         Args: { p_profile_id: string; p_xp: number }
         Returns: Json
@@ -14190,6 +14342,10 @@ export type Database = {
         Returns: number
       }
       count_searchbox_sessions_this_month: { Args: never; Returns: number }
+      delete_department_invite: {
+        Args: { p_invite_id: string }
+        Returns: Json
+      }
       create_department_invite: {
         Args: {
           p_department_id: string
@@ -15015,6 +15171,7 @@ export type Database = {
           sender_id: string
           sender_name: string
           updated_at: string
+          deleted_at: string | null
         }[]
       }
       get_team_profiles: {
@@ -15952,6 +16109,10 @@ export type Database = {
         Args: { p_message_id: string; p_note?: string; p_reason: string }
         Returns: string
       }
+      remove_department_member: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       request_department_access: {
         Args: { p_department_id: string }
         Returns: Json
@@ -16417,6 +16578,10 @@ export type Database = {
           p_tipo: string
         }
         Returns: number
+      }
+      soft_delete_team_message: {
+        Args: { p_message_id: string }
+        Returns: Json
       }
       snapshot_talkx_campaign_audience: {
         Args: { p_campaign_id: string; p_expected_revision: number }

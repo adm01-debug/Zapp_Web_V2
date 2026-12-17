@@ -11,6 +11,7 @@ import {
   ArrowUp, ArrowDown, ArrowUpDown, Columns3,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { getTagColor } from '@/lib/tag-colors';
 import { usePointerCoarse } from '@/integrations/promo-tarefas';
 import { ContactTypeBadge } from './ContactTypeBadge';
 import { CompanyLogo } from './CompanyLogo';
@@ -286,7 +287,8 @@ export function ContactsTable({
                         {contact.tags?.map(tag => (
                           <span
                             key={tag}
-                            className="inline-block whitespace-nowrap rounded-[5px] border border-[hsl(var(--contacts-line))] bg-[hsl(var(--contacts-raised))] px-[5px] py-[3px] text-[11px] text-[hsl(var(--contacts-ink))]"
+                            className="inline-block whitespace-nowrap rounded-[5px] border bg-[hsl(var(--contacts-raised))] px-[5px] py-[3px] text-[11px]"
+                            style={{ borderColor: getTagColor(tag), color: getTagColor(tag) }}
                           >
                             {tag}
                           </span>

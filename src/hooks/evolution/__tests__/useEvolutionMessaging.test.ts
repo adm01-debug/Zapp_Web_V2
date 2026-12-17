@@ -99,6 +99,11 @@ const CASES: Row[] = [
   { name: 'markMessageAsUnread', action: 'mark-unread', body: { instanceName, key }, run: (a) => a.markMessageAsUnread(instanceName, key) },
   { name: 'archiveChat(default)', action: 'archive-chat', body: { instanceName, lastMessage: { key }, chat: remoteJid, archive: true }, run: (a) => a.archiveChat(instanceName, { key }, remoteJid) },
   { name: 'archiveChat(false)', action: 'archive-chat', body: { instanceName, lastMessage: { key }, chat: remoteJid, archive: false }, run: (a) => a.archiveChat(instanceName, { key }, remoteJid, false) },
+  // ?? Chat controller (GO-10): s? a Evolution GO atende /chat/pin,unpin,mute,unmute ???
+  { name: 'pinChat', action: 'pin-chat', body: { instanceName, chat: remoteJid }, run: (a) => a.pinChat(instanceName, remoteJid) },
+  { name: 'unpinChat', action: 'unpin-chat', body: { instanceName, chat: remoteJid }, run: (a) => a.unpinChat(instanceName, remoteJid) },
+  { name: 'muteChat', action: 'mute-chat', body: { instanceName, chat: remoteJid, duration: 3600 }, run: (a) => a.muteChat(instanceName, remoteJid, 3600) },
+  { name: 'unmuteChat', action: 'unmute-chat', body: { instanceName, chat: remoteJid }, run: (a) => a.unmuteChat(instanceName, remoteJid) },
   { name: 'deleteMessage', action: 'delete-message', body: { instanceName, id: 'msg-1', remoteJid, fromMe: true }, run: (a) => a.deleteMessage(instanceName, 'msg-1', remoteJid, true) },
   { name: 'updateMessage', action: 'update-message', body: { instanceName, number, key, text: 'texto corrigido' }, run: (a) => a.updateMessage(instanceName, number, key, 'texto corrigido') },
   { name: 'deleteMessageForEveryone', action: 'delete-for-everyone', body: { instanceName, messageId: 'msg-1' }, run: (a) => a.deleteMessageForEveryone(instanceName, { messageId: 'msg-1' }) },
@@ -365,7 +370,8 @@ describe('contrato com o roteador da edge function', () => {
     // Sanidade da lista colada: se ela fosse um conjunto vazio, o teste abaixo
     // (it.fails) passaria por engano.
     expect(ACTIONS_OF_THE_ROUTER.has('send-text')).toBe(true);
-    expect(ACTIONS_OF_THE_ROUTER.has('pin-chat')).toBe(false);
+    // GO-10: `pin-chat` passou a ter tratador no roteador (Evolution GO).
+    expect(ACTIONS_OF_THE_ROUTER.has('pin-chat')).toBe(true);
   });
 
   // Fica vermelha se o hook passar a mandar uma ação que o roteador não atende

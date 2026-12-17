@@ -51,6 +51,8 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+  // IA-074: por tipo de sugestão, o que ela afirma sem base no contexto do contato.
+  const [promessasNaoConfirmadas, setPromessasNaoConfirmadas] = useState<Map<string, string[]>>(new Map());
   const [activeTone, setActiveTone] = useState<ToneChipKey | null>(null);
   const { toast } = useToast();
 
@@ -71,6 +73,7 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reset de estado ancorado na identidade do contato; o hook de geração já vive fora do React.
     invalidateRequests();
     setSuggestions([]);
+    setPromessasNaoConfirmadas(new Map());
     setIsLoading(false);
   }, [contactId, invalidateRequests]);
 
@@ -131,6 +134,17 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
         throw new Error('A IA não devolveu sugestões. Tente novamente.');
       }
       setSuggestions(data.suggestions);
+      // IA-074: a IA pode prometer estoque/prazo que o contexto do contato não confirma.
+      // O backend já devolve o que não foi confirmado por sugestão; guardamos por tipo.
+      const mapa = new Map<string, string[]>();
+      if (Array.isArray(data?.promises)) {
+        for (const p of data.promises as { tipo?: string; unverified?: string[] }[]) {
+          if (p?.tipo && Array.isArray(p.unverified) && p.unverified.length > 0) {
+            mapa.set(p.tipo, p.unverified);
+          }
+        }
+      }
+      setPromessasNaoConfirmadas(mapa);
     } catch (err) {
       if (!isRequestCurrent(request)) return;
       const error = err instanceof Error ? err : new Error('Unknown error');
@@ -153,6 +167,7 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
     onSelectSuggestion(text);
     setIsOpen(false);
     setSuggestions([]);
+    setPromessasNaoConfirmadas(new Map());
   };
 
   const getIcon = (type: string) => {
@@ -252,6 +267,15 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
                       {suggestion.source && (
                         <p className="text-3xs text-primary/70 mt-1 flex items-center gap-1">
                           📚 Fonte: {suggestion.source}
+                        </p>
+                      )}
+                      {(promessasNaoConfirmadas.get(suggestion.type)?.length ?? 0) > 0 && (
+                        <p
+                          data-testid="ia074-aviso-promessa"
+                          className="text-2xs text-amber-600 dark:text-amber-400 mt-1 flex items-start gap-1"
+                        >
+                          ⚠️ Confira antes de enviar: {promessasNaoConfirmadas.get(suggestion.type)!.join(' e ')} sem
+                          confirmação no cadastro do contato.
                         </p>
                       )}
                     </motion.button>

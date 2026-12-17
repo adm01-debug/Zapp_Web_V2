@@ -412,7 +412,7 @@ export function useConversationHistoryTimeline(
         .eq('contact_id', cid)
         .order('created_at', { ascending: false })
         .limit(fetchLimit);
-      const notesQuery = supabase.from('contact_notes').select('id, content, created_at').eq('contact_id', cid).order('created_at', { ascending: false }).limit(fetchLimit);
+      const notesQuery = supabase.from('contact_notes').select('id, content, created_at').eq('contact_id', cid).is('deleted_at', null).order('created_at', { ascending: false }).limit(fetchLimit);
       const tasksQuery = supabase.from('conversation_tasks').select('id, title, status, completed_at, created_at').eq('contact_id', cid).order('created_at', { ascending: false }).limit(fetchLimit);
       const dealsQuery = supabase.from('sales_deals').select('id, title, value, status, created_at').eq('contact_id', cid).order('created_at', { ascending: false }).limit(fetchLimit);
       const callsQuery = supabase.from('calls').select('id, direction, status, started_at, duration_seconds, answered_at, ended_at').eq('contact_id', cid).order('started_at', { ascending: false }).limit(fetchLimit);
