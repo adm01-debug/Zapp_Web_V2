@@ -11,7 +11,7 @@
  * das linhas que o PostgREST devolve.
  */
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 
 const { mockFrom } = vi.hoisted(() => ({ mockFrom: vi.fn() }));
 
@@ -36,11 +36,24 @@ const DADOS: Record<string, unknown[]> = {
   external_groups: [
     { id: 'g1', project: 'promo_gifts', group_key: 'operacao', display_name: 'Operação Gifts', active: true, instance_id: 'PRINCIPAL' },
   ],
+  external_channel_routing: [
+    { id: 'rota-1', project: 'promo_gifts', audience: 'collaborator', instance_id: 'PRINCIPAL', enabled: true, updated_at: '2026-12-16T11:00:00Z' },
+    { id: 'rota-2', project: 'promo_champions', audience: 'group', instance_id: 'PRINCIPAL', enabled: false, updated_at: '2026-12-16T12:00:00Z' },
+  ],
+  whatsapp_connections: [
+    { instance_id: 'PRINCIPAL', name: 'Promo Brindes WhatsApp', status: 'connected', is_default: true },
+    { instance_id: 'E2E_FIXTURE', name: '[E2E] Conexão WhatsApp Teste', status: 'disconnected', is_default: false },
+  ],
   external_message_log: [
     { id: 'm1', request_id: 'r1', project: 'promo_gifts', audience: 'colaborador', channel: 'whatsapp', status: 'sent', error_code: null, instance_id: 'PRINCIPAL', created_at: '2026-12-17T00:26:38Z', completed_at: '2026-12-17T00:26:40Z' },
     { id: 'm2', request_id: 'r2', project: 'promo_champions', audience: 'grupo', channel: 'whatsapp', status: 'failed', error_code: 'instance_offline', instance_id: 'PRINCIPAL', created_at: '2026-12-15T07:30:12Z', completed_at: null },
   ],
 };
+
+/** Escritas registradas pelo mock: o teste prova o que a tela MANDA para o banco. */
+const escritas = { upsert: [] as { valores: Record<string, unknown>; opcoes?: { onConflict?: string } }[], remocoes: [] as unknown[][] };
+/** Erro a devolver na próxima escrita (imita a recusa da RLS). */
+let erroDaEscrita: { message: string } | null = null;
 
 /** Imita o encadeamento select→order→limit do PostgREST: qualquer ordem resolve igual. */
 function construtor(tabela: string) {
@@ -49,6 +62,12 @@ function construtor(tabela: string) {
     select: () => encadeado,
     order: () => encadeado,
     limit: () => resultado,
+    eq: (...args: unknown[]) => { escritas.remocoes.push(args); return Promise.resolve({ error: erroDaEscrita }); },
+    delete: () => encadeado,
+    upsert: (valores: Record<string, unknown>, opcoes?: { onConflict?: string }) => {
+      escritas.upsert.push({ valores, opcoes });
+      return Promise.resolve({ error: erroDaEscrita });
+    },
     then: resultado.then.bind(resultado),
   };
   return encadeado;
@@ -56,8 +75,18 @@ function construtor(tabela: string) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  escritas.upsert.length = 0;
+  escritas.remocoes.length = 0;
+  erroDaEscrita = null;
   mockFrom.mockImplementation((tabela: string) => construtor(tabela));
 });
+
+/** Radix Tabs troca de aba no mouseDown, não no click. */
+async function abrirRoteamento() {
+  const gatilho = await screen.findByRole('tab', { name: /Roteamento/ });
+  fireEvent.mouseDown(gatilho);
+  return gatilho;
+}
 
 function montar() {
   return render(<TestQueryWrapper><EcossistemaTab /></TestQueryWrapper>);
@@ -122,6 +151,92 @@ describe('EcossistemaTab', () => {
     mockFrom.mockImplementation(() => construtor('vazio'));
     montar();
     expect(await screen.findByTestId('ecossistema-projetos-vazio')).toBeInTheDocument();
+  });
+});
+
+describe('EcossistemaTab — roteamento de canal', () => {
+  it('lista as rotas cadastradas com instância e situação', async () => {
+    montar();
+    await abrirRoteamento();
+
+    const linha = await screen.findByRole('row', { name: /promo_gifts/ });
+    expect(within(linha).getByText('PRINCIPAL')).toBeInTheDocument();
+    expect(within(linha).getByText('Ligada')).toBeInTheDocument();
+    const desligada = screen.getByRole('row', { name: /promo_champions/ });
+    expect(within(desligada).getByText('Desligada')).toBeInTheDocument();
+  });
+
+  it('oferece as instâncias do Zapp, marcando a padrão', async () => {
+    montar();
+    await abrirRoteamento();
+
+    const seletor = await screen.findByLabelText('Instância da rota');
+    expect(within(seletor).getByRole('option', { name: 'PRINCIPAL (padrão)' })).toBeInTheDocument();
+    expect(within(seletor).getByRole('option', { name: /E2E_FIXTURE — disconnected/ })).toBeInTheDocument();
+  });
+
+  it('grava a rota nova com upsert pela chave única (projeto, público)', async () => {
+    montar();
+    await abrirRoteamento();
+
+    fireEvent.change(await screen.findByLabelText('Projeto da rota'), { target: { value: 'promo_design' } });
+    fireEvent.change(screen.getByLabelText('Público da rota'), { target: { value: 'group' } });
+    fireEvent.change(screen.getByLabelText('Instância da rota'), { target: { value: 'PRINCIPAL' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar rota' }));
+
+    await waitFor(() => expect(escritas.upsert).toHaveLength(1));
+    expect(escritas.upsert[0].valores).toMatchObject({
+      project: 'promo_design',
+      audience: 'group',
+      instance_id: 'PRINCIPAL',
+      enabled: true,
+    });
+    expect(escritas.upsert[0].opcoes).toEqual({ onConflict: 'project,audience' });
+  });
+
+  it('o botão Ligar grava a MESMA rota só trocando o liga/desliga', async () => {
+    montar();
+    await abrirRoteamento();
+
+    const desligada = await screen.findByRole('row', { name: /promo_champions/ });
+    fireEvent.click(within(desligada).getByRole('button', { name: 'Ligar' }));
+
+    await waitFor(() => expect(escritas.upsert).toHaveLength(1));
+    expect(escritas.upsert[0].valores).toMatchObject({
+      project: 'promo_champions',
+      audience: 'group',
+      instance_id: 'PRINCIPAL',
+      enabled: true,
+    });
+  });
+
+  it('remover apaga pelo id da rota', async () => {
+    montar();
+    await abrirRoteamento();
+
+    const linha = await screen.findByRole('row', { name: /promo_gifts/ });
+    fireEvent.click(within(linha).getByRole('button', { name: /^Remover rota de promo_gifts/ }));
+
+    await waitFor(() => expect(escritas.remocoes).toContainEqual(['id', 'rota-1']));
+  });
+
+  it('recusa do banco vira aviso na tela, sem sumir em silêncio', async () => {
+    erroDaEscrita = { message: 'new row violates row-level security policy for table "external_channel_routing"' };
+    montar();
+    await abrirRoteamento();
+
+    const linha = await screen.findByRole('row', { name: /promo_gifts/ });
+    fireEvent.click(within(linha).getByRole('button', { name: 'Desligar' }));
+
+    expect(await screen.findByTestId('ecossistema-rota-erro')).toBeInTheDocument();
+  });
+
+  it('sem rota nenhuma a tela diz que tudo depende da instância padrão', async () => {
+    mockFrom.mockImplementation((tabela: string) => construtor(tabela === 'external_channel_routing' ? 'vazio' : tabela));
+    montar();
+    await abrirRoteamento();
+
+    expect(await screen.findByTestId('ecossistema-roteamento-vazio')).toBeInTheDocument();
   });
 });
 
