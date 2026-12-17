@@ -25,6 +25,7 @@ import { useProductRecommendation } from '@/hooks/copilot/useProductRecommendati
 import { useFirstResponseScript } from '@/hooks/copilot/useFirstResponseScript';
 import { useFollowUpTiming } from '@/hooks/copilot/useFollowUpTiming';
 import { useFollowUpContent } from '@/hooks/copilot/useFollowUpContent';
+import { useBriefingComercial } from '@/hooks/copilot/useBriefingComercial';
 // CV-076/078/087 e CV-084/116/102/117/121 - hooks escritos nas fases 8-15 que
 // nunca foram montados em painel nenhum: a regra existia, a tela nao.
 import { useTradeOffer } from '@/hooks/copilot/useTradeOffer';
@@ -46,6 +47,7 @@ import { LeadThermometerBadge } from './LeadThermometerBadge';
 import { PurchaseSignalAlert } from './PurchaseSignalAlert';
 import { CoachingTipBanner } from './CoachingTipBanner';
 import { ProductRecommendationCard } from './ProductRecommendationCard';
+import { BriefingComercialCard } from './BriefingComercialCard';
 
 import { useCallback, useContext, useEffect, useState } from 'react';
 import { ShieldAlert, Shield, Zap, AlertTriangle, MessageCircle, Clock } from 'lucide-react';
@@ -169,6 +171,15 @@ export function RadarPhase8to15Panel({
     purchaseSignals.length > 0 && { source: 'purchase_signal' as const, priority: 'medium' as const, message: 'Sinal de compra detectado' },
   ].filter(Boolean) as CopilotInsight[];
   const supervisor = useCopilotSupervisor({ insights: supervisorInsights });
+  // IA-151 — briefing comercial extraído da conversa. Mesmo desenho sob demanda
+  // do CV-105: cada clique é uma chamada de edge paga.
+  const briefing = useBriefingComercial();
+  const pedirBriefing = useCallback(() => {
+    if (!lastClientMessage) return;
+    void briefing.gerar({
+      messages: [{ content: lastClientMessage, sender: 'contact' }],
+    });
+  }, [briefing, lastClientMessage]);
   const produto = useProductRecommendation();
   const pedirRecomendacao = useCallback(() => {
     if (!lastClientMessage) return;
@@ -331,6 +342,19 @@ export function RadarPhase8to15Panel({
           error={produto.error}
           onRecommend={pedirRecomendacao}
           onUseSuggestion={onInsertText}
+        />
+      )}
+
+      {/* IA-151 — briefing comercial extraído por IA (sob demanda) */}
+      {lastClientMessage && (
+        <BriefingComercialCard
+          finalidade={briefing.finalidade}
+          publico={briefing.publico}
+          quantidade={briefing.quantidade}
+          orcamento={briefing.orcamento}
+          isLoading={briefing.isLoading}
+          error={briefing.error}
+          onGerar={pedirBriefing}
         />
       )}
 
