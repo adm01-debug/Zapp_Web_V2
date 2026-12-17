@@ -1,13 +1,15 @@
 import { useState, useRef, useCallback, KeyboardEvent } from 'react';
-import { Search, X, Plus, MessageSquare, Users, Hash, Settings2, Pin } from 'lucide-react';
+import { Search, X, Plus, MessageSquare, Users, Hash, Settings2, Pin, AtSign } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import { TeamConversation } from '@/hooks/team-chat/teamChatTypes';
+import { TeamConversation, TeamMember } from '@/hooks/team-chat/teamChatTypes';
 import { useActiveDepartments, ActiveDepartment } from '@/hooks/team-chat/useActiveDepartments';
+import { useAgentPresenceMap, type PresenceStatus } from '@/hooks/crm/useAgentPresence';
 import { DepartmentManagementDialog } from './DepartmentManagementDialog';
+import { TeamMentionsDialog } from './TeamMentionsDialog';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion } from 'framer-motion';
@@ -19,6 +21,26 @@ const SKELETON_WIDTHS = [
   { name: 91, msg: 80 }, { name: 65, msg: 48 }, { name: 78, msg: 65 },
   { name: 88, msg: 73 },
 ];
+
+/** F73/TC66 — rótulo acessível da bolinha de presença. */
+const PRESENCA_LABEL: Record<PresenceStatus, string> = {
+  online: 'Online',
+  away: 'Ausente',
+  offline: 'Offline',
+};
+
+/**
+ * F73/TC66 — em conversa direta a bolinha é do outro participante. Compara
+ * por auth id (TeamConversationList) e por profile id (TeamChatPanel).
+ */
+function presenceDoOutro(conv: TeamConversation, currentUserId?: string): string | null {
+  if (conv.type !== 'direct' || !currentUserId || !conv.members?.length) return null;
+  const ehEu = (m: TeamMember) =>
+    m.profile_id === currentUserId || m.profile?.id === currentUserId || m.profile?.user_id === currentUserId;
+  if (!conv.members.some(ehEu)) return null;
+  const outro = conv.members.find((m) => !ehEu(m));
+  return outro?.profile?.user_id ?? null;
+}
 
 type FilterType = 'all' | 'direct' | 'group' | 'department' | 'archived';
 
@@ -36,7 +58,7 @@ interface Props {
   onSelect: (id: string) => void;
   onNewConversation?: () => void;
   currentUserId?: string;
-  /** `true`/`false` para todos, ou funcao por departamento (admin global ou gestor do depto). */
+  /** TC-005/F47: recebe o id do departamento da conversa — o papel de gestor é por departamento. */
   canManageDepartments?: boolean | ((departmentId: string) => boolean);
   currentUserName?: string;
   loading?: boolean;
@@ -53,16 +75,14 @@ export function TeamConversationList({
   loading = false,
 }: Props) {
   const [search, setSearch] = useState('');
+  // TC-79: `team_message_mentions` existia no banco sem nenhuma tela que a lesse.
+  const [mencoesAbertas, setMencoesAbertas] = useState(false);
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
   const [managingDept, setManagingDept] = useState<ActiveDepartment | null>(null);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
 
   const { data: departments = [] } = useActiveDepartments(activeFilter === 'department' || !!managingDept);
-  // TC-005/F47: admin global administra todos; gestor administra so o dele.
-  const podeGerenciar = (departmentId: string) =>
-    typeof canManageDepartments === 'function'
-      ? canManageDepartments(departmentId)
-      : canManageDepartments === true;
+  const presenceMap = useAgentPresenceMap();
 
   const filtered = (() => {
     let result = conversations;
@@ -115,6 +135,9 @@ export function TeamConversationList({
             </Button>
           )}
         </div>
+        <Button size="icon" variant="ghost" className="h-8 w-8 shrink-0" onClick={() => setMencoesAbertas(true)} aria-label="Menções a você">
+          <AtSign className="w-4 h-4" />
+        </Button>
         {onNewConversation && (
           <Button size="icon" variant="ghost" className="h-8 w-8 shrink-0" onClick={onNewConversation} aria-label="Nova conversa">
             <Plus className="w-4 h-4" />
@@ -178,6 +201,9 @@ export function TeamConversationList({
             const dept = conv.department_id
               ? departments.find(d => d.id === conv.department_id)
               : undefined;
+            const outroUserId = presenceDoOutro(conv, currentUserId);
+            const presenca = outroUserId ? presenceMap[outroUserId] : undefined;
+            const presencaVisivel = presenca === 'online' || presenca === 'away';
 
             return (
               <div
@@ -210,6 +236,19 @@ export function TeamConversationList({
                       }
                     </AvatarFallback>
                   </Avatar>
+                  {presencaVisivel && (
+                    <span className="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
+                      <span
+                        data-testid="presence-dot"
+                        aria-hidden="true"
+                        className={cn(
+                          'h-2.5 w-2.5 rounded-full ring-2 ring-background',
+                          presenca === 'online' ? 'bg-success' : 'bg-warning',
+                        )}
+                      />
+                      <span className="sr-only">{PRESENCA_LABEL[presenca]}</span>
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex-1 min-w-0">
@@ -235,7 +274,9 @@ export function TeamConversationList({
                     <p className="text-xs text-muted-foreground truncate">
                       {conv.last_message?.content ?? (dept ? dept.name : '')}
                     </p>
-                    {conv.department_id && podeGerenciar(conv.department_id) && dept && (
+                    {conv.department_id && dept && (typeof canManageDepartments === 'function'
+                      ? canManageDepartments(conv.department_id)
+                      : canManageDepartments) && (
                       <Button
                         size="icon"
                         variant="ghost"
@@ -260,7 +301,16 @@ export function TeamConversationList({
           onOpenChange={open => { if (!open) setManagingDept(null); }}
           department={managingDept}
           currentUserName={currentUserName ?? ''}
-          isAdmin={typeof canManageDepartments === 'function' ? canManageDepartments(managingDept.id) : !!canManageDepartments}
+          isAdmin={!!canManageDepartments}
+        />
+      )}
+
+      {/* Montado só quando aberto: fechado não custa consulta nem exige o provider de query. */}
+      {mencoesAbertas && (
+        <TeamMentionsDialog
+          open
+          onOpenChange={setMencoesAbertas}
+          onSelect={onSelect}
         />
       )}
     </div>
