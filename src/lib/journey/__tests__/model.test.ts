@@ -138,6 +138,16 @@ describe('CATEGORY_META', () => {
   });
 });
 
+describe('NOTE_CATEGORY_TO_JOURNEY', () => {
+  it('mapeia so a categoria note e usa o icone do CATEGORY_META', () => {
+    expect(NOTE_CATEGORY_TO_JOURNEY.note).toBe('note');
+    expect(CATEGORY_META[NOTE_CATEGORY_TO_JOURNEY.note!].icon).toBe(CATEGORY_META.note.icon);
+    expect(NOTE_CATEGORY_TO_JOURNEY.fact).toBeUndefined();
+    expect(NOTE_CATEGORY_TO_JOURNEY.objection).toBeUndefined();
+    expect(NOTE_CATEGORY_TO_JOURNEY.promise).toBeUndefined();
+  });
+});
+
 describe('TYPE_FILTER_OPTIONS', () => {
   it('lista, na ordem do cartão, Todos + todas as categorias', () => {
     expect(TYPE_FILTER_OPTIONS).toEqual([
