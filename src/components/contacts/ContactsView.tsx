@@ -184,6 +184,8 @@ export function ContactsView() {
    * CT-086 — a lixeira fica no mesmo gate do servidor: sem admin/supervisor o
    * botão nem aparece, para o usuário não abrir um painel cujas RPCs de expurgo
    * recusam com `42501`.
+   * recusam com `42501`. Restaurar refaz a lista e os agregados, porque o
+   * contato volta a contar em Total/tipo/KPIs.
    */
   const canOpenTrash = canOpenContactTrash(adminAccess);
 
@@ -215,6 +217,8 @@ export function ContactsView() {
         onOpenTrash={canOpenTrash ? () => setIsTrashOpen(true) : undefined}
       />
 
+      {/* CT-086 — montada só com o gate, fora da lista para não depender de
+          página/carregamento. */}
       {canOpenTrash && (
         <ContactsTrashDialog
           open={isTrashOpen}
