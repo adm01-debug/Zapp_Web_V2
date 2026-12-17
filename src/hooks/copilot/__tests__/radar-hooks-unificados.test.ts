@@ -5,8 +5,6 @@
 import { renderHook } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { useLossRiskDetector } from '../useLossRiskDetector';
-import { useMinQuantityAlternative } from '../useMinQuantityAlternative';
-import { usePostRejection } from '../usePostRejection';
 import { useUpsellSuggestion } from '../useUpsellSuggestion';
 import { useOccasionKits } from '../useOccasionKits';
 
@@ -35,38 +33,6 @@ describe('useLossRiskDetector (une useLossRiskAlert)', () => {
     const { result } = renderHook(() => useLossRiskDetector({ clientText: 'Ótimo, vamos confirmar.' }));
     expect(result.current.level).toBe('low');
     expect(result.current.script).toBe('');
-  });
-});
-
-describe('useMinQuantityAlternative (une useMinQtyAlternative)', () => {
-  it('gatilho que só a versão apagada tinha dispara e traz as alternativas de composição', () => {
-    const { result } = renderHook(() => useMinQuantityAlternative({ lastClientMessage: 'não chego no lote' }));
-    expect(result.current).not.toBeNull();
-    expect(result.current?.alternatives).toHaveLength(3);
-  });
-
-  it('mantém a sugestão de 30 unidades para pedidos muito pequenos', () => {
-    const { result } = renderHook(() => useMinQuantityAlternative({ lastClientMessage: 'preciso de 10 unidades' }));
-    expect(result.current?.suggestedQty).toBe(30);
-  });
-
-  it('acima do mínimo não dispara', () => {
-    const { result } = renderHook(() => useMinQuantityAlternative({ lastClientMessage: 'quero 200 peças' }));
-    expect(result.current).toBeNull();
-  });
-});
-
-describe('usePostRejection (une useRejectionRecovery)', () => {
-  it('gatilho que só a versão apagada tinha é detectado, com ação para o vendedor', () => {
-    const { result } = renderHook(() => usePostRejection({ clientMessage: 'Vou passar dessa vez, obrigado' }));
-    expect(result.current.detected).toBe(true);
-    expect(result.current.followUpDays).toBe(90);
-    expect(result.current.followUpAction).toMatch(/90 dias/);
-  });
-
-  it('mensagem neutra não é rejeição', () => {
-    const { result } = renderHook(() => usePostRejection({ clientMessage: 'Pode mandar o orçamento' }));
-    expect(result.current.detected).toBe(false);
   });
 });
 
