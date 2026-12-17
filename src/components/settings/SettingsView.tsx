@@ -29,6 +29,7 @@ import { ScheduleSettings } from '@/components/settings/ScheduleSettings';
 import { MessagesSettings } from '@/components/settings/MessagesSettings';
 import { AutomationSettings } from '@/components/settings/AutomationSettings';
 import { AppearanceSettings } from '@/components/settings/AppearanceSettings';
+import { ProfileDataSettings } from '@/components/settings/ProfileDataSettings';
 import { DevicesPanel } from '@/components/security/DevicesPanel';
 import { EmailSignaturesSettings } from '@/components/settings/EmailSignaturesSettings';
 import { PageTemplate } from '@/components/layout/PageTemplate';
@@ -64,6 +65,8 @@ const TABS_META: Record<string, { label: string; icon: LucideIcon; staffOnly: bo
   devices: { label: 'Dispositivos', icon: ShieldCheck, staffOnly: false },
   // Assinatura e dado pessoal (RLS por dono em email_signatures): todo papel autenticado.
   'email-signatures': { label: 'Assinatura de e-mail', icon: Mail, staffOnly: false },
+  // Dado pessoal: todo papel autenticado edita o proprio nome, telefone e foto.
+  'meus-dados': { label: 'Meus dados', icon: UserRound, staffOnly: false },
 };
 
 // Grupos logicos montados olhando o CONTEUDO de cada painel (nao o nome):
@@ -78,7 +81,7 @@ const TAB_GROUPS: { id: string; label: string; icon: LucideIcon; tabs: string[] 
   { id: 'qualidade', label: 'Qualidade', icon: MessageSquareHeart, tabs: ['csat', 'nps'] },
   { id: 'aparencia', label: 'Aparência', icon: Palette, tabs: ['notifications', 'appearance', 'shortcuts', 'sounds'] },
   { id: 'sistema', label: 'Sistema', icon: Settings, tabs: ['global', 'media'] },
-  { id: 'conta', label: 'Conta e segurança', icon: ShieldCheck, tabs: ['devices', 'email-signatures'] },
+  { id: 'conta', label: 'Conta e segurança', icon: ShieldCheck, tabs: ['meus-dados', 'devices', 'email-signatures'] },
 ];
 
 export function SettingsView() {
@@ -228,9 +231,12 @@ export function SettingsView() {
           </TabsContent>
         )}
 
-        <TabsContent value="notifications">
-          <NotificationSettingsPanel />
+        <TabsContent value="meus-dados">
+          <ProfileDataSettings />
         </TabsContent>
+
+        <TabsContent value="notifications">
+          <NotificationSettingsPanel />        </TabsContent>
 
         <TabsContent value="appearance">
           <AppearanceSettings settings={settings} updateSettings={updateSettings} onResetOnboarding={handleResetOnboarding} isSaving={isSaving} onSave={saveAppearanceSettings} />
