@@ -1,6 +1,6 @@
 # X125 — Origem ZAPP / CRM 360 resolvida no servidor
 
-- **Estado**: PARCIAL (revisto em 10/12/2026)
+- **Estado**: ENTREGUE (código em `main`, RPCs em produção — conferido em 13/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 
@@ -57,4 +57,8 @@ X036, X038
   `{"eligible":2,"suppressed":1}` com 2 destinatários; `anon` barrado por GRANT. Não-regressão:
   origem `contacts` continua com 2 destinatários; crm360 **com** filtro restringe dentro do universo
   (1 destinatário); revisão errada continua barrada. UI: 9/9 no teste do resumo.
-- **Pendente de produção**: a migration precisa ser promovida (regra 8 — DDL).
+- **Produção (13/12/2026)**: as 4 funções existem em `tnnnlkbymytvtqngbbqh` —
+  `talkx_crm360_contact_count()`, `talkx_crm360_contact_ids(p_limit,p_after)`,
+  `talkx_crm360_contact_eligible(p_contact_id p)` e `snapshot_talkx_campaign_audience(p_campaign_id,p_expected_revision)`.
+  Universo real hoje: **1 contato elegível** em `crm_contact_links` — o card fica habilitado, o volume
+  baixo é ausência de vinculação de CRM, não falha da cadeia UI→RPC.
