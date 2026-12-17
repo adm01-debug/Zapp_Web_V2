@@ -11386,6 +11386,21 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-playbooks-rls",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/playbooks-rls.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/playbooks-rls.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Prova a RLS de public.playbooks: a policy de escrita filtra por is_admin_or_supervisor sem levantar erro, entao a escrita de um agente comum volta com zero linhas e sem erro - era o caso que a tela lia como Playbook atualizado. Exige Docker/postgres descartavel, portanto fora da CI; mesmo padrao dos demais *.test.sh de scripts/db-audit."
     }
   ],
   "ci": [
