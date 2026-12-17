@@ -26,6 +26,7 @@ import { useFirstResponseScript } from '@/hooks/copilot/useFirstResponseScript';
 import { useFollowUpTiming } from '@/hooks/copilot/useFollowUpTiming';
 import { useFollowUpContent } from '@/hooks/copilot/useFollowUpContent';
 import { useBriefingComercial } from '@/hooks/copilot/useBriefingComercial';
+<<<<<<< /tmp/o.txt
 // CV-076/078/087 e CV-084/116/102/117/121 - hooks escritos nas fases 8-15 que
 // nunca foram montados em painel nenhum: a regra existia, a tela nao.
 import { useTradeOffer } from '@/hooks/copilot/useTradeOffer';
@@ -37,6 +38,8 @@ import { useAudioTone } from '@/hooks/copilot/useAudioTone';
 import { useBiasChecker } from '@/hooks/copilot/useBiasChecker';
 import { useCopilotSupervisor, type CopilotInsight } from '@/hooks/copilot/useCopilotSupervisor';
 import { useContactCrmAttributes } from '@/hooks/crm/useContactCrmAttributes';
+=======
+>>>>>>> /tmp/t.txt
 
 import { ObjectionHandlerCard } from './ObjectionHandlerCard';
 import { DiscountGuardrailBanner } from './DiscountGuardrailBanner';
@@ -188,6 +191,15 @@ export function RadarPhase8to15Panel({
       context: clientName || undefined,
     });
   }, [clientName, lastClientMessage, produto]);
+  // IA-151 — briefing comercial extraído da conversa. Mesmo desenho sob demanda
+  // do CV-105: cada clique é uma chamada de edge paga.
+  const briefing = useBriefingComercial();
+  const pedirBriefing = useCallback(() => {
+    if (!lastClientMessage) return;
+    void briefing.gerar({
+      messages: [{ content: lastClientMessage, sender: 'contact' }],
+    });
+  }, [briefing, lastClientMessage]);
 
   // CV-105 e o termometro so dependem de haver mensagem do cliente. Antes, o
   // portao abaixo escondia o painel inteiro quando nenhum card de REGRA tinha

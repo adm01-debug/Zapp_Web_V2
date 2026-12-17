@@ -246,6 +246,14 @@ export const ProductRecommendationEnvelope = z.object({
   upsellOpportunity: z.string(),
 });
 
+// ─── Capacidade: briefing comercial (IA-151) ─────────────────
+export const BriefingComercialEnvelope = z.object({
+  finalidade: z.string().min(1),
+  publico: z.string().min(1),
+  quantidade: z.string().min(1),
+  orcamento: z.string().min(1),
+});
+
 // ─── Capacidade: análise multimodal ──────────────────────────
 export const MultimodalAnalysisEnvelope = z.object({
   description: z.string().min(1),
@@ -291,6 +299,7 @@ export type LossRiskEnvelope = z.infer<typeof LossRiskEnvelope>;
 export type DeadlineCalculatorEnvelope = z.infer<typeof DeadlineCalculatorEnvelope>;
 export type LeadTemperatureEnvelope = z.infer<typeof LeadTemperatureEnvelope>;
 export type ProductRecommendationEnvelope = z.infer<typeof ProductRecommendationEnvelope>;
+export type BriefingComercialEnvelope = z.infer<typeof BriefingComercialEnvelope>;
 export type MultimodalAnalysisEnvelope = z.infer<typeof MultimodalAnalysisEnvelope>;
 export type VoiceAgentRawOutput = z.infer<typeof VoiceAgentRawOutput>;
 
