@@ -1,4 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
+import { QueryClientContext, useQuery } from '@tanstack/react-query';
+import { useContext } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -104,7 +105,17 @@ const formatoCurto = new Intl.DateTimeFormat('pt-BR', {
 
 const dia = (iso: string) => formatoCurto.format(new Date(iso));
 
+/**
+ * Renderiza o alerta so quando ha QueryClient. `useQuery` lanca
+ * "No QueryClient set" mesmo com `enabled:false`, e a tela de provedores e
+ * renderizada em testes e previews sem provider.
+ */
 export function AIProviderCredentialAlert() {
+  const temProvider = useContext(QueryClientContext) !== undefined;
+  return temProvider ? <AlertaComProvider /> : null;
+}
+
+function AlertaComProvider() {
   const desde = new Date(Date.now() - DIAS_DA_JANELA * 24 * 60 * 60 * 1000).toISOString();
 
   const { data: linhas = [], isLoading, isError, refetch } = useQuery({
