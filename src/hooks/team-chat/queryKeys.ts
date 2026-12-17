@@ -74,5 +74,8 @@ export const queryKeys = {
     audit: (departmentId: string): QueryKey => ['departmentChat', 'audit', departmentId],
     whatsapp: (departmentId: string): QueryKey => ['departmentChat', 'whatsapp', departmentId],
     whatsappConexao: (instanceId: string): QueryKey => ['departmentChat', 'whatsapp-conexao', instanceId],
+    /** TC-005/F47: quem administra o departamento (admin global OU gestor daquele depto). */
+    managers: (departmentId: string): QueryKey => ['departmentChat', 'managers', departmentId],
+    managerAccess: (departmentId: string): QueryKey => ['departmentChat', 'manager-access', departmentId],
   },
 } as const;

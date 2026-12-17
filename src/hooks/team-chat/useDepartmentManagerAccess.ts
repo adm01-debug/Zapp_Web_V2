@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useCRMAdminAccess } from '@/hooks/crm/useCRMAdminAccess';
 import { supabase } from '@/integrations/supabase/client';
+import { queryKeys } from './queryKeys';
 
 /**
  * TC-005 / F47 — quais departamentos ESTE usuario pode administrar.
@@ -28,7 +29,7 @@ export function useDepartmentManagerAccess(
 
   const queries = useQueries({
     queries: ids.map((departmentId) => ({
-      queryKey: ['department-manager-access', departmentId, user?.id],
+      queryKey: [...queryKeys.departments.managerAccess(departmentId), user?.id],
       queryFn: async () => {
         if (!user) return false;
         const { data, error } = await supabase.rpc('is_department_manager_or_admin', {

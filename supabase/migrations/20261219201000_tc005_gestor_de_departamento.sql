@@ -78,6 +78,99 @@ REVOKE EXECUTE ON FUNCTION public.is_department_manager_or_admin(uuid, uuid) FRO
 GRANT EXECUTE ON FUNCTION public.is_department_manager(uuid, uuid) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.is_department_manager_or_admin(uuid, uuid) TO authenticated;
 
+-- ---------------------------------------------------------------------------
+-- RPCs de concessao/revogacao do papel.
+-- O front NAO escreve em department_managers nem em department_audit_logs: o
+-- INSERT direto foi fechado por 20261107143000 (logs so por SECURITY DEFINER).
+-- Autorizar: admin global (is_admin_or_supervisor) ou o PROPRIO gestor do depto
+-- (ele pode nomear um substituto do seu time). O alvo precisa estar no depto.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.grant_department_manager(p_department_id uuid, p_profile_id uuid)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $function$
+DECLARE
+  v_actor uuid;
+  v_nome  text;
+BEGIN
+  v_actor := public.current_profile_id();
+  IF v_actor IS NULL THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'not_authenticated');
+  END IF;
+  IF NOT public.is_department_manager_or_admin(auth.uid(), p_department_id) THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'not_authorized');
+  END IF;
+  SELECT p.name INTO v_nome
+    FROM public.profiles p
+   WHERE p.id = p_profile_id
+     AND p.department_id = p_department_id;
+  IF v_nome IS NULL THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'profile_not_in_department');
+  END IF;
+  INSERT INTO public.department_managers(department_id, profile_id, granted_by)
+  VALUES (p_department_id, p_profile_id, v_actor)
+  ON CONFLICT (department_id, profile_id) DO NOTHING;
+  INSERT INTO public.department_audit_logs(department_id, action, profile_id, details)
+  VALUES (p_department_id, 'update_role', v_actor,
+          jsonb_build_object('papel', 'gestor', 'alvo_profile_id', p_profile_id,
+                             'alvo_nome', v_nome, 'revogado', false));
+  RETURN jsonb_build_object('ok', true);
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.revoke_department_manager(p_department_id uuid, p_profile_id uuid)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $function$
+DECLARE
+  v_actor uuid;
+  v_nome  text;
+BEGIN
+  v_actor := public.current_profile_id();
+  IF v_actor IS NULL THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'not_authenticated');
+  END IF;
+  IF NOT public.is_department_manager_or_admin(auth.uid(), p_department_id) THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'not_authorized');
+  END IF;
+  DELETE FROM public.department_managers
+   WHERE department_id = p_department_id
+     AND profile_id = p_profile_id;
+  IF NOT FOUND THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'not_a_manager');
+  END IF;
+  SELECT p.name INTO v_nome FROM public.profiles p WHERE p.id = p_profile_id;
+  INSERT INTO public.department_audit_logs(department_id, action, profile_id, details)
+  VALUES (p_department_id, 'update_role', v_actor,
+          jsonb_build_object('papel', 'gestor', 'alvo_profile_id', p_profile_id,
+                             'alvo_nome', v_nome, 'revogado', true));
+  RETURN jsonb_build_object('ok', true);
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.grant_department_manager(uuid, uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.grant_department_manager(uuid, uuid) TO authenticated;
+REVOKE ALL ON FUNCTION public.revoke_department_manager(uuid, uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.revoke_department_manager(uuid, uuid) TO authenticated;
+
+-- Leitura da auditoria do proprio depto: o gestor precisa enxergar o que faz o time.
+DROP POLICY IF EXISTS dept_audit_select_own_dept ON public.department_audit_logs;
+CREATE POLICY dept_audit_select_own_dept ON public.department_audit_logs
+  FOR SELECT TO authenticated
+  USING (
+    public.is_department_manager_or_admin(auth.uid(), department_audit_logs.department_id)
+    OR EXISTS (
+      SELECT 1 FROM public.profiles p
+      WHERE p.id = public.current_profile_id()
+        AND p.department_id = department_audit_logs.department_id
+        AND p.role = ANY (ARRAY['admin'::text, 'supervisor'::text])
+    )
+  );
+
 -- Rollback:
 --   DROP FUNCTION IF EXISTS public.is_department_manager_or_admin(uuid, uuid);
 --   DROP FUNCTION IF EXISTS public.is_department_manager(uuid, uuid);
