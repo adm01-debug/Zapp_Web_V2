@@ -26,14 +26,11 @@ verify_jwt = false
 [functions.batch-fetch-avatars]
 verify_jwt = false
 
-<<<<<<< HEAD
 [functions.integration-messages]
-=======
 # L-04: tick do motor de fluxos do Chatbot (retoma execucao pausada em Aguardar).
 # O cron `chatbot-engine-resume` manda x-cron-secret do Vault (`get_chatbot_engine_cron_secret`),
 # nao um JWT; a guarda interna tambem aceita usuario autenticado.
 [functions.chatbot-engine]
->>>>>>> b0df6adc828 (feat(chatbot): reaplica motor L-04, ledger antiperda e keyset do team-chat sobre a main)
 verify_jwt = false
 
 [functions.elevenlabs-webhook]
@@ -149,4 +146,8 @@ verify_jwt = false
 # Segredo: PROMO_TAREFAS_WEBHOOK_SECRETS. Sem segredo a edge e fail-closed e nao grava nada.
 # tarefas-api continua com JWT (quem chama e o usuario logado).
 [functions.tarefas-inbox]
+verify_jwt = false
+# Porta unica do recado de maquina para colaborador/grupo (zapp-notify@v1).
+# Auth propria: header x-zapp-notify-secret (ZAPP_NOTIFY_SECRET), fail-closed.
+[functions.zapp-notify]
 verify_jwt = false
