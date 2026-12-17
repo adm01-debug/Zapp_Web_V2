@@ -4,9 +4,11 @@ import { Target, CheckCircle2, XCircle, TrendingUp, Info, AlertCircle, RefreshCw
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Button } from '@/components/ui/button';
 import { useSLAMetrics, type PeriodFilter } from '@/hooks/sla/useSLAMetrics';
+import { useSLAByQueue } from '@/hooks/sla/useSLAByQueue';
 import { useSLAHistory } from '@/hooks/sla/useSLAHistory';
 import { DashboardKpiCard, type KpiDelta } from './overview/DashboardKpiCard';
 import { SLAAgentTable } from './sla/SLAAgentTable';
+import { SLAByQueueTable } from './sla/SLAByQueueTable';
 import { SLASummaryCard } from './sla/SLASummaryCard';
 import { SLAConfigTable } from './sla/SLAConfigTable';
 import { SLOLatencyCard } from './sla/SLOLatencyCard';
@@ -24,6 +26,7 @@ function trendToDelta(trend: { direction: 'up' | 'down' | 'stable'; percentage: 
 export function SLAMetricsDashboard() {
   const [period, setPeriod] = useState<PeriodFilter>('week');
   const { data, loading } = useSLAMetrics(period);
+  const { data: queues, loading: queuesLoading } = useSLAByQueue(period);
   const { data: history } = useSLAHistory('30d');
   const queryClient = useQueryClient();
 
@@ -138,6 +141,7 @@ export function SLAMetricsDashboard() {
             <SLAConfigTable />
           </div>
         </div>
+        <SLAByQueueTable rows={queues ?? []} loading={queuesLoading} />
         <SLOLatencyCard />
       </div>
     </TooltipProvider>
