@@ -37,7 +37,7 @@ function renderizar() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
   return render(
     <QueryClientProvider client={qc}>
-      <ProfileDataSettings profile={mocks.profile as never} refreshProfile={mocks.refreshProfile} />
+      <ProfileDataSettings />
     </QueryClientProvider>,
   );
 }
