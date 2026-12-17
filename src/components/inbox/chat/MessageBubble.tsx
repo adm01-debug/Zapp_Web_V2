@@ -142,6 +142,8 @@ interface MessageBubbleProps {
   onEditStart?: (message: Message) => void;
   onMessageDeleted: (messageId: string) => void;
   registerRef: (el: HTMLDivElement | null) => void;
+  /** C-16: mensagem sob o cursor da navegação por teclado. */
+  keyboardSelected?: boolean;
 }
 
 import { memo } from 'react';
@@ -150,7 +152,7 @@ export const MessageBubble = memo(function MessageBubble({
   message, isFirstInGroup, isLastInGroup, contactAvatar, instanceName, contactJid,
   ttsLoading, ttsPlaying, ttsMessageId, highlightedMessageIds, activeHighlightId, searchQuery,
   onSpeak, onStop, onReply, onForward, onCopy, onScrollToMessage, onInteractiveButtonClick,
-  onInteractiveListItemClick, onEditStart, onMessageDeleted, registerRef,
+  onInteractiveListItemClick, onEditStart, onMessageDeleted, registerRef, keyboardSelected,
 }: MessageBubbleProps) {
   const { toast } = useToast();
   const { profile } = useAuth();
@@ -168,6 +170,7 @@ export const MessageBubble = memo(function MessageBubble({
           ref={registerRef}
           data-testid="message-group"
           data-search-highlight={highlightedMessageIds?.has(message.id) ? 'true' : undefined}
+          data-keyboard-selected={keyboardSelected ? 'true' : undefined}
           className={cn(
             'flex group gap-2.5 transition-all duration-300',
             isSent ? 'justify-end' : 'justify-start',
@@ -175,6 +178,7 @@ export const MessageBubble = memo(function MessageBubble({
             highlightedMessageIds?.has(message.id) && 'relative',
             activeHighlightId === message.id && 'ring-2 ring-[hsl(var(--warning))] ring-offset-1 ring-offset-background rounded-2xl animate-[pulse_1.5s_ease-in-out_1]',
             highlightedMessageIds?.has(message.id) && activeHighlightId !== message.id && 'bg-[hsl(var(--warning)/0.08)] rounded-2xl',
+            keyboardSelected && 'ring-2 ring-[hsl(var(--primary))] ring-offset-1 ring-offset-background rounded-2xl',
           )}
         >
           {/* Avatar — received */}
