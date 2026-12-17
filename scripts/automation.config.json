@@ -49,36 +49,6 @@
       "reason": "confere o ledger de migrations contra supabase/migrations; roda sob demanda, fora da CI"
     },
     {
-      "id": "legacy-99e37e990a6858c7",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
-      ],
-      "manual": [
-        "sh",
-        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-ae2ee7e725c748d1",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
-      ],
-      "manual": [
-        "sh",
-        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
-    },
-    {
       "id": "legacy-5cac766e1d7cf9be",
       "kind": "legacy",
       "files": [
@@ -11401,6 +11371,37 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-d8792671af107aa0",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guard da migration IA-108c (gatilho que pausa o bot quando o atendente responde); roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-50891dab90f45a23",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartável (Postgres 16) da migration IA-108c: humano responde e a posse nasce, bot não. Sem vínculo automático hoje; execução manual controlada. O dispatcher não executa esta operação."
     }
   ],
   "ci": [
