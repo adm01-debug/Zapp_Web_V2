@@ -1858,6 +1858,13 @@ jobs:
     name: Replay local das migrations
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    # Os steps de contrato deste job passam esta imagem adiante por `${{ env.POSTGRES_TEST_IMAGE }}`.
+    # Sem ela no `env:` do job a variavel chega VAZIA, o harness dos contratos cai no padrao
+    # `postgres:17-alpine` (tag pura), o Docker Hub anonimo recusa com "unauthorized: incorrect
+    # username or password" e o step morre com "PostgreSQL de teste nao iniciou" -- foi o que
+    # derrubou o X176 no run 49903500441. O digest e o mesmo do job offline-contract.
+    env:
+      POSTGRES_TEST_IMAGE: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
     steps:
       - name: Baixar o codigo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
