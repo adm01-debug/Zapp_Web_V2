@@ -19,6 +19,29 @@ const RPC_ALLOWLIST: ReadonlySet<string> = new Set<string>([
   "get_external_message_count",
 ]);
 
+// ─── Teto de leitura por chamada (auditoria §2.7, ZAPP-08) ────────────────
+// A credencial aqui é service_role: sem teto e sem limite de offset, paginar
+// (`offset` crescente, `limit` de até 1000) extraía a base inteira — `clientes`,
+// `evolution_contacts`, `evolution_messages`, `evolution_chats` e o catálogo.
+// O teto é fixo e não é parâmetro de cliente; o offset só alcança a janela.
+const MAX_ROWS_PER_CALL = 100;
+const MAX_OFFSET = 1000;
+const DEFAULT_ROWS_PER_CALL = 50;
+
+/**
+ * `select` sem pedido explícito vira `*`. Lista explícita só vale com colunas
+ * simples (`a,b,c`) — `*` e sintaxe PostgREST (`tabela(coluna)`, que já é
+ * recusada adiante) deixam o teto de volume sem sentido de coluna autorizada.
+ */
+function resolveSelectList(raw: unknown): { ok: true; list: string } | { ok: false } {
+  if (raw === undefined || raw === null) return { ok: true, list: '*' };
+  if (typeof raw !== 'string' || raw.trim() === '') return { ok: false };
+  if (raw.trim() === '*') return { ok: true, list: '*' };
+  const parts = raw.split(',').map((p) => p.trim());
+  if (parts.some((p) => !validIdentifier(p))) return { ok: false };
+  return { ok: true, list: parts.join(',') };
+}
+
 // Parâmetros de query que o PostgREST interpreta como CONTROLE, não como coluna:
 // um "filtro" com esse nome viraria `?select=eq.x`/`?or=eq.(...)`/`?limit=eq.1`
 // ao lado dos parâmetros reais montados pelo supabase-js.
@@ -222,6 +245,14 @@ export async function handleExternalDbBridge(
         if (selectParam && selectParam.includes('(')) {
           return errorResponse("Invalid select parameter", 400, req);
         }
+        // ZAPP-08: a lista de colunas só pode ser identificadores simples.
+        const selectList = resolveSelectList(params?.select);
+        if (!selectList.ok) return errorResponse("Invalid select parameter", 400, req);
+        // ZAPP-08: teto fixo por chamada e janela de offset limitada.
+        if (offset !== undefined && offset > MAX_OFFSET) {
+          return errorResponse(`Offset above the ${MAX_OFFSET}-row window is not permitted`, 400, req);
+        }
+        const rowsPerCall = Math.min(limit ?? DEFAULT_ROWS_PER_CALL, MAX_ROWS_PER_CALL);
         // Valida filtros ANTES de montar a query privilegiada.
         const filters = parseFilters(params?.filters);
         if (!filters) {
@@ -229,7 +260,7 @@ export async function handleExternalDbBridge(
         }
         // deno-lint-ignore no-explicit-any
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        let query: any = supabaseAdmin.from(table).select(selectParam || "*", {
+        let query: any = supabaseAdmin.from(table).select(selectList.list, {
           count: (countMode as "exact" | "planned" | "estimated") || undefined,
         });
         for (const f of filters) {
@@ -243,8 +274,8 @@ export async function handleExternalDbBridge(
           }
           query = query.order(ord.column, { ascending: ord.ascending ?? true });
         }
-        if (limit) query = query.limit(limit);
-        if (offset) query = query.range(offset, offset + (limit || 50) - 1);
+        // ZAPP-08: `range` sempre aplicado — sem ele a chamada sairia sem teto.
+        query = query.range(offset ?? 0, (offset ?? 0) + rowsPerCall - 1);
 
         const { data, error, count } = await query;
         if (error) throw error;
