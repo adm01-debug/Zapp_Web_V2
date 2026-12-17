@@ -10,6 +10,12 @@ import { render, screen, fireEvent } from '@testing-library/react';
 
 const mocks = vi.hoisted(() => ({ deleteMutate: vi.fn() }));
 
+// O card do histórico só aparece para admin/supervisor (RLS de
+// `automation_executions`): aqui o papel é fixo para não arrastar o boot real.
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: () => ({ isSupervisor: true, isAdmin: true, roles: ['admin'], loading: false }),
+}));
+
 vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
 
 vi.mock('../useAutomations', () => ({
