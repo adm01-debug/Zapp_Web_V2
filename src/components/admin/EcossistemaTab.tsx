@@ -12,25 +12,14 @@
  * lida: a consulta não seleciona `api_key_hash`.
  */
 import { useMemo, useState } from 'react';
-import { AlertCircle, KeyRound, Loader2, RefreshCw, Trash2 } from 'lucide-react';
+import { AlertCircle, KeyRound, Loader2, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useEcossistemaIntegracoes, type ProjetoDoEcossistema, type RotaDeCanal, type InstanciaDisponivel } from '@/hooks/admin/useEcossistemaIntegracoes';
-
-/** Os dois únicos públicos aceitos pelo CHECK de `external_channel_routing.audience`. */
-const PUBLICOS: { valor: 'collaborator' | 'group'; rotulo: string }[] = [
-  { valor: 'collaborator', rotulo: 'Colaborador' },
-  { valor: 'group', rotulo: 'Grupo' },
-];
-
-const ROTULO_DO_PUBLICO: Record<RotaDeCanal['audience'], string> = {
-  collaborator: 'Colaborador',
-  group: 'Grupo',
-};
+import { useEcossistemaIntegracoes, type ProjetoDoEcossistema } from '@/hooks/admin/useEcossistemaIntegracoes';
 
 const formatador = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 
@@ -60,86 +49,8 @@ function Situacao({ projeto }: { projeto: ProjetoDoEcossistema }) {
   return <Badge variant="success">Em dia</Badge>;
 }
 
-/**
- * Cadastro da rota de instância. Sem rota (e sem instância padrão no ambiente) a edge
- * `external-send-message` recusa o envio — era preciso SQL para cadastrar.
- */
-function FormularioDeRota({ projetos, instancias, salvando, onSalvar }: {
-  projetos: ProjetoDoEcossistema[];
-  instancias: InstanciaDisponivel[];
-  salvando: boolean;
-  onSalvar: (rota: { project: string; audience: 'collaborator' | 'group'; instance_id: string; enabled: boolean }) => void;
-}) {
-  const [project, setProject] = useState('');
-  const [audience, setAudience] = useState<'collaborator' | 'group'>('collaborator');
-  const [instancia, setInstancia] = useState('');
-
-  const pronto = project !== '' && instancia !== '' && !salvando;
-
-  return (
-    <form
-      className="flex flex-wrap items-end gap-2 rounded-lg border border-border bg-card p-3"
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (!pronto) return;
-        onSalvar({ project, audience, instance_id: instancia, enabled: true });
-      }}
-    >
-      <label className="flex flex-col gap-1 text-xs text-muted-foreground">
-        Projeto
-        <select
-          aria-label="Projeto da rota"
-          value={project}
-          onChange={(e) => setProject(e.target.value)}
-          className="h-9 rounded-md border border-input bg-background px-2 text-sm text-foreground"
-        >
-          <option value="">Escolha…</option>
-          {projetos.map((p) => <option key={p.slug} value={p.slug}>{p.nome ?? p.slug}</option>)}
-        </select>
-      </label>
-
-      <label className="flex flex-col gap-1 text-xs text-muted-foreground">
-        Público
-        <select
-          aria-label="Público da rota"
-          value={audience}
-          onChange={(e) => setAudience(e.target.value === 'group' ? 'group' : 'collaborator')}
-          className="h-9 rounded-md border border-input bg-background px-2 text-sm text-foreground"
-        >
-          {PUBLICOS.map((p) => <option key={p.valor} value={p.valor}>{p.rotulo}</option>)}
-        </select>
-      </label>
-
-      <label className="flex flex-col gap-1 text-xs text-muted-foreground">
-        Instância
-        <select
-          aria-label="Instância da rota"
-          value={instancia}
-          onChange={(e) => setInstancia(e.target.value)}
-          className="h-9 rounded-md border border-input bg-background px-2 text-sm text-foreground"
-        >
-          <option value="">Escolha…</option>
-          {instancias.map((i) => (
-            <option key={i.instance_id} value={i.instance_id}>
-              {i.instance_id}{i.padrao ? ' (padrão)' : ''}{i.status && i.status !== 'connected' ? ` — ${i.status}` : ''}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <Button type="submit" size="sm" disabled={!pronto}>
-        {salvando ? <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" /> : null}
-        Salvar rota
-      </Button>
-    </form>
-  );
-}
-
 export function EcossistemaTab() {
-  const {
-    projetos, envios, colaboradores, grupos, rotas, instancias, resumo,
-    carregando, erro, salvando, erroDaRota, salvarRota, removerRota, recarregar,
-  } = useEcossistemaIntegracoes(true);
+  const { projetos, envios, colaboradores, grupos, resumo, carregando, erro, recarregar } = useEcossistemaIntegracoes(true);
   const [termo, setTermo] = useState('');
   const [soPendencias, setSoPendencias] = useState(false);
 
@@ -199,7 +110,6 @@ export function EcossistemaTab() {
           <TabsTrigger value="projetos">Projetos ({projetos.length})</TabsTrigger>
           <TabsTrigger value="envios">Envios ({envios.length})</TabsTrigger>
           <TabsTrigger value="pessoas">Pessoas e grupos ({colaboradores.length + grupos.length})</TabsTrigger>
-          <TabsTrigger value="roteamento">Roteamento ({rotas.length})</TabsTrigger>
         </TabsList>
 
         <TabsContent value="projetos" className="mt-4 space-y-3">
@@ -381,79 +291,6 @@ export function EcossistemaTab() {
               </TableBody>
             </Table>
           </section>
-        </TabsContent>
-
-        <TabsContent value="roteamento" className="mt-4 space-y-3">
-          <p className="text-sm text-muted-foreground">
-            Qual conexão do WhatsApp atende cada par projeto/público. Sem rota, o envio do outro
-            sistema cai na instância padrão do ambiente — e, sem ela, é recusado.
-          </p>
-
-          <FormularioDeRota
-            projetos={projetos}
-            instancias={instancias}
-            salvando={salvando}
-            onSalvar={(rota) => { void salvarRota(rota); }}
-          />
-
-          {erroDaRota && (
-            <p role="alert" data-testid="ecossistema-rota-erro" className="text-sm text-destructive">{erroDaRota}</p>
-          )}
-
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Projeto</TableHead>
-                <TableHead>Público</TableHead>
-                <TableHead>Instância</TableHead>
-                <TableHead>Situação</TableHead>
-                <TableHead>Atualizada</TableHead>
-                <TableHead className="text-right">Ações</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rotas.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={6}>
-                    <p data-testid="ecossistema-roteamento-vazio" className="py-8 text-center text-muted-foreground">
-                      Nenhuma rota cadastrada: todo envio depende da instância padrão do ambiente.
-                    </p>
-                  </TableCell>
-                </TableRow>
-              ) : (
-                rotas.map((r) => (
-                  <TableRow key={r.id}>
-                    <TableCell className="font-mono text-xs">{r.project}</TableCell>
-                    <TableCell>{ROTULO_DO_PUBLICO[r.audience]}</TableCell>
-                    <TableCell className="font-mono text-xs">{r.instance_id}</TableCell>
-                    <TableCell>
-                      <Badge variant={r.enabled ? 'success' : 'subtle'}>{r.enabled ? 'Ligada' : 'Desligada'}</Badge>
-                    </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">{quando(r.updated_at)}</TableCell>
-                    <TableCell className="space-x-2 text-right">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        disabled={salvando}
-                        onClick={() => { void salvarRota({ project: r.project, audience: r.audience, instance_id: r.instance_id, enabled: !r.enabled }); }}
-                      >
-                        {r.enabled ? 'Desligar' : 'Ligar'}
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        disabled={salvando}
-                        aria-label={`Remover rota de ${r.project} para ${ROTULO_DO_PUBLICO[r.audience]}`}
-                        onClick={() => { void removerRota(r.id); }}
-                      >
-                        <Trash2 className="h-4 w-4" aria-hidden="true" />
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))
-              )}
-            </TableBody>
-          </Table>
         </TabsContent>
       </Tabs>
     </div>
