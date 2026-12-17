@@ -22,7 +22,7 @@ vi.mock('@/components/ui/dropdown-menu', () => ({
   DropdownMenuSeparator: () => <hr />,
 }));
 vi.mock('../BusinessHoursIndicator', () => ({ BusinessHoursIndicator: () => null }));
-// t_a369905d: o item "Excluir" passou a ser exclusivo de admin; este teste
+// t_a369905d: o item "Desativar" passou a ser exclusivo de admin; este teste
 // valida o menu de um admin (o gate por supervisor é coberto em ConnectionCard.confirmacao.test.tsx).
 vi.mock('@/hooks/system/useUserRole', () => ({
   useUserRole: () => ({ isAdmin: true, isSupervisor: true, roles: ['admin'], loading: false }),
@@ -38,7 +38,7 @@ describe('ConnectionCard — menu sem as integrações que a GO não tem (E43)',
     render(<ConnectionCard {...props} />);
     expect(screen.getByText('Configurações & Perfil')).toBeTruthy();
     expect(screen.getByText('Sincronizar Histórico')).toBeTruthy();
-    expect(screen.getByText('Excluir')).toBeTruthy();
+    expect(screen.getByText('Desativar')).toBeTruthy();
     expect(screen.queryByText(/Integrações \(IA\/Bots\)/)).toBeNull();
     expect(screen.queryByText(/Integrações/)).toBeNull();
   });

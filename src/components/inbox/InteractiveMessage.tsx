@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Phone, MessageSquare, ChevronRight, List, Check, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { buildHelloChamadaUrl } from '@/lib/helloWeb';
 import { InteractiveMessage as InteractiveMessageType, InteractiveButton, InteractiveListSection } from '@/types/chat';
 import {
   Dialog,
@@ -37,7 +38,11 @@ export function InteractiveMessageDisplay({
     } else if ((button.type === 'call' || button.type === 'phone') && button.phoneNumber) {
       // 'call' é o tipo canônico da Evolution; 'phone' fica aceito como alias
       // legado de mensagens já persistidas.
-      window.open(`tel:${button.phoneNumber}`, '_self');
+      // A ligação sai pela central (Hello), não pelo aparelho do atendente: com
+      // `tel:` ela saía de um celular pessoal, sem gravação e sem histórico.
+      // Sem número válido o Hello não tem o que discar, então cai no `tel:`.
+      const urlHello = buildHelloChamadaUrl(button.phoneNumber);
+      window.open(urlHello ?? `tel:${button.phoneNumber}`, urlHello ? '_blank' : '_self');
     } else if (button.type === 'reply') {
       onButtonClick?.(button);
     }

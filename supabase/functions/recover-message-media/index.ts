@@ -44,6 +44,7 @@ import {
   requireEnv,
 } from "../_shared/validation.ts";
 import { evoFetch, extractBase64Media } from "../_shared/evolution-send.ts";
+import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 import { persistBase64Media } from "../_shared/evolution-media.ts";
 import type { EvolutionDbClient } from "../_shared/evolution-types.ts";
 
@@ -168,12 +169,18 @@ function buildPorts(req: Request, deps: RecoverDeps): RecoverPorts {
         const evolutionKey = Deno.env.get("EVOLUTION_API_KEY");
         if (!evolutionUrl || !evolutionKey) return null;
         const baseUrl = evolutionUrl.replace(/\/+$/, "");
+        // E20: instancia por caminho + token da conexao, nunca so a global.
+        const instanceToken = await resolveInstanceToken(service, instance);
+        if (!instanceToken) return null;
         const resp = await evoFetch(
           baseUrl,
           evolutionKey,
           `/chat/getBase64FromMediaMessage/${instance}`,
           { message: { key: { id: externalId } }, convertToMp4: false },
           (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
+          undefined,
+          undefined,
+          instanceToken,
         );
         if (!resp.ok) return null;
         const result = await resp.json().catch(() => null);

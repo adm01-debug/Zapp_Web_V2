@@ -13,7 +13,11 @@
  * declara (`manifesto/<versao>.json` no kit): reprova `hash_divergente
  * <arquivo>` quando a cópia não bate com o manifesto daquela versão, e
  * `kit_atrasado <versao do lock> < <versao do kit>` quando o kit já publicou
- * versão mais nova, nomeando os arquivos que mudaram.
+ * versão mais nova, nomeando os arquivos que mudaram. Só entram na conta as
+ * pastas que este sistema recebeu (as do lock, escolhidas no `--pastas` do
+ * vendor-sync): o que o kit publica e o sistema nunca copiou não é acusado.
+ *
+ *   node scripts/check-promo-tarefas.mjs [raiz-do-sistema] --kit <checkout do promo-tarefas>
  *
  * Este arquivo é copiado igual para cada sistema; não depende de nada além do Node.
  */
@@ -99,8 +103,21 @@ export function conferirContraManifesto(raizDoSistema, raizDoKit) {
   const daVersaoDoLock = doManifesto(lock.versao);
   if (!daVersaoDoLock) problemas.push(`manifesto_ausente ${lock.versao}`);
 
+  // Só o que ESTE sistema recebeu: o manifesto publica todas as pastas do kit, e
+  // conferir as que nunca foram copiadas acusaria "apagado na cópia" à toa.
+  // Lock sem pastas registradas (formato antigo) não declara escopo: confere tudo.
+  const recebidas = Object.keys(lock.pastas ?? {});
+  const noEscopo = (origemRel) => recebidas.length === 0 || recebidas.includes(origemRel);
+  // Pasta que o lock diz ter recebido e o manifesto não publica não passa calada.
+  if (daVersaoDoLock) {
+    for (const origemRel of recebidas) {
+      if (!daVersaoDoLock.pastas?.[origemRel]) problemas.push(`pasta_ausente_no_manifesto ${origemRel}`);
+    }
+  }
+
   // A cópia tem de bater com o manifesto da versão que ela mesma declara.
   for (const [origemRel, registro] of Object.entries(daVersaoDoLock?.pastas ?? {})) {
+    if (!noEscopo(origemRel)) continue;
     const pasta = path.join(raizDoSistema, registro.destino);
     const atual = hashDaPasta(pasta);
     for (const [rel, h] of Object.entries(registro.arquivos ?? {})) {
@@ -117,6 +134,7 @@ export function conferirContraManifesto(raizDoSistema, raizDoKit) {
     const atrasados = [];
     const novo = doManifesto(versaoDoKit);
     for (const [origemRel, registro] of Object.entries(novo?.pastas ?? {})) {
+      if (!noEscopo(origemRel)) continue;
       const antigo = daVersaoDoLock?.pastas?.[origemRel]?.arquivos ?? {};
       for (const [rel, h] of Object.entries(registro.arquivos ?? {})) {
         if (antigo[rel] !== h) atrasados.push(`${origemRel}/${rel}`);
@@ -133,7 +151,12 @@ export function conferirContraManifesto(raizDoSistema, raizDoKit) {
 const executadoDireto = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (executadoDireto) {
   const iKit = process.argv.indexOf('--kit');
-  const raizDoKit = iKit === -1 ? null : path.resolve(process.argv[iKit + 1] ?? '.');
+  if (iKit !== -1 && (!process.argv[iKit + 1] || process.argv[iKit + 1].startsWith('--'))) {
+    console.error('check-promo-tarefas: --kit pede o caminho de um checkout do adm01-debug/promo-tarefas.');
+    console.error('uso: node scripts/check-promo-tarefas.mjs [raiz-do-sistema] --kit <checkout do promo-tarefas>');
+    process.exit(2);
+  }
+  const raizDoKit = iKit === -1 ? null : path.resolve(process.argv[iKit + 1]);
   const posicional = process.argv.slice(2).find((a) => !a.startsWith('--') && a !== process.argv[iKit + 1]);
   const raiz = path.resolve(posicional ?? process.cwd());
   const problemas = raizDoKit ? conferirContraManifesto(raiz, raizDoKit) : conferir(raiz);
@@ -141,6 +164,11 @@ if (executadoDireto) {
     console.error('check-promo-tarefas: a cópia vendor do promo-tarefas foi alterada neste repositório.');
     for (const p of problemas) console.error(raizDoKit ? `ERRO ${p}` : `  - ${p}`);
     console.error('Mudança no módulo só por PR em adm01-debug/promo-tarefas + novo vendor-sync.');
+    if (problemas.some((p) => p.startsWith('kit_atrasado'))) {
+      const recebidas = Object.keys(JSON.parse(fs.readFileSync(path.join(raiz, NOME_DO_LOCK), 'utf8')).pastas ?? {});
+      console.error(`kit_atrasado: o kit publicou versão mais nova que a cópia. Para atualizar, no checkout do kit (${raizDoKit}):`);
+      console.error(`  node scripts/vendor-sync.mjs ${raiz}${recebidas.length ? ` --pastas=${recebidas.join(',')}` : ''}`);
+    }
     process.exit(1);
   }
   const lock = JSON.parse(fs.readFileSync(path.join(raiz, NOME_DO_LOCK), 'utf8'));
