@@ -35,6 +35,29 @@ interface HistoryItem {
   analyzed_at?: string | null;
 }
 
+/** IA-069 — do registro salvo para o formato que o painel carrega. */
+export function historyItemToAnalysis(item: HistoryItem): AnalysisData {
+  return {
+    analysisId: item.id,
+    department: item.department,
+    relationshipType: item.relationship_type,
+    summary: item.summary,
+    status: item.status,
+    keyPoints: item.key_points,
+    nextSteps: item.next_steps,
+    sentiment: item.sentiment,
+    sentimentScore: item.sentiment_score ?? undefined,
+    topics: item.topics,
+    urgency: item.urgency ?? undefined,
+    customerSatisfaction: item.customer_satisfaction ?? undefined,
+    agentPerformance: (item.agent_performance as AgentPerformance | null | undefined) ?? null,
+    churnRisk: item.churn_risk ?? undefined,
+    salesOpportunity: item.sales_opportunity ?? undefined,
+  };
+}
+
+export type { HistoryItem };
+
 interface HistoryTabProps {
   analyses: HistoryItem[];
   historyLoading: boolean;
@@ -219,25 +242,7 @@ export function HistoryTab({ analyses, historyLoading, onLoadHistory, messages }
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           className={`cursor-pointer rounded-xl border bg-muted/30 p-3 transition-colors hover:bg-muted/50 ${selecionados.includes(item.id) ? 'border-primary/50 bg-primary/5' : 'border-border/50'}`}
-          onClick={() =>
-            onLoadHistory({
-              analysisId: item.id,
-              department: item.department,
-              relationshipType: item.relationship_type,
-              summary: item.summary,
-              status: item.status,
-              keyPoints: item.key_points,
-              nextSteps: item.next_steps,
-              sentiment: item.sentiment,
-              sentimentScore: item.sentiment_score ?? undefined,
-              topics: item.topics,
-              urgency: item.urgency ?? undefined,
-              customerSatisfaction: item.customer_satisfaction ?? undefined,
-              agentPerformance: (item.agent_performance as AgentPerformance | null | undefined) ?? null,
-              churnRisk: item.churn_risk ?? undefined,
-              salesOpportunity: item.sales_opportunity ?? undefined,
-            })
-          }
+          onClick={() => onLoadHistory(historyItemToAnalysis(item))}
         >
           <div className="mb-2 flex items-center justify-between gap-1">
             <div className="flex min-w-0 items-center gap-1.5">
