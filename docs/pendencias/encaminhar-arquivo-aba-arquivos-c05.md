@@ -43,3 +43,5 @@ Nenhuma registrada.
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO
 <!-- origem 3844 --> - **Falta**: ligar ao diálogo de encaminhar
+<!-- origem 3963 --> - **Estado**: NÃO IMPLEMENTADO
+<!-- origem 3963 --> - **Falta**: ligar ao diálogo de encaminhar

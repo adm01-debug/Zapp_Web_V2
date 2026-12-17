@@ -59,8 +59,10 @@ com 9 casos X062 (travessia, `\`, segmento vazio, URL completa, falha do Storage
 ao provedor, e o documento chegando com URL assinada + nome).
 
 ## Conferencia de 13/12/2026
-
 Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: IMPLEMENTADO
+<!-- origem 4062 --> antes de chamar o provedor. O que faltava não era código, era o bucket é criado em X061
+<!-- origem 4062 -->   `talkx-media/<caminho>` e recusa `..`, `\`, `\0` e segmento vazio é caminho inseguro nunca vira
+<!-- origem 4062 -->   é assinada (300 s); a falha de assinatura **sobe** é nunca se envia a URL crua de um objeto privado.
+<!-- origem 4062 --> **Verificado**: `deno test` em `supabase/functions/talkx-send/index.test.ts` é 69 passaram, 0 falharam,

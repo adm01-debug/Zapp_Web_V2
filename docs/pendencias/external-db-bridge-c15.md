@@ -40,16 +40,13 @@ Nenhuma registrada.
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
 ## Reconcilia??o (13/12/2026)
-
 O card e sobre a **edge function** `supabase/functions/external-db-bridge`
 (allowlist de tabelas), nao sobre `src/lib/externalProxy.ts` ? este ultimo
 **esta em uso** por `services/crm/external-crm.service.ts`,
 `hooks/integrations/useQuarantineMedia.ts`,
 `hooks/integrations/useEvolutionContactProfile.ts` e
 `providers/QuarantineMonitorProvider`, todos via `external-db-proxy`.
-
 Medido hoje para `external-db-bridge`:
-
 - **Zero chamador**: busca por `external-db-bridge` em `src/`, `supabase/functions`
   (fora da propria pasta), `scripts/`, `.github/workflows` e `vercel.json` nao
   acha invocacao; so aparece em `scripts/ci/eslint-baseline.json` e em docs.
@@ -59,13 +56,11 @@ Medido hoje para `external-db-bridge`:
   `schema-catalog.json` deste projeto.
 - `docs/prod-readiness.md:246` e `:648` ja registram a decisao pendente do dono
   ("Remover ou ligar consumidor"), junto das outras 17 edges sem chamador.
-
 **Por que nao mexi**: apagar function em producao e destrutivo e passa pelo
 `supabase/deployment-manifest.json` + workflow (regra 8). Ligar consumidor nao
 faz sentido ? o front ja tem o `external-db-proxy` fazendo o trabalho, e a
 allowlist aponta para tabelas de OUTRO banco. Decisao do dono: apagar (uma vez,
 com o manifesto) ou manter como esta.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3969 --> - **Estado**: PARCIAL
 <!-- origem 3969 --> - **Falta**: remover ou usar
@@ -84,3 +79,6 @@ com o manifesto) ou manter como esta.
 <!-- origem 3982 -->   `src/` e esperada.
 <!-- origem 3982 --> Pendencia encerrada: premissa do card ("sem nenhum chamador" = descartavel) nao se
 <!-- origem 3982 --> sustenta; a bridge fica como API suportada e testada.
+## Reverificacao (13/12/2026)
+`grep` por `external-db-bridge` fora da propria pasta retorna zero chamadores: o front usa `external-db-proxy` (`src/lib/externalProxy.ts:33`), e o proxy nao invoca o bridge.
+**Nao remover sem antes confirmar chamador externo.** A funcao e `service_role` com allowlist de tabelas (`TABLE_ALLOWLIST`) e de RPCs (`RPC_ALLOWLIST`) em `supabase/functions/external-db-bridge/index.ts:6-20`, o que a torna um ponto de acesso plausivel para automacoes externas (n8n/CRM). O card continua aberto apenas pela decisao "remover ou usar": a resposta correta hoje e **manter e declarar como bridge de terceiros**, nao apagar.

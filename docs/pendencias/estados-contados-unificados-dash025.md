@@ -48,3 +48,13 @@ Resolvido pela PR #3774, j? mergeada:
 <main perdedor> `tnnnlkbymytvtqngbbqh` (drift: produção parava em `20261209160000`). Aplicada via MCP e registrada em
 <main perdedor> `supabase_migrations.schema_migrations`. Verificado no `pg_get_functiondef` de
 <main perdedor> `public.dashboard_contact_counts`: `myActive` voltou a exigir `conversation_status = 'open'`.
+## Aplicado em produção (12/12/2026)
+`20261209040000_dash025_myactive_open_restaurar.sql` estava mergeada na `main` e **não aplicada** em
+`tnnnlkbymytvtqngbbqh` (drift: produção parava em `20261209160000`). Aplicada via MCP e registrada em
+`supabase_migrations.schema_migrations`. Verificado no `pg_get_functiondef` de
+`public.dashboard_contact_counts`: `myActive` voltou a exigir `conversation_status = 'open'`.
+<!-- origem 3963 --> - **Estado**: PARCIAL
+<!-- origem 4013 --> - **Estado**: IMPLEMENTADO
+<!-- origem 4013 --> - **Falta**: nada.
+<!-- origem 4013 --> - **Reverificado (12/12/2026) — correção mergeada e viva**: a regressão de 10/12/2026 foi corrigida pela PR **#3774** (merge `0a3b2a7`, branch `claude/fix-dash025-myactive-open-261209-1230`), que criou `supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql`. Conferido em produção via `pg_proc.prosrc`: o `myActive` de `public.dashboard_contact_counts` hoje é `assigned_to = public.get_profile_id_for_user(auth.uid()) AND conversation_status = 'open'` — só conversa aberta. A proteção contra reintrodução existe na `main` em `scripts/ci/dashboard-contact-counts-myactive.unit.mjs` (falha se a última migration que redefine a função não mantiver `= 'open'`).
+<!-- origem 4013 --> - **Verificação byte-a-byte**: última migration que define a função é `20261209040000`; o corpo em produção bate com ela (DASH-013 `pending` pela CTE `fila`, DASH-051 denominador do `slaRate`, trava E33, `deleted_at IS NULL` preservados).
