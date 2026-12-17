@@ -98,6 +98,8 @@ a fábrica sem argumento devolve a raiz (não um `undefined` no lugar do id):
 - `queryKeys.unreadTotal(profileId)` — total do badge "Teams" com o módulo
   fechado (`useTeamUnreadTotal`); separada do inbox de propósito.
 - `queryKeys.messages(conversationId)`
+- `queryKeys.mentions()` — raiz `['team-mentions']`; `queryKeys.mentions(profileId)` é a chave da
+  query de `useTeamMentions` (menções ao próprio perfil, tabela `team_message_mentions`)
 - `queryKeys.readState(conversationId, idsKey)` — estado de leitura das mensagens
   próprias (view `team_message_read_state`); a raiz (sem `idsKey`) é o prefixo
   que a revalidação do realtime usa.
