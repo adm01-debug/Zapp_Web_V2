@@ -38,7 +38,8 @@ interface Props {
   onSelect: (id: string) => void;
   onNewConversation?: () => void;
   currentUserId?: string;
-  canManageDepartments?: boolean;
+  /** Booleano global ou predicado por departamento (TC-005/F47: gestor nomeado). */
+  canManageDepartments?: boolean | ((departmentId: string | null | undefined) => boolean);
   currentUserName?: string;
   loading?: boolean;
 }
@@ -55,6 +56,11 @@ export function TeamConversationList({
 }: Props) {
   const [search, setSearch] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
+  const gerenciaDepartamento = (departmentId: string | null | undefined) =>
+    typeof canManageDepartments === 'function'
+      ? canManageDepartments(departmentId)
+      : canManageDepartments === true;
+
   const [managingDept, setManagingDept] = useState<ActiveDepartment | null>(null);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
 
@@ -255,7 +261,7 @@ export function TeamConversationList({
                     <p className="text-xs text-muted-foreground truncate">
                       {conv.last_message?.content ?? (dept ? dept.name : '')}
                     </p>
-                    {conv.department_id && canManageDepartments && dept && (
+                    {conv.department_id && gerenciaDepartamento(conv.department_id) && dept && (
                       <Button
                         size="icon"
                         variant="ghost"
@@ -280,7 +286,7 @@ export function TeamConversationList({
           onOpenChange={open => { if (!open) setManagingDept(null); }}
           department={managingDept}
           currentUserName={currentUserName ?? ''}
-          isAdmin={!!canManageDepartments}
+          isAdmin={gerenciaDepartamento(managingDept.id)}
         />
       )}
     </div>
