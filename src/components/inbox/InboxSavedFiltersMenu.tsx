@@ -284,6 +284,12 @@ export function InboxSavedFiltersMenu({ current, onApply }: InboxSavedFiltersMen
       >
         <DialogContent
           className="sm:max-w-md"
+          // O diálogo abre de dentro do popover (também Radix). Ao fechar, o Radix do
+          // diálogo devolve o foco no evento `focusin`, adiado; o popover reage no mesmo
+          // `focusin` e se fecha, porque o foco saiu do trigger dele. Devolvemos o foco
+          // aqui mesmo, de forma síncrona, para o popover só ver o próximo foco já
+          // dentro dele — sem isso, fechar o diálogo (Escape ou "Cancelar") também
+          // fechava o menu.
           onCloseAutoFocus={(event) => {
             // Devolve o foco ao botão do popover que abriu o diálogo (ver openerRef).
             event.preventDefault();
