@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { ChevronRight, Search, Heart, Scissors, Sparkles, RefreshCw } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useChatMessageNavigation } from '@/components/inbox/chat/chatMessageNavigation';
 import type { LiveSuggestion } from '@/hooks/copilot/useLiveSuggestions';
 
 // ─── Tone chips (CV-049) ──────────────────────────────────────
@@ -57,9 +58,11 @@ interface SuggestionCardProps {
   tone: LiveTone | null;
   onUse: (text: string) => void;
   onUseSplit?: (parts: string[]) => void;
+  /** CV-040: abre na conversa a mensagem que gerou a justificativa (`sources[].msg_id`). */
+  onGoToMessage?: (messageId: string) => void;
 }
 
-function SuggestionCard({ suggestion, tone: _tone, onUse, onUseSplit }: SuggestionCardProps) {
+function SuggestionCard({ suggestion, tone: _tone, onUse, onUseSplit, onGoToMessage }: SuggestionCardProps) {
   const [showSources, setShowSources] = useState(false);
   const [showSplit, setShowSplit] = useState(false);
   const meta = PATH_META[suggestion.path] ?? PATH_META.avancar;
@@ -146,6 +149,16 @@ function SuggestionCard({ suggestion, tone: _tone, onUse, onUseSplit }: Suggesti
                 <span className="shrink-0 font-bold text-primary">{s.letter}</span>
               )}
               <span className="text-muted-foreground line-clamp-2">{s.text}</span>
+              {s.msg_id && onGoToMessage && (
+                <button
+                  type="button"
+                  onClick={() => onGoToMessage(s.msg_id!)}
+                  className="ml-auto shrink-0 text-[10px] font-medium text-primary hover:underline"
+                  title="Ver a mensagem que gerou esta justificativa"
+                >
+                  ver
+                </button>
+              )}
             </div>
           ))}
         </div>
@@ -168,6 +181,8 @@ export function LiveSuggestions({
   className,
 }: LiveSuggestionsProps) {
   const [activeTone, setActiveTone] = useState<LiveTone | null>(null);
+  // Mesma ponte do "Ver na conversa" da aba Arquivos: troca para o Chat e rola até a mensagem.
+  const navegacao = useChatMessageNavigation();
 
   return (
     <div className={cn('space-y-3', className)}>
@@ -218,6 +233,7 @@ export function LiveSuggestions({
           tone={activeTone}
           onUse={onUse}
           onUseSplit={onUseSplit}
+          onGoToMessage={navegacao?.openMessage}
         />
       ))}
 
