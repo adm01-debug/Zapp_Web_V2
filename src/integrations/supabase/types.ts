@@ -2703,6 +2703,8 @@ export type Database = {
           contact_id: string
           content: string
           created_at: string
+          deleted_at: string | null
+          deleted_by: string | null
           due_date: string | null
           id: string
           is_done: boolean
@@ -2718,6 +2720,8 @@ export type Database = {
           contact_id: string
           content: string
           created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
           due_date?: string | null
           id?: string
           is_done?: boolean
@@ -2733,6 +2737,8 @@ export type Database = {
           contact_id?: string
           content?: string
           created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
           due_date?: string | null
           id?: string
           is_done?: boolean
@@ -5739,6 +5745,8 @@ export type Database = {
           content_sha256: string | null
           created_at: string | null
           created_by: string | null
+          deleted_at: string | null
+          deleted_by: string | null
           embedding_status: string | null
           id: string
           is_published: boolean | null
@@ -5755,6 +5763,8 @@ export type Database = {
           content_sha256?: string | null
           created_at?: string | null
           created_by?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           embedding_status?: string | null
           id?: string
           is_published?: boolean | null
@@ -5771,6 +5781,8 @@ export type Database = {
           content_sha256?: string | null
           created_at?: string | null
           created_by?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           embedding_status?: string | null
           id?: string
           is_published?: boolean | null
@@ -5839,6 +5851,8 @@ export type Database = {
         Row: {
           article_id: string | null
           created_at: string | null
+          deleted_at: string | null
+          deleted_by: string | null
           extracted_text: string | null
           file_name: string
           file_size: number | null
@@ -5850,6 +5864,8 @@ export type Database = {
         Insert: {
           article_id?: string | null
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           extracted_text?: string | null
           file_name: string
           file_size?: number | null
@@ -5861,6 +5877,8 @@ export type Database = {
         Update: {
           article_id?: string | null
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           extracted_text?: string | null
           file_name?: string
           file_size?: number | null
@@ -12589,6 +12607,9 @@ export type Database = {
           qr_code: string | null
           reconnect_interval_seconds: number
           reconnect_max_attempts: number
+          removed_at: string | null
+          removed_by: string | null
+          removed_reason: string | null
           retry_count: number | null
           status: string | null
           updated_at: string
@@ -12616,6 +12637,9 @@ export type Database = {
           qr_code?: string | null
           reconnect_interval_seconds?: number
           reconnect_max_attempts?: number
+          removed_at?: string | null
+          removed_by?: string | null
+          removed_reason?: string | null
           retry_count?: number | null
           status?: string | null
           updated_at?: string
@@ -12643,6 +12667,9 @@ export type Database = {
           qr_code?: string | null
           reconnect_interval_seconds?: number
           reconnect_max_attempts?: number
+          removed_at?: string | null
+          removed_by?: string | null
+          removed_reason?: string | null
           retry_count?: number | null
           status?: string | null
           updated_at?: string
