@@ -132,6 +132,12 @@ verify_jwt = false
 # Autenticacao interna: Bearer ZAPP_INTEGRATION_API_KEY / chave zk_live_ por
 # cliente / x-cron-secret. Nenhuma aceita JWT de usuario, entao verify_jwt=false
 # e a funcao responde 401 fail-closed antes de tocar no banco.
+# L-04: tick do motor de fluxos do Chatbot (retoma execucao pausada em Aguardar).
+# O cron `chatbot-engine-resume` manda x-cron-secret do Vault (`get_chatbot_engine_cron_secret`),
+# nao um JWT; a guarda interna tambem aceita usuario autenticado.
+[functions.chatbot-engine]
+verify_jwt = false
+
 [functions.integration-messages]
 verify_jwt = false
 

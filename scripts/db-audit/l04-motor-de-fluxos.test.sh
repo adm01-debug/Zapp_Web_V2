@@ -84,6 +84,12 @@ GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
+-- Em producao o pgcrypto mora no schema `extensions` (padrao do Supabase) e a migration chama
+-- `extensions.gen_random_bytes`; sem este stub o replay local acusaria erro que producao nao tem.
+CREATE SCHEMA IF NOT EXISTS extensions;
+CREATE FUNCTION extensions.gen_random_bytes(p_len integer) RETURNS bytea
+  LANGUAGE sql AS $fn$ SELECT public.gen_random_bytes(p_len) $fn$;
+
 -- Stub do pg_cron: guarda nome/expressao/comando de cada job. Sem UNIQUE em jobname, como o
 -- pg_cron real: e justamente por isso que agendar duas vezes cria dois jobs.
 CREATE SCHEMA cron;

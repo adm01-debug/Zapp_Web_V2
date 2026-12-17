@@ -61,7 +61,9 @@ while [[ $# -gt 0 ]]; do
   esac
   shift 2>/dev/null || shift
 done
-if printf '%s' "$query" | grep -qi "DROP ROLE"; then
+# Registra toda query que o shim manda ao cluster: os testes conferem tanto o
+# DROP ROLE do cleanup quanto a criacao das fixtures de role no `run`.
+if [[ -n "$query" ]]; then
   printf '%s\n' "$query" >> "$TMPDIR_TEST_LOG/psql.log"
 fi
 if printf '%s' "$query" | grep -qi "rolname"; then
@@ -119,32 +121,23 @@ fi
   || fail "rm: nao removeu arquivo de estado .db"
 
 # ── 5b. docker rm de container CRIADO FORA do shim (SKIP_DOCKER_SHIM=1) ───────
-# Esses contratos criam `anon`/`authenticated`/`service_role` no catalogo do
-# cluster compartilhado e o init nao as remove. O `rm` e o unico ponto em que
-# ninguem mais as usa, entao o shim libera as tres -- MAS so quando nao ha
-# container do shim vivo: enquanto houver um, as roles sao dele e derruba-las
-# quebra o passo em curso (step "Provar bloqueio de login por cidade", cuja
-# mutacao sobe um segundo container -> `role "anon" already exists`).
+# E47: esses contratos criam `anon`/`authenticated`/`service_role` de fixture no
+# init, e role vive no catalogo do cluster compartilhado -- nao no container. O rm
+# do dono e o unico ponto em que ninguem mais usa as roles, entao o shim desfaz o
+# efeito global antes de delegar. Sem isso o proximo `CREATE ROLE anon` morre com
+# `role "anon" already exists` (run 49680710644).
 >"$TMPDIR_TEST/psql.log"
->"$TMPDIR_TEST/docker.log"
 "$SHIM" rm -f real_skip_container \
   && ok "rm sem estado: sai com 0" \
   || fail "rm sem estado: saiu com erro"
+for role in anon authenticated service_role; do
+  grep -q "DROP ROLE IF EXISTS \"$role\"" "$TMPDIR_TEST/psql.log" \
+    && ok "rm sem estado: remove a role de fixture $role" \
+    || fail "rm sem estado: nao removeu a role de fixture $role"
+done
 grep -q "rm -f real_skip_container" "$TMPDIR_TEST/docker.log" \
   && ok "rm sem estado: delega o rm ao DOCKER_REAL" \
   || fail "rm sem estado: nao delegou o rm"
-grep -q 'DROP ROLE IF EXISTS "anon"' "$TMPDIR_TEST/psql.log" \
-  && ok "rm sem estado com shim vazio: libera as fixtures do cluster" \
-  || fail "rm sem estado com shim vazio: nao liberou as fixtures"
-
-# Com um container do shim vivo as roles pertencem a ele: nada de DROP.
-"$SHIM" run --name shim_vivo postgres:17-alpine >/dev/null
->"$TMPDIR_TEST/psql.log"
-"$SHIM" rm -f real_skip_container >/dev/null 2>&1 || true
-[[ ! -s "$TMPDIR_TEST/psql.log" ]] \
-  && ok "rm sem estado com container do shim vivo: nao mexe em roles" \
-  || fail "rm sem estado com container do shim vivo: mexeu em roles"
-"$SHIM" rm -f shim_vivo >/dev/null 2>&1 || true
 
 # Container que nao existe: nada a limpar, e o rm ainda vai ao real.
 >"$TMPDIR_TEST/psql.log"
@@ -152,6 +145,15 @@ grep -q 'DROP ROLE IF EXISTS "anon"' "$TMPDIR_TEST/psql.log" \
 [[ ! -s "$TMPDIR_TEST/psql.log" ]] \
   && ok "rm de container inexistente: nao mexe em roles" \
   || fail "rm de container inexistente: mexeu em roles"
+
+# Container apenas parado (container kill, nao removido) com `rm -f`: o dono
+# remove o container, entao a limpeza das roles ali e o caso esperado -- o que
+# nao pode acontecer e `docker kill` sozinho (teste abaixo).
+>"$TMPDIR_TEST/psql.log"
+"$SHIM" rm -f killed_container 2>/dev/null || true
+grep -q 'DROP ROLE IF EXISTS "anon"' "$TMPDIR_TEST/psql.log" \
+  && ok "rm -f de container existente: limpa as roles (o container sai do cluster)" \
+  || fail "rm -f de container existente: nao limpou as roles"
 
 # `docker rm` sem -f num container rodando nao remove nada: as roles ficam.
 >"$TMPDIR_TEST/psql.log"
@@ -189,6 +191,22 @@ if [[ -s "$TMPDIR_TEST/docker.log" ]]; then
 else
   ok "tag: nao chamou DOCKER_REAL"
 fi
+
+# ── 8b. run garante as roles de fixture antes do snapshot ────────────────────
+# E47: roles sao do CLUSTER, nao do banco. Se outro contrato ja criou `anon`
+# (ou o SKIP_DOCKER_SHIM=1 de uma rodada anterior), o `CREATE ROLE anon` do
+# pre.sql morre com `role "anon" already exists` (run 49884748443, job
+# 153729555916, passo "Provar guard canonico de gamificacao"). O shim cria as
+# tres antes de fotografar os roles, entao o CREATE ROLE dos contratos e no-op
+# e elas ficam fora do que o cleanup derruba.
+>"$TMPDIR_TEST/psql.log"
+"$SHIM" run --name run-garante-fixture postgres:17-alpine >/dev/null 2>&1 || true
+for role in anon authenticated service_role; do
+  grep -q "rolname = '$role'" "$TMPDIR_TEST/psql.log" \
+    && ok "run: garante fixture '$role' antes do snapshot" \
+    || fail "run: nao garantiu a fixture '$role' (CREATE ROLE anon do pre.sql quebraria)"
+done
+"$SHIM" rm -f run-garante-fixture >/dev/null 2>&1 || true
 
 # ── 9. docker image inspect → exit 0 ──────────────────────────────────────────
 "$SHIM" image inspect postgres:17-alpine \
