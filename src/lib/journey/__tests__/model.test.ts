@@ -3,6 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 import {
   CATEGORY_META,
   KIND_TO_CATEGORY,
+  NOTE_CATEGORY_TO_JOURNEY,
   TYPE_FILTER_OPTIONS,
   formatDayLabel,
   safeEventText,
