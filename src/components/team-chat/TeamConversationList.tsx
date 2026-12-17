@@ -5,8 +5,9 @@ import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import { TeamConversation } from '@/hooks/team-chat/teamChatTypes';
+import { TeamConversation, TeamMember } from '@/hooks/team-chat/teamChatTypes';
 import { useActiveDepartments, ActiveDepartment } from '@/hooks/team-chat/useActiveDepartments';
+import { useAgentPresenceMap, type PresenceStatus } from '@/hooks/crm/useAgentPresence';
 import { DepartmentManagementDialog } from './DepartmentManagementDialog';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -19,6 +20,26 @@ const SKELETON_WIDTHS = [
   { name: 91, msg: 80 }, { name: 65, msg: 48 }, { name: 78, msg: 65 },
   { name: 88, msg: 73 },
 ];
+
+/** F73/TC66 — rótulo acessível da bolinha de presença. */
+const PRESENCA_LABEL: Record<PresenceStatus, string> = {
+  online: 'Online',
+  away: 'Ausente',
+  offline: 'Offline',
+};
+
+/**
+ * F73/TC66 — em conversa direta a bolinha é do outro participante. Compara
+ * por auth id (TeamConversationList) e por profile id (TeamChatPanel).
+ */
+function presenceDoOutro(conv: TeamConversation, currentUserId?: string): string | null {
+  if (conv.type !== 'direct' || !currentUserId || !conv.members?.length) return null;
+  const ehEu = (m: TeamMember) =>
+    m.profile_id === currentUserId || m.profile?.id === currentUserId || m.profile?.user_id === currentUserId;
+  if (!conv.members.some(ehEu)) return null;
+  const outro = conv.members.find((m) => !ehEu(m));
+  return outro?.profile?.user_id ?? null;
+}
 
 type FilterType = 'all' | 'direct' | 'group' | 'department' | 'archived';
 
@@ -57,6 +78,7 @@ export function TeamConversationList({
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
 
   const { data: departments = [] } = useActiveDepartments(activeFilter === 'department' || !!managingDept);
+  const presenceMap = useAgentPresenceMap();
 
   const filtered = (() => {
     let result = conversations;
@@ -172,6 +194,9 @@ export function TeamConversationList({
             const dept = conv.department_id
               ? departments.find(d => d.id === conv.department_id)
               : undefined;
+            const outroUserId = presenceDoOutro(conv, currentUserId);
+            const presenca = outroUserId ? presenceMap[outroUserId] : undefined;
+            const presencaVisivel = presenca === 'online' || presenca === 'away';
 
             return (
               <div
@@ -204,6 +229,19 @@ export function TeamConversationList({
                       }
                     </AvatarFallback>
                   </Avatar>
+                  {presencaVisivel && (
+                    <span className="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
+                      <span
+                        data-testid="presence-dot"
+                        aria-hidden="true"
+                        className={cn(
+                          'h-2.5 w-2.5 rounded-full ring-2 ring-background',
+                          presenca === 'online' ? 'bg-success' : 'bg-warning',
+                        )}
+                      />
+                      <span className="sr-only">{PRESENCA_LABEL[presenca]}</span>
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex-1 min-w-0">
