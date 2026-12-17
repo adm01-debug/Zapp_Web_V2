@@ -101,3 +101,7 @@ O item está fechado também em produção.
 <!-- origem 4080 --> ## Reverificação 12/12/2026
 <!-- origem 4080 --> - Implementação aberta: PR #3846 (`feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47)`) — autocomplete de membros + `notify_team_mentions`. Ainda não mergeada (fila).
 <!-- origem 4080 --> - Continua **PARCIAL** até a #3846 entrar. Não reimplementar.
+<main perdedor> - **Estado**: IMPLEMENTADO
+<main perdedor> ## Reverificação 12/12/2026
+<main perdedor> - Implementação aberta: PR #3846 (`feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47)`) — autocomplete de membros + `notify_team_mentions`. Ainda não mergeada (fila).
+<main perdedor> - Continua **PARCIAL** até a #3846 entrar. Não reimplementar.
