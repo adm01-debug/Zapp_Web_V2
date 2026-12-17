@@ -13,7 +13,7 @@ import { queryKeys } from './queryKeys';
  */
 export function useDepartmentManagers(departmentId: string | null | undefined) {
   return useQuery({
-    queryKey: queryKeys.departments.managers(departmentId),
+    queryKey: queryKeys.departments.managers(departmentId ?? ''),
     enabled: !!departmentId,
     queryFn: async () => {
       const { data, error } = await supabase

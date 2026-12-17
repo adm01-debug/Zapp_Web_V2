@@ -1,5 +1,5 @@
-import { useQueries } from '@tanstack/react-query';
-import { useMemo } from 'react';
+import { useQueries, useQueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useMemo, useContext } from 'react';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useCRMAdminAccess } from '@/hooks/crm/useCRMAdminAccess';
 import { supabase } from '@/integrations/supabase/client';
@@ -21,6 +21,10 @@ export function useDepartmentManagerAccess(
 ): { canManage: (departmentId: string | null | undefined) => boolean; isPending: boolean } {
   const { user } = useAuth();
   const isAdmin = useCRMAdminAccess();
+  // Sem provider de cache, consultar departamento derrubaria a tela inteira por um
+  // enfeite de botao: o gestor simplesmente nao aparece (admin global continua pela prop).
+  // `useQueryClient` lança sem provider; o contexto do provider devolve undefined.
+  const cache = useContext(QueryClientProvider);
   const ids = useMemo(
     () => Array.from(new Set(departmentIds.filter((id): id is string => !!id))),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -38,7 +42,7 @@ export function useDepartmentManagerAccess(
         });
         return !error && data === true;
       },
-      enabled: !!user,
+      enabled: !!user && !!cache,
       staleTime: 5 * 60 * 1000,
     })),
   });
