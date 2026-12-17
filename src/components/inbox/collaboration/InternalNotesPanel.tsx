@@ -36,6 +36,7 @@ export function InternalNotesPanel({ contactId }: { contactId: string }) {
         .from('contact_notes')
         .select(`id, content, created_at, author:author_id (id, name, avatar_url)`)
         .eq('contact_id', contactId)
+        .is('deleted_at', null) // Audit ZAPP-18: nota arquivada sai do painel
         .order('created_at', { ascending: false })
         .limit(50);
       if (error) throw error;
