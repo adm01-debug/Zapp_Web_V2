@@ -129,7 +129,9 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
             body: {
               ...(serverPeriod
                 ? {
-                  periodStart: getPeriodCutoff(analysisPeriod)?.toISOString(),
+                  ...(getPeriodCutoff(analysisPeriod)
+                    ? { periodStart: getPeriodCutoff(analysisPeriod)!.toISOString() }
+                    : {}),
                   periodMode: analysisPeriod === 'all'
                     || analysisPeriod === 'last_interaction'
                     || analysisPeriod === 'custom'
