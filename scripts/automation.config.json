@@ -11450,6 +11450,14 @@
         "node",
         "--test",
         "scripts/ci/bot-pausa-humano.unit.mjs"
+      "id": "legacy-f2a987901277a416",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ct086-lixeira-contatos.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/ct086-lixeira-contatos.test.sh"
       ],
       "triggers": [
         "manual"
@@ -11511,6 +11519,7 @@
         "manual"
       ],
       "reason": "Prova a RPC departamento_reconstruivel contra Postgres descartavel (exige Docker, fora da CI). Acompanha a migration supabase/migrations/20261214090000_rpc_departamento_reconstruivel.sql."
+      "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
