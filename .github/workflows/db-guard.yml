@@ -1516,6 +1516,14 @@ jobs:
           TALKX_SETTINGS_RLS_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-settings-rls.test.sh
+      # SEC-SAIDAS_DE_INFORMACAO-15: playbooks e number_reputation tinham SELECT
+      # USING (true) para authenticated — qualquer usuário autenticado lia a
+      # tabela inteira, embora a escrita já fosse só de admin/supervisor.
+      - name: Provar que playbooks e number_reputation só são lidos por admin/supervisor (SEC-15)
+        env:
+          SEC15_RLS_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sec15-playbooks-reputation-rls.test.sh
 
       # N-126b (fonte X083, parte 2 de 2 · a migration N-126a veio no cartao anterior): as
       # colunas channel/icon/interactive/media_*/archived_at de public.talkx_templates
