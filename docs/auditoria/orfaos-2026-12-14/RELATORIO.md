@@ -23,69 +23,35 @@
 |---|---:|---|
 | Feature perdida — feita e nunca ligada | 2 | Ligar de ponta a ponta — **feito nesta rodada** |
 | ↳ mais 1 rota registrada sem nenhum link (nao conta como orfao: o roteador a importa) | 1 | Ganhou entrada na interface — **feito nesta rodada** |
-| Duplicata — existe versao viva fazendo o mesmo | 47 | So relatorio. Nao apagar sem ler a versao viva |
-| Morto — sem proposito atual | 50 | So relatorio. Candidato a limpeza futura |
-| **Morto, mantido por decisao registrada** | **7** | **Nao apagar.** A variante orfa foi avaliada e recusada por um motivo escrito no C16 |
+| Duplicata — existe versao viva fazendo o mesmo | 50 | So relatorio. Nao apagar sem ler a versao viva |
+| Morto — sem proposito atual | 54 | So relatorio. Candidato a limpeza futura |
 | Intencional — tipo, mock, utilitario de teste | 20 | Nada. Existe de proposito |
 | Em PR aberta de outro agente | 5 | Nao tocar. Ja ha PR aberta nesses arquivos |
 | **Total** | **131** | |
 
-### Reconferencia de 23/12/2026 — categoria `C-MANTIDO`
-
-Sete arquivos sairam de B e C para `C-MANTIDO` depois da reconferencia do dono contra `docs/pendencias/ca-digo-morto-de-ui-c16.md`: para eles ja existe decisao registrada de **manter sem ligar**, com motivo escrito. "Tem versao viva" nao significa "a orfa pode sair" — a orfa e a variante que foi avaliada e recusada.
-
-| Arquivo | De | Motivo registrado no C16 |
-|---|:--:|---|
-| `src/components/effects/ParallaxContainer.tsx` | C | efeitos decorativos; nenhuma tela operacional pede parallax |
-| `src/components/effects/ScrollEffects.tsx` | C | idem |
-| `src/hooks/ui/useParallax.ts` | C | utilidade publica com teste proprio |
-| `src/hooks/ui/usePrefetchOnHover.ts` | C | desligado de proposito: `layout/__tests__/SidebarNavItem.prefetch.test.tsx` prova que o menu nao deve disparar `prefetchQuery` |
-| `src/hooks/chat/useMessageStatus.ts` | B | ligar criaria segunda fonte para o mesmo estado; a bolha ja desenha por `MessageStatusIcon` (`MessageBubble.tsx:396`) |
-| `src/hooks/team-chat/useTeamPresence.ts` | B | presenca ja entregue por `useAgentPresenceMap` (`hooks/crm/useAgentPresence.ts:191`) |
-| `src/components/inbox/AIToolsPopover.tsx` | B | duplicado ponta a ponta pelo `AiTab` |
-
-A mesma reconferencia confirmou a classificacao **C** de `src/components/dashboard/MetricComponents.tsx`, que o C16 dava como falso positivo: medido em `origin/main`, `grep -rn "MetricComponents" src` e `grep -rn "from '@/components/dashboard/metrics'" src` devolvem **0 importadores**, entao a ilha `MetricComponents.tsx` + `dashboard/metrics/*` so importa a si mesma.
-
-### Reconferencia de 23/12/2026 — re-scan na main e os 8 arquivos novos
-
-Re-scan em `origin/main` no commit `8da90c0024`: **136 orfaos** de 2.177 arquivos de produto (4.527 em `src/`, 2.045 alcancaveis). O numero muda porque a `main` ganhou 114 arquivos em nove dias, nao porque algo regrediu:
-
-```
-SAIRAM (3):   src/hooks/auth/useSecureProfile.ts             <- item A, LIGADO
-              src/components/inbox/chat/dialogKeys.ts         <- estava em PR aberta, ligado
-              src/components/talkx/help/recordTalkXHelpView.ts
-ENTRARAM (8): 7 de vendor/promo-tarefas + hooks/integrations/useMultiplixDraftAutosave.ts
-131 - 3 + 8 = 136
-```
-
-Os 8 que entraram estao classificados neste CSV: **1 B** e **7 D**, nenhum A.
-
-- `hooks/integrations/useMultiplixDraftAutosave.ts` — **B**. A tela viva ja faz o autosave inline: `MultiplixView.tsx:201` declara `autosaveEstado` com `'ocioso' | 'salvando' | 'salvo' | 'erro'` e `:202` o `autosaveEm`; o hook orfao usa `'idle' | 'saving' | 'saved' | 'error'` (linha 30). Ligar criaria segunda fonte para o mesmo estado. O ponto de ligacao esta em tres PRs abertas (#4433, #4447 e #4401 tocam `MultiplixView.tsx`).
-- Os outros 7 sao a ilha do **modulo vendorizado `promo-tarefas`** — **D**. Os proprios cabecalhos dizem o que sao: "a fonte que qualquer sistema fora do Zapp registra para ligar o modulo ao proprio banco", "a vitrine para o sistema que adota o modulo ver as pecas juntas" e "dados de DEMONSTRACAO". O ponto de entrada da ilha, `vendor/promo-tarefas/index.ts`, ja estava na lista como em PR aberta (#3869).
-
 ## 2. Por area
 
-| Area | Itens | A | B | C | C-MANT | D | Em PR |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Barris index.ts de hooks (sem consumidor) | 24 |  |  | 24 |  |  |  |
-| Infra de front (hooks de sistema/UI) | 18 |  | 12 | 3 | 2 | 1 |  |
-| Inbox e conversas | 14 | 1 | 10 | 1 | 2 |  |  |
-| Tarefas (vendor promo-tarefas) | 11 |  | 1 | 6 |  | 3 | 1 |
-| Performance e efeitos | 10 |  | 4 | 3 | 2 | 1 |  |
-| Teste e mocks | 9 |  |  |  |  | 9 |  |
-| Dashboard e widgets | 8 |  | 3 | 3 |  | 1 | 1 |
-| Bibliotecas e utilitarios | 8 |  | 2 | 3 |  | 3 |  |
-| Copiloto e IA | 6 |  | 4 | 2 |  |  |  |
-| Design system (ui/) | 5 |  | 3 | 2 |  |  |  |
-| Analytics | 3 |  | 2 |  |  | 1 |  |
-| CRM | 3 |  | 1 | 1 |  | 1 |  |
-| Configuracoes e perfil | 2 | 1 | 1 |  |  |  |  |
-| Talk X | 2 |  |  |  |  |  | 2 |
-| Casca do app (raiz de components/) | 2 |  | 2 |  |  |  |  |
-| Chat interno da equipe | 2 |  |  | 1 | 1 |  |  |
-| Servicos e integracoes | 2 |  | 1 | 1 |  |  |  |
-| Chamadas e voz | 1 |  |  |  |  |  | 1 |
-| Contatos e segmentos | 1 |  | 1 |  |  |  |  |
+| Area | Itens | A | B | C | D | Em PR |
+|---|---:|---:|---:|---:|---:|---:|
+| Barris index.ts de hooks (sem consumidor) | 24 |  |  | 24 |  |  |
+| Infra de front (hooks de sistema/UI) | 18 |  | 12 | 5 | 1 |  |
+| Inbox e conversas | 14 | 1 | 12 | 1 |  |  |
+| Tarefas (vendor promo-tarefas) | 11 |  | 1 | 6 | 3 | 1 |
+| Performance e efeitos | 10 |  | 4 | 5 | 1 |  |
+| Teste e mocks | 9 |  |  |  | 9 |  |
+| Bibliotecas e utilitarios | 8 |  | 2 | 3 | 3 |  |
+| Dashboard e widgets | 8 |  | 3 | 3 | 1 | 1 |
+| Copiloto e IA | 6 |  | 4 | 2 |  |  |
+| Design system (ui/) | 5 |  | 3 | 2 |  |  |
+| Analytics | 3 |  | 2 |  | 1 |  |
+| CRM | 3 |  | 1 | 1 | 1 |  |
+| Servicos e integracoes | 2 |  | 1 | 1 |  |  |
+| Configuracoes e perfil | 2 | 1 | 1 |  |  |  |
+| Casca do app (raiz de components/) | 2 |  | 2 |  |  |  |
+| Chat interno da equipe | 2 |  | 1 | 1 |  |  |
+| Talk X | 2 |  |  |  |  | 2 |
+| Contatos e segmentos | 1 |  | 1 |  |  |  |
+| Chamadas e voz | 1 |  |  |  |  | 1 |
 
 O maior bloco unico nao e feature nenhuma: sao **24 arquivos `src/hooks/<area>/index.ts`** — barris de re-export que ninguem importa. Cada um existe para ser o "ponto de entrada" da sua pasta, mas o codigo vivo importa sempre o hook direto. Re-export em barril nao conta como uso nesta medicao, e por isso eles aparecem.
 

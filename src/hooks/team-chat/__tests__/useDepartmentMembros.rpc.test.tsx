@@ -12,7 +12,7 @@ import { TestQueryWrapper } from '@/test/mocks/queryClient';
  * `department_invitations` é `is_admin` (supervisor não revogava convite nenhum). Sem
  * validação, ainda dava para tirar a si mesmo e para "remover" quem estava em outro
  * departamento. As RPCs canônicas (`add_department_member`, `remove_department_member`,
- * `delete_department_invite`) são SECURITY DEFINER, aceitam admin ou supervisor, recusam
+ * `revoke_department_invite`) são SECURITY DEFINER, aceitam admin ou supervisor, recusam
  * esses casos e gravam os verbos canônicos de auditoria.
  */
 const f = vi.hoisted(() => ({
@@ -83,13 +83,13 @@ describe('membros e convites de departamento — pelas RPCs canônicas', () => {
     expect(f.tabelas).toEqual([]);
   });
 
-  it('revogar convite chama delete_department_invite, sem DELETE direto na tabela', async () => {
+  it('revogar convite chama revoke_department_invite, sem DELETE direto na tabela', async () => {
     const { result } = renderHook(() => useDeleteDepartmentInvite('dep-1'), { wrapper: TestQueryWrapper });
     await act(async () => {
       await result.current.mutateAsync({ inviteId: 'inv-1', actorName: 'Dona' });
     });
 
-    expect(f.rpcs).toEqual([{ nome: 'delete_department_invite', args: { p_invite_id: 'inv-1' } }]);
+    expect(f.rpcs).toEqual([{ nome: 'revoke_department_invite', args: { p_invite_id: 'inv-1' } }]);
     expect(f.tabelas).toEqual([]);
   });
 
