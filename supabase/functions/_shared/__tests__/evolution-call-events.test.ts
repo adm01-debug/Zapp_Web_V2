@@ -16,6 +16,7 @@ import {
   direcaoDaChamada,
   deveNotificarChamada,
   instanteDaChamada,
+  motivoDoFimDaChamada,
   normalizeEvolutionCallStatus,
 } from "../notification-events.ts";
 import type { EvolutionDbClient } from "../evolution-types.ts";
@@ -128,4 +129,12 @@ Deno.test("T25 mapeamento completo dos status exigidos pelo plano", () => {
   assertEquals(normalizeEvolutionCallStatus("reject"), "missed");
   assertEquals(normalizeEvolutionCallStatus("timeout"), "missed");
   assertEquals(normalizeEvolutionCallStatus("terminate"), "ended");
+});
+
+Deno.test('T25 E052: reject e timeout viram motivos distintos de fim', () => {
+  assertEquals(motivoDoFimDaChamada('reject'), 'declined');
+  assertEquals(motivoDoFimDaChamada('Reject'), 'declined');
+  assertEquals(motivoDoFimDaChamada('timeout'), 'no_answer');
+  assertEquals(motivoDoFimDaChamada('terminate'), null);
+  assertEquals(motivoDoFimDaChamada(null), null);
 });
