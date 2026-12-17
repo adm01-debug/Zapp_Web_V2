@@ -8,7 +8,9 @@
     "scripts/graphify-local.unit.mjs",
     "scripts/db-audit/talkx-kit-usage.test.mjs",
     "scripts/inventario/gerar-repo.unit.mjs",
-    "scripts/ci/promo-tarefas-vendor.unit.mjs"
+    "scripts/ci/promo-tarefas-vendor.unit.mjs",
+    "scripts/ci/a11y-focus-outline-ratchet.unit.mjs",
+    "scripts/ci/required-checks-coerencia.unit.mjs"
   ],
   "motor": [
     "sh",
@@ -11522,6 +11524,59 @@
         "manual"
       ],
       "reason": "Prova a RPC departamento_reconstruivel contra Postgres descartavel (exige Docker, fora da CI). Acompanha a migration supabase/migrations/20261214090000_rpc_departamento_reconstruivel.sql."
+    },
+    {
+      "id": "l11-a11y-focus-outline-ratchet",
+      "kind": "test",
+      "files": [
+        "scripts/ci/a11y-focus-outline-ratchet.mjs",
+        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "PR",
+        "pushmain"
+      ],
+      "reason": "Guard L11 do foco visivel: elemento interativo com outline-none sem focus-visible/focus. Baseline e ratchet; unit cobre o guard. Sem passo proprio no ci.yml hoje, roda por execucao manual ou pelo runner de scripts."
+    },
+    {
+      "id": "required-checks-coerencia",
+      "kind": "test",
+      "files": [
+        "scripts/ci/required-checks-coerencia.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/required-checks-coerencia.unit.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "PR",
+        "pushmain"
+      ],
+      "reason": "Impede divergencia entre os checks obrigatorios da main e os workflows que os publicam (incidente de 13/12/2026 com o replay de migrations). Roda no glob scripts/ci/*.unit.mjs do CI/CD Pipeline."
+    },
+    {
+      "id": "reconciliar-ledger",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/reconciliar-ledger.mjs",
+        "scripts/qa/reconciliar-ledger.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Reconcilia docs/pendencias com o codigo de hoje, marcando item resolvido. Uso manual/nightly; nao bloqueia PR. O dispatcher nao executa esta operacao.",
+      "manual": [
+        "node",
+        "--test",
+        "scripts/qa/reconciliar-ledger.unit.mjs"
+      ]
     }
   ],
   "ci": [
