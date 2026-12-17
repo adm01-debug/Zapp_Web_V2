@@ -8,6 +8,13 @@
  * foi editado, criado ou apagado. Mudança no módulo só entra por PR em
  * adm01-debug/promo-tarefas e chega aqui por um novo `vendor-sync`.
  *
+ * Com `--kit <raiz do promo-tarefas>` a conferência deixa de ser contra o
+ * próprio lock e passa a ser contra o manifesto publicado da versão que o lock
+ * declara (`manifesto/<versao>.json` no kit): reprova `hash_divergente
+ * <arquivo>` quando a cópia não bate com o manifesto daquela versão, e
+ * `kit_atrasado <versao do lock> < <versao do kit>` quando o kit já publicou
+ * versão mais nova, nomeando os arquivos que mudaram.
+ *
  * Este arquivo é copiado igual para cada sistema; não depende de nada além do Node.
  */
 import crypto from 'node:crypto';
@@ -73,13 +80,66 @@ export function conferir(raizDoSistema) {
   return problemas;
 }
 
+/**
+ * Compara a cópia com o manifesto publicado pelo kit, em vez do lock local.
+ * `raizDoKit` é um checkout do adm01-debug/promo-tarefas.
+ */
+export function conferirContraManifesto(raizDoSistema, raizDoKit) {
+  const caminhoDoLock = path.join(raizDoSistema, NOME_DO_LOCK);
+  if (!fs.existsSync(caminhoDoLock)) return [`${NOME_DO_LOCK} não encontrado em ${raizDoSistema}`];
+  const lock = JSON.parse(fs.readFileSync(caminhoDoLock, 'utf8'));
+  const caminhoVersao = path.join(raizDoKit, 'VERSION');
+  if (!fs.existsSync(caminhoVersao)) return [`kit_sem_version ${raizDoKit}`];
+  const versaoDoKit = fs.readFileSync(caminhoVersao, 'utf8').trim();
+  const doManifesto = (versao) => {
+    const caminho = path.join(raizDoKit, 'manifesto', `${versao}.json`);
+    return fs.existsSync(caminho) ? JSON.parse(fs.readFileSync(caminho, 'utf8')) : null;
+  };
+  const problemas = [];
+  const daVersaoDoLock = doManifesto(lock.versao);
+  if (!daVersaoDoLock) problemas.push(`manifesto_ausente ${lock.versao}`);
+
+  // A cópia tem de bater com o manifesto da versão que ela mesma declara.
+  for (const [origemRel, registro] of Object.entries(daVersaoDoLock?.pastas ?? {})) {
+    const pasta = path.join(raizDoSistema, registro.destino);
+    const atual = hashDaPasta(pasta);
+    for (const [rel, h] of Object.entries(registro.arquivos ?? {})) {
+      if (!(rel in atual.arquivos)) problemas.push(`hash_divergente ${origemRel}/${rel} (apagado na cópia)`);
+      else if (atual.arquivos[rel] !== h) problemas.push(`hash_divergente ${origemRel}/${rel}`);
+    }
+    for (const rel of Object.keys(atual.arquivos)) {
+      if (!(rel in (registro.arquivos ?? {}))) problemas.push(`hash_divergente ${origemRel}/${rel} (criado na cópia)`);
+    }
+  }
+
+  // E o kit não pode ter andado sem a cópia.
+  if (lock.versao !== versaoDoKit) {
+    const atrasados = [];
+    const novo = doManifesto(versaoDoKit);
+    for (const [origemRel, registro] of Object.entries(novo?.pastas ?? {})) {
+      const antigo = daVersaoDoLock?.pastas?.[origemRel]?.arquivos ?? {};
+      for (const [rel, h] of Object.entries(registro.arquivos ?? {})) {
+        if (antigo[rel] !== h) atrasados.push(`${origemRel}/${rel}`);
+      }
+      for (const rel of Object.keys(antigo)) {
+        if (!(rel in (registro.arquivos ?? {}))) atrasados.push(`${origemRel}/${rel} (saiu do kit)`);
+      }
+    }
+    problemas.push(`kit_atrasado ${lock.versao} < ${versaoDoKit}${atrasados.length ? `: ${atrasados.join(', ')}` : ''}`);
+  }
+  return problemas;
+}
+
 const executadoDireto = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (executadoDireto) {
-  const raiz = path.resolve(process.argv[2] ?? process.cwd());
-  const problemas = conferir(raiz);
+  const iKit = process.argv.indexOf('--kit');
+  const raizDoKit = iKit === -1 ? null : path.resolve(process.argv[iKit + 1] ?? '.');
+  const posicional = process.argv.slice(2).find((a) => !a.startsWith('--') && a !== process.argv[iKit + 1]);
+  const raiz = path.resolve(posicional ?? process.cwd());
+  const problemas = raizDoKit ? conferirContraManifesto(raiz, raizDoKit) : conferir(raiz);
   if (problemas.length) {
     console.error('check-promo-tarefas: a cópia vendor do promo-tarefas foi alterada neste repositório.');
-    for (const p of problemas) console.error(`  - ${p}`);
+    for (const p of problemas) console.error(raizDoKit ? `ERRO ${p}` : `  - ${p}`);
     console.error('Mudança no módulo só por PR em adm01-debug/promo-tarefas + novo vendor-sync.');
     process.exit(1);
   }
