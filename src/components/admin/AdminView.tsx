@@ -14,7 +14,7 @@ import { PasswordStrengthMeter } from '@/components/auth/PasswordStrengthMeter';
 import {
   Shield, Users, Search, Crown, UserCog, User, History, RefreshCw,
   UserPlus, Building, Building2, Loader2,
-  AlertTriangle, CalendarClock, ChevronLeft, ChevronRight, Power, Fingerprint, Share2,
+  AlertTriangle, CalendarClock, ChevronLeft, ChevronRight, Power, Fingerprint, Share2, Network,
   type LucideIcon,
 } from 'lucide-react';
 import { useUserRole, AppRole } from '@/hooks/system/useUserRole';
@@ -29,6 +29,7 @@ import { AiKillSwitchTab } from './AiKillSwitchTab';
 import { IdentidadesTab } from './IdentidadesTab';
 import { DepartamentosTab } from './DepartamentosTab';
 import { EventosTab } from './EventosTab';
+import { EcossistemaTab } from './EcossistemaTab';
 
 const roleIconMap = { admin: Crown, supervisor: UserCog, agent: User } as const;
 const roleLabelMap = { admin: 'Administrador', supervisor: 'Supervisor', agent: 'Atendente' } as const;
@@ -48,7 +49,7 @@ function normalizarLimiteChats(valor: number): number {
 
 type GoogleServiceKey = 'google_sheets' | 'google_docs' | 'google_calendar' | 'google_drive';
 
-type AdminTab = 'users' | 'audit' | 'identidades' | 'departamentos' | 'crm' | 'cron' | 'ia' | 'eventos';
+type AdminTab = 'users' | 'audit' | 'identidades' | 'departamentos' | 'crm' | 'cron' | 'ia' | 'eventos' | 'ecossistema';
 
 // SL-160/P2-3.4: a integração com Google Calendar não existe no produto (não há OAuth
 // nem sincronização em src/ ou supabase/functions — só a tela de demonstração, fora dos
@@ -212,6 +213,11 @@ export function AdminView() {
     // para `service_role`. As RPCs `eventos_painel_*`/`eventos_admin_*` exigem
     // `is_admin` (42501 para supervisor), por isso a aba só aparece para admin.
     ...(isAdmin ? ([['eventos', Share2, 'Eventos']] as const) : []),
+    // Porta de mensagens do ecossistema: 16 projetos, chaves de API, espelho de
+    // colaboradores/grupos e o log de envios não tinham tela. A RLS das tabelas
+    // `external_*` já libera admin e supervisor (`is_admin_or_supervisor`); a aba
+    // fica na visão admin, que é onde mora o cadastro de infraestrutura.
+    ['ecossistema', Network, 'Ecossistema'],
   ];
 
   const navegarNasAbas = (event: KeyboardEvent<HTMLButtonElement>, tab: AdminTab) => {
@@ -537,6 +543,10 @@ export function AdminView() {
       ) : activeTab === 'eventos' && isAdmin ? (
         <SectionErrorBoundary key="eventos" sectionName="Eventos">
           <EventosTab />
+        </SectionErrorBoundary>
+      ) : activeTab === 'ecossistema' ? (
+        <SectionErrorBoundary key="ecossistema" sectionName="Ecossistema">
+          <EcossistemaTab />
         </SectionErrorBoundary>
       ) : null}
       </div>
