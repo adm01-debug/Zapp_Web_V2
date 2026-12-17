@@ -30,6 +30,11 @@ import { useBriefingComercial } from '@/hooks/copilot/useBriefingComercial';
 // Fases 8-15 mas nunca montados em nenhum painel.
 import { useNegotiationGuard } from '@/hooks/copilot/useNegotiationGuard';
 import { useHonestUrgency } from '@/hooks/copilot/useHonestUrgency';
+// CV-102 / CV-117 / CV-121 — análise de tom, verificação de viés e supervisor
+// de insights, feitos junto das Fases 8-15 mas nunca montados em nenhum painel.
+import { useAudioTone } from '@/hooks/copilot/useAudioTone';
+import { useBiasChecker } from '@/hooks/copilot/useBiasChecker';
+import { useCopilotSupervisor, type CopilotInsight } from '@/hooks/copilot/useCopilotSupervisor';
 
 import { ObjectionHandlerCard } from './ObjectionHandlerCard';
 import { DiscountGuardrailBanner } from './DiscountGuardrailBanner';
@@ -44,6 +49,8 @@ import { BriefingComercialCard } from './BriefingComercialCard';
 
 import { useCallback, useState } from 'react';
 import { AlertTriangle, Clock, Flame, MessageCircle, Scale, Shield, ShieldAlert, Zap } from 'lucide-react';
+import { useCallback, useMemo, useState } from 'react';
+import { AlertTriangle, Clock, Ear, MessageCircle, MessageSquareWarning, Shield, ShieldAlert, Target, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface RadarPhase8to15PanelProps {
@@ -128,6 +135,20 @@ export function RadarPhase8to15Panel({
     daysUntilEvent: deadline.daysUntilEvent,
     productionDays: deadline.productionDays,
   });
+  const audioTone = useAudioTone({ transcribedText: lastClientMessage });
+  const biasCheck = useBiasChecker({ text: draftText });
+  const supervisorInsights = useMemo<CopilotInsight[]>(() => {
+    const list: CopilotInsight[] = [];
+    if (lossRisk.level === 'high') list.push({ source: 'loss_risk', priority: 'critical', message: 'Risco de perda alto nesta conversa.' });
+    if (objection.detected) list.push({ source: 'objection', priority: 'high', message: 'Objeção do cliente aguardando resposta.' });
+    if (speedToLead && speedToLead.urgency === 'critical') list.push({ source: 'speed_to_lead', priority: 'critical', message: 'Atendente demorando para responder ao lead.' });
+    if (guardrailViolations.length > 0) list.push({ source: 'guardrail', priority: 'high', message: 'Violação de guardrail no rascunho.' });
+    if (discountGuard.detected) list.push({ source: 'discount_guardrail', priority: 'medium', message: 'Desconto sendo oferecido sem alternativa de valor.' });
+    if (purchaseSignals.length > 0) list.push({ source: 'purchase_signal', priority: 'medium', message: 'Sinais de compra detectados.' });
+    if (eventDate && deadline.feasibility !== 'ok') list.push({ source: 'deadline', priority: deadline.feasibility === 'impossible' ? 'critical' : 'medium', message: 'Prazo de entrega apertado ou inviável.' });
+    return list;
+  }, [lossRisk, objection, speedToLead, guardrailViolations, discountGuard, purchaseSignals, eventDate, deadline]);
+  const supervisor = useCopilotSupervisor({ insights: supervisorInsights });
   // CV-105 — recomendação por IA. Fica sob demanda de propósito: cada clique é
   // uma chamada de edge paga, então o card só pede o payload quando o atendente
   // aperta. O gatilho é a última mensagem do cliente, a mesma fonte do resto
@@ -170,6 +191,9 @@ export function RadarPhase8to15Panel({
     showFollowUp;
     negotiationGuard.alert ||
     honestUrgency.hasRealUrgency;
+    (audioTone !== null && audioTone.tone !== 'neutral') ||
+    biasCheck.hasIssues ||
+    supervisor.totalInsights > 1;
 
   if (!hasContent) return null;
 
@@ -192,6 +216,48 @@ export function RadarPhase8to15Panel({
             <span className="text-xs font-medium text-foreground/80">{speedToLead.alertMessage}</span>
           </div>
           <p className="mt-0.5 text-xs text-muted-foreground">{speedToLead.actionHint}</p>
+        </div>
+      )}
+
+      {/* Supervisor do copiloto (CV-121) — só aparece quando há mais de 1 insight
+          competindo por atenção; com 1 só, o card individual abaixo já basta. */}
+      {supervisor.totalInsights > 1 && (
+        <div className="rounded-lg border border-slate-500/30 bg-slate-50/50 dark:bg-slate-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <Target className="w-3.5 h-3.5 shrink-0 text-slate-500" />
+            <span className="text-xs font-medium text-foreground/80">
+              Prioridades agora ({supervisor.totalInsights} sinais ativos)
+            </span>
+          </div>
+          <ul className="mt-1 space-y-0.5">
+            {supervisor.activeInsights.map((insight, i) => (
+              <li key={i} className="text-xs text-muted-foreground">• {insight.message}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Tom do áudio transcrito (CV-102) */}
+      {audioTone && audioTone.tone !== 'neutral' && (
+        <div className="rounded-lg border border-cyan-500/30 bg-cyan-50/50 dark:bg-cyan-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <Ear className="w-3.5 h-3.5 shrink-0 text-cyan-500" />
+            <span className="text-xs font-medium text-foreground/80">Tom detectado: {audioTone.tone}</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{audioTone.suggestion}</p>
+        </div>
+      )}
+
+      {/* Verificação de viés no rascunho (CV-117) */}
+      {biasCheck.hasIssues && (
+        <div className="rounded-lg border border-yellow-500/30 bg-yellow-50/50 dark:bg-yellow-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <MessageSquareWarning className="w-3.5 h-3.5 shrink-0 text-yellow-600" />
+            <span className="text-xs font-medium text-foreground/80">Revise antes de enviar</span>
+          </div>
+          {biasCheck.flags.map((flag, i) => (
+            <p key={i} className="mt-0.5 text-xs text-muted-foreground">{flag.suggestion}</p>
+          ))}
         </div>
       )}
 
