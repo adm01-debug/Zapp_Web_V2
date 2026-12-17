@@ -6,7 +6,6 @@ import { memo } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { getTagColor } from '@/lib/tag-colors';
 import {
   Building, Globe, MapPin, Phone, Mail, TrendingUp,
   ShoppingCart, User, Calendar, ExternalLink, Copy,
@@ -24,6 +23,7 @@ import type {
   Contact360Contact, Contact360Interaction, Contact360Stakeholder,
   Contact360Data,
 } from '@/types/contact360';
+import { copiarTexto, avisarCopia } from '@/lib/clipboard';
 
 // ─── Section header ──────────────────────────────────────────
 export function SectionTitle({ icon: Icon, children }: { icon: React.ElementType; children: React.ReactNode }) {
@@ -201,9 +201,7 @@ export function ContactDetailCard({ contact }: { contact: Contact360Contact }) {
       <InfoRow label="Sentimento" value={contact.sentiment} />
       <InfoRow label="Estágio" value={contact.relationship_stage} icon={Star} />
       <InfoRow label="Fonte" value={contact.source} />
-      {contact.tags && contact.tags.length > 0 && <div className="flex flex-wrap gap-1 mt-1">{contact.tags.map((tag, i) => (
-        <Badge key={i} variant="outline" className="text-[9px] px-1.5 py-0" style={{ borderColor: getTagColor(tag), color: getTagColor(tag) }}>{tag}</Badge>
-      ))}</div>}
+      {contact.tags && contact.tags.length > 0 && <div className="flex flex-wrap gap-1 mt-1">{contact.tags.map((tag, i) => <Badge key={i} variant="outline" className="text-[9px] px-1.5 py-0">{tag}</Badge>)}</div>}
       {contact.notes && <div className="text-3xs text-muted-foreground bg-muted/10 rounded-md p-1.5 mt-1">{contact.notes}</div>}
     </div>
   );
@@ -294,14 +292,14 @@ export function ContactChannels({ phones, emails }: { phones: Contact360Data['co
   return (
     <div className="space-y-1 text-xs">
       {phones?.map((p, i) => (
-        <div key={i} className="flex items-center gap-1.5 text-muted-foreground cursor-pointer hover:text-foreground transition-colors" onClick={() => { void navigator.clipboard.writeText(p.numero_e164 || p.numero); toast.success('Copiado!'); }}>
+        <div key={i} className="flex items-center gap-1.5 text-muted-foreground cursor-pointer hover:text-foreground transition-colors" onClick={() => { void copiarTexto(p.numero_e164 || p.numero).then(avisarCopia); }}>
           <Phone className="w-3 h-3" /><span>{p.numero_e164 || p.numero}</span>
           {p.is_whatsapp && <Badge variant="outline" className="text-[9px] py-0 px-1">WA</Badge>}
           {p.is_primary && <Badge variant="outline" className="text-[9px] py-0 px-1 bg-primary/10">P</Badge>}
         </div>
       ))}
       {emails?.map((e, i) => (
-        <div key={i} className="flex items-center gap-1.5 text-muted-foreground cursor-pointer hover:text-foreground transition-colors" onClick={() => { void navigator.clipboard.writeText(e.email); toast.success('Copiado!'); }}>
+        <div key={i} className="flex items-center gap-1.5 text-muted-foreground cursor-pointer hover:text-foreground transition-colors" onClick={() => { void copiarTexto(e.email).then(avisarCopia); }}>
           <Mail className="w-3 h-3" /><span className="truncate">{e.email}</span>
           {e.is_primary && <Badge variant="outline" className="text-[9px] py-0 px-1 bg-primary/10">P</Badge>}
         </div>
