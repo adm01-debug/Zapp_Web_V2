@@ -26,6 +26,7 @@ import { VisionIcon } from '../ai-tools/VisionIcon';
 import { openChatPopup } from '@/lib/popupManager';
 import { ChatHeaderToolbar } from './ChatHeaderToolbar';
 import { PinnedConversationsStack, PinnedChatItem } from './PinnedConversationsStack';
+import { ChatWhatsAppChatMenu } from './ChatWhatsAppChatMenu';
 import { CrmBadges } from './CrmBadges';
 import { useExternalContact360 } from '@/hooks/crm/useExternalContact360';
 import { canArchiveConversation } from '@/hooks/inbox/conversationArchive';
@@ -72,6 +73,8 @@ interface ChatPanelHeaderProps {
   onReturnToQueue?: (contactId: string) => void | Promise<void>;
   /** profiles.id do usuário logado — decide entre "Assumir" e "Já é minha". */
   currentProfileId?: string | null;
+  /** Instância Evolution da conversa: habilita fixar/silenciar no aparelho (GO-10). */
+  evolutionInstanceName?: string;
   lastMessages?: string[];
   allMessages?: ChatMessage[];
   onSelectSuggestion?: (text: string) => void;
@@ -86,7 +89,7 @@ function ChatPanelHeaderBase({
   conversation, isContactTyping, showAIAssistant, showDetails, showSummaryPanel,
   onToggleAIAssistant, onToggleDetails, onOpenSearch, onOpenTransfer, onOpenSchedule,
   onBack, onGenerateSummary, isSummaryLoading, onCloseConversation, onArchive, onReopenConversation, activeTool, onSetActiveTool,
-  onAssumeConversation, onReturnToQueue, currentProfileId,
+  onAssumeConversation, onReturnToQueue, currentProfileId, evolutionInstanceName,
   speed, onSpeedChange,
   isFavorite, onToggleFavorite, pinnedConversations, onSelectPinned,
 }: ChatPanelHeaderProps) {
@@ -370,6 +373,10 @@ function ChatPanelHeaderBase({
             )}
             <DropdownMenuItem onClick={onOpenTransfer}><ArrowRight className="w-4 h-4 mr-2" />Transferir</DropdownMenuItem>
             <DropdownMenuItem onClick={onOpenSchedule}><Clock className="w-4 h-4 mr-2" />Agendar mensagem</DropdownMenuItem>
+            {/* GO-10: fixar/silenciar no aparelho (exclusivo da Evolution GO). */}
+            {evolutionInstanceName && conversation.contact.phone && (
+              <ChatWhatsAppChatMenu instanceName={evolutionInstanceName} phone={conversation.contact.phone} />
+            )}
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={onCloseConversation}><CheckCircle className="w-4 h-4 mr-2" />Marcar como resolvido</DropdownMenuItem>
             {/* Decisão do dono (2026-11-13): conversa aguardando não é arquivada; já arquivada também não. */}
