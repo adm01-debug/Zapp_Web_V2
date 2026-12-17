@@ -19,39 +19,6 @@ export function normalizeEvolutionCallStatus(value: unknown): PersistedCallStatu
   return CALL_STATUS_MAP.get(value.trim().toLowerCase()) ?? 'ringing';
 }
 
-/**
- * E052 — motivo de término da chamada a partir do status cru do provedor.
- *
- * `calls.status` só aceita ringing/answered/ended/missed/busy/failed, então
- * `reject` e `timeout` chegavam ao banco como o mesmo `missed` e a distinção
- * (recusada × não atendida) se perdia antes de qualquer métrica. `calls.end_reason`
- * já tem o vocabulário para preservá-la (CHECK de 20260926800000), mas a RPC
- * `record_incoming_call_event` não o recebia — este mapa fecha essa ponta.
- *
- * `ended`/`terminate` ficam de fora de propósito: o provedor não informa quem
- * desligou, e escolher 'completed'/'cancelled'/'cancelled_remote' aqui
- * contaminaria as métricas de Telefonia WhatsApp. Para esses o status `ended`
- * já vai gravado em `calls.status`.
- *
- * `timeout` do provedor vira 'no_answer', não 'timeout': este último é o valor
- * que `close_stale_calls` (varredor de manutenção) grava para dizer "o fim veio
- * do varredor, não do provedor" — reusá-lo apagaria essa origem.
- */
-const CALL_END_REASON_MAP = new Map<string, string>([
-  ['reject', 'declined'],
-  ['declined', 'declined'],
-  ['timeout', 'no_answer'],
-  ['missed', 'no_answer'],
-  ['busy', 'busy'],
-  ['failed', 'failed'],
-]);
-
-/** Motivo de término para `calls.end_reason`; `null` quando o evento não é término. */
-export function motivoDoFimDaChamada(value: unknown): string | null {
-  if (typeof value !== 'string') return null;
-  return CALL_END_REASON_MAP.get(value.trim().toLowerCase()) ?? null;
-}
-
 export function shouldNotifyIncomingCall(value: unknown): boolean {
   if (typeof value !== 'string') return false;
   const status = value.trim().toLowerCase();

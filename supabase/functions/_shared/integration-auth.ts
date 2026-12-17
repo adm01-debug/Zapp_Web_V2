@@ -1,16 +1,16 @@
 /**
- * Autenticação server-to-server do gateway de mensagens.
+ * AutenticaÃ§Ã£o server-to-server do gateway de mensagens.
  *
- * Duas credenciais aceitas, ambas sem JWT de usuário:
- *   1. `x-zapp-key` / `Authorization: Bearer zk_live_...` — chave por cliente,
- *      guardada só como HMAC-SHA256(`INTEGRATION_KEY_PEPPER`).
- *   2. `Authorization: Bearer <ZAPP_INTEGRATION_API_KEY>` — o segredo único que
- *      o contrato já publicado usa (Lalamove e demais sistemas). Continua valendo
- *      para não quebrar cliente existente; mapeia para o cliente `legacy-bearer`.
+ * Duas credenciais aceitas, ambas sem JWT de usuÃ¡rio:
+ *   1. `x-zapp-key` / `Authorization: Bearer zk_live_...` â€” chave por cliente,
+ *      guardada sÃ³ como HMAC-SHA256(`INTEGRATION_KEY_PEPPER`).
+ *   2. `Authorization: Bearer <ZAPP_INTEGRATION_API_KEY>` â€” o segredo Ãºnico que
+ *      o contrato jÃ¡ publicado usa (Lalamove e demais sistemas). Continua valendo
+ *      para nÃ£o quebrar cliente existente; mapeia para o cliente `legacy-bearer`.
  *
- * Em qualquer via a identidade que assina a mensagem é técnica
- * (`profiles.kind='integration'`), para que a fila canônica do inbox aceite o
- * envio sem usuário humano logado.
+ * Em qualquer via a identidade que assina a mensagem Ã© tÃ©cnica
+ * (`profiles.kind='integration'`), para que a fila canÃ´nica do inbox aceite o
+ * envio sem usuÃ¡rio humano logado.
  */
 
 import { enforceRateLimit, getClientIP } from "./validation.ts";
@@ -47,7 +47,7 @@ type SupabaseLike = {
 export interface IntegrationAuthDeps {
   service: SupabaseLike;
   pepper: string;
-  /** `INTEGRATION_SEND_ENABLED` — kill switch lido antes de qualquer hash. */
+  /** `INTEGRATION_SEND_ENABLED` â€” kill switch lido antes de qualquer hash. */
   enabled?: boolean;
   /** Segredo do contrato antigo (`ZAPP_INTEGRATION_API_KEY`). */
   legacyKey?: string | null;
@@ -61,7 +61,7 @@ export function isIntegrationGatewayEnabled(raw: string | undefined | null): boo
   return (raw ?? "").trim().toLowerCase() === "true";
 }
 
-/** Comparação em tempo constante: `===` vaza prefixo correto pelo tempo. */
+/** ComparaÃ§Ã£o em tempo constante: `===` vaza prefixo correto pelo tempo. */
 export function sameSecret(received: string, expected: string): boolean {
   const a = new TextEncoder().encode(received);
   const b = new TextEncoder().encode(expected);
@@ -130,7 +130,7 @@ async function clientFromRpc(
 ): Promise<IntegrationAuthorizeOutcome> {
   const { data, error } = await deps.service.rpc(rpcName, args);
   if (error) {
-    // Erro de banco em autorização nunca vira "ok": falha fechada.
+    // Erro de banco em autorizaÃ§Ã£o nunca vira "ok": falha fechada.
     return { ok: false, error: integrationError("internal_error") };
   }
   const row = (Array.isArray(data) ? data[0] : data) as Record<string, unknown> | null | undefined;
@@ -159,7 +159,7 @@ export async function authorizeIntegrationRequest(
   return await clientFromRpc(req, deps, "integration_authorize_key", { p_key_hash: keyHash });
 }
 
-/** Via segredo único antigo (`ZAPP_INTEGRATION_API_KEY`). */
+/** Via segredo Ãºnico antigo (`ZAPP_INTEGRATION_API_KEY`). */
 export async function authorizeLegacyIntegrationBearer(
   req: Request,
   deps: IntegrationAuthDeps,
@@ -176,7 +176,7 @@ export async function authorizeLegacyIntegrationBearer(
   });
 }
 
-/** Decide a via pela forma da credencial; `zk_` é sempre chave por cliente. */
+/** Decide a via pela forma da credencial; `zk_` Ã© sempre chave por cliente. */
 export async function resolveIntegrationClient(
   req: Request,
   deps: IntegrationAuthDeps,

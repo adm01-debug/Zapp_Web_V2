@@ -48,54 +48,6 @@ export interface ConversationTurn {
   created_at?: string;
 }
 
-/** Teto do recorte enriquecido, igual ao do corpo (`MessageSchema.content`). */
-const MAX_CONTEUDO_ANEXO = 5000;
-
-const PLACEHOLDERS_ANEXO = new Set(['[áudio]', '[Áudio]', '[Imagem]', '[Vídeo]', '[Documento]', '[Arquivo]']);
-
-const limpoAnexo = (valor: unknown): string => (typeof valor === 'string' ? valor.trim() : '');
-
-/**
- * IA-139 (item 1) — o recorte do período tem de chegar à IA com o MESMO
- * enriquecimento que a tela aplica em `conteudoParaIA`: áudio transcrito, nome
- * do documento e legenda de imagem/vídeo. Antes, `loadPeriodMessages` lia só
- * `content` e o período analisado perdia toda a mídia. Texto puro passa
- * inalterado, e a máscara de PII continua sendo aplicada depois, por quem chama.
- */
-export function conteudoDoTurno(row: {
-  content?: string | null;
-  message_type?: string | null;
-  transcription?: string | null;
-  caption?: string | null;
-  media_filename?: string | null;
-}): string {
-  const tipo = row.message_type ?? 'text';
-  const content = row.content ?? '';
-  const placeholder = PLACEHOLDERS_ANEXO.has(content.trim());
-
-  if (tipo === 'audio' || tipo === 'ptt') {
-    const transcricao = limpoAnexo(row.transcription);
-    if (!transcricao) return content;
-    return `Áudio transcrito: ${transcricao.slice(0, 1000)}`;
-  }
-
-  if (tipo === 'document' || tipo === 'file') {
-    const nome = limpoAnexo(row.media_filename);
-    if (!nome) return content;
-    const legenda = limpoAnexo(row.caption);
-    const texto = legenda && legenda !== nome ? legenda : !placeholder && content.trim() !== nome ? content.trim() : '';
-    return (texto ? `Documento ${nome}: ${texto}` : `Documento ${nome}`).slice(0, MAX_CONTEUDO_ANEXO);
-  }
-
-  if ((tipo === 'image' || tipo === 'video') && placeholder) {
-    const legenda = limpoAnexo(row.caption);
-    if (!legenda) return content;
-    return `${tipo === 'image' ? 'Imagem' : 'Vídeo'} com legenda: ${legenda}`.slice(0, MAX_CONTEUDO_ANEXO);
-  }
-
-  return content;
-}
-
 /**
  * Checagem de visibilidade do contato (IA-004).
  *

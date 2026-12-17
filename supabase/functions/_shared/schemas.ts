@@ -170,12 +170,6 @@ export const AiConversationAnalysisSchema = withConversationBudget(z.object({
   /** IA-062: início do recorte calculado pelo cliente (meia-noite local), para o
    *  servidor cortar no mesmo instante que a tela. Ausente → agora - periodDays. */
   periodStart: z.string().datetime({ offset: true }).optional(),
-  /** IA-062 (fechamento): modo escolhido no seletor. Antes, "qualquer data",
-   *  "personalizado" e "última interação" caíam no corpo da requisição — só o
-   *  que a tela tinha carregado. Agora o servidor resolve a mesma janela. */
-  periodMode: z.enum(['days', 'all', 'custom', 'last_interaction']).optional(),
-  /** IA-062: fim do recorte no modo `custom`. */
-  periodEnd: z.string().datetime({ offset: true }).optional(),
   /** IA-048: identidade da requisição, ecoada no envelope para o cliente
    *  descartar resposta superada. Opcional (compatibilidade com cliente antigo). */
   requestId: z.string().uuid("requestId must be a valid UUID").optional(),
@@ -257,11 +251,6 @@ export const AiProductRecommendationSchema = z.object({
   budget: z.number().min(0).optional(),
   quantity: z.number().int().min(1).optional(),
   context: z.string().max(500).optional(),
-  requestId: z.string().uuid().optional(),
-});
-
-export const AiBriefingComercialSchema = z.object({
-  messages: z.array(MessageSchema).max(50),
   requestId: z.string().uuid().optional(),
 });
 
