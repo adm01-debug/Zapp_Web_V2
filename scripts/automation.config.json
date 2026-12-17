@@ -49,36 +49,6 @@
       "reason": "confere o ledger de migrations contra supabase/migrations; roda sob demanda, fora da CI"
     },
     {
-      "id": "legacy-99e37e990a6858c7",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
-      ],
-      "manual": [
-        "sh",
-        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-ae2ee7e725c748d1",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
-      ],
-      "manual": [
-        "sh",
-        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
-    },
-    {
       "id": "legacy-5cac766e1d7cf9be",
       "kind": "legacy",
       "files": [
@@ -3889,21 +3859,6 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-8bbedf56c1f13484",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/ct086-contact-trash.test.sh"
-      ],
-      "manual": [
-        "sh",
-        "scripts/db-audit/ct086-contact-trash.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; refer?ncia literal: .github/workflows/db-guard.yml. O dispatcher n?o executa esta opera??o."
-    },
-    {
       "id": "legacy-3f31cd67a0d81ea9",
       "kind": "legacy",
       "files": [
@@ -4739,21 +4694,6 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-590540655caabee0",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
-      ],
-      "manual": [
-        "sh",
-        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml (passo 'Simular RPCs de departamento reconstruiveis do zero'). O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-ba9ff831ac717d41",
@@ -11433,6 +11373,51 @@
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
     },
     {
+      "id": "legacy-99e37e990a6858c7",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-ae2ee7e725c748d1",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-8bbedf56c1f13484",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ct086-contact-trash.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/ct086-contact-trash.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; refer?ncia literal: .github/workflows/db-guard.yml. O dispatcher n?o executa esta opera??o."
+    },
+    {
       "id": "legacy-l04-motor-fluxos",
       "kind": "legacy",
       "files": [
@@ -11441,6 +11426,13 @@
       "manual": [
         "sh",
         "scripts/db-audit/l04-motor-de-fluxos.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (Postgres proprio) do motor de fluxos do Chatbot (L-04). Sem vinculo automatico hoje; execucao manual controlada."
+    },
+    {
       "id": "legacy-d8792671af107aa0",
       "kind": "legacy",
       "files": [
@@ -11450,6 +11442,13 @@
         "node",
         "--test",
         "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guard da migration IA-108c (gatilho que pausa o bot quando o atendente responde); roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-f2a987901277a416",
       "kind": "legacy",
       "files": [
@@ -11462,7 +11461,6 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Teste de banco descartavel (Postgres proprio) do motor de fluxos do Chatbot (L-04). Sem vinculo automatico hoje; execucao manual controlada."
       "reason": "Guard da migration IA-108c (gatilho que pausa o bot quando o atendente responde); roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs. O dispatcher não executa esta operação."
     },
     {
@@ -11474,6 +11472,13 @@
       "manual": [
         "bash",
         "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (Postgres 16) da migration IA-108c: humano responde e a posse nasce, bot nao. Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-explicit-any-ratchet",
       "kind": "legacy",
       "files": [
@@ -11487,7 +11492,6 @@
         "manual"
       ],
       "reason": "Teste de banco descartável (Postgres 16) da migration IA-108c: humano responde e a posse nasce, bot não. Sem vínculo automático hoje; execução manual controlada. O dispatcher não executa esta operação."
-      "reason": "Ratchet local de any explicito; roda sob demanda na verificacao de tipos."
     },
     {
       "id": "legacy-explicit-any-ratchet-unit",
@@ -11503,8 +11507,9 @@
         "manual"
       ],
       "reason": "Teste unitario do ratchet, executado junto do script principal."
+    },
+    {
       "id": "db-rpc-departamento-reconstruivel",
-      "id": "legacy-590540655caabee0",
       "kind": "legacy",
       "files": [
         "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
@@ -11513,13 +11518,10 @@
         "bash",
         "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
       ],
-      "triggers": ["manual"],
-      "reason": "Reconstroi as RPCs add_department_member/remove_department_member/delete_department_invite em PostgreSQL descartavel e prova ACL, gate de autoria e trilha de auditoria. Container proprio: roda no db-guard como os demais scripts/db-audit; o dispatcher nao executa esta operacao."
       "triggers": [
         "manual"
       ],
       "reason": "Prova a RPC departamento_reconstruivel contra Postgres descartavel (exige Docker, fora da CI). Acompanha a migration supabase/migrations/20261214090000_rpc_departamento_reconstruivel.sql."
-      "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
