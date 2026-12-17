@@ -2067,3 +2067,6 @@ jobs:
 
       - name: Provar x100_motor_whitelist
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh
+
+      - name: Provar playbooks_rls
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/playbooks-rls.test.sh
