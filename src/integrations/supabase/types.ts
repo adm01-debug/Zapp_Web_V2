@@ -14164,10 +14164,6 @@ export type Database = {
         Args: { p_ids: string[] }
         Returns: number
       }
-      purge_contacts: {
-        Args: { p_ids: string[] }
-        Returns: number
-      }
       contacts_count_by_type: {
         Args: { include_legacy?: boolean }
         Returns: {
