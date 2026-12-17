@@ -539,6 +539,7 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
             onReopenConversation={onReopenConversation}
             onAssumeConversation={assumeConversation} onReturnToQueue={returnToQueue}
             currentProfileId={profileId}
+            evolutionInstanceName={instanceName}
             isFavorite={isFavorite} onToggleFavorite={onToggleFavorite}
             lastMessages={lastContactMessages}
             allMessages={allMessagesForHeader}
