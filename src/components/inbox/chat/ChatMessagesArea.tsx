@@ -18,7 +18,6 @@ import { agrupaComJanela } from './groupWindow';
 import { formatDateSeparator } from './messageUtils';
 import { MessageBubble } from './MessageBubble';
 import { ReactionsBatchProvider } from '@/hooks/reactions/useBatchReactions';
-import { useChatKeyboardNavigation } from '@/hooks/chat/useChatKeyboardNavigation';
 
 interface ChatMessagesAreaProps {
   messages: Message[];
@@ -49,6 +48,11 @@ interface ChatMessagesAreaProps {
   onEditStart?: (message: Message) => void;
   highlightedMessageIds?: Set<string>;
   activeHighlightId?: string | null;
+  /**
+   * C16: mensagem selecionada pela navegação por teclado. Repassada ao balão como destaque
+   * PRÓPRIO — nunca reaproveita o par de destaque da busca.
+   */
+  selectedMessageId?: string | null;
   searchQuery?: string;
   /**
    * R2-INB-004: existe historico anterior ainda nao carregado? Quando `true`, a
@@ -105,7 +109,7 @@ function isNearBottom(el: HTMLElement): boolean {
 export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessagesAreaProps>(({ 
   messages, isContactTyping, isColleagueTyping = false, typingUserName, ttsLoading, ttsPlaying, ttsMessageId,
   instanceName, conversationId, contactJid, contactAvatar, onSpeak, onStop, onReply, onForward, onCopy,
-  onScrollToMessage, onInteractiveButtonClick, onInteractiveListItemClick, onEditStart, highlightedMessageIds, activeHighlightId, searchQuery,
+  onScrollToMessage, onInteractiveButtonClick, onInteractiveListItemClick, onEditStart, highlightedMessageIds, activeHighlightId, selectedMessageId, searchQuery,
   hasOlderMessages, loadingOlderMessages, onLoadOlderMessages,
 }, ref) => {
   const queryClient = useQueryClient();
@@ -329,17 +333,6 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
   const subscriptionKey = conversationId || contactJid || messages[0]?.id;
   const messageIdsSetRef = useRef<Set<string>>(new Set());
 
-  // C-16: navegação por teclado. O hook existia pronto, mas ninguém destacava a
-  // mensagem sob o cursor — `r` respondia a uma mensagem invisível. O índice
-  // vem do hook; aqui ele vira destaque na bolha e atalho de resposta.
-  const { selectedMessageIndex } = useChatKeyboardNavigation({
-    messagesCount: messages.length,
-    onReplyToMessage: useCallback((index: number) => {
-      const alvo = messages[index];
-      if (alvo) onReply(alvo);
-    }, [messages, onReply]),
-  });
-
   // Ids da conversa cobertos pelo lote de reações: uma consulta só para todas
   // as mensagens, semeando o cache por mensagem (em vez de um GET por balão).
   const reactionMessageIds = useMemo(
@@ -451,7 +444,6 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
 
               <MessageBubble
                 message={message}
-                keyboardSelected={selectedMessageIndex === virtualRow.index}
                 isFirstInGroup={isFirstInGroup}
                 isLastInGroup={isLastInGroup}
                 contactAvatar={contactAvatar}
@@ -462,6 +454,7 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
                 ttsMessageId={ttsMessageId}
                 highlightedMessageIds={highlightedMessageIds}
                 activeHighlightId={activeHighlightId}
+                selectedMessageId={selectedMessageId}
                 searchQuery={searchQuery}
                 onSpeak={onSpeak}
                 onStop={onStop}
