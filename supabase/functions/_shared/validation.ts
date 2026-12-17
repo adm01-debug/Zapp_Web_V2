@@ -298,6 +298,16 @@ let serviceClientPromise: Promise<RateLimitRpcClient> | null = null;
 export function resetRateLimitServiceClient(): void {
   serviceClientPromise = null;
 }
+
+/** Zera o contador local (`rateLimitMap`) do limiter em memória — usado pelos
+ * testes para isolar cenários no mesmo proceso `deno test`: um arquivo que faz
+ * mais de `maxRequests` chamadas com a mesma chave estourava o limite por
+ * acúmulo entre casos, não por comportamento do handler. Nunca chamado em prod:
+ * em produção o mapa é por isolate e expira sozinho. */
+export function resetRateLimitMap(): void {
+  rateLimitMap.clear();
+  lastCleanup = Date.now();
+}
 function getServiceClient(): Promise<RateLimitRpcClient> {
   if (!serviceClientPromise) {
     serviceClientPromise = import("npm:@supabase/supabase-js@2.87.1").then(({ createClient }) =>

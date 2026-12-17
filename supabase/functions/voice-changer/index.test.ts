@@ -16,6 +16,7 @@
 //     supabase/functions/voice-changer/index.test.ts
 
 import { handleVoiceChanger } from "./index.ts";
+import { resetRateLimitMap } from "../_shared/validation.ts";
 import { MAX_VOICE_CHANGER_AUDIO_BYTES } from "../_shared/sts-upload.ts";
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -32,6 +33,11 @@ const ENV_OK = {
 };
 
 function withEnv(env: Record<string, string>, fn: () => Promise<void>): Promise<void> {
+  // O limiter local é por isolate em produção (mapa do módulo, expira em 60s).
+  // Aqui todos os casos usam o mesmo `USER_ID`, então 16 chamadas com teto de
+  // 10/60s estouravam o 429 por acúmulo entre casos — não por comportamento do
+  // handler. Zerar antes de cada caso reproduz a premissa "isolate novo".
+  resetRateLimitMap();
   const anterior: Record<string, string | undefined> = {};
   for (const [k, v] of Object.entries(env)) {
     anterior[k] = Deno.env.get(k);
