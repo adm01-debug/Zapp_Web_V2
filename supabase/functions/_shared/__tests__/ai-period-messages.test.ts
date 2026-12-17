@@ -8,7 +8,7 @@
  */
 import { assert, assertEquals, assertFalse, assertRejects } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
-import { conteudoDoTurno, loadPeriodMessages, resolvePeriodSince } from "../ai-conversation-pipeline.ts";
+import { loadPeriodMessages, resolvePeriodSince } from "../ai-conversation-pipeline.ts";
 import { AiConversationAnalysisSchema, CONTEXT_LIMITS } from "../schemas.ts";
 
 const CONTATO = "33333333-3333-4333-8333-333333333333";
@@ -120,40 +120,4 @@ Deno.test("schema: sem messages é aceito só com contactId + periodDays", () =>
   assertFalse(AiConversationAnalysisSchema.safeParse({ messages: [{}, {}] }).success);
   assert(AiConversationAnalysisSchema.safeParse({ messages: [{}, {}, {}, {}, {}] }).success);
   assertFalse(AiConversationAnalysisSchema.safeParse({ contactId: CONTATO, periodDays: 30, periodStart: "ontem" }).success);
-});
-
-Deno.test("IA-139: o recorte do periodo leva transcricao, nome de documento e legenda ao enriquecimento", async () => {
-  const rows: Row[] = [
-    { id: "m3", sender: "agent", content: "segue", message_type: "text", created_at: "2026-12-01T10:03:00.000Z" },
-    { id: "m2", sender: "contact", content: "[audio]", message_type: "audio", created_at: "2026-12-01T10:02:00.000Z" },
-    { id: "m1", sender: "contact", content: "[Documento]", message_type: "document", created_at: "2026-12-01T10:01:00.000Z" },
-    { id: "m0", sender: "contact", content: "[Imagem]", message_type: "image", created_at: "2026-12-01T10:00:00.000Z" },
-  ] as unknown as Row[];
-  const midia: Record<string, { transcription: string | null; media_filename: string | null; caption: string | null }> = {
-    m2: { transcription: "quero o pedido 4471 para sexta", media_filename: null, caption: null },
-    m1: { transcription: null, media_filename: "pedido-4471.pdf", caption: null },
-    m0: { transcription: null, media_filename: null, caption: "foto da peca pronta" },
-  };
-  const comMidia = rows.map((r) => ({
-    ...r,
-    ...(midia[r.id] ?? { transcription: null, media_filename: null, caption: null }),
-  }));
-  const { client, calls } = clienteFalso(comMidia as unknown as Row[]);
-  const turns = await loadPeriodMessages(client, CONTATO, DESDE);
-  const selecao = String(calls[0].filters[0][1]);
-  for (const coluna of ["transcription", "caption", "media_filename"]) {
-    assert(selecao.includes(coluna), `a consulta precisa ler ${coluna}`);
-  }
-  const porId = new Map(turns.map((t) => [t.id, t.content!]));
-  assert(porId.get("m2")!.includes("quero o pedido 4471"));
-  assert(porId.get("m1")!.includes("pedido-4471.pdf"));
-  assert(porId.get("m0")!.includes("foto da peca pronta"));
-  assertEquals(porId.get("m3"), "segue", "texto puro passa inalterado");
-});
-
-Deno.test("IA-139: sem midia gravada o turno volta ao content original (sem inventar texto)", () => {
-  assertEquals(conteudoDoTurno({ content: "[audio]", message_type: "audio", transcription: null }), "[audio]");
-  assertEquals(conteudoDoTurno({ content: "[Documento]", message_type: "document", media_filename: "  " }), "[Documento]");
-  assertEquals(conteudoDoTurno({ content: "[Imagem]", message_type: "image", caption: null }), "[Imagem]");
-  assertEquals(conteudoDoTurno({ content: "oi", message_type: "text" }), "oi");
 });

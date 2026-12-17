@@ -49,6 +49,7 @@ export const HELPERS = [
   'ai-audio-authz.ts',
   'cron-secret-auth.ts',
   'evolution-control-authz.ts',
+  'integration-auth.ts',
   'voice-copilot-authz.ts',
 ];
 
@@ -58,6 +59,7 @@ export const TEST_FILES = [
   'supabase/functions/_shared/__tests__/ai-audio-authz.test.ts',
   'supabase/functions/_shared/__tests__/cron-secret-authz-l5.test.ts',
   'supabase/functions/_shared/__tests__/evolution-control-authz.test.ts',
+  'supabase/functions/_shared/__tests__/integration-auth.test.ts',
   'supabase/functions/_shared/__tests__/voice-copilot-authz.test.ts',
 ];
 
@@ -380,13 +382,14 @@ test('N217: a régua reprova abaixo de 50 e aprova no limite e acima', () => {
   assert.deepEqual(avaliarRégua(83.6), []);
 });
 
-test('N217: só os 5 testes da régua entram na medição; *auth* novo precisa de classificação', () => {
+test('N217: só os testes da régua entram na medição; *auth* novo precisa de classificação', () => {
   const bases = TEST_FILES.map((t) => t.slice(t.lastIndexOf('/') + 1)).sort();
   assert.deepEqual(bases, [
     'ai-audio-authz.test.ts',
     'ai-auth.test.ts',
     'cron-secret-authz-l5.test.ts',
     'evolution-control-authz.test.ts',
+    'integration-auth.test.ts',
     'voice-copilot-authz.test.ts',
   ]);
   for (const negado of TESTES_AUTH_FORA_DA_MEDICAO) {
