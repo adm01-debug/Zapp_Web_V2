@@ -4696,6 +4696,42 @@ export type Database = {
           },
         ]
       }
+      department_managers: {
+        Row: {
+          created_at: string
+          department_id: string
+          granted_by: string | null
+          profile_id: string
+        }
+        Insert: {
+          created_at?: string
+          department_id: string
+          granted_by?: string | null
+          profile_id: string
+        }
+        Update: {
+          created_at?: string
+          department_id?: string
+          granted_by?: string | null
+          profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "department_managers_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "department_managers_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       departments: {
         Row: {
           created_at: string
@@ -13563,6 +13599,22 @@ export type Database = {
       }
     }
     Functions: {
+      is_department_manager: {
+        Args: { _user_id: string; _department_id: string }
+        Returns: boolean
+      }
+      is_department_manager_or_admin: {
+        Args: { _user_id: string; _department_id: string }
+        Returns: boolean
+      }
+      grant_department_manager: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
+      revoke_department_manager: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       archive_team_conversation: {
         Args: { p_conversation_id: string }
         Returns: Json
