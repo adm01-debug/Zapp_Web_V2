@@ -196,7 +196,8 @@ export function ContactDialogs({
               Excluir contato
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Tem certeza que deseja excluir <strong>{deleteTarget?.name}</strong>? Esta ação não pode ser desfeita.
+              Tem certeza que deseja excluir <strong>{deleteTarget?.name}</strong>? O contato vai para a
+              Lixeira e fica 30 dias disponível para restauração.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

@@ -27,9 +27,9 @@ import { GlobalSettingsSection } from '@/components/settings/GlobalSettingsSecti
 import { IntegrationKeysSection } from '@/components/settings/IntegrationKeysSection';
 import { ScheduleSettings } from '@/components/settings/ScheduleSettings';
 import { MessagesSettings } from '@/components/settings/MessagesSettings';
+import { ConnectionAlertPreferences } from '@/components/settings/ConnectionAlertPreferences';
 import { AutomationSettings } from '@/components/settings/AutomationSettings';
 import { AppearanceSettings } from '@/components/settings/AppearanceSettings';
-import { ProfileDataSettings } from '@/components/settings/ProfileDataSettings';
 import { DevicesPanel } from '@/components/security/DevicesPanel';
 import { EmailSignaturesSettings } from '@/components/settings/EmailSignaturesSettings';
 import { ProfileSettings } from '@/components/settings/ProfileSettings';
@@ -76,8 +76,6 @@ const TABS_META: Record<string, { label: string; icon: LucideIcon; staffOnly: bo
   profile: { label: 'Meu perfil', icon: UserRound, staffOnly: false },
   // Assinatura e dado pessoal (RLS por dono em email_signatures): todo papel autenticado.
   'email-signatures': { label: 'Assinatura de e-mail', icon: Mail, staffOnly: false },
-  // Dado pessoal: todo papel autenticado edita o proprio nome, telefone e foto.
-  'meus-dados': { label: 'Meus dados', icon: UserRound, staffOnly: false },
 };
 
 // Grupos logicos montados olhando o CONTEUDO de cada painel (nao o nome):
@@ -246,12 +244,16 @@ export function SettingsView() {
           </TabsContent>
         )}
 
-        <TabsContent value="meus-dados">
-          <ProfileDataSettings />
-        </TabsContent>
-
         <TabsContent value="notifications">
-          <NotificationSettingsPanel />        </TabsContent>
+          <div className="space-y-6">
+            <NotificationSettingsPanel />
+            {/* Resgate PD-38/39: as quatro preferencias de aviso da saude da
+                conexao de WhatsApp (push, e-mail, instavel, desconectada) tinham
+                componente e hook com teste na main, mas nenhuma tela as montava --
+                o EvolutionDisconnectBanner lia a preferencia que ninguem gravava. */}
+            <ConnectionAlertPreferences />
+          </div>
+        </TabsContent>
 
         <TabsContent value="appearance">
           <AppearanceSettings settings={settings} updateSettings={updateSettings} onResetOnboarding={handleResetOnboarding} isSaving={isSaving} onSave={saveAppearanceSettings} />
