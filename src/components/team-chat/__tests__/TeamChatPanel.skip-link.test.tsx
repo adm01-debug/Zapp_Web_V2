@@ -62,6 +62,8 @@ const conversation = {
   id: 'c1', type: 'direct', title: 'Fulano', members: [],
 } as unknown as TeamConversation;
 
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
+
 describe('E86 — skip link do Team Chat', () => {
   it('o skip link é renderizado e aponta para a lista de mensagens', () => {
     render(<TeamChatPanel conversation={conversation} onBack={() => {}} />);

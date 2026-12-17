@@ -66,6 +66,8 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: vi.fn(), st
 
 const conversation = { id: 'conv-a', type: 'group' } as TeamConversation;
 
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
+
 describe('TeamChatPanel — ações do cabeçalho (F66)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
