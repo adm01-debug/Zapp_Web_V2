@@ -103,9 +103,6 @@ export interface WorkItemInput {
    * pedido não cria duas tarefas. Sem ela o hook gera um uuid por chamada.
    */
   clientTaskId?: string | null;
-  /** A-03: criar já num quadro de time (e numa coluna dele). Sem isso, tarefa sem quadro. */
-  quadroId?: string | null;
-  colunaId?: string | null;
 }
 
 export interface MoveOpts {
@@ -113,14 +110,6 @@ export interface MoveOpts {
   index?: number;
   /** Motivo obrigatorio ao mover para `waiting`. */
   waitingReason?: string;
-  /** A-03: coluna configurada do quadro de destino (`tarefa_colunas.id`). */
-  coluna_id?: string;
-  /**
-   * A-05: presente = quadro de time. O limite pessoal de 3 nao vale aqui; quem
-   * cobra o `limite_por_pessoa` do quadro e o teto da coluna e o banco
-   * (`coluna_cheia` / `limite_por_pessoa`), e o quadro ja conferiu antes.
-   */
-  limitePorPessoa?: number | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -152,17 +141,8 @@ export function generateClientTaskId(): string | null {
   return typeof c?.randomUUID === 'function' ? c.randomUUID() : null;
 }
 
-/**
- * Patch aceito por `update`: tudo do `WorkItemInput` MENOS `status`.
- *
- * Mudanca de coluna e exclusiva de `move()` (valida transicao, motivo de espera
- * e WIP); antes o tipo prometia `status` e `toDbPatch`/`toItemPatch` o
- * descartavam em silencio — quem passasse `status` achava que tinha movido.
- */
-export type UpdatePatch = Omit<Partial<WorkItemInput>, 'status'>;
-
 /** Patch de `update` no vocabulario do banco (sem `status`: quem move e `move`). */
-function toDbPatch(patch: UpdatePatch): TaskUpdate {
+function toDbPatch(patch: Partial<WorkItemInput>): TaskUpdate {
   const out: TaskUpdate = {};
   if (patch.title !== undefined)         out.title = patch.title;
   if (patch.description !== undefined)   out.description = patch.description;
@@ -175,7 +155,7 @@ function toDbPatch(patch: UpdatePatch): TaskUpdate {
 }
 
 /** Patch equivalente no tipo do front (para o update otimista). */
-function toItemPatch(patch: UpdatePatch): Partial<WorkItem> {
+function toItemPatch(patch: Partial<WorkItemInput>): Partial<WorkItem> {
   const out: Partial<WorkItem> = {};
   if (patch.title !== undefined)         out.title = patch.title;
   if (patch.description !== undefined)   out.description = patch.description;
@@ -187,9 +167,8 @@ function toItemPatch(patch: UpdatePatch): Partial<WorkItem> {
   return out;
 }
 
-/** Converte a linha (com contato embutido) no WorkItem do front (etapa 13). A-04: a
- *  coluna "Perdido / Cancelado" usa a mesma conversão. */
-export function toWorkItem(row: TaskRowWithContact): WorkItem {
+/** Converte a linha (com contato embutido) no WorkItem do front (etapa 13). */
+function toWorkItem(row: TaskRowWithContact): WorkItem {
   const { contact, ...rest } = row;
   return {
     ...rest,
@@ -298,8 +277,6 @@ export function useMyWorkItems(opts: UseMyWorkItemsOpts = {}) {
         remind_at: input.remindAt ?? null,
         waiting_reason: input.waitingReason ?? null,
         client_task_id: clientTaskId,
-        // Só quando vem: a fonte do Zapp grava a linha como está e não tem essas colunas.
-        ...(input.quadroId ? { quadro_id: input.quadroId, coluna_id: input.colunaId ?? null } : {}),
       };
       // Devolve o id: quem cria fora do modulo precisa dele para abrir o item
       // (o /remind da fase F abria o Sheet e fazia uma leitura extra so para isso).
@@ -342,7 +319,7 @@ export function useMyWorkItems(opts: UseMyWorkItemsOpts = {}) {
 
   // update (otimista)
   const updateMutation = useMutation({
-    mutationFn: async ({ id, patch }: { id: string; patch: UpdatePatch }) => {
+    mutationFn: async ({ id, patch }: { id: string; patch: Partial<WorkItemInput> }) => {
       if (patch.remindAt !== undefined) assertRemindNotInPast(patch.remindAt);
       await fonte.atualizar(id, toDbPatch(patch));
     },
@@ -352,10 +329,9 @@ export function useMyWorkItems(opts: UseMyWorkItemsOpts = {}) {
       patchCache((list) => list.map((i) => (i.id === id ? { ...i, ...itemPatch } : i)));
       return { snapshot };
     },
-    onError: (err: Error & { blocked?: string; hint?: string }, _vars, ctx) => {
+    onError: (err: Error & { blocked?: string }, _vars, ctx) => {
       if (ctx) rollback(ctx.snapshot);
       if (err.blocked === 'remind_in_past') toast.error('O horario do aviso ja passou');
-      else if (err.hint === 'prazo_travado') toast.error('So quem criou a tarefa ou o chefe do responsavel muda o prazo');
       else toast.error('Erro ao atualizar tarefa');
     },
     onSettled: () => invalidate(),
@@ -382,8 +358,7 @@ export function useMyWorkItems(opts: UseMyWorkItemsOpts = {}) {
   // move (transicao de status, otimista)
   const moveMutation = useMutation({
     mutationFn: async ({ item, to, opts: moveOpts }: { item: WorkItem; to: WorkItemStatus; opts?: MoveOpts }) => {
-      const quadroDeTime = moveOpts?.limitePorPessoa !== undefined;
-      const doingCount = quadroDeTime ? 0 : countDoing(items);
+      const doingCount = countDoing(items);
       const result = canTransition(item.status, to, {
         doingCount,
         waitingReason: moveOpts?.waitingReason,
@@ -391,7 +366,6 @@ export function useMyWorkItems(opts: UseMyWorkItemsOpts = {}) {
       if (!result.ok) throw Object.assign(new Error(result.reason), { blocked: result.reason });
 
       const patch: TaskUpdate = { status: to };
-      if (moveOpts?.coluna_id) patch.coluna_id = moveOpts.coluna_id;
       if (to === 'waiting' && moveOpts?.waitingReason) patch.waiting_reason = moveOpts.waitingReason;
       if (to !== 'waiting') patch.waiting_reason = null;
       if (to === 'done' || to === 'cancelled') {
@@ -417,7 +391,6 @@ export function useMyWorkItems(opts: UseMyWorkItemsOpts = {}) {
                 ...applyTransition(i, to),
                 ...(to === 'waiting' && moveOpts?.waitingReason ? { waiting_reason: moveOpts.waitingReason } : {}),
                 ...(moveOpts?.index !== undefined ? { position: moveOpts.index } : {}),
-                ...(moveOpts?.coluna_id ? { coluna_id: moveOpts.coluna_id } : {}),
               }
             : i
         )
@@ -430,14 +403,6 @@ export function useMyWorkItems(opts: UseMyWorkItemsOpts = {}) {
         toast.error('Limite de Fazendo atingido (max. 3). Conclua ou mova um item antes.');
       else if (err.blocked === 'waiting_reason_required')
         toast.error('Escreva o motivo da espera antes de mover.');
-      // A-05: as travas do banco (tarefas_conferir_coluna) chegam pelo hint do erro.
-      else if ((err as { hint?: string }).hint === 'coluna_cheia')
-        toast.error('A coluna está cheia. Conclua ou mova um item antes.');
-      else if ((err as { hint?: string }).hint === 'limite_por_pessoa')
-        toast.error('O responsável já está no limite de tarefas em andamento deste quadro.');
-      // A-06: tarefa de regra (ou quadro que exige) só conclui com o resultado escrito.
-      else if ((err as { hint?: string }).hint === 'resultado_obrigatorio')
-        toast.error('Escreva o resultado no painel da tarefa antes de concluir.');
       else
         toast.error('Erro ao mover tarefa');
     },
@@ -494,36 +459,27 @@ export function useMyWorkItems(opts: UseMyWorkItemsOpts = {}) {
     invalidate();
   };
 
-  /** Cancelamento (D8): soft, com undo. `deleteItem` e alias disto.
-   *  A-04: com `motivo` (lista fechada do quadro), o banco confere e grava; sem
-   *  motivo (fonte do Zapp) o patch sai como antes, sem a chave nova. */
+  /** Cancelamento (D8): soft, com undo. `deleteItem` e alias disto. */
   const cancelMutation = useMutation({
-    mutationFn: async ({ item, motivo }: { item: WorkItem; motivo?: string }) => {
-      await fonte.atualizar(item.id, {
-        status: 'cancelled',
-        completed_at: new Date().toISOString(),
-        ...(motivo ? { motivo_cancelamento: motivo } : {}),
-      });
+    mutationFn: async (item: WorkItem) => {
+      await fonte.atualizar(item.id, { status: 'cancelled', completed_at: new Date().toISOString() });
     },
-    onMutate: async ({ item }) => {
+    onMutate: async (item) => {
       const snapshot = await beginOptimistic();
       patchCache((list) => list.map((i) => (i.id === item.id ? applyTransition(i, 'cancelled') : i)));
       return { snapshot };
     },
-    onError: (err, _vars, ctx) => {
+    onError: (_err, _vars, ctx) => {
       if (ctx) rollback(ctx.snapshot);
-      const hint = (err as { hint?: string }).hint;
-      if (hint === 'motivo_cancelamento_obrigatorio' || hint === 'motivo_cancelamento_invalido')
-        toast.error('Escolha um motivo da lista do quadro para cancelar.');
-      else toast.error('Erro ao remover tarefa');
+      toast.error('Erro ao remover tarefa');
     },
     onSettled: () => invalidate(),
   });
 
-  const cancel = async (item: WorkItem, motivo?: string) => {
-    await cancelMutation.mutateAsync({ item, motivo });
+  const cancel = async (item: WorkItem) => {
+    await cancelMutation.mutateAsync(item);
     undoToast({
-      message: motivo ? `Tarefa cancelada: ${motivo}` : 'Tarefa removida',
+      message: 'Tarefa removida',
       onUndo: () => restoreSnapshot(item),
     });
   };
@@ -590,7 +546,7 @@ export function useMyWorkItems(opts: UseMyWorkItemsOpts = {}) {
     // IA-047: as duas passam por `createOnce`, que deduplica pelo `clientTaskId`.
     create:   async (input: WorkItemInput) => { await createOnce(input); },
     createAndGetId: (input: WorkItemInput) => createOnce(input),
-    update:   (id: string, patch: UpdatePatch) => updateMutation.mutateAsync({ id, patch }),
+    update:   (id: string, patch: Partial<WorkItemInput>) => updateMutation.mutateAsync({ id, patch }),
     move:     (item: WorkItem, to: WorkItemStatus, opts?: MoveOpts) =>
                 moveMutation.mutateAsync({ item, to, opts }),
     reorder:  (positions: Array<{ id: string; position: number }>) =>
