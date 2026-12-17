@@ -136,8 +136,7 @@ describe('useTeamReadState — estado real de leitura por mensagem própria', ()
 
     await waitFor(() => expect(h.canais).toHaveLength(1));
     const canal = h.canais[0];
-    // F88/PE-75: topico exclusivo por instancia (sufixo `:uuid`)
-    expect(canal.nome).toMatch(/^team-read-state-c1:[0-9a-f-]{36}$/);
+    expect(canal.nome).toBe('team-read-state-c1');
 
     const inscricao = canal.on.mock.calls[0];
     expect(inscricao[0]).toBe('postgres_changes');
