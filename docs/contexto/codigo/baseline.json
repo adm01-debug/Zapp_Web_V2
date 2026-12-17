@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f9b809f04830aeab9f4d4f864c0345289837b66a",
+  "commit": "70a4eb657b6ccd0ecd4b84ecd521b5b2fa1bc228",
   "branch": "main",
-  "data_commit": "2026-12-17T05:17:52Z",
+  "data_commit": "2026-12-17T06:06:24-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "70a4eb65",
+    "data": "2026-12-17",
+    "assunto": "fix(eventos): tarefas-inbox aceita o despachante de outro sistema (sem JWT) (#4180)"
+   },
    {
     "sha": "f9b809f0",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "ebfeb634",
     "data": "2026-12-15",
     "assunto": "docs(integracoes): proposta de contrato da mensagem automatica a cliente (#4081)"
-   },
-   {
-    "sha": "262cf4c2",
-    "data": "2026-12-15",
-    "assunto": "fix(a11y): restaura guard de foco visível nos 4 componentes (recupera #3980) (#4021)"
    }
   ],
-  "arquivos_mudados_7d": 1137,
+  "arquivos_mudados_7d": 1109,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 885
+    "mudancas": 881
    },
    {
     "pasta": "src/components/talkx",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -1338,7 +1338,6 @@
    "talkx-scheduler",
    "talkx-storage-purge",
    "tarefas-api",
-   "tarefas-inbox",
    "voice-copilot-action"
   ],
   "edges_chamadas_sem_pasta": [],

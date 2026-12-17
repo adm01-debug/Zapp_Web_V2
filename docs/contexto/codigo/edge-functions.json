@@ -24,6 +24,7 @@
   "send-scheduled-report",
   "sync-call-records",
   "talkx-link",
+  "tarefas-inbox",
   "whatsapp-webhook"
  ],
  "shared": [
@@ -3554,7 +3555,7 @@
    "entrada": "supabase/functions/tarefas-inbox/index.ts",
    "arquivos": 1,
    "linhas": 23,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [],
    "tabelas": [],
    "rpcs": [],
@@ -3575,7 +3576,7 @@
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {

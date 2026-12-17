@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f9b809f048` · branch `main` · 2026-12-17 09:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `70a4eb657b` · branch `main` · 2026-12-17 09:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -1049,6 +1049,7 @@
 - `eventos-despachante`
 - `eventos-inbox`
 - `cliente-respondeu-despachar`
+- `tarefas-inbox`
 
 ## Rotas protegidas no front
 
