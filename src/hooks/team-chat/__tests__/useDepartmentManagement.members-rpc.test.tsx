@@ -39,7 +39,7 @@ describe('membros e convite ? efeito e auditoria pela RPC', () => {
     f.resposta = { data: { ok: true }, error: null };
   });
 
-  it('exclui o convite por revoke_department_invite sem tocar em tabela', async () => {
+  it('exclui o convite por delete_department_invite sem tocar em tabela', async () => {
     const { result } = renderHook(() => useDeleteDepartmentInvite('dep-1'), { wrapper: TestQueryWrapper });
 
     await act(async () => {
@@ -47,7 +47,7 @@ describe('membros e convite ? efeito e auditoria pela RPC', () => {
     });
 
     expect(f.rpcs).toEqual([
-      { nome: 'revoke_department_invite', args: { p_invite_id: 'inv-1' } },
+      { nome: 'delete_department_invite', args: { p_invite_id: 'inv-1' } },
     ]);
     expect(f.tabelas).toEqual([]);
   });
