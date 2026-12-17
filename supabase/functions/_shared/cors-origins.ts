@@ -12,6 +12,7 @@
 // padrao do projeto (zappwebv2-promo-brindes-2027.vercel.app) nao entra de proposito.
 export const EXACT_ALLOWED_ORIGINS = new Set([
   'https://zapp-web-v2.vercel.app',
+  'https://zapp-web-v2-rosy.vercel.app',
   'https://zappweb.app.br',
   'https://www.zappweb.app.br',
 ]);
@@ -21,6 +22,7 @@ export const FALLBACK_ORIGIN = 'https://zapp-web-v2.vercel.app';
 
 export const ORIGIN_PATTERNS = [
   /^https:\/\/zappwebv2-[a-z0-9-]+-promo-brindes-2027\.vercel\.app$/,
+  /^https:\/\/zapp-web-v2-[a-z0-9-]+-promo-brindes-2027\.vercel\.app$/,
 ];
 
 // Z020: origens localhost são aceitáveis apenas fora de produção.
