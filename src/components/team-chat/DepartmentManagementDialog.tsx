@@ -6,11 +6,13 @@ import { DepartmentMembersView } from './department-management/DepartmentMembers
 import { DepartmentInvitesView } from './department-management/DepartmentInvitesView';
 import { DepartmentWhatsAppView } from './department-management/DepartmentWhatsAppView';
 import { DepartmentAuditView } from './department-management/DepartmentAuditView';
+import { DepartmentManagersView } from './department-management/DepartmentManagersView';
 
-type TabKey = 'members' | 'invites' | 'whatsapp' | 'audit';
+type TabKey = 'members' | 'managers' | 'invites' | 'whatsapp' | 'audit';
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: 'members', label: 'Membros' },
+  { key: 'managers', label: 'Gestores' },
   { key: 'invites', label: 'Convites' },
   { key: 'whatsapp', label: 'WhatsApp' },
   { key: 'audit', label: 'Auditoria' },
@@ -56,6 +58,9 @@ export function DepartmentManagementDialog({ open, onOpenChange, department, cur
         <div className="flex-1 overflow-auto">
           {tab === 'members' && (
             <DepartmentMembersView departmentId={department.id} currentUserName={currentUserName} isAdmin={isAdmin} />
+          )}
+          {tab === 'managers' && (
+            <DepartmentManagersView departmentId={department.id} isAdmin={isAdmin} />
           )}
           {tab === 'invites' && (
             <DepartmentInvitesView departmentId={department.id} currentUserName={currentUserName} isAdmin={isAdmin} />
