@@ -3945,6 +3945,7 @@
     "useAIBudgetSummary",
     "useAIFeatureNavigation",
     "useAIInsights",
+    "useAIProviderCredentialAlert",
     "useAIProviders",
     "useAIStats",
     "useAIUsageDashboard",
@@ -6455,6 +6456,7 @@
     "useABTest",
     "useAIFeatureNavigation",
     "useAIInsights",
+    "useAIProviderCredentialAlert",
     "useAIProviders",
     "useAIStats",
     "useAbandonmentRate",
@@ -7814,9 +7816,9 @@
   },
   {
    "modulo": "components/settings",
-   "arquivos": 47,
-   "testes": 48,
-   "linhas": 8317,
+   "arquivos": 49,
+   "testes": 49,
+   "linhas": 8511,
    "itens_menu": [
     "Configurações",
     "Skins"
@@ -7826,8 +7828,9 @@
     "themes"
    ],
    "rotas_http": [],
-   "componentes": 38,
+   "componentes": 39,
    "hooks_locais": [
+    "useAIProviderCredentialAlert",
     "useAIProviders",
     "useActionFeedback",
     "useAppBootstrap",
@@ -8013,6 +8016,7 @@
     "components/performance",
     "components/queues",
     "components/theme",
+    "hooks/settings",
     "pages"
    ],
    "depende_de_modulos": [
@@ -8032,6 +8036,7 @@
     "hooks/crm",
     "hooks/inbox",
     "hooks/integrations",
+    "hooks/settings",
     "hooks/shortcuts",
     "hooks/sla",
     "hooks/storage",
@@ -13521,6 +13526,49 @@
    ]
   },
   {
+   "modulo": "hooks/settings",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 30,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [
+    "useAIProviderCredentialAlert"
+   ],
+   "hooks_definidos": [
+    "useAIProviderCredentialAlert"
+   ],
+   "edges": [],
+   "tabelas": [
+    "ai_usage_logs"
+   ],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "ai_usage_logs"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/settings"
+   ],
+   "depende_de_modulos": [
+    "components/settings",
+    "integrations/supabase"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query"
+   ]
+  },
+  {
    "modulo": "hooks/shortcuts",
    "arquivos": 4,
    "testes": 3,
@@ -13867,6 +13915,7 @@
     "useAIBudgetSummary",
     "useAIFeatureNavigation",
     "useAIInsights",
+    "useAIProviderCredentialAlert",
     "useAIProviders",
     "useAIStats",
     "useAIUsageDashboard",
@@ -15931,6 +15980,7 @@
     "hooks/reactions",
     "hooks/realtime",
     "hooks/security",
+    "hooks/settings",
     "hooks/sla",
     "hooks/sticker-picker",
     "hooks/storage",
@@ -16747,6 +16797,7 @@
     "useAIBudgetSummary",
     "useAIFeatureNavigation",
     "useAIInsights",
+    "useAIProviderCredentialAlert",
     "useAIProviders",
     "useAIStats",
     "useAIUsageDashboard",
@@ -18372,6 +18423,7 @@
     "useAIBudgetSummary",
     "useAIFeatureNavigation",
     "useAIInsights",
+    "useAIProviderCredentialAlert",
     "useAIProviders",
     "useAIStats",
     "useAIUsageDashboard",

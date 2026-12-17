@@ -30,6 +30,7 @@
     "useAIBudgetSummary",
     "useAIFeatureNavigation",
     "useAIInsights",
+    "useAIProviderCredentialAlert",
     "useAIProviders",
     "useAIStats",
     "useAIUsageDashboard",
@@ -721,6 +722,7 @@
     "useAIBudgetSummary",
     "useAIFeatureNavigation",
     "useAIInsights",
+    "useAIProviderCredentialAlert",
     "useAIProviders",
     "useAIStats",
     "useAIUsageDashboard",
@@ -1807,7 +1809,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1813
+   "arquivos_puxados": 1816
   },
   {
    "protegida": false,
@@ -8617,6 +8619,7 @@
    "arquivo": "src/components/settings/SettingsView.tsx",
    "registrada_em": "src/pages/ViewRouter.tsx",
    "hooks": [
+    "useAIProviderCredentialAlert",
     "useAIProviders",
     "useActionFeedback",
     "useAppBootstrap",
@@ -8681,6 +8684,7 @@
     "useUserSettings"
    ],
    "hooks_locais": [
+    "useAIProviderCredentialAlert",
     "useAIProviders",
     "useActionFeedback",
     "useAppBootstrap",
@@ -8805,7 +8809,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 178
+   "arquivos_puxados": 181
   },
   {
    "id": "sla",
@@ -9501,6 +9505,7 @@
     "useAIBudgetSummary",
     "useAIFeatureNavigation",
     "useAIInsights",
+    "useAIProviderCredentialAlert",
     "useAIProviders",
     "useAIStats",
     "useAIUsageDashboard",
@@ -10158,6 +10163,7 @@
     "useAIBudgetSummary",
     "useAIFeatureNavigation",
     "useAIInsights",
+    "useAIProviderCredentialAlert",
     "useAIProviders",
     "useAIStats",
     "useAIUsageDashboard",
@@ -11203,7 +11209,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1715
+   "arquivos_puxados": 1718
   },
   {
    "id": "team-chat",

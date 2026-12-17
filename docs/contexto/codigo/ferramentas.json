@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4994)",
+   "TypeScript (4998)",
    "Markdown (4033)",
    "SQL (3200)",
    "JSON (1942)",
@@ -3033,7 +3033,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 177
+    "ocorrencias": 179
    },
    {
     "papel": "status",
@@ -3803,20 +3803,12 @@
   "entrada": "src/main.tsx",
   "providers": [
    "AIProvider",
-   "AccessibleToastProvider",
    "AppErrorBoundary",
-   "AuthProvider",
    "BrowserRouter",
-   "CallSessionContext.Provider",
-   "CallSessionProvider",
    "EasterEggsProvider",
    "ErrorBoundary",
    "GlobalKeyboardProvider",
-   "HighContrastProvider",
-   "QuarantineMonitorProvider",
-   "QueryClientProvider",
-   "RealtimeSentimentAlertProvider",
-   "TooltipProvider"
+   "RealtimeSentimentAlertProvider"
   ]
  },
  "i18n": {

@@ -6590,6 +6590,7 @@
   ],
   "src/components/settings/AIProvidersManager.tsx": [
    "src/components/settings/ai-providers/AIProviderCard.tsx",
+   "src/components/settings/ai-providers/AIProviderCredentialAlert.tsx",
    "src/components/settings/ai-providers/AIProviderFormDialog.tsx",
    "src/components/settings/ai-providers/AIProviderHealthPanel.tsx",
    "src/components/settings/ai-providers/deletionImpact.ts",
@@ -6898,6 +6899,13 @@
    "src/components/ui/card.tsx",
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
+  ],
+  "src/components/settings/ai-providers/AIProviderCredentialAlert.tsx": [
+   "src/components/settings/ai-providers/ai-provider-credential-alert.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/settings/useAIProviderCredentialAlert.ts"
   ],
   "src/components/settings/ai-providers/AIProviderFormDialog.tsx": [
    "src/components/settings/ai-providers/types.ts",
@@ -10685,6 +10693,10 @@
    "src/lib/invokeEdge.ts",
    "src/lib/logger.ts",
    "src/lib/rlsError.ts"
+  ],
+  "src/hooks/settings/useAIProviderCredentialAlert.ts": [
+   "src/components/settings/ai-providers/ai-provider-credential-alert.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/shortcuts/defaultShortcuts.ts": [
    "src/hooks/ui/useCustomShortcuts.ts"

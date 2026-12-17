@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 988,
+ "total": 989,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -11398,6 +11398,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/settings/ai-providers/AIProviderCredentialAlert.tsx",
+   "exports": [
+    "AIProviderCredentialAlert"
+   ],
+   "export_default": null,
+   "linhas": 106,
+   "dominio": "components/settings",
+   "hooks_locais": [
+    "useAIProviderCredentialAlert"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/settings/ai-providers/AIProviderFormDialog.tsx",
    "exports": [
     "AIProviderFormDialog"
@@ -11433,7 +11449,7 @@
     "AIProvidersManager"
    ],
    "export_default": null,
-   "linhas": 153,
+   "linhas": 158,
    "dominio": "components/settings",
    "hooks_locais": [
     "useAIProviders",
@@ -14413,7 +14429,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 252,
+   "usado_por": 253,
    "orfao": false
   },
   {
@@ -14450,7 +14466,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 458,
+   "usado_por": 459,
    "orfao": false
   },
   {
@@ -14485,7 +14501,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 225,
+   "usado_por": 226,
    "orfao": false
   },
   {

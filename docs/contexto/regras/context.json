@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "70a4eb657b6ccd0ecd4b84ecd521b5b2fa1bc228",
+  "sha": "d9df182b5efad15521672089eeeae2ce9b0a3319",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-17 09:36 UTC",
-  "files_total": 15367,
-  "code_files": 8830,
-  "code_lines": 1345039
+  "generated_at": "2026-12-17 10:08 UTC",
+  "files_total": 15371,
+  "code_files": 8834,
+  "code_lines": 1345440
  },
  "version": "1.3.2",
- "facts_hash": "6145a69e58efe32c",
+ "facts_hash": "31be8e977f9f0977",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3200,
-   ".tsx": 2710,
-   ".ts": 2279,
+   ".tsx": 2712,
+   ".ts": 2281,
    ".mjs": 514,
    ".py": 125,
    ".cjs": 19,
@@ -88533,7 +88533,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2503,
+  "components_count": 2506,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -90788,6 +90788,10 @@
     "file": "src/hooks/security/usePasswordResetRequests.ts"
    },
    {
+    "name": "useAIProviderCredentialAlert",
+    "file": "src/hooks/settings/useAIProviderCredentialAlert.ts"
+   },
+   {
     "name": "useSipConnection",
     "file": "src/hooks/sip/useSipConnection.ts"
    },
@@ -92343,8 +92347,8 @@
   },
   {
    "module": "src/components",
-   "files": 2501,
-   "lines": 422132,
+   "files": 2504,
+   "lines": 422503,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -92692,8 +92696,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1202,
-   "lines": 190777,
+   "files": 1203,
+   "lines": 190807,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -94479,6 +94483,7 @@
     "select": [
      "src/components/settings/ai-providers/AIProviderHealthPanel.tsx",
      "src/hooks/analytics/useAIUsageDashboard.ts",
+     "src/hooks/settings/useAIProviderCredentialAlert.ts",
      "supabase/functions/_shared/ai-circuit.ts",
      "supabase/functions/_shared/ai-guards.ts"
     ],
@@ -97202,8 +97207,10 @@
    ],
    "ai_usage_logs": [
     "created_at",
+    "error_message",
     "function_name",
     "id",
+    "metadata",
     "status",
     "user_id"
    ],
@@ -110609,6 +110616,14 @@
     "msg": "Erro ao fazer upload do som"
    },
    {
+    "file": "src/components/settings/ai-providers/AIProviderCredentialAlert.tsx",
+    "msg": ";\n\n/**\n * Alerta de credencial RECUSADA por provedor de IA.\n *\n * Motivo medido em produção (13/12/2026): "
+   },
+   {
+    "file": "src/components/settings/ai-providers/AIProviderCredentialAlert.tsx",
+    "msg": ">\n      <CardHeader className="
+   },
+   {
     "file": "src/components/settings/ai-providers/AIProviderHealthPanel.tsx",
     "msg": " className="
    },
@@ -112603,6 +112618,10 @@
    {
     "file": "src/hooks/security/usePasswordResetRequests.ts",
     "msg": "Erro ao carregar solicitações"
+   },
+   {
+    "file": "src/hooks/settings/useAIProviderCredentialAlert.ts",
+    "msg": ";\n\n/**\n * Busca no ledger as chamadas recusadas e devolve o estado do componente de\n * alerta. "
    },
    {
     "file": "src/hooks/sip/useSipConnection.ts",
@@ -117135,6 +117154,10 @@
    {
     "file": "src/components/settings/ai-providers/AIProviderHealthPanel.tsx",
     "text": "R2-API-043: erro de LEITURA nao pode se passar por \"sem dados\". Falha de"
+   },
+   {
+    "file": "src/components/settings/ai-providers/ai-provider-credential-alert.ts",
+    "text": "deve conhecer o client do Supabase (`no-restricted-imports`)."
    },
    {
     "file": "src/components/settings/ai-providers/deletionImpact.ts",
@@ -136363,6 +136386,11 @@
     "file": "src/components/settings/ai-providers/AIProviderHealthPanel.tsx",
     "name": "HORAS_DA_JANELA",
     "value": "24"
+   },
+   {
+    "file": "src/components/settings/ai-providers/ai-provider-credential-alert.ts",
+    "name": "DIAS_DA_JANELA",
+    "value": "30"
    },
    {
     "file": "src/components/settings/media-library/useMediaLibrary.ts",
@@ -160677,6 +160705,14 @@
     "line": "return new Date(agora - period * 24 * 60 * 60 * 1000).toISOString();"
    },
    {
+    "file": "src/hooks/settings/useAIProviderCredentialAlert.ts",
+    "line": "const desde = new Date(Date.now() - DIAS_DA_JANELA * 24 * 60 * 60 * 1000).toISOString();"
+   },
+   {
+    "file": "src/hooks/settings/useAIProviderCredentialAlert.ts",
+    "line": "refetchInterval: 5 * 60 * 1000,"
+   },
+   {
     "file": "src/hooks/sla/useSLANotifications.ts",
     "line": "export const SLA_ALERT_DEDUPE_TTL_MS = 24 * 60 * 60 * 1000;"
    },
@@ -162285,6 +162321,10 @@
    {
     "file": "src/components/settings/ai-providers/AIProviderCard.tsx",
     "line": "transition={{ delay: index * 0.05, duration: 0.3 }}"
+   },
+   {
+    "file": "src/components/settings/ai-providers/AIProviderCredentialAlert.tsx",
+    "line": "* chamadas com 100% de erro — 4.333 `elevenlabs_http_401` e 2.908"
    },
    {
     "file": "src/components/settings/ai-providers/AIProviderHealthPanel.tsx",
@@ -200783,6 +200823,54 @@
    {
     "file": "src/components/settings/__tests__/ThemeCustomizer.test.tsx",
     "name": "Modo de Cor: clicar em Claro chama setTheme"
+   },
+   {
+    "file": "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx",
+    "name": "ehCredencialRecusada"
+   },
+   {
+    "file": "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx",
+    "name": "aceita 401/403 pelo http_status do ledger"
+   },
+   {
+    "file": "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx",
+    "name": "aceita 401 escrito só no texto, como as funções antigas gravam"
+   },
+   {
+    "file": "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx",
+    "name": "NÃO trata falha operacional como credencial recusada"
+   },
+   {
+    "file": "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx",
+    "name": "agruparCredenciaisRecusadas"
+   },
+   {
+    "file": "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx",
+    "name": "agrupa por provedor, conta as chamadas e junta as funções afetadas"
+   },
+   {
+    "file": "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx",
+    "name": "sem provider no metadata cai na função e não esconde a linha"
+   },
+   {
+    "file": "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx",
+    "name": "AIProviderCredentialAlert"
+   },
+   {
+    "file": "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx",
+    "name": "mostra o provedor, o total e as funções afetadas"
+   },
+   {
+    "file": "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx",
+    "name": "não aparece quando o único erro é operacional (429/500)"
+   },
+   {
+    "file": "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx",
+    "name": "não aparece sem nenhuma linha na janela"
+   },
+   {
+    "file": "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx",
+    "name": "erro de leitura não se passa por "
    },
    {
     "file": "src/components/settings/ai-providers/__tests__/AIProviderFormDialog.a11y.test.tsx",
@@ -292207,6 +292295,10 @@
    {
     "file": "src/hooks/security/useContactProtectionPolicy.ts",
     "limit": "20"
+   },
+   {
+    "file": "src/hooks/settings/useAIProviderCredentialAlert.ts",
+    "limit": "1000"
    },
    {
     "file": "src/hooks/sla/useApplicableSLA.ts",
@@ -385696,7 +385788,7 @@
   },
   "src/components/settings/AIProvidersManager.tsx": {
    "path": "src/components/settings/AIProvidersManager.tsx",
-   "lines": 153,
+   "lines": 158,
    "exports": [
     "function AIProvidersManager"
    ],
@@ -386232,9 +386324,10 @@
   },
   "src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx": {
    "path": "src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx",
-   "lines": 110,
+   "lines": 117,
    "is_test": true,
    "errors": [
+    " />,\n}));\n\nimport { AIProvidersManager } from ",
     ")).toHaveTextContent("
    ],
    "rule_comments": [
@@ -386922,6 +387015,20 @@
     "transition={{ delay: index * 0.05, duration: 0.3 }}"
    ]
   },
+  "src/components/settings/ai-providers/AIProviderCredentialAlert.tsx": {
+   "path": "src/components/settings/ai-providers/AIProviderCredentialAlert.tsx",
+   "lines": 106,
+   "exports": [
+    "function AIProviderCredentialAlert"
+   ],
+   "errors": [
+    ";\n\n/**\n * Alerta de credencial RECUSADA por provedor de IA.\n *\n * Motivo medido em produção (13/12/2026): ",
+    ">\n      <CardHeader className="
+   ],
+   "percents": [
+    "* chamadas com 100% de erro — 4.333 `elevenlabs_http_401` e 2.908"
+   ]
+  },
   "src/components/settings/ai-providers/AIProviderFormDialog.tsx": {
    "path": "src/components/settings/ai-providers/AIProviderFormDialog.tsx",
    "lines": 220,
@@ -386991,6 +387098,27 @@
    "pagination": [
     "50"
    ]
+  },
+  "src/components/settings/ai-providers/ai-provider-credential-alert.ts": {
+   "path": "src/components/settings/ai-providers/ai-provider-credential-alert.ts",
+   "lines": 83,
+   "exports": [
+    "const DIAS_DA_JANELA",
+    "interface LinhaDeUso",
+    "interface CredencialRecusada",
+    "function ehCredencialRecusada",
+    "function agruparCredenciaisRecusadas"
+   ],
+   "params": [
+    {
+     "name": "DIAS_DA_JANELA",
+     "value": "30"
+    }
+   ],
+   "rule_comments": [
+    "deve conhecer o client do Supabase (`no-restricted-imports`)."
+   ],
+   "doc": "Regras puras do alerta de credencial RECUSADA por provedor de IA. Ficam fora do componente por duas razões medidas pelo ratchet de lint: exportar funções de um arquivo que também exporta componente quebra o Fast Refresh (`react-refresh/only-export-components`), e o componente não deve conhecer o cli …"
   },
   "src/components/settings/ai-providers/deletionImpact.ts": {
    "path": "src/components/settings/ai-providers/deletionImpact.ts",
@@ -387091,6 +387219,28 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx": {
+   "path": "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx",
+   "lines": 170,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(alerta.textContent).toContain("
+   ],
+   "tests": [
+    "ehCredencialRecusada",
+    "aceita 401/403 pelo http_status do ledger",
+    "aceita 401 escrito só no texto, como as funções antigas gravam",
+    "NÃO trata falha operacional como credencial recusada",
+    "agruparCredenciaisRecusadas",
+    "agrupa por provedor, conta as chamadas e junta as funções afetadas",
+    "sem provider no metadata cai na função e não esconde a linha",
+    "AIProviderCredentialAlert",
+    "mostra o provedor, o total e as funções afetadas",
+    "não aparece quando o único erro é operacional (429/500)",
+    "não aparece sem nenhuma linha na janela",
+    "erro de leitura não se passa por "
    ]
   },
   "src/components/settings/ai-providers/__tests__/AIProviderFormDialog.a11y.test.tsx": {
@@ -428342,6 +428492,40 @@
     "contador ausente ou inválido vira 0, sem quebrar",
     "mensagemDeRecusa",
     "403 fala de permissão, 401 de sessão, resto diz que nada foi apagado"
+   ]
+  },
+  "src/hooks/settings/useAIProviderCredentialAlert.ts": {
+   "path": "src/hooks/settings/useAIProviderCredentialAlert.ts",
+   "lines": 30,
+   "exports": [
+    "function useAIProviderCredentialAlert"
+   ],
+   "tables": [
+    {
+     "table": "ai_usage_logs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "ai_usage_logs": [
+     "created_at",
+     "error_message",
+     "function_name",
+     "metadata"
+    ]
+   },
+   "errors": [
+    ";\n\n/**\n * Busca no ledger as chamadas recusadas e devolve o estado do componente de\n * alerta. "
+   ],
+   "hooks": [
+    "useAIProviderCredentialAlert"
+   ],
+   "temporal": [
+    "const desde = new Date(Date.now() - DIAS_DA_JANELA * 24 * 60 * 60 * 1000).toISOString();",
+    "refetchInterval: 5 * 60 * 1000,"
+   ],
+   "pagination": [
+    "1000"
    ]
   },
   "src/hooks/shortcuts/defaultShortcuts.ts": {
@@ -484633,10 +484817,25 @@
   }
  },
  "git": {
-  "sha": "70a4eb657b6ccd0ecd4b84ecd521b5b2fa1bc228",
+  "sha": "d9df182b5efad15521672089eeeae2ce9b0a3319",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d9df182b",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(lint): elimina as 4 violacoes do ratchet no alerta de credencial de IA (#4217)",
+    "files": [
+     "docs/pendencias/transcria-a-o-automa-tica-controlada-ia124.md",
+     "src/components/settings/AIProvidersManager.tsx",
+     "src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx",
+     "src/components/settings/ai-providers/AIProviderCredentialAlert.tsx",
+     "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx",
+     "src/components/settings/ai-providers/ai-provider-credential-alert.ts",
+     "src/hooks/settings/useAIProviderCredentialAlert.ts"
+    ]
+   },
    {
     "sha": "70a4eb65",
     "date": "2026-12-17",
@@ -485559,36 +485758,6 @@
     "files": [
      "scripts/db-audit/l39-codigos-backup-mfa.test.mjs"
     ]
-   },
-   {
-    "sha": "b7902c33",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(ledger): sincroniza 65 cards ja entregues e marca F86/TC-79 como pendencia real (#3995)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/ca-digo-morto-de-ui-c16.md",
-     "docs/pendencias/contabilizar-streaming-e-cancelamentos-ia053.md",
-     "docs/pendencias/e2e-quick-controls-volume-spec-ts-b1a-b5-s46.md",
-     "docs/pendencias/e2e-telefonia-no-ci-t86.md",
-     "docs/pendencias/elegibilidade-a-nica-de-sla-dash051.md",
-     "docs/pendencias/mensagem-de-ausa-ncia-hora-rio-de-atendimento-l07.md",
-     "docs/pendencias/painel-01-completo-f73.md",
-     "docs/pendencias/replay-integral-verde-ce20.md",
-     "docs/pendencias/replay-integral-verde-me24.md",
-     "docs/pendencias/reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-126.md",
-     "docs/pendencias/reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-ia125.md",
-     "docs/pendencias/testes-reais-contratos-de-provedor-isolamento-co-183.md",
-     "docs/pendencias/testes-reais-contratos-de-provedor-isolamento-co-ia181.md",
-     "src/components/inbox/chat/ChatPanelHeader.tsx",
-     "src/components/inbox/chat/__tests__/ChatPanelHeader.assumir.test.tsx",
-     "src/components/inbox/chat/__tests__/ChatPanelHeader.barra-acoes-c16.test.tsx",
-     "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx",
-     "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
-     "src/components/inbox/chat/__tests__/ChatPanelHeader.robo.test.tsx",
-     "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
-     "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -485605,12 +485774,12 @@
     5
    ],
    [
-    "docs/pendencias/_ordem.md",
+    "scripts/automation.config.json",
     3
    ],
    [
-    "scripts/automation.config.json",
-    3
+    "docs/pendencias/transcria-a-o-automa-tica-controlada-ia124.md",
+    2
    ],
    [
     "docs/integracoes/EVENTOS_INBOX.md",
@@ -485621,7 +485790,7 @@
     2
    ],
    [
-    "docs/pendencias/ca-digo-morto-de-ui-c16.md",
+    "docs/pendencias/_ordem.md",
     2
    ],
    [

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "70a4eb657b6ccd0ecd4b84ecd521b5b2fa1bc228",
+  "commit": "d9df182b5efad15521672089eeeae2ce9b0a3319",
   "branch": "main",
-  "data_commit": "2026-12-17T06:06:24-03:00",
+  "data_commit": "2026-12-17T06:58:54-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d9df182b",
+    "data": "2026-12-17",
+    "assunto": "fix(lint): elimina as 4 violacoes do ratchet no alerta de credencial de IA (#4217)"
+   },
    {
     "sha": "70a4eb65",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "8a635d6d",
     "data": "2026-12-15",
     "assunto": "chore(ledger): fecha E09, SL-006 e E83 com o run verde do e2e-logado na main (#4087)"
-   },
-   {
-    "sha": "ebfeb634",
-    "data": "2026-12-15",
-    "assunto": "docs(integracoes): proposta de contrato da mensagem automatica a cliente (#4081)"
    }
   ],
-  "arquivos_mudados_7d": 1109,
+  "arquivos_mudados_7d": 1110,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 562
+    "mudancas": 556
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15518,
-  "arquivos_codigo": 5657,
-  "linhas_codigo": 1039326,
+  "arquivos_total": 15522,
+  "arquivos_codigo": 5661,
+  "linhas_codigo": 1039727,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
-  "modulos": 152,
-  "componentes": 988,
-  "hooks": 610,
+  "modulos": 153,
+  "componentes": 989,
+  "hooks": 611,
   "edge_functions": 103,
   "tabelas": 276,
   "migrations": 1289,
   "cron_jobs": 56,
-  "testes": 3119,
+  "testes": 3120,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4033
@@ -767,8 +767,8 @@
    "linhas": 644
   },
   "src/components": {
-   "arquivos": 2501,
-   "linhas": 422132
+   "arquivos": 2504,
+   "linhas": 422503
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1202,
-   "linhas": 190777
+   "arquivos": 1203,
+   "linhas": 190807
   },
   "src/i18n": {
    "arquivos": 2,

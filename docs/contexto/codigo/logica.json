@@ -919,7 +919,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 465,
+   "usado_por": 466,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -975,6 +975,7 @@
     "hooks/reactions",
     "hooks/realtime",
     "hooks/security",
+    "hooks/settings",
     "hooks/sla",
     "hooks/sticker-picker",
     "hooks/storage",

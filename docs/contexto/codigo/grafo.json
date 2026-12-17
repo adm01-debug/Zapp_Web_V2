@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2631,
- "arestas": 9186,
+ "nos": 2634,
+ "arestas": 9194,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 511
+   "importado_por": 512
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,11 +14,11 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 462
+   "importado_por": 463
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 254
+   "importado_por": 255
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 227
+   "importado_por": 228
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -548,7 +548,7 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 1,
-   "importado_por": 71
+   "importado_por": 72
   },
   {
    "modulo": "pages",
@@ -596,14 +596,14 @@
    "importado_por": 28
   },
   {
+   "modulo": "components/settings",
+   "depende_de": 27,
+   "importado_por": 7
+  },
+  {
    "modulo": "components/dashboard",
    "depende_de": 20,
    "importado_por": 12
-  },
-  {
-   "modulo": "components/settings",
-   "depende_de": 26,
-   "importado_por": 6
   },
   {
    "modulo": "hooks/crm",

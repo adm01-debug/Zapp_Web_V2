@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 610,
+ "total": 611,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -12226,6 +12226,28 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/security/PasswordResetRequestsPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/settings/useAIProviderCredentialAlert.ts",
+   "hooks_exportados": [
+    "useAIProviderCredentialAlert"
+   ],
+   "linhas": 30,
+   "dominio": "hooks/settings",
+   "tabelas": [
+    "ai_usage_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/settings/ai-providers/AIProviderCredentialAlert.tsx"
    ],
    "coberto_por_testes": 0
   },
