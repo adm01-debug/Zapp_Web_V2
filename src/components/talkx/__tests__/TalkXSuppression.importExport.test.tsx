@@ -148,6 +148,7 @@ describe('ZAPP-07 — a lista de supressão nao sai do sistema', () => {
   it('não hã botão de exportar a lista, mesmo com can_download liberado', async () => {
     h.rows = [linhaRpc({ id: 'bl-1', origin: 'optout', reason: 'Opt-out solicitado', phone: '5511987654321' })];
     renderView();
+    fireEvent.click(screen.getByRole('button', { name: /Importar lista/i }));
 
     const dialog = await screen.findByRole('dialog');
 

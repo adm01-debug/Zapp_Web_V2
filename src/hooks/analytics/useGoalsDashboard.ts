@@ -329,6 +329,26 @@ export function useGoalsDashboard() {
     [goals, countsAnterior],
   );
 
+  // AA — variacao do Progresso Geral contra a janela anterior. `null` enquanto nao ha
+  // base de comparacao (periodo anterior zerado): melhor "sem dado" do que "+inf%" inventado.
+  const overallDelta = useMemo(() => {
+    if (!countsAnterior) return null;
+    const prevResolution = taxaDeResolucao(countsAnterior.closures, countsAnterior.handled);
+    const prevCurrent: Record<string, number | null> = {
+      'messages-sent': countsAnterior.messages,
+      'contacts-handled': countsAnterior.handled,
+      'resolution-rate': prevResolution,
+    };
+    const active = goals.filter(g => g.hasData !== false && Number.isFinite(g.target) && g.target > 0);
+    const prevActive = active.filter(g => prevCurrent[g.id] != null);
+    if (prevActive.length === 0) return null;
+    const prevProgress = Math.round(
+      prevActive.reduce((acc, g) => acc + Math.min((Math.max(0, prevCurrent[g.id] as number) / g.target) * 100, 100), 0) / prevActive.length,
+    );
+    if (prevProgress <= 0) return null;
+    return { pct: Math.round(((overallProgress - prevProgress) / prevProgress) * 100), previous: prevProgress };
+  }, [goals, countsAnterior, overallProgress]);
+
   // FASE1: acao "Atualizar progresso" do kebab. Invalida tudo que alimenta a aba
   // Metas (contagens do periodo, do periodo anterior e config) num refetch so.
   const atualizar = useCallback(() => {
@@ -372,6 +392,6 @@ export function useGoalsDashboard() {
     period, setPeriod, configDialogOpen, setConfigDialogOpen,
     showCelebration, setShowCelebration, celebrationData,
     goals, overallProgress, completedGoals, isLoading, dateRange,
-    progressoAnterior, rotuloAnterior: rotuloPeriodoAnterior(period), atualizar,
+    progressoAnterior, rotuloAnterior: rotuloPeriodoAnterior(period), overallDelta, atualizar,
   };
 }

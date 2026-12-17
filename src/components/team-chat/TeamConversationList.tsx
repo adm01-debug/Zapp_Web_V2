@@ -39,7 +39,7 @@ interface Props {
   onNewConversation?: () => void;
   currentUserId?: string;
   /** Booleano global ou predicado por departamento (TC-005/F47: gestor nomeado). */
-  canManageDepartments?: boolean | ((departmentId: string | null | undefined) => boolean);
+  canManageDepartments?: boolean | ((departmentId: string) => boolean);
   currentUserName?: string;
   loading?: boolean;
 }
@@ -56,7 +56,7 @@ export function TeamConversationList({
 }: Props) {
   const [search, setSearch] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
-  const gerenciaDepartamento = (departmentId: string | null | undefined) =>
+  const gerenciaDepartamento = (departmentId: string) =>
     typeof canManageDepartments === 'function'
       ? canManageDepartments(departmentId)
       : canManageDepartments === true;

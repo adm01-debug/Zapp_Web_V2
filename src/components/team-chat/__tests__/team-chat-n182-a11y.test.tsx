@@ -14,6 +14,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import 'vitest-axe/matchers';
 
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
 vi.mock('@/hooks/team-chat/useActiveDepartments', () => ({
   useActiveDepartments: () => ({
     data: [
