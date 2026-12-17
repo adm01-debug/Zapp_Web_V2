@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import { TeamConversation } from '@/hooks/team-chat/teamChatTypes';
+import { TeamConversation, TeamMember } from '@/hooks/team-chat/teamChatTypes';
 import { useActiveDepartments, ActiveDepartment } from '@/hooks/team-chat/useActiveDepartments';
 import { useAgentPresenceMap, type PresenceStatus } from '@/hooks/crm/useAgentPresence';
 import { DepartmentManagementDialog } from './DepartmentManagementDialog';
@@ -34,9 +34,10 @@ const PRESENCA_LABEL: Record<PresenceStatus, string> = {
  */
 function presenceDoOutro(conv: TeamConversation, currentUserId?: string): string | null {
   if (conv.type !== 'direct' || !currentUserId || !conv.members?.length) return null;
-  const outro = conv.members.find(
-    (m) => m.profile_id !== currentUserId && m.profile?.id !== currentUserId,
-  );
+  const ehEu = (m: TeamMember) =>
+    m.profile_id === currentUserId || m.profile?.id === currentUserId || m.profile?.user_id === currentUserId;
+  if (!conv.members.some(ehEu)) return null;
+  const outro = conv.members.find((m) => !ehEu(m));
   return outro?.profile?.user_id ?? null;
 }
 
