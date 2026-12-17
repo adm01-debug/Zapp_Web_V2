@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const LINHAS = [
   ['1', '2', '3'],
@@ -38,6 +38,8 @@ interface KeypadProps {
  * campos da tela (busca de contato, anotacao).
  */
 export function Keypad({ onKey, disabled = false, mode, onBackspace }: KeypadProps) {
+  // T75: com movimento reduzido a tecla nao encolhe ao toque — o retorno tatil fica so na cor.
+  const reduzirMovimento = useReducedMotion();
   useEffect(() => {
     if (disabled) return;
     const aoTeclar = (e: KeyboardEvent) => {
@@ -71,7 +73,7 @@ export function Keypad({ onKey, disabled = false, mode, onBackspace }: KeypadPro
           <motion.button
             key={digito}
             type="button"
-            whileTap={{ scale: 0.92 }}
+            whileTap={reduzirMovimento ? undefined : { scale: 0.92 }}
             disabled={disabled}
             onClick={() => onKey(digito)}
             aria-label={digito}
