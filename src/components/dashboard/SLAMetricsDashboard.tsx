@@ -126,7 +126,10 @@ export function SLAMetricsDashboard() {
           />
         </div>
         <div className="grid grid-cols-1 xl:grid-cols-[2fr_1fr] gap-4">
-          <SLAAgentTable agents={agents} />
+          <div className="space-y-4">
+            <SLAAgentTable agents={agents} />
+            <SLAByQueueTable rows={queues ?? []} loading={queuesLoading} />
+          </div>
           <div className="space-y-4">
             <SLASummaryCard
               periodFilter={period}
