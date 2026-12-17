@@ -71,6 +71,8 @@ function makeItem(name: string) {
 function setupSupabaseQuery(data: unknown[]) {
   const chain: Record<string, unknown> = {
     select: vi.fn().mockReturnThis(),
+    // ZAPP-14: a listagem filtra `archived_at IS NULL`.
+    is: vi.fn().mockReturnThis(),
     order: vi.fn().mockReturnThis(),
     range: vi.fn().mockResolvedValue({ data, error: null }),
     update: vi.fn().mockReturnValue({ eq: vi.fn().mockResolvedValue({ error: null }), in: vi.fn().mockResolvedValue({ error: null }) }),
@@ -129,7 +131,8 @@ describe('N-151 — controles sem nome na Biblioteca de Mídia', () => {
 
     for (const nome of [ALFA, BETA]) {
       expect(screen.getByRole('button', { name: `Renomear ${nome}` })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: `Excluir ${nome}` })).toBeInTheDocument();
+      // ZAPP-14: a acao da linha virou arquivamento (nao apaga mais o arquivo).
+      expect(screen.getByRole('button', { name: `Arquivar ${nome}` })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: `Favoritar ${nome}` })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: `Tocar prévia de ${nome}` })).toBeInTheDocument();
     }

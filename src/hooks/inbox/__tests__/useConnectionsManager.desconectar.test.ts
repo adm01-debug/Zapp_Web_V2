@@ -24,6 +24,8 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: () => ({
       select: () => ({
+        // Audit ZAPP-15: a listagem filtra desativadas com `.is('removed_at', null)`.
+        is: () => ({ order: () => Promise.resolve({ data: m.rows, error: null }) }),
         order: () => Promise.resolve({ data: m.rows, error: null }),
       }),
       update: () => ({

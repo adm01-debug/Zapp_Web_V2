@@ -90,8 +90,6 @@ export interface TeamMember {
   member_role?: TeamMemberRole;
   profile?: {
     id: string;
-    /** F73/TC66 — chave da presença (`useAgentPresenceMap` indexa por auth id). */
-    user_id?: string;
     name: string;
     email: string | null;
     avatar_url: string | null;
@@ -111,6 +109,8 @@ export interface TeamMessage {
   media_path?: string | null;
   reply_to_id: string | null;
   is_edited: boolean;
+  /** ZAPP-21: quando o autor apagou (a linha e o conteudo ficam para auditoria). */
+  deleted_at?: string | null;
   status?: string | null;
   created_at: string;
   updated_at: string;
