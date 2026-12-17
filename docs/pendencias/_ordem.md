@@ -422,8 +422,8 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 407. [IA-125](<reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-ia125.md>) — Reprodução/streaming e confirmação de áudio enviado · **P2** · IMPLEMENTADO (15/12/2026)
 408. [126](<reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-126.md>) — Reprodução/streaming e confirmação de áudio enviado · **P2** · IMPLEMENTADO (15/12/2026)
 409. [IA-129](<comandos-de-voz-autenticados-e-por-papel-ia129.md>) — Comandos de voz autenticados e por papel · **P2** · PARCIAL
-410. [F12](<autorizaa-a-o-por-is-admin-or-supervisor-f12.md>) — Autorização por is_admin_or_supervisor · **P2** · PARCIAL
-411. [R9](<autorizaa-a-o-por-is-admin-or-supervisor-r9.md>) — Autorização por is_admin_or_supervisor · **P2** · PARCIAL
+410. [F12](<autorizaa-a-o-por-is-admin-or-supervisor-f12.md>) — Autorização por is_admin_or_supervisor · **P2** · IMPLEMENTADO
+411. [R9](<autorizaa-a-o-por-is-admin-or-supervisor-r9.md>) — Autorização por is_admin_or_supervisor · **P2** · IMPLEMENTADO
 412. [F29](<conversa-direta-sem-duplicar-f29.md>) — Conversa direta sem duplicar · **P2** · IMPLEMENTADO (card, 10/12/2026)
 413. [TC-002](<conversa-direta-sem-duplicar-tc002.md>) — Conversa direta sem duplicar · **P2** · IMPLEMENTADO (card, 10/12/2026)
 414. [F46](<sair-remover-membro-com-promoa-a-o-de-dono-f46.md>) — Sair/remover membro com promoção de dono · **P2** · IMPLEMENTADO (01/12/2026)
@@ -863,9 +863,9 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 848. [T92](<capacidades-contrato-revisados-t92.md>) — CAPACIDADES/CONTRATO revisados · **P3** · PARCIAL
 849. [IA-130](<comandos-realmente-executados-ia130.md>) — Comandos realmente executados · **P3** · IMPLEMENTADO (card, 10/12/2026)
 850. [TC](<funcionalidade-tc.md>) — Funcionalidade · **P3** · PARCIAL
-851. [F09](<vocabula-rio-a-nico-de-auditoria-de-departamento-f09.md>) — Vocabulário único de auditoria de departamento · **P3** · PARCIAL
-852. [TC-18](<vocabula-rio-a-nico-de-auditoria-de-departamento-tc18.md>) — Vocabulário único de auditoria de departamento · **P3** · PARCIAL
-853. [R5](<vocabula-rio-a-nico-de-auditoria-de-departamento-r5.md>) — Vocabulário único de auditoria de departamento · **P3** · PARCIAL
+851. [F09](<vocabula-rio-a-nico-de-auditoria-de-departamento-f09.md>) — Vocabulário único de auditoria de departamento · **P3** · IMPLEMENTADO
+852. [TC-18](<vocabula-rio-a-nico-de-auditoria-de-departamento-tc18.md>) — Vocabulário único de auditoria de departamento · **P3** · IMPLEMENTADO
+853. [R5](<vocabula-rio-a-nico-de-auditoria-de-departamento-r5.md>) — Vocabulário único de auditoria de departamento · **P3** · IMPLEMENTADO
 854. [TC-009](<recibos-e-reaa-a-es-com-conversation-id-fora-ado-tc009.md>) — Recibos e reações com conversation_id forçado · **P3** · PARCIAL
 855. [A7C](<recibos-e-reaa-a-es-com-conversation-id-fora-ado-a7c.md>) — Recibos e reações com conversation_id forçado · **P3** · PARCIAL
 856. [A7A](<a-ndice-keyset-pa-gina-por-cursor-leitura-em-lot-a7a.md>) — Índice keyset, página por cursor, leitura em lote, view de leitura, busca com trecho · **P3** · PARCIAL
