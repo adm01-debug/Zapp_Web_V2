@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, KeyboardEvent } from 'react';
-import { Search, X, Plus, MessageSquare, Users, Hash, Settings2, Pin } from 'lucide-react';
+import { Search, X, Plus, MessageSquare, Users, Hash, Settings2, Pin, AtSign } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -9,6 +9,7 @@ import { TeamConversation, TeamMember } from '@/hooks/team-chat/teamChatTypes';
 import { useActiveDepartments, ActiveDepartment } from '@/hooks/team-chat/useActiveDepartments';
 import { useAgentPresenceMap, type PresenceStatus } from '@/hooks/crm/useAgentPresence';
 import { DepartmentManagementDialog } from './DepartmentManagementDialog';
+import { TeamMentionsDialog } from './TeamMentionsDialog';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion } from 'framer-motion';
@@ -73,6 +74,8 @@ export function TeamConversationList({
   loading = false,
 }: Props) {
   const [search, setSearch] = useState('');
+  // TC-79: `team_message_mentions` existia no banco sem nenhuma tela que a lesse.
+  const [mencoesAbertas, setMencoesAbertas] = useState(false);
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
   const [managingDept, setManagingDept] = useState<ActiveDepartment | null>(null);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
@@ -131,6 +134,9 @@ export function TeamConversationList({
             </Button>
           )}
         </div>
+        <Button size="icon" variant="ghost" className="h-8 w-8 shrink-0" onClick={() => setMencoesAbertas(true)} aria-label="Menções a você">
+          <AtSign className="w-4 h-4" />
+        </Button>
         {onNewConversation && (
           <Button size="icon" variant="ghost" className="h-8 w-8 shrink-0" onClick={onNewConversation} aria-label="Nova conversa">
             <Plus className="w-4 h-4" />
@@ -293,6 +299,15 @@ export function TeamConversationList({
           department={managingDept}
           currentUserName={currentUserName ?? ''}
           isAdmin={!!canManageDepartments}
+        />
+      )}
+
+      {/* Montado só quando aberto: fechado não custa consulta nem exige o provider de query. */}
+      {mencoesAbertas && (
+        <TeamMentionsDialog
+          open
+          onOpenChange={setMencoesAbertas}
+          onSelect={onSelect}
         />
       )}
     </div>

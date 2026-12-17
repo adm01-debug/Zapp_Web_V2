@@ -165,12 +165,19 @@ export function PlaybooksManager() {
         is_active: isActive,
       };
 
-      const { error } = selectedPlaybook
-        ? await supabase.from('playbooks').update(payload).eq('id', selectedPlaybook.id)
-        : await supabase.from('playbooks').insert(payload);
+      // `select('id')` devolve as linhas afetadas: a policy de escrita de `playbooks` filtra por
+      // dono, entao um UPDATE em playbook de outro perfil nao falha — volta vazio. Sem ler isso,
+      // a tela anunciava "atualizado" para uma alteracao que o banco descartou.
+      const { data: afetadas, error } = selectedPlaybook
+        ? await supabase.from('playbooks').update(payload).eq('id', selectedPlaybook.id).select('id')
+        : await supabase.from('playbooks').insert(payload).select('id');
 
       if (error) {
         toast.error('Erro ao salvar');
+        return;
+      }
+      if (selectedPlaybook && (afetadas?.length ?? 0) === 0) {
+        toast.error('Este playbook não pode ser alterado por você');
         return;
       }
       toast.success(selectedPlaybook ? 'Playbook atualizado' : 'Playbook criado');
@@ -188,9 +195,13 @@ export function PlaybooksManager() {
     deletingRef.current = true;
     setDeleting(true);
     try {
-      const { error } = await supabase.from('playbooks').delete().eq('id', alvo.id);
+      const { data: removidas, error } = await supabase.from('playbooks').delete().eq('id', alvo.id).select('id');
       if (error) {
         toast.error('Erro ao remover');
+        return;
+      }
+      if ((removidas?.length ?? 0) === 0) {
+        toast.error('Este playbook não pode ser removido por você');
         return;
       }
       toast.success('Playbook removido');
