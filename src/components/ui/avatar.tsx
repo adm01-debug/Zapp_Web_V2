@@ -40,6 +40,10 @@ const Avatar = React.forwardRef<
 ));
 Avatar.displayName = AvatarPrimitive.Root.displayName;
 
+// O bucket `avatars` e privado (medido em 17/12/2026), mas quem grava a foto gravou
+// URL `/object/public/avatars/...`: 3.919 contatos com foto que nao abre. Resolver aqui
+// conserta toda tela de uma vez — todo avatar do app passa por este componente. `src` que
+// nao e objeto desse bucket segue intacto.
 const AvatarImage = React.forwardRef<
   React.ElementRef<typeof AvatarPrimitive.Image>,
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
