@@ -1,4 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
+import { QueryClientContext, useQuery } from '@tanstack/react-query';
+import { useContext } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 
 /**
@@ -105,21 +106,42 @@ export function semConteudo(dados: ContactCrmAttributes | null): boolean {
   );
 }
 
+/**
+ * Busca os atributos de um contato. Exportada porque algumas telas precisam dos
+ * atributos fora do react-query (arvore sem QueryClient) e nao podem pagar o
+ * erro "No QueryClient set" que `useQuery` lanca nesse caso.
+ */
+export async function buscarAtributosCrm(
+  contactId: string,
+): Promise<ContactCrmAttributes | null> {
+  const { data, error } = await (supabase.rpc as unknown as RpcDinamica)(
+    'talkx_contact_attributes_batch',
+    { p_contact_ids: [contactId] },
+  );
+  if (error) throw error;
+  const linhas = Array.isArray(data) ? data : [];
+  // A RPC devolve 0 linhas quando o contato não tem projeção OU quando a RLS
+  // esconde o contato: nos dois casos a tela mostra vazio, nunca zeros.
+  return linhas.length === 0 ? null : mapContactCrmAttributes(linhas[0]);
+}
+
 export function useContactCrmAttributes(contactId: string | null | undefined) {
+  // `useQuery` lança "No QueryClient set" mesmo com `enabled: false`, e o painel
+  // do copiloto também roda em árvores sem provider (preview e testes). Sem
+  // provider devolvemos o mesmo formato vazio em vez de derrubar a tela.
+  const temProvider = useContext(QueryClientContext) !== undefined;
+  const vazio = { data: null, isLoading: false, isError: false, isSuccess: false, error: null };
+  return temProvider ? useQueryComProvider(contactId) : vazio;
+}
+
+function useQueryComProvider(contactId: string | null | undefined) {
   return useQuery({
     queryKey: ['contact-crm-attributes', contactId],
     enabled: typeof contactId === 'string' && contactId !== '',
     staleTime: 60_000,
     queryFn: async (): Promise<ContactCrmAttributes | null> => {
-      const { data, error } = await (supabase.rpc as unknown as RpcDinamica)(
-        'talkx_contact_attributes_batch',
-        { p_contact_ids: [contactId] },
-      );
-      if (error) throw error;
-      const linhas = Array.isArray(data) ? data : [];
-      // A RPC devolve 0 linhas quando o contato não tem projeção OU quando a RLS
-      // esconde o contato: nos dois casos a tela mostra vazio, nunca zeros.
-      return linhas.length === 0 ? null : mapContactCrmAttributes(linhas[0]);
+      if (typeof contactId !== 'string' || contactId === '') return null;
+      return buscarAtributosCrm(contactId);
     },
   });
 }

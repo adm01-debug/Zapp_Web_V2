@@ -9,7 +9,11 @@ vi.mock('@/hooks/crm/useContactCrmAttributes', async () => {
   const real = await vi.importActual<typeof import('@/hooks/crm/useContactCrmAttributes')>(
     '@/hooks/crm/useContactCrmAttributes',
   );
-  return { ...real, useContactCrmAttributes: () => h.estado() };
+  return {
+    ...real,
+    useContactCrmAttributes: () => h.estado(),
+    buscarAtributosCrm: async () => h.estado().data,
+  };
 });
 
 import { RadarPhase8to15Panel } from '../RadarPhase8to15Panel';
