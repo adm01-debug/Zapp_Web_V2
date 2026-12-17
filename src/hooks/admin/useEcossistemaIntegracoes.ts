@@ -15,7 +15,7 @@
  * `external_project_keys.api_key_hash` NUNCA é selecionado: a tela diz que a chave
  * existe e está ativa, nunca o material dela.
  */
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { describeAccessError, isAccessDeniedError } from '@/lib/rlsError';
@@ -57,6 +57,28 @@ export interface ColaboradorEspelhado {
   updated_at: string | null;
 }
 
+/**
+ * Rota de instância: qual conexão do WhatsApp atende cada par projeto/audiência.
+ * A edge `external-send-message` resolve a instância nesta ordem — instância da própria
+ * linha, ESTA rota, instância padrão do ambiente — e falha fechada sem nenhuma das três
+ * (`resolveInstance`, index.ts:313). Até esta tela a tabela só podia ser preenchida por SQL.
+ */
+export interface RotaDeCanal {
+  id: string;
+  project: string;
+  audience: 'collaborator' | 'group';
+  instance_id: string;
+  enabled: boolean;
+  updated_at: string | null;
+}
+
+export interface InstanciaDisponivel {
+  instance_id: string;
+  name: string | null;
+  status: string | null;
+  padrao: boolean;
+}
+
 export interface GrupoEspelhado {
   id: string;
   project: string | null;
@@ -77,6 +99,9 @@ interface ConsultaCrua extends PromiseLike<RespostaCrua> {
   select(colunas: string): ConsultaCrua;
   order(coluna: string, opcoes?: { ascending?: boolean }): ConsultaCrua;
   limit(quantidade: number): ConsultaCrua;
+  eq(coluna: string, valor: unknown): ConsultaCrua;
+  upsert(valores: Record<string, unknown>, opcoes?: { onConflict?: string }): PromiseLike<{ error: { message: string } | null }>;
+  delete(): ConsultaCrua;
 }
 
 /** Uma porta só para as tabelas `external_*`, ainda ausentes do tipo gerado. */
@@ -92,6 +117,15 @@ export function mascararTelefone(valor: unknown): string | null {
 
 function texto(valor: unknown): string | null {
   return typeof valor === 'string' && valor.trim() !== '' ? valor : null;
+}
+
+/** Recusa de escrita da rota: a RLS exige admin ou supervisor. */
+function mensagemDaEscrita(error: unknown): string {
+  if (isAccessDeniedError(error)) return describeAccessError(error);
+  const texto = error && typeof error === 'object' && 'message' in error ? String((error as { message: unknown }).message) : '';
+  if (texto.includes('external_channel_routing_project_fk')) return 'Projeto não cadastrado na porta de mensagens.';
+  if (texto.includes('external_channel_routing_audience_check')) return 'Público inválido: use colaborador ou grupo.';
+  return 'Não foi possível gravar a rota. Tente novamente.';
 }
 
 function mensagemDeErro(error: unknown): string {
@@ -222,6 +256,37 @@ export function mapGrupos(linhas: Record<string, unknown>[]): GrupoEspelhado[] {
   });
 }
 
+export function mapRotas(linhas: Record<string, unknown>[]): RotaDeCanal[] {
+  return linhas.flatMap((r) => {
+    const id = texto(r.id);
+    const project = texto(r.project);
+    const instance = texto(r.instance_id);
+    const audience = r.audience === 'group' ? 'group' : r.audience === 'collaborator' ? 'collaborator' : null;
+    if (!id || !project || !instance || !audience) return [];
+    return [{
+      id,
+      project,
+      audience,
+      instance_id: instance,
+      enabled: r.enabled !== false,
+      updated_at: texto(r.updated_at),
+    }];
+  });
+}
+
+export function mapInstancias(linhas: Record<string, unknown>[]): InstanciaDisponivel[] {
+  return linhas.flatMap((r) => {
+    const instance = texto(r.instance_id);
+    if (!instance) return [];
+    return [{
+      instance_id: instance,
+      name: texto(r.name),
+      status: texto(r.status),
+      padrao: r.is_default === true,
+    }];
+  });
+}
+
 export interface ResumoDoEcossistema {
   projetos: number;
   projetosAtivos: number;
@@ -248,16 +313,20 @@ export function useEcossistemaIntegracoes(habilitado: boolean) {
   const consulta = useQuery({
     queryKey: CHAVE_ECOSSISTEMA,
     queryFn: async () => {
-      const [projetos, chaves, colaboradores, grupos, envios] = await Promise.all([
+      const [projetos, chaves, colaboradores, grupos, envios, rotas, instancias] = await Promise.all([
         bancoDoEcossistema.from('external_projects').select('slug, nome, ativo'),
         // Sem `api_key_hash`: a tela diz que a chave existe, nunca o material dela.
         bancoDoEcossistema.from('external_project_keys').select('project, active, note, updated_at'),
         bancoDoEcossistema.from('external_collaborators').select('id, project, full_name, email, phone_e164, active, updated_at').order('updated_at', { ascending: false }).limit(200),
         bancoDoEcossistema.from('external_groups').select('id, project, group_key, display_name, active, instance_id').limit(200),
         bancoDoEcossistema.from('external_message_log').select('id, request_id, project, audience, channel, status, error_code, instance_id, created_at, completed_at').order('created_at', { ascending: false }).limit(100),
+        bancoDoEcossistema.from('external_channel_routing').select('id, project, audience, instance_id, enabled, updated_at').order('project', { ascending: true }),
+        // Instâncias para escolher na rota: mesma audiência da aba (a policy de
+        // `whatsapp_connections` também exige `is_admin_or_supervisor`).
+        bancoDoEcossistema.from('whatsapp_connections').select('instance_id, name, status, is_default').order('is_default', { ascending: false }),
       ]);
 
-      const primeiroErro = [projetos, chaves, colaboradores, grupos, envios].find((r) => r.error)?.error;
+      const primeiroErro = [projetos, chaves, colaboradores, grupos, envios, rotas, instancias].find((r) => r.error)?.error;
       if (primeiroErro) throw primeiroErro;
 
       const cruas: LinhasCruas = {
@@ -273,6 +342,8 @@ export function useEcossistemaIntegracoes(habilitado: boolean) {
         envios: mapEnvios(cruas.envios),
         colaboradores: mapColaboradores(cruas.colaboradores),
         grupos: mapGrupos(cruas.grupos),
+        rotas: mapRotas((rotas.data ?? []) as Record<string, unknown>[]),
+        instancias: mapInstancias((instancias.data ?? []) as Record<string, unknown>[]),
       };
     },
     enabled: habilitado,
@@ -284,6 +355,49 @@ export function useEcossistemaIntegracoes(habilitado: boolean) {
     await consulta.refetch();
   }, [consulta, habilitado]);
 
+  const [salvando, setSalvando] = useState(false);
+  const [erroDaRota, setErroDaRota] = useState<string | null>(null);
+
+  /**
+   * Grava a rota do par projeto/audiência. A chave única `(project, audience)` manda: a
+   * mesma dupla nunca gera duas rotas — a segunda gravação atualiza a primeira.
+   */
+  const salvarRota = useCallback(async (rota: { project: string; audience: 'collaborator' | 'group'; instance_id: string; enabled: boolean }) => {
+    if (salvando) return false;
+    setSalvando(true);
+    setErroDaRota(null);
+    try {
+      const { error } = await bancoDoEcossistema
+        .from('external_channel_routing')
+        .upsert({ ...rota, updated_at: new Date().toISOString() }, { onConflict: 'project,audience' });
+      if (error) {
+        setErroDaRota(mensagemDaEscrita(error));
+        return false;
+      }
+      await consulta.refetch();
+      return true;
+    } finally {
+      setSalvando(false);
+    }
+  }, [consulta, salvando]);
+
+  const removerRota = useCallback(async (id: string) => {
+    if (salvando) return false;
+    setSalvando(true);
+    setErroDaRota(null);
+    try {
+      const { error } = await bancoDoEcossistema.from('external_channel_routing').delete().eq('id', id);
+      if (error) {
+        setErroDaRota(mensagemDaEscrita(error));
+        return false;
+      }
+      await consulta.refetch();
+      return true;
+    } finally {
+      setSalvando(false);
+    }
+  }, [consulta, salvando]);
+
   const dados = consulta.data;
 
   return {
@@ -291,9 +405,15 @@ export function useEcossistemaIntegracoes(habilitado: boolean) {
     envios: dados?.envios ?? [],
     colaboradores: dados?.colaboradores ?? [],
     grupos: dados?.grupos ?? [],
+    rotas: dados?.rotas ?? [],
+    instancias: dados?.instancias ?? [],
     resumo: resumirEcossistema(dados?.projetos ?? []),
     carregando: consulta.isLoading,
     erro: consulta.error ? mensagemDeErro(consulta.error) : null,
+    salvando,
+    erroDaRota,
+    salvarRota,
+    removerRota,
     recarregar,
   };
 }
