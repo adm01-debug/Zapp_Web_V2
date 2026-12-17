@@ -11172,6 +11172,21 @@
       "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
     },
     {
+      "id": "legacy-absent-agents-presence",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/absent-agents-presence.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/absent-agents-presence.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-9c4f5a8dce298d70",
       "kind": "legacy",
       "files": [
