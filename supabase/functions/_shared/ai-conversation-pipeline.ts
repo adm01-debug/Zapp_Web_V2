@@ -48,6 +48,54 @@ export interface ConversationTurn {
   created_at?: string;
 }
 
+/** Teto do recorte enriquecido, igual ao do corpo (`MessageSchema.content`). */
+const MAX_CONTEUDO_ANEXO = 5000;
+
+const PLACEHOLDERS_ANEXO = new Set(['[áudio]', '[Áudio]', '[Imagem]', '[Vídeo]', '[Documento]', '[Arquivo]']);
+
+const limpoAnexo = (valor: unknown): string => (typeof valor === 'string' ? valor.trim() : '');
+
+/**
+ * IA-139 (item 1) — o recorte do período tem de chegar à IA com o MESMO
+ * enriquecimento que a tela aplica em `conteudoParaIA`: áudio transcrito, nome
+ * do documento e legenda de imagem/vídeo. Antes, `loadPeriodMessages` lia só
+ * `content` e o período analisado perdia toda a mídia. Texto puro passa
+ * inalterado, e a máscara de PII continua sendo aplicada depois, por quem chama.
+ */
+export function conteudoDoTurno(row: {
+  content?: string | null;
+  message_type?: string | null;
+  transcription?: string | null;
+  caption?: string | null;
+  media_filename?: string | null;
+}): string {
+  const tipo = row.message_type ?? 'text';
+  const content = row.content ?? '';
+  const placeholder = PLACEHOLDERS_ANEXO.has(content.trim());
+
+  if (tipo === 'audio' || tipo === 'ptt') {
+    const transcricao = limpoAnexo(row.transcription);
+    if (!transcricao) return content;
+    return `Áudio transcrito: ${transcricao.slice(0, 1000)}`;
+  }
+
+  if (tipo === 'document' || tipo === 'file') {
+    const nome = limpoAnexo(row.media_filename);
+    if (!nome) return content;
+    const legenda = limpoAnexo(row.caption);
+    const texto = legenda && legenda !== nome ? legenda : !placeholder && content.trim() !== nome ? content.trim() : '';
+    return (texto ? `Documento ${nome}: ${texto}` : `Documento ${nome}`).slice(0, MAX_CONTEUDO_ANEXO);
+  }
+
+  if ((tipo === 'image' || tipo === 'video') && placeholder) {
+    const legenda = limpoAnexo(row.caption);
+    if (!legenda) return content;
+    return `${tipo === 'image' ? 'Imagem' : 'Vídeo'} com legenda: ${legenda}`.slice(0, MAX_CONTEUDO_ANEXO);
+  }
+
+  return content;
+}
+
 /**
  * Checagem de visibilidade do contato (IA-004).
  *
@@ -105,100 +153,30 @@ export function resolvePeriodSince(periodDays: number, periodStart?: string | nu
  * CPF/CNPJ/cartão antes de qualquer coisa ir ao provedor de IA. Erro de leitura
  * é lançado: lista vazia silenciosa esconderia a falha.
  */
-export interface MessageWindow {
-  since?: string | null;
-  until?: string | null;
-  lastInteraction?: boolean;
-}
-
-/** Mesmo intervalo que a tela trata como “mesma interação” (PeriodFilterSelector). */
-const SESSION_GAP_MS = 4 * 60 * 60 * 1000;
-
-/**
- * IA-062 — traduz o recorte escolhido no seletor para a janela que o servidor lê.
- * `days` é o comportamento antigo (`periodStart` ou `agora - periodDays`); `custom`
- * usa as duas pontas; `all` não corta nada; `last_interaction` delega ao leitor
- * (só se sabe onde a sessão começou lendo de trás para frente).
- */
-export function resolveMessageWindow(input: {
-  periodMode?: string | null;
-  periodDays?: number | null;
-  periodStart?: string | null;
-  periodEnd?: string | null;
-}, now: Date = new Date()): MessageWindow {
-  const modo = input.periodMode ?? (typeof input.periodDays === 'number' ? 'days' : 'all');
-  if (modo === 'all') return {};
-  if (modo === 'last_interaction') return { lastInteraction: true };
-  if (modo === 'custom') {
-    // Data inválida não pode virar “sem corte” silencioso: nesse caso o cliente
-    // errou o cálculo e a tela mostraria um recorte que o servidor ignorou.
-    const since = input.periodStart ? Date.parse(input.periodStart) : NaN;
-    const until = input.periodEnd ? Date.parse(input.periodEnd) : NaN;
-    return {
-      since: Number.isNaN(since) ? null : new Date(since).toISOString(),
-      until: Number.isNaN(until) ? null : new Date(until).toISOString(),
-    };
-  }
-  return { since: resolvePeriodSince(input.periodDays ?? 1, input.periodStart, now) };
-}
-
 export async function loadPeriodMessages(
   client: SupabaseClient,
   contactId: string,
   sinceIso: string,
   cap: number = CONTEXT_LIMITS.maxMessages,
 ): Promise<ConversationTurn[]> {
-  return loadWindowMessages(client, contactId, { since: sinceIso }, cap);
-}
-
-/**
- * IA-062 — leitura da janela resolvida: `since`/`until` opcionais e o modo
- * “última interação”, que para de página quando encontra o gap de sessão.
- * O resto (paginação, tetos do contrato, enriquecimento de mídia, máscara de
- * documento, ordem cronológica) é exatamente o de `loadPeriodMessages`.
- */
-export async function loadWindowMessages(
-  client: SupabaseClient,
-  contactId: string,
-  window: MessageWindow,
-  cap: number = CONTEXT_LIMITS.maxMessages,
-): Promise<ConversationTurn[]> {
   const newestFirst: Array<{ id?: string | null; sender?: string | null; content?: string | null; created_at?: string | null; message_type?: string | null; transcription?: string | null; caption?: string | null; media_filename?: string | null }> = [];
   for (let offset = 0; offset < cap; offset += PERIOD_PAGE_SIZE) {
     const end = Math.min(offset + PERIOD_PAGE_SIZE, cap) - 1;
-    let query = client
+    const { data, error } = await client
       .from('messages')
       .select('id, sender, content, message_type, created_at, transcription, caption, media_filename')
       .eq('contact_id', contactId)
+      .gte('created_at', sinceIso)
       .or('is_deleted.is.null,is_deleted.eq.false')
-      .in('sender', ['agent', 'contact']);
-    if (window.since) query = query.gte('created_at', window.since);
-    if (window.until) query = query.lte('created_at', window.until);
-    const { data, error } = await query
+      .in('sender', ['agent', 'contact'])
       .order('created_at', { ascending: false })
       .range(offset, end);
     if (error) throw new Error(`Falha ao ler o histórico do período: ${error.message}`);
     const page = Array.isArray(data) ? data : [];
     newestFirst.push(...page);
-    // “Última interação”: a sessão termina no primeiro intervalo maior que o
-    // gap; a mensagem anterior a ele já é a conversa de outro dia.
-    if (window.lastInteraction && page.length >= 2) {
-      for (let i = 0; i < page.length - 1; i++) {
-        const novo = Date.parse(page[i]?.created_at ?? '');
-        const velho = Date.parse(page[i + 1]?.created_at ?? '');
-        if (!Number.isNaN(novo) && !Number.isNaN(velho) && novo - velho > SESSION_GAP_MS) {
-          newestFirst.length = newestFirst.length - page.length + i + 1;
-          return aplicarTetos(newestFirst);
-        }
-      }
-    }
     if (page.length < end - offset + 1) break;
   }
-  return aplicarTetos(newestFirst);
-}
 
-/** Teto por mensagem/agregado + enriquecimento de mídia + máscara, em ordem cronológica. */
-function aplicarTetos(newestFirst: Array<{ id?: string | null; sender?: string | null; content?: string | null; created_at?: string | null; message_type?: string | null; transcription?: string | null; caption?: string | null; media_filename?: string | null }>): ConversationTurn[] {
   // Teto agregado: mantém as mais NOVAS que cabem; o resto (mais antigo) sai.
   const kept: ConversationTurn[] = [];
   let totalChars = 0;
