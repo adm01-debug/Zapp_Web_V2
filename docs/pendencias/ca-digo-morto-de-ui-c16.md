@@ -39,7 +39,7 @@ reexports. Reconferência por `from '.*/<Nome>'`:
 ### Tinham consumidor (falso positivo da auditoria)
 
 `inbox/ai-tools/ToneSelector.tsx`, `inbox/ToolPanel.tsx`, `reports/ScheduledReportsManager.tsx`
-(2 consumidores), `dashboard/MetricComponents.tsx` (barril; **corrigido em 14/12/2026**: não tem consumidor),
+(2 consumidores), `dashboard/MetricComponents.tsx` (barril: as exportações têm consumidores),
 `tasks/useMyTasks.ts` (usado internamente por `vendor/promo-tarefas/hooks/tasks/useMyWorkItems.ts`),
 `a11y/KeyboardNavigation.tsx` (barril de `a11yHooks`/`a11yComponents`, consumidos por
 `WidgetConfigSheet` e `App`), `hooks/ui/index.ts` e demais barris.
@@ -62,27 +62,6 @@ reexports. Reconferência por `from '.*/<Nome>'`:
 | `hooks/team-chat/useTeamPresence.ts` | Presença de equipe já é entregue por `useAgentPresenceMap` (`hooks/crm/useAgentPresence.ts:191`) + `teamPresence.ts`, usados em `TeamMemberProfileHeader.tsx:55` e `TeamMemberDetails.tsx:48`. Um canal de presence por conversa seria um terceiro caminho. |
 | `hooks/team-chat/useTeamMessageSearch.ts` | A busca no histórico completo já está no próprio painel (`components/team-chat/useTeamChatPanel.ts:323`, RPC `search_team_messages`) — o hook é a mesma consulta em paralelo. |
 
-## Reconferencia 14/12/2026 — a linha do `MetricComponents` estava errada
-
-Na seção "Tinham consumidor (falso positivo da auditoria)" este card afirma que
-`dashboard/MetricComponents.tsx` é barril com exportações consumidas. Medido em
-`origin/main` (`a050fb12d2`, 14/12/2026):
-
-```
-grep -rn "MetricComponents" src                     -> 0 importadores
-grep -rn "from '@/components/dashboard/metrics'" src -> 0 importadores
-```
-
-O único consumidor de `components/dashboard/metrics/*` é o próprio barril
-(`MetricComponents.tsx:9`). A ilha `MetricComponents.tsx` + `dashboard/metrics/*`
-(`AnimatedMetricCard`, `TrendIndicator`, `MiniSparkline`, `MetricComparison`,
-`GoalProgressRing`) está fechada em si mesma: nada fora dela a importa.
-
-Conclusão: **a classificação de código morto está correta** e a linha acima deste card
-é que está errada — corrigida aqui. Confere com o levantamento independente de
-`docs/auditoria/orfaos-2026-12-14/` (PR #3994, categorias C para os `metrics/*`).
-
-Não há exclusão nesta rodada: a ilha só sai com varredura byte-a-byte e decisão do dono.
 ## Reconferencia 16/12/2026 ? os dois ultimos orfaos sem justificativa nesta lista
 
 Varredura de importadores em `origin/main` (`grep` por nome do arquivo em `src/**/*.{ts,tsx}`):
