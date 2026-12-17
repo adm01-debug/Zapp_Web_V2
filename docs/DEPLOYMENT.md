@@ -237,6 +237,13 @@ ELEVENLABS_API_KEY=xxx
 # Gmail
 GMAIL_CLIENT_ID=xxx.apps.googleusercontent.com
 GMAIL_CLIENT_SECRET=xxx
+
+# Sentry / GlitchTip (opcional — sem este secret o transporte das edges é no-op)
+# src/lib/sentryTransport.ts e _shared/sentry-transport.ts falam o protocolo de
+# envelope direto; a chave do DSN é publicável (write-only, sem read scope).
+SENTRY_DSN=xxx
+SENTRY_RELEASE=xxx        # opcional; se ausente usa DENO_DEPLOYMENT_ID
+SENTRY_ENVIRONMENT=production   # opcional
 ```
 
 ---
