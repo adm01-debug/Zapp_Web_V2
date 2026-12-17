@@ -11496,6 +11496,7 @@
       ],
       "reason": "Teste unitario do ratchet, executado junto do script principal."
       "id": "db-rpc-departamento-reconstruivel",
+      "id": "legacy-590540655caabee0",
       "kind": "legacy",
       "files": [
         "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
@@ -11506,6 +11507,10 @@
       ],
       "triggers": ["manual"],
       "reason": "Reconstroi as RPCs add_department_member/remove_department_member/delete_department_invite em PostgreSQL descartavel e prova ACL, gate de autoria e trilha de auditoria. Container proprio: roda no db-guard como os demais scripts/db-audit; o dispatcher nao executa esta operacao."
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Prova a RPC departamento_reconstruivel contra Postgres descartavel (exige Docker, fora da CI). Acompanha a migration supabase/migrations/20261214090000_rpc_departamento_reconstruivel.sql."
     }
   ],
   "ci": [
