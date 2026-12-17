@@ -34,6 +34,7 @@ import { formatPrice, ProductThumb, handleImageError, MetaTile, SectionCard, Col
 import { groupVariantsByColor } from './sendProductUtils';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { copiarTexto } from '@/lib/clipboard';
 
 /**
  * dd/MM para "Previsão de entrada" (E61) — null se data inválida/ausente.
@@ -461,9 +462,8 @@ export function ProductDetailDialog({ product, open, onOpenChange, onSend, produ
               <button
                 type="button"
                 onClick={() => {
-                  navigator.clipboard.writeText(dp.sku).then(
-                    () => toast.success('✅ SKU copiado'),
-                    () => toast.error('Erro ao copiar'),
+                  void copiarTexto(dp.sku).then((ok) =>
+                    ok ? toast.success('✅ SKU copiado') : toast.error('Erro ao copiar'),
                   );
                 }}
                 className={cn('text-muted-foreground hover:text-foreground transition-colors', CATALOG_FOCUS_VISIBLE)}
