@@ -14,7 +14,7 @@ import { PasswordStrengthMeter } from '@/components/auth/PasswordStrengthMeter';
 import {
   Shield, Users, Search, Crown, UserCog, User, History, RefreshCw,
   UserPlus, Building, Building2, Loader2,
-  AlertTriangle, CalendarClock, ChevronLeft, ChevronRight, Power, Fingerprint,
+  AlertTriangle, CalendarClock, ChevronLeft, ChevronRight, Power, Fingerprint, Share2,
   type LucideIcon,
 } from 'lucide-react';
 import { useUserRole, AppRole } from '@/hooks/system/useUserRole';
@@ -28,6 +28,7 @@ import { CronJobsTab } from './CronJobsTab';
 import { AiKillSwitchTab } from './AiKillSwitchTab';
 import { IdentidadesTab } from './IdentidadesTab';
 import { DepartamentosTab } from './DepartamentosTab';
+import { EventosTab } from './EventosTab';
 
 const roleIconMap = { admin: Crown, supervisor: UserCog, agent: User } as const;
 const roleLabelMap = { admin: 'Administrador', supervisor: 'Supervisor', agent: 'Atendente' } as const;
@@ -47,7 +48,7 @@ function normalizarLimiteChats(valor: number): number {
 
 type GoogleServiceKey = 'google_sheets' | 'google_docs' | 'google_calendar' | 'google_drive';
 
-type AdminTab = 'users' | 'audit' | 'identidades' | 'departamentos' | 'crm' | 'cron' | 'ia';
+type AdminTab = 'users' | 'audit' | 'identidades' | 'departamentos' | 'crm' | 'cron' | 'ia' | 'eventos';
 
 // SL-160/P2-3.4: a integração com Google Calendar não existe no produto (não há OAuth
 // nem sincronização em src/ ou supabase/functions — só a tela de demonstração, fora dos
@@ -206,6 +207,11 @@ export function AdminView() {
     ...(isAdmin ? ([['cron', CalendarClock, 'Tarefas agendadas']] as const) : []),
     // IA-009: só admin grava em `feature_flags` (RLS); supervisor nem vê a aba.
     ...(isAdmin ? ([['ia', Power, 'Desligar IA']] as const) : []),
+    // A malha de eventos (outbox/entregas/inbox) rodava sem tela: as tabelas têm RLS
+    // sem policy (só `service_role` lê) e as rotinas de conserto só tinham EXECUTE
+    // para `service_role`. As RPCs `eventos_painel_*`/`eventos_admin_*` exigem
+    // `is_admin` (42501 para supervisor), por isso a aba só aparece para admin.
+    ...(isAdmin ? ([['eventos', Share2, 'Eventos']] as const) : []),
   ];
 
   const navegarNasAbas = (event: KeyboardEvent<HTMLButtonElement>, tab: AdminTab) => {
@@ -527,6 +533,10 @@ export function AdminView() {
       ) : activeTab === 'ia' && isAdmin ? (
         <SectionErrorBoundary key="ia" sectionName="Desligar IA">
           <AiKillSwitchTab users={users} />
+        </SectionErrorBoundary>
+      ) : activeTab === 'eventos' && isAdmin ? (
+        <SectionErrorBoundary key="eventos" sectionName="Eventos">
+          <EventosTab />
         </SectionErrorBoundary>
       ) : null}
       </div>
