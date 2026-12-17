@@ -135,3 +135,10 @@ verify_jwt = false
 [functions.cliente-respondeu-despachar]
 verify_jwt = false
 
+
+# Recado interno entre sistemas (Zapp -> Evolution) sem acoplar o remetente ao
+# canal. Auth interna por header `x-zapp-notify-secret` comparado em tempo
+# constante com `ZAPP_NOTIFY_SECRET`; verify_jwt=false porque quem chama e outro
+# backend, nao um usuario logado. Sem o header certo responde 401.
+[functions.zapp-notify]
+verify_jwt = false
