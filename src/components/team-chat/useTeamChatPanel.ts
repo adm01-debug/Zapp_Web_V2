@@ -16,6 +16,7 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { uploadTeamMedia, TEAM_CHAT_FILES_BUCKET } from '@/hooks/team-chat/uploadTeamMedia';
 import { toast } from 'sonner';
+import { copiarTexto } from '@/lib/clipboard';
 
 const log = getLogger('TeamChatPanel');
 
@@ -405,7 +406,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   }, []);
 
   const handleCopyMessage = useCallback((content: string) => {
-    void navigator.clipboard.writeText(content).then(() => toast.success('Copiado!'));
+    void copiarTexto(content).then((ok) => (ok ? toast.success('Copiado!') : toast.error('Não foi possível copiar')));
   }, []);
 
   // R2-INB-058 (#350-B): o chamador precisa saber se o áudio foi enviado.
