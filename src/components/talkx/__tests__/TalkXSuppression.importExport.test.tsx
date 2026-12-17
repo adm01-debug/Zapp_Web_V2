@@ -25,10 +25,8 @@ const h = vi.hoisted(() => ({
   insertError: null as (Error & { code?: string }) | null,
 }));
 
-const baixarLista = vi.hoisted(() => vi.fn());
 vi.mock('@/components/talkx/suppression/talkxSuppressionFile', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
-  baixarListaDeSupressao: baixarLista,
   baixarModeloDeSupressao: vi.fn(),
 }));
 
@@ -38,7 +36,6 @@ vi.mock('sonner', () => ({ toast: { success: toastSuccess, error: toastError, in
 
 vi.mock('@/components/catalog/useSendProduct', () => ({ openContactChat: vi.fn() }));
 
-// X183 — "Exportar lista" expõe telefones; a tela só a mostra com can_download.
 vi.mock('@/hooks/system/useDownloadPermission', () => ({
   useDownloadPermission: () => ({ canDownload: true, isLoading: false }),
 }));
@@ -143,17 +140,14 @@ beforeEach(() => {
   h.rows = [];
   h.inserts = [];
   h.insertError = null;
-  baixarLista.mockReset();
   toastSuccess.mockReset();
   toastError.mockReset();
 });
 
-describe('E53 — importar lista de supressão', () => {
-  it('mostra o resumo e grava só as linhas válidas, com origem lista e motivo do catálogo', async () => {
-    // "Já na lista" precisa conhecer a lista carregada: o número já está suprimido.
-    h.rows = [linhaRpc({ id: 'bl-1', phone: '5511987654321' })];
+describe('ZAPP-07 — a lista de supressão nao sai do sistema', () => {
+  it('não hã botão de exportar a lista, mesmo com can_download liberado', async () => {
+    h.rows = [linhaRpc({ id: 'bl-1', origin: 'optout', reason: 'Opt-out solicitado', phone: '5511987654321' })];
     renderView();
-    fireEvent.click(screen.getByRole('button', { name: /Importar lista/i }));
 
     const dialog = await screen.findByRole('dialog');
 
@@ -224,5 +218,8 @@ describe('E53 — exportar lista de supressão', () => {
     expect(linhas).toHaveLength(2);
     expect(linhas.map((l) => l.telefone)).toEqual(['5511987654321', '5511911112222']);
     expect(linhas[0].origem).toBe('Opt-out solicitado');
+    // A importaão continua disponível; a exportaão da lista foi removida.
+    expect(await screen.findByRole('button', { name: /Importar lista/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Exportar lista/i })).toBeNull();
   });
 });
