@@ -29,6 +29,7 @@ import { ScheduleSettings } from '@/components/settings/ScheduleSettings';
 import { MessagesSettings } from '@/components/settings/MessagesSettings';
 import { AutomationSettings } from '@/components/settings/AutomationSettings';
 import { AppearanceSettings } from '@/components/settings/AppearanceSettings';
+import { ProfileDataSettings } from '@/components/settings/ProfileDataSettings';
 import { DevicesPanel } from '@/components/security/DevicesPanel';
 import { EmailSignaturesSettings } from '@/components/settings/EmailSignaturesSettings';
 import { ProfileSettings } from '@/components/settings/ProfileSettings';
@@ -75,6 +76,8 @@ const TABS_META: Record<string, { label: string; icon: LucideIcon; staffOnly: bo
   profile: { label: 'Meu perfil', icon: UserRound, staffOnly: false },
   // Assinatura e dado pessoal (RLS por dono em email_signatures): todo papel autenticado.
   'email-signatures': { label: 'Assinatura de e-mail', icon: Mail, staffOnly: false },
+  // Dado pessoal: todo papel autenticado edita o proprio nome, telefone e foto.
+  'meus-dados': { label: 'Meus dados', icon: UserRound, staffOnly: false },
 };
 
 // Grupos logicos montados olhando o CONTEUDO de cada painel (nao o nome):
@@ -243,9 +246,12 @@ export function SettingsView() {
           </TabsContent>
         )}
 
-        <TabsContent value="notifications">
-          <NotificationSettingsPanel />
+        <TabsContent value="meus-dados">
+          <ProfileDataSettings />
         </TabsContent>
+
+        <TabsContent value="notifications">
+          <NotificationSettingsPanel />        </TabsContent>
 
         <TabsContent value="appearance">
           <AppearanceSettings settings={settings} updateSettings={updateSettings} onResetOnboarding={handleResetOnboarding} isSaving={isSaving} onSave={saveAppearanceSettings} />
