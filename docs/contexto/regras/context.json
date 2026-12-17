@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "6d50a31502af0cdb764e71e7f461e980ca7c80e5",
+  "sha": "5ad28d78b6137f08d3bf2fa744113e5033767413",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-17 10:43 UTC",
+  "generated_at": "2026-12-17 12:15 UTC",
   "files_total": 15371,
   "code_files": 8834,
   "code_lines": 1345444
@@ -484817,10 +484817,19 @@
   }
  },
  "git": {
-  "sha": "6d50a31502af0cdb764e71e7f461e980ca7c80e5",
+  "sha": "5ad28d78b6137f08d3bf2fa744113e5033767413",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "5ad28d78",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs(tc79): confere RPC e tabela de mencoes em producao (#4227)",
+    "files": [
+     "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md"
+    ]
+   },
    {
     "sha": "6d50a315",
     "date": "2026-12-17",
@@ -485745,20 +485754,6 @@
      "src/components/docs/__tests__/featuresSectionsData.test.ts",
      "src/components/docs/featuresSectionsData.ts"
     ]
-   },
-   {
-    "sha": "ca40b17f",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "chore(docs): fecha 6 cards P1 defasados com prova na main (#4028)",
-    "files": [
-     "docs/pendencias/abster-se-sem-fundamento-ia089.md",
-     "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
-     "docs/pendencias/buscar-hista-rico-do-pera-odo-no-servidor-ia062.md",
-     "docs/pendencias/checagens-de-lana-amento-no-servidor-x120.md",
-     "docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md",
-     "docs/pendencias/pesquisa-csat-ao-cliente-l12.md"
-    ]
    }
   ],
   "hot_files": [
@@ -485777,6 +485772,10 @@
    [
     "scripts/automation.config.json",
     3
+   ],
+   [
+    "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
+    2
    ],
    [
     "docs/pendencias/transcria-a-o-automa-tica-controlada-ia124.md",
@@ -485823,15 +485822,7 @@
     2
    ],
    [
-    "docs/pendencias/abster-se-sem-fundamento-ia089.md",
-    2
-   ],
-   [
     "docs/pendencias/alerta-da-sua-te-logada-e83.md",
-    2
-   ],
-   [
-    "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
     2
    ],
    [
@@ -485839,7 +485830,11 @@
     2
    ],
    [
-    "docs/pendencias/buscar-hista-rico-do-pera-odo-no-servidor-ia062.md",
+    "docs/pendencias/carrinho-de-compras-e-mensagem-de-pagamento-pix--l21.md",
+    2
+   ],
+   [
+    "docs/pendencias/e2e-logado-na-main-sl006.md",
     2
    ]
   ]

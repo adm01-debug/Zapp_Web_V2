@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6d50a31502af0cdb764e71e7f461e980ca7c80e5` (2026-12-17T07:42:00-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5ad28d78b6137f08d3bf2fa744113e5033767413` (2026-12-17T08:11:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -442,17 +442,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104139 nós · 178150 arestas · 9272 comunidades · grafo do commit `6d50a315`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), react (1356), utils.ts (1272), TalkXSuppression.tsx (1068), sonner (1012), lucide-react (950), vitest (898), ref_node_fs (649), validation.ts (647), catalogShared.tsx (469), ref_https (466), cn (465)
+- 104140 nós · 178151 arestas · 9133 comunidades · grafo do commit `5ad28d78`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5505), react (1559), TalkXSuppression.tsx (1478), cn (1444), lucide-react (1117), button.tsx (939), vitest (923), ref_node_fs (683), useTeamChatPanel.ts (597), vendor/promo-tarefas/index.ts (592), DashboardView.tsx (558), e2e-isolated-runtime.unit.mjs (446)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (39)
 - ESTADO.md (27)
-- docs/pendencias/_ordem.md (22)
-- docs/talkx/ESTADOS.md (20)
+- docs/pendencias/_ordem.md (21)
 - docs/DB-INVENTORY.md (19)
+- docs/talkx/ESTADOS.md (19)
 - scripts/automation.config.json (19)
 - src/integrations/supabase/types.ts (13)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-17 `5ad28d78` docs(tc79): confere RPC e tabela de mencoes em producao (#4227)
 - 2026-12-17 `6d50a315` fix(types): espelha zapp_ultimo_sinal_em no contato derivado do WhatsApp (#4226)
 - 2026-12-17 `d9df182b` fix(lint): elimina as 4 violacoes do ratchet no alerta de credencial de IA (#4217)
 - 2026-12-17 `70a4eb65` fix(eventos): tarefas-inbox aceita o despachante de outro sistema (sem JWT) (#4180)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `4388bf7b` feat(integration-messages): restaura edge de envio unificado de mensagens — recupera #4141 (#4163)
 - 2026-12-15 `4caf0f28` fix(ci): destrava gates da malha de eventos do kit (0.19.8) e leva o Zapp de 0.3.1 para o motor completo (#4165)
 - 2026-12-16 `7189c7aa` feat(ia139): anexo no contexto da analise — legenda, nome de arquivo e transcricao por periodo (#4089)
-- 2026-12-15 `ad733cfb` feat(link): deeplink para conversa do colaborador abre a conversa certa (#4109)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

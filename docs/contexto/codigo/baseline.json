@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6d50a31502af0cdb764e71e7f461e980ca7c80e5",
+  "commit": "5ad28d78b6137f08d3bf2fa744113e5033767413",
   "branch": "main",
-  "data_commit": "2026-12-17T07:42:00-03:00",
+  "data_commit": "2026-12-17T08:11:19-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5ad28d78",
+    "data": "2026-12-17",
+    "assunto": "docs(tc79): confere RPC e tabela de mencoes em producao (#4227)"
+   },
    {
     "sha": "6d50a315",
     "data": "2026-12-17",
@@ -126,11 +131,6 @@
     "sha": "584d8a8f",
     "data": "2026-12-15",
     "assunto": "fix(contatos): desliga o expurgo definitivo da lixeira de contatos (CT-086) (#4111)"
-   },
-   {
-    "sha": "01b50252",
-    "data": "2026-12-15",
-    "assunto": "docs(ledger): uniao sem perda das 15 PRs de ledger em conflito (#4101)"
    }
   ],
   "arquivos_mudados_7d": 1111,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 555
+    "mudancas": 544
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 207
+    "mudancas": 203
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -207,14 +207,14 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 22
-   },
-   {
-    "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 19
+   },
+   {
+    "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 19
    },
    {
