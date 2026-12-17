@@ -15403,6 +15403,10 @@ export type Database = {
       }
     }
     Functions: {
+      archive_media_item: {
+        Args: { p_table: string; p_id: string }
+        Returns: undefined
+      }
       accept_department_invite: { Args: { p_code: string }; Returns: Json }
       add_agent_xp: {
         Args: { p_profile_id: string; p_xp: number }
@@ -18334,7 +18338,6 @@ export type Database = {
           id: string
           sender_id: string
           sender_name: string
-          snippet: string
         }[]
       }
       searchbox_budget_alert_tick: { Args: never; Returns: number }
