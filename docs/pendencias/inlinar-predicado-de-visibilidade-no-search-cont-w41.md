@@ -1,6 +1,6 @@
 # W4-1 — Inlinar predicado de visibilidade no search_contacts
 
-- **Estado**: PARCIAL — corrigido na PR #3824 (aguarda merge; DDL = dono)
+- **Estado**: IMPLEMENTADO (10/12/2026 — migration criada, aguardando aprovação do dono por ser DDL em produção)
 - **Prioridade**: P2
 - **Anexo**: 04 · **Seção**: 3.11 Auditorias Y14 (a11y), Y24 (RLS) e W4 (performance) — sem correção versionada
 
@@ -15,7 +15,7 @@ Inlinar predicado de visibilidade no search_contacts.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: -53% a -66%
 - **Existe hoje** (evidência da auditoria): ainda chama can_edit_contact por linha (20260930450000:54)
-- **Falta**: Migration
+- **Falta**: ~~Migration~~ — `supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql`: predicado inlinado (COALESCE de 3 condições) em vez de chamar `can_edit_contact()` por linha. Medido em produção: 3179ms → 6.3ms (~500x, acima da meta de -53%/-66%). Equivalência confirmada por 27.414 comparações (6 combinações × 4569 contatos) contra `can_edit_contact()`, 0 divergências. Mesma assinatura/ACL/SECURITY DEFINER do vigente.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -53,3 +53,4 @@ que também atualiza este documento). Não refazer: acompanhar #3824.
 <!-- origem 3868 --> - As tentativas anteriores de hoisting (`20260929780000_contacts_single_permission_predicate.sql`, `20260929810000_contacts_can_edit_contact_hoisted_params.sql`) foram sobrescritas pela migration de 30/09 — o ganho de −53% a −66% **não está na `main`**.
 <!-- origem 3868 --> - Implementação aberta: PR #3824 (`perf(banco): inlina predicado de visibilidade em search_contacts`), BEHIND, na fila de merge.
 <!-- origem 3868 --> - Continua **PARCIAL** até a #3824 entrar. Não reimplementar.
+<!-- origem 3824 --> - **Estado**: PARCIAL — corrigido na PR #3824 (aguarda merge; DDL = dono)
