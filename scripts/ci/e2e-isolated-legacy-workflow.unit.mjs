@@ -147,7 +147,10 @@ test('legado prepara Bun e ferramentas TLS antes do backend; browsers vêm da im
   const tls = onlyStep(steps, step => /libnss3-tools/.test(runOf(step)), 'ferramentas TLS');
   assert.equal(nestedValue(bun, 'with', 'bun-version'), '1.4.0');
   assert.match(runOf(install), /bun install --frozen-lockfile --ignore-scripts/);
-  assert.match(runOf(tls), /sudo apt-get update\n.*sudo apt-get install --no-install-recommends -y openssl libnss3-tools/);
+  // `apt-get update` pode vir com retry do mirror (`-o Acquire::Retries=3`) e aviso
+  // nao bloqueante quando o mirror de terceiro responde 403 (PR #3844). O contrato
+  // continua exigindo o update e o install, nesta ordem, antes do controller.
+  assert.match(runOf(tls), /sudo apt-get update(?: -o Acquire::Retries=\d+)?[^\n]*\n[\s\S]*?sudo apt-get install --no-install-recommends -y openssl libnss3-tools/);
   assert.ok(steps.indexOf(install) < steps.indexOf(controller));
   assert.ok(steps.indexOf(tls) < steps.indexOf(controller));
   assert.doesNotMatch(steps.map(runOf).join('\n'), /playwright.*install|update-ca-certificates|NODE_TLS_REJECT_UNAUTHORIZED|ignoreHTTPSErrors/);
