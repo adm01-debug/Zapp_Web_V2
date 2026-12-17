@@ -44,3 +44,7 @@ Nenhuma registrada.
 <!-- origem 3853 --> - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
 <!-- origem 3853 --> - **Nota**: item duplicado de T84 — mesmo spec `e2e/a11y-telefonia.spec.ts`, projeto `chromium-a11y`.
 <!-- origem 3853 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
+<!-- origem 4013 --> - **Estado**: ENTREGUE (reverificado 10/12/2026 — tela ociosa fechada; chamada ativa e medição 44px seguem abertas)
+<!-- origem 4013 --> - **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
+<!-- origem 4013 --> - **Nota**: item duplicado de T84 — mesmo spec `e2e/a11y-telefonia.spec.ts`, projeto `chromium-a11y`.
+<!-- origem 4013 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.

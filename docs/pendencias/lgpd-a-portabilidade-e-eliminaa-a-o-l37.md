@@ -1,6 +1,7 @@
 # L-37 — LGPD — portabilidade e eliminação
 
-- **Estado**: PARCIAL — corrigido na PR #3871 (aguarda merge; DDL/exclusão de dado = dono)
+- **Estado**: PARCIAL
+- **Em andamento**: PR #3902 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 3.8 Segurança, LGPD e IA
 
@@ -50,3 +51,4 @@ titular`), que é o item-gêmeo LGPD-2: `supabase/migrations/20261212180000_lgpd
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: PARCIAL
 <!-- origem 3970 --> - **Em andamento**: PR #3902 (trata deste item; conferir o estado antes de refazer)
+<!-- origem 3963 --> - **Estado**: PARCIAL
