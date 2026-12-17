@@ -11386,6 +11386,22 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-painel-eventos-rpc",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/painel-eventos-rpc.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/painel-eventos-rpc.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato estatico das RPCs do painel de eventos (guarda em toda funcao, SECURITY DEFINER com search_path, nada para anon, trilha por acao, teto de 24h da janela). Roda na CI pelo laco de scripts/db-audit/*.test.mjs do .github/workflows/db-guard.yml; o dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
