@@ -699,6 +699,8 @@
     {
       "path": "src/components/team-chat/TeamConversationList.tsx",
       "sha256": "62c17cdc34ee0f718228cf00f0382cdc324e0d81304678328209579c808a37bf"
+      "path": "src/components/team-chat/TeamChatInputArea.tsx",
+      "sha256": "737d36f9bc1e9593c418a58ec7afff41ac35d072647b5c48dbf0d01989124f48"
     },
     {
       "path": "src/components/team-chat/TeamMemberProfileHeader.tsx",
@@ -5328,6 +5330,11 @@
       "column": 30,
       "endLine": 42,
       "endColumn": 43,
+      "file": "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
+      "line": 272,
+      "column": 15,
+      "endLine": 272,
+      "endColumn": 26,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
       "messageId": "noSecretCompare",
@@ -5355,6 +5362,15 @@
       "line": 124,
       "column": 28,
       "endLine": 124,
+      "spanHash": "6463e98815c00f371f5f401c02dcb748a8b4db719dcdd952a5f08824f63fcaf7",
+      "lineHash": "f8e1470c4a8dc05ca8ad038aa79e7dd07e7bb9f7ac6ea2549b1ebb6e382b7b8e",
+      "contextHash": "55d66e018bf7009d8ca6474837a417eb7490d2ddf86d4d50ac43e5c7e47e33bb"
+    },
+    {
+      "file": "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
+      "line": 272,
+      "column": 39,
+      "endLine": 272,
       "endColumn": 50,
       "severity": 2,
       "ruleId": "local/no-secret-compare",
@@ -5377,6 +5393,23 @@
       "spanHash": "d2f7c800d8f41ea25a0dda8228b2f450f56e2db5992af1669de316e123acde01",
       "lineHash": "d2f7c800d8f41ea25a0dda8228b2f450f56e2db5992af1669de316e123acde01",
       "contextHash": "08baf1a5ef8155e320d6af64b978c49fac9c432662c49adce9f9641718b7b109"
+      "spanHash": "f6ee9e22dc8309dbb4971376052a989d3075fff902e9f7663b3af5ec76296d66",
+      "lineHash": "f8e1470c4a8dc05ca8ad038aa79e7dd07e7bb9f7ac6ea2549b1ebb6e382b7b8e",
+      "contextHash": "55d66e018bf7009d8ca6474837a417eb7490d2ddf86d4d50ac43e5c7e47e33bb"
+    },
+    {
+      "file": "src/components/team-chat/TeamChatInputArea.tsx",
+      "line": 76,
+      "column": 6,
+      "endLine": 76,
+      "endColumn": 87,
+      "severity": 1,
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useCallback has a missing dependency: 'draft'. Either include it or remove the dependency array.",
+      "spanHash": "a7691a4f8077397d7a7dd2a1ad1caad8cbfde6525251fe0b3776f3ad600a4cad",
+      "lineHash": "7115c04e59ea4e643d51edef3480c89572e11fafc964bdd0b20f28bb3569ba99",
+      "contextHash": "a7e8a8f2ce0a6549873ea66c900fd3b9c82e7ea18b04a5b9f0791e976b824e38"
     },
     {
       "file": "src/components/team-chat/TeamMemberProfileHeader.tsx",

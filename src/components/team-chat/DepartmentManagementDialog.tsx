@@ -16,6 +16,11 @@ const TABS: { key: TabKey; label: string }[] = [
   { key: 'invites', label: 'Convites' },
   { key: 'whatsapp', label: 'WhatsApp' },
   { key: 'audit', label: 'Auditoria' },
+const TABS: { value: TabKey; label: string }[] = [
+  { value: 'members', label: 'Membros' },
+  { value: 'invites', label: 'Convites' },
+  { value: 'whatsapp', label: 'WhatsApp' },
+  { value: 'audit', label: 'Auditoria' },
 ];
 
 interface Props {
@@ -39,13 +44,13 @@ export function DepartmentManagementDialog({ open, onOpenChange, department, cur
         <div className="flex gap-1 px-6 py-3 border-b border-border" role="tablist" aria-label="Seções do departamento">
           {TABS.map(t => (
             <button
-              key={t.key}
+              key={t.value}
               role="tab"
-              aria-selected={tab === t.key}
-              onClick={() => setTab(t.key)}
+              aria-selected={tab === t.value}
+              onClick={() => setTab(t.value)}
               className={cn(
                 'px-3 py-1.5 rounded-md text-sm font-medium transition-colors',
-                tab === t.key
+                tab === t.value
                   ? 'bg-primary text-primary-foreground'
                   : 'text-muted-foreground hover:text-foreground hover:bg-muted',
               )}
