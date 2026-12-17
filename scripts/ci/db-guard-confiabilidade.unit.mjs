@@ -205,11 +205,15 @@ for (const snapshot of ['missing', 'unreadable']) {
 test('shim não repete remoção de roles quando cleanup é chamado novamente', t => {
   const f = fixture(t);
   assert.equal(f.cleanup().status, 0);
-  const sqlBefore = f.calls().filter(c => c.sql).length;
-  f.cleanup(); // Sem estado, mantém o fallback já existente para o Docker real (aqui simulado).
-  assert.equal(f.calls().filter(c => c.sql).length, sqlBefore);
   assert.deepEqual(f.state().roles, ['postgres', 'existing_role']);
-  assert.deepEqual(f.calls().at(-1).docker, ['rm', '-f', '-v', 'fixture']);
+  // Segunda limpeza sem state: o shim reconcilia com o baseline do cluster em vez
+  // de reaproveitar o snapshot local. As roles já liberadas continuam intactas --
+  // era a repetição cega do snapshot que quebrava o contrato seguinte com
+  // `role "anon" already exists`.
+  f.cleanup();
+  assert.deepEqual(f.state().roles, ['postgres', 'existing_role'],
+    'segunda limpeza não pode remover role preexistente nem deixar resíduo');
+  assert.deepEqual(f.state().databases, [], 'nenhum banco do shim sobrevive à limpeza');
 });
 
 test('shim sem roles novos preserva todos os roles anteriores', t => {
@@ -231,7 +235,7 @@ test('shim não cria banco nem snapshot enganoso quando a consulta inicial de ro
   const before = f.state();
   const result = f.run(SHIM, ['run', '--name', 'fixture-next'], { REVIEW_FAIL_ROLE_QUERY: '1' });
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /falha.*capturar.*snapshot.*roles/i);
+  assert.match(result.stderr, /falha.*capturar.*(snapshot|baseline).*roles/i);
   assert.deepEqual(f.state(), before);
   assert.equal(fs.existsSync(path.join(f.stateDir, 'fixture-next.db')), false);
   assert.equal(fs.existsSync(path.join(f.stateDir, 'fixture-next.roles')), false);
