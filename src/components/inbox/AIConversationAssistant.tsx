@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { log } from '@/lib/logger';
 import { PeriodFilterSelector, usePeriodFilter, getPeriodDays } from './ai-tools/PeriodFilterSelector';
 import { getPeriodCutoff } from './ai-tools/periodCutoff';
+import { endOfDay } from 'date-fns';
 import {
   Loader2,
   AlertCircle,
@@ -71,7 +72,14 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
 
   // IA-062: período em dias com contato → o servidor busca o histórico do
   // período no banco; o que está carregado na tela deixa de ser o limite.
-  const serverPeriod = Boolean(contactId) && getPeriodDays(analysisPeriod) !== null;
+  // Fechamento IA-062: os modos "qualquer data", "última interação" e
+  // "personalizado" também são resolvidos no servidor.
+  const serverPeriod = Boolean(contactId) && (
+    getPeriodDays(analysisPeriod) !== null
+    || analysisPeriod === 'all'
+    || analysisPeriod === 'last_interaction'
+    || analysisPeriod === 'custom'
+  );
   const canAnalyze = serverPeriod || filteredMessages.length >= 5;
 
   // IA-048 — identidade da requisição: contato + período ESCOLHIDO. Não inclui
@@ -120,7 +128,19 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
           const { data, error } = await supabase.functions.invoke('ai-conversation-analysis', {
             body: {
               ...(serverPeriod
-                ? { periodStart: getPeriodCutoff(analysisPeriod)?.toISOString() }
+                ? {
+                  ...(getPeriodCutoff(analysisPeriod)
+                    ? { periodStart: getPeriodCutoff(analysisPeriod)!.toISOString() }
+                    : {}),
+                  periodMode: analysisPeriod === 'all'
+                    || analysisPeriod === 'last_interaction'
+                    || analysisPeriod === 'custom'
+                    ? analysisPeriod
+                    : 'days',
+                  ...(analysisPeriod === 'custom' && customDateTo
+                    ? { periodEnd: endOfDay(customDateTo).toISOString() }
+                    : {}),
+                }
                 : {
                   messages: filteredMessages.map((message, i) => ({
                     id: message.id,
