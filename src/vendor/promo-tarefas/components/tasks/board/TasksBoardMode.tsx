@@ -1,14 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { DragDropContext, type DropResult } from '@hello-pangea/dnd';
 import { toast } from 'sonner';
 import { BoardColumn }      from './BoardColumn';
 import type { WorkItem, WorkItemStatus } from '../../../hooks/tasks/workItem.types';
 import type { WorkItemInput, MoveOpts } from '../../../hooks/tasks/useMyWorkItems';
 import { KANBAN_COLUMNS } from '../../../hooks/tasks/workItem.types';
-import { agruparPorColuna, type ColunaConfig } from '../../../hooks/tasks/colunasPorTime';
-import type { WorkItemEquipe } from '../../../hooks/tasks/workItemExtra.types';
 import { resolveDragEnd, type DragEndResolution } from './resolveDragEnd';
-import { colunasPadraoTrilho, colunaVizinha, resolverMoverPorTeclado, bordasDeRolagem } from './boardInteracao';
+import { BOARD_ORDER, colunaVizinha, resolverMoverPorTeclado, bordasDeRolagem } from './boardInteracao';
 import { useNarrowViewport, usePointerCoarse, usePressaoLonga } from '../shared/pointerMedia';
 import type { WorkItemCardActions } from '../shared/cardActions';
 
@@ -22,13 +20,6 @@ interface Props extends WorkItemCardActions {
    *  hook). Sem ela o arrasto usa o índice do recorte visível, que a persistência
    *  reusa na coluna inteira — o item cai onde o usuário não soltou. */
   byStatusFull?: Record<WorkItemStatus, WorkItem[]>;
-  /** A-02: as colunas do quadro do time, na ordem; sem a prop (ou time sem
-   *  configuração ainda), as 5 colunas padrão de sempre (`colunasPadraoTrilho`). */
-  colunas?: ColunaConfig[];
-  /** A-05: presente = quadro de time — o limite pessoal de 3 sai e vale o
-   *  `limite_por_pessoa` do quadro (nulo = sem teto por pessoa). Ausente =
-   *  quadro pessoal, com o limite de 3 de sempre. */
-  limitePorPessoa?: number | null;
   onMove: (item: WorkItem, to: WorkItemStatus, opts?: MoveOpts) => void;
   /** Etapa 29: o kebab/menu do card passa pelo portão do Aguardando. */
   onMoveTo?: (item: WorkItem, to: WorkItemStatus) => void;
@@ -38,66 +29,38 @@ interface Props extends WorkItemCardActions {
   onOpen: (item: WorkItem) => void;
   onDelete: (item: WorkItem) => void;
   onCreate: (input: WorkItemInput) => Promise<void>;
-  /** A-04: canceladas dos últimos 30 dias, com o motivo. Ausente = sem a faixa (Zapp). */
-  perdidos?: WorkItem[];
 }
 
-/** Etapa 099/A-02: rótulo CURTO da aba — o abreviado de sempre nas 5 colunas
- *  padrão (`coluna.id === coluna.status`); nas colunas próprias do time, o nome
- *  configurado (ainda sem abreviação própria). */
-function rotuloCurtoDaColuna(coluna: ColunaConfig): string {
-  if (coluna.id === coluna.status) {
-    return KANBAN_COLUMNS.find(c => c.status === coluna.status)?.shortLabel ?? coluna.nome;
-  }
-  return coluna.nome;
+// Etapa 094: as colunas do trilho na ordem — a mesma fonte do `boardInteracao`.
+const BOARD_COLUMNS: WorkItemStatus[] = BOARD_ORDER;
+
+/** Etapa 099: rótulo CURTO — é o texto da aba na tela estreita. */
+function rotuloCurtoDaColuna(status: WorkItemStatus): string {
+  return KANBAN_COLUMNS.find(c => c.status === status)?.shortLabel ?? status;
 }
 
 /** Ids da relação ABA (`tab`) → painel (`tabpanel`) da tela estreita. */
 const ID_PAINEL_ABAS = 'board-tabpanel';
-const idDaAba = (colunaId: string) => `board-tab-${colunaId}`;
+const idDaAba = (status: WorkItemStatus) => `board-tab-${status}`;
 
 
 export function TasksBoardMode({
-  byStatus, isLoading, doingCount, byStatusFull, colunas: colunasProp, limitePorPessoa, onMove, onMoveTo, onRequestWaitingReason, onReorder, onOpen, onDelete, onCreate,
-  onOpenContact, onComplete, onReopen, onSnooze, onClearReminder, onOpenReminder, perdidos,
+  byStatus, isLoading, doingCount, byStatusFull, onMove, onMoveTo, onRequestWaitingReason, onReorder, onOpen, onDelete, onCreate,
+  onOpenContact, onComplete, onReopen, onSnooze, onClearReminder, onOpenReminder,
 }: Props) {
-  const [verPerdidos, setVerPerdidos] = useState(false);
-  // A-02: sem `colunas` (time ainda sem quadro próprio) usa as 5 padrão — mesmo
-  // id do status de sempre, então todo o resto do componente (abas, atalhos de
-  // teclado, droppableId) continua se comportando EXATAMENTE como antes da etapa.
-  const colunasEfetivas = useMemo(() => colunasProp ?? colunasPadraoTrilho(), [colunasProp]);
-  const todosOsItens = useMemo(() => Object.values(byStatus).flat() as WorkItemEquipe[], [byStatus]);
-  const todosOsItensCompletos = useMemo(
-    () => byStatusFull ? (Object.values(byStatusFull).flat() as WorkItemEquipe[]) : undefined,
-    [byStatusFull],
-  );
-  const agrupado = useMemo(
-    () => agruparPorColuna(todosOsItens, colunasEfetivas),
-    [todosOsItens, colunasEfetivas],
-  );
-  const porColuna = agrupado.porColuna;
-  // A-05: cartões que a regra criou com a coluna pedida cheia ficam fora das
-  // colunas (coluna_retida_id); aparecem numa faixa própria, nunca somem.
-  const retidos = useMemo(() => agrupado.semColuna.filter(i => i.coluna_retida_id), [agrupado]);
-  const porColunaCompleta = useMemo(
-    () => todosOsItensCompletos ? agruparPorColuna(todosOsItensCompletos, colunasEfetivas).porColuna : undefined,
-    [todosOsItensCompletos, colunasEfetivas],
-  );
-  const doingTotal = doingCount ?? colunasEfetivas
-    .filter(c => c.status === 'doing')
-    .reduce((n, c) => n + (porColuna[c.id]?.length ?? 0), 0);
+  const doingTotal = doingCount ?? byStatus.doing.length;
   // Etapa 52 (B8): guarda de onde o arrasto COMECOU — sem isso a coluna "Fazendo"
   // cheia bloqueia ate a reorganizacao dela mesma.
-  const [dragSourceColunaId, setDragSourceColunaId] = useState<string | null>(null);
+  const [dragSourceStatus, setDragSourceStatus] = useState<WorkItemStatus | null>(null);
   // Etapa 83: coluna que levou o tranco do último drop recusado por limite cheio.
-  const [colunaTremendo, setColunaTremendo] = useState<string | null>(null);
+  const [colunaTremendo, setColunaTremendo] = useState<WorkItemStatus | null>(null);
   const tremorTimer = useRef<number | null>(null);
   useEffect(() => () => {
     if (tremorTimer.current !== null) window.clearTimeout(tremorTimer.current);
   }, []);
 
   /** Dá o tranco curto na coluna de destino e o desfaz sozinho (o drop não move nada). */
-  const tremerColuna = useCallback((alvo: string) => {
+  const tremerColuna = useCallback((alvo: WorkItemStatus) => {
     setColunaTremendo(alvo);
     if (tremorTimer.current !== null) window.clearTimeout(tremorTimer.current);
     tremorTimer.current = window.setTimeout(() => setColunaTremendo(null), 600);
@@ -112,8 +75,8 @@ export function TasksBoardMode({
   // coluna). Nasce ligado — o Quadro sempre mostrou as cinco colunas.
   const [mostrarConcluidas, setMostrarConcluidas] = useState(true);
   const colunasVisiveis = mostrarConcluidas
-    ? colunasEfetivas
-    : colunasEfetivas.filter(c => c.status !== 'done');
+    ? BOARD_COLUMNS
+    : BOARD_COLUMNS.filter(s => s !== 'done');
   const trilhoRef     = useRef<HTMLDivElement>(null);
   const abasRef       = useRef<HTMLDivElement>(null);
   const [colunaVisivel, setColunaVisivel] = useState(0);
@@ -173,7 +136,7 @@ export function TasksBoardMode({
   //
   // Etapa 097: o teclado (Alt+←/→) passa pela MESMA decisão — `aplicarDecisao` é o
   // único lugar que interpreta, então teclado e arrasto não podem divergir.
-  const aplicarDecisao = useCallback((decisao: DragEndResolution | null, alvoTranco?: string) => {
+  const aplicarDecisao = useCallback((decisao: DragEndResolution | null, alvoTranco?: WorkItemStatus) => {
     if (!decisao) return;
     switch (decisao.action) {
       case 'reorder':
@@ -184,39 +147,28 @@ export function TasksBoardMode({
         // já pedindo o motivo (o card volta à origem por conta da lib).
         onRequestWaitingReason?.(decisao.item);
         return;
-      case 'blocked': {
-        // Etapa 83: o card volta à origem (a lib cancela o drop) e a coluna de
-        // destino leva o tranco curto — a borda avisa mesmo sem animação.
+      case 'blocked':
         if (decisao.reason === 'wip_full') {
+          // Etapa 83: o card volta à origem (a lib cancela o drop) e a coluna de
+          // destino leva o tranco curto — a borda avisa mesmo sem animação.
           toast.error('Fazendo está cheio (máx. 3). Conclua um item antes.');
-        } else if (decisao.reason === 'coluna_cheia') {
-          // A-02: teto próprio da coluna do time (`limite_cartoes`), distinto do
-          // teto global de "Fazendo" — mesma UX de tranco + aviso.
-          const nome = colunasEfetivas.find(c => c.id === alvoTranco)?.nome ?? 'a coluna';
-          toast.error(`${nome} está cheia. Conclua um item antes.`);
-        } else if (decisao.reason === 'limite_por_pessoa') {
-          // A-05: teto por pessoa do QUADRO (não o pessoal de 3).
-          toast.error(`Limite do quadro: ${limitePorPessoa} em andamento por pessoa. Conclua um antes.`);
-        } else {
-          return;
+          if (alvoTranco) tremerColuna(alvoTranco);
         }
-        if (alvoTranco) tremerColuna(alvoTranco);
         return;
-      }
       case 'move':
         // etapa 15: leva o indice de destino para persistir a ordem das duas colunas
         onMove(decisao.item, decisao.to, decisao.opts);
         return;
     }
-  }, [colunasEfetivas, limitePorPessoa, onMove, onRequestWaitingReason, onReorder, tremerColuna]);
+  }, [onMove, onRequestWaitingReason, onReorder, tremerColuna]);
 
   const handleDragEnd = useCallback((result: DropResult) => {
-    setDragSourceColunaId(null);
+    setDragSourceStatus(null);
     aplicarDecisao(
-      resolveDragEnd(result, colunasEfetivas, porColuna, doingCount, porColunaCompleta, limitePorPessoa),
-      result.destination?.droppableId,
+      resolveDragEnd(result, byStatus, doingCount, byStatusFull),
+      result.destination?.droppableId as WorkItemStatus | undefined,
     );
-  }, [aplicarDecisao, colunasEfetivas, porColuna, porColunaCompleta, doingCount, limitePorPessoa]);
+  }, [aplicarDecisao, byStatus, byStatusFull, doingCount]);
 
   /**
    * Etapa 097 — teclado do Quadro. Com o foco num cartão: ←/→ andam entre
@@ -227,28 +179,28 @@ export function TasksBoardMode({
    */
   const handleTeclado = useCallback((e: React.KeyboardEvent<HTMLDivElement>) => {
     const trilho = trilhoRef.current;
-    if (!trilho || dragSourceColunaId) return;
+    if (!trilho || dragSourceStatus) return;
     const foco = e.target as HTMLElement;
     const cartao = foco.closest?.('[data-item-id]') as HTMLElement | null;
     // só o próprio cartão conduz: seta dentro do kebab/checkbox é daquele controle
     if (!cartao || cartao !== foco) return;
-    const colunaId = cartao.closest('[data-coluna-id]')?.getAttribute('data-coluna-id');
-    if (!colunaId) return;
-    const daColuna = (id: string) =>
-      Array.from(trilho.querySelectorAll<HTMLElement>(`[data-coluna-id="${id}"] [data-item-id]`));
-    const cartoes = daColuna(colunaId);
+    const status = cartao.closest('[data-board-column]')?.getAttribute('data-board-column') as WorkItemStatus | null;
+    if (!status) return;
+    const daColuna = (s: WorkItemStatus) =>
+      Array.from(trilho.querySelectorAll<HTMLElement>(`[data-board-column="${s}"] [data-item-id]`));
+    const cartoes = daColuna(status);
     const indice = cartoes.indexOf(cartao);
     const passo: -1 | 1 | 0 = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
 
     if (passo !== 0 && e.altKey) {
-      const vizinha = colunaVizinha(colunasEfetivas, colunaId, passo);
+      const vizinha = colunaVizinha(status, passo);
       if (!vizinha) return;
       e.preventDefault();
-      const item = (porColuna[colunaId] ?? []).find(it => it.id === cartao.getAttribute('data-item-id'));
+      const item = (byStatus[status] ?? []).find(it => it.id === cartao.getAttribute('data-item-id'));
       if (!item) return;
       aplicarDecisao(
-        resolverMoverPorTeclado(item, vizinha, colunasEfetivas, porColuna, doingCount, porColunaCompleta, limitePorPessoa),
-        vizinha.id,
+        resolverMoverPorTeclado(item, vizinha, byStatus, doingCount, byStatusFull),
+        vizinha,
       );
       return;
     }
@@ -262,18 +214,18 @@ export function TasksBoardMode({
     }
 
     if (passo !== 0) {
-      let c = colunaVizinha(colunasEfetivas, colunaId, passo);
-      while (c) {
-        const alvo = daColuna(c.id);
+      let s = colunaVizinha(status, passo);
+      while (s) {
+        const alvo = daColuna(s);
         if (alvo.length) {
           e.preventDefault();
           alvo[Math.min(indice, alvo.length - 1)].focus();
           return;
         }
-        c = colunaVizinha(colunasEfetivas, c.id, passo);
+        s = colunaVizinha(s, passo);
       }
     }
-  }, [aplicarDecisao, colunasEfetivas, porColuna, porColunaCompleta, doingCount, limitePorPessoa, dragSourceColunaId]);
+  }, [aplicarDecisao, byStatus, byStatusFull, doingCount, dragSourceStatus]);
 
   const ultimaColuna = colunasVisiveis.length - 1;
   // Etapa 099: com o toggle "Concluídas" desligado a faixa encurta — a coluna à
@@ -286,7 +238,7 @@ export function TasksBoardMode({
   return (
     <DragDropContext
       onDragEnd={handleDragEnd}
-      onDragStart={start => setDragSourceColunaId(start.source.droppableId)}
+      onDragStart={start => setDragSourceStatus(start.source.droppableId as WorkItemStatus)}
       dragHandleUsageInstructions="Pressione espaço para pegar a tarefa, use as setas para movê-la e espaço de novo para soltar. Esc cancela o movimento."
     >
       <div className="flex w-full min-w-0 flex-col h-full min-h-0 gap-2">
@@ -312,30 +264,6 @@ export function TasksBoardMode({
           </button>
         </div>
 
-        {retidos.length > 0 && (
-          <div
-            data-testid="board-retidos"
-            role="region"
-            aria-label="Aguardando vaga na coluna"
-            className="flex w-full min-w-0 flex-wrap items-center gap-2 rounded-lg border border-dashed border-border/70 px-3 py-2 text-xs"
-          >
-            <span className="font-medium text-muted-foreground">
-              Aguardando vaga ({retidos.length.toLocaleString('pt-BR')}):
-            </span>
-            {retidos.map(item => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onOpen(item)}
-                title={`Pedido para ${colunasEfetivas.find(c => c.id === item.coluna_retida_id)?.nome ?? 'uma coluna cheia'}`}
-                className="min-h-9 rounded-md border border-border/70 px-2 text-left hover:bg-muted"
-              >
-                {item.title}
-              </button>
-            ))}
-          </div>
-        )}
-
         {/* Etapa 099: abaixo de 768px as cinco colunas viram UMA coluna por vez e
             a troca é por estas abas (D1: Quadro por estado). `flex-wrap` é de
             propósito: a faixa quebra linha em vez de ganhar rolagem lateral, e é
@@ -349,14 +277,14 @@ export function TasksBoardMode({
             onKeyDown={aoTecladoDasAbas}
             className="flex w-full min-w-0 flex-wrap items-center gap-1"
           >
-            {colunasVisiveis.map((coluna, i) => {
+            {colunasVisiveis.map((status, i) => {
               const ativa = i === colunaAtiva;
               return (
                 <button
-                  key={coluna.id}
+                  key={status}
                   type="button"
                   role="tab"
-                  id={idDaAba(coluna.id)}
+                  id={idDaAba(status)}
                   aria-selected={ativa}
                   aria-controls={ID_PAINEL_ABAS}
                   tabIndex={ativa ? 0 : -1}
@@ -367,7 +295,7 @@ export function TasksBoardMode({
                       : 'border-border/70 text-muted-foreground hover:bg-muted'
                   }`}
                 >
-                  {rotuloCurtoDaColuna(coluna)}
+                  {rotuloCurtoDaColuna(status)}
                 </button>
               );
             })}
@@ -402,24 +330,24 @@ export function TasksBoardMode({
             data-testid="board-track"
             id={telaEstreita ? ID_PAINEL_ABAS : undefined}
             role={telaEstreita ? 'tabpanel' : undefined}
-            aria-labelledby={telaEstreita ? idDaAba(colunasVisiveis[colunaAtiva].id) : undefined}
+            aria-labelledby={telaEstreita ? idDaAba(colunasVisiveis[colunaAtiva]) : undefined}
             className="grid w-full min-w-0 flex-1 gap-3 h-full min-h-0 pb-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 md:content-start md:overflow-y-auto"
           >
-          {colunasNoTrilho.map(coluna => (
+          {colunasNoTrilho.map(status => (
             <BoardColumn
-              key={coluna.id}
-              coluna={coluna}
-              items={porColuna[coluna.id] ?? []}
+              key={status}
+              status={status}
+              items={byStatus[status] ?? []}
               isLoading={isLoading}
               doingCount={doingTotal}
-              dragSourceColunaId={dragSourceColunaId}
+              dragSourceStatus={dragSourceStatus}
               dragDisabled={dragDesligado}
               pressaoArrasto={pressaoArrasto}
-              shake={colunaTremendo === coluna.id}
+              shake={colunaTremendo === status}
               onOpen={onOpen}
               onMoveTo={(it, to) => (onMoveTo ?? onMove)(it, to)}
               onDelete={onDelete}
-              onCreate={coluna.status === 'backlog' ? onCreate : undefined}
+              onCreate={status === 'backlog' ? onCreate : undefined}
               onOpenContact={onOpenContact}
               onRequestWaitingReason={onRequestWaitingReason}
               onComplete={onComplete}
@@ -431,42 +359,6 @@ export function TasksBoardMode({
           ))}
           </div>
         </div>
-
-        {/* A-04: "Perdido / Cancelado" recolhida, fora do arrasto (cancelar é pelo
-            botão, com motivo). Últimos 30 dias, com o motivo no cartão. */}
-        {perdidos && (
-          <section data-testid="board-perdidos" aria-label="Perdido / Cancelado" className="w-full min-w-0 rounded-lg border border-border/70">
-            <button
-              type="button"
-              data-testid="board-perdidos-toggle"
-              aria-expanded={verPerdidos}
-              onClick={() => setVerPerdidos(v => !v)}
-              className="flex min-h-9 w-full items-center justify-between px-3 text-xs font-medium text-muted-foreground hover:bg-muted"
-            >
-              <span>Perdido / Cancelado — últimos 30 dias ({perdidos.length.toLocaleString('pt-BR')})</span>
-              <span aria-hidden>{verPerdidos ? '▾' : '▸'}</span>
-            </button>
-            {verPerdidos && (
-              <ul className="flex flex-col gap-1 px-3 pb-2">
-                {perdidos.length === 0 && <li className="text-xs text-muted-foreground">Nada perdido nos últimos 30 dias.</li>}
-                {perdidos.map(item => (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      onClick={() => onOpen(item)}
-                      className="flex min-h-9 w-full items-center justify-between gap-2 rounded-md px-2 text-left text-xs hover:bg-muted"
-                    >
-                      <span className="min-w-0 truncate line-through">{item.title}</span>
-                      <span data-testid="board-perdido-motivo" className="shrink-0 rounded border border-border/70 px-1.5 text-2xs text-muted-foreground">
-                        {(item as WorkItemEquipe).motivo_cancelamento ?? 'sem motivo'}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        )}
       </div>
     </DragDropContext>
   );
