@@ -91,6 +91,7 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reset de estado ancorado na identidade do contato; o hook de geração já vive fora do React.
     invalidateRequests();
     setSuggestions([]);
+    setPromessasNaoConfirmadas(new Map());
     setIsLoading(false);
   }, [contactId, invalidateRequests]);
 
