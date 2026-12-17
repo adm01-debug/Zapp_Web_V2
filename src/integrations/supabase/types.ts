@@ -13572,6 +13572,12 @@ export type Database = {
         Returns: undefined
       }
       accept_department_invite: { Args: { p_code: string }; Returns: Json }
+      revoke_department_invite: {
+        Args: {
+          p_invite_id: string
+        }
+        Returns: Json
+      }
       add_department_member: {
         Args: { p_department_id: string; p_profile_id: string }
         Returns: Json

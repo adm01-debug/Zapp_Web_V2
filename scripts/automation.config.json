@@ -49,6 +49,36 @@
       "reason": "confere o ledger de migrations contra supabase/migrations; roda sob demanda, fora da CI"
     },
     {
+      "id": "legacy-99e37e990a6858c7",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-ae2ee7e725c748d1",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-5cac766e1d7cf9be",
       "kind": "legacy",
       "files": [
@@ -11165,21 +11195,6 @@
       "manual": [
         "bash",
         "scripts/db-audit/x100-motor-whitelist.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
-    },
-    {
-      "id": "legacy-absent-agents-presence",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/absent-agents-presence.test.sh"
-      ],
-      "manual": [
-        "bash",
-        "scripts/db-audit/absent-agents-presence.test.sh"
       ],
       "triggers": [
         "manual"
