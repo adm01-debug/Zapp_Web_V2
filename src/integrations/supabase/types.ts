@@ -7935,6 +7935,57 @@ export type Database = {
         }
         Relationships: []
       }
+      queue_alert_dismissals: {
+        Row: {
+          alert_type: string
+          created_at: string
+          id: string
+          kind: string
+          metric_value: number | null
+          profile_id: string
+          queue_id: string
+          severity: string
+          threshold_value: number | null
+        }
+        Insert: {
+          alert_type: string
+          created_at?: string
+          id?: string
+          kind?: string
+          metric_value?: number | null
+          profile_id?: string
+          queue_id: string
+          severity?: string
+          threshold_value?: number | null
+        }
+        Update: {
+          alert_type?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          metric_value?: number | null
+          profile_id?: string
+          queue_id?: string
+          severity?: string
+          threshold_value?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "queue_alert_dismissals_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "queue_alert_dismissals_queue_id_fkey"
+            columns: ["queue_id"]
+            isOneToOne: false
+            referencedRelation: "queues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       queue_goals: {
         Row: {
           alerts_enabled: boolean | null
@@ -13488,6 +13539,10 @@ export type Database = {
         Returns: undefined
       }
       accept_department_invite: { Args: { p_code: string }; Returns: Json }
+      add_department_member: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       add_agent_xp: {
         Args: { p_profile_id: string; p_xp: number }
         Returns: Json
@@ -14194,6 +14249,10 @@ export type Database = {
         Returns: number
       }
       count_searchbox_sessions_this_month: { Args: never; Returns: number }
+      delete_department_invite: {
+        Args: { p_invite_id: string }
+        Returns: Json
+      }
       create_department_invite: {
         Args: {
           p_department_id: string
@@ -15956,6 +16015,10 @@ export type Database = {
         Args: { p_message_id: string; p_note?: string; p_reason: string }
         Returns: string
       }
+      remove_department_member: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       request_department_access: {
         Args: { p_department_id: string }
         Returns: Json
@@ -16282,6 +16345,7 @@ export type Database = {
           id: string
           sender_id: string
           sender_name: string
+          snippet: string
         }[]
       }
       searchbox_budget_alert_tick: { Args: never; Returns: number }
