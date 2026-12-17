@@ -1863,12 +1863,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     # Os steps de contrato deste job passam esta imagem adiante por `${{ env.POSTGRES_TEST_IMAGE }}`.
-    # Sem ela no `env:` do job a variavel chega VAZIA, o harness dos contratos cai no padrao
-    # `postgres:17-alpine` (tag pura), o Docker Hub anonimo recusa com "unauthorized: incorrect
-    # username or password" e o step morre com "PostgreSQL de teste nao iniciou" -- foi o que
-    # derrubou o X176 no run 49903500441. O digest e o mesmo do job offline-contract.
-    env:
-      POSTGRES_TEST_IMAGE: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+    # O valor e EXTRAIDO do script (fonte unica do digest, exigida pelo contrato X176 em
+    # `replay-migrations-guard.unit.mjs`): declarar o digest aqui o duplicava e o contrato
+    # reprovava. O step abaixo popula `POSTGRES_TEST_IMAGE` no `$GITHUB_ENV`.
     steps:
       - name: Baixar o codigo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -1876,6 +1873,19 @@ jobs:
           # fetch-depth: 0 para o `git diff` achar o merge-base do PR.
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Publicar a imagem de teste a partir do replay-local.sh
+        run: |
+          # Sem esta variavel o harness dos contratos cai no padrao `postgres:17-alpine`
+          # (tag pura), o Docker Hub anonimo recusa com "unauthorized: incorrect username
+          # or password" e o step morre com "PostgreSQL de teste nao iniciou" -- foi o que
+          # derrubou o X176 no run 49903500441.
+          IMAGEM="$(grep -m1 -oE 'ghcr\.io/supabase/postgres:[0-9.]+@sha256:[0-9a-f]{64}' scripts/db-audit/replay-local.sh)"
+          if [ -z "$IMAGEM" ]; then
+            echo "::error::imagem de teste nao encontrada em scripts/db-audit/replay-local.sh"
+            exit 1
+          fi
+          echo "POSTGRES_TEST_IMAGE=$IMAGEM" >> "$GITHUB_ENV"
 
       - name: Detectar mudanca em supabase/migrations
         id: mudou
