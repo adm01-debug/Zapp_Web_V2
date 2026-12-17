@@ -169,6 +169,30 @@ describe('WorkItemCard — estados, ações, teclado e kebab', () => {
     expect(onOpen).not.toHaveBeenCalled();
   });
 
+  it('F78: o chip do contato mostra o tipo', () => {
+    render(
+      <WorkItemCard
+        item={item({
+          contact: { id: 'c1', name: 'Ana Souza', phone: null, avatar_url: null, contact_type: 'fornecedor' },
+        })}
+        mode="list"
+      />
+    );
+    expect(screen.getByTestId('contact-chip-type')).toHaveTextContent('Fornecedor');
+  });
+
+  it('F78: `contact_type` nulo cai no default da coluna (`cliente`)', () => {
+    render(
+      <WorkItemCard
+        item={item({
+          contact: { id: 'c2', name: 'Bruno Lima', phone: null, avatar_url: null, contact_type: null },
+        })}
+        mode="list"
+      />
+    );
+    expect(screen.getByTestId('contact-chip-type')).toHaveTextContent('Cliente');
+  });
+
   it('o kebab "Abrir" abre a tarefa', async () => {
     const onOpen = vi.fn();
     render(<WorkItemCard item={item()} mode="list" onOpen={onOpen} />);
