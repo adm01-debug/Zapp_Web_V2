@@ -8,8 +8,9 @@
 #   exec N psql ...    -> psql directly against the service's isolated DB
 #   exec N pg_isready  -> pg_isready against the shared service (W51)
 #   rm [-f] N          -> DROP DB + DROP new roles since snapshot; containers
-#                         created outside the shim also release the fixture
-#                         roles from the shared cluster (cluster-wide, not per DB)
+#                         created outside the shim keep their cluster-wide
+#                         fixtures (a role belongs to the cluster, so dropping
+#                         them here broke the next contract's CREATE ROLE)
 #   pull               -> no-op (service image is already running)
 #   tag                -> no-op
 #   image inspect      -> exit 0 (pretend image local; bypasses pre_pull_images)
@@ -24,9 +25,6 @@ PG_PASS="${POSTGRES_SERVICE_PASS:-shim_test_password}"
 PG_USER="${POSTGRES_SERVICE_USER:-postgres}"
 DOCKER_SHIM_STATE_DIR="${DOCKER_SHIM_STATE_DIR:-/tmp/docker-shim-state}"
 STATE="$DOCKER_SHIM_STATE_DIR"
-# Outside `$STATE` on purpose: the owner's cleanup wipes `$STATE/<name>.*` and a
-# name-scoped memory there would be erased with it.
-RELEASED="${STATE}.released"
 
 if [[ "${SKIP_DOCKER_SHIM:-}" == "1" ]]; then
   exec "$DOCKER_REAL" "$@"
@@ -43,81 +41,119 @@ _sanitize() {
 
 _has_state() { [[ -f "$STATE/$1.db" ]]; }
 
-# Records, per container name, that the cluster-wide fixture roles were released.
-# Lives outside `$STATE`: the stateful cleanup wipes `$STATE/<name>.*`, and a
-# memory kept there would be erased with it.
+# Marca, por nome de container, que a limpeza daquele nome já aconteceu. Fica em
+# `$STATE` porque o `rm` com estado apaga `$STATE/<name>.db`/`.roles`, mas o
+# marcador continua valendo para o `rm` sem estado do mesmo nome.
 _marcar_liberado() {
-  local cname="$1" role
-  mkdir -p "$RELEASED" 2>/dev/null || true
-  for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
-    : > "$RELEASED/$cname.$role" 2>/dev/null || true
-  done
+  local cname="$1"
+  mkdir -p "$STATE" 2>/dev/null || true
+  : > "$STATE/$cname.liberado" 2>/dev/null || true
 }
 
-# Containers started with SKIP_DOCKER_SHIM=1 run on the real docker, but their
-# init creates the `anon`/`authenticated`/`service_role` fixtures in the CATALOG
-# of the job's shared cluster -- a role belongs to neither a database nor a
-# container. The owner's `docker rm` is the only point where nobody else is using
-# them, so the shim takes that rm over and undoes the global effect first.
-# Without it the role outlives its container and the next contract's
-# `CREATE ROLE anon` dies with `role "anon" already exists` (run 49680710644,
-# job 153028944451, step "Provar guard canonico de gamificacao").
-_REMOVER_ROLES_FIXTURE=(anon authenticated service_role)
-_remover_container_sem_estado() {
-  local cname="" arg
+# Algum container do shim está vivo? Enquanto houver um, as roles
+# `anon`/`authenticated`/`service_role` do cluster pertencem a ele e o `rm` de um
+# container real (criado com SKIP_DOCKER_SHIM=1) não pode derrubá-las: o contrato
+# seguinte ainda as usa dentro do mesmo job.
+_container_do_shim_existe() {
+  # Um state file sobrevive ao container (o `--rm` do docker o remove antes de
+  # qualquer `docker rm` chegar ao shim). Contar state como "container vivo"
+  # trava a liberação das roles para sempre e o proximo contrato morre no
+  # `CREATE ROLE anon` (run 16823, step "Provar guard canonico de gamificacao").
+  "$DOCKER_REAL" container inspect "$1" >/dev/null 2>&1
+}
+
+_shim_tem_container_ativo() {
+  local f
+  for f in "$STATE"/*.db; do
+    [[ -e "$f" ]] || continue
+    _container_do_shim_existe "$(basename "$f" .db)" && return 0
+  done
+  return 1
+}
+
+# Mesmo que acima, ignorando o container que está sendo removido agora.
+_outro_container_ativo() {
+  local cname="$1" f
+  for f in "$STATE"/*.db; do
+    [[ -e "$f" ]] || continue
+    [[ "$(basename "$f" .db)" == "$cname" ]] && continue
+    _container_do_shim_existe "$(basename "$f" .db)" && return 0
+  done
+  return 1
+}
+
+# Um container do shim É um database `shim_<nome>` no cluster: não existe
+# container real para inspecionar. A pergunta que importa para as roles é se
+# ainda há database de OUTRO container vivo -- é ele quem usa
+# `anon`/`authenticated`/`service_role` e quem cria a dependência que faz o
+# `DROP ROLE` falhar em silêncio. Sem isto o primeiro `rm` de um trap com dois
+# containers acha que é o último, tenta dropar as roles com dependência no
+# database do outro e deixa `authenticated`/`service_role` vazando (run do
+# step "Provar guard canônico de gamificação": `role "authenticated" already
+# exists`). Em caso de falha de leitura devolve "ativo", que preserva as roles em
+# vez de arriscar as de um container em uso.
+_banco_shim_ativo_para() {
+  local exclui="${1:-}" lista datname
+  if ! lista="$(_svc -d postgres -tAX -c "SELECT datname FROM pg_database WHERE strpos(datname, 'shim_') = 1" 2>/dev/null)"; then
+    return 0
+  fi
+  while IFS= read -r datname; do
+    [[ -z "$datname" ]] && continue
+    [[ -n "$exclui" && "$datname" == "$exclui" ]] && continue
+    return 0
+  done <<< "$lista"
+  return 1
+}
+
+# Devolve o cluster ao estado do baseline (tirado antes do primeiro container do
+# shim). Só roda com o shim vazio: com outro container vivo, as roles pertencem a
+# ele.
+_reconciliar_roles_com_baseline() {
+  local cur baseline role
+  [[ -f "$STATE/.baseline.roles" ]] || return 0
+  cur="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)" || return 0
+  baseline="$(cat -- "$STATE/.baseline.roles" 2>/dev/null)" || return 0
+  [[ "$cur" == "$baseline" ]] && return 0
+  while IFS= read -r role; do
+    [[ -z "$role" ]] && continue
+    [[ "$role" == pg_* ]] && continue  # roles built-in do PostgreSQL
+    [[ "$role" == "postgres" ]] && continue  # superusuario padrao
+    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\";" > /dev/null 2>&1 || true
+  done < <(comm -23 <(printf '%s\n' "$cur" | sort) <(printf '%s\n' "$baseline" | sort))
+}
+
+# `docker rm` de um container que o shim não conhece (criado com
+# SKIP_DOCKER_SHIM=1): o init da imagem criou as fixtures no catálogo do cluster
+# e ninguém mais as limpa. Sem isso a role sobrevive ao container e o `CREATE ROLE
+# anon` do contrato seguinte morre com `role "anon" already exists` (run
+# 49680710644, step "Provar guard canônico de gamificação").
+#
+# Só libera quando o shim está vazio: com container do shim vivo os roles são
+# dele, e derrubá-los quebra o passo em curso (foi o que derrubou o step "Provar
+# bloqueio de login por cidade", cuja mutação sobe um segundo container).
+_liberar_roles_do_docker_real() {
+  local cname="" force=0 arg role
   for arg in "$@"; do
     [[ "$arg" == -* ]] && continue
     cname="$arg"
     break
   done
   [[ -n "$cname" ]] || return 0
-  # Only a real container removal releases cluster-wide state. `docker rm -f -v N`
-  # from another contract, and its own `cleanup` running twice, must release the
-  # roles once -- but `docker kill N` leaves N alive, so dropping the roles there
-  # makes the next `CREATE ROLE anon` die with `role "anon" already exists`
-  # (run 49694907299: step `Provar guard canonico de gamificacao`, right after
-  # `external-projects-cadastro`'s cleanup killed its container).
-  local force=0
+  [[ -e "$STATE/$cname.liberado" ]] && return 0
+  _shim_tem_container_ativo && return 0
+  # `rm` é idempotente: o container pode já ter sido removido pelo cleanup do
+  # próprio contrato. Não tocar em role nesse caso.
+  "$DOCKER_REAL" container inspect "$cname" >/dev/null 2>&1 || return 0
   for arg in "$@"; do
     [[ "$arg" == "-f" || "$arg" == "--force" ]] && force=1
   done
-  # Never touch roles on behalf of a container that does not exist (already
-  # removed, wrong name). The `if !` matters: the shim runs under the contract's
-  # `set -e`, and a bare failing inspect would abort the owner's rm.
-  # `rm` is idempotent: a name whose release already happened stays silent, both
-  # when the stateful cleanup released it (`_marcar_liberado`) and when the same
-  # `rm` runs twice (contract `trap` plus its own cleanup).
-  local role
-  for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
-    [[ -e "$RELEASED/$cname.$role" ]] || break
-  done
-  [[ -e "$RELEASED/$cname.$role" ]] && return 0
-  # Never release roles on behalf of a container that does not exist (already
-  # removed, wrong name). The `if !` matters: the shim runs under the contract's
-  # `set -e`, and a bare failing inspect would abort the owner's rm.
-  if ! "$DOCKER_REAL" container inspect "$cname" >/dev/null 2>&1; then
-    return 0
-  fi
-  # Without -f, `docker rm` refuses a running container: the owner's output stays
-  # the real error instead of a removal that silently did not happen.
+  # Sem -f o docker real recusa container em execução; o erro do dono deve
+  # aparecer igual, então não mexe no cluster.
   if (( ! force )) && [[ "$("$DOCKER_REAL" container inspect -f '{{.State.Running}}' "$cname" 2>/dev/null)" == "true" ]]; then
     return 0
   fi
-  # The same container can be removed twice (contract `trap` plus its own
-  # cleanup). Once a run released the roles for that name, repeating the DROP
-  # would hit roles the *next* contract already created -- `DROP ROLE IF EXISTS
-  # anon CASCADE` does not care that `anon` was rebuilt.
-  for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
-    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || continue
-    # `$RELEASED` sits OUTSIDE `$STATE`: the owner's cleanup wipes
-    # `$STATE/<name>.*`, and a memory kept there would be erased with it.
-    # `DOCKER_SHIM_STATE_DIR` is pinned to an empty string instead of inheriting
-    # the parent's `set -e`/errexit, and `mkdir` is kept away from `&&` so a
-    # failing write can never abort the owner's rm.
-    mkdir -p "$RELEASED" 2>/dev/null
-    # Plain `|| true`: a marker is best-effort and must never abort the
-    # owner's rm.
-    : > "$RELEASED/$cname.$role" || true
+  for role in anon authenticated service_role; do
+    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\";" >/dev/null 2>&1 || true
   done
   _marcar_liberado "$cname"
   return 0
@@ -164,6 +200,21 @@ case "${1:-}" in
     if ! mkdir -p "$STATE"; then
       printf 'docker-shim: diretório de estado indisponível; criação abortada\n' >&2
       exit 1
+    fi
+    # Baseline do cluster limpo, tirado ANTES do primeiro container do shim. O
+    # `rm` do último container compara as roles com ele -- não com o snapshot do
+    # próprio container. Dois containers vivos ao mesmo tempo (o teste de cidade
+    # sobe main + mutação) herdam os roles um do outro: comparar com o snapshot
+    # local deixaria `authenticated`/`service_role` vazando para o próximo job.
+    if [[ ! -f "$STATE/.baseline.roles" ]]; then
+      if ! _svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" > "$STATE/.baseline.roles" 2>/dev/null; then
+        rm -f "$STATE/.baseline.roles"
+        printf 'docker-shim: falha ao capturar baseline de roles; criação abortada\n' >&2
+        exit 1
+      fi
+    fi
+    if ! _banco_shim_ativo_para "$db"; then
+      _reconciliar_roles_com_baseline
     fi
     if ! roles_before="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
       printf 'docker-shim: falha ao capturar snapshot de roles; criação abortada\n' >&2
@@ -266,19 +317,44 @@ case "${1:-}" in
     shift
     orig=("$@")
     cname=""
-    while [[ $# -gt 0 ]]; do
-      case "$1" in
-        -f|--force|-v|--volumes|-l|--link) shift ;;
-        --*=*|-*) shift ;;
-        *) cname="$1"; shift ;;
+    for arg in "$@"; do
+      case "$arg" in
+        -f|--force|-v|--volumes|-l|--link) ;;
+        --*=*|-*) ;;
+        *) cname="$arg"; break ;;
       esac
     done
+    # O docker aceita vários nomes num único `rm` (um `trap` costuma limpar dois
+    # containers). Com um só nome limpo, o DROP do banco do segundo nunca rodava e
+    # o banco `shim_*` sobrevivia ao job (run 49711000870: o banco que ficava para
+    # trás carregava as roles e o `CREATE ROLE anon` do teste seguinte morria).
+    extra=()
+    for arg in "${orig[@]}"; do
+      case "$arg" in
+        -f|--force|-v|--volumes|-l|--link|--*=*|-*) continue ;;
+      esac
+      [[ "$arg" == "$cname" ]] && continue
+      extra+=("$arg")
+    done
+    if [[ ${#extra[@]} -gt 0 ]]; then
+      # O último `rm` libera as roles quando o shim fica vazio; liberar antes
+      # derrubaria as fixtures do container que ainda está de pé. Por isso o
+      # container sem estado (docker real) sai primeiro.
+      _rm_status=0
+      for arg in "${extra[@]}"; do
+        "$0" rm -f "$arg" || _rm_status=$?
+      done
+      "$0" rm -f "$cname" || _rm_status=$?
+      exit $_rm_status
+    fi
     if [[ -z "$cname" ]] || ! _has_state "$cname"; then
-      # Container unknown to the shim: created with SKIP_DOCKER_SHIM=1, so the
-      # real docker owns it and its rm is the cue to release the cluster-wide
-      # fixture roles (see _remover_container_sem_estado).
-      _remover_container_sem_estado "${orig[@]}"
-      exec "$DOCKER_REAL" rm "${orig[@]}"
+      # Container desconhecido do shim (criado com SKIP_DOCKER_SHIM=1): o docker
+      # real é o dono. Só libera as fixtures do cluster depois que ele sumiu e
+      # quando nenhum container do shim está usando-as.
+      "$DOCKER_REAL" rm "${orig[@]}"
+      status=$?
+      _liberar_roles_do_docker_real "${orig[@]}"
+      exit "$status"
     fi
     db="$(< "$STATE/$cname.db")"
     # A leitura abreviada com redirecionamento/|| não imprime o conteúdo no Bash.
@@ -295,18 +371,36 @@ case "${1:-}" in
       [[ -z "$aux" ]] && continue
       _svc -d postgres -c "DROP DATABASE IF EXISTS \"$aux\" WITH (FORCE);" > /dev/null 2>&1 || true
     done < <(_svc -d postgres -tAX -c "SELECT datname FROM pg_database WHERE strpos(datname, '${db}__') = 1" 2>/dev/null)
-    if ! cur="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
-      printf 'docker-shim: falha ao listar roles atuais; limpeza de roles abortada e estado preservado\n' >&2
-      exit 1
+    # Ainda há outro container do shim vivo: `anon`/`authenticated`/`service_role`
+    # são do cluster e pertencem a ele. Só o banco deste container sai agora; as
+    # roles são liberadas quando o shim fica vazio.
+    if _banco_shim_ativo_para ""; then
+      rm -f "$STATE/$cname.db" "$STATE/$cname.roles"
+      _marcar_liberado "$cname"
+    else
+      if ! cur="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
+        printf 'docker-shim: falha ao listar roles atuais; limpeza de roles abortada e estado preservado\n' >&2
+        exit 1
+      fi
+      # Baseline do cluster limpo (tirado antes do primeiro container). Sem ele --
+      # estado gravado por uma versão anterior do shim -- cai no snapshot local, que
+      # é o comportamento histórico.
+      if ! baseline="$(cat -- "$STATE/.baseline.roles" 2>/dev/null)"; then
+        baseline="$old"
+      fi
+      while IFS= read -r role; do
+        [[ -z "$role" ]] && continue
+        [[ "$role" == pg_* ]] && continue  # nunca dropar roles built-in do PostgreSQL (pg_read_all_settings, pg_create_subscription, etc.)
+        [[ "$role" == "postgres" ]] && continue  # superusuário padrão não pode ser dropado
+        _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\";" > /dev/null 2>&1 || true
+      done < <(comm -23 <(printf '%s\n' "$cur" | sort) <(printf '%s\n' "$baseline" | sort))
+      # Baseline vazio é válido (cluster limpo). Sem esta escrita, o baseline
+      # "existe mas vazio" caía no `cat` falho e adotava o snapshot do container,
+      # que já carrega as fixtures -- e a limpeza nunca mais via o que remover.
+      printf '%s\n' "$baseline" > "$STATE/.baseline.roles" 2>/dev/null || true
+      rm -f "$STATE/$cname.db" "$STATE/$cname.roles"
+      rm -f "$STATE"/*.liberado 2>/dev/null || true
     fi
-    while IFS= read -r role; do
-      [[ -z "$role" ]] && continue
-      [[ "$role" == pg_* ]] && continue  # nunca dropar roles built-in do PostgreSQL (pg_read_all_settings, pg_create_subscription, etc.)
-      [[ "$role" == "postgres" ]] && continue  # superusuário padrão não pode ser dropado
-      _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\";" > /dev/null 2>&1 || true
-    done < <(comm -23 <(printf '%s\n' "$cur" | sort) <(printf '%s\n' "$old" | sort))
-    rm -f "$STATE/$cname.db" "$STATE/$cname.roles"
-    _marcar_liberado "$cname"
     ;;
 
   pull|tag)
