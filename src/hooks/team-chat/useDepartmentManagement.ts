@@ -186,10 +186,10 @@ export function useDeleteDepartmentInvite(departmentId: string) {
     // A RPC apaga o convite e audita `invite_revoked` com o ator resolvido no banco.
     // O `code` do convite nao vai para os details: e credencial de entrada no departamento.
     mutationFn: async ({ inviteId }: { inviteId: string; actorName: string }) => {
-      const { data, error } = await supabase.rpc('delete_department_invite', { p_invite_id: inviteId });
+      const { data, error } = await supabase.rpc('revoke_department_invite', { p_invite_id: inviteId });
       if (error) throw error;
       const result = (data ?? null) as { ok?: boolean; error?: string } | null;
-      if (!result?.ok) throw new Error(result?.error ?? 'delete_department_invite_failed');
+      if (!result?.ok) throw new Error(result?.error ?? 'revoke_department_invite_failed');
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.departments.invites(departmentId) });

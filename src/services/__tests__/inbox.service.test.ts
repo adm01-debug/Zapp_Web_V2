@@ -66,9 +66,10 @@ describe('fetchInboxFilterTags — leitura da camada de serviços', () => {
   it('deduplica, ordena e devolve id = nome com a cor derivada da etiqueta', async () => {
     const tags = await fetchInboxFilterTags();
 
+    // Uma etiqueta, uma entrada: a lista sai deduplicada e ordenada. As duas
+    // paletas de cor conviveram em branches diferentes; a viva e a de `corDaEtiqueta`.
+    expect(tags.map((t) => t.name)).toEqual(['Comum', 'Raro']);
     expect(tags).toEqual([
-      { id: 'Comum', name: 'Comum', color: getTagColor('Comum') },
-      { id: 'Raro', name: 'Raro', color: getTagColor('Raro') },
       { id: 'Comum', name: 'Comum', color: corDaEtiqueta('Comum') },
       { id: 'Raro', name: 'Raro', color: corDaEtiqueta('Raro') },
     ]);
