@@ -30,6 +30,14 @@ export const queryKeys = {
   unreadTotal: (profileId: string): QueryKey => ['team-unread-total', profileId],
   messages: (conversationId: string | null): QueryKey => ['team-messages', conversationId],
   /**
+   * TC-79: menções ao próprio perfil (`team_message_mentions`). Sem perfil a chave é a raiz,
+   * para a invalidação por prefixo alcançar qualquer perfil.
+   */
+  mentions: (profileId?: string | null): QueryKey =>
+    profileId === undefined || profileId === null
+      ? ['team-mentions']
+      : ['team-mentions', profileId],
+  /**
    * Estado de leitura agregado (view `team_message_read_state`). A raiz
    * (sem `idsKey`) é a chave que a invalidação por prefixo usa quando chega
    * recibo ao vivo; a chave da query acrescenta os ids próprios da página,
