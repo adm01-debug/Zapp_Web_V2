@@ -3,9 +3,6 @@ import { motion } from 'framer-motion';
 import { log } from '@/lib/logger';
 import { PeriodFilterSelector, usePeriodFilter, getPeriodDays } from './ai-tools/PeriodFilterSelector';
 import { getPeriodCutoff } from './ai-tools/periodCutoff';
-import { endOfDay, format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
-import { historyItemToAnalysis } from './ai-tools/HistoryTab';
 import {
   Loader2,
   AlertCircle,
@@ -21,6 +18,7 @@ import {
   History,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useConversationAnalyses } from '@/hooks/chat/useConversationAnalyses';
@@ -29,6 +27,7 @@ import { withRetry } from '@/lib/retry';
 import { VisionIcon } from './ai-tools/VisionIcon';
 import { useAnalysisTts } from './ai-tools/useAnalysisTts';
 import { AnalysisTabs } from './ai-tools/AnalysisTabs';
+import { HistoryTab } from './ai-tools/HistoryTab';
 import { type AnalysisData, type AnalysisMessage, type AiEnvelope, aiEnvelopeErrorMessage, readAiErrorEnvelope, sentimentConfig } from './ai-tools/analysisConfigs';
 import { normalizeScore } from '@/lib/ai-values';
 import { buildPeriodKey, useAiRequestGeneration } from '@/lib/aiRequest/context';
@@ -75,14 +74,7 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
 
   // IA-062: período em dias com contato → o servidor busca o histórico do
   // período no banco; o que está carregado na tela deixa de ser o limite.
-  // Fechamento IA-062: os modos "qualquer data", "última interação" e
-  // "personalizado" também são resolvidos no servidor.
-  const serverPeriod = Boolean(contactId) && (
-    getPeriodDays(analysisPeriod) !== null
-    || analysisPeriod === 'all'
-    || analysisPeriod === 'last_interaction'
-    || analysisPeriod === 'custom'
-  );
+  const serverPeriod = Boolean(contactId) && getPeriodDays(analysisPeriod) !== null;
   const canAnalyze = serverPeriod || filteredMessages.length >= 5;
 
   // IA-048 — identidade da requisição: contato + período ESCOLHIDO. Não inclui
@@ -131,19 +123,7 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
           const { data, error } = await supabase.functions.invoke('ai-conversation-analysis', {
             body: {
               ...(serverPeriod
-                ? {
-                  ...(getPeriodCutoff(analysisPeriod)
-                    ? { periodStart: getPeriodCutoff(analysisPeriod)!.toISOString() }
-                    : {}),
-                  periodMode: analysisPeriod === 'all'
-                    || analysisPeriod === 'last_interaction'
-                    || analysisPeriod === 'custom'
-                    ? analysisPeriod
-                    : 'days',
-                  ...(analysisPeriod === 'custom' && customDateTo
-                    ? { periodEnd: endOfDay(customDateTo).toISOString() }
-                    : {}),
-                }
+                ? { periodStart: getPeriodCutoff(analysisPeriod)?.toISOString() }
                 : {
                   messages: filteredMessages.map((message, i) => ({
                     id: message.id,
@@ -416,34 +396,23 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
 
       <ImageAnalysisPanel images={imagensDaConversa} conversationContext={contextoDaConversa} />
 
-      {/* IA-069 — histórico disponível antes de qualquer geração: abrir uma
-          análise antiga não chama a IA nem consome crédito. */}
-      {!analysis && !isLoading && !historyLoading && analyses.length > 0 && (
-        <section aria-label="Análises anteriores" className="space-y-2">
+      {/* IA-069 ? o histórico abre sem passar pelo botão "Analisar": antes ele só existia
+          dentro das abas da análise carregada, então ver uma análise antiga exigia pagar
+          uma nova. Aqui ele aparece sempre que j? h? leitura salva na conversa. */}
+      {!analysis && !isLoading && analyses.length > 0 && (
+        <div className="space-y-2">
           <div className="flex items-center gap-1.5">
             <History className="h-3.5 w-3.5 text-muted-foreground" />
-            <h3 className="text-xs font-medium text-foreground">Análises anteriores</h3>
-            <span className="text-3xs text-muted-foreground">({analyses.length})</span>
+            <span className="text-xs font-medium text-foreground">Análises anteriores</span>
+            <Badge variant="secondary" className="text-3xs">{analyses.length}</Badge>
           </div>
-          {analyses.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setAnalysis(historyItemToAnalysis(item))}
-              className="flex w-full flex-col gap-1 rounded-xl border border-border/50 bg-muted/30 p-3 text-left transition-colors hover:bg-muted/50"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-3xs text-muted-foreground">
-                  {format(new Date(item.created_at), "dd 'de' MMM, HH:mm", { locale: ptBR })}
-                </span>
-                {item.sentiment_score != null && (
-                  <span className="text-3xs text-muted-foreground">{item.sentiment_score}%</span>
-                )}
-              </div>
-              <p className="line-clamp-2 text-xs leading-relaxed">{item.summary}</p>
-            </button>
-          ))}
-        </section>
+          <HistoryTab
+            analyses={analyses}
+            historyLoading={historyLoading}
+            onLoadHistory={setAnalysis}
+            messages={filteredMessages}
+          />
+        </div>
       )}
 
       {!analysis && !isLoading && canAnalyze && (

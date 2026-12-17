@@ -124,7 +124,7 @@ import { ChatbotFlowsView } from '@/components/chatbot/ChatbotFlowsView';
 import { ChatbotFlowEditor } from '@/components/chatbot/ChatbotFlowEditor';
 import type { ChatbotFlow, ChatbotNode } from '@/hooks/integrations/useChatbotFlows';
 
-const aviso = () => screen.getByRole('note', { name: /Fluxos visuais ainda não respondem/i });
+const aviso = () => screen.getByRole('note', { name: /Como os fluxos são executados/i });
 
 const inicio: ChatbotNode = { id: 'start', type: 'start', data: { label: 'Início' }, position: { x: 0, y: 0 } };
 const fim: ChatbotNode = { id: 'end', type: 'end', data: { label: 'Fim' }, position: { x: 0, y: 300 } };
@@ -151,8 +151,8 @@ function flow(nodes: ChatbotNode[]): ChatbotFlow {
 
 afterEach(() => cleanup());
 
-describe('A lista de fluxos diz que o fluxo visual não executa', () => {
-  it('mostra o aviso com o título e o motivo', () => {
+describe('A lista de fluxos explica como o fluxo é executado', () => {
+  it('mostra o aviso com os gatilhos que respondem', () => {
     render(
       <main>
         <ChatbotFlowsView />
@@ -160,36 +160,38 @@ describe('A lista de fluxos diz que o fluxo visual não executa', () => {
     );
 
     expect(aviso()).toBeInTheDocument();
-    expect(aviso()).toHaveTextContent('Fluxos visuais ainda não respondem sozinhos');
-    expect(aviso()).toHaveTextContent(/nenhum motor os executa/i);
+    expect(aviso()).toHaveTextContent('Fluxos ativos respondem por palavra-chave, primeira mensagem, menu e webhook');
   });
 
-  it('aponta quem responde hoje: o Chatbot IA, por conexão', () => {
+  it('explica que a pergunta aceita número ou texto e que o Aguardar retoma sozinho', () => {
     render(
       <main>
         <ChatbotFlowsView />
       </main>,
     );
 
-    expect(aviso()).toHaveTextContent(/Quem responde às mensagens é o Chatbot IA, ligado por conexão/i);
+    expect(aviso()).toHaveTextContent(/aceitam o número ou o texto da opção/i);
+    expect(aviso()).toHaveTextContent(/nó Aguardar retoma sozinho no prazo/i);
+    expect(aviso()).toHaveTextContent(/Cada execução aparece em Execuções/i);
   });
 
-  it('não afirma que ativar já faz responder', () => {
+  it('não promete o gatilho Agendado, que ainda não dispara', () => {
     render(
       <main>
         <ChatbotFlowsView />
       </main>,
     );
 
-    expect(aviso()).toHaveTextContent(/execuções ficam em zero até existir esse motor/i);
+    expect(aviso()).toHaveTextContent(/Agendado.*ainda\s*não dispara/i);
+    expect(aviso()).toHaveTextContent(/lista de destinatários/i);
   });
 });
 
-describe('O editor de fluxos diz que o desenho salvo não executa', () => {
+describe('O editor de fluxos repete o aviso no topo', () => {
   it('mostra o aviso no topo do editor', () => {
     render(<ChatbotFlowEditor flow={flow([inicio, fim])} onSave={vi.fn()} onClose={vi.fn()} />);
 
     expect(aviso()).toBeInTheDocument();
-    expect(aviso()).toHaveTextContent(/nenhum motor os executa/i);
+    expect(aviso()).toHaveTextContent(/palavra-chave, primeira mensagem, menu e webhook/i);
   });
 });
