@@ -47,6 +47,7 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: () => h.makeQuery() },
 }));
 
+import { corDaEtiqueta } from '@/lib/tagColor';
 import { fetchInboxFilterTags } from '../inbox.service';
 
 describe('fetchInboxFilterTags — leitura da camada de serviços', () => {
@@ -64,9 +65,10 @@ describe('fetchInboxFilterTags — leitura da camada de serviços', () => {
   it('deduplica, ordena e devolve id = nome com a cor do filtro', async () => {
     const tags = await fetchInboxFilterTags();
 
+    // A cor vem de `corDaEtiqueta` (estavel por nome), nao de um hex fixo.
     expect(tags).toEqual([
-      { id: 'Comum', name: 'Comum', color: '#6366f1' },
-      { id: 'Raro', name: 'Raro', color: '#6366f1' },
+      { id: 'Comum', name: 'Comum', color: corDaEtiqueta('Comum') },
+      { id: 'Raro', name: 'Raro', color: corDaEtiqueta('Raro') },
     ]);
   });
 
