@@ -18,6 +18,7 @@ import { agrupaComJanela } from './groupWindow';
 import { formatDateSeparator } from './messageUtils';
 import { MessageBubble } from './MessageBubble';
 import { ReactionsBatchProvider } from '@/hooks/reactions/useBatchReactions';
+import { useChatKeyboardNavigation } from '@/hooks/chat/useChatKeyboardNavigation';
 
 interface ChatMessagesAreaProps {
   messages: Message[];
@@ -328,6 +329,17 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
   const subscriptionKey = conversationId || contactJid || messages[0]?.id;
   const messageIdsSetRef = useRef<Set<string>>(new Set());
 
+  // C-16: navegação por teclado. O hook existia pronto, mas ninguém destacava a
+  // mensagem sob o cursor — `r` respondia a uma mensagem invisível. O índice
+  // vem do hook; aqui ele vira destaque na bolha e atalho de resposta.
+  const { selectedMessageIndex } = useChatKeyboardNavigation({
+    messagesCount: messages.length,
+    onReplyToMessage: useCallback((index: number) => {
+      const alvo = messages[index];
+      if (alvo) onReply(alvo);
+    }, [messages, onReply]),
+  });
+
   // Ids da conversa cobertos pelo lote de reações: uma consulta só para todas
   // as mensagens, semeando o cache por mensagem (em vez de um GET por balão).
   const reactionMessageIds = useMemo(
@@ -439,6 +451,7 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
 
               <MessageBubble
                 message={message}
+                keyboardSelected={selectedMessageIndex === virtualRow.index}
                 isFirstInGroup={isFirstInGroup}
                 isLastInGroup={isLastInGroup}
                 contactAvatar={contactAvatar}
