@@ -46,8 +46,8 @@ Escopo restrito à aba **Notas**. TasksTab.tsx:13-18 agrupa por status (STATUS_G
 - src/lib/journey/model.ts:203-206 — NOTE_CATEGORY_TO_JOURNEY: Partial<Record<ContactNoteCategory, JourneyCategory>> com uma única chave (
 ote: 'note').
 - src/components/inbox/tabs/NotesTab.tsx:24 — importa CATEGORY_META + NOTE_CATEGORY_TO_JOURNEY.
-- src/components/inbox/tabs/NotesTab.tsx:102-103 — resolve journeyCat/esolvedIcon com fallback para o ícone original.
-- src/components/inbox/tabs/NotesTab.tsx:107 — passa icon={resolvedIcon} e mantém 	one={tone} (o CATEGORY_META não tem 	one).
+- src/components/inbox/tabs/NotesTab.tsx:102-103 — resolve journeyCat/resolvedIcon com fallback para o ícone original.
+- src/components/inbox/tabs/NotesTab.tsx:107 — passa icon={rresolvedIcon} e mantém  one={tone} (o CATEGORY_META não tem  one).
 - act/objection/promise ficam fora do mapa e mantêm Lightbulb/XCircle/Handshake — zero regressão visual.
 - src/lib/journey/__tests__/model.test.ts — cobertura em describe('NOTE_CATEGORY_TO_JOURNEY').
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
