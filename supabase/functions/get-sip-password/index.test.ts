@@ -145,12 +145,12 @@ Deno.test("ramal próprio: atendente com credencial recebe ramal e senha DELE, n
   assertEquals(body.wsPort, 8089);
 });
 
-Deno.test("sem credencial cadastrada: cai na linha compartilhada (SIP_PASSWORD + phone1)", async () => {
+Deno.test("sem credencial cadastrada: 409 SIP_NO_PERSONAL_CREDENTIAL e nenhuma senha", async () => {
   const { res, body } = await chamarAutenticado(() => Promise.resolve(null));
 
-  assertEquals(res.status, 200);
-  assertEquals(body.user, "phone1");
-  assertEquals(body.password, SEGREDO_COMPARTILHADO);
+  assertEquals(res.status, 409);
+  assertEquals(body.code, "SIP_NO_PERSONAL_CREDENTIAL");
+  assertEquals(JSON.stringify(body).includes(SEGREDO_COMPARTILHADO), false);
 });
 
 Deno.test("erro da RPC: 503 com código estável e sem entregar nenhuma senha", async () => {
