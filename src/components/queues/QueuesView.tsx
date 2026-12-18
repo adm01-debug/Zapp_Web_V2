@@ -147,7 +147,7 @@ export function QueuesView() {
         }
       />
 
-      {(alerts.length > 0 || totalSilenciado > 0 || !!erroDispensa) && (
+      {(alerts.length > 0 || !!erroDispensa) && (
         <div className="space-y-2">
           <h2 className="text-sm font-medium text-muted-foreground flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Alertas Ativos ({alerts.length})</h2>
           {erroDispensa && (
