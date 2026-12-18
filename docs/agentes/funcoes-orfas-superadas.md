@@ -95,6 +95,30 @@ dono por `docs/agentes/banco.md`):
 original de 10/12/2026: têm caller real via `fetch` direto ao REST (`ai-usage.ts`) ou indireção por variável
 (`talkx-ai/index.ts: TABELA_TRILHA`), que o grep literal `.from('<tabela>')` não captura.
 
+## Copiloto de voz — 4 das 10 ações seguem sem caller (de propósito)
+
+A edge `voice-copilot-action` implementa 10 leituras/escritas do sistema, com autorização própria e 3 arquivos
+de teste, e durante muito tempo **nenhuma** tinha chamador: o `voice-agent` classificava pergunta de dado como
+`action: 'answer'` e o modelo respondia o número de cabeça, sem tocar o banco.
+
+Desde `_shared/voice-consulta.ts` o próprio `voice-agent` consulta as 6 fontes que consegue resolver sozinho
+(`get_queue_status`, `list_agents`, `get_dashboard_metrics`, `search_contacts`, `search_tasks`,
+`search_catalog_products`) e **troca a frase do modelo pela frase medida** (`voice-agent/index.ts`, bloco
+"Troca a frase do modelo pela frase MEDIDA").
+
+As 4 restantes continuam sem caller porque o `voice-agent` não tem como chamá-las — não é descuido:
+
+| Ação | Por que não entra na consulta do `voice-agent` | Quem precisa chamar |
+|---|---|---|
+| `get_conversation_summary` | Exige `contactId` da conversa aberta na tela; a edge só recebe o transcript | front (overlay de voz, com a conversa em foco) |
+| `search_files_in_conversation` | Mesmo motivo: sem `contactId` varreria todos os arquivos visíveis | front |
+| `assign_conversation` | **Escreve** (reatribui contato) — ação destrutiva não sai de classificação de fala | front, com confirmação explícita |
+| `create_note` | **Escreve** nota no contato | front, com confirmação explícita |
+
+Dar voz às 4 significa estender `VoiceAgentAction` (`src/hooks/voice/types.ts`) com um tipo de ação que carregue
+a conversa em foco e, nas duas de escrita, passar por confirmação na tela antes de gravar. Enquanto isso não
+existir, elas ficam aqui — implementadas, testadas e intencionalmente sem chamador.
+
 ## Views sem caller — varredura de 10/12/2026
 
 Das 14 views de `public`, 2 não têm nenhum caller em `src/`, `supabase/functions/` nem em outra função SQL
