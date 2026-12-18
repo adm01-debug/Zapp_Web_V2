@@ -131,5 +131,26 @@ corrompidos (`relat?rios`), outro motivo para ficar o da `main`.
 
 - **#4228–#4237**: fecham quando a #4257 mergear, com esta conferência como prova. **Exceto a #4233**, que deve
   ser fechada **sem** merge (ver acima).
-- **5 PRs de DDL** (#4242, #4244, #4246, #4248, #4249): esperam o dono, por `docs/agentes/banco.md`.
-- **#4257**: 1.038 arquivos, contém DDL — espera o dono.
+- **#4241, #4244, #4246, #4248, #4249** (DDL): incorporadas à branch do resgate; o merge em produção continua
+  esperando o dono, junto com a #4257.
+- **#4257**: contém DDL — espera o dono.
+
+## PRs recentes conferidas em 18/12/2026 (fechar sem merge depois da #4257)
+
+- **#4260** — o `HEAD` do resgate já tem o alias `docker tag` digest→tag e o padrão de falha ampliado
+  (unauthorized/denied/PostgREST/pull access denied). Absorvida; nada a fazer.
+- **#4264** (branch `claude/chore-resgate-consolidado-261218-1130`) — os dois commits exclusivos (#3851 e
+  #3877) já são ancestrais do `HEAD`; o terceiro só renumera migrations (`zapp18`, `tc005_gestor`, `zapp04`)
+  e remove cópia idêntica. O `HEAD` já está sem duplicata e com as versões do resgate; o delta restante é
+  reversão. Fechar sem merge.
+- **#4126** (`58fc1e3d29f`, malha de inbox) — superada pelo `HEAD`. O efeito de colaborador que a PR pôs na
+  edge (`caixa.ts` + `comEspelhoDeColaboradores`, chamando `external_sync_colaborador`) já vive no **banco**,
+  pela migration `20261219160300_eventos_inbox_colaborador.sql` (`evento_inbox_efeito_colaborador`, gatilho
+  `after insert on evento_inbox`, `eventos_aplicar_efeito_colaborador` e `eventos_reaplicar_colaboradores`),
+  com mais cobertura (aceita `celular`/`telefone_celular` e completa DDI 55 em 10/11 dígitos). A PR editava
+  `supabase/functions/eventos-inbox/index.ts`, pasta do kit que `scripts/check-promo-tarefas.mjs` reprova
+  editar (`editado` + `caixa.ts`/`index.test.ts` criados fora do kit) — o `HEAD` mantém a borda idêntica ao
+  kit 0.19.21. As migrations antigas (`20261215021000`–`20261215021300` e `20261218092000`) são idênticas, salvo
+  comentário, às vigentes (`20261219160000`, `16100`, `16200`, `16300`). O que a PR testa de assinatura,
+  envelope e contrato já é coberto pelos testes do kit (`recebedor.dialeto.test.ts`,
+  `envelope.test.ts` 25, `assinatura.compativel.test.ts` 11, `contrato.receptor.test.ts` 8). Fechar sem merge.
