@@ -1,16 +1,5 @@
 import { getAvatarColor, getInitials } from '../../../lib/avatar-colors';
-
-// Rotulos dos 6 tipos canonicos de `contacts.contact_type` (mesmos valores da coluna).
-// Ficam aqui, e nao no `@/utils/whatsappFileTypes` do hospedeiro, porque o modulo e
-// copia versionada: importar `@/` faria o vendor depender do app que o consome.
-const TIPOS_DE_CONTATO: Record<string, string> = {
-  cliente: 'Cliente',
-  fornecedor: 'Fornecedor',
-  transportadora: 'Transportadora',
-  colaborador: 'Colaborador',
-  prestador_servico: 'Prestador de Serviço',
-  parceiro: 'Parceiro',
-};
+import { CONTACT_TYPES, getContactTypeInfo } from '@/utils/whatsappFileTypes';
 
 interface Props {
   contactName: string;
@@ -30,8 +19,9 @@ export function ContactChip({ contactName, avatarUrl, contactType, onClick }: Pr
   const colors = getAvatarColor(contactName || '?');
   const initials = getInitials(contactName);
   // Selo do tipo: `contact_type` sem valor cai no default da coluna ('cliente').
-  // Valor fora dos 6 canonicos nao vira selo.
-  const selo = contactType && !(contactType in TIPOS_DE_CONTATO) ? null : TIPOS_DE_CONTATO[contactType ?? 'cliente'] ?? null;
+  // Valor fora dos 6 canonicos nao vira selo (`getContactTypeInfo` devolve o 1o).
+  const canonico = !contactType || CONTACT_TYPES.some((t) => t.value === contactType);
+  const selo = canonico ? getContactTypeInfo(contactType ?? 'cliente') : null;
   return (
     <button
       type="button"
@@ -57,7 +47,7 @@ export function ContactChip({ contactName, avatarUrl, contactType, onClick }: Pr
           data-testid="contact-chip-type"
           className="shrink-0 rounded-full bg-primary/15 px-1 text-[9px] font-semibold uppercase tracking-wide"
         >
-          {selo}
+          {selo.label}
         </span>
       )}
     </button>
