@@ -283,12 +283,16 @@ export function parseMessageContent(message: Record<string, unknown> | undefined
     const img = message.imageMessage as Record<string, unknown>;
     content = (img.caption as string) || '[Imagem]';
     caption = (img.caption as string) || null;
+    // IA-139: imagem e vídeo também chegam com `fileName` quando o remetente manda
+    // o arquivo nomeado. Sem esta linha `media_filename` só era gravado em documento.
+    mediaFilename = (img.fileName as string) || null;
     mediaUrl = nodeUrl(img);
   } else if (message.videoMessage) {
     messageType = 'video';
     const vid = message.videoMessage as Record<string, unknown>;
     content = (vid.caption as string) || '[Vídeo]';
     caption = (vid.caption as string) || null;
+    mediaFilename = (vid.fileName as string) || null;
     mediaUrl = nodeUrl(vid);
   } else if (message.audioMessage) {
     messageType = 'audio';
@@ -297,7 +301,10 @@ export function parseMessageContent(message: Record<string, unknown> | undefined
   } else if (message.documentMessage) {
     messageType = 'document';
     const doc = message.documentMessage as Record<string, unknown>;
-    content = (doc.fileName as string) || '[Documento]';
+    // IA-139: sem `fileName`, a legenda é o único texto que o documento carrega —
+    // cair direto em '[Documento]' apagava a legenda da leitura que só olha
+    // `content` (mesma ordem já usada no ramo documentWithCaptionMessage abaixo).
+    content = (doc.fileName as string) || (doc.caption as string) || '[Documento]';
     caption = (doc.caption as string) || null;
     mediaFilename = (doc.fileName as string) || null;
     mediaUrl = nodeUrl(doc);
