@@ -44,12 +44,12 @@ function presenceDoOutro(conv: TeamConversation, currentUserId?: string): string
 
 type FilterType = 'all' | 'direct' | 'group' | 'department' | 'archived';
 
-const FILTERS: { key: FilterType; label: string }[] = [
-  { key: 'all', label: 'Todos' },
-  { key: 'direct', label: 'Diretas' },
-  { key: 'group', label: 'Grupos' },
-  { key: 'department', label: 'Deptos' },
-  { key: 'archived', label: 'Arquivadas' },
+const FILTERS: { value: FilterType; label: string }[] = [
+  { value: 'all', label: 'Todos' },
+  { value: 'direct', label: 'Diretas' },
+  { value: 'group', label: 'Grupos' },
+  { value: 'department', label: 'Deptos' },
+  { value: 'archived', label: 'Arquivadas' },
 ];
 
 interface Props {
@@ -148,13 +148,13 @@ export function TeamConversationList({
       <div className="flex gap-1 px-3 pb-2 shrink-0" role="tablist" aria-label="Filtros de conversa">
         {FILTERS.map(f => (
           <button
-            key={f.key}
+            key={f.value}
             role="tab"
-            aria-selected={activeFilter === f.key}
-            onClick={() => setActiveFilter(f.key)}
+            aria-selected={activeFilter === f.value}
+            onClick={() => setActiveFilter(f.value)}
             className={cn(
               'px-2.5 py-1 rounded text-xs font-medium transition-colors',
-              activeFilter === f.key
+              activeFilter === f.value
                 ? 'bg-primary/15 text-primary'
                 : 'text-muted-foreground hover:text-foreground hover:bg-muted/50',
             )}
