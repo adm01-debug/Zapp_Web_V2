@@ -22,7 +22,7 @@ set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 migration="$repo_root/supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql"
-postgres_image="${TALKX_CAMPAIGN_WORKER_LEASE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_CAMPAIGN_WORKER_LEASE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-campaign-worker-lease-test-$$"
 test_password="talkx_campaign_worker_lease_test_only"
 

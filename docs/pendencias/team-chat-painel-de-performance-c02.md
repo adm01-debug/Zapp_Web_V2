@@ -1,6 +1,7 @@
 # C-02 — Team Chat: painel de performance
 
 - **Estado**: ENTREGUE
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 5. Achados fora dos planos (varredura de código)
 

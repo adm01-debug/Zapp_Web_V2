@@ -13,7 +13,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration_bug="$repo_root/supabase/migrations/20261006205100_contact_notes_identity_merge_bypass.sql"
 migration_fix="$repo_root/supabase/migrations/20261114120500_merge_contacts_phone_secundario_unique.sql"
 container_name="zapp-v2-merge-phone-test-$$"
-postgres_image="${MERGE_PHONE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${MERGE_PHONE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 passed=0
 
 cleanup() {

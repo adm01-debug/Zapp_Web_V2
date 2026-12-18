@@ -16,7 +16,7 @@ set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 migrations_dir="$repo_root/supabase/migrations"
-postgres_image="${MULTIPLIX_COMPLETION_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${MULTIPLIX_COMPLETION_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="multiplix-completion-test-$$"
 test_password="multiplix_completion_test_only"
 

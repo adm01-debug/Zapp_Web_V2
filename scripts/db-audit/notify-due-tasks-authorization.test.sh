@@ -11,7 +11,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20260930141000_harden_notify_due_tasks_rpc_authorization.sql"
-postgres_image="${NOTIFY_DUE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${NOTIFY_DUE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-notify-due-test-$$"
 
 cleanup() {

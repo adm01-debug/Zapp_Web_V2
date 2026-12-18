@@ -23,7 +23,7 @@ if (( ${#migrations[@]} != 1 )); then
   exit 1
 fi
 migration="${migrations[0]}"
-postgres_image="${IA_USAGE_OUTBOX_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${IA_USAGE_OUTBOX_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-ia-usage-outbox-test-$$"
 
 cleanup() {

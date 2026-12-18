@@ -15,7 +15,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migrations_dir="${MR_VIS_FILA_MIGRATIONS_DIR:-$repo_root/supabase/migrations}"
 correcao="$(ls "$migrations_dir"/*_fix_message_reactions_rls.sql 2>/dev/null | head -1 || true)"
-postgres_image="${MR_VIS_FILA_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${MR_VIS_FILA_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-mr-visibilidade-fila-$RANDOM-$$"
 
 # Identidades sinteticas (nenhum dado real, nenhuma instancia, nenhum envio).

@@ -31,7 +31,7 @@ assert_has() { [[ "$3" == *"$2"* ]] || fail "$1: esperado conter '$2', obtido ->
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 docker info >/dev/null 2>&1 || fail 'Docker daemon nao acessivel'
 docker run --rm -d --name "$cid" -e POSTGRES_PASSWORD=talkx_segprog_test_only \
-  "${TALKX_SEGPROG_TEST_POSTGRES_IMAGE:-postgres:17-alpine}" >/dev/null
+  "${TALKX_SEGPROG_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}" >/dev/null
 ready=false
 for _ in $(seq 1 90); do
   n="$(docker logs "$cid" 2>&1 | grep -c 'database system is ready to accept connections' || true)"

@@ -27,7 +27,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migrations_dir="${TEAM_MEMBER_ROLE_TEST_MIGRATIONS_DIR:-$repo_root/supabase/migrations}"
-postgres_image="${TEAM_MEMBER_ROLE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TEAM_MEMBER_ROLE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-team-member-role-test-$$"
 
 # Ultima definicao das duas RPCs ANTES da correcao (bloco A) e a propria correcao (bloco B).

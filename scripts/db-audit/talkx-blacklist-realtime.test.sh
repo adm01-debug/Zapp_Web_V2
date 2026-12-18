@@ -40,7 +40,7 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="${TALKX_BLACKLIST_REALTIME_TEST_MIGRATION:-$repo_root/supabase/migrations/20261011000013_talkx_blacklist_realtime_column_scope.sql}"
-postgres_image="${TALKX_BLACKLIST_REALTIME_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_BLACKLIST_REALTIME_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-blacklist-realtime-test-$$"
 test_password="talkx_blacklist_realtime_test_only"
 

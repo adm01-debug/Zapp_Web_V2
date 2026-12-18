@@ -15,7 +15,7 @@ set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 migration="$repo_root/supabase/migrations/20261003172707_talkx_lifecycle_events_delta.sql"
-postgres_image="${TALKX_LIFECYCLE_EVENTS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_LIFECYCLE_EVENTS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-lifecycle-events-test-$$"
 test_password="talkx_lifecycle_events_test_only"
 
