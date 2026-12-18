@@ -71,15 +71,10 @@ vi.mock('@/integrations/supabase/client', () => ({
         };
       }
       if (table === 'queue_members') {
-        //  e lido por  e encadeado
-        // com ; sem o encadeamento o construtor real do supabase entra em
-        // recursao (Maximum call stack size exceeded) e a suite nunca termina.
         return { select: vi.fn(() => ({ eq: vi.fn().mockResolvedValue({ data: [], error: null }) })) };
       }
       if (table === 'queue_goals') {
-        return {
-          select: vi.fn().mockReturnValue({ order: vi.fn().mockResolvedValue({ data: [], error: null }) }),
-        };
+        return { select: vi.fn().mockReturnValue({ order: vi.fn().mockResolvedValue({ data: [], error: null }) }) };
       }
       if (table === 'contacts') {
         return { select: vi.fn(() => contactsCountBuilder({ id: '' })) };
@@ -106,8 +101,7 @@ vi.mock('@/components/queues/CreateQueueDialog', () => ({ CreateQueueDialog: () 
 vi.mock('@/components/queues/AddMemberDialog', () => ({ AddMemberDialog: () => null }));
 vi.mock('@/components/queues/QueueGoalsDialog', () => ({ QueueGoalsDialog: () => null }));
 
-import { QueuesView as QueuesViewReal } from '@/components/queues/QueuesView';
-const QueuesView = () => <QueuesViewReal />;
+import { QueuesView } from '@/components/queues/QueuesView';
 
 beforeEach(() => {
   vi.clearAllMocks();
