@@ -79,6 +79,8 @@ export function TeamConversationList({
   const [mencoesAbertas, setMencoesAbertas] = useState(false);
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
   const [managingDept, setManagingDept] = useState<ActiveDepartment | null>(null);
+  // TC-79: `team_message_mentions` existia no banco sem nenhuma tela que a lesse.
+  const [mencoesAbertas, setMencoesAbertas] = useState(false);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
 
   const { data: departments = [] } = useActiveDepartments(activeFilter === 'department' || !!managingDept);
@@ -301,7 +303,16 @@ export function TeamConversationList({
           onOpenChange={open => { if (!open) setManagingDept(null); }}
           department={managingDept}
           currentUserName={currentUserName ?? ''}
-          isAdmin={!!canManageDepartments}
+          isAdmin={typeof canManageDepartments === 'function' ? canManageDepartments(managingDept.id) : !!canManageDepartments}
+        />
+      )}
+
+      {/* Montado só quando aberto: fechado não custa consulta nem exige o provider de query. */}
+      {mencoesAbertas && (
+        <TeamMentionsDialog
+          open
+          onOpenChange={setMencoesAbertas}
+          onSelect={onSelect}
         />
       )}
 

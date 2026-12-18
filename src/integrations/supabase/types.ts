@@ -15227,6 +15227,10 @@ export type Database = {
           weekly_target: number
         }[]
       }
+      grant_department_manager: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       grant_agent_achievement: {
         Args: {
           p_description: string
@@ -15334,6 +15338,14 @@ export type Database = {
       }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       is_admin_or_supervisor: { Args: { _user_id: string }; Returns: boolean }
+      is_department_manager: {
+        Args: { _department_id: string; _user_id: string }
+        Returns: boolean
+      }
+      is_department_manager_or_admin: {
+        Args: { _department_id: string; _user_id: string }
+        Returns: boolean
+      }
       is_contact_visible_to_user: {
         Args: { _contact_id: string; _user_id: string }
         Returns: boolean
@@ -15855,6 +15867,10 @@ export type Database = {
         }[]
       }
       reap_ai_jobs: { Args: never; Returns: number }
+      revoke_department_manager: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       reassign_absent_agents: {
         Args: { inactive_minutes?: number }
         Returns: number

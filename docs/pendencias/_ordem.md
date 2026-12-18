@@ -221,7 +221,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 209. [IA-186](<e2e-do-percurso-de-ia-ia186.md>) — E2E do percurso de IA · **P2** · IMPLEMENTADO (01/12/2026) — PR #3509 · depende: IA-010
 210. [IA-190](<decisa-o-ta-cnica-de-liberaa-a-o-ia190.md>) — Decisão técnica de liberação · **P2** · NAO_INICIADO
 211. [B15](<rls-de-messages-a-ciclo-de-vida-bucket-audio-mem-b15.md>) — RLS de messages × ciclo de vida; bucket audio-memes público · **P2** · PARCIAL (parte 1 na PR #4209)
-212. [L9](<haspermission-no-servidor-l9.md>) — hasPermission no servidor · **P2** · NAO_INICIADO
+212. [L9](<haspermission-no-servidor-l9.md>) — hasPermission no servidor · **P2** · IMPLEMENTADO (17/12/2026)
 213. [L11](<departments-whatsapp-api-key-em-texto-puro-l11.md>) — departments.whatsapp_api_key em texto puro · **P2** · ENTREGUE (Vault, SL-062)
 214. [T1](<painel-inteliga-ncia-comercial-briefing-disc-gat-t1.md>) — Painel "Inteligência Comercial" (briefing, DISC, gatilhos, rapport, horários, churn) · **P2** · NAO_INICIADO
 215. [DASH-014](<hista-rico-por-autoria-a-rls-dash014.md>) — Histórico por autoria × RLS · **P2** · NAO_INICIADO · depende: DASH-022
