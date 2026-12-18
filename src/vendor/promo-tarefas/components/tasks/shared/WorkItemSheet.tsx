@@ -30,6 +30,8 @@ import { aceitaLembrete, MOTIVO_SEM_LEMBRETE } from './cardActions';
 import { PlanejamentoSection } from './sheet/PlanejamentoSection';
 import { formatCriadaEm } from './sheet/planejamento';
 import { PainelRodape } from './sheet/PainelRodape';
+import { PainelColaboracao } from './sheet/PainelColaboracao';
+import { painelDaFonte } from '../../../adapter';
 import {
   classeDeLargura,
   gravarExpandidoArmazenado,
@@ -37,7 +39,7 @@ import {
   painelNaoModal,
 } from './sheet/painel';
 import type { Priority, WorkItem, WorkItemStatus } from '../../../hooks/tasks/workItem.types';
-import type { WorkItemInput } from '../../../hooks/tasks/useMyWorkItems';
+import type { UpdatePatch } from '../../../hooks/tasks/useMyWorkItems';
 
 /** Abaixo de `md` o Sheet desce para a base (etapa 23) — mesmo corte do quadro. */
 const PRIORIDADES: Priority[] = ['low', 'medium', 'high', 'urgent'];
@@ -88,7 +90,7 @@ interface SheetProps {
   /** Salva os campos que não são estado nem alarme.
    *  R2-MOD-051: devolve a promessa da gravação — o Sheet só fecha quando ela
    *  conclui, e uma falha mantém o formulário aberto com o que foi digitado. */
-  onSave: (item: WorkItem, patch: Partial<WorkItemInput>) => void | Promise<void>;
+  onSave: (item: WorkItem, patch: UpdatePatch) => void | Promise<void>;
   /** Muda o estado (a máquina de estados valida o destino e o motivo).
    *  R2-MOD-051: idem — a promessa é aguardada antes do patch e do fechamento. */
   onMove: (item: WorkItem, to: WorkItemStatus, waitingReason?: string) => void | Promise<void>;
@@ -321,6 +323,7 @@ function Formulario({
   onMudouChange,
   onPedirConfirmacao,
 }: FormProps) {
+  const temPainel = !!painelDaFonte();
   const [title, setTitle] = useState(item.title);
   const [description, setDescription] = useState(item.description ?? '');
   const [prioridade, setPrioridade] = useState<Priority>(item.priority);
@@ -424,7 +427,7 @@ function Formulario({
     const due = compor(dia, hora);
     const remind = compor(alarmeDia, alarmeHora);
 
-    const patch: Partial<WorkItemInput> = {};
+    const patch: UpdatePatch = {};
     if (title !== item.title) patch.title = title;
     if ((description || null) !== (item.description ?? null)) patch.description = description || null;
     if (prioridade !== item.priority) patch.priority = prioridade;
@@ -692,6 +695,10 @@ function Formulario({
             </p>
           )}
         </div>
+
+        {/* A-06: checklist, comentários, anexos, histórico, resultado e tempo — só
+            com a fonte que tem painel (tabela `tarefas`); no Zapp nada muda. */}
+        {temPainel && <PainelColaboracao tarefaId={item.id} fechada={item.status === 'done' || item.status === 'cancelled'} />}
       </div>
 
       {erroSalvar && (
