@@ -126,7 +126,7 @@ describe('QueuesView — dispensa de alerta persistida (FILA-PER)', () => {
         severity: 'critical',
         metric_value: 15,
         threshold_value: 10,
-        profile_id: 'u1',
+        // `profile_id` e DEFAULT current_profile_id() no banco (migration 20261213150000).
       }));
     });
   });

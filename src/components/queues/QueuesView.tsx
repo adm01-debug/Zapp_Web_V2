@@ -147,16 +147,16 @@ export function QueuesView() {
         }
       />
 
-      {(alerts.length > 0 || totalSilenciado > 0) && (
+      {(alerts.length > 0 || totalSilenciado > 0 || !!erroDispensa) && (
         <div className="space-y-2">
           <h2 className="text-sm font-medium text-muted-foreground flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Alertas Ativos ({alerts.length})</h2>
+          {erroDispensa && (
+            <p className="text-xs text-destructive" data-testid="filaper-erro-dispensa">Histórico de dispensa indisponível: {erroDispensa}</p>
+          )}
           <QueueAlertsDisplay alerts={alerts} onDismiss={(a) => { void dispensarAlerta(a); }} onNavigate={(queueId) => navigate(`/queue/${queueId}`)} />
         </div>
       )}
 
-      {erroDispensa && (
-        <p className="text-xs text-destructive" data-testid="filaper-erro-dispensa">Histórico de dispensa indisponível: {erroDispensa}</p>
-      )}
 
       {totalSilenciado > 0 && (
         <div className="flex items-center gap-2 text-xs text-muted-foreground" data-testid="filaper-dispensados">
