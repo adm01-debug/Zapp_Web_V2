@@ -86,7 +86,7 @@ partir do código e falha quando:
 | `eventos-inbox` | D | `supabase/config.toml:118` |
 | `evolution-api` | A | `src/components/monitoring/MonitoringConnectionsList.tsx:38` · `src/components/monitoring/MonitoringConnectionsList.tsx:54` · `src/hooks/groups/actions.ts:107` |
 | `evolution-sync` | A | `src/components/connections/ConnectionsView.tsx:111` |
-| `evolution-webhook` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:31` · `src/components/monitoring/hooks/useMonitoringActions.ts:60` · `supabase/functions/_shared/evolution-go-routes.ts:293` · `supabase/functions/_shared/evolution-sync-actions.ts:233` · `supabase/functions/_shared/evolution-sync-actions.ts:307` · `supabase/functions/evolution-api/index.ts:714` · `supabase/functions/evolution-api/index.ts:920` · `supabase/functions/webhook-diagnostic/index.ts:96` · `supabase/functions/webhook-diagnostic/index.ts:172` · `supabase/functions/webhook-diagnostic/index.ts:307` · `supabase/functions/webhook-diagnostic/index.ts:317` · `supabase/config.toml:8` |
+| `evolution-webhook` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:31` · `src/components/monitoring/hooks/useMonitoringActions.ts:60` · `supabase/functions/_shared/evolution-go-routes.ts:293` · `supabase/functions/_shared/evolution-sync-actions.ts:235` · `supabase/functions/_shared/evolution-sync-actions.ts:309` · `supabase/functions/evolution-api/index.ts:714` · `supabase/functions/evolution-api/index.ts:920` · `supabase/functions/webhook-diagnostic/index.ts:96` · `supabase/functions/webhook-diagnostic/index.ts:172` · `supabase/functions/webhook-diagnostic/index.ts:307` · `supabase/functions/webhook-diagnostic/index.ts:317` · `supabase/config.toml:8` |
 | `external-db-bridge` | E | — sem chamador no repositório — |
 | `external-db-proxy` | A | `src/lib/externalProxy.ts:33` |
 | `external-send-message` | B | `supabase/functions/integration-messages/index.ts:534` · `supabase/config.toml:146` |
@@ -124,7 +124,7 @@ partir do código e falha quando:
 | `talkx-ai` | A | `src/hooks/talkx/useTalkxAi.ts:90` |
 | `talkx-data-jobs` | E | — sem chamador no repositório — |
 | `talkx-link` | A | `src/hooks/integrations/useTalkXLinks.ts:56` · `supabase/functions/talkx-send/index.ts:129` · `supabase/config.toml:65` |
-| `talkx-report` | A | `src/hooks/integrations/useTalkXReportEmail.ts:87` |
+| `talkx-report` | A | `src/hooks/integrations/useTalkXReportEmail.ts:66` |
 | `talkx-scheduler` | E | — sem chamador no repositório — |
 | `talkx-send` | A | `src/hooks/integrations/useTalkX.ts:563` · `src/hooks/integrations/useTalkX.ts:579` · `src/hooks/integrations/useTalkX.ts:588` · `src/hooks/integrations/useTalkX.ts:597` · `src/hooks/integrations/useTalkXTemplates.ts:353` · `supabase/functions/talkx-scheduler/index.ts:346` · `supabase/migrations/20261001391230_talkx_engine_tick.sql:60` |
 | `talkx-storage-purge` | E | — sem chamador no repositório — |

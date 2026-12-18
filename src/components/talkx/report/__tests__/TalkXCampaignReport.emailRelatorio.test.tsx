@@ -6,25 +6,19 @@ import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';
 import { TalkXCampaignReport } from '../TalkXCampaignReport';
 
 /**
- * E81 — o botão "E-mail" do relatório. A edge `talkx-report` não tinha chamador
- * nenhum no front; estes casos provam a fiação: clicar manda o id DESTA campanha,
- * o sucesso mostra para quem foi, e o erro mostra a frase da edge (não o texto
- * cru do supabase-js). Sem KPI na tela os botões de exportação não aparecem, então
- * o caso vazio também é coberto.
+ * A edge `talkx-report` monta e envia o relatório consolidado da campanha por e-mail.
+ * Ela responde em produção desde E81, mas nenhuma tela a disparava — era órfã do grupo E
+ * no `ESTADO.md`, função pronta e paga sem botão. Este teste fixa a entrada na UI.
  */
 
-const { sendReport, estado, toastSuccess, toastError } = vi.hoisted(() => ({
-  sendReport: vi.fn(),
-  estado: { sending: false, kpis: true as boolean },
-  toastSuccess: vi.fn(),
-  toastError: vi.fn(),
+const { enviar, estado } = vi.hoisted(() => ({
+  enviar: vi.fn(),
+  estado: { isSending: false, kpis: true as boolean },
 }));
 
 vi.mock('@/hooks/integrations/useTalkXReportEmail', () => ({
-  useTalkXReportEmail: () => ({ sendReport, sending: estado.sending }),
+  useTalkXReportEmail: () => ({ enviar, isSending: estado.isSending }),
 }));
-
-vi.mock('sonner', () => ({ toast: { success: toastSuccess, error: toastError } }));
 
 vi.mock('@/hooks/system/useDownloadPermission', () => ({
   useDownloadPermission: () => ({ canDownload: false, isLoading: false }),
@@ -55,8 +49,8 @@ vi.mock('@/lib/supabaseHelpers', () => {
               : {
                   kpis: estado.kpis
                     ? {
-                        total_recipients: 10, sent_count: 10, delivered_count: 9, read_count: 5,
-                        failed_count: 0, outcome_unknown_count: 0, delivery_rate_pct: 90, duration_secs: 60,
+                        total_recipients: 100, sent_count: 100, delivered_count: 90, read_count: 50,
+                        failed_count: 0, outcome_unknown_count: 0, delivery_rate_pct: 90, duration_secs: 300,
                       }
                     : null,
                 },
@@ -81,7 +75,7 @@ vi.mock('../TalkXReportFunnel', () => ({
 
 const campaign: TalkXCampaign = {
   id: 'camp-email-1',
-  name: 'Campanha com relatório',
+  name: 'Campanha do Relatório',
   message_template: 'Olá',
   variables_config: [],
   typing_delay_min: 1,
@@ -89,14 +83,14 @@ const campaign: TalkXCampaign = {
   send_interval_min: 3,
   send_interval_max: 5,
   status: 'completed',
-  total_recipients: 10,
+  total_recipients: 100,
   schedule_timezone: 'America/Sao_Paulo',
-  sent_count: 10,
+  sent_count: 100,
   failed_count: 0,
-  delivered_count: 9,
-  replied_count: 2,
+  delivered_count: 90,
+  replied_count: 10,
   whatsapp_connection_id: null,
-  created_by: 'perfil-1',
+  created_by: null,
   started_at: '2026-10-05T10:00:00Z',
   completed_at: '2026-10-05T10:05:00Z',
   created_at: '2026-10-05T09:00:00Z',
@@ -115,53 +109,46 @@ function renderReport() {
   );
 }
 
-describe('TalkXCampaignReport — enviar relatório por e-mail (E81)', () => {
-  beforeEach(() => {
-    sendReport.mockReset();
-    toastSuccess.mockReset();
-    toastError.mockReset();
-    estado.sending = false;
-    estado.kpis = true;
+beforeEach(() => {
+  vi.clearAllMocks();
+  estado.isSending = false;
+  estado.kpis = true;
+  enviar.mockResolvedValue(true);
+});
+
+describe('TalkXCampaignReport — enviar relatório por e-mail', () => {
+  it('oferece o botão ao lado de CSV e PDF', async () => {
+    renderReport();
+    expect(await screen.findByRole('button', { name: /enviar por e-mail/i })).toBeInTheDocument();
+    // O e-mail não depende dos KPIs desta tela (a edge conta no servidor), então ele
+    // aparece antes da RPC responder: o CSV, que é montado com os números daqui, só
+    // entra depois — por isso `find` e não `get`.
+    expect(await screen.findByRole('button', { name: 'CSV' })).toBeInTheDocument();
   });
 
-  it('clicar em E-mail manda o id desta campanha para a edge', async () => {
-    sendReport.mockResolvedValue({ ok: true, to: 'dono@exemplo.com' });
+  it('dispara a edge com o id da campanha aberta', async () => {
     renderReport();
-    fireEvent.click(await screen.findByRole('button', { name: /E-mail/ }));
-    await waitFor(() => expect(sendReport).toHaveBeenCalledWith('camp-email-1'));
+    fireEvent.click(await screen.findByRole('button', { name: /enviar por e-mail/i }));
+    await waitFor(() => expect(enviar).toHaveBeenCalledWith('camp-email-1'));
   });
 
-  it('sucesso diz para qual e-mail foi', async () => {
-    sendReport.mockResolvedValue({ ok: true, to: 'dono@exemplo.com' });
+  it('enquanto envia, o botão fica desabilitado para não mandar dois e-mails', async () => {
+    estado.isSending = true;
     renderReport();
-    fireEvent.click(await screen.findByRole('button', { name: /E-mail/ }));
-    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith('Relatório enviado para dono@exemplo.com'));
-    expect(toastError).not.toHaveBeenCalled();
-  });
-
-  it('erro mostra a frase da edge, não o texto cru do supabase-js', async () => {
-    sendReport.mockResolvedValue({ ok: false, message: 'Só quem criou a campanha pode receber o relatório por e-mail.' });
-    renderReport();
-    fireEvent.click(await screen.findByRole('button', { name: /E-mail/ }));
-    await waitFor(() =>
-      expect(toastError).toHaveBeenCalledWith('Só quem criou a campanha pode receber o relatório por e-mail.'),
-    );
-    expect(toastSuccess).not.toHaveBeenCalled();
-  });
-
-  it('enquanto envia o botão fica desabilitado e avisa', async () => {
-    estado.sending = true;
-    renderReport();
-    const botao = await screen.findByRole('button', { name: /Enviando/ });
+    const botao = await screen.findByRole('button', { name: /enviando/i });
     expect(botao).toBeDisabled();
     fireEvent.click(botao);
-    expect(sendReport).not.toHaveBeenCalled();
+    expect(enviar).not.toHaveBeenCalled();
   });
 
-  it('sem KPI (relatório vazio) ainda oferece o envio', async () => {
+  it('relatório ainda sem KPI continua oferecendo o envio', async () => {
+    // A edge `talkx-report` monta as contagens no servidor: campanha cujo RPC
+    // devolve `kpis: null` (ainda apurando) pode ser enviada assim mesmo. Com o
+    // botão dentro do portão `kpis` o operador ficava sem saída nesse estado.
     estado.kpis = false;
     renderReport();
     expect(await screen.findByText('Relatório da Campanha')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /E-mail/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /enviar por e-mail/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'CSV' })).toBeNull();
   });
 });

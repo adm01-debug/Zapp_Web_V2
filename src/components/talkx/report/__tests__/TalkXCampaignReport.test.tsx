@@ -15,8 +15,13 @@ const { state } = vi.hoisted(() => ({
     heatmapError: null as unknown,
   },
 }));
+const { pdfBuilder, toastError } = vi.hoisted(() => ({
+  pdfBuilder: vi.fn(),
+  toastError: vi.fn(),
+}));
 
-vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
+vi.mock('@/lib/talkxReportPdf', () => ({ buildTalkXCampaignPdfBlob: pdfBuilder }));
+vi.mock('sonner', () => ({ toast: { error: toastError, success: vi.fn() } }));
 
 vi.mock('@/hooks/system/useDownloadPermission', () => ({
   useDownloadPermission: () => ({ canDownload: false, isLoading: false }),
@@ -332,7 +337,7 @@ describe('TalkXCampaignReport', () => {
     const perf = await screen.findByTestId('performance');
     expect(perf.getAttribute('data-has-conversion')).toBe('false');
   });
-  it('nao oferece exportacao: sem botoes CSV ou PDF no relatorio', async () => {
+  it('falha ao gerar o PDF avisa o usuário e libera o botão', async () => {
     state.report = {
       kpis: {
         total_recipients: 100, sent_count: 100, delivered_count: 90,
@@ -340,11 +345,13 @@ describe('TalkXCampaignReport', () => {
         delivery_rate_pct: 90, duration_secs: 300,
       },
     };
+    pdfBuilder.mockRejectedValueOnce(new Error('chunk jspdf indisponível'));
     renderReport();
-    expect(await screen.findByText('Resumo da Campanha')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'PDF' })).toBeNull();
-    expect(screen.queryByRole('button', { name: /CSV/i })).toBeNull();
+    fireEvent.click(await screen.findByRole('button', { name: 'PDF' }));
+    await waitFor(() => expect(toastError).toHaveBeenCalledWith('Não foi possível gerar o PDF. Tente novamente.'));
+    expect(screen.getByRole('button', { name: 'PDF' })).toBeEnabled();
   });
+
   it('monta os cards órfãos resgatados (Fila por Segmento e Linha do Tempo Operacional)', async () => {
     state.segments = [
       { segment_id: 's1', position: 1, total: 2, sent: 2, delivered: 2, failed: 0, remaining: 0, percent: 100, status: 'done', total_segments: 1, pending_segments: 0 },

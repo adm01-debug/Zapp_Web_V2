@@ -46,3 +46,9 @@ X052
 - 12/12/2026 — busca global abrindo campanha/segmento/template direto conferida (item já estava pronto).
 <!-- origem 3963 --> - **Estado**: PARCIAL
 <!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3863 --> - **Estado**: ENTREGUE (reverificado em 12/12/2026)
+<!-- origem 3863 --> - **Falta**: Abrir campanha/segmento/template direto
+<!-- origem 3863 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — `useTalkXCommandItems.ts:25` (`openTalkXItem`) grava o endereço do item antes de trocar de módulo e dispara `popstate` quando o Talk X já está aberto. Campanha: `:98-99` (`replaceTalkXRoute({ campaignId })`, limpando `segment/mode/template/ttab` obsoletos). Segmento: `:119-120` e template: `:137-138` (`replaceTalkXOpenRoute`). O item certo abre direto, sem passar pela Visão geral.
+<!-- origem 3863 --> - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+<!-- origem 3863 --> ## Histórico
+<!-- origem 3863 --> - 12/12/2026 — busca global abrindo campanha/segmento/template direto conferida (item já estava pronto).
