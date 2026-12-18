@@ -8,10 +8,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
  * o número do mês sai da soma da view (não de fonte paralela), o teto da Mapbox
  * e o limiar de degradação aparecem, e falha de leitura NUNCA vira zero.
  */
-const from = vi.fn();
+const rpc = vi.fn();
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: (...args: unknown[]) => from(...args) },
+  supabase: { rpc: (...args: unknown[]) => rpc(...args) },
 }));
 
 import { SearchboxUsagePanel } from '../SearchboxUsagePanel';
@@ -23,12 +23,7 @@ const DIA = (offset: number) => {
 };
 
 function responder(rows: Array<Record<string, unknown>>, error: { message: string } | null = null) {
-  const builder = {
-    select: () => builder,
-    gte: () => builder,
-    order: async () => ({ data: error ? null : rows, error }),
-  };
-  from.mockReturnValue(builder);
+  rpc.mockResolvedValue({ data: error ? null : rows, error });
 }
 
 function montar() {
@@ -41,7 +36,7 @@ function montar() {
 }
 
 describe('SearchboxUsagePanel (E53)', () => {
-  beforeEach(() => from.mockReset());
+  beforeEach(() => rpc.mockReset());
 
   it('mostra as sessões do mês contra o teto da Mapbox e as degradações', async () => {
     responder([
