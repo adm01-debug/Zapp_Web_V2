@@ -19,15 +19,6 @@ if (typeof window.ResizeObserver === 'undefined') {
     disconnect() {}
   } as unknown as typeof ResizeObserver;
 }
-// O Radix devolve o foco ao gatilho quando o menu fecha. No jsdom, o `focus()`
-// sincrono reentra no handler de foco do FocusScope empilhado e estoura a pilha
-// (RangeError: Maximum call stack size exceeded) — a suite nunca termina.
-// O foco nao e o objeto deste teste: o elemento focado vira o proprio gatilho.
-const focoSincrono = HTMLElement.prototype.focus;
-HTMLElement.prototype.focus = function (opts?: FocusOptions) {
-  if (document.activeElement === this) return;
-  focoSincrono.call(this, opts);
-};
 if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
 if (!Element.prototype.hasPointerCapture) Element.prototype.hasPointerCapture = () => false;
 if (!Element.prototype.releasePointerCapture) Element.prototype.releasePointerCapture = () => {};
@@ -80,10 +71,12 @@ vi.mock('@/integrations/supabase/client', () => ({
         };
       }
       if (table === 'queue_members') {
-        return { select: vi.fn(() => ({ eq: vi.fn().mockResolvedValue({ data: [], error: null }) })) };
+        // fetchMembers nao encadeia .eq(); o builder devolve um thenable direto.
+    return { select: vi.fn(() => Promise.resolve({ data: [], error: null })) };
       }
       if (table === 'queue_goals') {
-        return { select: vi.fn().mockReturnValue({ order: vi.fn().mockResolvedValue({ data: [], error: null }) }) };
+        // fetchGoals usa select('*') direto (sem .order()).
+        return { select: vi.fn(() => Promise.resolve({ data: [], error: null })) };
       }
       if (table === 'contacts') {
         return { select: vi.fn(() => contactsCountBuilder({ id: '' })) };
