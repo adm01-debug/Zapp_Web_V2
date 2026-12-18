@@ -212,7 +212,6 @@ paths:
         cliente da chave (`403 project_not_allowed`); cada destinatario entra na
         fila canonica com idempotencia por `request_id` + destinatario, entao
         retry do mesmo lote nao reenvia mensagem.
-
         `sync_collaborators` e `upsert_group` respondem 501: identidade de
         colaborador pertence ao DP e cadastro de grupo ao Zapp - a porta de envio
         nao escreve cadastro.
@@ -315,3 +314,268 @@ paths:
                 $ref: '#/components/schemas/Error'
 
 components:
+  securitySchemes:
+    integrationKey:
+      type: http
+      scheme: bearer
+      description: Secret `ZAPP_INTEGRATION_API_KEY` do projeto Supabase do Zapp.
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema:
+        type: string
+        maxLength: 200
+      description: 'Chave de idempotencia do envio. Equivale a `client_message_id`/`request_id` do corpo; o header vence quando os dois vem. Repetir a mesma chave em 10 minutos devolve o mesmo `message_id` com `idempotent: true` e nao reenvia.'
+    CronSecret:
+      name: x-cron-secret
+      in: header
+      required: false
+      schema:
+        type: string
+      description: Credencial do contrato antigo aceita no `/external-send-message` (equivale ao Bearer `ZAPP_INTEGRATION_API_KEY`). Nunca e segredo por sistema.
+  responses:
+    Unauthorized:
+      description: Credencial ausente ou invalida (`unauthorized`)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    SendTextRequest:
+      type: object
+      required: [number, text]
+      properties:
+        number:
+          type: string
+          description: Telefone com 10 a 15 digitos (E.164 sem `+`) ou JID de grupo `<digitos>@g.us`.
+          examples: ['5511999999999', '120363021234567890@g.us']
+        text:
+          type: string
+          maxLength: 4096
+          description: Texto da mensagem. Vazio ou acima do limite vira `provider_rejected`.
+        instance:
+          type: string
+          description: Conexao desejada. Ausente usa a primeira conexao `connected`.
+        client_message_id:
+          type: string
+          description: 'Chave de idempotencia do chamador. Repetir a mesma chave em 10 minutos devolve o mesmo `message_id` com `idempotent: true`, sem reenviar no WhatsApp.'
+        correlation:
+          type: string
+          description: Liga a mensagem ao evento de origem.
+        expires_at:
+          type: string
+          format: date-time
+          description: Vencimento da entrega. Alerta vencido nao se entrega.
+    SendMediaRequest:
+      type: object
+      required: [number, media, mimetype]
+      properties:
+        number:
+          type: string
+          description: Telefone (10 a 15 digitos) ou JID de grupo `<digitos>@g.us`.
+        media:
+          type: string
+          description: Conteudo em base64, sem o prefixo `data:`.
+        mimetype:
+          type: string
+          pattern: '^image/'
+          description: Tipo da imagem. Fora de `image/*` vira `media_invalid`.
+        caption:
+          type: string
+          maxLength: 1024
+        instance:
+          type: string
+        client_message_id:
+          type: string
+          description: 'Chave de idempotencia do chamador. Repetir a mesma chave em 10 minutos devolve o mesmo `message_id` com `idempotent: true`, sem reenviar no WhatsApp. A chave de `send-media` nao colide com a de `send-text`.'
+        correlation:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+    Accepted:
+      type: object
+      required: [message_id, status, idempotent]
+      properties:
+        message_id:
+          type: string
+          description: Id da mensagem no provedor. Vazio quando o provedor nao devolve id.
+        status:
+          type: string
+          const: queued
+        idempotent:
+          type: boolean
+          description: '`false` no primeiro envio; `true` quando a chave ja foi usada dentro da janela e a mensagem NAO foi reenviada.'
+    Health:
+      type: object
+      required: [connection, pending, provider]
+      properties:
+        connection:
+          type: string
+          enum: [connected, paused, connecting, disconnected]
+        pending:
+          type: integer
+          description: Fila pendente. Sempre `0` nesta versao.
+        provider:
+          type: string
+          const: evolution
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum:
+                - invalid_number
+                - instance_unavailable
+                - unauthorized
+                - media_invalid
+                - expired
+                - rate_limited
+                - provider_rejected
+                - not_found
+            message:
+              type: string
+              description: Texto fixo do contrato. Nunca carrega corpo do provedor nem destinatario.
+    GroupList:
+      type: object
+      required: [groups, count]
+      properties:
+        groups:
+          type: array
+          items:
+            type: object
+            required: [id, name, group_id]
+            properties:
+              id:
+                type: string
+                description: Id interno do grupo no Zapp.
+              name:
+                type: string
+                description: Nome usado em `group_keys`.
+              group_id:
+                type: string
+                description: JID do WhatsApp (`<digitos>@g.us`) usado em `group_jids`.
+        count:
+          type: integer
+    ProjectSendRequest:
+      type: object
+      required: [project, text]
+      properties:
+        action:
+          type: string
+          enum: [send, list, sync_collaborators, upsert_group]
+          default: send
+          description: '`send` envia; `list` lista grupos; `sync_collaborators`/`upsert_group` respondem 501 (cadastro e do DP e do Zapp).'
+        project:
+          type: string
+          description: Slug da integracao (igual ao cliente da chave). Outro valor responde 403 `project_not_allowed`.
+          examples: [departamento_pessoal, promo_supply, loggi, lalamove, singu, brindes]
+        audience:
+          type: string
+          enum: [collaborator, group]
+          default: collaborator
+          description: '`collaborator` usa `recipients[]`; `group` usa `group_keys[]` e/ou `group_jids[]`.'
+        text:
+          type: string
+          maxLength: 4096
+          description: Texto da mensagem. Obrigatorio quando nao ha `media`.
+        media:
+          type: object
+          description: Anexo ja publicado (nao aceita base64 aqui).
+          properties:
+            url:
+              type: string
+              format: uri
+              pattern: '^https://'
+              description: URL https do arquivo. Outro esquema responde `media_invalid`.
+            mimetype:
+              type: string
+              description: Tipo do arquivo; define `image`, `video`, `audio` ou `document` na fila.
+            fileName:
+              type: string
+        recipients:
+          type: array
+          maxItems: 50
+          description: Audiencia `collaborator`. `phone` tem prioridade; `email` e resolvido para o telefone cadastrado no Zapp.
+          items:
+            type: object
+            properties:
+              phone:
+                type: string
+                description: Telefone com 10 a 15 digitos.
+              email:
+                type: string
+                format: email
+        group_keys:
+          type: array
+          maxItems: 50
+          description: Audiencia `group` - nome exato do grupo no Zapp (ver `GET /external-send-message`).
+          items:
+            type: string
+        group_jids:
+          type: array
+          maxItems: 50
+          description: Audiencia `group` - JID do WhatsApp (`<digitos>@g.us`).
+          items:
+            type: string
+        request_id:
+          type: string
+          maxLength: 120
+          description: Id do lote. Retry com o mesmo `request_id` devolve `duplicate` em vez de reenviar.
+        dry_run:
+          type: boolean
+          default: false
+          description: Valida e resolve os destinatarios sem enfileirar nem despachar.
+        expires_at:
+          type: string
+          format: date-time
+          description: Lote vencido nao e enviado (`expired`).
+    ProjectSendResponse:
+      type: object
+      required: [ok, request_id, project, audience, delivered, failed, duplicate, results]
+      properties:
+        ok:
+          type: boolean
+          description: '`false` quando algum destinatario falhou.'
+        request_id:
+          type: string
+        project:
+          type: string
+        audience:
+          type: string
+          enum: [collaborator, group]
+        delivered:
+          type: integer
+          description: Destinatarios enfileirados (e despachados quando possivel) neste lote.
+        failed:
+          type: integer
+        duplicate:
+          type: integer
+          description: Destinatarios que ja tinham sido enviados com o mesmo `request_id`.
+        dry_run:
+          type: boolean
+        results:
+          type: array
+          items:
+            type: object
+            required: [ref, status]
+            properties:
+              ref:
+                type: string
+                description: Telefone, e-mail, nome do grupo ou JID como o chamador mandou.
+              status:
+                type: string
+                enum: [queued, duplicate, failed, dry_run]
+              message_id:
+                type: string
+                nullable: true
+              error_code:
+                type: string
+                description: Mesmo vocabulario de `Error.code`.

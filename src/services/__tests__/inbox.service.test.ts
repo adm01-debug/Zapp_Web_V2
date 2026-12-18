@@ -49,7 +49,6 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 import { corDaEtiqueta } from '@/lib/tagColor';
 import { fetchInboxFilterTags } from '../inbox.service';
-import { getTagColor } from '@/lib/tag-colors';
 
 describe('fetchInboxFilterTags — leitura da camada de serviços', () => {
   beforeEach(() => { h.state.fail = null; });
@@ -68,13 +67,8 @@ describe('fetchInboxFilterTags — leitura da camada de serviços', () => {
 
     // A cor vem de `corDaEtiqueta` (estavel por nome), nao de um hex fixo.
     expect(tags).toEqual([
-<<<<<<< HEAD
       { id: 'Comum', name: 'Comum', color: corDaEtiqueta('Comum') },
       { id: 'Raro', name: 'Raro', color: corDaEtiqueta('Raro') },
-=======
-      { id: 'Comum', name: 'Comum', color: corDaEtiqueta('Comum') },
-      { id: 'Raro', name: 'Raro', color: corDaEtiqueta('Raro') },
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
     ]);
   });
 
