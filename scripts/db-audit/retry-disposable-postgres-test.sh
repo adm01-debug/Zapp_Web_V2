@@ -87,18 +87,19 @@ pre_pull_images() {
         printf 'INFO: imagem já local: %s\n' "$imagem"
         # A imagem pode existir só sob o digest enquanto o harness pede a tag pura
         # (`docker run postgres:17-alpine`): sem o alias o run anuncia "Unable to find
-        # image ... locally", volta ao Hub e morre em falha de auth. Mesmo alias do
-        # caminho de pull abaixo.
+        # image ... locally", volta ao Hub e morre com "unauthorized: incorrect username
+        # or password". Mesmo alias do caminho de pull abaixo.
         if [[ "$imagem" == *@sha256:* ]]; then
           docker tag "$imagem" "${imagem%%@*}" >/dev/null 2>&1 || true
         fi
         break
       fi
-      # O pré-pull baixa por DIGEST, mas os harnesses de scripts/db-audit ainda fazem
-      # `docker run postgres:17-alpine` — a TAG pura. Antes deste alias o run anunciava
-      # "Unable to find image ... locally" e ia ao Hub de novo, morrendo em falha de
-      # auth mesmo com a imagem já presente sob o digest. Medido no run 49903500441,
-      # step "Provar as RPCs de leitura da supressão do Talk X (X176)".
+      # O pré-pull baixa por DIGEST (a workflow injeta `postgres:17-alpine@sha256:...`),
+      # mas 212 harnesses de scripts/db-audit ainda fazem `docker run postgres:17-alpine`
+      # — a TAG pura. Antes deste alias o run anunciava "Unable to find image ... locally"
+      # e ia ao Hub de novo, morrendo em 3 tentativas com "unauthorized: incorrect
+      # username or password" mesmo com a imagem já presente sob o digest. Medido no run
+      # 49903500441, step "Provar as RPCs de leitura da supressão do Talk X (X176)".
       if [[ "$imagem" == *@sha256:* ]]; then
         docker tag "$imagem" "${imagem%%@*}" >/dev/null 2>&1 || true
       fi

@@ -2106,3 +2106,13 @@ jobs:
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/absent-agents-presence.test.sh
       - name: Provar playbooks_rls
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/playbooks-rls.test.sh
+      - name: Provar bot_pausa_humano
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/bot-pausa-humano.test.sh
+      - name: Provar ct086_lixeira_contatos
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/ct086-lixeira-contatos.test.sh
+      - name: Provar l04_motor_de_fluxos
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/l04-motor-de-fluxos.test.sh
+      - name: Provar rpc_departamento_reconstruivel
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/rpc-departamento-reconstruivel.test.sh
+      - name: Provar sec15_playbooks_reputation_rls
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sec15-playbooks-reputation-rls.test.sh
