@@ -25,6 +25,7 @@ import {
 } from '@/hooks/integrations/useMultiplixAudience';
 import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, confirmCreatedDraft, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
 import { updateMultiplixDraft, upsertMultiplixTextBlock } from '@/hooks/integrations/useMultiplixReview';
+import { useMultiplixDraftAutosave } from '@/hooks/integrations/useMultiplixDraftAutosave';
 import { useMultiplixPressao, acionadasNaJanela, descreverPressao } from '@/hooks/integrations/useMultiplixPressao';
 import { MultiplixMonitor } from './MultiplixMonitor';
 import { MultiplixReviewPanel } from './MultiplixReviewPanel';
@@ -1380,6 +1381,19 @@ export default function MultiplixView() {
               {autosaveEstado === 'salvo' && `Rascunho salvo${autosaveEm ? ` às ${autosaveEm.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : ''} · as alterações atualizam este disparo`}
               {autosaveEstado === 'erro' && 'Não foi possível salvar automaticamente · use “Atualizar rascunho”'}
               {autosaveEstado === 'ocioso' && 'Rascunho salvo · as alterações atualizam este disparo'}
+            </p>
+          )}
+          {/* F78: o estado do autosave. Erro não esconde o botão manual — ele
+              continua sendo a saída quando a gravação automática falha. */}
+          {draftId && autosave.status === 'saving' && (
+            <p className="text-2xs text-muted-foreground">Salvando alterações…</p>
+          )}
+          {draftId && autosave.status === 'saved' && !autosave.dirty && (
+            <p className="text-2xs text-muted-foreground">Alterações salvas</p>
+          )}
+          {draftId && autosave.status === 'error' && (
+            <p role="alert" className="text-2xs text-destructive">
+              Não foi possível salvar sozinho{autosave.error ? `: ${autosave.error}` : ''} — use “Atualizar rascunho”.
             </p>
           )}
         </div>
