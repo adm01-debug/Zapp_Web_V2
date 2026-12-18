@@ -5,6 +5,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Palette, RefreshCw, GraduationCap, LayoutGrid, Save, Loader2, AlertCircle, Type } from 'lucide-react';
 import { AvatarUpload } from '@/components/settings/AvatarUpload';
+import { ProfileDataSettings } from '@/components/settings/ProfileDataSettings';
 import { ChatTextSize } from '@/components/theme/ChatTextSize';
 import { motion } from '@/components/ui/motion';
 import { useDensity, type DensityMode } from '@/hooks/ui/useDensity';
@@ -86,6 +87,10 @@ export function AppearanceSettings({ settings, updateSettings, onResetOnboarding
             <Label>Foto do Perfil</Label>
             <AvatarUpload />
           </div>
+
+          {/* Mesmo bloco de "meus dados" da foto: nome e aniversário do próprio perfil,
+              com salvar próprio (a RPC `update_own_profile`, não as preferências). */}
+          <ProfileDataSettings />
 
           <div className="space-y-2">
             <Label>Tema</Label>

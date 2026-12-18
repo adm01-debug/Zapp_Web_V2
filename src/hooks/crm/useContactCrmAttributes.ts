@@ -1,4 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
+import { QueryClient, QueryClientContext, useQuery } from '@tanstack/react-query';
+import { useContext } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 
 /**
@@ -105,21 +106,50 @@ export function semConteudo(dados: ContactCrmAttributes | null): boolean {
   );
 }
 
+/**
+ * Busca os atributos de um contato. Exportada porque algumas telas precisam dos
+ * atributos fora do react-query (arvore sem QueryClient) e nao podem pagar o
+ * erro "No QueryClient set" que `useQuery` lanca nesse caso.
+ */
+export async function buscarAtributosCrm(
+  contactId: string,
+): Promise<ContactCrmAttributes | null> {
+  const { data, error } = await (supabase.rpc as unknown as RpcDinamica)(
+    'talkx_contact_attributes_batch',
+    { p_contact_ids: [contactId] },
+  );
+  if (error) throw error;
+  const linhas = Array.isArray(data) ? data : [];
+  // A RPC devolve 0 linhas quando o contato não tem projeção OU quando a RLS
+  // esconde o contato: nos dois casos a tela mostra vazio, nunca zeros.
+  return linhas.length === 0 ? null : mapContactCrmAttributes(linhas[0]);
+}
+
+/**
+ * Cliente de reserva para a árvore SEM provider. `useQuery` lança
+ * "No QueryClient set" nesse caso — e lança mesmo com `enabled: false`, então não dá
+ * para desligar a busca e pronto. Passar um cliente próprio deixa o `useQuery` ser
+ * chamado SEMPRE (regra dos hooks: chamada condicional quebra a ordem entre renders),
+ * e o `enabled` abaixo garante que nada é buscado quando o provider não existe.
+ */
+const clienteDeReserva = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+
 export function useContactCrmAttributes(contactId: string | null | undefined) {
-  return useQuery({
-    queryKey: ['contact-crm-attributes', contactId],
-    enabled: typeof contactId === 'string' && contactId !== '',
-    staleTime: 60_000,
-    queryFn: async (): Promise<ContactCrmAttributes | null> => {
-      const { data, error } = await (supabase.rpc as unknown as RpcDinamica)(
-        'talkx_contact_attributes_batch',
-        { p_contact_ids: [contactId] },
-      );
-      if (error) throw error;
-      const linhas = Array.isArray(data) ? data : [];
-      // A RPC devolve 0 linhas quando o contato não tem projeção OU quando a RLS
-      // esconde o contato: nos dois casos a tela mostra vazio, nunca zeros.
-      return linhas.length === 0 ? null : mapContactCrmAttributes(linhas[0]);
+  // O painel do copiloto também roda em árvores sem provider (preview e testes).
+  // Sem provider devolvemos o mesmo formato vazio em vez de derrubar a tela.
+  const temProvider = useContext(QueryClientContext) !== undefined;
+  const vazio = { data: null, isLoading: false, isError: false, isSuccess: false, error: null };
+  const resultado = useQuery(
+    {
+      queryKey: ['contact-crm-attributes', contactId],
+      enabled: temProvider && typeof contactId === 'string' && contactId !== '',
+      staleTime: 60_000,
+      queryFn: async (): Promise<ContactCrmAttributes | null> => {
+        if (typeof contactId !== 'string' || contactId === '') return null;
+        return buscarAtributosCrm(contactId);
+      },
     },
-  });
+    temProvider ? undefined : clienteDeReserva,
+  );
+  return temProvider ? resultado : vazio;
 }

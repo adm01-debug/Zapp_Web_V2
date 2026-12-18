@@ -12,7 +12,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 base_migration="$repo_root/supabase/migrations/20260930280000_team_rpc_ambiguity_and_tcm_recursion.sql"
 migration="$repo_root/supabase/migrations/20261010064729_team_messages_page_cursor_tiebreak_and_min_limit.sql"
-postgres_image="${TEAM_CHAT_PAGE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TEAM_CHAT_PAGE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-team-page-test-$$"
 
 cleanup() {
@@ -75,9 +75,9 @@ tmp_dir="$(mktemp -d)"
 trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE SCHEMA auth;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
   AS $$ SELECT nullif(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub', '')::uuid $$;
 

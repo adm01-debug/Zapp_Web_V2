@@ -12,7 +12,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration_file="$repo_root/supabase/migrations/20260930112833_talkx_settings_policies_replay_safe.sql"
-postgres_image="${TALKX_SETTINGS_RLS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_SETTINGS_RLS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-talkx-settings-rls-$RANDOM-$$"
 test_password="talkx_settings_rls_test_only"
 admin_uid='30000000-0000-0000-0000-000000000001'
@@ -43,13 +43,13 @@ done
 [[ "$ready" == true ]] || fail 'PostgreSQL 17 descartavel nao ficou pronto'
 
 psql_test >/dev/null <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
-CREATE ROLE authenticated NOLOGIN;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
 -- X014: a migration de role gates revoga o acesso de anon a talkx_settings.
-CREATE ROLE anon NOLOGIN;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
 CREATE TABLE public.profiles (id uuid PRIMARY KEY, user_id uuid UNIQUE, role text NOT NULL);
 CREATE FUNCTION public.is_admin_or_supervisor(p_user uuid)
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$

@@ -53,3 +53,4 @@ que também atualiza este documento). Não refazer: acompanhar #3824.
 <!-- origem 3868 --> - As tentativas anteriores de hoisting (`20260929780000_contacts_single_permission_predicate.sql`, `20260929810000_contacts_can_edit_contact_hoisted_params.sql`) foram sobrescritas pela migration de 30/09 — o ganho de −53% a −66% **não está na `main`**.
 <!-- origem 3868 --> - Implementação aberta: PR #3824 (`perf(banco): inlina predicado de visibilidade em search_contacts`), BEHIND, na fila de merge.
 <!-- origem 3868 --> - Continua **PARCIAL** até a #3824 entrar. Não reimplementar.
+<!-- origem 3963 --> - **Estado**: PARCIAL

@@ -164,12 +164,12 @@ docker run --rm -d \
 wait_for_postgres || fail "PostgreSQL descartavel ($postgres_image) nao ficou pronto em 60s"
 
 psql_sql "
-  CREATE ROLE service_role NOLOGIN;
-  CREATE ROLE authenticated NOLOGIN;
-  CREATE ROLE anon NOLOGIN;
-  CREATE ROLE authenticator NOLOGIN NOINHERIT;
-  CREATE ROLE supabase_realtime_admin NOLOGIN NOINHERIT;
-  CREATE ROLE supabase_storage_admin NOLOGIN NOINHERIT;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticator') THEN CREATE ROLE authenticator NOLOGIN NOINHERIT; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'supabase_realtime_admin') THEN CREATE ROLE supabase_realtime_admin NOLOGIN NOINHERIT; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'supabase_storage_admin') THEN CREATE ROLE supabase_storage_admin NOLOGIN NOINHERIT; END IF; END \$zap\$;
 " >/dev/null
 
 reset_fixture
@@ -210,7 +210,7 @@ reset_fixture
 # Simula uma ACL restaurada de dump com grantor superuser diferente. A alteracao
 # direta de catalogo ocorre somente dentro deste PostgreSQL descartavel.
 psql_sql "
-  CREATE ROLE acl_alt_grantor SUPERUSER NOLOGIN;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'acl_alt_grantor') THEN CREATE ROLE acl_alt_grantor SUPERUSER NOLOGIN; END IF; END \$zap\$;
   SET allow_system_table_mods = on;
   UPDATE pg_catalog.pg_proc
   SET proacl = ARRAY[
@@ -223,7 +223,7 @@ assert_guard_passes 'grant explicito legitimo com grantor diferente'
 
 reset_fixture
 psql_sql "
-  CREATE ROLE cli_login_postgres NOLOGIN NOINHERIT;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cli_login_postgres') THEN CREATE ROLE cli_login_postgres NOLOGIN NOINHERIT; END IF; END \$zap\$;
   GRANT postgres TO cli_login_postgres;
 "
 assert_guard_passes 'aresta tolerada da Supabase CLI (postgres->cli_login_postgres) presente'

@@ -332,18 +332,22 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
                 <FileText className="w-4 h-4" />
                 {pdfLoading ? 'PDF…' : 'PDF'}
               </button>
-              <button
-                type="button"
-                onClick={() => { void enviarRelatorioPorEmail(campaign.id); }}
-                disabled={emailSending}
-                title="Envia o relatório consolidado por e-mail para quem criou a campanha"
-                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50 disabled:opacity-50"
-              >
-                <Mail className="w-4 h-4" />
-                {emailSending ? 'Enviando…' : 'Enviar por e-mail'}
-              </button>
             </>
           )}
+          {/* Fora do portão `kpis`: CSV e PDF são montados com os números desta
+              tela, mas o e-mail é montado pela edge `talkx-report` com as
+              contagens dela — relatório ainda sem KPI aqui pode ser enviado
+              assim mesmo. */}
+          <button
+            type="button"
+            onClick={() => { void enviarRelatorioPorEmail(campaign.id); }}
+            disabled={emailSending}
+            title="Envia o relatório consolidado por e-mail para quem criou a campanha"
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50 disabled:opacity-50"
+          >
+            <Mail className="w-4 h-4" />
+            {emailSending ? 'Enviando…' : 'Enviar por e-mail'}
+          </button>
           {onViewMonitor && (
             <button
               type="button"

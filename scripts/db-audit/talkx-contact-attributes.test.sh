@@ -8,7 +8,7 @@ migration="$repo_root/supabase/migrations/20261011003016_talkx_contact_attribute
 dep_roles="$repo_root/supabase/migrations/20251215025014_fcc5bc79-55e3-4972-8765-6a7840fdce5a.sql"
 dep_visib="$repo_root/supabase/migrations/20260909200000_harden_inbox_contact_authorization.sql"
 dep_enum="$repo_root/supabase/migrations/20260329175853_8f18172f-981a-4c58-b505-ce1630af8ab6.sql"
-postgres_image="${TALKX_CONTACT_ATTR_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_CONTACT_ATTR_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-talkx-contact-attr-test-$$"
 cleanup() {
   if [[ "$container_name" =~ ^zapp-v2-talkx-contact-attr-test-[0-9]+$ ]]; then
@@ -36,7 +36,7 @@ for _ in $(seq 1 90); do
   sleep 1
 done
 (( ready >= 2 )) || fail 'PostgreSQL descartavel nao ficou pronto'
-psql_sql "CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS; CREATE SCHEMA auth;" >/dev/null
+psql_sql "CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS; CREATE SCHEMA IF NOT EXISTS auth;" >/dev/null
 psql_sql "CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS \$\$ SELECT coalesce(nullif(current_setting('request.jwt.claim.sub', true), ''), nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')::uuid \$\$;" >/dev/null
 psql_sql "CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS \$\$ SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role')::text \$\$;" >/dev/null
 psql_sql "GRANT USAGE ON SCHEMA auth TO anon, authenticated, service_role;" >/dev/null

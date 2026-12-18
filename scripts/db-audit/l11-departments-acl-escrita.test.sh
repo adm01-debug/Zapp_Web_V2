@@ -55,7 +55,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20260930530000_l11_departments_acl_escrita.sql"
-postgres_image="${L11_DEPARTMENTS_ACL_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${L11_DEPARTMENTS_ACL_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-l11-departments-acl-test-$$"
 # TMPDIR do ambiente de tarefa/CI pode apontar para um diretorio proprio; nunca /tmp por
 # padrao da casa. mkdir -p garante o pai antes do primeiro uso.
@@ -173,11 +173,11 @@ done
 (( ready >= 2 )) || fail "PostgreSQL descartavel ($postgres_image) nao ficou pronto"
 
 # ── roles (cluster-global, criadas UMA vez) ───────────────────────────────────────────────
-psql_db postgres '
-  CREATE ROLE anon NOLOGIN;
-  CREATE ROLE authenticated NOLOGIN;
-  CREATE ROLE service_role NOLOGIN BYPASSRLS;
-' >/dev/null
+docker exec -i "$container_name" psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres <<'SQL'
+  DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $$;
+  DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $$;
+  DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $$;
+SQL
 
 # ── estado ANTES, fiel ao banco canonico (o grant de TABELA + os grants de COLUNA) ─────────
 # O grant de TABELA e reproduzido pelo privilegio DEFAULT do schema public, exatamente como no

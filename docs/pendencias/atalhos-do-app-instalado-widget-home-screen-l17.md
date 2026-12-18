@@ -51,8 +51,8 @@ L-15
 - Nenhuma lacuna residual: o único "Falta" da auditoria já era `—`.
 
 ## Conferencia de 13/12/2026
-
 Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO
+<!-- origem 4062 -->   shortcuts** — `Chat /éview=inbox`, `Teams /éview=team-chat`, `Email /éview=email-chat`, `Contatos /éview=contacts`,
+<!-- origem 4062 --> - Os `éview=` são rotas reais: `src/hooks/system/useNavigationHistory.ts:142-159` (`getViewFromUrl`) lê `éview=`, e

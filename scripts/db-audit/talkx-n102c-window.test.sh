@@ -14,7 +14,7 @@ set -Eeuo pipefail
 # o script sai 1. GREEN: aplica a migration e os 4 passam.
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${TALKX_N102C_WINDOW_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_N102C_WINDOW_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-n102c-window-$RANDOM-$$"
 test_password="n102c_window_test_only"
 migration="$repo_root/supabase/migrations/20261011003008_talkx_n102c_window_open.sql"
@@ -50,9 +50,9 @@ done
 
 # ---- roles + fixture minimo (so as colunas que a funcao le) ----
 psql_test >/dev/null <<'SQL'
-CREATE ROLE service_role NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE anon NOLOGIN;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
 
 CREATE TABLE public.talkx_campaigns (
   id uuid PRIMARY KEY,

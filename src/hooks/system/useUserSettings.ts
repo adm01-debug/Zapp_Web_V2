@@ -307,6 +307,31 @@ export function useUserSettings() {
     setSettings(DEFAULT_SETTINGS);
   }, []);
 
+  /**
+   * L-16 - grava so o idioma. O seletor do cabecalho trocava o cache do
+   * navegador e, no reload, o banco repunha o valor antigo.
+   */
+  const persistirIdioma = useCallback(async (language: string) => {
+    escolhaLocalRef.current = true;
+    changeAppLanguage(language);
+    setSettings((prev) => ({ ...prev, language }));
+
+    if (!userId) return false;
+    try {
+      const { error } = await supabase
+        .from('user_settings')
+        .upsert({ user_id: userId, language }, { onConflict: 'user_id' });
+      if (error) {
+        log.error('Error persisting language:', error);
+        return false;
+      }
+      return true;
+    } catch (err) {
+      log.error('Error persisting language:', err);
+      return false;
+    }
+  }, [userId]);
+
   const toggleWorkDay = useCallback((day: number) => {
     setSettings((prev) => {
       const workDays = prev.work_days.includes(day)
@@ -325,6 +350,7 @@ export function useUserSettings() {
     saveSettings,
     saveAppearanceSettings,
     resetSettings,
+    persistirIdioma,
     toggleWorkDay,
   };
 }

@@ -74,14 +74,15 @@ com as assinaturas reais): 1ª execução cria os 3 jobs com os cronogramas corr
 mantém `jobs=3`.
 
 **NÃO VERIFICADO.** Migration ainda não aplicada em produção (regra 8 — DDL).
-
 ## Conferencia de 13/12/2026
-
 Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: IMPLEMENTADO (PR aberta ao dono — DDL/migration, regra 8)
 <!-- origem 4080 --> - **Estado**: IMPLEMENTADO (DDL de expurgo conferida em produção em 14/12/2026)
 <!-- origem 4080 --> **Conferido em produção (14/12/2026):** as três rotinas de expurgo estão em `pg_proc` —
 <!-- origem 4080 --> `ai_rate_limit_purge`, `purge_talkx_expired_data` e `purge_voice_command_logs`. A DDL da regra 8 já
 <!-- origem 4080 --> foi aplicada; a pendência de migration deste card era falsa.
+**Conferido em produção (14/12/2026):** as três rotinas de expurgo estão em `pg_proc` —
+`ai_rate_limit_purge`, `purge_talkx_expired_data` e `purge_voice_command_logs`. A DDL da regra 8 já
+foi aplicada; a pendência de migration deste card era falsa.
+<!-- origem 4062 --> Levantamento (função → agendadaé):

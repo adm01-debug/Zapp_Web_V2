@@ -13,7 +13,9 @@ import { TalkXCampaignReport } from '../TalkXCampaignReport';
 
 const { enviar, estado } = vi.hoisted(() => ({
   enviar: vi.fn(),
-  estado: { isSending: false },
+  // `kpis` liga/desliga o retorno da RPC: CSV e PDF saem do portão `kpis`, o
+  // e-mail não (a edge `talkx-report` monta com as contagens dela).
+  estado: { isSending: false, kpis: true as boolean },
 }));
 
 vi.mock('@/hooks/integrations/useTalkXReportEmail', () => ({
@@ -47,10 +49,12 @@ vi.mock('@/lib/supabaseHelpers', () => {
             name === 'talkx_campaign_queue_by_segment'
               ? { by_segment: [] }
               : {
-                  kpis: {
-                    total_recipients: 100, sent_count: 100, delivered_count: 90, read_count: 50,
-                    failed_count: 0, outcome_unknown_count: 0, delivery_rate_pct: 90, duration_secs: 300,
-                  },
+                  kpis: estado.kpis
+                    ? {
+                        total_recipients: 100, sent_count: 100, delivered_count: 90, read_count: 50,
+                        failed_count: 0, outcome_unknown_count: 0, delivery_rate_pct: 90, duration_secs: 300,
+                      }
+                    : null,
                 },
           error: null,
         }),
@@ -110,6 +114,7 @@ function renderReport() {
 beforeEach(() => {
   vi.clearAllMocks();
   estado.isSending = false;
+  estado.kpis = true;
   enviar.mockResolvedValue(true);
 });
 
@@ -117,7 +122,20 @@ describe('TalkXCampaignReport — enviar relatório por e-mail', () => {
   it('oferece o botão ao lado de CSV e PDF', async () => {
     renderReport();
     expect(await screen.findByRole('button', { name: /enviar por e-mail/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'CSV' })).toBeInTheDocument();
+    // `findBy` porque o e-mail aparece antes da RPC dos KPIs responder: o
+    // `getBy` síncrono rodaria enquanto CSV e PDF ainda não existem.
+    expect(await screen.findByRole('button', { name: 'CSV' })).toBeInTheDocument();
+  });
+
+  // Caso trazido de copilot/resgate-unificado-261218
+  // (`TalkXCampaignReport.email.test.tsx`, duplicata removida): o relatório sem
+  // KPI apurado perde CSV e PDF, mas o envio por e-mail continua de pé.
+  it('relatório ainda sem KPI continua oferecendo o envio', async () => {
+    estado.kpis = false;
+    renderReport();
+    expect(await screen.findByText('Relatório da Campanha')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /enviar por e-mail/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'CSV' })).toBeNull();
   });
 
   it('dispara a edge com o id da campanha aberta', async () => {

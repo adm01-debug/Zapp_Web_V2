@@ -98,6 +98,8 @@ function renderPanel() {
   return render(<TeamChatPanel conversation={conversation} onBack={() => {}} />);
 }
 
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
+
 describe('TeamChatPanel — paginação, reações e ticks dentro do Panel ativo (TC-006)', () => {
   beforeEach(() => { vi.clearAllMocks(); });
 

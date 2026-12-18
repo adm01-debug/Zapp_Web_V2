@@ -40,6 +40,7 @@ import { ContactSelectionStep } from './ContactSelectionStep';
 // CT-37 — PhonePreview (prévia estilo WhatsApp) subiu para catalogShared,
 // junto com a classe .catalog-phone e os tokens --wa-*.
 import { PhonePreview, CATALOG_FOCUS_VISIBLE, productImageAlt, isSnapshotProduct } from './catalogShared';
+import { copiarTexto } from '@/lib/clipboard';
 
 interface SendProductDialogProps {
   product: ExternalProduct;
@@ -340,7 +341,9 @@ export const SendProductDialog: React.FC<SendProductDialogProps> = ({
   const handleEditMessage = () => { if (!isEditing) setCustomMessage(message); setIsEditing(!isEditing); };
 
   const handleCopyDescription = async () => {
-    try { await navigator.clipboard.writeText(message); toast.success('✅ Copiado!'); } catch { toast.error('Erro ao copiar'); }
+    const ok = await copiarTexto(message);
+    if (ok) toast.success('✅ Copiado!');
+    else toast.error('Erro ao copiar');
   };
 
   const handleCopyLink = async () => {
@@ -350,8 +353,9 @@ export const SendProductDialog: React.FC<SendProductDialogProps> = ({
       // audit de ExternalProductManagement.tsx: E78 sem gatilho real).
       const variantParam = sendMode === 'variant' && activeGroup ? `&variant=${encodeURIComponent(activeGroup.colorName)}` : '';
       const url = `${window.location.origin}${window.location.pathname}?view=catalog&product=${fullProduct.id}&send=1${variantParam}`;
-      await navigator.clipboard.writeText(url);
-      toast.success('✅ Link copiado!');
+      const ok = await copiarTexto(url);
+      if (ok) toast.success('✅ Link copiado!');
+      else toast.error('Erro ao copiar link');
     } catch { toast.error('Erro ao copiar link'); }
   };
 

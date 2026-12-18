@@ -34,6 +34,12 @@ defaults:
 permissions:
   contents: read
 
+# Digest da imagem de teste num lugar só: os dois jobs leem daqui.
+# A guarda `scripts/ci/replay-migrations-guard.unit.mjs` proíbe repetir o digest
+# dentro do job `replay-migrations` justamente para os dois não divergirem.
+env:
+  POSTGRES_TEST_IMAGE: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+
 concurrency:
   group: db-guard-offline-${{ github.event.pull_request.number || github.ref }}
   # E21 (auditoria de GitHub Actions, 2026-09-26): cancelava TODO push na
@@ -335,6 +341,15 @@ jobs:
         env:
           C12_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/c12-entity-versions-crisis-alerts.test.sh
+      # L-04 motor de fluxos do chatbot: sem as colunas de retomada e sem o job de minuto
+      # em minuto, fluxo com pergunta/Aguardar para para sempre. O harness aplica a
+      # migration em PostgreSQL descartavel e prova colunas, contagem (ACL por papel),
+      # segredo no Vault e reagendamento idempotente, inclusive as duas mutacoes.
+      - name: Simular contrato de banco do motor de fluxos do chatbot
+        env:
+          L04_ENGINE_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/l04-motor-de-fluxos.test.sh
 
       # Exclusao de conexao: a policy de DELETE exigia so is_admin_or_supervisor,
       # entao o SUPERVISOR apagava a conexao pela tabela e a Edge (service_role,
@@ -352,6 +367,21 @@ jobs:
           PROFILES_IS_ACTIVE_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/profiles-is-active-authorization.test.sh
+
+      # R9/F12: nenhuma RPC/policy decide admin lendo profiles.role direto. Estes dois
+      # contratos provam, por papel, o cenario em que profiles.role e user_roles divergem
+      # (era exatamente ai que o supervisor indevido passava).
+      - name: Simular autorizacao admin/supervisor do modo WhatsApp do departamento
+        env:
+          DEPT_WA_MODE_ADMIN_OR_SUP_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh
+
+      - name: Simular autorizacao admin-only de transferencia de departamento
+        env:
+          TRANSFER_DEPT_AUDIT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh
 
       # Harness descartavel na mesma major do banco oficial. Exercita o SQL real e
       # prova que cada regressao de ACL/contrato encerra com codigo nao zero.
@@ -572,6 +602,17 @@ jobs:
           AI_USAGE_PRICE_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/ai-usage-price-input-output.test.sh
 
+      # ZAPP-11 (AUDITORIA-SAIDA-DE-INFORMACAO §2.7): admin/supervisor le todos os
+      # contatos/mensagens pela API e nada registrava quem leu. A migration cria a
+      # trilha `rls_leituras_bulk` (so-insercao, sem conteudo lido), a RPC de
+      # registro com teto real e o alerta de volume. O contrato roda a migration
+      # real em Postgres + PostgREST descartaveis, com JWT sintetico de admin,
+      # agente e anon -- nunca com service_role, que ignora RLS.
+      - name: Trilha de leitura em lote (ZAPP-11)
+        env:
+          ZAPP11_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/zapp11-trilha-leitura-em-lote.test.sh
+
       # DASH-ACCEPTANCE-001: as suítes supabase/tests/*.sql rodam como
       # service_role (BYPASSRLS) — nunca provam enforcement. Aqui as RPCs do
       # Dashboard rodam sob roles reais anon/authenticated (sem BYPASSRLS) com
@@ -648,6 +689,15 @@ jobs:
         env:
           WHATSAPP_MEDIA_SCOPE_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/whatsapp-media-select-scope.test.sh
+      # B15 (docs/pendencias/rls-de-messages-a-ciclo-de-vida-bucket-audio-mem-b15.md): is_deleted e
+      # soft delete — o texto some da inbox mas o BINARIO seguia liberado, porque nenhuma das tres
+      # policies de midia privada olhava is_deleted. O passo prova o defeito antes da migration, o
+      # fechamento do ramo por mensagem depois dela, e que midia viva, is_deleted NULL e o ramo de
+      # admin seguem legiveis.
+      - name: Simular midia de mensagem apagada (B15)
+        env:
+          B15_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh
       - name: Simular troca atomica da conexao WhatsApp padrao (#174)
         env:
           WHATSAPP_DEFAULT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
@@ -1849,6 +1899,12 @@ jobs:
     name: Replay local das migrations
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    # Os steps de contrato deste job passam esta imagem adiante por `${{ env.POSTGRES_TEST_IMAGE }}`.
+    # Sem ela a variavel chega VAZIA, o harness dos contratos cai no padrao
+    # `postgres:17-alpine` (tag pura), o Docker Hub anonimo recusa com "unauthorized: incorrect
+    # username or password" e o step morre com "PostgreSQL de teste nao iniciou" -- foi o que
+    # derrubou o X176 no run 49903500441. O valor vem do `env:` do workflow (topo do arquivo),
+    # unico lugar do digest: repetir aqui deixaria os dois jobs divergirem.
     steps:
       - name: Baixar o codigo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -1967,6 +2023,16 @@ jobs:
           BUCKETS_CHAT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/buckets-stickers-team-chat-files.test.sh
+      # SEC-SAIDAS_DE_INFORMACAO-04: audio-memes/custom-emojis/stickers estavam com
+      # storage.buckets.public = true e eram servidos para quem tivesse a URL, sem sessao. O
+      # contrato aplica a migration real num PostgreSQL 17 descartavel, prova a leitura anonima
+      # antes (RED), a recusa depois, e que avatars/whatsapp-media e a leitura com sessao intactos.
+      - name: SEC-04 - buckets de midia privados
+        env:
+          SEC04_RLS_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sec04-buckets-midia-privados.test.sh
+
       # t_d3c1981f (auditoria de paridade V3->V2, achado chat-2): RLS de
       # scheduled_messages/whisper_messages nao olhava a visibilidade do contato nem a
       # permissao de envio. O teste aplica a migration real num PostgreSQL 17 descartavel,
@@ -2056,3 +2122,18 @@ jobs:
 
       - name: Provar x100_motor_whitelist
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh
+
+      - name: Provar absent_agents_use_presence
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/absent-agents-presence.test.sh
+      - name: Provar playbooks_rls
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/playbooks-rls.test.sh
+      - name: Provar bot_pausa_humano
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/bot-pausa-humano.test.sh
+      - name: Provar ct086_lixeira_contatos
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/ct086-lixeira-contatos.test.sh
+      - name: Provar l04_motor_de_fluxos
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/l04-motor-de-fluxos.test.sh
+      - name: Provar rpc_departamento_reconstruivel
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/rpc-departamento-reconstruivel.test.sh
+      - name: Provar sec15_playbooks_reputation_rls
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sec15-playbooks-reputation-rls.test.sh

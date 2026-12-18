@@ -3,7 +3,9 @@
 `ignore-build.sh` decide builds de preview; produção sempre cria um deployment.
 `verify-release-targets.mjs` acompanha os três destinos possíveis do domínio principal:
 
-- `v2`: `https://zapp-web-v2.vercel.app`, cujo `buildId` deve ser o SHA atual da `main`;
+- `v2`: `https://zapp-web-v2-rosy.vercel.app` (alias de producao do projeto `zapp-web-v2` no team
+  `promo-brindes-2027`; o nome `zapp-web-v2.vercel.app` ficou no projeto antigo), cujo `buildId`
+  deve ser o SHA atual da `main`;
 - `v3`: `https://zappweb.app.br`, cujo `gitSha` deve coincidir com o `releaseId` da V3;
 - `dominio`: `https://zappweb.app.br` servindo o build do **V2** (virada de produção), com o
   mesmo contrato de `buildId` do alvo `v2`.

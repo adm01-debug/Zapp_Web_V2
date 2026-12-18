@@ -37,6 +37,7 @@ const MIGRATION_ANTIGA = join(ROOT, 'supabase/migrations/20260930110000_ai_block
 const MIGRATION_VOCAB = join(ROOT, 'supabase/migrations/20260930150000_ai_block03_vocabulary_contract.sql');
 const MIGRATION_NOVA = join(ROOT, 'supabase/migrations/20261006160117_ai_context_version_atomic_persist.sql');
 const CONTAINER = `zapp-v2-ai-projection-guard-${process.pid}`;
+const IMAGE = process.env.ZAPP_DB_AUDIT_POSTGRES_IMAGE || 'postgres:17-alpine';
 const DOCKER = resolverExecutavel('docker');
 const PSQL = ['exec', CONTAINER, 'psql', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres', '-d', 'postgres'];
 
@@ -132,9 +133,11 @@ const RESET = `DELETE FROM public.conversation_analyses WHERE contact_id='${CONT
 UPDATE public.contacts SET ai_sentiment=null, ai_priority=null, ai_projection_updated_at=null, ai_projection_analysis_id=null WHERE id='${CONTATO}';`;
 
 const PRE_SQL = `
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+-- Idempotente: o pre.sql roda no cluster compartilhado do docker-shim, onde
+-- um contrato anterior ja pode ter criado as roles.
+DO $pre$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $pre$;
+DO $pre$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $pre$;
+DO $pre$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $pre$;
 
 -- Superfície mínima fiel ao banco real: as migrations aplicadas em seguida
 -- completam as colunas do bloco de IA.
@@ -188,7 +191,7 @@ test('R2-INF-023: trava atômica de versão da projeção (Postgres descartável
 
   const tmp = mkdtempSync(join(tmpdir(), 'ai-projection-guard-'));
   try {
-    docker(['run', '--rm', '-d', '--name', CONTAINER, '-e', 'POSTGRES_PASSWORD=test_only', 'postgres:17-alpine']);
+    docker(['run', '--rm', '-d', '--name', CONTAINER, '-e', 'POSTGRES_PASSWORD=test_only', IMAGE]);
     let pronto = 0;
     for (let i = 0; i < 90 && pronto < 2; i += 1) {
       const r = spawnSync(DOCKER, [...PSQL, '-c', 'SELECT 1'], { encoding: 'utf8' });

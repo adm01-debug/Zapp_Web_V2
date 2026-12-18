@@ -41,7 +41,7 @@ export function useTeamConversations() {
           .order('updated_at', { ascending: false }),
         supabase
           .from('team_conversation_members')
-          .select('*, profile:profiles(id, name, email, avatar_url, is_active)')
+          .select('*, profile:profiles(id, user_id, name, email, avatar_url, is_active)')
           .in('conversation_id', convIds),
       ]);
 

@@ -18,7 +18,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 guard_sql="$repo_root/scripts/db-audit/check-live-invariants.sql"
 container_name="zapp-v2-live-invariants-test-$$"
-postgres_image="${LIVE_INVARIANTS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${LIVE_INVARIANTS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 passed=0
 
 cleanup() {
@@ -120,9 +120,9 @@ docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=live_inv_test_o
 wait_for_postgres || fail "PostgreSQL descartavel ($postgres_image) nao ficou pronto"
 
 psql_sql "
-  CREATE ROLE anon NOLOGIN;
-  CREATE ROLE authenticated NOLOGIN;
-  CREATE ROLE service_role NOLOGIN BYPASSRLS;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END \$zap\$;
 " >/dev/null
 
 # (d) a allowlist de escrita esta documentada no proprio arquivo da guarda.

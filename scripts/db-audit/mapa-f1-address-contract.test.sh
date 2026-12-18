@@ -25,7 +25,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-image="${MAPA_F1_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+image="${MAPA_F1_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 docker run --rm -d --network none --name "$container_name" \
   -e POSTGRES_PASSWORD=mapa_f1_fixture_only "$image" >/dev/null
 
@@ -47,10 +47,10 @@ fail() { echo "FAIL: $1"; exit 1; }
 
 # ── fixture mínima: papéis, auth.uid() e as tabelas/funções que a RPC usa ────────────
 db <<'SQL' >/dev/null
-CREATE ROLE authenticated;
-CREATE ROLE service_role;
-CREATE ROLE anon;
-CREATE SCHEMA auth;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF; END $zap$;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
   AS $$ SELECT '00000000-0000-0000-0000-0000000000a1'::uuid $$;
 CREATE FUNCTION public.is_admin_or_supervisor(u uuid) RETURNS boolean LANGUAGE sql STABLE

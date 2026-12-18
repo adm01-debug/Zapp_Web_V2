@@ -25,7 +25,7 @@ set -Eeuo pipefail
 #      se reaparecer como falha do replay, o classificador sinaliza drift novo.
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${TALKX_E27_REPLAY_DIVERGENCE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_E27_REPLAY_DIVERGENCE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-talkx-e27-replay-$RANDOM-$$"
 
 cleanup() {

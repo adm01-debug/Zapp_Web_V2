@@ -30,7 +30,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20260929730000_talkx_events_contract_v11.sql"
 migration_v11_1="$repo_root/supabase/migrations/20260929840000_talkx_campaign_events_xor_and_grants_v11_1.sql"
-pg_image="${TALKX_EVENTS_CONTRACT_PG_IMAGE:-postgres:17-alpine}"
+pg_image="${TALKX_EVENTS_CONTRACT_PG_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 pg_name="zapp-talkx-events-contract-$$"
 passed=0
 
@@ -102,12 +102,12 @@ done
 [[ "$ready" == true ]] || fail 'PostgreSQL de teste não iniciou'
 
 psql_script >/dev/null <<SQL
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS \$\$
   SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid \$\$;
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END \$zap\$;
+DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END \$zap\$;
+DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END \$zap\$;
 GRANT USAGE ON SCHEMA public, auth TO anon, authenticated, service_role;
 
 CREATE TABLE public.profiles (

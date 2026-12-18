@@ -69,8 +69,11 @@ na ordem de `position`; `useCampaignEditor.ts:474` lê `campaign.segment_ids ?? 
 `src/hooks/integrations/__tests__/useTalkX.segmentosDaCampanha.test.tsx`.
 
 ## Conferencia de 13/12/2026
-
 Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: ? IMPLEMENTADO
+<!-- origem 4062 --> - **Estado**: é IMPLEMENTADO
+<!-- origem 4062 --> ## Entregue (05/12/2026) é conferido contra o codigo e provado
+<!-- origem 4062 -->   `segment_id = primeiro` para leitores antigos é `20261009032420_x057b_rpc_segmentos.sql`.
+<!-- origem 4062 --> destinatarios e primeiro segmento por contato) é ambos 7/7 verdes.
+<!-- origem 4062 --> na ordem de `position`; `useCampaignEditor.ts:474` lê `campaign.segment_ids éé ...`. Prova:

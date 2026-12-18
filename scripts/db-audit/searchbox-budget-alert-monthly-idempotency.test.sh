@@ -46,7 +46,7 @@ else
 fi
 migration_antiga="$migrations_dir/20261002601230_searchbox_budget_alert_cron.sql"
 migration_nova="$migrations_dir/20261006235031_searchbox_budget_alert_email_ledger.sql"
-postgres_image="${SEARCHBOX_ALERT_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${SEARCHBOX_ALERT_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-searchbox-alert-test-$$"
 
 cleanup() {

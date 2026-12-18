@@ -22,7 +22,7 @@
 # Uso: bash scripts/db-audit/cron-remocao-vacuum-messages.test.sh <migration da remocao>
 set -euo pipefail
 
-IMG="${CRON_REMOCAO_VACUUM_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+IMG="${CRON_REMOCAO_VACUUM_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 NAME="cron-rm-vac-$$"
 MIG="${1:?uso: $0 <caminho da migration que remove o job residual>}"
 RAIZ="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -62,9 +62,9 @@ aplica_stdin() { docker exec -i -e PGPASSWORD=teste "$NAME" psql -U postgres -d 
 
 # ------------------------------------------------------------------- bootstrap (A)
 q >/dev/null <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN; END IF; END $zap$;
 CREATE SCHEMA cron;
 CREATE TABLE cron.job (
   jobid    bigserial PRIMARY KEY,

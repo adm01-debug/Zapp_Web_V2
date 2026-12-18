@@ -30,7 +30,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 base_migration="$repo_root/supabase/migrations/20261004182245_resolve_network_policy_rpc.sql"
 migration="$repo_root/supabase/migrations/20261126010508_city_whitelist_network_policy.sql"
-postgres_image="${CITY_POLICY_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${CITY_POLICY_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 
 fail() { printf '[FAIL] %s\n' "$1" >&2; exit 1; }
 
@@ -103,9 +103,15 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 
 # Pre-state fiel: tabelas de configuração já existentes em produção + helper de admin.
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+-- As roles sao globais no cluster e o docker-shim as compartilha entre os dois
+-- containers deste teste (main + mutacao). Criar de forma idempotente evita
+-- `role "anon" already exists` na mutacao sem depender da ordem de cleanup.
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF;
+END $$;
 
 CREATE SCHEMA auth;
 CREATE TABLE auth.users (id uuid PRIMARY KEY);

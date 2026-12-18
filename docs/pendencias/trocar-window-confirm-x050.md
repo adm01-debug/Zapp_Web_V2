@@ -1,6 +1,7 @@
 # X050 — Trocar window.confirm
 
-- **Estado**: ENTREGUE (reverificado em 12/12/2026)
+- **Estado**: PARCIAL
+- **Em andamento**: PR #3863 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.6 Talk X — Fase 5 · Kit, estados, modais, navegação (X042–X056: 6 concluídos, 9 pendentes)
 
@@ -47,3 +48,5 @@ X049
 <!-- origem 3844 --> - **Estado**: PARCIAL
 <!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 <!-- origem 3970 --> - **Em andamento**: PR #3863 (trata deste item; conferir o estado antes de refazer)
+<!-- origem 3963 --> - **Estado**: PARCIAL
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).

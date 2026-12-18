@@ -7,33 +7,31 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
+import {
+  SCREEN_PROTECTION_CHANGE_EVENT,
+  alternarProtecaoDeTela,
+  lerProtecaoDeTela,
+} from '@/lib/security/screenProtection';
 
-const STORAGE_KEY = 'screen-protection-enabled';
-
-function getEnabled(): boolean {
-  try {
-    const v = localStorage.getItem(STORAGE_KEY);
-    return v === null ? true : v === 'true';
-  } catch { return true; }
-}
 
 /**
  * Quick toggle for screen protection (anti-screenshot, blur overlay, etc.)
  */
 export function ScreenProtectionToggle({ className }: { className?: string }) {
-  const [enabled, setEnabled] = useState(getEnabled);
+  const [enabled, setEnabled] = useState(lerProtecaoDeTela);
 
   useEffect(() => {
-    const handler = () => setEnabled(getEnabled());
-    window.addEventListener('screen-protection-change', handler);
-    return () => window.removeEventListener('screen-protection-change', handler);
+    const handler = () => setEnabled(lerProtecaoDeTela());
+    window.addEventListener(SCREEN_PROTECTION_CHANGE_EVENT, handler);
+    return () => window.removeEventListener(SCREEN_PROTECTION_CHANGE_EVENT, handler);
   }, []);
 
+  // SEC-SAIDAS_DE_INFORMACAO-07: toda troca vai para `audit_logs` com origem, para
+  // o admin saber quem desligou a protecao. O registro e best-effort: a troca
+  // local ja valeu e nao volta atras se o log falhar.
   const toggle = () => {
-    const next = !enabled;
-    localStorage.setItem(STORAGE_KEY, String(next));
-    setEnabled(next);
-    window.dispatchEvent(new Event('screen-protection-change'));
+    // SEC-SAIDAS_DE_INFORMACAO-07: mesma trilha do hook — ligar/desligar fica registrado.
+    void alternarProtecaoDeTela('sino-protecao-de-tela').then(setEnabled);
   };
 
   // Padrão "Nome: estado — ação" (plano D03), igual ao sino e aos outros controles rápidos.

@@ -40,8 +40,7 @@ Nenhuma registrada.
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
 ## Conferencia de 13/12/2026
-
 Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — falso negativo da auditoria)
+<!-- origem 4062 --> - **Falta**: ~~Medir o inbox~~ — `e2e/inbox-contraste.spec.ts` (já existe, roda no projeto `chromium-authenticated` via `e2e-logado.yml`) mede `color-contrast`/`button-name` em `éview=inbox` com axe-core real, 0 violações exigidas. Confirmado verde nos últimos runs de `e2e-logado.yml` em main (10/12/2026). Correção aconteceu entre a auditoria de 28/11 ("NÃO VERIFICÁVEL") e a reverificação de 05/12/2026.

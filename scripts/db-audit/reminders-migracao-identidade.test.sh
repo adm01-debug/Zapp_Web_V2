@@ -17,7 +17,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261006170742_fix_reminders_migrated_task_identity.sql"
-postgres_image="${REMINDERS_IDENTITY_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${REMINDERS_IDENTITY_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-reminders-identity-test-$$"
 
 cleanup() {
@@ -76,9 +76,10 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 # ── Schema da cópia, no estado ANTERIOR à correção: reminders.migrated_task_id
 #    existe (20260928140000:166-167) e NÃO existe origem nem função de reparo.
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
+ALTER ROLE service_role BYPASSRLS;
 
 CREATE TABLE public.profiles (id uuid PRIMARY KEY);
 CREATE TABLE public.contacts (id uuid PRIMARY KEY);
