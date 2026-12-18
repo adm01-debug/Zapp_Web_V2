@@ -1,13 +1,10 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useAuth } from '@/hooks/auth/useAuth';
-import { safeGetItem, safeSetItem } from '@/lib/safeStorage';
-
-const STORAGE_KEY = 'screen-protection-enabled';
-
-function getStoredState(): boolean {
-  const v = safeGetItem(STORAGE_KEY);
-  return v === null ? true : v === 'true';
-}
+import {
+  SCREEN_PROTECTION_CHANGE_EVENT,
+  alternarProtecaoDeTela,
+  lerProtecaoDeTela as getStoredState,
+} from '@/lib/security/screenProtection';
 
 /**
  * Anti-screenshot & data exfiltration protection system.
@@ -18,19 +15,15 @@ export function useScreenProtection() {
   const [enabled, setEnabled] = useState(getStoredState);
 
   const toggle = useCallback(() => {
-    setEnabled(prev => {
-      const next = !prev;
-      safeSetItem(STORAGE_KEY, String(next));
-      window.dispatchEvent(new Event('screen-protection-change'));
-      return next;
-    });
+    // SEC-SAIDAS_DE_INFORMACAO-07: ligar/desligar deixa trilha em audit_logs.
+    void alternarProtecaoDeTela('ajustes-seguranca').then(setEnabled);
   }, []);
 
   // Listen for changes from other components
   useEffect(() => {
     const handler = () => setEnabled(getStoredState());
-    window.addEventListener('screen-protection-change', handler);
-    return () => window.removeEventListener('screen-protection-change', handler);
+    window.addEventListener(SCREEN_PROTECTION_CHANGE_EVENT, handler);
+    return () => window.removeEventListener(SCREEN_PROTECTION_CHANGE_EVENT, handler);
   }, []);
 
   useEffect(() => {
@@ -144,8 +137,10 @@ export function useScreenProtection() {
 
     const style = document.createElement('style');
     style.id = 'screen-protection-css';
+    // O bloqueio de impressão vive em `src/index.css` (@media print), que vale mesmo
+    // com esta proteção desligada (SEC-SAIDAS_DE_INFORMACAO-11). Aqui ficam só as
+    // travas que dependem do toggle.
     style.textContent = `
-      @media print { body { display: none !important; } }
       body { -webkit-user-select: none !important; user-select: none !important; }
       input, textarea, [contenteditable="true"], pre, code { -webkit-user-select: text !important; user-select: text !important; }
       img { -webkit-user-drag: none !important; user-drag: none !important; pointer-events: auto; }

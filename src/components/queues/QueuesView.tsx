@@ -25,9 +25,10 @@ import { EditQueueDialog } from './EditQueueDialog';
 import { AddMemberDialog } from './AddMemberDialog';
 import { QueueGoalsDialog } from './QueueGoalsDialog';
 import { QueueAlertsDisplay } from './QueueAlertsDisplay';
-import { useQueueAlertDismissals, alertaDispensado, chaveDoAlerta } from '@/hooks/queues/useQueueAlertDismissals';
+import { useQueueAlertDismissals, alertaDispensado, chaveDoAlerta, type QueueAlertSeverity } from '@/hooks/queues/useQueueAlertDismissals';
 import { QueueCard } from './QueueCard';
 import { useInboxWaitSummary } from '@/hooks/queues/useInboxWaitSummary';
+import { useQueueAlertDismissals } from '@/hooks/queues/useQueueAlertDismissals';
 
 /**
  * Texto do alerta por métrica. O valor é sempre o que a RPC mediu (`waiting_contacts`,
@@ -61,7 +62,16 @@ export function QueuesView() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [queueToDelete, setQueueToDelete] = useState<QueueWithMembers | null>(null);
   // FILA-PER: a dispensa vem do banco (histórico por usuário), não de estado local.
-  const { maisRecente: dispensas, erro: erroDispensa, dismiss: dispensarAlerta, restore: reexibirAlerta } = useQueueAlertDismissals();
+  // Dispensa de "Atenção" não cobre "Crítico" — alerta que piora reaparece.
+  const {
+    maisRecente: dispensas,
+    estaSilenciado,
+    dismiss: dispensarAlerta,
+    restore: reexibirAlerta,
+    reexibirTudo,
+    totalSilenciado,
+    erro: erroDispensa,
+  } = useQueueAlertDismissals();
 
   const { alerts, dispensados } = useMemo<{ alerts: QueueAlert[]; dispensados: QueueAlert[] }>(() => {
     const allAlerts: QueueAlert[] = [];
@@ -89,15 +99,18 @@ export function QueuesView() {
         const band = worstCrossedGoalBand(percent, def.direction);
         if (band === null) return;
 
+        const severity: QueueAlertSeverity = def.direction === 'max'
+          ? (band >= 100 ? 'critical' : 'warning')
+          : (band <= 25 ? 'critical' : 'warning');
+        if (estaSilenciado(queue.id, def.alertType, severity)) return;
+
         allAlerts.push({
           type: def.alertType,
           queueId: queue.id,
           queueName: metric.queue_name || queue.name,
           queueColor: queue.color,
           message: queueAlertMessage(def, value, target),
-          severity: def.direction === 'max'
-            ? (band >= 100 ? 'critical' : 'warning')
-            : (band <= 25 ? 'critical' : 'warning'),
+          severity,
           currentValue: value,
           threshold: target,
         });
@@ -140,7 +153,7 @@ export function QueuesView() {
         }
       />
 
-      {alerts.length > 0 && (
+      {(alerts.length > 0 || totalSilenciado > 0) && (
         <div className="space-y-2">
           <h2 className="text-sm font-medium text-muted-foreground flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Alertas Ativos ({alerts.length})</h2>
           <QueueAlertsDisplay alerts={alerts} onDismiss={(a) => { void dispensarAlerta(a); }} onNavigate={(queueId) => navigate(`/queue/${queueId}`)} />

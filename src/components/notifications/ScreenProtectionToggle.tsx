@@ -8,10 +8,9 @@ import {
 } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import {
-  lerProtecaoDeTela,
-  gravarProtecaoDeTela,
-  registrarMudancaDeProtecao,
   SCREEN_PROTECTION_CHANGE_EVENT,
+  alternarProtecaoDeTela,
+  lerProtecaoDeTela,
 } from '@/lib/security/screenProtection';
 
 
@@ -31,10 +30,8 @@ export function ScreenProtectionToggle({ className }: { className?: string }) {
   // o admin saber quem desligou a protecao. O registro e best-effort: a troca
   // local ja valeu e nao volta atras se o log falhar.
   const toggle = () => {
-    const next = !enabled;
-    gravarProtecaoDeTela(next);
-    setEnabled(next);
-    void registrarMudancaDeProtecao(next, 'sidebar');
+    // SEC-SAIDAS_DE_INFORMACAO-07: mesma trilha do hook — ligar/desligar fica registrado.
+    void alternarProtecaoDeTela('sino-protecao-de-tela').then(setEnabled);
   };
 
   // Padrão "Nome: estado — ação" (plano D03), igual ao sino e aos outros controles rápidos.
