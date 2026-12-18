@@ -1,10 +1,15 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ChevronLeft, ExternalLink, FileBarChart2, Lightbulb, Mail } from 'lucide-react';
+import { toast } from 'sonner';
+import { ChevronLeft, Download, ExternalLink, FileBarChart2, FileText, Lightbulb, Mail } from 'lucide-react';
 
 import { fromTable, supabase } from '@/lib/supabaseHelpers';
-import { useTalkXReportEmail } from '@/hooks/integrations/useTalkXReportEmail';
 import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';
+import { useDownloadPermission } from '@/hooks/system/useDownloadPermission';
+import { useTalkXReportEmail } from '@/hooks/integrations/useTalkXReportEmail';
+import { downloadFileWithPermission } from '@/lib/downloadFile';
+import { buildTalkXCampaignCsvBlob } from '@/lib/talkxCsv';
+import { buildTalkXCampaignPdfBlob } from '@/lib/talkxReportPdf';
 import { IconTile, MetaRow, RailCard, TalkXQueryBoundary, TalkXSkeletonRows, fmtDurationShort, fmtInt, type TalkXQueryLike } from '../talkxShared';
 import { KpiBars } from '@/components/dashboard/overview/DashboardKpiCard';
 import { TalkXReportFunnel } from './TalkXReportFunnel';
@@ -110,7 +115,10 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
   const timeZone = campaign.schedule_timezone || DEFAULT_TIMEZONE;
   const [granularity, setGranularity] = useState<TalkXReportGranularity>('day');
   const [heatmapMetric, setHeatmapMetric] = useState<TalkXReportHeatmapMetric>('replied');
+  const [pdfLoading, setPdfLoading] = useState(false);
   const [segmentId, setSegmentId] = useState<string | null>(null);
+  const { canDownload } = useDownloadPermission();
+  const { enviar: enviarRelatorioPorEmail, isSending: emailSending } = useTalkXReportEmail();
 
   // X058: contagens por segmento da fila desta campanha. O seletor do funil só tem
   // sentido se trocar os números: com um segmento escolhido, Enviadas/Entregues/
@@ -240,15 +248,24 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
   const handleGranularity = useCallback((next: TalkXReportGranularity) => setGranularity(next), []);
   const handleMetric = useCallback((next: TalkXReportHeatmapMetric) => setHeatmapMetric(next), []);
 
-  // A edge `talkx-report` estava implantada e sem chamador no front. Só o
-  // proprietário da campanha recebe por e-mail (a edge devolve 403 para os outros);
-  // o hook já mostra o sucesso ou a recusa em toast.
-  const { enviar: enviarRelatorioPorEmail, isSending: emailSending } = useTalkXReportEmail();
+  const handleCsvExport = useCallback(() => {
+    const blob = buildTalkXCampaignCsvBlob(campaign, kpis, recipients);
+    downloadFileWithPermission(blob, `relatorio-${campaign.id}.csv`, { canDownload });
+  }, [campaign, kpis, recipients, canDownload]);
 
+  const handlePdfExport = useCallback(async () => {
+    if (pdfLoading) return;
+    setPdfLoading(true);
+    try {
+      const blob = await buildTalkXCampaignPdfBlob(campaign, kpis);
+      downloadFileWithPermission(blob, `relatorio-${campaign.id}.pdf`, { canDownload });
+    } catch {
+      toast.error('Não foi possível gerar o PDF. Tente novamente.');
+    } finally {
+      setPdfLoading(false);
+    }
+  }, [campaign, kpis, canDownload, pdfLoading]);
 
-  // Audit ZAPP-23: os botoes CSV/PDF sairam. A lista de resultados nao pode ser
-  // exportada para fora do sistema (regra "proibido exportar"), nem pelo gate
-  // can_download: o dado fica na tela.
   const boundaryQuery: TalkXQueryLike = {
     isLoading: reportQuery.isLoading,
     isFetching: reportQuery.isFetching,
@@ -296,6 +313,40 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
+          {kpis && (
+            <>
+              <button
+                type="button"
+                onClick={handleCsvExport}
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50"
+              >
+                <Download className="w-4 h-4" />
+                CSV
+              </button>
+              <button
+                type="button"
+                onClick={() => { void handlePdfExport(); }}
+                disabled={pdfLoading}
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50 disabled:opacity-50"
+              >
+                <FileText className="w-4 h-4" />
+                {pdfLoading ? 'PDF…' : 'PDF'}
+              </button>
+            </>
+          )}
+          {/* Fora do portão `kpis`: CSV e PDF são montados com os números desta tela,
+              mas o e-mail é montado pela edge `talkx-report` com as contagens dela —
+              relatório ainda sem KPI aqui pode ser enviado assim mesmo. */}
+          <button
+            type="button"
+            onClick={() => { void enviarRelatorioPorEmail(campaign.id); }}
+            disabled={emailSending}
+            title="Envia o relatório consolidado por e-mail para quem criou a campanha"
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50 disabled:opacity-50"
+          >
+            <Mail className="w-4 h-4" />
+            {emailSending ? 'Enviando…' : 'Enviar por e-mail'}
+          </button>
           {onViewMonitor && (
             <button
               type="button"
@@ -306,16 +357,6 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
               Abrir Monitor
             </button>
           )}
-          <button
-            type="button"
-            onClick={() => { void enviarRelatorioPorEmail(campaign.id); }}
-            disabled={emailSending}
-            title="Envia este relatório por e-mail para quem criou a campanha"
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50 disabled:opacity-50"
-          >
-            <Mail className="w-4 h-4" />
-            {emailSending ? 'Enviando…' : 'E-mail'}
-          </button>
         </div>
       </div>
 
