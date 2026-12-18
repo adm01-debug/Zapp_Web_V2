@@ -878,6 +878,8 @@ export async function triggerChatbotL1IfNeeded(
     inboundMessageId: string;
     content: string;
     assignedTo: string | null;
+    /** 034: correlation id do webhook de entrada, ecoado para o `chatbot-l1`. */
+    requestId?: string;
   },
   supabaseUrl: string,
 ): Promise<void> {
@@ -936,6 +938,7 @@ export async function triggerChatbotL1IfNeeded(
       headers: {
         "content-type": "application/json",
         "x-webhook-signature": await assinarCorpoDoWebhook(corpo, segredo),
+        ...(params.requestId ? { "x-request-id": params.requestId } : {}),
       },
       body: corpo,
     });
@@ -1178,7 +1181,8 @@ export async function handleOutgoingWhatsAppMessage(
 export async function handleIncomingMessage(
   supabase: EvolutionDbClient, instance: string, data: Record<string, unknown>,
   key: { remoteJid?: string; remoteJidAlt?: string; participant?: string; participantAlt?: string; fromMe: boolean; id: string },
-  supabaseUrl: string, supabaseServiceKey: string
+  supabaseUrl: string, supabaseServiceKey: string,
+  requestId?: string
 ): Promise<InboundResult> {
   const payloadKey = isRecord(data.key) ? data.key : null;
   const bestJid = resolveEventJid(key, payloadKey, data);
@@ -1518,6 +1522,7 @@ export async function handleIncomingMessage(
         inboundMessageId: tx.message_id,
         content,
         assignedTo: tx.assigned_to ?? null,
+        requestId,
       };
       const fluxoRespondeu = await triggerChatbotEngineIfNeeded(supabase, paramsDoBot, {
         sendText: (envio) => enviarRespostaDoBot(supabase, envio),
