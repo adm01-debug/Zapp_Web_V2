@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "596aa33b435dbd7d0aebd1abeb5f82ede32b5912",
+  "commit": "8c23d09a04a98a5905f5e9850d74b6fa53c315d8",
   "branch": "main",
-  "data_commit": "2026-12-18T20:54:56Z",
+  "data_commit": "2026-12-18T22:01:55Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "8c23d09a",
+    "data": "2026-12-18",
+    "assunto": "docs(integracoes): publica contrato da API de mensageria do Zapp (#4147)"
+   },
+   {
+    "sha": "b455c7e9",
+    "data": "2026-12-18",
+    "assunto": "fix(db-audit): guarda a virada do dia tambem depois da meia-noite no teste do monitor panel (#4125)"
+   },
    {
     "sha": "596aa33b",
     "data": "2026-12-18",
@@ -121,19 +131,9 @@
     "sha": "57bb130b",
     "data": "2026-12-18",
     "assunto": "feat(design): dicas uniformes e legenda do ponto azul (Z03) (#3855)"
-   },
-   {
-    "sha": "a0e99854",
-    "data": "2026-12-18",
-    "assunto": "docs(ledger): registra aplicação em produção das 7 migrations do drift (#3839)"
-   },
-   {
-    "sha": "d5b60d74",
-    "data": "2026-12-18",
-    "assunto": "chore(deps): ignora bump de @radix-ui/react-dialog no lote semanal (#3832)"
    }
   ],
-  "arquivos_mudados_7d": 1083,
+  "arquivos_mudados_7d": 1084,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 214
+    "mudancas": 212
    },
    {
     "pasta": "src/hooks/integrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "ESTADO.md",
@@ -258,14 +258,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 6
    },
@@ -296,6 +288,14 @@
    {
     "arquivo": "src/hooks/analytics/useAIStats.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/team-chat/README.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15544,
+  "arquivos_total": 15545,
   "arquivos_codigo": 5682,
   "linhas_codigo": 1042748,
   "rotas": 21,

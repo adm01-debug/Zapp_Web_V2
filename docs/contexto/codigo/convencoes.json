@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(integracoes): publica contrato da API de mensageria do Zapp (#4147)",
+   "fix(db-audit): guarda a virada do dia tambem depois da meia-noite no teste do monitor panel (#4125)",
    "chore(testes): cobre helper de etiquetas e fixtures do Singu (E18/CT-004) (#3976)",
    "⬆️ docker: bump golang from `70bd7dd` to `116c17d` in /infrastructure/preview-egress-proxy (#4000)",
-   "feat(multiplix): autosave do rascunho salvo entra na main (F78) (#4103)",
-   "docs(crm): pedido formal ao Singu (CT-111/CT-112) e reconciliação dos 2 cards (#3955)",
-   "chore(docs): fecha X049, X111, X128, X089, X096, CT-052, DASH-087 e CT-040 (8 ledgers) (#3899)"
+   "feat(multiplix): autosave do rascunho salvo entra na main (F78) (#4103)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

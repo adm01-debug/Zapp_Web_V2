@@ -10,7 +10,7 @@
    "JavaScript (543)",
    "Shell (273)",
    "Python (125)",
-   "YAML (43)"
+   "YAML (44)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -1388,7 +1388,7 @@
   {
    "arquivo": "docs/DEPLOYMENT.md",
    "titulo": "🚀 Guia de Deploy - ZAPP-WEB",
-   "linhas": 358
+   "linhas": 369
   },
   {
    "arquivo": "docs/DISTRIBUTION-FALLBACKS.md",

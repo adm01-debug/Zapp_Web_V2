@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "596aa33b435dbd7d0aebd1abeb5f82ede32b5912",
+  "sha": "8c23d09a04a98a5905f5e9850d74b6fa53c315d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 20:56 UTC",
-  "files_total": 15393,
+  "generated_at": "2026-12-18 22:10 UTC",
+  "files_total": 15394,
   "code_files": 8855,
   "code_lines": 1348461
  },
@@ -486073,10 +486073,29 @@
   }
  },
  "git": {
-  "sha": "596aa33b435dbd7d0aebd1abeb5f82ede32b5912",
+  "sha": "8c23d09a04a98a5905f5e9850d74b6fa53c315d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "8c23d09a",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(integracoes): publica contrato da API de mensageria do Zapp (#4147)",
+    "files": [
+     "docs/DEPLOYMENT.md",
+     "docs/integracoes/zapp-messaging-api.yaml"
+    ]
+   },
+   {
+    "sha": "b455c7e9",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(db-audit): guarda a virada do dia tambem depois da meia-noite no teste do monitor panel (#4125)",
+    "files": [
+     "scripts/db-audit/talkx-monitor-panel.test.sh"
+    ]
+   },
    {
     "sha": "596aa33b",
     "date": "2026-12-18",
@@ -486407,32 +486426,6 @@
      "src/adapters/evolutionAdapter.ts",
      "src/types/contact.ts"
     ]
-   },
-   {
-    "sha": "d9df182b",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(lint): elimina as 4 violacoes do ratchet no alerta de credencial de IA (#4217)",
-    "files": [
-     "docs/pendencias/transcria-a-o-automa-tica-controlada-ia124.md",
-     "src/components/settings/AIProvidersManager.tsx",
-     "src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx",
-     "src/components/settings/ai-providers/AIProviderCredentialAlert.tsx",
-     "src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx",
-     "src/components/settings/ai-providers/ai-provider-credential-alert.ts",
-     "src/hooks/settings/useAIProviderCredentialAlert.ts"
-    ]
-   },
-   {
-    "sha": "70a4eb65",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(eventos): tarefas-inbox aceita o despachante de outro sistema (sem JWT) (#4180)",
-    "files": [
-     "ESTADO.md",
-     "supabase/config.toml",
-     "supabase/deployment-manifest.json"
-    ]
    }
   ],
   "hot_files": [
@@ -486441,8 +486434,16 @@
     2
    ],
    [
-    "ESTADO.md",
-    2
+    "docs/DEPLOYMENT.md",
+    1
+   ],
+   [
+    "docs/integracoes/zapp-messaging-api.yaml",
+    1
+   ],
+   [
+    "scripts/db-audit/talkx-monitor-panel.test.sh",
+    1
    ],
    [
     "docs/pendencias/faxina-de-a-rfa-os-f92.md",
@@ -486506,14 +486507,6 @@
    ],
    [
     "docs/pendencias/galeria-do-mock-04-x089.md",
-    1
-   ],
-   [
-    "docs/pendencias/tela-03-com-rota-e-breadcrumb-x111.md",
-    1
-   ],
-   [
-    "docs/pendencias/conversar-com-um-toque-ct061.md",
     1
    ]
   ]
