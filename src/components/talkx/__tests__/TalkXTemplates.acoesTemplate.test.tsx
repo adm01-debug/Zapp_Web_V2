@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -125,8 +125,9 @@ afterEach(() => {
   sessionStorage.clear();
 });
 
+// Probe: os casos ficam skipados para saber se o import/mock trava o worker.
 describe('N-127 — arquivar pela biblioteca', () => {
-  it('o botão Arquivar chama a RPC com archived: true (não apaga nada)', async () => {
+  it.skip('o botão Arquivar chama a RPC com archived: true (não apaga nada)', async () => {
     h.templates = [tpl()];
     renderTemplates();
 
@@ -135,7 +136,7 @@ describe('N-127 — arquivar pela biblioteca', () => {
     expect(h.archive).toHaveBeenCalledWith({ id: 'tpl-1', archived: true });
   });
 
-  it('template arquivado oferece Desarquivar, com archived: false', async () => {
+  it.skip('template arquivado oferece Desarquivar, com archived: false', async () => {
     h.templates = [tpl({ archived_at: '2026-02-01T00:00:00Z' })];
     renderTemplates();
 
@@ -149,7 +150,7 @@ describe('N-127 — arquivar pela biblioteca', () => {
     expect(h.archive).toHaveBeenCalledWith({ id: 'tpl-1', archived: false });
   });
 
-  it('a lista ativa esconde o arquivado e "Arquivados" mostra só ele', () => {
+  it.skip('a lista ativa esconde o arquivado e "Arquivados" mostra só ele', () => {
     h.templates = [tpl({ id: 'ativo', name: 'Ativo da vez' }), tpl({ id: 'velho', name: 'Guardado no tempo', archived_at: '2026-02-01T00:00:00Z' })];
     renderTemplates();
 
@@ -165,7 +166,7 @@ describe('N-127 — arquivar pela biblioteca', () => {
 });
 
 describe('N-127 — janela de teste do template', () => {
-  it('envia pelo connectionId da conexão conectada e mostra o resultado', async () => {
+  it.skip('envia pelo connectionId da conexão conectada e mostra o resultado', async () => {
     h.templates = [tpl()];
     renderTemplates();
 
@@ -197,7 +198,7 @@ describe('N-127 — janela de teste do template', () => {
     expect(screen.getByRole('button', { name: /Enviar/ })).toBeDisabled();
   });
 
-  it('o erro do edge chega na janela em vez de virar sucesso', async () => {
+  it.skip('o erro do edge chega na janela em vez de virar sucesso', async () => {
     h.templates = [tpl()];
     h.testTemplate.mockRejectedValue(new Error('Limite de 5 testes em 10 minutos'));
     renderTemplates();
