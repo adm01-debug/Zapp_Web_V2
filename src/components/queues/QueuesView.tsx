@@ -193,13 +193,7 @@ export function QueuesView() {
       </div>
 
       <CreateQueueDialog open={createDialogOpen} onOpenChange={setCreateDialogOpen} onSubmit={createQueue} />
-      {selectedQueue && editDialogOpen && (<div data-testid="edit-dialog-aberto">
-        <label htmlFor="edit-queue-name">Nome</label>
-        <input id="edit-queue-name" defaultValue={selectedQueue.name} />
-        <label htmlFor="edit-queue-description">Descrição</label>
-        <input id="edit-queue-description" defaultValue={selectedQueue.description ?? ''} />
-        <button type="button">Salvar Alterações</button>
-      </div>)}
+      {selectedQueue && <EditQueueDialog open={editDialogOpen} onOpenChange={setEditDialogOpen} queue={selectedQueue} availableQueues={queues.map((q) => ({ id: q.id, name: q.name }))} onSubmit={(id, updates) => updateQueue(id, updates)} />}
       {selectedQueue && <AddMemberDialog open={addMemberDialogOpen} onOpenChange={setAddMemberDialogOpen} queueId={selectedQueue.id} existingMemberIds={selectedQueue.members.map(m => m.profile_id)} onAddMember={(profileId) => addMember(selectedQueue.id, profileId)} />}
       {selectedQueue && <QueueGoalsDialog open={goalsDialogOpen} onOpenChange={setGoalsDialogOpen} queueId={selectedQueue.id} queueName={selectedQueue.name} queueColor={selectedQueue.color} />}
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>

@@ -136,12 +136,14 @@ describe('QueuesView — ação "Editar" do card grava a fila (R2-QUE-006)', () 
     // O item "Editar" do menu de ações do card (antes: sem callback, nada abria).
     fireEvent.keyDown(abrirMenuDeAcoes(container), { key: 'ArrowDown' });
     fireEvent.click(screen.getByRole('menuitem', { name: 'Editar' }));
+    for (let k=0;k<5;k++){ await new Promise(r=>setTimeout(r,200)); console.log('Q',k, document.documentElement.innerHTML.length, document.querySelectorAll('body > div').length); }
 
     const campoNome = await screen.findByLabelText('Nome');
     expect(campoNome).toHaveValue('Suporte');
     expect(screen.getByLabelText('Descrição')).toHaveValue('Atendimento geral');
 
     fireEvent.change(campoNome, { target: { value: 'Suporte N2' } });
+    console.log('DIALOGS', document.querySelectorAll('[role=dialog],[role=alertdialog]').length, 'BOTAO', !!document.querySelector('button[type=submit]'), JSON.stringify([...document.querySelectorAll('button')].map(x=>x.textContent).filter(Boolean).slice(-4)));
     fireEvent.click(screen.getByRole('button', { name: 'Salvar Alterações' }));
 
     await waitFor(() =>
