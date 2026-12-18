@@ -153,6 +153,42 @@ linha de agendador — por isso continua no grupo E, pela definição acima. Nã
 a âncora está em `supabase/migrations/20261115010000_copilot_live_motor.sql:99`, sem marcador
 de cron no mesmo arquivo.
 
+**Por que cada uma das outras continua no repositório.** "Sem chamador" não autoriza apagar: antes de
+propor deleção, leia aqui o motivo apurado e confira se ele mudou. Verificado em 2026-12-18.
+
+- **`elevenlabs-agent-token`** — emite o token de CONVERSA da ElevenLabs (convai), que é outra coisa do
+  que a transcrição já ligada (`elevenlabs-scribe-token`, usada em `src/hooks/communication/useVoiceAgent.ts:307`).
+  Depende de `ELEVENLABS_AGENT_ID` (`supabase/functions/elevenlabs-agent-token/index.ts:38`), ou seja, de um
+  agente configurado na conta ElevenLabs do dono — **decisão do dono**, não lacuna de código. Nunca foi
+  chamada em produção (`ai_usage_logs` não tem nenhuma linha dela). Não apague: é a metade pronta de uma
+  função que só espera o ID do agente.
+- **`external-db-bridge`** — **superada por `crm-integration`**: a ponte do front passou a ser
+  `src/hooks/integrations/useExternalDB.ts:3` ("Uses the authenticated crm-integration Edge Function"), com a
+  mesma garantia de não expor credencial externa ao navegador. Guardada como referência da allowlist de
+  tabelas/RPCs; deletar é seguro, mas não urgente.
+- **`multiplix-voices`** — bloco de VOZ do Multiplix (F64,
+  `supabase/functions/multiplix-voices/index.ts:1`). Dorme sem dado: `multiplix_voice_grants` e
+  `multiplix_voice_assets` estão com 0 linhas em produção. Ligar significa habilitar campanha por voz, que
+  tem custo por caractere no provedor — **decisão do dono**.
+- **`send-email`** — **superada por `invite-user`**: o convite passou a sair pelo GoTrue, com link e token;
+  o template local "só dizia acesse a plataforma e crie sua conta, sem link nem token"
+  (`src/components/agents/InviteAgentDialog.tsx:46`). Obsoleta de fato.
+- **`send-rate-limit-alert`** — chamador externo POR DESENHO: exige `INTERNAL_ALERT_SECRET` num header
+  dedicado, comparado em tempo constante (`supabase/functions/send-rate-limit-alert/index.ts:18`). Nenhum
+  ponto do repositório deve chamá-la; a ausência aqui é o comportamento correto.
+- **`talkx-report`** — o chamador (botão de enviar o relatório da campanha por e-mail) está entregue na PR
+  #4253 e ainda não mergeado; quando entrar, esta sai da lista. Não apague.
+- **`tarefas-api`** — porta de ENTRADA de outro sistema ("Minhas tarefas", `supabase/functions/_shared/promo-tarefas/api.ts:2`),
+  com JWT do usuário logado por decisão explícita (`supabase/config.toml:143`). Mesmo caso do grupo D: o
+  chamador é externo de propósito.
+- **`voice-copilot-action`** — **a maior perda potencial desta lista**: 10 ações reais do copiloto por voz,
+  de `search_contacts` (`supabase/functions/voice-copilot-action/index.ts:136`) a
+  `search_files_in_conversation` (`:401`), com autorização própria
+  (`supabase/functions/_shared/voice-copilot-authz.ts`), escape de filtro PostgREST e três arquivos de teste.
+  O que a tela hoje dispara é a edge `voice-agent`, que só classifica a intenção em
+  `search/filter/navigate/sort/clear/answer` (`supabase/functions/_shared/ai-response-contracts.ts:268`) — o
+  vocabulário rico nunca ganhou consumidor. **Não apague**: completar é ligar um consumidor, não reescrever.
+
 - `copilot-live`
 - `elevenlabs-agent-token`
 - `external-db-bridge`
