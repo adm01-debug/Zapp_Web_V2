@@ -16,19 +16,6 @@ info:
     Implementacao: `supabase/functions/integration-messages/index.ts`.
     Contrato executavel: `supabase/functions/integration-messages/index.test.ts`.
 
-<<<<<<< HEAD
-    Autenticacao por `Authorization: Bearer <ZAPP_INTEGRATION_API_KEY>`,
-    comparada em tempo constante. Sem o secret configurado a edge responde 401 -
-    nunca abre por falta de configuracao.
-
-    Idempotencia: o chamador manda `Idempotency-Key` (header) ou
-    `client_message_id`/`request_id` no corpo. A chave e guardada com o
-    `message_id` do provedor por 10 minutos; retentativa com a mesma chave
-    devolve o MESMO `message_id` com `idempotent: true` e nao reenvia no
-    WhatsApp. A janela e por tipo de rota (`send-text` e `send-media` tem
-    caches separados). A deduplicacao duravel em tabela e da camada de
-    auditoria (#4017); ate la o cache vive no isolate da edge.
-=======
     Por dentro, o envio entra na FILA CANONICA do inbox (`enqueue_integration_*`)
     e o worker `message-delivery` entrega pela Evolution: a mensagem aparece no
     historico da conversa, com status e recibo, e o destinatario e o registro
@@ -48,7 +35,6 @@ info:
 
     Kill switch: `INTEGRATION_SEND_ENABLED=false` derruba o envio com 503
     `disabled` sem derrubar `/health`.
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
 
     Codigos de erro estao estaveis: o cliente mapeia codigo -> acao
     (`invalid_number`/`instance_unavailable` -> fallback imediato,
@@ -63,6 +49,7 @@ tags:
   - name: mensagens
   - name: saude
 paths:
+
   /messages/send-text:
     post:
       tags: [mensagens]
@@ -89,21 +76,13 @@ paths:
                   correlation: fechamento-2026-12
       responses:
         '202':
-<<<<<<< HEAD
           description: Mensagem aceita pela conexao e encaminhada ao provedor
-=======
-          description: Mensagem enfileirada na fila canonica do inbox (e despachada quando possivel)
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Accepted'
         '400':
-<<<<<<< HEAD
           description: Corpo invalido ou destinatario invalido (`invalid_number`), texto vazio ou acima de 4096 caracteres (`provider_rejected`)
-=======
-          description: Corpo invalido (`invalid_body`), destinatario invalido (`invalid_number`) ou texto vazio/acima de 4096 caracteres (`invalid_body`)
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
           content:
             application/json:
               schema:
@@ -115,17 +94,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '404':
-<<<<<<< HEAD
           description: Numero sem WhatsApp (`invalid_number`)
-=======
-          description: Grupo nao cadastrado no Zapp (`message_group_not_found`)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-        '409':
-          description: Mesma `Idempotency-Key` com conteudo diferente (`idempotency_conflict`)
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
           content:
             application/json:
               schema:
@@ -136,39 +105,19 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-<<<<<<< HEAD
         '502':
           description: Provedor recusou (`provider_rejected`) ou instancia indisponivel (`instance_unavailable`)
-=======
-        '422':
-          description: Destinatario pediu para nao receber (`recipient_suppressed`) ou grupo sem JID valido (`message_group_not_deliverable` -> `delivery_failed`)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-        '429':
-          description: Limite por minuto do cliente atingido (`rate_limited`)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-        '502':
-          description: Provedor recusou (`provider_rejected`) ou fila nao aceitou (`delivery_failed`)
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
         '503':
-<<<<<<< HEAD
           description: Conexao do WhatsApp desconectada (`instance_unavailable`)
-=======
-          description: Conexao do WhatsApp desconectada (`instance_unavailable`) ou envio desligado (`disabled`)
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+
   /messages/send-media:
     post:
       tags: [mensagens]
@@ -192,11 +141,7 @@ paths:
                   expires_at: '2026-12-31T23:59:59.000Z'
       responses:
         '202':
-<<<<<<< HEAD
           description: Midia aceita pela conexao
-=======
-          description: Midia enfileirada como imagem na fila canonica do inbox
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
           content:
             application/json:
               schema:
@@ -213,21 +158,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-<<<<<<< HEAD
-=======
-        '404':
-          description: Grupo nao cadastrado no Zapp (`message_group_not_found`)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-        '409':
-          description: Mesma `Idempotency-Key` com conteudo diferente (`idempotency_conflict`)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
         '410':
           description: Midia chegou depois de `expires_at` (`expired`)
           content:
@@ -235,40 +165,24 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '422':
-<<<<<<< HEAD
           description: Midia ausente, vazia ou `mimetype` fora de `image/*` (`media_invalid`)
-=======
-          description: Midia ausente, vazia, base64 invalido ou `mimetype` fora de imagem (`media_invalid`)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-        '429':
-          description: Limite por minuto do cliente atingido (`rate_limited`)
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
         '502':
-<<<<<<< HEAD
           description: Provedor recusou (`provider_rejected`) ou instancia indisponivel (`instance_unavailable`)
-=======
-          description: Provedor recusou (`provider_rejected`) ou fila nao aceitou (`delivery_failed`)
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
         '503':
-<<<<<<< HEAD
           description: Conexao do WhatsApp desconectada (`instance_unavailable`)
-=======
-          description: Conexao do WhatsApp desconectada (`instance_unavailable`) ou envio desligado (`disabled`)
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+
   /external-send-message:
     get:
       tags: [mensagens]
@@ -376,389 +290,28 @@ paths:
                 $ref: '#/components/schemas/Error'
         '503':
           description: Envio desligado (`disabled`) ou conexao indisponivel (`instance_unavailable`)
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+
   /health:
     get:
       tags: [saude]
       summary: Estado da conexao usada pelo canal
       operationId: health
-<<<<<<< HEAD
       responses:
         '200':
           description: Estado da conexao
-=======
-      security: []
-      responses:
-        '200':
-          description: Estado da conexao e fila pendente (rota publica, sem credencial)
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Health'
-<<<<<<< HEAD
         '401':
           description: Credencial ausente ou invalida (`unauthorized`)
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+
 components:
-  securitySchemes:
-    integrationKey:
-      type: http
-      scheme: bearer
-      description: Secret `ZAPP_INTEGRATION_API_KEY` do projeto Supabase do Zapp.
-=======
-components:
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
-  parameters:
-    IdempotencyKey:
-      name: Idempotency-Key
-      in: header
-      required: false
-      schema:
-        type: string
-<<<<<<< HEAD
-        maxLength: 200
-      description: 'Chave de idempotencia do envio. Equivale a `client_message_id`/`request_id` do corpo; o header vence quando os dois vem. Repetir a mesma chave em 10 minutos devolve o mesmo `message_id` com `idempotent: true` e nao reenvia.'
-=======
-        format: uuid
-      description: Chave de idempotencia do pedido. Repetir com o mesmo corpo devolve 202 com `idempotent` verdadeiro; com corpo diferente responde 409.
-    CronSecret:
-      name: x-cron-secret
-      in: header
-      required: false
-      schema:
-        type: string
-      description: Credencial do contrato antigo aceita no `/external-send-message` (equivale ao Bearer `ZAPP_INTEGRATION_API_KEY`). Nunca e segredo por sistema.
-  responses:
-    Unauthorized:
-      description: Credencial ausente ou invalida (`unauthorized`)
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Error'
-  securitySchemes:
-    integrationKey:
-      type: http
-      scheme: bearer
-      description: Secret `ZAPP_INTEGRATION_API_KEY` do projeto Supabase do Zapp (contrato antigo) ou, no header `x-zapp-key`, uma chave `zk_live_` por sistema.
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
-  schemas:
-    SendTextRequest:
-      type: object
-      required: [number, text]
-      properties:
-        number:
-          type: string
-          description: Telefone com 10 a 15 digitos (E.164 sem `+`) ou JID de grupo `<digitos>@g.us`.
-          examples: ['5511999999999', '120363021234567890@g.us']
-        text:
-          type: string
-          maxLength: 4096
-<<<<<<< HEAD
-          description: Texto da mensagem. Vazio ou acima do limite vira `provider_rejected`.
-        instance:
-          type: string
-          description: Conexao desejada. Ausente usa a primeira conexao `connected`.
-        client_message_id:
-          type: string
-          description: 'Chave de idempotencia do chamador. Repetir a mesma chave em 10 minutos devolve o mesmo `message_id` com `idempotent: true`, sem reenviar no WhatsApp.'
-=======
-          description: Texto da mensagem. Vazio ou acima do limite vira `invalid_body`.
-        instance:
-          type: string
-          description: Conexao desejada. Ausente usa a conexao do cliente, senao a primeira `connected`.
-        client_message_id:
-          type: string
-          description: Id do chamador (uuid). Tambem serve como chave de idempotencia quando nao ha `Idempotency-Key`.
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
-        correlation:
-          type: string
-          description: Liga a mensagem ao evento de origem.
-        expires_at:
-          type: string
-          format: date-time
-          description: Vencimento da entrega. Alerta vencido nao se entrega.
-    SendMediaRequest:
-      type: object
-<<<<<<< HEAD
-      required: [number, media, mimetype]
-=======
-      required: [number, media]
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
-      properties:
-        number:
-          type: string
-          description: Telefone (10 a 15 digitos) ou JID de grupo `<digitos>@g.us`.
-        media:
-          type: string
-<<<<<<< HEAD
-          description: Conteudo em base64, sem o prefixo `data:`.
-        mimetype:
-          type: string
-          pattern: '^image/'
-          description: Tipo da imagem. Fora de `image/*` vira `media_invalid`.
-=======
-          description: Imagem em base64 puro (exige `mimetype`), em data URI `data:image/png;base64,...` ou URL `https://` ja publicada.
-        mimetype:
-          type: string
-          pattern: '^image/(jpeg|png|webp)$'
-          description: Obrigatorio quando `media` e base64 puro. Aceita apenas jpeg, png e webp (mesmo limite do bucket `whatsapp-media`).
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
-        caption:
-          type: string
-          maxLength: 1024
-        instance:
-          type: string
-        client_message_id:
-          type: string
-<<<<<<< HEAD
-          description: 'Chave de idempotencia do chamador. Repetir a mesma chave em 10 minutos devolve o mesmo `message_id` com `idempotent: true`, sem reenviar no WhatsApp. A chave de `send-media` nao colide com a de `send-text`.'
-=======
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
-        correlation:
-          type: string
-        expires_at:
-          type: string
-          format: date-time
-    Accepted:
-      type: object
-<<<<<<< HEAD
-      required: [message_id, status, idempotent]
-      properties:
-        message_id:
-          type: string
-          description: Id da mensagem no provedor. Vazio quando o provedor nao devolve id.
-=======
-      required: [message_id, request_id, status, idempotent]
-      properties:
-        message_id:
-          type: string
-          description: Id da mensagem na fila do Zapp (aparece no historico do inbox).
-        request_id:
-          type: string
-          description: Id do pedido no ledger `integration_message_requests`.
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
-        status:
-          type: string
-          const: queued
-        idempotent:
-          type: boolean
-<<<<<<< HEAD
-          description: '`false` no primeiro envio; `true` quando a chave ja foi usada dentro da janela e a mensagem NAO foi reenviada.'
-    Health:
-      type: object
-      required: [connection, pending, provider]
-=======
-          description: '`true` quando a `Idempotency-Key` ja tinha sido processada e nada foi enfileirado de novo.'
-        dispatched:
-          type: boolean
-          description: '`true` quando o worker entregou a mensagem no mesmo request. `false` deixa a mensagem na fila para o reenvio automatico.'
-    Health:
-      type: object
-      required: [connection, pending, provider, send_enabled]
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
-      properties:
-        connection:
-          type: string
-          enum: [connected, paused, connecting, disconnected]
-        pending:
-          type: integer
-<<<<<<< HEAD
-          description: Fila pendente. Sempre `0` nesta versao.
-        provider:
-          type: string
-          const: evolution
-=======
-          description: Mensagens aceitas e ainda nao confirmadas pelo provedor (`messages.status = sending`).
-        provider:
-          type: string
-          const: evolution
-        send_enabled:
-          type: boolean
-          description: '`false` quando `INTEGRATION_SEND_ENABLED=false` (kill switch ligado).'
-    GroupList:
-      type: object
-      required: [groups, count]
-      properties:
-        groups:
-          type: array
-          items:
-            type: object
-            required: [id, name, group_id]
-            properties:
-              id:
-                type: string
-                description: Id interno do grupo no Zapp.
-              name:
-                type: string
-                description: Nome usado em `group_keys`.
-              group_id:
-                type: string
-                description: JID do WhatsApp (`<digitos>@g.us`) usado em `group_jids`.
-        count:
-          type: integer
-    ProjectSendRequest:
-      type: object
-      required: [project, text]
-      properties:
-        action:
-          type: string
-          enum: [send, list, sync_collaborators, upsert_group]
-          default: send
-          description: '`send` envia; `list` lista grupos; `sync_collaborators`/`upsert_group` respondem 501 (cadastro e do DP e do Zapp).'
-        project:
-          type: string
-          description: Slug da integracao (igual ao cliente da chave). Outro valor responde 403 `project_not_allowed`.
-          examples: [departamento_pessoal, promo_supply, loggi, lalamove, singu, brindes]
-        audience:
-          type: string
-          enum: [collaborator, group]
-          default: collaborator
-          description: '`collaborator` usa `recipients[]`; `group` usa `group_keys[]` e/ou `group_jids[]`.'
-        text:
-          type: string
-          maxLength: 4096
-          description: Texto da mensagem. Obrigatorio quando nao ha `media`.
-        media:
-          type: object
-          description: Anexo ja publicado (nao aceita base64 aqui).
-          properties:
-            url:
-              type: string
-              format: uri
-              pattern: '^https://'
-              description: URL https do arquivo. Outro esquema responde `media_invalid`.
-            mimetype:
-              type: string
-              description: Tipo do arquivo; define `image`, `video`, `audio` ou `document` na fila.
-            fileName:
-              type: string
-        recipients:
-          type: array
-          maxItems: 50
-          description: Audiencia `collaborator`. `phone` tem prioridade; `email` e resolvido para o telefone cadastrado no Zapp.
-          items:
-            type: object
-            properties:
-              phone:
-                type: string
-                description: Telefone com 10 a 15 digitos.
-              email:
-                type: string
-                format: email
-        group_keys:
-          type: array
-          maxItems: 50
-          description: Audiencia `group` - nome exato do grupo no Zapp (ver `GET /external-send-message`).
-          items:
-            type: string
-        group_jids:
-          type: array
-          maxItems: 50
-          description: Audiencia `group` - JID do WhatsApp (`<digitos>@g.us`).
-          items:
-            type: string
-        request_id:
-          type: string
-          maxLength: 120
-          description: Id do lote. Retry com o mesmo `request_id` devolve `duplicate` em vez de reenviar.
-        dry_run:
-          type: boolean
-          default: false
-          description: Valida e resolve os destinatarios sem enfileirar nem despachar.
-        expires_at:
-          type: string
-          format: date-time
-          description: Lote vencido nao e enviado (`expired`).
-    ProjectSendResponse:
-      type: object
-      required: [ok, request_id, project, audience, delivered, failed, duplicate, results]
-      properties:
-        ok:
-          type: boolean
-          description: '`false` quando algum destinatario falhou.'
-        request_id:
-          type: string
-        project:
-          type: string
-        audience:
-          type: string
-          enum: [collaborator, group]
-        delivered:
-          type: integer
-          description: Destinatarios enfileirados (e despachados quando possivel) neste lote.
-        failed:
-          type: integer
-        duplicate:
-          type: integer
-          description: Destinatarios que ja tinham sido enviados com o mesmo `request_id`.
-        dry_run:
-          type: boolean
-        results:
-          type: array
-          items:
-            type: object
-            required: [ref, status]
-            properties:
-              ref:
-                type: string
-                description: Telefone, e-mail, nome do grupo ou JID como o chamador mandou.
-              status:
-                type: string
-                enum: [queued, duplicate, failed, dry_run]
-              message_id:
-                type: string
-                nullable: true
-              error_code:
-                type: string
-                description: Mesmo vocabulario de `Error.code`.
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
-    Error:
-      type: object
-      required: [error]
-      properties:
-        error:
-          type: object
-          required: [code, message]
-          properties:
-            code:
-              type: string
-              enum:
-                - invalid_number
-<<<<<<< HEAD
-                - instance_unavailable
-                - unauthorized
-=======
-                - invalid_body
-                - instance_unavailable
-                - unauthorized
-                - disabled
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
-                - media_invalid
-                - expired
-                - rate_limited
-                - provider_rejected
-<<<<<<< HEAD
-                - not_found
-=======
-                - idempotency_conflict
-                - recipient_suppressed
-                - message_group_not_found
-                - channel_not_allowed
-                - delivery_failed
-                - not_found
-                - project_not_allowed
-                - recipient_unresolved
-                - too_many_recipients
-                - action_not_implemented
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
-            message:
-              type: string
-              description: Texto fixo do contrato. Nunca carrega corpo do provedor nem destinatario.

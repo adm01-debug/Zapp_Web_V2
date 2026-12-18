@@ -8,7 +8,6 @@ import { useUserRole } from '@/hooks/system/useUserRole';
 import { escapeOrFilterValue } from '@/lib/postgrestFilters';
 import { corDaEtiqueta } from '@/lib/tagColor';
 import { escapeLikeWildcards } from '@/lib/emailThreadQuery';
-import { getTagColor } from '@/lib/tag-colors';
 import { subDays, subMonths, startOfDay } from 'date-fns';
 
 export interface SearchResult {
@@ -160,7 +159,6 @@ export function useGlobalSearchData(open: boolean) {
         if (data) {
           const tagSet = new Set<string>();
           data.forEach(c => (c.tags || []).forEach((t: string) => tagSet.add(t)));
-          setAllTags([...tagSet].sort((a, b) => a.localeCompare(b)).map(name => ({ id: name, name, color: getTagColor(name) })));
           setAllTags([...tagSet].sort((a, b) => a.localeCompare(b)).map(name => ({ id: name, name, color: corDaEtiqueta(name) })));
         }
       });

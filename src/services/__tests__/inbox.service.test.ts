@@ -72,8 +72,8 @@ describe('fetchInboxFilterTags — leitura da camada de serviços', () => {
       { id: 'Comum', name: 'Comum', color: corDaEtiqueta('Comum') },
       { id: 'Raro', name: 'Raro', color: corDaEtiqueta('Raro') },
 =======
-      { id: 'Comum', name: 'Comum', color: getTagColor('Comum') },
-      { id: 'Raro', name: 'Raro', color: getTagColor('Raro') },
+      { id: 'Comum', name: 'Comum', color: corDaEtiqueta('Comum') },
+      { id: 'Raro', name: 'Raro', color: corDaEtiqueta('Raro') },
 >>>>>>> origin/copilot/chore-resgate-integracoes-261217
     ]);
   });

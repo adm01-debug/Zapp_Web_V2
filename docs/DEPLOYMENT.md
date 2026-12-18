@@ -211,23 +211,11 @@ EVOLUTION_API_URL=https://evolution-go-rxj2.srv1481814.hstgr.cloud
 EVOLUTION_API_KEY=xxx
 EVOLUTION_INSTANCE_TOKEN=xxx
 
-<<<<<<< HEAD
 # API de mensageria para os sistemas internos da Promo (edge integration-messages).
 # Contrato publicado em docs/integracoes/zapp-messaging-api.yaml. O sistema
 # consumidor guarda a MESMA chave como ZAPP_API_KEY e aponta ZAPP_API_URL para
 # esta edge (ex.: Lalamove V2 `_shared/channels/zapp.ts`).
 ZAPP_INTEGRATION_API_KEY=xxx
-=======
-# API de mensageria do Zapp (edge integration-messages). Contrato publicado
-# em docs/integracoes/zapp-messaging-api.yaml. O sistema consumidor guarda a
-# MESMA chave como ZAPP_API_KEY e aponta ZAPP_API_URL para esta edge (ex.:
-# Lalamove V2 `_shared/channels/zapp.ts`).
-ZAPP_INTEGRATION_API_KEY=xxx
-# Deriva as chaves por cliente (zk_live_) da tabela integration_clients.
-INTEGRATION_KEY_PEPPER=xxx
-INTEGRATION_LEGACY_CLIENT_SLUG=legacy-bearer
-INTEGRATION_SEND_ENABLED=true
->>>>>>> origin/copilot/chore-resgate-integracoes-261217
 
 # Porta de recado de maquina (edge zapp-notify, contrato zapp-notify@v1). Quem
 # chama manda `x-zapp-notify-secret`; sem este segredo a edge recusa toda
