@@ -271,8 +271,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-sync-actions.ts",
-      "bytes": 18466,
-      "sha256": "2d659a0e33de829597953df6f7051fa85f3eaa439d1a743b6f7e77294987614d"
+      "bytes": 18780,
+      "sha256": "0332f3a50bc54f2a9362f60220200b50493907baade4637f1e4fec6fefd91561"
     },
     {
       "path": "supabase/functions/_shared/evolution-types.ts",
@@ -2461,7 +2461,7 @@
       "name": "evolution-api",
       "entrypoint": "supabase/functions/evolution-api/index.ts",
       "verify_jwt": true,
-      "source_sha256": "d9c916e8f0251a7ca351d9acdf595ad0fab62b7f24d41e37a4050b246a70c843",
+      "source_sha256": "2aefdb76eddb0b215bc35668c3672c9fec57b0db7417dad204c9efe71253b17d",
       "source_files": [
         "supabase/functions/_shared/connection-audit.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -2493,7 +2493,7 @@
       "name": "evolution-sync",
       "entrypoint": "supabase/functions/evolution-sync/index.ts",
       "verify_jwt": true,
-      "source_sha256": "13483331674104b806dc15e202b85939f6c4ada0fbee7b3c97132a5013511f55",
+      "source_sha256": "04edbd98e95008d75cdb161e8cb18665baac3323cb2c36b2e0380136a5975468",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/evolution-go-routes.ts",
@@ -3603,5 +3603,5 @@
       ]
     }
   ],
-  "manifest_sha256": "848ddd15c6f69d7ec4ea973b94ff52b0a76a10f0ffe375172c8dfd333554a122"
+  "manifest_sha256": "9132121e5d8706ace6d7185fa6f45a51fdafaa61f7b688b118b29c6ac1db8eb6"
 }

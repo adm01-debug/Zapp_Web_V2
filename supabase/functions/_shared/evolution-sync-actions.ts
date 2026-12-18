@@ -228,6 +228,8 @@ export async function syncAllMessages(
 export async function setupWebhook(
   evolutionApiUrl: string, evolutionApiKey: string,
   instanceName: string, supabaseUrl: string, webhookUrlOverride: string | undefined, corsHeaders: Record<string, string>,
+  // E20: token da conexão — a GO identifica a instância pela credencial, não
+  // pela URL. Sem ele o webhook é registrado na instância da credencial global.
   instanceToken?: string | null,
 ): Promise<Response> {
   const webhookUrl = webhookUrlOverride || `${supabaseUrl}/functions/v1/evolution-webhook`;
@@ -309,6 +311,8 @@ export async function fullSync(
     const webhookResponse = await evoFetch(evolutionApiUrl, evolutionApiKey,
       `/webhook/set/${instanceName}`,
       { enabled: true, url: webhookUrl, webhookByEvents: true, webhookBase64: false, events: WEBHOOK_EVENTS },
+      // E20: token da conexão na rota de instância — mesmo motivo do
+      // `setupWebhook`; sem ele o registro vai para a instância errada.
       (u, o) => fetch(u, o), undefined, undefined, instanceToken ?? undefined);
     results.webhook = { success: webhookResponse.ok, url: webhookUrl };
   } catch (e) { results.webhook = { success: false, error: String(e) }; }
