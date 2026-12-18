@@ -125,6 +125,8 @@ describe('TalkXRecipientRowActions', () => {
       expect(dispatchSpy).toHaveBeenCalledWith(
         expect.objectContaining({
           type: 'open-contact-chat',
+          // O rascunho viaja pelo modulo `rascunhoExterno`, nao pelo detail:
+          // o evento carrega so o contato.
           detail: { contactId: 'ct1' },
         }),
       );
