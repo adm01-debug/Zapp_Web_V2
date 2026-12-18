@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a07403f715135c585f8c688e5b85ef1bfb736811",
+  "commit": "9d419690a932dae0cabdb95d3b5ecba1877c2275",
   "branch": "main",
-  "data_commit": "2026-12-18T05:32:00Z",
+  "data_commit": "2026-12-18T06:10:44Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "9d419690",
+    "data": "2026-12-18",
+    "assunto": "chore(docs): fecha X050, X052, X053, X054 e X082 (já entregues) (#3863)"
+   },
    {
     "sha": "a07403f7",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "ad733cfb",
     "data": "2026-12-15",
     "assunto": "feat(link): deeplink para conversa do colaborador abre a conversa certa (#4109)"
-   },
-   {
-    "sha": "01000e42",
-    "data": "2026-12-15",
-    "assunto": "fix(infra): deploy de escopo publica só a função pedida (#4155)"
    }
   ],
-  "arquivos_mudados_7d": 1093,
+  "arquivos_mudados_7d": 1072,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
