@@ -1,11 +1,12 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { ChevronLeft, Download, ExternalLink, FileBarChart2, FileText, Lightbulb } from 'lucide-react';
+import { ChevronLeft, Download, ExternalLink, FileBarChart2, FileText, Lightbulb, Mail } from 'lucide-react';
 
 import { fromTable, supabase } from '@/lib/supabaseHelpers';
 import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';
 import { useDownloadPermission } from '@/hooks/system/useDownloadPermission';
+import { useTalkXReportEmail } from '@/hooks/integrations/useTalkXReportEmail';
 import { downloadFileWithPermission } from '@/lib/downloadFile';
 import { buildTalkXCampaignCsvBlob } from '@/lib/talkxCsv';
 import { buildTalkXCampaignPdfBlob } from '@/lib/talkxReportPdf';
@@ -117,6 +118,7 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
   const [pdfLoading, setPdfLoading] = useState(false);
   const [segmentId, setSegmentId] = useState<string | null>(null);
   const { canDownload } = useDownloadPermission();
+  const { enviar: enviarRelatorioPorEmail, isSending: emailSending } = useTalkXReportEmail();
 
   // X058: contagens por segmento da fila desta campanha. O seletor do funil só tem
   // sentido se trocar os números: com um segmento escolhido, Enviadas/Entregues/
@@ -329,6 +331,16 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
               >
                 <FileText className="w-4 h-4" />
                 {pdfLoading ? 'PDF…' : 'PDF'}
+              </button>
+              <button
+                type="button"
+                onClick={() => { void enviarRelatorioPorEmail(campaign.id); }}
+                disabled={emailSending}
+                title="Envia o relatório consolidado por e-mail para quem criou a campanha"
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50 disabled:opacity-50"
+              >
+                <Mail className="w-4 h-4" />
+                {emailSending ? 'Enviando…' : 'Enviar por e-mail'}
               </button>
             </>
           )}
