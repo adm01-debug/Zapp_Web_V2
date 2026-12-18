@@ -178,3 +178,4 @@ describe.skip('E53 — exportar lista de supressão (desligado pela ZAPP-07)', (
     expect(linhas[0].origem).toBe('Opt-out solicitado');
   });
 
+});
