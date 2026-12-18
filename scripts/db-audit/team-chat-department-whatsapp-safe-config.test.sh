@@ -113,10 +113,10 @@ done
 
 # ── estado ANTERIOR, fiel ao canonico ───────────────────────────────────────────────────────
 # Papeis sao globais do cluster: criados UMA vez (antes do schema, que vai em cada base).
-psql_db postgres 'CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS;' >/dev/null
+psql_db postgres 'DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $n$anon$n$) THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$; DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $n$authenticated$n$) THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$; DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $n$service_role$n$) THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$; ALTER ROLE service_role BYPASSRLS;' >/dev/null
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
   AS $$ SELECT coalesce(
        nullif(current_setting('request.jwt.claim.sub', true), ''),

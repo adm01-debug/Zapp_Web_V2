@@ -117,10 +117,11 @@ done
 (( ready_checks >= 2 )) || fail 'PostgreSQL descartavel nao ficou pronto de forma estavel'
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE SCHEMA auth;
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+CREATE SCHEMA IF NOT EXISTS auth;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
+ALTER ROLE service_role BYPASSRLS;
 GRANT USAGE ON SCHEMA public, auth TO anon, authenticated, service_role;
 -- Supabase resolve auth.uid() pela search_path da sessão; o harness precisa do mesmo.
 SET search_path = public, auth;
