@@ -31,6 +31,8 @@ export const VARIABLES = [
 export const MORE_VARIABLES = [
   { key: '{{nome_completo}}', label: 'Nome Completo', desc: 'Insere o nome completo do contato' },
   { key: '{{apelido}}', label: 'Apelido', desc: 'Usa apelido se disponível, senão primeiro nome' },
+  { key: '{{telefone}}', label: 'Telefone', desc: 'Telefone do contato como está no cadastro' },
+  { key: '{{data}}', label: 'Data', desc: 'Data do envio em dd/mm/aaaa (igual a Data atual)' },
 ];
 
 /**
