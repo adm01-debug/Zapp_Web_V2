@@ -273,9 +273,6 @@ export function useAddDepartmentMember(departmentId: string) {
       const result = (data ?? null) as { ok?: boolean; error?: string } | null;
       if (!result?.ok) throw new Error(result?.error ?? 'add_department_member_failed');
     },
-    onError: (e: Error) => {
-      toast({ title: mensagemDoDepartamento(e.message), variant: 'destructive' });
-    },
     onError: avisarFalha,
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.departments.members() });
@@ -296,9 +293,6 @@ export function useRemoveDepartmentMember(departmentId: string) {
       if (error) throw error;
       const result = (data ?? null) as { ok?: boolean; error?: string } | null;
       if (!result?.ok) throw new Error(result?.error ?? 'remove_department_member_failed');
-    },
-    onError: (e: Error) => {
-      toast({ title: mensagemDoDepartamento(e.message), variant: 'destructive' });
     },
     onError: avisarFalha,
     onSuccess: () => {
