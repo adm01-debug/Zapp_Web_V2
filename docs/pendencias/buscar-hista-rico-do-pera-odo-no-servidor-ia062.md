@@ -1,6 +1,6 @@
 # IA-062 — Buscar histórico do período no servidor
 
-- **Estado**: ENTREGUE (verificado no código em 13/12/2026)
+- **Estado**: PARCIAL (revisto em 10/12/2026)
   - A edge `ai-conversation-analysis` busca no banco as mensagens do contato no período (cliente do usuário, RLS), em páginas de 100 até 200, sem apagadas, com os tetos de contexto (5000 por mensagem, 120000 no total, descartando as mais antigas) e CPF/CNPJ/cartão mascarados (`loadPeriodMessages` em `_shared/ai-conversation-pipeline.ts`).
   - O front, com período em dias (Hoje…90 dias) e contato, manda só `periodDays` + `periodStart` (meia-noite local, mesmo corte da tela); o botão não trava mais em "mínimo de 5" pelo que está carregado. Menos de 5 no período → 422 com mensagem em PT-BR.
   - Fora: "Qualquer data", "Última interação" e "Personalizado" continuam usando as mensagens carregadas na tela (o servidor não resolve esses recortes). Sem ensaio real em produção nesta entrega.
@@ -18,9 +18,8 @@ Buscar histórico do período no servidor.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Mensagens do período resolvidas no servidor com paginação
 - **Existe hoje** (evidência da auditoria): AIConversationAssistant filtra o array já carregado no chat; schema recebe mensagens do cliente (_shared/schemas.ts:121)
-- **Falta**: nada — refutado com evidência em main (confirmado de novo em 12/12/2026).
-- **Nota**: PR #3493 mergeada (`676f3154bfdd`, `merged=true`), commit ancestral de `origin/main`.
-- **Verificação byte-a-byte**: feita em 12/12/2026 — PR/commit conferidos via `gh api` (`merged=true`) e `git merge-base --is-ancestor` contra `origin/main`.
+- **Falta**: (revisto 10/12/2026) As duas primeiras lentes resistiram (depois de corrigir um falso negativo por clone shallow): PR #3493 merged_at=2026-12-01T06:17:13Z, base=main, merge_commit 676f3154bf... — `git merge-base --is-ancestor` confirma SIM contra origin/main (HEAD atual dee4d1fe92, após `git fetch…
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
 
@@ -42,10 +41,3 @@ Nenhuma registrada.
 
 - Mensagens do período resolvidas no servidor com paginação
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
-
-## Fechamento (13/12/2026)
-
-Confirmado no código atual: `_shared/ai-conversation-pipeline.ts:82-89` (`resolvePeriodSince`,
-marcado IA-062) e `loadPeriodMessages` paginado por RLS; `ai-conversation-analysis/index.ts:49`
-usa o recorte do servidor; `AIConversationAssistant.tsx:123` envia só `periodStart`/`periodDays`.
-Nada pendente neste item.
