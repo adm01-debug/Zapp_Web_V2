@@ -263,7 +263,8 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
           currentUserId={s.profile?.id ?? ''}
           isRenamePending={s.renameConvMutation.isPending} isLeavePending={s.leaveMutation.isPending}
           isRoleChangePending={s.setMemberRoleMutation.isPending}
-          isArchivePending={s.archiveConvMutation.isPending}
+          isArchived={Boolean((conversation as { archived_at?: string | null }).archived_at)}
+          isArchivePending={s.archiveConvMutation.isPending || s.unarchiveConvMutation.isPending}
           onRename={name => s.renameConvMutation.mutate({ conversationId: conversation.id, name })}
           onRemoveMember={profileId => s.removeMemberMutation.mutate({ conversationId: conversation.id, profileId })}
           onChangeMemberRole={(profileId, role) => s.setMemberRoleMutation.mutate({ conversationId: conversation.id, profileId, role })}
@@ -272,7 +273,8 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
           })}
           onArchive={() => s.archiveConvMutation.mutate({ conversationId: conversation.id }, {
             onSuccess: () => { s.setShowGroupManagement(false); onBack(); },
-          })} />
+          })}
+          onUnarchive={() => s.unarchiveConvMutation.mutate({ conversationId: conversation.id })} />
       )}
 
       {s.showTransferDialog && s.profile && (

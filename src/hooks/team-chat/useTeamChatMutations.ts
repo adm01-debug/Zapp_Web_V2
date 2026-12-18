@@ -458,3 +458,26 @@ export function useArchiveConversation() {
     },
   });
 }
+
+/**
+ * ZAPP-03 — desfaz o arquivamento do grupo. O grupo volta para a lista de todos
+ * os membros, com o mesmo histórico (nada foi apagado no caminho de ida).
+ */
+export function useUnarchiveConversation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ conversationId }: { conversationId: string }) => {
+      // `as never`: o types.ts gerado só conhece a RPC depois que a migration
+      // for aplicada (mesmo padrão de useContactConsentHistory.ts:46).
+      const { error } = await supabase.rpc('unarchive_team_conversation' as never, {
+        p_conversation_id: conversationId,
+      } as never);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
+      toast({ title: 'Grupo desarquivado' });
+    },
+    onError: () => { toast({ title: 'Erro ao desarquivar grupo', variant: 'destructive' }); },
+  });
+}
