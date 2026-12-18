@@ -1,6 +1,6 @@
 # T2 — 13/15px, 9px, baseline 24/09, guard de família/peso
 
-- **Estado**: PARCIAL (baseline tirada em 13/12/2026; falta decisão de escala do dono)
+- **Estado**: PARCIAL — piso de 12px travado no guard em 18/12/2026; migração visual dos 9/13/15px segue decisão do dono
 - **Prioridade**: P3
 - **Anexo**: 06 · **Seção**: 3.9 Correção de layout (30) e tipografia (100)
 
@@ -50,3 +50,14 @@ Nenhuma registrada.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3942 --> - **Estado**: PARCIAL
+
+## Verificação — 14/12/2026
+
+- **7px/8px**: 0 usos (nenhum `text-[7px]` nem `text-[8px]` no relatório do medidor).
+- **9px**: caiu de 103 (baseline de 22/09, `docs/tipografia/baseline-2026-09-22-pos.json`) para 78.
+- **Baseline**: `docs/tipografia/baseline-2026-12-13.json` gerado pelo próprio medidor
+  (`node scripts/qa/medir-tipografia.cjs --json docs/tipografia/baseline-2026-12-13.json`).
+- **Guarda de família/peso**: `cssFontFamilyLiteral` 0, `pesoOrfao` 0, `tsxFontFamilyLiteral` 1 (teto 1) -
+  as três medidas existem no `--check`.
+- **O 9px que sobra** não fica sem guarda: é contado em `abaixoPiso` (T90; teto 242 no budget regenerado em 18/12/2026) e a troca por
+  `text-3xs` continua nas fichas T3/T33/T34/T39/T88, porque muda a altura de linha.
