@@ -43,7 +43,7 @@ done
 [[ "$pronto" == true ]] || fail "postgres nao subiu"
 
 # Stubs dos objetos que o schema real ja traz (a migration so depende deles).
-psql_sql "create role authenticated; create role anon; create role service_role;
+psql_sql "DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = \$n\$authenticated\$n\$) THEN create role authenticated; END IF; END \$zap\$; DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = \$n\$anon\$n\$) THEN create role anon; END IF; END \$zap\$; DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = \$n\$service_role\$n\$) THEN create role service_role; END IF; END \$zap\$;
           create table public.warroom_alerts (
             id uuid primary key default gen_random_uuid(),
             alert_type text not null default 'warning',
