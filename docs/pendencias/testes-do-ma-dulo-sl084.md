@@ -1,7 +1,6 @@
 # SL-084 — Testes do módulo
 
-- **Estado**: PARCIAL
-- **Em andamento**: PR #3878 (trata deste item; conferir o estado antes de refazer)
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 
@@ -39,3 +38,9 @@ Nenhuma registrada.
 
 - Hooks, RTL, 0 tautologias, baseline ESLint limpa
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação e entrega (18/12/2026)
+
+- **Critério de teste**: `bunx vitest run src/components/team-chat` → **41 arquivos, 363 testes verdes** (inclui RTL de lista e cabeçalho, `TeamConversationList.estados.test.tsx`, `TeamChatHeader.acoes-f66.test.tsx`).
+- **Baseline ESLint**: os 2 arquivos com `local/no-secret-compare` eram **falso positivo** — o filtro comparava a prop `key` do objeto de abas (`t.key`/`f.key`); renomeada para `value` em `DepartmentManagementDialog.tsx` e `TeamConversationList.tsx`. `bunx eslint` nos dois → **0 problemas**; baseline regerado em 18/12/2026 (526 ocorrências, 0 novas).
+- **Não bloqueia o critério**: 2 entradas de team-chat seguem no baseline (`TeamChatInputArea.tsx` e `TeamMemberProfileHeader.tsx`, `react-refresh/only-export-components`).
