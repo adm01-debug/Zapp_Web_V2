@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e2dcb67abbc79415a748e53629157eeeb01e17a1",
+  "commit": "5f5238baf141db1081fd823ee35249ae0ea91c99",
   "branch": "main",
-  "data_commit": "2026-12-18T01:33:59Z",
+  "data_commit": "2026-12-18T03:16:44Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5f5238ba",
+    "data": "2026-12-18",
+    "assunto": "docs(pendencias): sincroniza o estado de 124 entradas do índice com os cards (#4245)"
+   },
    {
     "sha": "e2dcb67a",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "135f86d3",
     "data": "2026-12-15",
     "assunto": "feat(ia-tools): comparar duas geracoes no historico de IA (IA-069) (#4106)"
-   },
-   {
-    "sha": "8362b7af",
-    "data": "2026-12-15",
-    "assunto": "feat(copilot): liga script de 1ª resposta e follow-up do RADAR (CV-094/095/096) (#3962)"
    }
   ],
-  "arquivos_mudados_7d": 1105,
+  "arquivos_mudados_7d": 1097,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 883
+    "mudancas": 882
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 535
+    "mudancas": 533
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 231
+    "mudancas": 223
    },
    {
     "pasta": "src/hooks/integrations",

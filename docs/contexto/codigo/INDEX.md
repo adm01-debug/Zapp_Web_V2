@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e2dcb67abbc79415a748e53629157eeeb01e17a1` (2026-12-18T01:33:59Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5f5238baf141db1081fd823ee35249ae0ea91c99` (2026-12-18T03:16:44Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -442,7 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104149 nós · 178182 arestas · 9317 comunidades · grafo do commit `e2dcb67a`
+- 104149 nós · 178182 arestas · 9317 comunidades · grafo do commit `5f5238ba`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), cn (1389), react (1258), lucide-react (1241), TalkXSuppression.tsx (1170), vitest (876), ContactDetailPanel.tsx (550), ref_node_assert (525), ref_node_fs (438), e2e-isolated-runtime.unit.mjs (412), errorResponse (410), framer-motion (383)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-18 `5f5238ba` docs(pendencias): sincroniza o estado de 124 entradas do índice com os cards (#4245)
 - 2026-12-18 `e2dcb67a` feat(contatos): renomear, atualizar e padrão nos filtros salvos (CT-018) (#3859)
 - 2026-12-18 `57bb130b` feat(design): dicas uniformes e legenda do ponto azul (Z03) (#3855)
 - 2026-12-18 `a0e99854` docs(ledger): registra aplicação em produção das 7 migrations do drift (#3839)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `e15b81e2` chore(db): renumera a malha de eventos acima das versões já aplicadas (#4178)
 - 2026-12-16 `16a818c8` feat(motor-tarefas): instala e agenda o motor de tarefas no banco (#4175)
 - 2026-12-16 `51364d39` fix(team-chat): logar CHANNEL_ERROR e revalidar na re-inscricao (F88/TC-81) (#4004)
-- 2026-12-16 `68b456f9` docs(ledger): corrige o C16 sobre o MetricComponents estar consumido (#3998)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

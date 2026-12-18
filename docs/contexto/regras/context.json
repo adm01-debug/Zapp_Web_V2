@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e2dcb67abbc79415a748e53629157eeeb01e17a1",
+  "sha": "5f5238baf141db1081fd823ee35249ae0ea91c99",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 02:42 UTC",
+  "generated_at": "2026-12-18 05:05 UTC",
   "files_total": 15373,
   "code_files": 8836,
   "code_lines": 1345747
@@ -484908,10 +484908,19 @@
   }
  },
  "git": {
-  "sha": "e2dcb67abbc79415a748e53629157eeeb01e17a1",
+  "sha": "5f5238baf141db1081fd823ee35249ae0ea91c99",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "5f5238ba",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): sincroniza o estado de 124 entradas do índice com os cards (#4245)",
+    "files": [
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "e2dcb67a",
     "date": "2026-12-17",
@@ -485377,19 +485386,6 @@
      "scripts/automation.config.json",
      "scripts/db-audit/ct086-contact-trash.test.sh"
     ]
-   },
-   {
-    "sha": "584d8a8f",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(contatos): desliga o expurgo definitivo da lixeira de contatos (CT-086) (#4111)",
-    "files": [
-     "src/components/contacts/ContactsTrashDialog.tsx",
-     "src/components/contacts/__tests__/ContactsTrashDialog.semExpurgo.test.tsx",
-     "src/services/__tests__/contactTrash.service.test.ts",
-     "src/services/contactTrash.service.ts",
-     "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -485408,6 +485404,10 @@
    [
     "scripts/automation.config.json",
     3
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    2
    ],
    [
     "docs/integracoes/EVENTOS_INBOX.md",
@@ -485467,10 +485467,6 @@
    ],
    [
     "src/components/notifications/__tests__/ScreenProtectionToggle.dica.test.tsx",
-    1
-   ],
-   [
-    "src/components/onboarding/__tests__/defaultTourSteps.alvos.test.tsx",
     1
    ]
   ]
