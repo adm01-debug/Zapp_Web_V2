@@ -118,6 +118,8 @@ Os nomes abaixo já estão na forma canônica (minúsculo, com ponto) que o rote
 | Evento | Onde é tratado | Prova | Estado |
 |---|---|---|---|
 | `connection.update` | `evolution-webhook-handlers.ts:handleConnectionUpdate` | evolution-webhook-event-coverage.test.ts (toca o banco) | coberto (despacho) |
+| `status.instance` | `evolution-webhook-handlers.ts:handleConnectionUpdate` (L-44: nome legado do mesmo fato) | evolution-webhook-event-coverage.test.ts (toca o banco) | coberto (despacho) |
+| `logout.instance` | `evolution-webhook-handlers.ts:handleConnectionUpdate` (L-44: força `status=close`/`loggedOut`) | evolution-webhook-event-coverage.test.ts (toca o banco) | coberto (despacho) |
 | `qrcode.updated` | `evolution-webhook/index.ts` (inline: grava `qr_code`/status na conexão) | evolution-webhook-event-coverage.test.ts (toca o banco) | coberto (despacho) |
 | `messages.upsert` | `evolution-webhook-messages.ts`: `handleIncomingMessage` (`fromMe=false`) / `handleOutgoingWhatsAppMessage` (`fromMe=true`) | evolution-webhook-event-coverage.test.ts (toca o banco) | coberto (despacho) |
 | `send.message` | `evolution-webhook-msg-handlers.ts:handleSendMessage` | evolution-webhook-event-coverage.test.ts (toca o banco) | coberto (despacho) |

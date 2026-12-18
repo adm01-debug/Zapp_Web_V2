@@ -142,6 +142,14 @@ export const SEND_ACTIONS: ReadonlySet<string> = new Set([
   'mark-read',
   'mark-unread',
   'archive-chat',
+  // GO-10: fixar/silenciar a conversa no aparelho (só a Evolution GO atende;
+  // na v2 a edge responde notSupported). Mesmo escopo das de cima — o handler
+  // exige `chat`/`number`, então a autorização é a do contato da conversa
+  // (supabase/functions/evolution-api/index.ts:1578).
+  'pin-chat',
+  'unpin-chat',
+  'mute-chat',
+  'unmute-chat',
 ]);
 
 /**

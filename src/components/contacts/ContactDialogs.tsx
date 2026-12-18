@@ -199,7 +199,11 @@ export function ContactDialogs({
               Excluir contato
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Tem certeza que deseja excluir <strong>{deleteTarget?.name}</strong>? Esta ação não pode ser desfeita.
+              {/* CT-086: `delete_contact` é soft-delete auditado e `contacts_trash`/
+                  `restore_contacts` existem em produção — a exclusão é reversível. A frase
+                  "não pode ser desfeita" contradizia a própria tela de Lixeira. */}
+              Tem certeza que deseja excluir <strong>{deleteTarget?.name}</strong>? O contato vai para a
+              Lixeira e fica 30 dias disponível para restauração.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
