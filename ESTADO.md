@@ -124,8 +124,8 @@ partir do código e falha quando:
 | `sync-call-records` | D | `supabase/config.toml:97` |
 | `talkx-ai` | A | `src/hooks/talkx/useTalkxAi.ts:90` |
 | `talkx-data-jobs` | E | — sem chamador no repositório — |
-| `talkx-link` | A | `src/hooks/integrations/useTalkXLinks.ts:56` · `supabase/functions/talkx-send/index.ts:129` · `supabase/config.toml:82` |
-| `talkx-report` | E | — sem chamador no repositório — |
+| `talkx-link` | A | `src/hooks/integrations/useTalkXLinks.ts:56` · `supabase/functions/talkx-send/index.ts:128` · `supabase/config.toml:75` |
+| `talkx-report` | A | `src/hooks/integrations/useTalkXReportEmail.ts:66` |
 | `talkx-scheduler` | E | — sem chamador no repositório — |
 | `talkx-send` | A | `src/hooks/integrations/useTalkX.ts:563` · `src/hooks/integrations/useTalkX.ts:579` · `src/hooks/integrations/useTalkX.ts:588` · `src/hooks/integrations/useTalkX.ts:597` · `src/hooks/integrations/useTalkXTemplates.ts:353` · `supabase/functions/talkx-scheduler/index.ts:346` · `supabase/migrations/20261001391230_talkx_engine_tick.sql:60` |
 | `talkx-storage-purge` | E | — sem chamador no repositório — |
@@ -141,7 +141,7 @@ partir do código e falha quando:
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
 | `zapp-notify` | D | `supabase/config.toml:140` |
 
-## Órfãs (13) — GATE B
+## Órfãs (12) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -157,7 +157,6 @@ mantém a lista honesta.
 - `send-email`
 - `send-rate-limit-alert`
 - `talkx-data-jobs`
-- `talkx-report`
 - `talkx-scheduler`
 - `talkx-storage-purge`
 - `tarefas-api`

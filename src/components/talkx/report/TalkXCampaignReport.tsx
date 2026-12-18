@@ -1,8 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronLeft, ExternalLink, FileBarChart2, Lightbulb, Mail } from 'lucide-react';
-import { toast } from 'sonner';
-
 
 import { fromTable, supabase } from '@/lib/supabaseHelpers';
 import { useTalkXReportEmail } from '@/hooks/integrations/useTalkXReportEmail';
@@ -243,17 +241,9 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
   const handleMetric = useCallback((next: TalkXReportHeatmapMetric) => setHeatmapMetric(next), []);
 
   // A edge `talkx-report` estava implantada e sem chamador no front. Só o
-  // proprietário da campanha recebe por e-mail (a edge devolve 403 para os outros).
-  const { sendReport, sending: emailSending } = useTalkXReportEmail();
-  const handleEmailReport = useCallback(async () => {
-    if (emailSending) return;
-    const resultado = await sendReport(campaign.id);
-    if (resultado.ok) {
-      toast.success(resultado.to ? `Relatório enviado para ${resultado.to}` : 'Relatório enviado por e-mail');
-    } else {
-      toast.error(resultado.message ?? 'Não foi possível enviar o relatório por e-mail. Tente de novo.');
-    }
-  }, [campaign.id, sendReport, emailSending]);
+  // proprietário da campanha recebe por e-mail (a edge devolve 403 para os outros);
+  // o hook já mostra o sucesso ou a recusa em toast.
+  const { enviar: enviarRelatorioPorEmail, isSending: emailSending } = useTalkXReportEmail();
 
 
   // Audit ZAPP-23: os botoes CSV/PDF sairam. A lista de resultados nao pode ser
@@ -318,7 +308,7 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
           )}
           <button
             type="button"
-            onClick={() => { void handleEmailReport(); }}
+            onClick={() => { void enviarRelatorioPorEmail(campaign.id); }}
             disabled={emailSending}
             title="Envia este relatório por e-mail para quem criou a campanha"
             className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50 disabled:opacity-50"

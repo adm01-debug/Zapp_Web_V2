@@ -13,18 +13,14 @@ import { TalkXCampaignReport } from '../TalkXCampaignReport';
  * o caso vazio também é coberto.
  */
 
-const { sendReport, estado, toastSuccess, toastError } = vi.hoisted(() => ({
-  sendReport: vi.fn(),
-  estado: { sending: false, kpis: true as boolean },
-  toastSuccess: vi.fn(),
-  toastError: vi.fn(),
+const { enviar, estado } = vi.hoisted(() => ({
+  enviar: vi.fn(),
+  estado: { isSending: false, kpis: true as boolean },
 }));
 
 vi.mock('@/hooks/integrations/useTalkXReportEmail', () => ({
-  useTalkXReportEmail: () => ({ sendReport, sending: estado.sending }),
+  useTalkXReportEmail: () => ({ enviar, isSending: estado.isSending }),
 }));
-
-vi.mock('sonner', () => ({ toast: { success: toastSuccess, error: toastError } }));
 
 vi.mock('@/hooks/system/useDownloadPermission', () => ({
   useDownloadPermission: () => ({ canDownload: false, isLoading: false }),
@@ -117,45 +113,25 @@ function renderReport() {
 
 describe('TalkXCampaignReport — enviar relatório por e-mail (E81)', () => {
   beforeEach(() => {
-    sendReport.mockReset();
-    toastSuccess.mockReset();
-    toastError.mockReset();
-    estado.sending = false;
+    enviar.mockReset();
+    enviar.mockResolvedValue(true);
+    estado.isSending = false;
     estado.kpis = true;
   });
 
   it('clicar em E-mail manda o id desta campanha para a edge', async () => {
-    sendReport.mockResolvedValue({ ok: true, to: 'dono@exemplo.com' });
     renderReport();
     fireEvent.click(await screen.findByRole('button', { name: /E-mail/ }));
-    await waitFor(() => expect(sendReport).toHaveBeenCalledWith('camp-email-1'));
-  });
-
-  it('sucesso diz para qual e-mail foi', async () => {
-    sendReport.mockResolvedValue({ ok: true, to: 'dono@exemplo.com' });
-    renderReport();
-    fireEvent.click(await screen.findByRole('button', { name: /E-mail/ }));
-    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith('Relatório enviado para dono@exemplo.com'));
-    expect(toastError).not.toHaveBeenCalled();
-  });
-
-  it('erro mostra a frase da edge, não o texto cru do supabase-js', async () => {
-    sendReport.mockResolvedValue({ ok: false, message: 'Só quem criou a campanha pode receber o relatório por e-mail.' });
-    renderReport();
-    fireEvent.click(await screen.findByRole('button', { name: /E-mail/ }));
-    await waitFor(() =>
-      expect(toastError).toHaveBeenCalledWith('Só quem criou a campanha pode receber o relatório por e-mail.'),
-    );
-    expect(toastSuccess).not.toHaveBeenCalled();
+    await waitFor(() => expect(enviar).toHaveBeenCalledWith('camp-email-1'));
   });
 
   it('enquanto envia o botão fica desabilitado e avisa', async () => {
-    estado.sending = true;
+    estado.isSending = true;
     renderReport();
     const botao = await screen.findByRole('button', { name: /Enviando/ });
     expect(botao).toBeDisabled();
     fireEvent.click(botao);
-    expect(sendReport).not.toHaveBeenCalled();
+    expect(enviar).not.toHaveBeenCalled();
   });
 
   it('sem KPI (relatório vazio) ainda oferece o envio', async () => {

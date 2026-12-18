@@ -71,12 +71,10 @@ vi.mock('@/integrations/supabase/client', () => ({
         };
       }
       if (table === 'queue_members') {
-        // fetchMembers nao encadeia .eq(); o builder devolve um thenable direto.
-    return { select: vi.fn(() => Promise.resolve({ data: [], error: null })) };
+        return { select: vi.fn().mockResolvedValue({ data: [], error: null }) };
       }
       if (table === 'queue_goals') {
-        // fetchGoals usa select('*') direto (sem .order()).
-        return { select: vi.fn(() => Promise.resolve({ data: [], error: null })) };
+        return { select: vi.fn().mockResolvedValue({ data: [], error: null }) };
       }
       if (table === 'contacts') {
         return { select: vi.fn(() => contactsCountBuilder({ id: '' })) };
@@ -135,14 +133,13 @@ describe('QueuesView — ação "Editar" do card grava a fila (R2-QUE-006)', () 
 
     // O item "Editar" do menu de ações do card (antes: sem callback, nada abria).
     fireEvent.keyDown(abrirMenuDeAcoes(container), { key: 'ArrowDown' });
-    for (let k=0;k<5;k++){ await new Promise(r=>setTimeout(r,200)); console.log('Q',k, document.documentElement.innerHTML.length, document.querySelectorAll('body > div').length); }
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Editar' }));
 
     const campoNome = await screen.findByLabelText('Nome');
     expect(campoNome).toHaveValue('Suporte');
     expect(screen.getByLabelText('Descrição')).toHaveValue('Atendimento geral');
 
     fireEvent.change(campoNome, { target: { value: 'Suporte N2' } });
-    console.log('DIALOGS', document.querySelectorAll('[role=dialog],[role=alertdialog]').length, 'BOTAO', !!document.querySelector('button[type=submit]'), JSON.stringify([...document.querySelectorAll('button')].map(x=>x.textContent).filter(Boolean).slice(-4)));
     fireEvent.click(screen.getByRole('button', { name: 'Salvar Alterações' }));
 
     await waitFor(() =>
