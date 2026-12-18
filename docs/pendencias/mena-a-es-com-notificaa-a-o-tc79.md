@@ -105,11 +105,3 @@ O item está fechado também em produção.
 <!-- origem 3868 --> ## Reverificação 12/12/2026
 <!-- origem 3868 --> - Implementação aberta: PR #3846 (`feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47)`) — autocomplete de membros + `notify_team_mentions`. Ainda não mergeada (fila).
 <!-- origem 3868 --> - Continua **PARCIAL** até a #3846 entrar. Não reimplementar.
-
-<main perdedor> - **Estado**: IMPLEMENTADO
-<main perdedor> ## Reverificação 12/12/2026
-<main perdedor> - Implementação aberta: PR #3846 (`feat(team-chat): mencao avisa o mencionado (TC-79/F-86/F47)`) — autocomplete de membros + `notify_team_mentions`. Ainda não mergeada (fila).
-<main perdedor> - Continua **PARCIAL** até a #3846 entrar. Não reimplementar.
-- **Pendência de produção (regra 8)**: a migration **não foi aplicada** em produção. Enquanto o dono não
-  autorizar, o front grava `metadata.mentioned_profile_ids` e a chamada da RPC falha silenciosamente (logada),
-  sem quebrar o envio.
