@@ -6,6 +6,13 @@ import type { VoiceAgentPhase, VoiceAgentAction, UseVoiceAgentOptions, UseVoiceA
 import { processVoiceTranscript } from '../voice/processTranscript';
 import { playTtsAudio, type TtsPlayback } from '../voice/playTtsAudio';
 import { ehConsultaDeConversa, resolverConsultaDeConversa } from '../voice/consultaDeConversa';
+import {
+  descreverEscrita,
+  ehAcaoDeEscrita,
+  executarEscrita,
+  montarEscritaPendente,
+  type EscritaPendente,
+} from '../voice/acaoDeEscritaDeVoz';
 import { logVoiceCommand } from '../voice/logVoiceCommand';
 import { withRetry, friendlyErrorMessage } from '../voice/retry';
 import { VOICE_SESSION_LIMITS, voiceSessionEndMessage, type VoiceSessionEndReason } from '../voice/voiceSessionLimits';
@@ -44,6 +51,10 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
   const [partialTranscript, setPartialTranscript] = useState('');
   const [finalTranscript, setFinalTranscript] = useState('');
   const [agentResponse, setAgentResponse] = useState('');
+  // Escrita aguardando o "confirmar" do operador. Enquanto houver uma aqui,
+  // NADA foi gravado — é só a intenção entendida.
+  const [escritaPendente, setEscritaPendente] = useState<EscritaPendente | null>(null);
+  const [gravandoEscrita, setGravandoEscrita] = useState(false);
   const [error, setError] = useState('');
   /**
    * O áudio da resposta falhou? O operador precisa saber por que ficou sem som —
@@ -208,6 +219,25 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
         if (medida) resposta = medida;
       }
 
+      // Ação que GRAVA: aqui só vira pergunta. A gravação em si acontece no
+      // `confirmarEscrita`, disparado pelo botão — nunca por transcrição.
+      const fonteDeEscrita = (result.data as { write?: unknown } | undefined)?.write;
+      if (ehAcaoDeEscrita(fonteDeEscrita)) {
+        const montagem = montarEscritaPendente(
+          fonteDeEscrita,
+          typeof result.data?.query === 'string' ? result.data.query : '',
+        );
+        if (!isCurrent()) return;
+        if (montagem.ok) {
+          setEscritaPendente(montagem.pendente);
+          resposta = descreverEscrita(montagem.pendente);
+        } else {
+          // Sem conversa aberta ou sem destino entendido: diz o que faltou,
+          // em vez de gravar num contato errado.
+          resposta = montagem.motivo;
+        }
+      }
+
       setAgentResponse(resposta);
       safeSetPhase('speaking');
 
@@ -326,8 +356,14 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
       
       // Detect API key issues and give a user-friendly message
       if (tokenError) {
-        const errMsg = typeof tokenError === 'object' && tokenError !== null 
-          ? (tokenError as Record<string, unknown>).message || JSON.stringify(tokenError) 
+        // `tokenError` é o objeto de ERRO do `functions.invoke`, não um
+        // segredo: a comparação é `!== null`, para saber se dá para ler
+        // `.message`. A regra se prende ao nome da variável;
+        // `timingSafeStringEqual` aqui compararia um objeto de erro com null,
+        // o que não faz sentido.
+        // eslint-disable-next-line local/no-secret-compare -- ver acima
+        const errMsg = typeof tokenError === 'object' && tokenError !== null
+          ? (tokenError as Record<string, unknown>).message || JSON.stringify(tokenError)
           : String(tokenError);
         const isAuthError = String(errMsg).includes('401') || String(errMsg).toLowerCase().includes('invalid') || String(errMsg).toLowerCase().includes('api key');
         throw new Error(isAuthError 
@@ -447,7 +483,37 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
     setAgentResponse('');
     setError('');
     setTtsIssue('');
+    setEscritaPendente(null);
+    setGravandoEscrita(false);
   }, [scribe, clearAllTimers, safeSetPhase]);
+
+  /** Grava a escrita pendente. Só o botão chama isto — nunca a transcrição. */
+  const confirmarEscrita = useCallback(async () => {
+    const pendente = escritaPendente;
+    if (!pendente || gravandoEscrita) return;
+    setGravandoEscrita(true);
+    try {
+      const authToken = await resolveAuthToken();
+      const desfecho = await executarEscrita(pendente, { supabaseUrl, authToken });
+      if (!mountedRef.current) return;
+      setEscritaPendente(null);
+      setAgentResponse(desfecho.mensagem);
+    } catch {
+      if (mountedRef.current) {
+        // Falhou antes de chegar na edge (token): nada foi gravado.
+        setAgentResponse('Não consegui gravar: sessão sem credencial válida.');
+      }
+    } finally {
+      if (mountedRef.current) setGravandoEscrita(false);
+    }
+  }, [escritaPendente, gravandoEscrita, resolveAuthToken, supabaseUrl]);
+
+  /** Descarta a intenção sem gravar nada. */
+  const cancelarEscrita = useCallback(() => {
+    if (gravandoEscrita) return;
+    setEscritaPendente(null);
+    setAgentResponse('Cancelado. Nada foi gravado.');
+  }, [gravandoEscrita]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -475,5 +541,9 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
     stopSpeaking,
     replayResponse,
     reset,
+    escritaPendente,
+    gravandoEscrita,
+    confirmarEscrita,
+    cancelarEscrita,
   };
 }

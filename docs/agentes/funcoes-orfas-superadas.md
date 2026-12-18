@@ -95,7 +95,7 @@ dono por `docs/agentes/banco.md`):
 original de 10/12/2026: têm caller real via `fetch` direto ao REST (`ai-usage.ts`) ou indireção por variável
 (`talkx-ai/index.ts: TABELA_TRILHA`), que o grep literal `.from('<tabela>')` não captura.
 
-## Copiloto de voz — 2 das 10 ações seguem sem caller (de propósito)
+## Copiloto de voz — as 10 ações TÊM caller (nenhuma órfã)
 
 A edge `voice-copilot-action` implementa 10 leituras/escritas do sistema, com autorização própria e 3 arquivos
 de teste, e durante muito tempo **nenhuma** tinha chamador: o `voice-agent` classificava pergunta de dado como
@@ -113,15 +113,15 @@ para o shell onde o assistente vive) e `src/hooks/voice/consultaDeConversa.ts` r
 resposta aparecer e ser falada. Para essas duas o `voice-agent` deixa `data.consult` passar; as 6 de cima ficam
 retidas de propósito — já viraram frase medida no servidor.
 
-Restam **2 sem caller**, e é decisão de produto, não descuido:
+As **2 que escrevem** (`assign_conversation`, `create_note`) passam por **confirmação na tela** antes de gravar
+(`src/components/voice/VoiceWriteConfirm.tsx`): o `voice-agent` devolve `data.write` e o front monta a intenção
+(`src/hooks/voice/acaoDeEscritaDeVoz.ts`) — **nada é gravado** enquanto a confirmação está aberta; só o clique em
+"Confirmar" dispara a escrita. Durante a gravação os dois botões travam e o Esc não fecha, para o operador não
+achar que cancelou algo que já está indo. Era por isso que essas duas ficaram sem chamador: sem a confirmação,
+um erro de reconhecimento de fala reatribuiria o atendimento de alguém ou gravaria nota errada no contato.
 
-| Ação | Por que ainda não tem caller | O que falta |
-|---|---|---|
-| `assign_conversation` | **Escreve**: reatribui o contato para outro agente. Reatribuir conversa por palpite de transcrição é perda de atendimento | confirmação explícita na tela antes de gravar |
-| `create_note` | **Escreve** nota no contato — mesma razão | confirmação explícita na tela antes de gravar |
-
-Enquanto a confirmação não existir, elas ficam aqui: implementadas, testadas e intencionalmente sem chamador.
-Dar voz a elas sem confirmação seria deixar um erro de reconhecimento de fala mexer no atendimento de alguém.
+**Nenhuma das 10 está órfã.** Se uma voltar a ficar, a guarda
+`scripts/ci/docs-estado-registry-convention.unit.mjs` acusa (foi ela que pegou a saída da orfandade desta edge).
 
 ## Views sem caller — varredura de 10/12/2026
 
