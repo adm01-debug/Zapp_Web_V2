@@ -274,3 +274,13 @@ scripts/ci/workflow-contracts.unit.mjs scripts/ci/workflow-invariants.unit.mjs s
 comentários `<!-- origem NNNN -->` de proveniência.
 
 **Dependências / bots (não incorporar sem revisão de negócio):** #4131, #4193, #4241, #4239, #4240, #4000.
+
+### Observação — branch `claude/chore-resgate-consolidado-261218-1130` (PR #4264, aberta pelo coordenador)
+
+Verificada em 18/12/2026 sem tocá-la (branch alheia é somente leitura). Ela contém o merge da branch `copilot/resgate-unificado-261218` (`cfd2d39ad7f`) + `47b5d99f9f7` (renumera 5 colisões de versão e remove a duplicata do zapp18) + `ec216da9dff` (merge da main). Conferência byte a byte contra o HEAD desta PR:
+
+- As 5 migrations renomeadas por `47b5d99f9f7` têm **blob idêntico** no HEAD desta PR (`git rev-parse HEAD:<path>` = `git rev-parse 47b5d99f9f7:<path>`), apenas com outro sufixo de timestamp, sem colisão: `20261213150100_filaper_profile_id_aponta_para_profiles.sql`, `20261214120100_team_chat_membros_e_convite_rpc.sql`, `20261219150100_aud_zapp21_mensagem_chat_interno_soft_delete.sql`, `20261219160001_aud_zapp04_remove_purge_contacts.sql`, `20261219201000_aud_zapp16_base_de_conhecimento_arquivar_em_vez_de_excluir.sql`.
+- A duplicata `20261219200000_aud_zapp18_...` já não existe no HEAD (restou só `20261219200500_aud_zapp18_...`).
+- `git ls-tree HEAD supabase/migrations/ | cut -c1-14 | sort | uniq -d` = vazio (nenhuma colisão de versão no HEAD).
+- Apenas 6 arquivos de docs/script diferem por 1 linha (referências de nome do commit do coordenador); são parte da PR #4264 do coordenador, não perda de conteúdo desta branch.
+- Conclusão: nada do `47b5d99f9f7` falta nesta PR; a #4264 segue aberta pelo coordenador para a consolidação dele.
