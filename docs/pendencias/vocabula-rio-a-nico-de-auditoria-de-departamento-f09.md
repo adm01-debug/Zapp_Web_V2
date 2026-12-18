@@ -42,7 +42,7 @@ Nenhuma registrada.
 ## Verificação — 14/12/2026
 
 - **Vocabulário canônico entregue**: `supabase/migrations/20261007012808_department_invite_contract_audit_vocabulary.sql:59-70` define os 8 verbos (`invite_created`, `invite_revoked`, `invite_accepted`, `member_added`, `member_removed`, `whatsapp_updated`, `department_transferred`, `access_requested`).
-- **Código do convite fora de `details`**: a mesma migration grava `invite_created` sem o `code` (`:168`, `:238`); `20261214120000_team_chat_membros_e_convite_rpc.sql` grava `invite_revoked`, `member_added` e `member_removed` só com ids e nomes.
+- **Código do convite fora de `details`**: a mesma migration grava `invite_created` sem o `code` (`:168`, `:238`); `20261214120500_team_chat_membros_e_convite_rpc.sql` grava `invite_revoked`, `member_added` e `member_removed` só com ids e nomes.
 - **Frontend**: `src/hooks/team-chat/teamChatTypes.ts:37-62` lista o conjunto aceito pelo CHECK e `src/components/team-chat/department-management/DepartmentAuditView.tsx:10-31` rotula os 22 verbos — nenhuma ação aparece crua na tela.
 - **Produção**: a constraint ativa é a união compatível de 22 verbos, `NOT VALID`, da `20261030143745_team_chat_audit_actions_legacy_compat.sql` — nenhum verbo legado é rejeitado e nenhuma linha histórica se perde.
 - **Provado em Postgres descartável**: `scripts/db-audit/department-invite-contract-audit-vocabulary.test.sh` blocos B e E (todos PASS).
