@@ -1,5 +1,5 @@
-import { useState, useMemo, useEffect, useRef } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { subDays, subMonths } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
@@ -103,6 +103,46 @@ export function getProgressBgColor(percentage: number): string {
   return 'bg-destructive';
 }
 
+/** FASE1: como o periodo anterior se chama no delta ("vs. ontem"). */
+export function rotuloPeriodoAnterior(period: string): string {
+  switch (period) {
+    case 'week': return 'semana anterior';
+    case 'month': return 'mês anterior';
+    default: return 'ontem';
+  }
+}
+
+/**
+ * FASE1: progresso geral calculado sobre OUTRO recorte, com os alvos do recorte atual.
+ *
+ * Devolve `null` quando não há dado anterior nenhum: sem isso a primeira semana de uso
+ * mostraria "+100%" (progresso de agora contra um recorte vazio) — variação inventada.
+ */
+export function progressoDoRecorte(
+  goals: Goal[],
+  counts: { messages: number; handled: number; closures: number },
+): number | null {
+  const temDado = counts.messages > 0 || counts.handled > 0 || counts.closures > 0;
+  if (!temDado) return null;
+
+  let soma = 0;
+  let n = 0;
+  for (const g of goals) {
+    let current: number | null = null;
+    if (g.id === 'messages-sent') current = counts.messages;
+    else if (g.id === 'contacts-handled') current = counts.handled;
+    else if (g.id === 'resolution-rate') current = taxaDeResolucao(counts.closures, counts.handled);
+
+    if (current === null) continue;
+    if (g.hasData === false) continue;
+    if (!Number.isFinite(g.target) || g.target <= 0) continue;
+    soma += Math.min((Math.max(0, current) / g.target) * 100, 100);
+    n += 1;
+  }
+  if (n === 0) return null;
+  return Math.round(soma / n);
+}
+
 /** AA — janela imediatamente anterior, do mesmo tamanho (ontem / semana passada / mês passado). */
 export function previousPeriodRange(period: string, from: Date): { from: Date; to: Date } {
   const to = new Date(from.getTime() - 1);
@@ -122,6 +162,7 @@ export function useGoalsDashboard() {
   const previousCompletedGoals = useRef<Set<string>>(new Set());
   const previousOverallComplete = useRef(false);
   const { user } = useAuth();
+  const queryClient = useQueryClient();
 
   // A MESMA janela de período do aviso de conquista (useGoalNotifications), inclusive a
   // semana de segunda a domingo — as duas telas não podem contar recortes diferentes.
@@ -309,6 +350,16 @@ export function useGoalsDashboard() {
     if (prevProgress <= 0) return null;
     return { pct: Math.round(((overallProgress - prevProgress) / prevProgress) * 100), previous: prevProgress };
   }, [goals, previousCounts, overallProgress]);
+  // FASE1: a tela consome o delta com o nome do período anterior e um "atualizar" (kebab das metas).
+  const progressoAnterior = useMemo(
+    () => (previousCounts ? progressoDoRecorte(goals, previousCounts) : null),
+    [goals, previousCounts],
+  );
+  const rotuloAnterior = rotuloPeriodoAnterior(period);
+  const atualizar = useCallback(() => {
+    void queryClient.invalidateQueries({ predicate: (q) => String(q.queryKey[0] ?? '').startsWith('goals-') });
+  }, [queryClient]);
+
   // Inclui o perfil: as contagens só habilitam depois dele, então sem isto a tela mostraria 0% antes dos dados.
   const isLoading = loadingProfile || loadingMessages || loadingContacts || loadingClosures;
 
@@ -340,6 +391,7 @@ export function useGoalsDashboard() {
   return {
     period, setPeriod, configDialogOpen, setConfigDialogOpen,
     showCelebration, setShowCelebration, celebrationData,
-    goals, overallProgress, overallDelta, completedGoals, isLoading, dateRange,
+    goals, overallProgress, overallDelta, progressoAnterior, rotuloAnterior, atualizar,
+    completedGoals, isLoading, dateRange,
   };
 }
