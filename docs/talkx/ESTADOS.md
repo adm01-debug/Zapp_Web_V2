@@ -37,7 +37,7 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXTemplateEditor.tsx` | — | `614` | `610` | — | — | — |
 | `src/components/talkx/TalkXTemplateImportDialog.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXTemplateTestDialog.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXTemplates.tsx` | `409`, `413`, `420` | `371`, `407`, `449`, `483` | `403` | — | — | — |
+| `src/components/talkx/TalkXTemplates.tsx` | `436`, `440`, `447` | `388`, `434`, `476`, `510` | `430` | — | — | — |
 | `src/components/talkx/TalkXView.tsx` | `466` | `63`, `463`, `596` | `459` | — | `750` | — |
 | `src/components/talkx/TalkXWizardDelivery.tsx` | — | — | — | — | `105` | — |
 
@@ -68,6 +68,6 @@ forçado antes da consulta real. Implementação (arquivo:linha):
 - `src/components/talkx/kit/forcedState.ts:63`
 - `src/components/talkx/kit/forcedState.ts:72`
 - `src/components/talkx/kit/states.tsx:9`
-- `src/components/talkx/kit/states.tsx:374`
+- `src/components/talkx/kit/states.tsx:375`
 
 Estados sem nenhuma tela adotando: Sem permissão.

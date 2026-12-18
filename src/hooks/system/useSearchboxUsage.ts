@@ -73,18 +73,17 @@ export function useSearchboxUsage() {
   const query = useQuery({
     queryKey: ['searchbox-usage', inicioMes],
     queryFn: async (): Promise<Omit<SearchboxUsageData, 'error'>> => {
-      const { data, error } = await supabase
-        .from('searchbox_usage_daily')
-        .select('dia,sessoes,degradacoes,ultimo_evento_em')
-        .gte('dia', inicioJanela30d())
-        .order('dia', { ascending: false });
+      const { data, error } = await supabase.rpc('searchbox_usage_admin');
       if (error) throw new Error(error.message);
-      const rows = (data ?? []).map((r) => ({
-        dia: String(r.dia),
-        sessoes: Number(r.sessoes ?? 0),
-        degradacoes: Number(r.degradacoes ?? 0),
-        ultimoEventoIso: r.ultimo_evento_em ? String(r.ultimo_evento_em) : null,
-      }));
+      const desde = inicioJanela30d();
+      const rows = (data ?? [])
+        .map((r) => ({
+          dia: String(r.dia),
+          sessoes: Number(r.sessoes ?? 0),
+          degradacoes: Number(r.degradacoes ?? 0),
+          ultimoEventoIso: r.ultimo_evento_em ? String(r.ultimo_evento_em) : null,
+        }))
+        .filter((r) => r.dia >= desde);
       return somarUso(rows, inicioMes);
     },
     staleTime: 60_000,
