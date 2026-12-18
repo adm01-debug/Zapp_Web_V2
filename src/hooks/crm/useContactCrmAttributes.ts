@@ -126,20 +126,26 @@ export async function buscarAtributosCrm(
 }
 
 /**
- * Cliente de reserva para a árvore SEM provider. `useQuery` lança
- * "No QueryClient set" nesse caso — e lança mesmo com `enabled: false`, então não dá
- * para desligar a busca e pronto. Passar um cliente próprio deixa o `useQuery` ser
- * chamado SEMPRE (regra dos hooks: chamada condicional quebra a ordem entre renders),
- * e o `enabled` abaixo garante que nada é buscado quando o provider não existe.
+ * Cliente de reserva para as árvores SEM `QueryClientProvider` (preview e testes):
+ * o painel do copiloto é montado nelas, e `useQuery` lança "No QueryClient set"
+ * mesmo com `enabled: false`. Passar um cliente explícito (2º argumento de
+ * `useQuery`, suportado no react-query 5) deixa o hook ser chamado SEMPRE — sem a
+ * chamada condicional que quebrava `react-hooks/rules-of-hooks` — e, sem provider,
+ * a consulta fica desabilitada: nenhuma rede, nenhum dado, o mesmo estado vazio de
+ * antes. Criado sob demanda para não custar nada em quem tem provider.
  */
-const clienteDeReserva = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+let clienteDeReserva: QueryClient | undefined;
+function reserva(): QueryClient {
+  clienteDeReserva ??= new QueryClient({
+    defaultOptions: { queries: { retry: false, gcTime: 0 } },
+  });
+  return clienteDeReserva;
+}
 
 export function useContactCrmAttributes(contactId: string | null | undefined) {
-  // O painel do copiloto também roda em árvores sem provider (preview e testes).
-  // Sem provider devolvemos o mesmo formato vazio em vez de derrubar a tela.
-  const temProvider = useContext(QueryClientContext) !== undefined;
-  const vazio = { data: null, isLoading: false, isError: false, isSuccess: false, error: null };
-  const resultado = useQuery(
+  const clienteDoProvider = useContext(QueryClientContext);
+  const temProvider = clienteDoProvider !== undefined;
+  return useQuery(
     {
       queryKey: ['contact-crm-attributes', contactId],
       enabled: temProvider && typeof contactId === 'string' && contactId !== '',
@@ -149,7 +155,6 @@ export function useContactCrmAttributes(contactId: string | null | undefined) {
         return buscarAtributosCrm(contactId);
       },
     },
-    temProvider ? undefined : clienteDeReserva,
+    temProvider ? clienteDoProvider : reserva(),
   );
-  return temProvider ? resultado : vazio;
 }

@@ -11541,7 +11541,7 @@
       "reason": "Prova a RLS de public.playbooks: a policy de escrita filtra por is_admin_or_supervisor sem levantar erro, entao a escrita de um agente comum volta com zero linhas e sem erro - era o caso que a tela lia como Playbook atualizado. Exige Docker/postgres descartavel, portanto fora da CI; mesmo padrao dos demais *.test.sh de scripts/db-audit."
     },
     {
-      "id": "legacy-bdfe69644782fdfb",
+      "id": "a11y-focus-outline-ratchet",
       "kind": "legacy",
       "files": [
         "scripts/ci/a11y-focus-outline-ratchet.mjs"
@@ -11553,10 +11553,10 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Legado mantido no fluxo existente; referencias literais: chamado por scripts/ci/a11y-focus-outline-ratchet.unit.mjs, que roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher nao executa esta operacao."
+      "reason": "Catraca de contorno de foco (a11y): conta as ocorrências e falha quando aparecem novas. Chamado pelo próprio teste scripts/ci/a11y-focus-outline-ratchet.unit.mjs. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-3c0357c5e8ecfb6c",
+      "id": "a11y-focus-outline-ratchet-unit",
       "kind": "legacy",
       "files": [
         "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
@@ -11569,10 +11569,10 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Legado mantido no fluxo existente; referencias literais: roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher nao executa esta operacao."
+      "reason": "Teste da catraca de contorno de foco. Roda no CI/CD Pipeline pelo glob `node --test scripts/ci/*.unit.mjs` (.github/workflows/ci.yml:169). O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-9a7d6fc108c3168d",
+      "id": "edges-sem-caller-unit",
       "kind": "legacy",
       "files": [
         "scripts/ci/edges-sem-caller.unit.mjs"
@@ -11585,10 +11585,10 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Legado mantido no fluxo existente; referencias literais: roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher nao executa esta operacao."
+      "reason": "Guarda das edges sem chamador (grupo E do ESTADO.md): impede que a lista de órfãs minta. Roda no CI/CD Pipeline pelo glob `node --test scripts/ci/*.unit.mjs` (.github/workflows/ci.yml:169). O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-c45600e1179d0617",
+      "id": "explicit-any-ratchet",
       "kind": "legacy",
       "files": [
         "scripts/ci/explicit-any-ratchet.mjs"
@@ -11600,10 +11600,10 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Legado mantido no fluxo existente; referencias literais: alias explicit-any-check no package.json:scripts e chamado por scripts/ci/explicit-any-ratchet.unit.mjs no CI/CD Pipeline (.github/workflows/ci.yml). O dispatcher nao executa esta operacao."
+      "reason": "Catraca de `any` explícito. Encadeada por package.json e documentada em scripts/ci/README.md. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-271882a3f9311a60",
+      "id": "explicit-any-ratchet-unit",
       "kind": "legacy",
       "files": [
         "scripts/ci/explicit-any-ratchet.unit.mjs"
@@ -11616,10 +11616,10 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Legado mantido no fluxo existente; referencias literais: roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher nao executa esta operacao."
+      "reason": "Teste da catraca de `any` explícito. Roda no CI/CD Pipeline pelo glob `node --test scripts/ci/*.unit.mjs` (.github/workflows/ci.yml:169). O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-dd5baa4396f52735",
+      "id": "required-checks-coerencia-unit",
       "kind": "legacy",
       "files": [
         "scripts/ci/required-checks-coerencia.unit.mjs"
@@ -11632,41 +11632,10 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Legado mantido no fluxo existente; referencias literais: roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher nao executa esta operacao."
+      "reason": "Confere que os checks obrigatórios da branch protection batem com os jobs dos workflows. Roda no CI/CD Pipeline pelo glob `node --test scripts/ci/*.unit.mjs` (.github/workflows/ci.yml:169). O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-b9c513f939c456bf",
-      "kind": "legacy",
-      "files": [
-        "scripts/qa/reconciliar-ledger.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/qa/reconciliar-ledger.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referencias literais: chamado por scripts/qa/reconciliar-ledger.unit.mjs, que roda no CI/CD Pipeline (.github/workflows/ci.yml). O dispatcher nao executa esta operacao."
-    },
-    {
-      "id": "legacy-971d71f6291054d2",
-      "kind": "legacy",
-      "files": [
-        "scripts/qa/reconciliar-ledger.unit.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/qa/reconciliar-ledger.unit.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referencias literais: roda no CI/CD Pipeline (.github/workflows/ci.yml, bloco node --test). O dispatcher nao executa esta operacao."
-    },
-    {
-      "id": "legacy-4b5695d839ec156e",
+      "id": "ct086-lixeira-contatos-db",
       "kind": "legacy",
       "files": [
         "scripts/db-audit/ct086-lixeira-contatos.test.sh"
@@ -11678,10 +11647,10 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Legado mantido no fluxo existente; referencias literais: roda no DB Guard (.github/workflows/db-guard.yml) via retry-disposable-postgres-test.sh em PostgreSQL descartavel. O dispatcher nao executa esta operacao."
+      "reason": "Teste de banco da lixeira de contatos (CT-086). Referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-104a2a9f4e181c2a",
+      "id": "department-whatsapp-mode-authz-db",
       "kind": "legacy",
       "files": [
         "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
@@ -11693,10 +11662,10 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Legado mantido no fluxo existente; referencias literais: roda no DB Guard (.github/workflows/db-guard.yml) via retry-disposable-postgres-test.sh em PostgreSQL descartavel. O dispatcher nao executa esta operacao."
+      "reason": "Teste de banco: trocar o modo de WhatsApp do departamento exige admin/supervisor. Referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-5f11b7ec5f949fff",
+      "id": "rpc-departamento-reconstruivel-db",
       "kind": "legacy",
       "files": [
         "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
@@ -11708,10 +11677,10 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Legado mantido no fluxo existente; referencias literais: roda no DB Guard (.github/workflows/db-guard.yml) via retry-disposable-postgres-test.sh em PostgreSQL descartavel. O dispatcher nao executa esta operacao."
+      "reason": "Teste de banco: a RPC de departamento é reconstruível a partir do arquivo. Referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-24436f042feb8fe0",
+      "id": "sec15-playbooks-reputation-rls-db",
       "kind": "legacy",
       "files": [
         "scripts/db-audit/sec15-playbooks-reputation-rls.test.sh"
@@ -11723,10 +11692,10 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Legado mantido no fluxo existente; referencias literais: roda no DB Guard (.github/workflows/db-guard.yml) via retry-disposable-postgres-test.sh em PostgreSQL descartavel. O dispatcher nao executa esta operacao."
+      "reason": "Teste de banco da RLS de playbooks e reputação (SEC-15). Referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-b7ac7801fd33bf6f",
+      "id": "talkx-audience-consentimento-db",
       "kind": "legacy",
       "files": [
         "scripts/db-audit/talkx-audience-consentimento.test.mjs"
@@ -11739,10 +11708,10 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Legado mantido no fluxo existente; referencias literais: roda no DB Guard via node --test scripts/db-audit/*.test.mjs (.github/workflows/db-guard.yml). O dispatcher nao executa esta operacao."
+      "reason": "Teste de banco: audiência de campanha respeita consentimento revogado (LGPD). Roda no DB Guard pelo laço `for teste_db in scripts/db-audit/*.test.mjs` (.github/workflows/db-guard.yml:222). O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-eea644c1e348f064",
+      "id": "transfer-dept-audit-authz-db",
       "kind": "legacy",
       "files": [
         "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
@@ -11754,7 +11723,38 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Legado mantido no fluxo existente; referencias literais: roda no DB Guard (.github/workflows/db-guard.yml) via retry-disposable-postgres-test.sh em PostgreSQL descartavel. O dispatcher nao executa esta operacao."
+      "reason": "Teste de banco: transferir departamento e ler a auditoria exigem admin. Referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "reconciliar-ledger",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/reconciliar-ledger.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/qa/reconciliar-ledger.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Reconcilia o ledger de migrations com os arquivos da main. Chamado pelo próprio teste scripts/qa/reconciliar-ledger.unit.mjs. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "reconciliar-ledger-unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/reconciliar-ledger.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/qa/reconciliar-ledger.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste da reconciliação do ledger. Referência literal: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     }
   ],
   "ci": [
