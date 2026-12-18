@@ -59,7 +59,14 @@ vi.mock('@/integrations/supabase/client', () => ({
       }
       if (table === 'queue_alert_dismissals') {
         return {
-          select: vi.fn(() => ({ order: vi.fn(() => ({ limit: vi.fn().mockResolvedValue({ data: dismissals, error: null }) })) })),
+          // O hook encadeia `.select().order()` e o builder precisa continuar "thenable".
+          select: vi.fn(() => {
+            const consulta = {
+              order: vi.fn(() => consulta),
+              then: (ok: (v: unknown) => unknown) => Promise.resolve({ data: dismissals, error: null }).then(ok),
+            };
+            return consulta;
+          }),
           insert: insertSpy,
         };
       }
@@ -119,7 +126,8 @@ describe('QueuesView — dispensa de alerta persistida (FILA-PER)', () => {
     );
 
     await waitFor(() => {
-      expect(insertSpy).toHaveBeenCalledWith(expect.objectContaining({
+      // O hook grava uma lista de linhas (uma por evento) — o insert recebe o array.
+      expect(insertSpy).toHaveBeenCalledWith(expect.arrayContaining([expect.objectContaining({
         queue_id: 'q1',
         alert_type: 'waiting_contacts',
         kind: 'dismiss',
@@ -127,7 +135,7 @@ describe('QueuesView — dispensa de alerta persistida (FILA-PER)', () => {
         metric_value: 15,
         threshold_value: 10,
         // `profile_id` e DEFAULT current_profile_id() no banco (migration 20261213150000).
-      }));
+      })]));
     });
   });
 
@@ -141,7 +149,9 @@ describe('QueuesView — dispensa de alerta persistida (FILA-PER)', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Reexibir' }));
 
     await waitFor(() => {
-      expect(insertSpy).toHaveBeenCalledWith(expect.objectContaining({ kind: 'restore', alert_type: 'assignment_rate', queue_id: 'q1' }));
+      expect(insertSpy).toHaveBeenCalledWith(expect.arrayContaining([
+        expect.objectContaining({ kind: 'restore', alert_type: 'assignment_rate', queue_id: 'q1' }),
+      ]));
     });
   });
 });
