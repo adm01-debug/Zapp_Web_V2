@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(talkx): restaura exclusão de consentimento revogado na audiência (X126) (#3794)",
    "fix(seguranca): ZAPP-07 lista de supressao nao pode mais ser exportada (#4146)",
    "docs(integracoes): publica contrato da API de mensageria do Zapp (#4147)",
    "fix(db-audit): guarda a virada do dia tambem depois da meia-noite no teste do monitor panel (#4125)",
-   "chore(testes): cobre helper de etiquetas e fixtures do Singu (E18/CT-004) (#3976)",
-   "⬆️ docker: bump golang from `70bd7dd` to `116c17d` in /infrastructure/preview-egress-proxy (#4000)"
+   "chore(testes): cobre helper de etiquetas e fixtures do Singu (E18/CT-004) (#3976)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

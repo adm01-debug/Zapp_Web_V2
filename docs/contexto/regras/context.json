@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4176b808a681384e6c0d09047adf621cf79fa65a",
+  "sha": "f3950d22f91d56b9989684f50cee9eb26c69e552",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 22:22 UTC",
-  "files_total": 15394,
-  "code_files": 8855,
-  "code_lines": 1348373
+  "generated_at": "2026-12-18 22:56 UTC",
+  "files_total": 15395,
+  "code_files": 8856,
+  "code_lines": 1348665
  },
  "version": "1.3.2",
- "facts_hash": "458f93408efd77b7",
+ "facts_hash": "09de69eae2b5e237",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3200,
+   ".sql": 3201,
    ".tsx": 2719,
    ".ts": 2294,
    ".mjs": 515,
@@ -36647,10 +36647,10 @@
     "args": "p_rules jsonb, p_contact_ids uuid[] DEFAULT NULL, p_respect_suppression boolean DEFAULT true",
     "returns": "TABLE (id uuid, legacy_or_deleted boolean, invalid_phone boolean, is_suppressed boolean)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_phone_regex constant text := '^[0-9]{10,15}$'; v_backslash_d constant text := '\\D'; v_groups jsonb; v_group jsonb; v_rule jsonb; v_match text; v_field text; v_op text; v_value text; v_kind text; v_col text; v_like text; v_ops text[]; v_rule_sql text; v_rules_sql text[]; v_groups_sql text[] := ARRAY[]::text[]; v_where text; v_sql text; v_threshold timestamptz; v_days integer; v_respect boolean := COALESCE(p_respect_suppression, true); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'talkx_audience_authentication_required' USING ERRCODE = '42501'; END IF; v_where := format('public.is_contact_visible_to_user(c.id, %L::uuid)', v_uid); IF p_contact_ids IS NOT NULL …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_phone_regex constant text := '^[0-9]{10,15}$'; v_backslash_d constant text := '\\D'; v_groups jsonb; v_group jsonb; v_rule jsonb; v_match text; v_field text; v_op text; v_value text; v_kind text; v_col text; v_like text; v_ops text[]; v_rule_sql text; v_rules_sql text[]; v_groups_sql text[] := ARRAY[]::text[]; v_where text; v_sql text; v_threshold timestamptz; v_days integer; v_respect boolean := COALESCE(p_respect_suppression, true); v_require_granted boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'talkx_audience_authentication_required' USING ERRCODE = '42501'; END IF; v_where := format('public.is_contact_visible_to_user(c.id, %L::uuid)', v_uid); IF …",
     "raises": [
      "talkx_audience_authentication_required",
      "invalid_talkx_audience_rules",
@@ -36668,6 +36668,8 @@
      "jsonb_array_elements",
      "talkx_blacklist",
      "talkx_contact_attributes",
+     "talkx_settings",
+     "v_require_granted",
      "v_threshold"
     ]
    },
@@ -57879,6 +57881,7 @@
    "supabase/migrations/20261209032220_comment_sicoob_contact_mapping.sql",
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
    "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
+   "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql",
    "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql",
    "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
    "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
@@ -75581,6 +75584,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "talkx_audience_query",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "talkx_audience_query",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "notify_sla_violations",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -83685,76 +83704,6 @@
     "src": "supabase/migrations/20261206200000_x146_forecast_estimativa.sql"
    },
    {
-    "function": "talkx_audience_query",
-    "msg": "talkx_audience_authentication_required",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rules",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rules",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_group",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_group_match",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_group_rules",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rule",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_field",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_operator",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rule_value",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rule_value",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rule_value",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rule_value",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rule_value",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
     "function": "talkx_set_template_status",
     "msg": "authentication_required",
     "src": "supabase/migrations/20261206220000_x090_aprovacao_template.sql"
@@ -83883,6 +83832,76 @@
     "function": "entity_versions_snapshot",
     "msg": "entity_versions_snapshot: informe o tipo da entidade em TG_ARGV[0]",
     "src": "supabase/migrations/20261209032210_entity_versions_playbooks.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "talkx_audience_authentication_required",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rules",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rules",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_group",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_group_match",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_group_rules",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rule",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_field",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_operator",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rule_value",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rule_value",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rule_value",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rule_value",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rule_value",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
    },
    {
     "function": "delete_contact",
@@ -94075,8 +94094,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1289,
-   "lines": 139843,
+   "files": 1290,
+   "lines": 140135,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -278956,10 +278975,10 @@
     "args": "p_rules jsonb, p_contact_ids uuid[] DEFAULT NULL, p_respect_suppression boolean DEFAULT true",
     "returns": "TABLE (id uuid, legacy_or_deleted boolean, invalid_phone boolean, is_suppressed boolean)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_phone_regex constant text := '^[0-9]{10,15}$'; v_backslash_d constant text := '\\D'; v_groups jsonb; v_group jsonb; v_rule jsonb; v_match text; v_field text; v_op text; v_value text; v_kind text; v_col text; v_like text; v_ops text[]; v_rule_sql text; v_rules_sql text[]; v_groups_sql text[] := ARRAY[]::text[]; v_where text; v_sql text; v_threshold timestamptz; v_days integer; v_respect boolean := COALESCE(p_respect_suppression, true); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'talkx_audience_authentication_required' USING ERRCODE = '42501'; END IF; v_where := format('public.is_contact_visible_to_user(c.id, %L::uuid)', v_uid); IF p_contact_ids IS NOT NULL …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_phone_regex constant text := '^[0-9]{10,15}$'; v_backslash_d constant text := '\\D'; v_groups jsonb; v_group jsonb; v_rule jsonb; v_match text; v_field text; v_op text; v_value text; v_kind text; v_col text; v_like text; v_ops text[]; v_rule_sql text; v_rules_sql text[]; v_groups_sql text[] := ARRAY[]::text[]; v_where text; v_sql text; v_threshold timestamptz; v_days integer; v_respect boolean := COALESCE(p_respect_suppression, true); v_require_granted boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'talkx_audience_authentication_required' USING ERRCODE = '42501'; END IF; v_where := format('public.is_contact_visible_to_user(c.id, %L::uuid)', v_uid); IF …",
     "raises": [
      "talkx_audience_authentication_required",
      "invalid_talkx_audience_rules",
@@ -278977,6 +278996,8 @@
      "jsonb_array_elements",
      "talkx_blacklist",
      "talkx_contact_attributes",
+     "talkx_settings",
+     "v_require_granted",
      "v_threshold"
     ]
    },
@@ -291973,76 +291994,6 @@
     "src": "supabase/migrations/20261206200000_x146_forecast_estimativa.sql"
    },
    {
-    "function": "talkx_audience_query",
-    "msg": "talkx_audience_authentication_required",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rules",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rules",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_group",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_group_match",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_group_rules",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rule",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_field",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_operator",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rule_value",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rule_value",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rule_value",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rule_value",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
-    "function": "talkx_audience_query",
-    "msg": "invalid_talkx_audience_rule_value",
-    "src": "supabase/migrations/20261206210000_x126_filtros_funil_rfm.sql"
-   },
-   {
     "function": "talkx_set_template_status",
     "msg": "authentication_required",
     "src": "supabase/migrations/20261206220000_x090_aprovacao_template.sql"
@@ -292171,6 +292122,76 @@
     "function": "entity_versions_snapshot",
     "msg": "entity_versions_snapshot: informe o tipo da entidade em TG_ARGV[0]",
     "src": "supabase/migrations/20261209032210_entity_versions_playbooks.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "talkx_audience_authentication_required",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rules",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rules",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_group",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_group_match",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_group_rules",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rule",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_field",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_operator",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rule_value",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rule_value",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rule_value",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rule_value",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "function": "talkx_audience_query",
+    "msg": "invalid_talkx_audience_rule_value",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
    },
    {
     "function": "delete_contact",
@@ -302401,6 +302422,7 @@
    "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
    "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
+   "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql",
    "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
    "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
    "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
@@ -320406,6 +320428,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "talkx_audience_query",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "talkx_audience_query",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
    },
    {
     "kind": "revoke",
@@ -481792,6 +481830,11 @@
    "path": "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
    "lines": 114
   },
+  "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql": {
+   "path": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql",
+   "lines": 292,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql": {
    "path": "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql",
    "lines": 31
@@ -486050,10 +486093,19 @@
   }
  },
  "git": {
-  "sha": "4176b808a681384e6c0d09047adf621cf79fa65a",
+  "sha": "f3950d22f91d56b9989684f50cee9eb26c69e552",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f3950d22",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(talkx): restaura exclusão de consentimento revogado na audiência (X126) (#3794)",
+    "files": [
+     "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
+    ]
+   },
    {
     "sha": "4176b808",
     "date": "2026-12-18",
@@ -486397,21 +486449,12 @@
      "src/lib/journey/__tests__/model.test.ts",
      "src/lib/journey/model.ts"
     ]
-   },
-   {
-    "sha": "5ad28d78",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "docs(tc79): confere RPC e tabela de mencoes em producao (#4227)",
-    "files": [
-     "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
-    2
+    "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql",
+    1
    ],
    [
     ".impeccable/hook.cache.json",

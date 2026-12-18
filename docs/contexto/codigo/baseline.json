@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4176b808a681384e6c0d09047adf621cf79fa65a",
+  "commit": "f3950d22f91d56b9989684f50cee9eb26c69e552",
   "branch": "main",
-  "data_commit": "2026-12-18T22:21:08Z",
+  "data_commit": "2026-12-18T22:55:16Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f3950d22",
+    "data": "2026-12-18",
+    "assunto": "fix(talkx): restaura exclusão de consentimento revogado na audiência (X126) (#3794)"
+   },
    {
     "sha": "4176b808",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "5f5238ba",
     "data": "2026-12-18",
     "assunto": "docs(pendencias): sincroniza o estado de 124 entradas do índice com os cards (#4245)"
-   },
-   {
-    "sha": "e2dcb67a",
-    "data": "2026-12-18",
-    "assunto": "feat(contatos): renomear, atualizar e padrão nos filtros salvos (CT-018) (#3859)"
    }
   ],
-  "arquivos_mudados_7d": 1085,
+  "arquivos_mudados_7d": 1080,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -180,12 +180,12 @@
     "mudancas": 197
    },
    {
-    "pasta": "src/components/contacts",
-    "mudancas": 159
-   },
-   {
     "pasta": "src/hooks/__tests__",
     "mudancas": 158
+   },
+   {
+    "pasta": "src/components/contacts",
+    "mudancas": 157
    },
    {
     "pasta": "src/components/team-chat",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15545,
+  "arquivos_total": 15546,
   "arquivos_codigo": 5682,
   "linhas_codigo": 1042660,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 613,
   "edge_functions": 103,
   "tabelas": 276,
-  "migrations": 1289,
+  "migrations": 1290,
   "cron_jobs": 56,
   "testes": 3135,
   "workflows": 26,
