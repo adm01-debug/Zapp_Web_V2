@@ -13,7 +13,7 @@ import { TalkXCampaignReport } from '../TalkXCampaignReport';
 
 const { enviar, estado } = vi.hoisted(() => ({
   enviar: vi.fn(),
-  estado: { isSending: false },
+  estado: { isSending: false, kpis: true as boolean },
 }));
 
 vi.mock('@/hooks/integrations/useTalkXReportEmail', () => ({
@@ -47,10 +47,12 @@ vi.mock('@/lib/supabaseHelpers', () => {
             name === 'talkx_campaign_queue_by_segment'
               ? { by_segment: [] }
               : {
-                  kpis: {
-                    total_recipients: 100, sent_count: 100, delivered_count: 90, read_count: 50,
-                    failed_count: 0, outcome_unknown_count: 0, delivery_rate_pct: 90, duration_secs: 300,
-                  },
+                  kpis: estado.kpis
+                    ? {
+                        total_recipients: 100, sent_count: 100, delivered_count: 90, read_count: 50,
+                        failed_count: 0, outcome_unknown_count: 0, delivery_rate_pct: 90, duration_secs: 300,
+                      }
+                    : null,
                 },
           error: null,
         }),
@@ -110,21 +112,23 @@ function renderReport() {
 beforeEach(() => {
   vi.clearAllMocks();
   estado.isSending = false;
+  estado.kpis = true;
   enviar.mockResolvedValue(true);
 });
 
 describe('TalkXCampaignReport — enviar relatório por e-mail', () => {
-  it('oferece o botão "E-mail" ao lado de Abrir Monitor', async () => {
+  it('oferece o botão ao lado de CSV e PDF', async () => {
     renderReport();
-    // Audit ZAPP-23: CSV/PDF saíram do relatório; o e-mail é o envio que o dono mantém.
-    expect(await screen.findByRole('button', { name: /^E-mail$/ })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'CSV' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'PDF' })).toBeNull();
+    expect(await screen.findByRole('button', { name: /enviar por e-mail/i })).toBeInTheDocument();
+    // O e-mail não depende dos KPIs desta tela (a edge conta no servidor), então ele
+    // aparece antes da RPC responder: o CSV, que é montado com os números daqui, só
+    // entra depois — por isso `find` e não `get`.
+    expect(await screen.findByRole('button', { name: 'CSV' })).toBeInTheDocument();
   });
 
   it('dispara a edge com o id da campanha aberta', async () => {
     renderReport();
-    fireEvent.click(await screen.findByRole('button', { name: /^E-mail$/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /enviar por e-mail/i }));
     await waitFor(() => expect(enviar).toHaveBeenCalledWith('camp-email-1'));
   });
 
@@ -135,5 +139,16 @@ describe('TalkXCampaignReport — enviar relatório por e-mail', () => {
     expect(botao).toBeDisabled();
     fireEvent.click(botao);
     expect(enviar).not.toHaveBeenCalled();
+  });
+
+  it('relatório ainda sem KPI continua oferecendo o envio', async () => {
+    // A edge `talkx-report` monta as contagens no servidor: campanha cujo RPC
+    // devolve `kpis: null` (ainda apurando) pode ser enviada assim mesmo. Com o
+    // botão dentro do portão `kpis` o operador ficava sem saída nesse estado.
+    estado.kpis = false;
+    renderReport();
+    expect(await screen.findByText('Relatório da Campanha')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /enviar por e-mail/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'CSV' })).toBeNull();
   });
 });
