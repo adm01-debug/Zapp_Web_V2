@@ -32,7 +32,6 @@ Ver `docs/pendencias/_regras-de-negocio.md`. Alvos vigentes vêm de `getGoalTarg
 
 ## Critério de aceite
 
-<<<<<<< HEAD
 - KPIs com delta e barras — atendido.
 - Integração de ponta a ponta (banco → hook → UI), sem regressão e sem perder dado.
 
@@ -51,9 +50,6 @@ Ver `docs/pendencias/_regras-de-negocio.md`. Alvos vigentes vêm de `getGoalTarg
 <!-- origem 3963 --> Série histórica
 <!-- origem 3963 --> - KPIs com delta e barras
 <!-- origem 3963 --> - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
-=======
-- KPIs com delta e barras
-- Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
 
 ## Entrega (FASE1)
 
@@ -91,4 +87,11 @@ Delta real e menu de acoes entregues; as barras ja existiam.
 - `tsc -b --force` limpo; `eslint` sem saida nos 4 arquivos.
 - Herdado, nao deste item: `GoalsDashboard.test.tsx` falha 2 casos de troca de periodo por
   relogio da maquina (`main` falha 4 no mesmo arquivo).
->>>>>>> f053bf4ea2251ff66fd81a328d4f4b78f5c56c33
+
+### Uniao sem perda (18/12/2026)
+
+- A implementacao acima (`rotuloPeriodoAnterior`, `progressoDoRecorte`, `atualizar`) foi
+  incorporada ao hook da `main`, que ja trazia a variante AA (`previousPeriodRange` +
+  `overallDelta`). As duas calculam o progresso anterior com a mesma regra; a tela usa o
+  `progressoAnterior` (FASE1) para o rotulo "vs ontem/semana/mes anterior" e cai no
+  `overallDelta` (AA) quando so ele tem base de comparacao.

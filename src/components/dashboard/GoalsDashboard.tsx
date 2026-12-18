@@ -75,7 +75,8 @@ export function GoalsDashboard({ onNavigateTab }: GoalsDashboardProps) {
     period, setPeriod, isLoading,
     configDialogOpen, setConfigDialogOpen,
     showCelebration, setShowCelebration, celebrationData,
-    goals, overallProgress, overallDelta, completedGoals, dateRange,
+    goals, overallProgress, overallDelta, progressoAnterior, rotuloAnterior, atualizar,
+    completedGoals, dateRange,
   } = useGoalsDashboard();
 
   const { atRiskCount, inProgressCount, riskBars, progressBars, doneBars } = useMemo(() => {
@@ -190,9 +191,9 @@ export function GoalsDashboard({ onNavigateTab }: GoalsDashboardProps) {
               label="Progresso Geral"
               labelAdornment={<KpiDefinitionHelp label="Progresso Geral" groupId="metas" />}
               value={`${overallProgress}%`}
-              delta={overallDelta
-                ? { pct: overallDelta.pct, label: `vs período anterior (${overallDelta.previous}%)`, pill: true }
-                : null}
+              delta={progressoAnterior === null ? null : overallDelta
+                ? { pct: overallDelta.pct, label: `vs ${rotuloAnterior} (${progressoAnterior}%)`, pill: true }
+                : { text: `vs ${rotuloAnterior}: ${progressoAnterior}%`, tone: 'muted' }}
               tile="blue" icon={Trophy} bars={null} barsColor="blue"
               footer={(
                 <div className="mt-1">
@@ -227,7 +228,7 @@ export function GoalsDashboard({ onNavigateTab }: GoalsDashboardProps) {
           </div>
 
           <div className="grid grid-cols-1 xl:grid-cols-[2fr_1fr] gap-4">
-            <GoalsTable goals={goals} title={tableTitle} onConfigure={() => setConfigDialogOpen(true)} />
+            <GoalsTable goals={goals} title={tableTitle} onConfigure={() => setConfigDialogOpen(true)} onRefresh={atualizar} />
             <GoalsRail onNavigateTab={onNavigateTab} onConfigure={() => setConfigDialogOpen(true)} />
           </div>
         </>
