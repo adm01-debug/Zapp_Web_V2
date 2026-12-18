@@ -25,6 +25,7 @@ import {
 } from '@/hooks/integrations/useMultiplixAudience';
 import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, confirmCreatedDraft, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
 import { updateMultiplixDraft, upsertMultiplixTextBlock } from '@/hooks/integrations/useMultiplixReview';
+import { useMultiplixDraftAutosave } from '@/hooks/integrations/useMultiplixDraftAutosave';
 import { useMultiplixPressao, acionadasNaJanela, descreverPressao } from '@/hooks/integrations/useMultiplixPressao';
 import { MultiplixMonitor } from './MultiplixMonitor';
 import { MultiplixReviewPanel } from './MultiplixReviewPanel';
@@ -565,11 +566,37 @@ export default function MultiplixView() {
   // nunca travar com o contador dentro do limite (nem o contrário).
   const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.length <= messageMaxChars && selected.size > 0 && tituloEfetivo.length > 0;
 
+  // F78: autosave do rascunho já salvo. Sem isto, fechar a aba no meio da
+  // edição perdia o texto: o único caminho de gravação era o botão "Atualizar
+  // rascunho". O hook reusa o MESMO caminho do botão (texto vai para o BLOCO,
+  // que é a fonte do envio) e nunca escreve durante um envio em andamento.
+  const [salvandoManual, setSalvandoManual] = useState(false);
+  const textoSalvoRef = useRef(messageTemplate.trim());
+  const autosave = useMultiplixDraftAutosave({
+    draftId,
+    name: tituloEfetivo,
+    text: messageTemplate,
+    whatsappConnectionId,
+    blockId: draftBlockId,
+    enabled: !busy && !salvandoManual,
+    maxChars: messageMaxChars,
+    onBlockSaved: setDraftBlockId,
+    onSaved: () => {
+      // Renomear o disparo não muda o que a pessoa vai receber: só recalcula
+      // prévia/revisão quando o TEXTO salvo mudou.
+      const texto = messageTemplate.trim();
+      if (texto === textoSalvoRef.current) return;
+      textoSalvoRef.current = texto;
+      setReviewVersion((version) => version + 1);
+    },
+  });
+
 
   // F08: manda os company_ids; a edge re-resolve sob o JWT e cria na transacao.
   const submit = async (startNow: boolean, confirmOverLimit = false) => {
     if (!canSubmit) return;
     const texto = messageTemplate.trim();
+    setSalvandoManual(true);
     try {
       // F79: rascunho já salvo nesta tela -> atualiza o MESMO disparo. O texto
       // vai para o BLOCO (fonte do envio); `message_template` é só o espelho.
@@ -581,6 +608,7 @@ export default function MultiplixView() {
         });
         const blockId = await upsertMultiplixTextBlock({ dispatchId: draftId, text: texto, blockId: draftBlockId });
         setDraftBlockId(blockId);
+        textoSalvoRef.current = texto;
         // A revisão é do servidor: depois de salvar, o que está na tela
         // (aptidão/revisão/prévia) tem de ser recalculado com o texto novo.
         setReviewVersion((version) => version + 1);
@@ -621,6 +649,7 @@ export default function MultiplixView() {
         // direto ao monitor e a conferência real nunca acontecia.
         setDraftId(result.id);
         setDraftBlockId(null);
+        textoSalvoRef.current = texto;
         setReviewVersion((version) => version + 1);
         dispatches.refetch();
         return;
@@ -649,11 +678,15 @@ export default function MultiplixView() {
         return;
       }
       toast.error(e instanceof Error ? e.message : 'Erro ao criar disparo');
+    } finally {
+      // F78: o autosave não pode escrever por cima de um envio em andamento.
+      setSalvandoManual(false);
     }
   };
 
   /** F79: começa uma composição nova, sem tocar no rascunho já salvo. */
   const startNewDraft = () => {
+    textoSalvoRef.current = '';
     setDraftId(null);
     setDraftBlockId(null);
     setName('');
@@ -1244,7 +1277,23 @@ export default function MultiplixView() {
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-foreground">{name.trim() || 'Novo disparo'}</p>
           {draftId && (
-            <p className="text-2xs text-muted-foreground">Rascunho salvo · as alterações atualizam este disparo</p>
+            <p
+              role="status"
+              aria-live="polite"
+              data-testid="multiplix-autosave"
+              className={`text-2xs ${autosave.status === 'error' ? 'text-destructive' : 'text-muted-foreground'}`}
+            >
+              {autosave.status === 'saving' && (
+                <>
+                  <Loader2 className="inline h-3 w-3 motion-safe:animate-spin" /> Salvando…
+                </>
+              )}
+              {autosave.status === 'saved' && 'Salvo automaticamente · as alterações atualizam este disparo'}
+              {autosave.status === 'error' && 'Não foi possível salvar automaticamente · use “Atualizar rascunho”'}
+              {autosave.status === 'idle' && (autosave.dirty
+                ? 'Alterações ainda não salvas — salvando em instantes'
+                : 'Rascunho salvo · as alterações atualizam este disparo')}
+            </p>
           )}
         </div>
         <div className="flex flex-wrap gap-2">
