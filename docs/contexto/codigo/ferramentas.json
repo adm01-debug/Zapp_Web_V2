@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5017)",
+   "TypeScript (5018)",
    "Markdown (4034)",
    "SQL (3200)",
    "JSON (1942)",
@@ -1827,7 +1827,7 @@
     "arquivo": "infrastructure/preview-egress-proxy/Dockerfile",
     "base": [
      "gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab",
-     "golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280"
+     "golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1"
     ],
     "portas": [
      "8080"

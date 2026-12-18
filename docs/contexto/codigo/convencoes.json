@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2358)",
+   "co-localizado (__tests__) (2359)",
    "outro (268)",
    "co-localizado (*.test) (233)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(testes): cobre helper de etiquetas e fixtures do Singu (E18/CT-004) (#3976)",
+   "⬆️ docker: bump golang from `70bd7dd` to `116c17d` in /infrastructure/preview-egress-proxy (#4000)",
    "feat(multiplix): autosave do rascunho salvo entra na main (F78) (#4103)",
    "docs(crm): pedido formal ao Singu (CT-111/CT-112) e reconciliação dos 2 cards (#3955)",
-   "chore(docs): fecha X049, X111, X128, X089, X096, CT-052, DASH-087 e CT-040 (8 ledgers) (#3899)",
-   "fix(contatos): prova o toque unico em Conversar na ficha (CT-061) (#3949)",
-   "fix(a11y): T75 reduced-motion nos 4 componentes restantes da Telefonia (#3940)"
+   "chore(docs): fecha X049, X111, X128, X089, X096, CT-052, DASH-087 e CT-040 (8 ledgers) (#3899)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

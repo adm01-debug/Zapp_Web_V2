@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3a42987e14be08766ff8cfc630c9e2047eca7697",
+  "sha": "596aa33b435dbd7d0aebd1abeb5f82ede32b5912",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 19:56 UTC",
-  "files_total": 15392,
-  "code_files": 8854,
-  "code_lines": 1348384
+  "generated_at": "2026-12-18 20:56 UTC",
+  "files_total": 15393,
+  "code_files": 8855,
+  "code_lines": 1348461
  },
  "version": "1.3.2",
- "facts_hash": "b500ac10000eb602",
+ "facts_hash": "a0ceadd4baa17dbe",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -370,7 +370,7 @@
   "languages": {
    ".sql": 3200,
    ".tsx": 2719,
-   ".ts": 2293,
+   ".ts": 2294,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -93060,8 +93060,8 @@
   },
   {
    "module": "src/lib",
-   "files": 338,
-   "lines": 43672,
+   "files": 339,
+   "lines": 43731,
    "tables": [
     "contacts",
     "conversation_tasks",
@@ -93504,7 +93504,7 @@
   {
    "module": "src/services",
    "files": 41,
-   "lines": 6238,
+   "lines": 6256,
    "tables": [
     "ai_conversation_tags",
     "audit_logs",
@@ -241688,6 +241688,54 @@
     "name": "etiqueta vazia cai na cor padrão em vez de quebrar"
    },
    {
+    "file": "src/lib/__tests__/tags.test.ts",
+    "name": "isWhatsAppTag"
+   },
+   {
+    "file": "src/lib/__tests__/tags.test.ts",
+    "name": "reconhece o prefixo wa: sem diferenciar caixa"
+   },
+   {
+    "file": "src/lib/__tests__/tags.test.ts",
+    "name": "nao trata etiqueta livre como do WhatsApp"
+   },
+   {
+    "file": "src/lib/__tests__/tags.test.ts",
+    "name": "getTagDisplayName"
+   },
+   {
+    "file": "src/lib/__tests__/tags.test.ts",
+    "name": "devolve o nome do label, nao o id"
+   },
+   {
+    "file": "src/lib/__tests__/tags.test.ts",
+    "name": "preserva dois-pontos dentro do nome do label"
+   },
+   {
+    "file": "src/lib/__tests__/tags.test.ts",
+    "name": "devolve a etiqueta original quando nao e do WhatsApp"
+   },
+   {
+    "file": "src/lib/__tests__/tags.test.ts",
+    "name": "devolve a etiqueta original quando o formato esta incompleto"
+   },
+   {
+    "file": "src/lib/__tests__/tags.test.ts",
+    "name": "filterCustomTags"
+   },
+   {
+    "file": "src/lib/__tests__/tags.test.ts",
+    "name": "remove as do WhatsApp e preserva a ordem das livres"
+   },
+   {
+    "file": "src/lib/__tests__/tags.test.ts",
+    "name": "devolve lista vazia quando so ha etiquetas do WhatsApp"
+   },
+   {
+    "file": "src/lib/__tests__/tags.test.ts",
+    "name": "nao muta o array recebido"
+   },
+   {
     "file": "src/lib/__tests__/talkxCsv.test.ts",
     "name": "buildTalkXCampaignCsvBlob — guard contra fórmula"
    },
@@ -247394,6 +247442,10 @@
    {
     "file": "src/services/crm/__tests__/singu-adapter.test.ts",
     "name": "o adaptador de teste só devolve contatos que existem nas fixtures"
+   },
+   {
+    "file": "src/services/crm/__tests__/singu-adapter.test.ts",
+    "name": "as fixtures cobrem os tres casos do plano: completo, incompleto e muito longo"
    },
    {
     "file": "src/styles/__tests__/chatTextSize.test.ts",
@@ -441654,6 +441706,29 @@
     "etiqueta vazia cai na cor padrão em vez de quebrar"
    ]
   },
+  "src/lib/__tests__/tags.test.ts": {
+   "path": "src/lib/__tests__/tags.test.ts",
+   "lines": 59,
+   "is_test": true,
+   "rule_comments": [
+    "* A regra `wa:` separa a etiqueta do WhatsApp (`wa:<labelId>:<nome>`) da"
+   ],
+   "doc": "E18 — teste nominal do helper de etiquetas. A regra `wa:` separa a etiqueta do WhatsApp (`wa:<labelId>:<nome>`) da etiqueta livre do CRM. Sem ela a remoção em massa apagava label do WhatsApp.",
+   "tests": [
+    "isWhatsAppTag",
+    "reconhece o prefixo wa: sem diferenciar caixa",
+    "nao trata etiqueta livre como do WhatsApp",
+    "getTagDisplayName",
+    "devolve o nome do label, nao o id",
+    "preserva dois-pontos dentro do nome do label",
+    "devolve a etiqueta original quando nao e do WhatsApp",
+    "devolve a etiqueta original quando o formato esta incompleto",
+    "filterCustomTags",
+    "remove as do WhatsApp e preserva a ordem das livres",
+    "devolve lista vazia quando so ha etiquetas do WhatsApp",
+    "nao muta o array recebido"
+   ]
+  },
   "src/lib/__tests__/talkxCsv.test.ts": {
    "path": "src/lib/__tests__/talkxCsv.test.ts",
    "lines": 30,
@@ -449150,7 +449225,7 @@
   },
   "src/services/crm/__tests__/singu-adapter.test.ts": {
    "path": "src/services/crm/__tests__/singu-adapter.test.ts",
-   "lines": 225,
+   "lines": 243,
    "is_test": true,
    "doc": "CT-002 — testa o contrato único dos campos do Singu. A cadeia é real: `realAdapter` → `ExternalCRMService.getContact360Batch` (o serviço de verdade, com o telefone normalizado por ele) → contrato único. Só a chamada à edge (`callCRMIntegration`) é dublada, com o payload cru que a RPC `get_companies_ …",
    "tests": [
@@ -449166,7 +449241,8 @@
     "mapSinguBatchEntry é o mapeamento único do contrato (15 campos)",
     "escolha do adaptador",
     "em dev/teste o adaptador é o de teste (dados das fixtures)",
-    "o adaptador de teste só devolve contatos que existem nas fixtures"
+    "o adaptador de teste só devolve contatos que existem nas fixtures",
+    "as fixtures cobrem os tres casos do plano: completo, incompleto e muito longo"
    ]
   },
   "src/styles/__tests__/chatTextSize.test.ts": {
@@ -485997,10 +486073,33 @@
   }
  },
  "git": {
-  "sha": "3a42987e14be08766ff8cfc630c9e2047eca7697",
+  "sha": "596aa33b435dbd7d0aebd1abeb5f82ede32b5912",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "596aa33b",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "chore(testes): cobre helper de etiquetas e fixtures do Singu (E18/CT-004) (#3976)",
+    "files": [
+     "docs/pendencias/faxina-de-a-rfa-os-f92.md",
+     "docs/pendencias/faxina-de-a-rfa-os-tc86.md",
+     "docs/pendencias/fixtures-singu-cana-nicas-ct004.md",
+     "docs/pendencias/teste-dedicado-do-helper-de-etiquetas-e18.md",
+     "src/lib/__tests__/tags.test.ts",
+     "src/services/crm/__tests__/singu-adapter.test.ts"
+    ]
+   },
+   {
+    "sha": "386cdc6a",
+    "date": "2026-12-18",
+    "author": "dependabot[bot]",
+    "subject": "⬆️ docker: bump golang from `70bd7dd` to `116c17d` in /infrastructure/preview-egress-proxy (#4000)",
+    "files": [
+     "infrastructure/preview-egress-proxy/Dockerfile"
+    ]
+   },
    {
     "sha": "3a42987e",
     "date": "2026-12-18",
@@ -486334,26 +486433,6 @@
      "supabase/config.toml",
      "supabase/deployment-manifest.json"
     ]
-   },
-   {
-    "sha": "f9b809f0",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(multiplix): hook testavel do autosave do rascunho com 9 casos (F78) (#4118)",
-    "files": [
-     "src/hooks/integrations/__tests__/useMultiplixDraftAutosave.test.tsx",
-     "src/hooks/integrations/useMultiplixDraftAutosave.ts"
-    ]
-   },
-   {
-    "sha": "f881ea3d",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(zapp): publica o sinal de fechamento na malha de eventos (#4179)",
-    "files": [
-     "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
-     "supabase/migrations/20261219196000_integ_zapp_destinos_barramento.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -486364,6 +486443,34 @@
    [
     "ESTADO.md",
     2
+   ],
+   [
+    "docs/pendencias/faxina-de-a-rfa-os-f92.md",
+    1
+   ],
+   [
+    "docs/pendencias/faxina-de-a-rfa-os-tc86.md",
+    1
+   ],
+   [
+    "docs/pendencias/fixtures-singu-cana-nicas-ct004.md",
+    1
+   ],
+   [
+    "docs/pendencias/teste-dedicado-do-helper-de-etiquetas-e18.md",
+    1
+   ],
+   [
+    "src/lib/__tests__/tags.test.ts",
+    1
+   ],
+   [
+    "src/services/crm/__tests__/singu-adapter.test.ts",
+    1
+   ],
+   [
+    "infrastructure/preview-egress-proxy/Dockerfile",
+    1
    ],
    [
     "docs/pendencias/n-a-m-sempre-visa-vel-autosave-f78.md",
@@ -486407,34 +486514,6 @@
    ],
    [
     "docs/pendencias/conversar-com-um-toque-ct061.md",
-    1
-   ],
-   [
-    "src/components/contacts/__tests__/ContactDetailPanel.ct061.test.tsx",
-    1
-   ],
-   [
-    "docs/pendencias/motion-sob-reduced-motion-t75.md",
-    1
-   ],
-   [
-    "src/components/calls/CallDialog.tsx",
-    1
-   ],
-   [
-    "src/components/calls/DialPad.tsx",
-    1
-   ],
-   [
-    "src/components/calls/IncomingCallAlert.tsx",
-    1
-   ],
-   [
-    "src/components/calls/Keypad.tsx",
-    1
-   ],
-   [
-    "src/components/calls/__tests__/CallDialog.test.tsx",
     1
    ]
   ]

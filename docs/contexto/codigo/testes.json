@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3134,
+ "total": 3135,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2826
+  "unit": 2827
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2358
+   "arquivos": 2359
   },
   {
    "padrao": "outro",
@@ -23605,6 +23605,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/lib/__tests__/tags.test.ts",
+   "tipo": "unit",
+   "linhas": 59,
+   "testa": [
+    "src/lib/tags.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/lib/__tests__/talkxCsv.test.ts",
    "tipo": "unit",
    "linhas": 30,
@@ -24794,13 +24803,13 @@
   {
    "arquivo": "src/services/crm/__tests__/singu-adapter.test.ts",
    "tipo": "unit",
-   "linhas": 225,
+   "linhas": 243,
    "testa": [
     "src/services/crm/external-crm.service.ts",
     "src/services/crm/singu-adapter.mock.ts",
     "src/services/crm/singu-adapter.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/styles/__tests__/chatTextSize.test.ts",
@@ -30193,6 +30202,7 @@
   "src/lib/supabaseHelpers.ts": 3,
   "src/lib/supervisorPriority.ts": 1,
   "src/lib/tag-colors.ts": 2,
+  "src/lib/tags.ts": 1,
   "src/lib/talkxCsv.ts": 1,
   "src/lib/tasks/promiseTaskKey.ts": 2,
   "src/lib/teamChatDraftSession.ts": 1,

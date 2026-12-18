@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3a42987e14be08766ff8cfc630c9e2047eca7697",
+  "commit": "596aa33b435dbd7d0aebd1abeb5f82ede32b5912",
   "branch": "main",
-  "data_commit": "2026-12-18T19:54:32Z",
+  "data_commit": "2026-12-18T20:54:56Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "596aa33b",
+    "data": "2026-12-18",
+    "assunto": "chore(testes): cobre helper de etiquetas e fixtures do Singu (E18/CT-004) (#3976)"
+   },
+   {
+    "sha": "386cdc6a",
+    "data": "2026-12-18",
+    "assunto": "⬆️ docker: bump golang from `70bd7dd` to `116c17d` in /infrastructure/preview-egress-proxy (#4000)"
+   },
    {
     "sha": "3a42987e",
     "data": "2026-12-18",
@@ -121,19 +131,9 @@
     "sha": "d5b60d74",
     "data": "2026-12-18",
     "assunto": "chore(deps): ignora bump de @radix-ui/react-dialog no lote semanal (#3832)"
-   },
-   {
-    "sha": "ddb50091",
-    "data": "2026-12-17",
-    "assunto": "feat: reusa CATEGORY_META na aba Notas Z02 (#4238)"
-   },
-   {
-    "sha": "5ad28d78",
-    "data": "2026-12-17",
-    "assunto": "docs(tc79): confere RPC e tabela de mencoes em producao (#4227)"
    }
   ],
-  "arquivos_mudados_7d": 1076,
+  "arquivos_mudados_7d": 1083,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 133
+    "mudancas": 134
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 293
+    "commits": 292
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 5
+    "commits": 6
    },
    {
     "autor": "github-actions[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15543,
-  "arquivos_codigo": 5681,
-  "linhas_codigo": 1042671,
+  "arquivos_total": 15544,
+  "arquivos_codigo": 5682,
+  "linhas_codigo": 1042748,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 276,
   "migrations": 1289,
   "cron_jobs": 56,
-  "testes": 3134,
+  "testes": 3135,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4034
@@ -799,8 +799,8 @@
    "linhas": 17858
   },
   "src/lib": {
-   "arquivos": 338,
-   "linhas": 43672
+   "arquivos": 339,
+   "linhas": 43731
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -824,7 +824,7 @@
   },
   "src/services": {
    "arquivos": 41,
-   "linhas": 6238
+   "linhas": 6256
   },
   "src/styles": {
    "arquivos": 10,
