@@ -373,3 +373,248 @@ Deno.test("rota desconhecida responde 404 e OPTIONS responde CORS", async () => 
     `preflight deveria ser 200, veio ${options.status}`,
   );
 });
+
+/**
+ * Ledger falso: reproduz o contrato das RPCs `integration_message_claim` e
+ * `integration_message_settle` (UNIQUE no client_message_id + lease de 5 min),
+ * para provar o dedupe sem banco.
+ */
+function makeLedgerClient(
+  agora = () => Date.parse("2026-12-15T02:00:00.000Z"),
+): { client: EdgeClient; linhas: Map<string, Record<string, unknown>> } {
+  const linhas = new Map<string, Record<string, unknown>>();
+  const connection = { instance_id: INSTANCE, status: "connected" };
+  let seq = 0;
+  const client = {
+    from: (_table: string) => ({
+      select: (_columns: string) => ({
+        eq: (_column: string, _value: string) => ({
+          maybeSingle: async () => ({ data: connection, error: null }),
+          limit: (_n: number) => ({
+            maybeSingle: async () => ({ data: connection, error: null }),
+          }),
+        }),
+      }),
+    }),
+    rpc: async (fn: string, args?: Record<string, unknown>) => {
+      if (fn === "integration_message_claim") {
+        const cid = String(args?.p_client_message_id ?? "").trim();
+        const atual = linhas.get(cid);
+        if (!atual) {
+          const id = `claim-${++seq}`;
+          linhas.set(cid, {
+            id,
+            status: "sending",
+            created_at: agora(),
+            provider_message_id: null,
+          });
+          return {
+            data: [{ claim_id: id, outcome: "claimed", provider_message_id: null }],
+            error: null,
+          };
+        }
+        if (atual.status === "sent") {
+          return {
+            data: [{
+              claim_id: atual.id,
+              outcome: "sent",
+              provider_message_id: atual.provider_message_id,
+            }],
+            error: null,
+          };
+        }
+        const viva = agora() - Number(atual.created_at) <= 5 * 60_000;
+        if (atual.status === "sending" && viva) {
+          return {
+            data: [{ claim_id: atual.id, outcome: "in_flight", provider_message_id: null }],
+            error: null,
+          };
+        }
+        atual.status = "sending";
+        atual.created_at = agora();
+        atual.provider_message_id = null;
+        return {
+          data: [{ claim_id: atual.id, outcome: "claimed", provider_message_id: null }],
+          error: null,
+        };
+      }
+      if (fn === "integration_message_settle") {
+        for (const linha of linhas.values()) {
+          if (linha.id !== args?.p_claim_id) continue;
+          linha.status = String(args?.p_status ?? "");
+          linha.provider_message_id = args?.p_provider_message_id ?? null;
+        }
+        return { data: null, error: null };
+      }
+      return { data: "instance-token-abc", error: null };
+    },
+  } as unknown as EdgeClient;
+  return { client, linhas };
+}
+
+Deno.test("retry com o mesmo client_message_id nao reenvia: 202 idempotent com o id da 1a entrega", async () => {
+  const { client } = makeLedgerClient();
+  const { deps, calls } = makeDeps({ client });
+  const corpo = {
+    number: "5511999999999",
+    text: "pedido a caminho",
+    client_message_id: "lalamove-abc-1",
+  };
+
+  const primeira = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", corpo),
+    deps,
+  );
+  const b1 = await bodyOf(primeira);
+  assert(primeira.status === 202, `1a chamada deveria ser 202, veio ${primeira.status}`);
+  assert(b1.idempotent === false, "1a entrega nao e replay");
+  assert(b1.message_id === "3EB0ABCDEF", `id do provedor esperado, veio ${b1.message_id}`);
+  assert(calls.length === 1, `1 envio ao provedor esperado, houve ${calls.length}`);
+
+  const retry = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", corpo),
+    deps,
+  );
+  const b2 = await bodyOf(retry);
+  assert(retry.status === 202, `retry deveria ser 202, veio ${retry.status}`);
+  assert(b2.idempotent === true, "retry tem de vir marcado como idempotente");
+  assert(
+    b2.message_id === "3EB0ABCDEF",
+    `retry devolve o id da 1a entrega, veio ${b2.message_id}`,
+  );
+  assert(
+    calls.length === 1,
+    `retry NAO pode reenviar ao provedor; houve ${calls.length} envios`,
+  );
+});
+
+Deno.test("envio em curso com o mesmo id responde 409 duplicate, sem reenviar", async () => {
+  const { client, linhas } = makeLedgerClient();
+  const { deps, calls } = makeDeps({ client });
+  // Deixa uma tentativa viva "em voo" (como outra instancia da edge faria).
+  linhas.set("em-voo-1", {
+    id: "claim-pre",
+    status: "sending",
+    created_at: Date.parse("2026-12-15T02:00:00.000Z"),
+    provider_message_id: null,
+  });
+
+  const res = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", {
+      number: "5511999999999",
+      text: "duplicado",
+      client_message_id: "em-voo-1",
+    }),
+    deps,
+  );
+  const corpo = await bodyOf(res);
+  const erro = corpo.error as { code?: string } | undefined;
+  assert(res.status === 409, `esperado 409, veio ${res.status}`);
+  assert(erro?.code === "duplicate", `esperado code=duplicate, veio ${erro?.code}`);
+  assert(calls.length === 0, `nao pode enviar ao provedor; houve ${calls.length}`);
+});
+
+Deno.test("tentativa que falhou no provedor e reaproveitada no retry", async () => {
+  const { client } = makeLedgerClient();
+  let falhar = true;
+  const { deps, calls } = makeDeps({
+    client,
+    fetcher: async (url, init) => {
+      calls.push({
+        url,
+        body: JSON.parse(String(init.body ?? "{}")) as Record<string, unknown>,
+        apikey: "",
+      });
+      if (falhar) return new Response("{}", { status: 500 });
+      return new Response(JSON.stringify({ key: { id: "3EB0SEGUNDA" } }), {
+        status: 201,
+        headers: { "Content-Type": "application/json" },
+      });
+    },
+  });
+  const corpo = {
+    number: "5511999999999",
+    text: "retentativa",
+    client_message_id: "falhou-1",
+  };
+
+  const ruim = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", corpo),
+    deps,
+  );
+  assert(ruim.status === 502, `falha de provedor deveria ser 502, veio ${ruim.status}`);
+
+  falhar = false;
+  const boa = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", corpo),
+    deps,
+  );
+  const b = await bodyOf(boa);
+  assert(boa.status === 202, `retry apos falha deveria enviar; veio ${boa.status}`);
+  assert(b.idempotent === false, "retry de tentativa falha e envio de verdade");
+  assert(b.message_id === "3EB0SEGUNDA", `id novo esperado, veio ${b.message_id}`);
+  assert(calls.length === 2, `2 tentativas esperadas, houve ${calls.length}`);
+});
+
+Deno.test("sem client_message_id nao ha dedupe e o envio segue normal", async () => {
+  const { client, linhas } = makeLedgerClient();
+  const { deps, calls } = makeDeps({ client });
+
+  const res = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", { number: "5511999999999", text: "sem id" }),
+    deps,
+  );
+  assert(res.status === 202, `esperado 202, veio ${res.status}`);
+  assert(calls.length === 1, "envio tem de acontecer");
+  assert(linhas.size === 0, "sem client_message_id nao grava ledger");
+});
+
+Deno.test("falha do ledger nao impede a entrega (degrada sem dedupe)", async () => {
+  const { client } = makeLedgerClient();
+  const quebrado = {
+    ...client,
+    rpc: async (fn: string) => {
+      if (fn === "integration_message_claim") {
+        return { data: null, error: { message: "relation does not exist" } };
+      }
+      return { data: "instance-token-abc", error: null };
+    },
+  } as unknown as EdgeClient;
+  const { deps, calls } = makeDeps({ client: quebrado });
+
+  const res = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", {
+      number: "5511999999999",
+      text: "ledger fora",
+      client_message_id: "qualquer-1",
+    }),
+    deps,
+  );
+  assert(res.status === 202, `entrega nao pode parar por causa do ledger, veio ${res.status}`);
+  assert(calls.length === 1, "mensagem tem de sair mesmo sem dedupe");
+});
+
+Deno.test("send-media tambem respeita o dedupe", async () => {
+  const { client } = makeLedgerClient();
+  const { deps, calls } = makeDeps({ client });
+  const corpo = {
+    number: "5511999999999@g.us",
+    media: "iVBORw0KGgo=",
+    mimetype: "image/png",
+    client_message_id: "midia-1",
+  };
+
+  const primeira = await handleIntegrationMessagesRequest(
+    post("/messages/send-media", corpo),
+    deps,
+  );
+  assert(primeira.status === 202, `esperado 202, veio ${primeira.status}`);
+
+  const retry = await handleIntegrationMessagesRequest(
+    post("/messages/send-media", corpo),
+    deps,
+  );
+  const b = await bodyOf(retry);
+  assert(b.idempotent === true, "retry de midia tem de vir idempotente");
+  assert(calls.length === 1, `midia nao pode reenviar; houve ${calls.length}`);
+});
