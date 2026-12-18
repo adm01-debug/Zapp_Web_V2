@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "db7869c1e7622aa12960bfb51035d1057d0d1098",
+  "sha": "4ad0ffc326a62603d014db7aaab58c8ffd3ace3a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 15:55 UTC",
-  "files_total": 15390,
-  "code_files": 8852,
-  "code_lines": 1347982
+  "generated_at": "2026-12-18 16:30 UTC",
+  "files_total": 15391,
+  "code_files": 8853,
+  "code_lines": 1348041
  },
  "version": "1.3.2",
- "facts_hash": "6422b0fc54ecf9dd",
+ "facts_hash": "8b2b22a257ff87d9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3200,
-   ".tsx": 2717,
+   ".tsx": 2718,
    ".ts": 2293,
    ".mjs": 515,
    ".py": 125,
@@ -88533,7 +88533,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2511,
+  "components_count": 2512,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -92355,8 +92355,8 @@
   },
   {
    "module": "src/components",
-   "files": 2509,
-   "lines": 423477,
+   "files": 2510,
+   "lines": 423536,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -174958,6 +174958,14 @@
    {
     "file": "src/components/contacts/__tests__/ContactDetailPanel.activity.test.tsx",
     "name": "enquanto carrega: estado de carregamento, sem afirmar zero nem engajamento"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactDetailPanel.ct061.test.tsx",
+    "name": "CT-061 — conversar com um toque na ficha"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactDetailPanel.ct061.test.tsx",
+    "name": "um clique em Conversar abre o inbox do contato"
    },
    {
     "file": "src/components/contacts/__tests__/ContactDetailPanel.esc-e-rotulo.test.tsx",
@@ -360313,6 +360321,16 @@
     "enquanto carrega: estado de carregamento, sem afirmar zero nem engajamento"
    ]
   },
+  "src/components/contacts/__tests__/ContactDetailPanel.ct061.test.tsx": {
+   "path": "src/components/contacts/__tests__/ContactDetailPanel.ct061.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "doc": "CT-061 — \"Conversar com um toque\": na ficha do contato, um clique em **Conversar** abre o inbox do contato. Não havia teste para o toque na ficha (só para card/lista/tabela); sem ele, uma refatoração do rodapé da ficha podia remover o único caminho de conversa sem ninguém perceber.",
+   "tests": [
+    "CT-061 — conversar com um toque na ficha",
+    "um clique em Conversar abre o inbox do contato"
+   ]
+  },
   "src/components/contacts/__tests__/ContactDetailPanel.esc-e-rotulo.test.tsx": {
    "path": "src/components/contacts/__tests__/ContactDetailPanel.esc-e-rotulo.test.tsx",
    "lines": 72,
@@ -485926,10 +485944,20 @@
   }
  },
  "git": {
-  "sha": "db7869c1e7622aa12960bfb51035d1057d0d1098",
+  "sha": "4ad0ffc326a62603d014db7aaab58c8ffd3ace3a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4ad0ffc3",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(contatos): prova o toque unico em Conversar na ficha (CT-061) (#3949)",
+    "files": [
+     "docs/pendencias/conversar-com-um-toque-ct061.md",
+     "src/components/contacts/__tests__/ContactDetailPanel.ct061.test.tsx"
+    ]
+   },
    {
     "sha": "db7869c1",
     "date": "2026-12-18",
@@ -486279,15 +486307,6 @@
      "src/hooks/team-chat/useTeamPresence.ts",
      "src/hooks/team-chat/useTeamReadState.ts"
     ]
-   },
-   {
-    "sha": "68b456f9",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "docs(ledger): corrige o C16 sobre o MetricComponents estar consumido (#3998)",
-    "files": [
-     "docs/pendencias/ca-digo-morto-de-ui-c16.md"
-    ]
    }
   ],
   "hot_files": [
@@ -486302,6 +486321,14 @@
    [
     "docs/pendencias/_ordem.md",
     2
+   ],
+   [
+    "docs/pendencias/conversar-com-um-toque-ct061.md",
+    1
+   ],
+   [
+    "src/components/contacts/__tests__/ContactDetailPanel.ct061.test.tsx",
+    1
    ],
    [
     "docs/pendencias/motion-sob-reduced-motion-t75.md",
@@ -486361,14 +486388,6 @@
    ],
    [
     "src/hooks/team-chat/teamChatTypes.ts",
-    1
-   ],
-   [
-    "src/hooks/team-chat/useTeamConversations.ts",
-    1
-   ],
-   [
-    "docs/pendencias/componentes-sem-uso-reslimpeza.md",
     1
    ]
   ]

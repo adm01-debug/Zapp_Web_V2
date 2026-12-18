@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "db7869c1e7622aa12960bfb51035d1057d0d1098",
+  "commit": "4ad0ffc326a62603d014db7aaab58c8ffd3ace3a",
   "branch": "main",
-  "data_commit": "2026-12-18T15:53:48Z",
+  "data_commit": "2026-12-18T16:29:10Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4ad0ffc3",
+    "data": "2026-12-18",
+    "assunto": "fix(contatos): prova o toque unico em Conversar na ficha (CT-061) (#3949)"
+   },
    {
     "sha": "db7869c1",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "70a4eb65",
     "data": "2026-12-17",
     "assunto": "fix(eventos): tarefas-inbox aceita o despachante de outro sistema (sem JWT) (#4180)"
-   },
-   {
-    "sha": "f9b809f0",
-    "data": "2026-12-17",
-    "assunto": "feat(multiplix): hook testavel do autosave do rascunho com 9 casos (F78) (#4118)"
    }
   ],
-  "arquivos_mudados_7d": 1074,
+  "arquivos_mudados_7d": 1075,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 158
+    "mudancas": 159
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15541,
-  "arquivos_codigo": 5679,
-  "linhas_codigo": 1042269,
+  "arquivos_total": 15542,
+  "arquivos_codigo": 5680,
+  "linhas_codigo": 1042328,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 276,
   "migrations": 1289,
   "cron_jobs": 56,
-  "testes": 3132,
+  "testes": 3133,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4034
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2509,
-   "linhas": 423477
+   "arquivos": 2510,
+   "linhas": 423536
   },
   "src/config": {
    "arquivos": 3,

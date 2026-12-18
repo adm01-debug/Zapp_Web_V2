@@ -1581,7 +1581,7 @@
   {
    "modulo": "components/contacts",
    "arquivos": 61,
-   "testes": 70,
+   "testes": 71,
    "linhas": 11504,
    "itens_menu": [
     "Contatos"
