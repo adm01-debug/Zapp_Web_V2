@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 236,
+ "total": 238,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 4,
-  "lib": 173,
+  "lib": 175,
   "providers": 1,
   "python": 15,
   "segments": 1,
@@ -919,7 +919,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 466,
+   "usado_por": 467,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -2703,6 +2703,35 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/deepLinkContato.ts",
+   "camada": "lib",
+   "exports": [
+    "ResultadoCriacaoContato",
+    "criarContatoDoDeepLink",
+    "nomeDoContatoNovo"
+   ],
+   "export_default": null,
+   "linhas": 127,
+   "tabelas": [
+    "contacts",
+    "profiles",
+    "whatsapp_connections"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks/system"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/deepLinkZapp.ts",
    "camada": "lib",
    "exports": [
@@ -4039,7 +4068,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 234,
+   "usado_por": 236,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -4634,16 +4663,17 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components/admin",
     "components/catalog",
     "components/system",
     "components/talkx",
+    "hooks/system",
     "integrations/promo-tarefas",
     "lib"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -4879,11 +4909,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "hooks/auth",
     "hooks/inbox",
     "hooks/integrations",
+    "lib",
     "providers"
    ],
    "coberto_por_testes": 2,
@@ -4936,7 +4967,7 @@
     "components/inbox",
     "lib"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -5925,6 +5956,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/telefoneBR.ts",
+   "camada": "lib",
+   "exports": [
+    "MotivoTelefoneInvalido",
+    "TelefoneNormalizado",
+    "normalizarTelefoneBR"
+   ],
+   "export_default": null,
+   "linhas": 74,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks/system"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/textDiff.ts",
    "camada": "lib",
    "exports": [
@@ -6207,12 +6263,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components/inbox",
     "hooks/chat",
     "hooks/groups",
     "hooks/integrations",
+    "lib",
     "services"
    ],
    "coberto_por_testes": 1,
@@ -6561,7 +6618,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "usado_por_modulos": [
     "components/calls",
     "components/contacts",
@@ -6570,6 +6627,7 @@
     "hooks/contacts",
     "hooks/crm",
     "hooks/sla",
+    "hooks/system",
     "integrations/promo-tarefas",
     "lib",
     "services"

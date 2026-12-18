@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9d419690a932dae0cabdb95d3b5ecba1877c2275",
+  "sha": "4bfe8fd02a3eace4d8b613516e509234cd3647d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 06:42 UTC",
-  "files_total": 15376,
-  "code_files": 8839,
-  "code_lines": 1346152
+  "generated_at": "2026-12-18 07:46 UTC",
+  "files_total": 15383,
+  "code_files": 8846,
+  "code_lines": 1347219
  },
  "version": "1.3.2",
- "facts_hash": "7a866c0299322cb9",
+ "facts_hash": "a1c5eee5a41e5aba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3200,
-   ".tsx": 2713,
-   ".ts": 2285,
+   ".tsx": 2714,
+   ".ts": 2291,
    ".mjs": 514,
    ".py": 125,
    ".cjs": 19,
@@ -84769,7 +84769,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 181
+    "deps_count": 188
    },
    {
     "path": "/2fa",
@@ -88533,7 +88533,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2507,
+  "components_count": 2508,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -90900,6 +90900,10 @@
     "file": "src/hooks/system/useDebounce.ts"
    },
    {
+    "name": "useDeepLinkTelefone",
+    "file": "src/hooks/system/useDeepLinkTelefone.ts"
+   },
+   {
     "name": "useDiagnosticsData",
     "file": "src/hooks/system/useDiagnosticsData.ts"
    },
@@ -92351,8 +92355,8 @@
   },
   {
    "module": "src/components",
-   "files": 2505,
-   "lines": 422900,
+   "files": 2506,
+   "lines": 423102,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -92700,8 +92704,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1205,
-   "lines": 191041,
+   "files": 1207,
+   "lines": 191452,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -93056,14 +93060,16 @@
   },
   {
    "module": "src/lib",
-   "files": 332,
-   "lines": 43109,
+   "files": 336,
+   "lines": 43558,
    "tables": [
     "contacts",
     "conversation_tasks",
     "messages",
+    "profiles",
     "sales_deals",
-    "security_alerts"
+    "security_alerts",
+    "whatsapp_connections"
    ],
    "exports": [
     "a11y.ts: announceStatus, announceAlert",
@@ -93090,6 +93096,7 @@
     "crossTabSendDedupe.ts: SEND_DEDUPE_CHANNEL_NAME, SEND_DEDUPE_WINDOW_MS, SendDedupeClaim, CrossTabSendDedupe, CrossTabSendDedupeOptions, createCrossTabSendDedupe",
     "dashboard-kpi-dictionary.ts: KpiUnit, KpiDefinition, KpiGroup, KPI_DICTIONARY, KPI_DEFINITIONS, findKpiGroup",
     "debounce.ts: debounce, useDebouncedCallback",
+    "deepLinkContato.ts: ResultadoCriacaoContato, nomeDoContatoNovo, criarContatoDoDeepLink",
     "deepLinkZapp.ts: DEEP_LINK_TEXTO_MAX, DEEP_LINK_GRUPOS_MAX, DestinoDeepLinkZapp, normalizarTelefoneDeepLink, normalizarGruposDeepLink, normalizarTextoDeepLink",
     "deployment-update.ts: AcaoNaAtualizacao, decidirAcaoNaAtualizacao, startDeploymentUpdateMonitor, APP_BUILD_ID",
     "downloadFile.ts: DownloadFileOptions, notifyDownloadBlocked, downloadFileWithPermission",
@@ -93104,8 +93111,7 @@
     "emailHtml.ts: sanitizeEmailHtml, buildBodyPreview",
     "emailPagination.ts: collectEmailPages, chunkEmailIds",
     "emailRecipients.ts: ReplyRecipients, extractEmailAddress, parseEmailAddressList, invalidEmailTokens, resolveReplyRecipients, prefixEmailSubject",
-    "emailRichText.ts: emailHtmlToText",
-    "emailThreadQuery.ts: EMAIL_THREAD_PAGE_SIZE, EmailThreadStateFilter, EmailThreadPeriodFilter, EmailThreadListFilters, EmailThreadListQuery, EmailThreadQueryDescriptor"
+    "emailRichText.ts: emailHtmlToText"
    ],
    "docs": [
     "a11y.ts: Accessibility utility for screen reader announcements via ARIA live regions. Uses the live regions added in AppShell.tsx.",
@@ -93180,6 +93186,7 @@
     "src/lib/crossTabSendDedupe.ts",
     "src/lib/dashboard-kpi-dictionary.ts",
     "src/lib/debounce.ts",
+    "src/lib/deepLinkContato.ts",
     "src/lib/deepLinkZapp.ts",
     "src/lib/deployment-update.ts",
     "src/lib/downloadFile.ts",
@@ -93232,14 +93239,13 @@
     "src/lib/offlineQueue.ts",
     "src/lib/openContactChat.ts",
     "src/lib/parseUserAgent.ts",
-    "src/lib/pdfThumbnail.ts",
-    "src/lib/plural.ts"
+    "src/lib/pdfThumbnail.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 94,
-   "lines": 14003,
+   "lines": 14008,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -94953,6 +94959,7 @@
      "src/hooks/sla/useSlaAlertEvents.ts",
      "src/hooks/sla/useSlaViolations.ts",
      "src/hooks/system/useDiagnosticsData.ts",
+     "src/lib/deepLinkContato.ts",
      "src/lib/retry.ts",
      "src/pages/ChatPopup.tsx",
      "src/pages/queue-details/queueMetrics.ts",
@@ -94995,6 +95002,7 @@
      "src/components/contacts/ContactCRMDialog.tsx",
      "src/components/contacts/useContactsCRUD.ts",
      "src/hooks/chat/useNewConversation.ts",
+     "src/lib/deepLinkContato.ts",
      "supabase/functions/_shared/evolution-sync-actions.ts",
      "supabase/functions/_shared/evolution-webhook-handlers.ts"
     ],
@@ -96198,6 +96206,7 @@
      "src/hooks/sla/useSlaViolations.ts",
      "src/hooks/system/useDownloadPermission.ts",
      "src/hooks/ui/useOnboardingChecklist.ts",
+     "src/lib/deepLinkContato.ts",
      "src/pages/admin/loadRolesWithProfiles.ts",
      "src/pages/admin/useRolesPageState.ts",
      "src/services/auth.service.ts",
@@ -97044,6 +97053,7 @@
      "src/hooks/system/useDiagnosticsData.ts",
      "src/hooks/system/useSystemHealthSignals.ts",
      "src/hooks/ui/useOnboardingChecklist.ts",
+     "src/lib/deepLinkContato.ts",
      "supabase/functions/_shared/effect-reconcile.ts",
      "supabase/functions/_shared/evolution-helpers.ts",
      "supabase/functions/_shared/evolution-sync-actions.ts",
@@ -104941,6 +104951,11 @@
     "values": "empty | too-large"
    },
    {
+    "file": "src/lib/telefoneBR.ts",
+    "name": "MotivoTelefoneInvalido",
+    "values": "vazio | curto | ddd_invalido | celular_sem_nove | fixo_invalido | longo"
+   },
+   {
     "file": "src/lib/aiJobs/status.ts",
     "name": "AI_JOB_STATUSES",
     "values": "'queued', 'running', 'partial', 'succeeded', 'failed', 'cancelled', 'outcome_unknown',"
@@ -112715,6 +112730,10 @@
     "msg": "Sem usuário autenticado para salvar a preferência"
    },
    {
+    "file": "src/hooks/system/useDeepLinkTelefone.ts",
+    "msg": "Não foi possível buscar o contato deste telefone."
+   },
+   {
     "file": "src/hooks/system/useDuplicate.ts",
     "msg": "Erro ao duplicar: ${error.message}"
    },
@@ -120199,6 +120218,14 @@
     "text": "permissao de leitura): zero linhas NAO e sucesso."
    },
    {
+    "file": "src/hooks/system/useDeepLinkTelefone.ts",
+    "text": "* `origem` e `ref` são aceitos e apenas registrados em log — a atribuição do"
+   },
+   {
+    "file": "src/hooks/system/useDeepLinkTelefone.ts",
+    "text": "tem exatamente a chave (um `11987654321` não deve abrir a conversa de"
+   },
+   {
     "file": "src/hooks/system/useDiagnosticsData.ts",
     "text": "* Falha de AUTORIZAÇÃO (JWT/RLS/permissão) não é a mesma coisa que serviço fora do ar:"
    },
@@ -120537,6 +120564,10 @@
    {
     "file": "src/lib/dashboard-kpi-dictionary.ts",
     "text": "* Todas as definições, achatadas — útil para busca e validação. */"
+   },
+   {
+    "file": "src/lib/deepLinkContato.ts",
+    "text": "* Teto do nome vindo da URL — defensivo, não é limite do banco. */"
    },
    {
     "file": "src/lib/deployment-update.ts",
@@ -138322,6 +138353,11 @@
     "value": "20"
    },
    {
+    "file": "src/hooks/system/useDeepLinkTelefone.ts",
+    "name": "TEXTO_MAX",
+    "value": "2000"
+   },
+   {
     "file": "src/hooks/system/useDiagnosticsData.ts",
     "name": "REALTIME_PROBE_TIMEOUT_MS",
     "value": "5000"
@@ -138740,6 +138776,16 @@
     "file": "src/lib/crossTabSendDedupe.ts",
     "name": "SEND_DEDUPE_WINDOW_MS",
     "value": "2"
+   },
+   {
+    "file": "src/lib/deepLinkContato.ts",
+    "name": "TELEFONE_DUPLICADO",
+    "value": "'23505'"
+   },
+   {
+    "file": "src/lib/deepLinkContato.ts",
+    "name": "NOME_MAX",
+    "value": "120"
    },
    {
     "file": "src/lib/deepLinkZapp.ts",
@@ -152866,6 +152912,12 @@
     "field": "type",
     "value": "RELEASE",
     "kind": "compara"
+   },
+   {
+    "file": "src/lib/deepLinkContato.ts",
+    "field": "status",
+    "value": "connected",
+    "kind": "filtra"
    },
    {
     "file": "src/lib/emailErrorState.ts",
@@ -183962,6 +184014,26 @@
    {
     "file": "src/components/inbox/__tests__/RealtimeInboxView.contato-fora-lista.test.tsx",
     "name": "sem contato selecionado o estado vazio genérico continua"
+   },
+   {
+    "file": "src/components/inbox/__tests__/RealtimeInboxView.deep-link-draft.test.tsx",
+    "name": "RealtimeInboxView — rascunho do deep link chega ao painel de conversa"
+   },
+   {
+    "file": "src/components/inbox/__tests__/RealtimeInboxView.deep-link-draft.test.tsx",
+    "name": "rascunho do link chega ao ChatPanel quando a conversa abre"
+   },
+   {
+    "file": "src/components/inbox/__tests__/RealtimeInboxView.deep-link-draft.test.tsx",
+    "name": "rascunho guardado antes da Inbox montar ainda é entregue"
+   },
+   {
+    "file": "src/components/inbox/__tests__/RealtimeInboxView.deep-link-draft.test.tsx",
+    "name": "conversa sem rascunho guardado não inventa texto"
+   },
+   {
+    "file": "src/components/inbox/__tests__/RealtimeInboxView.deep-link-draft.test.tsx",
+    "name": "rascunho de outro contato não cai nesta conversa"
    },
    {
     "file": "src/components/inbox/__tests__/RealtimeInboxView.emailChip.test.tsx",
@@ -233860,6 +233932,118 @@
     "name": "cai no espelho do id quando o módulo não existe no menu"
    },
    {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "useDeepLinkTelefone — sem telefone na URL"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "não busca nada quando a URL não tem ?telefone="
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "useDeepLinkTelefone — número recusado"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "avisa e não busca quando o DDD não existe"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "tira ?telefone= da URL mesmo quando o número é recusado"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "useDeepLinkTelefone — contato encontrado"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "normaliza o número, acha o contato e abre a conversa"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "ignora resultado cujo telefone não é exatamente a chave"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "useDeepLinkTelefone — contato ausente ou falha"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "cria o contato quando nenhum tem o telefone e abre a conversa"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "avisa quando a busca falha"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "useDeepLinkTelefone — reentrância"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "busca uma única vez mesmo com o efeito remontando (StrictMode)"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "useDeepLinkTelefone — texto pré-preenchido"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "leva o texto do link para openContactChat"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "passa null quando o link não traz texto"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "texto só com espaços vale como ausente"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "corta texto acima de 2000 caracteres"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "tira ?texto= e ?nome= da URL junto com os outros parâmetros"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "useDeepLinkTelefone — criação do contato"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "passa para a criação o nome que a origem mandou"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "nome só com espaços vale como ausente"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "leva o texto do link para a conversa do contato criado"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "abre sem anunciar criação quando o contato já existia (corrida)"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "não abre nada e explica quando não há conexão do WhatsApp ativa"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "não ressuscita contato da lixeira"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "explica quando o perfil de quem clicou não foi encontrado"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    "name": "explica a falha genérica da criação"
+   },
+   {
     "file": "src/hooks/system/__tests__/useDiagnosticsData.select.test.ts",
     "name": "useDiagnosticsData — select explícito em whatsapp_connections"
    },
@@ -236982,6 +237166,82 @@
    {
     "file": "src/lib/__tests__/dashboard-kpi-dictionary.test.ts",
     "name": "CSAT e NPS declaram o denominador que justifica "
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "nomeDoContatoNovo"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "usa o nome da origem quando vem preenchido"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "cai no número quando a origem não manda nome"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "corta nome absurdo vindo da URL em 120 caracteres"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "criarContatoDoDeepLink — caminho feliz"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "cria com telefone, nome, conexão e assigned_to (exigência da RLS)"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "invalida os contadores de CRM depois de criar"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "a conexão marcada como padrão vence a primeira da lista (E41)"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "ignora a conexão de teste do E2E (P0-1)"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "criarContatoDoDeepLink — recusa antes de criar"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "não cria sem nenhuma conexão conectada"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "não cria quando a leitura das conexões falha"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "não cria sem sessão"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "não cria quando o perfil não existe"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "criarContatoDoDeepLink — telefone já existia"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "abre o contato que já existia quando o insert bate no unique"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "não ressuscita contato na lixeira"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "reporta erro quando o duplicado não é legível"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkContato.test.ts",
+    "name": "reporta erro em falha que não é duplicidade"
    },
    {
     "file": "src/lib/__tests__/deepLinkZapp.test.ts",
@@ -241254,6 +241514,118 @@
    {
     "file": "src/lib/__tests__/talkxCsv.test.ts",
     "name": "célula com fórmula simples só recebe o prefixo, sem aspas"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "normalizarTelefoneBR — celular"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "11 dígitos sem país ganha o 55"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "13 dígitos com país passa igual"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "formato +55 (11) 98765-4321"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "formato (11) 98765-4321"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "marca como celular"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "11 dígitos sem o nono dígito 9 é recusado"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "normalizarTelefoneBR — fixo"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "10 dígitos sem país ganha o 55"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "12 dígitos com país passa igual"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "marca como não-celular"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "celular escrito sem o nono dígito é recusado"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "primeiro dígito 6 não é fixo válido"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "normalizarTelefoneBR — recusas"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "vazio"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "null"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "undefined"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "só pontuação"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "ramal interno de 4 dígitos"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "número sem DDD"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "DDD inexistente (20)"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "DDD inexistente (23)"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "dígitos demais"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "LID de grupo do WhatsApp (15 dígitos) não passa"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "normalizarTelefoneBR — DDD 55"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "celular do DDD 55 sem país"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "celular do DDD 55 com país"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneBR.test.ts",
+    "name": "fixo do DDD 55 sem país"
    },
    {
     "file": "src/lib/__tests__/testIntegrityGuard.test.ts",
@@ -295851,6 +296223,7 @@
       "filtra:src/hooks/integrations/useWhatsAppStatus.ts",
       "filtra:src/hooks/system/useDiagnosticsData.ts",
       "filtra:src/hooks/ui/useOnboardingChecklist.ts",
+      "filtra:src/lib/deepLinkContato.ts",
       "filtra:src/services/evolution.service.ts",
       "filtra:supabase/functions/batch-fetch-avatars/index.ts",
       "filtra:supabase/functions/integration-messages/index.ts",
@@ -369233,6 +369606,24 @@
     "sem contato selecionado o estado vazio genérico continua"
    ]
   },
+  "src/components/inbox/__tests__/RealtimeInboxView.deep-link-draft.test.tsx": {
+   "path": "src/components/inbox/__tests__/RealtimeInboxView.deep-link-draft.test.tsx",
+   "lines": 200,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CONTATO",
+     "value": "'11111111-1111-1111-1111-111111111111'"
+    }
+   ],
+   "tests": [
+    "RealtimeInboxView — rascunho do deep link chega ao painel de conversa",
+    "rascunho do link chega ao ChatPanel quando a conversa abre",
+    "rascunho guardado antes da Inbox montar ainda é entregue",
+    "conversa sem rascunho guardado não inventa texto",
+    "rascunho de outro contato não cai nesta conversa"
+   ]
+  },
   "src/components/inbox/__tests__/RealtimeInboxView.emailChip.test.tsx": {
    "path": "src/components/inbox/__tests__/RealtimeInboxView.emailChip.test.tsx",
    "lines": 154,
@@ -392005,7 +392396,7 @@
   },
   "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx",
-   "lines": 293,
+   "lines": 295,
    "is_test": true,
    "errors": [
     ", async () => {\n    rpcMock.mockResolvedValue({ data: { ok: false, reason: "
@@ -430405,6 +430796,29 @@
     "useDebounce"
    ]
   },
+  "src/hooks/system/useDeepLinkTelefone.ts": {
+   "path": "src/hooks/system/useDeepLinkTelefone.ts",
+   "lines": 148,
+   "exports": [
+    "function useDeepLinkTelefone"
+   ],
+   "errors": [
+    "Não foi possível buscar o contato deste telefone."
+   ],
+   "params": [
+    {
+     "name": "TEXTO_MAX",
+     "value": "2000"
+    }
+   ],
+   "rule_comments": [
+    "* `origem` e `ref` são aceitos e apenas registrados em log — a atribuição do",
+    "tem exatamente a chave (um `11987654321` não deve abrir a conversa de"
+   ],
+   "hooks": [
+    "useDeepLinkTelefone"
+   ]
+  },
   "src/hooks/system/useDiagnosticsData.ts": {
    "path": "src/hooks/system/useDiagnosticsData.ts",
    "lines": 470,
@@ -432047,6 +432461,41 @@
     "devolve id, rótulo e ícone do item do grupo sem título (grupo = null)",
     "devolve o título do grupo quando o item está num grupo nomeado",
     "cai no espelho do id quando o módulo não existe no menu"
+   ]
+  },
+  "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts": {
+   "path": "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+   "lines": 263,
+   "is_test": true,
+   "tests": [
+    "useDeepLinkTelefone — sem telefone na URL",
+    "não busca nada quando a URL não tem ?telefone=",
+    "useDeepLinkTelefone — número recusado",
+    "avisa e não busca quando o DDD não existe",
+    "tira ?telefone= da URL mesmo quando o número é recusado",
+    "useDeepLinkTelefone — contato encontrado",
+    "normaliza o número, acha o contato e abre a conversa",
+    "ignora resultado cujo telefone não é exatamente a chave",
+    "useDeepLinkTelefone — contato ausente ou falha",
+    "cria o contato quando nenhum tem o telefone e abre a conversa",
+    "avisa quando a busca falha",
+    "useDeepLinkTelefone — reentrância",
+    "busca uma única vez mesmo com o efeito remontando (StrictMode)",
+    "useDeepLinkTelefone — texto pré-preenchido",
+    "leva o texto do link para openContactChat",
+    "passa null quando o link não traz texto",
+    "texto só com espaços vale como ausente",
+    "corta texto acima de 2000 caracteres",
+    "tira ?texto= e ?nome= da URL junto com os outros parâmetros",
+    "useDeepLinkTelefone — criação do contato",
+    "passa para a criação o nome que a origem mandou",
+    "nome só com espaços vale como ausente",
+    "leva o texto do link para a conversa do contato criado",
+    "abre sem anunciar criação quando o contato já existia (corrida)",
+    "não abre nada e explica quando não há conexão do WhatsApp ativa",
+    "não ressuscita contato da lixeira",
+    "explica quando o perfil de quem clicou não foi encontrado",
+    "explica a falha genérica da criação"
    ]
   },
   "src/hooks/system/__tests__/useDiagnosticsData.select.test.ts": {
@@ -436010,6 +436459,71 @@
     "useDebouncedCallback"
    ]
   },
+  "src/lib/deepLinkContato.ts": {
+   "path": "src/lib/deepLinkContato.ts",
+   "lines": 127,
+   "exports": [
+    "type ResultadoCriacaoContato",
+    "function nomeDoContatoNovo",
+    "function criarContatoDoDeepLink"
+   ],
+   "tables": [
+    {
+     "table": "whatsapp_connections",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "contacts",
+     "op": "insert,select"
+    },
+    {
+     "table": "contacts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "whatsapp_connections": [
+     "id",
+     "instance_id",
+     "is_default",
+     "name",
+     "status"
+    ],
+    "profiles": [
+     "id",
+     "user_id"
+    ],
+    "contacts": [
+     "deleted_at",
+     "id",
+     "phone"
+    ]
+   },
+   "params": [
+    {
+     "name": "TELEFONE_DUPLICADO",
+     "value": "'23505'"
+    },
+    {
+     "name": "NOME_MAX",
+     "value": "120"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "connected",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "* Teto do nome vindo da URL — defensivo, não é limite do banco. */"
+   ]
+  },
   "src/lib/deepLinkZapp.ts": {
    "path": "src/lib/deepLinkZapp.ts",
    "lines": 91,
@@ -438111,6 +438625,22 @@
     }
    ]
   },
+  "src/lib/telefoneBR.ts": {
+   "path": "src/lib/telefoneBR.ts",
+   "lines": 74,
+   "exports": [
+    "type MotivoTelefoneInvalido",
+    "type TelefoneNormalizado",
+    "function normalizarTelefoneBR"
+   ],
+   "enums": [
+    {
+     "name": "MotivoTelefoneInvalido",
+     "values": "vazio | curto | ddd_invalido | celular_sem_nove | fixo_invalido | longo"
+    }
+   ],
+   "doc": "Normalização de telefone brasileiro para a chave usada em `contacts.phone`. O banco guarda o telefone como dígitos puros, com código do país e sem `+` (`search_contacts` só considera `phone ~ '^[0-9]{10,15}$'`): 12 dígitos para fixo (`55` + DDD + 8) e 13 para celular (`55` + DDD + 9). Todo link que …"
+  },
   "src/lib/textDiff.ts": {
    "path": "src/lib/textDiff.ts",
    "lines": 71,
@@ -438712,6 +439242,41 @@
     "não inventa definição para rótulo desconhecido",
     "a busca livre acha por unidade e por fórmula, não só por nome",
     "CSAT e NPS declaram o denominador que justifica "
+   ]
+  },
+  "src/lib/__tests__/deepLinkContato.test.ts": {
+   "path": "src/lib/__tests__/deepLinkContato.test.ts",
+   "lines": 186,
+   "is_test": true,
+   "errors": [
+    "tabela inesperada: ${tabela}"
+   ],
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "'5511987654321'"
+    }
+   ],
+   "tests": [
+    "nomeDoContatoNovo",
+    "usa o nome da origem quando vem preenchido",
+    "cai no número quando a origem não manda nome",
+    "corta nome absurdo vindo da URL em 120 caracteres",
+    "criarContatoDoDeepLink — caminho feliz",
+    "cria com telefone, nome, conexão e assigned_to (exigência da RLS)",
+    "invalida os contadores de CRM depois de criar",
+    "a conexão marcada como padrão vence a primeira da lista (E41)",
+    "ignora a conexão de teste do E2E (P0-1)",
+    "criarContatoDoDeepLink — recusa antes de criar",
+    "não cria sem nenhuma conexão conectada",
+    "não cria quando a leitura das conexões falha",
+    "não cria sem sessão",
+    "não cria quando o perfil não existe",
+    "criarContatoDoDeepLink — telefone já existia",
+    "abre o contato que já existia quando o insert bate no unique",
+    "não ressuscita contato na lixeira",
+    "reporta erro quando o duplicado não é legível",
+    "reporta erro em falha que não é duplicidade"
    ]
   },
   "src/lib/__tests__/deepLinkZapp.test.ts": {
@@ -440753,6 +441318,41 @@
     "célula com fórmula e ",
     "célula com fórmula e quebra de linha recebe o prefixo e fica numa célula só",
     "célula com fórmula simples só recebe o prefixo, sem aspas"
+   ]
+  },
+  "src/lib/__tests__/telefoneBR.test.ts": {
+   "path": "src/lib/__tests__/telefoneBR.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "tests": [
+    "normalizarTelefoneBR — celular",
+    "11 dígitos sem país ganha o 55",
+    "13 dígitos com país passa igual",
+    "formato +55 (11) 98765-4321",
+    "formato (11) 98765-4321",
+    "marca como celular",
+    "11 dígitos sem o nono dígito 9 é recusado",
+    "normalizarTelefoneBR — fixo",
+    "10 dígitos sem país ganha o 55",
+    "12 dígitos com país passa igual",
+    "marca como não-celular",
+    "celular escrito sem o nono dígito é recusado",
+    "primeiro dígito 6 não é fixo válido",
+    "normalizarTelefoneBR — recusas",
+    "vazio",
+    "null",
+    "undefined",
+    "só pontuação",
+    "ramal interno de 4 dígitos",
+    "número sem DDD",
+    "DDD inexistente (20)",
+    "DDD inexistente (23)",
+    "dígitos demais",
+    "LID de grupo do WhatsApp (15 dígitos) não passa",
+    "normalizarTelefoneBR — DDD 55",
+    "celular do DDD 55 sem país",
+    "celular do DDD 55 com país",
+    "fixo do DDD 55 sem país"
    ]
   },
   "src/lib/__tests__/testIntegrityGuard.test.ts": {
@@ -444259,7 +444859,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 201,
+   "lines": 206,
    "exports": [
     "default Index"
    ],
@@ -485052,10 +485652,27 @@
   }
  },
  "git": {
-  "sha": "9d419690a932dae0cabdb95d3b5ecba1877c2275",
+  "sha": "4bfe8fd02a3eace4d8b613516e509234cd3647d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4bfe8fd0",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(inbox): abre a conversa por telefone via deep link dos outros sistemas (#3835)",
+    "files": [
+     "src/components/inbox/__tests__/RealtimeInboxView.deep-link-draft.test.tsx",
+     "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx",
+     "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+     "src/hooks/system/useDeepLinkTelefone.ts",
+     "src/lib/__tests__/deepLinkContato.test.ts",
+     "src/lib/__tests__/telefoneBR.test.ts",
+     "src/lib/deepLinkContato.ts",
+     "src/lib/telefoneBR.ts",
+     "src/pages/Index.tsx"
+    ]
+   },
    {
     "sha": "9d419690",
     "date": "2026-12-18",
@@ -485521,35 +486138,20 @@
      "src/components/copilot/__tests__/RadarPhase8to15Panel.followup.test.tsx",
      "src/components/inbox/chat/ChatInputArea.tsx"
     ]
-   },
-   {
-    "sha": "1aa70b97",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(integracoes): emite cliente.respondeu v1 a cada resposta de cliente (#4115)",
-    "files": [
-     "ESTADO.md",
-     "docs/integracoes/cliente-respondeu-v1.md",
-     "supabase/config.toml",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/cliente-respondeu-despachar/index.test.ts",
-     "supabase/functions/cliente-respondeu-despachar/index.ts",
-     "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
-    7
+    6
    ],
    [
     "supabase/deployment-manifest.json",
-    7
+    6
    ],
    [
     "supabase/config.toml",
-    5
+    4
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -485568,16 +486170,40 @@
     2
    ],
    [
-    "docs/integracoes/cliente-respondeu-v1.md",
-    2
+    "src/components/inbox/__tests__/RealtimeInboxView.deep-link-draft.test.tsx",
+    1
    ],
    [
-    "supabase/functions/cliente-respondeu-despachar/index.test.ts",
-    2
+    "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx",
+    1
    ],
    [
-    "supabase/functions/cliente-respondeu-despachar/index.ts",
-    2
+    "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
+    1
+   ],
+   [
+    "src/hooks/system/useDeepLinkTelefone.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/deepLinkContato.test.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/telefoneBR.test.ts",
+    1
+   ],
+   [
+    "src/lib/deepLinkContato.ts",
+    1
+   ],
+   [
+    "src/lib/telefoneBR.ts",
+    1
+   ],
+   [
+    "src/pages/Index.tsx",
+    1
    ],
    [
     "docs/pendencias/busca-a-k-do-ma-dulo-x054.md",
@@ -485593,30 +486219,6 @@
    ],
    [
     "src/components/talkx/kit/constants.ts",
-    1
-   ],
-   [
-    "src/components/talkx/useCampaignEditor.ts",
-    1
-   ],
-   [
-    "src/components/talkx/report/TalkXCampaignReport.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/report/__tests__/TalkXCampaignReport.emailRelatorio.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/integrations/__tests__/useTalkXReportEmail.test.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXReportEmail.ts",
-    1
-   ],
-   [
-    "docs/pendencias/filtros-salvos-renomear-atualizar-padra-o-ct018.md",
     1
    ]
   ]

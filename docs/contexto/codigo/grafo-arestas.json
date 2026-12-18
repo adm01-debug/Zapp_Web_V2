@@ -10889,6 +10889,13 @@
    "src/components/layout/SidebarNavItem.tsx",
    "src/components/layout/sidebarNavConfig.ts"
   ],
+  "src/hooks/system/useDeepLinkTelefone.ts": [
+   "src/lib/deepLinkContato.ts",
+   "src/lib/logger.ts",
+   "src/lib/openContactChat.ts",
+   "src/lib/telefoneBR.ts",
+   "src/services/contact.service.ts"
+  ],
   "src/hooks/system/useDiagnosticsData.ts": [
    "src/hooks/realtime/useVisiblePolling.ts",
    "src/integrations/supabase/client.ts",
@@ -11384,6 +11391,13 @@
   "src/lib/crmIntegration.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/lib/deepLinkContato.ts": [
+   "src/hooks/crm/contactsAggregates.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts",
+   "src/lib/queryClient.ts",
+   "src/lib/whatsapp/sendConnection.ts"
+  ],
   "src/lib/deployment-update.ts": [
    "src/lib/logger.ts",
    "src/lib/reload-blockers.ts"
@@ -11664,6 +11678,7 @@
    "src/hooks/communication/useTranscriptionNotifications.ts",
    "src/hooks/inbox/useInboxUnreadTotal.ts",
    "src/hooks/integrations/useGmailOAuth.ts",
+   "src/hooks/system/useDeepLinkTelefone.ts",
    "src/hooks/system/useNavigationHistory.ts",
    "src/hooks/ui/useKeyboardNavigation.ts",
    "src/hooks/ui/useOnboarding.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9d419690a932dae0cabdb95d3b5ecba1877c2275",
+  "commit": "4bfe8fd02a3eace4d8b613516e509234cd3647d7",
   "branch": "main",
-  "data_commit": "2026-12-18T06:10:44Z",
+  "data_commit": "2026-12-18T07:37:56Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4bfe8fd0",
+    "data": "2026-12-18",
+    "assunto": "feat(inbox): abre a conversa por telefone via deep link dos outros sistemas (#3835)"
+   },
    {
     "sha": "9d419690",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "7189c7aa",
     "data": "2026-12-16",
     "assunto": "feat(ia139): anexo no contexto da analise — legenda, nome de arquivo e transcricao por periodo (#4089)"
-   },
-   {
-    "sha": "ad733cfb",
-    "data": "2026-12-15",
-    "assunto": "feat(link): deeplink para conversa do colaborador abre a conversa certa (#4109)"
    }
   ],
-  "arquivos_mudados_7d": 1072,
+  "arquivos_mudados_7d": 1058,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 879
+    "mudancas": 880
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 532
+    "mudancas": 533
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 130
+    "mudancas": 132
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15527,
-  "arquivos_codigo": 5666,
-  "linhas_codigo": 1040439,
+  "arquivos_total": 15534,
+  "arquivos_codigo": 5673,
+  "linhas_codigo": 1041506,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 153,
   "componentes": 989,
-  "hooks": 612,
+  "hooks": 613,
   "edge_functions": 103,
   "tabelas": 276,
   "migrations": 1289,
   "cron_jobs": 56,
-  "testes": 3123,
+  "testes": 3127,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4033
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2505,
-   "linhas": 422900
+   "arquivos": 2506,
+   "linhas": 423102
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1205,
-   "linhas": 191041
+   "arquivos": 1207,
+   "linhas": 191452
   },
   "src/i18n": {
    "arquivos": 2,
@@ -799,8 +799,8 @@
    "linhas": 17858
   },
   "src/lib": {
-   "arquivos": 332,
-   "linhas": 43109
+   "arquivos": 336,
+   "linhas": 43558
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -808,7 +808,7 @@
   },
   "src/pages": {
    "arquivos": 94,
-   "linhas": 14003
+   "linhas": 14008
   },
   "src/providers": {
    "arquivos": 10,

@@ -2994,7 +2994,7 @@
   {
    "modulo": "components/inbox",
    "arquivos": 282,
-   "testes": 374,
+   "testes": 375,
    "linhas": 49857,
    "itens_menu": [
     "Chat"
@@ -13911,9 +13911,9 @@
   },
   {
    "modulo": "hooks/system",
-   "arquivos": 45,
-   "testes": 23,
-   "linhas": 6488,
+   "arquivos": 46,
+   "testes": 24,
+   "linhas": 6636,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14110,6 +14110,7 @@
     "useDebouncedCallback",
     "useDebouncedValue",
     "useDecidirTalkXAbWinner",
+    "useDeepLinkTelefone",
     "useDeleteContactProtectionPolicy",
     "useDeleteConversation",
     "useDeleteDepartmentInvite",
@@ -14592,6 +14593,7 @@
     "useCRUD",
     "useCurrentModule",
     "useDebounce",
+    "useDeepLinkTelefone",
     "useDiagnosticsData",
     "useDocumentBadge",
     "useDownloadPermission",
@@ -16020,9 +16022,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 131,
+   "arquivos": 133,
    "testes": 0,
-   "linhas": 12354,
+   "linhas": 12555,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16076,7 +16078,8 @@
     "talkx_campaigns",
     "talkx_recipients",
     "user_roles",
-    "user_settings"
+    "user_settings",
+    "whatsapp_connections"
    ],
    "rpcs": [
     "can_delete_contacts",
@@ -16119,7 +16122,10 @@
      "get-mapbox-token"
     ],
     "tabelas": [
-     "security_alerts"
+     "contacts",
+     "profiles",
+     "security_alerts",
+     "whatsapp_connections"
     ],
     "rpcs": [
      "clear_login_attempts",
@@ -16248,6 +16254,7 @@
     "hooks/system",
     "integrations/supabase",
     "lib/journey",
+    "lib/whatsapp",
     "services",
     "types"
    ],
@@ -16271,7 +16278,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 127,
+   "testes": 129,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -16806,6 +16813,7 @@
     "hooks/chat",
     "hooks/groups",
     "hooks/integrations",
+    "lib",
     "services"
    ],
    "depende_de_modulos": [],
@@ -16817,7 +16825,7 @@
    "modulo": "pages",
    "arquivos": 18,
    "testes": 0,
-   "linhas": 3252,
+   "linhas": 3257,
    "itens_menu": [
     "Tarefas",
     "Telemetria BD"
@@ -17032,6 +17040,7 @@
     "useDebouncedCallback",
     "useDebouncedValue",
     "useDecidirTalkXAbWinner",
+    "useDeepLinkTelefone",
     "useDeleteConversation",
     "useDeleteDepartmentInvite",
     "useDeleteTeamMessage",
@@ -18662,6 +18671,7 @@
     "useDebouncedCallback",
     "useDebouncedValue",
     "useDecidirTalkXAbWinner",
+    "useDeepLinkTelefone",
     "useDeleteContactProtectionPolicy",
     "useDeleteConversation",
     "useDeleteDepartmentInvite",

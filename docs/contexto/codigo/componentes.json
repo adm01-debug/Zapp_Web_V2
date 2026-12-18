@@ -16278,10 +16278,11 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 201,
+   "linhas": 206,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
+    "useDeepLinkTelefone",
     "useGlobalKeyboard",
     "useGmailOAuth",
     "useInboxUnreadTotal",

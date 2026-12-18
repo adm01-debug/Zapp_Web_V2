@@ -12,17 +12,17 @@
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (525)",
+   "src/hooks (526)",
    "src/components (74)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
-   "src/lib (173)",
+   "src/lib (175)",
    "src/services (22)",
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2348)",
+   "co-localizado (__tests__) (2352)",
    "outro (267)",
    "co-localizado (*.test) (233)"
   ],
@@ -42,7 +42,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (73%)",
+  "servicos": "camelCase (74%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(inbox): abre a conversa por telefone via deep link dos outros sistemas (#3835)",
    "chore(docs): fecha X050, X052, X053, X054 e X082 (já entregues) (#3863)",
    "fix(talkx): catálogo de variáveis inclui {{telefone}} e {{data}} (X087) (#3862)",
    "feat(talkx): botão de enviar relatório da campanha por e-mail (edge órfã ganha chamador) (#4253)",
-   "docs(pendencias): sincroniza o estado de 124 entradas do índice com os cards (#4245)",
-   "feat(contatos): renomear, atualizar e padrão nos filtros salvos (CT-018) (#3859)"
+   "docs(pendencias): sincroniza o estado de 124 entradas do índice com os cards (#4245)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

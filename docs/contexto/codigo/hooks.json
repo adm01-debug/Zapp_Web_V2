@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 612,
+ "total": 613,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -12949,6 +12949,27 @@
     "src/components/ui/command-palette.tsx",
     "src/hooks/analytics/usePerformanceOptimizations.ts",
     "src/hooks/system/index.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/system/useDeepLinkTelefone.ts",
+   "hooks_exportados": [
+    "useDeepLinkTelefone"
+   ],
+   "linhas": 148,
+   "dominio": "hooks/system",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/Index.tsx"
    ],
    "coberto_por_testes": 1
   },

@@ -217,6 +217,7 @@
     "useDebouncedCallback",
     "useDebouncedValue",
     "useDecidirTalkXAbWinner",
+    "useDeepLinkTelefone",
     "useDeleteConversation",
     "useDeleteDepartmentInvite",
     "useDeleteTeamMessage",
@@ -904,6 +905,7 @@
     "useDebouncedCallback",
     "useDebouncedValue",
     "useDecidirTalkXAbWinner",
+    "useDeepLinkTelefone",
     "useDeleteConversation",
     "useDeleteDepartmentInvite",
     "useDeleteTeamMessage",
@@ -1812,7 +1814,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1818
+   "arquivos_puxados": 1821
   },
   {
    "protegida": false,
