@@ -21,11 +21,11 @@ partir do código e falha quando:
 
 | Grupo | Edges |
 |---|---|
-| A | 72 |
+| A | 73 |
 | B | 2 |
 | C | 7 |
 | D | 8 |
-| E | 13 |
+| E | 12 |
 | **total** | **103** |
 
 ## Tabela
@@ -75,7 +75,7 @@ partir do código e falha quando:
 | `detect-new-device` | A | `src/lib/avisoDispositivo.ts:117` |
 | `elevenlabs-agent-token` | E | — sem chamador no repositório — |
 | `elevenlabs-dialogue` | A | `src/components/voice/ElevenLabsDialogue.tsx:63` |
-| `elevenlabs-scribe-token` | A | `src/components/inbox/RealtimeTranscription.tsx:88` · `src/hooks/communication/useVoiceAgent.ts:307` |
+| `elevenlabs-scribe-token` | A | `src/components/inbox/RealtimeTranscription.tsx:88` · `src/hooks/communication/useVoiceAgent.ts:355` |
 | `elevenlabs-sfx` | A | `src/components/settings/media-library/AIGenerateDialog.tsx:31` |
 | `elevenlabs-sts` | A | `src/components/inbox/VoiceChanger.tsx:81` |
 | `elevenlabs-tts` | A | `src/components/inbox/TextToAudioButton.tsx:85` · `src/components/inbox/VoiceSelector.tsx:113` |
@@ -132,7 +132,7 @@ partir do código e falha quando:
 | `tarefas-inbox` | D | `supabase/config.toml:165` |
 | `voice-agent` | A | `src/hooks/voice/processTranscript.ts:12` |
 | `voice-changer` | A | `src/components/inbox/VoiceChangerPicker.tsx:246` |
-| `voice-copilot-action` | E | — sem chamador no repositório — |
+| `voice-copilot-action` | A | `src/hooks/voice/consultaDeConversa.ts:114` |
 | `webauthn` | A | `src/hooks/auth/useWebAuthn.ts:51` · `src/hooks/auth/useWebAuthn.ts:83` · `src/hooks/auth/useWebAuthn.ts:106` · `src/hooks/auth/useWebAuthn.ts:136` |
 | `webhook-diagnostic` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:79` |
 | `webhook-dispatch` | C | `supabase/migrations/20261216210000_api_webhooks_saida.sql:555` · `supabase/config.toml:155` |
@@ -141,7 +141,7 @@ partir do código e falha quando:
 | `zapp-notify` | D | `supabase/config.toml:150` |
 | `zapp-send` | E | sem chamador no repositório |
 
-## Órfãs (12) — GATE B
+## Órfãs (10) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -160,5 +160,4 @@ mantém a lista honesta.
 - `talkx-scheduler`
 - `talkx-storage-purge`
 - `tarefas-api`
-- `voice-copilot-action`
 - `zapp-send`
