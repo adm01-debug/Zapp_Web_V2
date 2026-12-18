@@ -106,9 +106,17 @@ _remover_container_sem_estado() {
   # The same container can be removed twice (contract `trap` plus its own
   # cleanup). Once a run released the roles for that name, repeating the DROP
   # would hit roles the *next* contract already created -- `DROP ROLE IF EXISTS
-  # anon CASCADE` does not care that `anon` was rebuilt.
+  # anon` does not care that `anon` was rebuilt.
+  # `DROP ROLE` nao aceita `CASCADE` (nao existe na gramatica do PostgreSQL):
+  # `DROP ROLE IF EXISTS "anon" CASCADE;` devolve `syntax error at or near
+  # "CASCADE"` e sai 1, o `2>&1` engole o erro e o `|| continue` pula o
+  # marcador -- ou seja, a liberacao SEMPRE foi um no-op e o role sobrevivia
+  # para o proximo contrato bater em `role "anon" already exists`. A limpeza
+  # com estado (abaixo) sempre usou a forma sem `CASCADE`, que funciona: os
+  # grants que o `CASCADE` tentava alcancar somem junto com o
+  # `DROP DATABASE ... WITH (FORCE)` que a antecede.
   for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
-    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || continue
+    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\";" >/dev/null 2>&1 || continue
     # `$RELEASED` sits OUTSIDE `$STATE`: the owner's cleanup wipes
     # `$STATE/<name>.*`, and a memory kept there would be erased with it.
     # `DOCKER_SHIM_STATE_DIR` is pinned to an empty string instead of inheriting
