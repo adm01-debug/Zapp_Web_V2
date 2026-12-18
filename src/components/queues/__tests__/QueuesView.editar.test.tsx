@@ -73,6 +73,9 @@ vi.mock('@/integrations/supabase/client', () => ({
       if (table === 'queue_members') {
         return { select: vi.fn(() => ({ eq: vi.fn().mockResolvedValue({ data: [], error: null }) })) };
       }
+      if (table === 'queue_alert_dismissals') {
+        return { select: vi.fn(() => ({ order: vi.fn().mockResolvedValue({ data: [], error: null }) })) };
+      }
       if (table === 'queue_goals') {
         return { select: vi.fn().mockReturnValue({ order: vi.fn().mockResolvedValue({ data: [], error: null }) }) };
       }
