@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bd4c24e61e579afe458402881d058239238b7655",
+  "commit": "a07403f715135c585f8c688e5b85ef1bfb736811",
   "branch": "main",
-  "data_commit": "2026-12-18T04:46:28Z",
+  "data_commit": "2026-12-18T05:32:00Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a07403f7",
+    "data": "2026-12-18",
+    "assunto": "fix(talkx): catálogo de variáveis inclui {{telefone}} e {{data}} (X087) (#3862)"
+   },
    {
     "sha": "bd4c24e6",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "01000e42",
     "data": "2026-12-15",
     "assunto": "fix(infra): deploy de escopo publica só a função pedida (#4155)"
-   },
-   {
-    "sha": "1adfb3f2",
-    "data": "2026-12-15",
-    "assunto": "feat(cliente-respondeu): ativar consumidor em uma chamada (#4137)"
    }
   ],
-  "arquivos_mudados_7d": 1100,
+  "arquivos_mudados_7d": 1093,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 882
+    "mudancas": 879
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 534
+    "mudancas": 532
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 223
+    "mudancas": 222
    },
    {
     "pasta": "src/hooks/integrations",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 163
+    "mudancas": 159
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -210,23 +210,23 @@
     "mudancas": 19
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 19
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 19
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 18
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 18
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
+    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "mudancas": 12
    },
    {
-    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 12
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15527,
   "arquivos_codigo": 5666,
-  "linhas_codigo": 1040418,
+  "linhas_codigo": 1040439,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2505,
-   "linhas": 422879
+   "linhas": 422900
   },
   "src/config": {
    "arquivos": 3,
@@ -902,7 +902,7 @@
   },
   {
    "arquivo": "src/components/talkx/useCampaignEditor.ts",
-   "linhas": 1412
+   "linhas": 1414
   },
   {
    "arquivo": "src/components/multiplix/MultiplixView.tsx",

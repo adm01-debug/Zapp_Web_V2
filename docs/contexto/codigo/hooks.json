@@ -1462,7 +1462,7 @@
    "hooks_exportados": [
     "useCampaignEditor"
    ],
-   "linhas": 1412,
+   "linhas": 1414,
    "dominio": "components/talkx",
    "tabelas": [
     "profiles",

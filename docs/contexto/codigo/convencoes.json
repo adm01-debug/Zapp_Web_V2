@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(talkx): catálogo de variáveis inclui {{telefone}} e {{data}} (X087) (#3862)",
    "feat(talkx): botão de enviar relatório da campanha por e-mail (edge órfã ganha chamador) (#4253)",
    "docs(pendencias): sincroniza o estado de 124 entradas do índice com os cards (#4245)",
    "feat(contatos): renomear, atualizar e padrão nos filtros salvos (CT-018) (#3859)",
-   "feat(design): dicas uniformes e legenda do ponto azul (Z03) (#3855)",
-   "docs(ledger): registra aplicação em produção das 7 migrations do drift (#3839)"
+   "feat(design): dicas uniformes e legenda do ponto azul (Z03) (#3855)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bd4c24e61e` · branch `main` · 2026-12-18 05:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a07403f715` · branch `main` · 2026-12-18 06:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1776,7 +1776,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PillTone | success \| danger \| warning \| info \| violet \| muted | `src/components/talkx/kit/constants.ts` |
 | TileColor | blue \| red \| green \| violet \| amber | `src/components/talkx/kit/constants.ts` |
 | TEMPLATE_CATEGORIES | 'boas-vindas', 'vendas', 'promocao', 'follow-up', 'pos-venda', 'reativacao', 'catalogo', 'sazonal', 'financeiro', 'geral', | `src/components/talkx/kit/constants.ts` |
-| VARIABLE_KEYS | '{{nome}}', '{{nome_completo}}', '{{apelido}}', '{{empresa}}', '{{saudacao}}', '{{vendedor}}', '{{data_atual}}', '{{link}}' | `src/components/talkx/kit/constants.ts` |
+| VARIABLE_KEYS | '{{nome}}', '{{nome_completo}}', '{{apelido}}', '{{empresa}}', '{{saudacao}}', '{{vendedor}}', '{{data_atual}}', '{{data}}', '{{telefone}}', '{{link}}' | `src/components/talkx/kit/constants.ts` |
 | TalkXTone | primary \| danger \| success \| violet | `src/components/talkx/kit/dialogs.tsx` |
 | TALKX_FORCED_STATES | 'empty', 'loading', 'error', 'crm', 'wa', 'perm' | `src/components/talkx/kit/forcedState.ts` |
 | InsightType | timing \| template \| reactivation \| links \| segment | `src/components/talkx/kit/insight.tsx` |
@@ -4974,7 +4974,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25380 testes em 2720 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25382 testes em 2720 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5814,4 +5814,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | R2-INB-014: `writeText` pode rejeitar (permissão negada / contexto inseguro). Sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | `zappMotion` (`deliberate` + `ease.standard`) — o kit não carrega prazo solto. | `src/components/inbox/chat/motion/DrawLine.tsx` |
 | * Prazo do realce, em ms — derivado de `zappDurations` (nada solto no kit). */ | `src/components/inbox/chat/motion/FlashRing.tsx` |
-| … +2029 linhas — lista completa em `context.json` | |
+| … +2030 linhas — lista completa em `context.json` | |
