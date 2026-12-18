@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ea454c6ef7707ff0650384181fa451d69ff11b04",
+  "sha": "5147e65b36c0a4eddaf3266ac1af32323c70df37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 11:29 UTC",
-  "files_total": 15386,
-  "code_files": 8849,
-  "code_lines": 1347548
+  "generated_at": "2026-12-18 11:56 UTC",
+  "files_total": 15387,
+  "code_files": 8850,
+  "code_lines": 1347692
  },
  "version": "1.3.2",
- "facts_hash": "9b73b777709a5070",
+ "facts_hash": "5fedf387f981865a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -371,7 +371,7 @@
    ".sql": 3200,
    ".tsx": 2715,
    ".ts": 2293,
-   ".mjs": 514,
+   ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -92017,8 +92017,8 @@
   },
   {
    "module": "scripts",
-   "files": 524,
-   "lines": 110669,
+   "files": 525,
+   "lines": 110822,
    "tables": [
     "a",
     "alem_do_limite",
@@ -92356,7 +92356,7 @@
   {
    "module": "src/components",
    "files": 2507,
-   "lines": 423199,
+   "lines": 423190,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -107196,6 +107196,10 @@
    {
     "file": "scripts/ci/redigir-relatorio.mjs",
     "msg": "zip64 nao suportado"
+   },
+   {
+    "file": "scripts/ci/required-checks-coerencia.unit.mjs",
+    "msg": "baseline sem branch_protection_main.required_status_checks"
    },
    {
     "file": "scripts/ci/reuso-arvore.mjs",
@@ -343248,6 +343252,23 @@
    ],
    "doc": "Teste do gate do replay das migrations, que vive no JOB `replay-migrations` de `.github/workflows/db-guard.yml`. Le o YAML como texto (mesmo estilo dos outros `*-workflow.unit.mjs` do repo) para travar o que o job precisa cumprir: * rodar o replay-local.sh DE VERDADE (nao uma copia inline); * so gas …"
   },
+  "scripts/ci/required-checks-coerencia.unit.mjs": {
+   "path": "scripts/ci/required-checks-coerencia.unit.mjs",
+   "lines": 153,
+   "exports": [
+    "function nomesDeJob",
+    "function publicadores",
+    "function checksObrigatorios",
+    "function auditar"
+   ],
+   "errors": [
+    "baseline sem branch_protection_main.required_status_checks"
+   ],
+   "rule_comments": [
+    "// Regra que este arquivo trava: todo check obrigatorio da branch protection tem"
+   ],
+   "doc": "Coerencia entre os checks obrigatorios da `main` e os workflows que os publicam. Incidente que este teste previne (13/12/2026): o check obrigatorio `Replay local das migrations` e publicado pelo job de mesmo nome em `.github/workflows/db-guard.yml` — nao pelo workflow chamado \"Replay ...\". Como o no …"
+  },
   "scripts/ci/reuso-arvore.mjs": {
    "path": "scripts/ci/reuso-arvore.mjs",
    "lines": 132,
@@ -366022,7 +366043,7 @@
   },
   "src/components/inbox/ChatPanel.tsx": {
    "path": "src/components/inbox/ChatPanel.tsx",
-   "lines": 601,
+   "lines": 597,
    "exports": [
     "function ChatPanel"
    ],
@@ -371748,7 +371769,7 @@
   },
   "src/components/inbox/chat/ChatDialogs.tsx": {
    "path": "src/components/inbox/chat/ChatDialogs.tsx",
-   "lines": 88,
+   "lines": 83,
    "exports": [
     "function ChatDialogs"
    ]
@@ -485775,10 +485796,32 @@
   }
  },
  "git": {
-  "sha": "ea454c6ef7707ff0650384181fa451d69ff11b04",
+  "sha": "5147e65b36c0a4eddaf3266ac1af32323c70df37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "5147e65b",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "refactor(inbox): dialogKeys vira fonte unica dos tipos de dialogo do chat (#3930)",
+    "files": [
+     "docs/pendencias/componentes-sem-uso-reslimpeza.md",
+     "src/components/inbox/ChatPanel.tsx",
+     "src/components/inbox/chat/ChatDialogs.tsx",
+     "src/components/inbox/chat/ChatPanelHeader.tsx"
+    ]
+   },
+   {
+    "sha": "82849818",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "chore(ci): guard de coerencia entre checks obrigatorios e workflows (#3926)",
+    "files": [
+     "scripts/ci/README.md",
+     "scripts/ci/required-checks-coerencia.unit.mjs"
+    ]
+   },
    {
     "sha": "ea454c6e",
     "date": "2026-12-18",
@@ -486126,147 +486169,20 @@
      "supabase/functions/integration-messages/index.test.ts",
      "supabase/functions/integration-messages/index.ts"
     ]
-   },
-   {
-    "sha": "4caf0f28",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(ci): destrava gates da malha de eventos do kit (0.19.8) e leva o Zapp de 0.3.1 para o motor completo (#4165)",
-    "files": [
-     ".promo-tarefas.lock",
-     "ESTADO.md",
-     "docs/DEPLOYMENT.md",
-     "docs/integracoes/EVENTOS_INBOX.md",
-     "docs/integracoes/pode-fechar-formalizacao.md",
-     "docs/pendencias/pode-fechar-evento-kit.md",
-     "eslint.config.js",
-     "scripts/automation.config.json",
-     "scripts/check-migrations.mjs",
-     "scripts/check-promo-tarefas.mjs",
-     "scripts/ci/deno.lock",
-     "scripts/ci/edge-env-baseline.json",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/db-audit/known-violations.json",
-     "scripts/db-audit/realtime-publication-baseline.json",
-     "scripts/db-audit/runtime-config.test.sh",
-     "src/vendor/promo-tarefas/adapter.ts",
-     "src/vendor/promo-tarefas/adapters/__tests__/supabaseTarefas.test.ts",
-     "src/vendor/promo-tarefas/adapters/supabaseConversationTasks.ts",
-     "src/vendor/promo-tarefas/adapters/supabaseTarefas.ts",
-     "src/vendor/promo-tarefas/adapters/supabaseTarefasPainel.ts",
-     "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/PainelColaboracao.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TarefasExemplo.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksBoardMode.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.perda.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.quadros.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/taskComponents.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/BoardColumn.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/QuadroSelector.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/TasksBoardMode.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/__tests__/BoardColumn.politica-coluna.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/__tests__/BoardColumn.subtitulo-limite.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/__tests__/resolveDragEnd.limites.test.ts",
-     "src/vendor/promo-tarefas/components/tasks/board/boardInteracao.ts",
-     "src/vendor/promo-tarefas/components/tasks/board/resolveDragEnd.ts",
-     "src/vendor/promo-tarefas/components/tasks/exemplo/TarefasExemplo.tsx",
-     "src/vendor/promo-tarefas/components/tasks/exemplo/dadosDeExemplo.ts",
-     "src/vendor/promo-tarefas/components/tasks/shared/CancelarTarefaDialog.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/ContactCombobox.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/QuickAdd.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/WorkItemSheet.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/sheet/PainelColaboracao.tsx",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/checklistObrigatorio.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/colaboracao.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/colunasPorTime.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/diasUteis.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/fixturesEquipe.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/horasUteis.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/prazoUtil.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/quadroAvancado.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/quadrosELimites.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/recorrencia.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/checklistObrigatorio.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/colaboracao.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/colunasPorTime.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/horasUteis.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/prazoUtil.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/quadroAvancado.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/recorrencia.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useMyWorkItems.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/usePerda.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useQuadros.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemExtra.types.ts",
-     "src/vendor/promo-tarefas/index.ts",
-     "supabase/config.toml",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/pode-fechar.test.ts",
-     "supabase/functions/_shared/pode-fechar.ts",
-     "supabase/functions/_shared/promo-tarefas/api.ts",
-     "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
-     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
-     "supabase/functions/_shared/promo-tarefas/banco.ts",
-     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
-     "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
-     "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.ts",
-     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-     "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
-     "supabase/functions/_shared/promo-tarefas/envelope.ts",
-     "supabase/functions/_shared/promo-tarefas/eventos.ts",
-     "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
-     "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
-     "supabase/functions/_shared/promo-tarefas/http.ts",
-     "supabase/functions/_shared/promo-tarefas/inbox.ts",
-     "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
-     "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
-     "supabase/functions/eventos-despachante/index.ts",
-     "supabase/functions/eventos-inbox/index.ts",
-     "supabase/functions/tarefas-api/index.ts",
-     "supabase/functions/tarefas-inbox/index.ts",
-     "supabase/functions/whatsapp-webhook/index.test.ts",
-     "supabase/functions/whatsapp-webhook/index.ts",
-     "supabase/migrations/20261215021000_promo_eventos.sql",
-     "supabase/migrations/20261215021100_promo_eventos_despachante_cron.sql",
-     "supabase/migrations/20261215021200_pode_fechar_sinais.sql",
-     "supabase/migrations/20261215021300_eventos_inbox_colaborador.sql",
-     "supabase/promo-tarefas/modelo_chaves_mestras.sql",
-     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-     "supabase/promo-tarefas/promo_tarefas_modelo.sql"
-    ]
-   },
-   {
-    "sha": "7189c7aa",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(ia139): anexo no contexto da analise — legenda, nome de arquivo e transcricao por periodo (#4089)",
-    "files": [
-     "ESTADO.md",
-     "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/evolution-media.interactive-reply.test.ts",
-     "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
-     "supabase/functions/_shared/ai-conversation-pipeline.ts",
-     "supabase/functions/_shared/conteudo-para-ia.ts",
-     "supabase/functions/_shared/evolution-media.ts",
-     "supabase/functions/_shared/evolution-webhook-messages.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
-    6
-   ],
-   [
-    "supabase/deployment-manifest.json",
-    5
+    4
    ],
    [
     "supabase/config.toml",
-    4
+    3
+   ],
+   [
+    "supabase/deployment-manifest.json",
+    3
    ],
    [
     "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
@@ -486277,16 +486193,28 @@
     2
    ],
    [
-    "docs/integracoes/EVENTOS_INBOX.md",
-    2
+    "docs/pendencias/componentes-sem-uso-reslimpeza.md",
+    1
    ],
    [
-    "docs/pendencias/pode-fechar-evento-kit.md",
-    2
+    "src/components/inbox/ChatPanel.tsx",
+    1
    ],
    [
-    "scripts/automation.config.json",
-    2
+    "src/components/inbox/chat/ChatDialogs.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/ChatPanelHeader.tsx",
+    1
+   ],
+   [
+    "scripts/ci/README.md",
+    1
+   ],
+   [
+    "scripts/ci/required-checks-coerencia.unit.mjs",
+    1
    ],
    [
     "docs/pendencias/internacionalizaa-a-o-pt-en-es-l16.md",
@@ -486322,18 +486250,6 @@
    ],
    [
     "src/components/inbox/InteractiveMessage.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/__tests__/InteractiveMessage.call-button.test.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/helloWeb.test.ts",
-    1
-   ],
-   [
-    "src/lib/helloWeb.ts",
     1
    ]
   ]

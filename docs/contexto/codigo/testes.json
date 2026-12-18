@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3129,
+ "total": 3130,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2821
+  "unit": 2822
  },
  "onde_ficam": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 267
+   "arquivos": 268
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2029,6 +2029,13 @@
    "testa": [
     "scripts/ci/check-workflow-pins.mjs"
    ],
+   "casos": 9
+  },
+  {
+   "arquivo": "scripts/ci/required-checks-coerencia.unit.mjs",
+   "tipo": "unit",
+   "linhas": 153,
+   "testa": [],
    "casos": 9
   },
   {

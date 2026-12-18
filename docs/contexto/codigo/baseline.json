@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ea454c6ef7707ff0650384181fa451d69ff11b04",
+  "commit": "5147e65b36c0a4eddaf3266ac1af32323c70df37",
   "branch": "main",
-  "data_commit": "2026-12-18T11:27:39Z",
+  "data_commit": "2026-12-18T11:55:14Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5147e65b",
+    "data": "2026-12-18",
+    "assunto": "refactor(inbox): dialogKeys vira fonte unica dos tipos de dialogo do chat (#3930)"
+   },
+   {
+    "sha": "82849818",
+    "data": "2026-12-18",
+    "assunto": "chore(ci): guard de coerencia entre checks obrigatorios e workflows (#3926)"
+   },
    {
     "sha": "ea454c6e",
     "data": "2026-12-18",
@@ -121,19 +131,9 @@
     "sha": "16a818c8",
     "data": "2026-12-16",
     "assunto": "feat(motor-tarefas): instala e agenda o motor de tarefas no banco (#4175)"
-   },
-   {
-    "sha": "51364d39",
-    "data": "2026-12-16",
-    "assunto": "fix(team-chat): logar CHANNEL_ERROR e revalidar na re-inscricao (F88/TC-81) (#4004)"
-   },
-   {
-    "sha": "68b456f9",
-    "data": "2026-12-16",
-    "assunto": "docs(ledger): corrige o C16 sobre o MetricComponents estar consumido (#3998)"
    }
   ],
-  "arquivos_mudados_7d": 1065,
+  "arquivos_mudados_7d": 1068,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 874
+    "mudancas": 875
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15537,
-  "arquivos_codigo": 5676,
-  "linhas_codigo": 1041835,
+  "arquivos_total": 15538,
+  "arquivos_codigo": 5677,
+  "linhas_codigo": 1041979,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 276,
   "migrations": 1289,
   "cron_jobs": 56,
-  "testes": 3129,
+  "testes": 3130,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4033
@@ -659,8 +659,8 @@
    "linhas": 149
   },
   "scripts/ci": {
-   "arquivos": 237,
-   "linhas": 51164
+   "arquivos": 238,
+   "linhas": 51317
   },
   "scripts/db": {
    "arquivos": 2,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2507,
-   "linhas": 423199
+   "linhas": 423190
   },
   "src/config": {
    "arquivos": 3,

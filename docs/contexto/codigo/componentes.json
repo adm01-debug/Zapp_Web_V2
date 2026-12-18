@@ -5660,7 +5660,7 @@
     "ChatDialogs"
    ],
    "export_default": null,
-   "linhas": 88,
+   "linhas": 83,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -6415,7 +6415,7 @@
     "ChatPanel"
    ],
    "export_default": null,
-   "linhas": 601,
+   "linhas": 597,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAmbientColor",

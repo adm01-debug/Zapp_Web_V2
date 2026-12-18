@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2640,
- "arestas": 9214,
+ "arestas": 9217,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -477,7 +477,6 @@
   "src/components/effects/ScrollEffects.tsx",
   "src/components/inbox/AIToolsPopover.tsx",
   "src/components/inbox/MessagePreview.tsx",
-  "src/components/inbox/chat/dialogKeys.ts",
   "src/components/inbox/chat/index.ts",
   "src/components/inbox/copilot/InsightCard.tsx",
   "src/components/inbox/tabs/ContactStatsStrip.tsx",

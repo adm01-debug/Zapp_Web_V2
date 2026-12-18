@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (2354)",
-   "outro (267)",
+   "outro (268)",
    "co-localizado (*.test) (233)"
   ],
   "edge_functions": "supabase/functions",
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor(inbox): dialogKeys vira fonte unica dos tipos de dialogo do chat (#3930)",
+   "chore(ci): guard de coerencia entre checks obrigatorios e workflows (#3926)",
    "feat(i18n): idioma escolhido sobrevive ao reload e espanhol completo (L-16) (#3917)",
    "docs(ledger): corrige a lição de UI (S46) e fecha a conferência dos guards do banco (F93) (#3886)",
-   "feat(inbox): botao de ligar da mensagem interativa abre a central (Hello V3) (#3851)",
-   "docs(contatos): tipos canonicos, decisao Sicoob, delete_contact e fonte de icone/cor (C100-94) (#3877)",
-   "chore(pendencias): reverifica os 8 PARCIAL P2 restantes contra a main (#3868)"
+   "feat(inbox): botao de ligar da mensagem interativa abre a central (Hello V3) (#3851)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -3264,6 +3264,7 @@
    "src/components/inbox/chat/SendErrorBanner.tsx",
    "src/components/inbox/chat/UnconfirmedMessagesPanel.tsx",
    "src/components/inbox/chat/chatMessageNavigation.ts",
+   "src/components/inbox/chat/dialogKeys.ts",
    "src/components/inbox/chat/messageSendTimeline.ts",
    "src/components/inbox/chat/useChatPanelHandlers.ts",
    "src/components/inbox/template-utils.ts",
@@ -3994,6 +3995,7 @@
    "src/components/inbox/RealtimeTranscription.tsx",
    "src/components/inbox/ScheduleMessageDialog.tsx",
    "src/components/inbox/TransferDialog.tsx",
+   "src/components/inbox/chat/dialogKeys.ts",
    "src/hooks/chat/useForwardMessage.ts",
    "src/types/chat.ts"
   ],
@@ -4106,6 +4108,7 @@
    "src/components/inbox/chat/CrmBadges.tsx",
    "src/components/inbox/chat/PinnedConversationsStack.tsx",
    "src/components/inbox/chat/contactPresence.ts",
+   "src/components/inbox/chat/dialogKeys.ts",
    "src/components/inbox/conversation-list/ConversationReopenDialog.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
