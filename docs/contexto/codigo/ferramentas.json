@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5000)",
+   "TypeScript (5003)",
    "Markdown (4033)",
    "SQL (3200)",
    "JSON (1942)",
@@ -1293,7 +1293,7 @@
   {
    "arquivo": "ESTADO.md",
    "titulo": "ESTADO.md — o que está ligado e quem chama",
-   "linhas": 160
+   "linhas": 159
   },
   {
    "arquivo": "FEATURE_REGISTRY.md",

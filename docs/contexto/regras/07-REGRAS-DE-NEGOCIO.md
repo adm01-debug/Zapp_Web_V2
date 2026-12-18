@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5f5238baf1` · branch `main` · 2026-12-18 05:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bd4c24e61e` · branch `main` · 2026-12-18 05:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4974,7 +4974,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25366 testes em 2718 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25380 testes em 2720 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5278,7 +5278,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx` | 17 | TeamChatHeader — fixar/arquivar · sem callback não há item (nem placeholder desabilitado) · itens habilitados disparam o callback e o rótulo segue o estado · TeamChatHeader — renomear, sair, transferir … |
 | `src/components/ui/__tests__/timers-unmount.test.tsx` | 17 | skip-link · não abre varredura por intervalo e limpa o aviso de Tab no unmount · não renderiza <nav> vazio quando nenhum alvo existe na tela · a detecção de alvo é por mutação do documento, não por intervalo … |
 | `src/hooks/__tests__/useAudioRecorder.test.ts` | 17 | useAudioRecorder · initializes with isRecording false · initializes with duration 0 · initializes with audioUrl null … |
-| … +2418 linhas — lista completa em `context.json` | | |
+| … +2420 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5391,6 +5391,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `invoke(` | `src/hooks/integrations/useMultiplixAudience.ts` |
 | `invoke(` | `src/hooks/integrations/useMultiplixDispatches.ts` |
 | `invoke(` | `src/hooks/integrations/useTalkX.ts` |
+| `invoke(` | `src/hooks/integrations/useTalkXReportEmail.ts` |
 | `invoke(` | `src/hooks/integrations/useWhatsAppMaintenanceWindow.ts` |
 | `invoke(` | `src/hooks/integrations/useWhatsAppStatus.ts` |
 | `notifyAboutIncomingMessage` | `src/hooks/realtime/incomingAlertScope.ts` |
@@ -5813,4 +5814,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | R2-INB-014: `writeText` pode rejeitar (permissão negada / contexto inseguro). Sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | `zappMotion` (`deliberate` + `ease.standard`) — o kit não carrega prazo solto. | `src/components/inbox/chat/motion/DrawLine.tsx` |
 | * Prazo do realce, em ms — derivado de `zappDurations` (nada solto no kit). */ | `src/components/inbox/chat/motion/FlashRing.tsx` |
-| … +2027 linhas — lista completa em `context.json` | |
+| … +2029 linhas — lista completa em `context.json` | |

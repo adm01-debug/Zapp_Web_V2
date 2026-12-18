@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5f5238baf141db1081fd823ee35249ae0ea91c99",
+  "commit": "bd4c24e61e579afe458402881d058239238b7655",
   "branch": "main",
-  "data_commit": "2026-12-18T03:16:44Z",
+  "data_commit": "2026-12-18T04:46:28Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "bd4c24e6",
+    "data": "2026-12-18",
+    "assunto": "feat(talkx): botão de enviar relatório da campanha por e-mail (edge órfã ganha chamador) (#4253)"
+   },
    {
     "sha": "5f5238ba",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "1adfb3f2",
     "data": "2026-12-15",
     "assunto": "feat(cliente-respondeu): ativar consumidor em uma chamada (#4137)"
-   },
-   {
-    "sha": "135f86d3",
-    "data": "2026-12-15",
-    "assunto": "feat(ia-tools): comparar duas geracoes no historico de IA (IA-069) (#4106)"
    }
   ],
-  "arquivos_mudados_7d": 1097,
+  "arquivos_mudados_7d": 1100,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 533
+    "mudancas": 534
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 203
+    "mudancas": 205
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15524,
-  "arquivos_codigo": 5663,
-  "linhas_codigo": 1040034,
+  "arquivos_total": 15527,
+  "arquivos_codigo": 5666,
+  "linhas_codigo": 1040418,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 153,
   "componentes": 989,
-  "hooks": 611,
+  "hooks": 612,
   "edge_functions": 103,
   "tabelas": 276,
   "migrations": 1289,
   "cron_jobs": 56,
-  "testes": 3121,
+  "testes": 3123,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4033
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2504,
-   "linhas": 422729
+   "arquivos": 2505,
+   "linhas": 422879
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1203,
-   "linhas": 190807
+   "arquivos": 1205,
+   "linhas": 191041
   },
   "src/i18n": {
    "arquivos": 2,
@@ -1334,7 +1334,6 @@
    "send-rate-limit-alert",
    "talkx-ai",
    "talkx-data-jobs",
-   "talkx-report",
    "talkx-scheduler",
    "talkx-storage-purge",
    "tarefas-api",

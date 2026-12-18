@@ -627,6 +627,7 @@
     "useTalkXOptoutKeywords",
     "useTalkXOverviewStats",
     "useTalkXRecipientsPage",
+    "useTalkXReportEmail",
     "useTalkXResumeChecklist",
     "useTalkXSegmentProgress",
     "useTalkXSegmentTags",
@@ -1271,6 +1272,7 @@
     "useTalkXOptoutKeywords",
     "useTalkXOverviewStats",
     "useTalkXRecipientsPage",
+    "useTalkXReportEmail",
     "useTalkXResumeChecklist",
     "useTalkXSegmentProgress",
     "useTalkXSegmentTags",
@@ -1716,6 +1718,7 @@
     "sentiment-alert",
     "status",
     "talkx-link",
+    "talkx-report",
     "talkx-send",
     "voice-agent",
     "voice-changer",
@@ -1809,7 +1812,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1817
+   "arquivos_puxados": 1818
   },
   {
    "protegida": false,
@@ -9146,6 +9149,7 @@
     "useTalkXOptoutKeywords",
     "useTalkXOverviewStats",
     "useTalkXRecipientsPage",
+    "useTalkXReportEmail",
     "useTalkXResumeChecklist",
     "useTalkXSegmentProgress",
     "useTalkXSegmentTags",
@@ -9257,6 +9261,7 @@
     "useTalkXOptoutKeywords",
     "useTalkXOverviewStats",
     "useTalkXRecipientsPage",
+    "useTalkXReportEmail",
     "useTalkXResumeChecklist",
     "useTalkXSegmentProgress",
     "useTalkXSegmentTags",
@@ -9361,6 +9366,7 @@
     "external-db-proxy",
     "promogifts-catalog",
     "talkx-link",
+    "talkx-report",
     "talkx-send"
    ],
    "canais_realtime": [
@@ -9393,7 +9399,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 335
+   "arquivos_puxados": 336
   },
   {
    "id": "talkx-kit",
@@ -10078,6 +10084,7 @@
     "useTalkXOptoutKeywords",
     "useTalkXOverviewStats",
     "useTalkXRecipientsPage",
+    "useTalkXReportEmail",
     "useTalkXResumeChecklist",
     "useTalkXSegmentProgress",
     "useTalkXSegmentTags",
@@ -10688,6 +10695,7 @@
     "useTalkXOptoutKeywords",
     "useTalkXOverviewStats",
     "useTalkXRecipientsPage",
+    "useTalkXReportEmail",
     "useTalkXResumeChecklist",
     "useTalkXSegmentProgress",
     "useTalkXSegmentTags",
@@ -11119,6 +11127,7 @@
     "sentiment-alert",
     "status",
     "talkx-link",
+    "talkx-report",
     "talkx-send",
     "voice-changer",
     "webauthn",
@@ -11209,7 +11218,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1719
+   "arquivos_puxados": 1720
   },
   {
    "id": "team-chat",

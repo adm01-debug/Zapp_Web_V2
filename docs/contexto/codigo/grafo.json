@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2635,
- "arestas": 9199,
+ "nos": 2636,
+ "arestas": 9201,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -106,7 +106,7 @@
   },
   {
    "arquivo": "src/hooks/integrations/useTalkX.ts",
-   "importado_por": 55
+   "importado_por": 56
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
@@ -125,15 +125,15 @@
    "importado_por": 47
   },
   {
+   "arquivo": "src/lib/supabaseHelpers.ts",
+   "importado_por": 46
+  },
+  {
    "arquivo": "src/components/ui/tabs.tsx",
    "importado_por": 45
   },
   {
    "arquivo": "src/hooks/integrations/useGmail.ts",
-   "importado_por": 45
-  },
-  {
-   "arquivo": "src/lib/supabaseHelpers.ts",
    "importado_por": 45
   },
   {

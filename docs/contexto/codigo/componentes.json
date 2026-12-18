@@ -12538,11 +12538,12 @@
     "TalkXCampaignReportProps"
    ],
    "export_default": null,
-   "linhas": 425,
+   "linhas": 437,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useDownloadPermission",
     "useTalkXCampaignHeatmap",
+    "useTalkXReportEmail",
     "useTalkXSegmentProgress"
    ],
    "tabelas": [],

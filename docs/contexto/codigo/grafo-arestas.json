@@ -7641,6 +7641,7 @@
    "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx",
    "src/hooks/integrations/useTalkX.ts",
    "src/hooks/integrations/useTalkXCampaignHeatmap.ts",
+   "src/hooks/integrations/useTalkXReportEmail.ts",
    "src/hooks/integrations/useTalkXSegmentProgress.ts",
    "src/hooks/system/useDownloadPermission.ts",
    "src/lib/downloadFile.ts",
@@ -10494,6 +10495,9 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useTalkXRecipientsPage.ts": [
+   "src/lib/supabaseHelpers.ts"
+  ],
+  "src/hooks/integrations/useTalkXReportEmail.ts": [
    "src/lib/supabaseHelpers.ts"
   ],
   "src/hooks/integrations/useTalkXResumeChecklist.ts": [
