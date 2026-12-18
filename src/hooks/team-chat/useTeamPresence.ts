@@ -1,5 +1,8 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { getLogger } from '@/lib/logger';
+
+const log = getLogger('useTeamPresence');
 
 export interface PresenceUser { userId: string; name: string; onlineAt: string; }
 
@@ -26,6 +29,10 @@ export function useTeamPresence(
         setOnlineUsers(users);
       })
       .subscribe(async (status) => {
+        // F88: canal de presença caía sem rastro; quem estava online congelava na tela.
+        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+          log.warn('team:presence CHANNEL_ERROR', { conversationId, status });
+        }
         if (status === 'SUBSCRIBED') {
           await channel.track({ name: currentUserName ?? '', onlineAt: new Date().toISOString() });
         }
