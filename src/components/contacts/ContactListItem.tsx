@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { usePointerCoarse } from '@/integrations/promo-tarefas';
 import { HighlightText } from './HighlightText';
 import { ContactPortrait } from './ContactPortrait';
+import { registrarHandoffExterno } from '@/lib/security/externalHandoff';
 import { toContactDisplay } from './contactDisplay';
 import { canDeleteContact } from './contactPermissions';
 import type { ContactItemProps } from './types';
@@ -174,7 +175,8 @@ export function ContactListItem({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="truncate transition-colors hover:text-primary"
-                title={display.telefone}
+                title={`${display.telefone} — abre o WhatsApp (app externo)`}
+                onClick={() => registrarHandoffExterno('whatsapp', `https://wa.me/${contact.phone.replace(/\D/g, '')}`, 'lista-de-contatos')}
               >
                 {display.telefone}
               </a>
@@ -186,7 +188,8 @@ export function ContactListItem({
               <a
                 href={`mailto:${display.email}`}
                 className="truncate text-[hsl(var(--contacts-muted))] transition-colors hover:text-primary"
-                title={display.email}
+                title={`${display.email} — abre o app de e-mail (externo)`}
+                onClick={() => registrarHandoffExterno('email', `mailto:${display.email}`, 'lista-de-contatos')}
               >
                 {display.email}
               </a>

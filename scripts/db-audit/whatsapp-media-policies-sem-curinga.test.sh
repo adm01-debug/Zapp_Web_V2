@@ -26,7 +26,7 @@ migrations_dir="$repo_root/supabase/migrations"
 old_migration="$migrations_dir/20260930700000_fix_whatsapp_storage_policies.sql"
 fix_migration_name="20261011003024_whatsapp_media_policies_sem_curinga_like.sql"
 fix_migration="$migrations_dir/$fix_migration_name"
-postgres_image="${WHATSAPP_MEDIA_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${WHATSAPP_MEDIA_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="whatsapp-media-policies-$$"
 test_password="whatsapp_media_test_only"
 
@@ -52,7 +52,7 @@ done
 psql_test >/dev/null <<'SQL'
 CREATE SCHEMA extensions;
 CREATE EXTENSION pg_trgm WITH SCHEMA extensions;
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE SCHEMA storage;
 
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
@@ -64,9 +64,9 @@ CREATE FUNCTION storage.foldername(name text) RETURNS text[] LANGUAGE sql IMMUTA
   SELECT (string_to_array(name, '/'))[1:greatest(array_length(string_to_array(name, '/'), 1) - 1, 0)]
 $$;
 
-CREATE ROLE anon;
-CREATE ROLE authenticated;
-CREATE ROLE service_role;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role; END IF; END $zap$;
 GRANT USAGE ON SCHEMA auth, storage TO anon, authenticated, service_role;
 
 CREATE TYPE public.app_role AS ENUM ('admin', 'supervisor', 'agent');

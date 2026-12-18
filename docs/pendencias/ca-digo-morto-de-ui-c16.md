@@ -112,3 +112,6 @@ Nenhuma registrada.
 
 - —
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> ## Reconferencia 16/12/2026 é os dois ultimos orfaos sem justificativa nesta lista

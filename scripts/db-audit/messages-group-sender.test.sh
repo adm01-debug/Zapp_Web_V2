@@ -24,7 +24,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="${MESSAGE_GROUP_SENDER_MIGRATION:-$repo_root/supabase/migrations/20261011140613_messages_group_sender.sql}"
 helpers_migration="$repo_root/supabase/migrations/20260909200000_harden_inbox_contact_authorization.sql"
 messages_rls_migration="$repo_root/supabase/migrations/20260902023200_consolidate_rls_select_messages_contacts.sql"
-postgres_image="${MESSAGES_GROUP_SENDER_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${MESSAGES_GROUP_SENDER_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-messages-group-sender-$$"
 
 cleanup() {
@@ -91,10 +91,10 @@ done
 # ---------------------------------------------------------------------------
 psql_sql "
   CREATE EXTENSION IF NOT EXISTS pgcrypto;
-  CREATE SCHEMA auth;
-  CREATE ROLE anon NOLOGIN;
-  CREATE ROLE authenticated NOLOGIN;
-  CREATE ROLE service_role NOLOGIN BYPASSRLS;
+  CREATE SCHEMA IF NOT EXISTS auth;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END \$zap\$;
   CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
     AS \$\$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid \$\$;
   CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE

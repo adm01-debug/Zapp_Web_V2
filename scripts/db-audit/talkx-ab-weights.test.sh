@@ -35,7 +35,7 @@ else
     || { printf 'FAIL: esperava exatamente 1 migration talkx_ab_weights_constraint, achei %s\n' "${#migration_candidates[@]}" >&2; exit 1; }
   migration_n103="${migration_candidates[0]}"
 fi
-postgres_image="${TALKX_AB_WEIGHTS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_AB_WEIGHTS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-ab-weights-test-$$"
 test_password="talkx_ab_weights_test_only"
 
@@ -124,13 +124,13 @@ CREATE TABLE public.profiles (
 -- Roles necessarios para que a migration nao falhe no REVOKE/GRANT.
 DO $$ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
-    CREATE ROLE anon;
+    DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF; END $zap$;
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
-    CREATE ROLE authenticated;
+    DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF; END $zap$;
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN
-    CREATE ROLE service_role;
+    DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role; END IF; END $zap$;
   END IF;
 END $$;
 SQL

@@ -18,6 +18,8 @@ export function loadBaseline() {
 export function validatePgCronJobs(currentJobs, baseline) {
   const failures = [];
   const baselineByName = new Map(baseline.cron_jobs.map((j) => [j.jobname, j]));
+  // GUARD: expurgos desligados pela regra do dono ("nunca apagar dados", 13/12/2026).
+  const desligados = new Set(baseline.jobs_desligados_pelo_dono?.jobnames ?? []);
 
   const currentByName = new Map();
   const seen = new Set();
@@ -31,6 +33,10 @@ export function validatePgCronJobs(currentJobs, baseline) {
   }
 
   for (const job of currentByName.values()) {
+    if (desligados.has(job.jobname)) {
+      failures.push(`job de expurgo desligado pelo dono voltou: ${job.jobname}`);
+      continue;
+    }
     const expected = baselineByName.get(job.jobname);
     if (!expected) {
       failures.push(`job novo: ${job.jobname}`);

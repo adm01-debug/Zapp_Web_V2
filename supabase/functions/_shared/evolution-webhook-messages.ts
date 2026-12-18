@@ -29,6 +29,7 @@ export interface InboundResult {
 
 const INBOUND_OK: InboundResult = { ok: true, retryable: false };
 import { capabilityFlagKeyForFunction, isAiBotPaused } from "./ai-feature-flags.ts";
+import { triggerChatbotEngineIfNeeded } from "./chatbot-engine-runtime.ts";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // X030 — opt-out por palavra configurável + autoresposta pelo token da instância
@@ -743,7 +744,7 @@ async function enqueueBotReconcile(
  * mensagem de ausência (mesmo contrato oficial, mesmo token de instância). NUNCA
  * lança: a resposta automática não pode derrubar o webhook.
  */
-async function enviarRespostaDoBot(
+export async function enviarRespostaDoBot(
   supabase: EvolutionDbClient,
   params: { contactId: string; connectionId: string; clientMessageId: string; texto: string },
 ): Promise<void> {
@@ -985,7 +986,7 @@ export async function triggerChatbotL1IfNeeded(
  *
  * Falha aqui não derruba o webhook: a mensagem recebida já está gravada.
  */
-async function transferirParaHumanoSeObrigatorio(
+export async function transferirParaHumanoSeObrigatorio(
   supabase: EvolutionDbClient,
   params: { contactId: string; connectionId: string; note: string | null },
 ): Promise<void> {
@@ -1151,6 +1152,26 @@ export async function handleOutgoingWhatsAppMessage(
 
   if (msgError) { console.error('[FROM_ME] Error inserting outgoing message:', msgError); return; }
   await supabase.from('contacts').update({ updated_at: new Date().toISOString() }).eq('id', contact.id);
+
+  // IA-108c: chegar aqui significa mensagem digitada no APARELHO — o envio do
+  // sistema sempre deixa a linha 'sending' antes do eco, então esta linha é nova.
+  // É intervenção humana: sem os dois guards acima (`assigned_to`), a conversa
+  // sem atendente continuava com o robô L1 respondendo por cima. Grava a posse
+  // do atendente por 30 min (mesmo prazo do `hold_conversation` da tela).
+  // Nunca lança: a mensagem já está gravada e o webhook não pode cair por isso.
+  try {
+    const { error: posseErr } = await supabase.rpc('hold_conversation_from_device', {
+      p_contact_id: contact.id,
+      p_connection_id: connection.id,
+      p_owner_user_id: contact.assigned_to ?? null,
+      p_minutes: 30,
+    });
+    if (posseErr) {
+      console.warn('[FROM_ME] posse da conversa nao registrada:', posseErr.code, posseErr.message);
+    }
+  } catch (posseThrew) {
+    console.warn('[FROM_ME] hold_conversation_from_device threw:', posseThrew instanceof Error ? posseThrew.message : String(posseThrew));
+  }
 }
 
 // deno-lint-ignore no-explicit-any
@@ -1487,14 +1508,24 @@ export async function handleIncomingMessage(
     // conteúdo (o contrato da edge exige `message` não-vazio) e fora do opt-out
     // (o contato acabou de pedir para sair). NUNCA lança: falha aqui não pode
     // derrubar o processamento da mensagem recebida.
+    // L-04: motor dos FLUXOS visuais do Chatbot (chatbot_flows.nodes/edges). Roda
+    // antes do L1 e, quando responde, é dono da conversa: dois bots não falam com
+    // o mesmo cliente. Falha aqui devolve `false` e o L1 segue normalmente.
     if (!optOutKeyword && messageType === 'text' && typeof content === 'string' && content.trim()) {
-      await triggerChatbotL1IfNeeded(supabase, {
+      const paramsDoBot = {
         connectionId: connection.id,
         contactId: tx.contact_id,
         inboundMessageId: tx.message_id,
         content,
         assignedTo: tx.assigned_to ?? null,
-      }, supabaseUrl);
+      };
+      const fluxoRespondeu = await triggerChatbotEngineIfNeeded(supabase, paramsDoBot, {
+        sendText: (envio) => enviarRespostaDoBot(supabase, envio),
+        transfer: (pedido) => transferirParaHumanoSeObrigatorio(supabase, pedido),
+      });
+      if (!fluxoRespondeu) {
+        await triggerChatbotL1IfNeeded(supabase, paramsDoBot, supabaseUrl);
+      }
     }
   }
   return INBOUND_OK;
@@ -1576,10 +1607,14 @@ export async function handleStickerMedia(
       const evolutionUrl = Deno.env.get('EVOLUTION_API_URL');
       const evolutionKey = Deno.env.get('EVOLUTION_API_KEY');
       if (evolutionUrl && evolutionKey) {
+        // E20: rota de instância — leva o token da conexão, senão a GO escolhe a
+        // conexão pela credencial global e a chamada falha fechado.
+        const instanceToken = await resolveInstanceToken(supabase, instance);
         const resp = await evoFetch(evolutionUrl.replace(/\/+$/, ''), evolutionKey,
           `/chat/getBase64FromMediaMessage/${instance}`,
           { message: { key: data.key, message: data.message }, convertToMp4: false },
-          (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }));
+          (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
+          undefined, undefined, instanceToken ?? undefined);
         if (resp.ok) {
           const result = await resp.json();
           const media = extractBase64Media(result);

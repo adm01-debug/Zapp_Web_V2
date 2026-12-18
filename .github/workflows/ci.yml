@@ -178,6 +178,7 @@ jobs:
           scripts/qa/contraste-auditores.unit.mjs
           scripts/qa/medir-tipografia.unit.mjs
           scripts/qa/prova-visao-classificadores.unit.mjs
+          scripts/qa/reconciliar-ledger.unit.mjs
           scripts/talkx/gen-estados.unit.mjs
           scripts/talkx/lado-a-lado.unit.mjs
           scripts/talkx/v4-status.unit.mjs

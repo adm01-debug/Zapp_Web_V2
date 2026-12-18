@@ -165,7 +165,7 @@ test('o CLI real escreve resumo e outputs e sai vermelho com o fixture faltando'
   let codigo = 0;
   let stderr = '';
   try {
-    execFileSync(process.execPath, [script], { cwd: RAIZ, env, encoding: 'utf8' });
+    execFileSync(process.execPath, [script], { cwd: RAIZ, env, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
   } catch (erro) {
     codigo = erro.status;
     stderr = erro.stderr ?? '';

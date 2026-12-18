@@ -35,7 +35,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261010150628_search_path_pg_temp_is_admin_get_own_gmail.sql"
 origin_is_admin="$repo_root/supabase/migrations/20251215025014_fcc5bc79-55e3-4972-8765-6a7840fdce5a.sql"
 origin_gmail="$repo_root/supabase/migrations/20260828210000_get_own_gmail_accounts_filter_active.sql"
-postgres_image="${SEARCH_PATH_PG_TEMP_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${SEARCH_PATH_PG_TEMP_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-search-path-pg-temp-test-$$"
 
 cleanup() {
@@ -83,11 +83,12 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 # Stubs MINIMOS dos pre-requisitos que as migrations reais exigem. Nada de corpo,
 # assinatura ou ACL de funcao aqui: as funcoes vem dos arquivos reais abaixo.
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
+ALTER ROLE service_role BYPASSRLS;
 
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
   AS $$ SELECT nullif(coalesce(
        nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub',

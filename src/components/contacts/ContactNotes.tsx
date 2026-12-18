@@ -112,15 +112,22 @@ export function ContactNotes({ contactId, className }: ContactNotesProps) {
   };
 
   const handleDelete = async (noteId: string) => {
-    // A policy `contact_notes_delete_policy` (migration
-    // 20260909200000_harden_inbox_contact_authorization.sql) só apaga a nota cujo
-    // author_id é o perfil do usuário logado. Para nota de colega o RLS filtra a
-    // linha: o DELETE volta SEM erro e SEM representação — por isso o pedido de
-    // volta (`select('id')`) e a confirmação antes de mexer na tela.
+    // Audit ZAPP-18: a nota não é mais apagada. O autor arquiva (`deleted_at` +
+    // `deleted_by`); a linha fica para auditoria e sai da lista. O filtro por
+    // autor continua no banco (RLS de UPDATE), então a nota de colega não muda:
+    // o UPDATE volta sem erro e sem linha — por isso o pedido de volta
+    // (`select('id')`) e a confirmação antes de mexer na tela.
+    // `deleted_by` sai do mesmo id de perfil que decide quem pode excluir
+    // (`currentProfileId`), não de `user.id` (id de auth) — assim a trilha
+    // aponta para o perfil e nunca fica nula quando o autor é conhecido.
     const { data, error } = await supabase
       .from('contact_notes')
-      .delete()
+      .update({
+        deleted_at: new Date().toISOString(),
+        deleted_by: currentProfileId ?? user?.id ?? null,
+      })
       .eq('id', noteId)
+      .is('deleted_at', null)
       .select('id');
 
     if (error) {
@@ -131,7 +138,7 @@ export function ContactNotes({ contactId, className }: ContactNotesProps) {
     if (!isMountedRef.current) return;
 
     if (!data || data.length === 0) {
-      // Zero linhas = nada foi apagado (nota de outro autor ou já removida):
+      // Zero linhas = nada foi arquivado (nota de outro autor ou já removida):
       // recusa explícita, sem tirar da lista o que o banco preservou.
       toast.error('Não foi possível excluir a nota', {
         description: 'A nota é de outro autor ou já não existe. A lista foi atualizada.',

@@ -1,11 +1,11 @@
 {
   "aviso": "Gerado pelo vendor-sync do adm01-debug/promo-tarefas. Não edite a cópia nem este arquivo.",
-  "versao": "0.19.8",
-  "commit": "067b234d3f7bc0df028fd6c77feec68bef868185",
+  "versao": "0.19.21",
+  "commit": "95f2f43dd061302534e23d4d87993ebaf6804a97",
   "pastas": {
     "src": {
       "destino": "src/vendor/promo-tarefas",
-      "hash": "4356af1b0c67f3e93a54c42fb3d04daff5a9acf72b87f9695253061a13fbf8ba",
+      "hash": "2e57238dfbbf3ef0dc40e862a26ec0d4c62d6ca36a0cba27078af62e06cc2e40",
       "arquivos": {
         "adapter.ts": "f995f1ddd4ecb1fd638ecf10618a373d6ba08677711ff399359703c66a3f8911",
         "adapters/__tests__/supabaseTarefas.test.ts": "e313ecb75feab09c0792499a2ecc8c0239bb471c53697c2bd91cfdc5e09ae9c0",
@@ -39,7 +39,7 @@
         "components/tasks/__tests__/TasksModule.perda.test.tsx": "762c7ead21e5d5610b60df8cc5f4ae204bcaeff57992100bddb615be2381dca1",
         "components/tasks/__tests__/TasksModule.quadros.test.tsx": "90d0deeae922954fd6030fb2fb01ee59d3fc0857689a0cbf37ca68f103afb145",
         "components/tasks/__tests__/TasksModule.test.tsx": "17354f0f1e8a0cbba09a2e42e187179c21d584dac3cb4b274445cccee49fde3e",
-        "components/tasks/__tests__/WorkItemCard.test.tsx": "8781f104ed16784c604e3f264eb7ac0977659b775e6d5d2c1f9231a6e6254f98",
+        "components/tasks/__tests__/WorkItemCard.test.tsx": "6e310253cdfb5ce3d0db9c68c5f27865b5031dfffac1f228beb98ed81680acf5",
         "components/tasks/__tests__/WorkItemSheet.fuso.test.tsx": "cb5b528aa02c268622cb36a93f210502b4744c9487178df010ea43fa45f8913b",
         "components/tasks/__tests__/WorkItemSheet.integracao.test.tsx": "aaebadc4acbf54ee6a1f1d4791a47dad7d1b4c3052596e14e00ec28ca9f2e4e3",
         "components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx": "cd4786940c377db9565d9280f60754a8a45b89db620d77238d0928cc368e4c8e",
@@ -84,7 +84,7 @@
         "components/tasks/shared/BoardColumnSkeleton.tsx": "a16c3ed3cd0aab2a023dc6e000f81ee0057070e3832bf7d3e1647a43b3b6e4a6",
         "components/tasks/shared/CancelarTarefaDialog.tsx": "9dc7b8c378d05353fb8da01eac930e977690c8e4bd6cacccbfa40f9fe241df8f",
         "components/tasks/shared/ContactAvatar.tsx": "70d6732ddbe5fc3c16defec543fa7d756c1d71895d99a3bd38981e0e0c39ad72",
-        "components/tasks/shared/ContactChip.tsx": "01a89c91d61649a6066e8193ae6281582dc9f13f117f5a479d7132b1f99357d6",
+        "components/tasks/shared/ContactChip.tsx": "fba4d87c22db050d62930165d69ed2a2e5bc384b1a9f65d92fcddb7546500a52",
         "components/tasks/shared/ContactCombobox.tsx": "c64ff40cb2d6e3e9536e4892bc196ae38e88e461f6cdd112c65cba60512bd9e3",
         "components/tasks/shared/DateLabel.tsx": "8940fe6665f8d8993070c6accd1b6fccb4393ae26a611afd5de5e3d532b55123",
         "components/tasks/shared/DueChip.tsx": "20271c88ef4ad4be82decbdc03059429f6cd6fbc081138e645060205a0ee9292",
@@ -100,7 +100,7 @@
         "components/tasks/shared/TasksHeaderMenu.tsx": "59ade4a16caa530d46ddb7abc8b56bd76859529b65c66d00dc7698d9b46a56b7",
         "components/tasks/shared/TasksKpiStrip.tsx": "1af284be4aaf28e65021e175601e2589d54015c646610431b3e44d9145af5116",
         "components/tasks/shared/TasksUiContext.tsx": "c47e4af8aae5471d3973229619fc464f30bd454ebb07ce0281e43adaf147370c",
-        "components/tasks/shared/WorkItemCard.tsx": "c3756bf09b372a932e78a1b927bd037918364643296451da53775f2b7281f073",
+        "components/tasks/shared/WorkItemCard.tsx": "ed1ca0b26845040376e7078a7da6dd6543579c251f5096ae5d24d7c13130ea92",
         "components/tasks/shared/WorkItemCardSkeleton.tsx": "a60caa6930a87865452657b563ced83dd2d08d3ba2ddb8353293cc426cbfe8ae",
         "components/tasks/shared/WorkItemSheet.tsx": "5e9859ab2d272d73355aae9877b620bb2d117e2f10e8d82d92c60dacd02a3e28",
         "components/tasks/shared/cardActions.ts": "54e25e1604720d72d581f734fca1b7e47b6632935ecd03f19e6ff0e53583d9a8",
@@ -191,7 +191,7 @@
     },
     "edge/_shared/promo-tarefas": {
       "destino": "supabase/functions/_shared/promo-tarefas",
-      "hash": "b5eddcb19d578e9d71f57883196853f1a5e719487ab3813dec9114850cd33592",
+      "hash": "c4c06c22c92292841e2a1f49ba3eeb3acc757b045cd5d6f8b1d8b8096259de50",
       "arquivos": {
         "api.ts": "60edcf34dee299e17a14acacc8612a6bc2e4f68586ec76f93e45b78513376576",
         "assinatura.compativel.test.ts": "c8c9b11787eb89cd1a0a6feb87b350ccb90a23fc435779f4de732d221048c3b2",
@@ -201,9 +201,9 @@
         "chaveNegocio.test.ts": "d7fb4c481a0b736f21a9baf229d94d96e4f816b64b2b2857c172bceec20ff3d8",
         "chaveNegocio.ts": "696d0a9ef4aaedf6bf8a5da00de4c1654d15e71fe15935dec85887b70a08b265",
         "contrato.receptor.test.ts": "7d93391eb3fc518a9779ea91e0e274bec13b3dc0a80268521e1c02a6b2b3e45b",
-        "contrato.test.ts": "c24ed76feeb5a894fabafa6d6d0540a7e9559ad6504629c862158a926f99931c",
-        "contrato.ts": "d0002b666b3a1564a40008b88ca7fb66da78a244e38c911431a2ad327273b3e8",
-        "contratos.gerado.ts": "e76c4fe35b76c5d54f003216f07705ce12d6dfe120aff290687056250e06ae20",
+        "contrato.test.ts": "4d54bb8ad28ba04f7ff7792c644c4f6eb6b22c32e0c3540eef0ad9687b6b57cd",
+        "contrato.ts": "f52d0dfd9690a2d84f14df96e36586a0cd40723f55901d7d1c46abb66b54609f",
+        "contratos.gerado.ts": "4094b6e974ffd5169cf18135c3cd72ff01b9d9ca05bd0613049a99c32692ee3a",
         "envelope.test.ts": "b53629c48dbcc72606cf2a4726680ac5a221a9295394dfc99d5efa59ae76e6f1",
         "envelope.ts": "fce784aaad9ad7b9750c7ccc251e527cabad47edccaf54bf8190aafc038c3f88",
         "eventos.ts": "b9f76fcd546c6a596816818e8450faeeea981094cfb228ecb52bd25c1fd512f5",

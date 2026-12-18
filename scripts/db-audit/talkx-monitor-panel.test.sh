@@ -13,7 +13,7 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261010060000_talkx_monitor_panel.sql"
-postgres_image="${TALKX_MONITOR_PANEL_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_MONITOR_PANEL_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-monitor-panel-test-$$"
 test_password="talkx_monitor_panel_test_only"
 
@@ -93,13 +93,13 @@ seed_day="$(campaign_day)"
 # Schema minimo: so as colunas que a funcao le, com as mesmas RLS/papeis do modulo.
 # ---------------------------------------------------------------------------
 psql_test >/dev/null <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
-CREATE ROLE anon;
-CREATE ROLE authenticated;
-CREATE ROLE service_role;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role; END IF; END $zap$;
 
 CREATE TABLE public.profiles (
   id uuid PRIMARY KEY,

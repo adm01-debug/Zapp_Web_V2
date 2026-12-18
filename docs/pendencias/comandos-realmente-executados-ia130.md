@@ -55,3 +55,9 @@ Nenhuma registrada.
 <!-- origem 3977 --> - **Estado**: ENTREGUE — IMPLEMENTADO (reverificado 12/12/2026)
 <!-- origem 3977 --> ## Conferencia de 13/12/2026
 <!-- origem 3977 --> Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+<!-- origem 3963 --> - **Estado**: IMPLEMENTADO (reverificado 12/12/2026)
+<!-- origem 3963 --> - **Existe hoje** (evidência da auditoria): src/components/layout/VoiceActionBridge.tsx + src/hooks/voice/voiceActionPlan.ts (navega)
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 4034 --> - **Estado**: ENTREGUE (12/12/2026)
+<!-- origem 4034 --> - **Existe hoje**: `src/hooks/voice/voiceActionPlan.ts` devolve parâmetros que a tela realmente consome — `search` manda `q` para a inbox (:60-75, com o comentário de que a tela de contatos não lê `q` e por isso não é usada), `filter` traduz status/não lidas/tipo em `params` e separa `applied` de `ignored` (:77-129), `clear` remove os filtros ativos contando quantos saíram (:131-145).
+<!-- origem 4062 --> **IMPLEMENTADO** — `planVoiceAction` (`src/hooks/voice/voiceActionPlan.ts`) transforma `search` em `éq=`, `filter` em `éstatus/étags/éagent/éfrom/éto/étype` (só os que a inbox consome) e `clear` na remoção desses params; `useVoiceAgent` grava na URL real (`setSearchParams`) antes de navegar. Quando a view não lê o parâmetro, o plano devolve `applied: false` com aviso, em vez de anunciar sucesso. `sort` é declarado indisponível de forma honesta (nenhuma lista ordena por URL). Cobertura: `src/hooks/voice/__tests__/voiceActionPlan.test.ts`.

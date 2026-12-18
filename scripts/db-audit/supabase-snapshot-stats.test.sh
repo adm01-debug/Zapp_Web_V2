@@ -4,7 +4,7 @@
 set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${SNAPSHOT_STATS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${SNAPSHOT_STATS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-snapshot-stats-test-$$"
 tmp_dir="$(mktemp -d)"
 started=0

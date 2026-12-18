@@ -27,6 +27,11 @@ export interface GetSipCallerClient {
       };
     };
   };
+  /** `is_admin_or_supervisor` — gate do fallback para a linha COMPARTILHADA. */
+  rpc: (
+    fn: string,
+    args: Record<string, unknown>,
+  ) => PromiseLike<{ data: boolean | null; error: unknown }>;
 }
 
 /** Credencial SIP própria do atendente (RPC `get_voip_profile_credentials`, só service_role). */
@@ -39,8 +44,17 @@ export interface GetSipPasswordDeps {
   /** Busca a credencial do atendente no Vault. 0 linhas = sem credencial (usa a linha compartilhada).
    *  Lança em erro da RPC. Padrão: client service_role + `get_voip_profile_credentials`. */
   credentialsFn?: (profileId: string) => Promise<SipCredential | null>;
+  /** Resolve o papel do chamador (`is_admin_or_supervisor`). Lança se a RPC falhar.
+   *  Padrão: client do chamador (RLS/claims do próprio JWT). */
+  privilegedFn?: (userId: string) => Promise<boolean>;
 }
 
+// Papel do chamador pela RPC do BANCO (não confia no cliente): admin ou supervisor.
+async function fetchIsPrivileged(client: GetSipCallerClient, userId: string): Promise<boolean> {
+  const { data, error } = await client.rpc('is_admin_or_supervisor', { _user_id: userId });
+  if (error) throw new Error((error as { message?: string }).message ?? 'role lookup failed');
+  return data === true;
+}
 // Lê public.voip_profile_credentials pela RPC (a tabela não tem grant: só as RPCs SECURITY DEFINER a alcançam).
 async function fetchProfileCredential(profileId: string): Promise<SipCredential | null> {
   const admin = createClient(requireEnv('SUPABASE_URL'), requireEnv('SUPABASE_SERVICE_ROLE_KEY'));
@@ -103,6 +117,27 @@ export async function handleGetSipPassword(req: Request, deps: GetSipPasswordDep
       return jsonResponse({ server, user: own.ramal, wsPort, password: own.sip_password, profileId: profile.id }, 200, req);
     }
 
+    // SEC-SAIDAS_DE_INFORMACAO-05: sem ramal próprio, a única coisa que restaria
+    // entregar é a senha COMPARTILHADA da linha da empresa — um segredo único que
+    // qualquer conta ativa usaria para registrar softphone/rota externa. Só
+    // admin/supervisor (que já provisiona ramais) recebe a linha compartilhada;
+    // o atendente sem ramal recebe 409 com código estável e a orientação de pedir.
+    let privileged: boolean;
+    try {
+      privileged = await (deps.privilegedFn ?? ((uid: string) => fetchIsPrivileged(supabase, uid)))(userId);
+    } catch (roleError) {
+      log.error('Falha ao resolver o papel do chamador', { userId, error: roleError instanceof Error ? roleError.message
+ : 'unknown' });
+      log.done(503);
+      return jsonResponse({ error: 'Credencial SIP indisponível', code: 'SIP_ROLE_ERROR' }, 503, req);
+    }
+    if (!privileged) {
+      log.done(409);
+      return jsonResponse({
+        error: 'Você não tem ramal SIP configurado. Peça ao administrador para cadastrar o seu ramal.',
+        code: 'SIP_NO_PERSONAL_CREDENTIAL',
+      }, 409, req);
+    }
     // Secret ausente é erro de configuração, não falha de runtime: responde 503
     // com código estável em vez de estourar 500 genérico (requireEnv lançava).
     const password = Deno.env.get('SIP_PASSWORD');

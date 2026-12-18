@@ -27,6 +27,7 @@ import { GlobalSettingsSection } from '@/components/settings/GlobalSettingsSecti
 import { IntegrationKeysSection } from '@/components/settings/IntegrationKeysSection';
 import { ScheduleSettings } from '@/components/settings/ScheduleSettings';
 import { MessagesSettings } from '@/components/settings/MessagesSettings';
+import { ConnectionAlertPreferences } from '@/components/settings/ConnectionAlertPreferences';
 import { AutomationSettings } from '@/components/settings/AutomationSettings';
 import { AppearanceSettings } from '@/components/settings/AppearanceSettings';
 import { DevicesPanel } from '@/components/security/DevicesPanel';
@@ -229,7 +230,14 @@ export function SettingsView() {
         )}
 
         <TabsContent value="notifications">
-          <NotificationSettingsPanel />
+          <div className="space-y-6">
+            <NotificationSettingsPanel />
+            {/* Resgate PD-38/39: as quatro preferencias de aviso da saude da
+                conexao de WhatsApp (push, e-mail, instavel, desconectada) tinham
+                componente e hook com teste na main, mas nenhuma tela as montava --
+                o EvolutionDisconnectBanner lia a preferencia que ninguem gravava. */}
+            <ConnectionAlertPreferences />
+          </div>
         </TabsContent>
 
         <TabsContent value="appearance">

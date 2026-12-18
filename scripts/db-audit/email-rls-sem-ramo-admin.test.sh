@@ -27,7 +27,7 @@ mig_roles="$mig_dir/20251215025014_fcc5bc79-55e3-4972-8765-6a7840fdce5a.sql"
 mig_email="$mig_dir/20260403105341_f342fbf7-d1d3-48b1-83b0-03df78b6c590.sql"
 mig_gmail="$mig_dir/20260404173941_26ed03e4-e874-44a0-b864-5db85b0ec44c.sql"
 mig_drop_ins="$mig_dir/20260829030000_drop_insert_policies_email.sql"
-postgres_image="${EMAIL_RLS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${EMAIL_RLS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-email-rls-test-$$"
 
 cleanup() {
@@ -86,11 +86,12 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 cat > "$tmp_dir/pre.sql" <<'SQL'
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
+ALTER ROLE service_role BYPASSRLS;
 
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE TABLE auth.users (id uuid PRIMARY KEY);
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
   AS $$ SELECT coalesce(

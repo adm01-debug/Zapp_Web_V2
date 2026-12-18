@@ -22,7 +22,7 @@ set -Eeuo pipefail
 # Uso: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-n102a-ddl.test.sh
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${TALKX_N102A_DDL_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_N102A_DDL_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-talkx-n102a-ddl-$RANDOM-$$"
 test_password="talkx_n102a_test_only"
 
@@ -55,9 +55,9 @@ done
 
 # ---- base LEGADA: talkx_campaigns sem as colunas novas, talkx_settings sem dnd_hours ----
 psql_test >/dev/null <<'SQL'
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN;
-CREATE ROLE anon NOLOGIN;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
 
 CREATE TABLE public.talkx_campaigns (
   id uuid PRIMARY KEY,

@@ -29,7 +29,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migrations_dir="$repo_root/supabase/migrations"
 deno_test="$repo_root/supabase/functions/talkx-send/engine.integration.test.ts"
 
-pg_image="${TALKX_ENGINE_PROVIDER_PG_IMAGE:-postgres:17-alpine}"
+pg_image="${TALKX_ENGINE_PROVIDER_PG_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 pgrst_image="${TALKX_ENGINE_PROVIDER_PGRST_IMAGE:-public.ecr.aws/supabase/postgrest:v14.5}"
 umask 077
 run_dir="$(mktemp -d "${TMPDIR:-/tmp}/zapp-talkx-engine.XXXXXX")"
@@ -123,7 +123,7 @@ pass 'PostgreSQL descartável no ar; cron off e host oficial neutralizado'
 # colunas de concorrência) vem das PRÓPRIAS migrations aplicadas abaixo.
 # ---------------------------------------------------------------------------
 psql_script >/dev/null <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT COALESCE(
     NULLIF(current_setting('request.jwt.claim.sub', true), ''),
@@ -139,9 +139,10 @@ CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
     current_user
   )::text
 $$;
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
+ALTER ROLE service_role BYPASSRLS;
 
 CREATE TABLE public.profiles (
   id uuid PRIMARY KEY,

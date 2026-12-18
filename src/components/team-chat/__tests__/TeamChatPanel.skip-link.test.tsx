@@ -17,7 +17,7 @@ const h = vi.hoisted(() => ({
     showGroupManagement: false, setShowGroupManagement: vi.fn(),
     canTransfer: true, isGroupCreator: true,
     renameConvMutation: { isPending: false }, removeMemberMutation: { isPending: false },
-    leaveMutation: { isPending: false }, deleteConvMutation: { isPending: false },
+    leaveMutation: { isPending: false }, archiveConvMutation: { isPending: false },
     showScrollDown: false,
     text: '', setText: vi.fn(), replyTo: null, setReplyTo: vi.fn(),
     editingId: null, editText: '', setEditText: vi.fn(),
@@ -61,6 +61,8 @@ import { TeamChatPanel } from '../TeamChatPanel';
 const conversation = {
   id: 'c1', type: 'direct', title: 'Fulano', members: [],
 } as unknown as TeamConversation;
+
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
 
 describe('E86 — skip link do Team Chat', () => {
   it('o skip link é renderizado e aponta para a lista de mensagens', () => {

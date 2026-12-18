@@ -175,7 +175,7 @@ Deno.test("a busca da base usa a ÚLTIMA mensagem recebida, não a do atendente"
 
   assertEquals(rpcCalls.length, 1);
   assertEquals(rpcCalls[0].fn, "search_knowledge_base");
-  assertEquals(rpcCalls[0].args.search_query, "Bom dia, cadê meu pedido?");
+  assertEquals(rpcCalls[0].args.search_query, "cadê or pedido");
   assertEquals(rpcCalls[0].args.max_results, 3);
 });
 

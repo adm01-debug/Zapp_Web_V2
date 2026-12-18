@@ -9,10 +9,15 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Globe, Check } from 'lucide-react';
 import { useLanguage } from '@/i18n';
+import { useUserSettings } from '@/hooks/system/useUserSettings';
+
+/** L-16 — o i18n usa pt/en/es; a coluna `user_settings.language` guarda o código localizado. */
+const CODIGO_PERSISTIDO: Record<string, string> = { pt: 'pt-BR', en: 'en-US', es: 'es' };
 
 export const LanguageSelector = forwardRef<HTMLDivElement>((_, ref) => {
   const { t } = useTranslation();
   const { currentLanguage, changeLanguage, languages } = useLanguage();
+  const { persistirIdioma } = useUserSettings();
 
   const currentLang = languages.find(l => l.code === currentLanguage);
 
@@ -29,7 +34,11 @@ export const LanguageSelector = forwardRef<HTMLDivElement>((_, ref) => {
         {languages.map((lang) => (
           <DropdownMenuItem
             key={lang.code}
-            onClick={() => changeLanguage(lang.code)}
+            onClick={() => {
+              changeLanguage(lang.code);
+              // Sem gravar no banco o reload repunha o idioma antigo.
+              void persistirIdioma(CODIGO_PERSISTIDO[lang.code] ?? lang.code);
+            }}
             className="gap-2"
           >
             <span>{lang.flag}</span>

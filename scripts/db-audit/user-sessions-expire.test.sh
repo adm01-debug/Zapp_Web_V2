@@ -11,7 +11,7 @@ set -euo pipefail
 
 MIGRATION="supabase/migrations/20261010063527_user_sessions_expire_diario.sql"
 CNAME="usess-expire-$$-$(date +%s)"
-PG_IMG="${N008_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
+PG_IMG="${N008_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}}"
 PSQL=(docker exec -i "$CNAME" psql -v ON_ERROR_STOP=1 -q -U postgres -d postgres)
 
 cleanup() { docker rm -f -v "$CNAME" >/dev/null 2>&1 || true; }

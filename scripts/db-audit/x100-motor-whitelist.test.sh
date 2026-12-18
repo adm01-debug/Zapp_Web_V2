@@ -22,7 +22,7 @@ set -euo pipefail
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 migration_fields="$repo_root/supabase/migrations/20261011003001_talkx_segment_fields.sql"
 migration_motor="$repo_root/supabase/migrations/20261205220000_x100_motor_le_whitelist.sql"
-postgres_image="${X100_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${X100_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="x100-motor-whitelist-test-$$"
 
 cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
@@ -47,13 +47,13 @@ done
 [[ "$pronto" == true ]] || fail "PostgreSQL descartavel nao subiu"
 
 psql_test >/dev/null <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
-CREATE ROLE anon;
-CREATE ROLE authenticated;
-CREATE ROLE service_role;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role; END IF; END $zap$;
 
 CREATE FUNCTION public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid) RETURNS boolean
 LANGUAGE sql STABLE AS $$ SELECT true $$;

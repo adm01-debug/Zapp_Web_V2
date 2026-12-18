@@ -52,7 +52,7 @@ Storage.
 | `useLeaveConversation`             | `useTeamChatMutations.ts`    | rpc     | `leave_team_group`                     |
 | `useTransferConversation`          | `useTeamChatMutations.ts`    | rpc     | `transfer_team_conversation_ownership` |
 | `useTransferConversationDepartment` | `useTeamChatMutations.ts`   | rpc     | `transfer_team_conversation_department` |
-| `useDeleteConversation`            | `useTeamChatMutations.ts`    | tabela  | `team_conversations`                   |
+| `useArchiveConversation`           | `useTeamChatMutations.ts`    | rpc     | `archive_team_conversation`            |
 | `useAddConversationMembers`        | `useTeamChatMembers.ts`      | tabela  | `team_conversation_members`            |
 | `useTeamMemberDetails`             | `useTeamMemberDetails.ts`    | rpc     | `get_team_birthdays`                   |
 | `useTeamPerformance`               | `useTeamPerformance.ts`      | tabela  | `team_messages`                        |
@@ -64,6 +64,9 @@ Storage.
 | `useDepartmentAuditLogs`           | `useDepartmentManagement.ts` | tabela  | `department_audit_logs`                |
 | `useDepartmentInvites`             | `useDepartmentManagement.ts` | tabela  | `department_invitations`               |
 | `useCreateDepartmentInvite`        | `useDepartmentManagement.ts` | rpc     | `create_department_invite`             |
+| `useDeleteDepartmentInvite`        | `useDepartmentManagement.ts` | rpc     | `revoke_department_invite`             |
+| `useAddDepartmentMember`           | `useDepartmentManagement.ts` | rpc     | `add_department_member`                |
+| `useRemoveDepartmentMember`        | `useDepartmentManagement.ts` | rpc     | `remove_department_member`             |
 | `useDepartmentWhatsAppCredentials` | `useDepartmentManagement.ts` | rpc     | `get_department_whatsapp_config`       |
 | `uploadTeamMedia`                  | `uploadTeamMedia.ts`         | storage | `team-chat-files`                      |
 
@@ -98,6 +101,8 @@ a fábrica sem argumento devolve a raiz (não um `undefined` no lugar do id):
 - `queryKeys.unreadTotal(profileId)` — total do badge "Teams" com o módulo
   fechado (`useTeamUnreadTotal`); separada do inbox de propósito.
 - `queryKeys.messages(conversationId)`
+- `queryKeys.mentions()` — raiz `['team-mentions']`; `queryKeys.mentions(profileId)` é a chave da
+  query de `useTeamMentions` (menções ao próprio perfil, tabela `team_message_mentions`)
 - `queryKeys.readState(conversationId, idsKey)` — estado de leitura das mensagens
   próprias (view `team_message_read_state`); a raiz (sem `idsKey`) é o prefixo
   que a revalidação do realtime usa.
@@ -105,12 +110,17 @@ a fábrica sem argumento devolve a raiz (não um `undefined` no lugar do id):
 - `queryKeys.members(conversationId, memberIds)` — o último elemento é
   `memberIds.join(',')`, como na chave histórica.
 - `queryKeys.memberProfile(profileId)`
+- `queryKeys.mentions(profileId)` — menções ao próprio perfil
+  (`team_message_mentions`, TC-79); a raiz `['team-mentions']` é o prefixo que a
+  invalidação usa para alcançar qualquer perfil.
 - `queryKeys.teamBirthdays()` — aniversários da equipe (RPC `get_team_birthdays`): a
   RPC devolve a lista inteira de perfis ativos com dia/mês (nunca o ano), então a
   conversa — direta ou grupo — filtra o que já veio em cache.
 - `queryKeys.performance(conversationId)`
 - `queryKeys.participantStats(conversationId)`
 - `queryKeys.departments.list()`
+- `queryKeys.departments.managers(departmentId)` — quem administra o departamento
+  (tabela `department_managers`, TC-005/F47).
 - `queryKeys.departments.members()` — mesma chave de `useDepartmentProfiles`
   (o id do departamento NÃO entra: a RPC `get_team_profiles` devolve a lista
   inteira e o cache é um só).
@@ -118,6 +128,8 @@ a fábrica sem argumento devolve a raiz (não um `undefined` no lugar do id):
 - `queryKeys.departments.audit(departmentId)`
 - `queryKeys.departments.whatsapp(departmentId)`
 - `queryKeys.departments.whatsappConexao(instanceId)`
+- `queryKeys.departments.managers(departmentId)` — TC-005/F47: quem administra o
+  departamento (a RLS libera a linha do próprio gestor e todas ao admin global).
 
 ## Upload de mídia
 
@@ -152,7 +164,7 @@ Os tipos de linha saem de `types.ts` em vez de serem escritos à mão:
 - `src/components/team-chat/TransferConversationDialog.tsx` ainda usa a chave
   literal `['transfer-dialog-members', ...]` — arquivo da área de componentes,
   fora deste módulo.
-- `useDepartmentManagement` ainda grava em `department_audit_logs` pelo cliente
-  (e o `INSERT` de `authenticated` foi revogado) e faz `upsert` em
-  `department_whatsapp_configs`, que não existe em `types.ts`. A troca pela
-  RPC `set_department_whatsapp_config` é do item F62 do plano de finalização.
+- Nenhuma gravação direta em `department_audit_logs` sobrou nos hooks: inclusão, remoção,
+  criação e exclusão de convite e WhatsApp passam por RPC `security definer` que decide a
+  permissão e grava a auditoria (`20261214120500_team_chat_membros_e_convite_rpc.sql`). O `INSERT`
+  de `authenticated` segue revogado de propósito (20260928530000).

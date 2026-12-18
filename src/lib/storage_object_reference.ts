@@ -7,6 +7,11 @@ export const PRIVATE_MEDIA_BUCKETS = [
   'audio-messages',
   'team-chat-files',
   'whatsapp-media',
+  // SEC-SAIDAS_DE_INFORMACAO-04: a biblioteca de mídia interna também deixou de
+  // ser pública — o locator durável é assinado na leitura como os demais.
+  'audio-memes',
+  'custom-emojis',
+  'stickers',
 ] as const;
 
 const STORAGE_OBJECT_PATH_PREFIXES = [

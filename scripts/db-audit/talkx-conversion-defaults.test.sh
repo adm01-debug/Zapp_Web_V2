@@ -29,7 +29,7 @@ base_migration="$(ls "$repo_root"/supabase/migrations/*_talkx_v4_x021_links_conv
 # o glob acha o arquivo.
 fix_migration="$(ls "$repo_root"/supabase/migrations/*_talkx_conversion_defaults_webhook.sql 2>/dev/null | head -1 || true)"
 
-pg_image="${TALKX_CONV_DEFAULTS_PG_IMAGE:-postgres:17-alpine}"
+pg_image="${TALKX_CONV_DEFAULTS_PG_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 pg_name="zapp-talkx-conv-defaults-$$"
 passed=0
 
@@ -97,14 +97,14 @@ done
 
 # ── fixture: espelho do vivo das tabelas que a X021 toca ─────────────────────
 psql_script >/dev/null <<SQL
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS \$\$
   SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid \$\$;
 CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS \$\$
   SELECT COALESCE(current_setting('request.jwt.claim.role', true), '')::text \$\$;
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END \$zap\$;
+DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END \$zap\$;
+DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END \$zap\$;
 GRANT USAGE ON SCHEMA public, auth TO anon, authenticated, service_role;
 
 CREATE TABLE public.profiles (id uuid PRIMARY KEY, user_id uuid NOT NULL, name text);

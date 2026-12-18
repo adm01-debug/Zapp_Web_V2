@@ -22,45 +22,17 @@ function isSmallTalkIntent(intent: string | null | undefined): boolean {
   return SMALL_TALK_INTENTS.has(normalized);
 }
 
-// IA-089: a RPC `search_knowledge_base` passa o texto a `websearch_to_tsquery`,
-// que liga as palavras com AND — "Oi, qual o prazo de entrega para São Paulo?"
-// exigia "oi" no artigo e não achava nada. Aqui a consulta vira só as palavras
-// significativas unidas por " or " (que o websearch_to_tsquery entende). Acentos
-// são mantidos: o stemmer 'portuguese' do índice não os remove.
-const KB_STOPWORDS = new Set([
-  // saudação/cortesia — casariam artigo sem relação com a pergunta
-  'ola', 'olá', 'bom', 'boa', 'bons', 'boas', 'dia', 'tarde', 'noite', 'tudo', 'bem', 'beleza',
-  'obrigado', 'obrigada', 'favor', 'gentileza', 'tchau', 'att',
-  // palavras de função e de pergunta (≥3 letras; as menores já caem pelo tamanho)
-  'que', 'qual', 'quais', 'quem', 'como', 'quando', 'onde', 'quanto', 'quanta', 'quantos', 'quantas',
-  'porque', 'por', 'para', 'pra', 'pro', 'com', 'sem', 'sobre', 'entre', 'até', 'ate', 'desde',
-  'uma', 'uns', 'umas', 'dos', 'das', 'nos', 'nas', 'num', 'numa', 'pelo', 'pela', 'pelos', 'pelas',
-  'este', 'esta', 'estes', 'estas', 'esse', 'essa', 'esses', 'essas', 'isso', 'isto', 'aquele', 'aquela', 'aqui', 'ali',
-  'meu', 'minha', 'meus', 'minhas', 'seu', 'sua', 'seus', 'suas', 'nosso', 'nossa', 'voce', 'você', 'vocês', 'voces', 'vcs',
-  'ele', 'ela', 'eles', 'elas', 'mim', 'comigo', 'lhe',
-  'ser', 'sou', 'são', 'sao', 'foi', 'era', 'estar', 'estou', 'está', 'estão', 'tem', 'ter', 'tenho', 'têm',
-  'tinha', 'haver', 'fazer', 'faz', 'pode', 'posso', 'podem', 'poderia', 'quero', 'queria', 'gostaria', 'preciso', 'saber',
-  'mais', 'menos', 'muito', 'muita', 'pouco', 'também', 'tambem', 'já', 'ainda', 'então', 'entao', 'mas', 'não', 'nao',
-  'sim', 'só', 'aí', 'lá', 'agora', 'hoje', 'algum', 'alguma', 'todo', 'toda', 'todos', 'todas',
-  // o próprio operador do websearch_to_tsquery
-  'or', 'and',
-]);
-const KB_MIN_TERM_LENGTH = 3;
-const KB_MAX_TERMS = 12;
+// IA-084: o pré-processamento da consulta da base é compartilhado com
+// `ai-suggest-reply` e `automation-suggest-reply` (`_shared/kb-search.ts`).
+// Reexportado para não quebrar quem importa daqui.
+import {
+  buildKbSearchQuery,
+  KB_MAX_TERMS,
+  KB_MIN_TERM_LENGTH,
+  KB_STOPWORDS,
+} from "../_shared/kb-search.ts";
 
-/** Monta a consulta da base: termos significativos da mensagem unidos por " or ". "" = nada a buscar. */
-export function buildKbSearchQuery(message: string): string {
-  const terms: string[] = [];
-  const seen = new Set<string>();
-  // Só letras e dígitos: tira pontuação, aspas (frase) e "-" (negação) do websearch_to_tsquery.
-  for (const raw of message.normalize('NFC').toLowerCase().split(/[^\p{L}\p{N}]+/u)) {
-    if (raw.length < KB_MIN_TERM_LENGTH || KB_STOPWORDS.has(raw) || seen.has(raw)) continue;
-    seen.add(raw);
-    terms.push(raw);
-    if (terms.length >= KB_MAX_TERMS) break;
-  }
-  return terms.join(' or ');
-}
+export { buildKbSearchQuery, KB_MAX_TERMS, KB_MIN_TERM_LENGTH, KB_STOPWORDS };
 
 export async function handleChatbotL1Request(req: Request): Promise<Response> {
   const cors = handleCors(req);

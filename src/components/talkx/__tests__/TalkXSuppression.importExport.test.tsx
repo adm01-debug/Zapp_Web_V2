@@ -163,7 +163,7 @@ describe('E53 — importar lista de supressão', () => {
       '5511911112222;repetida no arquivo',
     ].join('\n');
 
-    const input = within(dialog).getByLabelText('Arquivo CSV da lista de supressão');
+    const input = within(dialog).getByLabelText('Arquivo CSV ou TXT da lista de supressão');
     fireEvent.change(input, { target: { files: [arquivo(csv)] } });
 
     await waitFor(() => expect(within(dialog).getByText('Entram')).toBeTruthy());
@@ -196,7 +196,7 @@ describe('E53 — importar lista de supressão', () => {
     renderView();
     fireEvent.click(screen.getByRole('button', { name: /Importar lista/i }));
     const dialog = await screen.findByRole('dialog');
-    const input = within(dialog).getByLabelText('Arquivo CSV da lista de supressão');
+    const input = within(dialog).getByLabelText('Arquivo CSV ou TXT da lista de supressão');
     fireEvent.change(input, {
       target: { files: [new File(['x'], 'lista.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })] },
     });
