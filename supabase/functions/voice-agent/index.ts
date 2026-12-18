@@ -31,6 +31,13 @@ const VALID_SORT = new Set(['newest', 'oldest', 'name', 'priority']);
  * As 6 de `CONSULTA_FONTES` são o oposto — resolvidas aqui e nunca publicadas.
  */
 const CONSULTAS_DE_CONVERSA = new Set(['get_conversation_summary', 'search_files_in_conversation']);
+/**
+ * Ações que ESCREVEM na conversa. Também passam para o front, mas lá viram
+ * PERGUNTA, não gravação: `src/hooks/voice/acaoDeEscritaDeVoz.ts` só executa
+ * depois do "confirmar". A edge nunca as dispara sozinha — um erro de
+ * transcrição não pode reatribuir o atendimento de ninguém.
+ */
+const ACOES_DE_ESCRITA = new Set(['assign_conversation', 'create_note']);
 const VALID_SENTIMENT = new Set(['positive', 'negative', 'neutral']);
 
 const SYSTEM_PROMPT = `Você é um assistente de voz inteligente para um sistema de CRM e atendimento ao cliente via WhatsApp.
@@ -82,6 +89,13 @@ a fonte que responde:
 Com data.consult preenchido, escreva em response apenas a moldura da frase, SEM
 número e SEM nome: o sistema mede o valor e substitui a resposta pelo dado real.
 
+GRAVAR NA CONVERSA (pede confirmação ao operador, você NÃO grava): se o pedido
+for transferir a conversa aberta para um agente, use action="answer" com
+data.write="assign_conversation" e data.query=NOME DO AGENTE. Se for anotar algo
+na conversa, data.write="create_note" e data.query=TEXTO DA NOTA, exatamente
+como ditado. Em response escreva só a confirmação de que entendeu; quem pergunta
+"confirma?" é o aplicativo.
+
 Responda SEMPRE usando a ferramenta execute_voice_command.
 Seja conciso, amigável e responda em português brasileiro.
 Máximo 2 frases na resposta.`;
@@ -102,6 +116,9 @@ function sanitizeResult(raw: Record<string, unknown>): Record<string, unknown> {
   // consultar de novo o que acabou de ser lido.
   if (typeof rawData.consult === 'string' && CONSULTAS_DE_CONVERSA.has(rawData.consult)) {
     data.consult = rawData.consult;
+  }
+  if (typeof rawData.write === 'string' && ACOES_DE_ESCRITA.has(rawData.write)) {
+    data.write = rawData.write;
   }
 
   if (rawData.filters && typeof rawData.filters === 'object') {
@@ -180,6 +197,11 @@ Deno.serve(async (req) => {
                         type: 'string',
                         description: 'Fonte de dado real a consultar antes de responder (só com action=answer)',
                         enum: [...CONSULTA_FONTES, ...CONSULTAS_DE_CONVERSA],
+                      },
+                      write: {
+                        type: 'string',
+                        description: 'Acao que grava na conversa aberta; o app pede confirmacao antes (so com action=answer)',
+                        enum: [...ACOES_DE_ESCRITA],
                       },
                       filters: {
                         type: 'object',
