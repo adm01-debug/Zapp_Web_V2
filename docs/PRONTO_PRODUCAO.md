@@ -56,9 +56,14 @@ nesses dois fluxos.
 | 8 | Filas e roteamento | **QUEBRADO** (cron falhou 576× com `authentication_required`) | **cron curado; fila continua vazia por falta de gente** | `run_queue_rebalance` (jobid 43, `*/5`): **576 execuções em 48 h, 0 falhas**. `queue_positions` segue em 0 porque não há atendente online para distribuir |
 | 1 | Login e sessão | PARCIAL ("uso de 1 sessão viva") | **não está quebrado — está sem uso** | `auth.sessions`: **0 criadas em 7 dias**, a mais nova de 21/11 (27 dias). E `login_attempts`: **0 tentativas em 30 dias**, a última em 02/11. Ninguém tenta entrar; não há falha de login para corrigir |
 
-As 3.098 conversas sem `resolved_at` de 02/12 hoje são **4.360**: o fechamento automático fecha a conversa,
-mas o relógio de SLA só registrou 25 resoluções em 7 dias contra 200 fechamentos. **É a próxima coisa a
-olhar no fluxo 5** — não o fechamento em si.
+As 3.098 conversas sem `resolved_at` de 02/12 hoje são **4.360**, e só 25 resoluções de SLA foram
+registradas contra 200 fechamentos em 7 dias. **Não é bug** — conferido linha a linha: dos 147 contatos
+fechados que têm linha de SLA, **144 estão com `resolved_at` nulo porque um ciclo NOVO abriu depois do
+fechamento** (o cliente voltou a mandar mensagem; são 1.301 mensagens de contato por dia) e **nenhum ficou
+sem explicação**. A cadeia funciona: `close_conversation_atomic` grava
+`contacts.conversation_status = 'resolved'`, o gatilho `trg_sla_desfecho_resolucao` dispara e
+`record_sla_resolution_outcome` carimba o ciclo vigente. O número cresce porque entra conversa nova, não
+porque o relógio de SLA esteja parado.
 
 O resto do quadro de 02/12 continua valendo e foi reconferido: 1 conexão `connected` com 288 checagens em
 24 h (fluxo 2), **1.301 mensagens de contato nas últimas 24 h** e a última às 03:24 UTC (fluxo 3), 4.759
