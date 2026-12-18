@@ -57,9 +57,7 @@ Menções com notificação.
 - **Testes**: `MentionAutocomplete.tc79.test.tsx` (4) e `useSendTeamMessage.tc79.test.tsx` (3) — 7/7 verdes;
   regressão `src/hooks/team-chat`, `src/components/team-chat`, `src/components/inbox/chat` e
   `src/components/inbox/messaging` → 142 arquivos, 1057 testes verdes; `tsc -p tsconfig.app.json` exit 0.
-- **Pendência de produção (regra 8)**: a migration **não foi aplicada** em produção. Enquanto o dono não
-  autorizar, o front grava `metadata.mentioned_profile_ids` e a chamada da RPC falha silenciosamente (logada),
-  sem quebrar o envio.
+- **Produção**: a migration foi aplicada em produção — ver "Conferência em produção (17/12/2026)" abaixo.
 
 ## Camadas afetadas
 
@@ -85,6 +83,18 @@ F47
 ## Conferencia de 13/12/2026
 
 Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+## Conferência em produção (17/12/2026)
+
+Consulta direta ao banco de produção (projeto Zapp Web V2) devolveu 2 linhas:
+
+- `public.notify_team_mentions(p_message_id uuid)` existe, com `prosecdef=true` (`SECURITY DEFINER`) — a RPC
+  que a entrega criou está viva.
+- `public.team_message_mentions` existe — a tabela append-only das menções está viva.
+
+Com isso a seção "Pendência de produção (regra 8)" da entrega de 12/12/2026 — que dizia que a migration não
+havia sido aplicada e que a chamada da RPC falhava silenciosamente — deixou de ser verdadeira e foi corrigida.
+O item está fechado também em produção.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: IMPLEMENTADO
