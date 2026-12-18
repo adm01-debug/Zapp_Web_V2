@@ -23,13 +23,9 @@ export { useObjectionHandler } from './useObjectionHandler';
 export { useBattleCard } from './useBattleCard';
 export { usePriceAnchoring } from './usePriceAnchoring';
 export { useDiscountGuardrail } from './useDiscountGuardrail';
-export { useTradeOffer } from './useTradeOffer';
 export { useVouPensarDetector } from './useVouPensarDetector';
 export { useStallDetector } from './useStallDetector';
-export { useMinQuantityAlert } from './useMinQuantityAlert';
-export { useMinQuantityAlternative } from './useMinQuantityAlternative';
 export { useLossRiskDetector } from './useLossRiskDetector';
-export { usePostRejection } from './usePostRejection';
 
 // ── Fase 9 (CV-081-090) — Catálogo, Prazo, Orçamento ─────────────────────────
 export { useDeadlineCalculator } from './useDeadlineCalculator';
@@ -48,7 +44,6 @@ export { useSpeedToLead } from './useSpeedToLead';
 export { useFirstResponseScript } from './useFirstResponseScript';
 export { useFollowUpTiming } from './useFollowUpTiming';
 export { useFollowUpContent } from './useFollowUpContent';
-export { useNonAnnoyingFollowUp } from './useNonAnnoyingFollowUp';
 export { useSilenceDetector } from './useSilenceDetector';
 
 // ── Fase 11 (CV-101-110) — Multimodal ────────────────────────────────────────
@@ -69,9 +64,6 @@ export type { AudioToneResult, AudioToneType } from './useAudioTone';
 
 export { useLogoAnalysis } from './useLogoAnalysis';
 export type { UseLogoAnalysisOptions, LogoAnalysisResult, LogoFormat } from './useLogoAnalysis';
-
-export { useBrandColors } from './useBrandColors';
-export type { BrandColorsResult, BrandColor } from './useBrandColors';
 
 export { useMediaPrivacy } from './useMediaPrivacy';
 export type { UseMediaPrivacyOptions, MediaPrivacyResult, PrivacyRisk } from './useMediaPrivacy';
@@ -127,7 +119,6 @@ export type { LearningRecord, SuggestionOutcome } from './useCopilotLearning';
 
 export { usePromptVersioning } from './usePromptVersioning';
 
-export { useAiJudge } from './useAiJudge';
 
 // ── Fase 15 (CV-141-150) — Métricas ──────────────────────────────────────────
 export { useCostDashboard } from './useCostDashboard';
