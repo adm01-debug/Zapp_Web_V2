@@ -71,10 +71,15 @@ vi.mock('@/integrations/supabase/client', () => ({
         };
       }
       if (table === 'queue_members') {
-        return { select: vi.fn().mockResolvedValue({ data: [], error: null }) };
+        //  e lido por  e encadeado
+        // com ; sem o encadeamento o construtor real do supabase entra em
+        // recursao (Maximum call stack size exceeded) e a suite nunca termina.
+        return { select: vi.fn(() => ({ eq: vi.fn().mockResolvedValue({ data: [], error: null }) })) };
       }
       if (table === 'queue_goals') {
-        return { select: vi.fn().mockResolvedValue({ data: [], error: null }) };
+        return {
+          select: vi.fn().mockReturnValue({ order: vi.fn().mockResolvedValue({ data: [], error: null }) }),
+        };
       }
       if (table === 'contacts') {
         return { select: vi.fn(() => contactsCountBuilder({ id: '' })) };

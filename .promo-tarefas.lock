@@ -191,7 +191,7 @@
     },
     "edge/_shared/promo-tarefas": {
       "destino": "supabase/functions/_shared/promo-tarefas",
-      "hash": "b5eddcb19d578e9d71f57883196853f1a5e719487ab3813dec9114850cd33592",
+      "hash": "c4c06c22c92292841e2a1f49ba3eeb3acc757b045cd5d6f8b1d8b8096259de50",
       "arquivos": {
         "api.ts": "60edcf34dee299e17a14acacc8612a6bc2e4f68586ec76f93e45b78513376576",
         "assinatura.compativel.test.ts": "c8c9b11787eb89cd1a0a6feb87b350ccb90a23fc435779f4de732d221048c3b2",
@@ -201,9 +201,9 @@
         "chaveNegocio.test.ts": "d7fb4c481a0b736f21a9baf229d94d96e4f816b64b2b2857c172bceec20ff3d8",
         "chaveNegocio.ts": "696d0a9ef4aaedf6bf8a5da00de4c1654d15e71fe15935dec85887b70a08b265",
         "contrato.receptor.test.ts": "7d93391eb3fc518a9779ea91e0e274bec13b3dc0a80268521e1c02a6b2b3e45b",
-        "contrato.test.ts": "c24ed76feeb5a894fabafa6d6d0540a7e9559ad6504629c862158a926f99931c",
-        "contrato.ts": "d0002b666b3a1564a40008b88ca7fb66da78a244e38c911431a2ad327273b3e8",
-        "contratos.gerado.ts": "e76c4fe35b76c5d54f003216f07705ce12d6dfe120aff290687056250e06ae20",
+        "contrato.test.ts": "4d54bb8ad28ba04f7ff7792c644c4f6eb6b22c32e0c3540eef0ad9687b6b57cd",
+        "contrato.ts": "f52d0dfd9690a2d84f14df96e36586a0cd40723f55901d7d1c46abb66b54609f",
+        "contratos.gerado.ts": "4094b6e974ffd5169cf18135c3cd72ff01b9d9ca05bd0613049a99c32692ee3a",
         "envelope.test.ts": "b53629c48dbcc72606cf2a4726680ac5a221a9295394dfc99d5efa59ae76e6f1",
         "envelope.ts": "fce784aaad9ad7b9750c7ccc251e527cabad47edccaf54bf8190aafc038c3f88",
         "eventos.ts": "b9f76fcd546c6a596816818e8450faeeea981094cfb228ecb52bd25c1fd512f5",
