@@ -216,3 +216,61 @@ já tem passo próprio no `db-guard.yml` e entrada `ct086-lixeira-contatos-db` n
 `649e541e59c`; o resgate já trazia a implementação F73/TC66 mais completa e o E12 (0 divergência no
 `CommandPaletteHost.tsx` e `_orfaos-veredictos.md`; conflitos em `TeamConversationList.tsx` e
 `teamChatTypes.ts` resolvidos pelo lado do resgate). `TeamConversationList.presenca.test.tsx`: 5/5.
+
+## Rodada 4 — re-varredura das 126 PRs abertas (18/12/2026)
+
+Re-scan completo da API (`/tmp/scan.py`, sem lista de PRs já julgadas): 126 PRs abertas comparadas com o
+HEAD desta branch. Ranking por linhas ausentes. Vereditos desta rodada:
+
+**Incorporado (commits desta rodada):**
+
+- **#3867** — `.github/workflows/e2e-logado.yml` e `e2e-logado-isolado.yml`: o `apt-get update` do passo de
+  TLS deixa de derrubar o job (`-o Acquire::Retries=3 || echo ::warning::`) e o passo exige `openssl`/`certutil`
+  presentes. Entram os dois unit tests novos do CI (TLS e workflow isolado) e 3 cards de pendência.
+  `node --test scripts/ci/e2e-isolated-tls-preparation.unit.mjs scripts/ci/e2e-isolated-workflow.unit.mjs` →
+  **181 pass / 0 fail**; `actionlint` nos 2 workflows → OK.
+- **#4233** (parcial) — só o registro da entrega IA-069 no card
+  `docs/pendencias/hista-rico-sem-nova-geraa-a-o-ia069.md`; a implementação
+  (`AIConversationAssistant`, `HistoryTab`, `useTalkXReportEmail`) já estava no HEAD em versão mais nova.
+  Testes `HistoryTab.test.tsx` + `AIConversationAssistant.ia069.test.tsx` → 11 passed.
+- **#3872** (M-E13) — os 3 workflows restantes ganham bloco `concurrency`: `e2e-baselines.yml`
+  (`cancel-in-progress: false`, branch de PR compartilhada), `notifica-falha-main.yml`
+  (`group` por `workflow_run.id`, cancela) e `vercel-env-cleanup.yml` (serializa, não cancela).
+- **#3820** (E05/W91) — `notifica-falha-main.yml` rotaciona a issue `[falha-main]` depois de 20 comentários,
+  mesma política de `db-live-guard.yml` e `types-sync.yml` (contagem pela última página do header `Link`).
+
+Validação da dupla de CI: `actionlint` nos 3 workflows → OK; `node --test scripts/ci/vercel-env-cleanup.unit.mjs
+scripts/ci/workflow-contracts.unit.mjs scripts/ci/workflow-invariants.unit.mjs scripts/ci/front-release-targets.unit.mjs`
+→ **81 pass / 0 fail**.
+
+**Superado pelo HEAD (byte a byte: o HEAD tem o conteúdo, maior ou mais novo):**
+
+- **#4126** (malha de eventos / espelho de colaborador) — o SQL da PR (`external_sync_colaborador`,
+  `eventos_aplicar_efeito_colaborador`, trigger `evento_inbox_colaborador`, `eventos_reaplicar_colaboradores`)
+  está inteiro em `20261219160300_eventos_inbox_colaborador.sql`, com a renumeração da #4178; o
+  `eventos-inbox/index.ts` do HEAD chama `eventos_receber`, que é o mesmo caminho de `caixa.ts`. `criarHandler`
+  e `index.test.ts` são andaimes de teste da branch, não funcionalidade ausente.
+- **#4092 / #3909** (E20 token de instância) — o HEAD tem `if (!instanceToken) return null` em
+  `evolution-media.ts`, `mediaFilename` (IA-139) e `hold_conversation_from_device` com `requestId`; a PR
+  **remove** essas guardas.
+- **#4128** — a origem `https://zapp-web-v2-rosy.vercel.app` já está em `_shared/cors-origins.ts:15`; a PR só
+  reescreve `supabase/deployment-manifest.json` (artefato gerado).
+- **#4038** — `useSecureProfile.ts` já usa `useMutation` (linhas 1 e 59); a PR regride o hook.
+- **#4050 / #3941** (E27) — a cor determinística já entra por `corDaEtiqueta` (`src/lib/tagColor.ts`) em
+  `useGlobalSearchData.ts:162` e `inbox.service.ts:38`; a PR usa o caminho antigo `getTagColor`.
+- **#4255** — `AutomationCard.tsx` já traz o badge honesto ("Ativa: os gatilhos do banco executam esta
+  automação", linhas 51-66) e o histórico de execuções da #4233.
+- **#3892** (C-16) — `ChatMessagesArea.tsx:336` já usa `useChatKeyboardNavigation` com `selectedMessageId`
+  próprio em `MessageBubble.tsx`.
+- **#3991 / #4124** (CT-086) — `ct086-contact-trash.test.sh` (695 linhas no HEAD contra 391) e
+  `ct086-lixeira-contatos.test.sh` já existem com passo próprio no `db-guard.yml` (131 passos) e entrada no
+  `automation.config.json`; a PR remove o `env POSTGRES_TEST_IMAGE` e 3 passos do guard.
+- **#4055 / #4102** (FILA-PER), **#4207 / #4230 / #4097** (team-chat), **#4093 / #4044** (RPCs de
+  departamento), **#3871** (LGPD-2), **#4234**, **#3965**, **#3847**, **#4131 / #4193 / #4241**
+  (dependências e baseline), **#4204** (apaga 38 arquivos), **#4128**.
+
+**Somente docs de fechamento (nenhum código):** #3824, #3884, #3807, #3949, #4147, #4134, #4036, #3911,
+#3878, #3955, #3988, #3899. O estado desses cards no HEAD já é igual ou mais novo; as linhas que faltam são
+comentários `<!-- origem NNNN -->` de proveniência.
+
+**Dependências / bots (não incorporar sem revisão de negócio):** #4131, #4193, #4241, #4239, #4240, #4000.
