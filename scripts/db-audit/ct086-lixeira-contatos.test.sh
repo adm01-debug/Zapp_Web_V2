@@ -87,9 +87,11 @@ done
 scenario_sql="$(mktemp /tmp/ct086-scenario.XXXXXX)"
 cat > "$scenario_sql" <<'SCENARIO'
 
-create role authenticated nologin;
-create role anon nologin;
-create role service_role nologin bypassrls;
+do $zap$ begin
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
+  if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon nologin; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role nologin bypassrls; end if;
+end $zap$;
 create schema if not exists auth;
 create function auth.jwt() returns jsonb language sql stable as $$
   select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb;

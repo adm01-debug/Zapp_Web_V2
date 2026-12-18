@@ -101,7 +101,11 @@ agent_jwt='{"sub":"00000000-0000-0000-0000-0000000000b4","role":"authenticated"}
 # Schema mínimo que a função real espera + fixtures.
 # ---------------------------------------------------------------------------
 psql_sql "
-create role anon; create role authenticated; create role service_role;
+do \$\$ begin
+  if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon nologin; end if;
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role nologin bypassrls; end if;
+end \$\$;
 create schema auth;
 create table auth.users (id uuid primary key);
 create function auth.uid() returns uuid language sql stable as

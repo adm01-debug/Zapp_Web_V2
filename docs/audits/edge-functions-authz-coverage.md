@@ -7,10 +7,10 @@ Régua N217: a cobertura de linhas agregada dos 5 helpers abaixo não pode ficar
 | ai-auth.ts | 27 | 59 | 45.8% |
 | ai-audio-authz.ts | 37 | 98 | 37.8% |
 | cron-secret-auth.ts | 47 | 50 | 94.0% |
-| evolution-control-authz.ts | 164 | 215 | 76.3% |
+| evolution-control-authz.ts | 171 | 222 | 77.0% |
 | integration-auth.ts | 119 | 124 | 96.0% |
 | voice-copilot-authz.ts | 25 | 25 | 100.0% |
-| **Total** | **419** | **571** | **73.4%** |
+| **Total** | **426** | **578** | **73.7%** |
 
 Testes medidos (só estes entram no `deno test` da régua):
 

@@ -32,6 +32,12 @@ if [[ "${SKIP_DOCKER_SHIM:-}" == "1" ]]; then
   exec "$DOCKER_REAL" "$@"
 fi
 
+# Marca o processo que usa o shim. O `docker info` abaixo responde pelo servico
+# compartilhado, entao um harness que procura binarios locais (sem docker) nao
+# pode confiar nele para distinguir "docker real" de "shim" -- com o marcador ele
+# sabe que todo `docker run/exec` vai parar num banco do shim.
+export DOCKER_SHIM_ACTIVE=1
+
 _svc() {
   PGPASSWORD="$PG_PASS" psql -h "$PG_HOST" -p "$PG_PORT" -U "$PG_USER" "$@"
 }
@@ -330,6 +336,13 @@ case "${1:-}" in
     shift
     [[ "${1:-}" == "inspect" ]] && exit 0
     exec "$DOCKER_REAL" image "$@"
+    ;;
+
+  info)
+    # `docker info` fala com o daemon de verdade: com o shim ativo nao ha daemon
+    # e os harnesses que decidem o modo por ele (bot-pausa-humano) caiam no ramo
+    # sem docker, procurando binarios locais que o runner nao tem.
+    exit 0
     ;;
 
   *)
