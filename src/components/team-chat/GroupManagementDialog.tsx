@@ -22,7 +22,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { UserMinus, LogOut, Users, Trash2 } from 'lucide-react';
+import { UserMinus, LogOut, Users, Trash2, ArchiveRestore } from 'lucide-react';
 import type { TeamConversation, TeamMemberRole } from '@/hooks/team-chat/teamChatTypes';
 
 interface MemberItem {
@@ -60,10 +60,13 @@ interface Props {
   isRemovePending?: boolean;
   isLeavePending?: boolean;
   isArchivePending?: boolean;
+  /** ZAPP-03: grupo arquivado (archived_at preenchido). */
+  isArchived?: boolean;
   onRename: (name: string) => void;
   onRemoveMember: (profileId: string) => void;
   onLeave: () => void;
   onArchive?: () => void;
+  onUnarchive?: () => void;
 }
 
 export function GroupManagementDialog({
@@ -76,12 +79,14 @@ export function GroupManagementDialog({
   isRenamePending,
   isLeavePending,
   isArchivePending,
+  isArchived,
   isRoleChangePending,
   onRename,
   onRemoveMember,
   onChangeMemberRole,
   onLeave,
   onArchive,
+  onUnarchive,
 }: Props) {
   const [name, setName] = useState(conversation.name ?? '');
 
@@ -279,7 +284,7 @@ export function GroupManagementDialog({
             </>
           )}
 
-          {isGroupCreator && onArchive && (
+          {isGroupCreator && onArchive && !isArchived && (
             <>
               <Separator />
               <AlertDialog>
@@ -312,6 +317,22 @@ export function GroupManagementDialog({
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
+            </>
+          )}
+
+          {isGroupCreator && onUnarchive && isArchived && (
+            <>
+              <Separator />
+              <Button
+                type="button"
+                variant="ghost"
+                className="w-full justify-start gap-2"
+                disabled={isArchivePending}
+                onClick={onUnarchive}
+              >
+                <ArchiveRestore className="w-4 h-4" aria-hidden />
+                {isArchivePending ? 'Desarquivando...' : 'Desarquivar grupo'}
+              </Button>
             </>
           )}
         </div>
