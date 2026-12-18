@@ -146,8 +146,12 @@ export function RadarPhase8to15Panel({
   const sellerMessages = messages.filter(m => m.sender !== 'contact').map(m => ({ content: m.content ?? '' }));
   const clientMessages = messages.filter(m => m.sender === 'contact').map(m => ({ content: m.content ?? '' }));
   const negotiation = useNegotiationGuard({ sellerMessages, clientMessages });
+  // `Date.now()` direto no corpo do componente e leitura impura em render: a cada
+  // re-render o numero podia mudar sozinho. O instante e fixado uma vez por
+  // montagem — "dias ate o evento" muda de dia em dia, nao de render em render.
+  const [agora] = useState(() => Date.now());
   const diasAteEvento = eventDate
-    ? Math.ceil((eventDate.getTime() - Date.now()) / 86_400_000)
+    ? Math.ceil((eventDate.getTime() - agora) / 86_400_000)
     : null;
   const honestUrgency = useHonestUrgency({
     daysUntilEvent: diasAteEvento,
