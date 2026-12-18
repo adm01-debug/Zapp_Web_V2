@@ -3,6 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 import {
   CATEGORY_META,
   KIND_TO_CATEGORY,
+  NOTE_CATEGORY_TO_JOURNEY,
   TYPE_FILTER_OPTIONS,
   formatDayLabel,
   safeEventText,
@@ -134,6 +135,16 @@ describe('CATEGORY_META', () => {
         expect(meta.badgeClass, category).toBe(`bg-${token}/15 text-${token} border-${token}/30`);
       }
     }
+  });
+});
+
+describe('NOTE_CATEGORY_TO_JOURNEY', () => {
+  it('mapeia so a categoria note e usa o icone do CATEGORY_META', () => {
+    expect(NOTE_CATEGORY_TO_JOURNEY.note).toBe('note');
+    expect(CATEGORY_META[NOTE_CATEGORY_TO_JOURNEY.note!].icon).toBe(CATEGORY_META.note.icon);
+    expect(NOTE_CATEGORY_TO_JOURNEY.fact).toBeUndefined();
+    expect(NOTE_CATEGORY_TO_JOURNEY.objection).toBeUndefined();
+    expect(NOTE_CATEGORY_TO_JOURNEY.promise).toBeUndefined();
   });
 });
 
