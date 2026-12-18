@@ -790,8 +790,9 @@ export function validationErrorResponse(
       'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
       'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
       'Cache-Control': 'no-store',
-      'Content-Security-Policy-Report-Only':
-        "default-src 'none'; script-src 'none'; object-src 'none'; report-uri /csp-report",
+      // Enforce: a resposta e JSON de erro, nao documento (ver validation.ts).
+      'Content-Security-Policy':
+        "default-src 'none'; script-src 'none'; style-src 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
       Vary: 'Origin',
     },
   });
