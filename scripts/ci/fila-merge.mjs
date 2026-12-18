@@ -26,6 +26,10 @@ import { resolverExecutavel } from '../lib/seguranca-processo.mjs';
 
 const RAIZ = new URL('../../', import.meta.url);
 
+// 17/12/2026: a fila passou ~10 h sem um unico run verde (9 sucessos em 100 runs).
+// Das 8 ultimas falhas, 7 eram `HTTP 502: 502 Bad Gateway` na consulta do `gh pr list`:
+// o job morria na primeira tentativa, sem retry. 503 entra pelo mesmo motivo.
+
 // Erro transitorio de rede/API: vale repetir. Erros permanentes (403, 404, 422,
 // auth) nunca entram aqui. O GitHub responde 5xx de borda com frequencia sob
 // carga: 502 em 13/12/2026 (run 49247429366) e 504 em 15/12/2026 (168 PRs)
@@ -37,6 +41,7 @@ export function erroTransitorio(stderr) {
 }
 
 // Executa um comando com retry autom?tico para erros transit?rios de rede.
+
 function execComRetry(cmd, args, opts, { tentativas = 3, esperas = [5000, 10000, 20000] } = {}) {
   for (let i = 0; ; i++) {
     try {
@@ -44,6 +49,7 @@ function execComRetry(cmd, args, opts, { tentativas = 3, esperas = [5000, 10000,
     } catch (err) {
       const stderr = String(err.stderr ?? '');
       const transitorio = erroTransitorio(stderr);
+
       if (!transitorio || i >= tentativas - 1) throw err;
       const espera = esperas[i] ?? esperas.at(-1);
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, espera);
@@ -212,12 +218,14 @@ export async function hidratarChecks(repo, prs, exec = (args) => execComRetry(re
     for (const [numero, contextos] of lidos) porNumero.set(numero, contextos);
   }
   return prs.map((pr) => (porNumero.has(pr.number) ? { ...pr, statusCheckRollup: porNumero.get(pr.number) } : pr));
+
 }
 
 async function decisaoAtual(repo) {
   const json = execComRetry(resolverExecutavel('gh'), [
     'pr', 'list', '--repo', repo, '--state', 'open', '--base', 'main', '--limit', String(LIMITE_PRS),
     '--json', 'number,isDraft,isCrossRepository,baseRefName,headRefOid,autoMergeRequest,mergeStateStatus',
+
   ], { encoding: 'utf8' });
   const behindBy = async (head) => Number(execComRetry(resolverExecutavel('gh'), [
     'api', `repos/${repo}/compare/main...${head}`, '--jq', '.behind_by',
@@ -230,6 +238,7 @@ async function decisaoAtual(repo) {
   }
   const prs = await resolverDesconhecidos(lista, behindBy);
   return decidir(await hidratarChecks(repo, prs), checksObrigatorios());
+
 }
 
 async function main() {

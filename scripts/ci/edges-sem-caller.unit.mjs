@@ -53,6 +53,7 @@ export function edgesDoRepositorio(raiz = RAIZ) {
     .filter((nome) => !nome.startsWith('_') && !nome.startsWith('.'))
     // `node_modules` é dependência instalada (`functions/node_modules`), não edge.
     .filter((nome) => nome !== 'node_modules')
+
     .filter((nome) => {
       try {
         return statSync(path.join(dir, nome)).isDirectory();
@@ -161,6 +162,7 @@ export function edgesPorSegredoVault(nome, corpus) {
   return false;
 }
 
+
 export function citacoesDeEdge(nome, corpus) {
   const propria = `supabase/functions/${nome}/`;
   const escapado = nome.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
@@ -196,6 +198,7 @@ export function violacoesDasEdges({ edges, corpus, documentadas, publicas = new 
     if (citacoesDeEdge(nome, corpus).length > 0) continue;
     if (publicas.has(nome)) continue;
     if (edgesPorSegredoVault(nome, corpus)) continue;
+
     if (documentadas.has(nome)) continue;
     violacoes.push(`edge "${nome}" nao tem chamador em ${DIRS_CHAMADORES.join(', ')} nem linha em ${DOC}`);
   }
@@ -221,6 +224,7 @@ test('o repositório real não tem edge órfã sem registro', () => {
   const documentadas = edgesCitadasNoDoc(readFileSync(path.join(RAIZ, DOC), 'utf8'));
   const publicas = edgesPublicasNoConfig(readFileSync(path.join(RAIZ, 'supabase', 'config.toml'), 'utf8'));
   assert.deepEqual(violacoesDasEdges({ edges, corpus, documentadas, publicas }), []);
+
 });
 
 test('edge chamada pelo front passa', () => {

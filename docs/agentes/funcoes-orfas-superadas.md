@@ -117,6 +117,7 @@ boa parte delas: filas/rate-limit/cache/log internos como `edge_rate_limits`, `c
 `agent_mini_game_xp_daily` já documentada acima) — nenhuma dessas 21 expõe dado a `anon`/`authenticated` sem
 policy, não é risco de segurança real.
 
+<<<<<<< HEAD
 **`ops_alert_thresholds` não é mais órfã (17/12/2026).** A tabela continua com RLS habilitada sem policy — nada
 mudou no perímetro —, mas agora tem tela em **Admin → Limiares**, pelas RPCs `limiares_ops_listar` /
 `limiar_ops_salvar` (`SECURITY DEFINER`, leitura para admin ou supervisor, escrita só admin, trilha em
@@ -187,3 +188,44 @@ grant novo. A malha de eventos que ela diagnostica já tem tela: aba **Eventos**
 | `notify_sla_violations()` | cron `sla-escalation-notify` (a cada 5 min) |
 | `record_sla_resolution_outcome(uuid, timestamptz)` | gatilho `trg_sla_desfecho_resolucao` em `contacts` |
 | `conversation_event_assign_performed_by()`, `copilot_sessions_updated_at()` | funções de gatilho (não são chamáveis pelo front por desenho) |
+=======
+## Edges sem chamador em código — varredura de 17/12/2026
+
+Das 105 pastas de `supabase/functions/`, **11** não têm o nome citado como literal nem como rota
+`/functions/v1/<nome>` em `src/`, noutra edge ou numa migration. Onze não é onze problema: sete são
+chamadas de fora do código (navegador, webhook de serviço externo, outro sistema do ecossistema, ou
+cron com a URL no vault) e uma já tem PR aberta. O contrato
+`scripts/ci/edges-sem-caller.unit.mjs` cobra esta tabela: edge nova sem chamador quebra o CI até
+alguém escrever aqui como ela roda.
+
+### Chamadas de fora do código — não são órfãs
+
+| Edge | Quem chama |
+|---|---|
+| `csp-report` | O navegador, pelo `report-uri`/`report-to` da CSP (`vercel.json:47` e `:51`). Sem auth por desenho: o navegador não manda JWT. |
+| `whatsapp-webhook` | A Evolution GO na VPS Hostinger (webhook da instância `PRINCIPAL`). |
+| `sync-call-records` | A telefonia externa, por webhook (teto de 30/min, junto de `elevenlabs-webhook`/`gmail-webhook` em `supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts:3`). |
+| `external-send-message` | Os outros sistemas do ecossistema Promo (Promo_Gifts_V4, Promo_Champions_V2.1): é a porta oficial de mensagem deles, não uma tela daqui. |
+| `external-db-bridge` | Os mesmos sistemas, com allowlist de tabela e operação no próprio arquivo. |
+| `eventos-despachante` | O cron `promo-eventos-despachante-1min` (`* * * * *`), que lê a URL do vault (`select decrypted_secret from vault.decrypted_secrets`) — por isso o nome não aparece no SQL da migration. |
+| `multiplix-voices` | Ninguém hoje, e é de propósito: faz parte da voz do Multiplix, cujo backend está pela metade (ver a seção da fila por destinatário acima). Dar tela faria `multiplix-send/index.ts:857` lançar `multiplix_block_pending_media` em backoff. Decisão do dono. |
+
+### Com PR aberta — não duplicar
+
+| Edge | PR |
+|---|---|
+| `talkx-report` | #4220 `claude/feat-talkx-relatorio-email-261217-0740` — botão "E-mail" no relatório da campanha (`src/components/talkx/report/TalkXCampaignReport.tsx`). |
+
+### Órfãs de verdade — decisão do dono, não falta de tela
+
+| Edge | Situação | Por que não tem tela |
+|---|---|---|
+| `voice-copilot-action` | 10 ações prontas, com authz por ação (`_shared/voice-copilot-authz.ts`), zero chamadores | **Cada ação já tem tela equivalente**: `search_contacts` → busca da inbox (`?q=`); `search_tasks` → aba Tarefas; `search_catalog_products` → CmdK (que chama a MESMA edge de catálogo, `promogifts-catalog`); `get_conversation_summary` → aba IA / `ConversationSummary.tsx`; `get_dashboard_metrics` → Dashboard; `assign_conversation` → `AgentReassignmentPanel.tsx`; `create_note` → aba Notas; `list_agents` → view `agents`; `get_queue_status` → view `queues`; `search_files_in_conversation` → aba Arquivos (`FilesTab.tsx` + toolbar, tabela, detalhe e "Ver na conversa"), bem mais completa que as 20 linhas da edge. O que falta não é tela: é o classificador. `voice-agent` só devolve `search/filter/navigate/sort/clear/answer` (`_shared/ai-response-contracts.ts:268`), nenhum dos 10 nomes. Ampliar o vocabulário mexe no prompt da IA paga e no contrato compartilhado — **chamar o dono**. |
+| `elevenlabs-agent-token` | Emite token de conversa do ConvAI da ElevenLabs, com kill switch pela flag `voice` | A voz de hoje é transcrever → LLM → TTS (`elevenlabs-scribe-token` em `useVoiceAgent.ts:307`). O ConvAI é outro produto: conversa full-duplex, **cobrada por minuto**, e exige `ELEVENLABS_AGENT_ID` configurado. Custo recorrente novo → **chamar o dono**. |
+| `send-rate-limit-alert` | Escreve `security_alerts`, `blocked_ips` e `notifications`; gate por `INTERNAL_ALERT_SECRET` no header `X-Internal-Secret` | O **destino já tem tela**: `BlockedIPsPanel.tsx`, `SecurityOverview.tsx` e `RateLimitRealtimeAlerts.tsx`. Falta quem chame: nenhum cron, nenhuma edge. Ligar significa escolher o gatilho (qual limite, qual janela) e **bloquear IP de cliente** — decisão de segurança → **chamar o dono**. |
+| `multiplix-voices` | Ver a tabela acima | Backend pela metade. |
+
+Nenhuma destas é código morto por descuido: as três primeiras têm teste de contrato próprio em
+`supabase/functions/<nome>/index.test.ts` e autorização fechada. O que falta em cada uma é uma decisão
+de negócio (custo, segurança ou escopo do produto), não uma tela.
+>>>>>>> origin/copilot/chore-resgate-ci-261217
