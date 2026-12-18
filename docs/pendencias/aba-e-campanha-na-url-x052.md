@@ -46,3 +46,8 @@ Nenhuma registrada.
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: J? PRONTO
 <!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3963 --> - **Estado**: J? PRONTO
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 4062 --> - **Estado**: Já PRONTO
+<!-- origem 4062 --> - **Planejado**: talkxRoute com campaign=<id> é **entregue** em 28/11/2026
+<!-- origem 4062 --> - **Falta**: é

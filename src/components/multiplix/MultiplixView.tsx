@@ -25,6 +25,7 @@ import {
 } from '@/hooks/integrations/useMultiplixAudience';
 import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, confirmCreatedDraft, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
 import { updateMultiplixDraft, upsertMultiplixTextBlock } from '@/hooks/integrations/useMultiplixReview';
+import { useMultiplixDraftAutosave } from '@/hooks/integrations/useMultiplixDraftAutosave';
 import { useMultiplixPressao, acionadasNaJanela, descreverPressao } from '@/hooks/integrations/useMultiplixPressao';
 import { MultiplixMonitor } from './MultiplixMonitor';
 import { MultiplixReviewPanel } from './MultiplixReviewPanel';
@@ -564,6 +565,20 @@ export default function MultiplixView() {
   // SEM trim — a mesma base do contador do editor (`value.length`), para o botão
   // nunca travar com o contador dentro do limite (nem o contrário).
   const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.length <= messageMaxChars && selected.size > 0 && tituloEfetivo.length > 0;
+
+  // F78: o rascunho salvo passa a gravar sozinho depois que o operador para de
+  // digitar. Antes, editar e sair da tela perdia o texto — o único caminho era
+  // o botão "Atualizar rascunho". Criar disparo continua sendo ação explícita.
+  const autosave = useMultiplixDraftAutosave({
+    draftId,
+    name,
+    text: messageTemplate,
+    whatsappConnectionId,
+    blockId: draftBlockId,
+    enabled: !busy,
+    maxChars: messageMaxChars,
+    onBlockSaved: setDraftBlockId,
+  });
 
 
   // F08: manda os company_ids; a edge re-resolve sob o JWT e cria na transacao.
@@ -1245,6 +1260,19 @@ export default function MultiplixView() {
           <p className="truncate text-sm font-semibold text-foreground">{name.trim() || 'Novo disparo'}</p>
           {draftId && (
             <p className="text-2xs text-muted-foreground">Rascunho salvo · as alterações atualizam este disparo</p>
+          )}
+          {draftId && (
+            <p
+              data-testid="multiplix-autosave"
+              role="status"
+              aria-live="polite"
+              className={autosave.status === 'error' ? 'text-2xs text-destructive' : 'text-2xs text-muted-foreground'}
+            >
+              {autosave.status === 'saving' ? 'Salvando automaticamente…'
+                : autosave.status === 'saved' ? 'Rascunho salvo automaticamente'
+                : autosave.status === 'error' ? `Não foi possível salvar automaticamente${autosave.error ? ` (${autosave.error})` : ''}. Use "Atualizar rascunho".`
+                : ''}
+            </p>
           )}
         </div>
         <div className="flex flex-wrap gap-2">

@@ -24,7 +24,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 autoria="$repo_root/supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
 join_fix="$repo_root/supabase/migrations/20261107163000_fix_copilot_rls_wrong_join_column.sql"
 migration="${COPILOT_RLS_TEST_MIGRATION:-$repo_root/supabase/migrations/20261115040000_copilot_rls_supervisor.sql}"
-postgres_image="${COPILOT_RLS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${COPILOT_RLS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-copilot-rls-test-$$"
 
 cleanup() {
@@ -86,10 +86,10 @@ SUP2='44444444-4444-4444-4444-444444444444'
 CONV='55555555-5555-5555-5555-555555555555'
 
 cat > "$tmp_dir/pre.sql" <<SQL
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
+DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END \$zap\$;
+DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END \$zap\$;
 
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
   AS \$\$ SELECT nullif(coalesce(
        nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub',

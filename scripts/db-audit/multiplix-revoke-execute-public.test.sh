@@ -19,7 +19,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migrations_dir="$repo_root/supabase/migrations"
 f35="$migrations_dir/20261001261230_f35_multiplix_audiences.sql"
 migration="$migrations_dir/20261010101613_revoke_execute_public_multiplix_trigger.sql"
-postgres_image="${MULTIPLIX_REVOKE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${MULTIPLIX_REVOKE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-multiplix-revoke-test-$$"
 
 cleanup() {
@@ -120,7 +120,7 @@ start_postgres || fail 'PostgreSQL de teste não iniciou'
 # os helpers que as policies da F35 chamam: has_role e is_admin_or_supervisor
 # com a assinatura real; update_updated_at_column para o 2º trigger da F35).
 psql_stdin >/dev/null <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 
 CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
   SELECT coalesce(
@@ -135,9 +135,9 @@ CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   )::uuid
 $$;
 
-CREATE ROLE anon;
-CREATE ROLE authenticated;
-CREATE ROLE service_role;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role; END IF; END $zap$;
 ALTER ROLE service_role BYPASSRLS;
 
 GRANT USAGE ON SCHEMA auth TO anon, authenticated, service_role;

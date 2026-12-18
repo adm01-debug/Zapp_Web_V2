@@ -12,7 +12,13 @@ vi.mock('@/lib/lazyToast', () => ({
   toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() },
 }));
 
-import { provisionarSip, SIP_NOT_CONFIGURED_STORAGE_KEY, SIP_NOT_CONFIGURED_TTL_MS } from '../sipProvisioning';
+import {
+  provisionarSip,
+  sipSemRamalProprio,
+  SIP_NO_PERSONAL_CREDENTIAL_STORAGE_KEY,
+  SIP_NOT_CONFIGURED_STORAGE_KEY,
+  SIP_NOT_CONFIGURED_TTL_MS,
+} from '../sipProvisioning';
 import { toast } from '@/lib/lazyToast';
 
 const mockInvoke = vi.mocked(
@@ -201,5 +207,42 @@ describe('provisionarSip — trava só no SIP_NOT_CONFIGURED explícito, com pra
     expect(await provisionarSip({ ignorarTrava: true })).toEqual(ok.data);
     expect(mockInvoke).toHaveBeenCalledTimes(1);
     expect(localStorage.getItem(SIP_NOT_CONFIGURED_STORAGE_KEY)).toBeNull();
+  });
+});
+
+// SEC-SAIDAS_DE_INFORMACAO-05: a linha compartilhada deixou de sair para quem não é
+// gestor. O atendente sem ramal recebe 409 e a tela precisa dizer o que fazer.
+describe('provisionarSip — SEC-05 atendente sem ramal próprio', () => {
+  const semRamal = {
+    data: null,
+    error: { context: { status: 409, code: 'SIP_NO_PERSONAL_CREDENTIAL' } },
+  };
+  it('409 vira orientação de cadastrar o ramal, sem jargão técnico', async () => {
+    mockInvoke.mockResolvedValueOnce(semRamal);
+    const result = await provisionarSip();
+    expect(result).toBeNull();
+    expect(mockToastError).toHaveBeenCalledWith(
+      expect.stringContaining('cadastrar o seu ramal')
+    );
+    expect(mockToastError.mock.calls.flat().join(' ')).not.toMatch(/SIP_PASSWORD|Supabase|409/);
+  });
+  it('depois do 409 não chama a Edge de novo (trava própria, separada do SIP_NOT_CONFIGURED)', async () => {
+    mockInvoke.mockResolvedValueOnce(semRamal);
+    await provisionarSip();
+    expect(sipSemRamalProprio()).toBe(true);
+    mockInvoke.mockClear();
+    expect(await provisionarSip()).toBeNull();
+    expect(mockInvoke).not.toHaveBeenCalled();
+    expect(localStorage.getItem(SIP_NOT_CONFIGURED_STORAGE_KEY)).toBeNull();
+  });
+  it('pedido explícito (ignorarTrava) tenta de novo e limpa a trava ao suceder', async () => {
+    localStorage.setItem(SIP_NO_PERSONAL_CREDENTIAL_STORAGE_KEY, String(Date.now() + 60_000));
+    mockInvoke.mockResolvedValueOnce({
+      data: { server: 's', user: '1042', wsPort: 8089, password: 'x' },
+      error: null,
+    });
+    const result = await provisionarSip({ ignorarTrava: true });
+    expect(result).toEqual({ server: 's', user: '1042', password: 'x', wsPort: 8089 });
+    expect(sipSemRamalProprio()).toBe(false);
   });
 });

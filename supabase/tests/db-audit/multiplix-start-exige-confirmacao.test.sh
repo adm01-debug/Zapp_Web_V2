@@ -65,13 +65,13 @@ q() { docker exec -i "$CID" psql -X -v ON_ERROR_STOP=1 -Atqc "$1" -U postgres -d
 
 # ── HARNESS: infra Supabase + tabelas do Multiplix (subconjunto real) ──────────
 psql_f >/dev/null <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE SCHEMA extensions;
 CREATE EXTENSION pgcrypto WITH SCHEMA extensions;
 CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
   SELECT nullif(current_setting('request.jwt.claim.role', true), '')::text
 $$;
-CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF; END $zap$; CREATE ROLE authenticated; CREATE ROLE service_role;
 GRANT USAGE ON SCHEMA auth, extensions TO anon, authenticated, service_role;
 
 CREATE TYPE public.multiplix_dispatch_status AS ENUM ('draft','scheduled','sending','paused','completed','completed_with_failures','failed','cancelled');

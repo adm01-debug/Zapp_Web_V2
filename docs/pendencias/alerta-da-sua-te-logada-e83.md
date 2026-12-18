@@ -12,6 +12,12 @@
 - **Prioridade**: P0
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
 
+- **Atualização 12/12/2026**: o alerta disparou corretamente e abriu issue — mas com
+  **"0 teste(s) quebrado(s)"**, porque o resumo público não tinha caso reprovado: a falha era do
+  `apt-get update` (403 do `packages.microsoft.com`, exit 100) antes de qualquer spec. O alerta
+  está correto; o barulho vinha da infraestrutura. Com a **PR #3867** esse caminho deixa de
+  existir. Continua faltando apenas o run verde que fecha o item, junto com E09/SL-006.
+
 - **Regressão encontrada em 02/12/2026**: a suíte logada voltou a morrer. Último run verde na
   `main`: 29/11 10:33 UTC (`3a12cbb`). A partir de 30/11 **todos** os runs do grupo
   `authenticated` falham em `restore-versioned-routine-owners` com
@@ -65,3 +71,4 @@ O run `e2e-logado.yml` da `main` voltou **verde** — `49461430632`, `8cbaf4ca0`
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: ⚠️ REABERTO (02/12/2026) — era ✅ JÁ PRONTO em 28/11/2026
+<!-- origem 3963 --> - **Estado**: ⚠️ REABERTO (02/12/2026) — era ✅ JÁ PRONTO em 28/11/2026

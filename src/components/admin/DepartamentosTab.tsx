@@ -8,12 +8,14 @@
  * tinha chamador.
  */
 import { useMemo, useState } from 'react';
-import { AlertCircle, RefreshCw, ShieldAlert } from 'lucide-react';
+import { AlertCircle, RefreshCw, ShieldAlert, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { toast } from 'sonner';
+import { ExcluirDepartamentoDialog } from './ExcluirDepartamentoDialog';
 import {
   departamentoPrecisaDeAtencao,
   useVisaoGeralDeDepartamentos,
@@ -51,6 +53,7 @@ export function DepartamentosTab() {
   const { departamentos, resumo, carregando, erro, recarregar } = useVisaoGeralDeDepartamentos(true);
   const [termo, setTermo] = useState('');
   const [soPendencias, setSoPendencias] = useState(false);
+  const [paraExcluir, setParaExcluir] = useState<DepartamentoVisaoGeral | null>(null);
 
   const visiveis = useMemo(() => {
     const busca = termo.trim().toLowerCase();
@@ -129,12 +132,13 @@ export function DepartamentosTab() {
             <TableHead className="text-right">Filas</TableHead>
             <TableHead className="text-right">Conversas</TableHead>
             <TableHead>Situação</TableHead>
+            <TableHead className="text-right">Ações</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {visiveis.length === 0 && (
             <TableRow>
-              <TableCell colSpan={5} className="py-8 text-center text-muted-foreground">
+              <TableCell colSpan={6} className="py-8 text-center text-muted-foreground">
                 {departamentos.length === 0
                   ? 'Nenhum departamento cadastrado neste ambiente.'
                   : 'Nenhum departamento encontrado com esse filtro.'}
@@ -148,10 +152,34 @@ export function DepartamentosTab() {
               <TableCell className="text-right">{departamento.queue_count}</TableCell>
               <TableCell className="text-right">{departamento.conversation_count}</TableCell>
               <TableCell><Situacao departamento={departamento} /></TableCell>
+              <TableCell className="text-right">
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  aria-label={`Excluir ${departamento.name ?? 'departamento sem nome'}`}
+                  onClick={() => setParaExcluir(departamento)}
+                >
+                  <Trash2 className="h-4 w-4 text-destructive" />
+                </Button>
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
+
+      <ExcluirDepartamentoDialog
+        departamento={paraExcluir}
+        destinos={departamentos.filter((d) => d.department_id !== paraExcluir?.department_id)}
+        onFechar={() => setParaExcluir(null)}
+        onExcluido={(resumo) => {
+          const movidos = resumo.membrosMovidos > 0 || resumo.conversasMovidas > 0
+            ? ` ${resumo.membrosMovidos} pessoa(s) e ${resumo.conversasMovidas} conversa(s) foram movidas.`
+            : '';
+          toast.success(`Departamento "${resumo.nome ?? 'sem nome'}" excluído.${movidos}`);
+          void recarregar();
+        }}
+        onErro={(mensagem) => toast.error(mensagem)}
+      />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 # S14 — Rótulo "Compras concluídas"
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO (13/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 04 · **Seção**: 3.4 SalesView + Journey 50 (02/10)
 
@@ -38,3 +38,13 @@ Nenhuma registrada.
 
 - Tile diz o universo
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferência de 13/12/2026 — fechado
+
+- `git grep -n "Compras" origin/main -- src/components/inbox/tabs/CommercialSummaryStrip.tsx` → **zero ocorrências**. O arquivo hoje tem 37 linhas e dois tiles: **"Propostas"** e **"Em aberto"** (linhas 33-34); não existe mais tile de compras.
+- O módulo de compras/pedidos saiu da aba inteira: `git grep -n "Compras\|Pedidos" origin/main -- src/components/inbox/tabs/SalesViewTab.tsx` → **zero**.
+- **Prova em teste**: `src/components/inbox/tabs/__tests__/SalesViewTab.test.tsx:57-69` (caso "estado vazio…") faz `expect(screen.queryByText(/compras/i)).not.toBeInTheDocument()` e `:82-88` (caso "nunca renderiza o texto Pedidos") faz o mesmo para `/pedidos?/i`. Se alguém reintroduzir o rótulo, o teste reprova.
+- Mesmo achado para `SV-001`: mesmo arquivo, mesma prova.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3942 --> - **Estado**: PARCIAL

@@ -11,7 +11,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 MIGRATION="$ROOT/supabase/migrations/20261011003006_talkx_n102b_cast.sql"
-IMAGE="${TALKX_N102B_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+IMAGE="${TALKX_N102B_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 SKIP_FIX="${TALKX_N102B_SKIP_FIX:-0}"
 CNAME="talkx-n102b-test-$$"
 

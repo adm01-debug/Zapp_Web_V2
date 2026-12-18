@@ -54,3 +54,6 @@ Nenhuma registrada.
 
 - REFACTORING #5
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> | `ScheduledReportsManager` dashboard × reports | **Não é duplicata de código**: são dois schemas distintos. O do dashboard lê `scheduled_report_configs` (via `useScheduledReportConfigs`) e é o widget da home. O de `reports/` lê a tabela **legada** `scheduled_reports` (via `useScheduledReports`) com CRUD completo e formato PDF/Excel. A edge `send-scheduled-report` **suporta as duas** (`index.ts:218`, `usingConfig é "scheduled_report_configs" : "scheduled_reports"`), por DASH-083. Ambas as tabelas existem no banco e estão vazias em 04/12/2026. Nenhuma tela monta a versão de `reports/`. | Sem perda de dado; o caminho legado segue suportado pela edge |

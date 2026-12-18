@@ -48,7 +48,14 @@ Nenhuma registrada.
 ## Verificação (13/12/2026)
 - `gh issue view 1266` → **CLOSED** (*get_team_messages_page quebrada e tcm_select_own com recursão infinita*);
 - o `Falta: fechar issue` era acompanhamento; o uso (ou não) da RPC segue no card C-04.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: DIVERGENTE
 <!-- origem 3844 --> - **Falta**: fechar issue (RPC segue sem uso — C-04)
+<!-- origem 3963 --> - **Estado**: DIVERGENTE
+<!-- origem 3963 --> - **Falta**: fechar issue (RPC segue sem uso — C-04)
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 4073 --> - **Estado**: ✅ ENTREGUE (13/12/2026 — issue fechada)
+<!-- origem 4073 --> - **Falta**: nada — issue #1266 fechada; uso da RPC é acompanhado pelo C-04
+<!-- origem 4073 --> ## Verificação (13/12/2026)
+<!-- origem 4073 --> - `gh issue view 1266` → **CLOSED** (*get_team_messages_page quebrada e tcm_select_own com recursão infinita*);
+<!-- origem 4073 --> - o `Falta: fechar issue` era acompanhamento; o uso (ou não) da RPC segue no card C-04.

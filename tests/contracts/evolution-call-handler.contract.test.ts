@@ -76,6 +76,8 @@ describe('Evolution call handler contract', () => {
           // T26: a RPC passou a receber a direcao. O evento do fixture nao traz
           // `fromMe`, entao a direcao normalizada e 'inbound'.
           p_direction: 'inbound',
+          // E052: `ringing` nao e fim de chamada, entao o motivo do fim vai nulo.
+          p_end_reason: null,
         },
       },
     ]);

@@ -60,4 +60,4 @@ Nao adicionei step novo ao `ci.yml` porque mudanca de workflow exige autorizacao
 (regra 8); a garantia ja existe via unit test do mesmo contrato.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3942 --> - **Estado**: PARCIAL

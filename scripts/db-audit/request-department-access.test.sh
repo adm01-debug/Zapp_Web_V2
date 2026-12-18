@@ -9,7 +9,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261011131142_request_department_access_rpc.sql"
 prev_migration="$repo_root/supabase/migrations/20261006213734_team_chat_f10_department_whatsapp_safe_config.sql"
-postgres_image="${REQUEST_DEPT_ACCESS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${REQUEST_DEPT_ACCESS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-request-dept-access-test-$$"
 tmp_base="${TMPDIR:-$repo_root/.tmp}"
 tmp_dir="$tmp_base/zapp-v2-request-dept-access-test.$$"
@@ -89,10 +89,10 @@ for _ in $(seq 1 90); do
 done
 (( ready >= 2 )) || fail 'PostgreSQL descartavel nao ficou pronto de forma estavel'
 
-psql_sql 'CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS;' >/dev/null
+psql_sql 'DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $n$anon$n$) THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$; DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $n$authenticated$n$) THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$; DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $n$service_role$n$) THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$; ALTER ROLE service_role BYPASSRLS;' >/dev/null
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
   AS $$ SELECT coalesce(
        nullif(current_setting('request.jwt.claim.sub', true), ''),

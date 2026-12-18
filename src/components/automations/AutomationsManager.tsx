@@ -8,12 +8,19 @@ import { AnimatePresence } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { useAuth } from '@/hooks/auth/useAuth';
+import { useUserRole } from '@/hooks/system/useUserRole';
 import { useAutomations, type AutomationRow } from './useAutomations';
 import { AutomationCard } from './AutomationCard';
 import { AutomationEditorDialog } from './AutomationEditorDialog';
+import { AutomationExecutionsDialog } from './AutomationExecutionsDialog';
 
 export function AutomationsManager() {
   const { user } = useAuth();
+  // `automation_executions` só tem SELECT para admin/supervisor
+  // (is_admin_or_supervisor na policy). Para um agente a RLS devolve zero linhas
+  // em vez de erro, então um histórico sempre vazio pareceria "nunca executou":
+  // o botão não aparece para ele.
+  const { isSupervisor } = useUserRole();
   const { automations, isLoading, createMutation, updateMutation, deleteMutation } = useAutomations();
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingAutomation, setEditingAutomation] = useState<AutomationRow | null>(null);
@@ -21,6 +28,7 @@ export function AutomationsManager() {
   // Exclusão é irreversível: um clique só NÃO apaga — abre a confirmação e a
   // mutation só dispara no "Excluir" do diálogo (cancelar não remove nada).
   const [pendingDelete, setPendingDelete] = useState<AutomationRow | null>(null);
+  const [historyFor, setHistoryFor] = useState<AutomationRow | null>(null);
 
   const filteredAutomations = useMemo(() => {
     return automations.filter(a => {
@@ -104,6 +112,7 @@ export function AutomationsManager() {
                   onEdit={() => { setEditingAutomation(automation); setEditorOpen(true); }}
                   onDelete={() => setPendingDelete(automation)}
                   onDuplicate={() => handleDuplicate(automation)}
+                  onHistory={isSupervisor ? () => setHistoryFor(automation) : undefined}
                 />
               ))}
             </AnimatePresence>
@@ -118,6 +127,16 @@ export function AutomationsManager() {
         </ScrollArea>
       </CardContent>
       <AutomationEditorDialog open={editorOpen} onOpenChange={setEditorOpen} automation={editingAutomation} onSave={handleSave} />
+      {/* Montado só quando há histórico aberto: o diálogo faz a consulta de
+          `automation_executions`, e manter o hook vivo em toda a tela cobraria
+          um useQuery por render sem nada para mostrar. */}
+      {historyFor && (
+        <AutomationExecutionsDialog
+          open
+          onOpenChange={(open) => { if (!open) setHistoryFor(null); }}
+          automation={historyFor}
+        />
+      )}
 
       <AlertDialog open={pendingDelete !== null} onOpenChange={(open) => { if (!open) setPendingDelete(null); }}>
         <AlertDialogContent>

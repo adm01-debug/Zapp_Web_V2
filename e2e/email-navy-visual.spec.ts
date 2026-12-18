@@ -214,8 +214,14 @@ test('superfícies do Email herdam os mesmos tokens do sistema em claro e escuro
   await page.addScriptTag({ path: join(process.cwd(), 'node_modules/axe-core/axe.min.js') });
 
   for (const mode of ['light', 'dark'] as const) {
-    const themeToggle = page.getByRole('button', { name: mode === 'light' ? 'Modo claro' : 'Modo escuro' });
-    if (await themeToggle.count()) await themeToggle.click();
+    // O botao de tema da Sidebar expoe `aria-label` descritivo ("Tema: claro ? clique para
+    // escuro"), nao um nome fixo por modo: clicar pelo nome curto nunca trocava nada e a
+    // aba ficava presa no tema escuro. Troca pelo caminho real do app, o `localStorage`
+    // `theme`, que o useTheme escuta na mesma aba.
+    await page.evaluate((alvo) => {
+      window.localStorage.setItem('theme', alvo);
+      window.dispatchEvent(new StorageEvent('storage', { key: 'theme', newValue: alvo }));
+    }, mode);
     await expect(page.locator('html')).toHaveClass(new RegExp(`(?:^|\\s)${mode}(?:\\s|$)`));
     // Confirma o tema ANTES de medir: sem isso a leitura pegava a troca em andamento (classe
     // ja do tema novo, tokens inline ainda do anterior ou cores interpoladas pela animacao).

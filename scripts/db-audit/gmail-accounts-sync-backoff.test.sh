@@ -15,7 +15,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261014023912_gmail_accounts_sync_backoff.sql"
-postgres_image="${GMAIL_BACKOFF_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${GMAIL_BACKOFF_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-gmail-backoff-test-$$"
 sem_migracao="${ZAPP_GMAIL_BACKOFF_SEM_MIGRACAO:-0}"
 
@@ -65,9 +65,10 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 # Tabela no estado ANTES da migration, com o ACL real do espelho de producao
 # (authenticated: SELECT/UPDATE; service_role: CRUD; anon: nada) e RLS ligado.
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
+ALTER ROLE service_role BYPASSRLS;
 
 CREATE TABLE public.gmail_accounts (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

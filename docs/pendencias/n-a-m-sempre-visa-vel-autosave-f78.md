@@ -1,6 +1,7 @@
 # F78 — N × M sempre visível + autosave
 
 - **Estado**: PARCIAL
+- **Em andamento**: PR #3850 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.19 Multiplix — plano de finalização (F01–F100)
 
@@ -43,6 +44,5 @@ Nenhuma registrada.
 
 - Implementação aberta: PR #3850 (`feat(multiplix): rascunho salvo passa a se autosalvar (F78)`).
 - Continua **PARCIAL** até a #3850 entrar. Não reimplementar.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3970 --> - **Em andamento**: PR #3850 (trata deste item; conferir o estado antes de refazer)

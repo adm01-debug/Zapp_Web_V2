@@ -1,6 +1,7 @@
 # IA-074 — Conferir promessas antes de sugerir
 
-- **Estado**: PARCIAL (reverificado 12/12/2026)
+- **Estado**: NÃO IMPLEMENTADO
+- **Em andamento**: PR #3842 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -49,6 +50,23 @@ A importação de promessas foi entregue por outra rodada (IA-093):
 
 **Falta (escopo real)**: o verificador que confere estoque, prazo e desconto no catálogo *antes* de a IA sugerir a promessa. Hoje a promessa de IA entra no registro sem confirmação e o humano confirma — o que já impede promessa de IA virar fato consumado, mas não impede a sugestão em si.
 
+## Implementado (12/12/2026, restaurado)
+
+- `supabase/functions/_shared/ai-verificador-promessas.ts`: `TipoPromessa`
+  (`estoque` · `entrega` · `desconto`), `PADROES` de deteccao deterministica (sem IA),
+  `HEDGE` que desarma pergunta/hipotese, `FONTES_QUE_CONFIRMAM` (vazio hoje),
+  `conferirSugestoes` e `temPromessaNaoConfirmada`.
+- `supabase/functions/ai-suggest-reply/index.ts`: confere as 3 sugestoes e devolve
+  `promises` no corpo, na ordem das sugestoes, com `unverified` por sugestao.
+- `src/components/inbox/AISuggestions.tsx`: bloco `data-testid="ia074-aviso-promessa"`
+  no card da sugestao; resposta antiga sem o campo **nao** vira "confirmado".
+- O verificador e **fail-closed**: hoje nao ha fonte autorizada de estoque/prazo/desconto
+  no sistema (a allowlist do IA-019 so libera `notes`, `custom_fields`, `birthdate` e
+  `email`; `search_knowledge_base` e texto livre), entao toda promessa sai marcada.
+- Testes: `_shared/__tests__/ai-verificador-promessas.test.ts`,
+  `ai-suggest-reply/index.test.ts`, `src/components/inbox/__tests__/AISuggestions.ia074.test.tsx`.
+
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO
 <!-- origem 3970 --> - **Em andamento**: PR #3842 (trata deste item; conferir o estado antes de refazer)
+<!-- origem 3963 --> - **Estado**: NÃO IMPLEMENTADO

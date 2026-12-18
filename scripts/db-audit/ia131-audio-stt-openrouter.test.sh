@@ -8,7 +8,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261006100606_ia131_audio_stt_openrouter.sql"
-postgres_image="${IA131_AUDIO_STT_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${IA131_AUDIO_STT_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-ia131-audio-stt-test-$$"
 tmp_dir="$repo_root/.tmp/ia131-audio-stt-test-$$"
 

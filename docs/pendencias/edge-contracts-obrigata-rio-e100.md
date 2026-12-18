@@ -18,6 +18,23 @@
 - **Falta**: —
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
+## Conferência de 13/12/2026 (E70 entregue; required ainda não)
+
+- **E70 ENTREGUE**: o job `edge-contracts` existe e roda de verdade em
+  `.github/workflows/ci.yml:267` (`deno check` de `supabase/functions/*/index.ts`
+  + `deno test` de todo `supabase/functions/**/*.test.ts`), e o `CI Gate`
+  depende dele (`.github/workflows/ci.yml:475` `needs: [..., edge-contracts, ...]`).
+- **E100 (required check) ainda NÃO**: não basta o job existir — ele precisa
+  ficar verde. Até 13/12/2026 ele reprovava sempre os mesmos 3 casos do
+  `voice-changer` por acúmulo do limiter local entre casos do mesmo arquivo
+  (ver PR #3974, que zera o mapa em `withEnv`).
+- **Medido depois do fix** (worktree `ecfix`, `deno test` dos 263 arquivos edge):
+  **3044 passed, 0 failed, 3 ignored**; `deno check` exit 0. Antes: 3041 passed,
+  3 failed (`R1 ponto 2`, `R1 ponto 2 (ausente)`, `kill switch: LIGADA`).
+- **Falta para fechar E100**: 7 dias corridos do job verde na `main` e então
+  entrar em `required_status_checks` (mudança em branch protection → regra 8,
+  só com o dono).
+
 ## Camadas afetadas
 
 functions, UI

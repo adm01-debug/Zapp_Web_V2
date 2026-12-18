@@ -2,6 +2,7 @@ import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ContactService, Contact } from '@/services/contact.service';
 import { filterCustomTags } from '@/lib/tags';
+import { registrarLeituraEmLote, ZAPP_BULK_READ_LIMIT } from '@/lib/trilhaLeitura';
 import {
   CONTACTS_AGGREGATE_QUERY_OPTIONS,
   readShowLegacyPreference,
@@ -16,8 +17,15 @@ const PAGE_SIZE = 50;
  * alternativas (pipeline/mapa/analytics) não paginam. Mantido aqui para o
  * `useContactsSearch` receber um número já resolvido pela tela.
  */
+/**
+ * ZAPP-11 — teto duro de linhas por leitura de contatos. Acima disso a chamada
+ * vira leitura em lote: precisa passar pela trilha `registrar_leitura_em_lote`,
+ * que recusa volume acima deste mesmo numero (ZAPP-08/09: 100).
+ */
+export const CONTACTS_READ_CHUNK = 100;
+
 export function resolvePageSize(viewMode: string, columns: number): number {
-  if (viewMode === 'pipeline' || viewMode === 'kanban' || viewMode === 'map' || viewMode === 'analytics') return 500;
+  if (viewMode === 'pipeline' || viewMode === 'kanban' || viewMode === 'map' || viewMode === 'analytics') return CONTACTS_READ_CHUNK;
   if (viewMode === 'table') return 8;
   if (viewMode === 'list') return 4;
   return Math.min(50, Math.max(1, Math.floor(columns) || 1));
@@ -134,6 +142,13 @@ export function useContactsSearch() {
         include_legacy: showLegacy,
       });
       if (error) throw error;
+      // ZAPP-11: leitura acima do limiar deixa rastro (quem, quando, quantas
+      // linhas). Nao bloqueia a tela: falha da trilha vai para o console; quem
+      // nao registrou aparece no alerta zapp_leituras_nao_registradas.
+      const linhasLidas = data?.length ?? 0;
+      if (linhasLidas > ZAPP_BULK_READ_LIMIT) {
+        void registrarLeituraEmLote('contacts', linhasLidas);
+      }
       return data as (Contact & { total_count: number })[];
     },
     // Lista, `totalCount` e contadores revalidam juntos ao abrir a tela: senão as

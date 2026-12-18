@@ -18,7 +18,7 @@ set -euo pipefail
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 migration_prev="$repo_root/supabase/migrations/20261002631230_talkx_v4_x072_overview_stats.sql"
 migration_x073="$repo_root/supabase/migrations/20261205230000_x073_overview_lidas_receita.sql"
-postgres_image="${X073_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${X073_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="x073-overview-test-$$"
 
 cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
@@ -43,13 +43,13 @@ done
 [[ "$pronto" == true ]] || fail "PostgreSQL descartavel nao subiu"
 
 psql_test >/dev/null <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
-CREATE ROLE anon;
-CREATE ROLE authenticated;
-CREATE ROLE service_role;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role; END IF; END $zap$;
 
 CREATE TABLE public.profiles (
   id uuid PRIMARY KEY,

@@ -3,6 +3,7 @@ import * as AvatarPrimitive from "@radix-ui/react-avatar";
 import { cva, type VariantProps } from "class-variance-authority";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useAvatarObjectUrl } from "@/hooks/storage/useAvatarObjectUrl";
 
 const avatarVariants = cva(
   "relative flex shrink-0 overflow-hidden rounded-full",
@@ -39,12 +40,25 @@ const Avatar = React.forwardRef<
 ));
 Avatar.displayName = AvatarPrimitive.Root.displayName;
 
+// O bucket `avatars` e privado (medido em 17/12/2026), mas quem grava a foto gravou
+// URL `/object/public/avatars/...`: 3.919 contatos com foto que nao abre. Resolver aqui
+// conserta toda tela de uma vez — todo avatar do app passa por este componente. `src` que
+// nao e objeto desse bucket segue intacto.
 const AvatarImage = React.forwardRef<
   React.ElementRef<typeof AvatarPrimitive.Image>,
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
->(({ className, ...props }, ref) => (
-  <AvatarPrimitive.Image ref={ref} className={cn("aspect-square h-full w-full object-cover", className)} {...props} />
-));
+>(({ className, src, ...props }, ref) => {
+  const resolvida = useAvatarObjectUrl(typeof src === "string" ? src : undefined);
+  const fonte = typeof src === "string" ? resolvida || undefined : src;
+  return (
+    <AvatarPrimitive.Image
+      ref={ref}
+      src={fonte}
+      className={cn("aspect-square h-full w-full object-cover", className)}
+      {...props}
+    />
+  );
+});
 AvatarImage.displayName = AvatarPrimitive.Image.displayName;
 
 const AvatarFallback = React.forwardRef<

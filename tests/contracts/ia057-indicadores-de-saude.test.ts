@@ -71,7 +71,11 @@ describe('IA-057 — sem observacao nao existe indicador', () => {
   });
 
   it('percentil de lista vazia e nulo, nao zero', () => {
-    expect(PAINEL).toMatch(/if \(valores\.length === 0\) return null/);
+    // O calculo vive no modulo de desempenho (extraido do painel); a regra e a mesma.
+    const MODULO = semComentarios(
+      readFileSync(resolve(process.cwd(), 'src/components/settings/ai-providers/desempenhoPorProvedor.ts'), 'utf8'),
+    );
+    expect(`${PAINEL}\n${MODULO}`).toMatch(/if \(valores\.length === 0\) return null/);
   });
 
   it('nenhum indicador sem amostra usa cor de sucesso', () => {

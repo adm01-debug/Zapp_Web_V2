@@ -29,7 +29,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 base="$repo_root/supabase/migrations/20261204260000_crm_outbox_motivos_finais.sql"
 migration="$repo_root/supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql"
-image="${CRM_OUTBOX_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+image="${CRM_OUTBOX_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 
 ok=0
 pass() { ok=$((ok + 1)); echo "[OK] $*"; }
@@ -205,7 +205,6 @@ eq "$(sql t "select count(*) from public.v_crm_outbox_cadastro_pendente where id
 eq "$(sql t "select (public.requeue_crm_sync_outbox('failed', 'CRM_CONTACT_PENDING', 10) >= 1)::text;")" \
    "true" "D: triagem devolve os itens a fila quando o cadastro nasce"
 eq "$(espera t "$D1")" "0|0" "D: devolvido com contador zerado e volta em ~15min"
-
 # ---------- MUTACAO ----------
 echo "== MUTACAO: sem CRM_CONTACT_PENDING na lista recuperavel"
 # Container novo, nao um segundo banco no mesmo container: o docker-shim (E47)
@@ -214,6 +213,13 @@ echo "== MUTACAO: sem CRM_CONTACT_PENDING na lista recuperavel"
 # medido no run 49577313031, step "Provar que a fila CRM retem interacao
 # dependente de cadastro": `relation "crm_sync_outbox" already exists`.
 mut_container="crm_outbox_mut_$$"
+# `trap ... EXIT` e unico por shell: um segundo trap SUBSTITUI o da linha 58, e
+# entao o primeiro container nunca era derrubado -- o banco dele ia com as
+# fixtures de role para o proximo step (`role "anon" already exists`).
+# O corpo do trap e avaliado no exit, quando `container` ja vale `$mut_container`,
+# por isso o nome original precisa ser salvo em `orig_container` agora.
+orig_container="$container"
+trap 'docker rm -f "$orig_container" >/dev/null 2>&1 || true; docker rm -f "$mut_container" >/dev/null 2>&1 || true' EXIT
 if [[ -n "${DOCKER_SHIM_STATE_DIR:-}" ]]; then
   docker run -d --name "$mut_container" -e POSTGRES_PASSWORD=x -e POSTGRES_DB=t "$image" >/dev/null \
     || fail "container da mutacao nao criado"
@@ -226,7 +232,15 @@ for _ in $(seq 1 60); do
   sleep 1
 done
 [[ "$pronto" == "1" ]] || fail "Postgres da mutacao nao subiu"
-trap 'docker rm -f "$container" "$mut_container" >/dev/null 2>&1 || true' EXIT
+# O trap so roda no EXIT, quando `container` ja aponta para o container da
+# mutacao (reatribuido na linha seguinte): sem guardar o nome do primeiro aqui
+# ele nunca e removido, e as roles que criou (anon/authenticated/service_role)
+# ficam no cluster compartilhado do job -- o contrato seguinte quebra com
+# `role "anon" already exists`. Um `docker rm` por container: o docker-shim
+# (E47) so processa um nome por chamada.
+base_container="$container"
+trap 'docker rm -f "$base_container" >/dev/null 2>&1 || true; docker rm -f "$mut_container" >/dev/null 2>&1 || true' EXIT
+
 container="$mut_container"
 mkdir -p /tmp/crm-outbox-mut
 mut=/tmp/crm-outbox-mut/migration.sql

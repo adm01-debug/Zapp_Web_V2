@@ -12,7 +12,7 @@ replay_migration="$repo_root/supabase/migrations/20261126010000_webhook_failures
 acl_guard_sql="$repo_root/scripts/db-audit/check-webhook-failures-acl.sql"
 replay_guard_sql="$repo_root/scripts/db-audit/check-webhook-failures-replay.sql"
 container_name="zapp-v2-webhook-replay-test-$$"
-postgres_image="${WEBHOOK_REPLAY_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${WEBHOOK_REPLAY_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 passed=0
 
 cleanup() {
@@ -95,12 +95,12 @@ docker info >/dev/null 2>&1 || fail 'Docker daemon nao esta acessivel'
 docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=replay_test_only "$postgres_image" >/dev/null
 wait_for_postgres || fail "PostgreSQL descartavel ($postgres_image) nao ficou pronto"
 
-psql_sql '
-  CREATE ROLE anon NOLOGIN;
-  CREATE ROLE authenticated NOLOGIN;
-  CREATE ROLE service_role NOLOGIN BYPASSRLS;
+docker exec -i "$container_name" psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres <<'SQL'
+  DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $$;
+  DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $$;
+  DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $$;
   ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated, service_role;
-' >/dev/null
+SQL
 
 reset_fixture
 assert_replay_passes 'migration de replay + ACL fechado'

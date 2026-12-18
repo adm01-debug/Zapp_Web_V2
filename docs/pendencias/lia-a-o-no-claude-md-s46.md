@@ -65,3 +65,8 @@ Joaquim (arquivo protegido)
 <!-- origem 3844 --> - **Falta**: Atualizar texto
 <!-- origem 3886 --> - **Estado**: IMPLEMENTADO
 <!-- origem 3886 --> - **Falta**: nada
+
+<!-- origem 3963 --> - **Estado**: PARCIAL
+<!-- origem 3963 --> - **Falta**: Atualizar texto
+<!-- origem 4013 --> - **Estado**: IMPLEMENTADO
+<!-- origem 4013 --> - **Falta**: nada

@@ -11,6 +11,19 @@ mensagem (DD-02): nao existe mais ponte de mensageria por ele.
 | Transporte | `integration-messages` (#4018) | numero cru: `POST /messages/send-text`, `/messages/send-media`, `GET /health` |
 | Endereco + idempotencia + auditoria | `external-send-message` (esta) | colaborador do espelho do DP, grupo de trabalho cadastrado do projeto, sem duplicar em retentativa |
 
+**Idempotencia nas duas camadas.** Cada uma tem o seu ledger, porque a chave do
+destinatario e diferente: `external_message_log` e chaveado por
+`(request_id, recipient_ref)` — e-mail do colaborador ou `group_key` —, e
+`integration_message_log` e chaveado por `client_message_id`, que e o unico
+identificador que a camada de transporte conhece (ela recebe numero cru, nao
+cadastro). Em ambas: retry com o mesmo identificador **nao reenvia** — responde
+`202` com `idempotent: true` e o `message_id` da primeira entrega. Tentativa que
+falhou no provedor e reaproveitada no retry; tentativa `sending` parada ha mais
+de 5 minutos e considerada morta e liberada, para edge que morreu no meio nao
+travar o identificador para sempre. Envio em curso responde `409 duplicate`.
+Sem `client_message_id`, `integration-messages` nao deduplica — o chamador assume
+o risco do retry.
+
 As duas usam o **mesmo transporte**: `evoFetch` de `_shared/evolution-send.ts`,
 com o token da conexao (`resolveInstanceToken`). Nao existe segunda chamada a
 Evolution em nenhuma delas — mudar transporte e uma mudanca nos dois de uma vez.
@@ -193,3 +206,24 @@ instancia da linha (colaborador/grupo) -> `external_channel_routing` do
 projeto/audiencia -> conexao `is_default` do Zapp -> `EVOLUTION_INSTANCE_NAME`
 (reserva). Sem nenhuma delas a edge falha fechada: mandar pela conexao errada
 entregaria mensagem da empresa por um numero que o colaborador nao reconhece.
+
+## Quem olha o canal no app (Admin -> Ecossistema)
+
+Ate 17/12/2026 nada disso tinha tela: projeto, chave, colaborador espelhado,
+grupo e envio so apareciam em SQL. A aba **Ecossistema** (Admin, visivel para
+admin e supervisor) le as tabelas acima direto pelo PostgREST — sem RPC nova e
+sem policy nova: quem barra e a RLS que ja existe (`external_*_admin_*` exigem
+`is_admin_or_supervisor(auth.uid())`).
+
+- `src/hooks/admin/useEcossistemaIntegracoes.ts` — leitura e cruzamento
+- `src/components/admin/EcossistemaTab.tsx` — indicadores e as 3 listas
+
+O que a tela mostra: projetos (com situacao `Sem cadastro`, `Desligado`,
+`Sem chave`, `N falha(s)` ou `Em dia`), envios recentes e as pessoas e grupos
+espelhados. Projeto que aparece no log ou na chave sem linha em
+`external_projects` vira linha `Sem cadastro` — e exatamente a falha que
+derruba envio.
+
+`external_project_keys.api_key_hash` **nunca** e selecionado: a tela diz que a
+chave existe e esta ativa, nunca o material dela. Telefone do colaborador sai
+mascarado (so os 4 ultimos digitos).

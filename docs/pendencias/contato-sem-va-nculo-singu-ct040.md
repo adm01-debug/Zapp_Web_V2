@@ -1,6 +1,7 @@
 # CT-040 — Contato sem vínculo Singu
 
-- **Estado**: ENTREGUE (12/12/2026)
+- **Estado**: PARCIAL
+- **Em andamento**: PR #3899 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
@@ -50,3 +51,8 @@ Nenhuma registrada.
 <!-- origem 3844 --> - **Falta**: Ficha do módulo
 <!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 <!-- origem 3970 --> - **Em andamento**: PR #3899 (trata deste item; conferir o estado antes de refazer)
+<!-- origem 3963 --> - **Estado**: PARCIAL
+<!-- origem 3963 --> - **Planejado**: Explicar e oferecer vínculo
+<!-- origem 3963 --> - **Existe hoje** (evidência da auditoria): Estado "não vinculado" + "Buscar no CRM" no sidebar do inbox
+<!-- origem 3963 --> - **Falta**: Ficha do módulo
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).

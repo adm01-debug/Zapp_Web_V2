@@ -67,6 +67,11 @@ const GRUPO_JID = "120363000000000000@g.us";
  */
 const CASOS: CasoEvento[] = [
   { evento: "connection.update", rota: "evolution-webhook-handlers.ts:handleConnectionUpdate", prova: "toca-banco", data: { status: "open" } },
+  // L-44: remetentes legados anunciam o MESMO fato com outro nome. Os dois ramos
+  // reaproveitam handleConnectionUpdate (evolution-webhook/index.ts:233-235); sem
+  // eles o logout remoto era descartado e a conexão seguia verde na tela.
+  { evento: "status.instance", rota: "evolution-webhook-handlers.ts:handleConnectionUpdate", prova: "toca-banco", data: { status: "open" } },
+  { evento: "logout.instance", rota: "evolution-webhook-handlers.ts:handleConnectionUpdate", prova: "toca-banco", data: {} },
   { evento: "qrcode.updated", rota: "evolution-webhook/index.ts (inline: grava qr_code/status na conexão)", prova: "toca-banco", data: {} },
   {
     evento: "messages.upsert",
