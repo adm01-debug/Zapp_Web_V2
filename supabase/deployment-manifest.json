@@ -286,8 +286,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-messages.ts",
-      "bytes": 82542,
-      "sha256": "d928129c0bfbb9632b391adf3ff2f5f8431e9c5f37778cee2030a809cbfa6900"
+      "bytes": 82764,
+      "sha256": "9d8d5fc645b77f6a1dc63067a770c64c8bebf1a919c94cff3311a59848d1c2bb"
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
@@ -871,8 +871,8 @@
     },
     {
       "path": "supabase/functions/evolution-webhook/index.ts",
-      "bytes": 19961,
-      "sha256": "9cd8af504830ec0ddb7cab4c8af3b6f56cbf1165ae0ae14e3596f0c140e51913"
+      "bytes": 20335,
+      "sha256": "6ce06fc58f053988dab7f3201549daa0c1b4ff1385389ae74af8086b7e845b8c"
     },
     {
       "path": "supabase/functions/external-db-bridge/index.ts",
@@ -1919,7 +1919,7 @@
       "name": "chatbot-engine",
       "entrypoint": "supabase/functions/chatbot-engine/index.ts",
       "verify_jwt": false,
-      "source_sha256": "793ae10a0ee6c8991bf307e8cb6ccd5a64aad141781da7928bb8e4ee83c06d98",
+      "source_sha256": "e022ac6717c01e3c84a6e1ddc4ab3b493ab77baa2bedf6111587060266de442f",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -2518,7 +2518,7 @@
       "name": "evolution-webhook",
       "entrypoint": "supabase/functions/evolution-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "291f1991c43e13066e0c2cdbf2fe5aa52ca0b9fe0472ed72d11c7a55e625d0ba",
+      "source_sha256": "ca001dfacfc595f5c1d307fc0e94a1f722275f55a898ff3509b50732b70ab548",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -2541,11 +2541,13 @@
         "supabase/functions/_shared/hmac-validation.ts",
         "supabase/functions/_shared/media-egress.ts",
         "supabase/functions/_shared/notification-events.ts",
+        "supabase/functions/_shared/observability.ts",
         "supabase/functions/_shared/qr-attempts.ts",
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/schemas.ts",
+        "supabase/functions/_shared/sentry-transport.ts",
         "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/talkx-reply.ts",
         "supabase/functions/_shared/validation.ts",
@@ -3609,5 +3611,5 @@
       ]
     }
   ],
-  "manifest_sha256": "36d228604cae4023d8761bef76f6c01cdb572b373c3a0801158227814f8599fb"
+  "manifest_sha256": "75a84232261613733b68366c445c799f48f39cc3e0048d5e568a003371a25567"
 }
