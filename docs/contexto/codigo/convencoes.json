@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(contatos): tipos canonicos, decisao Sicoob, delete_contact e fonte de icone/cor (C100-94) (#3877)",
+   "chore(pendencias): reverifica os 8 PARCIAL P2 restantes contra a main (#3868)",
    "feat(inbox): abre a conversa por telefone via deep link dos outros sistemas (#3835)",
    "chore(docs): fecha X050, X052, X053, X054 e X082 (já entregues) (#3863)",
-   "fix(talkx): catálogo de variáveis inclui {{telefone}} e {{data}} (X087) (#3862)",
-   "feat(talkx): botão de enviar relatório da campanha por e-mail (edge órfã ganha chamador) (#4253)",
-   "docs(pendencias): sincroniza o estado de 124 entradas do índice com os cards (#4245)"
+   "fix(talkx): catálogo de variáveis inclui {{telefone}} e {{data}} (X087) (#3862)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

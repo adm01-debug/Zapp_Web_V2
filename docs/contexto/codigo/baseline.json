@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4bfe8fd02a3eace4d8b613516e509234cd3647d7",
+  "commit": "4d7f77f0679b20192af2cd4e7e1f0b1efe342746",
   "branch": "main",
-  "data_commit": "2026-12-18T07:37:56Z",
+  "data_commit": "2026-12-18T08:59:41Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4d7f77f0",
+    "data": "2026-12-18",
+    "assunto": "docs(contatos): tipos canonicos, decisao Sicoob, delete_contact e fonte de icone/cor (C100-94) (#3877)"
+   },
+   {
+    "sha": "9166480c",
+    "data": "2026-12-18",
+    "assunto": "chore(pendencias): reverifica os 8 PARCIAL P2 restantes contra a main (#3868)"
+   },
    {
     "sha": "4bfe8fd0",
     "data": "2026-12-18",
@@ -121,19 +131,9 @@
     "sha": "4388bf7b",
     "data": "2026-12-16",
     "assunto": "feat(integration-messages): restaura edge de envio unificado de mensagens — recupera #4141 (#4163)"
-   },
-   {
-    "sha": "4caf0f28",
-    "data": "2026-12-15",
-    "assunto": "fix(ci): destrava gates da malha de eventos do kit (0.19.8) e leva o Zapp de 0.3.1 para o motor completo (#4165)"
-   },
-   {
-    "sha": "7189c7aa",
-    "data": "2026-12-16",
-    "assunto": "feat(ia139): anexo no contexto da analise — legenda, nome de arquivo e transcricao por periodo (#4089)"
    }
   ],
-  "arquivos_mudados_7d": 1058,
+  "arquivos_mudados_7d": 1055,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 880
+    "mudancas": 873
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 533
+    "mudancas": 528
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -165,15 +165,15 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 312
+    "mudancas": 311
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 222
+    "mudancas": 214
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 205
+    "mudancas": 204
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -181,11 +181,11 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 159
+    "mudancas": 158
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 159
+    "mudancas": 157
    },
    {
     "pasta": "src/components/team-chat",
@@ -199,34 +199,30 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 28
-   },
-   {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 19
+    "mudancas": 27
    },
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 19
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
+    "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 18
+   },
+   {
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 17
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 12
    },
    {
@@ -234,23 +230,23 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
+    "arquivo": "src/components/team-chat/TeamChatPanel.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/team-chat/TeamChatPanel.tsx",
+    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
     "mudancas": 8
    },
    {
@@ -258,19 +254,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/multiplix/MultiplixView.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "src/components/team-chat/useTeamChatPanel.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/analytics/__tests__/useAIStats.test.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/analytics/useAIStats.ts",
     "mudancas": 7
    },
    {
@@ -282,11 +274,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/pendencias/execua-a-o-idempotente-dash084.md",
+    "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
     "mudancas": 6
    },
    {
@@ -294,7 +282,19 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/pendencias/projea-a-o-talkx-contact-attributes-x037.md",
+    "arquivo": "playwright.config.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/inbox/tabs/NotesTab.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/analytics/__tests__/useAIStats.test.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/analytics/useAIStats.ts",
     "mudancas": 6
    }
   ],

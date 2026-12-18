@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4bfe8fd02a3eace4d8b613516e509234cd3647d7` (2026-12-18T07:37:56Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4d7f77f0679b20192af2cd4e7e1f0b1efe342746` (2026-12-18T08:59:41Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -442,27 +442,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104195 nós · 178313 arestas · 9091 comunidades · grafo do commit `4bfe8fd0`
+- 104195 nós · 178313 arestas · 9091 comunidades · grafo do commit `4d7f77f0`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), vitest (1552), react (1494), lucide-react (1297), ExternalProductManagement.tsx (806), cn (780), ref_node_fs (772), src_components_ui_tooltip_tooltipprovider (504), ref_node_path (460), e2e-isolated-runtime.unit.mjs (456), DashboardView.tsx (440), useTalkXSegments.ts (432)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (39)
-- ESTADO.md (28)
-- docs/DB-INVENTORY.md (19)
+- supabase/deployment-manifest.json (38)
+- ESTADO.md (27)
 - scripts/automation.config.json (19)
-- docs/pendencias/_ordem.md (18)
-- docs/talkx/ESTADOS.md (18)
+- docs/DB-INVENTORY.md (18)
+- docs/pendencias/_ordem.md (17)
+- docs/talkx/ESTADOS.md (17)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
-- src/integrations/supabase/types.ts (12)
 - .github/workflows/db-guard.yml (11)
+- src/integrations/supabase/types.ts (11)
 - src/components/inbox/chat/ChatInputArea.tsx (9)
-- supabase/functions/send-scheduled-report/index.test.ts (9)
-- supabase/functions/send-scheduled-report/index.ts (9)
-- scripts/db-audit/dashboard-rls-authorization.test.sh (8)
 - src/components/team-chat/TeamChatPanel.tsx (8)
+- supabase/functions/send-scheduled-report/index.test.ts (8)
+- supabase/functions/send-scheduled-report/index.ts (8)
 - supabase/schema-catalog.json (8)
+- scripts/db-audit/dashboard-rls-authorization.test.sh (7)
 
 ## Workflows
 - `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch; cron 7,37 * * * *)
@@ -587,6 +587,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-18 `4d7f77f0` docs(contatos): tipos canonicos, decisao Sicoob, delete_contact e fonte de icone/cor (C100-94) (#3877)
+- 2026-12-18 `9166480c` chore(pendencias): reverifica os 8 PARCIAL P2 restantes contra a main (#3868)
 - 2026-12-18 `4bfe8fd0` feat(inbox): abre a conversa por telefone via deep link dos outros sistemas (#3835)
 - 2026-12-18 `9d419690` chore(docs): fecha X050, X052, X053, X054 e X082 (já entregues) (#3863)
 - 2026-12-18 `a07403f7` fix(talkx): catálogo de variáveis inclui {{telefone}} e {{data}} (X087) (#3862)
@@ -600,8 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `5ad28d78` docs(tc79): confere RPC e tabela de mencoes em producao (#4227)
 - 2026-12-17 `6d50a315` fix(types): espelha zapp_ultimo_sinal_em no contato derivado do WhatsApp (#4226)
 - 2026-12-17 `d9df182b` fix(lint): elimina as 4 violacoes do ratchet no alerta de credencial de IA (#4217)
-- 2026-12-17 `70a4eb65` fix(eventos): tarefas-inbox aceita o despachante de outro sistema (sem JWT) (#4180)
-- 2026-12-17 `f9b809f0` feat(multiplix): hook testavel do autosave do rascunho com 9 casos (F78) (#4118)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "4bfe8fd02a3eace4d8b613516e509234cd3647d7",
+  "sha": "4d7f77f0679b20192af2cd4e7e1f0b1efe342746",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 07:46 UTC",
+  "generated_at": "2026-12-18 09:32 UTC",
   "files_total": 15383,
   "code_files": 8846,
   "code_lines": 1347219
@@ -485652,10 +485652,34 @@
   }
  },
  "git": {
-  "sha": "4bfe8fd02a3eace4d8b613516e509234cd3647d7",
+  "sha": "4d7f77f0679b20192af2cd4e7e1f0b1efe342746",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4d7f77f0",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(contatos): tipos canonicos, decisao Sicoob, delete_contact e fonte de icone/cor (C100-94) (#3877)",
+    "files": [
+     "docs/pendencias/sea-a-o-contatos-no-claude-md-c10094.md"
+    ]
+   },
+   {
+    "sha": "9166480c",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "chore(pendencias): reverifica os 8 PARCIAL P2 restantes contra a main (#3868)",
+    "files": [
+     "docs/pendencias/autorizaa-a-o-por-is-admin-or-supervisor-r9.md",
+     "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y09.md",
+     "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y10.md",
+     "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y12.md",
+     "docs/pendencias/inlinar-predicado-de-visibilidade-no-search-cont-w41.md",
+     "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
+     "docs/pendencias/sla-de-resolua-a-o-slares.md"
+    ]
+   },
    {
     "sha": "4bfe8fd0",
     "date": "2026-12-18",
@@ -486116,28 +486140,6 @@
      "supabase/functions/cliente-respondeu-despachar/index.ts",
      "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
     ]
-   },
-   {
-    "sha": "135f86d3",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(ia-tools): comparar duas geracoes no historico de IA (IA-069) (#4106)",
-    "files": [
-     "docs/pendencias/hista-rico-sem-nova-geraa-a-o-ia069.md",
-     "src/components/inbox/ai-tools/HistoryTab.tsx",
-     "src/components/inbox/ai-tools/__tests__/HistoryTab.test.tsx"
-    ]
-   },
-   {
-    "sha": "8362b7af",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(copilot): liga script de 1ª resposta e follow-up do RADAR (CV-094/095/096) (#3962)",
-    "files": [
-     "src/components/copilot/RadarPhase8to15Panel.tsx",
-     "src/components/copilot/__tests__/RadarPhase8to15Panel.followup.test.tsx",
-     "src/components/inbox/chat/ChatInputArea.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -486154,6 +486156,10 @@
     4
    ],
    [
+    "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
+    2
+   ],
+   [
     "docs/pendencias/_ordem.md",
     2
    ],
@@ -486168,6 +486174,34 @@
    [
     "scripts/automation.config.json",
     2
+   ],
+   [
+    "docs/pendencias/sea-a-o-contatos-no-claude-md-c10094.md",
+    1
+   ],
+   [
+    "docs/pendencias/autorizaa-a-o-por-is-admin-or-supervisor-r9.md",
+    1
+   ],
+   [
+    "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y09.md",
+    1
+   ],
+   [
+    "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y10.md",
+    1
+   ],
+   [
+    "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y12.md",
+    1
+   ],
+   [
+    "docs/pendencias/inlinar-predicado-de-visibilidade-no-search-cont-w41.md",
+    1
+   ],
+   [
+    "docs/pendencias/sla-de-resolua-a-o-slares.md",
+    1
    ],
    [
     "src/components/inbox/__tests__/RealtimeInboxView.deep-link-draft.test.tsx",
@@ -486187,38 +486221,6 @@
    ],
    [
     "src/lib/__tests__/deepLinkContato.test.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/telefoneBR.test.ts",
-    1
-   ],
-   [
-    "src/lib/deepLinkContato.ts",
-    1
-   ],
-   [
-    "src/lib/telefoneBR.ts",
-    1
-   ],
-   [
-    "src/pages/Index.tsx",
-    1
-   ],
-   [
-    "docs/pendencias/busca-a-k-do-ma-dulo-x054.md",
-    1
-   ],
-   [
-    "docs/pendencias/editor-a-nico-de-mensagem-x087.md",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXMessageEditor.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/kit/constants.ts",
     1
    ]
   ]
