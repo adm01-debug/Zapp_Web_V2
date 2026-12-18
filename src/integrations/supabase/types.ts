@@ -16438,6 +16438,15 @@ export type Database = {
         }[]
       }
       searchbox_budget_alert_tick: { Args: never; Returns: number }
+      searchbox_usage_admin: {
+        Args: never
+        Returns: {
+          degradacoes: number
+          dia: string
+          sessoes: number
+          ultimo_evento_em: string
+        }[]
+      }
       secd_caller_ok: {
         Args: { p_admin_only: boolean; p_subject_user_id: string }
         Returns: boolean
