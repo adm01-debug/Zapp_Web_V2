@@ -109,7 +109,7 @@ function arquivoDaBaseline(nome: string, tema: Tema): string {
 const SEM_TOASTS = '[data-sonner-toaster], [role="region"][aria-label^="Notifications"] { display: none !important; }';
 
 async function abrirVista(page: Page, nome: string, label: string): Promise<void> {
-  await page.getByTitle(label).click();
+  await page.getByTestId('view-switcher').getByTitle(label).click();
   if (nome === 'cards') {
     await expect(contactCards(page)).toHaveCount(CONTATOS.length, { timeout: 15_000 });
     return;
