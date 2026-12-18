@@ -2111,6 +2111,24 @@ jobs:
       - name: Provar l04_motor_de_fluxos
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/l04-motor-de-fluxos.test.sh
 
+      - name: Provar absent_agents_presence
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/absent-agents-presence.test.sh
+
+      - name: Provar b15_midia_de_mensagem_apagada
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh
+
+      - name: Provar playbooks_rls
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/playbooks-rls.test.sh
+
+      - name: Provar sec04_buckets_midia_privados
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sec04-buckets-midia-privados.test.sh
+
+      - name: Provar sec15_playbooks_reputation_rls
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sec15-playbooks-reputation-rls.test.sh
+
+      - name: Provar zapp11_trilha_leitura_em_lote
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/zapp11-trilha-leitura-em-lote.test.sh
+
       - name: Provar x073_overview_lidas_receita
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x073-overview-lidas-receita.test.sh
 
