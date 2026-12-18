@@ -73353,7 +73353,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 66,
+          "code_total_files": 67,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
@@ -83243,9 +83243,13 @@
             {
               "file": "supabase/migrations/20261208120000_x103_historico_contagem_segmento.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.publish_talkx_segment",

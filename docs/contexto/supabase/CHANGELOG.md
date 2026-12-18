@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-18 23:10 UTC
+
+- **functions** alterado (2): `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`, `public.talkx_audience_query(p_rules jsonb, p_contact_ids uuid[], p_respect_suppression boolean)`
+
 ## 2026-12-16 15:11 UTC
 
 - **colunas** adicionado (1): `public.contacts.zapp_ultimo_sinal_em`
