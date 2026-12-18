@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4ad0ffc326a62603d014db7aaab58c8ffd3ace3a",
+  "commit": "63a01673e4ff3b9e5069197f39fd9a00e61c2af9",
   "branch": "main",
-  "data_commit": "2026-12-18T16:29:10Z",
+  "data_commit": "2026-12-18T17:54:38Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "63a01673",
+    "data": "2026-12-18",
+    "assunto": "chore(docs): fecha X049, X111, X128, X089, X096, CT-052, DASH-087 e CT-040 (8 ledgers) (#3899)"
+   },
    {
     "sha": "4ad0ffc3",
     "data": "2026-12-18",
@@ -126,11 +131,6 @@
     "sha": "d9df182b",
     "data": "2026-12-17",
     "assunto": "fix(lint): elimina as 4 violacoes do ratchet no alerta de credencial de IA (#4217)"
-   },
-   {
-    "sha": "70a4eb65",
-    "data": "2026-12-17",
-    "assunto": "fix(eventos): tarefas-inbox aceita o despachante de outro sistema (sem JWT) (#4180)"
    }
   ],
   "arquivos_mudados_7d": 1075,

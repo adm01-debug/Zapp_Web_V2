@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4ad0ffc326a62603d014db7aaab58c8ffd3ace3a` (2026-12-18T16:29:10Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `63a01673e4ff3b9e5069197f39fd9a00e61c2af9` (2026-12-18T17:54:38Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -442,8 +442,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104234 nós · 178434 arestas · 9134 comunidades · grafo do commit `4ad0ffc3`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), vitest (1786), lucide-react (1431), client.ts (1077), TalkXSuppression.tsx (1031), cn (993), DashboardView.tsx (721), ref_node_fs (655), chat.ts (602), RealtimeInboxView.tsx (558), errorResponse (547), react (512)
+- 104234 nós · 178436 arestas · 9154 comunidades · grafo do commit `63a01673`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), vitest (1514), lucide-react (1355), cn (1348), react (1246), TalkXSuppression.tsx (1091), DashboardView.tsx (713), ref_node_fs (683), RealtimeInboxView.tsx (610), hooks/copilot/index.ts (600), react-router-dom (546), validation.ts (495)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-18 `63a01673` chore(docs): fecha X049, X111, X128, X089, X096, CT-052, DASH-087 e CT-040 (8 ledgers) (#3899)
 - 2026-12-18 `4ad0ffc3` fix(contatos): prova o toque unico em Conversar na ficha (CT-061) (#3949)
 - 2026-12-18 `db7869c1` fix(a11y): T75 reduced-motion nos 4 componentes restantes da Telefonia (#3940)
 - 2026-12-18 `7465dd9f` feat(paleta): placeholder com exemplos reais e veredicto dos orfaos do ledger (E12) (#3937)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `4bfe8fd0` feat(inbox): abre a conversa por telefone via deep link dos outros sistemas (#3835)
 - 2026-12-18 `9d419690` chore(docs): fecha X050, X052, X053, X054 e X082 (já entregues) (#3863)
 - 2026-12-18 `a07403f7` fix(talkx): catálogo de variáveis inclui {{telefone}} e {{data}} (X087) (#3862)
-- 2026-12-18 `bd4c24e6` feat(talkx): botão de enviar relatório da campanha por e-mail (edge órfã ganha chamador) (#4253)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
