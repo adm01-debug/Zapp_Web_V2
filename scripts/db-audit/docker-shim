@@ -332,6 +332,13 @@ case "${1:-}" in
     exec "$DOCKER_REAL" image "$@"
     ;;
 
+  info)
+    # `docker info` fala com o daemon de verdade: com o shim ativo nao ha daemon
+    # e os harnesses que decidem o modo por ele (bot-pausa-humano) caiam no ramo
+    # sem docker, procurando binarios locais que o runner nao tem.
+    exit 0
+    ;;
+
   *)
     exec "$DOCKER_REAL" "$@"
     ;;
