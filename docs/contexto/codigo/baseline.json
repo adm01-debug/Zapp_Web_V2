@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4d7f77f0679b20192af2cd4e7e1f0b1efe342746",
+  "commit": "f3c8d9335eab0fe4c50af09207ff9c123e3892e6",
   "branch": "main",
-  "data_commit": "2026-12-18T08:59:41Z",
+  "data_commit": "2026-12-18T09:54:56Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f3c8d933",
+    "data": "2026-12-18",
+    "assunto": "feat(inbox): botao de ligar da mensagem interativa abre a central (Hello V3) (#3851)"
+   },
    {
     "sha": "4d7f77f0",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "6ee9bfdd",
     "data": "2026-12-16",
     "assunto": "feat(canal-externo): porta unica de mensagens do ecossistema pelo WhatsApp — unifica #4143 e #4148 (#4164)"
-   },
-   {
-    "sha": "4388bf7b",
-    "data": "2026-12-16",
-    "assunto": "feat(integration-messages): restaura edge de envio unificado de mensagens — recupera #4141 (#4163)"
    }
   ],
-  "arquivos_mudados_7d": 1055,
+  "arquivos_mudados_7d": 1060,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 873
+    "mudancas": 875
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 132
+    "mudancas": 133
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15534,
-  "arquivos_codigo": 5673,
-  "linhas_codigo": 1041506,
+  "arquivos_total": 15536,
+  "arquivos_codigo": 5675,
+  "linhas_codigo": 1041653,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 276,
   "migrations": 1289,
   "cron_jobs": 56,
-  "testes": 3127,
+  "testes": 3128,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4033
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2506,
-   "linhas": 423102
+   "linhas": 423135
   },
   "src/config": {
    "arquivos": 3,
@@ -799,8 +799,8 @@
    "linhas": 17858
   },
   "src/lib": {
-   "arquivos": 336,
-   "linhas": 43558
+   "arquivos": 338,
+   "linhas": 43672
   },
   "src/main.tsx": {
    "arquivos": 1,

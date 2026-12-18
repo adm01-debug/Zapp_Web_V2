@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 238,
+ "total": 239,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 4,
-  "lib": 175,
+  "lib": 176,
   "providers": 1,
   "python": 15,
   "segments": 1,
@@ -3524,6 +3524,31 @@
     "hooks/integrations"
    ],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/helloWeb.ts",
+   "camada": "lib",
+   "exports": [
+    "buildHelloChamadaUrl",
+    "helloBaseUrl",
+    "normalizarTelefoneHello"
+   ],
+   "export_default": null,
+   "linhas": 58,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/inbox"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

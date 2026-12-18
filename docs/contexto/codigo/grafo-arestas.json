@@ -3462,6 +3462,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/lib/helloWeb.ts",
    "src/lib/utils.ts",
    "src/types/chat.ts"
   ],

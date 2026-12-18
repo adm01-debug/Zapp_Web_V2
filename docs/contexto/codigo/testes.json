@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3127,
+ "total": 3128,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2819
+  "unit": 2820
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2352
+   "arquivos": 2353
   },
   {
    "padrao": "outro",
@@ -8224,11 +8224,11 @@
   {
    "arquivo": "src/components/inbox/__tests__/InteractiveMessage.call-button.test.tsx",
    "tipo": "unit",
-   "linhas": 48,
+   "linhas": 70,
    "testa": [
     "src/components/inbox/InteractiveMessage.tsx"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/components/inbox/__tests__/InteractiveMessageBuilder.a11y.test.tsx",
@@ -22938,6 +22938,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/lib/__tests__/helloWeb.test.ts",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/lib/helloWeb.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/lib/__tests__/helpers/messaging-spec-harness.mjs",
    "tipo": "unit",
    "linhas": 132,
@@ -30062,6 +30071,7 @@
   "src/lib/formatters.ts": 4,
   "src/lib/forward-limits.ts": 1,
   "src/lib/gmailOAuth.ts": 3,
+  "src/lib/helloWeb.ts": 1,
   "src/lib/inbox/transferConversation.ts": 1,
   "src/lib/inboxDraftSession.ts": 4,
   "src/lib/instancePauseSeries.ts": 1,

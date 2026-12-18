@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4d7f77f0679b20192af2cd4e7e1f0b1efe342746",
+  "sha": "f3c8d9335eab0fe4c50af09207ff9c123e3892e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 09:32 UTC",
-  "files_total": 15383,
-  "code_files": 8846,
-  "code_lines": 1347219
+  "generated_at": "2026-12-18 10:27 UTC",
+  "files_total": 15385,
+  "code_files": 8848,
+  "code_lines": 1347366
  },
  "version": "1.3.2",
- "facts_hash": "a1c5eee5a41e5aba",
+ "facts_hash": "332ca21c3dc3ea89",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -370,7 +370,7 @@
   "languages": {
    ".sql": 3200,
    ".tsx": 2714,
-   ".ts": 2291,
+   ".ts": 2293,
    ".mjs": 514,
    ".py": 125,
    ".cjs": 19,
@@ -92356,7 +92356,7 @@
   {
    "module": "src/components",
    "files": 2506,
-   "lines": 423102,
+   "lines": 423135,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -93060,8 +93060,8 @@
   },
   {
    "module": "src/lib",
-   "files": 336,
-   "lines": 43558,
+   "files": 338,
+   "lines": 43672,
    "tables": [
     "contacts",
     "conversation_tasks",
@@ -93214,6 +93214,7 @@
     "src/lib/formatters.ts",
     "src/lib/forward-limits.ts",
     "src/lib/gmailOAuth.ts",
+    "src/lib/helloWeb.ts",
     "src/lib/inboxDraftSession.ts",
     "src/lib/instancePauseSeries.ts",
     "src/lib/invokeEdge.ts",
@@ -93238,8 +93239,7 @@
     "src/lib/notificationDedupe.ts",
     "src/lib/offlineQueue.ts",
     "src/lib/openContactChat.ts",
-    "src/lib/parseUserAgent.ts",
-    "src/lib/pdfThumbnail.ts"
+    "src/lib/parseUserAgent.ts"
    ]
   },
   {
@@ -109600,6 +109600,10 @@
    {
     "file": "src/components/inbox/InboxSavedFiltersMenu.tsx",
     "msg": " className="
+   },
+   {
+    "file": "src/components/inbox/InteractiveMessage.tsx",
+    "msg": "O número deste botão está incompleto — não dá para ligar pela central."
    },
    {
     "file": "src/components/inbox/InteractiveMessageBuilder.tsx",
@@ -182941,11 +182945,15 @@
    },
    {
     "file": "src/components/inbox/__tests__/InteractiveMessage.call-button.test.tsx",
-    "name": "abre o discador para o tipo canônico "
+    "name": "abre a central para o tipo canônico "
    },
    {
     "file": "src/components/inbox/__tests__/InteractiveMessage.call-button.test.tsx",
     "name": "mantém o alias legado "
+   },
+   {
+    "file": "src/components/inbox/__tests__/InteractiveMessage.call-button.test.tsx",
+    "name": "não abre nada quando o número do botão está incompleto"
    },
    {
     "file": "src/components/inbox/__tests__/InteractiveMessageBuilder.a11y.test.tsx",
@@ -238602,6 +238610,54 @@
    {
     "file": "src/lib/__tests__/gmailOAuth.test.ts",
     "name": "rejeita JSON inválido, null e state sem view"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "normalizarTelefoneHello"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "aceita celular com 11 digitos e devolve com o 55 na frente"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "nao duplica o 55 de quem ja veio em E.164"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "aceita fixo com 10 digitos"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "recusa incompleto, vazio, ausente ou com digitos demais"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "buildHelloChamadaUrl"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "monta a rota do softphone com origem zapp"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "leva ref e nome quando vieram, escapados"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "omite ref e nome quando nao vieram"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "devolve null quando o numero esta incompleto"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "helloBaseUrl"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "usa o endereco de producao quando VITE_HELLO_URL nao esta definida"
    },
    {
     "file": "src/lib/__tests__/inboxDraftSession.test.ts",
@@ -366418,11 +366474,14 @@
   },
   "src/components/inbox/InteractiveMessage.tsx": {
    "path": "src/components/inbox/InteractiveMessage.tsx",
-   "lines": 278,
+   "lines": 289,
    "exports": [
     "function InteractiveMessageDisplay",
     "function ListResponseBadge",
     "function ButtonResponseBadge"
+   ],
+   "errors": [
+    "O número deste botão está incompleto — não dá para ligar pela central."
    ],
    "status_values": [
     {
@@ -369007,13 +369066,14 @@
   },
   "src/components/inbox/__tests__/InteractiveMessage.call-button.test.tsx": {
    "path": "src/components/inbox/__tests__/InteractiveMessage.call-button.test.tsx",
-   "lines": 48,
+   "lines": 70,
    "is_test": true,
    "doc": "R2-INB-003 (t_4f478510) — o construtor passou a emitir botões com o tipo canônico da Evolution ('reply' | 'url' | 'call'). O renderizador de mensagens interativas só conhecia 'phone' para o link de ligação: um botão 'call' saía sem ícone e o clique não abria o discador. Prova (vermelho antes / verde …",
    "tests": [
     "InteractiveMessageDisplay — botão de ligação (R2-INB-003)",
-    "abre o discador para o tipo canônico ",
-    "mantém o alias legado "
+    "abre a central para o tipo canônico ",
+    "mantém o alias legado ",
+    "não abre nada quando o número do botão está incompleto"
    ]
   },
   "src/components/inbox/__tests__/InteractiveMessageBuilder.a11y.test.tsx": {
@@ -437068,6 +437128,15 @@
     "function consumePendingIntegrationView"
    ]
   },
+  "src/lib/helloWeb.ts": {
+   "path": "src/lib/helloWeb.ts",
+   "lines": 58,
+   "exports": [
+    "const helloBaseUrl",
+    "const normalizarTelefoneHello",
+    "const buildHelloChamadaUrl"
+   ]
+  },
   "src/lib/inboxDraftSession.ts": {
    "path": "src/lib/inboxDraftSession.ts",
    "lines": 76,
@@ -439907,6 +439976,25 @@
     "rejeita state com nonce divergente do armazenado",
     "rejeita state bem formado mas sem campo nonce",
     "rejeita JSON inválido, null e state sem view"
+   ]
+  },
+  "src/lib/__tests__/helloWeb.test.ts": {
+   "path": "src/lib/__tests__/helloWeb.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "normalizarTelefoneHello",
+    "aceita celular com 11 digitos e devolve com o 55 na frente",
+    "nao duplica o 55 de quem ja veio em E.164",
+    "aceita fixo com 10 digitos",
+    "recusa incompleto, vazio, ausente ou com digitos demais",
+    "buildHelloChamadaUrl",
+    "monta a rota do softphone com origem zapp",
+    "leva ref e nome quando vieram, escapados",
+    "omite ref e nome quando nao vieram",
+    "devolve null quando o numero esta incompleto",
+    "helloBaseUrl",
+    "usa o endereco de producao quando VITE_HELLO_URL nao esta definida"
    ]
   },
   "src/lib/__tests__/inboxDraftSession.test.ts": {
@@ -485652,10 +485740,23 @@
   }
  },
  "git": {
-  "sha": "4d7f77f0679b20192af2cd4e7e1f0b1efe342746",
+  "sha": "f3c8d9335eab0fe4c50af09207ff9c123e3892e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f3c8d933",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(inbox): botao de ligar da mensagem interativa abre a central (Hello V3) (#3851)",
+    "files": [
+     ".env.example",
+     "src/components/inbox/InteractiveMessage.tsx",
+     "src/components/inbox/__tests__/InteractiveMessage.call-button.test.tsx",
+     "src/lib/__tests__/helloWeb.test.ts",
+     "src/lib/helloWeb.ts"
+    ]
+   },
    {
     "sha": "4d7f77f0",
     "date": "2026-12-18",
@@ -486127,19 +486228,6 @@
      "scripts/edge-deploy/deploy-plan.mjs",
      "scripts/edge-deploy/deploy-plan.unit.mjs"
     ]
-   },
-   {
-    "sha": "1adfb3f2",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(cliente-respondeu): ativar consumidor em uma chamada (#4137)",
-    "files": [
-     "docs/integracoes/cliente-respondeu-v1.md",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/cliente-respondeu-despachar/index.test.ts",
-     "supabase/functions/cliente-respondeu-despachar/index.ts",
-     "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -486149,7 +486237,7 @@
    ],
    [
     "supabase/deployment-manifest.json",
-    6
+    5
    ],
    [
     "supabase/config.toml",
@@ -486174,6 +486262,26 @@
    [
     "scripts/automation.config.json",
     2
+   ],
+   [
+    ".env.example",
+    1
+   ],
+   [
+    "src/components/inbox/InteractiveMessage.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/__tests__/InteractiveMessage.call-button.test.tsx",
+    1
+   ],
+   [
+    "src/lib/__tests__/helloWeb.test.ts",
+    1
+   ],
+   [
+    "src/lib/helloWeb.ts",
+    1
    ],
    [
     "docs/pendencias/sea-a-o-contatos-no-claude-md-c10094.md",
@@ -486201,26 +486309,6 @@
    ],
    [
     "docs/pendencias/sla-de-resolua-a-o-slares.md",
-    1
-   ],
-   [
-    "src/components/inbox/__tests__/RealtimeInboxView.deep-link-draft.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
-    1
-   ],
-   [
-    "src/hooks/system/useDeepLinkTelefone.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/deepLinkContato.test.ts",
     1
    ]
   ]
