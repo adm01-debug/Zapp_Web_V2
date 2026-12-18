@@ -23,9 +23,9 @@ partir do código e falha quando:
 |---|---|
 | A | 72 |
 | B | 2 |
-| C | 7 |
-| D | 8 |
-| E | 13 |
+| C | 10 |
+| D | 10 |
+| E | 9 |
 | **total** | **103** |
 
 ## Tabela
@@ -120,12 +120,12 @@ partir do código e falha quando:
 | `status` | A | `src/hooks/admin/useSaudeSistema.ts:96` |
 | `sync-call-records` | D | `supabase/config.toml:90` |
 | `talkx-ai` | A | `src/hooks/talkx/useTalkxAi.ts:90` |
-| `talkx-data-jobs` | E | — sem chamador no repositório — |
+| `talkx-data-jobs` | C | `supabase/migrations/20261201120000_x038_agendador_job_atributos_crm.sql:70` |
 | `talkx-link` | A | `src/hooks/integrations/useTalkXLinks.ts:56` · `supabase/functions/talkx-send/index.ts:128` · `supabase/config.toml:75` |
 | `talkx-report` | E | — sem chamador no repositório — |
-| `talkx-scheduler` | E | — sem chamador no repositório — |
+| `talkx-scheduler` | C | `supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql:259` |
 | `talkx-send` | A | `src/hooks/integrations/useTalkX.ts:563` · `src/hooks/integrations/useTalkX.ts:579` · `src/hooks/integrations/useTalkX.ts:588` · `src/hooks/integrations/useTalkX.ts:597` · `src/hooks/integrations/useTalkXTemplates.ts:353` · `supabase/functions/talkx-scheduler/index.ts:346` · `supabase/migrations/20261001391230_talkx_engine_tick.sql:60` |
-| `talkx-storage-purge` | E | — sem chamador no repositório — |
+| `talkx-storage-purge` | C | `supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql:259` |
 | `tarefas-api` | E | — sem chamador no repositório — |
 | `tarefas-inbox` | D | `supabase/config.toml:144` |
 | `voice-agent` | A | `src/hooks/voice/processTranscript.ts:12` |
@@ -136,7 +136,7 @@ partir do código e falha quando:
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
 
-## Órfãs (13) — GATE B
+## Órfãs (9) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -145,15 +145,20 @@ Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dis
 As auditorias de migração de 2026-08 já apontavam parte destes nomes; a guarda agora
 mantém a lista honesta.
 
+**`copilot-live` é o caso em que produção prova o que o repositório não prova.** O gatilho
+`enqueue_copilot_tick_on_contact_message` (em `public.messages`, `tgenabled='O'`) enfileira em
+`ai_jobs` com `function_name = 'copilot-live'`, e o cron `ai-jobs-tick-1min` (`trigger_ai_jobs_tick`)
+lê esse nome da LINHA e dispara a edge. O nome só existe como DADO, nunca como literal numa
+linha de agendador — por isso continua no grupo E, pela definição acima. Não apague a edge:
+a âncora está em `supabase/migrations/20261115010000_copilot_live_motor.sql:99`, sem marcador
+de cron no mesmo arquivo.
+
 - `copilot-live`
 - `elevenlabs-agent-token`
 - `external-db-bridge`
 - `multiplix-voices`
 - `send-email`
 - `send-rate-limit-alert`
-- `talkx-data-jobs`
 - `talkx-report`
-- `talkx-scheduler`
-- `talkx-storage-purge`
 - `tarefas-api`
 - `voice-copilot-action`
