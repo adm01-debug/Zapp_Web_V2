@@ -68,6 +68,12 @@ BEGIN
     RAISE EXCEPTION 'conversation_not_found';
   END IF;
 
+  -- Conversa direta não arquiva por aqui (não é grupo; o membro já tem o
+  -- `is_archived` pessoal).
+  IF v_conv.type NOT IN ('group', 'department') THEN
+    RAISE EXCEPTION 'not_a_group_conversation';
+  END IF;
+
   IF NOT public.pode_arquivar_team_conversation(p_conversation_id, v_profile_id) THEN
     RAISE EXCEPTION 'not_authorized';
   END IF;
