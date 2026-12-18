@@ -2108,6 +2108,9 @@ jobs:
       - name: Provar sl062_department_whatsapp_vault
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sl062-department-whatsapp-vault.test.sh
 
+      - name: Provar l04_motor_de_fluxos
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/l04-motor-de-fluxos.test.sh
+
       - name: Provar x073_overview_lidas_receita
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x073-overview-lidas-receita.test.sh
 
