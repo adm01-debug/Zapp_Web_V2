@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c75312b30c3c6166edd9eda2bc0a867cec0dc320` (2026-12-18T18:30:17Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3a42987e14be08766ff8cfc630c9e2047eca7697` (2026-12-18T19:54:32Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (5016), Markdown (4034), SQL (3200), JSON (1942), JavaScript (543), Shell (273), Python (125), YAML (43)
+- linguagens: TypeScript (5017), Markdown (4034), SQL (3200), JSON (1942), JavaScript (543), Shell (273), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15542 |
-| arquivos_codigo | 5680 |
-| linhas_codigo | 1042328 |
+| arquivos_total | 15543 |
+| arquivos_codigo | 5681 |
+| linhas_codigo | 1042671 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 276 |
 | migrations | 1289 |
 | cron_jobs | 56 |
-| testes | 3133 |
+| testes | 3134 |
 | workflows | 26 |
 | scripts | 477 |
 | docs_md | 4034 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (944), src/pages (36), src/features (2)
 - hooks: src/hooks (526), src/components (74), src/contexts (2)
 - servicos_logica: src/lib (176), src/services (22), src/utils (9)
-- testes: co-localizado (__tests__) (2357), outro (268), co-localizado (*.test) (233)
+- testes: co-localizado (__tests__) (2358), outro (268), co-localizado (*.test) (233)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (325), scripts/ci (43), scripts/e2e-isolated (41)
@@ -442,13 +442,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104236 nós · 178440 arestas · 9128 comunidades · grafo do commit `c75312b3`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), TalkXSuppression.tsx (1175), cn (1144), react (1122), button.tsx (1093), vitest (768), validation.ts (703), ref_node_assert (615), DashboardView.tsx (579), ref_https (546), chat.ts (531), @tanstack/react-query (505)
+- 104242 nós · 178451 arestas · 9303 comunidades · grafo do commit `3a42987e`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5510), react (1276), lucide-react (1239), TalkXSuppression.tsx (964), cn (956), vitest (887), validation.ts (747), ref_node_fs (746), chat.ts (675), tooltip.tsx (654), DashboardView.tsx (637), ref_https (579)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (36)
+- supabase/deployment-manifest.json (35)
 - ESTADO.md (27)
 - scripts/automation.config.json (19)
 - docs/DB-INVENTORY.md (18)
@@ -458,10 +458,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/db-guard.yml (11)
 - src/integrations/supabase/types.ts (11)
 - src/components/inbox/chat/ChatInputArea.tsx (9)
+- src/components/multiplix/MultiplixView.tsx (8)
 - src/components/team-chat/TeamChatPanel.tsx (8)
 - supabase/schema-catalog.json (8)
 - scripts/db-audit/dashboard-rls-authorization.test.sh (7)
-- src/components/multiplix/MultiplixView.tsx (7)
 - src/components/team-chat/useTeamChatPanel.ts (7)
 
 ## Workflows
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-18 `3a42987e` feat(multiplix): autosave do rascunho salvo entra na main (F78) (#4103)
 - 2026-12-18 `c75312b3` docs(crm): pedido formal ao Singu (CT-111/CT-112) e reconciliação dos 2 cards (#3955)
 - 2026-12-18 `63a01673` chore(docs): fecha X049, X111, X128, X089, X096, CT-052, DASH-087 e CT-040 (8 ledgers) (#3899)
 - 2026-12-18 `4ad0ffc3` fix(contatos): prova o toque unico em Conversar na ficha (CT-061) (#3949)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `4d7f77f0` docs(contatos): tipos canonicos, decisao Sicoob, delete_contact e fonte de icone/cor (C100-94) (#3877)
 - 2026-12-18 `9166480c` chore(pendencias): reverifica os 8 PARCIAL P2 restantes contra a main (#3868)
 - 2026-12-18 `4bfe8fd0` feat(inbox): abre a conversa por telefone via deep link dos outros sistemas (#3835)
-- 2026-12-18 `9d419690` chore(docs): fecha X050, X052, X053, X054 e X082 (já entregues) (#3863)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

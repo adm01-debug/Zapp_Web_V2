@@ -10113,7 +10113,7 @@
     "MultiplixView"
    ],
    "export_default": "MultiplixView",
-   "linhas": 1335,
+   "linhas": 1471,
    "dominio": "components/multiplix",
    "hooks_locais": [
     "useCreateMultiplixDispatch",

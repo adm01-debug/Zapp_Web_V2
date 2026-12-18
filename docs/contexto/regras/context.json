@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c75312b30c3c6166edd9eda2bc0a867cec0dc320",
+  "sha": "3a42987e14be08766ff8cfc630c9e2047eca7697",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 19:11 UTC",
-  "files_total": 15391,
-  "code_files": 8853,
-  "code_lines": 1348041
+  "generated_at": "2026-12-18 19:56 UTC",
+  "files_total": 15392,
+  "code_files": 8854,
+  "code_lines": 1348384
  },
  "version": "1.3.2",
- "facts_hash": "8b2b22a257ff87d9",
+ "facts_hash": "b500ac10000eb602",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3200,
-   ".tsx": 2718,
+   ".tsx": 2719,
    ".ts": 2293,
    ".mjs": 515,
    ".py": 125,
@@ -88533,7 +88533,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2512,
+  "components_count": 2513,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -92355,8 +92355,8 @@
   },
   {
    "module": "src/components",
-   "files": 2510,
-   "lines": 423536,
+   "files": 2511,
+   "lines": 423879,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -117036,6 +117036,10 @@
    {
     "file": "src/components/multiplix/MultiplixView.tsx",
     "text": "nunca travar com o contador dentro do limite (nem o contrário)."
+   },
+   {
+    "file": "src/components/multiplix/MultiplixView.tsx",
+    "text": "F78: o autosave não pode escrever por cima de um envio em andamento."
    },
    {
     "file": "src/components/notifications/GoalNotificationProvider.tsx",
@@ -196818,6 +196822,30 @@
    {
     "file": "src/components/multiplix/__tests__/MultiplixView.disparos-recentes.test.tsx",
     "name": "abre o monitor do 12o disparo (fora dos oito) com o id dele"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx",
+    "name": "MultiplixView — autosave do rascunho salvo (F78)"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx",
+    "name": "editar o texto do rascunho salvo grava sozinho e o rodapé mostra "
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx",
+    "name": "renomear o disparo também grava, mas não força recálculo de prévia e revisão"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx",
+    "name": "texto vazio não é autosalvo — apagaria o rascunho bom no servidor"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx",
+    "name": "falha no autosave avisa no rodapé e mantém o rascunho na tela"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx",
+    "name": "grava na hora quando a aba é escondida, sem esperar a pausa"
    },
    {
     "file": "src/components/multiplix/__tests__/MultiplixView.f79-revisao.test.tsx",
@@ -382411,7 +382439,7 @@
   },
   "src/components/multiplix/MultiplixView.tsx": {
    "path": "src/components/multiplix/MultiplixView.tsx",
-   "lines": 1335,
+   "lines": 1471,
    "exports": [
     "function MultiplixView"
    ],
@@ -382470,7 +382498,8 @@
     "F75: empresas EXCLUÍDAS do disparo. Exclusão vence inclusão (mesma regra do",
     "primario -- pagina curta (empresa removida apos snapshot do count) deve",
     "o compositor não pode deixar isso passar só no disparo. Sem conexão escolhida",
-    "nunca travar com o contador dentro do limite (nem o contrário)."
+    "nunca travar com o contador dentro do limite (nem o contrário).",
+    "F78: o autosave não pode escrever por cima de um envio em andamento."
    ],
    "calc_fns": [
     {
@@ -382713,6 +382742,30 @@
     "MultiplixView — lista ",
     "mostra TODOS os disparos recebidos da edge, nao so os oito primeiros",
     "abre o monitor do 12o disparo (fora dos oito) com o id dele"
+   ]
+  },
+  "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx": {
+   "path": "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx",
+   "lines": 207,
+   "is_test": true,
+   "params": [
+    {
+     "name": "AUTOSAVE_MS",
+     "value": "1200"
+    }
+   ],
+   "doc": "F78 — autosave do rascunho já salvo. Vermelho antes: depois de \"Salvar rascunho\", editar o texto e fechar a aba perdia tudo — o único caminho de gravação era o botão \"Atualizar rascunho\". A contagem N×M já existia; o autosave, não.",
+   "temporal": [
+    "{ timeout: 3000 },",
+    "{ timeout: 500 },"
+   ],
+   "tests": [
+    "MultiplixView — autosave do rascunho salvo (F78)",
+    "editar o texto do rascunho salvo grava sozinho e o rodapé mostra ",
+    "renomear o disparo também grava, mas não força recálculo de prévia e revisão",
+    "texto vazio não é autosalvo — apagaria o rascunho bom no servidor",
+    "falha no autosave avisa no rodapé e mantém o rascunho na tela",
+    "grava na hora quando a aba é escondida, sem esperar a pausa"
    ]
   },
   "src/components/multiplix/__tests__/MultiplixView.f79-revisao.test.tsx": {
@@ -485944,10 +485997,21 @@
   }
  },
  "git": {
-  "sha": "c75312b30c3c6166edd9eda2bc0a867cec0dc320",
+  "sha": "3a42987e14be08766ff8cfc630c9e2047eca7697",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3a42987e",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(multiplix): autosave do rascunho salvo entra na main (F78) (#4103)",
+    "files": [
+     "docs/pendencias/n-a-m-sempre-visa-vel-autosave-f78.md",
+     "src/components/multiplix/MultiplixView.tsx",
+     "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx"
+    ]
+   },
    {
     "sha": "c75312b3",
     "date": "2026-12-18",
@@ -486290,20 +486354,6 @@
      "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
      "supabase/migrations/20261219196000_integ_zapp_destinos_barramento.sql"
     ]
-   },
-   {
-    "sha": "e15b81e2",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "chore(db): renumera a malha de eventos acima das versões já aplicadas (#4178)",
-    "files": [
-     "docs/integracoes/EVENTOS_INBOX.md",
-     "docs/pendencias/pode-fechar-evento-kit.md",
-     "supabase/migrations/20261219160000_promo_eventos.sql",
-     "supabase/migrations/20261219160100_promo_eventos_despachante_cron.sql",
-     "supabase/migrations/20261219160200_pode_fechar_sinais.sql",
-     "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -486314,6 +486364,18 @@
    [
     "ESTADO.md",
     2
+   ],
+   [
+    "docs/pendencias/n-a-m-sempre-visa-vel-autosave-f78.md",
+    1
+   ],
+   [
+    "src/components/multiplix/MultiplixView.tsx",
+    1
+   ],
+   [
+    "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx",
+    1
    ],
    [
     "docs/crm-integration/PEDIDO-SINGU-CT-111-112.md",
@@ -486373,18 +486435,6 @@
    ],
    [
     "src/components/calls/__tests__/CallDialog.test.tsx",
-    1
-   ],
-   [
-    "src/components/calls/__tests__/telefoniaMotion.secundarios.test.tsx",
-    1
-   ],
-   [
-    "docs/pendencias/_orfaos-veredictos.md",
-    1
-   ],
-   [
-    "docs/pendencias/preset-a-rfa-o-pipeline-vazio-criar-deal-e-place-e12.md",
     1
    ]
   ]

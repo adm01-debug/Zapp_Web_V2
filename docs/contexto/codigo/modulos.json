@@ -5495,8 +5495,8 @@
   {
    "modulo": "components/multiplix",
    "arquivos": 5,
-   "testes": 24,
-   "linhas": 2579,
+   "testes": 25,
+   "linhas": 2715,
    "itens_menu": [
     "Multiplix"
    ],

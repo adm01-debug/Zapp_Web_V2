@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3133,
+ "total": 3134,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2825
+  "unit": 2826
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2357
+   "arquivos": 2358
   },
   {
    "padrao": "outro",
@@ -12099,6 +12099,15 @@
     "src/components/multiplix/MultiplixView.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx",
+   "tipo": "unit",
+   "linhas": 207,
+   "testa": [
+    "src/components/multiplix/MultiplixView.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.f79-revisao.test.tsx",
@@ -29256,7 +29265,7 @@
   "src/components/multiplix/MultiplixConnectionPicker.tsx": 1,
   "src/components/multiplix/MultiplixMonitor.tsx": 9,
   "src/components/multiplix/MultiplixSavedAudiences.tsx": 1,
-  "src/components/multiplix/MultiplixView.tsx": 13,
+  "src/components/multiplix/MultiplixView.tsx": 14,
   "src/components/notifications/NotificationItem.tsx": 1,
   "src/components/notifications/NotificationSettingsPanel.tsx": 3,
   "src/components/notifications/NotificationTypeCards.tsx": 3,

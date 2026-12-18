@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c75312b30c3c6166edd9eda2bc0a867cec0dc320",
+  "commit": "3a42987e14be08766ff8cfc630c9e2047eca7697",
   "branch": "main",
-  "data_commit": "2026-12-18T18:30:17Z",
+  "data_commit": "2026-12-18T19:54:32Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3a42987e",
+    "data": "2026-12-18",
+    "assunto": "feat(multiplix): autosave do rascunho salvo entra na main (F78) (#4103)"
+   },
    {
     "sha": "c75312b3",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "5ad28d78",
     "data": "2026-12-17",
     "assunto": "docs(tc79): confere RPC e tabela de mencoes em producao (#4227)"
-   },
-   {
-    "sha": "6d50a315",
-    "data": "2026-12-17",
-    "assunto": "fix(types): espelha zapp_ultimo_sinal_em no contato derivado do WhatsApp (#4226)"
    }
   ],
-  "arquivos_mudados_7d": 1075,
+  "arquivos_mudados_7d": 1076,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 311
+    "mudancas": 310
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "arquivo": "ESTADO.md",
@@ -238,6 +238,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/multiplix/MultiplixView.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/team-chat/TeamChatPanel.tsx",
     "mudancas": 8
    },
@@ -247,10 +251,6 @@
    },
    {
     "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/multiplix/MultiplixView.tsx",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15542,
-  "arquivos_codigo": 5680,
-  "linhas_codigo": 1042328,
+  "arquivos_total": 15543,
+  "arquivos_codigo": 5681,
+  "linhas_codigo": 1042671,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 276,
   "migrations": 1289,
   "cron_jobs": 56,
-  "testes": 3133,
+  "testes": 3134,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4034
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2510,
-   "linhas": 423536
+   "arquivos": 2511,
+   "linhas": 423879
   },
   "src/config": {
    "arquivos": 3,
@@ -897,16 +897,16 @@
    "linhas": 1488
   },
   {
+   "arquivo": "src/components/multiplix/MultiplixView.tsx",
+   "linhas": 1471
+  },
+  {
    "arquivo": "supabase/functions/_shared/ai-usage.ts",
    "linhas": 1457
   },
   {
    "arquivo": "src/components/talkx/useCampaignEditor.ts",
    "linhas": 1414
-  },
-  {
-   "arquivo": "src/components/multiplix/MultiplixView.tsx",
-   "linhas": 1335
   },
   {
    "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/database/build_report.py",
