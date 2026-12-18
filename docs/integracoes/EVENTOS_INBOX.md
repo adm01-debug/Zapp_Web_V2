@@ -158,6 +158,29 @@ select public.eventos_aplicar_efeito_colaborador('colaborador.atualizado',
 select dp_colaborador_id, email, phone_e164, active from public.external_collaborators
  where dp_colaborador_id = 'teste-efeito';
 ```
+## Quem olha a malha no app (Admin → Eventos)
+
+Desde a migration `20261219206000_painel_eventos_operacao.sql` a malha tem tela:
+**Admin → Eventos** (`src/components/admin/EventosTab.tsx`, hook
+`src/hooks/admin/useMalhaDeEventos.ts`). Só administrador: cada RPC chama
+`public.eventos_painel_guarda()`, que exige sessão e `is_admin(auth.uid())` (42501 para
+supervisor e atendente) — as tabelas da malha seguem com RLS habilitada **sem policy**,
+nada foi afrouxado.
+
+| O que a tela mostra | De onde vem |
+|---|---|
+| Saúde por destino (na fila, com erro, desistiu, espera máxima) | `eventos_painel_fila()` → view `evento_fila_saude` |
+| Entregas que ainda não saíram, com o último erro do destino | `eventos_painel_entregas(status, limite)` |
+| Eventos recebidos de outro sistema e se já foram processados | `eventos_painel_entradas(limite)` |
+| Falhas de publicação, com "tem destino ligado hoje" | `eventos_painel_falhas(limite)` |
+| Sinais "pode fechar" (sem texto da mensagem; telefone mascarado) | `eventos_painel_sinais(limite)` |
+
+As quatro ações de conserto que antes só existiam em SQL de `service_role` passaram a ter
+botão, cada uma delegando à rotina original e gravando trilha em `audit_logs`:
+`eventos_admin_reenfileirar`, `eventos_admin_reprocessar_entrada`,
+`eventos_admin_republicar_sem_destino` e `eventos_admin_reenviar_janela` (janela limitada
+a 24 h, com confirmação na tela, porque o destino pode receber o mesmo evento outra vez).
+
 ## Como atualizar o kit
 
 `src/vendor/promo-tarefas` está pinado na **0.3.1** — é o que a tela em produção usa — enquanto as pastas de
