@@ -1340,18 +1340,6 @@ export async function handleIncomingMessage(
   if (tx.outcome === 'inserted' && messageType === 'text' && content) {
     void enrichIncomingLinkPreview(supabase, tx.message_id, content, supabaseUrl, supabaseServiceKey);
   }
-  // IA-139: a legenda e o nome do arquivo vão para `messages.caption` e
-  // `messages.media_filename` — `ingest_inbound_message` não tem esses
-  // parâmetros (a assinatura é pública) e o `content` só carrega o fallback
-  // `[Imagem]`/`[Documento]`. É o que a análise de conversa (Visão) e a aba de
-  // arquivos leem para descrever o anexo à IA. Efeito secundário da mensagem já
-  // gravada: falha aqui só registra log e o webhook segue.
-  if (parsed.caption || parsed.mediaFilename) {
-    const { error: mediaMetaErr } = await supabase.from('messages')
-      .update({ caption: parsed.caption ?? null, media_filename: parsed.mediaFilename ?? null })
-      .eq('id', tx.message_id);
-    if (mediaMetaErr) console.warn('[INCOMING] caption/media_filename nao gravados:', mediaMetaErr.code);
-  }
   // X030: opt-out por palavra configurada (talkx_optout_keywords, casada com a
   // MESMA normalização da RPC) OU por resposta de botão/lista com id
   // `talkx_optout` (X064). Avaliado só para mensagem recebida (nunca a nossa).
