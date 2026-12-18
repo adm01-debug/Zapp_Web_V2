@@ -83,7 +83,7 @@ for _ in $(seq 1 90); do
 done
 (( ready >= 2 )) || fail "PostgreSQL descartavel ($postgres_image) nao ficou pronto"
 
-psql_db postgres 'CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS;' >/dev/null
+psql_db postgres 'DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $n$anon$n$) THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$; DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $n$authenticated$n$) THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$; DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $n$service_role$n$) THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$; ALTER ROLE service_role BYPASSRLS;' >/dev/null
 
 # ?? estado ANTERIOR (depois de F10) + Vault FALSO ????????????????????????????????????????????
 cat > "$tmp_dir/pre.sql" <<'SQL'

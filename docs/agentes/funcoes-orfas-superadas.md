@@ -95,6 +95,34 @@ dono por `docs/agentes/banco.md`):
 original de 10/12/2026: têm caller real via `fetch` direto ao REST (`ai-usage.ts`) ou indireção por variável
 (`talkx-ai/index.ts: TABELA_TRILHA`), que o grep literal `.from('<tabela>')` não captura.
 
+## Copiloto de voz — as 10 ações TÊM caller (nenhuma órfã)
+
+A edge `voice-copilot-action` implementa 10 leituras/escritas do sistema, com autorização própria e 3 arquivos
+de teste, e durante muito tempo **nenhuma** tinha chamador: o `voice-agent` classificava pergunta de dado como
+`action: 'answer'` e o modelo respondia o número de cabeça, sem tocar o banco.
+
+Desde `_shared/voice-consulta.ts` o próprio `voice-agent` consulta as 6 fontes que consegue resolver sozinho
+(`get_queue_status`, `list_agents`, `get_dashboard_metrics`, `search_contacts`, `search_tasks`,
+`search_catalog_products`) e **troca a frase do modelo pela frase medida** (`voice-agent/index.ts`, bloco
+"Troca a frase do modelo pela frase MEDIDA").
+
+Outras **2 são resolvidas no front**, porque dependem do `contactId` da conversa aberta na tela e a edge só
+recebe o transcript: `get_conversation_summary` e `search_files_in_conversation`. O inbox publica a conversa em
+foco em `src/lib/conversaEmFoco.ts` (o `selectedContactId` é `useState` dentro de `useInboxUIState`, invisível
+para o shell onde o assistente vive) e `src/hooks/voice/consultaDeConversa.ts` resolve a leitura **antes** de a
+resposta aparecer e ser falada. Para essas duas o `voice-agent` deixa `data.consult` passar; as 6 de cima ficam
+retidas de propósito — já viraram frase medida no servidor.
+
+As **2 que escrevem** (`assign_conversation`, `create_note`) passam por **confirmação na tela** antes de gravar
+(`src/components/voice/VoiceWriteConfirm.tsx`): o `voice-agent` devolve `data.write` e o front monta a intenção
+(`src/hooks/voice/acaoDeEscritaDeVoz.ts`) — **nada é gravado** enquanto a confirmação está aberta; só o clique em
+"Confirmar" dispara a escrita. Durante a gravação os dois botões travam e o Esc não fecha, para o operador não
+achar que cancelou algo que já está indo. Era por isso que essas duas ficaram sem chamador: sem a confirmação,
+um erro de reconhecimento de fala reatribuiria o atendimento de alguém ou gravaria nota errada no contato.
+
+**Nenhuma das 10 está órfã.** Se uma voltar a ficar, a guarda
+`scripts/ci/docs-estado-registry-convention.unit.mjs` acusa (foi ela que pegou a saída da orfandade desta edge).
+
 ## Views sem caller — varredura de 10/12/2026
 
 Das 14 views de `public`, 2 não têm nenhum caller em `src/`, `supabase/functions/` nem em outra função SQL

@@ -18,6 +18,9 @@
  *     nÃƒÂ£o existe cÃƒÂ³pia paralela de colaborador nem de grupo;
  *   * `Idempotency-Key` fica registrado em `integration_message_requests`:
  *     retry do chamador nÃƒÂ£o duplica mensagem;
+ *   * `client_message_id` tem ledger proprio (`integration_message_log`):
+ *     retry com o mesmo id (texto ou midia) responde 202 `idempotent: true`
+ *     com o id da primeira entrega, sem reenviar ao provedor.
  *   * cada sistema pode ter chave prÃƒÂ³pria, revogÃƒÂ¡vel, em vez de um segredo ÃƒÂºnico.
  *
  * Credenciais aceitas: `x-zapp-key: zk_live_...` (chave por cliente) ou
@@ -60,6 +63,7 @@ export type IntegrationErrorCode =
   | "rate_limited"
   | "provider_rejected"
   | "idempotency_conflict"
+  | "duplicate"
   | "recipient_suppressed"
   | "message_group_not_found"
   | "channel_not_allowed"
@@ -81,6 +85,7 @@ export const ERROR_MESSAGES: Record<IntegrationErrorCode, string> = {
   rate_limited: "A conexao esta limitada no momento. Tente de novo.",
   provider_rejected: "O provedor recusou o envio da mensagem.",
   idempotency_conflict: "Idempotency-Key reutilizada com outro conteudo.",
+  duplicate: "Ja existe um envio em curso com este client_message_id. Aguarde o desfecho.",
   recipient_suppressed: "O destinatario pediu para nao receber mensagens.",
   message_group_not_found: "Grupo de trabalho nao encontrado no Zapp.",
   channel_not_allowed: "Canal nao liberado para esta credencial.",
@@ -110,6 +115,7 @@ const STATUS_BY_CODE: Record<IntegrationErrorCode, number> = {
   rate_limited: 429,
   provider_rejected: 400,
   idempotency_conflict: 409,
+  duplicate: 409,
   recipient_suppressed: 422,
   message_group_not_found: 404,
   channel_not_allowed: 403,
@@ -329,6 +335,77 @@ function mapRpcError(message: string | null | undefined): IntegrationErrorCode {
   }
 }
 
+/** Resultado do claim de idempotencia. `null` = sem dedupe (id ausente). */
+type Claim =
+  | { kind: "claimed"; id: string }
+  | { kind: "sent"; messageId: string }
+  | { kind: "in_flight" }
+  | null;
+
+/**
+ * Reivindica o `client_message_id` no ledger antes de falar com o provedor.
+ *
+ * Falha de banco NAO vira "ja enviado" nem bloqueia o envio: a edge segue sem
+ * dedupe e registra o erro. Perder a trava e ruim; deixar de entregar a
+ * mensagem do sistema interno e pior.
+ */
+async function claimIdempotency(
+  deps: EdgeDeps,
+  clientMessageId: unknown,
+  kind: "text" | "media",
+): Promise<Claim> {
+  const id = typeof clientMessageId === "string" ? clientMessageId.trim() : "";
+  if (!id) return null;
+
+  const { data, error } = await deps.client.rpc("integration_message_claim", {
+    p_client_message_id: id,
+    p_kind: kind,
+  });
+  if (error !== null) {
+    console.error(
+      `[integration-messages] claim falhou cid=${id}: ${error.message ?? "erro"}`,
+    );
+    return null;
+  }
+  const row = Array.isArray(data) ? data[0] as Record<string, unknown> : null;
+  const outcome = typeof row?.outcome === "string" ? row.outcome : "";
+  if (outcome === "sent") {
+    return {
+      kind: "sent",
+      messageId: typeof row?.provider_message_id === "string"
+        ? row.provider_message_id
+        : "",
+    };
+  }
+  if (outcome === "in_flight") return { kind: "in_flight" };
+  if (outcome === "claimed" && typeof row?.claim_id === "string") {
+    return { kind: "claimed", id: row.claim_id };
+  }
+  return null;
+}
+
+/** Fecha a tentativa reivindicada. Erro aqui so vai para o log. */
+async function settleClaim(
+  deps: EdgeDeps,
+  claim: Claim,
+  status: "sent" | "failed",
+  messageId?: string,
+): Promise<void> {
+  if (claim?.kind !== "claimed") return;
+  const { error } = await deps.client.rpc("integration_message_settle", {
+    p_claim_id: claim.id,
+    p_status: status,
+    p_provider_message_id: messageId ?? null,
+  });
+  if (error !== null) {
+    console.error(
+      `[integration-messages] settle ${status} falhou claim=${claim.id}: ${
+        error.message ?? "erro"
+      }`,
+    );
+  }
+}
+
 interface RequestOutcome {
   requestId: string;
   messageId: string | null;
@@ -389,18 +466,6 @@ async function handleSend(
   if (!parsed.ok) return fail(parsed.error, req);
   const payload = parsed.value;
 
-  let mediaUrl: string | undefined;
-  let mimeType: string | undefined;
-  let caption: string | undefined;
-  if (mode === "media") {
-    const media = await resolveMedia(body.media, body.mimetype, deps);
-    if (!media.ok) return fail("media_invalid", req);
-    mediaUrl = media.url;
-    mimeType = media.mimeType;
-    caption = typeof body.caption === "string" ? body.caption.slice(0, MAX_CAPTION) : undefined;
-    if (!payload.text.trim() && !caption) return fail("media_invalid", req);
-  }
-
   const auth = await resolveIntegrationClient(req, {
     service: deps.client,
     pepper: deps.keyPepper ?? "",
@@ -414,6 +479,39 @@ async function handleSend(
   }
   const client = auth.client;
 
+  const claim = await claimIdempotency(
+    deps,
+    body.client_message_id,
+    mode === "media" ? "media" : "text",
+  );
+  if (claim?.kind === "sent") {
+    return jsonResponse(
+      { message_id: claim.messageId, status: "queued", idempotent: true },
+      202,
+      req,
+    );
+  }
+  if (claim?.kind === "in_flight") return fail("duplicate", req);
+
+  let mediaUrl: string | undefined;
+  let mimeType: string | undefined;
+  let caption: string | undefined;
+  if (mode === "media") {
+    const media = await resolveMedia(body.media, body.mimetype, deps);
+    if (!media.ok) {
+      await settleClaim(deps, claim, "failed");
+      return fail("media_invalid", req);
+    }
+    mediaUrl = media.url;
+    mimeType = media.mimeType;
+    caption = typeof body.caption === "string" ? body.caption.slice(0, MAX_CAPTION) : undefined;
+    if (!payload.text.trim() && !caption) {
+      await settleClaim(deps, claim, "failed");
+      return fail("media_invalid", req);
+    }
+  }
+
+
   // Destino resolvido ANTES do ledger: o pedido precisa apontar para o registro real.
   let destination: { kind: DestinationKind; contactId?: string; groupId?: string };
   if (payload.destination.kind === "contact") {
@@ -422,15 +520,27 @@ async function handleSend(
       p_phone: payload.destination.phone,
       p_name: payload.destination.name ?? null,
     });
-    if (error) return fail(mapRpcError(error.message), req);
+    if (error) {
+      await settleClaim(deps, claim, "failed");
+      return fail(mapRpcError(error.message), req);
+    }
     const contactId = typeof data === "string" ? data : (data as { id?: string } | null)?.id;
-    if (!contactId || !isUuid(contactId)) return fail("invalid_number", req);
+    if (!contactId || !isUuid(contactId)) {
+      await settleClaim(deps, claim, "failed");
+      return fail("invalid_number", req);
+    }
     destination = { kind: "contact", contactId };
   } else {
     const jid = payload.destination.groupJid;
-    if (!jid) return fail("invalid_body", req);
+    if (!jid) {
+      await settleClaim(deps, claim, "failed");
+      return fail("invalid_body", req);
+    }
     const group = await resolveGroup(deps.client, jid);
-    if (!group) return fail("message_group_not_found", req);
+    if (!group) {
+      await settleClaim(deps, claim, "failed");
+      return fail("message_group_not_found", req);
+    }
     destination = { kind: "group", groupId: group.id };
   }
 
@@ -455,7 +565,10 @@ async function handleSend(
     p_reference_url: payload.reference.url ?? null,
     p_metadata: payload.metadata,
   });
-  if (beginError) return fail(mapRpcError(beginError.message), req);
+  if (beginError) {
+    await settleClaim(deps, claim, "failed");
+    return fail(mapRpcError(beginError.message), req);
+  }
 
   const begin = (beginData ?? {}) as {
     request_id?: string;
@@ -464,7 +577,10 @@ async function handleSend(
     message_id?: string | null;
   };
   const requestId = begin.request_id;
-  if (!requestId) return fail("delivery_failed", req);
+  if (!requestId) {
+    await settleClaim(deps, claim, "failed");
+    return fail("delivery_failed", req);
+  }
 
   if (begin.idempotent === true) {
     // Replay: mesma chave, mesmo conteÃƒÂºdo. NÃƒÂ£o enfileira de novo.
@@ -488,6 +604,7 @@ async function handleSend(
     caption: caption ?? (mode === "media" ? payload.text : undefined),
   });
   if (!queued.ok) {
+    await settleClaim(deps, claim, "failed");
     await deps.client.rpc("integration_finish_request", {
       p_request_id: requestId,
       p_message_id: null,
@@ -496,6 +613,7 @@ async function handleSend(
     return fail(queued.code, req);
   }
 
+  await settleClaim(deps, claim, "sent", queued.messageId);
   await deps.client.rpc("integration_finish_request", {
     p_request_id: requestId,
     p_message_id: queued.messageId,
