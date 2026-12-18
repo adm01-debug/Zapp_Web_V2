@@ -244,6 +244,46 @@ export async function fetchTalkXSuppressionList({
   return { rows, total: typeof page.total === 'number' ? page.total : rows.length };
 }
 
+/** Teto por chamada da RPC `talkx_suppression_list` (ela recusa fora de 1..200). */
+export const TALKX_SUPPRESSION_EXPORT_LOTE = 200;
+
+/**
+ * Trava de segurança da exportação: 100 lotes de 200 = 20.000 linhas. Existe só
+ * para o laço não ficar eterno se o `total` da RPC vier inconsistente com as
+ * linhas devolvidas; a planilha diz quantas linhas saíram, então um corte aqui
+ * nunca vira "exportei tudo" mentindo.
+ */
+const TALKX_SUPPRESSION_EXPORT_MAX_LOTES = 100;
+
+/**
+ * X176 — a lista INTEIRA do recorte, não só a página aberta.
+ *
+ * A tela lê 25 linhas por vez (`limite`/`offset`) e a exportação montava o CSV
+ * a partir dessas 25: quem tinha 800 suprimidos baixava 25 e levava o arquivo
+ * como se fosse a lista. Numa lista de supressão isso é grave — é ela que prova
+ * quem pediu para não ser contatado. Aqui o mesmo recorte da tela (busca,
+ * origem, motivo, status, ordem) vai ao servidor em lotes de 200 até fechar o
+ * `total` que a própria RPC informa.
+ */
+export async function fetchTodaTalkXSuppressionList(
+  options: FetchTalkXSuppressionListOptions = {},
+): Promise<TalkXSuppressionListPage> {
+  const rows: TalkXSuppressionListRow[] = [];
+  let total = 0;
+  for (let lote = 0; lote < TALKX_SUPPRESSION_EXPORT_MAX_LOTES; lote++) {
+    const pagina = await fetchTalkXSuppressionList({
+      ...options,
+      limite: TALKX_SUPPRESSION_EXPORT_LOTE,
+      offset: lote * TALKX_SUPPRESSION_EXPORT_LOTE,
+    });
+    total = pagina.total;
+    rows.push(...pagina.rows);
+    // Lote vazio ou menor que o teto = acabou; `total` fecha o caso normal.
+    if (pagina.rows.length < TALKX_SUPPRESSION_EXPORT_LOTE || rows.length >= total) break;
+  }
+  return { rows, total };
+}
+
 /** Lista paginada da supressão (X176). Chave inclui busca/filtros/ordem/página. */
 export function useTalkXSuppressionList(options: FetchTalkXSuppressionListOptions = {}) {
   const query = useQuery({

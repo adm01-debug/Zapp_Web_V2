@@ -32,7 +32,11 @@ import {
   type TalkXSuppressionStat,
 } from '@/hooks/integrations/useTalkXSuppression';
 import { fetchAllTalkXPages } from '@/hooks/talkx/paginacao';
-import { useTalkXSuppressionList, type TalkXSuppressionListRow } from '@/hooks/integrations/useTalkXSuppression';
+import {
+  fetchTodaTalkXSuppressionList,
+  useTalkXSuppressionList,
+  type TalkXSuppressionListRow,
+} from '@/hooks/integrations/useTalkXSuppression';
 import { ProtectionGauge } from './suppression/ProtectionGauge';
 import { SuppressionReasonsDialog } from './suppression/SuppressionReasonsDialog';
 import { TalkXSuppressionLedgerDialog } from './suppression/TalkXSuppressionLedgerDialog';
@@ -343,6 +347,8 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
   // E53 — importar/exportar a lista em CSV (o inventário marcava só o "Adicionar"
   // individual; quem chega com planilha de opt-outs não tinha por onde entrar).
   const [showImport, setShowImport] = useState(false);
+  /** X176 — a exportação varre a lista inteira no servidor; trava o botão enquanto isso. */
+  const [exportando, setExportando] = useState(false);
   // X183 — exportar a lista expõe telefones; mesma guarda de LGPD que os outros
   // exports do Talk X (TalkXTemplates, TalkXCampaignReport).
   const { canDownload } = useDownloadPermission();
@@ -551,19 +557,46 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
     return set;
   }, [blacklist]);
 
-  /** E53 — a planilha sai com os campos que a própria tela mostra, para auditar/migrar. */
-  const exportarLista = () => {
-    const ativos = blacklist.filter((b) => suppressionStatus(b) === 'suprimido');
-    if (ativos.length === 0) { toast.error('Não há contatos suprimidos para exportar'); return; }
-    baixarListaDeSupressao(ativos.map((b) => ({
-      telefone: (b.contacts?.phone ?? b.phone ?? '').replace(/\D/g, ''),
-      nome: b.contacts?.name ?? null,
-      motivo: b.reason_label ?? b.reason ?? null,
-      origem: SUPPRESSION_ORIGIN[b.origin as keyof typeof SUPPRESSION_ORIGIN]?.label ?? b.origin,
-      expiraEm: b.expires_at,
-      adicionadoEm: b.created_at,
-    })));
-    toast.success(`${ativos.length} contato(s) exportado(s)`);
+  /**
+   * E53 — a planilha sai com os campos que a própria tela mostra, para auditar/migrar.
+   *
+   * X176 — e sai com a lista INTEIRA do recorte, não com a página aberta. A tela
+   * lê 25 linhas por vez; antes o CSV era montado a partir dessas 25, então quem
+   * tivesse 800 suprimidos baixava 25 e levava o arquivo como se fosse a lista.
+   * Numa lista de supressão isso é grave: é ela que prova quem pediu para não
+   * ser contatado. Os filtros abertos (busca, origem, motivo) vão junto, para a
+   * planilha corresponder ao que está na tela.
+   */
+  const exportarLista = async () => {
+    if (exportando) return;
+    setExportando(true);
+    try {
+      const { rows } = await fetchTodaTalkXSuppressionList({
+        busca: debouncedSearch || null,
+        origens: filterValues.origin !== 'all' ? [filterValues.origin] : null,
+        motivos: filterValues.motivo !== 'all' ? [filterValues.motivo] : null,
+        status: 'suprimido',
+        ordenacao: 'data',
+        direcao: 'desc',
+      });
+      const ativos = rows.map(listRowToEntry).filter((b) => suppressionStatus(b) === 'suprimido');
+      if (ativos.length === 0) { toast.error('Não há contatos suprimidos para exportar'); return; }
+      baixarListaDeSupressao(ativos.map((b) => ({
+        telefone: (b.contacts?.phone ?? b.phone ?? '').replace(/\D/g, ''),
+        nome: b.contacts?.name ?? null,
+        motivo: b.reason_label ?? b.reason ?? null,
+        origem: SUPPRESSION_ORIGIN[b.origin as keyof typeof SUPPRESSION_ORIGIN]?.label ?? b.origin,
+        expiraEm: b.expires_at,
+        adicionadoEm: b.created_at,
+      })));
+      toast.success(`${ativos.length} contato(s) exportado(s)`);
+    } catch (e) {
+      // Falhou no meio = planilha incompleta. Não baixa nada: é melhor não ter
+      // arquivo do que ter um que parece a lista e não é.
+      toast.error(`Não foi possível exportar a lista: ${(e as Error).message}`);
+    } finally {
+      setExportando(false);
+    }
   };
 
   const addReady = addTab === 'phone' ? Boolean(addPhoneKey) && !addPhoneDuplicate : Boolean(addContactId);
@@ -782,7 +815,14 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
             {/* E53 — planilha: importar em massa e levar a lista para auditar. */}
             <RailAction icon={FileInput} color="blue" title="Importar lista" subtitle="Planilha CSV de telefones" onClick={() => setShowImport(true)} />
             {canDownload && (
-              <RailAction icon={FileOutput} color="green" title="Exportar lista" subtitle="CSV dos suprimidos de hoje" onClick={exportarLista} />
+              <RailAction
+                icon={FileOutput}
+                color="green"
+                title={exportando ? 'Exportando…' : 'Exportar lista'}
+                subtitle={exportando ? 'Buscando a lista inteira no servidor' : 'CSV com todos os suprimidos do filtro'}
+                onClick={() => { void exportarLista(); }}
+                disabled={exportando}
+              />
             )}
           </div>
         </RailCard>
