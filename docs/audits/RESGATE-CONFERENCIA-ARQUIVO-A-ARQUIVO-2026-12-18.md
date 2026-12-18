@@ -154,3 +154,22 @@ corrompidos (`relat?rios`), outro motivo para ficar o da `main`.
   comentário, às vigentes (`20261219160000`, `16100`, `16200`, `16300`). O que a PR testa de assinatura,
   envelope e contrato já é coberto pelos testes do kit (`recebedor.dialeto.test.ts`,
   `envelope.test.ts` 25, `assinatura.compativel.test.ts` 11, `contrato.receptor.test.ts` 8). Fechar sem merge.
+
+## Deltas reais incorporados em 18/12/2026 (rodada 2)
+
+Das 81 PRs abertas, 24 tinham arquivo que o `HEAD` do resgate ainda não tocava desde o merge-base. Os deltas de código já conferidos e aplicados na branch:
+
+- **#3932** — `scripts/ci/e2e-isolated-legacy-workflow.unit.mjs`: aceita `apt-get update -o Acquire::Retries=3`
+  antes do install do TLS (retry do mirror, PR #3844). `node --test`: 84/84.
+- **#3937** (E12) — placeholder do ⌘K em `src/components/keyboard/CommandPaletteHost.tsx` passa a
+  `Buscar ou digitar comando… (ex: tarefas, chatbot) · ⌘K` (prefixo preservado para os testes); entra
+  `docs/pendencias/_orfaos-veredictos.md` (veredicto dos 8 órfãos do reconciliador) e a entrega no card E12.
+  `paleta-unica.test.tsx`: 12/12.
+- **#4036** — `scripts/ci/ci-local-lib.mjs`: escapa todos os metacaracteres de regex em `COMANDOS_ROOT`
+  (CodeQL `js/incomplete-sanitization`, alerta #72). `ci-local.unit.mjs`: 39/39.
+- **#4140** (DASH-059) — `src/hooks/gamification/useLeaderboard.ts`: memória de rank **por período**
+  (`previousRanksRef[period]`); comparar a posição do mês com a de hoje inventava variação.
+  `useLeaderboard.test.tsx`: 28/28.
+- **#4142** — `scripts/e2e-isolated/migrations.mjs`: registra `20261219130000_cliente_respondeu_outbox_v1.sql`
+  em `REVIEWED_VAULT` (blob `ced28411a3011aecfb0d14d2e38b2c7f5383f51b` confere com `git hash-object`).
+  `e2e-isolated-migrations.unit.mjs`: 52/52.
