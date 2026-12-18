@@ -41,15 +41,7 @@ tmp_base="${TMPDIR:-$repo_root/.tmp}"
 mkdir -p "$tmp_base"
 tmp_dir="$(mktemp -d "$tmp_base/zapp-v2-bot-pausa-test.XXXXXX")"
 mode=local
-# docker-shim (E47): docker info responde pelo servico compartilhado, mas o
-# container real nao existe -- o shim mapeia `postgres:17-alpine` para o banco
-# dele. Sem detectar o shim, o harness caia no ramo sem docker e morria em
-# "sem binarios do Postgres em /usr/lib/postgresql/16/bin" (replay 50302933945).
-if [[ -n "${DOCKER_SHIM_ACTIVE:-}" ]]; then
-  mode=docker
-elif docker info >/dev/null 2>&1; then
-  mode=docker
-fi
+docker info >/dev/null 2>&1 && mode=docker
 passed=0
 
 pg_as() { if [[ "$(id -u)" == 0 ]]; then su postgres -c "$*"; else bash -c "$*"; fi; }

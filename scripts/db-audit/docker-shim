@@ -32,12 +32,6 @@ if [[ "${SKIP_DOCKER_SHIM:-}" == "1" ]]; then
   exec "$DOCKER_REAL" "$@"
 fi
 
-# Marca o processo que usa o shim. O `docker info` abaixo responde pelo servico
-# compartilhado, entao um harness que procura binarios locais (sem docker) nao
-# pode confiar nele para distinguir "docker real" de "shim" -- com o marcador ele
-# sabe que todo `docker run/exec` vai parar num banco do shim.
-export DOCKER_SHIM_ACTIVE=1
-
 _svc() {
   PGPASSWORD="$PG_PASS" psql -h "$PG_HOST" -p "$PG_PORT" -U "$PG_USER" "$@"
 }

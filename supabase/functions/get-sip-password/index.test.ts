@@ -115,6 +115,7 @@ const SEGREDO_COMPARTILHADO = "senha-compartilhada-ABC";
 async function chamarAutenticado(
   credentialsFn: NonNullable<GetSipPasswordDeps["credentialsFn"]>,
   opts: { isAdmin?: boolean; privilegedFn?: NonNullable<GetSipPasswordDeps["privilegedFn"]> } = {},
+  registrarEntregaCompartilhadaFn: NonNullable<GetSipPasswordDeps["registrarEntregaCompartilhadaFn"]> = () => Promise.resolve(),
 ) {
   const logs: string[] = [];
   const originais = { log: console.log, error: console.error, warn: console.warn, info: console.info };
@@ -129,6 +130,7 @@ async function chamarAutenticado(
       enforceRateLimit: () => Promise.resolve({ allowed: true }),
       credentialsFn,
       ...(opts.privilegedFn ? { privilegedFn: opts.privilegedFn } : {}),
+      registrarEntregaCompartilhadaFn,
     });
     return { res, body: await res.json(), logs };
   } finally {
@@ -220,4 +222,47 @@ Deno.test("a senha do atendente não vai para o log (nem no sucesso nem no erro)
   const erro = await chamarAutenticado(() => Promise.reject(new Error("vault indisponivel")));
   assert(erro.logs.some((l) => l.includes("SIP_CREDENTIAL") || l.includes("credencial SIP")), "o erro deve ficar logado");
   assertEquals(erro.logs.some((l) => l.includes(SEGREDO_PROPRIO) || l.includes(SEGREDO_COMPARTILHADO)), false);
+});
+
+// SEC-05 — a credencial do tronco e COMPARTILHADA e sai para o navegador. O gate
+// acima restringe a entrega a admin/supervisor; estes testes garantem que, quando
+// ela sai, deixa trilha de quem levou — e que um soluço no audit_logs nao tira o
+// telefone de quem atende.
+Deno.test("SEC-05: linha compartilhada deixa trilha de quem levou a credencial", async () => {
+  const trilha: Array<{ userId: string; profileId: string }> = [];
+  const { res, body } = await chamarAutenticado(
+    () => Promise.resolve(null),
+    { isAdmin: true },
+    (userId, profileId) => { trilha.push({ userId, profileId }); return Promise.resolve(); },
+  );
+
+  assertEquals(res.status, 200);
+  assertEquals(body.password, SEGREDO_COMPARTILHADO);
+  assertEquals(trilha, [{ userId: USER, profileId: "p1" }]);
+});
+
+Deno.test("SEC-05: ramal proprio NAO gera trilha de credencial compartilhada", async () => {
+  const trilha: string[] = [];
+  const { res, body } = await chamarAutenticado(
+    () => Promise.resolve({ ramal: "1042", sip_password: SEGREDO_PROPRIO }),
+    { isAdmin: true },
+    (_u, profileId) => { trilha.push(profileId); return Promise.resolve(); },
+  );
+
+  assertEquals(res.status, 200);
+  assertEquals(body.password, SEGREDO_PROPRIO);
+  assertEquals(trilha, [], "quem tem ramal proprio nao usa a linha compartilhada");
+});
+
+Deno.test("SEC-05: falha da trilha NAO derruba a chamada (melhor esforco)", async () => {
+  const { res, body, logs } = await chamarAutenticado(
+    () => Promise.resolve(null),
+    { isAdmin: true },
+    () => Promise.reject(new Error("audit_logs fora")),
+  );
+
+  assertEquals(res.status, 200, "soluco no audit_logs nao pode tirar o telefone de quem atende");
+  assertEquals(body.password, SEGREDO_COMPARTILHADO);
+  assertEquals(logs.some((l) => l.includes("Falha ao registrar a entrega")), true);
+  assertEquals(logs.some((l) => l.includes(SEGREDO_COMPARTILHADO)), false, "a senha nunca vai para o log");
 });

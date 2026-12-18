@@ -47,6 +47,32 @@ export interface GetSipPasswordDeps {
   /** Resolve o papel do chamador (`is_admin_or_supervisor`). Lança se a RPC falhar.
    *  Padrão: client do chamador (RLS/claims do próprio JWT). */
   privilegedFn?: (userId: string) => Promise<boolean>;
+  /** SEC-05: registra em `audit_logs` que a credencial COMPARTILHADA saiu, e para quem. */
+  registrarEntregaCompartilhadaFn?: (userId: string, profileId: string) => Promise<void>;
+}
+
+/**
+ * SEC-05 — trilha da entrega da credencial COMPARTILHADA do tronco.
+ *
+ * A senha compartilhada só sai para admin/supervisor (gate acima), mas sai sem
+ * rastro: registra em `audit_logs` quem levou. Melhor esforço de propósito: se
+ * a trilha falhar, a chamada telefônica NÃO é derrubada — perder uma linha de
+ * log é ruim; tirar o telefone de quem está atendendo por um soluço no
+ * `audit_logs` é pior.
+ */
+async function registrarEntregaCompartilhada(userId: string, profileId: string): Promise<void> {
+  // `audit_logs` bloqueia INSERT direto de `authenticated` (policy "Block direct
+  // audit log inserts"): a trilha vai com service_role, mesmo desenho do
+  // `elevenlabs-voice-design`.
+  const admin = createClient(requireEnv('SUPABASE_URL'), requireEnv('SUPABASE_SERVICE_ROLE_KEY'));
+  const { error } = await admin.from('audit_logs').insert({
+    user_id: userId,
+    action: 'sip_shared_credential_issued',
+    entity_type: 'voip',
+    entity_id: profileId,
+    details: { motivo: 'sem_ramal_proprio' },
+  });
+  if (error) throw new Error(error.message);
 }
 
 // Papel do chamador pela RPC do BANCO (não confia no cliente): admin ou supervisor.
@@ -146,6 +172,17 @@ export async function handleGetSipPassword(req: Request, deps: GetSipPasswordDep
       log.done(503);
       return jsonResponse({ error: 'SIP não configurado', code: 'SIP_NOT_CONFIGURED' }, 503, req);
     }
+    // SEC-05: a credencial do tronco é compartilhada e sai para o navegador —
+    // registra quem levou, antes de responder.
+    try {
+      await (deps.registrarEntregaCompartilhadaFn ?? registrarEntregaCompartilhada)(userId, profile.id);
+    } catch (auditError) {
+      log.error('Falha ao registrar a entrega da credencial SIP compartilhada', {
+        profileId: profile.id,
+        error: auditError instanceof Error ? auditError.message : 'unknown',
+      });
+    }
+
     const { server, user, wsPort } = provisionamentoSip();
     log.done(200);
     return jsonResponse({ server, user, wsPort, password, profileId: profile.id }, 200, req);
