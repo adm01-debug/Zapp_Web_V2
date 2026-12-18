@@ -19,6 +19,15 @@ if (typeof window.ResizeObserver === 'undefined') {
     disconnect() {}
   } as unknown as typeof ResizeObserver;
 }
+// O Radix devolve o foco ao gatilho quando o menu fecha. No jsdom, o `focus()`
+// sincrono reentra no handler de foco do FocusScope empilhado e estoura a pilha
+// (RangeError: Maximum call stack size exceeded) — a suite nunca termina.
+// O foco nao e o objeto deste teste: o elemento focado vira o proprio gatilho.
+const focoSincrono = HTMLElement.prototype.focus;
+HTMLElement.prototype.focus = function (opts?: FocusOptions) {
+  if (document.activeElement === this) return;
+  focoSincrono.call(this, opts);
+};
 if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
 if (!Element.prototype.hasPointerCapture) Element.prototype.hasPointerCapture = () => false;
 if (!Element.prototype.releasePointerCapture) Element.prototype.releasePointerCapture = () => {};
@@ -132,11 +141,9 @@ describe('QueuesView — ação "Editar" do card grava a fila (R2-QUE-006)', () 
     await waitFor(() => expect(screen.getByText('Suporte')).toBeInTheDocument());
 
     // O item "Editar" do menu de ações do card (antes: sem callback, nada abria).
-    console.log('ANTES_MENU');
     fireEvent.keyDown(abrirMenuDeAcoes(container), { key: 'ArrowDown' });
     fireEvent.click(screen.getByRole('menuitem', { name: 'Editar' }));
 
-    console.log('DEPOIS_CLIQUE');
     const campoNome = await screen.findByLabelText('Nome');
     expect(campoNome).toHaveValue('Suporte');
     expect(screen.getByLabelText('Descrição')).toHaveValue('Atendimento geral');
