@@ -73,9 +73,6 @@ vi.mock('@/integrations/supabase/client', () => ({
       if (table === 'queue_members') {
         return { select: vi.fn(() => ({ eq: vi.fn().mockResolvedValue({ data: [], error: null }) })) };
       }
-      if (table === 'queue_alert_dismissals') {
-        return { select: vi.fn(() => ({ order: vi.fn().mockResolvedValue({ data: [], error: null }) })) };
-      }
       if (table === 'queue_goals') {
         return { select: vi.fn().mockReturnValue({ order: vi.fn().mockResolvedValue({ data: [], error: null }) }) };
       }
@@ -135,9 +132,11 @@ describe('QueuesView — ação "Editar" do card grava a fila (R2-QUE-006)', () 
     await waitFor(() => expect(screen.getByText('Suporte')).toBeInTheDocument());
 
     // O item "Editar" do menu de ações do card (antes: sem callback, nada abria).
+    console.log('ANTES_MENU');
     fireEvent.keyDown(abrirMenuDeAcoes(container), { key: 'ArrowDown' });
     fireEvent.click(screen.getByRole('menuitem', { name: 'Editar' }));
 
+    console.log('DEPOIS_CLIQUE');
     const campoNome = await screen.findByLabelText('Nome');
     expect(campoNome).toHaveValue('Suporte');
     expect(screen.getByLabelText('Descrição')).toHaveValue('Atendimento geral');
