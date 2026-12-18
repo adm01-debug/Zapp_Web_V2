@@ -166,6 +166,10 @@ GitHub → Actions → deploy-functions.yml → Run workflow (rollback ou opera�
 | `elevenlabs-tts` | Text-to-speech | `ELEVENLABS_API_KEY` |
 | `send-email` | Envio email | `RESEND_API_KEY` |
 | `gmail-oauth` | OAuth Gmail | `GMAIL_CLIENT_*` |
+| `integration-messages` | Porta de mensageria dos sistemas internos (texto, midia, colaborador e grupo) | `ZAPP_INTEGRATION_API_KEY`, `INTEGRATION_KEY_PEPPER`, `EVOLUTION_*` |
+| `external-send-message` | Contrato projeto/audiencia do canal do ecossistema | `ZAPP_INTEGRATION_API_KEY`, `EVOLUTION_*` |
+| `webhook-dispatch` | Webhooks de saida da mensageria (entregue/lido/falhou) | `SUPABASE_SERVICE_ROLE_KEY` (segredo de assinatura vem do Vault) |
+| `zapp-notify` | Recado de maquina para contato/grupo | `ZAPP_NOTIFY_SECRET`, `EVOLUTION_*` |
 
 ### Configurar secrets
 

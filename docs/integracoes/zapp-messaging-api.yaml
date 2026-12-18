@@ -16,17 +16,25 @@ info:
     Implementacao: `supabase/functions/integration-messages/index.ts`.
     Contrato executavel: `supabase/functions/integration-messages/index.test.ts`.
 
-    Autenticacao por `Authorization: Bearer <ZAPP_INTEGRATION_API_KEY>`,
-    comparada em tempo constante. Sem o secret configurado a edge responde 401 -
+    Por dentro, o envio entra na FILA CANONICA do inbox (`enqueue_integration_*`)
+    e o worker `message-delivery` entrega pela Evolution: a mensagem aparece no
+    historico da conversa, com status e recibo, e o destinatario e o registro
+    real (`contacts` / `whatsapp_groups`) - nao existe copia paralela de
+    colaborador nem de grupo.
+
+    Autenticacao: `x-zapp-key: zk_live_...` (chave por sistema, revogavel) ou
+    `Authorization: Bearer <ZAPP_INTEGRATION_API_KEY>` (contrato antigo),
+    comparada em tempo constante. Sem credencial valida a edge responde 401 -
     nunca abre por falta de configuracao.
 
-    Idempotencia: o chamador manda `Idempotency-Key` (header) ou
-    `client_message_id`/`request_id` no corpo. A chave e guardada com o
-    `message_id` do provedor por 10 minutos; retentativa com a mesma chave
-    devolve o MESMO `message_id` com `idempotent: true` e nao reenvia no
-    WhatsApp. A janela e por tipo de rota (`send-text` e `send-media` tem
-    caches separados). A deduplicacao duravel em tabela e da camada de
-    auditoria (#4017); ate la o cache vive no isolate da edge.
+    Idempotencia: `Idempotency-Key` (uuid) ou `client_message_id`/`idempotency_key`
+    no corpo ficam registrados em `integration_message_requests` junto do hash do
+    pedido. Repetir a mesma chave com o mesmo conteudo devolve o pedido original
+    (`idempotent: true`, 202) sem enfileirar de novo; mesma chave com conteudo
+    diferente responde 409 `idempotency_conflict`.
+
+    Kill switch: `INTEGRATION_SEND_ENABLED=false` derruba o envio com 503
+    `disabled` sem derrubar `/health`.
 
     Codigos de erro estao estaveis: o cliente mapeia codigo -> acao
     (`invalid_number`/`instance_unavailable` -> fallback imediato,
@@ -41,6 +49,7 @@ tags:
   - name: mensagens
   - name: saude
 paths:
+
   /messages/send-text:
     post:
       tags: [mensagens]
@@ -108,6 +117,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+
   /messages/send-media:
     post:
       tags: [mensagens]
@@ -172,6 +182,118 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+
+  /external-send-message:
+    get:
+      tags: [mensagens]
+      summary: Lista os grupos de trabalho que o Zapp conhece (contrato dos sistemas)
+      operationId: listProjectGroups
+      description: |
+        `action: "list"` do contrato `project/audience`. O chamador precisa do nome
+        exato do grupo para enviar; o Zapp e o dono do cadastro de grupo, entao ele
+        e quem responde - nao existe copia em outro sistema.
+      responses:
+        '200':
+          description: Grupos cadastrados no Zapp
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      tags: [mensagens]
+      summary: Envia por projeto e audiencia (contrato usado por Supply, Singu, DP, Loggi e Brindes)
+      operationId: sendByProjectAudience
+      description: |
+        Mesma assinatura da porta `external-send-message` que os sistemas ja chamam:
+        o chamador manda `project` (slug da integracao), `audience` (`collaborator`
+        ou `group`) e os destinatarios. `project` tem de ser o slug do proprio
+        cliente da chave (`403 project_not_allowed`); cada destinatario entra na
+        fila canonica com idempotencia por `request_id` + destinatario, entao
+        retry do mesmo lote nao reenvia mensagem.
+        `sync_collaborators` e `upsert_group` respondem 501: identidade de
+        colaborador pertence ao DP e cadastro de grupo ao Zapp - a porta de envio
+        nao escreve cadastro.
+      parameters:
+        - $ref: '#/components/parameters/CronSecret'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectSendRequest'
+            examples:
+              dpColaborador:
+                summary: DP avisando um colaborador pelo e-mail corporativo
+                value:
+                  action: send
+                  project: departamento_pessoal
+                  audience: collaborator
+                  text: 'Seu holerite de dezembro esta disponivel no portal.'
+                  request_id: holerite-2026-12
+                  recipients:
+                    - email: fulano@promobrindes.com.br
+              supplyGrupo:
+                summary: Supply avisando o grupo de trabalho
+                value:
+                  action: send
+                  project: promo_supply
+                  audience: group
+                  text: 'Pedido XBZ-4412 saiu para producao.'
+                  request_id: xbz-4412-producao
+                  group_keys: ['Compras']
+              loggiGrupo:
+                summary: Loggi por JID do grupo
+                value:
+                  action: send
+                  project: loggi
+                  audience: group
+                  text: 'Coleta confirmada para hoje as 15h.'
+                  request_id: coleta-2026-12-16
+                  group_jids: ['120363021234567890@g.us']
+      responses:
+        '200':
+          description: |
+            Lote processado. `ok` e falso quando algum destinatario falhou, mas os
+            demais continuam entregues (`results` detalha item por item).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectSendResponse'
+        '400':
+          description: Corpo invalido (`invalid_body`), audiencia desconhecida (`invalid_body`), midia fora de https (`media_invalid`) ou lote acima de 50 destinatarios (`too_many_recipients`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: '`project` diferente do cliente da chave (`project_not_allowed`) ou canal fora do permitido (`channel_not_allowed`)'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Destinatario sem telefone no Zapp (`recipient_unresolved`), suprimido (`recipient_suppressed`) ou grupo inexistente (`message_group_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '501':
+          description: Acao fora do escopo da porta de envio (`action_not_implemented`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Envio desligado (`disabled`) ou conexao indisponivel (`instance_unavailable`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
   /health:
     get:
       tags: [saude]
@@ -190,6 +312,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+
 components:
   securitySchemes:
     integrationKey:
@@ -205,6 +328,20 @@ components:
         type: string
         maxLength: 200
       description: 'Chave de idempotencia do envio. Equivale a `client_message_id`/`request_id` do corpo; o header vence quando os dois vem. Repetir a mesma chave em 10 minutos devolve o mesmo `message_id` com `idempotent: true` e nao reenvia.'
+    CronSecret:
+      name: x-cron-secret
+      in: header
+      required: false
+      schema:
+        type: string
+      description: Credencial do contrato antigo aceita no `/external-send-message` (equivale ao Bearer `ZAPP_INTEGRATION_API_KEY`). Nunca e segredo por sistema.
+  responses:
+    Unauthorized:
+      description: Credencial ausente ou invalida (`unauthorized`)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
   schemas:
     SendTextRequest:
       type: object
@@ -306,3 +443,139 @@ components:
             message:
               type: string
               description: Texto fixo do contrato. Nunca carrega corpo do provedor nem destinatario.
+    GroupList:
+      type: object
+      required: [groups, count]
+      properties:
+        groups:
+          type: array
+          items:
+            type: object
+            required: [id, name, group_id]
+            properties:
+              id:
+                type: string
+                description: Id interno do grupo no Zapp.
+              name:
+                type: string
+                description: Nome usado em `group_keys`.
+              group_id:
+                type: string
+                description: JID do WhatsApp (`<digitos>@g.us`) usado em `group_jids`.
+        count:
+          type: integer
+    ProjectSendRequest:
+      type: object
+      required: [project, text]
+      properties:
+        action:
+          type: string
+          enum: [send, list, sync_collaborators, upsert_group]
+          default: send
+          description: '`send` envia; `list` lista grupos; `sync_collaborators`/`upsert_group` respondem 501 (cadastro e do DP e do Zapp).'
+        project:
+          type: string
+          description: Slug da integracao (igual ao cliente da chave). Outro valor responde 403 `project_not_allowed`.
+          examples: [departamento_pessoal, promo_supply, loggi, lalamove, singu, brindes]
+        audience:
+          type: string
+          enum: [collaborator, group]
+          default: collaborator
+          description: '`collaborator` usa `recipients[]`; `group` usa `group_keys[]` e/ou `group_jids[]`.'
+        text:
+          type: string
+          maxLength: 4096
+          description: Texto da mensagem. Obrigatorio quando nao ha `media`.
+        media:
+          type: object
+          description: Anexo ja publicado (nao aceita base64 aqui).
+          properties:
+            url:
+              type: string
+              format: uri
+              pattern: '^https://'
+              description: URL https do arquivo. Outro esquema responde `media_invalid`.
+            mimetype:
+              type: string
+              description: Tipo do arquivo; define `image`, `video`, `audio` ou `document` na fila.
+            fileName:
+              type: string
+        recipients:
+          type: array
+          maxItems: 50
+          description: Audiencia `collaborator`. `phone` tem prioridade; `email` e resolvido para o telefone cadastrado no Zapp.
+          items:
+            type: object
+            properties:
+              phone:
+                type: string
+                description: Telefone com 10 a 15 digitos.
+              email:
+                type: string
+                format: email
+        group_keys:
+          type: array
+          maxItems: 50
+          description: Audiencia `group` - nome exato do grupo no Zapp (ver `GET /external-send-message`).
+          items:
+            type: string
+        group_jids:
+          type: array
+          maxItems: 50
+          description: Audiencia `group` - JID do WhatsApp (`<digitos>@g.us`).
+          items:
+            type: string
+        request_id:
+          type: string
+          maxLength: 120
+          description: Id do lote. Retry com o mesmo `request_id` devolve `duplicate` em vez de reenviar.
+        dry_run:
+          type: boolean
+          default: false
+          description: Valida e resolve os destinatarios sem enfileirar nem despachar.
+        expires_at:
+          type: string
+          format: date-time
+          description: Lote vencido nao e enviado (`expired`).
+    ProjectSendResponse:
+      type: object
+      required: [ok, request_id, project, audience, delivered, failed, duplicate, results]
+      properties:
+        ok:
+          type: boolean
+          description: '`false` quando algum destinatario falhou.'
+        request_id:
+          type: string
+        project:
+          type: string
+        audience:
+          type: string
+          enum: [collaborator, group]
+        delivered:
+          type: integer
+          description: Destinatarios enfileirados (e despachados quando possivel) neste lote.
+        failed:
+          type: integer
+        duplicate:
+          type: integer
+          description: Destinatarios que ja tinham sido enviados com o mesmo `request_id`.
+        dry_run:
+          type: boolean
+        results:
+          type: array
+          items:
+            type: object
+            required: [ref, status]
+            properties:
+              ref:
+                type: string
+                description: Telefone, e-mail, nome do grupo ou JID como o chamador mandou.
+              status:
+                type: string
+                enum: [queued, duplicate, failed, dry_run]
+              message_id:
+                type: string
+                nullable: true
+              error_code:
+                type: string
+                description: Mesmo vocabulario de `Error.code`.

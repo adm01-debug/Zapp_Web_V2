@@ -62,7 +62,7 @@ describe('fetchInboxFilterTags — leitura da camada de serviços', () => {
     expect(nomes).toContain('Raro');
   });
 
-  it('deduplica, ordena e devolve id = nome com a cor do filtro', async () => {
+  it('deduplica, ordena e devolve id = nome com a cor derivada da etiqueta', async () => {
     const tags = await fetchInboxFilterTags();
 
     // A cor vem de `corDaEtiqueta` (estavel por nome), nao de um hex fixo.

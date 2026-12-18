@@ -1,5 +1,7 @@
-#!/usr/bin/env node
-// Fila de merge serial (substitui a fila nativa, indisponível em conta `User`).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, precisaDeChecks, consultaChecks, extrairChecks, hidratarChecks, erroTransitorio } from './fila-merge.mjs';
 //
 // Problema medido em 15/10/2026: com `strict=true`, cada merge na `main` deixava
 // todas as PRs com auto-merge BEHIND, e o auto-update-pr-branch atualizava TODAS
