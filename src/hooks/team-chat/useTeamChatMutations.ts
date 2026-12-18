@@ -425,6 +425,50 @@ export function useTransferConversationDepartment() {
   });
 }
 
+/**
+ * ZAPP-03 — arquiva o grupo em vez de apagar.
+ *
+ * `useDeleteConversation` (abaixo) faz `DELETE` em `team_conversations`: leva
+ * junto mensagens e anexos por CASCADE, sem volta. Arquivar guarda o historico
+ * e tem desfazer. A RPC decide a autorizacao (criador, owner do grupo ou
+ * admin/supervisor) e recusa conversa direta.
+ */
+export function useArchiveConversation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ conversationId }: { conversationId: string }) => {
+      // `as never`: o types.ts gerado so conhece a RPC depois que a migration
+      // for aplicada (mesmo padrao de useContactConsentHistory.ts:46).
+      const { error } = await supabase.rpc('archive_team_conversation' as never, {
+        p_conversation_id: conversationId,
+      } as never);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
+      toast({ title: 'Grupo arquivado' });
+    },
+    onError: () => { toast({ title: 'Erro ao arquivar grupo', variant: 'destructive' }); },
+  });
+}
+
+export function useUnarchiveConversation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ conversationId }: { conversationId: string }) => {
+      const { error } = await supabase.rpc('unarchive_team_conversation' as never, {
+        p_conversation_id: conversationId,
+      } as never);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
+      toast({ title: 'Grupo desarquivado' });
+    },
+    onError: () => { toast({ title: 'Erro ao desarquivar grupo', variant: 'destructive' }); },
+  });
+}
+
 export function useDeleteConversation() {
   const queryClient = useQueryClient();
   return useMutation({

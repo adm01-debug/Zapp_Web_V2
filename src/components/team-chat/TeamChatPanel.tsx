@@ -263,7 +263,13 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
           onChangeMemberRole={(profileId, role) => s.setMemberRoleMutation.mutate({ conversationId: conversation.id, profileId, role })}
           onLeave={() => s.leaveMutation.mutate({ conversationId: conversation.id }, {
             onSuccess: () => { s.setShowGroupManagement(false); onBack(); },
-          })} />
+          })}
+          isArchived={Boolean((conversation as { archived_at?: string | null }).archived_at)}
+          isArchivePending={s.archiveConvMutation.isPending || s.unarchiveConvMutation.isPending}
+          onArchive={() => s.archiveConvMutation.mutate({ conversationId: conversation.id }, {
+            onSuccess: () => { s.setShowGroupManagement(false); onBack(); },
+          })}
+          onUnarchive={() => s.unarchiveConvMutation.mutate({ conversationId: conversation.id })} />
       )}
 
       {s.showTransferDialog && s.profile && (

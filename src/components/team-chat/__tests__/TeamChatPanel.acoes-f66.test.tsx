@@ -39,6 +39,8 @@ const h = vi.hoisted(() => {
     removeMemberMutation: { mutate: vi.fn() },
     setMemberRoleMutation: { mutate: vi.fn(), isPending: false },
     leaveMutation: { mutate: vi.fn(), isPending: false },
+    archiveConvMutation: { mutate: vi.fn(), isPending: false },
+    unarchiveConvMutation: { mutate: vi.fn(), isPending: false },
     isGroupCreator: false, canManageMembers: true, canTransferOwnership: true,
     conversationPinned: true, conversationArchived: false,
     showGroupManagement: false, setShowGroupManagement: vi.fn(),
