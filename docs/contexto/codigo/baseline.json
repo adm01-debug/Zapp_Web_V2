@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7a207b55269591cf6b1d3f5412729182648748ee",
+  "commit": "7465dd9fa0f96f450c43fd5673984f7aa2194c3b",
   "branch": "main",
-  "data_commit": "2026-12-18T13:51:10Z",
+  "data_commit": "2026-12-18T14:52:32Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7465dd9f",
+    "data": "2026-12-18",
+    "assunto": "feat(paleta): placeholder com exemplos reais e veredicto dos orfaos do ledger (E12) (#3937)"
+   },
    {
     "sha": "7a207b55",
     "data": "2026-12-18",
@@ -126,11 +131,6 @@
     "sha": "f881ea3d",
     "data": "2026-12-16",
     "assunto": "feat(zapp): publica o sinal de fechamento na malha de eventos (#4179)"
-   },
-   {
-    "sha": "e15b81e2",
-    "data": "2026-12-16",
-    "assunto": "chore(db): renumera a malha de eventos acima das versões já aplicadas (#4178)"
    }
   ],
   "arquivos_mudados_7d": 1072,
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "ESTADO.md",
@@ -242,14 +242,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 8
    },
@@ -263,6 +255,14 @@
    },
    {
     "arquivo": "src/components/team-chat/useTeamChatPanel.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
     "mudancas": 7
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15539,
+  "arquivos_total": 15540,
   "arquivos_codigo": 5678,
   "linhas_codigo": 1042106,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 3131,
   "workflows": 26,
   "scripts": 477,
-  "docs_md": 4033
+  "docs_md": 4034
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

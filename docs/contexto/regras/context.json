@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "7a207b55269591cf6b1d3f5412729182648748ee",
+  "sha": "7465dd9fa0f96f450c43fd5673984f7aa2194c3b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 13:52 UTC",
-  "files_total": 15388,
+  "generated_at": "2026-12-18 14:54 UTC",
+  "files_total": 15389,
   "code_files": 8851,
   "code_lines": 1347819
  },
@@ -485869,10 +485869,21 @@
   }
  },
  "git": {
-  "sha": "7a207b55269591cf6b1d3f5412729182648748ee",
+  "sha": "7465dd9fa0f96f450c43fd5673984f7aa2194c3b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7465dd9f",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(paleta): placeholder com exemplos reais e veredicto dos orfaos do ledger (E12) (#3937)",
+    "files": [
+     "docs/pendencias/_orfaos-veredictos.md",
+     "docs/pendencias/preset-a-rfa-o-pipeline-vazio-criar-deal-e-place-e12.md",
+     "src/components/keyboard/CommandPaletteHost.tsx"
+    ]
+   },
    {
     "sha": "7a207b55",
     "date": "2026-12-18",
@@ -486214,44 +486225,15 @@
     "files": [
      "src/components/calls/__tests__/calls-access.test.ts"
     ]
-   },
-   {
-    "sha": "6ee9bfdd",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(canal-externo): porta unica de mensagens do ecossistema pelo WhatsApp — unifica #4143 e #4148 (#4164)",
-    "files": [
-     ".github/workflows/db-guard.yml",
-     "ESTADO.md",
-     "docs/integracoes/canal-mensagens-zapp.md",
-     "scripts/automation.config.json",
-     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
-     "scripts/db-audit/docker-shim",
-     "scripts/db-audit/docker-shim.test.sh",
-     "scripts/db-audit/external-projects-cadastro.test.sh",
-     "scripts/db-audit/external-projetos-ecossistema.test.sh",
-     "scripts/db-audit/external-send-porta.test.mjs",
-     "supabase/config.toml",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/crm-integration-contract.test.ts",
-     "supabase/functions/_shared/crm-integration-contract.ts",
-     "supabase/functions/external-send-message/index.test.ts",
-     "supabase/functions/external-send-message/index.ts",
-     "supabase/migrations/20261214120000_external_send_message.sql",
-     "supabase/migrations/20261217090000_external_projetos_ecossistema.sql",
-     "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql",
-     "supabase/migrations/20261218120000_external_projects_cadastro.sql",
-     "supabase/migrations/20261218140000_external_project_keys.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "ESTADO.md",
-    3
+    "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
+    2
    ],
    [
-    "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
+    "ESTADO.md",
     2
    ],
    [
@@ -486259,12 +486241,16 @@
     2
    ],
    [
-    "supabase/config.toml",
-    2
+    "docs/pendencias/_orfaos-veredictos.md",
+    1
    ],
    [
-    "supabase/deployment-manifest.json",
-    2
+    "docs/pendencias/preset-a-rfa-o-pipeline-vazio-criar-deal-e-place-e12.md",
+    1
+   ],
+   [
+    "src/components/keyboard/CommandPaletteHost.tsx",
+    1
    ],
    [
     "docs/pendencias/presena-a-real-f73.md",
@@ -486320,10 +486306,6 @@
    ],
    [
     "src/components/settings/LanguageSelector.tsx",
-    1
-   ],
-   [
-    "src/components/settings/__tests__/LanguageSelector.persistencia.test.tsx",
     1
    ]
   ]
