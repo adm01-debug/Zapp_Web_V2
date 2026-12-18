@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `63a01673e4ff3b9e5069197f39fd9a00e61c2af9` (2026-12-18T17:54:38Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c75312b30c3c6166edd9eda2bc0a867cec0dc320` (2026-12-18T18:30:17Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -442,13 +442,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104234 nós · 178436 arestas · 9154 comunidades · grafo do commit `63a01673`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), vitest (1514), lucide-react (1355), cn (1348), react (1246), TalkXSuppression.tsx (1091), DashboardView.tsx (713), ref_node_fs (683), RealtimeInboxView.tsx (610), hooks/copilot/index.ts (600), react-router-dom (546), validation.ts (495)
+- 104236 nós · 178440 arestas · 9128 comunidades · grafo do commit `c75312b3`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), TalkXSuppression.tsx (1175), cn (1144), react (1122), button.tsx (1093), vitest (768), validation.ts (703), ref_node_assert (615), DashboardView.tsx (579), ref_https (546), chat.ts (531), @tanstack/react-query (505)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (37)
+- supabase/deployment-manifest.json (36)
 - ESTADO.md (27)
 - scripts/automation.config.json (19)
 - docs/DB-INVENTORY.md (18)
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-18 `c75312b3` docs(crm): pedido formal ao Singu (CT-111/CT-112) e reconciliação dos 2 cards (#3955)
 - 2026-12-18 `63a01673` chore(docs): fecha X049, X111, X128, X089, X096, CT-052, DASH-087 e CT-040 (8 ledgers) (#3899)
 - 2026-12-18 `4ad0ffc3` fix(contatos): prova o toque unico em Conversar na ficha (CT-061) (#3949)
 - 2026-12-18 `db7869c1` fix(a11y): T75 reduced-motion nos 4 componentes restantes da Telefonia (#3940)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `9166480c` chore(pendencias): reverifica os 8 PARCIAL P2 restantes contra a main (#3868)
 - 2026-12-18 `4bfe8fd0` feat(inbox): abre a conversa por telefone via deep link dos outros sistemas (#3835)
 - 2026-12-18 `9d419690` chore(docs): fecha X050, X052, X053, X054 e X082 (já entregues) (#3863)
-- 2026-12-18 `a07403f7` fix(talkx): catálogo de variáveis inclui {{telefone}} e {{data}} (X087) (#3862)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

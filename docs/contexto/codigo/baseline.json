@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "63a01673e4ff3b9e5069197f39fd9a00e61c2af9",
+  "commit": "c75312b30c3c6166edd9eda2bc0a867cec0dc320",
   "branch": "main",
-  "data_commit": "2026-12-18T17:54:38Z",
+  "data_commit": "2026-12-18T18:30:17Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c75312b3",
+    "data": "2026-12-18",
+    "assunto": "docs(crm): pedido formal ao Singu (CT-111/CT-112) e reconciliação dos 2 cards (#3955)"
+   },
    {
     "sha": "63a01673",
     "data": "2026-12-18",
@@ -126,11 +131,6 @@
     "sha": "6d50a315",
     "data": "2026-12-17",
     "assunto": "fix(types): espelha zapp_ultimo_sinal_em no contato derivado do WhatsApp (#4226)"
-   },
-   {
-    "sha": "d9df182b",
-    "data": "2026-12-17",
-    "assunto": "fix(lint): elimina as 4 violacoes do ratchet no alerta de credencial de IA (#4217)"
    }
   ],
   "arquivos_mudados_7d": 1075,
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "arquivo": "ESTADO.md",

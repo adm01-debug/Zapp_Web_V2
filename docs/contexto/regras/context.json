@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "63a01673e4ff3b9e5069197f39fd9a00e61c2af9",
+  "sha": "c75312b30c3c6166edd9eda2bc0a867cec0dc320",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 18:15 UTC",
+  "generated_at": "2026-12-18 19:11 UTC",
   "files_total": 15391,
   "code_files": 8853,
   "code_lines": 1348041
@@ -485944,10 +485944,21 @@
   }
  },
  "git": {
-  "sha": "63a01673e4ff3b9e5069197f39fd9a00e61c2af9",
+  "sha": "c75312b30c3c6166edd9eda2bc0a867cec0dc320",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c75312b3",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(crm): pedido formal ao Singu (CT-111/CT-112) e reconciliação dos 2 cards (#3955)",
+    "files": [
+     "docs/crm-integration/PEDIDO-SINGU-CT-111-112.md",
+     "docs/pendencias/documentos-pedido-ao-singu-dados-filtros-a-rea-p-ct111.md",
+     "docs/pendencias/documentos-pedido-ao-singu-dados-filtros-a-rea-p-ct112.md"
+    ]
+   },
    {
     "sha": "63a01673",
     "date": "2026-12-18",
@@ -486293,16 +486304,6 @@
      "supabase/migrations/20261219160200_pode_fechar_sinais.sql",
      "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
     ]
-   },
-   {
-    "sha": "16a818c8",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(motor-tarefas): instala e agenda o motor de tarefas no banco (#4175)",
-    "files": [
-     "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
-     "tests/contracts/admin-cron-jobs-rpc.contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -486313,6 +486314,18 @@
    [
     "ESTADO.md",
     2
+   ],
+   [
+    "docs/crm-integration/PEDIDO-SINGU-CT-111-112.md",
+    1
+   ],
+   [
+    "docs/pendencias/documentos-pedido-ao-singu-dados-filtros-a-rea-p-ct111.md",
+    1
+   ],
+   [
+    "docs/pendencias/documentos-pedido-ao-singu-dados-filtros-a-rea-p-ct112.md",
+    1
    ],
    [
     "docs/pendencias/avatar-foto-iniciais-esta-veis-ct052.md",
@@ -486372,18 +486385,6 @@
    ],
    [
     "docs/pendencias/preset-a-rfa-o-pipeline-vazio-criar-deal-e-place-e12.md",
-    1
-   ],
-   [
-    "src/components/keyboard/CommandPaletteHost.tsx",
-    1
-   ],
-   [
-    "docs/pendencias/presena-a-real-f73.md",
-    1
-   ],
-   [
-    "docs/pendencias/presena-a-real-tc66.md",
     1
    ]
   ]
