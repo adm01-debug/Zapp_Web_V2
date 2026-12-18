@@ -188,8 +188,8 @@ describe('QueuesView — dispensa de alerta persistida (FILA-PER)', () => {
       severity: 'warning',
       metric_value: 8,
       threshold_value: 10,
-      // O autor da dispensa é o usuário logado; a coluna é NOT NULL e a RLS confere o mesmo id.
-      profile_id: 'profile-1',
+      // `profile_id` nao vai no insert: a coluna e DEFAULT current_profile_id() e a RLS confere
+      // o mesmo vinculo no servidor (migration 20261213150000).
     });
     await waitFor(() => {
       expect(screen.queryByText('8 contatos aguardando atendimento')).not.toBeInTheDocument();

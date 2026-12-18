@@ -3,23 +3,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { queryKeys } from './queryKeys';
 import { toast } from '@/hooks/ui/use-toast';
 
-/**
- * Recusa das RPCs de departamento em portugues. A RPC devolve `{ ok: false, error }`
- * com o codigo cru; o toast nunca mostra o codigo ao usuario.
- */
-const MENSAGENS_DEPARTAMENTO: Record<string, string> = {
-  not_authorized: 'Só admin ou supervisor pode alterar o departamento.',
-  member_not_in_department: 'Essa pessoa não está neste departamento.',
-  invite_not_found: 'Esse convite já não existe.',
-  profile_not_found: 'Perfil não encontrada.',
-  cannot_remove_self: 'Você não pode tirar a si mesmo do departamento.',
-};
-
-export function mensagemDoDepartamento(codigo: string | null | undefined): string {
-  if (!codigo) return 'Não foi possível concluir. Tente de novo.';
-  return MENSAGENS_DEPARTAMENTO[codigo] ?? 'Não foi possível concluir. Tente de novo.';
-}
-
 export interface DepartmentProfile {
   id: string;
   name: string;
@@ -290,9 +273,6 @@ export function useAddDepartmentMember(departmentId: string) {
       const result = (data ?? null) as { ok?: boolean; error?: string } | null;
       if (!result?.ok) throw new Error(result?.error ?? 'add_department_member_failed');
     },
-    onError: (e: Error) => {
-      toast({ title: mensagemDoDepartamento(e.message), variant: 'destructive' });
-    },
     onError: avisarFalha,
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.departments.members() });
@@ -313,9 +293,6 @@ export function useRemoveDepartmentMember(departmentId: string) {
       if (error) throw error;
       const result = (data ?? null) as { ok?: boolean; error?: string } | null;
       if (!result?.ok) throw new Error(result?.error ?? 'remove_department_member_failed');
-    },
-    onError: (e: Error) => {
-      toast({ title: mensagemDoDepartamento(e.message), variant: 'destructive' });
     },
     onError: avisarFalha,
     onSuccess: () => {

@@ -13640,13 +13640,6 @@ export type Database = {
         Args: { p_profile_id: string; p_xp: number }
         Returns: Json
       }
-      add_department_member: {
-        Args: {
-          p_department_id: string
-          p_profile_id: string
-        }
-        Returns: Json
-      }
       add_contact_tag: {
         Args: { p_contact_id: string; p_tag: string }
         Returns: string[]
@@ -15230,10 +15223,6 @@ export type Database = {
           weekly_target: number
         }[]
       }
-      grant_department_manager: {
-        Args: { p_department_id: string; p_profile_id: string }
-        Returns: Json
-      }
       grant_agent_achievement: {
         Args: {
           p_description: string
@@ -15341,14 +15330,6 @@ export type Database = {
       }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       is_admin_or_supervisor: { Args: { _user_id: string }; Returns: boolean }
-      is_department_manager: {
-        Args: { _department_id: string; _user_id: string }
-        Returns: boolean
-      }
-      is_department_manager_or_admin: {
-        Args: { _department_id: string; _user_id: string }
-        Returns: boolean
-      }
       is_contact_visible_to_user: {
         Args: { _contact_id: string; _user_id: string }
         Returns: boolean
@@ -15866,10 +15847,6 @@ export type Database = {
         }[]
       }
       reap_ai_jobs: { Args: never; Returns: number }
-      revoke_department_manager: {
-        Args: { p_department_id: string; p_profile_id: string }
-        Returns: Json
-      }
       reassign_absent_agents: {
         Args: { inactive_minutes?: number }
         Returns: number
@@ -16131,10 +16108,6 @@ export type Database = {
         Args: { p_message_id: string; p_note?: string; p_reason: string }
         Returns: string
       }
-      remove_department_member: {
-        Args: { p_department_id: string; p_profile_id: string }
-        Returns: Json
-      }
       request_department_access: {
         Args: { p_department_id: string }
         Returns: Json
@@ -16235,12 +16208,6 @@ export type Database = {
       }
       return_conversation_to_queue: {
         Args: { p_contact_id: string; p_reason?: string }
-        Returns: Json
-      }
-      revoke_department_invite: {
-        Args: {
-          p_invite_id: string
-        }
         Returns: Json
       }
       revoke_auth_sessions: {
@@ -17489,73 +17456,5 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {
-      ai_provider_type: [
-        "lovable_ai",
-        "openai_compatible",
-        "google_gemini",
-        "custom_webhook",
-        "custom_agent",
-      ],
-      app_role: ["admin", "supervisor", "agent"],
-      channel_type: [
-        "whatsapp",
-        "instagram",
-        "telegram",
-        "messenger",
-        "webchat",
-        "email",
-      ],
-      multiplix_block_type: ["text", "voice_ai", "audio_recorded", "file"],
-      multiplix_dispatch_status: [
-        "draft",
-        "scheduled",
-        "sending",
-        "paused",
-        "completed",
-        "completed_with_failures",
-        "failed",
-        "cancelled",
-      ],
-      multiplix_eligibility: [
-        "eligible",
-        "no_destination",
-        "suppressed",
-        "out_of_scope",
-        "media_pending",
-        "connection_unavailable",
-        "requires_template",
-      ],
-      multiplix_item_status: [
-        "pending",
-        "sending",
-        "sent",
-        "delivered",
-        "read",
-        "failed",
-        "failed_transient",
-        "skipped",
-        "cancelled",
-        "outcome_unknown",
-      ],
-      multiplix_recipient_status: [
-        "pending",
-        "sending",
-        "sent",
-        "delivered",
-        "read",
-        "failed",
-        "skipped",
-        "cancelled",
-        "outcome_unknown",
-      ],
-      service_account_type: [
-        "google_sheets",
-        "google_docs",
-        "google_calendar",
-        "google_drive",
-        "dropbox",
-      ],
-    },
   },
 } as const

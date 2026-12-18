@@ -4,7 +4,7 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "88c54b86f43fac016b2d38b67f7f8d62bb7e35942cdaba7a9d9f9f744745e3ed"
+    "sha256": "0cd9a6a72d58cf02546946e280f07b5a6cea305e763607df9f16861f6f2b57a8"
   },
   "summary": {
     "function_count": 108,
@@ -256,8 +256,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-media.ts",
-      "bytes": 15595,
-      "sha256": "39f23851158e151b09ada986096e52181ed35be4398dc95c44191e2b7ed9ad84"
+      "bytes": 15990,
+      "sha256": "617e48dc8f689088bb88e3e87c960973572a7a7132e8b0430438c3462dc51953"
     },
     {
       "path": "supabase/functions/_shared/evolution-send.ts",
@@ -271,8 +271,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-sync-actions.ts",
-      "bytes": 18569,
-      "sha256": "e11889f42ac75429e6ab4cacd2a0186f688fbb10750592ccc749571f7de85074"
+      "bytes": 18466,
+      "sha256": "2d659a0e33de829597953df6f7051fa85f3eaa439d1a743b6f7e77294987614d"
     },
     {
       "path": "supabase/functions/_shared/evolution-types.ts",
@@ -861,8 +861,8 @@
     },
     {
       "path": "supabase/functions/evolution-sync/index.ts",
-      "bytes": 7223,
-      "sha256": "ef136f19a4cb8bdff377c70ad7d511ad31334e6f77d734f207f105b955652489"
+      "bytes": 7143,
+      "sha256": "4bf7b2da1ccb52d00aaf2671e82d9ac1e33a1c1a7991c0408490bfda2c66a6cb"
     },
     {
       "path": "supabase/functions/evolution-webhook/index.ts",
@@ -956,8 +956,8 @@
     },
     {
       "path": "supabase/functions/migrate-media-storage/index.ts",
-      "bytes": 15084,
-      "sha256": "afcaacc9f7e1ca74a85eb4516dc32e65335028d0deed7dc16ee391d8b6a0f349"
+      "bytes": 15053,
+      "sha256": "5a8ffded562140d36e7f82cc6ce0d125642043073d869df8693fdfb1ee6a17e5"
     },
     {
       "path": "supabase/functions/multiplix-audience/index.ts",
@@ -1021,13 +1021,13 @@
     },
     {
       "path": "supabase/functions/recover-corrupted-audios/index.ts",
-      "bytes": 11005,
-      "sha256": "88a6b304e4776296c08216f8c616358c81f2b5c99e029fdde9eb1427c88076c9"
+      "bytes": 11084,
+      "sha256": "a4eb932757df466aeaea94a9821ecef9e93b33066b7e5c92c5106f532a9dba2d"
     },
     {
       "path": "supabase/functions/recover-message-media/index.ts",
-      "bytes": 14986,
-      "sha256": "4d840b969e2fa4be812c826be3a62733c8093f9544a34c597036deff080887ac"
+      "bytes": 14480,
+      "sha256": "b06fa4267155e74e0adb8e4f71ac320a77e699baaf815c24a7f3cfa94aa729a7"
     },
     {
       "path": "supabase/functions/revoke-auth-sessions/index.ts",
@@ -1914,7 +1914,7 @@
       "name": "chatbot-engine",
       "entrypoint": "supabase/functions/chatbot-engine/index.ts",
       "verify_jwt": false,
-      "source_sha256": "84af16c20b8e0780a59e3d0debd6e72bd8e6cec30d71aec7c1858f08069fbcb0",
+      "source_sha256": "43e72c97d35acaa7ccd146d251443a7941d78877a4f557580347676bb4291516",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -2461,7 +2461,7 @@
       "name": "evolution-api",
       "entrypoint": "supabase/functions/evolution-api/index.ts",
       "verify_jwt": true,
-      "source_sha256": "494decc56ad1a5c3d36c145fed03d2fa7243039770d3145bdbd032c4fbab5de9",
+      "source_sha256": "459100398fbadd1e90fc25edd227cbeb7efe9cdffafb8f19d0ceeea6f5b1a37c",
       "source_files": [
         "supabase/functions/_shared/connection-audit.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -2493,7 +2493,7 @@
       "name": "evolution-sync",
       "entrypoint": "supabase/functions/evolution-sync/index.ts",
       "verify_jwt": true,
-      "source_sha256": "1f1764a5b575833821efb668e0797874c08eeb40a46b7d34c32a553cdf57d326",
+      "source_sha256": "13483331674104b806dc15e202b85939f6c4ada0fbee7b3c97132a5013511f55",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/evolution-go-routes.ts",
@@ -2513,7 +2513,7 @@
       "name": "evolution-webhook",
       "entrypoint": "supabase/functions/evolution-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "2182d4cb92a534a4230038cdcf3d51e5c3c9e2b20da889dbe397a347e86b623b",
+      "source_sha256": "c82198cd2edb6109d5d09ca58457da41045b8a9b977f0a4eeb0d994b77e4d1e6",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -2881,7 +2881,7 @@
       "name": "migrate-media-storage",
       "entrypoint": "supabase/functions/migrate-media-storage/index.ts",
       "verify_jwt": true,
-      "source_sha256": "a1b5eafc22b5490a087dc29fcbd492c44c56c0815f452da5be385793f693da8b",
+      "source_sha256": "e15bcd3b1de6ab241deb9703dbfe46fc7243c874dc1e8cde9b764ff0abed3506",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/evolution-go-routes.ts",
@@ -3046,7 +3046,7 @@
       "name": "recover-corrupted-audios",
       "entrypoint": "supabase/functions/recover-corrupted-audios/index.ts",
       "verify_jwt": true,
-      "source_sha256": "27f1a48fb51d99e4434cf3ccc885fc98ac6d11772ed796e8b1229694dfe9215a",
+      "source_sha256": "0c517b712b58055aad6cf5dae26bf284956fb2e4b6749cee3b3ac293da1e3e96",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/evolution-go-routes.ts",
@@ -3064,7 +3064,7 @@
       "name": "recover-message-media",
       "entrypoint": "supabase/functions/recover-message-media/index.ts",
       "verify_jwt": true,
-      "source_sha256": "53a16e521b606fcf30db69fcecfe13226401718c5e071ab862282235c941465a",
+      "source_sha256": "cd610c55e9ede8a5a41406ac786d6e4efe1e262614558aee44f561e2bab3514b",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/evolution-go-routes.ts",
@@ -3603,5 +3603,5 @@
       ]
     }
   ],
-  "manifest_sha256": "0e8adec9bc1ca92bb85387f9ca366502879cd3edddbe0b9d5ce6b1391f04a99f"
+  "manifest_sha256": "791e57b159a20f942ee25ec5008c6e9ffd550cbb7d789b4ac20ace0299b72088"
 }
