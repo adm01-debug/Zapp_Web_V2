@@ -17,6 +17,7 @@ export type ContactRow = Omit<
   presence_status?: string | null;
   presence_updated_at?: string | null;
   last_seen_at?: string | null;
+  zapp_ultimo_sinal_em?: string | null;
 };
 export type ContactInsert = Database['public']['Tables']['contacts']['Insert'];
 export type ContactUpdate = Database['public']['Tables']['contacts']['Update'];

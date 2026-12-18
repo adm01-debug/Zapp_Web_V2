@@ -1,6 +1,6 @@
 # RES-LIMPEZA — Componentes sem uso
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (triagem exaustiva em 13/12/2026; remocao fisica preservada por regra de nao-exclusao)
 - **Prioridade**: P3
 - **Anexo**: 02 · **Seção**: 3.8 Resíduos/débitos do Dashboard e auditoria A11Y
 
@@ -38,3 +38,20 @@ Nenhuma registrada.
 
 - Remover órfãos
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Triagem exaustiva dos orfaos (13/12/2026)
+
+Varredura de specifiers (`from '...'` / `import('...')`) em `src/` e `supabase/functions`: 19 arquivos sem import, dos quais 9 realmente sem nenhuma referencia por basename.
+
+| Arquivo | Situacao real | Decisao |
+|---|---|---|
+| `src/components/inbox/chat/dialogKeys.ts` | Fonte unica de `DialogKey`/`DialogState`/`ActiveTool` que tres arquivos re-declaravam em paralelo | **LIGADO**: `ChatDialogs.tsx`, `ChatPanel.tsx` e `ChatPanelHeader.tsx` passaram a importar os tipos |
+| `src/components/dashboard/DraggableWidgetContainer.tsx` | Redundante: `WidgetConfigSheet.tsx:66` ja faz drag (`onReorder(result.source.index, ...)`), `:154-174` setas e tamanho, e `DashboardView.tsx:47,216-223` monta o sheet com todos os handlers de `useDashboardWidgets` | OBSOLETO, mesma funcao ja entregue por outra peca |
+| `src/components/dashboard/MetricComponents.tsx` | Barrel de re-export de `dashboard/metrics/` (o proprio cabecalho declara isso); consumidores importam o diretorio modular direto | Manter: shim de compatibilidade, nao orfao de feature |
+| `src/components/inbox/AIToolsPopover.tsx` | Popover com abas ObjectionDetector/UniversityHelp; a mesma entrega existe no menu de `ChatPanelHeader.tsx:302` (`activeTool` `objections`/`university`) | OBSOLETO: canal de UI superado |
+| `src/hooks/team-chat/useTeamPresence.ts` | Presence por canal Supabase; a presenca real vem de `agent_presence` via `useAgentPresenceMap` + `teamPresence.ts` (`TeamMemberDetails.tsx:48,86`) | OBSOLETO: duas fontes de verdade seriam regressao |
+| `src/hooks/team-chat/useTeamMessageSearch.ts` | Consumido por `useTeamChatPanel.ts:323` via caminho relativo (confirmado na varredura por basename) | Em uso, nao orfao |
+| `src/components/effects/ScrollEffects.tsx`, `src/components/effects/ParallaxContainer.tsx` | Efeitos visuais nunca adotados por nenhuma tela | Sem feature dependente; preservados |
+| `src/vendor/promo-tarefas/components/tasks/list/taskRowCells.tsx` | Celulas do vendor `promo-tarefas` | Preservado (codigo vendorizado) |
+
+Nenhum arquivo foi apagado: a regra do projeto e nao excluir trabalho de outro agente sem certeza byte-a-byte, e arquivo com 0 imports nao gera custo de runtime.
