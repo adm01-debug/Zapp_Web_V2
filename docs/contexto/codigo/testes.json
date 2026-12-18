@@ -6127,11 +6127,11 @@
   {
    "arquivo": "src/components/contacts/__tests__/FilterPresets.test.tsx",
    "tipo": "unit",
-   "linhas": 65,
+   "linhas": 157,
    "testa": [
     "src/components/contacts/FilterPresets.tsx"
    ],
-   "casos": 4
+   "casos": 10
   },
   {
    "arquivo": "src/components/contacts/__tests__/resolveMergeContacts.test.tsx",

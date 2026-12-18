@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(contatos): renomear, atualizar e padrão nos filtros salvos (CT-018) (#3859)",
    "feat(design): dicas uniformes e legenda do ponto azul (Z03) (#3855)",
    "docs(ledger): registra aplicação em produção das 7 migrations do drift (#3839)",
    "chore(deps): ignora bump de @radix-ui/react-dialog no lote semanal (#3832)",
-   "feat: reusa CATEGORY_META na aba Notas Z02 (#4238)",
-   "docs(tc79): confere RPC e tabela de mencoes em producao (#4227)"
+   "feat: reusa CATEGORY_META na aba Notas Z02 (#4238)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

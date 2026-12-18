@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "57bb130b1270452bf68fb32023b7ca6f6c799262",
+  "commit": "e2dcb67abbc79415a748e53629157eeeb01e17a1",
   "branch": "main",
-  "data_commit": "2026-12-18T00:55:17Z",
+  "data_commit": "2026-12-18T01:33:59Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e2dcb67a",
+    "data": "2026-12-18",
+    "assunto": "feat(contatos): renomear, atualizar e padrão nos filtros salvos (CT-018) (#3859)"
+   },
    {
     "sha": "57bb130b",
     "data": "2026-12-18",
@@ -126,11 +131,6 @@
     "sha": "8362b7af",
     "data": "2026-12-15",
     "assunto": "feat(copilot): liga script de 1ª resposta e follow-up do RADAR (CV-094/095/096) (#3962)"
-   },
-   {
-    "sha": "1aa70b97",
-    "data": "2026-12-15",
-    "assunto": "feat(integracoes): emite cliente.respondeu v1 a cada resposta de cliente (#4115)"
    }
   ],
   "arquivos_mudados_7d": 1105,
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 161
+    "mudancas": 163
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15524,
   "arquivos_codigo": 5663,
-  "linhas_codigo": 1039824,
+  "linhas_codigo": 1040034,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2504,
-   "linhas": 422519
+   "linhas": 422729
   },
   "src/config": {
    "arquivos": 3,

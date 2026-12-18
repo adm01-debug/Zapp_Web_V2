@@ -1582,7 +1582,7 @@
    "modulo": "components/contacts",
    "arquivos": 61,
    "testes": 70,
-   "linhas": 11386,
+   "linhas": 11504,
    "itens_menu": [
     "Contatos"
    ],
