@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7465dd9fa0f96f450c43fd5673984f7aa2194c3b",
+  "sha": "db7869c1e7622aa12960bfb51035d1057d0d1098",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 14:54 UTC",
-  "files_total": 15389,
-  "code_files": 8851,
-  "code_lines": 1347819
+  "generated_at": "2026-12-18 15:55 UTC",
+  "files_total": 15390,
+  "code_files": 8852,
+  "code_lines": 1347982
  },
  "version": "1.3.2",
- "facts_hash": "f6becc074966f3ed",
+ "facts_hash": "6422b0fc54ecf9dd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3200,
-   ".tsx": 2716,
+   ".tsx": 2717,
    ".ts": 2293,
    ".mjs": 515,
    ".py": 125,
@@ -88533,7 +88533,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2510,
+  "components_count": 2511,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -92355,8 +92355,8 @@
   },
   {
    "module": "src/components",
-   "files": 2508,
-   "lines": 423314,
+   "files": 2509,
+   "lines": 423477,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -115640,6 +115640,10 @@
    {
     "file": "src/components/calls/CallDialog.tsx",
     "text": "permissão de microfone à página (comportamento do navegador, não bug): nesse"
+   },
+   {
+    "file": "src/components/calls/CallDialog.tsx",
+    "text": "T75: mesma regra do `ActiveCallPanel` -- o botao responde ao toque com 0,98 e,"
    },
    {
     "file": "src/components/calls/CallDialog.tsx",
@@ -169788,6 +169792,18 @@
     "name": "encerrar a chamada fecha o seletor (a próxima abertura não traz a lista antiga)"
    },
    {
+    "file": "src/components/calls/__tests__/CallDialog.test.tsx",
+    "name": "CallDialog ? T75: gesto de toque sob reduced-motion"
+   },
+   {
+    "file": "src/components/calls/__tests__/CallDialog.test.tsx",
+    "name": "com movimento, encerrar responde ao toque com 0,9"
+   },
+   {
+    "file": "src/components/calls/__tests__/CallDialog.test.tsx",
+    "name": "com movimento reduzido, nenhum botao de acao reage ao toque"
+   },
+   {
     "file": "src/components/calls/__tests__/CallHistoryCard.test.tsx",
     "name": "CallHistoryCard (T43)"
    },
@@ -170806,6 +170822,30 @@
    {
     "file": "src/components/calls/__tests__/telefoniaContraste.test.tsx",
     "name": "IncomingCallAlert: voz pinta bg-success e vídeo pinta bg-info, ambos com text-primary-foreground"
+   },
+   {
+    "file": "src/components/calls/__tests__/telefoniaMotion.secundarios.test.tsx",
+    "name": "T75 ? Keypad responde ao toque so quando ha movimento"
+   },
+   {
+    "file": "src/components/calls/__tests__/telefoniaMotion.secundarios.test.tsx",
+    "name": "com movimento, cada tecla tem whileTap de 0,92"
+   },
+   {
+    "file": "src/components/calls/__tests__/telefoniaMotion.secundarios.test.tsx",
+    "name": "com movimento reduzido, nenhuma tecla reage ao toque"
+   },
+   {
+    "file": "src/components/calls/__tests__/telefoniaMotion.secundarios.test.tsx",
+    "name": "T75 ? bloco da chamada do DialPad: 120 ms e entrada"
+   },
+   {
+    "file": "src/components/calls/__tests__/telefoniaMotion.secundarios.test.tsx",
+    "name": "a chamada ativa entra em 0,12 s"
+   },
+   {
+    "file": "src/components/calls/__tests__/telefoniaMotion.secundarios.test.tsx",
+    "name": "com movimento reduzido o bloco nasce no lugar, com transicao de duracao 0"
    },
    {
     "file": "src/components/calls/__tests__/telefoniaMotion.test.tsx",
@@ -354309,7 +354349,7 @@
   },
   "src/components/calls/CallDialog.tsx": {
    "path": "src/components/calls/CallDialog.tsx",
-   "lines": 467,
+   "lines": 473,
    "exports": [
     "function CallDialog"
    ],
@@ -354400,6 +354440,7 @@
    ],
    "rule_comments": [
     "permissão de microfone à página (comportamento do navegador, não bug): nesse",
+    "T75: mesma regra do `ActiveCallPanel` -- o botao responde ao toque com 0,98 e,",
     "demorar (o navegador pergunta a permissão) e um clique sem resposta na",
     "O navegador recusou (saída desconectada, sem permissão): o motivo fica na"
    ]
@@ -354537,7 +354578,7 @@
   },
   "src/components/calls/DialPad.tsx": {
    "path": "src/components/calls/DialPad.tsx",
-   "lines": 234,
+   "lines": 238,
    "exports": [
     "function DialPad"
    ],
@@ -354547,7 +354588,7 @@
   },
   "src/components/calls/IncomingCallAlert.tsx": {
    "path": "src/components/calls/IncomingCallAlert.tsx",
-   "lines": 323,
+   "lines": 326,
    "exports": [
     "const RING_GAIN_CAP",
     "const IncomingCallAlert"
@@ -354588,7 +354629,7 @@
   },
   "src/components/calls/Keypad.tsx": {
    "path": "src/components/calls/Keypad.tsx",
-   "lines": 90,
+   "lines": 93,
    "exports": [
     "function Keypad"
    ]
@@ -354853,7 +354894,7 @@
   },
   "src/components/calls/__tests__/CallDialog.test.tsx": {
    "path": "src/components/calls/__tests__/CallDialog.test.tsx",
-   "lines": 531,
+   "lines": 563,
    "is_test": true,
    "tables": [
     {
@@ -354889,7 +354930,10 @@
     "sem nenhuma saída de áudio o painel avisa o vazio — e vazio não é erro",
     "escolher a saída troca o sink do áudio remoto e só marca depois de confirmar",
     "quando o navegador recusa a troca, o motivo aparece e a saída NÃO muda",
-    "encerrar a chamada fecha o seletor (a próxima abertura não traz a lista antiga)"
+    "encerrar a chamada fecha o seletor (a próxima abertura não traz a lista antiga)",
+    "CallDialog ? T75: gesto de toque sob reduced-motion",
+    "com movimento, encerrar responde ao toque com 0,9",
+    "com movimento reduzido, nenhum botao de acao reage ao toque"
    ]
   },
   "src/components/calls/__tests__/CallHistoryCard.test.tsx": {
@@ -355446,6 +355490,19 @@
     "CallDirectionCell: o ícone usa text-info (recebida) e text-primary (realizada)",
     "selos do histórico (TelefoniaView.getStatusBadge): default / secondary / destructive",
     "IncomingCallAlert: voz pinta bg-success e vídeo pinta bg-info, ambos com text-primary-foreground"
+   ]
+  },
+  "src/components/calls/__tests__/telefoniaMotion.secundarios.test.tsx": {
+   "path": "src/components/calls/__tests__/telefoniaMotion.secundarios.test.tsx",
+   "lines": 115,
+   "is_test": true,
+   "tests": [
+    "T75 ? Keypad responde ao toque so quando ha movimento",
+    "com movimento, cada tecla tem whileTap de 0,92",
+    "com movimento reduzido, nenhuma tecla reage ao toque",
+    "T75 ? bloco da chamada do DialPad: 120 ms e entrada",
+    "a chamada ativa entra em 0,12 s",
+    "com movimento reduzido o bloco nasce no lugar, com transicao de duracao 0"
    ]
   },
   "src/components/calls/__tests__/telefoniaMotion.test.tsx": {
@@ -485869,10 +485926,25 @@
   }
  },
  "git": {
-  "sha": "7465dd9fa0f96f450c43fd5673984f7aa2194c3b",
+  "sha": "db7869c1e7622aa12960bfb51035d1057d0d1098",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "db7869c1",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): T75 reduced-motion nos 4 componentes restantes da Telefonia (#3940)",
+    "files": [
+     "docs/pendencias/motion-sob-reduced-motion-t75.md",
+     "src/components/calls/CallDialog.tsx",
+     "src/components/calls/DialPad.tsx",
+     "src/components/calls/IncomingCallAlert.tsx",
+     "src/components/calls/Keypad.tsx",
+     "src/components/calls/__tests__/CallDialog.test.tsx",
+     "src/components/calls/__tests__/telefoniaMotion.secundarios.test.tsx"
+    ]
+   },
    {
     "sha": "7465dd9f",
     "date": "2026-12-18",
@@ -486216,15 +486288,6 @@
     "files": [
      "docs/pendencias/ca-digo-morto-de-ui-c16.md"
     ]
-   },
-   {
-    "sha": "1179e43a",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "test(telefonia): prova o escopo do histórico de chamadas (T43/T45) em vez de it.todo (#3979)",
-    "files": [
-     "src/components/calls/__tests__/calls-access.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -486239,6 +486302,34 @@
    [
     "docs/pendencias/_ordem.md",
     2
+   ],
+   [
+    "docs/pendencias/motion-sob-reduced-motion-t75.md",
+    1
+   ],
+   [
+    "src/components/calls/CallDialog.tsx",
+    1
+   ],
+   [
+    "src/components/calls/DialPad.tsx",
+    1
+   ],
+   [
+    "src/components/calls/IncomingCallAlert.tsx",
+    1
+   ],
+   [
+    "src/components/calls/Keypad.tsx",
+    1
+   ],
+   [
+    "src/components/calls/__tests__/CallDialog.test.tsx",
+    1
+   ],
+   [
+    "src/components/calls/__tests__/telefoniaMotion.secundarios.test.tsx",
+    1
    ],
    [
     "docs/pendencias/_orfaos-veredictos.md",
@@ -486278,34 +486369,6 @@
    ],
    [
     "docs/pendencias/componentes-sem-uso-reslimpeza.md",
-    1
-   ],
-   [
-    "src/components/inbox/ChatPanel.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/ChatDialogs.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/ChatPanelHeader.tsx",
-    1
-   ],
-   [
-    "scripts/ci/README.md",
-    1
-   ],
-   [
-    "scripts/ci/required-checks-coerencia.unit.mjs",
-    1
-   ],
-   [
-    "docs/pendencias/internacionalizaa-a-o-pt-en-es-l16.md",
-    1
-   ],
-   [
-    "src/components/settings/LanguageSelector.tsx",
     1
    ]
   ]

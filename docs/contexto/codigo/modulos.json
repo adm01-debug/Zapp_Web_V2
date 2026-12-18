@@ -954,8 +954,8 @@
   {
    "modulo": "components/calls",
    "arquivos": 32,
-   "testes": 36,
-   "linhas": 3626,
+   "testes": 37,
+   "linhas": 3642,
    "itens_menu": [
     "Telefonia"
    ],

@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2355)",
+   "co-localizado (__tests__) (2356)",
    "outro (268)",
    "co-localizado (*.test) (233)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y): T75 reduced-motion nos 4 componentes restantes da Telefonia (#3940)",
    "feat(paleta): placeholder com exemplos reais e veredicto dos orfaos do ledger (E12) (#3937)",
    "feat(team-chat): presença real também na lista de conversas (F73/TC-66) (#3936)",
    "refactor(inbox): dialogKeys vira fonte unica dos tipos de dialogo do chat (#3930)",
-   "chore(ci): guard de coerencia entre checks obrigatorios e workflows (#3926)",
-   "feat(i18n): idioma escolhido sobrevive ao reload e espanhol completo (L-16) (#3917)"
+   "chore(ci): guard de coerencia entre checks obrigatorios e workflows (#3926)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

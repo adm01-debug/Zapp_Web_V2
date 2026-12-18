@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7465dd9fa0f96f450c43fd5673984f7aa2194c3b",
+  "commit": "db7869c1e7622aa12960bfb51035d1057d0d1098",
   "branch": "main",
-  "data_commit": "2026-12-18T14:52:32Z",
+  "data_commit": "2026-12-18T15:53:48Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "db7869c1",
+    "data": "2026-12-18",
+    "assunto": "fix(a11y): T75 reduced-motion nos 4 componentes restantes da Telefonia (#3940)"
+   },
    {
     "sha": "7465dd9f",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "f9b809f0",
     "data": "2026-12-17",
     "assunto": "feat(multiplix): hook testavel do autosave do rascunho com 9 casos (F78) (#4118)"
-   },
-   {
-    "sha": "f881ea3d",
-    "data": "2026-12-16",
-    "assunto": "feat(zapp): publica o sinal de fechamento na malha de eventos (#4179)"
    }
   ],
-  "arquivos_mudados_7d": 1072,
+  "arquivos_mudados_7d": 1074,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15540,
-  "arquivos_codigo": 5678,
-  "linhas_codigo": 1042106,
+  "arquivos_total": 15541,
+  "arquivos_codigo": 5679,
+  "linhas_codigo": 1042269,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 276,
   "migrations": 1289,
   "cron_jobs": 56,
-  "testes": 3131,
+  "testes": 3132,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4034
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2508,
-   "linhas": 423314
+   "arquivos": 2509,
+   "linhas": 423477
   },
   "src/config": {
    "arquivos": 3,

@@ -1164,10 +1164,11 @@
     "CallDialog"
    ],
    "export_default": null,
-   "linhas": 467,
+   "linhas": 473,
    "dominio": "components/calls",
    "hooks_locais": [
-    "useCallSession"
+    "useCallSession",
+    "useReducedMotion"
    ],
    "tabelas": [],
    "edges": [],
@@ -1371,9 +1372,11 @@
     "DialPad"
    ],
    "export_default": null,
-   "linhas": 234,
+   "linhas": 238,
    "dominio": "components/calls",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useReducedMotion"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 0,
@@ -1386,7 +1389,7 @@
     "RING_GAIN_CAP"
    ],
    "export_default": null,
-   "linhas": 323,
+   "linhas": 326,
    "dominio": "components/calls",
    "hooks_locais": [
     "useAcoesDoAlerta",
@@ -1395,6 +1398,7 @@
     "useFotoDoContato",
     "useIncomingCallListener",
     "useNotificationSettings",
+    "useReducedMotion",
     "useTerminoRemoto"
    ],
    "tabelas": [],
@@ -1408,9 +1412,11 @@
     "Keypad"
    ],
    "export_default": null,
-   "linhas": 90,
+   "linhas": 93,
    "dominio": "components/calls",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useReducedMotion"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 3,
