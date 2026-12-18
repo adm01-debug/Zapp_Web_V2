@@ -1,6 +1,7 @@
 # X128 — Editor único no wizard (abas, 4096)
 
-- **Estado**: ENTREGUE (12/12/2026) — recorte de abas substituído por desenho equivalente (cards de fonte + limite de 4096)
+- **Estado**: PARCIAL
+- **Em andamento**: PR #3899 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 
@@ -49,3 +50,8 @@ X087
 <!-- origem 3844 --> - **Falta**: Abas/variáveis do mock
 <!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 <!-- origem 3970 --> - **Em andamento**: PR #3899 (trata deste item; conferir o estado antes de refazer)
+<!-- origem 3963 --> - **Estado**: PARCIAL
+<!-- origem 3963 --> - **Planejado**: Abas por tipo de mídia
+<!-- origem 3963 --> - **Existe hoje** (evidência da auditoria): Limite 4096 (TalkXCampaignWizard.tsx:473)
+<!-- origem 3963 --> - **Falta**: Abas/variáveis do mock
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).

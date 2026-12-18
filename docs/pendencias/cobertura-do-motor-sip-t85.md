@@ -58,5 +58,5 @@ SL-111
    telefonia). Card permanece PARCIAL por esse item, com motivo registrado.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 4080 --> ## Conferencia de 13/12/2026
-<!-- origem 4080 --> Dos dois `it.todo`, um virou teste real na PR #3979: o escopo do historico de chamadas (T43/T45) agora prova que o cliente repassa `p_scope` cru e que a RPC `search_my_calls` rebaixa `all` para `mine` quando o usuario nao e admin/supervisor (`supabase/migrations/20260926800000_calls_telefonia_v2.sql:169-171`). Continua aberto o outro todo: `espera, transferencia e conferencia de chamada`.
+<!-- origem 3973 --> ## Conferencia de 13/12/2026
+<!-- origem 3973 --> Dos dois `it.todo`, um virou teste real na PR #3979: o escopo do historico de chamadas (T43/T45) agora prova que o cliente repassa `p_scope` cru e que a RPC `search_my_calls` rebaixa `all` para `mine` quando o usuario nao e admin/supervisor (`supabase/migrations/20260926800000_calls_telefonia_v2.sql:169-171`). Continua aberto o outro todo: `espera, transferencia e conferencia de chamada`.
