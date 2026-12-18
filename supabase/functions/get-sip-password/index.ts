@@ -39,6 +39,38 @@ export interface GetSipPasswordDeps {
   /** Busca a credencial do atendente no Vault. 0 linhas = sem credencial (usa a linha compartilhada).
    *  Lança em erro da RPC. Padrão: client service_role + `get_voip_profile_credentials`. */
   credentialsFn?: (profileId: string) => Promise<SipCredential | null>;
+  /** SEC-05: registra em `audit_logs` que a credencial COMPARTILHADA saiu, e para quem. */
+  registrarEntregaCompartilhadaFn?: (userId: string, profileId: string) => Promise<void>;
+}
+
+/**
+ * SEC-05 — trilha da entrega da credencial COMPARTILHADA do tronco.
+ *
+ * Hoje `voip_profile_credentials` tem ZERO linhas: ninguém tem ramal próprio, e
+ * portanto TODOS os 11 perfis ativos caem nesta linha compartilhada. A PR #4195
+ * propunha recusar a senha a quem não é gestor — aplicar isso hoje tiraria a
+ * telefonia de 6 dos 11 usuários, que é regressão, não correção. Então o que
+ * entra agora é o que dá para fazer sem quebrar ninguém: a senha continua
+ * saindo, mas deixa de sair sem rastro.
+ *
+ * Melhor esforço de propósito: se a trilha falhar, a chamada telefônica NÃO é
+ * derrubada. Perder uma linha de log é ruim; tirar o telefone de quem está
+ * atendendo por causa de um soluço no `audit_logs` é pior — e este caminho hoje
+ * sempre responde 200, então falhar fechado seria um modo de falha novo.
+ */
+async function registrarEntregaCompartilhada(userId: string, profileId: string): Promise<void> {
+  // `audit_logs` bloqueia INSERT direto de `authenticated` (policy "Block direct
+  // audit log inserts"): a trilha vai com service_role, mesmo desenho do
+  // `elevenlabs-voice-design`.
+  const admin = createClient(requireEnv('SUPABASE_URL'), requireEnv('SUPABASE_SERVICE_ROLE_KEY'));
+  const { error } = await admin.from('audit_logs').insert({
+    user_id: userId,
+    action: 'sip_shared_credential_issued',
+    entity_type: 'voip',
+    entity_id: profileId,
+    details: { motivo: 'sem_ramal_proprio' },
+  });
+  if (error) throw new Error(error.message);
 }
 
 // Lê public.voip_profile_credentials pela RPC (a tabela não tem grant: só as RPCs SECURITY DEFINER a alcançam).
@@ -111,6 +143,17 @@ export async function handleGetSipPassword(req: Request, deps: GetSipPasswordDep
       log.done(503);
       return jsonResponse({ error: 'SIP não configurado', code: 'SIP_NOT_CONFIGURED' }, 503, req);
     }
+    // SEC-05: a credencial do tronco é compartilhada e sai para o navegador —
+    // registra quem levou, antes de responder.
+    try {
+      await (deps.registrarEntregaCompartilhadaFn ?? registrarEntregaCompartilhada)(userId, profile.id);
+    } catch (auditError) {
+      log.error('Falha ao registrar a entrega da credencial SIP compartilhada', {
+        profileId: profile.id,
+        error: auditError instanceof Error ? auditError.message : 'unknown',
+      });
+    }
+
     const { server, user, wsPort } = provisionamentoSip();
     log.done(200);
     return jsonResponse({ server, user, wsPort, password, profileId: profile.id }, 200, req);

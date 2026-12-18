@@ -851,8 +851,8 @@
     },
     {
       "path": "supabase/functions/get-sip-password/index.ts",
-      "bytes": 6533,
-      "sha256": "ce6838eff3ec3a84b78171005d22bb7ec37aba36feb3fb9d5ae5777314e279f5"
+      "bytes": 8711,
+      "sha256": "dae000ee0ef39a92b19b766ca9a815f2f6d3121acebd1a769ac4992f2fc9dfa0"
     },
     {
       "path": "supabase/functions/gmail-cron-sync/index.ts",
@@ -2535,7 +2535,7 @@
       "name": "get-sip-password",
       "entrypoint": "supabase/functions/get-sip-password/index.ts",
       "verify_jwt": true,
-      "source_sha256": "ca9434e5a58175722dff4211af2a58019683677ce9ad6ce2cafc25496c059f33",
+      "source_sha256": "60f8b3f771f5c85e2e39f7fa71ba4ea0b78f5bd612c2b0d4ad34162d28b9c879",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -3386,5 +3386,5 @@
       ]
     }
   ],
-  "manifest_sha256": "cd11ca31b754795d999397864b6f95b801cefa55814905471bb2e1a2137c4730"
+  "manifest_sha256": "549d257e035f9bc93b681b3e174c1e69a96fb08325fbb923d3bbc1d8956d7c22"
 }
