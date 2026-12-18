@@ -1,10 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-// Audit ZAPP-24: o bot?o "Exportar relat?rio em CSV" saiu -- nenhum relat?rio
-// sai do sistema (ordem "proibido exportar"). Este teste impede o bot?o de voltar
-// e garante que nada ? baixado ao abrir a tela.
+
+// L-03 — `getExportData()` era montado por `useReportsData` e nenhuma tela consumia:
+// o relatório não saía do app. Este teste prova que o botão existe, fica habilitado
+// com dados e dispara um download com conteúdo CSV.
 const h = vi.hoisted(() => {
   const state = { rows: [] as Record<string, unknown>[] };
   function makeQuery() {
@@ -21,12 +22,16 @@ const h = vi.hoisted(() => {
   }
   return { state, makeQuery };
 });
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: () => h.makeQuery() },
 }));
 vi.mock('@/hooks/crm/useAgents', () => ({ useAgents: () => ({ agents: [] }) }));
+
 import { AdvancedReportsView } from '../AdvancedReportsView';
+
 const hoje = new Date().toISOString();
+
 function renderView() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
@@ -35,24 +40,42 @@ function renderView() {
     </QueryClientProvider>,
   );
 }
-describe('AdvancedReportsView ? sem exporta??o (ZAPP-24)', () => {
+
+describe('AdvancedReportsView — exportar CSV (L-03)', () => {
+  let criados: Blob[] = [];
+
   beforeEach(() => {
+    criados = [];
     h.state.rows = [
       { id: 'm1', created_at: hoje, sender: 'agent', agent_id: null },
       { id: 'm2', created_at: hoje, sender: 'contact', agent_id: null },
     ];
-    URL.createObjectURL = vi.fn(() => 'blob:teste');
+    URL.createObjectURL = vi.fn((blob: Blob) => { criados.push(blob); return 'blob:teste'; });
     URL.revokeObjectURL = vi.fn();
+    HTMLAnchorElement.prototype.click = vi.fn();
   });
-  it('n?o tem bot?o de exportar CSV', async () => {
+
+  it('tem o botão e baixa um CSV com cabeçalho e contagem do dia', async () => {
     renderView();
-    expect(await screen.findByText(/Relat/i)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Exportar/i })).toBeNull();
-    expect(screen.queryByRole('button', { name: /CSV/i })).toBeNull();
+
+    const botao = await screen.findByRole('button', { name: /Exportar relatório em CSV/i });
+    await waitFor(() => expect(botao).toBeEnabled());
+
+    fireEvent.click(botao);
+
+    await waitFor(() => expect(criados.length).toBe(1));
+    // `Blob.text()` decodifica UTF-8 e descarta o BOM; confere os bytes crus.
+    const bytes = new Uint8Array(await criados[0].arrayBuffer());
+    expect([bytes[0], bytes[1], bytes[2]]).toEqual([0xef, 0xbb, 0xbf]);
+    const texto = new TextDecoder('utf-8', { ignoreBOM: true }).decode(bytes);
+    expect(texto).toContain('Data;Enviadas;Recebidas;Total');
+    expect(texto).toMatch(/;\d+;\d+;\d+/);
   });
-  it('n?o dispara download nenhum ao abrir a tela', async () => {
+
+  it('não baixa quando o período está carregando', async () => {
+    h.state.rows = [];
     renderView();
-    await screen.findByText(/Relat/i);
-    expect(URL.createObjectURL).not.toHaveBeenCalled();
+    const botao = await screen.findByRole('button', { name: /Exportar relatório em CSV/i });
+    expect(botao).toBeDisabled();
   });
 });

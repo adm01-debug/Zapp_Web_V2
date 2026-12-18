@@ -1,0 +1,139 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import React from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';
+import { TalkXCampaignReport } from '../TalkXCampaignReport';
+
+/**
+ * A edge `talkx-report` monta e envia o relatório consolidado da campanha por e-mail.
+ * Ela responde em produção desde E81, mas nenhuma tela a disparava — era órfã do grupo E
+ * no `ESTADO.md`, função pronta e paga sem botão. Este teste fixa a entrada na UI.
+ */
+
+const { enviar, estado } = vi.hoisted(() => ({
+  enviar: vi.fn(),
+  estado: { isSending: false },
+}));
+
+vi.mock('@/hooks/integrations/useTalkXReportEmail', () => ({
+  useTalkXReportEmail: () => ({ enviar, isSending: estado.isSending }),
+}));
+
+vi.mock('@/hooks/system/useDownloadPermission', () => ({
+  useDownloadPermission: () => ({ canDownload: false, isLoading: false }),
+}));
+
+vi.mock('@/lib/supabaseHelpers', () => {
+  const fromTable = () => {
+    const builder: Record<string, unknown> = {
+      select: () => builder, eq: () => builder, not: () => builder, order: () => builder,
+      limit: () => builder,
+      then: (resolve: (value: unknown) => void) => resolve({ data: [], error: null }),
+    };
+    return builder;
+  };
+  const realtimeChannel = () => {
+    const channel = { on: () => channel, subscribe: () => channel };
+    return channel;
+  };
+  return {
+    fromTable,
+    supabase: {
+      from: fromTable,
+      rpc: (name: string) =>
+        Promise.resolve({
+          data:
+            name === 'talkx_campaign_queue_by_segment'
+              ? { by_segment: [] }
+              : {
+                  kpis: {
+                    total_recipients: 100, sent_count: 100, delivered_count: 90, read_count: 50,
+                    failed_count: 0, outcome_unknown_count: 0, delivery_rate_pct: 90, duration_secs: 300,
+                  },
+                },
+          error: null,
+        }),
+      channel: realtimeChannel,
+      removeChannel: vi.fn(),
+    },
+    invokeEdge: vi.fn().mockResolvedValue({ data: null, error: null }),
+  };
+});
+
+vi.mock('../TalkXReportPerformance', () => ({
+  TalkXReportPerformance: () => React.createElement('div', { 'data-testid': 'performance' }),
+}));
+vi.mock('../TalkXReportHeatmap', () => ({
+  TalkXReportHeatmap: () => React.createElement('div', { 'data-testid': 'heatmap' }),
+}));
+vi.mock('../TalkXReportFunnel', () => ({
+  TalkXReportFunnel: () => React.createElement('div', { 'data-testid': 'funnel' }),
+}));
+
+const campaign: TalkXCampaign = {
+  id: 'camp-email-1',
+  name: 'Campanha do Relatório',
+  message_template: 'Olá',
+  variables_config: [],
+  typing_delay_min: 1,
+  typing_delay_max: 2,
+  send_interval_min: 3,
+  send_interval_max: 5,
+  status: 'completed',
+  total_recipients: 100,
+  schedule_timezone: 'America/Sao_Paulo',
+  sent_count: 100,
+  failed_count: 0,
+  delivered_count: 90,
+  replied_count: 10,
+  whatsapp_connection_id: null,
+  created_by: null,
+  started_at: '2026-10-05T10:00:00Z',
+  completed_at: '2026-10-05T10:05:00Z',
+  created_at: '2026-10-05T09:00:00Z',
+  updated_at: '2026-10-05T10:05:00Z',
+  media_url: null,
+  media_type: null,
+  scheduled_at: null,
+};
+
+function renderReport() {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <QueryClientProvider client={qc}>
+      <TalkXCampaignReport campaign={campaign} onBack={vi.fn()} />
+    </QueryClientProvider>,
+  );
+}
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  estado.isSending = false;
+  enviar.mockResolvedValue(true);
+});
+
+describe('TalkXCampaignReport — enviar relatório por e-mail', () => {
+  it('oferece o botão "E-mail" ao lado de Abrir Monitor', async () => {
+    renderReport();
+    // Audit ZAPP-23: CSV/PDF saíram do relatório; o e-mail é o envio que o dono mantém.
+    expect(await screen.findByRole('button', { name: /^E-mail$/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'CSV' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'PDF' })).toBeNull();
+  });
+
+  it('dispara a edge com o id da campanha aberta', async () => {
+    renderReport();
+    fireEvent.click(await screen.findByRole('button', { name: /^E-mail$/ }));
+    await waitFor(() => expect(enviar).toHaveBeenCalledWith('camp-email-1'));
+  });
+
+  it('enquanto envia, o botão fica desabilitado para não mandar dois e-mails', async () => {
+    estado.isSending = true;
+    renderReport();
+    const botao = await screen.findByRole('button', { name: /enviando/i });
+    expect(botao).toBeDisabled();
+    fireEvent.click(botao);
+    expect(enviar).not.toHaveBeenCalled();
+  });
+});

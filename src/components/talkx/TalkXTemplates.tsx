@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import { TalkXTemplateEditor } from './TalkXTemplateEditor';
 import {
   Plus, FileText, Star, Pencil, Trash2, Copy, Image, Video, Music, Check, ChevronRight, BarChart3,
-  Sparkles, TrendingUp, Lightbulb, Upload, Send, Archive, ArchiveRestore,
+  Sparkles, TrendingUp, Lightbulb, Download, Upload, Send, Archive, ArchiveRestore,
 } from 'lucide-react';
 import { PrimaryButton, Pill } from '@/components/dashboard/overview/DashboardCard';
 import { cn } from '@/lib/utils';
@@ -16,6 +16,7 @@ import { RowActionsMenu } from './kit/table';
 import { templateActionsMenu } from './templateActionsMenu';
 import { useUserRole } from '@/hooks/system/useUserRole';
 import {
+  serializeTemplatesToCsv, serializeTemplatesToJson, downloadTemplateFile,
   serializarTags, desserializarTags, nomeDeCopia,
   type TemplateImportRow, type ConflictAction,
 } from './talkxTemplateFile';
@@ -142,8 +143,24 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
     pushTalkXTemplateRoute(nextRoute);
   }, []);
 
-  // Audit ZAPP-25: exportar templates (CSV/JSON) saiu -- o texto das campanhas
-  // nao pode ser baixado para fora do sistema. Importar continua.
+  const handleExportCsv = useCallback(() => {
+    const rows: TemplateImportRow[] = templates.map((t) => ({
+      name: t.name, content: t.content, description: t.description ?? '',
+      category: t.category, tags: serializarTags(t.tags), status: t.status,
+    }));
+    downloadTemplateFile('talkx-templates.csv', serializeTemplatesToCsv(rows), 'text/csv');
+    toast.success('Templates exportados em CSV.');
+  }, [templates]);
+
+  const handleExportJson = useCallback(() => {
+    const rows: TemplateImportRow[] = templates.map((t) => ({
+      name: t.name, content: t.content, description: t.description ?? undefined,
+      category: t.category, tags: serializarTags(t.tags), status: t.status,
+    }));
+    downloadTemplateFile('talkx-templates.json', serializeTemplatesToJson(rows), 'application/json');
+    toast.success('Templates exportados em JSON.');
+  }, [templates]);
+
   const handleImport = useCallback(async (
     rows: Array<{ row: TemplateImportRow; action: ConflictAction }>,
   ): Promise<{ imported: number; skipped: number; errors: number }> => {
@@ -390,6 +407,16 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
           view={galleryMode} onView={trocarModo}
           rightSlot={
             <div className="flex items-center gap-2">
+              {canDownload && templates.length > 0 && (
+                <>
+                  <button type="button" onClick={handleExportCsv} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50">
+                    <Download className="w-3.5 h-3.5" />CSV
+                  </button>
+                  <button type="button" onClick={handleExportJson} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50">
+                    <Download className="w-3.5 h-3.5" />JSON
+                  </button>
+                </>
+              )}
               {canDownload && (
                 <button type="button" onClick={() => setShowImport(true)} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50">
                   <Upload className="w-3.5 h-3.5" />Importar
