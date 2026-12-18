@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ddb50091510d59986675d40bb3c9c32ff07cdb81` (2026-12-17T20:53:23-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a0e9985475186bbac0908d6f579d4ff1aa5b0bd0` (2026-12-18T00:26:25Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -442,7 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104141 nós · 178157 arestas · 9301 comunidades · grafo do commit `ddb50091`
+- 104141 nós · 178157 arestas · 9301 comunidades · grafo do commit `a0e99854`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), @tanstack/react-query (1370), lucide-react (1269), sonner (1150), vitest (1032), utils.ts (1020), ExternalProductManagement.tsx (723), validation.ts (696), ref_node_fs (679), DashboardView.tsx (624), cn (534), useTeamChatPanel.ts (514)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -450,8 +450,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (39)
 - ESTADO.md (27)
-- docs/pendencias/_ordem.md (20)
 - docs/DB-INVENTORY.md (19)
+- docs/pendencias/_ordem.md (19)
 - scripts/automation.config.json (19)
 - docs/talkx/ESTADOS.md (18)
 - src/integrations/supabase/types.ts (13)
@@ -587,6 +587,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-18 `a0e99854` docs(ledger): registra aplicação em produção das 7 migrations do drift (#3839)
+- 2026-12-18 `d5b60d74` chore(deps): ignora bump de @radix-ui/react-dialog no lote semanal (#3832)
 - 2026-12-17 `ddb50091` feat: reusa CATEGORY_META na aba Notas Z02 (#4238)
 - 2026-12-17 `5ad28d78` docs(tc79): confere RPC e tabela de mencoes em producao (#4227)
 - 2026-12-17 `6d50a315` fix(types): espelha zapp_ultimo_sinal_em no contato derivado do WhatsApp (#4226)
@@ -600,8 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `68b456f9` docs(ledger): corrige o C16 sobre o MetricComponents estar consumido (#3998)
 - 2026-12-16 `1179e43a` test(telefonia): prova o escopo do histórico de chamadas (T43/T45) em vez de it.todo (#3979)
 - 2026-12-16 `6ee9bfdd` feat(canal-externo): porta unica de mensagens do ecossistema pelo WhatsApp — unifica #4143 e #4148 (#4164)
-- 2026-12-16 `4388bf7b` feat(integration-messages): restaura edge de envio unificado de mensagens — recupera #4141 (#4163)
-- 2026-12-15 `4caf0f28` fix(ci): destrava gates da malha de eventos do kit (0.19.8) e leva o Zapp de 0.3.1 para o motor completo (#4165)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ddb50091510d59986675d40bb3c9c32ff07cdb81",
+  "commit": "a0e9985475186bbac0908d6f579d4ff1aa5b0bd0",
   "branch": "main",
-  "data_commit": "2026-12-17T20:53:23-03:00",
+  "data_commit": "2026-12-18T00:26:25Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a0e99854",
+    "data": "2026-12-18",
+    "assunto": "docs(ledger): registra aplicação em produção das 7 migrations do drift (#3839)"
+   },
+   {
+    "sha": "d5b60d74",
+    "data": "2026-12-18",
+    "assunto": "chore(deps): ignora bump de @radix-ui/react-dialog no lote semanal (#3832)"
+   },
    {
     "sha": "ddb50091",
     "data": "2026-12-17",
@@ -121,23 +131,13 @@
     "sha": "33fb4e5d",
     "data": "2026-12-15",
     "assunto": "docs(ledger): fecha E15 e F17 com prova conferida na main (#3959)"
-   },
-   {
-    "sha": "1894f86e",
-    "data": "2026-12-15",
-    "assunto": "⬆️ ci: bump the codeql-action group across 1 directory with 3 updates (#3999)"
-   },
-   {
-    "sha": "d7675dc1",
-    "data": "2026-12-15",
-    "assunto": "test(db-guard): prova em banco a lixeira de contatos com o expurgo desligado (CT-086) (#4117)"
    }
   ],
-  "arquivos_mudados_7d": 1094,
+  "arquivos_mudados_7d": 1095,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
-    "mudancas": 1964
+    "mudancas": 1918
    },
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -206,11 +206,11 @@
     "mudancas": 27
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 20
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 19
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 19
    },
    {
@@ -282,19 +282,19 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/pendencias/alerta-da-sua-te-logada-e83.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
     "mudancas": 6
    },
    {
-    "arquivo": "docs/pendencias/e2e-logado-verde-e09.md",
+    "arquivo": "docs/pendencias/execua-a-o-idempotente-dash084.md",
     "mudancas": 6
    },
    {
-    "arquivo": "docs/pendencias/execua-a-o-idempotente-dash084.md",
+    "arquivo": "docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/pendencias/projea-a-o-talkx-contact-attributes-x037.md",
     "mudancas": 6
    }
   ],

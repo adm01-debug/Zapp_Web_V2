@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ddb50091510d59986675d40bb3c9c32ff07cdb81",
+  "sha": "a0e9985475186bbac0908d6f579d4ff1aa5b0bd0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-17 23:55 UTC",
+  "generated_at": "2026-12-18 00:30 UTC",
   "files_total": 15371,
   "code_files": 8834,
   "code_lines": 1345464
@@ -484828,10 +484828,31 @@
   }
  },
  "git": {
-  "sha": "ddb50091510d59986675d40bb3c9c32ff07cdb81",
+  "sha": "a0e9985475186bbac0908d6f579d4ff1aa5b0bd0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "a0e99854",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs(ledger): registra aplicação em produção das 7 migrations do drift (#3839)",
+    "files": [
+     "docs/pendencias/cidade-uf-origem-preenchidas-em-contacts-x056.md",
+     "docs/pendencias/escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md",
+     "docs/pendencias/estados-contados-unificados-dash025.md",
+     "docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md"
+    ]
+   },
+   {
+    "sha": "d5b60d74",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "chore(deps): ignora bump de @radix-ui/react-dialog no lote semanal (#3832)",
+    "files": [
+     ".github/dependabot.yml"
+    ]
+   },
    {
     "sha": "ddb50091",
     "date": "2026-12-17",
@@ -485745,25 +485766,6 @@
      "docs/pendencias/e2e-logado-verde-e09.md",
      "docs/pendencias/notificar-falha-da-main-por-whatsapp-sl159.md"
     ]
-   },
-   {
-    "sha": "ebfeb634",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "docs(integracoes): proposta de contrato da mensagem automatica a cliente (#4081)",
-    "files": [
-     "docs/integracoes/mensagem-automatica-cliente.md"
-    ]
-   },
-   {
-    "sha": "262cf4c2",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): restaura guard de foco visível nos 4 componentes (recupera #3980) (#4021)",
-    "files": [
-     "src/components/inbox/chat/ChatInputArea.tsx",
-     "src/components/talkx/TalkXTemplateEditor.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -485782,6 +485784,22 @@
    [
     "scripts/automation.config.json",
     3
+   ],
+   [
+    "docs/pendencias/cidade-uf-origem-preenchidas-em-contacts-x056.md",
+    2
+   ],
+   [
+    "docs/pendencias/escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md",
+    2
+   ],
+   [
+    "docs/pendencias/estados-contados-unificados-dash025.md",
+    2
+   ],
+   [
+    "docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md",
+    2
    ],
    [
     "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
@@ -485829,22 +485847,6 @@
    ],
    [
     "docs/pendencias/hista-rico-sem-nova-geraa-a-o-ia069.md",
-    2
-   ],
-   [
-    "src/components/inbox/chat/ChatInputArea.tsx",
-    2
-   ],
-   [
-    "docs/pendencias/alerta-da-sua-te-logada-e83.md",
-    2
-   ],
-   [
-    "docs/pendencias/e2e-logado-na-main-sl006.md",
-    2
-   ],
-   [
-    "docs/pendencias/e2e-logado-verde-e09.md",
     2
    ]
   ]
