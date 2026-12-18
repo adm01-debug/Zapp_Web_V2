@@ -77,3 +77,8 @@ Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que 
 <!-- origem 4080 --> `20261209110500_slaesc_aviso_ao_escalonar.sql` estava mergeada e **não aplicada** (drift). Aplicada via
 <!-- origem 4080 --> MCP: coluna `sla_violations.notified_at` e RPC `notify_sla_violations()` (grant só para `service_role`,
 <!-- origem 4080 --> `PUBLIC` revogado). Conferido em produção: coluna presente e função com `prosecdef`.
+<!-- origem 3839 --> - Webhook n8n do critério de aceite **não** foi criado: a lista de notificações externas hoje é feita pela tabela `sla_alert_events` + preferências já existentes. Decidir se o escalonamento reusa esse mesmo canal (recomendado) antes de criar integração nova.
+<!-- origem 3839 --> ## Aplicado em produção (12/12/2026)
+<!-- origem 3839 --> `20261209110500_slaesc_aviso_ao_escalonar.sql` estava mergeada e **não aplicada** (drift). Aplicada via
+<!-- origem 3839 --> MCP: coluna `sla_violations.notified_at` e RPC `notify_sla_violations()` (grant só para `service_role`,
+<!-- origem 3839 --> `PUBLIC` revogado). Conferido em produção: coluna presente e função com `prosecdef`.
