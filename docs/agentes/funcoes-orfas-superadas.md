@@ -117,7 +117,6 @@ boa parte delas: filas/rate-limit/cache/log internos como `edge_rate_limits`, `c
 `agent_mini_game_xp_daily` já documentada acima) — nenhuma dessas 21 expõe dado a `anon`/`authenticated` sem
 policy, não é risco de segurança real.
 
-<<<<<<< HEAD
 **`ops_alert_thresholds` não é mais órfã (17/12/2026).** A tabela continua com RLS habilitada sem policy — nada
 mudou no perímetro —, mas agora tem tela em **Admin → Limiares**, pelas RPCs `limiares_ops_listar` /
 `limiar_ops_salvar` (`SECURITY DEFINER`, leitura para admin ou supervisor, escrita só admin, trilha em
@@ -188,7 +187,6 @@ grant novo. A malha de eventos que ela diagnostica já tem tela: aba **Eventos**
 | `notify_sla_violations()` | cron `sla-escalation-notify` (a cada 5 min) |
 | `record_sla_resolution_outcome(uuid, timestamptz)` | gatilho `trg_sla_desfecho_resolucao` em `contacts` |
 | `conversation_event_assign_performed_by()`, `copilot_sessions_updated_at()` | funções de gatilho (não são chamáveis pelo front por desenho) |
-=======
 ## Edges sem chamador em código — varredura de 17/12/2026
 
 Das 105 pastas de `supabase/functions/`, **11** não têm o nome citado como literal nem como rota
@@ -228,4 +226,4 @@ alguém escrever aqui como ela roda.
 Nenhuma destas é código morto por descuido: as três primeiras têm teste de contrato próprio em
 `supabase/functions/<nome>/index.test.ts` e autorização fechada. O que falta em cada uma é uma decisão
 de negócio (custo, segurança ou escopo do produto), não uma tela.
->>>>>>> origin/copilot/chore-resgate-ci-261217
+
