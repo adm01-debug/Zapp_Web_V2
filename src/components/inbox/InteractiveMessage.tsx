@@ -11,6 +11,8 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { toast } from 'sonner';
+import { buildHelloChamadaUrl } from '@/lib/helloWeb';
 
 interface InteractiveMessageProps {
   interactive: InteractiveMessageType;
@@ -37,7 +39,16 @@ export function InteractiveMessageDisplay({
     } else if ((button.type === 'call' || button.type === 'phone') && button.phoneNumber) {
       // 'call' é o tipo canônico da Evolution; 'phone' fica aceito como alias
       // legado de mensagens já persistidas.
-      window.open(`tel:${button.phoneNumber}`, '_self');
+      //
+      // A ligação sai pela central (Hello V3), não pelo discador do aparelho do
+      // atendente: assim ela é gravada e fica no histórico. O Hello preenche o
+      // softphone e espera o clique em Ligar.
+      const url = buildHelloChamadaUrl(button.phoneNumber, { nome: button.title });
+      if (!url) {
+        toast.error('O número deste botão está incompleto — não dá para ligar pela central.');
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
     } else if (button.type === 'reply') {
       onButtonClick?.(button);
     }
