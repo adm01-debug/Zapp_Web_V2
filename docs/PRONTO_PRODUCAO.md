@@ -41,6 +41,31 @@ tela** — exatamente os fluxos 1, 5, 6 e 8 desta lista. Eles dependem, nesta or
 verde da suíte E2E logada na `main` (PR #3538, a última correção que faltava), (b) das suas aprovações de
 DDL nas PRs #3476 e #3546.
 
+## Reverificação em 2026-12-18 (~04:20 UTC, banco oficial `tnnnlkbymytvtqngbbqh`, somente leitura)
+
+O levantamento de 02/12 abaixo está **desatualizado em dois pontos que mudam a prioridade**, e as PRs que
+ele aponta como "aguardando aprovação de DDL" **não existem mais como pendência**: #3458, #3476 e #3546
+estão **fechadas sem merge** — o conteúdo delas entrou na `main` por outras PRs
+(`supabase/migrations/20261130150000_auto_close_conversations_cron.sql`,
+`20261130170000_par078_grant_guard_exec_para_cron.sql` e sucessoras). Não há DDL parada esperando o dono
+nesses dois fluxos.
+
+| # | Fluxo | Era (02/12) | É hoje (18/12) | Prova |
+|---|---|---|---|---|
+| 5 | Inbox: fechamento | **QUEBRADO** (0 eventos, 0 fechamentos, cron inexistente) | **encanamento OK, uso humano zero** | `conversation_events`: **407** em 7 dias (era 0). `conversation_closures`: **200** em 7 dias (era 0 em 30 dias). Cron `auto-close-conversations-trigger` (jobid 50, `*/15`): **192 execuções em 48 h, 0 falhas** — ele não existia em 02/12 |
+| 8 | Filas e roteamento | **QUEBRADO** (cron falhou 576× com `authentication_required`) | **cron curado; fila continua vazia por falta de gente** | `run_queue_rebalance` (jobid 43, `*/5`): **576 execuções em 48 h, 0 falhas**. `queue_positions` segue em 0 porque não há atendente online para distribuir |
+| 1 | Login e sessão | PARCIAL ("uso de 1 sessão viva") | **não está quebrado — está sem uso** | `auth.sessions`: **0 criadas em 7 dias**, a mais nova de 21/11 (27 dias). E `login_attempts`: **0 tentativas em 30 dias**, a última em 02/11. Ninguém tenta entrar; não há falha de login para corrigir |
+
+As 3.098 conversas sem `resolved_at` de 02/12 hoje são **4.360**: o fechamento automático fecha a conversa,
+mas o relógio de SLA só registrou 25 resoluções em 7 dias contra 200 fechamentos. **É a próxima coisa a
+olhar no fluxo 5** — não o fechamento em si.
+
+O resto do quadro de 02/12 continua valendo e foi reconferido: 1 conexão `connected` com 288 checagens em
+24 h (fluxo 2), **1.301 mensagens de contato nas últimas 24 h** e a última às 03:24 UTC (fluxo 3), 4.759
+contatos ativos (fluxo 6). E o fato que mais pesa segue igual: das **763 mensagens de agente em 7 dias,
+nenhuma** saiu pela tela (`delivery_post_started_at` vazio em todas) — o atendimento acontece no WhatsApp,
+não no Zapp.
+
 ## Estado em 2026-12-02 (levantamento de 02/12, ~03:20 UTC, banco oficial `tnnnlkbymytvtqngbbqh`, somente leitura)
 
 | # | Fluxo | Estado | Prova |
