@@ -29,7 +29,10 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 export function PermissionMatrix() {
-  const { permissions, rolePermissions, addPermissionToRole, removePermissionFromRole, loading } = usePermissions();
+  const {
+    permissions, rolePermissions, addPermissionToRole, removePermissionFromRole, loading,
+    checkPermissionServer, hasPermission: hasPermissionLocal,
+  } = usePermissions();
   const [search, setSearch] = useState('');
   const [updating, setUpdating] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'admin' | 'supervisor' | 'agent'>('admin');
@@ -54,8 +57,15 @@ export function PermissionMatrix() {
   const handleToggle = async (role: 'admin' | 'supervisor' | 'agent', permissionId: string) => {
     const key = `${role}-${permissionId}`;
     setUpdating(key);
-
     try {
+      // A escrita em role_permissions é admin-only na RLS. A matriz não checa isso no cliente: quem
+      // não é admin via o checkbox habilitado e só descobria ao salvar. O gate é do servidor
+      // (user_has_permission, SECURITY DEFINER) — a lista carregada no navegador não vale como prova.
+      const allowed = await checkPermissionServer('manage_users');
+      if (!allowed) {
+        toast.error('Sem permissão para alterar a matriz de permissões');
+        return;
+      }
       const has = hasPermission(role, permissionId);
       if (has) {
         const ok = await removePermissionFromRole(role, permissionId);
@@ -144,7 +154,7 @@ export function PermissionMatrix() {
                             <Checkbox
                               checked={checked}
                               onCheckedChange={() => handleToggle(role as 'admin' | 'supervisor' | 'agent', perm.id)}
-                              disabled={isUpdating || role === 'admin'}
+                              disabled={isUpdating || role === 'admin' || !hasPermissionLocal('manage_users')}
                               className="data-[state=checked]:bg-primary"
                             />
                             <div>
