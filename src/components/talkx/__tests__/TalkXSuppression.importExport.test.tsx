@@ -21,6 +21,9 @@ beforeAll(() => {
 
 const h = vi.hoisted(() => ({
   rows: [] as Array<Record<string, unknown>>,
+  /** X176 — o que o servidor devolve para a EXPORTAÇÃO (lista inteira, não a página). */
+  rowsExport: [] as Array<Record<string, unknown>>,
+  exportError: null as Error | null,
   inserts: [] as Array<Array<Record<string, unknown>>>,
   insertError: null as (Error & { code?: string }) | null,
 }));
@@ -66,6 +69,11 @@ vi.mock('@/hooks/integrations/useTalkXSuppression', () => ({
   SUPPRESSION_ACTIVITY_EVENT_TYPES: ['suppression_add', 'suppression_remove', 'suppression_update', 'suppression_import', 'suppression_export'],
   useTalkXSuppressionList: () => ({
     rows: h.rows, total: h.rows.length, isLoading: false, isError: false, error: null, refetch: vi.fn(),
+  }),
+  // X176 — a exportação NÃO usa a página aberta: pede a lista inteira ao servidor.
+  fetchTodaTalkXSuppressionList: vi.fn(async () => {
+    if (h.exportError) throw h.exportError;
+    return { rows: h.rowsExport, total: h.rowsExport.length };
   }),
   useTalkXSuppressionActivity: () => ({ isLoading: false, isError: false, items: [], total: 0, refetch: vi.fn() }),
   useTalkXSuppressionStats: () => ({ data: undefined, isLoading: false }),
@@ -139,6 +147,8 @@ const arquivo = (conteudo: string) => new File([conteudo], 'supressao.csv', { ty
 
 beforeEach(() => {
   h.rows = [];
+  h.rowsExport = [];
+  h.exportError = null;
   h.inserts = [];
   h.insertError = null;
   baixarLista.mockReset();
@@ -207,12 +217,13 @@ describe('E53 — importar lista de supressão', () => {
 
 describe('E53 — exportar lista de supressão', () => {
   it('entrega ao CSV só os suprimidos ativos, com telefone em dígitos e rótulo da origem', async () => {
-    h.rows = [
+    h.rowsExport = [
       linhaRpc({ id: 'bl-1', origin: 'optout', reason: 'Opt-out solicitado', phone: '5511987654321' }),
       linhaRpc({ id: 'bl-2', origin: 'manual', phone: '5511911112222' }),
       // Expirado não conta como supressão ativa — não vai para a planilha.
       linhaRpc({ id: 'bl-3', phone: '5511933334444', expires_at: '2026-09-01T00:00:00.000Z' }),
     ];
+    h.rows = h.rowsExport;
     renderView();
 
     fireEvent.click(screen.getByRole('button', { name: /Exportar lista/i }));
@@ -222,5 +233,37 @@ describe('E53 — exportar lista de supressão', () => {
     expect(linhas).toHaveLength(2);
     expect(linhas.map((l) => l.telefone)).toEqual(['5511987654321', '5511911112222']);
     expect(linhas[0].origem).toBe('Opt-out solicitado');
+  });
+
+  /**
+   * X176 — o defeito fechado: a tela lê 25 linhas por vez e a planilha era montada
+   * a partir dessas 25. Numa lista de supressão (a prova de quem pediu para não ser
+   * contatado) baixar a página e achar que é a lista é o pior tipo de erro.
+   */
+  it('exporta a lista INTEIRA do servidor, não só a página aberta', async () => {
+    h.rows = [linhaRpc({ id: 'pag-1', phone: '5511900000001' })];
+    h.rowsExport = Array.from({ length: 40 }, (_, i) =>
+      linhaRpc({ id: `todos-${i}`, phone: `55119000${String(i).padStart(5, '0')}` }));
+    renderView();
+
+    fireEvent.click(screen.getByRole('button', { name: /Exportar lista/i }));
+
+    await waitFor(() => expect(baixarLista).toHaveBeenCalledTimes(1));
+    const linhas = baixarLista.mock.calls[0][0] as Array<Record<string, unknown>>;
+    expect(linhas).toHaveLength(40);
+    expect(toastSuccess).toHaveBeenCalledWith('40 contato(s) exportado(s)');
+  });
+
+  it('falha no meio não baixa planilha pela metade: avisa o erro e não gera arquivo', async () => {
+    h.rows = [linhaRpc({ id: 'pag-1', phone: '5511900000001' })];
+    h.rowsExport = [];
+    h.exportError = new Error('timeout na leitura');
+    renderView();
+
+    fireEvent.click(screen.getByRole('button', { name: /Exportar lista/i }));
+
+    await waitFor(() => expect(toastError).toHaveBeenCalled());
+    expect(baixarLista).not.toHaveBeenCalled();
+    expect(String(toastError.mock.calls[0][0])).toMatch(/não foi possível exportar a lista/i);
   });
 });
