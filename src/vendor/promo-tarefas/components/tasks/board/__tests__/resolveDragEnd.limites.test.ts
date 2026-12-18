@@ -21,6 +21,7 @@
 import { describe, it, expect } from 'vitest';
 import type { DropResult } from '@hello-pangea/dnd';
 import { resolveDragEnd } from '../resolveDragEnd';
+import { colunasPadraoTrilho } from '../boardInteracao';
 import {
   type WorkItem,
   type WorkItemStatus,
@@ -33,10 +34,16 @@ function item(over: Record<string, unknown> = {}): WorkItem {
   return makeTaskRow(over) as unknown as WorkItem;
 }
 
-/** As seis colunas do quadro; o que o caso pedir sobrescreve, o resto nasce vazio. */
+// A-02: o time sem colunas próprias usa `colunasPadraoTrilho` — `coluna.id` é o
+// PRÓPRIO status, então `droppableId` continua sendo 'todo'/'doing'/... como
+// antes da etapa, e esta tabela de regras de negócio não muda.
+const COLUNAS = colunasPadraoTrilho();
+
+/** As seis colunas do quadro (a de `cancelled` não existe no trilho padrão, mas
+ *  os casos abaixo nunca a usam); o que o caso pedir sobrescreve, o resto nasce vazio. */
 function colunas(
   over: Partial<Record<WorkItemStatus, WorkItem[]>> = {},
-): Record<WorkItemStatus, WorkItem[]> {
+): Record<string, WorkItem[]> {
   return { backlog: [], todo: [], doing: [], waiting: [], done: [], cancelled: [], ...over };
 }
 
@@ -100,7 +107,7 @@ describe('resolveDragEnd — limites do arrasto (E23)', () => {
       const byStatus = colunas({ [de]: [alvo], [para]: preenche(para, quantosNoDestino) });
 
       // Arrasta para a ÚLTIMA posição do destino (a que exige `hard` de verdade).
-      const decisao = resolveDragEnd(drop('alvo', de, 0, para, quantosNoDestino), byStatus);
+      const decisao = resolveDragEnd(drop('alvo', de, 0, para, quantosNoDestino), COLUNAS, byStatus);
 
       if (esperado === 'blocked') {
         // O motivo distingue a trava de WIP de uma transição inválida.
@@ -128,6 +135,7 @@ describe('resolveDragEnd — limites do arrasto (E23)', () => {
       const primeiro = itens[0];
       const decisao = resolveDragEnd(
         drop(primeiro.id, coluna, 0, coluna, 0),
+        COLUNAS,
         colunas({ [coluna]: itens }),
       );
 
@@ -148,7 +156,7 @@ describe('resolveDragEnd — limites do arrasto (E23)', () => {
     const alvo = item({ id: 'alvo', status: 'todo', waiting_reason: motivo });
     const byStatus = colunas({ todo: [alvo] });
 
-    const decisao = resolveDragEnd(drop('alvo', 'todo', 0, 'waiting', 0), byStatus);
+    const decisao = resolveDragEnd(drop('alvo', 'todo', 0, 'waiting', 0), COLUNAS, byStatus);
 
     if (esperado === 'need_reason') {
       // Não é bloqueio: é o convite para abrir a folha e escrever o motivo.
@@ -161,7 +169,7 @@ describe('resolveDragEnd — limites do arrasto (E23)', () => {
       action: 'move',
       item: alvo,
       to: 'waiting',
-      opts: { index: 0, waitingReason: motivo },
+      opts: { index: 0, waitingReason: motivo, coluna_id: 'waiting' },
     });
   });
 });
