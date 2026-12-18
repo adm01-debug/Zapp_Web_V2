@@ -146,3 +146,44 @@ funcional; a decisão de ligar ou aposentar é do dono do produto.
 | `send-rate-limit-alert` | Rotina interna de alerta de rate limit (R2-API-022) — escreve em `security_alerts`/`blocked_ips`/`notifications` com autorização própria. Chamada operacional, sem gatilho agendado ainda. |
 | `sync-call-records` | T72 — reconcilia registros de chamada com o Bitrix24 (`voximplant.statistic.get`), casando por `peer_number` + `started_at` (±90 s). Nenhum cron a agenda ainda. |
 | `voice-copilot-action` | Repassa ao `promogifts-catalog` o JWT do chamador para a busca por voz do copiloto. `VoiceActionBridge`/`VoiceCopilotFAB` estão montados, mas ainda não chamam esta edge. |
+
+## Varredura de 17/12/2026 — o que sobrou sem tela, e por quê
+
+Fechamento da varredura de "objeto de banco sem UI". Os 285 objetos de `public` foram conferidos no banco
+vivo; o que tinha lacuna real virou tela nesta rodada (painel de eventos, aba Ecossistema, limiares de
+IA/operação, RPCs de departamento, dispensa de alerta de fila, menções do Team Chat, roteamento de canal).
+O que segue **não** leva tela, e aqui está o motivo de cada um — leia antes de propor painel.
+
+### Motor de tarefas (`tarefa_*`, `acesso_*`) — módulo dormente, engine fechada no servidor
+
+| Objeto | Decisão | Por quê |
+|---|---|---|
+| `tarefa_config`, `tarefa_robos`, `tarefa_robo_versoes`, `tarefa_robo_passos`, `tarefa_robo_execucoes`, `tarefa_rodizio_posicao`, `tarefa_papeis_vagos`, `tarefa_times_dp` | sem tela | O quadro de tarefas JÁ tem UI: o kit `src/vendor/promo-tarefas` está roteado (`src/pages/lazyViews.ts:26`, `TasksModule`) e lê `tarefas`, `tarefa_quadros`, `tarefa_colunas`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_eventos`, `tarefa_motivos_cancelamento` e a RPC `tarefas_cronometro`. O resto é **engine**: as funções que tocam essas tabelas (`tarefas_config`, `tarefas_robo_*`, `tarefas_robos_rodar`, `tarefas_rodizio_escolher`, `tarefas_abrir_papel_vago`, `tarefas_aplicar_colaborador`…) **não têm EXECUTE para `authenticated`** — rodam por gatilho, cron e `service_role`. Dar tela a elas exigiria criar RPC e grant novos. |
+| `acesso_usuario`, `acesso_papeis` | sem tela | Espelho do DP consumido por `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_disponivel`, `tarefas_ocupantes`, `tarefas_resolver_responsavel` e `tarefas_aplicar_acesso` — é o substrato de permissão do kit, não um cadastro de usuário. Policies são de leitura do próprio (`auth_user_id = auth.uid()` / `colaborador_id = tarefas_meu_colaborador_id()`). |
+
+**Estado em 17/12/2026 (banco oficial):** `tarefas` 0, `tarefa_quadros` 0, `tarefa_robos` 0,
+`tarefa_robo_execucoes` 0, `tarefa_rodizio_posicao` 0, `tarefa_papeis_vagos` 0, `tarefa_times_dp` 0,
+`acesso_usuario` 0, `acesso_papeis` 0, `tarefa_config` 3 (padrões). O módulo inteiro está **dormente**: sem
+quadro cadastrado não existe tarefa, e sem colaborador espelhado não existe responsável. Painel de robô ou de
+rodízio hoje mostraria tabela vazia — o que falta é decisão de negócio (usar ou não o módulo), não tela.
+
+### Porta `cliente.respondeu` — ativar é com segredo, não com tela
+
+| Objeto | Decisão | Por quê |
+|---|---|---|
+| `cliente_respondeu_endpoints`, `cliente_respondeu_outbox`, `cliente_respondeu_outbox_enfileirar()` | sem tela, por segurança | Nenhum dos dois tem grant para `authenticated` (policies só `service_role`). Ativar um consumidor é **uma chamada autenticada por `x-cron-secret`** na edge `cliente-respondeu-despachar` (`?acao=destino`), com o segredo guardado no Vault (`cliente_respondeu_outbox_drain_cron_secret`) e o segredo do destino também — ver `docs/integracoes/cliente-respondeu-v1.md` §4. Um cadastro pela UI levaria segredo de servidor para o navegador, o que AGENTS.md proíbe. O cron `cliente-respondeu-despachar` roda a cada 2 min; em 17/12/2026 há **0 endpoints** e **0 linhas na outbox** (nenhum consumidor ativado ainda — decisão do dono). |
+
+### `pode_fechar_sinais_pendentes` — view de diagnóstico do agente
+
+Grant só para `zapp_agente_leitura` (o papel de leitura dos agentes de IA), sem policy e sem grant para
+`authenticated`. Carrega `telefone` em claro, então levar essa view para a UI exigiria mascarar o campo e abrir
+grant novo. A malha de eventos que ela diagnostica já tem tela: aba **Eventos** do Admin
+(`src/components/admin/EventosTab.tsx`), que lê pelas RPCs `eventos_*`, com telefone mascarado.
+
+### Não eram órfãs (falso-positivo da varredura por `src/`)
+
+| Objeto | Quem chama |
+|---|---|
+| `notify_sla_violations()` | cron `sla-escalation-notify` (a cada 5 min) |
+| `record_sla_resolution_outcome(uuid, timestamptz)` | gatilho `trg_sla_desfecho_resolucao` em `contacts` |
+| `conversation_event_assign_performed_by()`, `copilot_sessions_updated_at()` | funções de gatilho (não são chamáveis pelo front por desenho) |

@@ -1,6 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { toast } from '@/hooks/ui/use-toast';
 import { queryKeys } from './queryKeys';
 import { toast } from '@/hooks/ui/use-toast';
 
@@ -248,7 +247,6 @@ export function useCreateDepartmentInvite(departmentId: string) {
 export function useDeleteDepartmentInvite(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
-<<<<<<< HEAD
     // A RPC apaga o convite e audita `invite_revoked` com o ator resolvido no banco.
     // O `code` do convite nao vai para os details: e credencial de entrada no departamento.
     mutationFn: async ({ inviteId }: { inviteId: string; actorName: string }) => {
@@ -256,10 +254,6 @@ export function useDeleteDepartmentInvite(departmentId: string) {
       if (error) throw error;
       const result = (data ?? null) as { ok?: boolean; error?: string } | null;
       if (!result?.ok) throw new Error(result?.error ?? 'revoke_department_invite_failed');
-=======
-    mutationFn: async ({ inviteId }: { inviteId: string; actorName?: string }) => {
-      await chamarRpcDeDepartamento('delete_department_invite', { p_invite_id: inviteId });
->>>>>>> origin/copilot/chore-resgate-features-261217
     },
     onError: avisarFalha,
     onSuccess: () => {
@@ -285,15 +279,10 @@ export function useDeleteDepartmentInvite(departmentId: string) {
 export function useAddDepartmentMember(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
-<<<<<<< HEAD
     // A RPC move o perfil de departamento e audita `member_added`; o INSERT direto em
     // `department_audit_logs` foi revogado de authenticated em 20260928530000.
     mutationFn: async ({ profileId }: { profileId: string; profileName: string; actorName: string }) => {
       const { data, error } = await supabase.rpc('add_department_member', {
-=======
-    mutationFn: async ({ profileId }: { profileId: string; profileName?: string; actorName?: string }) => {
-      await chamarRpcDeDepartamento('add_department_member', {
->>>>>>> origin/copilot/chore-resgate-features-261217
         p_department_id: departmentId,
         p_profile_id: profileId,
       });
@@ -315,14 +304,9 @@ export function useAddDepartmentMember(departmentId: string) {
 export function useRemoveDepartmentMember(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
-<<<<<<< HEAD
     // A RPC desvincula o perfil e audita `member_removed` (mesma correcao do add).
     mutationFn: async ({ profileId }: { profileId: string; profileName: string; actorName: string }) => {
       const { data, error } = await supabase.rpc('remove_department_member', {
-=======
-    mutationFn: async ({ profileId }: { profileId: string; profileName?: string; actorName?: string }) => {
-      await chamarRpcDeDepartamento('remove_department_member', {
->>>>>>> origin/copilot/chore-resgate-features-261217
         p_department_id: departmentId,
         p_profile_id: profileId,
       });

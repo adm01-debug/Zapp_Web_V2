@@ -99,3 +99,6 @@ Nenhuma registrada.
   online, via `useOnlineCapacity()`; `currentCapacity` continua aceito como override.
   O card mostra quantos atendentes estão online.
 - Validado: `tsc --noEmit` limpo; `vitest run src/components/dashboard` → **254/254**.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> - `useDemandPrediction` perdeu o default: `currentCapacityé: number` e

@@ -52,3 +52,7 @@ Nenhuma registrada.
 
 - KPIs, séries, saúde do worker
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> - **Lacuna que o documento declarava**: é (Existe hoje: Nada)
+<!-- origem 4062 --> - **Falta**: é

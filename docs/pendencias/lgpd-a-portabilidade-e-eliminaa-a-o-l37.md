@@ -2,6 +2,9 @@
 
 - **Estado**: PARCIAL — corrigido na PR #3871 (aguarda merge; DDL/exclusão de dado = dono)
 - **Estado**: IMPLEMENTADO (reverificado em 15/12/2026 — item-gêmeo do LGPD-2 resolvido junto; resta só aplicar o DDL em produção, regra 8)
+<!-- Uniao sem perda: linhas que existiam na PR #3963 e nao estavam no topo. -->
+<!-- origem 3963 --> - **Estado**: PARCIAL
+<!-- origem 3963 --> - **Em andamento**: PR #3902 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 3.8 Segurança, LGPD e IA
 
@@ -67,3 +70,5 @@ identificável, porque as FKs impedem a exclusão física sem quebrar o históri
 (37 CASCADE / 1 RESTRICT em `crm_contact_links`).
 
 **Pendente de aprovação do dono (regra 8):** aplicar `20261215233000_lgpd2_direitos_titular.sql` em produção.
+<!-- Uniao sem perda: linhas que existiam na PR #3963 e nao estavam no topo. -->
+<!-- origem 3963 --> - **Estado**: PARCIAL

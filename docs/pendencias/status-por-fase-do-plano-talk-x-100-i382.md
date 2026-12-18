@@ -48,7 +48,14 @@ Nenhuma registrada.
 ## Verificação (13/12/2026)
 - `gh issue view 382` → **CLOSED**;
 - o plano de 100 etapas citado foi substituído pelo V4 (CLAUDE.md, seção Talk X) — não há status a marcar em plano que não é mais a referência.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: DIVERGENTE
 <!-- origem 3844 --> - **Falta**: fechar como obsoleta
+<!-- origem 3963 --> - **Estado**: DIVERGENTE
+<!-- origem 3963 --> - **Falta**: fechar como obsoleta
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 4073 --> - **Estado**: ✅ OBSOLETO (13/12/2026 — plano substituído e issue fechada)
+<!-- origem 4073 --> - **Falta**: nada — plano citado foi substituído pelo V4 e a issue está fechada
+<!-- origem 4073 --> ## Verificação (13/12/2026)
+<!-- origem 4073 --> - `gh issue view 382` → **CLOSED**;
+<!-- origem 4073 --> - o plano de 100 etapas citado foi substituído pelo V4 (CLAUDE.md, seção Talk X) — não há status a marcar em plano que não é mais a referência.

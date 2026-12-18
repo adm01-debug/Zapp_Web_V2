@@ -11462,6 +11462,38 @@
         "manual"
       ],
       "reason": "Teste de banco descartavel (Postgres proprio) do motor de fluxos do Chatbot (L-04). Sem vinculo automatico hoje; execucao manual controlada."
+    },
+    {
+      "id": "legacy-painel-eventos-rpc",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/painel-eventos-rpc.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/painel-eventos-rpc.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato estatico das RPCs do painel de eventos (guarda em toda funcao, SECURITY DEFINER com search_path, nada para anon, trilha por acao, teto de 24h da janela). Roda na CI pelo laco de scripts/db-audit/*.test.mjs do .github/workflows/db-guard.yml; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-painel-limiares-rpc",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/painel-limiares-rpc.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/painel-limiares-rpc.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato estatico das RPCs do painel de limiares (guarda de leitura x escrita, SECURITY DEFINER com search_path, nada para anon, trilha por acao, janela de preco fechada, sinal de operacao so atualizado). Roda na CI pelo laco de scripts/db-audit/*.test.mjs do .github/workflows/db-guard.yml; o dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
