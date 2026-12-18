@@ -52,10 +52,8 @@ const bancoDasDispensas = supabase as unknown as { from(tabela: string): Consult
 /** Alias usado pelo `QueuesView` e pelos testes de contrato da tela. */
 export const chaveDoAlerta = chaveDaDispensa;
 
-/** Alias de compatibilidade: o alerta está dispensado quando `silenciaAlerta` diz que sim. */
-export function alertaDispensado(estado: EstadoDaDispensa | undefined, severityAtual: QueueAlertSeverity): boolean {
-  return silenciaAlerta(estado, severityAtual);
-}
+/** Aliases usados pelo `QueuesView` e pelos testes. */
+export const alertaDispensado = silenciaAlerta;
 
 export function chaveDaDispensa(queueId: string, alertType: QueueAlertType): string {
   return `${queueId}-${alertType}`;
@@ -90,7 +88,10 @@ export function mapDismissalRows(rows: LinhaDeDispensa[] | null): Record<string,
  * severidade atual: dispensa de `critical` cobre tudo; dispensa de `warning` NÃO cobre
  * `critical`.
  */
-export function silenciaAlerta(estado: EstadoDaDispensa | undefined, severity: QueueAlertSeverity): boolean {
+export function silenciaAlerta(
+  estado: Pick<EstadoDaDispensa, 'kind' | 'severity'> | undefined,
+  severity: QueueAlertSeverity,
+): boolean {
   if (!estado || estado.kind !== 'dismiss') return false;
   if (estado.severity === 'critical') return true;
   return severity !== 'critical';
