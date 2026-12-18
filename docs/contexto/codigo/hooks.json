@@ -971,7 +971,7 @@
    "hooks_exportados": [
     "useGlobalSearchData"
    ],
-   "linhas": 419,
+   "linhas": 420,
    "dominio": "components/inbox",
    "tabelas": [
     "contacts",

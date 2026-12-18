@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3120,
+ "total": 3121,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2812
+  "unit": 2813
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2345
+   "arquivos": 2346
   },
   {
    "padrao": "outro",
@@ -12252,12 +12252,12 @@
   {
    "arquivo": "src/components/notifications/__tests__/ScreenProtectionToggle.dica.test.tsx",
    "tipo": "unit",
-   "linhas": 84,
+   "linhas": 93,
    "testa": [
     "src/components/notifications/ScreenProtectionToggle.tsx",
     "src/components/ui/tooltip.tsx"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/components/notifications/__tests__/SoundVolumeControl.test.tsx",
@@ -23482,6 +23482,15 @@
    "casos": 27
   },
   {
+   "arquivo": "src/lib/__tests__/tag-colors.test.ts",
+   "tipo": "unit",
+   "linhas": 26,
+   "testa": [
+    "src/lib/tag-colors.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/__tests__/talkxCsv.test.ts",
    "tipo": "unit",
    "linhas": 30,
@@ -24605,8 +24614,9 @@
   {
    "arquivo": "src/services/__tests__/inbox.service.test.ts",
    "tipo": "unit",
-   "linhas": 79,
+   "linhas": 80,
    "testa": [
+    "src/lib/tag-colors.ts",
     "src/services/inbox.service.ts"
    ],
    "casos": 3
@@ -30054,6 +30064,7 @@
   "src/lib/storage_object_upload.ts": 1,
   "src/lib/supabaseHelpers.ts": 3,
   "src/lib/supervisorPriority.ts": 1,
+  "src/lib/tag-colors.ts": 2,
   "src/lib/talkxCsv.ts": 1,
   "src/lib/tasks/promiseTaskKey.ts": 2,
   "src/lib/teamChatDraftSession.ts": 1,

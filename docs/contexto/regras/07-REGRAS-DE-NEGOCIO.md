@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a0e9985475` · branch `main` · 2026-12-18 00:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `57bb130b12` · branch `main` · 2026-12-18 00:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4974,7 +4974,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25353 testes em 2717 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25359 testes em 2718 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5278,7 +5278,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx` | 17 | TeamChatHeader — fixar/arquivar · sem callback não há item (nem placeholder desabilitado) · itens habilitados disparam o callback e o rótulo segue o estado · TeamChatHeader — renomear, sair, transferir … |
 | `src/components/ui/__tests__/timers-unmount.test.tsx` | 17 | skip-link · não abre varredura por intervalo e limpa o aviso de Tab no unmount · não renderiza <nav> vazio quando nenhum alvo existe na tela · a detecção de alvo é por mutação do documento, não por intervalo … |
 | `src/hooks/__tests__/useAudioRecorder.test.ts` | 17 | useAudioRecorder · initializes with isRecording false · initializes with duration 0 · initializes with audioUrl null … |
-| … +2417 linhas — lista completa em `context.json` | | |
+| … +2418 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

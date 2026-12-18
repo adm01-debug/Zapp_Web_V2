@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a0e9985475186bbac0908d6f579d4ff1aa5b0bd0",
+  "commit": "57bb130b1270452bf68fb32023b7ca6f6c799262",
   "branch": "main",
-  "data_commit": "2026-12-18T00:26:25Z",
+  "data_commit": "2026-12-18T00:55:17Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "57bb130b",
+    "data": "2026-12-18",
+    "assunto": "feat(design): dicas uniformes e legenda do ponto azul (Z03) (#3855)"
+   },
    {
     "sha": "a0e99854",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "1aa70b97",
     "data": "2026-12-15",
     "assunto": "feat(integracoes): emite cliente.respondeu v1 a cada resposta de cliente (#4115)"
-   },
-   {
-    "sha": "33fb4e5d",
-    "data": "2026-12-15",
-    "assunto": "docs(ledger): fecha E15 e F17 com prova conferida na main (#3959)"
    }
   ],
-  "arquivos_mudados_7d": 1095,
+  "arquivos_mudados_7d": 1105,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 882
+    "mudancas": 883
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -192,8 +192,8 @@
     "mudancas": 138
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 129
+    "pasta": "src/lib/__tests__",
+    "mudancas": 130
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
+    "commits": 293
    },
    {
     "autor": "dependabot[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 3
+    "commits": 2
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 15522,
-  "arquivos_codigo": 5661,
-  "linhas_codigo": 1039751,
+  "arquivos_total": 15524,
+  "arquivos_codigo": 5663,
+  "linhas_codigo": 1039824,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 276,
   "migrations": 1289,
   "cron_jobs": 56,
-  "testes": 3120,
+  "testes": 3121,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4033
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2504,
-   "linhas": 422506
+   "linhas": 422519
   },
   "src/config": {
    "arquivos": 3,
@@ -799,8 +799,8 @@
    "linhas": 17858
   },
   "src/lib": {
-   "arquivos": 330,
-   "linhas": 43049
+   "arquivos": 332,
+   "linhas": 43109
   },
   "src/main.tsx": {
    "arquivos": 1,

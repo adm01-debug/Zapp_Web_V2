@@ -9368,7 +9368,7 @@
     "Sidebar"
    ],
    "export_default": null,
-   "linhas": 278,
+   "linhas": 280,
    "dominio": "components/layout",
    "hooks_locais": [
     "useMyWorkItemsBadgeInfo",
@@ -10246,7 +10246,7 @@
     "ScreenProtectionToggle"
    ],
    "export_default": null,
-   "linhas": 74,
+   "linhas": 75,
    "dominio": "components/notifications",
    "hooks_locais": [],
    "tabelas": [],

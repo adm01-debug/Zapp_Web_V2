@@ -5317,7 +5317,8 @@
    "src/lib/crmIntegration.ts",
    "src/lib/emailThreadQuery.ts",
    "src/lib/logger.ts",
-   "src/lib/postgrestFilters.ts"
+   "src/lib/postgrestFilters.ts",
+   "src/lib/tag-colors.ts"
   ],
   "src/components/integrations/BitrixIntegrationView.tsx": [
    "src/components/ui/badge.tsx",
@@ -12068,7 +12069,8 @@
   ],
   "src/services/inbox.service.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/fetchAllRows.ts"
+   "src/lib/fetchAllRows.ts",
+   "src/lib/tag-colors.ts"
   ],
   "src/services/index.ts": [
    "src/services/auth.service.ts",

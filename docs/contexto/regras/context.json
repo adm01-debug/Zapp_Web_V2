@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a0e9985475186bbac0908d6f579d4ff1aa5b0bd0",
+  "sha": "57bb130b1270452bf68fb32023b7ca6f6c799262",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 00:30 UTC",
-  "files_total": 15371,
-  "code_files": 8834,
-  "code_lines": 1345464
+  "generated_at": "2026-12-18 00:59 UTC",
+  "files_total": 15373,
+  "code_files": 8836,
+  "code_lines": 1345537
  },
  "version": "1.3.2",
- "facts_hash": "e253baf679f18522",
+ "facts_hash": "d30bfeb0585609f0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -370,7 +370,7 @@
   "languages": {
    ".sql": 3200,
    ".tsx": 2712,
-   ".ts": 2281,
+   ".ts": 2283,
    ".mjs": 514,
    ".py": 125,
    ".cjs": 19,
@@ -92348,7 +92348,7 @@
   {
    "module": "src/components",
    "files": 2504,
-   "lines": 422506,
+   "lines": 422519,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -93052,8 +93052,8 @@
   },
   {
    "module": "src/lib",
-   "files": 330,
-   "lines": 43049,
+   "files": 332,
+   "lines": 43109,
    "tables": [
     "contacts",
     "conversation_tasks",
@@ -197078,6 +197078,10 @@
    },
    {
     "file": "src/components/notifications/__tests__/ScreenProtectionToggle.dica.test.tsx",
+    "name": "ligado: a dica explica o ponto azul, igual ao sino"
+   },
+   {
+    "file": "src/components/notifications/__tests__/ScreenProtectionToggle.dica.test.tsx",
     "name": "a dica sai à direita do botão"
    },
    {
@@ -241105,6 +241109,26 @@
     "name": "o texto que a tela mostra bate com o cálculo (mesmos limiares)"
    },
    {
+    "file": "src/lib/__tests__/tag-colors.test.ts",
+    "name": "getTagColor"
+   },
+   {
+    "file": "src/lib/__tests__/tag-colors.test.ts",
+    "name": "é determinística: a mesma etiqueta tem sempre a mesma cor"
+   },
+   {
+    "file": "src/lib/__tests__/tag-colors.test.ts",
+    "name": "não devolve uma cor única para toda etiqueta"
+   },
+   {
+    "file": "src/lib/__tests__/tag-colors.test.ts",
+    "name": "devolve hex válido de 7 caracteres"
+   },
+   {
+    "file": "src/lib/__tests__/tag-colors.test.ts",
+    "name": "etiqueta vazia cai na cor padrão em vez de quebrar"
+   },
+   {
     "file": "src/lib/__tests__/talkxCsv.test.ts",
     "name": "buildTalkXCampaignCsvBlob — guard contra fórmula"
    },
@@ -246398,7 +246422,7 @@
    },
    {
     "file": "src/services/__tests__/inbox.service.test.ts",
-    "name": "deduplica, ordena e devolve id = nome com a cor do filtro"
+    "name": "deduplica, ordena e devolve id = nome com a cor derivada da etiqueta"
    },
    {
     "file": "src/services/__tests__/inbox.service.test.ts",
@@ -367203,7 +367227,7 @@
   },
   "src/components/inbox/useGlobalSearchData.ts": {
    "path": "src/components/inbox/useGlobalSearchData.ts",
-   "lines": 419,
+   "lines": 420,
    "exports": [
     "interface SearchResult",
     "type ResultType",
@@ -379392,7 +379416,7 @@
   },
   "src/components/layout/Sidebar.tsx": {
    "path": "src/components/layout/Sidebar.tsx",
-   "lines": 278,
+   "lines": 280,
    "exports": [
     "const Sidebar"
    ]
@@ -382276,7 +382300,7 @@
   },
   "src/components/notifications/ScreenProtectionToggle.tsx": {
    "path": "src/components/notifications/ScreenProtectionToggle.tsx",
-   "lines": 74,
+   "lines": 75,
    "exports": [
     "function ScreenProtectionToggle"
    ]
@@ -382479,7 +382503,7 @@
   },
   "src/components/notifications/__tests__/ScreenProtectionToggle.dica.test.tsx": {
    "path": "src/components/notifications/__tests__/ScreenProtectionToggle.dica.test.tsx",
-   "lines": 84,
+   "lines": 93,
    "is_test": true,
    "params": [
     {
@@ -382496,6 +382520,7 @@
     "Z03 — dica do cadeado no padrão ",
     "ligado: mostra o estado e a ação de desligar",
     "desligado: mostra o estado e a ação de ligar",
+    "ligado: a dica explica o ponto azul, igual ao sino",
     "a dica sai à direita do botão",
     "o clique continua alternando o localStorage"
    ]
@@ -437800,6 +437825,14 @@
     "* Ordem de avaliação (top-down). A PRIMEIRA regra satisfeita define o nível."
    ]
   },
+  "src/lib/tag-colors.ts": {
+   "path": "src/lib/tag-colors.ts",
+   "lines": 34,
+   "exports": [
+    "function getTagColor"
+   ],
+   "doc": "Cor determinística de etiqueta a partir do nome. Etiqueta de contato é texto livre (`contacts.tags`): não existe cor cadastrada no banco. Derivar do nome faz a mesma etiqueta aparecer sempre com a mesma cor em qualquer tela, sem coluna nova e sem consulta extra."
+  },
   "src/lib/tags.ts": {
    "path": "src/lib/tags.ts",
    "lines": 17,
@@ -440518,6 +440551,18 @@
     "PRIORITY_RULES_TEXT (texto exibido ao supervisor)",
     "declara as quatro faixas, na ordem P1→P4",
     "o texto que a tela mostra bate com o cálculo (mesmos limiares)"
+   ]
+  },
+  "src/lib/__tests__/tag-colors.test.ts": {
+   "path": "src/lib/__tests__/tag-colors.test.ts",
+   "lines": 26,
+   "is_test": true,
+   "tests": [
+    "getTagColor",
+    "é determinística: a mesma etiqueta tem sempre a mesma cor",
+    "não devolve uma cor única para toda etiqueta",
+    "devolve hex válido de 7 caracteres",
+    "etiqueta vazia cai na cor padrão em vez de quebrar"
    ]
   },
   "src/lib/__tests__/talkxCsv.test.ts": {
@@ -447048,7 +447093,7 @@
   },
   "src/services/inbox.service.ts": {
    "path": "src/services/inbox.service.ts",
-   "lines": 133,
+   "lines": 132,
    "exports": [
     "interface InboxFilterTag",
     "function fetchInboxFilterTags",
@@ -447779,7 +447824,7 @@
   },
   "src/services/__tests__/inbox.service.test.ts": {
    "path": "src/services/__tests__/inbox.service.test.ts",
-   "lines": 79,
+   "lines": 80,
    "is_test": true,
    "params": [
     {
@@ -447794,7 +447839,7 @@
    "tests": [
     "fetchInboxFilterTags — leitura da camada de serviços",
     "paginando, cobre TODAS as etiquetas (inclusive as que só existem além da primeira página)",
-    "deduplica, ordena e devolve id = nome com a cor do filtro",
+    "deduplica, ordena e devolve id = nome com a cor derivada da etiqueta",
     "erro no meio da leitura sobe — não devolve lista parcial como se fosse o universo"
    ]
   },
@@ -484828,10 +484873,29 @@
   }
  },
  "git": {
-  "sha": "a0e9985475186bbac0908d6f579d4ff1aa5b0bd0",
+  "sha": "57bb130b1270452bf68fb32023b7ca6f6c799262",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "57bb130b",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(design): dicas uniformes e legenda do ponto azul (Z03) (#3855)",
+    "files": [
+     "docs/pendencias/cor-da-etiqueta-derivada-hash-e27.md",
+     "docs/pendencias/dicas-uniformes-legenda-do-ponto-azul-nos-6-cont-z03.md",
+     "src/components/inbox/useGlobalSearchData.ts",
+     "src/components/layout/Sidebar.tsx",
+     "src/components/notifications/ScreenProtectionToggle.tsx",
+     "src/components/notifications/__tests__/ScreenProtectionToggle.dica.test.tsx",
+     "src/components/onboarding/__tests__/defaultTourSteps.alvos.test.tsx",
+     "src/lib/__tests__/tag-colors.test.ts",
+     "src/lib/tag-colors.ts",
+     "src/services/__tests__/inbox.service.test.ts",
+     "src/services/inbox.service.ts"
+    ]
+   },
    {
     "sha": "a0e99854",
     "date": "2026-12-17",
@@ -485754,18 +485818,6 @@
      "docs/pendencias/zod-no-corpo-do-evolution-api-sl050.md",
      "docs/runbooks/CRM_INTEGRATION_ROLLOUT.md"
     ]
-   },
-   {
-    "sha": "8a635d6d",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore(ledger): fecha E09, SL-006 e E83 com o run verde do e2e-logado na main (#4087)",
-    "files": [
-     "docs/pendencias/alerta-da-sua-te-logada-e83.md",
-     "docs/pendencias/e2e-logado-na-main-sl006.md",
-     "docs/pendencias/e2e-logado-verde-e09.md",
-     "docs/pendencias/notificar-falha-da-main-por-whatsapp-sl159.md"
-    ]
    }
   ],
   "hot_files": [
@@ -485784,6 +485836,10 @@
    [
     "scripts/automation.config.json",
     3
+   ],
+   [
+    "docs/pendencias/cor-da-etiqueta-derivada-hash-e27.md",
+    2
    ],
    [
     "docs/pendencias/cidade-uf-origem-preenchidas-em-contacts-x056.md",
@@ -485843,10 +485899,6 @@
    ],
    [
     "supabase/functions/cliente-respondeu-despachar/index.ts",
-    2
-   ],
-   [
-    "docs/pendencias/hista-rico-sem-nova-geraa-a-o-ia069.md",
     2
    ]
   ]
