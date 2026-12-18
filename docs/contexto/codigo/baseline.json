@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5147e65b36c0a4eddaf3266ac1af32323c70df37",
+  "commit": "7a207b55269591cf6b1d3f5412729182648748ee",
   "branch": "main",
-  "data_commit": "2026-12-18T11:55:14Z",
+  "data_commit": "2026-12-18T13:51:10Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7a207b55",
+    "data": "2026-12-18",
+    "assunto": "feat(team-chat): presença real também na lista de conversas (F73/TC-66) (#3936)"
+   },
    {
     "sha": "5147e65b",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "e15b81e2",
     "data": "2026-12-16",
     "assunto": "chore(db): renumera a malha de eventos acima das versões já aplicadas (#4178)"
-   },
-   {
-    "sha": "16a818c8",
-    "data": "2026-12-16",
-    "assunto": "feat(motor-tarefas): instala e agenda o motor de tarefas no banco (#4175)"
    }
   ],
-  "arquivos_mudados_7d": 1068,
+  "arquivos_mudados_7d": 1072,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/team-chat",
-    "mudancas": 138
+    "mudancas": 140
    },
    {
     "pasta": "src/lib/__tests__",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15538,
-  "arquivos_codigo": 5677,
-  "linhas_codigo": 1041979,
+  "arquivos_total": 15539,
+  "arquivos_codigo": 5678,
+  "linhas_codigo": 1042106,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 276,
   "migrations": 1289,
   "cron_jobs": 56,
-  "testes": 3130,
+  "testes": 3131,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4033
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2507,
-   "linhas": 423190
+   "arquivos": 2508,
+   "linhas": 423314
   },
   "src/config": {
    "arquivos": 3,
@@ -788,7 +788,7 @@
   },
   "src/hooks": {
    "arquivos": 1207,
-   "linhas": 191509
+   "linhas": 191512
   },
   "src/i18n": {
    "arquivos": 2,

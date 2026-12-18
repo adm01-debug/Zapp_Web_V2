@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2354)",
+   "co-localizado (__tests__) (2355)",
    "outro (268)",
    "co-localizado (*.test) (233)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(team-chat): presença real também na lista de conversas (F73/TC-66) (#3936)",
    "refactor(inbox): dialogKeys vira fonte unica dos tipos de dialogo do chat (#3930)",
    "chore(ci): guard de coerencia entre checks obrigatorios e workflows (#3926)",
    "feat(i18n): idioma escolhido sobrevive ao reload e espanhol completo (L-16) (#3917)",
-   "docs(ledger): corrige a lição de UI (S46) e fecha a conferência dos guards do banco (F93) (#3886)",
-   "feat(inbox): botao de ligar da mensagem interativa abre a central (Hello V3) (#3851)"
+   "docs(ledger): corrige a lição de UI (S46) e fecha a conferência dos guards do banco (F93) (#3886)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -7503,10 +7503,11 @@
    "canais_realtime": [
     "agent-presence-changes"
    ],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_arquivos": [
     "src/components/layout/AppShell.tsx",
     "src/components/layout/SidebarUserPill.tsx",
+    "src/components/team-chat/TeamConversationList.tsx",
     "src/components/team-chat/TeamMemberDetails.tsx",
     "src/components/team-chat/TeamMemberProfileHeader.tsx",
     "src/components/team-chat/teamPresence.ts",
@@ -7517,7 +7518,7 @@
     "src/hooks/dashboard/useDashboardStats.ts",
     "src/hooks/gamification/useLeaderboard.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/crm/useAgentReassignment.ts",
@@ -14201,7 +14202,7 @@
    "hooks_exportados": [
     "useTeamConversations"
    ],
-   "linhas": 139,
+   "linhas": 140,
    "dominio": "hooks/team-chat",
    "tabelas": [
     "team_conversation_members",

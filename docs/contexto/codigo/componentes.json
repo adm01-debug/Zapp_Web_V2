@@ -14090,10 +14090,11 @@
     "TeamConversationList"
    ],
    "export_default": null,
-   "linhas": 263,
+   "linhas": 289,
    "dominio": "components/team-chat",
    "hooks_locais": [
-    "useActiveDepartments"
+    "useActiveDepartments",
+    "useAgentPresenceMap"
    ],
    "tabelas": [],
    "edges": [],

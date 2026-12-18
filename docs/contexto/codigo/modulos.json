@@ -8559,8 +8559,8 @@
   {
    "modulo": "components/team-chat",
    "arquivos": 30,
-   "testes": 39,
-   "linhas": 5011,
+   "testes": 40,
+   "linhas": 5037,
    "itens_menu": [
     "Teams"
    ],
@@ -15303,7 +15303,7 @@
    "modulo": "hooks/team-chat",
    "arquivos": 23,
    "testes": 33,
-   "linhas": 2777,
+   "linhas": 2780,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

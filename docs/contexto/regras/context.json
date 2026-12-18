@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5147e65b36c0a4eddaf3266ac1af32323c70df37",
+  "sha": "7a207b55269591cf6b1d3f5412729182648748ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 11:56 UTC",
-  "files_total": 15387,
-  "code_files": 8850,
-  "code_lines": 1347692
+  "generated_at": "2026-12-18 13:52 UTC",
+  "files_total": 15388,
+  "code_files": 8851,
+  "code_lines": 1347819
  },
  "version": "1.3.2",
- "facts_hash": "5fedf387f981865a",
+ "facts_hash": "f6becc074966f3ed",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3200,
-   ".tsx": 2715,
+   ".tsx": 2716,
    ".ts": 2293,
    ".mjs": 515,
    ".py": 125,
@@ -88533,7 +88533,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2509,
+  "components_count": 2510,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -92355,8 +92355,8 @@
   },
   {
    "module": "src/components",
-   "files": 2507,
-   "lines": 423190,
+   "files": 2508,
+   "lines": 423314,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -92705,7 +92705,7 @@
   {
    "module": "src/hooks",
    "files": 1207,
-   "lines": 191509,
+   "lines": 191512,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -148911,6 +148911,18 @@
     "file": "src/components/team-chat/TeamConversationList.tsx",
     "field": "type",
     "value": "group",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/team-chat/TeamConversationList.tsx",
+    "field": "type",
+    "value": "direct",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/team-chat/TeamConversationList.tsx",
+    "field": "type",
+    "value": "direct",
     "kind": "compara"
    },
    {
@@ -210174,6 +210186,30 @@
    {
     "file": "src/components/team-chat/__tests__/TeamConversationList.estados.test.tsx",
     "name": "sem carregar e sem conversas mostra o estado vazio real"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamConversationList.presenca.test.tsx",
+    "name": "TeamConversationList — presença real (F73/TC66)"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamConversationList.presenca.test.tsx",
+    "name": "marca a bolinha do outro participante quando ele está online"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamConversationList.presenca.test.tsx",
+    "name": "não marca nada quando o outro está offline"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamConversationList.presenca.test.tsx",
+    "name": "lê a presença quando currentUserId é o profile id (TeamChatPanel)"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamConversationList.presenca.test.tsx",
+    "name": "não atribui presença de grupo à conversa"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamConversationList.presenca.test.tsx",
+    "name": "sem user_id no membro (cache antigo) não inventa presença"
    },
    {
     "file": "src/components/team-chat/__tests__/TeamFilesPanel.test.tsx",
@@ -397726,7 +397762,7 @@
   },
   "src/components/team-chat/TeamConversationList.tsx": {
    "path": "src/components/team-chat/TeamConversationList.tsx",
-   "lines": 263,
+   "lines": 289,
    "exports": [
     "function TeamConversationList"
    ],
@@ -397739,6 +397775,16 @@
     {
      "field": "type",
      "value": "group",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "direct",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "direct",
      "kind": "compara"
     },
     {
@@ -398255,6 +398301,33 @@
     "TeamConversationList — carregando vs vazio",
     "mostra esqueleto enquanto carrega e NÃO anuncia ",
     "sem carregar e sem conversas mostra o estado vazio real"
+   ]
+  },
+  "src/components/team-chat/__tests__/TeamConversationList.presenca.test.tsx": {
+   "path": "src/components/team-chat/__tests__/TeamConversationList.presenca.test.tsx",
+   "lines": 98,
+   "is_test": true,
+   "params": [
+    {
+     "name": "EU_PROFILE",
+     "value": "'profile-eu'"
+    },
+    {
+     "name": "EU_AUTH",
+     "value": "'auth-eu'"
+    },
+    {
+     "name": "OUTRO_AUTH",
+     "value": "'auth-outro'"
+    }
+   ],
+   "tests": [
+    "TeamConversationList — presença real (F73/TC66)",
+    "marca a bolinha do outro participante quando ele está online",
+    "não marca nada quando o outro está offline",
+    "lê a presença quando currentUserId é o profile id (TeamChatPanel)",
+    "não atribui presença de grupo à conversa",
+    "sem user_id no membro (cache antigo) não inventa presença"
    ]
   },
   "src/components/team-chat/__tests__/TeamFilesPanel.test.tsx": {
@@ -433141,7 +433214,7 @@
   },
   "src/hooks/team-chat/teamChatTypes.ts": {
    "path": "src/hooks/team-chat/teamChatTypes.ts",
-   "lines": 122,
+   "lines": 124,
    "exports": [
     "type TeamConversationRow",
     "type TeamConversationMemberRow",
@@ -433590,7 +433663,7 @@
   },
   "src/hooks/team-chat/useTeamConversations.ts": {
    "path": "src/hooks/team-chat/useTeamConversations.ts",
-   "lines": 139,
+   "lines": 140,
    "exports": [
     "function useTeamConversations"
    ],
@@ -485796,10 +485869,24 @@
   }
  },
  "git": {
-  "sha": "5147e65b36c0a4eddaf3266ac1af32323c70df37",
+  "sha": "7a207b55269591cf6b1d3f5412729182648748ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7a207b55",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(team-chat): presença real também na lista de conversas (F73/TC-66) (#3936)",
+    "files": [
+     "docs/pendencias/presena-a-real-f73.md",
+     "docs/pendencias/presena-a-real-tc66.md",
+     "src/components/team-chat/TeamConversationList.tsx",
+     "src/components/team-chat/__tests__/TeamConversationList.presenca.test.tsx",
+     "src/hooks/team-chat/teamChatTypes.ts",
+     "src/hooks/team-chat/useTeamConversations.ts"
+    ]
+   },
    {
     "sha": "5147e65b",
     "date": "2026-12-18",
@@ -486156,32 +486243,11 @@
      "supabase/migrations/20261218120000_external_projects_cadastro.sql",
      "supabase/migrations/20261218140000_external_project_keys.sql"
     ]
-   },
-   {
-    "sha": "4388bf7b",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(integration-messages): restaura edge de envio unificado de mensagens — recupera #4141 (#4163)",
-    "files": [
-     "ESTADO.md",
-     "supabase/config.toml",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/integration-messages/index.test.ts",
-     "supabase/functions/integration-messages/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
-    4
-   ],
-   [
-    "supabase/config.toml",
-    3
-   ],
-   [
-    "supabase/deployment-manifest.json",
     3
    ],
    [
@@ -486191,6 +486257,38 @@
    [
     "docs/pendencias/_ordem.md",
     2
+   ],
+   [
+    "supabase/config.toml",
+    2
+   ],
+   [
+    "supabase/deployment-manifest.json",
+    2
+   ],
+   [
+    "docs/pendencias/presena-a-real-f73.md",
+    1
+   ],
+   [
+    "docs/pendencias/presena-a-real-tc66.md",
+    1
+   ],
+   [
+    "src/components/team-chat/TeamConversationList.tsx",
+    1
+   ],
+   [
+    "src/components/team-chat/__tests__/TeamConversationList.presenca.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/team-chat/teamChatTypes.ts",
+    1
+   ],
+   [
+    "src/hooks/team-chat/useTeamConversations.ts",
+    1
    ],
    [
     "docs/pendencias/componentes-sem-uso-reslimpeza.md",
@@ -486226,30 +486324,6 @@
    ],
    [
     "src/components/settings/__tests__/LanguageSelector.persistencia.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useUserSettings.tema-idioma.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/system/useUserSettings.ts",
-    1
-   ],
-   [
-    "src/i18n/index.ts",
-    1
-   ],
-   [
-    "docs/pendencias/lia-a-o-no-claude-md-s46.md",
-    1
-   ],
-   [
-    ".env.example",
-    1
-   ],
-   [
-    "src/components/inbox/InteractiveMessage.tsx",
     1
    ]
   ]

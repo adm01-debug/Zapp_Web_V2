@@ -8194,11 +8194,13 @@
   ],
   "src/components/team-chat/TeamConversationList.tsx": [
    "src/components/team-chat/DepartmentManagementDialog.tsx",
+   "src/components/team-chat/teamPresence.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/hooks/crm/useAgentPresence.ts",
    "src/hooks/team-chat/teamChatTypes.ts",
    "src/hooks/team-chat/useActiveDepartments.ts",
    "src/lib/utils.ts"
