@@ -15,8 +15,11 @@ const { state } = vi.hoisted(() => ({
     heatmapError: null as unknown,
   },
 }));
+const { toastError } = vi.hoisted(() => ({
+  toastError: vi.fn(),
+}));
 
-vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
+vi.mock('sonner', () => ({ toast: { error: toastError, success: vi.fn() } }));
 
 vi.mock('@/hooks/system/useDownloadPermission', () => ({
   useDownloadPermission: () => ({ canDownload: false, isLoading: false }),
@@ -341,10 +344,12 @@ describe('TalkXCampaignReport', () => {
       },
     };
     renderReport();
-    expect(await screen.findByText('Resumo da Campanha')).toBeInTheDocument();
+    // Audit ZAPP-23: o relatorio nao sai do sistema (CSV/PDF removidos por ordem do dono).
+    expect(await screen.findByRole('button', { name: /E-mail/i })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'PDF' })).toBeNull();
     expect(screen.queryByRole('button', { name: /CSV/i })).toBeNull();
   });
+
   it('monta os cards órfãos resgatados (Fila por Segmento e Linha do Tempo Operacional)', async () => {
     state.segments = [
       { segment_id: 's1', position: 1, total: 2, sent: 2, delivered: 2, failed: 0, remaining: 0, percent: 100, status: 'done', total_segments: 1, pending_segments: 0 },

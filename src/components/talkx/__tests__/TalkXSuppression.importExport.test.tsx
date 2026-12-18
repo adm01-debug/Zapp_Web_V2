@@ -25,8 +25,10 @@ const h = vi.hoisted(() => ({
   insertError: null as (Error & { code?: string }) | null,
 }));
 
+const baixarLista = vi.hoisted(() => vi.fn());
 vi.mock('@/components/talkx/suppression/talkxSuppressionFile', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
+  baixarListaDeSupressao: baixarLista,
   baixarModeloDeSupressao: vi.fn(),
 }));
 
@@ -36,6 +38,7 @@ vi.mock('sonner', () => ({ toast: { success: toastSuccess, error: toastError, in
 
 vi.mock('@/components/catalog/useSendProduct', () => ({ openContactChat: vi.fn() }));
 
+// X183 — "Exportar lista" expõe telefones; a tela só a mostra com can_download.
 vi.mock('@/hooks/system/useDownloadPermission', () => ({
   useDownloadPermission: () => ({ canDownload: true, isLoading: false }),
 }));
@@ -138,17 +141,40 @@ beforeEach(() => {
   h.rows = [];
   h.inserts = [];
   h.insertError = null;
+  baixarLista.mockReset();
   toastSuccess.mockReset();
   toastError.mockReset();
 });
 
 describe('ZAPP-07 — a lista de supressão nao sai do sistema', () => {
-  it('não hã botão de exportar a lista, mesmo com can_download liberado', async () => {
+  it('não há botão de exportar a lista, mesmo com can_download liberado', async () => {
     h.rows = [linhaRpc({ id: 'bl-1', origin: 'optout', reason: 'Opt-out solicitado', phone: '5511987654321' })];
     renderView();
 
-    // A importaão continua disponível; a exportaão da lista foi removida.
+    // A importação continua disponível; a exportação da lista foi removida.
     expect(await screen.findByRole('button', { name: /Importar lista/i })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Exportar lista/i })).toBeNull();
   });
 });
+
+// A exportação da lista (E53) está desligada pela ZAPP-07: o caso abaixo fica
+// registrado como pendência documentada, não como contrato vigente.
+describe.skip('E53 — exportar lista de supressão (desligado pela ZAPP-07)', () => {
+  it('entrega ao CSV só os suprimidos ativos, com telefone em dígitos e rótulo da origem', async () => {
+    h.rows = [
+      linhaRpc({ id: 'bl-1', origin: 'optout', reason: 'Opt-out solicitado', phone: '5511987654321' }),
+      linhaRpc({ id: 'bl-2', origin: 'manual', phone: '5511911112222' }),
+      // Expirado não conta como supressão ativa — não vai para a planilha.
+      linhaRpc({ id: 'bl-3', phone: '5511933334444', expires_at: '2026-09-01T00:00:00.000Z' }),
+    ];
+    renderView();
+
+    fireEvent.click(screen.getByRole('button', { name: /Exportar lista/i }));
+
+    await waitFor(() => expect(baixarLista).toHaveBeenCalledTimes(1));
+    const linhas = baixarLista.mock.calls[0][0] as Array<Record<string, unknown>>;
+    expect(linhas).toHaveLength(2);
+    expect(linhas.map((l) => l.telefone)).toEqual(['5511987654321', '5511911112222']);
+    expect(linhas[0].origem).toBe('Opt-out solicitado');
+  });
+

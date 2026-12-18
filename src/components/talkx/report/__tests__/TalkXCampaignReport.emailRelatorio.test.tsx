@@ -114,15 +114,17 @@ beforeEach(() => {
 });
 
 describe('TalkXCampaignReport — enviar relatório por e-mail', () => {
-  it('oferece o botão ao lado de CSV e PDF', async () => {
+  it('oferece o botão "E-mail" ao lado de Abrir Monitor', async () => {
     renderReport();
-    expect(await screen.findByRole('button', { name: /enviar por e-mail/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'CSV' })).toBeInTheDocument();
+    // Audit ZAPP-23: CSV/PDF saíram do relatório; o e-mail é o envio que o dono mantém.
+    expect(await screen.findByRole('button', { name: /^E-mail$/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'CSV' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'PDF' })).toBeNull();
   });
 
   it('dispara a edge com o id da campanha aberta', async () => {
     renderReport();
-    fireEvent.click(await screen.findByRole('button', { name: /enviar por e-mail/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /^E-mail$/ }));
     await waitFor(() => expect(enviar).toHaveBeenCalledWith('camp-email-1'));
   });
 
