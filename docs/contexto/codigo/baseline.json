@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8c23d09a04a98a5905f5e9850d74b6fa53c315d8",
+  "commit": "4176b808a681384e6c0d09047adf621cf79fa65a",
   "branch": "main",
-  "data_commit": "2026-12-18T22:01:55Z",
+  "data_commit": "2026-12-18T22:21:08Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4176b808",
+    "data": "2026-12-18",
+    "assunto": "fix(seguranca): ZAPP-07 lista de supressao nao pode mais ser exportada (#4146)"
+   },
    {
     "sha": "8c23d09a",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "e2dcb67a",
     "data": "2026-12-18",
     "assunto": "feat(contatos): renomear, atualizar e padrão nos filtros salvos (CT-018) (#3859)"
-   },
-   {
-    "sha": "57bb130b",
-    "data": "2026-12-18",
-    "assunto": "feat(design): dicas uniformes e legenda do ponto azul (Z03) (#3855)"
    }
   ],
-  "arquivos_mudados_7d": 1084,
+  "arquivos_mudados_7d": 1085,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 528
+    "mudancas": 531
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -214,11 +214,11 @@
     "mudancas": 18
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 17
+    "arquivo": "docs/talkx/ESTADOS.md",
+    "mudancas": 18
    },
    {
-    "arquivo": "docs/talkx/ESTADOS.md",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 17
    },
    {
@@ -282,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/talkx/TalkXSuppression.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/hooks/analytics/__tests__/useAIStats.test.tsx",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/hooks/team-chat/README.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15545,
   "arquivos_codigo": 5682,
-  "linhas_codigo": 1042748,
+  "linhas_codigo": 1042660,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2511,
-   "linhas": 423879
+   "linhas": 423791
   },
   "src/config": {
    "arquivos": 3,

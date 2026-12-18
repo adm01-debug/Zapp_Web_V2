@@ -7351,7 +7351,6 @@
    "src/hooks/integrations/useTalkXSuppression.ts",
    "src/hooks/integrations/useTalkXSuppressionReasons.ts",
    "src/hooks/performance/useTimingHooks.ts",
-   "src/hooks/system/useDownloadPermission.ts",
    "src/hooks/talkx/paginacao.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/postgrestFilters.ts",

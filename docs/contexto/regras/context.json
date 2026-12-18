@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8c23d09a04a98a5905f5e9850d74b6fa53c315d8",
+  "sha": "4176b808a681384e6c0d09047adf621cf79fa65a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 22:10 UTC",
+  "generated_at": "2026-12-18 22:22 UTC",
   "files_total": 15394,
   "code_files": 8855,
-  "code_lines": 1348461
+  "code_lines": 1348373
  },
  "version": "1.3.2",
- "facts_hash": "a0ceadd4baa17dbe",
+ "facts_hash": "458f93408efd77b7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -92356,7 +92356,7 @@
   {
    "module": "src/components",
    "files": 2511,
-   "lines": 423879,
+   "lines": 423791,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -110832,10 +110832,6 @@
    {
     "file": "src/components/talkx/TalkXSuppression.tsx",
     "msg": "Escolha uma data de expiração de hoje em diante."
-   },
-   {
-    "file": "src/components/talkx/TalkXSuppression.tsx",
-    "msg": "Não há contatos suprimidos para exportar"
    },
    {
     "file": "src/components/talkx/TalkXSuppression.tsx",
@@ -205581,7 +205577,7 @@
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
-    "name": "o card não promete nada além das cinco ações que existem"
+    "name": "o card não promete nada além das quatro ações que existem"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
@@ -205701,23 +205697,11 @@
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
-    "name": "E53 — importar lista de supressão"
+    "name": "ZAPP-07 — a lista de supressão nao sai do sistema"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
-    "name": "mostra o resumo e grava só as linhas válidas, com origem lista e motivo do catálogo"
-   },
-   {
-    "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
-    "name": "recusa arquivo que não é CSV antes de qualquer gravação"
-   },
-   {
-    "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
-    "name": "E53 — exportar lista de supressão"
-   },
-   {
-    "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
-    "name": "entrega ao CSV só os suprimidos ativos, com telefone em dígitos e rótulo da origem"
+    "name": "não hã botão de exportar a lista, mesmo com can_download liberado"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppression.kpis.test.tsx",
@@ -389860,7 +389844,7 @@
   },
   "src/components/talkx/TalkXSuppression.tsx": {
    "path": "src/components/talkx/TalkXSuppression.tsx",
-   "lines": 1035,
+   "lines": 1018,
    "exports": [
     "function TalkXSuppression"
    ],
@@ -389882,7 +389866,6 @@
     " className=",
     "Erro: ${e.message}",
     "Escolha uma data de expiração de hoje em diante.",
-    "Não há contatos suprimidos para exportar",
     "Opt-out/LGPD não pode ser afrouxado pela edição; remova com a confirmação obrigatória."
    ],
    "params": [
@@ -393219,7 +393202,7 @@
   },
   "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
-   "lines": 367,
+   "lines": 368,
    "is_test": true,
    "rule_comments": [
     "telefone avulso, nem máscara, nem mínimo de 10 dígitos;"
@@ -393228,7 +393211,7 @@
     "TalkXSuppression · Ações da lista no rail (X182/T06-053)",
     "mostra o card ",
     "importar e exportar são ações vivas do card (E53 implementado)",
-    "o card não promete nada além das cinco ações que existem",
+    "o card não promete nada além das quatro ações que existem",
     "tira o ",
     "TalkXSuppression · modal Adicionar contato com duas abas (X182/T06-063)",
     "abre com as abas ",
@@ -393307,18 +393290,12 @@
   },
   "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
-   "lines": 227,
+   "lines": 155,
    "is_test": true,
-   "errors": [
-    ").textContent).toContain("
-   ],
    "doc": "E53 — importar e exportar a lista de supressão em CSV. O inventário do Talk X marcava a importação como parcial: a tela 06 só tinha \"Adicionar contato\" um por vez e nenhuma saída para a lista. O teste passa pelo caminho do usuário: escolhe o arquivo, confere o resumo (entram / já na lista / inválida …",
    "tests": [
-    "E53 — importar lista de supressão",
-    "mostra o resumo e grava só as linhas válidas, com origem lista e motivo do catálogo",
-    "recusa arquivo que não é CSV antes de qualquer gravação",
-    "E53 — exportar lista de supressão",
-    "entrega ao CSV só os suprimidos ativos, com telefone em dígitos e rótulo da origem"
+    "ZAPP-07 — a lista de supressão nao sai do sistema",
+    "não hã botão de exportar a lista, mesmo com can_download liberado"
    ]
   },
   "src/components/talkx/__tests__/TalkXSuppression.kpis.test.tsx": {
@@ -486073,10 +486050,23 @@
   }
  },
  "git": {
-  "sha": "8c23d09a04a98a5905f5e9850d74b6fa53c315d8",
+  "sha": "4176b808a681384e6c0d09047adf621cf79fa65a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4176b808",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): ZAPP-07 lista de supressao nao pode mais ser exportada (#4146)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXSuppression.tsx",
+     "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
+     "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx"
+    ]
+   },
    {
     "sha": "8c23d09a",
     "date": "2026-12-18",
@@ -486416,22 +486406,32 @@
     "files": [
      "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md"
     ]
-   },
-   {
-    "sha": "6d50a315",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(types): espelha zapp_ultimo_sinal_em no contato derivado do WhatsApp (#4226)",
-    "files": [
-     "src/adapters/evolutionAdapter.ts",
-     "src/types/contact.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
     2
+   ],
+   [
+    ".impeccable/hook.cache.json",
+    1
+   ],
+   [
+    "docs/talkx/ESTADOS.md",
+    1
+   ],
+   [
+    "src/components/talkx/TalkXSuppression.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+    1
    ],
    [
     "docs/DEPLOYMENT.md",
@@ -486487,26 +486487,6 @@
    ],
    [
     "docs/crm-integration/PEDIDO-SINGU-CT-111-112.md",
-    1
-   ],
-   [
-    "docs/pendencias/documentos-pedido-ao-singu-dados-filtros-a-rea-p-ct111.md",
-    1
-   ],
-   [
-    "docs/pendencias/documentos-pedido-ao-singu-dados-filtros-a-rea-p-ct112.md",
-    1
-   ],
-   [
-    "docs/pendencias/avatar-foto-iniciais-esta-veis-ct052.md",
-    1
-   ],
-   [
-    "docs/pendencias/dependencia-radix-dropdown-menu-224-bloqueada.md",
-    1
-   ],
-   [
-    "docs/pendencias/galeria-do-mock-04-x089.md",
     1
    ]
   ]
