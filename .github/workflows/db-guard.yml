@@ -34,6 +34,12 @@ defaults:
 permissions:
   contents: read
 
+# Digest da imagem de teste num lugar so: os dois jobs leem daqui.
+# A guarda `scripts/ci/replay-migrations-guard.unit.mjs` proibe repetir o digest
+# dentro do job `replay-migrations` justamente para os dois nao divergirem.
+env:
+  POSTGRES_TEST_IMAGE: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+
 concurrency:
   group: db-guard-offline-${{ github.event.pull_request.number || github.ref }}
   # E21 (auditoria de GitHub Actions, 2026-09-26): cancelava TODO push na
@@ -1899,9 +1905,8 @@ jobs:
     # Sem ela no `env:` do job a variavel chega VAZIA, o harness dos contratos cai no padrao
     # `postgres:17-alpine` (tag pura), o Docker Hub anonimo recusa com "unauthorized: incorrect
     # username or password" e o step morre com "PostgreSQL de teste nao iniciou" -- foi o que
-    # derrubou o X176 no run 49903500441. O digest e o mesmo do job offline-contract.
-    env:
-      POSTGRES_TEST_IMAGE: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+    # derrubou o X176 no run 49903500441. O valor vem do `env:` do workflow (topo do arquivo),
+    # unico lugar do digest: repetir aqui deixaria os dois jobs divergirem.
     steps:
       - name: Baixar o codigo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
