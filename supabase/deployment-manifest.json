@@ -941,8 +941,8 @@
     },
     {
       "path": "supabase/functions/integration-messages/index.ts",
-      "bytes": 38846,
-      "sha256": "a82fe41f089850e760ddaac0e50a94322de14e7362c3343f8b491538a22f7712"
+      "bytes": 42255,
+      "sha256": "680b0247b59b71bcd5a562015eb503245ff862ca1a5a18f021b1620bd5e54ada"
     },
     {
       "path": "supabase/functions/invite-user/index.ts",
@@ -2794,7 +2794,7 @@
       "name": "integration-messages",
       "entrypoint": "supabase/functions/integration-messages/index.ts",
       "verify_jwt": false,
-      "source_sha256": "1e9a4b94a391f17d9d8c24b1ad1c9d2a1997576846d505c952be888460bc3aef",
+      "source_sha256": "e6410d6f34900b6b78cbbc85c38a27bc9c7be23921eb597d7d5ab6c8f6a18282",
       "source_files": [
         "supabase/functions/_shared/ai-jobs.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -3609,5 +3609,5 @@
       ]
     }
   ],
-  "manifest_sha256": "95c547243e5d1c809aae346a0c2d1542fdf68f677492b38ec966651e9f8eca66"
+  "manifest_sha256": "f8358c02e52a1617e928b7fcb44834503deef10bde49b1c3cbc1423bddd477cb"
 }
