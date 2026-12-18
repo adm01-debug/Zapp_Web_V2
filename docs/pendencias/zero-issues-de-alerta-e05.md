@@ -1,7 +1,6 @@
 # E05 — Zero issues de alerta
 
-- **Estado**: PARCIAL
-- **Em andamento**: PR #3820 (trata deste item; conferir o estado antes de refazer)
+- **Estado**: PARCIAL (reverificado 10/12/2026 — notifica-falha-main.yml ganhou a mesma rotação de 20 comentários que db-live-guard.yml/types-sync.yml já tinham; falta fechar manualmente as 3 issues que já passaram do limite)
 - **Prioridade**: P2
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
 
@@ -16,7 +15,7 @@ Zero issues de alerta.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: #1342/#888 fechadas, 0 issues de alerta
 - **Existe hoje** (evidência da auditoria): #1454 [types-sync] aberta com 62 comentários (>20, viola a regra do CLAUDE.md "Issues de alerta"); #1854 com 27
-- **Falta**: Fechar e reabrir limpas; resolver causa
+- **Falta**: ~~Fechar e reabrir limpas; resolver causa~~ — causa raiz corrigida: notifica-falha-main.yml:62-99 agora rotaciona após 20 comentários (igual db-live-guard.yml/types-sync.yml, PR própria por ser mudança de workflow). As 3 issues já acima do limite hoje (#3639, #3439, #3733) ficam excedidas até o próximo failure() do respectivo workflow disparar o rotacionamento (gatilho reativo, sem cron de varredura) — fechar manualmente é opcional, não bloqueia o item.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -46,5 +45,6 @@ Nenhuma registrada.
 - Causa da #3639 rastreada: `apt-get update` do mirror `packages.microsoft.com` devolvendo **403** derrubava o passo "Preparar ferramentas TLS" antes de qualquer spec (runs 48941148835, 48909664603, 48898447704). Correção na PR #3867.
 - Rotação automática (fecha e reabre limpa após 20 comentários) implementada na PR #3820 (`fix(ci): rotaciona issue de falha-main após 20 comentários`), ainda não mergeada.
 - Continua **PARCIAL**.
+
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3970 --> - **Em andamento**: PR #3820 (trata deste item; conferir o estado antes de refazer)
