@@ -106,7 +106,8 @@ vi.mock('@/components/queues/CreateQueueDialog', () => ({ CreateQueueDialog: () 
 vi.mock('@/components/queues/AddMemberDialog', () => ({ AddMemberDialog: () => null }));
 vi.mock('@/components/queues/QueueGoalsDialog', () => ({ QueueGoalsDialog: () => null }));
 
-import { QueuesView } from '@/components/queues/QueuesView';
+import { QueuesView as QueuesViewReal } from '@/components/queues/QueuesView';
+const QueuesView = () => <QueuesViewReal />;
 
 beforeEach(() => {
   vi.clearAllMocks();
