@@ -8,6 +8,7 @@ import { AIProviderCard } from './ai-providers/AIProviderCard';
 import { purposesLosingDefaultProvider } from './ai-providers/deletionImpact';
 import { AIProviderFormDialog } from './ai-providers/AIProviderFormDialog';
 import { AIProviderHealthPanel } from './ai-providers/AIProviderHealthPanel';
+import { AIProviderCredentialAlert } from './ai-providers/AIProviderCredentialAlert';
 
 /**
  * IA-149 — separa administração de operação. A aba "Gestão IA" monta para staff
@@ -57,6 +58,10 @@ export function AIProvidersManager() {
           </CardContent>
         </Card>
       )}
+
+      {/* Credencial recusada vem ANTES do painel de saúde: é o diagnóstico que
+          explica a taxa de erro, e o painel de 24 h a esconde. */}
+      <AIProviderCredentialAlert />
 
       {/* Health Monitoring */}
       <AIProviderHealthPanel />
