@@ -120,8 +120,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sudo apt-get update
+          sudo apt-get update -o Acquire::Retries=3 ||
+            echo "::warning::apt-get update incompleto (mirror de terceiro); seguindo com o arquivo Ubuntu"
           sudo apt-get install --no-install-recommends -y openssl libnss3-tools
+          command -v openssl certutil
       - name: Executar bootstrap, admissão e login reais
         id: bootstrap
         shell: bash
@@ -190,8 +192,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sudo apt-get update
+          sudo apt-get update -o Acquire::Retries=3 ||
+            echo "::warning::apt-get update incompleto (mirror de terceiro); seguindo com o arquivo Ubuntu"
           sudo apt-get install --no-install-recommends -y openssl libnss3-tools
+          command -v openssl certutil
       - name: Validar grupo e executar a suíte no backend descartável
         id: suite
         shell: bash
@@ -255,8 +259,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sudo apt-get update
+          sudo apt-get update -o Acquire::Retries=3 ||
+            echo "::warning::apt-get update incompleto (mirror de terceiro); seguindo com o arquivo Ubuntu"
           sudo apt-get install --no-install-recommends -y openssl libnss3-tools iproute2
+          command -v openssl certutil
       - name: Executar corte nativo Node e três engines
         id: network
         shell: bash
