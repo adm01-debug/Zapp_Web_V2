@@ -5,6 +5,12 @@ export interface VoiceAgentAction {
     query?: string;
     route?: string;
     sortBy?: string;
+    /**
+     * Fonte de `voice-copilot-action` que depende da conversa aberta na tela.
+     * Só as duas de conversa chegam aqui: as outras seis o `voice-agent`
+     * resolve no servidor e não publica (`_shared/voice-consulta.ts`).
+     */
+    consult?: 'get_conversation_summary' | 'search_files_in_conversation';
     filters?: {
       sentiment?: string;
       assigned?: boolean;
