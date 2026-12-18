@@ -11722,10 +11722,11 @@
     "LanguageSelector"
    ],
    "export_default": null,
-   "linhas": 48,
+   "linhas": 59,
    "dominio": "components/settings",
    "hooks_locais": [
-    "useLanguage"
+    "useLanguage",
+    "useUserSettings"
    ],
    "tabelas": [],
    "edges": [],

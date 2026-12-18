@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3128,
+ "total": 3129,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2820
+  "unit": 2821
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2353
+   "arquivos": 2354
   },
   {
    "padrao": "outro",
@@ -13228,6 +13228,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/settings/__tests__/LanguageSelector.persistencia.test.tsx",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "src/components/settings/LanguageSelector.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/components/settings/__tests__/MediaLibraryAdmin.a11y.test.tsx",
    "tipo": "unit",
    "linhas": 214,
@@ -18007,13 +18016,13 @@
   {
    "arquivo": "src/hooks/__tests__/useUserSettings.tema-idioma.test.tsx",
    "tipo": "unit",
-   "linhas": 206,
+   "linhas": 239,
    "testa": [
     "src/hooks/system/useUserSettings.ts",
     "src/hooks/ui/useTheme.ts",
     "src/i18n/index.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useUserSettings.test.tsx",
@@ -29293,6 +29302,7 @@
   "src/components/settings/GlobalSettingsSection.tsx": 1,
   "src/components/settings/IntegrationKeysSection.tsx": 1,
   "src/components/settings/KeyboardShortcutsSettings.tsx": 2,
+  "src/components/settings/LanguageSelector.tsx": 1,
   "src/components/settings/MediaLibraryAdmin.tsx": 5,
   "src/components/settings/MessagesSettings.tsx": 1,
   "src/components/settings/SLAConfigurationManager.tsx": 1,

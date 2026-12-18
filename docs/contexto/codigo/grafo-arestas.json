@@ -6754,6 +6754,7 @@
   "src/components/settings/LanguageSelector.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
+   "src/hooks/system/useUserSettings.ts",
    "src/i18n/index.ts"
   ],
   "src/components/settings/MediaLibraryAdmin.tsx": [

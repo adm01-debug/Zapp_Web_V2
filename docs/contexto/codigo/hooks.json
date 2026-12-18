@@ -13938,7 +13938,7 @@
    "hooks_exportados": [
     "useUserSettings"
    ],
-   "linhas": 331,
+   "linhas": 355,
    "dominio": "hooks/system",
    "tabelas": [
     "user_settings"
@@ -13954,9 +13954,10 @@
     "useTheme"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/inbox/ChatPanel.tsx",
+    "src/components/settings/LanguageSelector.tsx",
     "src/components/settings/SettingsView.tsx",
     "src/components/team-chat/useTeamChatPanel.ts",
     "src/hooks/system/index.ts"
@@ -15323,7 +15324,7 @@
    "hooks_exportados": [
     "useLanguage"
    ],
-   "linhas": 346,
+   "linhas": 407,
    "dominio": "i18n",
    "tabelas": [],
    "rpcs": [],

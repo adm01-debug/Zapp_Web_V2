@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f3c8d9335eab0fe4c50af09207ff9c123e3892e6",
+  "commit": "ea454c6ef7707ff0650384181fa451d69ff11b04",
   "branch": "main",
-  "data_commit": "2026-12-18T09:54:56Z",
+  "data_commit": "2026-12-18T11:27:39Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ea454c6e",
+    "data": "2026-12-18",
+    "assunto": "feat(i18n): idioma escolhido sobrevive ao reload e espanhol completo (L-16) (#3917)"
+   },
+   {
+    "sha": "bc629304",
+    "data": "2026-12-18",
+    "assunto": "docs(ledger): corrige a lição de UI (S46) e fecha a conferência dos guards do banco (F93) (#3886)"
+   },
    {
     "sha": "f3c8d933",
     "data": "2026-12-18",
@@ -121,19 +131,9 @@
     "sha": "68b456f9",
     "data": "2026-12-16",
     "assunto": "docs(ledger): corrige o C16 sobre o MetricComponents estar consumido (#3998)"
-   },
-   {
-    "sha": "1179e43a",
-    "data": "2026-12-16",
-    "assunto": "test(telefonia): prova o escopo do histórico de chamadas (T43/T45) em vez de it.todo (#3979)"
-   },
-   {
-    "sha": "6ee9bfdd",
-    "data": "2026-12-16",
-    "assunto": "feat(canal-externo): porta unica de mensagens do ecossistema pelo WhatsApp — unifica #4143 e #4148 (#4164)"
    }
   ],
-  "arquivos_mudados_7d": 1060,
+  "arquivos_mudados_7d": 1065,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 875
+    "mudancas": 874
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 157
+    "mudancas": 158
    },
    {
     "pasta": "src/components/team-chat",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15536,
-  "arquivos_codigo": 5675,
-  "linhas_codigo": 1041653,
+  "arquivos_total": 15537,
+  "arquivos_codigo": 5676,
+  "linhas_codigo": 1041835,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 276,
   "migrations": 1289,
   "cron_jobs": 56,
-  "testes": 3128,
+  "testes": 3129,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4033
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2506,
-   "linhas": 423135
+   "arquivos": 2507,
+   "linhas": 423199
   },
   "src/config": {
    "arquivos": 3,
@@ -788,11 +788,11 @@
   },
   "src/hooks": {
    "arquivos": 1207,
-   "linhas": 191452
+   "linhas": 191509
   },
   "src/i18n": {
    "arquivos": 2,
-   "linhas": 424
+   "linhas": 485
   },
   "src/integrations": {
    "arquivos": 7,

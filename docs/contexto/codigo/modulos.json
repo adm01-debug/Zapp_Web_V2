@@ -7819,8 +7819,8 @@
   {
    "modulo": "components/settings",
    "arquivos": 49,
-   "testes": 49,
-   "linhas": 8511,
+   "testes": 50,
+   "linhas": 8522,
    "itens_menu": [
     "Configurações",
     "Skins"
@@ -13913,7 +13913,7 @@
    "modulo": "hooks/system",
    "arquivos": 46,
    "testes": 24,
-   "linhas": 6636,
+   "linhas": 6660,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15788,7 +15788,7 @@
    "modulo": "i18n",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 424,
+   "linhas": 485,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

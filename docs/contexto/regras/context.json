@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f3c8d9335eab0fe4c50af09207ff9c123e3892e6",
+  "sha": "ea454c6ef7707ff0650384181fa451d69ff11b04",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 10:27 UTC",
-  "files_total": 15385,
-  "code_files": 8848,
-  "code_lines": 1347366
+  "generated_at": "2026-12-18 11:29 UTC",
+  "files_total": 15386,
+  "code_files": 8849,
+  "code_lines": 1347548
  },
  "version": "1.3.2",
- "facts_hash": "332ca21c3dc3ea89",
+ "facts_hash": "9b73b777709a5070",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3200,
-   ".tsx": 2714,
+   ".tsx": 2715,
    ".ts": 2293,
    ".mjs": 514,
    ".py": 125,
@@ -88533,7 +88533,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2508,
+  "components_count": 2509,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -92355,8 +92355,8 @@
   },
   {
    "module": "src/components",
-   "files": 2506,
-   "lines": 423135,
+   "files": 2507,
+   "lines": 423199,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -92705,7 +92705,7 @@
   {
    "module": "src/hooks",
    "files": 1207,
-   "lines": 191452,
+   "lines": 191509,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -93000,7 +93000,7 @@
   {
    "module": "src/i18n",
    "files": 2,
-   "lines": 424,
+   "lines": 485,
    "tables": [],
    "exports": [
     "index.ts: normalizeLanguage, changeAppLanguage, useLanguage, i18n",
@@ -200144,6 +200144,14 @@
     "name": "o axe não acusa violação nenhuma na tela"
    },
    {
+    "file": "src/components/settings/__tests__/LanguageSelector.persistencia.test.tsx",
+    "name": "LanguageSelector — persistir o idioma escolhido (L-16)"
+   },
+   {
+    "file": "src/components/settings/__tests__/LanguageSelector.persistencia.test.tsx",
+    "name": "grava o código localizado que a coluna do banco usa (pt-BR / en-US / es)"
+   },
+   {
     "file": "src/components/settings/__tests__/MediaLibraryAdmin.a11y.test.tsx",
     "name": "N-151 — controles sem nome na Biblioteca de Mídia"
    },
@@ -218934,6 +218942,14 @@
    {
     "file": "src/hooks/__tests__/useUserSettings.tema-idioma.test.tsx",
     "name": "trocar o idioma grava o código normalizado que o boot entende"
+   },
+   {
+    "file": "src/hooks/__tests__/useUserSettings.tema-idioma.test.tsx",
+    "name": "persistirIdioma aplica na interface e grava a preferência no banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useUserSettings.tema-idioma.test.tsx",
+    "name": "sem sessão, persistirIdioma aplica o idioma mas não escreve no banco"
    },
    {
     "file": "src/hooks/__tests__/useUserSettings.tema-idioma.test.tsx",
@@ -386711,7 +386727,7 @@
   },
   "src/components/settings/LanguageSelector.tsx": {
    "path": "src/components/settings/LanguageSelector.tsx",
-   "lines": 48,
+   "lines": 59,
    "exports": [
     "const LanguageSelector"
    ]
@@ -387164,6 +387180,18 @@
     "nomeia confirmar e cancelar com o atalho da linha em gravação",
     "distingue os botões de restaurar de linhas diferentes",
     "o axe não acusa violação nenhuma na tela"
+   ]
+  },
+  "src/components/settings/__tests__/LanguageSelector.persistencia.test.tsx": {
+   "path": "src/components/settings/__tests__/LanguageSelector.persistencia.test.tsx",
+   "lines": 53,
+   "is_test": true,
+   "errors": [
+    "item ${idioma} não renderizado"
+   ],
+   "tests": [
+    "LanguageSelector — persistir o idioma escolhido (L-16)",
+    "grava o código localizado que a coluna do banco usa (pt-BR / en-US / es)"
    ]
   },
   "src/components/settings/__tests__/MediaLibraryAdmin.a11y.test.tsx": {
@@ -404651,9 +404679,10 @@
   },
   "src/hooks/__tests__/useUserSettings.tema-idioma.test.tsx": {
    "path": "src/hooks/__tests__/useUserSettings.tema-idioma.test.tsx",
-   "lines": 206,
+   "lines": 239,
    "is_test": true,
    "rule_comments": [
+    "Um campo só: o upsert não pode zerar tema/tamanho de fonte da mesma linha.",
     "upsert não pode devolver o valor lido no mount."
    ],
    "tests": [
@@ -404661,6 +404690,8 @@
     "hidrata tema e idioma do banco no login (outro dispositivo, cache local vazio)",
     "trocar o tema muda a interface na hora e deixa o cache pronto para recarregar",
     "trocar o idioma grava o código normalizado que o boot entende",
+    "persistirIdioma aplica na interface e grava a preferência no banco",
+    "sem sessão, persistirIdioma aplica o idioma mas não escreve no banco",
     "resposta atrasada do banco não desfaz a escolha feita na tela",
     "resposta que chega depois do unmount não toca no estado",
     "saveSettings não grava browser_notifications_enabled (posse do useNotificationSettings)"
@@ -432407,7 +432438,7 @@
   },
   "src/hooks/system/useUserSettings.ts": {
    "path": "src/hooks/system/useUserSettings.ts",
-   "lines": 331,
+   "lines": 355,
    "exports": [
     "interface UserSettings",
     "function useUserSettings"
@@ -432416,6 +432447,10 @@
     {
      "table": "user_settings",
      "op": "select"
+    },
+    {
+     "table": "user_settings",
+     "op": "upsert"
     },
     {
      "table": "user_settings",
@@ -435777,7 +435812,7 @@
   },
   "src/i18n/index.ts": {
    "path": "src/i18n/index.ts",
-   "lines": 346,
+   "lines": 407,
    "exports": [
     "const normalizeLanguage",
     "const changeAppLanguage",
@@ -485740,10 +485775,33 @@
   }
  },
  "git": {
-  "sha": "f3c8d9335eab0fe4c50af09207ff9c123e3892e6",
+  "sha": "ea454c6ef7707ff0650384181fa451d69ff11b04",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ea454c6e",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(i18n): idioma escolhido sobrevive ao reload e espanhol completo (L-16) (#3917)",
+    "files": [
+     "docs/pendencias/internacionalizaa-a-o-pt-en-es-l16.md",
+     "src/components/settings/LanguageSelector.tsx",
+     "src/components/settings/__tests__/LanguageSelector.persistencia.test.tsx",
+     "src/hooks/__tests__/useUserSettings.tema-idioma.test.tsx",
+     "src/hooks/system/useUserSettings.ts",
+     "src/i18n/index.ts"
+    ]
+   },
+   {
+    "sha": "bc629304",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(ledger): corrige a lição de UI (S46) e fecha a conferência dos guards do banco (F93) (#3886)",
+    "files": [
+     "docs/pendencias/lia-a-o-no-claude-md-s46.md"
+    ]
+   },
    {
     "sha": "f3c8d933",
     "date": "2026-12-18",
@@ -486195,39 +486253,6 @@
      "supabase/functions/_shared/evolution-media.ts",
      "supabase/functions/_shared/evolution-webhook-messages.ts"
     ]
-   },
-   {
-    "sha": "ad733cfb",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(link): deeplink para conversa do colaborador abre a conversa certa (#4109)",
-    "files": [
-     "scripts/ci/command-palette-contacts.unit.mjs",
-     "src/components/groups/GroupsView.tsx",
-     "src/components/inbox/RealtimeInboxView.tsx",
-     "src/components/layout/AppShell.tsx",
-     "src/components/system/EntradaDeepLinkZapp.tsx",
-     "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
-     "src/hooks/chat/useGroupsManager.ts",
-     "src/lib/__tests__/deepLinkZapp.test.ts",
-     "src/lib/__tests__/entradaLinkPendente.test.ts",
-     "src/lib/broadcastPendente.ts",
-     "src/lib/deepLinkZapp.ts",
-     "src/lib/openContactChat.ts",
-     "src/lib/rascunhoExterno.ts",
-     "src/services/contact.service.ts"
-    ]
-   },
-   {
-    "sha": "01000e42",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(infra): deploy de escopo publica só a função pedida (#4155)",
-    "files": [
-     ".github/workflows/deploy-functions.yml",
-     "scripts/edge-deploy/deploy-plan.mjs",
-     "scripts/edge-deploy/deploy-plan.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -486264,6 +486289,34 @@
     2
    ],
    [
+    "docs/pendencias/internacionalizaa-a-o-pt-en-es-l16.md",
+    1
+   ],
+   [
+    "src/components/settings/LanguageSelector.tsx",
+    1
+   ],
+   [
+    "src/components/settings/__tests__/LanguageSelector.persistencia.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useUserSettings.tema-idioma.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/system/useUserSettings.ts",
+    1
+   ],
+   [
+    "src/i18n/index.ts",
+    1
+   ],
+   [
+    "docs/pendencias/lia-a-o-no-claude-md-s46.md",
+    1
+   ],
+   [
     ".env.example",
     1
    ],
@@ -486281,34 +486334,6 @@
    ],
    [
     "src/lib/helloWeb.ts",
-    1
-   ],
-   [
-    "docs/pendencias/sea-a-o-contatos-no-claude-md-c10094.md",
-    1
-   ],
-   [
-    "docs/pendencias/autorizaa-a-o-por-is-admin-or-supervisor-r9.md",
-    1
-   ],
-   [
-    "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y09.md",
-    1
-   ],
-   [
-    "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y10.md",
-    1
-   ],
-   [
-    "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y12.md",
-    1
-   ],
-   [
-    "docs/pendencias/inlinar-predicado-de-visibilidade-no-search-cont-w41.md",
-    1
-   ],
-   [
-    "docs/pendencias/sla-de-resolua-a-o-slares.md",
     1
    ]
   ]
