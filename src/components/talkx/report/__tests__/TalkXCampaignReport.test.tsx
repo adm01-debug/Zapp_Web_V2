@@ -15,10 +15,12 @@ const { state } = vi.hoisted(() => ({
     heatmapError: null as unknown,
   },
 }));
-const { toastError } = vi.hoisted(() => ({
+const { pdfBuilder, toastError } = vi.hoisted(() => ({
+  pdfBuilder: vi.fn(),
   toastError: vi.fn(),
 }));
 
+vi.mock('@/lib/talkxReportPdf', () => ({ buildTalkXCampaignPdfBlob: pdfBuilder }));
 vi.mock('sonner', () => ({ toast: { error: toastError, success: vi.fn() } }));
 
 vi.mock('@/hooks/system/useDownloadPermission', () => ({
@@ -335,7 +337,7 @@ describe('TalkXCampaignReport', () => {
     const perf = await screen.findByTestId('performance');
     expect(perf.getAttribute('data-has-conversion')).toBe('false');
   });
-  it('nao oferece exportacao: sem botoes CSV ou PDF no relatorio', async () => {
+  it('falha ao gerar o PDF avisa o usuário e libera o botão', async () => {
     state.report = {
       kpis: {
         total_recipients: 100, sent_count: 100, delivered_count: 90,
@@ -343,11 +345,11 @@ describe('TalkXCampaignReport', () => {
         delivery_rate_pct: 90, duration_secs: 300,
       },
     };
+    pdfBuilder.mockRejectedValueOnce(new Error('chunk jspdf indisponível'));
     renderReport();
-    // Audit ZAPP-23: o relatorio nao sai do sistema (CSV/PDF removidos por ordem do dono).
-    expect(await screen.findByRole('button', { name: /E-mail/i })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'PDF' })).toBeNull();
-    expect(screen.queryByRole('button', { name: /CSV/i })).toBeNull();
+    fireEvent.click(await screen.findByRole('button', { name: 'PDF' }));
+    await waitFor(() => expect(toastError).toHaveBeenCalledWith('Não foi possível gerar o PDF. Tente novamente.'));
+    expect(screen.getByRole('button', { name: 'PDF' })).toBeEnabled();
   });
 
   it('monta os cards órfãos resgatados (Fila por Segmento e Linha do Tempo Operacional)', async () => {

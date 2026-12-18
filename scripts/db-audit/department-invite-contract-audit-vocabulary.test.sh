@@ -37,7 +37,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261007012808_department_invite_contract_audit_vocabulary.sql"
 compat_migration="$repo_root/supabase/migrations/20261030143745_team_chat_audit_actions_legacy_compat.sql"
-mig_membros="$repo_root/supabase/migrations/20261214120500_team_chat_membros_e_convite_rpc.sql"
+mig_membros="$repo_root/supabase/migrations/20261214120100_team_chat_membros_e_convite_rpc.sql"
 mig_e14="$repo_root/supabase/migrations/20260928500000_team_chat_e14_department_invitations_schema.sql"
 mig_e15="$repo_root/supabase/migrations/20260928510000_team_chat_e15_accept_department_invite_rpc.sql"
 mig_e16="$repo_root/supabase/migrations/20260928520000_team_chat_e16_create_department_invite_rpc.sql"

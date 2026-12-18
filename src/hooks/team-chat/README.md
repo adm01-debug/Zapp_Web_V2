@@ -166,5 +166,5 @@ Os tipos de linha saem de `types.ts` em vez de serem escritos à mão:
   fora deste módulo.
 - Nenhuma gravação direta em `department_audit_logs` sobrou nos hooks: inclusão, remoção,
   criação e exclusão de convite e WhatsApp passam por RPC `security definer` que decide a
-  permissão e grava a auditoria (`20261214120500_team_chat_membros_e_convite_rpc.sql`). O `INSERT`
+  permissão e grava a auditoria (`20261214120100_team_chat_membros_e_convite_rpc.sql`). O `INSERT`
   de `authenticated` segue revogado de propósito (20260928530000).
