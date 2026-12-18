@@ -1,11 +1,15 @@
-import { useState, useRef, useCallback, useEffect, lazy, Suspense } from 'react';
+import { useState, useRef, useCallback, useEffect, useMemo, lazy, Suspense } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Filter, AlertTriangle } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 import { PageHeader } from '../../hospedeiro/PageHeader';
 import { Switch } from '@/components/ui/switch';
 import { useMyWorkItems }   from '../../hooks/tasks/useMyWorkItems';
 import { openContactChat }  from '../../hospedeiro/useSendProduct';
-import { memoizedApplyFilters, memoizedBucketByDue, memoizedBucketByStatus, memoizedKpis } from '../../hooks/tasks/workItemAggregates';
+import { memoizedApplyFilters, memoizedBucketByDue, memoizedBucketByStatus, memoizedKpis, bucketByStatus } from '../../hooks/tasks/workItemAggregates';
+import { useQuadros } from '../../hooks/tasks/useQuadros';
+import { colunasDoQuadro, escolherQuadro, chaveDoQuadro } from '../../hooks/tasks/colunasPorTime';
+import type { WorkItemEquipe } from '../../hooks/tasks/workItemExtra.types';
+import { QuadroSelector, CHAVE_SEM_QUADRO } from './board/QuadroSelector';
 import { countDoing } from '../../hooks/tasks/workItemMachine';
 import { useTasksFilters }  from '../../hooks/tasks/useTasksFilters';
 import type { WorkItem, WorkItemStatus } from '../../hooks/tasks/workItem.types';
@@ -22,6 +26,10 @@ import { TasksListMode }    from './list/TasksListMode';
 import { TasksBoardMode }   from './board/TasksBoardMode';
 import { TasksAgendaMode }  from './agenda/TasksAgendaMode';
 import { WorkItemSheet }    from './shared/WorkItemSheet';
+import { CancelarTarefaDialog } from './shared/CancelarTarefaDialog';
+import { usePedeMotivo, usePerdidos, perdidosKey } from '../../hooks/tasks/usePerda';
+import { useQueryClient } from '@tanstack/react-query';
+import { obterAdaptadorTarefas } from '../../adapter';
 import { TasksHeaderMenu }  from './shared/TasksHeaderMenu';
 import { useTasksUi }       from './shared/tasksUi';
 
@@ -101,6 +109,45 @@ export function TasksModule() {
   const kpiReal      = hook.kpis;
   const doingReal    = countDoing(hook.items);
   const byStatusReal = hook.byStatus;
+
+  // A-03: vários quadros por time. A fonte que sabe listar quadros (tabela
+  // `tarefas`) liga o seletor; a do Zapp não tem e o Quadro segue como sempre.
+  // O quadro à vista vai na URL (`?quadro=<slug>`), como o `?task=`.
+  const quadrosCfg = useQuadros();
+  const [chaveQuadro, setChaveQuadro] = useState<string | null>(
+    () => new URLSearchParams(window.location.search).get('quadro'),
+  );
+  const trocarQuadro = useCallback((chave: string) => {
+    setChaveQuadro(chave);
+    const url = new URL(window.location.href);
+    url.searchParams.set('quadro', chave);
+    window.history.replaceState(null, '', url.pathname + url.search);
+  }, []);
+  const temQuadros = quadrosCfg.quadros.length > 0;
+  const quadroAtual = temQuadros && chaveQuadro !== CHAVE_SEM_QUADRO
+    ? escolherQuadro(quadrosCfg.quadros, chaveQuadro)
+    : null;
+  const colunasDoAtual = useMemo(
+    () => (quadroAtual ? colunasDoQuadro(quadrosCfg.colunas, quadroAtual.id) : []),
+    [quadroAtual, quadrosCfg.colunas],
+  );
+  // Quadro sem colunas próprias ainda: as 5 padrão (e nada de coluna_id no banco).
+  const colunasQuadro = colunasDoAtual.length > 0 ? colunasDoAtual : undefined;
+  const noQuadroAtual = useCallback((i: WorkItem) => {
+    const e = i as WorkItemEquipe;
+    if (!temQuadros) return true;
+    if (!quadroAtual) return !e.quadro_id && !e.coluna_id && !e.coluna_retida_id;  // "sem quadro"
+    if (e.quadro_id === quadroAtual.id) return true;
+    return colunasDoAtual.some(c => c.id === e.coluna_id || c.id === e.coluna_retida_id);
+  }, [temQuadros, quadroAtual, colunasDoAtual]);
+  const byStatusQuadro = useMemo(
+    () => (temQuadros ? bucketByStatus(items.filter(noQuadroAtual)) : byStatus),
+    [temQuadros, items, noQuadroAtual, byStatus],
+  );
+  const byStatusRealQuadro = useMemo(
+    () => (temQuadros ? bucketByStatus(hook.items.filter(noQuadroAtual)) : byStatusReal),
+    [temQuadros, hook.items, noQuadroAtual, byStatusReal],
+  );
 
   // Etapa 023 (cartão T13): o KPI "Atrasadas"/"Para hoje" é um BOTÃO de
   // recorte de prazo. Ele escreve no MESMO filtro da barra (`setDue`) — nada de
@@ -220,6 +267,42 @@ export function TasksModule() {
     void move(item, to, opts);
   }, [move, anunciarMovimento]);
 
+  // A-04: perda com motivo. A fonte com lista de motivos (tabela `tarefas`) faz o
+  // "Cancelar" abrir a escolha do motivo e mostra a coluna "Perdido / Cancelado";
+  // a do Zapp cancela direto, como sempre.
+  const pedeMotivo = usePedeMotivo();
+  const queryClient = useQueryClient();
+  const usuarioIdPerda = obterAdaptadorTarefas().useUsuarioId();
+  const [cancelando, setCancelando] = useState<WorkItem | null>(null);
+  const perdidosTodos = usePerdidos();
+  const perdidos = useMemo(
+    () => (perdidosTodos ? perdidosTodos.filter(noQuadroAtual) : undefined),
+    [perdidosTodos, noQuadroAtual],
+  );
+  const pedirCancelar = useCallback((item: WorkItem) => {
+    if (pedeMotivo) setCancelando(item);
+    else void deleteItem(item);
+  }, [pedeMotivo, deleteItem]);
+  const confirmarCancelar = useCallback((item: WorkItem, motivo: string) => {
+    setCancelando(null);
+    hook.cancel(item, motivo)
+      .then(() => queryClient.invalidateQueries({ queryKey: perdidosKey(usuarioIdPerda) }))
+      .catch(() => { /* o hook já avisou e desfez o otimista */ });
+  }, [hook, queryClient, usuarioIdPerda]);
+
+  // A-03/A-05: no quadro de time o arrasto grava a coluna nova e troca o limite
+  // pessoal de 3 pelo do quadro; sem colunas próprias (padrão) não há coluna_id
+  // para gravar — o id da coluna padrão é o próprio status.
+  const moverNoQuadro = useCallback((item: WorkItem, to: WorkItemStatus, opts?: MoveOpts) => {
+    if (!opts) { moverComAviso(item, to); return; }
+    const { coluna_id, limitePorPessoa: _limite, ...resto } = opts;
+    moverComAviso(item, to, {
+      ...resto,
+      ...(colunasQuadro && coluna_id ? { coluna_id } : {}),
+      ...(quadroAtual ? { limitePorPessoa: quadroAtual.limite_por_pessoa ?? null } : {}),
+    });
+  }, [moverComAviso, colunasQuadro, quadroAtual]);
+
   // Etapa 78: "Tarefa criada" cobre as três portas de captura (QuickAdd do
   // cabeçalho, da coluna e da Agenda).
   const criarComAviso = useCallback(async (input: WorkItemInput) => {
@@ -235,6 +318,26 @@ export function TasksModule() {
       destaqueTimer.current = window.setTimeout(() => setDestaqueId(null), 1200);
     }
   }, [createAndGetId, anunciar]);
+
+  // A-05: o menu "Mover para" do cartão no quadro de time segue o limite do
+  // quadro; na Lista e na Agenda ("Minhas tarefas") vale o pessoal de 3.
+  const moverParaNoQuadro = useCallback((item: WorkItem, to: WorkItemStatus) => {
+    if (!quadroAtual) { handleMoveTo(item, to); return; }
+    if (to === 'waiting') { abrirSheet(item, 'waiting_reason'); return; }
+    anunciarMovimento(item, to);
+    void move(item, to, { limitePorPessoa: quadroAtual.limite_por_pessoa ?? null });
+  }, [quadroAtual, handleMoveTo, abrirSheet, anunciarMovimento, move]);
+
+  // A-03: o "+" da coluna de entrada do quadro de time cria a tarefa NAQUELE quadro.
+  const criarNoQuadro = useCallback((input: WorkItemInput) => {
+    if (!quadroAtual) return criarComAviso(input);
+    const status = input.status ?? 'backlog';
+    return criarComAviso({
+      ...input,
+      quadroId: quadroAtual.id,
+      colunaId: colunasQuadro?.find(c => c.status === status)?.id ?? null,
+    });
+  }, [criarComAviso, quadroAtual, colunasQuadro]);
 
   // Etapa 28: o DnD cai no mesmo portão quando solta em Aguardando sem motivo.
   const handleRequestWaitingReason = useCallback((item: WorkItem) => {
@@ -283,8 +386,8 @@ export function TasksModule() {
     if (!item) return;
     if (id === 'tasks-open-sheet') abrirSheet(item);
     if (id === 'tasks-complete') void handleToggleDone(item);
-    if (id === 'tasks-cancel') void deleteItem(item);
-  }, [hook.items, abrirSheet, handleToggleDone, deleteItem]);
+    if (id === 'tasks-cancel') pedirCancelar(item);
+  }, [hook.items, abrirSheet, handleToggleDone, pedirCancelar]);
 
   // O handler fica numa ref para o listener não se remontar a cada render e sair
   // das deps do efeito (mesmo padrão do registry), sem `useEffect` + `setState`.
@@ -415,7 +518,7 @@ export function TasksModule() {
               onOpen={abrirSheet}
               onToggleDone={handleToggleDone}
               onMoveTo={handleMoveTo}
-              onDelete={deleteItem}
+              onDelete={pedirCancelar}
               onClearFilter={filtros.clear}
               hasMounted={hasMounted}
               doingCount={doingReal}
@@ -429,19 +532,32 @@ export function TasksModule() {
               destaqueId={destaqueId}
             />
           )}
+          {mode === 'board' && temQuadros && (
+            <div className="mb-2 flex w-full min-w-0 items-center" data-testid="board-quadro-row">
+              <QuadroSelector
+                quadros={quadrosCfg.quadros}
+                valor={quadroAtual ? chaveDoQuadro(quadroAtual) : CHAVE_SEM_QUADRO}
+                onChange={trocarQuadro}
+              />
+            </div>
+          )}
           {mode === 'board' && (
             <TasksBoardMode
-              byStatus={byStatus}
-              byStatusFull={byStatusReal}
-              isLoading={isLoading}
-              doingCount={doingReal}
-              onMove={moverComAviso}
-              onMoveTo={handleMoveTo}
+              key={quadroAtual?.id ?? CHAVE_SEM_QUADRO}
+              byStatus={byStatusQuadro}
+              byStatusFull={byStatusRealQuadro}
+              isLoading={isLoading || quadrosCfg.carregando}
+              doingCount={quadroAtual ? undefined : doingReal}
+              colunas={colunasQuadro}
+              {...(quadroAtual ? { limitePorPessoa: quadroAtual.limite_por_pessoa ?? null } : {})}
+              onMove={moverNoQuadro}
+              onMoveTo={moverParaNoQuadro}
               onRequestWaitingReason={handleRequestWaitingReason}
               onReorder={reorder}
               onOpen={abrirSheet}
-              onDelete={deleteItem}
-              onCreate={criarComAviso}
+              onDelete={pedirCancelar}
+              onCreate={criarNoQuadro}
+              perdidos={perdidos}
               onOpenContact={handleOpenContact}
               onComplete={handleComplete}
               onReopen={handleReopen}
@@ -460,7 +576,7 @@ export function TasksModule() {
               onOpen={abrirSheet}
               onToggleDone={handleToggleDone}
               onMoveTo={handleMoveTo}
-              onDelete={deleteItem}
+              onDelete={pedirCancelar}
               doingCount={doingReal}
               onOpenContact={handleOpenContact}
               onRequestWaitingReason={handleRequestWaitingReason}
@@ -474,6 +590,8 @@ export function TasksModule() {
         </motion.div>
       </AnimatePresence>
 
+      <CancelarTarefaDialog item={cancelando} onConfirmar={confirmarCancelar} onFechar={() => setCancelando(null)} />
+
       {/* Etapa 26 (B3): clicar no card abre o Sheet de edição */}
       <WorkItemSheet
         item={itemAberto}
@@ -483,7 +601,7 @@ export function TasksModule() {
         onMove={(it, to, waitingReason) => move(it, to, waitingReason ? { waitingReason } : undefined)}
         onSnooze={(it, minutes) => { void hook.snooze(it, minutes); }}
         onSetReminder={(it, iso) => { void hook.setReminder(it, iso); }}
-        onCancel={(it) => { void hook.cancel(it); }}
+        onCancel={pedirCancelar}
         contactOptions={contactOptions}
         doingCount={doingReal}
         focusField={focusField}
