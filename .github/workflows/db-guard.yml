@@ -587,6 +587,17 @@ jobs:
           AI_USAGE_PRICE_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/ai-usage-price-input-output.test.sh
 
+      # ZAPP-11 (AUDITORIA-SAIDA-DE-INFORMACAO §2.7): admin/supervisor le todos os
+      # contatos/mensagens pela API e nada registrava quem leu. A migration cria a
+      # trilha `rls_leituras_bulk` (so-insercao, sem conteudo lido), a RPC de
+      # registro com teto real e o alerta de volume. O contrato roda a migration
+      # real em Postgres + PostgREST descartaveis, com JWT sintetico de admin,
+      # agente e anon -- nunca com service_role, que ignora RLS.
+      - name: Trilha de leitura em lote (ZAPP-11)
+        env:
+          ZAPP11_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/zapp11-trilha-leitura-em-lote.test.sh
+
       # DASH-ACCEPTANCE-001: as suítes supabase/tests/*.sql rodam como
       # service_role (BYPASSRLS) — nunca provam enforcement. Aqui as RPCs do
       # Dashboard rodam sob roles reais anon/authenticated (sem BYPASSRLS) com
@@ -2093,3 +2104,5 @@ jobs:
 
       - name: Provar absent_agents_use_presence
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/absent-agents-presence.test.sh
+      - name: Provar playbooks_rls
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/playbooks-rls.test.sh

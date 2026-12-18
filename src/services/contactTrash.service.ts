@@ -5,8 +5,8 @@ import { supabase } from '@/integrations/supabase/client';
  *
  * O prazo NÃO é recalculado aqui: `purge_after` e `days_left` vêm do servidor
  * (`contacts_trash`), que lê a única fonte da regra (`contact_trash_purge_after`).
- * O hook só orquestra as três RPCs e invalida o cache do módulo Contatos nas duas
- * pontas — restaurar tira da lixeira e devolve à lista; expurgar apaga de vez.
+ * O hook só orquestra as RPCs e invalida o cache do módulo Contatos nas duas
+ * pontas — restaurar tira da lixeira e devolve à lista. Não há expurgo (AUD-ZAPP-04).
  */
 export interface ContactTrashRow {
   id: string;
@@ -53,12 +53,6 @@ export async function fetchContactsTrash(search: string): Promise<ContactTrashRo
 
 export async function restoreContacts(ids: string[]): Promise<number> {
   const { data, error } = await supabase.rpc('restore_contacts', { p_ids: ids });
-  if (error) throw error;
-  return Number(data ?? 0);
-}
-
-export async function purgeContacts(ids: string[]): Promise<number> {
-  const { data, error } = await supabase.rpc('purge_contacts', { p_ids: ids });
   if (error) throw error;
   return Number(data ?? 0);
 }

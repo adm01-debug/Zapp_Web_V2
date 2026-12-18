@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ChevronLeft, ExternalLink, FileBarChart2, Lightbulb, Mail } from 'lucide-react';
 import { toast } from 'sonner';
 
+
 import { fromTable, supabase } from '@/lib/supabaseHelpers';
 import { useTalkXReportEmail } from '@/hooks/integrations/useTalkXReportEmail';
 import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';
@@ -253,6 +254,7 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
       toast.error(resultado.message ?? 'Não foi possível enviar o relatório por e-mail. Tente de novo.');
     }
   }, [campaign.id, sendReport, emailSending]);
+
 
   // Audit ZAPP-23: os botoes CSV/PDF sairam. A lista de resultados nao pode ser
   // exportada para fora do sistema (regra "proibido exportar"), nem pelo gate

@@ -11494,6 +11494,36 @@
         "manual"
       ],
       "reason": "Contrato estatico das RPCs do painel de limiares (guarda de leitura x escrita, SECURITY DEFINER com search_path, nada para anon, trilha por acao, janela de preco fechada, sinal de operacao so atualizado). Roda na CI pelo laco de scripts/db-audit/*.test.mjs do .github/workflows/db-guard.yml; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-zapp11-trilha-leitura-em-lote",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/zapp11-trilha-leitura-em-lote.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/zapp11-trilha-leitura-em-lote.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-playbooks-rls",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/playbooks-rls.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/playbooks-rls.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Prova a RLS de public.playbooks: a policy de escrita filtra por is_admin_or_supervisor sem levantar erro, entao a escrita de um agente comum volta com zero linhas e sem erro - era o caso que a tela lia como Playbook atualizado. Exige Docker/postgres descartavel, portanto fora da CI; mesmo padrao dos demais *.test.sh de scripts/db-audit."
     }
   ],
   "ci": [

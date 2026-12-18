@@ -21,7 +21,7 @@ BOOTSTRAP_FAILURE_PATTERN='FAIL: PostgreSQL de teste não iniciou|connection to 
 # não repete o bootstrap e o job fica vermelho por motivo alheio ao diff — o
 # `docker tag` do pre_pull_images() só evita o pull quando o alias local já existe,
 # e a falha de auth derruba o `docker run` antes de qualquer teste rodar.
-BOOTSTRAP_FAILURE_PATTERN="$BOOTSTRAP_FAILURE_PATTERN|unauthorized: incorrect username or password|denied: requested access to the resource is denied|pull access denied"
+BOOTSTRAP_FAILURE_PATTERN="$BOOTSTRAP_FAILURE_PATTERN|unauthorized: incorrect username or password|denied: requested access to the resource is denied|PostgREST encerrou antes de expor IP|PostgREST sem IP na rede de teste|PostgREST nao subiu|pull access denied"
 # A última alternativa é a mensagem que o proprio teste do Talk X emite quando o
 # pre-pull esgota as tentativas: sem ela o wrapper nao reconheceria o flake (a
 # mensagem do teste substitui o texto original do docker) e nao repetiria o
