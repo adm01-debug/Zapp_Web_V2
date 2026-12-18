@@ -1,5 +1,13 @@
 import { requireAiIdentity } from "../_shared/ai-auth.ts";
-import { handleCors, errorResponse, jsonResponse, Logger } from "../_shared/validation.ts";
+import { handleCors, errorResponse, jsonResponse, Logger, requireEnv } from "../_shared/validation.ts";
+import {
+  CONSULTA_FONTES,
+  consultaExigeTermo,
+  consultarCopiloto,
+  ehConsultaFonte,
+  frasearConsulta,
+  type ConsultaFonte,
+} from "../_shared/voice-consulta.ts";
 import { generateWithRouting } from "../_shared/ai-generate.ts";
 import { parseModelOutput, VOICE_AGENT_ACTIONS, VoiceAgentRawOutput } from "../_shared/ai-response-contracts.ts";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
@@ -52,6 +60,18 @@ ROTAS DISPONÍVEIS PARA NAVEGAÇÃO (use exatamente o valor da rota):
 - security (segurança, proteção, auditoria, logs de auditoria, audit)
 
 REGRA IMPORTANTE: Quando o usuário pedir para "abrir", "ir para", "mostrar" ou "navegar para" qualquer seção listada acima, SEMPRE use action="navigate" com a rota correspondente. NUNCA use action="answer" para pedidos de navegação.
+
+DADO REAL (nunca invente número, nome ou quantidade): se a pergunta só puder ser
+respondida consultando o sistema, use action="answer" E preencha data.consult com
+a fonte que responde:
+- get_queue_status: filas de atendimento e quais estão ativas
+- list_agents: agentes ativos / quem está disponível para receber conversa
+- get_dashboard_metrics: total de contatos, conversas abertas, alertas de sentimento negativo
+- search_contacts: existe/qual é o contato tal (preencha também data.query)
+- search_tasks: tarefas por assunto (preencha também data.query)
+- search_catalog_products: produto no catálogo (preencha também data.query)
+Com data.consult preenchido, escreva em response apenas a moldura da frase, SEM
+número e SEM nome: o sistema mede o valor e substitui a resposta pelo dado real.
 
 Responda SEMPRE usando a ferramenta execute_voice_command.
 Seja conciso, amigável e responda em português brasileiro.
@@ -141,6 +161,11 @@ Deno.serve(async (req) => {
                         type: 'string',
                         enum: ['newest', 'oldest', 'name', 'priority'],
                       },
+                      consult: {
+                        type: 'string',
+                        description: 'Fonte de dado real a consultar antes de responder (só com action=answer)',
+                        enum: [...CONSULTA_FONTES],
+                      },
                       filters: {
                         type: 'object',
                         properties: {
@@ -186,6 +211,10 @@ Deno.serve(async (req) => {
     const toolCall = aiData.choices?.[0]?.message?.tool_calls?.[0];
 
     let result: Record<string, unknown>;
+    // Fonte de dado pedida pelo modelo. Fica FORA de `result`: `sanitizeResult`
+    // copia só query/route/sortBy/filters, então `consult` nunca chega ao
+    // front — o contrato de `VoiceAgentAction` segue idêntico.
+    let fonteConsulta: ConsultaFonte | null = null;
     if (toolCall?.function?.arguments) {
       // IA-025: os argumentos da ferramenta passam pelo contrato. JSON quebrado
       // ou ação/resposta fora do schema NÃO viram 'answer' silencioso: a
@@ -194,7 +223,12 @@ Deno.serve(async (req) => {
       try { parsedArgs = JSON.parse(toolCall.function.arguments); } catch { /* tratado abaixo */ }
       const validated = parsedArgs === undefined ? null : parseModelOutput(VoiceAgentRawOutput, parsedArgs);
       if (validated?.ok) {
-        result = { ...sanitizeResult(validated.data as Record<string, unknown>), state: 'ok' };
+        const bruto = validated.data as Record<string, unknown>;
+        const dadoBruto = (bruto.data && typeof bruto.data === 'object')
+          ? bruto.data as Record<string, unknown>
+          : {};
+        if (ehConsultaFonte(dadoBruto.consult)) fonteConsulta = dadoBruto.consult;
+        result = { ...sanitizeResult(bruto), state: 'ok' };
       } else {
         log.warn('Saída do modelo fora do contrato', {
           errors: validated ? validated.errors.map((e) => `${e.path || 'raiz'}: ${e.message}`) : ['JSON inválido nos argumentos da ferramenta'],
@@ -217,6 +251,60 @@ Deno.serve(async (req) => {
       }
       // Sanitize ALL AI output before returning to client
       result = { ...sanitizeResult(rawResult), state: content.trim() === '' ? 'invalid_output' : 'ok' };
+    }
+
+    // Troca a frase do modelo pela frase MEDIDA. Só em `answer`: nas outras
+    // ações a resposta é a confirmação da navegação/filtro, não um dado.
+    if (fonteConsulta && result.action === 'answer') {
+      const dado = (result.data && typeof result.data === 'object')
+        ? result.data as Record<string, unknown>
+        : {};
+      const termo = typeof dado.query === 'string' ? dado.query : '';
+
+      if (consultaExigeTermo(fonteConsulta) && termo.trim() === '') {
+        // Busca sem termo não tem resposta: o modelo pediu a fonte errada.
+        log.warn('Consulta pedida sem termo de busca', { fonte: fonteConsulta });
+      } else {
+        const authHeader = req.headers.get('Authorization') ?? req.headers.get('authorization');
+        if (!authHeader) {
+          log.warn('Consulta pedida sem Authorization', { fonte: fonteConsulta });
+        } else {
+          // Env lido com tolerância: faltar variável NÃO pode derrubar a
+          // resposta de voz inteira (o `requireEnv` cru lançaria e cairia no
+          // catch geral, virando "Erro inesperado"). Sem env, só não consulta.
+          let ambiente: { supabaseUrl: string; apikey: string } | null = null;
+          try {
+            ambiente = {
+              supabaseUrl: requireEnv('SUPABASE_URL'),
+              apikey: requireEnv('SUPABASE_ANON_KEY'),
+            };
+          } catch {
+            log.warn('Consulta indisponível: env do gateway ausente', { fonte: fonteConsulta });
+          }
+
+          const desfecho = ambiente === null
+            ? { ok: false as const, motivo: 'env_ausente' }
+            : await consultarCopiloto(
+              fonteConsulta,
+              termo.trim() === '' ? {} : { query: termo.trim() },
+              { ...ambiente, authHeader },
+            );
+          if (desfecho.ok) {
+            const frase = frasearConsulta(fonteConsulta, desfecho.resultado);
+            // `null` = não há frase honesta (fonte degradada/formato
+            // inesperado): mantém a resposta do modelo em vez de afirmar
+            // um número que ninguém mediu.
+            if (frase) {
+              result.response = frase;
+              log.info('Resposta trocada por dado medido', { fonte: fonteConsulta });
+            } else {
+              log.warn('Consulta sem frase utilizável', { fonte: fonteConsulta });
+            }
+          } else {
+            log.warn('Consulta ao copiloto falhou', { fonte: fonteConsulta, motivo: desfecho.motivo });
+          }
+        }
+      }
     }
 
     log.done(200, { action: result.action, state: result.state });
