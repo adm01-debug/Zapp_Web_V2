@@ -21,6 +21,7 @@ import type { KpiTone } from './KpiStrip';
 import { PromessaTarefaRascunho } from '../contact-details/PromessaTarefaRascunho';
 import { ImportarPromessasBanner } from '../contact-details/ImportarPromessasBanner';
 import type { ConversationTab } from '../chat/ConversationTabs';
+import { CATEGORY_META, NOTE_CATEGORY_TO_JOURNEY } from '@/lib/journey/model';
 
 interface NotesTabProps {
   contactId: string;
@@ -98,10 +99,12 @@ interface NoteCategoryCardProps {
 
 function NoteCategoryCard({ icon, title, tone, notes, category, placeholder, withDueDate, currentProfileId, deleteLabel, isLoading, hasError, onAdd, onDelete, renderItem }: NoteCategoryCardProps) {
   const [adding, setAdding] = useState(false);
+  const journeyCat = NOTE_CATEGORY_TO_JOURNEY[category];
+  const resolvedIcon = journeyCat ? CATEGORY_META[journeyCat].icon : icon;
 
   return (
     <SectionCard
-      icon={icon} title={title} tone={tone} count={notes.length}
+      icon={resolvedIcon} title={title} tone={tone} count={notes.length}
       action={!adding ? { label: '+ Adicionar', onClick: () => setAdding(true), variant: 'pill' } : undefined}
     >
       {adding && (
