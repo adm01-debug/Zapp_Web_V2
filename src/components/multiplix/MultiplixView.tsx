@@ -25,6 +25,7 @@ import {
 } from '@/hooks/integrations/useMultiplixAudience';
 import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, confirmCreatedDraft, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
 import { updateMultiplixDraft, upsertMultiplixTextBlock } from '@/hooks/integrations/useMultiplixReview';
+import { useMultiplixDraftAutosave } from '@/hooks/integrations/useMultiplixDraftAutosave';
 import { useMultiplixPressao, acionadasNaJanela, descreverPressao } from '@/hooks/integrations/useMultiplixPressao';
 import { MultiplixMonitor } from './MultiplixMonitor';
 import { MultiplixReviewPanel } from './MultiplixReviewPanel';
@@ -565,6 +566,23 @@ export default function MultiplixView() {
   // nunca travar com o contador dentro do limite (nem o contrário).
   const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.length <= messageMaxChars && selected.size > 0 && tituloEfetivo.length > 0;
 
+  // F78: liga o autosave do rascunho. O hook entrou na main sozinho (PR #4118,
+  // com 9 testes) e as PRs que o montavam aqui fecharam sem merge — ficou motor
+  // sem fio: quem editava um rascunho salvo e saía da tela perdia o texto, e a
+  // revisão do servidor seguia no texto velho. `enabled: !busy` impede competir
+  // com o salvamento/início manual; `maxChars` é o mesmo teto do F76, para o
+  // autosave nunca gravar um texto que o envio recusaria.
+  const autosave = useMultiplixDraftAutosave({
+    draftId,
+    name: tituloEfetivo,
+    text: messageTemplate,
+    whatsappConnectionId,
+    blockId: draftBlockId,
+    enabled: !busy,
+    maxChars: messageMaxChars,
+    onBlockSaved: setDraftBlockId,
+    onSaved: () => setReviewVersion((v) => v + 1),
+  });
 
   // F08: manda os company_ids; a edge re-resolve sob o JWT e cria na transacao.
   const submit = async (startNow: boolean, confirmOverLimit = false) => {
@@ -1245,6 +1263,19 @@ export default function MultiplixView() {
           <p className="truncate text-sm font-semibold text-foreground">{name.trim() || 'Novo disparo'}</p>
           {draftId && (
             <p className="text-2xs text-muted-foreground">Rascunho salvo · as alterações atualizam este disparo</p>
+          )}
+          {/* F78: o estado do autosave. Erro não esconde o botão manual — ele
+              continua sendo a saída quando a gravação automática falha. */}
+          {draftId && autosave.status === 'saving' && (
+            <p className="text-2xs text-muted-foreground">Salvando alterações…</p>
+          )}
+          {draftId && autosave.status === 'saved' && !autosave.dirty && (
+            <p className="text-2xs text-muted-foreground">Alterações salvas</p>
+          )}
+          {draftId && autosave.status === 'error' && (
+            <p role="alert" className="text-2xs text-destructive">
+              Não foi possível salvar sozinho{autosave.error ? `: ${autosave.error}` : ''} — use “Atualizar rascunho”.
+            </p>
           )}
         </div>
         <div className="flex flex-wrap gap-2">
