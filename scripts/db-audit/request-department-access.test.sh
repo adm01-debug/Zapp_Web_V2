@@ -9,7 +9,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261011131142_request_department_access_rpc.sql"
 prev_migration="$repo_root/supabase/migrations/20261006213734_team_chat_f10_department_whatsapp_safe_config.sql"
-postgres_image="${REQUEST_DEPT_ACCESS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${REQUEST_DEPT_ACCESS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-request-dept-access-test-$$"
 tmp_base="${TMPDIR:-$repo_root/.tmp}"
 tmp_dir="$tmp_base/zapp-v2-request-dept-access-test.$$"

@@ -17,7 +17,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261006170742_fix_reminders_migrated_task_identity.sql"
-postgres_image="${REMINDERS_IDENTITY_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${REMINDERS_IDENTITY_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-reminders-identity-test-$$"
 
 cleanup() {

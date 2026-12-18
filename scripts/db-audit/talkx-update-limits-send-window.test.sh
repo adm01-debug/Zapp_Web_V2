@@ -15,7 +15,7 @@ set -Eeuo pipefail
 # o que escondia o vazamento do 23514.
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-postgres_image="${TALKX_UPDATE_LIMITS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_UPDATE_LIMITS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-talkx-sendwindow-$RANDOM-$$"
 test_password="talkx_sendwindow_test_only"
 

@@ -7,7 +7,7 @@ original_migration="$repo_root/supabase/migrations/20260830153000_webhook_failur
 harden_migration="$repo_root/supabase/migrations/20260831120000_harden_webhook_failures_acl.sql"
 guard_sql="$repo_root/scripts/db-audit/check-webhook-failures-acl.sql"
 container_name="zapp-v2-webhook-acl-test-$$"
-postgres_image="${WEBHOOK_ACL_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${WEBHOOK_ACL_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 passed=0
 
 cleanup() {

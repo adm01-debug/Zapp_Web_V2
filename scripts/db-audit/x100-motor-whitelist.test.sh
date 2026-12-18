@@ -22,7 +22,7 @@ set -euo pipefail
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 migration_fields="$repo_root/supabase/migrations/20261011003001_talkx_segment_fields.sql"
 migration_motor="$repo_root/supabase/migrations/20261205220000_x100_motor_le_whitelist.sql"
-postgres_image="${X100_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${X100_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="x100-motor-whitelist-test-$$"
 
 cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }

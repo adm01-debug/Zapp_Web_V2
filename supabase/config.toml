@@ -163,3 +163,7 @@ verify_jwt = false
 # tarefas-api continua com JWT (quem chama e o usuario logado).
 [functions.tarefas-inbox]
 verify_jwt = false
+# Porta unica do recado de maquina para colaborador/grupo (zapp-notify@v1).
+# Auth propria: header x-zapp-notify-secret (ZAPP_NOTIFY_SECRET), fail-closed.
+[functions.zapp-notify]
+verify_jwt = false

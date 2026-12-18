@@ -22,7 +22,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
 pre_state="$repo_root/supabase/migrations/20261015232546_profiles_self_update_sensitive_columns.sql"
-postgres_image="${PROFILES_IS_ACTIVE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${PROFILES_IS_ACTIVE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-profiles-is-active-test-$$"
 
 cleanup() {
