@@ -54,9 +54,11 @@ docker exec "$container_name" pg_isready -U postgres >/dev/null || fail "postgre
 
 # Shim minimo do que as RPCs tocam (nada de producao aqui).
 psql_q <<'SQL'
-create role anon nologin;
-create role authenticated nologin;
-create role service_role nologin;
+do $zap$ begin
+  if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon nologin; end if;
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role nologin; end if;
+end $zap$;
 create table public.profiles (id uuid primary key, name text, role text, department_id uuid);
 create table public.departments (id uuid primary key, name text);
 create table public.department_invitations (id uuid primary key, department_id uuid not null, email text);
