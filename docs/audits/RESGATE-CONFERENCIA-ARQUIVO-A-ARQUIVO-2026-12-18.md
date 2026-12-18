@@ -67,12 +67,60 @@ conferidas contra a consolidação.
 |---|---|---|
 | #4128 | origem de produção no CORS (`zapp-web-v2-rosy.vercel.app`) | **não está na `main`**, está na consolidação (`_shared/cors-origins.ts`) |
 | #4092 | E20 — token da conexão nos call-sites de instância | na consolidação; `resolveInstanceToken` presente em `evolution-sync-actions.ts`, `evolution-sync`, `talkx-send`, `webhook-diagnostic` (a `main` só tinha no último) |
-| #4102 | IA-048 e guardas de departamento | na consolidação (37 arquivos, todos cobertos) |
+| #4102 | IA-048 e guardas de departamento | na consolidação — **24 dos 37 arquivos byte-idênticos** (mesmo blob), 13 evoluídos, 0 ausentes |
 
 **Perda real encontrada:** no #4092 a consolidação hospedou o `resolveInstanceToken` numa variável em vez de
 chamar inline duas vezes (equivalente, e melhor: uma chamada em vez de duas), mas **dois comentários de "por
 quê" do E20 se perderam** — em `setupWebhook` e no segundo call-site de `fullSync`. Comentário de motivo é o
 que impede um agente futuro de desfazer a correção achando que o token é supérfluo, então foram restaurados.
+
+### #4102 em detalhe — os 13 que diferem
+
+Diferença de blob não é perda: a consolidação também absorveu o trabalho de outros agentes nos mesmos
+arquivos. Para cada um dos 13 medi quantas linhas existem **só** na PR:
+
+| Arquivo | Linhas só na PR | Veredito |
+|---|---|---|
+| `db-guard.yml`, `AIConversationAssistant.tsx`, `_shared/schemas.ts` | 0 | consolidação é superconjunto |
+| `department-whatsapp-mode-*.test.sh`, `transfer-dept-*.test.sh` | 3 cada | só cabeçalho/caminho |
+| `QueuesView.filaper.test.tsx` | 5 | renomeação de API |
+| `QueuesView.tsx` | 16 | renomeação de API (ver abaixo) |
+| `automation.config.json` | 30 | registro gerado, reordenado |
+| `useQueueAlertDismissals.test.tsx` | 65 | teste da API antiga |
+| `useQueueAlertDismissals.ts` | 109 | **implementação superada** (ver abaixo) |
+| `ESTADO.md`, `types.ts`, `deployment-manifest.json` | 30 / 76 / 166 | arquivos gerados; o tipo `queue_alert_dismissals` está presente na consolidação |
+
+O caso que exigiu olhar linha a linha foi o **FILAPER (dispensar alerta de fila)**. A PR tem 142 linhas no
+hook; a consolidação tem **236** — é a versão evoluída de um terceiro agente, com os tipos renomeados
+(`QueueAlertKind` → `QueueAlertType`) e três funções a mais (`chaveDaDispensa`, `mapDismissalRows`,
+`silenciaAlerta`). A funcionalidade está inteira dos dois lados, e melhor na consolidação:
+
+- a PR filtra o alerta dispensado **depois** de montar a lista; a consulta `estaSilenciado` da consolidação
+  acontece **na geração de cada alerta** — mesma regra de "alerta que piorou reaparece", um passo antes;
+- a consolidação ainda tem estado de erro (`erroDispensa`) e `data-testid="filaper-dispensados"`, que a PR
+  não tem;
+- a migration `20261212070000_filaper_dispensa_alerta_de_fila.sql` é **byte-idêntica** nos dois, então as
+  duas versões falam com a mesma tabela.
+
+Conclusão: a #4102 pode ser fechada quando a #4257 mergear. Nada dela se perde.
+
+## A ordem "proibido exportar" não foi encontrada — decisão registrada
+
+O resgate removeu, em três auditorias próprias (ZAPP-07, ZAPP-23, ZAPP-24), **todo o export do sistema**:
+botões CSV e PDF do relatório da campanha, "Exportar CSV" dos relatórios avançados e "Exportar lista" da
+supressão — e inverteu 4 arquivos de teste (130 linhas) para exigir a **ausência** dos botões.
+
+Procurei a ordem em `AGENTS.md`, em `docs/` e na fonte gerada de regras: **não existe**. O que está escrito
+diz o contrário — `docs/contexto/regras/manual/regras.md:96`: *"exportar/baixar é a flag `can_download` do
+agente"* —, e há um sistema inteiro em cima disso (flag por perfil, com os gatilhos
+`prevent_privilege_escalation` e `prevent_can_download_escalation`, migration `20261012032331`).
+
+Manter a remoção também deixaria `src/lib/talkxCsv.ts`, `src/lib/talkxReportPdf.ts` e `baixarCsv`
+(`src/utils/csvExport.ts`) **sem nenhum chamador**, e `getExportData` preso dentro de `useReportsData`.
+
+**Resolvido pelo lado da `main`: os botões ficam.** Se a ordem existir e não foi encontrada, a remoção dos três
+é uma PR só, com os testes no sentido certo. O `csvExport.ts` do resgate vinha ainda com os acentos
+corrompidos (`relat?rios`), outro motivo para ficar o da `main`.
 
 ## Lote #3794–#3812
 
