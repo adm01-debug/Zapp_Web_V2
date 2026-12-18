@@ -196,6 +196,9 @@ export function derivedToConversationContact(dc: DerivedContact): ConversationCo
     avatar_fetch_attempted_at: null,
     conversation_status: 'open',
     conversation_status_changed_at: null,
+    // Ultimo sinal de conversa e coluna nullable de `contacts`; contato derivado
+    // so tem o historico das mensagens, nunca registro de sinal.
+    zapp_ultimo_sinal_em: null,
     // Presenca real do WhatsApp: contato derivado apenas do historico nao tem
     // evento de presenca associado, entao o estado e ausencia (colunas nullable).
     presence_status: null,
