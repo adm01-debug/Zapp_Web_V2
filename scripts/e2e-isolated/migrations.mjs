@@ -39,6 +39,11 @@ const REVIEWED_VAULT = {
   // so a ausencia do schema vault vira NOTICE (falha de criacao aborta); RPC de
   // leitura restrita a service_role.
   '20261209031000_csat_enfileirar_e_despachar.sql': 'd85791f90674d07a42a0413f4d83e39f6f8c0d88',
+  // cliente.respondeu v1 (#4115): cron de drenagem cria secret dedicado gerado in-db,
+  // so se ausente; leitores (get_cliente_respondeu_secret e o do cron) sao SECURITY DEFINER
+  // com search_path fixo, sem EXECUTE para anon/authenticated e so para service_role;
+  // o cron aborta se o segredo estiver ausente. Segredo nunca hardcoded.
+  '20261219130000_cliente_respondeu_outbox_v1.sql': 'ced28411a3011aecfb0d14d2e38b2c7f5383f51b',
 };
 const LOCAL_URL_CONFIGURATION = new Set([
   '20261001391230_talkx_engine_tick.sql',
