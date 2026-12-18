@@ -173,3 +173,46 @@ Das 81 PRs abertas, 24 tinham arquivo que o `HEAD` do resgate ainda não tocava 
 - **#4142** — `scripts/e2e-isolated/migrations.mjs`: registra `20261219130000_cliente_respondeu_outbox_v1.sql`
   em `REVIEWED_VAULT` (blob `ced28411a3011aecfb0d14d2e38b2c7f5383f51b` confere com `git hash-object`).
   `e2e-isolated-migrations.unit.mjs`: 52/52.
+
+## Deltas reais incorporados em 18/12/2026 (rodada 3)
+
+- **#4136** — `src/services/contactTrash.service.ts:46`: `p_search: limpo || undefined` (a RPC
+  `20261219120000` declara `p_search text DEFAULT NULL`; `types.ts` aceita `string | null`).
+- **#3903** — `scripts/ci/vercel-env-cleanup.mjs`: projeto novo `prj_0YVZzeIOHS1uqWanwzDZ7lpzE1fb`
+  (team `promo-brindes-2027`); `docs/agentes/vercel-deploy.md` atualizado para o alias
+  `zapp-web-v2-rosy.vercel.app` (o `verify-release-targets.mjs` já usava este alias).
+- **#3878** (SL-084) — `DepartmentManagementDialog.tsx` e `TeamConversationList.tsx`: abas/filtros
+  com prop `value` em vez de `key` (elimina o falso positivo `local/no-secret-compare`), card
+  `testes-do-ma-dulo-sl084.md` passa a IMPLEMENTADO. ESLint 0 problemas; team-chat 37 arquivos /
+  343 testes.
+- **#4125** — `scripts/db-audit/talkx-monitor-panel.test.sh`: guarda da virada do dia. 22/22 PASS.
+- **#3882** — CSP das respostas de erro de edge (`_shared/validation.ts`, `_shared/schemas.ts`) passa
+  de `Content-Security-Policy-Report-Only` para `Content-Security-Policy` (11 diretivas fechadas);
+  `validation-error-response-security-headers.test.ts` 1 passed; manifest regerado.
+- **#3908** (CV-040) — `LiveSuggestions.tsx`: cada fonte com `msg_id` ganha botão "ver" que chama
+  `useChatMessageNavigation().openMessage`; teste `LiveSuggestions.test.tsx` 15/15.
+- **#3905** (E052) — o código (`motivoDoFimDaChamada` → `p_end_reason`, migration `20261213130000`)
+  já estava no HEAD; entram os testes do #3905: bloco E052 do `calls-telefonia-contract.test.sh`
+  (16 asserções novas, suite PASS em PostgreSQL 17) e `CASOS_FIM` do `evolution-call-events.test.ts`
+  (16/16 no deno test com `--allow-read`); cards e051/e052 atualizados.
+- **#4008** (correlation id 034) — `evolution-webhook/index.ts` embrulhado por `withRequestId`,
+  `requestId` propagado a `handleIncomingMessage` e ecoado como `x-request-id` ao `chatbot-l1`
+  (`evolution-webhook-messages.ts`); conflito resolvido preservando o `triggerChatbotEngineIfNeeded`
+  do HEAD. Deno test 19/19, `deno check` ok, manifest regerado.
+- **#4177** — já no commit `da9d12b2d06`: wrapper de cron LGPD (drift) e três registros de conferência.
+
+**Já estavam no HEAD (nada a fazer):** #4255 (badge honesto L-05), #3941 e #4050 (cor de etiqueta
+E27 via `corDaEtiqueta`), #3892 (C-16 já implementado de forma mais completa com anel próprio).
+
+**Superados pelo HEAD:** #3991 (o `ct086-contact-trash.test.sh` do HEAD tem 695 linhas contra 391
+do PR e já cobre a lixeira atual com expurgo desligado; `ct086-contact-trash.test.sh` já consta do
+job de contratos restantes e do `automation.config.json`), #4124 (`ct086-lixeira-contatos.test.sh`
+já tem passo próprio no `db-guard.yml` e entrada `ct086-lixeira-contatos-db` no config).
+
+**Regra 8 (não incorporar nesta branch):** #3820 e #3872 (alterações exclusivas em `.github/workflows`),
+#3899, #3955 e #3988 (somente docs de fechamento de cards).
+
+**Sincronização com a main:** `origin/main` (`7465dd9fa0f`, F73/TC66 e E12) integrada por merge
+`649e541e59c`; o resgate já trazia a implementação F73/TC66 mais completa e o E12 (0 divergência no
+`CommandPaletteHost.tsx` e `_orfaos-veredictos.md`; conflitos em `TeamConversationList.tsx` e
+`teamChatTypes.ts` resolvidos pelo lado do resgate). `TeamConversationList.presenca.test.tsx`: 5/5.
