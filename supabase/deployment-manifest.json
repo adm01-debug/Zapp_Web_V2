@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "9cbb0ddbca36d436a7d94873b308f594307c1d8df2e966035894e7afb6c7190a"
+    "sha256": "2d8146db4483952869c761d346340791a35a2e1b4f6595e910d76811230c1995"
   },
   "summary": {
     "function_count": 103,
     "source_file_count": 219,
-    "verify_jwt_true": 82,
-    "verify_jwt_false": 21
+    "verify_jwt_true": 81,
+    "verify_jwt_false": 22
   },
   "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
   "source_files": [
@@ -3223,8 +3223,8 @@
     {
       "name": "tarefas-inbox",
       "entrypoint": "supabase/functions/tarefas-inbox/index.ts",
-      "verify_jwt": true,
-      "source_sha256": "7e8bcd76d1b2e7b14f8e012cb96042eb5da6c24961c12385bcfa5b86da8e9d85",
+      "verify_jwt": false,
+      "source_sha256": "ecb398a1ee66c7a10db51d5f33d2e7611325801adb643eca923bcb916ed52c25",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/banco.ts",
@@ -3386,5 +3386,5 @@
       ]
     }
   ],
-  "manifest_sha256": "8094ec3f49eff981bb5dba650b76722bf2f4daafbff7773abec2a83106c0a371"
+  "manifest_sha256": "cd11ca31b754795d999397864b6f95b801cefa55814905471bb2e1a2137c4730"
 }
