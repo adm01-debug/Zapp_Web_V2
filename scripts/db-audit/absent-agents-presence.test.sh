@@ -36,14 +36,38 @@ fail() { printf '[FALHOU] %s\n' "$1" >&2; exit 1; }
 
 [ -f "$migration" ] || fail "migration nao encontrada: $migration"
 
-docker run --rm -d --name "$cname" -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres \
-  postgres:17-alpine >/dev/null
+# Imagem por POSTGRES_TEST_IMAGE (o workflow injeta TAG@sha256): o Docker local
+# usa o alias da tag e o runner, o digest. Sem ler a variavel, o harness fica
+# preso a `postgres:17-alpine` e depende de pull anonimo do Docker Hub.
+pg_image="${POSTGRES_TEST_IMAGE:-postgres:17-alpine}"
+if ! docker run --rm -d --name "$cname" -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres \
+  "$pg_image" >/dev/null; then
+  printf 'FAIL: PostgreSQL de teste n?o iniciou (container %s nao pode ser criado)\n' "$cname" >&2
+  exit 2
+fi
 
+# A saida do container e o que o retry-disposable reconhece como bootstrap; sem
+# esta linha e sem o dump abaixo, uma subida lenta termina em `exit 2` mudo e o
+# wrapper nao repete -- foi o que o CI mostrou (exit 2 em 1,4s, nenhuma saida).
+if ! docker inspect -f '{{.State.Running}}' "$cname" 2>/dev/null | grep -q true; then
+  printf 'FAIL: PostgreSQL de teste n?o iniciou (container %s n?o esta rodando)\n' "$cname" >&2
+  docker logs "$cname" >&2 2>&1 || true
+  exit 2
+fi
+
+pronto=0
 for _ in $(seq 1 60); do
-  docker exec "$cname" pg_isready -U postgres -d postgres >/dev/null 2>&1 && break
+  if docker exec "$cname" pg_isready -U postgres -d postgres >/dev/null 2>&1; then
+    pronto=1
+    break
+  fi
   sleep 1
 done
-docker exec "$cname" pg_isready -U postgres -d postgres >/dev/null
+if [[ "$pronto" -ne 1 ]]; then
+  printf 'FAIL: PostgreSQL de teste n?o iniciou em 60s (container %s)\n' "$cname" >&2
+  docker logs "$cname" >&2 2>&1 || true
+  exit 2
+fi
 
 psql_sql() { docker exec "$cname" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres -c "$1"; }
 psql_file() { docker exec -i "$cname" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres < "$1"; }
