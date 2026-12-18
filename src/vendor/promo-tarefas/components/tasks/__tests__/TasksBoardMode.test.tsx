@@ -19,6 +19,7 @@
 import { describe, it, expect } from 'vitest';
 import type { DropResult } from '@hello-pangea/dnd';
 import { resolveDragEnd } from '../board/resolveDragEnd';
+import { colunasPadraoTrilho } from '../board/boardInteracao';
 import { applyFilters, bucketByStatus } from '../../../hooks/tasks/workItemAggregates';
 import type { TasksFilters } from '../../../hooks/tasks/workItemFilters';
 import { KANBAN_COLUMNS, type WorkItem, type WorkItemStatus } from '../../../hooks/tasks/workItem.types';
@@ -58,6 +59,8 @@ function drop(
   };
 }
 
+const COLUNAS = colunasPadraoTrilho();
+
 describe('resolveDragEnd — decisão do arrasto do Quadro (etapa 87)', () => {
   it('1) as 5 colunas do quadro reordenam por dentro e recalculam a position', () => {
     // A fonte da verdade da lista de colunas é a KANBAN_COLUMNS (5 rótulos visíveis).
@@ -71,6 +74,7 @@ describe('resolveDragEnd — decisão do arrasto do Quadro (etapa 87)', () => {
       ];
       const decisao = resolveDragEnd(
         drop(`${status}-a`, status, 0, status, 2),
+        COLUNAS,
         colunas({ [status]: coluna }),
       );
 
@@ -89,6 +93,7 @@ describe('resolveDragEnd — decisão do arrasto do Quadro (etapa 87)', () => {
     const decisao = resolveDragEnd(
       // m1 está no índice 1 e cai na frente (índice 0).
       drop('m1', 'todo', 1, 'todo', 0),
+      COLUNAS,
       colunas({
         todo: [
           item({ id: 'm0', status: 'todo' }),
@@ -112,6 +117,7 @@ describe('resolveDragEnd — decisão do arrasto do Quadro (etapa 87)', () => {
   it('3) "Fazendo" cheio (3/3) bloqueia o drop que vem de fora', () => {
     const decisao = resolveDragEnd(
       drop('t1', 'todo', 0, 'doing', 0),
+      COLUNAS,
       colunas({
         doing: [
           item({ id: 'f1', status: 'doing' }),
@@ -128,6 +134,7 @@ describe('resolveDragEnd — decisão do arrasto do Quadro (etapa 87)', () => {
   it('4) reorganizar por dentro da coluna "Fazendo" cheia NÃO é bloqueado (etapa 52)', () => {
     const decisao = resolveDragEnd(
       drop('f3', 'doing', 2, 'doing', 0),
+      COLUNAS,
       colunas({
         doing: [
           item({ id: 'f1', status: 'doing' }),
@@ -152,11 +159,11 @@ describe('resolveDragEnd — decisão do arrasto do Quadro (etapa 87)', () => {
     });
 
     // A coluna VISÍVEL está cheia, mas o dono liberou um item (dado real = 0).
-    const decisao = resolveDragEnd(drop('t1', 'todo', 0, 'doing', 0), byStatus, 0);
+    const decisao = resolveDragEnd(drop('t1', 'todo', 0, 'doing', 0), COLUNAS, byStatus, 0);
     expect(decisao).toMatchObject({ action: 'move', to: 'doing', opts: { index: 0 } });
 
     // Sem o número real, a trava cai na própria coluna visível (3/3) e bloqueia.
-    expect(resolveDragEnd(drop('t1', 'todo', 0, 'doing', 1), byStatus)).toEqual({
+    expect(resolveDragEnd(drop('t1', 'todo', 0, 'doing', 1), COLUNAS, byStatus)).toEqual({
       action: 'blocked',
       reason: 'wip_full',
     });
@@ -166,6 +173,7 @@ describe('resolveDragEnd — decisão do arrasto do Quadro (etapa 87)', () => {
     const alvo = item({ id: 't1', status: 'todo', waiting_reason: null });
     const decisao = resolveDragEnd(
       drop('t1', 'todo', 0, 'waiting', 0),
+      COLUNAS,
       colunas({ todo: [alvo] }),
     );
 
@@ -176,6 +184,7 @@ describe('resolveDragEnd — decisão do arrasto do Quadro (etapa 87)', () => {
     const alvo = item({ id: 't1', status: 'todo', waiting_reason: 'Cliente responde' });
     const decisao = resolveDragEnd(
       drop('t1', 'todo', 0, 'waiting', 0),
+      COLUNAS,
       colunas({ todo: [alvo] }),
     );
 
@@ -191,6 +200,7 @@ describe('resolveDragEnd — decisão do arrasto do Quadro (etapa 87)', () => {
     const alvo = item({ id: 't1', status: 'todo' });
     const decisao = resolveDragEnd(
       drop('t1', 'todo', 0, 'doing', 2),
+      COLUNAS,
       colunas({ todo: [alvo], doing: [item({ id: 'f1', status: 'doing' })] }),
     );
 
@@ -200,20 +210,21 @@ describe('resolveDragEnd — decisão do arrasto do Quadro (etapa 87)', () => {
       action: 'move',
       item: alvo,
       to: 'doing',
-      opts: { index: 2 },
+      opts: { index: 2, coluna_id: 'doing' },
     });
   });
 
   it('9) destino nulo (arrasto cancelado) e id desconhecido não decidem nada', () => {
     const byStatus = colunas({ todo: [item({ id: 't1', status: 'todo' })] });
 
-    expect(resolveDragEnd(drop('t1', 'todo', 0, null), byStatus)).toBeNull();
-    expect(resolveDragEnd(drop('inexistente', 'todo', 0, 'doing', 0), byStatus)).toBeNull();
+    expect(resolveDragEnd(drop('t1', 'todo', 0, null), COLUNAS, byStatus)).toBeNull();
+    expect(resolveDragEnd(drop('inexistente', 'todo', 0, 'doing', 0), COLUNAS, byStatus)).toBeNull();
   });
 
   it('10) transição inválida (Concluído → Fazendo) é bloqueada sem passar pela trava de WIP', () => {
     const decisao = resolveDragEnd(
       drop('d1', 'done', 0, 'doing', 0),
+      COLUNAS,
       colunas({ done: [item({ id: 'd1', status: 'done' })] }),
     );
 
@@ -261,13 +272,13 @@ describe('resolveDragEnd — decisão do arrasto do Quadro (etapa 87)', () => {
     const completas = colunas({ todo: [oculto, a, b], doing: [x] });
 
     // X solto ENTRE A e B: no recorte o índice é 1; na coluna completa é 2.
-    const decisao = resolveDragEnd(drop('X', 'doing', 0, 'todo', 1), visiveis, undefined, completas);
+    const decisao = resolveDragEnd(drop('X', 'doing', 0, 'todo', 1), COLUNAS, visiveis, undefined, completas);
 
     expect(decisao).toMatchObject({ action: 'move', to: 'todo', opts: { index: 2 } });
 
     // Solto DEPOIS de B (índice 2 = fim do recorte visível): ancora no fim da
     // coluna completa (3), preservando o oculto que já estava lá.
-    expect(resolveDragEnd(drop('X', 'doing', 0, 'todo', 2), visiveis, undefined, completas))
+    expect(resolveDragEnd(drop('X', 'doing', 0, 'todo', 2), COLUNAS, visiveis, undefined, completas))
       .toMatchObject({ action: 'move', to: 'todo', opts: { index: 3 } });
   });
 
@@ -280,7 +291,7 @@ describe('resolveDragEnd — decisão do arrasto do Quadro (etapa 87)', () => {
     const visiveis  = colunas({ todo: [a, b], doing: [x] });
     const completas = colunas({ todo: [oculto, a, b], doing: [x] });
 
-    const decisao = resolveDragEnd(drop('X', 'doing', 0, 'todo', 1), visiveis, undefined, completas);
+    const decisao = resolveDragEnd(drop('X', 'doing', 0, 'todo', 1), COLUNAS, visiveis, undefined, completas);
     if (!decisao || decisao.action !== 'move') throw new Error('esperava um move');
 
     // O que o Quadro gravou: as posições da coluna COMPLETA.
@@ -301,9 +312,9 @@ describe('resolveDragEnd — decisão do arrasto do Quadro (etapa 87)', () => {
     const col = colunas({ todo: [a, b, c], doing: [x] });
 
     // Meio e fim da lista: o índice entregue ao hook é o próprio índice do DnD.
-    expect(resolveDragEnd(drop('X', 'doing', 0, 'todo', 2), col, undefined, col))
+    expect(resolveDragEnd(drop('X', 'doing', 0, 'todo', 2), COLUNAS, col, undefined, col))
       .toMatchObject({ action: 'move', opts: { index: 2 } });
-    expect(resolveDragEnd(drop('X', 'doing', 0, 'todo', 3), col, undefined, col))
+    expect(resolveDragEnd(drop('X', 'doing', 0, 'todo', 3), COLUNAS, col, undefined, col))
       .toMatchObject({ action: 'move', opts: { index: 3 } });
   });
 });
