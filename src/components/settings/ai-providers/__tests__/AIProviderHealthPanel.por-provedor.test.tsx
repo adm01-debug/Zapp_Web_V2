@@ -48,7 +48,7 @@ vi.mock('@/integrations/supabase/client', () => {
 });
 
 import { AIProviderHealthPanel } from '@/components/settings/ai-providers/AIProviderHealthPanel';
-import { agregarPorProvedor } from '@/components/settings/ai-providers/aiProviderHealth';
+import { agregarPorProvedor } from '@/components/settings/ai-providers/desempenhoPorProvedor';
 
 type Log = Parameters<typeof agregarPorProvedor>[0][number];
 
