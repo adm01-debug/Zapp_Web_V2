@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-17T07:57:07.549Z",
+  "geradoEm": "2026-12-18T14:50:13.618Z",
   "commit": null,
   "allowAbove16": [
     "kpi-value",
@@ -16,19 +16,19 @@
       "fontSizePx": 11,
       "lineHeightPx": 14,
       "lineHeightDeclarado": "0.875rem",
-      "usos": 805
+      "usos": 808
     },
     "xs": {
       "fontSizePx": 12,
       "lineHeightPx": 16,
       "lineHeightDeclarado": "1rem",
-      "usos": 2837
+      "usos": 2872
     },
     "sm": {
       "fontSizePx": 14,
       "lineHeightPx": 20,
       "lineHeightDeclarado": "1.25rem",
-      "usos": 1606
+      "usos": 1623
     },
     "base": {
       "fontSizePx": 16,
@@ -114,21 +114,21 @@
       "fontSizePx": 9,
       "lineHeightPx": 13.5,
       "lineHeightOrigem": "herdado (preflight 1.5)",
-      "usos": 78,
+      "usos": 79,
       "equivalenteNaEscala": null
     },
     "10": {
       "fontSizePx": 10,
       "lineHeightPx": 15,
       "lineHeightOrigem": "herdado (preflight 1.5)",
-      "usos": 51,
+      "usos": 52,
       "equivalenteNaEscala": "text-3xs"
     },
     "11": {
       "fontSizePx": 11,
       "lineHeightPx": 16.5,
       "lineHeightOrigem": "herdado (preflight 1.5)",
-      "usos": 110,
+      "usos": 111,
       "equivalenteNaEscala": "text-2xs"
     },
     "12": {
@@ -259,14 +259,15 @@
     }
   },
   "totais": {
-    "usosNomeados": 6721,
-    "usosArbitrarios": 545,
-    "arquivosAnalisados": 2161
+    "usosNomeados": 6776,
+    "usosArbitrarios": 548,
+    "arquivosAnalisados": 2179
   },
   "violacoes": {
     "meiaMedida": 0,
     "acima16px": 40,
-    "comEquivalenteExato": 181,
+    "comEquivalenteExato": 183,
+    "abaixoPiso": 242,
     "cssMeiaMedida": 0,
     "cssFontFamilyLiteral": 0,
     "tsxFontSizeInline": 2,
@@ -337,15 +338,15 @@
         "px": 24
       },
       {
-        "where": "src/components/contacts/ContactDialogs.tsx:108",
+        "where": "src/components/contacts/ContactDialogs.tsx:109",
         "px": 26
       },
       {
-        "where": "src/components/contacts/ContactDialogs.tsx:134",
+        "where": "src/components/contacts/ContactDialogs.tsx:135",
         "px": 26
       },
       {
-        "where": "src/components/contacts/ContactDialogs.tsx:195",
+        "where": "src/components/contacts/ContactDialogs.tsx:198",
         "px": 24
       },
       {
@@ -397,15 +398,15 @@
         "px": 26
       },
       {
-        "where": "src/components/contacts/ContactListItem.tsx:68",
+        "where": "src/components/contacts/ContactListItem.tsx:69",
         "px": 26
       },
       {
-        "where": "src/components/contacts/ContactListItem.tsx:142",
+        "where": "src/components/contacts/ContactListItem.tsx:143",
         "px": 20
       },
       {
-        "where": "src/components/contacts/ContactListItem.tsx:142",
+        "where": "src/components/contacts/ContactListItem.tsx:143",
         "px": 21
       },
       {
@@ -589,7 +590,7 @@
         "equivalent": "text-xs"
       },
       {
-        "where": "src/components/contacts/ContactDialogs.tsx:195",
+        "where": "src/components/contacts/ContactDialogs.tsx:198",
         "px": 24,
         "equivalent": "text-2xl"
       },
@@ -619,37 +620,37 @@
         "equivalent": "text-2xs"
       },
       {
-        "where": "src/components/contacts/ContactListItem.tsx:142",
+        "where": "src/components/contacts/ContactListItem.tsx:143",
         "px": 20,
         "equivalent": "text-xl"
       },
       {
-        "where": "src/components/contacts/ContactListItem.tsx:145",
+        "where": "src/components/contacts/ContactListItem.tsx:146",
         "px": 11,
         "equivalent": "text-2xs"
       },
       {
-        "where": "src/components/contacts/ContactListItem.tsx:163",
+        "where": "src/components/contacts/ContactListItem.tsx:164",
         "px": 11,
         "equivalent": "text-2xs"
       },
       {
-        "where": "src/components/contacts/ContactListItem.tsx:170",
+        "where": "src/components/contacts/ContactListItem.tsx:171",
         "px": 11,
         "equivalent": "text-2xs"
       },
       {
-        "where": "src/components/contacts/ContactListItem.tsx:184",
+        "where": "src/components/contacts/ContactListItem.tsx:186",
         "px": 11,
         "equivalent": "text-2xs"
       },
       {
-        "where": "src/components/contacts/ContactListItem.tsx:198",
+        "where": "src/components/contacts/ContactListItem.tsx:201",
         "px": 11,
         "equivalent": "text-2xs"
       },
       {
-        "where": "src/components/contacts/ContactListItem.tsx:200",
+        "where": "src/components/contacts/ContactListItem.tsx:203",
         "px": 11,
         "equivalent": "text-2xs"
       },
@@ -829,14 +830,19 @@
         "equivalent": "text-2xs"
       },
       {
-        "where": "src/components/contacts/FilterPresets.tsx:101",
+        "where": "src/components/contacts/FilterPresets.tsx:146",
         "px": 11,
         "equivalent": "text-2xs"
       },
       {
-        "where": "src/components/contacts/FilterPresets.tsx:105",
+        "where": "src/components/contacts/FilterPresets.tsx:150",
         "px": 11,
         "equivalent": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/FilterPresets.tsx:212",
+        "px": 10,
+        "equivalent": "text-3xs"
       },
       {
         "where": "src/components/copilot/RadarLearningPanel.tsx:137",
@@ -1342,6 +1348,1223 @@
         "where": "src/components/team-chat/TeamFilesPanel.tsx:131",
         "px": 11,
         "equivalent": "text-2xs"
+      },
+      {
+        "where": "src/components/team-chat/department-management/DepartmentManagersView.tsx:141",
+        "px": 11,
+        "equivalent": "text-2xs"
+      }
+    ],
+    "abaixoPiso": [
+      {
+        "where": "src/components/admin/AdminCRMDashboard.tsx:248",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/admin/AdminCRMDashboard.tsx:354",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/admin/SupervisorQueueBoard.tsx:77",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/admin/SupervisorQueueBoard.tsx:82",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/admin/SupervisorQueueBoard.tsx:87",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/admin/SupervisorQueueBoard.tsx:91",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/admin/SupervisorQueueBoard.tsx:184",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/admin/SupervisorQueueBoard.tsx:190",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/calls/Keypad.tsx:85",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/catalog/CatalogBulkSendDialog.tsx:207",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/catalog/CatalogProductCard.tsx:86",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/catalog/CatalogProductCard.tsx:107",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/catalog/CatalogProductCard.tsx:112",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/catalog/CatalogProductCard.tsx:117",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/catalog/CatalogProductCard.tsx:122",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/catalog/CatalogProductCard.tsx:145",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/catalog/CatalogProductCard.tsx:164",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/catalog/CatalogProductCard.tsx:455",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/catalog/ExternalProductManagement.tsx:900",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/connections/InstancePausesPanel.tsx:75",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/contacts/ContactAnalyticsDashboard.tsx:126",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactCard.tsx:203",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactCard.tsx:277",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactCard.tsx:280",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactCompareDialog.tsx:89",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactDetailPanel.tsx:515",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactDetailPanel.tsx:595",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactDetailPanel.tsx:600",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactDetailPanel.tsx:615",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactDetailPanel.tsx:644",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactDetailPanel.tsx:650",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactDetailPanel.tsx:744",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactKpiCard.tsx:150",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactListItem.tsx:146",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactListItem.tsx:164",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactListItem.tsx:171",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactListItem.tsx:186",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactListItem.tsx:201",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactListItem.tsx:203",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactMapView.tsx:237",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactResultsSummary.tsx:46",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactResultsSummary.tsx:51",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactResultsSummary.tsx:71",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactResultsSummary.tsx:77",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactResultsSummary.tsx:82",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactResultsSummary.tsx:92",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactResultsSummary.tsx:115",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactResultsSummary.tsx:128",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactResultsSummary.tsx:140",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactToolbar.tsx:119",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactToolbar.tsx:134",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactToolbar.tsx:147",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactToolbar.tsx:158",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactToolbar.tsx:173",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactToolbar.tsx:185",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactToolbar.tsx:191",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactToolbar.tsx:200",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactToolbar.tsx:220",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactTypeBadge.tsx:43",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactTypeBadge.tsx:45",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactTypeTabs.tsx:20",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactTypeTabs.tsx:49",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactViewSwitcher.tsx:48",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactViewSwitcher.tsx:127",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactsTable.tsx:69",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactsTable.tsx:143",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactsTable.tsx:154",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactsTable.tsx:167",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactsTable.tsx:187",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactsTable.tsx:191",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactsTable.tsx:240",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactsTable.tsx:290",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactsTitleBar.tsx:48",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/ContactsTitleBar.tsx:51",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/FilterPresets.tsx:146",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/FilterPresets.tsx:150",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/contacts/FilterPresets.tsx:212",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/copilot/RadarLearningPanel.tsx:137",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/copilot/RadarLearningPanel.tsx:143",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/copilot/RadarLearningPanel.tsx:184",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/copilot/RadarLearningPanel.tsx:203",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/copilot/RadarLearningPanel.tsx:205",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/copilot/RadarLearningPanel.tsx:275",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/copilot/RadarLearningPanel.tsx:301",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/copilot/RadarLearningPanel.tsx:331",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/copilot/RadarLearningPanel.tsx:335",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/copilot/RadarLearningPanel.tsx:336",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/copilot/RadarLearningPanel.tsx:348",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/crm360/CRM360ExplorerView.tsx:133",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/dashboard/DailyBriefStrip.tsx:73",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/dashboard/KpiDictionaryDialog.tsx:73",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/dashboard/ScheduledReportsManager.tsx:233",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/dashboard/ScheduledReportsManager.tsx:236",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/dashboard/ScheduledReportsManager.tsx:241",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/dashboard/ScheduledReportsManager.tsx:249",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/dashboard/ScheduledReportsManager.tsx:262",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/dashboard/ScheduledReportsManager.tsx:391",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/dashboard/sla/SLOLatencyCard.tsx:82",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/email/EmailChatReplyBar.tsx:321",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/email/EmailChatThread.tsx:286",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/email/EmailContactPanel.tsx:190",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/email/EmailThreadList.tsx:325",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/gmail/EmailThreadView.tsx:216",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/gmail/ThreadListItem.tsx:60",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/gmail/ThreadListItem.tsx:73",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/AgentReassignmentPanel.tsx:66",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/AgentReassignmentPanel.tsx:94",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/AudioMemePicker.tsx:64",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/ContactTypeFilter.tsx:211",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/CustomEmojiPicker.tsx:64",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/NextBestActionEngine.tsx:65",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/StickerPicker.tsx:98",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/TextToAudioButton.tsx:256",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/VoiceChanger.tsx:261",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/VoiceChangerPicker.tsx:374",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/chat/AutomationSuggestionsBar.tsx:56",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/chat/ChatInputArea.tsx:272",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/chat/ChatSearchResultsList.tsx:120",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/chat/MessageBubble.tsx:406",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/contact-details/Contact360Helpers.tsx:204",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/contact-details/Contact360Helpers.tsx:297",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/contact-details/Contact360Helpers.tsx:298",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/contact-details/Contact360Helpers.tsx:304",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/contact-details/DataSubjectRequestsSection.tsx:143",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/CopilotPanel.tsx:64",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/CopilotPanel.tsx:71",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/CopilotPanel.tsx:81",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/CopilotPanel.tsx:100",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/CopilotPanel.tsx:111",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/CopilotPanel.tsx:113",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/CopilotPanel.tsx:126",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/CopilotPanel.tsx:133",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/CopilotPanel.tsx:142",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/CopilotPanel.tsx:159",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/CopilotPanel.tsx:168",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/CopilotPanel.tsx:177",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/DecisionMakerBadge.tsx:35",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/InsightCard.tsx:44",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/InsightCard.tsx:48",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/copilot/InsightCard.tsx:60",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/InsightCard.tsx:73",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/InsightCard.tsx:81",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/InsightCard.tsx:104",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/LiveSuggestions.tsx:74",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/LiveSuggestions.tsx:78",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/copilot/LiveSuggestions.tsx:92",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/LiveSuggestions.tsx:101",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/LiveSuggestions.tsx:113",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/LiveSuggestions.tsx:126",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/LiveSuggestions.tsx:127",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/LiveSuggestions.tsx:133",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/LiveSuggestions.tsx:144",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/LiveSuggestions.tsx:155",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/LiveSuggestions.tsx:176",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/LiveSuggestions.tsx:183",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/LiveSuggestions.tsx:226",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/MissingQuestions.tsx:50",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:42",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:77",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:111",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:121",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:123",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:127",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:160",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:166",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:169",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:175",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:177",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:218",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:222",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:236",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:239",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:241",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:261",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:267",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:271",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:293",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:297",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarCards.tsx:317",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:186",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:188",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:223",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:238",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:241",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:246",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:255",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:260",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:291",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:307",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:372",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:380",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:410",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:516",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:521",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/RadarPanel.tsx:534",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/copilot/StageIndicator.tsx:46",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/copilot/StakeholdersCard.tsx:38",
+        "px": 10,
+        "equivalente": "text-3xs"
+      },
+      {
+        "where": "src/components/inbox/stickers/PersonalStickers.tsx:92",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/stickers/StickerGrid.tsx:189",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/stickers/StickerUploadPreview.tsx:56",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/inbox/tabs/AssistantAgendaCard.tsx:123",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/layout/Sidebar.tsx:194",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/layout/Sidebar.tsx:203",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/layout/Sidebar.tsx:245",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/layout/SidebarNavItem.tsx:105",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/layout/SidebarNavItem.tsx:115",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/layout/SidebarUserPill.tsx:56",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/mobile/MobileHeader.tsx:94",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/mobile/MobileHeader.tsx:150",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/monitoring/MonitoringAvailabilityHeatmap.tsx:111",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/monitoring/MonitoringEventTimeline.tsx:128",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/monitoring/MonitoringEventTimeline.tsx:192",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/monitoring/MonitoringWebhookPanel.tsx:149",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/notifications/NotificationsPopover.tsx:43",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/reports/ConversationHeatmap.tsx:132",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/reports/ConversationHeatmap.tsx:157",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/reports/ConversationHeatmap.tsx:163",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/security/ContactProtectionPolicyPanel.tsx:93",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/security/ContactProtectionPolicyPanel.tsx:300",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/security/ContactProtectionPolicyPanel.tsx:304",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/settings/MediaLibraryAdmin.tsx:160",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/settings/SLARulesManager.tsx:45",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/settings/media-library/StatsCards.tsx:20",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/talkx/TalkXAnalytics.tsx:518",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/talkx/TalkXContactSelector.tsx:68",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/talkx/TalkXMessagePreview.tsx:311",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/talkx/TalkXMessagePreview.tsx:316",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/talkx/TalkXMessagePreview.tsx:320",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/talkx/TalkXMessagePreview.tsx:446",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/talkx/TalkXTemplateApprovalControl.tsx:46",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/talkx/TalkXTemplates.tsx:614",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/talkx/report/TalkXReportHeatmap.tsx:63",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/team-chat/TeamFilesPanel.tsx:57",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/team-chat/TeamFilesPanel.tsx:131",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/team-chat/TeamMessageItem.tsx:165",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/team-chat/department-management/DepartmentManagersView.tsx:141",
+        "px": 11,
+        "equivalente": "text-2xs"
+      },
+      {
+        "where": "src/components/team-chat/teamChatParts.tsx:107",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/ui/mobile-components.tsx:71",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/components/voice/VoiceSearchOverlay.tsx:164",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/vendor/promo-tarefas/components/tasks/shared/ContactChip.tsx:40",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/vendor/promo-tarefas/components/tasks/shared/ContactChip.tsx:48",
+        "px": 9,
+        "equivalente": null
+      },
+      {
+        "where": "src/vendor/promo-tarefas/components/tasks/shared/ContactCombobox.tsx:55",
+        "px": 9,
+        "equivalente": null
       }
     ],
     "cssMeiaMedida": [],
