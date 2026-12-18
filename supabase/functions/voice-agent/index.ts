@@ -24,6 +24,13 @@ const VALID_ROUTES = new Set([
   'reports', 'security',
 ]);
 const VALID_SORT = new Set(['newest', 'oldest', 'name', 'priority']);
+/**
+ * Fontes de `voice-copilot-action` que dependem da conversa ABERTA na tela: o
+ * servidor não tem o `contactId`, então estas duas PASSAM para o front em
+ * `data.consult` e quem resolve é `src/hooks/voice/consultaDeConversa.ts`.
+ * As 6 de `CONSULTA_FONTES` são o oposto — resolvidas aqui e nunca publicadas.
+ */
+const CONSULTAS_DE_CONVERSA = new Set(['get_conversation_summary', 'search_files_in_conversation']);
 const VALID_SENTIMENT = new Set(['positive', 'negative', 'neutral']);
 
 const SYSTEM_PROMPT = `Você é um assistente de voz inteligente para um sistema de CRM e atendimento ao cliente via WhatsApp.
@@ -70,6 +77,8 @@ a fonte que responde:
 - search_contacts: existe/qual é o contato tal (preencha também data.query)
 - search_tasks: tarefas por assunto (preencha também data.query)
 - search_catalog_products: produto no catálogo (preencha também data.query)
+- get_conversation_summary: resumo/sentimento DESTA conversa aberta
+- search_files_in_conversation: arquivos DESTA conversa (data.query opcional filtra)
 Com data.consult preenchido, escreva em response apenas a moldura da frase, SEM
 número e SEM nome: o sistema mede o valor e substitui a resposta pelo dado real.
 
@@ -88,6 +97,12 @@ function sanitizeResult(raw: Record<string, unknown>): Record<string, unknown> {
   if (typeof rawData.query === 'string') data.query = rawData.query.slice(0, 200);
   if (typeof rawData.route === 'string' && VALID_ROUTES.has(rawData.route)) data.route = rawData.route;
   if (typeof rawData.sortBy === 'string' && VALID_SORT.has(rawData.sortBy)) data.sortBy = rawData.sortBy;
+  // Só as de conversa seguem para o front. As 6 do servidor ficam retidas de
+  // propósito: já viraram frase medida aqui, publicá-las faria o front
+  // consultar de novo o que acabou de ser lido.
+  if (typeof rawData.consult === 'string' && CONSULTAS_DE_CONVERSA.has(rawData.consult)) {
+    data.consult = rawData.consult;
+  }
 
   if (rawData.filters && typeof rawData.filters === 'object') {
     const f = rawData.filters as Record<string, unknown>;
@@ -164,7 +179,7 @@ Deno.serve(async (req) => {
                       consult: {
                         type: 'string',
                         description: 'Fonte de dado real a consultar antes de responder (só com action=answer)',
-                        enum: [...CONSULTA_FONTES],
+                        enum: [...CONSULTA_FONTES, ...CONSULTAS_DE_CONVERSA],
                       },
                       filters: {
                         type: 'object',

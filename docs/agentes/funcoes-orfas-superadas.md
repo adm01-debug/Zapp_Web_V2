@@ -95,7 +95,7 @@ dono por `docs/agentes/banco.md`):
 original de 10/12/2026: têm caller real via `fetch` direto ao REST (`ai-usage.ts`) ou indireção por variável
 (`talkx-ai/index.ts: TABELA_TRILHA`), que o grep literal `.from('<tabela>')` não captura.
 
-## Copiloto de voz — 4 das 10 ações seguem sem caller (de propósito)
+## Copiloto de voz — 2 das 10 ações seguem sem caller (de propósito)
 
 A edge `voice-copilot-action` implementa 10 leituras/escritas do sistema, com autorização própria e 3 arquivos
 de teste, e durante muito tempo **nenhuma** tinha chamador: o `voice-agent` classificava pergunta de dado como
@@ -106,18 +106,22 @@ Desde `_shared/voice-consulta.ts` o próprio `voice-agent` consulta as 6 fontes 
 `search_catalog_products`) e **troca a frase do modelo pela frase medida** (`voice-agent/index.ts`, bloco
 "Troca a frase do modelo pela frase MEDIDA").
 
-As 4 restantes continuam sem caller porque o `voice-agent` não tem como chamá-las — não é descuido:
+Outras **2 são resolvidas no front**, porque dependem do `contactId` da conversa aberta na tela e a edge só
+recebe o transcript: `get_conversation_summary` e `search_files_in_conversation`. O inbox publica a conversa em
+foco em `src/lib/conversaEmFoco.ts` (o `selectedContactId` é `useState` dentro de `useInboxUIState`, invisível
+para o shell onde o assistente vive) e `src/hooks/voice/consultaDeConversa.ts` resolve a leitura **antes** de a
+resposta aparecer e ser falada. Para essas duas o `voice-agent` deixa `data.consult` passar; as 6 de cima ficam
+retidas de propósito — já viraram frase medida no servidor.
 
-| Ação | Por que não entra na consulta do `voice-agent` | Quem precisa chamar |
+Restam **2 sem caller**, e é decisão de produto, não descuido:
+
+| Ação | Por que ainda não tem caller | O que falta |
 |---|---|---|
-| `get_conversation_summary` | Exige `contactId` da conversa aberta na tela; a edge só recebe o transcript | front (overlay de voz, com a conversa em foco) |
-| `search_files_in_conversation` | Mesmo motivo: sem `contactId` varreria todos os arquivos visíveis | front |
-| `assign_conversation` | **Escreve** (reatribui contato) — ação destrutiva não sai de classificação de fala | front, com confirmação explícita |
-| `create_note` | **Escreve** nota no contato | front, com confirmação explícita |
+| `assign_conversation` | **Escreve**: reatribui o contato para outro agente. Reatribuir conversa por palpite de transcrição é perda de atendimento | confirmação explícita na tela antes de gravar |
+| `create_note` | **Escreve** nota no contato — mesma razão | confirmação explícita na tela antes de gravar |
 
-Dar voz às 4 significa estender `VoiceAgentAction` (`src/hooks/voice/types.ts`) com um tipo de ação que carregue
-a conversa em foco e, nas duas de escrita, passar por confirmação na tela antes de gravar. Enquanto isso não
-existir, elas ficam aqui — implementadas, testadas e intencionalmente sem chamador.
+Enquanto a confirmação não existir, elas ficam aqui: implementadas, testadas e intencionalmente sem chamador.
+Dar voz a elas sem confirmação seria deixar um erro de reconhecimento de fala mexer no atendimento de alguém.
 
 ## Views sem caller — varredura de 10/12/2026
 

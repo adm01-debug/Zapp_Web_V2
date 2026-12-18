@@ -1076,8 +1076,8 @@
     },
     {
       "path": "supabase/functions/voice-agent/index.ts",
-      "bytes": 15440,
-      "sha256": "8bcf73612ed580445aa40820bbac17e2325decd73a9eff516e217f24922f01ed"
+      "bytes": 16378,
+      "sha256": "138e2bbfca7fec8223c031bc19fad181ab94a45a4274886790248261feb6417f"
     },
     {
       "path": "supabase/functions/voice-changer/index.ts",
@@ -3247,7 +3247,7 @@
       "name": "voice-agent",
       "entrypoint": "supabase/functions/voice-agent/index.ts",
       "verify_jwt": true,
-      "source_sha256": "3985ba5ef6c774ed96f342b5135ae9e21e6b7686d70ce01f479ffb18df261357",
+      "source_sha256": "3f10b3b04eb51b6f3896f94c54b8d475b98bf88d068f20effd1ef26ef76e609e",
       "source_files": [
         "supabase/functions/_shared/ai-auth.ts",
         "supabase/functions/_shared/ai-budget.ts",
@@ -3392,5 +3392,5 @@
       ]
     }
   ],
-  "manifest_sha256": "f45153b316769568baf82f5129a59d94ccd1f0d0669f2340188943a79adaa5fe"
+  "manifest_sha256": "98367a4f4860d9a57cfcdc887fdcc3a7bdb0de16020bdeb8ecf52f5126e8c420"
 }

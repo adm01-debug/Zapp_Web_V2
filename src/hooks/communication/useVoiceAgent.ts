@@ -5,6 +5,7 @@ import { log } from '@/lib/logger';
 import type { VoiceAgentPhase, VoiceAgentAction, UseVoiceAgentOptions, UseVoiceAgentReturn, VoiceTtsIssue } from '../voice/types';
 import { processVoiceTranscript } from '../voice/processTranscript';
 import { playTtsAudio, type TtsPlayback } from '../voice/playTtsAudio';
+import { ehConsultaDeConversa, resolverConsultaDeConversa } from '../voice/consultaDeConversa';
 import { logVoiceCommand } from '../voice/logVoiceCommand';
 import { withRetry, friendlyErrorMessage } from '../voice/retry';
 import { VOICE_SESSION_LIMITS, voiceSessionEndMessage, type VoiceSessionEndReason } from '../voice/voiceSessionLimits';
@@ -190,11 +191,28 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
 
       if (!isCurrent()) return;
 
-      setAgentResponse(result.response);
+      // Consulta que depende da conversa aberta na tela: o servidor não tem o
+      // `contactId`, então resolve aqui — ANTES de mostrar e de falar, para o
+      // operador não ouvir a moldura genérica do modelo no lugar do dado.
+      let resposta = result.response;
+      const fonteDeConversa = (result.data as { consult?: unknown } | undefined)?.consult;
+      if (ehConsultaDeConversa(fonteDeConversa)) {
+        const medida = await resolverConsultaDeConversa(
+          fonteDeConversa,
+          typeof result.data?.query === 'string' ? result.data.query : '',
+          { supabaseUrl, authToken },
+        );
+        if (!isCurrent()) return;
+        // `null` = leitura falhou ou veio em formato inesperado: mantém a
+        // resposta do modelo em vez de afirmar algo que ninguém leu.
+        if (medida) resposta = medida;
+      }
+
+      setAgentResponse(resposta);
       safeSetPhase('speaking');
 
       try {
-        const tts = playTtsAudio(result.response, supabaseUrl, authToken, {
+        const tts = playTtsAudio(resposta, supabaseUrl, authToken, {
           // O navegador pode RECUSAR o play() (Safari/iOS): sem este aviso o operador
           // fica sem som e sem explicação.
           onAutoplayBlocked: () => {
@@ -213,7 +231,7 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
       logVoiceCommand({
         transcript: text,
         action: result.action,
-        response: result.response,
+        response: resposta,
         data: result.data as Record<string, unknown>,
         durationMs: Date.now() - startTime,
         success: true,
