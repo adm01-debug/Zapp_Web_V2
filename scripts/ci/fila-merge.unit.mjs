@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS } from './fila-merge.mjs';
+import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, erroTransitorio } from './fila-merge.mjs';
 
 const OBRIG = ['🧪 Unit Tests', 'Contrato DB offline'];
 const ok = (name) => ({ __typename: 'CheckRun', name, status: 'COMPLETED', conclusion: 'SUCCESS', startedAt: '2026-10-15T10:00:00Z' });
@@ -209,4 +209,37 @@ test('lista saturada é recusada: decidir com página cortada quebraria FIFO e s
   assert.equal(listaSaturada(cheia.slice(0, LIMITE_PRS - 1)), false);
   assert.equal(listaSaturada([]), false);
   assert.ok(LIMITE_PRS > 100, 'o limite tem de caber a folga real do repo');
+});
+
+// Retry de borda: a fila morria em 500/502/503 porque só 504 era considerado
+// transitório — as PRs #3938, #3996, #4063 e #4098 relatavam exatamente isso e
+// todas fecharam sem merge, com a alegação de porte para a #4122, que também
+// nunca mergeou.
+test('erroTransitorio cobre os 5xx de borda do GitHub', () => {
+  for (const codigo of [500, 502, 503, 504]) {
+    assert.equal(erroTransitorio(`HTTP ${codigo}: alguma coisa`), true, `HTTP ${codigo} tem de retentar`);
+  }
+  assert.equal(erroTransitorio('gh: Bad Gateway (https://api.github.com/graphql)'), true);
+  assert.equal(erroTransitorio('Service Unavailable'), true);
+  assert.equal(erroTransitorio('Internal Server Error'), true);
+  assert.equal(erroTransitorio('Gateway Timeout'), true);
+});
+
+test('erroTransitorio mantem os erros de socket e JSON cortado', () => {
+  assert.equal(erroTransitorio('read ECONNRESET'), true);
+  assert.equal(erroTransitorio('connect ETIMEDOUT 140.82.0.1:443'), true);
+  assert.equal(erroTransitorio('timeout expired'), true);
+  assert.equal(erroTransitorio('unexpected end of JSON input'), true);
+});
+
+test('erroTransitorio NAO retenta erro permanente nem numero solto', () => {
+  assert.equal(erroTransitorio('HTTP 403: Forbidden'), false, '403 e permanente');
+  assert.equal(erroTransitorio('HTTP 404: Not Found'), false);
+  assert.equal(erroTransitorio('HTTP 422: Validation Failed'), false);
+  assert.equal(erroTransitorio('gh: autenticacao invalida'), false);
+  // Numero parecido no texto nao pode virar retry: PR 4502, 5040 commits, etc.
+  assert.equal(erroTransitorio('pull request 4502 nao encontrada'), false, 'numero de PR nao e 502');
+  assert.equal(erroTransitorio('5040 commits atras'), false);
+  assert.equal(erroTransitorio(''), false);
+  assert.equal(erroTransitorio(undefined), false);
 });
