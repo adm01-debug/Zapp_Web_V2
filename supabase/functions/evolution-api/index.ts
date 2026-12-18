@@ -1571,10 +1571,10 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       return await proxy(`/chat/markChatUnread/${instance}`, 'POST', { chat: key.remoteJid, lastMessage: { key } });
     }
     if (action === 'archive-chat') return await proxy(`/message/archiveChat/${instance}`, 'POST', { lastMessage: body.lastMessage, chat: body.chat, archive: body.archive ?? true });
-    // GO-10 (chat controller): fixar/silenciar chat s? existem na Evolution GO
-    // (GO_GAPS ?"exclusivos GO": /chat/pin,unpin,mute,unmute). O tradutor leva
-    // /chat/pinChat|pin ? /chat/pin e assim por diante. Na v2 n?o h? endpoint:
-    // notSupported expl?cito em vez do 404 que alimenta o circuit breaker.
+    // GO-10 (chat controller): fixar/silenciar chat só existem na Evolution GO
+    // (GO_GAPS "exclusivos GO": /chat/pin,unpin,mute,unmute). O tradutor leva
+    // /chat/pinChat|pin -> /chat/pin e assim por diante. Na v2 não há endpoint:
+    // notSupported explícito em vez do 404 que alimenta o circuit breaker.
     if (action === 'pin-chat' || action === 'unpin-chat' || action === 'mute-chat' || action === 'unmute-chat') {
       if (!isGoFlavor) return goActionNotSupported(action, corsHeaders);
       const chat = body.chat ?? (body.key as { remoteJid?: string } | undefined)?.remoteJid ?? body.number;

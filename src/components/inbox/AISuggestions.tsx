@@ -70,11 +70,16 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
     // Troca de contato invalida a requisição em voo e zera as sugestões do
     // contato anterior — o painel pode continuar aberto, mas nunca mostra nem
     // deixa "Usar" aplicar um texto que pertence a outro contato.
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset de estado ancorado na identidade do contato; o hook de geração já vive fora do React.
     invalidateRequests();
+    /* eslint-disable react-hooks/set-state-in-effect -- reset de estado ancorado na
+       identidade do contato; o hook de geração já vive fora do React. A exceção
+       precisa envolver as TRÊS chamadas: antes ela estava presa a
+       `invalidateRequests()`, que nem é setState, e por isso não valia para nenhuma
+       delas. */
     setSuggestions([]);
     setPromessasNaoConfirmadas(new Map());
     setIsLoading(false);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [contactId, invalidateRequests]);
 
   useEffect(() => {

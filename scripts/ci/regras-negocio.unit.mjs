@@ -14,8 +14,12 @@ function git(cwd, ...args) {
 
 // Reutiliza no CI obrigatório a suíte Python do produtor, sem duplicar os testes.
 test('gerador de regras: regressões offline de fontes SQL', () => {
+  // Teto de 180s, não 60s: a suíte do produtor leva ~49s sozinha, e `node --test
+  // scripts/ci/*.unit.mjs` (como o CI roda) a põe para disputar CPU com as outras
+  // guardas — aí ela estoura os 60s e o check obrigatório fica vermelho por sorteio,
+  // sem nenhuma regressão de verdade. O teto segue existindo para acusar travamento.
   execFileSync('python3', [fileURLToPath(new URL('../regras_negocio/test_generate.py', import.meta.url))], {
-    encoding: 'utf8', stdio: 'pipe', timeout: 60_000,
+    encoding: 'utf8', stdio: 'pipe', timeout: 180_000,
   });
 });
 

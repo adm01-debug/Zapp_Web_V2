@@ -17,6 +17,12 @@ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.f
 vi.mock('@/components/settings/AvatarUpload', () => ({
   AvatarUpload: () => <div data-testid="avatar-upload" />,
 }));
+// Mesmo motivo do mock acima: o bloco de "meus dados" lê o perfil do contexto do
+// `useAuth`, e esta tela de teste não monta AuthProvider. O assunto aqui é
+// tema/idioma/densidade — o nome e o aniversário têm testes próprios.
+vi.mock('@/components/settings/ProfileDataSettings', () => ({
+  ProfileDataSettings: () => <div data-testid="profile-data-settings" />,
+}));
 vi.mock('@/components/ui/motion', () => ({
   motion: { div: ({ children, ...props }: HTMLAttributes<HTMLDivElement>) => <div {...props}>{children}</div> },
 }));

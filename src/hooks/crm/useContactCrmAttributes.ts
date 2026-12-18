@@ -1,4 +1,4 @@
-import { QueryClientContext, useQuery } from '@tanstack/react-query';
+import { QueryClient, QueryClientContext, useQuery } from '@tanstack/react-query';
 import { useContext } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -125,23 +125,36 @@ export async function buscarAtributosCrm(
   return linhas.length === 0 ? null : mapContactCrmAttributes(linhas[0]);
 }
 
-export function useContactCrmAttributes(contactId: string | null | undefined) {
-  // `useQuery` lança "No QueryClient set" mesmo com `enabled: false`, e o painel
-  // do copiloto também roda em árvores sem provider (preview e testes). Sem
-  // provider devolvemos o mesmo formato vazio em vez de derrubar a tela.
-  const temProvider = useContext(QueryClientContext) !== undefined;
-  const vazio = { data: null, isLoading: false, isError: false, isSuccess: false, error: null };
-  return temProvider ? useQueryComProvider(contactId) : vazio;
+/**
+ * Cliente de reserva para as árvores SEM `QueryClientProvider` (preview e testes):
+ * o painel do copiloto é montado nelas, e `useQuery` lança "No QueryClient set"
+ * mesmo com `enabled: false`. Passar um cliente explícito (2º argumento de
+ * `useQuery`, suportado no react-query 5) deixa o hook ser chamado SEMPRE — sem a
+ * chamada condicional que quebrava `react-hooks/rules-of-hooks` — e, sem provider,
+ * a consulta fica desabilitada: nenhuma rede, nenhum dado, o mesmo estado vazio de
+ * antes. Criado sob demanda para não custar nada em quem tem provider.
+ */
+let clienteDeReserva: QueryClient | undefined;
+function reserva(): QueryClient {
+  clienteDeReserva ??= new QueryClient({
+    defaultOptions: { queries: { retry: false, gcTime: 0 } },
+  });
+  return clienteDeReserva;
 }
 
-function useQueryComProvider(contactId: string | null | undefined) {
-  return useQuery({
-    queryKey: ['contact-crm-attributes', contactId],
-    enabled: typeof contactId === 'string' && contactId !== '',
-    staleTime: 60_000,
-    queryFn: async (): Promise<ContactCrmAttributes | null> => {
-      if (typeof contactId !== 'string' || contactId === '') return null;
-      return buscarAtributosCrm(contactId);
+export function useContactCrmAttributes(contactId: string | null | undefined) {
+  const clienteDoProvider = useContext(QueryClientContext);
+  const temProvider = clienteDoProvider !== undefined;
+  return useQuery(
+    {
+      queryKey: ['contact-crm-attributes', contactId],
+      enabled: temProvider && typeof contactId === 'string' && contactId !== '',
+      staleTime: 60_000,
+      queryFn: async (): Promise<ContactCrmAttributes | null> => {
+        if (typeof contactId !== 'string' || contactId === '') return null;
+        return buscarAtributosCrm(contactId);
+      },
     },
-  });
+    temProvider ? clienteDoProvider : reserva(),
+  );
 }

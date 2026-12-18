@@ -32,7 +32,7 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXScheduleTimeline.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXSegments.tsx` | `670`, `672` | `583`, `668`, `795` | `593`, `664` | `608` | — | — |
 | `src/components/talkx/TalkXSettings.tsx` | — | `36` | `32` | — | — | — |
-| `src/components/talkx/TalkXSuppression.tsx` | `727`, `729` | `725`, `814`, `978` | `721` | — | — | — |
+| `src/components/talkx/TalkXSuppression.tsx` | `713`, `715` | `711`, `797`, `961` | `707` | — | — | — |
 | `src/components/talkx/TalkXTemplateApprovalControl.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXTemplateEditor.tsx` | — | `614` | `610` | — | — | — |
 | `src/components/talkx/TalkXTemplateImportDialog.tsx` | — | — | — | — | — | — |
@@ -68,6 +68,6 @@ forçado antes da consulta real. Implementação (arquivo:linha):
 - `src/components/talkx/kit/forcedState.ts:63`
 - `src/components/talkx/kit/forcedState.ts:72`
 - `src/components/talkx/kit/states.tsx:9`
-- `src/components/talkx/kit/states.tsx:374`
+- `src/components/talkx/kit/states.tsx:375`
 
 Estados sem nenhuma tela adotando: Sem permissão.

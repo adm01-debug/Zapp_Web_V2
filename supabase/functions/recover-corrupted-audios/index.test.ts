@@ -92,6 +92,14 @@ function makeSupabase(opts: MockOpts, fx: Effects): any {
         if (opts.roleError) return { data: null, error: new Error("rpc failed") };
         return { data: opts.isAdmin === true, error: null };
       }
+      // E20: a rota de mídia é de instância e o handler resolve o token da conexão
+      // pelo Vault (`resolveInstanceToken`). Sem esta resposta o token vem null e o
+      // handler falha fechado — nenhum áudio é baixado, e o teste do lote
+      // multi-conexão media 0 recuperados. Token sintético por instância: prova,
+      // junto com `evoUrls`, que cada mensagem usou a credencial da SUA conexão.
+      if (name === "get_instance_token") {
+        return { data: `token-${String(args.p_instance_id ?? "")}`, error: null };
+      }
       return { data: null, error: null };
     },
     from: builder,

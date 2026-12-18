@@ -17,13 +17,13 @@
 import { assertEquals, assertStringIncludes } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { persistMediaViaApi } from "../evolution-media.ts";
 import { resetInstanceTokenCache } from "../evolution-instance-token.ts";
+import type { EvolutionDbClient } from "../evolution-types.ts";
 
 type Captured = { url: string; apikey: string | null; body: unknown };
 
 function stubFetch(respond: (url: string) => Response): Captured[] {
   const captured: Captured[] = [];
-  // deno-lint-ignore no-explicit-any
-  (globalThis as any).fetch = (input: string | URL | Request, init?: RequestInit) => {
+  globalThis.fetch = ((input: string | URL | Request, init?: RequestInit) => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
     const headers = new Headers(init?.headers ?? {});
     captured.push({
@@ -32,7 +32,7 @@ function stubFetch(respond: (url: string) => Response): Captured[] {
       body: init?.body ? JSON.parse(String(init.body)) : null,
     });
     return Promise.resolve(respond(url));
-  };
+  }) as typeof fetch;
   return captured;
 }
 
@@ -47,8 +47,9 @@ function vaultClient(tokens: Record<string, string | null>) {
       const token = id in tokens ? tokens[id] : null;
       return Promise.resolve({ data: token, error: null });
     },
-    // deno-lint-ignore no-explicit-any
-  } as any;
+    // O stub tem só o `rpc` que o resolvedor de token usa; o cast passa por
+    // `unknown` para não precisar implementar a interface inteira nem usar `any`.
+  } as unknown as EvolutionDbClient & { calls: string[] };
 }
 
 const ORIGINAL_FETCH = globalThis.fetch;
@@ -103,6 +104,13 @@ Deno.test("E20: getBase64 de mídia usa o token da conexão, não a key global",
 
 Deno.test("E20: getBase64 sem token no Vault NÃO baixa mídia (falha fechada, zero rede)", async () => {
   resetInstanceTokenCache();
+  // "conexao" é a instância padrão aqui (setupEnv), então o fallback de transição
+  // do resolvedor usaria EVOLUTION_INSTANCE_TOKEN se ele existisse. Vários outros
+  // arquivos de teste gravam essa variável no módulo e não a devolvem; na suíte
+  // inteira (mesmo isolate) ela chegava setada e a prova do "zero rede" virava
+  // falsa. Aqui o cenário é "sem token em lugar nenhum".
+  const tokenEnvAnterior = Deno.env.get("EVOLUTION_INSTANCE_TOKEN");
+  Deno.env.delete("EVOLUTION_INSTANCE_TOKEN");
   const captured = stubFetch(() => new Response(JSON.stringify({ base64: "" }), { status: 200 }));
   const supabase = vaultClient({});
   try {
@@ -116,6 +124,7 @@ Deno.test("E20: getBase64 sem token no Vault NÃO baixa mídia (falha fechada, z
     assertEquals(url, null);
   } finally {
     restore();
+    if (tokenEnvAnterior !== undefined) Deno.env.set("EVOLUTION_INSTANCE_TOKEN", tokenEnvAnterior);
   }
   assertEquals(captured.length, 0, "sem token da conexão não pode haver chamada à API");
 });
