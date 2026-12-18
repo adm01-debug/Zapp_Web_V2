@@ -165,6 +165,19 @@ case "${1:-}" in
       printf 'docker-shim: diretório de estado indisponível; criação abortada\n' >&2
       exit 1
     fi
+    # E47: os roles de fixture sao do CLUSTER, nao do banco. Quando outro
+    # contrato ja os criou (ou o `SKIP_DOCKER_SHIM=1` de uma rodada anterior os
+    # deixou no catalogo), o `CREATE ROLE anon` do `pre.sql` morre com
+    # `role "anon" already exists` (run 49884748443, job 153729555916, passo
+    # "Provar guard canonico de gamificacao"). Criar aqui, ANTES do snapshot,
+    # faz todo `CREATE ROLE ...` dos contratos virar no-op previsivel e deixa
+    # os roles fora do que o cleanup remove.
+    for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
+      _svc -d postgres -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '$role') THEN CREATE ROLE \"$role\" NOLOGIN; END IF; END \$\$;" >/dev/null 2>&1 || true
+    done
+    # `service_role` do Supabase tem BYPASSRLS; os testes que dependem disso o
+    # reforcam no proprio pre.sql, e ALTER ROLE e idempotente.
+    _svc -d postgres -c "ALTER ROLE service_role NOLOGIN BYPASSRLS;" >/dev/null 2>&1 || true
     if ! roles_before="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
       printf 'docker-shim: falha ao capturar snapshot de roles; criação abortada\n' >&2
       exit 1

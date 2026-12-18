@@ -3919,6 +3919,21 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-sec04bucketsprivados",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/sec04-buckets-midia-privados.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/sec04-buckets-midia-privados.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-99ddcf181ede2968",
       "kind": "legacy",
       "files": [
@@ -8314,6 +8329,21 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-c347ab1b2f8d8965",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-7947f92940d8289f",
       "kind": "legacy",
       "files": [
@@ -11172,6 +11202,21 @@
       "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
     },
     {
+      "id": "legacy-absent-agents-presence",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/absent-agents-presence.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/absent-agents-presence.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-9c4f5a8dce298d70",
       "kind": "legacy",
       "files": [
@@ -11371,6 +11416,52 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-d8792671af107aa0",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guard da migration IA-108c (gatilho que pausa o bot quando o atendente responde); roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-50891dab90f45a23",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartável (Postgres 16) da migration IA-108c: humano responde e a posse nasce, bot não. Sem vínculo automático hoje; execução manual controlada. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-l04-motor-fluxos",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/l04-motor-de-fluxos.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/l04-motor-de-fluxos.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (Postgres proprio) do motor de fluxos do Chatbot (L-04). Sem vinculo automatico hoje; execucao manual controlada."
     }
   ],
   "ci": [

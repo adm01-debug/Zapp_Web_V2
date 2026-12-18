@@ -96,6 +96,10 @@ const suites: Record<string, Suite> = {
     { payload: { messages: [{}, {}, {}, {}, {}], requestId: 'x' }, hint: 'requestId uuid' }] },
   AiAutoTagSchema: { schema: S.AiAutoTagSchema, valid: [{}, { contactId: UUID }], invalid: [
     { payload: { messages: 3 }, hint: 'tipo' }, { payload: { contactId: 'x' }, hint: 'uuid' }] },
+  AiBriefingComercialSchema: { schema: S.AiBriefingComercialSchema, valid: [{ messages: [] }, { messages: [{}], requestId: UUID }], invalid: [
+    { payload: {}, hint: 'ausente' }, { payload: { messages: {} }, hint: 'tipo' },
+    { payload: { messages: Array(51).fill({}) }, hint: 'max 50' },
+    { payload: { messages: [], requestId: 'x' }, hint: 'requestId uuid' }] },
   AiChurnAnalysisSchema: { schema: S.AiChurnAnalysisSchema, valid: [{ contactIds: [UUID] }], invalid: [
     { payload: {}, hint: 'ausente' }, { payload: { contactIds: [] }, hint: 'vazio' }, { payload: { contactIds: ['x'] }, hint: 'uuid' }] },
   AiClassifyTicketsSchema: { schema: S.AiClassifyTicketsSchema, valid: [{}, { limit: 10 }], invalid: [

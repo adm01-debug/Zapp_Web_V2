@@ -1,9 +1,12 @@
 import { getAvatarColor, getInitials } from '../../../lib/avatar-colors';
+import { CONTACT_TYPES, getContactTypeInfo } from '@/utils/whatsappFileTypes';
 
 interface Props {
   contactName: string;
   /** Foto do contato, quando o chamador tiver (`item.contact.avatar_url`). */
   avatarUrl?: string | null;
+  /** Tipo do contato (`item.contact.contact_type`): vira o selo ao lado do nome. */
+  contactType?: string | null;
   onClick?: () => void;
 }
 
@@ -12,9 +15,13 @@ interface Props {
  * senão a inicial sobre a cor determinística de `getAvatarColor`. O clique abre
  * a conversa no inbox (prop `onClick`; `WorkItemCard` só passa `onOpenContact`).
  */
-export function ContactChip({ contactName, avatarUrl, onClick }: Props) {
+export function ContactChip({ contactName, avatarUrl, contactType, onClick }: Props) {
   const colors = getAvatarColor(contactName || '?');
   const initials = getInitials(contactName);
+  // Selo do tipo: `contact_type` sem valor cai no default da coluna ('cliente').
+  // Valor fora dos 6 canonicos nao vira selo (`getContactTypeInfo` devolve o 1o).
+  const canonico = !contactType || CONTACT_TYPES.some((t) => t.value === contactType);
+  const selo = canonico ? getContactTypeInfo(contactType ?? 'cliente') : null;
   return (
     <button
       type="button"
@@ -35,6 +42,14 @@ export function ContactChip({ contactName, avatarUrl, onClick }: Props) {
         </span>
       )}
       <span className="truncate">{contactName}</span>
+      {selo && (
+        <span
+          data-testid="contact-chip-type"
+          className="shrink-0 rounded-full bg-primary/15 px-1 text-[9px] font-semibold uppercase tracking-wide"
+        >
+          {selo.label}
+        </span>
+      )}
     </button>
   );
 }

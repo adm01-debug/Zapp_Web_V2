@@ -24,6 +24,8 @@ vi.mock('@/integrations/supabase/client', () => {
     const chain: Record<string, unknown> = {};
     chain.select = () => chain;
     chain.eq = () => chain;
+    // Audit ZAPP-18: a leitura de `contact_notes` filtra `deleted_at` com `.is()`.
+    chain.is = () => chain;
     chain.order = () => chain;
     chain.limit = () => chain;
     chain.then = (onFulfilled: (value: unknown) => unknown) =>

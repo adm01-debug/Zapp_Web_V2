@@ -132,6 +132,8 @@ export class ContactService {
           // migration `20261026200000_contact_notes_pinned.sql` (db-migrate é depois).
           .select('*')
           .eq('contact_id', contactId)
+          // Audit ZAPP-18: nota arquivada não aparece.
+          .is('deleted_at', null)
           .order('created_at', { ascending: false })
           .order('id', { ascending: false })
           .range(from, to),
@@ -229,8 +231,15 @@ export class ContactService {
     return data;
   }
 
-   static async deleteNote(noteId: string) {
-     const { error } = await supabase.from('contact_notes').delete().eq('id', noteId);
+   // Audit ZAPP-18: a nota não é apagada. O autor arquiva (`deleted_at` +
+   // `deleted_by`); a linha fica para auditoria e some das listas. O filtro por
+   // autor continua no banco (RLS de UPDATE).
+   static async deleteNote(noteId: string, authorId: string | null = null) {
+     const { error } = await supabase
+       .from('contact_notes')
+       .update({ deleted_at: new Date().toISOString(), deleted_by: authorId })
+       .eq('id', noteId)
+       .is('deleted_at', null);
      if (error) throw error;
    }
 

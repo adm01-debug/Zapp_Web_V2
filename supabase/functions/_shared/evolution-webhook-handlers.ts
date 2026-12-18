@@ -12,6 +12,7 @@ import {
   shouldNotifyIncomingCall,
   direcaoDaChamada,
   deveNotificarChamada,
+  motivoDoFimDaChamada,
 } from "./notification-events.ts";
 import type { EvolutionDbClient } from "./evolution-types.ts";
 import { recordQrAttempt, type QrAttemptsDb } from "./qr-attempts.ts";
@@ -470,6 +471,9 @@ export async function handleCallEvent(supabase: EvolutionDbClient, instance: str
   // calls.status tem CHECK (ringing/answered/ended/missed/busy/failed).
   // O Evolution emite nomes fora da lista; normalize antes de persistir.
   const normalizedStatus = normalizeEvolutionCallStatus(callStatus);
+  // E052: `reject` e `timeout` caem no mesmo `missed` acima; o motivo cru vai
+  // separado em `calls.end_reason` para a distinção não se perder no banco.
+  const motivoDoFim = motivoDoFimDaChamada(callStatus);
   const rawEventId = callData.id ?? callData.callId ?? callData.call_id;
   const eventId = typeof rawEventId === 'string' && rawEventId.length <= 200 ? rawEventId : null;
   const { error: persistError } = await supabase.rpc('record_incoming_call_event', {
@@ -481,6 +485,8 @@ export async function handleCallEvent(supabase: EvolutionDbClient, instance: str
     p_should_notify: deveNotificarChamada(callStatus, direcao),
     // T26: a RPC passou a receber a direcao; sem ela gravava 'inbound' fixo.
     p_direction: direcao,
+    // E052: motivo de término derivado do status do provedor (null fora do fim).
+    p_end_reason: motivoDoFim,
   });
   if (persistError) throw new Error('Unable to persist incoming call event');
 }

@@ -91,6 +91,23 @@ node scripts/ci/implicit-any-ratchet.mjs --update-baseline
 git diff -- scripts/ci/implicit-any-baseline.json
 ```
 
+## any explícito ratchet (E-08)
+
+`explicit-any-ratchet.mjs` é o par do ratchet acima para o `any` **escrito à
+mão** (`: any`, `as any`, `<any>`, `any[]`) em `src/`, fora de testes, mocks e
+tipos gerados. O `noImplicitAny` só enxerga tipo **omitido**; este gate cobre o
+`any` declarado. Baseline em `explicit-any-baseline.json` (contagem atual: 49
+ocorrências em 26 arquivos). `src/` ausente ou varredura vazia são falha
+explícita (exit 2), nunca "zero ocorrências".
+
+```sh
+node scripts/ci/explicit-any-ratchet.mjs
+node scripts/ci/explicit-any-ratchet.mjs --update-baseline
+```
+
+O gate roda no job `Node CI Scripts` pelo teste `explicit-any-ratchet.unit.mjs`,
+cuja última verificação mede a árvore real do repositório contra o baseline.
+
 ## Budget de bundle
 
 `bundle-budget.mjs` lÃª `dist/index.html` apÃ³s o build, soma o gzip de todo
@@ -129,4 +146,29 @@ O teste requer Bash, nÃ£o usa rede ou secrets e jÃ¡ integra o glob Node da CI.
 
 ```sh
 node --test scripts/ci/ci-gate.unit.mjs
+```
+
+## Checks obrigatorios x workflows que os publicam
+
+Todo check exigido pela branch protection da `main` precisa ser o `name:` de um
+JOB em algum workflow. Quando um job e renomeado sem atualizar
+`scripts/ci/github-settings-baseline.json`, a branch protection passa a exigir um
+check que ninguem publica e nenhuma PR mergeia â€” a fila simplesmente para.
+
+`required-checks-coerencia.unit.mjs` trava essa correspondencia e imprime o mapa:
+
+| Check obrigatorio | Workflow que publica |
+| --- | --- |
+| `âœ… CI Gate (required check)` | `ci.yml` |
+| `ğŸ—ï¸ Build` | `ci.yml` |
+| `ğŸ” TypeCheck` | `ci.yml` |
+| `Replay local das migrations` | `db-guard.yml` |
+
+O nome do workflow nao identifica o check: `Replay local das migrations` sai do
+`DB Guard (offline)`. Cancelar runs desse workflow em massa derruba um CHECK
+OBRIGATORIO e deixa as PRs em `bloqueada` no `fila-merge.mjs` (check
+`CANCELLED` conta como `encerrado` e sai da fila ate rerun manual).
+
+```sh
+node --test scripts/ci/required-checks-coerencia.unit.mjs
 ```

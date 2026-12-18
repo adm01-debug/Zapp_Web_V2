@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { Edit2, Trash2, Copy, Play, ArrowRight } from 'lucide-react';
+import { Edit2, Trash2, Copy, Play, ArrowRight, History } from 'lucide-react';
 import { Zap } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -19,9 +19,12 @@ interface AutomationCardProps {
   onEdit: () => void;
   onDelete: () => void;
   onDuplicate: () => void;
+  /** Só chega para quem a RLS de `automation_executions` deixa ler
+   *  (admin/supervisor); sem ela o botão não aparece. */
+  onHistory?: () => void;
 }
 
-export function AutomationCard({ automation, onToggle, onEdit, onDelete, onDuplicate }: AutomationCardProps) {
+export function AutomationCard({ automation, onToggle, onEdit, onDelete, onDuplicate, onHistory }: AutomationCardProps) {
   // CT-70 — com "reduzir movimento" ligado, o card entra já no estado final.
   const prefersReducedMotion = useReducedMotion();
   const triggerInfo = TRIGGER_TYPES.find(t => t.type === automation.trigger_type);
@@ -44,20 +47,23 @@ export function AutomationCard({ automation, onToggle, onEdit, onDelete, onDupli
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
             <h4 className="font-medium text-sm truncate">{automation.name}</h4>
-            {/* Não existe motor de execução automática ligado a esta tabela (nenhuma
-                edge function, cron ou trigger de banco dispara `actions`): o rótulo
-                não pode dizer "Ativo"/"Inativo", que sugere que a automação já roda
-                de verdade. É só uma configuração salva. */}
+            {/* O motor existe e está ligado em produção: os gatilhos
+                `trg_run_automations_on_inbound` (messages) e
+                `trg_run_automations_on_tag_added` (contacts) chamam
+                `run_automations`, e o cron `automations-time-inactive-15min`
+                cobre `time_inactive` (migration 20261205170000). O rótulo
+                anterior dizia que a execução automática não existia — mentira
+                que fazia o operador não confiar na própria automação. */}
             <Badge
               variant={automation.is_active ? 'default' : 'secondary'}
               className="text-xs"
               title={
                 automation.is_active
-                  ? 'Configuração salva. Execução automática ainda não está disponível.'
-                  : 'Configuração pausada. Execução automática ainda não está disponível.'
+                  ? 'Ativa: os gatilhos do banco executam esta automação.'
+                  : 'Pausada: os gatilhos ignoram esta automação até você reativá-la.'
               }
             >
-              {automation.is_active ? 'Configurada' : 'Pausada'}
+              {automation.is_active ? 'Ativa' : 'Pausada'}
             </Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{automation.description}</p>
@@ -78,6 +84,9 @@ export function AutomationCard({ automation, onToggle, onEdit, onDelete, onDupli
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <Switch checked={automation.is_active} onCheckedChange={onToggle} />
+          {onHistory && (
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onHistory} aria-label={`Histórico de ${automation.name}`}><History className="w-4 h-4" /></Button>
+          )}
           <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onEdit} aria-label="Editar automação"><Edit2 className="w-4 h-4" /></Button>
           <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onDuplicate} aria-label="Duplicar automação"><Copy className="w-4 h-4" /></Button>
           <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={onDelete} aria-label="Excluir automação"><Trash2 className="w-4 h-4" /></Button>

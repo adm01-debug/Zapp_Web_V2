@@ -6,6 +6,8 @@ import { generateWithRouting, type GenerateParams, type GenerateResult } from ".
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
 import { SuggestedRepliesEnvelope, buildAiEnvelope, parseModelOutput } from "../_shared/ai-response-contracts.ts";
 import { podeEnviar, blocoContextoContato } from "../_shared/ai-contexto-contato.ts";
+import { conferirSugestoes, temPromessaNaoConfirmada } from "../_shared/ai-verificador-promessas.ts";
+import { buildKbSearchQuery } from "../_shared/kb-search.ts";
 
 /**
  * Seam de teste (mesmo padrão do `ai-auto-tag`): o handler exportado recebe os
@@ -74,6 +76,12 @@ export async function handleAiSuggestReply(
         : null;
 
       if (lastClientMessage) {
+        // IA-084: a RPC usa `websearch_to_tsquery` (AND) — a mensagem bruta só
+        // casava artigo se todas as palavras estivessem nele. A consulta vai com
+        // os termos significativos unidos por OR, o mesmo pré-processamento do
+        // `chatbot-l1`. Sem termo significativo (ex.: "Oi, bom dia") não há o
+        // que buscar: chamar a RPC com "" faria o ILIKE '%%' casar tudo.
+        const kbQuery = buildKbSearchQuery(lastClientMessage);
         // Seam `deps.searchKnowledgeBase` existe só para o teste rodar o
         // handler real offline; o default é o RPC real. Erro no RPC: o
         // contexto fica vazio de forma explícita — sem fallback para artigos
@@ -81,9 +89,12 @@ export async function handleAiSuggestReply(
         const searchKB = deps.searchKnowledgeBase ??
           ((q: string, max: number) =>
             supabase.rpc('search_knowledge_base', { search_query: q, max_results: max }));
-        const searchResult = await searchKB(lastClientMessage, 5) as
-          | { data?: Array<{ category?: string; title: string; content: string; rank: number }> | null; error?: unknown }
-          | null;
+        const searchResult = kbQuery
+          ? await searchKB(kbQuery, 5) as {
+            data?: Array<{ category?: string; title: string; content: string; rank: number }> | null;
+            error?: unknown;
+          } | null
+          : null;
         const relevantArticles = searchResult?.data;
         if (searchResult && "error" in searchResult && (searchResult as { error?: unknown }).error) {
           knowledgeContext = '';
@@ -260,10 +271,23 @@ Responda APENAS em formato JSON com a seguinte estrutura:
 
     const suggestions = validated.data.suggestions;
 
+    // IA-074: conferir promessas antes de sugerir. O contrato do IA-025 garante a
+    // FORMA; nada garantia o CONTEÚDO — a sugestão podia afirmar estoque, prazo de
+    // entrega ou desconto que nenhuma fonte confirmou. A conferência anota cada
+    // sugestão (`promises`) e marca o que ficou sem fonte (`unverified`); a
+    // interface avisa antes do envio. Sem fonte autorizada para a finalidade, toda
+    // promessa sai como não confirmada (fail-closed).
+    const promises = conferirSugestoes(suggestions, SUGGEST_FINALIDADE);
+    if (temPromessaNaoConfirmada(promises)) {
+      log.info("Suggestions contain unverified promises", {
+        tipos: Array.from(new Set(promises.flatMap((p) => p.unverified))),
+      });
+    }
+
     // IA-048: ecoa o identificador da requisição no corpo para o cliente descartar
     // com segurança uma resposta que já não pertence ao contexto atual. Não há
     // revalidação aqui: esta capacidade não tem efeito de servidor a proteger.
-    const body: { suggestions: typeof suggestions; requestId?: string } = { suggestions };
+    const body: { suggestions: typeof suggestions; promises: typeof promises; requestId?: string } = { suggestions, promises };
     if (requestId) body.requestId = requestId;
 
     log.done(200);

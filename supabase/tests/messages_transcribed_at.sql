@@ -47,9 +47,9 @@ BEGIN;
 -- Superfície mínima à mão, na forma ANTERIOR à migration (sem a coluna e sem o
 -- gatilho do carimbo; com o gatilho REAL de updated_at, que o backfill desliga).
 -- ---------------------------------------------------------------------------
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $$;
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $$;
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $$;
 
 CREATE TABLE public.messages (
   id                  uuid PRIMARY KEY DEFAULT gen_random_uuid(),

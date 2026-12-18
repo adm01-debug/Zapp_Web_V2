@@ -67,6 +67,8 @@ export function useCustomEmojis(open: boolean) {
     const { data, error } = await supabase
       .from('custom_emojis')
       .select('*')
+      // ZAPP-14: emoji arquivado sai do seletor.
+      .is('archived_at', null)
       .order('use_count', { ascending: false })
       // Desempate determinístico: sem ele, emojis com o mesmo use_count trocam de
       // lugar entre leituras e a paginação por `.range()` repete/pula linhas.
@@ -88,6 +90,8 @@ export function useCustomEmojis(open: boolean) {
     const { data, error } = await supabase
       .from('custom_emojis')
       .select('*')
+      // ZAPP-14: emoji arquivado sai do seletor.
+      .is('archived_at', null)
       .order('use_count', { ascending: false })
       .order('id', { ascending: true })
       .range(from, from + CUSTOM_EMOJIS_PAGE_SIZE - 1);
@@ -275,29 +279,20 @@ export function useCustomEmojis(open: boolean) {
     setPendingDelete(null);
     setEmojis(prev => prev.filter(em => em.id !== emoji.id));
 
-    // 1) A linha é a referência durável: sai primeiro e é ela que decide o resultado.
-    const { error: deleteError } = await supabase.from('custom_emojis').delete().eq('id', emoji.id);
-    if (deleteError) {
+    // ZAPP-14: nada e apagado. "Excluir" arquiva pela RPC `archive_media_item`
+    // (soft delete em `archived_at` + trilha em `audit_logs`); o arquivo continua
+    // no bucket do Storage.
+    const { error: archiveError } = await supabase.rpc('archive_media_item', {
+      p_table: 'custom_emojis',
+      p_id: emoji.id,
+    });
+    if (archiveError) {
       setEmojis(snapshot);
-      toast.error('Não foi possível remover o emoji', { description: deleteError.message });
+      toast.error('Não foi possível arquivar o emoji', { description: archiveError.message });
       return;
     }
 
-    // 2) O arquivo é a etapa de limpeza. Falha aqui deixa um órfão no Storage (nunca uma
-    // referência quebrada) e entra na fila de retomada — sem anunciar sucesso.
-    const path = emoji.image_url.split('/custom-emojis/')[1];
-    if (path) {
-      const { error: storageError } = await supabase.storage.from('custom-emojis').remove([path]);
-      if (storageError) {
-        pendingStorageRemovals.current.push(path);
-        toast.warning('Emoji removido, mas o arquivo não pôde ser apagado', {
-          description: 'A limpeza será tentada de novo na próxima vez que o seletor abrir.',
-        });
-        return;
-      }
-    }
-
-    toast.success('Emoji removido');
+    toast.success('Emoji arquivado');
   }, [emojis, pendingDelete]);
 
   return {

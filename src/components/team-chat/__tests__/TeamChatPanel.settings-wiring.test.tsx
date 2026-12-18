@@ -33,7 +33,7 @@ const h = vi.hoisted(() => {
     renameConvMutation: { isPending: false },
     removeMemberMutation: { isPending: false },
     leaveMutation: { isPending: false },
-    deleteConvMutation: { isPending: false },
+    archiveConvMutation: { isPending: false },
     showScrollDown: false,
     text: '', setText: vi.fn(), replyTo: null, setReplyTo: vi.fn(),
     editingId: null, editText: '', setEditText: vi.fn(),
@@ -86,6 +86,8 @@ const conversation = { id: 'conv-a', type: 'group', name: 'Time Comercial', crea
 function renderPanel() {
   return render(<TeamChatPanel conversation={conversation} onBack={() => {}} />);
 }
+
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
 
 describe('TeamChatPanel — estados visuais da busca (SL-082)', () => {
   beforeEach(() => {

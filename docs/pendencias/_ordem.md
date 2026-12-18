@@ -67,10 +67,10 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 55. [TC-12](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 56. [R1](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 57. [SL-016](<camada-de-dados-sobre-as-rpcs-novas-sl016.md>) — Camada de dados sobre as RPCs novas · **P1** · ENTREGUE
-58. [TC-005](<gesta-o-de-departamento-membros-convites-whatsap-tc005.md>) — Gestão de departamento (membros, convites, WhatsApp, auditoria, "Entrar via código", admin abre canal) · **P1** · NAO_INICIADO · depende: F17, F47
+58. [TC-005](<gesta-o-de-departamento-membros-convites-whatsap-tc005.md>) — Gestão de departamento (membros, convites, WhatsApp, auditoria, "Entrar via código", admin abre canal) · **P1** · PR #4205 · depende: F17, F47
 59. [F66](<cabea-alho-fixar-arquivar-renomear-sair-transfer-f66.md>) — Cabeçalho: fixar, arquivar, renomear, sair, transferir, estatísticas · **P1** · IMPLEMENTADO (01/12/2026) — PR #3496
 60. [TC-59](<cabea-alho-fixar-arquivar-renomear-sair-transfer-tc59.md>) — Cabeçalho: fixar, arquivar, renomear, sair, transferir, estatísticas · **P1** · ✅ JÁ PRONTO (28/11/2026)
-61. [CT-021](<rls-vendedor-va-sa-os-pra-prios-contatos-ct021.md>) — RLS: vendedor vê só os próprios contatos · **P1** · NAO_INICIADO
+61. [CT-021](<rls-vendedor-va-sa-os-pra-prios-contatos-ct021.md>) — RLS: vendedor vê só os próprios contatos · **P1** · BLOQUEADO (decisão do dono: 318 contatos sem dono)
 62. [CT-111](<documentos-pedido-ao-singu-dados-filtros-a-rea-p-ct111.md>) — Documentos "Pedido ao Singu" (dados/filtros; área provisória) · **P1** · NAO_INICIADO
 63. [CT-112](<documentos-pedido-ao-singu-dados-filtros-a-rea-p-ct112.md>) — Documentos "Pedido ao Singu" (dados/filtros; área provisória) · **P1** · NAO_INICIADO
 64. [U03](<chip-e-mail-n-na-barra-de-abas-do-chat-u03.md>) — Chip "E-mail (n)" na barra de abas do chat · **P1** · ✅ JÁ PRONTO (conferido 29/11/2026)
@@ -220,9 +220,9 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 208. [IA-151](<conversa-a-briefing-comercial-ia151.md>) — Conversa → briefing comercial · **P2** · NAO_INICIADO
 209. [IA-186](<e2e-do-percurso-de-ia-ia186.md>) — E2E do percurso de IA · **P2** · IMPLEMENTADO (01/12/2026) — PR #3509 · depende: IA-010
 210. [IA-190](<decisa-o-ta-cnica-de-liberaa-a-o-ia190.md>) — Decisão técnica de liberação · **P2** · NAO_INICIADO
-211. [B15](<rls-de-messages-a-ciclo-de-vida-bucket-audio-mem-b15.md>) — RLS de messages × ciclo de vida; bucket audio-memes público · **P2** · NAO_INICIADO
+211. [B15](<rls-de-messages-a-ciclo-de-vida-bucket-audio-mem-b15.md>) — RLS de messages × ciclo de vida; bucket audio-memes público · **P2** · PARCIAL (parte 1 na PR #4209)
 212. [L9](<haspermission-no-servidor-l9.md>) — hasPermission no servidor · **P2** · NAO_INICIADO
-213. [L11](<departments-whatsapp-api-key-em-texto-puro-l11.md>) — departments.whatsapp_api_key em texto puro · **P2** · NAO_INICIADO
+213. [L11](<departments-whatsapp-api-key-em-texto-puro-l11.md>) — departments.whatsapp_api_key em texto puro · **P2** · ENTREGUE (Vault, SL-062)
 214. [T1](<painel-inteliga-ncia-comercial-briefing-disc-gat-t1.md>) — Painel "Inteligência Comercial" (briefing, DISC, gatilhos, rapport, horários, churn) · **P2** · NAO_INICIADO
 215. [DASH-014](<hista-rico-por-autoria-a-rls-dash014.md>) — Histórico por autoria × RLS · **P2** · NAO_INICIADO · depende: DASH-022
 216. [DASH-021](<ciclo-de-atendimento-e-recomposia-a-o-hista-rica-dash021.md>) — Ciclo de atendimento e recomposição histórica · **P2** · NAO_INICIADO

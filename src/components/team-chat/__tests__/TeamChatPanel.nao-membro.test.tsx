@@ -61,7 +61,8 @@ const h = vi.hoisted(() => {
     error: null as Error | null,
     mutate: vi.fn(),
   };
-  return { headerProps, panel, redeem, request, refreshProfile: vi.fn(() => Promise.resolve()) };
+  const access = { admin: false };
+  return { headerProps, panel, redeem, request, access, refreshProfile: vi.fn(() => Promise.resolve()) };
 });
 
 vi.mock('../useTeamChatPanel', () => ({ useTeamChatPanel: () => h.panel }));
@@ -83,6 +84,7 @@ vi.mock('@/hooks/team-chat/useRedeemDepartmentInvite', () => ({
 vi.mock('@/hooks/team-chat/useRequestDepartmentAccess', () => ({
   useRequestDepartmentAccess: () => h.request,
 }));
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => h.access.admin }));
 vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ refreshProfile: h.refreshProfile }) }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: vi.fn(), storage: { from: vi.fn() } },
@@ -100,6 +102,7 @@ function renderPanel(departmentId: string) {
 describe('TeamChatPanel — cabeçalho na visão bloqueada (B7)', () => {
   beforeEach(() => {
     h.headerProps.current = null;
+    h.access.admin = false;
     h.request.isPending = false;
     h.request.isSuccess = false;
     h.request.error = null;
@@ -122,6 +125,14 @@ describe('TeamChatPanel — cabeçalho na visão bloqueada (B7)', () => {
     expect(screen.getByRole('button', { name: 'Buscar mensagens' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Adicionar membros' })).toBeInTheDocument();
     expect(typeof h.headerProps.current?.onToggleMute).toBe('function');
+  });
+
+  it('TC-005: admin/supervisor abre o canal de outro departamento em vez de cair no bloqueio', () => {
+    h.access.admin = true;
+    renderPanel('dep-suporte');
+    expect(screen.queryByText('Conteúdo Protegido')).toBeNull();
+    expect(screen.queryByRole('textbox', { name: 'Código do convite' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Buscar mensagens' })).toBeInTheDocument();
   });
 
   it('C-03: não-membro vê o campo do código e o resgate chama a RPC e recarrega o perfil', async () => {
