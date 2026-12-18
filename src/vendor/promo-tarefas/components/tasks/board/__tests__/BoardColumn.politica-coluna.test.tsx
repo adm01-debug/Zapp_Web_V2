@@ -12,7 +12,8 @@ import { render, screen } from '@testing-library/react';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { DragDropContext } from '@hello-pangea/dnd';
 import { BoardColumn } from '../BoardColumn';
-import type { WorkItem, WorkItemStatus } from '../../../../hooks/tasks/workItem.types';
+import { colunasPadraoTrilho } from '../boardInteracao';
+import type { WorkItem } from '../../../../hooks/tasks/workItem.types';
 
 function item(over: Record<string, unknown> = {}): WorkItem {
   return {
@@ -37,11 +38,11 @@ function item(over: Record<string, unknown> = {}): WorkItem {
 }
 
 const baseProps = {
-  status: 'todo' as WorkItemStatus,
+  coluna: colunasPadraoTrilho().find(c => c.status === 'todo')!,
   items: [item()],
   isLoading: false,
   doingCount: 1,
-  dragSourceStatus: null as WorkItemStatus | null,
+  dragSourceColunaId: null as string | null,
   onOpen: () => {},
   onMoveTo: () => {},
   onDelete: () => {},
