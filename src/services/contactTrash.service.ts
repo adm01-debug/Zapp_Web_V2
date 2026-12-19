@@ -43,7 +43,7 @@ export function mensagemDeErro(erro: unknown): string {
 export async function fetchContactsTrash(search: string): Promise<ContactTrashRow[]> {
   const limpo = search.trim();
   const { data, error } = await supabase.rpc('contacts_trash', {
-    p_search: limpo || null,
+    p_search: limpo || undefined,
     p_limit: 200,
     p_offset: 0,
   });
