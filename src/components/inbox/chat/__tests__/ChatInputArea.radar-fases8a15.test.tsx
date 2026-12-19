@@ -39,6 +39,11 @@ vi.mock('@/hooks/auth/useAuth', () => ({
   useAuth: () => ({ user: { id: 'agente-1' }, session: null, profile: null, loading: false }),
 }));
 vi.mock('@/lib/undoToast', () => ({ undoToast: vi.fn() }));
+// CV-087: RadarPhase8to15Panel agora lê o estado do contato (useContactCrmAttributes,
+// via React Query) para a estimativa de frete. Dublado para não exigir QueryClientProvider.
+vi.mock('@/hooks/crm/useContactCrmAttributes', () => ({
+  useContactCrmAttributes: () => ({ data: null, isLoading: false, isError: false, error: null }),
+}));
 vi.mock('@/lib/ai-vocabulary', () => ({ normalizeOperationalPriority: () => ({ value: null }) }));
 vi.mock('@/hooks/ui/use-toast', () => ({ toast: vi.fn() }));
 vi.mock('@/hooks/chat/useConversationActions', () => ({
