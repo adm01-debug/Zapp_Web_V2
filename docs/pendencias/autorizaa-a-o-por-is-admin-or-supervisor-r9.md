@@ -1,6 +1,6 @@
 # R9 — Autorização por is_admin_or_supervisor
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO (14/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 
@@ -15,7 +15,7 @@ Autorização por is_admin_or_supervisor.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Nada lê profiles.role
 - **Existe hoje** (evidência da auditoria): Membros/F10 migrados (20261004185228, 20261006213734); create_department_invite ainda usa profiles.role (20261003272707:342)
-- **Falta**: Migrar o restante
+- **Falta**: Nada no código do repositório; produção precisa aplicar `20261214120000` (RPCs de membro e convite) na próxima subida de migrations.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -38,6 +38,13 @@ Nenhuma registrada.
 
 - Nada lê profiles.role
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Verificação — 14/12/2026
+
+- **Nada lê `profiles.role`**: `create_department_invite` decide por `public.is_admin_or_supervisor(auth.uid())` (`20261007012808:140`); em produção a versão ativa (`20261108090000_fix_create_department_invite_search_path.sql:26`) decide por `public.is_admin(auth.uid())`, que também lê `user_roles`.
+- **Membros e exclusão de convite**: `supabase/migrations/20261214120000_team_chat_membros_e_convite_rpc.sql` cria `add_department_member`, `remove_department_member` e `revoke_department_invite` com a mesma checagem — agente comum recebe `not_authorized`.
+- **Frontend**: `src/hooks/team-chat/useDepartmentManagement.ts` não lê papel para autorizar; as três ações viram `supabase.rpc(...)` e o erro volta para a UI.
+- **Provado**: `department-invite-contract-audit-vocabulary.test.sh` blocos B, E.2 e E.6 (PASS); `useDepartmentManagement.members-rpc.test.tsx` 4/4.
 
 ## Reverificação 12/12/2026
 
