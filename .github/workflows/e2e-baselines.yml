@@ -29,6 +29,12 @@
 # mudar sem o outro, as imagens voltam a divergir.
 name: e2e-baselines
 
+concurrency:
+  group: e2e-baselines-${{ github.event.inputs.projeto || 'todos' }}
+  # Nunca cancela: duas execucoes concorrentes escrevem na MESMA branch de PR
+  # (automation/e2e-baselines-*); cancelar no meio entregaria PR com metade das imagens.
+  cancel-in-progress: false
+
 on:
   workflow_dispatch:
     inputs:
