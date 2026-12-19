@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(producao): reverifica os fluxos 1, 5 e 8 — o que estava quebrado já foi curado (#4259)",
    "fix(automations): badge deixa de negar o motor de execução que já existe (#4255)",
    "feat(settings): aba Meu perfil para o usuário editar os próprios dados (#4254)",
    "fix(avatar): assina foto do bucket privado avatars (3.929 contatos sem foto) (#4252)",
-   "fix(gamificação): variação do ranking calculada por período (DASH-059) (#4140)",
-   "feat(ia): restaura o verificador de promessas do IA-074 (cadeia de supersessão terminava no vazio) (#4243)"
+   "fix(gamificação): variação do ranking calculada por período (DASH-059) (#4140)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

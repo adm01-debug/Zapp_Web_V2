@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "034f192d46573e40590eedc5f5ed2ac428b0782c",
+  "commit": "68f5dcec43856c155071f4bf46932ac23224e5d0",
   "branch": "main",
-  "data_commit": "2026-12-19T02:52:38Z",
+  "data_commit": "2026-12-19T03:28:10Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "68f5dcec",
+    "data": "2026-12-19",
+    "assunto": "docs(producao): reverifica os fluxos 1, 5 e 8 — o que estava quebrado já foi curado (#4259)"
+   },
    {
     "sha": "034f192d",
     "data": "2026-12-19",
@@ -126,14 +131,9 @@
     "sha": "4d7f77f0",
     "data": "2026-12-18",
     "assunto": "docs(contatos): tipos canonicos, decisao Sicoob, delete_contact e fonte de icone/cor (C100-94) (#3877)"
-   },
-   {
-    "sha": "9166480c",
-    "data": "2026-12-18",
-    "assunto": "chore(pendencias): reverifica os 8 PARCIAL P2 restantes contra a main (#3868)"
    }
   ],
-  "arquivos_mudados_7d": 849,
+  "arquivos_mudados_7d": 850,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 874
+    "mudancas": 867
    },
    {
     "pasta": "docs/reconciliation/reaudit",

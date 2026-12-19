@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "034f192d46573e40590eedc5f5ed2ac428b0782c",
+  "sha": "68f5dcec43856c155071f4bf46932ac23224e5d0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-19 02:54 UTC",
+  "generated_at": "2026-12-19 04:13 UTC",
   "files_total": 15403,
   "code_files": 8864,
   "code_lines": 1349819
@@ -486537,10 +486537,19 @@
   }
  },
  "git": {
-  "sha": "034f192d46573e40590eedc5f5ed2ac428b0782c",
+  "sha": "68f5dcec43856c155071f4bf46932ac23224e5d0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "68f5dcec",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(producao): reverifica os fluxos 1, 5 e 8 — o que estava quebrado já foi curado (#4259)",
+    "files": [
+     "docs/PRONTO_PRODUCAO.md"
+    ]
+   },
    {
     "sha": "034f192d",
     "date": "2026-12-18",
@@ -486887,21 +486896,16 @@
      "src/hooks/integrations/__tests__/useTalkXReportEmail.test.ts",
      "src/hooks/integrations/useTalkXReportEmail.ts"
     ]
-   },
-   {
-    "sha": "5f5238ba",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): sincroniza o estado de 124 entradas do índice com os cards (#4245)",
-    "files": [
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
     2
+   ],
+   [
+    "docs/PRONTO_PRODUCAO.md",
+    1
    ],
    [
     "src/components/automations/AutomationCard.tsx",
@@ -486973,10 +486977,6 @@
    ],
    [
     "docs/pendencias/conferir-promessas-antes-de-sugerir-ia074.md",
-    1
-   ],
-   [
-    "src/components/inbox/AISuggestions.tsx",
     1
    ]
   ]
