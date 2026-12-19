@@ -64,6 +64,7 @@ vi.mock('@/components/settings/AppearanceSettings', () => ({ AppearanceSettings:
 vi.mock('@/components/settings/AssistantProfileSettings', () => ({ AssistantProfileSettings: () => <div data-testid="stub-assistant-profile" /> }));
 vi.mock('@/components/security/DevicesPanel', () => ({ DevicesPanel: () => <div data-testid="stub-devices" /> }));
 vi.mock('@/components/settings/EmailSignaturesSettings', () => ({ EmailSignaturesSettings: () => <div data-testid="stub-email-signatures" /> }));
+vi.mock('@/components/settings/ProfileSettings', () => ({ ProfileSettings: () => <div data-testid="stub-profile" /> }));
 
 import { SettingsView } from '../SettingsView';
 
@@ -142,7 +143,7 @@ describe('SettingsView — agrupamento em dois niveis', () => {
   });
 
   const GRUPOS = ['Atendimento', 'Inteligência artificial', 'Qualidade', 'Aparência', 'Sistema', 'Conta e segurança'];
-  // As 18 abas que o staff ve (11 restritas + 7 pessoais). Se uma ficar fora de
+  // As 19 abas que o staff ve (11 restritas + 8 pessoais). Se uma ficar fora de
   // qualquer grupo, o teste abaixo nao a encontra ao percorrer os grupos.
   const TODAS_ABAS_STAFF = [
     'Horário', 'Mensagens', 'Automação', 'Roteamento', 'Follow-up',
@@ -150,7 +151,7 @@ describe('SettingsView — agrupamento em dois niveis', () => {
     'CSAT', 'NPS',
     'Global', 'Mídia',
     'Notificações', 'Aparência', 'Atalhos', 'Sons',
-    'Dispositivos', 'Assinatura de e-mail',
+    'Meu perfil', 'Dispositivos', 'Assinatura de e-mail',
   ];
 
   it('staff: barra de categorias mostra os 6 grupos logicos', () => {
@@ -161,7 +162,7 @@ describe('SettingsView — agrupamento em dois niveis', () => {
     }
   });
 
-  it('staff: percorrer os grupos expoe as 18 abas, sem aba orfa e sem duplicata', () => {
+  it('staff: percorrer os grupos expoe as 19 abas, sem aba orfa e sem duplicata', () => {
     roleState.isAdmin = true;
     render(<SettingsView />);
     const vistas: string[] = [];
@@ -233,7 +234,7 @@ describe('SettingsView — aba Dispositivos (pessoal)', () => {
   it('agente alcanca o grupo Conta e seguranca e a aba Dispositivos', () => {
     render(<SettingsView />);
     fireEvent.click(screen.getByRole('button', { name: 'Conta e segurança' }));
-    expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Dispositivos', 'Assinatura de e-mail']);
+    expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Meu perfil', 'Dispositivos', 'Assinatura de e-mail']);
   });
 
   it('o painel monta sem guard de staff (agente ve o proprio DevicesPanel)', () => {
@@ -250,7 +251,7 @@ describe('SettingsView — aba Dispositivos (pessoal)', () => {
     roleState.isAdmin = true;
     render(<SettingsView />);
     fireEvent.click(screen.getByRole('button', { name: 'Conta e segurança' }));
-    expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Dispositivos', 'Assinatura de e-mail']);
+    expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Meu perfil', 'Dispositivos', 'Assinatura de e-mail']);
     expect(screen.getByTestId('stub-devices')).toBeInTheDocument();
   });
 });
