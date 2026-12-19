@@ -24,7 +24,11 @@ import { makeTaskRow, supabaseMock } from '../../../../test/mocks/tarefas';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { BoardColumn } from '../BoardColumn';
 import { TasksBoardMode } from '../TasksBoardMode';
+import { colunasPadraoTrilho } from '../boardInteracao';
 import { KANBAN_COLUMNS, type WorkItem, type WorkItemStatus } from '../../../../hooks/tasks/workItem.types';
+
+const COLUNAS = colunasPadraoTrilho();
+const colunaDoStatus = (status: WorkItemStatus) => COLUNAS.find(c => c.status === status)!;
 
 /** O `onDragEnd` que o quadro registrou (o mock do dnd preenche). */
 const dnd = vi.hoisted(() => ({
@@ -62,11 +66,11 @@ function item(over: Record<string, unknown> = {}): WorkItem {
 const SUBTITULOS = ['A organizar', 'Próximas ações', 'Conclua uma para iniciar outra', 'Dependências externas', 'Últimos 7 dias'];
 
 const props = (status: WorkItemStatus, items: WorkItem[], doingCount = 0) => ({
-  status,
+  coluna: colunaDoStatus(status),
   items,
   isLoading: false,
   doingCount,
-  dragSourceStatus: null as WorkItemStatus | null,
+  dragSourceColunaId: null as string | null,
   onOpen: vi.fn(),
   onMoveTo: vi.fn(),
   onDelete: vi.fn(),
