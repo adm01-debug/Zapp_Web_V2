@@ -3,6 +3,7 @@ import * as AvatarPrimitive from "@radix-ui/react-avatar";
 import { cva, type VariantProps } from "class-variance-authority";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useResolvedStorageUrl } from "@/hooks/storage/useResolvedStorageUrl";
 
 const avatarVariants = cva(
   "relative flex shrink-0 overflow-hidden rounded-full",
@@ -42,9 +43,32 @@ Avatar.displayName = AvatarPrimitive.Root.displayName;
 const AvatarImage = React.forwardRef<
   React.ElementRef<typeof AvatarPrimitive.Image>,
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
->(({ className, ...props }, ref) => (
-  <AvatarPrimitive.Image ref={ref} className={cn("aspect-square h-full w-full object-cover", className)} {...props} />
-));
+>(({ className, src, ...props }, ref) => {
+  // O bucket `avatars` é privado, mas a URL gravada em `contacts.avatar_url`
+  // tem o formato público (`/object/public/avatars/...`) e responde 400. Assinar
+  // aqui conserta todas as telas de uma vez, sem tocar nos dados nem em cada
+  // chamador — o hook devolve a própria `src` quando ela não é locator privado.
+  // Quem já assinou (ex.: `useAdminData`) entrega uma URL `/object/sign/`: ela
+  // entra como semente para a foto aparecer de imediato, sem piscar enquanto o
+  // hook emite a própria assinatura.
+  const seed = React.useMemo(
+    () => (typeof src === 'string' && src.includes('/storage/v1/object/sign/')
+      ? { signedUrl: src }
+      : undefined),
+    [src]
+  );
+  const { url: resolvedUrl } = useResolvedStorageUrl(typeof src === 'string' ? src : '', undefined, seed);
+  const resolvedSrc = typeof src === 'string' ? (resolvedUrl || undefined) : src;
+
+  return (
+    <AvatarPrimitive.Image
+      ref={ref}
+      className={cn("aspect-square h-full w-full object-cover", className)}
+      src={resolvedSrc}
+      {...props}
+    />
+  );
+});
 AvatarImage.displayName = AvatarPrimitive.Image.displayName;
 
 const AvatarFallback = React.forwardRef<
