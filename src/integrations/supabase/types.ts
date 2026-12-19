@@ -16278,6 +16278,7 @@ export type Database = {
           id: string
           sender_id: string
           sender_name: string
+          snippet: string
         }[]
       }
       searchbox_budget_alert_tick: { Args: never; Returns: number }
