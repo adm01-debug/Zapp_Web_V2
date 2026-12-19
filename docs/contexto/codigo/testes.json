@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3137,
+ "total": 3138,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2829
+  "unit": 2830
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2361
+   "arquivos": 2362
   },
   {
    "padrao": "outro",
@@ -11162,12 +11162,12 @@
   {
    "arquivo": "src/components/inbox/tabs/__tests__/SalesViewTab.test.tsx",
    "tipo": "unit",
-   "linhas": 99,
+   "linhas": 110,
    "testa": [
     "src/components/inbox/tabs/SalesViewTab.tsx",
     "src/hooks/crm/useContactCrm360.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/components/inbox/tabs/__tests__/SectionCard.test.tsx",
@@ -11208,6 +11208,13 @@
     "src/lib/journey/model.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/components/inbox/tabs/journey/__tests__/JourneyExportacao.test.tsx",
+   "tipo": "unit",
+   "linhas": 71,
+   "testa": [],
+   "casos": 5
   },
   {
    "arquivo": "src/components/inbox/tabs/journey/__tests__/JourneyFilters.test.tsx",
@@ -19823,11 +19830,11 @@
   {
    "arquivo": "src/hooks/crm/__tests__/useContactCrm360.test.ts",
    "tipo": "unit",
-   "linhas": 59,
+   "linhas": 75,
    "testa": [
     "src/hooks/crm/useContactCrm360.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/crm/__tests__/useContactCrmAttributes.test.tsx",
@@ -20204,12 +20211,12 @@
   {
    "arquivo": "src/hooks/gamification/__tests__/useLeaderboard.test.tsx",
    "tipo": "unit",
-   "linhas": 530,
+   "linhas": 568,
    "testa": [
     "src/hooks/gamification/useLeaderboard.ts",
     "src/lib/logger.ts"
    ],
-   "casos": 26
+   "casos": 28
   },
   {
    "arquivo": "src/hooks/gmail/__tests__/gmailApi.test.ts",

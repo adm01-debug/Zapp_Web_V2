@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "236ca6e0479c68bc2a2305e3458f5774711e0036",
+  "commit": "b11c80549760064154b9f7b0a04ba38a0497c9c0",
   "branch": "main",
-  "data_commit": "2026-12-19T00:40:19Z",
+  "data_commit": "2026-12-19T00:58:58Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b11c8054",
+    "data": "2026-12-19",
+    "assunto": "fix(gamificação): variação do ranking calculada por período (DASH-059) (#4140)"
+   },
    {
     "sha": "236ca6e0",
     "data": "2026-12-19",
@@ -126,14 +131,9 @@
     "sha": "a07403f7",
     "data": "2026-12-18",
     "assunto": "fix(talkx): catálogo de variáveis inclui {{telefone}} e {{data}} (X087) (#3862)"
-   },
-   {
-    "sha": "bd4c24e6",
-    "data": "2026-12-18",
-    "assunto": "feat(talkx): botão de enviar relatório da campanha por e-mail (edge órfã ganha chamador) (#4253)"
    }
   ],
-  "arquivos_mudados_7d": 841,
+  "arquivos_mudados_7d": 840,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 877
+    "mudancas": 879
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 212
+    "mudancas": 210
    },
    {
     "pasta": "src/hooks/integrations",
@@ -180,11 +180,11 @@
     "mudancas": 197
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 158
+    "pasta": "src/components/contacts",
+    "mudancas": 157
    },
    {
-    "pasta": "src/components/contacts",
+    "pasta": "src/hooks/__tests__",
     "mudancas": 157
    },
    {
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15549,
-  "arquivos_codigo": 5685,
-  "linhas_codigo": 1043092,
+  "arquivos_total": 15550,
+  "arquivos_codigo": 5686,
+  "linhas_codigo": 1043235,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 276,
   "migrations": 1290,
   "cron_jobs": 56,
-  "testes": 3137,
+  "testes": 3138,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4034
@@ -767,12 +767,12 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2512,
-   "linhas": 423923
+   "arquivos": 2513,
+   "linhas": 424005
   },
   "src/config": {
    "arquivos": 3,
-   "linhas": 147
+   "linhas": 151
   },
   "src/contexts": {
    "arquivos": 2,
@@ -788,7 +788,7 @@
   },
   "src/hooks": {
    "arquivos": 1207,
-   "linhas": 191512
+   "linhas": 191569
   },
   "src/i18n": {
    "arquivos": 2,

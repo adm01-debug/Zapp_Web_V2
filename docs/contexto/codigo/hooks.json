@@ -8735,7 +8735,7 @@
    "hooks_exportados": [
     "useLeaderboard"
    ],
-   "linhas": 199,
+   "linhas": 202,
    "dominio": "hooks/gamification",
    "tabelas": [
     "agent_achievements"

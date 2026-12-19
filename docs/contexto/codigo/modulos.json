@@ -2994,7 +2994,7 @@
   {
    "modulo": "components/inbox",
    "arquivos": 282,
-   "testes": 376,
+   "testes": 377,
    "linhas": 49898,
    "itens_menu": [
     "Chat"
@@ -9336,7 +9336,7 @@
    "modulo": "config",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 58,
+   "linhas": 62,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12058,7 +12058,7 @@
    "modulo": "hooks/gamification",
    "arquivos": 6,
    "testes": 3,
-   "linhas": 721,
+   "linhas": 724,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

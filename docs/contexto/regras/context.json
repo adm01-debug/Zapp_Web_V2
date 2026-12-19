@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "236ca6e0479c68bc2a2305e3458f5774711e0036",
+  "sha": "b11c80549760064154b9f7b0a04ba38a0497c9c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-19 00:41 UTC",
-  "files_total": 15398,
-  "code_files": 8859,
-  "code_lines": 1349097
+  "generated_at": "2026-12-19 01:00 UTC",
+  "files_total": 15399,
+  "code_files": 8860,
+  "code_lines": 1349240
  },
  "version": "1.3.2",
- "facts_hash": "0bf1e797a9192ded",
+ "facts_hash": "d23de6a8fdd780b2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3201,
-   ".tsx": 2720,
+   ".tsx": 2721,
    ".ts": 2296,
    ".mjs": 515,
    ".py": 125,
@@ -88552,7 +88552,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2514,
+  "components_count": 2515,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -92374,8 +92374,8 @@
   },
   {
    "module": "src/components",
-   "files": 2512,
-   "lines": 423923,
+   "files": 2513,
+   "lines": 424005,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -92617,7 +92617,7 @@
   {
    "module": "src/config",
    "files": 3,
-   "lines": 147,
+   "lines": 151,
    "tables": [],
    "exports": [
     "service_worker.ts: SERVICE_WORKER_ENABLED, PUSH_NOTIFICATIONS_ENABLED",
@@ -92724,7 +92724,7 @@
   {
    "module": "src/hooks",
    "files": 1207,
-   "lines": 191512,
+   "lines": 191569,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -194004,6 +194004,10 @@
     "name": "nunca renderiza o texto "
    },
    {
+    "file": "src/components/inbox/tabs/__tests__/SalesViewTab.test.tsx",
+    "name": "S18: proposta pending fora da contagem e fora do resumo comercial"
+   },
+   {
     "file": "src/components/inbox/tabs/__tests__/SectionCard.test.tsx",
     "name": "SectionCard"
    },
@@ -194350,6 +194354,22 @@
    {
     "file": "src/components/inbox/tabs/journey/__tests__/JourneyEventCard.test.tsx",
     "name": "(13) instante incompleto não vira parada de teclado nem dica"
+   },
+   {
+    "file": "src/components/inbox/tabs/journey/__tests__/JourneyExportacao.test.tsx",
+    "name": "S095 ? a aba Journey nao oferece saida de dados"
+   },
+   {
+    "file": "src/components/inbox/tabs/journey/__tests__/JourneyExportacao.test.tsx",
+    "name": "le a aba real, e nao uma lista vazia"
+   },
+   {
+    "file": "src/components/inbox/tabs/journey/__tests__/JourneyExportacao.test.tsx",
+    "name": "nenhuma ${rotulo}"
+   },
+   {
+    "file": "src/components/inbox/tabs/journey/__tests__/JourneyExportacao.test.tsx",
+    "name": "a aba nao traz botao de exportar/baixar/compartilhar"
    },
    {
     "file": "src/components/inbox/tabs/journey/__tests__/JourneyFilters.test.tsx",
@@ -226037,6 +226057,10 @@
    },
    {
     "file": "src/hooks/crm/__tests__/useContactCrm360.test.ts",
+    "name": "S18: deal com status pending não infla propostas nem emAberto"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/useContactCrm360.test.ts",
     "name": "últimas interações mescla atividades de deal + eventos de transferência/encerramento, mais recentes primeiro, limitado a 4"
    },
    {
@@ -227514,6 +227538,18 @@
    {
     "file": "src/hooks/gamification/__tests__/useLeaderboard.test.tsx",
     "name": "após o rank mudar numa releitura, previousRank guarda o rank ANTERIOR, não o atual recalculado"
+   },
+   {
+    "file": "src/hooks/gamification/__tests__/useLeaderboard.test.tsx",
+    "name": "useLeaderboard ? variacao por periodo (DASH-059)"
+   },
+   {
+    "file": "src/hooks/gamification/__tests__/useLeaderboard.test.tsx",
+    "name": "trocar o periodo NAO compara o rank de recortes diferentes"
+   },
+   {
+    "file": "src/hooks/gamification/__tests__/useLeaderboard.test.tsx",
+    "name": "dentro do MESMO periodo, a variacao continua real (nao foi neutralizada)"
    },
    {
     "file": "src/hooks/gamification/__tests__/useLeaderboard.test.tsx",
@@ -379240,13 +379276,17 @@
   },
   "src/components/inbox/tabs/__tests__/SalesViewTab.test.tsx": {
    "path": "src/components/inbox/tabs/__tests__/SalesViewTab.test.tsx",
-   "lines": 99,
+   "lines": 110,
    "is_test": true,
+   "rule_comments": [
+    "Uma proposta `pending` não pode inflar o tile \"Em aberto\"."
+   ],
    "tests": [
     "SalesViewTab",
     "estado vazio: tiles do resumo e empty state interno de propostas — sem módulo de compras",
     "com dados: a proposta em aberto aparece — sem empty state",
-    "nunca renderiza o texto "
+    "nunca renderiza o texto ",
+    "S18: proposta pending fora da contagem e fora do resumo comercial"
    ]
   },
   "src/components/inbox/tabs/__tests__/SectionCard.test.tsx": {
@@ -379535,6 +379575,32 @@
     "(11) passar o mouse pelo horário mostra a data e a hora completas no fuso local",
     "(12) o horário recebe foco e a dica sai no foco (não só no mouse)",
     "(13) instante incompleto não vira parada de teclado nem dica"
+   ]
+  },
+  "src/components/inbox/tabs/journey/__tests__/JourneyExportacao.test.tsx": {
+   "path": "src/components/inbox/tabs/journey/__tests__/JourneyExportacao.test.tsx",
+   "lines": 71,
+   "is_test": true,
+   "params": [
+    {
+     "name": "RAIZ_DA_ABA",
+     "value": "'src/components/inbox/tabs/JourneyTab.tsx'"
+    },
+    {
+     "name": "DIRETORIO_JOURNEY",
+     "value": "'src/components/inbox/tabs/journey'"
+    }
+   ],
+   "rule_comments": [
+    "* S095 ? guarda da regra do dono \"nada sai do sistema\" na aba Journey.",
+    "* A aba mostra o hist?rico completo do contato, e a regra permanente (D11) manda NAO"
+   ],
+   "doc": "S095 ? guarda da regra do dono \"nada sai do sistema\" na aba Journey. A aba mostra o hist?rico completo do contato, e a regra permanente (D11) manda NAO oferecer exportar/baixar/compartilhar essa jornada ? ela substitui o \"exportar\" que a V3 tinha. Este teste le a arvore real da aba em `src/` e falha …",
+   "tests": [
+    "S095 ? a aba Journey nao oferece saida de dados",
+    "le a aba real, e nao uma lista vazia",
+    "nenhuma ${rotulo}",
+    "a aba nao traz botao de exportar/baixar/compartilhar"
    ]
   },
   "src/components/inbox/tabs/journey/__tests__/JourneyFilters.test.tsx": {
@@ -401825,7 +401891,7 @@
   },
   "src/config/service_worker.ts": {
    "path": "src/config/service_worker.ts",
-   "lines": 9,
+   "lines": 13,
    "exports": [
     "const SERVICE_WORKER_ENABLED",
     "const PUSH_NOTIFICATIONS_ENABLED"
@@ -418077,12 +418143,13 @@
   },
   "src/hooks/crm/__tests__/useContactCrm360.test.ts": {
    "path": "src/hooks/crm/__tests__/useContactCrm360.test.ts",
-   "lines": 59,
+   "lines": 75,
    "is_test": true,
    "tests": [
     "aggregateCrm360",
     "retorna estado vazio honesto quando nao ha dados",
     "agrupa deals abertos em propostas (etapa com nome ",
+    "S18: deal com status pending não infla propostas nem emAberto",
     "últimas interações mescla atividades de deal + eventos de transferência/encerramento, mais recentes primeiro, limitado a 4",
     "produtos de interesse: dedup e limitado a 3"
    ]
@@ -419533,7 +419600,7 @@
   },
   "src/hooks/gamification/useLeaderboard.ts": {
    "path": "src/hooks/gamification/useLeaderboard.ts",
-   "lines": 199,
+   "lines": 202,
    "exports": [
     "interface LeaderboardAgent",
     "const TEAM_FETCH_LIMIT",
@@ -419601,7 +419668,7 @@
   },
   "src/hooks/gamification/__tests__/useLeaderboard.test.tsx": {
    "path": "src/hooks/gamification/__tests__/useLeaderboard.test.tsx",
-   "lines": 530,
+   "lines": 568,
    "is_test": true,
    "params": [
     {
@@ -419644,6 +419711,9 @@
     "avisa no log quando o retorno encosta no teto (pode haver equipe além dele)",
     "useLeaderboard — rank anterior real (bug: previousRank sempre igual ao rank)",
     "após o rank mudar numa releitura, previousRank guarda o rank ANTERIOR, não o atual recalculado",
+    "useLeaderboard ? variacao por periodo (DASH-059)",
+    "trocar o periodo NAO compara o rank de recortes diferentes",
+    "dentro do MESMO periodo, a variacao continua real (nao foi neutralizada)",
     "useLeaderboard — presença real, não conta ativa (DASH-060)",
     "is_online=true da RPC (conta ativa) sem presença registrada → offline",
     "perfil mapeado com presença ",
@@ -486274,10 +486344,24 @@
   }
  },
  "git": {
-  "sha": "236ca6e0479c68bc2a2305e3458f5774711e0036",
+  "sha": "b11c80549760064154b9f7b0a04ba38a0497c9c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b11c8054",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(gamificação): variação do ranking calculada por período (DASH-059) (#4140)",
+    "files": [
+     "src/components/inbox/tabs/__tests__/SalesViewTab.test.tsx",
+     "src/components/inbox/tabs/journey/__tests__/JourneyExportacao.test.tsx",
+     "src/config/service_worker.ts",
+     "src/hooks/crm/__tests__/useContactCrm360.test.ts",
+     "src/hooks/gamification/__tests__/useLeaderboard.test.tsx",
+     "src/hooks/gamification/useLeaderboard.ts"
+    ]
+   },
    {
     "sha": "236ca6e0",
     "date": "2026-12-18",
@@ -486626,21 +486710,36 @@
      "docs/pendencias/estados-contados-unificados-dash025.md",
      "docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md"
     ]
-   },
-   {
-    "sha": "d5b60d74",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "chore(deps): ignora bump de @radix-ui/react-dialog no lote semanal (#3832)",
-    "files": [
-     ".github/dependabot.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
     2
+   ],
+   [
+    "src/components/inbox/tabs/__tests__/SalesViewTab.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/tabs/journey/__tests__/JourneyExportacao.test.tsx",
+    1
+   ],
+   [
+    "src/config/service_worker.ts",
+    1
+   ],
+   [
+    "src/hooks/crm/__tests__/useContactCrm360.test.ts",
+    1
+   ],
+   [
+    "src/hooks/gamification/__tests__/useLeaderboard.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/gamification/useLeaderboard.ts",
+    1
    ],
    [
     "docs/pendencias/conferir-promessas-antes-de-sugerir-ia074.md",
@@ -486692,30 +486791,6 @@
    ],
    [
     "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
-    1
-   ],
-   [
-    "docs/DEPLOYMENT.md",
-    1
-   ],
-   [
-    "docs/integracoes/zapp-messaging-api.yaml",
-    1
-   ],
-   [
-    "scripts/db-audit/talkx-monitor-panel.test.sh",
-    1
-   ],
-   [
-    "docs/pendencias/faxina-de-a-rfa-os-f92.md",
-    1
-   ],
-   [
-    "docs/pendencias/faxina-de-a-rfa-os-tc86.md",
     1
    ]
   ]
