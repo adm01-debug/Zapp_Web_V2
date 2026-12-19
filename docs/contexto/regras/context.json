@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f3950d22f91d56b9989684f50cee9eb26c69e552",
+  "sha": "236ca6e0479c68bc2a2305e3458f5774711e0036",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-18 22:56 UTC",
-  "files_total": 15395,
-  "code_files": 8856,
-  "code_lines": 1348665
+  "generated_at": "2026-12-19 00:41 UTC",
+  "files_total": 15398,
+  "code_files": 8859,
+  "code_lines": 1349097
  },
  "version": "1.3.2",
- "facts_hash": "09de69eae2b5e237",
+ "facts_hash": "0bf1e797a9192ded",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3201,
-   ".tsx": 2719,
-   ".ts": 2294,
+   ".tsx": 2720,
+   ".ts": 2296,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -88552,7 +88552,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2513,
+  "components_count": 2514,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -92374,8 +92374,8 @@
   },
   {
    "module": "src/components",
-   "files": 2511,
-   "lines": 423791,
+   "files": 2512,
+   "lines": 423923,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -93839,8 +93839,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 507,
-   "lines": 151812,
+   "files": 509,
+   "lines": 152112,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -93978,6 +93978,7 @@
     "ai-routing.ts: AiPurpose, AI_PURPOSES, AiProviderRow, RoutedProvider, AiRoutingErrorCode, AiRoutingError",
     "ai-usage.ts: extractTokenUsage, normalizeCorrelationId, normalizeAttempt, normalizeModality, AI_REQUEST_ID_HEADER, extractAiRequestId",
     "ai-values.ts: ValueIssue, ScoreScale, NormalizedNumber, NormalizeScoreOptions, normalizeScore, AggregateResult",
+    "ai-verificador-promessas.ts: TipoPromessa, PromessaDetectada, SugestaoConferida, AI074_AVISO_NAO_CONFIRMADO, FONTES_QUE_CONFIRMAM, detectarPromessas",
     "ai-vocabulary.ts: SENTIMENT_VALUES, Sentiment, URGENCY_VALUES, Urgency, OPERATIONAL_PRIORITY_VALUES, OperationalPriority",
     "assistant-gateway.ts: AssistantCapability, ASSISTANT_CAPABILITIES, CAPABILITY_LABELS, ContextSource, IntentSignals, normalizeQuery",
     "assistant-playbook.ts: AssistantAtuacao, ASSISTANT_ATUACOES, AssistantPlaybook, playbookFor, playbookPromptBlock",
@@ -93991,8 +93992,7 @@
     "cron-secret-auth.ts: UserLookupClient, timingSafeStringEqual, CronOrUserAuthOptions, PrivilegedCronOrUserAuthOptions, CronOrUserAuthz, authorizeCronOrUser",
     "deno-types.ts: JsonRecord",
     "edge-boot.ts: EdgeInjected, EdgeBoot, bootEdge",
-    "effect-reconcile.ts: EFFECT_RECONCILE_KIND, EFFECT_RECONCILE_FUNCTION, EFFECT_TALKX_RECIPIENT_SEND, EFFECT_MESSAGE_SEND, EffectReconcileError, EffectReconcilePayload",
-    "email-font-stack.ts: EMAIL_FONT_STACK"
+    "effect-reconcile.ts: EFFECT_RECONCILE_KIND, EFFECT_RECONCILE_FUNCTION, EFFECT_TALKX_RECIPIENT_SEND, EFFECT_MESSAGE_SEND, EffectReconcileError, EffectReconcilePayload"
    ],
    "docs": [
     "ai-attachment-guard.ts: IA-133 — guarda comum de anexos enviados à IA: os BYTES decidem o tipo. Antes, imagem, áudio e arquivo da base de conhecimento confiavam só no `content-type` ou na extensão declarados. Um SVG (conteúdo ativo) passava como imagem, e um binário com extensão `.txt` virava artigo. Puro TypeScript, sem D …",
@@ -94042,6 +94042,7 @@
     "supabase/functions/_shared/ai-usage.test.ts",
     "supabase/functions/_shared/ai-usage.ts",
     "supabase/functions/_shared/ai-values.ts",
+    "supabase/functions/_shared/ai-verificador-promessas.ts",
     "supabase/functions/_shared/ai-vocabulary.ts",
     "supabase/functions/_shared/assistant-gateway.test.ts",
     "supabase/functions/_shared/assistant-gateway.ts",
@@ -94088,8 +94089,7 @@
     "supabase/functions/_shared/observability.test.ts",
     "supabase/functions/_shared/observability.ts",
     "supabase/functions/_shared/pode-fechar.ts",
-    "supabase/functions/_shared/postgrest-filters.ts",
-    "supabase/functions/_shared/preservar-numeros.ts"
+    "supabase/functions/_shared/postgrest-filters.ts"
    ]
   },
   {
@@ -105373,6 +105373,11 @@
     "file": "supabase/functions/_shared/ai-values.ts",
     "name": "ScoreScale",
     "values": "percent | ratio | integer"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-verificador-promessas.ts",
+    "name": "TipoPromessa",
+    "values": "estoque | entrega | desconto"
    },
    {
     "file": "supabase/functions/_shared/ai-vocabulary.ts",
@@ -122133,6 +122138,54 @@
     "text": "* Regra dura: NÚMERO AUSENTE OU INVÁLIDO NÃO VIRA NÚMERO. Este módulo nunca"
    },
    {
+    "file": "supabase/functions/_shared/ai-verificador-promessas.ts",
+    "text": "\"tem em estoque\", \"entrega amanhã\", \"consigo 15% de desconto\" — sem nenhuma"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-verificador-promessas.ts",
+    "text": "OPERACIONAL (estoque, prazo/entrega, desconto/preço) e confere contra as"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-verificador-promessas.ts",
+    "text": "`podeEnviar` do IA-019; hoje `suggest_reply` não recebe estoque nem desconto)."
+   },
+   {
+    "file": "supabase/functions/_shared/ai-verificador-promessas.ts",
+    "text": "devolve a decisão para quem responde — e a interface não pode escondê-lo"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-verificador-promessas.ts",
+    "text": "* Hoje nenhuma fonte de estoque/entrega/desconto é autorizada para"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-verificador-promessas.ts",
+    "text": "\"Vou verificar nosso estoque\" é pergunta, não promessa, e não pode ser pego"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-verificador-promessas.ts",
+    "text": "de palavra para o motor de regex sem flag `u`, e o limite nunca casaria."
+   },
+   {
+    "file": "supabase/functions/_shared/ai-verificador-promessas.ts",
+    "text": "%\\s+de\\s+desconto\\b/i,"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-verificador-promessas.ts",
+    "text": "Verbo no PRESENTE e de ação direta. \"Vou ver se consigo desconto\" é hipótese"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-verificador-promessas.ts",
+    "text": "e escapa pelo HEDGE; \"consigo um desconto para você\" é compromisso."
+   },
+   {
+    "file": "supabase/functions/_shared/ai-verificador-promessas.ts",
+    "text": "%\\s*(?:de\\s+)?)?desconto\\b/i,"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-verificador-promessas.ts",
+    "text": "não é compromisso: \"Vou verificar o estoque\", \"consigo desconto se você fechar"
+   },
+   {
     "file": "supabase/functions/_shared/ai-vocabulary.ts",
     "text": "3. `known` diz apenas se o token CRU foi reconhecido como valor do domínio;"
    },
@@ -123175,6 +123228,14 @@
    {
     "file": "supabase/functions/ai-suggest-reply/index.ts",
     "text": "vindo do corpo do pedido e não pode ficar no log da Edge (retenção fora do"
+   },
+   {
+    "file": "supabase/functions/ai-suggest-reply/index.ts",
+    "text": "FORMA; nada garantia o CONTEÚDO — a sugestão podia afirmar estoque, prazo de"
+   },
+   {
+    "file": "supabase/functions/ai-suggest-reply/index.ts",
+    "text": "entrega ou desconto que nenhuma fonte confirmou. A conferência anota cada"
    },
    {
     "file": "supabase/functions/ai-transcribe-audio/index.ts",
@@ -181049,6 +181110,22 @@
    {
     "file": "src/components/inbox/__tests__/AISuggestions.ia048.test.tsx",
     "name": "duplo clique com a geração em voo faz UMA só chamada à IA"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.ia074.test.tsx",
+    "name": "AISuggestions — promessa não confirmada é avisada antes do envio (IA-074)"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.ia074.test.tsx",
+    "name": "avisa a sugestão com promessa de estoque e de entrega"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.ia074.test.tsx",
+    "name": "não avisa quando toda promessa foi confirmada"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.ia074.test.tsx",
+    "name": "resposta do servidor sem o campo "
    },
    {
     "file": "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx",
@@ -249363,6 +249440,34 @@
     "name": "parser e envelope juntos: falha vira status "
    },
    {
+    "file": "supabase/functions/_shared/__tests__/ai-verificador-promessas.test.ts",
+    "name": "detecta promessa de estoque, entrega e desconto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-verificador-promessas.test.ts",
+    "name": "pergunta e hipótese NÃO são promessa"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-verificador-promessas.test.ts",
+    "name": "texto vazio ou nulo não gera promessa"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-verificador-promessas.test.ts",
+    "name": "sem fonte autorizada, promessa sai como não confirmada (fail-closed)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-verificador-promessas.test.ts",
+    "name": "cada promessa é anotada uma vez por sugestão, com o trecho de evidência"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-verificador-promessas.test.ts",
+    "name": "conferência não altera o texto da sugestão"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-verificador-promessas.test.ts",
+    "name": "todo tipo de promessa tem aviso de interface"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/ai-vocabulary.test.ts",
     "name": "os conjuntos canônicos são exatamente os da spec"
    },
@@ -253493,6 +253598,10 @@
    {
     "file": "supabase/functions/ai-suggest-reply/index.test.ts",
     "name": "três sugestões válidas continuam sendo o resultado normal (200)"
+   },
+   {
+    "file": "supabase/functions/ai-suggest-reply/index.test.ts",
+    "name": "IA-074: promessa sem fonte autorizada volta marcada como não confirmada (200)"
    },
    {
     "file": "supabase/functions/ai-suggest-reply/index.test.ts",
@@ -366049,7 +366158,7 @@
   },
   "src/components/inbox/AISuggestions.tsx": {
    "path": "src/components/inbox/AISuggestions.tsx",
-   "lines": 303,
+   "lines": 342,
    "exports": [
     "function AISuggestions"
    ],
@@ -368216,6 +368325,24 @@
     "desmontar com sugestões em voo não aplica nada nem dispara toast",
     "desmontar com a geração em voo que FALHA não dispara toast de erro",
     "duplo clique com a geração em voo faz UMA só chamada à IA"
+   ]
+  },
+  "src/components/inbox/__tests__/AISuggestions.ia074.test.tsx": {
+   "path": "src/components/inbox/__tests__/AISuggestions.ia074.test.tsx",
+   "lines": 93,
+   "is_test": true,
+   "calc_fns": [
+    {
+     "name": "gerar",
+     "params": "data: unknown",
+     "body": "const { container } = render( <AISuggestions messages={messages} contactName=\"Ana\" contactId=\"contact-A\" onSelectSuggestion={vi.fn()} />, ); invokeMock.mockResolvedValue({ data, error: null }); fireEvent.click(screen.getByTitle('Sugestões de IA')); await act(async () => { await Promise.resolve(); }); return container;"
+    }
+   ],
+   "tests": [
+    "AISuggestions — promessa não confirmada é avisada antes do envio (IA-074)",
+    "avisa a sugestão com promessa de estoque e de entrega",
+    "não avisa quando toda promessa foi confirmada",
+    "resposta do servidor sem o campo "
    ]
   },
   "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx": {
@@ -452457,6 +452584,41 @@
     }
    ]
   },
+  "supabase/functions/_shared/ai-verificador-promessas.ts": {
+   "path": "supabase/functions/_shared/ai-verificador-promessas.ts",
+   "lines": 185,
+   "exports": [
+    "type TipoPromessa",
+    "interface PromessaDetectada",
+    "interface SugestaoConferida",
+    "const AI074_AVISO_NAO_CONFIRMADO",
+    "const FONTES_QUE_CONFIRMAM",
+    "function detectarPromessas",
+    "function fonteConfirma",
+    "function conferirSugestoes",
+    "function temPromessaNaoConfirmada"
+   ],
+   "enums": [
+    {
+     "name": "TipoPromessa",
+     "values": "estoque | entrega | desconto"
+    }
+   ],
+   "rule_comments": [
+    "\"tem em estoque\", \"entrega amanhã\", \"consigo 15% de desconto\" — sem nenhuma",
+    "OPERACIONAL (estoque, prazo/entrega, desconto/preço) e confere contra as",
+    "`podeEnviar` do IA-019; hoje `suggest_reply` não recebe estoque nem desconto).",
+    "devolve a decisão para quem responde — e a interface não pode escondê-lo",
+    "* Hoje nenhuma fonte de estoque/entrega/desconto é autorizada para",
+    "\"Vou verificar nosso estoque\" é pergunta, não promessa, e não pode ser pego",
+    "de palavra para o motor de regex sem flag `u`, e o limite nunca casaria.",
+    "%\\s+de\\s+desconto\\b/i,",
+    "Verbo no PRESENTE e de ação direta. \"Vou ver se consigo desconto\" é hipótese",
+    "e escapa pelo HEDGE; \"consigo um desconto para você\" é compromisso.",
+    "%\\s*(?:de\\s+)?)?desconto\\b/i,",
+    "não é compromisso: \"Vou verificar o estoque\", \"consigo desconto se você fechar"
+   ]
+  },
   "supabase/functions/_shared/ai-vocabulary.ts": {
    "path": "supabase/functions/_shared/ai-vocabulary.ts",
    "lines": 157,
@@ -457185,6 +457347,21 @@
     "parser e envelope juntos: falha vira status "
    ]
   },
+  "supabase/functions/_shared/__tests__/ai-verificador-promessas.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/ai-verificador-promessas.test.ts",
+   "lines": 75,
+   "is_test": true,
+   "doc": "IA-074 — conferir promessas antes de sugerir. Prova que o verificador pega COMPROMISSO (afirmação) sem pegar PERGUNTA, e que sem fonte autorizada para a finalidade nenhuma promessa sai como confirmada.",
+   "tests": [
+    "detecta promessa de estoque, entrega e desconto",
+    "pergunta e hipótese NÃO são promessa",
+    "texto vazio ou nulo não gera promessa",
+    "sem fonte autorizada, promessa sai como não confirmada (fail-closed)",
+    "cada promessa é anotada uma vez por sugestão, com o trecho de evidência",
+    "conferência não altera o texto da sugestão",
+    "todo tipo de promessa tem aviso de interface"
+   ]
+  },
   "supabase/functions/_shared/__tests__/ai-vocabulary.test.ts": {
    "path": "supabase/functions/_shared/__tests__/ai-vocabulary.test.ts",
    "lines": 242,
@@ -461537,7 +461714,7 @@
   },
   "supabase/functions/ai-suggest-reply/index.test.ts": {
    "path": "supabase/functions/ai-suggest-reply/index.test.ts",
-   "lines": 647,
+   "lines": 673,
    "is_test": true,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -461552,6 +461729,7 @@
    "rule_comments": [
     "* LIMITE DECLARADO: o provedor de IA entra pelo seam `deps.generate` (mesmo",
     "A `source` que o prompt pede e a interface exibe NÃO pode ser descartada em silêncio.",
+    "por sugestão. Aqui nada é promessa: \"saiu para entrega\" é fato, não prazo.",
     "* Liga o `fetch` falso do Supabase e o ambiente mínimo para o bloco da KB rodar. */",
     "Com o código anterior esta lista tem a consulta direta (limit 10): falha."
    ],
@@ -461564,6 +461742,7 @@
    ],
    "tests": [
     "três sugestões válidas continuam sendo o resultado normal (200)",
+    "IA-074: promessa sem fonte autorizada volta marcada como não confirmada (200)",
     "forma inválida não entra no render normal: ${nome}",
     "saída sem JSON utilizável é erro explícito, não frase fabricada: ${nome}",
     "o RPC é chamado com a última mensagem do cliente como query",
@@ -461581,7 +461760,7 @@
   },
   "supabase/functions/ai-suggest-reply/index.ts": {
    "path": "supabase/functions/ai-suggest-reply/index.ts",
-   "lines": 281,
+   "lines": 295,
    "exports": [
     "interface AiSuggestReplyDeps",
     "function handleAiSuggestReply"
@@ -461642,7 +461821,9 @@
    ],
    "rule_comments": [
     "Limite POR USUÁRIO (contador compartilhado + cota diária, IA-043) via",
-    "vindo do corpo do pedido e não pode ficar no log da Edge (retenção fora do"
+    "vindo do corpo do pedido e não pode ficar no log da Edge (retenção fora do",
+    "FORMA; nada garantia o CONTEÚDO — a sugestão podia afirmar estoque, prazo de",
+    "entrega ou desconto que nenhuma fonte confirmou. A conferência anota cada"
    ],
    "pagination": [
     "20"
@@ -486093,10 +486274,27 @@
   }
  },
  "git": {
-  "sha": "f3950d22f91d56b9989684f50cee9eb26c69e552",
+  "sha": "236ca6e0479c68bc2a2305e3458f5774711e0036",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "236ca6e0",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(ia): restaura o verificador de promessas do IA-074 (cadeia de supersessão terminava no vazio) (#4243)",
+    "files": [
+     "ESTADO.md",
+     "docs/pendencias/conferir-promessas-antes-de-sugerir-ia074.md",
+     "src/components/inbox/AISuggestions.tsx",
+     "src/components/inbox/__tests__/AISuggestions.ia074.test.tsx",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/ai-verificador-promessas.test.ts",
+     "supabase/functions/_shared/ai-verificador-promessas.ts",
+     "supabase/functions/ai-suggest-reply/index.test.ts",
+     "supabase/functions/ai-suggest-reply/index.ts"
+    ]
+   },
    {
     "sha": "f3950d22",
     "date": "2026-12-18",
@@ -486437,21 +486635,45 @@
     "files": [
      ".github/dependabot.yml"
     ]
-   },
-   {
-    "sha": "ddb50091",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat: reusa CATEGORY_META na aba Notas Z02 (#4238)",
-    "files": [
-     "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
-     "src/components/inbox/tabs/NotesTab.tsx",
-     "src/lib/journey/__tests__/model.test.ts",
-     "src/lib/journey/model.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "ESTADO.md",
+    2
+   ],
+   [
+    "docs/pendencias/conferir-promessas-antes-de-sugerir-ia074.md",
+    1
+   ],
+   [
+    "src/components/inbox/AISuggestions.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/__tests__/AISuggestions.ia074.test.tsx",
+    1
+   ],
+   [
+    "supabase/deployment-manifest.json",
+    1
+   ],
+   [
+    "supabase/functions/_shared/__tests__/ai-verificador-promessas.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/ai-verificador-promessas.ts",
+    1
+   ],
+   [
+    "supabase/functions/ai-suggest-reply/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/ai-suggest-reply/index.ts",
+    1
+   ],
    [
     "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql",
     1
@@ -486494,42 +486716,6 @@
    ],
    [
     "docs/pendencias/faxina-de-a-rfa-os-tc86.md",
-    1
-   ],
-   [
-    "docs/pendencias/fixtures-singu-cana-nicas-ct004.md",
-    1
-   ],
-   [
-    "docs/pendencias/teste-dedicado-do-helper-de-etiquetas-e18.md",
-    1
-   ],
-   [
-    "src/lib/__tests__/tags.test.ts",
-    1
-   ],
-   [
-    "src/services/crm/__tests__/singu-adapter.test.ts",
-    1
-   ],
-   [
-    "infrastructure/preview-egress-proxy/Dockerfile",
-    1
-   ],
-   [
-    "docs/pendencias/n-a-m-sempre-visa-vel-autosave-f78.md",
-    1
-   ],
-   [
-    "src/components/multiplix/MultiplixView.tsx",
-    1
-   ],
-   [
-    "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx",
-    1
-   ],
-   [
-    "docs/crm-integration/PEDIDO-SINGU-CT-111-112.md",
     1
    ]
   ]

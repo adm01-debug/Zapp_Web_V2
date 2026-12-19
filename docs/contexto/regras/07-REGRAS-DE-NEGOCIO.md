@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3950d22f9` · branch `main` · 2026-12-18 22:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `236ca6e047` · branch `main` · 2026-12-19 00:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1974,7 +1974,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ContactProtectionScope | admin \| supervisor \| agent | `src/hooks/security/useContactProtectionPolicy.ts` |
 | ContactProtectionOrigin | papel \| global \| padrao | `src/hooks/security/useContactProtectionPolicy.ts` |
 | CONTACT_PROTECTION_QUERY_KEY | 'contact-protection-policies' | `src/hooks/security/useContactProtectionPolicy.ts` |
-| … +233 linhas — lista completa em `context.json` | | |
+| … +234 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4974,7 +4974,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25512 testes em 2731 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25524 testes em 2733 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5278,7 +5278,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/talkx/__tests__/TalkXAudienceFilters.test.tsx` | 17 | X126 · os filtros de audiência (mock 08) · na ordem do mock: Status do contato, Empresa, Estágio no funil, Vendedor, RFM, Localização · não oferece mais filtro de Tag: nenhum controle, nenhum checkbox e nenhum texto de tag · Status do contato usa a entrada do catálogo ( … |
 | `src/components/talkx/__tests__/talkxServerInsights.test.ts` | 17 | mapServerInsights · período sem regra nenhuma vira lista vazia, sem inventar ganho · lê as regras com prioridade, amostra e parâmetros · resposta estranha não derruba a tela: prioridade desconhecida cai em baixa e item sem id sai … |
 | `src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx` | 17 | ServiceStatusSheet — X048 · fechado não renderiza nada · aberto lista os três serviços · WhatsApp conectado aparece como Operacional … |
-| … +2431 linhas — lista completa em `context.json` | | |
+| … +2433 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5814,4 +5814,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | R2-INB-016: os dois valores são os que o limite mediu no topo do comando. | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | R2-INB-014: `writeText` pode rejeitar (permissão negada / contexto inseguro). Sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | `zappMotion` (`deliberate` + `ease.standard`) — o kit não carrega prazo solto. | `src/components/inbox/chat/motion/DrawLine.tsx` |
-| … +2035 linhas — lista completa em `context.json` | |
+| … +2049 linhas — lista completa em `context.json` | |

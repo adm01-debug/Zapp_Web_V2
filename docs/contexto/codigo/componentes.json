@@ -5457,7 +5457,7 @@
     "AISuggestions"
    ],
    "export_default": null,
-   "linhas": 303,
+   "linhas": 342,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAiRequestGeneration",

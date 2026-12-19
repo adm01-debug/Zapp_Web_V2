@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f3950d22f91d56b9989684f50cee9eb26c69e552",
+  "commit": "236ca6e0479c68bc2a2305e3458f5774711e0036",
   "branch": "main",
-  "data_commit": "2026-12-18T22:55:16Z",
+  "data_commit": "2026-12-19T00:40:19Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "236ca6e0",
+    "data": "2026-12-19",
+    "assunto": "feat(ia): restaura o verificador de promessas do IA-074 (cadeia de supersessão terminava no vazio) (#4243)"
+   },
    {
     "sha": "f3950d22",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "bd4c24e6",
     "data": "2026-12-18",
     "assunto": "feat(talkx): botão de enviar relatório da campanha por e-mail (edge órfã ganha chamador) (#4253)"
-   },
-   {
-    "sha": "5f5238ba",
-    "data": "2026-12-18",
-    "assunto": "docs(pendencias): sincroniza o estado de 124 entradas do índice com os cards (#4245)"
    }
   ],
-  "arquivos_mudados_7d": 1080,
+  "arquivos_mudados_7d": 841,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 875
+    "mudancas": 877
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 531
+    "mudancas": 529
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 310
+    "mudancas": 312
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15546,
-  "arquivos_codigo": 5682,
-  "linhas_codigo": 1042660,
+  "arquivos_total": 15549,
+  "arquivos_codigo": 5685,
+  "linhas_codigo": 1043092,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 276,
   "migrations": 1290,
   "cron_jobs": 56,
-  "testes": 3135,
+  "testes": 3137,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4034
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2511,
-   "linhas": 423791
+   "arquivos": 2512,
+   "linhas": 423923
   },
   "src/config": {
    "arquivos": 3,
@@ -843,8 +843,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 507,
-   "linhas": 151812
+   "arquivos": 509,
+   "linhas": 152112
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -970,7 +970,7 @@
   }
  ],
  "qualidade": {
-  "any": 435,
+  "any": 436,
   "console_log": 521,
   "ts_ignore": 0,
   "eslint_disable": 1,

@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2359)",
+   "co-localizado (__tests__) (2361)",
    "outro (268)",
    "co-localizado (*.test) (233)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ia): restaura o verificador de promessas do IA-074 (cadeia de supersessão terminava no vazio) (#4243)",
    "fix(talkx): restaura exclusão de consentimento revogado na audiência (X126) (#3794)",
    "fix(seguranca): ZAPP-07 lista de supressao nao pode mais ser exportada (#4146)",
    "docs(integracoes): publica contrato da API de mensageria do Zapp (#4147)",
-   "fix(db-audit): guarda a virada do dia tambem depois da meia-noite no teste do monitor panel (#4125)",
-   "chore(testes): cobre helper de etiquetas e fixtures do Singu (E18/CT-004) (#3976)"
+   "fix(db-audit): guarda a virada do dia tambem depois da meia-noite no teste do monitor panel (#4125)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

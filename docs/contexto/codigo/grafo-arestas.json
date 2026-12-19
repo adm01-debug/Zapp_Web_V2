@@ -12245,6 +12245,9 @@
    "supabase/functions/_shared/ai-capabilities.ts",
    "supabase/functions/_shared/hmac-validation.ts"
   ],
+  "supabase/functions/_shared/ai-verificador-promessas.ts": [
+   "supabase/functions/_shared/ai-contexto-contato.ts"
+  ],
   "supabase/functions/_shared/connection-audit.ts": [
    "supabase/functions/_shared/validation.ts"
   ],
@@ -12610,6 +12613,7 @@
    "supabase/functions/_shared/ai-guards.ts",
    "supabase/functions/_shared/ai-response-contracts.ts",
    "supabase/functions/_shared/ai-usage.ts",
+   "supabase/functions/_shared/ai-verificador-promessas.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/validation.ts"
   ],

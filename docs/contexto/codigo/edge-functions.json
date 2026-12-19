@@ -49,6 +49,7 @@
   "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
   "supabase/functions/_shared/__tests__/ai-quota-acao-calculada.test.ts",
   "supabase/functions/_shared/__tests__/ai-response-contracts.test.ts",
+  "supabase/functions/_shared/__tests__/ai-verificador-promessas.test.ts",
   "supabase/functions/_shared/__tests__/ai-vocabulary.test.ts",
   "supabase/functions/_shared/__tests__/avatar-storage-path.test.ts",
   "supabase/functions/_shared/__tests__/chatbot-l1-output.test.ts",
@@ -164,6 +165,7 @@
   "supabase/functions/_shared/ai-usage.test.ts",
   "supabase/functions/_shared/ai-usage.ts",
   "supabase/functions/_shared/ai-values.ts",
+  "supabase/functions/_shared/ai-verificador-promessas.ts",
   "supabase/functions/_shared/ai-vocabulary.ts",
   "supabase/functions/_shared/assistant-gateway.test.ts",
   "supabase/functions/_shared/assistant-gateway.ts",
@@ -791,7 +793,7 @@
    "nome": "ai-suggest-reply",
    "entrada": "supabase/functions/ai-suggest-reply/index.ts",
    "arquivos": 1,
-   "linhas": 281,
+   "linhas": 295,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -812,6 +814,7 @@
     "ai-guards.ts",
     "ai-response-contracts.ts",
     "ai-usage.ts",
+    "ai-verificador-promessas.ts",
     "schemas.ts",
     "validation.ts"
    ],
