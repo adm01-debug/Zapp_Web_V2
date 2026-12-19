@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { isSafeHttpUrl } from '@/lib/urlSafety';
 import { cn } from '@/lib/utils';
+import { copiarTexto } from '@/lib/clipboard';
 
 interface SidebarRowProps {
   icon: ReactNode;
@@ -26,12 +27,9 @@ interface SidebarRowProps {
 }
 
 async function copyToClipboard(text: string, label: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    toast.success(`${label} copiado!`);
-  } catch {
-    toast.error(`Não foi possível copiar ${label.toLowerCase()}`);
-  }
+  const ok = await copiarTexto(text);
+  if (ok) toast.success(`${label} copiado!`);
+  else toast.error(`Não foi possível copiar ${label.toLowerCase()}`);
 }
 
 /** `mailto:` é montado pelo próprio Zapp a partir do campo e-mail — seguro. */
