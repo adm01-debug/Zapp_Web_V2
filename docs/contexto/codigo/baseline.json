@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c3505e8f1c8331f0732cc19822c745b6297c93f1",
+  "commit": "cf79ec1813ccaf3d0a857b4efd28b1fc130af035",
   "branch": "main",
-  "data_commit": "2026-12-19T01:55:06Z",
+  "data_commit": "2026-12-19T02:30:08Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "cf79ec18",
+    "data": "2026-12-19",
+    "assunto": "feat(settings): aba Meu perfil para o usuário editar os próprios dados (#4254)"
+   },
    {
     "sha": "c3505e8f",
     "data": "2026-12-19",
@@ -126,14 +131,9 @@
     "sha": "4bfe8fd0",
     "data": "2026-12-18",
     "assunto": "feat(inbox): abre a conversa por telefone via deep link dos outros sistemas (#3835)"
-   },
-   {
-    "sha": "9d419690",
-    "data": "2026-12-18",
-    "assunto": "chore(docs): fecha X050, X052, X053, X054 e X082 (já entregues) (#3863)"
    }
   ],
-  "arquivos_mudados_7d": 843,
+  "arquivos_mudados_7d": 847,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 879
+    "mudancas": 874
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15551,
-  "arquivos_codigo": 5687,
-  "linhas_codigo": 1043362,
+  "arquivos_total": 15554,
+  "arquivos_codigo": 5690,
+  "linhas_codigo": 1043786,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 153,
-  "componentes": 989,
+  "componentes": 990,
   "hooks": 613,
   "edge_functions": 103,
   "tabelas": 276,
   "migrations": 1290,
   "cron_jobs": 56,
-  "testes": 3139,
+  "testes": 3141,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4034
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2514,
-   "linhas": 424131
+   "arquivos": 2516,
+   "linhas": 424414
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1207,
-   "linhas": 191569
+   "arquivos": 1208,
+   "linhas": 191710
   },
   "src/i18n": {
    "arquivos": 2,

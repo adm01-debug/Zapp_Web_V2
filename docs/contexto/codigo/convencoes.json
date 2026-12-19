@@ -7,7 +7,7 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (944)",
+   "src/components (945)",
    "src/pages (36)",
    "src/features (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2363)",
+   "co-localizado (__tests__) (2365)",
    "outro (268)",
    "co-localizado (*.test) (233)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 80,
  "extensao_componentes": [
-  ".tsx (989)"
+  ".tsx (990)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(settings): aba Meu perfil para o usuário editar os próprios dados (#4254)",
    "fix(avatar): assina foto do bucket privado avatars (3.929 contatos sem foto) (#4252)",
    "fix(gamificação): variação do ranking calculada por período (DASH-059) (#4140)",
    "feat(ia): restaura o verificador de promessas do IA-074 (cadeia de supersessão terminava no vazio) (#4243)",
-   "fix(talkx): restaura exclusão de consentimento revogado na audiência (X126) (#3794)",
-   "fix(seguranca): ZAPP-07 lista de supressao nao pode mais ser exportada (#4146)"
+   "fix(talkx): restaura exclusão de consentimento revogado na audiência (X126) (#3794)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

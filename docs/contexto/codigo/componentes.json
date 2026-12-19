@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 989,
+ "total": 990,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -11808,6 +11808,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/settings/ProfileSettings.tsx",
+   "exports": [
+    "ProfileSettings"
+   ],
+   "export_default": null,
+   "linhas": 155,
+   "dominio": "components/settings",
+   "hooks_locais": [
+    "useOwnProfile",
+    "useSecureProfileUpdate"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/settings/ScheduleSettings.tsx",
    "exports": [
     "ScheduleSettings"
@@ -11830,7 +11847,7 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 321,
+   "linhas": 330,
    "dominio": "components/settings",
    "hooks_locais": [
     "useOnboarding",
@@ -14476,7 +14493,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 459,
+   "usado_por": 460,
    "orfao": false
   },
   {
@@ -14511,7 +14528,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 226,
+   "usado_por": 227,
    "orfao": false
   },
   {
@@ -14942,7 +14959,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 187,
+   "usado_por": 188,
    "orfao": false
   },
   {
@@ -14956,7 +14973,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 118,
+   "usado_por": 119,
    "orfao": false
   },
   {

@@ -3057,25 +3057,30 @@
   {
    "arquivo": "src/hooks/auth/useSecureProfile.ts",
    "hooks_exportados": [
+    "useOwnProfile",
     "useSecureProfileUpdate"
    ],
-   "linhas": 42,
+   "linhas": 85,
    "dominio": "hooks/auth",
-   "tabelas": [],
+   "tabelas": [
+    "profiles"
+   ],
    "rpcs": [
     "update_own_profile"
    ],
    "edges": [],
    "hooks_internos": [
     "useMutation",
+    "useQuery",
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/settings/ProfileSettings.tsx",
     "src/hooks/auth/index.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/auth/useWebAuthn.ts",

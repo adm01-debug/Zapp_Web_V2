@@ -4331,6 +4331,7 @@
     "useOnlineCapacity",
     "useOperacaoMetricas",
     "useOptionalCallSession",
+    "useOwnProfile",
     "usePIIDetector",
     "useParticipantStats",
     "usePasswordResetRequests",
@@ -4416,6 +4417,7 @@
     "useScheduledReports",
     "useSearchHistory",
     "useSearchInsights",
+    "useSecureProfileUpdate",
     "useSecurityPushNotifications",
     "useSegmentCountTrend",
     "useSegmentLibraryStats",
@@ -4933,6 +4935,7 @@
     "transfer_team_conversation_department",
     "transfer_team_conversation_ownership",
     "unpin_message",
+    "update_own_profile",
     "update_talkx_template_with_snapshot",
     "user_has_permission",
     "warroom_agent_today",
@@ -6770,6 +6773,7 @@
     "useOfflineCache",
     "useOnboarding",
     "useOnlineCapacity",
+    "useOwnProfile",
     "usePIIDetector",
     "useParticipantStats",
     "usePasswordResetRequests",
@@ -6845,6 +6849,7 @@
     "useScheduledReportConfigsAdmin",
     "useScheduledReports",
     "useSearchHistory",
+    "useSecureProfileUpdate",
     "useSecurityPushNotifications",
     "useSegmentLibraryStats",
     "useSegmentOverlap",
@@ -7189,6 +7194,7 @@
     "transfer_team_conversation_department",
     "transfer_team_conversation_ownership",
     "unpin_message",
+    "update_own_profile",
     "user_has_permission"
    ],
    "buckets": [
@@ -7830,9 +7836,9 @@
   },
   {
    "modulo": "components/settings",
-   "arquivos": 49,
-   "testes": 50,
-   "linhas": 8522,
+   "arquivos": 50,
+   "testes": 51,
+   "linhas": 8686,
    "itens_menu": [
     "Configurações",
     "Skins"
@@ -7842,7 +7848,7 @@
     "themes"
    ],
    "rotas_http": [],
-   "componentes": 39,
+   "componentes": 40,
    "hooks_locais": [
     "useAIProviderCredentialAlert",
     "useAIProviders",
@@ -7877,6 +7883,7 @@
     "useNotificationSettings",
     "useOfflineCache",
     "useOnboarding",
+    "useOwnProfile",
     "usePersonalStickers",
     "usePublishIncomingAlertIdentity",
     "usePushNotifications",
@@ -7891,6 +7898,7 @@
     "useSLARules",
     "useSLARulesCounts",
     "useSLAScopeNames",
+    "useSecureProfileUpdate",
     "useTeamAlertsPreference",
     "useTheme",
     "useThemePreset",
@@ -7960,6 +7968,7 @@
     "nps_metrics",
     "set_default_whatsapp_connection",
     "skill_based_assign",
+    "update_own_profile",
     "user_has_permission"
    ],
    "buckets": [
@@ -10106,8 +10115,8 @@
   {
    "modulo": "hooks/auth",
    "arquivos": 8,
-   "testes": 10,
-   "linhas": 1453,
+   "testes": 11,
+   "linhas": 1496,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10122,6 +10131,7 @@
     "useMfaFactors",
     "useNotificationSettings",
     "useOfflineCache",
+    "useOwnProfile",
     "usePublishIncomingAlertIdentity",
     "useRealtimeMessages",
     "useRealtimeNotifications",
@@ -10143,6 +10153,7 @@
     "useMFA",
     "useMfaFactors",
     "useReauthentication",
+    "useOwnProfile",
     "useSecureProfileUpdate",
     "useWebAuthn"
    ],
@@ -10182,7 +10193,8 @@
      "webauthn"
     ],
     "tabelas": [
-     "passkey_credentials"
+     "passkey_credentials",
+     "profiles"
     ],
     "rpcs": [
      "mfa_backup_restantes",
@@ -14336,6 +14348,7 @@
     "useOnlineCapacity",
     "useOperacaoMetricas",
     "useOptionalCallSession",
+    "useOwnProfile",
     "usePIIDetector",
     "useParticipantStats",
     "usePasswordResetRequests",
@@ -14431,6 +14444,7 @@
     "useScheduledReports",
     "useSearchHistory",
     "useSearchInsights",
+    "useSecureProfileUpdate",
     "useSecurityPushNotifications",
     "useSegmentCountTrend",
     "useSegmentLibraryStats",
@@ -15031,6 +15045,7 @@
     "transfer_team_conversation_department",
     "transfer_team_conversation_ownership",
     "unpin_message",
+    "update_own_profile",
     "update_talkx_template_with_snapshot",
     "user_has_permission",
     "warroom_agent_today",
@@ -17260,6 +17275,7 @@
     "useOnlineCapacity",
     "useOperacaoMetricas",
     "useOptionalCallSession",
+    "useOwnProfile",
     "usePIIDetector",
     "useParticipantStats",
     "usePasswordResetRequests",
@@ -17351,6 +17367,7 @@
     "useScheduledReports",
     "useSearchHistory",
     "useSearchInsights",
+    "useSecureProfileUpdate",
     "useSecurityPushNotifications",
     "useSegmentCountTrend",
     "useSegmentLibraryStats",
@@ -17885,6 +17902,7 @@
     "transfer_team_conversation_department",
     "transfer_team_conversation_ownership",
     "unpin_message",
+    "update_own_profile",
     "update_talkx_template_with_snapshot",
     "user_has_permission",
     "warroom_agent_today",
@@ -18896,6 +18914,7 @@
     "useOnlineCapacity",
     "useOperacaoMetricas",
     "useOptionalCallSession",
+    "useOwnProfile",
     "usePIIDetector",
     "useParticipantStats",
     "usePasswordResetRequests",
@@ -18992,6 +19011,7 @@
     "useScheduledReports",
     "useSearchHistory",
     "useSearchInsights",
+    "useSecureProfileUpdate",
     "useSecurityPushNotifications",
     "useSegmentCountTrend",
     "useSegmentLibraryStats",
@@ -19533,6 +19553,7 @@
     "transfer_team_conversation_department",
     "transfer_team_conversation_ownership",
     "unpin_message",
+    "update_own_profile",
     "update_talkx_template_with_snapshot",
     "user_has_permission",
     "warroom_agent_today",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c3505e8f1c8331f0732cc19822c745b6297c93f1",
+  "sha": "cf79ec1813ccaf3d0a857b4efd28b1fc130af035",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-19 01:56 UTC",
-  "files_total": 15400,
-  "code_files": 8861,
-  "code_lines": 1349367
+  "generated_at": "2026-12-19 02:31 UTC",
+  "files_total": 15403,
+  "code_files": 8864,
+  "code_lines": 1349791
  },
  "version": "1.3.2",
- "facts_hash": "cf5109d0ec71eb88",
+ "facts_hash": "9281cae8881769ee",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3201,
-   ".tsx": 2722,
-   ".ts": 2296,
+   ".tsx": 2724,
+   ".ts": 2297,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -88552,7 +88552,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2516,
+  "components_count": 2518,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -89097,6 +89097,10 @@
    {
     "name": "useReauthentication",
     "file": "src/hooks/auth/useReauthentication.ts"
+   },
+   {
+    "name": "useOwnProfile",
+    "file": "src/hooks/auth/useSecureProfile.ts"
    },
    {
     "name": "useSecureProfileUpdate",
@@ -92374,8 +92378,8 @@
   },
   {
    "module": "src/components",
-   "files": 2514,
-   "lines": 424131,
+   "files": 2516,
+   "lines": 424414,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -92723,8 +92727,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1207,
-   "lines": 191569,
+   "files": 1208,
+   "lines": 191710,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -96187,6 +96191,7 @@
      "src/hooks/analytics/useAIUsageDashboard.ts",
      "src/hooks/analytics/useGoalNotifications.ts",
      "src/hooks/analytics/useGoalsDashboard.ts",
+     "src/hooks/auth/useSecureProfile.ts",
      "src/hooks/business/useClientWallet.ts",
      "src/hooks/business/useCrisisRoomAlerts.ts",
      "src/hooks/business/useNPSSurveys.ts",
@@ -98035,6 +98040,7 @@
    "profiles": [
     "access_level",
     "avatar_url",
+    "birthday",
     "can_download",
     "created_at",
     "department",
@@ -103083,6 +103089,11 @@
     "rules": "max"
    },
    {
+    "file": "src/components/settings/ProfileSettings.tsx",
+    "field": "perfil-aniversario",
+    "rules": "type=date"
+   },
+   {
     "file": "src/components/settings/SoundCustomizationPanel.tsx",
     "field": "custom-sound-upload",
     "rules": "accept=audio/mp3,audio/wav,audio/ogg,audio/mpeg"
@@ -103858,6 +103869,11 @@
     "file": "src/hooks/auth/useReauthentication.ts",
     "name": "ReauthMotivo",
     "values": "senha_incorreta | conta_bloqueada | indisponivel | rede | codigo_necessario | codigo_incorreto"
+   },
+   {
+    "file": "src/hooks/auth/useSecureProfile.ts",
+    "name": "OWN_PROFILE_QUERY_KEY",
+    "values": "'profile'"
    },
    {
     "file": "src/hooks/business/useCSATDispatchStats.ts",
@@ -111280,6 +111296,10 @@
    {
     "file": "src/hooks/auth/useSecureProfile.ts",
     "msg": "Erro ao atualizar perfil: ${err.message}"
+   },
+   {
+    "file": "src/hooks/auth/useSecureProfile.ts",
+    "msg": "perfil não encontrado para este usuário"
    },
    {
     "file": "src/hooks/auth/useWebAuthn.ts",
@@ -200792,6 +200812,38 @@
     "name": "descreve envio fora do horário, limite de 24 h, exceção com atendente e pré-requisito do horário"
    },
    {
+    "file": "src/components/settings/__tests__/ProfileSettings.test.tsx",
+    "name": "ProfileSettings — Meu perfil"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileSettings.test.tsx",
+    "name": "preenche o formulário com o perfil atual"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileSettings.test.tsx",
+    "name": "salva pela RPC com os campos editados"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileSettings.test.tsx",
+    "name": "sem nenhuma alteração o botão fica desabilitado"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileSettings.test.tsx",
+    "name": "recusa nome em branco em vez de gravar vazio sobre um campo NOT NULL"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileSettings.test.tsx",
+    "name": "mostra estado de carregamento"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileSettings.test.tsx",
+    "name": "mostra erro quando o perfil não carrega"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileSettings.test.tsx",
+    "name": "enquanto salva, o botão não aceita um segundo clique"
+   },
+   {
     "file": "src/components/settings/__tests__/SLAConfigurationManager.test.tsx",
     "name": "SLAConfigurationManager"
    },
@@ -200957,7 +201009,7 @@
    },
    {
     "file": "src/components/settings/__tests__/SettingsView.test.tsx",
-    "name": "staff: percorrer os grupos expoe as 18 abas, sem aba orfa e sem duplicata"
+    "name": "staff: percorrer os grupos expoe as 19 abas, sem aba orfa e sem duplicata"
    },
    {
     "file": "src/components/settings/__tests__/SettingsView.test.tsx",
@@ -220998,6 +221050,34 @@
    {
     "file": "src/hooks/auth/__tests__/useAuthForm.tentativas.test.tsx",
     "name": "o texto nao revela o e-mail digitado (sem enumeracao)"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useSecureProfile.test.ts",
+    "name": "useOwnProfile"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useSecureProfile.test.ts",
+    "name": "lê o perfil do usuário logado"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useSecureProfile.test.ts",
+    "name": "sem sessão devolve null em vez de consultar a tabela"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useSecureProfile.test.ts",
+    "name": "useSecureProfileUpdate"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useSecureProfile.test.ts",
+    "name": "grava pela RPC e confirma"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useSecureProfile.test.ts",
+    "name": "RPC devolvendo false NÃO vira sucesso"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useSecureProfile.test.ts",
+    "name": "erro da RPC vira aviso, não sucesso"
    },
    {
     "file": "src/hooks/business/__tests__/useAbandonmentRate.test.tsx",
@@ -387242,6 +387322,19 @@
     ";\nimport { Textarea } from "
    ]
   },
+  "src/components/settings/ProfileSettings.tsx": {
+   "path": "src/components/settings/ProfileSettings.tsx",
+   "lines": 155,
+   "exports": [
+    "function ProfileSettings"
+   ],
+   "html_constraints": [
+    {
+     "field": "perfil-aniversario",
+     "rules": "type=date"
+    }
+   ]
+  },
   "src/components/settings/SLAConfigurationManager.tsx": {
    "path": "src/components/settings/SLAConfigurationManager.tsx",
    "lines": 150,
@@ -387281,7 +387374,7 @@
   },
   "src/components/settings/SettingsView.tsx": {
    "path": "src/components/settings/SettingsView.tsx",
-   "lines": 321,
+   "lines": 330,
    "exports": [
     "function SettingsView"
    ]
@@ -387878,6 +387971,21 @@
     "descreve envio fora do horário, limite de 24 h, exceção com atendente e pré-requisito do horário"
    ]
   },
+  "src/components/settings/__tests__/ProfileSettings.test.tsx": {
+   "path": "src/components/settings/__tests__/ProfileSettings.test.tsx",
+   "lines": 118,
+   "is_test": true,
+   "tests": [
+    "ProfileSettings — Meu perfil",
+    "preenche o formulário com o perfil atual",
+    "salva pela RPC com os campos editados",
+    "sem nenhuma alteração o botão fica desabilitado",
+    "recusa nome em branco em vez de gravar vazio sobre um campo NOT NULL",
+    "mostra estado de carregamento",
+    "mostra erro quando o perfil não carrega",
+    "enquanto salva, o botão não aceita um segundo clique"
+   ]
+  },
   "src/components/settings/__tests__/SLAConfigurationManager.test.tsx": {
    "path": "src/components/settings/__tests__/SLAConfigurationManager.test.tsx",
    "lines": 161,
@@ -387947,7 +388055,7 @@
   },
   "src/components/settings/__tests__/SettingsView.test.tsx": {
    "path": "src/components/settings/__tests__/SettingsView.test.tsx",
-   "lines": 257,
+   "lines": 258,
    "is_test": true,
    "tests": [
     "SettingsView — guard das abas staff-only (RBAC)",
@@ -387959,7 +388067,7 @@
     "abas têm min-h-[44px] no celular (max-sm) para toque acessível",
     "SettingsView — agrupamento em dois niveis",
     "staff: barra de categorias mostra os 6 grupos logicos",
-    "staff: percorrer os grupos expoe as 18 abas, sem aba orfa e sem duplicata",
+    "staff: percorrer os grupos expoe as 19 abas, sem aba orfa e sem duplicata",
     "staff: a seção de marcadores automáticos saiu do grupo de IA",
     "agente: so o grupo Aparência aparece e traz as 4 abas pessoais",
     "staff: clicar num grupo troca as abas do segundo nivel",
@@ -408113,17 +408221,47 @@
   },
   "src/hooks/auth/useSecureProfile.ts": {
    "path": "src/hooks/auth/useSecureProfile.ts",
-   "lines": 42,
+   "lines": 85,
    "exports": [
+    "const OWN_PROFILE_QUERY_KEY",
+    "interface OwnProfile",
+    "function useOwnProfile",
     "function useSecureProfileUpdate"
    ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "birthday",
+     "email",
+     "id",
+     "job_title",
+     "name",
+     "nickname",
+     "phone",
+     "signature",
+     "user_id"
+    ]
+   },
    "rpc": [
     "update_own_profile"
    ],
    "errors": [
-    "Erro ao atualizar perfil: ${err.message}"
+    "Erro ao atualizar perfil: ${err.message}",
+    "perfil não encontrado para este usuário"
+   ],
+   "enums": [
+    {
+     "name": "OWN_PROFILE_QUERY_KEY",
+     "values": "'profile'"
+    }
    ],
    "hooks": [
+    "useOwnProfile",
     "useSecureProfileUpdate"
    ]
   },
@@ -408333,6 +408471,20 @@
     "rate limit (attempts = 0) tambem nao vira contador de senha",
     "conta bloqueada continua com a mensagem de bloqueio, sem contador",
     "o texto nao revela o e-mail digitado (sem enumeracao)"
+   ]
+  },
+  "src/hooks/auth/__tests__/useSecureProfile.test.ts": {
+   "path": "src/hooks/auth/__tests__/useSecureProfile.test.ts",
+   "lines": 98,
+   "is_test": true,
+   "tests": [
+    "useOwnProfile",
+    "lê o perfil do usuário logado",
+    "sem sessão devolve null em vez de consultar a tabela",
+    "useSecureProfileUpdate",
+    "grava pela RPC e confirma",
+    "RPC devolvendo false NÃO vira sucesso",
+    "erro da RPC vira aviso, não sucesso"
    ]
   },
   "src/hooks/business/index.ts": {
@@ -486381,10 +486533,24 @@
   }
  },
  "git": {
-  "sha": "c3505e8f1c8331f0732cc19822c745b6297c93f1",
+  "sha": "cf79ec1813ccaf3d0a857b4efd28b1fc130af035",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "cf79ec18",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(settings): aba Meu perfil para o usuário editar os próprios dados (#4254)",
+    "files": [
+     "src/components/settings/ProfileSettings.tsx",
+     "src/components/settings/SettingsView.tsx",
+     "src/components/settings/__tests__/ProfileSettings.test.tsx",
+     "src/components/settings/__tests__/SettingsView.test.tsx",
+     "src/hooks/auth/__tests__/useSecureProfile.test.ts",
+     "src/hooks/auth/useSecureProfile.ts"
+    ]
+   },
    {
     "sha": "c3505e8f",
     "date": "2026-12-18",
@@ -486727,31 +486893,36 @@
      "src/components/contacts/FilterPresets.tsx",
      "src/components/contacts/__tests__/FilterPresets.test.tsx"
     ]
-   },
-   {
-    "sha": "57bb130b",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(design): dicas uniformes e legenda do ponto azul (Z03) (#3855)",
-    "files": [
-     "docs/pendencias/cor-da-etiqueta-derivada-hash-e27.md",
-     "docs/pendencias/dicas-uniformes-legenda-do-ponto-azul-nos-6-cont-z03.md",
-     "src/components/inbox/useGlobalSearchData.ts",
-     "src/components/layout/Sidebar.tsx",
-     "src/components/notifications/ScreenProtectionToggle.tsx",
-     "src/components/notifications/__tests__/ScreenProtectionToggle.dica.test.tsx",
-     "src/components/onboarding/__tests__/defaultTourSteps.alvos.test.tsx",
-     "src/lib/__tests__/tag-colors.test.ts",
-     "src/lib/tag-colors.ts",
-     "src/services/__tests__/inbox.service.test.ts",
-     "src/services/inbox.service.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
     2
+   ],
+   [
+    "src/components/settings/ProfileSettings.tsx",
+    1
+   ],
+   [
+    "src/components/settings/SettingsView.tsx",
+    1
+   ],
+   [
+    "src/components/settings/__tests__/ProfileSettings.test.tsx",
+    1
+   ],
+   [
+    "src/components/settings/__tests__/SettingsView.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/auth/__tests__/useSecureProfile.test.ts",
+    1
+   ],
+   [
+    "src/hooks/auth/useSecureProfile.ts",
+    1
    ],
    [
     "src/components/ui/__tests__/avatar.bucket-privado.test.tsx",
@@ -486803,30 +486974,6 @@
    ],
    [
     "supabase/deployment-manifest.json",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__tests__/ai-verificador-promessas.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/ai-verificador-promessas.ts",
-    1
-   ],
-   [
-    "supabase/functions/ai-suggest-reply/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/ai-suggest-reply/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql",
-    1
-   ],
-   [
-    ".impeccable/hook.cache.json",
     1
    ]
   ]

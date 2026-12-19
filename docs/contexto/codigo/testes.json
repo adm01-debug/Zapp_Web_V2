@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3139,
+ "total": 3141,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2831
+  "unit": 2833
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2363
+   "arquivos": 2365
   },
   {
    "padrao": "outro",
@@ -13343,6 +13343,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/components/settings/__tests__/ProfileSettings.test.tsx",
+   "tipo": "unit",
+   "linhas": 118,
+   "testa": [
+    "src/components/settings/ProfileSettings.tsx"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/components/settings/__tests__/ScheduleSettings.test.tsx",
    "tipo": "unit",
    "linhas": 322,
@@ -13354,7 +13363,7 @@
   {
    "arquivo": "src/components/settings/__tests__/SettingsView.test.tsx",
    "tipo": "unit",
-   "linhas": 257,
+   "linhas": 258,
    "testa": [
     "src/components/settings/SettingsView.tsx"
    ],
@@ -18615,6 +18624,15 @@
     "src/hooks/ui/use-toast.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/auth/__tests__/useSecureProfile.test.ts",
+   "tipo": "unit",
+   "linhas": 98,
+   "testa": [
+    "src/hooks/auth/useSecureProfile.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/business/__tests__/useAbandonmentRate.test.tsx",
@@ -29394,6 +29412,7 @@
   "src/components/settings/LanguageSelector.tsx": 1,
   "src/components/settings/MediaLibraryAdmin.tsx": 5,
   "src/components/settings/MessagesSettings.tsx": 1,
+  "src/components/settings/ProfileSettings.tsx": 1,
   "src/components/settings/SLAConfigurationManager.tsx": 1,
   "src/components/settings/SLARulesManager.tsx": 1,
   "src/components/settings/ScheduleSettings.tsx": 1,
@@ -29672,6 +29691,7 @@
   "src/hooks/auth/useAuthForm.ts": 4,
   "src/hooks/auth/useMFA.ts": 2,
   "src/hooks/auth/useReauthentication.ts": 4,
+  "src/hooks/auth/useSecureProfile.ts": 1,
   "src/hooks/auth/useWebAuthn.ts": 1,
   "src/hooks/business/useAbandonmentRate.ts": 1,
   "src/hooks/business/useBusinessHours.ts": 2,
@@ -30571,7 +30591,6 @@
    "src/hooks/assistant/useDailyBrief.ts",
    "src/hooks/assistant/useReminderOffer.ts",
    "src/hooks/auth/useBackupCodes.ts",
-   "src/hooks/auth/useSecureProfile.ts",
    "src/hooks/calls/useFotoDoContato.ts",
    "src/hooks/chat/useGroupsManager.ts",
    "src/hooks/communication/useMicrophoneGuard.ts",

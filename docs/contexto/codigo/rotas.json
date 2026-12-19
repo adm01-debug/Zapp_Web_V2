@@ -448,6 +448,7 @@
     "useOnlineCapacity",
     "useOperacaoMetricas",
     "useOptionalCallSession",
+    "useOwnProfile",
     "useOwnerId",
     "usePIIDetector",
     "usePainelLargo",
@@ -546,6 +547,7 @@
     "useSearchHistory",
     "useSearchInsights",
     "useSearchParams",
+    "useSecureProfileUpdate",
     "useSecurityPushNotifications",
     "useSegmentCountTrend",
     "useSegmentIndex",
@@ -1110,6 +1112,7 @@
     "useOnlineCapacity",
     "useOperacaoMetricas",
     "useOptionalCallSession",
+    "useOwnProfile",
     "usePIIDetector",
     "useParticipantStats",
     "usePasswordResetRequests",
@@ -1197,6 +1200,7 @@
     "useScheduledReports",
     "useSearchHistory",
     "useSearchInsights",
+    "useSecureProfileUpdate",
     "useSecurityPushNotifications",
     "useSegmentCountTrend",
     "useSegmentLibraryStats",
@@ -1662,6 +1666,7 @@
     "transfer_team_conversation_department",
     "transfer_team_conversation_ownership",
     "unpin_message",
+    "update_own_profile",
     "update_talkx_template_with_snapshot",
     "user_has_permission",
     "warroom_agent_today",
@@ -1814,7 +1819,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1823
+   "arquivos_puxados": 1825
   },
   {
    "protegida": false,
@@ -8696,6 +8701,7 @@
     "useNotificationSettings",
     "useOfflineCache",
     "useOnboarding",
+    "useOwnProfile",
     "usePersonalStickers",
     "usePublishIncomingAlertIdentity",
     "usePushNotifications",
@@ -8709,6 +8715,7 @@
     "useReducedMotion",
     "useRef",
     "useResolvedStorageUrl",
+    "useSecureProfileUpdate",
     "useState",
     "useSyncExternalStore",
     "useTeamAlertsPreference",
@@ -8752,6 +8759,7 @@
     "useNotificationSettings",
     "useOfflineCache",
     "useOnboarding",
+    "useOwnProfile",
     "usePersonalStickers",
     "usePublishIncomingAlertIdentity",
     "usePushNotifications",
@@ -8762,6 +8770,7 @@
     "useRealtimeStatus",
     "useReducedMotion",
     "useResolvedStorageUrl",
+    "useSecureProfileUpdate",
     "useTeamAlertsPreference",
     "useTheme",
     "useToast",
@@ -8810,6 +8819,7 @@
     "nps_metrics",
     "set_default_whatsapp_connection",
     "skill_based_assign",
+    "update_own_profile",
     "user_has_permission"
    ],
    "edges": [
@@ -8844,7 +8854,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 181
+   "arquivos_puxados": 183
   },
   {
    "id": "sla",
@@ -9949,6 +9959,7 @@
     "useOnlineCapacity",
     "useOperacaoMetricas",
     "useOptionalCallSession",
+    "useOwnProfile",
     "useOwnerId",
     "usePIIDetector",
     "usePainelLargo",
@@ -10044,6 +10055,7 @@
     "useSearchHistory",
     "useSearchInsights",
     "useSearchParams",
+    "useSecureProfileUpdate",
     "useSecurityPushNotifications",
     "useSegmentCountTrend",
     "useSegmentIndex",
@@ -10576,6 +10588,7 @@
     "useOnlineCapacity",
     "useOperacaoMetricas",
     "useOptionalCallSession",
+    "useOwnProfile",
     "usePIIDetector",
     "useParticipantStats",
     "usePasswordResetRequests",
@@ -10660,6 +10673,7 @@
     "useScheduledReports",
     "useSearchHistory",
     "useSearchInsights",
+    "useSecureProfileUpdate",
     "useSecurityPushNotifications",
     "useSegmentCountTrend",
     "useSegmentLibraryStats",
@@ -11107,6 +11121,7 @@
     "transfer_team_conversation_department",
     "transfer_team_conversation_ownership",
     "unpin_message",
+    "update_own_profile",
     "update_talkx_template_with_snapshot",
     "user_has_permission",
     "warroom_agent_today",
@@ -11255,7 +11270,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1722
+   "arquivos_puxados": 1724
   },
   {
    "id": "team-chat",

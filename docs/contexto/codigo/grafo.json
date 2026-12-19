@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2641,
- "arestas": 9221,
+ "nos": 2642,
+ "arestas": 9227,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 463
+   "importado_por": 464
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 228
+   "importado_por": 229
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 187
+   "importado_por": 188
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 119
+   "importado_por": 120
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
