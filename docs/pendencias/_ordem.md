@@ -877,8 +877,8 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 862. [F61](<rascunho-com-colar-imagem-f61.md>) — Rascunho com colar imagem · **P3** · PARCIAL
 863. [F85](<digitandoa-f85.md>) — "Digitando…" · **P3** · ENTREGUE (06/12/2026) — aviso no painel do Team Chat
 864. [TC-78](<digitandoa-tc78.md>) — "Digitando…" · **P3** · ENTREGUE (06/12/2026) — aviso no painel do Team Chat
-865. [F88](<realtime-robusto-f88.md>) — Realtime robusto · **P3** · PARCIAL
-866. [TC-81](<realtime-robusto-tc81.md>) — Realtime robusto · **P3** · PARCIAL
+865. [F88](<realtime-robusto-f88.md>) — Realtime robusto · **P3** · IMPLEMENTADO (14/12/2026)
+866. [TC-81](<realtime-robusto-tc81.md>) — Realtime robusto · **P3** · IMPLEMENTADO (14/12/2026)
 867. [SL-084](<testes-do-ma-dulo-sl084.md>) — Testes do módulo · **P3** · PARCIAL
 868. [PLANO](<total-plano-04.md>) — Total · **P3** · PARCIAL
 869. [C100-94](<sea-a-o-contatos-no-claude-md-c10094.md>) — Seção "Contatos" no CLAUDE.md · **P3** · PARCIAL
