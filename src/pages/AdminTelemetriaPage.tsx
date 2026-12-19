@@ -15,6 +15,7 @@ import { AudioRepairPanel } from "./admin-telemetria/AudioRepairPanel";
 import { OperationsMetricsPanel } from "./admin-telemetria/OperationsMetricsPanel";
 import { SystemHealthPanel } from "./admin-telemetria/SystemHealthPanel";
 import { AiJobsPanel } from "./admin-telemetria/AiJobsPanel";
+import { SearchboxUsagePanel } from "./admin-telemetria/SearchboxUsagePanel";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -123,6 +124,7 @@ export default function AdminTelemetriaPage() {
           <TabsTrigger value="operacao">Operação</TabsTrigger>
           <TabsTrigger value="saude">Saúde do sistema</TabsTrigger>
           <TabsTrigger value="fila-ia">Fila de IA</TabsTrigger>
+          <TabsTrigger value="search-box">Search Box</TabsTrigger>
         </TabsList>
 
         <TabsContent value="consultas" className="space-y-6 mt-4">
@@ -229,6 +231,10 @@ export default function AdminTelemetriaPage() {
 
         <TabsContent value="fila-ia" className="space-y-6 mt-4">
           <AiJobsPanel />
+        </TabsContent>
+
+        <TabsContent value="search-box" className="space-y-6 mt-4">
+          <SearchboxUsagePanel />
         </TabsContent>
       </Tabs>
     </div>
