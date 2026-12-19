@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b11c80549760064154b9f7b0a04ba38a0497c9c0",
+  "commit": "c3505e8f1c8331f0732cc19822c745b6297c93f1",
   "branch": "main",
-  "data_commit": "2026-12-19T00:58:58Z",
+  "data_commit": "2026-12-19T01:55:06Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c3505e8f",
+    "data": "2026-12-19",
+    "assunto": "fix(avatar): assina foto do bucket privado avatars (3.929 contatos sem foto) (#4252)"
+   },
    {
     "sha": "b11c8054",
     "data": "2026-12-19",
@@ -126,14 +131,9 @@
     "sha": "9d419690",
     "data": "2026-12-18",
     "assunto": "chore(docs): fecha X050, X052, X053, X054 e X082 (já entregues) (#3863)"
-   },
-   {
-    "sha": "a07403f7",
-    "data": "2026-12-18",
-    "assunto": "fix(talkx): catálogo de variáveis inclui {{telefone}} e {{data}} (X087) (#3862)"
    }
   ],
-  "arquivos_mudados_7d": 840,
+  "arquivos_mudados_7d": 843,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 529
+    "mudancas": 527
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15550,
-  "arquivos_codigo": 5686,
-  "linhas_codigo": 1043235,
+  "arquivos_total": 15551,
+  "arquivos_codigo": 5687,
+  "linhas_codigo": 1043362,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 276,
   "migrations": 1290,
   "cron_jobs": 56,
-  "testes": 3138,
+  "testes": 3139,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4034
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2513,
-   "linhas": 424005
+   "arquivos": 2514,
+   "linhas": 424131
   },
   "src/config": {
    "arquivos": 3,
@@ -800,7 +800,7 @@
   },
   "src/lib": {
    "arquivos": 339,
-   "linhas": 43731
+   "linhas": 43732
   },
   "src/main.tsx": {
    "arquivos": 1,

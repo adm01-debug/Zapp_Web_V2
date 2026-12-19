@@ -3293,6 +3293,7 @@
     "useEffect",
     "useLayoutContext",
     "useLocation",
+    "useMemo",
     "useMessageUpdateBatcher",
     "useNavigate",
     "useNotificationLeader",
@@ -3308,6 +3309,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useRef",
+    "useResolvedStorageUrl",
     "useState",
     "useSyncExternalStore",
     "useTeamAlertsPreference",
@@ -3326,6 +3328,7 @@
     "useRealtimeNotifications",
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
+    "useResolvedStorageUrl",
     "useTeamAlertsPreference",
     "useToast"
    ],
@@ -3357,7 +3360,7 @@
     "presentation",
     "status"
    ],
-   "arquivos_puxados": 82
+   "arquivos_puxados": 84
   },
   {
    "protegida": true,
@@ -3537,6 +3540,7 @@
     "useRealtimeStatus",
     "useReducedMotion",
     "useRef",
+    "useResolvedStorageUrl",
     "useSLAConfigurations",
     "useSLAHistory",
     "useSLAMetrics",
@@ -3578,6 +3582,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReducedMotion",
+    "useResolvedStorageUrl",
     "useSLAConfigurations",
     "useSLAHistory",
     "useSLAMetrics",
@@ -3645,7 +3650,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 143
+   "arquivos_puxados": 145
   },
   {
    "protegida": true,
@@ -3697,6 +3702,7 @@
     "useRealtimeStatus",
     "useReducedMotion",
     "useRef",
+    "useResolvedStorageUrl",
     "useRunSlaViolationCheck",
     "useSLAHistory",
     "useSidebarCollapse",
@@ -3736,6 +3742,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReducedMotion",
+    "useResolvedStorageUrl",
     "useRunSlaViolationCheck",
     "useSLAHistory",
     "useSidebarCollapse",
@@ -3802,7 +3809,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 129
+   "arquivos_puxados": 131
   },
   {
    "protegida": false,
@@ -4220,6 +4227,7 @@
     "useRealtimeStatus",
     "useReducedMotion",
     "useRef",
+    "useResolvedStorageUrl",
     "useRetencaoLgpd",
     "useState",
     "useSyncExternalStore",
@@ -4253,6 +4261,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReducedMotion",
+    "useResolvedStorageUrl",
     "useRetencaoLgpd",
     "useTarefasAgendadas",
     "useTeamAlertsPreference",
@@ -4310,7 +4319,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 107
   },
   {
    "id": "agents",
@@ -4347,6 +4356,7 @@
     "useRealtimeStatus",
     "useReducedMotion",
     "useRef",
+    "useResolvedStorageUrl",
     "useState",
     "useSyncExternalStore",
     "useTeamAlertsPreference",
@@ -4373,6 +4383,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReducedMotion",
+    "useResolvedStorageUrl",
     "useTeamAlertsPreference",
     "useTeamProfiles",
     "useToast",
@@ -4417,7 +4428,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 90
+   "arquivos_puxados": 92
   },
   {
    "id": "ai-usage",
@@ -4600,6 +4611,7 @@
     "useReducedMotion",
     "useReducer",
     "useRef",
+    "useResolvedStorageUrl",
     "useSegmentLibraryStats",
     "useSegmentOverlap",
     "useSendToContact",
@@ -4638,6 +4650,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReducedMotion",
+    "useResolvedStorageUrl",
     "useSegmentLibraryStats",
     "useSegmentOverlap",
     "useSendToContact",
@@ -4687,7 +4700,7 @@
     "radiogroup",
     "status"
    ],
-   "arquivos_puxados": 139
+   "arquivos_puxados": 141
   },
   {
    "id": "chatbot",
@@ -4977,6 +4990,7 @@
     "useReducer",
     "useRef",
     "useResolvedMergeContacts",
+    "useResolvedStorageUrl",
     "useSegmentLibraryStats",
     "useSegmentOverlap",
     "useSendToContact",
@@ -5057,6 +5071,7 @@
     "useRealtimeStatus",
     "useReducedMotion",
     "useResolvedMergeContacts",
+    "useResolvedStorageUrl",
     "useSegmentLibraryStats",
     "useSegmentOverlap",
     "useSendToContact",
@@ -5157,7 +5172,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 264
+   "arquivos_puxados": 266
   },
   {
    "id": "copilot-retention",
@@ -5409,6 +5424,7 @@
     "useRecentSentimentAlerts",
     "useReducedMotion",
     "useRef",
+    "useResolvedStorageUrl",
     "useRovingTabindex",
     "useSLAConfigurations",
     "useSLAHistory",
@@ -5481,6 +5497,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useReducedMotion",
+    "useResolvedStorageUrl",
     "useRovingTabindex",
     "useSLAConfigurations",
     "useSLAHistory",
@@ -5574,7 +5591,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 226
+   "arquivos_puxados": 228
   },
   {
    "id": "diagnostics",
@@ -5674,6 +5691,7 @@
     "useRealtimeStatus",
     "useReducedMotion",
     "useRef",
+    "useResolvedStorageUrl",
     "useState",
     "useSyncExternalStore",
     "useTeamAlertsPreference",
@@ -5706,6 +5724,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReducedMotion",
+    "useResolvedStorageUrl",
     "useTeamAlertsPreference",
     "useToast",
     "useUserRole"
@@ -5764,7 +5783,7 @@
     "supervisor",
     "toolbar"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 114
   },
   {
    "id": "evolution-monitor",
@@ -5918,6 +5937,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useRef",
+    "useResolvedStorageUrl",
     "useState",
     "useSyncExternalStore",
     "useTeamAlertsPreference",
@@ -5938,6 +5958,7 @@
     "useRealtimeNotifications",
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
+    "useResolvedStorageUrl",
     "useTeamAlertsPreference",
     "useToast"
    ],
@@ -5974,7 +5995,7 @@
     "status",
     "toolbar"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 83
   },
   {
    "id": "gmail-webhook",
@@ -6042,10 +6063,12 @@
     "useIsUnsupported",
     "useLayoutContext",
     "useLocation",
+    "useMemo",
     "useMotionGate",
     "useNavigate",
     "useReducedMotion",
     "useRef",
+    "useResolvedStorageUrl",
     "useState",
     "useSyncExternalStore",
     "useToast"
@@ -6062,6 +6085,7 @@
     "useIsUnsupported",
     "useLayoutContext",
     "useReducedMotion",
+    "useResolvedStorageUrl",
     "useToast"
    ],
    "tabelas": [
@@ -6082,7 +6106,7 @@
     "note",
     "presentation"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 47
   },
   {
    "id": "inbox",
@@ -8198,6 +8222,7 @@
     "useInboxWaitSummary",
     "useLayoutContext",
     "useLocation",
+    "useMemo",
     "useNavigate",
     "useQueueGoalMetrics",
     "useQueueGoals",
@@ -8206,6 +8231,7 @@
     "useRealtimeStatus",
     "useReducedMotion",
     "useRef",
+    "useResolvedStorageUrl",
     "useState",
     "useSupabaseRealtime",
     "useSyncExternalStore",
@@ -8220,6 +8246,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReducedMotion",
+    "useResolvedStorageUrl",
     "useSupabaseRealtime",
     "useToast"
    ],
@@ -8242,7 +8269,7 @@
     "presentation",
     "status"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 53
   },
   {
    "id": "reports",
@@ -8592,11 +8619,14 @@
     "useCallback",
     "useEffect",
     "useMemo",
+    "useRef",
+    "useResolvedStorageUrl",
     "useSentimentData",
     "useSentimentSummary",
     "useState"
    ],
    "hooks_locais": [
+    "useResolvedStorageUrl",
     "useSentimentData",
     "useSentimentSummary"
    ],
@@ -8616,7 +8646,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 28
   },
   {
    "id": "settings",
@@ -8830,6 +8860,8 @@
     "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useRef",
+    "useResolvedStorageUrl",
     "useSLAConfigurations",
     "useSLAHistory",
     "useSLAMetrics",
@@ -8840,6 +8872,7 @@
     "useWatch"
    ],
    "hooks_locais": [
+    "useResolvedStorageUrl",
     "useSLAConfigurations",
     "useSLAHistory",
     "useSLAMetrics",
@@ -8867,7 +8900,7 @@
     "listitem",
     "status"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 50
   },
   {
    "id": "supervisao",
@@ -8921,6 +8954,7 @@
     "useReducedMotion",
     "useRef",
     "useRequestHelp",
+    "useResolvedStorageUrl",
     "useSendMetrics",
     "useState",
     "useSubmitObjectionSuggestion",
@@ -8967,6 +9001,7 @@
     "useRealtimeStatus",
     "useReducedMotion",
     "useRequestHelp",
+    "useResolvedStorageUrl",
     "useSendMetrics",
     "useSubmitObjectionSuggestion",
     "useSupabaseRealtime",
@@ -9036,7 +9071,7 @@
     "system",
     "user"
    ],
-   "arquivos_puxados": 133
+   "arquivos_puxados": 135
   },
   {
    "id": "talkx",

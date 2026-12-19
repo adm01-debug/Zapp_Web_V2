@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b11c80549760064154b9f7b0a04ba38a0497c9c0",
+  "sha": "c3505e8f1c8331f0732cc19822c745b6297c93f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-19 01:00 UTC",
-  "files_total": 15399,
-  "code_files": 8860,
-  "code_lines": 1349240
+  "generated_at": "2026-12-19 01:56 UTC",
+  "files_total": 15400,
+  "code_files": 8861,
+  "code_lines": 1349367
  },
  "version": "1.3.2",
- "facts_hash": "d23de6a8fdd780b2",
+ "facts_hash": "cf5109d0ec71eb88",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3201,
-   ".tsx": 2721,
+   ".tsx": 2722,
    ".ts": 2296,
    ".mjs": 515,
    ".py": 125,
@@ -84912,7 +84912,7 @@
     "rpc_transitive": [
      "get_inbox_contact_summaries"
     ],
-    "deps_count": 67
+    "deps_count": 69
    },
    {
     "path": "/queues/comparison",
@@ -84979,7 +84979,7 @@
      "sla_first_response_metrics",
      "user_has_permission"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "/sla/history",
@@ -85016,7 +85016,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "/verify-email",
@@ -88552,7 +88552,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2515,
+  "components_count": 2516,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -92374,8 +92374,8 @@
   },
   {
    "module": "src/components",
-   "files": 2513,
-   "lines": 424005,
+   "files": 2514,
+   "lines": 424131,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -93080,7 +93080,7 @@
   {
    "module": "src/lib",
    "files": 339,
-   "lines": 43731,
+   "lines": 43732,
    "tables": [
     "contacts",
     "conversation_tasks",
@@ -104952,7 +104952,7 @@
    {
     "file": "src/lib/storage_object_reference.ts",
     "name": "PRIVATE_MEDIA_BUCKETS",
-    "values": "'audio-messages', 'team-chat-files', 'whatsapp-media',"
+    "values": "'audio-messages', 'avatars', 'team-chat-files', 'whatsapp-media',"
    },
    {
     "file": "src/lib/supervisorPriority.ts",
@@ -211838,6 +211838,30 @@
    {
     "file": "src/components/ui/__tests__/alvos-toque-44px.test.tsx",
     "name": "a classe não recebe 44px fora do media query (o desktop não muda)"
+   },
+   {
+    "file": "src/components/ui/__tests__/avatar.bucket-privado.test.tsx",
+    "name": "AvatarImage — bucket avatars privado"
+   },
+   {
+    "file": "src/components/ui/__tests__/avatar.bucket-privado.test.tsx",
+    "name": "troca o locator público do bucket avatars por uma URL assinada"
+   },
+   {
+    "file": "src/components/ui/__tests__/avatar.bucket-privado.test.tsx",
+    "name": "assina mesmo com o cache-buster ?v= que a rotina de refresh grava"
+   },
+   {
+    "file": "src/components/ui/__tests__/avatar.bucket-privado.test.tsx",
+    "name": "não pede assinatura para URL que não é do Storage"
+   },
+   {
+    "file": "src/components/ui/__tests__/avatar.bucket-privado.test.tsx",
+    "name": "não pede assinatura quando não há foto"
+   },
+   {
+    "file": "src/components/ui/__tests__/avatar.bucket-privado.test.tsx",
+    "name": "usa a URL já assinada como semente, sem assinar de novo na primeira pintura"
    },
    {
     "file": "src/components/ui/__tests__/button.test.tsx",
@@ -399813,7 +399837,7 @@
   },
   "src/components/ui/avatar.tsx": {
    "path": "src/components/ui/avatar.tsx",
-   "lines": 202,
+   "lines": 226,
    "status_values": [
     {
      "field": "status",
@@ -400509,6 +400533,19 @@
     "alvo de toque 44px — a regra só existe em ponteiro grosso, e só mexe no ::after",
     "a regra coarse dá ao ::after 44x44 (área de toque, sem tocar no desenho)",
     "a classe não recebe 44px fora do media query (o desktop não muda)"
+   ]
+  },
+  "src/components/ui/__tests__/avatar.bucket-privado.test.tsx": {
+   "path": "src/components/ui/__tests__/avatar.bucket-privado.test.tsx",
+   "lines": 102,
+   "is_test": true,
+   "tests": [
+    "AvatarImage — bucket avatars privado",
+    "troca o locator público do bucket avatars por uma URL assinada",
+    "assina mesmo com o cache-buster ?v= que a rotina de refresh grava",
+    "não pede assinatura para URL que não é do Storage",
+    "não pede assinatura quando não há foto",
+    "usa a URL já assinada como semente, sem assinar de novo na primeira pintura"
    ]
   },
   "src/components/ui/__tests__/button.test.tsx": {
@@ -439037,7 +439074,7 @@
   },
   "src/lib/storage_object_reference.ts": {
    "path": "src/lib/storage_object_reference.ts",
-   "lines": 107,
+   "lines": 108,
    "exports": [
     "interface StorageObjectReference",
     "const PRIVATE_MEDIA_BUCKETS",
@@ -439047,7 +439084,7 @@
    "enums": [
     {
      "name": "PRIVATE_MEDIA_BUCKETS",
-     "values": "'audio-messages', 'team-chat-files', 'whatsapp-media',"
+     "values": "'audio-messages', 'avatars', 'team-chat-files', 'whatsapp-media',"
     }
    ],
    "rule_comments": [
@@ -486344,10 +486381,21 @@
   }
  },
  "git": {
-  "sha": "b11c80549760064154b9f7b0a04ba38a0497c9c0",
+  "sha": "c3505e8f1c8331f0732cc19822c745b6297c93f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c3505e8f",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(avatar): assina foto do bucket privado avatars (3.929 contatos sem foto) (#4252)",
+    "files": [
+     "src/components/ui/__tests__/avatar.bucket-privado.test.tsx",
+     "src/components/ui/avatar.tsx",
+     "src/lib/storage_object_reference.ts"
+    ]
+   },
    {
     "sha": "b11c8054",
     "date": "2026-12-18",
@@ -486698,24 +486746,24 @@
      "src/services/__tests__/inbox.service.test.ts",
      "src/services/inbox.service.ts"
     ]
-   },
-   {
-    "sha": "a0e99854",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "docs(ledger): registra aplicação em produção das 7 migrations do drift (#3839)",
-    "files": [
-     "docs/pendencias/cidade-uf-origem-preenchidas-em-contacts-x056.md",
-     "docs/pendencias/escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md",
-     "docs/pendencias/estados-contados-unificados-dash025.md",
-     "docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
     2
+   ],
+   [
+    "src/components/ui/__tests__/avatar.bucket-privado.test.tsx",
+    1
+   ],
+   [
+    "src/components/ui/avatar.tsx",
+    1
+   ],
+   [
+    "src/lib/storage_object_reference.ts",
+    1
    ],
    [
     "src/components/inbox/tabs/__tests__/SalesViewTab.test.tsx",
@@ -486779,18 +486827,6 @@
    ],
    [
     ".impeccable/hook.cache.json",
-    1
-   ],
-   [
-    "docs/talkx/ESTADOS.md",
-    1
-   ],
-   [
-    "src/components/talkx/TalkXSuppression.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
     1
    ]
   ]

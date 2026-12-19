@@ -14417,9 +14417,11 @@
     "StatusIndicator"
    ],
    "export_default": null,
-   "linhas": 202,
+   "linhas": 226,
    "dominio": "components/ui",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useResolvedStorageUrl"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 58,

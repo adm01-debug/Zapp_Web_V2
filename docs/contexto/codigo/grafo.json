@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2641,
- "arestas": 9220,
+ "arestas": 9221,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -90,7 +90,7 @@
   },
   {
    "arquivo": "src/components/ui/avatar.tsx",
-   "importado_por": 59
+   "importado_por": 60
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
@@ -541,7 +541,7 @@
   },
   {
    "modulo": "components/ui",
-   "depende_de": 7,
+   "depende_de": 8,
    "importado_por": 67
   },
   {
