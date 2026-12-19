@@ -6,7 +6,7 @@ interface ContactsTitleBarProps {
   onAddContact: () => void;
   onOpenCRM: () => void;
   crmIntegrationEnabled: boolean;
-  /** CT-086 — abre a lixeira (restaurar/apagar de vez). */
+  /** CT-086: só é passado a admin/supervisor — sem ele o botão não existe. */
   onOpenTrash?: () => void;
 }
 
@@ -53,17 +53,6 @@ export function ContactsTitleBar({
           </span>
         </span>
 
-        {onOpenTrash && (
-          <Button
-            variant="outline"
-            onClick={onOpenTrash}
-            className="h-10 rounded-lg text-sm font-medium gap-2 bg-[hsl(var(--contacts-raised))] border-[hsl(var(--contacts-line))]"
-          >
-            <Trash2 className="w-[18px] h-[18px]" aria-hidden="true" />
-            Lixeira
-          </Button>
-        )}
-
         <Button
           onClick={onAddContact}
           className="h-10 rounded-lg text-sm font-medium gap-2 bg-primary text-primary-foreground hover:bg-primary/90"
@@ -71,6 +60,17 @@ export function ContactsTitleBar({
           <UserPlus className="w-[18px] h-[18px]" />
           Novo contato
         </Button>
+
+        {onOpenTrash && (
+          <Button
+            onClick={onOpenTrash}
+            title="Contatos excluídos nos últimos 30 dias"
+            className="h-10 rounded-lg text-sm font-medium gap-2 bg-transparent border border-[hsl(var(--contacts-line))] text-foreground hover:bg-[hsl(var(--contacts-raised))]"
+          >
+            <Trash2 className="w-[18px] h-[18px]" aria-hidden="true" />
+            Lixeira
+          </Button>
+        )}
 
         {crmIntegrationEnabled && (
           <Button
