@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cf79ec1813ccaf3d0a857b4efd28b1fc130af035",
+  "commit": "034f192d46573e40590eedc5f5ed2ac428b0782c",
   "branch": "main",
-  "data_commit": "2026-12-19T02:30:08Z",
+  "data_commit": "2026-12-19T02:52:38Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "034f192d",
+    "data": "2026-12-19",
+    "assunto": "fix(automations): badge deixa de negar o motor de execução que já existe (#4255)"
+   },
    {
     "sha": "cf79ec18",
     "data": "2026-12-19",
@@ -126,14 +131,9 @@
     "sha": "9166480c",
     "data": "2026-12-18",
     "assunto": "chore(pendencias): reverifica os 8 PARCIAL P2 restantes contra a main (#3868)"
-   },
-   {
-    "sha": "4bfe8fd0",
-    "data": "2026-12-18",
-    "assunto": "feat(inbox): abre a conversa por telefone via deep link dos outros sistemas (#3835)"
    }
   ],
-  "arquivos_mudados_7d": 847,
+  "arquivos_mudados_7d": 849,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15554,
   "arquivos_codigo": 5690,
-  "linhas_codigo": 1043786,
+  "linhas_codigo": 1043814,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2516,
-   "linhas": 424414
+   "linhas": 424442
   },
   "src/config": {
    "arquivos": 3,

@@ -4214,12 +4214,12 @@
   {
    "arquivo": "src/components/automations/__tests__/AutomationCard.honestidadeStatus.test.tsx",
    "tipo": "unit",
-   "linhas": 82,
+   "linhas": 104,
    "testa": [
     "src/components/automations/AutomationCard.tsx",
     "src/components/automations/useAutomations.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/automations/__tests__/AutomationEditorDialog.test.tsx",

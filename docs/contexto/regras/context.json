@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cf79ec1813ccaf3d0a857b4efd28b1fc130af035",
+  "sha": "034f192d46573e40590eedc5f5ed2ac428b0782c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-19 02:31 UTC",
+  "generated_at": "2026-12-19 02:54 UTC",
   "files_total": 15403,
   "code_files": 8864,
-  "code_lines": 1349791
+  "code_lines": 1349819
  },
  "version": "1.3.2",
- "facts_hash": "9281cae8881769ee",
+ "facts_hash": "e908ccea89f34180",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -92379,7 +92379,7 @@
   {
    "module": "src/components",
    "files": 2516,
-   "lines": 424414,
+   "lines": 424442,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -169581,19 +169581,23 @@
    },
    {
     "file": "src/components/automations/__tests__/AutomationCard.honestidadeStatus.test.tsx",
-    "name": "AutomationCard — honestidade do status (sem motor de execução real)"
+    "name": "AutomationCard — status reflete o motor real (L-05)"
    },
    {
     "file": "src/components/automations/__tests__/AutomationCard.honestidadeStatus.test.tsx",
-    "name": "automação com is_active=true NÃO afirma "
+    "name": "automação com is_active=true é "
    },
    {
     "file": "src/components/automations/__tests__/AutomationCard.honestidadeStatus.test.tsx",
-    "name": "automação com is_active=false NÃO afirma "
+    "name": "automação com is_active=false é "
    },
    {
     "file": "src/components/automations/__tests__/AutomationCard.honestidadeStatus.test.tsx",
-    "name": "o badge explica, no title, que a execução automática ainda não está disponível"
+    "name": "o title da automação ligada avisa que ela dispara sozinha"
+   },
+   {
+    "file": "src/components/automations/__tests__/AutomationCard.honestidadeStatus.test.tsx",
+    "name": "o title da automação pausada diz que nenhum gatilho a dispara"
    },
    {
     "file": "src/components/automations/__tests__/AutomationEditorDialog.test.tsx",
@@ -354423,7 +354427,7 @@
   },
   "src/components/automations/AutomationCard.tsx": {
    "path": "src/components/automations/AutomationCard.tsx",
-   "lines": 89,
+   "lines": 95,
    "exports": [
     "function AutomationCard"
    ]
@@ -354574,17 +354578,17 @@
   },
   "src/components/automations/__tests__/AutomationCard.honestidadeStatus.test.tsx": {
    "path": "src/components/automations/__tests__/AutomationCard.honestidadeStatus.test.tsx",
-   "lines": 82,
+   "lines": 104,
    "is_test": true,
    "rule_comments": [
-    "O card não pode afirmar \"Ativo\" — isso leva o usuário a crer que a",
-    "automação está rodando. O rótulo precisa deixar claro que é apenas uma"
+    "A frase do período sem motor não pode voltar: hoje ela mente."
    ],
    "tests": [
-    "AutomationCard — honestidade do status (sem motor de execução real)",
-    "automação com is_active=true NÃO afirma ",
-    "automação com is_active=false NÃO afirma ",
-    "o badge explica, no title, que a execução automática ainda não está disponível"
+    "AutomationCard — status reflete o motor real (L-05)",
+    "automação com is_active=true é ",
+    "automação com is_active=false é ",
+    "o title da automação ligada avisa que ela dispara sozinha",
+    "o title da automação pausada diz que nenhum gatilho a dispara"
    ]
   },
   "src/components/automations/__tests__/AutomationEditorDialog.test.tsx": {
@@ -486533,10 +486537,20 @@
   }
  },
  "git": {
-  "sha": "cf79ec1813ccaf3d0a857b4efd28b1fc130af035",
+  "sha": "034f192d46573e40590eedc5f5ed2ac428b0782c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "034f192d",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(automations): badge deixa de negar o motor de execução que já existe (#4255)",
+    "files": [
+     "src/components/automations/AutomationCard.tsx",
+     "src/components/automations/__tests__/AutomationCard.honestidadeStatus.test.tsx"
+    ]
+   },
    {
     "sha": "cf79ec18",
     "date": "2026-12-18",
@@ -486882,23 +486896,20 @@
     "files": [
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "e2dcb67a",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(contatos): renomear, atualizar e padrão nos filtros salvos (CT-018) (#3859)",
-    "files": [
-     "docs/pendencias/filtros-salvos-renomear-atualizar-padra-o-ct018.md",
-     "src/components/contacts/FilterPresets.tsx",
-     "src/components/contacts/__tests__/FilterPresets.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
     2
+   ],
+   [
+    "src/components/automations/AutomationCard.tsx",
+    1
+   ],
+   [
+    "src/components/automations/__tests__/AutomationCard.honestidadeStatus.test.tsx",
+    1
    ],
    [
     "src/components/settings/ProfileSettings.tsx",
@@ -486966,14 +486977,6 @@
    ],
    [
     "src/components/inbox/AISuggestions.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/__tests__/AISuggestions.ia074.test.tsx",
-    1
-   ],
-   [
-    "supabase/deployment-manifest.json",
     1
    ]
   ]

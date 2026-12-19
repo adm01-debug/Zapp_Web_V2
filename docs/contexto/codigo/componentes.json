@@ -1053,7 +1053,7 @@
     "AutomationCard"
    ],
    "export_default": null,
-   "linhas": 89,
+   "linhas": 95,
    "dominio": "components/automations",
    "hooks_locais": [
     "useReducedMotion"
