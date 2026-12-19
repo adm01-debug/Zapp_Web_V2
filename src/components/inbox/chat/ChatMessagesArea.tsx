@@ -18,6 +18,7 @@ import { agrupaComJanela } from './groupWindow';
 import { formatDateSeparator } from './messageUtils';
 import { MessageBubble } from './MessageBubble';
 import { ReactionsBatchProvider } from '@/hooks/reactions/useBatchReactions';
+import { useChatKeyboardNavigation } from '@/hooks/chat/useChatKeyboardNavigation';
 
 interface ChatMessagesAreaProps {
   messages: Message[];
@@ -322,6 +323,34 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
     },
   }), [messages, virtualizer, acenderSeloEnviada]);
 
+  // C-16: navegação por teclado nas mensagens (↑/↓, j/k, Home/End, `r` responde).
+  // O hook existia pronto e testado, mas sem destaque na lista — `r` responderia a
+  // uma mensagem que o atendente não vê. Aqui o índice selecionado vira destaque
+  // na bolha e a lista acompanha a seleção.
+  const { selectedMessageIndex, isNavigating } = useChatKeyboardNavigation({
+    messagesCount: messages.length,
+    onReplyToMessage: useCallback(
+      (index: number) => {
+        const alvo = messagesRef.current[index];
+        if (alvo) onReply(alvo);
+      },
+      [onReply],
+    ),
+  });
+
+  const idMensagemDestacada =
+    isNavigating && selectedMessageIndex !== null
+      ? messages[selectedMessageIndex]?.id ?? null
+      : null;
+
+  useEffect(() => {
+    if (!idMensagemDestacada) return;
+    const index = messages.findIndex(m => m.id === idMensagemDestacada);
+    if (index === -1) return;
+    isProgrammaticScrollRef.current = true;
+    virtualizer.scrollToIndex(index, { align: 'center' });
+  }, [idMensagemDestacada, messages, virtualizer]);
+
   // conversationId é o id do contato: estável por toda a vida da conversa e
   // presente mesmo sem telefone. contactJid vem depois só por compatibilidade;
   // messages[0]?.id é último recurso porque muda em prepend e causa churn.
@@ -450,6 +479,7 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
                 highlightedMessageIds={highlightedMessageIds}
                 activeHighlightId={activeHighlightId}
                 searchQuery={searchQuery}
+                keyboardSelected={idMensagemDestacada === message.id}
                 onSpeak={onSpeak}
                 onStop={onStop}
                 onReply={onReply}
