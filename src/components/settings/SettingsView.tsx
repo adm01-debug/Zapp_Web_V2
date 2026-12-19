@@ -31,6 +31,7 @@ import { AutomationSettings } from '@/components/settings/AutomationSettings';
 import { AppearanceSettings } from '@/components/settings/AppearanceSettings';
 import { DevicesPanel } from '@/components/security/DevicesPanel';
 import { EmailSignaturesSettings } from '@/components/settings/EmailSignaturesSettings';
+import { ProfileSettings } from '@/components/settings/ProfileSettings';
 import { PageTemplate } from '@/components/layout/PageTemplate';
 import { useUserSettings } from '@/hooks/system/useUserSettings';
 import { useOnboarding } from '@/hooks/ui/useOnboarding';
@@ -62,6 +63,10 @@ const TABS_META: Record<string, { label: string; icon: LucideIcon; staffOnly: bo
   // dentro da view `security`, que e STAFF_ROLES: quem e agente nao alcancava a
   // propria lista de logins nem o botao de encerrar. Aqui a aba e pessoal.
   devices: { label: 'Dispositivos', icon: ShieldCheck, staffOnly: false },
+  // Dados do proprio usuario (nome, telefone, aniversario, assinatura) pela RPC
+  // `update_own_profile`: antes so um admin conseguia corrigir, pela tela de
+  // Administracao. Pessoal, entao todo papel autenticado.
+  profile: { label: 'Meu perfil', icon: UserRound, staffOnly: false },
   // Assinatura e dado pessoal (RLS por dono em email_signatures): todo papel autenticado.
   'email-signatures': { label: 'Assinatura de e-mail', icon: Mail, staffOnly: false },
 };
@@ -78,7 +83,7 @@ const TAB_GROUPS: { id: string; label: string; icon: LucideIcon; tabs: string[] 
   { id: 'qualidade', label: 'Qualidade', icon: MessageSquareHeart, tabs: ['csat', 'nps'] },
   { id: 'aparencia', label: 'Aparência', icon: Palette, tabs: ['notifications', 'appearance', 'shortcuts', 'sounds'] },
   { id: 'sistema', label: 'Sistema', icon: Settings, tabs: ['global', 'media'] },
-  { id: 'conta', label: 'Conta e segurança', icon: ShieldCheck, tabs: ['devices', 'email-signatures'] },
+  { id: 'conta', label: 'Conta e segurança', icon: ShieldCheck, tabs: ['profile', 'devices', 'email-signatures'] },
 ];
 
 export function SettingsView() {
@@ -304,6 +309,10 @@ export function SettingsView() {
 
         <TabsContent value="assistant-profile">
           <AssistantProfileSettings />
+        </TabsContent>
+
+        <TabsContent value="profile">
+          <ProfileSettings />
         </TabsContent>
 
         <TabsContent value="devices">
