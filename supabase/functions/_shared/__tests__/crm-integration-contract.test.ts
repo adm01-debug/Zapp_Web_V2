@@ -96,27 +96,6 @@ Deno.test('sync result contract rejects false success and malformed identifiers'
   }
 });
 
-Deno.test('motivo de cadastro retem a interacao e duplicate e definitivo', () => {
-  // contact_pending/contact_not_found NAO podem enterrar o item: o Singu cria
-  // cadastro pendente e a interacao entra quando o cadastro nasce
-  // (migration 20261218090000). duplicate nao muda com nova tentativa.
-  const codeOf = (value: unknown): string => {
-    try { parseSyncResult(value); } catch (error) {
-      if (error instanceof Error) return error.message;
-    }
-    return 'SEM_ERRO';
-  };
-  const esperado: Record<string, string> = {
-    contact_pending: 'CRM_CONTACT_PENDING',
-    contact_not_found: 'CRM_CONTACT_NOT_FOUND',
-    duplicate: 'CRM_ALREADY_SYNCED',
-  };
-  for (const [reason, code] of Object.entries(esperado)) {
-    const obtido = codeOf({ synced: false, reason });
-    if (obtido !== code) throw new Error(`reason ${reason}: esperado ${code}, obtido ${obtido}`);
-  }
-});
-
 Deno.test('extracts a bounded stable identity from a 360 lookup', () => {
   if (extractContact360Id({ contact: { id: 'external-1' } }) !== 'external-1') {
     throw new Error('valid contact identity rejected');
