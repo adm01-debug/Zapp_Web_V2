@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `66b72600baaa6ee8f2890852003f5a3699b429d7` (2026-12-20T18:37:58-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f80a64686aef990247b3e8d47c25ae3e98b327e2` (2026-12-20T19:19:06-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15557 |
 | arquivos_codigo | 5705 |
-| linhas_codigo | 1047380 |
+| linhas_codigo | 1047379 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -442,7 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104677 nós · 179602 arestas · 9290 comunidades · grafo do commit `66b72600`
+- 104677 nós · 179602 arestas · 9290 comunidades · grafo do commit `f80a6468`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), TalkXSuppression.tsx (1727), lucide-react (1680), react (1431), cn (1367), vitest (941), ref_node_fs (708), validation.ts (687), ExternalProductManagement.tsx (576), ref_https (567), DashboardView.tsx (567), e2e-isolated-runtime.unit.mjs (432)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -450,13 +450,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (28)
 - ESTADO.md (22)
-- scripts/automation.config.json (20)
 - docs/DB-INVENTORY.md (19)
+- scripts/automation.config.json (19)
 - docs/talkx/ESTADOS.md (15)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
 - docs/pendencias/_ordem.md (12)
-- .github/workflows/db-guard.yml (11)
 - src/integrations/supabase/types.ts (11)
+- .github/workflows/db-guard.yml (10)
 - src/components/inbox/chat/ChatInputArea.tsx (8)
 - src/pages/AdminTelemetriaPage.tsx (8)
 - supabase/schema-catalog.json (8)
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-20 `f80a6468` fix(tipos): tira o tipo do rpc dos quatro mocks que estouram o TS2589 (#4291)
 - 2026-12-20 `66b72600` fix(tipos): tira o ReturnType do rpc do mock da caixa Gmail (#4290)
 - 2026-12-20 `ea6870e8` fix(tipos): fecha o TS2589 nos 6 casos de tipo inline do rpc (#4289)
 - 2026-12-20 `1e1adc12` fix(tipos): tira a instanciacao generica de rpc em 18 hooks e services (#4288)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-20 `d159afeb` feat(tarefas): RPCs de admin para a configuracao do modulo (#4280)
 - 2026-12-20 `bd22c15d` ci: registra o guard de coerencia dos checks obrigatorios (#4279)
 - 2026-12-20 `26d50e8b` fix(e2e): fixa o tema pelo localStorage antes de abrir o Email (#4278)
-- 2026-12-20 `49567ab6` feat(tarefas): RPCs de tela para regras, robôs e modelos de aviso (#4276)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

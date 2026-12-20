@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "66b72600baaa6ee8f2890852003f5a3699b429d7",
+  "commit": "f80a64686aef990247b3e8d47c25ae3e98b327e2",
   "branch": "main",
-  "data_commit": "2026-12-20T18:37:58-03:00",
+  "data_commit": "2026-12-20T19:19:06-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f80a6468",
+    "data": "2026-12-20",
+    "assunto": "fix(tipos): tira o tipo do rpc dos quatro mocks que estouram o TS2589 (#4291)"
+   },
    {
     "sha": "66b72600",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "68f5dcec",
     "data": "2026-12-19",
     "assunto": "docs(producao): reverifica os fluxos 1, 5 e 8 — o que estava quebrado já foi curado (#4259)"
-   },
-   {
-    "sha": "034f192d",
-    "data": "2026-12-19",
-    "assunto": "fix(automations): badge deixa de negar o motor de execução que já existe (#4255)"
    }
   ],
-  "arquivos_mudados_7d": 881,
+  "arquivos_mudados_7d": 883,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 213
+    "mudancas": 214
    },
    {
     "pasta": "src/components/dashboard",
@@ -206,11 +206,11 @@
     "mudancas": 22
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 20
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 19
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 19
    },
    {
@@ -226,12 +226,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 11
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15557,
   "arquivos_codigo": 5705,
-  "linhas_codigo": 1047380,
+  "linhas_codigo": 1047379,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2521,
-   "linhas": 425583
+   "linhas": 425584
   },
   "src/config": {
    "arquivos": 3,
@@ -788,7 +788,7 @@
   },
   "src/hooks": {
    "arquivos": 1214,
-   "linhas": 192560
+   "linhas": 192558
   },
   "src/i18n": {
    "arquivos": 2,
@@ -970,7 +970,7 @@
   }
  ],
  "qualidade": {
-  "any": 436,
+  "any": 434,
   "console_log": 521,
   "ts_ignore": 0,
   "eslint_disable": 1,

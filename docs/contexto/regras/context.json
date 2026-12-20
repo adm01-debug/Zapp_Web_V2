@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "66b72600baaa6ee8f2890852003f5a3699b429d7",
+  "sha": "f80a64686aef990247b3e8d47c25ae3e98b327e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 21:39 UTC",
+  "generated_at": "2026-12-20 22:20 UTC",
   "files_total": 15421,
   "code_files": 8881,
-  "code_lines": 1354766
+  "code_lines": 1354765
  },
  "version": "1.3.2",
- "facts_hash": "cbe9daa6b8c84197",
+ "facts_hash": "9de5fce38bf67cd4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93047,7 +93047,7 @@
   {
    "module": "src/components",
    "files": 2521,
-   "lines": 425583,
+   "lines": 425584,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -93396,7 +93396,7 @@
   {
    "module": "src/hooks",
    "files": 1214,
-   "lines": 192560,
+   "lines": 192558,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -367779,11 +367779,11 @@
   },
   "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx": {
    "path": "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
-   "lines": 208,
+   "lines": 209,
    "is_test": true,
    "rule_comments": [
     "Apresentação apenas: o que o teste mede é a consulta, não o desenho do item.",
-    "regenerado (594 funcoes) instanciar o retorno do rpc estoura o limite do"
+    "limite do compilador (TS2589). `as never` nao resolve — o parametro do"
    ],
    "doc": "Critério de pronto do cartão: \"abrir a tela com muitas threads não baixa tudo (teste com contador de consultas)\". Aqui a tela antiga de Gmail roda com o `useGmail` REAL contra um cliente Supabase falso que registra cada chamada. Com 1.738 threads na conta, a tela precisa emitir UMA consulta de lista …",
    "tests": [
@@ -429103,7 +429103,7 @@
   },
   "src/hooks/integrations/__tests__/useGmail.test.ts": {
    "path": "src/hooks/integrations/__tests__/useGmail.test.ts",
-   "lines": 521,
+   "lines": 519,
    "is_test": true,
    "rule_comments": [
     "permissão é concedida para o teste observar o caminho de sempre."
@@ -488638,10 +488638,21 @@
   }
  },
  "git": {
-  "sha": "66b72600baaa6ee8f2890852003f5a3699b429d7",
+  "sha": "f80a64686aef990247b3e8d47c25ae3e98b327e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f80a6468",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "fix(tipos): tira o tipo do rpc dos quatro mocks que estouram o TS2589 (#4291)",
+    "files": [
+     "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
+     "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
+     "src/hooks/integrations/__tests__/useGmail.test.ts"
+    ]
+   },
    {
     "sha": "66b72600",
     "date": "2026-12-20",
@@ -489021,21 +489032,16 @@
      "supabase/functions/ai-suggest-reply/index.test.ts",
      "supabase/functions/ai-suggest-reply/index.ts"
     ]
-   },
-   {
-    "sha": "f3950d22",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(talkx): restaura exclusão de consentimento revogado na audiência (X126) (#3794)",
-    "files": [
-     "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
     3
+   ],
+   [
+    "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
+    2
    ],
    [
     "supabase/deployment-manifest.json",
@@ -489058,7 +489064,11 @@
     2
    ],
    [
-    "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
+    "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/integrations/__tests__/useGmail.test.ts",
     1
    ],
    [
@@ -489103,14 +489113,6 @@
    ],
    [
     "src/hooks/dashboard/useTodayHourlyVolume.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXAbStats.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXCampaignLogs.ts",
     1
    ]
   ]
