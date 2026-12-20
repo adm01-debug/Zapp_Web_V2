@@ -88,4 +88,14 @@ $$;
 
 grant select, insert, update, delete on public.queue_alert_dismissals to authenticated;
 grant select, insert, update, delete, truncate, references, trigger on public.queue_alert_dismissals to service_role;
-grant select on public.queue_alert_dismissals to zapp_agente_leitura;
+-- `zapp_agente_leitura` tambem nasceu fora das migrations: ele existe no banco
+-- oficial, mas nao no replay local (nenhuma migration do repositorio o cria).
+-- O grant fica condicional para o replay nao quebrar por falta de um role que
+-- so existe em producao.
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'zapp_agente_leitura') then
+    execute 'grant select on public.queue_alert_dismissals to zapp_agente_leitura';
+  end if;
+end;
+$$;
