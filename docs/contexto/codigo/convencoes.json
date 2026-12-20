@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(assets): remove 15 PNGs de emoji sem nenhuma referencia (#4284)",
    "perf(auth): recomprime o mapa de fundo do login para caber no budget (#4283)",
    "feat(tarefas): RPCs de admin para a configuracao do modulo (#4280)",
    "ci: registra o guard de coerencia dos checks obrigatorios (#4279)",
-   "fix(e2e): fixa o tema pelo localStorage antes de abrir o Email (#4278)",
-   "feat(tarefas): RPCs de tela para regras, robôs e modelos de aviso (#4276)"
+   "fix(e2e): fixa o tema pelo localStorage antes de abrir o Email (#4278)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

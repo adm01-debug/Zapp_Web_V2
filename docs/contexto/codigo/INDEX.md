@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a1e93343d1d8c58e7e68d1168651e153e442b606` (2026-12-20T12:09:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ba2d04ce359071efdffe53caf6e7d66105f3f1a8` (2026-12-20T12:47:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15567 |
+| arquivos_total | 15552 |
 | arquivos_codigo | 5700 |
 | linhas_codigo | 1045784 |
 | rotas | 21 |
@@ -442,7 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104392 nós · 178816 arestas · 9389 comunidades · grafo do commit `a1e93343`
+- 104392 nós · 178816 arestas · 9389 comunidades · grafo do commit `ba2d04ce`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), cn (1494), react (1386), lucide-react (1342), TalkXSuppression.tsx (1072), vitest (977), DashboardView.tsx (765), ref_node_fs (687), ExternalProductManagement.tsx (657), validation.ts (552), ref_https (536), e2e-isolated-runtime.unit.mjs (376)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-20 `ba2d04ce` chore(assets): remove 15 PNGs de emoji sem nenhuma referencia (#4284)
 - 2026-12-20 `a1e93343` perf(auth): recomprime o mapa de fundo do login para caber no budget (#4283)
 - 2026-12-20 `d159afeb` feat(tarefas): RPCs de admin para a configuracao do modulo (#4280)
 - 2026-12-20 `bd22c15d` ci: registra o guard de coerencia dos checks obrigatorios (#4279)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-20 `5cc73792` Contrato DB offline: remover o container da mutação antes da base (#4268)
 - 2026-12-20 `2d25d9a3` Conserta o Contrato DB offline, vermelho na main desde 16/12 (#4266)
 - 2026-12-19 `68f5dcec` docs(producao): reverifica os fluxos 1, 5 e 8 — o que estava quebrado já foi curado (#4259)
-- 2026-12-19 `034f192d` fix(automations): badge deixa de negar o motor de execução que já existe (#4255)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
