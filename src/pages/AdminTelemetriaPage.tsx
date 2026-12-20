@@ -11,6 +11,7 @@ import { TelemetryCharts } from "@/components/admin/telemetry/TelemetryCharts";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ClientErrorsPanel } from "./admin-telemetria/ClientErrorsPanel";
 import { CrmSyncHealthPanel } from "./admin-telemetria/CrmSyncHealthPanel";
+import { CrmOutboxCadastroPendentePanel } from "./admin-telemetria/CrmOutboxCadastroPendentePanel";
 import { AudioRepairPanel } from "./admin-telemetria/AudioRepairPanel";
 import { OperationsMetricsPanel } from "./admin-telemetria/OperationsMetricsPanel";
 import { SystemHealthPanel } from "./admin-telemetria/SystemHealthPanel";
@@ -213,6 +214,9 @@ export default function AdminTelemetriaPage() {
 
         <TabsContent value="crm-sync" className="space-y-6 mt-4">
           <CrmSyncHealthPanel />
+          {/* Irmão, não filho: a triagem de cadastro lê a view direto e precisa aparecer mesmo
+              quando a RPC de saúde recusa ou falha — são duas leituras independentes. */}
+          <CrmOutboxCadastroPendentePanel />
         </TabsContent>
 
         <TabsContent value="audios" className="space-y-6 mt-4">
