@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0f3d72151827b71f054855fe87a852b17635be4d` (2026-12-20T14:08:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3f82ece7dd8adbf43862aa8396eae3ceab56d212` (2026-12-20T14:33:56-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (5040), Markdown (4035), SQL (3203), JSON (1942), JavaScript (543), Shell (273), Python (125), YAML (44)
+- linguagens: TypeScript (5041), Markdown (4035), SQL (3203), JSON (1942), JavaScript (543), Shell (273), Python (125), YAML (44)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15556 |
-| arquivos_codigo | 5704 |
-| linhas_codigo | 1047206 |
+| arquivos_total | 15557 |
+| arquivos_codigo | 5705 |
+| linhas_codigo | 1047360 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 276 |
 | migrations | 1292 |
 | cron_jobs | 56 |
-| testes | 3146 |
+| testes | 3147 |
 | workflows | 26 |
 | scripts | 477 |
 | docs_md | 4035 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (947), src/pages (38), src/features (2)
 - hooks: src/hooks (531), src/components (74), src/contexts (2)
 - servicos_logica: src/lib (176), src/services (22), src/utils (9)
-- testes: co-localizado (__tests__) (2370), outro (268), co-localizado (*.test) (233)
+- testes: co-localizado (__tests__) (2371), outro (268), co-localizado (*.test) (233)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (325), scripts/ci (43), scripts/e2e-isolated (41)
@@ -442,18 +442,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104670 nós · 179585 arestas · 9222 comunidades · grafo do commit `0f3d7215`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), TalkXSuppression.tsx (1660), cn (1503), react (1481), lucide-react (1381), ref_node_fs (723), vitest (710), DashboardView.tsx (618), ref_https (533), validation.ts (519), ExternalProductManagement.tsx (502), e2e-isolated-runtime.unit.mjs (416)
+- 104676 nós · 179601 arestas · 9166 comunidades · grafo do commit `3f82ece7`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), cn (1564), TalkXSuppression.tsx (1435), lucide-react (1170), @tanstack/react-query (1113), button.tsx (970), vitest (945), ref_node_fs (711), DashboardView.tsx (684), validation.ts (668), react (519), ref_https (475)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (30)
-- ESTADO.md (23)
+- supabase/deployment-manifest.json (29)
+- ESTADO.md (22)
 - scripts/automation.config.json (20)
 - docs/DB-INVENTORY.md (19)
 - docs/talkx/ESTADOS.md (17)
-- docs/pendencias/_ordem.md (15)
+- docs/pendencias/_ordem.md (14)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
 - .github/workflows/db-guard.yml (11)
 - src/integrations/supabase/types.ts (11)
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-20 `3f82ece7` fix(departamentos): auditoria volta a gravar pelas RPCs do banco (#4285)
 - 2026-12-20 `0f3d7215` feat(tarefas): telas de regras, robos e avisos do modulo Tarefas (#4277)
 - 2026-12-20 `f96abddf` feat(talkx): relatorio da campanha mostra tempo ate a resposta (#4282)
 - 2026-12-20 `c38c1449` feat(tarefas): tela de configuracao do modulo em Configuracoes (#4281)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-20 `cd5ac005` Mostra na tela a régua que dispara os alertas de consumo de IA (e a regra que nunca é avaliada) (#4271)
 - 2026-12-20 `1e16f646` feat(admin): tela dos sistemas externos que enviam pelo Zapp (#4270)
 - 2026-12-20 `1c99fe7d` Conserta o deploy das edges, vermelho na main desde 15/12 (#4267)
-- 2026-12-20 `3a6edf00` feat(admin): tela de triagem de cadastro pendente do CRM (#4269)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

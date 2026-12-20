@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2370)",
+   "co-localizado (__tests__) (2371)",
    "outro (268)",
    "co-localizado (*.test) (233)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(departamentos): auditoria volta a gravar pelas RPCs do banco (#4285)",
    "feat(tarefas): telas de regras, robos e avisos do modulo Tarefas (#4277)",
    "feat(talkx): relatorio da campanha mostra tempo ate a resposta (#4282)",
    "feat(tarefas): tela de configuracao do modulo em Configuracoes (#4281)",
-   "chore(assets): remove 15 PNGs de emoji sem nenhuma referencia (#4284)",
-   "perf(auth): recomprime o mapa de fundo do login para caber no budget (#4283)"
+   "chore(assets): remove 15 PNGs de emoji sem nenhuma referencia (#4284)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

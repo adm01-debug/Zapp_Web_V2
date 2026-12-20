@@ -14133,12 +14133,11 @@
     "useRemoveDepartmentMember",
     "useSaveDepartmentWhatsApp"
    ],
-   "linhas": 304,
+   "linhas": 315,
    "dominio": "hooks/team-chat",
    "tabelas": [
     "department_audit_logs",
-    "department_invitations",
-    "profiles"
+    "department_invitations"
    ],
    "rpcs": [
     "create_department_invite",
@@ -14160,7 +14159,7 @@
     "src/components/team-chat/department-management/DepartmentMembersView.tsx",
     "src/components/team-chat/department-management/DepartmentWhatsAppView.tsx"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 6
   },
   {
    "arquivo": "src/hooks/team-chat/useParticipantStats.ts",

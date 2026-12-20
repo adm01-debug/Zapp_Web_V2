@@ -8594,7 +8594,7 @@
    "modulo": "components/team-chat",
    "arquivos": 30,
    "testes": 40,
-   "linhas": 5037,
+   "linhas": 5050,
    "itens_menu": [
     "Teams"
    ],
@@ -15366,8 +15366,8 @@
   {
    "modulo": "hooks/team-chat",
    "arquivos": 23,
-   "testes": 33,
-   "linhas": 2780,
+   "testes": 34,
+   "linhas": 2791,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15538,7 +15538,6 @@
      "department_audit_logs",
      "department_invitations",
      "departments",
-     "profiles",
      "team_conversation_members",
      "team_conversations",
      "team_message_reactions",

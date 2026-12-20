@@ -13857,7 +13857,7 @@
     "DepartmentAuditView"
    ],
    "export_default": null,
-   "linhas": 54,
+   "linhas": 67,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useDepartmentAuditLogs"

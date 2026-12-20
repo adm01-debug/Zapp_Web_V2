@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0f3d72151827b71f054855fe87a852b17635be4d",
+  "commit": "3f82ece7dd8adbf43862aa8396eae3ceab56d212",
   "branch": "main",
-  "data_commit": "2026-12-20T14:08:46-03:00",
+  "data_commit": "2026-12-20T14:33:56-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3f82ece7",
+    "data": "2026-12-20",
+    "assunto": "fix(departamentos): auditoria volta a gravar pelas RPCs do banco (#4285)"
+   },
    {
     "sha": "0f3d7215",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "f3950d22",
     "data": "2026-12-18",
     "assunto": "fix(talkx): restaura exclusão de consentimento revogado na audiência (X126) (#3794)"
-   },
-   {
-    "sha": "4176b808",
-    "data": "2026-12-18",
-    "assunto": "fix(seguranca): ZAPP-07 lista de supressao nao pode mais ser exportada (#4146)"
    }
   ],
-  "arquivos_mudados_7d": 872,
+  "arquivos_mudados_7d": 873,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 842
+    "mudancas": 836
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -193,17 +193,17 @@
    },
    {
     "pasta": "src/components/team-chat",
-    "mudancas": 126
+    "mudancas": 127
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
@@ -290,12 +290,12 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
-    "mudancas": 6
+    "arquivo": "docs/pendencias/alerta-da-sua-te-logada-e83.md",
+    "mudancas": 5
    },
    {
-    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
-    "mudancas": 6
+    "arquivo": "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15556,
-  "arquivos_codigo": 5704,
-  "linhas_codigo": 1047206,
+  "arquivos_total": 15557,
+  "arquivos_codigo": 5705,
+  "linhas_codigo": 1047360,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 276,
   "migrations": 1292,
   "cron_jobs": 56,
-  "testes": 3146,
+  "testes": 3147,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4035
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2521,
-   "linhas": 425567
+   "linhas": 425580
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1213,
-   "linhas": 192413
+   "arquivos": 1214,
+   "linhas": 192554
   },
   "src/i18n": {
    "arquivos": 2,

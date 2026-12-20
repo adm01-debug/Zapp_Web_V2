@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0f3d721518` · branch `main` · 2026-12-20 17:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f82ece7dd` · branch `main` · 2026-12-20 17:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -1201,7 +1201,6 @@ Middleware matcher (Next.js): nenhum
 | Tabela | Problema | Arquivos |
 |---|---|---|
 | `ai_jobs` | RLS ligado sem nenhuma política → só service_role acessa |  |
-| `department_audit_logs` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/team-chat/useDepartmentManagement.ts` |
 | `gmail_oauth_states` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `link_preview_cache` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `messages` | front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/monitoring/hooks/useMonitoringActions.ts` |

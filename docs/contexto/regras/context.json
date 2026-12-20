@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0f3d72151827b71f054855fe87a852b17635be4d",
+  "sha": "3f82ece7dd8adbf43862aa8396eae3ceab56d212",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 17:10 UTC",
-  "files_total": 15420,
-  "code_files": 8880,
-  "code_lines": 1354592
+  "generated_at": "2026-12-20 17:35 UTC",
+  "files_total": 15421,
+  "code_files": 8881,
+  "code_lines": 1354746
  },
  "version": "1.3.2",
- "facts_hash": "1851de84ffb40b23",
+ "facts_hash": "aaec204420f627cd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3203,
-   ".tsx": 2733,
+   ".tsx": 2734,
    ".ts": 2302,
    ".mjs": 515,
    ".py": 125,
@@ -93047,7 +93047,7 @@
   {
    "module": "src/components",
    "files": 2521,
-   "lines": 425567,
+   "lines": 425580,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -93395,8 +93395,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1213,
-   "lines": 192413,
+   "files": 1214,
+   "lines": 192554,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -96011,16 +96011,10 @@
    "department_audit_logs": {
     "select": [
      "src/hooks/team-chat/useDepartmentManagement.ts"
-    ],
-    "insert": [
-     "src/hooks/team-chat/useDepartmentManagement.ts"
     ]
    },
    "department_invitations": {
     "select": [
-     "src/hooks/team-chat/useDepartmentManagement.ts"
-    ],
-    "delete": [
      "src/hooks/team-chat/useDepartmentManagement.ts"
     ]
    },
@@ -96942,7 +96936,6 @@
      "src/__tests__/rls-boundary.test.ts",
      "src/components/admin/useAdminData.ts",
      "src/components/settings/AvatarUpload.tsx",
-     "src/hooks/team-chat/useDepartmentManagement.ts",
      "supabase/functions/create-user/index.ts"
     ]
    },
@@ -236435,6 +236428,38 @@
     "name": "recusa da RPC ({ok:false}) vira erro na mutacao"
    },
    {
+    "file": "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
+    "name": "gestao de departamento — auditoria gravada pelo banco"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
+    "name": "incluir membro chama add_department_member e nao toca tabela"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
+    "name": "remover membro chama remove_department_member e nao toca tabela"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
+    "name": "excluir convite chama delete_department_invite e nao toca tabela"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
+    "name": "nenhuma das tres envia o id de auth como profile_id"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
+    "name": "recusa por permissao vira mensagem em portugues"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
+    "name": "remover a si mesmo e recusado pelo banco e explicado na tela"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
+    "name": "motivo que o front nao conhece ainda chega legivel"
+   },
+   {
     "file": "src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx",
     "name": "useDepartmentWhatsAppCredentials — nome do parâmetro da RPC"
    },
@@ -302718,13 +302743,6 @@
     "files": []
    },
    {
-    "table": "department_audit_logs",
-    "issue": "front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
-    "files": [
-     "src/hooks/team-chat/useDepartmentManagement.ts"
-    ]
-   },
-   {
     "table": "gmail_oauth_states",
     "issue": "RLS ligado sem nenhuma política → só service_role acessa",
     "files": []
@@ -327743,13 +327761,6 @@
     "kind": "rls",
     "msg": "`ai_jobs`: RLS ligado sem nenhuma política → só service_role acessa",
     "where": []
-   },
-   {
-    "kind": "rls",
-    "msg": "`department_audit_logs`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
-    "where": [
-     "src/hooks/team-chat/useDepartmentManagement.ts"
-    ]
    },
    {
     "kind": "rls",
@@ -401111,7 +401122,7 @@
   },
   "src/components/team-chat/department-management/DepartmentAuditView.tsx": {
    "path": "src/components/team-chat/department-management/DepartmentAuditView.tsx",
-   "lines": 54,
+   "lines": 67,
    "exports": [
     "function DepartmentAuditView"
    ]
@@ -435898,7 +435909,7 @@
   },
   "src/hooks/team-chat/useDepartmentManagement.ts": {
    "path": "src/hooks/team-chat/useDepartmentManagement.ts",
-   "lines": 304,
+   "lines": 315,
    "exports": [
     "interface DepartmentProfile",
     "interface DepartmentAuditLog",
@@ -435924,30 +435935,6 @@
     {
      "table": "department_invitations",
      "op": "select"
-    },
-    {
-     "table": "department_invitations",
-     "op": "delete"
-    },
-    {
-     "table": "department_audit_logs",
-     "op": "insert"
-    },
-    {
-     "table": "profiles",
-     "op": "update"
-    },
-    {
-     "table": "department_audit_logs",
-     "op": "insert"
-    },
-    {
-     "table": "profiles",
-     "op": "update"
-    },
-    {
-     "table": "department_audit_logs",
-     "op": "insert"
     }
    ],
    "table_cols": {
@@ -435962,9 +435949,6 @@
      "expires_at",
      "id",
      "status"
-    ],
-    "profiles": [
-     "id"
     ]
    },
    "rpc": [
@@ -436870,6 +436854,21 @@
     "chama create_department_invite com o departamento, 1 uso e 7 dias",
     "nao grava convite nem auditoria direto em tabela",
     "recusa da RPC ({ok:false}) vira erro na mutacao"
+   ]
+  },
+  "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx": {
+   "path": "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
+   "lines": 130,
+   "is_test": true,
+   "tests": [
+    "gestao de departamento — auditoria gravada pelo banco",
+    "incluir membro chama add_department_member e nao toca tabela",
+    "remover membro chama remove_department_member e nao toca tabela",
+    "excluir convite chama delete_department_invite e nao toca tabela",
+    "nenhuma das tres envia o id de auth como profile_id",
+    "recusa por permissao vira mensagem em portugues",
+    "remover a si mesmo e recusado pelo banco e explicado na tela",
+    "motivo que o front nao conhece ainda chega legivel"
    ]
   },
   "src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx": {
@@ -488638,10 +488637,21 @@
   }
  },
  "git": {
-  "sha": "0f3d72151827b71f054855fe87a852b17635be4d",
+  "sha": "3f82ece7dd8adbf43862aa8396eae3ceab56d212",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3f82ece7",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "fix(departamentos): auditoria volta a gravar pelas RPCs do banco (#4285)",
+    "files": [
+     "src/components/team-chat/department-management/DepartmentAuditView.tsx",
+     "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
+     "src/hooks/team-chat/useDepartmentManagement.ts"
+    ]
+   },
    {
     "sha": "0f3d7215",
     "date": "2026-12-20",
@@ -489004,17 +489014,6 @@
     "files": [
      "infrastructure/preview-egress-proxy/Dockerfile"
     ]
-   },
-   {
-    "sha": "3a42987e",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(multiplix): autosave do rascunho salvo entra na main (F78) (#4103)",
-    "files": [
-     "docs/pendencias/n-a-m-sempre-visa-vel-autosave-f78.md",
-     "src/components/multiplix/MultiplixView.tsx",
-     "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -489041,6 +489040,18 @@
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
+   ],
+   [
+    "src/components/team-chat/department-management/DepartmentAuditView.tsx",
+    1
+   ],
+   [
+    "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/team-chat/useDepartmentManagement.ts",
+    1
    ],
    [
     ".promo-tarefas.lock",
@@ -489084,18 +489095,6 @@
    ],
    [
     "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.regras.test.tsx",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.robos.test.tsx",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemCard.test.tsx",
     1
    ]
   ]
