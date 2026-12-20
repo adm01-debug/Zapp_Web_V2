@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `49567ab6853461e77a91a516c092ce2b98f320fb` (2026-12-20T10:22:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `26d50e8b09f8c6e0daebfc52260173fae1d69b82` (2026-12-20T11:01:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15566 |
 | arquivos_codigo | 5700 |
-| linhas_codigo | 1045776 |
+| linhas_codigo | 1045784 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -442,7 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104388 nós · 178813 arestas · 9194 comunidades · grafo do commit `49567ab6`
+- 104388 nós · 178813 arestas · 9194 comunidades · grafo do commit `26d50e8b`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5510), react (1518), cn (1499), TalkXSuppression.tsx (1494), lucide-react (1354), vitest (857), ref_node_fs (632), vendor/promo-tarefas/index.ts (567), DashboardView.tsx (557), validation.ts (554), schemas.ts (518), ContactDetailPanel.tsx (441)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -458,11 +458,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/db-guard.yml (11)
 - src/integrations/supabase/types.ts (11)
 - src/components/inbox/chat/ChatInputArea.tsx (9)
-- src/components/team-chat/TeamChatPanel.tsx (8)
 - src/pages/AdminTelemetriaPage.tsx (8)
 - supabase/schema-catalog.json (8)
 - scripts/db-audit/dashboard-rls-authorization.test.sh (7)
 - src/components/multiplix/MultiplixView.tsx (7)
+- src/components/team-chat/TeamChatPanel.tsx (7)
 
 ## Workflows
 - `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch; cron 7,37 * * * *)
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-20 `26d50e8b` fix(e2e): fixa o tema pelo localStorage antes de abrir o Email (#4278)
 - 2026-12-20 `49567ab6` feat(tarefas): RPCs de tela para regras, robôs e modelos de aviso (#4276)
 - 2026-12-20 `e73a0211` docs(pendencias): varredura das 167 tabelas vazias — 5 lacunas de tela (#4275)
 - 2026-12-20 `88001f32` fix(monitoring): avisa quando a mensagem de teste do webhook sobra na inbox (#4272)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-19 `cf79ec18` feat(settings): aba Meu perfil para o usuário editar os próprios dados (#4254)
 - 2026-12-19 `c3505e8f` fix(avatar): assina foto do bucket privado avatars (3.929 contatos sem foto) (#4252)
 - 2026-12-19 `b11c8054` fix(gamificação): variação do ranking calculada por período (DASH-059) (#4140)
-- 2026-12-19 `236ca6e0` feat(ia): restaura o verificador de promessas do IA-074 (cadeia de supersessão terminava no vazio) (#4243)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

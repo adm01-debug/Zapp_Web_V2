@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "49567ab6853461e77a91a516c092ce2b98f320fb",
+  "sha": "26d50e8b09f8c6e0daebfc52260173fae1d69b82",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 13:23 UTC",
+  "generated_at": "2026-12-20 14:16 UTC",
   "files_total": 15415,
   "code_files": 8875,
-  "code_lines": 1352388
+  "code_lines": 1352396
  },
  "version": "1.3.2",
- "facts_hash": "3570e76654950483",
+ "facts_hash": "e63e891319f71fc6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -92211,7 +92211,7 @@
   {
    "module": "e2e",
    "files": 84,
-   "lines": 19799,
+   "lines": 19807,
    "tables": [],
    "exports": [
     "auth-diagnostics.ts: AuthTargetError, AuthTarget, classifyAuthTarget, usesExternalHttpsServer, assertAuthenticatedTarget, AuthObservation",
@@ -338954,7 +338954,7 @@
   },
   "e2e/email-navy-visual.spec.ts": {
    "path": "e2e/email-navy-visual.spec.ts",
-   "lines": 785,
+   "lines": 793,
    "is_test": true,
    "params": [
     {
@@ -487681,10 +487681,19 @@
   }
  },
  "git": {
-  "sha": "49567ab6853461e77a91a516c092ce2b98f320fb",
+  "sha": "26d50e8b09f8c6e0daebfc52260173fae1d69b82",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "26d50e8b",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): fixa o tema pelo localStorage antes de abrir o Email (#4278)",
+    "files": [
+     "e2e/email-navy-visual.spec.ts"
+    ]
+   },
    {
     "sha": "49567ab6",
     "date": "2026-12-20",
@@ -488013,16 +488022,6 @@
      "src/components/inbox/chat/ChatDialogs.tsx",
      "src/components/inbox/chat/ChatPanelHeader.tsx"
     ]
-   },
-   {
-    "sha": "82849818",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "chore(ci): guard de coerencia entre checks obrigatorios e workflows (#3926)",
-    "files": [
-     "scripts/ci/README.md",
-     "scripts/ci/required-checks-coerencia.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -488037,6 +488036,10 @@
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
+   ],
+   [
+    "e2e/email-navy-visual.spec.ts",
+    1
    ],
    [
     "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
@@ -488100,10 +488103,6 @@
    ],
    [
     "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
-    1
-   ],
-   [
-    "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "49567ab6853461e77a91a516c092ce2b98f320fb",
+  "commit": "26d50e8b09f8c6e0daebfc52260173fae1d69b82",
   "branch": "main",
-  "data_commit": "2026-12-20T10:22:26-03:00",
+  "data_commit": "2026-12-20T11:01:59-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "26d50e8b",
+    "data": "2026-12-20",
+    "assunto": "fix(e2e): fixa o tema pelo localStorage antes de abrir o Email (#4278)"
+   },
    {
     "sha": "49567ab6",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "63a01673",
     "data": "2026-12-18",
     "assunto": "chore(docs): fecha X049, X111, X128, X089, X096, CT-052, DASH-087 e CT-040 (8 ledgers) (#3899)"
-   },
-   {
-    "sha": "4ad0ffc3",
-    "data": "2026-12-18",
-    "assunto": "fix(contatos): prova o toque unico em Conversar na ficha (CT-061) (#3949)"
    }
   ],
-  "arquivos_mudados_7d": 831,
+  "arquivos_mudados_7d": 832,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -188,12 +188,12 @@
     "mudancas": 157
    },
    {
-    "pasta": "src/components/team-chat",
-    "mudancas": 140
-   },
-   {
     "pasta": "src/lib/__tests__",
     "mudancas": 134
+   },
+   {
+    "pasta": "src/components/admin",
+    "mudancas": 126
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -238,10 +238,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/team-chat/TeamChatPanel.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/AdminTelemetriaPage.tsx",
     "mudancas": 8
    },
@@ -258,7 +254,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/team-chat/useTeamChatPanel.ts",
+    "arquivo": "src/components/team-chat/TeamChatPanel.tsx",
     "mudancas": 7
    },
    {
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "src/components/talkx/TalkXSuppression.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/team-chat/useTeamChatPanel.ts",
     "mudancas": 6
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15566,
   "arquivos_codigo": 5700,
-  "linhas_codigo": 1045776,
+  "linhas_codigo": 1045784,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -488,7 +488,7 @@
   },
   "e2e/email-navy-visual.spec.ts": {
    "arquivos": 1,
-   "linhas": 785
+   "linhas": 793
   },
   "e2e/files-tab.spec.ts": {
    "arquivos": 1,

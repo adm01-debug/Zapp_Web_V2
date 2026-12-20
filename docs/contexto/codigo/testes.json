@@ -354,7 +354,7 @@
   {
    "arquivo": "e2e/email-navy-visual.spec.ts",
    "tipo": "e2e",
-   "linhas": 785,
+   "linhas": 793,
    "testa": [],
    "casos": 22
   },

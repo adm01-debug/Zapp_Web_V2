@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-20 14:16 UTC
+
+- **functions** adicionado (10): `public.tarefas_modelo_aviso_aprovar(p_id uuid, p_aprovar boolean)`, `public.tarefas_modelo_aviso_ligar(p_id uuid, p_ativo boolean)`, `public.tarefas_modelo_aviso_salvar(p_modelo jsonb)`, `public.tarefas_pode_aprovar_aviso()`, `public.tarefas_pode_configurar(p_time_id text)`, `public.tarefas_pode_configurar_algum()`, `public.tarefas_regra_remover(p_id uuid, p_apagar boolean)`, `public.tarefas_regra_salvar(p_regra jsonb)`, `public.tarefas_robo_ligar(p_id uuid, p_ativo boolean)`, `public.tarefas_robo_salvar(p_robo jsonb)`
+- **functions** alterado (5): `public.tarefas_condicao_valida(p_cond jsonb, p_nivel integer)`, `public.tarefas_config(p_chave text, p_padrao jsonb)`, `public.tarefas_meu_colaborador_id()`, `public.tarefas_responsavel_valido(p_resp jsonb)`, `public.tarefas_robo_acao_valida(a jsonb)`
+- **migrations** adicionado (1): `20261219226000_promo_tarefas_rpcs_de_tela`
+
 ## 2026-12-20 08:14 UTC
 
 - **colunas** adicionado (10): `public.crm_sync_outbox.cadastro_waits`, `public.v_crm_outbox_cadastro_pendente.attempt_count`, `public.v_crm_outbox_cadastro_pendente.available_at`, `public.v_crm_outbox_cadastro_pendente.cadastro_waits`, `public.v_crm_outbox_cadastro_pendente.created_at`, `public.v_crm_outbox_cadastro_pendente.id`, `public.v_crm_outbox_cadastro_pendente.last_error_code`, `public.v_crm_outbox_cadastro_pendente.normalized_phone`, `public.v_crm_outbox_cadastro_pendente.status`, `public.v_crm_outbox_cadastro_pendente.updated_at`

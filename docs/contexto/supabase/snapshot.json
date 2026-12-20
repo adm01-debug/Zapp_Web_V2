@@ -87156,11 +87156,18 @@
             {
               "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.tarefas_regra_salvar",
+            "public.tarefas_robo_salvar"
+          ],
           "triggers": [],
           "views": []
         },
@@ -87304,12 +87311,19 @@
             {
               "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_abrir_papel_vago",
+            "public.tarefas_pode_aprovar_aviso",
+            "public.tarefas_pode_configurar",
+            "public.tarefas_pode_configurar_algum",
             "public.tarefas_robo_executar"
           ],
           "triggers": [],
@@ -87641,13 +87655,21 @@
             {
               "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
               "hits": 15
+            },
+            {
+              "file": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_cronometro",
+            "public.tarefas_modelo_aviso_aprovar",
             "public.tarefas_pode",
+            "public.tarefas_pode_aprovar_aviso",
+            "public.tarefas_pode_configurar",
+            "public.tarefas_pode_configurar_algum",
             "public.tarefas_pode_mudar_prazo",
             "public.tarefas_pode_ver_quadro",
             "public.tarefas_registrar_evento"
@@ -87674,6 +87696,96 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_id uuid, p_aprovar boolean",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "f447404cba699e20",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_modelo_aviso_aprovar",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_id uuid, p_ativo boolean",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "1315ede709a1d1f0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_modelo_aviso_ligar",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_modelo jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "30b83534646b0583",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_modelo_aviso_salvar",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_papel text, p_departamento text, p_sistema text",
@@ -87781,6 +87893,121 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "tarefas_pode",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.tarefas_modelo_aviso_aprovar"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "937d31b74bd616df",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_pode_aprovar_aviso",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_time_id text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.tarefas_regra_remover",
+            "public.tarefas_regra_salvar",
+            "public.tarefas_robo_ligar",
+            "public.tarefas_robo_salvar"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "a3376bdbd6f3a5f1",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_pode_configurar",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.tarefas_modelo_aviso_ligar",
+            "public.tarefas_modelo_aviso_salvar"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "a553b83900e0ac90",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_pode_configurar_algum",
         "owner": "postgres",
         "returns": "boolean",
         "schema": "public",
@@ -88159,6 +88386,66 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_id uuid, p_apagar boolean",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "a9405f8dd513f58f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_regra_remover",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_regra jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "06b868f159b3500d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_regra_salvar",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_resp jsonb, p_dados jsonb, p_time_id text, p_quadro_id uuid, p_base uuid",
         "callers": {
           "code": [
@@ -88205,12 +88492,17 @@
             {
               "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
+            "public.tarefas_regra_salvar",
             "public.tarefas_robo_acao_valida"
           ],
           "triggers": [],
@@ -88280,11 +88572,17 @@
             {
               "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
               "hits": 10
+            },
+            {
+              "file": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.tarefas_robo_salvar"
+          ],
           "triggers": [],
           "views": []
         },
@@ -88454,6 +88752,66 @@
         "name": "tarefas_robo_guardar_versao",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_id uuid, p_ativo boolean",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "3db349ed0d9e33d1",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_robo_ligar",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_robo jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "7d0e6ae616163036",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_robo_salvar",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -113560,6 +113918,12 @@
         "statements": 3,
         "statements_sha": "80aee08fd99a5f5f",
         "version": "20261219196000"
+      },
+      {
+        "name": "promo_tarefas_rpcs_de_tela",
+        "statements": 31,
+        "statements_sha": "251737f6d2adc12b",
+        "version": "20261219226000"
       }
     ],
     "policies": [
