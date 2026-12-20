@@ -59,6 +59,11 @@ marcadores, `time_id`, quadro/coluna, responsável nos 7 tipos
 `fixo|campo|fila|papel|chefe_imediato|rodizio|carteira`, `sla_horas_uteis`, `checklist_modelo`,
 `chave_negocio`, conclusão, `campos_travados`, `ativa`).
 
+**Estado em 20/12:** feita no repositório fonte e mergeada em
+adm01-debug/Promo_Tarefas_Integra-o_Sistemas#69 (versão 0.19.24), como capacidade opcional do
+adaptador. Chega ao Zapp por `vendor-sync`; o Zapp ainda precisa registrar `regras` no adaptador
+para a aba aparecer, e o SQL precisa ser aplicado em produção (decisão do dono).
+
 ### 2. `tarefa_robos` — alta
 
 Dois gatilhos próprios (`tarefas_robo_antes_de_gravar` BEFORE INSERT/UPDATE,
