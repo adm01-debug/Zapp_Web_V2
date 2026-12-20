@@ -603,6 +603,7 @@
     "useTalkXCampaignLogs",
     "useTalkXCampaignMessagesPage",
     "useTalkXCampaignPace",
+    "useTalkXCampaignReplyStats",
     "useTalkXCampaignRevenue",
     "useTalkXCampaignSummary",
     "useTalkXCampaignTimeline",
@@ -1256,6 +1257,7 @@
     "useTalkXCampaignLogs",
     "useTalkXCampaignMessagesPage",
     "useTalkXCampaignPace",
+    "useTalkXCampaignReplyStats",
     "useTalkXCampaignRevenue",
     "useTalkXCampaignSummary",
     "useTalkXCampaignTimeline",
@@ -1655,6 +1657,7 @@
     "talkx_campaign_queue_by_segment",
     "talkx_campaign_ranking",
     "talkx_campaign_recipients_page",
+    "talkx_campaign_reply_stats",
     "talkx_campaign_report",
     "talkx_campaign_resume_precheck",
     "talkx_campaign_segment_progress",
@@ -1828,7 +1831,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1833
+   "arquivos_puxados": 1834
   },
   {
    "protegida": false,
@@ -9180,6 +9183,7 @@
     "useTalkXCampaignLogs",
     "useTalkXCampaignMessagesPage",
     "useTalkXCampaignPace",
+    "useTalkXCampaignReplyStats",
     "useTalkXCampaignRevenue",
     "useTalkXCampaignSummary",
     "useTalkXCampaignTimeline",
@@ -9293,6 +9297,7 @@
     "useTalkXCampaignLogs",
     "useTalkXCampaignMessagesPage",
     "useTalkXCampaignPace",
+    "useTalkXCampaignReplyStats",
     "useTalkXCampaignRevenue",
     "useTalkXCampaignSummary",
     "useTalkXCampaignTimeline",
@@ -9403,6 +9408,7 @@
     "talkx_campaign_queue_by_segment",
     "talkx_campaign_ranking",
     "talkx_campaign_recipients_page",
+    "talkx_campaign_reply_stats",
     "talkx_campaign_report",
     "talkx_campaign_resume_precheck",
     "talkx_campaign_segment_progress",
@@ -9460,7 +9466,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 336
+   "arquivos_puxados": 337
   },
   {
    "id": "talkx-kit",
@@ -10120,6 +10126,7 @@
     "useTalkXCampaignLogs",
     "useTalkXCampaignMessagesPage",
     "useTalkXCampaignPace",
+    "useTalkXCampaignReplyStats",
     "useTalkXCampaignRevenue",
     "useTalkXCampaignSummary",
     "useTalkXCampaignTimeline",
@@ -10738,6 +10745,7 @@
     "useTalkXCampaignLogs",
     "useTalkXCampaignMessagesPage",
     "useTalkXCampaignPace",
+    "useTalkXCampaignReplyStats",
     "useTalkXCampaignRevenue",
     "useTalkXCampaignSummary",
     "useTalkXCampaignTimeline",
@@ -11124,6 +11132,7 @@
     "talkx_campaign_queue_by_segment",
     "talkx_campaign_ranking",
     "talkx_campaign_recipients_page",
+    "talkx_campaign_reply_stats",
     "talkx_campaign_report",
     "talkx_campaign_resume_precheck",
     "talkx_campaign_segment_progress",
@@ -11293,7 +11302,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1732
+   "arquivos_puxados": 1733
   },
   {
    "id": "team-chat",

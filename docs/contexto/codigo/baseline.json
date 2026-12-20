@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c38c1449ff411dbed32d015022abbeac00eca933",
+  "commit": "f96abddf260b27aae9cf37eea591fe70c3870c08",
   "branch": "main",
-  "data_commit": "2026-12-20T13:07:03-03:00",
+  "data_commit": "2026-12-20T13:42:53-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f96abddf",
+    "data": "2026-12-20",
+    "assunto": "feat(talkx): relatorio da campanha mostra tempo ate a resposta (#4282)"
+   },
    {
     "sha": "c38c1449",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "8c23d09a",
     "data": "2026-12-18",
     "assunto": "docs(integracoes): publica contrato da API de mensageria do Zapp (#4147)"
-   },
-   {
-    "sha": "b455c7e9",
-    "data": "2026-12-18",
-    "assunto": "fix(db-audit): guarda a virada do dia tambem depois da meia-noite no teste do monitor panel (#4125)"
    }
   ],
-  "arquivos_mudados_7d": 847,
+  "arquivos_mudados_7d": 848,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 845
+    "mudancas": 842
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 526
+    "mudancas": 530
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -168,11 +168,11 @@
     "mudancas": 294
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 201
+    "pasta": "src/hooks/integrations",
+    "mudancas": 202
    },
    {
-    "pasta": "src/hooks/integrations",
+    "pasta": "src/components/dashboard",
     "mudancas": 201
    },
    {
@@ -278,6 +278,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/talkx/report/TalkXCampaignReport.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/team-chat/useTeamChatPanel.ts",
     "mudancas": 6
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "supabase/functions/send-scheduled-report/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "docs/pendencias/alerta-da-sua-te-logada-e83.md",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,16 +314,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15555,
-  "arquivos_codigo": 5703,
-  "linhas_codigo": 1046358,
+  "arquivos_total": 15556,
+  "arquivos_codigo": 5704,
+  "linhas_codigo": 1046530,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 153,
   "componentes": 994,
-  "hooks": 617,
+  "hooks": 618,
   "edge_functions": 103,
   "tabelas": 276,
   "migrations": 1292,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2521,
-   "linhas": 425438
+   "linhas": 425567
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1212,
-   "linhas": 192370
+   "arquivos": 1213,
+   "linhas": 192413
   },
   "src/i18n": {
    "arquivos": 2,

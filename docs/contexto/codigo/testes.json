@@ -15734,7 +15734,7 @@
   {
    "arquivo": "src/components/talkx/report/__tests__/TalkXCampaignReport.emailRelatorio.test.tsx",
    "tipo": "unit",
-   "linhas": 138,
+   "linhas": 146,
    "testa": [
     "src/components/talkx/report/TalkXCampaignReport.tsx",
     "src/hooks/integrations/useTalkX.ts"
@@ -15744,7 +15744,7 @@
   {
    "arquivo": "src/components/talkx/report/__tests__/TalkXCampaignReport.segmento.test.tsx",
    "tipo": "unit",
-   "linhas": 166,
+   "linhas": 174,
    "testa": [
     "src/components/talkx/report/TalkXCampaignReport.tsx",
     "src/components/talkx/report/talkxReportCharts.ts",
@@ -15755,13 +15755,13 @@
   {
    "arquivo": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
    "tipo": "unit",
-   "linhas": 444,
+   "linhas": 504,
    "testa": [
     "src/components/talkx/report/TalkXCampaignReport.tsx",
     "src/components/talkx/report/talkxReportData.ts",
     "src/hooks/integrations/useTalkX.ts"
    ],
-   "casos": 27
+   "casos": 31
   },
   {
    "arquivo": "src/components/talkx/report/__tests__/TalkXReportFunnel.test.tsx",
@@ -30721,6 +30721,7 @@
    "src/hooks/integrations/useMultiplixSavedAudiences.ts",
    "src/hooks/integrations/useQuarantineForMessage.ts",
    "src/hooks/integrations/useSyncToCRM.ts",
+   "src/hooks/integrations/useTalkXCampaignReplyStats.ts",
    "src/hooks/integrations/useTalkXConnectionStatus.ts",
    "src/hooks/integrations/useTalkXDataJobs.ts",
    "src/hooks/integrations/useTalkXMediaUrl.ts",

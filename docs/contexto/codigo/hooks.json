@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 617,
+ "total": 618,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -10735,6 +10735,26 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/integrations/useTalkXCampaignReplyStats.ts",
+   "hooks_exportados": [
+    "useTalkXCampaignReplyStats"
+   ],
+   "linhas": 43,
+   "dominio": "hooks/integrations",
+   "tabelas": [],
+   "rpcs": [
+    "talkx_campaign_reply_stats"
+   ],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/talkx/report/TalkXCampaignReport.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/integrations/useTalkXCampaignRevenue.ts",
    "hooks_exportados": [
     "useTalkXCampaignRevenue"
@@ -13987,7 +14007,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 57,
+   "usado_por": 58,
    "usado_por_arquivos": [
     "src/components/CommandPalette.tsx",
     "src/components/admin/AdminUsersTable.tsx",

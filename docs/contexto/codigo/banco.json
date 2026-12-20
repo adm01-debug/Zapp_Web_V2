@@ -39951,6 +39951,11 @@
    "usada_em": 1
   },
   {
+   "nome": "talkx_campaign_reply_stats",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "talkx_campaign_report",
    "definida": true,
    "usada_em": 2
