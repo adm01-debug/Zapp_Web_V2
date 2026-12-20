@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-20 15:10 UTC
+
+- **functions** adicionado (2): `public.tarefas_admin_config_listar()`, `public.tarefas_admin_config_salvar(p_itens jsonb)`
+- **functions** alterado (2): `public.is_admin(_user_id uuid)`, `public.tarefas_meu_colaborador_id()`
+- **migrations** adicionado (1): `20261219236000_tarefas_config_admin`
+
 ## 2026-12-20 14:16 UTC
 
 - **functions** adicionado (10): `public.tarefas_modelo_aviso_aprovar(p_id uuid, p_aprovar boolean)`, `public.tarefas_modelo_aviso_ligar(p_id uuid, p_ativo boolean)`, `public.tarefas_modelo_aviso_salvar(p_modelo jsonb)`, `public.tarefas_pode_aprovar_aviso()`, `public.tarefas_pode_configurar(p_time_id text)`, `public.tarefas_pode_configurar_algum()`, `public.tarefas_regra_remover(p_id uuid, p_apagar boolean)`, `public.tarefas_regra_salvar(p_regra jsonb)`, `public.tarefas_robo_ligar(p_id uuid, p_ativo boolean)`, `public.tarefas_robo_salvar(p_robo jsonb)`

@@ -73169,7 +73169,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 40,
+          "code_total_files": 41,
           "cron": [],
           "db": [
             "public.admin_list_cron_jobs",
@@ -73183,7 +73183,9 @@
             "public.get_team_profiles",
             "public.list_message_attempts_admin",
             "public.prevent_profile_privilege_escalation",
-            "public.purge_gmail_account_data"
+            "public.purge_gmail_account_data",
+            "public.tarefas_admin_config_listar",
+            "public.tarefas_admin_config_salvar"
           ],
           "triggers": [],
           "views": []
@@ -86752,6 +86754,66 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "4b4911d00e276f7a",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_admin_config_listar",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_itens jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "9c1059f3d4824d19",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_admin_config_salvar",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_instante timestamp with time zone, p_feriados date[], p_abre time without time zone, p_fecha time without time zone, p_fuso text",
         "callers": {
           "code": [],
@@ -87659,9 +87721,13 @@
             {
               "file": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261219236000_tarefas_config_admin.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_cronometro",
@@ -113924,6 +113990,12 @@
         "statements": 31,
         "statements_sha": "251737f6d2adc12b",
         "version": "20261219226000"
+      },
+      {
+        "name": "tarefas_config_admin",
+        "statements": 7,
+        "statements_sha": "fae6d5ac767e00ca",
+        "version": "20261219236000"
       }
     ],
     "policies": [

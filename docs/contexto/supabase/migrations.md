@@ -1304,3 +1304,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261219195000 | [integ_zapp_publica_sinalizou_fechamento](migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql) | 9 |
 | 20261219196000 | [integ_zapp_destinos_barramento](migrations/20261219196000_integ_zapp_destinos_barramento.sql) | 3 |
 | 20261219226000 | [promo_tarefas_rpcs_de_tela](migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql) | 31 |
+| 20261219236000 | [tarefas_config_admin](migrations/20261219236000_tarefas_config_admin.sql) | 7 |
