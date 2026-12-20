@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d159afebfd8f1fddd19c4e0607537637c6847e6f",
+  "sha": "a1e93343d1d8c58e7e68d1168651e153e442b606",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 14:34 UTC",
+  "generated_at": "2026-12-20 15:13 UTC",
   "files_total": 15416,
   "code_files": 8876,
   "code_lines": 1352520
@@ -487810,10 +487810,19 @@
   }
  },
  "git": {
-  "sha": "d159afebfd8f1fddd19c4e0607537637c6847e6f",
+  "sha": "a1e93343d1d8c58e7e68d1168651e153e442b606",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "a1e9334",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "perf(auth): recomprime o mapa de fundo do login para caber no budget (#4283)",
+    "files": [
+     "src/assets/hero-worldmap.webp"
+    ]
+   },
    {
     "sha": "d159afe",
     "date": "2026-12-20",
@@ -488132,17 +488141,6 @@
      "src/components/calls/__tests__/CallDialog.test.tsx",
      "src/components/calls/__tests__/telefoniaMotion.secundarios.test.tsx"
     ]
-   },
-   {
-    "sha": "7465dd9",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(paleta): placeholder com exemplos reais e veredicto dos orfaos do ledger (E12) (#3937)",
-    "files": [
-     "docs/pendencias/_orfaos-veredictos.md",
-     "docs/pendencias/preset-a-rfa-o-pipeline-vazio-criar-deal-e-place-e12.md",
-     "src/components/keyboard/CommandPaletteHost.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -488157,6 +488155,10 @@
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
+   ],
+   [
+    "src/assets/hero-worldmap.webp",
+    1
    ],
    [
     "supabase/migrations/20261219236000_tarefas_config_admin.sql",
@@ -488220,10 +488222,6 @@
    ],
    [
     "scripts/edge-deploy/smoke-functions.mjs",
-    1
-   ],
-   [
-    "scripts/edge-deploy/smoke-functions.unit.mjs",
     1
    ]
   ]
