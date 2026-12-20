@@ -660,6 +660,32 @@ SELECT m.id AS message_id,
   GROUP BY m.id, m.conversation_id, m.sender_id;
 ```
 
+## public.v_crm_outbox_cadastro_pendente (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.crm_sync_outbox |
+| populada | n/a |
+| comentário | Interacoes retidas esperando cadastro do contato no CRM: cadastro_waits alto = espera longa. |
+
+
+```sql
+SELECT id,
+    status,
+    normalized_phone,
+    cadastro_waits,
+    attempt_count,
+    last_error_code,
+    available_at,
+    created_at,
+    updated_at
+   FROM crm_sync_outbox q
+  WHERE (last_error_code = ANY (ARRAY['CRM_CONTACT_NOT_FOUND'::text, 'CRM_CONTACT_PENDING'::text])) AND (status = ANY (ARRAY['pending'::text, 'failed'::text]));
+```
+
 ## public.whatsapp_connections_agent (view)
 
 | campo | valor |

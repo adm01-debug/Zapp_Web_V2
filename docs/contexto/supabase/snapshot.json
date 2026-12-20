@@ -14255,6 +14255,19 @@
       },
       {
         "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cadastro_waits",
+        "nullable": false,
+        "position": 21,
+        "schema": "public",
+        "table": "crm_sync_outbox",
+        "type": "integer"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -39800,6 +39813,123 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "v_crm_outbox_cadastro_pendente",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "v_crm_outbox_cadastro_pendente",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "normalized_phone",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "v_crm_outbox_cadastro_pendente",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cadastro_waits",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "v_crm_outbox_cadastro_pendente",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "attempt_count",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "v_crm_outbox_cadastro_pendente",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_error_code",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "v_crm_outbox_cadastro_pendente",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "available_at",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "v_crm_outbox_cadastro_pendente",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "v_crm_outbox_cadastro_pendente",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "v_crm_outbox_cadastro_pendente",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -47254,6 +47384,23 @@
         "deferrable": false,
         "definition": "CHECK (attempt_count >= 0)",
         "name": "crm_sync_outbox_attempt_count_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "crm_sync_outbox",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "cadastro_waits"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (cadastro_waits >= 0)",
+        "name": "crm_sync_outbox_cadastro_waits_check",
         "on_delete": null,
         "on_update": null,
         "ref_columns": [],
@@ -68375,6 +68522,81 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.evento_inbox.evento_inbox_colaborador"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "45cc035f38d2cc66",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "evento_inbox_efeito_colaborador",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tipo text, p_ids jsonb, p_dados jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.evento_inbox_efeito_colaborador",
+            "public.eventos_reaplicar_colaboradores"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "35ec95bdf2e8f8f1",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_aplicar_efeito_colaborador",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_evento_id uuid, p_destino text, p_ok boolean, p_erro text",
         "callers": {
           "code": [
@@ -68457,6 +68679,36 @@
         "name": "eventos_publicar",
         "owner": "postgres",
         "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_limite integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "16804b30bb73105a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reaplicar_colaboradores",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -68767,6 +69019,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_dp_colaborador_id text, p_email text, p_full_name text, p_phone_e164 text, p_active boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.eventos_aplicar_efeito_colaborador"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "6bfe8e908b90cfb2",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "external_sync_colaborador",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_id uuid, p_lease_token uuid, p_error_code text",
         "callers": {
           "code": [
@@ -68786,7 +69075,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "871f48ada796a9c4",
+        "definition_sha": "a915f77b308281c9",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -79408,6 +79697,36 @@
         "name": "request_department_access",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_status text, p_error_code text, p_limit integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "6f42c8adab56f2cf",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "requeue_crm_sync_outbox",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -113165,6 +113484,12 @@
         "version": "20261217090000"
       },
       {
+        "name": "crm_outbox_cadastro_pendente",
+        "statements": 13,
+        "statements_sha": "0d9a554df9463724",
+        "version": "20261218090000"
+      },
+      {
         "name": "external_projects_cadastro",
         "statements": 12,
         "statements_sha": "ee7226c1f007f977",
@@ -113175,6 +113500,24 @@
         "statements": 10,
         "statements_sha": "cfb89249d048438e",
         "version": "20261218140000"
+      },
+      {
+        "name": "ct086_desliga_expurgo_lixeira_contatos",
+        "statements": 8,
+        "statements_sha": "51d0d0c111648747",
+        "version": "20261219120000"
+      },
+      {
+        "name": "cliente_respondeu_outbox_v1",
+        "statements": 29,
+        "statements_sha": "feae0442c3cec827",
+        "version": "20261219130000"
+      },
+      {
+        "name": "cliente_respondeu_cadastra_destino",
+        "statements": 4,
+        "statements_sha": "34c108a731694fd2",
+        "version": "20261219140000"
       },
       {
         "name": "promo_tarefas_agendado",
@@ -113199,6 +113542,12 @@
         "statements": 8,
         "statements_sha": "eb6c798d0b0719ee",
         "version": "20261219160200"
+      },
+      {
+        "name": "eventos_inbox_colaborador",
+        "statements": 15,
+        "statements_sha": "925aff8fee4d26fe",
+        "version": "20261219160300"
       },
       {
         "name": "integ_zapp_publica_sinalizou_fechamento",
@@ -126243,6 +126592,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER evento_inbox_colaborador AFTER INSERT ON evento_inbox FOR EACH ROW EXECUTE FUNCTION evento_inbox_efeito_colaborador()",
+        "events": "INSERT",
+        "function": "public.evento_inbox_efeito_colaborador",
+        "level": "ROW",
+        "name": "evento_inbox_colaborador",
+        "schema": "public",
+        "status": "enabled",
+        "table": "evento_inbox",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER feature_flags_set_updated_at BEFORE UPDATE ON feature_flags FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -128247,6 +128607,22 @@
         ],
         "kind": "view",
         "name": "team_message_read_state",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
+      },
+      {
+        "comment": "Interacoes retidas esperando cadastro do contato no CRM: cadastro_waits alto = espera longa.",
+        "definition": " SELECT id,\n    status,\n    normalized_phone,\n    cadastro_waits,\n    attempt_count,\n    last_error_code,\n    available_at,\n    created_at,\n    updated_at\n   FROM crm_sync_outbox q\n  WHERE (last_error_code = ANY (ARRAY['CRM_CONTACT_NOT_FOUND'::text, 'CRM_CONTACT_PENDING'::text])) AND (status = ANY (ARRAY['pending'::text, 'failed'::text]));",
+        "depends_on": [
+          "public.crm_sync_outbox"
+        ],
+        "kind": "view",
+        "name": "v_crm_outbox_cadastro_pendente",
         "options": [
           "security_invoker=true"
         ],

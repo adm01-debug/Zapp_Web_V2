@@ -1290,11 +1290,16 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261213173000 | [ct086_lixeira_de_contatos](migrations/20261213173000_ct086_lixeira_de_contatos.sql) | 0 |
 | 20261214120000 | [external_send_message](migrations/20261214120000_external_send_message.sql) | 0 |
 | 20261217090000 | [external_projetos_ecossistema](migrations/20261217090000_external_projetos_ecossistema.sql) | 1 |
+| 20261218090000 | [crm_outbox_cadastro_pendente](migrations/20261218090000_crm_outbox_cadastro_pendente.sql) | 13 |
 | 20261218120000 | [external_projects_cadastro](migrations/20261218120000_external_projects_cadastro.sql) | 12 |
 | 20261218140000 | [external_project_keys](migrations/20261218140000_external_project_keys.sql) | 10 |
+| 20261219120000 | [ct086_desliga_expurgo_lixeira_contatos](migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql) | 8 |
+| 20261219130000 | [cliente_respondeu_outbox_v1](migrations/20261219130000_cliente_respondeu_outbox_v1.sql) | 29 |
+| 20261219140000 | [cliente_respondeu_cadastra_destino](migrations/20261219140000_cliente_respondeu_cadastra_destino.sql) | 4 |
 | 20261219150000 | [promo_tarefas_agendado](migrations/20261219150000_promo_tarefas_agendado.sql) | 369 |
 | 20261219160000 | [promo_eventos](migrations/20261219160000_promo_eventos.sql) | 55 |
 | 20261219160100 | [promo_eventos_despachante_cron](migrations/20261219160100_promo_eventos_despachante_cron.sql) | 1 |
 | 20261219160200 | [pode_fechar_sinais](migrations/20261219160200_pode_fechar_sinais.sql) | 8 |
+| 20261219160300 | [eventos_inbox_colaborador](migrations/20261219160300_eventos_inbox_colaborador.sql) | 15 |
 | 20261219195000 | [integ_zapp_publica_sinalizou_fechamento](migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql) | 9 |
 | 20261219196000 | [integ_zapp_destinos_barramento](migrations/20261219196000_integ_zapp_destinos_barramento.sql) | 3 |

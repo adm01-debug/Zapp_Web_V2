@@ -49,7 +49,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| evento_inbox_colaborador | AFTER | INSERT | ROW | enabled | public.evento_inbox_efeito_colaborador |
 
 
 ## Grants

@@ -1329,7 +1329,7 @@
   {
    "arquivo": "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
    "descricao": "Outbox do CRM retem a interacao que depende de cadastro. O Singu (dono do dado de cliente) respondeu ao contrato do Zapp em 14/12:",
-   "linhas": 243,
+   "linhas": 258,
    "env": [],
    "npm_scripts": [],
    "workflows": [

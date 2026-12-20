@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-20 08:14 UTC
+
+- **colunas** adicionado (10): `public.crm_sync_outbox.cadastro_waits`, `public.v_crm_outbox_cadastro_pendente.attempt_count`, `public.v_crm_outbox_cadastro_pendente.available_at`, `public.v_crm_outbox_cadastro_pendente.cadastro_waits`, `public.v_crm_outbox_cadastro_pendente.created_at`, `public.v_crm_outbox_cadastro_pendente.id`, `public.v_crm_outbox_cadastro_pendente.last_error_code`, `public.v_crm_outbox_cadastro_pendente.normalized_phone`, `public.v_crm_outbox_cadastro_pendente.status`, `public.v_crm_outbox_cadastro_pendente.updated_at`
+- **constraints** adicionado (1): `public.crm_sync_outbox.crm_sync_outbox_cadastro_waits_check`
+- **functions** adicionado (5): `public.evento_inbox_efeito_colaborador()`, `public.eventos_aplicar_efeito_colaborador(p_tipo text, p_ids jsonb, p_dados jsonb)`, `public.eventos_reaplicar_colaboradores(p_limite integer)`, `public.external_sync_colaborador(p_dp_colaborador_id text, p_email text, p_full_name text, p_phone_e164 text, p_active boolean)`, `public.requeue_crm_sync_outbox(p_status text, p_error_code text, p_limit integer)`
+- **functions** alterado (1): `public.fail_crm_sync_outbox(p_id uuid, p_lease_token uuid, p_error_code text)`
+- **migrations** adicionado (5): `20261218090000_crm_outbox_cadastro_pendente`, `20261219120000_ct086_desliga_expurgo_lixeira_contatos`, `20261219130000_cliente_respondeu_outbox_v1`, `20261219140000_cliente_respondeu_cadastra_destino`, `20261219160300_eventos_inbox_colaborador`
+- **triggers** adicionado (1): `public.evento_inbox.evento_inbox_colaborador`
+- **views** adicionado (1): `public.v_crm_outbox_cadastro_pendente`
+
 ## 2026-12-18 23:10 UTC
 
 - **functions** alterado (2): `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`, `public.talkx_audience_query(p_rules jsonb, p_contact_ids uuid[], p_respect_suppression boolean)`

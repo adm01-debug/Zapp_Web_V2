@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `68f5dcec43856c155071f4bf46932ac23224e5d0` (2026-12-19T03:28:10Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5cc73792c43b1b4535c66b9be27257455ae5f4e8` (2026-12-20T08:01:22Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -442,7 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104293 nós · 178577 arestas · 9356 comunidades · grafo do commit `68f5dcec`
+- 104293 nós · 178577 arestas · 9356 comunidades · grafo do commit `5cc73792`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), TalkXSuppression.tsx (1583), react (1390), lucide-react (1364), cn (1092), vitest (945), ExternalProductManagement.tsx (595), validation.ts (593), ref_node_fs (568), DashboardView.tsx (550), ref_https (521), chat.ts (446)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -453,15 +453,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (19)
 - docs/DB-INVENTORY.md (18)
 - docs/talkx/ESTADOS.md (17)
-- docs/pendencias/_ordem.md (16)
+- docs/pendencias/_ordem.md (15)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
 - .github/workflows/db-guard.yml (11)
 - src/integrations/supabase/types.ts (11)
 - src/components/inbox/chat/ChatInputArea.tsx (9)
-- src/components/multiplix/MultiplixView.tsx (8)
 - src/components/team-chat/TeamChatPanel.tsx (8)
 - supabase/schema-catalog.json (8)
 - scripts/db-audit/dashboard-rls-authorization.test.sh (7)
+- src/components/multiplix/MultiplixView.tsx (7)
 - src/components/team-chat/useTeamChatPanel.ts (7)
 
 ## Workflows
@@ -587,6 +587,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-20 `5cc73792` Contrato DB offline: remover o container da mutação antes da base (#4268)
+- 2026-12-20 `2d25d9a3` Conserta o Contrato DB offline, vermelho na main desde 16/12 (#4266)
 - 2026-12-19 `68f5dcec` docs(producao): reverifica os fluxos 1, 5 e 8 — o que estava quebrado já foi curado (#4259)
 - 2026-12-19 `034f192d` fix(automations): badge deixa de negar o motor de execução que já existe (#4255)
 - 2026-12-19 `cf79ec18` feat(settings): aba Meu perfil para o usuário editar os próprios dados (#4254)
@@ -600,8 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `596aa33b` chore(testes): cobre helper de etiquetas e fixtures do Singu (E18/CT-004) (#3976)
 - 2026-12-18 `386cdc6a` ⬆️ docker: bump golang from `70bd7dd` to `116c17d` in /infrastructure/preview-egress-proxy (#4000)
 - 2026-12-18 `3a42987e` feat(multiplix): autosave do rascunho salvo entra na main (F78) (#4103)
-- 2026-12-18 `c75312b3` docs(crm): pedido formal ao Singu (CT-111/CT-112) e reconciliação dos 2 cards (#3955)
-- 2026-12-18 `63a01673` chore(docs): fecha X049, X111, X128, X089, X096, CT-052, DASH-087 e CT-040 (8 ledgers) (#3899)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

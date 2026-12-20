@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "68f5dcec43856c155071f4bf46932ac23224e5d0",
+  "sha": "5cc73792c43b1b4535c66b9be27257455ae5f4e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-19 04:13 UTC",
+  "generated_at": "2026-12-20 08:14 UTC",
   "files_total": 15403,
   "code_files": 8864,
   "code_lines": 1349819
@@ -486537,10 +486537,28 @@
   }
  },
  "git": {
-  "sha": "68f5dcec43856c155071f4bf46932ac23224e5d0",
+  "sha": "5cc73792c43b1b4535c66b9be27257455ae5f4e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "5cc73792",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "Contrato DB offline: remover o container da mutação antes da base (#4268)",
+    "files": [
+     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh"
+    ]
+   },
+   {
+    "sha": "2d25d9a3",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "Conserta o Contrato DB offline, vermelho na main desde 16/12 (#4266)",
+    "files": [
+     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh"
+    ]
+   },
    {
     "sha": "68f5dcec",
     "date": "2026-12-19",
@@ -486871,36 +486889,11 @@
     "files": [
      "docs/pendencias/busca-a-k-do-ma-dulo-x054.md"
     ]
-   },
-   {
-    "sha": "a07403f7",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(talkx): catálogo de variáveis inclui {{telefone}} e {{data}} (X087) (#3862)",
-    "files": [
-     "docs/pendencias/editor-a-nico-de-mensagem-x087.md",
-     "src/components/talkx/__tests__/TalkXMessageEditor.test.tsx",
-     "src/components/talkx/kit/constants.ts",
-     "src/components/talkx/useCampaignEditor.ts"
-    ]
-   },
-   {
-    "sha": "bd4c24e6",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(talkx): botão de enviar relatório da campanha por e-mail (edge órfã ganha chamador) (#4253)",
-    "files": [
-     "ESTADO.md",
-     "src/components/talkx/report/TalkXCampaignReport.tsx",
-     "src/components/talkx/report/__tests__/TalkXCampaignReport.emailRelatorio.test.tsx",
-     "src/hooks/integrations/__tests__/useTalkXReportEmail.test.ts",
-     "src/hooks/integrations/useTalkXReportEmail.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "ESTADO.md",
+    "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
    ],
    [
@@ -486976,7 +486969,7 @@
     1
    ],
    [
-    "docs/pendencias/conferir-promessas-antes-de-sugerir-ia074.md",
+    "ESTADO.md",
     1
    ]
   ]

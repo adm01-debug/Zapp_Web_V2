@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "68f5dcec43856c155071f4bf46932ac23224e5d0",
+  "commit": "5cc73792c43b1b4535c66b9be27257455ae5f4e8",
   "branch": "main",
-  "data_commit": "2026-12-19T03:28:10Z",
+  "data_commit": "2026-12-20T08:01:22Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5cc73792",
+    "data": "2026-12-20",
+    "assunto": "Contrato DB offline: remover o container da mutação antes da base (#4268)"
+   },
+   {
+    "sha": "2d25d9a3",
+    "data": "2026-12-20",
+    "assunto": "Conserta o Contrato DB offline, vermelho na main desde 16/12 (#4266)"
+   },
    {
     "sha": "68f5dcec",
     "data": "2026-12-19",
@@ -121,19 +131,9 @@
     "sha": "bc629304",
     "data": "2026-12-18",
     "assunto": "docs(ledger): corrige a lição de UI (S46) e fecha a conferência dos guards do banco (F93) (#3886)"
-   },
-   {
-    "sha": "f3c8d933",
-    "data": "2026-12-18",
-    "assunto": "feat(inbox): botao de ligar da mensagem interativa abre a central (Hello V3) (#3851)"
-   },
-   {
-    "sha": "4d7f77f0",
-    "data": "2026-12-18",
-    "assunto": "docs(contatos): tipos canonicos, decisao Sicoob, delete_contact e fonte de icone/cor (C100-94) (#3877)"
    }
   ],
-  "arquivos_mudados_7d": 850,
+  "arquivos_mudados_7d": 817,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 867
+    "mudancas": 865
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 527
+    "mudancas": 526
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
@@ -238,10 +238,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/multiplix/MultiplixView.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/team-chat/TeamChatPanel.tsx",
     "mudancas": 8
    },
@@ -251,6 +247,10 @@
    },
    {
     "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/multiplix/MultiplixView.tsx",
     "mudancas": 7
    },
    {
@@ -278,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/inbox/tabs/NotesTab.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/talkx/TalkXSuppression.tsx",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/hooks/team-chat/README.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
     "mudancas": 6
    }
   ],
