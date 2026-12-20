@@ -50,6 +50,19 @@ contra a tabela errada do `talkx_campaign_report`). Sucessor: módulo TalkX inte
 (`src/hooks/integrations/useTalkXTemplates.ts`, `supabase/functions/talkx-send/*`). Nenhuma PR aberta ou
 mergeada toca nessas duas tabelas. DROP é seguro (0 dependência externa) mas é decisão do dono (DDL).
 
+## Talk X — métricas de template superadas (varredura de 20/12/2026)
+
+Varredura das 261 RPCs com `EXECUTE` para `authenticated`, cruzada com `src/`, `supabase/functions/`,
+`pg_policies`, `cron.job` e o `prosrc` das demais funções de `public`.
+
+| Objeto | Decisão | Por quê |
+|---|---|---|
+| `talkx_template_library_kpis` | sem tela, mantida | Superada por `talkx_template_library_stats`, que é a que `TalkXTemplates.tsx` usa nos 4 KPIs da tela 04 (X091) e que já traz a comparação com o período anterior. A `_kpis` devolve a lista por template numa janela fixa de 90 dias, sem recorte nem base mínima — ligar à UI duplicaria o cálculo e daria número divergente do ranking. |
+| `talkx_template_metrics` | sem tela, mantida | Mesmo caso, por template: o painel lateral da tela 04 monta o ranking a partir da view `talkx_campaign_metrics` com base mínima (T04-039). Dois caminhos para a mesma taxa é como o número começa a divergir. |
+
+`talkx_campaign_reply_stats` **saiu desta lista**: era órfã de verdade (o relatório lia `replied_at` só na
+amostra e não media tempo nenhum) e ganhou tela no card "Tempo até a resposta" do relatório da campanha.
+
 ## Rate limit do catálogo — tabela antiga
 
 `catalog_rate_limits`. Obsoleta desde `20261003122707_catalogo_rate_limit_hits_append_only.sql` (comentário
