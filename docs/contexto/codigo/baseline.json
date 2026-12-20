@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3a6edf00d3f4f63a4c5a25000cfe64ee7a23ebb8",
+  "commit": "1e16f64671b7fa127b0bd0bd56253294c25b419b",
   "branch": "main",
-  "data_commit": "2026-12-20T08:23:55Z",
+  "data_commit": "2026-12-20T08:50:58Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "1e16f646",
+    "data": "2026-12-20",
+    "assunto": "feat(admin): tela dos sistemas externos que enviam pelo Zapp (#4270)"
+   },
+   {
+    "sha": "1c99fe7d",
+    "data": "2026-12-20",
+    "assunto": "Conserta o deploy das edges, vermelho na main desde 15/12 (#4267)"
+   },
    {
     "sha": "3a6edf00",
     "data": "2026-12-20",
@@ -121,19 +131,9 @@
     "sha": "5147e65b",
     "data": "2026-12-18",
     "assunto": "refactor(inbox): dialogKeys vira fonte unica dos tipos de dialogo do chat (#3930)"
-   },
-   {
-    "sha": "82849818",
-    "data": "2026-12-18",
-    "assunto": "chore(ci): guard de coerencia entre checks obrigatorios e workflows (#3926)"
-   },
-   {
-    "sha": "ea454c6e",
-    "data": "2026-12-18",
-    "assunto": "feat(i18n): idioma escolhido sobrevive ao reload e espanhol completo (L-16) (#3917)"
    }
   ],
-  "arquivos_mudados_7d": 821,
+  "arquivos_mudados_7d": 826,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "ESTADO.md",
@@ -242,6 +242,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 8
    },
@@ -255,10 +259,6 @@
    },
    {
     "arquivo": "src/components/team-chat/useTeamChatPanel.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
     "mudancas": 7
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/team-chat/README.md",
+    "arquivo": "supabase/config.toml",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15557,
-  "arquivos_codigo": 5693,
-  "linhas_codigo": 1044258,
+  "arquivos_total": 15560,
+  "arquivos_codigo": 5696,
+  "linhas_codigo": 1045098,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 153,
-  "componentes": 991,
-  "hooks": 614,
+  "componentes": 992,
+  "hooks": 615,
   "edge_functions": 103,
   "tabelas": 276,
   "migrations": 1290,
   "cron_jobs": 56,
-  "testes": 3142,
+  "testes": 3143,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4034
@@ -684,7 +684,7 @@
   },
   "scripts/edge-deploy": {
    "arquivos": 32,
-   "linhas": 4959
+   "linhas": 5120
   },
   "scripts/eslint": {
    "arquivos": 2,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1209,
-   "linhas": 191860
+   "arquivos": 1210,
+   "linhas": 192114
   },
   "src/i18n": {
    "arquivos": 2,
@@ -807,8 +807,8 @@
    "linhas": 131
   },
   "src/pages": {
-   "arquivos": 96,
-   "linhas": 14302
+   "arquivos": 98,
+   "linhas": 14727
   },
   "src/providers": {
    "arquivos": 10,

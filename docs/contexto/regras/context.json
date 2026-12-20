@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3a6edf00d3f4f63a4c5a25000cfe64ee7a23ebb8",
+  "sha": "1e16f64671b7fa127b0bd0bd56253294c25b419b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 08:25 UTC",
-  "files_total": 15406,
-  "code_files": 8867,
-  "code_lines": 1350263
+  "generated_at": "2026-12-20 08:52 UTC",
+  "files_total": 15409,
+  "code_files": 8870,
+  "code_lines": 1351103
  },
  "version": "1.3.2",
- "facts_hash": "6df45ab97f24f54c",
+ "facts_hash": "4c11996331062fd2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3201,
-   ".tsx": 2726,
-   ".ts": 2298,
+   ".tsx": 2728,
+   ".ts": 2299,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -84698,7 +84698,7 @@
      "instance_auth_event_series",
      "ops_metrics"
     ],
-    "deps_count": 40
+    "deps_count": 42
    },
    {
     "path": "",
@@ -88907,6 +88907,10 @@
     "file": "src/hooks/admin/useEntityVersions.ts"
    },
    {
+    "name": "useExternalEcosystem",
+    "file": "src/hooks/admin/useExternalEcosystem.ts"
+   },
+   {
     "name": "useFilaIa",
     "file": "src/hooks/admin/useFilaIa.ts"
    },
@@ -92045,7 +92049,7 @@
   {
    "module": "scripts",
    "files": 525,
-   "lines": 110822,
+   "lines": 110983,
    "tables": [
     "a",
     "alem_do_limite",
@@ -92731,8 +92735,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1209,
-   "lines": 191860,
+   "files": 1210,
+   "lines": 192114,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -92868,6 +92872,7 @@
     "useCrmOutboxCadastroPendente.ts: CrmCadastroPendente, mapCrmCadastroPendente, mapCrmCadastroPendenteLista, formatarTelefone, LIMITE_TRIAGEM, useCrmOutboxCadastroPendente",
     "useCrmSyncHealth.ts: CrmSyncHealth, CrmSyncMotor, mapCrmSyncMotor, mapCrmSyncHealth, motorDesconhecido, CrmSyncGravidade",
     "useEntityVersions.ts: EntityVersionRow, ENTITY_VERSIONS_LIMIT, RESUMO_EXCLUIDO, entityVersionsKey, deletedEntitiesKey, EntityVersionsData",
+    "useExternalEcosystem.ts: LIMITE_POR_TABELA, LIMITE_FALHAS, ProjetoExterno, FalhaDeEnvio, EcossistemaExterno, montarEcossistema",
     "useFilaIa.ts: JanelaFilaIa, JANELAS_FILA_IA, TotaisFilaIa, FalhaAgrupada, EstadoDaFila, FalhaRecente",
     "useMatrizDeIdentidades.ts: Identidade, ResumoDeIdentidades, CHAVE_MATRIZ_DE_IDENTIDADES, separarLista, precisaDeAtencao, papelEstaDivergente",
     "useMetricasOperacao.ts: JanelaMetricas, JANELAS, EnvioPorStatus, EnvioPorConexao, MetricasEnvio, OperacaoConexao",
@@ -92899,8 +92904,7 @@
     "useSentimentTrend.ts: SentimentTrendDay, SentimentTrendWindow, SentimentTrendResult, useSentimentTrend",
     "useAssistantGateway.ts: useAssistantGateway",
     "useAssistantProfile.ts: Atividade, AjudaPreferida, TomPreferido, AssistantProfile, DEFAULT_ASSISTANT_PROFILE, useAssistantProfile",
-    "useContactAgenda.ts: AgendaItem, CreateReminderInput, useContactAgenda",
-    "useDailyBrief.ts: useDailyBrief"
+    "useContactAgenda.ts: AgendaItem, CreateReminderInput, useContactAgenda"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -93271,8 +93275,8 @@
   },
   {
    "module": "src/pages",
-   "files": 96,
-   "lines": 14302,
+   "files": 98,
+   "lines": 14727,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -93317,12 +93321,12 @@
     "ClientErrorsPanel.tsx: ClientErrorsPanel",
     "CrmOutboxCadastroPendentePanel.tsx: CrmOutboxCadastroPendentePanel",
     "CrmSyncHealthPanel.tsx: CrmSyncHealthPanel",
+    "ExternalEcosystemPanel.tsx: ExternalEcosystemPanel",
     "OperationsMetricsPanel.tsx: OperationsMetricsPanel",
     "SystemHealthPanel.tsx: SystemHealthPanel",
     "TelemetryStatsCards.tsx: TelemetryStatsCards",
     "TelemetryTable.tsx: TelemetryTable",
-    "TelemetryTopOffenders.tsx: TelemetryTopOffenders",
-    "telemetryTypes.ts: TelemetryRow, SeverityFilter, TimeFilter"
+    "TelemetryTopOffenders.tsx: TelemetryTopOffenders"
    ],
    "docs": [
     "AccessDenied.test.tsx: Tela de acesso negado: explica e dá saída. O ponto de controle de \"reduzir movimento\" é o `useReducedMotion` do framer-motion (é ele que lê `prefers-reduced-motion` no app), por isso o mock está no hook. A rota atual é lida de verdade pelo router (`useLocation`) — o teste prova o destino de cada bot …",
@@ -93429,13 +93433,13 @@
     "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
     "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
     "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
+    "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx",
     "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
     "src/pages/admin-telemetria/SystemHealthPanel.tsx",
     "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
     "src/pages/admin-telemetria/TelemetryTable.tsx",
     "src/pages/admin-telemetria/TelemetryTopOffenders.tsx",
-    "src/pages/admin-telemetria/telemetryTypes.ts",
-    "src/pages/admin-telemetria/telemetryUtils.tsx"
+    "src/pages/admin-telemetria/telemetryTypes.ts"
    ]
   },
   {
@@ -118202,6 +118206,14 @@
     "text": "A recusa não pode virar \"fila vazia\": vira erro com o texto único de acesso negado."
    },
    {
+    "file": "src/hooks/admin/useExternalEcosystem.ts",
+    "text": "* O que decide negócio e só se vê cruzando as tabelas: projeto cadastrado e ativo **sem"
+   },
+   {
+    "file": "src/hooks/admin/useExternalEcosystem.ts",
+    "text": "* `external_project_keys` guarda só `api_key_hash` e a policy dá apenas SELECT; esta tela"
+   },
+   {
     "file": "src/hooks/admin/useFilaIa.ts",
     "text": "mesma: recusa de permissão, função ainda não aplicada no banco (a migration"
    },
@@ -121476,6 +121488,10 @@
    {
     "file": "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
     "text": "Mostra apenas se o segredo EXISTE — nenhum valor de credencial chega ao navegador."
+   },
+   {
+    "file": "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx",
+    "text": "policy dá apenas SELECT. Cadastrar projeto, girar chave e ligar/desligar colaborador segue"
    },
    {
     "file": "src/pages/admin-telemetria/SystemHealthPanel.tsx",
@@ -137230,6 +137246,16 @@
     "file": "src/hooks/admin/useEntityVersions.ts",
     "name": "RESUMO_EXCLUIDO",
     "value": "'Excluído'"
+   },
+   {
+    "file": "src/hooks/admin/useExternalEcosystem.ts",
+    "name": "LIMITE_POR_TABELA",
+    "value": "500"
+   },
+   {
+    "file": "src/hooks/admin/useExternalEcosystem.ts",
+    "name": "LIMITE_FALHAS",
+    "value": "20"
    },
    {
     "file": "src/hooks/admin/useMetricasOperacao.ts",
@@ -246349,6 +246375,46 @@
     "name": "fila limpa com motor pronto diz que está em dia e não inventa espera"
    },
    {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx",
+    "name": "ExternalEcosystemPanel"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx",
+    "name": "mostra o estado de carregamento"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx",
+    "name": "mostra a recusa de leitura sem fingir cadastro vazio"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx",
+    "name": "mostra o estado vazio quando não há projeto cadastrado"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx",
+    "name": "avisa quantos projetos ativos estão sem chave e marca a linha"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx",
+    "name": "lista as falhas de envio quando existem"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx",
+    "name": "montarEcossistema"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx",
+    "name": "cruza as cinco tabelas e põe o projeto ativo sem chave na frente"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx",
+    "name": "conta status desconhecido como falha, para não esconder problema novo"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx",
+    "name": "ignora linha sem slug e aguenta payload não-array"
+   },
+   {
     "file": "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx",
     "name": "OperationsMetricsPanel"
    },
@@ -349160,8 +349226,9 @@
   },
   "scripts/edge-deploy/smoke-functions.mjs": {
    "path": "scripts/edge-deploy/smoke-functions.mjs",
-   "lines": 215,
+   "lines": 271,
    "exports": [
+    "function serverToServerFunctions",
     "function smokeFunction",
     "function runSmokeSuite"
    ],
@@ -349178,15 +349245,18 @@
    ],
    "rule_comments": [
     "W61: origens canônicas lidas de allowed-origins.json (sincronizado com validation.ts)",
-    "verify_jwt=false is required for cron callers that cannot mint a user JWT,"
+    "verify_jwt=false is required for cron callers that cannot mint a user JWT,",
+    "credencial tem de voltar **401**, e a resposta nao pode ecoar a origem negada",
+    "Origem negada de proposito: a resposta nao pode ecoar nem liberar `*`."
    ],
    "doc": "!/usr/bin/env node"
   },
   "scripts/edge-deploy/smoke-functions.unit.mjs": {
    "path": "scripts/edge-deploy/smoke-functions.unit.mjs",
-   "lines": 142,
+   "lines": 247,
    "rule_comments": [
-    "W61: cada origem canônica deve ser aceita no smoke"
+    "W61: cada origem canônica deve ser aceita no smoke",
+    "jeito, que e o que importa: segredo faltando nao pode passar por saudavel."
    ]
   },
   "scripts/edge-deploy/stable-inventory.mjs": {
@@ -405853,6 +405923,36 @@
     "useDeletedEntities"
    ]
   },
+  "src/hooks/admin/useExternalEcosystem.ts": {
+   "path": "src/hooks/admin/useExternalEcosystem.ts",
+   "lines": 254,
+   "exports": [
+    "const LIMITE_POR_TABELA",
+    "const LIMITE_FALHAS",
+    "interface ProjetoExterno",
+    "interface FalhaDeEnvio",
+    "interface EcossistemaExterno",
+    "function montarEcossistema",
+    "function useExternalEcosystem"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_POR_TABELA",
+     "value": "500"
+    },
+    {
+     "name": "LIMITE_FALHAS",
+     "value": "20"
+    }
+   ],
+   "rule_comments": [
+    "* O que decide negócio e só se vê cruzando as tabelas: projeto cadastrado e ativo **sem",
+    "* `external_project_keys` guarda só `api_key_hash` e a policy dá apenas SELECT; esta tela"
+   ],
+   "hooks": [
+    "useExternalEcosystem"
+   ]
+  },
   "src/hooks/admin/useFilaIa.ts": {
    "path": "src/hooks/admin/useFilaIa.ts",
    "lines": 194,
@@ -445647,7 +445747,7 @@
   },
   "src/pages/AdminTelemetriaPage.tsx": {
    "path": "src/pages/AdminTelemetriaPage.tsx",
-   "lines": 241,
+   "lines": 247,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -447262,6 +447362,16 @@
     "Mostra apenas se o segredo EXISTE — nenhum valor de credencial chega ao navegador."
    ]
   },
+  "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx": {
+   "path": "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx",
+   "lines": 215,
+   "exports": [
+    "function ExternalEcosystemPanel"
+   ],
+   "rule_comments": [
+    "policy dá apenas SELECT. Cadastrar projeto, girar chave e ligar/desligar colaborador segue"
+   ]
+  },
   "src/pages/admin-telemetria/OperationsMetricsPanel.tsx": {
    "path": "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
    "lines": 261,
@@ -447479,6 +447589,23 @@
     "integração desligada aparece como estado, não como falha",
     "motor pronto e fila com item preso: volta a ser atenção, com a espera",
     "fila limpa com motor pronto diz que está em dia e não inventa espera"
+   ]
+  },
+  "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx": {
+   "path": "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx",
+   "lines": 204,
+   "is_test": true,
+   "tests": [
+    "ExternalEcosystemPanel",
+    "mostra o estado de carregamento",
+    "mostra a recusa de leitura sem fingir cadastro vazio",
+    "mostra o estado vazio quando não há projeto cadastrado",
+    "avisa quantos projetos ativos estão sem chave e marca a linha",
+    "lista as falhas de envio quando existem",
+    "montarEcossistema",
+    "cruza as cinco tabelas e põe o projeto ativo sem chave na frente",
+    "conta status desconhecido como falha, para não esconder problema novo",
+    "ignora linha sem slug e aguenta payload não-array"
    ]
   },
   "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx": {
@@ -486673,10 +486800,32 @@
   }
  },
  "git": {
-  "sha": "3a6edf00d3f4f63a4c5a25000cfe64ee7a23ebb8",
+  "sha": "1e16f64671b7fa127b0bd0bd56253294c25b419b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "1e16f646",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "feat(admin): tela dos sistemas externos que enviam pelo Zapp (#4270)",
+    "files": [
+     "src/hooks/admin/useExternalEcosystem.ts",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx",
+     "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx"
+    ]
+   },
+   {
+    "sha": "1c99fe7d",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "Conserta o deploy das edges, vermelho na main desde 15/12 (#4267)",
+    "files": [
+     "scripts/edge-deploy/smoke-functions.mjs",
+     "scripts/edge-deploy/smoke-functions.unit.mjs"
+    ]
+   },
    {
     "sha": "3a6edf00",
     "date": "2026-12-20",
@@ -486996,51 +487145,39 @@
     "files": [
      "docs/pendencias/sea-a-o-contatos-no-claude-md-c10094.md"
     ]
-   },
-   {
-    "sha": "9166480c",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "chore(pendencias): reverifica os 8 PARCIAL P2 restantes contra a main (#3868)",
-    "files": [
-     "docs/pendencias/autorizaa-a-o-por-is-admin-or-supervisor-r9.md",
-     "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y09.md",
-     "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y10.md",
-     "docs/pendencias/e2e-navegaa-a-o-tarefas-quadro-busca-global-y12.md",
-     "docs/pendencias/inlinar-predicado-de-visibilidade-no-search-cont-w41.md",
-     "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
-     "docs/pendencias/sla-de-resolua-a-o-slares.md"
-    ]
-   },
-   {
-    "sha": "4bfe8fd0",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(inbox): abre a conversa por telefone via deep link dos outros sistemas (#3835)",
-    "files": [
-     "src/components/inbox/__tests__/RealtimeInboxView.deep-link-draft.test.tsx",
-     "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx",
-     "src/hooks/system/__tests__/useDeepLinkTelefone.test.ts",
-     "src/hooks/system/useDeepLinkTelefone.ts",
-     "src/lib/__tests__/deepLinkContato.test.ts",
-     "src/lib/__tests__/telefoneBR.test.ts",
-     "src/lib/deepLinkContato.ts",
-     "src/lib/telefoneBR.ts",
-     "src/pages/Index.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/pages/AdminTelemetriaPage.tsx",
+    2
+   ],
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
    ],
    [
-    "src/hooks/admin/useCrmOutboxCadastroPendente.ts",
+    "src/hooks/admin/useExternalEcosystem.ts",
     1
    ],
    [
-    "src/pages/AdminTelemetriaPage.tsx",
+    "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx",
+    1
+   ],
+   [
+    "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx",
+    1
+   ],
+   [
+    "scripts/edge-deploy/smoke-functions.mjs",
+    1
+   ],
+   [
+    "scripts/edge-deploy/smoke-functions.unit.mjs",
+    1
+   ],
+   [
+    "src/hooks/admin/useCrmOutboxCadastroPendente.ts",
     1
    ],
    [
@@ -487089,26 +487226,6 @@
    ],
    [
     "src/components/ui/__tests__/avatar.bucket-privado.test.tsx",
-    1
-   ],
-   [
-    "src/components/ui/avatar.tsx",
-    1
-   ],
-   [
-    "src/lib/storage_object_reference.ts",
-    1
-   ],
-   [
-    "src/components/inbox/tabs/__tests__/SalesViewTab.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/tabs/journey/__tests__/JourneyExportacao.test.tsx",
-    1
-   ],
-   [
-    "src/config/service_worker.ts",
     1
    ]
   ]

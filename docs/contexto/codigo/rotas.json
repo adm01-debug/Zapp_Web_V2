@@ -263,6 +263,7 @@
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
+    "useExternalEcosystem",
     "useExternalEmpresas",
     "useExternalMessages",
     "useExternalMutation",
@@ -949,6 +950,7 @@
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
+    "useExternalEcosystem",
     "useExternalEmpresas",
     "useExternalMessages",
     "useExternalMutation",
@@ -1821,7 +1823,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1827
+   "arquivos_puxados": 1829
   },
   {
    "protegida": false,
@@ -9787,6 +9789,7 @@
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
+    "useExternalEcosystem",
     "useExternalEmpresas",
     "useExternalMessages",
     "useExternalMutation",
@@ -10438,6 +10441,7 @@
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
+    "useExternalEcosystem",
     "useExternalEmpresas",
     "useExternalMessages",
     "useExternalMutation",
@@ -11274,7 +11278,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1726
+   "arquivos_puxados": 1728
   },
   {
    "id": "team-chat",
@@ -11565,6 +11569,7 @@
     "useClientErrors",
     "useCrmOutboxCadastroPendente",
     "useCrmSyncHealth",
+    "useExternalEcosystem",
     "useFilaIa",
     "useMemo",
     "useMetricasOperacao",
@@ -11577,6 +11582,7 @@
     "useClientErrors",
     "useCrmOutboxCadastroPendente",
     "useCrmSyncHealth",
+    "useExternalEcosystem",
     "useFilaIa",
     "useMetricasOperacao",
     "useReparoAudios",
@@ -11607,7 +11613,7 @@
     "note",
     "status"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 42
   },
   {
    "id": "themes",
