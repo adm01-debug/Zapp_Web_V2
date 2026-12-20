@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3f82ece7dd8adbf43862aa8396eae3ceab56d212",
+  "commit": "b368f8d678fa3af5a2bdab5d75ad4e942f448fe2",
   "branch": "main",
-  "data_commit": "2026-12-20T14:33:56-03:00",
+  "data_commit": "2026-12-20T15:02:20-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b368f8d6",
+    "data": "2026-12-20",
+    "assunto": "docs(agentes): corrige o motivo do vermelho da Vercel e registra os dois projetos (#4286)"
+   },
    {
     "sha": "3f82ece7",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "236ca6e0",
     "data": "2026-12-19",
     "assunto": "feat(ia): restaura o verificador de promessas do IA-074 (cadeia de supersessão terminava no vazio) (#4243)"
-   },
-   {
-    "sha": "f3950d22",
-    "data": "2026-12-18",
-    "assunto": "fix(talkx): restaura exclusão de consentimento revogado na audiência (X126) (#3794)"
    }
   ],
-  "arquivos_mudados_7d": 873,
+  "arquivos_mudados_7d": 868,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 297
+    "mudancas": 296
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
@@ -246,6 +246,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/agentes/vercel-deploy.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/multiplix/MultiplixView.tsx",
     "mudancas": 7
    },
@@ -255,10 +259,6 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/agentes/vercel-deploy.md",
     "mudancas": 6
    },
    {

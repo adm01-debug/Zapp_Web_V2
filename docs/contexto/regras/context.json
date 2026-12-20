@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "3f82ece7dd8adbf43862aa8396eae3ceab56d212",
+  "sha": "b368f8d678fa3af5a2bdab5d75ad4e942f448fe2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 17:35 UTC",
+  "generated_at": "2026-12-20 18:14 UTC",
   "files_total": 15421,
   "code_files": 8881,
   "code_lines": 1354746
@@ -488637,10 +488637,19 @@
   }
  },
  "git": {
-  "sha": "3f82ece7dd8adbf43862aa8396eae3ceab56d212",
+  "sha": "b368f8d678fa3af5a2bdab5d75ad4e942f448fe2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b368f8d6",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): corrige o motivo do vermelho da Vercel e registra os dois projetos (#4286)",
+    "files": [
+     "docs/agentes/vercel-deploy.md"
+    ]
+   },
    {
     "sha": "3f82ece7",
     "date": "2026-12-20",
@@ -489005,15 +489014,6 @@
      "src/lib/__tests__/tags.test.ts",
      "src/services/crm/__tests__/singu-adapter.test.ts"
     ]
-   },
-   {
-    "sha": "386cdc6a",
-    "date": "2026-12-18",
-    "author": "dependabot[bot]",
-    "subject": "⬆️ docker: bump golang from `70bd7dd` to `116c17d` in /infrastructure/preview-egress-proxy (#4000)",
-    "files": [
-     "infrastructure/preview-egress-proxy/Dockerfile"
-    ]
    }
   ],
   "hot_files": [
@@ -489040,6 +489040,10 @@
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
+   ],
+   [
+    "docs/agentes/vercel-deploy.md",
+    1
    ],
    [
     "src/components/team-chat/department-management/DepartmentAuditView.tsx",
@@ -489091,10 +489095,6 @@
    ],
    [
     "src/vendor/promo-tarefas/adapters/supabaseRobosTarefa.ts",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
     1
    ]
   ]
