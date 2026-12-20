@@ -25,6 +25,36 @@ const INTERNAL_AUTH_FUNCTIONS = new Set([
 ]);
 const DISABLED_FUNCTIONS = new Map([['public-api', 410], ['sync-call-records', 410]]);
 
+/**
+ * Edges servidor-a-servidor do kit vendorizado `promo-tarefas`
+ * (`.promo-tarefas.lock`, fonte: adm01-debug/promo-tarefas).
+ *
+ * Elas nao respondem preflight de CORS, e isso e de proposito: quem as chama e o
+ * pg_cron (`x-cron-secret`) ou outro sistema do ecossistema (assinatura HMAC),
+ * nunca um navegador. Cobrar `access-control-allow-origin` delas reprovava as
+ * quatro e derrubava o job inteiro do deploy (`Edge smoke: 99/103`), sem que
+ * houvesse nada errado na producao. Editar a copia para calar o smoke tambem
+ * nao e opcao: `scripts/ci/promo-tarefas-vendor.unit.mjs` reprova qualquer
+ * edicao local, e a mudanca teria de nascer no repositorio de origem.
+ *
+ * A prova de vida aqui e outra, e mais forte que o preflight: POST sem
+ * credencial tem de voltar **401**, e a resposta nao pode ecoar a origem negada
+ * nem `*`. Isso confirma de uma vez que a funcao esta no ar, que ela falha
+ * fechada e que nao abriu CORS para qualquer um. Um 500 nesse probe quer dizer
+ * segredo faltando no ambiente (`sem_segredo`), que e falha de verdade.
+ *
+ * O conjunto e DERIVADO do lock, nao escrito a mao: edge vendorizada nova entra
+ * sozinha, e uma que saia do kit volta a ser cobrada como as outras.
+ */
+export function serverToServerFunctions(lock) {
+  const nomes = new Set();
+  for (const pasta of Object.values(lock?.pastas ?? {})) {
+    const casado = /^supabase\/functions\/([a-z0-9][a-z0-9-]*)$/u.exec(pasta?.destino ?? '');
+    if (casado) nomes.add(casado[1]);
+  }
+  return nomes;
+}
+
 function parseArgs(argv) {
   const args = {
     manifestPath: 'supabase/deployment-manifest.json',
@@ -70,9 +100,30 @@ async function fetchWithRetry(url, init, { retries, expectedStatuses, fetchImpl 
   throw lastError;
 }
 
-export async function smokeFunction({ fn, baseUrl, retries, allowedOrigins = CANONICAL_ORIGINS, fetchImpl = fetch }) {
+export async function smokeFunction({ fn, baseUrl, retries, allowedOrigins = CANONICAL_ORIGINS, serverToServer = false, fetchImpl = fetch }) {
   const url = `${baseUrl.replace(/\/$/, '')}/${encodeURIComponent(fn.name)}`;
   try {
+    if (serverToServer) {
+      // Origem negada de proposito: a resposta nao pode ecoar nem liberar `*`.
+      const unauthenticated = await fetchWithRetry(url, {
+        method: 'POST',
+        headers: { Origin: DEFAULT_DENIED_ORIGIN, 'Content-Type': 'application/json' },
+        body: '{}',
+      }, { retries, expectedStatuses: [401], fetchImpl });
+      const echoed = unauthenticated.headers.get('access-control-allow-origin');
+      const credentialGate = {
+        status: unauthenticated.status,
+        allow_origin: echoed,
+        passed: unauthenticated.status === 401 && echoed !== DEFAULT_DENIED_ORIGIN && echoed !== '*',
+      };
+      return {
+        name: fn.name,
+        verify_jwt: fn.verify_jwt,
+        server_to_server: true,
+        passed: credentialGate.passed,
+        checks: { credential_gate: credentialGate },
+      };
+    }
     // W61: testar CORS para cada origem canônica
     const originChecks = [];
     for (const origin of allowedOrigins) {
@@ -167,10 +218,15 @@ async function runPool(items, concurrency, worker) {
 export async function runSmokeSuite(args) {
   const manifest = JSON.parse(await readFile(args.manifestPath, 'utf8'));
   verifyManifestDigest(manifest);
+  // Lock ausente (checkout parcial) => conjunto vazio: toda funcao volta a ser
+  // cobrada pelo preflight, que e o comportamento antigo. Falha fechada.
+  let lock = null;
+  try { lock = JSON.parse(await readFile(args.lockPath ?? '.promo-tarefas.lock', 'utf8')); } catch { lock = null; }
+  const serverToServer = serverToServerFunctions(lock);
   const results = await runPool(
     manifest.functions,
     args.concurrency,
-    (fn) => smokeFunction({ fn, baseUrl: args.baseUrl, retries: args.retries }),
+    (fn) => smokeFunction({ fn, baseUrl: args.baseUrl, retries: args.retries, serverToServer: serverToServer.has(fn.name) }),
   );
   const passed = results.filter((result) => result.passed).length;
   const evidence = {
