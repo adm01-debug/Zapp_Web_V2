@@ -10,7 +10,7 @@
  * Vermelho antes da correção: a tela pedia `full: true` e o hook devolvia a caixa
  * inteira (`range(0,999)` em sequência, 1.738 itens renderizados).
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import { createElement, createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
@@ -121,10 +121,11 @@ function setup(totalThreads = 1738): { records: Records; client: QueryClient } {
   const threads = Array.from({ length: totalThreads }, (_, index) => makeThread(index + 1));
   vi.mocked(callGmailFunction).mockResolvedValue({ accounts: [MOCK_ACCOUNT] });
   // PE-09: a busca consulta a RPC search_email_threads (corpo/anexo); aqui ela não casa nada.
-  // `as never` em vez de Awaited<ReturnType<typeof supabase.rpc>>: com o catalogo
-  // regenerado (594 funcoes) instanciar o retorno do rpc estoura o limite do
-  // compilador (TS2589). Mesmo padrao ja usado em SupervisorCopilot.test.tsx.
-  vi.mocked(supabase.rpc).mockResolvedValue({ data: [], error: null } as never);
+  // O cast do mock nao passa pelo tipo de `supabase.rpc`: com o catalogo
+  // regenerado (594 funcoes) qualquer instanciacao do tipo do rpc estoura o
+  // limite do compilador (TS2589). `as never` nao resolve — o parametro do
+  // mockResolvedValue ainda instancia o retorno.
+  (supabase.rpc as unknown as Mock).mockResolvedValue({ data: [], error: null });
   vi.mocked(supabase.from).mockImplementation((table: string) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return makeRecordingChain(records, table, table === 'email_threads' ? threads : [], threads.length) as any;
