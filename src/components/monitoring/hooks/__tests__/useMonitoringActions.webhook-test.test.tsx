@@ -118,6 +118,6 @@ describe('useMonitoringActions — testWebhookDelivery', () => {
 
     expect(mocks.deleteChamado).not.toHaveBeenCalled();
     expect(result.current.webhookTest.status).toBe('error');
-    expect(result.current.webhookTest.message).toBe('Mensagem não persistida');
+    expect(result.current.webhookTest.message).toBe('edge fora do ar');
   });
 });
