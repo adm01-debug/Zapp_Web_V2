@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "88001f323fc5cd122483adaa2832890abf7c511f",
+  "commit": "e73a0211253b573569e4979525f3085cd7a4ab4a",
   "branch": "main",
-  "data_commit": "2026-12-20T10:19:29Z",
+  "data_commit": "2026-12-20T09:04:52-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e73a0211",
+    "data": "2026-12-20",
+    "assunto": "docs(pendencias): varredura das 167 tabelas vazias — 5 lacunas de tela (#4275)"
+   },
    {
     "sha": "88001f32",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "db7869c1",
     "data": "2026-12-18",
     "assunto": "fix(a11y): T75 reduced-motion nos 4 componentes restantes da Telefonia (#3940)"
-   },
-   {
-    "sha": "7465dd9f",
-    "data": "2026-12-18",
-    "assunto": "feat(paleta): placeholder com exemplos reais e veredicto dos orfaos do ledger (E12) (#3937)"
    }
   ],
-  "arquivos_mudados_7d": 833,
+  "arquivos_mudados_7d": 830,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 865
+    "mudancas": 862
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 305
+    "mudancas": 303
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15564,
+  "arquivos_total": 15565,
   "arquivos_codigo": 5700,
   "linhas_codigo": 1045776,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 3145,
   "workflows": 26,
   "scripts": 477,
-  "docs_md": 4034
+  "docs_md": 4035
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

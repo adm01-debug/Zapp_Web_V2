@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(pendencias): varredura das 167 tabelas vazias — 5 lacunas de tela (#4275)",
    "fix(monitoring): avisa quando a mensagem de teste do webhook sobra na inbox (#4272)",
    "Mostra na tela a régua que dispara os alertas de consumo de IA (e a regra que nunca é avaliada) (#4271)",
    "feat(admin): tela dos sistemas externos que enviam pelo Zapp (#4270)",
-   "Conserta o deploy das edges, vermelho na main desde 15/12 (#4267)",
-   "feat(admin): tela de triagem de cadastro pendente do CRM (#4269)"
+   "Conserta o deploy das edges, vermelho na main desde 15/12 (#4267)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

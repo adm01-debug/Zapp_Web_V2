@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "88001f323fc5cd122483adaa2832890abf7c511f",
+  "sha": "e73a0211253b573569e4979525f3085cd7a4ab4a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 10:20 UTC",
-  "files_total": 15413,
+  "generated_at": "2026-12-20 12:15 UTC",
+  "files_total": 15414,
   "code_files": 8874,
   "code_lines": 1351781
  },
@@ -487036,10 +487036,19 @@
   }
  },
  "git": {
-  "sha": "88001f323fc5cd122483adaa2832890abf7c511f",
+  "sha": "e73a0211253b573569e4979525f3085cd7a4ab4a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "e73a0211",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): varredura das 167 tabelas vazias — 5 lacunas de tela (#4275)",
+    "files": [
+     "docs/pendencias/varredura-tabelas-sem-ui-261220.md"
+    ]
+   },
    {
     "sha": "88001f32",
     "date": "2026-12-20",
@@ -487374,15 +487383,6 @@
      "src/hooks/system/useUserSettings.ts",
      "src/i18n/index.ts"
     ]
-   },
-   {
-    "sha": "bc629304",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "docs(ledger): corrige a lição de UI (S46) e fecha a conferência dos guards do banco (F93) (#3886)",
-    "files": [
-     "docs/pendencias/lia-a-o-no-claude-md-s46.md"
-    ]
    }
   ],
   "hot_files": [
@@ -487397,6 +487397,10 @@
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
+   ],
+   [
+    "docs/pendencias/varredura-tabelas-sem-ui-261220.md",
+    1
    ],
    [
     "src/components/monitoring/hooks/__tests__/useMonitoringActions.webhook-test.test.tsx",
@@ -487460,10 +487464,6 @@
    ],
    [
     "docs/PRONTO_PRODUCAO.md",
-    1
-   ],
-   [
-    "src/components/automations/AutomationCard.tsx",
     1
    ]
   ]
