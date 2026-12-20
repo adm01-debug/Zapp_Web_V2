@@ -26314,11 +26314,11 @@
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 783,
+   "linhas": 1189,
    "testa": [
     "supabase/functions/_shared/promo-tarefas/contrato.ts"
    ],
-   "casos": 59
+   "casos": 75
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",

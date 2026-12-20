@@ -15888,7 +15888,7 @@
    "modulo": "integrations/promo-tarefas",
    "arquivos": 1,
    "testes": 2,
-   "linhas": 70,
+   "linhas": 81,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

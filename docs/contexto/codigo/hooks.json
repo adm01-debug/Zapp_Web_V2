@@ -15457,7 +15457,7 @@
     "usePointerCoarse",
     "useWorkItemNotifications"
    ],
-   "linhas": 70,
+   "linhas": 81,
    "dominio": "integrations/promo-tarefas",
    "tabelas": [],
    "rpcs": [],

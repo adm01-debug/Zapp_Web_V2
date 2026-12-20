@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f96abddf260b27aae9cf37eea591fe70c3870c08",
+  "commit": "0f3d72151827b71f054855fe87a852b17635be4d",
   "branch": "main",
-  "data_commit": "2026-12-20T13:42:53-03:00",
+  "data_commit": "2026-12-20T14:08:46-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "0f3d7215",
+    "data": "2026-12-20",
+    "assunto": "feat(tarefas): telas de regras, robos e avisos do modulo Tarefas (#4277)"
+   },
    {
     "sha": "f96abddf",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "4176b808",
     "data": "2026-12-18",
     "assunto": "fix(seguranca): ZAPP-07 lista de supressao nao pode mais ser exportada (#4146)"
-   },
-   {
-    "sha": "8c23d09a",
-    "data": "2026-12-18",
-    "assunto": "docs(integracoes): publica contrato da API de mensageria do Zapp (#4147)"
    }
   ],
-  "arquivos_mudados_7d": 848,
+  "arquivos_mudados_7d": 872,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 294
+    "mudancas": 297
+   },
+   {
+    "pasta": "src/vendor/promo-tarefas",
+    "mudancas": 223
    },
    {
     "pasta": "src/hooks/integrations",
@@ -173,11 +177,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 201
-   },
-   {
-    "pasta": "src/vendor/promo-tarefas",
-    "mudancas": 197
+    "mudancas": 198
    },
    {
     "pasta": "src/components/contacts",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "ESTADO.md",
@@ -246,10 +246,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/multiplix/MultiplixView.tsx",
     "mudancas": 7
    },
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
     "mudancas": 6
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15556,
   "arquivos_codigo": 5704,
-  "linhas_codigo": 1046530,
+  "linhas_codigo": 1047206,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -656,7 +656,7 @@
   },
   "scripts/check-promo-tarefas.mjs": {
    "arquivos": 1,
-   "linhas": 149
+   "linhas": 177
   },
   "scripts/ci": {
    "arquivos": 238,
@@ -796,7 +796,7 @@
   },
   "src/integrations": {
    "arquivos": 7,
-   "linhas": 17858
+   "linhas": 17869
   },
   "src/lib": {
    "arquivos": 339,
@@ -844,7 +844,7 @@
   },
   "supabase/functions": {
    "arquivos": 509,
-   "linhas": 152112
+   "linhas": 152749
   },
   "tailwind.config.ts": {
    "arquivos": 1,
