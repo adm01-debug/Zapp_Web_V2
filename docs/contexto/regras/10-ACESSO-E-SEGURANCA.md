@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e73a021125` · branch `main` · 2026-12-20 12:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `49567ab685` · branch `main` · 2026-12-20 13:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -302,7 +302,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 1336 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 1337 arquivo(s)
 
 - `analise-prs/resgate-261118-lote2/scripts/db-audit/validate-post-apply.mjs`
 - `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193300_copilot_tick_trigger.sql`
@@ -454,7 +454,7 @@
 - `docs/contexto/supabase/migrations/20260319210228_f33bb285-7797-4bfe-93c6-94f4096b83a6.sql`
 - `docs/contexto/supabase/migrations/20260320133103_90061855-3227-445f-a47a-a15c38ac5cf2.sql`
 - `docs/contexto/supabase/migrations/20260401002519_b7df7d1f-2caf-48c2-a23b-62df9f4fc772.sql`
-- … +1186 (lista completa em `context.json`)
+- … +1187 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -954,8 +954,14 @@
 - `tarefas_fechar_papeis_preenchidos`
 - `tarefas_horas_uteis_entre`
 - `tarefas_meu_colaborador_id`
+- `tarefas_modelo_aviso_aprovar`
+- `tarefas_modelo_aviso_ligar`
+- `tarefas_modelo_aviso_salvar`
 - `tarefas_ocupantes`
 - `tarefas_pode`
+- `tarefas_pode_aprovar_aviso`
+- `tarefas_pode_configurar`
+- `tarefas_pode_configurar_algum`
 - `tarefas_pode_mudar_prazo`
 - `tarefas_pode_na_tarefa`
 - `tarefas_pode_no_anexo`
@@ -964,12 +970,16 @@
 - `tarefas_processar_evento`
 - `tarefas_publicar_ponte`
 - `tarefas_registrar_evento`
+- `tarefas_regra_remover`
+- `tarefas_regra_salvar`
 - `tarefas_resolver_responsavel`
 - `tarefas_robo_acao`
 - `tarefas_robo_antes_de_gravar`
 - `tarefas_robo_enfileirar`
 - `tarefas_robo_executar`
 - `tarefas_robo_guardar_versao`
+- `tarefas_robo_ligar`
+- `tarefas_robo_salvar`
 - `tarefas_robos_disparar`
 - `tarefas_robos_disparar_comentario`
 - `tarefas_robos_reprocessar`
@@ -1103,7 +1113,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated, anon, service_role | execute | `pg_temp.assert_permitido`, `pg_temp.assert_negado`, `is_contact_visible_to_user`, `get_visible_agent_ids`, `get_profile_id_for_user`, `is_admin_or_supervisor` |
 | grant | authenticated, anon, service_role | insert | `prova_hz503_asserts` |
 | grant | authenticated, anon, service_role | select, insert, update, delete | `password_reset_requests`, `conversation_analyses` |
-| grant | authenticated, service_role | execute | `get_department_whatsapp_credentials`, `dashboard_leaderboard`, `search_contacts`, `ai_usage_cost_summary`, `merge_contacts_atomic`, `get_department_whatsapp_credentials`, `get_crm_sync_health`, `get_crm_sync_health`, `merge_contacts_atomic`, `get_profile_id_for_user`, `get_visible_agent_ids`, `is_contact_visible_to_user`, `close_conversation_atomic`, `is_valid_talkx_schedule_timezone`, `is_valid_talkx_schedule_timezone` … +200 |
+| grant | authenticated, service_role | execute | `get_department_whatsapp_credentials`, `dashboard_leaderboard`, `search_contacts`, `ai_usage_cost_summary`, `merge_contacts_atomic`, `get_department_whatsapp_credentials`, `get_crm_sync_health`, `get_crm_sync_health`, `merge_contacts_atomic`, `get_profile_id_for_user`, `get_visible_agent_ids`, `is_contact_visible_to_user`, `close_conversation_atomic`, `is_valid_talkx_schedule_timezone`, `is_valid_talkx_schedule_timezone` … +210 |
 | grant | authenticated, service_role | select | `talkx_campaign_optouts`, `talkx_engine_health`, `talkx_engine_health`, `talkx_ddd_regions`, `security_acl_alerts`, `talkx_campaign_optouts`, `profiles`, `user_roles`, `t88_ids`, `profiles`, `profiles` |
 | grant | authenticated, service_role | select, insert, update | `messages` |
 | grant | authenticated, service_role | select, insert, update, delete | `contact_notes`, `contact_protection_policy` |
@@ -1172,7 +1182,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated, anon, PUBLIC | execute | `mcp_exec`, `mcp_exec_many` |
 | revoke | authenticated, service_role | truncate, references, trigger, maintain | `contact_notes` |
 | revoke | authenticated, service_role | update, delete, truncate | `audit_logs`, `department_audit_logs` |
-| revoke | public | all | `e2e_fixture_message`, `cleanup_link_preview_cache`, `cleanup_link_preview_cache`, `search_my_calls`, `my_calls_kpi`, `upsert_my_call`, `set_call_agent_notes`, `persist_conversation_analysis`, `replace_ai_conversation_tags`, `enqueue_crm_sync_from_closure`, `persist_conversation_analysis`, `ai_usage_outbox`, `outbox_events`, `e2e_cleanup_conversation_closures`, `talkx_benchmarks` … +10 |
+| revoke | public | all | `e2e_fixture_message`, `cleanup_link_preview_cache`, `cleanup_link_preview_cache`, `search_my_calls`, `my_calls_kpi`, `upsert_my_call`, `set_call_agent_notes`, `persist_conversation_analysis`, `replace_ai_conversation_tags`, `enqueue_crm_sync_from_closure`, `persist_conversation_analysis`, `ai_usage_outbox`, `outbox_events`, `e2e_cleanup_conversation_closures`, `talkx_benchmarks` … +20 |
 | revoke | public, anon | all | `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `ai_usage_summary`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `transfer_conversation`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `talkx_resolve_audience`, `can_access_realtime_topic`, `reopen_conversation`, `set_voip_profile_credentials`, `agent_workload`, `transfer_conversation`, `search_insights` … +56 |
 | revoke | public, anon | execute | `save_talkx_segment_draft`, `publish_talkx_segment`, `discard_talkx_segment_draft`, `archive_talkx_segment`, `restore_talkx_segment` |
 | revoke | public, anon, authenticated | all | `log_search_event`, `talkx_suppress_contact`, `talkx_suppress_contact`, `ai_rate_limit_hit`, `ai_rate_limit_purge`, `ai_budget_reservations`, `ai_budget_reserve`, `ai_budget_settle`, `ai_budget_release`, `ai_budget_reconcile`, `ai_jobs`, `get_ai_jobs_cron_secret`, `enqueue_ai_job`, `claim_ai_jobs`, `heartbeat_ai_job` … +141 |

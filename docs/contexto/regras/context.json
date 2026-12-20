@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e73a0211253b573569e4979525f3085cd7a4ab4a",
+  "sha": "49567ab6853461e77a91a516c092ce2b98f320fb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 12:15 UTC",
-  "files_total": 15414,
-  "code_files": 8874,
-  "code_lines": 1351781
+  "generated_at": "2026-12-20 13:23 UTC",
+  "files_total": 15415,
+  "code_files": 8875,
+  "code_lines": 1352388
  },
  "version": "1.3.2",
- "facts_hash": "00a4cd2b45185d79",
+ "facts_hash": "3570e76654950483",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3201,
+   ".sql": 3202,
    ".tsx": 2731,
    ".ts": 2300,
    ".mjs": 515,
@@ -43617,6 +43617,160 @@
     "raises": [],
     "tables": []
    },
+   "tarefas_pode_configurar": {
+    "args": "p_time_id text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_papeis text[]; begin if v_eu is null or p_time_id is null then return false; end if; if exists ( select 1 from public.acesso_usuario u where u.chefe_id = v_eu and u.departamento_id = p_time_id) then return true; end if; select array(select jsonb_array_elements_text( public.tarefas_config('papeis_configuram_regra', '[]'::jsonb))) into v_papeis; if array_length(v_papeis, 1) is null then return false; end if; return exists ( select 1 from public.acesso_papeis p where p.colaborador_id = v_eu and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and p.papel = any (v_papeis)); end;",
+    "raises": [],
+    "tables": [
+     "acesso_papeis",
+     "acesso_usuario",
+     "v_papeis"
+    ]
+   },
+   "tarefas_regra_salvar": {
+    "args": "p_regra jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid := nullif(p_regra->>'id', '')::uuid; v_time text := nullif(btrim(coalesce(p_regra->>'time_id', '')), ''); v_time_atual text; v_cond jsonb := coalesce(p_regra->'condicao', '[]'::jsonb); v_resp jsonb := coalesce(p_regra->'responsavel', '{\"tipo\":\"fila\"}'::jsonb); v_check jsonb := coalesce(p_regra->'checklist_modelo', '[]'::jsonb); v_concl text := coalesce(nullif(p_regra->>'conclusao', ''), 'manual'); v_evento_concl text := nullif(btrim(coalesce(p_regra->>'evento_conclusao', '')), ''); v_chave text := nullif(btrim(coalesce(p_regra->>'chave_negocio', '')), ''); v_sla numeric := nullif(p_regra->>'sla_horas_uteis', '')::numeric; begin if v_time is null then return jsonb_build_obje …",
+    "raises": [],
+    "tables": [
+     "regras_tarefa",
+     "v_id",
+     "v_time_atual"
+    ]
+   },
+   "tarefas_regra_remover": {
+    "args": "p_id uuid, p_apagar boolean default false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_time text; v_usos integer; begin select r.time_id into v_time from public.regras_tarefa r where r.id = p_id; if v_time is null then return jsonb_build_object('ok', false, 'error', 'regra_nao_encontrada'); end if; if not public.tarefas_pode_configurar(v_time) then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; if not p_apagar then update public.regras_tarefa set ativa = false, atualizado_em = now() where id = p_id; return jsonb_build_object('ok', true, 'desligada', true); end if; select count(*) into v_usos from public.tarefas t where t.regra_id = p_id; if v_usos > 0 then return jsonb_build_object('ok', false, 'error', 'regra_com_tarefas', 'tarefas', v_uso …",
+    "raises": [],
+    "tables": [
+     "regras_tarefa",
+     "tarefas",
+     "v_time",
+     "v_usos"
+    ]
+   },
+   "tarefas_robo_salvar": {
+    "args": "p_robo jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid := nullif(btrim(coalesce(p_robo->>'id', '')), '')::uuid; v_quadro uuid := nullif(btrim(coalesce(p_robo->>'quadro_id', '')), '')::uuid; v_gatilho text := btrim(coalesce(p_robo->>'gatilho', '')); v_acoes jsonb := coalesce(p_robo->'acoes', '[]'::jsonb); v_condicao jsonb := coalesce(p_robo->'condicao', '[]'::jsonb); v_coluna uuid := nullif(btrim(coalesce(p_robo->>'coluna_id', '')), '')::uuid; v_campo text := nullif(btrim(coalesce(p_robo->>'campo', '')), ''); v_evento text := nullif(btrim(coalesce(p_robo->>'evento', '')), ''); v_regra uuid := nullif(btrim(coalesce(p_robo->>'regra_id', '')), '')::uuid; v_chave text := nullif(btrim(coalesce(p_robo->>'chave_negocio', '')), ''); v_t …",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements",
+     "regras_tarefa",
+     "tarefa_colunas",
+     "tarefa_modelos_aviso",
+     "tarefa_quadros",
+     "tarefa_robos",
+     "v_id",
+     "v_time",
+     "v_time_atual"
+    ]
+   },
+   "tarefas_robo_ligar": {
+    "args": "p_id uuid, p_ativo boolean",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_time text; begin select q.time_id into v_time from public.tarefa_robos r join public.tarefa_quadros q on q.id = r.quadro_id where r.id = p_id; if v_time is null then return jsonb_build_object('ok', false, 'error', 'robo_nao_encontrado'); end if; if not public.tarefas_pode_configurar(v_time) then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; update public.tarefa_robos set ativo = p_ativo where id = p_id; return jsonb_build_object('ok', true, 'ativo', p_ativo); end;",
+    "raises": [],
+    "tables": [
+     "tarefa_quadros",
+     "tarefa_robos",
+     "v_time"
+    ]
+   },
+   "tarefas_pode_configurar_algum": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_papeis text[]; begin if v_eu is null then return false; end if; if exists (select 1 from public.acesso_usuario u where u.chefe_id = v_eu and u.departamento_id is not null) then return true; end if; select array(select jsonb_array_elements_text( public.tarefas_config('papeis_configuram_regra', '[]'::jsonb))) into v_papeis; if array_length(v_papeis, 1) is null then return false; end if; return exists ( select 1 from public.acesso_papeis p where p.colaborador_id = v_eu and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and p.papel = any (v_papeis)); end;",
+    "raises": [],
+    "tables": [
+     "acesso_papeis",
+     "acesso_usuario",
+     "v_papeis"
+    ]
+   },
+   "tarefas_pode_aprovar_aviso": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_papeis text[]; begin if v_eu is null then return false; end if; select array(select jsonb_array_elements_text( public.tarefas_config('papeis_aprovam_aviso', '[]'::jsonb))) into v_papeis; if array_length(v_papeis, 1) is null then return false; end if; return exists ( select 1 from public.acesso_papeis p where p.colaborador_id = v_eu and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and p.papel = any (v_papeis)); end;",
+    "raises": [],
+    "tables": [
+     "acesso_papeis",
+     "v_papeis"
+    ]
+   },
+   "tarefas_modelo_aviso_salvar": {
+    "args": "p_modelo jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid := nullif(p_modelo->>'id', '')::uuid; v_sistema text := btrim(coalesce(p_modelo->>'sistema', '')); v_nome text := btrim(coalesce(p_modelo->>'nome', '')); v_canal text := coalesce(nullif(btrim(coalesce(p_modelo->>'canal', '')), ''), 'interno'); v_texto text := btrim(coalesce(p_modelo->>'texto', '')); v_ativo boolean := coalesce((p_modelo->>'ativo')::boolean, true); v_antes public.tarefa_modelos_aviso%rowtype; v_caiu boolean := false; begin if not public.tarefas_pode_configurar_algum() then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; if v_sistema = '' or v_nome = '' or v_texto = '' then return jsonb_build_object('ok', false, 'error', 'campo_obrig …",
+    "raises": [],
+    "tables": [
+     "tarefa_modelos_aviso",
+     "v_antes",
+     "v_canal",
+     "v_id",
+     "v_texto"
+    ]
+   },
+   "tarefas_modelo_aviso_aprovar": {
+    "args": "p_id uuid, p_aprovar boolean default true",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); begin if not public.tarefas_pode_aprovar_aviso() then return jsonb_build_object('ok', false, 'error', 'sem_permissao_aprovar'); end if; if not exists (select 1 from public.tarefa_modelos_aviso where id = p_id) then return jsonb_build_object('ok', false, 'error', 'modelo_nao_encontrado'); end if; update public.tarefa_modelos_aviso set aprovado_em = case when p_aprovar then now() end, aprovado_por_id = case when p_aprovar then v_eu end where id = p_id; return jsonb_build_object('ok', true, 'aprovado', p_aprovar); end;",
+    "raises": [],
+    "tables": [
+     "tarefa_modelos_aviso"
+    ]
+   },
+   "tarefas_modelo_aviso_ligar": {
+    "args": "p_id uuid, p_ativo boolean",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if not public.tarefas_pode_configurar_algum() then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; if not exists (select 1 from public.tarefa_modelos_aviso where id = p_id) then return jsonb_build_object('ok', false, 'error', 'modelo_nao_encontrado'); end if; update public.tarefa_modelos_aviso set ativo = p_ativo where id = p_id; return jsonb_build_object('ok', true, 'ativo', p_ativo); end;",
+    "raises": [],
+    "tables": [
+     "tarefa_modelos_aviso"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -57905,6 +58059,7 @@
    "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
    "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
    "supabase/migrations/20261219196000_integ_zapp_destinos_barramento.sql",
+   "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -77072,6 +77227,166 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regra_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regra_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regra_remover",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regra_remover",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robo_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_ligar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robo_ligar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_configurar_algum",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_configurar_algum",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_aprovar_aviso",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_aprovar_aviso",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_aprovar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_aprovar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_ligar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_ligar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -94111,8 +94426,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1290,
-   "lines": 140135,
+   "files": 1291,
+   "lines": 140742,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -286460,6 +286775,160 @@
     "raises": [],
     "tables": []
    },
+   "tarefas_pode_configurar": {
+    "args": "p_time_id text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_papeis text[]; begin if v_eu is null or p_time_id is null then return false; end if; if exists ( select 1 from public.acesso_usuario u where u.chefe_id = v_eu and u.departamento_id = p_time_id) then return true; end if; select array(select jsonb_array_elements_text( public.tarefas_config('papeis_configuram_regra', '[]'::jsonb))) into v_papeis; if array_length(v_papeis, 1) is null then return false; end if; return exists ( select 1 from public.acesso_papeis p where p.colaborador_id = v_eu and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and p.papel = any (v_papeis)); end;",
+    "raises": [],
+    "tables": [
+     "acesso_papeis",
+     "acesso_usuario",
+     "v_papeis"
+    ]
+   },
+   "tarefas_regra_salvar": {
+    "args": "p_regra jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid := nullif(p_regra->>'id', '')::uuid; v_time text := nullif(btrim(coalesce(p_regra->>'time_id', '')), ''); v_time_atual text; v_cond jsonb := coalesce(p_regra->'condicao', '[]'::jsonb); v_resp jsonb := coalesce(p_regra->'responsavel', '{\"tipo\":\"fila\"}'::jsonb); v_check jsonb := coalesce(p_regra->'checklist_modelo', '[]'::jsonb); v_concl text := coalesce(nullif(p_regra->>'conclusao', ''), 'manual'); v_evento_concl text := nullif(btrim(coalesce(p_regra->>'evento_conclusao', '')), ''); v_chave text := nullif(btrim(coalesce(p_regra->>'chave_negocio', '')), ''); v_sla numeric := nullif(p_regra->>'sla_horas_uteis', '')::numeric; begin if v_time is null then return jsonb_build_obje …",
+    "raises": [],
+    "tables": [
+     "regras_tarefa",
+     "v_id",
+     "v_time_atual"
+    ]
+   },
+   "tarefas_regra_remover": {
+    "args": "p_id uuid, p_apagar boolean default false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_time text; v_usos integer; begin select r.time_id into v_time from public.regras_tarefa r where r.id = p_id; if v_time is null then return jsonb_build_object('ok', false, 'error', 'regra_nao_encontrada'); end if; if not public.tarefas_pode_configurar(v_time) then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; if not p_apagar then update public.regras_tarefa set ativa = false, atualizado_em = now() where id = p_id; return jsonb_build_object('ok', true, 'desligada', true); end if; select count(*) into v_usos from public.tarefas t where t.regra_id = p_id; if v_usos > 0 then return jsonb_build_object('ok', false, 'error', 'regra_com_tarefas', 'tarefas', v_uso …",
+    "raises": [],
+    "tables": [
+     "regras_tarefa",
+     "tarefas",
+     "v_time",
+     "v_usos"
+    ]
+   },
+   "tarefas_robo_salvar": {
+    "args": "p_robo jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid := nullif(btrim(coalesce(p_robo->>'id', '')), '')::uuid; v_quadro uuid := nullif(btrim(coalesce(p_robo->>'quadro_id', '')), '')::uuid; v_gatilho text := btrim(coalesce(p_robo->>'gatilho', '')); v_acoes jsonb := coalesce(p_robo->'acoes', '[]'::jsonb); v_condicao jsonb := coalesce(p_robo->'condicao', '[]'::jsonb); v_coluna uuid := nullif(btrim(coalesce(p_robo->>'coluna_id', '')), '')::uuid; v_campo text := nullif(btrim(coalesce(p_robo->>'campo', '')), ''); v_evento text := nullif(btrim(coalesce(p_robo->>'evento', '')), ''); v_regra uuid := nullif(btrim(coalesce(p_robo->>'regra_id', '')), '')::uuid; v_chave text := nullif(btrim(coalesce(p_robo->>'chave_negocio', '')), ''); v_t …",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements",
+     "regras_tarefa",
+     "tarefa_colunas",
+     "tarefa_modelos_aviso",
+     "tarefa_quadros",
+     "tarefa_robos",
+     "v_id",
+     "v_time",
+     "v_time_atual"
+    ]
+   },
+   "tarefas_robo_ligar": {
+    "args": "p_id uuid, p_ativo boolean",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_time text; begin select q.time_id into v_time from public.tarefa_robos r join public.tarefa_quadros q on q.id = r.quadro_id where r.id = p_id; if v_time is null then return jsonb_build_object('ok', false, 'error', 'robo_nao_encontrado'); end if; if not public.tarefas_pode_configurar(v_time) then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; update public.tarefa_robos set ativo = p_ativo where id = p_id; return jsonb_build_object('ok', true, 'ativo', p_ativo); end;",
+    "raises": [],
+    "tables": [
+     "tarefa_quadros",
+     "tarefa_robos",
+     "v_time"
+    ]
+   },
+   "tarefas_pode_configurar_algum": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_papeis text[]; begin if v_eu is null then return false; end if; if exists (select 1 from public.acesso_usuario u where u.chefe_id = v_eu and u.departamento_id is not null) then return true; end if; select array(select jsonb_array_elements_text( public.tarefas_config('papeis_configuram_regra', '[]'::jsonb))) into v_papeis; if array_length(v_papeis, 1) is null then return false; end if; return exists ( select 1 from public.acesso_papeis p where p.colaborador_id = v_eu and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and p.papel = any (v_papeis)); end;",
+    "raises": [],
+    "tables": [
+     "acesso_papeis",
+     "acesso_usuario",
+     "v_papeis"
+    ]
+   },
+   "tarefas_pode_aprovar_aviso": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_papeis text[]; begin if v_eu is null then return false; end if; select array(select jsonb_array_elements_text( public.tarefas_config('papeis_aprovam_aviso', '[]'::jsonb))) into v_papeis; if array_length(v_papeis, 1) is null then return false; end if; return exists ( select 1 from public.acesso_papeis p where p.colaborador_id = v_eu and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and p.papel = any (v_papeis)); end;",
+    "raises": [],
+    "tables": [
+     "acesso_papeis",
+     "v_papeis"
+    ]
+   },
+   "tarefas_modelo_aviso_salvar": {
+    "args": "p_modelo jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid := nullif(p_modelo->>'id', '')::uuid; v_sistema text := btrim(coalesce(p_modelo->>'sistema', '')); v_nome text := btrim(coalesce(p_modelo->>'nome', '')); v_canal text := coalesce(nullif(btrim(coalesce(p_modelo->>'canal', '')), ''), 'interno'); v_texto text := btrim(coalesce(p_modelo->>'texto', '')); v_ativo boolean := coalesce((p_modelo->>'ativo')::boolean, true); v_antes public.tarefa_modelos_aviso%rowtype; v_caiu boolean := false; begin if not public.tarefas_pode_configurar_algum() then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; if v_sistema = '' or v_nome = '' or v_texto = '' then return jsonb_build_object('ok', false, 'error', 'campo_obrig …",
+    "raises": [],
+    "tables": [
+     "tarefa_modelos_aviso",
+     "v_antes",
+     "v_canal",
+     "v_id",
+     "v_texto"
+    ]
+   },
+   "tarefas_modelo_aviso_aprovar": {
+    "args": "p_id uuid, p_aprovar boolean default true",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); begin if not public.tarefas_pode_aprovar_aviso() then return jsonb_build_object('ok', false, 'error', 'sem_permissao_aprovar'); end if; if not exists (select 1 from public.tarefa_modelos_aviso where id = p_id) then return jsonb_build_object('ok', false, 'error', 'modelo_nao_encontrado'); end if; update public.tarefa_modelos_aviso set aprovado_em = case when p_aprovar then now() end, aprovado_por_id = case when p_aprovar then v_eu end where id = p_id; return jsonb_build_object('ok', true, 'aprovado', p_aprovar); end;",
+    "raises": [],
+    "tables": [
+     "tarefa_modelos_aviso"
+    ]
+   },
+   "tarefas_modelo_aviso_ligar": {
+    "args": "p_id uuid, p_ativo boolean",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if not public.tarefas_pode_configurar_algum() then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; if not exists (select 1 from public.tarefa_modelos_aviso where id = p_id) then return jsonb_build_object('ok', false, 'error', 'modelo_nao_encontrado'); end if; update public.tarefa_modelos_aviso set ativo = p_ativo where id = p_id; return jsonb_build_object('ok', true, 'ativo', p_ativo); end;",
+    "raises": [],
+    "tables": [
+     "tarefa_modelos_aviso"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -302961,6 +303430,7 @@
    "supabase/migrations/20261219160200_pode_fechar_sinais.sql",
    "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
    "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
+   "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -303558,8 +304028,14 @@
    "tarefas_fechar_papeis_preenchidos",
    "tarefas_horas_uteis_entre",
    "tarefas_meu_colaborador_id",
+   "tarefas_modelo_aviso_aprovar",
+   "tarefas_modelo_aviso_ligar",
+   "tarefas_modelo_aviso_salvar",
    "tarefas_ocupantes",
    "tarefas_pode",
+   "tarefas_pode_aprovar_aviso",
+   "tarefas_pode_configurar",
+   "tarefas_pode_configurar_algum",
    "tarefas_pode_mudar_prazo",
    "tarefas_pode_na_tarefa",
    "tarefas_pode_no_anexo",
@@ -303568,12 +304044,16 @@
    "tarefas_processar_evento",
    "tarefas_publicar_ponte",
    "tarefas_registrar_evento",
+   "tarefas_regra_remover",
+   "tarefas_regra_salvar",
    "tarefas_resolver_responsavel",
    "tarefas_robo_acao",
    "tarefas_robo_antes_de_gravar",
    "tarefas_robo_enfileirar",
    "tarefas_robo_executar",
    "tarefas_robo_guardar_versao",
+   "tarefas_robo_ligar",
+   "tarefas_robo_salvar",
    "tarefas_robos_disparar",
    "tarefas_robos_disparar_comentario",
    "tarefas_robos_reprocessar",
@@ -322439,6 +322919,166 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regra_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regra_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regra_remover",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regra_remover",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robo_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_ligar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robo_ligar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_configurar_algum",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_configurar_algum",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_aprovar_aviso",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_aprovar_aviso",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_aprovar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_aprovar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_ligar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_ligar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
    },
    {
     "kind": "revoke",
@@ -482928,6 +483568,11 @@
    "path": "supabase/migrations/20261219196000_integ_zapp_destinos_barramento.sql",
    "lines": 34
   },
+  "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql": {
+   "path": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+   "lines": 607,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 181,
@@ -487036,10 +487681,19 @@
   }
  },
  "git": {
-  "sha": "e73a0211253b573569e4979525f3085cd7a4ab4a",
+  "sha": "49567ab6853461e77a91a516c092ce2b98f320fb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "49567ab6",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "feat(tarefas): RPCs de tela para regras, robôs e modelos de aviso (#4276)",
+    "files": [
+     "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+    ]
+   },
    {
     "sha": "e73a0211",
     "date": "2026-12-20",
@@ -487369,20 +488023,6 @@
      "scripts/ci/README.md",
      "scripts/ci/required-checks-coerencia.unit.mjs"
     ]
-   },
-   {
-    "sha": "ea454c6e",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(i18n): idioma escolhido sobrevive ao reload e espanhol completo (L-16) (#3917)",
-    "files": [
-     "docs/pendencias/internacionalizaa-a-o-pt-en-es-l16.md",
-     "src/components/settings/LanguageSelector.tsx",
-     "src/components/settings/__tests__/LanguageSelector.persistencia.test.tsx",
-     "src/hooks/__tests__/useUserSettings.tema-idioma.test.tsx",
-     "src/hooks/system/useUserSettings.ts",
-     "src/i18n/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -487397,6 +488037,10 @@
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
+   ],
+   [
+    "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+    1
    ],
    [
     "docs/pendencias/varredura-tabelas-sem-ui-261220.md",
@@ -487460,10 +488104,6 @@
    ],
    [
     "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx",
-    1
-   ],
-   [
-    "docs/PRONTO_PRODUCAO.md",
     1
    ]
   ]

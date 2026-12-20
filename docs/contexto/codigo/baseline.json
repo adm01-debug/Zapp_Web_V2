@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e73a0211253b573569e4979525f3085cd7a4ab4a",
+  "commit": "49567ab6853461e77a91a516c092ce2b98f320fb",
   "branch": "main",
-  "data_commit": "2026-12-20T09:04:52-03:00",
+  "data_commit": "2026-12-20T10:22:26-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "49567ab6",
+    "data": "2026-12-20",
+    "assunto": "feat(tarefas): RPCs de tela para regras, robôs e modelos de aviso (#4276)"
+   },
    {
     "sha": "e73a0211",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "4ad0ffc3",
     "data": "2026-12-18",
     "assunto": "fix(contatos): prova o toque unico em Conversar na ficha (CT-061) (#3949)"
-   },
-   {
-    "sha": "db7869c1",
-    "data": "2026-12-18",
-    "assunto": "fix(a11y): T75 reduced-motion nos 4 componentes restantes da Telefonia (#3940)"
    }
   ],
-  "arquivos_mudados_7d": 830,
+  "arquivos_mudados_7d": 831,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15565,
+  "arquivos_total": 15566,
   "arquivos_codigo": 5700,
   "linhas_codigo": 1045776,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 616,
   "edge_functions": 103,
   "tabelas": 276,
-  "migrations": 1290,
+  "migrations": 1291,
   "cron_jobs": 56,
   "testes": 3145,
   "workflows": 26,
