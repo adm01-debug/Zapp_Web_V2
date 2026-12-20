@@ -2444,7 +2444,7 @@
    "hooks_exportados": [
     "useAIUsageDashboard"
    ],
-   "linhas": 363,
+   "linhas": 361,
    "dominio": "hooks/analytics",
    "tabelas": [
     "ai_usage_logs",

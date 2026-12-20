@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1e1adc1257c9ec9d2e33ddf09841bdeefb3afa26",
+  "commit": "ea6870e8fabbbd6b20d10b4d39a22cab4e9cc3c6",
   "branch": "main",
-  "data_commit": "2026-12-20T17:06:50-03:00",
+  "data_commit": "2026-12-20T18:03:51-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ea6870e8",
+    "data": "2026-12-20",
+    "assunto": "fix(tipos): fecha o TS2589 nos 6 casos de tipo inline do rpc (#4289)"
+   },
    {
     "sha": "1e1adc12",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "cf79ec18",
     "data": "2026-12-19",
     "assunto": "feat(settings): aba Meu perfil para o usuário editar os próprios dados (#4254)"
-   },
-   {
-    "sha": "c3505e8f",
-    "data": "2026-12-19",
-    "assunto": "fix(avatar): assina foto do bucket privado avatars (3.929 contatos sem foto) (#4252)"
    }
   ],
-  "arquivos_mudados_7d": 874,
+  "arquivos_mudados_7d": 880,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 513
+    "mudancas": 514
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15557,
   "arquivos_codigo": 5705,
-  "linhas_codigo": 1047372,
+  "linhas_codigo": 1047377,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -788,7 +788,7 @@
   },
   "src/hooks": {
    "arquivos": 1214,
-   "linhas": 192562
+   "linhas": 192560
   },
   "src/i18n": {
    "arquivos": 2,
@@ -852,7 +852,7 @@
   },
   "tests/contracts": {
    "arquivos": 101,
-   "linhas": 22117
+   "linhas": 22124
   },
   "vite.config.ts": {
    "arquivos": 1,

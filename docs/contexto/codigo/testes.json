@@ -28292,7 +28292,7 @@
   {
    "arquivo": "tests/contracts/ia055-custo-no-relatorio.test.ts",
    "tipo": "contrato",
-   "linhas": 129,
+   "linhas": 136,
    "testa": [],
    "casos": 14
   },

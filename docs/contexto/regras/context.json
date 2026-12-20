@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1e1adc1257c9ec9d2e33ddf09841bdeefb3afa26",
+  "sha": "ea6870e8fabbbd6b20d10b4d39a22cab4e9cc3c6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 20:08 UTC",
+  "generated_at": "2026-12-20 21:05 UTC",
   "files_total": 15421,
   "code_files": 8881,
-  "code_lines": 1354758
+  "code_lines": 1354763
  },
  "version": "1.3.2",
- "facts_hash": "c8984f12ed578fd1",
+ "facts_hash": "a99855e39744c4a6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93396,7 +93396,7 @@
   {
    "module": "src/hooks",
    "files": 1214,
-   "lines": 192562,
+   "lines": 192560,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -94972,7 +94972,7 @@
   {
    "module": "tests",
    "files": 101,
-   "lines": 22117,
+   "lines": 22124,
    "tables": [
     "audit_logs",
     "conversation_analyses",
@@ -408580,7 +408580,7 @@
   },
   "src/hooks/analytics/useAIUsageDashboard.ts": {
    "path": "src/hooks/analytics/useAIUsageDashboard.ts",
-   "lines": 363,
+   "lines": 361,
    "exports": [
     "type TimeFilter",
     "interface UsageLog",
@@ -487472,7 +487472,7 @@
   },
   "tests/contracts/ia055-custo-no-relatorio.test.ts": {
    "path": "tests/contracts/ia055-custo-no-relatorio.test.ts",
-   "lines": 129,
+   "lines": 136,
    "is_test": true,
    "rule_comments": [
     "* O contrato olha CODIGO, nunca prosa: comentario que EXPLICA o defeito nao pode",
@@ -488637,10 +488637,25 @@
   }
  },
  "git": {
-  "sha": "1e1adc1257c9ec9d2e33ddf09841bdeefb3afa26",
+  "sha": "ea6870e8fabbbd6b20d10b4d39a22cab4e9cc3c6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ea6870e8",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "fix(tipos): fecha o TS2589 nos 6 casos de tipo inline do rpc (#4289)",
+    "files": [
+     "src/components/talkx/useCampaignEditor.ts",
+     "src/hooks/analytics/useAIAnomalias.ts",
+     "src/hooks/analytics/useAIBudgetSummary.ts",
+     "src/hooks/analytics/useAIUsageDashboard.ts",
+     "src/hooks/copilot/useCopilotRetention.ts",
+     "src/services/deadLetter.service.ts",
+     "tests/contracts/ia055-custo-no-relatorio.test.ts"
+    ]
+   },
    {
     "sha": "1e1adc12",
     "date": "2026-12-20",
@@ -489018,16 +489033,6 @@
      "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
      "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx"
     ]
-   },
-   {
-    "sha": "8c23d09a",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "docs(integracoes): publica contrato da API de mensageria do Zapp (#4147)",
-    "files": [
-     "docs/DEPLOYMENT.md",
-     "docs/integracoes/zapp-messaging-api.yaml"
-    ]
    }
   ],
   "hot_files": [
@@ -489056,6 +489061,34 @@
     2
    ],
    [
+    "src/components/talkx/useCampaignEditor.ts",
+    1
+   ],
+   [
+    "src/hooks/analytics/useAIAnomalias.ts",
+    1
+   ],
+   [
+    "src/hooks/analytics/useAIBudgetSummary.ts",
+    1
+   ],
+   [
+    "src/hooks/analytics/useAIUsageDashboard.ts",
+    1
+   ],
+   [
+    "src/hooks/copilot/useCopilotRetention.ts",
+    1
+   ],
+   [
+    "src/services/deadLetter.service.ts",
+    1
+   ],
+   [
+    "tests/contracts/ia055-custo-no-relatorio.test.ts",
+    1
+   ],
+   [
     "src/hooks/business/useDemandPrediction.ts",
     1
    ],
@@ -489081,34 +489114,6 @@
    ],
    [
     "src/hooks/integrations/useTalkXCampaignPace.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXCampaignRevenue.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXCampaignSummary.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXCrm360Universe.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXSegmentCountHistory.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXSegmentTags.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXSegments.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXSuppression.ts",
     1
    ]
   ]
