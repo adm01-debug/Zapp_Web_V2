@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bc02b3d5c0` · branch `main` · 2026-12-20 23:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `501f794d40` · branch `main` · 2026-12-20 23:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -189,6 +189,7 @@
 | `prova_hz503_asserts` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `qr_attempts` | enabled | authenticated: exists ( select 1 from public.whatsapp_connections c where c.id = qr_attempts.connection_id ) | — | — | — |
 | `query_telemetry` | enabled | — | authenticated: user_id = auth.uid() | — | authenticated: public.is_admin_or_supervisor(auth.uid()) |
+| `queue_alert_dismissals` | enabled | — | — | — | — |
 | `queue_goals` | enabled | authenticated: true<br>authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
 | `queue_members` | enabled | authenticated: true<br>authenticated: public.is_admin_or_supervisor(auth.uid())<br>authenticated: public.is_admin_or_supervisor(auth.uid()) OR profile_id = (SELECT id FROM public.profiles WHERE user_id = auth.uid() LIMIT 1) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
 | `queue_positions` | enabled | authenticated: public.is_admin_or_supervisor(auth.uid())<br>authenticated: contact_id IN (SELECT c.id FROM contacts c WHERE c.assigned_to IN (SELECT p.id FROM profiles p WHERE p.user_id = auth.uid())) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
@@ -302,7 +303,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 1339 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 1340 arquivo(s)
 
 - `analise-prs/resgate-261118-lote2/scripts/db-audit/validate-post-apply.mjs`
 - `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193300_copilot_tick_trigger.sql`
@@ -454,7 +455,7 @@
 - `docs/contexto/supabase/migrations/20260319210228_f33bb285-7797-4bfe-93c6-94f4096b83a6.sql`
 - `docs/contexto/supabase/migrations/20260320133103_90061855-3227-445f-a47a-a15c38ac5cf2.sql`
 - `docs/contexto/supabase/migrations/20260401002519_b7df7d1f-2caf-48c2-a23b-62df9f4fc772.sql`
-- … +1189 (lista completa em `context.json`)
+- … +1190 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -1110,7 +1111,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | select, insert | `catalog_send_events`, `talkx_help_views`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `audit_logs` |
 | grant | authenticated | select, insert, delete | `message_favorites` |
 | grant | authenticated | select, insert, update | `sla_alert_preferences`, `connection_alert_preferences`, `external_groups`, `external_channel_routing`, `notifications`, `messages` |
-| grant | authenticated | select, insert, update, delete | `audio_meme_favorites`, `audio_meme_favorites`, `crm_contact_links`, `talkx_template_variants`, `multiplix_dispatches`, `multiplix_recipients`, `multiplix_blocks`, `catalog_favorites`, `multiplix_audiences`, `multiplix_audience_members`, `talkx_optout_keywords`, `talkx_campaign_segments`, `email_signatures`, `city_whitelist`, `rate_limit_configs` … +1 |
+| grant | authenticated | select, insert, update, delete | `audio_meme_favorites`, `audio_meme_favorites`, `crm_contact_links`, `talkx_template_variants`, `multiplix_dispatches`, `multiplix_recipients`, `multiplix_blocks`, `catalog_favorites`, `multiplix_audiences`, `multiplix_audience_members`, `talkx_optout_keywords`, `talkx_campaign_segments`, `email_signatures`, `city_whitelist`, `queue_alert_dismissals` … +2 |
 | grant | authenticated | update | `whisper_messages`, `whisper_messages` |
 | grant | authenticated, anon, service_role | execute | `pg_temp.assert_permitido`, `pg_temp.assert_negado`, `is_contact_visible_to_user`, `get_visible_agent_ids`, `get_profile_id_for_user`, `is_admin_or_supervisor` |
 | grant | authenticated, anon, service_role | insert | `prova_hz503_asserts` |
@@ -1126,6 +1127,7 @@ Middleware matcher (Next.js): nenhum
 | grant | service_role | select, insert | `contact_deletion_audit`, `audit_logs`, `contact_block_audit` |
 | grant | service_role | select, insert, update | `multiplix_events`, `searchbox_budget_alert_emails`, `talkx_segment_library_history`, `talkx_contact_attributes`, `public` |
 | grant | service_role | select, insert, update, delete | `webhook_failures`, `talkx_template_variants`, `talkx_template_versions`, `talkx_campaign_segments`, `talkx_segment_versions`, `sla_alert_preferences`, `instance_pauses`, `qr_attempts`, `webhook_failures`, `scheduled_report_attempts`, `talkx_segment_count_history`, `password_reset_requests` |
+| grant | service_role | select, insert, update, delete, truncate, references, trigger | `queue_alert_dismissals` |
 | grant | service_role | usage | `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq` |
 | grant | service_role | usage, select | `public` |
 | grant | service_role, authenticated | execute | `talkx_overview_stats`, `talkx_campaign_report`, `talkx_segment_tags`, `talkx_benchmarks`, `talkx_benchmarks`, `talkx_campaign_pace`, `catalog_rate_limit_hit`, `catalog_rate_limit_hit`, `catalog_rate_limit_hit`, `talkx_benchmarks`, `talkx_insights`, `talkx_campaign_pace`, `resumo_orcamento_ia` |
@@ -1496,6 +1498,7 @@ Middleware matcher (Next.js): nenhum
 | `evento_destinos` | `criado_em` |
 | `evento_publicacao_falha` | `criado_em` |
 | `pode_fechar_sinais` | `criado_em` |
+| `queue_alert_dismissals` | `created_at` |
 | `chave_mestra_registro` | `criado_em` |
 | `chave_mestra_alvo` | `criado_em` |
 | `_rb_message_reactions_one_per_agent_20261107121000` | `created_at` |

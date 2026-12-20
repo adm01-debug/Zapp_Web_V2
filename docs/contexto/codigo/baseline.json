@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bc02b3d5c0bae1266a3fa1965e86615662323139",
+  "commit": "501f794d40e203f86eb2425e554885918fcfc085",
   "branch": "main",
-  "data_commit": "2026-12-20T19:57:48-03:00",
+  "data_commit": "2026-12-20T20:53:40-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "501f794d",
+    "data": "2026-12-20",
+    "assunto": "fix(banco): declara queue_alert_dismissals, que existia sem migration (#4293)"
+   },
    {
     "sha": "bc02b3d5",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "5cc73792",
     "data": "2026-12-20",
     "assunto": "Contrato DB offline: remover o container da mutação antes da base (#4268)"
-   },
-   {
-    "sha": "2d25d9a3",
-    "data": "2026-12-20",
-    "assunto": "Conserta o Contrato DB offline, vermelho na main desde 16/12 (#4266)"
    }
   ],
-  "arquivos_mudados_7d": 883,
+  "arquivos_mudados_7d": 884,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15557,
+  "arquivos_total": 15558,
   "arquivos_codigo": 5705,
   "linhas_codigo": 1047379,
   "rotas": 21,
@@ -325,8 +325,8 @@
   "componentes": 994,
   "hooks": 618,
   "edge_functions": 103,
-  "tabelas": 276,
-  "migrations": 1292,
+  "tabelas": 277,
+  "migrations": 1293,
   "cron_jobs": 56,
   "testes": 3147,
   "workflows": 26,

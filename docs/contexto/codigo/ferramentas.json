@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (5041)",
    "Markdown (4035)",
-   "SQL (3203)",
+   "SQL (3204)",
    "JSON (1942)",
    "JavaScript (543)",
    "Shell (273)",
@@ -1378,7 +1378,7 @@
   {
    "arquivo": "docs/DB-INVENTORY.md",
    "titulo": "Inventário de objetos do banco — `public`",
-   "linhas": 356
+   "linhas": 357
   },
   {
    "arquivo": "docs/DB-SECURITY.md",

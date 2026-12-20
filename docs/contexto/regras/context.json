@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bc02b3d5c0bae1266a3fa1965e86615662323139",
+  "sha": "501f794d40e203f86eb2425e554885918fcfc085",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 23:13 UTC",
-  "files_total": 15421,
-  "code_files": 8881,
-  "code_lines": 1354765
+  "generated_at": "2026-12-20 23:55 UTC",
+  "files_total": 15422,
+  "code_files": 8882,
+  "code_lines": 1354867
  },
  "version": "1.3.2",
- "facts_hash": "9de5fce38bf67cd4",
+ "facts_hash": "d91d4386f0e4bb64",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3203,
+   ".sql": 3204,
    ".tsx": 2734,
    ".ts": 2302,
    ".mjs": 515,
@@ -22637,6 +22637,81 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "queue_alert_dismissals": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "queue_id",
+      "type": "uuid not null references public.queues(id) on delete cascade",
+      "fk": "queues.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "alert_type",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "kind",
+      "type": "text not null default 'dismiss'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "severity",
+      "type": "text not null default 'warning'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "metric_value",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "threshold_value",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "profile_id",
+      "type": "uuid not null default auth.uid() references public.profiles(id) on delete cascade",
+      "fk": "profiles.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     }
+    ],
+    "constraints": [
+     "constraint queue_alert_dismissals_alert_type_check check (alert_type = any (array['waiting_contacts'::text, 'wait_time'::text, 'messages_pending'::text, 'assignment_rate'::text]))",
+     "constraint queue_alert_dismissals_kind_check check (kind = any (array['dismiss'::text, 'restore'::text]))",
+     "constraint queue_alert_dismissals_severity_check check (severity = any (array['warning'::text, 'critical'::text]))"
+    ],
+    "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -54944,6 +55019,14 @@
     "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql"
    },
    {
+    "name": "queue_alert_dismissals_latest_idx",
+    "table": "queue_alert_dismissals",
+    "columns": "queue_id, alert_type, profile_id, created_at desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -58185,6 +58268,7 @@
    "supabase/migrations/20261219196000_integ_zapp_destinos_barramento.sql",
    "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
    "supabase/migrations/20261219236000_tarefas_config_admin.sql",
+   "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -58559,6 +58643,7 @@
    "evento_inbox": "enabled",
    "evento_publicacao_falha": "enabled",
    "pode_fechar_sinais": "enabled",
+   "queue_alert_dismissals": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "zz_prova_sem_rls": "enabled",
@@ -77542,6 +77627,22 @@
     "src": "supabase/migrations/20261219236000_tarefas_config_admin.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "queue_alert_dismissals",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete, truncate, references, trigger",
+    "object": "queue_alert_dismissals",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "chaves_mestras_aplicar",
@@ -94767,8 +94868,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1292,
-   "lines": 140866,
+   "files": 1293,
+   "lines": 140968,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -102252,6 +102353,7 @@
     "agent_mini_game_xp_daily",
     "goals_configuration_history",
     "team_message_mentions",
+    "queue_alert_dismissals",
     "user_sessions",
     "password_reset_requests",
     "saved_filters",
@@ -102293,7 +102395,8 @@
     "team_message_reactions",
     "agent_mini_game_xp_daily",
     "goals_configuration_history",
-    "team_message_mentions"
+    "team_message_mentions",
+    "queue_alert_dismissals"
    ],
    "whatsapp_connections": [
     "client_wallet_rules",
@@ -102311,7 +102414,8 @@
     "whatsapp_connection_queues",
     "queue_skill_requirements",
     "sla_rules",
-    "goals_configuration_history"
+    "goals_configuration_history",
+    "queue_alert_dismissals"
    ],
    "campaigns": [
     "campaign_contacts",
@@ -102531,6 +102635,7 @@
    "outbox_events",
    "prova_anterior",
    "prova_hz503_asserts",
+   "queue_alert_dismissals",
    "queue_positions",
    "regras_tarefa",
    "reminders",
@@ -135991,6 +136096,56 @@
     "table": "pode_fechar_sinais",
     "column": "criado_em",
     "rule": "default now()"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "queue_id",
+    "rule": "obrigatório; FK → queues.id on delete cascade"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "alert_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "kind",
+    "rule": "default 'dismiss'"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "severity",
+    "rule": "default 'warning'"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "profile_id",
+    "rule": "default auth.uid(); FK → profiles.id on delete cascade"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "(tabela)",
+    "rule": "constraint queue_alert_dismissals_alert_type_check check (alert_type = any (array['waiting_contacts'::text, 'wait_time'::text, 'messages_pending'::text, 'assignment_rate'::text]))"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "(tabela)",
+    "rule": "constraint queue_alert_dismissals_kind_check check (kind = any (array['dismiss'::text, 'restore'::text]))"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "(tabela)",
+    "rule": "constraint queue_alert_dismissals_severity_check check (severity = any (array['warning'::text, 'critical'::text]))"
    },
    {
     "table": "chave_mestra_registro",
@@ -301370,6 +301525,13 @@
      "authenticated: public.is_admin_or_supervisor(auth.uid())"
     ]
    },
+   "queue_alert_dismissals": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "queue_goals": {
     "rls": "enabled",
     "SELECT": [
@@ -304039,6 +304201,7 @@
    "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
    "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
    "supabase/migrations/20261219236000_tarefas_config_admin.sql",
+   "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -323723,6 +323886,22 @@
     "src": "supabase/migrations/20261219236000_tarefas_config_admin.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "queue_alert_dismissals",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete, truncate, references, trigger",
+    "object": "queue_alert_dismissals",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "chaves_mestras_aplicar",
@@ -326542,6 +326721,9 @@
    "pode_fechar_sinais": [
     "criado_em"
    ],
+   "queue_alert_dismissals": [
+    "created_at"
+   ],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -328557,7 +328739,7 @@
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "200/283 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
+   "201/284 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -484530,6 +484712,11 @@
    "lines": 124,
    "uses_service_role": true
   },
+  "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql": {
+   "path": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql",
+   "lines": 102,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -488638,10 +488825,20 @@
   }
  },
  "git": {
-  "sha": "bc02b3d5c0bae1266a3fa1965e86615662323139",
+  "sha": "501f794d40e203f86eb2425e554885918fcfc085",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "501f794d",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "fix(banco): declara queue_alert_dismissals, que existia sem migration (#4293)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+    ]
+   },
    {
     "sha": "bc02b3d5",
     "date": "2026-12-20",
@@ -489010,26 +489207,12 @@
      "src/components/ui/avatar.tsx",
      "src/lib/storage_object_reference.ts"
     ]
-   },
-   {
-    "sha": "b11c8054",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(gamificação): variação do ranking calculada por período (DASH-059) (#4140)",
-    "files": [
-     "src/components/inbox/tabs/__tests__/SalesViewTab.test.tsx",
-     "src/components/inbox/tabs/journey/__tests__/JourneyExportacao.test.tsx",
-     "src/config/service_worker.ts",
-     "src/hooks/crm/__tests__/useContactCrm360.test.ts",
-     "src/hooks/gamification/__tests__/useLeaderboard.test.tsx",
-     "src/hooks/gamification/useLeaderboard.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/DB-INVENTORY.md",
-    2
+    3
    ],
    [
     "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
@@ -489054,6 +489237,10 @@
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
+   ],
+   [
+    "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql",
+    1
    ],
    [
     "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
@@ -489101,10 +489288,6 @@
    ],
    [
     "src/hooks/dashboard/useDailyMetricsKpis.ts",
-    1
-   ],
-   [
-    "src/hooks/dashboard/useTodayHourlyVolume.ts",
     1
    ]
   ]

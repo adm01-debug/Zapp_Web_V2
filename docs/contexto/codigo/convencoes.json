@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): declara queue_alert_dismissals, que existia sem migration (#4293)",
    "docs(banco): inventaria as 38 tabelas que o catálogo novo traz (#4292)",
    "fix(tipos): tira o tipo do rpc dos quatro mocks que estouram o TS2589 (#4291)",
    "fix(tipos): tira o ReturnType do rpc do mock da caixa Gmail (#4290)",
-   "fix(tipos): fecha o TS2589 nos 6 casos de tipo inline do rpc (#4289)",
-   "fix(tipos): tira a instanciacao generica de rpc em 18 hooks e services (#4288)"
+   "fix(tipos): fecha o TS2589 nos 6 casos de tipo inline do rpc (#4289)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
