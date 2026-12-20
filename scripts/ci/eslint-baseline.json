@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "command": "eslint . --format json",
   "eslintVersion": "9.32.0",
-  "eslintConfigSha256": "69069d76b8bab34e1679d0fa244e1584516181556cc27ac8881bc4fd46963ff9",
+  "eslintConfigSha256": "1b0f91f2eabf8c2f6dfab3d38eb0bab8af66f642a404ef0d1b55b67f39e6c0c0",
   "files": [
     {
       "path": "e2e/skins-e2e.spec.ts",
