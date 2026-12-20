@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "f80a64686aef990247b3e8d47c25ae3e98b327e2",
+  "sha": "bc02b3d5c0bae1266a3fa1965e86615662323139",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 22:20 UTC",
+  "generated_at": "2026-12-20 23:13 UTC",
   "files_total": 15421,
   "code_files": 8881,
   "code_lines": 1354765
@@ -488638,10 +488638,19 @@
   }
  },
  "git": {
-  "sha": "f80a64686aef990247b3e8d47c25ae3e98b327e2",
+  "sha": "bc02b3d5c0bae1266a3fa1965e86615662323139",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "bc02b3d5",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "docs(banco): inventaria as 38 tabelas que o catálogo novo traz (#4292)",
+    "files": [
+     "docs/DB-INVENTORY.md"
+    ]
+   },
    {
     "sha": "f80a6468",
     "date": "2026-12-20",
@@ -489015,36 +489024,19 @@
      "src/hooks/gamification/__tests__/useLeaderboard.test.tsx",
      "src/hooks/gamification/useLeaderboard.ts"
     ]
-   },
-   {
-    "sha": "236ca6e0",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(ia): restaura o verificador de promessas do IA-074 (cadeia de supersessão terminava no vazio) (#4243)",
-    "files": [
-     "ESTADO.md",
-     "docs/pendencias/conferir-promessas-antes-de-sugerir-ia074.md",
-     "src/components/inbox/AISuggestions.tsx",
-     "src/components/inbox/__tests__/AISuggestions.ia074.test.tsx",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/ai-verificador-promessas.test.ts",
-     "supabase/functions/_shared/ai-verificador-promessas.ts",
-     "supabase/functions/ai-suggest-reply/index.test.ts",
-     "supabase/functions/ai-suggest-reply/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "ESTADO.md",
-    3
+    "docs/DB-INVENTORY.md",
+    2
    ],
    [
     "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
     2
    ],
    [
-    "supabase/deployment-manifest.json",
+    "ESTADO.md",
     2
    ],
    [

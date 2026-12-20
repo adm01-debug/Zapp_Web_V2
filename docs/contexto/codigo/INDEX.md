@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f80a64686aef990247b3e8d47c25ae3e98b327e2` (2026-12-20T19:19:06-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bc02b3d5c0bae1266a3fa1965e86615662323139` (2026-12-20T19:57:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -442,7 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104677 nós · 179602 arestas · 9290 comunidades · grafo do commit `f80a6468`
+- 104677 nós · 179602 arestas · 9290 comunidades · grafo do commit `bc02b3d5`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), TalkXSuppression.tsx (1727), lucide-react (1680), react (1431), cn (1367), vitest (941), ref_node_fs (708), validation.ts (687), ExternalProductManagement.tsx (576), ref_https (567), DashboardView.tsx (567), e2e-isolated-runtime.unit.mjs (432)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -450,7 +450,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (28)
 - ESTADO.md (22)
-- docs/DB-INVENTORY.md (19)
+- docs/DB-INVENTORY.md (20)
 - scripts/automation.config.json (19)
 - docs/talkx/ESTADOS.md (15)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
@@ -555,7 +555,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/COMPLETE_SYSTEM_FEATURES.md` — 📋 Levantamento Completo de Funcionalidades do Sistema (1061 linhas)
 - `docs/CONEXOES_WHATSAPP_RUNBOOK.md` — Runbook — Conexões de WhatsApp (V2) (243 linhas)
 - `docs/CRM360_TECHNICAL_DOCS.md` — ZAPP-WEB × CRM 360° — Documentação Técnica (109 linhas)
-- `docs/DB-INVENTORY.md` — Inventário de objetos do banco — `public` (318 linhas)
+- `docs/DB-INVENTORY.md` — Inventário de objetos do banco — `public` (356 linhas)
 - `docs/DB-SECURITY.md` — Seguranca do banco — notas operacionais (279 linhas)
 - `docs/DEPLOYMENT.md` — 🚀 Guia de Deploy - ZAPP-WEB (369 linhas)
 - `docs/DISTRIBUTION-FALLBACKS.md` — Distribuição de Atendimentos — Tabela-Verdade de Fallbacks (314 linhas)
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-20 `bc02b3d5` docs(banco): inventaria as 38 tabelas que o catálogo novo traz (#4292)
 - 2026-12-20 `f80a6468` fix(tipos): tira o tipo do rpc dos quatro mocks que estouram o TS2589 (#4291)
 - 2026-12-20 `66b72600` fix(tipos): tira o ReturnType do rpc do mock da caixa Gmail (#4290)
 - 2026-12-20 `ea6870e8` fix(tipos): fecha o TS2589 nos 6 casos de tipo inline do rpc (#4289)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-20 `a1e93343` perf(auth): recomprime o mapa de fundo do login para caber no budget (#4283)
 - 2026-12-20 `d159afeb` feat(tarefas): RPCs de admin para a configuracao do modulo (#4280)
 - 2026-12-20 `bd22c15d` ci: registra o guard de coerencia dos checks obrigatorios (#4279)
-- 2026-12-20 `26d50e8b` fix(e2e): fixa o tema pelo localStorage antes de abrir o Email (#4278)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f80a64686aef990247b3e8d47c25ae3e98b327e2",
+  "commit": "bc02b3d5c0bae1266a3fa1965e86615662323139",
   "branch": "main",
-  "data_commit": "2026-12-20T19:19:06-03:00",
+  "data_commit": "2026-12-20T19:57:48-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "bc02b3d5",
+    "data": "2026-12-20",
+    "assunto": "docs(banco): inventaria as 38 tabelas que o catálogo novo traz (#4292)"
+   },
    {
     "sha": "f80a6468",
     "data": "2026-12-20",
@@ -126,11 +131,6 @@
     "sha": "2d25d9a3",
     "data": "2026-12-20",
     "assunto": "Conserta o Contrato DB offline, vermelho na main desde 16/12 (#4266)"
-   },
-   {
-    "sha": "68f5dcec",
-    "data": "2026-12-19",
-    "assunto": "docs(producao): reverifica os fluxos 1, 5 e 8 — o que estava quebrado já foi curado (#4259)"
    }
   ],
   "arquivos_mudados_7d": 883,
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 514
+    "mudancas": 513
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "scripts/automation.config.json",
