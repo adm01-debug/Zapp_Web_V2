@@ -202,3 +202,36 @@ A #4097 é a mais completa, e esse detalhe importa: as RPCs gravam `member_added
 `invite_revoked`, enquanto `DepartmentAuditView.tsx:10-14` só conhece `add_member` / `remove_member` /
 `delete_invite`. Trocar as chamadas **sem** atualizar esse dicionário faz a aba Auditoria exibir o
 identificador cru do banco. Quem for mexer nisso: atualize e mergeie a #4097, não abra PR nova.
+
+## Tabelas criadas depois do catálogo — varredura de 20/12/2026
+
+As varreduras de tabelas e views acima são de **10/12/2026**, quando `public` tinha 230 tabelas e 499
+funções. Hoje o banco tem **269 tabelas e 594 funções** — `supabase/schema-catalog.json` é de 08/12 e
+está atrás (a PR aberta #3847, `chore(db): sincronizar artefatos derivados do banco`, é quem fecha esse
+drift; está `behind`, sem conflito). Logo havia um bloco de tabelas **nunca varrido**. Este é o resultado.
+
+Fonte: o ledger. `supabase_migrations.schema_migrations` tem **30 migrations com versão acima de
+`20261208000000`**, e os `create table` dentro delas somam **32 tabelas novas**. Veredito das 32:
+
+| Grupo | Tabelas | Situação |
+|---|---|---|
+| Módulo Tarefas — superfície de uso | `regras_tarefa`, `tarefa_robos`, `tarefa_robo_passos`, `tarefa_robo_versoes`, `tarefa_robo_execucoes`, `tarefa_modelos_aviso`, `tarefa_quadros`, `tarefa_colunas`, `tarefas`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_eventos`, `tarefa_inbox`, `tarefa_motivos_cancelamento`, `tarefa_papeis_vagos`, `tarefa_config`, `tarefa_times_dp`, `acesso_usuario`, `acesso_papeis` | Coberto pelas PRs #4277 (regras, robôs, avisos) e #4281 (configuração) |
+| Módulo Tarefas — estado interno do motor | `tarefa_carteira`, `tarefa_rodizio_posicao` | **Não é tela.** `authenticated` não tem `select`, `insert` nem `update`, e 0 policies. Só `service_role`. Lidas por `tarefas_aplicar_carteira` / `tarefas_resolver_responsavel` e `tarefas_rodizio_escolher` |
+| Malha de eventos | `outbox`, `outbox_entregas`, `evento_inbox`, `evento_destinos`, `evento_publicacao_falha`, `cliente_respondeu_outbox`, `cliente_respondeu_endpoints`, `pode_fechar_sinais` | **Não é tela.** Nenhuma delas dá `select` a `authenticated` — são filas e trilhas internas, mesmo padrão seguro das 21 tabelas "RLS sem policy" citadas acima |
+| Talk X | `talkx_segment_count_history` | **Já tem tela**: `SegmentCountTrendBlock`, montado em `TalkXSegments.tsx:1028`, via `useTalkXSegmentCountHistory` → RPC `talkx_segment_count_history`. 13 linhas em produção. É também a única série histórica real de contagem de contato que existe, então é a fonte autorizada pela regra de `regras-dominio.md` ("só mostre % de variação quando a janela anterior vier de query real") |
+
+### `tarefa_feriados` — lacuna de dado, não de tela
+
+É a única das 32 que dá `select` a `authenticated` sem ter tela. Mas **não é lacuna de UI**:
+
+- `authenticated` tem `select` e **não tem `insert` nem `update`** — não é cadastro, é leitura.
+- A policy é `tarefa_feriados_ler (SELECT) USING (removido_em IS NULL)`.
+- As colunas `dp_feriado_id` e `origem`, mais a função `tarefas_feriados_do_espelho`, dizem de onde vem: do **espelho do Departamento Pessoal**, não de digitação na tela.
+- Cinco funções de cálculo de prazo a consomem: `tarefas_eh_dia_util`, `tarefas_horas_uteis_entre`, `tarefas_prazo_horas_uteis`, `tarefas_processar_evento`, `tarefas_feriados_do_espelho`.
+- Em produção está **vazia (0 linhas)** — como `acesso_usuario` (0) e `tarefa_times_dp` (0), o espelho inteiro.
+
+Ou seja: uma tela de feriados hoje mostraria lista vazia. O que falta é o **provisionamento do espelho do DP**
+(evento `acesso.provisionar`), que é decisão de negócio do dono e já está registrado como pendência — não
+código de tela. Enquanto o espelho não vier, o SLA em horas úteis trata todo dia como dia útil.
+
+**Resultado da varredura: nenhuma lacuna nova de tela entre as 32 tabelas.**
