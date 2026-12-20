@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b368f8d678fa3af5a2bdab5d75ad4e942f448fe2",
+  "commit": "03f3be4b161bf5354f70b447c2652bfafef96b3e",
   "branch": "main",
-  "data_commit": "2026-12-20T15:02:20-03:00",
+  "data_commit": "2026-12-20T16:23:21-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "03f3be4b",
+    "data": "2026-12-20",
+    "assunto": "fix(tipos): destrava o Gate 1 do types-sync, parado desde 16/12 (#4287)"
+   },
    {
     "sha": "b368f8d6",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "b11c8054",
     "data": "2026-12-19",
     "assunto": "fix(gamificação): variação do ranking calculada por período (DASH-059) (#4140)"
-   },
-   {
-    "sha": "236ca6e0",
-    "data": "2026-12-19",
-    "assunto": "feat(ia): restaura o verificador de promessas do IA-074 (cadeia de supersessão terminava no vazio) (#4243)"
    }
   ],
-  "arquivos_mudados_7d": 868,
+  "arquivos_mudados_7d": 862,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 530
+    "mudancas": 526
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -215,14 +215,14 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 13
+    "mudancas": 16
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 12
    },
    {
@@ -278,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/talkx/report/TalkXCampaignReport.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/team-chat/useTeamChatPanel.ts",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15557,
   "arquivos_codigo": 5705,
-  "linhas_codigo": 1047360,
+  "linhas_codigo": 1047372,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -788,7 +788,7 @@
   },
   "src/hooks": {
    "arquivos": 1214,
-   "linhas": 192554
+   "linhas": 192562
   },
   "src/i18n": {
    "arquivos": 2,
@@ -824,7 +824,7 @@
   },
   "src/services": {
    "arquivos": 41,
-   "linhas": 6256
+   "linhas": 6260
   },
   "src/styles": {
    "arquivos": 10,

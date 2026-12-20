@@ -6673,7 +6673,7 @@
     "restoreContacts"
    ],
    "export_default": null,
-   "linhas": 64,
+   "linhas": 68,
    "tabelas": [],
    "rpcs": [
     "contacts_trash",

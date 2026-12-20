@@ -10523,7 +10523,7 @@
    "hooks_exportados": [
     "useTalkX"
    ],
-   "linhas": 631,
+   "linhas": 639,
    "dominio": "hooks/integrations",
    "tabelas": [
     "talkx_campaigns",
