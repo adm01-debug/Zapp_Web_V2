@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "26d50e8b09f8c6e0daebfc52260173fae1d69b82",
+  "sha": "d159afebfd8f1fddd19c4e0607537637c6847e6f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 14:16 UTC",
-  "files_total": 15415,
-  "code_files": 8875,
-  "code_lines": 1352396
+  "generated_at": "2026-12-20 14:34 UTC",
+  "files_total": 15416,
+  "code_files": 8876,
+  "code_lines": 1352520
  },
  "version": "1.3.2",
- "facts_hash": "e63e891319f71fc6",
+ "facts_hash": "2ddd24eab8806e06",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3202,
+   ".sql": 3203,
    ".tsx": 2731,
    ".ts": 2300,
    ".mjs": 515,
@@ -43771,6 +43771,34 @@
      "tarefa_modelos_aviso"
     ]
    },
+   "tarefas_admin_config_listar": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219236000_tarefas_config_admin.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_itens jsonb; begin if not public.is_admin((select auth.uid())) then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; select coalesce(jsonb_agg(jsonb_build_object( 'chave', c.chave, 'valor', c.valor, 'descricao', c.descricao, 'atualizado_em', c.atualizado_em) order by c.chave), '[]'::jsonb) into v_itens from public.tarefa_config c; return jsonb_build_object('ok', true, 'itens', v_itens); end;",
+    "raises": [],
+    "tables": [
+     "tarefa_config",
+     "v_itens"
+    ]
+   },
+   "tarefas_admin_config_salvar": {
+    "args": "p_itens jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219236000_tarefas_config_admin.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_item jsonb; v_chave text; v_valor jsonb; v_n integer := 0; begin if not public.is_admin((select auth.uid())) then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; if jsonb_typeof(p_itens) <> 'array' or jsonb_array_length(p_itens) = 0 then return jsonb_build_object('ok', false, 'error', 'sem_item'); end if; if jsonb_array_length(p_itens) > 50 then return jsonb_build_object('ok', false, 'error', 'itens_demais'); end if; for v_item in select * from jsonb_array_elements(p_itens) loop v_chave := nullif(btrim(coalesce(v_item->>'chave', '')), ''); v_valor := v_item->'valor'; if v_chave is null or v_valor is null then return jsonb_build_object('ok', false, 'error', …",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements",
+     "tarefa_config"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -58060,6 +58088,7 @@
    "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
    "supabase/migrations/20261219196000_integ_zapp_destinos_barramento.sql",
    "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+   "supabase/migrations/20261219236000_tarefas_config_admin.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -77387,6 +77416,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "tarefas_admin_config_listar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219236000_tarefas_config_admin.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_admin_config_listar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219236000_tarefas_config_admin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_admin_config_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219236000_tarefas_config_admin.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_admin_config_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219236000_tarefas_config_admin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -94426,8 +94487,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1291,
-   "lines": 140742,
+   "files": 1292,
+   "lines": 140866,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -286929,6 +286990,34 @@
      "tarefa_modelos_aviso"
     ]
    },
+   "tarefas_admin_config_listar": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219236000_tarefas_config_admin.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_itens jsonb; begin if not public.is_admin((select auth.uid())) then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; select coalesce(jsonb_agg(jsonb_build_object( 'chave', c.chave, 'valor', c.valor, 'descricao', c.descricao, 'atualizado_em', c.atualizado_em) order by c.chave), '[]'::jsonb) into v_itens from public.tarefa_config c; return jsonb_build_object('ok', true, 'itens', v_itens); end;",
+    "raises": [],
+    "tables": [
+     "tarefa_config",
+     "v_itens"
+    ]
+   },
+   "tarefas_admin_config_salvar": {
+    "args": "p_itens jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219236000_tarefas_config_admin.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_item jsonb; v_chave text; v_valor jsonb; v_n integer := 0; begin if not public.is_admin((select auth.uid())) then return jsonb_build_object('ok', false, 'error', 'sem_permissao'); end if; if jsonb_typeof(p_itens) <> 'array' or jsonb_array_length(p_itens) = 0 then return jsonb_build_object('ok', false, 'error', 'sem_item'); end if; if jsonb_array_length(p_itens) > 50 then return jsonb_build_object('ok', false, 'error', 'itens_demais'); end if; for v_item in select * from jsonb_array_elements(p_itens) loop v_chave := nullif(btrim(coalesce(v_item->>'chave', '')), ''); v_valor := v_item->'valor'; if v_chave is null or v_valor is null then return jsonb_build_object('ok', false, 'error', …",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements",
+     "tarefa_config"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -303431,6 +303520,7 @@
    "supabase/migrations/20261219160300_eventos_inbox_colaborador.sql",
    "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
    "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
+   "supabase/migrations/20261219236000_tarefas_config_admin.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -304010,6 +304100,8 @@
    "talkx_upsert_link",
    "talkx_validate_template_variant_weights",
    "tarefas_abrir_papel_vago",
+   "tarefas_admin_config_listar",
+   "tarefas_admin_config_salvar",
    "tarefas_api_atualizar",
    "tarefas_api_listar",
    "tarefas_aplicar_acesso",
@@ -323079,6 +323171,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_admin_config_listar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219236000_tarefas_config_admin.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_admin_config_listar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219236000_tarefas_config_admin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_admin_config_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261219236000_tarefas_config_admin.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_admin_config_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261219236000_tarefas_config_admin.sql"
    },
    {
     "kind": "revoke",
@@ -483573,6 +483697,11 @@
    "lines": 607,
    "uses_service_role": true
   },
+  "supabase/migrations/20261219236000_tarefas_config_admin.sql": {
+   "path": "supabase/migrations/20261219236000_tarefas_config_admin.sql",
+   "lines": 124,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 181,
@@ -487681,12 +487810,30 @@
   }
  },
  "git": {
-  "sha": "26d50e8b09f8c6e0daebfc52260173fae1d69b82",
+  "sha": "d159afebfd8f1fddd19c4e0607537637c6847e6f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
    {
-    "sha": "26d50e8b",
+    "sha": "d159afe",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "feat(tarefas): RPCs de admin para a configuracao do modulo (#4280)",
+    "files": [
+     "supabase/migrations/20261219236000_tarefas_config_admin.sql"
+    ]
+   },
+   {
+    "sha": "bd22c15",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "ci: registra o guard de coerencia dos checks obrigatorios (#4279)",
+    "files": [
+     "scripts/automation.config.json"
+    ]
+   },
+   {
+    "sha": "26d50e8",
     "date": "2026-12-20",
     "author": "adm01-debug",
     "subject": "fix(e2e): fixa o tema pelo localStorage antes de abrir o Email (#4278)",
@@ -487695,7 +487842,7 @@
     ]
    },
    {
-    "sha": "49567ab6",
+    "sha": "49567ab",
     "date": "2026-12-20",
     "author": "adm01-debug",
     "subject": "feat(tarefas): RPCs de tela para regras, robôs e modelos de aviso (#4276)",
@@ -487704,7 +487851,7 @@
     ]
    },
    {
-    "sha": "e73a0211",
+    "sha": "e73a021",
     "date": "2026-12-20",
     "author": "adm01-debug",
     "subject": "docs(pendencias): varredura das 167 tabelas vazias — 5 lacunas de tela (#4275)",
@@ -487713,7 +487860,7 @@
     ]
    },
    {
-    "sha": "88001f32",
+    "sha": "88001f3",
     "date": "2026-12-20",
     "author": "adm01-debug",
     "subject": "fix(monitoring): avisa quando a mensagem de teste do webhook sobra na inbox (#4272)",
@@ -487724,7 +487871,7 @@
     ]
    },
    {
-    "sha": "cd5ac005",
+    "sha": "cd5ac00",
     "date": "2026-12-20",
     "author": "adm01-debug",
     "subject": "Mostra na tela a régua que dispara os alertas de consumo de IA (e a regra que nunca é avaliada) (#4271)",
@@ -487737,7 +487884,7 @@
     ]
    },
    {
-    "sha": "1e16f646",
+    "sha": "1e16f64",
     "date": "2026-12-20",
     "author": "adm01-debug",
     "subject": "feat(admin): tela dos sistemas externos que enviam pelo Zapp (#4270)",
@@ -487749,7 +487896,7 @@
     ]
    },
    {
-    "sha": "1c99fe7d",
+    "sha": "1c99fe7",
     "date": "2026-12-20",
     "author": "adm01-debug",
     "subject": "Conserta o deploy das edges, vermelho na main desde 15/12 (#4267)",
@@ -487759,7 +487906,7 @@
     ]
    },
    {
-    "sha": "3a6edf00",
+    "sha": "3a6edf0",
     "date": "2026-12-20",
     "author": "adm01-debug",
     "subject": "feat(admin): tela de triagem de cadastro pendente do CRM (#4269)",
@@ -487771,7 +487918,7 @@
     ]
    },
    {
-    "sha": "5cc73792",
+    "sha": "5cc7379",
     "date": "2026-12-20",
     "author": "adm01-debug",
     "subject": "Contrato DB offline: remover o container da mutação antes da base (#4268)",
@@ -487780,7 +487927,7 @@
     ]
    },
    {
-    "sha": "2d25d9a3",
+    "sha": "2d25d9a",
     "date": "2026-12-20",
     "author": "adm01-debug",
     "subject": "Conserta o Contrato DB offline, vermelho na main desde 16/12 (#4266)",
@@ -487789,7 +487936,7 @@
     ]
    },
    {
-    "sha": "68f5dcec",
+    "sha": "68f5dce",
     "date": "2026-12-19",
     "author": "adm01-debug",
     "subject": "docs(producao): reverifica os fluxos 1, 5 e 8 — o que estava quebrado já foi curado (#4259)",
@@ -487798,7 +487945,7 @@
     ]
    },
    {
-    "sha": "034f192d",
+    "sha": "034f192",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "fix(automations): badge deixa de negar o motor de execução que já existe (#4255)",
@@ -487808,7 +487955,7 @@
     ]
    },
    {
-    "sha": "cf79ec18",
+    "sha": "cf79ec1",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "feat(settings): aba Meu perfil para o usuário editar os próprios dados (#4254)",
@@ -487822,7 +487969,7 @@
     ]
    },
    {
-    "sha": "c3505e8f",
+    "sha": "c3505e8",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "fix(avatar): assina foto do bucket privado avatars (3.929 contatos sem foto) (#4252)",
@@ -487833,7 +487980,7 @@
     ]
    },
    {
-    "sha": "b11c8054",
+    "sha": "b11c805",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "fix(gamificação): variação do ranking calculada por período (DASH-059) (#4140)",
@@ -487847,7 +487994,7 @@
     ]
    },
    {
-    "sha": "236ca6e0",
+    "sha": "236ca6e",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "feat(ia): restaura o verificador de promessas do IA-074 (cadeia de supersessão terminava no vazio) (#4243)",
@@ -487864,7 +488011,7 @@
     ]
    },
    {
-    "sha": "f3950d22",
+    "sha": "f3950d2",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "fix(talkx): restaura exclusão de consentimento revogado na audiência (X126) (#3794)",
@@ -487873,7 +488020,7 @@
     ]
    },
    {
-    "sha": "4176b808",
+    "sha": "4176b80",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "fix(seguranca): ZAPP-07 lista de supressao nao pode mais ser exportada (#4146)",
@@ -487886,7 +488033,7 @@
     ]
    },
    {
-    "sha": "8c23d09a",
+    "sha": "8c23d09",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "docs(integracoes): publica contrato da API de mensageria do Zapp (#4147)",
@@ -487896,7 +488043,7 @@
     ]
    },
    {
-    "sha": "b455c7e9",
+    "sha": "b455c7e",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "fix(db-audit): guarda a virada do dia tambem depois da meia-noite no teste do monitor panel (#4125)",
@@ -487905,7 +488052,7 @@
     ]
    },
    {
-    "sha": "596aa33b",
+    "sha": "596aa33",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "chore(testes): cobre helper de etiquetas e fixtures do Singu (E18/CT-004) (#3976)",
@@ -487919,7 +488066,7 @@
     ]
    },
    {
-    "sha": "386cdc6a",
+    "sha": "386cdc6",
     "date": "2026-12-18",
     "author": "dependabot[bot]",
     "subject": "⬆️ docker: bump golang from `70bd7dd` to `116c17d` in /infrastructure/preview-egress-proxy (#4000)",
@@ -487928,7 +488075,7 @@
     ]
    },
    {
-    "sha": "3a42987e",
+    "sha": "3a42987",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "feat(multiplix): autosave do rascunho salvo entra na main (F78) (#4103)",
@@ -487939,7 +488086,7 @@
     ]
    },
    {
-    "sha": "c75312b3",
+    "sha": "c75312b",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "docs(crm): pedido formal ao Singu (CT-111/CT-112) e reconciliação dos 2 cards (#3955)",
@@ -487950,7 +488097,7 @@
     ]
    },
    {
-    "sha": "63a01673",
+    "sha": "63a0167",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "chore(docs): fecha X049, X111, X128, X089, X096, CT-052, DASH-087 e CT-040 (8 ledgers) (#3899)",
@@ -487962,7 +488109,7 @@
     ]
    },
    {
-    "sha": "4ad0ffc3",
+    "sha": "4ad0ffc",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "fix(contatos): prova o toque unico em Conversar na ficha (CT-061) (#3949)",
@@ -487972,7 +488119,7 @@
     ]
    },
    {
-    "sha": "db7869c1",
+    "sha": "db7869c",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "fix(a11y): T75 reduced-motion nos 4 componentes restantes da Telefonia (#3940)",
@@ -487987,7 +488134,7 @@
     ]
    },
    {
-    "sha": "7465dd9f",
+    "sha": "7465dd9",
     "date": "2026-12-18",
     "author": "adm01-debug",
     "subject": "feat(paleta): placeholder com exemplos reais e veredicto dos orfaos do ledger (E12) (#3937)",
@@ -487995,32 +488142,6 @@
      "docs/pendencias/_orfaos-veredictos.md",
      "docs/pendencias/preset-a-rfa-o-pipeline-vazio-criar-deal-e-place-e12.md",
      "src/components/keyboard/CommandPaletteHost.tsx"
-    ]
-   },
-   {
-    "sha": "7a207b55",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(team-chat): presença real também na lista de conversas (F73/TC-66) (#3936)",
-    "files": [
-     "docs/pendencias/presena-a-real-f73.md",
-     "docs/pendencias/presena-a-real-tc66.md",
-     "src/components/team-chat/TeamConversationList.tsx",
-     "src/components/team-chat/__tests__/TeamConversationList.presenca.test.tsx",
-     "src/hooks/team-chat/teamChatTypes.ts",
-     "src/hooks/team-chat/useTeamConversations.ts"
-    ]
-   },
-   {
-    "sha": "5147e65b",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "refactor(inbox): dialogKeys vira fonte unica dos tipos de dialogo do chat (#3930)",
-    "files": [
-     "docs/pendencias/componentes-sem-uso-reslimpeza.md",
-     "src/components/inbox/ChatPanel.tsx",
-     "src/components/inbox/chat/ChatDialogs.tsx",
-     "src/components/inbox/chat/ChatPanelHeader.tsx"
     ]
    }
   ],
@@ -488036,6 +488157,14 @@
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
+   ],
+   [
+    "supabase/migrations/20261219236000_tarefas_config_admin.sql",
+    1
+   ],
+   [
+    "scripts/automation.config.json",
+    1
    ],
    [
     "e2e/email-navy-visual.spec.ts",
@@ -488095,14 +488224,6 @@
    ],
    [
     "scripts/edge-deploy/smoke-functions.unit.mjs",
-    1
-   ],
-   [
-    "src/hooks/admin/useCrmOutboxCadastroPendente.ts",
-    1
-   ],
-   [
-    "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
     1
    ]
   ]

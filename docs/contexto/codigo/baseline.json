@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "26d50e8b09f8c6e0daebfc52260173fae1d69b82",
+  "commit": "d159afebfd8f1fddd19c4e0607537637c6847e6f",
   "branch": "main",
-  "data_commit": "2026-12-20T11:01:59-03:00",
+  "data_commit": "2026-12-20T11:32:51-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d159afeb",
+    "data": "2026-12-20",
+    "assunto": "feat(tarefas): RPCs de admin para a configuracao do modulo (#4280)"
+   },
+   {
+    "sha": "bd22c15d",
+    "data": "2026-12-20",
+    "assunto": "ci: registra o guard de coerencia dos checks obrigatorios (#4279)"
+   },
    {
     "sha": "26d50e8b",
     "data": "2026-12-20",
@@ -121,19 +131,9 @@
     "sha": "3a42987e",
     "data": "2026-12-18",
     "assunto": "feat(multiplix): autosave do rascunho salvo entra na main (F78) (#4103)"
-   },
-   {
-    "sha": "c75312b3",
-    "data": "2026-12-18",
-    "assunto": "docs(crm): pedido formal ao Singu (CT-111/CT-112) e reconciliação dos 2 cards (#3955)"
-   },
-   {
-    "sha": "63a01673",
-    "data": "2026-12-18",
-    "assunto": "chore(docs): fecha X049, X111, X128, X089, X096, CT-052, DASH-087 e CT-040 (8 ledgers) (#3899)"
    }
   ],
-  "arquivos_mudados_7d": 832,
+  "arquivos_mudados_7d": 833,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 862
+    "mudancas": 857
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 303
+    "mudancas": 294
    },
    {
     "pasta": "src/components/dashboard",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 204
+    "mudancas": 201
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -192,25 +192,25 @@
     "mudancas": 134
    },
    {
-    "pasta": "src/components/admin",
+    "pasta": "src/components/team-chat",
     "mudancas": 126
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 31
+    "mudancas": 29
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 26
-   },
-   {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 19
+    "mudancas": 24
    },
    {
     "arquivo": "scripts/automation.config.json",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 19
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15566,
+  "arquivos_total": 15567,
   "arquivos_codigo": 5700,
   "linhas_codigo": 1045784,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 616,
   "edge_functions": 103,
   "tabelas": 276,
-  "migrations": 1291,
+  "migrations": 1292,
   "cron_jobs": 56,
   "testes": 3145,
   "workflows": 26,

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1291,
+ "migrations": 1292,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -722,6 +722,8 @@
   "talkx_validate_interactive",
   "talkx_validate_template_variant_weights",
   "tarefas_abrir_papel_vago",
+  "tarefas_admin_config_listar",
+  "tarefas_admin_config_salvar",
   "tarefas_ajustar_para_janela",
   "tarefas_andar_dias_uteis",
   "tarefas_antes_de_gravar",

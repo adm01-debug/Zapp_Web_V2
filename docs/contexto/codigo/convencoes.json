@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(tarefas): RPCs de admin para a configuracao do modulo (#4280)",
+   "ci: registra o guard de coerencia dos checks obrigatorios (#4279)",
    "fix(e2e): fixa o tema pelo localStorage antes de abrir o Email (#4278)",
    "feat(tarefas): RPCs de tela para regras, robôs e modelos de aviso (#4276)",
-   "docs(pendencias): varredura das 167 tabelas vazias — 5 lacunas de tela (#4275)",
-   "fix(monitoring): avisa quando a mensagem de teste do webhook sobra na inbox (#4272)",
-   "Mostra na tela a régua que dispara os alertas de consumo de IA (e a regra que nunca é avaliada) (#4271)"
+   "docs(pendencias): varredura das 167 tabelas vazias — 5 lacunas de tela (#4275)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
