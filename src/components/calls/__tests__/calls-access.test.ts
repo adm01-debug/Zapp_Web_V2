@@ -256,7 +256,29 @@ describe('Telefonia — anotação da chamada e métodos legados (T13)', () => {
 });
 
 describe('Telefonia — asserções pendentes, com a etapa dona', () => {
-  it.todo("T43/T45: `useMyCalls` nunca envia `p_scope='all'` quando o usuário não é admin/supervisor");
+  /**
+   * O pedido original era "o cliente nunca envia `p_scope='all'` para nao-admin".
+   * A garantia que existe e mais forte e esta no BANCO: a RPC nao confia no
+   * cliente e rebaixa `'all'` para `'mine'` quando quem chama nao e admin nem
+   * supervisor. O teste prova as duas pontas - o hook repassa o escopo cru,
+   * sem inventar valor, e o SQL da RPC mantem o guard.
+   */
+  it('T43/T45: o cliente repassa o escopo cru e a RPC rebaixa `all` para quem nao e admin/supervisor', () => {
+    const hook = readFileSync(join(SRC, 'hooks/calls/useMyCalls.ts'), 'utf8');
+    expect(hook).toMatch(/p_scope:\s*scope\b/);
+    // Nenhum literal de escopo inventado pelo cliente.
+    expect(semComentarios(hook)).not.toMatch(/p_scope:\s*['"]all['"]/);
+
+    const migrations = join(process.cwd(), 'supabase/migrations');
+    const comRpc = readdirSync(migrations)
+      .filter((nome) => nome.endsWith('.sql'))
+      .map((nome) => ({ nome, sql: readFileSync(join(migrations, nome), 'utf8') }))
+      .filter(({ sql }) => /function\s+public\.search_my_calls\s*\(/.test(sql));
+    expect(comRpc.length).toBeGreaterThan(0);
+
+    const guard = /p_scope\s*=\s*'all'\s+and\s+public\.is_admin_or_supervisor\(auth\.uid\(\)\)/;
+    expect(comRpc.some(({ sql }) => guard.test(sql))).toBe(true);
+  });
 });
 
 describe('Telefonia — lacunas herdadas (não cobertas pelas 100 etapas)', () => {
