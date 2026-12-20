@@ -8822,6 +8822,10 @@
    "src/lib/audit.ts",
    "src/lib/rlsError.ts"
   ],
+  "src/hooks/admin/useCrmOutboxCadastroPendente.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
+  ],
   "src/hooks/admin/useCrmSyncHealth.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/rlsError.ts"
@@ -11625,6 +11629,7 @@
    "src/pages/admin-telemetria/AiJobsPanel.tsx",
    "src/pages/admin-telemetria/AudioRepairPanel.tsx",
    "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
+   "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
    "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
    "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
    "src/pages/admin-telemetria/SystemHealthPanel.tsx",
@@ -11809,6 +11814,14 @@
    "src/hooks/system/useClientErrors.ts",
    "src/lib/utils.ts",
    "src/pages/admin-telemetria/telemetryTypes.ts",
+   "src/pages/admin-telemetria/telemetryUtils.tsx"
+  ],
+  "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/admin/useCrmOutboxCadastroPendente.ts",
    "src/pages/admin-telemetria/telemetryUtils.tsx"
   ],
   "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx": [

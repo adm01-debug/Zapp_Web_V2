@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5cc73792c43b1b4535c66b9be27257455ae5f4e8",
+  "commit": "3a6edf00d3f4f63a4c5a25000cfe64ee7a23ebb8",
   "branch": "main",
-  "data_commit": "2026-12-20T08:01:22Z",
+  "data_commit": "2026-12-20T08:23:55Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3a6edf00",
+    "data": "2026-12-20",
+    "assunto": "feat(admin): tela de triagem de cadastro pendente do CRM (#4269)"
+   },
    {
     "sha": "5cc73792",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "ea454c6e",
     "data": "2026-12-18",
     "assunto": "feat(i18n): idioma escolhido sobrevive ao reload e espanhol completo (L-16) (#3917)"
-   },
-   {
-    "sha": "bc629304",
-    "data": "2026-12-18",
-    "assunto": "docs(ledger): corrige a lição de UI (S46) e fecha a conferência dos guards do banco (F93) (#3886)"
    }
   ],
-  "arquivos_mudados_7d": 817,
+  "arquivos_mudados_7d": 821,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -258,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 6
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/hooks/team-chat/README.md",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15554,
-  "arquivos_codigo": 5690,
-  "linhas_codigo": 1043814,
+  "arquivos_total": 15557,
+  "arquivos_codigo": 5693,
+  "linhas_codigo": 1044258,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 153,
-  "componentes": 990,
-  "hooks": 613,
+  "componentes": 991,
+  "hooks": 614,
   "edge_functions": 103,
   "tabelas": 276,
   "migrations": 1290,
   "cron_jobs": 56,
-  "testes": 3141,
+  "testes": 3142,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4034
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1208,
-   "linhas": 191710
+   "arquivos": 1209,
+   "linhas": 191860
   },
   "src/i18n": {
    "arquivos": 2,
@@ -807,8 +807,8 @@
    "linhas": 131
   },
   "src/pages": {
-   "arquivos": 94,
-   "linhas": 14008
+   "arquivos": 96,
+   "linhas": 14302
   },
   "src/providers": {
    "arquivos": 10,

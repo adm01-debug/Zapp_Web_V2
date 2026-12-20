@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5cc73792c43b1b4535c66b9be27257455ae5f4e8",
+  "sha": "3a6edf00d3f4f63a4c5a25000cfe64ee7a23ebb8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 08:14 UTC",
-  "files_total": 15403,
-  "code_files": 8864,
-  "code_lines": 1349819
+  "generated_at": "2026-12-20 08:25 UTC",
+  "files_total": 15406,
+  "code_files": 8867,
+  "code_lines": 1350263
  },
  "version": "1.3.2",
- "facts_hash": "e908ccea89f34180",
+ "facts_hash": "6df45ab97f24f54c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3201,
-   ".tsx": 2724,
-   ".ts": 2297,
+   ".tsx": 2726,
+   ".ts": 2298,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -84698,7 +84698,7 @@
      "instance_auth_event_series",
      "ops_metrics"
     ],
-    "deps_count": 37
+    "deps_count": 40
    },
    {
     "path": "",
@@ -88891,6 +88891,10 @@
     "file": "src/hooks/admin/useAiKillSwitch.ts"
    },
    {
+    "name": "useCrmOutboxCadastroPendente",
+    "file": "src/hooks/admin/useCrmOutboxCadastroPendente.ts"
+   },
+   {
     "name": "useCrmSyncHealth",
     "file": "src/hooks/admin/useCrmSyncHealth.ts"
    },
@@ -92727,8 +92731,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1208,
-   "lines": 191710,
+   "files": 1209,
+   "lines": 191860,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -92861,6 +92865,7 @@
     "slaAlertPreferencesMock.ts: slaAlertPreferencesCfg, resetSlaAlertPreferences, slaAlertPreferencesMock",
     "slaDenominadorFixture.ts: SlaFixtureRow, R2SLA001, slaFixtureDenominadores, slaFixtureComRespostaNoPrazo, slaFixtureSoPendentes",
     "useAiKillSwitch.ts: PREFIXO_CAPACIDADE, PREFIXO_PROVEDOR, PREFIXO_BOT, ChaveIa, ConexaoBot, CHAVE_KILL_SWITCH_IA",
+    "useCrmOutboxCadastroPendente.ts: CrmCadastroPendente, mapCrmCadastroPendente, mapCrmCadastroPendenteLista, formatarTelefone, LIMITE_TRIAGEM, useCrmOutboxCadastroPendente",
     "useCrmSyncHealth.ts: CrmSyncHealth, CrmSyncMotor, mapCrmSyncMotor, mapCrmSyncHealth, motorDesconhecido, CrmSyncGravidade",
     "useEntityVersions.ts: EntityVersionRow, ENTITY_VERSIONS_LIMIT, RESUMO_EXCLUIDO, entityVersionsKey, deletedEntitiesKey, EntityVersionsData",
     "useFilaIa.ts: JanelaFilaIa, JANELAS_FILA_IA, TotaisFilaIa, FalhaAgrupada, EstadoDaFila, FalhaRecente",
@@ -92895,8 +92900,7 @@
     "useAssistantGateway.ts: useAssistantGateway",
     "useAssistantProfile.ts: Atividade, AjudaPreferida, TomPreferido, AssistantProfile, DEFAULT_ASSISTANT_PROFILE, useAssistantProfile",
     "useContactAgenda.ts: AgendaItem, CreateReminderInput, useContactAgenda",
-    "useDailyBrief.ts: useDailyBrief",
-    "useReminderOffer.ts: ReminderOffer, useReminderOffer"
+    "useDailyBrief.ts: useDailyBrief"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -93267,8 +93271,8 @@
   },
   {
    "module": "src/pages",
-   "files": 94,
-   "lines": 14008,
+   "files": 96,
+   "lines": 14302,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -93311,14 +93315,14 @@
     "AiJobsPanel.tsx: AiJobsPanel",
     "AudioRepairPanel.tsx: AudioRepairPanel",
     "ClientErrorsPanel.tsx: ClientErrorsPanel",
+    "CrmOutboxCadastroPendentePanel.tsx: CrmOutboxCadastroPendentePanel",
     "CrmSyncHealthPanel.tsx: CrmSyncHealthPanel",
     "OperationsMetricsPanel.tsx: OperationsMetricsPanel",
     "SystemHealthPanel.tsx: SystemHealthPanel",
     "TelemetryStatsCards.tsx: TelemetryStatsCards",
     "TelemetryTable.tsx: TelemetryTable",
     "TelemetryTopOffenders.tsx: TelemetryTopOffenders",
-    "telemetryTypes.ts: TelemetryRow, SeverityFilter, TimeFilter",
-    "telemetryUtils.tsx: formatDuration, formatTime, getSeverityBadge, TelemetryViewState, telemetryViewState, telemetryReadFailureDetail"
+    "telemetryTypes.ts: TelemetryRow, SeverityFilter, TimeFilter"
    ],
    "docs": [
     "AccessDenied.test.tsx: Tela de acesso negado: explica e dá saída. O ponto de controle de \"reduzir movimento\" é o `useReducedMotion` do framer-motion (é ele que lê `prefers-reduced-motion` no app), por isso o mock está no hook. A rota atual é lida de verdade pelo router (`useLocation`) — o teste prova o destino de cada bot …",
@@ -93423,6 +93427,7 @@
     "src/pages/admin-telemetria/AiJobsPanel.tsx",
     "src/pages/admin-telemetria/AudioRepairPanel.tsx",
     "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
+    "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
     "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
     "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
     "src/pages/admin-telemetria/SystemHealthPanel.tsx",
@@ -93430,8 +93435,7 @@
     "src/pages/admin-telemetria/TelemetryTable.tsx",
     "src/pages/admin-telemetria/TelemetryTopOffenders.tsx",
     "src/pages/admin-telemetria/telemetryTypes.ts",
-    "src/pages/admin-telemetria/telemetryUtils.tsx",
-    "src/pages/admin-telemetria/__tests__/AdminTelemetriaPage.leitura-falha.test.tsx"
+    "src/pages/admin-telemetria/telemetryUtils.tsx"
    ]
   },
   {
@@ -118182,6 +118186,14 @@
     "text": "APENAS as linhas que existem: a ausência de `ai.capability.chatbot_l1` vale"
    },
    {
+    "file": "src/hooks/admin/useCrmOutboxCadastroPendente.ts",
+    "text": "não pode virar \"fila vazia\", por isso a recusa sobe como erro."
+   },
+   {
+    "file": "src/hooks/admin/useCrmOutboxCadastroPendente.ts",
+    "text": "Recusa de RLS não pode virar \"nada esperando\": sobe como erro com o texto único de acesso."
+   },
+   {
     "file": "src/hooks/admin/useCrmSyncHealth.ts",
     "text": "produção (somente leitura): 474 pendentes, 6 falhas, 1 em carta morta, 0 concluídos nas"
    },
@@ -137205,6 +137217,11 @@
     "value": "'Este atendimento já foi resolvido'"
    },
    {
+    "file": "src/hooks/admin/useCrmOutboxCadastroPendente.ts",
+    "name": "LIMITE_TRIAGEM",
+    "value": "200"
+   },
+   {
     "file": "src/hooks/admin/useEntityVersions.ts",
     "name": "ENTITY_VERSIONS_LIMIT",
     "value": "50"
@@ -154223,6 +154240,18 @@
     "file": "src/pages/admin/useRolesPageState.ts",
     "field": "role",
     "value": "agent",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
+    "field": "status",
+    "value": "failed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
+    "field": "status",
+    "value": "failed",
     "kind": "compara"
    },
    {
@@ -246248,6 +246277,46 @@
     "name": "o próximo lote avança o ponto de partida enviado ao servidor"
    },
    {
+    "file": "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx",
+    "name": "CrmOutboxCadastroPendentePanel"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx",
+    "name": "mostra que está lendo antes de qualquer veredito"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx",
+    "name": "recusa de acesso aparece como recusa, nunca como fila vazia"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx",
+    "name": "fila vazia de verdade diz que todo telefone já tem contato no CRM"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx",
+    "name": "lista os itens, conta as esperas longas e formata o telefone para busca no CRM"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx",
+    "name": "mapCrmCadastroPendenteLista"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx",
+    "name": "aceita número como texto e descarta linha sem id"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx",
+    "name": "devolve lista vazia para o que não é lista"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx",
+    "name": "formatarTelefone"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx",
+    "name": "não inventa dígito: o que não é E.164 brasileiro sai como veio"
+   },
+   {
     "file": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
     "name": "CrmSyncHealthPanel"
    },
@@ -296245,6 +296314,7 @@
       "compara:src/hooks/integrations/useKnowledgeBase.ts",
       "compara:src/lib/calls/callStatus.ts",
       "compara:src/pages/ChatPopup.tsx",
+      "compara:src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
       "compara:src/services/outbound-message.service.ts",
       "compara:supabase/functions/external-send-message/index.ts",
       "escreve:src/hooks/groups/actions.ts",
@@ -301968,6 +302038,7 @@
    "src/components/talkx/tracking/TalkXDataJobsCard.tsx",
    "src/components/talkx/tracking/TalkXEngineCronCard.tsx",
    "src/components/talkx/tracking/talkxDataJobs.ts",
+   "src/hooks/admin/useCrmOutboxCadastroPendente.ts",
    "src/hooks/admin/useFilaIa.ts",
    "src/hooks/dashboard/useScheduledReportConfigs.ts",
    "src/hooks/gamification/__tests__/gamificacaoSemEscritaNoCliente.test.ts",
@@ -301980,6 +302051,7 @@
    "src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx",
    "src/hooks/team-chat/__tests__/useDepartmentWhatsAppCredentials.contrato-rpc.test.tsx",
    "src/pages/admin-telemetria/AiJobsPanel.tsx",
+   "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
    "src/pages/admin-telemetria/__tests__/AiJobsPanel.test.tsx",
    "supabase-export/BLOCO_01_schema_completo.sql",
    "supabase-export/BLOCO_03_rls_policies.sql",
@@ -405642,6 +405714,32 @@
     "useAiKillSwitch"
    ]
   },
+  "src/hooks/admin/useCrmOutboxCadastroPendente.ts": {
+   "path": "src/hooks/admin/useCrmOutboxCadastroPendente.ts",
+   "lines": 150,
+   "exports": [
+    "interface CrmCadastroPendente",
+    "function mapCrmCadastroPendente",
+    "function mapCrmCadastroPendenteLista",
+    "function formatarTelefone",
+    "const LIMITE_TRIAGEM",
+    "function useCrmOutboxCadastroPendente"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_TRIAGEM",
+     "value": "200"
+    }
+   ],
+   "rule_comments": [
+    "não pode virar \"fila vazia\", por isso a recusa sobe como erro.",
+    "Recusa de RLS não pode virar \"nada esperando\": sobe como erro com o texto único de acesso."
+   ],
+   "hooks": [
+    "useCrmOutboxCadastroPendente"
+   ],
+   "uses_service_role": true
+  },
   "src/hooks/admin/useCrmSyncHealth.ts": {
    "path": "src/hooks/admin/useCrmSyncHealth.ts",
    "lines": 245,
@@ -445549,7 +445647,7 @@
   },
   "src/pages/AdminTelemetriaPage.tsx": {
    "path": "src/pages/AdminTelemetriaPage.tsx",
-   "lines": 237,
+   "lines": 241,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -447134,6 +447232,26 @@
     "regra do dono proíbe tirar informação do sistema; a tela só lê e mostra."
    ]
   },
+  "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx": {
+   "path": "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
+   "lines": 149,
+   "exports": [
+    "function CrmOutboxCadastroPendentePanel"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "compara"
+    }
+   ],
+   "uses_service_role": true
+  },
   "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx": {
    "path": "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
    "lines": 191,
@@ -447324,6 +447442,24 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx": {
+   "path": "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx",
+   "lines": 141,
+   "is_test": true,
+   "doc": "A view `v_crm_outbox_cadastro_pendente` existe desde a migration 20261218090000 com `GRANT SELECT ... TO authenticated` — feita para humano olhar — e nenhuma tela a chamava. Medido em produção em 20/12/2026: 588 interações retidas, invisíveis. Esta prova trava os quatro estados que importam na triag …",
+   "tests": [
+    "CrmOutboxCadastroPendentePanel",
+    "mostra que está lendo antes de qualquer veredito",
+    "recusa de acesso aparece como recusa, nunca como fila vazia",
+    "fila vazia de verdade diz que todo telefone já tem contato no CRM",
+    "lista os itens, conta as esperas longas e formata o telefone para busca no CRM",
+    "mapCrmCadastroPendenteLista",
+    "aceita número como texto e descarta linha sem id",
+    "devolve lista vazia para o que não é lista",
+    "formatarTelefone",
+    "não inventa dígito: o que não é E.164 brasileiro sai como veio"
    ]
   },
   "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx": {
@@ -486537,10 +486673,22 @@
   }
  },
  "git": {
-  "sha": "5cc73792c43b1b4535c66b9be27257455ae5f4e8",
+  "sha": "3a6edf00d3f4f63a4c5a25000cfe64ee7a23ebb8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3a6edf00",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "feat(admin): tela de triagem de cadastro pendente do CRM (#4269)",
+    "files": [
+     "src/hooks/admin/useCrmOutboxCadastroPendente.ts",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
+     "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx"
+    ]
+   },
    {
     "sha": "5cc73792",
     "date": "2026-12-20",
@@ -486880,21 +487028,28 @@
      "src/lib/telefoneBR.ts",
      "src/pages/Index.tsx"
     ]
-   },
-   {
-    "sha": "9d419690",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "chore(docs): fecha X050, X052, X053, X054 e X082 (já entregues) (#3863)",
-    "files": [
-     "docs/pendencias/busca-a-k-do-ma-dulo-x054.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
+   ],
+   [
+    "src/hooks/admin/useCrmOutboxCadastroPendente.ts",
+    1
+   ],
+   [
+    "src/pages/AdminTelemetriaPage.tsx",
+    1
+   ],
+   [
+    "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
+    1
+   ],
+   [
+    "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx",
+    1
    ],
    [
     "docs/PRONTO_PRODUCAO.md",
@@ -486954,22 +487109,6 @@
    ],
    [
     "src/config/service_worker.ts",
-    1
-   ],
-   [
-    "src/hooks/crm/__tests__/useContactCrm360.test.ts",
-    1
-   ],
-   [
-    "src/hooks/gamification/__tests__/useLeaderboard.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/gamification/useLeaderboard.ts",
-    1
-   ],
-   [
-    "ESTADO.md",
     1
    ]
   ]

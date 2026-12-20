@@ -8,11 +8,11 @@
   ],
   "componentes": [
    "src/components (945)",
-   "src/pages (36)",
+   "src/pages (37)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (526)",
+   "src/hooks (527)",
    "src/components (74)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2365)",
+   "co-localizado (__tests__) (2366)",
    "outro (268)",
    "co-localizado (*.test) (233)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 80,
  "extensao_componentes": [
-  ".tsx (990)"
+  ".tsx (991)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(admin): tela de triagem de cadastro pendente do CRM (#4269)",
    "Contrato DB offline: remover o container da mutação antes da base (#4268)",
    "Conserta o Contrato DB offline, vermelho na main desde 16/12 (#4266)",
    "docs(producao): reverifica os fluxos 1, 5 e 8 — o que estava quebrado já foi curado (#4259)",
-   "fix(automations): badge deixa de negar o motor de execução que já existe (#4255)",
-   "feat(settings): aba Meu perfil para o usuário editar os próprios dados (#4254)"
+   "fix(automations): badge deixa de negar o motor de execução que já existe (#4255)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

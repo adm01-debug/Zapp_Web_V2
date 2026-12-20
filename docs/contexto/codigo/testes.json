@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3141,
+ "total": 3142,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2833
+  "unit": 2834
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2365
+   "arquivos": 2366
   },
   {
    "padrao": "outro",
@@ -24444,6 +24444,16 @@
    "casos": 8
   },
   {
+   "arquivo": "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 141,
+   "testa": [
+    "src/hooks/admin/useCrmOutboxCadastroPendente.ts",
+    "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
    "tipo": "unit",
    "linhas": 191,
@@ -29659,6 +29669,7 @@
   "src/features/talk-me/TalkMeView.tsx": 1,
   "src/features/talk-me/types.ts": 2,
   "src/features/talk-me/useTalkMeQueue.ts": 2,
+  "src/hooks/admin/useCrmOutboxCadastroPendente.ts": 1,
   "src/hooks/admin/useCrmSyncHealth.ts": 2,
   "src/hooks/admin/useEntityVersions.ts": 2,
   "src/hooks/admin/useFilaIa.ts": 1,
@@ -30294,6 +30305,7 @@
   "src/pages/admin-telemetria/AiJobsPanel.tsx": 1,
   "src/pages/admin-telemetria/AudioRepairPanel.tsx": 1,
   "src/pages/admin-telemetria/ClientErrorsPanel.tsx": 1,
+  "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx": 1,
   "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx": 1,
   "src/pages/admin-telemetria/OperationsMetricsPanel.tsx": 1,
   "src/pages/admin-telemetria/SystemHealthPanel.tsx": 1,

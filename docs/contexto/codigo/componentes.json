@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 990,
+ "total": 991,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -14456,7 +14456,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 253,
+   "usado_por": 254,
    "orfao": false
   },
   {
@@ -14493,7 +14493,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 460,
+   "usado_por": 461,
    "orfao": false
   },
   {
@@ -14528,7 +14528,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 227,
+   "usado_por": 228,
    "orfao": false
   },
   {
@@ -15501,7 +15501,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "orfao": false
   },
   {
@@ -16012,6 +16012,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
+   "exports": [
+    "CrmOutboxCadastroPendentePanel"
+   ],
+   "export_default": null,
+   "linhas": 149,
+   "dominio": "pages/admin-telemetria",
+   "hooks_locais": [
+    "useCrmOutboxCadastroPendente"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
    "exports": [
     "CrmSyncHealthPanel"
@@ -16112,7 +16128,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -16236,7 +16252,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 237,
+   "linhas": 241,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [

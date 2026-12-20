@@ -199,6 +199,7 @@
     "useCrisisAlertSync",
     "useCrisisRoomAlerts",
     "useCrisisRoomMetrics",
+    "useCrmOutboxCadastroPendente",
     "useCrmSyncHealth",
     "useCurrentModule",
     "useCustomEmojis",
@@ -889,6 +890,7 @@
     "useCrisisAlertSync",
     "useCrisisRoomAlerts",
     "useCrisisRoomMetrics",
+    "useCrmOutboxCadastroPendente",
     "useCrmSyncHealth",
     "useCurrentModule",
     "useCustomEmojis",
@@ -1819,7 +1821,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1825
+   "arquivos_puxados": 1827
   },
   {
    "protegida": false,
@@ -9726,6 +9728,7 @@
     "useCrisisAlertSync",
     "useCrisisRoomAlerts",
     "useCrisisRoomMetrics",
+    "useCrmOutboxCadastroPendente",
     "useCrmSyncHealth",
     "useCustomEmojis",
     "useCustomShortcuts",
@@ -10381,6 +10384,7 @@
     "useCrisisAlertSync",
     "useCrisisRoomAlerts",
     "useCrisisRoomMetrics",
+    "useCrmOutboxCadastroPendente",
     "useCrmSyncHealth",
     "useCustomEmojis",
     "useCustomShortcuts",
@@ -11270,7 +11274,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1724
+   "arquivos_puxados": 1726
   },
   {
    "id": "team-chat",
@@ -11559,6 +11563,7 @@
    "hooks": [
     "useCallback",
     "useClientErrors",
+    "useCrmOutboxCadastroPendente",
     "useCrmSyncHealth",
     "useFilaIa",
     "useMemo",
@@ -11570,6 +11575,7 @@
    ],
    "hooks_locais": [
     "useClientErrors",
+    "useCrmOutboxCadastroPendente",
     "useCrmSyncHealth",
     "useFilaIa",
     "useMetricasOperacao",
@@ -11601,7 +11607,7 @@
     "note",
     "status"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 40
   },
   {
    "id": "themes",
