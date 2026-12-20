@@ -7436,7 +7436,7 @@
   {
    "arquivo": "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
    "tipo": "unit",
-   "linhas": 205,
+   "linhas": 208,
    "testa": [
     "src/components/gmail/GmailInboxView.tsx",
     "src/hooks/gmail/gmailApi.ts",

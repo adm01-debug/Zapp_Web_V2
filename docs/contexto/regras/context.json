@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ea6870e8fabbbd6b20d10b4d39a22cab4e9cc3c6",
+  "sha": "66b72600baaa6ee8f2890852003f5a3699b429d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 21:05 UTC",
+  "generated_at": "2026-12-20 21:39 UTC",
   "files_total": 15421,
   "code_files": 8881,
-  "code_lines": 1354763
+  "code_lines": 1354766
  },
  "version": "1.3.2",
- "facts_hash": "a99855e39744c4a6",
+ "facts_hash": "cbe9daa6b8c84197",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93047,7 +93047,7 @@
   {
    "module": "src/components",
    "files": 2521,
-   "lines": 425580,
+   "lines": 425583,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -367779,10 +367779,11 @@
   },
   "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx": {
    "path": "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
-   "lines": 205,
+   "lines": 208,
    "is_test": true,
    "rule_comments": [
-    "Apresentação apenas: o que o teste mede é a consulta, não o desenho do item."
+    "Apresentação apenas: o que o teste mede é a consulta, não o desenho do item.",
+    "regenerado (594 funcoes) instanciar o retorno do rpc estoura o limite do"
    ],
    "doc": "Critério de pronto do cartão: \"abrir a tela com muitas threads não baixa tudo (teste com contador de consultas)\". Aqui a tela antiga de Gmail roda com o `useGmail` REAL contra um cliente Supabase falso que registra cada chamada. Com 1.738 threads na conta, a tela precisa emitir UMA consulta de lista …",
    "tests": [
@@ -488637,10 +488638,19 @@
   }
  },
  "git": {
-  "sha": "ea6870e8fabbbd6b20d10b4d39a22cab4e9cc3c6",
+  "sha": "66b72600baaa6ee8f2890852003f5a3699b429d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "66b72600",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "fix(tipos): tira o ReturnType do rpc do mock da caixa Gmail (#4290)",
+    "files": [
+     "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx"
+    ]
+   },
    {
     "sha": "ea6870e8",
     "date": "2026-12-20",
@@ -489020,19 +489030,6 @@
     "files": [
      "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
     ]
-   },
-   {
-    "sha": "4176b808",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): ZAPP-07 lista de supressao nao pode mais ser exportada (#4146)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXSuppression.tsx",
-     "src/components/talkx/__tests__/TalkXSuppression.add.test.tsx",
-     "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -489059,6 +489056,10 @@
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
+   ],
+   [
+    "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
+    1
    ],
    [
     "src/components/talkx/useCampaignEditor.ts",
@@ -489110,10 +489111,6 @@
    ],
    [
     "src/hooks/integrations/useTalkXCampaignLogs.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXCampaignPace.ts",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ea6870e8fabbbd6b20d10b4d39a22cab4e9cc3c6",
+  "commit": "66b72600baaa6ee8f2890852003f5a3699b429d7",
   "branch": "main",
-  "data_commit": "2026-12-20T18:03:51-03:00",
+  "data_commit": "2026-12-20T18:37:58-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "66b72600",
+    "data": "2026-12-20",
+    "assunto": "fix(tipos): tira o ReturnType do rpc do mock da caixa Gmail (#4290)"
+   },
    {
     "sha": "ea6870e8",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "034f192d",
     "data": "2026-12-19",
     "assunto": "fix(automations): badge deixa de negar o motor de execução que já existe (#4255)"
-   },
-   {
-    "sha": "cf79ec18",
-    "data": "2026-12-19",
-    "assunto": "feat(settings): aba Meu perfil para o usuário editar os próprios dados (#4254)"
    }
   ],
-  "arquivos_mudados_7d": 880,
+  "arquivos_mudados_7d": 881,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15557,
   "arquivos_codigo": 5705,
-  "linhas_codigo": 1047377,
+  "linhas_codigo": 1047380,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2521,
-   "linhas": 425580
+   "linhas": 425583
   },
   "src/config": {
    "arquivos": 3,
