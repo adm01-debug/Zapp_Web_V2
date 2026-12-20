@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cd5ac00555` · branch `main` · 2026-12-20 09:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `88001f323f` · branch `main` · 2026-12-20 10:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4976,7 +4976,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25588 testes em 2740 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25594 testes em 2741 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5280,7 +5280,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/talkx/__tests__/TalkXAudienceFilters.test.tsx` | 17 | X126 · os filtros de audiência (mock 08) · na ordem do mock: Status do contato, Empresa, Estágio no funil, Vendedor, RFM, Localização · não oferece mais filtro de Tag: nenhum controle, nenhum checkbox e nenhum texto de tag · Status do contato usa a entrada do catálogo ( … |
 | `src/components/talkx/__tests__/talkxServerInsights.test.ts` | 17 | mapServerInsights · período sem regra nenhuma vira lista vazia, sem inventar ganho · lê as regras com prioridade, amostra e parâmetros · resposta estranha não derruba a tela: prioridade desconhecida cai em baixa e item sem id sai … |
 | `src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx` | 17 | ServiceStatusSheet — X048 · fechado não renderiza nada · aberto lista os três serviços · WhatsApp conectado aparece como Operacional … |
-| … +2440 linhas — lista completa em `context.json` | | |
+| … +2441 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

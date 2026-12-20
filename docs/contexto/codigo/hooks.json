@@ -1158,7 +1158,7 @@
    "hooks_exportados": [
     "useMonitoringActions"
    ],
-   "linhas": 90,
+   "linhas": 106,
    "dominio": "components/monitoring",
    "tabelas": [
     "messages"
@@ -1178,7 +1178,7 @@
    "usado_por_arquivos": [
     "src/components/monitoring/hooks/useEvolutionMonitoring.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/monitoring/hooks/useMonitoringData.ts",

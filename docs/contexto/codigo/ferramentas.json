@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5035)",
+   "TypeScript (5036)",
    "Markdown (4034)",
    "SQL (3201)",
    "JSON (1942)",
@@ -2079,6 +2079,10 @@
     "arquivos": 4
    },
    {
+    "host": "exemplo.supabase.co",
+    "arquivos": 4
+   },
+   {
     "host": "external.invalid",
     "arquivos": 4
    },
@@ -2128,10 +2132,6 @@
    },
    {
     "host": "edge.local",
-    "arquivos": 3
-   },
-   {
-    "host": "exemplo.supabase.co",
     "arquivos": 3
    },
    {

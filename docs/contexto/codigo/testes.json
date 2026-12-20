@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3144,
+ "total": 3145,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2836
+  "unit": 2837
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2368
+   "arquivos": 2369
   },
   {
    "padrao": "outro",
@@ -11992,6 +11992,15 @@
     "src/components/monitoring/hooks/useMonitoringNotifications.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/components/monitoring/hooks/__tests__/useMonitoringActions.webhook-test.test.tsx",
+   "tipo": "unit",
+   "linhas": 124,
+   "testa": [
+    "src/components/monitoring/hooks/useMonitoringActions.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/multiplix/__tests__/fundacaoVisual.test.tsx",
@@ -29352,6 +29361,7 @@
   "src/components/monitoring/hooks/useConnectionIncidents.ts": 1,
   "src/components/monitoring/hooks/useEvolutionMonitoring.ts": 1,
   "src/components/monitoring/hooks/useInboxSilence.ts": 1,
+  "src/components/monitoring/hooks/useMonitoringActions.ts": 1,
   "src/components/monitoring/hooks/useMonitoringData.ts": 3,
   "src/components/monitoring/hooks/useMonitoringNotifications.ts": 2,
   "src/components/multiplix/MultiplixConnectionPicker.tsx": 1,
@@ -30609,7 +30619,6 @@
    "src/components/inbox/tabs/journey/motion/index.ts",
    "src/components/monitoring/hooks/useDeadLetterReplay.ts",
    "src/components/monitoring/hooks/useInstancePauses.ts",
-   "src/components/monitoring/hooks/useMonitoringActions.ts",
    "src/components/settings/ai-providers/useAIProviders.ts",
    "src/components/talkx/kit/useTalkXConfirm.tsx",
    "src/components/team-chat/TeamChatA11y.tsx",

@@ -5375,8 +5375,8 @@
   {
    "modulo": "components/monitoring",
    "arquivos": 26,
-   "testes": 20,
-   "linhas": 4302,
+   "testes": 21,
+   "linhas": 4318,
    "itens_menu": [
     "Monitor Evolution"
    ],

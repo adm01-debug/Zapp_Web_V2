@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cd5ac00555266e52c0c65e132cc2b02c18286ffd",
+  "commit": "88001f323fc5cd122483adaa2832890abf7c511f",
   "branch": "main",
-  "data_commit": "2026-12-20T09:29:50Z",
+  "data_commit": "2026-12-20T10:19:29Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "88001f32",
+    "data": "2026-12-20",
+    "assunto": "fix(monitoring): avisa quando a mensagem de teste do webhook sobra na inbox (#4272)"
+   },
    {
     "sha": "cd5ac005",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "7465dd9f",
     "data": "2026-12-18",
     "assunto": "feat(paleta): placeholder com exemplos reais e veredicto dos orfaos do ledger (E12) (#3937)"
-   },
-   {
-    "sha": "7a207b55",
-    "data": "2026-12-18",
-    "assunto": "feat(team-chat): presença real também na lista de conversas (F73/TC-66) (#3936)"
    }
   ],
-  "arquivos_mudados_7d": 831,
+  "arquivos_mudados_7d": 833,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 308
+    "mudancas": 305
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15563,
-  "arquivos_codigo": 5699,
-  "linhas_codigo": 1045636,
+  "arquivos_total": 15564,
+  "arquivos_codigo": 5700,
+  "linhas_codigo": 1045776,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 276,
   "migrations": 1290,
   "cron_jobs": 56,
-  "testes": 3144,
+  "testes": 3145,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4034
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2518,
-   "linhas": 424823
+   "arquivos": 2519,
+   "linhas": 424963
   },
   "src/config": {
    "arquivos": 3,

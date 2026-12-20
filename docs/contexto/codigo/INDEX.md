@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cd5ac00555266e52c0c65e132cc2b02c18286ffd` (2026-12-20T09:29:50Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `88001f323fc5cd122483adaa2832890abf7c511f` (2026-12-20T10:19:29Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (5035), Markdown (4034), SQL (3201), JSON (1942), JavaScript (543), Shell (273), Python (125), YAML (44)
+- linguagens: TypeScript (5036), Markdown (4034), SQL (3201), JSON (1942), JavaScript (543), Shell (273), Python (125), YAML (44)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15563 |
-| arquivos_codigo | 5699 |
-| linhas_codigo | 1045636 |
+| arquivos_total | 15564 |
+| arquivos_codigo | 5700 |
+| linhas_codigo | 1045776 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 276 |
 | migrations | 1290 |
 | cron_jobs | 56 |
-| testes | 3144 |
+| testes | 3145 |
 | workflows | 26 |
 | scripts | 477 |
 | docs_md | 4034 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (946), src/pages (38), src/features (2)
 - hooks: src/hooks (529), src/components (74), src/contexts (2)
 - servicos_logica: src/lib (176), src/services (22), src/utils (9)
-- testes: co-localizado (__tests__) (2368), outro (268), co-localizado (*.test) (233)
+- testes: co-localizado (__tests__) (2369), outro (268), co-localizado (*.test) (233)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (325), scripts/ci (43), scripts/e2e-isolated (41)
@@ -442,14 +442,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104354 nós · 178762 arestas · 9142 comunidades · grafo do commit `cd5ac005`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), vitest (1650), @tanstack/react-query (1330), react (1135), tooltip.tsx (1065), badge.tsx (987), cn (958), DashboardView.tsx (733), ref_node_fs (715), validation.ts (692), ExternalProductManagement.tsx (570), ref_https (555)
+- 104357 nós · 178768 arestas · 9183 comunidades · grafo do commit `88001f32`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), react (1386), lucide-react (1312), cn (1250), TalkXSuppression.tsx (1132), ref_node_fs (685), DashboardView.tsx (671), vitest (557), validation.ts (461), chat.ts (449), vendor/promo-tarefas/index.ts (430), e2e-isolated-runtime.unit.mjs (371)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (33)
-- ESTADO.md (26)
+- supabase/deployment-manifest.json (32)
+- ESTADO.md (27)
 - docs/DB-INVENTORY.md (19)
 - scripts/automation.config.json (19)
 - docs/talkx/ESTADOS.md (17)
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-20 `88001f32` fix(monitoring): avisa quando a mensagem de teste do webhook sobra na inbox (#4272)
 - 2026-12-20 `cd5ac005` Mostra na tela a régua que dispara os alertas de consumo de IA (e a regra que nunca é avaliada) (#4271)
 - 2026-12-20 `1e16f646` feat(admin): tela dos sistemas externos que enviam pelo Zapp (#4270)
 - 2026-12-20 `1c99fe7d` Conserta o deploy das edges, vermelho na main desde 15/12 (#4267)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-19 `236ca6e0` feat(ia): restaura o verificador de promessas do IA-074 (cadeia de supersessão terminava no vazio) (#4243)
 - 2026-12-18 `f3950d22` fix(talkx): restaura exclusão de consentimento revogado na audiência (X126) (#3794)
 - 2026-12-18 `4176b808` fix(seguranca): ZAPP-07 lista de supressao nao pode mais ser exportada (#4146)
-- 2026-12-18 `8c23d09a` docs(integracoes): publica contrato da API de mensageria do Zapp (#4147)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

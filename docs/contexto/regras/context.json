@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cd5ac00555266e52c0c65e132cc2b02c18286ffd",
+  "sha": "88001f323fc5cd122483adaa2832890abf7c511f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 09:31 UTC",
-  "files_total": 15412,
-  "code_files": 8873,
-  "code_lines": 1351641
+  "generated_at": "2026-12-20 10:20 UTC",
+  "files_total": 15413,
+  "code_files": 8874,
+  "code_lines": 1351781
  },
  "version": "1.3.2",
- "facts_hash": "628828b0da96a012",
+ "facts_hash": "00a4cd2b45185d79",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3201,
-   ".tsx": 2730,
+   ".tsx": 2731,
    ".ts": 2300,
    ".mjs": 515,
    ".py": 125,
@@ -88552,7 +88552,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2520,
+  "components_count": 2521,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -92390,8 +92390,8 @@
   },
   {
    "module": "src/components",
-   "files": 2518,
-   "lines": 424823,
+   "files": 2519,
+   "lines": 424963,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -196752,6 +196752,30 @@
    {
     "file": "src/components/monitoring/__tests__/useMonitoringNotifications.behavior.test.ts",
     "name": "setSoundEnabled grava na preferência do usuário, não em localStorage"
+   },
+   {
+    "file": "src/components/monitoring/hooks/__tests__/useMonitoringActions.webhook-test.test.tsx",
+    "name": "useMonitoringActions — testWebhookDelivery"
+   },
+   {
+    "file": "src/components/monitoring/hooks/__tests__/useMonitoringActions.webhook-test.test.tsx",
+    "name": "avisa que a mensagem de teste continuou na inbox quando o delete não apaga nada"
+   },
+   {
+    "file": "src/components/monitoring/hooks/__tests__/useMonitoringActions.webhook-test.test.tsx",
+    "name": "não avisa nada quando o delete apaga a mensagem de teste"
+   },
+   {
+    "file": "src/components/monitoring/hooks/__tests__/useMonitoringActions.webhook-test.test.tsx",
+    "name": "não tenta apagar nada quando a mensagem nem chegou a persistir"
+   },
+   {
+    "file": "src/components/monitoring/hooks/__tests__/useMonitoringActions.webhook-test.test.tsx",
+    "name": "trata "
+   },
+   {
+    "file": "src/components/monitoring/hooks/__tests__/useMonitoringActions.webhook-test.test.tsx",
+    "name": "reporta falha quando a edge do webhook recusa a chamada"
    },
    {
     "file": "src/components/multiplix/__tests__/MultiplixConnectionPicker.test.tsx",
@@ -382734,7 +382758,7 @@
   },
   "src/components/monitoring/hooks/useMonitoringActions.ts": {
    "path": "src/components/monitoring/hooks/useMonitoringActions.ts",
-   "lines": 90,
+   "lines": 106,
    "exports": [
     "function useMonitoringActions"
    ],
@@ -382745,7 +382769,7 @@
     },
     {
      "table": "messages",
-     "op": "delete"
+     "op": "delete,select"
     }
    ],
    "table_cols": {
@@ -382908,6 +382932,25 @@
    ],
    "hooks": [
     "useMonitoringNotifications"
+   ]
+  },
+  "src/components/monitoring/hooks/__tests__/useMonitoringActions.webhook-test.test.tsx": {
+   "path": "src/components/monitoring/hooks/__tests__/useMonitoringActions.webhook-test.test.tsx",
+   "lines": 124,
+   "is_test": true,
+   "rule_comments": [
+    "O webhook funcionou, então o status segue sucesso — mas o painel não pode mentir sobre a sobra."
+   ],
+   "tests": [
+    "useMonitoringActions — testWebhookDelivery",
+    "avisa que a mensagem de teste continuou na inbox quando o delete não apaga nada",
+    "não avisa nada quando o delete apaga a mensagem de teste",
+    "não tenta apagar nada quando a mensagem nem chegou a persistir",
+    "trata ",
+    "reporta falha quando a edge do webhook recusa a chamada"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/components/multiplix/MultiplixConnectionPicker.tsx": {
@@ -486993,10 +487036,21 @@
   }
  },
  "git": {
-  "sha": "cd5ac00555266e52c0c65e132cc2b02c18286ffd",
+  "sha": "88001f323fc5cd122483adaa2832890abf7c511f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "88001f32",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "fix(monitoring): avisa quando a mensagem de teste do webhook sobra na inbox (#4272)",
+    "files": [
+     "ESTADO.md",
+     "src/components/monitoring/hooks/__tests__/useMonitoringActions.webhook-test.test.tsx",
+     "src/components/monitoring/hooks/useMonitoringActions.ts"
+    ]
+   },
    {
     "sha": "cd5ac005",
     "date": "2026-12-20",
@@ -487329,22 +487383,13 @@
     "files": [
      "docs/pendencias/lia-a-o-no-claude-md-s46.md"
     ]
-   },
-   {
-    "sha": "f3c8d933",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(inbox): botao de ligar da mensagem interativa abre a central (Hello V3) (#3851)",
-    "files": [
-     ".env.example",
-     "src/components/inbox/InteractiveMessage.tsx",
-     "src/components/inbox/__tests__/InteractiveMessage.call-button.test.tsx",
-     "src/lib/__tests__/helloWeb.test.ts",
-     "src/lib/helloWeb.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "ESTADO.md",
+    2
+   ],
    [
     "src/pages/AdminTelemetriaPage.tsx",
     2
@@ -487352,6 +487397,14 @@
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
+   ],
+   [
+    "src/components/monitoring/hooks/__tests__/useMonitoringActions.webhook-test.test.tsx",
+    1
+   ],
+   [
+    "src/components/monitoring/hooks/useMonitoringActions.ts",
+    1
    ],
    [
     "docs/DB-INVENTORY.md",
@@ -487411,18 +487464,6 @@
    ],
    [
     "src/components/automations/AutomationCard.tsx",
-    1
-   ],
-   [
-    "src/components/automations/__tests__/AutomationCard.honestidadeStatus.test.tsx",
-    1
-   ],
-   [
-    "src/components/settings/ProfileSettings.tsx",
-    1
-   ],
-   [
-    "src/components/settings/SettingsView.tsx",
     1
    ]
   ]
