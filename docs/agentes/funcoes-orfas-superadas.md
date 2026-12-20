@@ -129,3 +129,76 @@ boa parte delas: filas/rate-limit/cache/log internos como `edge_rate_limits`, `c
 `voip_profile_credentials`, `ops_alert_thresholds`, `searchbox_budget_alert_cron`/`_emails`,
 `agent_mini_game_xp_daily` já documentada acima) — nenhuma dessas 21 expõe dado a `anon`/`authenticated` sem
 policy, não é risco de segurança real.
+
+## Funções com `EXECUTE` para `authenticated` e nenhum caller — varredura de 20/12/2026
+
+Das 346 funções de `public` com `EXECUTE` para `authenticated`, 261 têm nome chamável; dessas, 26 não
+aparecem em `src/`, `supabase/functions/`, `pg_policies`, `cron.job` nem no `prosrc` de outra função.
+Dez das 26 **têm** consumidor dentro do próprio banco (policy, job ou outra função) e não são lacuna:
+`notify_due_tasks` e `notify_sla_violations` (1 job de `pg_cron` cada), `can_access_realtime_topic`
+(2 policies), `tarefas_pode_ver_quadro` (4 policies), `record_sla_resolution_outcome` e
+`sla_violation_upsert` (1 função), `release_conversation`, `resolve_talkx_outcome_unknown`,
+`talkx_compile_segment_rules` e `talkx_segment_library_month` (2 funções).
+
+Das 16 restantes, **só três eram lacuna de verdade** — e as três já têm PR aberta (ver abaixo). As outras
+13 estão aqui para que a próxima varredura não gaste sessão tentando dar tela a elas.
+
+### Falso-positivo: é trigger, não função chamável
+
+A varredura filtrou `prokind='f'`, mas uma função de trigger também é `'f'`. Estas duas estão **ligadas e
+habilitadas** (`tgenabled='O'`), e quem as dispara é o `INSERT`/`UPDATE`, não uma tela:
+
+| Função | Trigger | Tabela |
+|---|---|---|
+| `goals_configurations_historico` | `goals_configurations_historico` | `goals_configurations` |
+| `cliente_respondeu_outbox_enfileirar` | `trg_cliente_respondeu_outbox` | `messages` |
+
+O histórico que a primeira alimenta (`goals_configuration_history`, 33 linhas em produção) **já tem tela**:
+`GoalsHistoryCard`, dentro do `GoalsConfigDialog`.
+
+### Superadas por uma função que faz mais, numa chamada só
+
+| Função sem caller | Sucessora em uso | Evidência |
+|---|---|---|
+| `get_team_conversation_previews` | `get_team_inbox` | `src/hooks/team-chat/useTeamConversations.ts:15-32` — SL-016 (F53) trocou três consultas por uma; o comentário cita as duas pelo nome |
+| `get_team_unread_counts` | `get_team_inbox` | idem |
+| `get_department_whatsapp_mode` | `get_department_whatsapp_config` | já registrado em `docs/agentes/evolution-go.md:47` ("mantida, sem uso"); a sucessora devolve `mode`, `instance_id` e `has_api_key`, não só o modo |
+| `register_conversation_ownership` | `hold_conversation` | mesma gravação em `conversation_ownership` (posse de agente por N minutos); `hold_conversation` tem caller no front, esta não. Outras seis funções mexem na mesma tabela (`transfer_conversation`, `release_conversation_ownership`, `return_conversation_to_queue`, `conversation_owner`, `hold_conversation_from_device`, `release_conversation`) |
+| `talkx_template_library_kpis`, `talkx_template_metrics` | `talkx_template_library_stats`, view `talkx_campaign_metrics` | documentadas na seção "Talk X — métricas de template superadas" acima |
+
+### Não dar tela de propósito
+
+| Função | Por quê |
+|---|---|
+| `get_channel_credentials_safe(p_channel_id)` | Devolve o `credentials` cru de `channel_connections`. O gate é admin, mas **credencial não vai para tela** — o padrão do repo é devolver `has_api_key` (como faz `get_department_whatsapp_config`), nunca a chave |
+| `get_connection_qr_code(_connection_id)` | Lê `whatsapp_connections.qr_code`, mas o QR real **não passa por essa coluna**: `docs/agentes/evolution-go.md:37` diz que no fluxo de pareamento "`whatsapp_connections` não é tocado". Uma tela ligada nela mostraria QR vencido ou nulo |
+| `get_connection_instance(_connection_id)` | Mesma coluna-fonte e mesmo problema; o front já lê `whatsapp_connections` direto onde precisa do `instance_id` |
+| `talkx_campaign_send_payload(p_campaign_id, p_recipient_id)` | Monta o corpo da mensagem personalizada para **um destinatário**: é contrato de disparo, não de leitura. Nenhuma edge a usa hoje (`talkx-send` monta o próprio payload) — se um dia for adotada, o caller é a edge, nunca a tela |
+
+### Lacuna real — já coberta por PR aberta, não duplicar
+
+`add_department_member`, `remove_department_member` e `delete_department_invite` são as três RPCs
+canônicas da gestão de departamento, e a UI **não as usa**: `useDepartmentManagement.ts` escreve direto em
+`profiles` / `department_invitations` e depois insere na auditoria em chamada separada.
+
+Esse caminho está quebrado, e dá para provar sem rodar nada: o insert grava `auth.getUser().id` em
+`department_audit_logs.profile_id`, coluna com `FOREIGN KEY ... REFERENCES profiles(id)`. Em produção,
+os **11** perfis têm `id <> user_id` — logo o insert viola a FK **sempre**. Como o retorno do insert não
+é conferido, o erro é descartado e a tela diz "sucesso": `department_audit_logs` está com **0 linhas**.
+
+As RPCs resolvem na raiz — uma transação, gate `role IN ('admin','supervisor')` explícito, autor pelo
+`current_profile_id()` — e ainda recusam dois casos que o update cru aceitava: remover a si mesmo
+(`cannot_remove_self`) e remover quem já está em outro departamento (`member_not_in_department`, que
+antes zerava o departamento alheio).
+
+**Já há duas PRs abertas fazendo exatamente essa troca** (ambas `behind`, sem conflito):
+
+| PR | Escopo |
+|---|---|
+| #4097 `copilot/fix-team-chat-rpc-membros-e-convite-261219-0900` | A troca + `types.ts` + teste de contrato + **o vocabulário novo no `DepartmentAuditView`** |
+| #4138 `copilot/fix-rpc-departamento-hook-e-revoke-261215-2100` | A mesma troca + `types.ts` + guard de reconstrução |
+
+A #4097 é a mais completa, e esse detalhe importa: as RPCs gravam `member_added` / `member_removed` /
+`invite_revoked`, enquanto `DepartmentAuditView.tsx:10-14` só conhece `add_member` / `remove_member` /
+`delete_invite`. Trocar as chamadas **sem** atualizar esse dicionário faz a aba Auditoria exibir o
+identificador cru do banco. Quem for mexer nisso: atualize e mergeie a #4097, não abra PR nova.
