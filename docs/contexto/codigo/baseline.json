@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ba2d04ce359071efdffe53caf6e7d66105f3f1a8",
+  "commit": "c38c1449ff411dbed32d015022abbeac00eca933",
   "branch": "main",
-  "data_commit": "2026-12-20T12:47:42-03:00",
+  "data_commit": "2026-12-20T13:07:03-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c38c1449",
+    "data": "2026-12-20",
+    "assunto": "feat(tarefas): tela de configuracao do modulo em Configuracoes (#4281)"
+   },
    {
     "sha": "ba2d04ce",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "b455c7e9",
     "data": "2026-12-18",
     "assunto": "fix(db-audit): guarda a virada do dia tambem depois da meia-noite no teste do monitor panel (#4125)"
-   },
-   {
-    "sha": "596aa33b",
-    "data": "2026-12-18",
-    "assunto": "chore(testes): cobre helper de etiquetas e fixtures do Singu (E18/CT-004) (#3976)"
    }
   ],
-  "arquivos_mudados_7d": 844,
+  "arquivos_mudados_7d": 847,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 857
+    "mudancas": 845
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "src/pages/AdminTelemetriaPage.tsx",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15552,
-  "arquivos_codigo": 5700,
-  "linhas_codigo": 1045784,
+  "arquivos_total": 15555,
+  "arquivos_codigo": 5703,
+  "linhas_codigo": 1046358,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 153,
-  "componentes": 993,
-  "hooks": 616,
+  "componentes": 994,
+  "hooks": 617,
   "edge_functions": 103,
   "tabelas": 276,
   "migrations": 1292,
   "cron_jobs": 56,
-  "testes": 3145,
+  "testes": 3146,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4035
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2519,
-   "linhas": 424963
+   "arquivos": 2521,
+   "linhas": 425438
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1211,
-   "linhas": 192271
+   "arquivos": 1212,
+   "linhas": 192370
   },
   "src/i18n": {
    "arquivos": 2,

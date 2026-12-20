@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 993,
+ "total": 994,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -11863,7 +11863,7 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 330,
+   "linhas": 346,
    "dominio": "components/settings",
    "hooks_locais": [
     "useOnboarding",
@@ -12002,6 +12002,22 @@
    "dominio": "components/settings",
    "hooks_locais": [
     "useNotificationSettings"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/settings/TarefasConfigSettings.tsx",
+   "exports": [
+    "TarefasConfigSettings"
+   ],
+   "export_default": null,
+   "linhas": 316,
+   "dominio": "components/settings",
+   "hooks_locais": [
+    "useTarefasConfigAdmin"
    ],
    "tabelas": [],
    "edges": [],
@@ -14436,7 +14452,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "orfao": false
   },
   {
@@ -14472,7 +14488,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 256,
+   "usado_por": 257,
    "orfao": false
   },
   {
@@ -14509,7 +14525,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 463,
+   "usado_por": 464,
    "orfao": false
   },
   {
@@ -14544,7 +14560,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 230,
+   "usado_por": 231,
    "orfao": false
   },
   {
@@ -14975,7 +14991,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 188,
+   "usado_por": 189,
    "orfao": false
   },
   {
@@ -14989,7 +15005,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 119,
+   "usado_por": 120,
    "orfao": false
   },
   {
@@ -15375,7 +15391,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 97,
+   "usado_por": 98,
    "orfao": false
   },
   {

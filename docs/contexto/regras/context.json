@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ba2d04ce359071efdffe53caf6e7d66105f3f1a8",
+  "sha": "c38c1449ff411dbed32d015022abbeac00eca933",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 15:49 UTC",
-  "files_total": 15416,
-  "code_files": 8876,
-  "code_lines": 1352520
+  "generated_at": "2026-12-20 16:08 UTC",
+  "files_total": 15419,
+  "code_files": 8879,
+  "code_lines": 1353094
  },
  "version": "1.3.2",
- "facts_hash": "2ddd24eab8806e06",
+ "facts_hash": "f901a5188204f88c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3203,
-   ".tsx": 2731,
-   ".ts": 2300,
+   ".tsx": 2733,
+   ".ts": 2301,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -88928,7 +88928,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2521,
+  "components_count": 2523,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -91207,6 +91207,10 @@
     "file": "src/hooks/settings/useAIProviderCredentialAlert.ts"
    },
    {
+    "name": "useTarefasConfigAdmin",
+    "file": "src/hooks/settings/useTarefasConfigAdmin.ts"
+   },
+   {
     "name": "useSipConnection",
     "file": "src/hooks/sip/useSipConnection.ts"
    },
@@ -92766,8 +92770,8 @@
   },
   {
    "module": "src/components",
-   "files": 2519,
-   "lines": 424963,
+   "files": 2521,
+   "lines": 425438,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -93115,8 +93119,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1211,
-   "lines": 192271,
+   "files": 1212,
+   "lines": 192370,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -105038,6 +105042,16 @@
     "values": "'my-contact-protection-policy'"
    },
    {
+    "file": "src/hooks/settings/useTarefasConfigAdmin.ts",
+    "name": "MotivoConfigTarefas",
+    "values": "sem_permissao | chave_desconhecida | valor_invalido | papel_invalido | sem_item | item_incompleto | chave_nao_encontrada | payload_invalido"
+   },
+   {
+    "file": "src/hooks/settings/useTarefasConfigAdmin.ts",
+    "name": "QUERY_KEY_CONFIG_TAREFAS",
+    "values": "'tarefas-admin-config'"
+   },
+   {
     "file": "src/hooks/sip/useSipConnection.ts",
     "name": "SipStatus",
     "values": "idle | connecting | registered | reconnecting | unavailable"
@@ -111091,6 +111105,14 @@
    {
     "file": "src/components/settings/SoundCustomizationPanel.tsx",
     "msg": "Erro ao fazer upload do som"
+   },
+   {
+    "file": "src/components/settings/TarefasConfigSettings.tsx",
+    "msg": ";\nimport { ListChecks, Lock, Plus, RefreshCw, Save, ShieldAlert, X } from "
+   },
+   {
+    "file": "src/components/settings/TarefasConfigSettings.tsx",
+    "msg": "Preencha todos os campos alterados antes de salvar."
    },
    {
     "file": "src/components/settings/ai-providers/AIProviderCredentialAlert.tsx",
@@ -117645,8 +117667,16 @@
     "text": "').limit(1).maybeSingle();"
    },
    {
+    "file": "src/components/settings/SettingsView.tsx",
+    "text": "Configuracao do modulo Tarefas (quem configura regra/robo/aviso e os SLAs)."
+   },
+   {
     "file": "src/components/settings/SoundCustomizationPanel.tsx",
     "text": "1024 * 1024) { toast.error('Arquivo muito grande. Máximo: 2MB'); return; }"
+   },
+   {
+    "file": "src/components/settings/TarefasConfigSettings.tsx",
+    "text": "configurar regra, robô e modelo de aviso é o coordenador do time OU um papel"
    },
    {
     "file": "src/components/settings/ai-providers/AIProviderHealthPanel.tsx",
@@ -120463,6 +120493,14 @@
    {
     "file": "src/hooks/security/useLimpezaSeguranca.ts",
     "text": "NENHUMA TELA: `grep -rn \"cleanup-rate-limit-logs\" src/` não achava nada, então o"
+   },
+   {
+    "file": "src/hooks/settings/useTarefasConfigAdmin.ts",
+    "text": "lançam por regra de negócio; `error` é chave estável para a tela traduzir."
+   },
+   {
+    "file": "src/hooks/settings/useTarefasConfigAdmin.ts",
+    "text": "* `false` só quando o banco recusou por regra de negócio (ex.: não é admin). */"
    },
    {
     "file": "src/hooks/shortcuts/shortcutLabels.ts",
@@ -147802,6 +147840,42 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/settings/TarefasConfigSettings.tsx",
+    "field": "tipo",
+    "value": "lista",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/settings/TarefasConfigSettings.tsx",
+    "field": "tipo",
+    "value": "lista",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/settings/TarefasConfigSettings.tsx",
+    "field": "tipo",
+    "value": "numero",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/settings/TarefasConfigSettings.tsx",
+    "field": "tipo",
+    "value": "lista",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/settings/TarefasConfigSettings.tsx",
+    "field": "tipo",
+    "value": "numero",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/settings/TarefasConfigSettings.tsx",
+    "field": "tipo",
+    "value": "numero",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/settings/ai-providers/AIProviderHealthPanel.tsx",
     "field": "status",
     "value": "success",
@@ -159556,6 +159630,18 @@
     "name": "aplicarSom",
     "params": "category: CategoryKey, soundId: SoundTypeOption",
     "body": "const campo = CATEGORY_SOUND_FIELD[category]; const alteracao: Partial<NotificationSettings> = {}; alteracao[campo] = soundId; updateSettings(alteracao);"
+   },
+   {
+    "file": "src/components/settings/TarefasConfigSettings.tsx",
+    "name": "paraValor",
+    "params": "chave: string, rascunho: string[] | string",
+    "body": "const tipo = CHAVES_EDITAVEIS[chave]; if (tipo === 'lista') return Array.isArray(rascunho) ? rascunho : []; const texto = typeof rascunho === 'string' ? rascunho.trim() : ''; if (tipo === 'numero') { const numero = Number(texto); return texto === '' || !Number.isFinite(numero) ? null : numero; } return texto === '' ? null : texto;"
+   },
+   {
+    "file": "src/components/settings/TarefasConfigSettings.tsx",
+    "name": "mesmoValor",
+    "params": "a: string[] | string, b: string[] | string",
+    "body": "if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((v, i) => v === b[i]); return a === b;"
    },
    {
     "file": "src/components/settings/theme/presets.ts",
@@ -201559,6 +201645,14 @@
    },
    {
     "file": "src/components/settings/__tests__/SettingsView.test.tsx",
+    "name": "supervisor: a aba Tarefas (admin-only) nao aparece nem monta"
+   },
+   {
+    "file": "src/components/settings/__tests__/SettingsView.test.tsx",
+    "name": "admin: a aba Tarefas monta o painel de configuracao do modulo"
+   },
+   {
+    "file": "src/components/settings/__tests__/SettingsView.test.tsx",
     "name": "abas têm min-h-[44px] no celular (max-sm) para toque acessível"
    },
    {
@@ -201571,7 +201665,7 @@
    },
    {
     "file": "src/components/settings/__tests__/SettingsView.test.tsx",
-    "name": "staff: percorrer os grupos expoe as 19 abas, sem aba orfa e sem duplicata"
+    "name": "admin: percorrer os grupos expoe as 20 abas, sem aba orfa e sem duplicata"
    },
    {
     "file": "src/components/settings/__tests__/SettingsView.test.tsx",
@@ -201712,6 +201806,42 @@
    {
     "file": "src/components/settings/__tests__/SoundCustomizationPanel.test.tsx",
     "name": "10. o Volume geral reflete o teto e o piso do hook (10–100), nunca um estado local"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefasConfigSettings.test.tsx",
+    "name": "TarefasConfigSettings"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefasConfigSettings.test.tsx",
+    "name": "sem permissao: mostra acesso restrito, sem formulario"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefasConfigSettings.test.tsx",
+    "name": "erro de transporte: mostra o erro e oferece tentar de novo"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefasConfigSettings.test.tsx",
+    "name": "sem chave nenhuma: estado vazio aponta as migrations"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefasConfigSettings.test.tsx",
+    "name": "admin: carrega as chaves, separa as de so leitura e comeca sem nada a salvar"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefasConfigSettings.test.tsx",
+    "name": "adicionar papel habilita o salvar e envia so a chave alterada"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefasConfigSettings.test.tsx",
+    "name": "remover papel da lista tambem conta como alteracao"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefasConfigSettings.test.tsx",
+    "name": "recusa do banco no salvar vira mensagem traduzida"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefasConfigSettings.test.tsx",
+    "name": "campo numerico em branco nao e enviado como nulo"
    },
    {
     "file": "src/components/settings/__tests__/ThemeCustomizer.a11y.test.tsx",
@@ -298213,6 +298343,12 @@
       "compara:src/components/inbox/chat/ChatPanelHeader.tsx",
       "escreve:src/components/inbox/chat/ChatPanelHeader.tsx"
      ],
+     "lista": [
+      "compara:src/components/settings/TarefasConfigSettings.tsx"
+     ],
+     "numero": [
+      "compara:src/components/settings/TarefasConfigSettings.tsx"
+     ],
      "all": [
       "compara:src/hooks/inbox/chipCounts.ts"
      ],
@@ -388473,9 +388609,12 @@
   },
   "src/components/settings/SettingsView.tsx": {
    "path": "src/components/settings/SettingsView.tsx",
-   "lines": 330,
+   "lines": 346,
    "exports": [
     "function SettingsView"
+   ],
+   "rule_comments": [
+    "Configuracao do modulo Tarefas (quem configura regra/robo/aviso e os SLAs)."
    ]
   },
   "src/components/settings/SkillBasedRoutingSettings.tsx": {
@@ -388599,6 +388738,65 @@
      "name": "aplicarSom",
      "params": "category: CategoryKey, soundId: SoundTypeOption",
      "body": "const campo = CATEGORY_SOUND_FIELD[category]; const alteracao: Partial<NotificationSettings> = {}; alteracao[campo] = soundId; updateSettings(alteracao);"
+    }
+   ]
+  },
+  "src/components/settings/TarefasConfigSettings.tsx": {
+   "path": "src/components/settings/TarefasConfigSettings.tsx",
+   "lines": 316,
+   "exports": [
+    "function TarefasConfigSettings"
+   ],
+   "errors": [
+    ";\nimport { ListChecks, Lock, Plus, RefreshCw, Save, ShieldAlert, X } from ",
+    "Preencha todos os campos alterados antes de salvar."
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "lista",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "lista",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "numero",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "lista",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "numero",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "numero",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "configurar regra, robô e modelo de aviso é o coordenador do time OU um papel"
+   ],
+   "doc": "Painel \"Tarefas\" em Configurações › Sistema. Problema que ele resolve: o módulo Tarefas nasce fail-closed. Quem pode configurar regra, robô e modelo de aviso é o coordenador do time OU um papel listado em `tarefa_config.papeis_configuram_regra` — e essa lista começa vazia. Sem esta tela, ligar um pa …",
+   "calc_fns": [
+    {
+     "name": "paraValor",
+     "params": "chave: string, rascunho: string[] | string",
+     "body": "const tipo = CHAVES_EDITAVEIS[chave]; if (tipo === 'lista') return Array.isArray(rascunho) ? rascunho : []; const texto = typeof rascunho === 'string' ? rascunho.trim() : ''; if (tipo === 'numero') { const numero = Number(texto); return texto === '' || !Number.isFinite(numero) ? null : numero; } return texto === '' ? null : texto;"
+    },
+    {
+     "name": "mesmoValor",
+     "params": "a: string[] | string, b: string[] | string",
+     "body": "if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((v, i) => v === b[i]); return a === b;"
     }
    ]
   },
@@ -389154,7 +389352,7 @@
   },
   "src/components/settings/__tests__/SettingsView.test.tsx": {
    "path": "src/components/settings/__tests__/SettingsView.test.tsx",
-   "lines": 258,
+   "lines": 275,
    "is_test": true,
    "tests": [
     "SettingsView — guard das abas staff-only (RBAC)",
@@ -389163,10 +389361,12 @@
     "não existe mais o salvar global no cabeçalho (a aba Aparência é dona do salvar)",
     "staff (admin): todos os 12 paineis staff-only montam no DOM",
     "staff (supervisor): mesmo resultado que admin -- isStaff cobre os dois papeis",
+    "supervisor: a aba Tarefas (admin-only) nao aparece nem monta",
+    "admin: a aba Tarefas monta o painel de configuracao do modulo",
     "abas têm min-h-[44px] no celular (max-sm) para toque acessível",
     "SettingsView — agrupamento em dois niveis",
     "staff: barra de categorias mostra os 6 grupos logicos",
-    "staff: percorrer os grupos expoe as 19 abas, sem aba orfa e sem duplicata",
+    "admin: percorrer os grupos expoe as 20 abas, sem aba orfa e sem duplicata",
     "staff: a seção de marcadores automáticos saiu do grupo de IA",
     "agente: so o grupo Aparência aparece e traz as 4 abas pessoais",
     "staff: clicar num grupo troca as abas do segundo nivel",
@@ -389269,6 +389469,22 @@
     "8. com ",
     "9. o upload guarda o caminho do storage e diz que o arquivo NÃO está aplicado",
     "10. o Volume geral reflete o teto e o piso do hook (10–100), nunca um estado local"
+   ]
+  },
+  "src/components/settings/__tests__/TarefasConfigSettings.test.tsx": {
+   "path": "src/components/settings/__tests__/TarefasConfigSettings.test.tsx",
+   "lines": 126,
+   "is_test": true,
+   "tests": [
+    "TarefasConfigSettings",
+    "sem permissao: mostra acesso restrito, sem formulario",
+    "erro de transporte: mostra o erro e oferece tentar de novo",
+    "sem chave nenhuma: estado vazio aponta as migrations",
+    "admin: carrega as chaves, separa as de so leitura e comeca sem nada a salvar",
+    "adicionar papel habilita o salvar e envia so a chave alterada",
+    "remover papel da lista tambem conta como alteracao",
+    "recusa do banco no salvar vira mensagem traduzida",
+    "campo numerico em branco nao e enviado como nulo"
    ]
   },
   "src/components/settings/__tests__/ThemeCustomizer.a11y.test.tsx": {
@@ -431097,6 +431313,35 @@
    ],
    "pagination": [
     "1000"
+   ]
+  },
+  "src/hooks/settings/useTarefasConfigAdmin.ts": {
+   "path": "src/hooks/settings/useTarefasConfigAdmin.ts",
+   "lines": 99,
+   "exports": [
+    "interface ItemConfigTarefas",
+    "type MotivoConfigTarefas",
+    "const MOTIVOS_CONFIG_TAREFAS",
+    "const QUERY_KEY_CONFIG_TAREFAS",
+    "interface ResultadoConfigTarefas",
+    "function useTarefasConfigAdmin"
+   ],
+   "enums": [
+    {
+     "name": "MotivoConfigTarefas",
+     "values": "sem_permissao | chave_desconhecida | valor_invalido | papel_invalido | sem_item | item_incompleto | chave_nao_encontrada | payload_invalido"
+    },
+    {
+     "name": "QUERY_KEY_CONFIG_TAREFAS",
+     "values": "'tarefas-admin-config'"
+    }
+   ],
+   "rule_comments": [
+    "lançam por regra de negócio; `error` é chave estável para a tela traduzir.",
+    "* `false` só quando o banco recusou por regra de negócio (ex.: não é admin). */"
+   ],
+   "hooks": [
+    "useTarefasConfigAdmin"
    ]
   },
   "src/hooks/shortcuts/defaultShortcuts.ts": {
@@ -487810,10 +488055,23 @@
   }
  },
  "git": {
-  "sha": "ba2d04ce359071efdffe53caf6e7d66105f3f1a8",
+  "sha": "c38c1449ff411dbed32d015022abbeac00eca933",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c38c144",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "feat(tarefas): tela de configuracao do modulo em Configuracoes (#4281)",
+    "files": [
+     "src/components/settings/SettingsView.tsx",
+     "src/components/settings/TarefasConfigSettings.tsx",
+     "src/components/settings/__tests__/SettingsView.test.tsx",
+     "src/components/settings/__tests__/TarefasConfigSettings.test.tsx",
+     "src/hooks/settings/useTarefasConfigAdmin.ts"
+    ]
+   },
    {
     "sha": "ba2d04c",
     "date": "2026-12-20",
@@ -488139,19 +488397,17 @@
      "docs/pendencias/galeria-do-mock-04-x089.md",
      "docs/pendencias/tela-03-com-rota-e-breadcrumb-x111.md"
     ]
-   },
-   {
-    "sha": "4ad0ffc",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(contatos): prova o toque unico em Conversar na ficha (CT-061) (#3949)",
-    "files": [
-     "docs/pendencias/conversar-com-um-toque-ct061.md",
-     "src/components/contacts/__tests__/ContactDetailPanel.ct061.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/settings/SettingsView.tsx",
+    2
+   ],
+   [
+    "src/components/settings/__tests__/SettingsView.test.tsx",
+    2
+   ],
    [
     "ESTADO.md",
     2
@@ -488163,6 +488419,18 @@
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
+   ],
+   [
+    "src/components/settings/TarefasConfigSettings.tsx",
+    1
+   ],
+   [
+    "src/components/settings/__tests__/TarefasConfigSettings.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/settings/useTarefasConfigAdmin.ts",
+    1
    ],
    [
     "src/assets/emojis/emoji_check.png",
@@ -488210,26 +488478,6 @@
    ],
    [
     "src/assets/emojis/emoji_starstruck.png",
-    1
-   ],
-   [
-    "src/assets/emojis/emoji_thinking.png",
-    1
-   ],
-   [
-    "src/assets/emojis/emoji_thumbsup.png",
-    1
-   ],
-   [
-    "src/assets/emojis/emoji_wave.png",
-    1
-   ],
-   [
-    "src/assets/hero-worldmap.webp",
-    1
-   ],
-   [
-    "supabase/migrations/20261219236000_tarefas_config_admin.sql",
     1
    ]
   ]

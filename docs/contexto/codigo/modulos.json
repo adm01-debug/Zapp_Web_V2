@@ -4518,6 +4518,7 @@
     "useTalkXTemplates",
     "useTalkxAi",
     "useTarefasAgendadas",
+    "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
     "useTeamChatDraft",
     "useTeamChatNotifications",
@@ -6888,6 +6889,7 @@
     "useTalkXServiceStatus",
     "useTalkxAi",
     "useTarefasAgendadas",
+    "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
     "useTeamChatDraft",
     "useTeamChatNotifications",
@@ -7842,9 +7844,9 @@
   },
   {
    "modulo": "components/settings",
-   "arquivos": 50,
-   "testes": 51,
-   "linhas": 8686,
+   "arquivos": 51,
+   "testes": 52,
+   "linhas": 9018,
    "itens_menu": [
     "Configurações",
     "Skins"
@@ -7854,7 +7856,7 @@
     "themes"
    ],
    "rotas_http": [],
-   "componentes": 40,
+   "componentes": 41,
    "hooks_locais": [
     "useAIProviderCredentialAlert",
     "useAIProviders",
@@ -7905,6 +7907,7 @@
     "useSLARulesCounts",
     "useSLAScopeNames",
     "useSecureProfileUpdate",
+    "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
     "useTheme",
     "useThemePreset",
@@ -13577,18 +13580,20 @@
   },
   {
    "modulo": "hooks/settings",
-   "arquivos": 1,
+   "arquivos": 2,
    "testes": 0,
-   "linhas": 30,
+   "linhas": 129,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
-    "useAIProviderCredentialAlert"
+    "useAIProviderCredentialAlert",
+    "useTarefasConfigAdmin"
    ],
    "hooks_definidos": [
-    "useAIProviderCredentialAlert"
+    "useAIProviderCredentialAlert",
+    "useTarefasConfigAdmin"
    ],
    "edges": [],
    "tabelas": [
@@ -14563,6 +14568,7 @@
     "useTalkXTemplates",
     "useTalkxAi",
     "useTarefasAgendadas",
+    "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
     "useTeamChatDraft",
     "useTeamChatNotifications",
@@ -17488,6 +17494,7 @@
     "useTalkXTemplates",
     "useTalkxAi",
     "useTarefasAgendadas",
+    "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
     "useTeamChatDraft",
     "useTeamChatNotifications",
@@ -19138,6 +19145,7 @@
     "useTalkXTemplates",
     "useTalkxAi",
     "useTarefasAgendadas",
+    "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
     "useTeamChatDraft",
     "useTeamChatNotifications",

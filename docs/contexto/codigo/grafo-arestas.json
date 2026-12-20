@@ -6863,6 +6863,7 @@
    "src/components/settings/ScheduleSettings.tsx",
    "src/components/settings/SkillBasedRoutingSettings.tsx",
    "src/components/settings/SoundCustomizationPanel.tsx",
+   "src/components/settings/TarefasConfigSettings.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/voice/ElevenLabsDialogue.tsx",
@@ -6902,6 +6903,16 @@
    "src/integrations/supabase/client.ts",
    "src/lib/storage_object_upload.ts",
    "src/utils/notificationSounds.ts"
+  ],
+  "src/components/settings/TarefasConfigSettings.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/settings/useTarefasConfigAdmin.ts"
   ],
   "src/components/settings/ThemeCustomizer.tsx": [
    "src/components/settings/theme/BorderRadiusControl.tsx",
@@ -10738,6 +10749,9 @@
   ],
   "src/hooks/settings/useAIProviderCredentialAlert.ts": [
    "src/components/settings/ai-providers/ai-provider-credential-alert.ts",
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/settings/useTarefasConfigAdmin.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/shortcuts/defaultShortcuts.ts": [
