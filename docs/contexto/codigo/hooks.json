@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 615,
+ "total": 616,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -1979,6 +1979,28 @@
     "src/features/talk-me/TalkMeView.tsx"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/admin/useAiAlertThresholds.ts",
+   "hooks_exportados": [
+    "useAiAlertThresholds"
+   ],
+   "linhas": 157,
+   "dominio": "hooks/admin",
+   "tabelas": [
+    "ai_alert_thresholds"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/AiAlertThresholdsCard.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/admin/useAiKillSwitch.ts",

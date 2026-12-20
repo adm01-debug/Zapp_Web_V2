@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1e16f64671b7fa127b0bd0bd56253294c25b419b",
+  "sha": "cd5ac00555266e52c0c65e132cc2b02c18286ffd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 08:52 UTC",
-  "files_total": 15409,
-  "code_files": 8870,
-  "code_lines": 1351103
+  "generated_at": "2026-12-20 09:31 UTC",
+  "files_total": 15412,
+  "code_files": 8873,
+  "code_lines": 1351641
  },
  "version": "1.3.2",
- "facts_hash": "4c11996331062fd2",
+ "facts_hash": "628828b0da96a012",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3201,
-   ".tsx": 2728,
-   ".ts": 2299,
+   ".tsx": 2730,
+   ".ts": 2300,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -88552,7 +88552,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2518,
+  "components_count": 2520,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -88885,6 +88885,10 @@
    {
     "name": "useTalkMeQueue",
     "file": "src/features/talk-me/useTalkMeQueue.ts"
+   },
+   {
+    "name": "useAiAlertThresholds",
+    "file": "src/hooks/admin/useAiAlertThresholds.ts"
    },
    {
     "name": "useAiKillSwitch",
@@ -92386,8 +92390,8 @@
   },
   {
    "module": "src/components",
-   "files": 2516,
-   "lines": 424442,
+   "files": 2518,
+   "lines": 424823,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -92461,6 +92465,7 @@
     "AdminCRMDashboard.tsx: AdminCRMDashboard",
     "AdminUsersTable.tsx: AdminUsersTable",
     "AdminView.tsx: AdminView",
+    "AiAlertThresholdsCard.tsx: AiAlertThresholdsCard",
     "AiKillSwitchTab.tsx: AiKillSwitchTab",
     "CopilotHelpQueue.tsx: CopilotHelpQueue",
     "CopilotRetentionPanel.tsx: CopilotRetentionPanel",
@@ -92485,8 +92490,7 @@
     "SupervisorCopilot.tsx: SupervisorCopilot",
     "SupervisorQueueBoard.tsx: SupervisorQueueBoard",
     "TrainingMode.tsx: TrainingMode",
-    "VisibilityGrantsManager.tsx: VisibilityGrantsManager",
-    "VoipRamalField.tsx: VoipRamalField"
+    "VisibilityGrantsManager.tsx: VisibilityGrantsManager"
    ],
    "docs": [
     "ErrorBoundary.tsx: @deprecated Import directly from '@/components/errors/ErrorBoundary' instead. This file is a compatibility shim. The canonical ErrorBoundary lives at src/components/errors/ErrorBoundary.tsx. Any new code should import from there. Re-exporting everything so existing imports of '@/components/ErrorBoun …",
@@ -92569,6 +92573,7 @@
     "src/components/admin/AdminCRMDashboard.tsx",
     "src/components/admin/AdminUsersTable.tsx",
     "src/components/admin/AdminView.tsx",
+    "src/components/admin/AiAlertThresholdsCard.tsx",
     "src/components/admin/AiKillSwitchTab.tsx",
     "src/components/admin/CopilotHelpQueue.tsx",
     "src/components/admin/CopilotRetentionPanel.tsx",
@@ -92619,11 +92624,10 @@
     "src/components/admin/__tests__/AdminView.section-error-boundary.test.tsx",
     "src/components/admin/__tests__/AdminView.servicosGoogle.test.tsx",
     "src/components/admin/__tests__/AdminView.tarefas-agendadas.test.tsx",
+    "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
     "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
     "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
-    "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx",
-    "src/components/admin/__tests__/CrisisRoom.canais.test.tsx",
-    "src/components/admin/__tests__/CrisisRoom.metricas.test.tsx"
+    "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx"
    ]
   },
   {
@@ -92735,11 +92739,12 @@
   },
   {
    "module": "src/hooks",
-   "files": 1210,
-   "lines": 192114,
+   "files": 1211,
+   "lines": 192271,
    "tables": [
     "agent_achievements",
     "agent_stats",
+    "ai_alert_thresholds",
     "ai_providers",
     "ai_usage_logs",
     "allowed_countries",
@@ -92868,6 +92873,7 @@
     "alertBehaviorTestKit.ts: playNotificationSound, showBrowserNotification, requestNotificationPermission, toast, sonnerToast, invoke",
     "slaAlertPreferencesMock.ts: slaAlertPreferencesCfg, resetSlaAlertPreferences, slaAlertPreferencesMock",
     "slaDenominadorFixture.ts: SlaFixtureRow, R2SLA001, slaFixtureDenominadores, slaFixtureComRespostaNoPrazo, slaFixtureSoPendentes",
+    "useAiAlertThresholds.ts: UnidadeDoLimiar, LimiarDeAlerta, mapLimiares, textoDoLimiar, useAiAlertThresholds",
     "useAiKillSwitch.ts: PREFIXO_CAPACIDADE, PREFIXO_PROVEDOR, PREFIXO_BOT, ChaveIa, ConexaoBot, CHAVE_KILL_SWITCH_IA",
     "useCrmOutboxCadastroPendente.ts: CrmCadastroPendente, mapCrmCadastroPendente, mapCrmCadastroPendenteLista, formatarTelefone, LIMITE_TRIAGEM, useCrmOutboxCadastroPendente",
     "useCrmSyncHealth.ts: CrmSyncHealth, CrmSyncMotor, mapCrmSyncMotor, mapCrmSyncHealth, motorDesconhecido, CrmSyncGravidade",
@@ -92903,8 +92909,7 @@
     "useSentimentSummary.ts: SENTIMENT_SUMMARY_MIN_DAYS, SENTIMENT_SUMMARY_MAX_DAYS, SentimentSummaryBucket, SentimentSummary, mapSentimentSummary, useSentimentSummary",
     "useSentimentTrend.ts: SentimentTrendDay, SentimentTrendWindow, SentimentTrendResult, useSentimentTrend",
     "useAssistantGateway.ts: useAssistantGateway",
-    "useAssistantProfile.ts: Atividade, AjudaPreferida, TomPreferido, AssistantProfile, DEFAULT_ASSISTANT_PROFILE, useAssistantProfile",
-    "useContactAgenda.ts: AgendaItem, CreateReminderInput, useContactAgenda"
+    "useAssistantProfile.ts: Atividade, AjudaPreferida, TomPreferido, AssistantProfile, DEFAULT_ASSISTANT_PROFILE, useAssistantProfile"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -94486,6 +94491,11 @@
     ],
     "delete": [
      "src/components/admin/VisibilityGrantsManager.tsx"
+    ]
+   },
+   "ai_alert_thresholds": {
+    "select": [
+     "src/hooks/admin/useAiAlertThresholds.ts"
     ]
    },
    "ai_conversation_tags": {
@@ -97222,6 +97232,15 @@
     "agent_id",
     "can_see_agent_id",
     "id"
+   ],
+   "ai_alert_thresholds": [
+    "alvo_id",
+    "escopo",
+    "habilitado",
+    "limiar",
+    "min_samples",
+    "sinal",
+    "updated_at"
    ],
    "ai_conversation_tags": [
     "confidence",
@@ -101815,7 +101834,6 @@
    "acesso_usuario",
    "agent_mini_game_xp_daily",
    "agent_presence",
-   "ai_alert_thresholds",
    "ai_budget_reservations",
    "ai_capability_blocks",
    "ai_model_prices",
@@ -103787,6 +103805,11 @@
     "file": "src/data/copilot/winning-plays.ts",
     "name": "BrindeLetter",
     "values": "B | R | I | N | D | E"
+   },
+   {
+    "file": "src/hooks/admin/useAiAlertThresholds.ts",
+    "name": "UnidadeDoLimiar",
+    "values": "tokens | fracao | desconhecida"
    },
    {
     "file": "src/hooks/admin/useAiKillSwitch.ts",
@@ -115582,6 +115605,14 @@
     "text": "`profiles.access_level` está DEPRECATED: o campo é registro, não permissão. */}"
    },
    {
+    "file": "src/components/admin/AiAlertThresholdsCard.tsx",
+    "text": "a cada 15 min) lê a tabela só para `(usuario, gasto)` e `(capacidade, erros)`. A regra"
+   },
+   {
+    "file": "src/components/admin/AiAlertThresholdsCard.tsx",
+    "text": "* Só leitura: a tabela concede apenas SELECT a `authenticated` (escrita é `service_role`), e"
+   },
+   {
     "file": "src/components/admin/CrisisRoom.tsx",
     "text": "* Cartões em \"não medido\" — enquanto não há agregado bom (primeira carga, permissão"
    },
@@ -118184,6 +118215,26 @@
    {
     "file": "src/features/talk-me/TalkMeMedia.tsx",
     "text": "O rótulo genérico continua seguro quando a URL não pode ser interpretada."
+   },
+   {
+    "file": "src/hooks/admin/useAiAlertThresholds.ts",
+    "text": "exatamente duas vezes — `(usuario, gasto)` e `(capacidade, erros)`. A terceira regra,"
+   },
+   {
+    "file": "src/hooks/admin/useAiAlertThresholds.ts",
+    "text": "`ai_usage_snapshot` que ele consome agrega apenas `usuarios` e `capacidades` — não existe"
+   },
+   {
+    "file": "src/hooks/admin/useAiAlertThresholds.ts",
+    "text": "* O cron avalia esta regra? `false` = regra ligada que não faz nada. */"
+   },
+   {
+    "file": "src/hooks/admin/useAiAlertThresholds.ts",
+    "text": "* Por que o cron ignora a regra, em português de dono. `null` quando ela é avaliada. */"
+   },
+   {
+    "file": "src/hooks/admin/useAiAlertThresholds.ts",
+    "text": "Recusa de RLS não pode virar \"nenhum limiar configurado\": sobe como erro."
    },
    {
     "file": "src/hooks/admin/useAiKillSwitch.ts",
@@ -167577,6 +167628,58 @@
    {
     "file": "src/components/admin/__tests__/AdminView.tarefas-agendadas.test.tsx",
     "name": "atendente não vê a aba nem a área de administração"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+    "name": "AiAlertThresholdsCard"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+    "name": "mostra carregamento"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+    "name": "recusa de leitura não vira "
+   },
+   {
+    "file": "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+    "name": "avisa que tabela vazia significa nenhum alerta"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+    "name": "marca a regra ligada que o robô não avalia"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+    "name": "textoDoLimiar — unidade vem do que a função compara"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+    "name": "gasto é confrontado com tokens da janela"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+    "name": "erros é fração, exibida como porcentagem"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+    "name": "mapLimiares"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+    "name": "marca avaliadoPeloTick só para os dois pares que ai_alert_tick lê"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+    "name": "explica por escopo por que a regra nao tem efeito"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+    "name": "converte numeric que chega como texto"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+    "name": "aguenta payload não-array e linha nula"
    },
    {
     "file": "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
@@ -293249,6 +293352,10 @@
     "limit": "60"
    },
    {
+    "file": "src/hooks/admin/useAiAlertThresholds.ts",
+    "limit": "200"
+   },
+   {
     "file": "src/hooks/admin/useSupervisorQueue.ts",
     "limit": "1000"
    },
@@ -302096,6 +302203,7 @@
    "scripts/team-chat/team-chat-db-validate.mjs",
    "scripts/team-chat/team-chat-db-validate.unit.mjs",
    "src/__tests__/rls-boundary.test.ts",
+   "src/components/admin/AiAlertThresholdsCard.tsx",
    "src/components/admin/RetencaoLgpdCard.tsx",
    "src/components/calls/__tests__/calls-access.test.ts",
    "src/components/inbox/AudioMessagePlayer.tsx",
@@ -351412,7 +351520,7 @@
   },
   "src/components/admin/AIUsageDashboard.tsx": {
    "path": "src/components/admin/AIUsageDashboard.tsx",
-   "lines": 200,
+   "lines": 207,
    "exports": [
     "function AIUsageDashboard"
    ],
@@ -351560,6 +351668,18 @@
     "supervisor não deve nem ver a aba (evita abrir uma tela que só daria acesso negado).",
     "`profiles.access_level` está DEPRECATED: o campo é registro, não permissão. */}"
    ]
+  },
+  "src/components/admin/AiAlertThresholdsCard.tsx": {
+   "path": "src/components/admin/AiAlertThresholdsCard.tsx",
+   "lines": 170,
+   "exports": [
+    "function AiAlertThresholdsCard"
+   ],
+   "rule_comments": [
+    "a cada 15 min) lê a tabela só para `(usuario, gasto)` e `(capacidade, erros)`. A regra",
+    "* Só leitura: a tabela concede apenas SELECT a `authenticated` (escrita é `service_role`), e"
+   ],
+   "uses_service_role": true
   },
   "src/components/admin/AiKillSwitchTab.tsx": {
    "path": "src/components/admin/AiKillSwitchTab.tsx",
@@ -352905,6 +353025,32 @@
     "admin vê a aba e, ao abrir, a tela lê a agenda pela RPC",
     "supervisor (não admin) não vê a aba",
     "atendente não vê a aba nem a área de administração"
+   ]
+  },
+  "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx": {
+   "path": "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+   "lines": 204,
+   "is_test": true,
+   "rule_comments": [
+    "banco oficial em 20/12/2026, `ai_alert_tick` lê a tabela apenas para `(usuario, gasto)` e",
+    "`(capacidade, erros)`; a regra `(departamento, gasto)` está `habilitado = true` e nunca é",
+    "A regra ligada e não avaliada vem primeiro: é a que engana quem lê a tabela.",
+    "Regra avaliada nao ganha motivo nenhum."
+   ],
+   "tests": [
+    "AiAlertThresholdsCard",
+    "mostra carregamento",
+    "recusa de leitura não vira ",
+    "avisa que tabela vazia significa nenhum alerta",
+    "marca a regra ligada que o robô não avalia",
+    "textoDoLimiar — unidade vem do que a função compara",
+    "gasto é confrontado com tokens da janela",
+    "erros é fração, exibida como porcentagem",
+    "mapLimiares",
+    "marca avaliadoPeloTick só para os dois pares que ai_alert_tick lê",
+    "explica por escopo por que a regra nao tem efeito",
+    "converte numeric que chega como texto",
+    "aguenta payload não-array e linha nula"
    ]
   },
   "src/components/admin/__tests__/AiKillSwitchTab.test.tsx": {
@@ -405730,6 +405876,53 @@
     "* Uma respondida DENTRO do prazo + uma pendente: prova que \"no prazo\" continua contando. */"
    ],
    "doc": "Fixture do achado R2-SLA-001 (#458) — a MESMA lista de `conversation_sla` entregue aos dois consumidores: o painel (`useSLAMetrics`) e o histórico (`useSLAHistory`). Um registro respondido FORA do prazo (tem `first_response_at` e `first_response_breached`) e nove PENDENTES (sem resposta e sem violaç …"
+  },
+  "src/hooks/admin/useAiAlertThresholds.ts": {
+   "path": "src/hooks/admin/useAiAlertThresholds.ts",
+   "lines": 157,
+   "exports": [
+    "type UnidadeDoLimiar",
+    "interface LimiarDeAlerta",
+    "function mapLimiares",
+    "function textoDoLimiar",
+    "function useAiAlertThresholds"
+   ],
+   "tables": [
+    {
+     "table": "ai_alert_thresholds",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "ai_alert_thresholds": [
+     "alvo_id",
+     "escopo",
+     "habilitado",
+     "limiar",
+     "min_samples",
+     "sinal",
+     "updated_at"
+    ]
+   },
+   "enums": [
+    {
+     "name": "UnidadeDoLimiar",
+     "values": "tokens | fracao | desconhecida"
+    }
+   ],
+   "rule_comments": [
+    "exatamente duas vezes — `(usuario, gasto)` e `(capacidade, erros)`. A terceira regra,",
+    "`ai_usage_snapshot` que ele consome agrega apenas `usuarios` e `capacidades` — não existe",
+    "* O cron avalia esta regra? `false` = regra ligada que não faz nada. */",
+    "* Por que o cron ignora a regra, em português de dono. `null` quando ela é avaliada. */",
+    "Recusa de RLS não pode virar \"nenhum limiar configurado\": sobe como erro."
+   ],
+   "hooks": [
+    "useAiAlertThresholds"
+   ],
+   "pagination": [
+    "200"
+   ]
   },
   "src/hooks/admin/useAiKillSwitch.ts": {
    "path": "src/hooks/admin/useAiKillSwitch.ts",
@@ -486800,10 +486993,23 @@
   }
  },
  "git": {
-  "sha": "1e16f64671b7fa127b0bd0bd56253294c25b419b",
+  "sha": "cd5ac00555266e52c0c65e132cc2b02c18286ffd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "cd5ac005",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "Mostra na tela a régua que dispara os alertas de consumo de IA (e a regra que nunca é avaliada) (#4271)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "src/components/admin/AIUsageDashboard.tsx",
+     "src/components/admin/AiAlertThresholdsCard.tsx",
+     "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+     "src/hooks/admin/useAiAlertThresholds.ts"
+    ]
+   },
    {
     "sha": "1e16f646",
     "date": "2026-12-20",
@@ -487136,15 +487342,6 @@
      "src/lib/__tests__/helloWeb.test.ts",
      "src/lib/helloWeb.ts"
     ]
-   },
-   {
-    "sha": "4d7f77f0",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "docs(contatos): tipos canonicos, decisao Sicoob, delete_contact e fonte de icone/cor (C100-94) (#3877)",
-    "files": [
-     "docs/pendencias/sea-a-o-contatos-no-claude-md-c10094.md"
-    ]
    }
   ],
   "hot_files": [
@@ -487155,6 +487352,26 @@
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
+   ],
+   [
+    "docs/DB-INVENTORY.md",
+    1
+   ],
+   [
+    "src/components/admin/AIUsageDashboard.tsx",
+    1
+   ],
+   [
+    "src/components/admin/AiAlertThresholdsCard.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/admin/useAiAlertThresholds.ts",
+    1
    ],
    [
     "src/hooks/admin/useExternalEcosystem.ts",
@@ -487206,26 +487423,6 @@
    ],
    [
     "src/components/settings/SettingsView.tsx",
-    1
-   ],
-   [
-    "src/components/settings/__tests__/ProfileSettings.test.tsx",
-    1
-   ],
-   [
-    "src/components/settings/__tests__/SettingsView.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/auth/__tests__/useSecureProfile.test.ts",
-    1
-   ],
-   [
-    "src/hooks/auth/useSecureProfile.ts",
-    1
-   ],
-   [
-    "src/components/ui/__tests__/avatar.bucket-privado.test.tsx",
     1
    ]
   ]

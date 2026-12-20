@@ -7,12 +7,12 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (945)",
+   "src/components (946)",
    "src/pages (38)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (528)",
+   "src/hooks (529)",
    "src/components (74)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2367)",
+   "co-localizado (__tests__) (2368)",
    "outro (268)",
    "co-localizado (*.test) (233)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 80,
  "extensao_componentes": [
-  ".tsx (992)"
+  ".tsx (993)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Mostra na tela a régua que dispara os alertas de consumo de IA (e a regra que nunca é avaliada) (#4271)",
    "feat(admin): tela dos sistemas externos que enviam pelo Zapp (#4270)",
    "Conserta o deploy das edges, vermelho na main desde 15/12 (#4267)",
    "feat(admin): tela de triagem de cadastro pendente do CRM (#4269)",
-   "Contrato DB offline: remover o container da mutação antes da base (#4268)",
-   "Conserta o Contrato DB offline, vermelho na main desde 16/12 (#4266)"
+   "Contrato DB offline: remover o container da mutação antes da base (#4268)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

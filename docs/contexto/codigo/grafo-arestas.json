@@ -418,6 +418,7 @@
    "src/components/admin/AIBudgetTab.tsx",
    "src/components/admin/AIUsageLogsTab.tsx",
    "src/components/admin/AIUsageUsersTab.tsx",
+   "src/components/admin/AiAlertThresholdsCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -499,6 +500,13 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/system/useUserRole.ts"
+  ],
+  "src/components/admin/AiAlertThresholdsCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/admin/useAiAlertThresholds.ts"
   ],
   "src/components/admin/AiKillSwitchTab.tsx": [
    "src/components/ui/alert-dialog.tsx",
@@ -8814,6 +8822,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
    "src/lib/talkme/telemetry.ts"
+  ],
+  "src/hooks/admin/useAiAlertThresholds.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
   ],
   "src/hooks/admin/useAiKillSwitch.ts": [
    "src/hooks/auth/useAuth.tsx",

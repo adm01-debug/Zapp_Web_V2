@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 992,
+ "total": 993,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -313,6 +313,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/AiAlertThresholdsCard.tsx",
+   "exports": [
+    "AiAlertThresholdsCard"
+   ],
+   "export_default": null,
+   "linhas": 170,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useAiAlertThresholds"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/AIAnomaliasTab.tsx",
    "exports": [
     "AIAnomaliasTab"
@@ -367,7 +383,7 @@
     "AIUsageDashboard"
    ],
    "export_default": null,
-   "linhas": 200,
+   "linhas": 207,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAIUsageDashboard"
@@ -14456,7 +14472,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 255,
+   "usado_por": 256,
    "orfao": false
   },
   {
@@ -14493,7 +14509,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 462,
+   "usado_por": 463,
    "orfao": false
   },
   {
@@ -14528,7 +14544,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 229,
+   "usado_por": 230,
    "orfao": false
   },
   {
@@ -15359,7 +15375,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 96,
+   "usado_por": 97,
    "orfao": false
   },
   {

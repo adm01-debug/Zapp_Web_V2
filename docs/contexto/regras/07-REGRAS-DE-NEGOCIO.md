@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1e16f64671` · branch `main` · 2026-12-20 08:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cd5ac00555` · branch `main` · 2026-12-20 09:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1806,6 +1806,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PlayCategory | descoberta \| ancoragem \| urgencia \| fechamento \| relacionamento \| objection | `src/data/copilot/winning-plays.ts` |
 | SaleStage | E1 \| E2 \| E3 \| E4 \| E5 \| E6 | `src/data/copilot/winning-plays.ts` |
 | BrindeLetter | B \| R \| I \| N \| D \| E | `src/data/copilot/winning-plays.ts` |
+| UnidadeDoLimiar | tokens \| fracao \| desconhecida | `src/hooks/admin/useAiAlertThresholds.ts` |
 | CHAVE_KILL_SWITCH_IA | 'admin-ai-kill-switch' | `src/hooks/admin/useAiKillSwitch.ts` |
 | CrmSyncGravidade | parado \| desligado \| atencao \| ok | `src/hooks/admin/useCrmSyncHealth.ts` |
 | JanelaFilaIa | 24h \| 7d \| 30d | `src/hooks/admin/useFilaIa.ts` |
@@ -1973,8 +1974,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ContactAuditKind | deletion \| block | `src/hooks/security/useContactAuditTrail.ts` |
 | ContactAuditOperation | delete \| restore \| purge \| block \| unblock \| update_marker | `src/hooks/security/useContactAuditTrail.ts` |
 | ContactProtectionScope | admin \| supervisor \| agent | `src/hooks/security/useContactProtectionPolicy.ts` |
-| ContactProtectionOrigin | papel \| global \| padrao | `src/hooks/security/useContactProtectionPolicy.ts` |
-| … +235 linhas — lista completa em `context.json` | | |
+| … +236 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4477,6 +4477,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 2000 | `src/components/talkx/TalkXCampaignPaused.tsx` |
 | 50 | `src/components/talkx/TalkXCampaignRunning.tsx` |
 | 60 | `src/components/team-chat/useTeamChatPanel.ts` |
+| 200 | `src/hooks/admin/useAiAlertThresholds.ts` |
 | 1000 | `src/hooks/admin/useSupervisorQueue.ts` |
 | 500 | `src/hooks/admin/useSupervisorQueue.ts` |
 | 100 | `src/hooks/analytics/useAIAnomalias.ts` |
@@ -4975,7 +4976,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25575 testes em 2739 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25588 testes em 2740 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5279,7 +5280,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/talkx/__tests__/TalkXAudienceFilters.test.tsx` | 17 | X126 · os filtros de audiência (mock 08) · na ordem do mock: Status do contato, Empresa, Estágio no funil, Vendedor, RFM, Localização · não oferece mais filtro de Tag: nenhum controle, nenhum checkbox e nenhum texto de tag · Status do contato usa a entrada do catálogo ( … |
 | `src/components/talkx/__tests__/talkxServerInsights.test.ts` | 17 | mapServerInsights · período sem regra nenhuma vira lista vazia, sem inventar ganho · lê as regras com prioridade, amostra e parâmetros · resposta estranha não derruba a tela: prioridade desconhecida cai em baixa e item sem id sai … |
 | `src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx` | 17 | ServiceStatusSheet — X048 · fechado não renderiza nada · aberto lista os três serviços · WhatsApp conectado aparece como Operacional … |
-| … +2439 linhas — lista completa em `context.json` | | |
+| … +2440 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5546,6 +5547,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | grupos principais da navegação). A permissão `google_calendar` era oferecida aqui e | `src/components/admin/AdminView.tsx` |
 | supervisor não deve nem ver a aba (evita abrir uma tela que só daria acesso negado). | `src/components/admin/AdminView.tsx` |
 | `profiles.access_level` está DEPRECATED: o campo é registro, não permissão. */} | `src/components/admin/AdminView.tsx` |
+| a cada 15 min) lê a tabela só para `(usuario, gasto)` e `(capacidade, erros)`. A regra | `src/components/admin/AiAlertThresholdsCard.tsx` |
+| * Só leitura: a tabela concede apenas SELECT a `authenticated` (escrita é `service_role`), e | `src/components/admin/AiAlertThresholdsCard.tsx` |
 | * Cartões em "não medido" — enquanto não há agregado bom (primeira carga, permissão | `src/components/admin/CrisisRoom.tsx` |
 | Crítico = nenhum canal online: o limite cruzado é 0, não o total de canais. | `src/components/admin/CrisisRoom.tsx` |
 | TODAS as sessões do usuário alvo. NUNCA atualizar apenas | `src/components/admin/ForceLogoutButton.tsx` |
@@ -5813,6 +5816,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | payload acima do limite anunciado saía sem resistência. A recusa (com aviso, sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | R2-INB-016 (item 312): o limite mede o payload REAL deste envio — o mesmo número do | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | R2-INB-016: os dois valores são os que o limite mediu no topo do comando. | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| R2-INB-014: `writeText` pode rejeitar (permissão negada / contexto inseguro). Sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| `zappMotion` (`deliberate` + `ease.standard`) — o kit não carrega prazo solto. | `src/components/inbox/chat/motion/DrawLine.tsx` |
-| … +2054 linhas — lista completa em `context.json` | |
+| … +2061 linhas — lista completa em `context.json` | |

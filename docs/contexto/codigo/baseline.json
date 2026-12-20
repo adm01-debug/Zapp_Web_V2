@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1e16f64671b7fa127b0bd0bd56253294c25b419b",
+  "commit": "cd5ac00555266e52c0c65e132cc2b02c18286ffd",
   "branch": "main",
-  "data_commit": "2026-12-20T08:50:58Z",
+  "data_commit": "2026-12-20T09:29:50Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "cd5ac005",
+    "data": "2026-12-20",
+    "assunto": "Mostra na tela a régua que dispara os alertas de consumo de IA (e a regra que nunca é avaliada) (#4271)"
+   },
    {
     "sha": "1e16f646",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "7a207b55",
     "data": "2026-12-18",
     "assunto": "feat(team-chat): presença real também na lista de conversas (F73/TC-66) (#3936)"
-   },
-   {
-    "sha": "5147e65b",
-    "data": "2026-12-18",
-    "assunto": "refactor(inbox): dialogKeys vira fonte unica dos tipos de dialogo do chat (#3930)"
    }
   ],
-  "arquivos_mudados_7d": 826,
+  "arquivos_mudados_7d": 831,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 312
+    "mudancas": 308
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,19 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 27
+    "mudancas": 26
+   },
+   {
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 19
-   },
-   {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 18
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15560,
-  "arquivos_codigo": 5696,
-  "linhas_codigo": 1045098,
+  "arquivos_total": 15563,
+  "arquivos_codigo": 5699,
+  "linhas_codigo": 1045636,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 153,
-  "componentes": 992,
-  "hooks": 615,
+  "componentes": 993,
+  "hooks": 616,
   "edge_functions": 103,
   "tabelas": 276,
   "migrations": 1290,
   "cron_jobs": 56,
-  "testes": 3143,
+  "testes": 3144,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4034
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2516,
-   "linhas": 424442
+   "arquivos": 2518,
+   "linhas": 424823
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1210,
-   "linhas": 192114
+   "arquivos": 1211,
+   "linhas": 192271
   },
   "src/i18n": {
    "arquivos": 2,

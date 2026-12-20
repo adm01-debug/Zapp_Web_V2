@@ -54,6 +54,7 @@
     "useAgentWorkload",
     "useAgents",
     "useAgentsLite",
+    "useAiAlertThresholds",
     "useAiJudge",
     "useAiKillSwitch",
     "useAiRequestGeneration",
@@ -752,6 +753,7 @@
     "useAgentWorkload",
     "useAgents",
     "useAgentsLite",
+    "useAiAlertThresholds",
     "useAiJudge",
     "useAiKillSwitch",
     "useAiRequestGeneration",
@@ -1369,6 +1371,7 @@
     "agent_achievements",
     "agent_skills",
     "agent_stats",
+    "ai_alert_thresholds",
     "ai_conversation_tags",
     "ai_providers",
     "ai_usage_logs",
@@ -1823,7 +1826,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1829
+   "arquivos_puxados": 1831
   },
   {
    "protegida": false,
@@ -4449,6 +4452,7 @@
     "useAIAnomalias",
     "useAIBudgetSummary",
     "useAIUsageDashboard",
+    "useAiAlertThresholds",
     "useMemo",
     "useMutation",
     "useQuery",
@@ -4459,9 +4463,11 @@
     "useAIAnomaliaAcoes",
     "useAIAnomalias",
     "useAIBudgetSummary",
-    "useAIUsageDashboard"
+    "useAIUsageDashboard",
+    "useAiAlertThresholds"
    ],
    "tabelas": [
+    "ai_alert_thresholds",
     "ai_usage_logs",
     "profiles"
    ],
@@ -4474,7 +4480,7 @@
     "group",
     "status"
    ],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 21
   },
   {
    "id": "audit-logs",
@@ -9586,6 +9592,7 @@
     "useAgentWorkload",
     "useAgents",
     "useAgentsLite",
+    "useAiAlertThresholds",
     "useAiJudge",
     "useAiKillSwitch",
     "useAiRequestGeneration",
@@ -10249,6 +10256,7 @@
     "useAgentWorkload",
     "useAgents",
     "useAgentsLite",
+    "useAiAlertThresholds",
     "useAiJudge",
     "useAiKillSwitch",
     "useAiRequestGeneration",
@@ -10832,6 +10840,7 @@
     "agent_achievements",
     "agent_skills",
     "agent_stats",
+    "ai_alert_thresholds",
     "ai_conversation_tags",
     "ai_providers",
     "ai_usage_logs",
@@ -11278,7 +11287,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1728
+   "arquivos_puxados": 1730
   },
   {
    "id": "team-chat",

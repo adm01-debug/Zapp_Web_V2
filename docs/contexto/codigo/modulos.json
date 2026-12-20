@@ -290,9 +290,9 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 42,
-   "testes": 55,
-   "linhas": 8561,
+   "arquivos": 43,
+   "testes": 56,
+   "linhas": 8738,
    "itens_menu": [
     "Admin",
     "Consumo IA",
@@ -311,7 +311,7 @@
     "supervisao"
    ],
    "rotas_http": [],
-   "componentes": 37,
+   "componentes": 38,
    "hooks_locais": [
     "useAIAnomaliaAcoes",
     "useAIAnomalias",
@@ -322,6 +322,7 @@
     "useAgentPresenceMap",
     "useAgentReassignment",
     "useAgents",
+    "useAiAlertThresholds",
     "useAiKillSwitch",
     "useAppBootstrap",
     "useAuth",
@@ -395,6 +396,7 @@
    ],
    "tabelas": [
     "agent_visibility_grants",
+    "ai_alert_thresholds",
     "ai_usage_logs",
     "audit_logs",
     "avatars",
@@ -3978,6 +3980,7 @@
     "useAgentWorkload",
     "useAgents",
     "useAgentsLite",
+    "useAiAlertThresholds",
     "useAiJudge",
     "useAiKillSwitch",
     "useAiRequestGeneration",
@@ -4639,6 +4642,7 @@
     "agent_achievements",
     "agent_skills",
     "agent_stats",
+    "ai_alert_thresholds",
     "ai_conversation_tags",
     "ai_providers",
     "ai_usage_logs",
@@ -9630,15 +9634,16 @@
   },
   {
    "modulo": "hooks/admin",
-   "arquivos": 14,
+   "arquivos": 15,
    "testes": 10,
-   "linhas": 2555,
+   "linhas": 2712,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
     "useAgentReassignment",
+    "useAiAlertThresholds",
     "useAiKillSwitch",
     "useAuth",
     "useCrmOutboxCadastroPendente",
@@ -9670,6 +9675,7 @@
     "useVisaoGeralDeDepartamentos"
    ],
    "hooks_definidos": [
+    "useAiAlertThresholds",
     "useAiKillSwitch",
     "useCrmOutboxCadastroPendente",
     "useCrmSyncHealth",
@@ -9695,6 +9701,7 @@
     "status"
    ],
    "tabelas": [
+    "ai_alert_thresholds",
     "contacts",
     "entity_versions",
     "feature_flags",
@@ -9740,6 +9747,7 @@
      "status"
     ],
     "tabelas": [
+     "ai_alert_thresholds",
      "contacts",
      "entity_versions",
      "feature_flags",
@@ -13982,6 +13990,7 @@
     "useAgentWorkload",
     "useAgents",
     "useAgentsLite",
+    "useAiAlertThresholds",
     "useAiJudge",
     "useAiKillSwitch",
     "useAiRequestGeneration",
@@ -14743,6 +14752,7 @@
     "agent_skills",
     "agent_stats",
     "agent_visibility_grants",
+    "ai_alert_thresholds",
     "ai_conversation_tags",
     "ai_providers",
     "ai_usage_logs",
@@ -16920,6 +16930,7 @@
     "useAgentWorkload",
     "useAgents",
     "useAgentsLite",
+    "useAiAlertThresholds",
     "useAiJudge",
     "useAiKillSwitch",
     "useAiRequestGeneration",
@@ -17606,6 +17617,7 @@
     "agent_achievements",
     "agent_skills",
     "agent_stats",
+    "ai_alert_thresholds",
     "ai_conversation_tags",
     "ai_providers",
     "ai_usage_logs",
@@ -18558,6 +18570,7 @@
     "useAgentWorkload",
     "useAgents",
     "useAgentsLite",
+    "useAiAlertThresholds",
     "useAiJudge",
     "useAiKillSwitch",
     "useAiRequestGeneration",
@@ -19257,6 +19270,7 @@
     "agent_skills",
     "agent_stats",
     "agent_visibility_grants",
+    "ai_alert_thresholds",
     "ai_conversation_tags",
     "ai_providers",
     "ai_usage_logs",

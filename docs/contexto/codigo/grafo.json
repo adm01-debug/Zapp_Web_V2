@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2646,
- "arestas": 9245,
+ "nos": 2648,
+ "arestas": 9253,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 515
+   "importado_por": 516
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,11 +14,11 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 466
+   "importado_por": 467
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 257
+   "importado_por": 258
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 231
+   "importado_por": 232
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 97
+   "importado_por": 98
   },
   {
    "arquivo": "src/components/talkx/talkxShared.ts",
