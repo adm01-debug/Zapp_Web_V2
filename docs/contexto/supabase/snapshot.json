@@ -84085,11 +84085,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/integrations/useTalkXCampaignReplyStats.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261003212707_talkx_receipts_replies.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],

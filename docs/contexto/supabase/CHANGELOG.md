@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-20 17:16 UTC
+
+- **functions** alterado (1): `public.talkx_campaign_reply_stats(p_campaign_id uuid)`
+
 ## 2026-12-20 15:10 UTC
 
 - **functions** adicionado (2): `public.tarefas_admin_config_listar()`, `public.tarefas_admin_config_salvar(p_itens jsonb)`
