@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `03f3be4b161bf5354f70b447c2652bfafef96b3e` (2026-12-20T16:23:21-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1e1adc1257c9ec9d2e33ddf09841bdeefb3afa26` (2026-12-20T17:06:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -442,7 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104677 nós · 179602 arestas · 9290 comunidades · grafo do commit `03f3be4b`
+- 104677 nós · 179602 arestas · 9290 comunidades · grafo do commit `1e1adc12`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), TalkXSuppression.tsx (1727), lucide-react (1680), react (1431), cn (1367), vitest (941), ref_node_fs (708), validation.ts (687), ExternalProductManagement.tsx (576), ref_https (567), DashboardView.tsx (567), e2e-isolated-runtime.unit.mjs (432)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -452,7 +452,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - ESTADO.md (22)
 - scripts/automation.config.json (20)
 - docs/DB-INVENTORY.md (19)
-- docs/talkx/ESTADOS.md (16)
+- docs/talkx/ESTADOS.md (15)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
 - docs/pendencias/_ordem.md (12)
 - .github/workflows/db-guard.yml (11)
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-20 `1e1adc12` fix(tipos): tira a instanciacao generica de rpc em 18 hooks e services (#4288)
 - 2026-12-20 `03f3be4b` fix(tipos): destrava o Gate 1 do types-sync, parado desde 16/12 (#4287)
 - 2026-12-20 `b368f8d6` docs(agentes): corrige o motivo do vermelho da Vercel e registra os dois projetos (#4286)
 - 2026-12-20 `3f82ece7` fix(departamentos): auditoria volta a gravar pelas RPCs do banco (#4285)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-20 `49567ab6` feat(tarefas): RPCs de tela para regras, robôs e modelos de aviso (#4276)
 - 2026-12-20 `e73a0211` docs(pendencias): varredura das 167 tabelas vazias — 5 lacunas de tela (#4275)
 - 2026-12-20 `88001f32` fix(monitoring): avisa quando a mensagem de teste do webhook sobra na inbox (#4272)
-- 2026-12-20 `cd5ac005` Mostra na tela a régua que dispara os alertas de consumo de IA (e a regra que nunca é avaliada) (#4271)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

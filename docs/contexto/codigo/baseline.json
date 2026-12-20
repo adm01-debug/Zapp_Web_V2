@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "03f3be4b161bf5354f70b447c2652bfafef96b3e",
+  "commit": "1e1adc1257c9ec9d2e33ddf09841bdeefb3afa26",
   "branch": "main",
-  "data_commit": "2026-12-20T16:23:21-03:00",
+  "data_commit": "2026-12-20T17:06:50-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "1e1adc12",
+    "data": "2026-12-20",
+    "assunto": "fix(tipos): tira a instanciacao generica de rpc em 18 hooks e services (#4288)"
+   },
    {
     "sha": "03f3be4b",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "c3505e8f",
     "data": "2026-12-19",
     "assunto": "fix(avatar): assina foto do bucket privado avatars (3.929 contatos sem foto) (#4252)"
-   },
-   {
-    "sha": "b11c8054",
-    "data": "2026-12-19",
-    "assunto": "fix(gamificação): variação do ranking calculada por período (DASH-059) (#4140)"
    }
   ],
-  "arquivos_mudados_7d": 862,
+  "arquivos_mudados_7d": 874,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 526
+    "mudancas": 513
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 202
+    "mudancas": 213
    },
    {
     "pasta": "src/components/dashboard",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "03f3be4b161bf5354f70b447c2652bfafef96b3e",
+  "sha": "1e1adc1257c9ec9d2e33ddf09841bdeefb3afa26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 19:25 UTC",
+  "generated_at": "2026-12-20 20:08 UTC",
   "files_total": 15421,
   "code_files": 8881,
   "code_lines": 1354758
@@ -488637,10 +488637,36 @@
   }
  },
  "git": {
-  "sha": "03f3be4b161bf5354f70b447c2652bfafef96b3e",
+  "sha": "1e1adc1257c9ec9d2e33ddf09841bdeefb3afa26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "1e1adc12",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "fix(tipos): tira a instanciacao generica de rpc em 18 hooks e services (#4288)",
+    "files": [
+     "src/hooks/business/useDemandPrediction.ts",
+     "src/hooks/business/useQueueGoals.ts",
+     "src/hooks/dashboard/useDailyMetricsKpis.ts",
+     "src/hooks/dashboard/useTodayHourlyVolume.ts",
+     "src/hooks/integrations/useTalkXAbStats.ts",
+     "src/hooks/integrations/useTalkXCampaignLogs.ts",
+     "src/hooks/integrations/useTalkXCampaignPace.ts",
+     "src/hooks/integrations/useTalkXCampaignRevenue.ts",
+     "src/hooks/integrations/useTalkXCampaignSummary.ts",
+     "src/hooks/integrations/useTalkXCrm360Universe.ts",
+     "src/hooks/integrations/useTalkXSegmentCountHistory.ts",
+     "src/hooks/integrations/useTalkXSegmentTags.ts",
+     "src/hooks/integrations/useTalkXSegments.ts",
+     "src/hooks/integrations/useTalkXSuppression.ts",
+     "src/hooks/integrations/useTalkXTemplateStats.ts",
+     "src/hooks/monitoring/useInstanceAuthEvents.ts",
+     "src/hooks/system/useFeatureFlag.ts",
+     "src/services/inbox.service.ts"
+    ]
+   },
    {
     "sha": "03f3be4b",
     "date": "2026-12-20",
@@ -489002,15 +489028,6 @@
      "docs/DEPLOYMENT.md",
      "docs/integracoes/zapp-messaging-api.yaml"
     ]
-   },
-   {
-    "sha": "b455c7e9",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(db-audit): guarda a virada do dia tambem depois da meia-noite no teste do monitor panel (#4125)",
-    "files": [
-     "scripts/db-audit/talkx-monitor-panel.test.sh"
-    ]
    }
   ],
   "hot_files": [
@@ -489039,59 +489056,59 @@
     2
    ],
    [
-    "src/hooks/integrations/useTalkX.ts",
+    "src/hooks/business/useDemandPrediction.ts",
     1
    ],
    [
-    "src/services/contactTrash.service.ts",
+    "src/hooks/business/useQueueGoals.ts",
     1
    ],
    [
-    "docs/agentes/vercel-deploy.md",
+    "src/hooks/dashboard/useDailyMetricsKpis.ts",
     1
    ],
    [
-    "src/components/team-chat/department-management/DepartmentAuditView.tsx",
+    "src/hooks/dashboard/useTodayHourlyVolume.ts",
     1
    ],
    [
-    "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
+    "src/hooks/integrations/useTalkXAbStats.ts",
     1
    ],
    [
-    "src/hooks/team-chat/useDepartmentManagement.ts",
+    "src/hooks/integrations/useTalkXCampaignLogs.ts",
     1
    ],
    [
-    ".promo-tarefas.lock",
+    "src/hooks/integrations/useTalkXCampaignPace.ts",
     1
    ],
    [
-    "scripts/check-promo-tarefas.mjs",
+    "src/hooks/integrations/useTalkXCampaignRevenue.ts",
     1
    ],
    [
-    "src/integrations/promo-tarefas/index.ts",
+    "src/hooks/integrations/useTalkXCampaignSummary.ts",
     1
    ],
    [
-    "src/vendor/promo-tarefas/adapter.ts",
+    "src/hooks/integrations/useTalkXCrm360Universe.ts",
     1
    ],
    [
-    "src/vendor/promo-tarefas/adapters/__tests__/supabaseModelosAviso.test.ts",
+    "src/hooks/integrations/useTalkXSegmentCountHistory.ts",
     1
    ],
    [
-    "src/vendor/promo-tarefas/adapters/__tests__/supabaseRegrasTarefa.test.ts",
+    "src/hooks/integrations/useTalkXSegmentTags.ts",
     1
    ],
    [
-    "src/vendor/promo-tarefas/adapters/__tests__/supabaseRobosTarefa.test.ts",
+    "src/hooks/integrations/useTalkXSegments.ts",
     1
    ],
    [
-    "src/vendor/promo-tarefas/adapters/supabaseModelosAviso.ts",
+    "src/hooks/integrations/useTalkXSuppression.ts",
     1
    ]
   ]
