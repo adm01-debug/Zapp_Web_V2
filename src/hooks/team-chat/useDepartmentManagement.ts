@@ -2,6 +2,41 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { queryKeys } from './queryKeys';
 
+/**
+ * As tres RPCs de gestao de membro/convite foram criadas depois do ultimo
+ * `supabase/schema-catalog.json`, entao ainda nao existem em
+ * `src/integrations/supabase/types.ts` e o client tipado nao as conhece.
+ * O cast fica estreito de proposito: so `rpc`, so o retorno que estas funcoes
+ * declaram (`jsonb` com `ok`/`error`).
+ */
+type ClienteRpc = {
+  rpc: (funcao: string, args?: Record<string, unknown>) =>
+    PromiseLike<{ data: unknown; error: { message: string } | null }>;
+};
+
+type RespostaRpc = { ok?: boolean; error?: string };
+
+const MOTIVOS_GESTAO_DEPARTAMENTO: Record<string, string> = {
+  not_authenticated: 'Sessao expirada. Entre de novo para continuar.',
+  not_authorized: 'Só admin ou supervisor pode alterar os membros do departamento.',
+  department_not_found: 'Departamento nao encontrado.',
+  profile_not_found: 'Perfil nao encontrado.',
+  invite_not_found: 'Convite nao encontrado — pode ja ter sido removido.',
+  member_not_in_department: 'Esse membro nao esta neste departamento.',
+  cannot_remove_self: 'Voce nao pode remover a si mesmo do departamento.',
+};
+
+async function chamarRpcDepartamento(funcao: string, args: Record<string, unknown>) {
+  const { data, error } = await (supabase as unknown as ClienteRpc).rpc(funcao, args);
+  if (error) throw new Error(error.message);
+  const resposta = (data ?? {}) as RespostaRpc;
+  if (!resposta.ok) {
+    const motivo = resposta.error ?? 'desconhecido';
+    throw new Error(MOTIVOS_GESTAO_DEPARTAMENTO[motivo] ?? `Nao foi possivel concluir (${motivo}).`);
+  }
+  return resposta;
+}
+
 export interface DepartmentProfile {
   id: string;
   name: string;
@@ -183,16 +218,8 @@ export function useCreateDepartmentInvite(departmentId: string) {
 export function useDeleteDepartmentInvite(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ inviteId, actorName }: { inviteId: string; actorName: string }) => {
-      const { data: { user } } = await supabase.auth.getUser();
-      const { error } = await supabase.from('department_invitations').delete().eq('id', inviteId);
-      if (error) throw error;
-      await supabase.from('department_audit_logs').insert({
-        department_id: departmentId,
-        action: 'delete_invite',
-        profile_id: user?.id ?? null,
-        details: { invite_id: inviteId, profile_name: actorName },
-      });
+    mutationFn: async ({ inviteId }: { inviteId: string; actorName?: string }) => {
+      await chamarRpcDepartamento('delete_department_invite', { p_invite_id: inviteId });
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.departments.invites(departmentId) });
@@ -204,18 +231,10 @@ export function useDeleteDepartmentInvite(departmentId: string) {
 export function useAddDepartmentMember(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ profileId, profileName, actorName }: { profileId: string; profileName: string; actorName: string }) => {
-      const { data: { user } } = await supabase.auth.getUser();
-      const { error } = await supabase
-        .from('profiles')
-        .update({ department_id: departmentId })
-        .eq('id', profileId);
-      if (error) throw error;
-      await supabase.from('department_audit_logs').insert({
-        department_id: departmentId,
-        action: 'add_member',
-        profile_id: user?.id ?? null,
-        details: { added_profile_id: profileId, profile_name: profileName, actor_name: actorName },
+    mutationFn: async ({ profileId }: { profileId: string; profileName?: string; actorName?: string }) => {
+      await chamarRpcDepartamento('add_department_member', {
+        p_department_id: departmentId,
+        p_profile_id: profileId,
       });
     },
     onSuccess: () => {
@@ -228,18 +247,10 @@ export function useAddDepartmentMember(departmentId: string) {
 export function useRemoveDepartmentMember(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ profileId, profileName, actorName }: { profileId: string; profileName: string; actorName: string }) => {
-      const { data: { user } } = await supabase.auth.getUser();
-      const { error } = await supabase
-        .from('profiles')
-        .update({ department_id: null })
-        .eq('id', profileId);
-      if (error) throw error;
-      await supabase.from('department_audit_logs').insert({
-        department_id: departmentId,
-        action: 'remove_member',
-        profile_id: user?.id ?? null,
-        details: { removed_profile_id: profileId, profile_name: profileName, actor_name: actorName },
+    mutationFn: async ({ profileId }: { profileId: string; profileName?: string; actorName?: string }) => {
+      await chamarRpcDepartamento('remove_department_member', {
+        p_department_id: departmentId,
+        p_profile_id: profileId,
       });
     },
     onSuccess: () => {
