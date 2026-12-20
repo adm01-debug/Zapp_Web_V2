@@ -80,6 +80,8 @@ describe('AiAlertThresholdsCard', () => {
         habilitado: true,
         atualizadoEm: '2026-12-08T15:29:26.398975+00:00',
         avaliadoPeloTick: false,
+        motivoSemEfeito:
+          'O resumo de consumo não separa gasto por departamento e não há nenhum departamento cadastrado: não existe o que medir.',
         unidade: 'tokens',
       },
       {
@@ -91,6 +93,7 @@ describe('AiAlertThresholdsCard', () => {
         habilitado: true,
         atualizadoEm: '2026-12-08T15:29:26.398975+00:00',
         avaliadoPeloTick: true,
+        motivoSemEfeito: null,
         unidade: 'tokens',
       },
     ];
@@ -105,6 +108,13 @@ describe('AiAlertThresholdsCard', () => {
     expect(document.querySelectorAll('[data-sem-efeito="sim"]')).toHaveLength(1);
     expect(screen.getByText('sem efeito')).toBeInTheDocument();
     expect(screen.getByText('valendo')).toBeInTheDocument();
+    // "Sem efeito" sozinho nao diz o que fazer: a tela tem de dar o motivo.
+    expect(
+      screen.getByText(
+        'O resumo de consumo não separa gasto por departamento e não há nenhum departamento cadastrado: não existe o que medir.',
+      ),
+    ).toBeInTheDocument();
+    expect(document.querySelectorAll('[data-motivo-sem-efeito]')).toHaveLength(1);
   });
 });
 
@@ -120,6 +130,7 @@ describe('textoDoLimiar — unidade vem do que a função compara', () => {
         habilitado: true,
         atualizadoEm: null,
         avaliadoPeloTick: true,
+        motivoSemEfeito: null,
         unidade: 'tokens',
       }),
     ).toBe('500.000 tokens na janela');
@@ -136,6 +147,7 @@ describe('textoDoLimiar — unidade vem do que a função compara', () => {
         habilitado: true,
         atualizadoEm: null,
         avaliadoPeloTick: true,
+        motivoSemEfeito: null,
         unidade: 'fracao',
       }),
     ).toBe('50% das chamadas');
@@ -154,6 +166,25 @@ describe('mapLimiares', () => {
     expect(limiares[0].escopo).toBe('departamento');
     expect(limiares[0].avaliadoPeloTick).toBe(false);
     expect(limiares.filter((l) => l.avaliadoPeloTick)).toHaveLength(2);
+  });
+
+  it('explica por escopo por que a regra nao tem efeito', () => {
+    const limiares = mapLimiares([
+      { escopo: 'departamento', sinal: 'gasto', alvo_id: '*', limiar: '5000000', min_samples: 50, habilitado: true },
+      { escopo: 'usuario', sinal: 'gasto', alvo_id: '*', limiar: '500000', min_samples: 10, habilitado: true },
+      { escopo: 'capacidade', sinal: 'concorrencia', alvo_id: '*', limiar: '3', min_samples: 5, habilitado: true },
+    ]);
+    const porEscopo = new Map(limiares.map((l) => [`${l.escopo}|${l.sinal}`, l.motivoSemEfeito]));
+
+    // Departamento tem motivo proprio: nao adianta mexer no tick, falta o dado.
+    expect(porEscopo.get('departamento|gasto')).toBe(
+      'O resumo de consumo não separa gasto por departamento e não há nenhum departamento cadastrado: não existe o que medir.',
+    );
+    expect(porEscopo.get('capacidade|concorrencia')).toBe(
+      'O robô que cria os alertas não lê esta combinação de escopo e sinal.',
+    );
+    // Regra avaliada nao ganha motivo nenhum.
+    expect(porEscopo.get('usuario|gasto')).toBeNull();
   });
 
   it('converte numeric que chega como texto', () => {

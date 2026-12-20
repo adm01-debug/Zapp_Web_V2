@@ -15,6 +15,12 @@ import { describeAccessError } from '@/lib/rlsError';
  * exatamente duas vezes — `(usuario, gasto)` e `(capacidade, erros)`. A terceira regra,
  * `(departamento, gasto)`, está `habilitado = true` no banco e NUNCA é avaliada. Quem olha
  * só a tabela acha que o teto por departamento existe.
+ *
+ * E o motivo importa para decidir o que fazer: não é só o tick que ignora o par. O
+ * `ai_usage_snapshot` que ele consome agrega apenas `usuarios` e `capacidades` — não existe
+ * recorte por departamento. Medido em 20/12/2026: `departments` com 0 linhas e nenhum dos 11
+ * perfis com `department_id`. Mexer no tick sem antes haver departamento cadastrado não
+ * geraria um alerta sequer, então a tela diz o motivo em vez de sugerir conserto de código.
  */
 
 /** Pares (escopo, sinal) que `ai_alert_tick` realmente avalia. */
@@ -34,6 +40,8 @@ export interface LimiarDeAlerta {
   atualizadoEm: string | null;
   /** O cron avalia esta regra? `false` = regra ligada que não faz nada. */
   avaliadoPeloTick: boolean;
+  /** Por que o cron ignora a regra, em português de dono. `null` quando ela é avaliada. */
+  motivoSemEfeito: string | null;
   unidade: UnidadeDoLimiar;
 }
 
@@ -45,6 +53,19 @@ function unidadeDoSinal(sinal: string): UnidadeDoLimiar {
   if (sinal === 'gasto') return 'tokens';
   if (sinal === 'erros') return 'fracao';
   return 'desconhecida';
+}
+
+/**
+ * O motivo é por escopo porque a saída muda: em `departamento` não adianta corrigir o tick
+ * (não há o que agregar nem departamento cadastrado); nos demais, o par simplesmente não é
+ * lido pela função.
+ */
+function motivoDeSemEfeito(escopo: string, sinal: string): string | null {
+  if (PARES_AVALIADOS.has(`${escopo}|${sinal}`)) return null;
+  if (escopo === 'departamento') {
+    return 'O resumo de consumo não separa gasto por departamento e não há nenhum departamento cadastrado: não existe o que medir.';
+  }
+  return 'O robô que cria os alertas não lê esta combinação de escopo e sinal.';
 }
 
 function numero(valor: unknown): number {
@@ -78,6 +99,7 @@ export function mapLimiares(data: unknown): LimiarDeAlerta[] {
         habilitado: linha.habilitado === true,
         atualizadoEm: typeof linha.updated_at === 'string' ? linha.updated_at : null,
         avaliadoPeloTick: PARES_AVALIADOS.has(`${escopo}|${sinal}`),
+        motivoSemEfeito: motivoDeSemEfeito(escopo, sinal),
         unidade: unidadeDoSinal(sinal),
       } satisfies LimiarDeAlerta;
     })

@@ -150,6 +150,13 @@ export function AiAlertThresholdsCard() {
                         )}
                       </div>
                     </div>
+                    {/* O porquê muda a decisão do dono: cadastrar departamento, apagar a
+                        regra ou pedir conserto. Sem isso, "sem efeito" vira enigma. */}
+                    {ligadaSemEfeito && limiar.motivoSemEfeito && (
+                      <p className="text-xs text-destructive mt-2" data-motivo-sem-efeito={chave}>
+                        {limiar.motivoSemEfeito}
+                      </p>
+                    )}
                   </li>
                 );
               })}
