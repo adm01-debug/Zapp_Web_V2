@@ -38,3 +38,10 @@ Nenhuma registrada.
 
 - Medir resolution_breached
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação 12/12/2026
+
+- **Medição entregue**: `supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql:47` cria `record_sla_resolution_outcome`, grava `resolved_at` + `resolution_breached` (l.85) no ciclo mais recente do contato e é disparada em l.114.
+- **UI entregue**: `src/components/inbox/contact-details/SlaTimelineSection.tsx` consumido em `src/components/inbox/ContactDetails.tsx:172`.
+- **Falta**: métrica agregada de resolução no dashboard — `src/hooks/sla/useSLAMetrics.ts:103` só consulta `sla_first_response_metrics`.
+- Continua **PARCIAL** apenas pelo painel agregado.
