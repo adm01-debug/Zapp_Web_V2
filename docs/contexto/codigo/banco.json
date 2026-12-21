@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1294,
+ "migrations": 1295,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -4050,6 +4050,11 @@
    "rls": true,
    "policies": [],
    "indices": [
+    {
+     "nome": "idx_ai_jobs_lease_reaper",
+     "colunas": "lease_expires_at",
+     "unico": false
+    },
     {
      "nome": "idx_ai_jobs_queued_priority",
      "colunas": "priority, available_at",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c42438eb97b7a67476001ff84d3aaf84dee56097` (2026-12-21T08:03:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e611ad0defa920db1c3374868998806d3878e2b5` (2026-12-21T08:44:16-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (5047), Markdown (4038), SQL (3203), JSON (1942), JavaScript (543), Shell (273), Python (125), YAML (44)
+- linguagens: TypeScript (5047), Markdown (4038), SQL (3204), JSON (1942), JavaScript (543), Shell (273), Python (125), YAML (44)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15566 |
+| arquivos_total | 15567 |
 | arquivos_codigo | 5711 |
 | linhas_codigo | 1050823 |
 | rotas | 21 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 620 |
 | edge_functions | 103 |
 | tabelas | 277 |
-| migrations | 1294 |
+| migrations | 1295 |
 | cron_jobs | 56 |
 | testes | 3149 |
 | workflows | 26 |
@@ -443,8 +443,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104861 nós · 179859 arestas · 9284 comunidades · grafo do commit `c42438eb`
-- comunidades maiores: Communities (9181 total, 3607 thin omitted) (5556), lucide-react (1357), react (1278), TalkXSuppression.tsx (1276), utils.ts (944), ref_node_fs (847), DashboardView.tsx (631), validation.ts (597), ref_https (568), ExternalProductManagement.tsx (499), cn (489), message-delivery/index.ts (445)
+- 104864 nós · 179861 arestas · 9219 comunidades · grafo do commit `e611ad0d`
+- comunidades maiores: Communities (9181 total, 3607 thin omitted) (5553), TalkXSuppression.tsx (1442), react (1440), lucide-react (1383), cn (1365), vitest (1210), validation.ts (759), ref_node_fs (727), DashboardView.tsx (601), ExternalProductManagement.tsx (575), SendProductDialog.tsx (555), ref_https (539)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -588,6 +588,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `e611ad0d` perf(ai-jobs): indexar o reaper de lease, que hoje varre a tabela inteira a cada chamada (#4308)
 - 2026-12-21 `c42438eb` fix(transcricao): gravar o motivo da recusa do provedor e não derrubar a edge sem a credencial do fallback (#4307)
 - 2026-12-21 `0f6b8267` docs(pendencias): corrigir veredito de copilot_usage e registrar transcricao quebrada (#4306)
 - 2026-12-21 `0f21bd0a` docs(pendências): a fila de expurgo de storage tem produtor ligado e consumidor desligado (#4305)
@@ -602,7 +603,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-20 `856db184` chore(types): remove o cast do client nas RPCs de tarefas e departamento (#4295)
 - 2026-12-21 `2dab21be` chore(db): sincronizar artefatos derivados do banco (#3847)
 - 2026-12-20 `f08980ca` fix(banco): realinha RLS das tabelas external_* ao declarado (#4294)
-- 2026-12-20 `501f794d` fix(banco): declara queue_alert_dismissals, que existia sem migration (#4293)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

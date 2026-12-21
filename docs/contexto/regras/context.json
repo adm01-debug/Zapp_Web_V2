@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c42438eb97b7a67476001ff84d3aaf84dee56097",
+  "sha": "e611ad0defa920db1c3374868998806d3878e2b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-21 11:05 UTC",
-  "files_total": 15430,
-  "code_files": 8887,
-  "code_lines": 1358861
+  "generated_at": "2026-12-21 11:49 UTC",
+  "files_total": 15431,
+  "code_files": 8888,
+  "code_lines": 1358904
  },
  "version": "1.3.2",
- "facts_hash": "0a085299fc415b13",
+ "facts_hash": "e6a587710ec01bcb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3203,
+   ".sql": 3204,
    ".tsx": 2738,
    ".ts": 2304,
    ".mjs": 515,
@@ -55196,6 +55196,14 @@
     "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
    },
    {
+    "name": "idx_ai_jobs_lease_reaper",
+    "table": "ai_jobs",
+    "columns": "lease_expires_at",
+    "unique": false,
+    "where": "where status in ('running', 'partial') and lease_expires_at is not null",
+    "src": "supabase/migrations/20261219266000_indice_reaper_lease_ai_jobs.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -58439,6 +58447,7 @@
    "supabase/migrations/20261219236000_tarefas_config_admin.sql",
    "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql",
    "supabase/migrations/20261219256000_realinha_rls_external_admin.sql",
+   "supabase/migrations/20261219266000_indice_reaper_lease_ai_jobs.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -95052,8 +95061,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1294,
-   "lines": 141033,
+   "files": 1295,
+   "lines": 141076,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -485382,6 +485391,10 @@
    "lines": 65,
    "uses_service_role": true
   },
+  "supabase/migrations/20261219266000_indice_reaper_lease_ai_jobs.sql": {
+   "path": "supabase/migrations/20261219266000_indice_reaper_lease_ai_jobs.sql",
+   "lines": 43
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -489490,10 +489503,19 @@
   }
  },
  "git": {
-  "sha": "c42438eb97b7a67476001ff84d3aaf84dee56097",
+  "sha": "e611ad0defa920db1c3374868998806d3878e2b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "e611ad0d",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "perf(ai-jobs): indexar o reaper de lease, que hoje varre a tabela inteira a cada chamada (#4308)",
+    "files": [
+     "supabase/migrations/20261219266000_indice_reaper_lease_ai_jobs.sql"
+    ]
+   },
    {
     "sha": "c42438eb",
     "date": "2026-12-21",
@@ -489971,15 +489993,6 @@
     "files": [
      "supabase/migrations/20261219236000_tarefas_config_admin.sql"
     ]
-   },
-   {
-    "sha": "bd22c15d",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "ci: registra o guard de coerencia dos checks obrigatorios (#4279)",
-    "files": [
-     "scripts/automation.config.json"
-    ]
    }
   ],
   "hot_files": [
@@ -490010,6 +490023,10 @@
    [
     "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261219266000_indice_reaper_lease_ai_jobs.sql",
+    1
    ],
    [
     "supabase/functions/ai-transcribe-audio/index.test.ts",
@@ -490057,10 +490074,6 @@
    ],
    [
     "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx",
-    1
-   ],
-   [
-    "docs/contexto/00-INDEX.md",
     1
    ]
   ]
