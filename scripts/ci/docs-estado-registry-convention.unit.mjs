@@ -79,31 +79,6 @@ const CRON = /cron\.schedule|net\.http_post|pg_cron|supabase_functions\.http_req
 const nomeCitado = (n) => new RegExp(`['"\`]/?${n}(?![\\w-])`);
 const ehComentarioSql = (linha) => linha.trim().startsWith('--');
 
-// Bloco `/* ... */` tamb?m n?o ? chamador, e o cabe?alho de contrato das edges cita a
-// rota da PR?PRIA edge como contrato (`POST /functions/v1/external-send-message` em
-// `supabase/functions/integration-messages/`). Sem isto a guarda publicava grupo B para
-// uma edge que s? tem entrada externa (`config.toml`, grupo D).
-// A varredura do front (`src/`) continua linha a linha: nenhum arquivo de produto
-// documenta rota de edge em coment?rio, e passar a ignorar o que o autor comentou l? seria
-// dar ao c?digo uma sa?da para esconder chamador.
-const linhasForaDeComentario = (caminho) => {
-  let dentroDoBloco = false;
-  return linhasDe(caminho).map((linha) => {
-    if (dentroDoBloco) {
-      if (linha.includes('*/')) dentroDoBloco = false;
-      return '';
-    }
-    const abre = linha.indexOf('/*');
-    if (abre < 0) return linha;
-    const fecha = linha.indexOf('*/', abre + 2);
-    if (fecha < 0) {
-      dentroDoBloco = true;
-      return linha.slice(0, abre);
-    }
-    return linha.slice(0, abre) + linha.slice(fecha + 2);
-  });
-};
-
 const srcTs = andar(path.join(raiz, 'src'), (n) => /\.(ts|tsx)$/.test(n)).filter((p) => !ehTeste(p));
 const funcoesTs = andar(dirFuncoes, (n) => /\.ts$/.test(n)).filter((p) => !ehTeste(p));
 const migracoes = andar(path.join(raiz, 'supabase/migrations'), (n) => n.endsWith('.sql'));
@@ -152,13 +127,13 @@ function chamadores(nome) {
   for (const p of funcoesTs) {
     if (relativo(p).startsWith(`supabase/functions/${nome}/`)) continue;
     for (const linha of linhasDaInvocacao(p, nome)) deOutraEdge.push(`${relativo(p)}:${linha}`);
-    const ls = linhasForaDeComentario(p);
+    const ls = linhasDe(p);
     for (let i = 0; i < ls.length; i++) {
       if (rota(nome).test(ls[i])) deOutraEdge.push(`${relativo(p)}:${i + 1}`);
     }
   }
   for (const p of migracoes) {
-    const ls = linhasForaDeComentario(p);
+    const ls = linhasDe(p);
     if (!ls.some((l) => CRON.test(l))) continue;   // arquivo sem agendador não prova cron
     let i = ls.findIndex((l) => rota(nome).test(l));
     if (i < 0) i = ls.findIndex((l) => !ehComentarioSql(l) && nomeCitado(nome).test(l));
