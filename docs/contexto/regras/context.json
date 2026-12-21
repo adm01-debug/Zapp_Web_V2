@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f2ca9a627b22ceab5a23002bcdbe461fc361b7c7",
+  "sha": "e6cc21e6d53ee7fd21feb89d3b886786d6bb5811",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-21 02:37 UTC",
-  "files_total": 15425,
-  "code_files": 8884,
-  "code_lines": 1358378
+  "generated_at": "2026-12-21 03:11 UTC",
+  "files_total": 15428,
+  "code_files": 8887,
+  "code_lines": 1358753
  },
  "version": "1.3.2",
- "facts_hash": "b8e4b9b14268c3ed",
+ "facts_hash": "bc852561bbf1f16f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3203,
-   ".tsx": 2736,
-   ".ts": 2303,
+   ".tsx": 2738,
+   ".ts": 2304,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -89474,7 +89474,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2523,
+  "components_count": 2525,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -90443,6 +90443,10 @@
    {
     "name": "useInstancePauseControls",
     "file": "src/hooks/connections/useInstancePauseControls.ts"
+   },
+   {
+    "name": "useReconnectionLogs",
+    "file": "src/hooks/connections/useReconnectionLogs.ts"
    },
    {
     "name": "useContactSearchV2",
@@ -93324,8 +93328,8 @@
   },
   {
    "module": "src/components",
-   "files": 2521,
-   "lines": 425584,
+   "files": 2523,
+   "lines": 425849,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -93673,8 +93677,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1215,
-   "lines": 192740,
+   "files": 1216,
+   "lines": 192850,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -93763,6 +93767,7 @@
     "queue_members",
     "queues",
     "rate_limit_logs",
+    "reconnection_logs",
     "role_permissions",
     "sales_deals",
     "sales_pipeline_stages",
@@ -97345,6 +97350,7 @@
    },
    "reconnection_logs": {
     "select": [
+     "src/hooks/connections/useReconnectionLogs.ts",
      "supabase/functions/connection-health-check/index.ts"
     ],
     "insert": [
@@ -98022,6 +98028,7 @@
      "src/hooks/connections/useConnectionCapabilities.ts",
      "src/hooks/connections/useConnectionOptions.ts",
      "src/hooks/connections/useConnectionsHealth.ts",
+     "src/hooks/connections/useReconnectionLogs.ts",
      "src/hooks/inbox/useConnectionHealthBanner.ts",
      "src/hooks/inbox/useConnectionsManager.ts",
      "src/hooks/integrations/useCatalogSendReadiness.ts",
@@ -99061,8 +99068,12 @@
     "id"
    ],
    "reconnection_logs": [
+    "attempt",
     "connection_id",
-    "created_at"
+    "created_at",
+    "id",
+    "reason",
+    "result"
    ],
    "role_permissions": [
     "permission_id",
@@ -138761,6 +138772,11 @@
     "file": "src/hooks/connections/useConnectionsHealth.ts",
     "name": "HISTORY_MAX_ENTRIES",
     "value": "20"
+   },
+   {
+    "file": "src/hooks/connections/useReconnectionLogs.ts",
+    "name": "LIMITE_DE_RELIGAMENTOS",
+    "value": "50"
    },
    {
     "file": "src/hooks/contacts/useContactSearchV2.ts",
@@ -180417,6 +180433,42 @@
    {
     "file": "src/components/diagnostics/__tests__/DiagnosticsView.health.test.tsx",
     "name": "sem rastro do cron, o backend aparece como "
+   },
+   {
+    "file": "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx",
+    "name": "ReconnectionLogPanel"
+   },
+   {
+    "file": "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx",
+    "name": "mostra o estado de carregamento"
+   },
+   {
+    "file": "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx",
+    "name": "mostra a recusa de leitura sem fingir que nunca caiu"
+   },
+   {
+    "file": "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx",
+    "name": "sem registro, diz que não precisou religar"
+   },
+   {
+    "file": "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx",
+    "name": "destaca a tentativa que não religou e conta as falhas"
+   },
+   {
+    "file": "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx",
+    "name": "montarReligamentos"
+   },
+   {
+    "file": "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx",
+    "name": "troca o id da conexão pelo nome e conta as falhas"
+   },
+   {
+    "file": "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx",
+    "name": "marca conexão que saiu do cadastro em vez de mostrar id sem dono"
+   },
+   {
+    "file": "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx",
+    "name": "trata resultado diferente de success como falha"
    },
    {
     "file": "src/components/docs/__tests__/SystemFeaturesView.a11y.test.tsx",
@@ -366935,7 +366987,7 @@
   },
   "src/components/diagnostics/DiagnosticsView.tsx": {
    "path": "src/components/diagnostics/DiagnosticsView.tsx",
-   "lines": 347,
+   "lines": 349,
    "exports": [
     "function DiagnosticsView"
    ],
@@ -366995,6 +367047,13 @@
     "* Detalhe por sinal: coleta falhada ou não executada não pode ser exibida como se"
    ]
   },
+  "src/components/diagnostics/ReconnectionLogPanel.tsx": {
+   "path": "src/components/diagnostics/ReconnectionLogPanel.tsx",
+   "lines": 146,
+   "exports": [
+    "function ReconnectionLogPanel"
+   ]
+  },
   "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx": {
    "path": "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx",
    "lines": 129,
@@ -367032,6 +367091,22 @@
     "mostra Saudável quando a assinatura do canal é confirmada",
     "lê o rastro do cron para a saúde do backend e não invoca connection-health-check",
     "sem rastro do cron, o backend aparece como "
+   ]
+  },
+  "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx": {
+   "path": "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx",
+   "lines": 117,
+   "is_test": true,
+   "tests": [
+    "ReconnectionLogPanel",
+    "mostra o estado de carregamento",
+    "mostra a recusa de leitura sem fingir que nunca caiu",
+    "sem registro, diz que não precisou religar",
+    "destaca a tentativa que não religou e conta as falhas",
+    "montarReligamentos",
+    "troca o id da conexão pelo nome e conta as falhas",
+    "marca conexão que saiu do cadastro em vez de mostrar id sem dono",
+    "trata resultado diferente de success como falha"
    ]
   },
   "src/components/docs/SystemFeaturesView.tsx": {
@@ -417257,6 +417332,50 @@
    ],
    "hooks": [
     "useInstancePauseControls"
+   ]
+  },
+  "src/hooks/connections/useReconnectionLogs.ts": {
+   "path": "src/hooks/connections/useReconnectionLogs.ts",
+   "lines": 110,
+   "exports": [
+    "const LIMITE_DE_RELIGAMENTOS",
+    "interface Religamento",
+    "interface ResumoDeReligamentos",
+    "function montarReligamentos",
+    "function useReconnectionLogs"
+   ],
+   "tables": [
+    {
+     "table": "reconnection_logs",
+     "op": "select"
+    },
+    {
+     "table": "whatsapp_connections",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "reconnection_logs": [
+     "attempt",
+     "connection_id",
+     "created_at",
+     "id",
+     "reason",
+     "result"
+    ],
+    "whatsapp_connections": [
+     "id",
+     "name"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMITE_DE_RELIGAMENTOS",
+     "value": "50"
+    }
+   ],
+   "hooks": [
+    "useReconnectionLogs"
    ]
   },
   "src/hooks/connections/__tests__/reconexao-automatica.todo.test.ts": {
@@ -489356,10 +489475,22 @@
   }
  },
  "git": {
-  "sha": "f2ca9a627b22ceab5a23002bcdbe461fc361b7c7",
+  "sha": "e6cc21e6d53ee7fd21feb89d3b886786d6bb5811",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "e6cc21e6",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(diagnóstico): mostra as quedas e os religamentos automáticos da conexão (#4299)",
+    "files": [
+     "src/components/diagnostics/DiagnosticsView.tsx",
+     "src/components/diagnostics/ReconnectionLogPanel.tsx",
+     "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx",
+     "src/hooks/connections/useReconnectionLogs.ts"
+    ]
+   },
    {
     "sha": "f2ca9a62",
     "date": "2026-12-20",
@@ -489841,18 +489972,6 @@
      "scripts/edge-deploy/smoke-functions.mjs",
      "scripts/edge-deploy/smoke-functions.unit.mjs"
     ]
-   },
-   {
-    "sha": "3a6edf00",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "feat(admin): tela de triagem de cadastro pendente do CRM (#4269)",
-    "files": [
-     "src/hooks/admin/useCrmOutboxCadastroPendente.ts",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
-     "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -489862,7 +489981,7 @@
    ],
    [
     "src/pages/AdminTelemetriaPage.tsx",
-    3
+    2
    ],
    [
     "src/hooks/settings/useTarefasConfigAdmin.ts",
@@ -489879,6 +489998,22 @@
    [
     "ESTADO.md",
     2
+   ],
+   [
+    "src/components/diagnostics/DiagnosticsView.tsx",
+    1
+   ],
+   [
+    "src/components/diagnostics/ReconnectionLogPanel.tsx",
+    1
+   ],
+   [
+    "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/connections/useReconnectionLogs.ts",
+    1
    ],
    [
     "src/hooks/admin/useExternalChannelRouting.ts",
@@ -489918,22 +490053,6 @@
    ],
    [
     "docs/contexto/codigo/convencoes.json",
-    1
-   ],
-   [
-    "docs/contexto/codigo/edge-functions.json",
-    1
-   ],
-   [
-    "docs/contexto/codigo/ferramentas.json",
-    1
-   ],
-   [
-    "docs/contexto/codigo/grafo-arestas.json",
-    1
-   ],
-   [
-    "docs/contexto/codigo/grafo-graphify.json",
     1
    ]
   ]

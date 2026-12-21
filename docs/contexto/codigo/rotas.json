@@ -508,6 +508,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useReconnectionLogs",
     "useRecuperarMidia",
     "useRedeemDepartmentInvite",
     "useReducedMotion",
@@ -1171,6 +1172,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useReconnectionLogs",
     "useRecuperarMidia",
     "useRedeemDepartmentInvite",
     "useReducedMotion",
@@ -1483,6 +1485,7 @@
     "queue_skill_requirements",
     "queues",
     "rate_limit_configs",
+    "reconnection_logs",
     "sales_deals",
     "sales_pipeline_stages",
     "saved_filters",
@@ -1840,7 +1843,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1836
+   "arquivos_puxados": 1838
   },
   {
    "protegida": false,
@@ -5631,18 +5634,22 @@
     "useCallback",
     "useDiagnosticsData",
     "useEffect",
+    "useQuery",
+    "useReconnectionLogs",
     "useRef",
     "useState",
     "useVisiblePolling"
    ],
    "hooks_locais": [
     "useDiagnosticsData",
+    "useReconnectionLogs",
     "useVisiblePolling"
    ],
    "tabelas": [
     "connection_health_logs",
     "contacts",
     "messages",
+    "reconnection_logs",
     "whatsapp_connections"
    ],
    "rpcs": [],
@@ -5653,8 +5660,10 @@
     "diagnostics-realtime-probe"
    ],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 18
+   "papeis": [
+    "status"
+   ],
+   "arquivos_puxados": 21
   },
   {
    "id": "docs",
@@ -10048,6 +10057,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useReconnectionLogs",
     "useRecuperarMidia",
     "useRedeemDepartmentInvite",
     "useReducedMotion",
@@ -10676,6 +10686,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useReconnectionLogs",
     "useRecuperarMidia",
     "useRedeemDepartmentInvite",
     "useReducedMotion",
@@ -10972,6 +10983,7 @@
     "queue_skill_requirements",
     "queues",
     "rate_limit_configs",
+    "reconnection_logs",
     "sales_deals",
     "sales_pipeline_stages",
     "saved_filters",
@@ -11322,7 +11334,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1735
+   "arquivos_puxados": 1737
   },
   {
    "id": "team-chat",

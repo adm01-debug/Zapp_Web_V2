@@ -2366,9 +2366,9 @@
   },
   {
    "modulo": "components/diagnostics",
-   "arquivos": 2,
-   "testes": 2,
-   "linhas": 652,
+   "arquivos": 3,
+   "testes": 3,
+   "linhas": 800,
    "itens_menu": [
     "Diagnóstico"
    ],
@@ -2376,9 +2376,10 @@
     "diagnostics"
    ],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [
     "useDiagnosticsData",
+    "useReconnectionLogs",
     "useVisiblePolling"
    ],
    "hooks_definidos": [],
@@ -2389,6 +2390,7 @@
     "connection_health_logs",
     "contacts",
     "messages",
+    "reconnection_logs",
     "whatsapp_connections"
    ],
    "rpcs": [],
@@ -2402,7 +2404,9 @@
     "DEV"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "diretos": {
     "edges": [
      "connection-health-check"
@@ -2418,6 +2422,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "hooks/connections",
     "hooks/realtime",
     "hooks/system",
     "integrations/supabase",
@@ -4385,6 +4390,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useReconnectionLogs",
     "useRecuperarMidia",
     "useRedeemDepartmentInvite",
     "useReducedMotion",
@@ -4751,6 +4757,7 @@
     "queue_skill_requirements",
     "queues",
     "rate_limit_configs",
+    "reconnection_logs",
     "sales_deals",
     "sales_pipeline_stages",
     "saved_filters",
@@ -11106,9 +11113,9 @@
   },
   {
    "modulo": "hooks/connections",
-   "arquivos": 4,
+   "arquivos": 5,
    "testes": 2,
-   "linhas": 538,
+   "linhas": 648,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11118,17 +11125,20 @@
     "useConnectionOptions",
     "useConnectionsHealth",
     "useInstancePauseControls",
-    "useInstancePauses"
+    "useInstancePauses",
+    "useReconnectionLogs"
    ],
    "hooks_definidos": [
     "useConnectionCapabilities",
     "useConnectionOptions",
     "useConnectionsHealth",
-    "useInstancePauseControls"
+    "useInstancePauseControls",
+    "useReconnectionLogs"
    ],
    "edges": [],
    "tabelas": [
     "instance_pauses",
+    "reconnection_logs",
     "whatsapp_connections"
    ],
    "rpcs": [
@@ -11146,6 +11156,7 @@
    "diretos": {
     "edges": [],
     "tabelas": [
+     "reconnection_logs",
      "whatsapp_connections"
     ],
     "rpcs": []
@@ -11156,6 +11167,7 @@
     "components/calls",
     "components/catalog",
     "components/connections",
+    "components/diagnostics",
     "components/evolution",
     "components/inbox",
     "components/monitoring",
@@ -14463,6 +14475,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useReconnectionLogs",
     "useRecuperarMidia",
     "useRedeemDepartmentInvite",
     "useReducedMotion",
@@ -14907,6 +14920,7 @@
     "queues",
     "rate_limit_configs",
     "rate_limit_logs",
+    "reconnection_logs",
     "role_permissions",
     "sales_deals",
     "sales_pipeline_stages",
@@ -17409,6 +17423,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useReconnectionLogs",
     "useRecuperarMidia",
     "useRedeemDepartmentInvite",
     "useReducedMotion",
@@ -17786,6 +17801,7 @@
     "queue_skill_requirements",
     "queues",
     "rate_limit_configs",
+    "reconnection_logs",
     "sales_deals",
     "sales_pipeline_stages",
     "saved_filters",
@@ -19075,6 +19091,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useReconnectionLogs",
     "useRecuperarMidia",
     "useRedeemDepartmentInvite",
     "useReducedMotion",
@@ -19459,6 +19476,7 @@
     "queues",
     "rate_limit_configs",
     "rate_limit_logs",
+    "reconnection_logs",
     "role_permissions",
     "sales_deals",
     "sales_pipeline_stages",

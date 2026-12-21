@@ -2831,6 +2831,7 @@
   ],
   "src/components/diagnostics/DiagnosticsView.tsx": [
    "src/components/diagnostics/ConnectionHealthPanel.tsx",
+   "src/components/diagnostics/ReconnectionLogPanel.tsx",
    "src/components/ui/GenericEmptyState.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -2839,6 +2840,13 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/system/useDiagnosticsData.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/diagnostics/ReconnectionLogPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/connections/useReconnectionLogs.ts"
   ],
   "src/components/docs/SystemFeaturesView.tsx": [
    "src/components/docs/featuresSectionsData.ts",
@@ -9629,6 +9637,10 @@
   "src/hooks/connections/useInstancePauseControls.ts": [
    "src/components/monitoring/hooks/useInstancePauses.ts",
    "src/services/instance-pauses.service.ts"
+  ],
+  "src/hooks/connections/useReconnectionLogs.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
   ],
   "src/hooks/contacts/useContactSearchV2.ts": [
    "src/services/contact.service.ts"

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f2ca9a627b22ceab5a23002bcdbe461fc361b7c7",
+  "commit": "e6cc21e6d53ee7fd21feb89d3b886786d6bb5811",
   "branch": "main",
-  "data_commit": "2026-12-20T23:35:45-03:00",
+  "data_commit": "2026-12-21T00:10:15-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e6cc21e6",
+    "data": "2026-12-21",
+    "assunto": "feat(diagnóstico): mostra as quedas e os religamentos automáticos da conexão (#4299)"
+   },
    {
     "sha": "f2ca9a62",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "49567ab6",
     "data": "2026-12-20",
     "assunto": "feat(tarefas): RPCs de tela para regras, robôs e modelos de aviso (#4276)"
-   },
-   {
-    "sha": "e73a0211",
-    "data": "2026-12-20",
-    "assunto": "docs(pendencias): varredura das 167 tabelas vazias — 5 lacunas de tela (#4275)"
    }
   ],
-  "arquivos_mudados_7d": 1004,
+  "arquivos_mudados_7d": 1008,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 214
+    "mudancas": 212
    },
    {
     "pasta": "src/components/dashboard",
@@ -202,12 +202,12 @@
     "mudancas": 27
    },
    {
-    "arquivo": "ESTADO.md",
+    "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 22
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 22
+    "arquivo": "ESTADO.md",
+    "mudancas": 21
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -250,10 +250,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/multiplix/MultiplixView.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 6
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "scripts/db-audit/known-violations.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/multiplix/MultiplixView.tsx",
     "mudancas": 6
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15561,
-  "arquivos_codigo": 5708,
-  "linhas_codigo": 1050340,
+  "arquivos_total": 15564,
+  "arquivos_codigo": 5711,
+  "linhas_codigo": 1050715,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 153,
-  "componentes": 995,
-  "hooks": 619,
+  "componentes": 996,
+  "hooks": 620,
   "edge_functions": 103,
   "tabelas": 277,
   "migrations": 1294,
   "cron_jobs": 56,
-  "testes": 3148,
+  "testes": 3149,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4036
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2521,
-   "linhas": 425584
+   "arquivos": 2523,
+   "linhas": 425849
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1215,
-   "linhas": 192740
+   "arquivos": 1216,
+   "linhas": 192850
   },
   "src/i18n": {
    "arquivos": 2,

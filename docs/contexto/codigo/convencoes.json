@@ -7,12 +7,12 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (947)",
+   "src/components (948)",
    "src/pages (39)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (532)",
+   "src/hooks (533)",
    "src/components (74)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2372)",
+   "co-localizado (__tests__) (2373)",
    "outro (268)",
    "co-localizado (*.test) (233)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 80,
  "extensao_componentes": [
-  ".tsx (995)"
+  ".tsx (996)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(diagnóstico): mostra as quedas e os religamentos automáticos da conexão (#4299)",
    "feat(admin): tela para escolher por qual conexão cada sistema externo envia (#4298)",
    "chore(contexto): main recebe o snapshot gerado (automatico) (#4265)",
    "docs(pendencias): mapeia as 9 colisoes de versao de migration nas PRs abertas (#4296)",
-   "chore(types): remove o cast do client nas RPCs de tarefas e departamento (#4295)",
-   "chore(db): sincronizar artefatos derivados do banco (#3847)"
+   "chore(types): remove o cast do client nas RPCs de tarefas e departamento (#4295)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
