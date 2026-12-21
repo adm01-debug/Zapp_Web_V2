@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ab9f008aa048692956b356154e3993d7341f10b6",
+  "commit": "4b689ac868cc49ff413fd9117335193cc7d57d83",
   "branch": "main",
-  "data_commit": "2026-12-21T00:24:30-03:00",
+  "data_commit": "2026-12-21T06:10:26-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4b689ac8",
+    "data": "2026-12-21",
+    "assunto": "docs(pendências): mede o FILA-PER em produção e aponta qual das 3 PRs entrega a feature (#4303)"
+   },
+   {
+    "sha": "3bd8b73d",
+    "data": "2026-12-21",
+    "assunto": "fix(assets): corta 8,6 KB do favicon.ico e devolve folga ao budget de bundle (#4302)"
+   },
    {
     "sha": "ab9f008a",
     "data": "2026-12-21",
@@ -121,19 +131,9 @@
     "sha": "d159afeb",
     "data": "2026-12-20",
     "assunto": "feat(tarefas): RPCs de admin para a configuracao do modulo (#4280)"
-   },
-   {
-    "sha": "bd22c15d",
-    "data": "2026-12-20",
-    "assunto": "ci: registra o guard de coerencia dos checks obrigatorios (#4279)"
-   },
-   {
-    "sha": "26d50e8b",
-    "data": "2026-12-20",
-    "assunto": "fix(e2e): fixa o tema pelo localStorage antes de abrir o Email (#4278)"
    }
   ],
-  "arquivos_mudados_7d": 1009,
+  "arquivos_mudados_7d": 1002,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 509
+    "mudancas": 503
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 212
+    "mudancas": 211
    },
    {
     "pasta": "src/components/dashboard",
@@ -202,11 +202,11 @@
     "mudancas": 27
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 22
+    "arquivo": "ESTADO.md",
+    "mudancas": 21
    },
    {
-    "arquivo": "ESTADO.md",
+    "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 21
    },
    {
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
@@ -278,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/talkx/TalkXSuppression.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "supabase/config.toml",
     "mudancas": 6
    },
@@ -296,16 +292,20 @@
    {
     "arquivo": "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
     "mudancas": 5
+   },
+   {
+    "arquivo": "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 5
    },
    {
     "autor": "github-actions[bot]",

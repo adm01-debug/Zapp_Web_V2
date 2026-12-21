@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ab9f008aa048692956b356154e3993d7341f10b6",
+  "sha": "4b689ac868cc49ff413fd9117335193cc7d57d83",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-21 04:15 UTC",
+  "generated_at": "2026-12-21 09:17 UTC",
   "files_total": 15429,
   "code_files": 8887,
   "code_lines": 1358753
@@ -489475,10 +489475,29 @@
   }
  },
  "git": {
-  "sha": "ab9f008aa048692956b356154e3993d7341f10b6",
+  "sha": "4b689ac868cc49ff413fd9117335193cc7d57d83",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4b689ac8",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(pendências): mede o FILA-PER em produção e aponta qual das 3 PRs entrega a feature (#4303)",
+    "files": [
+     "docs/pendencias/objetos-de-banco-sem-tela.md"
+    ]
+   },
+   {
+    "sha": "3bd8b73d",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(assets): corta 8,6 KB do favicon.ico e devolve folga ao budget de bundle (#4302)",
+    "files": [
+     "performance-budget.json",
+     "public/favicon.ico"
+    ]
+   },
    {
     "sha": "ab9f008a",
     "date": "2026-12-21",
@@ -489946,40 +489965,15 @@
      "src/components/monitoring/hooks/__tests__/useMonitoringActions.webhook-test.test.tsx",
      "src/components/monitoring/hooks/useMonitoringActions.ts"
     ]
-   },
-   {
-    "sha": "cd5ac005",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "Mostra na tela a régua que dispara os alertas de consumo de IA (e a regra que nunca é avaliada) (#4271)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "src/components/admin/AIUsageDashboard.tsx",
-     "src/components/admin/AiAlertThresholdsCard.tsx",
-     "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
-     "src/hooks/admin/useAiAlertThresholds.ts"
-    ]
-   },
-   {
-    "sha": "1e16f646",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "feat(admin): tela dos sistemas externos que enviam pelo Zapp (#4270)",
-    "files": [
-     "src/hooks/admin/useExternalEcosystem.ts",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx",
-     "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/DB-INVENTORY.md",
-    4
+    3
    ],
    [
-    "src/pages/AdminTelemetriaPage.tsx",
+    "docs/pendencias/objetos-de-banco-sem-tela.md",
     2
    ],
    [
@@ -489999,7 +489993,11 @@
     2
    ],
    [
-    "docs/pendencias/objetos-de-banco-sem-tela.md",
+    "performance-budget.json",
+    1
+   ],
+   [
+    "public/favicon.ico",
     1
    ],
    [
@@ -490020,6 +490018,10 @@
    ],
    [
     "src/hooks/admin/useExternalChannelRouting.ts",
+    1
+   ],
+   [
+    "src/pages/AdminTelemetriaPage.tsx",
     1
    ],
    [
@@ -490044,14 +490046,6 @@
    ],
    [
     "docs/contexto/codigo/banco.json",
-    1
-   ],
-   [
-    "docs/contexto/codigo/baseline.json",
-    1
-   ],
-   [
-    "docs/contexto/codigo/componentes.json",
     1
    ]
   ]
