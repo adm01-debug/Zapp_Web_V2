@@ -919,3 +919,50 @@ contribuinte individual do congestionamento que estava tentando contornar.
 
 **Conduta correta enquanto a fila estiver assim: não atualizar mais branch.**
 Deixar drenar. Reavaliar quando `queued` estiver perto de zero.
+
+## Cobertura backend → UI: 701 objetos varridos, zero lacuna real
+
+Varredura de 21/12/2026 sobre `ee14dea66`, em quatro dimensões, cada suspeita passando por um
+refutador independente antes de contar. Quem repetir isto vai gastar o mesmo e chegar no mesmo lugar.
+
+| dimensão | examinados | suspeitas | confirmadas |
+|---|---|---|---|
+| edge functions (`supabase/functions/`) | 103 | 1 | 0 |
+| funções com `EXECUTE` para `authenticated` | 346 | 114 | 0 |
+| tabelas com `SELECT` para `authenticated`/`anon` | 231 | 2 | 0 |
+| rotas de `src/routes/AppRoutes.tsx` | 21 | 2 | 0 |
+
+As 119 suspeitas caíram por quatro motivos recorrentes, e todos valem como regra para a próxima vez:
+
+1. **`COMMENT ON` do banco já declara a órfã.** `get_connection_qr_code`, `get_connection_instance`,
+   `get_channel_credentials_safe`, `get_profile_role_for_check` trazem "ORFA em 2026-08-27 … Nao
+   remover sem aprovacao" no próprio objeto. Antes de chamar algo de lacuna, leia o comentário.
+2. **Há sucessora em uso.** `get_team_conversation_previews` e `get_team_unread_counts` têm
+   `COMMENT ON` = "deprecated: usar get_team_inbox()"; `get_department_whatsapp_mode` → `get_department_whatsapp_config`;
+   `sla_first_response_by_actor` → `sla_first_response_metrics`; `talkx_template_library_kpis` →
+   `talkx_template_library_stats`. Dar tela à antiga é divergência, não entrega.
+3. **Ligar a tela pioraria o número do dono.** `increment_agent_resolutions` já é somada pelo gatilho
+   `handle_conversation_closure_gamification`; chamá-la da UI contaria em dobro. Mesma decisão que já
+   estava escrita para `increment_agent_messages`.
+4. **A tela existiria vazia.** `delete_department` (tabela `departments` com zero linhas),
+   `resolve_talkx_outcome_unknown` (zero destinatários em `outcome_unknown` entre 8.175),
+   `multiplix-voices` (as duas tabelas-fonte com zero linhas e nada no repositório as grava).
+
+Dois achados a mais, que não são lacuna e não devem virar uma:
+
+- **`?view=public-api` não entra no menu de propósito.** Existe teste que exige a ausência:
+  `src/components/admin/__tests__/PublicApiDashboard.disabled.test.tsx:8-10` afirma que
+  `NavigationService.getAdvancedNav()` não contém `public-api`. Acrescentar o item quebra esse teste
+  de propósito — a API pública está suspensa por decisão do dono até haver credencial server-side
+  (`docs/prod-readiness.md:437`).
+- **`/verify-email` não tem link de propósito.** Nenhum `navigate`/`Link` aponta para lá, e não
+  deveria: a rota é destino de link de e-mail. `grep -rn 'verify-email' supabase/ .github/ vercel.json`
+  = 0 resultados; `docs/prod-readiness.md:388` e `:491` já auditaram e deram OK.
+
+Correção de um veredito do primeiro varredor, que vale guardar: `talkx_segment_fields` **é** lida pela
+tela. `useTalkXSegments.ts:1156` e `:1169` chamam `save_talkx_segment_draft` e `publish_talkx_segment`,
+e as duas chamam `talkx_compile_segment_rules`, que lê a tabela (`20261011003001:177`). A tabela é lida
+a cada salvar-rascunho e a cada publicar segmento. `acesso_usuario` idem: os adapters vendorizados
+(`src/vendor/promo-tarefas/adapters/supabaseRobosTarefa.ts:304` e `supabaseModelosAviso.ts:145`)
+chamam `tarefas_pode_configurar` / `tarefas_pode_configurar_algum`, que leem
+`acesso_usuario.chefe_id`/`departamento_id` (`20261219226000_promo_tarefas_rpcs_de_tela.sql:61` e `:434`).
