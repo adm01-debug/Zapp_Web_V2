@@ -24,8 +24,8 @@ partir do código e falha quando:
 | A | 73 |
 | B | 3 |
 | C | 8 |
-| D | 5 |
-| E | 16 |
+| D | 4 |
+| E | 17 |
 | **total** | **105** |
 
 ## Tabela
@@ -99,7 +99,7 @@ partir do código e falha quando:
 | `gmail-sync` | A | `src/hooks/integrations/useGmailLabels.ts:127` · `src/hooks/integrations/useGmailLabels.ts:175` · `src/hooks/integrations/useGmailLabels.ts:216` |
 | `gmail-webhook` | A | `src/components/admin/GmailWebhookMonitor.tsx:230` · `supabase/config.toml:14` |
 | `health` | A | `src/hooks/admin/useSaudeSistema.ts:122` |
-| `integration-messages` | D | `supabase/config.toml:135` |
+| `integration-messages` | E | — sem chamador no repositório — |
 | `invite-user` | A | `src/components/agents/InviteAgentDialog.tsx:48` · `supabase/config.toml:96` |
 | `message-delivery` | A | `src/lib/invokeEdge.ts:24` · `src/services/outbound-message.service.ts:479` · `supabase/config.toml:49` |
 | `metrics` | A | `src/hooks/admin/useSaudeSistema.ts:158` |
@@ -138,7 +138,7 @@ partir do código e falha quando:
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
 
-## Órfãs (16) — GATE B
+## Órfãs (17) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -153,6 +153,7 @@ mantém a lista honesta.
 - `elevenlabs-webhook`
 - `eventos-despachante`
 - `eventos-inbox`
+- `integration-messages`
 - `external-db-bridge`
 - `multiplix-voices`
 - `send-email`
