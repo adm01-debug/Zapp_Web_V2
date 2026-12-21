@@ -120,10 +120,49 @@ e **não muda nada que o usuário veja**: ninguém escreve na tabela. Quem entre
 ## Backend que nunca existiu (dar tela seria inventar feature)
 
 Além do renderizador de voz e do cadastro de grant descritos acima,
-`campaign_ab_variants`, `sicoob_contact_mapping` e `copilot_usage` têm 0 linhas e **nenhuma
-edge que as escreva** (confirmado em `supabase/functions/`). O A/B de campanha foi superado
-por `talkx_template_variants`, que tem tela. Antes de qualquer tela aqui, a decisão é de
-negócio: a feature vai existir ou as tabelas saem.
+`campaign_ab_variants` e `sicoob_contact_mapping` têm 0 linhas e **nenhuma edge que as
+escreva** (confirmado em `supabase/functions/`). O A/B de campanha foi superado por
+`talkx_template_variants`, que tem tela; a integração Sicoob foi desligada pela decisão D2
+de 29/09/2026 (migration `20260929380000`), e o próprio comentário da tabela registra isso.
+Antes de qualquer tela aqui, a decisão é de negócio: a feature vai existir ou as tabelas saem.
+
+### `copilot_usage` não é lacuna: a medição de custo do copiloto já tem tela
+
+Esta tabela estava listada acima até 21/12/2026, por erro de leitura: ela tem 0 linhas, mas
+a função que ela descreve **está entregue e visível**, por outro caminho. Medido em produção
+(`tnnnlkbymytvtqngbbqh`) em 21/12/2026:
+
+| o que `copilot_usage` guardaria | onde isso já está | número medido |
+|---|---|---|
+| `tokens` por chamada | `ai_usage_logs` (`function_name = 'copilot-live'`) | 38.369 chamadas, 32.017.527 tokens (11.194.831 de entrada + 20.822.696 de saída), de 16/11/2026 a 21/12/2026, modelo `deepseek-flash` |
+| `estimated_cost_usd` | `ai_model_prices` + RPC `ai_usage_cost_summary` | **US$ 28,35** no período, com tarifa aplicada em 38.369 de 38.369 chamadas (nenhuma sem preço) |
+| a tela que mostra os dois | `src/components/admin/AIUsageDashboard.tsx` | lê a tabela em `src/hooks/analytics/useAIUsageDashboard.ts:253` e o custo em `:227` |
+
+O preço do `deepseek-flash` está cadastrado desde 15/09/2026 e sem `valid_to`
+(entrada `0.00000030`, saída `0.00000120` USD por token), então a janela inteira de uso do
+copiloto tem custo medido, sem buraco. `copilot_usage` é redundante: o que resta nela é uma
+policy de INSERT aberta a `authenticated` sem nenhum consumidor — superfície de escrita que
+só o dono pode mandar remover, porque `REVOKE`/`DROP` é destrutivo.
+
+## A transcrição de áudio não entra na conta de custo
+
+A mesma RPC que alimenta o painel devolve, no mesmo período, `ai-transcribe-audio` com
+**8.259 chamadas e `custo_medido: null`**, `chamadas_com_tarifa: 0`. O motivo vem declarado
+pela própria RPC, não inferido aqui:
+
+> `ai_usage_logs` mede tokens; nao existe quantidade em caracteres nem em segundos para multiplicar
+
+São 4.848 chamadas com unidade não medida e 3.418 sem quantidade registrada. A tela é honesta
+— mostra essas contagens ao lado do total em vez de somar zero —, mas o efeito para o dono é
+que o gasto com transcrição de áudio **não aparece em dinheiro em lugar nenhum**. Fechar isso
+depende de duas coisas que são decisão dele: qual provedor tarifa a transcrição e a que preço
+por segundo, e gravar a duração do áudio em `ai_usage_logs` para ter o que multiplicar.
+
+Para refazer esta medição:
+
+```sql
+select jsonb_pretty((public.ai_usage_cost_summary(now() - interval '35 days', now(), 5))::jsonb);
+```
 
 ## Como refazer a medição
 
