@@ -13,6 +13,7 @@
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import type { Json } from '@/integrations/supabase/types';
 
 /** Uma linha de `tarefa_config` como a RPC de leitura devolve. */
 export interface ItemConfigTarefas {
@@ -47,19 +48,13 @@ export const MOTIVOS_CONFIG_TAREFAS: Record<MotivoConfigTarefas, string> = {
 export const QUERY_KEY_CONFIG_TAREFAS = ['tarefas-admin-config'] as const;
 
 /**
- * `types.ts` (gerado) ainda não cobre nenhuma função do módulo Tarefas — as 69
- * existem em produção e nenhuma está lá. Até a próxima regeneração, um cast
- * estreito aqui, num lugar só, em vez de `as never` espalhado pela tela.
+ * As duas RPCs devolvem `jsonb` com `ok`/`error`: a chamada ja vem tipada pelo
+ * client e aqui so o contrato do corpo e lido.
  */
-type ClienteRpc = {
-  rpc: (
-    funcao: string,
-    args?: Record<string, unknown>,
-  ) => PromiseLike<{ data: unknown; error: { message: string } | null }>;
-};
-
-async function chamar(funcao: string, args?: Record<string, unknown>) {
-  const { data, error } = await (supabase as unknown as ClienteRpc).rpc(funcao, args);
+async function chamar(
+  promessa: PromiseLike<{ data: unknown; error: { message: string } | null }>,
+) {
+  const { data, error } = await promessa;
   if (error) throw new Error(error.message);
   return (data ?? {}) as { ok?: boolean; error?: string; itens?: ItemConfigTarefas[]; salvos?: number };
 }
@@ -77,7 +72,7 @@ export function useTarefasConfigAdmin() {
   const consulta = useQuery<ResultadoConfigTarefas>({
     queryKey: QUERY_KEY_CONFIG_TAREFAS,
     queryFn: async () => {
-      const resposta = await chamar('tarefas_admin_config_listar');
+      const resposta = await chamar(supabase.rpc('tarefas_admin_config_listar'));
       if (resposta.ok !== true) return { ok: false, motivo: resposta.error ?? 'desconhecido', itens: [] };
       return { ok: true, itens: Array.isArray(resposta.itens) ? resposta.itens : [] };
     },
@@ -85,7 +80,9 @@ export function useTarefasConfigAdmin() {
 
   const salvar = useMutation({
     mutationFn: async (itens: { chave: string; valor: unknown }[]) => {
-      const resposta = await chamar('tarefas_admin_config_salvar', { p_itens: itens });
+      const resposta = await chamar(
+        supabase.rpc('tarefas_admin_config_salvar', { p_itens: itens as unknown as Json }),
+      );
       if (resposta.ok !== true) throw new Error(resposta.error ?? 'desconhecido');
       return resposta.salvos ?? itens.length;
     },

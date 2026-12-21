@@ -2,18 +2,6 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { queryKeys } from './queryKeys';
 
-/**
- * As tres RPCs de gestao de membro/convite foram criadas depois do ultimo
- * `supabase/schema-catalog.json`, entao ainda nao existem em
- * `src/integrations/supabase/types.ts` e o client tipado nao as conhece.
- * O cast fica estreito de proposito: so `rpc`, so o retorno que estas funcoes
- * declaram (`jsonb` com `ok`/`error`).
- */
-type ClienteRpc = {
-  rpc: (funcao: string, args?: Record<string, unknown>) =>
-    PromiseLike<{ data: unknown; error: { message: string } | null }>;
-};
-
 type RespostaRpc = { ok?: boolean; error?: string };
 
 const MOTIVOS_GESTAO_DEPARTAMENTO: Record<string, string> = {
@@ -26,8 +14,14 @@ const MOTIVOS_GESTAO_DEPARTAMENTO: Record<string, string> = {
   cannot_remove_self: 'Voce nao pode remover a si mesmo do departamento.',
 };
 
-async function chamarRpcDepartamento(funcao: string, args: Record<string, unknown>) {
-  const { data, error } = await (supabase as unknown as ClienteRpc).rpc(funcao, args);
+/**
+ * As tres RPCs de gestao de membro/convite devolvem `jsonb` com `ok`/`error`:
+ * aqui a chamada ja vem tipada pelo client e so o contrato do corpo e lido.
+ */
+async function chamarRpcDepartamento(
+  promessa: PromiseLike<{ data: unknown; error: { message: string } | null }>,
+) {
+  const { data, error } = await promessa;
   if (error) throw new Error(error.message);
   const resposta = (data ?? {}) as RespostaRpc;
   if (!resposta.ok) {
@@ -219,7 +213,7 @@ export function useDeleteDepartmentInvite(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ inviteId }: { inviteId: string; actorName?: string }) => {
-      await chamarRpcDepartamento('delete_department_invite', { p_invite_id: inviteId });
+      await chamarRpcDepartamento(supabase.rpc('delete_department_invite', { p_invite_id: inviteId }));
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.departments.invites(departmentId) });
@@ -232,10 +226,12 @@ export function useAddDepartmentMember(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ profileId }: { profileId: string; profileName?: string; actorName?: string }) => {
-      await chamarRpcDepartamento('add_department_member', {
-        p_department_id: departmentId,
-        p_profile_id: profileId,
-      });
+      await chamarRpcDepartamento(
+        supabase.rpc('add_department_member', {
+          p_department_id: departmentId,
+          p_profile_id: profileId,
+        }),
+      );
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.departments.members() });
@@ -248,10 +244,12 @@ export function useRemoveDepartmentMember(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ profileId }: { profileId: string; profileName?: string; actorName?: string }) => {
-      await chamarRpcDepartamento('remove_department_member', {
-        p_department_id: departmentId,
-        p_profile_id: profileId,
-      });
+      await chamarRpcDepartamento(
+        supabase.rpc('remove_department_member', {
+          p_department_id: departmentId,
+          p_profile_id: profileId,
+        }),
+      );
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.departments.members() });
