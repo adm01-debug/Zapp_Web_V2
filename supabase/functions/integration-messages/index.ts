@@ -649,7 +649,8 @@ async function handleSend(
  * Formato "projeto/audiencia" — o contrato combinado com os sistemas do
  * ecossistema (Supply, Departamento Pessoal, Loggi, Singu...).
  *
- *   POST /functions/v1/external-send-message
+ *   POST /functions/v1/integration-messages/external-send-message
+ *     (mesma assinatura da function `external-send-message`, servida aqui in-process)
  *   { action?: "send"|"list", project, audience?: "collaborator"|"group",
  *     text?, media?: { url }, recipients?: [{ phone|email }],
  *     group_jids?: [...], group_keys?: [...], request_id?, dry_run?, expires_at? }

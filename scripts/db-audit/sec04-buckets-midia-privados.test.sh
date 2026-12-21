@@ -12,7 +12,7 @@
 #         bucket) continua listando o objeto.
 set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-migration_file="$repo_root/supabase/migrations/20261217021000_sec04_buckets_midia_privados.sql"
+migration_file="$repo_root/supabase/migrations/20261221155200_sec04_buckets_midia_privados.sql"
 postgres_image="${SEC04_BUCKETS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-sec04-buckets-$RANDOM-$$"
 test_password="sec04_buckets_test_only"

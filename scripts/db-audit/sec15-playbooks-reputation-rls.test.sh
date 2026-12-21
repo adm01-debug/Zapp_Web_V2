@@ -10,7 +10,7 @@
 # da migration, ele nao estaria provando nada.
 set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-migration_file="$repo_root/supabase/migrations/20261217013000_sec15_playbooks_reputation_leitura_admin.sql"
+migration_file="$repo_root/supabase/migrations/20261221155100_sec15_playbooks_reputation_leitura_admin.sql"
 postgres_image="${SEC15_RLS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-sec15-rls-$RANDOM-$$"
 test_password="sec15_rls_test_only"

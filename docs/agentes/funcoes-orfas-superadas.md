@@ -235,3 +235,17 @@ Ou seja: uma tela de feriados hoje mostraria lista vazia. O que falta é o **pro
 código de tela. Enquanto o espelho não vier, o SLA em horas úteis trata todo dia como dia útil.
 
 **Resultado da varredura: nenhuma lacuna nova de tela entre as 32 tabelas.**
+
+## Edges sem chamador no reposit?rio ? varredura de 21/12/2026
+
+A guarda `scripts/ci/edges-sem-caller.unit.mjs` exige chamador literal em `src/`, `supabase/functions/`
+ou `supabase/migrations/` (ou registro neste documento). As quatro edges abaixo n?o t?m chamador no
+reposit?rio e n?o s?o p?blicas com `verify_jwt = false`: nenhuma foi apagada, ficam registradas at? a
+decis?o de religar ou aposentar.
+
+| Edge | Situa??o |
+|---|---|
+| `elevenlabs-agent-token` | Edge autenticada por JWT que emite o token de sess?o do agente ElevenLabs com rate limit por usu?rio. Nenhum componente de `src/` a chama hoje: o fluxo de voz que a consumiria n?o est? ligado na tela. Mantida para n?o perder o contrato; religar exige o bot?o/fluxo de voz no front. |
+| `external-db-bridge` | Ponte autenticada por JWT de usu?rio com allowlist de tabelas/RPCs lidas com `service_role`. O consumidor ? externo ao reposit?rio (outros sistemas do ecossistema), por isso n?o h? chamada literal em `src/`. Mantida; o teto de linhas (ZAPP-08/09) segue pendente. |
+| `multiplix-voices` | Lista as vozes com grant vivo do chamador (`voices.list`) e assina o ativo do bucket privado `multiplix-voice` (`assets.sign`). Nenhum seletor de voz no front a chama hoje. Mantida at? o fluxo de voz do Multiplix ser ligado na UI. |
+| `send-rate-limit-alert` | Rotina interna autenticada por `X-Internal-Secret` (`INTERNAL_ALERT_SECRET`) que grava `security_alerts`, `blocked_ips` e `notifications`. Quem chama ? a rotina externa de rate limit (fora do reposit?rio); n?o h? chamador literal em `src/` nem em migration. |
