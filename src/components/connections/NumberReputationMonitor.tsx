@@ -38,7 +38,7 @@ export function NumberReputationMonitor() {
   const { isAdmin, isSupervisor } = useUserRole();
   const canStartWarmup = isAdmin || isSupervisor;
   // SEC-SAIDAS_DE_INFORMACAO-15: a leitura de number_reputation também é só de
-  // admin/supervisor (migration 20261217013000). Para o atendente não existe
+  // admin/supervisor (migration 20261221155100). Para o atendente não existe
   // painel — sem esta guarda a tela abriria em erro de RLS.
   const canViewReputation = canStartWarmup;
   const loadData = useCallback(async () => {
