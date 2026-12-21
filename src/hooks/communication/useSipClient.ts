@@ -20,6 +20,13 @@ export type CallStatus = EngineStatus;
 export type CallDirection = AdapterDirection;
 
 const log = getLogger('SipClient');
+/**
+ * Onda 0-T do plano de remoção do Bitrix24 (`docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md`):
+ * sem provedor SIP próprio, a linha não é mais pedida no login nem na eleição de aba — só
+ * pelo clique "Reconectar linha". Sem isto, 1 admin recebia 503 `SIP_NOT_CONFIGURED` todo dia
+ * e não havia nenhuma ligação atendida. `false` é o desligamento reversível (`git revert`).
+ */
+const PROVISIONAMENTO_AUTOMATICO_LIGADO: boolean = false;
 /** Promoção a líder dentro desta janela após o clique é fruto do clique (jitter ≤ 120 ms). */
 const PEDIDO_EXPLICITO_JANELA_MS = 2_000;
 
@@ -82,10 +89,11 @@ export function useSipClient(onEnd?: (outcome: CallEndOutcome) => void) {
   const rejectIncomingCall = useCallback(async () => { await engine.reject(); }, [engine]);
 
   // Explícito (botão "reconectar") ignora a trava "SIP não configurado"; a aba
-  // líder, ao assumir, respeita a trava (sem 503 a cada carregamento).
+  // líder, ao assumir, respeita a trava (sem 503 a cada carregamento) — e só age
+  // quando `PROVISIONAMENTO_AUTOMATICO_LIGADO` (Onda 0-T: desligado).
   // Sem sessão (tela de login) `get-sip-password` responde 401 e virava toast falso.
   // A ref é atualizada no efeito de login ABAIXO, que roda DEPOIS do de transição:
-  // login e promoção no mesmo render provisionam uma vez só (pelo efeito de login).
+  // uma promoção no mesmo render do login vê a ref ainda vazia e não pede a linha.
   const userId = useAuth().user?.id ?? null;
   const userIdRef = useRef(userId);
 
@@ -124,9 +132,11 @@ export function useSipClient(onEnd?: (outcome: CallEndOutcome) => void) {
       // `userId` é o deste render (o callback é renovado a cada commit). Troca de
       // usuário ainda não processada pelo efeito de usuário (logout ou login no
       // mesmo render da promoção): quem decide é aquele efeito.
-      if (!userId || userIdRef.current !== userId) return;
       const explicito = Date.now() <= pedidoExplicitoAteRef.current;
       pedidoExplicitoAteRef.current = 0;
+      // Onda 0-T: promoção automática não pede a linha; só o clique "Reconectar linha".
+      if (!explicito && !PROVISIONAMENTO_AUTOMATICO_LIGADO) return;
+      if (!userId || userIdRef.current !== userId) return;
       void desconexaoPendenteRef.current.then(() => {
         if (isLeader() && userIdRef.current) void connectWithStoredCredentials({ ignorarTrava: explicito });
       });
@@ -137,16 +147,16 @@ export function useSipClient(onEnd?: (outcome: CallEndOutcome) => void) {
     },
   });
 
-  // Login com a aba JÁ líder (eleita na tela de login): não há nova transição de
-  // papel, então provisiona aqui — uma vez por login, respeitando a trava.
   // Logout (ou troca de usuário na mesma aba): a linha registrada é do usuário
-  // anterior — derruba antes; o próximo usuário provisiona a própria credencial.
-  // A conexão do próximo usuário espera a desconexão pendente (fila acima).
+  // anterior — derruba antes. Com `PROVISIONAMENTO_AUTOMATICO_LIGADO` (Onda 0-T:
+  // desligado) o login não pede a linha: fica só o caminho explícito do clique
+  // "Reconectar linha" (`reconectarLinha` → `connectWithStoredCredentials`).
   useEffect(() => {
     const anterior = userIdRef.current;
     userIdRef.current = userId;
     if (anterior === userId) return;
     if (anterior) desconexaoPendenteRef.current = desconexaoPendenteRef.current.then(() => disconnect());
+    if (!PROVISIONAMENTO_AUTOMATICO_LIGADO) return;
     if (!userId || (!anterior && tabRole !== 'leader')) return;
     const alvo = userId;
     void desconexaoPendenteRef.current.then(() => {

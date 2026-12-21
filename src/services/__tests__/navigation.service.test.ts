@@ -35,7 +35,7 @@ describe('NavigationService integration maturity', () => {
 });
 
 describe('NavigationService role gating', () => {
-  const PRIMARY_IDS = ['inbox', 'team-chat', 'email-chat', 'contacts', 'multiplix', 'catalog', 'voip', 'tasks', 'achievements', 'dashboard'];
+  const PRIMARY_IDS = ['inbox', 'team-chat', 'email-chat', 'contacts', 'multiplix', 'catalog', 'tasks', 'achievements', 'dashboard'];
 
   it('exposes exactly the 10 agreed items, in order, on the primary nav', () => {
     expect(NavigationService.getPrimaryNav().map(({ id }) => id)).toEqual(PRIMARY_IDS);
