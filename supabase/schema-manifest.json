@@ -3379,6 +3379,7 @@
         "sla_rules.idx_sla_rules_company": "9b618d88c185a1be4f71e2634dbbbb9b",
         "tarefas.tarefas_responsavel_idx": "3422d5f148122f1683e267a3e66b1dc6",
         "acesso_papeis.acesso_papeis_pkey": "3331bd5153412f0629cdde81a6f46413",
+        "ai_jobs.idx_ai_jobs_lease_reaper": "d842ea828ce2a5954850a4f8d1ee7cac",
         "ai_usage_logs.ai_usage_logs_pkey": "616846deffd88b3e2d72d0551d44ca0a",
         "away_messages.away_messages_pkey": "733413df168a6598d2d2fbfecd94f667",
         "chatbot_flows.chatbot_flows_pkey": "2707c5e60ab40c65e54cfcb035658011",
@@ -6312,7 +6313,7 @@
         "f:current_profile_id()": "42685817cc0a1c37570dd344a351fc45",
         "f:get_talkx_send_url()": "54b12e72e8274162fe9bad25b1404ce6",
         "f:get_team_birthdays()": "dbae7fb1a5521a0a0f9bafb851120433",
-        "f:inbox_unread_total()": "63eed76178af157bf83290e50358c574",
+        "f:inbox_unread_total()": "0f18019469f292cb404a35dd4092c76b",
         "f:my_active_sessions()": "68c56eb440736fb18e97d9a1309f70bd",
         "f:score_security_acl()": "4462511ff78285d092660b22e1ac5cbe",
         "f:update_agent_level()": "90f415bc89517a042940d49bde64c040",
@@ -8131,7 +8132,7 @@
         "e:public.multiplix_dispatch_status|postgres|USAGE|grantor=postgres": "68934a3e9455fa72420237eb05902327",
         "e:public.multiplix_recipient_status|postgres|USAGE|grantor=postgres": "68934a3e9455fa72420237eb05902327"
     },
-    "generated_at": "2026-12-21T00:33:49Z",
+    "generated_at": "2026-12-21T13:19:32Z",
     "column_grants": {
         "r:public.tarefas.tipo|authenticated|INSERT|grantor=postgres": "68934a3e9455fa72420237eb05902327",
         "r:public.tarefas.os_id|authenticated|INSERT|grantor=postgres": "68934a3e9455fa72420237eb05902327",
