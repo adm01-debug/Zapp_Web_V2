@@ -21,11 +21,11 @@ partir do código e falha quando:
 
 | Grupo | Edges |
 |---|---|
-| A | 72 |
+| A | 73 |
 | B | 2 |
 | C | 7 |
-| D | 9 |
-| E | 12 |
+| D | 11 |
+| E | 10 |
 | **total** | **103** |
 
 ## Tabela
