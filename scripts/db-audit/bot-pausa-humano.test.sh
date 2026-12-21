@@ -100,8 +100,18 @@ else
   pg_as "'$pg_bin/initdb' -D '$tmp_dir/data' -U postgres --auth=trust >/dev/null"
   pg_as "'$pg_bin/pg_ctl' -D '$tmp_dir/data' -o '-p $pg_port -k $tmp_dir -c listen_addresses=127.0.0.1' -l '$tmp_dir/pg.log' -w start >/dev/null"
 fi
-for _ in $(seq 1 60); do q 'select 1' >/dev/null 2>&1 && break; sleep 1; done
-[[ "$(q 'show server_version_num' | cut -c1-2)" == 17 ]] || fail "o banco descartável não é Postgres 17"
+# A imagem oficial do postgres reinicia o servidor uma vez no bootstrap: um
+# `select 1` pode cair na instancia temporaria e o `show server_version_num`
+# seguinte ja pega o socket desligando ("FATAL: the database system is shutting
+# down"). Como `q` junta stderr no stdout, o erro virava a "versao" lida e o
+# teste falhava por infraestrutura (run 50825996890). O proprio loop de
+# readiness passa a exigir a versao 17, repetindo ate o servidor definitivo.
+ready=0
+for _ in $(seq 1 60); do
+  if [[ "$(q 'show server_version_num')" == 17* ]]; then ready=1; break; fi
+  sleep 1
+done
+[[ "$ready" == 1 ]] || fail "o banco descartável não é Postgres 17"
 ok "Postgres 17 descartável no ar"
 
 # ── identificadores sintéticos ───────────────────────────────────────────────

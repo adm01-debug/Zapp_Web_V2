@@ -325,7 +325,7 @@ case "${1:-}" in
     done < <(_svc -d postgres -tAX -c "SELECT datname FROM pg_database WHERE strpos(datname, '${db}__') = 1" 2>/dev/null)
     if ! cur="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
       printf 'docker-shim: falha ao listar roles atuais; limpeza de roles abortada e estado preservado\n' >&2
-      exit 1
+      return 1
     fi
     while IFS= read -r role; do
       [[ -z "$role" ]] && continue
@@ -335,6 +335,11 @@ case "${1:-}" in
     done < <(comm -23 <(printf '%s\n' "$cur" | sort) <(printf '%s\n' "$old" | sort))
     rm -f "$STATE/$cname.db" "$STATE/$cname.roles"
     _marcar_liberado "$cname"
+    }
+    # Falha da limpeza (ex.: servico sem resposta) nao muda a saida do `docker
+    # rm`: o contrato nao pode cair por causa do shim. O aviso fica no stderr.
+    shim_rm || true
+    exit 0
     ;;
 
   pull|tag)
