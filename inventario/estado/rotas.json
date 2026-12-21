@@ -6117,7 +6117,7 @@
       "especial": false,
       "menu": {
         "rotulo": "Telefonia",
-        "secao": "primary",
+        "secao": "hidden",
         "grupo": null,
         "papeis": [],
         "permissao": null,
