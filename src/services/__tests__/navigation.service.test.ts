@@ -35,7 +35,7 @@ describe('NavigationService integration maturity', () => {
 });
 
 describe('NavigationService role gating', () => {
-  const PRIMARY_IDS = ['inbox', 'team-chat', 'email-chat', 'contacts', 'multiplix', 'catalog', 'voip', 'tasks', 'achievements', 'dashboard'];
+  const PRIMARY_IDS = ['inbox', 'team-chat', 'email-chat', 'contacts', 'multiplix', 'catalog', 'tasks', 'achievements', 'dashboard'];
 
   it('exposes exactly the 10 agreed items, in order, on the primary nav', () => {
     expect(NavigationService.getPrimaryNav().map(({ id }) => id)).toEqual(PRIMARY_IDS);
@@ -45,6 +45,18 @@ describe('NavigationService role gating', () => {
     const itens = NavigationService.getPrimaryNav();
     expect(itens.map(({ id }) => id)).not.toContain('pipeline');
     expect(itens.map(({ label }) => label)).not.toContain('Quadro');
+  });
+
+  it('Onda 0-T: esconde a Telefonia (voip) do menu, mas a rota ?view=voip continua abrindo', () => {
+    const noMenu = [
+      ...NavigationService.getPrimaryNav(),
+      ...NavigationService.getGroups().flatMap(({ items }) => items),
+      ...NavigationService.getAdvancedNav(),
+    ];
+    expect(noMenu.map(({ id }) => id)).not.toContain('voip');
+    // A tela nao pode cair no bloqueio do ViewRouter nem virar "voip" no titulo.
+    expect(NavigationService.canAccess('voip', ['agent'])).toBe(true);
+    expect(NavigationService.getViewLabel('voip')).toBe('Telefonia');
   });
 
   it('never authorizes an unknown view id (deny by default)', () => {
