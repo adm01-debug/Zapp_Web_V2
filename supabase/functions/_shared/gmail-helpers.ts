@@ -5,6 +5,9 @@ const GMAIL_API = "https://gmail.googleapis.com/gmail/v1/users/me";
 
 export interface GmailMessagePart {
   mimeType: string;
+  /** Posicao da parte na arvore MIME. Fixa para a mensagem, ao contrario de
+   *  `body.attachmentId`, que a API renova a cada `messages.get`. */
+  partId?: string;
   filename?: string;
   body?: { data?: string; size: number; attachmentId?: string };
   parts?: GmailMessagePart[];
@@ -180,10 +183,10 @@ export function extractBody(payload: GmailMessage["payload"]): { text: string; h
   return { text, html };
 }
 
-export function extractAttachments(payload: GmailMessage["payload"]): Array<{ filename: string; mimeType: string; attachmentId: string; size: number }> {
-  const attachments: Array<{ filename: string; mimeType: string; attachmentId: string; size: number }> = [];
+export function extractAttachments(payload: GmailMessage["payload"]): Array<{ filename: string; mimeType: string; attachmentId: string; partId: string | null; size: number }> {
+  const attachments: Array<{ filename: string; mimeType: string; attachmentId: string; partId: string | null; size: number }> = [];
   const processPart = (part: GmailMessagePart) => {
-    if (part.filename && part.body?.attachmentId) attachments.push({ filename: part.filename, mimeType: part.mimeType, attachmentId: part.body.attachmentId, size: part.body.size || 0 });
+    if (part.filename && part.body?.attachmentId) attachments.push({ filename: part.filename, mimeType: part.mimeType, attachmentId: part.body.attachmentId, partId: part.partId ?? null, size: part.body.size || 0 });
     part.parts?.forEach(processPart);
   };
   payload.parts?.forEach(processPart);
@@ -382,7 +385,10 @@ export async function syncMessageIds(supabase: SupabaseClient, accountId: string
       if (messageResult.error || !messageResult.data?.id) throw new Error("Failed to persist Gmail message");
 
       for (const attachment of attachments) {
-        const attachmentResult = await supabase.from("email_attachments").upsert({ email_message_id: messageResult.data.id, gmail_attachment_id: attachment.attachmentId, filename: attachment.filename, mime_type: attachment.mimeType, size_bytes: attachment.size }, { onConflict: "email_message_id,gmail_attachment_id" });
+        // A chave de conflito e o `partId`, nao o `attachmentId`: a API renova o
+        // segundo a cada `messages.get`, entao o upsert nunca casava e cada
+        // re-sincronizacao inseria o anexo de novo (84.790 linhas para 245 e-mails).
+        const attachmentResult = await supabase.from("email_attachments").upsert({ email_message_id: messageResult.data.id, gmail_attachment_id: attachment.attachmentId, gmail_part_id: attachment.partId, filename: attachment.filename, mime_type: attachment.mimeType, size_bytes: attachment.size }, { onConflict: "email_message_id,gmail_part_id" });
         if (attachmentResult.error) throw new Error(`Failed to persist attachment ${attachment.attachmentId}`);
       }
 
