@@ -716,8 +716,8 @@
     },
     {
       "path": "supabase/functions/connection-health-check/index.ts",
-      "bytes": 59416,
-      "sha256": "27b63dc6227f9db046978d70a90033092e4e3ab662986cfd4946b16131c4ceaa"
+      "bytes": 59656,
+      "sha256": "80bddf3eb7abf9bfb6a7ccaa422ff13d3d9b2433d216fe69508b39791ea05798"
     },
     {
       "path": "supabase/functions/copilot-live/index.ts",
@@ -1981,7 +1981,7 @@
       "name": "connection-health-check",
       "entrypoint": "supabase/functions/connection-health-check/index.ts",
       "verify_jwt": false,
-      "source_sha256": "3b88d1cec5113d4274622ffb67ff6512bc3e2d72448aaa72ae644039ae782e1c",
+      "source_sha256": "5572a2c30c55c4417149a6a88420007d3280e8374a9f7666481fbada3a636ce8",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/cron-secret-auth.ts",
@@ -3392,5 +3392,5 @@
       ]
     }
   ],
-  "manifest_sha256": "87e3cf10260b55dc25d9dccb62ca9e8ca3d89e7733985c83501524f9abe35b88"
+  "manifest_sha256": "f5aa33e66c193cd449b51f3a2115cda082f29e6a3ee5d53b1423e56137986a0e"
 }
