@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f08980ca58965153e2fc1b5cccf783c3a52821ad",
+  "commit": "2dab21bed7502622b37a7a0992ad21e77eb38932",
   "branch": "main",
-  "data_commit": "2026-12-20T21:29:13-03:00",
+  "data_commit": "2026-12-21T00:48:56Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "2dab21be",
+    "data": "2026-12-21",
+    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3847)"
+   },
    {
     "sha": "f08980ca",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "1c99fe7d",
     "data": "2026-12-20",
     "assunto": "Conserta o deploy das edges, vermelho na main desde 15/12 (#4267)"
-   },
-   {
-    "sha": "3a6edf00",
-    "data": "2026-12-20",
-    "assunto": "feat(admin): tela de triagem de cadastro pendente do CRM (#4269)"
    }
   ],
-  "arquivos_mudados_7d": 881,
+  "arquivos_mudados_7d": 885,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -180,12 +180,12 @@
     "mudancas": 198
    },
    {
-    "pasta": "src/components/contacts",
-    "mudancas": 157
-   },
-   {
     "pasta": "src/hooks/__tests__",
     "mudancas": 156
+   },
+   {
+    "pasta": "src/components/contacts",
+    "mudancas": 155
    },
    {
     "pasta": "src/lib/__tests__",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -227,11 +227,15 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/schema-catalog.json",
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
@@ -239,10 +243,6 @@
    },
    {
     "arquivo": "src/pages/AdminTelemetriaPage.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 8
    },
    {
@@ -274,6 +274,14 @@
     "mudancas": 6
    },
    {
+    "arquivo": "scripts/db-audit/grants-baseline.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/db-audit/known-violations.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/talkx/TalkXSuppression.tsx",
     "mudancas": 6
    },
@@ -286,22 +294,14 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/pendencias/alerta-da-sua-te-logada-e83.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
-    "mudancas": 5
+    "arquivo": "supabase/schema-manifest.json",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 2
+    "commits": 3
    }
   ]
  },
  "contagens": {
   "arquivos_total": 15559,
   "arquivos_codigo": 5705,
-  "linhas_codigo": 1047379,
+  "linhas_codigo": 1049707,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -796,7 +796,7 @@
   },
   "src/integrations": {
    "arquivos": 7,
-   "linhas": 17869
+   "linhas": 20197
   },
   "src/lib": {
    "arquivos": 339,
@@ -870,7 +870,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 17368
+   "linhas": 19696
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1355,12 +1355,12 @@
   ],
   "tabelas_com_drift_migration_vs_types": [
    "app_settings",
+   "chatbot_executions",
    "contacts",
-   "crm_sync_outbox",
    "edge_rate_limits",
+   "external_collaborators",
    "feature_flags",
    "global_settings",
-   "sla_violations",
    "talkx_contact_attributes",
    "talkx_settings"
   ],

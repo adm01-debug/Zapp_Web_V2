@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f08980ca58` · branch `main` · 2026-12-21 00:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2dab21bed7` · branch `main` · 2026-12-21 01:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -54,7 +54,7 @@
 | `catalog_send_events` | Log append-only de envios de produto do catálogo (E28). Uma linha por envio, com status  | 13 colunas | migration |
 | `channel_connections` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `channel_routing_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `chatbot_executions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `chatbot_executions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `chatbot_flows` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `chave_mestra_alvo` | Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo. | 3 colunas | migration |
 | `chave_mestra_registro` | Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono. | 6 colunas | migration |
@@ -71,7 +71,7 @@
 | `contact_identity_map` | Mapa LID -> JID do WhatsApp (identidade anonima vs numero) para reconciliar contatos. | 5 colunas | migration |
 | `contact_notes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `contact_protection_policy` | CT-091: politica de protecao de contatos. scope_role NULL = padrao global; linha por papel sobrepoe. Só o admin altera. | 9 colunas | migration |
-| `contacts` | Contato/cliente por canal (WhatsApp, e-mail, SICOOB): identidade, atribuicao (assigned_to, queue_id), classificacao por IA e conexao de origem. Uma linha = uma conversa/thread ativa com o contato. | 48 colunas | migration |
+| `contacts` | Contato/cliente por canal (WhatsApp, e-mail, SICOOB): identidade, atribuicao (assigned_to, queue_id), classificacao por IA e conexao de origem. Uma linha = uma conversa/thread ativa com o contato. | 49 colunas | migration |
 | `conversation_analyses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
 | `conversation_closures` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `conversation_events` | Linha do tempo de uma conversa: transferencias de agente/fila, abertura/fechamento e demais transicoes, com quem executou (performed_by) e metadata. | 11 colunas | migration |
@@ -113,9 +113,9 @@
 | `entity_versions` | Histórico imutável e numerado por entidade (entity_type + entity_id + version_number). Gravado só por gatilho SECURITY DEFINER (entity_versions_snapshot); hoje versiona playbooks (criar/editar/excluir, 50 versões por entidade). Leitura admin/supervisor; INSERT bloqueado para authenticated. | 8 colunas | migration |
 | `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `external_channel_routing` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `external_collaborators` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `external_collaborators` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `external_groups` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `external_message_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `external_project_keys` | Chave por sistema para o canal externo do Zapp; so o hash sha256 fica guardado. | 6 colunas | migration |
@@ -189,7 +189,7 @@
 | `rate_limit_configs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `rate_limit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `reconnection_logs` | Historico das tentativas de reconexao por conexao. Escrito pelo sistema (service_role); retencao de 30 dias. | 6 colunas | migration |
-| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
+| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `reminders` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `role_permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `sales_deals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |

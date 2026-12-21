@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f08980ca58965153e2fc1b5cccf783c3a52821ad` (2026-12-20T21:29:13-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2dab21bed7502622b37a7a0992ad21e77eb38932` (2026-12-21T00:48:56Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15559 |
 | arquivos_codigo | 5705 |
-| linhas_codigo | 1047379 |
+| linhas_codigo | 1049707 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -432,7 +432,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 10 — ex.: avatars, carriers, categories
-- tabelas_com_drift_migration_vs_types: 9 — ex.: app_settings, contacts, crm_sync_outbox
+- tabelas_com_drift_migration_vs_types: 9 — ex.: app_settings, chatbot_executions, contacts
 - rpcs_sem_definicao: 13 — ex.: admin_set_role, complete_crm_sync_outbox, get_companies_by_phones_batch
 - componentes_orfaos: 17 — ex.: analise-prs/resgate-261118-lote2/src/components/copilot/RadarPhase6Panel.tsx, src/components/calls/DialPad.tsx, src/components/cognitive/ProgressiveDisclosure.tsx
 - componentes_com_nome_duplicado: 41 — ex.: AchievementBadge, BreadcrumbItem, CommandGroup
@@ -442,7 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104683 nós · 179607 arestas · 9169 comunidades · grafo do commit `f08980ca`
+- 104683 nós · 179607 arestas · 9169 comunidades · grafo do commit `2dab21be`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), TalkXSuppression.tsx (1708), cn (1307), lucide-react (1254), react (1166), vitest (1061), validation.ts (652), ref_node_fs (643), DashboardView.tsx (579), ref_https (553), inspect.ts (402), e2e-isolated-runtime.unit.mjs (384)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -450,16 +450,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (27)
 - ESTADO.md (22)
-- docs/DB-INVENTORY.md (21)
+- docs/DB-INVENTORY.md (22)
 - scripts/automation.config.json (19)
 - docs/talkx/ESTADOS.md (15)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
 - docs/pendencias/_ordem.md (12)
-- src/integrations/supabase/types.ts (11)
+- src/integrations/supabase/types.ts (12)
 - .github/workflows/db-guard.yml (10)
+- supabase/schema-catalog.json (9)
 - src/components/inbox/chat/ChatInputArea.tsx (8)
 - src/pages/AdminTelemetriaPage.tsx (8)
-- supabase/schema-catalog.json (8)
 - docs/agentes/vercel-deploy.md (7)
 - src/components/multiplix/MultiplixView.tsx (7)
 - src/components/team-chat/TeamChatPanel.tsx (7)
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `2dab21be` chore(db): sincronizar artefatos derivados do banco (#3847)
 - 2026-12-20 `f08980ca` fix(banco): realinha RLS das tabelas external_* ao declarado (#4294)
 - 2026-12-20 `501f794d` fix(banco): declara queue_alert_dismissals, que existia sem migration (#4293)
 - 2026-12-20 `bc02b3d5` docs(banco): inventaria as 38 tabelas que o catálogo novo traz (#4292)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-20 `f96abddf` feat(talkx): relatorio da campanha mostra tempo ate a resposta (#4282)
 - 2026-12-20 `c38c1449` feat(tarefas): tela de configuracao do modulo em Configuracoes (#4281)
 - 2026-12-20 `ba2d04ce` chore(assets): remove 15 PNGs de emoji sem nenhuma referencia (#4284)
-- 2026-12-20 `a1e93343` perf(auth): recomprime o mapa de fundo do login para caber no budget (#4283)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

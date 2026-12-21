@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f08980ca58965153e2fc1b5cccf783c3a52821ad",
+  "sha": "2dab21bed7502622b37a7a0992ad21e77eb38932",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-21 00:30 UTC",
+  "generated_at": "2026-12-21 01:17 UTC",
   "files_total": 15423,
   "code_files": 8883,
-  "code_lines": 1354932
+  "code_lines": 1357260
  },
  "version": "1.3.2",
- "facts_hash": "52f39ba59ae3bd6d",
+ "facts_hash": "f80e0935e33db996",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -1905,6 +1905,13 @@
      },
      {
       "name": "whatsapp_connection_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "zapp_ultimo_sinal_em",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -5963,6 +5970,34 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260315151618_8e3fca18-74ac-4877-84f4-d2a02cfaf24f.sql"
+     },
+     {
+      "name": "resume_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "steps",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "warnings",
+      "type": "Json not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "whatsapp_connection_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -19804,6 +19839,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261214120000_external_send_message.sql"
+     },
+     {
+      "name": "project",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -20856,6 +20898,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+     },
+     {
+      "name": "checklist_modelo",
+      "type": "Json not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -22534,6 +22583,27 @@
       "fk": "",
       "generated": "",
       "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "dados",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ids",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "republicado_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -44397,6 +44467,17 @@
     "raises": [],
     "tables": []
    },
+   "add_department_member": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -44408,7 +44489,29 @@
     "raises": [],
     "tables": []
    },
+   "apply_chatbot_engine_cron": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "auto_pause_instance": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "bump_chatbot_flow_execution": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -44452,7 +44555,29 @@
     "raises": [],
     "tables": []
    },
+   "delete_department_invite": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "fn_capture_csat_replies": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "get_chatbot_engine_cron_secret": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -44475,6 +44600,17 @@
     "tables": []
    },
    "get_voip_profile_credentials": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "hold_conversation_from_device": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -44529,6 +44665,28 @@
     "raises": [],
     "tables": []
    },
+   "purge_talkx_expired_data_tick": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "purge_voice_command_logs_tick": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "record_incoming_call_event": {
     "args": "",
     "returns": "?",
@@ -44541,6 +44699,17 @@
     "tables": []
    },
    "register_agent_active_day": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "remove_department_member": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -93816,7 +93985,7 @@
   {
    "module": "src/integrations",
    "files": 7,
-   "lines": 17869,
+   "lines": 20197,
    "tables": [],
    "exports": [
     "client.ts: SUPABASE_ANON_KEY, GOOGLE_OAUTH_ENABLED, supabase, SupabaseClient",
@@ -127884,6 +128053,16 @@
     "rule": "default now()"
    },
    {
+    "table": "chatbot_executions",
+    "column": "steps",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "chatbot_executions",
+    "column": "warnings",
+    "rule": "obrigatório"
+   },
+   {
     "table": "saved_filters",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -134760,6 +134939,11 @@
    },
    {
     "table": "external_collaborators",
+    "column": "project",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "external_collaborators",
     "column": "(tabela)",
     "rule": "CONSTRAINT external_collaborators_dp_id_key UNIQUE (dp_colaborador_id)"
    },
@@ -135297,6 +135481,11 @@
     "table": "regras_tarefa",
     "column": "atualizado_em",
     "rule": "default now()"
+   },
+   {
+    "table": "regras_tarefa",
+    "column": "checklist_modelo",
+    "rule": "obrigatório"
    },
    {
     "table": "regras_tarefa",
@@ -266889,6 +267078,10 @@
    },
    {
     "file": "src/integrations/supabase/types.ts",
+    "call": "notify_sla_violations"
+   },
+   {
+    "file": "src/integrations/supabase/types.ts",
     "call": "notify_team_mentions"
    },
    {
@@ -288215,6 +288408,17 @@
     "raises": [],
     "tables": []
    },
+   "add_department_member": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -288226,7 +288430,29 @@
     "raises": [],
     "tables": []
    },
+   "apply_chatbot_engine_cron": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "auto_pause_instance": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "bump_chatbot_flow_execution": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -288270,7 +288496,29 @@
     "raises": [],
     "tables": []
    },
+   "delete_department_invite": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "fn_capture_csat_replies": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "get_chatbot_engine_cron_secret": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -288293,6 +288541,17 @@
     "tables": []
    },
    "get_voip_profile_credentials": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "hold_conversation_from_device": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -288347,6 +288606,28 @@
     "raises": [],
     "tables": []
    },
+   "purge_talkx_expired_data_tick": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "purge_voice_command_logs_tick": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "record_incoming_call_event": {
     "args": "",
     "returns": "?",
@@ -288359,6 +288640,17 @@
     "tables": []
    },
    "register_agent_active_day": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "remove_department_member": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -438760,7 +439052,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 17368,
+   "lines": 19696,
    "exports": [
     "type Json",
     "type Database",
@@ -438775,6 +439067,7 @@
     "notify_due_reminders",
     "notify_due_tasks",
     "notify_searchbox_budget",
+    "notify_sla_violations",
     "notify_team_mentions"
    ]
   },
@@ -488832,10 +489125,24 @@
   }
  },
  "git": {
-  "sha": "f08980ca58965153e2fc1b5cccf783c3a52821ad",
+  "sha": "2dab21bed7502622b37a7a0992ad21e77eb38932",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "2dab21be",
+    "date": "2026-12-21",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar artefatos derivados do banco (#3847)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "scripts/db-audit/grants-baseline.json",
+     "scripts/db-audit/known-violations.json",
+     "src/integrations/supabase/types.ts",
+     "supabase/schema-catalog.json",
+     "supabase/schema-manifest.json"
+    ]
+   },
    {
     "sha": "f08980ca",
     "date": "2026-12-20",
@@ -489198,26 +489505,12 @@
      "src/components/automations/AutomationCard.tsx",
      "src/components/automations/__tests__/AutomationCard.honestidadeStatus.test.tsx"
     ]
-   },
-   {
-    "sha": "cf79ec18",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(settings): aba Meu perfil para o usuário editar os próprios dados (#4254)",
-    "files": [
-     "src/components/settings/ProfileSettings.tsx",
-     "src/components/settings/SettingsView.tsx",
-     "src/components/settings/__tests__/ProfileSettings.test.tsx",
-     "src/components/settings/__tests__/SettingsView.test.tsx",
-     "src/hooks/auth/__tests__/useSecureProfile.test.ts",
-     "src/hooks/auth/useSecureProfile.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/DB-INVENTORY.md",
-    3
+    4
    ],
    [
     "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
@@ -489228,20 +489521,32 @@
     2
    ],
    [
-    "src/components/settings/SettingsView.tsx",
-    2
-   ],
-   [
-    "src/components/settings/__tests__/SettingsView.test.tsx",
-    2
-   ],
-   [
     "src/pages/AdminTelemetriaPage.tsx",
     2
    ],
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
+   ],
+   [
+    "scripts/db-audit/grants-baseline.json",
+    1
+   ],
+   [
+    "scripts/db-audit/known-violations.json",
+    1
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    1
+   ],
+   [
+    "supabase/schema-catalog.json",
+    1
+   ],
+   [
+    "supabase/schema-manifest.json",
+    1
    ],
    [
     "supabase/migrations/20261219256000_realinha_rls_external_admin.sql",
@@ -489281,18 +489586,6 @@
    ],
    [
     "src/services/deadLetter.service.ts",
-    1
-   ],
-   [
-    "tests/contracts/ia055-custo-no-relatorio.test.ts",
-    1
-   ],
-   [
-    "src/hooks/business/useDemandPrediction.ts",
-    1
-   ],
-   [
-    "src/hooks/business/useQueueGoals.ts",
     1
    ]
   ]

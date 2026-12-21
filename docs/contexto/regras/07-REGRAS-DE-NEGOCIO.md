@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f08980ca58` · branch `main` · 2026-12-21 00:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2dab21bed7` · branch `main` · 2026-12-21 01:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -729,7 +729,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `role_permissions` | `created_at` | obrigatório |
 | `role_permissions` | `permission_id` | obrigatório |
 | `role_permissions` | `role` | obrigatório |
-| … +1849 linhas — lista completa em `context.json` | | |
+| … +1853 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -5424,6 +5424,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `notify_due_reminders` | `src/integrations/supabase/types.ts` |
 | `notify_due_tasks` | `src/integrations/supabase/types.ts` |
 | `notify_searchbox_budget` | `src/integrations/supabase/types.ts` |
+| `notify_sla_violations` | `src/integrations/supabase/types.ts` |
 | `notify_team_mentions` | `src/integrations/supabase/types.ts` |
 | `invoke(` | `src/lib/avisoDispositivo.ts` |
 | `invoke(` | `src/lib/crmIntegration.ts` |
