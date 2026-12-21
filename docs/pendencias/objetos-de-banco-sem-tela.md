@@ -34,7 +34,37 @@ tela faltando, é feature que nunca existiu.
 
 | objeto | linhas | o que já existe | o que falta |
 |---|---|---|---|
-| `multiplix_voice_assets`, `multiplix_voice_grants` | 0 | edge `supabase/functions/multiplix-voices/index.ts` inteira (`voices.list` e `assets.sign`), grants por papel/perfil com revogação nas duas pontas, bucket privado `multiplix-voice`, invalidação de ativo (F64/F65) | **nenhuma tela chama a edge**: faltam o cadastro da voz, a concessão/revogação do grant e a escolha da voz no envio. São três telas, não uma |
+| `multiplix_voice_assets`, `multiplix_voice_grants` | 0 | leitura inteira: `voices.list` e `assets.sign` em `supabase/functions/multiplix-voices/index.ts`, grants por papel/perfil, bucket privado `multiplix-voice`, invalidação de ativo (F45) | tela de leitura e prévia **entregue** (`src/components/multiplix/MultiplixVoicesPanel.tsx`, PR #4301) |
+
+### Correção da medição anterior: as outras duas "telas" não são telas
+
+A primeira leitura desta varredura disse que faltavam três telas (cadastro da voz,
+concessão do grant e escolha da voz no envio). Conferido arquivo por arquivo, duas delas
+não têm backend atrás:
+
+- **Nada no repositório grava `multiplix_voice_assets` nem `multiplix_voice_grants`.** Os
+  únicos acessos são de leitura: `supabase/functions/multiplix-send/index.ts:835` (resolve o
+  arquivo na hora de enviar) e `supabase/functions/multiplix-voices/index.ts:173` (lista os
+  ativos). Em produção as duas tabelas só têm policy de `SELECT` — conferido em
+  `pg_policies`. O renderizador do F65 (o que chamaria o provedor de TTS, gravaria o áudio
+  no bucket e criaria a linha do ativo) **nunca foi escrito**.
+- **O envio de voz, esse sim, está pronto**: o bloco aceita `voice_ai` e `audio_recorded`
+  com roteiro, `voice_id` e `personalization_mode`
+  (`supabase/functions/multiplix-dispatch/actions/blocks.ts:44-72`) e o remetente resolve o
+  ativo do bucket privado (`supabase/functions/multiplix-send/index.ts:825-852`). O front só
+  cria bloco de texto: `upsertMultiplixTextBlock` manda `block_type: 'text'` fixo
+  (`src/hooks/integrations/useMultiplixReview.ts:277-281`) e a revisão apenas **exibe** o
+  rótulo do bloco de voz (`src/components/multiplix/MultiplixReviewPanel.tsx:296`).
+
+Consequência prática: dar ao compositor a opção "bloco de voz" hoje produziria disparo que
+**nunca sai** — sem ativo renderizado o item fica em `voicePending` e o envio o trata como
+bloco vazio (`supabase/functions/multiplix-send/index.ts:829-858`). Por isso essa tela não
+entra antes do renderizador.
+
+**Decisão do dono, com custo:** o renderizador precisa de um provedor de TTS (qual, e quanto
+custa por caractere — `multiplix_voice_assets.caracteres` existe justamente para cobrar isso)
+e de quem pode cadastrar voz e conceder grant. Enquanto não houver essa definição, o módulo
+de voz do Multiplix segue entregando só leitura e prévia.
 
 ## Já endereçado nesta varredura
 
@@ -58,6 +88,7 @@ tela faltando, é feature que nunca existiu.
 
 ## Backend que nunca existiu (dar tela seria inventar feature)
 
+Além do renderizador de voz e do cadastro de grant descritos acima,
 `campaign_ab_variants`, `sicoob_contact_mapping` e `copilot_usage` têm 0 linhas e **nenhuma
 edge que as escreva** (confirmado em `supabase/functions/`). O A/B de campanha foi superado
 por `talkx_template_variants`, que tem tela. Antes de qualquer tela aqui, a decisão é de
