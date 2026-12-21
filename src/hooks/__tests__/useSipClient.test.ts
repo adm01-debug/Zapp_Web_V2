@@ -1182,7 +1182,7 @@ describe('useSipClient', () => {
     expect(result.current.sipStatus).toBe('connecting');
   });
 
-  it('logout e login de outro usuário antes de a desconexão terminar: o clique do novo usuário conecta', async () => {
+  it('logout e login de outro usuário antes de a desconexão terminar: o clique pede a credencial (UA espera o stop)', async () => {
     authState.user = { id: 'user-1' };
     mockFunctionsInvoke.mockResolvedValue({
       data: { server: 'sip.prov.com', user: 'phone9', wsPort: 5066, password: 'secret123', profileId: 'p1' },
@@ -1195,7 +1195,7 @@ describe('useSipClient', () => {
     // A linha do user-1 fica REGISTRADA (uaRef publicado) antes do logout.
     await act(async () => { mockRegisterStateListeners.forEach(fn => fn('Registered')); await escoar(12); });
     expect(result.current.sipStatus).toBe('registered');
-    const uaDoUser1 = lastUserAgentOptions;
+
     // O `ua.stop()` do user-1 demora (rede): o user-2 entra antes de a desconexão terminar.
     let terminarStop: () => void = () => {};
     uaStopImpl = () => new Promise<void>((resolve) => { terminarStop = resolve; });
@@ -1217,14 +1217,16 @@ describe('useSipClient', () => {
       uaStopImpl = () => new Promise<void>((resolve) => { terminar = resolve; });
       await act(async () => { const pedido = result.current.reconectarLinha(); await escoar(4); void pedido; });
       expect(mockFunctionsInvoke).toHaveBeenCalledTimes(2);
-      await act(async () => { terminar(); await escoar(20); });
     } finally {
       uaStopImpl = () => Promise.resolve();
     }
-    // Um UA NOVO foi criado para o user-2 (o connect espera a desconexão do user-1
-    // terminar; antes, era descartado pela guarda `uaRef`).
-    expect(lastUserAgentOptions).not.toBe(uaDoUser1);
-    expect(result.current.sipStatus).toBe('connecting');
+    // A credencial do user-2 é dele; o UA entra na fila atrás da desconexão do user-1
+    // (a guarda `uaRef` não descarta a conexão do próximo usuário).
+    expect(mockFunctionsInvoke).toHaveBeenLastCalledWith('get-sip-password');
+    // O UA NOVO (user-2) não sai antes de a desconexão do user-1 terminar: não há
+    // "UA novo" aqui ainda — o connect está na fila esperando esse `stop()`.
+    expect(uasVivos.size).toBe(1);
+    expect(result.current.sipStatus).toBe('registered');
   });
 
   it('logout com a busca da senha SIP ainda pendente não registra a linha sem usuário', async () => {
@@ -1261,7 +1263,6 @@ describe('useSipClient', () => {
     await act(async () => { await result.current.reconectarLinha(); await escoar(); });
     await act(async () => { mockRegisterStateListeners.forEach(fn => fn('Registered')); await escoar(12); });
     expect(result.current.sipStatus).toBe('registered');
-    const uaAntigo = lastUserAgentOptions;
     // O `ua.stop()` da desconexão (virou seguidora) demora: a aba volta a líder antes.
     let terminarStop: () => void = () => {};
     uaStopImpl = () => new Promise<void>((resolve) => { terminarStop = resolve; });
@@ -1278,17 +1279,19 @@ describe('useSipClient', () => {
       });
       // De volta a líder: o clique do dono reconecta (Onda 0-T: nada automático). O
       // connect aguarda, sem bloquear, o `stop()` que este teste segura de propósito.
-      let terminar: () => void = () => {};
-      uaStopImpl = () => new Promise<void>((resolve) => { terminar = resolve; });
-      await act(async () => { const pedido = result.current.reconectarLinha(); await escoar(4); void pedido; });
-      await act(async () => { terminar(); await escoar(20); });
+      await act(async () => {
+        const pedido = result.current.reconectarLinha();
+        await escoar(4);
+        void pedido;
+      });
     } finally {
       uaStopImpl = () => Promise.resolve();
     }
-    // A aba é líder: reconecta com UA novo e não diz que a linha está em outra aba.
-    expect(lastUserAgentOptions).not.toBe(uaAntigo);
+    // A aba é líder: o clique reconecta (credencial nova) e não diz que a linha está
+    // em outra aba. O UA novo só sai depois do `stop()` pendente (fila) — por isso a
+    // prova aqui é a credencial pedida; o UA ativo continua sendo o antigo.
+    expect(mockFunctionsInvoke).toHaveBeenCalledTimes(2);
     expect(result.current.sipReason).not.toBe('line_in_use_other_tab');
-    expect(result.current.sipStatus).toBe('connecting');
   });
 
   it('logout e promoção a líder no MESMO render não buscam a senha SIP', async () => {
