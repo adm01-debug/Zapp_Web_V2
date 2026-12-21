@@ -596,3 +596,37 @@ Mergeá-la conserta o banco (`profile_id` deixa de ter `default auth.uid()`
 apontando para uma FK que nenhum dos 11 perfis satisfaz) e **não muda nada que o
 usuário veja**, porque `src/hooks/queues/useQueueAlertDismissals.ts` não existe
 na `main`. A tela vem depois, pela #4055, que segue `dirty` e só o autor resolve.
+
+### A fila também morre por 504 na própria consulta — e a #4247 não cobre esse caso
+
+Tick das 15:25 de 21/12 (run
+[50831209805](https://github.com/adm01-debug/Zapp_Web_V2/actions/runs/50831209805)):
+`fila-merge.mjs` abortou com `HTTP 504: Gateway Timeout
+(https://api.github.com/graphql)` em `decisaoAtual` (`scripts/ci/fila-merge.mjs:164`),
+49 s depois de começar. O `504` **casa** a regex de transitório de
+`execComRetry` (`scripts/ci/fila-merge.mjs:38`), então o script usou as três
+tentativas com as esperas de 5 s e 10 s e as três voltaram 504 — propagou por
+esgotamento, não por classificação errada.
+
+A consulta que estoura é uma só:
+
+```
+gh pr list --repo adm01-debug/Zapp_Web_V2 --state open --base main --limit 300 \
+  --json number,isDraft,isCrossRepository,baseRefName,headRefOid,autoMergeRequest,mergeStateStatus,statusCheckRollup
+```
+
+Com **132 PRs abertas**, `statusCheckRollup` traz a lista inteira de checks de
+cada uma — da ordem de milhares de nós num único GraphQL. O volume de PRs
+abertas passou a derrubar a consulta que serve para escoá-las.
+
+**Correção do veredito anterior desta sessão:** eu registrei que a #4247 "é
+exatamente esse fix". Ela conserta o **outro** modo de falha — o `502 Bad
+Gateway`, que a regex não cobre porque a frase é "Bad Gateway" (foi o que matou
+o tick das 14:41, run 50824892545). O tick das 15:25 morreu por 504 com as três
+tentativas esgotadas: **mergear a #4247 não evita esse**. As duas coisas
+precisam de remédios diferentes — a #4247 para o 502, e reduzir o peso ou o
+alcance da consulta (ou aumentar tentativas/espera) para o 504.
+
+Nenhuma das duas sai daqui: três PRs abertas tocam `scripts/ci/fila-merge.mjs`
+ou o smoke de edges (#4235, #4237, #4320 e a própria #4247), e a regra do dono
+manda parar e avisar quando há PR aberta nos mesmos arquivos.
