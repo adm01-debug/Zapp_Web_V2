@@ -2011,34 +2011,47 @@ async function verifyConcurrentDeviceSession(page: Page, request: APIRequestCont
 }
 
 /**
- * Abrir Telefonia monta o gatilho real claimLeadership(). O provider já montou
- * useSipClient; uma chamada antecipada pelo tick também é observada. Não há
- * chamada manual da função, mudança de lock ou segredo SIP no teste.
+ * Onda 0-T: o login e a abertura da tela de Telefonia NÃO pedem mais a linha SIP
+ * (`useSipClient`, provisionamento automático desligado); só o clique explícito
+ * em "Reconectar linha" pede. A prova no ambiente isolado é dupla: nenhum POST a
+ * get-sip-password no boot nem ao montar a tela, e o clique dispara o
+ * provisionamento autenticado de verdade (o 503 SIP_NOT_CONFIGURED é a assinatura
+ * do ambiente local, que não tem SIP_PASSWORD). Nenhuma chamada manual da função,
+ * mudança de lock ou segredo SIP no teste.
  */
-test('o motor SIP conclui o provisionamento autenticado ao abrir Telefonia no ambiente isolado', async ({ page }) => {
+test('Onda 0-T: abrir o app e a Telefonia não pede a linha SIP; o clique "Reconectar linha" pede', async ({ page }) => {
   await isolatedHttpEnvironment();
-  // O storageState do setup pode trazer a trava "SIP não configurado"
-  // (`SIP_NOT_CONFIGURED_STORAGE_KEY`, src/lib/calls/sipProvisioning.ts): o login
-  // do setup já provisiona na aba líder e, quando o 503 chega antes de o estado
-  // ser salvo, toda sessão herdada nasce travada por 30 min — a aba não chama a
-  // função e esta prova expirava sem POST. A prova é o provisionamento real,
-  // então a página entra sem a trava herdada.
-  await page.addInitScript(() => {
-    try {
-      window.localStorage.removeItem('zapp:sip-nao-configurado-ate');
-    } catch {
-      /* sem localStorage: não há trava herdada para remover */
+  const pedidos: string[] = [];
+  const ouvirPedidoSip = (request: Request) => {
+    if (request.method() === 'POST' && request.url().endsWith('/functions/v1/get-sip-password')) {
+      pedidos.push(request.url());
     }
-  });
-  const observation = observeIsolatedFunctionPosts(page, 'get-sip-password');
+  };
+  page.on('request', ouvirPedidoSip);
   try {
     await abrirApp(page);
     await expect(page.getByRole('main'), 'o app precisa montar antes de abrir Telefonia').toBeVisible();
-    await clicarDesktop(page, { id: 'voip', label: 'Telefonia' });
-    const calls = await observation.completed();
-    calls.forEach(requireSipNotConfigured);
+    await page.goto('/?view=voip');
+    await expect(page.getByTestId('tel-view'), 'a tela de Telefonia precisa montar').toBeVisible();
+    const reconectar = page.getByTestId('tel-reconnect-line');
+    await expect(reconectar, 'com a linha parada o pedido explícito precisa estar disponível').toBeVisible();
+    await limparAvisos(page, 'telefonia');
+    // Janela de prova da ausência: se o boot ou a tela pedissem a linha, o POST já
+    // teria saído quando o efeito de montagem rodou.
+    await page.waitForTimeout(1_500);
+    expect(pedidos, 'o login ou a abertura da Telefonia pediu a senha SIP (Onda 0-T desligou)').toEqual([]);
+    // A observação só registra a partir daqui: o clique é o único gatilho.
+    const observation = observeIsolatedFunctionPosts(page, 'get-sip-password');
+    try {
+      await reconectar.click();
+      const calls = await observation.completed();
+      calls.forEach(requireSipNotConfigured);
+      expect(pedidos.length, 'todo POST observado precisa ser o do clique explícito').toBe(calls.length);
+    } finally {
+      observation.dispose();
+    }
   } finally {
-    observation.dispose();
+    page.off('request', ouvirPedidoSip);
   }
 });
 
