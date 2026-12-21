@@ -13,7 +13,6 @@ import {
   handleCors,
   jsonResponse,
   Logger,
-  requireEnv,
 } from "../_shared/validation.ts";
 import {
   parseBody,
@@ -215,6 +214,8 @@ interface ConsumoDeTranscricao {
   httpStatus: number | null;
   durationMs: number;
   audioBytes: number;
+  /** Motivo DECLARADO pelo provedor no corpo da recusa, truncado. */
+  providerDetail?: string | null;
 }
 
 /**
@@ -241,6 +242,11 @@ async function registrarConsumoDeTranscricao(args: ConsumoDeTranscricao): Promis
       billing_unit: "second",
       input_bytes: args.audioBytes,
       http_status: args.httpStatus,
+      // O codigo HTTP sozinho nao separa "chave invalida" de "escopo faltando"
+      // ou "credito esgotado" — e a acao do dono e OPOSTA em cada caso. O corpo
+      // da recusa e a unica fonte desse motivo e ate agora so ia para o log da
+      // edge, que nao tem tela e expira. Aqui ele fica no ledger, que ja tem.
+      provider_detail: args.providerDetail ?? null,
     },
   });
 }
@@ -511,6 +517,9 @@ async function responderComOpenRouter(args: FallbackOpenRouterArgs): Promise<Res
       fallback_from: args.motivoEntrada,
       http_status: resultado.httpStatus,
       input_bytes: args.audioBytes.byteLength,
+      // `openrouter-stt` ja trunca o corpo da recusa em 300; ate aqui ele era
+      // descartado e o motivo da segunda ponta se perdia junto com o da primeira.
+      provider_detail: resultado.detalhe,
     },
   });
   // Producao 14/11 -> 02/12: 5.331 chamadas, 100% HTTP 401 nos DOIS provedores e
@@ -544,7 +553,7 @@ export interface TranscribeAudioDeps {
   rateLimit?: (key: string, max: number, windowMs: number) => { allowed: boolean };
   /** IP do chamador (default: `getClientIP(req)`). */
   clientIp?: string;
-  /** Leitura de env (default: `requireEnv`). */
+  /** Leitura de env (default: `Deno.env.get`, que NAO lanca: ver a guarda de credencial). */
   env?: (key: string) => string | undefined;
   /** Download do objeto autorizado (default: `downloadAudio`). */
   downloadAudio?: (audioUrl: string, log: Logger) => Promise<DownloadAudioResult>;
@@ -705,7 +714,14 @@ export async function handleTranscribeAudio(
     }
 
     log.info("Starting transcription", { messageId, languageCode });
-    const readEnv = deps.env ?? requireEnv;
+    // `requireEnv` LANCA quando a variavel falta, e aqui a ausencia e um estado
+    // PREVISTO, nao um defeito: o fallback do OpenRouter e opcional e a guarda
+    // logo abaixo existe justamente para decidir o que fazer sem credencial.
+    // Com `requireEnv`, um projeto com so a ElevenLabs configurada quebrava
+    // inteiro por causa da variavel do FALLBACK, com excecao nao tratada em vez
+    // do estado terminal `unavailable` — e a guarda ficava inalcancavel. Nenhum
+    // teste pegava porque todos injetam `deps.env`.
+    const readEnv = deps.env ?? ((name: string) => Deno.env.get(name));
     const ELEVENLABS_API_KEY = readEnv("ELEVENLABS_API_KEY");
     // Fallback OpenRouter: a chave existe no projeto mas o provedor principal
     // pode estar sem credencial válida (é o caso de produção desde 14/11).
@@ -840,6 +856,13 @@ export async function handleTranscribeAudio(
     // G4 — a chamada PAGA deixa linha no ledger, com o consumo DECLARADO como
     // desconhecido (`usage_unknown`): o provedor fatura por segundo e não devolve
     // a quantidade nesta rota. Uma linha por chamada, sucesso OU erro do provedor.
+    // O corpo da recusa e lido ANTES do ledger: e a unica fonte do MOTIVO, e o
+    // ledger e o unico lugar com tela. No caminho de SUCESSO o corpo nao e
+    // tocado aqui — quem o consome e o `response.json()` adiante.
+    const motivoDoProvedor = response.ok
+      ? null
+      : (await response.text().catch(() => "")).substring(0, 300);
+
     await registrarConsumoDeTranscricao({
       userId: identity.userId,
       status: response.ok ? "success" : "error",
@@ -847,13 +870,13 @@ export async function handleTranscribeAudio(
       httpStatus: response.status,
       durationMs: Date.now() - sttStartedAt,
       audioBytes: audioBlob.size,
+      providerDetail: motivoDoProvedor,
     });
 
     if (!response.ok) {
-      const errorText = await response.text();
       log.error("ElevenLabs STT error", {
         status: response.status,
-        detail: errorText.substring(0, 300),
+        detail: motivoDoProvedor,
       });
       if (response.status === 429) {
         await persistState({ status: "failed" });

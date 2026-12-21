@@ -636,8 +636,8 @@
     },
     {
       "path": "supabase/functions/ai-transcribe-audio/index.ts",
-      "bytes": 37360,
-      "sha256": "631a0c1e8b4891e8693d2a6d11b0895285c8c90d2727ba3305b47068990d5f3c"
+      "bytes": 38963,
+      "sha256": "43a320b66deb5b899b51e26d0d32472f272349251fa64f5ebffcd83e45da5393"
     },
     {
       "path": "supabase/functions/ai-transcribe-audio/openrouter-stt.ts",
@@ -1637,7 +1637,7 @@
       "name": "ai-transcribe-audio",
       "entrypoint": "supabase/functions/ai-transcribe-audio/index.ts",
       "verify_jwt": true,
-      "source_sha256": "16cd572c9c9dd50a176cf9977b124edf451d3628a251ee385ac45e24dc9d013c",
+      "source_sha256": "f4b27b9f1ab42f89d24f93224b7cd6f753279cc6c6b6d3c7805fea19fc3b1318",
       "source_files": [
         "supabase/functions/_shared/ai-audio-authz.ts",
         "supabase/functions/_shared/ai-auth.ts",
@@ -3392,5 +3392,5 @@
       ]
     }
   ],
-  "manifest_sha256": "57dbac0ebcb3267eda58b641602ffc720f78f3e8b6a4f8aacec317d50ae2aa5d"
+  "manifest_sha256": "87e3cf10260b55dc25d9dccb62ca9e8ca3d89e7733985c83501524f9abe35b88"
 }
