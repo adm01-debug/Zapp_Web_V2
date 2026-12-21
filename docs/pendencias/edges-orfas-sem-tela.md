@@ -25,7 +25,7 @@ Cada edge foi lida inteira, com o `index.ts` e o que ele importa. Toda afirmaç�
 | `elevenlabs-agent-token` | precisa do dono | exige `ELEVENLABS_AGENT_ID` (`index.ts:38`, `requireEnv` — falha antes de chamar a ElevenLabs), que não aparece em nenhum workflow nem doc de segredo vivo, **e** um agente ConvAI configurado no painel da ElevenLabs, com custo por minuto de conversa |
 | `external-db-bridge` | **aponta para um banco que não é este** | ver abaixo |
 | `talkx-scheduler` | não é de tela | tick de um minuto do motor do Talk X; dispara `talkx-send` por cron, segredo do cron vem do Vault por RPC |
-| `talkx-storage-purge` | não é de tela | drena `talkx_storage_purge_queue` apagando objeto órfão do bucket; consumidora do expurgo LGPD |
+| `talkx-storage-purge` | não é de tela, **mas é o único consumidor de uma fila que ninguém drena** | ver abaixo |
 | `talkx-data-jobs` | não é de tela | projeta atributos do CRM externo em `talkx_contact_attributes` por cron |
 | `send-rate-limit-alert` | não é de tela | grava bloqueio em `blocked_ips` e alerta admins; exige `INTERNAL_ALERT_SECRET` (`index.ts:62`), fail-closed |
 
@@ -43,6 +43,35 @@ Conferido ao vivo em `tnnnlkbymytvtqngbbqh` (`pg_class` e `pg_proc` do schema `p
 não deste banco. Logo a edge, hoje, só pode devolver erro — e ela roda com `service_role` para
 quem é admin ou supervisor (`index.ts:181`). Não é lacuna de tela: é decisão do dono entre
 apontar a ponte para o projeto certo ou remover a edge.
+
+## A fila de expurgo de storage tem produtor ligado e consumidor desligado
+
+Medido em 21/12/2026 no banco oficial:
+
+- `public.talkx_storage_purge_queue` é escrita por **duas** funções (`pg_get_functiondef` cruzado
+  com o nome da fila): `purge_talkx_expired_data` e `purge_voice_changer_tmp`;
+- as duas rodam hoje por cron ATIVO: `lgpd-purge-talkx-dados` (`17 3 * * *`, via
+  `purge_talkx_expired_data_tick`) e `voice-changer-tmp-purge` (`17 * * * *`);
+- o **único** consumidor da fila é a edge `talkx-storage-purge`, e **nenhum dos 54 jobs do
+  `cron.job` a chama** (busca por `talkx-storage-purge` no `command`: 0 linhas).
+
+Hoje isso não vazou nada: a fila tem 0 linhas, porque os dois buckets de origem estão vazios
+(`talkx-media` e `voice-changer-tmp`, ambos com 0 objetos em `storage.objects`). Mas o desenho
+está pela metade: no dia em que o expurgo LGPD do Talk X tiver mídia vencida para enfileirar, as
+linhas entram na fila e **o arquivo nunca sai do bucket**.
+
+Duas saídas, ambas do dono, e uma delas já tem PR aberta de outro agente:
+
+1. ligar um cron que chame a edge `talkx-storage-purge` (mudança de cron em produção);
+2. desligar os produtores — é o que a PR aberta **#3968** faz
+   (`supabase/migrations/20261213200000_desliga_expurgos_voz_talkx_crm_outbox.sql` e os três
+   arquivos de `scripts/db-audit/pg-cron-jobs-baseline.*`).
+
+Achado colateral: `voice-changer-tmp` é um bucket com 4 policies de storage, **0 objetos** e
+**zero referências** em `src/` e em `supabase/functions/` — a edge `voice-changer`
+(com tela em `src/components/inbox/VoiceChangerPicker.tsx`) manda o áudio direto por form-data
+para a ElevenLabs e nunca toca no bucket. Mesmo assim o cron `voice-changer-tmp-purge` roda de
+hora em hora sobre ele. Apagar bucket é destrutivo: decisão do dono.
 
 ## O que isso fecha
 
