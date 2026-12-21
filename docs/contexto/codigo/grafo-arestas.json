@@ -400,15 +400,25 @@
   "src/components/a11y/a11yHooks.tsx": [
    "src/lib/utils.ts"
   ],
+  "src/components/admin/AIAnomaliasTab.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/analytics/useAIAnomalias.ts"
+  ],
   "src/components/admin/AIBudgetTab.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/analytics/useAIBudgetSummary.ts"
   ],
   "src/components/admin/AIUsageDashboard.tsx": [
+   "src/components/admin/AIAnomaliasTab.tsx",
    "src/components/admin/AIBudgetTab.tsx",
    "src/components/admin/AIUsageLogsTab.tsx",
    "src/components/admin/AIUsageUsersTab.tsx",
+   "src/components/admin/AiAlertThresholdsCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -425,6 +435,14 @@
   ],
   "src/components/admin/AIUsageUsersTab.tsx": [
    "src/components/ui/card.tsx"
+  ],
+  "src/components/admin/AcessosTab.tsx": [
+   "src/components/admin/useBloqueiosDeLogin.ts",
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/table.tsx"
   ],
   "src/components/admin/AdminAuditTable.tsx": [
    "src/components/ui/badge.tsx",
@@ -462,7 +480,10 @@
    "src/components/admin/AdminAuditTable.tsx",
    "src/components/admin/AdminCRMDashboard.tsx",
    "src/components/admin/AdminUsersTable.tsx",
+   "src/components/admin/AiKillSwitchTab.tsx",
    "src/components/admin/CronJobsTab.tsx",
+   "src/components/admin/DepartamentosTab.tsx",
+   "src/components/admin/IdentidadesTab.tsx",
    "src/components/admin/VoipRamalField.tsx",
    "src/components/admin/useAdminData.ts",
    "src/components/auth/PasswordStrengthMeter.tsx",
@@ -480,20 +501,55 @@
    "src/components/ui/switch.tsx",
    "src/hooks/system/useUserRole.ts"
   ],
+  "src/components/admin/AiAlertThresholdsCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/admin/useAiAlertThresholds.ts"
+  ],
+  "src/components/admin/AiKillSwitchTab.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/admin/useAiKillSwitch.ts"
+  ],
+  "src/components/admin/CopilotHelpQueue.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/data/copilot/sale-stages.ts",
+   "src/hooks/copilot/useCopilotHelpRequests.ts",
+   "src/lib/openContactChat.ts"
+  ],
   "src/components/admin/CopilotRetentionPanel.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/copilot/useCopilotRetention.ts"
   ],
-  "src/components/admin/CrisisRoom.tsx": [
+  "src/components/admin/CrisisAlertsPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/business/useCrisisRoomAlerts.ts",
+   "src/hooks/system/useUserRole.ts"
+  ],
+  "src/components/admin/CrisisRoom.tsx": [
+   "src/components/admin/CrisisAlertsPanel.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/business/useCrisisRoomAlerts.ts",
    "src/hooks/business/useCrisisRoomMetrics.ts",
    "src/hooks/connections/useConnectionsHealth.ts"
   ],
   "src/components/admin/CronJobsTab.tsx": [
+   "src/components/admin/RetencaoLgpdCard.tsx",
    "src/components/admin/useTarefasAgendadas.ts",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
@@ -511,6 +567,14 @@
    "src/components/ui/table.tsx",
    "src/lib/crossTabSendDedupe.ts"
   ],
+  "src/components/admin/DepartamentosTab.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/admin/useVisaoGeralDeDepartamentos.ts"
+  ],
   "src/components/admin/ForceLogoutButton.tsx": [
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
@@ -523,6 +587,14 @@
    "src/components/ui/card.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/components/admin/IdentidadesTab.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/admin/useMatrizDeIdentidades.ts"
   ],
   "src/components/admin/LinkPreviewCachePanel.tsx": [
    "src/components/ui/alert.tsx",
@@ -540,7 +612,25 @@
    "src/lib/invokeEdge.ts",
    "src/services/mediaMigration.service.ts"
   ],
+  "src/components/admin/ObjectionCatalogReview.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/copilot/useObjectionCatalog.ts"
+  ],
+  "src/components/admin/PlaybookHistoryDialog.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/admin/useEntityVersions.ts",
+   "src/integrations/supabase/types.ts"
+  ],
   "src/components/admin/PlaybooksManager.tsx": [
+   "src/components/admin/PlaybookHistoryDialog.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -557,6 +647,12 @@
    "src/components/ui/alert.tsx",
    "src/components/ui/card.tsx"
   ],
+  "src/components/admin/RetencaoLgpdCard.tsx": [
+   "src/components/admin/useRetencaoLgpd.ts",
+   "src/components/admin/useTarefasAgendadas.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx"
+  ],
   "src/components/admin/SearchInsightsView.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -565,10 +661,23 @@
    "src/components/ui/table.tsx",
    "src/hooks/admin/useSearchInsights.ts"
   ],
+  "src/components/admin/SendHealthPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/system/useSendMetrics.ts"
+  ],
   "src/components/admin/SupervisaoView.tsx": [
+   "src/components/admin/AcessosTab.tsx",
+   "src/components/admin/CopilotHelpQueue.tsx",
    "src/components/admin/CrisisRoom.tsx",
+   "src/components/admin/ObjectionCatalogReview.tsx",
    "src/components/admin/PlaybooksManager.tsx",
+   "src/components/admin/SendHealthPanel.tsx",
    "src/components/admin/SupervisorCopilot.tsx",
+   "src/components/admin/SupervisorQueueBoard.tsx",
    "src/components/admin/TrainingMode.tsx",
    "src/components/queues/QueuesView.tsx",
    "src/components/ui/section-error-boundary.tsx",
@@ -580,7 +689,22 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/hooks/business/useWarRoomData.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/managerialPeriods.ts"
+  ],
+  "src/components/admin/SupervisorQueueBoard.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/popover.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/admin/useSupervisorQueue.ts",
+   "src/hooks/admin/useSupervisorQueueActions.ts",
+   "src/hooks/business/useQueues.ts",
+   "src/hooks/crm/useAgents.ts",
+   "src/lib/supervisorPriority.ts",
+   "src/lib/utils.ts"
   ],
   "src/components/admin/TrainingMode.tsx": [
    "src/components/ui/badge.tsx",
@@ -615,6 +739,13 @@
    "src/lib/rlsError.ts",
    "src/lib/storage_object_reference.ts"
   ],
+  "src/components/admin/useBloqueiosDeLogin.ts": [
+   "src/lib/rlsError.ts",
+   "src/lib/supabaseHelpers.ts"
+  ],
+  "src/components/admin/useRetencaoLgpd.ts": [
+   "src/lib/supabaseHelpers.ts"
+  ],
   "src/components/admin/useTarefasAgendadas.ts": [
    "src/lib/rlsError.ts",
    "src/lib/supabaseHelpers.ts"
@@ -636,11 +767,11 @@
    "src/components/ui/motion.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/hooks/agents/useAgentPendingCounts.ts",
-   "src/hooks/agents/useAgentRecentSends.ts",
+   "src/hooks/agents/useAgentWorkload.ts",
    "src/hooks/connections/useConnectionsHealth.ts",
    "src/hooks/crm/useAgents.ts",
    "src/lib/avatar-colors.ts",
+   "src/lib/rlsError.ts",
    "src/lib/utils.ts"
   ],
   "src/components/agents/ConfigurePermissionsDialog.tsx": [
@@ -682,12 +813,14 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/info-origin-badge.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ai/churnRisk.ts": [
+   "src/components/ui/info-origin-badge.tsx",
    "src/lib/ai-vocabulary.ts"
   ],
   "src/components/ai/ticketClassification.ts": [
@@ -695,8 +828,10 @@
   ],
   "src/components/alerts/EvolutionDisconnectBanner.tsx": [
    "src/hooks/inbox/useConnectionsRealtime.ts",
+   "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts",
    "src/hooks/system/useConnectionAlertPreferences.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/localDay.ts",
    "src/lib/utils.ts"
   ],
   "src/components/auth/PasswordInput.tsx": [
@@ -808,8 +943,10 @@
    "src/components/calls/CallContactCell.tsx",
    "src/components/calls/CallDirectionCell.tsx",
    "src/components/calls/CallResultCell.tsx",
+   "src/components/calls/CallRowMobile.tsx",
    "src/components/ui/button.tsx",
    "src/hooks/calls/useMyCalls.ts",
+   "src/hooks/ui/useMediaQuery.ts",
    "src/lib/calls/callStatus.ts",
    "src/lib/calls/duration.ts",
    "src/lib/calls/historyFormat.ts"
@@ -827,6 +964,17 @@
   ],
   "src/components/calls/CallResultCell.tsx": [
    "src/lib/calls/callStatus.ts"
+  ],
+  "src/components/calls/CallRowMobile.tsx": [
+   "src/components/calls/CallChannelBadge.tsx",
+   "src/components/calls/CallContactCell.tsx",
+   "src/components/calls/CallDirectionCell.tsx",
+   "src/components/calls/CallResultCell.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/calls/useMyCalls.ts",
+   "src/lib/calls/callStatus.ts",
+   "src/lib/calls/duration.ts",
+   "src/lib/calls/historyFormat.ts"
   ],
   "src/components/calls/CallStatusBadge.tsx": [
    "src/components/ui/badge.tsx",
@@ -955,12 +1103,14 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/sheet.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/calls/useMyCalls.ts",
    "src/hooks/calls/useTelefoniaFilters.ts",
    "src/hooks/communication/useCalls.ts",
    "src/hooks/system/useUserRole.ts",
+   "src/hooks/ui/useMediaQuery.ts",
    "src/lib/calls/duration.ts",
    "src/lib/calls/events.ts",
    "src/lib/calls/tabLeaderStore.ts",
@@ -1027,6 +1177,7 @@
    "src/components/talkx/talkxShared.ts",
    "src/components/ui/skeleton.tsx",
    "src/hooks/integrations/useCatalogRecentSends.ts",
+   "src/hooks/integrations/useCatalogSendCounts.ts",
    "src/hooks/integrations/useExternalCatalog.ts",
    "src/lib/chart-theme.ts"
   ],
@@ -1092,6 +1243,7 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/integrations/useCatalogContactPreset.ts",
    "src/hooks/integrations/useCatalogRecentSends.ts",
+   "src/hooks/integrations/useCatalogSendCounts.ts",
    "src/hooks/integrations/useCatalogSendHistory.ts",
    "src/hooks/integrations/useExternalCatalog.ts",
    "src/lib/calls/phone.ts",
@@ -1157,6 +1309,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/connections/useConnectionOptions.ts",
+   "src/hooks/evolution/useUnsupportedActions.ts",
    "src/hooks/integrations/useEvolutionApi.ts",
    "src/hooks/integrations/useWhatsAppTemplates.ts",
    "src/lib/evolutionNotSupported.ts"
@@ -1174,6 +1327,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/evolution/useUnsupportedActions.ts",
    "src/hooks/integrations/useWhatsAppTemplates.ts",
    "src/hooks/system/useUserRole.ts",
    "src/lib/utils.ts"
@@ -1304,14 +1458,25 @@
    "src/lib/utils.ts"
   ],
   "src/components/connections/ConnectionAuditDialog.tsx": [
+   "src/components/connections/ConnectionQrAttemptsTab.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/components/ui/tabs.tsx",
    "src/hooks/inbox/useConnectionAuditLogs.ts"
+  ],
+  "src/components/connections/ConnectionCapabilitiesDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/toggle-group.tsx",
+   "src/hooks/connections/useConnectionCapabilities.ts",
+   "src/hooks/ui/use-toast.ts"
   ],
   "src/components/connections/ConnectionCard.tsx": [
    "src/components/connections/BusinessHoursIndicator.tsx",
    "src/components/connections/ConnectionAuditDialog.tsx",
+   "src/components/connections/ConnectionCapabilitiesDialog.tsx",
    "src/components/connections/ConnectionDeleteDialog.tsx",
    "src/components/connections/ConnectionDisconnectDialog.tsx",
    "src/components/ui/badge.tsx",
@@ -1332,6 +1497,11 @@
   "src/components/connections/ConnectionDisconnectDialog.tsx": [
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx"
+  ],
+  "src/components/connections/ConnectionQrAttemptsTab.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/scroll-area.tsx",
+   "src/hooks/inbox/useQrAttempts.ts"
   ],
   "src/components/connections/ConnectionQueuesDialog.tsx": [
    "src/components/ui/badge.tsx",
@@ -1381,6 +1551,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/hooks/evolution/useUnsupportedActions.ts",
    "src/hooks/integrations/useEvolutionApi.ts",
    "src/lib/evolutionNotSupported.ts"
   ],
@@ -1392,7 +1563,9 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/tabs.tsx",
+   "src/hooks/evolution/useUnsupportedActions.ts",
    "src/hooks/integrations/useEvolutionApi.ts",
+   "src/lib/evolutionNotSupported.ts",
    "src/lib/logger.ts"
   ],
   "src/components/connections/InstanceSettingsTabContent.tsx": [
@@ -1469,6 +1642,14 @@
    "src/lib/localDay.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/contacts/ContactBaseSeriesPanel.tsx": [
+   "src/components/contacts/contactsBaseSeries.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/contacts/useContactsStatsSeries.ts"
+  ],
   "src/components/contacts/ContactBulkTagDialog.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -1493,15 +1674,16 @@
    "src/components/contacts/contactDisplay.ts",
    "src/components/contacts/contactPermissions.ts",
    "src/components/contacts/types.ts",
-   "src/components/tasks/shared/pointerMedia.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/dropdown-menu.tsx",
+   "src/integrations/promo-tarefas/index.ts",
    "src/lib/contactHealth.ts",
    "src/lib/utils.ts"
   ],
   "src/components/contacts/ContactCompareDialog.tsx": [
+   "src/components/contacts/contactSelectionLimits.ts",
    "src/components/contacts/types.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
@@ -1510,8 +1692,16 @@
    "src/lib/avatar-colors.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/contacts/ContactConsentPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/crm/useContactConsentHistory.ts",
+   "src/hooks/system/useUserRole.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/contacts/ContactContentArea.tsx": [
    "src/components/contacts/ContactAnalyticsDashboard.tsx",
+   "src/components/contacts/ContactBaseSeriesPanel.tsx",
    "src/components/contacts/ContactCard.tsx",
    "src/components/contacts/ContactEmptyState.tsx",
    "src/components/contacts/ContactGroupedList.tsx",
@@ -1526,15 +1716,24 @@
    "src/hooks/crm/useExternalContact360Batch.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/contacts/ContactCrmAttributesCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/hooks/crm/useContactCrmAttributes.ts"
+  ],
   "src/components/contacts/ContactDetailPanel.tsx": [
    "src/components/catalog/ExternalProductCatalog.tsx",
    "src/components/contacts/ContactActivityTimeline.tsx",
    "src/components/contacts/ContactCard.tsx",
+   "src/components/contacts/ContactConsentPanel.tsx",
+   "src/components/contacts/ContactCrmAttributesCard.tsx",
    "src/components/contacts/ContactEngagementScore.tsx",
    "src/components/contacts/ContactNotes.tsx",
    "src/components/contacts/ContactPortrait.tsx",
+   "src/components/contacts/ContactTagsEditor.tsx",
    "src/components/contacts/ContactTypeBadge.tsx",
+   "src/components/contacts/TrocarResponsavelDialog.tsx",
    "src/components/contacts/contactDisplay.ts",
+   "src/components/contacts/contactPermissions.ts",
    "src/components/contacts/types.ts",
    "src/components/inbox/contact-details/sidebar/SidebarEmpty.tsx",
    "src/components/inbox/contact-details/sidebar/SinguProfileTile.tsx",
@@ -1612,11 +1811,11 @@
    "src/components/contacts/contactDisplay.ts",
    "src/components/contacts/contactPermissions.ts",
    "src/components/contacts/types.ts",
-   "src/components/tasks/shared/pointerMedia.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/dropdown-menu.tsx",
+   "src/integrations/promo-tarefas/index.ts",
    "src/lib/utils.ts"
   ],
   "src/components/contacts/ContactMapView.tsx": [
@@ -1630,6 +1829,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/contacts/ContactMergeDialog.tsx": [
+   "src/components/contacts/contactSelectionLimits.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -1675,11 +1875,18 @@
    "src/components/contacts/ContactKpiCard.tsx",
    "src/hooks/crm/useContactsKpi.ts"
   ],
+  "src/components/contacts/ContactTagsEditor.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/contacts/useContactTags.ts"
+  ],
   "src/components/contacts/ContactToolbar.tsx": [
    "src/components/contacts/ContactAdvancedFilters.tsx",
    "src/components/contacts/ContactSearchWithSuggestions.tsx",
    "src/components/contacts/ContactViewSwitcher.tsx",
    "src/components/contacts/FilterPresets.tsx",
+   "src/components/contacts/contactSelectionLimits.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -1719,16 +1926,23 @@
    "src/components/contacts/contactDisplay.ts",
    "src/components/contacts/contactPermissions.ts",
    "src/components/contacts/types.ts",
-   "src/components/tasks/shared/pointerMedia.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/hooks/crm/useExternalContact360Batch.ts",
+   "src/integrations/promo-tarefas/index.ts",
    "src/lib/utils.ts"
   ],
   "src/components/contacts/ContactsTitleBar.tsx": [
    "src/components/ui/button.tsx",
    "src/hooks/contacts/useContactSource.ts"
+  ],
+  "src/components/contacts/ContactsTrashDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/contacts/useContactsTrash.ts",
+   "src/services/contactTrash.service.ts"
   ],
   "src/components/contacts/ContactsView.tsx": [
    "src/components/contacts/BulkActionsBar.tsx",
@@ -1745,6 +1959,7 @@
    "src/components/contacts/ContactToolbar.tsx",
    "src/components/contacts/ContactTypeTabs.tsx",
    "src/components/contacts/ContactsTitleBar.tsx",
+   "src/components/contacts/ContactsTrashDialog.tsx",
    "src/components/contacts/contactPermissions.ts",
    "src/components/contacts/resolveMergeContacts.ts",
    "src/components/contacts/useContactsViewState.ts",
@@ -1760,9 +1975,16 @@
   "src/components/contacts/FilterPresets.tsx": [
    "src/components/contacts/contactTypeOrder.ts",
    "src/components/ui/button.tsx",
+   "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/select.tsx"
+  ],
+  "src/components/contacts/TrocarResponsavelDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/hooks/crm/useAgents.ts",
+   "src/services/contact-bulk.service.ts"
   ],
   "src/components/contacts/contactDisplay.ts": [
    "src/components/contacts/contactTypeConfig.tsx",
@@ -1840,6 +2062,9 @@
    "src/lib/utils.ts"
   ],
   "src/components/copilot/ObjectionHandlerCard.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/copilot/useObjectionCatalog.ts",
    "src/hooks/copilot/useObjectionHandler.ts",
    "src/lib/utils.ts"
   ],
@@ -1854,6 +2079,14 @@
   "src/components/copilot/QuoteDraftCard.tsx": [
    "src/hooks/copilot/useQuoteDraft.ts",
    "src/lib/clipboard.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/copilot/RadarLearningPanel.tsx": [
+   "src/hooks/copilot/useABTest.ts",
+   "src/hooks/copilot/useContinuousImprovement.ts",
+   "src/hooks/copilot/useConversionFunnelAnalysis.ts",
+   "src/hooks/copilot/useRolePlaySimulator.ts",
+   "src/hooks/copilot/useTrainingMode.ts",
    "src/lib/utils.ts"
   ],
   "src/components/copilot/RadarPhase10Panel.tsx": [
@@ -1893,9 +2126,13 @@
    "src/components/copilot/PurchaseSignalAlert.tsx",
    "src/components/copilot/QuoteDraftCard.tsx",
    "src/components/copilot/UpsellCard.tsx",
+   "src/hooks/copilot/useBattleCard.ts",
    "src/hooks/copilot/useCoachingTip.ts",
    "src/hooks/copilot/useDeadlineCalculator.ts",
    "src/hooks/copilot/useDiscountGuardrail.ts",
+   "src/hooks/copilot/useFirstResponseScript.ts",
+   "src/hooks/copilot/useFollowUpContent.ts",
+   "src/hooks/copilot/useFollowUpTiming.ts",
    "src/hooks/copilot/useGuardrails.ts",
    "src/hooks/copilot/useLeadThermometer.ts",
    "src/hooks/copilot/useLossRiskDetector.ts",
@@ -1903,13 +2140,14 @@
    "src/hooks/copilot/useProductRecommendation.ts",
    "src/hooks/copilot/usePurchaseSignals.ts",
    "src/hooks/copilot/useQuoteDraft.ts",
+   "src/hooks/copilot/useSpeedToLead.ts",
+   "src/hooks/copilot/useStallDetector.ts",
    "src/hooks/copilot/useUpsellSuggestion.ts",
    "src/lib/utils.ts"
   ],
   "src/components/copilot/RadarPhase9Panel.tsx": [
    "src/hooks/copilot/useMockupTrigger.ts",
    "src/hooks/copilot/useOccasionKits.ts",
-   "src/hooks/copilot/useUpsellSuggestion.ts",
    "src/lib/utils.ts"
   ],
   "src/components/copilot/SmartTemplates.tsx": [
@@ -1946,6 +2184,7 @@
    "src/components/copilot/ProductRecommendationCard.tsx",
    "src/components/copilot/PurchaseSignalAlert.tsx",
    "src/components/copilot/QuoteDraftCard.tsx",
+   "src/components/copilot/RadarLearningPanel.tsx",
    "src/components/copilot/RadarPhase10Panel.tsx",
    "src/components/copilot/RadarPhase7Panel.tsx",
    "src/components/copilot/RadarPhase8Panel.tsx",
@@ -2022,6 +2261,8 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/toggle-group.tsx",
    "src/hooks/business/useCSAT.ts",
+   "src/hooks/business/useCSATDispatchStats.ts",
+   "src/hooks/system/useUserRole.ts",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/AIQuickAccess.tsx": [
@@ -2053,8 +2294,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tooltip.tsx",
-   "src/integrations/supabase/client.ts",
-   "src/lib/fetchAllRows.ts"
+   "src/integrations/supabase/client.ts"
   ],
   "src/components/dashboard/AgentPerformancePanel.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
@@ -2092,6 +2332,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/DashboardToolbar.tsx": [
+   "src/components/dashboard/KpiDictionaryDialog.tsx",
    "src/components/ui/button.tsx",
    "src/lib/utils.ts"
   ],
@@ -2124,6 +2365,7 @@
    "src/components/dashboard/overview/OverviewSkeleton.tsx",
    "src/components/dashboard/overview/QueueHealthTable.tsx",
    "src/components/dashboard/overview/RecentActivityCard.tsx",
+   "src/components/dashboard/overview/SentimentStatsCard.tsx",
    "src/components/dashboard/overview/SentimentTrendCard.tsx",
    "src/components/dashboard/overview/SystemHealthCard.tsx",
    "src/components/dashboard/overview/TeamHighlightCard.tsx",
@@ -2140,7 +2382,8 @@
    "src/hooks/dashboard/useRecentConversationEvents.ts",
    "src/hooks/gamification/useLeaderboard.ts",
    "src/hooks/sla/useSLAMetrics.ts",
-   "src/hooks/system/useUserRole.ts"
+   "src/hooks/system/useUserRole.ts",
+   "src/lib/dashboard/refreshIndicators.ts"
   ],
   "src/components/dashboard/DashboardWidgetRenderer.tsx": [
    "src/components/dashboard/AIStatsWidget.tsx",
@@ -2165,6 +2408,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/business/useDemandPrediction.ts",
+   "src/hooks/business/useOnlineCapacity.ts",
    "src/lib/chart-theme.ts",
    "src/lib/utils.ts"
   ],
@@ -2184,6 +2428,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/GoalsConfigDialog.tsx": [
+   "src/components/dashboard/GoalsHistoryCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -2198,6 +2443,7 @@
   ],
   "src/components/dashboard/GoalsDashboard.tsx": [
    "src/components/dashboard/GoalsConfigDialog.tsx",
+   "src/components/dashboard/KpiDefinitionHelp.tsx",
    "src/components/dashboard/goals/GoalsRail.tsx",
    "src/components/dashboard/goals/GoalsTable.tsx",
    "src/components/dashboard/goals/goalsStatus.ts",
@@ -2207,6 +2453,24 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/toggle-group.tsx",
    "src/hooks/analytics/useGoalsDashboard.ts"
+  ],
+  "src/components/dashboard/GoalsHistoryCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/analytics/useGoalsHistory.ts"
+  ],
+  "src/components/dashboard/KpiDefinitionHelp.tsx": [
+   "src/components/ui/tooltip.tsx",
+   "src/lib/dashboard-kpi-dictionary.ts"
+  ],
+  "src/components/dashboard/KpiDictionaryDialog.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/scroll-area.tsx",
+   "src/lib/dashboard-kpi-dictionary.ts"
   ],
   "src/components/dashboard/MetricComponents.tsx": [
    "src/components/dashboard/metrics/index.ts"
@@ -2220,10 +2484,12 @@
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/SLAMetricsDashboard.tsx": [
+   "src/components/dashboard/KpiDefinitionHelp.tsx",
    "src/components/dashboard/overview/DashboardKpiCard.tsx",
    "src/components/dashboard/sla/SLAAgentTable.tsx",
    "src/components/dashboard/sla/SLAConfigTable.tsx",
    "src/components/dashboard/sla/SLASummaryCard.tsx",
+   "src/components/dashboard/sla/SLOLatencyCard.tsx",
    "src/components/dashboard/sla/slaRate.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/tooltip.tsx",
@@ -2236,6 +2502,7 @@
    "src/components/ui/scroll-area.tsx"
   ],
   "src/components/dashboard/SatisfactionMetrics.tsx": [
+   "src/components/dashboard/SatisfactionAgentRanking.tsx",
    "src/components/dashboard/overview/DashboardCard.tsx",
    "src/components/dashboard/overview/DashboardKpiCard.tsx",
    "src/hooks/business/useCSAT.ts",
@@ -2252,9 +2519,13 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/dashboard/useScheduledReportConfigs.ts",
+   "src/hooks/system/useUserRole.ts",
+   "src/lib/scheduledReportValidation.ts",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/SentimentAlertsDashboard.tsx": [
+   "src/components/dashboard/KpiDefinitionHelp.tsx",
+   "src/components/dashboard/SentimentSummaryCard.tsx",
    "src/components/dashboard/SentimentTabContent.tsx",
    "src/components/dashboard/useSentimentData.ts",
    "src/components/ui/button.tsx",
@@ -2263,8 +2534,16 @@
    "src/components/ui/tabs.tsx"
   ],
   "src/components/dashboard/SentimentHelpers.tsx": [
+   "src/components/dashboard/sentimentStats.ts",
    "src/hooks/dashboard/useSentimentTrend.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/dashboard/SentimentSummaryCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/analytics/useSentimentSummary.ts"
   ],
   "src/components/dashboard/SentimentTabContent.tsx": [
    "src/components/dashboard/useSentimentData.ts",
@@ -2364,12 +2643,14 @@
   ],
   "src/components/dashboard/overview/CsatCard.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/dashboard/overview/OwnPeriodBadge.tsx",
    "src/hooks/business/useCSAT.ts",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/overview/DailyGoalsCard.tsx": [
    "src/components/dashboard/GoalsConfigDialog.tsx",
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/dashboard/overview/OwnPeriodBadge.tsx",
    "src/hooks/analytics/useGoalsDashboard.ts",
    "src/lib/utils.ts"
   ],
@@ -2386,9 +2667,11 @@
   ],
   "src/components/dashboard/overview/DashboardKpiCard.tsx": [
    "src/components/ui/skeleton.tsx",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/lib/widgetLatency.ts"
   ],
   "src/components/dashboard/overview/DashboardKpiRow.tsx": [
+   "src/components/dashboard/KpiDefinitionHelp.tsx",
    "src/components/dashboard/overview/DashboardKpiCard.tsx",
    "src/components/dashboard/overview/formatShortDuration.ts",
    "src/hooks/analytics/useRealtimeDashboard.ts",
@@ -2432,13 +2715,21 @@
   ],
   "src/components/dashboard/overview/RecentActivityCard.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/dashboard/overview/OwnPeriodBadge.tsx",
    "src/hooks/dashboard/useRecentConversationEvents.ts",
    "src/hooks/system/useNavigationHistory.ts",
    "src/lib/avatar-colors.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/dashboard/overview/SentimentStatsCard.tsx": [
+   "src/components/dashboard/SentimentHelpers.tsx",
+   "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/dashboard/sentimentStats.ts",
+   "src/hooks/dashboard/useSentimentTrend.ts"
+  ],
   "src/components/dashboard/overview/SentimentTrendCard.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/dashboard/overview/OwnPeriodBadge.tsx",
    "src/hooks/dashboard/useSentimentTrend.ts",
    "src/lib/chart-theme.ts"
   ],
@@ -2450,18 +2741,23 @@
   ],
   "src/components/dashboard/overview/TeamHighlightCard.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/dashboard/overview/OwnPeriodBadge.tsx",
    "src/hooks/gamification/useLeaderboard.ts",
    "src/lib/avatar-colors.ts",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/overview/VolumeChart.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/dashboard/overview/OwnPeriodBadge.tsx",
    "src/hooks/business/useDemandPrediction.ts",
    "src/hooks/dashboard/useTodayHourlyVolume.ts",
    "src/lib/chart-theme.ts"
   ],
   "src/components/dashboard/overview/dailyMetricsKpisMath.ts": [
    "src/hooks/dashboard/useDailyMetricsKpis.ts"
+  ],
+  "src/components/dashboard/sentimentStats.ts": [
+   "src/hooks/dashboard/useSentimentTrend.ts"
   ],
   "src/components/dashboard/sla/SLAAgentTable.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
@@ -2485,12 +2781,20 @@
    "src/hooks/sla/useSLAMetrics.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/dashboard/sla/SLOLatencyCard.tsx": [
+   "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/dashboard/sla/slaRate.ts",
+   "src/hooks/sla/useSLOLatency.ts",
+   "src/lib/formatDuration.ts",
+   "src/lib/localDay.ts"
+  ],
   "src/components/dashboard/systemHealth.ts": [
    "src/hooks/system/useSystemHealthSignals.ts"
   ],
   "src/components/dashboard/useSentimentData.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/ai-values.ts",
+   "src/lib/ai-vocabulary.ts",
    "src/lib/localDay.ts",
    "src/lib/logger.ts"
   ],
@@ -2629,6 +2933,8 @@
    "src/hooks/crm/useContactNotes.ts",
    "src/hooks/crm/useEmailContactContext.ts",
    "src/hooks/integrations/useGmail.ts",
+   "src/hooks/system/useNavigationHistory.ts",
+   "src/hooks/system/useUserRole.ts",
    "src/lib/clipboard.ts",
    "src/lib/emailAttachments.ts",
    "src/lib/emailCompanyLinks.ts",
@@ -2668,6 +2974,11 @@
    "src/components/ui/select.tsx",
    "src/hooks/connections/useConnectionOptions.ts"
   ],
+  "src/components/evolution/EvolutionFlavorSync.tsx": [
+   "src/hooks/evolution/acaoIndisponivelNoGo.ts",
+   "src/hooks/evolution/useEvolutionFlavor.ts",
+   "src/hooks/evolution/useUnsupportedActions.ts"
+  ],
   "src/components/evolution/evolutionUi.ts": [
    "src/hooks/connections/useConnectionOptions.ts"
   ],
@@ -2688,6 +2999,7 @@
   ],
   "src/components/gamification/AchievementsPanel.tsx": [
    "src/components/gamification/AchievementBadge.tsx",
+   "src/components/gamification/AchievementDetailDialog.tsx",
    "src/components/gamification/AchievementsStats.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -2696,6 +3008,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
+   "src/hooks/gamification/types.ts",
    "src/hooks/gamification/useAgentGamification.ts"
   ],
   "src/components/gamification/AchievementsStats.tsx": [
@@ -2745,11 +3058,13 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/hooks/integrations/useEmailSignatures.ts",
    "src/hooks/integrations/useGmail.ts",
    "src/lib/emailAttachments.ts",
    "src/lib/emailComposeFormat.ts",
    "src/lib/emailDraftSession.ts",
    "src/lib/emailErrorState.ts",
+   "src/lib/emailHtml.ts",
    "src/lib/emailRecipients.ts",
    "src/lib/emailRichText.ts"
   ],
@@ -2802,6 +3117,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/chat/useGroupsManager.ts",
+   "src/hooks/evolution/useUnsupportedActions.ts",
    "src/hooks/integrations/useEvolutionApi.ts",
    "src/lib/evolutionNotSupported.ts"
   ],
@@ -2822,7 +3138,9 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
-   "src/hooks/chat/useGroupsManager.ts"
+   "src/hooks/chat/useGroupsManager.ts",
+   "src/hooks/evolution/useUnsupportedActions.ts",
+   "src/lib/broadcastPendente.ts"
   ],
   "src/components/inbox/AIConversationAssistant.tsx": [
    "src/components/inbox/ai-tools/AnalysisTabs.tsx",
@@ -2830,6 +3148,9 @@
    "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
    "src/components/inbox/ai-tools/VisionIcon.tsx",
    "src/components/inbox/ai-tools/analysisConfigs.ts",
+   "src/components/inbox/ai-tools/analysisFreshness.ts",
+   "src/components/inbox/ai-tools/conteudoParaIA.ts",
+   "src/components/inbox/ai-tools/periodCutoff.ts",
    "src/components/inbox/ai-tools/useAnalysisTts.ts",
    "src/components/ui/button.tsx",
    "src/hooks/chat/useConversationAnalyses.ts",
@@ -2875,6 +3196,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/crm/useAgentReassignment.ts",
+   "src/hooks/crm/useQueueRebalanceAuto.ts",
    "src/lib/utils.ts"
   ],
   "src/components/inbox/AnalysisBadges.tsx": [
@@ -2950,20 +3272,24 @@
    "src/components/inbox/chat/SendErrorBanner.tsx",
    "src/components/inbox/chat/UnconfirmedMessagesPanel.tsx",
    "src/components/inbox/chat/chatMessageNavigation.ts",
+   "src/components/inbox/chat/dialogKeys.ts",
    "src/components/inbox/chat/messageSendTimeline.ts",
    "src/components/inbox/chat/useChatPanelHandlers.ts",
    "src/components/inbox/template-utils.ts",
    "src/components/inbox/useChatMediaSending.ts",
+   "src/hooks/chat/useConversationActions.ts",
    "src/hooks/chat/useMessageSignature.ts",
    "src/hooks/chat/useQuickReplies.ts",
    "src/hooks/chat/useScheduledMessages.ts",
    "src/hooks/chat/useTypingPresence.ts",
    "src/hooks/communication/useTextToSpeech.ts",
+   "src/hooks/copilot/useGhostText.ts",
    "src/hooks/integrations/useEvolutionApi.ts",
    "src/hooks/system/useUserSettings.ts",
    "src/hooks/ui/use-toast.ts",
    "src/hooks/ui/useAmbientColor.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/aiDraftOrigin.ts",
    "src/lib/inbox/transferConversation.ts",
    "src/lib/logger.ts",
    "src/lib/storage_object_upload.ts",
@@ -2978,7 +3304,9 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/components/inbox/ContactDetails.tsx": [
+   "src/components/inbox/CRMAutoSync.tsx",
    "src/components/inbox/contact-details/AtendimentoSection.tsx",
+   "src/components/inbox/contact-details/ContactCustomFieldsSection.tsx",
    "src/components/inbox/contact-details/ContactDeliveryPanel.tsx",
    "src/components/inbox/contact-details/ContactHeaderSection.tsx",
    "src/components/inbox/contact-details/ContactIntelligencePanel.tsx",
@@ -3083,6 +3411,7 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/chat/useForwardMedia.ts",
    "src/hooks/chat/useForwardMessage.ts",
+   "src/hooks/copilot/useMediaPrivacy.ts",
    "src/lib/forward-limits.ts",
    "src/lib/utils.ts",
    "src/types/chat.ts"
@@ -3101,6 +3430,7 @@
   ],
   "src/components/inbox/ImagePreview.tsx": [
    "src/components/ui/button.tsx",
+   "src/hooks/inbox/useRecuperarMidia.ts",
    "src/hooks/storage/useResolvedStorageUrl.ts",
    "src/hooks/system/useDownloadPermission.ts",
    "src/lib/cfImages.ts"
@@ -3125,7 +3455,6 @@
    "src/hooks/business/useQueues.ts",
    "src/hooks/crm/useAgents.ts",
    "src/hooks/inbox/useInboxFilterPresets.ts",
-   "src/hooks/system/useUserRole.ts",
    "src/lib/localDay.ts",
    "src/lib/utils.ts"
   ],
@@ -3142,6 +3471,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/lib/helloWeb.ts",
    "src/lib/utils.ts",
    "src/types/chat.ts"
   ],
@@ -3207,8 +3537,11 @@
   "src/components/inbox/MediaPreview.tsx": [
    "src/components/inbox/VideoFullscreen.tsx",
    "src/components/inbox/hoverActions.ts",
+   "src/components/inbox/media-gallery/MediaPreviewDialog.tsx",
+   "src/components/inbox/media-gallery/mediaUtils.ts",
    "src/components/ui/button.tsx",
    "src/hooks/communication/useMediaElementVolume.ts",
+   "src/hooks/inbox/useRecuperarMidia.ts",
    "src/hooks/storage/useResolvedStorageUrl.ts",
    "src/hooks/system/useDownloadPermission.ts",
    "src/lib/logger.ts",
@@ -3226,15 +3559,6 @@
    "src/lib/utils.ts",
    "src/lib/volumeLabels.ts"
   ],
-  "src/components/inbox/MessageContextActions.tsx": [
-   "src/components/inbox/hoverActions.ts",
-   "src/components/ui/button.tsx",
-   "src/components/ui/dropdown-menu.tsx",
-   "src/hooks/integrations/useEvolutionApi.ts",
-   "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts",
-   "src/types/chat.ts"
-  ],
   "src/components/inbox/MessagePreview.tsx": [
    "src/lib/utils.ts"
   ],
@@ -3251,11 +3575,13 @@
    "src/lib/utils.ts"
   ],
   "src/components/inbox/MessageTemplates.tsx": [
+   "src/components/inbox/TemplatesWithVariables.tsx",
    "src/components/inbox/hoverActions.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
+   "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/chat/useMessageTemplates.ts"
@@ -3341,12 +3667,14 @@
    "src/hooks/gmail/useContactUnreadEmails.ts",
    "src/hooks/inbox/useInboxBulkActions.ts",
    "src/hooks/inbox/useInboxFilters.ts",
+   "src/hooks/inbox/useInboxScopePermissions.ts",
    "src/hooks/inbox/useRealtimeInbox.ts",
    "src/hooks/system/useFeatureFlag.ts",
    "src/hooks/system/useNavigationHistory.ts",
    "src/hooks/ui/use-mobile.tsx",
    "src/hooks/ui/useGlobalSearchShortcut.ts",
    "src/hooks/ui/usePullToRefresh.ts",
+   "src/lib/rascunhoExterno.ts",
    "src/lib/utils.ts"
   ],
   "src/components/inbox/RealtimeStatusBadge.tsx": [
@@ -3419,7 +3747,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/auth/useAuth.tsx",
-   "src/lib/logger.ts"
+   "src/hooks/chat/useMessageTemplates.ts"
   ],
   "src/components/inbox/TextToAudioButton.tsx": [
    "src/components/inbox/VoiceSelector.tsx",
@@ -3441,8 +3769,10 @@
    "src/components/inbox/conversation-list/StatusChips.tsx"
   ],
   "src/components/inbox/TransferDialog.tsx": [
+   "src/components/inbox/collaboration/handoffBriefing.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/checkbox.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/radio-group.tsx",
@@ -3451,6 +3781,7 @@
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/business/useQueues.ts",
    "src/hooks/crm/useAgents.ts",
+   "src/hooks/crm/useConversationMemory.ts",
    "src/lib/utils.ts"
   ],
   "src/components/inbox/TypingIndicator.tsx": [
@@ -3568,8 +3899,12 @@
    "src/components/ui/tooltip.tsx"
   ],
   "src/components/inbox/ai-tools/HistoryTab.tsx": [
+   "src/components/inbox/SentimentIndicator.tsx",
    "src/components/inbox/ai-tools/analysisConfigs.ts",
-   "src/components/ui/badge.tsx"
+   "src/components/inbox/ai-tools/analysisFreshness.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx"
   ],
   "src/components/inbox/ai-tools/ImageAnalysisPanel.tsx": [
    "src/components/ui/button.tsx",
@@ -3582,6 +3917,7 @@
    "src/components/ui/tooltip.tsx"
   ],
   "src/components/inbox/ai-tools/PeriodFilterSelector.tsx": [
+   "src/components/inbox/ai-tools/periodCutoff.ts",
    "src/components/ui/calendar.tsx",
    "src/components/ui/popover.tsx",
    "src/lib/utils.ts"
@@ -3611,6 +3947,13 @@
   "src/components/inbox/ai-tools/analysisConfigs.ts": [
    "src/lib/invokeEdge.ts"
   ],
+  "src/components/inbox/ai-tools/conteudoParaIA.ts": [
+   "src/components/inbox/ai-tools/analysisConfigs.ts",
+   "src/hooks/copilot/useDataMasking.ts"
+  ],
+  "src/components/inbox/ai-tools/periodCutoff.ts": [
+   "src/components/inbox/ai-tools/PeriodFilterSelector.tsx"
+  ],
   "src/components/inbox/ai-tools/useAnalysisTts.ts": [
    "src/hooks/voice/playTtsAudio.ts",
    "src/integrations/supabase/client.ts"
@@ -3627,12 +3970,21 @@
    "src/lib/utils.ts"
   ],
   "src/components/inbox/chat/AIRewriteButton.tsx": [
+   "src/components/inbox/chat/AITextDiffPreview.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/copilot/useDataMasking.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/inbox/chat/AITextDiffPreview.tsx": [
+   "src/lib/textDiff.ts"
+  ],
+  "src/components/inbox/chat/AutomationSuggestionsBar.tsx": [
+   "src/components/ui/button.tsx",
+   "src/hooks/chat/useAutomationSuggestions.ts",
    "src/lib/utils.ts"
   ],
   "src/components/inbox/chat/ChatAssignedBar.tsx": [
@@ -3651,6 +4003,7 @@
    "src/components/inbox/RealtimeTranscription.tsx",
    "src/components/inbox/ScheduleMessageDialog.tsx",
    "src/components/inbox/TransferDialog.tsx",
+   "src/components/inbox/chat/dialogKeys.ts",
    "src/hooks/chat/useForwardMessage.ts",
    "src/types/chat.ts"
   ],
@@ -3658,6 +4011,7 @@
    "src/components/ui/motion.tsx"
   ],
   "src/components/inbox/chat/ChatHeaderToolbar.tsx": [
+   "src/components/inbox/KeyboardShortcutsHelp.tsx",
    "src/components/inbox/ai-tools/VisionIcon.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/tooltip.tsx",
@@ -3665,14 +4019,17 @@
   ],
   "src/components/inbox/chat/ChatInputArea.tsx": [
    "src/components/copilot/GhostTextOverlay.tsx",
+   "src/components/copilot/RadarLearningPanel.tsx",
    "src/components/copilot/RadarPhase7Panel.tsx",
    "src/components/copilot/RadarPhase8to15Panel.tsx",
+   "src/components/copilot/RadarPhase9Panel.tsx",
    "src/components/inbox/AudioRecorder.tsx",
    "src/components/inbox/CustomEmojiPicker.tsx",
    "src/components/inbox/FileUploader.tsx",
    "src/components/inbox/SlashCommands.tsx",
    "src/components/inbox/StickerPicker.tsx",
    "src/components/inbox/chat/AIRewriteButton.tsx",
+   "src/components/inbox/chat/AutomationSuggestionsBar.tsx",
    "src/components/inbox/chat/ChatInputToolbars.tsx",
    "src/components/inbox/chat/ConnectionHealthBanner.tsx",
    "src/components/inbox/chat/InputPreviewBars.tsx",
@@ -3680,6 +4037,7 @@
    "src/components/inbox/chat/MentionAutocomplete.tsx",
    "src/components/inbox/chat/QuickActionChips.tsx",
    "src/components/inbox/chat/RichTextToolbar.tsx",
+   "src/components/inbox/chat/mentions.ts",
    "src/components/inbox/chat/useChatInputLogic.ts",
    "src/components/inbox/copilot/RadarBoundary.tsx",
    "src/components/inbox/copilot/RadarLive.tsx",
@@ -3688,7 +4046,9 @@
    "src/components/ui/tooltip.tsx",
    "src/hooks/chat/useQuickReplies.ts",
    "src/hooks/inbox/useConnectionHealthBanner.ts",
+   "src/hooks/inbox/useMensagemBloqueadaPorManutencao.ts",
    "src/hooks/ui/use-toast.ts",
+   "src/lib/aiDraftOrigin.ts",
    "src/lib/utils.ts",
    "src/types/chat.ts"
   ],
@@ -3723,6 +4083,7 @@
    "src/components/ui/popover.tsx",
    "src/components/ui/textarea.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts",
    "src/hooks/ui/use-mobile.tsx",
    "src/hooks/ui/use-toast.ts",
    "src/lib/reload-blockers.ts",
@@ -3745,14 +4106,17 @@
   ],
   "src/components/inbox/chat/ChatPanelHeader.tsx": [
    "src/components/contacts/contactTypeConfig.tsx",
+   "src/components/inbox/BusinessHoursBadge.tsx",
    "src/components/inbox/SLAIndicator.tsx",
    "src/components/inbox/SpeedSelector.tsx",
    "src/components/inbox/TypingIndicator.tsx",
    "src/components/inbox/ai-tools/VisionIcon.tsx",
+   "src/components/inbox/chat/ChatHeaderToolbar.tsx",
    "src/components/inbox/chat/ContactPresenceIndicator.tsx",
    "src/components/inbox/chat/CrmBadges.tsx",
    "src/components/inbox/chat/PinnedConversationsStack.tsx",
    "src/components/inbox/chat/contactPresence.ts",
+   "src/components/inbox/chat/dialogKeys.ts",
    "src/components/inbox/conversation-list/ConversationReopenDialog.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
@@ -3761,9 +4125,11 @@
    "src/components/ui/tooltip.tsx",
    "src/hooks/crm/useExternalContact360.ts",
    "src/hooks/inbox/conversationArchive.ts",
+   "src/hooks/inbox/useConversationHold.ts",
    "src/hooks/sla/useApplicableSLA.ts",
    "src/hooks/ui/use-mobile.tsx",
    "src/lib/popupManager.ts",
+   "src/lib/rlsError.ts",
    "src/lib/utils.ts",
    "src/types/chat.ts"
   ],
@@ -3863,9 +4229,12 @@
    "src/types/chat.ts"
   ],
   "src/components/inbox/chat/LinkPreviewCard.tsx": [
+   "src/components/inbox/LinkPreview.tsx",
+   "src/components/inbox/linkPreviewUtils.ts",
    "src/lib/utils.ts"
   ],
   "src/components/inbox/chat/MentionAutocomplete.tsx": [
+   "src/components/inbox/chat/mentions.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts"
   ],
@@ -3924,9 +4293,15 @@
    "src/services/message-unread.service.ts",
    "src/types/chat.ts"
   ],
+  "src/components/inbox/chat/MessageSendAttemptsList.tsx": [
+   "src/hooks/inbox/useMessageSendAttempts.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/inbox/chat/MessageSendHistorySheet.tsx": [
+   "src/components/inbox/chat/MessageSendAttemptsList.tsx",
    "src/components/inbox/chat/messageSendTimeline.ts",
    "src/components/ui/sheet.tsx",
+   "src/hooks/inbox/useMessageSendAttempts.ts",
    "src/lib/utils.ts"
   ],
   "src/components/inbox/chat/PinnedConversationsStack.tsx": [
@@ -4033,12 +4408,14 @@
    "src/hooks/chat/useForwardMedia.ts",
    "src/hooks/chat/useForwardMessage.ts",
    "src/hooks/chat/useWhisperMessagesMutation.ts",
+   "src/hooks/copilot/useCopilotFeedback.ts",
    "src/hooks/inbox/conversationArchive.ts",
    "src/hooks/system/useNavigationHistory.ts",
-   "src/hooks/tasks/useMyWorkItems.ts",
    "src/hooks/ui/use-toast.ts",
+   "src/integrations/promo-tarefas/index.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/ai-vocabulary.ts",
+   "src/lib/aiDraftOrigin.ts",
    "src/lib/logger.ts",
    "src/lib/undoToast.ts",
    "src/lib/whatsapp/sendConnection.ts",
@@ -4046,13 +4423,16 @@
    "src/types/chat.ts"
   ],
   "src/components/inbox/collaboration/HandoffDialog.tsx": [
+   "src/components/inbox/collaboration/handoffBriefing.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/checkbox.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/crm/useAgents.ts",
+   "src/hooks/crm/useConversationMemory.ts",
    "src/lib/utils.ts"
   ],
   "src/components/inbox/collaboration/InternalNotesPanel.tsx": [
@@ -4086,6 +4466,9 @@
    "src/hooks/chat/typingPresenceStore.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/components/inbox/collaboration/handoffBriefing.ts": [
+   "src/hooks/crm/useConversationMemory.ts"
   ],
   "src/components/inbox/contact-details/AIInsightsWidget.tsx": [
    "src/components/ui/skeleton.tsx",
@@ -4123,6 +4506,17 @@
    "src/lib/utils.ts",
    "src/types/chat.ts"
   ],
+  "src/components/inbox/contact-details/ContactCustomFieldsSection.tsx": [
+   "src/components/inbox/contact-details/sidebar/SidebarEmpty.tsx",
+   "src/components/inbox/contact-details/sidebar/SidebarSection.tsx",
+   "src/components/talkx/kit/personalize.ts",
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/crm/useContactCustomFields.ts"
+  ],
   "src/components/inbox/contact-details/ContactDeliveryPanel.tsx": [
    "src/components/ui/skeleton.tsx",
    "src/hooks/inbox/useContactDeliveryStats.ts"
@@ -4136,6 +4530,8 @@
   "src/components/inbox/contact-details/ContactHeaderSection.tsx": [
    "src/components/contacts/CompanyLogo.tsx",
    "src/components/contacts/contactTypeConfig.tsx",
+   "src/components/inbox/AnalysisBadges.tsx",
+   "src/components/inbox/BusinessHoursBadge.tsx",
    "src/components/inbox/ImagePreview.tsx",
    "src/components/inbox/chat/ContactPresenceIndicator.tsx",
    "src/components/inbox/chat/contactPresence.ts",
@@ -4146,9 +4542,11 @@
    "src/components/ui/tooltip.tsx",
    "src/hooks/chat/useConversationActions.ts",
    "src/hooks/crm/useContactEnrichedData.ts",
+   "src/hooks/crm/useContactStats.ts",
    "src/hooks/crm/useExternalContact360.ts",
    "src/hooks/system/useCRMIntegrationEnabled.ts",
    "src/lib/ai-vocabulary.ts",
+   "src/lib/engagementScore.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts",
    "src/types/chat.ts"
@@ -4160,6 +4558,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/inbox/contact-details/ConversationMemorySection.tsx": [
+   "src/components/inbox/contact-details/PromessaTarefaRascunho.tsx",
    "src/components/inbox/contact-details/sidebar/SidebarEmpty.tsx",
    "src/components/inbox/contact-details/sidebar/SidebarSection.tsx",
    "src/components/ui/button.tsx",
@@ -4192,6 +4591,11 @@
    "src/hooks/crm/useExternalContact360.ts",
    "src/types/contact360.ts"
   ],
+  "src/components/inbox/contact-details/ImportarPromessasBanner.tsx": [
+   "src/components/ui/button.tsx",
+   "src/hooks/crm/useConversationMemory.ts",
+   "src/hooks/crm/useSincronizarPromessas.ts"
+  ],
   "src/components/inbox/contact-details/LeadRiskScorePanel.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/select.tsx",
@@ -4200,6 +4604,12 @@
    "src/hooks/crm/useContactLeadRisk.ts",
    "src/hooks/system/useUserRole.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/inbox/contact-details/PromessaTarefaRascunho.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/integrations/promo-tarefas/index.ts",
+   "src/lib/tasks/promiseTaskKey.ts"
   ],
   "src/components/inbox/contact-details/SlaTimelineSection.tsx": [
    "src/components/inbox/chat/motion/index.ts",
@@ -4239,6 +4649,7 @@
   ],
   "src/components/inbox/contact-details/sidebar/ContactSidebarSections.tsx": [
    "src/components/contacts/ContactCRMDialog.tsx",
+   "src/components/contacts/ContactCrmAttributesCard.tsx",
    "src/components/inbox/contact-details/WhatsAppCatalogSection.tsx",
    "src/components/inbox/contact-details/WhatsAppStatusSection.tsx",
    "src/components/inbox/contact-details/sidebar/PersonalSection.tsx",
@@ -4327,6 +4738,13 @@
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/inbox/copilot/ConversationOutcomeCard.tsx": [
+   "src/components/inbox/tabs/SectionCard.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/copilot/useCopilotOutcome.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/inbox/copilot/CopilotPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -4360,9 +4778,14 @@
    "src/lib/logger.ts"
   ],
   "src/components/inbox/copilot/RadarCards.tsx": [
+   "src/components/inbox/copilot/BrindeMeter.tsx",
    "src/components/inbox/copilot/DecisionMakerBadge.tsx",
+   "src/components/inbox/copilot/MissingQuestions.tsx",
+   "src/components/inbox/copilot/StageIndicator.tsx",
    "src/components/inbox/copilot/StakeholdersCard.tsx",
+   "src/data/copilot/brinde-questions.ts",
    "src/data/copilot/sale-stages.ts",
+   "src/data/copilot/winning-plays.ts",
    "src/hooks/copilot/useCopilotSession.ts",
    "src/hooks/copilot/useLiveSuggestions.ts",
    "src/hooks/copilot/useRadarPanel.ts",
@@ -4371,11 +4794,15 @@
   "src/components/inbox/copilot/RadarLive.tsx": [
    "src/components/inbox/copilot/RadarPanel.tsx",
    "src/hooks/auth/useAuth.tsx",
+   "src/hooks/copilot/useCopilotHelpRequests.ts",
+   "src/hooks/copilot/useCopilotSellerSettings.ts",
    "src/hooks/copilot/useCopilotSession.ts",
    "src/hooks/copilot/useLiveSuggestions.ts",
-   "src/hooks/copilot/useRadarPanel.ts"
+   "src/hooks/copilot/useRadarPanel.ts",
+   "src/hooks/system/useUserRole.ts"
   ],
   "src/components/inbox/copilot/RadarPanel.tsx": [
+   "src/components/inbox/copilot/BrindeMeter.tsx",
    "src/components/inbox/copilot/OccasionAlert.tsx",
    "src/components/inbox/copilot/RadarCards.tsx",
    "src/data/copilot/sale-stages.ts",
@@ -4387,6 +4814,17 @@
   "src/components/inbox/copilot/StageIndicator.tsx": [
    "src/data/copilot/sale-stages.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/inbox/copilot/SupervisorReviewCard.tsx": [
+   "src/components/inbox/tabs/SectionCard.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/copilot/useConversationScoreRecord.ts",
+   "src/hooks/copilot/useLearningMoments.ts",
+   "src/hooks/system/useUserRole.ts",
+   "src/lib/utils.ts",
+   "src/types/chat.ts"
   ],
   "src/components/inbox/interactive-builder/ButtonTypeHelpers.tsx": [
    "src/types/chat.ts"
@@ -4530,9 +4968,12 @@
    "src/components/inbox/ConversationSummary.tsx",
    "src/components/inbox/KnowledgeBaseSearchPanel.tsx",
    "src/components/inbox/ObjectionDetector.tsx",
+   "src/components/inbox/UniversityHelp.tsx",
    "src/components/inbox/contact-details/AIInsightsWidget.tsx",
+   "src/components/inbox/copilot/ConversationOutcomeCard.tsx",
    "src/components/inbox/copilot/CopilotPanel.tsx",
    "src/components/inbox/copilot/LiveSuggestions.tsx",
+   "src/components/inbox/copilot/SupervisorReviewCard.tsx",
    "src/components/inbox/tabs/AssistantAgendaCard.tsx",
    "src/components/inbox/tabs/AssistantAskCard.tsx",
    "src/components/inbox/tabs/SectionCard.tsx",
@@ -4540,10 +4981,12 @@
    "src/hooks/chat/useLatestAnalysis.ts",
    "src/hooks/chat/useNextBestAction.ts",
    "src/hooks/chat/useRecommendedProducts.ts",
+   "src/hooks/copilot/useCopilotSellerSettings.ts",
    "src/hooks/copilot/useCopilotSession.ts",
    "src/hooks/copilot/useLiveSuggestions.ts",
    "src/hooks/crm/useContactCrm360.ts",
    "src/lib/ai-vocabulary.ts",
+   "src/lib/aiDraftOrigin.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts",
    "src/types/chat.ts"
@@ -4588,7 +5031,7 @@
    "src/hooks/crm/useContactCrm360.ts",
    "src/hooks/crm/useContactEnrichedData.ts",
    "src/hooks/system/useNavigationHistory.ts",
-   "src/hooks/tasks/useMyWorkItems.ts",
+   "src/integrations/promo-tarefas/index.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts",
    "src/types/chat.ts"
@@ -4734,6 +5177,7 @@
    "src/components/inbox/tabs/journey/JourneyTimeline.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/auth/useAuth.tsx",
+   "src/hooks/chat/journey/useJourneyActors.ts",
    "src/hooks/chat/journey/useJourneyTimeline.ts",
    "src/lib/formatters.ts",
    "src/lib/journey/model.ts",
@@ -4745,16 +5189,18 @@
   ],
   "src/components/inbox/tabs/NotesTab.tsx": [
    "src/components/inbox/chat/ConversationTabs.tsx",
+   "src/components/inbox/contact-details/ImportarPromessasBanner.tsx",
+   "src/components/inbox/contact-details/PromessaTarefaRascunho.tsx",
    "src/components/inbox/hoverActions.ts",
    "src/components/inbox/tabs/KpiStrip.tsx",
    "src/components/inbox/tabs/SectionCard.tsx",
-   "src/components/tasks/shared/QuickAdd.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/crm/useContactNotes.ts",
    "src/hooks/crm/useContactSummaryNote.ts",
-   "src/hooks/tasks/useMyWorkItems.ts",
    "src/hooks/ui/use-toast.ts",
+   "src/integrations/promo-tarefas/index.ts",
+   "src/lib/journey/model.ts",
    "src/lib/localDay.ts",
    "src/lib/utils.ts"
   ],
@@ -4783,11 +5229,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/inbox/tabs/TasksTab.tsx": [
-   "src/components/tasks/shared/QuickAdd.tsx",
-   "src/components/tasks/shared/WorkItemCard.tsx",
-   "src/components/tasks/shared/WorkItemCardSkeleton.tsx",
-   "src/hooks/tasks/useMyWorkItems.ts",
-   "src/hooks/tasks/workItem.types.ts",
+   "src/integrations/promo-tarefas/index.ts",
    "src/lib/utils.ts"
   ],
   "src/components/inbox/tabs/fileDisplay.ts": [
@@ -4888,16 +5330,16 @@
    "src/lib/crmIntegration.ts",
    "src/lib/emailThreadQuery.ts",
    "src/lib/logger.ts",
-   "src/lib/postgrestFilters.ts"
+   "src/lib/postgrestFilters.ts",
+   "src/lib/tag-colors.ts"
   ],
   "src/components/integrations/BitrixIntegrationView.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
    "src/hooks/integrations/useBitrixApi.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/invokeEdge.ts"
   ],
   "src/components/integrations/GmailIntegrationCard.tsx": [
    "src/components/ui/badge.tsx",
@@ -4990,6 +5432,7 @@
    "src/components/layout/ZenModeToggle.tsx",
    "src/components/mobile/MobileShell.tsx",
    "src/components/onboarding/OnboardingChecklist.tsx",
+   "src/components/system/EntradaDeepLinkZapp.tsx",
    "src/components/ui/route-loading-bar.tsx",
    "src/contexts/LayoutContext.tsx",
    "src/hooks/crm/useAgentPresence.ts",
@@ -5036,10 +5479,10 @@
    "src/components/ui/tooltip.tsx",
    "src/hooks/gmail/useUnreadEmailCount.ts",
    "src/hooks/system/useUserRole.ts",
-   "src/hooks/tasks/useMyWorkItems.ts",
    "src/hooks/ui/useSidebarCollapse.ts",
    "src/hooks/ui/useSidebarFavorites.ts",
    "src/hooks/ui/useTheme.ts",
+   "src/integrations/promo-tarefas/index.ts",
    "src/lib/utils.ts",
    "src/services/navigation.service.ts"
   ],
@@ -5122,12 +5565,14 @@
    "src/hooks/auth/useMFA.ts"
   ],
   "src/components/mfa/MFASettings.tsx": [
+   "src/components/mfa/MFABackupCodes.tsx",
    "src/components/mfa/MFAEnroll.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/hooks/auth/useBackupCodes.ts",
    "src/hooks/auth/useMFA.ts"
   ],
   "src/components/mfa/MFAVerify.tsx": [
@@ -5135,6 +5580,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/hooks/auth/useBackupCodes.ts",
    "src/hooks/auth/useMFA.ts"
   ],
   "src/components/mobile/MiniChatPiP.tsx": [
@@ -5209,6 +5655,7 @@
   ],
   "src/components/monitoring/EvolutionMonitoringDashboard.tsx": [
    "src/components/monitoring/DeviceChatsPanel.tsx",
+   "src/components/monitoring/MonitoringAuthEvents.tsx",
    "src/components/monitoring/MonitoringAvailabilityHeatmap.tsx",
    "src/components/monitoring/MonitoringConnectionsList.tsx",
    "src/components/monitoring/MonitoringDiagnosticPanel.tsx",
@@ -5228,6 +5675,13 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/lib/utils.ts"
+  ],
+  "src/components/monitoring/MonitoringAuthEvents.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/monitoring/useInstanceAuthEvents.ts",
    "src/lib/utils.ts"
   ],
   "src/components/monitoring/MonitoringAvailabilityHeatmap.tsx": [
@@ -5371,6 +5825,11 @@
    "src/components/monitoring/hooks/types.ts",
    "src/hooks/system/useNotificationSettings.ts"
   ],
+  "src/components/multiplix/MultiplixConnectionPicker.tsx": [
+   "src/components/talkx/talkxShared.ts",
+   "src/components/ui/select.tsx",
+   "src/hooks/integrations/useMultiplixSendConnections.ts"
+  ],
   "src/components/multiplix/MultiplixMonitor.tsx": [
    "src/components/catalog/useSendProduct.ts",
    "src/components/talkx/talkxShared.ts",
@@ -5381,10 +5840,30 @@
    "src/hooks/integrations/multiplixResume.ts",
    "src/hooks/integrations/useMultiplixDispatches.ts",
    "src/hooks/integrations/useMultiplixReplies.ts",
+   "src/integrations/promo-tarefas/index.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/components/multiplix/MultiplixReviewPanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/hooks/integrations/useMultiplixReview.ts"
+  ],
+  "src/components/multiplix/MultiplixSavedAudiences.tsx": [
+   "src/components/talkx/talkxShared.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/toggle-group.tsx",
+   "src/hooks/integrations/useMultiplixAudience.ts",
+   "src/hooks/integrations/useMultiplixDispatches.ts",
+   "src/hooks/integrations/useMultiplixSavedAudiences.ts"
+  ],
   "src/components/multiplix/MultiplixView.tsx": [
+   "src/components/multiplix/MultiplixConnectionPicker.tsx",
    "src/components/multiplix/MultiplixMonitor.tsx",
+   "src/components/multiplix/MultiplixReviewPanel.tsx",
+   "src/components/multiplix/MultiplixSavedAudiences.tsx",
+   "src/components/talkx/TalkXMessageEditor.tsx",
    "src/components/talkx/talkxShared.ts",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
@@ -5395,10 +5874,13 @@
    "src/components/ui/popover.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/table.tsx",
-   "src/components/ui/textarea.tsx",
    "src/hooks/integrations/useMultiplixAudience.ts",
    "src/hooks/integrations/useMultiplixDispatches.ts",
-   "src/lib/debounce.ts"
+   "src/hooks/integrations/useMultiplixPressao.ts",
+   "src/hooks/integrations/useMultiplixReview.ts",
+   "src/hooks/integrations/useMultiplixSendConnections.ts",
+   "src/lib/debounce.ts",
+   "src/lib/multiplix-frase.ts"
   ],
   "src/components/notifications/GoalNotificationProvider.tsx": [
    "src/hooks/analytics/useGoalNotifications.ts",
@@ -5467,7 +5949,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/hooks/system/useNotifications.ts",
-   "src/hooks/tasks/useWorkItemNotifications.ts"
+   "src/integrations/promo-tarefas/index.ts"
   ],
   "src/components/notifications/SLANotificationProvider.tsx": [
    "src/hooks/sla/useSLANotifications.ts"
@@ -5586,20 +6068,13 @@
   "src/components/onboarding/defaultTourSteps.ts": [
    "src/components/onboarding/OnboardingTour.tsx"
   ],
-  "src/components/payments/PaymentLinksView.tsx": [
-   "src/components/layout/PageHeader.tsx",
-   "src/components/ui/alert.tsx",
+  "src/components/operacao/OperacaoView.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/dialog.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/select.tsx",
-   "src/components/ui/textarea.tsx",
-   "src/hooks/payments/usePaymentLinks.ts",
-   "src/hooks/ui/use-toast.ts",
-   "src/lib/utils.ts"
+   "src/components/ui/table.tsx",
+   "src/hooks/operacao/operacaoMetricas.ts",
+   "src/hooks/system/useUserRole.ts"
   ],
   "src/components/performance/HotRoutePrefetcher.tsx": [
    "src/components/performance/hotRoutePrefetch.ts",
@@ -5632,15 +6107,6 @@
    "src/hooks/analytics/usePerformanceSnapshots.ts",
    "src/lib/formatters.ts"
   ],
-  "src/components/performance/Prefetcher.tsx": [
-   "src/components/agents/AgentsView.tsx",
-   "src/components/contacts/ContactsView.tsx",
-   "src/components/dashboard/DashboardView.tsx",
-   "src/components/queues/QueuesView.tsx",
-   "src/components/reports/AdvancedReportsView.tsx",
-   "src/components/settings/SettingsView.tsx",
-   "src/lib/logger.ts"
-  ],
   "src/components/performance/VirtualizedList.tsx": [
    "src/lib/utils.ts"
   ],
@@ -5654,7 +6120,6 @@
   "src/components/performance/index.ts": [
    "src/components/performance/LazyRoutes.tsx",
    "src/components/performance/OptimizedImage.tsx",
-   "src/components/performance/Prefetcher.tsx",
    "src/components/performance/VirtualizedList.tsx"
   ],
   "src/components/permissions/PermissionMatrix.tsx": [
@@ -5676,18 +6141,23 @@
   ],
   "src/components/queues/CreateQueueDialog.tsx": [
    "src/components/queues/queueColors.ts",
+   "src/components/queues/queueDistribution.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx"
   ],
   "src/components/queues/EditQueueDialog.tsx": [
    "src/components/queues/queueColors.ts",
+   "src/components/queues/queueDistribution.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx"
   ],
   "src/components/queues/PeriodSelector.tsx": [
@@ -5702,12 +6172,15 @@
    "src/hooks/business/useQueueGoals.ts"
   ],
   "src/components/queues/QueueCard.tsx": [
+   "src/components/queues/queueDistribution.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dropdown-menu.tsx",
-   "src/hooks/business/useQueues.ts"
+   "src/hooks/business/useQueues.ts",
+   "src/hooks/queues/useInboxWaitSummary.ts",
+   "src/lib/formatDuration.ts"
   ],
   "src/components/queues/QueueCharts.tsx": [
    "src/components/queues/PeriodSelector.tsx",
@@ -5756,7 +6229,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/business/useQueueGoals.ts",
-   "src/hooks/business/useQueues.ts"
+   "src/hooks/business/useQueues.ts",
+   "src/hooks/queues/useInboxWaitSummary.ts"
   ],
   "src/components/queues/SLAAgentTable.tsx": [
    "src/components/ui/avatar.tsx",
@@ -5800,22 +6274,25 @@
    "src/components/reports/PeriodComparison.tsx",
    "src/components/reports/ReportCharts.tsx",
    "src/components/reports/ReportsIntegrityNotice.tsx",
+   "src/components/reports/ScheduledReportsManager.tsx",
    "src/components/reports/useReportsData.ts",
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/tabs.tsx",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/utils/csvExport.ts"
   ],
   "src/components/reports/ConversationHeatmap.tsx": [
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
-   "src/integrations/supabase/client.ts",
-   "src/lib/fetchAllRows.ts"
+   "src/integrations/supabase/client.ts"
   ],
   "src/components/reports/DemandForecast.tsx": [
    "src/components/ui/badge.tsx",
@@ -5844,7 +6321,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts"
   ],
   "src/components/reports/ScheduledReportsManager.tsx": [
    "src/components/reports/ScheduledReportConfigs.tsx",
@@ -6057,6 +6534,11 @@
    "src/components/ui/label.tsx",
    "src/components/ui/textarea.tsx"
   ],
+  "src/components/security/SecurityCleanupPanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/security/useLimpezaSeguranca.ts"
+  ],
   "src/components/security/SecurityNotificationsPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -6108,6 +6590,7 @@
    "src/components/security/QuarantinePanel.tsx",
    "src/components/security/RateLimitConfigPanel.tsx",
    "src/components/security/RateLimitRealtimeAlerts.tsx",
+   "src/components/security/SecurityCleanupPanel.tsx",
    "src/components/security/SecurityNotificationsPanel.tsx",
    "src/components/security/SecurityOverview.tsx",
    "src/components/security/SecuritySettingsPanel.tsx",
@@ -6122,13 +6605,15 @@
   ],
   "src/components/settings/AIProvidersManager.tsx": [
    "src/components/settings/ai-providers/AIProviderCard.tsx",
+   "src/components/settings/ai-providers/AIProviderCredentialAlert.tsx",
    "src/components/settings/ai-providers/AIProviderFormDialog.tsx",
    "src/components/settings/ai-providers/AIProviderHealthPanel.tsx",
    "src/components/settings/ai-providers/deletionImpact.ts",
    "src/components/settings/ai-providers/useAIProviders.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/skeleton.tsx"
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/system/useUserRole.ts"
   ],
   "src/components/settings/AppearanceSettings.tsx": [
    "src/components/settings/AvatarUpload.tsx",
@@ -6142,6 +6627,7 @@
    "src/i18n/index.ts"
   ],
   "src/components/settings/AssistantProfileSettings.tsx": [
+   "src/components/settings/CopilotOptInSwitch.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
@@ -6209,6 +6695,22 @@
    "src/components/ui/switch.tsx",
    "src/hooks/system/useConnectionAlertPreferences.ts"
   ],
+  "src/components/settings/CopilotOptInSwitch.tsx": [
+   "src/components/ui/label.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/copilot/useCopilotSellerSettings.ts"
+  ],
+  "src/components/settings/EmailSignaturesSettings.tsx": [
+   "src/components/gmail/EmailRichTextEditor.tsx",
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/integrations/useEmailSignatures.ts",
+   "src/lib/emailHtml.ts"
+  ],
   "src/components/settings/FollowUpExecutionsHistory.tsx": [
    "src/components/ui/GenericEmptyState.tsx",
    "src/components/ui/badge.tsx",
@@ -6263,6 +6765,7 @@
   "src/components/settings/LanguageSelector.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
+   "src/hooks/system/useUserSettings.ts",
    "src/i18n/index.ts"
   ],
   "src/components/settings/MediaLibraryAdmin.tsx": [
@@ -6292,6 +6795,13 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/business/useBusinessHours.ts",
    "src/hooks/inbox/useConnectionsManager.ts"
+  ],
+  "src/components/settings/ProfileSettings.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/hooks/auth/useSecureProfile.ts"
   ],
   "src/components/settings/SLAConfigurationManager.tsx": [
    "src/components/settings/sla/sla-utils.ts",
@@ -6334,12 +6844,14 @@
    "src/components/layout/PageTemplate.tsx",
    "src/components/notifications/NotificationSettingsPanel.tsx",
    "src/components/nps/NPSDashboard.tsx",
+   "src/components/security/DevicesPanel.tsx",
    "src/components/settings/AIProvidersManager.tsx",
    "src/components/settings/AppearanceSettings.tsx",
    "src/components/settings/AssistantProfileSettings.tsx",
    "src/components/settings/AutomationSettings.tsx",
    "src/components/settings/CSATAutoConfig.tsx",
    "src/components/settings/ChatbotL1Config.tsx",
+   "src/components/settings/EmailSignaturesSettings.tsx",
    "src/components/settings/FollowUpSequences.tsx",
    "src/components/settings/GlobalSettingsSection.tsx",
    "src/components/settings/IntegrationKeysSection.tsx",
@@ -6347,9 +6859,11 @@
    "src/components/settings/LanguageSelector.tsx",
    "src/components/settings/MediaLibraryAdmin.tsx",
    "src/components/settings/MessagesSettings.tsx",
+   "src/components/settings/ProfileSettings.tsx",
    "src/components/settings/ScheduleSettings.tsx",
    "src/components/settings/SkillBasedRoutingSettings.tsx",
    "src/components/settings/SoundCustomizationPanel.tsx",
+   "src/components/settings/TarefasConfigSettings.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/voice/ElevenLabsDialogue.tsx",
@@ -6390,6 +6904,16 @@
    "src/lib/storage_object_upload.ts",
    "src/utils/notificationSounds.ts"
   ],
+  "src/components/settings/TarefasConfigSettings.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/settings/useTarefasConfigAdmin.ts"
+  ],
   "src/components/settings/ThemeCustomizer.tsx": [
    "src/components/settings/theme/BorderRadiusControl.tsx",
    "src/components/settings/theme/PresetCard.tsx",
@@ -6410,6 +6934,13 @@
    "src/components/ui/card.tsx",
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
+  ],
+  "src/components/settings/ai-providers/AIProviderCredentialAlert.tsx": [
+   "src/components/settings/ai-providers/ai-provider-credential-alert.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/settings/useAIProviderCredentialAlert.ts"
   ],
   "src/components/settings/ai-providers/AIProviderFormDialog.tsx": [
    "src/components/settings/ai-providers/types.ts",
@@ -6553,6 +7084,14 @@
    "src/components/ui/card.tsx",
    "src/lib/chart-theme.ts"
   ],
+  "src/components/sla/SLAEscalationPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/sla/useSlaViolations.ts",
+   "src/hooks/system/useUserRole.ts"
+  ],
   "src/components/sla/SLAHistoryDashboard.tsx": [
    "src/components/sla/SLACharts.tsx",
    "src/components/ui/button.tsx",
@@ -6565,6 +7104,13 @@
   "src/components/sla/slaAlertLabels.ts": [
    "src/hooks/sla/useSlaAlertEvents.ts"
   ],
+  "src/components/system/EntradaDeepLinkZapp.tsx": [
+   "src/lib/broadcastPendente.ts",
+   "src/lib/deepLinkZapp.ts",
+   "src/lib/logger.ts",
+   "src/lib/openContactChat.ts",
+   "src/services/contact.service.ts"
+  ],
   "src/components/talkx/TalkXAnalytics.tsx": [
    "src/components/talkx/analytics/AnalyticsFunnel.tsx",
    "src/components/talkx/analytics/AnalyticsPerformanceChart.tsx",
@@ -6575,6 +7121,7 @@
    "src/components/talkx/talkxAnalyticsFilters.ts",
    "src/components/talkx/talkxRoute.ts",
    "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/TalkXServerInsightsCard.tsx",
    "src/hooks/crm/useCRMAdminAccess.ts",
    "src/hooks/integrations/useTalkX.ts",
    "src/hooks/integrations/useTalkXAnalytics.ts",
@@ -6591,12 +7138,22 @@
    "src/hooks/integrations/useTalkXSegments.ts"
   ],
   "src/components/talkx/TalkXCampaignPaused.tsx": [
+   "src/components/talkx/talkxRoute.ts",
    "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx",
    "src/components/talkx/tracking/TalkXKeyMetricsCard.tsx",
+   "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
+   "src/components/talkx/tracking/TalkXPausedTabsPanel.tsx",
+   "src/components/talkx/tracking/TalkXResumeChecklist.tsx",
    "src/components/talkx/tracking/TalkXSentSummaryChart.tsx",
    "src/components/talkx/tracking/talkxKeyMetrics.ts",
    "src/components/talkx/tracking/talkxSentSummary.ts",
+   "src/components/talkx/tracking/talkxTimelineCopy.ts",
+   "src/components/talkx/useTalkXLifecycle.tsx",
    "src/hooks/integrations/useTalkX.ts",
+   "src/hooks/integrations/useTalkXMonitorPanel.ts",
+   "src/hooks/integrations/useTalkXResumeChecklist.ts",
+   "src/hooks/integrations/useTalkXSegmentProgress.ts",
    "src/lib/supabaseHelpers.ts"
   ],
   "src/components/talkx/TalkXCampaignRunning.tsx": [
@@ -6616,6 +7173,7 @@
    "src/components/ui/select.tsx",
    "src/hooks/integrations/useTalkX.ts",
    "src/hooks/integrations/useTalkXAbStats.ts",
+   "src/hooks/integrations/useTalkXCampaignMessagesPage.ts",
    "src/hooks/integrations/useTalkXMonitorPanel.ts",
    "src/hooks/integrations/useTalkXResumeChecklist.ts",
    "src/lib/chart-theme.ts",
@@ -6645,11 +7203,17 @@
    "src/components/dashboard/overview/DashboardCard.tsx",
    "src/components/talkx/TalkXAudienceFilters.tsx",
    "src/components/talkx/TalkXContactSelector.tsx",
+   "src/components/talkx/TalkXCrm360UniversePreview.tsx",
+   "src/components/talkx/TalkXInteractiveEditor.tsx",
+   "src/components/talkx/TalkXMediaDropzone.tsx",
    "src/components/talkx/TalkXMessageEditor.tsx",
    "src/components/talkx/TalkXWizardDelivery.tsx",
    "src/components/talkx/links/TalkXLinksManager.tsx",
+   "src/components/talkx/talkxInteractive.ts",
    "src/components/talkx/talkxShared.ts",
    "src/components/talkx/useCampaignEditor.ts",
+   "src/components/talkx/useTalkXMediaUpload.ts",
+   "src/components/talkx/useWizardAudienceSummary.ts",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/dropdown-menu.tsx",
@@ -6661,7 +7225,6 @@
    "src/hooks/crm/useCRMAdminAccess.ts",
    "src/hooks/crm/useContactCustomFields.ts",
    "src/hooks/integrations/useTalkX.ts",
-   "src/hooks/integrations/useTalkXCampaignSummary.ts",
    "src/hooks/integrations/useTalkXLinks.ts",
    "src/hooks/integrations/useTalkXSegments.ts",
    "src/hooks/system/useNavigationHistory.ts",
@@ -6679,10 +7242,15 @@
    "src/hooks/system/useCRMIntegrationEnabled.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/talkx/TalkXCrm360UniversePreview.tsx": [
+   "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/talkx/kit/states.tsx",
+   "src/hooks/integrations/useTalkXCrm360Universe.ts"
+  ],
   "src/components/talkx/TalkXHelp.tsx": [
    "src/components/talkx/help/recordTalkXHelpView.ts",
    "src/components/talkx/help/talkxHelpIndex.ts",
-   "src/lib/supabaseHelpers.ts"
+   "src/components/talkx/help/talkxTopTopics.ts"
   ],
   "src/components/talkx/TalkXInteractiveEditor.tsx": [
    "src/components/talkx/talkxInteractive.ts",
@@ -6692,21 +7260,20 @@
    "src/lib/utils.ts"
   ],
   "src/components/talkx/TalkXLiveMonitor.tsx": [
-   "src/components/dashboard/overview/DashboardCard.tsx",
    "src/components/talkx/kit/states.tsx",
    "src/components/talkx/talkxShared.ts",
    "src/components/talkx/tracking/TalkXEngineAlertsCard.tsx",
    "src/components/talkx/tracking/TalkXHealthCard.tsx",
    "src/components/talkx/tracking/TalkXLiveKpiRow.tsx",
+   "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
    "src/components/talkx/tracking/TalkXRecipientRowActions.tsx",
+   "src/components/talkx/tracking/TalkXRecipientsTable.tsx",
    "src/components/talkx/tracking/TalkXServerResumePrecheck.tsx",
    "src/components/talkx/tracking/talkxHealth.ts",
    "src/components/talkx/useTalkXLifecycle.tsx",
    "src/components/ui/progress.tsx",
-   "src/components/ui/select.tsx",
    "src/hooks/integrations/useTalkX.ts",
    "src/hooks/integrations/useTalkXConnectionStatus.ts",
-   "src/hooks/integrations/useTalkXEvents.ts",
    "src/hooks/integrations/useTalkXLiveChannel.ts",
    "src/hooks/integrations/useTalkXMonitor.ts",
    "src/hooks/integrations/useTalkXMonitorPanel.ts",
@@ -6741,6 +7308,7 @@
    "src/components/talkx/useCampaignRowActions.tsx",
    "src/components/talkx/useTalkXLifecycle.tsx",
    "src/hooks/integrations/useTalkX.ts",
+   "src/hooks/integrations/useTalkXCampaignList.ts",
    "src/hooks/integrations/useTalkXInsights.ts",
    "src/hooks/integrations/useTalkXOverviewStats.ts",
    "src/hooks/integrations/useTalkXSegments.ts"
@@ -6754,22 +7322,33 @@
   "src/components/talkx/TalkXSegments.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
    "src/components/dashboard/overview/DashboardKpiCard.tsx",
+   "src/components/talkx/kit/ServiceStatusSheet.tsx",
    "src/components/talkx/kit/states.tsx",
+   "src/components/talkx/segments/SegmentAudienceTabs.tsx",
+   "src/components/talkx/segments/SegmentCountTrendBlock.tsx",
    "src/components/talkx/segments/SegmentSideList.tsx",
    "src/components/talkx/segments/SegmentTagsBlock.tsx",
+   "src/components/talkx/segments/SegmentVersionsBlock.tsx",
    "src/components/talkx/segments/TalkXSegmentBuilder.tsx",
    "src/components/talkx/segments/segmentBuilderReducer.ts",
    "src/components/talkx/segments/segmentValidation.ts",
    "src/components/talkx/segments/talkxSegmentsRoute.ts",
    "src/components/talkx/talkxShared.ts",
    "src/components/ui/dropdown-menu.tsx",
+   "src/hooks/integrations/useTalkXSegmentCountHistory.ts",
+   "src/hooks/integrations/useTalkXSegmentVersions.ts",
    "src/hooks/integrations/useTalkXSegments.ts",
+   "src/hooks/integrations/useTalkXServiceStatus.ts",
+   "src/lib/openContactChat.ts",
    "src/lib/utils.ts"
   ],
   "src/components/talkx/TalkXSettings.tsx": [
    "src/components/talkx/kit/states.tsx",
    "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx",
    "src/components/talkx/tracking/TalkXDataJobsCard.tsx",
+   "src/components/talkx/tracking/TalkXEngineCronCard.tsx",
+   "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -6785,6 +7364,10 @@
    "src/components/talkx/kit/states.tsx",
    "src/components/talkx/kit/useFilterState.ts",
    "src/components/talkx/suppression/ProtectionGauge.tsx",
+   "src/components/talkx/suppression/SuppressionImportDialog.tsx",
+   "src/components/talkx/suppression/SuppressionReasonsDialog.tsx",
+   "src/components/talkx/suppression/TalkXSuppressionLedgerDialog.tsx",
+   "src/components/talkx/suppression/talkxSuppressionFile.ts",
    "src/components/talkx/talkxShared.ts",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -6793,6 +7376,7 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/integrations/useTalkXSuppression.ts",
+   "src/hooks/integrations/useTalkXSuppressionReasons.ts",
    "src/hooks/performance/useTimingHooks.ts",
    "src/hooks/talkx/paginacao.ts",
    "src/integrations/supabase/client.ts",
@@ -6800,16 +7384,26 @@
    "src/lib/supabaseHelpers.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/talkx/TalkXTemplateApprovalControl.tsx": [
+   "src/hooks/integrations/useTalkXTemplates.ts",
+   "src/hooks/system/useUserRole.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/talkx/TalkXTemplateEditor.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/talkx/TalkXInteractiveEditor.tsx",
+   "src/components/talkx/TalkXMediaDropzone.tsx",
    "src/components/talkx/TalkXMessageEditor.tsx",
    "src/components/talkx/TalkXMessagePreview.tsx",
+   "src/components/talkx/TalkXTemplateApprovalControl.tsx",
    "src/components/talkx/TalkXTemplateTestDialog.tsx",
    "src/components/talkx/kit/dialogPresets.ts",
    "src/components/talkx/kit/kpi.tsx",
    "src/components/talkx/kit/states.tsx",
    "src/components/talkx/kit/useTalkXConfirm.tsx",
+   "src/components/talkx/talkxInteractive.ts",
    "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/useTalkXMediaUpload.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -6836,16 +7430,19 @@
   ],
   "src/components/talkx/TalkXTemplates.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/talkx/TalkXTemplateApprovalControl.tsx",
    "src/components/talkx/TalkXTemplateEditor.tsx",
    "src/components/talkx/TalkXTemplateImportDialog.tsx",
    "src/components/talkx/TalkXTemplateTestDialog.tsx",
    "src/components/talkx/kit/dialogPresets.ts",
    "src/components/talkx/kit/kpi.tsx",
    "src/components/talkx/kit/states.tsx",
+   "src/components/talkx/kit/table.tsx",
    "src/components/talkx/kit/useFilterState.ts",
    "src/components/talkx/talkxShared.ts",
    "src/components/talkx/talkxTemplateFile.ts",
    "src/components/talkx/talkxTemplateRoute.ts",
+   "src/components/talkx/templateActionsMenu.ts",
    "src/hooks/integrations/useTalkXTemplateStats.ts",
    "src/hooks/integrations/useTalkXTemplates.ts",
    "src/hooks/integrations/useTalkXTemplatesConversion.ts",
@@ -6891,10 +7488,13 @@
    "src/components/talkx/TalkXCampaignWizard.tsx",
    "src/components/talkx/TalkXMessagePreview.tsx",
    "src/components/talkx/kit/states.tsx",
+   "src/components/talkx/talkxInteractive.ts",
    "src/components/talkx/talkxShared.ts",
    "src/components/talkx/tracking/TalkXTestSendCard.tsx",
+   "src/components/talkx/tracking/talkxCampaignRules.ts",
    "src/components/talkx/useCampaignEditor.ts",
    "src/components/talkx/useTalkXLifecycle.tsx",
+   "src/components/talkx/useWizardAudienceSummary.ts",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -6905,6 +7505,7 @@
    "src/hooks/integrations/useTalkX.ts",
    "src/hooks/integrations/useTalkXInsights.ts",
    "src/hooks/integrations/useTalkXLaunchChecks.ts",
+   "src/hooks/integrations/useTalkXSettings.ts",
    "src/hooks/system/useNavigationHistory.ts",
    "src/lib/utils.ts"
   ],
@@ -6951,8 +7552,10 @@
   ],
   "src/components/talkx/help/TalkXHelpCenter.tsx": [
    "src/components/talkx/help/TalkXHelpArticle.tsx",
+   "src/components/talkx/help/recordTalkXHelpView.ts",
    "src/components/talkx/help/talkxHelpIndex.ts",
    "src/components/talkx/help/talkxHelpRoute.ts",
+   "src/components/talkx/help/talkxTopTopics.ts",
    "src/components/talkx/help/useTalkXHelpSearch.ts",
    "src/components/talkx/kit/primitives.tsx",
    "src/lib/utils.ts"
@@ -6962,6 +7565,9 @@
   ],
   "src/components/talkx/help/talkxHelpRoute.ts": [
    "src/components/talkx/help/talkxHelpIndex.ts"
+  ],
+  "src/components/talkx/help/talkxTopTopics.ts": [
+   "src/lib/supabaseHelpers.ts"
   ],
   "src/components/talkx/help/useTalkXHelpSearch.ts": [
    "src/components/talkx/help/talkxHelpIndex.ts"
@@ -7055,6 +7661,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/talkx/report/TalkXCampaignReport.tsx": [
+   "src/components/dashboard/overview/DashboardKpiCard.tsx",
    "src/components/talkx/report/TalkXReportFunnel.tsx",
    "src/components/talkx/report/TalkXReportHeatmap.tsx",
    "src/components/talkx/report/TalkXReportPerformance.tsx",
@@ -7064,8 +7671,12 @@
    "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
    "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx",
    "src/hooks/integrations/useTalkX.ts",
+   "src/hooks/integrations/useTalkXCampaignHeatmap.ts",
+   "src/hooks/integrations/useTalkXCampaignReplyStats.ts",
+   "src/hooks/integrations/useTalkXReportEmail.ts",
    "src/hooks/integrations/useTalkXSegmentProgress.ts",
    "src/hooks/system/useDownloadPermission.ts",
+   "src/hooks/system/useUserRole.ts",
    "src/lib/downloadFile.ts",
    "src/lib/supabaseHelpers.ts",
    "src/lib/talkxCsv.ts",
@@ -7104,6 +7715,15 @@
    "src/lib/utils.ts",
    "src/utils/whatsappFileTypes.ts"
   ],
+  "src/components/talkx/segments/SegmentAudienceTabs.tsx": [
+   "src/components/talkx/talkxShared.ts",
+   "src/components/ui/tabs.tsx",
+   "src/hooks/integrations/useTalkXSegments.ts"
+  ],
+  "src/components/talkx/segments/SegmentCountTrendBlock.tsx": [
+   "src/components/talkx/talkxShared.ts",
+   "src/hooks/integrations/useTalkXSegmentCountHistory.ts"
+  ],
   "src/components/talkx/segments/SegmentSideList.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
    "src/components/talkx/kit/constants.ts",
@@ -7120,6 +7740,11 @@
   "src/components/talkx/segments/SegmentTagsBlock.tsx": [
    "src/components/talkx/talkxShared.ts",
    "src/hooks/integrations/useTalkXSegmentTags.ts"
+  ],
+  "src/components/talkx/segments/SegmentVersionsBlock.tsx": [
+   "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/talkx/talkxShared.ts",
+   "src/hooks/integrations/useTalkXSegmentVersions.ts"
   ],
   "src/components/talkx/segments/TalkXSegmentBuilder.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
@@ -7144,8 +7769,41 @@
   "src/components/talkx/suppression/ProtectionGauge.tsx": [
    "src/lib/utils.ts"
   ],
-  "src/components/talkx/talkxCampaignDraft.ts": [
-   "src/hooks/integrations/useTalkX.ts"
+  "src/components/talkx/suppression/SuppressionImportDialog.tsx": [
+   "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/talkx/kit/dialogs.tsx",
+   "src/components/talkx/suppression/talkxSuppressionFile.ts",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/lib/utils.ts"
+  ],
+  "src/components/talkx/suppression/SuppressionReasonsDialog.tsx": [
+   "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/talkx/kit/dialogs.tsx",
+   "src/components/talkx/talkxShared.ts",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/integrations/useTalkXSuppressionReasons.ts",
+   "src/hooks/system/useUserRole.ts"
+  ],
+  "src/components/talkx/suppression/TalkXSuppressionLedgerDialog.tsx": [
+   "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/talkx/kit/constants.ts",
+   "src/components/talkx/kit/dialogs.tsx",
+   "src/components/talkx/kit/format.ts",
+   "src/components/talkx/kit/states.tsx",
+   "src/components/talkx/kit/table.tsx",
+   "src/components/talkx/suppression/talkxSuppressionLedger.ts",
+   "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/integrations/useTalkXSuppressionList.ts"
+  ],
+  "src/components/talkx/suppression/talkxSuppressionFile.ts": [
+   "src/components/talkx/talkxTemplateFile.ts"
+  ],
+  "src/components/talkx/suppression/talkxSuppressionLedger.ts": [
+   "src/components/talkx/kit/constants.ts"
   ],
   "src/components/talkx/talkxLimits.ts": [
    "src/components/talkx/talkxShared.ts"
@@ -7177,6 +7835,10 @@
   "src/components/talkx/talkxWizardRoute.ts": [
    "src/components/talkx/useCampaignEditor.ts"
   ],
+  "src/components/talkx/templateActionsMenu.ts": [
+   "src/components/talkx/kit/table.tsx",
+   "src/hooks/integrations/useTalkXTemplates.ts"
+  ],
   "src/components/talkx/tracking/TalkXAbTestResults.tsx": [
    "src/hooks/integrations/useTalkXAbStats.ts",
    "src/lib/utils.ts"
@@ -7184,6 +7846,20 @@
   "src/components/talkx/tracking/TalkXCampaignActionsCard.tsx": [
    "src/components/talkx/talkxShared.ts",
    "src/components/talkx/tracking/talkxCampaignRules.ts"
+  ],
+  "src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx": [
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/TalkXLiveKpiRow.tsx",
+   "src/components/talkx/tracking/TalkXProgressRing.tsx",
+   "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx",
+   "src/components/talkx/tracking/talkxSegmentProgress.ts"
+  ],
+  "src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx": [
+   "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/talkx/kit/states.tsx",
+   "src/components/talkx/talkxShared.ts",
+   "src/components/ui/button.tsx",
+   "src/hooks/integrations/useTalkXCrmLinkBatch.ts"
   ],
   "src/components/talkx/tracking/TalkXDataJobsCard.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
@@ -7197,10 +7873,19 @@
    "src/components/talkx/talkxShared.ts",
    "src/hooks/integrations/useTalkXEngineAlerts.ts"
   ],
+  "src/components/talkx/tracking/TalkXEngineCronCard.tsx": [
+   "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/talkx/kit/states.tsx",
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/talkxCronRuns.ts",
+   "src/hooks/integrations/useTalkXEngineCronRuns.ts",
+   "src/lib/formatDuration.ts"
+  ],
   "src/components/talkx/tracking/TalkXHealthCard.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
    "src/components/talkx/talkxShared.ts",
-   "src/components/talkx/tracking/talkxHealth.ts"
+   "src/components/talkx/tracking/talkxHealth.ts",
+   "src/hooks/integrations/useTalkXMonitorPanel.ts"
   ],
   "src/components/talkx/tracking/TalkXKeyMetricsCard.tsx": [
    "src/components/talkx/talkxShared.ts",
@@ -7228,15 +7913,69 @@
    "src/hooks/integrations/useTalkXCampaignTimeline.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/talkx/tracking/TalkXOptoutKeywordsCard.tsx": [
+   "src/components/talkx/kit/states.tsx",
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/talkxOptoutKeywords.ts",
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/integrations/useTalkXOptoutKeywords.ts",
+   "src/lib/rlsError.ts"
+  ],
+  "src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx": [
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/TalkXAbTestResults.tsx",
+   "src/hooks/integrations/useTalkX.ts",
+   "src/hooks/integrations/useTalkXAbStats.ts"
+  ],
+  "src/components/talkx/tracking/TalkXPausedConfigTab.tsx": [
+   "src/components/talkx/talkxLimits.ts",
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/TalkXLimitsDialog.tsx",
+   "src/components/talkx/tracking/talkxCampaignRules.ts",
+   "src/hooks/integrations/useTalkX.ts"
+  ],
+  "src/components/talkx/tracking/TalkXPausedMessagesTab.tsx": [
+   "src/components/talkx/talkxMessageSnapshot.ts",
+   "src/components/talkx/talkxShared.ts",
+   "src/hooks/integrations/useTalkXCampaignMessagesPage.ts"
+  ],
+  "src/components/talkx/tracking/TalkXPausedTabsPanel.tsx": [
+   "src/components/talkx/talkxRoute.ts",
+   "src/components/talkx/tracking/TalkXKeyMetricsCard.tsx",
+   "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
+   "src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx",
+   "src/components/talkx/tracking/TalkXPausedConfigTab.tsx",
+   "src/components/talkx/tracking/TalkXPausedMessagesTab.tsx",
+   "src/components/talkx/tracking/TalkXRecipientsTable.tsx",
+   "src/components/talkx/tracking/TalkXResumeChecklist.tsx",
+   "src/components/talkx/tracking/TalkXScheduleTab.tsx",
+   "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx",
+   "src/components/talkx/tracking/TalkXSentSummaryChart.tsx",
+   "src/hooks/integrations/useTalkX.ts",
+   "src/hooks/integrations/useTalkXResumeChecklist.ts",
+   "src/hooks/integrations/useTalkXSegmentProgress.ts",
+   "src/hooks/integrations/useTalkXServerResumePrecheck.ts",
+   "src/lib/supabaseHelpers.ts"
+  ],
+  "src/components/talkx/tracking/TalkXProgressRing.tsx": [
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/talkxProgressRing.ts"
+  ],
   "src/components/talkx/tracking/TalkXRecipientRowActions.tsx": [
    "src/components/ui/alert-dialog.tsx",
    "src/hooks/system/useUserRole.ts",
+   "src/lib/openContactChat.ts",
    "src/lib/supabaseHelpers.ts"
   ],
   "src/components/talkx/tracking/TalkXRecipientsTable.tsx": [
+   "src/components/dashboard/overview/DashboardCard.tsx",
    "src/components/talkx/talkxShared.ts",
    "src/components/ui/select.tsx",
-   "src/lib/supabaseHelpers.ts"
+   "src/hooks/integrations/useTalkXRecipientsPage.ts"
   ],
   "src/components/talkx/tracking/TalkXResumeChecklist.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
@@ -7244,6 +7983,12 @@
    "src/components/talkx/kit/rail.tsx",
    "src/components/ui/checkbox.tsx",
    "src/hooks/integrations/useTalkXResumeChecklist.ts"
+  ],
+  "src/components/talkx/tracking/TalkXScheduleTab.tsx": [
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/talkxScheduleTab.ts",
+   "src/hooks/integrations/useTalkXServerResumePrecheck.ts",
+   "src/lib/supabaseHelpers.ts"
   ],
   "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx": [
    "src/components/talkx/kit/states.tsx",
@@ -7257,6 +8002,13 @@
    "src/components/talkx/tracking/talkxSentSummary.ts",
    "src/components/ui/select.tsx",
    "src/lib/chart-theme.ts"
+  ],
+  "src/components/talkx/tracking/TalkXServerInsightsCard.tsx": [
+   "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/talkx/kit/states.tsx",
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/talkxServerInsights.ts",
+   "src/hooks/integrations/useTalkXServerInsights.ts"
   ],
   "src/components/talkx/tracking/TalkXServerResumePrecheck.tsx": [
    "src/hooks/integrations/useTalkXServerResumePrecheck.ts",
@@ -7273,6 +8025,10 @@
    "src/components/talkx/talkxLimits.ts",
    "src/hooks/integrations/useTalkX.ts"
   ],
+  "src/components/talkx/tracking/talkxCronRuns.ts": [
+   "src/components/talkx/talkxShared.ts",
+   "src/hooks/integrations/useTalkXEngineCronRuns.ts"
+  ],
   "src/components/talkx/tracking/talkxDataJobs.ts": [
    "src/components/talkx/talkxShared.ts"
   ],
@@ -7282,13 +8038,26 @@
   "src/components/talkx/tracking/talkxKeyMetrics.ts": [
    "src/components/talkx/talkxShared.ts"
   ],
+  "src/components/talkx/tracking/talkxOptoutKeywords.ts": [
+   "src/hooks/integrations/useTalkXOptoutKeywords.ts"
+  ],
+  "src/components/talkx/tracking/talkxScheduleTab.ts": [
+   "src/components/talkx/tracking/talkxCampaignRules.ts",
+   "src/hooks/integrations/useTalkX.ts",
+   "src/hooks/integrations/useTalkXServerResumePrecheck.ts"
+  ],
+  "src/components/talkx/tracking/talkxServerInsights.ts": [
+   "src/components/talkx/kit/constants.ts"
+  ],
   "src/components/talkx/tracking/talkxTimelineCopy.ts": [
    "src/hooks/integrations/useTalkXCampaignTimeline.ts",
    "src/hooks/integrations/useTalkXEvents.ts",
    "src/lib/formatters.ts"
   ],
   "src/components/talkx/useCampaignEditor.ts": [
+   "src/components/talkx/talkxInteractive.ts",
    "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/talkxCampaignRules.ts",
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/integrations/useTalkX.ts",
    "src/hooks/integrations/useTalkXAbStats.ts",
@@ -7310,286 +8079,11 @@
    "src/hooks/integrations/useTalkX.ts",
    "src/lib/utils.ts"
   ],
-  "src/components/tasks/TasksEmptyState.tsx": [
-   "src/components/ui/button.tsx"
-  ],
-  "src/components/tasks/TasksModule.tsx": [
-   "src/components/catalog/useSendProduct.ts",
-   "src/components/layout/PageHeader.tsx",
-   "src/components/tasks/agenda/TasksAgendaMode.tsx",
-   "src/components/tasks/board/TasksBoardMode.tsx",
-   "src/components/tasks/list/TasksListMode.tsx",
-   "src/components/tasks/shared/ModeSwitcher.tsx",
-   "src/components/tasks/shared/NewTaskDialog.tsx",
-   "src/components/tasks/shared/QuickAdd.tsx",
-   "src/components/tasks/shared/TasksFilterBar.tsx",
-   "src/components/tasks/shared/TasksHeaderMenu.tsx",
-   "src/components/tasks/shared/TasksKpiStrip.tsx",
-   "src/components/tasks/shared/TasksUiContext.tsx",
-   "src/components/tasks/shared/WorkItemSheet.tsx",
-   "src/components/tasks/shared/tasksUi.ts",
-   "src/components/ui/switch.tsx",
-   "src/hooks/tasks/useMyWorkItems.ts",
-   "src/hooks/tasks/useTasksFilters.ts",
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemAggregates.ts",
-   "src/hooks/tasks/workItemMachine.ts"
-  ],
-  "src/components/tasks/agenda/TasksAgendaMode.tsx": [
-   "src/components/tasks/shared/QuickAdd.tsx",
-   "src/components/tasks/shared/WorkItemCard.tsx",
-   "src/components/tasks/shared/WorkItemCardSkeleton.tsx",
-   "src/components/tasks/shared/cardActions.ts",
-   "src/hooks/tasks/useMyWorkItems.ts",
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemAggregates.ts"
-  ],
-  "src/components/tasks/board/BoardColumn.tsx": [
-   "src/components/tasks/shared/BoardColumnSkeleton.tsx",
-   "src/components/tasks/shared/QuickAdd.tsx",
-   "src/components/tasks/shared/WorkItemCard.tsx",
-   "src/components/tasks/shared/cardActions.ts",
-   "src/components/tasks/shared/pointerMedia.ts",
-   "src/components/ui/tooltip.tsx",
-   "src/hooks/tasks/useMyWorkItems.ts",
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemAggregates.ts",
-   "src/hooks/tasks/workItemFormat.ts"
-  ],
-  "src/components/tasks/board/MoveToMenu.tsx": [
-   "src/components/tasks/shared/pointerMedia.ts",
-   "src/components/ui/dropdown-menu.tsx",
-   "src/hooks/tasks/workItem.types.ts"
-  ],
-  "src/components/tasks/board/TasksBoardMode.tsx": [
-   "src/components/tasks/board/BoardColumn.tsx",
-   "src/components/tasks/board/boardInteracao.ts",
-   "src/components/tasks/board/resolveDragEnd.ts",
-   "src/components/tasks/shared/cardActions.ts",
-   "src/components/tasks/shared/pointerMedia.ts",
-   "src/hooks/tasks/useMyWorkItems.ts",
-   "src/hooks/tasks/workItem.types.ts"
-  ],
-  "src/components/tasks/board/boardInteracao.ts": [
-   "src/components/tasks/board/resolveDragEnd.ts",
-   "src/hooks/tasks/workItem.types.ts"
-  ],
-  "src/components/tasks/board/resolveDragEnd.ts": [
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemMachine.ts"
-  ],
-  "src/components/tasks/list/TasksListMode.tsx": [
-   "src/components/tasks/TasksEmptyState.tsx",
-   "src/components/tasks/shared/WorkItemCard.tsx",
-   "src/components/tasks/shared/WorkItemCardSkeleton.tsx",
-   "src/components/tasks/shared/cardActions.ts",
-   "src/components/ui/tooltip.tsx",
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemAggregates.ts"
-  ],
-  "src/components/tasks/list/prazoCompleto.ts": [
-   "src/hooks/tasks/workItemFormat.ts"
-  ],
-  "src/components/tasks/list/taskRowCells.tsx": [
-   "src/components/tasks/board/MoveToMenu.tsx",
-   "src/components/tasks/list/prazoCompleto.ts",
-   "src/components/tasks/shared/DateLabel.tsx",
-   "src/components/tasks/shared/StatusPill.tsx",
-   "src/components/tasks/shared/cardActions.ts",
-   "src/components/ui/dropdown-menu.tsx",
-   "src/components/ui/popover.tsx",
-   "src/components/ui/tooltip.tsx",
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemAggregates.ts",
-   "src/hooks/tasks/workItemFormat.ts",
-   "src/hooks/tasks/workItemLabels.ts"
-  ],
-  "src/components/tasks/shared/BoardColumnSkeleton.tsx": [
-   "src/components/tasks/shared/WorkItemCardSkeleton.tsx"
-  ],
-  "src/components/tasks/shared/ContactAvatar.tsx": [
-   "src/lib/avatar-colors.ts"
-  ],
-  "src/components/tasks/shared/ContactChip.tsx": [
-   "src/lib/avatar-colors.ts"
-  ],
-  "src/components/tasks/shared/ContactCombobox.tsx": [
-   "src/components/ui/command.tsx",
-   "src/components/ui/popover.tsx",
-   "src/hooks/crm/useContactsSearch.ts",
-   "src/lib/avatar-colors.ts",
-   "src/lib/calls/phone.ts",
-   "src/lib/utils.ts",
-   "src/services/contact.service.ts"
-  ],
-  "src/components/tasks/shared/DateLabel.tsx": [
-   "src/hooks/tasks/workItemFormat.ts"
-  ],
-  "src/components/tasks/shared/DueChip.tsx": [
-   "src/hooks/tasks/workItemAggregates.ts"
-  ],
-  "src/components/tasks/shared/NewTaskDialog.tsx": [
-   "src/components/tasks/shared/ContactCombobox.tsx",
-   "src/components/tasks/shared/new-task/CoerenciaLembrete.tsx",
-   "src/components/tasks/shared/new-task/DestinationBlock.tsx",
-   "src/components/tasks/shared/new-task/InfoBox.tsx",
-   "src/components/tasks/shared/new-task/NewTaskFooter.tsx",
-   "src/components/tasks/shared/new-task/PrazoField.tsx",
-   "src/components/tasks/shared/new-task/PrioritySegment.tsx",
-   "src/components/tasks/shared/new-task/RemindField.tsx",
-   "src/components/tasks/shared/new-task/TaskPreview.tsx",
-   "src/components/tasks/shared/new-task/TaskTitleField.tsx",
-   "src/components/tasks/shared/new-task/rascunhoDaCaptura.ts",
-   "src/components/tasks/shared/tasksUi.ts",
-   "src/components/ui/alert-dialog.tsx",
-   "src/components/ui/collapsible.tsx",
-   "src/components/ui/dialog.tsx",
-   "src/components/ui/label.tsx",
-   "src/hooks/tasks/useMyWorkItems.ts",
-   "src/hooks/tasks/workItem.types.ts",
-   "src/lib/undoToast.ts"
-  ],
-  "src/components/tasks/shared/PriorityChip.tsx": [
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemLabels.ts"
-  ],
-  "src/components/tasks/shared/PriorityPill.tsx": [
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemLabels.ts"
-  ],
-  "src/components/tasks/shared/QuickAdd.tsx": [
-   "src/components/tasks/shared/ContactCombobox.tsx",
-   "src/components/tasks/shared/localDateTime.ts",
-   "src/components/tasks/shared/new-task/rascunhoDaCaptura.ts",
-   "src/components/tasks/shared/tasksUi.ts",
-   "src/components/ui/calendar.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/popover.tsx",
-   "src/hooks/tasks/useMyWorkItems.ts",
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemLabels.ts"
-  ],
-  "src/components/tasks/shared/RemindChip.tsx": [
-   "src/components/ui/popover.tsx"
-  ],
-  "src/components/tasks/shared/StatusPill.tsx": [
-   "src/hooks/tasks/workItem.types.ts"
-  ],
-  "src/components/tasks/shared/TasksFilterBar.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/command.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/popover.tsx",
-   "src/components/ui/select.tsx",
-   "src/components/ui/switch.tsx",
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemFilters.ts",
-   "src/hooks/tasks/workItemLabels.ts"
-  ],
-  "src/components/tasks/shared/TasksHeaderMenu.tsx": [
-   "src/components/tasks/shared/tasksUi.ts",
-   "src/components/ui/button.tsx",
-   "src/components/ui/dropdown-menu.tsx"
-  ],
-  "src/components/tasks/shared/TasksKpiStrip.tsx": [
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemAggregates.ts",
-   "src/lib/motion.ts",
-   "src/lib/utils.ts"
-  ],
-  "src/components/tasks/shared/TasksUiContext.tsx": [
-   "src/components/tasks/shared/tasksUi.ts"
-  ],
-  "src/components/tasks/shared/WorkItemCard.tsx": [
-   "src/components/tasks/board/MoveToMenu.tsx",
-   "src/components/tasks/shared/AgingDot.tsx",
-   "src/components/tasks/shared/ContactChip.tsx",
-   "src/components/tasks/shared/DueChip.tsx",
-   "src/components/tasks/shared/PriorityChip.tsx",
-   "src/components/tasks/shared/RemindChip.tsx",
-   "src/components/tasks/shared/cardActions.ts",
-   "src/components/ui/dropdown-menu.tsx",
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemMachine.ts"
-  ],
-  "src/components/tasks/shared/WorkItemSheet.tsx": [
-   "src/components/catalog/useSendProduct.ts",
-   "src/components/tasks/shared/ContactAvatar.tsx",
-   "src/components/tasks/shared/PriorityPill.tsx",
-   "src/components/tasks/shared/StatusPill.tsx",
-   "src/components/tasks/shared/cardActions.ts",
-   "src/components/tasks/shared/localDateTime.ts",
-   "src/components/tasks/shared/pointerMedia.ts",
-   "src/components/tasks/shared/sheet/PainelRodape.tsx",
-   "src/components/tasks/shared/sheet/PlanejamentoSection.tsx",
-   "src/components/tasks/shared/sheet/painel.ts",
-   "src/components/tasks/shared/sheet/planejamento.ts",
-   "src/components/ui/button.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/select.tsx",
-   "src/components/ui/sheet.tsx",
-   "src/components/ui/textarea.tsx",
-   "src/hooks/tasks/useMyWorkItems.ts",
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemLabels.ts"
-  ],
-  "src/components/tasks/shared/cardActions.ts": [
-   "src/hooks/tasks/workItem.types.ts"
-  ],
-  "src/components/tasks/shared/new-task/CoerenciaLembrete.tsx": [
-   "src/hooks/tasks/workItemPresets.ts"
-  ],
-  "src/components/tasks/shared/new-task/NewTaskFooter.tsx": [
-   "src/components/ui/button.tsx"
-  ],
-  "src/components/tasks/shared/new-task/PrazoField.tsx": [
-   "src/components/tasks/shared/localDateTime.ts",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/hooks/tasks/workItemPresets.ts"
-  ],
-  "src/components/tasks/shared/new-task/PrioritySegment.tsx": [
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemLabels.ts"
-  ],
-  "src/components/tasks/shared/new-task/RemindField.tsx": [
-   "src/components/tasks/shared/localDateTime.ts",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/hooks/tasks/workItemPresets.ts"
-  ],
-  "src/components/tasks/shared/new-task/TaskPreview.tsx": [
-   "src/components/tasks/shared/ContactCombobox.tsx",
-   "src/components/tasks/shared/WorkItemCard.tsx",
-   "src/hooks/tasks/workItem.types.ts"
-  ],
-  "src/components/tasks/shared/new-task/TaskTitleField.tsx": [
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx"
-  ],
-  "src/components/tasks/shared/new-task/rascunhoDaCaptura.ts": [
-   "src/components/tasks/shared/ContactCombobox.tsx",
-   "src/hooks/tasks/workItem.types.ts"
-  ],
-  "src/components/tasks/shared/sheet/PainelRodape.tsx": [
-   "src/components/tasks/shared/sheet/rodape.ts",
-   "src/components/ui/button.tsx",
-   "src/components/ui/dropdown-menu.tsx",
-   "src/hooks/tasks/workItem.types.ts"
-  ],
-  "src/components/tasks/shared/sheet/PlanejamentoSection.tsx": [
-   "src/components/tasks/shared/localDateTime.ts",
-   "src/components/tasks/shared/sheet/planejamento.ts",
-   "src/components/ui/button.tsx",
-   "src/components/ui/calendar.tsx",
-   "src/components/ui/dropdown-menu.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/popover.tsx"
-  ],
-  "src/components/tasks/shared/sheet/rodape.ts": [
-   "src/hooks/tasks/workItem.types.ts"
+  "src/components/talkx/useWizardAudienceSummary.ts": [
+   "src/components/talkx/TalkXCampaignWizard.tsx",
+   "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/useCampaignEditor.ts",
+   "src/hooks/integrations/useTalkXCampaignSummary.ts"
   ],
   "src/components/team-chat/AddMembersDialog.tsx": [
    "src/components/ui/avatar.tsx",
@@ -7655,6 +8149,10 @@
    "src/components/ui/card.tsx",
    "src/hooks/team-chat/useParticipantStats.ts"
   ],
+  "src/components/team-chat/RequestDepartmentAccess.tsx": [
+   "src/components/ui/button.tsx",
+   "src/hooks/team-chat/useRequestDepartmentAccess.ts"
+  ],
   "src/components/team-chat/TeamChatHeader.tsx": [
    "src/components/team-chat/MoveDepartmentDialog.tsx",
    "src/components/ui/avatar.tsx",
@@ -7675,6 +8173,7 @@
    "src/components/inbox/chat/MarkdownPreview.tsx",
    "src/components/inbox/chat/MentionAutocomplete.tsx",
    "src/components/inbox/chat/RichTextToolbar.tsx",
+   "src/components/inbox/chat/mentions.ts",
    "src/components/mobile/VoiceDictationButton.tsx",
    "src/components/team-chat/TeamFileUploader.tsx",
    "src/components/ui/button.tsx",
@@ -7690,10 +8189,17 @@
   ],
   "src/components/team-chat/TeamChatPanel.tsx": [
    "src/components/team-chat/AddMembersDialog.tsx",
+   "src/components/team-chat/EnterDepartmentByCode.tsx",
+   "src/components/team-chat/GroupManagementDialog.tsx",
+   "src/components/team-chat/ParticipantStatsGraph.tsx",
+   "src/components/team-chat/RequestDepartmentAccess.tsx",
+   "src/components/team-chat/TeamChatA11y.tsx",
    "src/components/team-chat/TeamChatHeader.tsx",
    "src/components/team-chat/TeamChatInputArea.tsx",
+   "src/components/team-chat/TeamFilesPanel.tsx",
    "src/components/team-chat/TeamMessageItem.tsx",
    "src/components/team-chat/TeamPerformancePanel.tsx",
+   "src/components/team-chat/TransferConversationDialog.tsx",
    "src/components/team-chat/useTeamChatPanel.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
@@ -7708,17 +8214,21 @@
    "src/components/team-chat/TeamConversationList.tsx",
    "src/components/team-chat/TeamMemberDetails.tsx",
    "src/components/ui/button.tsx",
+   "src/hooks/auth/useAuth.tsx",
    "src/hooks/chat/useTeamChat.ts",
    "src/hooks/chat/useTeamChatNotifications.ts",
+   "src/hooks/crm/useCRMAdminAccess.ts",
    "src/lib/utils.ts"
   ],
   "src/components/team-chat/TeamConversationList.tsx": [
    "src/components/team-chat/DepartmentManagementDialog.tsx",
+   "src/components/team-chat/teamPresence.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/hooks/crm/useAgentPresence.ts",
    "src/hooks/team-chat/teamChatTypes.ts",
    "src/hooks/team-chat/useActiveDepartments.ts",
    "src/lib/utils.ts"
@@ -7733,8 +8243,17 @@
    "src/lib/utils.ts",
    "src/utils/fileExtensions.ts"
   ],
+  "src/components/team-chat/TeamFilesPanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/storage/useResolvedStorageUrl.ts",
+   "src/hooks/team-chat/useTeamFiles.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/team-chat/TeamMemberDetails.tsx": [
    "src/components/team-chat/TeamMemberProfileHeader.tsx",
+   "src/components/team-chat/teamPresence.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -7742,15 +8261,18 @@
    "src/components/ui/scroll-area.tsx",
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/chat/useTeamChat.ts",
+   "src/hooks/crm/useAgentPresence.ts",
    "src/hooks/team-chat/useTeamMemberDetails.ts",
    "src/lib/birthday.ts",
    "src/lib/utils.ts"
   ],
   "src/components/team-chat/TeamMemberProfileHeader.tsx": [
+   "src/components/team-chat/teamPresence.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/chat/useTeamChat.ts",
+   "src/hooks/crm/useAgentPresence.ts",
    "src/hooks/team-chat/useTeamMemberDetails.ts",
    "src/lib/birthday.ts",
    "src/lib/utils.ts"
@@ -7810,7 +8332,10 @@
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/integrations/useMultiplixSendConnections.ts",
    "src/hooks/team-chat/useDepartmentManagement.ts",
+   "src/hooks/ui/use-toast.ts",
    "src/lib/utils.ts"
   ],
   "src/components/team-chat/teamChatParts.tsx": [
@@ -7820,6 +8345,9 @@
    "src/hooks/team-chat/teamChatTypes.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/team-chat/teamPresence.ts": [
+   "src/hooks/crm/useAgentPresence.ts"
+  ],
   "src/components/team-chat/useTeamChatPanel.ts": [
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/chat/useTeamChat.ts",
@@ -7828,7 +8356,9 @@
    "src/hooks/team-chat/uploadTeamMedia.ts",
    "src/hooks/team-chat/useTeamChatMutations.ts",
    "src/hooks/team-chat/useTeamMessageReactions.ts",
+   "src/hooks/team-chat/useTeamMessageSearch.ts",
    "src/hooks/team-chat/useTeamMessages.ts",
+   "src/hooks/team-chat/useTeamTyping.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
@@ -7936,6 +8466,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/avatar.tsx": [
+   "src/hooks/storage/useResolvedStorageUrl.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/badge.tsx": [
@@ -8031,6 +8562,11 @@
   ],
   "src/components/ui/icon-button.tsx": [
    "src/components/ui/button.tsx",
+   "src/components/ui/tooltip.tsx",
+   "src/lib/utils.ts"
+  ],
+  "src/components/ui/info-origin-badge.tsx": [
+   "src/components/ui/badge.tsx",
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
   ],
@@ -8268,6 +8804,10 @@
   "src/data/copilot/brinde-questions.ts": [
    "src/data/copilot/sale-stages.ts"
   ],
+  "src/data/copilot/winning-plays.ts": [
+   "src/data/copilot/brinde-questions.ts",
+   "src/data/copilot/sale-stages.ts"
+  ],
   "src/features/talk-me/TalkMeMedia.tsx": [
    "src/components/ui/dialog.tsx",
    "src/hooks/storage/useResolvedStorageUrl.ts",
@@ -8296,6 +8836,53 @@
    "src/lib/logger.ts",
    "src/lib/talkme/telemetry.ts"
   ],
+  "src/hooks/admin/useAiAlertThresholds.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
+  ],
+  "src/hooks/admin/useAiKillSwitch.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/hooks/system/useFeatureFlag.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/audit.ts",
+   "src/lib/rlsError.ts"
+  ],
+  "src/hooks/admin/useCrmOutboxCadastroPendente.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
+  ],
+  "src/hooks/admin/useCrmSyncHealth.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
+  ],
+  "src/hooks/admin/useEntityVersions.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
+  ],
+  "src/hooks/admin/useExternalEcosystem.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
+  ],
+  "src/hooks/admin/useFilaIa.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
+  ],
+  "src/hooks/admin/useMatrizDeIdentidades.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
+  ],
+  "src/hooks/admin/useMetricasOperacao.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
+  ],
+  "src/hooks/admin/useReparoAudios.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
+  "src/hooks/admin/useSaudeSistema.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/hooks/admin/useSearchInsights.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -8304,13 +8891,20 @@
    "src/lib/logger.ts",
    "src/lib/supervisorPriority.ts"
   ],
-  "src/hooks/agents/useAgentPendingCounts.ts": [
+  "src/hooks/admin/useSupervisorQueueActions.ts": [
+   "src/hooks/crm/useAgentReassignment.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/fetchAllRows.ts"
+   "src/lib/logger.ts"
   ],
-  "src/hooks/agents/useAgentRecentSends.ts": [
+  "src/hooks/admin/useVisaoGeralDeDepartamentos.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/fetchAllRows.ts"
+   "src/lib/rlsError.ts"
+  ],
+  "src/hooks/agents/useAgentWorkload.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/analytics/goalCounts.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/analytics/index.ts": [
    "src/hooks/analytics/useAIStats.ts",
@@ -8323,12 +8917,17 @@
    "src/hooks/analytics/usePerformanceSnapshots.ts",
    "src/hooks/analytics/useRealtimeDashboard.ts"
   ],
+  "src/hooks/analytics/useAIAnomalias.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/analytics/useAIBudgetSummary.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/analytics/useAIStats.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/ai-values.ts",
+   "src/lib/fetchAllRows.ts",
+   "src/lib/localDay.ts",
    "src/lib/sentiment-classes.ts"
   ],
   "src/hooks/analytics/useAIUsageDashboard.ts": [
@@ -8344,6 +8943,7 @@
    "src/lib/localDay.ts"
   ],
   "src/hooks/analytics/useGoalNotifications.ts": [
+   "src/hooks/analytics/goalCounts.ts",
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/system/useNotificationSettings.ts",
    "src/integrations/supabase/client.ts",
@@ -8353,9 +8953,13 @@
    "src/utils/notificationSounds.ts"
   ],
   "src/hooks/analytics/useGoalsDashboard.ts": [
+   "src/hooks/analytics/goalCounts.ts",
    "src/hooks/auth/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/localDay.ts"
+  ],
+  "src/hooks/analytics/useGoalsHistory.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/analytics/usePerformance.ts": [
    "src/hooks/performance/useDataOptimization.ts",
@@ -8392,6 +8996,7 @@
   "src/hooks/analytics/useRecentAnalyses.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/ai-values.ts",
+   "src/lib/fetchAllRows.ts",
    "src/lib/sentiment-classes.ts"
   ],
   "src/hooks/analytics/useRecentSentimentAlerts.ts": [
@@ -8399,6 +9004,10 @@
    "src/lib/ai-vocabulary.ts",
    "src/lib/fetchAllRows.ts",
    "src/lib/localDay.ts"
+  ],
+  "src/hooks/analytics/useSentimentSummary.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/analytics/useSentimentTrend.ts": [
    "src/integrations/supabase/client.ts",
@@ -8416,7 +9025,7 @@
   ],
   "src/hooks/assistant/useContactAgenda.ts": [
    "src/hooks/auth/useAuth.tsx",
-   "src/hooks/tasks/useMyWorkItems.ts",
+   "src/integrations/promo-tarefas/index.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
@@ -8455,6 +9064,11 @@
    "src/lib/loginAttempts.ts",
    "src/lib/postLoginRedirect.ts",
    "src/lib/zod.ts"
+  ],
+  "src/hooks/auth/useBackupCodes.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts",
+   "src/lib/secureRandom.ts"
   ],
   "src/hooks/auth/useMFA.ts": [
    "src/integrations/supabase/client.ts",
@@ -8505,19 +9119,34 @@
    "src/hooks/ui/use-toast.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/business/useCSATDispatchStats.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/business/useClientWallet.ts": [
    "src/hooks/ui/use-toast.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/business/useCrisisRoomAlerts.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/hooks/business/useCrisisRoomMetrics.ts",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
   ],
   "src/hooks/business/useCrisisRoomMetrics.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/business/useDemandPrediction.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/hooks/dashboard/useTodayHourlyVolume.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/localDay.ts"
   ],
   "src/hooks/business/useNPSSurveys.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/hooks/business/useOnlineCapacity.ts": [
+   "src/hooks/crm/useAgentPresence.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/business/useQueueAnalytics.ts": [
    "src/integrations/supabase/client.ts",
@@ -8544,6 +9173,7 @@
   "src/hooks/business/useWarRoomAlerts.ts": [
    "src/hooks/system/useNotificationSettings.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/slaIncidentKey.ts",
    "src/utils/notificationSounds.ts"
   ],
   "src/hooks/business/useWarRoomData.ts": [
@@ -8769,7 +9399,8 @@
    "src/services/outbound-message.service.ts"
   ],
   "src/hooks/chat/useNextBestAction.ts": [
-   "src/hooks/tasks/workItem.types.ts",
+   "src/hooks/crm/useConversationMemory.ts",
+   "src/integrations/promo-tarefas/index.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/chat/usePdfThumbnail.ts": [
@@ -8817,7 +9448,8 @@
   "src/hooks/chat/useScheduledReports.ts": [
    "src/hooks/auth/useAuth.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/scheduledReportSchedule.ts"
   ],
   "src/hooks/chat/useTeamChat.ts": [
    "src/hooks/team-chat/teamChatTypes.ts",
@@ -8979,6 +9611,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/connections/useConnectionCapabilities.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
+  ],
   "src/hooks/connections/useConnectionOptions.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -8996,10 +9632,22 @@
   "src/hooks/contacts/useContactSource.ts": [
    "src/hooks/system/useCRMIntegrationEnabled.ts"
   ],
+  "src/hooks/contacts/useContactTags.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
+  "src/hooks/contacts/useContactsStatsSeries.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
+  ],
+  "src/hooks/contacts/useContactsTrash.ts": [
+   "src/services/contactTrash.service.ts"
+  ],
   "src/hooks/contacts/useContactsV2Flags.ts": [
    "src/hooks/system/useFeatureFlag.ts"
   ],
   "src/hooks/copilot/index.ts": [
+   "src/hooks/copilot/useABTest.ts",
    "src/hooks/copilot/useAiJudge.ts",
    "src/hooks/copilot/useAttachmentSuggestion.ts",
    "src/hooks/copilot/useAudioTone.ts",
@@ -9008,7 +9656,9 @@
    "src/hooks/copilot/useBiasChecker.ts",
    "src/hooks/copilot/useBrandColors.ts",
    "src/hooks/copilot/useCoachingTip.ts",
+   "src/hooks/copilot/useContinuousImprovement.ts",
    "src/hooks/copilot/useConversationScore.ts",
+   "src/hooks/copilot/useConversionFunnelAnalysis.ts",
    "src/hooks/copilot/useCopilotFeedback.ts",
    "src/hooks/copilot/useCopilotLearning.ts",
    "src/hooks/copilot/useCopilotSupervisor.ts",
@@ -9016,6 +9666,7 @@
    "src/hooks/copilot/useDataMasking.ts",
    "src/hooks/copilot/useDeadlineCalculator.ts",
    "src/hooks/copilot/useDiscountGuardrail.ts",
+   "src/hooks/copilot/useEmergencyStop.ts",
    "src/hooks/copilot/useFirstResponseScript.ts",
    "src/hooks/copilot/useFollowUpContent.ts",
    "src/hooks/copilot/useFollowUpTiming.ts",
@@ -9046,6 +9697,7 @@
    "src/hooks/copilot/usePromptVersioning.ts",
    "src/hooks/copilot/usePurchaseSignals.ts",
    "src/hooks/copilot/useQuoteDraft.ts",
+   "src/hooks/copilot/useRolePlaySimulator.ts",
    "src/hooks/copilot/useSilenceDetector.ts",
    "src/hooks/copilot/useSmartTemplates.ts",
    "src/hooks/copilot/useSpeedToLead.ts",
@@ -9053,6 +9705,7 @@
    "src/hooks/copilot/useSupervisorDashboard.ts",
    "src/hooks/copilot/useSupervisorInsights.ts",
    "src/hooks/copilot/useTradeOffer.ts",
+   "src/hooks/copilot/useTrainingMode.ts",
    "src/hooks/copilot/useUpsellSuggestion.ts",
    "src/hooks/copilot/useUrgencyEscalation.ts",
    "src/hooks/copilot/useVendorAuthorization.ts",
@@ -9060,11 +9713,38 @@
    "src/hooks/copilot/useVouPensarDetector.ts",
    "src/hooks/copilot/useWhisperChannel.ts"
   ],
+  "src/hooks/copilot/radarMockData.ts": [
+   "src/hooks/copilot/useContinuousImprovement.ts",
+   "src/hooks/copilot/useConversionFunnelAnalysis.ts",
+   "src/hooks/copilot/useRolePlaySimulator.ts"
+  ],
+  "src/hooks/copilot/useContinuousImprovement.ts": [
+   "src/hooks/copilot/radarMockData.ts"
+  ],
+  "src/hooks/copilot/useConversationScoreRecord.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/copilot/useConversionFunnelAnalysis.ts": [
+   "src/hooks/copilot/radarMockData.ts"
+  ],
   "src/hooks/copilot/useCopilotFeedback.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/copilot/useCopilotHelpRequests.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/copilot/useCopilotOutcome.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/copilot/useCopilotRetention.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/copilot/useCopilotSellerSettings.ts": [
+   "src/hooks/auth/useAuth.tsx",
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/copilot/useCopilotSession.ts": [
@@ -9084,11 +9764,19 @@
   "src/hooks/copilot/useLeadThermometer.ts": [
    "src/lib/invokeEdge.ts"
   ],
+  "src/hooks/copilot/useLearningMoments.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/copilot/useLiveSuggestions.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/copilot/useLossRiskDetector.ts": [
    "src/lib/invokeEdge.ts"
+  ],
+  "src/hooks/copilot/useObjectionCatalog.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/copilot/useObjectionHandler.ts": [
    "src/lib/invokeEdge.ts"
@@ -9098,6 +9786,9 @@
   ],
   "src/hooks/copilot/useProductRecommendation.ts": [
    "src/lib/invokeEdge.ts"
+  ],
+  "src/hooks/copilot/useRolePlaySimulator.ts": [
+   "src/hooks/copilot/radarMockData.ts"
   ],
   "src/hooks/copilot/useSmartTemplates.ts": [
    "src/hooks/chat/useQuickReplies.ts"
@@ -9149,7 +9840,13 @@
    "src/hooks/auth/useAuth.tsx",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/crm/useContactConsentHistory.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/crm/useContactCrm360.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/crm/useContactCrmAttributes.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/crm/useContactCustomFields.ts": [
@@ -9226,8 +9923,20 @@
    "src/hooks/system/useCRMIntegrationEnabled.ts",
    "src/services/crm/external-crm.service.ts"
   ],
+  "src/hooks/crm/useQueueRebalanceAuto.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/hooks/crm/useSalvarConversationMemory.ts": [
    "src/hooks/crm/useConversationMemory.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
+  "src/hooks/crm/useSincronizarPromessas.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/hooks/chat/useConversationTabCounts.ts",
+   "src/hooks/crm/useContactNotes.ts",
+   "src/hooks/ui/use-toast.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
@@ -9263,6 +9972,13 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/dashboard/useScheduledReportConfigs.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/invokeEdge.ts",
+   "src/lib/scheduledReportSchedule.ts"
+  ],
+  "src/hooks/dashboard/useScheduledReportConfigsAdmin.ts": [
+   "src/hooks/auth/useAuth.tsx",
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/dashboard/useSentimentTrend.ts": [
@@ -9286,6 +10002,10 @@
    "src/hooks/evolution/useEvolutionMessaging.ts"
   ],
   "src/hooks/evolution/useEvolutionApiCore.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
+  "src/hooks/evolution/useEvolutionFlavor.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
@@ -9321,6 +10041,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/gamification/useLeaderboard.ts": [
+   "src/hooks/crm/useAgentPresence.ts",
+   "src/hooks/crm/useTeamProfiles.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
    "src/lib/realtimeTopic.ts"
@@ -9403,14 +10125,22 @@
    "src/lib/logger.ts",
    "src/lib/realtimeTopic.ts"
   ],
+  "src/hooks/inbox/useContactBlock.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/inbox/useContactDeliveryStats.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/inbox/useContactQuickActions.ts": [
    "src/components/inbox/useChatMediaSending.ts",
+   "src/hooks/inbox/useContactBlock.ts",
    "src/hooks/integrations/useEvolutionApi.ts",
+   "src/lib/rlsError.ts",
    "src/lib/undoToast.ts",
    "src/types/chat.ts"
+  ],
+  "src/hooks/inbox/useConversationHold.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/inbox/useInboxBulkActions.ts": [
    "src/hooks/chat/useRealtimeMessages.ts",
@@ -9430,8 +10160,15 @@
    "src/components/inbox/TicketTabs.tsx",
    "src/hooks/chat/useRealtimeMessages.ts",
    "src/hooks/inbox/chipCounts.ts",
+   "src/hooks/inbox/useInboxScopePermissions.ts",
    "src/hooks/system/useUrlFilters.ts",
+   "src/hooks/ui/use-toast.ts",
    "src/lib/localDay.ts"
+  ],
+  "src/hooks/inbox/useInboxScopePermissions.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/inbox/useInboxUIState.ts": [
    "src/components/inbox/chat/ConversationTabs.tsx",
@@ -9444,10 +10181,18 @@
    "src/hooks/team-chat/useTeamUnreadTotal.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/inbox/useMensagemBloqueadaPorManutencao.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/localDay.ts"
+  ],
   "src/hooks/inbox/useMentionableProfiles.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/emailThreadQuery.ts",
    "src/lib/fetchAllRows.ts"
+  ],
+  "src/hooks/inbox/useMessageSendAttempts.ts": [
+   "src/hooks/system/useUserRole.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/inbox/useObjectionDetector.ts": [
    "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
@@ -9456,6 +10201,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/aiRequest/context.ts",
    "src/lib/clipboard.ts"
+  ],
+  "src/hooks/inbox/useQrAttempts.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/inbox/useRealtimeInbox.ts": [
    "src/adapters/inboxAdapter.ts",
@@ -9482,6 +10230,10 @@
    "src/lib/notificationDedupe.ts",
    "src/lib/realtimeTopic.ts",
    "src/utils/notificationSounds.ts"
+  ],
+  "src/hooks/inbox/useRecuperarMidia.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/inbox/useSentimentAlerts.ts": [
    "src/components/catalog/useSendProduct.ts",
@@ -9534,6 +10286,9 @@
   "src/hooks/integrations/useCatalogRecentSends.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/integrations/useCatalogSendCounts.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/integrations/useCatalogSendHistory.ts": [
    "src/hooks/integrations/useCatalogRecentSends.ts",
    "src/integrations/supabase/client.ts",
@@ -9551,6 +10306,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
    "src/utils/fileExtensions.ts"
+  ],
+  "src/hooks/integrations/useEmailSignatures.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useEmailThreadForContact.ts": [
    "src/integrations/supabase/client.ts"
@@ -9611,6 +10369,7 @@
   "src/hooks/integrations/useKnowledgeBase.ts": [
    "src/hooks/ui/use-toast.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/queryClient.ts",
    "src/lib/storage_object_reference.ts"
   ],
   "src/hooks/integrations/useKnowledgeBaseSearch.ts": [
@@ -9636,10 +10395,27 @@
    "src/integrations/supabase/client.ts",
    "src/lib/invokeEdge.ts"
   ],
+  "src/hooks/integrations/useMultiplixDraftAutosave.ts": [
+   "src/hooks/integrations/useMultiplixReview.ts",
+   "src/hooks/performance/useTimingHooks.ts"
+  ],
+  "src/hooks/integrations/useMultiplixPressao.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/integrations/useMultiplixReplies.ts": [
    "src/hooks/integrations/useMultiplixDispatches.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/calls/phone.ts"
+  ],
+  "src/hooks/integrations/useMultiplixReview.ts": [
+   "src/hooks/integrations/useMultiplixDispatches.ts"
+  ],
+  "src/hooks/integrations/useMultiplixSavedAudiences.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/integrations/useMultiplixSendConnections.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/whatsapp/sendConnection.ts"
   ],
   "src/hooks/integrations/usePersonalStickers.ts": [
    "src/components/inbox/stickers/StickerTypes.ts",
@@ -9675,6 +10451,9 @@
   "src/hooks/integrations/useTalkXAnalytics.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/integrations/useTalkXCampaignHeatmap.ts": [
+   "src/lib/supabaseHelpers.ts"
+  ],
   "src/hooks/integrations/useTalkXCampaignList.ts": [
    "src/hooks/integrations/useTalkX.ts",
    "src/integrations/supabase/client.ts",
@@ -9685,8 +10464,14 @@
    "src/integrations/supabase/client.ts",
    "src/lib/supabaseHelpers.ts"
   ],
+  "src/hooks/integrations/useTalkXCampaignMessagesPage.ts": [
+   "src/lib/supabaseHelpers.ts"
+  ],
   "src/hooks/integrations/useTalkXCampaignPace.ts": [
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/integrations/useTalkXCampaignReplyStats.ts": [
+   "src/lib/supabaseHelpers.ts"
   ],
   "src/hooks/integrations/useTalkXCampaignRevenue.ts": [
    "src/integrations/supabase/client.ts"
@@ -9707,11 +10492,21 @@
   "src/hooks/integrations/useTalkXConnectionStatus.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/integrations/useTalkXCrm360Universe.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/integrations/useTalkXCrmLinkBatch.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/crmIntegration.ts"
+  ],
   "src/hooks/integrations/useTalkXDataJobs.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useTalkXEngineAlerts.ts": [
    "src/lib/supabaseHelpers.ts"
+  ],
+  "src/hooks/integrations/useTalkXEngineCronRuns.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useTalkXEvents.ts": [
    "src/hooks/auth/useAuth.tsx",
@@ -9743,6 +10538,9 @@
   "src/hooks/integrations/useTalkXMonitorPanel.ts": [
    "src/lib/supabaseHelpers.ts"
   ],
+  "src/hooks/integrations/useTalkXOptoutKeywords.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/integrations/useTalkXOverviewStats.ts": [
    "src/components/talkx/kit/periods.ts",
    "src/integrations/supabase/client.ts"
@@ -9750,8 +10548,14 @@
   "src/hooks/integrations/useTalkXRecipientsPage.ts": [
    "src/lib/supabaseHelpers.ts"
   ],
+  "src/hooks/integrations/useTalkXReportEmail.ts": [
+   "src/lib/supabaseHelpers.ts"
+  ],
   "src/hooks/integrations/useTalkXResumeChecklist.ts": [
    "src/lib/supabaseHelpers.ts"
+  ],
+  "src/hooks/integrations/useTalkXSegmentCountHistory.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useTalkXSegmentProgress.ts": [
    "src/components/talkx/tracking/talkxSegmentProgress.ts",
@@ -9759,6 +10563,10 @@
   ],
   "src/hooks/integrations/useTalkXSegmentTags.ts": [
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/integrations/useTalkXSegmentVersions.ts": [
+   "src/hooks/integrations/useTalkXSegments.ts",
+   "src/lib/supabaseHelpers.ts"
   ],
   "src/hooks/integrations/useTalkXSegments.ts": [
    "src/hooks/auth/useAuth.tsx",
@@ -9770,17 +10578,29 @@
    "src/types/chat.ts",
    "src/utils/whatsappFileTypes.ts"
   ],
+  "src/hooks/integrations/useTalkXServerInsights.ts": [
+   "src/components/talkx/tracking/talkxServerInsights.ts",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/integrations/useTalkXServerResumePrecheck.ts": [
    "src/lib/supabaseHelpers.ts"
   ],
   "src/hooks/integrations/useTalkXServiceStatus.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/crmIntegration.ts"
   ],
   "src/hooks/integrations/useTalkXSettings.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useTalkXSuppression.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/supabaseHelpers.ts"
+  ],
+  "src/hooks/integrations/useTalkXSuppressionList.ts": [
+   "src/components/talkx/suppression/talkxSuppressionLedger.ts",
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/integrations/useTalkXSuppressionReasons.ts": [
    "src/lib/supabaseHelpers.ts"
   ],
   "src/hooks/integrations/useTalkXTemplateStats.ts": [
@@ -9797,6 +10617,10 @@
   "src/hooks/integrations/useTalkXTemplatesConversion.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/hooks/integrations/useWhatsAppStatus.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
@@ -9806,6 +10630,14 @@
    "src/hooks/auth/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/hooks/monitoring/useInstanceAuthEvents.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
+  ],
+  "src/hooks/operacao/operacaoMetricas.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
   ],
   "src/hooks/performance/index.ts": [
    "src/hooks/performance/useDataOptimization.ts",
@@ -9819,6 +10651,11 @@
   "src/hooks/performance/useMonitoring.ts": [
    "src/hooks/performance/useTimingHooks.ts",
    "src/lib/logger.ts"
+  ],
+  "src/hooks/queues/useInboxWaitSummary.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts",
+   "src/lib/rlsError.ts"
   ],
   "src/hooks/queues/useQueueDetails.ts": [
    "src/integrations/supabase/client.ts",
@@ -9905,11 +10742,23 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/security/useLimpezaSeguranca.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/hooks/security/usePasswordResetRequests.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/invokeEdge.ts",
    "src/lib/logger.ts",
    "src/lib/rlsError.ts"
+  ],
+  "src/hooks/settings/useAIProviderCredentialAlert.ts": [
+   "src/components/settings/ai-providers/ai-provider-credential-alert.ts",
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/settings/useTarefasConfigAdmin.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
   ],
   "src/hooks/shortcuts/defaultShortcuts.ts": [
    "src/hooks/ui/useCustomShortcuts.ts"
@@ -9963,12 +10812,12 @@
   "src/hooks/sla/useSLAHistory.ts": [
    "src/hooks/sla/slaFirstResponse.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/fetchAllRows.ts"
+   "src/lib/fetchAllRows.ts",
+   "src/lib/localDay.ts"
   ],
   "src/hooks/sla/useSLAMetrics.ts": [
-   "src/hooks/sla/slaFirstResponse.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/fetchAllRows.ts"
+   "src/lib/localDay.ts"
   ],
   "src/hooks/sla/useSLANotifications.ts": [
    "src/components/catalog/useSendProduct.ts",
@@ -9997,6 +10846,10 @@
    "src/hooks/sla/useSLARules.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/sla/useSLOLatency.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/localDay.ts"
+  ],
   "src/hooks/sla/useSlaAlertEvents.ts": [
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/sla/slaAlertPreferences.ts",
@@ -10006,6 +10859,10 @@
   "src/hooks/sla/useSlaAlertPreferences.ts": [
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/sla/slaAlertPreferences.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
+  "src/hooks/sla/useSlaViolations.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
@@ -10086,6 +10943,13 @@
   "src/hooks/system/useCurrentModule.ts": [
    "src/components/layout/SidebarNavItem.tsx",
    "src/components/layout/sidebarNavConfig.ts"
+  ],
+  "src/hooks/system/useDeepLinkTelefone.ts": [
+   "src/lib/deepLinkContato.ts",
+   "src/lib/logger.ts",
+   "src/lib/openContactChat.ts",
+   "src/lib/telefoneBR.ts",
+   "src/services/contact.service.ts"
   ],
   "src/hooks/system/useDiagnosticsData.ts": [
    "src/hooks/realtime/useVisiblePolling.ts",
@@ -10191,6 +11055,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/system/useSendMetrics.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/hooks/system/useServiceWorker.ts": [
    "src/config/service_worker.ts",
    "src/lib/logger.ts"
@@ -10231,61 +11099,6 @@
   "src/hooks/talkx/useTalkxAi.ts": [
    "src/lib/invokeEdge.ts"
   ],
-  "src/hooks/tasks/useMyTasks.ts": [
-   "src/hooks/tasks/useMyWorkItems.ts"
-  ],
-  "src/hooks/tasks/useMyWorkItems.ts": [
-   "src/hooks/auth/useAuth.tsx",
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemAggregates.ts",
-   "src/hooks/tasks/workItemMachine.ts",
-   "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts",
-   "src/lib/fetchAllRows.ts",
-   "src/lib/secureRandom.ts",
-   "src/lib/undoToast.ts"
-  ],
-  "src/hooks/tasks/useTasksFilters.ts": [
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemFilters.ts"
-  ],
-  "src/hooks/tasks/useWorkItemDraft.ts": [
-   "src/hooks/tasks/useMyWorkItems.ts",
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemMachine.ts"
-  ],
-  "src/hooks/tasks/useWorkItemNotifications.ts": [
-   "src/components/catalog/useSendProduct.ts",
-   "src/hooks/system/useNavigationHistory.ts",
-   "src/hooks/system/useNotifications.ts",
-   "src/hooks/tasks/useMyWorkItems.ts",
-   "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
-  ],
-  "src/hooks/tasks/workItemAggregates.ts": [
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemFilters.ts",
-   "src/lib/localDay.ts"
-  ],
-  "src/hooks/tasks/workItemBoardGroups.ts": [
-   "src/hooks/tasks/workItem.types.ts",
-   "src/hooks/tasks/workItemAggregates.ts"
-  ],
-  "src/hooks/tasks/workItemFilters.ts": [
-   "src/hooks/tasks/workItem.types.ts"
-  ],
-  "src/hooks/tasks/workItemFormat.ts": [
-   "src/lib/localDay.ts"
-  ],
-  "src/hooks/tasks/workItemLabels.ts": [
-   "src/hooks/tasks/workItem.types.ts"
-  ],
-  "src/hooks/tasks/workItemMachine.ts": [
-   "src/hooks/tasks/workItem.types.ts"
-  ],
-  "src/hooks/tasks/workItemPresets.ts": [
-   "src/hooks/tasks/useMyWorkItems.ts"
-  ],
   "src/hooks/team-chat/index.ts": [
    "src/hooks/team-chat/queryKeys.ts",
    "src/hooks/team-chat/teamChatTypes.ts",
@@ -10316,6 +11129,9 @@
    "src/hooks/team-chat/queryKeys.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/team-chat/useRequestDepartmentAccess.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/team-chat/useTeamChatMembers.ts": [
    "src/hooks/crm/useTeamProfiles.ts",
    "src/hooks/team-chat/queryKeys.ts",
@@ -10324,8 +11140,10 @@
   "src/hooks/team-chat/useTeamChatMutations.ts": [
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/team-chat/queryKeys.ts",
+   "src/hooks/team-chat/teamChatTypes.ts",
    "src/hooks/ui/use-toast.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/team-chat/useTeamConversations.ts": [
    "src/hooks/auth/useAuth.tsx",
@@ -10376,12 +11194,15 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/team-chat/useTeamPresence.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/team-chat/useTeamReadState.ts": [
    "src/hooks/team-chat/queryKeys.ts",
    "src/hooks/team-chat/teamMessageStatus.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts",
+   "src/lib/realtimeTopic.ts"
   ],
   "src/hooks/team-chat/useTeamTyping.ts": [
    "src/integrations/supabase/client.ts",
@@ -10389,7 +11210,10 @@
   ],
   "src/hooks/team-chat/useTeamUnreadTotal.ts": [
    "src/hooks/auth/useAuth.tsx",
-   "src/hooks/team-chat/teamChatTypes.ts"
+   "src/hooks/realtime/useSupabaseRealtime.ts",
+   "src/hooks/team-chat/queryKeys.ts",
+   "src/hooks/team-chat/teamChatTypes.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/ui/index.ts": [
    "src/hooks/ui/use-mobile.tsx",
@@ -10516,6 +11340,16 @@
   "src/hooks/voice/voiceActionPlan.ts": [
    "src/hooks/voice/types.ts"
   ],
+  "src/integrations/promo-tarefas/index.ts": [
+   "src/components/layout/PageHeader.tsx",
+   "src/hooks/auth/useAuth.tsx",
+   "src/hooks/crm/useContactsSearch.ts",
+   "src/hooks/system/useNavigationHistory.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts",
+   "src/lib/openContactChat.ts",
+   "src/services/contact.service.ts"
+  ],
   "src/integrations/supabase/client.ts": [
    "src/config/supabase.ts",
    "src/integrations/supabase/types.ts"
@@ -10612,6 +11446,13 @@
   "src/lib/crmIntegration.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/lib/deepLinkContato.ts": [
+   "src/hooks/crm/contactsAggregates.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts",
+   "src/lib/queryClient.ts",
+   "src/lib/whatsapp/sendConnection.ts"
+  ],
   "src/lib/deployment-update.ts": [
    "src/lib/logger.ts",
    "src/lib/reload-blockers.ts"
@@ -10661,6 +11502,7 @@
    "src/lib/logger.ts"
   ],
   "src/lib/journey/mappers.ts": [
+   "src/lib/calls/callStatus.ts",
    "src/lib/calls/duration.ts",
    "src/lib/journey/model.ts",
    "src/lib/journey/rawRows.ts",
@@ -10668,12 +11510,14 @@
    "src/utils/whatsappFileTypes.ts"
   ],
   "src/lib/journey/model.ts": [
+   "src/hooks/crm/useContactNotes.ts",
    "src/lib/localDay.ts"
   ],
   "src/lib/journey/periodRange.ts": [
    "src/lib/localDay.ts"
   ],
   "src/lib/journey/stats.ts": [
+   "src/lib/calls/callStatus.ts",
    "src/lib/localDay.ts"
   ],
   "src/lib/lazyToast.ts": [
@@ -10688,6 +11532,9 @@
   "src/lib/loginAttempts.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/lib/managerialPeriods.ts": [
+   "src/lib/localDay.ts"
   ],
   "src/lib/mapboxCostGuard.ts": [
    "src/integrations/supabase/client.ts",
@@ -10715,7 +11562,8 @@
    "src/lib/crossTabDrainLock.ts"
   ],
   "src/lib/openContactChat.ts": [
-   "src/hooks/system/useNavigationHistory.ts"
+   "src/hooks/system/useNavigationHistory.ts",
+   "src/lib/rascunhoExterno.ts"
   ],
   "src/lib/pdfThumbnail.ts": [
    "src/lib/logger.ts"
@@ -10735,6 +11583,9 @@
   ],
   "src/lib/safeStorage.ts": [
    "src/lib/logger.ts"
+  ],
+  "src/lib/scheduledReportSchedule.ts": [
+   "src/lib/localDay.ts"
   ],
   "src/lib/securityAlerts.ts": [
    "src/integrations/supabase/client.ts"
@@ -10811,7 +11662,14 @@
    "src/components/ui/tabs.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts",
+   "src/pages/admin-telemetria/AiJobsPanel.tsx",
+   "src/pages/admin-telemetria/AudioRepairPanel.tsx",
    "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
+   "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
+   "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
+   "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx",
+   "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
+   "src/pages/admin-telemetria/SystemHealthPanel.tsx",
    "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
    "src/pages/admin-telemetria/TelemetryTable.tsx",
    "src/pages/admin-telemetria/TelemetryTopOffenders.tsx",
@@ -10862,6 +11720,7 @@
   ],
   "src/pages/Index.tsx": [
    "src/components/alerts/EvolutionDisconnectBanner.tsx",
+   "src/components/evolution/EvolutionFlavorSync.tsx",
    "src/components/keyboard/GlobalKeyboardProvider.tsx",
    "src/components/layout/AppShell.tsx",
    "src/components/notifications/GoalNotificationProvider.tsx",
@@ -10876,6 +11735,7 @@
    "src/hooks/communication/useTranscriptionNotifications.ts",
    "src/hooks/inbox/useInboxUnreadTotal.ts",
    "src/hooks/integrations/useGmailOAuth.ts",
+   "src/hooks/system/useDeepLinkTelefone.ts",
    "src/hooks/system/useNavigationHistory.ts",
    "src/hooks/ui/useKeyboardNavigation.ts",
    "src/hooks/ui/useOnboarding.ts",
@@ -10936,6 +11796,7 @@
    "src/components/layout/Sidebar.tsx",
    "src/components/sla/SLAAlertHistoryPanel.tsx",
    "src/components/sla/SLAAlertPreferencesCard.tsx",
+   "src/components/sla/SLAEscalationPanel.tsx",
    "src/components/sla/SLAHistoryDashboard.tsx"
   ],
   "src/pages/SSOCallback.tsx": [
@@ -10972,6 +11833,16 @@
    "src/pages/lazyViews.ts",
    "src/services/navigation.service.ts"
   ],
+  "src/pages/admin-telemetria/AiJobsPanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/admin/useFilaIa.ts"
+  ],
+  "src/pages/admin-telemetria/AudioRepairPanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/admin/useReparoAudios.ts"
+  ],
   "src/pages/admin-telemetria/ClientErrorsPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -10981,6 +11852,40 @@
    "src/lib/utils.ts",
    "src/pages/admin-telemetria/telemetryTypes.ts",
    "src/pages/admin-telemetria/telemetryUtils.tsx"
+  ],
+  "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/admin/useCrmOutboxCadastroPendente.ts",
+   "src/pages/admin-telemetria/telemetryUtils.tsx"
+  ],
+  "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/admin/useCrmSyncHealth.ts",
+   "src/lib/formatDuration.ts",
+   "src/pages/admin-telemetria/telemetryUtils.tsx"
+  ],
+  "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/admin/useExternalEcosystem.ts",
+   "src/pages/admin-telemetria/telemetryUtils.tsx"
+  ],
+  "src/pages/admin-telemetria/OperationsMetricsPanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/admin/useMetricasOperacao.ts",
+   "src/lib/formatDuration.ts"
+  ],
+  "src/pages/admin-telemetria/SystemHealthPanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/admin/useSaudeSistema.ts"
   ],
   "src/pages/admin-telemetria/TelemetryStatsCards.tsx": [
    "src/components/ui/card.tsx"
@@ -11107,6 +12012,7 @@
    "src/components/nps/NPSDashboard.tsx",
    "src/components/omnichannel/OmnichannelInbox.tsx",
    "src/components/omnichannel/OmnichannelManager.tsx",
+   "src/components/operacao/OperacaoView.tsx",
    "src/components/performance/PerformanceMonitor.tsx",
    "src/components/queues/QueuesView.tsx",
    "src/components/queues/SLADashboard.tsx",
@@ -11118,11 +12024,11 @@
    "src/components/settings/ThemeCustomizer.tsx",
    "src/components/talkx/TalkXView.tsx",
    "src/components/talkx/__dev__/TalkXKit.tsx",
-   "src/components/tasks/TasksModule.tsx",
    "src/components/team-chat/TeamChatView.tsx",
    "src/components/transcriptions/TranscriptionsHistoryView.tsx",
    "src/components/wallet/ClientWalletView.tsx",
    "src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx",
+   "src/integrations/promo-tarefas/index.ts",
    "src/lib/lazyWithRetry.ts",
    "src/pages/AdminTelemetriaPage.tsx",
    "src/pages/admin/CopilotRetentionPage.tsx"
@@ -11226,7 +12132,11 @@
   "src/services/contact.service.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/deepLinkZapp.ts",
    "src/lib/fetchAllRows.ts"
+  ],
+  "src/services/contactTrash.service.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/services/crm/external-crm.service.ts": [
    "src/lib/crmIntegration.ts",
@@ -11252,7 +12162,8 @@
   ],
   "src/services/inbox.service.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/fetchAllRows.ts"
+   "src/lib/fetchAllRows.ts",
+   "src/lib/tag-colors.ts"
   ],
   "src/services/index.ts": [
    "src/services/auth.service.ts",
@@ -11333,6 +12244,8 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/_shared/ai-audio-input.ts": [
+   "supabase/functions/_shared/ai-attachment-guard.ts",
+   "supabase/functions/_shared/ai-audio-metadata.ts",
    "supabase/functions/_shared/ssrf.ts"
   ],
   "supabase/functions/_shared/ai-auth.ts": [
@@ -11347,12 +12260,17 @@
   "supabase/functions/_shared/ai-circuit.ts": [
    "supabase/functions/_shared/ai-guards.ts"
   ],
+  "supabase/functions/_shared/ai-contexto-contato.ts": [
+   "supabase/functions/_shared/redact-pii.ts"
+  ],
   "supabase/functions/_shared/ai-conversation-pipeline.ts": [
    "supabase/functions/_shared/ai-generate.ts",
    "supabase/functions/_shared/ai-json.ts",
    "supabase/functions/_shared/ai-response-contracts.ts",
    "supabase/functions/_shared/ai-routing.ts",
    "supabase/functions/_shared/ai-values.ts",
+   "supabase/functions/_shared/conteudo-para-ia.ts",
+   "supabase/functions/_shared/redact-pii.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -11367,19 +12285,23 @@
    "supabase/functions/_shared/ai-provider-egress.ts",
    "supabase/functions/_shared/ai-providers.ts",
    "supabase/functions/_shared/ai-routing.ts",
-   "supabase/functions/_shared/ai-usage.ts"
+   "supabase/functions/_shared/ai-usage.ts",
+   "supabase/functions/_shared/redact-pii.ts"
   ],
   "supabase/functions/_shared/ai-guards.ts": [
    "supabase/functions/_shared/ai-feature-flags.ts",
+   "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/_shared/ai-image-input.ts": [
+   "supabase/functions/_shared/ai-attachment-guard.ts",
    "supabase/functions/_shared/ssrf.ts"
   ],
   "supabase/functions/_shared/ai-provider-egress.ts": [
    "supabase/functions/_shared/ssrf.ts"
   ],
   "supabase/functions/_shared/ai-providers.ts": [
+   "supabase/functions/_shared/ai-provider-egress.ts",
    "supabase/functions/_shared/ai-routing.ts",
    "supabase/functions/_shared/secure-random.ts"
   ],
@@ -11389,6 +12311,9 @@
   "supabase/functions/_shared/ai-usage.ts": [
    "supabase/functions/_shared/ai-capabilities.ts",
    "supabase/functions/_shared/hmac-validation.ts"
+  ],
+  "supabase/functions/_shared/ai-verificador-promessas.ts": [
+   "supabase/functions/_shared/ai-contexto-contato.ts"
   ],
   "supabase/functions/_shared/connection-audit.ts": [
    "supabase/functions/_shared/validation.ts"
@@ -11437,7 +12362,8 @@
    "supabase/functions/_shared/evolution-helpers.ts",
    "supabase/functions/_shared/evolution-types.ts",
    "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
-   "supabase/functions/_shared/notification-events.ts"
+   "supabase/functions/_shared/notification-events.ts",
+   "supabase/functions/_shared/qr-attempts.ts"
   ],
   "supabase/functions/_shared/evolution-webhook-messages.ts": [
    "supabase/functions/_shared/ai-feature-flags.ts",
@@ -11512,6 +12438,40 @@
    "supabase/functions/_shared/hmac-validation.ts",
    "supabase/functions/_shared/validation.ts"
   ],
+  "supabase/functions/_shared/pode-fechar.ts": [
+   "supabase/functions/_shared/promo-tarefas/contrato.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/api.ts": [
+   "supabase/functions/_shared/promo-tarefas/banco.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts": [
+   "supabase/functions/_shared/promo-tarefas/banco.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": [
+   "supabase/functions/_shared/promo-tarefas/contrato.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/contrato.ts": [
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/envelope.ts": [
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/contrato.ts",
+   "supabase/functions/_shared/promo-tarefas/envelope.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/http.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/inbox.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/banco.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
   "supabase/functions/_shared/providers/evolution/index.ts": [
    "supabase/functions/_shared/messaging/evolution-go.ts",
    "supabase/functions/_shared/providers/types.ts"
@@ -11537,6 +12497,9 @@
   "supabase/functions/_shared/providers/types.ts": [
    "supabase/functions/_shared/messaging/evolution-go.ts"
   ],
+  "supabase/functions/_shared/qr-attempts.ts": [
+   "supabase/functions/_shared/validation.ts"
+  ],
   "supabase/functions/_shared/request-policy.ts": [
    "supabase/functions/_shared/rate-limit-log.ts",
    "supabase/functions/_shared/validation.ts"
@@ -11551,6 +12514,7 @@
   "supabase/functions/_shared/validation.ts": [
    "supabase/functions/_shared/cors-origins.ts",
    "supabase/functions/_shared/rate-limit-log.ts",
+   "supabase/functions/_shared/redact-pii.ts",
    "supabase/functions/_shared/request-policy.ts"
   ],
   "supabase/functions/_shared/webhook-dead-letter.ts": [
@@ -11563,6 +12527,7 @@
    "supabase/functions/_shared/ai-generate.ts",
    "supabase/functions/_shared/ai-guards.ts",
    "supabase/functions/_shared/ai-json.ts",
+   "supabase/functions/_shared/ai-queue-policy.ts",
    "supabase/functions/_shared/ai-response-contracts.ts",
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/ai-values.ts",
@@ -11622,6 +12587,7 @@
    "supabase/functions/_shared/ai-generate.ts",
    "supabase/functions/_shared/ai-guards.ts",
    "supabase/functions/_shared/ai-usage.ts",
+   "supabase/functions/_shared/preservar-numeros.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -11636,6 +12602,7 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/ai-kb-ingest/index.ts": [
+   "supabase/functions/_shared/ai-attachment-guard.ts",
    "supabase/functions/_shared/ai-kb-ingest.ts",
    "supabase/functions/_shared/edge-boot.ts",
    "supabase/functions/_shared/validation.ts"
@@ -11703,20 +12670,24 @@
    "supabase/functions/_shared/ai-providers.ts",
    "supabase/functions/_shared/ai-routing.ts",
    "supabase/functions/_shared/ai-usage.ts",
+   "supabase/functions/_shared/redact-pii.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/ai-suggest-reply/index.ts": [
+   "supabase/functions/_shared/ai-contexto-contato.ts",
    "supabase/functions/_shared/ai-generate.ts",
    "supabase/functions/_shared/ai-guards.ts",
    "supabase/functions/_shared/ai-response-contracts.ts",
    "supabase/functions/_shared/ai-usage.ts",
+   "supabase/functions/_shared/ai-verificador-promessas.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/ai-transcribe-audio/index.ts": [
    "supabase/functions/_shared/ai-audio-authz.ts",
    "supabase/functions/_shared/ai-auth.ts",
+   "supabase/functions/_shared/ai-response-contracts.ts",
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/messaging/media.ts",
    "supabase/functions/_shared/schemas.ts",
@@ -11767,6 +12738,7 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/chatbot-l1/index.ts": [
+   "supabase/functions/_shared/ai-citations.ts",
    "supabase/functions/_shared/ai-generate.ts",
    "supabase/functions/_shared/ai-guards.ts",
    "supabase/functions/_shared/ai-json.ts",
@@ -11804,6 +12776,10 @@
    "supabase/functions/_shared/hmac-validation.ts",
    "supabase/functions/_shared/validation.ts"
   ],
+  "supabase/functions/cliente-respondeu-despachar/index.ts": [
+   "supabase/functions/_shared/cron-secret-auth.ts",
+   "supabase/functions/_shared/validation.ts"
+  ],
   "supabase/functions/connection-health-check/index.ts": [
    "supabase/functions/_shared/cron-secret-auth.ts",
    "supabase/functions/_shared/edge-boot.ts",
@@ -11825,6 +12801,14 @@
   "supabase/functions/crm-integration/index.ts": [
    "supabase/functions/_shared/ai-vocabulary.ts",
    "supabase/functions/_shared/crm-integration-contract.ts",
+   "supabase/functions/_shared/validation.ts"
+  ],
+  "supabase/functions/csat-dispatch/index.ts": [
+   "supabase/functions/_shared/cron-secret-auth.ts",
+   "supabase/functions/_shared/edge-boot.ts",
+   "supabase/functions/_shared/evolution-instance-token.ts",
+   "supabase/functions/_shared/evolution-send.ts",
+   "supabase/functions/_shared/instance_pause.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/csp-report/index.ts": [
@@ -11893,6 +12877,14 @@
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/_shared/webhook-signature.ts"
   ],
+  "supabase/functions/eventos-despachante/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/eventos.ts"
+  ],
+  "supabase/functions/eventos-inbox/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/envelope.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts"
+  ],
   "supabase/functions/evolution-api/index.ts": [
    "supabase/functions/_shared/connection-audit.ts",
    "supabase/functions/_shared/cron-secret-auth.ts",
@@ -11904,6 +12896,7 @@
    "supabase/functions/_shared/evolution-sync-actions.ts",
    "supabase/functions/_shared/instance-pause-actions.ts",
    "supabase/functions/_shared/instance_pause.ts",
+   "supabase/functions/_shared/qr-attempts.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -11921,6 +12914,7 @@
    "supabase/functions/_shared/evolution-webhook-handlers.ts",
    "supabase/functions/_shared/evolution-webhook-messages.ts",
    "supabase/functions/_shared/hmac-validation.ts",
+   "supabase/functions/_shared/qr-attempts.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -11929,6 +12923,13 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/external-db-proxy/index.ts": [
+   "supabase/functions/_shared/validation.ts"
+  ],
+  "supabase/functions/external-send-message/index.ts": [
+   "supabase/functions/_shared/cron-secret-auth.ts",
+   "supabase/functions/_shared/evolution-instance-token.ts",
+   "supabase/functions/_shared/evolution-send.ts",
+   "supabase/functions/_shared/messaging/index.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/fetch-link-preview/index.ts": [
@@ -11974,6 +12975,11 @@
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validation.ts"
   ],
+  "supabase/functions/integration-messages/index.ts": [
+   "supabase/functions/_shared/evolution-instance-token.ts",
+   "supabase/functions/_shared/evolution-send.ts",
+   "supabase/functions/_shared/validation.ts"
+  ],
   "supabase/functions/invite-user/index.ts": [
    "supabase/functions/_shared/validation.ts"
   ],
@@ -12008,6 +13014,9 @@
    "supabase/functions/multiplix-audience/index.ts",
    "supabase/functions/multiplix-dispatch/index.ts"
   ],
+  "supabase/functions/multiplix-dispatch/actions/blocks-ensure.ts": [
+   "supabase/functions/multiplix-dispatch/index.ts"
+  ],
   "supabase/functions/multiplix-dispatch/actions/blocks.ts": [
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/multiplix-dispatch/index.ts"
@@ -12021,6 +13030,7 @@
   ],
   "supabase/functions/multiplix-dispatch/actions/lifecycle.ts": [
    "supabase/functions/_shared/validation.ts",
+   "supabase/functions/multiplix-dispatch/actions/blocks-ensure.ts",
    "supabase/functions/multiplix-dispatch/index.ts"
   ],
   "supabase/functions/multiplix-dispatch/actions/listing.ts": [
@@ -12032,6 +13042,7 @@
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/multiplix-audience/index.ts",
    "supabase/functions/multiplix-dispatch/actions/audience.ts",
+   "supabase/functions/multiplix-dispatch/actions/blocks-ensure.ts",
    "supabase/functions/multiplix-dispatch/actions/blocks.ts",
    "supabase/functions/multiplix-dispatch/actions/inspect.ts",
    "supabase/functions/multiplix-dispatch/actions/lifecycle.ts",
@@ -12109,6 +13120,10 @@
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/validation.ts"
   ],
+  "supabase/functions/talkx-data-jobs/index.ts": [
+   "supabase/functions/_shared/cron-secret-auth.ts",
+   "supabase/functions/_shared/validation.ts"
+  ],
   "supabase/functions/talkx-link/index.ts": [
    "supabase/functions/_shared/hmac-validation.ts",
    "supabase/functions/_shared/talkx-tracking-token.ts",
@@ -12144,6 +13159,7 @@
    "supabase/functions/_shared/instance_pause.ts",
    "supabase/functions/_shared/messaging/index.ts",
    "supabase/functions/_shared/talkx-delivery-connection.ts",
+   "supabase/functions/_shared/talkx-interactive-send.ts",
    "supabase/functions/_shared/talkx-resume-policy.ts",
    "supabase/functions/_shared/talkx-window.ts",
    "supabase/functions/_shared/validation.ts"
@@ -12152,9 +13168,20 @@
    "supabase/functions/_shared/hmac-validation.ts",
    "supabase/functions/_shared/validation.ts"
   ],
+  "supabase/functions/tarefas-api/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/api.ts",
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
+  ],
+  "supabase/functions/tarefas-inbox/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+   "supabase/functions/_shared/promo-tarefas/inbox.ts"
+  ],
   "supabase/functions/voice-agent/index.ts": [
    "supabase/functions/_shared/ai-auth.ts",
    "supabase/functions/_shared/ai-generate.ts",
+   "supabase/functions/_shared/ai-response-contracts.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/voice-changer/index.ts": [
@@ -12189,6 +13216,7 @@
    "supabase/functions/_shared/cron-secret-auth.ts",
    "supabase/functions/_shared/evolution-helpers.ts",
    "supabase/functions/_shared/hmac-validation.ts",
+   "supabase/functions/_shared/pode-fechar.ts",
    "supabase/functions/_shared/validation.ts"
   ]
  }
