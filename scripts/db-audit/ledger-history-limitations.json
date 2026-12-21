@@ -226,6 +226,60 @@
       "filename": "20261016115413_realtime_publication_agent_achievements.sql",
       "local_file_sha256": "26735d3f1222f8e67b1a55a42edf18c1ef17616f5edf7931ab3fe5c1d9de5904",
       "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261209053000",
+      "filename": "20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
+      "local_file_sha256": "bda85df6f4dd25ae3e0dabc668400de73b9bd8fa9314148099c9448ab2440e29",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261209073000",
+      "filename": "20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql",
+      "local_file_sha256": "68f9ebad1f2d7838448f8c7e0bef083d93bc9a36bca43918868a6f641715998a",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261209130000",
+      "filename": "20261209130000_l04_motor_de_fluxos_chatbot.sql",
+      "local_file_sha256": "86ea332b8b667526f5a6563c3eaec81412b8eb59559bfd59ff727cbc3bc8f1a4",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261209181000",
+      "filename": "20261209181000_bot_pausa_quando_humano_responde.sql",
+      "local_file_sha256": "c18ed59386efa56647ba094fff9fb9977441cc06534cb4cace1e69843f4f14df",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261210090000",
+      "filename": "20261210090000_r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor.sql",
+      "local_file_sha256": "115c1eb29c683dd0607831b900a5169a71955c33b584ec5c7a97a7bd08cec775",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261210120000",
+      "filename": "20261210120000_w41_inline_visibility_predicate_search_contacts.sql",
+      "local_file_sha256": "8fe180a054a760688257eff367e0434e324e6c97013b399a05d2f1899365deb9",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261212000100",
+      "filename": "20261212000100_tc005_membros_e_convites_por_rpc.sql",
+      "local_file_sha256": "fa871abf58faa976096cdc2cce4772917436ca8f3c9269950e8a9005d8b67c4a",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261212070000",
+      "filename": "20261212070000_filaper_dispensa_alerta_de_fila.sql",
+      "local_file_sha256": "4ca5891c775f6e0d9cb51e23fa876225eb2552c960bfa4f53149edbe38db8dd6",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261212100000",
+      "filename": "20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql",
+      "local_file_sha256": "6370cc72172e4867071e86b89798882fde0021032a059c8bd529471e58c44883",
+      "evidence_class": "name-and-file-pinned"
     }
   ]
 }
