@@ -127,6 +127,24 @@
       "reason": "Trava a copia versionada do promo-tarefas (RB-007/DD-88): confere o lock e o hash dos arquivos do vendor. Roda no CI/CD Pipeline; o dispatcher nao executa esta operacao."
     },
     {
+      "id": "db-audit-roles-idempotente",
+      "kind": "test",
+      "files": [
+        "scripts/ci/db-audit-roles-idempotente.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/db-audit-roles-idempotente.unit.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "PR",
+        "pushmain"
+      ],
+      "reason": "Trava (17e514f15) a regra de que todo contrato db-audit cria os roles de fixture de forma idempotente (CREATE ROLE anon/authenticated/service_role sob EXCEPTION duplicate_object). Roda no CI/CD Pipeline junto de scripts/ci/*.unit.mjs."
+    },
+    {
       "id": "multiplix-fila-legado",
       "kind": "legacy",
       "files": [
