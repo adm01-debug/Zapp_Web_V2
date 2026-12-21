@@ -1,17 +1,17 @@
 # Graph Report - Zapp_Web_V2  (2026-12-21)
 
 ## Corpus Check
-- 14668 files · ~17,897,516 words
+- 14669 files · ~17,897,729 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 102 file(s) not represented in the graph (top: .tsv 40, .csv 13, .css 12)
 
 ## Summary
-- 104875 nodes · 179870 edges · 9307 communities (5634 shown, 3673 thin omitted)
+- 104876 nodes · 179870 edges · 9308 communities (5634 shown, 3674 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 12383 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bd682c49`
+- Built from commit: `fe6b5c49`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -7367,7 +7367,7 @@
 ## Import Cycles
 - 5-file cycle: `src/hooks/auth/useAuth.tsx -> src/hooks/system/useOfflineCache.ts -> src/hooks/chat/useRealtimeMessages.ts -> src/hooks/realtime/useRealtimeNotifications.ts -> src/hooks/system/useNotificationSettings.ts -> src/hooks/auth/useAuth.tsx`
 
-## Communities (9307 total, 3673 thin omitted)
+## Communities (9308 total, 3674 thin omitted)
 
 ### Community 0 - "Communities (9181 total, 3607 thin omitted)"
 Cohesion: 0.00
@@ -29922,8 +29922,8 @@ Nodes (3): public.tarefa_motivos_cancelamento, tarefa_motivos_cancelamento_quadr
 
 ## Knowledge Gaps
 - **46231 isolated node(s):** `session-start.sh script`, `PATH`, `target`, `module`, `moduleResolution` (+46226 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 62603 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **3673 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 62604 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **3674 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_

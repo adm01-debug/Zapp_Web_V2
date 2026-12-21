@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bd682c49bade343a7a73cb7e279ce0b3d308a58a",
+  "commit": "fe6b5c49fd4050cada52fc1e7cbce99eaef77981",
   "branch": "main",
-  "data_commit": "2026-12-21T14:46:04Z",
+  "data_commit": "2026-12-21T13:05:20-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "fe6b5c49",
+    "data": "2026-12-21",
+    "assunto": "fix(talkx): religa o job de recalculo do RFM (X040) que ficou desligado (#4321)"
+   },
    {
     "sha": "bd682c49",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "ea6870e8",
     "data": "2026-12-20",
     "assunto": "fix(tipos): fecha o TS2589 nos 6 casos de tipo inline do rpc (#4289)"
-   },
-   {
-    "sha": "1e1adc12",
-    "data": "2026-12-20",
-    "assunto": "fix(tipos): tira a instanciacao generica de rpc em 18 hooks e services (#4288)"
    }
   ],
-  "arquivos_mudados_7d": 1004,
+  "arquivos_mudados_7d": 1005,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
@@ -309,12 +309,12 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 5
+    "commits": 4
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 15569,
+  "arquivos_total": 15570,
   "arquivos_codigo": 5711,
   "linhas_codigo": 1050823,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 620,
   "edge_functions": 103,
   "tabelas": 277,
-  "migrations": 1297,
+  "migrations": 1298,
   "cron_jobs": 56,
   "testes": 3149,
   "workflows": 26,
