@@ -18,6 +18,7 @@ vi.mock('@/hooks/integrations/useMultiplixSendConnections', () => ({
   useMultiplixSendConnections: () => ({ data: [], isLoading: false, isError: false }),
 }));
 vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
+vi.mock('@/components/multiplix/MultiplixVoicesPanel', () => ({ MultiplixVoicesPanel: () => null }));
 vi.mock('@tanstack/react-virtual', () => ({
   useVirtualizer: (options: { count: number; estimateSize: (i: number) => number }) => {
     const size = options.estimateSize(0);

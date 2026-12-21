@@ -47,6 +47,7 @@ vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({
 
 vi.mock('@/components/multiplix/MultiplixMonitor', () => ({ MultiplixMonitor: () => null }));
 vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
+vi.mock('@/components/multiplix/MultiplixVoicesPanel', () => ({ MultiplixVoicesPanel: () => null }));
 
 vi.mock('@tanstack/react-virtual', () => ({
   useVirtualizer: (o: { count: number; estimateSize: (i: number) => number }) => {

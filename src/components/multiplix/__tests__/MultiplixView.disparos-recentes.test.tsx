@@ -46,6 +46,7 @@ vi.mock('@/hooks/integrations/useMultiplixSendConnections', () => ({
   useMultiplixSendConnections: () => ({ data: [], isLoading: false, isError: false }),
 }));
 vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
+vi.mock('@/components/multiplix/MultiplixVoicesPanel', () => ({ MultiplixVoicesPanel: () => null }));
 
 vi.mock('@/hooks/integrations/useMultiplixDispatches', () => ({
   // Contrato atual: a lista entrega `{ rows, total }` (o total do servidor é o
