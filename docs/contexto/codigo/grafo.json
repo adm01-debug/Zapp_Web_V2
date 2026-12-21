@@ -1,135 +1,135 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2474,
- "arestas": 8531,
+ "nos": 2651,
+ "arestas": 9267,
  "hubs": [
   {
-   "arquivo": "src/lib/utils.ts",
-   "importado_por": 489
+   "arquivo": "src/integrations/supabase/client.ts",
+   "importado_por": 517
   },
   {
-   "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 447
+   "arquivo": "src/lib/utils.ts",
+   "importado_por": 497
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 424
-  },
-  {
-   "arquivo": "src/lib/logger.ts",
-   "importado_por": 232
+   "importado_por": 468
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 230
+   "importado_por": 259
+  },
+  {
+   "arquivo": "src/lib/logger.ts",
+   "importado_por": 251
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 207
+   "importado_por": 233
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 199
+   "importado_por": 194
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 179
+   "importado_por": 189
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
-   "importado_por": 131
-  },
-  {
-   "arquivo": "src/types/chat.ts",
-   "importado_por": 130
+   "importado_por": 139
   },
   {
    "arquivo": "src/hooks/auth/useAuth.tsx",
-   "importado_por": 122
+   "importado_por": 136
+  },
+  {
+   "arquivo": "src/types/chat.ts",
+   "importado_por": 134
+  },
+  {
+   "arquivo": "src/components/ui/select.tsx",
+   "importado_por": 125
   },
   {
    "arquivo": "src/components/ui/label.tsx",
    "importado_por": 121
   },
   {
-   "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 117
-  },
-  {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 104
+   "importado_por": 108
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 87
-  },
-  {
-   "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 75
-  },
-  {
-   "arquivo": "src/hooks/ui/use-toast.ts",
-   "importado_por": 73
-  },
-  {
-   "arquivo": "src/hooks/tasks/workItem.types.ts",
-   "importado_por": 66
+   "importado_por": 99
   },
   {
    "arquivo": "src/components/talkx/talkxShared.ts",
+   "importado_por": 81
+  },
+  {
+   "arquivo": "src/components/ui/scroll-area.tsx",
+   "importado_por": 77
+  },
+  {
+   "arquivo": "src/hooks/ui/use-toast.ts",
+   "importado_por": 77
+  },
+  {
+   "arquivo": "src/hooks/system/useUserRole.ts",
+   "importado_por": 65
+  },
+  {
+   "arquivo": "src/components/ui/alert-dialog.tsx",
+   "importado_por": 63
+  },
+  {
+   "arquivo": "src/components/ui/switch.tsx",
    "importado_por": 62
   },
   {
    "arquivo": "src/components/ui/avatar.tsx",
-   "importado_por": 59
-  },
-  {
-   "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 59
-  },
-  {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 58
+   "importado_por": 60
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
-   "importado_por": 56
+   "importado_por": 58
   },
   {
-   "arquivo": "src/hooks/integrations/useExternalCatalog.ts",
-   "importado_por": 50
+   "arquivo": "src/components/dashboard/overview/DashboardCard.tsx",
+   "importado_por": 57
+  },
+  {
+   "arquivo": "src/lib/localDay.ts",
+   "importado_por": 57
   },
   {
    "arquivo": "src/hooks/integrations/useTalkX.ts",
-   "importado_por": 50
+   "importado_por": 56
   },
   {
-   "arquivo": "src/hooks/system/useUserRole.ts",
-   "importado_por": 50
+   "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
+   "importado_por": 54
+  },
+  {
+   "arquivo": "src/hooks/integrations/useExternalCatalog.ts",
+   "importado_por": 51
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 49
-  },
-  {
-   "arquivo": "src/components/ui/popover.tsx",
-   "importado_por": 47
+   "importado_por": 48
   },
   {
    "arquivo": "src/hooks/chat/useContactMedia.ts",
    "importado_por": 47
   },
   {
-   "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
+   "arquivo": "src/lib/supabaseHelpers.ts",
    "importado_por": 47
   },
   {
-   "arquivo": "src/lib/localDay.ts",
-   "importado_por": 47
-  },
-  {
-   "arquivo": "src/components/dashboard/overview/DashboardCard.tsx",
+   "arquivo": "src/components/ui/tabs.tsx",
    "importado_por": 45
   },
   {
@@ -137,11 +137,7 @@
    "importado_por": 45
   },
   {
-   "arquivo": "src/components/ui/dropdown-menu.tsx",
-   "importado_por": 42
-  },
-  {
-   "arquivo": "src/components/ui/tabs.tsx",
+   "arquivo": "src/components/ui/popover.tsx",
    "importado_por": 42
   },
   {
@@ -150,6 +146,10 @@
   },
   {
    "arquivo": "supabase/functions/_shared/ai-usage.ts",
+   "importado_por": 40
+  },
+  {
+   "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 39
   },
   {
@@ -157,16 +157,16 @@
    "importado_por": 38
   },
   {
-   "arquivo": "src/lib/supabaseHelpers.ts",
+   "arquivo": "supabase/functions/_shared/ai-generate.ts",
    "importado_por": 38
   },
   {
    "arquivo": "supabase/functions/_shared/evolution-types.ts",
-   "importado_por": 37
+   "importado_por": 38
   }
  ],
  "ciclos": {
-  "total": 11,
+  "total": 13,
   "maiores": [
    {
     "tamanho": 8,
@@ -182,6 +182,18 @@
     ]
    },
    {
+    "tamanho": 7,
+    "arquivos": [
+     "supabase/functions/multiplix-dispatch/actions/audience.ts",
+     "supabase/functions/multiplix-dispatch/actions/blocks-ensure.ts",
+     "supabase/functions/multiplix-dispatch/actions/blocks.ts",
+     "supabase/functions/multiplix-dispatch/actions/inspect.ts",
+     "supabase/functions/multiplix-dispatch/actions/lifecycle.ts",
+     "supabase/functions/multiplix-dispatch/actions/listing.ts",
+     "supabase/functions/multiplix-dispatch/index.ts"
+    ]
+   },
+   {
     "tamanho": 6,
     "arquivos": [
      "src/components/inbox/InboxFilters.tsx",
@@ -193,22 +205,12 @@
     ]
    },
    {
-    "tamanho": 6,
+    "tamanho": 4,
     "arquivos": [
-     "supabase/functions/multiplix-dispatch/actions/audience.ts",
-     "supabase/functions/multiplix-dispatch/actions/blocks.ts",
-     "supabase/functions/multiplix-dispatch/actions/inspect.ts",
-     "supabase/functions/multiplix-dispatch/actions/lifecycle.ts",
-     "supabase/functions/multiplix-dispatch/actions/listing.ts",
-     "supabase/functions/multiplix-dispatch/index.ts"
-    ]
-   },
-   {
-    "tamanho": 3,
-    "arquivos": [
-     "src/components/notifications/ReminderNotification.tsx",
-     "src/hooks/system/useNotifications.ts",
-     "src/hooks/tasks/useWorkItemNotifications.ts"
+     "src/hooks/copilot/radarMockData.ts",
+     "src/hooks/copilot/useContinuousImprovement.ts",
+     "src/hooks/copilot/useConversionFunnelAnalysis.ts",
+     "src/hooks/copilot/useRolePlaySimulator.ts"
     ]
    },
    {
@@ -217,6 +219,14 @@
      "src/components/onboarding/OnboardingTour.tsx",
      "src/components/onboarding/TourOverlay.tsx",
      "src/components/onboarding/defaultTourSteps.ts"
+    ]
+   },
+   {
+    "tamanho": 3,
+    "arquivos": [
+     "src/components/talkx/TalkXCampaignWizard.tsx",
+     "src/components/talkx/TalkXWizardDelivery.tsx",
+     "src/components/talkx/useWizardAudienceSummary.ts"
     ]
    },
    {
@@ -236,8 +246,15 @@
    {
     "tamanho": 2,
     "arquivos": [
-     "src/components/talkx/TalkXCampaignWizard.tsx",
-     "src/components/talkx/TalkXWizardDelivery.tsx"
+     "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
+     "src/components/inbox/ai-tools/periodCutoff.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/components/notifications/ReminderNotification.tsx",
+     "src/hooks/system/useNotifications.ts"
     ]
    },
    {
@@ -456,59 +473,27 @@
   "src/components/copilot/index.ts",
   "src/components/dashboard/DraggableWidgetContainer.tsx",
   "src/components/dashboard/MetricComponents.tsx",
-  "src/components/dashboard/SatisfactionAgentRanking.tsx",
-  "src/components/dashboard/SentimentHelpers.tsx",
   "src/components/effects/ParallaxContainer.tsx",
   "src/components/effects/ScrollEffects.tsx",
-  "src/components/gamification/AchievementDetailDialog.tsx",
   "src/components/inbox/AIToolsPopover.tsx",
-  "src/components/inbox/AnalysisBadges.tsx",
-  "src/components/inbox/BusinessHoursBadge.tsx",
-  "src/components/inbox/KeyboardShortcutsHelp.tsx",
-  "src/components/inbox/LinkPreview.tsx",
-  "src/components/inbox/MessageContextActions.tsx",
   "src/components/inbox/MessagePreview.tsx",
-  "src/components/inbox/SentimentIndicator.tsx",
-  "src/components/inbox/TemplatesWithVariables.tsx",
-  "src/components/inbox/chat/ChatHeaderToolbar.tsx",
-  "src/components/inbox/chat/dialogKeys.ts",
   "src/components/inbox/chat/index.ts",
-  "src/components/inbox/copilot/BrindeMeter.tsx",
   "src/components/inbox/copilot/InsightCard.tsx",
-  "src/components/inbox/copilot/MissingQuestions.tsx",
-  "src/components/inbox/copilot/StageIndicator.tsx",
   "src/components/inbox/tabs/ContactStatsStrip.tsx",
-  "src/components/mfa/MFABackupCodes.tsx",
-  "src/components/payments/PaymentLinksView.tsx",
   "src/components/performance/index.ts",
   "src/components/performance/metricThresholds.ts",
-  "src/components/reports/ScheduledReportsManager.tsx",
   "src/components/settings/ConnectionAlertPreferences.tsx",
   "src/components/talkx/TalkXHelp.tsx",
-  "src/components/talkx/TalkXInteractiveEditor.tsx",
-  "src/components/talkx/TalkXMediaDropzone.tsx",
-  "src/components/talkx/talkxCampaignDraft.ts",
-  "src/components/tasks/list/taskRowCells.tsx",
-  "src/components/tasks/shared/TaskCheckbox.tsx",
-  "src/components/team-chat/EnterDepartmentByCode.tsx",
-  "src/components/team-chat/GroupManagementDialog.tsx",
-  "src/components/team-chat/ParticipantStatsGraph.tsx",
-  "src/components/team-chat/TeamChatA11y.tsx",
-  "src/components/team-chat/TransferConversationDialog.tsx",
   "src/components/ui/SkeletonList.tsx",
   "src/components/ui/empty-states.tsx",
   "src/components/ui/form.tsx",
   "src/components/ui/use-toast.ts",
-  "src/data/copilot/winning-plays.ts",
-  "src/hooks/admin/useSupervisorQueue.ts",
   "src/hooks/analytics/index.ts",
   "src/hooks/analytics/usePerformanceOptimizations.ts",
   "src/hooks/analytics/useSentimentTrend.ts",
   "src/hooks/auth/index.ts",
   "src/hooks/business/index.ts",
   "src/hooks/chat/index.ts",
-  "src/hooks/chat/journey/useJourneyActors.ts",
-  "src/hooks/chat/useAutomationSuggestions.ts",
   "src/hooks/chat/useConversationHistoryTimeline.ts",
   "src/hooks/chat/useMessageStatus.ts",
   "src/hooks/communication/index.ts",
@@ -520,7 +505,7 @@
   "src/hooks/groups/index.ts",
   "src/hooks/inbox/index.ts",
   "src/hooks/integrations/index.ts",
-  "src/hooks/integrations/useTalkXCampaignList.ts",
+  "src/hooks/integrations/useMultiplixDraftAutosave.ts",
   "src/hooks/performance/index.ts",
   "src/hooks/reactions/index.ts",
   "src/hooks/realtime/index.ts",
@@ -529,14 +514,8 @@
   "src/hooks/sla/index.ts",
   "src/hooks/sticker-picker/index.ts",
   "src/hooks/system/index.ts",
-  "src/hooks/tasks/useMyTasks.ts",
-  "src/hooks/tasks/useWorkItemDraft.ts",
-  "src/hooks/tasks/workItemBoardGroups.ts",
   "src/hooks/team-chat/index.ts",
-  "src/hooks/team-chat/useTeamFiles.ts",
-  "src/hooks/team-chat/useTeamMessageSearch.ts",
   "src/hooks/team-chat/useTeamPresence.ts",
-  "src/hooks/team-chat/useTeamTyping.ts",
   "src/hooks/ui/index.ts",
   "src/hooks/ui/usePrefetchOnHover.ts",
   "src/hooks/voice/index.ts",
@@ -546,7 +525,6 @@
   "src/lib/calls/MediaTransport.ts",
   "src/lib/calls/WhatsAppCallEngine.ts",
   "src/lib/chartColors.ts",
-  "src/lib/engagementScore.ts",
   "src/lib/mentionText.ts",
   "src/lib/runGuard.ts",
   "src/lib/zappSchemas.ts",
@@ -558,43 +536,48 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "lib",
-   "depende_de": 12,
-   "importado_por": 106
+   "depende_de": 13,
+   "importado_por": 108
   },
   {
    "modulo": "components/ui",
-   "depende_de": 7,
-   "importado_por": 68
+   "depende_de": 8,
+   "importado_por": 67
   },
   {
    "modulo": "integrations/supabase",
    "depende_de": 1,
-   "importado_por": 68
+   "importado_por": 72
   },
   {
    "modulo": "pages",
-   "depende_de": 65,
+   "depende_de": 67,
    "importado_por": 3
   },
   {
    "modulo": "components/inbox",
-   "depende_de": 48,
+   "depende_de": 49,
    "importado_por": 14
   },
   {
    "modulo": "hooks/system",
    "depende_de": 13,
-   "importado_por": 43
+   "importado_por": 47
   },
   {
    "modulo": "hooks/integrations",
-   "depende_de": 22,
-   "importado_por": 27
+   "depende_de": 23,
+   "importado_por": 30
   },
   {
    "modulo": "hooks/ui",
    "depende_de": 10,
    "importado_por": 33
+  },
+  {
+   "modulo": "hooks/auth",
+   "depende_de": 6,
+   "importado_por": 34
   },
   {
    "modulo": "hooks/chat",
@@ -603,33 +586,28 @@
   },
   {
    "modulo": "components/layout",
-   "depende_de": 18,
-   "importado_por": 19
-  },
-  {
-   "modulo": "hooks/auth",
-   "depende_de": 6,
-   "importado_por": 30
+   "depende_de": 19,
+   "importado_por": 18
   },
   {
    "modulo": "services",
    "depende_de": 8,
-   "importado_por": 27
-  },
-  {
-   "modulo": "components/dashboard",
-   "depende_de": 19,
-   "importado_por": 12
+   "importado_por": 28
   },
   {
    "modulo": "components/settings",
-   "depende_de": 22,
-   "importado_por": 6
+   "depende_de": 27,
+   "importado_por": 7
+  },
+  {
+   "modulo": "components/dashboard",
+   "depende_de": 20,
+   "importado_por": 12
   },
   {
    "modulo": "hooks/crm",
    "depende_de": 10,
-   "importado_por": 18
+   "importado_por": 22
   },
   {
    "modulo": "hooks/inbox",
@@ -639,12 +617,7 @@
   {
    "modulo": "hooks/realtime",
    "depende_de": 10,
-   "importado_por": 15
-  },
-  {
-   "modulo": "components/catalog",
-   "depende_de": 12,
-   "importado_por": 12
+   "importado_por": 16
   },
   {
    "modulo": "hooks/communication",
@@ -652,8 +625,13 @@
    "importado_por": 12
   },
   {
-   "modulo": "components/contacts",
-   "depende_de": 17,
+   "modulo": "components/catalog",
+   "depende_de": 13,
+   "importado_por": 10
+  },
+  {
+   "modulo": "components/admin",
+   "depende_de": 18,
    "importado_por": 4
   }
  ],
