@@ -736,3 +736,56 @@ placeholder que já existe (`supabase/functions/_shared/messaging/personalize.ts
   são segredos, não se leem daqui. Sem o primeiro, o destinatário com
   placeholder de link vira `skipped` com `missing_variable`
   (`talkx-send/index.ts:864`), isto é, a mensagem não sai.
+
+## A fila de merge morreu por volume, não por rede — e a #4247 não cobre isso
+
+**Medido em 21/12/2026, 16:50.** Os ticks das 16:05 (run 50841627130) e das 16:15
+(run 50843655023) falharam os dois no passo `🚦 Escolher a proxima PR da fila`,
+com a mesma linha:
+
+```
+Error: Command failed: gh pr list --repo adm01-debug/Zapp_Web_V2 --state open
+  --base main --limit 300
+  --json number,isDraft,isCrossRepository,baseRefName,headRefOid,autoMergeRequest,mergeStateStatus,statusCheckRollup
+unexpected end of JSON input
+    at execComRetry (scripts/ci/fila-merge.mjs:35:14)
+    at decisaoAtual (scripts/ci/fila-merge.mjs:164:16)
+```
+
+### Por que retry não resolve
+
+`unexpected end of JSON input` **já está** na regex de `execComRetry`
+(`fila-merge.mjs:31-39`). Ou seja: as três tentativas (esperas de 5 s, 10 s e
+20 s) foram gastas e as três falharam. Isso descarta rede intermitente.
+
+A causa é volume. São **136 PRs abertas** agora, e `statusCheckRollup` traz os
+check-runs de cada uma delas; a consulta GraphQL por trás do `gh pr list`
+devolve resposta truncada de forma determinística. Esperar e repetir não muda o
+tamanho do payload, então o próximo tick falha igual — e falhou: dois seguidos.
+
+### Consequência medida
+
+Com a fila parada desde ~16:05, **todas as 10 PRs minhas que dependem dela
+estão `behind`** e nenhuma mergeia, porque `strict=true` exige a branch
+atualizada e é a fila quem atualiza: #4313, #4316, #4318, #4322, #4323, #4329,
+#4331, #4332, #4334 e #4335.
+
+### O deadlock
+
+A **#4247** ("retenta também 500, 502 e 503, não só 504") é a PR que mexe neste
+arquivo, e por isso eu não toco nele. Mas ela **não conserta este caso**: o
+escopo dela é ampliar a regex de retry, e este erro já casa com a regex. Além
+disso ela própria está `behind` — ou seja, está presa pela fila que ela
+conserta.
+
+### O que conserta de verdade
+
+Tirar `statusCheckRollup` do `gh pr list` de `decisaoAtual` (`:164`) e buscar o
+rollup só da PR candidata, depois de escolhida pela ordem FIFO — hoje ele é
+pedido para as 136 de uma vez e usado para uma. Alternativa, se o rollup for
+mesmo necessário para todas: paginar com `--limit 50` em páginas, em vez de
+`--limit 300` numa tirada.
+
+Nenhuma das duas cabe em mim enquanto a #4247 estiver aberta no mesmo arquivo.
+Isto aqui é o registro para o dono decidir: fechar ou mergear a #4247 libera o
+arquivo, e aí o fix cabe numa PR de três linhas.
