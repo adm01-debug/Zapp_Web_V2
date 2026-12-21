@@ -24,8 +24,8 @@ partir do código e falha quando:
 | A | 73 |
 | B | 3 |
 | C | 8 |
-| D | 1 |
-| E | 20 |
+| D | 0 |
+| E | 21 |
 | **total** | **105** |
 
 ## Tabela
@@ -136,9 +136,9 @@ partir do código e falha quando:
 | `webauthn` | A | `src/hooks/auth/useWebAuthn.ts:51` · `src/hooks/auth/useWebAuthn.ts:83` · `src/hooks/auth/useWebAuthn.ts:106` · `src/hooks/auth/useWebAuthn.ts:136` |
 | `webhook-diagnostic` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:95` |
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
-| `whatsapp-webhook` | D | `supabase/config.toml:11` |
+| `whatsapp-webhook` | E | — sem chamador no repositório — |
 
-## Órfãs (20) — GATE B
+## Órfãs (21) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -167,3 +167,4 @@ mantém a lista honesta.
 - `public-api`
 - `sync-call-records`
 - `zapp-notify`
+- `whatsapp-webhook`
