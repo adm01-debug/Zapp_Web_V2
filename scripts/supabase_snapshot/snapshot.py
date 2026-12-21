@@ -216,6 +216,15 @@ def md_cell(value: Any) -> str:
     return str(value).replace("\r", "").replace("\n", " ").replace("|", "\\|")
 
 
+AVISO_CRON_RESTRITO = (
+    "> **Leitura restrita — esta lista NÃO é a verdade.** `cron.job` tem RLS com\n"
+    "> `(username = CURRENT_USER)` e o usuário desta coleta não é dono dos jobs, então o\n"
+    "> banco devolveu zero linhas sem erro. `pg_read_all_data` não contorna RLS. Pode haver\n"
+    "> dezenas de jobs ativos. Para listar de verdade, colete como `postgres` (ou com\n"
+    "> `BYPASSRLS`), ou consulte `cron.job` pelo MCP oficial.\n"
+)
+
+
 def md_table(headers: list[str], rows: list[list[Any]]) -> str:
     if not rows:
         return "_nenhum_\n"
@@ -655,12 +664,29 @@ def get_realtime(conn):
     return {"publications": pubs, "tables": tables}
 
 
+# `cron.job` e `cron.job_run_details` tem RLS com `(username = CURRENT_USER)`: um papel
+# que nao e dono dos jobs le ZERO linhas, sem erro. `pg_read_all_data` NAO contorna RLS
+# (so BYPASSRLS ou superuser contornam), entao o snapshot_reader do README ve vazio
+# enquanto o banco tem dezenas de jobs. Sem esta deteccao, cron.md escrevia "_nenhum_"
+# e o mapa de chamadores afirmava que nenhum cron chama nenhuma funcao.
+def cron_leitura_restrita(conn) -> bool:
+    return bool(q(conn, """
+        SELECT 1
+          FROM pg_class c
+          JOIN pg_namespace n ON n.oid = c.relnamespace
+         WHERE n.nspname = 'cron' AND c.relname = 'job' AND c.relrowsecurity
+           AND NOT COALESCE((SELECT rolsuper OR rolbypassrls FROM pg_roles
+                              WHERE rolname = current_user), false)"""))
+
+
 @section("cron")
 def get_cron(conn):
     if not has_ext(conn, "pg_cron"):
         return {"installed": False, "jobs": []}
-    return {"installed": True, "jobs": q(conn, """
-        SELECT jobid, jobname, schedule, command, database, username, active FROM cron.job ORDER BY jobid""")}
+    jobs = q(conn, """
+        SELECT jobid, jobname, schedule, command, database, username, active FROM cron.job ORDER BY jobid""")
+    return {"installed": True, "jobs": jobs,
+            "leitura_restrita": (not jobs) and cron_leitura_restrita(conn)}
 
 
 @section("cron_runs", volatile=True)
@@ -1145,11 +1171,16 @@ def build_function_callers(db: dict) -> dict[str, str]:
     rx_name = {n: re.compile(r"(?<![A-Za-z0-9_])%s\s*\(" % re.escape(n)) for n in names}
     # Limpa cada definição uma vez, preservando DEFAULTs, antes de cruzá-la com os nomes procurados.
     function_sources = [(g, sql_without_routine_declarations(g["definition"])) for g in fns if g.get("definition")]
-    unavailable = {name for name in ("cron", "triggers", "views") if name in CARRIED or db.get(name) is None}
+    # Leitura restrita de cron.job (RLS) conta como indisponivel: dizer "coleta atual" com
+    # zero jobs faria o mapa afirmar que nenhum cron chama nenhuma funcao.
+    cron_restrito = bool((db.get("cron") or {}).get("leitura_restrita"))
+    unavailable = {name for name in ("cron", "triggers", "views")
+                   if name in CARRIED or db.get(name) is None or (name == "cron" and cron_restrito)}
     states = {"code": "coleta atual" if code_files is not None else "indisponível; referências anteriores quando disponíveis"}
     for name in ("cron", "triggers", "views"):
         states[name] = ("coleta anterior" if name in CARRIED else
-                        "indisponível; referências anteriores quando disponíveis" if db.get(name) is None else "coleta atual")
+                        "indisponível; referências anteriores quando disponíveis"
+                        if db.get(name) is None or (name == "cron" and cron_restrito) else "coleta atual")
     states["db"] = "coleta anterior; corpos SQL não atualizados" if "functions" in CARRIED else "coleta atual"
     for f in fns:
         n = f["name"]
@@ -1486,6 +1517,8 @@ def render_simple(db: dict, api_: dict, caller_sources: dict[str, str] | None = 
     cron = db.get("cron") or {}
     if not cron.get("installed"):
         write(OUT / "cron.md", "# Cron (pg_cron)\n\n_extensão pg_cron não instalada_\n")
+    elif cron.get("leitura_restrita"):
+        write(OUT / "cron.md", "# Cron (pg_cron)\n\n" + banner("cron") + AVISO_CRON_RESTRITO)
     else:
         write(OUT / "cron.md", "# Cron (pg_cron)\n\n" + banner("cron") + "Horários em UTC. Execuções recentes em `cron-runs.md`.\n\n" + md_table(
             ["id", "nome", "schedule", "ativo", "database", "usuário", "comando"],
@@ -1616,6 +1649,8 @@ def render_stats(stats: dict, api_stats: dict, db: dict) -> None:
     jobs = ((db.get("cron") or {}).get("jobs")) or []
     runs = group(stats.get("cron_runs"), lambda r: r["jobid"])
     md = ["# Cron — execuções recentes\n", f"Últimas {CRON_RUNS_PER_JOB} por job (7 dias). Definições em `cron.md`.\n"]
+    if not jobs and (db.get("cron") or {}).get("leitura_restrita"):
+        md.append("\n" + AVISO_CRON_RESTRITO)
     for j in jobs:
         md.append(f"\n## {j['jobid']} · {j['jobname'] or '(sem nome)'}\n")
         md.append(md_table(["início (UTC)", "status", "duração (s)", "mensagem"],
