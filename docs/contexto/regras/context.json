@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "501f794d40e203f86eb2425e554885918fcfc085",
+  "sha": "f08980ca58965153e2fc1b5cccf783c3a52821ad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-20 23:55 UTC",
-  "files_total": 15422,
-  "code_files": 8882,
-  "code_lines": 1354867
+  "generated_at": "2026-12-21 00:30 UTC",
+  "files_total": 15423,
+  "code_files": 8883,
+  "code_lines": 1354932
  },
  "version": "1.3.2",
- "facts_hash": "d91d4386f0e4bb64",
+ "facts_hash": "52f39ba59ae3bd6d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3204,
+   ".sql": 3205,
    ".tsx": 2734,
    ".ts": 2302,
    ".mjs": 515,
@@ -29452,76 +29452,6 @@
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
    },
    {
-    "name": "external_collaborators_admin_read",
-    "table": "external_collaborators",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_admin_or_supervisor(auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261214120000_external_send_message.sql"
-   },
-   {
-    "name": "external_groups_admin_read",
-    "table": "external_groups",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_admin_or_supervisor(auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261214120000_external_send_message.sql"
-   },
-   {
-    "name": "external_groups_admin_insert",
-    "table": "external_groups",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.is_admin_or_supervisor(auth.uid())",
-    "src": "supabase/migrations/20261214120000_external_send_message.sql"
-   },
-   {
-    "name": "external_groups_admin_update",
-    "table": "external_groups",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_admin_or_supervisor(auth.uid())",
-    "check": "public.is_admin_or_supervisor(auth.uid())",
-    "src": "supabase/migrations/20261214120000_external_send_message.sql"
-   },
-   {
-    "name": "external_channel_routing_admin_read",
-    "table": "external_channel_routing",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_admin_or_supervisor(auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261214120000_external_send_message.sql"
-   },
-   {
-    "name": "external_channel_routing_admin_insert",
-    "table": "external_channel_routing",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.is_admin_or_supervisor(auth.uid())",
-    "src": "supabase/migrations/20261214120000_external_send_message.sql"
-   },
-   {
-    "name": "external_channel_routing_admin_update",
-    "table": "external_channel_routing",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_admin_or_supervisor(auth.uid())",
-    "check": "public.is_admin_or_supervisor(auth.uid())",
-    "src": "supabase/migrations/20261214120000_external_send_message.sql"
-   },
-   {
     "name": "external_message_log_admin_read",
     "table": "external_message_log",
     "cmd": "SELECT",
@@ -29590,6 +29520,76 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "name": "external_collaborators_admin_read",
+    "table": "external_collaborators",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
+   },
+   {
+    "name": "external_groups_admin_read",
+    "table": "external_groups",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
+   },
+   {
+    "name": "external_groups_admin_insert",
+    "table": "external_groups",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
+   },
+   {
+    "name": "external_groups_admin_update",
+    "table": "external_groups",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
+   },
+   {
+    "name": "external_channel_routing_admin_read",
+    "table": "external_channel_routing",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
+   },
+   {
+    "name": "external_channel_routing_admin_insert",
+    "table": "external_channel_routing",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
+   },
+   {
+    "name": "external_channel_routing_admin_update",
+    "table": "external_channel_routing",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -58269,6 +58269,7 @@
    "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
    "supabase/migrations/20261219236000_tarefas_config_admin.sql",
    "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql",
+   "supabase/migrations/20261219256000_realinha_rls_external_admin.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -94868,8 +94869,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1293,
-   "lines": 140968,
+   "files": 1294,
+   "lines": 141033,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -273269,76 +273270,6 @@
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
    },
    {
-    "name": "external_collaborators_admin_read",
-    "table": "external_collaborators",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_admin_or_supervisor(auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261214120000_external_send_message.sql"
-   },
-   {
-    "name": "external_groups_admin_read",
-    "table": "external_groups",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_admin_or_supervisor(auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261214120000_external_send_message.sql"
-   },
-   {
-    "name": "external_groups_admin_insert",
-    "table": "external_groups",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.is_admin_or_supervisor(auth.uid())",
-    "src": "supabase/migrations/20261214120000_external_send_message.sql"
-   },
-   {
-    "name": "external_groups_admin_update",
-    "table": "external_groups",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_admin_or_supervisor(auth.uid())",
-    "check": "public.is_admin_or_supervisor(auth.uid())",
-    "src": "supabase/migrations/20261214120000_external_send_message.sql"
-   },
-   {
-    "name": "external_channel_routing_admin_read",
-    "table": "external_channel_routing",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_admin_or_supervisor(auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261214120000_external_send_message.sql"
-   },
-   {
-    "name": "external_channel_routing_admin_insert",
-    "table": "external_channel_routing",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.is_admin_or_supervisor(auth.uid())",
-    "src": "supabase/migrations/20261214120000_external_send_message.sql"
-   },
-   {
-    "name": "external_channel_routing_admin_update",
-    "table": "external_channel_routing",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_admin_or_supervisor(auth.uid())",
-    "check": "public.is_admin_or_supervisor(auth.uid())",
-    "src": "supabase/migrations/20261214120000_external_send_message.sql"
-   },
-   {
     "name": "external_message_log_admin_read",
     "table": "external_message_log",
     "cmd": "SELECT",
@@ -273407,6 +273338,76 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql"
+   },
+   {
+    "name": "external_collaborators_admin_read",
+    "table": "external_collaborators",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
+   },
+   {
+    "name": "external_groups_admin_read",
+    "table": "external_groups",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
+   },
+   {
+    "name": "external_groups_admin_insert",
+    "table": "external_groups",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
+   },
+   {
+    "name": "external_groups_admin_update",
+    "table": "external_groups",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
+   },
+   {
+    "name": "external_channel_routing_admin_read",
+    "table": "external_channel_routing",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
+   },
+   {
+    "name": "external_channel_routing_admin_insert",
+    "table": "external_channel_routing",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
+   },
+   {
+    "name": "external_channel_routing_admin_update",
+    "table": "external_channel_routing",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -304202,6 +304203,7 @@
    "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql",
    "supabase/migrations/20261219236000_tarefas_config_admin.sql",
    "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql",
+   "supabase/migrations/20261219256000_realinha_rls_external_admin.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -484717,6 +484719,11 @@
    "lines": 102,
    "uses_service_role": true
   },
+  "supabase/migrations/20261219256000_realinha_rls_external_admin.sql": {
+   "path": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql",
+   "lines": 65,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -488825,10 +488832,19 @@
   }
  },
  "git": {
-  "sha": "501f794d40e203f86eb2425e554885918fcfc085",
+  "sha": "f08980ca58965153e2fc1b5cccf783c3a52821ad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f08980ca",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "fix(banco): realinha RLS das tabelas external_* ao declarado (#4294)",
+    "files": [
+     "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
+    ]
+   },
    {
     "sha": "501f794d",
     "date": "2026-12-20",
@@ -489196,17 +489212,6 @@
      "src/hooks/auth/__tests__/useSecureProfile.test.ts",
      "src/hooks/auth/useSecureProfile.ts"
     ]
-   },
-   {
-    "sha": "c3505e8f",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(avatar): assina foto do bucket privado avatars (3.929 contatos sem foto) (#4252)",
-    "files": [
-     "src/components/ui/__tests__/avatar.bucket-privado.test.tsx",
-     "src/components/ui/avatar.tsx",
-     "src/lib/storage_object_reference.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -489237,6 +489242,10 @@
    [
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     2
+   ],
+   [
+    "supabase/migrations/20261219256000_realinha_rls_external_admin.sql",
+    1
    ],
    [
     "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql",
@@ -489284,10 +489293,6 @@
    ],
    [
     "src/hooks/business/useQueueGoals.ts",
-    1
-   ],
-   [
-    "src/hooks/dashboard/useDailyMetricsKpis.ts",
     1
    ]
   ]

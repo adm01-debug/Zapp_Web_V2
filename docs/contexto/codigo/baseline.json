@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "501f794d40e203f86eb2425e554885918fcfc085",
+  "commit": "f08980ca58965153e2fc1b5cccf783c3a52821ad",
   "branch": "main",
-  "data_commit": "2026-12-20T20:53:40-03:00",
+  "data_commit": "2026-12-20T21:29:13-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f08980ca",
+    "data": "2026-12-20",
+    "assunto": "fix(banco): realinha RLS das tabelas external_* ao declarado (#4294)"
+   },
    {
     "sha": "501f794d",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "3a6edf00",
     "data": "2026-12-20",
     "assunto": "feat(admin): tela de triagem de cadastro pendente do CRM (#4269)"
-   },
-   {
-    "sha": "5cc73792",
-    "data": "2026-12-20",
-    "assunto": "Contrato DB offline: remover o container da mutação antes da base (#4268)"
    }
   ],
-  "arquivos_mudados_7d": 884,
+  "arquivos_mudados_7d": 881,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "ESTADO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15558,
+  "arquivos_total": 15559,
   "arquivos_codigo": 5705,
   "linhas_codigo": 1047379,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 618,
   "edge_functions": 103,
   "tabelas": 277,
-  "migrations": 1293,
+  "migrations": 1294,
   "cron_jobs": 56,
   "testes": 3147,
   "workflows": 26,
