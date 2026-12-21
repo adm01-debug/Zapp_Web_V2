@@ -24,8 +24,8 @@ partir do código e falha quando:
 | A | 73 |
 | B | 3 |
 | C | 8 |
-| D | 6 |
-| E | 15 |
+| D | 5 |
+| E | 16 |
 | **total** | **105** |
 
 ## Tabela
@@ -81,7 +81,7 @@ partir do código e falha quando:
 | `elevenlabs-voice-design` | A | `src/components/voice/ElevenLabsVoiceDesign.tsx:32` |
 | `elevenlabs-webhook` | E | — sem chamador no repositório — |
 | `eventos-despachante` | E | — sem chamador no repositório — |
-| `eventos-inbox` | D | `supabase/config.toml:118` |
+| `eventos-inbox` | E | — sem chamador no repositório — |
 | `evolution-api` | A | `src/components/monitoring/MonitoringConnectionsList.tsx:38` · `src/components/monitoring/MonitoringConnectionsList.tsx:54` · `src/hooks/groups/actions.ts:107` |
 | `evolution-sync` | A | `src/components/connections/ConnectionsView.tsx:111` |
 | `evolution-webhook` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:31` · `supabase/functions/_shared/evolution-go-routes.ts:263` · `supabase/functions/_shared/evolution-sync-actions.ts:235` · `supabase/functions/_shared/evolution-sync-actions.ts:309` · `supabase/functions/evolution-api/index.ts:714` · `supabase/functions/evolution-api/index.ts:920` · `supabase/functions/webhook-diagnostic/index.ts:96` · `supabase/functions/webhook-diagnostic/index.ts:172` · `supabase/functions/webhook-diagnostic/index.ts:307` · `supabase/functions/webhook-diagnostic/index.ts:317` · `supabase/config.toml:8` |
@@ -138,7 +138,7 @@ partir do código e falha quando:
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
 
-## Órfãs (15) — GATE B
+## Órfãs (16) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -152,6 +152,7 @@ mantém a lista honesta.
 - `elevenlabs-agent-token`
 - `elevenlabs-webhook`
 - `eventos-despachante`
+- `eventos-inbox`
 - `external-db-bridge`
 - `multiplix-voices`
 - `send-email`
