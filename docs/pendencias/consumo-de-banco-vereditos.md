@@ -1031,3 +1031,51 @@ O que de fato concluiu nesse mesmo head: `🏗️ Build`, `🔎 TypeCheck`, `Rep
 `🛡️ Workflow lint`, `🧵 Lint ratchet`, `🔒 Security Audit`, `🎭 E2E Tests (Playwright)` — todos
 `success`. Só o agregador ficou para trás. Não tente diagnosticar isso pelo `gh api
 repos/.../actions/runners`: o proxy desta sessão bloqueia esse caminho (403).
+
+## O que a #4322 conserta, o que ela NÃO conserta, e o efeito colateral medido
+
+Correção de um veredito meu desta sessão: eu afirmei, depois de reler só o cabeçalho da #4316, que a
+causa raiz do passivo de ciclos de SLA seguia sem conserto. **Errado.** Quem a conserta é a #4322
+(`20261219316000_sla_ciclo_unico_por_conversa.sql`), que redefine
+`register_first_response_internal` trocando o `ON CONFLICT` inoperante por UPDATE-depois-INSERT
+dentro do `pg_advisory_xact_lock` que a função já segurava. A #4316 de fato não a conserta — ela
+cuida da simetria da reabertura, e diz isso no próprio cabeçalho.
+
+### Boa notícia para o apply: a #4322 não cria índice
+
+Chequei por causa de um risco concreto: há **21 pares `(contact_id, first_message_at)` duplicados**
+em produção, então qualquer `UNIQUE` nesse par falharia no apply e exigiria apagar dado. A #4322 não
+cria índice nenhum — resolve por lógica dentro do lock. **O apply não tem esse risco.**
+
+### A perna de resolução está quebrada HOJE, e a #4322 depende dela
+
+Medido em 21/12 (produção, só leitura):
+
+| medida | valor |
+|---|---|
+| ciclos de SLA | 4.503 |
+| **resolvidos em toda a história** | **30** |
+| abertos há mais de 7 dias | 4.220 |
+| abertos há mais de 30 dias | 2.651 (mais antigo 27/08) |
+| linhas sem primeira resposta | 0 |
+| pares (contato, config) com ciclo aberto duplicado | 549 |
+| contatos resolvidos nos últimos 7 dias | 192 (o mais recente hoje) |
+| **destes, com o ciclo fechado** | **54** |
+| **destes, ainda com ciclo aberto** | **138** |
+
+O gatilho `trg_sla_desfecho_resolucao` existe e está habilitado (`AFTER UPDATE OF
+conversation_status ON public.contacts`), e chama `record_sla_resolution_outcome`, que fecha
+**apenas o ciclo mais recente** (`ORDER BY created_at DESC, id DESC LIMIT 1`). Quem tem vários
+ciclos abertos fecha um por resolução e mantém o resto. Por isso 138 de 192.
+
+**Efeito colateral a saber antes de mergear a #4322:** depois dela, a primeira resposta só é gravada
+(a) no ciclo aberto que ainda não tem resposta, ou (b) num ciclo novo, quando não há nenhum aberto.
+Como hoje há 872 contatos com ciclo aberto e **nenhum** ciclo sem resposta (`first_response_at IS
+NULL` = 0 linhas), para esses contatos a função vira no-op até o ciclo aberto ser fechado. Ou seja: a
+#4322 **para de inflar** o passivo, mas, enquanto o passivo existir, a medição de primeira resposta
+desses contatos fica cega. Isso é estritamente melhor que inserir uma linha por resposta (o número de
+hoje já não mede nada: 30 resolvidos em 4.503), mas não é "o SLA volta a medir".
+
+Para o SLA voltar a medir de fato faltam duas coisas, as duas de decisão do dono porque mexem em
+dado: zerar o passivo de ciclos abertos, e fechar os 138 ciclos dos contatos já resolvidos. Enquanto
+não houver decisão, não gere tela nem alerta em cima de `conversation_sla`: o denominador é falso.
