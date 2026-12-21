@@ -71,6 +71,17 @@ export function reportClientError(
   const safeStack = redactPII(stack);
   const source = typeof context.source === 'string' ? context.source : undefined;
   if (!shouldReport(message, source)) return;
+  // sl031/sl037/sl056 — espelho externo (Sentry/GlitchTip). No-op sem
+  // VITE_SENTRY_DSN; nunca lanca e nunca bloqueia: `audit_logs` segue sendo a
+  // fonte de verdade, este envio e so o rastro fora do banco.
+  void enviarEventoSentry({
+    level: 'error',
+    message: message.slice(0, MAX_FIELD_LEN),
+    stack: safeStack || undefined,
+    tags: source ? { source } : undefined,
+    extra: { path: window.location.pathname, buildId: BUILD_ID.slice(0, 12) },
+  });
+
   void logAudit({
     action: 'client_error',
     details: redactPIIValue({
@@ -81,14 +92,5 @@ export function reportClientError(
       buildId: BUILD_ID.slice(0, 12),
       sessionId: getSessionId(),
     }) as Record<string, unknown>,
-  });
-  // Espelho externo (sl056): no-op sem `VITE_SENTRY_DSN`. Fire-and-forget — o envio
-  // ao Sentry nunca pode atrasar nem quebrar o caminho que já grava em `audit_logs`.
-  void enviarEventoSentry({
-    level: 'error',
-    message,
-    stack: safeStack,
-    tags: { ...(source ? { source } : {}), buildId: BUILD_ID.slice(0, 12) },
-    extra: { ...context, path: window.location.pathname, sessionId: getSessionId() },
   });
 }
