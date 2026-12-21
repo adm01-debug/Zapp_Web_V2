@@ -1251,6 +1251,7 @@
         "email_attachments.mime_type:text:nullable",
         "email_attachments.size_bytes:bigint:nullable",
         "email_attachments.created_at:timestamp with time zone:not-null",
+        "email_attachments.gmail_part_id:text:nullable",
         "email_labels.id:uuid:not-null",
         "email_labels.gmail_account_id:uuid:not-null",
         "email_labels.gmail_label_id:text:not-null",
