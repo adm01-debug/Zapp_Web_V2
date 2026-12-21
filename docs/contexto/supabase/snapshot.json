@@ -64026,9 +64026,13 @@
             {
               "file": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219276000_inbox_unread_total_contexto_unico.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 20,
+          "code_total_files": 21,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -64036,6 +64040,7 @@
             "public.contacts_trash",
             "public.delete_contact",
             "public.delete_contacts",
+            "public.inbox_unread_total",
             "public.require_contact_edit_permission",
             "public.restore_contacts",
             "public.set_contact_blocked",
@@ -64147,9 +64152,13 @@
             {
               "file": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219276000_inbox_unread_total_contexto_unico.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 20,
+          "code_total_files": 21,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -64157,6 +64166,7 @@
             "public.contacts_trash",
             "public.delete_contact",
             "public.delete_contacts",
+            "public.inbox_unread_total",
             "public.require_contact_edit_permission",
             "public.restore_contacts",
             "public.set_contact_blocked",
@@ -70708,7 +70718,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 90,
+          "code_total_files": 91,
           "cron": [],
           "db": [
             "public.archive_talkx_template",
@@ -70729,6 +70739,7 @@
             "public.get_connection_qr_code",
             "public.guard_talkx_template_update",
             "public.hold_conversation",
+            "public.inbox_unread_total",
             "public.is_contact_visible_to_user",
             "public.mark_first_response",
             "public.mark_pause_investigated",
@@ -71384,7 +71395,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 39,
+          "code_total_files": 40,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -71393,6 +71404,7 @@
             "public.contacts_trash",
             "public.delete_contact",
             "public.delete_contacts",
+            "public.inbox_unread_total",
             "public.is_contact_visible_to_user",
             "public.mark_first_response",
             "public.message_sender_atual",
@@ -72708,9 +72720,13 @@
             {
               "file": "supabase/migrations/20261013230004_inbox_unread_total.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219276000_inbox_unread_total_contexto_unico.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -72721,7 +72737,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9207fda60079e1f6",
+        "definition_sha": "003e286d23620876",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -73345,7 +73361,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 471,
+          "code_total_files": 472,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -73403,6 +73419,7 @@
             "public.get_profile_role_for_check",
             "public.get_send_metrics",
             "public.grant_agent_achievement",
+            "public.inbox_unread_total",
             "public.increment_agent_messages",
             "public.increment_agent_resolutions",
             "public.instance_auth_event_series",
@@ -73654,7 +73671,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 67,
+          "code_total_files": 68,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
@@ -73669,7 +73686,6 @@
             "public.get_inbox_contact_summaries",
             "public.get_last_message_dates",
             "public.hold_conversation",
-            "public.inbox_unread_total",
             "public.inbox_wait_summary",
             "public.list_message_attempts",
             "public.pin_message",
@@ -114081,6 +114097,12 @@
         "statements": 1,
         "statements_sha": "c2286243e606241f",
         "version": "20261219266000"
+      },
+      {
+        "name": "inbox_unread_total_contexto_unico",
+        "statements": 1,
+        "statements_sha": "7887fd3da61762a1",
+        "version": "20261219276000"
       }
     ],
     "policies": [
