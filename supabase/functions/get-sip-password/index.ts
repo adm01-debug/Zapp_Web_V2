@@ -1,17 +1,18 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, enforceRateLimit, getClientIP, requireAuth } from "../_shared/validation.ts";
 
-// T15: o front não conhece mais a linha — host/usuário/porta vêm daqui. Os
-// defaults são os valores que estavam hardcoded no front; a variável de
-// ambiente só é necessária se a linha mudar (SIP_PASSWORD segue sendo o único
-// segredo obrigatório). `Number(...) || 8089` cobre env ausente, vazia ou
-// não-numérica. Exportada para o teste travar o contrato dos 5 campos.
+// T15: o front não conhece mais a linha — host/usuário/porta vêm daqui. Não há
+// mais central padrão (Onda 1 do plano de remoção do Bitrix24): SIP_SERVER e
+// SIP_USER são obrigatórios e, sem eles, o handler responde 503
+// SIP_NOT_CONFIGURED (SIP_PASSWORD segue sendo o único segredo obrigatório).
+// `Number(...) || 8089` cobre env ausente, vazia ou não-numérica. Exportada para
+// o teste travar o contrato dos 5 campos.
 export function provisionamentoSip(
   getEnv: (key: string) => string | undefined = (k) => Deno.env.get(k),
-): { server: string; user: string; wsPort: number } {
+): { server: string | undefined; user: string | undefined; wsPort: number } {
   return {
-    server: getEnv('SIP_SERVER') ?? 'ip.b24-9441-1552764901.bitrixphone.com',
-    user: getEnv('SIP_USER') ?? 'phone1',
+    server: getEnv('SIP_SERVER'),
+    user: getEnv('SIP_USER'),
     wsPort: Number(getEnv('SIP_WS_PORT')) || 8089,
   };
 }
@@ -97,8 +98,17 @@ export async function handleGetSipPassword(req: Request, deps: GetSipPasswordDep
       log.done(503);
       return jsonResponse({ error: 'Credencial SIP indisponível', code: 'SIP_CREDENTIAL_ERROR' }, 503, req);
     }
+    // Sem central configurada (SIP_SERVER/SIP_USER) não há o que entregar: 503
+    // com o mesmo código estável, para os dois caminhos (ramal próprio e linha
+    // compartilhada), em vez de devolver 200 com `server: undefined`.
+    const { server, user, wsPort } = provisionamentoSip();
+    if (!server || !user) {
+      log.error('SIP_SERVER/SIP_USER is not configured');
+      log.done(503);
+      return jsonResponse({ error: 'SIP não configurado', code: 'SIP_NOT_CONFIGURED' }, 503, req);
+    }
+
     if (own) {
-      const { server, wsPort } = provisionamentoSip();
       log.done(200);
       return jsonResponse({ server, user: own.ramal, wsPort, password: own.sip_password, profileId: profile.id }, 200, req);
     }
@@ -111,7 +121,6 @@ export async function handleGetSipPassword(req: Request, deps: GetSipPasswordDep
       log.done(503);
       return jsonResponse({ error: 'SIP não configurado', code: 'SIP_NOT_CONFIGURED' }, 503, req);
     }
-    const { server, user, wsPort } = provisionamentoSip();
     log.done(200);
     return jsonResponse({ server, user, wsPort, password, profileId: profile.id }, 200, req);
   } catch (error) {

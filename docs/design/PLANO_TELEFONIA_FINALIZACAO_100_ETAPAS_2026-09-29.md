@@ -240,7 +240,7 @@ depende de um segredo que não está configurado.
 |---|---|---|---|---|
 | D1 | Ramal SIP | (a) `phone1` compartilhado + detecção de conflito | 2026-09-29 | padrão do plano (executor: Hermes) — revisável por Joaquim |
 | D2 | Saída por WhatsApp | (a) só eventos | 2026-09-29 | padrão do plano (executor: Hermes) — revisável por Joaquim |
-| D3 | Gravações | **reconciliar com o Bitrix24 (`voximplant.statistic.get`)** — a opção "nenhuma" foi descartada | 2026-09-29 | **DECIDIDO por Joaquim em 29/09** — a Fase 7 passa a implementar a integração |
+| D3 | Gravações | ~~**reconciliar com o Bitrix24 (`voximplant.statistic.get`)**~~ — **DESCONTINUADO em 2026-12-21**: a Onda 1 do plano de remoção do Bitrix24 tirou a Edge `sync-call-records` do código; ficam o player (T67) e a Edge `get-call-recording` (T73), sem fonte de gravação | 2026-12-21 | **decidido em 29/09, revisto em 21/12** — sem provedor, `recording_status` fica `none` e o player não renderiza |
 | D4 | Escopo "Todas" | (a) admin/supervisor | 2026-09-29 | padrão do plano (executor: Hermes) — revisável por Joaquim |
 | D5 | Linhas por página | 8 | 2026-09-29 | padrão do plano (executor: Hermes) — revisável por Joaquim |
 | D6 | KPIs seguem busca/filtros | não | 2026-09-29 | padrão do plano (executor: Hermes) — revisável por Joaquim |
