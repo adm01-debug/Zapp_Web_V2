@@ -65,6 +65,8 @@ Cada etapa é uma PR. **Exige antes** lista as etapas que precisam estar na `mai
 
 ### X039 · Trazer negócios ganhos do Bitrix24 para `contact_purchases` em modo somente leitura
 
+> **CANCELADA em 2026-12-21** (Onda 1 do plano de remoção do Bitrix24, decisão D3b do dono). A descrição abaixo fica como histórico. A receita de campanha passa a vir do webhook de conversão do `talkx-link` (X041), que não depende do Bitrix24.
+
 - **Fase:** 4 · **Tela:** dados · **Camada:** banco + edge + cron · **DDL:** sim · **Deploy de edge:** sim
 - **Exige antes:** X036
 - **Fecha:** CAP-093, `dados:compras`
@@ -88,11 +90,11 @@ Cada etapa é uma PR. **Exige antes** lista as etapas que precisam estar na `mai
 ### X041 · Registrar negócio ganho como conversão na janela de atribuição; receita e ROI
 
 - **Fase:** 4 · **Tela:** motor, 14, 07 · **Camada:** banco + cron · **DDL:** sim · **Deploy de edge:** não
-- **Exige antes:** X021, X028, X039
+- **Exige antes:** X021, X028 (X039 está cancelada; a conversão entra pelo webhook do `talkx-link`)
 - **Fecha:** CAP-065 (conversão automática), CAP-068
 - **Dependências, em detalhe:** X039 (`dados:compras`), X021 ; CAP-016 (`sent_at`/entregues, trilha do motor)
 - **Hoje:** Nenhuma rotina liga compra a campanha e nenhuma função soma `talkx_conversions.value` (`grep -rln "talkx_conversions" supabase/migrations` só devolve criação, índices e grants). `talkx_settings` não tem janela de atribuição.
-- **Fazer:** Função `talkx_attribute_purchases(p_since)` (SQL; linha em `talkx_data_jobs`, logo após `pull_won_deals`): para cada compra `source='bitrix24'` ainda não atribuída, procura o envio mais recente ao mesmo contato (`talkx_recipients.sent_at`) anterior à compra e dentro de `talkx_settings.attribution_window_days` (padrão 30) — último toque: uma compra conta para uma campanha — e grava por `record_talkx_conversion` com `source='deal'`, `external_ref` = `external_id` da compra, valor da compra. Função `talkx_campaign_revenue(p_campaign)` (INVOKER): conversões, receita, investimento e ROI = (receita − investimento) / investimento, nulo sem investimento > 0. Seed validado das chaves `attribution_window_days` e `conversion_max_value` em `talkx_settings` (ajustar `scripts/db-audit/talkx-settings-replay-idempotent.test.sh`).
+- **Fazer:** Função `talkx_attribute_purchases(p_since)` (SQL; linha em `talkx_data_jobs`, logo após `pull_won_deals`): para cada conversão registrada por `record_talkx_conversion` (`source='deal'`, vinda do webhook do `talkx-link`) ainda não atribuída, procura o envio mais recente ao mesmo contato (`talkx_recipients.sent_at`) anterior à compra e dentro de `talkx_settings.attribution_window_days` (padrão 30) — último toque: uma compra conta para uma campanha — e grava por `record_talkx_conversion` com `source='deal'`, `external_ref` = `external_id` da compra, valor da compra. Função `talkx_campaign_revenue(p_campaign)` (INVOKER): conversões, receita, investimento e ROI = (receita − investimento) / investimento, nulo sem investimento > 0. Seed validado das chaves `attribution_window_days` e `conversion_max_value` em `talkx_settings` (ajustar `scripts/db-audit/talkx-settings-replay-idempotent.test.sh`).
 - **Aceite:** `scripts/db-audit/talkx-attribution.test.sh`: compra 5 dias após o envio → 1 conversão na campanha certa; compra 40 dias depois → nenhuma; dois envios antes da compra → vai para o mais recente; reexecução → 0 novas; `talkx_campaign_revenue` devolve ROI nulo sem investimento e 2.694% para receita 8.940 e investimento 320.
 - **V3:** V90, V39
 - **Negócio:** Venda fechada no Bitrix24 até 30 dias depois da mensagem entra sozinha como resultado da campanha, e o ROI é calculado a partir do investimento informado.
