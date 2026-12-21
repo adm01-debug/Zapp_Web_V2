@@ -351,3 +351,34 @@ uso**, não falha de escrita — bate com `user_sessions` sem atividade desde
 positivos da regex, que não cobria os nomes de guarda deste projeto. O corpo das
 funções foi lido antes de qualquer proposta de `REVOKE`; nenhuma migration foi
 escrita com base na leitura errada.
+
+## ERRO DECLARADO: os crons 15 e 34 NÃO devem ser desligados (21/12/2026)
+
+Uma passada anterior desta sessão listou como pendência "desligar
+`multiplix-send-trigger` (jobid 15) e `dispatch-scheduled-messages` (jobid 34)
+— 1.805 s de CPU sem dado". **O veredito estava errado nos dois casos.** Os dois
+são o motor de funcionalidade entregue e com tela; as tabelas estão vazias por
+falta de uso, não por defeito. Desligá-los quebraria a funcionalidade no dia em
+que alguém a usasse.
+
+| Job | Agenda | Alimentado por | Lido por | Veredito |
+|---|---|---|---|---|
+| 15 `multiplix-send-trigger` | `0-58/2 * * * *` | disparo do Multiplix | `src/components/multiplix/MultiplixMonitor.tsx`, `src/hooks/integrations/useMultiplixDispatches.ts` | **manter** |
+| 34 `dispatch-scheduled-messages` | `* * * * *` | `src/components/inbox/ChatPanel.tsx:222`, `src/hooks/chat/useScheduledMessages.ts` | `ScheduleCalendarView.tsx:62` | **manter** |
+
+`docs/pendencias/envio-de-mensagem-agendada-l01.md` registra o item L-01 como
+**ENTREGUE em 28/11/2026**, com o cron `dispatch-scheduled-messages` citado como
+a peça que faz o despacho. O cron é a entrega, não sobra dela.
+
+Custo medido em 21/12: 379,7 s (jobid 15, 5.395 execuções, 0 falhas) e 458,2 s
+(jobid 34, 10.787 execuções, 1 falha com `server restarted`). Somados, 838 s em
+cerca de 25 dias — **0,04% de um núcleo**. Não há caso de custo a defender.
+
+## FKs sem índice: 18 existem, nenhuma pesa (21/12/2026)
+
+362 chaves estrangeiras em `public`, 18 sem índice no lado filho. Só duas estão
+em tabela com mais de 500 linhas, ambas em `sla_violations` apontando para
+`profiles` (`assigned_to` e `resolved_by`, as duas `ON DELETE NO ACTION`), e
+`profiles` tem **1 linha**. Varrer 1.307 linhas custa cerca de 1 ms, então criar
+os 18 índices seria churn sem ganho medível. Reavaliar se `sla_violations`
+passar de algumas dezenas de milhares de linhas.
