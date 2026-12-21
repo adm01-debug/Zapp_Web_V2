@@ -1210,15 +1210,17 @@ describe('useSipClient', () => {
         rerender();
         await escoar(12);
       });
-      // Onda 0-T: o login do user-2 não provisiona; o clique dele pede a credencial.
+      // Onda 0-T: o login do user-2 não provisiona; o clique dele pede a credencial
+      // e espera a desconexão do user-1 (fila) antes de criar o UA.
       expect(mockFunctionsInvoke).toHaveBeenCalledTimes(1);
-      const pedidoDoUser2 = result.current.reconectarLinha();
-      await act(async () => { terminarStop(); await escoar(20); });
-      await act(async () => { await pedidoDoUser2; await escoar(20); });
+      let terminar: () => void = () => {};
+      uaStopImpl = () => new Promise<void>((resolve) => { terminar = resolve; });
+      await act(async () => { const pedido = result.current.reconectarLinha(); await escoar(4); void pedido; });
+      expect(mockFunctionsInvoke).toHaveBeenCalledTimes(2);
+      await act(async () => { terminar(); await escoar(20); });
     } finally {
       uaStopImpl = () => Promise.resolve();
     }
-    expect(mockFunctionsInvoke).toHaveBeenCalledTimes(2);
     // Um UA NOVO foi criado para o user-2 (o connect espera a desconexão do user-1
     // terminar; antes, era descartado pela guarda `uaRef`).
     expect(lastUserAgentOptions).not.toBe(uaDoUser1);
@@ -1274,11 +1276,12 @@ describe('useSipClient', () => {
         rerender();
         await escoar(12);
       });
-      // De volta a líder: o clique do dono reconecta (Onda 0-T: nada automático).
-      // O clique não é aguardado aqui: ele espera o `stop()` que este teste segura de propósito.
-      const cliqueDoDono = result.current.reconectarLinha();
-      await act(async () => { terminarStop(); await escoar(20); });
-      await act(async () => { await cliqueDoDono; await escoar(20); });
+      // De volta a líder: o clique do dono reconecta (Onda 0-T: nada automático). O
+      // connect aguarda, sem bloquear, o `stop()` que este teste segura de propósito.
+      let terminar: () => void = () => {};
+      uaStopImpl = () => new Promise<void>((resolve) => { terminar = resolve; });
+      await act(async () => { const pedido = result.current.reconectarLinha(); await escoar(4); void pedido; });
+      await act(async () => { terminar(); await escoar(20); });
     } finally {
       uaStopImpl = () => Promise.resolve();
     }
