@@ -95,6 +95,9 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
   `scripts/ci/github-settings-baseline.json` na mesma PR.
 - **Regras de domínio** — ler `docs/agentes/regras-dominio.md` ao mexer em Talk X, contatos, convites ou inbox.
 - **Órfãs mantidas de propósito** — `docs/agentes/funcoes-orfas-superadas.md` antes de dar tela/uso a XP do agente, fila Multiplix legado (`*_multiplix_recipient*`) ou categorias de audio memes.
+- **Drift entre repo e produção** — `docs/agentes/drift-migrations-producao.md` registra as migrations que
+  estão no repo sem versão aplicada (e o contrário); leia junto de `banco.md`, nunca como permissão para sair
+  do fluxo de DDL.
 - **Contexto gerado para agentes** — branch gerada `contexto` (histórico; nunca edite nem abra PR dela),
   regerada por automação (`.github/workflows/contexto.yml`) a cada 10 min e a cada push em `main` que toque
   `src/`, `supabase/`, `api/`, `server/` ou os scripts das automações. Leia **antes** do README:

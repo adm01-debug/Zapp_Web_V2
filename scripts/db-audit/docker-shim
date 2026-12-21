@@ -294,6 +294,13 @@ case "${1:-}" in
         *) cname="$1"; shift ;;
       esac
     done
+    # Libera o banco e as roles ANTES de qualquer coisa: e o que o `docker rm`
+    # real faz. Um contrato que nao espera a saida (l39: `after()` sem await)
+    # deixa o `rm` terminar em segundo plano, e o `exit` abaixo encerraria o
+    # processo antes de liberar o banco -- o contrato seguinte herdava um banco
+    # do shim com estado do anterior. A saida passa a ser sempre 0: o contrato
+    # nunca recebe do `docker rm` o codigo de um `psql` que falhou.
+    shim_rm() {
     if [[ -z "$cname" ]] || ! _has_state "$cname"; then
       # Container unknown to the shim: created with SKIP_DOCKER_SHIM=1, so the
       # real docker owns it and its rm is the cue to release the cluster-wide
@@ -318,7 +325,7 @@ case "${1:-}" in
     done < <(_svc -d postgres -tAX -c "SELECT datname FROM pg_database WHERE strpos(datname, '${db}__') = 1" 2>/dev/null)
     if ! cur="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
       printf 'docker-shim: falha ao listar roles atuais; limpeza de roles abortada e estado preservado\n' >&2
-      exit 1
+      return 1
     fi
     while IFS= read -r role; do
       [[ -z "$role" ]] && continue
@@ -328,6 +335,11 @@ case "${1:-}" in
     done < <(comm -23 <(printf '%s\n' "$cur" | sort) <(printf '%s\n' "$old" | sort))
     rm -f "$STATE/$cname.db" "$STATE/$cname.roles"
     _marcar_liberado "$cname"
+    }
+    # Falha da limpeza (ex.: servico sem resposta) nao muda a saida do `docker
+    # rm`: o contrato nao pode cair por causa do shim. O aviso fica no stderr.
+    shim_rm || true
+    exit 0
     ;;
 
   pull|tag)
