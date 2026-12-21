@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4b689ac868cc49ff413fd9117335193cc7d57d83",
+  "commit": "0f21bd0ab1157792005596bfbd6b3de722780200",
   "branch": "main",
-  "data_commit": "2026-12-21T06:10:26-03:00",
+  "data_commit": "2026-12-21T06:46:37-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "0f21bd0a",
+    "data": "2026-12-21",
+    "assunto": "docs(pendências): a fila de expurgo de storage tem produtor ligado e consumidor desligado (#4305)"
+   },
+   {
+    "sha": "a9ca8cba",
+    "data": "2026-12-21",
+    "assunto": "docs(pendências): separa as 9 edges órfãs entre lacuna de tela e infraestrutura (#4304)"
+   },
    {
     "sha": "4b689ac8",
     "data": "2026-12-21",
@@ -121,19 +131,9 @@
     "sha": "ba2d04ce",
     "data": "2026-12-20",
     "assunto": "chore(assets): remove 15 PNGs de emoji sem nenhuma referencia (#4284)"
-   },
-   {
-    "sha": "a1e93343",
-    "data": "2026-12-20",
-    "assunto": "perf(auth): recomprime o mapa de fundo do login para caber no budget (#4283)"
-   },
-   {
-    "sha": "d159afeb",
-    "data": "2026-12-20",
-    "assunto": "feat(tarefas): RPCs de admin para a configuracao do modulo (#4280)"
    }
   ],
-  "arquivos_mudados_7d": 1002,
+  "arquivos_mudados_7d": 1003,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 836
+    "mudancas": 833
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 503
+    "mudancas": 501
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -202,12 +202,12 @@
     "mudancas": 27
    },
    {
-    "arquivo": "ESTADO.md",
+    "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 21
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 21
+    "arquivo": "ESTADO.md",
+    "mudancas": 20
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15565,
+  "arquivos_total": 15566,
   "arquivos_codigo": 5711,
   "linhas_codigo": 1050715,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 3149,
   "workflows": 26,
   "scripts": 477,
-  "docs_md": 4037
+  "docs_md": 4038
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

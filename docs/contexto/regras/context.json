@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "4b689ac868cc49ff413fd9117335193cc7d57d83",
+  "sha": "0f21bd0ab1157792005596bfbd6b3de722780200",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-21 09:17 UTC",
-  "files_total": 15429,
+  "generated_at": "2026-12-21 10:13 UTC",
+  "files_total": 15430,
   "code_files": 8887,
   "code_lines": 1358753
  },
@@ -489475,10 +489475,28 @@
   }
  },
  "git": {
-  "sha": "4b689ac868cc49ff413fd9117335193cc7d57d83",
+  "sha": "0f21bd0ab1157792005596bfbd6b3de722780200",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "0f21bd0a",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(pendências): a fila de expurgo de storage tem produtor ligado e consumidor desligado (#4305)",
+    "files": [
+     "docs/pendencias/edges-orfas-sem-tela.md"
+    ]
+   },
+   {
+    "sha": "a9ca8cba",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(pendências): separa as 9 edges órfãs entre lacuna de tela e infraestrutura (#4304)",
+    "files": [
+     "docs/pendencias/edges-orfas-sem-tela.md"
+    ]
+   },
    {
     "sha": "4b689ac8",
     "date": "2026-12-21",
@@ -489945,32 +489963,16 @@
     "files": [
      "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
     ]
-   },
-   {
-    "sha": "e73a0211",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): varredura das 167 tabelas vazias — 5 lacunas de tela (#4275)",
-    "files": [
-     "docs/pendencias/varredura-tabelas-sem-ui-261220.md"
-    ]
-   },
-   {
-    "sha": "88001f32",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "fix(monitoring): avisa quando a mensagem de teste do webhook sobra na inbox (#4272)",
-    "files": [
-     "ESTADO.md",
-     "src/components/monitoring/hooks/__tests__/useMonitoringActions.webhook-test.test.tsx",
-     "src/components/monitoring/hooks/useMonitoringActions.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/DB-INVENTORY.md",
     3
+   ],
+   [
+    "docs/pendencias/edges-orfas-sem-tela.md",
+    2
    ],
    [
     "docs/pendencias/objetos-de-banco-sem-tela.md",
@@ -489986,10 +489988,6 @@
    ],
    [
     "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
-    2
-   ],
-   [
-    "ESTADO.md",
     2
    ],
    [
