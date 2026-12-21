@@ -153,10 +153,33 @@ pela própria RPC, não inferido aqui:
 > `ai_usage_logs` mede tokens; nao existe quantidade em caracteres nem em segundos para multiplicar
 
 São 4.848 chamadas com unidade não medida e 3.418 sem quantidade registrada. A tela é honesta
-— mostra essas contagens ao lado do total em vez de somar zero —, mas o efeito para o dono é
-que o gasto com transcrição de áudio **não aparece em dinheiro em lugar nenhum**. Fechar isso
-depende de duas coisas que são decisão dele: qual provedor tarifa a transcrição e a que preço
-por segundo, e gravar a duração do áudio em `ai_usage_logs` para ter o que multiplicar.
+— mostra essas contagens ao lado do total em vez de somar zero.
+
+**A causa não é a tarifa: a transcrição não funciona.** Medido em 21/12/2026 sobre as mesmas
+linhas de `ai_usage_logs`, `function_name = 'ai-transcribe-audio'`:
+
+| provedor | chamadas | sucessos | HTTP | desde | última |
+|---|---|---|---|---|---|
+| `elevenlabs` (`scribe_v2`, `/v1/speech-to-text`) | 4.843 | **0** | 401 em 4.837 | 14/11/2026 | 19/12/2026 |
+| `openrouter` (fallback, `google/gemini-3.8-flash`) | 3.418 | **0** | 401 em 3.418 | 23/11/2026 | 19/12/2026 |
+
+**8.261 tentativas, 0 sucessos.** Não há custo porque não há consumo: as duas rotas são
+recusadas por credencial. As duas telas que dependem disso ficam sem resposta — transcrever
+o áudio que o cliente mandou (`src/components/inbox/AudioMessagePlayer.tsx`) e o ditado de voz
+do copiloto (`src/hooks/copilot/useVoiceDictation.ts`).
+
+A chave da ElevenLabs **não está vazia nem toda inválida**: `elevenlabs-scribe-token` teve
+5 sucessos no mesmo período, o último em 04/12/2026. Ou seja, a conta responde para emitir
+token de scribe e recusa a chamada direta de speech-to-text — perda de escopo ou mudança de
+modelo de acesso do provedor, não chave ausente. A do OpenRouter é recusada em todas as
+tentativas. Conserto = credencial de provedor, que por regra só o dono rotaciona.
+
+Isso **já tem tela e já está aparecendo**: `AIProviderCredentialAlert`, montado em
+`src/components/settings/SettingsView.tsx:322` (Configurações → Provedores de IA), lista as
+chamadas recusadas dos últimos 30 dias filtrando `error_message` por 401/403
+(`src/hooks/settings/useAIProviderCredentialAlert.ts:20`). As 8.255 linhas gravam
+`error_message = 'elevenlabs_http_401'`, então casam no filtro e a última é de 19/12/2026,
+dentro da janela. Não falta UI aqui — falta alguém abrir essa tela.
 
 Para refazer esta medição:
 
