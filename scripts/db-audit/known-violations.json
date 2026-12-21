@@ -11,7 +11,6 @@
     "rpc:archive_media_item:src/hooks/communication/useAudioMemes.ts",
     "rpc:archive_media_item:src/hooks/integrations/useCustomEmojis.ts",
     "rpc:archive_media_item:src/hooks/integrations/usePersonalStickers.ts",
-    "rpc:archive_team_conversation:src/hooks/team-chat/useTeamChatMutations.ts",
     "rpc:export_contact_data:src/lib/lgpd/dataSubjectRequests.ts",
     "rpc:get_zapp_send_cron_secret:supabase/functions/zapp-send/index.ts",
     "rpc:grant_department_manager:src/hooks/team-chat/useDepartmentManagers.ts",
