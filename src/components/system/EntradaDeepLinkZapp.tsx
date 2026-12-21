@@ -4,13 +4,12 @@ import { log } from '@/lib/logger';
 import { ContactService } from '@/services/contact.service';
 import { openContactChat } from '@/lib/openContactChat';
 import { guardarBroadcastPendente } from '@/lib/broadcastPendente';
-import { supabase } from '@/integrations/supabase/client';
 import {
   lerDestinoDeepLink,
   temDestinoDeepLink,
   urlSemDestinoDeepLink,
 } from '@/lib/deepLinkZapp';
-import { buscarRascunhoDeepLink } from '@/lib/rascunhoDeepLink';
+import { buscarRascunhoDoLink } from '@/lib/rascunhoDeepLink';
 
 /**
  * Consome o link externo que abre o Zapp com destinatário e mensagem prontos.
@@ -31,20 +30,6 @@ export function EntradaDeepLinkZapp({ onNavigate }: { onNavigate: (view: string)
     // O emissor (Promo_Finance_V2) pode mandar o rascunho por `draft_url` em vez
     // de `texto` na URL (issue #4086): o texto da cobrança não fica no histórico
     // do navegador. Busca uma vez, com timeout, e cai para vazio se falhar.
-    const resolverTexto = async (rascunhoUrl: string, origem: string | null, ref: string | null) => {
-      try {
-        const { data } = await supabase.auth.getSession();
-        return await buscarRascunhoDeepLink({
-          url: rascunhoUrl,
-          origem,
-          ref,
-          accessToken: data.session?.access_token ?? null,
-        });
-      } catch {
-        return null;
-      }
-    };
-
     const processar = async () => {
       const search = window.location.search;
       if (!temDestinoDeepLink(search)) return;
@@ -69,7 +54,7 @@ export function EntradaDeepLinkZapp({ onNavigate }: { onNavigate: (view: string)
       try {
         let texto = destino.texto;
         if (!texto && destino.rascunhoUrl) {
-          texto = await resolverTexto(destino.rascunhoUrl, destino.origem, destino.ref);
+          texto = await buscarRascunhoDoLink(destino.rascunhoUrl, destino.origem, destino.ref);
           if (!ativo) return;
           if (!texto) {
             // Não é erro para quem clicou: a conversa abre vazia e ele escreve.

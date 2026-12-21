@@ -14,11 +14,21 @@
  * - timeout curto e descarte em qualquer erro: o link abre a conversa vazia em
  *   vez de falhar, e o rascunho é consumido uma vez só.
  */
+import { supabase } from '@/integrations/supabase/client';
 import {
   DEEP_LINK_RASCUNHO_TIMEOUT_MS,
   normalizarRascunhoUrlDeepLink,
   normalizarTextoDeepLink,
 } from './deepLinkZapp';
+
+async function tokenDaSessao(): Promise<string | null> {
+  try {
+    const { data } = await supabase.auth.getSession();
+    return data.session?.access_token ?? null;
+  } catch {
+    return null;
+  }
+}
 
 export interface PedidoRascunhoDeepLink {
   /** `draft_url` já normalizado (HTTPS) vindo da query do link. */
@@ -133,4 +143,20 @@ export async function buscarRascunhoDeepLink(
   } finally {
     clearTimeout(timer);
   }
+}
+/**
+ * Caminho usado pela tela: pega o token da sessão do Zapp e busca o rascunho.
+ * Nunca lança; devolve `null` quando não há o que aplicar.
+ */
+export async function buscarRascunhoDoLink(
+  rascunhoUrl: string,
+  origem: string | null,
+  ref: string | null,
+): Promise<string | null> {
+  return buscarRascunhoDeepLink({
+    url: rascunhoUrl,
+    origem,
+    ref,
+    accessToken: await tokenDaSessao(),
+  });
 }
