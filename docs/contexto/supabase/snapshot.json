@@ -85468,9 +85468,13 @@
             {
               "file": "supabase/migrations/20261205183000_x041_atribuicao_restaurada_sobre_conversoes.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221130000_x040_religa_job_recompute_purchase_metrics.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.talkx_run_data_jobs"
@@ -114125,6 +114129,12 @@
         "statements": 1,
         "statements_sha": "51181562bcbd361d",
         "version": "20261219296000"
+      },
+      {
+        "name": "x040_religa_job_recompute_purchase_metrics",
+        "statements": 1,
+        "statements_sha": "8b932cf589b819f1",
+        "version": "20261221130000"
       }
     ],
     "policies": [

@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-21 17:48 UTC
+
+- **functions** alterado (1): `public.talkx_recompute_purchase_metrics(p_limit integer)`
+- **migrations** adicionado (1): `20261221130000_x040_religa_job_recompute_purchase_metrics`
+
 ## 2026-12-21 14:43 UTC
 
 - **functions** alterado (4): `public.check_sla_violations()`, `public.resolve_applicable_first_response_minutes(p_contact_id uuid)`, `public.resolve_applicable_resolution_minutes(p_contact_id uuid)`, `public.sla_violation_upsert(p_contact_id uuid, p_queue_id uuid, p_assigned_to uuid, p_tipo text, p_faixa integer, p_target integer, p_elapsed integer)`
