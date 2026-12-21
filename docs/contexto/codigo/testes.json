@@ -1140,9 +1140,9 @@
   {
    "arquivo": "scripts/ci/db-guard-confiabilidade.unit.mjs",
    "tipo": "unit",
-   "linhas": 348,
+   "linhas": 406,
    "testa": [],
-   "casos": 26
+   "casos": 29
   },
   {
    "arquivo": "scripts/ci/db-inventory-doc.unit.mjs",

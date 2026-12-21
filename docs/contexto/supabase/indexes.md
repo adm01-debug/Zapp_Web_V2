@@ -725,6 +725,9 @@ Uso e tamanho em `stats.md`.
 | public.talkx_campaigns | idx_talkx_campaigns_worker_lease | btree | worker_lease_expires_at | não | sim | `(worker_id IS NOT NULL)` |
 | public.talkx_campaigns | talkx_campaigns_creator_draft_creation_key_uidx | btree | created_by, draft_creation_key | sim | sim | `(draft_creation_key IS NOT NULL)` |
 | public.talkx_campaigns | talkx_campaigns_pkey | btree | id | sim | sim |  |
+| public.talkx_compra_evento | talkx_compra_evento_contato_idx | btree | zapp_contact_id | não | sim |  |
+| public.talkx_compra_evento | talkx_compra_evento_pkey | btree | champions_pedido_id | sim | sim |  |
+| public.talkx_compra_evento | talkx_compra_evento_status_idx | btree | status, criado_em | não | sim |  |
 | public.talkx_contact_attributes | talkx_contact_attributes_company_idx | btree | company | não | sim |  |
 | public.talkx_contact_attributes | talkx_contact_attributes_last_purchase_idx | btree | last_purchase_at | não | sim |  |
 | public.talkx_contact_attributes | talkx_contact_attributes_owner_idx | btree | owner_id | não | sim |  |

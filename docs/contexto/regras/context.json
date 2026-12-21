@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fe6b5c49fd4050cada52fc1e7cbce99eaef77981",
+  "sha": "ee14dea66e18ba95d7eff42977040d57a6405343",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-21 16:35 UTC",
+  "generated_at": "2026-12-21 21:48 UTC",
   "files_total": 15434,
   "code_files": 8891,
-  "code_lines": 1359243
+  "code_lines": 1359301
  },
  "version": "1.3.2",
- "facts_hash": "1fcfa76f129de959",
+ "facts_hash": "3caff06c20ad5725",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93009,7 +93009,7 @@
   {
    "module": "scripts",
    "files": 525,
-   "lines": 111011,
+   "lines": 111069,
    "tables": [
     "a",
     "alem_do_limite",
@@ -100350,6 +100350,9 @@
     "scripts/ci/db-guard-confiabilidade.unit.mjs"
    ],
    "REVIEW_FAIL_ROLE_QUERY": [
+    "scripts/ci/db-guard-confiabilidade.unit.mjs"
+   ],
+   "REVIEW_IMAGE_LOCAL": [
     "scripts/ci/db-guard-confiabilidade.unit.mjs"
    ],
    "REVIEW_OUTCOMES": [
@@ -343881,7 +343884,7 @@
   },
   "scripts/ci/db-guard-confiabilidade.unit.mjs": {
    "path": "scripts/ci/db-guard-confiabilidade.unit.mjs",
-   "lines": 348,
+   "lines": 406,
    "env": [
     "PATH",
     "REVIEW_CALLS",
@@ -343889,6 +343892,7 @@
     "REVIEW_DATABASE",
     "REVIEW_FAIL_CREATE_DATABASE",
     "REVIEW_FAIL_ROLE_QUERY",
+    "REVIEW_IMAGE_LOCAL",
     "REVIEW_OUTCOMES"
    ],
    "params": [
@@ -343901,7 +343905,8 @@
     "Injeta erro após saída parcial apenas no printf do snapshot; mensagens e"
    ],
    "temporal": [
-    "const result = spawnSync('bash', [script, ...args], { cwd: dir, env: { ...env, ...extraEnv }, encoding: 'utf8', timeout: 10_000 });"
+    "const result = spawnSync('bash', [script, ...args], { cwd: dir, env: { ...env, ...extraEnv }, encoding: 'utf8', timeout: 10_000 });",
+    "encoding: 'utf8', timeout: 10_000,"
    ]
   },
   "scripts/ci/db-inventory-doc.unit.mjs": {
@@ -489537,10 +489542,20 @@
   }
  },
  "git": {
-  "sha": "fe6b5c49fd4050cada52fc1e7cbce99eaef77981",
+  "sha": "ee14dea66e18ba95d7eff42977040d57a6405343",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ee14dea6",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(ci): harness de banco enxerga a imagem baixada por digest (#4336)",
+    "files": [
+     "scripts/ci/db-guard-confiabilidade.unit.mjs",
+     "scripts/db-audit/retry-disposable-postgres-test.sh"
+    ]
+   },
    {
     "sha": "fe6b5c49",
     "date": "2026-12-21",
@@ -489960,50 +489975,6 @@
      "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
      "src/hooks/team-chat/useDepartmentManagement.ts"
     ]
-   },
-   {
-    "sha": "0f3d7215",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "feat(tarefas): telas de regras, robos e avisos do modulo Tarefas (#4277)",
-    "files": [
-     ".promo-tarefas.lock",
-     "scripts/check-promo-tarefas.mjs",
-     "src/integrations/promo-tarefas/index.ts",
-     "src/vendor/promo-tarefas/adapter.ts",
-     "src/vendor/promo-tarefas/adapters/__tests__/supabaseModelosAviso.test.ts",
-     "src/vendor/promo-tarefas/adapters/__tests__/supabaseRegrasTarefa.test.ts",
-     "src/vendor/promo-tarefas/adapters/__tests__/supabaseRobosTarefa.test.ts",
-     "src/vendor/promo-tarefas/adapters/supabaseModelosAviso.ts",
-     "src/vendor/promo-tarefas/adapters/supabaseRegrasTarefa.ts",
-     "src/vendor/promo-tarefas/adapters/supabaseRobosTarefa.ts",
-     "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.regras.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.robos.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemCard.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/avisos/ModelosAvisoDialog.tsx",
-     "src/vendor/promo-tarefas/components/tasks/avisos/__tests__/ModelosAvisoDialog.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/regras/RegraFormDialog.tsx",
-     "src/vendor/promo-tarefas/components/tasks/regras/RegrasTarefaView.tsx",
-     "src/vendor/promo-tarefas/components/tasks/regras/__tests__/RegrasTarefaView.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/robos/RoboFormDialog.tsx",
-     "src/vendor/promo-tarefas/components/tasks/robos/RobosTarefaView.tsx",
-     "src/vendor/promo-tarefas/components/tasks/robos/__tests__/RobosTarefaView.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/ContactChip.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/ModeSwitcher.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/WorkItemCard.tsx",
-     "src/vendor/promo-tarefas/hooks/tasks/useAvisosTarefa.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useRegrasTarefa.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useRobosTarefa.ts",
-     "src/vendor/promo-tarefas/index.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.ts",
-     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-     "supabase/promo-tarefas/modelo_chaves_mestras.sql",
-     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-     "supabase/promo-tarefas/promo_tarefas_modelo.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -490024,16 +489995,20 @@
     2
    ],
    [
-    "supabase/deployment-manifest.json",
-    2
-   ],
-   [
     "src/hooks/team-chat/useDepartmentManagement.ts",
     2
    ],
    [
     "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
     2
+   ],
+   [
+    "scripts/ci/db-guard-confiabilidade.unit.mjs",
+    1
+   ],
+   [
+    "scripts/db-audit/retry-disposable-postgres-test.sh",
+    1
    ],
    [
     "supabase/migrations/20261221130000_x040_religa_job_recompute_purchase_metrics.sql",
@@ -490049,6 +490024,10 @@
    ],
    [
     "supabase/migrations/20261219266000_indice_reaper_lease_ai_jobs.sql",
+    1
+   ],
+   [
+    "supabase/deployment-manifest.json",
     1
    ],
    [
@@ -490077,14 +490056,6 @@
    ],
    [
     "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/connections/useReconnectionLogs.ts",
-    1
-   ],
-   [
-    "src/hooks/admin/useExternalChannelRouting.ts",
     1
    ]
   ]

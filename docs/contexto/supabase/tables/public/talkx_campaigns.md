@@ -263,6 +263,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.talkx_campaign_events | talkx_campaign_events_campaign_id_fkey | campaign_id | CASCADE |
 | public.talkx_campaign_segments | talkx_campaign_segments_campaign_id_fkey | campaign_id | CASCADE |
 | public.talkx_campaigns | talkx_campaigns_recurrence_next_campaign_id_fkey | recurrence_next_campaign_id | SET NULL |
+| public.talkx_compra_evento | talkx_compra_evento_campaign_id_fkey | campaign_id | SET NULL |
 | public.talkx_conversions | talkx_conversions_campaign_id_fkey | campaign_id | CASCADE |
 | public.talkx_delivery_log | talkx_delivery_log_campaign_id_fkey | campaign_id | CASCADE |
 | public.talkx_links | talkx_links_campaign_id_fkey | campaign_id | CASCADE |

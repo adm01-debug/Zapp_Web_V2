@@ -129,6 +129,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.talkx_compra_evento | talkx_compra_evento_recipient_id_fkey | recipient_id | SET NULL |
 | public.talkx_conversions | talkx_conversions_recipient_id_fkey | recipient_id | SET NULL |
 | public.talkx_delivery_log | talkx_delivery_log_recipient_id_fkey | recipient_id | CASCADE |
 | public.talkx_link_clicks | talkx_link_clicks_recipient_id_fkey | recipient_id | SET NULL |

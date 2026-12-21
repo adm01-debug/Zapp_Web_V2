@@ -31900,6 +31900,188 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "champions_pedido_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "singu_contato_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "singu_empresa_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "zapp_contact_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recipient_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "campaign_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "numeric(12,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "formalizado_em",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conversion_id",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evento_id",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizado_em",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "contact_id",
         "nullable": false,
         "position": 1,
@@ -56173,6 +56355,97 @@
       },
       {
         "columns": [
+          "campaign_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (campaign_id) REFERENCES talkx_campaigns(id) ON DELETE SET NULL",
+        "name": "talkx_compra_evento_campaign_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "talkx_campaigns",
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "champions_pedido_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (champions_pedido_id)",
+        "name": "talkx_compra_evento_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "recipient_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (recipient_id) REFERENCES talkx_recipients(id) ON DELETE SET NULL",
+        "name": "talkx_compra_evento_recipient_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "talkx_recipients",
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['atribuida'::text, 'sem_contato'::text, 'sem_valor'::text, 'acima_do_teto'::text, 'sem_envio_na_janela'::text, 'duplicada'::text, 'falhou'::text]))",
+        "name": "talkx_compra_evento_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "zapp_contact_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (zapp_contact_id) REFERENCES contacts(id) ON DELETE SET NULL",
+        "name": "talkx_compra_evento_zapp_contact_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contacts",
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "contact_id"
         ],
         "deferrable": false,
@@ -68583,6 +68856,38 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.evento_inbox.evento_inbox_pedido_formalizado"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "87e5b4647c2d8736",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "evento_inbox_efeito_pedido_formalizado",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_tipo text, p_ids jsonb, p_dados jsonb",
         "callers": {
           "code": [
@@ -68613,6 +68918,39 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "eventos_aplicar_efeito_colaborador",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tipo text, p_ids jsonb, p_dados jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.evento_inbox_efeito_pedido_formalizado",
+            "public.eventos_reaplicar_pedidos"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Efeito do Zapp no evento pedido.formalizado (kit promo-tarefas): traduz ids/dados e registra a venda no Talk X. Outros tipos nao tem efeito aqui.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "ae8c1c1db4ab9d6a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_aplicar_efeito_pedido_formalizado",
         "owner": "postgres",
         "returns": "void",
         "schema": "public",
@@ -68733,6 +69071,36 @@
         "name": "eventos_reaplicar_colaboradores",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_limite integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Replay manual do efeito pedido.formalizado para eventos gravados na caixa e ainda sem processado_em. Seguro: a conversao e idempotente por (campanha, deal, pedido).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "1453e9be6012bc99",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reaplicar_pedidos",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -78523,7 +78891,8 @@
           "code_total_files": 3,
           "cron": [],
           "db": [
-            "public.talkx_attribute_purchases"
+            "public.talkx_attribute_purchases",
+            "public.talkx_registrar_venda_pedido"
           ],
           "triggers": [],
           "views": []
@@ -84594,6 +84963,38 @@
         "volatility": "stable"
       },
       {
+        "args": "p_singu_contato_id text, p_singu_empresa_id text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.talkx_registrar_venda_pedido"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Resolve o contato do Zapp a partir dos ids do Singu (crm_contact_links): vinculo do contato primeiro; sem ele, vinculo unico da empresa. Empresa com varios contatos = ambiguo = NULL.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "7b8a4c0e825fa5e8",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "talkx_contato_do_singu",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -85577,6 +85978,38 @@
         "returns": "integer",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_pedido_id text, p_contato_singu text, p_empresa_singu text, p_ocorrido_em timestamp with time zone, p_valor numeric, p_fonte text, p_dados jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.eventos_aplicar_efeito_pedido_formalizado"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "X039/X041 sem Bitrix: pedido formalizado no Champions vira conversao de origem deal atribuida ao ultimo envio do Talk X dentro da janela; o desfecho fica em talkx_compra_evento.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "360f1a99eebde85e",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "talkx_registrar_venda_pedido",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -102346,6 +102779,49 @@
       },
       {
         "columns": [
+          "zapp_contact_id"
+        ],
+        "definition": "CREATE INDEX talkx_compra_evento_contato_idx ON public.talkx_compra_evento USING btree (zapp_contact_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "talkx_compra_evento_contato_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "talkx_compra_evento"
+      },
+      {
+        "columns": [
+          "champions_pedido_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX talkx_compra_evento_pkey ON public.talkx_compra_evento USING btree (champions_pedido_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "talkx_compra_evento_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "talkx_compra_evento"
+      },
+      {
+        "columns": [
+          "status",
+          "criado_em"
+        ],
+        "definition": "CREATE INDEX talkx_compra_evento_status_idx ON public.talkx_compra_evento USING btree (status, criado_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "talkx_compra_evento_status_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "talkx_compra_evento"
+      },
+      {
+        "columns": [
           "company"
         ],
         "definition": "CREATE INDEX talkx_contact_attributes_company_idx ON public.talkx_contact_attributes USING btree (company)",
@@ -105748,6 +106224,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.talkx_compra_evento",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.talkx_storage_purge_queue",
         "severity": "MÉDIA"
       },
@@ -105887,6 +106369,18 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['resolved_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.sla_violations.sla_violations_resolved_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['campaign_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.talkx_compra_evento.talkx_compra_evento_campaign_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['recipient_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.talkx_compra_evento.talkx_compra_evento_recipient_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -114129,6 +114623,12 @@
         "statements": 1,
         "statements_sha": "51181562bcbd361d",
         "version": "20261219296000"
+      },
+      {
+        "name": "integ_pedido_formalizado_atribui_conversao_talkx",
+        "statements": 30,
+        "statements_sha": "eba902a2412818a5",
+        "version": "20261221120000"
       },
       {
         "name": "x040_religa_job_recompute_purchase_metrics",
@@ -125478,6 +125978,21 @@
         "schema": "public"
       },
       {
+        "comment": "X039/X041: trilha do efeito pedido.formalizado no Talk X. Uma linha por pedido do Champions, com o desfecho da atribuicao (atribuida, sem_contato, sem_valor, acima_do_teto, sem_envio_na_janela, duplicada, falhou) e a conversao gravada em talkx_conversions.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "talkx_compra_evento",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Talk X · projeção de atributos comerciais por contato (X037). Nesta leva só as colunas de compra/RFM (X040); as colunas de CRM entram por ALTER nas ondas de banco.\n\n[CATALOGUE SEMÂNTICO DO PROJETO]\nObjeto: public.talkx_contact_attributes (tabela). RLS habilitada: t; RLS forçada: f.\nColunas (ordem, tipo e nulabilidade):\n1 contact_id uuid NOT NULL\n2 last_purchase_at timestamp with time zone NULLABLE\n3 orders_count integer NOT NULL [DEFAULT/EXPRESSION DEFINED]\n4 total_spent numeric(14,2) NOT NULL [DEFAULT/EXPRESSION DEFINED]\n5 avg_ticket numeric(14,2) NULLABLE\n6 rfm_recency_days integer NULLABLE\n7 rfm_frequency integer NULLABLE\n8 rfm_monetary integer NULLABLE\n9 rfm_segment text NULLABLE\n10 purchases_synced_at timestamp with time zone NULLABLE\n11 updated_at timestamp with time zone NOT NULL [DEFAULT/EXPRESSION DEFINED]\nConstraints:\ntalkx_contact_attributes_contact_id_fkey: FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE\ntalkx_contact_attributes_pkey: PRIMARY KEY (contact_id)\nPolíticas RLS (nome, operação, papéis e modo; as expressões permanecem no catálogo):\ntalkx_contact_attributes_select [command=SELECT; roles=authenticated; PERMISSIVE]",
         "from_extension": false,
         "is_partition": false,
@@ -127220,6 +127735,17 @@
         "function": "public.evento_inbox_efeito_colaborador",
         "level": "ROW",
         "name": "evento_inbox_colaborador",
+        "schema": "public",
+        "status": "enabled",
+        "table": "evento_inbox",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER evento_inbox_pedido_formalizado AFTER INSERT ON evento_inbox FOR EACH ROW EXECUTE FUNCTION evento_inbox_efeito_pedido_formalizado()",
+        "events": "INSERT",
+        "function": "public.evento_inbox_efeito_pedido_formalizado",
+        "level": "ROW",
+        "name": "evento_inbox_pedido_formalizado",
         "schema": "public",
         "status": "enabled",
         "table": "evento_inbox",

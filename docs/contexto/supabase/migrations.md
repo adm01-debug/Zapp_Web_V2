@@ -1310,4 +1310,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261219266000 | [indice_reaper_lease_ai_jobs](migrations/20261219266000_indice_reaper_lease_ai_jobs.sql) | 1 |
 | 20261219276000 | [inbox_unread_total_contexto_unico](migrations/20261219276000_inbox_unread_total_contexto_unico.sql) | 1 |
 | 20261219296000 | [sla_violations_ciclo_vigente](migrations/20261219296000_sla_violations_ciclo_vigente.sql) | 1 |
+| 20261221120000 | [integ_pedido_formalizado_atribui_conversao_talkx](migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql) | 30 |
 | 20261221130000 | [x040_religa_job_recompute_purchase_metrics](migrations/20261221130000_x040_religa_job_recompute_purchase_metrics.sql) | 1 |

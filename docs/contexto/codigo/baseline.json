@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fe6b5c49fd4050cada52fc1e7cbce99eaef77981",
+  "commit": "ee14dea66e18ba95d7eff42977040d57a6405343",
   "branch": "main",
-  "data_commit": "2026-12-21T13:05:20-03:00",
+  "data_commit": "2026-12-21T14:05:17-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ee14dea6",
+    "data": "2026-12-21",
+    "assunto": "fix(ci): harness de banco enxerga a imagem baixada por digest (#4336)"
+   },
    {
     "sha": "fe6b5c49",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "66b72600",
     "data": "2026-12-20",
     "assunto": "fix(tipos): tira o ReturnType do rpc do mock da caixa Gmail (#4290)"
-   },
-   {
-    "sha": "ea6870e8",
-    "data": "2026-12-20",
-    "assunto": "fix(tipos): fecha o TS2589 nos 6 casos de tipo inline do rpc (#4289)"
    }
   ],
-  "arquivos_mudados_7d": 1005,
+  "arquivos_mudados_7d": 1000,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 817
+    "mudancas": 816
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15570,
   "arquivos_codigo": 5711,
-  "linhas_codigo": 1050823,
+  "linhas_codigo": 1050881,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -660,7 +660,7 @@
   },
   "scripts/ci": {
    "arquivos": 238,
-   "linhas": 51317
+   "linhas": 51375
   },
   "scripts/db": {
    "arquivos": 2,

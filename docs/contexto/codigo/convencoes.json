@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): harness de banco enxerga a imagem baixada por digest (#4336)",
    "fix(talkx): religa o job de recalculo do RFM (X040) que ficou desligado (#4321)",
    "chore(db): sincronizar artefatos derivados do banco (#4325)",
    "perf(sla): check_sla_violations percorre 4.246 linhas para 873 contatos (#4314)",
-   "perf(inbox): computar o contexto de visibilidade uma vez, nao 2.543 vezes por chamada (#4311)",
-   "docs(pendencias): tarefas-api não tem consumidor e deixa o deploy de edges vermelho há 10 runs (#4309)"
+   "perf(inbox): computar o contexto de visibilidade uma vez, nao 2.543 vezes por chamada (#4311)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

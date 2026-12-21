@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-21 21:48 UTC
+
+- **colunas** adicionado (14): `public.talkx_compra_evento.atualizado_em`, `public.talkx_compra_evento.campaign_id`, `public.talkx_compra_evento.champions_pedido_id`, `public.talkx_compra_evento.conversion_id`, `public.talkx_compra_evento.criado_em`, `public.talkx_compra_evento.evento_id`, `public.talkx_compra_evento.formalizado_em`, `public.talkx_compra_evento.motivo`, `public.talkx_compra_evento.recipient_id`, `public.talkx_compra_evento.singu_contato_id`, `public.talkx_compra_evento.singu_empresa_id`, `public.talkx_compra_evento.status`, `public.talkx_compra_evento.valor`, `public.talkx_compra_evento.zapp_contact_id`
+- **constraints** adicionado (5): `public.talkx_compra_evento.talkx_compra_evento_campaign_id_fkey`, `public.talkx_compra_evento.talkx_compra_evento_pkey`, `public.talkx_compra_evento.talkx_compra_evento_recipient_id_fkey`, `public.talkx_compra_evento.talkx_compra_evento_status_check`, `public.talkx_compra_evento.talkx_compra_evento_zapp_contact_id_fkey`
+- **functions** adicionado (5): `public.evento_inbox_efeito_pedido_formalizado()`, `public.eventos_aplicar_efeito_pedido_formalizado(p_tipo text, p_ids jsonb, p_dados jsonb)`, `public.eventos_reaplicar_pedidos(p_limite integer)`, `public.talkx_contato_do_singu(p_singu_contato_id text, p_singu_empresa_id text)`, `public.talkx_registrar_venda_pedido(p_pedido_id text, p_contato_singu text, p_empresa_singu text, p_ocorrido_em timestamp with time zone, p_valor numeric, p_fonte text, p_dados jsonb)`
+- **functions** alterado (1): `public.record_talkx_conversion(p_campaign_id uuid, p_external_ref text, p_value numeric, p_source text, p_currency text, p_link_id uuid, p_recipient_id uuid, p_occurred_at timestamp with time zone, p_attribution jsonb)`
+- **indexes** adicionado (3): `public.talkx_compra_evento_contato_idx`, `public.talkx_compra_evento_pkey`, `public.talkx_compra_evento_status_idx`
+- **lints** adicionado (3): `fk_without_index:public.talkx_compra_evento.talkx_compra_evento_campaign_id_fkey`, `fk_without_index:public.talkx_compra_evento.talkx_compra_evento_recipient_id_fkey`, `rls_no_policies:public.talkx_compra_evento`
+- **migrations** adicionado (1): `20261221120000_integ_pedido_formalizado_atribui_conversao_talkx`
+- **tabelas** adicionado (1): `public.talkx_compra_evento`
+- **triggers** adicionado (1): `public.evento_inbox.evento_inbox_pedido_formalizado`
+
 ## 2026-12-21 17:48 UTC
 
 - **functions** alterado (1): `public.talkx_recompute_purchase_metrics(p_limit integer)`

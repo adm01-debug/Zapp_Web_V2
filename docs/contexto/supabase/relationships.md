@@ -275,6 +275,9 @@
 | public.talkx_campaigns | template_id | public.talkx_templates | id | SET NULL | NO ACTION |
 | public.talkx_campaigns | template_version_id | public.talkx_template_versions | id | SET NULL | NO ACTION |
 | public.talkx_campaigns | whatsapp_connection_id | public.whatsapp_connections | id | NO ACTION | NO ACTION |
+| public.talkx_compra_evento | campaign_id | public.talkx_campaigns | id | SET NULL | NO ACTION |
+| public.talkx_compra_evento | recipient_id | public.talkx_recipients | id | SET NULL | NO ACTION |
+| public.talkx_compra_evento | zapp_contact_id | public.contacts | id | SET NULL | NO ACTION |
 | public.talkx_contact_attributes | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.talkx_conversions | campaign_id | public.talkx_campaigns | id | CASCADE | NO ACTION |
 | public.talkx_conversions | link_id | public.talkx_links | id | SET NULL | NO ACTION |

@@ -52,6 +52,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | evento_inbox_colaborador | AFTER | INSERT | ROW | enabled | public.evento_inbox_efeito_colaborador |
+| evento_inbox_pedido_formalizado | AFTER | INSERT | ROW | enabled | public.evento_inbox_efeito_pedido_formalizado |
 
 
 ## Grants
