@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { formatRelativeTime } from '@/lib/formatters';
 import { navigateToView } from '@/hooks/system/useNavigationHistory';
 import { useContactCrm360, useContactLeadScore, useAdvanceDealStage } from '@/hooks/crm/useContactCrm360';
+import type { Crm360Deal } from '@/hooks/crm/useContactCrm360';
 import { useContactEnrichedQuery } from '@/hooks/crm/useContactEnrichedData';
 import { useNextBestAction } from '@/hooks/chat/useNextBestAction';
 import { useMyWorkItems } from '@/integrations/promo-tarefas';
@@ -17,6 +18,8 @@ import type { ConversationTab } from '../chat/ConversationTabs';
 import { KpiStrip } from './KpiStrip';
 import { SectionCard } from './SectionCard';
 import { OpenDealsList } from './OpenDealsList';
+import { DealFormDialog } from './DealFormDialog';
+import { CloseDealDialog } from './CloseDealDialog';
 import { buildEditContactShape } from '../contact-details/editContactShape';
 
 const EditContactDialog = lazy(() =>
@@ -55,6 +58,21 @@ export function Crm360Tab({ conversation, messages, onTabChange }: Crm360TabProp
   // não declara a coluna. Ausente/nulo aparece como "Sem origem" — nunca um valor inventado.
   const leadOrigin = (conversation.contact as { lead_origin?: string | null }).lead_origin ?? null;
   const [editOpen, setEditOpen] = useState(false);
+
+  // CRM interno: criacao/edicao/fechamento de negocio. Sem isso o funil nunca
+  // recebia registros e o Zapp nao conseguia registrar venda (substituto do Bitrix).
+  const [dealFormOpen, setDealFormOpen] = useState(false);
+  const [dealBeingEdited, setDealBeingEdited] = useState<Crm360Deal | null>(null);
+  const [closeTarget, setCloseTarget] = useState<{ deal: Crm360Deal; outcome: 'won' | 'lost' } | null>(null);
+
+  const openNewDeal = () => {
+    setDealBeingEdited(null);
+    setDealFormOpen(true);
+  };
+  const openEditDeal = (deal: Crm360Deal) => {
+    setDealBeingEdited(deal);
+    setDealFormOpen(true);
+  };
 
   const { data: crm360 } = useContactCrm360(contactId);
   const { actions: nextActions } = useNextBestAction(contactId, contactName);
@@ -136,7 +154,23 @@ export function Crm360Tab({ conversation, messages, onTabChange }: Crm360TabProp
           )}
         </SectionCard>
 
-        <SectionCard icon={Target} title="Etapa no funil" action={{ label: 'Ver tarefas →', onClick: () => navigateToView('tasks') }}>
+        <SectionCard
+          icon={Target}
+          title="Etapa no funil"
+          action={{ label: 'Ver tarefas →', onClick: () => navigateToView('tasks') }}
+          headerRight={
+            crm360?.currentDeal ? (
+              <button
+                type="button"
+                onClick={openNewDeal}
+                disabled={!crm360 || crm360.stages.length === 0}
+                className="h-7 px-3 rounded-lg bg-primary/15 text-primary text-xs font-semibold hover:bg-primary/25 transition-colors disabled:opacity-50"
+              >
+                + Negócio
+              </button>
+            ) : null
+          }
+        >
           {crm360?.currentDeal ? (
             <>
               <ol className="flex items-center gap-1 overflow-x-auto">
@@ -183,15 +217,36 @@ export function Crm360Tab({ conversation, messages, onTabChange }: Crm360TabProp
                 ))}
               </ol>
               <p className="text-sm text-muted-foreground">Nenhuma negociação aberta</p>
-              <button type="button" onClick={() => navigateToView('tasks')} className="h-8 px-3 rounded-lg bg-primary/15 text-primary text-xs font-semibold hover:bg-primary/25">
+              <button
+                type="button"
+                onClick={openNewDeal}
+                disabled={!crm360 || crm360.stages.length === 0}
+                className="h-8 px-3 rounded-lg bg-primary/15 text-primary text-xs font-semibold hover:bg-primary/25 disabled:opacity-50"
+              >
+                Novo negócio
+              </button>
+              <button type="button" onClick={() => navigateToView('tasks')} className="text-xs text-muted-foreground hover:underline">
                 Abrir Tarefas
               </button>
             </div>
           )}
         </SectionCard>
 
-        <SectionCard icon={FileText} title="Propostas em aberto" tone="blue">
-          <OpenDealsList deals={crm360?.openDeals ?? []} limit={3} />
+        <SectionCard
+          icon={FileText}
+          title="Propostas em aberto"
+          tone="blue"
+          action={{ label: '+ Negócio', onClick: openNewDeal, variant: 'pill' }}
+        >
+          <OpenDealsList
+            deals={crm360?.openDeals ?? []}
+            limit={3}
+            actions={{
+              onWin: (deal) => setCloseTarget({ deal, outcome: 'won' }),
+              onLose: (deal) => setCloseTarget({ deal, outcome: 'lost' }),
+              onEdit: openEditDeal,
+            }}
+          />
         </SectionCard>
 
         <SectionCard icon={Target} title="Produtos de interesse">
@@ -263,6 +318,22 @@ export function Crm360Tab({ conversation, messages, onTabChange }: Crm360TabProp
           )}
         </SectionCard>
       </div>
+
+      <DealFormDialog
+        open={dealFormOpen}
+        onOpenChange={setDealFormOpen}
+        contactId={contactId}
+        stages={crm360?.stages ?? []}
+        deal={dealBeingEdited}
+      />
+
+      <CloseDealDialog
+        open={!!closeTarget}
+        onOpenChange={(open) => { if (!open) setCloseTarget(null); }}
+        contactId={contactId}
+        deal={closeTarget?.deal ?? null}
+        outcome={closeTarget?.outcome ?? 'won'}
+      />
     </div>
   );
 }
