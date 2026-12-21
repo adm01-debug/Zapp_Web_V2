@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "e6cc21e6d53ee7fd21feb89d3b886786d6bb5811",
+  "sha": "ab9f008aa048692956b356154e3993d7341f10b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-21 03:11 UTC",
-  "files_total": 15428,
+  "generated_at": "2026-12-21 04:15 UTC",
+  "files_total": 15429,
   "code_files": 8887,
   "code_lines": 1358753
  },
@@ -489475,10 +489475,19 @@
   }
  },
  "git": {
-  "sha": "e6cc21e6d53ee7fd21feb89d3b886786d6bb5811",
+  "sha": "ab9f008aa048692956b356154e3993d7341f10b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ab9f008a",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(pendências): inventário medido dos objetos de banco sem caminho até a tela (#4300)",
+    "files": [
+     "docs/pendencias/objetos-de-banco-sem-tela.md"
+    ]
+   },
    {
     "sha": "e6cc21e6",
     "date": "2026-12-21",
@@ -489962,16 +489971,6 @@
      "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx",
      "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx"
     ]
-   },
-   {
-    "sha": "1c99fe7d",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "Conserta o deploy das edges, vermelho na main desde 15/12 (#4267)",
-    "files": [
-     "scripts/edge-deploy/smoke-functions.mjs",
-     "scripts/edge-deploy/smoke-functions.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -489998,6 +489997,10 @@
    [
     "ESTADO.md",
     2
+   ],
+   [
+    "docs/pendencias/objetos-de-banco-sem-tela.md",
+    1
    ],
    [
     "src/components/diagnostics/DiagnosticsView.tsx",
@@ -490049,10 +490052,6 @@
    ],
    [
     "docs/contexto/codigo/componentes.json",
-    1
-   ],
-   [
-    "docs/contexto/codigo/convencoes.json",
     1
    ]
   ]

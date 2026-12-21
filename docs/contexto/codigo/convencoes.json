@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(pendências): inventário medido dos objetos de banco sem caminho até a tela (#4300)",
    "feat(diagnóstico): mostra as quedas e os religamentos automáticos da conexão (#4299)",
    "feat(admin): tela para escolher por qual conexão cada sistema externo envia (#4298)",
    "chore(contexto): main recebe o snapshot gerado (automatico) (#4265)",
-   "docs(pendencias): mapeia as 9 colisoes de versao de migration nas PRs abertas (#4296)",
-   "chore(types): remove o cast do client nas RPCs de tarefas e departamento (#4295)"
+   "docs(pendencias): mapeia as 9 colisoes de versao de migration nas PRs abertas (#4296)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

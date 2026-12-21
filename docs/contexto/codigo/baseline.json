@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e6cc21e6d53ee7fd21feb89d3b886786d6bb5811",
+  "commit": "ab9f008aa048692956b356154e3993d7341f10b6",
   "branch": "main",
-  "data_commit": "2026-12-21T00:10:15-03:00",
+  "data_commit": "2026-12-21T00:24:30-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ab9f008a",
+    "data": "2026-12-21",
+    "assunto": "docs(pendências): inventário medido dos objetos de banco sem caminho até a tela (#4300)"
+   },
    {
     "sha": "e6cc21e6",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "26d50e8b",
     "data": "2026-12-20",
     "assunto": "fix(e2e): fixa o tema pelo localStorage antes de abrir o Email (#4278)"
-   },
-   {
-    "sha": "49567ab6",
-    "data": "2026-12-20",
-    "assunto": "feat(tarefas): RPCs de tela para regras, robôs e modelos de aviso (#4276)"
    }
   ],
-  "arquivos_mudados_7d": 1008,
+  "arquivos_mudados_7d": 1009,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15564,
+  "arquivos_total": 15565,
   "arquivos_codigo": 5711,
   "linhas_codigo": 1050715,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 3149,
   "workflows": 26,
   "scripts": 477,
-  "docs_md": 4036
+  "docs_md": 4037
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
