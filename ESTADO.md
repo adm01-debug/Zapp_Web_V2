@@ -21,7 +21,7 @@ partir do código e falha quando:
 
 | Grupo | Edges |
 |---|---|
-| A | 72 |
+| A | 73 |
 | B | 2 |
 | C | 10 |
 | D | 9 |
