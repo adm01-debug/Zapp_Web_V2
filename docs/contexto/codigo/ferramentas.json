@@ -3406,6 +3406,8 @@
    "revoke_auth_sessions",
    "set_team_member_role",
    "talkx_recipient_is_suppressed",
+   "tarefas_admin_config_listar",
+   "tarefas_admin_config_salvar",
    "user_has_permission"
   ],
   "guards": [

@@ -12368,10 +12368,13 @@
    "hooks_exportados": [
     "useTarefasConfigAdmin"
    ],
-   "linhas": 99,
+   "linhas": 96,
    "dominio": "hooks/settings",
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "tarefas_admin_config_listar",
+    "tarefas_admin_config_salvar"
+   ],
    "edges": [],
    "hooks_internos": [
     "useMutation",
@@ -14133,17 +14136,20 @@
     "useRemoveDepartmentMember",
     "useSaveDepartmentWhatsApp"
    ],
-   "linhas": 315,
+   "linhas": 313,
    "dominio": "hooks/team-chat",
    "tabelas": [
     "department_audit_logs",
     "department_invitations"
    ],
    "rpcs": [
+    "add_department_member",
     "create_department_invite",
+    "delete_department_invite",
     "get_department_whatsapp_config",
     "get_department_whatsapp_connection_name",
     "get_team_profiles",
+    "remove_department_member",
     "set_department_whatsapp_config"
    ],
    "edges": [],

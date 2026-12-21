@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2dab21bed7502622b37a7a0992ad21e77eb38932",
+  "commit": "856db184b26707cc5aceaf5ffbba05997d574130",
   "branch": "main",
-  "data_commit": "2026-12-21T00:48:56Z",
+  "data_commit": "2026-12-20T22:20:17-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "856db184",
+    "data": "2026-12-20",
+    "assunto": "chore(types): remove o cast do client nas RPCs de tarefas e departamento (#4295)"
+   },
    {
     "sha": "2dab21be",
     "data": "2026-12-21",
@@ -126,11 +131,6 @@
     "sha": "1e16f646",
     "data": "2026-12-20",
     "assunto": "feat(admin): tela dos sistemas externos que enviam pelo Zapp (#4270)"
-   },
-   {
-    "sha": "1c99fe7d",
-    "data": "2026-12-20",
-    "assunto": "Conserta o deploy das edges, vermelho na main desde 15/12 (#4267)"
    }
   ],
   "arquivos_mudados_7d": 885,
@@ -180,11 +180,11 @@
     "mudancas": 198
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 156
+    "pasta": "src/components/contacts",
+    "mudancas": 155
    },
    {
-    "pasta": "src/components/contacts",
+    "pasta": "src/hooks/__tests__",
     "mudancas": 155
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15559,
   "arquivos_codigo": 5705,
-  "linhas_codigo": 1049707,
+  "linhas_codigo": 1049702,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -788,7 +788,7 @@
   },
   "src/hooks": {
    "arquivos": 1214,
-   "linhas": 192558
+   "linhas": 192553
   },
   "src/i18n": {
    "arquivos": 2,
@@ -1365,8 +1365,10 @@
    "talkx_settings"
   ],
   "rpcs_sem_definicao": [
+   "add_department_member",
    "admin_set_role",
    "complete_crm_sync_outbox",
+   "delete_department_invite",
    "get_companies_by_phones_batch",
    "get_contact_360_by_phone",
    "has_role",
@@ -1376,6 +1378,7 @@
    "multiplix_resolve_recipients",
    "multiplix_search_audience",
    "record_incoming_call_event",
+   "remove_department_member",
    "sync_interaction_from_zapp",
    "zapp_catalog_stats"
   ],

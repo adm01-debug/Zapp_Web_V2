@@ -39407,6 +39407,11 @@
    "usada_em": 1
   },
   {
+   "nome": "add_department_member",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "add_wa_tag_if_not_exists",
    "definida": true,
    "usada_em": 1
@@ -39719,6 +39724,11 @@
   {
    "nome": "delete_contacts",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "delete_department_invite",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -40412,6 +40422,11 @@
    "usada_em": 1
   },
   {
+   "nome": "remove_department_member",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "remove_team_member",
    "definida": true,
    "usada_em": 1
@@ -40793,6 +40808,16 @@
   },
   {
    "nome": "talkx_upsert_link",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefas_admin_config_listar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefas_admin_config_salvar",
    "definida": true,
    "usada_em": 1
   },

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2dab21bed7502622b37a7a0992ad21e77eb38932",
+  "sha": "856db184b26707cc5aceaf5ffbba05997d574130",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-21 01:17 UTC",
+  "generated_at": "2026-12-21 01:23 UTC",
   "files_total": 15423,
   "code_files": 8883,
-  "code_lines": 1357260
+  "code_lines": 1357255
  },
  "version": "1.3.2",
- "facts_hash": "f80e0935e33db996",
+ "facts_hash": "7d60170798ee73f3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93667,7 +93667,7 @@
   {
    "module": "src/hooks",
    "files": 1214,
-   "lines": 192558,
+   "lines": 192553,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -100760,6 +100760,9 @@
    "accept_department_invite": [
     "src/hooks/team-chat/useRedeemDepartmentInvite.ts"
    ],
+   "add_department_member": [
+    "src/hooks/team-chat/useDepartmentManagement.ts"
+   ],
    "add_wa_tag_if_not_exists": [
     "supabase/functions/_shared/evolution-webhook-handlers.ts"
    ],
@@ -100982,6 +100985,9 @@
    ],
    "delete_contacts": [
     "src/components/contacts/BulkActionsBar.tsx"
+   ],
+   "delete_department_invite": [
+    "src/hooks/team-chat/useDepartmentManagement.ts"
    ],
    "delete_talkx_template": [
     "src/hooks/integrations/useTalkXTemplates.ts"
@@ -101517,6 +101523,9 @@
    "remind_me_about_message": [
     "src/hooks/chat/useRemindMessage.ts"
    ],
+   "remove_department_member": [
+    "src/hooks/team-chat/useDepartmentManagement.ts"
+   ],
    "remove_team_member": [
     "src/hooks/team-chat/useTeamChatMutations.ts"
    ],
@@ -101775,6 +101784,12 @@
    ],
    "talkx_upsert_link": [
     "src/hooks/integrations/useTalkXLinks.ts"
+   ],
+   "tarefas_admin_config_listar": [
+    "src/hooks/settings/useTarefasConfigAdmin.ts"
+   ],
+   "tarefas_admin_config_salvar": [
+    "src/hooks/settings/useTarefasConfigAdmin.ts"
    ],
    "tarefas_api_atualizar": [
     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
@@ -432371,7 +432386,7 @@
   },
   "src/hooks/settings/useTarefasConfigAdmin.ts": {
    "path": "src/hooks/settings/useTarefasConfigAdmin.ts",
-   "lines": 99,
+   "lines": 96,
    "exports": [
     "interface ItemConfigTarefas",
     "type MotivoConfigTarefas",
@@ -432379,6 +432394,10 @@
     "const QUERY_KEY_CONFIG_TAREFAS",
     "interface ResultadoConfigTarefas",
     "function useTarefasConfigAdmin"
+   ],
+   "rpc": [
+    "tarefas_admin_config_listar",
+    "tarefas_admin_config_salvar"
    ],
    "enums": [
     {
@@ -436386,7 +436405,7 @@
   },
   "src/hooks/team-chat/useDepartmentManagement.ts": {
    "path": "src/hooks/team-chat/useDepartmentManagement.ts",
-   "lines": 315,
+   "lines": 313,
    "exports": [
     "interface DepartmentProfile",
     "interface DepartmentAuditLog",
@@ -436429,10 +436448,13 @@
     ]
    },
    "rpc": [
+    "add_department_member",
     "create_department_invite",
+    "delete_department_invite",
     "get_department_whatsapp_config",
     "get_department_whatsapp_connection_name",
     "get_team_profiles",
+    "remove_department_member",
     "set_department_whatsapp_config"
    ],
    "params": [
@@ -489125,10 +489147,20 @@
   }
  },
  "git": {
-  "sha": "2dab21bed7502622b37a7a0992ad21e77eb38932",
+  "sha": "856db184b26707cc5aceaf5ffbba05997d574130",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "856db184",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "chore(types): remove o cast do client nas RPCs de tarefas e departamento (#4295)",
+    "files": [
+     "src/hooks/settings/useTarefasConfigAdmin.ts",
+     "src/hooks/team-chat/useDepartmentManagement.ts"
+    ]
+   },
    {
     "sha": "2dab21be",
     "date": "2026-12-21",
@@ -489495,22 +489527,20 @@
     "files": [
      "docs/PRONTO_PRODUCAO.md"
     ]
-   },
-   {
-    "sha": "034f192d",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(automations): badge deixa de negar o motor de execução que já existe (#4255)",
-    "files": [
-     "src/components/automations/AutomationCard.tsx",
-     "src/components/automations/__tests__/AutomationCard.honestidadeStatus.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/DB-INVENTORY.md",
     4
+   ],
+   [
+    "src/hooks/settings/useTarefasConfigAdmin.ts",
+    2
+   ],
+   [
+    "src/hooks/team-chat/useDepartmentManagement.ts",
+    2
    ],
    [
     "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
@@ -489578,14 +489608,6 @@
    ],
    [
     "src/hooks/analytics/useAIUsageDashboard.ts",
-    1
-   ],
-   [
-    "src/hooks/copilot/useCopilotRetention.ts",
-    1
-   ],
-   [
-    "src/services/deadLetter.service.ts",
     1
    ]
   ]

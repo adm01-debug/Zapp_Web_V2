@@ -10757,7 +10757,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/settings/useTarefasConfigAdmin.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
   ],
   "src/hooks/shortcuts/defaultShortcuts.ts": [
    "src/hooks/ui/useCustomShortcuts.ts"
