@@ -519,3 +519,49 @@ abertos para 877 contatos distintos, sem nenhuma duplicata.
    novas, mas **não limpa as antigas**: isso é escrita/deleção de dado em
    produção e **depende de decisão do dono**, fora da autorização dada, que
    cobre objetos de banco.
+
+## O gargalo real: 32 PRs prontas estão fora da fila (21/12/2026)
+
+Varredura de todas as PRs abertas não-rascunho: **32 têm os quatro checks
+obrigatórios verdes, não têm conflito, e não entram na fila de merge** porque
+`scripts/ci/fila-merge.mjs:81` exige `autoMergeRequest` e nenhuma delas o tem:
+
+```js
+if (pr.isDraft || !pr.autoMergeRequest || (pr.baseRefName && pr.baseRefName !== 'main')) return 'fora';
+```
+
+Não é uma PR esquecida: é o estado normal de quase todas. Quem não liga o
+auto-merge fica invisível para a fila para sempre, por mais verde que esteja.
+
+### As que entregam o que está sendo cobrado como "sem tela"
+
+| PR | Entrega |
+|---|---|
+| #4301 | a tela das vozes do Multiplix — *"a edge existia e ninguém a chamava"* |
+| #4246 | `queue_alert_dismissals` volta a aceitar insert; FK e RLS se contradiziam (FILA-PER) |
+| #4139 | SLA de 1ª resposta por fila chega ao painel (DASH-022) |
+| #4064 | LGPD: direitos do titular — fila, portabilidade e eliminação |
+| #4248 | arquivar grupo em vez de apagar (ZAPP-03) |
+| #4135, #4114, #4136, #3956, #3991 | lixeira e exclusão de contato |
+| #4274, #4273, #4242, #4093, #4030 | funções que só existiam em produção, reconciliadas no repo |
+| #4247 | o conserto do retry 500/502/503 da própria fila |
+
+### Correção de duas linhas desta lista de pendências
+
+- **"Tela do TTS/vozes do Multiplix faltando"** — errado. A tela está escrita na
+  #4301 (`MultiplixVoicesPanel.tsx` novo, `MultiplixView.tsx` alterada, nove
+  arquivos de teste), com os 4 checks verdes e sem conflito. Falta ligar o
+  auto-merge. As PRs que colidiam com ela (#4119, #4250) estão as duas `dirty`.
+- **"FILA-PER sem tela"** — errado. A tela está na #4055
+  (`QueuesView.tsx`, `useQueueAlertDismissals.ts` e testes) e o conserto do
+  banco na #4246. A #4055 está `dirty` por conflito com a #3893 na migration
+  `20261213150000`, e `fila-merge.mjs:82` é explícito: *"conflito: só o autor
+  resolve"*.
+
+### O que isto não afirma
+
+Que as 32 devam ser mergeadas. Algumas estão paradas por motivo legítimo já
+registrado nesta sessão — #4142 e #4297 são atestação de hash do Vault, #3968
+desliga crons, #4064 mexe em dado de titular. O fato objetivo é só este: estão
+prontas e a fila não as enxerga. Ligar o auto-merge de cada uma é decisão do
+dono, porque merge é produção.
