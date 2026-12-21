@@ -1289,6 +1289,91 @@
       "reason": "format-only",
       "related_migration": null,
       "justification": "Divergencia apenas de formatacao: arquivo e ledger possuem os mesmos statements (mesmo ledger_statements_sha256); o arquivo versionado foi formatado/reescrito de forma estavel, sem alterar efeito em producao. Ambos os conteudos ficam fixados por hashes independentes, sem reescrever o ledger historico."
+    },
+    {
+      "version": "20261209053000",
+      "filename": "20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
+      "file_sha256": "bda85df6f4dd25ae3e0dabc668400de73b9bd8fa9314148099c9448ab2440e29",
+      "kind": "ledger-only/name-and-file-pinned",
+      "ledger_name": "058_lgpd_purge_cron_service_role_claim",
+      "justification": "A migration 20261209053000 esta no ledger apenas com versao e nome (058_lgpd_purge_cron_service_role_claim): statements NULL, sem SQL ou hash historico. Arquivo reconstruido do schema vivo pelo PR #4274 em 20/12/2026 (pg_get_functiondef, pg_proc.proacl e pg_proc.proconfig). A excecao name-and-file-pinned fixa os bytes do replay sem apresentar o arquivo como prova historica do SQL originalmente executado."
+    },
+    {
+      "version": "20261209073000",
+      "filename": "20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql",
+      "file_sha256": "68f9ebad1f2d7838448f8c7e0bef083d93bc9a36bca43918868a6f641715998a",
+      "kind": "ledger-only/name-and-file-pinned",
+      "ledger_name": "f12_r9_transfer_dept_dept_audit_is_admin",
+      "justification": "A migration 20261209073000 esta no ledger apenas com versao e nome (f12_r9_transfer_dept_dept_audit_is_admin): statements NULL, sem SQL ou hash historico. Arquivo original da PR #3817 (fechada sem merge apos a mudanca ter sido aplicada em producao), mantido pela PR #4102. A excecao name-and-file-pinned fixa os bytes do replay sem apresentar o arquivo como prova historica do SQL originalmente executado."
+    },
+    {
+      "version": "20261209130000",
+      "filename": "20261209130000_l04_motor_de_fluxos_chatbot.sql",
+      "file_sha256": "86ea332b8b667526f5a6563c3eaec81412b8eb59559bfd59ff727cbc3bc8f1a4",
+      "kind": "ledger-only/name-and-file-pinned",
+      "ledger_name": "l04_motor_de_fluxos_chatbot",
+      "justification": "A migration 20261209130000 esta no ledger apenas com versao e nome (l04_motor_de_fluxos_chatbot): statements NULL, sem SQL ou hash historico. Arquivo original do PR #3880 com o SQL aplicado em producao sem registro de statements. A excecao name-and-file-pinned fixa os bytes do replay sem apresentar o arquivo como prova historica do SQL originalmente executado."
+    },
+    {
+      "version": "20261209181000",
+      "filename": "20261209181000_bot_pausa_quando_humano_responde.sql",
+      "file_sha256": "c18ed59386efa56647ba094fff9fb9977441cc06534cb4cace1e69843f4f14df",
+      "kind": "ledger-only/name-and-file-pinned",
+      "ledger_name": "bot_pausa_quando_humano_responde",
+      "justification": "A migration 20261209181000 esta no ledger apenas com versao e nome (bot_pausa_quando_humano_responde): statements NULL, sem SQL ou hash historico. Arquivo reconstruido do schema vivo pelo PR #4242 em 18/12/2026 (pg_get_functiondef e pg_get_triggerdef). A excecao name-and-file-pinned fixa os bytes do replay sem apresentar o arquivo como prova historica do SQL originalmente executado."
+    },
+    {
+      "version": "20261210090000",
+      "filename": "20261210090000_r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor.sql",
+      "file_sha256": "115c1eb29c683dd0607831b900a5169a71955c33b584ec5c7a97a7bd08cec775",
+      "kind": "ledger-only/name-and-file-pinned",
+      "ledger_name": "r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor",
+      "justification": "A migration 20261210090000 esta no ledger apenas com versao e nome (r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor): statements NULL, sem SQL ou hash historico. Arquivo original da PR #3817 (fechada sem merge apos a mudanca ter sido aplicada em producao), mantido pela PR #4102. A excecao name-and-file-pinned fixa os bytes do replay sem apresentar o arquivo como prova historica do SQL originalmente executado."
+    },
+    {
+      "version": "20261210120000",
+      "filename": "20261210120000_w41_inline_visibility_predicate_search_contacts.sql",
+      "file_sha256": "8fe180a054a760688257eff367e0434e324e6c97013b399a05d2f1899365deb9",
+      "kind": "ledger-only/name-and-file-pinned",
+      "ledger_name": "w41_inline_visibility_predicate_search_contacts",
+      "justification": "A migration 20261210120000 esta no ledger apenas com versao e nome (w41_inline_visibility_predicate_search_contacts): statements NULL, sem SQL ou hash historico. Arquivo reconstruido do schema vivo pelo PR #4274 em 20/12/2026 (pg_get_functiondef e pg_proc.proacl). A excecao name-and-file-pinned fixa os bytes do replay sem apresentar o arquivo como prova historica do SQL originalmente executado."
+    },
+    {
+      "version": "20261212000100",
+      "filename": "20261212000100_tc005_membros_e_convites_por_rpc.sql",
+      "file_sha256": "fa871abf58faa976096cdc2cce4772917436ca8f3c9269950e8a9005d8b67c4a",
+      "kind": "ledger-only/name-and-file-pinned",
+      "ledger_name": "tc005_membros_e_convites_por_rpc",
+      "justification": "A migration 20261212000100 esta no ledger apenas com versao e nome (tc005_membros_e_convites_por_rpc): statements NULL, sem SQL ou hash historico. Arquivo reconstruido do schema vivo pelo PR #4273 em 20/12/2026 (pg_get_functiondef e information_schema.routine_privileges). A excecao name-and-file-pinned fixa os bytes do replay sem apresentar o arquivo como prova historica do SQL originalmente executado."
+    },
+    {
+      "version": "20261212070000",
+      "filename": "20261212070000_filaper_dispensa_alerta_de_fila.sql",
+      "file_sha256": "4ca5891c775f6e0d9cb51e23fa876225eb2552c960bfa4f53149edbe38db8dd6",
+      "kind": "ledger-only/name-and-file-pinned",
+      "ledger_name": "filaper_dispensa_alerta_de_fila",
+      "justification": "A migration 20261212070000 esta no ledger apenas com versao e nome (filaper_dispensa_alerta_de_fila): statements NULL, sem SQL ou hash historico. Arquivo reconstruido do schema vivo pelo PR #4249 em 18/12/2026 (pg_get_functiondef e catalogo de policies/grants). A excecao name-and-file-pinned fixa os bytes do replay sem apresentar o arquivo como prova historica do SQL originalmente executado."
+    },
+    {
+      "version": "20261212100000",
+      "filename": "20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql",
+      "file_sha256": "6370cc72172e4867071e86b89798882fde0021032a059c8bd529471e58c44883",
+      "kind": "ledger-only/name-and-file-pinned",
+      "ledger_name": "ia108c_posse_pelo_eco_do_aparelho",
+      "justification": "A migration 20261212100000 esta no ledger apenas com versao e nome (ia108c_posse_pelo_eco_do_aparelho): statements NULL, sem SQL ou hash historico. Arquivo reconstruido do schema vivo pelo PR #4242 em 18/12/2026 (pg_get_functiondef). A excecao name-and-file-pinned fixa os bytes do replay sem apresentar o arquivo como prova historica do SQL originalmente executado."
+    },
+    {
+      "version": "20261219246000",
+      "filename": "20261219246000_declara_queue_alert_dismissals.sql",
+      "file_sha256": "2c05bd4d540923510e6236f58b42e17dad8d7402a54460ad3dbffa1f86936894",
+      "file_sql_sha256": "c450ca64ade751e8455fe1319f9453f3190c6758c64d611c45d919cf11ebfb39",
+      "ledger_name": "declara_queue_alert_dismissals",
+      "ledger_statements_sha256": "a3df0a0a79ebacf8a5eba6c817fd689eb6489265c6da20e8f4a2e173f6850a86",
+      "ledger_sql_sha256": "03764f169b9b1a1f98467c485813eb1fc1c43da87ffd283b5318619d748ab6ce",
+      "kind": "ledger-divergence/pinned-replay",
+      "reason": "format-only",
+      "related_migration": null,
+      "justification": "Divergencia apenas de formato: o ledger e o arquivo declaracao idempotente de queue_alert_dismissals com o mesmo DDL, mas o ledger registra os blocos anonimos com as tags $blk1$/$blk2$/$blk3$ e o arquivo usa $$; os tokens SQL canonicos diferem so pela tag do dollar-quote. Ambos os conteudos ficam fixados por hashes independentes, sem reescrever o ledger historico."
     }
   ]
 }
