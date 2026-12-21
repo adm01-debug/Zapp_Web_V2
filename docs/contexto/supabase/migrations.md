@@ -1307,3 +1307,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261219236000 | [tarefas_config_admin](migrations/20261219236000_tarefas_config_admin.sql) | 7 |
 | 20261219246000 | [declara_queue_alert_dismissals](migrations/20261219246000_declara_queue_alert_dismissals.sql) | 8 |
 | 20261219256000 | [realinha_rls_external_admin](migrations/20261219256000_realinha_rls_external_admin.sql) | 17 |
+| 20261219266000 | [indice_reaper_lease_ai_jobs](migrations/20261219266000_indice_reaper_lease_ai_jobs.sql) | 1 |

@@ -45,6 +45,7 @@ Uso e tamanho em `stats.md`.
 | public.ai_conversation_tags | idx_ai_conversation_tags_contact_id | btree | contact_id | não | sim |  |
 | public.ai_jobs | ai_jobs_idempotency_key_key | btree | idempotency_key | sim | sim |  |
 | public.ai_jobs | ai_jobs_pkey | btree | id | sim | sim |  |
+| public.ai_jobs | idx_ai_jobs_lease_reaper | btree | lease_expires_at | não | sim | `((status = ANY (ARRAY['running'::text, 'partial'::text])) AND (lease_expires_at IS NOT NULL))` |
 | public.ai_jobs | idx_ai_jobs_queued_priority | btree | priority, available_at | não | sim | `(status = 'queued'::text)` |
 | public.ai_jobs | idx_ai_jobs_running_lease | btree | lease_expires_at | não | sim | `(status = 'running'::text)` |
 | public.ai_jobs | idx_ai_jobs_status_expires | btree | status, expires_at | não | sim | `(expires_at IS NOT NULL)` |

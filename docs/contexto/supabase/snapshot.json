@@ -92629,6 +92629,20 @@
       },
       {
         "columns": [
+          "lease_expires_at"
+        ],
+        "definition": "CREATE INDEX idx_ai_jobs_lease_reaper ON public.ai_jobs USING btree (lease_expires_at) WHERE ((status = ANY (ARRAY['running'::text, 'partial'::text])) AND (lease_expires_at IS NOT NULL))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ai_jobs_lease_reaper",
+        "predicate": "((status = ANY (ARRAY['running'::text, 'partial'::text])) AND (lease_expires_at IS NOT NULL))",
+        "schema": "public",
+        "table": "ai_jobs"
+      },
+      {
+        "columns": [
           "priority",
           "available_at"
         ],
@@ -114061,6 +114075,12 @@
         "statements": 17,
         "statements_sha": "149c5aa8f8a428c3",
         "version": "20261219256000"
+      },
+      {
+        "name": "indice_reaper_lease_ai_jobs",
+        "statements": 1,
+        "statements_sha": "c2286243e606241f",
+        "version": "20261219266000"
       }
     ],
     "policies": [

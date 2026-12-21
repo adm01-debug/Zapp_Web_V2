@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e611ad0defa920db1c3374868998806d3878e2b5",
+  "commit": "bf85a59132b4c7108e68d4b65019f06879406218",
   "branch": "main",
-  "data_commit": "2026-12-21T08:44:16-03:00",
+  "data_commit": "2026-12-21T09:09:24-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "bf85a591",
+    "data": "2026-12-21",
+    "assunto": "docs(pendencias): tarefas-api não tem consumidor e deixa o deploy de edges vermelho há 10 runs (#4309)"
+   },
    {
     "sha": "e611ad0d",
     "data": "2026-12-21",
@@ -126,11 +131,6 @@
     "sha": "3f82ece7",
     "data": "2026-12-20",
     "assunto": "fix(departamentos): auditoria volta a gravar pelas RPCs do banco (#4285)"
-   },
-   {
-    "sha": "0f3d7215",
-    "data": "2026-12-20",
-    "assunto": "feat(tarefas): telas de regras, robos e avisos do modulo Tarefas (#4277)"
    }
   ],
   "arquivos_mudados_7d": 1004,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 833
+    "mudancas": 817
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 501
+    "mudancas": 493
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 296
+    "mudancas": 287
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -173,11 +173,11 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 211
+    "mudancas": 209
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 198
+    "mudancas": 184
    },
    {
     "pasta": "src/components/contacts",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -215,19 +215,19 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
     "mudancas": 12
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 12
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 12
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -290,11 +290,11 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
+    "arquivo": "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
     "mudancas": 5
    },
    {
-    "arquivo": "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
+    "arquivo": "docs/pendencias/ca-digo-morto-de-ui-c16.md",
     "mudancas": 5
    }
   ],

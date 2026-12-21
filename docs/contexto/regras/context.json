@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e611ad0defa920db1c3374868998806d3878e2b5",
+  "sha": "bf85a59132b4c7108e68d4b65019f06879406218",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-21 11:49 UTC",
+  "generated_at": "2026-12-21 12:35 UTC",
   "files_total": 15431,
   "code_files": 8888,
   "code_lines": 1358904
@@ -489503,10 +489503,19 @@
   }
  },
  "git": {
-  "sha": "e611ad0defa920db1c3374868998806d3878e2b5",
+  "sha": "bf85a59132b4c7108e68d4b65019f06879406218",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "bf85a591",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): tarefas-api não tem consumidor e deixa o deploy de edges vermelho há 10 runs (#4309)",
+    "files": [
+     "docs/pendencias/edges-orfas-sem-tela.md"
+    ]
+   },
    {
     "sha": "e611ad0d",
     "date": "2026-12-21",
@@ -489984,18 +489993,13 @@
     "files": [
      "src/assets/hero-worldmap.webp"
     ]
-   },
-   {
-    "sha": "d159afeb",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "feat(tarefas): RPCs de admin para a configuracao do modulo (#4280)",
-    "files": [
-     "supabase/migrations/20261219236000_tarefas_config_admin.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/pendencias/edges-orfas-sem-tela.md",
+    3
+   ],
    [
     "docs/pendencias/objetos-de-banco-sem-tela.md",
     3
@@ -490006,10 +490010,6 @@
    ],
    [
     "supabase/deployment-manifest.json",
-    2
-   ],
-   [
-    "docs/pendencias/edges-orfas-sem-tela.md",
     2
    ],
    [

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e611ad0defa920db1c3374868998806d3878e2b5` (2026-12-21T08:44:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bf85a59132b4c7108e68d4b65019f06879406218` (2026-12-21T09:09:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -443,20 +443,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104864 nós · 179861 arestas · 9219 comunidades · grafo do commit `e611ad0d`
-- comunidades maiores: Communities (9181 total, 3607 thin omitted) (5553), TalkXSuppression.tsx (1442), react (1440), lucide-react (1383), cn (1365), vitest (1210), validation.ts (759), ref_node_fs (727), DashboardView.tsx (601), ExternalProductManagement.tsx (575), SendProductDialog.tsx (555), ref_https (539)
+- 104867 nós · 179864 arestas · 9268 comunidades · grafo do commit `bf85a591`
+- comunidades maiores: Communities (9181 total, 3607 thin omitted) (5553), react (1464), lucide-react (1294), vitest (1063), client.ts (1043), TalkXSuppression.tsx (954), validation.ts (758), ExternalProductManagement.tsx (577), @tanstack/react-query (559), DashboardView.tsx (535), ref_https (486), ref_node_assert (454)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (28)
+- supabase/deployment-manifest.json (27)
 - docs/DB-INVENTORY.md (21)
-- ESTADO.md (20)
+- ESTADO.md (19)
 - scripts/automation.config.json (19)
-- docs/talkx/ESTADOS.md (14)
+- docs/talkx/ESTADOS.md (13)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
-- docs/pendencias/_ordem.md (12)
 - src/integrations/supabase/types.ts (12)
+- docs/pendencias/_ordem.md (11)
 - .github/workflows/db-guard.yml (10)
 - src/pages/AdminTelemetriaPage.tsx (9)
 - supabase/schema-catalog.json (9)
@@ -588,6 +588,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `bf85a591` docs(pendencias): tarefas-api não tem consumidor e deixa o deploy de edges vermelho há 10 runs (#4309)
 - 2026-12-21 `e611ad0d` perf(ai-jobs): indexar o reaper de lease, que hoje varre a tabela inteira a cada chamada (#4308)
 - 2026-12-21 `c42438eb` fix(transcricao): gravar o motivo da recusa do provedor e não derrubar a edge sem a credencial do fallback (#4307)
 - 2026-12-21 `0f6b8267` docs(pendencias): corrigir veredito de copilot_usage e registrar transcricao quebrada (#4306)
@@ -602,7 +603,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-20 `8560ba97` docs(pendencias): mapeia as 9 colisoes de versao de migration nas PRs abertas (#4296)
 - 2026-12-20 `856db184` chore(types): remove o cast do client nas RPCs de tarefas e departamento (#4295)
 - 2026-12-21 `2dab21be` chore(db): sincronizar artefatos derivados do banco (#3847)
-- 2026-12-20 `f08980ca` fix(banco): realinha RLS das tabelas external_* ao declarado (#4294)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

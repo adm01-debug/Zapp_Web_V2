@@ -101,6 +101,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 |---|---|---|---|---|---|---|
 | ai_jobs_idempotency_key_key | btree | idempotency_key | sim | sim |  | `CREATE UNIQUE INDEX ai_jobs_idempotency_key_key ON public.ai_jobs USING btree (idempotency_key)` |
 | ai_jobs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX ai_jobs_pkey ON public.ai_jobs USING btree (id)` |
+| idx_ai_jobs_lease_reaper | btree | lease_expires_at | não | sim | `((status = ANY (ARRAY['running'::text, 'partial'::text])) AND (lease_expires_at IS NOT NULL))` | `CREATE INDEX idx_ai_jobs_lease_reaper ON public.ai_jobs USING btree (lease_expires_at) WHERE ((status = ANY (ARRAY['running'::text, 'partial'::text])) AND (lease_expires_at IS NOT NULL))` |
 | idx_ai_jobs_queued_priority | btree | priority, available_at | não | sim | `(status = 'queued'::text)` | `CREATE INDEX idx_ai_jobs_queued_priority ON public.ai_jobs USING btree (priority, available_at) WHERE (status = 'queued'::text)` |
 | idx_ai_jobs_running_lease | btree | lease_expires_at | não | sim | `(status = 'running'::text)` | `CREATE INDEX idx_ai_jobs_running_lease ON public.ai_jobs USING btree (lease_expires_at) WHERE (status = 'running'::text)` |
 | idx_ai_jobs_status_expires | btree | status, expires_at | não | sim | `(expires_at IS NOT NULL)` | `CREATE INDEX idx_ai_jobs_status_expires ON public.ai_jobs USING btree (status, expires_at) WHERE (expires_at IS NOT NULL)` |
