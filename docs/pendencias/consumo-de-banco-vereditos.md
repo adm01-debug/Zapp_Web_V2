@@ -772,8 +772,11 @@ atualizada e é a fila quem atualiza: #4313, #4316, #4318, #4322, #4323, #4329,
 
 ### O deadlock
 
-A **#4247** ("retenta também 500, 502 e 503, não só 504") é a PR que mexe neste
-arquivo, e por isso eu não toco nele. Mas ela **não conserta este caso**: o
+São **quatro** as PRs abertas que mexem neste arquivo — #4247, #4237, #4235 e
+#4228 —, e por isso eu não toco nele. (Correção: num registro anterior desta
+mesma sessão eu disse que era só a #4247; conferi PR a PR depois e são quatro.)
+A **#4247** ("retenta também 500, 502 e 503, não só 504") é a que chega mais
+perto do problema. Mas ela **não conserta este caso**: o
 escopo dela é ampliar a regex de retry, e este erro já casa com a regex. Além
 disso ela própria está `behind` — ou seja, está presa pela fila que ela
 conserta.
