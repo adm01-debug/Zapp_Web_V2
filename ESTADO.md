@@ -24,8 +24,8 @@ partir do código e falha quando:
 | A | 73 |
 | B | 3 |
 | C | 8 |
-| D | 4 |
-| E | 17 |
+| D | 3 |
+| E | 18 |
 | **total** | **105** |
 
 ## Tabela
@@ -109,7 +109,7 @@ partir do código e falha quando:
 | `multiplix-send` | A | `src/hooks/integrations/useMultiplixDispatches.ts:413` · `supabase/migrations/20260927320000_multiplix_cron_scheduler.sql:63` · `supabase/migrations/20260929610000_multiplix_cron_window_and_limits.sql:149` |
 | `multiplix-voices` | E | — sem chamador no repositório — |
 | `promogifts-catalog` | A | `src/hooks/integrations/useCatalogQuickSearch.ts:12` · `src/hooks/integrations/useExternalCatalog.ts:182` · `supabase/config.toml:44` |
-| `public-api` | D | `supabase/config.toml:35` |
+| `public-api` | E | — sem chamador no repositório — |
 | `recover-corrupted-audios` | A | `src/hooks/admin/useReparoAudios.ts:150` |
 | `recover-message-media` | A | `src/hooks/inbox/useRecuperarMidia.ts:81` |
 | `revoke-auth-sessions` | A | `src/components/admin/ForceLogoutButton.tsx:40` · `src/hooks/ui/useDeviceDetection.ts:134` · `src/hooks/ui/useDeviceDetection.ts:165` · `src/hooks/ui/useDeviceDetection.ts:176` · `src/pages/ResetPassword.tsx:168` |
@@ -138,7 +138,7 @@ partir do código e falha quando:
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
 
-## Órfãs (17) — GATE B
+## Órfãs (18) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -164,3 +164,4 @@ mantém a lista honesta.
 - `tarefas-api`
 - `tarefas-inbox`
 - `voice-copilot-action`
+- `public-api`
