@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "6643e10cc873c725c904a2b3bf5e55ffd6740569a1c153c2e12d59d16280f68d"
+    "sha256": "1677dee9399091040d9c55ea5bd6e006ded5e0b60110f4c6ea1c440a61cff8e8"
   },
   "summary": {
     "function_count": 105,
-    "source_file_count": 224,
-    "verify_jwt_true": 84,
-    "verify_jwt_false": 21
+    "source_file_count": 225,
+    "verify_jwt_true": 81,
+    "verify_jwt_false": 24
   },
   "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
   "source_files": [
@@ -138,6 +138,11 @@
       "path": "supabase/functions/_shared/ai-values.ts",
       "bytes": 4460,
       "sha256": "4f25e58a3104c465b5c52e489e6181d509a11289e943a6d8b87632e3b514c644"
+    },
+    {
+      "path": "supabase/functions/_shared/ai-verificador-promessas.ts",
+      "bytes": 8438,
+      "sha256": "03a98c1e9878d48832b9ba83551d93e8e13380faf1c5e117cea04f36f87c539e"
     },
     {
       "path": "supabase/functions/_shared/ai-vocabulary.ts",
@@ -426,13 +431,13 @@
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/contrato.ts",
-      "bytes": 5855,
-      "sha256": "d0002b666b3a1564a40008b88ca7fb66da78a244e38c911431a2ad327273b3e8"
+      "bytes": 6415,
+      "sha256": "f52d0dfd9690a2d84f14df96e36586a0cd40723f55901d7d1c46abb66b54609f"
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-      "bytes": 111533,
-      "sha256": "e76c4fe35b76c5d54f003216f07705ce12d6dfe120aff290687056250e06ae20"
+      "bytes": 154435,
+      "sha256": "e72950992805d50df48d3362cb1cc0f7b34849f08ac39cbc80cec715eddb3a51"
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/envelope.ts",
@@ -641,13 +646,13 @@
     },
     {
       "path": "supabase/functions/ai-suggest-reply/index.ts",
-      "bytes": 14097,
-      "sha256": "94c59ff384078aa646752a6d15ee5c215fa74d443dcd5260bafe2aab2d6b8e95"
+      "bytes": 14978,
+      "sha256": "d335ca62ccf3bc08b354af416b4f238c6db4a2e13440aa3da2a21699aa682992"
     },
     {
       "path": "supabase/functions/ai-transcribe-audio/index.ts",
-      "bytes": 37360,
-      "sha256": "631a0c1e8b4891e8693d2a6d11b0895285c8c90d2727ba3305b47068990d5f3c"
+      "bytes": 38963,
+      "sha256": "43a320b66deb5b899b51e26d0d32472f272349251fa64f5ebffcd83e45da5393"
     },
     {
       "path": "supabase/functions/ai-transcribe-audio/openrouter-stt.ts",
@@ -1624,7 +1629,7 @@
       "name": "ai-suggest-reply",
       "entrypoint": "supabase/functions/ai-suggest-reply/index.ts",
       "verify_jwt": true,
-      "source_sha256": "2f9f77f01134867c8f6777d6c546516d6ed87e4cf080f8763f2d1daf7bafdaab",
+      "source_sha256": "4dc9c280bd371b7c2836aee213f969b4fb49c2fa4fe1caef0d5d8035147f8a56",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1638,6 +1643,7 @@
         "supabase/functions/_shared/ai-response-contracts.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
+        "supabase/functions/_shared/ai-verificador-promessas.ts",
         "supabase/functions/_shared/ai-vocabulary.ts",
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/evolution-control-authz.ts",
@@ -1656,7 +1662,7 @@
       "name": "ai-transcribe-audio",
       "entrypoint": "supabase/functions/ai-transcribe-audio/index.ts",
       "verify_jwt": true,
-      "source_sha256": "16cd572c9c9dd50a176cf9977b124edf451d3628a251ee385ac45e24dc9d013c",
+      "source_sha256": "f4b27b9f1ab42f89d24f93224b7cd6f753279cc6c6b6d3c7805fea19fc3b1318",
       "source_files": [
         "supabase/functions/_shared/ai-audio-authz.ts",
         "supabase/functions/_shared/ai-auth.ts",
@@ -2321,8 +2327,8 @@
     {
       "name": "eventos-despachante",
       "entrypoint": "supabase/functions/eventos-despachante/index.ts",
-      "verify_jwt": true,
-      "source_sha256": "faa82f197c291d46ce8eb9aa98ce849cd3019d5d7df68831c4ae11b560795db7",
+      "verify_jwt": false,
+      "source_sha256": "b56a526adcda69c6f16aea93f6778949cfdeb867f5cccb327e1a0258229d02ac",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -2336,8 +2342,8 @@
     {
       "name": "eventos-inbox",
       "entrypoint": "supabase/functions/eventos-inbox/index.ts",
-      "verify_jwt": true,
-      "source_sha256": "8c7fde2f67cab6aa9c4fdefb69177b2a9626eaee3076def45fbe04412288768e",
+      "verify_jwt": false,
+      "source_sha256": "87f475b8730a343dbcbc29878012a28d94e9f1939dde4fb53269b1036a2c534f",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -3266,8 +3272,8 @@
     {
       "name": "tarefas-inbox",
       "entrypoint": "supabase/functions/tarefas-inbox/index.ts",
-      "verify_jwt": true,
-      "source_sha256": "7e8bcd76d1b2e7b14f8e012cb96042eb5da6c24961c12385bcfa5b86da8e9d85",
+      "verify_jwt": false,
+      "source_sha256": "9eb6f6365f7411fdeac3b26ddee488a80b8cb754104b9caa4092c5f98ff751e6",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/banco.ts",
@@ -3423,7 +3429,7 @@
       "name": "whatsapp-webhook",
       "entrypoint": "supabase/functions/whatsapp-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "5d14e8cd852b583d89b5e12539c7849e0284fb87fd3b059430bf89663880d903",
+      "source_sha256": "3ce0349b3890e8f63993d25135252557ea0006c01d52c2d094dfadf12145fe96",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/cron-secret-auth.ts",
@@ -3469,5 +3475,5 @@
       ]
     }
   ],
-  "manifest_sha256": "558d9b83869960a112411c464f629ff25a8342a19464cb314c7e8383803c901f"
+  "manifest_sha256": "1dd311c3f0f8c458df005a3d87ff0f646b72e4821ae0513a4f6ed12645d720fb"
 }
