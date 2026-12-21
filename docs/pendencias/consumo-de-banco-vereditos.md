@@ -966,3 +966,44 @@ a cada salvar-rascunho e a cada publicar segmento. `acesso_usuario` idem: os ada
 (`src/vendor/promo-tarefas/adapters/supabaseRobosTarefa.ts:304` e `supabaseModelosAviso.ts:145`)
 chamam `tarefas_pode_configurar` / `tarefas_pode_configurar_algum`, que leem
 `acesso_usuario.chefe_id`/`departamento_id` (`20261219226000_promo_tarefas_rpcs_de_tela.sql:61` e `:434`).
+
+## As 8 migrations em voo são compatíveis entre si — medido, não suposto
+
+Integrei localmente as oito branches de migration sobre `ee14dea66` (branch local `local/integra-8`,
+nunca empurrada) para responder a uma pergunta que ninguém tinha respondido: **a ordem de merge
+importa?** Não importa.
+
+| o que | resultado |
+|---|---|
+| merge das 8 branches sobre `ee14dea66` | **0 conflito** |
+| `supabase/schema-catalog.json` | **auto-merge limpo** entre #4335 (`email_attachments.gmail_part_id`) e #4341 (os 11 sufixos `NOT VALID`) |
+| `node scripts/db-audit/supabase-usage-guard.mjs` | exit 0 — `Violacoes totais: 0 \| no baseline: 0 \| novas: 0` |
+| `node --test scripts/db-audit/check-catalog-fresh.test.mjs` | 54 pass, 0 fail |
+| `npx tsc --noEmit -p tsconfig.app.json` | exit 0 |
+| `npx vitest run --config vitest.contracts.config.ts` | 101 arquivos, **1692 testes, 0 falhas** |
+| `node scripts/check-promo-tarefas.mjs` | exit 0 (vendor 0.19.26, commit 38349c15a) |
+| `node --test scripts/ci/*.unit.mjs` | 7388 pass, **3 fail** — herdadas, ver abaixo |
+
+As oito migrations envolvidas: `20261219286000`, `20261219306000`, `20261219316000`,
+`20261219326000`, `20261219336000`, `20261219346000`, `20261221150000`, `20261221160000`.
+
+### As 3 falhas de guard são da `main`, não das migrations
+
+`scripts/ci/edge-http-harness.unit.mjs` reprova três testes que dependem de "Bash real":
+
+- `x034: Bash real confirma guardas, JWTs locais, contagem e cleanup`
+- `gmail: Bash real confirma guardas, JWTs locais, contagem e cleanup`
+- `gmail: duas invocações Bash simultâneas mantêm recursos e IPs próprios`
+
+Prova de herança: rodei o mesmo arquivo com a árvore em `origin/main` limpa (`git checkout --detach
+origin/main`) e deu **187 pass / 3 fail, os mesmos três nomes**. Nenhuma das oito migrations toca
+edge nem harness. Quem for atrás disso não procure nas migrations.
+
+### O que continua sem validação, e por quê
+
+O replay oficial (`scripts/db-audit/replay-local.sh`) exige a imagem fixada por digest
+`ghcr.io/supabase/postgres:17.6.1.159@sha256:86a2e078…` e **esta sessão de nuvem não tem daemon do
+Docker** (`/var/run/docker.sock` não existe). Subir um PostgreSQL 16 avulso não substitui: faltam as
+extensões, os papéis (`anon`, `authenticated`, `service_role`) e os schemas (`auth`, `storage`,
+`supabase_migrations`) que a imagem do Supabase traz prontos. Quem quiser esse replay fora do CI
+precisa de uma máquina com Docker; dentro do CI quem faz é o check `Replay local das migrations`.
