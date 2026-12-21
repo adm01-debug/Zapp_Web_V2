@@ -72,7 +72,38 @@ de voz do Multiplix segue entregando só leitura e prévia.
 |---|---|
 | `external_channel_routing` | tela entregue (rota de canal dos sistemas externos) |
 | `reconnection_logs` | tela entregue (quedas e religamentos da conexão) |
-| `queue_alert_dismissals` | 0 linhas **porque a feature está quebrada**: `default_profile_id = auth.uid()` com FK para `profiles(id)`, e nenhum dos 11 perfis tem `id = user_id`; toda dispensa viola a FK. Corrigido pelas PRs abertas #4055 (migration + tela) e #3893 (só a migration) |
+| `queue_alert_dismissals` | 0 linhas **porque a feature está quebrada**: `profile_id` tem `default auth.uid()` e FK para `profiles(id)`, e nenhum dos 11 perfis tem `id = user_id`; toda dispensa viola a FK. Três PRs abertas tocam o mesmo fix — ver a medição abaixo |
+
+### `queue_alert_dismissals`: qual das três PRs abertas resolve
+
+Medido em 21/12/2026 no banco oficial (só leitura), **depois** da varredura original:
+
+| fato | valor |
+|---|---|
+| `profile_id` default hoje | `auth.uid()` (errado) |
+| FK | `queue_alert_dismissals_profile_id_fkey -> profiles(id)` |
+| perfis com `id = user_id` | **0 de 11** |
+| linhas na tabela | 0 |
+| trigger de normalização | nenhum |
+| `public.current_profile_id()` | **existe** (a migration do fix aplica limpa) |
+| migrations aplicadas | só `20261212070000` (a que criou a tabela); o fix `20261213150000` não |
+
+O SQL de `20261213150000_filaper_profile_id_aponta_para_profiles.sql` é **idêntico** nas PRs
+#4055 e #3893 — só o comentário de cabeçalho muda. A diferença está no resto do diff:
+
+- **#4055** (`copilot/feat-filaper-dispensa-persistida-resgate-261215-0205`): migration + hook
+  `src/hooks/queues/useQueueAlertDismissals.ts` + `QueuesView.tsx` + testes. Estado:
+  `CONFLICTING`, CI vermelha.
+- **#3893** (`claude/fix-filaper-profile-id-fk-261212-2158`): **só** a migration. Estado:
+  `MERGEABLE`, CI vermelha.
+- **#4102**: também carrega o hook e o `QueuesView`, junto de outras seis entregas. Estado:
+  `CONFLICTING`.
+
+`src/hooks/queues/useQueueAlertDismissals.ts` **não existe na `main`** — o único lugar que cita
+a tabela é `src/integrations/supabase/types.ts`. Logo, mergear a #3893 sozinha conserta o banco
+e **não muda nada que o usuário veja**: ninguém escreve na tabela. Quem entrega a feature é a
+#4055 (ou a #4102), e ambas precisam de rebase e de CI verde antes.
+
 
 ## Não é lacuna de tela
 
