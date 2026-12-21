@@ -87,7 +87,13 @@ export function useUpdateDeal(contactId?: string | null) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (input: UpdateDealInput) => {
-      const patch: Record<string, unknown> = {};
+      const patch: {
+        title?: string;
+        value?: number | null;
+        expected_close_date?: string | null;
+        priority?: 'low' | 'medium' | 'high';
+        notes?: string | null;
+      } = {};
       if (input.title !== undefined) {
         const t = input.title.trim();
         if (!t) throw new Error('Título do negócio é obrigatório');

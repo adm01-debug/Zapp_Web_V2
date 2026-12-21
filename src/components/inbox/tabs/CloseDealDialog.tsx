@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -24,16 +24,8 @@ interface CloseDealDialogProps {
  */
 export function CloseDealDialog({ open, onOpenChange, contactId, deal, outcome }: CloseDealDialogProps) {
   const closeDeal = useCloseDeal(contactId);
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState(deal?.value != null ? String(deal.value) : '');
   const [lostReason, setLostReason] = useState('');
-
-  useEffect(() => {
-    if (!open) return;
-    setValue(deal?.value != null ? String(deal.value) : '');
-    setLostReason('');
-    closeDeal.reset();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, deal?.id]);
 
   const parsedValue = value.trim() === '' ? null : Number(value.replace(',', '.'));
   const valueInvalid = parsedValue != null && (!Number.isFinite(parsedValue) || parsedValue < 0);

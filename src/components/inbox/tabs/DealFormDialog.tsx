@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -39,25 +39,14 @@ export function DealFormDialog({ open, onOpenChange, contactId, stages, deal }: 
   const pending = createDeal.isPending || updateDeal.isPending;
   const error = createDeal.error ?? updateDeal.error;
 
-  const [title, setTitle] = useState('');
-  const [value, setValue] = useState('');
-  const [stageId, setStageId] = useState<string>('');
+  // Estado inicial derivado das props: o pai remonta o dialogo com `key` propria
+  // ao abrir (evita setState em effect, proibido por react-hooks/set-state-in-effect).
+  const [title, setTitle] = useState(deal?.title ?? '');
+  const [value, setValue] = useState(deal?.value != null ? String(deal.value) : '');
+  const [stageId, setStageId] = useState<string>(deal?.stage_id ?? stages[0]?.id ?? '');
   const [priority, setPriority] = useState<'low' | 'medium' | 'high'>('medium');
-  const [expectedCloseDate, setExpectedCloseDate] = useState('');
+  const [expectedCloseDate, setExpectedCloseDate] = useState(deal?.expected_close_date ?? '');
   const [notes, setNotes] = useState('');
-
-  useEffect(() => {
-    if (!open) return;
-    setTitle(deal?.title ?? '');
-    setValue(deal?.value != null ? String(deal.value) : '');
-    setStageId(deal?.stage_id ?? stages[0]?.id ?? '');
-    setPriority('medium');
-    setExpectedCloseDate(deal?.expected_close_date ?? '');
-    setNotes('');
-    createDeal.reset();
-    updateDeal.reset();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, deal?.id]);
 
   const parsedValue = value.trim() === '' ? null : Number(value.replace(',', '.'));
   const valueInvalid = parsedValue != null && (!Number.isFinite(parsedValue) || parsedValue < 0);
