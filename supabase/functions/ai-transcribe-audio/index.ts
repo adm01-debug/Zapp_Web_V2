@@ -215,6 +215,8 @@ interface ConsumoDeTranscricao {
   httpStatus: number | null;
   durationMs: number;
   audioBytes: number;
+  /** Motivo DECLARADO pelo provedor no corpo da recusa, truncado. */
+  providerDetail?: string | null;
 }
 
 /**
@@ -241,6 +243,11 @@ async function registrarConsumoDeTranscricao(args: ConsumoDeTranscricao): Promis
       billing_unit: "second",
       input_bytes: args.audioBytes,
       http_status: args.httpStatus,
+      // O codigo HTTP sozinho nao separa "chave invalida" de "escopo faltando"
+      // ou "credito esgotado" — e a acao do dono e OPOSTA em cada caso. O corpo
+      // da recusa e a unica fonte desse motivo e ate agora so ia para o log da
+      // edge, que nao tem tela e expira. Aqui ele fica no ledger, que ja tem.
+      provider_detail: args.providerDetail ?? null,
     },
   });
 }
@@ -511,6 +518,9 @@ async function responderComOpenRouter(args: FallbackOpenRouterArgs): Promise<Res
       fallback_from: args.motivoEntrada,
       http_status: resultado.httpStatus,
       input_bytes: args.audioBytes.byteLength,
+      // `openrouter-stt` ja trunca o corpo da recusa em 300; ate aqui ele era
+      // descartado e o motivo da segunda ponta se perdia junto com o da primeira.
+      provider_detail: resultado.detalhe,
     },
   });
   // Producao 14/11 -> 02/12: 5.331 chamadas, 100% HTTP 401 nos DOIS provedores e
@@ -840,6 +850,13 @@ export async function handleTranscribeAudio(
     // G4 — a chamada PAGA deixa linha no ledger, com o consumo DECLARADO como
     // desconhecido (`usage_unknown`): o provedor fatura por segundo e não devolve
     // a quantidade nesta rota. Uma linha por chamada, sucesso OU erro do provedor.
+    // O corpo da recusa e lido ANTES do ledger: e a unica fonte do MOTIVO, e o
+    // ledger e o unico lugar com tela. No caminho de SUCESSO o corpo nao e
+    // tocado aqui — quem o consome e o `response.json()` adiante.
+    const motivoDoProvedor = response.ok
+      ? null
+      : (await response.text().catch(() => "")).substring(0, 300);
+
     await registrarConsumoDeTranscricao({
       userId: identity.userId,
       status: response.ok ? "success" : "error",
@@ -847,13 +864,13 @@ export async function handleTranscribeAudio(
       httpStatus: response.status,
       durationMs: Date.now() - sttStartedAt,
       audioBytes: audioBlob.size,
+      providerDetail: motivoDoProvedor,
     });
 
     if (!response.ok) {
-      const errorText = await response.text();
       log.error("ElevenLabs STT error", {
         status: response.status,
-        detail: errorText.substring(0, 300),
+        detail: motivoDoProvedor,
       });
       if (response.status === 429) {
         await persistState({ status: "failed" });

@@ -595,6 +595,54 @@ Deno.test(
 );
 
 Deno.test(
+  "G4: recusa do provedor leva o MOTIVO declarado para o ledger, nao so o codigo HTTP",
+  async () => {
+    // Producao 14/11 -> 19/12: 8.255 chamadas com `elevenlabs_http_401` e zero
+    // transcricoes. O codigo 401 sozinho nao diz se a chave esta errada, se
+    // falta escopo ou se o credito acabou — e a acao e OPOSTA em cada caso. O
+    // corpo da recusa so ia para o log da edge, que nao tem tela.
+    const stub = withGlobalFetch(() => Response.json({ status: "ok" }, { status: 200 }));
+    try {
+      await withG4Env(async () => {
+        const deps = baseDeps({
+          downloadAudio: () =>
+            Promise.resolve({
+              buffer: OGG_HEADER.buffer as ArrayBuffer,
+              contentType: "audio/ogg",
+            }),
+          fetch: (() =>
+            Promise.resolve(
+              new Response(
+                JSON.stringify({
+                  detail: { status: "missing_permissions", message: "The API key is missing the speech_to_text permission." },
+                }),
+                { status: 401, headers: { "Content-Type": "application/json" } },
+              ),
+            )) as typeof fetch,
+        });
+
+        const res = await handleTranscribeAudio(makeRequest(), deps);
+        assertEquals(res.status, 401, "sem fallback, credencial recusada e terminal");
+
+        const ledger = stub.calls.filter((c) => c.url.includes("/rest/v1/ai_usage_logs"));
+        assertEquals(ledger.length, 1, "uma linha por tentativa paga, tambem na recusa");
+        const row = JSON.parse((ledger[0].init?.body as string) ?? "{}") as Record<string, unknown>;
+        assertEquals(row["error_message"], "elevenlabs_http_401", "o codigo HTTP continua no error_message");
+        const meta = row["metadata"] as Record<string, unknown>;
+        const detalhe = String(meta["provider_detail"] ?? "");
+        assertEquals(
+          detalhe.includes("missing_permissions"),
+          true,
+          `o motivo declarado pelo provedor precisa chegar ao ledger; veio: ${detalhe}`,
+        );
+      });
+    } finally {
+      stub.restore();
+    }
+  },
+);
+
+Deno.test(
   "G4: fetch pendurado ao STT estoura o timeout e devolve 504 em pt-BR (e registra o consumo da tentativa)",
   async () => {
     const stub = withGlobalFetch(() =>
