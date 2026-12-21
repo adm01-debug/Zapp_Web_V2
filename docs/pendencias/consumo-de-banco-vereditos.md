@@ -482,3 +482,40 @@ e o 21 `Capturar e validar manifesto remoto pos-deploy` são **success**; só o
 passo 22 (smoke) falha, e o 23 (verificação de saúde) é pulado. **As 103 edges
 são publicadas apesar do vermelho.** O prejuízo é perder a verificação de saúde
 pós-deploy, não deixar de publicar.
+
+## `conversation_sla`: o passivo é de 3.423 linhas e ainda cresce (medido 21/12/2026, 15:2x)
+
+Estado em produção no momento da medição, antes do merge da #4322:
+
+| Medida | Valor |
+|---|---|
+| Linhas em `conversation_sla` | 4.469 |
+| Ciclos abertos (`resolved_at IS NULL`) | 4.439 |
+| Contatos distintos com ciclo aberto | **1.016** |
+| **Ciclos excedentes abertos** | **3.423** |
+| Abertos com `first_response_at` preenchido | 4.439 (todos) |
+| Linha mais recente | 2026-12-21 14:52 |
+
+O defeito está **ativo**: a linha mais nova tem minutos de idade. O comentário
+da função na #4322 nomeia a causa: *"Antes de 20261219316000 o ON CONFLICT nunca
+casava e cada resposta inseria um ciclo."* Cada resposta de agente cria um ciclo
+novo em vez de atualizar o que está aberto.
+
+**ERRO DECLARADO:** passadas anteriores desta sessão falaram em "3.393 ciclos de
+SLA excedentes" sem dizer a tabela, misturando `sla_violations` e
+`conversation_sla`. O número certo é **3.423, em `conversation_sla`**. Em
+`sla_violations` os excedentes são **zero** desde a migration 20261219296000
+(#4314, aplicada nesta sessão), que levou 4.273 ciclos a 877 — hoje 877 ciclos
+abertos para 877 contatos distintos, sem nenhuma duplicata.
+
+### As três peças do mesmo problema
+
+1. **Causa** — `register_first_response_internal` criava ciclo a cada resposta.
+   Corrigida na #4322 (`20261219316000`), que serializa por contato com
+   `pg_advisory_xact_lock` e só insere quando não há ciclo aberto.
+2. **Tela** — o War Room contava linhas, não conversas, e por isso exibia o
+   número inflado. Corrigida na #4323.
+3. **Passivo** — as 3.423 linhas excedentes que já existem. A #4322 impede
+   novas, mas **não limpa as antigas**: isso é escrita/deleção de dado em
+   produção e **depende de decisão do dono**, fora da autorização dada, que
+   cobre objetos de banco.
