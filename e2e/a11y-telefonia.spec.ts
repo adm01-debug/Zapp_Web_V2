@@ -115,7 +115,7 @@ async function montarAmbiente(page: Page): Promise<Registro> {
   return registro;
 }
 
-/** Abre a Telefonia e espera a tela OCIOSA estabilizar (toast de senha SIP aparecer e sumir). */
+/** Abre a Telefonia e espera a tela OCIOSA estabilizar (teclado e "Reconectar linha" presentes, sem aviso). */
 async function abrirTelefoniaOciosa(page: Page) {
   await page.goto('/?view=voip');
   const telView = page.getByTestId('tel-view');
@@ -125,9 +125,11 @@ async function abrirTelefoniaOciosa(page: Page) {
   await expect(telView.getByRole('heading', { name: 'Telefonia' })).toBeVisible();
   await expect(page.getByRole('group', { name: 'Teclado numérico' })).toBeVisible();
 
-  const aviso = page.locator('[data-sonner-toast]').filter({ hasText: 'Senha SIP não configurada' });
-  await expect(aviso).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator('[data-sonner-toast]')).toHaveCount(0, { timeout: 15_000 });
+  // Onda 0-T: sem provisionamento automático, abrir a tela não mostra aviso nenhum. O que
+  // prova que ela assentou é o pedido explícito "Reconectar linha" (linha parada) e a
+  // ausência do toast de senha SIP que a Onda 0-T tirou do login.
+  await expect(page.getByTestId('tel-reconnect-line')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('[data-sonner-toast]').filter({ hasText: 'Senha SIP não configurada' })).toHaveCount(0);
 }
 
 test.use({ storageState: { cookies: [], origins: [] } });

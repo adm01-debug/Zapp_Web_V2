@@ -47,6 +47,18 @@ describe('NavigationService role gating', () => {
     expect(itens.map(({ label }) => label)).not.toContain('Quadro');
   });
 
+  it('Onda 0-T: esconde a Telefonia (voip) do menu, mas a rota ?view=voip continua abrindo', () => {
+    const noMenu = [
+      ...NavigationService.getPrimaryNav(),
+      ...NavigationService.getGroups().flatMap(({ items }) => items),
+      ...NavigationService.getAdvancedNav(),
+    ];
+    expect(noMenu.map(({ id }) => id)).not.toContain('voip');
+    // A tela nao pode cair no bloqueio do ViewRouter nem virar "voip" no titulo.
+    expect(NavigationService.canAccess('voip', ['agent'])).toBe(true);
+    expect(NavigationService.getViewLabel('voip')).toBe('Telefonia');
+  });
+
   it('never authorizes an unknown view id (deny by default)', () => {
     expect(NavigationService.canAccess('nonexistent-view', ['admin'])).toBe(false);
     expect(NavigationService.canAccess('nonexistent-view', [])).toBe(false);
