@@ -1067,7 +1067,7 @@ describe('useSipClient', () => {
     }
   });
 
-  it('T20: virar aba LÍDER conecta com as credenciais provisionadas', async () => {
+  it('Onda 0-T: virar aba líder é automático e nunca pede a linha; o clique explícito pede', async () => {
     mockFunctionsInvoke.mockResolvedValue({
       data: { server: 'sip.prov.com', user: 'phone9', wsPort: 5066, password: 'secret123', profileId: 'p1' },
       error: null,
@@ -1077,13 +1077,18 @@ describe('useSipClient', () => {
     const { result, rerender } = renderHook(() => useSipClient());
     expect(result.current.sipStatus).toBe('idle');
 
-    // A aba que segurava a linha saiu: esta assume.
+    // A aba que segurava a linha saiu: esta assume — sem 503 no boot (Onda 0-T).
     await act(async () => {
       tabStore.snapshot = { ...tabStore.snapshot, role: 'leader', leaderId: 'tab-propria' };
       rerender();
       await escoar(12);
     });
+    expect(mockFunctionsInvoke).not.toHaveBeenCalledWith('get-sip-password');
+    expect(result.current.sipStatus).toBe('idle');
 
+    // Só o botão "Reconectar linha" pede a credencial — na hora, já líder.
+    await act(async () => { await result.current.reconectarLinha(); await escoar(); });
+    expect(mockFunctionsInvoke).toHaveBeenCalledWith('get-sip-password');
     expect(result.current.sipStatus).toBe('connecting');
     expect(mockMakeURI).toHaveBeenCalledWith('sip:phone9@sip.prov.com');
     expect(lastUserAgentOptions?.transportOptions?.server).toBe('wss://sip.prov.com:5066/ws');
@@ -1104,7 +1109,7 @@ describe('useSipClient', () => {
     expect(result.current.sipStatus).toBe('idle');
   });
 
-  it('logar com a aba já líder provisiona uma vez', async () => {
+  it('logar com a aba já líder não provisiona; o clique depois provisiona uma vez', async () => {
     authState.user = null;
     mockFunctionsInvoke.mockResolvedValue({
       data: { server: 'sip.prov.com', user: 'phone9', wsPort: 5066, password: 'secret123', profileId: 'p1' },
@@ -1119,12 +1124,16 @@ describe('useSipClient', () => {
       await escoar(12);
     });
     expect(mockFunctionsInvoke).not.toHaveBeenCalled();
-    // Login sem nova transição de papel: provisiona uma vez.
+    // Login sem nova transição de papel: Onda 0-T — não pede a linha.
     await act(async () => {
       authState.user = { id: 'user-1' };
       rerender();
       await escoar(12);
     });
+    expect(mockFunctionsInvoke).not.toHaveBeenCalled();
+    expect(result.current.sipStatus).toBe('idle');
+    // Clique explícito: provisiona uma vez e conecta.
+    await act(async () => { await result.current.reconectarLinha(); await escoar(); });
     expect(mockFunctionsInvoke).toHaveBeenCalledTimes(1);
     expect(mockFunctionsInvoke).toHaveBeenCalledWith('get-sip-password');
     expect(result.current.sipStatus).toBe('connecting');
@@ -1133,7 +1142,7 @@ describe('useSipClient', () => {
     expect(mockFunctionsInvoke).toHaveBeenCalledTimes(1);
   });
 
-  it('logout derruba a linha e o próximo usuário da mesma aba provisiona a própria', async () => {
+  it('logout derruba a linha e o próximo usuário da mesma aba só conecta no clique', async () => {
     authState.user = { id: 'user-1' };
     mockFunctionsInvoke.mockResolvedValue({
       data: { server: 'sip.prov.com', user: 'phone9', wsPort: 5066, password: 'secret123', profileId: 'p1' },
@@ -1146,6 +1155,9 @@ describe('useSipClient', () => {
       rerender();
       await escoar(12);
     });
+    // Onda 0-T: nem a promoção a líder pede a linha; o clique do dono sim.
+    expect(mockFunctionsInvoke).not.toHaveBeenCalled();
+    await act(async () => { await result.current.reconectarLinha(); await escoar(); });
     expect(mockFunctionsInvoke).toHaveBeenCalledTimes(1);
     expect(result.current.sipStatus).toBe('connecting');
     // Logout: a linha do usuário anterior não pode continuar registrada nesta aba.
@@ -1156,29 +1168,29 @@ describe('useSipClient', () => {
     });
     expect(result.current.sipStatus).toBe('idle');
     expect(mockFunctionsInvoke).toHaveBeenCalledTimes(1);
-    // Outro usuário entra na mesma aba (ainda líder): provisiona a credencial DELE.
+    // Outro usuário entra na mesma aba (ainda líder): Onda 0-T — nada automático.
     await act(async () => {
       authState.user = { id: 'user-2' };
       rerender();
       await escoar(12);
     });
+    expect(mockFunctionsInvoke).toHaveBeenCalledTimes(1);
+    expect(result.current.sipStatus).toBe('idle');
+    // O clique é dele: pede a credencial DELE e conecta.
+    await act(async () => { await result.current.reconectarLinha(); await escoar(); });
     expect(mockFunctionsInvoke).toHaveBeenCalledTimes(2);
     expect(result.current.sipStatus).toBe('connecting');
   });
 
-  it('logout e login de outro usuário antes de a desconexão terminar: o novo usuário conecta', async () => {
+  it('logout e login de outro usuário antes de a desconexão terminar: o clique do novo usuário conecta', async () => {
     authState.user = { id: 'user-1' };
     mockFunctionsInvoke.mockResolvedValue({
       data: { server: 'sip.prov.com', user: 'phone9', wsPort: 5066, password: 'secret123', profileId: 'p1' },
       error: null,
     });
-    tabStore.snapshot = { ...tabStore.snapshot, role: 'follower', leaderId: null };
+    tabStore.snapshot = { ...tabStore.snapshot, role: 'leader', leaderId: 'tab-propria' };
     const { result, rerender } = renderHook(() => useSipClient());
-    await act(async () => {
-      tabStore.snapshot = { ...tabStore.snapshot, role: 'leader', leaderId: 'tab-propria' };
-      rerender();
-      await escoar(12);
-    });
+    await act(async () => { await result.current.reconectarLinha(); await escoar(); });
     expect(mockFunctionsInvoke).toHaveBeenCalledTimes(1);
     // A linha do user-1 fica REGISTRADA (uaRef publicado) antes do logout.
     await act(async () => { mockRegisterStateListeners.forEach(fn => fn('Registered')); await escoar(12); });
@@ -1198,13 +1210,17 @@ describe('useSipClient', () => {
         rerender();
         await escoar(12);
       });
+      // Onda 0-T: o login do user-2 não provisiona; o clique dele pede a credencial.
+      expect(mockFunctionsInvoke).toHaveBeenCalledTimes(1);
+      const pedidoDoUser2 = result.current.reconectarLinha();
       await act(async () => { terminarStop(); await escoar(20); });
+      await act(async () => { await pedidoDoUser2; await escoar(20); });
     } finally {
       uaStopImpl = () => Promise.resolve();
     }
     expect(mockFunctionsInvoke).toHaveBeenCalledTimes(2);
-    // Um UA NOVO foi criado para o user-2 (antes, o connect era descartado pela guarda
-    // `uaRef` enquanto a desconexão do user-1 ainda não tinha terminado).
+    // Um UA NOVO foi criado para o user-2 (o connect espera a desconexão do user-1
+    // terminar; antes, era descartado pela guarda `uaRef`).
     expect(lastUserAgentOptions).not.toBe(uaDoUser1);
     expect(result.current.sipStatus).toBe('connecting');
   });
@@ -1216,8 +1232,10 @@ describe('useSipClient', () => {
     tabStore.snapshot = { ...tabStore.snapshot, role: 'leader', leaderId: 'tab-propria' };
     const { result, rerender } = renderHook(() => useSipClient());
     const uaAntes = lastUserAgentOptions;
-    // Login com a aba já líder: a busca da senha começa e fica pendente.
+    // Onda 0-T: o login não busca a senha; o clique explícito busca e fica pendente.
     await act(async () => { authState.user = { id: 'user-1' }; rerender(); await escoar(8); });
+    expect(mockFunctionsInvoke).not.toHaveBeenCalledWith('get-sip-password');
+    await act(async () => { void result.current.reconectarLinha(); await escoar(4); });
     expect(mockFunctionsInvoke).toHaveBeenCalledWith('get-sip-password');
     // Logout ANTES de a senha chegar.
     await act(async () => { authState.user = null; rerender(); await escoar(8); });
@@ -1230,18 +1248,15 @@ describe('useSipClient', () => {
     expect(result.current.sipStatus).toBe('idle');
   });
 
-  it('virar seguidora e voltar a líder antes do stop terminar: UA novo e sem "outra aba"', async () => {
+  it('virar seguidora e voltar a líder antes do stop terminar: reconecta no clique, sem "outra aba"', async () => {
     mockFunctionsInvoke.mockResolvedValue({
       data: { server: 'sip.prov.com', user: 'phone9', wsPort: 5066, password: 'secret123', profileId: 'p1' },
       error: null,
     });
-    tabStore.snapshot = { ...tabStore.snapshot, role: 'follower', leaderId: null };
+    tabStore.snapshot = { ...tabStore.snapshot, role: 'leader', leaderId: 'tab-propria' };
     const { result, rerender } = renderHook(() => useSipClient());
-    await act(async () => {
-      tabStore.snapshot = { ...tabStore.snapshot, role: 'leader', leaderId: 'tab-propria' };
-      rerender();
-      await escoar(12);
-    });
+    // Onda 0-T: a linha entra pelo clique explícito (nenhum provisionamento automático).
+    await act(async () => { await result.current.reconectarLinha(); await escoar(); });
     await act(async () => { mockRegisterStateListeners.forEach(fn => fn('Registered')); await escoar(12); });
     expect(result.current.sipStatus).toBe('registered');
     const uaAntigo = lastUserAgentOptions;
@@ -1259,7 +1274,11 @@ describe('useSipClient', () => {
         rerender();
         await escoar(12);
       });
+      // De volta a líder: o clique do dono reconecta (Onda 0-T: nada automático).
+      // O clique não é aguardado aqui: ele espera o `stop()` que este teste segura de propósito.
+      const cliqueDoDono = result.current.reconectarLinha();
       await act(async () => { terminarStop(); await escoar(20); });
+      await act(async () => { await cliqueDoDono; await escoar(20); });
     } finally {
       uaStopImpl = () => Promise.resolve();
     }
@@ -1293,10 +1312,12 @@ describe('useSipClient', () => {
     // O painel desmonta (troca de rota/remontagem) com a linha registrada.
     await act(async () => { primeiro.unmount(); await escoar(12); });
     mockRegisterStateListeners.length = 0;
-    // Remonta na tela de login, o usuário entra (aba líder provisiona) e sai.
+    // Remonta na tela de login, o usuário entra (Onda 0-T: só o clique pede a linha) e sai.
     authState.user = null;
     const { result, rerender } = renderHook(() => useSipClient());
     await act(async () => { authState.user = { id: 'user-1' }; rerender(); await escoar(12); });
+    expect(mockFunctionsInvoke).not.toHaveBeenCalledWith('get-sip-password');
+    await act(async () => { await result.current.reconectarLinha(); await escoar(); });
     await act(async () => { mockRegisterStateListeners.forEach(fn => fn('Registered')); await escoar(12); });
     expect(result.current.sipStatus).toBe('registered');
     await act(async () => { authState.user = null; rerender(); await escoar(20); });
@@ -1304,31 +1325,34 @@ describe('useSipClient', () => {
     expect(uasVivos.size).toBe(0);
   });
 
-  it('login e promoção a líder no MESMO render provisionam uma vez só', async () => {
+  it('login e promoção a líder no MESMO render não pedem a linha (Onda 0-T)', async () => {
     authState.user = null;
     mockFunctionsInvoke.mockResolvedValue({
       data: { server: 'sip.prov.com', user: 'phone9', wsPort: 5066, password: 'secret123', profileId: 'p1' },
       error: null,
     });
     tabStore.snapshot = { ...tabStore.snapshot, role: 'follower', leaderId: null };
-    const { rerender } = renderHook(() => useSipClient());
+    const { result, rerender } = renderHook(() => useSipClient());
     await act(async () => {
       authState.user = { id: 'user-1' };
       tabStore.snapshot = { ...tabStore.snapshot, role: 'leader', leaderId: 'tab-propria' };
       rerender();
       await escoar(12);
     });
-    expect(mockFunctionsInvoke).toHaveBeenCalledTimes(1);
+    expect(mockFunctionsInvoke).not.toHaveBeenCalled();
+    expect(result.current.sipStatus).toBe('idle');
   });
 
-  it('logado, virar líder provisiona uma vez só (sem duplicar com o login)', async () => {
+  it('logado, virar líder não pede a linha; o clique pede uma vez só', async () => {
     tabStore.snapshot = { ...tabStore.snapshot, role: 'follower', leaderId: null };
-    const { rerender } = renderHook(() => useSipClient());
+    const { result, rerender } = renderHook(() => useSipClient());
     await act(async () => {
       tabStore.snapshot = { ...tabStore.snapshot, role: 'leader', leaderId: 'tab-propria' };
       rerender();
       await escoar(12);
     });
+    expect(mockFunctionsInvoke).not.toHaveBeenCalled();
+    await act(async () => { await result.current.reconectarLinha(); await escoar(); });
     expect(mockFunctionsInvoke).toHaveBeenCalledTimes(1);
   });
 
