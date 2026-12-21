@@ -225,9 +225,13 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.email_threads | Users can view threads of own accounts | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM gmail_accounts ga   WHERE ((ga.id = email_threads.gmail_account_id) AND (ga.user_id = ( SELECT auth.uid() AS uid)))))` |  |
 | public.entity_versions | Admins can view entity versions | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |  |
 | public.entity_versions | Block authenticated version inserts | INSERT | PERMISSIVE | authenticated |  | `false` |
-| public.external_channel_routing | external_channel_routing_admin_all | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` | `is_admin_or_supervisor(auth.uid())` |
-| public.external_collaborators | external_collaborators_admin_all | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` | `is_admin_or_supervisor(auth.uid())` |
-| public.external_groups | external_groups_admin_all | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` | `is_admin_or_supervisor(auth.uid())` |
+| public.external_channel_routing | external_channel_routing_admin_insert | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor(auth.uid())` |
+| public.external_channel_routing | external_channel_routing_admin_read | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` |  |
+| public.external_channel_routing | external_channel_routing_admin_update | UPDATE | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` | `is_admin_or_supervisor(auth.uid())` |
+| public.external_collaborators | external_collaborators_admin_read | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` |  |
+| public.external_groups | external_groups_admin_insert | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor(auth.uid())` |
+| public.external_groups | external_groups_admin_read | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` |  |
+| public.external_groups | external_groups_admin_update | UPDATE | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` | `is_admin_or_supervisor(auth.uid())` |
 | public.external_message_log | external_message_log_admin_read | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` |  |
 | public.external_project_keys | external_project_keys_admin_read | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` |  |
 | public.external_projects | external_projects_admin_insert | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor(auth.uid())` |

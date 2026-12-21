@@ -116,9 +116,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 8 | não |  |
 | [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 8 | não |  |
 | [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 0 | 11 | não |  |
-| [public.external_channel_routing](tables/public/external_channel_routing.md) | table | sim | 1 | 7 | não |  |
+| [public.external_channel_routing](tables/public/external_channel_routing.md) | table | sim | 3 | 7 | não |  |
 | [public.external_collaborators](tables/public/external_collaborators.md) | table | sim | 1 | 10 | não |  |
-| [public.external_groups](tables/public/external_groups.md) | table | sim | 1 | 9 | não |  |
+| [public.external_groups](tables/public/external_groups.md) | table | sim | 3 | 9 | não |  |
 | [public.external_message_log](tables/public/external_message_log.md) | table | sim | 1 | 13 | não |  |
 | [public.external_project_keys](tables/public/external_project_keys.md) | table | sim | 1 | 6 | não | Chave por sistema para o canal externo do Zapp; so o hash sha256 fica guardado. |
 | [public.external_projects](tables/public/external_projects.md) | table | sim | 3 | 5 | não |  |

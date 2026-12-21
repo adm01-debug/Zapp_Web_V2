@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -47,11 +47,31 @@
 
 ## Policies (RLS)
 
-### `external_groups_admin_all`
+### `external_groups_admin_insert`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `is_admin_or_supervisor(auth.uid())` |
+
+### `external_groups_admin_read`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `is_admin_or_supervisor(auth.uid())` |
+| WITH CHECK |  |
+
+### `external_groups_admin_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `is_admin_or_supervisor(auth.uid())` |

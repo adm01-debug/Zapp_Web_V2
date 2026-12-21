@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-21 00:36 UTC
+
+- **functions** alterado (1): `public.is_admin_or_supervisor(_user_id uuid)`
+- **lints** adicionado (7): `policy_auth_fn_not_wrapped:public.external_channel_routing.external_channel_routing_admin_insert`, `policy_auth_fn_not_wrapped:public.external_channel_routing.external_channel_routing_admin_read`, `policy_auth_fn_not_wrapped:public.external_channel_routing.external_channel_routing_admin_update`, `policy_auth_fn_not_wrapped:public.external_collaborators.external_collaborators_admin_read`, `policy_auth_fn_not_wrapped:public.external_groups.external_groups_admin_insert`, `policy_auth_fn_not_wrapped:public.external_groups.external_groups_admin_read`, `policy_auth_fn_not_wrapped:public.external_groups.external_groups_admin_update`
+- **lints** removido (3): `policy_auth_fn_not_wrapped:public.external_channel_routing.external_channel_routing_admin_all`, `policy_auth_fn_not_wrapped:public.external_collaborators.external_collaborators_admin_all`, `policy_auth_fn_not_wrapped:public.external_groups.external_groups_admin_all`
+- **migrations** adicionado (2): `20261219246000_declara_queue_alert_dismissals`, `20261219256000_realinha_rls_external_admin`
+- **policies (RLS)** adicionado (7): `public.external_channel_routing.external_channel_routing_admin_insert`, `public.external_channel_routing.external_channel_routing_admin_read`, `public.external_channel_routing.external_channel_routing_admin_update`, `public.external_collaborators.external_collaborators_admin_read`, `public.external_groups.external_groups_admin_insert`, `public.external_groups.external_groups_admin_read`, `public.external_groups.external_groups_admin_update`
+- **policies (RLS)** removido (3): `public.external_channel_routing.external_channel_routing_admin_all`, `public.external_collaborators.external_collaborators_admin_all`, `public.external_groups.external_groups_admin_all`
+
 ## 2026-12-20 17:16 UTC
 
 - **functions** alterado (1): `public.talkx_campaign_reply_stats(p_campaign_id uuid)`

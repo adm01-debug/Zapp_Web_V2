@@ -48,15 +48,15 @@
 
 ## Policies (RLS)
 
-### `external_collaborators_admin_all`
+### `external_collaborators_admin_read`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `is_admin_or_supervisor(auth.uid())` |
-| WITH CHECK | `is_admin_or_supervisor(auth.uid())` |
+| WITH CHECK |  |
 
 
 ## Triggers

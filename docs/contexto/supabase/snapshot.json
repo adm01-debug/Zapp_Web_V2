@@ -73335,7 +73335,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 469,
+          "code_total_files": 471,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -105955,19 +105955,43 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.external_channel_routing.external_channel_routing_admin_all",
+        "object": "public.external_channel_routing.external_channel_routing_admin_insert",
         "severity": "BAIXA"
       },
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.external_collaborators.external_collaborators_admin_all",
+        "object": "public.external_channel_routing.external_channel_routing_admin_read",
         "severity": "BAIXA"
       },
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.external_groups.external_groups_admin_all",
+        "object": "public.external_channel_routing.external_channel_routing_admin_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.external_collaborators.external_collaborators_admin_read",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.external_groups.external_groups_admin_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.external_groups.external_groups_admin_read",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.external_groups.external_groups_admin_update",
         "severity": "BAIXA"
       },
       {
@@ -114000,6 +114024,18 @@
         "statements": 7,
         "statements_sha": "fae6d5ac767e00ca",
         "version": "20261219236000"
+      },
+      {
+        "name": "declara_queue_alert_dismissals",
+        "statements": 8,
+        "statements_sha": "8ca37854db147f39",
+        "version": "20261219246000"
+      },
+      {
+        "name": "realinha_rls_external_admin",
+        "statements": 17,
+        "statements_sha": "149c5aa8f8a428c3",
+        "version": "20261219256000"
       }
     ],
     "policies": [
@@ -116645,8 +116681,32 @@
         "with_check": "false"
       },
       {
-        "cmd": "ALL",
-        "name": "external_channel_routing_admin_all",
+        "cmd": "INSERT",
+        "name": "external_channel_routing_admin_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "external_channel_routing",
+        "using": null,
+        "with_check": "is_admin_or_supervisor(auth.uid())"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "external_channel_routing_admin_read",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "external_channel_routing",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "external_channel_routing_admin_update",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -116657,8 +116717,8 @@
         "with_check": "is_admin_or_supervisor(auth.uid())"
       },
       {
-        "cmd": "ALL",
-        "name": "external_collaborators_admin_all",
+        "cmd": "SELECT",
+        "name": "external_collaborators_admin_read",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -116666,11 +116726,35 @@
         "schema": "public",
         "table": "external_collaborators",
         "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "external_groups_admin_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "external_groups",
+        "using": null,
         "with_check": "is_admin_or_supervisor(auth.uid())"
       },
       {
-        "cmd": "ALL",
-        "name": "external_groups_admin_all",
+        "cmd": "SELECT",
+        "name": "external_groups_admin_read",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "external_groups",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "external_groups_admin_update",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
