@@ -272,12 +272,11 @@ describe('R2-DB-022 B2 — encaminhamento copia para o path do contato de destin
     expect(payload.messageType).toBe('audio');
   });
 
-  // Era `stickers` até a SEC-SAIDAS_DE_INFORMACAO-04 trazer stickers/custom-emojis/
-  // audio-memes para dentro de PRIVATE_MEDIA_BUCKETS. O invariante é o mesmo — bucket
-  // fora do contrato não é encaminhado —, o exemplo é que precisou seguir de fora.
+  // Bucket de fora do contrato: `whatsapp-audio` nunca existiu no Storage (o de áudio
+  // é `audio-messages`, também privado no baseline) — segue fora de PRIVATE_MEDIA_BUCKETS.
   it('bucket divergente do contrato não é encaminhado: nada de cópia a partir de outro bucket', async () => {
     const result = await forwardMediaMessages(
-      [item({ id: 'b1', url: locator('avatars', 'contato-A/s1.png') })],
+      [item({ id: 'b1', url: locator('whatsapp-audio', 'contato-A/s1.png') })],
       [{ id: 'contato-B', type: 'contact' }],
     );
 

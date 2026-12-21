@@ -355,13 +355,12 @@ describe('R2-DB-022 B2 — mídia privada só por assinatura do path canônico (
     ]);
   });
 
-  // O bucket de exemplo era `stickers` até a SEC-SAIDAS_DE_INFORMACAO-04 trazer
-  // stickers/custom-emojis/audio-memes para dentro de PRIVATE_MEDIA_BUCKETS. O
-  // invariante testado continua o mesmo — bucket fora do contrato de mídia não é
-  // assinado —, só o exemplo precisou passar a ser um que siga de fora: `avatars`.
+  // Bucket de fora do contrato: `whatsapp-audio` nunca existiu no Storage (o de áudio
+  // é `audio-messages`, também privado no baseline), então segue fora de
+  // PRIVATE_MEDIA_BUCKETS mesmo com stickers/custom-emojis/audio-memes dentro.
   it('bucket fora do contrato não é assinado: nenhum pedido de assinatura para outro bucket', async () => {
     limitSpy.mockResolvedValueOnce({
-      data: [mediaRow({ id: 'pub', media_url: privateLocator('avatars', 's1.png') })],
+      data: [mediaRow({ id: 'pub', media_url: privateLocator('whatsapp-audio', 's1.png') })],
       error: null,
     });
 
@@ -370,6 +369,6 @@ describe('R2-DB-022 B2 — mídia privada só por assinatura do path canônico (
 
     expect(createSignedUrls).not.toHaveBeenCalled();
     expect(result.current.items[0].signedUrl).toBeUndefined();
-    expect(result.current.items[0].url).toBe(privateLocator('avatars', 's1.png'));
+    expect(result.current.items[0].url).toBe(privateLocator('whatsapp-audio', 's1.png'));
   });
 });
