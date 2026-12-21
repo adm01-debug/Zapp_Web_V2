@@ -630,3 +630,109 @@ alcance da consulta (ou aumentar tentativas/espera) para o 504.
 Nenhuma das duas sai daqui: três PRs abertas tocam `scripts/ci/fila-merge.mjs`
 ou o smoke de edges (#4235, #4237, #4320 e a própria #4247), e a regra do dono
 manda parar e avisar quando há PR aberta nos mesmos arquivos.
+
+## Talk X: links, cliques, conversões e RFM — por que está tudo em zero
+
+Medido no banco oficial em 21/12/2026, depois de aplicar a migration
+`20261221130000` da [#4321](https://github.com/adm01-debug/Zapp_Web_V2/pull/4321),
+que havia mergeado sem apply (o job seguia `enabled = false` desde 08/12).
+
+### ERRO DECLARADO: ninguém recebeu campanha nenhuma
+
+Eu afirmei nesta sessão que "8.175 destinatários receberam campanha e o ROI
+nunca foi medido". **É falso.** Os 8.175 estão **todos em `pending`**:
+
+| Objeto | Estado em produção |
+|---|---|
+| `talkx_campaigns` | 10 — **9 `draft`**, 1 `cancelled`; mais recente 02/11/2026 |
+| `talkx_recipients` | 8.175 — **100% `pending`**, nenhum `sent_at`; mais recente 02/11/2026 |
+| `talkx_links` | 0 |
+| `talkx_link_clicks` | 0 |
+| `talkx_conversions` | 0 |
+| `talkx_contact_attributes` | 4.782 linhas, todas com `orders_count = 0` e `rfm_segment` nulo |
+
+**O Talk X de campanhas nunca disparou em produção.** Link, clique, conversão e
+RFM vazios são consequência disso, não defeito de implementação. Nada foi
+enviado desde 02/11.
+
+### O apply funcionou, e o efeito foi verificado
+
+O despachante é o cron **jobid 58** — `SELECT public.talkx_run_data_jobs(false)`
+em `8,23,38,53 * * * *`, ativo. Religado o job às **16:09:07**, ele **executou às
+16:23:00** (`talkx_data_jobs.last_started_at = last_finished_at`). Os três jobs
+estão ativos e executando: `sync_contact_attributes` (15:15), `attribute_purchases`
+(10:23) e `recompute_purchase_metrics` (16:23).
+
+Isso **refuta** o diagnóstico de que "ninguém chama o despachante", que se apoiava
+em `docs/contexto/supabase/cron.md` dizendo `_nenhum_`. O snapshot está
+desatualizado: há **54 crons ativos** no banco ao vivo.
+
+### O backend está completo e as permissões estão certas
+
+| Função | SECURITY DEFINER | EXECUTE |
+|---|---|---|
+| `talkx_upsert_link(uuid, text, text, uuid, utm_*)` | sim | `authenticated`, service_role |
+| `talkx_delete_link(uuid)` | sim | `authenticated`, service_role |
+| `talkx_campaign_revenue(uuid)` | não | `authenticated`, service_role |
+| `talkx_contact_attributes_batch(uuid[])` | não | `authenticated`, service_role |
+| `record_talkx_link_click(text, uuid, text, text)` | sim | só service_role |
+| `record_talkx_conversion(uuid, text, numeric, text, …)` | sim | só service_role |
+| `talkx_attribute_purchases(timestamptz, integer)` | sim | só service_role |
+| `talkx_recompute_purchase_metrics(integer)` | sim | só service_role |
+
+As quatro tabelas têm **apenas policy de SELECT** para `authenticated` — coerente,
+porque toda escrita passa por essas RPCs. O desenho está correto: criar/apagar
+link e ler receita são do usuário logado; registrar clique e conversão são de
+edge/cron, pois vêm de redirect público e de webhook.
+
+A edge `talkx-link` está **viva em produção** (ping 403 ms), com
+`verify_jwt = false` e no `deployment-manifest.json`.
+
+### A tela de link existe e nada a bloqueia hoje
+
+`ViewRouter.tsx:99` → `TalkXView` → `TalkXCampaignWizard.tsx:236` (passo 2) →
+`:755` `TalkXLinksManager` → `useTalkXLinks.ts:172` → RPC `talkx_upsert_link`.
+Os dois gates são papel admin/supervisor (`TalkXCampaignWizard.tsx:556`, e a RPC
+levanta `talkx_link_not_authorized`) e status da campanha em `draft|scheduled`
+(a RPC levanta `talkx_link_campaign_not_editable`). **Nove das 10 campanhas estão
+em `draft`** — o gate de status não bloqueia. Nada é automático: o operador
+precisa inserir `{{link:rótulo}}` no template, porque `talkx-send` só substitui
+placeholder que já existe (`supabase/functions/_shared/messaging/personalize.ts:140`).
+
+### O que de fato falta (e resistiu à verificação adversarial)
+
+1. **A primeira conversão não pode nascer de dentro.** O único produtor próprio,
+   `talkx_attribute_purchases` (`source = 'deal'`, job ativo de 6 em 6 h, rodou
+   às 10:23), é **circular**: lê `talkx_conversions WHERE source <> 'deal'` como
+   fonte, então com a tabela em zero nunca gera a primeira linha
+   (`supabase/migrations/20261205183000...:88`). As origens `manual`, `import`,
+   `api` e `checkout` existem só como valor aceito no CHECK — **não há
+   importador, webhook de checkout nem tela manual** no repositório.
+2. **Relatório de campanha sem ROI.** `TalkXCampaignReport.tsx` não chama
+   `talkx_campaign_revenue`: o degrau "Converteram" fica sempre nulo
+   (`:243`, `:254`), some do funil (`talkxReportCharts.ts:123`) e conversões,
+   receita e ROI ficam fora do CSV (`:261`). O ROI em percentual só aparece no
+   card de detalhe da aba Analytics (`TalkXCampaignRevenueCard.tsx:22`).
+3. **Degrau "Clicaram" desonesto.** Com as tabelas vazias toda campanha mostra
+   `0 · 0% · Clicaram` como se medisse clique (`TalkXCampaignReport.tsx:253`),
+   sem o caso "campanha sem link rastreável" que o próprio comentário em
+   `TalkXReportFunnel.tsx:19` promete.
+4. **Sem agregação da projeção local de RFM.** A "Distribuição RFM" de
+   `AdminCRMDashboard.tsx:266-295` existe e tem entrada de menu, mas lê a tabela
+   **externa** `company_rfm_scores`. A projeção local (`talkx_contact_attributes.
+   rfm_segment`) só é lida contato a contato em `ContactCrmAttributesCard.tsx:118`.
+
+### NÃO VERIFICADO
+
+- Se o rewrite `/l/:slug` do `vercel.json:57-59` repassa o parâmetro `r` ao
+  destino, que já leva `?s=:slug`. A edge exige `r` e responde 401 sem ele
+  (`talkx-link/index.ts:103`), e o envio monta `<base>/l/<slug>?r=<token>`
+  (`talkx-send/index.ts:127`). A rede desta sessão recusa tanto
+  `zapp-web-v2.vercel.app` quanto o host do Supabase por HTTP (403 do proxy),
+  então não deu para provar por request real. Só morde se
+  `TALKX_LINK_BASE_URL` estiver configurado; sem ele o link vai pela URL crua do
+  Supabase, que não passa por rewrite.
+- Se `TALKX_CONVERT_SECRET` e `TALKX_LINK_BASE_URL` estão setados nas edges —
+  são segredos, não se leem daqui. Sem o primeiro, o destinatário com
+  placeholder de link vira `skipped` com `missing_variable`
+  (`talkx-send/index.ts:864`), isto é, a mensagem não sai.
