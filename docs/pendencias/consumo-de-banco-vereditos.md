@@ -789,3 +789,66 @@ mesmo necessário para todas: paginar com `--limit 50` em páginas, em vez de
 Nenhuma das duas cabe em mim enquanto a #4247 estiver aberta no mesmo arquivo.
 Isto aqui é o registro para o dono decidir: fechar ou mergear a #4247 libera o
 arquivo, e aí o fix cabe numa PR de três linhas.
+
+## Dimensões de banco varridas com zero defeito — não refaça
+
+Tudo medido em produção (`tnnnlkbymytvtqngbbqh`, só leitura, 21/12/2026). O
+ponto desta seção é poupar o próximo agente: cada linha abaixo custou queries, e
+o resultado foi "está certo".
+
+| dimensão | medida | resultado |
+|---|---|---|
+| RPCs chamadas pelo front × `EXECUTE` | 166 RPCs (`.rpc()` em 138 arquivos) × `has_function_privilege('authenticated', …)` | **0 faltando** |
+| escritas do front × grant e policy | 199 pares (tabela, operação) em 102 tabelas | 11 suspeitas, **11 refutadas** |
+| funções `SECURITY DEFINER` × `search_path` | 597 funções | **0 sem `search_path` fixado** |
+| funções `SECURITY DEFINER` × `anon` | 597 funções | **0 executáveis por `anon`** |
+| views × `security_invoker` | 17 views | **0 defeitos** (ver ressalva abaixo) |
+| tabelas × RLS | 269 tabelas, todas com RLS | 31 deny-all, **todas corretas** |
+| constraints `NOT VALID` | 11 | zero violações, PR #4341 |
+| FK sem índice na coluna filha | 362 FKs | 18 sem índice, **nenhuma custa nada** (abaixo) |
+| índices inválidos / triggers desabilitados | todos | **0 / 0** |
+
+### As 11 suspeitas de escrita-sem-policy, e por que nenhuma era defeito
+
+Dez eram `UPDATE` com policy presente mas `has_table_privilege(…, 'UPDATE')`
+falso. Causa: **o grant é por coluna**, e `has_table_privilege` responde falso
+nesse caso — `information_schema.column_privileges` mostra o grant real. É
+menor privilégio deliberado (`copilot_help_requests`, `copilot_objection_catalog`,
+`notifications`, `passkey_credentials`, `tarefa_checklist`, `tarefas`,
+`team_conversation_members`, `team_conversations`, `team_messages`,
+`whisper_messages`).
+
+A décima primeira era `messages` com `DELETE`, RLS e zero policy. Não é defeito
+porque o código já trata: `useMonitoringActions.ts:51-57` faz `.select('id')`
+depois do delete e avisa na UI que a mensagem de teste não pôde ser apagada.
+
+### As 18 FKs sem índice: medidas, nenhuma justifica índice
+
+FK sem índice na coluna filha faz todo `DELETE`/`UPDATE` da chave no pai varrer
+a filha segurando lock. Só que:
+
+- `n_tup_del` no pai é **0 em 17 das 18**; na restante é 1, e a filha tem 0 linhas;
+- as duas maiores filhas são `sla_violations.resolved_by` e
+  `sla_violations.assigned_to` (1.314 linhas) e apontam para `profiles`, que tem
+  **1 linha e nunca sofreu DELETE**;
+- as duas com `ON DELETE CASCADE` (`team_message_mentions.conversation_id`,
+  `queue_alert_dismissals.profile_id`) têm pai e filha vazios.
+
+Criar 18 índices seria custo de escrita e espaço contra um evento que não
+acontece. **Decisão: não criar.** Se algum dia houver expurgo de `profiles`,
+reavaliar antes as duas de `sla_violations`.
+
+### Ressalva das views: `security_invoker` nas duas sem grant público
+
+`evento_fila_saude` e `pode_fechar_sinais_pendentes` estão sem
+`security_invoker`, enquanto as 15 views legíveis por `authenticated` o têm. Sem
+ele a view roda com o privilégio do dono (`postgres`, que tem `bypassrls`), o
+que contornaria a RLS das tabelas base.
+
+Medi quem tem `SELECT` nelas: só `postgres`, `service_role` e
+`zapp_agente_leitura` — e **os três têm `rolbypassrls = true`**. Portanto não há
+exposição hoje, e ligar `security_invoker` também não protegeria ninguém: não
+existe leitor sem bypass. Seria mudança sem efeito, feita por hipótese de um
+`GRANT` futuro. **Não mexi, de propósito.** Se um dia alguém der `GRANT SELECT`
+dessas views a `authenticated`, aí sim `security_invoker` vira obrigatório —
+e é esse o gatilho para rever.
