@@ -24,8 +24,8 @@ partir do código e falha quando:
 | A | 73 |
 | B | 3 |
 | C | 8 |
-| D | 3 |
-| E | 18 |
+| D | 2 |
+| E | 19 |
 | **total** | **105** |
 
 ## Tabela
@@ -119,7 +119,7 @@ partir do código e falha quando:
 | `send-scheduled-report` | A | `src/hooks/chat/useScheduledReports.ts:150` |
 | `sentiment-alert` | A | `src/hooks/inbox/useSentimentAlerts.ts:39` |
 | `status` | A | `src/hooks/admin/useSaudeSistema.ts:96` |
-| `sync-call-records` | D | `supabase/config.toml:80` |
+| `sync-call-records` | E | — sem chamador no repositório — |
 | `talkx-ai` | A | `src/hooks/talkx/useTalkxAi.ts:90` |
 | `talkx-data-jobs` | E | — sem chamador no repositório — |
 | `talkx-link` | A | `src/hooks/integrations/useTalkXLinks.ts:56` · `supabase/functions/talkx-send/index.ts:129` · `supabase/config.toml:65` |
@@ -138,7 +138,7 @@ partir do código e falha quando:
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
 
-## Órfãs (18) — GATE B
+## Órfãs (19) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -165,3 +165,4 @@ mantém a lista honesta.
 - `tarefas-inbox`
 - `voice-copilot-action`
 - `public-api`
+- `sync-call-records`
