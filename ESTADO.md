@@ -24,8 +24,8 @@ partir do código e falha quando:
 | A | 73 |
 | B | 3 |
 | C | 8 |
-| D | 7 |
-| E | 14 |
+| D | 6 |
+| E | 15 |
 | **total** | **105** |
 
 ## Tabela
@@ -80,7 +80,7 @@ partir do código e falha quando:
 | `elevenlabs-tts-stream` | A | `src/hooks/voice/playTtsAudio.ts:165` |
 | `elevenlabs-voice-design` | A | `src/components/voice/ElevenLabsVoiceDesign.tsx:32` |
 | `elevenlabs-webhook` | E | — sem chamador no repositório — |
-| `eventos-despachante` | D | `supabase/config.toml:111` |
+| `eventos-despachante` | E | — sem chamador no repositório — |
 | `eventos-inbox` | D | `supabase/config.toml:118` |
 | `evolution-api` | A | `src/components/monitoring/MonitoringConnectionsList.tsx:38` · `src/components/monitoring/MonitoringConnectionsList.tsx:54` · `src/hooks/groups/actions.ts:107` |
 | `evolution-sync` | A | `src/components/connections/ConnectionsView.tsx:111` |
@@ -138,7 +138,7 @@ partir do código e falha quando:
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
 
-## Órfãs (14) — GATE B
+## Órfãs (15) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -151,6 +151,7 @@ mantém a lista honesta.
 - `copilot-live`
 - `elevenlabs-agent-token`
 - `elevenlabs-webhook`
+- `eventos-despachante`
 - `external-db-bridge`
 - `multiplix-voices`
 - `send-email`
