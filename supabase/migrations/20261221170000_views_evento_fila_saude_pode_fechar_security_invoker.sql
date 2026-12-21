@@ -48,7 +48,7 @@ begin
    where n.nspname = 'public'
      and v.relkind = 'v'
      and v.relname in ('evento_fila_saude', 'pode_fechar_sinais_pendentes')
-     and not coalesce(array_to_string(v.reloptions, ',') like '%security_invoker=true%', false);
+     and not coalesce(array_to_string(v.reloptions, ',') ~ 'security_invoker=(on|true|yes|1)', false);
 
   if v_faltando is not null then
     raise exception 'security_invoker nao aplicado em: %', v_faltando;
