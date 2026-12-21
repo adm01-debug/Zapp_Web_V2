@@ -1080,6 +1080,43 @@ Deno.test(
 );
 
 Deno.test(
+  "producao: credencial ausente nao vira excecao — a guarda e alcancavel sem `deps.env`",
+  async () => {
+    // Todos os outros testes injetam `deps.env`, entao nenhum exercitava o
+    // caminho REAL. Com `requireEnv`, faltar a variavel do fallback (opcional!)
+    // derrubava a edge com excecao nao tratada, sem gravar o estado terminal.
+    const capture: StoreCapture = { writes: [], loads: [] };
+    const salvos = (["ELEVENLABS_API_KEY", "OPENROUTER_API_KEY"] as const)
+      .map((k) => [k, Deno.env.get(k)] as const);
+    Deno.env.delete("ELEVENLABS_API_KEY");
+    Deno.env.delete("OPENROUTER_API_KEY");
+    try {
+      const deps = baseDeps({
+        ...stubStore(capture),
+        env: undefined,
+        downloadAudio: () =>
+          Promise.resolve({ buffer: OGG_HEADER.buffer as ArrayBuffer, contentType: "audio/ogg" }),
+        fetch: (() => Promise.reject(new Error("nenhum provedor deveria ser chamado"))) as typeof fetch,
+      });
+
+      const res = await handleTranscribeAudio(makeRequest(), deps);
+
+      assertEquals(res.status, 500, "sem credencial o contrato de resposta nao muda");
+      assertEquals(
+        capture.writes.at(-1)?.write.status,
+        "unavailable",
+        "a guarda precisa ser alcancada e gravar o estado terminal, nao estourar",
+      );
+    } finally {
+      for (const [k, v] of salvos) {
+        if (v === undefined) Deno.env.delete(k);
+        else Deno.env.set(k, v);
+      }
+    }
+  },
+);
+
+Deno.test(
   "sem nenhuma credencial configurada o estado tambem e terminal",
   async () => {
     const capture: StoreCapture = { writes: [], loads: [] };

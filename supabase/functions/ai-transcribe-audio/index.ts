@@ -13,7 +13,6 @@ import {
   handleCors,
   jsonResponse,
   Logger,
-  requireEnv,
 } from "../_shared/validation.ts";
 import {
   parseBody,
@@ -554,7 +553,7 @@ export interface TranscribeAudioDeps {
   rateLimit?: (key: string, max: number, windowMs: number) => { allowed: boolean };
   /** IP do chamador (default: `getClientIP(req)`). */
   clientIp?: string;
-  /** Leitura de env (default: `requireEnv`). */
+  /** Leitura de env (default: `Deno.env.get`, que NAO lanca: ver a guarda de credencial). */
   env?: (key: string) => string | undefined;
   /** Download do objeto autorizado (default: `downloadAudio`). */
   downloadAudio?: (audioUrl: string, log: Logger) => Promise<DownloadAudioResult>;
@@ -715,7 +714,14 @@ export async function handleTranscribeAudio(
     }
 
     log.info("Starting transcription", { messageId, languageCode });
-    const readEnv = deps.env ?? requireEnv;
+    // `requireEnv` LANCA quando a variavel falta, e aqui a ausencia e um estado
+    // PREVISTO, nao um defeito: o fallback do OpenRouter e opcional e a guarda
+    // logo abaixo existe justamente para decidir o que fazer sem credencial.
+    // Com `requireEnv`, um projeto com so a ElevenLabs configurada quebrava
+    // inteiro por causa da variavel do FALLBACK, com excecao nao tratada em vez
+    // do estado terminal `unavailable` — e a guarda ficava inalcancavel. Nenhum
+    // teste pegava porque todos injetam `deps.env`.
+    const readEnv = deps.env ?? ((name: string) => Deno.env.get(name));
     const ELEVENLABS_API_KEY = readEnv("ELEVENLABS_API_KEY");
     // Fallback OpenRouter: a chave existe no projeto mas o provedor principal
     // pode estar sem credencial válida (é o caso de produção desde 14/11).
