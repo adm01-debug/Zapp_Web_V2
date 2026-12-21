@@ -9,6 +9,7 @@ import {
   inDevelopmentNav,
 } from '@/components/layout/sidebarNavConfig';
 import type { NavItemConfig } from '@/components/layout/SidebarNavItem';
+import { NavigationService } from '@/services/navigation.service';
 
 const allGroups: { label: string; items: readonly NavItemConfig[] }[] = [
   { label: '', items: primaryNav },
@@ -33,5 +34,7 @@ export function useCurrentModule(viewId: string) {
       };
     }
   }
+  const oculto = NavigationService.getHiddenNav().find((i) => i.id === viewId);
+  if (oculto) return { id: oculto.id, label: oculto.label, icon: oculto.icon, group: null };
   return { id: viewId, label: viewId, icon: null, group: null };
 }
