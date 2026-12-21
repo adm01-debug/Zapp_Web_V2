@@ -382,3 +382,42 @@ em tabela com mais de 500 linhas, ambas em `sla_violations` apontando para
 `profiles` tem **1 linha**. Varrer 1.307 linhas custa cerca de 1 ms, então criar
 os 18 índices seria churn sem ganho medível. Reavaliar se `sla_violations`
 passar de algumas dezenas de milhares de linhas.
+
+## Duas "lacunas de tela" não são lacunas (21/12/2026)
+
+`campaign_ab_variants` e `sicoob_contact_mapping` vinham sendo listadas como
+objeto de banco à espera de tela. Nenhuma das duas precisa de tela: uma é
+resíduo de módulo removido de propósito, a outra foi desligada por decisão
+registrada. Ambas estão vazias e sem escritor, com 0 inserções desde o último
+start do servidor.
+
+### `sicoob_contact_mapping` — desligada por decisão do dono
+
+O comentário da própria tabela em produção registra o motivo:
+
+> `[Inativa: integração Sicoob desligada pela decisão D2 de 29/09/2026 (20260929380000). Vazia, sem consumidor; mantida sem drop. RLS admin/supervisor.]`
+
+Não há o que construir. A tabela é mantida sem `DROP` de propósito.
+
+### `campaign_ab_variants` — tela proibida por contrato de CI
+
+É tabela filha de `campaigns` (`FOREIGN KEY (campaign_id) REFERENCES
+campaigns(id) ON DELETE CASCADE`), e `campaigns` também está vazia. As duas são
+do módulo "Campanhas Clássicas", **removido de propósito**: o Talk X é o sistema
+de campanhas ativo.
+
+`tests/contracts/no-campaigns-classicas.contract.test.ts` existe exatamente para
+impedir que o módulo volte — verifica que não há entrada de menu, nem rota, nem
+`CampaignsView`, nem `src/components/campaigns`, nem
+`src/hooks/communication/useCampaigns.ts`. O cabeçalho do arquivo diz: *"é a
+prova de que o módulo não voltou por acidente"*.
+
+Construir tela de variante A/B para esse módulo **faria o contrato reprovar**.
+Se um dia o Talk X ganhar teste A/B, a tabela certa é a dele, não esta.
+
+### O que de fato continua sem tela
+
+Das lacunas que restam, as duas vivas estão bloqueadas por colisão de PR, não
+por falta de trabalho: FILA-PER (`queue_alert_dismissals`, colide com #4055,
+#3893 e #4102) e o renderizador de TTS do Multiplix (colide com #4301). Pela
+regra de `AGENTS.md`, PR aberta nos mesmos arquivos para e chama o dono.
