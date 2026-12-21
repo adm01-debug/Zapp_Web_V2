@@ -21,8 +21,8 @@ linhas próprias. O tempo de uma função é sempre o do bloco inteiro, e para d
 | 4 | `inbox_unread_total()` via PostgREST | 8.886 | 651,7 ms | 793,7 ms | 6.529,3 ms | **7.053 s** | corrigido — PR do contexto único |
 | 5 | `trigger_talkx_engine_tick()` | 35.998 | 18,4 ms | 76,9 ms | 869,5 ms | **2.769 s** | **sem correção a fazer** — ver abaixo |
 | 6 | `run_queue_rebalance()` | 773 | 2.393,8 ms | 2.968,0 ms | 6.941,3 ms | 2.294 s | mesmo caso do #2, corrigido junto |
-| 7 | `sweep_stuck_outbound_messages()` | 35.997 | 9,3 ms | 42,7 ms | 549,6 ms | 1.536 s | **não investigado** |
-| 8 | `check_sla_alert_events_tick()` | 9.018 | 21,6 ms | 121,8 ms | 428,0 ms | 1.099 s | **não investigado** |
+| 7 | `sweep_stuck_outbound_messages()` | 36.004 | 9,3 ms | 42,7 ms | 549,6 ms | 1.536 s | **sem correção a fazer** |
+| 8 | `check_sla_alert_events_tick()` | 9.022 | 21,6 ms | 121,8 ms | 428,0 ms | 1.099 s | **causa é o passivo de ciclos** |
 | 9 | `trigger_pending_multiplix_dispatches()` | 18.000 | 12,6 ms | 54,2 ms | 429,1 ms | 975 s | **não investigado** |
 | 10 | `notify_due_tasks()` | 35.994 | 5,0 ms | 23,3 ms | 213,7 ms | 839 s | **não investigado** |
 | 11 | `dispatch_scheduled_messages()` | 35.996 | 4,7 ms | 23,1 ms | 163,3 ms | 830 s | **não investigado** |
@@ -91,6 +91,58 @@ própria função responde em seguida.
 internas não são contabilizadas, e as duas funções escrevem, então não podem ser
 cronometradas em produção (diagnóstico é só leitura). Fechar isso exigiria
 `track = all`, que é configuração de instância.
+
+## `sweep_stuck_outbound_messages()`: sem correção a fazer
+
+As duas consultas do corpo foram cronometradas em produção com `EXPLAIN (ANALYZE,
+BUFFERS)`:
+
+| parte | medida |
+|---|---|
+| laço `FOR v_row IN SELECT ... FOR UPDATE SKIP LOCKED` | **0,17 ms**, 4 buffers, `Index Scan using idx_messages_delivery_claimable` |
+| `SELECT count(*)` final (`awaiting_manual`) | **0,11 ms**, 2 buffers, mesmo índice |
+
+Somadas, **0,27 ms**. O piso de 9,3 ms é planejamento: o `pg_cron` abre um backend
+novo a cada minuto, então o plano é refeito toda vez (1,3 ms + 0,4 ms de planning,
+154 e 13 buffers só para planejar), mais o compile do plpgsql. Não há laço rodando
+à toa: hoje passa **1 linha** pelo índice e **0** sobrevivem ao filtro. Os índices
+já são os certos. **Veredito: não mexer.**
+
+Risco latente registrado, hoje inofensivo: `scheduled_messages.message_id` **não tem
+índice** e o `NOT EXISTS` do laço faz `Seq Scan` nessa tabela. Com 0 linhas é de
+graça; se as mensagens agendadas passarem a ser usadas, vira varredura por minuto.
+
+## `check_sla_alert_events_tick()`: a causa é o passivo de ciclos, não a função
+
+Medido parte a parte:
+
+| parte | medida |
+|---|---|
+| laço (a), primeira resposta | **0 iterações** — a janela de 24 h protege |
+| laço (b), resolução | **13 iterações para 9 contatos**; 2 geram severidade |
+| `resolve_applicable_resolution_minutes` + `sla_alert_severity`, 26 chamadas | dentro de 12 ms no total |
+| `UPDATE` final que fecha alerta órfão | **8,25 ms**, 357 buffers |
+
+Os 8,25 ms do `UPDATE` são dois `Seq Scan` corretos: `conversation_sla` (4.415 de
+4.445 linhas passam o filtro) e `contacts` (5.597 de 5.794). Com 99% de
+seletividade nenhum índice ajuda — o plano já é o melhor possível.
+
+O achado real não é custo, é **comportamento**: há **984 alertas de SLA ativos para
+os mesmos 873 contatos, 817 deles com mais de 7 dias**. O `UPDATE` de fechamento só
+fecha alerta de contato **sem ciclo aberto**; como os ciclos nunca fecham (só 30
+linhas fechadas em toda a história), esses 817 **não têm como fechar nunca**. O
+painel de alertas carrega 984 itens permanentes.
+
+A causa raiz foi encontrada e corrigida: `register_first_response_internal` termina
+com `ON CONFLICT (contact_id) WHERE first_response_at IS NULL`, cujo árbitro é o
+índice parcial `ux_conversation_sla_open_per_contact` — que indexa **apenas** linhas
+com `first_response_at` nulo. O `INSERT` sempre grava `first_response_at` não nulo,
+a linha nova nunca entra no índice, nunca conflita, e o `DO UPDATE` é código morto:
+**cada resposta insere um ciclo novo**. Confirmado em produção: **0 linhas com
+`first_response_at IS NULL`** (índice árbitro vazio) e **1 única função** inserindo
+na tabela. Correção em `supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql`.
+
+Isso para o vazamento; não limpa as 4.266 linhas que já existem (abaixo).
 
 ## O que é do dono, não do agente
 
