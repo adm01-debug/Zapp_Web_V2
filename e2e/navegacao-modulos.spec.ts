@@ -1,4 +1,4 @@
-import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
+import { test, expect, type APIRequestContext, type Page, type Request } from '@playwright/test';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -16,7 +16,7 @@ import {
  * Y09 — Navegação por todos os módulos sem erro de console nem requisição falha.
  *
  * Abre CADA entrada MAPEADA que o papel do usuário sintético do conjunto local enxerga na
- * barra lateral — as 10 da navegação primária e 32 dos 34 itens mapeados das 6 seções
+ * barra lateral — as 9 da navegação primária e 32 dos 34 itens mapeados das 6 seções
  * (Vendas & CRM, Automação & IA, Analytics, Conexões, Sistema e Em Desenvolvimento) — e prova, módulo a
  * módulo, que a tela monta de verdade: título do documento, tela própria do módulo
  * (nunca "Acesso restrito", nunca o esqueleto de carregamento preso, nunca tela em
@@ -26,7 +26,9 @@ import {
  * supervisor: eles ficam FORA da varredura e a AUSÊNCIA é conferida de propósito
  * (`conferirEntradasForaDoPapel`), para o mapa de módulos não perder linhas em
  * silêncio.
- * Tarefas tem dois percursos, Lista e Quadro: 42 entradas únicas e 43 percursos.
+ * Tarefas tem dois percursos, Lista e Quadro: 41 entradas únicas e 42 percursos.
+ * Telefonia não está na navegação (Onda 0-T: item `voip` escondido); a tela segue
+ * alcançável por `?view=voip` e é provada no teste isolado do motor SIP.
  * Meta CAPI e Calendário têm superfície de demonstração; esta prova não executa integrações externas.
  * Repete tudo no celular 390x844, pelo menu móvel. A busca global ("Buscar") entra
  * nas duas larguras.
@@ -108,7 +110,6 @@ const PRIMARIOS: ItemNav[] = [
   { id: 'contacts', label: 'Contatos' },
   { id: 'multiplix', label: 'Multiplix', selo: 'NOVO' },
   { id: 'catalog', label: 'Catálogo' },
-  { id: 'voip', label: 'Telefonia' },
   { id: 'tasks', label: 'Tarefas', modo: 'Quadro' },
   { id: 'tasks', label: 'Tarefas', modo: 'Lista' },
   { id: 'achievements', label: 'Conquistas' },
@@ -1325,7 +1326,7 @@ async function conferirEntradasForaDoPapel(page: Page, onde: string): Promise<vo
   }
 }
 
-// A varredura inteira (login + 43 percursos do mapa + busca) passa longe do teto padrão de
+// A varredura inteira (login + 42 percursos do mapa + busca) passa longe do teto padrão de
 // 30s do Playwright — este teto é do cartão, não uma espera fixa.
 // Sem retry: cada tentativa leva até 22 min e 2 retries (66 min) estouram os 55 min do
 // controller isolado — o processo morria antes de imprimir o erro (run 43210181927).
@@ -1394,10 +1395,10 @@ test.beforeAll(async ({ request }) => {
 test.describe('Navegação por todos os módulos (desktop)', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test('abre as 42 entradas mapeadas, o modo Quadro de Tarefas e a busca global sem erro de console nem requisição falha', async ({
+  test('abre as 41 entradas mapeadas, o modo Quadro de Tarefas e a busca global sem erro de console nem requisição falha', async ({
     page,
   }) => {
-    // A varredura é longa (43 percursos do mapa + busca, cada um com espera de view e de
+    // A varredura é longa (42 percursos do mapa + busca, cada um com espera de view e de
     // ruído): o teto padrão do Playwright (30 s) não cabe — e o teto fica no
     // próprio spec para ele rodar no config do repositório, sem config própria.
     test.setTimeout(22 * 60_000);
@@ -1472,7 +1473,7 @@ test.describe('Navegação por todos os módulos (desktop)', () => {
 test.describe('Navegação por todos os módulos (celular 390x844)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('abre as 42 entradas mapeadas pelo menu móvel, o modo Quadro de Tarefas e a busca do cabeçalho sem erro de console nem requisição falha', async ({
+  test('abre as 41 entradas mapeadas pelo menu móvel, o modo Quadro de Tarefas e a busca do cabeçalho sem erro de console nem requisição falha', async ({
     page,
   }) => {
     test.setTimeout(22 * 60_000); // mantém o orçamento agregado abaixo do controller de 55 min
@@ -1573,9 +1574,11 @@ const CORPO_SIP = '{"error":"SIP não configurado","code":"SIP_NOT_CONFIGURED"}'
 const NADA_JUSTIFICADO = new Set<string>();
 
 test.describe('Guarda da varredura: ruído novo REPROVA', () => {
-  test('mapa preserva 42 entradas e os modos Lista/Quadro em 43 percursos distintos', () => {
-    expect(PASSOS).toHaveLength(43);
-    expect(new Set(PASSOS.map(({ item }) => item.id)).size).toBe(42);
+  test('mapa preserva 41 entradas e os modos Lista/Quadro em 42 percursos distintos', () => {
+    expect(PASSOS).toHaveLength(42);
+    expect(new Set(PASSOS.map(({ item }) => item.id)).size).toBe(41);
+    // Onda 0-T: Telefonia (`voip`) saiu da navegação primária.
+    expect(PASSOS.filter(({ item }) => item.id === 'voip')).toEqual([]);
     expect(new Set(PASSOS.map(({ item }) => item.id + '/' + (item.modo ?? ''))).size).toBe(PASSOS.length);
     const tarefas = PASSOS.filter(({ item }) => item.id === 'tasks').map(({ item }) => item);
     expect(tarefas.map(item => item.modo).sort()).toEqual(['Lista', 'Quadro']);
