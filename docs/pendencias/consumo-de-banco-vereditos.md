@@ -879,3 +879,43 @@ jobs `running`). **Nenhum dos dois é redundante — não derrube nenhum.**
 
 Quem for repetir essa varredura: compare `pg_get_indexdef` inteiro, ou
 `indpred` normalizado, nunca só `indpred IS NOT NULL`.
+
+## O gargalo real não é a fila de merge: é a concorrência de Actions
+
+**Medido em 21/12/2026, ~17:30.** O repositório tinha **43 runs `queued` e 1
+`in_progress`**. O run mais antigo da fila era de **16:07**, esperando há mais de
+50 minutos.
+
+Composição da fila, por dono da branch:
+
+| runs | dono |
+|---|---|
+| 17 | `claude/` — **minhas** |
+| 16 | `copilot/` — outro agente |
+| 8 | `main` |
+| 1 | `automation/types-sync` |
+
+### Por que isso muda o diagnóstico
+
+Antes eu tratei "fila de merge morta" como o gargalo. Está errado, ou melhor:
+é consequência, não causa. Com vazão de **1 run por vez**:
+
+- o CI das PRs não termina — fica `queued`, não "rodando devagar";
+- o próprio `auto-update-pr-branch.yml` é um workflow e entra na mesma fila (o
+  tick das 16:41 só executou às 16:52);
+- **toda atualização de branch cria mais runs na fila** e empurra as demais para
+  trás, inclusive as da própria PR que se quis destravar.
+
+A serialização não vem do workflow: o `concurrency` de `.github/workflows/ci.yml:33-35`
+é por PR (`ci-${{ github.event.pull_request.number || github.ref }}`), logo PRs
+diferentes não competem entre si por grupo. O teto é da conta.
+
+### Erro meu, declarado
+
+Eu atualizei quatro branches (#4331, #4335, #4341, #4342) para tirá-las de
+`behind`, o que é a regra correta em condições normais. Só que, com a conta
+saturada, isso rendeu ~17 runs enfileirados e **zero merges** — eu virei o maior
+contribuinte individual do congestionamento que estava tentando contornar.
+
+**Conduta correta enquanto a fila estiver assim: não atualizar mais branch.**
+Deixar drenar. Reavaliar quando `queued` estiver perto de zero.
