@@ -230,3 +230,43 @@ nessa coluna **não prova nada**, é só a instrumentação desligada. Separar e
   contatos. Qualquer contagem de "SLA aberto" por linha está inflada em ~5x.
   Fechá-los é escrita de dado e exige decidir se o ciclo anterior se considera
   resolvido quando o cliente volta a perguntar.
+
+## `inbox_unread_total()` — corrigida e provada em produção (21/12/2026)
+
+Entrou pela PR #4311 (`main` em `39f3762bd`), migration
+`20261219276000_inbox_unread_total_contexto_unico.sql`, aplicada em produção
+(`tnnnlkbymytvtqngbbqh`) com o DDL e o registro no ledger na mesma transação.
+
+**O acumulado do `pg_stat_statements` não serve de prova aqui.** Baseline gravado
+às 12:55:34 — 8.886 chamadas, 793,7 ms de média, 7.052.697 ms acumulados. Às
+13:27:15 o contador estava **idêntico**: `calls_delta = 0`. Ninguém abriu a
+inbox nos 32 minutos entre o apply e a medição (domingo), então não existe delta
+de produção a apresentar, e a média acumulada só vai diluir ao longo de milhares
+de chamadas futuras.
+
+**Prova obtida por leitura direta**, no mesmo instante e sobre os mesmos dados:
+o corpo antigo foi reconstruído dentro da consulta e comparado com
+`public.inbox_unread_total()` já corrigida, com o JWT de um usuário real
+simulado por `set_config('request.jwt.claims', …, true)` — que é como o
+PostgREST chama a função.
+
+| perfil | antigo | novo | ms antigo | ms novo | fator |
+| --- | --- | --- | --- | --- | --- |
+| ti Promo (agent, 1 fila, 2.023 contatos) | 2.549 | 2.549 | 48.450,8 | 98,5 | 492x |
+| Admin 01 (admin, 1 fila) | 2.549 | 2.549 | 16.300,7 | 205,6 | 79x |
+| QA Hermes (agent, 0 filas, 2 contatos) | 0 | 0 | 57.675,9 | 128,6 | 448x |
+
+Os três ramos da regra de visibilidade (admin/supervisor, agente com fila,
+agente sem fila) devolvem **o mesmo número** nas duas versões. Nenhuma regra de
+visibilidade mudou.
+
+**ERRO DECLARADO.** A primeira tentativa de medição passou o `user_id` como
+argumento literal usando o service_role. `is_contact_visible_to_user` testa
+`_user_id = auth.uid()`, e `auth.uid()` é NULO nesse contexto, então a versão
+antiga devolveu `0` para os 11 perfis — divergência que era do método, não do
+código. Aquela medição **não vale** e foi refeita com o JWT simulado, acima.
+
+**A média histórica de 793,7 ms subestima o problema de hoje.** Ela é de quando
+havia menos mensagens não lidas; com os 2.549 contatos candidatos de hoje a
+versão antiga leva de 16 a 58 segundos por chamada. A tela da inbox estava a
+caminho de ficar inutilizável, não apenas lenta.
