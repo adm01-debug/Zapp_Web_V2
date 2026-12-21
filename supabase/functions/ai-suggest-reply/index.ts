@@ -6,6 +6,7 @@ import { generateWithRouting, type GenerateParams, type GenerateResult } from ".
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
 import { SuggestedRepliesEnvelope, buildAiEnvelope, parseModelOutput } from "../_shared/ai-response-contracts.ts";
 import { podeEnviar, blocoContextoContato } from "../_shared/ai-contexto-contato.ts";
+import { conferirSugestoes, temPromessaNaoConfirmada } from "../_shared/ai-verificador-promessas.ts";
 
 /**
  * Seam de teste (mesmo padrão do `ai-auto-tag`): o handler exportado recebe os
@@ -260,10 +261,23 @@ Responda APENAS em formato JSON com a seguinte estrutura:
 
     const suggestions = validated.data.suggestions;
 
+    // IA-074: conferir promessas antes de sugerir. O contrato do IA-025 garante a
+    // FORMA; nada garantia o CONTEÚDO — a sugestão podia afirmar estoque, prazo de
+    // entrega ou desconto que nenhuma fonte confirmou. A conferência anota cada
+    // sugestão (`promises`) e marca o que ficou sem fonte (`unverified`); a
+    // interface avisa antes do envio. Sem fonte autorizada para a finalidade, toda
+    // promessa sai como não confirmada (fail-closed).
+    const promises = conferirSugestoes(suggestions, SUGGEST_FINALIDADE);
+    if (temPromessaNaoConfirmada(promises)) {
+      log.info("Suggestions contain unverified promises", {
+        tipos: Array.from(new Set(promises.flatMap((p) => p.unverified))),
+      });
+    }
+
     // IA-048: ecoa o identificador da requisição no corpo para o cliente descartar
     // com segurança uma resposta que já não pertence ao contexto atual. Não há
     // revalidação aqui: esta capacidade não tem efeito de servidor a proteger.
-    const body: { suggestions: typeof suggestions; requestId?: string } = { suggestions };
+    const body: { suggestions: typeof suggestions; promises: typeof promises; requestId?: string } = { suggestions, promises };
     if (requestId) body.requestId = requestId;
 
     log.done(200);

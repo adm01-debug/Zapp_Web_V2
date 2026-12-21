@@ -71,7 +71,7 @@ export function useTalkXAbStats(
     enabled: Boolean(campaignId) && enabled,
     refetchInterval: enabled && emAndamento ? 15_000 : false,
     queryFn: async () => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as PendingDatabaseRpc;
+      const rpc = (supabase as unknown as { rpc: PendingDatabaseRpc }).rpc.bind(supabase);
       const { data, error } = await rpc('talkx_campaign_variant_stats', { p_campaign_id: campaignId });
       if (error) throw error;
       return (Array.isArray(data) ? data : []) as TalkXAbVariantStat[];
@@ -102,7 +102,7 @@ export async function gravarTalkXCampaignAb(input: {
   abMetric: TalkXAbMetric;
   abMinSample: number;
 }): Promise<{ revision: number }> {
-  const rpc = supabase.rpc.bind(supabase) as unknown as PendingDatabaseRpc;
+  const rpc = (supabase as unknown as { rpc: PendingDatabaseRpc }).rpc.bind(supabase);
   const { data, error } = await rpc('set_talkx_campaign_ab', {
     p_campaign_id: input.campaignId,
     p_expected_revision: input.expectedRevision,
@@ -145,7 +145,7 @@ export function useDecidirTalkXAbWinner(campaignId: string | null | undefined) {
   return useMutation({
     mutationFn: async (variantId?: string | null): Promise<TalkXAbDecisao> => {
       if (!campaignId) throw new Error('campanha ausente');
-      const rpc = supabase.rpc.bind(supabase) as unknown as PendingDatabaseRpc;
+      const rpc = (supabase as unknown as { rpc: PendingDatabaseRpc }).rpc.bind(supabase);
       const { data, error } = await rpc('decide_talkx_ab_winner', {
         p_campaign_id: campaignId,
         p_variant_id: variantId ?? null,
