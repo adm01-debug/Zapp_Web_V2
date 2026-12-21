@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-21 14:43 UTC
+
+- **functions** alterado (4): `public.check_sla_violations()`, `public.resolve_applicable_first_response_minutes(p_contact_id uuid)`, `public.resolve_applicable_resolution_minutes(p_contact_id uuid)`, `public.sla_violation_upsert(p_contact_id uuid, p_queue_id uuid, p_assigned_to uuid, p_tipo text, p_faixa integer, p_target integer, p_elapsed integer)`
+- **migrations** adicionado (1): `20261219296000_sla_violations_ciclo_vigente`
+
 ## 2026-12-21 13:42 UTC
 
 - **functions** alterado (7): `public.can_edit_contact(p_assigned_to uuid, p_queue_id uuid)`, `public.can_edit_contact(p_assigned_to uuid, p_queue_id uuid, p_visible_agent_ids uuid[], p_profile_id uuid, p_is_admin boolean)`, `public.get_profile_id_for_user(_user_id uuid)`, `public.get_visible_agent_ids(_user_id uuid)`, `public.inbox_unread_total()`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`
