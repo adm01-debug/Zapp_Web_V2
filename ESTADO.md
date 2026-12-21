@@ -21,10 +21,10 @@ partir do código e falha quando:
 
 | Grupo | Edges |
 |---|---|
-| A | 72 |
-| B | 2 |
-| C | 7 |
-| D | 9 |
+| A | 73 |
+| B | 3 |
+| C | 8 |
+| D | 8 |
 | E | 13 |
 | **total** | **105** |
 
@@ -49,7 +49,7 @@ partir do código e falha quando:
 | `ai-price-anchor` | A | `src/hooks/copilot/usePriceAnchoring.ts:60` |
 | `ai-product-recommendation` | A | `src/hooks/copilot/useProductRecommendation.ts:57` |
 | `ai-proxy` | A | `src/components/admin/SupervisorCopilot.tsx:211` · `src/components/settings/ai-providers/useAIProviders.ts:121` · `src/hooks/inbox/useObjectionDetector.ts:103` · `src/hooks/inbox/useObjectionDetector.ts:178` · `src/hooks/ui/useUniversityHelp.ts:130` · `supabase/functions/talkx-ai/index.ts:596` |
-| `ai-suggest-reply` | A | `src/components/inbox/AISuggestions.tsx:104` · `supabase/functions/assistant-gateway/index.ts:40` |
+| `ai-suggest-reply` | A | `src/components/inbox/AISuggestions.tsx:124` · `supabase/functions/assistant-gateway/index.ts:40` |
 | `ai-transcribe-audio` | A | `src/components/inbox/AudioMessagePlayer.tsx:71` · `supabase/functions/_shared/evolution-webhook-messages.ts:1667` |
 | `ai-usage-outbox-drain` | C | `supabase/migrations/20261103223000_ai_usage_outbox_drain_cron.sql:64` · `supabase/config.toml:122` |
 | `cliente-respondeu-despachar` | C | `supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql:248` · `supabase/config.toml:126` |
@@ -69,7 +69,7 @@ partir do código e falha quando:
 | `create-user` | A | `src/components/admin/useAdminData.ts:496` |
 | `crm-integration` | A | `src/lib/crmIntegration.ts:20` · `supabase/migrations/20261016011302_crm_sync_outbox_cron.sql:34` · `supabase/config.toml:55` |
 | `csat-dispatch` | C | `supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql:264` |
-| `csp-report` | D | `supabase/config.toml:58` |
+| `csp-report` | E | — sem chamador no repositório — |
 | `detect-new-device` | A | `src/lib/avisoDispositivo.ts:117` |
 | `elevenlabs-agent-token` | E | — sem chamador no repositório — |
 | `elevenlabs-dialogue` | A | `src/components/voice/ElevenLabsDialogue.tsx:63` |
@@ -84,7 +84,7 @@ partir do código e falha quando:
 | `eventos-inbox` | D | `supabase/config.toml:118` |
 | `evolution-api` | A | `src/components/monitoring/MonitoringConnectionsList.tsx:38` · `src/components/monitoring/MonitoringConnectionsList.tsx:54` · `src/hooks/groups/actions.ts:107` |
 | `evolution-sync` | A | `src/components/connections/ConnectionsView.tsx:111` |
-| `evolution-webhook` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:31` · `src/components/monitoring/hooks/useMonitoringActions.ts:60` · `supabase/functions/_shared/evolution-go-routes.ts:263` · `supabase/functions/_shared/evolution-sync-actions.ts:235` · `supabase/functions/_shared/evolution-sync-actions.ts:309` · `supabase/functions/evolution-api/index.ts:714` · `supabase/functions/evolution-api/index.ts:920` · `supabase/functions/webhook-diagnostic/index.ts:96` · `supabase/functions/webhook-diagnostic/index.ts:172` · `supabase/functions/webhook-diagnostic/index.ts:307` · `supabase/functions/webhook-diagnostic/index.ts:317` · `supabase/config.toml:8` |
+| `evolution-webhook` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:31` · `supabase/functions/_shared/evolution-go-routes.ts:263` · `supabase/functions/_shared/evolution-sync-actions.ts:235` · `supabase/functions/_shared/evolution-sync-actions.ts:309` · `supabase/functions/evolution-api/index.ts:714` · `supabase/functions/evolution-api/index.ts:920` · `supabase/functions/webhook-diagnostic/index.ts:96` · `supabase/functions/webhook-diagnostic/index.ts:172` · `supabase/functions/webhook-diagnostic/index.ts:307` · `supabase/functions/webhook-diagnostic/index.ts:317` · `supabase/config.toml:8` |
 | `external-db-bridge` | E | — sem chamador no repositório — |
 | `external-db-proxy` | A | `src/lib/externalProxy.ts:33` |
 | `webhook-dispatch` | C | `supabase/migrations/20261216210000_api_webhooks_saida.sql:555` · `supabase/config.toml:149` |
@@ -123,9 +123,9 @@ partir do código e falha quando:
 | `talkx-ai` | A | `src/hooks/talkx/useTalkxAi.ts:90` |
 | `talkx-data-jobs` | E | — sem chamador no repositório — |
 | `talkx-link` | A | `src/hooks/integrations/useTalkXLinks.ts:56` · `supabase/functions/talkx-send/index.ts:129` · `supabase/config.toml:65` |
-| `talkx-report` | E | — sem chamador no repositório — |
+| `talkx-report` | A | `src/hooks/integrations/useTalkXReportEmail.ts:66` |
 | `talkx-scheduler` | E | — sem chamador no repositório — |
-| `talkx-send` | A | `src/hooks/integrations/useTalkX.ts:563` · `src/hooks/integrations/useTalkX.ts:579` · `src/hooks/integrations/useTalkX.ts:588` · `src/hooks/integrations/useTalkX.ts:597` · `src/hooks/integrations/useTalkXTemplates.ts:353` · `supabase/functions/talkx-scheduler/index.ts:346` · `supabase/migrations/20261001391230_talkx_engine_tick.sql:60` |
+| `talkx-send` | A | `src/hooks/integrations/useTalkX.ts:571` · `src/hooks/integrations/useTalkX.ts:587` · `src/hooks/integrations/useTalkX.ts:596` · `src/hooks/integrations/useTalkX.ts:605` · `src/hooks/integrations/useTalkXTemplates.ts:353` · `supabase/functions/talkx-scheduler/index.ts:346` · `supabase/migrations/20261001391230_talkx_engine_tick.sql:60` |
 | `talkx-storage-purge` | E | — sem chamador no repositório — |
 | `tarefas-api` | E | — sem chamador no repositório — |
 | `tarefas-inbox` | E | — sem chamador no repositório — |
@@ -134,7 +134,7 @@ partir do código e falha quando:
 | `voice-copilot-action` | E | — sem chamador no repositório — |
 | `zapp-notify` | D | `supabase/config.toml:144` |
 | `webauthn` | A | `src/hooks/auth/useWebAuthn.ts:51` · `src/hooks/auth/useWebAuthn.ts:83` · `src/hooks/auth/useWebAuthn.ts:106` · `src/hooks/auth/useWebAuthn.ts:136` |
-| `webhook-diagnostic` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:79` |
+| `webhook-diagnostic` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:95` |
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
 
@@ -147,6 +147,7 @@ Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dis
 As auditorias de migração de 2026-08 já apontavam parte destes nomes; a guarda agora
 mantém a lista honesta.
 
+- `csp-report`
 - `copilot-live`
 - `elevenlabs-agent-token`
 - `external-db-bridge`
@@ -154,7 +155,6 @@ mantém a lista honesta.
 - `send-email`
 - `send-rate-limit-alert`
 - `talkx-data-jobs`
-- `talkx-report`
 - `talkx-scheduler`
 - `talkx-storage-purge`
 - `tarefas-api`
