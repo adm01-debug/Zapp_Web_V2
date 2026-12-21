@@ -24,8 +24,8 @@ partir do código e falha quando:
 | A | 72 |
 | B | 2 |
 | C | 7 |
-| D | 8 |
-| E | 13 |
+| D | 9 |
+| E | 12 |
 | **total** | **103** |
 
 ## Tabela
@@ -126,8 +126,8 @@ partir do código e falha quando:
 | `talkx-scheduler` | E | — sem chamador no repositório — |
 | `talkx-send` | A | `src/hooks/integrations/useTalkX.ts:571` · `src/hooks/integrations/useTalkX.ts:587` · `src/hooks/integrations/useTalkX.ts:596` · `src/hooks/integrations/useTalkX.ts:605` · `src/hooks/integrations/useTalkXTemplates.ts:353` · `supabase/functions/talkx-scheduler/index.ts:346` · `supabase/migrations/20261001391230_talkx_engine_tick.sql:60` |
 | `talkx-storage-purge` | E | — sem chamador no repositório — |
-| `tarefas-api` | E | — sem chamador no repositório — |
-| `tarefas-inbox` | D | `supabase/config.toml:144` |
+| `tarefas-api` | D | `supabase/config.toml:152` |
+| `tarefas-inbox` | D | `supabase/config.toml:143` |
 | `voice-agent` | A | `src/hooks/voice/processTranscript.ts:12` |
 | `voice-changer` | A | `src/components/inbox/VoiceChangerPicker.tsx:246` |
 | `voice-copilot-action` | E | — sem chamador no repositório — |
@@ -136,7 +136,7 @@ partir do código e falha quando:
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
 
-## Órfãs (12) — GATE B
+## Órfãs (10) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -154,5 +154,4 @@ mantém a lista honesta.
 - `talkx-data-jobs`
 - `talkx-scheduler`
 - `talkx-storage-purge`
-- `tarefas-api`
 - `voice-copilot-action`
