@@ -171,6 +171,25 @@ Deno.test('job vencido varre os vinculos e grava atributos na projecao', async (
   assertEquals(upserts.some((u) => 'last_finished_at' in u), true);
 });
 
+Deno.test('sem CRM configurado o job nao pode se declarar em dia', async () => {
+  const { db, rpcCalls } = fakeDb({
+    jobRow: { job: SYNC_JOB, enabled: true, interval_minutes: 360, last_finished_at: '2026-12-04T00:00:00Z' },
+    links: [{ zapp_contact_id: 'c1', external_contact_id: 'e1', linked_at: '2026-12-01T00:00:00Z' }],
+  });
+  // `external: undefined` + env vazio = EXTERNAL_SUPABASE_* ausentes na edge.
+  const res = await handleTalkxDataJobs(req(), {
+    supabase: db, credential: SERVICE_KEY, env: () => undefined, now: () => new Date('2026-12-04T12:00:00Z'),
+  });
+  const body = await res.json();
+  assertEquals(res.status, 200);
+  assertEquals(body.data.updated, 0);
+  // O lote existe mas nada foi gravado: precisa aparecer como falha, senao o painel
+  // mostra o job "em dia" enquanto a projecao continua vazia (defeito de producao 21/12).
+  assertEquals(body.data.failed, 1);
+  assertEquals(body.data.error, 'CRM_ATTR_NO_EXTERNAL');
+  assertEquals(rpcCalls.filter((c) => c.name === 'talkx_apply_contact_attributes_batch').length, 0);
+});
+
 Deno.test('pagina crm_contact_links pela coluna real (linked_at, nao created_at)', async () => {
   const links = [
     { zapp_contact_id: 'c1', external_contact_id: 'e1', linked_at: '2026-12-01T00:00:00Z' },
@@ -181,8 +200,19 @@ Deno.test('pagina crm_contact_links pela coluna real (linked_at, nao created_at)
     jobRow: { job: SYNC_JOB, enabled: true, interval_minutes: 360, last_finished_at: null },
     links,
   });
+  // O CRM externo nao entra nesta prova: o alvo e a query de paginacao.
+  const external = {
+    from: () => ({
+      select: () => ({
+        in: async (_col: string, ids: string[]) => ({
+          data: ids.map((id) => ({ id, relationship_stage: 'cliente', relationship_score: 1, sentiment: 'neutral', source: 'site' })),
+          error: null,
+        }),
+      }),
+    }),
+  };
   const res = await handleTalkxDataJobs(req(), {
-    supabase: db, credential: SERVICE_KEY, env: () => undefined, batchSize: 2,
+    supabase: db, external, credential: SERVICE_KEY, env: () => undefined, batchSize: 2,
   });
   const body = await res.json();
   assertEquals(res.status, 200);
