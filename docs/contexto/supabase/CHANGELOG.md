@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-21 02:17 UTC
+
+- **functions** alterado (5): `public.add_department_member(p_department_id uuid, p_profile_id uuid)`, `public.delete_department_invite(p_invite_id uuid)`, `public.remove_department_member(p_department_id uuid, p_profile_id uuid)`, `public.tarefas_admin_config_listar()`, `public.tarefas_admin_config_salvar(p_itens jsonb)`
+
 ## 2026-12-21 00:36 UTC
 
 - **functions** alterado (1): `public.is_admin_or_supervisor(_user_id uuid)`

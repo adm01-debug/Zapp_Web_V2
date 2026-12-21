@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "856db184b26707cc5aceaf5ffbba05997d574130",
+  "sha": "eee680db3140faeef90d6792074dc910b0f870b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-21 01:23 UTC",
-  "files_total": 15423,
-  "code_files": 8883,
-  "code_lines": 1357255
+  "generated_at": "2026-12-21 02:18 UTC",
+  "files_total": 15422,
+  "code_files": 8881,
+  "code_lines": 1357740
  },
  "version": "1.3.2",
- "facts_hash": "7d60170798ee73f3",
+ "facts_hash": "04b3d36571f16349",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3205,
+   ".sql": 3203,
    ".tsx": 2734,
    ".ts": 2302,
    ".mjs": 515,
@@ -92659,8 +92659,8 @@
   },
   {
    "module": "docs",
-   "files": 1864,
-   "lines": 122703,
+   "files": 1862,
+   "lines": 123188,
    "tables": [
     "department_invites",
     "departments",
@@ -106822,7 +106822,7 @@
    },
    {
     "file": "docs/contexto/supabase/functions/public/admin_cron_jobs_permitidos__12ae32cb1ec02d01.sql",
-    "msg": ",\n    "
+    "msg": ",\n      "
    },
    {
     "file": "docs/contexto/supabase/functions/public/notify_searchbox_budget__12ae32cb1ec02d01.sql",
@@ -330176,9 +330176,9 @@
   },
   "docs/contexto/supabase/functions/public/admin_cron_jobs_permitidos__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/admin_cron_jobs_permitidos__12ae32cb1ec02d01.sql",
-   "lines": 19,
+   "lines": 21,
    "errors": [
-    ",\n    "
+    ",\n      "
    ],
    "side_effects": [
     "notify"
@@ -330195,7 +330195,12 @@
   },
   "docs/contexto/supabase/functions/public/admin_list_cron_jobs__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/admin_list_cron_jobs__12ae32cb1ec02d01.sql",
-   "lines": 32
+   "lines": 55,
+   "temporal": [
+    "and r.start_time > now() - interval '7 days'",
+    "count(*) filter (where r.start_time > now() - interval '24 hours'",
+    "select count(*) filter (where r.start_time > now() - interval '24 hours') as runs_24h,"
+   ]
   },
   "docs/contexto/supabase/functions/public/admin_set_role__582c15feaee5796c.sql": {
    "path": "docs/contexto/supabase/functions/public/admin_set_role__582c15feaee5796c.sql",
@@ -330296,7 +330301,7 @@
   },
   "docs/contexto/supabase/functions/public/assume_conversation__0d066d155db16327.sql": {
    "path": "docs/contexto/supabase/functions/public/assume_conversation__0d066d155db16327.sql",
-   "lines": 94
+   "lines": 98
   },
   "docs/contexto/supabase/functions/public/attribute_multiplix_item_reply__b4af9183a9429722.sql": {
    "path": "docs/contexto/supabase/functions/public/attribute_multiplix_item_reply__b4af9183a9429722.sql",
@@ -330627,7 +330632,7 @@
   },
   "docs/contexto/supabase/functions/public/dashboard_contact_counts__1e72ad257c21dcd1.sql": {
    "path": "docs/contexto/supabase/functions/public/dashboard_contact_counts__1e72ad257c21dcd1.sql",
-   "lines": 63
+   "lines": 89
   },
   "docs/contexto/supabase/functions/public/dashboard_daily_series__aa8f423a2caaa305.sql": {
    "path": "docs/contexto/supabase/functions/public/dashboard_daily_series__aa8f423a2caaa305.sql",
@@ -330659,7 +330664,7 @@
   },
   "docs/contexto/supabase/functions/public/dashboard_sentiment_alerts__4bb9774f03037199.sql": {
    "path": "docs/contexto/supabase/functions/public/dashboard_sentiment_alerts__4bb9774f03037199.sql",
-   "lines": 14
+   "lines": 35
   },
   "docs/contexto/supabase/functions/public/decide_talkx_ab_winner__19c1cb16b5ac7ca4.sql": {
    "path": "docs/contexto/supabase/functions/public/decide_talkx_ab_winner__19c1cb16b5ac7ca4.sql",
@@ -330671,11 +330676,11 @@
   },
   "docs/contexto/supabase/functions/public/delete_contact__98f55a4e52bb4394.sql": {
    "path": "docs/contexto/supabase/functions/public/delete_contact__98f55a4e52bb4394.sql",
-   "lines": 29
+   "lines": 37
   },
   "docs/contexto/supabase/functions/public/delete_contacts__13b507fe7f9071ae.sql": {
    "path": "docs/contexto/supabase/functions/public/delete_contacts__13b507fe7f9071ae.sql",
-   "lines": 34
+   "lines": 46
   },
   "docs/contexto/supabase/functions/public/delete_department__27a88a45439f85b0.sql": {
    "path": "docs/contexto/supabase/functions/public/delete_department__27a88a45439f85b0.sql",
@@ -330726,7 +330731,7 @@
   },
   "docs/contexto/supabase/functions/public/enforce_contacts_consent_status_guard__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/enforce_contacts_consent_status_guard__12ae32cb1ec02d01.sql",
-   "lines": 16,
+   "lines": 48,
    "uses_service_role": true
   },
   "docs/contexto/supabase/functions/public/enforce_conversation_status_transition__12ae32cb1ec02d01.sql": {
@@ -330770,7 +330775,7 @@
   },
   "docs/contexto/supabase/functions/public/enqueue_copilot_tick_on_contact_message__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/enqueue_copilot_tick_on_contact_message__12ae32cb1ec02d01.sql",
-   "lines": 71,
+   "lines": 79,
    "temporal": [
     "now() + interval '4 seconds',"
    ]
@@ -330820,7 +330825,7 @@
   },
   "docs/contexto/supabase/functions/public/fail_crm_sync_outbox__e5e1aa018081ea18.sql": {
    "path": "docs/contexto/supabase/functions/public/fail_crm_sync_outbox__e5e1aa018081ea18.sql",
-   "lines": 25
+   "lines": 54
   },
   "docs/contexto/supabase/functions/public/fail_outbound_message__286c0ab80a955938.sql": {
    "path": "docs/contexto/supabase/functions/public/fail_outbound_message__286c0ab80a955938.sql",
@@ -330902,8 +330907,9 @@
   },
   "docs/contexto/supabase/functions/public/get_crm_sync_health__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/get_crm_sync_health__12ae32cb1ec02d01.sql",
-   "lines": 45,
+   "lines": 86,
    "temporal": [
+    "AND run.start_time >= now() - interval '1 day'",
     "OR (status = 'processing' AND locked_at < now() - interval '5 minutes')",
     "WHERE status = 'succeeded' AND completed_at >= now() - interval '24 hours'"
    ],
@@ -330911,7 +330917,7 @@
   },
   "docs/contexto/supabase/functions/public/get_department_whatsapp_api_key__a222c35cc3f52728.sql": {
    "path": "docs/contexto/supabase/functions/public/get_department_whatsapp_api_key__a222c35cc3f52728.sql",
-   "lines": 17,
+   "lines": 22,
    "uses_service_role": true
   },
   "docs/contexto/supabase/functions/public/get_department_whatsapp_config__a222c35cc3f52728.sql": {
@@ -330920,12 +330926,12 @@
   },
   "docs/contexto/supabase/functions/public/get_department_whatsapp_credentials__a222c35cc3f52728.sql": {
    "path": "docs/contexto/supabase/functions/public/get_department_whatsapp_credentials__a222c35cc3f52728.sql",
-   "lines": 22,
+   "lines": 34,
    "uses_service_role": true
   },
   "docs/contexto/supabase/functions/public/get_department_whatsapp_mode__a222c35cc3f52728.sql": {
    "path": "docs/contexto/supabase/functions/public/get_department_whatsapp_mode__a222c35cc3f52728.sql",
-   "lines": 27
+   "lines": 26
   },
   "docs/contexto/supabase/functions/public/get_gmail_tokens__ccf22d1028b2db0a.sql": {
    "path": "docs/contexto/supabase/functions/public/get_gmail_tokens__ccf22d1028b2db0a.sql",
@@ -331054,12 +331060,12 @@
   },
   "docs/contexto/supabase/functions/public/guard_message_delivery_internal_fields__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/guard_message_delivery_internal_fields__12ae32cb1ec02d01.sql",
-   "lines": 67,
+   "lines": 65,
    "uses_service_role": true
   },
   "docs/contexto/supabase/functions/public/guard_message_immutable_columns__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/guard_message_immutable_columns__12ae32cb1ec02d01.sql",
-   "lines": 52,
+   "lines": 58,
    "uses_service_role": true
   },
   "docs/contexto/supabase/functions/public/guard_message_provenance_fields__12ae32cb1ec02d01.sql": {
@@ -331077,7 +331083,7 @@
   },
   "docs/contexto/supabase/functions/public/guard_talkx_template_update__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/guard_talkx_template_update__12ae32cb1ec02d01.sql",
-   "lines": 80,
+   "lines": 56,
    "uses_service_role": true
   },
   "docs/contexto/supabase/functions/public/guard_talkx_template_version_immutable__12ae32cb1ec02d01.sql": {
@@ -331091,7 +331097,10 @@
   },
   "docs/contexto/supabase/functions/public/handle_inbound_message_reopen__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/handle_inbound_message_reopen__12ae32cb1ec02d01.sql",
-   "lines": 25
+   "lines": 39,
+   "temporal": [
+    "and new.created_at <= survey.send_at + interval '72 hours'"
+   ]
   },
   "docs/contexto/supabase/functions/public/handle_message_gamification__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/handle_message_gamification__12ae32cb1ec02d01.sql",
@@ -331297,7 +331306,7 @@
   },
   "docs/contexto/supabase/functions/public/mark_outbound_post_started__ab56896f5eae5131.sql": {
    "path": "docs/contexto/supabase/functions/public/mark_outbound_post_started__ab56896f5eae5131.sql",
-   "lines": 60,
+   "lines": 52,
    "uses_service_role": true
   },
   "docs/contexto/supabase/functions/public/mark_pause_investigated__46f54927383416ab.sql": {
@@ -331344,7 +331353,7 @@
   },
   "docs/contexto/supabase/functions/public/messages_sla_first_response_trigger__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/messages_sla_first_response_trigger__12ae32cb1ec02d01.sql",
-   "lines": 18
+   "lines": 28
   },
   "docs/contexto/supabase/functions/public/multiplix_audiences_validate_shared_roles__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/multiplix_audiences_validate_shared_roles__12ae32cb1ec02d01.sql",
@@ -331500,7 +331509,7 @@
   },
   "docs/contexto/supabase/functions/public/prevent_profile_privilege_escalation__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/prevent_profile_privilege_escalation__12ae32cb1ec02d01.sql",
-   "lines": 20
+   "lines": 89
   },
   "docs/contexto/supabase/functions/public/purge_gmail_account_data__0db72e7b52a8d08b.sql": {
    "path": "docs/contexto/supabase/functions/public/purge_gmail_account_data__0db72e7b52a8d08b.sql",
@@ -331639,7 +331648,7 @@
   },
   "docs/contexto/supabase/functions/public/record_talkx_recipient_sent__f3a82a923c929abf.sql": {
    "path": "docs/contexto/supabase/functions/public/record_talkx_recipient_sent__f3a82a923c929abf.sql",
-   "lines": 58,
+   "lines": 110,
    "uses_service_role": true
   },
   "docs/contexto/supabase/functions/public/redact_crm_sync_on_contact_delete__12ae32cb1ec02d01.sql": {
@@ -331795,7 +331804,7 @@
   },
   "docs/contexto/supabase/functions/public/return_conversation_to_queue__2d72c0b7ef904ea2.sql": {
    "path": "docs/contexto/supabase/functions/public/return_conversation_to_queue__2d72c0b7ef904ea2.sql",
-   "lines": 104
+   "lines": 109
   },
   "docs/contexto/supabase/functions/public/revoke_auth_sessions__2aef60461928589d.sql": {
    "path": "docs/contexto/supabase/functions/public/revoke_auth_sessions__2aef60461928589d.sql",
@@ -331824,11 +331833,7 @@
   },
   "docs/contexto/supabase/functions/public/save_talkx_campaign_draft__a6d866757f652d78.sql": {
    "path": "docs/contexto/supabase/functions/public/save_talkx_campaign_draft__a6d866757f652d78.sql",
-   "lines": 304
-  },
-  "docs/contexto/supabase/functions/public/save_talkx_template__d5e6bcee4db868a3.sql": {
-   "path": "docs/contexto/supabase/functions/public/save_talkx_template__d5e6bcee4db868a3.sql",
-   "lines": 73
+   "lines": 390
   },
   "docs/contexto/supabase/functions/public/save_talkx_template_variants__39e7b29c330d1451.sql": {
    "path": "docs/contexto/supabase/functions/public/save_talkx_template_variants__39e7b29c330d1451.sql",
@@ -331845,7 +331850,7 @@
   },
   "docs/contexto/supabase/functions/public/search_contacts__dda050ca61ba4029.sql": {
    "path": "docs/contexto/supabase/functions/public/search_contacts__dda050ca61ba4029.sql",
-   "lines": 49
+   "lines": 67
   },
   "docs/contexto/supabase/functions/public/search_email_threads__36463b3139af23d7.sql": {
    "path": "docs/contexto/supabase/functions/public/search_email_threads__36463b3139af23d7.sql",
@@ -331912,7 +331917,7 @@
   },
   "docs/contexto/supabase/functions/public/set_department_whatsapp_config__d20905a3387650d3.sql": {
    "path": "docs/contexto/supabase/functions/public/set_department_whatsapp_config__d20905a3387650d3.sql",
-   "lines": 48
+   "lines": 72
   },
   "docs/contexto/supabase/functions/public/set_instance_token__a1edd11a82f78dee.sql": {
    "path": "docs/contexto/supabase/functions/public/set_instance_token__a1edd11a82f78dee.sql",
@@ -331966,7 +331971,7 @@
   },
   "docs/contexto/supabase/functions/public/snapshot_talkx_campaign_audience__f243688c7e10e3c3.sql": {
    "path": "docs/contexto/supabase/functions/public/snapshot_talkx_campaign_audience__f243688c7e10e3c3.sql",
-   "lines": 120
+   "lines": 252
   },
   "docs/contexto/supabase/functions/public/stamp_message_transcribed_at__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/stamp_message_transcribed_at__12ae32cb1ec02d01.sql",
@@ -332040,7 +332045,7 @@
   },
   "docs/contexto/supabase/functions/public/talkx_audience_query__892ec92577faf7f5.sql": {
    "path": "docs/contexto/supabase/functions/public/talkx_audience_query__892ec92577faf7f5.sql",
-   "lines": 257
+   "lines": 264
   },
   "docs/contexto/supabase/functions/public/talkx_benchmarks__085805a12106d463.sql": {
    "path": "docs/contexto/supabase/functions/public/talkx_benchmarks__085805a12106d463.sql",
@@ -332065,7 +332070,7 @@
   },
   "docs/contexto/supabase/functions/public/talkx_campaign_heatmap__bb5b5d5e016ff1cd.sql": {
    "path": "docs/contexto/supabase/functions/public/talkx_campaign_heatmap__bb5b5d5e016ff1cd.sql",
-   "lines": 51
+   "lines": 82
   },
   "docs/contexto/supabase/functions/public/talkx_campaign_launch_checks__bb5b5d5e016ff1cd.sql": {
    "path": "docs/contexto/supabase/functions/public/talkx_campaign_launch_checks__bb5b5d5e016ff1cd.sql",
@@ -332169,15 +332174,17 @@
   },
   "docs/contexto/supabase/functions/public/talkx_monitor_panel__032f4b11625e13c0.sql": {
    "path": "docs/contexto/supabase/functions/public/talkx_monitor_panel__032f4b11625e13c0.sql",
-   "lines": 234,
+   "lines": 268,
    "temporal": [
     "AND replied_at < v_now - interval '10 minutes'),",
     "LEAST(((p_day + 1)::timestamp AT TIME ZONE v_tz) - interval '1 microsecond', v_now), v_tz);",
+    "SELECT count(*) FILTER (WHERE sent_at >= v_now - interval '15 minutes'),",
     "count(*) FILTER (WHERE replied_at >= v_now - interval '10 minutes'),",
     "count(*) FILTER (WHERE replied_at >= v_now - interval '20 minutes'",
     "count(*) FILTER (WHERE sent_at < v_now - interval '10 minutes' AND delivered_at IS NOT NULL),",
     "count(*) FILTER (WHERE sent_at < v_now - interval '10 minutes'),",
     "count(*) FILTER (WHERE sent_at >= v_now - interval '5 minutes'),",
+    "count(*) FILTER (WHERE sent_at >= v_now - interval '60 minutes')",
     "v_step := CASE p_bucket WHEN 'hour' THEN interval '1 hour' ELSE interval '1 minute' END;",
     "v_yesterday := date_trunc('day', v_today - interval '12 hours', v_tz);"
    ]
@@ -332197,7 +332204,7 @@
   },
   "docs/contexto/supabase/functions/public/talkx_overview_stats__01537e88a2ba73c2.sql": {
    "path": "docs/contexto/supabase/functions/public/talkx_overview_stats__01537e88a2ba73c2.sql",
-   "lines": 291,
+   "lines": 253,
    "temporal": [
     "((p_to - interval '1 microsecond') AT TIME ZONE p_timezone)::date,",
     "interval '1 day'"
@@ -332364,12 +332371,15 @@
   },
   "docs/contexto/supabase/functions/public/transfer_conversation__4408a28933c6fb80.sql": {
    "path": "docs/contexto/supabase/functions/public/transfer_conversation__4408a28933c6fb80.sql",
-   "lines": 90,
+   "lines": 116,
+   "temporal": [
+    "now() + interval '30 minutes', now()"
+   ],
    "uses_service_role": true
   },
   "docs/contexto/supabase/functions/public/transfer_team_conversation_department__ed35376b6906b8c1.sql": {
    "path": "docs/contexto/supabase/functions/public/transfer_team_conversation_department__ed35376b6906b8c1.sql",
-   "lines": 58
+   "lines": 55
   },
   "docs/contexto/supabase/functions/public/transfer_team_conversation_ownership__a474389240508da7.sql": {
    "path": "docs/contexto/supabase/functions/public/transfer_team_conversation_ownership__a474389240508da7.sql",
@@ -332415,11 +332425,11 @@
   },
   "docs/contexto/supabase/functions/public/trigger_crm_sync_outbox__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/trigger_crm_sync_outbox__12ae32cb1ec02d01.sql",
-   "lines": 17
+   "lines": 38
   },
   "docs/contexto/supabase/functions/public/trigger_due_scheduled_report_configs__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/trigger_due_scheduled_report_configs__12ae32cb1ec02d01.sql",
-   "lines": 34
+   "lines": 36
   },
   "docs/contexto/supabase/functions/public/trigger_pending_multiplix_dispatches__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/trigger_pending_multiplix_dispatches__12ae32cb1ec02d01.sql",
@@ -332461,10 +332471,6 @@
   "docs/contexto/supabase/functions/public/update_talkx_campaign_limits__e572777894e7725a.sql": {
    "path": "docs/contexto/supabase/functions/public/update_talkx_campaign_limits__e572777894e7725a.sql",
    "lines": 192
-  },
-  "docs/contexto/supabase/functions/public/update_talkx_template_with_snapshot__78d5fbd65f28bce4.sql": {
-   "path": "docs/contexto/supabase/functions/public/update_talkx_template_with_snapshot__78d5fbd65f28bce4.sql",
-   "lines": 126
   },
   "docs/contexto/supabase/functions/public/update_updated_at_column__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/update_updated_at_column__12ae32cb1ec02d01.sql",
@@ -489147,10 +489153,142 @@
   }
  },
  "git": {
-  "sha": "856db184b26707cc5aceaf5ffbba05997d574130",
+  "sha": "eee680db3140faeef90d6792074dc910b0f870b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "eee680db",
+    "date": "2026-12-21",
+    "author": "github-actions[bot]",
+    "subject": "chore(contexto): main recebe o snapshot gerado (automatico) (#4265)",
+    "files": [
+     "docs/contexto/00-INDEX.md",
+     "docs/contexto/codigo/GRAPH_REPORT.md",
+     "docs/contexto/codigo/INDEX.md",
+     "docs/contexto/codigo/banco.json",
+     "docs/contexto/codigo/baseline.json",
+     "docs/contexto/codigo/componentes.json",
+     "docs/contexto/codigo/convencoes.json",
+     "docs/contexto/codigo/edge-functions.json",
+     "docs/contexto/codigo/ferramentas.json",
+     "docs/contexto/codigo/grafo-arestas.json",
+     "docs/contexto/codigo/grafo-graphify.json",
+     "docs/contexto/codigo/grafo.json",
+     "docs/contexto/codigo/hooks.json",
+     "docs/contexto/codigo/logica.json",
+     "docs/contexto/codigo/manifest.json",
+     "docs/contexto/codigo/modulos.json",
+     "docs/contexto/codigo/rotas.json",
+     "docs/contexto/codigo/scripts.json",
+     "docs/contexto/codigo/testes.json",
+     "docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md",
+     "docs/contexto/regras/10-ACESSO-E-SEGURANCA.md",
+     "docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md",
+     "docs/contexto/regras/context.json",
+     "docs/contexto/regras/manifest.json",
+     "docs/contexto/supabase/CHANGELOG.md",
+     "docs/contexto/supabase/README.md",
+     "docs/contexto/supabase/functions.md",
+     "docs/contexto/supabase/functions/public/admin_cron_jobs_permitidos__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/admin_list_cron_jobs__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/assume_conversation__0d066d155db16327.sql",
+     "docs/contexto/supabase/functions/public/claim_outbound_message__f95353c7fcd08fb9.sql",
+     "docs/contexto/supabase/functions/public/dashboard_contact_counts__1e72ad257c21dcd1.sql",
+     "docs/contexto/supabase/functions/public/dashboard_sentiment_alerts__4bb9774f03037199.sql",
+     "docs/contexto/supabase/functions/public/delete_contact__98f55a4e52bb4394.sql",
+     "docs/contexto/supabase/functions/public/delete_contacts__13b507fe7f9071ae.sql",
+     "docs/contexto/supabase/functions/public/enforce_contacts_consent_status_guard__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/enqueue_copilot_tick_on_contact_message__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/fail_crm_sync_outbox__e5e1aa018081ea18.sql",
+     "docs/contexto/supabase/functions/public/get_crm_sync_health__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/get_department_whatsapp_api_key__a222c35cc3f52728.sql",
+     "docs/contexto/supabase/functions/public/get_department_whatsapp_config__a222c35cc3f52728.sql",
+     "docs/contexto/supabase/functions/public/get_department_whatsapp_credentials__a222c35cc3f52728.sql",
+     "docs/contexto/supabase/functions/public/get_department_whatsapp_mode__a222c35cc3f52728.sql",
+     "docs/contexto/supabase/functions/public/guard_message_delivery_internal_fields__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/guard_message_immutable_columns__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/guard_talkx_template_update__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/handle_inbound_message_reopen__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/mark_outbound_post_started__ab56896f5eae5131.sql",
+     "docs/contexto/supabase/functions/public/messages_sla_first_response_trigger__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/prevent_profile_privilege_escalation__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/record_talkx_recipient_sent__f3a82a923c929abf.sql",
+     "docs/contexto/supabase/functions/public/return_conversation_to_queue__2d72c0b7ef904ea2.sql",
+     "docs/contexto/supabase/functions/public/save_talkx_campaign_draft__a6d866757f652d78.sql",
+     "docs/contexto/supabase/functions/public/save_talkx_template__d5e6bcee4db868a3.sql",
+     "docs/contexto/supabase/functions/public/search_contacts__dda050ca61ba4029.sql",
+     "docs/contexto/supabase/functions/public/set_department_whatsapp_config__d20905a3387650d3.sql",
+     "docs/contexto/supabase/functions/public/snapshot_talkx_campaign_audience__f243688c7e10e3c3.sql",
+     "docs/contexto/supabase/functions/public/talkx_audience_query__892ec92577faf7f5.sql",
+     "docs/contexto/supabase/functions/public/talkx_campaign_heatmap__bb5b5d5e016ff1cd.sql",
+     "docs/contexto/supabase/functions/public/talkx_monitor_panel__032f4b11625e13c0.sql",
+     "docs/contexto/supabase/functions/public/talkx_overview_stats__01537e88a2ba73c2.sql",
+     "docs/contexto/supabase/functions/public/transfer_conversation__4408a28933c6fb80.sql",
+     "docs/contexto/supabase/functions/public/transfer_team_conversation_department__ed35376b6906b8c1.sql",
+     "docs/contexto/supabase/functions/public/trigger_ai_jobs_tick__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/trigger_crm_sync_outbox__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/trigger_due_scheduled_report_configs__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/update_talkx_template_with_snapshot__78d5fbd65f28bce4.sql",
+     "docs/contexto/supabase/grants.md",
+     "docs/contexto/supabase/indexes.md",
+     "docs/contexto/supabase/lints.md",
+     "docs/contexto/supabase/manifest.json",
+     "docs/contexto/supabase/migrations.md",
+     "docs/contexto/supabase/policies.md",
+     "docs/contexto/supabase/realtime.md",
+     "docs/contexto/supabase/relationships.md",
+     "docs/contexto/supabase/sequences.md",
+     "docs/contexto/supabase/snapshot.json",
+     "docs/contexto/supabase/stats.json",
+     "docs/contexto/supabase/stats.md",
+     "docs/contexto/supabase/tables.md",
+     "docs/contexto/supabase/tables/public/automations.md",
+     "docs/contexto/supabase/tables/public/chatbot_executions.md",
+     "docs/contexto/supabase/tables/public/contact_notes.md",
+     "docs/contexto/supabase/tables/public/contacts.md",
+     "docs/contexto/supabase/tables/public/conversation_closures.md",
+     "docs/contexto/supabase/tables/public/conversation_sla.md",
+     "docs/contexto/supabase/tables/public/copilot_help_requests.md",
+     "docs/contexto/supabase/tables/public/copilot_insights.md",
+     "docs/contexto/supabase/tables/public/copilot_objection_catalog.md",
+     "docs/contexto/supabase/tables/public/copilot_outcomes.md",
+     "docs/contexto/supabase/tables/public/copilot_sessions.md",
+     "docs/contexto/supabase/tables/public/crisis_room_alerts.md",
+     "docs/contexto/supabase/tables/public/crm_sync_outbox.md",
+     "docs/contexto/supabase/tables/public/department_audit_logs.md",
+     "docs/contexto/supabase/tables/public/departments.md",
+     "docs/contexto/supabase/tables/public/entity_versions.md",
+     "docs/contexto/supabase/tables/public/goals_configurations.md",
+     "docs/contexto/supabase/tables/public/knowledge_base_articles.md",
+     "docs/contexto/supabase/tables/public/messages.md",
+     "docs/contexto/supabase/tables/public/playbooks.md",
+     "docs/contexto/supabase/tables/public/profiles.md",
+     "docs/contexto/supabase/tables/public/queues.md",
+     "docs/contexto/supabase/tables/public/scheduled_report_configs.md",
+     "docs/contexto/supabase/tables/public/sicoob_contact_mapping.md",
+     "docs/contexto/supabase/tables/public/talkx_campaigns.md",
+     "docs/contexto/supabase/tables/public/talkx_contact_attributes.md",
+     "docs/contexto/supabase/tables/public/talkx_segments.md",
+     "docs/contexto/supabase/tables/public/talkx_templates.md",
+     "docs/contexto/supabase/tables/public/talkx_test_sends.md",
+     "docs/contexto/supabase/tables/public/team_conversations.md",
+     "docs/contexto/supabase/tables/public/team_messages.md",
+     "docs/contexto/supabase/tables/public/whatsapp_connections.md",
+     "docs/contexto/supabase/triggers.md",
+     "docs/contexto/supabase/vault.md",
+     "docs/contexto/supabase/views.md"
+    ]
+   },
+   {
+    "sha": "8560ba97",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): mapeia as 9 colisoes de versao de migration nas PRs abertas (#4296)",
+    "files": [
+     "docs/pendencias/colisoes-de-versao-de-migration-entre-prs-abertas.md"
+    ]
+   },
    {
     "sha": "856db184",
     "date": "2026-12-20",
@@ -489509,24 +489647,6 @@
     "files": [
      "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh"
     ]
-   },
-   {
-    "sha": "2d25d9a3",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "Conserta o Contrato DB offline, vermelho na main desde 16/12 (#4266)",
-    "files": [
-     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh"
-    ]
-   },
-   {
-    "sha": "68f5dcec",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(producao): reverifica os fluxos 1, 5 e 8 — o que estava quebrado já foi curado (#4259)",
-    "files": [
-     "docs/PRONTO_PRODUCAO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -489555,59 +489675,59 @@
     2
    ],
    [
-    "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
-    2
-   ],
-   [
-    "scripts/db-audit/grants-baseline.json",
+    "docs/contexto/00-INDEX.md",
     1
    ],
    [
-    "scripts/db-audit/known-violations.json",
+    "docs/contexto/codigo/GRAPH_REPORT.md",
     1
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "docs/contexto/codigo/INDEX.md",
     1
    ],
    [
-    "supabase/schema-catalog.json",
+    "docs/contexto/codigo/banco.json",
     1
    ],
    [
-    "supabase/schema-manifest.json",
+    "docs/contexto/codigo/baseline.json",
     1
    ],
    [
-    "supabase/migrations/20261219256000_realinha_rls_external_admin.sql",
+    "docs/contexto/codigo/componentes.json",
     1
    ],
    [
-    "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql",
+    "docs/contexto/codigo/convencoes.json",
     1
    ],
    [
-    "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
+    "docs/contexto/codigo/edge-functions.json",
     1
    ],
    [
-    "src/hooks/integrations/__tests__/useGmail.test.ts",
+    "docs/contexto/codigo/ferramentas.json",
     1
    ],
    [
-    "src/components/talkx/useCampaignEditor.ts",
+    "docs/contexto/codigo/grafo-arestas.json",
     1
    ],
    [
-    "src/hooks/analytics/useAIAnomalias.ts",
+    "docs/contexto/codigo/grafo-graphify.json",
     1
    ],
    [
-    "src/hooks/analytics/useAIBudgetSummary.ts",
+    "docs/contexto/codigo/grafo.json",
     1
    ],
    [
-    "src/hooks/analytics/useAIUsageDashboard.ts",
+    "docs/contexto/codigo/hooks.json",
+    1
+   ],
+   [
+    "docs/contexto/codigo/logica.json",
     1
    ]
   ]

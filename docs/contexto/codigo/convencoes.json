@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(contexto): main recebe o snapshot gerado (automatico) (#4265)",
+   "docs(pendencias): mapeia as 9 colisoes de versao de migration nas PRs abertas (#4296)",
    "chore(types): remove o cast do client nas RPCs de tarefas e departamento (#4295)",
    "chore(db): sincronizar artefatos derivados do banco (#3847)",
-   "fix(banco): realinha RLS das tabelas external_* ao declarado (#4294)",
-   "fix(banco): declara queue_alert_dismissals, que existia sem migration (#4293)",
-   "docs(banco): inventaria as 38 tabelas que o catálogo novo traz (#4292)"
+   "fix(banco): realinha RLS das tabelas external_* ao declarado (#4294)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

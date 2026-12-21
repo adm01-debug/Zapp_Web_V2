@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `856db184b2` · branch `main` · 2026-12-21 01:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eee680db31` · branch `main` · 2026-12-21 02:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4614,7 +4614,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AI gateway error [${response.status}] | `analise-prs/resgate-regra8-261118/supabase/functions/ai-multimodal-analysis/index.ts` |
 | GitHub API ${metodo} ${path} → ${res.status}: ${(await res.text()).slice(0, 200)} | `analise-prs/variantes-261118/claude__fix-ga-fase78-perimetro-custo-261020-2200/scripts/ci/aplicar-perimetro.mjs` |
 | GitHub API ${method} ${path} → ${res.status}: ${text.slice(0, 300)} | `analise-prs/variantes-261118/claude_pink__cool-dijkstra-xk9ek2/scripts/ci/aplicar-perimetro.mjs` |
-| ,      | `docs/contexto/supabase/functions/public/admin_cron_jobs_permitidos__12ae32cb1ec02d01.sql` |
+| ,        | `docs/contexto/supabase/functions/public/admin_cron_jobs_permitidos__12ae32cb1ec02d01.sql` |
 |        AND metadata->> | `docs/contexto/supabase/functions/public/notify_searchbox_budget__12ae32cb1ec02d01.sql` |
 | ,       jsonb_build_object( | `docs/contexto/supabase/functions/public/notify_searchbox_budget__12ae32cb1ec02d01.sql` |
 |          OR v_existing_notification.metadata->> | `docs/contexto/supabase/functions/public/persist_sentiment_alert__edf924afdb1f4626.sql` |

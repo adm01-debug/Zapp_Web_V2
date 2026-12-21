@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "856db184b26707cc5aceaf5ffbba05997d574130",
+  "commit": "eee680db3140faeef90d6792074dc910b0f870b7",
   "branch": "main",
-  "data_commit": "2026-12-20T22:20:17-03:00",
+  "data_commit": "2026-12-21T01:59:05Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "eee680db",
+    "data": "2026-12-21",
+    "assunto": "chore(contexto): main recebe o snapshot gerado (automatico) (#4265)"
+   },
+   {
+    "sha": "8560ba97",
+    "data": "2026-12-20",
+    "assunto": "docs(pendencias): mapeia as 9 colisoes de versao de migration nas PRs abertas (#4296)"
+   },
    {
     "sha": "856db184",
     "data": "2026-12-20",
@@ -121,23 +131,13 @@
     "sha": "88001f32",
     "data": "2026-12-20",
     "assunto": "fix(monitoring): avisa quando a mensagem de teste do webhook sobra na inbox (#4272)"
-   },
-   {
-    "sha": "cd5ac005",
-    "data": "2026-12-20",
-    "assunto": "Mostra na tela a régua que dispara os alertas de consumo de IA (e a regra que nunca é avaliada) (#4271)"
-   },
-   {
-    "sha": "1e16f646",
-    "data": "2026-12-20",
-    "assunto": "feat(admin): tela dos sistemas externos que enviam pelo Zapp (#4270)"
    }
   ],
-  "arquivos_mudados_7d": 885,
+  "arquivos_mudados_7d": 1001,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
-    "mudancas": 1918
+    "mudancas": 2009
    },
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 513
+    "mudancas": 509
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -192,8 +192,8 @@
     "mudancas": 134
    },
    {
-    "pasta": "src/components/team-chat",
-    "mudancas": 127
+    "pasta": "src/components/admin",
+    "mudancas": 124
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -254,10 +254,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/team-chat/TeamChatPanel.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 6
    },
@@ -286,22 +282,26 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/team-chat/useTeamChatPanel.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "supabase/config.toml",
     "mudancas": 6
    },
    {
     "arquivo": "supabase/schema-manifest.json",
     "mudancas": 6
+   },
+   {
+    "arquivo": "docs/pendencias/alerta-da-sua-te-logada-e83.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
@@ -309,12 +309,12 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 3
+    "commits": 4
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 15559,
+  "arquivos_total": 15558,
   "arquivos_codigo": 5705,
   "linhas_codigo": 1049702,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 3147,
   "workflows": 26,
   "scripts": 477,
-  "docs_md": 4035
+  "docs_md": 4036
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
