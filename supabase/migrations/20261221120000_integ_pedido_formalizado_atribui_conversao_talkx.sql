@@ -107,12 +107,11 @@ as $$
      limit 1
   ),
   por_empresa as (
-    select l.zapp_contact_id
+    select (array_agg(distinct l.zapp_contact_id))[1] as zapp_contact_id
       from public.crm_contact_links l
      where nullif(btrim(coalesce(p_singu_empresa_id, '')), '') is not null
        and l.external_company_id = btrim(p_singu_empresa_id)
-     group by l.zapp_contact_id
-    having count(*) = 1
+    having count(distinct l.zapp_contact_id) = 1
   )
   select coalesce((select zapp_contact_id from por_contato),
                   (select zapp_contact_id from por_empresa));

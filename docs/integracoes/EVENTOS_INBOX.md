@@ -71,6 +71,7 @@ Envelope sem `id` só é aceito em `PROMO_EVENTOS_ENVELOPE=transicao`; nesse mod
 | `colaborador.criado` | upsert no espelho, `active = true` |
 | `colaborador.atualizado` | upsert no espelho, `active = true` |
 | `colaborador.desligado` | upsert no espelho, `active = false` (a linha **não** é apagada) |
+| `pedido.formalizado` | venda do Champions (e-mail, regra K7) vira conversão `source = 'deal'` no último envio ao contato dentro da janela de atribuição; sem vínculo, valor ou envio não inventa nada (X039/X041) |
 
 Qualquer outro tipo é gravado na caixa e não tem efeito — é assim que o Zapp passa a receber tipos novos
 sem deploy.
