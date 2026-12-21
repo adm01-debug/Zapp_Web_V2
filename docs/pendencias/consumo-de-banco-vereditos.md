@@ -520,9 +520,9 @@ abertos para 877 contatos distintos, sem nenhuma duplicata.
    produção e **depende de decisão do dono**, fora da autorização dada, que
    cobre objetos de banco.
 
-## O gargalo real: 32 PRs prontas estão fora da fila (21/12/2026)
+## O gargalo real: 45 PRs prontas estão fora da fila (21/12/2026)
 
-Varredura de todas as PRs abertas não-rascunho: **32 têm os quatro checks
+Varredura de todas as PRs abertas não-rascunho: **45 de 130 têm os quatro checks
 obrigatórios verdes, não têm conflito, e não entram na fila de merge** porque
 `scripts/ci/fila-merge.mjs:81` exige `autoMergeRequest` e nenhuma delas o tem:
 
@@ -565,3 +565,34 @@ registrado nesta sessão — #4142 e #4297 são atestação de hash do Vault, #3
 desliga crons, #4064 mexe em dado de titular. O fato objetivo é só este: estão
 prontas e a fila não as enxerga. Ligar o auto-merge de cada uma é decisão do
 dono, porque merge é produção.
+
+### ERRO DECLARADO: eram 45, não 32
+
+A primeira contagem desta seção disse 32. Estava incompleta: `gh api
+'repos/.../pulls?state=open&per_page=100'` devolve **uma página**, e o
+repositório tem **132 PRs abertas** (130 não-rascunho). Refeita com as duas
+páginas, a conta é **45 prontas e fora da fila — 35% de tudo que está aberto**.
+
+As que a primeira passada perdeu incluem:
+
+| PR | Entrega | Arquivos |
+|---|---|---|
+| **#3893** | `profile_id` da dispensa de alerta de fila aponta para `profiles` (FILA-PER) | **1** (só a migration) |
+| #3880 | traz para a `main` as 2 migrations aplicadas em produção sem arquivo | — |
+| #3871 | LGPD: portabilidade e exclusão a pedido do titular | — |
+| #3799 | LGPD: wrappers `service_role` para os crons de expurgo | — |
+| #3908 | justificativa do RADAR abre a mensagem citada (CV-040) | — |
+| #3923 | índice keyset com desempate por id na busca do team-chat | — |
+| #3911, #3872, #3820, #3813, #3878, #3932, #3903, #3989 | CI, e2e, QA e Vercel | — |
+
+### O caminho mais curto para o FILA-PER
+
+A #3893 muda **um arquivo só** — a migration
+`20261213150000_filaper_profile_id_aponta_para_profiles.sql` — e hoje está com
+os quatro checks verdes. `docs/pendencias/objetos-de-banco-sem-tela.md` a
+registrava com CI vermelha; **isso mudou**.
+
+Mergeá-la conserta o banco (`profile_id` deixa de ter `default auth.uid()`
+apontando para uma FK que nenhum dos 11 perfis satisfaz) e **não muda nada que o
+usuário veja**, porque `src/hooks/queues/useQueueAlertDismissals.ts` não existe
+na `main`. A tela vem depois, pela #4055, que segue `dirty` e só o autor resolve.
