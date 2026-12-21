@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "39f3762bdb64cf64b6ebe80165e9ebf0f8b03eeb",
+  "commit": "ddf0e2c3e367823915549c464a42897d28bff92b",
   "branch": "main",
-  "data_commit": "2026-12-21T09:54:35-03:00",
+  "data_commit": "2026-12-21T13:45:18Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ddf0e2c3",
+    "data": "2026-12-21",
+    "assunto": "perf(sla): check_sla_violations percorre 4.246 linhas para 873 contatos (#4314)"
+   },
    {
     "sha": "39f3762b",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "03f3be4b",
     "data": "2026-12-20",
     "assunto": "fix(tipos): destrava o Gate 1 do types-sync, parado desde 16/12 (#4287)"
-   },
-   {
-    "sha": "b368f8d6",
-    "data": "2026-12-20",
-    "assunto": "docs(agentes): corrige o motivo do vermelho da Vercel e registra os dois projetos (#4286)"
    }
   ],
-  "arquivos_mudados_7d": 1005,
+  "arquivos_mudados_7d": 1006,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 287
+    "mudancas": 284
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15568,
+  "arquivos_total": 15569,
   "arquivos_codigo": 5711,
   "linhas_codigo": 1050823,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 620,
   "edge_functions": 103,
   "tabelas": 277,
-  "migrations": 1296,
+  "migrations": 1297,
   "cron_jobs": 56,
   "testes": 3149,
   "workflows": 26,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "39f3762bdb64cf64b6ebe80165e9ebf0f8b03eeb",
+  "sha": "ddf0e2c3e367823915549c464a42897d28bff92b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-21 13:22 UTC",
-  "files_total": 15432,
-  "code_files": 8889,
-  "code_lines": 1358989
+  "generated_at": "2026-12-21 14:04 UTC",
+  "files_total": 15433,
+  "code_files": 8890,
+  "code_lines": 1359212
  },
  "version": "1.3.2",
- "facts_hash": "0398022f5ecf4ca3",
+ "facts_hash": "db3eb5cd21b74681",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3205,
+   ".sql": 3206,
    ".tsx": 2738,
    ".ts": 2304,
    ".mjs": 515,
@@ -40885,14 +40885,17 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+    "src": "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_agora timestamptz := now(); v_novas integer := 0; r record; v_target integer; v_inicio timestamptz; v_elapsed integer; v_pct integer; v_faixa integer; BEGIN FOR r IN SELECT cs.contact_id, cs.first_message_at, cs.first_response_at, c.queue_id, c.assigned_to FROM public.conversation_sla cs JOIN public.contacts c ON c.id = cs.contact_id WHERE cs.resolved_at IS NULL AND c.conversation_status IS DISTINCT FROM 'resolved' AND cs.first_message_at IS NOT NULL LOOP IF r.first_response_at IS NULL THEN v_target := public.resolve_applicable_first_response_minutes(r.contact_id); v_inicio := r.first_message_at; v_elapsed := GREATEST(0, floor(extract(epoch FROM (v_agora - v_inicio)) / 60)::integer …",
+    "body": "DECLARE v_agora timestamptz := now(); v_novas integer := 0; r record; v_target integer; v_inicio timestamptz; v_elapsed integer; v_pct integer; v_faixa integer; v_contato_anterior uuid := NULL; BEGIN FOR r IN WITH abertos AS ( SELECT cs.id, cs.contact_id, cs.first_message_at, cs.first_response_at, c.queue_id, c.assigned_to FROM public.conversation_sla cs JOIN public.contacts c ON c.id = cs.contact_id WHERE cs.resolved_at IS NULL AND c.conversation_status IS DISTINCT FROM 'resolved' AND cs.first_message_at IS NOT NULL ), candidatos AS ( SELECT * FROM abertos WHERE first_response_at IS NULL UNION ALL SELECT DISTINCT ON (contact_id) * FROM abertos WHERE first_response_at IS NOT NULL ORDER BY co …",
     "raises": [],
     "tables": [
+     "abertos",
+     "candidatos",
      "contacts",
      "conversation_sla",
+     "r",
      "sla_violations"
     ]
    },
@@ -58452,6 +58455,7 @@
    "supabase/migrations/20261219256000_realinha_rls_external_admin.sql",
    "supabase/migrations/20261219266000_indice_reaper_lease_ai_jobs.sql",
    "supabase/migrations/20261219276000_inbox_unread_total_contexto_unico.sql",
+   "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -95065,8 +95069,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1296,
-   "lines": 141161,
+   "files": 1297,
+   "lines": 141384,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -125965,6 +125969,10 @@
    {
     "file": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
     "text": "4064 (\"LGPD é eliminação\") cai na mesma regra."
+   },
+   {
+    "file": "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
+    "text": "_minutes` dependem apenas"
    }
   ],
   "db_constraints": [
@@ -285013,14 +285021,17 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+    "src": "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_agora timestamptz := now(); v_novas integer := 0; r record; v_target integer; v_inicio timestamptz; v_elapsed integer; v_pct integer; v_faixa integer; BEGIN FOR r IN SELECT cs.contact_id, cs.first_message_at, cs.first_response_at, c.queue_id, c.assigned_to FROM public.conversation_sla cs JOIN public.contacts c ON c.id = cs.contact_id WHERE cs.resolved_at IS NULL AND c.conversation_status IS DISTINCT FROM 'resolved' AND cs.first_message_at IS NOT NULL LOOP IF r.first_response_at IS NULL THEN v_target := public.resolve_applicable_first_response_minutes(r.contact_id); v_inicio := r.first_message_at; v_elapsed := GREATEST(0, floor(extract(epoch FROM (v_agora - v_inicio)) / 60)::integer …",
+    "body": "DECLARE v_agora timestamptz := now(); v_novas integer := 0; r record; v_target integer; v_inicio timestamptz; v_elapsed integer; v_pct integer; v_faixa integer; v_contato_anterior uuid := NULL; BEGIN FOR r IN WITH abertos AS ( SELECT cs.id, cs.contact_id, cs.first_message_at, cs.first_response_at, c.queue_id, c.assigned_to FROM public.conversation_sla cs JOIN public.contacts c ON c.id = cs.contact_id WHERE cs.resolved_at IS NULL AND c.conversation_status IS DISTINCT FROM 'resolved' AND cs.first_message_at IS NOT NULL ), candidatos AS ( SELECT * FROM abertos WHERE first_response_at IS NULL UNION ALL SELECT DISTINCT ON (contact_id) * FROM abertos WHERE first_response_at IS NOT NULL ORDER BY co …",
     "raises": [],
     "tables": [
+     "abertos",
+     "candidatos",
      "contacts",
      "conversation_sla",
+     "r",
      "sla_violations"
     ]
    },
@@ -485406,6 +485417,13 @@
    "path": "supabase/migrations/20261219276000_inbox_unread_total_contexto_unico.sql",
    "lines": 85
   },
+  "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql": {
+   "path": "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
+   "lines": 223,
+   "rule_comments": [
+    "_minutes` dependem apenas"
+   ]
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -489514,10 +489532,19 @@
   }
  },
  "git": {
-  "sha": "39f3762bdb64cf64b6ebe80165e9ebf0f8b03eeb",
+  "sha": "ddf0e2c3e367823915549c464a42897d28bff92b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ddf0e2c3",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "perf(sla): check_sla_violations percorre 4.246 linhas para 873 contatos (#4314)",
+    "files": [
+     "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql"
+    ]
+   },
    {
     "sha": "39f3762b",
     "date": "2026-12-21",
@@ -489981,29 +490008,6 @@
      "src/components/settings/__tests__/TarefasConfigSettings.test.tsx",
      "src/hooks/settings/useTarefasConfigAdmin.ts"
     ]
-   },
-   {
-    "sha": "ba2d04ce",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "chore(assets): remove 15 PNGs de emoji sem nenhuma referencia (#4284)",
-    "files": [
-     "src/assets/emojis/emoji_check.png",
-     "src/assets/emojis/emoji_clap.png",
-     "src/assets/emojis/emoji_cool.png",
-     "src/assets/emojis/emoji_fire.png",
-     "src/assets/emojis/emoji_happy.png",
-     "src/assets/emojis/emoji_heart.png",
-     "src/assets/emojis/emoji_laugh.png",
-     "src/assets/emojis/emoji_party.png",
-     "src/assets/emojis/emoji_pray.png",
-     "src/assets/emojis/emoji_rocket.png",
-     "src/assets/emojis/emoji_sad.png",
-     "src/assets/emojis/emoji_starstruck.png",
-     "src/assets/emojis/emoji_thinking.png",
-     "src/assets/emojis/emoji_thumbsup.png",
-     "src/assets/emojis/emoji_wave.png"
-    ]
    }
   ],
   "hot_files": [
@@ -490034,6 +490038,10 @@
    [
     "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
+    1
    ],
    [
     "supabase/migrations/20261219276000_inbox_unread_total_contexto_unico.sql",
@@ -490081,10 +490089,6 @@
    ],
    [
     "src/pages/AdminTelemetriaPage.tsx",
-    1
-   ],
-   [
-    "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx",
     1
    ]
   ]
