@@ -47,6 +47,12 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
+// O card do histórico só aparece para admin/supervisor (RLS de
+// `automation_executions`): aqui o papel é fixo para não arrastar o boot real.
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: () => ({ isSupervisor: true, isAdmin: true, roles: ['admin'], loading: false }),
+}));
+
 vi.mock('@/hooks/auth/useAuth', () => ({
   useAuth: () => ({ user: { id: 'user-1' }, session: null, loading: false }),
 }));

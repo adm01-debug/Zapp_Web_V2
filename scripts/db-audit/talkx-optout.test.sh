@@ -27,7 +27,7 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration_prev="$repo_root/supabase/migrations/20260930330000_talkx_suppress_contact_phone_axis.sql"
 migration="$repo_root/supabase/migrations/20261002581230_talkx_v4_x029_optout.sql"
-postgres_image="${TALKX_OPTOUT_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_OPTOUT_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-optout-test-$$"
 test_password="talkx_optout_test_only"
 
@@ -83,16 +83,16 @@ start_postgres || fail 'PostgreSQL de teste não iniciou'
 # referenciam. Espelha as colunas reais de talkx_blacklist/talkx_recipients.
 # ---------------------------------------------------------------------------
 psql_test >/dev/null <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
 CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
   SELECT COALESCE(NULLIF(current_setting('request.jwt.claim.role', true), ''), current_user)
 $$;
-CREATE ROLE anon;
-CREATE ROLE authenticated;
-CREATE ROLE service_role;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role; END IF; END $zap$;
 
 CREATE TABLE public.profiles (
   id uuid PRIMARY KEY,

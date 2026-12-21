@@ -11,7 +11,7 @@ set -euo pipefail
 
 MIGRATION="supabase/migrations/20261010063527_user_sessions_expire_diario.sql"
 CNAME="usess-expire-$$-$(date +%s)"
-PG_IMG="${N008_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
+PG_IMG="${N008_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}}"
 PSQL=(docker exec -i "$CNAME" psql -v ON_ERROR_STOP=1 -q -U postgres -d postgres)
 
 cleanup() { docker rm -f -v "$CNAME" >/dev/null 2>&1 || true; }
@@ -24,9 +24,9 @@ bash scripts/db-audit/wait-postgres-final-start.sh "$CNAME" 60
 
 # fixtures: papeis, stub de pg_cron e user_sessions minima (mesmas colunas da tabela real)
 "${PSQL[@]}" <<'SQL'
-create role anon;
-create role authenticated;
-create role service_role;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $n$anon$n$) THEN create role anon; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $n$authenticated$n$) THEN create role authenticated; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $n$service_role$n$) THEN create role service_role; END IF; END $zap$;
 create schema cron;
 create table cron.job (jobid serial primary key, jobname text unique, schedule text, command text);
 create function cron.schedule(p_name text, p_schedule text, p_command text) returns bigint

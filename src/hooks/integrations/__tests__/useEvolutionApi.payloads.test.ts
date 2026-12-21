@@ -176,6 +176,9 @@ describe('mapeamento ação -> payload da edge function', () => {
       'sendPtvMessage', 'sendChatPresence', 'markMessageAsRead', 'markMessageAsUnread',
       'archiveChat', 'deleteMessage', 'updateMessage', 'deleteMessageForEveryone', 'editMessage',
       'fetchContactProfile',
+      // GO-10: pin/mute do aparelho, traduzidos pelo roteador da edge
+      // (supabase/functions/evolution-api/index.ts:1578) para /chat/pin|unpin|mute|unmute.
+      'pinChat', 'unpinChat', 'muteChat', 'unmuteChat',
       // useEvolutionGroups
       'createGroup', 'listGroups', 'getGroupInfo', 'getGroupParticipants', 'updateGroupName',
       'updateGroupDescription', 'updateGroupParticipants', 'updateGroupSetting',

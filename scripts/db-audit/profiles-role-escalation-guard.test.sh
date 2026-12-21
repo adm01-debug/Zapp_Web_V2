@@ -31,7 +31,7 @@ sync_migration="$migrations/20260830070000_fn_effective_role_and_sync_trigger.sq
 is_admin_migration="$migrations/20260830080000_fn_is_admin_and_fix_permissions_rls.sql"
 escalation_migration="$migrations/20260830161547_fix_prevent_privilege_escalation_allow_internal_sync.sql"
 scope_migration="$migrations/20261011003025_fecha_get_profile_role_for_check.sql"
-postgres_image="${PROFILES_ESCALATION_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${PROFILES_ESCALATION_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="profiles-escalation-test-$$"
 
 cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
@@ -99,13 +99,13 @@ agent_uid='20000000-0000-0000-0000-000000000003'
 other_uid='20000000-0000-0000-0000-000000000004'
 
 psql_test >/dev/null <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
-CREATE ROLE anon;
-CREATE ROLE authenticated;
-CREATE ROLE service_role;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role; END IF; END $zap$;
 
 CREATE TYPE public.app_role AS ENUM ('admin', 'supervisor', 'special_agent', 'agent');
 

@@ -15,6 +15,7 @@ import {
 import { CheckCircle2, Copy, ContactRound, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Contact } from './useContactsCRUD';
+import { copiarTexto } from '@/lib/clipboard';
 
 interface ContactFormValues {
   name: string;
@@ -171,9 +172,11 @@ export function ContactDialogs({
                   <code className="text-sm font-mono font-semibold text-foreground">{showSuccess?.protocol}</code>
                   <Button
                     variant="ghost" size="icon" className="w-6 h-6"
+                    aria-label="Copiar protocolo"
                     onClick={() => {
-                      void navigator.clipboard.writeText(showSuccess?.protocol || '');
-                      toast.success('Protocolo copiado!');
+                      void copiarTexto(showSuccess?.protocol || '').then((ok) =>
+                        ok ? toast.success('Protocolo copiado!') : toast.error('Não foi possível copiar'),
+                      );
                     }}
                   >
                     <Copy className="w-3 h-3" />
@@ -196,7 +199,11 @@ export function ContactDialogs({
               Excluir contato
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Tem certeza que deseja excluir <strong>{deleteTarget?.name}</strong>? Esta ação não pode ser desfeita.
+              {/* CT-086: `delete_contact` é soft-delete auditado e `contacts_trash`/
+                  `restore_contacts` existem em produção — a exclusão é reversível. A frase
+                  "não pode ser desfeita" contradizia a própria tela de Lixeira. */}
+              Tem certeza que deseja excluir <strong>{deleteTarget?.name}</strong>? O contato vai para a
+              Lixeira e fica 30 dias disponível para restauração.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

@@ -26,7 +26,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261007001008_message_reactions_agente_sem_chave_de_contato.sql"
 history_migration="$repo_root/supabase/migrations/20251220181300_aa931cb8-3812-4396-983e-123d19f73ad8.sql"
-postgres_image="${MESSAGE_REACTIONS_AUTHOR_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${MESSAGE_REACTIONS_AUTHOR_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-message-reactions-author-test-$$"
 
 cleanup() {
@@ -98,11 +98,12 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 
 # --- superficie minima do Supabase, na forma que a migration historica espera -------
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
+ALTER ROLE service_role BYPASSRLS;
 
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
   AS $$ SELECT coalesce(
        nullif(current_setting('request.jwt.claim.sub', true), ''),

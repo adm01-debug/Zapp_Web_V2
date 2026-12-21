@@ -109,11 +109,16 @@ describe('NumberReputationMonitor', () => {
     expect(toast.error).not.toHaveBeenCalled();
   });
 
-  it('não mostra o botão Aquecer para quem não é admin nem supervisor', async () => {
-    render(<NumberReputationMonitor />);
-
-    expect(await screen.findByText('Instância 1')).toBeInTheDocument();
+  it('não mostra o botão Aquecer nem o painel para quem não é admin nem supervisor', async () => {
+    // SEC-SAIDAS_DE_INFORMACAO-15: a leitura de number_reputation também é só
+    // de admin/supervisor, então o agente não vê o painel — e nenhuma consulta
+    // é feita (antes a tela abria em erro de RLS).
+    const { container } = render(<NumberReputationMonitor />);
+    await waitFor(() => {
+      expect(container).toBeEmptyDOMElement();
+    });
     expect(screen.queryByRole('button', { name: /aquecer/i })).not.toBeInTheDocument();
+    expect(mockSelectReputations).not.toHaveBeenCalled();
   });
 
   it('mostra o botão Aquecer para supervisor', async () => {
@@ -124,6 +129,7 @@ describe('NumberReputationMonitor', () => {
   });
 
   it('não renderiza cartão vazio quando não há nenhuma linha de reputação', async () => {
+    mockRole.isAdmin = true;
     mockSelectReputations.mockResolvedValue({ data: [], error: null });
     mockSelectConnections.mockResolvedValue({ data: [], error: null });
 
@@ -136,6 +142,7 @@ describe('NumberReputationMonitor', () => {
   });
 
   it('distingue erro de leitura de lista vazia', async () => {
+    mockRole.isAdmin = true;
     mockSelectReputations.mockResolvedValue({ data: null, error: { message: 'boom' } });
 
     render(<NumberReputationMonitor />);
@@ -145,6 +152,7 @@ describe('NumberReputationMonitor', () => {
   });
 
   it('apresenta a tela como configuração sem execução automática', async () => {
+    mockRole.isAdmin = true;
     render(<NumberReputationMonitor />);
 
     expect(await screen.findByText(/sem execução automática/i)).toBeInTheDocument();

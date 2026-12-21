@@ -631,6 +631,8 @@
 | 30.8 | Mapbox (mapas) | ✅ | `supabase/functions/get-mapbox-token/` |
 | 30.9 | Lovable AI Gateway (IA sem API key) | ✅ | Edge Functions de AI |
 | 30.10 | WebAuthn (passkeys) | ✅ | `supabase/functions/webauthn/` |
+| 30.11 | Mensageria de automacao - entrada (sistemas externos enviam pelo Zapp) | Aguardando deploy (porta unica de mensageria) | `supabase/functions/integration-messages/` |
+| 30.12 | Mensageria de automacao - webhooks de saida (entregue/lido/falhou, assinado em HMAC) | Aguardando deploy (porta unica de mensageria) | `supabase/functions/webhook-dispatch/`, `supabase/migrations/20261216210000_api_webhooks_saida.sql` |
 
 ### Detalhes da Evolution API (60+ endpoints)
 - **Instâncias**: criar, conectar, reiniciar, desconectar, deletar, status, QR code, perfil
@@ -797,6 +799,7 @@
 | 34.22 | `chatbot-l1` | Motor de chatbot nível 1 (atendimento automático) |
 | 34.23 | `public-api` | API pública para integrações externas — DESATIVADA (responde 410) |
 | 34.24 | `send-email` | Envio de e-mail transacional restrito ao convite de membro |
+| 34.25 | `webhook-dispatch` | Despacha webhooks de saida da mensageria (HMAC, retry, dead letter) |
 
 > **Nota (2026-10-08):** as 5 funções acima existem em `supabase/functions/` mas não constavam deste documento. `public-api` está desligada por segurança (o handler devolve `410 Public API is disabled`); `send-email` é restrita ao fluxo de convite de membro (remetente/assunto/corpo vêm de template fixo do servidor, exige papel admin/supervisor).
 

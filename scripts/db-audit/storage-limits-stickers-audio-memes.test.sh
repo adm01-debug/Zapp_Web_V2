@@ -15,7 +15,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261011003015_storage_limits_stickers_audio_memes.sql"
-postgres_image="${STICKERS_MEMES_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${STICKERS_MEMES_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-storage-stickers-memes-test-$$"
 test_password="stickers-memes-test-only"
 
@@ -101,7 +101,7 @@ printf '[PASS] B.3-B.4 allowed_mime_types exatos nos dois buckets\n'
 psql_test >/dev/null <<'SQL'
 DO $$ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
-    CREATE ROLE authenticated NOSUPERUSER NOLOGIN;
+    DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOSUPERUSER NOLOGIN; END IF; END $zap$;
   END IF;
 END $$;
 GRANT SELECT ON storage.buckets TO authenticated;

@@ -40,7 +40,7 @@ migration_can_delete_hoisted="$repo_root/supabase/migrations/20260929820000_cont
 # SEC-RLS_CONTATOS_MENSAGENS-02/03 (oraculo de UUID): aplicada no meio do roteiro, depois do RED
 # que fixa o defeito de can_delete_contacts e antes do GREEN que prova o fechamento.
 migration_oraculo_uuid="$repo_root/supabase/migrations/20261009055051_sec_rls_02_03_oraculo_uuid_contato.sql"
-postgres_image="${CONTACTS_F1_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${CONTACTS_F1_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-contacts-f1-test-$$"
 tmp_dir="$(mktemp -d /tmp/zapp-v2-contacts-f1-test.XXXXXX)"
 
@@ -117,10 +117,11 @@ done
 # ── Estado ANTERIOR as migrations (fiel ao banco de 29/09) ────────────────────────────────
 cat > "$tmp_dir/pre.sql" <<'SQL'
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
-CREATE SCHEMA auth;
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+CREATE SCHEMA IF NOT EXISTS auth;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
+ALTER ROLE service_role BYPASSRLS;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
   AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 

@@ -251,7 +251,7 @@ function prepararAmbiente(): void {
   Deno.env.set("CHATBOT_L1_WEBHOOK_SECRET", SEGREDO);
 }
 
-async function rodarRecebida(chamadas: Chamada[], cfg: FakeConfig) {
+async function rodarRecebida(chamadas: Chamada[], cfg: FakeConfig, requestId?: string) {
   const instance = `inst-go-bot-${idSeq++}`;
   invalidateConnectionCache(instance);
   const supabase = fakeSupabase(chamadas, cfg);
@@ -265,6 +265,7 @@ async function rodarRecebida(chamadas: Chamada[], cfg: FakeConfig) {
     key,
     "http://localhost:54321",
     "svc",
+    requestId,
   );
   return { chamadas };
 }
@@ -359,6 +360,36 @@ Deno.test("CHATBOT-L1: sem atendente + fluxo ativo + flag ligada → chama a edg
   }
 });
 
+Deno.test("034: o requestId do webhook segue no x-request-id da chamada ao chatbot-l1", async () => {
+  resetOptOutKeywordCache();
+  instalarFetchFalso();
+  statusEdge = 200;
+  payloadEdge = { handled: true, response: "Resposta do bot." };
+  try {
+    prepararAmbiente();
+    const chamadas: Chamada[] = [];
+    await rodarRecebida(chamadas, { flag: { enabled: true }, fluxo: { id: "flow-1" } }, "rid-webhook-abc123");
+    const edge = chamadasEdge();
+    assertEquals(edge.length, 1, "a edge foi chamada");
+    const headers = edge[0].init.headers as Record<string, string>;
+    assertEquals(headers["x-request-id"], "rid-webhook-abc123", "o mesmo rid da entrada segue na saída");
+    assertEquals(assinaturaValida, true, "o cabeçalho extra não quebra a assinatura HMAC");
+
+    // Sem requestId não se inventa cabeçalho: nada de correlação falsa.
+    instalarFetchFalso();
+    await rodarRecebida(chamadas, { flag: { enabled: true }, fluxo: { id: "flow-1" } });
+    const semRid = chamadasEdge();
+    assertEquals(semRid.length, 1);
+    assertEquals(
+      (semRid[0].init.headers as Record<string, string>)["x-request-id"],
+      undefined,
+      "sem rid na entrada, nenhum cabeçalho é enviado",
+    );
+  } finally {
+    restaurarFetch();
+  }
+});
+
 Deno.test("CHATBOT-L1: DESLIGADO POR PADRÃO — flag ausente não chama a edge nem envia", async () => {
   resetOptOutKeywordCache();
   instalarFetchFalso();
@@ -399,8 +430,11 @@ Deno.test("CHATBOT-L1: conexão sem fluxo ai_l1 ativo não responde", async () =
     const chamadas: Chamada[] = [];
     await rodarRecebida(chamadas, { flag: { enabled: true }, fluxo: null });
     assertEquals(chamadasEdge().length, 0, "sem fluxo ativo → nada responde");
+    // L-04: o motor de fluxos consulta `chatbot_flows` ANTES do L1 (trigger_type in
+    // first_message/keyword/menu). A leitura do ai_l1 é a que filtra por 'ai_l1'.
     const leituraFluxo = chamadas.find(
-      (c) => c.tipo === "select" && c.tabela === "chatbot_flows",
+      (c) => c.tipo === "select" && c.tabela === "chatbot_flows" &&
+        c.filtros?.some(([coluna, valor]) => coluna === "trigger_type" && valor === "ai_l1"),
     );
     assert(leituraFluxo, "consulta o fluxo da conexão");
     assertEquals(

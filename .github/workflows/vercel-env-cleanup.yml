@@ -15,6 +15,12 @@ name: V043-V065 Vercel Env Cleanup
 # Atencao: VERCEL_READONLY_TOKEN nao apaga nada; DRY_RUN=1 lista, DRY_RUN=0 exige token
 # com escrita. Enquanto o secret for o de leitura, este workflow serve para AUDITAR.
 
+concurrency:
+  group: vercel-env-cleanup
+  # Operacao destrutiva disparada a mao: duas execucoes concorrentes leriam o mesmo
+  # inventario e apagariam as mesmas variaveis. Serializa, nunca cancela no meio.
+  cancel-in-progress: false
+
 permissions:
   contents: read
 

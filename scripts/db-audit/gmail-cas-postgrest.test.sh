@@ -8,7 +8,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migrations_dir="$repo_root/supabase/migrations"
 
-pg_image="${GMAIL_CAS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+pg_image="${GMAIL_CAS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 pgrst_image="${GMAIL_CAS_TEST_POSTGREST_IMAGE:-public.ecr.aws/supabase/postgrest:v14.5}"
 umask 077
 run_dir="$(mktemp -d "${TMPDIR:-/tmp}/zapp-gmail-cas.XXXXXX")"
@@ -98,12 +98,16 @@ pass 'PostgreSQL descartável no ar; cron off e host oficial neutralizado'
 
 # Pré-requisitos de plataforma da fixture; tabelas Gmail vêm das migrations reais.
 psql_script >/dev/null <<'SQL'
-CREATE SCHEMA auth;
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
-CREATE ROLE authenticator LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE
-  PASSWORD 'gmail_cas_test_only';
+CREATE SCHEMA IF NOT EXISTS auth;
+DO $__guard__$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $__guard__$;
+DO $__guard__$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $__guard__$;
+DO $__guard__$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $__guard__$;
+ALTER ROLE service_role BYPASSRLS;
+DO $__guard__$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticator') THEN
+    CREATE ROLE authenticator LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD 'gmail_cas_test_only';
+  END IF;
+END $__guard__$;
 GRANT anon, authenticated, service_role TO authenticator;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT COALESCE(

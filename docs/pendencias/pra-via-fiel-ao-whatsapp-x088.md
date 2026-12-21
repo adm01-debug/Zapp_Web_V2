@@ -49,4 +49,4 @@ Crit?rio de aceite cumprido e conferido no c?digo de `origin/main`:
 - Vari?veis/al?neas compartilhadas com o envio real por `src/components/talkx/talkxInteractive.ts:10` (X096/X088/X064 usam a mesma fun??o).
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3942 --> - **Estado**: PARCIAL

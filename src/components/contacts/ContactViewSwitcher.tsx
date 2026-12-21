@@ -55,7 +55,7 @@ export function ContactViewSwitcher({
   const isSecondaryActive = SECONDARY_MODES.some(m => m.value === viewMode);
 
   return (
-    <div className="flex items-center gap-2 max-[559px]:flex-1" data-testid="view-switcher">
+    <div className="flex items-center gap-2 max-[559px]:flex-1">
       {/* Segmentado de visões — `zc-view-switch`: trilho raio 9px, p3px, fundo escuro. */}
       <LayoutGroup id="contacts-view">
         <div data-testid="view-switcher" className="h-10 min-h-10 rounded-[9px] border border-border bg-card p-[3px] flex items-center gap-[3px] max-[559px]:flex-1 max-[559px]:justify-between">

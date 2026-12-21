@@ -64,24 +64,27 @@ describe('InboxEmptyChat — ação "Nova conversa"', () => {
 });
 
 describe('InboxEmptyChat — contadores reais', () => {
-  it('mostra os números recebidos, como os chips da lista', () => {
+  it('mostra os números recebidos, como os chips da lista', async () => {
     render(<InboxEmptyChat waitingCount={12} unreadCount={3} />);
 
-    expect(screen.getByTestId('inbox-empty-waiting')).toHaveTextContent('12 aguardando');
-    expect(screen.getByTestId('inbox-empty-unread')).toHaveTextContent('3 não lidas');
+    await waitFor(() => expect(screen.getByTestId('inbox-empty-waiting')).toHaveTextContent('12 aguardando'), { timeout: 4000 });
+    await waitFor(() => expect(screen.getByTestId('inbox-empty-unread')).toHaveTextContent('3 não lidas'), { timeout: 4000 });
+    // os dois números vêm do kit de movimento do chat (contam até o valor recebido)
+    expect(screen.getByTestId('inbox-empty-waiting-number')).toHaveAttribute('data-motion');
+    expect(screen.getByTestId('inbox-empty-unread-number')).toHaveAttribute('data-motion');
   });
 
-  it('mostra zero quando a lista está vazia, sem sumir com o contador', () => {
+  it('mostra zero quando a lista está vazia, sem sumir com o contador', async () => {
     render(<InboxEmptyChat waitingCount={0} unreadCount={0} />);
 
-    expect(screen.getByTestId('inbox-empty-waiting')).toHaveTextContent('0 aguardando');
-    expect(screen.getByTestId('inbox-empty-unread')).toHaveTextContent('0 não lidas');
+    await waitFor(() => expect(screen.getByTestId('inbox-empty-waiting')).toHaveTextContent('0 aguardando'), { timeout: 4000 });
+    await waitFor(() => expect(screen.getByTestId('inbox-empty-unread')).toHaveTextContent('0 não lidas'), { timeout: 4000 });
   });
 
-  it('flexiona "não lida" no singular', () => {
+  it('flexiona "não lida" no singular', async () => {
     render(<InboxEmptyChat waitingCount={1} unreadCount={1} />);
 
-    expect(screen.getByTestId('inbox-empty-unread')).toHaveTextContent('1 não lida');
+    await waitFor(() => expect(screen.getByTestId('inbox-empty-unread')).toHaveTextContent('1 não lida'), { timeout: 4000 });
     expect(screen.getByTestId('inbox-empty-unread')).not.toHaveTextContent('não lidas');
   });
 });

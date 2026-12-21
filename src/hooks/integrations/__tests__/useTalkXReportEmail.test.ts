@@ -91,6 +91,20 @@ describe('useTalkXReportEmail', () => {
     expect(toastError).toHaveBeenCalledWith('Não foi possível enviar o relatório. Tente de novo em alguns minutos.');
   });
 
+  it('razão que o front não conhece também cai na genérica, nunca no texto cru', async () => {
+    // Se a edge ganhar um motivo novo antes do front, a tela tem de continuar
+    // dizendo algo em PT-BR em vez de "non-2xx status code".
+    invoke.mockResolvedValue({
+      data: null,
+      error: { message: 'boom', context: { json: () => Promise.resolve({ reason: 'motivo_que_ainda_nao_existe' }) } },
+    });
+    const { result } = renderHook(() => useTalkXReportEmail());
+
+    await act(async () => { await result.current.enviar('camp-1'); });
+
+    expect(toastError).toHaveBeenCalledWith('Não foi possível enviar o relatório. Tente de novo em alguns minutos.');
+  });
+
   it('não trata 200 com ok:false como sucesso', async () => {
     invoke.mockResolvedValue({ data: { ok: false, reason: 'campaign_not_found' }, error: null });
     const { result } = renderHook(() => useTalkXReportEmail());

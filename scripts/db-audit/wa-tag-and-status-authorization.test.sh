@@ -20,7 +20,7 @@ migration="$repo_root/supabase/migrations/20260930090000_harden_status_and_wa_ta
 # SEC-RLS_CONTATOS_MENSAGENS-02/03: fecha o oraculo de UUID (require_contact_edit_permission,
 # set_conversation_status e can_delete_contacts). Aplicada ao final do roteiro (BLOCO D).
 migration_oraculo_uuid="$repo_root/supabase/migrations/20261009055051_sec_rls_02_03_oraculo_uuid_contato.sql"
-postgres_image="${WA_TAG_AUTHZ_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${WA_TAG_AUTHZ_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-wa-tag-authz-test-$$"
 
 cleanup() {
@@ -162,11 +162,12 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 
 # ── Estado ANTERIOR as migrations (fiel ao banco de 30/09) ─────────────────────────────
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
+ALTER ROLE service_role BYPASSRLS;
 
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 -- Contratos reais: sem claims, auth.role() e NULL (por isso o coalesce com session_user
 -- no guard privilegiado); auth.uid() le o claim sub.
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE

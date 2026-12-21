@@ -28,13 +28,13 @@ test.describe('Contatos — vistas', () => {
     const errors = trackPageErrors(page);
     await gotoContacts(page);
 
-    await page.getByTitle('Cards').click();
+    await page.getByTestId('view-switcher').getByTitle('Cards').click();
     await expect(contactCards(page).first()).toBeVisible({ timeout: 15_000 });
 
-    await page.getByTitle('Lista').click();
+    await page.getByTestId('view-switcher').getByTitle('Lista').click();
     await expect(contactCards(page)).toHaveCount(0);
 
-    await page.getByTitle('Tabela').click();
+    await page.getByTestId('view-switcher').getByTitle('Tabela').click();
     await expect(page.getByRole('grid', { name: 'Lista de contatos' })).toBeVisible();
 
     await pickSecondaryView(page, 'Pipeline');
@@ -53,7 +53,7 @@ test.describe('Contatos — vistas', () => {
 
   test('3 colunas e agrupar por empresa na vista Cards', async ({ page }) => {
     await gotoContacts(page);
-    await page.getByTitle('Cards').click();
+    await page.getByTestId('view-switcher').getByTitle('Cards').click();
 
     await page.getByRole('button', { name: /Colunas/ }).click();
     await page.getByRole('menuitem', { name: '3 colunas' }).click();

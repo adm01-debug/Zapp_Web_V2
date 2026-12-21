@@ -22,6 +22,9 @@ const INTERNAL_AUTH_FUNCTIONS = new Set([
   // DASH-083: verify_jwt=false para o pg_cron relatorios agendados; a edge
   // exige x-cron-secret (Vault) OU Bearer admin/supervisor.
   'send-scheduled-report',
+  // zapp-notify: chamada por outro sistema com x-zapp-notify-secret. Sem o
+  // segredo a edge responde 401 (fail-closed), entao o anonimo tem de dar 401.
+  'zapp-notify',
 ]);
 const DISABLED_FUNCTIONS = new Map([['public-api', 410], ['sync-call-records', 410]]);
 
