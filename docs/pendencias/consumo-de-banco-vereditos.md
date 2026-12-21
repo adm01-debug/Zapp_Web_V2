@@ -1007,3 +1007,27 @@ Docker** (`/var/run/docker.sock` não existe). Subir um PostgreSQL 16 avulso nã
 extensões, os papéis (`anon`, `authenticated`, `service_role`) e os schemas (`auth`, `storage`,
 `supabase_migrations`) que a imagem do Supabase traz prontos. Quem quiser esse replay fora do CI
 precisa de uma máquina com Docker; dentro do CI quem faz é o check `Replay local das migrations`.
+
+## As 3 falhas de `edge-http-harness.unit.mjs` são da caixa de areia, não do projeto
+
+Fecha a dúvida da seção anterior. O job que roda `node --test scripts/ci/*.unit.mjs` é
+`🧩 Node CI Scripts` (`.github/workflows/ci.yml:169`), e no próprio head da `main` (`ee14dea66`) ele
+está **`completed/success`**. Os três testes (`x034: Bash real…`, `gmail: Bash real…`,
+`gmail: duas invocações Bash simultâneas…`) dependem de "Bash real" e reprovam em sessão de nuvem
+sem as portas/rede que eles usam — reprovam igual com a árvore em `origin/main` limpa (187 pass,
+3 fail). **Não é defeito do repositório e não há o que consertar.** Quem rodar esses guards numa
+sessão de nuvem vai ver as mesmas três e não deve abrir PR por causa delas.
+
+## O `CI Gate` da própria `main` está `queued` — a fome de runner é do repositório inteiro
+
+Evidência que fecha o diagnóstico do bloqueio de merge, e que vale mais que qualquer medição de PR:
+nos check-runs do head da `main` (`ee14dea66`), `✅ CI Gate (required check)` aparece como
+**`queued/null`**. Não é característica das PRs deste agente nem do `fila-merge.mjs`: o gate não é
+agendado nem para o commit que já está na `main`. Enquanto isso durar, **nenhuma PR do repositório
+fica mergeável**, porque o gate é check obrigatório com `strict=true`.
+
+O que de fato concluiu nesse mesmo head: `🏗️ Build`, `🔎 TypeCheck`, `Replay local das migrations`,
+`Contrato DB offline`, `🧩 Node CI Scripts`, `🧪 Unit Tests (1-3/3)`, `🦕 Edge contracts`,
+`🛡️ Workflow lint`, `🧵 Lint ratchet`, `🔒 Security Audit`, `🎭 E2E Tests (Playwright)` — todos
+`success`. Só o agregador ficou para trás. Não tente diagnosticar isso pelo `gh api
+repos/.../actions/runners`: o proxy desta sessão bloqueia esse caminho (403).
