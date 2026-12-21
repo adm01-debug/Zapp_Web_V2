@@ -421,3 +421,64 @@ Das lacunas que restam, as duas vivas estão bloqueadas por colisão de PR, não
 por falta de trabalho: FILA-PER (`queue_alert_dismissals`, colide com #4055,
 #3893 e #4102) e o renderizador de TTS do Multiplix (colide com #4301). Pela
 regra de `AGENTS.md`, PR aberta nos mesmos arquivos para e chama o dono.
+
+## `tarefas-api`: não são três caminhos, é um defeito de classificação (21/12/2026)
+
+Passadas anteriores desta sessão trataram a falha do smoke em `tarefas-api` como
+uma escolha do dono entre três caminhos excludentes (pôr `verify_jwt = false`,
+escrever tela e tirar do grupo servidor-a-servidor, ou remover a edge).
+**Não há escolha a fazer.** É um defeito objetivo, com causa raiz e um conserto só.
+
+### Causa raiz
+
+`scripts/edge-deploy/smoke-functions.mjs:49-56` monta o conjunto
+servidor-a-servidor **por origem**, não por autenticação:
+
+```js
+export function serverToServerFunctions(lock) {
+  const nomes = new Set();
+  for (const pasta of Object.values(lock?.pastas ?? {})) {
+    const casado = /^supabase\/functions\/([a-z0-9][a-z0-9-]*)$/u.exec(pasta?.destino ?? '');
+    if (casado) nomes.add(casado[1]);
+  }
+  return nomes;
+}
+```
+
+Toda pasta vendorizada do kit promo-tarefas que caia em
+`supabase/functions/<nome>` entra no conjunto. São quatro:
+`eventos-despachante`, `eventos-inbox`, `tarefas-inbox` e `tarefas-api`.
+
+### Por que três estão certas e uma está errada
+
+| Edge | Bloco em `supabase/config.toml` | Quem chama | No conjunto? |
+|---|---|---|---|
+| `eventos-despachante` | `verify_jwt = false` | outro sistema | correto |
+| `eventos-inbox` | `verify_jwt = false` | outro sistema | correto |
+| `tarefas-inbox` | `verify_jwt = false` | despachante do DP V3, por HMAC | correto |
+| `tarefas-api` | **nenhum bloco** → JWT por padrão | **o usuário logado** | **errado** |
+
+O próprio `config.toml` diz, no comentário acima de `[functions.tarefas-inbox]`:
+*"tarefas-api continua com JWT (quem chama e o usuario logado)."* E
+`scripts/edge-deploy/smoke-functions.unit.mjs:239` já a registra com
+`verify_jwt: true`. O smoke, mesmo assim, cobra dela a resposta de uma edge sem
+JWT, e por isso reprova 1 de 103 no passo 22 do deploy.
+
+### Conserto
+
+Filtrar o conjunto pelo `config.toml`: entra apenas a edge vendorizada que
+declare `verify_jwt = false`. O teste de
+`smoke-functions.unit.mjs:162-167` passa a esperar três nomes em vez de quatro.
+
+**Não aplicado ainda, por duas razões declaradas:** mexe em CI, então a PR fica
+aberta e chama o dono; e abrir PR agora a põe "em voo" e, por
+`scripts/ci/fila-merge.mjs:101-107`, trava a atualização das 10 PRs que já estão
+`behind` com os checks verdes.
+
+### O que o vermelho do deploy NÃO significa
+
+Medido em 21/12: no workflow `Deploy Edge Functions (all)`, o passo 19 `Deploy`
+e o 21 `Capturar e validar manifesto remoto pos-deploy` são **success**; só o
+passo 22 (smoke) falha, e o 23 (verificação de saúde) é pulado. **As 103 edges
+são publicadas apesar do vermelho.** O prejuízo é perder a verificação de saúde
+pós-deploy, não deixar de publicar.
