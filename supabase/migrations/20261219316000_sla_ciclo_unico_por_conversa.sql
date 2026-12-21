@@ -58,7 +58,7 @@ CREATE OR REPLACE FUNCTION public.register_first_response_internal(p_contact_id 
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public'
+ SET search_path = public
 AS $function$
 DECLARE
   v_first_message_at timestamptz;
@@ -127,3 +127,9 @@ $function$;
 
 COMMENT ON FUNCTION public.register_first_response_internal(uuid, timestamptz, timestamptz) IS
   'Grava a primeira resposta no ciclo de SLA em aberto do contato; so cria ciclo novo quando nao ha nenhum aberto. Antes de 20261219316000 o ON CONFLICT nunca casava e cada resposta inseria um ciclo.';
+
+-- O guard sla-granular-contract exige que a migration que redefine o registro
+-- reafirme os REVOKE: CREATE OR REPLACE nao mexe em grant, mas um CREATE puro
+-- futuro reabriria a funcao. Reafirmar aqui torna o arquivo auto-suficiente.
+REVOKE ALL ON FUNCTION public.register_first_response_internal(uuid, timestamptz, timestamptz) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.resolve_applicable_first_response_minutes(uuid) FROM PUBLIC, anon, authenticated;
