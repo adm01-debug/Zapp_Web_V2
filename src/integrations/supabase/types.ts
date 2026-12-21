@@ -17778,10 +17778,6 @@ export type Database = {
         Returns: Json
       }
       purge_contacts: { Args: { p_ids: string[] }; Returns: number }
-      purge_gmail_account_data: {
-        Args: { p_account_id: string; p_confirm: string }
-        Returns: Json
-      }
       purge_old_search_events: { Args: never; Returns: number }
       purge_qr_attempts: { Args: never; Returns: number }
       purge_talkx_expired_data: { Args: { p_limit?: number }; Returns: Json }
