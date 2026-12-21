@@ -120,10 +120,72 @@ e **não muda nada que o usuário veja**: ninguém escreve na tabela. Quem entre
 ## Backend que nunca existiu (dar tela seria inventar feature)
 
 Além do renderizador de voz e do cadastro de grant descritos acima,
-`campaign_ab_variants`, `sicoob_contact_mapping` e `copilot_usage` têm 0 linhas e **nenhuma
-edge que as escreva** (confirmado em `supabase/functions/`). O A/B de campanha foi superado
-por `talkx_template_variants`, que tem tela. Antes de qualquer tela aqui, a decisão é de
-negócio: a feature vai existir ou as tabelas saem.
+`campaign_ab_variants` e `sicoob_contact_mapping` têm 0 linhas e **nenhuma edge que as
+escreva** (confirmado em `supabase/functions/`). O A/B de campanha foi superado por
+`talkx_template_variants`, que tem tela; a integração Sicoob foi desligada pela decisão D2
+de 29/09/2026 (migration `20260929380000`), e o próprio comentário da tabela registra isso.
+Antes de qualquer tela aqui, a decisão é de negócio: a feature vai existir ou as tabelas saem.
+
+### `copilot_usage` não é lacuna: a medição de custo do copiloto já tem tela
+
+Esta tabela estava listada acima até 21/12/2026, por erro de leitura: ela tem 0 linhas, mas
+a função que ela descreve **está entregue e visível**, por outro caminho. Medido em produção
+(`tnnnlkbymytvtqngbbqh`) em 21/12/2026:
+
+| o que `copilot_usage` guardaria | onde isso já está | número medido |
+|---|---|---|
+| `tokens` por chamada | `ai_usage_logs` (`function_name = 'copilot-live'`) | 38.369 chamadas, 32.017.527 tokens (11.194.831 de entrada + 20.822.696 de saída), de 16/11/2026 a 21/12/2026, modelo `deepseek-flash` |
+| `estimated_cost_usd` | `ai_model_prices` + RPC `ai_usage_cost_summary` | **US$ 28,35** no período, com tarifa aplicada em 38.369 de 38.369 chamadas (nenhuma sem preço) |
+| a tela que mostra os dois | `src/components/admin/AIUsageDashboard.tsx` | lê a tabela em `src/hooks/analytics/useAIUsageDashboard.ts:253` e o custo em `:227` |
+
+O preço do `deepseek-flash` está cadastrado desde 15/09/2026 e sem `valid_to`
+(entrada `0.00000030`, saída `0.00000120` USD por token), então a janela inteira de uso do
+copiloto tem custo medido, sem buraco. `copilot_usage` é redundante: o que resta nela é uma
+policy de INSERT aberta a `authenticated` sem nenhum consumidor — superfície de escrita que
+só o dono pode mandar remover, porque `REVOKE`/`DROP` é destrutivo.
+
+## A transcrição de áudio não entra na conta de custo
+
+A mesma RPC que alimenta o painel devolve, no mesmo período, `ai-transcribe-audio` com
+**8.259 chamadas e `custo_medido: null`**, `chamadas_com_tarifa: 0`. O motivo vem declarado
+pela própria RPC, não inferido aqui:
+
+> `ai_usage_logs` mede tokens; nao existe quantidade em caracteres nem em segundos para multiplicar
+
+São 4.848 chamadas com unidade não medida e 3.418 sem quantidade registrada. A tela é honesta
+— mostra essas contagens ao lado do total em vez de somar zero.
+
+**A causa não é a tarifa: a transcrição não funciona.** Medido em 21/12/2026 sobre as mesmas
+linhas de `ai_usage_logs`, `function_name = 'ai-transcribe-audio'`:
+
+| provedor | chamadas | sucessos | HTTP | desde | última |
+|---|---|---|---|---|---|
+| `elevenlabs` (`scribe_v2`, `/v1/speech-to-text`) | 4.843 | **0** | 401 em 4.837 | 14/11/2026 | 19/12/2026 |
+| `openrouter` (fallback, `google/gemini-3.8-flash`) | 3.418 | **0** | 401 em 3.418 | 23/11/2026 | 19/12/2026 |
+
+**8.261 tentativas, 0 sucessos.** Não há custo porque não há consumo: as duas rotas são
+recusadas por credencial. As duas telas que dependem disso ficam sem resposta — transcrever
+o áudio que o cliente mandou (`src/components/inbox/AudioMessagePlayer.tsx`) e o ditado de voz
+do copiloto (`src/hooks/copilot/useVoiceDictation.ts`).
+
+A chave da ElevenLabs **não está vazia nem toda inválida**: `elevenlabs-scribe-token` teve
+5 sucessos no mesmo período, o último em 04/12/2026. Ou seja, a conta responde para emitir
+token de scribe e recusa a chamada direta de speech-to-text — perda de escopo ou mudança de
+modelo de acesso do provedor, não chave ausente. A do OpenRouter é recusada em todas as
+tentativas. Conserto = credencial de provedor, que por regra só o dono rotaciona.
+
+Isso **já tem tela e já está aparecendo**: `AIProviderCredentialAlert`, montado em
+`src/components/settings/SettingsView.tsx:322` (Configurações → Provedores de IA), lista as
+chamadas recusadas dos últimos 30 dias filtrando `error_message` por 401/403
+(`src/hooks/settings/useAIProviderCredentialAlert.ts:20`). As 8.255 linhas gravam
+`error_message = 'elevenlabs_http_401'`, então casam no filtro e a última é de 19/12/2026,
+dentro da janela. Não falta UI aqui — falta alguém abrir essa tela.
+
+Para refazer esta medição:
+
+```sql
+select jsonb_pretty((public.ai_usage_cost_summary(now() - interval '35 days', now(), 5))::jsonb);
+```
 
 ## Como refazer a medição
 
