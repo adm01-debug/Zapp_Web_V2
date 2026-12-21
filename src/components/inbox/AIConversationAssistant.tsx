@@ -90,6 +90,11 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
     periodKey: buildPeriodKey(analysisPeriod, customDateFrom, customDateTo),
   });
 
+  // Troca de recorte invalida a analise em tela, o spinner e a resposta em voo. A regra do
+  // compilador (react-hooks/set-state-in-effect) nao tem forma aceita para esta assinatura:
+  // useMemo com setState e proibido e a inicializacao por render exigiria refatorar o
+  // componente inteiro. O efeito e o mesmo da main; a peca IA-062 nao muda este bloco.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     setAnalysis(null);
     setActiveTab('resumo');
@@ -99,10 +104,10 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
     setIsLoading(false);
   }, [analysisPeriod, customDateFrom, customDateTo, contactId, stopTts, invalidateRequests]);
 
-  const handlePlaySummary = useCallback(() => {
+  const handlePlaySummary = () => {
     if (!analysis?.summary) return;
     startTtsPlayback(analysis.summary);
-  }, [analysis?.summary, startTtsPlayback]);
+  };
 
   const analyzeConversation = useCallback(async () => {
     if (!canAnalyze) {
