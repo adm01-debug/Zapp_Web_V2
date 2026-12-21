@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ddf0e2c3e367823915549c464a42897d28bff92b",
+  "commit": "bd682c49bade343a7a73cb7e279ce0b3d308a58a",
   "branch": "main",
-  "data_commit": "2026-12-21T13:45:18Z",
+  "data_commit": "2026-12-21T14:46:04Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "bd682c49",
+    "data": "2026-12-21",
+    "assunto": "chore(db): sincronizar artefatos derivados do banco (#4325)"
+   },
    {
     "sha": "ddf0e2c3",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "1e1adc12",
     "data": "2026-12-20",
     "assunto": "fix(tipos): tira a instanciacao generica de rpc em 18 hooks e services (#4288)"
-   },
-   {
-    "sha": "03f3be4b",
-    "data": "2026-12-20",
-    "assunto": "fix(tipos): destrava o Gate 1 do types-sync, parado desde 16/12 (#4287)"
    }
   ],
-  "arquivos_mudados_7d": 1006,
+  "arquivos_mudados_7d": 1004,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "ESTADO.md",
@@ -222,11 +222,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 12
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 11
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 11
    },
    {
@@ -238,11 +238,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 9
+    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
+    "mudancas": 8
    },
    {
-    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 8
    },
    {
@@ -263,10 +263,6 @@
    },
    {
     "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 6
    },
    {
@@ -296,12 +292,16 @@
    {
     "arquivo": "docs/pendencias/ca-digo-morto-de-ui-c16.md",
     "mudancas": 5
+   },
+   {
+    "arquivo": "docs/pendencias/e2e-telefonia-no-ci-t86.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 4
+    "commits": 5
    }
   ]
  },

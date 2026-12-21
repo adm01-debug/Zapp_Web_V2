@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ddf0e2c3e367823915549c464a42897d28bff92b",
+  "sha": "bd682c49bade343a7a73cb7e279ce0b3d308a58a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-21 14:04 UTC",
+  "generated_at": "2026-12-21 15:50 UTC",
   "files_total": 15433,
   "code_files": 8890,
   "code_lines": 1359212
@@ -489532,10 +489532,19 @@
   }
  },
  "git": {
-  "sha": "ddf0e2c3e367823915549c464a42897d28bff92b",
+  "sha": "bd682c49bade343a7a73cb7e279ce0b3d308a58a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "bd682c49",
+    "date": "2026-12-21",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar artefatos derivados do banco (#4325)",
+    "files": [
+     "supabase/schema-manifest.json"
+    ]
+   },
    {
     "sha": "ddf0e2c3",
     "date": "2026-12-21",
@@ -489995,19 +490004,6 @@
      "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
      "src/hooks/integrations/useTalkXCampaignReplyStats.ts"
     ]
-   },
-   {
-    "sha": "c38c1449",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "feat(tarefas): tela de configuracao do modulo em Configuracoes (#4281)",
-    "files": [
-     "src/components/settings/SettingsView.tsx",
-     "src/components/settings/TarefasConfigSettings.tsx",
-     "src/components/settings/__tests__/SettingsView.test.tsx",
-     "src/components/settings/__tests__/TarefasConfigSettings.test.tsx",
-     "src/hooks/settings/useTarefasConfigAdmin.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -490024,11 +490020,11 @@
     3
    ],
    [
-    "supabase/deployment-manifest.json",
+    "supabase/schema-manifest.json",
     2
    ],
    [
-    "src/hooks/settings/useTarefasConfigAdmin.ts",
+    "supabase/deployment-manifest.json",
     2
    ],
    [
