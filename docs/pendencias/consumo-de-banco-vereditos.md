@@ -1079,3 +1079,68 @@ hoje já não mede nada: 30 resolvidos em 4.503), mas não é "o SLA volta a med
 Para o SLA voltar a medir de fato faltam duas coisas, as duas de decisão do dono porque mexem em
 dado: zerar o passivo de ciclos abertos, e fechar os 138 ciclos dos contatos já resolvidos. Enquanto
 não houver decisão, não gere tela nem alerta em cima de `conversation_sla`: o denominador é falso.
+
+## Replay das 8 migrations em voo: o oficial não roda aqui, o substituto roda e passa
+
+**NÃO VERIFICADO pelo replay oficial.** `scripts/db-audit/replay-local.sh` exige daemon do Docker para
+subir `ghcr.io/supabase/postgres:17.6.1.159@sha256:86a2e078…`; nesta sessão `/var/run/docker.sock` não
+existe (o binário `docker` está no PATH, o daemon não). O check obrigatório `Replay local das
+migrations` só roda no runner, e o runner está na fila (21/12 20:40: 49 `queued` + 11 `pending`
+contra 2 `in_progress`; o `CI/CD Pipeline` da #4322 ficou `pending` por mais de 30 min sem iniciar, e
+um `POST /cancel` de run obsoleto continuou `queued` por mais de duas horas sem ser processado).
+
+O que foi feito no lugar, em **PostgreSQL 16.15 descartável** (`initdb` próprio, porta 55432, usuário
+não-root, derrubado ao fim), com os roles `anon`, `authenticated`, `service_role`, `authenticator` e
+`supabase_admin` criados: cada migration aplicada no seu próprio banco, com `ON_ERROR_STOP=0`, para
+separar **erro de sintaxe** (defeito meu) de **objeto inexistente** (esperado num banco vazio).
+
+| migration | PR | erros | dos quais sintaxe |
+|---|---|---|---|
+| `20261219286000_rebalance_fila_guarda_sem_substituto` | #4313 | 0 | **0** |
+| `20261219306000_sla_reabertura_simetrica` | #4316 | 0 | **0** |
+| `20261219316000_sla_ciclo_unico_por_conversa` | #4322 | 1 | **0** |
+| `20261219326000_rpc_sla_sem_execute_para_authenticated` | #4329 | 4 | **0** |
+| `20261219336000_record_sla_alert_fecha_warning_obsoleto` | #4332 | 1 | **0** |
+| `20261219346000_email_attachments_part_id_estavel` | #4335 | 3 | **0** |
+| `20261221150000_valida_constraints_not_valid` | #4341 | 0 | **0** |
+| `20261221160000_declara_deny_all_intencional` | #4342 | 10 | **0** |
+
+Os 19 erros são todos `does not exist` de objetos que existem em produção e não no banco vazio
+(`public.resolve_applicable_first_response_minutes(uuid)`, `public.sla_violation_upsert(...)`,
+`public.record_sla_resolution_outcome(...)`, `public.sla_alert_events`, `public.email_attachments` e
+as 10 tabelas da #4342). **Zero erro de sintaxe nas oito.**
+
+### Teste positivo: quatro migrations exercitadas com o cenário montado
+
+Erro de sintaxe ausente não prova efeito. Para as quatro em que o efeito cabe num banco pequeno, o
+cenário foi montado e o antes/depois medido:
+
+| migration | montagem | antes | depois | 2ª passada |
+|---|---|---|---|---|
+| #4341 | as 11 constraints CHECK recriadas `NOT VALID` | `convalidated=false`: **11** | **0**, as 11 nomeadas uma a uma no `RAISE NOTICE` | 0 erro |
+| #4342 | as 10 tabelas criadas com RLS ligada e sem policy | com RLS, 0 policy e sem `COMMENT`: **10** | **0**; 10 com comentário | 0 erro |
+| #4329 | as 2 funções criadas com `GRANT EXECUTE` a `authenticated` e `service_role` | `authenticated` executa: **t / t** | **f / f**; `service_role` segue **t** | — |
+| #4335 | `email_attachments` sem a coluna nem o índice | coluna **0**, índice **0** | coluna **1**, índice **1** e `indisunique=t`; 2ª inserção do mesmo par barrada por `duplicate key` | 0 erro |
+
+### #4332: comportamento da função, não só o DDL
+
+Com `contacts`, `sla_alert_events` (mais o índice único parcial em
+`contact_id, alert_type, severity WHERE resolved_at IS NULL`) e stubs de `auth.uid()`, `auth.role()`,
+`is_admin_or_supervisor` e `is_contact_visible_to_user`:
+
+- **passivo**: 1 warning ativo com breached ativo no mesmo par → **0** depois do `UPDATE` de fechamento;
+- **idempotência**: duas chamadas seguidas de `record_sla_alert(..., 'first_response', 'warning')`
+  devolveram **o mesmo id** (`2303fef0-f1dc-4e07-b2d1-7f92f62667bb`);
+- **escada de severidade**: ativos passaram de `warning=1` para `breached=1`, e o warning ficou com
+  `resolved_at` não-nulo — que é exatamente o defeito que a migration conserta (dois alertas ativos
+  para o mesmo problema contavam o contato duas vezes no painel);
+- **guardas**: `alert_type_invalido`, `severity_invalida`, `sessao_nao_autenticada` e
+  `contato_inexistente` dispararam cada uma no seu caso.
+
+Para a #4313, a #4316 e a #4322 o teste funcional já estava registrado no cabeçalho do próprio
+arquivo e no corpo da PR; aqui só se acrescenta que nenhuma das três tem erro de sintaxe.
+
+**O que isto não substitui:** o replay oficial aplica o histórico inteiro na imagem do Supabase e é o
+único que detecta drift entre o disco e o ledger. Este substituto mede as oito isoladamente. Enquanto
+o check obrigatório não rodar no runner, nenhuma das oito pode ser aplicada em produção — a ordem de
+`docs/agentes/banco.md` é arquivo → PR → merge → deploy → apply, e o merge depende dele.
