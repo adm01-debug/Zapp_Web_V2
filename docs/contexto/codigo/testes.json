@@ -26660,11 +26660,11 @@
   {
    "arquivo": "supabase/functions/ai-transcribe-audio/index.test.ts",
    "tipo": "unit",
-   "linhas": 1056,
+   "linhas": 1141,
    "testa": [
     "supabase/functions/ai-transcribe-audio/index.ts"
    ],
-   "casos": 30
+   "casos": 32
   },
   {
    "arquivo": "supabase/functions/ai-transcribe-audio/openrouter-stt.test.ts",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0f21bd0ab1157792005596bfbd6b3de722780200` (2026-12-21T06:46:37-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c42438eb97b7a67476001ff84d3aaf84dee56097` (2026-12-21T08:03:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15566 |
 | arquivos_codigo | 5711 |
-| linhas_codigo | 1050715 |
+| linhas_codigo | 1050823 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -443,13 +443,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104859 nós · 179856 arestas · 9228 comunidades · grafo do commit `0f21bd0a`
-- comunidades maiores: Communities (9181 total, 3607 thin omitted) (5554), react (1552), cn (1525), lucide-react (1427), input.tsx (1292), vitest (776), ref_node_fs (637), DashboardView.tsx (596), validation.ts (578), catalogShared.tsx (521), e2e-isolated-runtime.unit.mjs (439), process-recipient.ts (416)
+- 104861 nós · 179859 arestas · 9284 comunidades · grafo do commit `c42438eb`
+- comunidades maiores: Communities (9181 total, 3607 thin omitted) (5556), lucide-react (1357), react (1278), TalkXSuppression.tsx (1276), utils.ts (944), ref_node_fs (847), DashboardView.tsx (631), validation.ts (597), ref_https (568), ExternalProductManagement.tsx (499), cn (489), message-delivery/index.ts (445)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (27)
+- supabase/deployment-manifest.json (28)
 - docs/DB-INVENTORY.md (21)
 - ESTADO.md (20)
 - scripts/automation.config.json (19)
@@ -588,6 +588,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `c42438eb` fix(transcricao): gravar o motivo da recusa do provedor e não derrubar a edge sem a credencial do fallback (#4307)
+- 2026-12-21 `0f6b8267` docs(pendencias): corrigir veredito de copilot_usage e registrar transcricao quebrada (#4306)
 - 2026-12-21 `0f21bd0a` docs(pendências): a fila de expurgo de storage tem produtor ligado e consumidor desligado (#4305)
 - 2026-12-21 `a9ca8cba` docs(pendências): separa as 9 edges órfãs entre lacuna de tela e infraestrutura (#4304)
 - 2026-12-21 `4b689ac8` docs(pendências): mede o FILA-PER em produção e aponta qual das 3 PRs entrega a feature (#4303)
@@ -601,8 +603,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `2dab21be` chore(db): sincronizar artefatos derivados do banco (#3847)
 - 2026-12-20 `f08980ca` fix(banco): realinha RLS das tabelas external_* ao declarado (#4294)
 - 2026-12-20 `501f794d` fix(banco): declara queue_alert_dismissals, que existia sem migration (#4293)
-- 2026-12-20 `bc02b3d5` docs(banco): inventaria as 38 tabelas que o catálogo novo traz (#4292)
-- 2026-12-20 `f80a6468` fix(tipos): tira o tipo do rpc dos quatro mocks que estouram o TS2589 (#4291)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

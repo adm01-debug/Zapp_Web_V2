@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(transcricao): gravar o motivo da recusa do provedor e não derrubar a edge sem a credencial do fallback (#4307)",
+   "docs(pendencias): corrigir veredito de copilot_usage e registrar transcricao quebrada (#4306)",
    "docs(pendências): a fila de expurgo de storage tem produtor ligado e consumidor desligado (#4305)",
    "docs(pendências): separa as 9 edges órfãs entre lacuna de tela e infraestrutura (#4304)",
-   "docs(pendências): mede o FILA-PER em produção e aponta qual das 3 PRs entrega a feature (#4303)",
-   "fix(assets): corta 8,6 KB do favicon.ico e devolve folga ao budget de bundle (#4302)",
-   "docs(pendências): inventário medido dos objetos de banco sem caminho até a tela (#4300)"
+   "docs(pendências): mede o FILA-PER em produção e aponta qual das 3 PRs entrega a feature (#4303)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

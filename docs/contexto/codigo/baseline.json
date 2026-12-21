@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0f21bd0ab1157792005596bfbd6b3de722780200",
+  "commit": "c42438eb97b7a67476001ff84d3aaf84dee56097",
   "branch": "main",
-  "data_commit": "2026-12-21T06:46:37-03:00",
+  "data_commit": "2026-12-21T08:03:20-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c42438eb",
+    "data": "2026-12-21",
+    "assunto": "fix(transcricao): gravar o motivo da recusa do provedor e não derrubar a edge sem a credencial do fallback (#4307)"
+   },
+   {
+    "sha": "0f6b8267",
+    "data": "2026-12-21",
+    "assunto": "docs(pendencias): corrigir veredito de copilot_usage e registrar transcricao quebrada (#4306)"
+   },
    {
     "sha": "0f21bd0a",
     "data": "2026-12-21",
@@ -121,19 +131,9 @@
     "sha": "f96abddf",
     "data": "2026-12-20",
     "assunto": "feat(talkx): relatorio da campanha mostra tempo ate a resposta (#4282)"
-   },
-   {
-    "sha": "c38c1449",
-    "data": "2026-12-20",
-    "assunto": "feat(tarefas): tela de configuracao do modulo em Configuracoes (#4281)"
-   },
-   {
-    "sha": "ba2d04ce",
-    "data": "2026-12-20",
-    "assunto": "chore(assets): remove 15 PNGs de emoji sem nenhuma referencia (#4284)"
    }
   ],
-  "arquivos_mudados_7d": 1003,
+  "arquivos_mudados_7d": 1005,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/pendencias/alerta-da-sua-te-logada-e83.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
     "mudancas": 5
    },
    {
     "arquivo": "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15566,
   "arquivos_codigo": 5711,
-  "linhas_codigo": 1050715,
+  "linhas_codigo": 1050823,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -844,7 +844,7 @@
   },
   "supabase/functions": {
    "arquivos": 509,
-   "linhas": 152749
+   "linhas": 152857
   },
   "tailwind.config.ts": {
    "arquivos": 1,

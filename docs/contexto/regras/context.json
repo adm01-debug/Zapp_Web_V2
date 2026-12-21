@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0f21bd0ab1157792005596bfbd6b3de722780200",
+  "sha": "c42438eb97b7a67476001ff84d3aaf84dee56097",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-21 10:13 UTC",
+  "generated_at": "2026-12-21 11:05 UTC",
   "files_total": 15430,
   "code_files": 8887,
-  "code_lines": 1358753
+  "code_lines": 1358861
  },
  "version": "1.3.2",
- "facts_hash": "bc852561bbf1f16f",
+ "facts_hash": "0a085299fc415b13",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -94798,7 +94798,7 @@
   {
    "module": "supabase/functions",
    "files": 509,
-   "lines": 152749,
+   "lines": 152857,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -124364,6 +124364,10 @@
    {
     "file": "supabase/functions/ai-transcribe-audio/index.ts",
     "text": "Service-role storage reads must never be reachable through an arbitrary URL."
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/index.ts",
+    "text": "edge, que nao tem tela e expira. Aqui ele fica no ledger, que ja tem."
    },
    {
     "file": "supabase/functions/ai-transcribe-audio/index.ts",
@@ -255556,6 +255560,10 @@
    },
    {
     "file": "supabase/functions/ai-transcribe-audio/index.test.ts",
+    "name": "G4: recusa do provedor leva o MOTIVO declarado para o ledger, nao so o codigo HTTP"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/index.test.ts",
     "name": "G4: fetch pendurado ao STT estoura o timeout e devolve 504 em pt-BR (e registra o consumo da tentativa)"
    },
    {
@@ -255605,6 +255613,10 @@
    {
     "file": "supabase/functions/ai-transcribe-audio/index.test.ts",
     "name": "falha do fallback que NAO e de credencial continua "
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/index.test.ts",
+    "name": "producao: credencial ausente nao vira excecao — a guarda e alcancavel sem "
    },
    {
     "file": "supabase/functions/ai-transcribe-audio/index.test.ts",
@@ -465032,7 +465044,7 @@
   },
   "supabase/functions/ai-transcribe-audio/index.test.ts": {
    "path": "supabase/functions/ai-transcribe-audio/index.test.ts",
-   "lines": 1056,
+   "lines": 1141,
    "is_test": true,
    "errors": [
     "${msg}: esperava ${JSON.stringify(expected)}, veio ${JSON.stringify(actual)}",
@@ -465064,6 +465076,7 @@
     "G1: 15 transcrições de SERVIÇO no mesmo minuto concluem 200 (sem teto por IP no serviço)",
     "G1: o caminho de USUÁRIO continua recebendo 429 acima do teto por IP",
     "G4: STT 200 registra o consumo pago no ledger com usage_unknown",
+    "G4: recusa do provedor leva o MOTIVO declarado para o ledger, nao so o codigo HTTP",
     "G4: fetch pendurado ao STT estoura o timeout e devolve 504 em pt-BR (e registra o consumo da tentativa)",
     "G4: 500 de exceção devolve texto fixo em pt-BR, sem vazar o detalhe interno",
     "Refazer t_eeac9ac7: erro de download com status 504 chega ao cliente como 504 em pt-BR",
@@ -465077,13 +465090,14 @@
     "Fallback: 500 do OpenRouter devolve 502 sem vazar o corpo do provedor",
     "credencial recusada nos dois provedores grava ",
     "falha do fallback que NAO e de credencial continua ",
+    "producao: credencial ausente nao vira excecao — a guarda e alcancavel sem ",
     "sem nenhuma credencial configurada o estado tambem e terminal"
    ],
    "uses_service_role": true
   },
   "supabase/functions/ai-transcribe-audio/index.ts": {
    "path": "supabase/functions/ai-transcribe-audio/index.ts",
-   "lines": 944,
+   "lines": 967,
    "exports": [
     "const DOWNLOAD_TIMEOUT_MS",
     "const STT_TIMEOUT_MS",
@@ -465242,6 +465256,7 @@
    ],
    "rule_comments": [
     "Service-role storage reads must never be reachable through an arbitrary URL.",
+    "edge, que nao tem tela e expira. Aqui ele fica no ledger, que ja tem.",
     "leitura + realtime). Sem env configurada não há cliente e o handler apenas não",
     "precisa do mundo externo (auth, rate limit, env, download do objeto e o",
     "* Transcrição pelo OpenRouter quando o provedor principal não pode atender.",
@@ -489475,10 +489490,30 @@
   }
  },
  "git": {
-  "sha": "0f21bd0ab1157792005596bfbd6b3de722780200",
+  "sha": "c42438eb97b7a67476001ff84d3aaf84dee56097",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c42438eb",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(transcricao): gravar o motivo da recusa do provedor e não derrubar a edge sem a credencial do fallback (#4307)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/ai-transcribe-audio/index.test.ts",
+     "supabase/functions/ai-transcribe-audio/index.ts"
+    ]
+   },
+   {
+    "sha": "0f6b8267",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): corrigir veredito de copilot_usage e registrar transcricao quebrada (#4306)",
+    "files": [
+     "docs/pendencias/objetos-de-banco-sem-tela.md"
+    ]
+   },
    {
     "sha": "0f21bd0a",
     "date": "2026-12-21",
@@ -489945,37 +489980,23 @@
     "files": [
      "scripts/automation.config.json"
     ]
-   },
-   {
-    "sha": "26d50e8b",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): fixa o tema pelo localStorage antes de abrir o Email (#4278)",
-    "files": [
-     "e2e/email-navy-visual.spec.ts"
-    ]
-   },
-   {
-    "sha": "49567ab6",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "feat(tarefas): RPCs de tela para regras, robôs e modelos de aviso (#4276)",
-    "files": [
-     "supabase/migrations/20261219226000_promo_tarefas_rpcs_de_tela.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/pendencias/objetos-de-banco-sem-tela.md",
+    3
+   ],
    [
     "docs/DB-INVENTORY.md",
     3
    ],
    [
-    "docs/pendencias/edges-orfas-sem-tela.md",
+    "supabase/deployment-manifest.json",
     2
    ],
    [
-    "docs/pendencias/objetos-de-banco-sem-tela.md",
+    "docs/pendencias/edges-orfas-sem-tela.md",
     2
    ],
    [
@@ -489989,6 +490010,14 @@
    [
     "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
     2
+   ],
+   [
+    "supabase/functions/ai-transcribe-audio/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/ai-transcribe-audio/index.ts",
+    1
    ],
    [
     "performance-budget.json",
@@ -490032,18 +490061,6 @@
    ],
    [
     "docs/contexto/00-INDEX.md",
-    1
-   ],
-   [
-    "docs/contexto/codigo/GRAPH_REPORT.md",
-    1
-   ],
-   [
-    "docs/contexto/codigo/INDEX.md",
-    1
-   ],
-   [
-    "docs/contexto/codigo/banco.json",
     1
    ]
   ]
