@@ -11387,6 +11387,22 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-142189199d570af5",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-despachante-job-sem-fonte.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/talkx-despachante-job-sem-fonte.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (postgres proprio) do despachante talkx_run_data_jobs (X036 r2): job sem rotina mapeada nao pode ser carimbado, senao a edge responde not_due para sempre. Referencia literal: .github/workflows/db-guard.yml (laco de scripts/db-audit/*.test.mjs). Execucao manual controlada; o dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
