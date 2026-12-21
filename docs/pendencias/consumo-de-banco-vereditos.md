@@ -807,6 +807,8 @@ o resultado foi "está certo".
 | constraints `NOT VALID` | 11 | zero violações, PR #4341 |
 | FK sem índice na coluna filha | 362 FKs | 18 sem índice, **nenhuma custa nada** (abaixo) |
 | índices inválidos / triggers desabilitados | todos | **0 / 0** |
+| sequences perto do teto | 3 com valor atribuído | **0 em risco** (todas `bigint`, 0,00% do teto, nenhuma `int4`) |
+| índices duplicados | todos os índices válidos de `public` | **0 duplicados** (1 falso positivo, abaixo) |
 
 ### As 11 suspeitas de escrita-sem-policy, e por que nenhuma era defeito
 
@@ -852,3 +854,25 @@ existe leitor sem bypass. Seria mudança sem efeito, feita por hipótese de um
 `GRANT` futuro. **Não mexi, de propósito.** Se um dia alguém der `GRANT SELECT`
 dessas views a `authenticated`, aí sim `security_invoker` vira obrigatório —
 e é esse o gatilho para rever.
+
+### O falso positivo de índice duplicado em `ai_jobs` — e por que o da #4308 está certo
+
+Uma varredura de índices duplicados aponta `idx_ai_jobs_lease_reaper` e
+`idx_ai_jobs_running_lease` como par, porque ambos são parciais, sobre a mesma
+coluna (`lease_expires_at`) e não-únicos. **Não são duplicados**: o que difere é
+o predicado, e uma varredura que agrupa por "é parcial" como booleano não
+enxerga isso.
+
+```
+idx_ai_jobs_running_lease  ... WHERE status = 'running'
+idx_ai_jobs_lease_reaper   ... WHERE status IN ('running','partial')
+                                 AND lease_expires_at IS NOT NULL
+```
+
+O segundo (criado na PR #4308) cobre `partial`, que o primeiro não cobre, e é
+exatamente disso que o reaper de lease precisa. Em uso: 301 scans, 1.655 tuplas
+lidas, 16 kB. O primeiro tem 15.559 scans e serve a outro caminho (o claim de
+jobs `running`). **Nenhum dos dois é redundante — não derrube nenhum.**
+
+Quem for repetir essa varredura: compare `pg_get_indexdef` inteiro, ou
+`indpred` normalizado, nunca só `indpred IS NOT NULL`.
