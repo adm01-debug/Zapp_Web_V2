@@ -10,40 +10,13 @@ import { motion } from 'framer-motion';
 import { format, subHours } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
-interface UsageLog {
-  id: string;
-  function_name: string;
-  model: string | null;
-  status: string;
-  duration_ms: number | null;
-  input_tokens: number | null;
-  output_tokens: number | null;
-  total_tokens: number | null;
-  error_message: string | null;
-  created_at: string;
-  metadata: Record<string, unknown> | null;
-}
-
-/** Janela da amostra: declarada, nao implicita. */
-const HORAS_DA_JANELA = 24;
-
-/**
- * Percentil por interpolacao linear sobre os valores ORDENADOS e MEDIDOS.
- * Nao existe percentil de lista vazia — devolve null, nao zero: zero afirmaria
- * "mediu e deu zero", que e outra coisa.
- */
-function percentil(valores: number[], p: number): number | null {
-  if (valores.length === 0) return null;
-  const ordenados = [...valores].sort((a, b) => a - b);
-  if (ordenados.length === 1) return ordenados[0];
-  const posicao = (ordenados.length - 1) * p;
-  const base = Math.floor(posicao);
-  const resto = posicao - base;
-  const proximo = ordenados[base + 1];
-  return proximo === undefined
-    ? ordenados[base]
-    : Math.round(ordenados[base] + resto * (proximo - ordenados[base]));
-}
+import {
+  HORAS_DA_JANELA,
+  agregarPorProvedor,
+  percentil,
+  type DesempenhoPorProvedor,
+  type UsageLog,
+} from './aiProviderHealth';
 
 export function AIProviderHealthPanel() {
   const desde = subHours(new Date(), HORAS_DA_JANELA).toISOString();
@@ -245,6 +218,8 @@ export function AIProviderHealthPanel() {
     );
   }
 
+  const porProvedor = agregarPorProvedor(recentLogs);
+
   return (
     <Card className="border-border/60">
       <CardHeader className="pb-3">
@@ -287,6 +262,50 @@ export function AIProviderHealthPanel() {
           {semMedicaoDeDuracao > 0 && <> • {semMedicaoDeDuracao} sem medição de duração (não contadas como 0ms)</>}
           {recuperadasPorFallback > 0 && <> • {recuperadasPorFallback} atendidas por fallback contam como recuperação, não como erro</>}
         </p>
+
+        {/* IA-057 — visão por provedor: qual deles puxa a saúde global para baixo. */}
+        {porProvedor.length > 0 && (
+          <div className="space-y-1.5">
+            <p className="text-xs text-muted-foreground font-medium flex items-center gap-1.5">
+              <Sparkles className="w-3 h-3" /> Desempenho por provedor
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-border/50">
+              <table className="w-full text-xs">
+                <thead>
+                  <tr className="border-b border-border/50 text-muted-foreground">
+                    <th scope="col" className="px-2 py-1.5 text-left font-medium">Provedor</th>
+                    <th scope="col" className="px-2 py-1.5 text-right font-medium">Chamadas</th>
+                    <th scope="col" className="px-2 py-1.5 text-right font-medium">Falhas</th>
+                    <th scope="col" className="px-2 py-1.5 text-right font-medium">Disponibilidade</th>
+                    <th scope="col" className="px-2 py-1.5 text-right font-medium">p50</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {porProvedor.map(p => (
+                    <tr key={p.provedor} className="border-b border-border/30 last:border-0">
+                      <td className="px-2 py-1.5">
+                        {p.provedor}
+                        {p.fallbacks > 0 && (
+                          <span className="ml-1.5 text-3xs text-muted-foreground">
+                            {p.fallbacks} fallback
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-2 py-1.5 text-right">{p.chamadas}</td>
+                      <td className="px-2 py-1.5 text-right">{p.falhas}</td>
+                      <td className={cn('px-2 py-1.5 text-right font-medium', p.disponibilidade >= 95 ? 'text-emerald-500' : p.disponibilidade >= 80 ? 'text-amber-500' : 'text-destructive')}>
+                        {p.disponibilidade}%
+                      </td>
+                      <td className="px-2 py-1.5 text-right text-muted-foreground">
+                        {p.p50 === null ? 'sem medição' : `${p.p50}ms`}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
 
         {/* Recent calls log */}
         <div className="space-y-1.5 max-h-48 overflow-y-auto">
