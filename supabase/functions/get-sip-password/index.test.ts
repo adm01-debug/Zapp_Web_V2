@@ -15,10 +15,10 @@ import { provisionamentoSip, handleGetSipPassword, type GetSipCallerClient, type
 const semEnv = () => undefined;
 const comEnv = (vars: Record<string, string>) => (key: string) => vars[key];
 
-Deno.test("T15: sem variáveis de ambiente usa os defaults (o hardcode que saiu do front)", () => {
+Deno.test("T15: sem variáveis de ambiente não há central padrão (nada de Bitrix embutido)", () => {
   assertEquals(provisionamentoSip(semEnv), {
-    server: "ip.b24-9441-1552764901.bitrixphone.com",
-    user: "phone1",
+    server: undefined,
+    user: undefined,
     wsPort: 8089,
   });
 });
@@ -101,14 +101,15 @@ Deno.test("rate limit por USUARIO pos-auth: conta comprometida trocando de IP ->
 const SEGREDO_PROPRIO = "senha-propria-do-atendente-XYZ";
 const SEGREDO_COMPARTILHADO = "senha-compartilhada-ABC";
 
-/** Roda o handler autenticado, com SIP_PASSWORD compartilhada e logs capturados. */
+/** Roda o handler autenticado, com SIP_PASSWORD compartilhada, SIP_SERVER/SIP_USER configurados e logs capturados. */
 async function chamarAutenticado(credentialsFn: NonNullable<GetSipPasswordDeps["credentialsFn"]>) {
   const logs: string[] = [];
   const originais = { log: console.log, error: console.error, warn: console.warn, info: console.info };
   const capturar = (...args: unknown[]) => { logs.push(args.map((a) => (typeof a === "string" ? a : JSON.stringify(a))).join(" ")); };
   console.log = capturar; console.error = capturar; console.warn = capturar; console.info = capturar;
   Deno.env.set("SIP_PASSWORD", SEGREDO_COMPARTILHADO);
-  Deno.env.delete("SIP_USER");
+  Deno.env.set("SIP_SERVER", "sip.exemplo.com");
+  Deno.env.set("SIP_USER", "phone1");
   try {
     const res = await handleGetSipPassword(postSip({ "x-forwarded-for": "9.9.9.9", Authorization: "Bearer x.y.z" }), {
       requireAuthFn: async () => ({ userId: USER }),
@@ -120,6 +121,8 @@ async function chamarAutenticado(credentialsFn: NonNullable<GetSipPasswordDeps["
   } finally {
     Object.assign(console, originais);
     Deno.env.delete("SIP_PASSWORD");
+    Deno.env.delete("SIP_SERVER");
+    Deno.env.delete("SIP_USER");
   }
 }
 
@@ -153,6 +156,33 @@ Deno.test("erro da RPC: 503 com código estável e sem entregar nenhuma senha", 
   assertEquals(body.code, "SIP_CREDENTIAL_ERROR");
   assertEquals(JSON.stringify(body).includes(SEGREDO_COMPARTILHADO), false);
   assertEquals(JSON.stringify(body).includes(SEGREDO_PROPRIO), false);
+});
+
+Deno.test("sem SIP_SERVER/SIP_USER: 503 SIP_NOT_CONFIGURED (não 200 com server undefined)", async () => {
+  const originais = { server: Deno.env.get("SIP_SERVER"), user: Deno.env.get("SIP_USER") };
+  const originaisConsole = { log: console.log, error: console.error, warn: console.warn, info: console.info };
+  const silencio = () => {};
+  console.log = silencio; console.error = silencio; console.warn = silencio; console.info = silencio;
+  Deno.env.set("SIP_PASSWORD", SEGREDO_COMPARTILHADO);
+  Deno.env.delete("SIP_SERVER");
+  Deno.env.delete("SIP_USER");
+  try {
+    const res = await handleGetSipPassword(postSip({ "x-forwarded-for": "9.9.9.9", Authorization: "Bearer x.y.z" }), {
+      requireAuthFn: async () => ({ userId: USER }),
+      client: fakeClient(USER, { id: "p1", is_active: true }),
+      enforceRateLimit: () => Promise.resolve({ allowed: true }),
+      credentialsFn: () => Promise.resolve(null),
+    });
+    const body = await res.json();
+    assertEquals(res.status, 503);
+    assertEquals(body.code, "SIP_NOT_CONFIGURED");
+    assertEquals(JSON.stringify(body).includes(SEGREDO_COMPARTILHADO), false);
+  } finally {
+    Object.assign(console, originaisConsole);
+    Deno.env.delete("SIP_PASSWORD");
+    if (originais.server !== undefined) Deno.env.set("SIP_SERVER", originais.server); else Deno.env.delete("SIP_SERVER");
+    if (originais.user !== undefined) Deno.env.set("SIP_USER", originais.user); else Deno.env.delete("SIP_USER");
+  }
 });
 
 Deno.test("a senha do atendente não vai para o log (nem no sucesso nem no erro)", async () => {
