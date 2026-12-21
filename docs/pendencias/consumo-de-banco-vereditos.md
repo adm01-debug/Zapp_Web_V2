@@ -23,9 +23,9 @@ linhas próprias. O tempo de uma função é sempre o do bloco inteiro, e para d
 | 6 | `run_queue_rebalance()` | 773 | 2.393,8 ms | 2.968,0 ms | 6.941,3 ms | 2.294 s | mesmo caso do #2, corrigido junto |
 | 7 | `sweep_stuck_outbound_messages()` | 36.004 | 9,3 ms | 42,7 ms | 549,6 ms | 1.536 s | **sem correção a fazer** |
 | 8 | `check_sla_alert_events_tick()` | 9.022 | 21,6 ms | 121,8 ms | 428,0 ms | 1.099 s | **causa é o passivo de ciclos** |
-| 9 | `trigger_pending_multiplix_dispatches()` | 18.000 | 12,6 ms | 54,2 ms | 429,1 ms | 975 s | **não investigado** |
-| 10 | `notify_due_tasks()` | 35.994 | 5,0 ms | 23,3 ms | 213,7 ms | 839 s | **não investigado** |
-| 11 | `dispatch_scheduled_messages()` | 35.996 | 4,7 ms | 23,1 ms | 163,3 ms | 830 s | **não investigado** |
+| 9 | `trigger_pending_multiplix_dispatches()` | 18.009 | 12,6 ms | 54,2 ms | 429,1 ms | 975 s | **roda sem dado; decisão do dono** |
+| 10 | `notify_due_tasks()` | 36.012 | 5,0 ms | 23,3 ms | 213,7 ms | 839 s | **sem correção a fazer** |
+| 11 | `dispatch_scheduled_messages()` | 36.014 | 4,7 ms | 23,1 ms | 163,3 ms | 830 s | **roda sem dado; decisão do dono** |
 | 12 | `claim_ai_jobs()` via PostgREST | 35.390 | 1,0 ms | 20,8 ms | 489,4 ms | 734 s | corrigido — ver `ai_jobs` abaixo |
 
 O mínimo é o que mais informa nos itens 2, 3, 4 e 6: a chamada mais rápida em
@@ -144,6 +144,76 @@ na tabela. Correção em `supabase/migrations/20261219316000_sla_ciclo_unico_por
 
 Isso para o vazamento; não limpa as 4.266 linhas que já existem (abaixo).
 
+## Os três ticks que rodam sem dado nenhum
+
+As consultas do corpo das três funções foram cronometradas em produção:
+
+| função | o que o laço percorre hoje | custo medido das consultas |
+|---|---|---|
+| `trigger_pending_multiplix_dispatches()` | `multiplix_dispatches` **vazia** · 0 agendados, 0 pausados, 0 enviando | janela 0,15 ms · 3 leituras de Vault 0,13 ms cada |
+| `dispatch_scheduled_messages()` | `scheduled_messages` **vazia** | índice `idx_scheduled_messages_pending` existe |
+| `notify_due_tasks()` | `conversation_tasks` com **3 linhas**, **0 vencidas** | 36.108 `Seq Scan` lendo 3 tuplas cada |
+
+Os dois varredores que `trigger_pending_multiplix_dispatches` chama em toda
+execução — `sweep_multiplix_stuck_recipients(500)` e
+`sweep_multiplix_stuck_items(500)` — varrem `multiplix_recipients` e
+`multiplix_delivery_items`, as duas **vazias** (80 kB e 72 kB). O primeiro é a
+fila legada F32, marcada `DEPRECATED` em
+`docs/agentes/funcoes-orfas-superadas.md`.
+
+Nenhuma das três tem laço desperdiçado nem índice faltando: elas simplesmente
+não têm o que fazer. Somadas, **2.644 s de CPU** em funcionalidade sem dado.
+
+Risco latente, hoje de graça: `multiplix_recipients` leva `Seq Scan` a cada tick
+(47.062 varreduras) porque não há índice para o predicado do varredor
+(`status='sending' AND delivery_claim_expires_at < now() AND
+provider_dispatch_started_at IS NOT NULL`). O mesmo vale para
+`scheduled_messages.message_id`, sem índice, usado pelo `NOT EXISTS` de
+`sweep_stuck_outbound_messages`. Com 0 linhas não custa nada; se as filas
+passarem a receber dado, viram varredura por minuto.
+
+**Janela dos contadores:** `pg_stat_database.stats_reset` é nulo, então
+`n_tup_ins`/`seq_scan` contam desde o último start do servidor — cerca de 25
+dias, pelos ~36 mil ticks de um job de 1 minuto. `conversation_tasks` mostra
+`n_tup_ins = 0` com 3 linhas na tabela, o que confirma que as linhas antigas
+estão fora da janela. Nada aqui afirma "nunca recebeu linha na história".
+
+## O custo não vem das consultas: vem do backend novo a cada disparo
+
+Medido para os cinco ticks de `pg_cron`, do mais caro ao mais barato:
+
+| função | buffers por chamada | exec médio |
+|---|---|---|
+| `trigger_talkx_engine_tick()` | 2.472 | 76,9 ms |
+| `trigger_pending_multiplix_dispatches()` | 1.850 | 54,2 ms |
+| `sweep_stuck_outbound_messages()` | 1.553 | 42,7 ms |
+| `notify_due_tasks()` | 902 | 23,3 ms |
+| `dispatch_scheduled_messages()` | 778 | 23,1 ms |
+
+A relação é linear, ~33 buffers por milissegundo — e as consultas de dado que
+medi em cada uma somam menos de 10 buffers. O tráfego de buffers da instância é
+dominado pelo catálogo, não pelos dados:
+
+```
+pg_attribute   2.123.768.390        pg_type      423.156.614
+pg_class       1.903.170.989        pg_attrdef   392.894.383
+pg_trigger       730.213.713        pg_proc      392.622.800
+pg_constraint    544.035.904        pg_index     376.570.193
+pg_policy        439.386.948        pg_opclass   347.913.071
+```
+
+`cron.use_background_workers = off`: o `pg_cron` abre **conexão nova a cada
+disparo**, então todo tick monta relcache e syscache do zero, num schema com 597
+funções `SECURITY DEFINER`, 582 policies e centenas de tabelas com gatilho. Os
+próprios `EXPLAIN` mostram esse peso na linha `Planning: Buffers: shared
+hit=154 / 76 / 224` — catálogo, não dado.
+
+**NÃO VERIFICADO:** a divisão por chamada entre aquecimento de catálogo e o
+trabalho próprio de cada tick. Com `track = top` as consultas internas não viram
+linha, e `track_planning = off` zera `mean_plan_time` — o `0,00` que aparece
+nessa coluna **não prova nada**, é só a instrumentação desligada. Separar exigiria
+`track = all` e `track_planning = on`, ambos configuração de instância.
+
 ## O que é do dono, não do agente
 
 - **`max_chats = 5` com agentes carregando 2.020 conversas.** Os 4 membros da única
@@ -152,6 +222,10 @@ Isso para o vazamento; não limpa as 4.266 linhas que já existem (abaixo).
   conversas de uma vez** (medido em descartável).
 - **`user_sessions` sem nenhuma sessão ativa desde 03/12.** Para a regra de "agente
   ausente", todo agente conta como ausente, permanentemente.
+- **Dois jobs de `pg_cron` rodando para funcionalidade sem dado:**
+  `multiplix-send-trigger` (a cada 2 min, 975 s) e `dispatch-scheduled-messages`
+  (a cada 1 min, 830 s). Desligá-los é decidir que a funcionalidade não está no ar
+  — não é correção de código.
 - **3.393 ciclos de SLA abertos excedentes** em `conversation_sla`, para 873
   contatos. Qualquer contagem de "SLA aberto" por linha está inflada em ~5x.
   Fechá-los é escrita de dado e exige decidir se o ciclo anterior se considera
