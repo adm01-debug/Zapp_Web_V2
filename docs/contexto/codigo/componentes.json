@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 994,
+ "total": 995,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -14490,7 +14490,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 257,
+   "usado_por": 258,
    "orfao": false
   },
   {
@@ -14527,7 +14527,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 464,
+   "usado_por": 465,
    "orfao": false
   },
   {
@@ -14562,7 +14562,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 231,
+   "usado_por": 232,
    "orfao": false
   },
   {
@@ -14702,7 +14702,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 103,
+   "usado_por": 104,
    "orfao": false
   },
   {
@@ -15007,7 +15007,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 120,
+   "usado_por": 121,
    "orfao": false
   },
   {
@@ -15336,7 +15336,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 124,
+   "usado_por": 125,
    "orfao": false
   },
   {
@@ -15514,7 +15514,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 62,
+   "usado_por": 63,
    "orfao": false
   },
   {
@@ -15535,7 +15535,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 22,
+   "usado_por": 23,
    "orfao": false
   },
   {
@@ -16078,6 +16078,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx",
+   "exports": [
+    "ExternalChannelRoutingPanel"
+   ],
+   "export_default": null,
+   "linhas": 306,
+   "dominio": "pages/admin-telemetria",
+   "hooks_locais": [
+    "useConnectionOptions",
+    "useExternalChannelRouting"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx",
    "exports": [
     "ExternalEcosystemPanel"
@@ -16178,7 +16195,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -16302,7 +16319,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 247,
+   "linhas": 249,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [

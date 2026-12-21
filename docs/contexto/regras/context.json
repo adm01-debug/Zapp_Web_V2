@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "eee680db3140faeef90d6792074dc910b0f870b7",
+  "sha": "f2ca9a627b22ceab5a23002bcdbe461fc361b7c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-21 02:18 UTC",
-  "files_total": 15422,
-  "code_files": 8881,
-  "code_lines": 1357740
+  "generated_at": "2026-12-21 02:37 UTC",
+  "files_total": 15425,
+  "code_files": 8884,
+  "code_lines": 1358378
  },
  "version": "1.3.2",
- "facts_hash": "04b3d36571f16349",
+ "facts_hash": "b8e4b9b14268c3ed",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3203,
-   ".tsx": 2734,
-   ".ts": 2302,
+   ".tsx": 2736,
+   ".ts": 2303,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -85602,7 +85602,10 @@
     "file": "src/pages/AdminTelemetriaPage.tsx",
     "component": "AdminTelemetriaPage",
     "tables_transitive": [
-     "audit_logs"
+     "audit_logs",
+     "external_channel_routing",
+     "external_projects",
+     "whatsapp_connections"
     ],
     "invokes_transitive": [
      "health",
@@ -85617,7 +85620,7 @@
      "instance_auth_event_series",
      "ops_metrics"
     ],
-    "deps_count": 42
+    "deps_count": 48
    },
    {
     "path": "",
@@ -89830,6 +89833,10 @@
     "file": "src/hooks/admin/useEntityVersions.ts"
    },
    {
+    "name": "useExternalChannelRouting",
+    "file": "src/hooks/admin/useExternalChannelRouting.ts"
+   },
+   {
     "name": "useExternalEcosystem",
     "file": "src/hooks/admin/useExternalEcosystem.ts"
    },
@@ -93666,8 +93673,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1214,
-   "lines": 192553,
+   "files": 1215,
+   "lines": 192740,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -93723,6 +93730,8 @@
     "email_signatures",
     "email_threads",
     "entity_versions",
+    "external_channel_routing",
+    "external_projects",
     "favorite_contacts",
     "feature_flags",
     "geo_blocking_settings",
@@ -93805,6 +93814,7 @@
     "useCrmOutboxCadastroPendente.ts: CrmCadastroPendente, mapCrmCadastroPendente, mapCrmCadastroPendenteLista, formatarTelefone, LIMITE_TRIAGEM, useCrmOutboxCadastroPendente",
     "useCrmSyncHealth.ts: CrmSyncHealth, CrmSyncMotor, mapCrmSyncMotor, mapCrmSyncHealth, motorDesconhecido, CrmSyncGravidade",
     "useEntityVersions.ts: EntityVersionRow, ENTITY_VERSIONS_LIMIT, RESUMO_EXCLUIDO, entityVersionsKey, deletedEntitiesKey, EntityVersionsData",
+    "useExternalChannelRouting.ts: PublicoDeRota, ROTULO_DO_PUBLICO, ROTAS_QUERY_KEY, LIMITE_DE_ROTAS, RotaDeCanal, ProjetoDeRota",
     "useExternalEcosystem.ts: LIMITE_POR_TABELA, LIMITE_FALHAS, ProjetoExterno, FalhaDeEnvio, EcossistemaExterno, montarEcossistema",
     "useFilaIa.ts: JanelaFilaIa, JANELAS_FILA_IA, TotaisFilaIa, FalhaAgrupada, EstadoDaFila, FalhaRecente",
     "useMatrizDeIdentidades.ts: Identidade, ResumoDeIdentidades, CHAVE_MATRIZ_DE_IDENTIDADES, separarLista, precisaDeAtencao, papelEstaDivergente",
@@ -93835,8 +93845,7 @@
     "useRecentSentimentAlerts.ts: AlertSentiment, RecentSentimentAlert, DepartmentNegativeShare, useRecentSentimentAlerts",
     "useSentimentSummary.ts: SENTIMENT_SUMMARY_MIN_DAYS, SENTIMENT_SUMMARY_MAX_DAYS, SentimentSummaryBucket, SentimentSummary, mapSentimentSummary, useSentimentSummary",
     "useSentimentTrend.ts: SentimentTrendDay, SentimentTrendWindow, SentimentTrendResult, useSentimentTrend",
-    "useAssistantGateway.ts: useAssistantGateway",
-    "useAssistantProfile.ts: Atividade, AjudaPreferida, TomPreferido, AssistantProfile, DEFAULT_ASSISTANT_PROFILE, useAssistantProfile"
+    "useAssistantGateway.ts: useAssistantGateway"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -94207,8 +94216,8 @@
   },
   {
    "module": "src/pages",
-   "files": 98,
-   "lines": 14727,
+   "files": 100,
+   "lines": 15178,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -94253,12 +94262,12 @@
     "ClientErrorsPanel.tsx: ClientErrorsPanel",
     "CrmOutboxCadastroPendentePanel.tsx: CrmOutboxCadastroPendentePanel",
     "CrmSyncHealthPanel.tsx: CrmSyncHealthPanel",
+    "ExternalChannelRoutingPanel.tsx: ExternalChannelRoutingPanel",
     "ExternalEcosystemPanel.tsx: ExternalEcosystemPanel",
     "OperationsMetricsPanel.tsx: OperationsMetricsPanel",
     "SystemHealthPanel.tsx: SystemHealthPanel",
     "TelemetryStatsCards.tsx: TelemetryStatsCards",
-    "TelemetryTable.tsx: TelemetryTable",
-    "TelemetryTopOffenders.tsx: TelemetryTopOffenders"
+    "TelemetryTable.tsx: TelemetryTable"
    ],
    "docs": [
     "AccessDenied.test.tsx: Tela de acesso negado: explica e dá saída. O ponto de controle de \"reduzir movimento\" é o `useReducedMotion` do framer-motion (é ele que lê `prefers-reduced-motion` no app), por isso o mock está no hook. A rota atual é lida de verdade pelo router (`useLocation`) — o teste prova o destino de cada bot …",
@@ -94365,13 +94374,13 @@
     "src/pages/admin-telemetria/ClientErrorsPanel.tsx",
     "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
     "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx",
+    "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx",
     "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx",
     "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
     "src/pages/admin-telemetria/SystemHealthPanel.tsx",
     "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
     "src/pages/admin-telemetria/TelemetryTable.tsx",
-    "src/pages/admin-telemetria/TelemetryTopOffenders.tsx",
-    "src/pages/admin-telemetria/telemetryTypes.ts"
+    "src/pages/admin-telemetria/TelemetryTopOffenders.tsx"
    ]
   },
   {
@@ -96412,7 +96421,14 @@
    },
    "external_channel_routing": {
     "select": [
+     "src/hooks/admin/useExternalChannelRouting.ts",
      "supabase/functions/external-send-message/index.ts"
+    ],
+    "upsert": [
+     "src/hooks/admin/useExternalChannelRouting.ts"
+    ],
+    "update": [
+     "src/hooks/admin/useExternalChannelRouting.ts"
     ]
    },
    "external_collaborators": {
@@ -96452,6 +96468,7 @@
    },
    "external_projects": {
     "select": [
+     "src/hooks/admin/useExternalChannelRouting.ts",
      "supabase/functions/external-send-message/index.ts"
     ]
    },
@@ -98665,8 +98682,10 @@
    "external_channel_routing": [
     "audience",
     "enabled",
+    "id",
     "instance_id",
-    "project"
+    "project",
+    "updated_at"
    ],
    "external_collaborators": [
     "active",
@@ -98698,6 +98717,7 @@
    ],
    "external_projects": [
     "ativo",
+    "nome",
     "slug"
    ],
    "favorite_contacts": [
@@ -104762,6 +104782,16 @@
     "file": "src/hooks/admin/useCrmSyncHealth.ts",
     "name": "CrmSyncGravidade",
     "values": "parado | desligado | atencao | ok"
+   },
+   {
+    "file": "src/hooks/admin/useExternalChannelRouting.ts",
+    "name": "PublicoDeRota",
+    "values": "collaborator | group"
+   },
+   {
+    "file": "src/hooks/admin/useExternalChannelRouting.ts",
+    "name": "ROTAS_QUERY_KEY",
+    "values": "'admin', 'external-channel-routing'"
    },
    {
     "file": "src/hooks/admin/useFilaIa.ts",
@@ -112203,6 +112233,14 @@
    {
     "file": "src/hooks/admin/useEntityVersions.ts",
     "msg": "Playbook não encontrado ou sem permissão para editar"
+   },
+   {
+    "file": "src/hooks/admin/useExternalChannelRouting.ts",
+    "msg": "Escolha a conexão que vai enviar."
+   },
+   {
+    "file": "src/hooks/admin/useExternalChannelRouting.ts",
+    "msg": "Escolha o sistema."
    },
    {
     "file": "src/hooks/admin/useFilaIa.ts",
@@ -138345,6 +138383,11 @@
     "value": "'Excluído'"
    },
    {
+    "file": "src/hooks/admin/useExternalChannelRouting.ts",
+    "name": "LIMITE_DE_ROTAS",
+    "value": "200"
+   },
+   {
     "file": "src/hooks/admin/useExternalEcosystem.ts",
     "name": "LIMITE_POR_TABELA",
     "value": "500"
@@ -160472,6 +160515,18 @@
     "name": "generateVoice",
     "params": "",
     "body": "if (!name.trim()) { toast.error('Dê um nome para a voz'); return; } setGenerating(true); try { const { data: { session } } = await supabase.auth.getSession(); const response = await fetch( `${SUPABASE_URL}/functions/v1/elevenlabs-voice-design`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${session?.access_token || SUPABASE_ANON_KEY}`, }, body: JSON.stringify({ action: 'generate', name, description: `${description}. Gender: ${ …"
+   },
+   {
+    "file": "src/hooks/admin/useExternalChannelRouting.ts",
+    "name": "publicoValido",
+    "params": "valor: unknown",
+    "body": "return valor === 'collaborator' || valor === 'group';"
+   },
+   {
+    "file": "src/hooks/admin/useExternalChannelRouting.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "clienteDeConsultas.invalidateQueries({ queryKey: ROTAS_QUERY_KEY });"
    },
    {
     "file": "src/hooks/analytics/goalCounts.ts",
@@ -247690,6 +247745,46 @@
    {
     "file": "src/pages/admin-telemetria/__tests__/CrmSyncHealthPanel.test.tsx",
     "name": "fila limpa com motor pronto diz que está em dia e não inventa espera"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx",
+    "name": "ExternalChannelRoutingPanel"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx",
+    "name": "mostra o estado de carregamento"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx",
+    "name": "mostra a recusa de leitura sem fingir que não há rota"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx",
+    "name": "sem rota, diz que vale a conexão padrão do ambiente"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx",
+    "name": "lista a rota com o nome da conexão e desliga a linha certa"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx",
+    "name": "marca a rota que aponta para conexão que não existe mais"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx",
+    "name": "montarRoteamento"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx",
+    "name": "descarta linha sem público válido em vez de inventar rota"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx",
+    "name": "usa o slug quando o projeto não tem nome"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx",
+    "name": "trata enabled ausente como rota desligada"
    },
    {
     "file": "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx",
@@ -408199,6 +408294,90 @@
     "useDeletedEntities"
    ]
   },
+  "src/hooks/admin/useExternalChannelRouting.ts": {
+   "path": "src/hooks/admin/useExternalChannelRouting.ts",
+   "lines": 187,
+   "exports": [
+    "type PublicoDeRota",
+    "const ROTULO_DO_PUBLICO",
+    "const ROTAS_QUERY_KEY",
+    "const LIMITE_DE_ROTAS",
+    "interface RotaDeCanal",
+    "interface ProjetoDeRota",
+    "interface EntradaDeRota",
+    "interface RoteamentoExterno",
+    "function montarRoteamento",
+    "function useExternalChannelRouting"
+   ],
+   "tables": [
+    {
+     "table": "external_channel_routing",
+     "op": "select"
+    },
+    {
+     "table": "external_projects",
+     "op": "select"
+    },
+    {
+     "table": "external_channel_routing",
+     "op": "upsert"
+    },
+    {
+     "table": "external_channel_routing",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "external_channel_routing": [
+     "audience",
+     "enabled",
+     "id",
+     "instance_id",
+     "project",
+     "updated_at"
+    ],
+    "external_projects": [
+     "ativo",
+     "nome",
+     "slug"
+    ]
+   },
+   "errors": [
+    "Escolha a conexão que vai enviar.",
+    "Escolha o sistema."
+   ],
+   "enums": [
+    {
+     "name": "PublicoDeRota",
+     "values": "collaborator | group"
+    },
+    {
+     "name": "ROTAS_QUERY_KEY",
+     "values": "'admin', 'external-channel-routing'"
+    }
+   ],
+   "params": [
+    {
+     "name": "LIMITE_DE_ROTAS",
+     "value": "200"
+    }
+   ],
+   "hooks": [
+    "useExternalChannelRouting"
+   ],
+   "calc_fns": [
+    {
+     "name": "publicoValido",
+     "params": "valor: unknown",
+     "body": "return valor === 'collaborator' || valor === 'group';"
+    },
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "clienteDeConsultas.invalidateQueries({ queryKey: ROTAS_QUERY_KEY });"
+    }
+   ]
+  },
   "src/hooks/admin/useExternalEcosystem.ts": {
    "path": "src/hooks/admin/useExternalEcosystem.ts",
    "lines": 254,
@@ -448063,7 +448242,7 @@
   },
   "src/pages/AdminTelemetriaPage.tsx": {
    "path": "src/pages/AdminTelemetriaPage.tsx",
-   "lines": 247,
+   "lines": 249,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -449678,6 +449857,13 @@
     "Mostra apenas se o segredo EXISTE — nenhum valor de credencial chega ao navegador."
    ]
   },
+  "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx": {
+   "path": "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx",
+   "lines": 306,
+   "exports": [
+    "function ExternalChannelRoutingPanel"
+   ]
+  },
   "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx": {
    "path": "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx",
    "lines": 215,
@@ -449905,6 +450091,23 @@
     "integração desligada aparece como estado, não como falha",
     "motor pronto e fila com item preso: volta a ser atenção, com a espera",
     "fila limpa com motor pronto diz que está em dia e não inventa espera"
+   ]
+  },
+  "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx": {
+   "path": "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx",
+   "lines": 143,
+   "is_test": true,
+   "tests": [
+    "ExternalChannelRoutingPanel",
+    "mostra o estado de carregamento",
+    "mostra a recusa de leitura sem fingir que não há rota",
+    "sem rota, diz que vale a conexão padrão do ambiente",
+    "lista a rota com o nome da conexão e desliga a linha certa",
+    "marca a rota que aponta para conexão que não existe mais",
+    "montarRoteamento",
+    "descarta linha sem público válido em vez de inventar rota",
+    "usa o slug quando o projeto não tem nome",
+    "trata enabled ausente como rota desligada"
    ]
   },
   "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx": {
@@ -489153,10 +489356,22 @@
   }
  },
  "git": {
-  "sha": "eee680db3140faeef90d6792074dc910b0f870b7",
+  "sha": "f2ca9a627b22ceab5a23002bcdbe461fc361b7c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f2ca9a62",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "feat(admin): tela para escolher por qual conexão cada sistema externo envia (#4298)",
+    "files": [
+     "src/hooks/admin/useExternalChannelRouting.ts",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx",
+     "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx"
+    ]
+   },
    {
     "sha": "eee680db",
     "date": "2026-12-21",
@@ -489638,21 +489853,16 @@
      "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx",
      "src/pages/admin-telemetria/__tests__/CrmOutboxCadastroPendentePanel.test.tsx"
     ]
-   },
-   {
-    "sha": "5cc73792",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "Contrato DB offline: remover o container da mutação antes da base (#4268)",
-    "files": [
-     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/DB-INVENTORY.md",
     4
+   ],
+   [
+    "src/pages/AdminTelemetriaPage.tsx",
+    3
    ],
    [
     "src/hooks/settings/useTarefasConfigAdmin.ts",
@@ -489671,8 +489881,16 @@
     2
    ],
    [
-    "src/pages/AdminTelemetriaPage.tsx",
-    2
+    "src/hooks/admin/useExternalChannelRouting.ts",
+    1
+   ],
+   [
+    "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx",
+    1
+   ],
+   [
+    "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx",
+    1
    ],
    [
     "docs/contexto/00-INDEX.md",
@@ -489716,18 +489934,6 @@
    ],
    [
     "docs/contexto/codigo/grafo-graphify.json",
-    1
-   ],
-   [
-    "docs/contexto/codigo/grafo.json",
-    1
-   ],
-   [
-    "docs/contexto/codigo/hooks.json",
-    1
-   ],
-   [
-    "docs/contexto/codigo/logica.json",
     1
    ]
   ]

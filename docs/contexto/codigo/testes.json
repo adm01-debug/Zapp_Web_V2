@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3147,
+ "total": 3148,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2839
+  "unit": 2840
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2371
+   "arquivos": 2372
   },
   {
    "padrao": "outro",
@@ -24501,6 +24501,16 @@
    "casos": 7
   },
   {
+   "arquivo": "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 143,
+   "testa": [
+    "src/hooks/admin/useExternalChannelRouting.ts",
+    "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/pages/admin-telemetria/__tests__/ExternalEcosystemPanel.test.tsx",
    "tipo": "unit",
    "linhas": 204,
@@ -29723,6 +29733,7 @@
   "src/hooks/admin/useCrmOutboxCadastroPendente.ts": 1,
   "src/hooks/admin/useCrmSyncHealth.ts": 2,
   "src/hooks/admin/useEntityVersions.ts": 2,
+  "src/hooks/admin/useExternalChannelRouting.ts": 1,
   "src/hooks/admin/useExternalEcosystem.ts": 1,
   "src/hooks/admin/useFilaIa.ts": 1,
   "src/hooks/admin/useMetricasOperacao.ts": 1,
@@ -30359,6 +30370,7 @@
   "src/pages/admin-telemetria/ClientErrorsPanel.tsx": 1,
   "src/pages/admin-telemetria/CrmOutboxCadastroPendentePanel.tsx": 1,
   "src/pages/admin-telemetria/CrmSyncHealthPanel.tsx": 1,
+  "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx": 1,
   "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx": 1,
   "src/pages/admin-telemetria/OperationsMetricsPanel.tsx": 1,
   "src/pages/admin-telemetria/SystemHealthPanel.tsx": 1,

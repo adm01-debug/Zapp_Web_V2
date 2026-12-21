@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eee680db31` · branch `main` · 2026-12-21 02:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f2ca9a627b` · branch `main` · 2026-12-21 02:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1809,6 +1809,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | UnidadeDoLimiar | tokens \| fracao \| desconhecida | `src/hooks/admin/useAiAlertThresholds.ts` |
 | CHAVE_KILL_SWITCH_IA | 'admin-ai-kill-switch' | `src/hooks/admin/useAiKillSwitch.ts` |
 | CrmSyncGravidade | parado \| desligado \| atencao \| ok | `src/hooks/admin/useCrmSyncHealth.ts` |
+| PublicoDeRota | collaborator \| group | `src/hooks/admin/useExternalChannelRouting.ts` |
+| ROTAS_QUERY_KEY | 'admin', 'external-channel-routing' | `src/hooks/admin/useExternalChannelRouting.ts` |
 | JanelaFilaIa | 24h \| 7d \| 30d | `src/hooks/admin/useFilaIa.ts` |
 | CHAVE_MATRIZ_DE_IDENTIDADES | 'admin-identity-matrix' | `src/hooks/admin/useMatrizDeIdentidades.ts` |
 | JanelaMetricas | 24h \| 7d \| 30d | `src/hooks/admin/useMetricasOperacao.ts` |
@@ -1972,9 +1974,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | RealtimeChannelHealth | connecting \| connected \| error | `src/hooks/realtime/realtimeStatusStore.ts` |
 | RealtimeStatus | idle \| connecting \| connected \| disconnected | `src/hooks/realtime/realtimeStatusStore.ts` |
 | ContactAuditKind | deletion \| block | `src/hooks/security/useContactAuditTrail.ts` |
-| ContactAuditOperation | delete \| restore \| purge \| block \| unblock \| update_marker | `src/hooks/security/useContactAuditTrail.ts` |
-| ContactProtectionScope | admin \| supervisor \| agent | `src/hooks/security/useContactProtectionPolicy.ts` |
-| … +238 linhas — lista completa em `context.json` | | |
+| … +240 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2987,6 +2987,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **generateVoice()** — `src/components/voice/ElevenLabsVoiceDesign.tsx`
   ```
   if (!name.trim()) { toast.error('Dê um nome para a voz'); return; } setGenerating(true); try { const { data: { session } } = await supabase.auth.getSession(); const response = await fetch( `${SUPABASE_URL}/functions/v1/elevenlabs-voice-design`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${session?.access_token || SUPABASE_ANON_KEY}`, }, body: JSON.stringify({ action: 'generate', name, description: `${description}. Gender: ${ …
+  ```
+- **publicoValido(valor: unknown)** — `src/hooks/admin/useExternalChannelRouting.ts`
+  ```
+  return valor === 'collaborator' || valor === 'group';
+  ```
+- **invalidar()** — `src/hooks/admin/useExternalChannelRouting.ts`
+  ```
+  clienteDeConsultas.invalidateQueries({ queryKey: ROTAS_QUERY_KEY });
   ```
 - **taxaDeResolucao(encerramentos: number, atendidos: number)** — `src/hooks/analytics/goalCounts.ts`
   ```
@@ -4138,7 +4146,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `CIRCUNFERENCIA` | `2` | `src/components/talkx/tracking/talkxProgressRing.ts` |
 | `TALKX_SCHEDULE_DEFAULT_TZ` | `'America/Sao_Paulo'` | `src/components/talkx/tracking/talkxScheduleTab.ts` |
 | `SEGMENT_PREVIEW_SIZE` | `4` | `src/components/talkx/tracking/talkxSegmentProgress.ts` |
-| … +884 linhas — lista completa em `context.json` | | |
+| … +885 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4904,7 +4912,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +2041 linhas — lista completa em `context.json` | |
+| … +2043 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4984,7 +4992,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25634 testes em 2743 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25644 testes em 2744 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5288,7 +5296,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/talkx/__tests__/TalkXAudienceFilters.test.tsx` | 17 | X126 · os filtros de audiência (mock 08) · na ordem do mock: Status do contato, Empresa, Estágio no funil, Vendedor, RFM, Localização · não oferece mais filtro de Tag: nenhum controle, nenhum checkbox e nenhum texto de tag · Status do contato usa a entrada do catálogo ( … |
 | `src/components/talkx/__tests__/talkxServerInsights.test.ts` | 17 | mapServerInsights · período sem regra nenhuma vira lista vazia, sem inventar ganho · lê as regras com prioridade, amostra e parâmetros · resposta estranha não derruba a tela: prioridade desconhecida cai em baixa e item sem id sai … |
 | `src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx` | 17 | ServiceStatusSheet — X048 · fechado não renderiza nada · aberto lista os três serviços · WhatsApp conectado aparece como Operacional … |
-| … +2443 linhas — lista completa em `context.json` | | |
+| … +2444 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

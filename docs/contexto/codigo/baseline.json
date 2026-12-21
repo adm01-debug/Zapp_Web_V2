@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eee680db3140faeef90d6792074dc910b0f870b7",
+  "commit": "f2ca9a627b22ceab5a23002bcdbe461fc361b7c7",
   "branch": "main",
-  "data_commit": "2026-12-21T01:59:05Z",
+  "data_commit": "2026-12-20T23:35:45-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f2ca9a62",
+    "data": "2026-12-20",
+    "assunto": "feat(admin): tela para escolher por qual conexão cada sistema externo envia (#4298)"
+   },
    {
     "sha": "eee680db",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "e73a0211",
     "data": "2026-12-20",
     "assunto": "docs(pendencias): varredura das 167 tabelas vazias — 5 lacunas de tela (#4275)"
-   },
-   {
-    "sha": "88001f32",
-    "data": "2026-12-20",
-    "assunto": "fix(monitoring): avisa quando a mensagem de teste do webhook sobra na inbox (#4272)"
    }
   ],
-  "arquivos_mudados_7d": 1001,
+  "arquivos_mudados_7d": 1004,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -234,15 +234,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 9
    },
    {
     "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
     "mudancas": 8
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15558,
-  "arquivos_codigo": 5705,
-  "linhas_codigo": 1049702,
+  "arquivos_total": 15561,
+  "arquivos_codigo": 5708,
+  "linhas_codigo": 1050340,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 153,
-  "componentes": 994,
-  "hooks": 618,
+  "componentes": 995,
+  "hooks": 619,
   "edge_functions": 103,
   "tabelas": 277,
   "migrations": 1294,
   "cron_jobs": 56,
-  "testes": 3147,
+  "testes": 3148,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4036
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1214,
-   "linhas": 192553
+   "arquivos": 1215,
+   "linhas": 192740
   },
   "src/i18n": {
    "arquivos": 2,
@@ -807,8 +807,8 @@
    "linhas": 131
   },
   "src/pages": {
-   "arquivos": 98,
-   "linhas": 14727
+   "arquivos": 100,
+   "linhas": 15178
   },
   "src/providers": {
    "arquivos": 10,

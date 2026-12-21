@@ -261,6 +261,7 @@
     "useExclusiveAudio",
     "useExternalCargos",
     "useExternalCatalog",
+    "useExternalChannelRouting",
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
@@ -951,6 +952,7 @@
     "useExclusiveAudio",
     "useExternalCargos",
     "useExternalCatalog",
+    "useExternalChannelRouting",
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
@@ -1439,6 +1441,8 @@
     "email_signatures",
     "email_threads",
     "entity_versions",
+    "external_channel_routing",
+    "external_projects",
     "favorite_contacts",
     "feature_flags",
     "followup_executions",
@@ -1836,7 +1840,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1834
+   "arquivos_puxados": 1836
   },
   {
    "protegida": false,
@@ -9810,6 +9814,7 @@
     "useExclusiveAudio",
     "useExternalCargos",
     "useExternalCatalog",
+    "useExternalChannelRouting",
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
@@ -10465,6 +10470,7 @@
     "useExclusiveAudio",
     "useExternalCargos",
     "useExternalCatalog",
+    "useExternalChannelRouting",
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
@@ -10925,6 +10931,8 @@
     "email_signatures",
     "email_threads",
     "entity_versions",
+    "external_channel_routing",
+    "external_projects",
     "favorite_contacts",
     "feature_flags",
     "followup_executions",
@@ -11314,7 +11322,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1733
+   "arquivos_puxados": 1735
   },
   {
    "id": "team-chat",
@@ -11606,21 +11614,27 @@
    "hooks": [
     "useCallback",
     "useClientErrors",
+    "useConnectionOptions",
     "useCrmOutboxCadastroPendente",
     "useCrmSyncHealth",
+    "useExternalChannelRouting",
     "useExternalEcosystem",
     "useFilaIa",
     "useMemo",
     "useMetricasOperacao",
+    "useMutation",
     "useQuery",
+    "useQueryClient",
     "useReparoAudios",
     "useSaudeSistema",
     "useState"
    ],
    "hooks_locais": [
     "useClientErrors",
+    "useConnectionOptions",
     "useCrmOutboxCadastroPendente",
     "useCrmSyncHealth",
+    "useExternalChannelRouting",
     "useExternalEcosystem",
     "useFilaIa",
     "useMetricasOperacao",
@@ -11629,7 +11643,10 @@
    ],
    "tabelas": [
     "audit_logs",
-    "query_telemetry"
+    "external_channel_routing",
+    "external_projects",
+    "query_telemetry",
+    "whatsapp_connections"
    ],
    "rpcs": [
     "ai_jobs_health",
@@ -11652,7 +11669,7 @@
     "note",
     "status"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 48
   },
   {
    "id": "themes",

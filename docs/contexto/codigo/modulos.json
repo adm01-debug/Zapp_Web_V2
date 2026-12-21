@@ -4173,6 +4173,7 @@
     "useExclusiveAudio",
     "useExternalCargos",
     "useExternalCatalog",
+    "useExternalChannelRouting",
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
@@ -4708,6 +4709,8 @@
     "email_signatures",
     "email_threads",
     "entity_versions",
+    "external_channel_routing",
+    "external_projects",
     "favorite_contacts",
     "feature_flags",
     "followup_executions",
@@ -9656,9 +9659,9 @@
   },
   {
    "modulo": "hooks/admin",
-   "arquivos": 15,
+   "arquivos": 16,
    "testes": 10,
-   "linhas": 2712,
+   "linhas": 2899,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9673,6 +9676,7 @@
     "useDeletedEntities",
     "useEntityVersions",
     "useEvaluatedFeatureFlags",
+    "useExternalChannelRouting",
     "useExternalEcosystem",
     "useFeatureFlag",
     "useFeatureFlags",
@@ -9703,6 +9707,7 @@
     "useCrmSyncHealth",
     "useDeletedEntities",
     "useEntityVersions",
+    "useExternalChannelRouting",
     "useExternalEcosystem",
     "useFilaIa",
     "useMatrizDeIdentidades",
@@ -9726,6 +9731,8 @@
     "ai_alert_thresholds",
     "contacts",
     "entity_versions",
+    "external_channel_routing",
+    "external_projects",
     "feature_flags",
     "messages",
     "playbooks",
@@ -9772,6 +9779,8 @@
      "ai_alert_thresholds",
      "contacts",
      "entity_versions",
+     "external_channel_routing",
+     "external_projects",
      "feature_flags",
      "playbooks",
      "profiles",
@@ -11150,7 +11159,8 @@
     "components/evolution",
     "components/inbox",
     "components/monitoring",
-    "components/talkx"
+    "components/talkx",
+    "pages/admin-telemetria"
    ],
    "depende_de_modulos": [
     "components/monitoring",
@@ -14225,6 +14235,7 @@
     "useExclusiveAudio",
     "useExternalCargos",
     "useExternalCatalog",
+    "useExternalChannelRouting",
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
@@ -14853,6 +14864,8 @@
     "email_signatures",
     "email_threads",
     "entity_versions",
+    "external_channel_routing",
+    "external_projects",
     "favorite_contacts",
     "feature_flags",
     "followup_executions",
@@ -16920,7 +16933,7 @@
    "modulo": "pages",
    "arquivos": 18,
    "testes": 0,
-   "linhas": 3267,
+   "linhas": 3269,
    "itens_menu": [
     "Tarefas",
     "Telemetria BD"
@@ -17174,6 +17187,7 @@
     "useExclusiveAudio",
     "useExternalCargos",
     "useExternalCatalog",
+    "useExternalChannelRouting",
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
@@ -17730,6 +17744,8 @@
     "email_signatures",
     "email_threads",
     "entity_versions",
+    "external_channel_routing",
+    "external_projects",
     "favorite_contacts",
     "feature_flags",
     "followup_executions",
@@ -18343,17 +18359,19 @@
   },
   {
    "modulo": "pages/admin-telemetria",
-   "arquivos": 13,
-   "testes": 9,
-   "linhas": 1886,
+   "arquivos": 14,
+   "testes": 10,
+   "linhas": 2192,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 12,
+   "componentes": 13,
    "hooks_locais": [
     "useClientErrors",
+    "useConnectionOptions",
     "useCrmOutboxCadastroPendente",
     "useCrmSyncHealth",
+    "useExternalChannelRouting",
     "useExternalEcosystem",
     "useFilaIa",
     "useMetricasOperacao",
@@ -18368,7 +18386,10 @@
     "status"
    ],
    "tabelas": [
-    "audit_logs"
+    "audit_logs",
+    "external_channel_routing",
+    "external_projects",
+    "whatsapp_connections"
    ],
    "rpcs": [
     "ai_jobs_health",
@@ -18400,11 +18421,13 @@
    "depende_de_modulos": [
     "components/ui",
     "hooks/admin",
+    "hooks/connections",
     "hooks/system",
     "lib"
    ],
    "pacotes_externos": [
-    "lucide-react"
+    "lucide-react",
+    "sonner"
    ]
   },
   {
@@ -18825,6 +18848,7 @@
     "useExclusiveAudio",
     "useExternalCargos",
     "useExternalCatalog",
+    "useExternalChannelRouting",
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
@@ -19392,6 +19416,8 @@
     "email_signatures",
     "email_threads",
     "entity_versions",
+    "external_channel_routing",
+    "external_projects",
     "favorite_contacts",
     "feature_flags",
     "followup_executions",

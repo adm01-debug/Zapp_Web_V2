@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 618,
+ "total": 619,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -2093,6 +2093,31 @@
     "src/components/admin/PlaybookHistoryDialog.tsx"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/admin/useExternalChannelRouting.ts",
+   "hooks_exportados": [
+    "useExternalChannelRouting"
+   ],
+   "linhas": 187,
+   "dominio": "hooks/admin",
+   "tabelas": [
+    "external_channel_routing",
+    "external_projects"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/admin/useExternalEcosystem.ts",
@@ -5582,7 +5607,7 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/components/calls/OfferCallButton.tsx",
     "src/components/catalog/MetaTemplatesDialog.tsx",
@@ -5591,7 +5616,8 @@
     "src/components/evolution/evolutionUi.ts",
     "src/components/inbox/contact-details/WhatsAppCatalogSection.tsx",
     "src/components/monitoring/DeviceChatsPanel.tsx",
-    "src/components/talkx/TalkXTemplateTestDialog.tsx"
+    "src/components/talkx/TalkXTemplateTestDialog.tsx",
+    "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx"
    ],
    "coberto_por_testes": 0
   },
