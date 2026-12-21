@@ -26,6 +26,9 @@ const CLASSE_FAIXA: Record<SlaEscalationPct, string> = {
 const quando = (iso: string): string =>
   formatDistanceToNow(new Date(iso), { addSuffix: true, locale: ptBR });
 
+const horaCurta = (iso: string): string =>
+  new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
 const rotuloContato = (v: SlaViolation): string => v.contactName ?? v.contactPhone ?? 'Contato sem nome';
 
 /**
@@ -131,6 +134,11 @@ export const SLAEscalationPanel = () => {
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
                     <span className="text-2xs text-muted-foreground">{quando(v.detectedAt)}</span>
+                    {v.notifiedAt ? (
+                      <span className="text-2xs text-muted-foreground">avisado {horaCurta(v.notifiedAt)}</span>
+                    ) : (
+                      <span className="text-2xs text-muted-foreground">aguardando aviso</span>
+                    )}
                     <Badge className={CLASSE_FAIXA[v.escalationPct]}>
                       {SLA_ESCALATION_LABELS[v.escalationPct]} · {v.escalationPct}%
                     </Badge>
