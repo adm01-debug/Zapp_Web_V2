@@ -294,6 +294,13 @@ case "${1:-}" in
         *) cname="$1"; shift ;;
       esac
     done
+    # Libera o banco e as roles ANTES de qualquer coisa: e o que o `docker rm`
+    # real faz. Um contrato que nao espera a saida (l39: `after()` sem await)
+    # deixa o `rm` terminar em segundo plano, e o `exit` abaixo encerraria o
+    # processo antes de liberar o banco -- o contrato seguinte herdava um banco
+    # do shim com estado do anterior. A saida passa a ser sempre 0: o contrato
+    # nunca recebe do `docker rm` o codigo de um `psql` que falhou.
+    shim_rm() {
     if [[ -z "$cname" ]] || ! _has_state "$cname"; then
       # Container unknown to the shim: created with SKIP_DOCKER_SHIM=1, so the
       # real docker owns it and its rm is the cue to release the cluster-wide

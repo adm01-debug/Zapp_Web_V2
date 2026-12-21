@@ -8,7 +8,8 @@
     "scripts/graphify-local.unit.mjs",
     "scripts/db-audit/talkx-kit-usage.test.mjs",
     "scripts/inventario/gerar-repo.unit.mjs",
-    "scripts/ci/promo-tarefas-vendor.unit.mjs"
+    "scripts/ci/promo-tarefas-vendor.unit.mjs",
+    "scripts/ci/db-audit-roles-idempotente.unit.mjs"
   ],
   "motor": [
     "sh",
