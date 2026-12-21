@@ -270,3 +270,31 @@ código. Aquela medição **não vale** e foi refeita com o JWT simulado, acima.
 havia menos mensagens não lidas; com os 2.549 contatos candidatos de hoje a
 versão antiga leva de 16 a 58 segundos por chamada. A tela da inbox estava a
 caminho de ficar inutilizável, não apenas lenta.
+
+## `profiles`: os 151 milhões de varreduras não vêm de defeito (21/12/2026)
+
+`pg_stat_user_tables` mostra **151.821.511** `seq_scan` acumulados em
+`public.profiles` — o maior número da instância. Medido ocioso, com nenhuma
+varredura de diagnóstico rodando:
+
+| | |
+| --- | --- |
+| janela | 14:21:52 → 14:23:24 (92 s) |
+| `seq_scan` | **+13** |
+| `seq_tup_read` | +61 |
+| `idx_scan` | +0 |
+
+**0,14 varredura por segundo.** São 4,7 tuplas por varredura numa tabela de 11
+perfis: `Seq Scan` é o plano certo aqui, e o planner tem razão em escolhê-lo.
+
+**ERRO DECLARADO.** Enquanto a varredura de defeitos rodava, eu atribuí
+**+613.750 varreduras em 14 minutos** (≈730/s) às funções de visibilidade da
+inbox. Aquela medição estava contaminada pelos cinco agentes que eu tinha
+rodando SQL contra produção ao mesmo tempo: sem eles, o mesmo contador sobe
+**cinco mil vezes mais devagar**. A conclusão que tirei dali não se sustenta e
+não foi usada em nenhuma correção.
+
+**NÃO VERIFICADO:** o perfil em horário de trabalho. A média de toda a janela
+dos contadores (~25 dias desde o último start) dá ~70 varreduras por segundo,
+contra 0,14/s neste domingo ocioso — a diferença é carga de atendimento, não
+defeito, mas falta uma amostra em dia útil para afirmar isso com número.
