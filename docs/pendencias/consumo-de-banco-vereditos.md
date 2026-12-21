@@ -298,3 +298,56 @@ não foi usada em nenhuma correção.
 dos contadores (~25 dias desde o último start) dá ~70 varreduras por segundo,
 contra 0,14/s neste domingo ocioso — a diferença é carga de atendimento, não
 defeito, mas falta uma amostra em dia útil para afirmar isso com número.
+
+## Varredura de RLS, triggers, matviews e SECURITY DEFINER: nenhum defeito novo (21/12/2026)
+
+Cinco dimensões citadas na autorização do dono, varridas em produção
+(`tnnnlkbymytvtqngbbqh`, só leitura). Todas se refutaram. Fica registrado para
+não repetir a varredura.
+
+| Dimensão | Medido | Veredito |
+|---|---|---|
+| Views materializadas sem refresh agendado | 0 matviews em `public` | não existe a classe de defeito |
+| Triggers desabilitados (`tgenabled <> 'O'`) | 0 de todos os triggers de `public` | nenhum silenciosamente inativo |
+| Tabelas com `updated_at` sem trigger de touch | 33 tabelas | o código preenche a coluna no upsert — ver abaixo |
+| Estado da RLS | 269 de 269 tabelas de `public` com RLS ligada e ao menos uma policy | nenhuma sem RLS com grant de leitura, nenhuma com RLS ligada e zero policies |
+| `SECURITY DEFINER` escritora aberta a `authenticated` sem guarda | 597 SECURITY DEFINER, 326 escritoras, 132 abertas a `authenticated`, **0 a `anon`** | 14 suspeitas, 14 refutadas |
+
+### Por que as 33 sem trigger de touch não são defeito
+
+Amostra de maior impacto operacional: `agent_presence` (presença do agente
+alimenta War Room, Dashboard, Leaderboard, Team Chat e `useOnlineCapacity`).
+`src/hooks/crm/useAgentPresence.ts:76-80` grava `updated_at` explicitamente no
+upsert, com batimento de 25 s e expiração de 75 s (`STALE_MS`). A coluna não
+depende de trigger. A RLS da tabela está correta: INSERT e UPDATE restritos a
+`user_id = auth.uid()`, SELECT aberta a `authenticated` de propósito (a equipe
+vê quem está on-line).
+
+As 6 linhas, todas `offline` com a mais recente em 08/12, são **ausência de
+uso**, não falha de escrita — bate com `user_sessions` sem atividade desde
+03/12.
+
+### Por que as 14 SECURITY DEFINER se refutaram
+
+- **8 têm guarda** que a primeira regex não reconhecia: as 7 funções
+  `tarefas_*` usam `tarefas_pode_configurar(time_id)` ou
+  `tarefas_pode_aprovar_aviso()`; `request_department_access` usa
+  `current_profile_id()` e devolve `not_authenticated`.
+- **2 são funções de trigger** (`cliente_respondeu_outbox_enfileirar`,
+  `trg_sla_desfecho_resolucao`): o Postgres recusa chamá-las fora de um
+  trigger, então o EXECUTE aberto não é explorável. É ruído, não risco; mexer
+  seria churn.
+- **2 já estão corrigidas** na PR #4329 (`sla_violation_upsert`,
+  `record_sla_resolution_outcome`), essas sim exploráveis porque recebem
+  `p_assigned_to` e `p_resolved_at` do chamador.
+- **2 são abertas de propósito:** `check_sla_violations()` é chamada pelo front
+  em `src/hooks/sla/useSlaViolations.ts:152` (a varredura manual do
+  `SLAEscalationPanel`), então revogar quebraria a tela;
+  `notify_sla_violations()` já colapsa alerta duplicado, logo chamada em laço é
+  idempotente.
+
+**ERRO DECLARADO:** a primeira passada classificou as 7 funções `tarefas_*` e
+`request_department_access` como "sem guarda de autorização". Eram falsos
+positivos da regex, que não cobria os nomes de guarda deste projeto. O corpo das
+funções foi lido antes de qualquer proposta de `REVOKE`; nenhuma migration foi
+escrita com base na leitura errada.
