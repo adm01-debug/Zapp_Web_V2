@@ -227,12 +227,12 @@ export function AdminView() {
     // colaboradores/grupos e o log de envios não tinham tela. A RLS das tabelas
     // `external_*` já libera admin e supervisor (`is_admin_or_supervisor`); a aba
     // fica na visão admin, que é onde mora o cadastro de infraestrutura.
-    ['ecossistema', Network, 'Ecossistema'],
+    ...(isAdmin ? ([['ecossistema', Network, 'Ecossistema']] as const) : []),
     // Limiares de alerta (operação e IA) e preço de modelo: `ops_alert_thresholds` nem
     // era legível pelo app (RLS sem policy), `ai_alert_thresholds` era só leitura e
     // `ai_model_prices` tinha INSERT barrado. As RPCs `limiares_*` liberam leitura para
     // admin e supervisor e escrita só para admin.
-    ['limiares', Gauge, 'Limiares'],
+    ...(isAdmin ? ([['limiares', Gauge, 'Limiares']] as const) : []),
   ];
 
   const navegarNasAbas = (event: KeyboardEvent<HTMLButtonElement>, tab: AdminTab) => {
@@ -559,13 +559,17 @@ export function AdminView() {
         <SectionErrorBoundary key="eventos" sectionName="Eventos">
           <Suspense fallback={<AbaCarregando />}><EventosTab /></Suspense>
         </SectionErrorBoundary>
-      ) : activeTab === 'ecossistema' ? (
+      ) : activeTab === 'ecossistema' && isAdmin ? (
         <SectionErrorBoundary key="ecossistema" sectionName="Ecossistema">
           <Suspense fallback={<AbaCarregando />}><EcossistemaTab /></Suspense>
         </SectionErrorBoundary>
-      ) : activeTab === 'limiares' ? (
+      ) : activeTab === 'limiares' && isAdmin ? (
         <SectionErrorBoundary key="limiares" sectionName="Limiares">
           <Suspense fallback={<AbaCarregando />}><LimiaresTab podeEditar={isAdmin} /></Suspense>
+        </SectionErrorBoundary>
+      ) : activeTab === 'eventos' && isAdmin ? (
+        <SectionErrorBoundary key="eventos" sectionName="Malha de eventos">
+          <EventosTab />
         </SectionErrorBoundary>
       ) : null}
       </div>
