@@ -6,6 +6,7 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import { getCorsHeaders, handleCors, internalErrorResponse, Logger } from "../_shared/validation.ts";
 import { evoFetch, extractMessageId } from "../_shared/evolution-send.ts";
+import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 import { DEFAULT_SCHEDULE_TIMEZONE, deliveryWindowStatus, parseBusinessHours, parseDndHours, type DndSetting } from "../_shared/talkx-window.ts";
 import { pauseReasonForWindow } from "../_shared/talkx-resume-policy.ts";
 import { liveTalkXInstanceId } from "../_shared/talkx-delivery-connection.ts";
@@ -258,6 +259,9 @@ export async function handleTalkxSend(
       if (!testInstanceId) {
         return new Response(JSON.stringify({ error: "Nenhuma instancia WhatsApp ativa na conexao" }), { status: 400, headers });
       }
+      // E20: o envio de teste é rota de instância — o token da conexão vai
+      // junto, senão a GO envia pela instância da credencial global.
+      const testInstanceToken = await resolveInstanceToken(supabase, testInstanceId);
       // X067: limite de envios de teste — 5 por janela de 10 minutos.
       const { data: limitRow } = await supabase
         .from("talkx_settings").select("value").eq("key", "test_send_limit").maybeSingle();
@@ -389,11 +393,15 @@ export async function handleTalkxSend(
                 caption: personalizedText,
                 ...(testFileName ? { fileName: testFileName } : {}),
               },
+            undefined,
+            undefined,
+            undefined,
+            testInstanceToken ?? undefined,
           );
         } else {
           sendRes = await evoFetch(evolutionUrl, evolutionKey, `/message/sendText/${testInstanceId}`, {
             number: cleanPhone, text: personalizedText,
-          });
+          }, undefined, undefined, undefined, testInstanceToken ?? undefined);
         }
         if (!sendRes.ok) {
           const errBody = await sendRes.text().catch(() => '');
