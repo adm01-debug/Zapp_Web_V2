@@ -31,7 +31,11 @@ import {
   type TalkXSuppressionStat,
 } from '@/hooks/integrations/useTalkXSuppression';
 import { fetchAllTalkXPages } from '@/hooks/talkx/paginacao';
-import { useTalkXSuppressionList, type TalkXSuppressionListRow } from '@/hooks/integrations/useTalkXSuppression';
+import {
+  fetchTodaTalkXSuppressionList,
+  useTalkXSuppressionList,
+  type TalkXSuppressionListRow,
+} from '@/hooks/integrations/useTalkXSuppression';
 import { ProtectionGauge } from './suppression/ProtectionGauge';
 import { SuppressionReasonsDialog } from './suppression/SuppressionReasonsDialog';
 import { TalkXSuppressionLedgerDialog } from './suppression/TalkXSuppressionLedgerDialog';
@@ -342,11 +346,6 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
   // E53 — importar/exportar a lista em CSV (o inventário marcava só o "Adicionar"
   // individual; quem chega com planilha de opt-outs não tinha por onde entrar).
   const [showImport, setShowImport] = useState(false);
-  // ZAPP-07: a lista de supressão nao sai mais do sistema. O botão "Exportar lista"
-  // (can_download) levava telefone, nome, e-mail e motivo de todos os suprimidos
-  // para um CSV: exportacao que a ordem "proibido exportar" veda. A importaão
-  // continua.
-
   const [historyPage, setHistoryPage] = useState(1);
   const [historyPageSize, setHistoryPageSize] = useState(ACTIVITY_HISTORY_PAGE_SIZE);
   const [historyType, setHistoryType] = useState<SuppressionActivityEventType | 'all'>('all');
