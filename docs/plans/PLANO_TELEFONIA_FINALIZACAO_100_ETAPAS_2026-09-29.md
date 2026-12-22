@@ -144,8 +144,8 @@
 - [ ] **T70** — Fechamento Fase 6: gates; `08-after.png`. **Aceite:** seção 11.
 
 ## FASE 7 — Gravações (T71–T74) — condicional a D3
-- [x] ~~**T71**~~ — **CANCELADA em 2026-12-21** (Onda 1 da remoção do Bitrix24). Texto original: Se Joaquim confirmar webhook REST do Bitrix24 (`voximplant.statistic.get` acessível): registrar aqui e seguir T72–T73. Senão: **D3=b mantido**, T72–T73 marcados "não se aplica", pular para T74. **Aceite:** decisão datada. → **CONFIRMADO por Joaquim em 29/09: reconciliar com o Bitrix24.** T72–T73 ficam **ativos** e a opção "não se aplica" está descartada.
-- [x] ~~**T72**~~ — **CANCELADA em 2026-12-21**: a Edge `sync-call-records` saiu do código. Texto original: Edge `sync-call-records` (N8N a cada 5 min): casa por `peer_number` + `started_at ±90 s`, preenche `provider_call_id`, `recording_url`, `talk_seconds`, `end_reason`, `recording_status`; nunca cria chamada. **Aceite:** 1 chamada real reconciliada (ids) ou "0 registros".
+- [x] **T71** — **CANCELADA em 2026-12-21** (Onda 1 da remoção do Bitrix24). Texto original: Se Joaquim confirmar webhook REST do Bitrix24 (`voximplant.statistic.get` acessível): registrar aqui e seguir T72–T73. Senão: **D3=b mantido**, T72–T73 marcados "não se aplica", pular para T74. **Aceite:** decisão datada. → **CONFIRMADO por Joaquim em 29/09: reconciliar com o Bitrix24.** T72–T73 ficam **ativos** e a opção "não se aplica" está descartada.
+- [x] **T72** — **CANCELADA em 2026-12-21**: a Edge `sync-call-records` saiu do código. Texto original: Edge `sync-call-records` (N8N a cada 5 min): casa por `peer_number` + `started_at ±90 s`, preenche `provider_call_id`, `recording_url`, `talk_seconds`, `end_reason`, `recording_status`; nunca cria chamada. **Aceite:** 1 chamada real reconciliada (ids) ou "0 registros".
 - [ ] **T73** — Edge `get-call-recording` (JWT → RLS → stream com `Range`, sem expor URL; rate limit). **Aceite:** A → 200; B → 403; sem JWT → 401.
 - [ ] **T74** — Fechamento Fase 7: commit "fase 7 — reconciliação" ou "fase 7 pulada — sem fonte"; `CAPACIDADES.md` atualizado. **Aceite:** seção 11.
 

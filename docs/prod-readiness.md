@@ -998,7 +998,7 @@ Secrets **presentes e não lidos por nenhum arquivo do repo**: `SICOOB_GIFTS_BRI
 ### Bloqueios que dependem do dono
 1. Escanear QR do WhatsApp `PRINCIPAL` (0 checks `connected` em todo o histórico; fix do connect da GO — PR #3045 — já está em produção desde 23:06Z).
 2. Reconectar a conta Gmail (`invalid_grant`; nada sincroniza desde 2026-10-08); decidir se quer push Pub/Sub (`GMAIL_OIDC_*`).
-3. Fornecer `SIP_PASSWORD`, `ELEVENLABS_AGENT_ID` (o `BITRIX_WEBHOOK_URL` saiu de escopo em 2026-12-21) (e decidir `EVOLUTION_VPS_*`, `WHATSAPP_APP_SECRET`).
+3. Fornecer `SIP_PASSWORD`, `ELEVENLABS_AGENT_ID` (e decidir `EVOLUTION_VPS_*`, `WHATSAPP_APP_SECRET`). ~~`BITRIX_WEBHOOK_URL`~~ — saiu de escopo em 2026-12-21 (Onda 1 da remoção do Bitrix24).
 4. Criar no Vault `crm_sync_outbox_url` e `crm_sync_outbox_cron_secret` (474 fechamentos parados desde 2026-10-05).
 5. Crédito/validade DeepSeek+OpenRouter e autorizar 1 chamada de teste; plano/escopo ElevenLabs (TTS 401); plano/cota Resend (429 segue às 23:02Z).
 6. Decidir destino de `sicoob-bridge*` (apagar ou versionar), n8n e Sentry (telas demo), Mapbox e link preview (sem uso); acionar responsáveis dos projetos externos (Catálogo: PGRST002/57014; CRM/Singu: `MULTIPLIX_RPC` 502).
