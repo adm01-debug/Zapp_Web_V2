@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type KeyboardEvent } from 'react';
+import { lazy, Suspense, useState, useEffect, useRef, type KeyboardEvent } from 'react';
 import { motion } from '@/components/ui/motion';
 import { FloatingParticles } from '@/components/dashboard/FloatingParticles';
 import { AuroraBorealis } from '@/components/effects/AuroraBorealis';
@@ -29,9 +29,17 @@ import { CronJobsTab } from './CronJobsTab';
 import { AiKillSwitchTab } from './AiKillSwitchTab';
 import { IdentidadesTab } from './IdentidadesTab';
 import { DepartamentosTab } from './DepartamentosTab';
-import { EventosTab } from './EventosTab';
-import { EcossistemaTab } from './EcossistemaTab';
-import { LimiaresTab } from './LimiaresTab';
+// Abas de operacao carregam sob demanda: so baixam quando o admin abre a aba.
+const EventosTab = lazy(() => import('./operacao/abasOperacao').then(m => ({ default: m.EventosTab })));
+const EcossistemaTab = lazy(() => import('./operacao/abasOperacao').then(m => ({ default: m.EcossistemaTab })));
+const LimiaresTab = lazy(() => import('./operacao/abasOperacao').then(m => ({ default: m.LimiaresTab })));
+
+const AbaCarregando = () => (
+  <div className="flex items-center justify-center py-12 text-muted-foreground" role="status">
+    <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+    <span className="sr-only">Carregando painel</span>
+  </div>
+);
 
 const roleIconMap = { admin: Crown, supervisor: UserCog, agent: User } as const;
 const roleLabelMap = { admin: 'Administrador', supervisor: 'Supervisor', agent: 'Atendente' } as const;
@@ -549,15 +557,15 @@ export function AdminView() {
         </SectionErrorBoundary>
       ) : activeTab === 'eventos' && isAdmin ? (
         <SectionErrorBoundary key="eventos" sectionName="Eventos">
-          <EventosTab />
+          <Suspense fallback={<AbaCarregando />}><EventosTab /></Suspense>
         </SectionErrorBoundary>
       ) : activeTab === 'ecossistema' ? (
         <SectionErrorBoundary key="ecossistema" sectionName="Ecossistema">
-          <EcossistemaTab />
+          <Suspense fallback={<AbaCarregando />}><EcossistemaTab /></Suspense>
         </SectionErrorBoundary>
       ) : activeTab === 'limiares' ? (
         <SectionErrorBoundary key="limiares" sectionName="Limiares">
-          <LimiaresTab podeEditar={isAdmin} />
+          <Suspense fallback={<AbaCarregando />}><LimiaresTab podeEditar={isAdmin} /></Suspense>
         </SectionErrorBoundary>
       ) : null}
       </div>
