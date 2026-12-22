@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b5539f14a371df7b31214e98cda10fa1ec833626",
+  "commit": "77b284c8d485b75498ea9e0a97c30a22b972a14a",
   "branch": "main",
-  "data_commit": "2026-12-22T15:39:13Z",
+  "data_commit": "2026-12-22T17:39:37Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "77b284c8",
+    "data": "2026-12-22",
+    "assunto": "fix(ia-084): busca na base de conhecimento com termos unidos por OR (#4457)"
+   },
    {
     "sha": "b5539f14",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "a9ca8cba",
     "data": "2026-12-21",
     "assunto": "docs(pendências): separa as 9 edges órfãs entre lacuna de tela e infraestrutura (#4304)"
-   },
-   {
-    "sha": "4b689ac8",
-    "data": "2026-12-21",
-    "assunto": "docs(pendências): mede o FILA-PER em produção e aponta qual das 3 PRs entrega a feature (#4303)"
    }
   ],
-  "arquivos_mudados_7d": 634,
+  "arquivos_mudados_7d": 636,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 284
+    "mudancas": 286
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "ESTADO.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15570,
-  "arquivos_codigo": 5708,
-  "linhas_codigo": 1050467,
+  "arquivos_total": 15572,
+  "arquivos_codigo": 5710,
+  "linhas_codigo": 1050568,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 278,
   "migrations": 1300,
   "cron_jobs": 56,
-  "testes": 3148,
+  "testes": 3149,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4038
@@ -843,8 +843,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 508,
-   "linhas": 152691
+   "arquivos": 510,
+   "linhas": 152792
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b5539f14a371df7b31214e98cda10fa1ec833626",
+  "sha": "77b284c8d485b75498ea9e0a97c30a22b972a14a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-22 16:14 UTC",
-  "files_total": 15434,
-  "code_files": 8890,
-  "code_lines": 1359399
+  "generated_at": "2026-12-22 17:54 UTC",
+  "files_total": 15436,
+  "code_files": 8892,
+  "code_lines": 1359500
  },
  "version": "1.3.2",
- "facts_hash": "58c8ef6c1fb99133",
+ "facts_hash": "f1c263d0d2749842",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -370,7 +370,7 @@
   "languages": {
    ".sql": 3209,
    ".tsx": 2738,
-   ".ts": 2301,
+   ".ts": 2303,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -95074,8 +95074,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 508,
-   "lines": 152691,
+   "files": 510,
+   "lines": 152792,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -95317,14 +95317,14 @@
     "supabase/functions/_shared/instance-pause-actions.ts",
     "supabase/functions/_shared/instance_pause.test.ts",
     "supabase/functions/_shared/instance_pause.ts",
+    "supabase/functions/_shared/kb-search.test.ts",
+    "supabase/functions/_shared/kb-search.ts",
     "supabase/functions/_shared/media-egress.ts",
     "supabase/functions/_shared/multiplix-content.ts",
     "supabase/functions/_shared/multiplix-eligibility.ts",
     "supabase/functions/_shared/notification-events.ts",
     "supabase/functions/_shared/observability.test.ts",
-    "supabase/functions/_shared/observability.ts",
-    "supabase/functions/_shared/pode-fechar.ts",
-    "supabase/functions/_shared/postgrest-filters.ts"
+    "supabase/functions/_shared/observability.ts"
    ]
   },
   {
@@ -123980,6 +123980,10 @@
     "text": "* Status HTTP do provedor que significa limite de envio. */"
    },
    {
+    "file": "supabase/functions/_shared/kb-search.ts",
+    "text": "as palavras com AND: \"Oi, qual o prazo de entrega para São Paulo?\" exigia"
+   },
+   {
     "file": "supabase/functions/_shared/media-egress.ts",
     "text": "completas, mesma regra do item 2) e `MEDIA_EGRESS_ALLOWED_HOSTS`"
    },
@@ -124794,10 +124798,6 @@
    {
     "file": "supabase/functions/automation-suggest-reply/index.ts",
     "text": "* Valida a saída crua do modelo SEM coagir nada (mesma regra do"
-   },
-   {
-    "file": "supabase/functions/chatbot-l1/index.ts",
-    "text": "que liga as palavras com AND — \"Oi, qual o prazo de entrega para São Paulo?\""
    },
    {
     "file": "supabase/functions/chatbot-l1/index.ts",
@@ -141716,6 +141716,16 @@
     "value": "'limite de envio (429 do provedor)'"
    },
    {
+    "file": "supabase/functions/_shared/kb-search.ts",
+    "name": "KB_MIN_TERM_LENGTH",
+    "value": "3"
+   },
+   {
+    "file": "supabase/functions/_shared/kb-search.ts",
+    "name": "KB_MAX_TERMS",
+    "value": "12"
+   },
+   {
     "file": "supabase/functions/_shared/media-egress.ts",
     "name": "DEFAULT_MEDIA_DOWNLOAD_MAX_BYTES",
     "value": "64"
@@ -142139,16 +142149,6 @@
     "file": "supabase/functions/automation-suggest-reply/index.ts",
     "name": "ARTIGO_TRECHO_CHARS",
     "value": "300"
-   },
-   {
-    "file": "supabase/functions/chatbot-l1/index.ts",
-    "name": "KB_MIN_TERM_LENGTH",
-    "value": "3"
-   },
-   {
-    "file": "supabase/functions/chatbot-l1/index.ts",
-    "name": "KB_MAX_TERMS",
-    "value": "12"
    },
    {
     "file": "supabase/functions/classify-audio-meme/index.ts",
@@ -250668,6 +250668,26 @@
    {
     "file": "supabase/functions/_shared/instance_pause.test.ts",
     "name": "C121: instância vazia não consulta nada"
+   },
+   {
+    "file": "supabase/functions/_shared/kb-search.test.ts",
+    "name": "IA-084: saudação e palavras de função saem, o resto vira OR"
+   },
+   {
+    "file": "supabase/functions/_shared/kb-search.test.ts",
+    "name": "IA-084: pontuação, aspas, hífen solto e operador do usuário não vazam para o websearch"
+   },
+   {
+    "file": "supabase/functions/_shared/kb-search.test.ts",
+    "name": "IA-084: SKU com separador interno vai como frase, não fragmentado em OR"
+   },
+   {
+    "file": "supabase/functions/_shared/kb-search.test.ts",
+    "name": "IA-084: sigla é preservada como termo"
+   },
+   {
+    "file": "supabase/functions/_shared/kb-search.test.ts",
+    "name": "IA-084: sem repetição e no máximo 12 termos"
    },
    {
     "file": "supabase/functions/_shared/observability.test.ts",
@@ -458962,6 +458982,42 @@
    "doc": "C121 — consulta de pausa de instância compartilhada pelos caminhos de envio. `is_instance_paused` (SECURITY DEFINER) aceita staff ou service_role; todos os chamadores aqui usam o cliente de serviço. Falha de leitura NÃO bloqueia o envio (fail-open): a pausa é proteção operacional, não pré-requisito …",
    "uses_service_role": true
   },
+  "supabase/functions/_shared/kb-search.test.ts": {
+   "path": "supabase/functions/_shared/kb-search.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "doc": "IA-084 — consulta da base de conhecimento compartilhada pelas três funções.",
+   "tests": [
+    "IA-084: saudação e palavras de função saem, o resto vira OR",
+    "IA-084: pontuação, aspas, hífen solto e operador do usuário não vazam para o websearch",
+    "IA-084: SKU com separador interno vai como frase, não fragmentado em OR",
+    "IA-084: sigla é preservada como termo",
+    "IA-084: sem repetição e no máximo 12 termos"
+   ]
+  },
+  "supabase/functions/_shared/kb-search.ts": {
+   "path": "supabase/functions/_shared/kb-search.ts",
+   "lines": 59,
+   "exports": [
+    "const KB_STOPWORDS",
+    "const KB_MIN_TERM_LENGTH",
+    "const KB_MAX_TERMS",
+    "function buildKbSearchQuery"
+   ],
+   "params": [
+    {
+     "name": "KB_MIN_TERM_LENGTH",
+     "value": "3"
+    },
+    {
+     "name": "KB_MAX_TERMS",
+     "value": "12"
+    }
+   ],
+   "rule_comments": [
+    "as palavras com AND: \"Oi, qual o prazo de entrega para São Paulo?\" exigia"
+   ]
+  },
   "supabase/functions/_shared/media-egress.ts": {
    "path": "supabase/functions/_shared/media-egress.ts",
    "lines": 258,
@@ -465311,7 +465367,7 @@
   },
   "supabase/functions/ai-suggest-reply/index.test.ts": {
    "path": "supabase/functions/ai-suggest-reply/index.test.ts",
-   "lines": 673,
+   "lines": 679,
    "is_test": true,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -465357,7 +465413,7 @@
   },
   "supabase/functions/ai-suggest-reply/index.ts": {
    "path": "supabase/functions/ai-suggest-reply/index.ts",
-   "lines": 295,
+   "lines": 305,
    "exports": [
     "interface AiSuggestReplyDeps",
     "function handleAiSuggestReply"
@@ -466428,7 +466484,7 @@
   },
   "supabase/functions/automation-suggest-reply/index.ts": {
    "path": "supabase/functions/automation-suggest-reply/index.ts",
-   "lines": 349,
+   "lines": 358,
    "exports": [
     "interface AutomationSuggestReplyDeps",
     "interface AuthedClientLike",
@@ -466669,9 +466725,8 @@
   },
   "supabase/functions/chatbot-l1/index.ts": {
    "path": "supabase/functions/chatbot-l1/index.ts",
-   "lines": 432,
+   "lines": 404,
    "exports": [
-    "function buildKbSearchQuery",
     "function handleChatbotL1Request"
    ],
    "tables": [
@@ -466736,16 +466791,6 @@
    "errors": [
     "AI error: ${response.status}"
    ],
-   "params": [
-    {
-     "name": "KB_MIN_TERM_LENGTH",
-     "value": "3"
-    },
-    {
-     "name": "KB_MAX_TERMS",
-     "value": "12"
-    }
-   ],
    "status_values": [
     {
      "field": "role",
@@ -466754,7 +466799,6 @@
     }
    ],
    "rule_comments": [
-    "que liga as palavras com AND — \"Oi, qual o prazo de entrega para São Paulo?\"",
     "limite força a transferência."
    ],
    "pagination": [
@@ -489868,10 +489912,26 @@
   }
  },
  "git": {
-  "sha": "b5539f14a371df7b31214e98cda10fa1ec833626",
+  "sha": "77b284c8d485b75498ea9e0a97c30a22b972a14a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "77b284c8",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(ia-084): busca na base de conhecimento com termos unidos por OR (#4457)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/kb-search.test.ts",
+     "supabase/functions/_shared/kb-search.ts",
+     "supabase/functions/ai-suggest-reply/index.test.ts",
+     "supabase/functions/ai-suggest-reply/index.ts",
+     "supabase/functions/automation-suggest-reply/index.test.ts",
+     "supabase/functions/automation-suggest-reply/index.ts",
+     "supabase/functions/chatbot-l1/index.ts"
+    ]
+   },
    {
     "sha": "b5539f14",
     "date": "2026-12-22",
@@ -490241,135 +490301,12 @@
      "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx",
      "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx"
     ]
-   },
-   {
-    "sha": "eee680db",
-    "date": "2026-12-21",
-    "author": "github-actions[bot]",
-    "subject": "chore(contexto): main recebe o snapshot gerado (automatico) (#4265)",
-    "files": [
-     "docs/contexto/00-INDEX.md",
-     "docs/contexto/codigo/GRAPH_REPORT.md",
-     "docs/contexto/codigo/INDEX.md",
-     "docs/contexto/codigo/banco.json",
-     "docs/contexto/codigo/baseline.json",
-     "docs/contexto/codigo/componentes.json",
-     "docs/contexto/codigo/convencoes.json",
-     "docs/contexto/codigo/edge-functions.json",
-     "docs/contexto/codigo/ferramentas.json",
-     "docs/contexto/codigo/grafo-arestas.json",
-     "docs/contexto/codigo/grafo-graphify.json",
-     "docs/contexto/codigo/grafo.json",
-     "docs/contexto/codigo/hooks.json",
-     "docs/contexto/codigo/logica.json",
-     "docs/contexto/codigo/manifest.json",
-     "docs/contexto/codigo/modulos.json",
-     "docs/contexto/codigo/rotas.json",
-     "docs/contexto/codigo/scripts.json",
-     "docs/contexto/codigo/testes.json",
-     "docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md",
-     "docs/contexto/regras/10-ACESSO-E-SEGURANCA.md",
-     "docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md",
-     "docs/contexto/regras/context.json",
-     "docs/contexto/regras/manifest.json",
-     "docs/contexto/supabase/CHANGELOG.md",
-     "docs/contexto/supabase/README.md",
-     "docs/contexto/supabase/functions.md",
-     "docs/contexto/supabase/functions/public/admin_cron_jobs_permitidos__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/admin_list_cron_jobs__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/assume_conversation__0d066d155db16327.sql",
-     "docs/contexto/supabase/functions/public/claim_outbound_message__f95353c7fcd08fb9.sql",
-     "docs/contexto/supabase/functions/public/dashboard_contact_counts__1e72ad257c21dcd1.sql",
-     "docs/contexto/supabase/functions/public/dashboard_sentiment_alerts__4bb9774f03037199.sql",
-     "docs/contexto/supabase/functions/public/delete_contact__98f55a4e52bb4394.sql",
-     "docs/contexto/supabase/functions/public/delete_contacts__13b507fe7f9071ae.sql",
-     "docs/contexto/supabase/functions/public/enforce_contacts_consent_status_guard__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/enqueue_copilot_tick_on_contact_message__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/fail_crm_sync_outbox__e5e1aa018081ea18.sql",
-     "docs/contexto/supabase/functions/public/get_crm_sync_health__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/get_department_whatsapp_api_key__a222c35cc3f52728.sql",
-     "docs/contexto/supabase/functions/public/get_department_whatsapp_config__a222c35cc3f52728.sql",
-     "docs/contexto/supabase/functions/public/get_department_whatsapp_credentials__a222c35cc3f52728.sql",
-     "docs/contexto/supabase/functions/public/get_department_whatsapp_mode__a222c35cc3f52728.sql",
-     "docs/contexto/supabase/functions/public/guard_message_delivery_internal_fields__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/guard_message_immutable_columns__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/guard_talkx_template_update__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/handle_inbound_message_reopen__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/mark_outbound_post_started__ab56896f5eae5131.sql",
-     "docs/contexto/supabase/functions/public/messages_sla_first_response_trigger__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/prevent_profile_privilege_escalation__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/record_talkx_recipient_sent__f3a82a923c929abf.sql",
-     "docs/contexto/supabase/functions/public/return_conversation_to_queue__2d72c0b7ef904ea2.sql",
-     "docs/contexto/supabase/functions/public/save_talkx_campaign_draft__a6d866757f652d78.sql",
-     "docs/contexto/supabase/functions/public/save_talkx_template__d5e6bcee4db868a3.sql",
-     "docs/contexto/supabase/functions/public/search_contacts__dda050ca61ba4029.sql",
-     "docs/contexto/supabase/functions/public/set_department_whatsapp_config__d20905a3387650d3.sql",
-     "docs/contexto/supabase/functions/public/snapshot_talkx_campaign_audience__f243688c7e10e3c3.sql",
-     "docs/contexto/supabase/functions/public/talkx_audience_query__892ec92577faf7f5.sql",
-     "docs/contexto/supabase/functions/public/talkx_campaign_heatmap__bb5b5d5e016ff1cd.sql",
-     "docs/contexto/supabase/functions/public/talkx_monitor_panel__032f4b11625e13c0.sql",
-     "docs/contexto/supabase/functions/public/talkx_overview_stats__01537e88a2ba73c2.sql",
-     "docs/contexto/supabase/functions/public/transfer_conversation__4408a28933c6fb80.sql",
-     "docs/contexto/supabase/functions/public/transfer_team_conversation_department__ed35376b6906b8c1.sql",
-     "docs/contexto/supabase/functions/public/trigger_ai_jobs_tick__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/trigger_crm_sync_outbox__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/trigger_due_scheduled_report_configs__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/update_talkx_template_with_snapshot__78d5fbd65f28bce4.sql",
-     "docs/contexto/supabase/grants.md",
-     "docs/contexto/supabase/indexes.md",
-     "docs/contexto/supabase/lints.md",
-     "docs/contexto/supabase/manifest.json",
-     "docs/contexto/supabase/migrations.md",
-     "docs/contexto/supabase/policies.md",
-     "docs/contexto/supabase/realtime.md",
-     "docs/contexto/supabase/relationships.md",
-     "docs/contexto/supabase/sequences.md",
-     "docs/contexto/supabase/snapshot.json",
-     "docs/contexto/supabase/stats.json",
-     "docs/contexto/supabase/stats.md",
-     "docs/contexto/supabase/tables.md",
-     "docs/contexto/supabase/tables/public/automations.md",
-     "docs/contexto/supabase/tables/public/chatbot_executions.md",
-     "docs/contexto/supabase/tables/public/contact_notes.md",
-     "docs/contexto/supabase/tables/public/contacts.md",
-     "docs/contexto/supabase/tables/public/conversation_closures.md",
-     "docs/contexto/supabase/tables/public/conversation_sla.md",
-     "docs/contexto/supabase/tables/public/copilot_help_requests.md",
-     "docs/contexto/supabase/tables/public/copilot_insights.md",
-     "docs/contexto/supabase/tables/public/copilot_objection_catalog.md",
-     "docs/contexto/supabase/tables/public/copilot_outcomes.md",
-     "docs/contexto/supabase/tables/public/copilot_sessions.md",
-     "docs/contexto/supabase/tables/public/crisis_room_alerts.md",
-     "docs/contexto/supabase/tables/public/crm_sync_outbox.md",
-     "docs/contexto/supabase/tables/public/department_audit_logs.md",
-     "docs/contexto/supabase/tables/public/departments.md",
-     "docs/contexto/supabase/tables/public/entity_versions.md",
-     "docs/contexto/supabase/tables/public/goals_configurations.md",
-     "docs/contexto/supabase/tables/public/knowledge_base_articles.md",
-     "docs/contexto/supabase/tables/public/messages.md",
-     "docs/contexto/supabase/tables/public/playbooks.md",
-     "docs/contexto/supabase/tables/public/profiles.md",
-     "docs/contexto/supabase/tables/public/queues.md",
-     "docs/contexto/supabase/tables/public/scheduled_report_configs.md",
-     "docs/contexto/supabase/tables/public/sicoob_contact_mapping.md",
-     "docs/contexto/supabase/tables/public/talkx_campaigns.md",
-     "docs/contexto/supabase/tables/public/talkx_contact_attributes.md",
-     "docs/contexto/supabase/tables/public/talkx_segments.md",
-     "docs/contexto/supabase/tables/public/talkx_templates.md",
-     "docs/contexto/supabase/tables/public/talkx_test_sends.md",
-     "docs/contexto/supabase/tables/public/team_conversations.md",
-     "docs/contexto/supabase/tables/public/team_messages.md",
-     "docs/contexto/supabase/tables/public/whatsapp_connections.md",
-     "docs/contexto/supabase/triggers.md",
-     "docs/contexto/supabase/vault.md",
-     "docs/contexto/supabase/views.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    4
+    5
    ],
    [
     "docs/pendencias/edges-orfas-sem-tela.md",
@@ -490388,64 +490325,64 @@
     2
    ],
    [
-    "docs/contexto/codigo/GRAPH_REPORT.md",
+    "supabase/functions/ai-transcribe-audio/index.ts",
     2
    ],
    [
-    "docs/contexto/codigo/INDEX.md",
-    2
+    "supabase/functions/_shared/kb-search.test.ts",
+    1
    ],
    [
-    "docs/contexto/codigo/banco.json",
-    2
+    "supabase/functions/_shared/kb-search.ts",
+    1
    ],
    [
-    "docs/contexto/codigo/baseline.json",
-    2
+    "supabase/functions/ai-suggest-reply/index.test.ts",
+    1
    ],
    [
-    "docs/contexto/codigo/componentes.json",
-    2
+    "supabase/functions/ai-suggest-reply/index.ts",
+    1
    ],
    [
-    "docs/contexto/codigo/convencoes.json",
-    2
+    "supabase/functions/automation-suggest-reply/index.test.ts",
+    1
    ],
    [
-    "docs/contexto/codigo/edge-functions.json",
-    2
+    "supabase/functions/automation-suggest-reply/index.ts",
+    1
    ],
    [
-    "docs/contexto/codigo/ferramentas.json",
-    2
+    "supabase/functions/chatbot-l1/index.ts",
+    1
    ],
    [
-    "docs/contexto/codigo/grafo-arestas.json",
-    2
+    "docs/talkx/CONVERSOES.md",
+    1
    ],
    [
-    "docs/contexto/codigo/grafo-graphify.json",
-    2
+    "docs/talkx/v4/README.md",
+    1
    ],
    [
-    "docs/contexto/codigo/grafo.json",
-    2
+    "docs/talkx/v4/STATUS.md",
+    1
    ],
    [
-    "docs/contexto/codigo/hooks.json",
-    2
+    "docs/talkx/v4/etapas-canceladas.json",
+    1
    ],
    [
-    "docs/contexto/codigo/logica.json",
-    2
+    "scripts/talkx/v4-status.mjs",
+    1
    ],
    [
-    "docs/contexto/codigo/manifest.json",
-    2
+    "scripts/talkx/v4-status.unit.mjs",
+    1
    ],
    [
-    "docs/contexto/codigo/modulos.json",
-    2
+    ".claude/commands/merge-prs.md",
+    1
    ]
   ]
  }

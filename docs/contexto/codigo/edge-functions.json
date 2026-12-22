@@ -205,6 +205,8 @@
   "supabase/functions/_shared/instance-pause-actions.ts",
   "supabase/functions/_shared/instance_pause.test.ts",
   "supabase/functions/_shared/instance_pause.ts",
+  "supabase/functions/_shared/kb-search.test.ts",
+  "supabase/functions/_shared/kb-search.ts",
   "supabase/functions/_shared/media-egress.ts",
   "supabase/functions/_shared/messaging/__tests__/eligibility.test.ts",
   "supabase/functions/_shared/messaging/__tests__/index.test.ts",
@@ -793,7 +795,7 @@
    "nome": "ai-suggest-reply",
    "entrada": "supabase/functions/ai-suggest-reply/index.ts",
    "arquivos": 1,
-   "linhas": 295,
+   "linhas": 305,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -815,6 +817,7 @@
     "ai-response-contracts.ts",
     "ai-usage.ts",
     "ai-verificador-promessas.ts",
+    "kb-search.ts",
     "schemas.ts",
     "validation.ts"
    ],
@@ -1038,7 +1041,7 @@
    "nome": "automation-suggest-reply",
    "entrada": "supabase/functions/automation-suggest-reply/index.ts",
    "arquivos": 1,
-   "linhas": 349,
+   "linhas": 358,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1056,6 +1059,7 @@
     "ai-guards.ts",
     "ai-json.ts",
     "ai-usage.ts",
+    "kb-search.ts",
     "validation.ts"
    ],
    "chamada_pelo_front": [
@@ -1111,7 +1115,7 @@
    "nome": "chatbot-l1",
    "entrada": "supabase/functions/chatbot-l1/index.ts",
    "arquivos": 1,
-   "linhas": 432,
+   "linhas": 404,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1138,6 +1142,7 @@
     "ai-response-contracts.ts",
     "ai-usage.ts",
     "ai-vocabulary.ts",
+    "kb-search.ts",
     "schemas.ts",
     "validation.ts"
    ],

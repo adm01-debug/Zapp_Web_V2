@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3148,
+ "total": 3149,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2840
+  "unit": 2841
  },
  "onde_ficam": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 232
+   "arquivos": 233
   },
   {
    "padrao": "tests/",
@@ -26254,6 +26254,15 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/_shared/kb-search.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "supabase/functions/_shared/kb-search.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/_shared/messaging/__tests__/eligibility.test.ts",
    "tipo": "unit",
    "linhas": 200,
@@ -26636,7 +26645,7 @@
   {
    "arquivo": "supabase/functions/ai-suggest-reply/index.test.ts",
    "tipo": "unit",
-   "linhas": 673,
+   "linhas": 679,
    "testa": [
     "supabase/functions/_shared/ai-generate.ts",
     "supabase/functions/ai-suggest-reply/index.ts"
@@ -30476,6 +30485,7 @@
   "supabase/functions/_shared/hmac-validation.ts": 3,
   "supabase/functions/_shared/instance-pause-actions.ts": 1,
   "supabase/functions/_shared/instance_pause.ts": 1,
+  "supabase/functions/_shared/kb-search.ts": 1,
   "supabase/functions/_shared/media-egress.ts": 3,
   "supabase/functions/_shared/messaging/eligibility.ts": 1,
   "supabase/functions/_shared/messaging/errors.ts": 3,
