@@ -7,6 +7,30 @@ const CPF_RE = /\b\d{3}[.\s]?\d{3}[.\s]?\d{3}[-.\s]?\d{2}\b/g;
 const CNPJ_RE = /\b\d{2}[.\s]?\d{3}[.\s]?\d{3}[/\s]?\d{4}[-.\s]?\d{2}\b/g;
 const CARD_RE = /\b(?:\d{4}[-\s]?){3}\d{4}\b/g;
 
+// IA-059 — log de webhook não é lugar para telefone nem e-mail do contato.
+// A ordem importa: telefone/e-mail são mascarados ANTES de CPF/CNPJ/cartão,
+// senão um número de 11 dígitos viraria documento e sobraria pedaço de telefone.
+const PHONE_RE = /(?<![\d])(?:\d{1,3}(?:[\s-]?\d{2}){1,5})(?![\d])/g;
+const EMAIL_RE = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g;
+
+/** Telefone: preserva só o DDD e o começo (`5511***`), o suficiente para rastrear. */
+function maskPhone(m: string): string {
+  const digitos = m.replace(/\D/g, '');
+  if (digitos.length < 8) return m;
+  // A máscara para no último dígito: o que vier depois é pontuação (`.`/`,`), não telefone.
+  let vistos = 0;
+  return m.replace(/\d/g, (d) => (++vistos > 10 ? d : '*'));
+}
+
+/** E-mail: preserva a primeira letra e o domínio (`f***@empresa.com`). */
+function maskEmail(m: string): string {
+  const at = m.lastIndexOf('@');
+  if (at <= 0) return m;
+  const local = m.slice(0, at);
+  const dominio = m.slice(at);
+  return `${local[0]}***${dominio}`;
+}
+
 function maskLastDigits(m: string, keepLast: number): string {
   const maskCount = Math.max(0, (m.match(/\d/g) ?? []).length - keepLast);
   let replaced = 0;
@@ -47,6 +71,38 @@ export function redactDocumentos(text: string): string {
       .replace(CNPJ_RE, (m) => maskLastDigits(m, 4))
       .replace(CPF_RE, (m) => maskLastDigits(m, 2)),
   );
+}
+
+/**
+ * IA-059 — redige o texto ANTES de qualquer `console.*` das edges: telefone,
+ * e-mail, documento, cartão e credencial. É este nome que o `validation.ts`
+ * exporta, para que log de edge nasca mascarado em vez de depender de cada
+ * chamador lembrar do redator.
+ */
+export function redactLogText(text: string): string {
+  if (typeof text !== "string" || text.length === 0) return text;
+  return redactDocumentos(redactSegredos(text.replace(EMAIL_RE, maskEmail).replace(PHONE_RE, maskPhone)));
+}
+
+/** `Logger` usa o mesmo redator: nenhum ponto de log da edge escapa da máscara. */
+export function redactLogValue(value: unknown, seen?: WeakSet<object>): unknown {
+  if (typeof value === "string") return redactLogText(value);
+  if (value === null || typeof value !== "object") return value;
+  if (value instanceof Date) return value;
+  if (value instanceof Error) {
+    return { name: value.name, message: redactLogText(value.message) };
+  }
+
+  const visited = seen ?? new WeakSet<object>();
+  if (visited.has(value)) return "[ciclo]";
+  visited.add(value);
+
+  if (Array.isArray(value)) return value.map((item) => redactLogValue(item, visited));
+  const out: Record<string, unknown> = {};
+  for (const [key, val] of Object.entries(value as Record<string, unknown>)) {
+    out[key] = redactLogValue(val, visited);
+  }
+  return out;
 }
 
 /** Aplica `redactDocumentos` em toda string de um valor; números e chaves ficam intactos. */

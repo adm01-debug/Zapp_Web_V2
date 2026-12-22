@@ -1,6 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
-import { getCorsHeaders, handleCors, enforceRateLimit, getClientIP, internalErrorResponse } from "../_shared/validation.ts";
+import { getCorsHeaders, handleCors, enforceRateLimit, getClientIP, internalErrorResponse, redactLogText } from "../_shared/validation.ts";
 import {
   isRecord, normalizeEventName, toEventRecords,
   handleReactionEvent,
@@ -318,7 +318,7 @@ export async function handleEvolutionWebhook(req: Request, _injected?: Evolution
       const groupData = isRecord(data) ? data : {};
       const groupJid = groupData.id as string;
       const subject = groupData.subject as string;
-      if (groupJid && subject) console.warn(`Group update: ${groupJid.substring(0, 6)}... — ${subject.substring(0, 30)}`);
+      if (groupJid && subject) console.warn(`Group update: ${groupJid.substring(0, 6)}... — ${redactLogText(subject.substring(0, 30))}`);
     }
 
     if (event === 'group.participants.update' || event === 'group-participants.update') {
