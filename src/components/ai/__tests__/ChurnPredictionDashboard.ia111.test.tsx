@@ -111,7 +111,7 @@ describe('ChurnPredictionDashboard — lê a última mensagem pela RPC (IA-111)'
   });
 
   it('falha na leitura de mensagens não inventa inatividade pelo cadastro', async () => {
-    vi.mocked(supabase.rpc).mockResolvedValue({ data: null, error: { message: 'permission denied' } } as never);
+    (supabase.rpc as unknown as { mockResolvedValue: (v: unknown) => void }).mockResolvedValue({ data: null, error: { message: 'permission denied' } } as never);
 
     render(<ChurnPredictionDashboard />);
         await screen.findByText(/sem interação registrada/);
