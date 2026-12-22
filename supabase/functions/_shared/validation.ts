@@ -21,7 +21,11 @@ import {
   type NetworkPolicyDecision,
   type NetworkPolicyRpcClient,
 } from './request-policy.ts';
-import { redactDocumentosValue } from './redact-pii.ts';
+import { redactLogValue } from './redact-pii.ts';
+
+// IA-059 — reexportado para que TODA edge tenha um caminho de log mascarado sem
+// depender do `Logger` (as que usam `console.*` direto e as mensagens soltas).
+export { redactLogText } from './redact-pii.ts';
 import {
   recordRateLimitDenial,
   scheduleRateLimitDenial,
@@ -86,7 +90,7 @@ export class Logger {
       ...ctx,
       ...this.bound,
     };
-    const serialized = JSON.stringify(redactDocumentosValue(entry));
+    const serialized = JSON.stringify(redactLogValue(entry));
     if (level === 'error') console.error(serialized);
     else if (level === 'warn') console.warn(serialized);
     else console.log(serialized);
