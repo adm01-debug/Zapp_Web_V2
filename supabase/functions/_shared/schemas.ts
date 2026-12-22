@@ -167,9 +167,17 @@ export const AiConversationAnalysisSchema = withConversationBudget(z.object({
   /** Recorte pedido pelo usuário na UI (PeriodFilterSelector) — antes era
    *  descartado e o modelo analisava sem saber a janela de tempo. */
   periodDays: z.number().int().min(1).max(365).optional(),
+  /** IA-062 — QUAL recorte o usuário escolheu no seletor. Fechava a lacuna dos
+   *  atalhos que não são uma janela em dias ("Qualquer data", "Última
+   *  interação", "Personalizado"), que antes só existiam no que estava
+   *  carregado na tela. Ausente → `days` (compatibilidade com cliente antigo). */
+  periodMode: z.enum(['days', 'all', 'last_interaction', 'custom']).optional(),
   /** IA-062: início do recorte calculado pelo cliente (meia-noite local), para o
    *  servidor cortar no mesmo instante que a tela. Ausente → agora - periodDays. */
   periodStart: z.string().datetime({ offset: true }).optional(),
+  /** IA-062: fim do recorte (só faz sentido em `custom`). Ausente → sem limite
+   *  superior, como a tela que mostra "dd/mm/aa — agora". */
+  periodEnd: z.string().datetime({ offset: true }).optional(),
   /** IA-048: identidade da requisição, ecoada no envelope para o cliente
    *  descartar resposta superada. Opcional (compatibilidade com cliente antigo). */
   requestId: z.string().uuid("requestId must be a valid UUID").optional(),
@@ -181,7 +189,11 @@ export const AiConversationAnalysisSchema = withConversationBudget(z.object({
   contextVersion: z.string().max(200).optional(),
   periodKey: z.string().max(200).optional(),
 }).superRefine((p, ctx) => {
-  const serverPeriod = Boolean(p.contactId) && typeof p.periodDays === 'number';
+  // IA-062: qualquer recorte declarado dispensa o corpo de `messages` — quem lê
+  // o histórico é o servidor (RLS do usuário). "Todos"/"última interação"/
+  // "personalizado" não têm `periodDays`, então o modo também conta.
+  const serverPeriod = Boolean(p.contactId)
+    && (typeof p.periodDays === 'number' || typeof p.periodMode === 'string');
   if (!serverPeriod && (p.messages?.length ?? 0) < 5) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
