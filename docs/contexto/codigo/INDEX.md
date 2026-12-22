@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b33208fa403ef3fc49393ed80f2d7cc677280c50` (2026-12-22T09:20:24Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3348814a4365a2f80b38861b234b1a8ca328fbe7` (2026-12-22T10:02:58Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -443,13 +443,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 105071 nós · 180115 arestas · 9228 comunidades · grafo do commit `b33208fa`
+- 105071 nós · 180115 arestas · 9228 comunidades · grafo do commit `3348814a`
 - comunidades maiores: Communities (9461 total, 3741 thin omitted) (5696), TalkXSuppression.tsx (1458), cn (1033), vitest (1026), framer-motion (993), client.ts (942), react (911), ref_node_fs (756), @tanstack/react-query (647), DashboardView.tsx (632), ExternalProductManagement.tsx (556), validation.ts (526)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (26)
+- supabase/deployment-manifest.json (25)
 - docs/DB-INVENTORY.md (20)
 - ESTADO.md (19)
 - scripts/automation.config.json (18)
@@ -588,6 +588,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `3348814a` docs(bitrix): tira citações do Bitrix24 que a Onda 1 deixa falsas (#4346)
 - 2026-12-22 `b33208fa` chore(db): alinha manifesto, catalogo e inventario com a migration do pedido formalizado no Talk X (#4438)
 - 2026-12-22 `af0ce6f8` docs(bitrix): marca como cancelados os itens de docs que dependiam do Bitrix24 (Onda 1) (#4315)
 - 2026-12-22 `68a73e0b` chore: regera grafo do Graphify com a main atual (#4350)
@@ -602,7 +603,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `ddf0e2c3` perf(sla): check_sla_violations percorre 4.246 linhas para 873 contatos (#4314)
 - 2026-12-21 `39f3762b` perf(inbox): computar o contexto de visibilidade uma vez, nao 2.543 vezes por chamada (#4311)
 - 2026-12-21 `bf85a591` docs(pendencias): tarefas-api não tem consumidor e deixa o deploy de edges vermelho há 10 runs (#4309)
-- 2026-12-21 `e611ad0d` perf(ai-jobs): indexar o reaper de lease, que hoje varre a tabela inteira a cada chamada (#4308)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

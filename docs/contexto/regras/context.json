@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "b33208fa403ef3fc49393ed80f2d7cc677280c50",
+  "sha": "3348814a4365a2f80b38861b234b1a8ca328fbe7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-22 09:46 UTC",
+  "generated_at": "2026-12-22 10:46 UTC",
   "files_total": 15439,
   "code_files": 8896,
   "code_lines": 1360556
@@ -490342,10 +490342,20 @@
   }
  },
  "git": {
-  "sha": "b33208fa403ef3fc49393ed80f2d7cc677280c50",
+  "sha": "3348814a4365a2f80b38861b234b1a8ca328fbe7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3348814a",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(bitrix): tira citações do Bitrix24 que a Onda 1 deixa falsas (#4346)",
+    "files": [
+     "docs/CAPACIDADES.md",
+     "docs/COMPLETE_SYSTEM_FEATURES.md"
+    ]
+   },
    {
     "sha": "b33208fa",
     "date": "2026-12-22",
@@ -490793,23 +490803,9 @@
     "files": [
      "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
     ]
-   },
-   {
-    "sha": "501f794d",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "fix(banco): declara queue_alert_dismissals, que existia sem migration (#4293)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "docs/DB-INVENTORY.md",
-    3
-   ],
    [
     "supabase/schema-manifest.json",
     3
@@ -490821,6 +490817,10 @@
    [
     "docs/pendencias/objetos-de-banco-sem-tela.md",
     3
+   ],
+   [
+    "docs/DB-INVENTORY.md",
+    2
    ],
    [
     "supabase/schema-catalog.json",

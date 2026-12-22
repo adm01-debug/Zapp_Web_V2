@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b33208fa403ef3fc49393ed80f2d7cc677280c50",
+  "commit": "3348814a4365a2f80b38861b234b1a8ca328fbe7",
   "branch": "main",
-  "data_commit": "2026-12-22T09:20:24Z",
+  "data_commit": "2026-12-22T10:02:58Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3348814a",
+    "data": "2026-12-22",
+    "assunto": "docs(bitrix): tira citações do Bitrix24 que a Onda 1 deixa falsas (#4346)"
+   },
    {
     "sha": "b33208fa",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "f2ca9a62",
     "data": "2026-12-20",
     "assunto": "feat(admin): tela para escolher por qual conexão cada sistema externo envia (#4298)"
-   },
-   {
-    "sha": "eee680db",
-    "data": "2026-12-21",
-    "assunto": "chore(contexto): main recebe o snapshot gerado (automatico) (#4265)"
    }
   ],
-  "arquivos_mudados_7d": 606,
+  "arquivos_mudados_7d": 608,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
