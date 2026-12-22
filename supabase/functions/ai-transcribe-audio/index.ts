@@ -26,6 +26,11 @@ import {
   transcreverViaOpenRouter,
   OPENROUTER_STT_MODEL_PADRAO,
 } from "./openrouter-stt.ts";
+import {
+  DEEPSEEK_ASR_MODELO,
+  deepSeekAceita,
+  transcreverViaDeepSeek,
+} from "./deepseek-stt.ts";
 import { detectMediaKind } from "../_shared/messaging/media.ts";
 import {
   createClient,
@@ -726,7 +731,10 @@ export async function handleTranscribeAudio(
     // Fallback OpenRouter: a chave existe no projeto mas o provedor principal
     // pode estar sem credencial válida (é o caso de produção desde 14/11).
     const OPENROUTER_API_KEY = readEnv("OPENROUTER_API_KEY");
-    if (!ELEVENLABS_API_KEY && !OPENROUTER_API_KEY) {
+    // Principal para Ogg/WAV (decisão do dono, 21/12/2026); os demais formatos
+    // seguem pelos provedores anteriores, porque o DeepSeek não os recebe.
+    const DEEPSEEK_API_KEY = readEnv("DEEPSEEK_API_KEY");
+    if (!ELEVENLABS_API_KEY && !OPENROUTER_API_KEY && !DEEPSEEK_API_KEY) {
       // Sem nenhuma credencial o retry automatico nunca da certo: estado
       // terminal para o webhook nao reivindicar a mesma mensagem de novo.
       await persistState({ status: "unavailable" });
@@ -790,8 +798,66 @@ export async function handleTranscribeAudio(
         fetch: deps.fetch,
       });
 
+    if (DEEPSEEK_API_KEY && deepSeekAceita(mimeType)) {
+      await persistState({ status: "processing" });
+      const inicio = Date.now();
+      const resultado = await transcreverViaDeepSeek({
+        audio: new Uint8Array(audioBuffer),
+        mimeType,
+        apiKey: DEEPSEEK_API_KEY,
+        fetchImpl: deps.fetch,
+        signal: AbortSignal.timeout(deps.sttTimeoutMs ?? STT_TIMEOUT_MS),
+      });
+      await logAiUsageDetached({
+        functionName: "ai-transcribe-audio",
+        userId: identity.userId ?? null,
+        model: DEEPSEEK_ASR_MODELO,
+        durationMs: Date.now() - inicio,
+        status: resultado.ok ? "success" : "error",
+        errorMessage: resultado.ok
+          ? null
+          : `deepseek_${resultado.motivo}_${resultado.httpStatus ?? "sem_http"}`,
+        usageUnknown: !resultado.ok,
+        metadata: {
+          provider: "deepseek",
+          endpoint: "/v1/tools/asr",
+          billing_unit: "second",
+          input_bytes: audioBuffer.byteLength,
+          audio_seconds: resultado.ok ? resultado.segundos : null,
+          http_status: resultado.ok ? 200 : resultado.httpStatus,
+          provider_detail: resultado.ok ? null : resultado.detalhe,
+        },
+      });
+      if (resultado.ok) {
+        await persistState({ transcription: resultado.texto, status: "completed" });
+        log.done(200, { transcriptionLength: resultado.texto.length, provider: "deepseek" });
+        return jsonResponse(
+          {
+            transcription: resultado.texto,
+            messageId: messageId ?? null,
+            words: [],
+            audio_events: [],
+            speakers: [],
+          },
+          200,
+          req,
+        );
+      }
+      log.error("DeepSeek STT falhou", { ...resultado });
+      // Instabilidade é transitória: a mensagem volta a ser tentada. Recusa do
+      // áudio, da credencial ou do saldo (4xx) segue para os provedores anteriores.
+      const http = resultado.httpStatus;
+      if (resultado.motivo === "rede" || resultado.motivo === "resposta" || http === 429 || (http ?? 0) >= 500) {
+        await persistState({ status: "failed" });
+        return jsonResponse({ error: "Não foi possível transcrever agora. Tente de novo em instantes." }, 502, req);
+      }
+    }
+
     if (!ELEVENLABS_API_KEY) {
       if (!OPENROUTER_API_KEY) {
+        // Só chega aqui com o DeepSeek recusando ou sem suporte ao formato, e sem
+        // outro provedor: repetir não muda o resultado.
+        await persistState({ status: "unavailable" });
         return errorResponse("Transcription provider is unavailable", 500, req);
       }
       log.warn("Sem chave do provedor principal; transcrevendo pelo OpenRouter", {

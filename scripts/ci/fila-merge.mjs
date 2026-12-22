@@ -27,15 +27,29 @@ import { resolverExecutavel } from '../lib/seguranca-processo.mjs';
 const RAIZ = new URL('../../', import.meta.url);
 
 // Executa um comando com retry automático para erros transitórios de rede
-// (HTTP 504, Gateway Timeout, ECONNRESET, ETIMEDOUT). Erros permanentes
+// (HTTP 500/502/503/504 e os erros de socket). Erros permanentes
 // (403, 404, 422, auth) propagam imediatamente sem nenhum retry.
+/**
+ * Falha de borda que vale retentar. Antes só 504 entrava, mas a API do GitHub
+ * devolve 500/502/503 na mesma situação (fila cheia, instabilidade do lado
+ * deles) — e o `gh` imprime "HTTP 502: Bad Gateway". Casar o número sozinho
+ * daria falso positivo com número de PR ou contagem no stderr, então o padrão
+ * exige o prefixo `HTTP` (ou o nome do erro, que já é inequívoco).
+ */
+export function erroTransitorio(stderr) {
+  const texto = String(stderr ?? '');
+  return /HTTP 50[0234]\b/i.test(texto)
+    || /Gateway Timeout|Bad Gateway|Service Unavailable|Internal Server Error/i.test(texto)
+    || /timeout expired|ECONNRESET|ETIMEDOUT|unexpected end of JSON/i.test(texto);
+}
+
 function execComRetry(cmd, args, opts, { tentativas = 3, esperas = [5000, 10000, 20000] } = {}) {
   for (let i = 0; ; i++) {
     try {
       return execFileSync(cmd, args, opts);
     } catch (err) {
       const stderr = String(err.stderr ?? '');
-      const transitorio = /504|Gateway Timeout|timeout expired|ECONNRESET|ETIMEDOUT|unexpected end of JSON/i.test(stderr);
+      const transitorio = erroTransitorio(stderr);
       if (!transitorio || i >= tentativas - 1) throw err;
       const espera = esperas[i] ?? esperas.at(-1);
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, espera);

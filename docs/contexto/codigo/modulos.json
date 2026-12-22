@@ -2366,9 +2366,9 @@
   },
   {
    "modulo": "components/diagnostics",
-   "arquivos": 2,
-   "testes": 2,
-   "linhas": 652,
+   "arquivos": 3,
+   "testes": 3,
+   "linhas": 800,
    "itens_menu": [
     "Diagnóstico"
    ],
@@ -2376,9 +2376,10 @@
     "diagnostics"
    ],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [
     "useDiagnosticsData",
+    "useReconnectionLogs",
     "useVisiblePolling"
    ],
    "hooks_definidos": [],
@@ -2389,6 +2390,7 @@
     "connection_health_logs",
     "contacts",
     "messages",
+    "reconnection_logs",
     "whatsapp_connections"
    ],
    "rpcs": [],
@@ -2402,7 +2404,9 @@
     "DEV"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "diretos": {
     "edges": [
      "connection-health-check"
@@ -2418,6 +2422,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "hooks/connections",
     "hooks/realtime",
     "hooks/system",
     "integrations/supabase",
@@ -4173,6 +4178,7 @@
     "useExclusiveAudio",
     "useExternalCargos",
     "useExternalCatalog",
+    "useExternalChannelRouting",
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
@@ -4384,6 +4390,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useReconnectionLogs",
     "useRecuperarMidia",
     "useRedeemDepartmentInvite",
     "useReducedMotion",
@@ -4708,6 +4715,8 @@
     "email_signatures",
     "email_threads",
     "entity_versions",
+    "external_channel_routing",
+    "external_projects",
     "favorite_contacts",
     "feature_flags",
     "followup_executions",
@@ -4748,6 +4757,7 @@
     "queue_skill_requirements",
     "queues",
     "rate_limit_configs",
+    "reconnection_logs",
     "sales_deals",
     "sales_pipeline_stages",
     "saved_filters",
@@ -9656,9 +9666,9 @@
   },
   {
    "modulo": "hooks/admin",
-   "arquivos": 15,
+   "arquivos": 16,
    "testes": 10,
-   "linhas": 2712,
+   "linhas": 2899,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9673,6 +9683,7 @@
     "useDeletedEntities",
     "useEntityVersions",
     "useEvaluatedFeatureFlags",
+    "useExternalChannelRouting",
     "useExternalEcosystem",
     "useFeatureFlag",
     "useFeatureFlags",
@@ -9703,6 +9714,7 @@
     "useCrmSyncHealth",
     "useDeletedEntities",
     "useEntityVersions",
+    "useExternalChannelRouting",
     "useExternalEcosystem",
     "useFilaIa",
     "useMatrizDeIdentidades",
@@ -9726,6 +9738,8 @@
     "ai_alert_thresholds",
     "contacts",
     "entity_versions",
+    "external_channel_routing",
+    "external_projects",
     "feature_flags",
     "messages",
     "playbooks",
@@ -9772,6 +9786,8 @@
      "ai_alert_thresholds",
      "contacts",
      "entity_versions",
+     "external_channel_routing",
+     "external_projects",
      "feature_flags",
      "playbooks",
      "profiles",
@@ -11097,9 +11113,9 @@
   },
   {
    "modulo": "hooks/connections",
-   "arquivos": 4,
+   "arquivos": 5,
    "testes": 2,
-   "linhas": 538,
+   "linhas": 648,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11109,17 +11125,20 @@
     "useConnectionOptions",
     "useConnectionsHealth",
     "useInstancePauseControls",
-    "useInstancePauses"
+    "useInstancePauses",
+    "useReconnectionLogs"
    ],
    "hooks_definidos": [
     "useConnectionCapabilities",
     "useConnectionOptions",
     "useConnectionsHealth",
-    "useInstancePauseControls"
+    "useInstancePauseControls",
+    "useReconnectionLogs"
    ],
    "edges": [],
    "tabelas": [
     "instance_pauses",
+    "reconnection_logs",
     "whatsapp_connections"
    ],
    "rpcs": [
@@ -11137,6 +11156,7 @@
    "diretos": {
     "edges": [],
     "tabelas": [
+     "reconnection_logs",
      "whatsapp_connections"
     ],
     "rpcs": []
@@ -11147,10 +11167,12 @@
     "components/calls",
     "components/catalog",
     "components/connections",
+    "components/diagnostics",
     "components/evolution",
     "components/inbox",
     "components/monitoring",
-    "components/talkx"
+    "components/talkx",
+    "pages/admin-telemetria"
    ],
    "depende_de_modulos": [
     "components/monitoring",
@@ -14225,6 +14247,7 @@
     "useExclusiveAudio",
     "useExternalCargos",
     "useExternalCatalog",
+    "useExternalChannelRouting",
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
@@ -14452,6 +14475,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useReconnectionLogs",
     "useRecuperarMidia",
     "useRedeemDepartmentInvite",
     "useReducedMotion",
@@ -14853,6 +14877,8 @@
     "email_signatures",
     "email_threads",
     "entity_versions",
+    "external_channel_routing",
+    "external_projects",
     "favorite_contacts",
     "feature_flags",
     "followup_executions",
@@ -14894,6 +14920,7 @@
     "queues",
     "rate_limit_configs",
     "rate_limit_logs",
+    "reconnection_logs",
     "role_permissions",
     "sales_deals",
     "sales_pipeline_stages",
@@ -16920,7 +16947,7 @@
    "modulo": "pages",
    "arquivos": 18,
    "testes": 0,
-   "linhas": 3267,
+   "linhas": 3269,
    "itens_menu": [
     "Tarefas",
     "Telemetria BD"
@@ -17174,6 +17201,7 @@
     "useExclusiveAudio",
     "useExternalCargos",
     "useExternalCatalog",
+    "useExternalChannelRouting",
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
@@ -17395,6 +17423,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useReconnectionLogs",
     "useRecuperarMidia",
     "useRedeemDepartmentInvite",
     "useReducedMotion",
@@ -17730,6 +17759,8 @@
     "email_signatures",
     "email_threads",
     "entity_versions",
+    "external_channel_routing",
+    "external_projects",
     "favorite_contacts",
     "feature_flags",
     "followup_executions",
@@ -17770,6 +17801,7 @@
     "queue_skill_requirements",
     "queues",
     "rate_limit_configs",
+    "reconnection_logs",
     "sales_deals",
     "sales_pipeline_stages",
     "saved_filters",
@@ -18343,17 +18375,19 @@
   },
   {
    "modulo": "pages/admin-telemetria",
-   "arquivos": 13,
-   "testes": 9,
-   "linhas": 1886,
+   "arquivos": 14,
+   "testes": 10,
+   "linhas": 2192,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 12,
+   "componentes": 13,
    "hooks_locais": [
     "useClientErrors",
+    "useConnectionOptions",
     "useCrmOutboxCadastroPendente",
     "useCrmSyncHealth",
+    "useExternalChannelRouting",
     "useExternalEcosystem",
     "useFilaIa",
     "useMetricasOperacao",
@@ -18368,7 +18402,10 @@
     "status"
    ],
    "tabelas": [
-    "audit_logs"
+    "audit_logs",
+    "external_channel_routing",
+    "external_projects",
+    "whatsapp_connections"
    ],
    "rpcs": [
     "ai_jobs_health",
@@ -18400,11 +18437,13 @@
    "depende_de_modulos": [
     "components/ui",
     "hooks/admin",
+    "hooks/connections",
     "hooks/system",
     "lib"
    ],
    "pacotes_externos": [
-    "lucide-react"
+    "lucide-react",
+    "sonner"
    ]
   },
   {
@@ -18825,6 +18864,7 @@
     "useExclusiveAudio",
     "useExternalCargos",
     "useExternalCatalog",
+    "useExternalChannelRouting",
     "useExternalContact360",
     "useExternalContact360Batch",
     "useExternalConversations",
@@ -19051,6 +19091,7 @@
     "useRecentConversationEvents",
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
+    "useReconnectionLogs",
     "useRecuperarMidia",
     "useRedeemDepartmentInvite",
     "useReducedMotion",
@@ -19392,6 +19433,8 @@
     "email_signatures",
     "email_threads",
     "entity_versions",
+    "external_channel_routing",
+    "external_projects",
     "favorite_contacts",
     "feature_flags",
     "followup_executions",
@@ -19433,6 +19476,7 @@
     "queues",
     "rate_limit_configs",
     "rate_limit_logs",
+    "reconnection_logs",
     "role_permissions",
     "sales_deals",
     "sales_pipeline_stages",

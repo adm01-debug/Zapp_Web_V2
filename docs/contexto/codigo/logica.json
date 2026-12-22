@@ -919,7 +919,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 471,
+   "usado_por": 473,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -5127,7 +5127,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 23,
+   "usado_por": 25,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -5135,6 +5135,7 @@
     "components/security",
     "components/talkx",
     "hooks/admin",
+    "hooks/connections",
     "hooks/contacts",
     "hooks/inbox",
     "hooks/monitoring",
