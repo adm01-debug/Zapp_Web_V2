@@ -107,11 +107,12 @@ describe('MultiplixView — teto da conexão escolhida trava o disparo', () => {
     await selecionarEmpresaA();
     await escolherPrincipal();
 
-    // 1024 caracteres + 10 espaços: o aviso do seletor conta os mesmos 1034 que
-    // o botão (antes contava "1024" e dizia que cabia, enquanto o disparo travava).
+    // 1024 caracteres + 10 espaços: o contador do editor mostra os mesmos 1034 que
+    // travam o botão (antes o seletor contava "1024" e dizia que cabia).
     escrever(`${'x'.repeat(1024)}${' '.repeat(10)}`);
     expect(salvar()).toBeDisabled();
-    expect(await screen.findByText(/a sua tem 1\.034/)).toBeInTheDocument();
+    const contador = screen.getByText(/acima do limite/);
+    expect(contador.textContent?.replace(/\s/g, '')).toContain('1034/1024');
   });
 
   it('sem conexão escolhida vale o limite global de 65536', async () => {
