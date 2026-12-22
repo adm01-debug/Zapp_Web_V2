@@ -919,6 +919,16 @@ jobs:
       - name: Simular dicas por regra no servidor (X075 / N-124)
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-insights-rules.test.sh
 
+      # L-04 motor de fluxos do chatbot: sem as colunas de retomada e sem o job de minuto
+      # em minuto, fluxo com pergunta/Aguardar para para sempre. O harness aplica a
+      # migration em PostgreSQL descartavel e prova colunas, contagem (ACL por papel),
+      # segredo no Vault e reagendamento idempotente, inclusive as duas mutacoes.
+      - name: Simular contrato de banco do motor de fluxos do chatbot
+        env:
+          L04_ENGINE_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/l04-motor-de-fluxos.test.sh
+
       - name: Simular monitor de SLA varrendo no servidor (SLA-MON)
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sla-mon-servidor.test.sh
 
