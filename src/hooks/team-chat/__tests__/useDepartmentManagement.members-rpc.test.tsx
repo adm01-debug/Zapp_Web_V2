@@ -16,7 +16,7 @@ const f = vi.hoisted(() => ({
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     rpc: (nome: string, args: unknown) => {
-      f.rpcs.push({ nome, args });
+      f.rpcs.push({ nome, args: args as unknown });
       return Promise.resolve(f.resposta);
     },
     from: (table: string) => {
@@ -46,7 +46,7 @@ describe('membros e convite ? efeito e auditoria pela RPC', () => {
       await result.current.mutateAsync({ inviteId: 'inv-1', actorName: 'Ana' });
     });
 
-    expect(f.rpcs).toEqual([
+    expect(JSON.parse(JSON.stringify(f.rpcs))).toEqual([
       { nome: 'revoke_department_invite', args: { p_invite_id: 'inv-1' } },
     ]);
     expect(f.tabelas).toEqual([]);
@@ -59,7 +59,7 @@ describe('membros e convite ? efeito e auditoria pela RPC', () => {
       await result.current.mutateAsync({ profileId: 'prof-9', profileName: 'Bia', actorName: 'Ana' });
     });
 
-    expect(f.rpcs).toEqual([
+    expect(JSON.parse(JSON.stringify(f.rpcs))).toEqual([
       { nome: 'add_department_member', args: { p_department_id: 'dep-1', p_profile_id: 'prof-9' } },
     ]);
     expect(f.tabelas).toEqual([]);
@@ -72,7 +72,7 @@ describe('membros e convite ? efeito e auditoria pela RPC', () => {
       await result.current.mutateAsync({ profileId: 'prof-9', profileName: 'Bia', actorName: 'Ana' });
     });
 
-    expect(f.rpcs).toEqual([
+    expect(JSON.parse(JSON.stringify(f.rpcs))).toEqual([
       { nome: 'remove_department_member', args: { p_department_id: 'dep-1', p_profile_id: 'prof-9' } },
     ]);
     expect(f.tabelas).toEqual([]);
@@ -84,6 +84,6 @@ describe('membros e convite ? efeito e auditoria pela RPC', () => {
 
     await expect(
       result.current.mutateAsync({ profileId: 'prof-9', profileName: 'Bia', actorName: 'Ana' }),
-    ).rejects.toThrow('not_authorized');
+    ).rejects.toThrow(/membros do departamento/);
   });
 });
