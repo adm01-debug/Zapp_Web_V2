@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 101,
+ "total": 102,
  "verify_jwt_false": [
   "ai-usage-outbox-drain",
   "auth-login",
@@ -3185,6 +3185,36 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 9
+  },
+  {
+   "nome": "sync-call-records",
+   "entrada": "supabase/functions/sync-call-records/index.ts",
+   "arquivos": 1,
+   "linhas": 264,
+   "verify_jwt": true,
+   "metodos": [
+    "POST"
+   ],
+   "tabelas": [
+    "calls"
+   ],
+   "rpcs": [],
+   "env": [
+    "BITRIX_INTEGRACAO_DESATIVADA",
+    "BITRIX_WEBHOOK_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "cron-secret-auth.ts",
+    "validation.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 1
   },
   {
    "nome": "talkx-ai",

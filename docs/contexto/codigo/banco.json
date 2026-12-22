@@ -6650,7 +6650,8 @@
    },
    "usada_no_front": 5,
    "usada_em_edges": [
-    "get-call-recording"
+    "get-call-recording",
+    "sync-call-records"
    ],
    "triggers": [
     "trg_prevent_call_contact_redirect"

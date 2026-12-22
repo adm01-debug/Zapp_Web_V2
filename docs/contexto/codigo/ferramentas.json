@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5046)",
-   "Markdown (4038)",
-   "SQL (3209)",
-   "JSON (1943)",
+   "TypeScript (5048)",
+   "Markdown (4043)",
+   "SQL (3211)",
+   "JSON (1945)",
    "JavaScript (543)",
    "Shell (273)",
    "Python (125)",
@@ -1293,7 +1293,7 @@
   {
    "arquivo": "ESTADO.md",
    "titulo": "ESTADO.md — o que está ligado e quem chama",
-   "linhas": 157
+   "linhas": 159
   },
   {
    "arquivo": "FEATURE_REGISTRY.md",
@@ -1501,6 +1501,11 @@
    "linhas": 41
   },
   {
+   "arquivo": "docs/auditoria-modulos-orfaos.md",
+   "titulo": "Auditoria dos módulos sem chamador — Zapp_Web_V2",
+   "linhas": 66
+  },
+  {
    "arquivo": "docs/contracts.md",
    "titulo": "Contratos das Edge Functions",
    "linhas": 51
@@ -1519,7 +1524,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/pendencias",
-   "arquivos_md": 1107
+   "arquivos_md": 1108
   },
   {
    "pasta": "docs/_arquivo",
@@ -1531,7 +1536,7 @@
   },
   {
    "pasta": "docs/audits",
-   "arquivos_md": 201
+   "arquivos_md": 202
   },
   {
    "pasta": "docs/reconciliation",
@@ -1622,6 +1627,10 @@
    "arquivos_md": 2
   },
   {
+   "pasta": "docs/auditoria",
+   "arquivos_md": 2
+  },
+  {
    "pasta": "docs/crm-integration",
    "arquivos_md": 2
   },
@@ -1700,6 +1709,8 @@
    "ZAPP_CSS_UNDER_TEST"
   ],
   "usadas_nas_edges": [
+   "BITRIX_INTEGRACAO_DESATIVADA",
+   "BITRIX_WEBHOOK_URL",
    "CHATBOT_L1_WEBHOOK_SECRET",
    "CRON_SECRET",
    "DENO_ENV",
@@ -1906,11 +1917,11 @@
    },
    {
     "host": "zapp-web-v2.vercel.app",
-    "arquivos": 24
+    "arquivos": 25
    },
    {
     "host": "edge.test",
-    "arquivos": 23
+    "arquivos": 24
    },
    {
     "host": "example.invalid",
@@ -2943,6 +2954,7 @@
   ],
   "env_de_integracao": [
    "ANTHROPIC_API_KEY",
+   "BITRIX_WEBHOOK_URL",
    "CHATBOT_L1_WEBHOOK_SECRET",
    "CRON_SECRET",
    "ELEVENLABS_WEBHOOK_SECRET",

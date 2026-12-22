@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4855041cce6e9e484289735e3bcc9c1457dbaecb",
+  "commit": "91ba76447604286c9dddcce5aca23d61df2e3ee7",
   "branch": "main",
-  "data_commit": "2026-12-22T18:33:19Z",
+  "data_commit": "2026-12-22T21:18:08Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "91ba7644",
+    "data": "2026-12-22",
+    "assunto": "chore(resgate): completa o handler de sync-call-records e traz os docs de auditoria perdidos (#4474)"
+   },
    {
     "sha": "4855041c",
     "data": "2026-12-22",
@@ -126,18 +131,13 @@
     "sha": "0f6b8267",
     "data": "2026-12-21",
     "assunto": "docs(pendencias): corrigir veredito de copilot_usage e registrar transcricao quebrada (#4306)"
-   },
-   {
-    "sha": "0f21bd0a",
-    "data": "2026-12-21",
-    "assunto": "docs(pendências): a fila de expurgo de storage tem produtor ligado e consumidor desligado (#4305)"
    }
   ],
-  "arquivos_mudados_7d": 636,
+  "arquivos_mudados_7d": 640,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
-    "mudancas": 2009
+    "mudancas": 2011
    },
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15572,
-  "arquivos_codigo": 5710,
-  "linhas_codigo": 1050656,
+  "arquivos_total": 15584,
+  "arquivos_codigo": 5712,
+  "linhas_codigo": 1051074,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -324,14 +324,14 @@
   "modulos": 153,
   "componentes": 996,
   "hooks": 619,
-  "edge_functions": 101,
+  "edge_functions": 102,
   "tabelas": 278,
   "migrations": 1300,
   "cron_jobs": 56,
-  "testes": 3149,
+  "testes": 3150,
   "workflows": 26,
   "scripts": 477,
-  "docs_md": 4038
+  "docs_md": 4043
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -843,8 +843,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 510,
-   "linhas": 152880
+   "arquivos": 512,
+   "linhas": 153298
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1332,6 +1332,7 @@
    "recover-message-media",
    "send-email",
    "send-rate-limit-alert",
+   "sync-call-records",
    "talkx-ai",
    "talkx-data-jobs",
    "talkx-scheduler",

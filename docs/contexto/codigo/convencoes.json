@@ -24,7 +24,7 @@
   "testes": [
    "co-localizado (__tests__) (2373)",
    "outro (268)",
-   "co-localizado (*.test) (233)"
+   "co-localizado (*.test) (234)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -34,7 +34,7 @@
    "scripts/e2e-isolated (41)"
   ],
   "docs": [
-   "docs (34)",
+   "docs (35)",
    "(raiz) (16)",
    ".github (1)"
   ]
@@ -46,7 +46,7 @@
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
- "barrels_index": 79,
+ "barrels_index": 80,
  "extensao_componentes": [
   ".tsx (996)"
  ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(resgate): completa o handler de sync-call-records e traz os docs de auditoria perdidos (#4474)",
    "fix(sec05): credencial SIP compartilhada deixa de sair sem rastro (#4465)",
    "fix(ia-084): busca na base de conhecimento com termos unidos por OR (#4457)",
    "docs(talkx): como o sistema que fecha a venda registra a conversão (D3) (#4353)",
-   "chore(bitrix): remove as últimas citações operacionais ao Bitrix24 (#4349)",
-   "feat(perfil): permite ao usuario corrigir o proprio nome e aniversario (resgate PR #4264) (#4368)"
+   "chore(bitrix): remove as últimas citações operacionais ao Bitrix24 (#4349)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
