@@ -1,5 +1,6 @@
 # IA-069 — Histórico sem nova geração
 
+- **Estado**: ENTREGUE
 - **Prioridade**: P3
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
