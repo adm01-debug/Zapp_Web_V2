@@ -83,7 +83,6 @@
     "useBackupCodes",
     "useBattleCard",
     "useBiasChecker",
-    "useBitrixApi",
     "useBloqueiosDeLogin",
     "useBrandColors",
     "useBusinessHours",
@@ -786,7 +785,6 @@
     "useBackupCodes",
     "useBattleCard",
     "useBiasChecker",
-    "useBitrixApi",
     "useBloqueiosDeLogin",
     "useBrandColors",
     "useBusinessHours",
@@ -1711,7 +1709,6 @@
     "auth-login",
     "automation-suggest-reply",
     "batch-fetch-avatars",
-    "bitrix-api",
     "chatbot-l1",
     "classify-audio-meme",
     "classify-emoji",
@@ -1843,7 +1840,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1838
+   "arquivos_puxados": 1837
   },
   {
    "protegida": false,
@@ -6945,7 +6942,6 @@
    "hooks": [
     "useAppBootstrap",
     "useAuth",
-    "useBitrixApi",
     "useCallback",
     "useContext",
     "useDownloadPermission",
@@ -6979,7 +6975,6 @@
    "hooks_locais": [
     "useAppBootstrap",
     "useAuth",
-    "useBitrixApi",
     "useDownloadPermission",
     "useGmail",
     "useGmailLabelsManagement",
@@ -7021,7 +7016,6 @@
    ],
    "edges": [
     "auth-login",
-    "bitrix-api",
     "detect-new-device"
    ],
    "canais_realtime": [
@@ -7034,7 +7028,7 @@
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 78
+   "arquivos_puxados": 76
   },
   {
    "id": "knowledge",
@@ -8720,6 +8714,7 @@
     "useEvolutionMessaging",
     "useForLabel",
     "useGlobalSettings",
+    "useId",
     "useLanguage",
     "useLayoutEffect",
     "useMediaLibrary",
@@ -8891,7 +8886,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 185
+   "arquivos_puxados": 187
   },
   {
    "id": "sla",
@@ -9650,7 +9645,6 @@
     "useBackupCodes",
     "useBattleCard",
     "useBiasChecker",
-    "useBitrixApi",
     "useBloqueiosDeLogin",
     "useBrandColors",
     "useBusinessHours",
@@ -10318,7 +10312,6 @@
     "useBackupCodes",
     "useBattleCard",
     "useBiasChecker",
-    "useBitrixApi",
     "useBloqueiosDeLogin",
     "useBrandColors",
     "useBusinessHours",
@@ -11206,7 +11199,6 @@
     "auth-login",
     "automation-suggest-reply",
     "batch-fetch-avatars",
-    "bitrix-api",
     "chatbot-l1",
     "classify-audio-meme",
     "classify-emoji",
@@ -11334,7 +11326,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1737
+   "arquivos_puxados": 1736
   },
   {
    "id": "team-chat",

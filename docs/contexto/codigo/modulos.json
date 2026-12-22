@@ -2439,7 +2439,7 @@
    "modulo": "components/docs",
    "arquivos": 2,
    "testes": 3,
-   "linhas": 566,
+   "linhas": 565,
    "itens_menu": [
     "Documentação"
    ],
@@ -3644,9 +3644,9 @@
   },
   {
    "modulo": "components/integrations",
-   "arquivos": 6,
-   "testes": 10,
-   "linhas": 909,
+   "arquivos": 5,
+   "testes": 9,
+   "linhas": 747,
    "itens_menu": [
     "Calendário",
     "Integrações"
@@ -3656,11 +3656,10 @@
     "integrations"
    ],
    "rotas_http": [],
-   "componentes": 6,
+   "componentes": 5,
    "hooks_locais": [
     "useAppBootstrap",
     "useAuth",
-    "useBitrixApi",
     "useDownloadPermission",
     "useGmail",
     "useGmailLabelsManagement",
@@ -3682,7 +3681,6 @@
    "hooks_definidos": [],
    "edges": [
     "auth-login",
-    "bitrix-api",
     "detect-new-device"
    ],
    "tabelas": [
@@ -3721,9 +3719,7 @@
     "supervisor"
    ],
    "diretos": {
-    "edges": [
-     "bitrix-api"
-    ],
+    "edges": [],
     "tabelas": [],
     "rpcs": []
    },
@@ -3733,9 +3729,7 @@
    "depende_de_modulos": [
     "components/ui",
     "hooks/integrations",
-    "hooks/system",
-    "integrations/supabase",
-    "lib"
+    "hooks/system"
    ],
    "pacotes_externos": [
     "date-fns",
@@ -4014,7 +4008,6 @@
     "useBackupCodes",
     "useBattleCard",
     "useBiasChecker",
-    "useBitrixApi",
     "useBloqueiosDeLogin",
     "useBrandColors",
     "useBusinessHours",
@@ -4602,7 +4595,6 @@
     "auth-login",
     "automation-suggest-reply",
     "batch-fetch-avatars",
-    "bitrix-api",
     "chatbot-l1",
     "classify-audio-meme",
     "classify-emoji",
@@ -7866,9 +7858,9 @@
   },
   {
    "modulo": "components/settings",
-   "arquivos": 51,
-   "testes": 52,
-   "linhas": 9018,
+   "arquivos": 52,
+   "testes": 53,
+   "linhas": 9146,
    "itens_menu": [
     "Configurações",
     "Skins"
@@ -7878,7 +7870,7 @@
     "themes"
    ],
    "rotas_http": [],
-   "componentes": 41,
+   "componentes": 42,
    "hooks_locais": [
     "useAIProviderCredentialAlert",
     "useAIProviders",
@@ -8102,6 +8094,7 @@
     "integrations/supabase",
     "lib",
     "lib/schemas",
+    "types",
     "utils"
    ],
    "pacotes_externos": [
@@ -9639,7 +9632,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 150,
+   "testes": 149,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -12617,9 +12610,9 @@
   },
   {
    "modulo": "hooks/integrations",
-   "arquivos": 91,
+   "arquivos": 90,
    "testes": 83,
-   "linhas": 16224,
+   "linhas": 15972,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12773,7 +12766,6 @@
     "useWhatsAppTemplates"
    ],
    "hooks_definidos": [
-    "useBitrixApi",
     "useCatalogQuickSearch",
     "useCatalogRecentSends",
     "useCatalogSendCounts",
@@ -12895,7 +12887,6 @@
    "edges": [
     "ai-kb-ingest",
     "auth-login",
-    "bitrix-api",
     "classify-emoji",
     "crm-integration",
     "detect-new-device",
@@ -13022,7 +13013,6 @@
    "diretos": {
     "edges": [
      "ai-kb-ingest",
-     "bitrix-api",
      "classify-emoji",
      "gmail-oauth",
      "multiplix-audience",
@@ -14076,7 +14066,6 @@
     "useBackupCodes",
     "useBattleCard",
     "useBiasChecker",
-    "useBitrixApi",
     "useBloqueiosDeLogin",
     "useBrandColors",
     "useBusinessHours",
@@ -14761,7 +14750,6 @@
     "auth-login",
     "automation-suggest-reply",
     "batch-fetch-avatars",
-    "bitrix-api",
     "chatbot-l1",
     "classify-audio-meme",
     "classify-emoji",
@@ -16074,7 +16062,6 @@
     "components/dashboard",
     "components/diagnostics",
     "components/inbox",
-    "components/integrations",
     "components/monitoring",
     "components/multiplix",
     "components/omnichannel",
@@ -16284,7 +16271,6 @@
     "components/gmail",
     "components/groups",
     "components/inbox",
-    "components/integrations",
     "components/keyboard",
     "components/layout",
     "components/leaderboard",
@@ -17034,7 +17020,6 @@
     "useBackupCodes",
     "useBattleCard",
     "useBiasChecker",
-    "useBitrixApi",
     "useBloqueiosDeLogin",
     "useBrandColors",
     "useBusinessHours",
@@ -17645,7 +17630,6 @@
     "auth-login",
     "automation-suggest-reply",
     "batch-fetch-avatars",
-    "bitrix-api",
     "chatbot-l1",
     "classify-audio-meme",
     "classify-emoji",
@@ -18694,7 +18678,6 @@
     "useBackupCodes",
     "useBattleCard",
     "useBiasChecker",
-    "useBitrixApi",
     "useBloqueiosDeLogin",
     "useBrandColors",
     "useBusinessHours",
@@ -19317,7 +19300,6 @@
     "auth-login",
     "automation-suggest-reply",
     "batch-fetch-avatars",
-    "bitrix-api",
     "chatbot-l1",
     "classify-audio-meme",
     "classify-emoji",
@@ -20214,6 +20196,7 @@
     "components/contacts",
     "components/crm360",
     "components/inbox",
+    "components/settings",
     "hooks/auth",
     "hooks/chat",
     "hooks/crm",

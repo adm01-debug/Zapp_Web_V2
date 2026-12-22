@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3348814a4365a2f80b38861b234b1a8ca328fbe7",
+  "commit": "437660160dad402041441a4d32847df489ee9d7d",
   "branch": "main",
-  "data_commit": "2026-12-22T10:02:58Z",
+  "data_commit": "2026-12-22T13:16:26Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "43766016",
+    "data": "2026-12-22",
+    "assunto": "feat(perfil): permite ao usuario corrigir o proprio nome e aniversario (resgate PR #4264) (#4368)"
+   },
+   {
+    "sha": "26a0046d",
+    "data": "2026-12-22",
+    "assunto": "chore(bitrix): Onda 1 da remoção — código, edges e travas saem do repositório (#4320)"
+   },
    {
     "sha": "3348814a",
     "data": "2026-12-22",
@@ -121,19 +131,9 @@
     "sha": "ab9f008a",
     "data": "2026-12-21",
     "assunto": "docs(pendências): inventário medido dos objetos de banco sem caminho até a tela (#4300)"
-   },
-   {
-    "sha": "e6cc21e6",
-    "data": "2026-12-21",
-    "assunto": "feat(diagnóstico): mostra as quedas e os religamentos automáticos da conexão (#4299)"
-   },
-   {
-    "sha": "f2ca9a62",
-    "data": "2026-12-20",
-    "assunto": "feat(admin): tela para escolher por qual conexão cada sistema externo envia (#4298)"
    }
   ],
-  "arquivos_mudados_7d": 608,
+  "arquivos_mudados_7d": 628,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 283
+    "mudancas": 284
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -173,18 +173,18 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 209
+    "mudancas": 211
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 182
-   },
-   {
-    "pasta": "src/components/contacts",
-    "mudancas": 155
+    "mudancas": 180
    },
    {
     "pasta": "src/hooks/__tests__",
+    "mudancas": 156
+   },
+   {
+    "pasta": "src/components/contacts",
     "mudancas": 155
    },
    {
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 25
+    "mudancas": 26
+   },
+   {
+    "arquivo": "ESTADO.md",
+    "mudancas": 20
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 20
-   },
-   {
-    "arquivo": "ESTADO.md",
-    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -222,16 +222,16 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 10
+   },
+   {
+    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/AdminTelemetriaPage.tsx",
@@ -247,6 +247,10 @@
    },
    {
     "arquivo": "docs/agentes/vercel-deploy.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "src/components/multiplix/MultiplixView.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 6
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15575,
-  "arquivos_codigo": 5714,
-  "linhas_codigo": 1051624,
+  "arquivos_total": 15569,
+  "arquivos_codigo": 5708,
+  "linhas_codigo": 1050337,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 153,
   "componentes": 996,
-  "hooks": 620,
-  "edge_functions": 103,
+  "hooks": 619,
+  "edge_functions": 101,
   "tabelas": 278,
   "migrations": 1300,
   "cron_jobs": 56,
-  "testes": 3151,
+  "testes": 3148,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4038
@@ -684,7 +684,7 @@
   },
   "scripts/edge-deploy": {
    "arquivos": 32,
-   "linhas": 5120
+   "linhas": 5125
   },
   "scripts/eslint": {
    "arquivos": 2,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2523,
-   "linhas": 425849
+   "linhas": 425860
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1216,
-   "linhas": 192850
+   "arquivos": 1214,
+   "linhas": 192428
   },
   "src/i18n": {
    "arquivos": 2,
@@ -843,8 +843,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 512,
-   "linhas": 153582
+   "arquivos": 508,
+   "linhas": 152691
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -852,7 +852,7 @@
   },
   "tests/contracts": {
    "arquivos": 101,
-   "linhas": 22124
+   "linhas": 22134
   },
   "vite.config.ts": {
    "arquivos": 1,

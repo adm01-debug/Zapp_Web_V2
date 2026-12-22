@@ -9133,24 +9133,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/integrations/BitrixIntegrationView.tsx",
-   "exports": [
-    "BitrixIntegrationView"
-   ],
-   "export_default": null,
-   "linhas": 152,
-   "dominio": "components/integrations",
-   "hooks_locais": [
-    "useBitrixApi"
-   ],
-   "tabelas": [],
-   "edges": [
-    "bitrix-api"
-   ],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/components/integrations/GmailIntegrationCard.tsx",
    "exports": [
     "GmailIntegrationCard"
@@ -9189,7 +9171,7 @@
     "IntegrationsHub"
    ],
    "export_default": null,
-   "linhas": 106,
+   "linhas": 96,
    "dominio": "components/integrations",
    "hooks_locais": [],
    "tabelas": [],
@@ -11504,9 +11486,10 @@
     "AppearanceSettings"
    ],
    "export_default": null,
-   "linhas": 176,
+   "linhas": 185,
    "dominio": "components/settings",
    "hooks_locais": [
+    "useAuth",
     "useDensity"
    ],
    "tabelas": [],
@@ -11833,6 +11816,22 @@
    "hooks_locais": [
     "useBusinessHours",
     "useConnectionsManager"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/settings/ProfileDataSettings.tsx",
+   "exports": [
+    "ProfileDataSettings"
+   ],
+   "export_default": null,
+   "linhas": 119,
+   "dominio": "components/settings",
+   "hooks_locais": [
+    "useSecureProfileUpdate"
    ],
    "tabelas": [],
    "edges": [],
@@ -14506,7 +14505,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 259,
+   "usado_por": 258,
    "orfao": false
   },
   {
@@ -14578,7 +14577,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 233,
+   "usado_por": 232,
    "orfao": false
   },
   {
@@ -15009,7 +15008,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 189,
+   "usado_por": 190,
    "orfao": false
   },
   {
@@ -15023,7 +15022,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 121,
+   "usado_por": 122,
    "orfao": false
   },
   {
@@ -15975,7 +15974,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 127,
+   "usado_por": 128,
    "orfao": false
   },
   {

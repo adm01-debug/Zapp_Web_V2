@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3151,
+ "total": 3148,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2843
+  "unit": 2840
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2374
+   "arquivos": 2373
   },
   {
    "padrao": "outro",
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 234
+   "arquivos": 232
   },
   {
    "padrao": "tests/",
@@ -2926,7 +2926,7 @@
   {
    "arquivo": "scripts/edge-deploy/manifest.unit.mjs",
    "tipo": "unit",
-   "linhas": 303,
+   "linhas": 308,
    "testa": [
     "scripts/edge-deploy/manifest-lib.mjs"
    ],
@@ -11333,15 +11333,6 @@
    "casos": 7
   },
   {
-   "arquivo": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
-   "tipo": "unit",
-   "linhas": 78,
-   "testa": [
-    "src/components/integrations/BitrixIntegrationView.tsx"
-   ],
-   "casos": 5
-  },
-  {
    "arquivo": "src/components/integrations/__tests__/corCruaTokens.test.tsx",
    "tipo": "unit",
    "linhas": 134,
@@ -13190,7 +13181,7 @@
   {
    "arquivo": "src/components/settings/__tests__/AppearanceSettings.a11y.test.tsx",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 63,
    "testa": [
     "src/components/settings/AppearanceSettings.tsx"
    ],
@@ -13199,7 +13190,7 @@
   {
    "arquivo": "src/components/settings/__tests__/AppearanceSettings.tema-idioma.test.tsx",
    "tipo": "unit",
-   "linhas": 143,
+   "linhas": 144,
    "testa": [
     "src/components/settings/AppearanceSettings.tsx"
    ],
@@ -13370,6 +13361,15 @@
     "src/components/settings/MessagesSettings.tsx"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/components/settings/__tests__/ProfileDataSettings.test.tsx",
+   "tipo": "unit",
+   "linhas": 122,
+   "testa": [
+    "src/components/settings/ProfileDataSettings.tsx"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/components/settings/__tests__/ProfileSettings.test.tsx",
@@ -17075,15 +17075,6 @@
     "src/hooks/inbox/useAutoCloseConversations.ts"
    ],
    "casos": 4
-  },
-  {
-   "arquivo": "src/hooks/__tests__/useBitrixApi.test.ts",
-   "tipo": "unit",
-   "linhas": 170,
-   "testa": [
-    "src/hooks/integrations/useBitrixApi.ts"
-   ],
-   "casos": 23
   },
   {
    "arquivo": "src/hooks/__tests__/useBulkActions.removido.test.ts",
@@ -26128,15 +26119,14 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
    "tipo": "unit",
-   "linhas": 261,
+   "linhas": 191,
    "testa": [
     "supabase/functions/_shared/validation.ts",
     "supabase/functions/elevenlabs-webhook/index.ts",
     "supabase/functions/gmail-webhook/index.ts",
-    "supabase/functions/sync-call-records/index.ts",
     "supabase/functions/whatsapp-webhook/index.ts"
    ],
-   "casos": 12
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/webhook-signature-ambiguity.test.ts",
@@ -26759,15 +26749,6 @@
    "casos": 7
   },
   {
-   "arquivo": "supabase/functions/bitrix-api/index.test.ts",
-   "tipo": "unit",
-   "linhas": 60,
-   "testa": [
-    "supabase/functions/bitrix-api/index.ts"
-   ],
-   "casos": 3
-  },
-  {
    "arquivo": "supabase/functions/chatbot-l1/index.test.ts",
    "tipo": "unit",
    "linhas": 878,
@@ -27121,11 +27102,11 @@
   {
    "arquivo": "supabase/functions/get-sip-password/index.test.ts",
    "tipo": "unit",
-   "linhas": 166,
+   "linhas": 196,
    "testa": [
     "supabase/functions/get-sip-password/index.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "supabase/functions/gmail-cron-sync/reauth-e-backoff.test.ts",
@@ -27520,15 +27501,6 @@
     "supabase/functions/status/index.ts"
    ],
    "casos": 3
-  },
-  {
-   "arquivo": "supabase/functions/sync-call-records/index.test.ts",
-   "tipo": "unit",
-   "linhas": 154,
-   "testa": [
-    "supabase/functions/sync-call-records/index.ts"
-   ],
-   "casos": 13
   },
   {
    "arquivo": "supabase/functions/talkx-ai/index.test.ts",
@@ -28591,7 +28563,7 @@
   {
    "arquivo": "tests/contracts/telefonia-contrato-docs.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 222,
+   "linhas": 232,
    "testa": [],
    "casos": 7
   },
@@ -29369,7 +29341,6 @@
   "src/components/inbox/useChatMediaSending.ts": 3,
   "src/components/inbox/useFileUploadLogic.ts": 4,
   "src/components/inbox/useGlobalSearchData.ts": 4,
-  "src/components/integrations/BitrixIntegrationView.tsx": 1,
   "src/components/integrations/GmailIntegrationCard.tsx": 3,
   "src/components/integrations/GoogleCalendarIntegration.tsx": 2,
   "src/components/integrations/IntegrationsHub.tsx": 2,
@@ -29509,6 +29480,7 @@
   "src/components/settings/LanguageSelector.tsx": 1,
   "src/components/settings/MediaLibraryAdmin.tsx": 5,
   "src/components/settings/MessagesSettings.tsx": 1,
+  "src/components/settings/ProfileDataSettings.tsx": 1,
   "src/components/settings/ProfileSettings.tsx": 1,
   "src/components/settings/SLAConfigurationManager.tsx": 1,
   "src/components/settings/SLARulesManager.tsx": 1,
@@ -29999,7 +29971,6 @@
   "src/hooks/integrations/evolutionApi.types.ts": 2,
   "src/hooks/integrations/multiplixActionErrors.ts": 1,
   "src/hooks/integrations/multiplixResume.ts": 1,
-  "src/hooks/integrations/useBitrixApi.ts": 1,
   "src/hooks/integrations/useCatalogContactSearch.ts": 3,
   "src/hooks/integrations/useCatalogRecentSends.ts": 5,
   "src/hooks/integrations/useCatalogSendCounts.ts": 1,
@@ -30579,7 +30550,6 @@
   "supabase/functions/auto-close-conversations/index.ts": 1,
   "supabase/functions/automation-suggest-reply/index.ts": 1,
   "supabase/functions/batch-fetch-avatars/index.ts": 2,
-  "supabase/functions/bitrix-api/index.ts": 1,
   "supabase/functions/chatbot-l1/index.ts": 1,
   "supabase/functions/classify-audio-meme/index.ts": 2,
   "supabase/functions/classify-emoji/index.ts": 2,
@@ -30640,7 +30610,6 @@
   "supabase/functions/send-scheduled-report/index.ts": 1,
   "supabase/functions/sentiment-alert/index.ts": 1,
   "supabase/functions/status/index.ts": 1,
-  "supabase/functions/sync-call-records/index.ts": 2,
   "supabase/functions/talkx-ai/index.ts": 1,
   "supabase/functions/talkx-data-jobs/index.ts": 1,
   "supabase/functions/talkx-link/index.ts": 1,

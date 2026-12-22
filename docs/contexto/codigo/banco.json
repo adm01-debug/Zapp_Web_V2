@@ -6649,8 +6649,7 @@
    },
    "usada_no_front": 5,
    "usada_em_edges": [
-    "get-call-recording",
-    "sync-call-records"
+    "get-call-recording"
    ],
    "triggers": [
     "trg_prevent_call_contact_redirect"
@@ -10225,7 +10224,6 @@
     "assistant-gateway",
     "auto-close-conversations",
     "batch-fetch-avatars",
-    "bitrix-api",
     "chatbot-l1",
     "copilot-live",
     "crm-integration",
@@ -40184,7 +40182,7 @@
   {
    "nome": "is_admin_or_supervisor",
    "definida": true,
-   "usada_em": 29
+   "usada_em": 28
   },
   {
    "nome": "is_contact_visible_to_user",

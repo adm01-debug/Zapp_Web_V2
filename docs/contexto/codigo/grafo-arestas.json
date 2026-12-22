@@ -5341,14 +5341,6 @@
    "src/lib/postgrestFilters.ts",
    "src/lib/tag-colors.ts"
   ],
-  "src/components/integrations/BitrixIntegrationView.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/hooks/integrations/useBitrixApi.ts",
-   "src/integrations/supabase/client.ts",
-   "src/lib/invokeEdge.ts"
-  ],
   "src/components/integrations/GmailIntegrationCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -5372,7 +5364,6 @@
    "src/components/ui/tooltip.tsx"
   ],
   "src/components/integrations/IntegrationsHub.tsx": [
-   "src/components/integrations/BitrixIntegrationView.tsx",
    "src/components/integrations/GmailIntegrationCard.tsx",
    "src/components/integrations/N8nIntegrationView.tsx",
    "src/components/integrations/SentryIntegrationView.tsx",
@@ -6625,12 +6616,14 @@
   ],
   "src/components/settings/AppearanceSettings.tsx": [
    "src/components/settings/AvatarUpload.tsx",
+   "src/components/settings/ProfileDataSettings.tsx",
    "src/components/theme/ChatTextSize.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/motion.tsx",
    "src/components/ui/select.tsx",
+   "src/hooks/auth/useAuth.tsx",
    "src/hooks/ui/useDensity.ts",
    "src/i18n/index.ts"
   ],
@@ -6803,6 +6796,14 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/business/useBusinessHours.ts",
    "src/hooks/inbox/useConnectionsManager.ts"
+  ],
+  "src/components/settings/ProfileDataSettings.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/hooks/auth/useSecureProfile.ts",
+   "src/lib/localDay.ts",
+   "src/types/index.ts"
   ],
   "src/components/settings/ProfileSettings.tsx": [
    "src/components/ui/button.tsx",
@@ -10261,7 +10262,6 @@
   ],
   "src/hooks/integrations/index.ts": [
    "src/hooks/integrations/evolutionApi.types.ts",
-   "src/hooks/integrations/useBitrixApi.ts",
    "src/hooks/integrations/useChatbotFlows.ts",
    "src/hooks/integrations/useCustomEmojis.ts",
    "src/hooks/integrations/useEvolutionApi.ts",
@@ -10280,10 +10280,6 @@
   ],
   "src/hooks/integrations/multiplixActionErrors.ts": [
    "src/lib/invokeEdge.ts"
-  ],
-  "src/hooks/integrations/useBitrixApi.ts": [
-   "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
   ],
   "src/hooks/integrations/useCatalogContactPreset.ts": [
    "src/components/catalog/useSendProduct.ts",
@@ -12765,9 +12761,6 @@
    "supabase/functions/_shared/evolution-send.ts",
    "supabase/functions/_shared/validation.ts"
   ],
-  "supabase/functions/bitrix-api/index.ts": [
-   "supabase/functions/_shared/validation.ts"
-  ],
   "supabase/functions/chatbot-l1/index.ts": [
    "supabase/functions/_shared/ai-citations.ts",
    "supabase/functions/_shared/ai-generate.ts",
@@ -13141,10 +13134,6 @@
   ],
   "supabase/functions/status/index.ts": [
    "supabase/functions/_shared/observability.ts",
-   "supabase/functions/_shared/validation.ts"
-  ],
-  "supabase/functions/sync-call-records/index.ts": [
-   "supabase/functions/_shared/cron-secret-auth.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/talkx-ai/index.ts": [

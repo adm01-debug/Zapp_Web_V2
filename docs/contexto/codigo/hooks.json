@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 620,
+ "total": 619,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -2997,7 +2997,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 127,
+   "usado_por": 128,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -3162,8 +3162,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/settings/ProfileDataSettings.tsx",
     "src/components/settings/ProfileSettings.tsx",
     "src/hooks/auth/index.ts"
    ],
@@ -9600,29 +9601,6 @@
     "src/hooks/inbox/index.ts"
    ],
    "coberto_por_testes": 3
-  },
-  {
-   "arquivo": "src/hooks/integrations/useBitrixApi.ts",
-   "hooks_exportados": [
-    "useBitrixApi"
-   ],
-   "linhas": 251,
-   "dominio": "hooks/integrations",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [
-    "bitrix-api"
-   ],
-   "hooks_internos": [
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 2,
-   "usado_por_arquivos": [
-    "src/components/integrations/BitrixIntegrationView.tsx",
-    "src/hooks/integrations/index.ts"
-   ],
-   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/integrations/useCatalogContactPreset.ts",

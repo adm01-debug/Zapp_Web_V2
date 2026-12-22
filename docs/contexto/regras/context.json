@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3348814a4365a2f80b38861b234b1a8ca328fbe7",
+  "sha": "437660160dad402041441a4d32847df489ee9d7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-22 10:46 UTC",
-  "files_total": 15439,
-  "code_files": 8896,
-  "code_lines": 1360556
+  "generated_at": "2026-12-22 13:29 UTC",
+  "files_total": 15433,
+  "code_files": 8890,
+  "code_lines": 1359269
  },
  "version": "1.3.2",
- "facts_hash": "dc6498f7cfae55d2",
+ "facts_hash": "818f3c3f288e5320",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -370,7 +370,7 @@
   "languages": {
    ".sql": 3209,
    ".tsx": 2738,
-   ".ts": 2307,
+   ".ts": 2301,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -396,7 +396,6 @@
     "talkx-link",
     "searchbox-budget-alert",
     "send-scheduled-report",
-    "sync-call-records",
     "ai-usage-outbox-drain",
     "eventos-despachante",
     "eventos-inbox",
@@ -86935,32 +86934,6 @@
     "idempotency": false
    },
    {
-    "name": "bitrix-api",
-    "file": "supabase/functions/bitrix-api/index.ts",
-    "methods": [
-     "POST?"
-    ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [
-     "contacts",
-     "profiles"
-    ],
-    "env": [
-     "BITRIX_INTEGRACAO_DESATIVADA",
-     "BITRIX_WEBHOOK_URL",
-     "SUPABASE_ANON_KEY",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "",
-    "errors": [],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": false
-   },
-   {
     "name": "chatbot-l1",
     "file": "supabase/functions/chatbot-l1/index.ts",
     "methods": [
@@ -88593,29 +88566,6 @@
     ],
     "env": [
      "ZAPP_BUILD_ID"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "",
-    "errors": [],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": false
-   },
-   {
-    "name": "sync-call-records",
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "methods": [
-     "POST?"
-    ],
-    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [
-     "calls",
-     "profiles"
-    ],
-    "env": [
-     "BITRIX_INTEGRACAO_DESATIVADA",
-     "BITRIX_WEBHOOK_URL"
     ],
     "external": [],
     "invokes": [],
@@ -91468,10 +91418,6 @@
     "file": "src/hooks/inbox/useSentimentAlerts.ts"
    },
    {
-    "name": "useBitrixApi",
-    "file": "src/hooks/integrations/useBitrixApi.ts"
-   },
-   {
     "name": "useCatalogQuickSearch",
     "file": "src/hooks/integrations/useCatalogQuickSearch.ts"
    },
@@ -93322,7 +93268,7 @@
   {
    "module": "scripts",
    "files": 525,
-   "lines": 111087,
+   "lines": 111092,
    "tables": [
     "a",
     "alem_do_limite",
@@ -93660,7 +93606,7 @@
   {
    "module": "src/components",
    "files": 2523,
-   "lines": 425849,
+   "lines": 425860,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94008,8 +93954,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1216,
-   "lines": 192850,
+   "files": 1214,
+   "lines": 192428,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -94243,7 +94189,6 @@
     "src/hooks/__tests__/useAudioRecorder.test.ts",
     "src/hooks/__tests__/useAuth.test.tsx",
     "src/hooks/__tests__/useAutoCloseConversations.test.tsx",
-    "src/hooks/__tests__/useBitrixApi.test.ts",
     "src/hooks/__tests__/useBulkActions.removido.test.ts",
     "src/hooks/__tests__/useBusinessHours.test.tsx",
     "src/hooks/__tests__/useCRUD.test.tsx",
@@ -94302,7 +94247,8 @@
     "src/hooks/__tests__/useOnboarding.test.tsx",
     "src/hooks/__tests__/useOnboardingChecklist.test.tsx",
     "src/hooks/__tests__/useParallax.test.ts",
-    "src/hooks/__tests__/usePerformance.test.ts"
+    "src/hooks/__tests__/usePerformance.test.ts",
+    "src/hooks/__tests__/usePerformanceOptimizations.test.ts"
    ]
   },
   {
@@ -95128,8 +95074,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 512,
-   "lines": 153582,
+   "files": 508,
+   "lines": 152691,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -95588,7 +95534,7 @@
   {
    "module": "tests",
    "files": 101,
-   "lines": 22124,
+   "lines": 22134,
    "tables": [
     "audit_logs",
     "conversation_analyses",
@@ -95986,11 +95932,7 @@
      "src/hooks/chat/useConversationHistoryTimeline.ts",
      "src/hooks/communication/useCalls.ts",
      "src/hooks/communication/useIncomingCallListener.ts",
-     "supabase/functions/get-call-recording/index.ts",
-     "supabase/functions/sync-call-records/index.ts"
-    ],
-    "update": [
-     "supabase/functions/sync-call-records/index.ts"
+     "supabase/functions/get-call-recording/index.ts"
     ]
    },
    "carriers": {
@@ -96294,7 +96236,6 @@
      "supabase/functions/assistant-gateway/index.ts",
      "supabase/functions/auto-close-conversations/index.ts",
      "supabase/functions/batch-fetch-avatars/index.ts",
-     "supabase/functions/bitrix-api/index.ts",
      "supabase/functions/chatbot-l1/index.ts",
      "supabase/functions/copilot-live/index.ts",
      "supabase/functions/crm-integration/index.ts",
@@ -96345,9 +96286,6 @@
     ],
     "delete": [
      "supabase/functions/_shared/evolution-sync-actions.ts"
-    ],
-    "upsert": [
-     "supabase/functions/bitrix-api/index.ts"
     ]
    },
    "contatos": {
@@ -98607,7 +98545,6 @@
     "duration_seconds",
     "ended_at",
     "id",
-    "peer_number",
     "recording_status",
     "recording_url",
     "started_at",
@@ -99859,15 +99796,6 @@
    "BASELINE_SO": [
     "scripts/qa/contatos-redesign-baseline.cjs"
    ],
-   "BITRIX_INTEGRACAO_DESATIVADA": [
-    "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
-    "supabase/functions/bitrix-api/index.ts",
-    "supabase/functions/sync-call-records/index.ts"
-   ],
-   "BITRIX_WEBHOOK_URL": [
-    "supabase/functions/bitrix-api/index.ts",
-    "supabase/functions/sync-call-records/index.ts"
-   ],
    "CAPTURA_DIR": [
     "e2e/tarefas-linha-de-base.spec.ts"
    ],
@@ -100706,6 +100634,12 @@
    "SIP_PASSWORD": [
     "supabase/functions/get-sip-password/index.ts"
    ],
+   "SIP_SERVER": [
+    "supabase/functions/get-sip-password/index.test.ts"
+   ],
+   "SIP_USER": [
+    "supabase/functions/get-sip-password/index.test.ts"
+   ],
    "SNAPSHOT_DIR": [
     "scripts/supabase_snapshot/snapshot.py"
    ],
@@ -100762,7 +100696,6 @@
     "supabase/functions/_shared/observability.ts",
     "supabase/functions/_shared/validation.ts",
     "supabase/functions/assistant-gateway/index.ts",
-    "supabase/functions/bitrix-api/index.ts",
     "supabase/functions/cleanup-rate-limit-logs/index.ts",
     "supabase/functions/evolution-api/index.ts",
     "supabase/functions/external-db-proxy/index.ts",
@@ -100819,7 +100752,6 @@
     "supabase/functions/ai-suggest-reply/index.test.ts",
     "supabase/functions/ai-transcribe-audio/index.ts",
     "supabase/functions/ai-usage-outbox-drain/index.ts",
-    "supabase/functions/bitrix-api/index.ts",
     "supabase/functions/cliente-respondeu-despachar/index.ts",
     "supabase/functions/copilot-live/index.ts",
     "supabase/functions/eventos-despachante/index.ts",
@@ -100868,7 +100800,6 @@
     "supabase/functions/ai-transcribe-audio/index.ts",
     "supabase/functions/ai-usage-outbox-drain/index.ts",
     "supabase/functions/assistant-gateway/index.ts",
-    "supabase/functions/bitrix-api/index.ts",
     "supabase/functions/cliente-respondeu-despachar/index.ts",
     "supabase/functions/copilot-live/index.ts",
     "supabase/functions/eventos-despachante/index.ts",
@@ -101608,7 +101539,6 @@
     "supabase/functions/ai-proxy/index.ts",
     "supabase/functions/auto-close-conversations/index.ts",
     "supabase/functions/batch-fetch-avatars/index.ts",
-    "supabase/functions/bitrix-api/index.ts",
     "supabase/functions/cleanup-rate-limit-logs/index.ts",
     "supabase/functions/connection-health-check/index.ts",
     "supabase/functions/crm-integration/index.ts",
@@ -102288,10 +102218,6 @@
    "batch-fetch-avatars": [
     "src/hooks/chat/useNewConversation.ts",
     "src/hooks/inbox/useInboxBulkActions.ts"
-   ],
-   "bitrix-api": [
-    "src/components/integrations/BitrixIntegrationView.tsx",
-    "src/hooks/integrations/useBitrixApi.ts"
    ],
    "chatbot-l1": [
     "src/components/settings/ChatbotL1Config.tsx"
@@ -103790,14 +103716,6 @@
     "chain": []
    },
    {
-    "file": "supabase/functions/bitrix-api/index.ts",
-    "name": "BitrixBodySchema",
-    "kind": "object",
-    "body": "{ action: z.enum([ 'list', 'get', 'create', 'update', 'delete', 'register_call', 'finish_call', 'attach_record', 'sync_contacts', 'push_contact', 'create_lead_from_conversation', ]), entityType: z.enum(['lead', 'contact', 'deal', 'activity', 'call']).optional(), entityId: z.string().max(100).optional(), data: z.record(z.unknown()).optional(), filters: z.record(z.unknown()).optional(), }",
-    "refines": [],
-    "chain": []
-   },
-   {
     "file": "supabase/functions/create-user/index.ts",
     "name": "bodySchema",
     "kind": "object",
@@ -104425,6 +104343,11 @@
     "file": "src/components/settings/EmailSignaturesSettings.tsx",
     "field": "email-signature-name",
     "rules": "max"
+   },
+   {
+    "file": "src/components/settings/ProfileDataSettings.tsx",
+    "field": "idAniversario",
+    "rules": "type=date"
    },
    {
     "file": "src/components/settings/ProfileSettings.tsx",
@@ -111637,14 +111560,6 @@
     "msg": "Preencha título e conteúdo"
    },
    {
-    "file": "src/components/integrations/BitrixIntegrationView.tsx",
-    "msg": " className="
-   },
-   {
-    "file": "src/components/integrations/BitrixIntegrationView.tsx",
-    "msg": "Erro ao sincronizar contatos"
-   },
-   {
     "file": "src/components/integrations/GmailIntegrationCard.tsx",
     "msg": " className="
    },
@@ -112027,6 +111942,10 @@
    {
     "file": "src/components/settings/MessagesSettings.tsx",
     "msg": ";\nimport { Textarea } from "
+   },
+   {
+    "file": "src/components/settings/ProfileDataSettings.tsx",
+    "msg": " data-testid="
    },
    {
     "file": "src/components/settings/ScheduleSettings.tsx",
@@ -124857,18 +124776,6 @@
     "text": "* Valida a saída crua do modelo SEM coagir nada (mesma regra do"
    },
    {
-    "file": "supabase/functions/bitrix-api/index.ts",
-    "text": "* O Bitrix sinaliza rejeicao de negocio com HTTP 200 e envelope"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/index.ts",
-    "text": "* Regra: HTTP nao-ok -> 502 (falha do provedor; a mensagem interna nao vai ao"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/index.ts",
-    "text": "R2-API-018: erro por item nao pode sumir numa contagem menor. Cada"
-   },
-   {
     "file": "supabase/functions/chatbot-l1/index.ts",
     "text": "que liga as palavras com AND — \"Oi, qual o prazo de entrega para São Paulo?\""
    },
@@ -125879,30 +125786,6 @@
    {
     "file": "supabase/functions/send-scheduled-report/index.ts",
     "text": "regra; o relatório agendado passa a usá-la também."
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "text": "- **Identidade com DDD**, nao apenas os ultimos 9 digitos: um numero de outro DDD nao"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "text": "nacional plausivel (10 ou 11 digitos). Mantem o **DDD** — casar apenas pelos ultimos digitos"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "text": "nao pode subir um servidor na porta 8000.)"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "text": "M-E30: limite por IP antes de comparar o Bearer (o N8N chama a cada 5 min)."
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "text": "e por isso nao pode ficar guardada numa ferramenta de terceiro. A service_role"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "text": "S08-005: o N8N chama isto a cada 5 min; sem prazo um Bitrix lento"
    },
    {
     "file": "supabase/functions/talkx-ai/index.ts",
@@ -137848,11 +137731,6 @@
     "value": "600"
    },
    {
-    "file": "src/components/integrations/BitrixIntegrationView.tsx",
-    "name": "FALHA_CONEXAO",
-    "value": "'Falha na conexão com Bitrix24'"
-   },
-   {
     "file": "src/components/mobile/MobileDrawerMenu.tsx",
     "name": "MAX_RECENTS",
     "value": "5"
@@ -142791,11 +142669,6 @@
     "file": "supabase/functions/send-scheduled-report/index.ts",
     "name": "REPORT_HOUR",
     "value": "8"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "name": "JANELA_SEGUNDOS",
-    "value": "90"
    },
    {
     "file": "supabase/functions/talkx-ai/index.ts",
@@ -162871,10 +162744,6 @@
    {
     "file": "supabase/functions/recover-message-media/index.ts",
     "line": "export const RECOVERY_COOLDOWN_MS = 10 * 60 * 1000;"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "line": "const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();"
    },
    {
     "file": "supabase/functions/talkx-ai/index.ts",
@@ -196577,30 +196446,6 @@
     "name": "(6) alvo fracionário NÃO é arredondado (o arredondamento é condicional ao alvo inteiro)"
    },
    {
-    "file": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
-    "name": "BitrixIntegrationView — configuração no servidor"
-   },
-   {
-    "file": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
-    "name": "não tem campos de URL/domínio e não promete sync bidirecional"
-   },
-   {
-    "file": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
-    "name": "o botão começa habilitado e chama a edge bitrix-api"
-   },
-   {
-    "file": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
-    "name": "segredo ausente: a mensagem da edge aparece na tela e o badge é Erro"
-   },
-   {
-    "file": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
-    "name": "403 da edge vira texto de permissão"
-   },
-   {
-    "file": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
-    "name": "erro do Bitrix no corpo 2xx também aparece"
-   },
-   {
     "file": "src/components/integrations/__tests__/GmailIntegrationCard.apagar-dados.test.tsx",
     "name": "GmailIntegrationCard — limpeza dos dados guardados (PM-48)"
    },
@@ -202635,6 +202480,42 @@
    {
     "file": "src/components/settings/__tests__/MessagesSettings.test.tsx",
     "name": "descreve envio fora do horário, limite de 24 h, exceção com atendente e pré-requisito do horário"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileDataSettings.test.tsx",
+    "name": "Meus dados — autoedição do próprio perfil"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileDataSettings.test.tsx",
+    "name": "nasce com o nome e o aniversário do perfil em vigor"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileDataSettings.test.tsx",
+    "name": "mostra o carregando enquanto o perfil não chegou"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileDataSettings.test.tsx",
+    "name": "salvar chama a RPC update_own_profile só com o campo editado e repõe o perfil vivo"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileDataSettings.test.tsx",
+    "name": "salvar manda o aniversário escolhido no formato da coluna"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileDataSettings.test.tsx",
+    "name": "botão fica bloqueado enquanto nada mudou"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileDataSettings.test.tsx",
+    "name": "nome só com espaços bloqueia o salvar e diz por quê"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileDataSettings.test.tsx",
+    "name": "axe não acusa violações de acessibilidade no formulário"
+   },
+   {
+    "file": "src/components/settings/__tests__/ProfileDataSettings.test.tsx",
+    "name": "apagar o aniversário bloqueia o salvar: a RPC não remove a data"
    },
    {
     "file": "src/components/settings/__tests__/ProfileSettings.test.tsx",
@@ -215939,102 +215820,6 @@
    {
     "file": "src/hooks/__tests__/useAutoCloseConversations.test.tsx",
     "name": "validates inactivity_hours bounds"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "useBitrixApi"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "initializes with loading false"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "initializes with error null"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes listLeads function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes getLead function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes createLead function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes updateLead function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes deleteLead function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes listContacts function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes getContact function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes createContact function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes listDeals function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes getDeal function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes createDeal function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes registerCall function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes finishCall function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes attachCallRecord function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes syncContactsFromBitrix function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes pushContactToBitrix function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "exposes createLeadFromConversation function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "listLeads calls edge function"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "handles invoke error"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "handles response error"
-   },
-   {
-    "file": "src/hooks/__tests__/useBitrixApi.test.ts",
-    "name": "sets loading during API call"
    },
    {
     "file": "src/hooks/__tests__/useBulkActions.removido.test.ts",
@@ -254197,26 +253982,6 @@
     "name": "whatsapp-webhook: limiter liberando -> segue até o gate HMAC (401 sem assinatura)"
    },
    {
-    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
-    "name": "sync-call-records: limiter negando -> 429 mesmo com Bearer válido, sem chamar o Bitrix"
-   },
-   {
-    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
-    "name": "sync-call-records (A-056): a service_role NAO e mais senha de entrada -> 401"
-   },
-   {
-    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
-    "name": "sync-call-records (A-056): o segredo dedicado passa do gate do Bearer"
-   },
-   {
-    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
-    "name": "sync-call-records (onda 0): sem a chave de religação, a integração responde 410 antes do limiter"
-   },
-   {
-    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
-    "name": "sync-call-records: limiter liberando -> segue até o gate do Bearer (401 sem token)"
-   },
-   {
     "file": "supabase/functions/_shared/__tests__/webhook-signature-ambiguity.test.ts",
     "name": "IA-013: chave repetida no header é recusada (nada de "
    },
@@ -256649,18 +256414,6 @@
     "name": "batch-fetch-avatars: 6ª chamada do mesmo IP em 60s recebe 429 sem varrer contatos"
    },
    {
-    "file": "supabase/functions/bitrix-api/index.test.ts",
-    "name": "Bitrix desativado: OPTIONS segue respondendo o preflight CORS"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/index.test.ts",
-    "name": "Bitrix desativado: POST autenticado responde 410 sem chamar provedor nem banco"
-   },
-   {
-    "file": "supabase/functions/bitrix-api/index.test.ts",
-    "name": "Bitrix desativado: GET também responde 410"
-   },
-   {
     "file": "supabase/functions/chatbot-l1/index.test.ts",
     "name": "IA-CHATBOT-001: flow de OUTRA conexão não atende esta conexão (nada é respondido)"
    },
@@ -258786,7 +258539,7 @@
    },
    {
     "file": "supabase/functions/get-sip-password/index.test.ts",
-    "name": "T15: sem variáveis de ambiente usa os defaults (o hardcode que saiu do front)"
+    "name": "T15: sem variáveis de ambiente não há central padrão (nada de Bitrix embutido)"
    },
    {
     "file": "supabase/functions/get-sip-password/index.test.ts",
@@ -258819,6 +258572,10 @@
    {
     "file": "supabase/functions/get-sip-password/index.test.ts",
     "name": "erro da RPC: 503 com código estável e sem entregar nenhuma senha"
+   },
+   {
+    "file": "supabase/functions/get-sip-password/index.test.ts",
+    "name": "sem SIP_SERVER/SIP_USER: 503 SIP_NOT_CONFIGURED (não 200 com server undefined)"
    },
    {
     "file": "supabase/functions/get-sip-password/index.test.ts",
@@ -261123,58 +260880,6 @@
    {
     "file": "supabase/functions/status/index.test.ts",
     "name": "status: via withRequestId, gera o id quando o cliente não manda"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "T72: a janela e ±90 s em torno do inicio registrado"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "T72: casa pelos ultimos 9 digitos (com ou sem DDI)"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "T72: sem correspondente devolve null - ignorar, nunca criar"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "T72: numero vazio nao casa com todo mundo"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "TEL-RECONCILIATION-001: numero de outro DDD nao recebe vinculo arbitrario"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "TEL-RECONCILIATION-001: ambiguidade real (duas linhas p/ o mesmo numero) e ignorada"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "T72: sem audio, recording_status fica "
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "TEL-RECONCILIATION-001: CALL_FAILED_CODE cru vira end_reason canonico"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "TEL-RECONCILIATION-001: registro sem campo nao apaga o existente com null"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "T72: talk_seconds so entra positivo (duracao ausente ou zero nao sobrescreve)"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "T72: a atualizacao nunca carrega id nem colunas de criacao"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "Bitrix desativado: OPTIONS segue respondendo o preflight CORS"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "Bitrix desativado: POST e GET respondem 410 sem autenticar nem chamar fetch"
    },
    {
     "file": "supabase/functions/talkx-ai/index.test.ts",
@@ -266966,7 +266671,7 @@
    },
    {
     "file": "tests/contracts/telefonia-contrato-docs.contract.test.ts",
-    "name": "D3 = reconciliar com o Bitrix24 e D7 = "
+    "name": "D3 = gravação sem provedor (Bitrix24 descontinuado) e D7 = "
    },
    {
     "file": "tests/contracts/telefonia-contrato-docs.contract.test.ts",
@@ -267405,10 +267110,6 @@
     "call": "notifyFailure"
    },
    {
-    "file": "src/components/integrations/BitrixIntegrationView.tsx",
-    "call": "invoke("
-   },
-   {
     "file": "src/components/monitoring/MonitoringConnectionsList.tsx",
     "call": "invoke("
    },
@@ -267571,10 +267272,6 @@
    {
     "file": "src/hooks/inbox/useSentimentAlerts.ts",
     "call": "notifyCaller"
-   },
-   {
-    "file": "src/hooks/integrations/useBitrixApi.ts",
-    "call": "invoke("
    },
    {
     "file": "src/hooks/integrations/useCatalogQuickSearch.ts",
@@ -304617,7 +304314,6 @@
    "supabase/functions/auth-login/index.ts",
    "supabase/functions/auto-close-conversations/index.ts",
    "supabase/functions/batch-fetch-avatars/index.ts",
-   "supabase/functions/bitrix-api/index.ts",
    "supabase/functions/chatbot-l1/index.test.ts",
    "supabase/functions/chatbot-l1/index.ts",
    "supabase/functions/classify-audio-meme/index.test.ts",
@@ -304706,7 +304402,6 @@
    "supabase/functions/send-rate-limit-alert/index.ts",
    "supabase/functions/send-scheduled-report/index.ts",
    "supabase/functions/sentiment-alert/index.ts",
-   "supabase/functions/sync-call-records/index.ts",
    "supabase/functions/talkx-ai/index.ts",
    "supabase/functions/talkx-data-jobs/index.ts",
    "supabase/functions/talkx-link/index.ts",
@@ -305949,7 +305644,6 @@
    "talkx-link",
    "searchbox-budget-alert",
    "send-scheduled-report",
-   "sync-call-records",
    "ai-usage-outbox-drain",
    "eventos-despachante",
    "eventos-inbox",
@@ -329911,7 +329605,7 @@
    "content": "# Regras de negócio — decididas pelo dono do produto\n\n> Escrito por humanos (entrevista com o dono, 2026-11-03). Entra em `07-REGRAS-DE-NEGOCIO.md` seção A com\n> prioridade sobre o que foi extraído do código. Cada regra diz se **já existe no código** (com a evidência)\n> ou se é **decisão pendente de implementação** — agente que for mexer nesses fluxos deve respeitar a\n> decisão, não o comportamento atual.\n\n## 2. Atores / perfis e o que cada um pode fazer\n\nPapéis reais do sistema (enum `app_role`, `src/lib/appRole.ts:13`): **`admin` · `supervisor` · `agent`**. O rótulo `special_agent` ainda existe no enum do banco até a migration `20261113172000_remove_enum_special_agent` ser aplicada (PR aguardando o dono); nenhuma função, policy ou tela o usa.\n`leader`, `owner` e `customer` **não são papéis**: `owner`/`admin`/`member` são papéis *dentro de um grupo do Team Chat*\n(`team_conversation_members.member_role`, migration `20260927270019`); \"líder\" = supervisor. Medido em 2026-11-03:\n4 admins, 3 supervisores, 4 agentes, 0 `special_agent`.\n\n| Perfil | Pode | Não pode |\n|---|---|---|\n| **admin** | **Só ele** cria e remove a infraestrutura do atendimento: conexões WhatsApp, filas e membros, usuários e seus papéis (`user_roles`), horário comercial, SLA (`sla_configurations`), limites de campanha (`talkx_settings`), automações, chatbot, templates, blacklist, `app_settings`, provedores de IA, bloqueio de IP/país, logs de auditoria. **Único** que apaga dados em massa (contatos, campanhas, playbooks, logs). | — |\n| **supervisor** | Tudo do agente **mais**: enxerga e intervém em **qualquer** conversa e contato (reatribui, muda status, encerra — `is_admin_or_supervisor` em ~120 funções); configura regras de SLA, automações e relatórios agendados; amplia a visibilidade de um agente (`agent_visibility_grants`); vê tentativas de login; **dispara campanhas** (`confirm_talkx_campaign_launch` → `talkx_confirm_launch_unauthorized` para quem não é admin/supervisor). | Criar ou apagar conexão, fila ou usuário; mexer em configuração global. |\n| **agent** | Só o que é dele ou da sua fila (`can_edit_contact` = atendente dono **ou** membro da fila): cria contato, envia mensagem, cria/edita suas tarefas, agendamentos e **rascunhos** de campanha. | Ver ou mexer em conversa que não é sua nem da sua fila; mudar o próprio papel/permissões (`prevent_profile_privilege_escalation`); apagar contato ou mensagem; alterar qualquer configuração; **disparar** campanha. |\n| **special_agent** | **Papel excluído por decisão do dono (2026-11-03).** Era agent + flag `profiles.can_download`; a flag continua existindo no agente comum (protegida por `20261012032331`). Nenhum agente de IA deve atribuir, tratar ou exibir esse papel. Já removido de funções, policies, CHECK de `profiles.role`, `effective_role`, `src/` e edges (`20261103201500`, #2692); o último resíduo — o rótulo no enum `app_role` — sai com `20261113172000_remove_enum_special_agent` (DDL em produção, PR aguardando o dono). | **removido** — 0 usuários |\n\nEvidência: 18 policies RLS citam só `admin`, 10 tabelas só admin lê; funções `effective_role`, `is_admin`,\n`is_admin_or_supervisor`, `can_edit_contact`, `require_contact_edit_permission` (banco ao vivo, 2026-11-03).\n\n## 4. Ciclo de vida / estados e transições permitidas\n\n### 4.1 Conversa (`contacts.conversation_status`)\n\n| Regra | Estado | Evidência |\n|---|---|---|\n| Estados: `open`, `waiting`, `resolved`, `archived`. Transições permitidas: open → waiting/resolved/archived · waiting → open/resolved · resolved → open/archived · archived → open. | **existe** | `supabase/migrations/20260905090000_contacts_fsm_trigger.sql` |\n| **Conversa `waiting` (Aguardando) não pode ir direto para `archived`** (decisão do dono, 2026-11-13): sem atendente, ela sumiria da fila sem ninguém atender. Precisa ser atendida (`open`) ou encerrada (`resolved`) antes; só então pode ser arquivada. O banco recusa com `conversation_waiting_cannot_be_archived` (gatilho de FSM e `set_conversation_status`/`set_conversations_status`); a tela esconde \"Arquivar\" nas conversas aguardando e o arquivamento em lote pula essas conversas e avisa quantas ficaram de fora. Supera a ADR-005 neste ponto. | **existe** (PR #3037) | `supabase/migrations/20261113171300_conversation_status_regras_e_so_por_rpc.sql`; `src/hooks/inbox/conversationArchive.ts` (`canArchiveConversation`) |\n| Quem muda status: admin/supervisor, ou o atendente dono da conversa / membro da fila dela (`can_edit_contact`). | **existe** | `supabase/migrations/20260930090000_harden_status_and_wa_tag_rpc_authorization.sql` (`set_conversation_status`, `require_contact_edit_permission`) |\n| Cliente manda mensagem em conversa `resolved`/`archived` → reabre sozinha: volta para `open` **com o mesmo atendente** se ela tinha dono; sem dono vai para `waiting`. Decisão do dono: manter — as conversas tendem a ficar sempre com os mesmos atendentes, e isso é desejado. | **existe** | `supabase/migrations/20261013210003_reabre_conversa_com_nova_mensagem.sql` (`trg_conversation_reopen_on_inbound`) |\n| Tempo sem resposta do atendente **não** muda o status para `waiting`. Continua como está. | **decisão** (nada a implementar) | — |\n| **SLA de primeira resposta** (decisão 2026-11-03): padrão quando a fila não tem configuração = **amarelo aos 15 min, vermelho aos 30 min**, contando **só em horário comercial** (seg–sex 08:00–18:00; fora dele o relógio para). Amarelo: só a tela do atendente. Vermelho: **push para atendente e supervisor**. **1 h** sem resposta: **e-mail ao supervisor**. **Admin** é avisado quando a **mesma fila** tem **3 ou mais** conversas no vermelho ao mesmo tempo (fila sem gente, não atendente lento). | **parcial** — alertas na tela existem; minutos padrão, pausa fora do horário, push/e-mail e regra do admin são **pendentes** | `sla_alert_events` (`20261011180337`, severidades `warning`/`breached`, visíveis para dono + admin/supervisor); minutos por fila em `sla_configurations` (`20261005151753`); horário comercial em `talkx_settings.business_hours` |\n| Conversa sem nenhuma interação (nem cliente, nem atendente) por **30 dias** → arquivada automaticamente (`archived`). Cliente que escrever depois reabre pela regra acima. | **pendente de implementação** (job `pg_cron` — DDL em produção, exige PR aberta para o dono) | hoje não há job de arquivamento (NÃO VERIFICADO em `cron.job` ao vivo; grep nas migrations não achou) |\n| Fechar de novo uma conversa **sem ela ter sido reaberta** desde o último fechamento é rejeitado (`conversation_closure_requires_reopen`). Reabrir e fechar no mesmo dia **é permitido** — o limite \"um fechamento por dia\" foi removido da operação e vale só nos indicadores. | **existe** | `supabase/migrations/20261007013217_conversation_closures_reopen_same_day.sql:143` (drop do índice diário) e `:175-179` (guarda) |\n\n### 4.2 Conexão WhatsApp (`whatsapp_connections`) — regra dos três níveis\n\nPrincípio: **o atendente nunca pode mandar mensagem sem saber que a conexão caiu**, mas queda rápida não\nvira alerta para ninguém. A sonda `connection-health-check` roda a cada 5 min (pg_cron) e classifica\n`healthy` / `degraded` / `disconnected` com motivos `phantom_session` / `stale_session` / `webhook_silent`\n(`supabase/functions/connection-health-check/index.ts`); reconexão automática por conexão usa\n`auto_reconnect_enabled`, `reconnect_max_attempts`, `reconnect_interval_seconds` (migration `20261012134000`).\n\n| Nível | Quando | O que acontece | Estado |\n|---|---|---|---|\n| **0 — queda rápida** | `disconnected`/`degraded` enquanto a reconexão automática ainda tem tentativas (~15 min) | Ninguém recebe push/e-mail. Na tela, conexão em **amarelo** e a caixa de mensagem avisa \"sem conexão com o WhatsApp — o envio vai falhar até a conexão voltar\". **Hoje o envio falha** (não existe fila offline): `enqueue_outbound_message` recusa com `no_connected_whatsapp_connection` quando não há conexão `connected`. | **implementado** (PR #2677, merge em 2026-11-03): aviso amarelo/vermelho em `src/components/inbox/chat/ConnectionHealthBanner.tsx` + `src/hooks/inbox/useConnectionHealthBanner.ts`. **Lacuna:** o atendente só vê o aviso quando a RPC `get_contact_connection_health` entrar (RLS de `whatsapp_connections` é só admin/supervisor) — DDL pendente |\n| **1 — queda confirmada** | reconexão esgotou as tentativas **ou** motivo `phantom_session` (celular desvinculou; precisa de QR Code) | **Admin e supervisores recebem push + e-mail sempre**, independentemente das preferências (`alert_on_disconnected` etc. só **adicionam** gente, nunca tiram). Atendentes e supervisores da conexão veem bloqueio **vermelho**: \"WhatsApp desconectado — precisa de um novo QR Code (só o admin conecta). Envios falham até reconectar.\" | **implementado** (PR #2677, merge em 2026-11-03): `connection-health-check` escala por nível (`decideEscalation`), push + e-mail obrigatórios para admin/supervisor via `user_roles`, opt-in só adiciona; marcadores por canal em `notifications` (`conn-l1:v1:<tipo>:<id>`) |\n| **2 — persistente** | > 1 h desconectada | Repete o aviso **de hora em hora só para o admin** (nível 2 implica nível 1). Campanhas pausadas por `connection_lost` **retomam** quando a conexão volta (`onConnectionRecovered` → `transition_talkx_campaign` `start`). | **implementado** (PR #2677, merge em 2026-11-03): chave `conn-l2:v1:<tipo>:<id>:<hora>`. Pausa automática ao cair: já existia (`connection_lost`), NÃO VERIFICADO neste PR |\n\nRegra adicional: `degraded` (webhook mudo) conta como nível 0; se durar **mais de 30 min**, sobe para nível 1 —\nwebhook mudo por meia hora significa que mensagens de clientes não estão chegando, tão grave quanto não enviar.\n\nTempos decididos: **15 min** (esgota reconexão) · **30 min** (`degraded` vira nível 1) · **1 h** (nível 2).\n\nReconexão por QR Code (nível 1 em diante): **só o admin** conecta/escaneia — supervisor e atendente **não** (decisão 2026-11-03, corrigida pelo dono). **Pendente de implementação:** hoje o supervisor ainda vê conexões e consegue pedir QR (`get_connection_qr_code` e `get_connection_instance` usam `is_admin_or_supervisor`; policy `whatsapp_connections: Admin supervisor view connections`). O bloqueio vermelho do atendente/supervisor diz \"avise o admin\", não oferece o QR. Alerta de nível 1 continua indo para admin **e** supervisor (supervisor precisa saber, mesmo sem poder reconectar).\n\n## 6. Prazos, limites e quotas — Talk X / campanhas\n\nValores de consentimento: `granted` / `unknown` / `revoked` (não existe `opt_in`;\n`supabase/migrations/20261016010744_consent_status_guard.sql:40`).\n\n| Regra | Estado | Evidência |\n|---|---|---|\n| **Consentimento:** `unknown` **recebe** campanha; `revoked` **nunca** recebe. O setting `require_granted_consent` fica **desligado** (base é de clientes/leads da própria empresa; legítimo interesse com saída fácil). Ligar esse setting hoje zeraria toda campanha: 100% dos contatos ativos estão `unknown`. | **existe** (decisão: manter) | `20261003232707_talkx_lgpd_consentimento_expurgo.sql:32,163`; banco `talkx_settings.require_granted_consent = false` (medido 2026-11-03) |\n| **Toda campanha inclui instrução de saída.** Contato que pedir saída (\"sair\"/\"parar\") vira `revoked` e entra na supressão por **contato e por telefone** — **nunca mais** entra em campanha, nem se for reimportado com outro cadastro. | **existe** (supressão por telefone); instrução de saída no texto é **regra de uso**, não validada pelo sistema | `20261003232707…sql:449,469` (`talkx_suppress_contact`, eixos `contact_id` e `phone`) |\n| **Limite diário: 500 envios por conexão por dia.** Não há limite por hora — o ritmo vem do `speed_profile` (`slow`/`moderate`/`fast`) + intervalo entre envios. | **existe** | banco `talkx_settings.daily_limit_per_connection = 500`; `supabase/functions/talkx-send/index.ts:513-530`; `20260908120000_talkx_segments_templates_events.sql:82` |\n| **Horário comercial é o padrão:** seg–sex 08:00–18:00 (America/Sao_Paulo). **Campanha nova nasce com `business_hours_only = true`**; quem quiser enviar fora do horário desliga de propósito. | **pendente de implementação** — hoje o padrão é `false` no banco e no formulário | `20260908120000…sql:74` (`DEFAULT false`); `src/components/talkx/TalkXCampaignScheduled.tsx:204` (`?? false`); janela avaliada por `talkx_engine_window_open` |\n| **Legado / telefone inválido nunca entra em campanha:** `deleted_at`, `is_lid_legacy` ou telefone fora de `^[0-9]{10,15}$` ficam fora da audiência. O toggle \"Mostrar legados\" da tela de contatos **não** os faz entrar em campanha. | **existe** | `20261003232707…sql:347-349` (`talkx_audience_query`) |\n\nLacuna registrada: `number_reputation.daily_limit` (200, migration `20260409014536…sql:151`) é um contador de\naquecimento de número que **`talkx-send` não consulta** (grep vazio em 2026-11-03) — coluna morta; o único\nlimite efetivo é o `daily_limit_per_connection`.\n\n## 7. Dados pessoais, retenção e LGPD\n\n| Regra | Estado | Evidência |\n|---|---|---|\n| **Dados de atendimento** (contato, mensagens, mídia, gravação de chamada em `calls`) **não expiram**: ficam até um admin excluir (`delete_contact` / `delete_contacts` = soft-delete, registrado em `contact_deletion_audit`; eliminação física só via o fluxo LGPD abaixo). Nenhum agente cria job de expurgo nessas tabelas. | **existe** (não há expurgo; decisão: manter) | cron ao vivo 2026-11-03: só logs técnicos têm retenção (`reconnection-logs-retention-30d`, `search-events-retention`, `purge-qr-attempts`, caches) |\n| **Histórico de campanha Talk X também fica para sempre** (`talkx_recipients`, cliques, IA, mídia, `talkx_delivery_log`). O expurgo `purge_talkx_expired_data` (chamado por `trigger_talkx_engine_tick`, 1×/dia) obedece os prazos em `talkx_settings`: `retention_days_message/clicks/ai = 36.500` dias (a função não tem \"0 = desligado\"; NULL cai no padrão 180 — **não** zere nem apague essas chaves) e, desde 2026-11-03, `talkx_delivery_log` segue `retention_days_message` (antes: 30 dias fixos). **Exceção deliberada:** `retention_days_test_sends = 90` — `talkx_test_send_claims` é idempotência operacional (sem `idempotencyKey` do front, `talkx-send` deriva a chave de instância+telefone+template+mídia; guardar o claim para sempre impediria repetir o mesmo teste). Prazo ≤ 0 em qualquer chave é tratado como 1 dia. | **existe** | migrations `20261102042200` (aplicada 2026-11-03, `delivery_log` sem prazo fixo) e `20261102052200` (guarda ≤ 0 + `test_sends` 90; PR #2686) |\n| **Pedido de exclusão (LGPD, art. 18): atender em até 15 dias**, eliminando **de verdade** contato + mensagens + mídia + gravações. **Atenção:** a exclusão de admin na tela é **soft-delete** — `delete_contact`/`delete_contacts` só fazem `UPDATE contacts SET deleted_at = now()`; mensagens, mídia e `calls` continuam no banco. Hoje **não existe** eliminação definitiva — é **implementação pendente** (função de purga por contato, só admin, registrada em `contact_deletion_audit`). Até lá, o pedido LGPD **não** pode ser dado como atendido só com a exclusão da tela. \"Sair\" de campanha (`revoked`) não apaga dados — só bloqueia envio. | **pendente** (hoje só oculta) | `20260929810000_contacts_can_edit_contact_hoisted_params.sql:143-151,177-185`; `src/components/contacts/useContactsCRUD.ts:244-274` |\n| **Encerramento automático por inatividade (24 h) fica desligado** — coerente com \"sem `waiting`/fechamento por tempo\" (§4.1). Único fechamento automático é o arquivamento aos 30 dias (§4.1, pendente). | **existe** (desligado) | `auto_close_config.is_enabled = false`, `inactivity_hours = 24` (banco ao vivo) |\n\n## 8. Decisões já tomadas (o que NÃO mudar e por quê)\n\n- Reabertura automática mantém o atendente anterior — o dono quer continuidade de atendimento.\n- Não existe \"waiting por inatividade\" — `waiting` é só ação humana ou reabertura sem dono.\n- Alerta de desconexão nível 1 para admin/supervisor **não é opt-out**.\n- **Alerta de conexão sem preferência cadastrada = ligado** (comportamento herdado, `connection-health-check/index.ts` `buildConnectionAlertPrefs`): hoje `connection_alert_preferences` está vazia e os 4 atendentes também recebem push + e-mail no nível 1. **Decisão pendente do dono:** manter (todos avisados) ou padrão desligado para atendente (só admin/supervisor obrigatórios + quem ligar o cartão).\n- **Envio com WhatsApp caído: hoje falha, não enfileira** (medido 2026-11-03: `enqueue_outbound_message` → `no_connected_whatsapp_connection`). **Decisão pendente do dono:** (A) manter — aviso na tela + erro de envio, zero DDL; ou (B) fila offline — guardar a mensagem e enviar quando voltar (exige DDL + worker + regra de expiração). Até decidir, a tela diz a verdade: \"o envio vai falhar\".\n- SLA: 15/30 min em horário comercial; push atendente+supervisor no vermelho; e-mail supervisor após 1 h; admin só com 3+ no vermelho na mesma fila.\n- **Nenhuma área congelada** (decisão 2026-11-03): qualquer módulo pode ser alterado por agente de IA, seguindo o fluxo de PR do `AGENTS.md` (regra 8 continua valendo para DDL, CI, segredos e deleção).\n- Papel `special_agent` **excluído** — só existem admin, supervisor e agent; exportar/baixar é a flag `can_download` do agente.\n- Campanhas: `require_granted_consent` fica desligado; `revoked` nunca recebe; 500/dia por conexão; sem limite por hora.\n- **Talk X — Retomar campanha pausada: um clique, sem confirmação (decisão do dono, 2026-11-13).** O botão \"Retomar\" dispara o envio direto, sem diálogo \"Retomar campanha?\"; o aviso é o do próprio envio (um toast só). Continuam pedindo confirmação: o primeiro disparo (\"Confirmar disparo?\"), pausar (motivo opcional) e cancelar (irreversível). Implementação: `request({ kind: 'resume' })` em `src/components/talkx/useTalkXLifecycle.tsx` executa sem abrir o diálogo, e o mesmo vale para `TalkXCampaignPaused.tsx` e para o caminho sem `onLifecycle` de `useCampaignRowActions.tsx`; trava E2E `e2e/talkx-launch.spec.ts` (passo 4).\n- **Pagamentos (`payment_links`, `contact_purchases`) será removido do sistema** (decisão 2026-11-03). Nenhum agente corrige, estende ou constrói sobre esse módulo; a tarefa pendente é a remoção. Estado medido: as duas tabelas têm **0 linhas** (`inventario/estado/banco.json`), não há edge function de pagamento, e a UI vive em `src/components/inbox/ContactPurchasesPanel.tsx` (aba vendas do inbox), `src/components/contacts/ContactPurchaseHistory.tsx` (painel do contato), `src/hooks/crm/useContactPurchases.ts` e a leitura em `src/hooks/crm/useContactCrm360.ts:181`. Moeda, desconto, expiração e permissões: **não se aplicam**.\n- **ZAPP é de uma empresa só (single-tenant)** — decisão 2026-11-03. Não existe isolamento por empresa e **não deve ser criado**: RLS significa só **papel** (admin / supervisor / agent) e **propriedade** (atendente dono ou membro da fila, `can_edit_contact`). Nenhuma policy nova filtra por `company_id` e nenhuma tabela nova o exige. Estado medido: `company_id` existe só em `multiplix_recipients`, **0 policies** o usam e não há tabela `companies` — a coluna é resíduo, não propagar.\n- Convites de departamento: só admin cria e apaga (decisão 2026-11-01; `src/hooks/team-chat/README.md`).\n- Contato visível = `deleted_at IS NULL` + `is_lid_legacy = false` + telefone `^[0-9]{10,15}$` (decisão D4; `CLAUDE.md` §6).\n- **Multiplix: retomar disparo pausado em um clique; iniciar continua com confirmação** (decisão do dono, 2026-11-13). Retomar só continua a fila que já existe; iniciar um rascunho congela público/blocos e gera a fila, sem volta (`src/components/multiplix/MultiplixMonitor.tsx`). Disparo legado sem fila (pausado com `legacy_queue_unmaterialized`, ou qualquer pausado que nunca gerou fila) não tem \"Retomar\": exige \"Iniciar\" com confirmação, pelo mesmo `confirm` do rascunho. O banco garante a regra: `transition_multiplix_dispatch` recusa `start` de rascunho ou pausado sem fila com `multiplix_dispatch_confirm_required` (migration `20261114130000`), e o \"Iniciar agora\" do composer também passa pelo `confirm`. O \"Retomado\" aparece quando o status vira \"enviando\" (espera de até 15 s), sem aguardar o lote do worker.\n- **Talk X: pausar/cancelar mantêm o diálogo aberto até o servidor responder e mostram o erro no próprio diálogo** (decisão do dono, 2026-11-13). Retomar campanha pausada é um clique, sem diálogo.\n\n## 9. Dúvidas em aberto\n\n1. **Mensagem enviada com WhatsApp caído: falhar (A) ou guardar em fila offline (B)?** — ver §8. Hoje falha.\n2. **Atendente recebe push/e-mail de queda de conexão por padrão?** — ver §8. Hoje recebe (padrão ligado sem preferência).\n\nDemais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: adicionar aqui e avisar o dono.\n"
   }
  ],
- "readme": "# 🚀 ZAPP-WEB (Pronto Talk Suite)\n\n> ⚠️ **Agentes (Claude & afins): leiam [`CLAUDE.md`](./CLAUDE.md) antes de qualquer ação** — define o banco oficial do projeto e a Evolution GO (Hostinger).\n\n![CI](https://github.com/adm01-debug/Zapp_Web_V2/actions/workflows/ci.yml/badge.svg)\n![DB Live Guard](https://github.com/adm01-debug/Zapp_Web_V2/actions/workflows/db-live-guard.yml/badge.svg)\n![E2E logado](https://github.com/adm01-debug/Zapp_Web_V2/actions/workflows/e2e-logado.yml/badge.svg)\n![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)\n![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react)\n![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?logo=supabase)\n![Tailwind](https://img.shields.io/badge/Tailwind-3.4-38B2AC?logo=tailwindcss)\n![License](https://img.shields.io/badge/license-MIT-green)\n\n> Plataforma omnichannel de atendimento ao cliente com WhatsApp, IA integrada, CRM e automações.\n\n**Deploy**: [zapp-web-v2.vercel.app](https://zapp-web-v2.vercel.app)\n\n---\n\n## 📋 Índice\n\n- [Visão Geral](#visão-geral)\n- [Stack Tecnológico](#stack-tecnológico)\n- [Setup Local](#setup-local)\n- [Arquitetura](#arquitetura)\n- [Estrutura do Projeto](#estrutura-do-projeto)\n- [Funcionalidades Principais](#funcionalidades-principais)\n- [Edge Functions](#edge-functions)\n- [Integrações](#integrações)\n- [Segurança](#segurança)\n- [Testes](#testes)\n - [Auditoria](#-auditoria-e-conformidade)\n - [Deploy](#deploy)\n - [Documentação Adicional](#documentação-adicional)\n - [Contribuição](#contribuição)\n\n---\n\n ## 🛡️ Auditoria e Conformidade\n \n O sistema passa por auditorias regulares de segurança e funcionalidade.\n - **Relatório em Markdown:** [docs/audit_report.md](docs/audit_report.md)\n - **Relatório em PDF:** [docs/audit_report.pdf](docs/audit_report.pdf)\n \n *O PDF é gerado manualmente; a geração automática via CI foi removida (PR #915).*\n \n ---\n \n## Visão Geral\n\nZAPP-WEB (Pronto Talk Suite) é uma plataforma completa de atendimento ao cliente que centraliza comunicações via WhatsApp, oferece sugestões de IA, CRM integrado, gamificação de agentes, dashboards analíticos e automações de fluxo.\n\n### Público-alvo\n- Equipes de atendimento ao cliente\n- Gestores de suporte e vendas\n- Empresas que usam WhatsApp Business como canal principal\n\n---\n\n## Stack Tecnológico\n\n| Camada | Tecnologia |\n|--------|-----------|\n| **Frontend** | React 18, TypeScript 5, Vite 5 |\n| **Estilização** | TailwindCSS 3, shadcn/ui, Framer Motion |\n| **Estado** | TanStack React Query, Context API |\n| **Backend** | Supabase (Auth, Database, Storage, Edge Functions, Realtime) |\n| **IA** | Gemini, GPT via Edge Functions |\n| **WhatsApp** | Evolution API v2.3.7+ |\n| **CRM** | Bitrix24 API |\n| **Áudio** | ElevenLabs (TTS, STT, SFX) |\n| **Mapas** | Mapbox GL |\n| **Email** | Resend |\n| **VoIP** | SIP.js |\n\n---\n\n## Setup Local\n\n```bash\n# 1. Clone o repositório\ngit clone git@github.com:adm01-debug/zapp-web.git\ncd zapp-web\n\n# 2. Use a versão correta do Node.js\nnvm use\n\n# 3. Instale dependências\nbun install  # ou npm install\n\n# 4. Configure variáveis de ambiente\ncp .env.example .env.local\n\n# 5. Inicie o servidor de desenvolvimento\nbun run dev\n```\n\n### Variáveis de ambiente obrigatórias:\n- `VITE_SUPABASE_URL` - URL do projeto Supabase\n- `VITE_SUPABASE_ANON_KEY` - Chave pública do Supabase\n\n---\n\n## Arquitetura\n\n```\n┌─────────────────────────────────────────┐\n│            React SPA (Vite)             │\n│  ┌───────┐ ┌────────┐ ┌──────────────┐ │\n│  │ Pages │ │ Hooks  │ │ Components   │ │\n│  └───┬───┘ └───┬────┘ └──────┬───────┘ │\n│      └─────────┼─────────────┘         │\n│            ┌───┴───┐                    │\n│            │ Query │ (TanStack)         │\n│            └───┬───┘                    │\n└────────────────┼────────────────────────┘\n                 │ HTTPS\n┌────────────────┼────────────────────────┐\n│              Supabase                   │\n│  ┌──────┐ ┌────┐ ┌─────────┐ ┌──────┐  │\n│  │ Auth │ │ DB │ │ Storage │ │ Real │  │\n│  └──────┘ └────┘ …",
+ "readme": "# 🚀 ZAPP-WEB (Pronto Talk Suite)\n\n> ⚠️ **Agentes (Claude & afins): leiam [`CLAUDE.md`](./CLAUDE.md) antes de qualquer ação** — define o banco oficial do projeto e a Evolution GO (Hostinger).\n\n![CI](https://github.com/adm01-debug/Zapp_Web_V2/actions/workflows/ci.yml/badge.svg)\n![DB Live Guard](https://github.com/adm01-debug/Zapp_Web_V2/actions/workflows/db-live-guard.yml/badge.svg)\n![E2E logado](https://github.com/adm01-debug/Zapp_Web_V2/actions/workflows/e2e-logado.yml/badge.svg)\n![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)\n![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react)\n![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?logo=supabase)\n![Tailwind](https://img.shields.io/badge/Tailwind-3.4-38B2AC?logo=tailwindcss)\n![License](https://img.shields.io/badge/license-MIT-green)\n\n> Plataforma omnichannel de atendimento ao cliente com WhatsApp, IA integrada, CRM e automações.\n\n**Deploy**: [zapp-web-v2.vercel.app](https://zapp-web-v2.vercel.app)\n\n---\n\n## 📋 Índice\n\n- [Visão Geral](#visão-geral)\n- [Stack Tecnológico](#stack-tecnológico)\n- [Setup Local](#setup-local)\n- [Arquitetura](#arquitetura)\n- [Estrutura do Projeto](#estrutura-do-projeto)\n- [Funcionalidades Principais](#funcionalidades-principais)\n- [Edge Functions](#edge-functions)\n- [Integrações](#integrações)\n- [Segurança](#segurança)\n- [Testes](#testes)\n - [Auditoria](#-auditoria-e-conformidade)\n - [Deploy](#deploy)\n - [Documentação Adicional](#documentação-adicional)\n - [Contribuição](#contribuição)\n\n---\n\n ## 🛡️ Auditoria e Conformidade\n \n O sistema passa por auditorias regulares de segurança e funcionalidade.\n - **Relatório em Markdown:** [docs/audit_report.md](docs/audit_report.md)\n - **Relatório em PDF:** [docs/audit_report.pdf](docs/audit_report.pdf)\n \n *O PDF é gerado manualmente; a geração automática via CI foi removida (PR #915).*\n \n ---\n \n## Visão Geral\n\nZAPP-WEB (Pronto Talk Suite) é uma plataforma completa de atendimento ao cliente que centraliza comunicações via WhatsApp, oferece sugestões de IA, CRM integrado, gamificação de agentes, dashboards analíticos e automações de fluxo.\n\n### Público-alvo\n- Equipes de atendimento ao cliente\n- Gestores de suporte e vendas\n- Empresas que usam WhatsApp Business como canal principal\n\n---\n\n## Stack Tecnológico\n\n| Camada | Tecnologia |\n|--------|-----------|\n| **Frontend** | React 18, TypeScript 5, Vite 5 |\n| **Estilização** | TailwindCSS 3, shadcn/ui, Framer Motion |\n| **Estado** | TanStack React Query, Context API |\n| **Backend** | Supabase (Auth, Database, Storage, Edge Functions, Realtime) |\n| **IA** | Gemini, GPT via Edge Functions |\n| **WhatsApp** | Evolution API v2.3.7+ |\n| **CRM** | CRM 360 interno (Zapp/Singu) |\n| **Áudio** | ElevenLabs (TTS, STT, SFX) |\n| **Mapas** | Mapbox GL |\n| **Email** | Resend |\n| **VoIP** | SIP.js |\n\n---\n\n## Setup Local\n\n```bash\n# 1. Clone o repositório\ngit clone git@github.com:adm01-debug/zapp-web.git\ncd zapp-web\n\n# 2. Use a versão correta do Node.js\nnvm use\n\n# 3. Instale dependências\nbun install  # ou npm install\n\n# 4. Configure variáveis de ambiente\ncp .env.example .env.local\n\n# 5. Inicie o servidor de desenvolvimento\nbun run dev\n```\n\n### Variáveis de ambiente obrigatórias:\n- `VITE_SUPABASE_URL` - URL do projeto Supabase\n- `VITE_SUPABASE_ANON_KEY` - Chave pública do Supabase\n\n---\n\n## Arquitetura\n\n```\n┌─────────────────────────────────────────┐\n│            React SPA (Vite)             │\n│  ┌───────┐ ┌────────┐ ┌──────────────┐ │\n│  │ Pages │ │ Hooks  │ │ Components   │ │\n│  └───┬───┘ └───┬────┘ └──────┬───────┘ │\n│      └─────────┼─────────────┘         │\n│            ┌───┴───┐                    │\n│            │ Query │ (TanStack)         │\n│            └───┬───┘                    │\n└────────────────┼────────────────────────┘\n                 │ HTTPS\n┌────────────────┼────────────────────────┐\n│              Supabase                   │\n│  ┌──────┐ ┌────┐ ┌─────────┐ ┌──────┐  │\n│  │ Auth │ │ DB │ │ Storage │ │ Real │  │\n│ …",
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
@@ -351972,7 +351666,7 @@
   },
   "scripts/edge-deploy/manifest.unit.mjs": {
    "path": "scripts/edge-deploy/manifest.unit.mjs",
-   "lines": 303,
+   "lines": 308,
    "rule_comments": [
     "Known orphan must NOT throw"
    ]
@@ -367826,7 +367520,7 @@
   },
   "src/components/docs/featuresSectionsData.ts": {
    "path": "src/components/docs/featuresSectionsData.ts",
-   "lines": 422,
+   "lines": 421,
    "exports": [
     "interface FeatureSection",
     "const sections",
@@ -383157,29 +382851,6 @@
     "Preencha título e conteúdo"
    ]
   },
-  "src/components/integrations/BitrixIntegrationView.tsx": {
-   "path": "src/components/integrations/BitrixIntegrationView.tsx",
-   "lines": 152,
-   "exports": [
-    "function BitrixIntegrationView"
-   ],
-   "invokes": [
-    "bitrix-api"
-   ],
-   "errors": [
-    " className=",
-    "Erro ao sincronizar contatos"
-   ],
-   "params": [
-    {
-     "name": "FALHA_CONEXAO",
-     "value": "'Falha na conexão com Bitrix24'"
-    }
-   ],
-   "side_effects": [
-    "invoke("
-   ]
-  },
   "src/components/integrations/GmailIntegrationCard.tsx": {
    "path": "src/components/integrations/GmailIntegrationCard.tsx",
    "lines": 307,
@@ -383212,7 +382883,7 @@
   },
   "src/components/integrations/IntegrationsHub.tsx": {
    "path": "src/components/integrations/IntegrationsHub.tsx",
-   "lines": 106,
+   "lines": 96,
    "exports": [
     "function IntegrationsHub"
    ],
@@ -383265,24 +382936,6 @@
     ";\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from ",
     "Informe o DSN do Sentry",
     "Integração real com o Sentry ainda não está disponível"
-   ]
-  },
-  "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx": {
-   "path": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
-   "lines": 78,
-   "is_test": true,
-   "errors": [
-    ")).toHaveTextContent(",
-    ")).toHaveTextContent(msg);\n    expect(screen.getByText("
-   ],
-   "doc": "A tela do Bitrix24 pedia URL do webhook e domínio que ficavam só no estado local e eram ignorados: o teste de conexão validava o segredo `BITRIX_WEBHOOK_URL` do servidor. Este teste prova que a tela não tem mais esses campos, que o botão chama a edge real e que a mensagem da edge (lida do corpo do e …",
-   "tests": [
-    "BitrixIntegrationView — configuração no servidor",
-    "não tem campos de URL/domínio e não promete sync bidirecional",
-    "o botão começa habilitado e chama a edge bitrix-api",
-    "segredo ausente: a mensagem da edge aparece na tela e o badge é Erro",
-    "403 da edge vira texto de permissão",
-    "erro do Bitrix no corpo 2xx também aparece"
    ]
   },
   "src/components/integrations/__tests__/GmailIntegrationCard.apagar-dados.test.tsx": {
@@ -390141,7 +389794,7 @@
   },
   "src/components/settings/AppearanceSettings.tsx": {
    "path": "src/components/settings/AppearanceSettings.tsx",
-   "lines": 176,
+   "lines": 185,
    "exports": [
     "function AppearanceSettings"
    ],
@@ -390484,6 +390137,22 @@
     ";\nimport { Textarea } from "
    ]
   },
+  "src/components/settings/ProfileDataSettings.tsx": {
+   "path": "src/components/settings/ProfileDataSettings.tsx",
+   "lines": 119,
+   "exports": [
+    "function ProfileDataSettings"
+   ],
+   "errors": [
+    " data-testid="
+   ],
+   "html_constraints": [
+    {
+     "field": "idAniversario",
+     "rules": "type=date"
+    }
+   ]
+  },
   "src/components/settings/ProfileSettings.tsx": {
    "path": "src/components/settings/ProfileSettings.tsx",
    "lines": 155,
@@ -390758,7 +390427,7 @@
   },
   "src/components/settings/__tests__/AppearanceSettings.a11y.test.tsx": {
    "path": "src/components/settings/__tests__/AppearanceSettings.a11y.test.tsx",
-   "lines": 62,
+   "lines": 63,
    "is_test": true,
    "doc": "N-156 — selectores de aparência (tema, idioma, densidade) sem nome acessível: os rótulos <Label> não ficam vinculados aos <SelectTrigger> por falta de `aria-label`, o que quebra `getByLabelText` e gera violação `button-name` no axe. Prova: os 3 selectores são encontráveis por label e o axe não acusa …",
    "tests": [
@@ -390772,7 +390441,7 @@
   },
   "src/components/settings/__tests__/AppearanceSettings.tema-idioma.test.tsx": {
    "path": "src/components/settings/__tests__/AppearanceSettings.tema-idioma.test.tsx",
-   "lines": 143,
+   "lines": 144,
    "is_test": true,
    "errors": [
     ")).toHaveTextContent(",
@@ -391193,6 +390862,23 @@
     "boas-vindas e encerramento não prometem envio automático",
     "MessagesSettings — texto da ausência fiel ao executor do webhook",
     "descreve envio fora do horário, limite de 24 h, exceção com atendente e pré-requisito do horário"
+   ]
+  },
+  "src/components/settings/__tests__/ProfileDataSettings.test.tsx": {
+   "path": "src/components/settings/__tests__/ProfileDataSettings.test.tsx",
+   "lines": 122,
+   "is_test": true,
+   "doc": "\"Meus dados\" na aba Aparência — a autoedição do próprio perfil. Antes: `useSecureProfileUpdate` existia e a RPC `update_own_profile` existia em produção, mas nenhum componente importava o hook — o usuário não conseguia corrigir o próprio nome em lugar nenhum do produto (só a foto, pelo AvatarUpload) …",
+   "tests": [
+    "Meus dados — autoedição do próprio perfil",
+    "nasce com o nome e o aniversário do perfil em vigor",
+    "mostra o carregando enquanto o perfil não chegou",
+    "salvar chama a RPC update_own_profile só com o campo editado e repõe o perfil vivo",
+    "salvar manda o aniversário escolhido no formato da coluna",
+    "botão fica bloqueado enquanto nada mudou",
+    "nome só com espaços bloqueia o salvar e diz por quê",
+    "axe não acusa violações de acessibilidade no formulário",
+    "apagar o aniversário bloqueia o salvar: a RPC não remove a data"
    ]
   },
   "src/components/settings/__tests__/ProfileSettings.test.tsx": {
@@ -406143,37 +405829,6 @@
     "handles fetch error gracefully",
     "returns loading true initially",
     "validates inactivity_hours bounds"
-   ]
-  },
-  "src/hooks/__tests__/useBitrixApi.test.ts": {
-   "path": "src/hooks/__tests__/useBitrixApi.test.ts",
-   "lines": 170,
-   "is_test": true,
-   "tests": [
-    "useBitrixApi",
-    "initializes with loading false",
-    "initializes with error null",
-    "exposes listLeads function",
-    "exposes getLead function",
-    "exposes createLead function",
-    "exposes updateLead function",
-    "exposes deleteLead function",
-    "exposes listContacts function",
-    "exposes getContact function",
-    "exposes createContact function",
-    "exposes listDeals function",
-    "exposes getDeal function",
-    "exposes createDeal function",
-    "exposes registerCall function",
-    "exposes finishCall function",
-    "exposes attachCallRecord function",
-    "exposes syncContactsFromBitrix function",
-    "exposes pushContactToBitrix function",
-    "exposes createLeadFromConversation function",
-    "listLeads calls edge function",
-    "handles invoke error",
-    "handles response error",
-    "sets loading during API call"
    ]
   },
   "src/hooks/__tests__/useBulkActions.removido.test.ts": {
@@ -426000,7 +425655,7 @@
   },
   "src/hooks/integrations/index.ts": {
    "path": "src/hooks/integrations/index.ts",
-   "lines": 19,
+   "lines": 18,
    "doc": "Barrel export for hooks/integrations (16 exports)"
   },
   "src/hooks/integrations/multiplixActionErrors.ts": {
@@ -426045,22 +425700,6 @@
     "- `pending`  — o prazo acabou sem transicao nem recusa (o pedido segue no",
     "* Prazo maximo para a transicao aparecer (o pedido continua depois dele). */",
     "Leitura falhou (rede): a proxima tentativa ou o prazo decidem."
-   ]
-  },
-  "src/hooks/integrations/useBitrixApi.ts": {
-   "path": "src/hooks/integrations/useBitrixApi.ts",
-   "lines": 251,
-   "exports": [
-    "const useBitrixApi"
-   ],
-   "invokes": [
-    "bitrix-api"
-   ],
-   "hooks": [
-    "useBitrixApi"
-   ],
-   "side_effects": [
-    "invoke("
    ]
   },
   "src/hooks/integrations/useCatalogContactPreset.ts": {
@@ -462948,21 +462587,17 @@
   },
   "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts": {
    "path": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
-   "lines": 261,
+   "lines": 191,
    "is_test": true,
-   "env": [
-    "BITRIX_INTEGRACAO_DESATIVADA"
-   ],
    "errors": [
     "não pode tocar o banco"
    ],
    "rule_comments": [
     "M-E30 — limite por IP nos webhooks públicos (verify_jwt=false).",
     "// Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
-    "whatsapp-webhook — 600/min no POST; GET de verificação da Meta sem limite",
-    "gate do Bearer foi vencido; com a chave, o fluxo normal não pode dar 401."
+    "whatsapp-webhook — 600/min no POST; GET de verificação da Meta sem limite"
    ],
-   "doc": "M-E30 — limite por IP nos webhooks públicos (verify_jwt=false). elevenlabs-webhook, gmail-webhook, whatsapp-webhook (POST) e sync-call-records passam por `enforceRateLimit` ANTES de ler o corpo, verificar assinatura/OIDC ou tocar banco/provedor. Estes testes chamam os handlers REAIS com o limiter pe …",
+   "doc": "M-E30 — limite por IP nos webhooks públicos (verify_jwt=false). elevenlabs-webhook, gmail-webhook e whatsapp-webhook (POST) passam por `enforceRateLimit` ANTES de ler o corpo, verificar assinatura/OIDC ou tocar banco/provedor. Estes testes chamam os handlers REAIS com o limiter persistente (`consume …",
    "tests": [
     "elevenlabs-webhook: limiter negando -> 429 antes de verificar a assinatura",
     "elevenlabs-webhook: limiter liberando -> segue até o gate da assinatura (401)",
@@ -462970,12 +462605,7 @@
     "gmail-webhook: limiter liberando -> segue até o gate OIDC (401 sem Bearer)",
     "whatsapp-webhook: limiter negando -> 429 no POST antes do HMAC e do banco",
     "whatsapp-webhook: GET de verificação da Meta não passa pelo limiter",
-    "whatsapp-webhook: limiter liberando -> segue até o gate HMAC (401 sem assinatura)",
-    "sync-call-records: limiter negando -> 429 mesmo com Bearer válido, sem chamar o Bitrix",
-    "sync-call-records (A-056): a service_role NAO e mais senha de entrada -> 401",
-    "sync-call-records (A-056): o segredo dedicado passa do gate do Bearer",
-    "sync-call-records (onda 0): sem a chave de religação, a integração responde 410 antes do limiter",
-    "sync-call-records: limiter liberando -> segue até o gate do Bearer (401 sem token)"
+    "whatsapp-webhook: limiter liberando -> segue até o gate HMAC (401 sem assinatura)"
    ],
    "uses_service_role": true
   },
@@ -466926,62 +466556,6 @@
    ],
    "pagination": [
     "500"
-   ],
-   "uses_service_role": true
-  },
-  "supabase/functions/bitrix-api/index.test.ts": {
-   "path": "supabase/functions/bitrix-api/index.test.ts",
-   "lines": 60,
-   "is_test": true,
-   "params": [
-    {
-     "name": "ORIGIN",
-     "value": "\"https://zapp-web-v2.vercel.app\""
-    }
-   ],
-   "doc": "Onda 0 da remoção do Bitrix24 — a edge fica publicada, mas desligada. O que estes testes travam: (1) o preflight CORS continua respondendo com a origem validada; (2) qualquer outra chamada (POST com JWT e corpo válido, GET) responde 410 sem tocar no Bitrix nem no Supabase — nenhum fetch sai da edge. …",
-   "tests": [
-    "Bitrix desativado: OPTIONS segue respondendo o preflight CORS",
-    "Bitrix desativado: POST autenticado responde 410 sem chamar provedor nem banco",
-    "Bitrix desativado: GET também responde 410"
-   ]
-  },
-  "supabase/functions/bitrix-api/index.ts": {
-   "path": "supabase/functions/bitrix-api/index.ts",
-   "lines": 382,
-   "exports": [
-    "function configuredPortalHost",
-    "function handleBitrixApi"
-   ],
-   "tables": [
-    {
-     "table": "contacts",
-     "op": "select,upsert"
-    }
-   ],
-   "rpc": [
-    "is_admin_or_supervisor"
-   ],
-   "env": [
-    "BITRIX_INTEGRACAO_DESATIVADA",
-    "BITRIX_WEBHOOK_URL",
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "zod": [
-    {
-     "name": "BitrixBodySchema",
-     "kind": "object",
-     "body": "{ action: z.enum([ 'list', 'get', 'create', 'update', 'delete', 'register_call', 'finish_call', 'attach_record', 'sync_contacts', 'push_contact', 'create_lead_from_conversation', ]), entityType: z.enum(['lead', 'contact', 'deal', 'activity', 'call']).optional(), entityId: z.string().max(100).optional(), data: z.record(z.unknown()).optional(), filters: z.record(z.unknown()).optional(), }",
-     "refines": [],
-     "chain": []
-    }
-   ],
-   "rule_comments": [
-    "* O Bitrix sinaliza rejeicao de negocio com HTTP 200 e envelope",
-    "* Regra: HTTP nao-ok -> 502 (falha do provedor; a mensagem interna nao vai ao",
-    "R2-API-018: erro por item nao pode sumir numa contagem menor. Cada"
    ],
    "uses_service_role": true
   },
@@ -471450,8 +471024,12 @@
   },
   "supabase/functions/get-sip-password/index.test.ts": {
    "path": "supabase/functions/get-sip-password/index.test.ts",
-   "lines": 166,
+   "lines": 196,
    "is_test": true,
+   "env": [
+    "SIP_SERVER",
+    "SIP_USER"
+   ],
    "params": [
     {
      "name": "USER",
@@ -471472,7 +471050,7 @@
    ],
    "doc": "T15 — provisionamento da linha pelo servidor. O que estes testes travam: (1) host/usuário/porta vêm do servidor e o front não pode voltar a conhecer a linha; (2) sem as variáveis de ambiente os defaults são exatamente os valores que estavam hardcoded no front (é o que permite publicar a função antes …",
    "tests": [
-    "T15: sem variáveis de ambiente usa os defaults (o hardcode que saiu do front)",
+    "T15: sem variáveis de ambiente não há central padrão (nada de Bitrix embutido)",
     "T15: com variáveis de ambiente usa o que o servidor diz",
     "T15: porta vazia ou não-numérica cai no default (nunca NaN)",
     "T15: wsPort sai como número (o front tipa number)",
@@ -471481,12 +471059,13 @@
     "ramal próprio: atendente com credencial recebe ramal e senha DELE, não a compartilhada",
     "sem credencial cadastrada: cai na linha compartilhada (SIP_PASSWORD + phone1)",
     "erro da RPC: 503 com código estável e sem entregar nenhuma senha",
+    "sem SIP_SERVER/SIP_USER: 503 SIP_NOT_CONFIGURED (não 200 com server undefined)",
     "a senha do atendente não vai para o log (nem no sucesso nem no erro)"
    ]
   },
   "supabase/functions/get-sip-password/index.ts": {
    "path": "supabase/functions/get-sip-password/index.ts",
-   "lines": 129,
+   "lines": 138,
    "exports": [
     "function provisionamentoSip",
     "interface GetSipCallerClient",
@@ -476803,85 +476382,6 @@
      "kind": "escreve"
     }
    ]
-  },
-  "supabase/functions/sync-call-records/index.test.ts": {
-   "path": "supabase/functions/sync-call-records/index.test.ts",
-   "lines": 154,
-   "is_test": true,
-   "params": [
-    {
-     "name": "ORIGIN",
-     "value": "\"https://zapp-web-v2.vercel.app\""
-    }
-   ],
-   "doc": "T72 — reconciliacao com o Bitrix24 (voximplant.statistic.get). O que estes testes travam, que e o que a etapa exige: 1. **Nunca cria chamada.** Sem correspondente na janela, a resposta e `null` (ignorar); nao existe caminho que produza uma insercao. 2. **A janela e ±90 s de verdade** - um deslocamen …",
-   "tests": [
-    "T72: a janela e ±90 s em torno do inicio registrado",
-    "T72: casa pelos ultimos 9 digitos (com ou sem DDI)",
-    "T72: sem correspondente devolve null - ignorar, nunca criar",
-    "T72: numero vazio nao casa com todo mundo",
-    "TEL-RECONCILIATION-001: numero de outro DDD nao recebe vinculo arbitrario",
-    "TEL-RECONCILIATION-001: ambiguidade real (duas linhas p/ o mesmo numero) e ignorada",
-    "T72: sem audio, recording_status fica ",
-    "TEL-RECONCILIATION-001: CALL_FAILED_CODE cru vira end_reason canonico",
-    "TEL-RECONCILIATION-001: registro sem campo nao apaga o existente com null",
-    "T72: talk_seconds so entra positivo (duracao ausente ou zero nao sobrescreve)",
-    "T72: a atualizacao nunca carrega id nem colunas de criacao",
-    "Bitrix desativado: OPTIONS segue respondendo o preflight CORS",
-    "Bitrix desativado: POST e GET respondem 410 sem autenticar nem chamar fetch"
-   ]
-  },
-  "supabase/functions/sync-call-records/index.ts": {
-   "path": "supabase/functions/sync-call-records/index.ts",
-   "lines": 264,
-   "exports": [
-    "function janelaDoCasamento",
-    "function identidadeDoNumero",
-    "function mesmoNumero",
-    "function escolherCandidata",
-    "function endReasonDoCodigo",
-    "function dadosDaReconciliacao",
-    "function handleSyncCallRecords"
-   ],
-   "tables": [
-    {
-     "table": "calls",
-     "op": "select"
-    },
-    {
-     "table": "calls",
-     "op": "update"
-    }
-   ],
-   "table_cols": {
-    "calls": [
-     "id",
-     "peer_number",
-     "started_at"
-    ]
-   },
-   "env": [
-    "BITRIX_INTEGRACAO_DESATIVADA",
-    "BITRIX_WEBHOOK_URL"
-   ],
-   "params": [
-    {
-     "name": "JANELA_SEGUNDOS",
-     "value": "90"
-    }
-   ],
-   "rule_comments": [
-    "- **Identidade com DDD**, nao apenas os ultimos 9 digitos: um numero de outro DDD nao",
-    "nacional plausivel (10 ou 11 digitos). Mantem o **DDD** — casar apenas pelos ultimos digitos",
-    "nao pode subir um servidor na porta 8000.)",
-    "M-E30: limite por IP antes de comparar o Bearer (o N8N chama a cada 5 min).",
-    "e por isso nao pode ficar guardada numa ferramenta de terceiro. A service_role",
-    "S08-005: o N8N chama isto a cada 5 min; sem prazo um Bitrix lento"
-   ],
-   "temporal": [
-    "const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();"
-   ],
-   "uses_service_role": true
   },
   "supabase/functions/talkx-ai/index.test.ts": {
    "path": "supabase/functions/talkx-ai/index.test.ts",
@@ -490122,7 +489622,7 @@
   },
   "tests/contracts/telefonia-contrato-docs.contract.test.ts": {
    "path": "tests/contracts/telefonia-contrato-docs.contract.test.ts",
-   "lines": 222,
+   "lines": 232,
    "is_test": true,
    "params": [
     {
@@ -490161,7 +489661,7 @@
     "a origem do SIP é a Edge; o front não conhece o provedor",
     "a citação do recebimento VoIP aponta para o arquivo que monta o onInvite",
     "%s do CONTRATO casa com a decisão do plano e com o código",
-    "D3 = reconciliar com o Bitrix24 e D7 = ",
+    "D3 = gravação sem provedor (Bitrix24 descontinuado) e D7 = ",
     "a tabela de RPCs cobre todas as funções do contrato no baseline"
    ]
   },
@@ -490342,10 +489842,61 @@
   }
  },
  "git": {
-  "sha": "3348814a4365a2f80b38861b234b1a8ca328fbe7",
+  "sha": "437660160dad402041441a4d32847df489ee9d7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "43766016",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(perfil): permite ao usuario corrigir o proprio nome e aniversario (resgate PR #4264) (#4368)",
+    "files": [
+     "src/components/settings/AppearanceSettings.tsx",
+     "src/components/settings/ProfileDataSettings.tsx",
+     "src/components/settings/__tests__/AppearanceSettings.a11y.test.tsx",
+     "src/components/settings/__tests__/AppearanceSettings.tema-idioma.test.tsx",
+     "src/components/settings/__tests__/ProfileDataSettings.test.tsx"
+    ]
+   },
+   {
+    "sha": "26a0046d",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(bitrix): Onda 1 da remoção — código, edges e travas saem do repositório (#4320)",
+    "files": [
+     ".env.example",
+     "ESTADO.md",
+     "README.md",
+     "docs/architecture/edge-functions.md",
+     "docs/security/secret-surface-inventory.md",
+     "docs/telefonia/CAPACIDADES.md",
+     "docs/telefonia/CONTRATO.md",
+     "docs/telefonia/HOMOLOGACAO.md",
+     "scripts/ci/edge-env-baseline.json",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/edge-deploy/manifest.unit.mjs",
+     "scripts/edge-deploy/smoke-functions.mjs",
+     "src/components/docs/featuresSectionsData.ts",
+     "src/components/integrations/BitrixIntegrationView.tsx",
+     "src/components/integrations/IntegrationsHub.tsx",
+     "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
+     "src/hooks/__tests__/useBitrixApi.test.ts",
+     "src/hooks/calls/useCallRecording.ts",
+     "src/hooks/integrations/index.ts",
+     "src/hooks/integrations/useBitrixApi.ts",
+     "supabase/config.toml",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+     "supabase/functions/bitrix-api/index.test.ts",
+     "supabase/functions/bitrix-api/index.ts",
+     "supabase/functions/get-sip-password/index.test.ts",
+     "supabase/functions/get-sip-password/index.ts",
+     "supabase/functions/sync-call-records/index.test.ts",
+     "supabase/functions/sync-call-records/index.ts",
+     "tests/contracts/telefonia-contrato-docs.contract.test.ts"
+    ]
+   },
    {
     "sha": "3348814a",
     "date": "2026-12-22",
@@ -490780,34 +490331,11 @@
      "src/hooks/settings/useTarefasConfigAdmin.ts",
      "src/hooks/team-chat/useDepartmentManagement.ts"
     ]
-   },
-   {
-    "sha": "2dab21be",
-    "date": "2026-12-21",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar artefatos derivados do banco (#3847)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "scripts/db-audit/grants-baseline.json",
-     "scripts/db-audit/known-violations.json",
-     "src/integrations/supabase/types.ts",
-     "supabase/schema-catalog.json",
-     "supabase/schema-manifest.json"
-    ]
-   },
-   {
-    "sha": "f08980ca",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "fix(banco): realinha RLS das tabelas external_* ao declarado (#4294)",
-    "files": [
-     "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/schema-manifest.json",
+    "supabase/deployment-manifest.json",
     3
    ],
    [
@@ -490819,11 +490347,7 @@
     3
    ],
    [
-    "docs/DB-INVENTORY.md",
-    2
-   ],
-   [
-    "supabase/schema-catalog.json",
+    "supabase/schema-manifest.json",
     2
    ],
    [
@@ -490884,6 +490408,10 @@
    ],
    [
     "docs/contexto/codigo/manifest.json",
+    2
+   ],
+   [
+    "docs/contexto/codigo/modulos.json",
     2
    ]
   ]

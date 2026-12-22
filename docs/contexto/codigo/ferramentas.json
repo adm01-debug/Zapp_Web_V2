@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5050)",
+   "TypeScript (5044)",
    "Markdown (4038)",
    "SQL (3209)",
    "JSON (1942)",
@@ -1293,7 +1293,7 @@
   {
    "arquivo": "ESTADO.md",
    "titulo": "ESTADO.md — o que está ligado e quem chama",
-   "linhas": 159
+   "linhas": 157
   },
   {
    "arquivo": "FEATURE_REGISTRY.md",
@@ -1313,7 +1313,7 @@
   {
    "arquivo": "README.md",
    "titulo": "🚀 ZAPP-WEB (Pronto Talk Suite)",
-   "linhas": 369
+   "linhas": 368
   },
   {
    "arquivo": "RELATORIO_CI.md",
@@ -1700,8 +1700,6 @@
    "ZAPP_CSS_UNDER_TEST"
   ],
   "usadas_nas_edges": [
-   "BITRIX_INTEGRACAO_DESATIVADA",
-   "BITRIX_WEBHOOK_URL",
    "CHATBOT_L1_WEBHOOK_SECRET",
    "CRON_SECRET",
    "DENO_ENV",
@@ -1742,6 +1740,8 @@
    "PSQL_BIN",
    "RESEND_API_KEY",
    "SIP_PASSWORD",
+   "SIP_SERVER",
+   "SIP_USER",
    "SUPABASE_ANON_KEY",
    "SUPABASE_PUBLISHABLE_KEY",
    "SUPABASE_SERVICE_ROLE_KEY",
@@ -1901,16 +1901,16 @@
     "arquivos": 26
    },
    {
+    "host": "proj.supabase.co",
+    "arquivos": 25
+   },
+   {
     "host": "zapp-web-v2.vercel.app",
-    "arquivos": 26
+    "arquivos": 24
    },
    {
     "host": "edge.test",
-    "arquivos": 25
-   },
-   {
-    "host": "proj.supabase.co",
-    "arquivos": 25
+    "arquivos": 23
    },
    {
     "host": "example.invalid",
@@ -2441,10 +2441,6 @@
     "arquivos": 1
    },
    {
-    "host": "bitrix.stub",
-    "arquivos": 1
-   },
-   {
     "host": "blog.exemplo.com",
     "arquivos": 1
    },
@@ -2947,7 +2943,6 @@
   ],
   "env_de_integracao": [
    "ANTHROPIC_API_KEY",
-   "BITRIX_WEBHOOK_URL",
    "CHATBOT_L1_WEBHOOK_SECRET",
    "CRON_SECRET",
    "ELEVENLABS_WEBHOOK_SECRET",
@@ -3007,7 +3002,6 @@
    "public-api",
    "searchbox-budget-alert",
    "send-scheduled-report",
-   "sync-call-records",
    "talkx-link",
    "tarefas-inbox",
    "whatsapp-webhook"
