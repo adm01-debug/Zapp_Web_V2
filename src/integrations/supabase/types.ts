@@ -13688,6 +13688,8 @@ export type Database = {
           content: string
           conversation_id: string
           created_at: string
+          deleted_at: string | null
+          deleted_by: string | null
           id: string
           is_edited: boolean
           media_bucket: string | null
@@ -13705,6 +13707,8 @@ export type Database = {
           content: string
           conversation_id: string
           created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
           id?: string
           is_edited?: boolean
           media_bucket?: string | null
@@ -13722,6 +13726,8 @@ export type Database = {
           content?: string
           conversation_id?: string
           created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
           id?: string
           is_edited?: boolean
           media_bucket?: string | null
@@ -17029,6 +17035,7 @@ export type Database = {
           sender_id: string
           sender_name: string
           updated_at: string
+          deleted_at: string | null
         }[]
       }
       get_team_profiles: {
@@ -18476,6 +18483,10 @@ export type Database = {
       }
       snapshot_talkx_campaign_audience: {
         Args: { p_campaign_id: string; p_expected_revision: number }
+        Returns: Json
+      }
+      soft_delete_team_message: {
+        Args: { p_message_id: string }
         Returns: Json
       }
       store_gmail_tokens: {
