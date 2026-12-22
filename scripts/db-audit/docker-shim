@@ -66,12 +66,14 @@ _REMOVER_ROLES_FIXTURE=(anon authenticated service_role)
 # O cluster e compartilhado: uma role so pode ser dropada quando nenhum outro
 # banco de contrato esta de pe. Um container cujo banco ainda existe significa
 # outro contrato em andamento (ou este mesmo, antes do rm) usando as fixtures.
-_fixture_em_uso_pelo_cluster() {
+# Sai 0 (verdadeiro) quando NENHUM banco de contrato continua de pe -- o unico
+# momento em que ninguem mais usa as fixtures. Leitura falha ou contagem
+# inesperada contam como "em uso": a role fica para o proximo rm do dono.
+_fixture_livre_no_cluster() {
   local outros
-  outros="$(_svc -d postgres -tAX -c "SELECT count(*) FROM pg_database WHERE strpos(datname, 'shim_') = 1" 2>/dev/null)" || return 0
-  [[ -z "$outros" ]] && return 0
-  # Sem leitura confiavel nao dropa: a role fica para o proximo rm do dono.
-  (( outros > 1 ))
+  outros="$(_svc -d postgres -tAX -c "SELECT count(*) FROM pg_database WHERE strpos(datname, 'shim_') = 1" 2>/dev/null)" || return 1
+  [[ "$outros" == "0" ]] || return 1
+  return 0
 }
 
 _remover_container_sem_estado() {
@@ -123,7 +125,7 @@ _remover_container_sem_estado() {
   # com outro contrato ainda de pe, a role e dele: dropa-la mata o CREATE ROLE
   # seguinte com `role "anon" does not exist` -- foi a falha do DB Guard nas PRs
   # #4473/#4474 (runs 51158309900 e 51169663469). So remove o que mais ninguem usa.
-  _fixture_em_uso_pelo_cluster || return 0
+  _fixture_livre_no_cluster || return 0
   for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
     _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || continue
     # `$RELEASED` sits OUTSIDE `$STATE`: the owner's cleanup wipes

@@ -69,7 +69,7 @@ fi
 # BANCOS_DE_CONTRATO simula quantos bancos shim_* estao de pe no cluster no
 # momento do rm (o shim so solta as fixtures quando nenhum outro esta usando).
 if printf '%s' "$query" | grep -qi "pg_database"; then
-  printf '%s\n' "${BANCOS_DE_CONTRATO:-1}"
+  printf '%s\n' "${BANCOS_DE_CONTRATO:-0}"
   exit 0
 fi
 if printf '%s' "$query" | grep -qi "rolname"; then
