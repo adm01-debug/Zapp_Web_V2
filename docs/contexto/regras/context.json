@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "68a73e0bfa8758819cb8b7b5b35ba51c2d616a94",
+  "sha": "af0ce6f826693cac11034d9f4f3b63199d7696a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-22 07:26 UTC",
+  "generated_at": "2026-12-22 09:20 UTC",
   "files_total": 15439,
   "code_files": 8896,
   "code_lines": 1360556
@@ -490342,10 +490342,47 @@
   }
  },
  "git": {
-  "sha": "68a73e0bfa8758819cb8b7b5b35ba51c2d616a94",
+  "sha": "af0ce6f826693cac11034d9f4f3b63199d7696a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "af0ce6f8",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(bitrix): marca como cancelados os itens de docs que dependiam do Bitrix24 (Onda 1) (#4315)",
+    "files": [
+     "docs/EVOLUTION_API_REFERENCE.md",
+     "docs/SLA-ESCALATION-CRON.md",
+     "docs/copiloto/CV-002-linha-de-base-comercial.md",
+     "docs/copiloto/CV-008-metas.md",
+     "docs/design/PLANO_TELEFONIA_FINALIZACAO_100_ETAPAS_2026-09-29.md",
+     "docs/design/TELEFONIA_STATUS.md",
+     "docs/migration/MATRIZ_EDGE_TABELA.md",
+     "docs/pendencias/_linha-de-base.md",
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/gravaa-a-o-e-reconciliaa-a-o-de-chamadas-l43.md",
+     "docs/pendencias/integraa-a-o-bitrix24-configuraa-a-o-pela-tela-l25.md",
+     "docs/pendencias/nega-cios-ganhos-do-bitrix24-a-contact-purchases-x039.md",
+     "docs/pendencias/rate-limit-nas-edges-expostas-me30.md",
+     "docs/pendencias/stripe-e-google-sheets-no-hub-l36.md",
+     "docs/plans/PLANO_TELEFONIA_FINALIZACAO_100_ETAPAS_2026-09-29.md",
+     "docs/prod-readiness.md",
+     "docs/runbooks/bloqueio-meta.md",
+     "docs/talkx/PLANO_TALKX_V4_200_ETAPAS_2026-10-01.md",
+     "docs/talkx/v4/DECISOES.md",
+     "docs/talkx/v4/etapas.json",
+     "docs/talkx/v4/etapas/F02-motor-seguro-para-o-primeiro-disparo.md",
+     "docs/talkx/v4/etapas/F04-dados-comerciais-e-vinculo-com-o-crm.md",
+     "docs/talkx/v4/etapas/F05-kit-estados-modais-e-navegacao.md",
+     "docs/talkx/v4/etapas/F10-criar-revisar-e-agendar-campanha.md",
+     "docs/talkx/v4/etapas/F12-relatorio.md",
+     "docs/talkx/v4/etapas/F13-importacao-e-vinculo-com-o-crm.md",
+     "docs/talkx/v4/etapas/F15-ajuda.md",
+     "docs/talkx/v4/inventario/G_telas_14_15_16.md",
+     "docs/talkx/v4/inventario/H_motor_backend.md"
+    ]
+   },
    {
     "sha": "68a73e0b",
     "date": "2026-12-22",
@@ -490764,17 +490801,6 @@
     "files": [
      "docs/DB-INVENTORY.md"
     ]
-   },
-   {
-    "sha": "f80a6468",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "fix(tipos): tira o tipo do rpc dos quatro mocks que estouram o TS2589 (#4291)",
-    "files": [
-     "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
-     "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
-     "src/hooks/integrations/__tests__/useGmail.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -490789,6 +490815,10 @@
    [
     "docs/DB-INVENTORY.md",
     3
+   ],
+   [
+    "docs/pendencias/nega-cios-ganhos-do-bitrix24-a-contact-purchases-x039.md",
+    2
    ],
    [
     "docs/contexto/codigo/GRAPH_REPORT.md",
@@ -490852,10 +490882,6 @@
    ],
    [
     "docs/contexto/codigo/rotas.json",
-    2
-   ],
-   [
-    "docs/contexto/codigo/scripts.json",
     2
    ]
   ]

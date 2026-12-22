@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `68a73e0bfa8758819cb8b7b5b35ba51c2d616a94` (2026-12-22T07:09:19Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `af0ce6f826693cac11034d9f4f3b63199d7696a9` (2026-12-22T08:41:20Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -443,7 +443,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 105071 nós · 180115 arestas · 9228 comunidades · grafo do commit `68a73e0b`
+- 105071 nós · 180115 arestas · 9228 comunidades · grafo do commit `af0ce6f8`
 - comunidades maiores: Communities (9461 total, 3741 thin omitted) (5696), TalkXSuppression.tsx (1458), cn (1033), vitest (1026), framer-motion (993), client.ts (942), react (911), ref_node_fs (756), @tanstack/react-query (647), DashboardView.tsx (632), ExternalProductManagement.tsx (556), validation.ts (526)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -455,15 +455,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (18)
 - docs/talkx/ESTADOS.md (13)
 - docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
-- docs/pendencias/_ordem.md (11)
+- docs/pendencias/_ordem.md (12)
 - src/integrations/supabase/types.ts (11)
 - .github/workflows/db-guard.yml (10)
 - src/pages/AdminTelemetriaPage.tsx (9)
 - src/components/inbox/chat/ChatInputArea.tsx (8)
 - docs/agentes/vercel-deploy.md (7)
 - supabase/schema-catalog.json (7)
-- .github/workflows/ci.yml (6)
 - docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md (6)
+- docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md (6)
 
 ## Workflows
 - `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch; cron 7,37 * * * *)
@@ -561,7 +561,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/DEPLOYMENT.md` — 🚀 Guia de Deploy - ZAPP-WEB (369 linhas)
 - `docs/DISTRIBUTION-FALLBACKS.md` — Distribuição de Atendimentos — Tabela-Verdade de Fallbacks (314 linhas)
 - `docs/EVOLUTION_API_GAPS_ANALYSIS.md` — 🔬 ZAPP-WEB × EVOLUTION API — ANÁLISE DE GAPS (158 linhas)
-- `docs/EVOLUTION_API_REFERENCE.md` — ⚡ EVOLUTION API v2 — Análise Técnica Completa (1285 linhas)
+- `docs/EVOLUTION_API_REFERENCE.md` — ⚡ EVOLUTION API v2 — Análise Técnica Completa (1287 linhas)
 - `docs/EVOLUTION_WEBHOOKS_DOCUMENTATION.md` — 📡 EVOLUTION API - DOCUMENTAÇÃO COMPLETA DE WEBHOOKS (2471 linhas)
 - `docs/HANDOFF_EVOLUTION_SECURITY_2026-04-12.md` — 🔄 HANDOFF — ZAPP-WEB × Evolution API Security Improvements (293 linhas)
 - `docs/INCIDENT-RUNBOOK.md` — 🚨 ZAPP-WEB — Runbook de Incidentes (349 linhas)
@@ -588,6 +588,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `af0ce6f8` docs(bitrix): marca como cancelados os itens de docs que dependiam do Bitrix24 (Onda 1) (#4315)
 - 2026-12-22 `68a73e0b` chore: regera grafo do Graphify com a main atual (#4350)
 - 2026-12-22 `86450783` feat(ia): áudios do WhatsApp transcritos pelo DeepSeek (#4337)
 - 2026-12-22 `bfad8516` fix(ci): a fila de merge retenta também 500, 502 e 503 (#4409)
@@ -602,7 +603,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `bf85a591` docs(pendencias): tarefas-api não tem consumidor e deixa o deploy de edges vermelho há 10 runs (#4309)
 - 2026-12-21 `e611ad0d` perf(ai-jobs): indexar o reaper de lease, que hoje varre a tabela inteira a cada chamada (#4308)
 - 2026-12-21 `c42438eb` fix(transcricao): gravar o motivo da recusa do provedor e não derrubar a edge sem a credencial do fallback (#4307)
-- 2026-12-21 `0f6b8267` docs(pendencias): corrigir veredito de copilot_usage e registrar transcricao quebrada (#4306)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

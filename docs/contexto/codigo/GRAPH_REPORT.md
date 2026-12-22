@@ -1,7 +1,7 @@
 # Graph Report - Zapp_Web_V2  (2026-12-22)
 
 ## Corpus Check
-- 14674 files · ~17,909,298 words
+- 14674 files · ~17,910,011 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 102 file(s) not represented in the graph (top: .tsv 40, .csv 13, .css 12)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `68a73e0b`
+- Built from commit: `af0ce6f8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23079,7 +23079,7 @@ Nodes (7): 8.1 Default, 8.2 Card hover, 8.3 Popover, 8.4 Dialog, 8.5 Selected gl
 
 ### Community 3966 - "20. Casos de Uso & Automações"
 Cohesion: 0.29
-Nodes (7): 20. Casos de Uso & Automações, Estratégia Multi-Bot por Instância, Integração com Bitrix24, 🟢 RECEITA 1 — Atendimento Inteligente com Triagem, 🟢 RECEITA 2 — Notificações Automáticas de Pedidos, 🟢 RECEITA 3 — Qualificação de Leads com OpenAI, 🔴 RECEITA 4 — Disparos em Massa (Boas Práticas)
+Nodes (7): 20. Casos de Uso & Automações, Estratégia Multi-Bot por Instância, Integração com CRM (substitui o Bitrix24), 🟢 RECEITA 1 — Atendimento Inteligente com Triagem, 🟢 RECEITA 2 — Notificações Automáticas de Pedidos, 🟢 RECEITA 3 — Qualificação de Leads com OpenAI, 🔴 RECEITA 4 — Disparos em Massa (Boas Práticas)
 
 ### Community 3967 - "10.1 LABELS_EDIT"
 Cohesion: 0.29
@@ -24595,7 +24595,7 @@ Nodes (5): public.sweep_stuck_outbound_messages(), public.global_settings, publi
 
 ### Community 4357 - "CV-002 — Linha de base comercial (setembro 2026)"
 Cohesion: 0.33
-Nodes (5): 1. Velocidade de primeira resposta, 2. Dados de conversão (CRM/Bitrix), 3. O que isto muda no plano, CV-002 — Linha de base comercial (setembro 2026), Resultado em uma frase
+Nodes (5): 1. Velocidade de primeira resposta, 2. Dados de conversão (CRM), 3. O que isto muda no plano, CV-002 — Linha de base comercial (setembro 2026), Resultado em uma frase
 
 ### Community 4358 - "13. SIDEBAR"
 Cohesion: 0.33

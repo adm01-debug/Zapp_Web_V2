@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "68a73e0bfa8758819cb8b7b5b35ba51c2d616a94",
+  "commit": "af0ce6f826693cac11034d9f4f3b63199d7696a9",
   "branch": "main",
-  "data_commit": "2026-12-22T07:09:19Z",
+  "data_commit": "2026-12-22T08:41:20Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "af0ce6f8",
+    "data": "2026-12-22",
+    "assunto": "docs(bitrix): marca como cancelados os itens de docs que dependiam do Bitrix24 (Onda 1) (#4315)"
+   },
    {
     "sha": "68a73e0b",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "8560ba97",
     "data": "2026-12-20",
     "assunto": "docs(pendencias): mapeia as 9 colisoes de versao de migration nas PRs abertas (#4296)"
-   },
-   {
-    "sha": "856db184",
-    "data": "2026-12-20",
-    "assunto": "chore(types): remove o cast do client nas RPCs de tarefas e departamento (#4295)"
    }
   ],
-  "arquivos_mudados_7d": 1007,
+  "arquivos_mudados_7d": 1032,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -248,10 +248,6 @@
    {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
@@ -280,6 +276,10 @@
    {
     "arquivo": "supabase/schema-manifest.json",
     "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 5
    },
    {
     "arquivo": "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
