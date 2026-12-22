@@ -5085,7 +5085,7 @@
   {
    "arquivo": "scripts/talkx/v4-status.mjs",
    "descricao": "* v4-status.mjs — placar automático do plano V4 do Talk X (etapa X002).",
-   "linhas": 372,
+   "linhas": 434,
    "env": [],
    "npm_scripts": [],
    "workflows": [

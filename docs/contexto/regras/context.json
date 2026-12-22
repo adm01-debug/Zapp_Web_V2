@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "95449ed44ef9ced079d5662f843b1cbb35b5bfb8",
+  "sha": "b5539f14a371df7b31214e98cda10fa1ec833626",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-22 15:24 UTC",
-  "files_total": 15433,
+  "generated_at": "2026-12-22 16:14 UTC",
+  "files_total": 15434,
   "code_files": 8890,
-  "code_lines": 1359269
+  "code_lines": 1359399
  },
  "version": "1.3.2",
- "facts_hash": "818f3c3f288e5320",
+ "facts_hash": "58c8ef6c1fb99133",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93268,7 +93268,7 @@
   {
    "module": "scripts",
    "files": 525,
-   "lines": 111092,
+   "lines": 111222,
    "tables": [
     "a",
     "alem_do_limite",
@@ -109877,7 +109877,23 @@
    },
    {
     "file": "scripts/talkx/v4-status.mjs",
+    "msg": "etapa cancelada inexistente: ${id}"
+   },
+   {
+    "file": "scripts/talkx/v4-status.mjs",
+    "msg": "etapa cancelada sem motivo: ${id}"
+   },
+   {
+    "file": "scripts/talkx/v4-status.mjs",
+    "msg": "etapa cancelada também está concluída: ${id}"
+   },
+   {
+    "file": "scripts/talkx/v4-status.mjs",
     "msg": "etapa inexistente: ${id}"
+   },
+   {
+    "file": "scripts/talkx/v4-status.mjs",
+    "msg": "etapas-canceladas.json não traz o objeto "
    },
    {
     "file": "scripts/talkx/v4-status.mjs",
@@ -109886,6 +109902,10 @@
    {
     "file": "scripts/talkx/v4-status.mjs",
     "msg": "id de avaliação inválido: ${id}"
+   },
+   {
+    "file": "scripts/talkx/v4-status.mjs",
+    "msg": "id de etapa cancelada inválido: ${id}"
    },
    {
     "file": "scripts/talkx/v4-status.mjs",
@@ -352979,14 +352999,16 @@
   },
   "scripts/talkx/v4-status.mjs": {
    "path": "scripts/talkx/v4-status.mjs",
-   "lines": 372,
+   "lines": 434,
    "exports": [
     "const ROOT",
     "const P046_JSON",
+    "const CANCELADAS_JSON",
     "const STATUS_CONCLUIDO",
     "const resolveGit",
     "function loadEtapas",
     "function loadAvaliacoes",
+    "function loadCanceladas",
     "function parearEtapas",
     "function verifiedDoneSteps",
     "function historicoDivergente",
@@ -353007,9 +353029,14 @@
     "elemento duplicado no inventário: ${id}",
     "estado de avaliação desconhecido em ${id}: ${t.status}",
     "estado inesperado no inventário ${f}: ${id} → ",
+    "etapa cancelada inexistente: ${id}",
+    "etapa cancelada sem motivo: ${id}",
+    "etapa cancelada também está concluída: ${id}",
     "etapa inexistente: ${id}",
+    "etapas-canceladas.json não traz o objeto ",
     "etapas.json não é uma lista",
     "id de avaliação inválido: ${id}",
+    "id de etapa cancelada inválido: ${id}",
     "id de etapa duplicado: ${e.id}",
     "id de etapa inválido: ${e.id}"
    ],
@@ -353030,11 +353057,6 @@
    "doc": "!/usr/bin/env node",
    "calc_fns": [
     {
-     "name": "computeStatus",
-     "params": "etapas, elementos, doneSet",
-     "body": "// elemento -> conjunto de etapas que o citam em `fecha`. const citing = new Map(); for (const e of etapas) { for (const fid of e.fecha || []) { if (!/^T\\d{2}-\\d{3}$/.test(fid)) continue; // só elementos do mock são por tela if (!citing.has(fid)) citing.set(fid, new Set()); citing.get(fid).add(e.id); } } let doneCount = 0; const fases = new Map(); for (const e of etapas) { const concluida = doneSet.has(e.id); if (concluida) doneCount++; if (!fases.has(e.fase)) fases.set(e.fase, { total: 0, concl …"
-    },
-    {
      "name": "generateMarkdown",
      "params": "status",
      "body": "const L = []; L.push('# STATUS — Talk X · Plano V4 (placar)'); L.push(''); L.push('> Gerado por `scripts/talkx/v4-status.mjs`. Não editar à mão — o CI confere com `--check`.'); L.push( '> Etapas concluídas = estado `DONE_VERIFIED` na avaliação verificada de `docs/reconciliation/tasks/P046.json`, casada por ID `X<NNN>`.', ); L.push( '> Marcador histórico (`(X<NNN>)` em título de commit) registra apenas que houve uma entrega: não equivale a conclusão.', ); L.push(''); L.push('## Etapas concluídas' …"
@@ -353043,7 +353065,11 @@
   },
   "scripts/talkx/v4-status.unit.mjs": {
    "path": "scripts/talkx/v4-status.unit.mjs",
-   "lines": 290
+   "lines": 358,
+   "rule_comments": [
+    "a fase não deve à etapa cancelada",
+    "Elemento citado APENAS pela etapa cancelada não fecha por vacância."
+   ]
   },
   "scripts/tarefas/seed-local-imagens.ts": {
    "path": "scripts/tarefas/seed-local-imagens.ts",
@@ -489842,10 +489868,24 @@
   }
  },
  "git": {
-  "sha": "95449ed44ef9ced079d5662f843b1cbb35b5bfb8",
+  "sha": "b5539f14a371df7b31214e98cda10fa1ec833626",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b5539f14",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(talkx): como o sistema que fecha a venda registra a conversão (D3) (#4353)",
+    "files": [
+     "docs/talkx/CONVERSOES.md",
+     "docs/talkx/v4/README.md",
+     "docs/talkx/v4/STATUS.md",
+     "docs/talkx/v4/etapas-canceladas.json",
+     "scripts/talkx/v4-status.mjs",
+     "scripts/talkx/v4-status.unit.mjs"
+    ]
+   },
    {
     "sha": "95449ed4",
     "date": "2026-12-22",
@@ -490323,15 +490363,6 @@
      "docs/contexto/supabase/triggers.md",
      "docs/contexto/supabase/vault.md",
      "docs/contexto/supabase/views.md"
-    ]
-   },
-   {
-    "sha": "8560ba97",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): mapeia as 9 colisoes de versao de migration nas PRs abertas (#4296)",
-    "files": [
-     "docs/pendencias/colisoes-de-versao-de-migration-entre-prs-abertas.md"
     ]
    }
   ],

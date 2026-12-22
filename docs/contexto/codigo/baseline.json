@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "95449ed44ef9ced079d5662f843b1cbb35b5bfb8",
+  "commit": "b5539f14a371df7b31214e98cda10fa1ec833626",
   "branch": "main",
-  "data_commit": "2026-12-22T15:21:49Z",
+  "data_commit": "2026-12-22T15:39:13Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b5539f14",
+    "data": "2026-12-22",
+    "assunto": "docs(talkx): como o sistema que fecha a venda registra a conversão (D3) (#4353)"
+   },
    {
     "sha": "95449ed4",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "4b689ac8",
     "data": "2026-12-21",
     "assunto": "docs(pendências): mede o FILA-PER em produção e aponta qual das 3 PRs entrega a feature (#4303)"
-   },
-   {
-    "sha": "3bd8b73d",
-    "data": "2026-12-21",
-    "assunto": "fix(assets): corta 8,6 KB do favicon.ico e devolve folga ao budget de bundle (#4302)"
    }
   ],
-  "arquivos_mudados_7d": 628,
+  "arquivos_mudados_7d": 634,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15569,
+  "arquivos_total": 15570,
   "arquivos_codigo": 5708,
-  "linhas_codigo": 1050337,
+  "linhas_codigo": 1050467,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -736,7 +736,7 @@
   },
   "scripts/talkx": {
    "arquivos": 6,
-   "linhas": 1419
+   "linhas": 1549
   },
   "scripts/tarefas": {
    "arquivos": 2,

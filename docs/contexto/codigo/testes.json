@@ -3170,11 +3170,11 @@
   {
    "arquivo": "scripts/talkx/v4-status.unit.mjs",
    "tipo": "unit",
-   "linhas": 290,
+   "linhas": 358,
    "testa": [
     "scripts/talkx/v4-status.mjs"
    ],
-   "casos": 22
+   "casos": 27
   },
   {
    "arquivo": "scripts/tarefas/seed-local-imagens.unit.mjs",
