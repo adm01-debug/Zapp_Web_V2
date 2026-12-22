@@ -16223,6 +16223,12 @@ export type Database = {
         Returns: Json
       }
       delete_department_invite: { Args: { p_invite_id: string }; Returns: Json }
+      revoke_department_invite: {
+        Args: {
+          p_invite_id: string
+        }
+        Returns: Json
+      }
       delete_talkx_campaign: {
         Args: { p_campaign_id: string }
         Returns: string
