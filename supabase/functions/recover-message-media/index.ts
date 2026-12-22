@@ -45,7 +45,6 @@ import {
 } from "../_shared/validation.ts";
 import { evoFetch, extractBase64Media } from "../_shared/evolution-send.ts";
 import { persistBase64Media } from "../_shared/evolution-media.ts";
-import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 import type { EvolutionDbClient } from "../_shared/evolution-types.ts";
 
 // ─── Regras puras (testáveis sem rede/banco) ─────────────────────────────────
@@ -123,7 +122,7 @@ export interface RecoverPorts {
   checkAccess(messageId: string): Promise<boolean>;
   loadMessage(messageId: string): Promise<RecoveryRow | null>;
   resolveInstance(connectionId: string): Promise<string | null>;
-  fetchMedia(instance: string, externalId: string, instanceToken?: string | null): Promise<RecoveryMedia | null>;
+  fetchMedia(instance: string, externalId: string): Promise<RecoveryMedia | null>;
   persistMedia(row: RecoveryRow, media: RecoveryMedia): Promise<string | null>;
   markAttempt(messageId: string, mergedMeta: Record<string, unknown>, previousAttemptAt: string | null): Promise<boolean>;
   saveMediaUrl(messageId: string, url: string, mimetype: string, messageType: string): Promise<boolean>;
@@ -163,7 +162,7 @@ function buildPorts(req: Request, deps: RecoverDeps): RecoverPorts {
       if (error) return null;
       return (data?.instance_id as string | null) ?? null;
     },
-    async fetchMedia(instance, externalId, instanceToken) {
+    async fetchMedia(instance, externalId) {
       try {
         const evolutionUrl = Deno.env.get("EVOLUTION_API_URL");
         const evolutionKey = Deno.env.get("EVOLUTION_API_KEY");
@@ -175,9 +174,6 @@ function buildPorts(req: Request, deps: RecoverDeps): RecoverPorts {
           `/chat/getBase64FromMediaMessage/${instance}`,
           { message: { key: { id: externalId } }, convertToMp4: false },
           (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
-          undefined,
-          undefined,
-          instanceToken ?? undefined,
         );
         if (!resp.ok) return null;
         const result = await resp.json().catch(() => null);
@@ -283,18 +279,7 @@ export async function handleRecoverMessageMedia(req: Request, deps: RecoverDeps 
       return jsonResponse({ status: "indisponivel" }, 200, req);
     }
 
-    // E20: a rota de download de mídia é de instância — o token da conexão
-    // acompanha a chamada para a GO não responder pela instância da key global.
-    // Sem env do Supabase (deps injetadas em teste), segue sem token: o
-    // evoFetch já falha fechado para instância diferente da padrão.
-    let instanceToken: string | null = null;
-    try {
-      const tokenClient = createClient(requireEnv("SUPABASE_URL"), requireEnv("SUPABASE_SERVICE_ROLE_KEY"));
-      instanceToken = await resolveInstanceToken(tokenClient as unknown as EvolutionDbClient, instance);
-    } catch {
-      instanceToken = null;
-    }
-    const media = await ports.fetchMedia(instance, row.external_id!, instanceToken).catch(() => null);
+    const media = await ports.fetchMedia(instance, row.external_id!).catch(() => null);
     if (!media) {
       log.done(200, { status: "indisponivel", reason: "api_sem_base64" });
       return jsonResponse({ status: "indisponivel" }, 200, req);
