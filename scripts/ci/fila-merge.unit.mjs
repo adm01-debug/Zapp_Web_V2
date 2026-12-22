@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS } from './fila-merge.mjs';
+import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, ehTransitorio, precisaDeRollup, rollupDeCada, CAMPOS_LEVES } from './fila-merge.mjs';
 
 const OBRIG = ['🧪 Unit Tests', 'Contrato DB offline'];
 const ok = (name) => ({ __typename: 'CheckRun', name, status: 'COMPLETED', conclusion: 'SUCCESS', startedAt: '2026-10-15T10:00:00Z' });
@@ -209,4 +209,74 @@ test('lista saturada é recusada: decidir com página cortada quebraria FIFO e s
   assert.equal(listaSaturada(cheia.slice(0, LIMITE_PRS - 1)), false);
   assert.equal(listaSaturada([]), false);
   assert.ok(LIMITE_PRS > 100, 'o limite tem de caber a folga real do repo');
+});
+
+// --- 17/12/2026: a fila ficou ~10 h sem run verde (9 sucessos em 100). Causa medida nos
+// logs: `HTTP 502: 502 Bad Gateway` no `gh pr list` com statusCheckRollup de 171 PRs.
+
+test('retry: 502 e 503 sao transitorios como o 504 (o 502 matava o job na 1a tentativa)', () => {
+  assert.equal(ehTransitorio('HTTP 502: 502 Bad Gateway (https://api.github.com/graphql)\n'), true);
+  assert.equal(ehTransitorio('HTTP 503: 503 Service Unavailable (https://api.github.com/graphql)\n'), true);
+  assert.equal(ehTransitorio('HTTP 504: 504 Gateway Timeout (https://api.github.com/graphql)\n'), true);
+  assert.equal(ehTransitorio('ECONNRESET'), true);
+});
+
+test('retry: erro permanente nao vira retry (403, 404, 422 e falta de permissao)', () => {
+  assert.equal(ehTransitorio('HTTP 403: Resource not accessible by integration'), false);
+  assert.equal(ehTransitorio('HTTP 404: Not Found'), false);
+  assert.equal(ehTransitorio('HTTP 422: Validation Failed'), false);
+  assert.equal(ehTransitorio(''), false);
+  assert.equal(ehTransitorio(undefined), false);
+});
+
+test('a consulta de TODA PR aberta nao pede statusCheckRollup (era o campo que estourava)', () => {
+  assert.equal(CAMPOS_LEVES.includes('statusCheckRollup'), false);
+  for (const campo of ['number', 'isDraft', 'isCrossRepository', 'baseRefName', 'headRefOid', 'autoMergeRequest', 'mergeStateStatus']) {
+    assert.ok(CAMPOS_LEVES.split(',').includes(campo), `falta o campo barato ${campo}`);
+  }
+});
+
+test('precisaDeRollup espelha o filtro barato de classificar: quem nao precisa fica fora', () => {
+  const obrigatorios = checksObrigatorios();
+  const casos = [
+    { number: 1, isDraft: true, autoMergeRequest: { enabledAt: 'a' }, mergeStateStatus: 'BEHIND' },
+    { number: 2, isDraft: false, autoMergeRequest: null, mergeStateStatus: 'BEHIND' },
+    { number: 3, isDraft: false, autoMergeRequest: { enabledAt: 'a' }, baseRefName: 'develop', mergeStateStatus: 'BEHIND' },
+    { number: 4, isDraft: false, autoMergeRequest: { enabledAt: 'a' }, mergeStateStatus: 'DIRTY' },
+  ];
+  for (const pr of casos) {
+    assert.equal(precisaDeRollup(pr), false, `#${pr.number} nao devia precisar de rollup`);
+    assert.equal(classificar(pr, obrigatorios), 'fora', `#${pr.number} devia estar fora da fila`);
+  }
+  const naFila = { number: 5, isDraft: false, autoMergeRequest: { enabledAt: 'a' }, baseRefName: 'main', mergeStateStatus: 'BEHIND' };
+  assert.equal(precisaDeRollup(naFila), true);
+  assert.notEqual(classificar(naFila, obrigatorios), 'fora');
+});
+
+test('rollupDeCada so consulta a PR da fila: 171 abertas, 2 elegiveis = 2 chamadas', () => {
+  const abertas = Array.from({ length: 171 }, (_, i) => ({
+    number: i + 1, isDraft: false, autoMergeRequest: null, baseRefName: 'main', mergeStateStatus: 'BEHIND',
+  }));
+  abertas[10].autoMergeRequest = { enabledAt: '2026-12-17T01:00:00Z' };
+  abertas[99].autoMergeRequest = { enabledAt: '2026-12-17T02:00:00Z' };
+  const pedidas = [];
+  const saida = rollupDeCada(abertas, (n) => { pedidas.push(n); return [{ name: 'x', status: 'COMPLETED', conclusion: 'SUCCESS' }]; });
+  assert.deepEqual(pedidas, [11, 100]);
+  assert.equal(saida.filter((p) => p.statusCheckRollup).length, 2);
+  assert.equal(saida.length, 171);
+});
+
+test('rollupDeCada entrega o rollup certo: decidir continua separando verde de vermelha', () => {
+  const obrigatorios = checksObrigatorios();
+  const verdes = obrigatorios.map((name) => ({ name, status: 'COMPLETED', conclusion: 'SUCCESS' }));
+  const vermelhos = obrigatorios.map((name, i) => ({ name, status: 'COMPLETED', conclusion: i === 0 ? 'FAILURE' : 'SUCCESS' }));
+  const abertas = [
+    { number: 7, isDraft: false, autoMergeRequest: { enabledAt: '2026-12-17T01:00:00Z' }, baseRefName: 'main', mergeStateStatus: 'BEHIND' },
+    { number: 8, isDraft: false, autoMergeRequest: { enabledAt: '2026-12-17T02:00:00Z' }, baseRefName: 'main', mergeStateStatus: 'BEHIND' },
+  ];
+  const comRollup = rollupDeCada(abertas, (n) => (n === 7 ? vermelhos : verdes));
+  const decisao = decidir(comRollup, obrigatorios);
+  assert.equal(decisao.acao, 'atualizar');
+  assert.equal(decisao.pr, 8);
+  assert.deepEqual(decisao.bloqueadas, [7]);
 });
