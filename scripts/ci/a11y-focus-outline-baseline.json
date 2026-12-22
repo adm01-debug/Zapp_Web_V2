@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "excecoes": [
+    {
+      "arquivo": "src/components/talkx/TalkXMessageEditor.tsx",
+      "motivo": "Textarea transparente sobre o <pre> sincronizado: o texto editado e o proprio destaque, entao o ring e desligado de proposito (focus-visible:ring-0) para nao duplicar o realce."
+    },
+    {
+      "arquivo": "src/components/talkx/help/TalkXHelpCenter.tsx",
+      "motivo": "Campo de busca do Ajuda do Talk X: o foco aparece pela borda (focus:border-primary/40); falta trocar por um ring visivel de verdade."
+    },
+    {
+      "arquivo": "src/components/ui/command-palette.tsx",
+      "motivo": "Input da paleta de comandos recebe foco automatico ao abrir o dialogo; quando o foco volta por Tab nao ha anel."
+    }
+  ]
+}
