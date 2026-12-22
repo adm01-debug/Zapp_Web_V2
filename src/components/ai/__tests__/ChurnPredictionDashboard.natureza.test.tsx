@@ -20,9 +20,14 @@ vi.mock('@/integrations/supabase/client', () => ({
     from: vi.fn(() => ({
       select: vi.fn(() => ({
         order: vi.fn(() => ({
-          limit: vi.fn().mockImplementation(() => Promise.resolve({ data: contatos, error: null })),
+          limit: vi.fn(() => Promise.resolve({ data: contatos, error: null })),
         })),
       })),
+    })),
+    // IA-111: a inatividade vem da última MENSAGEM (RPC), nunca de `updated_at`.
+    rpc: vi.fn(() => Promise.resolve({
+      data: [{ contact_id: 'c1', last_message_at: new Date(Date.now() - 200 * 86400000).toISOString() }],
+      error: null,
     })),
     functions: { invoke: vi.fn() },
   },
