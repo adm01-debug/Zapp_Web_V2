@@ -56,12 +56,14 @@ export function DepartmentAuditView({ departmentId }: Props) {
         <div className="space-y-2">
           {logs.map(log => {
             const meta = ACTION_LABELS[log.action] ?? { label: log.action, variant: 'outline' as const };
-            const actorName = (log.details?.profile_name as string | undefined) ?? 'Sistema';
+            // `details.profile_name` e o membro afetado pela acao (as RPCs gravam o nome
+            // de quem entrou ou saiu); registro sem nome fica como traco.
+            const alvoDaAcao = (log.details?.profile_name as string | undefined) ?? '—';
             const date = format(new Date(log.created_at), "dd/MM/yy 'às' HH:mm", { locale: ptBR });
             return (
               <div key={log.id} className="flex items-center gap-3 py-2 px-1 text-sm">
                 <Badge variant={meta.variant} className="shrink-0 text-xs">{meta.label}</Badge>
-                <span className="flex-1 text-muted-foreground truncate">{actorName}</span>
+                <span className="flex-1 text-muted-foreground truncate">{alvoDaAcao}</span>
                 <span className="text-xs text-muted-foreground shrink-0 tabular-nums">{date}</span>
               </div>
             );
