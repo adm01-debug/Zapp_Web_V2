@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 14:13 UTC
+
+- **functions** alterado (1): `public.is_admin_or_supervisor(_user_id uuid)`
+
 ## 2026-12-22 04:40 UTC
 
 - **functions** alterado (6): `public.evento_inbox_efeito_pedido_formalizado()`, `public.eventos_aplicar_efeito_pedido_formalizado(p_tipo text, p_ids jsonb, p_dados jsonb)`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.record_talkx_conversion(p_campaign_id uuid, p_external_ref text, p_value numeric, p_source text, p_currency text, p_link_id uuid, p_recipient_id uuid, p_occurred_at timestamp with time zone, p_attribution jsonb)`, `public.talkx_contato_do_singu(p_singu_contato_id text, p_singu_empresa_id text)`, `public.talkx_registrar_venda_pedido(p_pedido_id text, p_contato_singu text, p_empresa_singu text, p_ocorrido_em timestamp with time zone, p_valor numeric, p_fonte text, p_dados jsonb)`

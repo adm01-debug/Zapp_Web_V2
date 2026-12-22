@@ -73679,10 +73679,6 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/bitrix-api/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/functions/cleanup-rate-limit-logs/index.ts",
               "hits": 1
             },
@@ -73745,9 +73741,13 @@
             {
               "file": "supabase/functions/talkx-ai/index.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/functions/talkx-send/index.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 472,
+          "code_total_files": 471,
           "cron": [],
           "db": [
             "public.add_agent_xp",
