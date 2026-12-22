@@ -1031,8 +1031,8 @@
     },
     {
       "path": "supabase/functions/talkx-link/index.ts",
-      "bytes": 18588,
-      "sha256": "eb89ee134c567bf453dd53545546ee7391f52daad70892c469643a161d3135e1"
+      "bytes": 18583,
+      "sha256": "c99c3cc973a591374df6b1ea8c5b67ba803d6e53f071fba1bebd850f21229454"
     },
     {
       "path": "supabase/functions/talkx-report/index.ts",
@@ -3072,7 +3072,7 @@
       "name": "talkx-link",
       "entrypoint": "supabase/functions/talkx-link/index.ts",
       "verify_jwt": false,
-      "source_sha256": "d9953204a3e2eb396be956a632cd1ce76446282d895f044fb04d50cc06663f37",
+      "source_sha256": "59fd3ff700f2c951e24768965694b150133c6d154c78a0b5be69094e135775cb",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -3357,5 +3357,5 @@
       ]
     }
   ],
-  "manifest_sha256": "1700d930a58cfced9c533ee670fa236f75ee837f6a26a2cbaac148c96d33e9ae"
+  "manifest_sha256": "5681a2c399f2ecf4000bb5e17ec5f2f66f87dcc70678603e8d864d49b01c37b7"
 }
