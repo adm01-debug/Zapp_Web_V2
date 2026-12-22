@@ -128,10 +128,13 @@ before(() => {
   containerOk = true;
   let pronto = 0;
   for (let i = 0; i < 90 && pronto < 2; i += 1) {
-    if (psql('SELECT 1').status === 0) pronto += 1;
+    if (psql('SELECT count(*) FROM pg_roles').status === 0) pronto += 1;
     else { pronto = 0; dormir(1000); }
   }
-  assert.ok(pronto >= 2, 'postgres descartavel nao ficou pronto de forma estavel');
+  assert.ok(
+    pronto >= 2,
+    'postgres descartavel nao ficou pronto de forma estavel',
+  );
   psqlOk(PRE_SQL);
   // estado ANTERIOR: a funcao como ela existe hoje, recortada da migration real.
   psqlOk(extrairBlocoFuncao(fonteAnterior));
