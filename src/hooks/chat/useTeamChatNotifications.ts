@@ -246,13 +246,7 @@ export function useTeamChatNotifications(activeConversationId: string | null) {
           log.debug('Team chat notification sent for message:', msg.id);
         }
       })
-      .subscribe((status) => {
-        // F88: canal de novas mensagens caía sem rastro e o aviso sonoro/notificação
-        // simplesmente parava de chegar.
-        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-          log.warn('team:notifications CHANNEL_ERROR', { status });
-        }
-      });
+      .subscribe();
 
     return () => {
       supabase.removeChannel(channel);
