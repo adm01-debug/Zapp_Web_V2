@@ -160,14 +160,17 @@ grep -q 'DROP ROLE IF EXISTS "anon"' "$TMPDIR_TEST/psql.log" \
   && ok "rm -f de container existente: limpa as roles (o container sai do cluster)" \
   || fail "rm -f de container existente: nao limpou as roles"
 
-# ?? 5c. fixtures criadas POR OUTRO CONTRATO sobrevivem ao rm ??????????????????
+# ?? 5c. fixtures de outro contrato no caminho COM estado sobrevivem ao rm ??????
 # anon/authenticated/service_role estao no cluster, nao no banco do container, e
 # as suites node chamam psql direto (fora do shim). Se o rm de um contrato as
 # dropasse, o CREATE ROLE do proximo morreria com `role "anon" does not exist`
 # -- foi a falha do DB Guard nas PRs #4473/#4474 (runs 51158309900 e 51169663469).
-# O rm do dono (caso 5b) continua removendo as fixtures que ele mesmo criou.
+# O rm do dono sem estado (caso 5b) continua removendo as fixtures.
 >"$TMPDIR_TEST/psql.log"
-FIXTURES_ATUAIS=1 "$SHIM" rm -f outros_contratos_container 2>/dev/null || true
+# Snapshot sem as fixtures: o cluster tinha so as roles do servico quando este
+# container subiu, o que faz as tres aparecerem como "criadas depois dele".
+: > "$DOCKER_SHIM_STATE_DIR/killed_container.roles"
+FIXTURES_ATUAIS=1 "$SHIM" rm -f killed_container 2>/dev/null || true
 for role in anon authenticated service_role; do
   if grep -q "DROP ROLE IF EXISTS \"$role\"" "$TMPDIR_TEST/psql.log"; then
     fail "rm com fixtures de outro contrato: dropou $role"
