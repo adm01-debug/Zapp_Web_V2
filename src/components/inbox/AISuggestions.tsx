@@ -131,6 +131,7 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
     // Desmontar (troca de aba) também descarta resposta que ainda não chegou.
     // IA-060: sugestão visível que desaparece com o desmonte conta como descarte.
     return () => {
+      invalidateRequests();
       if (desfechoRegistradoRef.current || !geracaoRef.current) return;
       if (sugestoesRef.current.length === 0) { geracaoRef.current = null; return; }
       const geracao = geracaoRef.current;
@@ -142,7 +143,6 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
         contactId: geracao.contactId,
         discardReason: 'desmontou',
       });
-      invalidateRequests();
     };
   }, [invalidateRequests]);
 

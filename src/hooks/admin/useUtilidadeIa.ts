@@ -135,7 +135,10 @@ export function mensagemDeFalhaDaUtilidade(erro: unknown): string {
 }
 
 async function buscar(horas: number): Promise<SaudeDaUtilidadeIa> {
-  const { data, error } = await supabase.rpc('ai_utility_health', { p_window_hours: horas } as never);
+  // A RPC nasce nesta entrega; 	ypes.ts é artefato derivado do banco e só recebe
+  // a assinatura depois do apply (bot de types-sync). O cast fica restrito a esta
+  // chamada e o corpo é validado por mapUtilidadeIa.
+  const { data, error } = await supabase.rpc('ai_utility_health' as never, { p_window_hours: horas } as never);
   if (error) throw new Error(mensagemDeFalhaDaUtilidade(error));
   const mapeado = mapUtilidadeIa(data);
   if (!mapeado) throw new Error('A utilidade da IA respondeu fora do formato esperado.');
