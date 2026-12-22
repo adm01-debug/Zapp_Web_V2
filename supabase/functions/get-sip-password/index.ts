@@ -1,17 +1,20 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, enforceRateLimit, getClientIP, requireAuth } from "../_shared/validation.ts";
 
-// T15: o front não conhece mais a linha — host/usuário/porta vêm daqui. Os
-// defaults são os valores que estavam hardcoded no front; a variável de
-// ambiente só é necessária se a linha mudar (SIP_PASSWORD segue sendo o único
-// segredo obrigatório). `Number(...) || 8089` cobre env ausente, vazia ou
-// não-numérica. Exportada para o teste travar o contrato dos 5 campos.
+// T15: o front não conhece mais a linha — host/usuário/porta vêm daqui.
+// Onda 0-T do PLANO_REMOCAO_BITRIX24 (2026-11-28): o default apontava para a
+// central do Bitrix, que sai do contrato. Agora a linha é obrigatoriamente do
+// ambiente (SIP_SERVER/SIP_USER); sem ela o handler responde 503
+// SIP_NOT_CONFIGURED em vez de 200 com `server: undefined`.
+// `Number(...) || 8089` cobre env ausente, vazia ou não-numérica. Exportada
+// para o teste travar o contrato dos 5 campos.
 export function provisionamentoSip(
   getEnv: (key: string) => string | undefined = (k) => Deno.env.get(k),
-): { server: string; user: string; wsPort: number } {
+): { server: string | undefined; user: string | undefined; wsPort: number } {
+  const texto = (v: string | undefined) => (v && v !== 'undefined' ? v : undefined);
   return {
-    server: getEnv('SIP_SERVER') ?? 'ip.b24-9441-1552764901.bitrixphone.com',
-    user: getEnv('SIP_USER') ?? 'phone1',
+    server: texto(getEnv('SIP_SERVER')),
+    user: texto(getEnv('SIP_USER')),
     wsPort: Number(getEnv('SIP_WS_PORT')) || 8089,
   };
 }
@@ -58,6 +61,16 @@ export async function handleGetSipPassword(req: Request, deps: GetSipPasswordDep
   const log = new Logger("get-sip-password");
   const rateLimit = deps.enforceRateLimit ?? enforceRateLimit;
 
+  // Sem central SIP configurada não há ramal a entregar (linha própria ou
+  // compartilhada): 503 com código estável, antes de gastar rate limit ou
+  // consultar o Vault. O E2E e o front já tratam SIP_NOT_CONFIGURED.
+  const { server, user, wsPort } = provisionamentoSip();
+  if (!server || !user) {
+    log.error('SIP_SERVER/SIP_USER is not configured');
+    log.done(503);
+    return jsonResponse({ error: 'SIP não configurado', code: 'SIP_NOT_CONFIGURED' }, 503, req);
+  }
+
   try {
     // Pre-auth: chave por IP, contador persistente (nao zera a cada isolate).
     const ip = getClientIP(req);
@@ -98,7 +111,6 @@ export async function handleGetSipPassword(req: Request, deps: GetSipPasswordDep
       return jsonResponse({ error: 'Credencial SIP indisponível', code: 'SIP_CREDENTIAL_ERROR' }, 503, req);
     }
     if (own) {
-      const { server, wsPort } = provisionamentoSip();
       log.done(200);
       return jsonResponse({ server, user: own.ramal, wsPort, password: own.sip_password, profileId: profile.id }, 200, req);
     }
@@ -111,7 +123,6 @@ export async function handleGetSipPassword(req: Request, deps: GetSipPasswordDep
       log.done(503);
       return jsonResponse({ error: 'SIP não configurado', code: 'SIP_NOT_CONFIGURED' }, 503, req);
     }
-    const { server, user, wsPort } = provisionamentoSip();
     log.done(200);
     return jsonResponse({ server, user, wsPort, password, profileId: profile.id }, 200, req);
   } catch (error) {

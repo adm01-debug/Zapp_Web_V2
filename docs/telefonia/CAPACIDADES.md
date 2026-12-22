@@ -22,7 +22,7 @@ correspondência com o código. Este documento diz o que **existe** e o que
 
 | O que | Valor | Onde está no código |
 |---|---|---|
-| SIP (VoIP) | **Bitrix24 SIP Connector** — `ip.b24-9441-1552764901.bitrixphone.com`, ramal `phone1`, WSS porta `8089` | defaults na Edge: `supabase/functions/get-sip-password/index.ts:13-15` (T15 — o front não tem `SIP_*`) |
+| SIP (VoIP) | sem provedor fixo — a central sai de `SIP_SERVER` e o ramal de `SIP_USER` (WSS porta de `SIP_WS_PORT`, padrão `8089`). Onda 0-T do `docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md`: a central do Bitrix saiu do repositório | `supabase/functions/get-sip-password/index.ts` — `provisionamentoSip`; sem `SIP_SERVER`/`SIP_USER` responde 503 `SIP_NOT_CONFIGURED` (T15: o front não tem `SIP_*`) |
 | Senha SIP | segredo `SIP_PASSWORD` (Supabase), entregue por Edge Function `get-sip-password` (JWT + perfil ativo + rate limit) — **um único segredo** para todos os agentes | `supabase/functions/get-sip-password/index.ts` |
 | Ramal por agente | ❌ inexistente (D1=a): dois agentes registrados ao mesmo tempo disputam a mesma linha | idem |
 | WhatsApp | **Evolution GO** (`EVOLUTION_API_FLAVOR=go`, VPS Hostinger `srv1481814`, instância `evolution-go-rxj2`) | `supabase/functions/_shared/evolution-go-routes.ts` |
