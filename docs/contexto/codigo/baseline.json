@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7287ac6d78665577c459b27b34d4d1d9cadbb7ce",
+  "commit": "4afaa5c9e013c853cd719eb77e4c2527ae379313",
   "branch": "main",
-  "data_commit": "2026-12-21T23:30:28Z",
+  "data_commit": "2026-12-21T22:29:55-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4afaa5c9",
+    "data": "2026-12-21",
+    "assunto": "chore: Vercel só monta a main (preview de branch pulado; docs/graphify pulados na produção) (#4354)"
+   },
    {
     "sha": "7287ac6d",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "501f794d",
     "data": "2026-12-20",
     "assunto": "fix(banco): declara queue_alert_dismissals, que existia sem migration (#4293)"
-   },
-   {
-    "sha": "bc02b3d5",
-    "data": "2026-12-20",
-    "assunto": "docs(banco): inventaria as 38 tabelas que o catálogo novo traz (#4292)"
    }
   ],
-  "arquivos_mudados_7d": 1003,
+  "arquivos_mudados_7d": 1005,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 285
+    "mudancas": 283
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15573,
   "arquivos_codigo": 5712,
-  "linhas_codigo": 1051266,
+  "linhas_codigo": 1051237,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -660,7 +660,7 @@
   },
   "scripts/ci": {
    "arquivos": 238,
-   "linhas": 51375
+   "linhas": 51373
   },
   "scripts/db": {
    "arquivos": 2,
@@ -752,7 +752,7 @@
   },
   "scripts/vercel": {
    "arquivos": 2,
-   "linhas": 376
+   "linhas": 349
   },
   "src/App.tsx": {
    "arquivos": 1,

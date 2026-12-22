@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7287ac6d78665577c459b27b34d4d1d9cadbb7ce",
+  "sha": "4afaa5c9e013c853cd719eb77e4c2527ae379313",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-22 00:49 UTC",
+  "generated_at": "2026-12-22 04:32 UTC",
   "files_total": 15437,
   "code_files": 8894,
-  "code_lines": 1360198
+  "code_lines": 1360169
  },
  "version": "1.3.2",
- "facts_hash": "19ae35639fb09239",
+ "facts_hash": "345ae30d87e2e12a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93322,7 +93322,7 @@
   {
    "module": "scripts",
    "files": 525,
-   "lines": 111069,
+   "lines": 111040,
    "tables": [
     "a",
     "alem_do_limite",
@@ -347307,7 +347307,7 @@
   },
   "scripts/ci/vercel-config.unit.mjs": {
    "path": "scripts/ci/vercel-config.unit.mjs",
-   "lines": 96,
+   "lines": 94,
    "doc": "V156: Contrato do vercel.json. Compatível com `node --test scripts/ci/*.unit.mjs`."
   },
   "scripts/ci/vercel-env-baseline.mjs": {
@@ -353402,12 +353402,8 @@
   },
   "scripts/vercel/ignore-build.unit.mjs": {
    "path": "scripts/vercel/ignore-build.unit.mjs",
-   "lines": 117,
-   "rule_comments": [
-    "T3: Base definido, apenas README (não-front) mudou → pula.",
-    "T5: SHA anterior ausente do checkout nao pode pular o build."
-   ],
-   "doc": "!/usr/bin/env node V077: Testes unitários para ignore-build.sh (sem git real). Executa: node scripts/vercel/ignore-build.unit.mjs"
+   "lines": 90,
+   "doc": "!/usr/bin/env node Testes unitários para ignore-build.sh (repositório git temporário). Executa: node scripts/vercel/ignore-build.unit.mjs"
   },
   "scripts/vercel/verify-release-targets.mjs": {
    "path": "scripts/vercel/verify-release-targets.mjs",
@@ -490182,10 +490178,22 @@
   }
  },
  "git": {
-  "sha": "7287ac6d78665577c459b27b34d4d1d9cadbb7ce",
+  "sha": "4afaa5c9e013c853cd719eb77e4c2527ae379313",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4afaa5c9",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "chore: Vercel só monta a main (preview de branch pulado; docs/graphify pulados na produção) (#4354)",
+    "files": [
+     "scripts/ci/vercel-config.unit.mjs",
+     "scripts/vercel/README.md",
+     "scripts/vercel/ignore-build.sh",
+     "scripts/vercel/ignore-build.unit.mjs"
+    ]
+   },
    {
     "sha": "7287ac6d",
     "date": "2026-12-21",
@@ -490605,17 +490613,6 @@
      "src/hooks/system/useFeatureFlag.ts",
      "src/services/inbox.service.ts"
     ]
-   },
-   {
-    "sha": "03f3be4b",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "fix(tipos): destrava o Gate 1 do types-sync, parado desde 16/12 (#4287)",
-    "files": [
-     "ESTADO.md",
-     "src/hooks/integrations/useTalkX.ts",
-     "src/services/contactTrash.service.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -490638,6 +490635,22 @@
    [
     "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
     2
+   ],
+   [
+    "scripts/ci/vercel-config.unit.mjs",
+    1
+   ],
+   [
+    "scripts/vercel/README.md",
+    1
+   ],
+   [
+    "scripts/vercel/ignore-build.sh",
+    1
+   ],
+   [
+    "scripts/vercel/ignore-build.unit.mjs",
+    1
    ],
    [
     "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
@@ -490681,22 +490694,6 @@
    ],
    [
     "supabase/migrations/20261219266000_indice_reaper_lease_ai_jobs.sql",
-    1
-   ],
-   [
-    "supabase/deployment-manifest.json",
-    1
-   ],
-   [
-    "supabase/functions/ai-transcribe-audio/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/ai-transcribe-audio/index.ts",
-    1
-   ],
-   [
-    "performance-budget.json",
     1
    ]
   ]

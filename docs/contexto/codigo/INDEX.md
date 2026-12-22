@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7287ac6d78665577c459b27b34d4d1d9cadbb7ce` (2026-12-21T23:30:28Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4afaa5c9e013c853cd719eb77e4c2527ae379313` (2026-12-21T22:29:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15573 |
 | arquivos_codigo | 5712 |
-| linhas_codigo | 1051266 |
+| linhas_codigo | 1051237 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -443,13 +443,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104907 nós · 179910 arestas · 9300 comunidades · grafo do commit `7287ac6d`
-- comunidades maiores: Communities (9181 total, 3607 thin omitted) (5554), lucide-react (1442), react (1342), cn (975), vitest (843), validation.ts (728), DashboardView.tsx (670), ref_node_fs (523), ref_https (473), useTalkXSegments.ts (462), ExternalProductManagement.tsx (442), TalkXCampaignWizard.tsx (441)
+- 104909 nós · 179907 arestas · 9325 comunidades · grafo do commit `4afaa5c9`
+- comunidades maiores: Communities (9181 total, 3607 thin omitted) (5553), react (1416), cn (1210), framer-motion (1139), lucide-react (1107), vitest (998), TalkXSuppression.tsx (940), DashboardWidgetRenderer.tsx (521), catalogShared.tsx (509), schemas.ts (489), validation.ts (450), e2e-isolated-runtime.unit.mjs (449)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (26)
+- supabase/deployment-manifest.json (25)
 - docs/DB-INVENTORY.md (20)
 - ESTADO.md (19)
 - scripts/automation.config.json (18)
@@ -588,6 +588,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `4afaa5c9` chore: Vercel só monta a main (preview de branch pulado; docs/graphify pulados na produção) (#4354)
 - 2026-12-21 `7287ac6d` fix(integracoes): sinal de fechamento nao declara id do Zapp como contato do Singu (#4333)
 - 2026-12-21 `fb820810` feat(integracao): pedido formalizado do Champions vira conversao e receita no Talk X (#4312)
 - 2026-12-21 `ee14dea6` fix(ci): harness de banco enxerga a imagem baixada por digest (#4336)
@@ -602,7 +603,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `0f21bd0a` docs(pendências): a fila de expurgo de storage tem produtor ligado e consumidor desligado (#4305)
 - 2026-12-21 `a9ca8cba` docs(pendências): separa as 9 edges órfãs entre lacuna de tela e infraestrutura (#4304)
 - 2026-12-21 `4b689ac8` docs(pendências): mede o FILA-PER em produção e aponta qual das 3 PRs entrega a feature (#4303)
-- 2026-12-21 `3bd8b73d` fix(assets): corta 8,6 KB do favicon.ico e devolve folga ao budget de bundle (#4302)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2271,7 +2271,7 @@
   {
    "arquivo": "scripts/ci/vercel-config.unit.mjs",
    "tipo": "unit",
-   "linhas": 96,
+   "linhas": 94,
    "testa": [],
    "casos": 12
   },
@@ -3214,9 +3214,9 @@
   {
    "arquivo": "scripts/vercel/ignore-build.unit.mjs",
    "tipo": "unit",
-   "linhas": 117,
+   "linhas": 90,
    "testa": [],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/__tests__/a11y/icon-button-names.test.ts",

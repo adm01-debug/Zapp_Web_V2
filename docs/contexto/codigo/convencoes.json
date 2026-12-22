@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: Vercel só monta a main (preview de branch pulado; docs/graphify pulados na produção) (#4354)",
    "fix(integracoes): sinal de fechamento nao declara id do Zapp como contato do Singu (#4333)",
    "feat(integracao): pedido formalizado do Champions vira conversao e receita no Talk X (#4312)",
    "fix(ci): harness de banco enxerga a imagem baixada por digest (#4336)",
-   "fix(talkx): religa o job de recalculo do RFM (X040) que ficou desligado (#4321)",
-   "chore(db): sincronizar artefatos derivados do banco (#4325)"
+   "fix(talkx): religa o job de recalculo do RFM (X040) que ficou desligado (#4321)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

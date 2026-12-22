@@ -68858,8 +68858,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -68928,8 +68933,13 @@
       {
         "args": "p_tipo text, p_ids jsonb, p_dados jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.evento_inbox_efeito_pedido_formalizado",
@@ -69012,9 +69022,13 @@
             {
               "file": "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.eventos_republicar_sem_destino",
@@ -78886,9 +78900,13 @@
             {
               "file": "supabase/migrations/20261205183000_x041_atribuicao_restaurada_sobre_conversoes.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.talkx_attribute_purchases",
@@ -84965,8 +84983,13 @@
       {
         "args": "p_singu_contato_id text, p_singu_empresa_id text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.talkx_registrar_venda_pedido"
@@ -85984,8 +86007,13 @@
       {
         "args": "p_pedido_id text, p_contato_singu text, p_empresa_singu text, p_ocorrido_em timestamp with time zone, p_valor numeric, p_fonte text, p_dados jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.eventos_aplicar_efeito_pedido_formalizado"
