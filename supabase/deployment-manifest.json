@@ -896,8 +896,8 @@
     },
     {
       "path": "supabase/functions/integration-messages/index.ts",
-      "bytes": 13398,
-      "sha256": "36394e203620948671fddf50895d628e324cab5622a79f849e03bc7ca1de1c6d"
+      "bytes": 16524,
+      "sha256": "f1661f89444c8c8e30cc6efc61626ec68c483b0ff534e02a53dfb278cbef37af"
     },
     {
       "path": "supabase/functions/invite-user/index.ts",
@@ -2663,7 +2663,7 @@
       "name": "integration-messages",
       "entrypoint": "supabase/functions/integration-messages/index.ts",
       "verify_jwt": false,
-      "source_sha256": "3c39e3034b12e28f23eb1afae66bb50df3ab5927ca7148c0d129d5b67ac98b7d",
+      "source_sha256": "6cfbaab7c8f7e0bc1d4b5b86135f5f7193148681dcd7fb79567d12bde45c8122",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/evolution-go-routes.ts",
@@ -3398,5 +3398,5 @@
       ]
     }
   ],
-  "manifest_sha256": "be1c6fe86ef12109f9c328f13eb580c3348752a832ce49086b31107ec376d99c"
+  "manifest_sha256": "6eab9edcde2f26948061c8f18ececb60d891f547cc2f52e5ce7bd644079632c9"
 }
