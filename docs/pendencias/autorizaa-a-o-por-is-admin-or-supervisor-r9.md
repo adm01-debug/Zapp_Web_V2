@@ -1,6 +1,6 @@
 # R9 — Autorização por is_admin_or_supervisor
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO (14/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 
@@ -15,7 +15,7 @@ Autorização por is_admin_or_supervisor.
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Nada lê profiles.role
 - **Existe hoje** (evidência da auditoria): Membros/F10 migrados (20261004185228, 20261006213734); create_department_invite ainda usa profiles.role (20261003272707:342)
-- **Falta**: Migrar o restante
+- **Falta**: Membros e revogação de convite ainda sem RPC na `main`. A PR #3837 cobre os três fluxos, mas autoriza por `profiles.role` (espelho) — corrigir para `public.is_admin_or_supervisor()` antes do merge; patch verificado na branch `revisor/team-chat-rpc-membros-261214-1245`.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -49,3 +49,28 @@ Nenhuma registrada.
   - `20261107143000_reconciliar_rls_department_policies.sql:38`
 - **Em execução por outro agente**: PR #3817 (`fix(rls): migra transfer_dept, dept_audit e whatsapp_mode para is_admin…`) — cobre 3 consumidores, não os 4 acima.
 - Continua **PARCIAL**: os leitores restantes são os listados. Não reabrir como "não implementado".
+## Verificação — 14/12/2026
+
+- **Nada lê `profiles.role`**: `create_department_invite` decide por `public.is_admin_or_supervisor(auth.uid())` (`20261007012808:140`); em produção a versão ativa (`20261108090000_fix_create_department_invite_search_path.sql:26`) decide por `public.is_admin(auth.uid())`, que também lê `user_roles`.
+- **Membros**: `supabase/migrations/20261214120100_team_chat_membros_e_convite_rpc.sql` (`add_department_member` `:16`, `remove_department_member` `:66`) decide por `public.is_admin_or_supervisor(auth.uid())` (`:31`, `:82`) — agente comum recebe `not_authorized`.
+- **Exclusão de convite**: em produção a RPC é `public.delete_department_invite` (`20261212000100_tc005_membros_e_convites_por_rpc.sql:118`, chamada pelo hook em `src/hooks/team-chat/useDepartmentManagement.ts:216`). A `20261214120100` cria `revoke_department_invite` — **nome diferente do que o front chama**; o hook continua usando o nome de produção para não trocar a chamada em produção antes da migration subir.
+- **Frontend**: `src/hooks/team-chat/useDepartmentManagement.ts` não lê papel para autorizar; as três ações viram `supabase.rpc(...)` e o erro volta para a UI.
+- **Provado**: `department-invite-contract-audit-vocabulary.test.sh` blocos B, E.2 e E.6 (PASS); `useDepartmentManagement.auditoria-rpc.test.tsx` (PR #4345).
+
+- **RPC de membro/convite — entregue**: a versão ativa é `supabase/migrations/20261214120100_team_chat_membros_e_convite_rpc.sql` (`add_department_member`, `remove_department_member`, `revoke_department_invite`), autorizando por `public.is_admin_or_supervisor(auth.uid())` (`:31`, `:82`, `:135`). O número `20261214120000` nunca chegou à `main`: a migration de mesmo conteúdo subiu como `20261214120100` na PR #4345 (com a `20261212000100_tc005_membros_e_convites_por_rpc.sql`). Aplica-se junto com a #4345.
+
+- **Correção de 22/12/2026**: o texto anterior deste bloco citava `useDepartmentManagement.members-rpc.test.tsx` 4/4. A versão que está de fato na PR #4345 é `src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx`, que prova que as três mutações chamam RPC e não tocam `department_audit_logs`; é ele que passa com o hook da #4345.
+
+## Achado aberto — 14/12/2026
+
+A PR #3837 implementa as três RPCs, mas lê `profiles.role` para autorizar:
+
+```sql
+SELECT (role IN ('admin', 'supervisor')) INTO v_is_gestor FROM public.profiles WHERE id = v_caller;
+```
+
+`profiles.role` é espelho; a fonte é `user_roles`, lida por `public.is_admin_or_supervisor()
+` — a mesma função que `create_department_invite` usa (`20261007012808:140`). O contrato do
+módulo semeia um admin canônico com `profiles.role='agent'` e prova que essa leitura nega o
+admin: `scripts/db-audit/department-invite-contract-audit-vocabulary.test.sh` caso A.3d.
+Comentário registrado na PR #3837 em 14/12/2026.

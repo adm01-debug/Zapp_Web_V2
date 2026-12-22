@@ -213,7 +213,19 @@ export function useDeleteDepartmentInvite(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ inviteId }: { inviteId: string; actorName?: string }) => {
-      await chamarRpcDepartamento(supabase.rpc('delete_department_invite', { p_invite_id: inviteId }));
+      // Produção tem `delete_department_invite`; a migration 20261214120100 cria o
+      // equivalente `revoke_department_invite`. Chama o nome que existe em produção e,
+      // se ele não estiver publicado, cai no novo em vez de falhar na tela.
+      const { data, error } = await supabase.rpc('delete_department_invite', { p_invite_id: inviteId });
+      if (error) {
+        const { error: erroNovo } = await supabase.rpc('revoke_department_invite', { p_invite_id: inviteId });
+        if (erroNovo) throw new Error(error.message);
+        return;
+      }
+      const resposta = (data ?? {}) as RespostaRpc;
+      if (!resposta.ok) {
+        throw new Error(MOTIVOS_GESTAO_DEPARTAMENTO[resposta.error ?? 'desconhecido'] ?? `Nao foi possivel concluir (${resposta.error ?? 'desconhecido'}).`);
+      }
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.departments.invites(departmentId) });
