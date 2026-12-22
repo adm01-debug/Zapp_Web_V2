@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import type { ReactNode } from 'react';
-import { renderHook, act } from '@testing-library/react';
+import { renderHook, act, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   useSendToContact, useContactSearch, openContactChat, PHOTO_MIN_INTERVAL_MS, PHOTO_INTERVAL_JITTER_MS,
@@ -13,6 +13,11 @@ vi.mock('@/services/outbound-message.service', () => ({
 }));
 
 const mockFetchCatalogContacts = vi.hoisted(() => vi.fn());
+const mockAttachProductCard = vi.hoisted(() => vi.fn());
+vi.mock('@/services/catalog-product-card.service', () => ({
+  attachProductCardToMessage: (...args: unknown[]) => mockAttachProductCard(...args),
+}));
+
 const mockLogCatalogSendEvent = vi.hoisted(() => vi.fn());
 vi.mock('@/hooks/integrations/useCatalogContactSearch', () => ({
   fetchCatalogContactResults: (...args: unknown[]) => mockFetchCatalogContacts(...args),
@@ -45,6 +50,8 @@ const resetSendMocks = () => {
   mockFetchCatalogContacts.mockResolvedValue([]);
   mockLogCatalogSendEvent.mockReset();
   mockLogCatalogSendEvent.mockResolvedValue(undefined);
+  mockAttachProductCard.mockReset();
+  mockAttachProductCard.mockResolvedValue(true);
   sonnerToast.success.mockReset();
   sonnerToast.warning.mockReset();
   sonnerToast.error.mockReset();
@@ -528,5 +535,52 @@ describe('useSendToContact — CT-78: status do evento de envio (sent/partial/fa
       status: 'failed', imagesCount: 1, messageIds: [],
     }));
     expect(onSuccess).not.toHaveBeenCalled();
+  });
+});
+
+
+describe('FID-45 — cartão do produto no envio individual', () => {
+  beforeEach(resetSendMocks);
+
+  const PRODUTO_CARTAO = {
+    id: 'p1', name: 'Caneta Azul', sku: 'PO-13153', variantLabel: 'Azul',
+    template: null, salePrice: 12.5, imageUrl: 'https://cdn.exemplo/caneta.png',
+  };
+
+  it('anexa o cartão SÓ à primeira mensagem enviada, com os dados comerciais do produto', async () => {
+    mockSendOutboundMessage.mockImplementation(async () => ({ id: `msg-${mockSendOutboundMessage.mock.calls.length}` }));
+    const { result } = renderHook(() => useSendToContact(vi.fn()), { wrapper });
+
+    await act(async () => {
+      await result.current.sendProductToContact(CONTACT, 'Olha esse produto', ['u1', 'u2'], PRODUTO_CARTAO, 'agent-1');
+    });
+    await waitFor(() => expect(mockAttachProductCard).toHaveBeenCalled());
+
+    expect(mockAttachProductCard).toHaveBeenCalledTimes(1);
+    expect(mockAttachProductCard).toHaveBeenCalledWith('msg-1', {
+      productId: 'p1', name: 'Caneta Azul', sku: 'PO-13153', variantLabel: 'Azul',
+      salePrice: 12.5, imageUrl: 'https://cdn.exemplo/caneta.png', catalog: 'promogifts',
+    });
+  });
+
+  it('sem foto, o cartão vai para a única mensagem de texto enviada', async () => {
+    mockSendOutboundMessage.mockResolvedValue({ id: 'msg-texto' });
+    const { result } = renderHook(() => useSendToContact(vi.fn()), { wrapper });
+
+    await act(async () => {
+      await result.current.sendProductToContact(CONTACT, 'Olha esse produto', [], PRODUTO_CARTAO);
+    });
+    await waitFor(() => expect(mockAttachProductCard).toHaveBeenCalledWith('msg-texto', expect.objectContaining({ productId: 'p1' })));
+  });
+
+  it('envio que falhou por completo não anexa cartão a mensagem nenhuma', async () => {
+    mockSendOutboundMessage.mockRejectedValue(new Error('network down'));
+    const { result } = renderHook(() => useSendToContact(vi.fn()), { wrapper });
+
+    await act(async () => {
+      await result.current.sendProductToContact(CONTACT, 'Olha esse produto', ['u1'], PRODUTO_CARTAO);
+    });
+
+    expect(mockAttachProductCard).not.toHaveBeenCalled();
   });
 });
