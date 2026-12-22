@@ -18,6 +18,7 @@ import { SystemHealthPanel } from "./admin-telemetria/SystemHealthPanel";
 import { AiJobsPanel } from "./admin-telemetria/AiJobsPanel";
 import { ExternalEcosystemPanel } from "./admin-telemetria/ExternalEcosystemPanel";
 import { ExternalChannelRoutingPanel } from "./admin-telemetria/ExternalChannelRoutingPanel";
+import { SearchboxUsagePanel } from "./admin-telemetria/SearchboxUsagePanel";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -127,6 +128,7 @@ export default function AdminTelemetriaPage() {
           <TabsTrigger value="saude">Saúde do sistema</TabsTrigger>
           <TabsTrigger value="fila-ia">Fila de IA</TabsTrigger>
           <TabsTrigger value="ecossistema">Ecossistema externo</TabsTrigger>
+          <TabsTrigger value="searchbox">Search Box</TabsTrigger>
         </TabsList>
 
         <TabsContent value="consultas" className="space-y-6 mt-4">
@@ -241,6 +243,10 @@ export default function AdminTelemetriaPage() {
         <TabsContent value="ecossistema" className="space-y-6 mt-4">
           <ExternalEcosystemPanel />
           <ExternalChannelRoutingPanel />
+        </TabsContent>
+
+        <TabsContent value="searchbox" className="space-y-6 mt-4">
+          <SearchboxUsagePanel />
         </TabsContent>
       </Tabs>
     </div>
