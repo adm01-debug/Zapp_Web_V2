@@ -174,6 +174,8 @@ grep -q 'DROP ROLE IF EXISTS "anon"' "$TMPDIR_TEST/psql.log" \
 : > "$DOCKER_SHIM_STATE_DIR/fixtures_alheias_container.roles"
 >"$TMPDIR_TEST/psql.log"
 FIXTURES_ATUAIS=1 "$SHIM" rm -f fixtures_alheias_container 2>/dev/null || true
+echo "DBG-LOG:" >&2; cat "$TMPDIR_TEST/psql.log" >&2; echo "DBG-FIM" >&2
+grep -c "DROP ROLE" "$TMPDIR_TEST/psql.log" >&2 || true
 for role in anon authenticated service_role; do
   if grep -q "DROP ROLE IF EXISTS \"$role\"" "$TMPDIR_TEST/psql.log"; then
     fail "rm com fixtures de outro contrato: dropou $role"
