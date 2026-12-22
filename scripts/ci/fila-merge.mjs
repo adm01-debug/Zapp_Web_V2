@@ -43,12 +43,14 @@ export function erroTransitorio(stderr) {
     || /timeout expired|ECONNRESET|ETIMEDOUT|unexpected end of JSON/i.test(texto);
 }
 
-function execComRetry(cmd, args, opts, { tentativas = 3, esperas = [5000, 10000, 20000] } = {}) {
+export function execComRetry(cmd, args, opts, { tentativas = 3, esperas = [5000, 10000, 20000] } = {}) {
   for (let i = 0; ; i++) {
     try {
       return execFileSync(cmd, args, opts);
     } catch (err) {
-      const stderr = String(err.stderr ?? '');
+      // O `gh` imprime o erro de resposta truncada no STDOUT (stderr fica vazio): sem
+      // ler os dois streams o "unexpected end of JSON input" do GraphQL nao e reconhecido.
+      const stderr = `${err.stderr ?? ''}\n${err.stdout ?? ''}`;
       const transitorio = erroTransitorio(stderr);
       if (!transitorio || i >= tentativas - 1) throw err;
       const espera = esperas[i] ?? esperas.at(-1);
@@ -175,21 +177,57 @@ export function listaSaturada(prs, limite = LIMITE_PRS) {
 }
 
 async function decisaoAtual(repo) {
+  // O rollup NAO entra na listagem: com 200+ PRs abertas o `gh pr list --json
+  // ...,statusCheckRollup` estoura no GraphQL (HTTP 504 / JSON truncado) e a fila
+  // inteira parava sem atualizar ninguem (22/12/2026, 217 PRs). A listagem leva so
+  // os campos leves; o rollup e lido PR a PR, so das que podem entrar na decisao.
   const json = execComRetry(resolverExecutavel('gh'), [
     'pr', 'list', '--repo', repo, '--state', 'open', '--base', 'main', '--limit', String(LIMITE_PRS),
-    '--json', 'number,isDraft,isCrossRepository,baseRefName,headRefOid,autoMergeRequest,mergeStateStatus,statusCheckRollup',
+    '--json', 'number,isDraft,isCrossRepository,baseRefName,headRefOid,autoMergeRequest,mergeStateStatus',
   ], { encoding: 'utf8' });
   const behindBy = async (head) => Number(execComRetry(resolverExecutavel('gh'), [
     'api', `repos/${repo}/compare/main...${head}`, '--jq', '.behind_by',
   ], { encoding: 'utf8' }).trim());
   const lista = JSON.parse(json);
-  // Fail-closed: é melhor o job falhar pedindo paginação do que serializar errado
-  // (Devin, PR #3231).
   if (listaSaturada(lista)) {
     throw new Error(`fila-merge: ${lista.length} PRs abertas atingem o limite de ${LIMITE_PRS}; pagine a consulta antes de decidir`);
   }
   const prs = await resolverDesconhecidos(lista, behindBy);
-  return decidir(prs, checksObrigatorios());
+  const comRollup = await carregarRollups(prs, async (numero) => {
+    const saida = execComRetry(resolverExecutavel('gh'), [
+      'pr', 'view', String(numero), '--repo', repo, '--json', 'statusCheckRollup',
+    ], { encoding: 'utf8' });
+    return JSON.parse(saida).statusCheckRollup ?? [];
+  });
+  return decidir(comRollup, checksObrigatorios());
+}
+
+// Quantas leituras de rollup acontecem ao mesmo tempo.
+export const CONCORRENCIA_ROLLUP = 6;
+
+// Le o `statusCheckRollup` so das PRs que `classificar` ainda pode considerar (draft,
+// sem auto-merge, outra base e conflito ja ficam de fora sem gastar chamada). Sem
+// rollup legivel a PR recebe lista vazia: todo check obrigatorio fica "pendente",
+// ou seja, ela conta como em voo - conservador, nunca autoriza duas atualizacoes.
+export async function carregarRollups(prs, buscarRollup, concorrencia = CONCORRENCIA_ROLLUP) {
+  const podeEntrar = (p) => !p.isDraft && p.autoMergeRequest
+    && (!p.baseRefName || p.baseRefName === 'main') && p.mergeStateStatus !== 'DIRTY';
+  const fila = prs.filter(podeEntrar);
+  const mapa = new Map();
+  let i = 0;
+  const trabalhador = async () => {
+    while (i < fila.length) {
+      const pr = fila[i++];
+      try {
+        const rollup = await buscarRollup(pr.number);
+        mapa.set(pr.number, Array.isArray(rollup) ? rollup : []);
+      } catch {
+        mapa.set(pr.number, []);
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(Math.max(1, concorrencia), fila.length) }, trabalhador));
+  return prs.map((p) => (mapa.has(p.number) ? { ...p, statusCheckRollup: mapa.get(p.number) } : p));
 }
 
 async function main() {
