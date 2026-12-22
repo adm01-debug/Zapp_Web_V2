@@ -50,7 +50,10 @@ function comCentralSip(): () => void {
   Deno.env.set("SIP_SERVER", "sip.linha-propria.com");
   Deno.env.set("SIP_USER", "phone1");
   return () => {
-    for (const [k, v] of antes) v === undefined ? Deno.env.delete(k) : Deno.env.set(k, v);
+    for (const [k, v] of antes) {
+      if (v === undefined) Deno.env.delete(k);
+      else Deno.env.set(k, v);
+    }
   };
 }
 
