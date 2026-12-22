@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4afaa5c9e013c853cd719eb77e4c2527ae379313",
+  "sha": "bfad8516c93526eb74f38643922830f0adefed7f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-22 04:32 UTC",
+  "generated_at": "2026-12-22 06:04 UTC",
   "files_total": 15437,
   "code_files": 8894,
-  "code_lines": 1360169
+  "code_lines": 1360216
  },
  "version": "1.3.2",
- "facts_hash": "345ae30d87e2e12a",
+ "facts_hash": "f0e2acfd10d29d59",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93322,7 +93322,7 @@
   {
    "module": "scripts",
    "files": 525,
-   "lines": 111040,
+   "lines": 111087,
    "tables": [
     "a",
     "alem_do_limite",
@@ -93400,7 +93400,7 @@
     "complete-system-features-doc.unit.mjs: secoesFaltantes, funcoesFaltantes, arquivosCitadosInexistentes",
     "db-inventory-doc.unit.mjs: DOC, CATALOGO, DIRS_PRODUTO, DIRS_FERRAMENTA, DIRS, LIMITE_ESPELHO",
     "edge-coverage-authz.unit.mjs: MIN_LINE_COVERAGE_PCT, HELPERS, TEST_FILES, TESTES_AUTH_FORA_DA_MEDICAO, SHARED_DIR_REL, TESTS_DIR_REL",
-    "fila-merge.mjs: checksObrigatorios, estadoDoCheck, classificar, decidir, confirmarCandidato, resolverDesconhecidos",
+    "fila-merge.mjs: erroTransitorio, checksObrigatorios, estadoDoCheck, classificar, decidir, confirmarCandidato",
     "gerar-matriz-edge-tabela.mjs: extrairTabelas, montarMatriz, renderizar, main",
     "github-settings-guard.mjs: assinaturaDe",
     "ia-metas-qualidade-docs.unit.mjs: cumpridasSemMedicao",
@@ -345661,8 +345661,9 @@
   },
   "scripts/ci/fila-merge.mjs": {
    "path": "scripts/ci/fila-merge.mjs",
-   "lines": 225,
+   "lines": 239,
    "exports": [
+    "function erroTransitorio",
     "function checksObrigatorios",
     "function estadoDoCheck",
     "function classificar",
@@ -345695,9 +345696,12 @@
   },
   "scripts/ci/fila-merge.unit.mjs": {
    "path": "scripts/ci/fila-merge.unit.mjs",
-   "lines": 213,
+   "lines": 246,
    "errors": [
     "HTTP 502"
+   ],
+   "rule_comments": [
+    "Numero parecido no texto nao pode virar retry: PR 4502, 5040 commits, etc."
    ]
   },
   "scripts/ci/front-release-targets.unit.mjs": {
@@ -490178,10 +490182,20 @@
   }
  },
  "git": {
-  "sha": "4afaa5c9e013c853cd719eb77e4c2527ae379313",
+  "sha": "bfad8516c93526eb74f38643922830f0adefed7f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "bfad8516",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(ci): a fila de merge retenta também 500, 502 e 503 (#4409)",
+    "files": [
+     "scripts/ci/fila-merge.mjs",
+     "scripts/ci/fila-merge.unit.mjs"
+    ]
+   },
    {
     "sha": "4afaa5c9",
     "date": "2026-12-21",
@@ -490587,32 +490601,6 @@
      "src/services/deadLetter.service.ts",
      "tests/contracts/ia055-custo-no-relatorio.test.ts"
     ]
-   },
-   {
-    "sha": "1e1adc12",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "fix(tipos): tira a instanciacao generica de rpc em 18 hooks e services (#4288)",
-    "files": [
-     "src/hooks/business/useDemandPrediction.ts",
-     "src/hooks/business/useQueueGoals.ts",
-     "src/hooks/dashboard/useDailyMetricsKpis.ts",
-     "src/hooks/dashboard/useTodayHourlyVolume.ts",
-     "src/hooks/integrations/useTalkXAbStats.ts",
-     "src/hooks/integrations/useTalkXCampaignLogs.ts",
-     "src/hooks/integrations/useTalkXCampaignPace.ts",
-     "src/hooks/integrations/useTalkXCampaignRevenue.ts",
-     "src/hooks/integrations/useTalkXCampaignSummary.ts",
-     "src/hooks/integrations/useTalkXCrm360Universe.ts",
-     "src/hooks/integrations/useTalkXSegmentCountHistory.ts",
-     "src/hooks/integrations/useTalkXSegmentTags.ts",
-     "src/hooks/integrations/useTalkXSegments.ts",
-     "src/hooks/integrations/useTalkXSuppression.ts",
-     "src/hooks/integrations/useTalkXTemplateStats.ts",
-     "src/hooks/monitoring/useInstanceAuthEvents.ts",
-     "src/hooks/system/useFeatureFlag.ts",
-     "src/services/inbox.service.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -490635,6 +490623,14 @@
    [
     "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
     2
+   ],
+   [
+    "scripts/ci/fila-merge.mjs",
+    1
+   ],
+   [
+    "scripts/ci/fila-merge.unit.mjs",
+    1
    ],
    [
     "scripts/ci/vercel-config.unit.mjs",
@@ -490686,14 +490682,6 @@
    ],
    [
     "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261219276000_inbox_unread_total_contexto_unico.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261219266000_indice_reaper_lease_ai_jobs.sql",
     1
    ]
   ]

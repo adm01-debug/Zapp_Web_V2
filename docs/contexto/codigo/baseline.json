@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4afaa5c9e013c853cd719eb77e4c2527ae379313",
+  "commit": "bfad8516c93526eb74f38643922830f0adefed7f",
   "branch": "main",
-  "data_commit": "2026-12-21T22:29:55-03:00",
+  "data_commit": "2026-12-22T05:00:28Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "bfad8516",
+    "data": "2026-12-22",
+    "assunto": "fix(ci): a fila de merge retenta também 500, 502 e 503 (#4409)"
+   },
    {
     "sha": "4afaa5c9",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "f08980ca",
     "data": "2026-12-20",
     "assunto": "fix(banco): realinha RLS das tabelas external_* ao declarado (#4294)"
-   },
-   {
-    "sha": "501f794d",
-    "data": "2026-12-20",
-    "assunto": "fix(banco): declara queue_alert_dismissals, que existia sem migration (#4293)"
    }
   ],
-  "arquivos_mudados_7d": 1005,
+  "arquivos_mudados_7d": 1006,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -202,11 +202,11 @@
     "mudancas": 25
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 20
+    "arquivo": "ESTADO.md",
+    "mudancas": 19
    },
    {
-    "arquivo": "ESTADO.md",
+    "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 19
    },
    {
@@ -242,11 +242,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 8
+    "arquivo": "docs/agentes/vercel-deploy.md",
+    "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/vercel-deploy.md",
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15573,
   "arquivos_codigo": 5712,
-  "linhas_codigo": 1051237,
+  "linhas_codigo": 1051284,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -660,7 +660,7 @@
   },
   "scripts/ci": {
    "arquivos": 238,
-   "linhas": 51373
+   "linhas": 51420
   },
   "scripts/db": {
    "arquivos": 2,

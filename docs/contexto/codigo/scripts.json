@@ -358,7 +358,7 @@
   {
    "arquivo": "scripts/ci/fila-merge.mjs",
    "descricao": "Fila de merge serial (substitui a fila nativa, indisponível em conta `User`). Problema medido em 15/10/2026: com `strict=true`, cada merge na `main` deixava",
-   "linhas": 225,
+   "linhas": 239,
    "env": [
     "GITHUB_OUTPUT",
     "GITHUB_REPOSITORY",
