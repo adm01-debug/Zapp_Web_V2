@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `77b284c8d485b75498ea9e0a97c30a22b972a14a` (2026-12-22T17:39:37Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4855041cce6e9e484289735e3bcc9c1457dbaecb` (2026-12-22T18:33:19Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15572 |
 | arquivos_codigo | 5710 |
-| linhas_codigo | 1050568 |
+| linhas_codigo | 1050656 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -309,7 +309,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `fetch-link-preview` — tabelas: link_preview_cache; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `get-call-recording` — tabelas: calls; chamada por 1 arquivo(s) do front
 - `get-mapbox-token` — tabelas: -; chamada por 1 arquivo(s) do front
-- `get-sip-password` — tabelas: profiles; chamada por 1 arquivo(s) do front
+- `get-sip-password` — tabelas: audit_logs, profiles; chamada por 1 arquivo(s) do front
 - `gmail-cron-sync` (verify_jwt=false) — tabelas: gmail_accounts; chamada por 0 arquivo(s) do front, por SQL/cron
 - `gmail-oauth` — tabelas: audit_logs, gmail_accounts, gmail_oauth_states; chamada por 1 arquivo(s) do front
 - `gmail-send` — tabelas: email_messages, email_threads, gmail_accounts; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -441,13 +441,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 105050 nós · 180044 arestas · 9323 comunidades · grafo do commit `77b284c8`
-- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5696), TalkXSuppression.tsx (1296), react (1258), badge.tsx (1002), lucide-react (898), vitest (867), ExternalProductManagement.tsx (703), select.tsx (571), cn (557), ref_node_assert (544), chat.ts (498), ref_node_fs (471)
+- 105051 nós · 180046 arestas · 9266 comunidades · grafo do commit `4855041c`
+- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5696), react (1436), TalkXSuppression.tsx (1411), @tanstack/react-query (1102), vitest (898), src_components_ui_tooltip_tooltipprovider (787), validation.ts (672), ref_node_fs (666), cn (639), catalogShared.tsx (629), ref_https (563), sonner (512)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (28)
+- supabase/deployment-manifest.json (29)
 - ESTADO.md (20)
 - docs/DB-INVENTORY.md (20)
 - scripts/automation.config.json (18)
@@ -586,6 +586,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `4855041c` fix(sec05): credencial SIP compartilhada deixa de sair sem rastro (#4465)
 - 2026-12-22 `77b284c8` fix(ia-084): busca na base de conhecimento com termos unidos por OR (#4457)
 - 2026-12-22 `b5539f14` docs(talkx): como o sistema que fecha a venda registra a conversão (D3) (#4353)
 - 2026-12-22 `95449ed4` chore(bitrix): remove as últimas citações operacionais ao Bitrix24 (#4349)
@@ -600,7 +601,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `4afaa5c9` chore: Vercel só monta a main (preview de branch pulado; docs/graphify pulados na produção) (#4354)
 - 2026-12-21 `7287ac6d` fix(integracoes): sinal de fechamento nao declara id do Zapp como contato do Singu (#4333)
 - 2026-12-21 `fb820810` feat(integracao): pedido formalizado do Champions vira conversao e receita no Talk X (#4312)
-- 2026-12-21 `ee14dea6` fix(ci): harness de banco enxerga a imagem baixada por digest (#4336)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

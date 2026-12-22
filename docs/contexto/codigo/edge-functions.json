@@ -2238,10 +2238,11 @@
    "nome": "get-sip-password",
    "entrada": "supabase/functions/get-sip-password/index.ts",
    "arquivos": 1,
-   "linhas": 138,
+   "linhas": 182,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
+    "audit_logs",
     "profiles"
    ],
    "rpcs": [

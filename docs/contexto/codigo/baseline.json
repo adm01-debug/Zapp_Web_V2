@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "77b284c8d485b75498ea9e0a97c30a22b972a14a",
+  "commit": "4855041cce6e9e484289735e3bcc9c1457dbaecb",
   "branch": "main",
-  "data_commit": "2026-12-22T17:39:37Z",
+  "data_commit": "2026-12-22T18:33:19Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4855041c",
+    "data": "2026-12-22",
+    "assunto": "fix(sec05): credencial SIP compartilhada deixa de sair sem rastro (#4465)"
+   },
    {
     "sha": "77b284c8",
     "data": "2026-12-22",
@@ -126,11 +131,6 @@
     "sha": "0f21bd0a",
     "data": "2026-12-21",
     "assunto": "docs(pendências): a fila de expurgo de storage tem produtor ligado e consumidor desligado (#4305)"
-   },
-   {
-    "sha": "a9ca8cba",
-    "data": "2026-12-21",
-    "assunto": "docs(pendências): separa as 9 edges órfãs entre lacuna de tela e infraestrutura (#4304)"
    }
   ],
   "arquivos_mudados_7d": 636,
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 177
+    "mudancas": 176
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "ESTADO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15572,
   "arquivos_codigo": 5710,
-  "linhas_codigo": 1050568,
+  "linhas_codigo": 1050656,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -844,7 +844,7 @@
   },
   "supabase/functions": {
    "arquivos": 510,
-   "linhas": 152792
+   "linhas": 152880
   },
   "tailwind.config.ts": {
    "arquivos": 1,

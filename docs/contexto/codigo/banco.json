@@ -5503,6 +5503,7 @@
     "elevenlabs-voice-design",
     "elevenlabs-webhook",
     "evolution-api",
+    "get-sip-password",
     "gmail-oauth",
     "invite-user",
     "migrate-media-storage",

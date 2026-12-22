@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "77b284c8d485b75498ea9e0a97c30a22b972a14a",
+  "sha": "4855041cce6e9e484289735e3bcc9c1457dbaecb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-22 17:54 UTC",
+  "generated_at": "2026-12-22 18:37 UTC",
   "files_total": 15436,
   "code_files": 8892,
-  "code_lines": 1359500
+  "code_lines": 1359588
  },
  "version": "1.3.2",
- "facts_hash": "f1c263d0d2749842",
+ "facts_hash": "facf616138a2004a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -87819,6 +87819,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "audit_logs",
      "profiles"
     ],
     "env": [
@@ -95075,7 +95076,7 @@
   {
    "module": "supabase/functions",
    "files": 510,
-   "lines": 152792,
+   "lines": 152880,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -95839,6 +95840,7 @@
      "supabase/functions/elevenlabs-voice-design/index.ts",
      "supabase/functions/elevenlabs-webhook/index.ts",
      "supabase/functions/evolution-api/index.ts",
+     "supabase/functions/get-sip-password/index.ts",
      "supabase/functions/gmail-oauth/index.ts",
      "supabase/functions/invite-user/index.ts",
      "supabase/functions/migrate-media-storage/index.ts",
@@ -258620,6 +258622,18 @@
    {
     "file": "supabase/functions/get-sip-password/index.test.ts",
     "name": "a senha do atendente não vai para o log (nem no sucesso nem no erro)"
+   },
+   {
+    "file": "supabase/functions/get-sip-password/index.test.ts",
+    "name": "SEC-05: linha compartilhada deixa trilha de quem levou a credencial"
+   },
+   {
+    "file": "supabase/functions/get-sip-password/index.test.ts",
+    "name": "SEC-05: ramal proprio NAO gera trilha de credencial compartilhada"
+   },
+   {
+    "file": "supabase/functions/get-sip-password/index.test.ts",
+    "name": "SEC-05: falha da trilha NAO derruba a chamada (melhor esforco)"
    },
    {
     "file": "supabase/functions/gmail-cron-sync/reauth-e-backoff.test.ts",
@@ -471094,7 +471108,7 @@
   },
   "supabase/functions/get-sip-password/index.test.ts": {
    "path": "supabase/functions/get-sip-password/index.test.ts",
-   "lines": 196,
+   "lines": 240,
    "is_test": true,
    "env": [
     "SIP_SERVER",
@@ -471130,12 +471144,15 @@
     "sem credencial cadastrada: cai na linha compartilhada (SIP_PASSWORD + phone1)",
     "erro da RPC: 503 com código estável e sem entregar nenhuma senha",
     "sem SIP_SERVER/SIP_USER: 503 SIP_NOT_CONFIGURED (não 200 com server undefined)",
-    "a senha do atendente não vai para o log (nem no sucesso nem no erro)"
+    "a senha do atendente não vai para o log (nem no sucesso nem no erro)",
+    "SEC-05: linha compartilhada deixa trilha de quem levou a credencial",
+    "SEC-05: ramal proprio NAO gera trilha de credencial compartilhada",
+    "SEC-05: falha da trilha NAO derruba a chamada (melhor esforco)"
    ]
   },
   "supabase/functions/get-sip-password/index.ts": {
    "path": "supabase/functions/get-sip-password/index.ts",
-   "lines": 138,
+   "lines": 182,
    "exports": [
     "function provisionamentoSip",
     "interface GetSipCallerClient",
@@ -471144,6 +471161,10 @@
     "function handleGetSipPassword"
    ],
    "tables": [
+    {
+     "table": "audit_logs",
+     "op": "insert"
+    },
     {
      "table": "profiles",
      "op": "select"
@@ -489912,10 +489933,21 @@
   }
  },
  "git": {
-  "sha": "77b284c8d485b75498ea9e0a97c30a22b972a14a",
+  "sha": "4855041cce6e9e484289735e3bcc9c1457dbaecb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4855041c",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(sec05): credencial SIP compartilhada deixa de sair sem rastro (#4465)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/get-sip-password/index.test.ts",
+     "supabase/functions/get-sip-password/index.ts"
+    ]
+   },
    {
     "sha": "77b284c8",
     "date": "2026-12-22",
@@ -490289,24 +490321,12 @@
      "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx",
      "src/hooks/connections/useReconnectionLogs.ts"
     ]
-   },
-   {
-    "sha": "f2ca9a62",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "feat(admin): tela para escolher por qual conexão cada sistema externo envia (#4298)",
-    "files": [
-     "src/hooks/admin/useExternalChannelRouting.ts",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx",
-     "src/pages/admin-telemetria/__tests__/ExternalChannelRoutingPanel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    5
+    6
    ],
    [
     "docs/pendencias/edges-orfas-sem-tela.md",
@@ -490315,6 +490335,14 @@
    [
     "docs/pendencias/objetos-de-banco-sem-tela.md",
     3
+   ],
+   [
+    "supabase/functions/get-sip-password/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/get-sip-password/index.ts",
+    2
    ],
    [
     "supabase/schema-manifest.json",
@@ -490374,14 +490402,6 @@
    ],
    [
     "scripts/talkx/v4-status.mjs",
-    1
-   ],
-   [
-    "scripts/talkx/v4-status.unit.mjs",
-    1
-   ],
-   [
-    ".claude/commands/merge-prs.md",
     1
    ]
   ]

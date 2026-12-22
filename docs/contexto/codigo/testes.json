@@ -27111,11 +27111,11 @@
   {
    "arquivo": "supabase/functions/get-sip-password/index.test.ts",
    "tipo": "unit",
-   "linhas": 196,
+   "linhas": 240,
    "testa": [
     "supabase/functions/get-sip-password/index.ts"
    ],
-   "casos": 11
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/gmail-cron-sync/reauth-e-backoff.test.ts",
