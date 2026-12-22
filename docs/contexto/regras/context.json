@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "864507830e5f801d280b9cfded9c65d9f7ea88c7",
+  "sha": "68a73e0bfa8758819cb8b7b5b35ba51c2d616a94",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-22 06:25 UTC",
+  "generated_at": "2026-12-22 07:26 UTC",
   "files_total": 15439,
   "code_files": 8896,
   "code_lines": 1360556
@@ -490342,10 +490342,36 @@
   }
  },
  "git": {
-  "sha": "864507830e5f801d280b9cfded9c65d9f7ea88c7",
+  "sha": "68a73e0bfa8758819cb8b7b5b35ba51c2d616a94",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "68a73e0b",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore: regera grafo do Graphify com a main atual (#4350)",
+    "files": [
+     "docs/contexto/codigo/GRAPH_REPORT.md",
+     "docs/contexto/codigo/INDEX.md",
+     "docs/contexto/codigo/banco.json",
+     "docs/contexto/codigo/baseline.json",
+     "docs/contexto/codigo/componentes.json",
+     "docs/contexto/codigo/convencoes.json",
+     "docs/contexto/codigo/edge-functions.json",
+     "docs/contexto/codigo/ferramentas.json",
+     "docs/contexto/codigo/grafo-arestas.json",
+     "docs/contexto/codigo/grafo-graphify.json",
+     "docs/contexto/codigo/grafo.json",
+     "docs/contexto/codigo/hooks.json",
+     "docs/contexto/codigo/logica.json",
+     "docs/contexto/codigo/manifest.json",
+     "docs/contexto/codigo/modulos.json",
+     "docs/contexto/codigo/rotas.json",
+     "docs/contexto/codigo/scripts.json",
+     "docs/contexto/codigo/testes.json"
+    ]
+   },
    {
     "sha": "86450783",
     "date": "2026-12-22",
@@ -490749,15 +490775,6 @@
      "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
      "src/hooks/integrations/__tests__/useGmail.test.ts"
     ]
-   },
-   {
-    "sha": "66b72600",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "fix(tipos): tira o ReturnType do rpc do mock da caixa Gmail (#4290)",
-    "files": [
-     "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -490774,72 +490791,72 @@
     3
    ],
    [
-    "supabase/deployment-manifest.json",
+    "docs/contexto/codigo/GRAPH_REPORT.md",
     2
    ],
    [
-    "supabase/functions/ai-transcribe-audio/index.ts",
+    "docs/contexto/codigo/INDEX.md",
     2
    ],
    [
-    "supabase/schema-manifest.json",
+    "docs/contexto/codigo/banco.json",
     2
    ],
    [
-    "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
+    "docs/contexto/codigo/baseline.json",
     2
    ],
    [
-    "supabase/functions/ai-transcribe-audio/deepseek-stt.test.ts",
-    1
+    "docs/contexto/codigo/componentes.json",
+    2
    ],
    [
-    "supabase/functions/ai-transcribe-audio/deepseek-stt.ts",
-    1
+    "docs/contexto/codigo/convencoes.json",
+    2
    ],
    [
-    "scripts/ci/fila-merge.mjs",
-    1
+    "docs/contexto/codigo/edge-functions.json",
+    2
    ],
    [
-    "scripts/ci/fila-merge.unit.mjs",
-    1
+    "docs/contexto/codigo/ferramentas.json",
+    2
    ],
    [
-    "scripts/ci/vercel-config.unit.mjs",
-    1
+    "docs/contexto/codigo/grafo-arestas.json",
+    2
    ],
    [
-    "scripts/vercel/README.md",
-    1
+    "docs/contexto/codigo/grafo-graphify.json",
+    2
    ],
    [
-    "scripts/vercel/ignore-build.sh",
-    1
+    "docs/contexto/codigo/grafo.json",
+    2
    ],
    [
-    "scripts/vercel/ignore-build.unit.mjs",
-    1
+    "docs/contexto/codigo/hooks.json",
+    2
    ],
    [
-    "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
-    1
+    "docs/contexto/codigo/logica.json",
+    2
    ],
    [
-    "docs/integracoes/EVENTOS_INBOX.md",
-    1
+    "docs/contexto/codigo/manifest.json",
+    2
    ],
    [
-    "docs/pendencias/nega-cios-ganhos-do-bitrix24-a-contact-purchases-x039.md",
-    1
+    "docs/contexto/codigo/modulos.json",
+    2
    ],
    [
-    "supabase/functions/_shared/__tests__/pedido-formalizado-talkx-db.test.ts",
-    1
+    "docs/contexto/codigo/rotas.json",
+    2
    ],
    [
-    "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
-    1
+    "docs/contexto/codigo/scripts.json",
+    2
    ]
   ]
  }
