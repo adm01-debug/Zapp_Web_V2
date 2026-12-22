@@ -1,12 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-<<<<<<< HEAD
-import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, erroTransitorio } from './fila-merge.mjs';
-=======
-import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, ehTransitorio, precisaDeRollup, rollupDeCada, CAMPOS_LEVES } from './fila-merge.mjs';
->>>>>>> 98bee34e09d (fix(ci): fila de merge para de pedir rollup de todas as PRs e sobrevive a 502)
-
+import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, erroTransitorio, precisaDeRollup, rollupDeCada, CAMPOS_LEVES } from './fila-merge.mjs';
 const OBRIG = ['🧪 Unit Tests', 'Contrato DB offline'];
 const ok = (name) => ({ __typename: 'CheckRun', name, status: 'COMPLETED', conclusion: 'SUCCESS', startedAt: '2026-10-15T10:00:00Z' });
 const rodando = (name) => ({ __typename: 'CheckRun', name, status: 'IN_PROGRESS', conclusion: '', startedAt: '2026-10-15T10:05:00Z' });
@@ -215,7 +210,6 @@ test('lista saturada é recusada: decidir com página cortada quebraria FIFO e s
   assert.ok(LIMITE_PRS > 100, 'o limite tem de caber a folga real do repo');
 });
 
-<<<<<<< HEAD
 // Retry de borda: a fila morria em 500/502/503 porque só 504 era considerado
 // transitório — as PRs #3938, #3996, #4063 e #4098 relatavam exatamente isso e
 // todas fecharam sem merge, com a alegação de porte para a #4122, que também
@@ -247,24 +241,6 @@ test('erroTransitorio NAO retenta erro permanente nem numero solto', () => {
   assert.equal(erroTransitorio('5040 commits atras'), false);
   assert.equal(erroTransitorio(''), false);
   assert.equal(erroTransitorio(undefined), false);
-=======
-// --- 17/12/2026: a fila ficou ~10 h sem run verde (9 sucessos em 100). Causa medida nos
-// logs: `HTTP 502: 502 Bad Gateway` no `gh pr list` com statusCheckRollup de 171 PRs.
-
-test('retry: 502 e 503 sao transitorios como o 504 (o 502 matava o job na 1a tentativa)', () => {
-  assert.equal(ehTransitorio('HTTP 502: 502 Bad Gateway (https://api.github.com/graphql)\n'), true);
-  assert.equal(ehTransitorio('HTTP 503: 503 Service Unavailable (https://api.github.com/graphql)\n'), true);
-  assert.equal(ehTransitorio('HTTP 504: 504 Gateway Timeout (https://api.github.com/graphql)\n'), true);
-  assert.equal(ehTransitorio('ECONNRESET'), true);
-});
-
-test('retry: erro permanente nao vira retry (403, 404, 422 e falta de permissao)', () => {
-  assert.equal(ehTransitorio('HTTP 403: Resource not accessible by integration'), false);
-  assert.equal(ehTransitorio('HTTP 404: Not Found'), false);
-  assert.equal(ehTransitorio('HTTP 422: Validation Failed'), false);
-  assert.equal(ehTransitorio(''), false);
-  assert.equal(ehTransitorio(undefined), false);
-});
 
 test('a consulta de TODA PR aberta nao pede statusCheckRollup (era o campo que estourava)', () => {
   assert.equal(CAMPOS_LEVES.includes('statusCheckRollup'), false);
@@ -316,5 +292,5 @@ test('rollupDeCada entrega o rollup certo: decidir continua separando verde de v
   assert.equal(decisao.acao, 'atualizar');
   assert.equal(decisao.pr, 8);
   assert.deepEqual(decisao.bloqueadas, [7]);
->>>>>>> 98bee34e09d (fix(ci): fila de merge para de pedir rollup de todas as PRs e sobrevive a 502)
+
 });
