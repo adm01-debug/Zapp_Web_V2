@@ -3342,6 +3342,7 @@
         "apply_zapp_cron_secrets_l5",
         "archive_talkx_segment",
         "archive_talkx_template",
+        "archive_team_conversation",
         "assume_conversation",
         "attribute_multiplix_item_reply",
         "attribute_talkx_reply",
