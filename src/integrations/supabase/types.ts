@@ -6494,34 +6494,43 @@ export type Database = {
       login_attempts: {
         Row: {
           attempt_count: number
+          cleared_at: string | null
+          cleared_reason: string | null
           created_at: string
           email: string
           id: string
           ip_address: string | null
           last_attempt_at: string
           locked_until: string | null
+          retention_due_at: string | null
           updated_at: string
           user_agent: string | null
         }
         Insert: {
           attempt_count?: number
+          cleared_at?: string | null
+          cleared_reason?: string | null
           created_at?: string
           email: string
           id?: string
           ip_address?: string | null
           last_attempt_at?: string
           locked_until?: string | null
+          retention_due_at?: string | null
           updated_at?: string
           user_agent?: string | null
         }
         Update: {
           attempt_count?: number
+          cleared_at?: string | null
+          cleared_reason?: string | null
           created_at?: string
           email?: string
           id?: string
           ip_address?: string | null
           last_attempt_at?: string
           locked_until?: string | null
+          retention_due_at?: string | null
           updated_at?: string
           user_agent?: string | null
         }
