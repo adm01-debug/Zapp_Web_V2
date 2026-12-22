@@ -144,8 +144,6 @@ interface MessageBubbleProps {
   onEditStart?: (message: Message) => void;
   onMessageDeleted: (messageId: string) => void;
   registerRef: (el: HTMLDivElement | null) => void;
-  /** FID-45 — o cartão de produto do balão abre o detalhe do catálogo por aqui. */
-  onOpenProduct?: (productId: string) => void;
 }
 
 import { memo } from 'react';
@@ -154,7 +152,7 @@ export const MessageBubble = memo(function MessageBubble({
   message, isFirstInGroup, isLastInGroup, contactAvatar, instanceName, contactJid,
   ttsLoading, ttsPlaying, ttsMessageId, highlightedMessageIds, activeHighlightId, searchQuery,
   onSpeak, onStop, onReply, onForward, onCopy, onScrollToMessage, onInteractiveButtonClick,
-  onInteractiveListItemClick, onEditStart, onMessageDeleted, registerRef, onOpenProduct,
+  onInteractiveListItemClick, onEditStart, onMessageDeleted, registerRef,
 }: MessageBubbleProps) {
   const { toast } = useToast();
   const { profile } = useAuth();
@@ -388,7 +386,7 @@ export const MessageBubble = memo(function MessageBubble({
                       mensagem que o cliente recebeu continua inteira abaixo dele. */}
                   {productCard && (
                     <div className="mb-1.5">
-                      <ProductMessageCard card={productCard} isSent={isSent} onOpenProduct={onOpenProduct} />
+                      <ProductMessageCard card={productCard} isSent={isSent} />
                     </div>
                   )}
                   <p className="chat-message-text whitespace-pre-wrap leading-[1.45]">
