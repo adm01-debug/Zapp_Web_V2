@@ -1,6 +1,7 @@
 import { differenceInDays } from 'date-fns';
 import { normalizeSentiment } from '@/lib/ai-vocabulary';
 import type { InfoOrigin } from '@/components/ui/info-origin-badge';
+import type { ContactEngagement } from './churnEngagement';
 
 export interface ChurnContact {
   id: string;
@@ -17,7 +18,8 @@ export interface ChurnRisk {
   phone: string;
   riskScore: number; // 0-100
   riskLevel: 'low' | 'medium' | 'high' | 'critical';
-  daysSinceLastMessage: number;
+  /** Dias desde a última mensagem; `null` = sem interação registrada (IA-111). */
+  daysSinceLastMessage: number | null;
   totalMessages: number;
   sentiment: string | null;
   reasons: string[];
@@ -35,7 +37,7 @@ export interface ChurnRisk {
  */
 export const CHURN_INDEX_METHOD = {
   summary: 'Índice de risco de 0 a 100, somado por regras fixas. Não é probabilidade calibrada nem previsão de modelo, e nenhum modelo de IA é usado.',
-  local: 'Primeira leitura (estimativa local, no navegador): pontos por dias sem atualização do cadastro (acima de 30 dias, até 40), sentimento negativo (30) ou neutro (10), contato novo sem follow-up (20) e inativo há mais de 60 dias (10).',
+  local: 'Primeira leitura (estimativa local, no navegador): pontos por dias desde a última mensagem do contato (acima de 30 dias, até 40), sentimento negativo (30) ou neutro (10), contato novo sem follow-up (20) e inativo há mais de 60 dias (10). Edição de cadastro não conta como interação (IA-111).',
   server: 'Depois de "Recalcular por regras" (recalculado no servidor a partir das mensagens): pontos por dias sem mensagem, queda de ritmo nos últimos 30 dias frente à média mensal e poucas mensagens no total. Sentimento não entra.',
 } as const;
 /** IA-142: o score local é regra, não previsão de IA. */
@@ -49,18 +51,29 @@ export function getRiskLevel(score: number): ChurnRisk['riskLevel'] {
   return 'low';
 }
 
-export function computeChurnRisk(contact: ChurnContact, now: Date = new Date()): ChurnRisk {
-  // Clamp em 0: timestamps futuros (clock skew) não podem gerar dias negativos
-  const daysSinceUpdate = Math.max(0, differenceInDays(now, new Date(contact.updated_at)));
+/**
+ * IA-111 — a inatividade é medida pela última MENSAGEM, nunca por
+ * `contacts.updated_at` (o cadastro é mutado por qualquer edição, o que
+ * "reiniciava" a inatividade sem interação nova). Sem mensagem a lacuna é
+ * preservada (`null` + motivo próprio), como no servidor.
+ */
+export function computeChurnRisk(
+  contact: ChurnContact,
+  now: Date = new Date(),
+  engagement: ContactEngagement = { lastMessageAt: null },
+): ChurnRisk {
+  const daysSinceLastMessage = engagement.lastMessageAt === null
+    ? null
+    : Math.max(0, differenceInDays(now, new Date(engagement.lastMessageAt)));
   const daysSinceCreation = Math.max(0, differenceInDays(now, new Date(contact.created_at)));
 
   let score = 0;
   const reasons: string[] = [];
 
   // Inactivity factor (max 40 points)
-  if (daysSinceUpdate > 30) {
-    score += Math.min(40, (daysSinceUpdate - 30) * 2);
-    reasons.push(`${daysSinceUpdate} dias sem interação`);
+  if (daysSinceLastMessage !== null && daysSinceLastMessage > 30) {
+    score += Math.min(40, (daysSinceLastMessage - 30) * 2);
+    reasons.push(`${daysSinceLastMessage} dias sem interação`);
   }
 
   // Sentiment factor (max 30 points)
@@ -77,19 +90,22 @@ export function computeChurnRisk(contact: ChurnContact, now: Date = new Date()):
   }
 
   // New contact with no follow-up (max 20 points)
-  if (daysSinceCreation < 7 && daysSinceUpdate > 3) {
+  if (daysSinceCreation < 7 && (daysSinceLastMessage === null || daysSinceLastMessage > 3)) {
     score += 20;
     reasons.push('Novo contato sem follow-up');
   }
 
   // Long-term inactive (max 10 points)
-  if (daysSinceUpdate > 60) {
+  if (daysSinceLastMessage !== null && daysSinceLastMessage > 60) {
     score += 10;
     reasons.push('Inativo por mais de 60 dias');
   }
 
   score = Math.min(100, score);
 
+  if (daysSinceLastMessage === null && !reasons.includes('Sem histórico de interação registrado')) {
+    reasons.push('Sem histórico de interação registrado');
+  }
   if (reasons.length === 0) reasons.push('Engajamento regular');
 
   return {
@@ -98,7 +114,7 @@ export function computeChurnRisk(contact: ChurnContact, now: Date = new Date()):
     phone: contact.phone,
     riskScore: score,
     riskLevel: getRiskLevel(score),
-    daysSinceLastMessage: daysSinceUpdate,
+    daysSinceLastMessage,
     totalMessages: 0,
     sentiment: contact.ai_sentiment,
     reasons,
