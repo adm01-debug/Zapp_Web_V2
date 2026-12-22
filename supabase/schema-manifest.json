@@ -6011,7 +6011,7 @@
         "role_permissions.\"Admin supervisor can view role permissions\"": "b36be0a1f6e5655a017f8832745ad872",
         "sicoob_contact_mapping.\"Only admins can view sicoob mappings\"": "b36be0a1f6e5655a017f8832745ad872",
         "talkx_recipients.\"Users can view recipients of own campaigns\"": "1e1758959bc066e00932a790232e1b45",
-        "team_conversations.\"Conversation creator or admin can delete\"": "eb946e4b8ce7e11d33823b91ce34219f",
+        "team_conversations.team_conversations_delete_service_only": "eb946e4b8ce7e11d33823b91ce34219f",
         "ai_capability_blocks.\"Admin e supervisor leem bloqueios de ia\"": "f8f0f3765f5fb7b2833be7afa578805d",
         "catalog_send_events.\"Users can insert own catalog send events\"": "07796e190f40cbd325c4bcdc56bead3d",
         "chatbot_executions.\"Authenticated can view chatbot executions\"": "eb2ee0ca002b7c91ad7113c054d834a2",
