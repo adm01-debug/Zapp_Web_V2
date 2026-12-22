@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "af0ce6f826693cac11034d9f4f3b63199d7696a9",
+  "commit": "b33208fa403ef3fc49393ed80f2d7cc677280c50",
   "branch": "main",
-  "data_commit": "2026-12-22T08:41:20Z",
+  "data_commit": "2026-12-22T09:20:24Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b33208fa",
+    "data": "2026-12-22",
+    "assunto": "chore(db): alinha manifesto, catalogo e inventario com a migration do pedido formalizado no Talk X (#4438)"
+   },
    {
     "sha": "af0ce6f8",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "eee680db",
     "data": "2026-12-21",
     "assunto": "chore(contexto): main recebe o snapshot gerado (automatico) (#4265)"
-   },
-   {
-    "sha": "8560ba97",
-    "data": "2026-12-20",
-    "assunto": "docs(pendencias): mapeia as 9 colisoes de versao de migration nas PRs abertas (#4296)"
    }
   ],
-  "arquivos_mudados_7d": 1032,
+  "arquivos_mudados_7d": 606,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 183
+    "mudancas": 182
    },
    {
     "pasta": "src/components/contacts",
@@ -202,11 +202,11 @@
     "mudancas": 26
    },
    {
-    "arquivo": "ESTADO.md",
-    "mudancas": 19
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 20
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
+    "arquivo": "ESTADO.md",
     "mudancas": 19
    },
    {
@@ -218,12 +218,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 12
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 12
+    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -242,11 +242,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/schema-catalog.json",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/agentes/vercel-deploy.md",
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
+    "arquivo": "supabase/schema-manifest.json",
     "mudancas": 7
    },
    {
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/schema-manifest.json",
     "mudancas": 6
    },
    {

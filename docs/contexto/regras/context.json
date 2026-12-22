@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "af0ce6f826693cac11034d9f4f3b63199d7696a9",
+  "sha": "b33208fa403ef3fc49393ed80f2d7cc677280c50",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-22 09:20 UTC",
+  "generated_at": "2026-12-22 09:46 UTC",
   "files_total": 15439,
   "code_files": 8896,
   "code_lines": 1360556
@@ -490342,10 +490342,21 @@
   }
  },
  "git": {
-  "sha": "af0ce6f826693cac11034d9f4f3b63199d7696a9",
+  "sha": "b33208fa403ef3fc49393ed80f2d7cc677280c50",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b33208fa",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(db): alinha manifesto, catalogo e inventario com a migration do pedido formalizado no Talk X (#4438)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "supabase/schema-catalog.json",
+     "supabase/schema-manifest.json"
+    ]
+   },
    {
     "sha": "af0ce6f8",
     "date": "2026-12-22",
@@ -490792,18 +490803,17 @@
      "docs/DB-INVENTORY.md",
      "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
     ]
-   },
-   {
-    "sha": "bc02b3d5",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "docs(banco): inventaria as 38 tabelas que o catálogo novo traz (#4292)",
-    "files": [
-     "docs/DB-INVENTORY.md"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/DB-INVENTORY.md",
+    3
+   ],
+   [
+    "supabase/schema-manifest.json",
+    3
+   ],
    [
     "docs/pendencias/edges-orfas-sem-tela.md",
     3
@@ -490813,8 +490823,8 @@
     3
    ],
    [
-    "docs/DB-INVENTORY.md",
-    3
+    "supabase/schema-catalog.json",
+    2
    ],
    [
     "docs/pendencias/nega-cios-ganhos-do-bitrix24-a-contact-purchases-x039.md",
@@ -490874,14 +490884,6 @@
    ],
    [
     "docs/contexto/codigo/manifest.json",
-    2
-   ],
-   [
-    "docs/contexto/codigo/modulos.json",
-    2
-   ],
-   [
-    "docs/contexto/codigo/rotas.json",
     2
    ]
   ]
