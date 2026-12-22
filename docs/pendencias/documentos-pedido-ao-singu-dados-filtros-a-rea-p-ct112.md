@@ -1,42 +1,40 @@
-﻿# CT-112 â€” Documentos "Pedido ao Singu" (dados/filtros; Ã¡rea provisÃ³ria)
+# CT-112 — Documentos "Pedido ao Singu" (dados/filtros; área provisória)
 
-- **Estado**: ENTREGUE (13/12/2026) — pedido formal escrito; execução no Singu pendente (bloqueada por decisão do dono em 12/12/2026)
+- **Estado**: NÃO IMPLEMENTADO
 - **Prioridade**: P1
-- **Anexo**: 04 Â· **SeÃ§Ã£o**: 3.2 Plano Contatos por jornada â€” CT-001 a CT-130 (08/10)
+- **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
-## DescriÃ§Ã£o e origem
+## Descrição e origem
 
-Documentos "Pedido ao Singu" (dados/filtros; Ã¡rea provisÃ³ria).
+Documentos "Pedido ao Singu" (dados/filtros; área provisória).
 
-> Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/04-contatos-crm-email.md` (3.2 Plano Contatos por jornada â€” CT-001 a CT-130 (08/10)).
+> Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/04-contatos-crm-email.md` (3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)).
 
 ## Estado real conferido
 
-- **Estado reportado pela auditoria** (12/10/2026): NÃƒO IMPLEMENTADO.
+- **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Pedido formal ao Singu
-- **Existe hoje** (evidÃªncia da auditoria): sÃ³ citado no prÃ³prio plano
+- **Existe hoje** (evidência da auditoria): só citado no próprio plano
 - **Falta**: Escrever
-- **VerificaÃ§Ã£o byte-a-byte**: conferÃªncia no cÃ³digo e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressÃ£o Â§7).
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
 
-banco, integraÃ§Ãµes, UI
+banco, integrações, UI
 
-## Regras de negÃ³cio aplicÃ¡veis
+## Regras de negócio aplicáveis
 
-Ver `docs/pendencias/_regras-de-negocio.md` (consolidado na Fase 0). Conferir no item especÃ­fico na Fase 2.
+Ver `docs/pendencias/_regras-de-negocio.md` (consolidado na Fase 0). Conferir no item específico na Fase 2.
 
 ## Raio de impacto
 
-Singu nÃ£o sabe o que entregar â†’ todo o bloco fica com nulos
+Singu não sabe o que entregar → todo o bloco fica com nulos
 
-## DependÃªncias
+## Dependências
 
 Nenhuma registrada.
 
-## CritÃ©rio de aceite
+## Critério de aceite
 
 - Pedido formal ao Singu
-- IntegraÃ§Ã£o de ponta a ponta (banco â†’ functions â†’ UI â†’ permissÃµes), sem regressÃ£o e sem perder dado (protocolo Â§5).
-
-- **Estado**: ENTREGUE (13/12/2026) — pedido formal escrito; execução no Singu pendente (bloqueada por decisão do dono em 12/12/2026)
+- Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
