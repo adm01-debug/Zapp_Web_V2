@@ -4,15 +4,15 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "2d8146db4483952869c761d346340791a35a2e1b4f6595e910d76811230c1995"
+    "sha256": "52ad7a1812c50a6e618aa25fa2634ec251888709094cce33718c39a5f3b1ded8"
   },
   "summary": {
-    "function_count": 103,
-    "source_file_count": 221,
-    "verify_jwt_true": 81,
-    "verify_jwt_false": 22
+    "function_count": 101,
+    "source_file_count": 219,
+    "verify_jwt_true": 80,
+    "verify_jwt_false": 21
   },
-  "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
+  "orphan_allowlist": ["bitrix-api", "sicoob-bridge", "sicoob-bridge-reply", "sync-call-records"],
   "source_files": [
     {
       "path": "supabase/functions/_shared/ai-attachment-guard.ts",
@@ -685,11 +685,6 @@
       "sha256": "c07d11114864452cea5e9ee7cdad2dcb7ae8028ba8278f04b65e2763f5d7f65c"
     },
     {
-      "path": "supabase/functions/bitrix-api/index.ts",
-      "bytes": 16233,
-      "sha256": "b31709a0917d1f5e514cdb992de3333a4ab29d8e034d3ecdf49930c06c8e2774"
-    },
-    {
       "path": "supabase/functions/chatbot-l1/index.ts",
       "bytes": 21719,
       "sha256": "82fe04858118bfa2653e8666bb2102ee206d158526b1f2933eef7c574e61fb8d"
@@ -861,8 +856,8 @@
     },
     {
       "path": "supabase/functions/get-sip-password/index.ts",
-      "bytes": 6533,
-      "sha256": "ce6838eff3ec3a84b78171005d22bb7ec37aba36feb3fb9d5ae5777314e279f5"
+      "bytes": 6949,
+      "sha256": "eeedf1c73e12675b405c1a8533e6c721b6b182e1414a909c2370ffe061e8eb0b"
     },
     {
       "path": "supabase/functions/gmail-cron-sync/index.ts",
@@ -1023,11 +1018,6 @@
       "path": "supabase/functions/status/index.ts",
       "bytes": 1387,
       "sha256": "c8755e89ba4845fde2a0d17ff8a628dae338e98af740bef18038bcd0a7a8160c"
-    },
-    {
-      "path": "supabase/functions/sync-call-records/index.ts",
-      "bytes": 11585,
-      "sha256": "cd812dc72104bfd22bbeff1a0d29cb549206dc0ada47c05b277683ee15744d74"
     },
     {
       "path": "supabase/functions/talkx-ai/index.ts",
@@ -1808,21 +1798,6 @@
       ]
     },
     {
-      "name": "bitrix-api",
-      "entrypoint": "supabase/functions/bitrix-api/index.ts",
-      "verify_jwt": true,
-      "source_sha256": "c02c58d64db660e59678a79e7eec1aba273aaf48eb083d90c06906b0bd2958f1",
-      "source_files": [
-        "supabase/functions/_shared/cors-origins.ts",
-        "supabase/functions/_shared/hmac-validation.ts",
-        "supabase/functions/_shared/rate-limit-log.ts",
-        "supabase/functions/_shared/redact-pii.ts",
-        "supabase/functions/_shared/request-policy.ts",
-        "supabase/functions/_shared/validation.ts",
-        "supabase/functions/bitrix-api/index.ts"
-      ]
-    },
-    {
       "name": "chatbot-l1",
       "entrypoint": "supabase/functions/chatbot-l1/index.ts",
       "verify_jwt": true,
@@ -2547,7 +2522,7 @@
       "name": "get-sip-password",
       "entrypoint": "supabase/functions/get-sip-password/index.ts",
       "verify_jwt": true,
-      "source_sha256": "ca9434e5a58175722dff4211af2a58019683677ce9ad6ce2cafc25496c059f33",
+      "source_sha256": "2e4483264468a168780a174eb2512176b440b804c4562d9db436963a0496a0fa",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -3060,22 +3035,6 @@
       ]
     },
     {
-      "name": "sync-call-records",
-      "entrypoint": "supabase/functions/sync-call-records/index.ts",
-      "verify_jwt": false,
-      "source_sha256": "33ff93e525876bc631184b9833494248884ba7fc7bc3a58c80d480105c97f7dd",
-      "source_files": [
-        "supabase/functions/_shared/cors-origins.ts",
-        "supabase/functions/_shared/cron-secret-auth.ts",
-        "supabase/functions/_shared/hmac-validation.ts",
-        "supabase/functions/_shared/rate-limit-log.ts",
-        "supabase/functions/_shared/redact-pii.ts",
-        "supabase/functions/_shared/request-policy.ts",
-        "supabase/functions/_shared/validation.ts",
-        "supabase/functions/sync-call-records/index.ts"
-      ]
-    },
-    {
       "name": "talkx-ai",
       "entrypoint": "supabase/functions/talkx-ai/index.ts",
       "verify_jwt": true,
@@ -3398,5 +3357,5 @@
       ]
     }
   ],
-  "manifest_sha256": "be1c6fe86ef12109f9c328f13eb580c3348752a832ce49086b31107ec376d99c"
+  "manifest_sha256": "1700d930a58cfced9c533ee670fa236f75ee837f6a26a2cbaac148c96d33e9ae"
 }
