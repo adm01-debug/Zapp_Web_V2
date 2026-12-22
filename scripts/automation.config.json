@@ -11249,6 +11249,22 @@
       "reason": "Teste de banco descartavel (postgres proprio) do recorte expediente da consulta gerencial (IA-118). Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
     },
     {
+      "id": "legacy-10d8544fe0d9403d",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/painel-eventos-rpc.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/painel-eventos-rpc.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato offline das RPCs eventos_painel_*/eventos_admin_* (painel de Eventos). Sem banco: valida o SQL da migration 20261219206000. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-eb5477a6e63ded1e",
       "kind": "legacy",
       "files": [
