@@ -1,12 +1,13 @@
 import { supabase } from '@/integrations/supabase/client';
 
 /**
- * CT-086 — Lixeira de contatos (retenção de 30 dias).
+ * CT-086 — Lixeira de contatos (histórico sem expurgo).
  *
- * O prazo NÃO é recalculado aqui: `purge_after` e `days_left` vêm do servidor
- * (`contacts_trash`), que lê a única fonte da regra (`contact_trash_purge_after`).
- * O hook só orquestra as três RPCs e invalida o cache do módulo Contatos nas duas
- * pontas — restaurar tira da lixeira e devolve à lista; expurgar apaga de vez.
+ * Nada é recalculado aqui: `purge_after` e `days_left` vêm do servidor
+ * (`contacts_trash`), que os devolve sempre nulos — a lixeira não tem expurgo
+ * (AUD-ZAPP-04); o contato excluído fica guardado para sempre.
+ * O hook só orquestra as RPCs e invalida o cache do módulo Contatos nas duas
+ * pontas — restaurar tira da lixeira e devolve à lista.
  */
 export interface ContactTrashRow {
   id: string;
@@ -57,12 +58,6 @@ export async function fetchContactsTrash(search: string): Promise<ContactTrashRo
 
 export async function restoreContacts(ids: string[]): Promise<number> {
   const { data, error } = await supabase.rpc('restore_contacts', { p_ids: ids });
-  if (error) throw error;
-  return Number(data ?? 0);
-}
-
-export async function purgeContacts(ids: string[]): Promise<number> {
-  const { data, error } = await supabase.rpc('purge_contacts', { p_ids: ids });
   if (error) throw error;
   return Number(data ?? 0);
 }

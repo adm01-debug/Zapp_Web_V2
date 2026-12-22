@@ -16087,10 +16087,6 @@ export type Database = {
           remaining: number
         }[]
       }
-      contact_trash_purge_after: {
-        Args: { p_deleted_at: string }
-        Returns: string
-      }
       contacts_count_by_type: {
         Args: { include_legacy?: boolean }
         Returns: {
@@ -17701,7 +17697,6 @@ export type Database = {
         }
         Returns: Json
       }
-      purge_contacts: { Args: { p_ids: string[] }; Returns: number }
       purge_gmail_account_data: {
         Args: { p_account_id: string; p_confirm: string }
         Returns: Json
