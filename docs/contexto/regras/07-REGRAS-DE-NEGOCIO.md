@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bfad8516c9` · branch `main` · 2026-12-22 06:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `864507830e` · branch `main` · 2026-12-22 06:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4148,7 +4148,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `CIRCUNFERENCIA` | `2` | `src/components/talkx/tracking/talkxProgressRing.ts` |
 | `TALKX_SCHEDULE_DEFAULT_TZ` | `'America/Sao_Paulo'` | `src/components/talkx/tracking/talkxScheduleTab.ts` |
 | `SEGMENT_PREVIEW_SIZE` | `4` | `src/components/talkx/tracking/talkxSegmentProgress.ts` |
-| … +886 linhas — lista completa em `context.json` | | |
+| … +890 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4994,7 +4994,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25655 testes em 2745 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25662 testes em 2746 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5298,7 +5298,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/talkx/__tests__/TalkXAudienceFilters.test.tsx` | 17 | X126 · os filtros de audiência (mock 08) · na ordem do mock: Status do contato, Empresa, Estágio no funil, Vendedor, RFM, Localização · não oferece mais filtro de Tag: nenhum controle, nenhum checkbox e nenhum texto de tag · Status do contato usa a entrada do catálogo ( … |
 | `src/components/talkx/__tests__/talkxServerInsights.test.ts` | 17 | mapServerInsights · período sem regra nenhuma vira lista vazia, sem inventar ganho · lê as regras com prioridade, amostra e parâmetros · resposta estranha não derruba a tela: prioridade desconhecida cai em baixa e item sem id sai … |
 | `src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx` | 17 | ServiceStatusSheet — X048 · fechado não renderiza nada · aberto lista os três serviços · WhatsApp conectado aparece como Operacional … |
-| … +2445 linhas — lista completa em `context.json` | | |
+| … +2446 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5835,4 +5835,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | payload acima do limite anunciado saía sem resistência. A recusa (com aviso, sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | R2-INB-016 (item 312): o limite mede o payload REAL deste envio — o mesmo número do | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | R2-INB-016: os dois valores são os que o limite mediu no topo do comando. | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| … +2067 linhas — lista completa em `context.json` | |
+| … +2070 linhas — lista completa em `context.json` | |

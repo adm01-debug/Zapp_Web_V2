@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3150,
+ "total": 3151,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2842
+  "unit": 2843
  },
  "onde_ficam": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 233
+   "arquivos": 234
   },
   {
    "padrao": "tests/",
@@ -26665,6 +26665,16 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/ai-transcribe-audio/deepseek-stt.test.ts",
+   "tipo": "unit",
+   "linhas": 122,
+   "testa": [
+    "supabase/functions/ai-transcribe-audio/deepseek-stt.ts",
+    "supabase/functions/ai-transcribe-audio/index.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/ai-transcribe-audio/index.test.ts",
    "tipo": "unit",
    "linhas": 1141,
@@ -30559,7 +30569,8 @@
   "supabase/functions/ai-product-recommendation/index.ts": 1,
   "supabase/functions/ai-proxy/index.ts": 1,
   "supabase/functions/ai-suggest-reply/index.ts": 1,
-  "supabase/functions/ai-transcribe-audio/index.ts": 2,
+  "supabase/functions/ai-transcribe-audio/deepseek-stt.ts": 1,
+  "supabase/functions/ai-transcribe-audio/index.ts": 3,
   "supabase/functions/ai-transcribe-audio/openrouter-stt.ts": 2,
   "supabase/functions/ai-usage-outbox-drain/index.ts": 1,
   "supabase/functions/approve-password-reset/index.ts": 1,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bfad8516c93526eb74f38643922830f0adefed7f",
+  "commit": "864507830e5f801d280b9cfded9c65d9f7ea88c7",
   "branch": "main",
-  "data_commit": "2026-12-22T05:00:28Z",
+  "data_commit": "2026-12-22T06:19:06Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "86450783",
+    "data": "2026-12-22",
+    "assunto": "feat(ia): áudios do WhatsApp transcritos pelo DeepSeek (#4337)"
+   },
    {
     "sha": "bfad8516",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "2dab21be",
     "data": "2026-12-21",
     "assunto": "chore(db): sincronizar artefatos derivados do banco (#3847)"
-   },
-   {
-    "sha": "f08980ca",
-    "data": "2026-12-20",
-    "assunto": "fix(banco): realinha RLS das tabelas external_* ao declarado (#4294)"
    }
   ],
-  "arquivos_mudados_7d": 1006,
+  "arquivos_mudados_7d": 1007,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "ESTADO.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15573,
-  "arquivos_codigo": 5712,
-  "linhas_codigo": 1051284,
+  "arquivos_total": 15575,
+  "arquivos_codigo": 5714,
+  "linhas_codigo": 1051624,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 278,
   "migrations": 1300,
   "cron_jobs": 56,
-  "testes": 3150,
+  "testes": 3151,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4038
@@ -843,8 +843,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 510,
-   "linhas": 153242
+   "arquivos": 512,
+   "linhas": 153582
   },
   "tailwind.config.ts": {
    "arquivos": 1,

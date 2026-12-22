@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5048)",
+   "TypeScript (5050)",
    "Markdown (4038)",
    "SQL (3209)",
    "JSON (1942)",
@@ -1905,12 +1905,12 @@
     "arquivos": 26
    },
    {
-    "host": "proj.supabase.co",
+    "host": "edge.test",
     "arquivos": 25
    },
    {
-    "host": "edge.test",
-    "arquivos": 24
+    "host": "proj.supabase.co",
+    "arquivos": 25
    },
    {
     "host": "example.invalid",
@@ -1938,7 +1938,7 @@
    },
    {
     "host": "local.test",
-    "arquivos": 13
+    "arquivos": 14
    },
    {
     "host": "supabase-test.example",
@@ -2069,6 +2069,10 @@
     "arquivos": 5
    },
    {
+    "host": "api.deepseek.com",
+    "arquivos": 4
+   },
+   {
     "host": "api.mapbox.com",
     "arquivos": 4
    },
@@ -2115,10 +2119,6 @@
    {
     "host": "www.zappweb.app.br",
     "arquivos": 4
-   },
-   {
-    "host": "api.deepseek.com",
-    "arquivos": 3
    },
    {
     "host": "api.groq.com",

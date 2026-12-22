@@ -830,8 +830,8 @@
   {
    "nome": "ai-transcribe-audio",
    "entrada": "supabase/functions/ai-transcribe-audio/index.ts",
-   "arquivos": 2,
-   "linhas": 1201,
+   "arquivos": 3,
+   "linhas": 1419,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -846,6 +846,7 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
+    "api.deepseek.com",
     "api.elevenlabs.io",
     "openrouter.ai"
    ],
@@ -865,7 +866,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "ai-usage-outbox-drain",
