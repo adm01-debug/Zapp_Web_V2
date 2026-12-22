@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "a5fcf001b02abf9d4617375cc2c9a6709f3cf3026db06bd2d418783e4c61214c"
+    "sha256": "25a02241b47f620d763443784c2d32592a7a1dd29e374529db36705e20d6d543"
   },
   "summary": {
     "function_count": 103,
     "source_file_count": 224,
-    "verify_jwt_true": 82,
-    "verify_jwt_false": 21
+    "verify_jwt_true": 80,
+    "verify_jwt_false": 23
   },
   "orphan_allowlist": ["bitrix-api", "sicoob-bridge", "sicoob-bridge-reply", "sync-call-records"],
   "source_files": [
@@ -311,8 +311,8 @@
     },
     {
       "path": "supabase/functions/_shared/integration-auth.ts",
-      "bytes": 7507,
-      "sha256": "d4f2b4f5a40144fb4f367dffdc58f5246f8e6e13f30bd18787a965da8116c63f"
+      "bytes": 7444,
+      "sha256": "edcb5106eedcafbac771c17f4b6667d5d7eebc1ac14ac5f31017fee99803e70b"
     },
     {
       "path": "supabase/functions/_shared/integration-contract.ts",
@@ -906,8 +906,8 @@
     },
     {
       "path": "supabase/functions/integration-messages/index.ts",
-      "bytes": 38911,
-      "sha256": "48873821da0d862a12b9009605a74268b8fbe96f721a7ca8109a5516c5d6e90a"
+      "bytes": 38846,
+      "sha256": "a82fe41f089850e760ddaac0e50a94322de14e7362c3343f8b491538a22f7712"
     },
     {
       "path": "supabase/functions/invite-user/index.ts",
@@ -2308,8 +2308,8 @@
     {
       "name": "eventos-despachante",
       "entrypoint": "supabase/functions/eventos-despachante/index.ts",
-      "verify_jwt": true,
-      "source_sha256": "c040800dd546249fc10e915581d2a2f54c3eefc738d6f969d03d047db5efe0be",
+      "verify_jwt": false,
+      "source_sha256": "b56a526adcda69c6f16aea93f6778949cfdeb867f5cccb327e1a0258229d02ac",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -2323,8 +2323,8 @@
     {
       "name": "eventos-inbox",
       "entrypoint": "supabase/functions/eventos-inbox/index.ts",
-      "verify_jwt": true,
-      "source_sha256": "abb73b7d5a581ccc707569a8e154fcf45c1e62dc5ce8905189f1aaba3a55ff5e",
+      "verify_jwt": false,
+      "source_sha256": "87f475b8730a343dbcbc29878012a28d94e9f1939dde4fb53269b1036a2c534f",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -2664,7 +2664,7 @@
       "name": "integration-messages",
       "entrypoint": "supabase/functions/integration-messages/index.ts",
       "verify_jwt": false,
-      "source_sha256": "6b5cee418c28eafc692043f5fdf79c2aa86edd5987cf9c0e2c17007965bbbce4",
+      "source_sha256": "7f9b9e3dc6e61b6ab90d6b6d369ae950d22cfbb45cc5b9ec98521edbc97a7461",
       "source_files": [
         "supabase/functions/_shared/ai-jobs.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -3440,5 +3440,5 @@
       ]
     }
   ],
-  "manifest_sha256": "452d5329f3955503b5117628896438aac3f1491152eafd2dc7ef3b80f4c247ca"
+  "manifest_sha256": "2b6aab638b1c9f0c65306c3f36fd19dbd6d4d039aff3c678fb731463e1c3fe44"
 }
