@@ -69,7 +69,7 @@ partir do código e falha quando:
 | `create-user` | A | `src/components/admin/useAdminData.ts:496` |
 | `crm-integration` | A | `src/lib/crmIntegration.ts:20` · `supabase/migrations/20261016011302_crm_sync_outbox_cron.sql:34` · `supabase/config.toml:55` |
 | `csat-dispatch` | C | `supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql:264` |
-| `csp-report` | E | — sem chamador no repositório — |
+| `csp-report` | D | `supabase/config.toml:58` |
 | `detect-new-device` | A | `src/lib/avisoDispositivo.ts:117` |
 | `elevenlabs-agent-token` | E | — sem chamador no repositório — |
 | `elevenlabs-dialogue` | A | `src/components/voice/ElevenLabsDialogue.tsx:63` |
@@ -79,9 +79,9 @@ partir do código e falha quando:
 | `elevenlabs-tts` | A | `src/components/inbox/TextToAudioButton.tsx:85` · `src/components/inbox/VoiceSelector.tsx:113` |
 | `elevenlabs-tts-stream` | A | `src/hooks/voice/playTtsAudio.ts:165` |
 | `elevenlabs-voice-design` | A | `src/components/voice/ElevenLabsVoiceDesign.tsx:32` |
-| `elevenlabs-webhook` | E | — sem chamador no repositório — |
-| `eventos-despachante` | E | — sem chamador no repositório — |
-| `eventos-inbox` | E | — sem chamador no repositório — |
+| `elevenlabs-webhook` | D | `supabase/config.toml:29` |
+| `eventos-despachante` | D | `supabase/config.toml:111` |
+| `eventos-inbox` | D | `supabase/config.toml:118` |
 | `evolution-api` | A | `src/components/monitoring/MonitoringConnectionsList.tsx:38` · `src/components/monitoring/MonitoringConnectionsList.tsx:54` · `src/hooks/groups/actions.ts:107` |
 | `evolution-sync` | A | `src/components/connections/ConnectionsView.tsx:111` |
 | `evolution-webhook` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:31` · `supabase/functions/_shared/evolution-go-routes.ts:263` · `supabase/functions/_shared/evolution-sync-actions.ts:235` · `supabase/functions/_shared/evolution-sync-actions.ts:309` · `supabase/functions/evolution-api/index.ts:714` · `supabase/functions/evolution-api/index.ts:920` · `supabase/functions/webhook-diagnostic/index.ts:96` · `supabase/functions/webhook-diagnostic/index.ts:172` · `supabase/functions/webhook-diagnostic/index.ts:307` · `supabase/functions/webhook-diagnostic/index.ts:317` · `supabase/config.toml:8` |
@@ -99,7 +99,7 @@ partir do código e falha quando:
 | `gmail-sync` | A | `src/hooks/integrations/useGmailLabels.ts:127` · `src/hooks/integrations/useGmailLabels.ts:175` · `src/hooks/integrations/useGmailLabels.ts:216` |
 | `gmail-webhook` | A | `src/components/admin/GmailWebhookMonitor.tsx:230` · `supabase/config.toml:14` |
 | `health` | A | `src/hooks/admin/useSaudeSistema.ts:122` |
-| `integration-messages` | E | — sem chamador no repositório — |
+| `integration-messages` | D | `supabase/config.toml:135` |
 | `invite-user` | A | `src/components/agents/InviteAgentDialog.tsx:48` · `supabase/config.toml:96` |
 | `message-delivery` | A | `src/lib/invokeEdge.ts:24` · `src/services/outbound-message.service.ts:479` · `supabase/config.toml:49` |
 | `metrics` | A | `src/hooks/admin/useSaudeSistema.ts:158` |
@@ -109,7 +109,7 @@ partir do código e falha quando:
 | `multiplix-send` | A | `src/hooks/integrations/useMultiplixDispatches.ts:413` · `supabase/migrations/20260927320000_multiplix_cron_scheduler.sql:63` · `supabase/migrations/20260929610000_multiplix_cron_window_and_limits.sql:149` |
 | `multiplix-voices` | E | — sem chamador no repositório — |
 | `promogifts-catalog` | A | `src/hooks/integrations/useCatalogQuickSearch.ts:12` · `src/hooks/integrations/useExternalCatalog.ts:182` · `supabase/config.toml:44` |
-| `public-api` | E | — sem chamador no repositório — |
+| `public-api` | D | `supabase/config.toml:35` |
 | `recover-corrupted-audios` | A | `src/hooks/admin/useReparoAudios.ts:150` |
 | `recover-message-media` | A | `src/hooks/inbox/useRecuperarMidia.ts:81` |
 | `revoke-auth-sessions` | A | `src/components/admin/ForceLogoutButton.tsx:40` · `src/hooks/ui/useDeviceDetection.ts:134` · `src/hooks/ui/useDeviceDetection.ts:165` · `src/hooks/ui/useDeviceDetection.ts:176` · `src/pages/ResetPassword.tsx:168` |
@@ -119,7 +119,7 @@ partir do código e falha quando:
 | `send-scheduled-report` | A | `src/hooks/chat/useScheduledReports.ts:150` |
 | `sentiment-alert` | A | `src/hooks/inbox/useSentimentAlerts.ts:39` |
 | `status` | A | `src/hooks/admin/useSaudeSistema.ts:96` |
-| `sync-call-records` | E | — sem chamador no repositório — |
+| `sync-call-records` | D | `supabase/config.toml:80` |
 | `talkx-ai` | A | `src/hooks/talkx/useTalkxAi.ts:90` |
 | `talkx-data-jobs` | E | — sem chamador no repositório — |
 | `talkx-link` | A | `src/hooks/integrations/useTalkXLinks.ts:56` · `supabase/functions/talkx-send/index.ts:129` · `supabase/config.toml:65` |
@@ -128,17 +128,17 @@ partir do código e falha quando:
 | `talkx-send` | A | `src/hooks/integrations/useTalkX.ts:571` · `src/hooks/integrations/useTalkX.ts:587` · `src/hooks/integrations/useTalkX.ts:596` · `src/hooks/integrations/useTalkX.ts:605` · `src/hooks/integrations/useTalkXTemplates.ts:353` · `supabase/functions/talkx-scheduler/index.ts:346` · `supabase/migrations/20261001391230_talkx_engine_tick.sql:60` |
 | `talkx-storage-purge` | E | — sem chamador no repositório — |
 | `tarefas-api` | E | — sem chamador no repositório — |
-| `tarefas-inbox` | E | — sem chamador no repositório — |
+| `tarefas-inbox` | D | `supabase/config.toml:158` |
 | `voice-agent` | A | `src/hooks/voice/processTranscript.ts:12` |
 | `voice-changer` | A | `src/components/inbox/VoiceChangerPicker.tsx:246` |
 | `voice-copilot-action` | E | — sem chamador no repositório — |
-| `zapp-notify` | E | — sem chamador no repositório — |
+| `zapp-notify` | D | `supabase/config.toml:144` |
 | `webauthn` | A | `src/hooks/auth/useWebAuthn.ts:51` · `src/hooks/auth/useWebAuthn.ts:83` · `src/hooks/auth/useWebAuthn.ts:106` · `src/hooks/auth/useWebAuthn.ts:136` |
 | `webhook-diagnostic` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:95` |
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
-| `whatsapp-webhook` | E | — sem chamador no repositório — |
+| `whatsapp-webhook` | D | `supabase/config.toml:11` |
 
-## Órfãs (21) — GATE B
+## Órfãs (11) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -147,13 +147,8 @@ Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dis
 As auditorias de migração de 2026-08 já apontavam parte destes nomes; a guarda agora
 mantém a lista honesta.
 
-- `csp-report`
 - `copilot-live`
 - `elevenlabs-agent-token`
-- `elevenlabs-webhook`
-- `eventos-despachante`
-- `eventos-inbox`
-- `integration-messages`
 - `external-db-bridge`
 - `multiplix-voices`
 - `send-email`
@@ -162,9 +157,4 @@ mantém a lista honesta.
 - `talkx-scheduler`
 - `talkx-storage-purge`
 - `tarefas-api`
-- `tarefas-inbox`
 - `voice-copilot-action`
-- `public-api`
-- `sync-call-records`
-- `zapp-notify`
-- `whatsapp-webhook`
