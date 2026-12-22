@@ -21,11 +21,11 @@ partir do código e falha quando:
 
 | Grupo | Edges |
 |---|---|
-| A | 71 |
+| A | 72 |
 | B | 2 |
-| C | 7 |
-| D | 7 |
-| E | 13 |
+| C | 10 |
+| D | 9 |
+| E | 8 |
 | **total** | **101** |
 
 ## Tabela
@@ -123,7 +123,7 @@ partir do código e falha quando:
 | `talkx-report` | A | `src/hooks/integrations/useTalkXReportEmail.ts:66` |
 | `talkx-scheduler` | C | `supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql:259` |
 | `talkx-send` | A | `src/hooks/integrations/useTalkX.ts:571` · `src/hooks/integrations/useTalkX.ts:587` · `src/hooks/integrations/useTalkX.ts:596` · `src/hooks/integrations/useTalkX.ts:605` · `src/hooks/integrations/useTalkXTemplates.ts:353` · `supabase/functions/talkx-scheduler/index.ts:346` · `supabase/migrations/20261001391230_talkx_engine_tick.sql:60` |
-| `talkx-storage-purge` | D | `supabase/migrations/20261005111026_talkx_storage_purge_drain.sql:189` |
+| `talkx-storage-purge` | C | `supabase/migrations/20261005111026_talkx_storage_purge_drain.sql:189` |
 | `tarefas-api` | E | — sem chamador no repositório — |
 | `tarefas-inbox` | D | `supabase/config.toml:139` |
 | `voice-agent` | A | `src/hooks/voice/processTranscript.ts:12` |
