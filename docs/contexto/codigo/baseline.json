@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "437660160dad402041441a4d32847df489ee9d7d",
+  "commit": "95449ed44ef9ced079d5662f843b1cbb35b5bfb8",
   "branch": "main",
-  "data_commit": "2026-12-22T13:16:26Z",
+  "data_commit": "2026-12-22T15:21:49Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "95449ed4",
+    "data": "2026-12-22",
+    "assunto": "chore(bitrix): remove as últimas citações operacionais ao Bitrix24 (#4349)"
+   },
    {
     "sha": "43766016",
     "data": "2026-12-22",
@@ -126,11 +131,6 @@
     "sha": "3bd8b73d",
     "data": "2026-12-21",
     "assunto": "fix(assets): corta 8,6 KB do favicon.ico e devolve folga ao budget de bundle (#4302)"
-   },
-   {
-    "sha": "ab9f008a",
-    "data": "2026-12-21",
-    "assunto": "docs(pendências): inventário medido dos objetos de banco sem caminho até a tela (#4300)"
    }
   ],
   "arquivos_mudados_7d": 628,
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 180
+    "mudancas": 177
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "ESTADO.md",
@@ -230,12 +230,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
-    "mudancas": 9
+    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",

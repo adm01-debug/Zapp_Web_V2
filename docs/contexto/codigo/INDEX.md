@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `437660160dad402041441a4d32847df489ee9d7d` (2026-12-22T13:16:26Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `95449ed44ef9ced079d5662f843b1cbb35b5bfb8` (2026-12-22T15:21:49Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -441,13 +441,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 105042 nós · 180018 arestas · 9063 comunidades · grafo do commit `43766016`
+- 105042 nós · 180018 arestas · 9063 comunidades · grafo do commit `95449ed4`
 - comunidades maiores: Communities (9461 total, 3741 thin omitted) (5698), TalkXSuppression.tsx (1468), lucide-react (1384), react (1149), vitest (1114), ExternalProductManagement.tsx (701), ref_node_assert (645), tooltip.tsx (597), schemas.ts (585), chat.ts (584), validation.ts (539), cn (504)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (26)
+- supabase/deployment-manifest.json (27)
 - ESTADO.md (20)
 - docs/DB-INVENTORY.md (20)
 - scripts/automation.config.json (18)
@@ -455,8 +455,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/pendencias/_ordem.md (12)
 - src/integrations/supabase/types.ts (11)
 - .github/workflows/db-guard.yml (10)
-- docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (9)
 - src/pages/AdminTelemetriaPage.tsx (9)
+- docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (8)
 - src/components/inbox/chat/ChatInputArea.tsx (8)
 - supabase/schema-catalog.json (8)
 - docs/agentes/vercel-deploy.md (7)
@@ -586,6 +586,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `95449ed4` chore(bitrix): remove as últimas citações operacionais ao Bitrix24 (#4349)
 - 2026-12-22 `43766016` feat(perfil): permite ao usuario corrigir o proprio nome e aniversario (resgate PR #4264) (#4368)
 - 2026-12-22 `26a0046d` chore(bitrix): Onda 1 da remoção — código, edges e travas saem do repositório (#4320)
 - 2026-12-22 `3348814a` docs(bitrix): tira citações do Bitrix24 que a Onda 1 deixa falsas (#4346)
@@ -600,7 +601,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `ee14dea6` fix(ci): harness de banco enxerga a imagem baixada por digest (#4336)
 - 2026-12-21 `fe6b5c49` fix(talkx): religa o job de recalculo do RFM (X040) que ficou desligado (#4321)
 - 2026-12-21 `bd682c49` chore(db): sincronizar artefatos derivados do banco (#4325)
-- 2026-12-21 `ddf0e2c3` perf(sla): check_sla_violations percorre 4.246 linhas para 873 contatos (#4314)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

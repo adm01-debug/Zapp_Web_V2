@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "437660160dad402041441a4d32847df489ee9d7d",
+  "sha": "95449ed44ef9ced079d5662f843b1cbb35b5bfb8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-22 13:29 UTC",
+  "generated_at": "2026-12-22 15:24 UTC",
   "files_total": 15433,
   "code_files": 8890,
   "code_lines": 1359269
@@ -489842,10 +489842,22 @@
   }
  },
  "git": {
-  "sha": "437660160dad402041441a4d32847df489ee9d7d",
+  "sha": "95449ed44ef9ced079d5662f843b1cbb35b5bfb8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "95449ed4",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(bitrix): remove as últimas citações operacionais ao Bitrix24 (#4349)",
+    "files": [
+     ".claude/commands/merge-prs.md",
+     "docs/multiplix/PERMISSOES.md",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/talkx-link/index.ts"
+    ]
+   },
    {
     "sha": "43766016",
     "date": "2026-12-22",
@@ -490321,22 +490333,12 @@
     "files": [
      "docs/pendencias/colisoes-de-versao-de-migration-entre-prs-abertas.md"
     ]
-   },
-   {
-    "sha": "856db184",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "chore(types): remove o cast do client nas RPCs de tarefas e departamento (#4295)",
-    "files": [
-     "src/hooks/settings/useTarefasConfigAdmin.ts",
-     "src/hooks/team-chat/useDepartmentManagement.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    3
+    4
    ],
    [
     "docs/pendencias/edges-orfas-sem-tela.md",
