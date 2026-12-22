@@ -21,6 +21,11 @@
 //   (i) contato sem `profile.name` (ou sem `profile`) -> a entrada É
 //       persistida com p_push_name nulo; o lote não pode ser descartado por
 //       causa de um nome de perfil que a Meta não manda.
+//   (j) "pode fechar" do cliente -> 1 POST em rpc/eventos_publicar com o tipo
+//       cliente.sinalizou_fechamento, chave de negócio da mensagem, e 1 POST na
+//       trilha pode_fechar_sinais; a resposta continua 200 (a Meta não recebe
+//       500 por causa do sinal) — K7: o Zapp só avisa, quem formaliza é o Champions.
+//   (k) mensagem comum -> NENHUM POST em eventos_publicar.
 //
 // Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/whatsapp-webhook/index.test.ts
 
@@ -201,6 +206,14 @@ function installFakeDb(config: ConfigDb) {
       }]));
     }
 
+    if (u.pathname === "/rest/v1/rpc/eventos_publicar" && method === "POST") {
+      return Promise.resolve(json("9f1c2b34-0000-4000-8000-000000000000"));
+    }
+
+    if (u.pathname === "/rest/v1/pode_fechar_sinais" && method === "POST") {
+      return Promise.resolve(json([], 201));
+    }
+
     return Promise.resolve(json({ error: "rota nao stubada" }, 599));
   }) as typeof fetch;
 
@@ -243,6 +256,29 @@ const envelopeInbound = () =>
             timestamp: "1728000000",
             type: "text",
             text: { body: "oi, tudo bem?" },
+          }],
+        },
+      }],
+    }],
+  });
+
+const envelopeComTexto = (texto: string) =>
+  JSON.stringify({
+    object: "whatsapp_business_account",
+    entry: [{
+      id: "waba-1",
+      changes: [{
+        field: "messages",
+        value: {
+          messaging_product: "whatsapp",
+          metadata: { display_phone_number: "5511999990000", phone_number_id: PHONE_NUMBER_ID },
+          contacts: [{ profile: { name: "Maria Silva" }, wa_id: "5511987654321" }],
+          messages: [{
+            from: "5511987654321",
+            id: "wamid.INBOUND-1",
+            timestamp: "1728000000",
+            type: "text",
+            text: { body: texto },
           }],
         },
       }],
@@ -571,4 +607,65 @@ Deno.test("(i) contato sem profile.name (ou sem profile) não descarta o lote: a
       }
     });
   }
+});
+Deno.test("(j) 'pode fechar' do cliente publica o evento do kit e responde 200", async () => {
+  await withEnv(ENV, async () => {
+    const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [] });
+    try {
+      const res = await handleWhatsappWebhook(await postAssinado(envelopeComTexto("Podemos fechar?")));
+      assertEquals(res.status, 200);
+
+      const pub = db.calls.filter((c) => c.method === "POST" && c.path === "/rest/v1/rpc/eventos_publicar");
+      assertEquals(pub.length, 1, `esperava 1 publish, vieram ${pub.length}`);
+      const args = pub[0].body as Record<string, unknown> & {
+        p_dados: Record<string, unknown>;
+        p_ids: Record<string, unknown>;
+      };
+      assertEquals(args.p_tipo, "cliente.sinalizou_fechamento");
+      assertEquals(args.p_origem, "zapp");
+      assertEquals(args.p_versao, 1);
+      // Contrato `cliente.sinalizou_fechamento@1`: ids internos devolvidos pelo
+      // `ingest_inbound_message` — nunca o wamid, nunca telefone/texto.
+      assertEquals(args.p_chave_unica, "sinal:c0ffee00-0000-4000-8000-000000000002");
+      assertEquals(args.p_dados, {
+        gatilho: "pode_fechar",
+        recebido_em: "2024-10-04T00:00:00.000Z",
+        canal: "whatsapp",
+      });
+      assertEquals(args.p_ids, {
+        zapp_mensagem_id: "c0ffee00-0000-4000-8000-000000000002",
+        zapp_conversa_id: "c0ffee00-0000-4000-8000-000000000001",
+        zapp_conexao_id: CONN_ID,
+      });
+
+      const trilha = db.calls.filter((c) => c.method === "POST" && c.path === "/rest/v1/pode_fechar_sinais");
+      assertEquals(trilha.length, 1, "o desfecho tem de ficar registrado (nada de silencio)");
+      const linha = trilha[0].body as Record<string, unknown>;
+      assertEquals(linha.mensagem_id, "c0ffee00-0000-4000-8000-000000000002");
+      assertEquals(linha.conversa_id, "c0ffee00-0000-4000-8000-000000000001");
+      assertEquals(linha.texto, "Podemos fechar?", "o texto fica na trilha, nao no evento");
+      assertEquals(linha.status, "publicado", "a trilha registra o desfecho real do publish");
+      assertEquals(linha.evento_id, "9f1c2b34-0000-4000-8000-000000000000");
+
+    } finally {
+      db.restore();
+    }
+  });
+});
+
+Deno.test("(k) mensagem comum nao publica evento", async () => {
+  await withEnv(ENV, async () => {
+    const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [] });
+    try {
+      const res = await handleWhatsappWebhook(await postAssinado(envelopeComTexto("oi, tudo bem?")));
+      assertEquals(res.status, 200);
+      assertEquals(
+        db.calls.filter((c) => c.path === "/rest/v1/rpc/eventos_publicar").length,
+        0,
+        "texto sem sinal nao pode publicar",
+      );
+    } finally {
+      db.restore();
+    }
+  });
 });
