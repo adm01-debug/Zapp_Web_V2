@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `856db184b26707cc5aceaf5ffbba05997d574130` (2026-12-20T22:20:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ee14dea66e18ba95d7eff42977040d57a6405343` (2026-12-21T14:05:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (5041), Markdown (4035), SQL (3205), JSON (1942), JavaScript (543), Shell (273), Python (125), YAML (44)
+- linguagens: TypeScript (5047), Markdown (4038), SQL (3207), JSON (1942), JavaScript (543), Shell (273), Python (125), YAML (44)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15559 |
-| arquivos_codigo | 5705 |
-| linhas_codigo | 1049702 |
+| arquivos_total | 15570 |
+| arquivos_codigo | 5711 |
+| linhas_codigo | 1050881 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
 | itens_menu | 63 |
 | modulos | 153 |
-| componentes | 994 |
-| hooks | 618 |
+| componentes | 996 |
+| hooks | 620 |
 | edge_functions | 103 |
 | tabelas | 277 |
-| migrations | 1294 |
+| migrations | 1298 |
 | cron_jobs | 56 |
-| testes | 3147 |
+| testes | 3149 |
 | workflows | 26 |
 | scripts | 477 |
-| docs_md | 4035 |
+| docs_md | 4038 |
 
 ## Onde ficam as coisas
 - telas: src/components (54), src/pages (23)
-- componentes: src/components (947), src/pages (38), src/features (2)
-- hooks: src/hooks (531), src/components (74), src/contexts (2)
+- componentes: src/components (948), src/pages (39), src/features (2)
+- hooks: src/hooks (533), src/components (74), src/contexts (2)
 - servicos_logica: src/lib (176), src/services (22), src/utils (9)
-- testes: co-localizado (__tests__) (2371), outro (268), co-localizado (*.test) (233)
+- testes: co-localizado (__tests__) (2373), outro (268), co-localizado (*.test) (233)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (325), scripts/ci (43), scripts/e2e-isolated (41)
@@ -83,7 +83,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/copilot | 0 | 0 | 24 | 43 | 2 | 7 |
 | components/crm360 | 1 | 1 | 7 | 21 | 4 | 6 |
 | components/dashboard | 3 | 3 | 82 | 76 | 3 | 27 |
-| components/diagnostics | 1 | 1 | 2 | 2 | 1 | 4 |
+| components/diagnostics | 1 | 1 | 3 | 3 | 1 | 5 |
 | components/docs | 1 | 1 | 2 | 0 | 0 | 0 |
 | components/effects | 0 | 0 | 5 | 3 | 0 | 0 |
 | components/email | 1 | 1 | 8 | 29 | 3 | 16 |
@@ -93,7 +93,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/inbox | 1 | 1 | 282 | 282 | 24 | 57 |
 | components/integrations | 2 | 2 | 6 | 20 | 3 | 9 |
 | components/knowledge | 1 | 1 | 1 | 4 | 1 | 2 |
-| components/layout | 0 | 0 | 18 | 628 | 58 | 148 |
+| components/layout | 0 | 0 | 18 | 630 | 58 | 151 |
 | components/meta-capi | 1 | 1 | 1 | 2 | 0 | 2 |
 | components/mobile | 0 | 0 | 9 | 23 | 2 | 11 |
 | components/monitoring | 1 | 1 | 26 | 28 | 7 | 8 |
@@ -119,7 +119,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/voice | 0 | 0 | 10 | 3 | 5 | 0 |
 | components/wallet | 1 | 1 | 1 | 4 | 0 | 3 |
 | components/whatsapp-flows | 1 | 1 | 2 | 3 | 0 | 1 |
-| hooks/admin | 0 | 0 | 15 | 31 | 6 | 10 |
+| hooks/admin | 0 | 0 | 16 | 32 | 6 | 12 |
 | hooks/analytics | 0 | 0 | 21 | 51 | 2 | 16 |
 | hooks/assistant | 0 | 0 | 5 | 19 | 3 | 12 |
 | hooks/auth | 0 | 0 | 8 | 21 | 3 | 5 |
@@ -127,6 +127,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks/calls | 0 | 0 | 8 | 31 | 4 | 8 |
 | hooks/chat | 0 | 0 | 54 | 95 | 6 | 39 |
 | hooks/communication | 0 | 0 | 17 | 27 | 7 | 6 |
+| hooks/connections | 0 | 0 | 5 | 6 | 0 | 3 |
 | hooks/contacts | 0 | 0 | 7 | 23 | 2 | 10 |
 | hooks/copilot | 0 | 0 | 77 | 90 | 2 | 14 |
 | hooks/crm | 0 | 0 | 32 | 55 | 4 | 19 |
@@ -140,16 +141,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks/realtime | 0 | 0 | 12 | 17 | 2 | 5 |
 | hooks/security | 0 | 0 | 6 | 9 | 2 | 7 |
 | hooks/sla | 0 | 0 | 19 | 28 | 2 | 18 |
-| hooks/system | 0 | 0 | 46 | 668 | 59 | 155 |
+| hooks/system | 0 | 0 | 46 | 670 | 59 | 158 |
 | hooks/team-chat | 0 | 0 | 23 | 52 | 2 | 12 |
 | hooks/ui | 0 | 0 | 35 | 51 | 4 | 7 |
 | hooks/voice | 0 | 0 | 9 | 1 | 2 | 0 |
 | lib | 0 | 0 | 134 | 19 | 6 | 18 |
 | lib/calls | 0 | 0 | 22 | 2 | 1 | 0 |
 | lib/journey | 0 | 0 | 6 | 13 | 2 | 9 |
-| pages | 2 | 17 | 18 | 652 | 59 | 151 |
+| pages | 2 | 17 | 18 | 654 | 59 | 154 |
 | pages/admin | 1 | 6 | 11 | 27 | 2 | 15 |
-| pages/admin-telemetria | 0 | 0 | 13 | 8 | 4 | 1 |
+| pages/admin-telemetria | 0 | 0 | 14 | 10 | 4 | 4 |
 | services | 0 | 0 | 19 | 11 | 5 | 17 |
 | types | 0 | 0 | 12 | 0 | 0 | 0 |
 | utils | 0 | 0 | 9 | 0 | 0 | 0 |
@@ -419,7 +420,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): ANTHROPIC_API_KEY, BITRIX_WEBHOOK_URL, CHATBOT_L1_WEBHOOK_SECRET, CRON_SECRET, ELEVENLABS_WEBHOOK_SECRET, EVOLUTION_API_FLAVOR, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_INSTANCE_TOKEN, EVOLUTION_VPS_SUPABASE_ANON_KEY, EVOLUTION_VPS_SUPABASE_URL, EVOLUTION_WEBHOOK_ENFORCE, EVOLUTION_WEBHOOK_SECRET, EXTERNAL_SEND_SECRET, GMAIL_CAS_JWT, GMAIL_CAS_POSTGREST_URL, GMAIL_OIDC_AUDIENCE, GMAIL_OIDC_EMAIL, GMAIL_OIDC_JWKS_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI, GROQ_API_KEY, INTERNAL_ALERT_SECRET, MULTIPLIX_SCOPE_HMAC_SECRET, OPENAI_API_KEY, PREVIEW_EGRESS_SHARED_SECRET, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, PROMO_TAREFAS_WEBHOOK_SECRETS, RESEND_API_KEY, TALKX_CONVERT_SECRET, VITE_ENABLE_GMAIL_INTEGRATION, VITE_SENTRY_DSN, VITE_SENTRY_ENVIRONMENT, WEBHOOK_SECRET, WHATSAPP_APP_SECRET, WHATSAPP_VERIFY_TOKEN, ZAPP_INTEGRATION_API_KEY
 
 ## Permissões / papéis
-- papéis no código: alert (179), status (145), admin (75), agent (68), user (41), supervisor (39), dialog (33), group (30), img (22), button (20), region (20), authenticated (18), tab (17), tablist (16), service_role (15), listbox (13), radiogroup (13), menuitem (11), option (11), progressbar (11), radio (11), anon (10), note (10), system (10), combobox (8), alertdialog (7), list (7), toolbar (7), fornecedor (6), log (5), tabpanel (5), assistant (4), cliente (4), complementary (4), menu (4), vendor (4), article (3), grid (3), leader (3), main (3), navigation (3), presentation (3), row (3), separator (3), slider (3), tooltip (3), RH (2), follower (2), form (2), fundo (2), gridcell (2), listitem (2), owner (2), string (2), switch (2), texto (2), A (1), B (1), ausente (1), banner (1), body (1), buyer (1), customer (1), driver (1), edge (1), gateway (1), grand (1), html (1), intermediary (1), link (1), member (1), parent (1), positive (1), postgres (1), primary (1), public (1), search (1), special_agent (1), sup (1), target (1), textbox (1), timer (1), transportadora (1), unknown (1), untrusted (1)
+- papéis no código: alert (179), status (147), admin (75), agent (68), user (41), supervisor (39), dialog (33), group (30), img (22), button (20), region (20), authenticated (18), tab (17), tablist (16), service_role (15), listbox (13), radiogroup (13), menuitem (11), option (11), progressbar (11), radio (11), anon (10), note (10), system (10), combobox (8), alertdialog (7), list (7), toolbar (7), fornecedor (6), log (5), tabpanel (5), assistant (4), cliente (4), complementary (4), menu (4), vendor (4), article (3), grid (3), leader (3), main (3), navigation (3), presentation (3), row (3), separator (3), slider (3), tooltip (3), RH (2), follower (2), form (2), fundo (2), gridcell (2), listitem (2), owner (2), string (2), switch (2), texto (2), A (1), B (1), ausente (1), banner (1), body (1), buyer (1), customer (1), driver (1), edge (1), gateway (1), grand (1), html (1), intermediary (1), link (1), member (1), parent (1), positive (1), postgres (1), primary (1), public (1), search (1), special_agent (1), sup (1), target (1), textbox (1), timer (1), transportadora (1), unknown (1), untrusted (1)
 - enums de papel: app_role: admin|supervisor|agent
 - guards: src/components/auth/ProtectedRoute.tsx, src/components/copilot/DiscountGuardrailBanner.tsx · rotas protegidas: 11 · públicas: /*, /2fa, /access-denied, /auth, /auth/callback, /forgot-password, /install, /reset-password, /verify-email
 - feature flags: FEATURE_FLAGS_QUERY_KEY, ENABLE_ANALYTICS, ENABLE_DEBUG, ENABLE_GAMIFICATION, ENABLE_GMAIL_INTEGRATION, ENABLE_IMAGE_TRANSFORMATION, FEATURE_AUDIT, FEATURE_CTA, FEATURE_GATES, FEATURE_REGISTRY, FEATURE_TILE, FEATURE_X, crm.integration, inbox.talk-me, nova-tela, video_call
@@ -442,27 +443,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 104681 nós · 179607 arestas · 9181 comunidades · grafo do commit `856db184`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), react (1518), framer-motion (1023), client.ts (1019), TalkXSuppression.tsx (975), lucide-react (926), ref_node_fs (725), vitest (721), DashboardView.tsx (604), validation.ts (569), ref_https (482), schemas.ts (468)
+- 105146 nós · 180124 arestas · 9461 comunidades · grafo do commit `ee14dea6`
+- comunidades maiores: Communities (9181 total, 3607 thin omitted) (5555), TalkXSuppression.tsx (1672), react (1390), lucide-react (1260), vitest (929), utils.ts (738), ref_node_fs (658), validation.ts (645), ExternalProductManagement.tsx (608), DashboardView.tsx (579), ref_https (560), cn (538)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (27)
-- ESTADO.md (22)
-- docs/DB-INVENTORY.md (22)
-- scripts/automation.config.json (19)
-- docs/talkx/ESTADOS.md (15)
-- docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (12)
-- docs/pendencias/_ordem.md (12)
-- src/integrations/supabase/types.ts (12)
-- .github/workflows/db-guard.yml (10)
-- supabase/schema-catalog.json (9)
-- src/components/inbox/chat/ChatInputArea.tsx (8)
-- src/pages/AdminTelemetriaPage.tsx (8)
-- docs/agentes/vercel-deploy.md (7)
-- src/components/multiplix/MultiplixView.tsx (7)
-- src/components/team-chat/TeamChatPanel.tsx (7)
+- supabase/deployment-manifest.json (275)
+- .github/workflows/db-guard.yml (117)
+- src/integrations/supabase/types.ts (114)
+- .github/workflows/ci.yml (103)
+- supabase/schema-catalog.json (95)
+- supabase/schema-manifest.json (94)
+- scripts/db-audit/grants-baseline.json (78)
+- ESTADO.md (77)
+- docs/DB-INVENTORY.md (68)
+- CLAUDE.md (62)
+- docs/talkx/ESTADOS.md (53)
+- .github/workflows/e2e-logado.yml (52)
+- supabase/functions/evolution-api/index.ts (49)
+- .github/workflows/types-sync.yml (47)
+- playwright.config.ts (47)
 
 ## Workflows
 - `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch; cron 7,37 * * * *)
@@ -583,25 +584,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contracts.md` — Contratos das Edge Functions (51 linhas)
 - `docs/crm-external-grants.md` — GRANTs Externos — CRM pgxfvjmuubtbowutlide (111 linhas)
 - `docs/prod-readiness.md` — Prontidão de produção — Zapp Web V2 (main @ `ab657aa34`) (1858 linhas)
-- subpastas de docs/: docs/pendencias (1104), docs/_arquivo (593), docs/contexto (263), docs/audits (201), docs/reconciliation (134), docs/design (65), docs/plans (59), docs/talkx (52), docs/ia (19), docs/adr (17), docs/catalogo (15), docs/runbooks (15), docs/multiplix (12), docs/mapa (10), docs/copiloto (9), docs/ci (8), docs/decisions (8), docs/handoffs (8), docs/agentes (7), docs/integracoes (6), docs/migration (6), docs/qa (6), docs/tipografia (6), docs/evidencias (5), docs/telefonia (3), docs/architecture (2), docs/crm-integration (2), docs/dashboard (2), docs/security (2), docs/team-chat (2), docs/design-system (1), docs/edge-functions-recovered (1), docs/hermes (1), docs/ops (1), docs/resgate (1)
+- subpastas de docs/: docs/pendencias (1107), docs/_arquivo (593), docs/contexto (263), docs/audits (201), docs/reconciliation (134), docs/design (65), docs/plans (59), docs/talkx (52), docs/ia (19), docs/adr (17), docs/catalogo (15), docs/runbooks (15), docs/multiplix (12), docs/mapa (10), docs/copiloto (9), docs/ci (8), docs/decisions (8), docs/handoffs (8), docs/agentes (7), docs/integracoes (6), docs/migration (6), docs/qa (6), docs/tipografia (6), docs/evidencias (5), docs/telefonia (3), docs/architecture (2), docs/crm-integration (2), docs/dashboard (2), docs/security (2), docs/team-chat (2), docs/design-system (1), docs/edge-functions-recovered (1), docs/hermes (1), docs/ops (1), docs/resgate (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
-- 2026-12-20 `856db184` chore(types): remove o cast do client nas RPCs de tarefas e departamento (#4295)
-- 2026-12-21 `2dab21be` chore(db): sincronizar artefatos derivados do banco (#3847)
-- 2026-12-20 `f08980ca` fix(banco): realinha RLS das tabelas external_* ao declarado (#4294)
-- 2026-12-20 `501f794d` fix(banco): declara queue_alert_dismissals, que existia sem migration (#4293)
-- 2026-12-20 `bc02b3d5` docs(banco): inventaria as 38 tabelas que o catálogo novo traz (#4292)
-- 2026-12-20 `f80a6468` fix(tipos): tira o tipo do rpc dos quatro mocks que estouram o TS2589 (#4291)
-- 2026-12-20 `66b72600` fix(tipos): tira o ReturnType do rpc do mock da caixa Gmail (#4290)
-- 2026-12-20 `ea6870e8` fix(tipos): fecha o TS2589 nos 6 casos de tipo inline do rpc (#4289)
-- 2026-12-20 `1e1adc12` fix(tipos): tira a instanciacao generica de rpc em 18 hooks e services (#4288)
-- 2026-12-20 `03f3be4b` fix(tipos): destrava o Gate 1 do types-sync, parado desde 16/12 (#4287)
-- 2026-12-20 `b368f8d6` docs(agentes): corrige o motivo do vermelho da Vercel e registra os dois projetos (#4286)
-- 2026-12-20 `3f82ece7` fix(departamentos): auditoria volta a gravar pelas RPCs do banco (#4285)
-- 2026-12-20 `0f3d7215` feat(tarefas): telas de regras, robos e avisos do modulo Tarefas (#4277)
-- 2026-12-20 `f96abddf` feat(talkx): relatorio da campanha mostra tempo ate a resposta (#4282)
-- 2026-12-20 `c38c1449` feat(tarefas): tela de configuracao do modulo em Configuracoes (#4281)
+- 2026-12-21 `ee14dea66` fix(ci): harness de banco enxerga a imagem baixada por digest (#4336)
+- 2026-12-21 `fe6b5c49f` fix(talkx): religa o job de recalculo do RFM (X040) que ficou desligado (#4321)
+- 2026-12-21 `bd682c49b` chore(db): sincronizar artefatos derivados do banco (#4325)
+- 2026-12-21 `ddf0e2c3e` perf(sla): check_sla_violations percorre 4.246 linhas para 873 contatos (#4314)
+- 2026-12-21 `39f3762bd` perf(inbox): computar o contexto de visibilidade uma vez, nao 2.543 vezes por chamada (#4311)
+- 2026-12-21 `bf85a5913` docs(pendencias): tarefas-api não tem consumidor e deixa o deploy de edges vermelho há 10 runs (#4309)
+- 2026-12-21 `e611ad0de` perf(ai-jobs): indexar o reaper de lease, que hoje varre a tabela inteira a cada chamada (#4308)
+- 2026-12-21 `c42438eb9` fix(transcricao): gravar o motivo da recusa do provedor e não derrubar a edge sem a credencial do fallback (#4307)
+- 2026-12-21 `0f6b8267c` docs(pendencias): corrigir veredito de copilot_usage e registrar transcricao quebrada (#4306)
+- 2026-12-21 `0f21bd0ab` docs(pendências): a fila de expurgo de storage tem produtor ligado e consumidor desligado (#4305)
+- 2026-12-21 `a9ca8cba2` docs(pendências): separa as 9 edges órfãs entre lacuna de tela e infraestrutura (#4304)
+- 2026-12-21 `4b689ac86` docs(pendências): mede o FILA-PER em produção e aponta qual das 3 PRs entrega a feature (#4303)
+- 2026-12-21 `3bd8b73de` fix(assets): corta 8,6 KB do favicon.ico e devolve folga ao budget de bundle (#4302)
+- 2026-12-21 `ab9f008aa` docs(pendências): inventário medido dos objetos de banco sem caminho até a tela (#4300)
+- 2026-12-21 `e6cc21e6d` feat(diagnóstico): mostra as quedas e os religamentos automáticos da conexão (#4299)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
