@@ -29,6 +29,7 @@ export interface InboundResult {
 
 const INBOUND_OK: InboundResult = { ok: true, retryable: false };
 import { capabilityFlagKeyForFunction, isAiBotPaused } from "./ai-feature-flags.ts";
+import { triggerChatbotEngineIfNeeded } from "./chatbot-engine-runtime.ts";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // X030 — opt-out por palavra configurável + autoresposta pelo token da instância
@@ -1487,14 +1488,24 @@ export async function handleIncomingMessage(
     // conteúdo (o contrato da edge exige `message` não-vazio) e fora do opt-out
     // (o contato acabou de pedir para sair). NUNCA lança: falha aqui não pode
     // derrubar o processamento da mensagem recebida.
+    // L-04: motor dos FLUXOS visuais do Chatbot (chatbot_flows.nodes/edges). Roda
+    // antes do L1 e, quando responde, é dono da conversa: dois bots não falam com
+    // o mesmo cliente. Falha aqui devolve `false` e o L1 segue normalmente.
     if (!optOutKeyword && messageType === 'text' && typeof content === 'string' && content.trim()) {
-      await triggerChatbotL1IfNeeded(supabase, {
+      const paramsDoBot = {
         connectionId: connection.id,
         contactId: tx.contact_id,
         inboundMessageId: tx.message_id,
         content,
         assignedTo: tx.assigned_to ?? null,
-      }, supabaseUrl);
+      };
+      const fluxoRespondeu = await triggerChatbotEngineIfNeeded(supabase, paramsDoBot, {
+        sendText: (envio) => enviarRespostaDoBot(supabase, envio),
+        transfer: (pedido) => transferirParaHumanoSeObrigatorio(supabase, pedido),
+      });
+      if (!fluxoRespondeu) {
+        await triggerChatbotL1IfNeeded(supabase, paramsDoBot, supabaseUrl);
+      }
     }
   }
   return INBOUND_OK;
