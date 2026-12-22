@@ -159,7 +159,10 @@ describe('T92 — CAPACIDADES/CONTRATO revisados contra o código', () => {
     expect(texto, 'referência obsoleta ao host SIP no front').not.toMatch(/useSipClient\.ts:15-17/);
 
     expect(ler(EDGE_SIP), 'a Edge de provisionamento lê SIP_SERVER').toContain('SIP_SERVER');
-    expect(ler(EDGE_SIP), 'os defaults do provedor moram na Edge').toContain('bitrixphone');
+    // Onda 0-T do PLANO_REMOCAO_BITRIX24: a central do Bitrix saiu do repositório.
+    // A linha vem só do ambiente, e nem a Edge nem o front podem voltar a trazer o host fixo.
+    expect(ler(EDGE_SIP), 'a Edge não pode voltar a apontar para a central do Bitrix').not.toContain('bitrixphone');
+    expect(ler(EDGE_SIP), 'sem SIP_SERVER/SIP_USER a Edge responde 503 estável').toContain('SIP_NOT_CONFIGURED');
     expect(
       ler(FRONT_SIP),
       'o front não pode voltar a embutir o host do provedor',
