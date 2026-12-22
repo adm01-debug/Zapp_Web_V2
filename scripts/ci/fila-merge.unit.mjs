@@ -241,6 +241,7 @@ test('erroTransitorio NAO retenta erro permanente nem numero solto', () => {
   assert.equal(erroTransitorio('5040 commits atras'), false);
   assert.equal(erroTransitorio(''), false);
   assert.equal(erroTransitorio(undefined), false);
+});
 
 test('a consulta de TODA PR aberta nao pede statusCheckRollup (era o campo que estourava)', () => {
   assert.equal(CAMPOS_LEVES.includes('statusCheckRollup'), false);
@@ -292,5 +293,4 @@ test('rollupDeCada entrega o rollup certo: decidir continua separando verde de v
   assert.equal(decisao.acao, 'atualizar');
   assert.equal(decisao.pr, 8);
   assert.deepEqual(decisao.bloqueadas, [7]);
-
 });
