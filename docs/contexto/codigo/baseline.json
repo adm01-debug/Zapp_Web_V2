@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ee14dea66e18ba95d7eff42977040d57a6405343",
+  "commit": "7287ac6d78665577c459b27b34d4d1d9cadbb7ce",
   "branch": "main",
-  "data_commit": "2026-12-21T14:05:17-03:00",
+  "data_commit": "2026-12-21T23:30:28Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7287ac6d",
+    "data": "2026-12-21",
+    "assunto": "fix(integracoes): sinal de fechamento nao declara id do Zapp como contato do Singu (#4333)"
+   },
+   {
+    "sha": "fb820810",
+    "data": "2026-12-21",
+    "assunto": "feat(integracao): pedido formalizado do Champions vira conversao e receita no Talk X (#4312)"
+   },
    {
     "sha": "ee14dea6",
     "data": "2026-12-21",
@@ -121,19 +131,9 @@
     "sha": "bc02b3d5",
     "data": "2026-12-20",
     "assunto": "docs(banco): inventaria as 38 tabelas que o catálogo novo traz (#4292)"
-   },
-   {
-    "sha": "f80a6468",
-    "data": "2026-12-20",
-    "assunto": "fix(tipos): tira o tipo do rpc dos quatro mocks que estouram o TS2589 (#4291)"
-   },
-   {
-    "sha": "66b72600",
-    "data": "2026-12-20",
-    "assunto": "fix(tipos): tira o ReturnType do rpc do mock da caixa Gmail (#4290)"
    }
   ],
-  "arquivos_mudados_7d": 1000,
+  "arquivos_mudados_7d": 1003,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 284
+    "mudancas": 285
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -286,15 +286,15 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/pendencias/ca-digo-morto-de-ui-c16.md",
     "mudancas": 5
    },
    {
     "arquivo": "docs/pendencias/e2e-telefonia-no-ci-t86.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct086.md",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15570,
-  "arquivos_codigo": 5711,
-  "linhas_codigo": 1050881,
+  "arquivos_total": 15573,
+  "arquivos_codigo": 5712,
+  "linhas_codigo": 1051266,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -325,10 +325,10 @@
   "componentes": 996,
   "hooks": 620,
   "edge_functions": 103,
-  "tabelas": 277,
-  "migrations": 1298,
+  "tabelas": 278,
+  "migrations": 1300,
   "cron_jobs": 56,
-  "testes": 3149,
+  "testes": 3150,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4038
@@ -843,8 +843,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 509,
-   "linhas": 152857
+   "arquivos": 510,
+   "linhas": 153242
   },
   "tailwind.config.ts": {
    "arquivos": 1,

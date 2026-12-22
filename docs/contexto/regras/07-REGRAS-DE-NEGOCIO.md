@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee14dea66e` · branch `main` · 2026-12-21 21:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7287ac6d78` · branch `main` · 2026-12-22 00:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -729,7 +729,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `role_permissions` | `created_at` | obrigatório |
 | `role_permissions` | `permission_id` | obrigatório |
 | `role_permissions` | `role` | obrigatório |
-| … +1853 linhas — lista completa em `context.json` | | |
+| … +1860 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -908,6 +908,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | evento_inbox_colaborador | AFTER INSERT | `evento_inbox` | `evento_inbox_efeito_colaborador` |  |
 | trg_zapp_publica_sinalizou_fechamento | BEFORE UPDATE | `contacts` | `zapp_publicar_sinalizou_fechamento` | `new.conversation_status = 'resolved' and old.conversation_status is distinct from 'resolved'` |
 | trg_zapp_limpa_sinal_ao_reabrir | BEFORE UPDATE | `contacts` | `zapp_limpar_sinal_ao_reabrir` | `old.conversation_status = 'resolved' and new.conversation_status is distinct from 'resolved'` |
+| evento_inbox_pedido_formalizado | AFTER INSERT | `evento_inbox` | `evento_inbox_efeito_pedido_formalizado` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
 | tarefas_conferir_checklist | BEFORE UPDATE | `tarefas` | `tarefas_conferir_checklist` |  |
@@ -1227,7 +1228,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transfer_team_conversation_department` | not_authorized | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `transfer_team_conversation_department` | conversation_not_found | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `transfer_team_conversation_department` | not_a_department_conversation | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| … +875 linhas — lista completa em `context.json` | | |
+| … +876 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1327,6 +1328,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefa_robo_passos` | `status` | `desfeito`, `erro`, `ok`, `pulado`, `sem_destino` |  |
 | `outbox_entregas` | `status` | `entregue`, `enviando`, `erro`, `morto`, `pendente` | `pendente` |
 | `pode_fechar_sinais` | `status` | `falhou`, `publicado`, `sem_destino` |  |
+| `talkx_compra_evento` | `status` | `acima_do_teto`, `atribuida`, `duplicada`, `falhou`, `sem_contato`, `sem_envio_na_janela`, `sem_valor` |  |
 | `_zapp_mig133_log` | `status` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código

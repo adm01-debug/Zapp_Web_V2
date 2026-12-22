@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ee14dea66e18ba95d7eff42977040d57a6405343",
+  "sha": "7287ac6d78665577c459b27b34d4d1d9cadbb7ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-21 21:48 UTC",
-  "files_total": 15434,
-  "code_files": 8891,
-  "code_lines": 1359301
+  "generated_at": "2026-12-22 00:49 UTC",
+  "files_total": 15437,
+  "code_files": 8894,
+  "code_lines": 1360198
  },
  "version": "1.3.2",
- "facts_hash": "3caff06c20ad5725",
+ "facts_hash": "19ae35639fb09239",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,9 +368,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3207,
+   ".sql": 3209,
    ".tsx": 2738,
-   ".ts": 2304,
+   ".ts": 2305,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -22785,6 +22785,112 @@
     "comment": "",
     "origin": "migration"
    },
+   "talkx_compra_evento": {
+    "columns": [
+     {
+      "name": "champions_pedido_id",
+      "type": "text primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+     },
+     {
+      "name": "singu_contato_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+     },
+     {
+      "name": "singu_empresa_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+     },
+     {
+      "name": "zapp_contact_id",
+      "type": "uuid references public.contacts(id) on delete set null",
+      "fk": "contacts.id on delete set null",
+      "generated": "",
+      "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+     },
+     {
+      "name": "recipient_id",
+      "type": "uuid references public.talkx_recipients(id) on delete set null",
+      "fk": "talkx_recipients.id on delete set null",
+      "generated": "",
+      "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+     },
+     {
+      "name": "campaign_id",
+      "type": "uuid references public.talkx_campaigns(id) on delete set null",
+      "fk": "talkx_campaigns.id on delete set null",
+      "generated": "",
+      "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+     },
+     {
+      "name": "valor",
+      "type": "numeric(12,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+     },
+     {
+      "name": "formalizado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+     },
+     {
+      "name": "status",
+      "type": "text not null check (status in ('atribuida','sem_contato','sem_valor','acima_do_teto','sem_envio_na_janela','duplicada','falhou'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+     },
+     {
+      "name": "conversion_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+     },
+     {
+      "name": "evento_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+     },
+     {
+      "name": "atualizado_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+    "comment": "X039/X041: trilha do efeito pedido.formalizado no Talk X. Uma linha por pedido do Champions, com o desfecho da atribuicao (atribuida, sem_contato, sem_valor, acima_do_teto, sem_envio_na_janela, duplicada, falhou) e a conversao gravada em talkx_conversions.",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -31559,6 +31665,15 @@
     "condition": "old.conversation_status = 'resolved' and new.conversation_status is distinct from 'resolved'",
     "each": "row",
     "src": "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql"
+   },
+   {
+    "name": "evento_inbox_pedido_formalizado",
+    "when": "AFTER INSERT",
+    "table": "evento_inbox",
+    "function": "evento_inbox_efeito_pedido_formalizado",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
    },
    {
     "name": "tarefas_antes_de_gravar",
@@ -43747,10 +43862,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
+    "src": "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_tipo text := 'cliente.sinalizou_fechamento'; v_chave text; begin if new.zapp_ultimo_sinal_em is not null then return new; end if; select m.external_id into v_chave from public.messages m where m.contact_id = new.id and m.external_id is not null and btrim(m.external_id) <> '' order by m.created_at desc limit 1; if v_chave is null then return new; end if; perform public.eventos_publicar( v_tipo, 'zapp', jsonb_build_object( 'gatilho', 'conversa_encerrada', 'recebido_em', now(), 'canal', 'whatsapp' ), jsonb_build_object( 'zapp_mensagem_id', v_chave, 'zapp_conversa_id', new.id::text, 'zapp_conexao_id', 'zapp', 'singu_contato_id', new.id::text ), 'sinal:' || new.id::text || ':' || clock_ …",
+    "body": "declare v_tipo text := 'cliente.sinalizou_fechamento'; v_chave text; begin if new.zapp_ultimo_sinal_em is not null then return new; end if; select m.external_id into v_chave from public.messages m where m.contact_id = new.id and m.external_id is not null and btrim(m.external_id) <> '' order by m.created_at desc limit 1; if v_chave is null then return new; end if; perform public.eventos_publicar( v_tipo, 'zapp', jsonb_build_object( 'gatilho', 'conversa_encerrada', 'recebido_em', now(), 'canal', 'whatsapp' ), jsonb_build_object( 'zapp_mensagem_id', v_chave, 'zapp_conversa_id', new.id::text, 'zapp_conexao_id', 'zapp' ), 'sinal:' || new.id::text || ':' || clock_timestamp()::text, 1 ); new.zapp_u …",
     "raises": [],
     "tables": [
      "messages",
@@ -43948,6 +44063,75 @@
     "tables": [
      "jsonb_array_elements",
      "tarefa_config"
+    ]
+   },
+   "talkx_contato_do_singu": {
+    "args": "p_singu_contato_id text, p_singu_empresa_id text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "with por_contato as ( select l.zapp_contact_id from public.crm_contact_links l where nullif(btrim(coalesce(p_singu_contato_id, '')), '') is not null and l.external_contact_id = btrim(p_singu_contato_id) order by l.verified_at desc nulls last, l.linked_at desc limit 1 ), por_empresa as ( select (array_agg(distinct l.zapp_contact_id))[1] as zapp_contact_id from public.crm_contact_links l where nullif(btrim(coalesce(p_singu_empresa_id, '')), '') is not null and l.external_company_id = btrim(p_singu_empresa_id) having count(distinct l.zapp_contact_id) = 1 ) select coalesce((select zapp_contact_id from por_contato), (select zapp_contact_id from por_empresa));",
+    "raises": [],
+    "tables": [
+     "crm_contact_links",
+     "por_contato",
+     "por_empresa"
+    ]
+   },
+   "talkx_registrar_venda_pedido": {
+    "args": "p_pedido_id text, p_contato_singu text, p_empresa_singu text, p_ocorrido_em timestamptz, p_valor numeric, p_fonte text, p_dados jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_pedido text := nullif(btrim(coalesce(p_pedido_id, '')), ''); v_ocorrido timestamptz := coalesce(p_ocorrido_em, now()); v_dados jsonb := coalesce(p_dados, '{}'::jsonb); v_window integer; v_teto numeric; v_valor numeric; v_contato uuid; v_envio_id uuid; v_envio_camp uuid; v_resultado jsonb; v_status text; v_motivo text; v_conv_id uuid; begin if v_pedido is null then return jsonb_build_object('status', 'sem_pedido'); end if; v_window := coalesce( (select nullif(value #>> '{}', '')::integer from public.talkx_settings where key = 'attribution_window_days'), 30); if v_window < 0 then v_window := 30; end if; v_teto := coalesce( (select (value #>> '{}')::numeric from public.talkx_settings …",
+    "raises": [],
+    "tables": [
+     "set",
+     "talkx_compra_evento",
+     "talkx_recipients",
+     "talkx_settings",
+     "v_envio_id"
+    ]
+   },
+   "eventos_aplicar_efeito_pedido_formalizado": {
+    "args": "p_tipo text, p_ids jsonb, p_dados jsonb",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_ids jsonb := coalesce(p_ids, '{}'::jsonb); v_dados jsonb := coalesce(p_dados, '{}'::jsonb); v_pedido text; v_valor numeric; begin if p_tipo <> 'pedido.formalizado' then return; end if; v_pedido := nullif(btrim(coalesce(v_ids ->> 'champions_pedido_id', v_dados ->> 'pedido_id', '')), ''); if v_pedido is null then return; end if; begin v_valor := nullif(btrim(coalesce(v_dados ->> 'valor_total', v_dados ->> 'valor', '')), '')::numeric; exception when others then v_valor := null; end; perform public.talkx_registrar_venda_pedido( v_pedido, v_ids ->> 'singu_contato_id', v_ids ->> 'singu_empresa_id', case when nullif(btrim(coalesce(v_dados ->> 'formalizado_em', '')), '') is null then null …",
+    "raises": [],
+    "tables": []
+   },
+   "evento_inbox_efeito_pedido_formalizado": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if new.tipo <> 'pedido.formalizado' then return new; end if; begin perform public.eventos_aplicar_efeito_pedido_formalizado( new.tipo, new.ids || jsonb_build_object('champions_pedido_id', coalesce(new.ids ->> 'champions_pedido_id', new.dados ->> 'champions_pedido_id')), new.dados || jsonb_build_object('evento_id', new.evento_id::text) ); exception when others then raise warning 'evento_inbox_efeito_pedido_formalizado: % falhou para %: %', new.tipo, new.evento_id, sqlerrm; end; return new; end;",
+    "raises": [],
+    "tables": []
+   },
+   "eventos_reaplicar_pedidos": {
+    "args": "p_limite integer default 500",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_evento record; v_total integer := 0; v_falhas integer := 0; begin if p_limite is null or p_limite <= 0 then raise exception 'talkx_replay_limite_invalido' using errcode = '22023'; end if; for v_evento in select e.evento_id, e.tipo, e.ids, e.dados from public.evento_inbox e where e.tipo = 'pedido.formalizado' and e.processado_em is null order by e.recebido_em limit p_limite loop begin perform public.eventos_aplicar_efeito_pedido_formalizado( v_evento.tipo, v_evento.ids || jsonb_build_object('champions_pedido_id', coalesce(v_evento.ids ->> 'champions_pedido_id', v_evento.dados ->> 'champions_pedido_id')), v_evento.dados || jsonb_build_object('evento_id', v_evento.evento_id::text) ); …",
+    "raises": [
+     "talkx_replay_limite_invalido"
+    ],
+    "tables": [
+     "evento_inbox"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -55210,6 +55394,22 @@
     "src": "supabase/migrations/20261219266000_indice_reaper_lease_ai_jobs.sql"
    },
    {
+    "name": "talkx_compra_evento_status_idx",
+    "table": "talkx_compra_evento",
+    "columns": "status, criado_em desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "name": "talkx_compra_evento_contato_idx",
+    "table": "talkx_compra_evento",
+    "columns": "zapp_contact_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -58456,7 +58656,9 @@
    "supabase/migrations/20261219266000_indice_reaper_lease_ai_jobs.sql",
    "supabase/migrations/20261219276000_inbox_unread_total_contexto_unico.sql",
    "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
+   "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
    "supabase/migrations/20261221130000_x040_religa_job_recompute_purchase_metrics.sql",
+   "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -58832,6 +59034,7 @@
    "evento_publicacao_falha": "enabled",
    "pode_fechar_sinais": "enabled",
    "queue_alert_dismissals": "enabled",
+   "talkx_compra_evento": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "zz_prova_sem_rls": "enabled",
@@ -77833,6 +78036,110 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "talkx_compra_evento",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "talkx_compra_evento",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, update",
+    "object": "talkx_compra_evento",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "talkx_contato_do_singu",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "talkx_contato_do_singu",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "talkx_registrar_venda_pedido",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "talkx_registrar_venda_pedido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_aplicar_efeito_pedido_formalizado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_aplicar_efeito_pedido_formalizado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_efeito_pedido_formalizado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evento_inbox_efeito_pedido_formalizado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reaplicar_pedidos",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reaplicar_pedidos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -84931,6 +85238,11 @@
     "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
    },
    {
+    "function": "eventos_reaplicar_pedidos",
+    "msg": "talkx_replay_limite_invalido",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
     "function": "eventos_publicar",
     "msg": "chave_negocio_obrigatoria: %",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -85599,6 +85911,7 @@
    "table:cliente_respondeu_outbox": "Fila duravel de cliente.respondeu v1: uma linha por (mensagem de cliente, sistema consumidor). ",
    "column:contacts.zapp_ultimo_sinal_em": "Ultima vez que o Zapp publicou cliente.sinalizou_fechamento para este contato (evita repetir evento em encerramento repetido). Escrito so pelo gatilho do barramento.",
    "column:evento_destinos.url": "Endereco da edge receptora. NULO = destino cadastrado mas sem receptor publicado ainda: o despachante pula e o evento fica na outbox (nada de entrega para lugar nenhum).",
+   "table:talkx_compra_evento": "X039/X041: trilha do efeito pedido.formalizado no Talk X. Uma linha por pedido do Champions, com o desfecho da atribuicao (atribuida, sem_contato, sem_valor, acima_do_teto, sem_envio_na_janela, duplicada, falhou) e a conversao gravada em talkx_conversions.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -94815,8 +95128,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 509,
-   "lines": 152857,
+   "files": 510,
+   "lines": 153242,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -95070,8 +95383,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1298,
-   "lines": 141415,
+   "files": 1300,
+   "lines": 141927,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -100259,7 +100572,8 @@
     "scripts/db-audit/export-targeted-ledger-evidence.mjs",
     "scripts/db-audit/psql-safe.mjs",
     "scripts/db-audit/register-migration.mjs",
-    "scripts/db-audit/telefonia-snapshot.mjs"
+    "scripts/db-audit/telefonia-snapshot.mjs",
+    "supabase/functions/_shared/__tests__/pedido-formalizado-talkx-db.test.ts"
    ],
    "PY": [
     "scripts/ai-context/cenarios.mjs"
@@ -100612,6 +100926,9 @@
    ],
    "TALKX_LINK_BASE_URL": [
     "supabase/functions/talkx-send/index.ts"
+   ],
+   "TALKX_PEDIDO_DB_DSN": [
+    "supabase/functions/_shared/__tests__/pedido-formalizado-talkx-db.test.ts"
    ],
    "TALKX_POSTGREST_JWT": [
     "scripts/db-audit/talkx-transition-postgrest.test.ts"
@@ -102886,6 +103203,7 @@
    "talkx_ai_requests",
    "talkx_alerts",
    "talkx_campaign_segments",
+   "talkx_compra_evento",
    "talkx_contact_attributes",
    "talkx_conversions",
    "talkx_ddd_regions",
@@ -136429,6 +136747,41 @@
     "table": "queue_alert_dismissals",
     "column": "(tabela)",
     "rule": "constraint queue_alert_dismissals_severity_check check (severity = any (array['warning'::text, 'critical'::text]))"
+   },
+   {
+    "table": "talkx_compra_evento",
+    "column": "champions_pedido_id",
+    "rule": "PK"
+   },
+   {
+    "table": "talkx_compra_evento",
+    "column": "zapp_contact_id",
+    "rule": "FK → contacts.id on delete set null"
+   },
+   {
+    "table": "talkx_compra_evento",
+    "column": "recipient_id",
+    "rule": "FK → talkx_recipients.id on delete set null"
+   },
+   {
+    "table": "talkx_compra_evento",
+    "column": "campaign_id",
+    "rule": "FK → talkx_campaigns.id on delete set null"
+   },
+   {
+    "table": "talkx_compra_evento",
+    "column": "status",
+    "rule": "obrigatório; CHECK status in ('atribuida','sem_contato','sem_valor','acima_do_teto','sem_envio_na_janela','duplicada','falhou')"
+   },
+   {
+    "table": "talkx_compra_evento",
+    "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "talkx_compra_evento",
+    "column": "atualizado_em",
+    "rule": "default now()"
    },
    {
     "table": "chave_mestra_registro",
@@ -275701,6 +276054,15 @@
     "src": "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql"
    },
    {
+    "name": "evento_inbox_pedido_formalizado",
+    "when": "AFTER INSERT",
+    "table": "evento_inbox",
+    "function": "evento_inbox_efeito_pedido_formalizado",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -287887,10 +288249,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
+    "src": "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_tipo text := 'cliente.sinalizou_fechamento'; v_chave text; begin if new.zapp_ultimo_sinal_em is not null then return new; end if; select m.external_id into v_chave from public.messages m where m.contact_id = new.id and m.external_id is not null and btrim(m.external_id) <> '' order by m.created_at desc limit 1; if v_chave is null then return new; end if; perform public.eventos_publicar( v_tipo, 'zapp', jsonb_build_object( 'gatilho', 'conversa_encerrada', 'recebido_em', now(), 'canal', 'whatsapp' ), jsonb_build_object( 'zapp_mensagem_id', v_chave, 'zapp_conversa_id', new.id::text, 'zapp_conexao_id', 'zapp', 'singu_contato_id', new.id::text ), 'sinal:' || new.id::text || ':' || clock_ …",
+    "body": "declare v_tipo text := 'cliente.sinalizou_fechamento'; v_chave text; begin if new.zapp_ultimo_sinal_em is not null then return new; end if; select m.external_id into v_chave from public.messages m where m.contact_id = new.id and m.external_id is not null and btrim(m.external_id) <> '' order by m.created_at desc limit 1; if v_chave is null then return new; end if; perform public.eventos_publicar( v_tipo, 'zapp', jsonb_build_object( 'gatilho', 'conversa_encerrada', 'recebido_em', now(), 'canal', 'whatsapp' ), jsonb_build_object( 'zapp_mensagem_id', v_chave, 'zapp_conversa_id', new.id::text, 'zapp_conexao_id', 'zapp' ), 'sinal:' || new.id::text || ':' || clock_timestamp()::text, 1 ); new.zapp_u …",
     "raises": [],
     "tables": [
      "messages",
@@ -288088,6 +288450,75 @@
     "tables": [
      "jsonb_array_elements",
      "tarefa_config"
+    ]
+   },
+   "talkx_contato_do_singu": {
+    "args": "p_singu_contato_id text, p_singu_empresa_id text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "with por_contato as ( select l.zapp_contact_id from public.crm_contact_links l where nullif(btrim(coalesce(p_singu_contato_id, '')), '') is not null and l.external_contact_id = btrim(p_singu_contato_id) order by l.verified_at desc nulls last, l.linked_at desc limit 1 ), por_empresa as ( select (array_agg(distinct l.zapp_contact_id))[1] as zapp_contact_id from public.crm_contact_links l where nullif(btrim(coalesce(p_singu_empresa_id, '')), '') is not null and l.external_company_id = btrim(p_singu_empresa_id) having count(distinct l.zapp_contact_id) = 1 ) select coalesce((select zapp_contact_id from por_contato), (select zapp_contact_id from por_empresa));",
+    "raises": [],
+    "tables": [
+     "crm_contact_links",
+     "por_contato",
+     "por_empresa"
+    ]
+   },
+   "talkx_registrar_venda_pedido": {
+    "args": "p_pedido_id text, p_contato_singu text, p_empresa_singu text, p_ocorrido_em timestamptz, p_valor numeric, p_fonte text, p_dados jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_pedido text := nullif(btrim(coalesce(p_pedido_id, '')), ''); v_ocorrido timestamptz := coalesce(p_ocorrido_em, now()); v_dados jsonb := coalesce(p_dados, '{}'::jsonb); v_window integer; v_teto numeric; v_valor numeric; v_contato uuid; v_envio_id uuid; v_envio_camp uuid; v_resultado jsonb; v_status text; v_motivo text; v_conv_id uuid; begin if v_pedido is null then return jsonb_build_object('status', 'sem_pedido'); end if; v_window := coalesce( (select nullif(value #>> '{}', '')::integer from public.talkx_settings where key = 'attribution_window_days'), 30); if v_window < 0 then v_window := 30; end if; v_teto := coalesce( (select (value #>> '{}')::numeric from public.talkx_settings …",
+    "raises": [],
+    "tables": [
+     "set",
+     "talkx_compra_evento",
+     "talkx_recipients",
+     "talkx_settings",
+     "v_envio_id"
+    ]
+   },
+   "eventos_aplicar_efeito_pedido_formalizado": {
+    "args": "p_tipo text, p_ids jsonb, p_dados jsonb",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_ids jsonb := coalesce(p_ids, '{}'::jsonb); v_dados jsonb := coalesce(p_dados, '{}'::jsonb); v_pedido text; v_valor numeric; begin if p_tipo <> 'pedido.formalizado' then return; end if; v_pedido := nullif(btrim(coalesce(v_ids ->> 'champions_pedido_id', v_dados ->> 'pedido_id', '')), ''); if v_pedido is null then return; end if; begin v_valor := nullif(btrim(coalesce(v_dados ->> 'valor_total', v_dados ->> 'valor', '')), '')::numeric; exception when others then v_valor := null; end; perform public.talkx_registrar_venda_pedido( v_pedido, v_ids ->> 'singu_contato_id', v_ids ->> 'singu_empresa_id', case when nullif(btrim(coalesce(v_dados ->> 'formalizado_em', '')), '') is null then null …",
+    "raises": [],
+    "tables": []
+   },
+   "evento_inbox_efeito_pedido_formalizado": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if new.tipo <> 'pedido.formalizado' then return new; end if; begin perform public.eventos_aplicar_efeito_pedido_formalizado( new.tipo, new.ids || jsonb_build_object('champions_pedido_id', coalesce(new.ids ->> 'champions_pedido_id', new.dados ->> 'champions_pedido_id')), new.dados || jsonb_build_object('evento_id', new.evento_id::text) ); exception when others then raise warning 'evento_inbox_efeito_pedido_formalizado: % falhou para %: %', new.tipo, new.evento_id, sqlerrm; end; return new; end;",
+    "raises": [],
+    "tables": []
+   },
+   "eventos_reaplicar_pedidos": {
+    "args": "p_limite integer default 500",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_evento record; v_total integer := 0; v_falhas integer := 0; begin if p_limite is null or p_limite <= 0 then raise exception 'talkx_replay_limite_invalido' using errcode = '22023'; end if; for v_evento in select e.evento_id, e.tipo, e.ids, e.dados from public.evento_inbox e where e.tipo = 'pedido.formalizado' and e.processado_em is null order by e.recebido_em limit p_limite loop begin perform public.eventos_aplicar_efeito_pedido_formalizado( v_evento.tipo, v_evento.ids || jsonb_build_object('champions_pedido_id', coalesce(v_evento.ids ->> 'champions_pedido_id', v_evento.dados ->> 'champions_pedido_id')), v_evento.dados || jsonb_build_object('evento_id', v_evento.evento_id::text) ); …",
+    "raises": [
+     "talkx_replay_limite_invalido"
+    ],
+    "tables": [
+     "evento_inbox"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -294528,6 +294959,11 @@
     "src": "supabase/migrations/20261219140000_cliente_respondeu_cadastra_destino.sql"
    },
    {
+    "function": "eventos_reaplicar_pedidos",
+    "msg": "talkx_replay_limite_invalido",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
     "function": "eventos_publicar",
     "msg": "chave_negocio_obrigatoria: %",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -296520,6 +296956,22 @@
      ],
      "default": "",
      "type": "text not null check (status in ('publicado', 'sem_destino', 'falhou'))"
+    },
+    {
+     "table": "talkx_compra_evento",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "acima_do_teto",
+      "atribuida",
+      "duplicada",
+      "falhou",
+      "sem_contato",
+      "sem_envio_na_janela",
+      "sem_valor"
+     ],
+     "default": "",
+     "type": "text not null check (status in ('atribuida','sem_contato','sem_valor','acima_do_teto','sem_envio_na_janela','duplicada','falhou'))"
     },
     {
      "table": "_zapp_mig133_log",
@@ -302573,6 +303025,13 @@
      "authenticated: created_by = (SELECT id FROM public.profiles WHERE user_id = auth.uid() LIMIT 1) AND public.is_admin_or_supervisor(auth.uid()"
     ]
    },
+   "talkx_compra_evento": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "talkx_contact_attributes": {
     "rls": "enabled",
     "SELECT": [
@@ -304006,6 +304465,7 @@
    "supabase/functions/_shared/__tests__/evolution-webhook-event-coverage.test.ts",
    "supabase/functions/_shared/__tests__/gmail-cursor-cas-db.test.ts",
    "supabase/functions/_shared/__tests__/gmail-history-cas-db.test.ts",
+   "supabase/functions/_shared/__tests__/pedido-formalizado-talkx-db.test.ts",
    "supabase/functions/_shared/__tests__/request-policy-city.test.ts",
    "supabase/functions/_shared/__tests__/talkx-reply-window.test.ts",
    "supabase/functions/_shared/__tests__/webhook-auth-gates.test.ts",
@@ -304701,6 +305161,7 @@
    "supabase/migrations/20261219236000_tarefas_config_admin.sql",
    "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql",
    "supabase/migrations/20261219256000_realinha_rls_external_admin.sql",
+   "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -304929,10 +305390,13 @@
    "entity_versions_snapshot",
    "evaluate_feature_flags",
    "evento_inbox_efeito_colaborador",
+   "evento_inbox_efeito_pedido_formalizado",
    "eventos_aplicar_efeito_colaborador",
+   "eventos_aplicar_efeito_pedido_formalizado",
    "eventos_finalizar",
    "eventos_publicar",
    "eventos_reaplicar_colaboradores",
+   "eventos_reaplicar_pedidos",
    "eventos_receber",
    "eventos_reenfileirar",
    "eventos_reenviar_janela",
@@ -305236,6 +305700,7 @@
    "talkx_compile_segment_rules",
    "talkx_connection_send_budget",
    "talkx_connection_send_budget_internal",
+   "talkx_contato_do_singu",
    "talkx_crm360_contact_count",
    "talkx_crm360_contact_eligible",
    "talkx_crm360_contact_ids",
@@ -305255,6 +305720,7 @@
    "talkx_recompute_purchase_metrics",
    "talkx_record_crm_link_batch_result",
    "talkx_refresh_local_attributes",
+   "talkx_registrar_venda_pedido",
    "talkx_resolve_audience",
    "talkx_resolve_speed_pace",
    "talkx_run_crm_link_batch",
@@ -324403,6 +324869,110 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "talkx_compra_evento",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "talkx_compra_evento",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, update",
+    "object": "talkx_compra_evento",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "talkx_contato_do_singu",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "talkx_contato_do_singu",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "talkx_registrar_venda_pedido",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "talkx_registrar_venda_pedido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_aplicar_efeito_pedido_formalizado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_aplicar_efeito_pedido_formalizado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_efeito_pedido_formalizado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evento_inbox_efeito_pedido_formalizado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reaplicar_pedidos",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reaplicar_pedidos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -327223,6 +327793,10 @@
    "queue_alert_dismissals": [
     "created_at"
    ],
+   "talkx_compra_evento": [
+    "atualizado_em",
+    "criado_em"
+   ],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -327457,6 +328031,11 @@
     "tarefa_config",
     "valor",
     "jsonb"
+   ],
+   [
+    "talkx_compra_evento",
+    "valor",
+    "numeric(12,2)"
    ]
   ]
  },
@@ -329238,7 +329817,7 @@
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "201/284 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
+   "201/285 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -461722,6 +462301,58 @@
     "valor desconhecido NUNCA vira "
    ]
   },
+  "supabase/functions/_shared/__tests__/pedido-formalizado-talkx-db.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/pedido-formalizado-talkx-db.test.ts",
+   "lines": 385,
+   "is_test": true,
+   "env": [
+    "PSQL_BIN",
+    "TALKX_PEDIDO_DB_DSN"
+   ],
+   "errors": [
+    "${msg} — esperado ${JSON.stringify(expected)}, obtido ${JSON.stringify(actual)}",
+    "psql falhou: ${erro}"
+   ],
+   "params": [
+    {
+     "name": "CONTATO",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    },
+    {
+     "name": "EMPRESA",
+     "value": "\"empresa-singu-1\""
+    },
+    {
+     "name": "CAMPANHA",
+     "value": "\"22222222-2222-4222-8222-222222222222\""
+    },
+    {
+     "name": "RECIPIENTE",
+     "value": "\"33333333-3333-4333-8333-333333333333\""
+    },
+    {
+     "name": "PEDIDO",
+     "value": "\"44444444-4444-4444-8444-444444444444\""
+    },
+    {
+     "name": "EVENTO",
+     "value": "\"55555555-5555-4555-8555-555555555555\""
+    }
+   ],
+   "rule_comments": [
+    "num Postgres descartavel, sobre um subconjunto minimo do schema (as tabelas do",
+    "Talk X/Crm no formato das migrations de origem, `evento_inbox` e a regra de",
+    "* Uma linha de resultado que deve ser jsonb. */",
+    "Reentrega do mesmo pedido (outro evento, mesma chave de negocio) nao duplica receita."
+   ],
+   "temporal": [
+    "await psql(`update public.talkx_recipients set sent_at = now() - interval '2 days';`);",
+    "await psql(`update public.talkx_recipients set sent_at = now() - interval '200 days';`);",
+    "values ('${RECIPIENTE}', '${CAMPANHA}', '${CONTATO}', now() - interval '5 days');",
+    "values ('77777777-7777-4777-8777-777777777777', '${CAMPANHA}', 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', now() - interval '3 days');"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/_shared/__tests__/pode-fechar.test.ts": {
    "path": "supabase/functions/_shared/__tests__/pode-fechar.test.ts",
    "lines": 193,
@@ -485430,9 +486061,18 @@
     "_minutes` dependem apenas"
    ]
   },
+  "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql": {
+   "path": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+   "lines": 432,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261221130000_x040_religa_job_recompute_purchase_metrics.sql": {
    "path": "supabase/migrations/20261221130000_x040_religa_job_recompute_purchase_metrics.sql",
    "lines": 31
+  },
+  "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql": {
+   "path": "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
+   "lines": 80
   },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -489542,10 +490182,31 @@
   }
  },
  "git": {
-  "sha": "ee14dea66e18ba95d7eff42977040d57a6405343",
+  "sha": "7287ac6d78665577c459b27b34d4d1d9cadbb7ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7287ac6d",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(integracoes): sinal de fechamento nao declara id do Zapp como contato do Singu (#4333)",
+    "files": [
+     "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql"
+    ]
+   },
+   {
+    "sha": "fb820810",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(integracao): pedido formalizado do Champions vira conversao e receita no Talk X (#4312)",
+    "files": [
+     "docs/integracoes/EVENTOS_INBOX.md",
+     "docs/pendencias/nega-cios-ganhos-do-bitrix24-a-contact-purchases-x039.md",
+     "supabase/functions/_shared/__tests__/pedido-formalizado-talkx-db.test.ts",
+     "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
+    ]
+   },
    {
     "sha": "ee14dea6",
     "date": "2026-12-21",
@@ -489955,26 +490616,6 @@
      "src/hooks/integrations/useTalkX.ts",
      "src/services/contactTrash.service.ts"
     ]
-   },
-   {
-    "sha": "b368f8d6",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): corrige o motivo do vermelho da Vercel e registra os dois projetos (#4286)",
-    "files": [
-     "docs/agentes/vercel-deploy.md"
-    ]
-   },
-   {
-    "sha": "3f82ece7",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "fix(departamentos): auditoria volta a gravar pelas RPCs do banco (#4285)",
-    "files": [
-     "src/components/team-chat/department-management/DepartmentAuditView.tsx",
-     "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
-     "src/hooks/team-chat/useDepartmentManagement.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -489995,12 +490636,28 @@
     2
    ],
    [
-    "src/hooks/team-chat/useDepartmentManagement.ts",
+    "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
     2
    ],
    [
-    "src/components/gmail/__tests__/GmailInboxView.paginacao.test.tsx",
-    2
+    "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
+    1
+   ],
+   [
+    "docs/integracoes/EVENTOS_INBOX.md",
+    1
+   ],
+   [
+    "docs/pendencias/nega-cios-ganhos-do-bitrix24-a-contact-purchases-x039.md",
+    1
+   ],
+   [
+    "supabase/functions/_shared/__tests__/pedido-formalizado-talkx-db.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+    1
    ],
    [
     "scripts/ci/db-guard-confiabilidade.unit.mjs",
@@ -490040,22 +490697,6 @@
    ],
    [
     "performance-budget.json",
-    1
-   ],
-   [
-    "public/favicon.ico",
-    1
-   ],
-   [
-    "src/components/diagnostics/DiagnosticsView.tsx",
-    1
-   ],
-   [
-    "src/components/diagnostics/ReconnectionLogPanel.tsx",
-    1
-   ],
-   [
-    "src/components/diagnostics/__tests__/ReconnectionLogPanel.test.tsx",
     1
    ]
   ]

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3149,
+ "total": 3150,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2841
+  "unit": 2842
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2373
+   "arquivos": 2374
   },
   {
    "padrao": "outro",
@@ -25863,6 +25863,13 @@
     "supabase/functions/_shared/multiplix-eligibility.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/pedido-formalizado-talkx-db.test.ts",
+   "tipo": "unit",
+   "linhas": 385,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/pode-fechar.test.ts",

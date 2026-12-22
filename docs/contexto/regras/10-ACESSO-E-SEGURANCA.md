@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee14dea66e` · branch `main` · 2026-12-21 21:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7287ac6d78` · branch `main` · 2026-12-22 00:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -230,6 +230,7 @@
 | `talkx_campaign_events` | enabled | authenticated: EXISTS (SELECT 1 FROM public.talkx_campaigns tc WHERE tc.id = talkx_campaign_events.campaign_id AND (tc.created_by = (SELECT  | authenticated: event_type IN ('note', 'checklist', 'segments_reviewed') AND ( EXISTS (SELECT 1 FROM public.talkx_campaigns tc WHERE tc.id =  | — | — |
 | `talkx_campaign_segments` | enabled | public: public.is_admin_or_supervisor(auth.uid())<br>public: exists ( select 1 from public.talkx_campaigns c where c.id = campaign_id and c.created_by = (select p.id from public.profiles p wher | public: public.is_admin_or_supervisor(auth.uid()) and exists ( select 1 from public.talkx_campaigns c where c.id = campaign_id and c.created | public: exists ( select 1 from public.talkx_campaigns c where c.id = campaign_id and c.created_by = (select p.id from public.profiles p wher | public: exists ( select 1 from public.talkx_campaigns c where c.id = campaign_id and c.created_by = (select p.id from public.profiles p wher |
 | `talkx_campaigns` | enabled | authenticated: created_by = (SELECT id FROM public.profiles WHERE user_id = auth.uid() LIMIT 1)<br>authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: created_by = (SELECT id FROM public.profiles WHERE user_id = auth.uid() LIMIT 1) AND public.is_admin_or_supervisor(auth.uid() | authenticated: created_by = (SELECT id FROM public.profiles WHERE user_id = auth.uid() LIMIT 1) AND public.is_admin_or_supervisor(auth.uid() | authenticated: created_by = (SELECT id FROM public.profiles WHERE user_id = auth.uid() LIMIT 1) AND public.is_admin_or_supervisor(auth.uid() |
+| `talkx_compra_evento` | enabled | — | — | — | — |
 | `talkx_contact_attributes` | enabled | authenticated: public.can_manage_contacts(auth.uid()) OR public.is_contact_visible_to_user(contact_id, auth.uid()) | — | — | — |
 | `talkx_conversions` | enabled | authenticated: campaign_id IN ( SELECT tc.id FROM public.talkx_campaigns tc WHERE tc.created_by = (SELECT p.id FROM public.profiles p WHERE  | — | — | — |
 | `talkx_crm_link_issues` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'supervisor'::public.app_role) | — | — | — |
@@ -303,7 +304,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 1341 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 1343 arquivo(s)
 
 - `analise-prs/resgate-261118-lote2/scripts/db-audit/validate-post-apply.mjs`
 - `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193300_copilot_tick_trigger.sql`
@@ -455,7 +456,7 @@
 - `docs/contexto/supabase/migrations/20260319210228_f33bb285-7797-4bfe-93c6-94f4096b83a6.sql`
 - `docs/contexto/supabase/migrations/20260320133103_90061855-3227-445f-a47a-a15c38ac5cf2.sql`
 - `docs/contexto/supabase/migrations/20260401002519_b7df7d1f-2caf-48c2-a23b-62df9f4fc772.sql`
-- … +1191 (lista completa em `context.json`)
+- … +1193 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -586,10 +587,13 @@
 - `entity_versions_snapshot`
 - `evaluate_feature_flags`
 - `evento_inbox_efeito_colaborador`
+- `evento_inbox_efeito_pedido_formalizado`
 - `eventos_aplicar_efeito_colaborador`
+- `eventos_aplicar_efeito_pedido_formalizado`
 - `eventos_finalizar`
 - `eventos_publicar`
 - `eventos_reaplicar_colaboradores`
+- `eventos_reaplicar_pedidos`
 - `eventos_receber`
 - `eventos_reenfileirar`
 - `eventos_reenviar_janela`
@@ -893,6 +897,7 @@
 - `talkx_compile_segment_rules`
 - `talkx_connection_send_budget`
 - `talkx_connection_send_budget_internal`
+- `talkx_contato_do_singu`
 - `talkx_crm360_contact_count`
 - `talkx_crm360_contact_eligible`
 - `talkx_crm360_contact_ids`
@@ -912,6 +917,7 @@
 - `talkx_recompute_purchase_metrics`
 - `talkx_record_crm_link_batch_result`
 - `talkx_refresh_local_attributes`
+- `talkx_registrar_venda_pedido`
 - `talkx_resolve_audience`
 - `talkx_resolve_speed_pace`
 - `talkx_run_crm_link_batch`
@@ -1122,8 +1128,9 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated, service_role | select, insert, update, delete | `contact_notes`, `contact_protection_policy` |
 | grant | postgres | execute | `set_conversation_status`, `set_conversation_status`, `set_conversation_status`, `set_conversation_status`, `set_conversation_status`, `set_conversation_status` |
 | grant | service_role | all | `audio_meme_favorites`, `link_preview_cache`, `link_preview_cache_metrics`, `audio_meme_favorites`, `link_preview_cache`, `link_preview_cache_metrics`, `talkx_links`, `talkx_link_clicks`, `talkx_conversions`, `talkx_settings`, `multiplix_delivery_items`, `ai_budget_reservations`, `ai_jobs`, `talkx_test_send_claims`, `talkx_optout_keywords` … +40 |
-| grant | service_role | execute | `mark_outbound_post_started`, `claim_outbound_message`, `run_copilot_retention`, `cleanup_link_preview_cache`, `get_identity_matrix`, `set_conversation_status`, `purge_talkx_expired_data`, `retry_talkx_recipient`, `get_team_profiles`, `cleanup_link_preview_cache`, `encrypt_gmail_token`, `decrypt_gmail_token`, `get_gmail_tokens`, `store_gmail_tokens`, `get_identity_matrix` … +353 |
-| grant | service_role | select | `gmail_accounts_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `profiles_public`, `gmail_accounts_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `profiles_public`, `searchbox_budget_alert_cron`, `sla_alert_events`, `slo_inbound_latency_daily`, `ops_alert_thresholds`, `evento_fila_saude`, `pode_fechar_sinais_pendentes`, `vw_chaves_sem_dono` … +1 |
+| grant | service_role | execute | `mark_outbound_post_started`, `claim_outbound_message`, `run_copilot_retention`, `cleanup_link_preview_cache`, `get_identity_matrix`, `set_conversation_status`, `purge_talkx_expired_data`, `retry_talkx_recipient`, `get_team_profiles`, `cleanup_link_preview_cache`, `encrypt_gmail_token`, `decrypt_gmail_token`, `get_gmail_tokens`, `store_gmail_tokens`, `get_identity_matrix` … +358 |
+| grant | service_role | insert, update | `talkx_compra_evento` |
+| grant | service_role | select | `gmail_accounts_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `profiles_public`, `gmail_accounts_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `profiles_public`, `searchbox_budget_alert_cron`, `sla_alert_events`, `slo_inbound_latency_daily`, `ops_alert_thresholds`, `evento_fila_saude`, `pode_fechar_sinais_pendentes`, `talkx_compra_evento` … +2 |
 | grant | service_role | select, insert | `contact_deletion_audit`, `audit_logs`, `contact_block_audit` |
 | grant | service_role | select, insert, update | `multiplix_events`, `searchbox_budget_alert_emails`, `talkx_segment_library_history`, `talkx_contact_attributes`, `public` |
 | grant | service_role | select, insert, update, delete | `webhook_failures`, `talkx_template_variants`, `talkx_template_versions`, `talkx_campaign_segments`, `talkx_segment_versions`, `sla_alert_preferences`, `instance_pauses`, `qr_attempts`, `webhook_failures`, `scheduled_report_attempts`, `talkx_segment_count_history`, `password_reset_requests` |
@@ -1189,7 +1196,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | public | all | `e2e_fixture_message`, `cleanup_link_preview_cache`, `cleanup_link_preview_cache`, `search_my_calls`, `my_calls_kpi`, `upsert_my_call`, `set_call_agent_notes`, `persist_conversation_analysis`, `replace_ai_conversation_tags`, `enqueue_crm_sync_from_closure`, `persist_conversation_analysis`, `ai_usage_outbox`, `outbox_events`, `e2e_cleanup_conversation_closures`, `talkx_benchmarks` … +32 |
 | revoke | public, anon | all | `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `ai_usage_summary`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `transfer_conversation`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `talkx_resolve_audience`, `can_access_realtime_topic`, `reopen_conversation`, `set_voip_profile_credentials`, `agent_workload`, `transfer_conversation`, `search_insights` … +56 |
 | revoke | public, anon | execute | `save_talkx_segment_draft`, `publish_talkx_segment`, `discard_talkx_segment_draft`, `archive_talkx_segment`, `restore_talkx_segment` |
-| revoke | public, anon, authenticated | all | `log_search_event`, `talkx_suppress_contact`, `talkx_suppress_contact`, `ai_rate_limit_hit`, `ai_rate_limit_purge`, `ai_budget_reservations`, `ai_budget_reserve`, `ai_budget_settle`, `ai_budget_release`, `ai_budget_reconcile`, `ai_jobs`, `get_ai_jobs_cron_secret`, `enqueue_ai_job`, `claim_ai_jobs`, `heartbeat_ai_job` … +142 |
+| revoke | public, anon, authenticated | all | `log_search_event`, `talkx_suppress_contact`, `talkx_suppress_contact`, `ai_rate_limit_hit`, `ai_rate_limit_purge`, `ai_budget_reservations`, `ai_budget_reserve`, `ai_budget_settle`, `ai_budget_release`, `ai_budget_reconcile`, `ai_jobs`, `get_ai_jobs_cron_secret`, `enqueue_ai_job`, `claim_ai_jobs`, `heartbeat_ai_job` … +148 |
 | revoke | public, anon, authenticated | execute | `talkx_segment_versions_trim`, `talkx_segment_block_in_use`, `whisper_messages_valida_audio_path`, `whisper_messages_valida_audio_path` |
 | revoke | public, anon, authenticated, service_role | all | `set_default_whatsapp_connection`, `voip_profile_credentials` |
 | revoke | public, anon, service_role | all | `ai_sentiment_summary`, `app_bootstrap`, `admin_list_cron_jobs` |
@@ -1499,6 +1506,7 @@ Middleware matcher (Next.js): nenhum
 | `evento_publicacao_falha` | `criado_em` |
 | `pode_fechar_sinais` | `criado_em` |
 | `queue_alert_dismissals` | `created_at` |
+| `talkx_compra_evento` | `atualizado_em`, `criado_em` |
 | `chave_mestra_registro` | `criado_em` |
 | `chave_mestra_alvo` | `criado_em` |
 | `_rb_message_reactions_one_per_agent_20261107121000` | `created_at` |
@@ -1560,3 +1568,4 @@ Middleware matcher (Next.js): nenhum
 | `scheduled_report_attempts` | `total` | `integer` |
 | `ai_usage_incidents` | `valor` | `numeric` |
 | `tarefa_config` | `valor` | `jsonb` |
+| `talkx_compra_evento` | `valor` | `numeric(12,2)` |

@@ -104,6 +104,7 @@
   "supabase/functions/_shared/__tests__/messaging-errors.test.ts",
   "supabase/functions/_shared/__tests__/messaging-evolution-go.test.ts",
   "supabase/functions/_shared/__tests__/multiplix-eligibility.test.ts",
+  "supabase/functions/_shared/__tests__/pedido-formalizado-talkx-db.test.ts",
   "supabase/functions/_shared/__tests__/pode-fechar.test.ts",
   "supabase/functions/_shared/__tests__/postgrest-filters.test.ts",
   "supabase/functions/_shared/__tests__/qr-attempts.test.ts",
