@@ -830,7 +830,7 @@
    "nome": "ai-transcribe-audio",
    "entrada": "supabase/functions/ai-transcribe-audio/index.ts",
    "arquivos": 2,
-   "linhas": 1178,
+   "linhas": 1201,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
