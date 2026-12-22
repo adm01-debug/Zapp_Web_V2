@@ -301,6 +301,11 @@ case "${1:-}" in
     fi
     while IFS= read -r role; do
       [[ -z "$role" ]] && continue
+      # anon/authenticated/service_role sao de FIXTURE: vivem no catalogo do
+      # cluster e qualquer contrato pode estar usando. Dropa-las aqui mata o
+      # CREATE ROLE do proximo teste ("role anon does not exist"), porque o
+      # psql das suites node roda fora do shim. Só o `rm` do dono as remove.
+      [[ "$role" == anon || "$role" == authenticated || "$role" == service_role ]] && continue
       [[ "$role" == pg_* ]] && continue  # nunca dropar roles built-in do PostgreSQL (pg_read_all_settings, pg_create_subscription, etc.)
       [[ "$role" == "postgres" ]] && continue  # superusuário padrão não pode ser dropado
       _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\";" > /dev/null 2>&1 || true

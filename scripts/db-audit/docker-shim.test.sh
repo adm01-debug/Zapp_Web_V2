@@ -65,8 +65,15 @@ if printf '%s' "$query" | grep -qi "DROP ROLE"; then
   printf '%s\n' "$query" >> "$TMPDIR_TEST_LOG/psql.log"
 fi
 if printf '%s' "$query" | grep -qi "rolname"; then
+  # FIXTURES_ATUAIS simula um contrato que criou anon/authenticated/
+  # service_role depois do snapshot (o caso real do cluster compartilhado).
   printf 'postgres\n'
   printf 'supabase_admin\n'
+  if [[ -n "${FIXTURES_ATUAIS:-}" ]]; then
+    printf 'anon\n'
+    printf 'authenticated\n'
+    printf 'service_role\n'
+  fi
 fi
 exit 0
 ENDPSQL
@@ -152,6 +159,22 @@ grep -q "rm -f real_skip_container" "$TMPDIR_TEST/docker.log" \
 grep -q 'DROP ROLE IF EXISTS "anon"' "$TMPDIR_TEST/psql.log" \
   && ok "rm -f de container existente: limpa as roles (o container sai do cluster)" \
   || fail "rm -f de container existente: nao limpou as roles"
+
+# ?? 5c. fixtures criadas POR OUTRO CONTRATO sobrevivem ao rm ??????????????????
+# anon/authenticated/service_role estao no cluster, nao no banco do container, e
+# as suites node chamam psql direto (fora do shim). Se o rm de um contrato as
+# dropasse, o CREATE ROLE do proximo morreria com `role "anon" does not exist`
+# -- foi a falha do DB Guard nas PRs #4473/#4474 (runs 51158309900 e 51169663469).
+# O rm do dono (caso 5b) continua removendo as fixtures que ele mesmo criou.
+>"$TMPDIR_TEST/psql.log"
+FIXTURES_ATUAIS=1 "$SHIM" rm -f outros_contratos_container 2>/dev/null || true
+for role in anon authenticated service_role; do
+  if grep -q "DROP ROLE IF EXISTS \"$role\"" "$TMPDIR_TEST/psql.log"; then
+    fail "rm com fixtures de outro contrato: dropou $role"
+  else
+    ok "rm com fixtures de outro contrato: preserva $role"
+  fi
+done
 
 # `docker rm` sem -f num container rodando nao remove nada: as roles ficam.
 >"$TMPDIR_TEST/psql.log"
