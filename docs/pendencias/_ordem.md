@@ -172,7 +172,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 153. [E13](<settings-guard-e13.md>) — Settings guard · **P1** · ✅ ENTREGUE · depende: E36
 154. [L-02](<mensagens-interativas-bota-es-listas-l02.md>) — Mensagens interativas (botões/listas) · **P1** · ✅ ENTREGUE
 155. [L-12](<pesquisa-csat-ao-cliente-l12.md>) — Pesquisa CSAT ao cliente · **P1** · ✅ ENTREGUE
-156. [X039](<nega-cios-ganhos-do-bitrix24-a-contact-purchases-x039.md>) — Negócios ganhos do Bitrix24 → contact_purchases · **P1** · BLOQUEADO
+156. [X039](<nega-cios-ganhos-do-bitrix24-a-contact-purchases-x039.md>) — Negócios ganhos do Bitrix24 → contact_purchases · **P1** · CANCELADO (Bitrix24 removido — Onda 1, 21/12/2026)
 157. [X198](<aceite-visual-17-17-com-o-dono-x198.md>) — Aceite visual 17/17 com o dono · **P1** · BLOQUEADO
 158. [X199](<1a-campanha-para-clientes-7-dias-x199.md>) — 1ª campanha para clientes + 7 dias · **P1** · BLOQUEADO · depende: X035, X198
 159. [F97](<gate-c-rpcs-antigas-do-singu-com-anon-f97.md>) — GATE C (RPCs antigas do Singu com anon) · **P1** · BLOQUEADO
@@ -498,7 +498,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 476. [L-14](<ma-tricas-de-satisfaa-a-o-l14.md>) — Métricas de satisfação · **P2** · PARCIAL · depende: L-12
 477. [L-19](<relata-rios-agendados-por-e-mail-l19.md>) — Relatórios agendados por e-mail · **P2** · PARCIAL
 478. [L-24](<campos-customiza-veis-de-contato-l24.md>) — Campos customizáveis de contato · **P2** · IMPLEMENTADO (01/12/2026)
-479. [L-25](<integraa-a-o-bitrix24-configuraa-a-o-pela-tela-l25.md>) — Integração Bitrix24 (configuração pela tela) · **P2** · IMPLEMENTADO (01/12/2026)
+479. [L-25](<integraa-a-o-bitrix24-configuraa-a-o-pela-tela-l25.md>) — Integração Bitrix24 (configuração pela tela) · **P2** · CANCELADO (Bitrix24 removido na Onda 1, 21/12/2026; havia sido implementado em 01/12/2026)
 480. [L-26](<links-de-pagamento-l26.md>) — Links de pagamento · **P2** · OBSOLETO (card, 10/12/2026)
 481. [L-34](<canais-instagram-telegram-messenger-webchat-l34.md>) — Canais Instagram/Telegram/Messenger/Webchat · **P2** · PARCIAL
 482. [L-37](<lgpd-a-portabilidade-e-eliminaa-a-o-l37.md>) — LGPD — portabilidade e eliminação · **P2** · PARCIAL
@@ -566,7 +566,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 544. [057](<scanner-de-arquivos-virustotal-057.md>) — Scanner de arquivos (VirusTotal) · **P2** · BLOQUEADO
 545. [AG-08](<rotacionar-bearer-lovable-command-allowlist-e-fa-ag08.md>) — Rotacionar Bearer Lovable; command_allowlist e fail_closed dos hooks secundários · **P2** · BLOQUEADO
 546. [L-35](<api-pa-blica-l35.md>) — API pública · **P2** · BLOQUEADO
-547. [L-43](<gravaa-a-o-e-reconciliaa-a-o-de-chamadas-l43.md>) — Gravação e reconciliação de chamadas · **P2** · BLOQUEADO
+547. [L-43](<gravaa-a-o-e-reconciliaa-a-o-de-chamadas-l43.md>) — Gravação e reconciliação de chamadas · **P2** · CANCELADO (Bitrix24 removido na Onda 1, 21/12/2026)
 548. [C-20](<sincronizaa-a-o-com-crm-outbox-a-singu-c20.md>) — Sincronização com CRM (outbox → Singu) · **P2** · BLOQUEADO
 549. [SEC-GMAIL](<oidc-gmail-bloqueante-secgmail.md>) — OIDC Gmail bloqueante · **P2** · CONCLUIDO
 550. [X055](<prancha-talkxkit-e-matriz-telaa-estado-x055.md>) — Prancha TalkXKit e matriz tela×estado · **P3** · ✅ ENTREGUE
