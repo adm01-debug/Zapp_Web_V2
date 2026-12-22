@@ -104,8 +104,11 @@ export function registrarDesfechoDaSugestao(entrada: AiSuggestionOutcomeInput): 
       log.warn('IA-060: evento de utilidade fora da forma esperada; nada foi registrado', entrada.event);
       return;
     }
-    // Mocks de teste e cliente sem tabela tipada não têm `from`.
-    const cliente = supabase as unknown as { from?: (tabela: string) => { insert: (v: unknown) => Promise<unknown> } };
+    // Mocks de teste e cliente sem tabela tipada não têm `from`. `ai_suggestion_outcomes`
+    // entra em `types.ts` pelo bot de types-sync depois do apply, por isso o cast aqui.
+    const cliente = supabase as unknown as {
+      from?: (tabela: string) => { insert?: (v: unknown) => Promise<unknown> | undefined };
+    };
     if (typeof cliente.from !== 'function') return;
 
     void cliente
