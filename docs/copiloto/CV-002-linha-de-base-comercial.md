@@ -22,9 +22,9 @@
 
 **Referência para D2 (CV-008):** linha de base = p95 1.236 min. Meta RADAR = p95 <= 60 min em 90 dias.
 
-## 2. Dados de conversão (CRM/Bitrix)
+## 2. Dados de conversão (CRM)
 
-Indisponível nesta fase: o CRM Bitrix24 é externo ao banco do Zapp Web V2. A taxa de conversão lead -> proposta -> fechamento precisa ser coletada manualmente do Bitrix24.
+Indisponível nesta fase. O Bitrix24 **saiu** de escopo (Onda 1 da remoção, 2026-12-21) e o CRM 360 interno (Singu, leitura por `crm-integration`) não expõe taxa de conversão lead -> proposta -> fechamento. Enquanto isso, medir por proxy em `copilot_sessions` (CV-004).
 
 **Impacto na D1:** sem dado de conversão, o ROI projetado do RADAR é estimativa. D1 fica aberta até dados reais de `ai_model_prices`.
 

@@ -18,7 +18,7 @@
 | `is_admin_or_supervisor(auth.uid())` é o helper de papel (não `has_role`) | escopo `all` decidido dentro das RPCs; UI só mostra o seletor com o papel |
 | 20 de 22 linhas estão presas em `ringing` | o motor novo **sempre** fecha a linha (`ended|missed|failed|cancelled`) no mesmo `id`; a reconciliação das 20 antigas é etapa própria (T1) |
 | Existe `whatsapp_connections` `[E2E]` com `status='connected'` | capacidade WhatsApp ignora conexões cujo `name` começa com `[E2E]`; a linha real é `is_default=true` |
-| Sem bucket de gravação e sem `BITRIX_WEBHOOK_URL` | **D3 decidido em 29/09: reconciliar com o Bitrix24 (`voximplant.statistic.get`)** — a Fase 7 fica ativa (T72–T73); nenhum botão de gravação aparece enquanto a integração não existir; `recording_url` nunca é renderizado cru |
+| Sem bucket de gravação e sem `BITRIX_WEBHOOK_URL` | ~~**D3 decidido em 29/09: reconciliar com o Bitrix24 (`voximplant.statistic.get`)**~~ — **DESCONTINUADO em 2026-12-21** (Onda 1 da remoção do Bitrix24). Texto original: — a Fase 7 fica ativa (T72–T73); nenhum botão de gravação aparece enquanto a integração não existir; `recording_url` nunca é renderizado cru |
 | Sem endpoint de recusa no Evolution GO comprovado | D7 = (b) "Ignorar" (`declined` local) até prova em contrário |
 | Zero cor hardcoded, zero token novo, componentes compartilhados só por prop com default | idem plano anterior (regras 0.2 §8–9) |
 | DDL: arquivo → PR → merge → apply por `db_query` + ledger no mesmo turno; versão por `reserve_migration_version('telefonia-final','T##')` | as 2 migrations deste plano (T18, T29) seguem isso; nunca de branch aberta |
@@ -40,7 +40,7 @@
 - [x] **T01** — Ledger: adicionar ao topo de `TELEFONIA_STATUS.md` uma nota de 3 linhas apontando para este arquivo; corrigir "PR-A = #875" para "#875 fechada; conteúdo via #930 + #945" (T9). **Aceite:** nota commitada; nenhuma outra linha do ledger antigo alterada.
   **Feito:** nota de 3 linhas no topo; a linha do CP2 virou `PR-A=**#875** — fechada sem merge; o conteúdo entrou na main por #930 + #945`. Conferido na API: #875 `CLOSED` (branch `hermes/telefonia-contrato-dados-26092615475e51`), #930 `MERGED` 26/09, #945 `MERGED` 27/09. `grep -n 875` no ledger = 1 ocorrência (só a linha do CP2); o item 28 cita apenas "PR-A" e ficou intacto.
 - [x] **T02** — Decisões-padrão registradas na seção 10: D1=a, D2=a, **D3=b** (padrão do plano na criação), D4=a, D5=8, D6=não, **D7=b**. **Aceite:** seção 10 preenchida; Joaquim pode mudar D3/D7.
-  **REVISÃO 29/09:** Joaquim alterou **D3 → reconciliar com o Bitrix24 (`voximplant.statistic.get`)**; a seção 10 é a fonte de verdade (D3=pular a opção "nenhuma"), e a Fase 7 volta a ser ativa.
+  **REVISÃO 29/09:** Joaquim alterou **D3 → reconciliar com o Bitrix24 (`voximplant.statistic.get`)** — **DESCONTINUADA em 2026-12-21** (Onda 1 da remoção do Bitrix24); a seção 10 é a fonte de verdade (D3=pular a opção "nenhuma"), e a Fase 7 volta a ser ativa.
   **Feito:** seção 10 com Data `2026-09-29` e Quem nas 7 linhas; D3 e D7 anotadas como reabrível/revisável por Joaquim.
 - [x] **T03** — Reconciliar as 20 linhas presas em `ringing`. **Aceite:** 0 linhas `ringing` com mais de 1 dia; ids registrados.
   **Feito:** antes = **20** linhas (`count(*) … status='ringing' AND started_at < now() - interval '1 day'`); antes-imagem dos campos alterados salva em `/tmp/telefonia-t03/antes-campos.tsv`; `UPDATE … RETURNING id, status, end_reason, ended_at` devolveu **20 ids**; depois = **0** linhas presas. Nota: as 22 linhas ficaram em `ended=2 / failed=20` (nada mais em `ringing`).
@@ -159,12 +159,12 @@ Fecha a etapa quando: (1) existir **uma** linha com `provider_call_id` **não nu
   **FEITO.** Gates: `tsc` 0 · suíte **526 arquivos / 6137 testes** · contratos **61 arquivos / 1049 testes** · tipografia aprovada · `build` 0 · typecheck-ratchet **novas=0** · lint-ratchet **novas=0** · `db:guard` **novas=0**. **Prova visual medida** (Playwright, login pela UI): painel lateral com **408 px exatos** (T55 preservado), faixa de chamada **ausente quando não há ligação** (render condicional do T69), `08-after.png` gravado (1672×1050, 3570 cores, 93% de pixels claros). **A seleção por clique não é exercitável em produção hoje** — não há linhas em `public.calls` para clicar; ela está provada pelos testes (Enter seleciona, Esc limpa, chama o provider por espião).
 
 ## FASE 7 — Gravações (T71–T74) — condicional a D3
-- [x] **T71** — Se Joaquim confirmar webhook REST do Bitrix24 (`voximplant.statistic.get` acessível): registrar aqui e seguir T72–T73. Senão: **D3=b mantido**, T72–T73 marcados "não se aplica", pular para T74. **Aceite:** decisão datada. → **CONFIRMADO por Joaquim em 29/09: reconciliar com o Bitrix24.** T72–T73 ficam **ativos** e a opção "não se aplica" está descartada. → **MARCADO EM 02/10:** a condição do aceite é a **decisão datada**, e ela já está registrada acima (**CONFIRMADO por Joaquim em 29/09: reconciliar com o Bitrix24**). Não há pendência de código nesta etapa; T72–T73 seguem ativos na Fase 7.
-- [x] **T72** — Edge `sync-call-records` (N8N a cada 5 min): casa por `peer_number` + `started_at ±90 s`, preenche `provider_call_id`, `recording_url`, `talk_seconds`, `end_reason`, `recording_status`; nunca cria chamada. **Aceite:** 1 chamada real reconciliada (ids) ou "0 registros".
+- [x] **T71** — **CANCELADA em 2026-12-21** (Onda 1 da remoção do Bitrix24). Registro: Se Joaquim confirmar webhook REST do Bitrix24 (`voximplant.statistic.get` acessível): registrar aqui e seguir T72–T73. Senão: **D3=b mantido**, T72–T73 marcados "não se aplica", pular para T74. **Aceite:** decisão datada. → **CONFIRMADO por Joaquim em 29/09: reconciliar com o Bitrix24.** T72–T73 ficam **ativos** e a opção "não se aplica" está descartada. → **MARCADO EM 02/10:** a condição do aceite é a **decisão datada**, e ela já está registrada acima (**CONFIRMADO por Joaquim em 29/09: reconciliar com o Bitrix24**). Não há pendência de código nesta etapa; T72–T73 seguem ativos na Fase 7.
+- [x] **T72** — **CANCELADA em 2026-12-21**: a Edge `sync-call-records` saiu do código. Registro: Edge `sync-call-records` (N8N a cada 5 min): casa por `peer_number` + `started_at ±90 s`, preenche `provider_call_id`, `recording_url`, `talk_seconds`, `end_reason`, `recording_status`; nunca cria chamada. **Aceite:** 1 chamada real reconciliada (ids) ou "0 registros".
 - [x] **T73** — Edge `get-call-recording` (JWT → RLS → stream com `Range`, sem expor URL; rate limit). **Aceite:** A → 200; B → 403; sem JWT → 401.
 - [x] **T74** — Fechamento Fase 7: commit "fase 7 — reconciliação" ou "fase 7 pulada — sem fonte"; `CAPACIDADES.md` atualizado. **Aceite:** seção 11.
 
-### 11.6 FASE 7 — Gravações: reconciliação com o Bitrix24 (T71–T74) — PR #1864
+### 11.6 FASE 7 — Gravações: reconciliação com o Bitrix24 (T71–T74) — PR #1864 — **ENCERRADA em 2026-12-21** (Onda 1 da remoção do Bitrix24: T71–T72 canceladas, `sync-call-records` fora do código)
 
 **Entrega:** as duas Edge Functions que ligam a gravação do provedor ao histórico — com a honestidade de que a **fonte** ainda
 depende de um segredo que não está configurado.
@@ -240,7 +240,7 @@ depende de um segredo que não está configurado.
 |---|---|---|---|---|
 | D1 | Ramal SIP | (a) `phone1` compartilhado + detecção de conflito | 2026-09-29 | padrão do plano (executor: Hermes) — revisável por Joaquim |
 | D2 | Saída por WhatsApp | (a) só eventos | 2026-09-29 | padrão do plano (executor: Hermes) — revisável por Joaquim |
-| D3 | Gravações | **reconciliar com o Bitrix24 (`voximplant.statistic.get`)** — a opção "nenhuma" foi descartada | 2026-09-29 | **DECIDIDO por Joaquim em 29/09** — a Fase 7 passa a implementar a integração |
+| D3 | Gravações | ~~**reconciliar com o Bitrix24 (`voximplant.statistic.get`)**~~ — **DESCONTINUADO em 2026-12-21**: a Onda 1 do plano de remoção do Bitrix24 tirou a Edge `sync-call-records` do código; ficam o player (T67) e a Edge `get-call-recording` (T73), sem fonte de gravação | 2026-12-21 | **decidido em 29/09, revisto em 21/12** — sem provedor, `recording_status` fica `none` e o player não renderiza |
 | D4 | Escopo "Todas" | (a) admin/supervisor | 2026-09-29 | padrão do plano (executor: Hermes) — revisável por Joaquim |
 | D5 | Linhas por página | 8 | 2026-09-29 | padrão do plano (executor: Hermes) — revisável por Joaquim |
 | D6 | KPIs seguem busca/filtros | não | 2026-09-29 | padrão do plano (executor: Hermes) — revisável por Joaquim |
@@ -256,7 +256,7 @@ O T98 mandava listar isto "no corpo da última PR"; na Arquitetura V2 a entrega 
 | Limite | Origem | Estado real (conferido em 08/10/2026) |
 |---|---|---|
 | **Saída por WhatsApp** (discar pelo WhatsApp) | D2 = (a) "só eventos" | **não prometido**: o módulo registra e recebe eventos de chamada do WhatsApp; `WhatsAppCallAdapter.dial` devolve `NotSupported` e a capacidade do canal é `canDial:false` com o motivo "Ligação por WhatsApp não disponível nesta linha" |
-| **Gravação de chamada** | D3 (reconciliar com o Bitrix24) | **condicionada a D3**: quem implementa é a Fase 7 (T72–T73); não há bucket de gravação nem `BITRIX_WEBHOOK_URL` configurados, então **nenhum botão de gravação aparece** (`canRecord:false` em todos os estados) e `recording_url` nunca é renderizado cru |
+| **Gravação de chamada** | D3 — ~~reconciliar com o Bitrix24~~ **descontinuada em 2026-12-21** (Onda 1) | **sem provedor**: a integração saiu do código (Fase 7 encerrada); não há bucket de gravação nem `BITRIX_WEBHOOK_URL`, então **nenhum botão de gravação aparece** (`canRecord:false` em todos os estados) e `recording_url` nunca é renderizado cru |
 | **Ramal por agente** | D1 = (a) `phone1` compartilhado | **não prometido**: existe **uma** linha (`phone1`) compartilhada, com detecção de conflito (403 → `line_in_use_other_user`; duas abas → `line_in_use_other_tab`); não há ramal por usuário |
 | **Seleção de dispositivo de áudio de saída** (`setSinkId` / alto-falante) | fora do escopo deste plano | **não prometido**: não existe `setSinkId` em `src/`; o botão "Alto-falante" não é renderizado |
 

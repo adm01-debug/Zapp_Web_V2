@@ -2479,7 +2479,7 @@
   {
    "arquivo": "scripts/db-audit/retry-disposable-postgres-test.sh",
    "descricao": "GitHub-hosted runners can sporadically terminate a brand-new disposable PostgreSQL container before its first readiness probe. Retry only that exact",
-   "linhas": 175,
+   "linhas": 191,
    "env": [],
    "npm_scripts": [],
    "workflows": [

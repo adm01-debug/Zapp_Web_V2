@@ -7,12 +7,12 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (947)",
-   "src/pages (38)",
+   "src/components (948)",
+   "src/pages (39)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (531)",
+   "src/hooks (533)",
    "src/components (74)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2371)",
+   "co-localizado (__tests__) (2373)",
    "outro (268)",
    "co-localizado (*.test) (233)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 80,
  "extensao_componentes": [
-  ".tsx (994)"
+  ".tsx (996)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "chore(types): remove o cast do client nas RPCs de tarefas e departamento (#4295)",
-   "chore(db): sincronizar artefatos derivados do banco (#3847)",
-   "fix(banco): realinha RLS das tabelas external_* ao declarado (#4294)",
-   "fix(banco): declara queue_alert_dismissals, que existia sem migration (#4293)",
-   "docs(banco): inventaria as 38 tabelas que o catálogo novo traz (#4292)"
+   "fix(ci): harness de banco enxerga a imagem baixada por digest (#4336)",
+   "fix(talkx): religa o job de recalculo do RFM (X040) que ficou desligado (#4321)",
+   "chore(db): sincronizar artefatos derivados do banco (#4325)",
+   "perf(sla): check_sla_violations percorre 4.246 linhas para 873 contatos (#4314)",
+   "perf(inbox): computar o contexto de visibilidade uma vez, nao 2.543 vezes por chamada (#4311)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
