@@ -130,29 +130,9 @@ function horario(conexao, dow, aberto, inicio, fim) {
   );
 }
 
-// O `rm` do docker-shim dropa os papeis criados depois do snapshot, inclusive
-// anon/authenticated/service_role que este teste cria. O `rm` seguinte e um
-// `CREATE DATABASE` de outro contrato: o psql chega antes do initdb terminar e
-// o "SELECT 1" responde no socket temporario. O CREATE ROLE seguinte morre com
-// "role anon does not exist" (visto na PR #4474). Exigir o catalogo de papeis
-// respondendo duas vezes seguidas garante o servidor definitivo de pe.
-function iniciarBanco() {
-  let pronto = 0;
-  for (let i = 0; i < 90 && pronto < 2; i += 1) {
-    const r = docker(
-      ['exec', '-i', CONTAINER, 'psql', '-X', '-qAt', '-U', 'postgres', '-d', 'postgres', '-c',
-       'SELECT count(*) FROM pg_roles'],
-    );
-    if (r.status === 0 && /^\d+$/.test(String(r.stdout).trim())) pronto += 1;
-    else { pronto = 0; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1000); }
-  }
-  assert.ok(pronto >= 2, 'postgres descartavel nao ficou pronto de forma estavel');
-}
-
 before(() => {
   const r = docker(['run', '-d', '--rm', '--name', CONTAINER, '-e', 'POSTGRES_PASSWORD=pw', IMAGE]);
   assert.equal(r.status, 0, `docker run falhou: ${r.stderr}`);
-  iniciarBanco();
 });
 
 after(() => {
@@ -173,7 +153,10 @@ function iniciarBanco() {
     if (psql('SELECT count(*) FROM pg_roles').status === 0) pronto += 1;
     else { pronto = 0; dormir(1000); }
   }
-  assert.ok(pronto >= 2, 'postgres descartavel nao ficou pronto de forma estavel');
+  assert.ok(
+    pronto >= 2,
+    'postgres descartavel nao ficou pronto de forma estavel',
+  );
 }
 
 test('IA-118 — aplica a migration sobre a base montada', () => {
