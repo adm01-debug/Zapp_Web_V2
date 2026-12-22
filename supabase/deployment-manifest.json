@@ -8,7 +8,7 @@
   },
   "summary": {
     "function_count": 103,
-    "source_file_count": 220,
+    "source_file_count": 221,
     "verify_jwt_true": 81,
     "verify_jwt_false": 22
   },
@@ -308,6 +308,11 @@
       "path": "supabase/functions/_shared/instance-pause-actions.ts",
       "bytes": 1485,
       "sha256": "217fb09ce441a57b01ff5e00bc8e0b9bde3fc8363904dbc46df58a93ba21262e"
+    },
+    {
+      "path": "supabase/functions/_shared/kb-search.ts",
+      "bytes": 3419,
+      "sha256": "9ba9a6da9ba6667e5857b288435239bb0db22806a71d03ebbdbe4e6d1143f0b3"
     },
     {
       "path": "supabase/functions/_shared/media-egress.ts",
@@ -631,8 +636,8 @@
     },
     {
       "path": "supabase/functions/ai-suggest-reply/index.ts",
-      "bytes": 14978,
-      "sha256": "d335ca62ccf3bc08b354af416b4f238c6db4a2e13440aa3da2a21699aa682992"
+      "bytes": 15544,
+      "sha256": "40bab58dadccbbd71346ea0643cd851e008e01970036bc3768413d1a94984bca"
     },
     {
       "path": "supabase/functions/ai-transcribe-audio/index.ts",
@@ -671,8 +676,8 @@
     },
     {
       "path": "supabase/functions/automation-suggest-reply/index.ts",
-      "bytes": 14143,
-      "sha256": "622f7574f133c49555d2c93c6d912ac08eaf710d2ca9469360ef76c6e22cd851"
+      "bytes": 14680,
+      "sha256": "81ca3314c920c0757b538b69a71b4b852298ac31649a097fa59328a1b3956da9"
     },
     {
       "path": "supabase/functions/batch-fetch-avatars/index.ts",
@@ -686,8 +691,8 @@
     },
     {
       "path": "supabase/functions/chatbot-l1/index.ts",
-      "bytes": 21719,
-      "sha256": "82fe04858118bfa2653e8666bb2102ee206d158526b1f2933eef7c574e61fb8d"
+      "bytes": 19547,
+      "sha256": "6f852d6ab4456766d99c10f95e6189405dbac4149e437754939578359d57748e"
     },
     {
       "path": "supabase/functions/classify-audio-meme/index.ts",
@@ -1604,7 +1609,7 @@
       "name": "ai-suggest-reply",
       "entrypoint": "supabase/functions/ai-suggest-reply/index.ts",
       "verify_jwt": true,
-      "source_sha256": "4dc9c280bd371b7c2836aee213f969b4fb49c2fa4fe1caef0d5d8035147f8a56",
+      "source_sha256": "1e07ae9ed582879c80ed4d873ae73df97b6ffba45153252f4e4aebb340f6af20",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1623,6 +1628,7 @@
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/evolution-control-authz.ts",
         "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/kb-search.ts",
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-policy.ts",
@@ -1754,7 +1760,7 @@
       "name": "automation-suggest-reply",
       "entrypoint": "supabase/functions/automation-suggest-reply/index.ts",
       "verify_jwt": true,
-      "source_sha256": "6f3ce45cf30fa0d11bf94da62bf8d36407575e53d2f904840f686768532188fd",
+      "source_sha256": "3002c415a3c97c2a404ad0cc8637e259c3e6f0eaf37a9ebc129f820c4443e75b",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1769,6 +1775,7 @@
         "supabase/functions/_shared/ai-usage.ts",
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/kb-search.ts",
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-policy.ts",
@@ -1820,7 +1827,7 @@
       "name": "chatbot-l1",
       "entrypoint": "supabase/functions/chatbot-l1/index.ts",
       "verify_jwt": true,
-      "source_sha256": "4b1c342c941fa6f02451d136f17f4c7c8b9c86cc802ad44084a000c5c91dc825",
+      "source_sha256": "68c49098a393e8d89b21da660cb2ac88f64bf4dc3370b5710c06e7b7613b4458",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1839,6 +1846,7 @@
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/evolution-control-authz.ts",
         "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/kb-search.ts",
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-policy.ts",
@@ -3392,5 +3400,5 @@
       ]
     }
   ],
-  "manifest_sha256": "87e3cf10260b55dc25d9dccb62ca9e8ca3d89e7733985c83501524f9abe35b88"
+  "manifest_sha256": "6728312a897b0b88c8376449c746c3e07ab2e2049c6b2b719d19ad2920a815d6"
 }
