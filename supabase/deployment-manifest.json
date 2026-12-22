@@ -8,7 +8,7 @@
   },
   "summary": {
     "function_count": 103,
-    "source_file_count": 220,
+    "source_file_count": 221,
     "verify_jwt_true": 81,
     "verify_jwt_false": 22
   },
@@ -635,9 +635,14 @@
       "sha256": "d335ca62ccf3bc08b354af416b4f238c6db4a2e13440aa3da2a21699aa682992"
     },
     {
+      "path": "supabase/functions/ai-transcribe-audio/deepseek-stt.ts",
+      "bytes": 6060,
+      "sha256": "bcf8a2396fc10a4bfc89b5f0a6d8de442d9a4a1388896504d15c1d5aa61d32aa"
+    },
+    {
       "path": "supabase/functions/ai-transcribe-audio/index.ts",
-      "bytes": 38963,
-      "sha256": "43a320b66deb5b899b51e26d0d32472f272349251fa64f5ebffcd83e45da5393"
+      "bytes": 41757,
+      "sha256": "8d98d1e8fe3db70a87e9a2fb97fcb5bcdc272199c42ef819275b90474945b0c7"
     },
     {
       "path": "supabase/functions/ai-transcribe-audio/openrouter-stt.ts",
@@ -1637,7 +1642,7 @@
       "name": "ai-transcribe-audio",
       "entrypoint": "supabase/functions/ai-transcribe-audio/index.ts",
       "verify_jwt": true,
-      "source_sha256": "f4b27b9f1ab42f89d24f93224b7cd6f753279cc6c6b6d3c7805fea19fc3b1318",
+      "source_sha256": "a85cc1e51f82dbabe42805a69d0079779d4700074ee417bee72d9f9dc2a32e8f",
       "source_files": [
         "supabase/functions/_shared/ai-audio-authz.ts",
         "supabase/functions/_shared/ai-auth.ts",
@@ -1658,6 +1663,7 @@
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
+        "supabase/functions/ai-transcribe-audio/deepseek-stt.ts",
         "supabase/functions/ai-transcribe-audio/index.ts",
         "supabase/functions/ai-transcribe-audio/openrouter-stt.ts"
       ]
@@ -3396,5 +3402,5 @@
       ]
     }
   ],
-  "manifest_sha256": "57b07e8be54a2e37c6a8f5e21334f4850d247466485adf43f8b291726095fdf1"
+  "manifest_sha256": "516b28370729454d3a2f7c7363878af021dd38a5c767a0d02e08ab6221cc701d"
 }
