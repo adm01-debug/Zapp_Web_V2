@@ -14,6 +14,7 @@ import {
   deveNotificarChamada,
 } from "./notification-events.ts";
 import type { EvolutionDbClient } from "./evolution-types.ts";
+import { redactLogText } from "./redact-pii.ts";
 import { recordQrAttempt, type QrAttemptsDb } from "./qr-attempts.ts";
 
 // Re-export message handlers for backward compatibility
@@ -81,7 +82,7 @@ export async function handleConnectionUpdate(supabase: EvolutionDbClient, instan
   // This is the correct invalidation point: after every status change.
   invalidateConnectionCache(instance);
 
-  console.log(`Connection ${instance} status: ${status}`);
+  console.log(`Connection ${instance} status: ${redactLogText(String(status))}`);
 
   // Histórico de QR: pareamento concluído (qr_pending -> connected). Só na
   // transição, para o webhook repetido da GO não duplicar a linha.
@@ -96,7 +97,7 @@ export async function handleConnectionUpdate(supabase: EvolutionDbClient, instan
     const connectionId = prevConn.id;
     const { error } = await supabase.from('warroom_alerts').update({ dedupe_key: null })
       .in('dedupe_key', [`conn-down:v1:${connectionId}`, `conn-degraded:v1:${connectionId}`]);
-    if (error) console.warn(`Falha ao encerrar alertas do ciclo da conexão ${instance}: ${error.message}`);
+    if (error) console.warn(`Falha ao encerrar alertas do ciclo da conexão ${instance}: ${redactLogText(String(error.message))}`);
   }
 
   if (status === 'disconnected' && prevConn?.status === 'connected') {
@@ -106,7 +107,7 @@ export async function handleConnectionUpdate(supabase: EvolutionDbClient, instan
     if (typeof prevConn.id === 'string') {
       const { error: resetUpError } = await supabase.from('warroom_alerts').update({ dedupe_key: null })
         .eq('dedupe_key', `conn-up:v1:${prevConn.id}`);
-      if (resetUpError) console.warn(`Falha ao encerrar alerta de reconexão do ciclo da conexão ${instance}: ${resetUpError.message}`);
+      if (resetUpError) console.warn(`Falha ao encerrar alerta de reconexão do ciclo da conexão ${instance}: ${redactLogText(String(resetUpError.message))}`);
     }
 
     // E26 (dedup): a GO entrega o evento de queda em dobro e o retry do webhook reenvia o
@@ -141,7 +142,7 @@ export async function handleConnectionUpdate(supabase: EvolutionDbClient, instan
       });
       // A unique partial index on warroom_alerts.dedupe_key arbitrates the
       // select-then-insert race; 23505 means another delivery won this incident.
-      if (error && error.code !== '23505') console.error(`Falha ao gravar alerta de queda ${instance}: ${error.message}`);
+      if (error && error.code !== '23505') console.error(`Falha ao gravar alerta de queda ${instance}: ${redactLogText(String(error.message))}`);
     }
   }
 
@@ -163,7 +164,7 @@ export async function handleConnectionUpdate(supabase: EvolutionDbClient, instan
         p_signal: signalByReason[disconnectReason] ?? 'connection_lost',
         p_error_class: 'permanent',
       });
-      if (riskError) console.error(`multiplix_connection_risk_failed: ${riskError.message}`);
+      if (riskError) console.error(`multiplix_connection_risk_failed: ${redactLogText(String(riskError.message))}`);
     }
   }
 
@@ -196,7 +197,7 @@ export async function handleConnectionUpdate(supabase: EvolutionDbClient, instan
       });
       // Índice único parcial em warroom_alerts.dedupe_key arbitra a corrida select-then-insert;
       // 23505 significa que outra entrega já venceu esta reconexão.
-      if (error && error.code !== '23505') console.error(`Falha ao gravar alerta de reconexão ${instance}: ${error.message}`);
+      if (error && error.code !== '23505') console.error(`Falha ao gravar alerta de reconexão ${instance}: ${redactLogText(String(error.message))}`);
     }
   }
 }
@@ -523,7 +524,7 @@ export async function handleTypebotEvent(
   // este cartão fecha (o evento chegava, ganhava 200 e sumia sem rastro).
   if (!jid || !phone || !sessionStatus) {
     const motivo = !jid ? 'sem-remoteJid' : !phone ? 'jid-sem-telefone' : 'status-fora-do-vocabulario';
-    console.log(`[TYPEBOT] ignorado instance=${instance} evento=${event} motivo=${motivo}`);
+    console.log(`[TYPEBOT] ignorado instance=${instance} evento=${event} motivo=${redactLogText(String(motivo))}`);
     return;
   }
 
@@ -578,7 +579,7 @@ export async function handleChatsDelete(supabase: EvolutionDbClient, instance: s
 
 // deno-lint-ignore no-explicit-any
 export async function handleApplicationStartup(supabase: EvolutionDbClient, instance: string) {
-  console.log(`Application startup event from instance: ${instance}`);
+  console.log(`Application startup event from instance: ${redactLogText(String(instance))}`);
   // Also invalidate cache on startup so stale connection data is refreshed.
   invalidateConnectionCache(instance);
   const { data: conn } = await supabase.from('whatsapp_connections')
@@ -613,7 +614,7 @@ export async function handleContactsSet(supabase: EvolutionDbClient, instance: s
     if (insertErr) { skipped++; continue; }
     synced++;
   }
-  console.log(`contacts.set: synced ${synced}, skipped ${skipped} for ${instance}`);
+  console.log(`contacts.set: synced ${synced}, skipped ${skipped} for ${redactLogText(String(instance))}`);
 }
 
 // deno-lint-ignore no-explicit-any
@@ -638,5 +639,5 @@ export async function handleChatsSet(supabase: EvolutionDbClient, instance: stri
       }
     }
   }
-  console.log(`chats.set: processed ${processed} of ${chats.length} for ${instance}`);
+  console.log(`chats.set: processed ${processed} of ${chats.length} for ${redactLogText(String(instance))}`);
 }

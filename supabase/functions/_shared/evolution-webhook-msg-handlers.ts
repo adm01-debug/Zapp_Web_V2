@@ -5,6 +5,7 @@ import {
   getConnectionByInstance, getContactByPhone,
 } from "./evolution-helpers.ts";
 import type { EvolutionDbClient } from "./evolution-types.ts";
+import { redactLogText } from "./redact-pii.ts";
 import { EvolutionMessagesUpdateStatusSchema } from "./schemas.ts";
 
 // deno-lint-ignore no-explicit-any
@@ -205,7 +206,7 @@ export async function handleMessagesUpdate(supabase: EvolutionDbClient, instance
           let updateStatusQ: any = supabase.from('messages').update({ status: newStatus, status_updated_at: now }).eq('id', currentMessage.id);
           if (resolvedColumnExists) updateStatusQ = updateStatusQ.is('manually_resolved_at', null);
           await updateStatusQ;
-          console.warn(`Message ${key.id} status: ${currentMessage.status} -> ${newStatus}`);
+          console.warn(`Message ${key.id} status: ${currentMessage.status} -> ${redactLogText(String(newStatus))}`);
         }
       }
       // Recibo Talk X (X028): casa pelo external_id do DESTINATARIO na conexao que
@@ -224,12 +225,12 @@ export async function handleMessagesUpdate(supabase: EvolutionDbClient, instance
           p_event: receiptEvent,
         });
         if (receiptError) {
-          console.error(`TalkX ${receiptEvent} acknowledgement failed for ${key.id}: ${receiptError.message}`);
+          console.error(`TalkX ${receiptEvent} acknowledgement failed for ${key.id}: ${redactLogText(String(receiptError.message))}`);
         } else if (receiptRecorded === true) {
           talkxReceiptRecorded = true;
-          console.warn(`TalkX ${receiptEvent} acknowledged: ${key.id}`);
+          console.warn(`TalkX ${receiptEvent} acknowledged: ${redactLogText(String(key.id))}`);
         } else {
-          console.warn(`TalkX ${receiptEvent} receipt did not match a recipient for ${key.id}`);
+          console.warn(`TalkX ${receiptEvent} receipt did not match a recipient for ${redactLogText(String(key.id))}`);
         }
       }
 
@@ -247,9 +248,9 @@ export async function handleMessagesUpdate(supabase: EvolutionDbClient, instance
             p_connection_id: connection.id,
           });
           if (multiplixError) {
-            console.error(`Multiplix delivery acknowledgement failed for ${key.id}: ${multiplixError.message}`);
+            console.error(`Multiplix delivery acknowledgement failed for ${key.id}: ${redactLogText(String(multiplixError.message))}`);
           } else if (multiplixRecorded === true) {
-            console.warn(`Multiplix delivery acknowledged: ${key.id}`);
+            console.warn(`Multiplix delivery acknowledged: ${redactLogText(String(key.id))}`);
           }
         }
 
@@ -263,9 +264,9 @@ export async function handleMessagesUpdate(supabase: EvolutionDbClient, instance
           p_connection_id: connection.id,
         });
         if (itemError) {
-          console.error(`Multiplix item delivery acknowledgement failed for ${key.id}: ${itemError.message}`);
+          console.error(`Multiplix item delivery acknowledgement failed for ${key.id}: ${redactLogText(String(itemError.message))}`);
         } else if (itemRecorded === true) {
-          console.warn(`Multiplix item delivery acknowledged: ${key.id}`);
+          console.warn(`Multiplix item delivery acknowledged: ${redactLogText(String(key.id))}`);
         }
       } else if (newStatus === 'read' && receiptIsOurs && connection?.id) {
         // F58: o READ resolve o ITEM da fila do Multiplix — um READ do provedor nunca marcava
@@ -277,9 +278,9 @@ export async function handleMessagesUpdate(supabase: EvolutionDbClient, instance
           p_event: 'read',
         });
         if (itemReadError) {
-          console.error(`Multiplix item read acknowledgement failed for ${key.id}: ${itemReadError.message}`);
+          console.error(`Multiplix item read acknowledgement failed for ${key.id}: ${redactLogText(String(itemReadError.message))}`);
         } else if (itemReadRecorded === true) {
-          console.warn(`Multiplix item read acknowledged: ${key.id}`);
+          console.warn(`Multiplix item read acknowledged: ${redactLogText(String(key.id))}`);
         }
       } else if (receiptIsOurs) {
         // Recibo de mensagem NOSSA que o frontend ainda nao estampou com
@@ -372,7 +373,7 @@ export async function handleMessagesDelete(supabase: EvolutionDbClient, instance
         created_at: now, contact_id: contactId, whatsapp_connection_id: connection?.id ?? null,
       }, { ignoreDuplicates: true });
     }
-    console.log(`Message deleted: ${key.id}`);
+    console.log(`Message deleted: ${redactLogText(String(key.id))}`);
   }
 }
 
@@ -428,7 +429,7 @@ export async function handleMessagesSet(supabase: EvolutionDbClient, instance: s
     }, { ignoreDuplicates: true });
     synced++;
   }
-  console.log(`messages.set: synced ${synced}, skipped ${skipped} for ${instance}`);
+  console.log(`messages.set: synced ${synced}, skipped ${skipped} for ${redactLogText(String(instance))}`);
 }
 
 // deno-lint-ignore no-explicit-any
@@ -459,7 +460,7 @@ export async function handleMessagesEdited(supabase: EvolutionDbClient, instance
       .order('created_at', { ascending: false }).limit(1).maybeSingle();
     if (existing) {
       await supabase.from('messages').update({ content: editedContent, is_edited: true, updated_at: new Date().toISOString() }).eq('id', existing.id);
-      console.log(`Message edited: ${key.id}`);
+      console.log(`Message edited: ${redactLogText(String(key.id))}`);
     }
   }
 }
