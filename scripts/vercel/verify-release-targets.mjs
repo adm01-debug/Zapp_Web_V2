@@ -11,7 +11,7 @@ const ARGUMENTOS = new Set(['target', 'expected-sha', 'attempts', 'interval-ms']
 export const TARGETS = Object.freeze({
   v2: Object.freeze({
     label: 'V2 · alias Vercel',
-    url: 'https://zapp-web-v2.vercel.app',
+    url: 'https://zapp-web-v2-rosy.vercel.app',
     frame: 'DENY',
     robots: 'noindex, nofollow',
   }),
