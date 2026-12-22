@@ -118,10 +118,10 @@ partir do código e falha quando:
 | `sentiment-alert` | A | `src/hooks/inbox/useSentimentAlerts.ts:39` |
 | `status` | A | `src/hooks/admin/useSaudeSistema.ts:96` |
 | `talkx-ai` | A | `src/hooks/talkx/useTalkxAi.ts:90` |
-| `talkx-data-jobs` | E | — sem chamador no repositório — |
+| `talkx-data-jobs` | D | `supabase/migrations/20261201120000_x038_agendador_job_atributos_crm.sql:70` |
 | `talkx-link` | A | `src/hooks/integrations/useTalkXLinks.ts:56` · `supabase/functions/talkx-send/index.ts:128` · `supabase/config.toml:75` |
 | `talkx-report` | A | `src/hooks/integrations/useTalkXReportEmail.ts:66` |
-| `talkx-scheduler` | E | — sem chamador no repositório — |
+| `talkx-scheduler` | D | `supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql:259` |
 | `talkx-send` | A | `src/hooks/integrations/useTalkX.ts:571` · `src/hooks/integrations/useTalkX.ts:587` · `src/hooks/integrations/useTalkX.ts:596` · `src/hooks/integrations/useTalkX.ts:605` · `src/hooks/integrations/useTalkXTemplates.ts:353` · `supabase/functions/talkx-scheduler/index.ts:346` · `supabase/migrations/20261001391230_talkx_engine_tick.sql:60` |
 | `talkx-storage-purge` | E | — sem chamador no repositório — |
 | `tarefas-api` | E | — sem chamador no repositório — |
@@ -149,8 +149,6 @@ mantém a lista honesta.
 - `multiplix-voices`
 - `send-email`
 - `send-rate-limit-alert`
-- `talkx-data-jobs`
-- `talkx-scheduler`
 - `talkx-storage-purge`
 - `tarefas-api`
 - `voice-copilot-action`
