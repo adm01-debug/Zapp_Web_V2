@@ -25,6 +25,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/ui/use-toast';
 import { QuarantineBadge } from '@/components/security/QuarantineBadge';
 import { LinkPreviewCard } from './LinkPreviewCard';
+import { ProductMessageCard } from './ProductMessageCard';
+import { readProductCard } from './productCardMessage';
 import {
   PRIVATE_MEDIA_BUCKETS,
   parseSupabaseStorageObjectUrl,
@@ -142,6 +144,8 @@ interface MessageBubbleProps {
   onEditStart?: (message: Message) => void;
   onMessageDeleted: (messageId: string) => void;
   registerRef: (el: HTMLDivElement | null) => void;
+  /** FID-45 — o cartão de produto do balão abre o detalhe do catálogo por aqui. */
+  onOpenProduct?: (productId: string) => void;
 }
 
 import { memo } from 'react';
@@ -150,7 +154,7 @@ export const MessageBubble = memo(function MessageBubble({
   message, isFirstInGroup, isLastInGroup, contactAvatar, instanceName, contactJid,
   ttsLoading, ttsPlaying, ttsMessageId, highlightedMessageIds, activeHighlightId, searchQuery,
   onSpeak, onStop, onReply, onForward, onCopy, onScrollToMessage, onInteractiveButtonClick,
-  onInteractiveListItemClick, onEditStart, onMessageDeleted, registerRef,
+  onInteractiveListItemClick, onEditStart, onMessageDeleted, registerRef, onOpenProduct,
 }: MessageBubbleProps) {
   const { toast } = useToast();
   const { profile } = useAuth();
@@ -159,6 +163,8 @@ export const MessageBubble = memo(function MessageBubble({
   // então quem fala é o badge — o id cru não pode aparecer no balão.
   const respostaInterativa = !!(message.buttonResponse || message.listResponse);
   const tentativas = tentativasDeEnvio(message);
+  // FID-45 — cartão do produto enviado pelo catálogo (guardado em media_meta).
+  const productCard = readProductCard(message.media_meta);
   const senderName = isSent ? 'Você' : message.senderName || 'Contato';
   const agentInitials = profile?.name ? profile.name.slice(0, 2).toUpperCase() : 'EU';
 
@@ -377,6 +383,13 @@ export const MessageBubble = memo(function MessageBubble({
                   <>
                   {message.link_preview && (
                     <LinkPreviewCard preview={message.link_preview} isSent={isSent} />
+                  )}
+                  {/* FID-45 — o cartão fica acima do texto, como a prévia do link: a
+                      mensagem que o cliente recebeu continua inteira abaixo dele. */}
+                  {productCard && (
+                    <div className="mb-1.5">
+                      <ProductMessageCard card={productCard} isSent={isSent} onOpenProduct={onOpenProduct} />
+                    </div>
                   )}
                   <p className="chat-message-text whitespace-pre-wrap leading-[1.45]">
                     {searchQuery && highlightedMessageIds?.has(message.id) ? <HighlightedText text={message.content} query={searchQuery} /> : message.content}
