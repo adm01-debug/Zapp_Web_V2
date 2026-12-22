@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Testes unitários para ignore-build.sh (repositório git temporário).
+// V077: Testes unitários para ignore-build.sh (sem git real).
 // Executa: node scripts/vercel/ignore-build.unit.mjs
 
 import { execSync } from 'node:child_process';
@@ -12,7 +12,7 @@ const SCRIPT = new URL('../../scripts/vercel/ignore-build.sh', import.meta.url).
 let passed = 0;
 let failed = 0;
 
-function run(env = {}, cwd = process.cwd()) {
+function run(env = {}, expectExit, cwd = process.cwd()) {
   const fullEnv = { ...process.env, VERCEL_GIT_PREVIOUS_SHA: '', ...env };
   try {
     execSync(`sh "${SCRIPT}"`, { cwd, env: fullEnv, stdio: 'pipe' });
@@ -32,58 +32,85 @@ function test(name, exitCode, expectedExit) {
   }
 }
 
-function commit(repo, files, msg) {
-  for (const [path, content] of Object.entries(files)) {
-    mkdirSync(join(repo, path, '..'), { recursive: true });
-    writeFileSync(join(repo, path), content);
-  }
-  execSync(`git -C "${repo}" add . && git -C "${repo}" commit -q -m "${msg}"`, { shell: true });
-  return execSync(`git -C "${repo}" rev-parse HEAD`).toString().trim();
-}
-
-const repo = mkdtempSync(join(tmpdir(), 'ignore-build-test-'));
-execSync('git init -q', { cwd: repo });
-execSync('git config user.email "test@test.com"', { cwd: repo });
-execSync('git config user.name "Test"', { cwd: repo });
-const init = commit(repo, { 'README.md': 'init' }, 'init');
+// Cria repositório git temporário para os testes que precisam de git.
+const tmpRepo = mkdtempSync(join(tmpdir(), 'ignore-build-test-'));
+execSync('git init -q', { cwd: tmpRepo });
+execSync('git config user.email "test@test.com"', { cwd: tmpRepo });
+execSync('git config user.name "Test"', { cwd: tmpRepo });
+writeFileSync(join(tmpRepo, 'README.md'), 'init');
+execSync('git add . && git commit -q -m "init"', { cwd: tmpRepo, shell: true });
+writeFileSync(join(tmpRepo, 'docs/note.md'.replace('docs/', '')), 'changed', { flag: 'w' });
+execSync('git add . && git commit -q -m "docs change"', { cwd: tmpRepo, shell: true });
+const [head, base] = execSync('git log --format=%H -n 2', { cwd: tmpRepo }).toString().trim().split('\n');
 
 console.log('\nignore-build.sh — testes unitários\n');
 
-// T1: preview nunca builda, mesmo com mudança de front.
-const comSrc = commit(repo, { 'src/index.ts': 'export {}' }, 'src change');
-test('T1: preview com src/ mudado → pula', run({ VERCEL_ENV: 'preview', VERCEL_GIT_PREVIOUS_SHA: init }, repo), 0);
+// T1: VERCEL_ENV=production sempre builda.
+test(
+  'T1: production sempre builda',
+  run({ VERCEL_ENV: 'production', HOME: tmpRepo }, 1),
+  1
+);
 
-// T2: produção com src/ mudado → builda.
-test('T2: produção com src/ mudado → builda', run({ VERCEL_ENV: 'production', VERCEL_GIT_PREVIOUS_SHA: init }, repo), 1);
+// T2: Sem SHA base e sem git: fail-open (builda).
+test(
+  'T2: sem base commit → fail-open (builda)',
+  run({ VERCEL_ENV: 'preview', HOME: '/nonexistent', PATH: '/usr/bin:/bin' }, 1, '/tmp'),
+  1
+);
 
-// T3: produção só com documentação mudada → pula.
-const comDocs = commit(repo, { 'docs/nota.md': 'x', 'CHANGELOG.md': 'y' }, 'docs change');
-test('T3: produção só docs/ e .md → pula', run({ VERCEL_ENV: 'production', VERCEL_GIT_PREVIOUS_SHA: comSrc }, repo), 0);
+// T3: Base definido, apenas README (não-front) mudou → pula.
+test(
+  'T3: somente arquivo não-front → pula',
+  run({ VERCEL_ENV: 'preview', VERCEL_GIT_PREVIOUS_SHA: base }, 0, tmpRepo),
+  0
+);
 
-// T4: produção só com o grafo do Graphify mudado → pula.
-commit(repo, { 'graphify-out/graph.json': '{}' }, 'graphify change');
-test('T4: produção só graphify-out/ → pula', run({ VERCEL_ENV: 'production', VERCEL_GIT_PREVIOUS_SHA: comDocs }, repo), 0);
+// T4: Base definido, src/ mudou → builda.
+mkdirSync(join(tmpRepo, 'src'), { recursive: true });
+writeFileSync(join(tmpRepo, 'src/index.ts'), 'export {}');
+execSync('git -C "' + tmpRepo + '" add . && git -C "' + tmpRepo + '" commit -q -m "src change"', { shell: true });
+const head2 = execSync('git -C "' + tmpRepo + '" log --format=%H -n 1', { shell: true }).toString().trim();
+test(
+  'T4: src/ mudou → builda',
+  run({ VERCEL_ENV: 'preview', VERCEL_GIT_PREVIOUS_SHA: base }, 1, tmpRepo),
+  1
+);
 
-// T5: .env.production contém VITE_* incorporadas pelo Vite e precisa rebuildar.
-commit(repo, { '.env.production': 'VITE_FEATURE_AUDIT=true\n' }, 'env production change');
-test('T5: produção com .env.production mudado → builda', run({ VERCEL_ENV: 'production', VERCEL_GIT_PREVIOUS_SHA: comDocs }, repo), 1);
+// T5: SHA anterior ausente do checkout nao pode pular o build.
+test(
+  'T5: base invalida → fail-open (builda)',
+  run({ VERCEL_ENV: 'preview', VERCEL_GIT_PREVIOUS_SHA: 'deadbeef' }, 1, tmpRepo),
+  1
+);
 
-// T6: SHA anterior ausente do clone → compara com o commit anterior (HEAD^ mudou .env.production).
-test('T6: base inválida → compara com HEAD^ e builda', run({ VERCEL_ENV: 'production', VERCEL_GIT_PREVIOUS_SHA: 'deadbeef' }, repo), 1);
+// T6: .env.production contem VITE_* incorporadas pelo Vite e precisa rebuildar.
+writeFileSync(join(tmpRepo, '.env.production'), 'VITE_FEATURE_AUDIT=true\n');
+execSync('git -C "' + tmpRepo + '" add . && git -C "' + tmpRepo + '" commit -q -m "env production change"', { shell: true });
+test(
+  'T6: .env.production mudou → builda',
+  run({ VERCEL_ENV: 'preview', VERCEL_GIT_PREVIOUS_SHA: head2 }, 1, tmpRepo),
+  1
+);
 
-rmSync(repo, { recursive: true, force: true });
+rmSync(tmpRepo, { recursive: true, force: true });
 
-// T7: clone raso com 1 único commit: sem HEAD^ o git falha e o script builda (fail-open).
-const raso = mkdtempSync(join(tmpdir(), 'ignore-build-shallow-'));
-execSync('git init -q', { cwd: raso });
-execSync('git config user.email "test@test.com"', { cwd: raso });
-execSync('git config user.name "Test"', { cwd: raso });
-commit(raso, { 'src/index.ts': 'export {}' }, 'único commit (clone raso)');
-test('T7: clone raso (1 commit) em produção → fail-open (builda)', run({ VERCEL_ENV: 'production' }, raso), 1);
-rmSync(raso, { recursive: true, force: true });
-
-// T8: produção fora de um repositório git → fail-open (builda).
-test('T8: produção sem git → fail-open (builda)', run({ VERCEL_ENV: 'production', HOME: '/nonexistent', PATH: '/usr/bin:/bin' }, '/tmp'), 1);
+// T7: Clone raso com 1 único commit alcançável (profundidade 1) — o
+// fallback `git log -n 2 | tail -1` devolve o próprio HEAD como base.
+// Builda (fail-open) em vez de pular, mesmo com src/ mudado.
+const shallowRepo = mkdtempSync(join(tmpdir(), 'ignore-build-shallow-'));
+execSync('git init -q', { cwd: shallowRepo });
+execSync('git config user.email "test@test.com"', { cwd: shallowRepo });
+execSync('git config user.name "Test"', { cwd: shallowRepo });
+mkdirSync(join(shallowRepo, 'src'), { recursive: true });
+writeFileSync(join(shallowRepo, 'src/index.ts'), 'export {}');
+execSync('git add . && git commit -q -m "único commit (clone raso)"', { cwd: shallowRepo, shell: true });
+test(
+  'T7: clone raso (1 commit) sem SHA anterior → fail-open (builda)',
+  run({ VERCEL_ENV: 'preview' }, 1, shallowRepo),
+  1
+);
+rmSync(shallowRepo, { recursive: true, force: true });
 
 console.log(`\n${passed} passou(aram), ${failed} falhou(aram).\n`);
 if (failed > 0) process.exit(1);
