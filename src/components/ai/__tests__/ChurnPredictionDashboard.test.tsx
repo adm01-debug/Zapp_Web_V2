@@ -24,6 +24,12 @@ vi.mock('@/integrations/supabase/client', () => ({
         })),
       })),
     })),
+    // IA-111: última mensagem por contato (fonte de inatividade). c1 tem histórico
+    // longo e o cadastro nunca é editado no teste; c2..c4 ficam sem mensagem.
+    rpc: vi.fn().mockResolvedValue({
+      data: [{ contact_id: 'c1', last_message_at: new Date(Date.now() - 200 * 86400000).toISOString() }],
+      error: null,
+    }),
     functions: {
       invoke: vi.fn().mockResolvedValue({ data: null, error: { message: 'not found' } }),
     },
@@ -33,6 +39,12 @@ vi.mock('@/integrations/supabase/client', () => ({
 describe('ChurnPredictionDashboard', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    // Os dois describe de IA-112/IA-142 redefinem `functions.invoke` com mockReset;
+    // a leitura de engajamento (IA-111) precisa continuar devolvendo a última mensagem.
+    (supabase.rpc as unknown as { mockResolvedValue: (v: unknown) => void }).mockResolvedValue({
+      data: [{ contact_id: 'c1', last_message_at: new Date(Date.now() - 200 * 86400000).toISOString() }],
+      error: null,
+    } as never);
   });
 
   // ===== RENDERING =====
