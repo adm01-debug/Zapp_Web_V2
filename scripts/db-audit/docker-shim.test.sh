@@ -66,6 +66,12 @@ done
 if printf '%s' "$query" | grep -qi "DROP ROLE"; then
   printf '%s\n' "$query" >> "$TMPDIR_TEST_LOG/psql.log"
 fi
+# BANCOS_DE_CONTRATO simula quantos bancos shim_* estao de pe no cluster no
+# momento do rm (o shim so solta as fixtures quando nenhum outro esta usando).
+if printf '%s' "$query" | grep -qi "pg_database"; then
+  printf '%s\n' "${BANCOS_DE_CONTRATO:-1}"
+  exit 0
+fi
 if printf '%s' "$query" | grep -qi "rolname"; then
   # FIXTURES_ATUAIS simula um contrato que criou anon/authenticated/
   # service_role depois do snapshot (o caso real do cluster compartilhado).
@@ -171,11 +177,10 @@ grep -q 'DROP ROLE IF EXISTS "anon"' "$TMPDIR_TEST/psql.log" \
 # Snapshot sem as fixtures: o cluster tinha so as roles do servico quando este
 # container subiu, o que faz as tres aparecerem como "criadas depois dele".
 # O log e esvaziado DEPOIS, para que o DROP ROLE do caso anterior nao conte.
+# BANCOS_DE_CONTRATO=2: outro contrato ainda esta de pe e usa as fixtures.
 : > "$DOCKER_SHIM_STATE_DIR/fixtures_alheias_container.roles"
 >"$TMPDIR_TEST/psql.log"
-FIXTURES_ATUAIS=1 "$SHIM" rm -f fixtures_alheias_container 2>/dev/null || true
-echo "DBG-LOG:" >&2; cat "$TMPDIR_TEST/psql.log" >&2; echo "DBG-FIM" >&2
-grep -c "DROP ROLE" "$TMPDIR_TEST/psql.log" >&2 || true
+FIXTURES_ATUAIS=1 BANCOS_DE_CONTRATO=2 "$SHIM" rm -f fixtures_alheias_container 2>/dev/null || true
 for role in anon authenticated service_role; do
   if grep -q "DROP ROLE IF EXISTS \"$role\"" "$TMPDIR_TEST/psql.log"; then
     fail "rm com fixtures de outro contrato: dropou $role"
