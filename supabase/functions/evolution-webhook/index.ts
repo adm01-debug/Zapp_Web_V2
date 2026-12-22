@@ -318,7 +318,7 @@ export async function handleEvolutionWebhook(req: Request, _injected?: Evolution
       const groupData = isRecord(data) ? data : {};
       const groupJid = groupData.id as string;
       const subject = groupData.subject as string;
-      if (groupJid && subject) console.warn(`Group update: ${groupJid.substring(0, 6)}... — ${subject.substring(0, 30)}`);
+      if (groupJid && subject) console.warn(`Group update: ${groupJid.substring(0, 6)}... — ${redactLogText(subject.substring(0, 30))}`);
     }
 
     if (event === 'group.participants.update' || event === 'group-participants.update') {

@@ -17,7 +17,9 @@ const EMAIL_RE = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g;
 function maskPhone(m: string): string {
   const digitos = m.replace(/\D/g, '');
   if (digitos.length < 8) return m;
-  return m.replace(/\d/g, (d, i) => (i > Math.min(digitos.length, 10) ? d : '*'));
+  // A máscara para no último dígito: o que vier depois é pontuação (`.`/`,`), não telefone.
+  let vistos = 0;
+  return m.replace(/\d/g, (d) => (++vistos > 10 ? d : '*'));
 }
 
 /** E-mail: preserva a primeira letra e o domínio (`f***@empresa.com`). */

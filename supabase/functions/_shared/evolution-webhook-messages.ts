@@ -1,5 +1,6 @@
 // Message-specific handlers for evolution-webhook: incoming, outgoing, sticker, transcription
 import { evoFetch, extractBase64Media, extractMessageId } from './evolution-send.ts';
+import { redactLogText } from "./redact-pii.ts";
 import { attributeMultiplixReply, attributeTalkXReply } from "./talkx-reply.ts";
 import { resolveInstanceToken } from "./evolution-instance-token.ts";
 import {
@@ -1204,7 +1205,7 @@ export async function handleIncomingMessage(
   // Texto sem conteúdo e sem mídia (undecryptable/protocol residual) viraria
   // linha fantasma vazia — mesmo guard que o caminho de saída já tem.
   if (!content && messageType === 'text' && !mediaUrl) {
-    console.log(`[INCOMING] Ignored empty message ${key.id}`);
+    console.log(`[INCOMING] Ignored empty message ${redactLogText(String(key.id))}`);
     return INBOUND_OK;
   }
 
@@ -1307,7 +1308,7 @@ export async function handleIncomingMessage(
   }
 
   if (tx.outcome === 'duplicate' || !tx.message_id) {
-    console.warn(`[INCOMING] Duplicate silently ignored (race condition): ${key.id}`);
+    console.warn(`[INCOMING] Duplicate silently ignored (race condition): ${redactLogText(String(key.id))}`);
     return INBOUND_OK;
   }
 
@@ -1419,7 +1420,7 @@ export async function handleIncomingMessage(
                   const detalhe = (await resp.text().catch(() => '')).slice(0, 200);
                   console.warn(
                     '[OPT-OUT] Confirmacao RECUSADA pelo provedor (rejected, status ' + resp.status + ') para ' +
-                      resolvedPhone.substring(0, 6) + '***' + (detalhe ? ' — ' + detalhe : ''),
+                      resolvedPhone.substring(0, 6) + '***' + (detalhe ? ' — ' + redactLogText(detalhe) : ''),
                   );
                 }
               }
@@ -1435,7 +1436,7 @@ export async function handleIncomingMessage(
         } else if (!suppErr) {
           console.warn('[OPT-OUT] ' + resolvedPhone.substring(0, 6) + '*** ja suprimido (idempotente): confirmacao nao reenviada');
         } else {
-          console.warn('[OPT-OUT] Falha:', suppErr?.message);
+          console.warn('[OPT-OUT] Falha:', redactLogText(String(suppErr?.message ?? 'sem detalhe')));
         }
       } else {
         console.warn('[OPT-OUT] Ignorado (sem campanha recente) para ', resolvedPhone.substring(0, 6) + '***');

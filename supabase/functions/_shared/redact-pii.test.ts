@@ -1,4 +1,4 @@
-import { redactAiMessages, redactDocumentos, redactDocumentosValue, redactSegredos } from "./redact-pii.ts";
+import { redactAiMessages, redactDocumentos, redactDocumentosValue, redactLogText, redactLogValue, redactSegredos } from "./redact-pii.ts";
 import { Logger } from "./validation.ts";
 
 function assertEquals(actual: unknown, expected: unknown, msg = "") {
@@ -121,4 +121,73 @@ Deno.test("Logger nao imprime token nem chave do provedor (IA-059)", () => {
   if (linha.includes("abc123def456ghi789")) throw new Error("bearer vazou: " + linha);
   if (linha.includes("sk-proj-abcdefghij")) throw new Error("chave de provedor vazou: " + linha);
   if (linha.includes("123.456.789-09")) throw new Error("cpf vazou: " + linha);
+});
+
+
+// ── IA-059 (fechamento) — telefone e e-mail do contato também saem mascarados ──
+
+Deno.test("redactLogText mascara telefone do contato e preserva o resto da linha", () => {
+  assertEquals(
+    redactLogText("[OPT-OUT] 5511999998888 adicionado a talkx_blacklist"),
+    "[OPT-OUT] **********888 adicionado a talkx_blacklist",
+  );
+  assertEquals(
+    redactLogText("contato (11) 99999-8888 pediu reembolso"),
+    "contato (**) *****-888 pediu reembolso",
+  );
+});
+
+Deno.test("redactLogText mascara e-mail preservando a inicial e o dominio", () => {
+  assertEquals(
+    redactLogText("falha ao notificar fulano.silva@promo.com.br"),
+    "falha ao notificar f***@promo.com.br",
+  );
+});
+
+Deno.test("redactLogText não mexe em log operacional comum", () => {
+  const txt = "provider=openai status=502 rid=3f2c9a1e durou 1234ms instance=promo-01";
+  assertEquals(redactLogText(txt), txt);
+  // id externo curto e status não são telefone
+  assertEquals(redactLogText("messages.set: synced 12, skipped 0"), "messages.set: synced 12, skipped 0");
+});
+
+Deno.test("redactLogValue mascara aninhado e Error sem perder a estrutura", () => {
+  const ctx = {
+    status: 500,
+    contato: { telefone: "5511999998888", email: "fulano@promo.com.br" },
+    lista: ["cpf 123.456.789-09"],
+  };
+  const saida = redactLogValue(ctx) as typeof ctx;
+  assertEquals(saida.status, 500);
+  assertEquals(saida.contato.telefone, "**********888");
+  assertEquals(saida.contato.email, "f***@promo.com.br");
+  assertEquals(saida.lista, ["cpf ***.***.***-09"]);
+  assertEquals(saida.contato.telefone, (ctx.contato.telefone));
+
+  assertEquals(redactLogValue(new Error("falhou para 5511999998888")), {
+    name: "Error",
+    message: "falhou para **********888",
+  });
+});
+
+Deno.test("Logger imprime telefone e e-mail mascarados (IA-059)", () => {
+  const linhas: string[] = [];
+  const orig = { log: console.log, warn: console.warn, error: console.error };
+  console.log = (l: string) => linhas.push(l);
+  console.warn = (l: string) => linhas.push(l);
+  console.error = (l: string) => linhas.push(l);
+  try {
+    new Logger("evolution-webhook").warn("falha", {
+      telefone: "5511999998888",
+      email: "fulano@promo.com.br",
+      mensagem: "erro do provedor para 5511999998888",
+    });
+  } finally {
+    console.log = orig.log;
+    console.warn = orig.warn;
+    console.error = orig.error;
+  }
+  const linha = linhas.join("\n");
+  if (linha.includes("5511999998888")) throw new Error("telefone vazou: " + linha);
+  if (linha.includes("fulano@promo.com.br")) throw new Error("e-mail vazou: " + linha);
 });
