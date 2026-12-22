@@ -564,7 +564,9 @@ export default function MultiplixView() {
   // do Multiplix — a conexão com `max_chars` declarado recusa o item no worker, e
   // o compositor não pode deixar isso passar só no disparo. Sem conexão escolhida
   // (automática) ou sem `max_chars` declarado vale o teto do Multiplix.
-  const maxCharsDaConexao = whatsappConnectionId
+  // O teto só vale com a lista de conexões já carregada: antes dela chegar (ou
+  // quando a escolha cai e o seletor volta para "Automática") não há teto a aplicar.
+  const maxCharsDaConexao = whatsappConnectionId && sendConnectionsData !== undefined
     ? sendConnections.find((c) => c.id === whatsappConnectionId)?.capabilities.max_chars
     : undefined;
   const messageMaxChars = typeof maxCharsDaConexao === 'number' && Number.isFinite(maxCharsDaConexao) && maxCharsDaConexao > 0
@@ -1266,7 +1268,7 @@ export default function MultiplixView() {
             <MultiplixConnectionPicker
               value={whatsappConnectionId}
               onChange={setWhatsappConnectionId}
-              messageLength={messageTemplate.trim().length}
+              messageLength={messageTemplate.length}
             />
           </div>
 

@@ -102,6 +102,18 @@ describe('MultiplixView — teto da conexão escolhida trava o disparo', () => {
     expect(screen.getByText(/1025\/1024/)).toBeInTheDocument();
   });
 
+  it('espaços no fim entram no teto da conexão, igual ao botão', async () => {
+    render(<MultiplixView />);
+    await selecionarEmpresaA();
+    await escolherPrincipal();
+
+    // 1024 caracteres + 10 espaços: o aviso do seletor conta os mesmos 1034 que
+    // o botão (antes contava "1024" e dizia que cabia, enquanto o disparo travava).
+    escrever(`${'x'.repeat(1024)}${' '.repeat(10)}`);
+    expect(salvar()).toBeDisabled();
+    expect(await screen.findByText(/a sua tem 1\.034/)).toBeInTheDocument();
+  });
+
   it('sem conexão escolhida vale o limite global de 65536', async () => {
     render(<MultiplixView />);
     await selecionarEmpresaA();
