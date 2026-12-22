@@ -36,6 +36,8 @@ if [[ "${1:-}" == "container" && "${2:-}" == "inspect" ]]; then
     missing_container) exit 1 ;;
     killed_container) printf 'true\n'; exit 0 ;;   # docker kill nao remove o container
     running_container) printf 'true\n'; exit 0 ;;
+    # Existe e esta parado: o rm -f do dono remove e a limpeza roda.
+    fixtures_alheias_container) printf 'false\n'; exit 0 ;;
     *) printf 'false\n'; exit 0 ;;
   esac
 fi
@@ -166,11 +168,12 @@ grep -q 'DROP ROLE IF EXISTS "anon"' "$TMPDIR_TEST/psql.log" \
 # dropasse, o CREATE ROLE do proximo morreria com `role "anon" does not exist`
 # -- foi a falha do DB Guard nas PRs #4473/#4474 (runs 51158309900 e 51169663469).
 # O rm do dono sem estado (caso 5b) continua removendo as fixtures.
->"$TMPDIR_TEST/psql.log"
 # Snapshot sem as fixtures: o cluster tinha so as roles do servico quando este
 # container subiu, o que faz as tres aparecerem como "criadas depois dele".
-: > "$DOCKER_SHIM_STATE_DIR/killed_container.roles"
-FIXTURES_ATUAIS=1 "$SHIM" rm -f killed_container 2>/dev/null || true
+# O log e esvaziado DEPOIS, para que o DROP ROLE do caso anterior nao conte.
+: > "$DOCKER_SHIM_STATE_DIR/fixtures_alheias_container.roles"
+>"$TMPDIR_TEST/psql.log"
+FIXTURES_ATUAIS=1 "$SHIM" rm -f fixtures_alheias_container 2>/dev/null || true
 for role in anon authenticated service_role; do
   if grep -q "DROP ROLE IF EXISTS \"$role\"" "$TMPDIR_TEST/psql.log"; then
     fail "rm com fixtures de outro contrato: dropou $role"
