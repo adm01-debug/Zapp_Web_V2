@@ -106,20 +106,22 @@ export function registrarDesfechoDaSugestao(entrada: AiSuggestionOutcomeInput): 
     }
     // Mocks de teste e cliente sem tabela tipada não têm `from`. `ai_suggestion_outcomes`
     // entra em `types.ts` pelo bot de types-sync depois do apply, por isso o cast aqui.
-    const cliente = supabase as unknown as {
-      from?: (tabela: string) => { insert?: (v: unknown) => Promise<unknown> | undefined };
+    type ClienteOutcome = {
+      from?: (tabela: string) => { insert?: (v: unknown) => PromiseLike<unknown> | undefined } | undefined;
     };
+    const cliente = supabase as unknown as ClienteOutcome;
     if (typeof cliente.from !== 'function') return;
+    const consulta = cliente.from('ai_suggestion_outcomes');
+    if (!consulta || typeof consulta.insert !== 'function') return;
+    const envio = consulta.insert(linha);
+    if (!envio || typeof envio.then !== 'function') return;
 
-    void cliente
-      .from('ai_suggestion_outcomes')
-      .insert(linha)
-      .then(
-        () => undefined,
-        (erro: unknown) => {
-          log.warn('IA-060: não foi possível registrar o desfecho da sugestão', erro instanceof Error ? erro.message : erro);
-        },
-      );
+    void envio.then(
+      () => undefined,
+      (erro: unknown) => {
+        log.warn('IA-060: não foi possível registrar o desfecho da sugestão', erro instanceof Error ? erro.message : erro);
+      },
+    );
   } catch (erro) {
     log.warn('IA-060: falha inesperada ao registrar o desfecho da sugestão', erro instanceof Error ? erro.message : erro);
   }
