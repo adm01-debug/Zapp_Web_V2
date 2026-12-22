@@ -25,6 +25,11 @@ vi.mock('@/hooks/auth/useAuth', () => ({
   useAuth: (...args: unknown[]) => mockUseAuth(...args),
 }));
 
+const mockAttachProductCard = vi.hoisted(() => vi.fn());
+vi.mock('@/services/catalog-product-card.service', () => ({
+  attachProductCardToMessage: (...args: unknown[]) => mockAttachProductCard(...args),
+}));
+
 const mockSendOutboundMessage = vi.hoisted(() => vi.fn());
 vi.mock('@/services/outbound-message.service', () => ({
   sendOutboundMessage: (...args: unknown[]) => mockSendOutboundMessage(...args),
@@ -113,6 +118,8 @@ beforeEach(() => {
   mockSendOutboundMessage.mockReset();
   mockLogCatalogSendEvent.mockReset();
   mockLogCatalogSendEvent.mockResolvedValue(undefined);
+  mockAttachProductCard.mockReset();
+  mockAttachProductCard.mockResolvedValue(true);
 });
 
 describe('R2-MOD-007 — resultado do envio em lote do catálogo', () => {
@@ -165,5 +172,23 @@ describe('R2-MOD-007 — resultado do envio em lote do catálogo', () => {
     expect(mockToast.success).toHaveBeenCalledTimes(1);
     expect(mockToast.warning).not.toHaveBeenCalled();
     expect(onSent).toHaveBeenCalledWith(['p1', 'p2']);
+  });
+
+  it('FID-45 — cada produto enviado anexa o cartão SÓ à sua primeira mensagem', async () => {
+    responderEnvio([]);
+    const onSent = renderDialog([
+      product({ id: 'p1', name: 'Caneta Bambu', sku: 'CB-001', sale_price: 12.5, primary_image_url: 'https://x/1.jpg' }),
+      product({ id: 'p2', name: 'Caneca', sku: 'CN-002', sale_price: 30, primary_image_url: 'https://x/2.jpg' }),
+    ]);
+
+    iniciarEnvio();
+
+    await waitFor(() => expect(onSent).toHaveBeenCalled());
+    await waitFor(() => expect(mockAttachProductCard).toHaveBeenCalledTimes(2));
+    expect(mockAttachProductCard).toHaveBeenCalledWith('msg-https://x/1.jpg', {
+      productId: 'p1', name: 'Caneta Bambu', sku: 'CB-001', variantLabel: null,
+      salePrice: 12.5, imageUrl: 'https://x/1.jpg', catalog: 'promogifts',
+    });
+    expect(mockAttachProductCard).toHaveBeenCalledWith('msg-https://x/2.jpg', expect.objectContaining({ productId: 'p2' }));
   });
 });

@@ -26,7 +26,7 @@ import { useToast } from '@/hooks/ui/use-toast';
 import { QuarantineBadge } from '@/components/security/QuarantineBadge';
 import { LinkPreviewCard } from './LinkPreviewCard';
 import { ProductMessageCard } from './ProductMessageCard';
-import { readProductCard } from './productCardMessage';
+import { readProductCard } from '@/lib/productCard';
 import {
   PRIVATE_MEDIA_BUCKETS,
   parseSupabaseStorageObjectUrl,
@@ -377,17 +377,20 @@ export const MessageBubble = memo(function MessageBubble({
                   </div>
                 )}
 
+                {/* FID-45 — o cartão do produto fica no balão independente do
+                    tipo/caption: o envio real manda a 1ª foto com a mensagem no
+                    caption, então amarrá-lo ao texto o sumiria quando a legenda
+                    fosse vazia. Ordem: mídia, cartão, texto. */}
+                {productCard && (
+                  <div className="mb-1.5">
+                    <ProductMessageCard card={productCard} isSent={isSent} />
+                  </div>
+                )}
+
                 {message.content && !respostaInterativa && message.type !== 'audio' && message.type !== 'location' && message.type !== 'video' && message.type !== 'document' && message.type !== 'sticker' && message.type !== 'unsupported' && (
                   <>
                   {message.link_preview && (
                     <LinkPreviewCard preview={message.link_preview} isSent={isSent} />
-                  )}
-                  {/* FID-45 — o cartão fica acima do texto, como a prévia do link: a
-                      mensagem que o cliente recebeu continua inteira abaixo dele. */}
-                  {productCard && (
-                    <div className="mb-1.5">
-                      <ProductMessageCard card={productCard} isSent={isSent} />
-                    </div>
                   )}
                   <p className="chat-message-text whitespace-pre-wrap leading-[1.45]">
                     {searchQuery && highlightedMessageIds?.has(message.id) ? <HighlightedText text={message.content} query={searchQuery} /> : message.content}

@@ -16,7 +16,7 @@ import { ProductDetailDialog } from '@/components/catalog/ProductDetailDialog';
 import { useExternalProduct } from '@/hooks/integrations/useExternalCatalog';
 import { formatBRL } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
-import type { ProductCardData } from './productCardMessage';
+import type { ProductCardData } from '@/lib/productCard';
 
 interface ProductMessageCardProps {
   card: ProductCardData;
