@@ -49,7 +49,7 @@ ou rota vazia derrubam o teste até este arquivo ser atualizado.
 | `settings` | `SettingsView` | `src/components/settings/SettingsView.tsx` | Full | `src/components/settings/SettingsView.tsx` |
 | `docs` | `SystemFeaturesView` | `src/components/docs/SystemFeaturesView.tsx` | Partial | `src/components/docs/SystemFeaturesView.tsx` |
 | `chatbot` | `ChatbotFlowsView` | `src/components/chatbot/ChatbotFlowsView.tsx` | Full | `src/hooks/integrations/useChatbotFlows.ts` |
-| `automations` | `AutomationsManager` | `src/components/automations/AutomationsManager.tsx` | Partial | `src/components/automations/AutomationsManager.tsx` |
+| `automations` | `AutomationsManager` | `src/components/automations/AutomationsManager.tsx` | Full | `src/hooks/system/useUserRole.ts` |
 | `integrations` | `IntegrationsHub` | `src/components/integrations/IntegrationsHub.tsx` | Partial | `src/components/integrations/IntegrationsHub.tsx` |
 | `privacy` | `LGPDComplianceView` | `src/components/compliance/LGPDComplianceView.tsx` | Full | `src/components/compliance/LGPDComplianceView.tsx` |
 | `tasks` | `TasksModule` | `src/vendor/promo-tarefas/components/tasks/TasksModule.tsx` | Full | `src/vendor/promo-tarefas/components/tasks/TasksModule.tsx` |

@@ -1,18 +1,35 @@
-import { LayoutList, Kanban, CalendarDays } from 'lucide-react';
+import { LayoutList, Kanban, CalendarDays, SlidersHorizontal, Bot } from 'lucide-react';
 import { motion, LayoutGroup, useReducedMotion } from 'framer-motion';
 
-export type TaskMode = 'list' | 'board' | 'agenda';
+export type TaskMode = 'list' | 'board' | 'agenda' | 'regras' | 'robos';
 
 const MODES: Array<{ mode: TaskMode; label: string; Icon: React.ComponentType<{className?: string}> }> = [
   { mode: 'list',   label: 'Lista',   Icon: LayoutList  },
   { mode: 'board',  label: 'Quadro',  Icon: Kanban      },
   { mode: 'agenda', label: 'Agenda',  Icon: CalendarDays },
+  { mode: 'regras', label: 'Regras',  Icon: SlidersHorizontal },
+  { mode: 'robos',  label: 'Robôs',   Icon: Bot },
 ];
 
-interface Props { mode: TaskMode; onChange: (m: TaskMode) => void; }
+/**
+ * Os três modos de SEMPRE. `regras` (RG-01) e `robos` (RG-02) são configuração,
+ * não formas de ver tarefa: cada um só entra quando o hospedeiro registra a
+ * capacidade correspondente no adaptador, e por isso ficam de fora deste
+ * padrão — quem não registra nenhuma continua com os mesmos três botões e o
+ * mesmo atalho 1/2/3 de antes.
+ */
+export const MODOS_PADRAO: readonly TaskMode[] = ['list', 'board', 'agenda'];
 
-export function ModeSwitcher({ mode, onChange }: Props) {
+interface Props {
+  mode: TaskMode;
+  onChange: (m: TaskMode) => void;
+  /** Quais modos mostrar, na ordem. Omitido = os três de sempre. */
+  modos?: readonly TaskMode[];
+}
+
+export function ModeSwitcher({ mode, onChange, modos = MODOS_PADRAO }: Props) {
   const reduce = useReducedMotion();
+  const visiveis = MODES.filter((m) => modos.includes(m.mode));
   return (
     <LayoutGroup id="tasks-mode">
       <div
@@ -20,7 +37,7 @@ export function ModeSwitcher({ mode, onChange }: Props) {
         data-mode={mode}
         className="flex h-11 items-center rounded-xl border border-border bg-card p-1 gap-1"
       >
-        {MODES.map(({ mode: m, label, Icon }) => {
+        {visiveis.map(({ mode: m, label, Icon }) => {
           const active = mode === m;
           return (
             <button
