@@ -46,6 +46,23 @@ Sete arquivos sairam de B e C para `C-MANTIDO` depois da reconferencia do dono c
 
 A mesma reconferencia confirmou a classificacao **C** de `src/components/dashboard/MetricComponents.tsx`, que o C16 dava como falso positivo: medido em `origin/main`, `grep -rn "MetricComponents" src` e `grep -rn "from '@/components/dashboard/metrics'" src` devolvem **0 importadores**, entao a ilha `MetricComponents.tsx` + `dashboard/metrics/*` so importa a si mesma.
 
+### Reconferencia de 23/12/2026 — re-scan na main e os 8 arquivos novos
+
+Re-scan em `origin/main` no commit `8da90c0024`: **136 orfaos** de 2.177 arquivos de produto (4.527 em `src/`, 2.045 alcancaveis). O numero muda porque a `main` ganhou 114 arquivos em nove dias, nao porque algo regrediu:
+
+```
+SAIRAM (3):   src/hooks/auth/useSecureProfile.ts             <- item A, LIGADO
+              src/components/inbox/chat/dialogKeys.ts         <- estava em PR aberta, ligado
+              src/components/talkx/help/recordTalkXHelpView.ts
+ENTRARAM (8): 7 de vendor/promo-tarefas + hooks/integrations/useMultiplixDraftAutosave.ts
+131 - 3 + 8 = 136
+```
+
+Os 8 que entraram estao classificados neste CSV: **1 B** e **7 D**, nenhum A.
+
+- `hooks/integrations/useMultiplixDraftAutosave.ts` — **B**. A tela viva ja faz o autosave inline: `MultiplixView.tsx:201` declara `autosaveEstado` com `'ocioso' | 'salvando' | 'salvo' | 'erro'` e `:202` o `autosaveEm`; o hook orfao usa `'idle' | 'saving' | 'saved' | 'error'` (linha 30). Ligar criaria segunda fonte para o mesmo estado. O ponto de ligacao esta em tres PRs abertas (#4433, #4447 e #4401 tocam `MultiplixView.tsx`).
+- Os outros 7 sao a ilha do **modulo vendorizado `promo-tarefas`** — **D**. Os proprios cabecalhos dizem o que sao: "a fonte que qualquer sistema fora do Zapp registra para ligar o modulo ao proprio banco", "a vitrine para o sistema que adota o modulo ver as pecas juntas" e "dados de DEMONSTRACAO". O ponto de entrada da ilha, `vendor/promo-tarefas/index.ts`, ja estava na lista como em PR aberta (#3869).
+
 ## 2. Por area
 
 | Area | Itens | A | B | C | C-MANT | D | Em PR |
