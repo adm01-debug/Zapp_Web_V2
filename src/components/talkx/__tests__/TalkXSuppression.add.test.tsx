@@ -191,20 +191,21 @@ describe('TalkXSuppression · Ações da lista no rail (X182/T06-053)', () => {
     // caiu quando o E53 entrou: as ações abrem o diálogo de importação e geram
     // o CSV — o caminho real está em `TalkXSuppression.importExport.test.tsx`.
     expect(screen.getByRole('button', { name: /Importar lista/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Exportar lista/i })).toBeTruthy();
+    // ZAPP-07: a lista de supressão nao sai mais do sistema, então não há exportação.
+    expect(screen.queryByRole('button', { name: /Exportar lista/i })).toBeNull();
     expect(screen.queryByText(/ainda não estão disponíveis/i)).toBeNull();
   });
 
-  it('o card não promete nada além das cinco ações que existem', async () => {
+  it('o card não promete nada além das quatro ações que existem', async () => {
     renderView();
 
     const card = (await screen.findByText('Ações da lista')).closest('section');
     expect(card).toBeTruthy();
 
-    // Cinco ações vivas: adicionar, motivos, histórico, importar e exportar.
+    // Quatro ações vivas: adicionar, motivos, histórico e importar.
     // Nenhuma desabilitada e nenhum texto de "%s em breve".
     const botoes = Array.from(card!.querySelectorAll('button'));
-    expect(botoes.map((b) => b.textContent ?? '')).toHaveLength(5);
+    expect(botoes.map((b) => b.textContent ?? '')).toHaveLength(4);
     expect(botoes.every((b) => !b.hasAttribute('disabled'))).toBe(true);
     expect(card!.textContent ?? '').not.toMatch(/em breve|desabilitad|indisponível/i);
   });

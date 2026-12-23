@@ -11,11 +11,14 @@ import { TelemetryCharts } from "@/components/admin/telemetry/TelemetryCharts";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ClientErrorsPanel } from "./admin-telemetria/ClientErrorsPanel";
 import { CrmSyncHealthPanel } from "./admin-telemetria/CrmSyncHealthPanel";
+import { CrmOutboxCadastroPendentePanel } from "./admin-telemetria/CrmOutboxCadastroPendentePanel";
 import { AudioRepairPanel } from "./admin-telemetria/AudioRepairPanel";
 import { OperationsMetricsPanel } from "./admin-telemetria/OperationsMetricsPanel";
 import { SystemHealthPanel } from "./admin-telemetria/SystemHealthPanel";
 import { AiJobsPanel } from "./admin-telemetria/AiJobsPanel";
 import { SearchboxUsagePanel } from "./admin-telemetria/SearchboxUsagePanel";
+import { ExternalEcosystemPanel } from "./admin-telemetria/ExternalEcosystemPanel";
+import { ExternalChannelRoutingPanel } from "./admin-telemetria/ExternalChannelRoutingPanel";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -125,6 +128,7 @@ export default function AdminTelemetriaPage() {
           <TabsTrigger value="saude">Saúde do sistema</TabsTrigger>
           <TabsTrigger value="fila-ia">Fila de IA</TabsTrigger>
           <TabsTrigger value="search-box">Search Box</TabsTrigger>
+          <TabsTrigger value="ecossistema">Ecossistema externo</TabsTrigger>
         </TabsList>
 
         <TabsContent value="consultas" className="space-y-6 mt-4">
@@ -215,6 +219,9 @@ export default function AdminTelemetriaPage() {
 
         <TabsContent value="crm-sync" className="space-y-6 mt-4">
           <CrmSyncHealthPanel />
+          {/* Irmão, não filho: a triagem de cadastro lê a view direto e precisa aparecer mesmo
+              quando a RPC de saúde recusa ou falha — são duas leituras independentes. */}
+          <CrmOutboxCadastroPendentePanel />
         </TabsContent>
 
         <TabsContent value="audios" className="space-y-6 mt-4">
@@ -235,6 +242,11 @@ export default function AdminTelemetriaPage() {
 
         <TabsContent value="search-box" className="space-y-6 mt-4">
           <SearchboxUsagePanel />
+        </TabsContent>
+
+        <TabsContent value="ecossistema" className="space-y-6 mt-4">
+          <ExternalEcosystemPanel />
+          <ExternalChannelRoutingPanel />
         </TabsContent>
       </Tabs>
     </div>
