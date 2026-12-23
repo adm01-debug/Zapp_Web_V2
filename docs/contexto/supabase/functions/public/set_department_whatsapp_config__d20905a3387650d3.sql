@@ -5,13 +5,14 @@ CREATE OR REPLACE FUNCTION public.set_department_whatsapp_config(p_department_id
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 DECLARE
-  -- Ator da auditoria (nao e decisao de autorizacao: quem autoriza e public.is_admin_or_supervisor).
   v_profile_id   uuid := public.current_profile_id();
-  -- Estado ARMAZENADO depois do UPDATE (nao o parametro recebido).
+  v_vault_ok     boolean := to_regclass('vault.secrets') IS NOT NULL
+                            AND to_regprocedure('vault.create_secret(text,text,text)') IS NOT NULL
+                            AND to_regprocedure('vault.update_secret(uuid,text)') IS NOT NULL;
+  v_secret_name  text := 'department_whatsapp_api_key_' || p_department_id::text;
+  v_vault_id     uuid;
   v_has_api_key  boolean;
 BEGIN
-  -- Guarda canonica: a MESMA da leitura e a mesma fonte (public.user_roles via
-  -- is_admin_or_supervisor). profiles.role nao autoriza nada aqui.
   IF NOT public.is_admin_or_supervisor(auth.uid()) THEN
     RETURN jsonb_build_object('ok', false, 'error', 'not_authorized');
   END IF;
@@ -20,20 +21,43 @@ BEGIN
     RETURN jsonb_build_object('ok', false, 'error', 'invalid_mode');
   END IF;
 
-  UPDATE public.departments
-  SET
-    whatsapp_mode        = p_whatsapp_mode,
-    whatsapp_api_key     = COALESCE(p_api_key, whatsapp_api_key),
-    whatsapp_instance_id = COALESCE(p_instance_id, whatsapp_instance_id),
-    updated_at           = now()
-  WHERE id = p_department_id
-  RETURNING (NULLIF(whatsapp_api_key, '') IS NOT NULL) INTO v_has_api_key;
-
-  IF NOT FOUND THEN
+  IF NOT EXISTS (SELECT 1 FROM public.departments WHERE id = p_department_id) THEN
     RETURN jsonb_build_object('ok', false, 'error', 'department_not_found');
   END IF;
 
-  -- Auditoria sem a chave: guarda o modo e se existe chave ARMAZENADA, nunca o segredo.
+  -- Chave enviada: guarda no Vault (cria na primeira vez, atualiza a partir da segunda).
+  IF p_api_key IS NOT NULL AND btrim(p_api_key) <> '' THEN
+    IF NOT v_vault_ok THEN
+      RETURN jsonb_build_object('ok', false, 'error', 'vault_unavailable');
+    END IF;
+
+    SELECT s.id INTO v_vault_id
+    FROM vault.secrets s
+    WHERE s.name = v_secret_name
+    LIMIT 1;
+
+    IF v_vault_id IS NULL THEN
+      v_vault_id := vault.create_secret(p_api_key, v_secret_name,
+        'SL-062: chave da instancia WhatsApp do departamento ' || p_department_id::text);
+    ELSE
+      PERFORM vault.update_secret(v_vault_id, p_api_key);
+    END IF;
+  ELSE
+    -- "em branco = manter atual".
+    SELECT d.whatsapp_api_key_vault_id INTO v_vault_id
+    FROM public.departments d
+    WHERE d.id = p_department_id;
+  END IF;
+
+  UPDATE public.departments
+  SET
+    whatsapp_mode          = p_whatsapp_mode,
+    whatsapp_api_key_vault_id = COALESCE(v_vault_id, whatsapp_api_key_vault_id),
+    whatsapp_instance_id   = COALESCE(p_instance_id, whatsapp_instance_id),
+    updated_at             = now()
+  WHERE id = p_department_id
+  RETURNING whatsapp_api_key_vault_id IS NOT NULL INTO v_has_api_key;
+
   INSERT INTO public.department_audit_logs(department_id, action, profile_id, details)
   VALUES (
     p_department_id,
