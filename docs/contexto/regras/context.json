@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "8da90c00242c9b2941da4143f78dd2723b89df77",
+  "sha": "4bd0f9fb1fe75cc8536af44bb783f81d0dbcce8a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-23 12:05 UTC",
+  "generated_at": "2026-12-23 23:28 UTC",
   "files_total": 15450,
   "code_files": 8894,
   "code_lines": 1359830
@@ -489953,10 +489953,25 @@
   }
  },
  "git": {
-  "sha": "8da90c00242c9b2941da4143f78dd2723b89df77",
+  "sha": "4bd0f9fb1fe75cc8536af44bb783f81d0dbcce8a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4bd0f9fb",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): campo de contato e captura rapida mostram o anel de foco (#4112)",
+    "files": [
+     "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l11.md",
+     "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l20.md",
+     "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l25.md",
+     "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l30.md",
+     "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l6.md",
+     "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l7.md",
+     "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l9.md"
+    ]
+   },
    {
     "sha": "8da90c00",
     "date": "2026-12-23",
@@ -490351,23 +490366,12 @@
     "files": [
      "supabase/migrations/20261219266000_indice_reaper_lease_ai_jobs.sql"
     ]
-   },
-   {
-    "sha": "c42438eb",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(transcricao): gravar o motivo da recusa do provedor e não derrubar a edge sem a credencial do fallback (#4307)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/ai-transcribe-audio/index.test.ts",
-     "supabase/functions/ai-transcribe-audio/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    9
+    8
    ],
    [
     "ESTADO.md",
@@ -490402,8 +490406,32 @@
     2
    ],
    [
-    "supabase/functions/ai-transcribe-audio/index.ts",
-    2
+    "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l11.md",
+    1
+   ],
+   [
+    "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l20.md",
+    1
+   ],
+   [
+    "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l25.md",
+    1
+   ],
+   [
+    "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l30.md",
+    1
+   ],
+   [
+    "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l6.md",
+    1
+   ],
+   [
+    "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l7.md",
+    1
+   ],
+   [
+    "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l9.md",
+    1
    ],
    [
     "src/__tests__/a11y/icon-buttons-baseline.json",
@@ -490419,30 +490447,6 @@
    ],
    [
     "src/components/inbox/chat/QuickActionChips.tsx",
-    1
-   ],
-   [
-    "docs/auditoria-design/AUDITORIA.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/BRIEFING.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/PADRAO-ALVO.md",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/evolution-go-adapter.ts",
-    1
-   ],
-   [
-    "scripts/ci/docs-estado-registry-convention.unit.mjs",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8da90c00242c9b2941da4143f78dd2723b89df77",
+  "commit": "4bd0f9fb1fe75cc8536af44bb783f81d0dbcce8a",
   "branch": "main",
-  "data_commit": "2026-12-23T12:03:21Z",
+  "data_commit": "2026-12-23T20:30:37Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4bd0f9fb",
+    "data": "2026-12-23",
+    "assunto": "fix(a11y): campo de contato e captura rapida mostram o anel de foco (#4112)"
+   },
    {
     "sha": "8da90c00",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "fe6b5c49",
     "data": "2026-12-21",
     "assunto": "fix(talkx): religa o job de recalculo do RFM (X040) que ficou desligado (#4321)"
-   },
-   {
-    "sha": "bd682c49",
-    "data": "2026-12-21",
-    "assunto": "chore(db): sincronizar artefatos derivados do banco (#4325)"
    }
   ],
-  "arquivos_mudados_7d": 519,
+  "arquivos_mudados_7d": 517,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -254,10 +254,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
     "mudancas": 6
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
     "mudancas": 5
    },
    {
