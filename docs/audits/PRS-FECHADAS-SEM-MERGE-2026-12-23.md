@@ -36,12 +36,25 @@ Eventos e Ecossistema e as 4 migrations correspondentes - existe em #4264,
 | Lote de integracoes (IA-074/108/139/151, Sentry, ZAPP-14, deeplink) | #4237, #4355, #4262 | #4264, #4257 |
 | CI, contratos e scripts de auditoria | #4235, #4422, #4416, #4256 | #4233, #4345, #4177 |
 | Ledger e documentacao | #4232 | #4264, #4257 |
-| Seguranca (IA-059 logs, ZAPP-08/09 teto de leitura, SEC-05 SIP) | #4444, #4410, #4443, #4406, #4251 | #4244, #4138, #4177 |
-| Webhook E32 (instancia desconhecida) | #4441, #4427 | #4458 |
-| Tarefas (verify_jwt), atributos CRM no Talk X | #4481, #4468, #4326 | #4340, #4321 |
-| Avatar bucket privado, mencoes Team Chat, business-hours | #4390, #4392, #4331 | #4264, #4257 |
+| Seguranca (IA-059 logs, ZAPP-08/09 teto de leitura, SEC-05 SIP) | #4444, #4410, #4443, #4406, #4251 | #4264, #4257, #4228 (verificado arquivo a arquivo) |
+| Webhook E32 (instancia desconhecida) | #4441, #4427 | #4264, #4257, #4228 (verificado arquivo a arquivo) |
+| `tarefas-api` com `verify_jwt=false` (HMAC) | #4481, #4468 | #4340 (aberta, `MERGEABLE`: a secao `[functions.tarefas-api]` so existe la) |
+| Atributos do CRM no Talk X (despachante) | #4326 | #4321 (aberta) |
+| Avatar bucket privado, mencoes Team Chat, business-hours | #4390, #4392, #4331 | #4264, #4257, #4228 (verificado arquivo a arquivo) |
 | Bitrix - ondas de remocao (SIP, codigo) | #4397, #4310 | #4397 (aberta), #4376 |
 | Dependabot | #4241 | descartavel por natureza |
+
+## Verificacao
+
+Arquivos conferidos presentes nestas PRs abertas (por `git cat-file -e`):
+
+- `supabase/functions/_shared/chatbot-engine.ts` - #4264, #4257, #4228 e #4345;
+- `src/components/admin/EventosTab.tsx` e `EcossistemaTab.tsx` - idem;
+- `supabase/migrations/20261219206000_painel_eventos_operacao.sql` - idem;
+- `docs/integracoes/zapp-messaging-api.yaml` - idem;
+- `supabase/config.toml` com `[functions.tarefas-api]` - #4340. A secao **nao**
+  existe no `config.toml` da main em 23/12/2026, o que confirma que o trabalho
+  do #4481/#4468 ainda depende do #4340 entrar.
 
 ## PRs cujo conteudo so existia na branch fechada e voltou a circular
 
