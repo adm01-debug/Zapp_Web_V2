@@ -76,7 +76,10 @@ export function useLeaderboard() {
   // e a seta de subiu/caiu e a celebracao de 1o lugar nunca disparam (bug confirmado
   // em useLeaderboard.ts). Agente sem leitura anterior (1a carga ou recem-entrou no
   // ranking) cai no fallback row.rank, sem variacao ficticia.
-  const previousRanksRef = useRef<Record<string, number>>({});
+  // A memoria do rank e POR PERIODO: a RPC `dashboard_leaderboard` recalcula o rank dentro
+  // do recorte (hoje/semana/mes), entao comparar a posicao do mes com a de hoje inventava
+  // variacao. DASH-059: chave = periodo.
+  const previousRanksRef = useRef<Record<string, Record<string, number>>>({});
 
   // Antes, fetchLeaderboard tinha deps [] e sempre buscava agent_stats (contadores
   // all-time) -- o useEffect refazia a chamada ao trocar timeRange, mas a query
@@ -122,7 +125,7 @@ export function useLeaderboard() {
           achievementsByProfile[a.profile_id].push(a.achievement_type);
       });
 
-      const previousRanks = previousRanksRef.current;
+      const previousRanks = previousRanksRef.current[period] ?? {};
       setAgents(rows.map(row => ({
         id: row.profile_id, profile_id: row.profile_id,
         name: row.name || 'Agente', avatar: row.avatar || undefined,
@@ -141,7 +144,7 @@ export function useLeaderboard() {
         isOnline: false,
       })));
       // Snapshot pra PROXIMA leitura comparar contra este rank (nao contra ele mesmo).
-      previousRanksRef.current = Object.fromEntries(rows.map(row => [row.profile_id, row.rank]));
+      previousRanksRef.current[period] = Object.fromEntries(rows.map(row => [row.profile_id, row.rank]));
     } catch (error) {
       log.error('Error fetching leaderboard:', error);
       // Só a leitura ATUAL publica o erro: uma resposta antiga que falhou depois da troca

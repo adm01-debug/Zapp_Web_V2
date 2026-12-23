@@ -22,7 +22,7 @@ copilot_help_requests_select [command=SELECT; roles=authenticated; PERMISSIVE]
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -37,6 +37,8 @@ copilot_help_requests_select [command=SELECT; roles=authenticated; PERMISSIVE]
 | 3 | `contact_id` | `uuid` | não |  |  |  |
 | 4 | `seller_id` | `uuid` | não |  |  |  |
 | 5 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 6 | `resolved_at` | `timestamp with time zone` | sim |  |  |  |
+| 7 | `resolved_by` | `uuid` | sim |  |  |  |
 
 
 ## Constraints
@@ -50,6 +52,7 @@ copilot_help_requests_select [command=SELECT; roles=authenticated; PERMISSIVE]
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| copilot_help_requests_open_per_conversation | btree | conversation_id | sim | sim | `(resolved_at IS NULL)` | `CREATE UNIQUE INDEX copilot_help_requests_open_per_conversation ON public.copilot_help_requests USING btree (conversation_id) WHERE (resolved_at IS NULL)` |
 | copilot_help_requests_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX copilot_help_requests_pkey ON public.copilot_help_requests USING btree (id)` |
 
 
@@ -74,6 +77,16 @@ copilot_help_requests_select [command=SELECT; roles=authenticated; PERMISSIVE]
 | roles | authenticated |
 | USING | `((seller_id = ( SELECT auth.uid() AS uid)) OR is_admin_or_supervisor(( SELECT auth.uid() AS uid)))` |
 | WITH CHECK |  |
+
+### `copilot_help_requests_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `is_admin_or_supervisor(auth.uid())` |
+| WITH CHECK | `(is_admin_or_supervisor(auth.uid()) AND (resolved_by = auth.uid()))` |
 
 
 ## Triggers

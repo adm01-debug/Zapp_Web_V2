@@ -2,7 +2,7 @@ import { renderHook, waitFor, act } from '@testing-library/react';
 import { createElement } from 'react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 
 import { callGmailFunction } from '@/hooks/gmail/gmailApi';
 import { supabase } from '@/integrations/supabase/client';
@@ -125,11 +125,10 @@ describe('useGmail', () => {
 
     it('fallback para supabase.rpc quando callGmailFunction lança', async () => {
       vi.mocked(callGmailFunction).mockRejectedValue(new Error('network'));
-      vi.mocked(supabase.rpc).mockResolvedValue({
+      (supabase.rpc as unknown as Mock).mockResolvedValue({
         data: [{ id: 'acc2', email_address: 'b@c.com', is_active: true, sync_status: null, last_sync_at: null, last_error: null, created_at: '' }],
         error: null,
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      } as any);
+      });
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       vi.mocked(supabase.from).mockImplementation(() => makeFromChain() as any);
 
@@ -143,8 +142,7 @@ describe('useGmail', () => {
 
     it('rpc error: query falha e accounts permanece []', async () => {
       vi.mocked(callGmailFunction).mockRejectedValue(new Error('network'));
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      vi.mocked(supabase.rpc).mockResolvedValue({ data: null, error: new Error('rpc fail') } as any);
+      (supabase.rpc as unknown as Mock).mockResolvedValue({ data: null, error: new Error('rpc fail') });
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       vi.mocked(supabase.from).mockImplementation(() => makeFromChain() as any);
 

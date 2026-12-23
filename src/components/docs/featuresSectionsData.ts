@@ -312,7 +312,7 @@ export const sections: FeatureSection[] = [
     items: [
       "Evolution API (WhatsApp) — 60+ endpoints", "Evolution API — Webhook de recebimento",
       "Evolution API — Sync de dados", "WhatsApp Cloud API — Webhook",
-      "Bitrix24 CRM (bidirecional)", "ElevenLabs (TTS)", "ElevenLabs (Scribe Token)",
+      "ElevenLabs (TTS)", "ElevenLabs (Scribe Token)",
       "Mapbox (mapas)", "Lovable AI Gateway (IA sem API key)", "WebAuthn (passkeys)",
       "contact_tags_ext — tags de contato do banco externo CRM (contrato externo)"
     ]
@@ -371,7 +371,6 @@ export const sections: FeatureSection[] = [
       "sentiment-alert — Alertas de sentimento",
       "elevenlabs-tts — Text-to-Speech",
       "elevenlabs-scribe-token — Token Scribe",
-      "bitrix-api — Integração Bitrix24",
       "get-mapbox-token — Token Mapbox",
       "webauthn — Operações WebAuthn",
       "detect-new-device — Detecção de dispositivo",

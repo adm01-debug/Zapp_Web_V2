@@ -41,10 +41,10 @@ export interface CapacidadeBloqueada {
 // O tipo gerado ainda não conhece as tabelas desta migration (types.ts é
 // regenerado do banco): o cast some quando a regeneração rodar.
 type Resultado = Promise<{ data: unknown; error: unknown }>;
-const rpc = supabase.rpc.bind(supabase) as unknown as (
+const rpc = (supabase as unknown as { rpc: (
   fn: string,
   args?: Record<string, unknown>,
-) => Resultado;
+) => Resultado }).rpc.bind(supabase);
 const tabela = supabase.from.bind(supabase) as unknown as (nome: string) => {
   select: (colunas: string) => { order: (col: string, opts: { ascending: boolean }) => { limit: (n: number) => Resultado } };
 };

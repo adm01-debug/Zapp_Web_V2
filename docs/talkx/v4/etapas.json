@@ -771,7 +771,7 @@
  {
   "id": "X039",
   "fase": 4,
-  "titulo": "Trazer negócios ganhos do Bitrix24 para `contact_purchases` em modo somente leitura",
+  "titulo": "[CANCELADA em 2026-12-21 — Bitrix24 removido na Onda 1] Trazer negócios ganhos do Bitrix24 para `contact_purchases` em modo somente leitura",
   "tela": "dados",
   "camada": "banco + edge + cron",
   "ddl": true,

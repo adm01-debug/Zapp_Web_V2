@@ -67,7 +67,7 @@ ZAPP-WEB (Pronto Talk Suite) é uma plataforma completa de atendimento ao client
 | **Backend** | Supabase (Auth, Database, Storage, Edge Functions, Realtime) |
 | **IA** | Gemini, GPT via Edge Functions |
 | **WhatsApp** | Evolution API v2.3.7+ |
-| **CRM** | Bitrix24 API |
+| **CRM** | CRM 360 interno (Zapp/Singu) |
 | **Áudio** | ElevenLabs (TTS, STT, SFX) |
 | **Mapas** | Mapbox GL |
 | **Email** | Resend |
@@ -128,8 +128,8 @@ bun run dev
     ┌──────────┼──────────┐
     │          │          │
 ┌───┴───┐ ┌───┴───┐ ┌────┴────┐
-│Evolut.│ │Bitrix │ │Eleven   │
-│ API   │ │  24   │ │ Labs    │
+│Evolut.│ │CRM 360│ │Eleven   │
+│ API   │ │interno│ │ Labs    │
 └───────┘ └───────┘ └─────────┘
 ```
 
@@ -214,7 +214,7 @@ docs/
 - Gestão de contatos com campos customizáveis
 - Pipeline de vendas (Kanban)
 - Tags e segmentação
-- Integração Bitrix24
+- CRM 360 interno (Zapp/Singu), que substitui o Bitrix24
 - Carteira de clientes
 
 ### 🎮 Gamificação
@@ -265,10 +265,9 @@ docs/
 - Webhook para eventos em tempo real
 - Health check automatizado
 
-### Bitrix24
-- Sincronização de contatos
-- Pipeline de vendas
-- OAuth2 token refresh automático
+### CRM 360 interno (Zapp/Singu)
+- Contatos, pipeline de vendas e carteira de clientes dentro do próprio sistema
+- O Bitrix24 saiu do código na Onda 1 do plano de remoção do Bitrix24 (2026-12-21)
 
 ### ElevenLabs
 - Text-to-speech multilíngue

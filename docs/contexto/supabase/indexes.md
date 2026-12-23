@@ -11,6 +11,13 @@ Uso e tamanho em `stats.md`.
 | public._rb_message_reactions_contato_20261007001008 | _rb_message_reactions_contato_20261007001008_pkey | btree | reaction_id | sim | sim |  |
 | public._rb_message_reactions_one_per_agent_20261107121000 | _rb_message_reactions_one_per_agent_20261107121000_pkey | btree | id | sim | sim |  |
 | public._zapp_mig133_log | _zapp_mig133_log_pkey | btree | version | sim | sim |  |
+| public.acesso_papeis | acesso_papeis_colaborador_id_sistema_papel_key | btree | colaborador_id, sistema, papel | sim | sim |  |
+| public.acesso_papeis | acesso_papeis_papel_idx | btree | papel | não | sim | `ativo` |
+| public.acesso_papeis | acesso_papeis_pkey | btree | id | sim | sim |  |
+| public.acesso_usuario | acesso_usuario_auth_user_id_key | btree | auth_user_id | sim | sim |  |
+| public.acesso_usuario | acesso_usuario_chefe_idx | btree | chefe_id | não | sim |  |
+| public.acesso_usuario | acesso_usuario_departamento_idx | btree | departamento_id | não | sim |  |
+| public.acesso_usuario | acesso_usuario_pkey | btree | colaborador_id | sim | sim |  |
 | public.agent_achievements | agent_achievements_pkey | btree | id | sim | sim |  |
 | public.agent_achievements | idx_agent_achievements_earned_at | btree | earned_at | não | sim |  |
 | public.agent_achievements | idx_agent_achievements_profile | btree | profile_id | não | sim |  |
@@ -28,9 +35,11 @@ Uso e tamanho em `stats.md`.
 | public.agent_visibility_grants | idx_agent_visibility_grants_agent_id | btree | agent_id | não | sim |  |
 | public.agent_visibility_grants | idx_agent_visibility_grants_can_see_agent_id | btree | can_see_agent_id | não | sim |  |
 | public.agent_visibility_grants | idx_agent_visibility_grants_granted_by | btree | granted_by | não | sim |  |
+| public.ai_alert_thresholds | ai_alert_thresholds_pkey | btree | escopo, alvo_id, sinal | sim | sim |  |
 | public.ai_budget_reservations | ai_budget_reservations_idempotency_key_key | btree | idempotency_key | sim | sim |  |
 | public.ai_budget_reservations | ai_budget_reservations_pkey | btree | id | sim | sim |  |
 | public.ai_budget_reservations | idx_ai_budget_reservations_reserved_expiry | btree | status, expires_at | não | sim | `(status = 'reserved'::text)` |
+| public.ai_capability_blocks | ai_capability_blocks_pkey | btree | modality, purpose | sim | sim |  |
 | public.ai_conversation_tags | ai_conversation_tags_contact_tag_uidx | btree | contact_id, tag_name | sim | sim |  |
 | public.ai_conversation_tags | ai_conversation_tags_pkey | btree | id | sim | sim |  |
 | public.ai_conversation_tags | idx_ai_conversation_tags_contact_id | btree | contact_id | não | sim |  |
@@ -45,6 +54,10 @@ Uso e tamanho em `stats.md`.
 | public.ai_model_prices | uq_ai_model_prices_vigencia | btree | model, unit, valid_from, source | sim | sim |  |
 | public.ai_providers | ai_providers_pkey | btree | id | sim | sim |  |
 | public.ai_providers | idx_ai_providers_created_by | btree | created_by | não | sim |  |
+| public.ai_usage_incidents | ai_usage_incidents_identidade_key | btree | escopo, alvo_id, sinal, janela | sim | sim |  |
+| public.ai_usage_incidents | ai_usage_incidents_pkey | btree | id | sim | sim |  |
+| public.ai_usage_incidents | idx_ai_usage_incidents_abertos | btree | janela | não | sim | `(status <> 'resolvido'::text)` |
+| public.ai_usage_incidents | idx_ai_usage_incidents_capacidade | btree | modality, purpose | não | sim | `(status <> 'resolvido'::text)` |
 | public.ai_usage_logs | ai_usage_logs_pkey | btree | id | sim | sim |  |
 | public.ai_usage_logs | idx_ai_usage_logs_created_at | btree | created_at | não | sim |  |
 | public.ai_usage_logs | idx_ai_usage_logs_function_name | btree | function_name | não | sim |  |
@@ -74,6 +87,10 @@ Uso e tamanho em `stats.md`.
 | public.audit_logs | ux_audit_logs_dedupe_key | btree | dedupe_key | sim | sim | `(dedupe_key IS NOT NULL)` |
 | public.auto_close_config | auto_close_config_pkey | btree | id | sim | sim |  |
 | public.auto_close_config | idx_auto_close_config_updated_by | btree | updated_by | não | sim |  |
+| public.automation_executions | automation_executions_event_key_key | btree | automation_id, event_key | sim | sim |  |
+| public.automation_executions | automation_executions_pkey | btree | id | sim | sim |  |
+| public.automation_executions | idx_automation_executions_automation_created | btree | automation_id, created_at | não | sim |  |
+| public.automation_executions | idx_automation_executions_contact_created | btree | contact_id, created_at | não | sim |  |
 | public.automations | automations_pkey | btree | id | sim | sim |  |
 | public.automations | idx_automations_created_by | btree | created_by | não | sim |  |
 | public.away_message_log | away_message_log_pkey | btree | id | sim | sim |  |
@@ -129,7 +146,9 @@ Uso e tamanho em `stats.md`.
 | public.channel_routing_rules | idx_channel_routing_rules_queue_id | btree | queue_id | não | sim |  |
 | public.chatbot_executions | chatbot_executions_pkey | btree | id | sim | sim |  |
 | public.chatbot_executions | idx_chatbot_executions_contact_id | btree | contact_id | não | sim |  |
+| public.chatbot_executions | idx_chatbot_executions_contato_pausada | btree | contact_id, whatsapp_connection_id | não | sim | `(status = 'paused'::text)` |
 | public.chatbot_executions | idx_chatbot_executions_flow_id | btree | flow_id | não | sim |  |
+| public.chatbot_executions | idx_chatbot_executions_retomada | btree | resume_at | não | sim | `((status = 'paused'::text) AND (resume_at IS NOT NULL))` |
 | public.chatbot_executions | idx_chatbot_executions_status | btree | status | não | sim |  |
 | public.chatbot_flows | chatbot_flows_ai_l1_one_active_idx | btree | whatsapp_connection_id | sim | sim | `((trigger_type = 'ai_l1'::text) AND (is_active IS TRUE) AND (whatsapp_connection_id IS NOT NULL))` |
 | public.chatbot_flows | chatbot_flows_pkey | btree | id | sim | sim |  |
@@ -141,6 +160,12 @@ Uso e tamanho em `stats.md`.
 | public.client_wallet_rules | client_wallet_rules_pkey | btree | id | sim | sim |  |
 | public.client_wallet_rules | idx_client_wallet_rules_agent_id | btree | agent_id | não | sim |  |
 | public.client_wallet_rules | idx_client_wallet_rules_whatsapp_connection_id | btree | whatsapp_connection_id | não | sim |  |
+| public.cliente_respondeu_endpoints | cliente_respondeu_endpoints_pkey | btree | id | sim | sim |  |
+| public.cliente_respondeu_endpoints | cliente_respondeu_endpoints_sistema_key | btree | sistema | sim | sim |  |
+| public.cliente_respondeu_outbox | cliente_respondeu_outbox_pkey | btree | id | sim | sim |  |
+| public.cliente_respondeu_outbox | cliente_respondeu_outbox_unique | btree | zapp_mensagem_id, sistema | sim | sim |  |
+| public.cliente_respondeu_outbox | idx_cliente_respondeu_outbox_mensagem | btree | zapp_mensagem_id | não | sim |  |
+| public.cliente_respondeu_outbox | idx_cliente_respondeu_outbox_pendentes | btree | status, created_at | não | sim | `(status = 'pendente'::text)` |
 | public.connection_alert_preferences | connection_alert_preferences_pkey | btree | id | sim | sim |  |
 | public.connection_alert_preferences | connection_alert_preferences_user_id_key | btree | user_id | sim | sim |  |
 | public.connection_health_logs | connection_health_logs_pkey | btree | id | sim | sim |  |
@@ -149,6 +174,8 @@ Uso e tamanho em `stats.md`.
 | public.contact_block_audit | contact_block_audit_pkey | btree | id | sim | sim |  |
 | public.contact_block_audit | idx_contact_block_audit_contact | btree | contact_id, performed_at | não | sim |  |
 | public.contact_block_audit | idx_contact_block_audit_recent | btree | performed_at | não | sim |  |
+| public.contact_consent_history | contact_consent_history_pkey | btree | id | sim | sim |  |
+| public.contact_consent_history | idx_contact_consent_history_contact | btree | contact_id, changed_at | não | sim |  |
 | public.contact_custom_fields | contact_custom_fields_pkey | btree | id | sim | sim |  |
 | public.contact_custom_fields | idx_contact_custom_fields_contact_id | btree | contact_id | não | sim |  |
 | public.contact_custom_fields | idx_contact_custom_fields_unique | btree | contact_id, field_name | sim | sim |  |
@@ -162,16 +189,19 @@ Uso e tamanho em `stats.md`.
 | public.contact_notes | idx_contact_notes_author_id | btree | author_id | não | sim |  |
 | public.contact_notes | idx_contact_notes_contact_category | btree | contact_id, category | não | sim |  |
 | public.contact_notes | idx_contact_notes_contact_id | btree | contact_id | não | sim |  |
+| public.contact_notes | idx_contact_notes_promise_abertas | btree | contact_id, due_date | não | sim | `((category = 'promise'::text) AND (is_done = false))` |
 | public.contact_protection_policy | contact_protection_policy_pkey | btree | id | sim | sim |  |
 | public.contact_protection_policy | contact_protection_policy_scope_role_uidx | btree | scope_role | sim | sim |  |
 | public.contacts | contacts_phone_key | btree | phone | sim | sim |  |
 | public.contacts | contacts_pkey | btree | id | sim | sim |  |
 | public.contacts | idx_contacts_ai_projection_analysis_id | btree | ai_projection_analysis_id | não | sim |  |
+| public.contacts | idx_contacts_anonymization_due | btree | created_at | não | sim | `(anonymized_at IS NULL)` |
 | public.contacts | idx_contacts_assigned_queue | btree | assigned_to, queue_id | não | sim |  |
 | public.contacts | idx_contacts_assigned_to | btree | assigned_to | não | sim |  |
 | public.contacts | idx_contacts_assigned_to_gamif | btree | assigned_to | não | sim | `(assigned_to IS NOT NULL)` |
 | public.contacts | idx_contacts_blocked_at | btree | blocked_at | não | sim | `(blocked_at IS NOT NULL)` |
 | public.contacts | idx_contacts_channel_connection_id | btree | channel_connection_id | não | sim |  |
+| public.contacts | idx_contacts_city_state | btree | state, city | não | sim | `(deleted_at IS NULL)` |
 | public.contacts | idx_contacts_contact_type | btree | contact_type | não | sim |  |
 | public.contacts | idx_contacts_conv_status_active | btree | conversation_status | não | sim | `(conversation_status <> ALL (ARRAY['resolved'::text, 'archived'::text]))` |
 | public.contacts | idx_contacts_created_at | btree | created_at | não | sim |  |
@@ -214,6 +244,7 @@ Uso e tamanho em `stats.md`.
 | public.conversation_memory | conversation_memory_contact_id_key | btree | contact_id | sim | sim |  |
 | public.conversation_memory | conversation_memory_pkey | btree | id | sim | sim |  |
 | public.conversation_memory | idx_conversation_memory_updated_by | btree | updated_by | não | sim |  |
+| public.conversation_ownership | conversation_ownership_pkey | btree | contact_id, whatsapp_connection_id | sim | sim |  |
 | public.conversation_sla | conversation_sla_pkey | btree | id | sim | sim |  |
 | public.conversation_sla | idx_conversation_sla_contact_id | btree | contact_id | não | sim |  |
 | public.conversation_sla | idx_conversation_sla_sla_configuration_id | btree | sla_configuration_id | não | sim |  |
@@ -239,6 +270,7 @@ Uso e tamanho em `stats.md`.
 | public.copilot_conversation_scores | copilot_conversation_scores_pkey | btree | conversation_id | sim | sim |  |
 | public.copilot_feedback | copilot_feedback_pkey | btree | id | sim | sim |  |
 | public.copilot_feedback | idx_copilot_feedback_created_by | btree | created_by | não | sim |  |
+| public.copilot_help_requests | copilot_help_requests_open_per_conversation | btree | conversation_id | sim | sim | `(resolved_at IS NULL)` |
 | public.copilot_help_requests | copilot_help_requests_pkey | btree | id | sim | sim |  |
 | public.copilot_insights | copilot_insights_pkey | btree | id | sim | sim |  |
 | public.copilot_insights | idx_copilot_insights_created_at | btree | created_at | não | sim |  |
@@ -246,6 +278,7 @@ Uso e tamanho em `stats.md`.
 | public.copilot_insights | idx_copilot_insights_session_time | btree | session_id, created_at | não | sim |  |
 | public.copilot_learning_moments | copilot_learning_moments_pkey | btree | id | sim | sim |  |
 | public.copilot_objection_catalog | copilot_objection_catalog_pkey | btree | id | sim | sim |  |
+| public.copilot_objection_catalog | copilot_objection_catalog_status_created_idx | btree | status, created_at | não | sim |  |
 | public.copilot_outcomes | copilot_outcomes_pkey | btree | id | sim | sim |  |
 | public.copilot_retention_aggregates | copilot_retention_aggregates_pkey | btree | id | sim | sim |  |
 | public.copilot_retention_aggregates | copilot_retention_aggregates_profile_id_agg_date_key | btree | profile_id, agg_date | sim | sim |  |
@@ -258,6 +291,7 @@ Uso e tamanho em `stats.md`.
 | public.copilot_usage | copilot_usage_pkey | btree | id | sim | sim |  |
 | public.crisis_room_alerts | crisis_room_alerts_pkey | btree | id | sim | sim |  |
 | public.crisis_room_alerts | idx_crisis_room_alerts_acknowledged_by | btree | acknowledged_by | não | sim |  |
+| public.crisis_room_alerts | ux_crisis_room_alerts_active_metric | btree | metric_name | sim | sim | `is_active` |
 | public.crm_contact_links | crm_contact_links_external_contact_id_key | btree | external_contact_id | sim | sim |  |
 | public.crm_contact_links | crm_contact_links_pkey | btree | id | sim | sim |  |
 | public.crm_contact_links | crm_contact_links_zapp_contact_id_key | btree | zapp_contact_id | sim | sim |  |
@@ -326,6 +360,25 @@ Uso e tamanho em `stats.md`.
 | public.entity_versions | entity_versions_entity_type_entity_id_version_number_key | btree | entity_type, entity_id, version_number | sim | sim |  |
 | public.entity_versions | entity_versions_pkey | btree | id | sim | sim |  |
 | public.entity_versions | idx_versions_date | btree | created_at | não | sim |  |
+| public.evento_destinos | evento_destinos_pkey | btree | nome | sim | sim |  |
+| public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
+| public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
+| public.evento_publicacao_falha | evento_publicacao_falha_aberta_idx | btree | tipo, id | não | sim | `(republicado_em IS NULL)` |
+| public.evento_publicacao_falha | evento_publicacao_falha_pkey | btree | id | sim | sim |  |
+| public.evento_publicacao_falha | evento_publicacao_falha_vez_idx | btree | criado_em | não | sim |  |
+| public.external_channel_routing | external_channel_routing_pkey | btree | id | sim | sim |  |
+| public.external_channel_routing | external_channel_routing_project_audience_key | btree | project, audience | sim | sim |  |
+| public.external_collaborators | external_collaborators_pkey | btree | id | sim | sim |  |
+| public.external_collaborators | external_collaborators_project_email_key | btree | project, email | sim | sim |  |
+| public.external_groups | external_groups_pkey | btree | id | sim | sim |  |
+| public.external_groups | external_groups_project_key_key | btree | project, group_key | sim | sim |  |
+| public.external_message_log | external_message_log_pkey | btree | id | sim | sim |  |
+| public.external_message_log | external_message_log_project_created_idx | btree | project, created_at | não | sim |  |
+| public.external_message_log | external_message_log_request_recipient_key | btree | request_id, recipient_ref | sim | sim |  |
+| public.external_message_log | external_message_log_status_idx | btree | status, created_at | não | sim | `(status <> 'sent'::text)` |
+| public.external_project_keys | external_project_keys_hash_key | btree | api_key_hash | sim | sim |  |
+| public.external_project_keys | external_project_keys_pkey | btree | project | sim | sim |  |
+| public.external_projects | external_projects_pkey | btree | slug | sim | sim |  |
 | public.favorite_contacts | favorite_contacts_contact_id_user_id_key | btree | contact_id, user_id | sim | sim |  |
 | public.favorite_contacts | favorite_contacts_pkey | btree | id | sim | sim |  |
 | public.favorite_contacts | idx_favorite_contacts_contact_id | btree | contact_id | não | sim |  |
@@ -350,6 +403,10 @@ Uso e tamanho em `stats.md`.
 | public.gmail_oauth_states | gmail_oauth_states_open_user_state_idx | btree | user_id, state | não | sim | `(consumed_at IS NULL)` |
 | public.gmail_oauth_states | gmail_oauth_states_pkey | btree | id | sim | sim |  |
 | public.gmail_oauth_states | idx_gmail_oauth_states_user_id | btree | user_id | não | sim |  |
+| public.goals_configuration_history | goals_configuration_history_aberta_uidx | btree | goal_configuration_id | sim | sim | `(valid_to IS NULL)` |
+| public.goals_configuration_history | goals_configuration_history_owner_idx | btree | profile_id, goal_type, valid_from | não | sim |  |
+| public.goals_configuration_history | goals_configuration_history_owner_queue_idx | btree | queue_id, goal_type, valid_from | não | sim |  |
+| public.goals_configuration_history | goals_configuration_history_pkey | btree | id | sim | sim |  |
 | public.goals_configurations | goals_configurations_pkey | btree | id | sim | sim |  |
 | public.goals_configurations | goals_configurations_profile_id_goal_type_key | btree | profile_id, goal_type | sim | sim |  |
 | public.goals_configurations | goals_configurations_queue_id_goal_type_key | btree | queue_id, goal_type | sim | sim |  |
@@ -364,9 +421,12 @@ Uso e tamanho em `stats.md`.
 | public.ip_whitelist | idx_ip_whitelist_added_by | btree | added_by | não | sim |  |
 | public.ip_whitelist | ip_whitelist_ip_address_key | btree | ip_address | sim | sim |  |
 | public.ip_whitelist | ip_whitelist_pkey | btree | id | sim | sim |  |
+| public.knowledge_base_articles | idx_kb_articles_content_sha256 | btree | content_sha256 | não | sim | `(content_sha256 IS NOT NULL)` |
 | public.knowledge_base_articles | idx_kb_articles_search | gin | search_vector | não | sim |  |
 | public.knowledge_base_articles | idx_knowledge_base_articles_created_by | btree | created_by | não | sim |  |
 | public.knowledge_base_articles | knowledge_base_articles_pkey | btree | id | sim | sim |  |
+| public.knowledge_base_chunks | knowledge_base_chunks_ordem_uk | btree | article_id, chunk_index | sim | sim |  |
+| public.knowledge_base_chunks | knowledge_base_chunks_pkey | btree | id | sim | sim |  |
 | public.knowledge_base_files | idx_knowledge_base_files_article_id | btree | article_id | não | sim |  |
 | public.knowledge_base_files | knowledge_base_files_pkey | btree | id | sim | sim |  |
 | public.link_preview_cache | idx_link_preview_cache_expires_at | btree | expires_at | não | sim |  |
@@ -398,6 +458,7 @@ Uso e tamanho em `stats.md`.
 | public.message_templates | idx_message_templates_user_id | btree | user_id | não | sim |  |
 | public.message_templates | message_templates_pkey | btree | id | sim | sim |  |
 | public.messages | idx_messages_agent_id | btree | agent_id | não | sim |  |
+| public.messages | idx_messages_anonymization_due | btree | created_at | não | sim | `(anonymized_at IS NULL)` |
 | public.messages | idx_messages_audio_meme_id | btree | audio_meme_id | não | sim | `(audio_meme_id IS NOT NULL)` |
 | public.messages | idx_messages_channel_connection_id | btree | channel_connection_id | não | sim | `(channel_connection_id IS NOT NULL)` |
 | public.messages | idx_messages_contact_created | btree | contact_id, created_at | não | sim |  |
@@ -423,6 +484,8 @@ Uso e tamanho em `stats.md`.
 | public.messages | ux_messages_dedup | btree | whatsapp_connection_id, external_id, sender | sim | sim |  |
 | public.meta_capi_events | idx_meta_capi_events_contact_id | btree | contact_id | não | sim |  |
 | public.meta_capi_events | meta_capi_events_pkey | btree | id | sim | sim |  |
+| public.mfa_backup_codes | idx_mfa_backup_codes_pendentes | btree | user_id | não | sim | `((used_at IS NULL) AND (revoked_at IS NULL))` |
+| public.mfa_backup_codes | mfa_backup_codes_pkey | btree | id | sim | sim |  |
 | public.mfa_sessions | idx_mfa_sessions_user | btree | user_id | não | sim |  |
 | public.mfa_sessions | mfa_sessions_pkey | btree | id | sim | sim |  |
 | public.multiplix_audience_members | idx_multiplix_audience_members_audience_id | btree | audience_id | não | sim |  |
@@ -472,6 +535,12 @@ Uso e tamanho em `stats.md`.
 | public.nps_surveys | nps_surveys_pkey | btree | id | sim | sim |  |
 | public.number_reputation | number_reputation_pkey | btree | id | sim | sim |  |
 | public.number_reputation | number_reputation_whatsapp_connection_id_key | btree | whatsapp_connection_id | sim | sim |  |
+| public.ops_alert_thresholds | ops_alert_thresholds_pkey | btree | sinal | sim | sim |  |
+| public.outbox | outbox_pkey | btree | evento_id | sim | sim |  |
+| public.outbox | outbox_tipo_chave_idx | btree | tipo, chave_unica | sim | sim | `(chave_unica IS NOT NULL)` |
+| public.outbox | outbox_tipo_idx | btree | tipo, ocorrido_em | não | sim |  |
+| public.outbox_entregas | outbox_entregas_pkey | btree | evento_id, destino | sim | sim |  |
+| public.outbox_entregas | outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` |
 | public.outbox_events | idx_outbox_events_pendentes | btree | created_at | não | sim | `(processed_at IS NULL)` |
 | public.outbox_events | outbox_events_origem_event_id_unico | btree | origem, event_id | sim | sim |  |
 | public.outbox_events | outbox_events_pkey | btree | id | sim | sim |  |
@@ -493,6 +562,9 @@ Uso e tamanho em `stats.md`.
 | public.pinned_conversations | pinned_conversations_pkey | btree | id | sim | sim |  |
 | public.playbooks | idx_playbooks_created_by | btree | created_by | não | sim |  |
 | public.playbooks | playbooks_pkey | btree | id | sim | sim |  |
+| public.pode_fechar_sinais | pode_fechar_sinais_external_id_key | btree | external_id | sim | sim |  |
+| public.pode_fechar_sinais | pode_fechar_sinais_pendentes_idx | btree | criado_em | não | sim | `(status <> 'publicado'::text)` |
+| public.pode_fechar_sinais | pode_fechar_sinais_pkey | btree | id | sim | sim |  |
 | public.products | idx_products_active | btree | is_active | não | sim |  |
 | public.products | idx_products_category | btree | category | não | sim |  |
 | public.products | idx_products_whatsapp_connection_id | btree | whatsapp_connection_id | não | sim |  |
@@ -509,6 +581,8 @@ Uso e tamanho em `stats.md`.
 | public.query_telemetry | idx_query_telemetry_severity | btree | severity | não | sim |  |
 | public.query_telemetry | idx_query_telemetry_user_id | btree | user_id | não | sim |  |
 | public.query_telemetry | query_telemetry_pkey | btree | id | sim | sim |  |
+| public.queue_alert_dismissals | queue_alert_dismissals_latest_idx | btree | queue_id, alert_type, profile_id, created_at | não | sim |  |
+| public.queue_alert_dismissals | queue_alert_dismissals_pkey | btree | id | sim | sim |  |
 | public.queue_goals | queue_goals_pkey | btree | id | sim | sim |  |
 | public.queue_goals | queue_goals_queue_id_key | btree | queue_id | sim | sim |  |
 | public.queue_members | idx_queue_members_profile_id | btree | profile_id | não | sim |  |
@@ -531,6 +605,11 @@ Uso e tamanho em `stats.md`.
 | public.reconnection_logs | reconnection_logs_connection_created_idx | btree | connection_id, created_at | não | sim |  |
 | public.reconnection_logs | reconnection_logs_created_at_idx | btree | created_at | não | sim |  |
 | public.reconnection_logs | reconnection_logs_pkey | btree | id | sim | sim |  |
+| public.regras_tarefa | regras_tarefa_coluna_id_idx | btree | coluna_id | não | sim |  |
+| public.regras_tarefa | regras_tarefa_conclusao_idx | btree | evento_conclusao | não | sim | `ativa` |
+| public.regras_tarefa | regras_tarefa_evento_idx | btree | evento | não | sim | `ativa` |
+| public.regras_tarefa | regras_tarefa_pkey | btree | id | sim | sim |  |
+| public.regras_tarefa | regras_tarefa_quadro_id_idx | btree | quadro_id | não | sim |  |
 | public.reminders | idx_reminders_contact_id | btree | contact_id | não | sim |  |
 | public.reminders | idx_reminders_due_pending | btree | remind_at | não | sim | `((is_dismissed = false) AND (notified_at IS NULL))` |
 | public.reminders | idx_reminders_migrated_task_id | btree | migrated_task_id | não | sim |  |
@@ -553,7 +632,10 @@ Uso e tamanho em `stats.md`.
 | public.scheduled_messages | idx_scheduled_messages_pending | btree | scheduled_at | não | sim | `(status = 'pending'::text)` |
 | public.scheduled_messages | idx_scheduled_messages_whatsapp_connection_id | btree | whatsapp_connection_id | não | sim |  |
 | public.scheduled_messages | scheduled_messages_pkey | btree | id | sim | sim |  |
+| public.scheduled_report_attempts | idx_scheduled_report_attempts_config | btree | config_id, created_at | não | sim |  |
+| public.scheduled_report_attempts | scheduled_report_attempts_pkey | btree | id | sim | sim |  |
 | public.scheduled_report_configs | idx_scheduled_report_configs_created_by | btree | created_by | não | sim |  |
+| public.scheduled_report_configs | idx_scheduled_report_configs_next_send | btree | next_send_at | não | sim | `is_active` |
 | public.scheduled_report_configs | scheduled_report_configs_pkey | btree | id | sim | sim |  |
 | public.scheduled_reports | scheduled_reports_pkey | btree | id | sim | sim |  |
 | public.search_events | idx_search_events_user_id | btree | user_id | não | sim |  |
@@ -588,6 +670,10 @@ Uso e tamanho em `stats.md`.
 | public.sla_rules | idx_sla_rules_contact_id | btree | contact_id | não | sim | `(contact_id IS NOT NULL)` |
 | public.sla_rules | idx_sla_rules_queue_id | btree | queue_id | não | sim | `(queue_id IS NOT NULL)` |
 | public.sla_rules | sla_rules_pkey | btree | id | sim | sim |  |
+| public.sla_violations | sla_violations_ativos_uidx | btree | contact_id, violation_type | sim | sim | `(resolved_at IS NULL)` |
+| public.sla_violations | sla_violations_fila_ativa_idx | btree | queue_id, escalation_pct, detected_at | não | sim | `(resolved_at IS NULL)` |
+| public.sla_violations | sla_violations_pkey | btree | id | sim | sim |  |
+| public.sla_violations | sla_violations_sem_aviso_idx | btree | detected_at | não | sim | `((notified_at IS NULL) AND (resolved_at IS NULL))` |
 | public.stickers | idx_stickers_owner_id | btree | owner_id | não | sim | `(owner_id IS NOT NULL)` |
 | public.stickers | stickers_pkey | btree | id | sim | sim |  |
 | public.talkx_ai_requests | talkx_ai_requests_cache_idx | btree | input_hash, created_at | não | sim |  |
@@ -638,15 +724,21 @@ Uso e tamanho em `stats.md`.
 | public.talkx_campaigns | idx_talkx_campaigns_worker_lease | btree | worker_lease_expires_at | não | sim | `(worker_id IS NOT NULL)` |
 | public.talkx_campaigns | talkx_campaigns_creator_draft_creation_key_uidx | btree | created_by, draft_creation_key | sim | sim | `(draft_creation_key IS NOT NULL)` |
 | public.talkx_campaigns | talkx_campaigns_pkey | btree | id | sim | sim |  |
+| public.talkx_contact_attributes | talkx_contact_attributes_company_idx | btree | company | não | sim |  |
 | public.talkx_contact_attributes | talkx_contact_attributes_last_purchase_idx | btree | last_purchase_at | não | sim |  |
+| public.talkx_contact_attributes | talkx_contact_attributes_owner_idx | btree | owner_id | não | sim |  |
 | public.talkx_contact_attributes | talkx_contact_attributes_pkey | btree | contact_id | sim | sim |  |
 | public.talkx_contact_attributes | talkx_contact_attributes_purchases_synced_idx | btree | purchases_synced_at | não | sim |  |
 | public.talkx_contact_attributes | talkx_contact_attributes_rfm_segment_idx | btree | rfm_segment | não | sim |  |
+| public.talkx_contact_attributes | talkx_contact_attributes_stage_idx | btree | relationship_stage | não | sim |  |
+| public.talkx_contact_attributes | talkx_contact_attributes_state_city_idx | btree | state, city | não | sim |  |
 | public.talkx_conversions | idx_talkx_conversions_camp | btree | campaign_id | não | sim |  |
 | public.talkx_conversions | idx_talkx_conversions_link_id | btree | link_id | não | sim |  |
 | public.talkx_conversions | idx_talkx_conversions_recipient_id | btree | recipient_id | não | sim |  |
 | public.talkx_conversions | talkx_conversions_dedupe_key | btree | campaign_id, source, external_ref | sim | sim | `((external_ref IS NOT NULL) AND (source IS NOT NULL))` |
 | public.talkx_conversions | talkx_conversions_pkey | btree | id | sim | sim |  |
+| public.talkx_crm_link_issues | idx_talkx_crm_link_issues_status | btree | status, last_seen_at | não | sim |  |
+| public.talkx_crm_link_issues | talkx_crm_link_issues_pkey | btree | contact_id | sim | sim |  |
 | public.talkx_data_jobs | talkx_data_jobs_pkey | btree | job | sim | sim |  |
 | public.talkx_delivery_log | talkx_delivery_log_campaign_created_idx | btree | campaign_id, created_at | não | sim |  |
 | public.talkx_delivery_log | talkx_delivery_log_created_idx | btree | created_at | não | sim |  |
@@ -684,6 +776,9 @@ Uso e tamanho em `stats.md`.
 | public.talkx_recipients | idx_talkx_recipients_variant_id | btree | variant_id | não | sim |  |
 | public.talkx_recipients | talkx_recipients_campaign_id_contact_id_key | btree | campaign_id, contact_id | sim | sim |  |
 | public.talkx_recipients | talkx_recipients_pkey | btree | id | sim | sim |  |
+| public.talkx_segment_count_history | idx_talkx_segment_count_history_segment_day | btree | segment_id, counted_on | não | sim |  |
+| public.talkx_segment_count_history | talkx_segment_count_history_pkey | btree | id | sim | sim |  |
+| public.talkx_segment_count_history | talkx_segment_count_history_segment_day_key | btree | segment_id, counted_on | sim | sim |  |
 | public.talkx_segment_fields | talkx_segment_fields_pkey | btree | field | sim | sim |  |
 | public.talkx_segment_library_history | talkx_segment_library_history_pkey | btree | counted_on | sim | sim |  |
 | public.talkx_segment_versions | idx_talkx_segment_versions_created_by | btree | created_by | não | sim |  |
@@ -717,6 +812,57 @@ Uso e tamanho em `stats.md`.
 | public.talkx_test_sends | idx_talkx_test_sends_connection_id | btree | connection_id | não | sim |  |
 | public.talkx_test_sends | idx_talkx_test_sends_template_id | btree | template_id | não | sim |  |
 | public.talkx_test_sends | talkx_test_sends_pkey | btree | id | sim | sim |  |
+| public.tarefa_anexos | tarefa_anexos_pkey | btree | id | sim | sim |  |
+| public.tarefa_anexos | tarefa_anexos_tarefa_idx | btree | tarefa_id | não | sim |  |
+| public.tarefa_carteira | tarefa_carteira_pkey | btree | singu_empresa_id | sim | sim |  |
+| public.tarefa_checklist | tarefa_checklist_pkey | btree | id | sim | sim |  |
+| public.tarefa_checklist | tarefa_checklist_tarefa_idx | btree | tarefa_id, posicao | não | sim |  |
+| public.tarefa_colunas | tarefa_colunas_pkey | btree | id | sim | sim |  |
+| public.tarefa_colunas | tarefa_colunas_quadro_idx | btree | quadro_id, posicao | não | sim |  |
+| public.tarefa_comentarios | tarefa_comentarios_pkey | btree | id | sim | sim |  |
+| public.tarefa_comentarios | tarefa_comentarios_tarefa_idx | btree | tarefa_id, criado_em | não | sim |  |
+| public.tarefa_config | tarefa_config_pkey | btree | chave | sim | sim |  |
+| public.tarefa_eventos | tarefa_eventos_pkey | btree | seq | sim | sim |  |
+| public.tarefa_eventos | tarefa_eventos_tarefa_idx | btree | tarefa_id, seq | não | sim |  |
+| public.tarefa_feriados | tarefa_feriados_data_ativos_idx | btree | data | não | sim | `(removido_em IS NULL)` |
+| public.tarefa_feriados | tarefa_feriados_dp_feriado_id_uk | btree | dp_feriado_id | sim | sim | `(dp_feriado_id IS NOT NULL)` |
+| public.tarefa_feriados | tarefa_feriados_pkey | btree | id | sim | sim |  |
+| public.tarefa_feriados | tarefa_feriados_sem_id_uk | btree | data | sim | sim | `(dp_feriado_id IS NULL)` |
+| public.tarefa_inbox | tarefa_inbox_pkey | btree | evento_id | sim | sim |  |
+| public.tarefa_modelos_aviso | tarefa_modelos_aviso_pkey | btree | id | sim | sim |  |
+| public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_pkey | btree | id | sim | sim |  |
+| public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_quadro_id_idx | btree | quadro_id | não | sim |  |
+| public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_uidx | btree |  | sim | sim |  |
+| public.tarefa_papeis_vagos | tarefa_papeis_vagos_aberta_uidx | btree | papel, escopo | sim | sim | `(fechada_em IS NULL)` |
+| public.tarefa_papeis_vagos | tarefa_papeis_vagos_pkey | btree | tarefa_id | sim | sim |  |
+| public.tarefa_quadros | tarefa_quadros_pkey | btree | id | sim | sim |  |
+| public.tarefa_quadros | tarefa_quadros_sistema_idx | btree | sistema, posicao | não | sim | `ativo` |
+| public.tarefa_quadros | tarefa_quadros_slug_uidx | btree | sistema, slug | sim | sim | `(slug IS NOT NULL)` |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_chave_unica_key | btree | chave_unica | sim | sim |  |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_fila_idx | btree | proxima_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'erro'::text]))` |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_pkey | btree | id | sim | sim |  |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_robo_id_idx | btree | robo_id | não | sim |  |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_tarefa_alerta_id_idx | btree | tarefa_alerta_id | não | sim |  |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_tarefa_idx | btree | tarefa_id, criado_em | não | sim |  |
+| public.tarefa_robo_passos | tarefa_robo_passos_execucao_idx | btree | execucao_id, tentativa, ordem | não | sim |  |
+| public.tarefa_robo_passos | tarefa_robo_passos_pkey | btree | id | sim | sim |  |
+| public.tarefa_robo_versoes | tarefa_robo_versoes_pkey | btree | robo_id, versao | sim | sim |  |
+| public.tarefa_robos | tarefa_robos_coluna_id_idx | btree | coluna_id | não | sim |  |
+| public.tarefa_robos | tarefa_robos_evento_idx | btree | evento | não | sim | `(ativo AND (gatilho = 'evento'::text))` |
+| public.tarefa_robos | tarefa_robos_pkey | btree | id | sim | sim |  |
+| public.tarefa_robos | tarefa_robos_quadro_id_idx | btree | quadro_id | não | sim |  |
+| public.tarefa_robos | tarefa_robos_quadro_idx | btree | quadro_id, gatilho | não | sim | `ativo` |
+| public.tarefa_robos | tarefa_robos_regra_id_idx | btree | regra_id | não | sim |  |
+| public.tarefa_rodizio_posicao | tarefa_rodizio_posicao_pkey | btree | chave | sim | sim |  |
+| public.tarefa_times_dp | tarefa_times_dp_pkey | btree | dp_departamento | sim | sim |  |
+| public.tarefas | tarefas_chave_idempotencia_uidx | btree | chave_idempotencia | sim | sim | `(chave_idempotencia IS NOT NULL)` |
+| public.tarefas | tarefas_coluna_id_idx | btree | coluna_id | não | sim |  |
+| public.tarefas | tarefas_coluna_retida_id_idx | btree | coluna_retida_id | não | sim |  |
+| public.tarefas | tarefas_pkey | btree | id | sim | sim |  |
+| public.tarefas | tarefas_quadro_idx | btree | quadro_id, coluna_id, posicao | não | sim |  |
+| public.tarefas | tarefas_regra_idx | btree | regra_id | não | sim |  |
+| public.tarefas | tarefas_responsavel_idx | btree | responsavel_id, status | não | sim |  |
+| public.tarefas | tarefas_time_fila_idx | btree | time_id, status | não | sim | `(responsavel_id IS NULL)` |
 | public.team_chat_media_acl_r2_db_020_rb | team_chat_media_acl_r2_db_020_rb_pkey | btree | message_id | sim | sim |  |
 | public.team_conversation_members | idx_team_conv_members_conv_muted | btree | conversation_id, is_muted | não | sim | `(is_muted = true)` |
 | public.team_conversation_members | idx_team_conv_members_profile_id | btree | profile_id | não | sim |  |
@@ -729,6 +875,9 @@ Uso e tamanho em `stats.md`.
 | public.team_conversations | idx_team_conversations_direct_member_b | btree | direct_member_b | não | sim |  |
 | public.team_conversations | idx_team_conversations_direct_pair | btree | direct_member_a, direct_member_b | sim | sim | `(type = 'direct'::text)` |
 | public.team_conversations | team_conversations_pkey | btree | id | sim | sim |  |
+| public.team_message_mentions | team_message_mentions_message_id_mentioned_profile_id_key | btree | message_id, mentioned_profile_id | sim | sim |  |
+| public.team_message_mentions | team_message_mentions_pkey | btree | id | sim | sim |  |
+| public.team_message_mentions | team_message_mentions_profile_idx | btree | mentioned_profile_id, created_at | não | sim |  |
 | public.team_message_reactions | idx_team_message_reactions_conversation_id | btree | conversation_id | não | sim |  |
 | public.team_message_reactions | idx_team_message_reactions_profile_id | btree | profile_id | não | sim |  |
 | public.team_message_reactions | team_message_reactions_pkey | btree | id | sim | sim |  |

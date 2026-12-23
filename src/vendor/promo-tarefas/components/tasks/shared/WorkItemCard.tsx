@@ -96,6 +96,7 @@ export const WorkItemCard = React.memo(function WorkItemCard({
         <ContactChip
           contactName={nomeContato}
           avatarUrl={item.contact?.avatar_url}
+          contactType={item.contact?.contact_type}
           onClick={onOpenContact}
         />
       )}

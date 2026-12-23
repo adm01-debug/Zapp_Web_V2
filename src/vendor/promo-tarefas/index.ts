@@ -104,3 +104,39 @@ export * from './hooks/tasks/colaboracao';
 export * from './hooks/tasks/recorrencia';
 export type { ItemChecklist, WorkItemEquipe } from './hooks/tasks/workItemExtra.types';
 export { TarefasExemplo, type TarefasExemploProps } from './components/tasks/exemplo/TarefasExemplo';
+
+// RG-01: configurar as regras que transformam evento em tarefa. Capacidade
+// opcional — o hospedeiro registra `regras` no adaptador (com
+// `criarFonteDeRegras(supabase)`) e monta a tela; sem isso o módulo segue igual.
+export {
+  criarFonteDeRegras,
+  mensagemDoMotivo,
+  MOTIVOS_REGRA,
+  OPERADORES_CONDICAO,
+  TIPOS_RESPONSAVEL,
+  CONCLUSOES,
+  PRIORIDADES,
+  PROFUNDIDADE_MAXIMA_CONDICAO,
+  type FonteDeRegras,
+  type LinhaRegra,
+  type RascunhoRegra,
+  type ResultadoRegra,
+  type MotivoRegra,
+  type NoCondicao,
+  type FolhaCondicao,
+  type OperadorCondicao,
+  type Responsavel,
+  type TipoResponsavel,
+  type Conclusao,
+  type PrioridadeRegra,
+} from './adapters/supabaseRegrasTarefa';
+export {
+  useRegrasTarefa,
+  usePodeConfigurarRegras,
+  useTemRegras,
+  regrasKey,
+  podeConfigurarKey,
+  type EstadoRegras,
+} from './hooks/tasks/useRegrasTarefa';
+export { RegrasTarefaView, resumoDaRegra, type RegrasTarefaViewProps } from './components/tasks/regras/RegrasTarefaView';
+export { RegraFormDialog, type RegraFormProps } from './components/tasks/regras/RegraFormDialog';

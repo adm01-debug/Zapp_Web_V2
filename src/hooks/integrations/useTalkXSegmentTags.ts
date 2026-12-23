@@ -63,7 +63,7 @@ export function useTalkXSegmentTags(segmentId: string | null | undefined): UseTa
   const query = useQuery({
     queryKey: ['talkx-segment-tags', segmentId],
     queryFn: async (): Promise<unknown> => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as TalkXRpc;
+      const rpc = (supabase as unknown as { rpc: TalkXRpc }).rpc.bind(supabase);
       const { data, error } = await rpc('talkx_segment_tags', { p_segment: segmentId ?? '' });
       if (error) throw new Error('talkx-segment-tags: falha ao consultar talkx_segment_tags');
       return data;

@@ -81,12 +81,16 @@ talkx_templates_update [command=UPDATE; roles=authenticated; PERMISSIVE]
 | 21 | `media_width` | `integer` | sim |  |  |  |
 | 22 | `media_height` | `integer` | sim |  |  |  |
 | 23 | `archived_at` | `timestamp with time zone` | sim |  |  | N-127: quando nao nulo, o template esta arquivado e sai da lista ativa (archived_at IS NULL). Nao apaga conteudo, variantes nem historico. |
+| 24 | `approved_by` | `uuid` | sim |  |  | X090: quem aprovou o template. NULL enquanto nunca foi aprovado. |
+| 25 | `approved_at` | `timestamp with time zone` | sim |  |  | X090: quando foi aprovado. Zerado quando o template volta para draft/review. |
+| 26 | `rejection_reason` | `text` | sim |  |  | X090: motivo da devolucao para o autor, quando o status volta para draft. |
 
 
 ## Constraints
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| talkx_templates_approved_by_fkey | FOREIGN KEY | `FOREIGN KEY (approved_by) REFERENCES profiles(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | talkx_templates_channel_check | CHECK | `CHECK (channel = 'whatsapp'::text)` |  |  | sim |
 | talkx_templates_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | talkx_templates_current_version_id_fkey | FOREIGN KEY | `FOREIGN KEY (current_version_id) REFERENCES talkx_template_versions(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |

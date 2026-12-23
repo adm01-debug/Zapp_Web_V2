@@ -48,6 +48,13 @@ vi.mock('@/components/settings/ai-providers/AIProviderHealthPanel', () => ({
   AIProviderHealthPanel: () => <div data-testid="stub-health-panel" />,
 }));
 
+// O alerta de credencial recusada faz a própria consulta (`ai_usage_logs`) e
+// precisa de QueryClientProvider. Aqui o alvo é a matriz de papéis, então ele é
+// substituído por um stub — o comportamento dele tem teste próprio.
+vi.mock('@/components/settings/ai-providers/AIProviderCredentialAlert', () => ({
+  AIProviderCredentialAlert: () => <div data-testid="stub-credential-alert" />,
+}));
+
 import { AIProvidersManager } from '../AIProvidersManager';
 
 describe('AIProvidersManager — matriz de papéis (IA-149)', () => {

@@ -256,6 +256,26 @@ export interface AdaptadorTarefas {
   notificacoes?: NotificacoesDoHospedeiro;
   componentes?: { PageHeader?: ComponentType<CabecalhoProps> };
   log?: { error(...args: unknown[]): void };
+  /**
+   * RG-01 (opcional): configurar as regras que transformam evento em tarefa.
+   * Hospedeiro que não registra simplesmente não mostra a aba — mesmo critério
+   * das outras capacidades opcionais. O tipo vem do adaptador para o contrato
+   * não depender de PostgREST.
+   */
+  regras?: import('./adapters/supabaseRegrasTarefa').FonteDeRegras;
+
+  /**
+   * RG-02 (opcional): configurar os robôs que agem sozinhos sobre a tarefa.
+   * Mesma regra de `regras`: hospedeiro que não registra não mostra a aba.
+   */
+  robos?: import('./adapters/supabaseRobosTarefa').FonteDeRobos;
+
+  /**
+   * RG-04 (opcional): cadastrar e aprovar os modelos de aviso que a ação
+   * `avisar` do robô usa. Separada de `robos` porque o modelo é por sistema e
+   * quem APROVA é o dono, não quem configura robô.
+   */
+  avisos?: import('./adapters/supabaseModelosAviso').FonteDeAvisos;
 }
 
 // ---------------------------------------------------------------------------

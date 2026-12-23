@@ -64,6 +64,21 @@ const edgesReais = fs.readdirSync(dirFuncoes, { withFileTypes: true })
 const rota = (n) => new RegExp(`/functions/v1/${n}(?![\\w-])`);
 const CRON = /cron\.schedule|net\.http_post|pg_cron|supabase_functions\.http_request|http_request_queue/i;
 
+// Nem todo agendador escreve `/functions/v1/<edge>` numa linha só. Dois padrões
+// reais deste repo montam o alvo sem nunca citar a rota inteira:
+//   1. a URL vem do Vault e a edge irmã sai por substituição —
+//      `regexp_replace(v_scheduler_url, '/talkx-scheduler$', '/talkx-storage-purge')`
+//      (trigger_talkx_engine_tick, talkx_run_data_job_sync_contact_attributes);
+//   2. o NOME da edge é gravado como dado da fila que o despachante consome —
+//      `'copilot-live',` em `ai_jobs.function_name`.
+// Sem reconhecer isso a guarda publicava como ÓRFÃO o motor que dispara o
+// agendamento do Talk X a cada minuto — convite para alguém apagar código vivo.
+// Só vale em arquivo que já passou no teste de agendador (`CRON`), o nome
+// precisa estar entre aspas (como caminho `'/edge'` ou literal `'edge'`) e
+// delimitado, e comentário de SQL não conta como chamador.
+const nomeCitado = (n) => new RegExp(`['"\`]/?${n}(?![\\w-])`);
+const ehComentarioSql = (linha) => linha.trim().startsWith('--');
+
 const srcTs = andar(path.join(raiz, 'src'), (n) => /\.(ts|tsx)$/.test(n)).filter((p) => !ehTeste(p));
 const funcoesTs = andar(dirFuncoes, (n) => /\.ts$/.test(n)).filter((p) => !ehTeste(p));
 const migracoes = andar(path.join(raiz, 'supabase/migrations'), (n) => n.endsWith('.sql'));
@@ -120,7 +135,8 @@ function chamadores(nome) {
   for (const p of migracoes) {
     const ls = linhasDe(p);
     if (!ls.some((l) => CRON.test(l))) continue;   // arquivo sem agendador não prova cron
-    const i = ls.findIndex((l) => rota(nome).test(l));
+    let i = ls.findIndex((l) => rota(nome).test(l));
+    if (i < 0) i = ls.findIndex((l) => !ehComentarioSql(l) && nomeCitado(nome).test(l));
     if (i >= 0) deCron.push(`${relativo(p)}:${i + 1}`);
   }
   if (funcoesExternasConfig.has(nome)) deConfig.push(funcoesExternasConfig.get(nome));

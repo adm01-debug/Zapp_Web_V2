@@ -47,6 +47,8 @@ export const Sidebar = React.memo(function Sidebar({
 }: SidebarProps) {
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
+  // Z03/D03 — mesma fórmula dos outros controles rápidos (cadeado, sino, volume).
+  const labelTema = isDark ? 'Tema: escuro — clique para claro' : 'Tema: claro — clique para escuro';
   const { collapsed, toggle } = useSidebarCollapse();
   const { favorites, toggleFavorite, isFavorite } = useSidebarFavorites();
   const { roles, permissions } = useUserRole();
@@ -256,10 +258,10 @@ export const Sidebar = React.memo(function Sidebar({
                 5 × 36px + 4 gaps = 196px, dentro dos 228px úteis da sidebar (256px). */}
             <MediaVolumeToggle className="w-[36px] h-[36px]" />
             <Tooltip delayDuration={200}><TooltipTrigger asChild>
-              <button onClick={() => setTheme(isDark ? 'light' : 'dark')} data-tour="theme" className={cn("w-[36px] h-[36px] rounded-lg flex items-center justify-center transition-all duration-200 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none", isDark && "text-primary")} aria-label={isDark ? 'Modo claro' : 'Modo escuro'}>
+              <button onClick={() => setTheme(isDark ? 'light' : 'dark')} data-tour="theme" className={cn("w-[36px] h-[36px] rounded-lg flex items-center justify-center transition-all duration-200 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none", isDark && "text-primary")} aria-label={labelTema}>
                 {isDark ? <Sun className="w-[16px] h-[16px]" /> : <Moon className="w-[16px] h-[16px]" />}
               </button>
-            </TooltipTrigger><TooltipContent side="right" sideOffset={8} className="text-xs">{isDark ? 'Modo claro' : 'Modo escuro'}</TooltipContent></Tooltip>
+            </TooltipTrigger><TooltipContent side="right" sideOffset={8} className="text-xs">{labelTema}</TooltipContent></Tooltip>
           </div>
           {/* Acessibilidade (alto contraste, nivel de contraste, movimento reduzido, texto grande)
               em LINHA PROPRIA: o `AccessibilitySettings` e um botao de 36px, e um sexto controle

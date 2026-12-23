@@ -87,6 +87,17 @@ describe('SalesViewTab', () => {
     expect(screen.queryByText(/pedidos?/i)).not.toBeInTheDocument();
   });
 
+  it('S18: proposta pending fora da contagem e fora do resumo comercial', () => {
+    // `openDeals` (useContactCrm360:73) e `resumo.emAberto` (:123) só contam `status === 'open'`.
+    // Uma proposta `pending` não pode inflar o tile "Em aberto".
+    mockUseContactCrm360.mockReturnValue({ data: { ...EMPTY_CRM360, resumo: { propostas: 0, emAberto: 0 } } });
+    renderTab();
+
+    expect(screen.getByText('Em aberto')).toBeInTheDocument();
+    expect(screen.queryByText('Negócio Y')).not.toBeInTheDocument();
+    expect(screen.getByText('Nenhuma proposta em aberto')).toBeInTheDocument();
+  });
+
   it('"Ver no CRM →" no Resumo comercial troca para a aba CRM 360°', () => {
     mockUseContactCrm360.mockReturnValue({ data: EMPTY_CRM360 });
     const { onTabChange } = renderTab();

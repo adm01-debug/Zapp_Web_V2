@@ -215,6 +215,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | 76 | `ab_winner_variant_id` | `uuid` | sim |  |  |  |
 | 77 | `ab_winner_decided_at` | `timestamp with time zone` | sim |  |  |  |
 | 78 | `ab_winner_decided_by` | `uuid` | sim |  |  |  |
+| 79 | `interactive` | `jsonb` | sim |  |  | Talk X (X119): botoes OU enquete da mensagem da campanha. NULL = mensagem simples. Forma igual a talkx_templates.interactive. |
 
 
 ## Constraints
@@ -230,6 +231,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | talkx_campaigns_consent_confirmed_by_fkey | FOREIGN KEY | `FOREIGN KEY (consent_confirmed_by) REFERENCES profiles(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | talkx_campaigns_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES profiles(id)` | NO ACTION | NO ACTION | sim |
 | talkx_campaigns_draft_step_range | CHECK | `CHECK (draft_step IS NULL OR draft_step >= 1 AND draft_step <= 4)` |  |  | sim |
+| talkx_campaigns_interactive_valid | CHECK | `CHECK (talkx_interactive_is_valid(interactive))` |  |  | sim |
 | talkx_campaigns_launch_confirmed_by_fkey | FOREIGN KEY | `FOREIGN KEY (launch_confirmed_by) REFERENCES profiles(id)` | NO ACTION | NO ACTION | sim |
 | talkx_campaigns_launched_by_fkey | FOREIGN KEY | `FOREIGN KEY (launched_by) REFERENCES profiles(id)` | NO ACTION | NO ACTION | sim |
 | talkx_campaigns_legal_basis_check | CHECK | `CHECK (legal_basis IS NULL OR (legal_basis = ANY (ARRAY['consent'::text, 'legitimate_interest'::text, 'contract'::text])))` |  |  | sim |

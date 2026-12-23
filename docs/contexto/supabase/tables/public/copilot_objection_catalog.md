@@ -24,7 +24,7 @@ copilot_objection_catalog_select [command=SELECT; roles=authenticated; PERMISSIV
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -41,6 +41,8 @@ copilot_objection_catalog_select [command=SELECT; roles=authenticated; PERMISSIV
 | 5 | `submitted_by` | `uuid` | não |  |  |  |
 | 6 | `status` | `text` | não | `'pending_review'::text` |  |  |
 | 7 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 8 | `reviewed_by` | `uuid` | sim |  |  |  |
+| 9 | `reviewed_at` | `timestamp with time zone` | sim |  |  |  |
 
 
 ## Constraints
@@ -48,6 +50,7 @@ copilot_objection_catalog_select [command=SELECT; roles=authenticated; PERMISSIV
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | copilot_objection_catalog_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| copilot_objection_catalog_status_check | CHECK | `CHECK (status = ANY (ARRAY['pending_review'::text, 'approved'::text, 'rejected'::text]))` |  |  | sim |
 
 
 ## Índices
@@ -55,6 +58,7 @@ copilot_objection_catalog_select [command=SELECT; roles=authenticated; PERMISSIV
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | copilot_objection_catalog_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX copilot_objection_catalog_pkey ON public.copilot_objection_catalog USING btree (id)` |
+| copilot_objection_catalog_status_created_idx | btree | status, created_at | não | sim |  | `CREATE INDEX copilot_objection_catalog_status_created_idx ON public.copilot_objection_catalog USING btree (status, created_at DESC)` |
 
 
 ## Policies (RLS)
@@ -67,7 +71,7 @@ copilot_objection_catalog_select [command=SELECT; roles=authenticated; PERMISSIV
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(submitted_by = ( SELECT auth.uid() AS uid))` |
+| WITH CHECK | `((submitted_by = auth.uid()) AND (status = 'pending_review'::text) AND (reviewed_by IS NULL))` |
 
 ### `copilot_objection_catalog_select`
 
@@ -76,8 +80,18 @@ copilot_objection_catalog_select [command=SELECT; roles=authenticated; PERMISSIV
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `true` |
+| USING | `((status = 'approved'::text) OR (submitted_by = auth.uid()) OR is_admin_or_supervisor(auth.uid()))` |
 | WITH CHECK |  |
+
+### `copilot_objection_catalog_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `is_admin_or_supervisor(auth.uid())` |
+| WITH CHECK | `(is_admin_or_supervisor(auth.uid()) AND (reviewed_by = auth.uid()))` |
 
 
 ## Triggers

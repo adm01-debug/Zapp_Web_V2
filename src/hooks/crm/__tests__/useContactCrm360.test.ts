@@ -35,6 +35,22 @@ describe('aggregateCrm360', () => {
     expect(result.currentStage?.id).toBe('s3');
   });
 
+  // S18: `pending` não é proposta em aberto. Só `status === 'open'` entra no
+  // resumo comercial e na etapa atual; won/lost/pending ficam de fora.
+  it('S18: deal com status pending não infla propostas nem emAberto', () => {
+    const stages = [
+      { id: 's2', name: 'Proposta enviada', position: 2, is_active: true },
+    ];
+    const deals = [
+      { id: 'd1', title: 'Proposta pendente', value: 5000, status: 'pending', stage_id: 's2', expected_close_date: null, updated_at: '2026-09-09' },
+    ];
+    const result = aggregateCrm360({ deals, stages, tagNames: [], activities: [], events: [] });
+    expect(result.resumo).toEqual({ propostas: 0, emAberto: 0 });
+    expect(result.pipeline.propostas).toEqual({ total: 0, count: 0 });
+    expect(result.currentDeal).toBeNull();
+    expect(result.currentStage).toBeNull();
+  });
+
   it('últimas interações mescla atividades de deal + eventos de transferência/encerramento, mais recentes primeiro, limitado a 4', () => {
     const events = [
       { id: 'e1', event_type: 'transfer', created_at: '2026-09-05T10:00:00Z' },

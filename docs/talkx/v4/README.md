@@ -8,6 +8,7 @@ Documento principal: [`../PLANO_TALKX_V4_200_ETAPAS_2026-10-01.md`](../PLANO_TAL
 | [`inventario/`](inventario/README.md) | Os 1.135 elementos das 17 imagens contra o código e as 110 capacidades do motor. É a evidência do campo **Hoje** e a origem dos IDs do campo **Fecha**. |
 | [`DECISOES.md`](DECISOES.md) | Decisões de arquitetura (A1–A18) e de negócio (N01–N45). |
 | [`etapas.json`](etapas.json) | As etapas em formato de máquina: id, fase, título, camada, se tem migration ou edge, o que exige e o que fecha. Base do placar (X002). |
+| [`etapas-canceladas.json`](etapas-canceladas.json) | Etapas canceladas por decisão do dono (ex.: X039, substituída pelo webhook de venda fechada — D3 do [plano de remoção do Bitrix24](../../audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md)). Cancelada não conta como concluída e sai do total ativo do placar. |
 
 ## Como executar uma etapa
 

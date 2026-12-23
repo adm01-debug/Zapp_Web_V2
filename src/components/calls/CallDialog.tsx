@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   Dialog,
   DialogContent,
@@ -131,6 +131,10 @@ export function CallDialog({
   // (RPC `upsert_my_call`) é do MOTOR; aqui só se disca, atende e desliga pela
   // máquina de estados do provider.
   const { session, dial, accept, hangup, callDuration, isMuted, toggleMute } = useCallSession();
+  // T75: mesma regra do `ActiveCallPanel` -- o botao responde ao toque com 0,98 e,
+  // sob `prefers-reduced-motion`, nao se mexe.
+  const reduzirMovimento = useReducedMotion();
+  const toque = reduzirMovimento ? undefined : { scale: 0.9 };
 
   const status = visualStatus(session.status, initialStatus);
 
@@ -283,8 +287,9 @@ export function CallDialog({
         <div className="p-8 flex flex-col items-center">
           {/* Contact Avatar */}
           <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
+            initial={reduzirMovimento ? false : { scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: reduzirMovimento ? 0 : 0.12 }}
             className="relative"
           >
             <Avatar className="w-24 h-24 border-4 border-whatsapp/20">
@@ -300,14 +305,14 @@ export function CallDialog({
                 <>
                   <motion.div
                     initial={{ scale: 1, opacity: 0.5 }}
-                    animate={{ scale: 2, opacity: 0 }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
+                    animate={reduzirMovimento ? undefined : { scale: 2, opacity: 0 }}
+                    transition={reduzirMovimento ? undefined : { duration: 1.5, repeat: Infinity }}
                     className="absolute inset-0 rounded-full border-2 border-whatsapp"
                   />
                   <motion.div
                     initial={{ scale: 1, opacity: 0.5 }}
-                    animate={{ scale: 2, opacity: 0 }}
-                    transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
+                    animate={reduzirMovimento ? undefined : { scale: 2, opacity: 0 }}
+                    transition={reduzirMovimento ? undefined : { duration: 1.5, repeat: Infinity, delay: 0.5 }}
                     className="absolute inset-0 rounded-full border-2 border-whatsapp"
                   />
                 </>
@@ -322,8 +327,9 @@ export function CallDialog({
           {/* Status */}
           <motion.div
             key={status}
-            initial={{ opacity: 0, y: 10 }}
+            initial={reduzirMovimento ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduzirMovimento ? 0 : 0.12 }}
             className="mt-4"
           >
             {status === 'ringing' && (
@@ -340,7 +346,7 @@ export function CallDialog({
           <div className="mt-8 flex items-center gap-4">
             {status === 'answered' && (
               <>
-                <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+                <motion.div whileHover={reduzirMovimento ? undefined : { scale: 1.1 }} whileTap={toque}>
                   <Button
                     variant="outline"
                     size="icon"
@@ -361,7 +367,7 @@ export function CallDialog({
                     chamada. Onde o navegador não tem a função, o controle não
                     existe — era o combinado do T21: nada de botão cosmético. */}
                 {sinkSuportado && (
-                  <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+                  <motion.div whileHover={reduzirMovimento ? undefined : { scale: 1.1 }} whileTap={toque}>
                     <Button
                       variant="outline"
                       size="icon"
@@ -383,7 +389,7 @@ export function CallDialog({
             )}
 
             {status === 'ringing' && direction === 'inbound' && (
-              <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+              <motion.div whileHover={reduzirMovimento ? undefined : { scale: 1.1 }} whileTap={toque}>
                 <Button
                   size="icon"
                   className="w-14 h-14 rounded-full bg-whatsapp hover:bg-whatsapp-dark"
@@ -394,7 +400,7 @@ export function CallDialog({
               </motion.div>
             )}
 
-            <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+            <motion.div whileHover={reduzirMovimento ? undefined : { scale: 1.1 }} whileTap={toque}>
               <Button
                 size="icon"
                 className="w-14 h-14 rounded-full bg-destructive hover:bg-destructive/90"

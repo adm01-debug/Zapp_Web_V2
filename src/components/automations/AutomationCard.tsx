@@ -44,20 +44,26 @@ export function AutomationCard({ automation, onToggle, onEdit, onDelete, onDupli
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
             <h4 className="font-medium text-sm truncate">{automation.name}</h4>
-            {/* Não existe motor de execução automática ligado a esta tabela (nenhuma
-                edge function, cron ou trigger de banco dispara `actions`): o rótulo
-                não pode dizer "Ativo"/"Inativo", que sugere que a automação já roda
-                de verdade. É só uma configuração salva. */}
+            {/* O motor de execução EXISTE desde a migration L-05
+                (`20261205170000_l05_l06_executores_automacao_followup.sql`): a RPC
+                `run_automations` aplica as `actions` e é disparada pelos triggers
+                `trg_run_automations_on_inbound` (new_message/keyword/business_hours),
+                `trg_run_automations_on_tag_added` (tag_added) e pelo cron
+                `automations-time-inactive-15min` (time_inactive) — os mesmos 5 tipos
+                que `automationConstants.ts` publica. Dizer "Configurada / execução
+                ainda não disponível" passou a ser mentira: a automação ligada dispara
+                de verdade e manda mensagem ao cliente. O rótulo volta a afirmar o
+                estado real, e o title diz o que faz o disparo. */}
             <Badge
               variant={automation.is_active ? 'default' : 'secondary'}
               className="text-xs"
               title={
                 automation.is_active
-                  ? 'Configuração salva. Execução automática ainda não está disponível.'
-                  : 'Configuração pausada. Execução automática ainda não está disponível.'
+                  ? 'Ligada: dispara sozinha quando o gatilho acontece e executa as ações configuradas.'
+                  : 'Pausada: fica salva, mas nenhum gatilho dispara esta automação.'
               }
             >
-              {automation.is_active ? 'Configurada' : 'Pausada'}
+              {automation.is_active ? 'Ativa' : 'Pausada'}
             </Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{automation.description}</p>

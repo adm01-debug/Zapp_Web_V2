@@ -4,51 +4,51 @@
  "onde_ficam": {
   "telas": [
    "src/components (54)",
-   "src/pages (22)"
+   "src/pages (23)"
   ],
   "componentes": [
-   "src/components (919)",
-   "src/pages (31)",
+   "src/components (948)",
+   "src/pages (39)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (455)",
-   "src/components (75)",
+   "src/hooks (533)",
+   "src/components (74)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
-   "src/lib (157)",
-   "src/services (21)",
-   "src/utils (8)"
+   "src/lib (176)",
+   "src/services (22)",
+   "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2147)",
-   "outro (261)",
-   "co-localizado (*.test) (204)"
+   "co-localizado (__tests__) (2373)",
+   "outro (268)",
+   "co-localizado (*.test) (233)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-audit (309)",
+   "scripts/db-audit (325)",
    "scripts/ci (43)",
    "scripts/e2e-isolated (41)"
   ],
   "docs": [
    "docs (34)",
-   "(raiz) (15)",
+   "(raiz) (16)",
    ".github (1)"
   ]
  },
  "nomenclatura": {
   "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (73%)",
+  "servicos": "camelCase (74%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
- "barrels_index": 74,
+ "barrels_index": 80,
  "extensao_componentes": [
-  ".tsx (959)"
+  ".tsx (996)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(talkx): revisao final consome as checagens de lancamento do servidor (X120) (#3441)",
-   "feat: Monitor le destinatarios por cursor da RPC (X144) (#3438)",
-   "feat: Monitor le os numeros da RPC talkx_monitor_panel (X140) (#3437)",
-   "feat: Monitor do Talk X vira aba com rota propria (X145 + X052) (#3436)",
-   "feat(journey): monta a aba Journey com filtros, timeline e estatisticas (#3435)"
+   "fix(ci): harness de banco enxerga a imagem baixada por digest (#4336)",
+   "fix(talkx): religa o job de recalculo do RFM (X040) que ficou desligado (#4321)",
+   "chore(db): sincronizar artefatos derivados do banco (#4325)",
+   "perf(sla): check_sla_violations percorre 4.246 linhas para 873 contatos (#4314)",
+   "perf(inbox): computar o contexto de visibilidade uma vez, nao 2.543 vezes por chamada (#4311)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

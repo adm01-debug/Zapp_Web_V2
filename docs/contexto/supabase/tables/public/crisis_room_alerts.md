@@ -66,6 +66,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 |---|---|---|---|---|---|---|
 | crisis_room_alerts_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX crisis_room_alerts_pkey ON public.crisis_room_alerts USING btree (id)` |
 | idx_crisis_room_alerts_acknowledged_by | btree | acknowledged_by | não | sim |  | `CREATE INDEX idx_crisis_room_alerts_acknowledged_by ON public.crisis_room_alerts USING btree (acknowledged_by)` |
+| ux_crisis_room_alerts_active_metric | btree | metric_name | sim | sim | `is_active` | `CREATE UNIQUE INDEX ux_crisis_room_alerts_active_metric ON public.crisis_room_alerts USING btree (metric_name) WHERE is_active` |
 
 
 ## Policies (RLS)

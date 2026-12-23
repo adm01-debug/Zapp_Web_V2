@@ -84,6 +84,32 @@ begin
                         'to_status', v_next_status))
   returning id into v_event_id;
 
+  -- IA-108 — posse da conversa. Antes, assumir por transferência não avisava o
+  -- bot L1: ele continuava respondendo por cima do atendente. Agora a
+  -- transferência registra quem responde: agente recebe a posse por 30 min, e
+  -- devolver para a fila libera o bot.
+  if p_to_agent_id is not null then
+    insert into public.conversation_ownership
+      (contact_id, whatsapp_connection_id, owner_kind, owner_user_id, held_until, updated_at)
+    select p_contact_id, c.whatsapp_connection_id, 'agent', p_to_agent_id,
+           now() + interval '30 minutes', now()
+      from public.contacts c
+     where c.id = p_contact_id
+       and c.whatsapp_connection_id is not null
+    on conflict (contact_id, whatsapp_connection_id) do update
+      set owner_kind = 'agent',
+          owner_user_id = excluded.owner_user_id,
+          held_until = excluded.held_until,
+          updated_at = now();
+  else
+    update public.conversation_ownership o
+       set held_until = now(), updated_at = now()
+      from public.contacts c
+     where c.id = p_contact_id
+       and o.contact_id = p_contact_id
+       and o.whatsapp_connection_id = c.whatsapp_connection_id;
+  end if;
+
   return v_event_id;
 end;
 $function$

@@ -221,4 +221,22 @@ describe('escolha do adaptador', () => {
     expect([...summaries.keys()].sort()).toEqual([...idsDasFixtures].sort());
     expect(summaries.get(idsDasFixtures[0])).toEqual(SINGU_MOCK_FIXTURES[idsDasFixtures[0]]);
   });
+
+  it("as fixtures cobrem os tres casos do plano: completo, incompleto e muito longo", () => {
+    const completo = SINGU_MOCK_FIXTURES["fixture-singu-completo"];
+    const incompleto = SINGU_MOCK_FIXTURES["fixture-singu-incompleto"];
+    const longo = SINGU_MOCK_FIXTURES["fixture-singu-longo"];
+
+    // completo: todos os campos do contrato unico preenchidos.
+    expect(Object.keys(completo).length).toBeGreaterThanOrEqual(15);
+    expect(completo.ativo).toBe(true);
+    expect(completo.ultimoPedido?.valor).toBeGreaterThan(0);
+
+    // incompleto: o Singu so devolveu a empresa; o resto vem ausente.
+    expect(Object.keys(incompleto)).toEqual(["empresa"]);
+
+    // muito longo: o pior caso de corte visual do card.
+    expect(longo.apelido?.length).toBeGreaterThan(50);
+    expect(longo.ramo?.length).toBeGreaterThan(50);
+  });
 });
