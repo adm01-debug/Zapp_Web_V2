@@ -12,7 +12,6 @@
     2. ~~Webhook gravar `media_filename` e `caption`~~ — ENTREGUE em 18/12/2026 (ver acima).
     3. Transcrição automática voltar a funcionar (100% `failed`/`pending`) — item próprio de transcrição; é o que dá conteúdo ao áudio no contexto.
     4. Texto extraído de PDF/documento: não existe coluna em `messages` (exige coluna e pipeline novos — decisão do dono).
-- **Em andamento**: PR #3950 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
