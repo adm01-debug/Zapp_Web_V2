@@ -11371,6 +11371,22 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "ci-a11y-focus-outline-ratchet",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/a11y-focus-outline-ratchet.mjs",
+        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/a11y-focus-outline-ratchet.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Trava regressiva de foco visivel (WCAG 2.4.7); nenhuma tela perde outline sem justificativa no baseline."
     }
   ],
   "ci": [
