@@ -34,6 +34,48 @@ Transcrição automática controlada.
 - **Onde o defeito aparece para o usuário**: `src/components/inbox/AudioMessagePlayer.tsx:122` já trata
   `unavailable` e mostra o botão de tentar de novo — o tratamento existe, a credencial é que não.
 
+## Medição de 13/12/2026 (produção `tnnnlkbymytvtqngbbqh`)
+
+O que mudou em relação à medição de 07/12:
+
+- `messages` com `message_type='audio'`: **5.622**, todas com `media_url`. `transcription_status`:
+  **4.804 `failed`**, **436 `unavailable`**, **382 `pending`**, **0 `completed`**.
+- **O código novo ESTÁ em produção.** Reproduzi direto contra a Edge com um áudio real da Storage
+  (`POST /functions/v1/ai-transcribe-audio`, `messageId=54f9d085-…`): HTTP **502**
+  `{"error":"Não foi possível transcrever o áudio: nenhum provedor de transcrição aceitou a chamada."}`
+  e a linha terminou em **`unavailable`** — antes de 13/12 esse estado tinha zero ocorrências. Ou seja, a
+  versão que marca terminal (não reivindicável) subiu; o que resta é credencial.
+- **Prova da recusa, do próprio ledger** (`ai_usage_logs`, `function_name='ai-transcribe-audio'`,
+  14/11 → 13/12): **7.241 chamadas, 0 `success`** — 4.333 `elevenlabs_http_401` (`provider=elevenlabs`)
+  e 2.908 `openrouter_http_401` (`provider=openrouter`, `fallback_from=elevenlabs_http_401`).
+- **Efeito no negócio**: 5.622 áudios recebidos, **zero transcritos em quatro meses**. O atendente abre o
+  áudio e transcreve de ouvido; a promessa de transcrição automática não existe para quem usa.
+
+## Entregue em 13/12/2026
+
+- **Alerta de credencial recusada** — `src/components/settings/ai-providers/AIProviderCredentialAlert.tsx`,
+  montado em `AIProvidersManager.tsx` acima do painel de saúde. Lê `ai_usage_logs` numa janela declarada de
+  30 dias, agrupa por **provedor** (a chave é do provedor: uma chave recusada derruba todas as funções que a
+  usam), separa 401/403 de falha operacional (429/500/timeout não pedem troca de chave) e mostra chamadas,
+  intervalo e recursos afetados. Antes disso, o painel de saúde olhava 24 h e o problema, com semanas de
+  duração, aparecia só como "alguns erros" — ninguém via a causa.
+- Teste: `src/components/settings/ai-providers/__tests__/AIProviderCredentialAlert.test.tsx` (9 casos:
+  agrupamento por provedor, 401 só no texto, 429/500 fora, sem linhas, erro de leitura não se passa por
+  "nada a alertar").
+- **Dedupe e orçamento por serviço** (o "Falta" original do card) já estão na `main`:
+  `evolution-webhook-messages.ts:1637-1640` (`processing` + `.or(transcription_status.is.null,in.(pending,failed))`)
+  e o teto `servicePerMinute` em `_shared/ai-auth.ts`.
+
+## Pendente para o dono
+
+1. Trocar `ELEVENLABS_API_KEY` e `OPENROUTER_API_KEY` nos secrets das Edge Functions (painel do Supabase).
+   Sem isso nenhuma transcrição funciona, por nenhum dos dois provedores.
+2. Depois da troca, reprocessar os **382 `pending`** e os **436 `unavailable`** — são áudios reais de clientes
+   que nunca foram transcritos e voltam a ser reivindicáveis com a credencial válida.
+3. A mesma `ELEVENLABS_API_KEY` alimenta `elevenlabs-tts`, `elevenlabs-tts-stream`, `elevenlabs-dialogue`,
+   `elevenlabs-sfx`, `elevenlabs-agent-token` e `voice-changer`: a troca conserta as seis de uma vez.
+
+
 ## Camadas afetadas
 
 functions, integrações, UI
@@ -61,3 +103,4 @@ Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que 
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: IMPLEMENTADO (Dedupe) · BLOQUEADO (credencial dos provedores)
+<!-- origem 3904 --> - **Estado**: IMPLEMENTADO (dedupe, orçamento e alerta de credencial) · BLOQUEADO (credencial dos provedores)
