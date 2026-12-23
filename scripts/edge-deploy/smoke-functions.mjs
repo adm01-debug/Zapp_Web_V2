@@ -26,7 +26,37 @@ const INTERNAL_AUTH_FUNCTIONS = new Set([
   // segredo a edge responde 401 (fail-closed), entao o anonimo tem de dar 401.
   'zapp-notify',
 ]);
-const DISABLED_FUNCTIONS = new Map([['public-api', 410], ['sync-call-records', 410]]);
+const DISABLED_FUNCTIONS = new Map([['public-api', 410]]);
+
+/**
+ * Edges servidor-a-servidor do kit vendorizado `promo-tarefas`
+ * (`.promo-tarefas.lock`, fonte: adm01-debug/promo-tarefas).
+ *
+ * Elas nao respondem preflight de CORS, e isso e de proposito: quem as chama e o
+ * pg_cron (`x-cron-secret`) ou outro sistema do ecossistema (assinatura HMAC),
+ * nunca um navegador. Cobrar `access-control-allow-origin` delas reprovava as
+ * quatro e derrubava o job inteiro do deploy (`Edge smoke: 99/103`), sem que
+ * houvesse nada errado na producao. Editar a copia para calar o smoke tambem
+ * nao e opcao: `scripts/ci/promo-tarefas-vendor.unit.mjs` reprova qualquer
+ * edicao local, e a mudanca teria de nascer no repositorio de origem.
+ *
+ * A prova de vida aqui e outra, e mais forte que o preflight: POST sem
+ * credencial tem de voltar **401**, e a resposta nao pode ecoar a origem negada
+ * nem `*`. Isso confirma de uma vez que a funcao esta no ar, que ela falha
+ * fechada e que nao abriu CORS para qualquer um. Um 500 nesse probe quer dizer
+ * segredo faltando no ambiente (`sem_segredo`), que e falha de verdade.
+ *
+ * O conjunto e DERIVADO do lock, nao escrito a mao: edge vendorizada nova entra
+ * sozinha, e uma que saia do kit volta a ser cobrada como as outras.
+ */
+export function serverToServerFunctions(lock) {
+  const nomes = new Set();
+  for (const pasta of Object.values(lock?.pastas ?? {})) {
+    const casado = /^supabase\/functions\/([a-z0-9][a-z0-9-]*)$/u.exec(pasta?.destino ?? '');
+    if (casado) nomes.add(casado[1]);
+  }
+  return nomes;
+}
 
 /**
  * Edges servidor-a-servidor do kit vendorizado `promo-tarefas`
