@@ -1,6 +1,6 @@
 # F92 — Faxina de órfãos
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: BLOQUEADO
 - **Prioridade**: P3
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 
@@ -17,6 +17,12 @@ Faxina de órfãos.
 - **Existe hoje** (evidência da auditoria): src/i18n/team-chat.ts, TeamChatA11y.tsx, team-chat-tokens.css, scripts/team-chat-db-validate.mjs existem
 - **Falta**: Apagar ou ligar
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Conferencia de 13/12/2026
+
+- **Ligados ? n?o s?o ?rf?os**: `src/components/team-chat/TeamChatA11y.tsx` ? montado em `TeamChatPanel.tsx:20` (`TeamChatAnnouncer` + `TeamChatSkipLink`, item E86); `scripts/team-chat/team-chat-db-validate.mjs` roda no CI por `.github/workflows/ci.yml:185` junto do `.unit.mjs`.
+- **?rf?os reais, mantidos sem apagar** (regra de preserva??o de trabalho de outro agente): `src/i18n/team-chat.ts` (cat?logo PT-BR do m?dulo, zero consumidores) e `src/styles/team-chat-tokens.css` (n?o ? importado em `src/index.css`).
+- **Bloqueio**: ligar o cat?logo exige trocar texto literal por `t()` em 23 componentes do Team Chat que t?m 23 arquivos de teste buscando o texto literal ? decis?o de escala de i18n do dono, n?o faxina de ?rf?os.
 
 ## Camadas afetadas
 

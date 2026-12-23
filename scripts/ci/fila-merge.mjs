@@ -26,17 +26,23 @@ import { resolverExecutavel } from '../lib/seguranca-processo.mjs';
 
 const RAIZ = new URL('../../', import.meta.url);
 
-// Erro transitorio de rede/API: vale repetir. Erros permanentes (403, 404, 422,
-// auth) nunca entram aqui. O GitHub responde 5xx de borda com frequencia sob
-// carga: 502 em 13/12/2026 (run 49247429366) e 504 em 15/12/2026 (168 PRs)
-// mataram a fila na hora porque so o 504 estava na lista.
+// Executa um comando com retry automático para erros transitórios de rede
+// (HTTP 500/502/503/504 e os erros de socket). Erros permanentes
+// (403, 404, 422, auth) propagam imediatamente sem nenhum retry.
+/**
+ * Falha de borda que vale retentar. Antes só 504 entrava, mas a API do GitHub
+ * devolve 500/502/503 na mesma situação (fila cheia, instabilidade do lado
+ * deles) — e o `gh` imprime "HTTP 502: Bad Gateway". Casar o número sozinho
+ * daria falso positivo com número de PR ou contagem no stderr, então o padrão
+ * exige o prefixo `HTTP` (ou o nome do erro, que já é inequívoco).
+ */
 export function erroTransitorio(stderr) {
-  return /\b(500|502|503|504)\b|Gateway Timeout|Bad Gateway|Service Unavailable|Internal Server Error|timeout expired|ECONNRESET|ETIMEDOUT|unexpected end of JSON/i.test(
-    String(stderr ?? ''),
-  );
+  const texto = String(stderr ?? '');
+  return /HTTP 50[0234]\b/i.test(texto)
+    || /Gateway Timeout|Bad Gateway|Service Unavailable|Internal Server Error/i.test(texto)
+    || /timeout expired|ECONNRESET|ETIMEDOUT|unexpected end of JSON/i.test(texto);
 }
 
-// Executa um comando com retry autom?tico para erros transit?rios de rede.
 function execComRetry(cmd, args, opts, { tentativas = 3, esperas = [5000, 10000, 20000] } = {}) {
   for (let i = 0; ; i++) {
     try {

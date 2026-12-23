@@ -1,5 +1,6 @@
-import { cn } from '@/lib/utils';
 import { memo, useState } from 'react';
+import { cn } from '@/lib/utils';
+import type { ActiveTool } from './dialogKeys';
 import { Conversation } from '@/types/chat';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -34,7 +35,6 @@ import { useConversationHold } from '@/hooks/inbox/useConversationHold';
 import { describeAccessError } from '@/lib/rlsError';
 
 interface ChatMessage { id: string; content: string; sender: string; timestamp: string; }
-type ActiveTool = 'chatSearch' | 'objections' | 'university' | 'aiAssistant' | 'summary' | null;
 
 /** Prazo seguro de 1ª resposta enquanto o prazo aplicável ainda não chegou do hook. */
 const DEFAULT_FIRST_RESPONSE_MINUTES = 5;

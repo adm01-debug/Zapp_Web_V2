@@ -485,6 +485,44 @@ describe('useLeaderboard — rank anterior real (bug: previousRank sempre igual 
   });
 });
 
+describe('useLeaderboard ? variacao por periodo (DASH-059)', () => {
+  beforeEach(() => estado());
+
+  it('trocar o periodo NAO compara o rank de recortes diferentes', async () => {
+    // Semana: Ana 1?, Bruno 2?. A memoria de rank e gravada para "week".
+    estado([linha({ profile_id: ANA, rank: 1 }), linha({ profile_id: BRUNO, name: 'Bruno', rank: 2 })]);
+    const { result } = await montar();
+    expect(result.current.timeRange).toBe('week');
+    expect(result.current.agents.find((a) => a.profile_id === BRUNO)).toMatchObject({ rank: 2, previousRank: 2 });
+
+    // Mes: a RPC devolve OUTRO rank (Bruno 1? do mes). Se a memoria fosse global, o
+    // previousRank do mes viria do rank SEMANAL (2) e a tela anunciaria "subiu" com
+    // comparacao entre recortes diferentes. Por periodo, a primeira leitura do mes
+    // nao tem anterior ? previousRank cai no propio rank (sem variacao inventada).
+    h.rpcRows = [linha({ profile_id: BRUNO, name: 'Bruno', rank: 1 }), linha({ profile_id: ANA, rank: 2 })];
+    await act(async () => { result.current.setTimeRange('month'); });
+    await waitFor(() => expect(result.current.agents.find((a) => a.profile_id === BRUNO)?.rank).toBe(1));
+    expect(result.current.agents.find((a) => a.profile_id === BRUNO)).toMatchObject({ rank: 1, previousRank: 1 });
+
+    // E a memoria da semana continua intacta para quando o usuario voltar.
+    h.rpcRows = [linha({ profile_id: BRUNO, name: 'Bruno', rank: 2 }), linha({ profile_id: ANA, rank: 1 })];
+    await act(async () => { result.current.setTimeRange('week'); });
+    await waitFor(() => expect(result.current.agents.find((a) => a.profile_id === BRUNO)?.rank).toBe(2));
+    expect(result.current.agents.find((a) => a.profile_id === BRUNO)).toMatchObject({ rank: 2, previousRank: 2 });
+  });
+
+  it('dentro do MESMO periodo, a variacao continua real (nao foi neutralizada)', async () => {
+    estado([linha({ profile_id: ANA, rank: 1 }), linha({ profile_id: BRUNO, name: 'Bruno', rank: 2 })]);
+    const { result } = await montar();
+
+    h.rpcRows = [linha({ profile_id: BRUNO, name: 'Bruno', rank: 1 }), linha({ profile_id: ANA, rank: 2 })];
+    await act(async () => { void result.current.handleRefresh(); });
+    await waitFor(() => expect(result.current.isRefreshing).toBe(false));
+
+    expect(result.current.agents.find((a) => a.profile_id === BRUNO)).toMatchObject({ rank: 1, previousRank: 2 });
+  });
+});
+
 describe('useLeaderboard — presença real, não conta ativa (DASH-060)', () => {
   beforeEach(() => estado());
 

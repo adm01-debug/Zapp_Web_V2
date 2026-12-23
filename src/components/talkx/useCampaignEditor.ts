@@ -778,7 +778,7 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
   const crm360CountQuery = useQuery({
     queryKey: ['talkx-crm360-contact-count'],
     queryFn: async () => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as (name: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }>;
+      const rpc = (supabase as unknown as { rpc: (name: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }> }).rpc.bind(supabase);
       const { data, error } = await rpc('talkx_crm360_contact_count', {});
       if (error) throw new Error(error.message);
       // O jsonb pode voltar com shape inesperado (ex.: payload de outra RPC):

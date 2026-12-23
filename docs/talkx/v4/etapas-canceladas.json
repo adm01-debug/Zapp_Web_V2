@@ -1,0 +1,14 @@
+{
+  "_comentario": [
+    "Registro de etapas CANCELADAS por decisão do dono, fora do pacote congelado",
+    "docs/reconciliation/tasks/P046.json (que segue sendo a fonte de conclusão: só DONE_VERIFIED conta).",
+    "Decisão D3 de docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md: a fonte de 'venda fechada' é o",
+    "webhook de conversão do talkx-link, chamado pelo sistema que fecha a venda — não o Bitrix24.",
+    "Uma etapa cancelada NÃO conta como concluída: ela deixa de somar no total ('N de M etapas ativas')",
+    "e deixa de prender os elementos do mock que ela citava. Remover a linha aqui reabre a etapa.",
+    "Formato: id da etapa (X<NNN>) -> motivo. Id de etapa cancelada precisa existir em etapas.json."
+  ],
+  "canceladas": {
+    "X039": "D3 (decisão do dono): não há mais importação de negócios ganhos do Bitrix24. A venda fechada entra por POST /talkx-link {action:'convert'} na fonte local talkx_conversions (source 'deal'), implementada em supabase/functions/talkx-link/index.ts e na RPC record_talkx_conversion."
+  }
+}

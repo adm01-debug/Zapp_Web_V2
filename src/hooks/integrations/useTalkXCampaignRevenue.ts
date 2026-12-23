@@ -121,7 +121,7 @@ export function useTalkXCampaignRevenue(
     enabled,
     staleTime: 30_000,
     queryFn: async () => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as TalkXRpc;
+      const rpc = (supabase as unknown as { rpc: TalkXRpc }).rpc.bind(supabase);
       const { data, error } = await rpc('talkx_campaign_revenue', { p_campaign: campaignId });
       if (error) throw new Error(error.message);
       return revenueFromServer(data as TalkXCampaignRevenuePayload);
@@ -130,7 +130,7 @@ export function useTalkXCampaignRevenue(
 
   const saveMutation = useMutation({
     mutationFn: async (value: number) => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as TalkXRpc;
+      const rpc = (supabase as unknown as { rpc: TalkXRpc }).rpc.bind(supabase);
       const { error } = await rpc('talkx_set_campaign_investment', {
         p_campaign_id: campaignId,
         p_investment: value,

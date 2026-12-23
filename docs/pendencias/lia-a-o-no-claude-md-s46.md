@@ -24,6 +24,21 @@ A lição existe hoje em `docs/agentes/regras-dominio.md:44` e **já traz a cond
 O `CLAUDE.md` deixou de ser o dono desse texto: virou ponteiro `@AGENTS.md` no commit `effd6b0bb987` (07/11/2026, #2762, "instruções enxutas para agentes"), que reduziu o arquivo de 380 para 1 linha. Não há mais nenhuma ocorrência da lição "sem série histórica → não reintroduzir %" no `CLAUDE.md`, e a versão vigente do texto não engana agente nenhum.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
+## Entrega (12/12/2026)
+
+- `CLAUDE.md` hoje tem 11 bytes, conteúdo `@AGENTS.md`: a "Lição de UI (2026-10-02)" não existe mais
+  nesse arquivo, ela vive em `docs/agentes/regras-dominio.md` (seção `## UI`), que o `AGENTS.md` cita e
+  que o guard `scripts/ci/check-claude-md-integrity.mjs` valida (seções obrigatórias + proibição de
+  encolhimento >30%). Não há arquivo protegido do dono no caminho: a dependência "Joaquim (arquivo
+  protegido)" citada na auditoria deixou de existir.
+- Texto corrigido em `docs/agentes/regras-dominio.md`: a lição antiga ("estatísticas de contato não têm
+  série histórica — não reintroduzir % de variação sem query real") virou falso-negativo depois da
+  #1640 (SalesView/Journey passou a mostrar % real por janelas). O texto novo mantém a proibição do que
+  era o problema real — derivar % de série inexistente ou hardcodar o número — e autoriza o % quando a
+  janela anterior vier de query real no banco, citando `#1640` como precedente.
+- Efeito: o agente que lê `AGENTS.md` → `docs/agentes/regras-dominio.md` não remove mais variação
+  legítima do painel; e não reintroduz variação inventada.
+
 ## Camadas afetadas
 
 UI
@@ -48,3 +63,5 @@ Joaquim (arquivo protegido)
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: PARCIAL
 <!-- origem 3844 --> - **Falta**: Atualizar texto
+<!-- origem 3886 --> - **Estado**: IMPLEMENTADO
+<!-- origem 3886 --> - **Falta**: nada

@@ -144,3 +144,4 @@ CT-023/024, CT-071–080 e CT-113 saírem do nulo.
 (`src/components/contacts/contactDisplay.ts:41`). A situação comercial do cliente aparece
 hoje apenas na busca avançada, via `CRMContactCard` (`AdvancedCRMSearch.tsx:120`). Ligar o
 adaptador na lista/card do módulo é trabalho de CT-006, não deste pedido.
+adaptador na lista/card do módulo é trabalho de CT-006, não deste pedido.

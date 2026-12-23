@@ -40,8 +40,24 @@ export function useMonitoringActions(fetchData: () => Promise<void>) {
       if (error) throw error;
       await new Promise(r => setTimeout(r, 1000));
       const { data: msg } = await supabase.from('messages').select('id').eq('external_id', testId).maybeSingle();
-      if (msg) await supabase.from('messages').delete().eq('id', msg.id);
-      setWebhookTest({ status: msg ? 'success' : 'error', message: msg ? `Webhook processou em ${latency}ms` : 'Mensagem não persistida', latencyMs: latency });
+      // Este teste grava uma mensagem de verdade na inbox e conta com o delete para limpá-la.
+      // `messages` tem GRANT DELETE para `authenticated` mas NENHUMA policy de DELETE (medido no
+      // banco oficial em 20/12/2026: 3 policies, nenhuma de DELETE), e quando a RLS barra um
+      // DELETE o PostgREST responde sem erro nenhum — checar `error` não acusaria nada. Só as
+      // linhas afetadas dizem a verdade, então pedimos `.select('id')`: sem isso o painel diz
+      // "sucesso" e deixa a mensagem de teste na conversa do número fictício para sempre.
+      let sobrouNaInbox = false;
+      if (msg) {
+        const { data: apagadas } = await supabase.from('messages').delete().eq('id', msg.id).select('id');
+        sobrouNaInbox = !apagadas?.length;
+      }
+      setWebhookTest({
+        status: msg ? 'success' : 'error',
+        message: msg
+          ? `Webhook processou em ${latency}ms${sobrouNaInbox ? ' — a mensagem de teste NÃO pôde ser apagada e continua na inbox; remova pelo banco' : ''}`
+          : 'Mensagem não persistida',
+        latencyMs: latency,
+      });
     } catch (err) { setWebhookTest({ status: 'error', message: err instanceof Error ? err.message : 'Erro desconhecido' }); }
   }, []);
 

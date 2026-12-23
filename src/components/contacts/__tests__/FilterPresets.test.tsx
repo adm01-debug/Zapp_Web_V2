@@ -57,8 +57,100 @@ describe('FilterPresets — presets inválidos saem no load (etapas 33 e 83)', (
 
     render(<FilterPresets onApplyPreset={onApplyPreset} currentFilters={{}} />);
     fireEvent.click(screen.getByRole('button', { name: /Filtros Salvos/ }));
-    fireEvent.click(screen.getByRole('button', { name: /Preset ok/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Preset ok/ }));
 
     expect(onApplyPreset).toHaveBeenCalledWith(saved);
+  });
+});
+
+// CT-018 — gestão completa do preset: renomear, atualizar com os filtros atuais e
+// definir padrão (aplicado sozinho quando a lista abre).
+describe('FilterPresets — renomear, atualizar e padrão (CT-018)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    vi.clearAllMocks();
+  });
+
+  function abrirAcoes(nome: string) {
+    const gatilho = screen.getByRole('button', { name: `Ações do filtro ${nome}` });
+    fireEvent.pointerDown(gatilho);
+    fireEvent.pointerUp(gatilho);
+    fireEvent.click(gatilho);
+  }
+
+  it('renomeia sem mexer nos filtros', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([preset('ok', { tag: 'vip' })]));
+    render(<FilterPresets onApplyPreset={vi.fn()} currentFilters={{}} />);
+    fireEvent.click(screen.getByRole('button', { name: /Filtros Salvos/ }));
+
+    abrirAcoes('Preset ok');
+    fireEvent.click(screen.getByRole('menuitem', { name: /Renomear/ }));
+
+    const campo = screen.getByLabelText('Novo nome do filtro Preset ok');
+    fireEvent.change(campo, { target: { value: '  VIP quente  ' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar novo nome' }));
+
+    expect(stored()[0]).toMatchObject({ id: 'ok', name: 'VIP quente', filters: { tag: 'vip' } });
+    expect(toast.success).toHaveBeenCalledWith('Filtro renomeado para "VIP quente"');
+  });
+
+  it('renomear para vazio não apaga o nome antigo', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([preset('ok', { tag: 'vip' })]));
+    render(<FilterPresets onApplyPreset={vi.fn()} currentFilters={{}} />);
+    fireEvent.click(screen.getByRole('button', { name: /Filtros Salvos/ }));
+
+    abrirAcoes('Preset ok');
+    fireEvent.click(screen.getByRole('menuitem', { name: /Renomear/ }));
+    fireEvent.change(screen.getByLabelText('Novo nome do filtro Preset ok'), { target: { value: '   ' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar novo nome' }));
+
+    expect(stored()[0].name).toBe('Preset ok');
+    expect(toast.success).not.toHaveBeenCalled();
+  });
+
+  it('atualiza os filtros do preset com os que estão aplicados agora', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([preset('ok', { tag: 'vip' })]));
+    render(<FilterPresets onApplyPreset={vi.fn()} currentFilters={{ company: 'ACME', tag: 'novo' }} />);
+    fireEvent.click(screen.getByRole('button', { name: /Filtros Salvos/ }));
+
+    abrirAcoes('Preset ok');
+    fireEvent.click(screen.getByRole('menuitem', { name: /Atualizar com filtros atuais/ }));
+
+    expect(stored()[0]).toMatchObject({ id: 'ok', name: 'Preset ok', filters: { company: 'ACME', tag: 'novo' } });
+  });
+
+  it('sem filtro ativo a opção de atualizar fica desabilitada', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([preset('ok', { tag: 'vip' })]));
+    render(<FilterPresets onApplyPreset={vi.fn()} currentFilters={{ type: 'all' }} />);
+    fireEvent.click(screen.getByRole('button', { name: /Filtros Salvos/ }));
+
+    abrirAcoes('Preset ok');
+    expect(screen.getByRole('menuitem', { name: /Atualizar com filtros atuais/ })).toHaveAttribute('data-disabled');
+  });
+
+  it('define um único padrão e o aplica ao abrir a lista', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([
+      preset('a', { tag: 'vip' }),
+      preset('b', { company: 'ACME' }),
+    ]));
+    const onApplyPreset = vi.fn();
+    render(<FilterPresets onApplyPreset={onApplyPreset} currentFilters={{}} />);
+    fireEvent.click(screen.getByRole('button', { name: /Filtros Salvos/ }));
+
+    abrirAcoes('Preset a');
+    fireEvent.click(screen.getByRole('menuitem', { name: /Definir como padrão/ }));
+    abrirAcoes('Preset b');
+    fireEvent.click(screen.getByRole('menuitem', { name: /Definir como padrão/ }));
+
+    // só o último marcado continua padrão
+    expect(stored().map(p => [p.id, p.isDefault === true])).toEqual([['a', false], ['b', true]]);
+  });
+
+  it('preset já marcado como padrão é aplicado sem clique', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([{ ...preset('a', { tag: 'vip' }), isDefault: true }]));
+    const onApplyPreset = vi.fn();
+    render(<FilterPresets onApplyPreset={onApplyPreset} currentFilters={{}} />);
+
+    expect(onApplyPreset).toHaveBeenCalledWith(expect.objectContaining({ id: 'a', isDefault: true }));
   });
 });

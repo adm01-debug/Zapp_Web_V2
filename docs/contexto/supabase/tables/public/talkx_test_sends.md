@@ -81,7 +81,7 @@ talkx_test_sends_service_role_write [command=ALL; roles=service_role; PERMISSIVE
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((( SELECT auth.uid() AS uid) = created_by) OR (( SELECT auth.uid() AS uid) IN ( SELECT profiles.id    FROM profiles   WHERE (profiles.role = 'admin'::text))))` |
+| USING | `((( SELECT auth.uid() AS uid) = created_by) OR is_admin(( SELECT auth.uid() AS uid)))` |
 | WITH CHECK |  |
 
 ### `talkx_test_sends_service_role_write`

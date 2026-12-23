@@ -26,6 +26,7 @@ import {
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { appShiftDayKey, localDayKey, parseDayKey } from '@/lib/localDay';
+import type { ContactNoteCategory } from '@/hooks/crm/useContactNotes';
 
 /** Categoria (o que a cor e o filtro de tipo mostram). `case` = encerramento/reabertura/atendimento. */
 export type JourneyCategory =
@@ -196,6 +197,11 @@ export const CATEGORY_META: Record<JourneyCategory, JourneyCategoryMeta> = {
     railClass: 'bg-muted-foreground',
     badgeClass: 'bg-muted text-muted-foreground border-border',
   },
+};
+
+/** Nota do contato -> categoria do Historico. So 'note' tem equivalente; as demais mantem o icone proprio. */
+export const NOTE_CATEGORY_TO_JOURNEY: Partial<Record<ContactNoteCategory, JourneyCategory>> = {
+  note: 'note',
 };
 
 /** Tipo fino -> categoria. */

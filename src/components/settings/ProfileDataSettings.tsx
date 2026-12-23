@@ -3,7 +3,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { AlertCircle, Loader2, Save } from 'lucide-react';
-import { useAuth } from '@/hooks/auth/useAuth';
 import { useSecureProfileUpdate } from '@/hooks/auth/useSecureProfile';
 import { calendarDayKey } from '@/lib/localDay';
 import type { Profile } from '@/types';
@@ -103,9 +102,8 @@ function FormularioMeusDados({ profile, aoSalvar }: { profile: Profile; aoSalvar
   );
 }
 
-export function ProfileDataSettings() {
-  const { profile, refreshProfile } = useAuth();
-
+/** O perfil e o  vem do  do pai: o componente segue testavel sem provider. */
+export function ProfileDataSettings({ profile, refreshProfile }: { profile: Profile | null; refreshProfile: () => void | Promise<void> }) {
   if (!profile) {
     return (
       <p className="flex items-center gap-2 text-sm text-muted-foreground">

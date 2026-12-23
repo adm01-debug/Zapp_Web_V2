@@ -29,24 +29,16 @@ BEGIN
     RAISE EXCEPTION 'outbound_delivery_claim_conflict' USING ERRCODE = 'P0002';
   END IF;
 
-  -- O POST só pode começar sob lease vivo: vencido, a marca é recusada (mesmo
-  -- que já exista carimbo) para a Edge NÃO disparar. Vem ANTES do retorno
-  -- idempotente: repetir a marca com o mesmo token depois do vencimento não pode
-  -- autorizar um POST fora do lease.
+  -- Idempotente: repetir com o MESMO token devolve o carimbo já gravado.
+  IF v_message.delivery_post_started_at IS NOT NULL THEN
+    RETURN v_message;
+  END IF;
+
+  -- O POST só pode começar sob lease vivo: vencido, a marca é recusada para a
+  -- Edge NÃO disparar; o re-claim (sem marca) decide o caminho.
   IF v_message.delivery_claim_expires_at IS NULL
      OR v_message.delivery_claim_expires_at <= statement_timestamp() THEN
     RAISE EXCEPTION 'delivery_claim_expired' USING ERRCODE = 'P0002';
-  END IF;
-
-  -- Idempotente: repetir com o MESMO token, sob o MESMO lease, devolve o carimbo
-  -- já gravado. Carimbo de um lease ANTERIOR (anterior ao claim corrente) é POST
-  -- possivelmente já enviado: nunca vira sucesso para o lease novo.
-  IF v_message.delivery_post_started_at IS NOT NULL THEN
-    IF v_message.delivery_claimed_at IS NOT NULL
-       AND v_message.delivery_post_started_at >= v_message.delivery_claimed_at THEN
-      RETURN v_message;
-    END IF;
-    RAISE EXCEPTION 'outbound_post_already_started' USING ERRCODE = 'P0002';
   END IF;
 
   UPDATE public.messages

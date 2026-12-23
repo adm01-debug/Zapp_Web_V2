@@ -160,6 +160,7 @@ export function useGlobalSearchData(open: boolean) {
         if (data) {
           const tagSet = new Set<string>();
           data.forEach(c => (c.tags || []).forEach((t: string) => tagSet.add(t)));
+          setAllTags([...tagSet].sort((a, b) => a.localeCompare(b)).map(name => ({ id: name, name, color: getTagColor(name) })));
           setAllTags([...tagSet].sort((a, b) => a.localeCompare(b)).map(name => ({ id: name, name, color: corDaEtiqueta(name) })));
         }
       });

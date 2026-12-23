@@ -178,7 +178,7 @@ export async function fetchTalkXCampaignLogPage(
     args.p_after = cursor.after;
     args.p_after_id = cursor.afterId;
   }
-  const rpc = supabase.rpc.bind(supabase) as unknown as TalkXRpc;
+  const rpc = (supabase as unknown as { rpc: TalkXRpc }).rpc.bind(supabase);
   const { data, error } = await rpc('talkx_campaign_logs', args);
   if (error) throw error;
   const rows = (Array.isArray(data) ? data : [])

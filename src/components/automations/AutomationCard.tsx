@@ -47,20 +47,23 @@ export function AutomationCard({ automation, onToggle, onEdit, onDelete, onDupli
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
             <h4 className="font-medium text-sm truncate">{automation.name}</h4>
-            {/* O motor existe e está ligado em produção: os gatilhos
-                `trg_run_automations_on_inbound` (messages) e
-                `trg_run_automations_on_tag_added` (contacts) chamam
-                `run_automations`, e o cron `automations-time-inactive-15min`
-                cobre `time_inactive` (migration 20261205170000). O rótulo
-                anterior dizia que a execução automática não existia — mentira
-                que fazia o operador não confiar na própria automação. */}
+            {/* O motor de execução EXISTE desde a migration L-05
+                (`20261205170000_l05_l06_executores_automacao_followup.sql`): a RPC
+                `run_automations` aplica as `actions` e é disparada pelos triggers
+                `trg_run_automations_on_inbound` (new_message/keyword/business_hours),
+                `trg_run_automations_on_tag_added` (tag_added) e pelo cron
+                `automations-time-inactive-15min` (time_inactive) — os mesmos 5 tipos
+                que `automationConstants.ts` publica. Dizer "Configurada / execução
+                ainda não disponível" passou a ser mentira: a automação ligada dispara
+                de verdade e manda mensagem ao cliente. O rótulo volta a afirmar o
+                estado real, e o title diz o que faz o disparo. */}
             <Badge
               variant={automation.is_active ? 'default' : 'secondary'}
               className="text-xs"
               title={
                 automation.is_active
-                  ? 'Ativa: os gatilhos do banco executam esta automação.'
-                  : 'Pausada: os gatilhos ignoram esta automação até você reativá-la.'
+                  ? 'Ligada: dispara sozinha quando o gatilho acontece e executa as ações configuradas.'
+                  : 'Pausada: fica salva, mas nenhum gatilho dispara esta automação.'
               }
             >
               {automation.is_active ? 'Ativa' : 'Pausada'}

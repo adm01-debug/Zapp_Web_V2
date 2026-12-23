@@ -64,6 +64,13 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | automations_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 
+## Referenciada por (FKs de outras tabelas)
+
+| tabela | constraint | colunas | on delete |
+|---|---|---|---|
+| public.automation_executions | automation_executions_automation_id_fkey | automation_id | CASCADE |
+
+
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |

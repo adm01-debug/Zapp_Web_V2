@@ -96,6 +96,7 @@ const SUMMARY = {
 };
 
 const AUTOSAVE_MS = 1500;
+const AUTOSAVE_MS = 1200;
 
 async function salvarRascunhoInicial(texto = 'Olá {{empresa}}!') {
   fireEvent.change(screen.getByLabelText('Buscar por nome'), { target: { value: 'a' } });
@@ -144,6 +145,7 @@ describe('MultiplixView — autosave do rascunho salvo (F78)', () => {
     // Nunca um segundo disparo.
     expect(h.createDispatch).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(screen.getByTestId('multiplix-autosave')).toHaveTextContent(/salvo automaticamente/i));
+    await waitFor(() => expect(screen.getByTestId('multiplix-autosave')).toHaveTextContent(/rascunho salvo/i));
     expect(screen.getByTestId('multiplix-autosave')).not.toHaveTextContent(/salvando/i);
   });
 

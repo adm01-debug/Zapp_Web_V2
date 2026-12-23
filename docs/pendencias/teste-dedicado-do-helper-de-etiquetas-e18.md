@@ -1,6 +1,6 @@
 # E18 — Teste dedicado do helper de etiquetas
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ENTREGUE
 - **Prioridade**: P3
 - **Anexo**: 05 · **Seção**: 3.6 Remoção de Etiquetas (100)
 
@@ -17,6 +17,11 @@ Teste dedicado do helper de etiquetas.
 - **Existe hoje** (evidência da auditoria): src/lib/tags.ts:1-22 sem nenhum teste que o importe
 - **Falta**: Teste
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Conferencia de 13/12/2026
+
+- **Teste criado**: `src/lib/__tests__/tags.test.ts` ? 9 casos nominais de `isWhatsAppTag`, `getTagDisplayName` (o `parseWhatsAppTag` s? ? alcan?ado por ele) e `filterCustomTags`, cobrindo caixa alta, prefixo `wa` sem dois-pontos, formato incompleto, dois-pontos dentro do nome do label e n?o-muta??o do array.
+- **Verificado**: `bunx vitest run src/lib/__tests__/tags.test.ts` ? 9/9 passed.
 
 ## Camadas afetadas
 

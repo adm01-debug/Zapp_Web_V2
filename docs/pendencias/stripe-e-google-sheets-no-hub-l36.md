@@ -14,7 +14,7 @@ Stripe e Google Sheets no hub.
 
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: FORGOTTEN #5 ("Stripe coming soon", Google Sheets)
-- **Existe hoje** (evidência da auditoria): Hub atual só tem n8n/Sentry (demo) e Bitrix24 (IntegrationsHub.tsx:15-41)
+- **Existe hoje** (evidência da auditoria): Hub atual só tem n8n/Sentry (demo), Google Agenda e Gmail (o cartão Bitrix24 saiu do Hub em 2026-12-21, Onda 1 da remoção do Bitrix24)
 - **Falta**: — (ou retirar do doc)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 

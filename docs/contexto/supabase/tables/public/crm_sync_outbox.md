@@ -54,6 +54,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
+| usada por views | public.v_crm_outbox_cadastro_pendente |
 
 
 ## Colunas
@@ -80,6 +81,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | 18 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 19 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 20 | `lease_token` | `uuid` | sim |  |  |  |
+| 21 | `cadastro_waits` | `integer` | não | `0` |  |  |
 
 
 ## Constraints
@@ -87,6 +89,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | crm_sync_outbox_attempt_count_check | CHECK | `CHECK (attempt_count >= 0)` |  |  | sim |
+| crm_sync_outbox_cadastro_waits_check | CHECK | `CHECK (cadastro_waits >= 0)` |  |  | sim |
 | crm_sync_outbox_closure_id_fkey | FOREIGN KEY | `FOREIGN KEY (closure_id) REFERENCES conversation_closures(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | crm_sync_outbox_closure_id_key | UNIQUE | `UNIQUE (closure_id)` |  |  | sim |
 | crm_sync_outbox_contact_id_fkey | FOREIGN KEY | `FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |

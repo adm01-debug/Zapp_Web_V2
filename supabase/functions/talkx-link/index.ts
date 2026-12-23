@@ -210,7 +210,7 @@ export async function handleTalkxLink(req: Request, deps: TalkxLinkDeps): Promis
     // X022: autenticação — timestamp fresco (±5 min). A assinatura HMAC é
     // verificada depois do parse porque a v1 cobre também o external_ref do
     // corpo; durante a janela configurável, o formato legado (HMAC do corpo)
-    // continua aceito para coexistência com Bitrix/site.
+    // continua aceito para coexistência com o site.
     const timestampHeader = req.headers.get("x-talkx-timestamp");
     const signatureHeader = req.headers.get("x-talkx-signature");
     if (!timestampHeader || !signatureHeader) {
