@@ -8672,8 +8672,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-<<<<<<< HEAD
-=======
             foreignKeyName: "queue_alert_dismissals_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
@@ -8681,7 +8679,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
->>>>>>> origin/main
             foreignKeyName: "queue_alert_dismissals_queue_id_fkey"
             columns: ["queue_id"]
             isOneToOne: false
