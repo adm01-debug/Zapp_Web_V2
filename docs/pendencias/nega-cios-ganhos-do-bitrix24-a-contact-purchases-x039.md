@@ -2,6 +2,8 @@
 
 - **Estado**: BLOQUEADO
 - **Prioridade**: P1
+
+- **CANCELADO em 2026-12-21** (Onda 1 do plano `docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md`, decisão D3b do dono): o Bitrix24 sai do ecossistema, então a etapa não é mais executada. O histórico abaixo fica como registro. A fonte de "venda fechada" para o ROI do Talk X passa a ser o webhook de conversão do `talkx-link` (chamado pelo sistema que fecha a venda).
 - **Anexo**: 01 · **Seção**: 3.5 Talk X — Fase 4 · Dados comerciais e vínculo CRM (X036–X041: 0 concluídos)
 
 ## Descrição e origem
