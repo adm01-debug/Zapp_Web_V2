@@ -221,8 +221,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-go-adapter.ts",
-      "bytes": 16100,
-      "sha256": "f179670c2d3afd446fac4c907d9f544af1b801858cd7247b1f1a4bdf3af0ffc8"
+      "bytes": 16412,
+      "sha256": "72416f1af683287c1a37aad1a4044c05c82d007d057ccceca4e978876df7b3c1"
     },
     {
       "path": "supabase/functions/_shared/evolution-go-routes.ts",
@@ -861,8 +861,8 @@
     },
     {
       "path": "supabase/functions/get-sip-password/index.ts",
-      "bytes": 6949,
-      "sha256": "eeedf1c73e12675b405c1a8533e6c721b6b182e1414a909c2370ffe061e8eb0b"
+      "bytes": 9205,
+      "sha256": "6d378fda74e5b1f4237911001c8d91fe43a8fc48eebeef6d32c24ba42e88ce72"
     },
     {
       "path": "supabase/functions/gmail-cron-sync/index.ts",
@@ -2373,7 +2373,7 @@
       "name": "evolution-webhook",
       "entrypoint": "supabase/functions/evolution-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "5971c9863fa4c2bb09440be613ac3eb118889392e729393f7a237f236d03c4bd",
+      "source_sha256": "21eb1e0c03efc318af160aee0c3d7cf8b2e49d2762804b98fa4e38d7022df8fc",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -2530,7 +2530,7 @@
       "name": "get-sip-password",
       "entrypoint": "supabase/functions/get-sip-password/index.ts",
       "verify_jwt": true,
-      "source_sha256": "2e4483264468a168780a174eb2512176b440b804c4562d9db436963a0496a0fa",
+      "source_sha256": "6ab2b47f2f1447d071e9009c50ef7333e15d50a6f63ba0074079d8ebbd3f4ef8",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -3365,5 +3365,5 @@
       ]
     }
   ],
-  "manifest_sha256": "2c0a212069a51014ce0eb4f26c7c1429e0d0e5d69b0d522ff78a52d942457eda"
+  "manifest_sha256": "7a408c1400d55faa503f4f9cc13716afdc55d53186136812775355d4b3f9b1bf"
 }
