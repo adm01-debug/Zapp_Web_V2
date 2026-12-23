@@ -37,7 +37,7 @@ vendor_own_insights [command=ALL; roles=PUBLIC; PERMISSIVE]
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -87,6 +87,16 @@ vendor_own_insights [command=ALL; roles=PUBLIC; PERMISSIVE]
 
 
 ## Policies (RLS)
+
+### `copilot_insights_supervisor_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `is_admin_or_supervisor(auth.uid())` |
+| WITH CHECK |  |
 
 ### `service_role_insights`
 

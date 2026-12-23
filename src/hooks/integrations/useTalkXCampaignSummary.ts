@@ -94,7 +94,7 @@ export function useTalkXCampaignSummary({
     enabled,
     staleTime: 15_000,
     queryFn: async () => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as TalkXAudienceRpc;
+      const rpc = (supabase as unknown as { rpc: TalkXAudienceRpc }).rpc.bind(supabase);
       // X125 - CRM 360 tem fonte propria: o universo de contatos vinculados.
       if (crm360) {
         const { data, error } = await rpc('talkx_crm360_contact_count', {});

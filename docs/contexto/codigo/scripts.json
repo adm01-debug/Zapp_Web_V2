@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 458,
+ "total": 477,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -69,6 +69,26 @@
    "linhas": 77,
    "env": [],
    "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-migrations.mjs",
+   "descricao": "* check-migrations — o repositorio continua sendo a verdade do banco.",
+   "linhas": 198,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-promo-tarefas.mjs",
+   "descricao": "* check-promo-tarefas — reprova edição local da cópia vendor do promo-tarefas.",
+   "linhas": 177,
+   "env": [],
+   "npm_scripts": [
+    "check:promo-tarefas"
+   ],
    "workflows": [],
    "orfao": false
   },
@@ -284,7 +304,7 @@
   {
    "arquivo": "scripts/ci/check-workflow-pins-resolvem.mjs",
    "descricao": "Todo pin de Action (`owner/repo@<sha40> # vX.Y.Z`) precisa ser o commit REAL da tag declarada no comentário.",
-   "linhas": 147,
+   "linhas": 152,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -689,6 +709,17 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-audit/c12-entity-versions-crisis-alerts.test.sh",
+   "descricao": "C12 (tabelas sem consumidor): prova, em PostgreSQL 17 descartável, o contrato das duas migrations que dão consumidor a tabelas órfãs:",
+   "linhas": 289,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-audit/calls-telefonia-contract.test.sh",
    "descricao": "Contrato comportamental da Telefonia v2 (plano 100 etapas, Fase 2). Prova, em PostgreSQL descartável, que:",
    "linhas": 374,
@@ -728,6 +759,17 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/ce35-ops-alertas.test.sh",
+   "descricao": "feat(infra): C-E35 — alertas operacionais (disco, conexoes, backup) no servidor. BLOCO A — estado ANTERIOR: nenhuma funcao de monitor operacional existe (ops_alert_check",
+   "linhas": 118,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -1226,9 +1268,7 @@
    "linhas": 450,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -1281,7 +1321,20 @@
    "linhas": 299,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
+   "descricao": "Outbox do CRM retem a interacao que depende de cadastro. O Singu (dono do dado de cliente) respondeu ao contrato do Zapp em 14/12:",
+   "linhas": 258,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -1298,7 +1351,16 @@
   {
    "arquivo": "scripts/db-audit/cron-remocao-vacuum-messages.test.sh",
    "descricao": "Prova, em PostgreSQL descartavel, da remocao do job pg_cron residual `vacuum-messages-post-expurgo` (item 471 / DELTA-CRON-ANUAL).",
-   "linhas": 228,
+   "linhas": 238,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/cron-secret-l5-contract.test.sh",
+   "descricao": "L5 da matriz docs/ia/IA-004-matriz-autorizacao.md: credencial DEDICADA de cron. Contrato A/B/C/D em PostgreSQL descartavel (docker), no mesmo formato dos testes",
+   "linhas": 883,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -1307,9 +1369,20 @@
    "orfao": false
   },
   {
-   "arquivo": "scripts/db-audit/cron-secret-l5-contract.test.sh",
-   "descricao": "L5 da matriz docs/ia/IA-004-matriz-autorizacao.md: credencial DEDICADA de cron. Contrato A/B/C/D em PostgreSQL descartavel (docker), no mesmo formato dos testes",
-   "linhas": 883,
+   "arquivo": "scripts/db-audit/ct086-contact-trash.test.sh",
+   "descricao": "CT-086 -- prova o DDL da lixeira de contatos num PostgreSQL descartavel:   supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
+   "linhas": 305,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/dash021-desfecho-resolucao.test.sh",
+   "descricao": "DASH-021: o SLA de RESOLUCAO passa a ter desfecho gravado. DEFEITO FECHADO: conversation_sla.resolved_at e resolution_breached nunca eram",
+   "linhas": 291,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -1331,7 +1404,7 @@
   {
    "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
    "descricao": "Fronteira real de autorização das RPCs do Dashboard (DASH-ACCEPTANCE-001, aceites DASH-091/DASH-092: testes executáveis no código produtivo, com JWT",
-   "linhas": 670,
+   "linhas": 883,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -1365,7 +1438,9 @@
    "linhas": 180,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -1413,12 +1488,10 @@
   {
    "arquivo": "scripts/db-audit/docker-shim.test.sh",
    "descricao": "W56: teste offline do docker-shim. Nao precisa de Docker real nem de Postgres real — usa stubs no PATH.",
-   "linhas": 164,
+   "linhas": 219,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -1458,7 +1531,9 @@
    "linhas": 333,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -1519,6 +1594,28 @@
    "npm_scripts": [],
    "workflows": [
     "targeted-ledger-evidence.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/external-projects-cadastro.test.sh",
+   "descricao": "Cadastro dos sistemas consumidores (public.external_projects). Prova, em PostgreSQL descartavel, que a migration",
+   "linhas": 224,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/external-projetos-ecossistema.test.sh",
+   "descricao": "Projetos aceitos pelas tabelas external_* do canal de mensagem. Prova, em PostgreSQL descartável, que a migration",
+   "linhas": 162,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
    ],
    "orfao": false
   },
@@ -1699,9 +1796,7 @@
    "linhas": 131,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -1710,7 +1805,9 @@
    "linhas": 133,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -1794,9 +1891,7 @@
    "linhas": 358,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -1861,7 +1956,9 @@
    "linhas": 164,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -1870,9 +1967,7 @@
    "linhas": 421,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -1903,7 +1998,9 @@
    "linhas": 277,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -1912,9 +2009,7 @@
    "linhas": 372,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -1959,7 +2054,9 @@
    "linhas": 278,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -2128,12 +2225,10 @@
   {
    "arquivo": "scripts/db-audit/pg-cron-escalonamento.test.sh",
    "descricao": "Prova em PG descartavel do escalonamento dos jobs do pg_cron (20261002541230). A. reproduz fielmente a API usada (cron.job / cron.alter_job) + os 3 roles do",
-   "linhas": 128,
+   "linhas": 132,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -2158,6 +2253,17 @@
    "arquivo": "scripts/db-audit/profiles-can-download-authorization.test.sh",
    "descricao": "R2-AUTH-027 (backlog #252): o dono de um perfil normal nao pode liberar o proprio flag administrativo profiles.can_download.",
    "linhas": 320,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/profiles-is-active-authorization.test.sh",
+   "descricao": "Contrato de autorizacao do ATIVAR/DESATIVAR perfil (profiles.is_active). Causa raiz (A-039): a policy permissiva de UPDATE \"Admins can update any profile\" usa",
+   "linhas": 313,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -2303,7 +2409,9 @@
    "linhas": 328,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -2332,9 +2440,7 @@
    "linhas": 191,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -2373,7 +2479,7 @@
   {
    "arquivo": "scripts/db-audit/retry-disposable-postgres-test.sh",
    "descricao": "GitHub-hosted runners can sporadically terminate a brand-new disposable PostgreSQL container before its first readiness probe. Retry only that exact",
-   "linhas": 170,
+   "linhas": 191,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -2415,7 +2521,7 @@
   {
    "arquivo": "scripts/db-audit/runtime-config.test.sh",
    "descricao": null,
-   "linhas": 125,
+   "linhas": 127,
    "env": [
     "TEST_EVIDENCE_DIR"
    ],
@@ -2536,6 +2642,61 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-audit/sincronizar-promessas-atendente.test.sh",
+   "descricao": "Contrato de public.sincronizar_promessas_da_memoria(uuid, uuid) aberta ao atendente (IA-093 / IA-074, migration 20261209031600_ia093_sincronizar_promessas_para_atendente.sql).",
+   "linhas": 319,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/sl062-department-whatsapp-vault.test.sh",
+   "descricao": "SL-062 ? departments.whatsapp_api_key ? Vault (docs/audits/funcionalidades-pendentes-2026-10-11/07-infra-ci-banco-governanca.md ? 3.6).",
+   "linhas": 356,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/sla-alert-events-servidor.test.sh",
+   "descricao": "SLA-ALERT: contrato de check_sla_alert_events / sla_alert_severity / check_sla_alert_events_tick. O QUE FECHA: o detector de SLA vivia so no navegador (useWarRoomAlerts, setInterval de 60 s).",
+   "linhas": 299,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/sla-mon-servidor.test.sh",
+   "descricao": "SLA-MON: o monitor de SLA passa a ter batida no servidor. DEFEITO FECHADO: o detector de SLA violado vivia so no navegador",
+   "linhas": 269,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/slaesc-aviso-escalonar.test.sh",
+   "descricao": "SLA-ESC (parte 2): a faixa de escalonamento vira AVISO persistente. DEFEITO FECHADO: a 20261129120000 registrava as faixas 150/200/300% em",
+   "linhas": 311,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-audit/sql-lexer.mjs",
    "descricao": "* Lexer SQL compartilhado entre check-migration-drift.mjs e",
    "linhas": 265,
@@ -2606,7 +2767,9 @@
    "linhas": 269,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -2747,9 +2910,7 @@
    "linhas": 342,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -2780,7 +2941,9 @@
    "linhas": 477,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -2789,9 +2952,7 @@
    "linhas": 367,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -2822,7 +2983,9 @@
    "linhas": 261,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -2842,9 +3005,7 @@
    "linhas": 149,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -2875,7 +3036,9 @@
    "linhas": 619,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -2917,9 +3080,7 @@
    "linhas": 133,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -3101,10 +3262,12 @@
   {
    "arquivo": "scripts/db-audit/talkx-monitor-panel.test.sh",
    "descricao": "X140 (Fase 11 · banco + testes): talkx_monitor_panel — KPIs, comparativo com ontem, serie por minuto com zeros, saude do worker e autorizacao.",
-   "linhas": 427,
+   "linhas": 446,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -3132,7 +3295,7 @@
   {
    "arquivo": "scripts/db-audit/talkx-n102b-cast.test.sh",
    "descricao": "N-102b (fatia b) — send_weekdays/respect_dnd persistem via save/update com 22023. Pré-estado = corpos VIGENTES extraídos verbatim da base (últimas definições:",
-   "linhas": 256,
+   "linhas": 265,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -3157,9 +3320,7 @@
    "linhas": 385,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -3168,7 +3329,9 @@
    "linhas": 590,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -3177,9 +3340,7 @@
    "linhas": 430,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -3271,10 +3432,12 @@
   {
    "arquivo": "scripts/db-audit/talkx-segment-library-stats.test.sh",
    "descricao": "X103 (Fase 9 · telas 02/03 · banco + testes · DDL: sim) — estatisticas da biblioteca de segmentos (talkx_segment_library_stats).",
-   "linhas": 650,
+   "linhas": 676,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -3567,9 +3730,7 @@
    "linhas": 153,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -3578,7 +3739,9 @@
    "linhas": 238,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -3587,9 +3750,7 @@
    "linhas": 267,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -3894,13 +4055,48 @@
    "linhas": 186,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
    "arquivo": "scripts/db-audit/whatsapp-media-select-scope.test.sh",
    "descricao": "Contrato de escopo de posse da midia privada do Storage (auditoria docs/audits/SEGURANCA_DEFINER_GRANTS_STORAGE_2026-10-07.md, achado 01 P1).",
-   "linhas": 516,
+   "linhas": 595,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/x073-overview-lidas-receita.test.sh",
+   "descricao": "X073: talkx_overview_stats devolve lidas, conversoes e receita. Bootstrap minimo (auth.uid, roles, talkx_campaigns/recipients/conversions e as",
+   "linhas": 210,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/x074-heatmap-hora-resposta.test.sh",
+   "descricao": "X074: mapa de calor da campanha pela hora da RESPOSTA. Bootstrap minimo (auth.uid, profiles, is_admin_or_supervisor, talkx_campaigns e",
+   "linhas": 183,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/x100-motor-whitelist.test.sh",
+   "descricao": "X100: o motor de audiencia do Talk X le a whitelist OFICIAL. Bootstrap minimo (auth.uid, roles, contacts com as colunas tocadas,",
+   "linhas": 227,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -3978,7 +4174,7 @@
   {
    "arquivo": "scripts/db/gen-db-inventory.mjs",
    "descricao": "Gerador do bloco \"Objetos por tipo\" de docs/DB-INVENTORY.md. POR QUE ELE EXISTE: a guarda `scripts/ci/db-inventory-doc.unit.mjs` compara as",
-   "linhas": 100,
+   "linhas": 106,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -4000,7 +4196,7 @@
   {
    "arquivo": "scripts/db/seed-contatos-redesign-local.sql",
    "descricao": null,
-   "linhas": 138,
+   "linhas": 167,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -4107,7 +4303,7 @@
   {
    "arquivo": "scripts/e2e-isolated/migrations.mjs",
    "descricao": "Only the active migration chain was inspected. These hashes bind the review of Vault calls to exact source bytes; future changes must be reviewed again.",
-   "linhas": 84,
+   "linhas": 105,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -4303,8 +4499,8 @@
   },
   {
    "arquivo": "scripts/e2e-isolated/routine-ownership.mjs",
-   "descricao": "Exact definitions exported in contexto@51d4d9fb7d6109ead9357025da3ae83389c24d4e, except claim_outbound_message: redefined by migration 20261111160000_outbound_post_started.sql (9727aaedd).",
-   "linhas": 312,
+   "descricao": "SHA256 completo de pg_get_functiondef (nao o hash JSON do snapshot), conferido no banco oficial tnnnlkbymytvtqngbbqh em 02/12/2026 (PG 17.6, somente leitura). A base era",
+   "linhas": 328,
    "env": [
     "PATH"
    ],
@@ -4315,7 +4511,7 @@
   {
    "arquivo": "scripts/e2e-isolated/run.mjs",
    "descricao": null,
-   "linhas": 826,
+   "linhas": 838,
    "env": [
     "GITHUB_OUTPUT",
     "PATH"
@@ -4476,7 +4672,7 @@
   {
    "arquivo": "scripts/edge-deploy/deploy-plan.mjs",
    "descricao": "E57 (auditoria de GitHub Actions, 2026-10-01): o workflow nao tem modo de ensaio. Um dispatch ou publica, ou nao faz nada -- nao existe \"mostre o que",
-   "linhas": 96,
+   "linhas": 100,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -4515,7 +4711,7 @@
   {
    "arquivo": "scripts/edge-deploy/manifest-lib.mjs",
    "descricao": null,
-   "linhas": 359,
+   "linhas": 363,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -4591,7 +4787,7 @@
   {
    "arquivo": "scripts/edge-deploy/smoke-functions.mjs",
    "descricao": "W61: origens canônicas lidas de allowed-origins.json (sincronizado com validation.ts) verify_jwt=false is required for cron callers that cannot mint a user JWT,",
-   "linhas": 215,
+   "linhas": 271,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -4611,7 +4807,7 @@
   {
    "arquivo": "scripts/edge-deploy/talkx-preflight.mjs",
    "descricao": "X023 — Preflight de paridade de deploy das 5 edges + segredos, antes do primeiro disparo real (CAP-046, CAP-051).",
-   "linhas": 270,
+   "linhas": 274,
    "env": [
     "SUPABASE_ACCESS_TOKEN"
    ],
@@ -4798,6 +4994,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/perf/talk-me-p95.test.sh",
+   "descricao": "049 / 088 (P3) - \"p95 de leitura/claim\" do TALK ME. Mede a RPC REAL (`talk_me_list_waiting` = leitura da fila, `talk_me_claim` =",
+   "linhas": 331,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/recuperacao-branches/01-gate-blob.sh",
    "descricao": "Gate byte a byte: para cada branch, quais arquivos ela INTRODUZ que nao existem em lugar nenhum da main (nem no mesmo caminho, nem em outro).",
    "linhas": 84,
@@ -4913,7 +5118,9 @@
    "linhas": 231,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "orfao": false
   },
   {
