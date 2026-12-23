@@ -38,3 +38,10 @@ Nenhuma registrada.
 
 - #1342/#888 fechadas, 0 issues de alerta
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Reverificação 12/12/2026
+
+- Issues de alerta abertas acima do limite de 20 comentários: **#3639** `[falha-main] E2E logado falhou na main` (68) e **#3439** `[falha-main] DB Guard (offline) falhou na main` (62). Também abertas: #3636 (12), #3460 (5), #3462 (2), #3461 (2), #3369 (2).
+- Causa da #3639 rastreada: `apt-get update` do mirror `packages.microsoft.com` devolvendo **403** derrubava o passo "Preparar ferramentas TLS" antes de qualquer spec (runs 48941148835, 48909664603, 48898447704). Correção na PR #3867.
+- Rotação automática (fecha e reabre limpa após 20 comentários) implementada na PR #3820 (`fix(ci): rotaciona issue de falha-main após 20 comentários`), ainda não mergeada.
+- Continua **PARCIAL**.
