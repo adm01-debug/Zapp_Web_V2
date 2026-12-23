@@ -625,7 +625,7 @@
 | 30.2 | Evolution API — Webhook de recebimento | ✅ | `supabase/functions/evolution-webhook/` |
 | 30.3 | Evolution API — Sync de dados | ✅ | `supabase/functions/evolution-sync/` |
 | 30.4 | WhatsApp Cloud API — Webhook | ✅ | `supabase/functions/whatsapp-webhook/` |
-| 30.5 | Bitrix24 CRM (bidirecional) | ✅ | `supabase/functions/bitrix-api/`, `src/hooks/useBitrixApi.ts` |
+| 30.5 | Bitrix24 CRM (bidirecional) | ❌ removido na Onda 1 (`docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md`) | saiu do repositório; substitutos: CRM interno (CRUD de negócio) e webhook de conversão do Talk X |
 | 30.6 | ElevenLabs (TTS) | ✅ | `supabase/functions/elevenlabs-tts/` |
 | 30.7 | ElevenLabs (Scribe Token) | ✅ | `supabase/functions/elevenlabs-scribe-token/` |
 | 30.8 | Mapbox (mapas) | ✅ | `supabase/functions/get-mapbox-token/` |
@@ -786,7 +786,7 @@
 | 34.9 | `sentiment-alert` | Envio de alertas de sentimento |
 | 34.10 | `elevenlabs-tts` | Text-to-Speech |
 | 34.11 | `elevenlabs-scribe-token` | Token para Scribe realtime |
-| 34.12 | `bitrix-api` | Integração Bitrix24 CRM |
+| 34.12 | ~~`bitrix-api`~~ | removida na Onda 1 — a integração Bitrix24 saiu do repositório |
 | 34.13 | `get-mapbox-token` | Token para Mapbox |
 | 34.14 | `webauthn` | Operações WebAuthn |
 | 34.15 | `detect-new-device` | Detecção de novo dispositivo |
@@ -862,9 +862,9 @@
 | Item | Valor |
 |------|-------|
 | Rota | `?view=integrations` → `IntegrationsHub` |
-| Componentes | `src/components/integrations/IntegrationsHub.tsx`, `N8nIntegrationView.tsx`, `SentryIntegrationView.tsx`, `BitrixIntegrationView.tsx`, `GmailIntegrationCard.tsx`, `GoogleCalendarIntegration.tsx` |
+| Componentes | `src/components/integrations/IntegrationsHub.tsx`, `N8nIntegrationView.tsx`, `SentryIntegrationView.tsx`, `GmailIntegrationCard.tsx`, `GoogleCalendarIntegration.tsx` |
 
-**Funcionalidades:** hub centralizado das integrações (n8n, Sentry, Bitrix24, Gmail e Google Agenda). **Atualização (2026-10-08):** a lista do relatório citava "Google Sheets"; no código atual o cartão é de **Gmail**, além da Google Agenda.
+**Funcionalidades:** hub centralizado das integrações (n8n, Sentry, Gmail e Google Agenda); o cartão "Bitrix24" saiu do hub na Onda 1 do plano de remoção do Bitrix24. **Atualização (2026-10-08):** a lista do relatório citava "Google Sheets"; no código atual o cartão é de **Gmail**, além da Google Agenda.
 
 ---
 
@@ -1041,7 +1041,7 @@ gate, piloto nem go-live (F98 segue decisão do dono). Registro de execução do
   },
   "integrations": {
     "whatsapp": "Evolution API v2 (60+ endpoints)",
-    "crm": "Bitrix24 (bidirecional)",
+    "crm": "CRM interno (CRM 360) — Bitrix24 removido na Onda 1",
     "ai": "Lovable AI Gateway (Gemini/GPT — sem API key)",
     "voice": "ElevenLabs (TTS + Scribe)",
     "maps": "Mapbox GL JS"

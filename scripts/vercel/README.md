@@ -1,6 +1,6 @@
 # Automação Vercel
 
-`ignore-build.sh` decide builds de preview; produção sempre cria um deployment.
+`ignore-build.sh` decide o que a Vercel monta: só a produção (main); preview de branch é pulado, e na produção mudança só de documentação ou do `graphify-out/` também é pulada.
 `verify-release-targets.mjs` acompanha os três destinos possíveis do domínio principal:
 
 - `v2`: `https://zapp-web-v2-rosy.vercel.app` (alias de producao do projeto `zapp-web-v2` no team

@@ -50,6 +50,19 @@ contra a tabela errada do `talkx_campaign_report`). Sucessor: módulo TalkX inte
 (`src/hooks/integrations/useTalkXTemplates.ts`, `supabase/functions/talkx-send/*`). Nenhuma PR aberta ou
 mergeada toca nessas duas tabelas. DROP é seguro (0 dependência externa) mas é decisão do dono (DDL).
 
+## Talk X — métricas de template superadas (varredura de 20/12/2026)
+
+Varredura das 261 RPCs com `EXECUTE` para `authenticated`, cruzada com `src/`, `supabase/functions/`,
+`pg_policies`, `cron.job` e o `prosrc` das demais funções de `public`.
+
+| Objeto | Decisão | Por quê |
+|---|---|---|
+| `talkx_template_library_kpis` | sem tela, mantida | Superada por `talkx_template_library_stats`, que é a que `TalkXTemplates.tsx` usa nos 4 KPIs da tela 04 (X091) e que já traz a comparação com o período anterior. A `_kpis` devolve a lista por template numa janela fixa de 90 dias, sem recorte nem base mínima — ligar à UI duplicaria o cálculo e daria número divergente do ranking. |
+| `talkx_template_metrics` | sem tela, mantida | Mesmo caso, por template: o painel lateral da tela 04 monta o ranking a partir da view `talkx_campaign_metrics` com base mínima (T04-039). Dois caminhos para a mesma taxa é como o número começa a divergir. |
+
+`talkx_campaign_reply_stats` **saiu desta lista**: era órfã de verdade (o relatório lia `replied_at` só na
+amostra e não media tempo nenhum) e ganhou tela no card "Tempo até a resposta" do relatório da campanha.
+
 ## Rate limit do catálogo — tabela antiga
 
 `catalog_rate_limits`. Obsoleta desde `20261003122707_catalogo_rate_limit_hits_append_only.sql` (comentário
@@ -95,34 +108,6 @@ dono por `docs/agentes/banco.md`):
 original de 10/12/2026: têm caller real via `fetch` direto ao REST (`ai-usage.ts`) ou indireção por variável
 (`talkx-ai/index.ts: TABELA_TRILHA`), que o grep literal `.from('<tabela>')` não captura.
 
-## Copiloto de voz — as 10 ações TÊM caller (nenhuma órfã)
-
-A edge `voice-copilot-action` implementa 10 leituras/escritas do sistema, com autorização própria e 3 arquivos
-de teste, e durante muito tempo **nenhuma** tinha chamador: o `voice-agent` classificava pergunta de dado como
-`action: 'answer'` e o modelo respondia o número de cabeça, sem tocar o banco.
-
-Desde `_shared/voice-consulta.ts` o próprio `voice-agent` consulta as 6 fontes que consegue resolver sozinho
-(`get_queue_status`, `list_agents`, `get_dashboard_metrics`, `search_contacts`, `search_tasks`,
-`search_catalog_products`) e **troca a frase do modelo pela frase medida** (`voice-agent/index.ts`, bloco
-"Troca a frase do modelo pela frase MEDIDA").
-
-Outras **2 são resolvidas no front**, porque dependem do `contactId` da conversa aberta na tela e a edge só
-recebe o transcript: `get_conversation_summary` e `search_files_in_conversation`. O inbox publica a conversa em
-foco em `src/lib/conversaEmFoco.ts` (o `selectedContactId` é `useState` dentro de `useInboxUIState`, invisível
-para o shell onde o assistente vive) e `src/hooks/voice/consultaDeConversa.ts` resolve a leitura **antes** de a
-resposta aparecer e ser falada. Para essas duas o `voice-agent` deixa `data.consult` passar; as 6 de cima ficam
-retidas de propósito — já viraram frase medida no servidor.
-
-As **2 que escrevem** (`assign_conversation`, `create_note`) passam por **confirmação na tela** antes de gravar
-(`src/components/voice/VoiceWriteConfirm.tsx`): o `voice-agent` devolve `data.write` e o front monta a intenção
-(`src/hooks/voice/acaoDeEscritaDeVoz.ts`) — **nada é gravado** enquanto a confirmação está aberta; só o clique em
-"Confirmar" dispara a escrita. Durante a gravação os dois botões travam e o Esc não fecha, para o operador não
-achar que cancelou algo que já está indo. Era por isso que essas duas ficaram sem chamador: sem a confirmação,
-um erro de reconhecimento de fala reatribuiria o atendimento de alguém ou gravaria nota errada no contato.
-
-**Nenhuma das 10 está órfã.** Se uma voltar a ficar, a guarda
-`scripts/ci/docs-estado-registry-convention.unit.mjs` acusa (foi ela que pegou a saída da orfandade desta edge).
-
 ## Views sem caller — varredura de 10/12/2026
 
 Das 14 views de `public`, 2 não têm nenhum caller em `src/`, `supabase/functions/` nem em outra função SQL
@@ -145,113 +130,108 @@ boa parte delas: filas/rate-limit/cache/log internos como `edge_rate_limits`, `c
 `agent_mini_game_xp_daily` já documentada acima) — nenhuma dessas 21 expõe dado a `anon`/`authenticated` sem
 policy, não é risco de segurança real.
 
-**`ops_alert_thresholds` não é mais órfã (17/12/2026).** A tabela continua com RLS habilitada sem policy — nada
-mudou no perímetro —, mas agora tem tela em **Admin → Limiares**, pelas RPCs `limiares_ops_listar` /
-`limiar_ops_salvar` (`SECURITY DEFINER`, leitura para admin ou supervisor, escrita só admin, trilha em
-`audit_logs`). Mesmo caminho para `ai_alert_thresholds` (era só leitura) e `ai_model_prices` (INSERT barrado
-pela RLS): `limiares_ia_listar`/`limiar_ia_salvar` e `precos_modelo_ia_listar`/`preco_modelo_ia_registrar`.
-Migration `supabase/migrations/20261219216000_painel_limiares_ia_ops.sql`.
+## Funções com `EXECUTE` para `authenticated` e nenhum caller — varredura de 20/12/2026
 
-## Edges sem caller no repositório — varredura de 18/12/2026
+Das 346 funções de `public` com `EXECUTE` para `authenticated`, 261 têm nome chamável; dessas, 26 não
+aparecem em `src/`, `supabase/functions/`, `pg_policies`, `cron.job` nem no `prosrc` de outra função.
+Dez das 26 **têm** consumidor dentro do próprio banco (policy, job ou outra função) e não são lacuna:
+`notify_due_tasks` e `notify_sla_violations` (1 job de `pg_cron` cada), `can_access_realtime_topic`
+(2 policies), `tarefas_pode_ver_quadro` (4 policies), `record_sla_resolution_outcome` e
+`sla_violation_upsert` (1 função), `release_conversation`, `resolve_talkx_outcome_unknown`,
+`talkx_compile_segment_rules` e `talkx_segment_library_month` (2 funções).
 
-Contrato `scripts/ci/edges-sem-caller.unit.mjs`: toda subpasta de `supabase/functions/` precisa de **chamador
-literal** (`'nome'`/`"nome"`/`` `nome` ``, ou `/functions/v1/<nome>`) em `src`, `supabase/functions` ou
-`supabase/migrations`, **ou** de uma linha nesta seção.
+Das 16 restantes, **só três eram lacuna de verdade** — e as três já têm PR aberta (ver abaixo). As outras
+13 estão aqui para que a próxima varredura não gaste sessão tentando dar tela a elas.
 
-Duas formas legítimas de chamada não deixam nome literal e o contrato já as reconhece: (a) edge pública
-(`[functions.<nome>]` com `verify_jwt = false` em `supabase/config.toml`) — quem chama é o emissor externo, e a
-URL fica no painel dele; (b) edge disparada por pg_cron com endereço no Vault (`'<nome_com_underlines>_url'` em
-`vault.decrypted_secrets`, como em `20261219160100_promo_eventos_despachante_cron.sql`).
+### Falso-positivo: é trigger, não função chamável
 
-As abaixo **não têm nenhuma das duas** e ficam registradas. Nenhuma é removida — o código está completo e
-funcional; a decisão de ligar ou aposentar é do dono do produto.
+A varredura filtrou `prokind='f'`, mas uma função de trigger também é `'f'`. Estas duas estão **ligadas e
+habilitadas** (`tgenabled='O'`), e quem as dispara é o `INSERT`/`UPDATE`, não uma tela:
 
-| Edge | Situação |
-|---|---|
-| `elevenlabs-agent-token` | Emite token efêmero para o agente ElevenLabs. O front usa `elevenlabs-tts` (`TextToAudioButton`, `VoiceSelector`) e `elevenlabs-sts` (`VoiceChanger`), mas nenhuma tela pede o token do agente. Fica pronta para quando o agente conversacional for ligado na inbox. |
-| `external-db-bridge` | Ponte de leitura/escrita no banco externo com allowlist de tabelas (`TABLE_ALLOWLIST`) e teto de linhas por chamada (ZAPP-08/09). O front consome o catálogo por `external-db-proxy`; a bridge fica como caminho de escrita, hoje sem tela que a use. |
-| `multiplix-voices` | F64 (voz Multiplix): lista as vozes liberadas para o chamador e assina o ativo do bucket privado `multiplix-voice`. Nenhum painel Multiplix ainda abre o seletor de voz. |
-| `send-rate-limit-alert` | Rotina interna de alerta de rate limit (R2-API-022) — escreve em `security_alerts`/`blocked_ips`/`notifications` com autorização própria. Chamada operacional, sem gatilho agendado ainda. |
-| `sync-call-records` | T72 — reconcilia registros de chamada com o Bitrix24 (`voximplant.statistic.get`), casando por `peer_number` + `started_at` (±90 s). Nenhum cron a agenda ainda. |
-| `voice-copilot-action` | Repassa ao `promogifts-catalog` o JWT do chamador para a busca por voz do copiloto. `VoiceActionBridge`/`VoiceCopilotFAB` estão montados, mas ainda não chamam esta edge. |
-
-## Varredura de 17/12/2026 — o que sobrou sem tela, e por quê
-
-Fechamento da varredura de "objeto de banco sem UI". Os 285 objetos de `public` foram conferidos no banco
-vivo; o que tinha lacuna real virou tela nesta rodada (painel de eventos, aba Ecossistema, limiares de
-IA/operação, RPCs de departamento, dispensa de alerta de fila, menções do Team Chat, roteamento de canal).
-O que segue **não** leva tela, e aqui está o motivo de cada um — leia antes de propor painel.
-
-### Motor de tarefas (`tarefa_*`, `acesso_*`) — módulo dormente, engine fechada no servidor
-
-| Objeto | Decisão | Por quê |
+| Função | Trigger | Tabela |
 |---|---|---|
-| `tarefa_config`, `tarefa_robos`, `tarefa_robo_versoes`, `tarefa_robo_passos`, `tarefa_robo_execucoes`, `tarefa_rodizio_posicao`, `tarefa_papeis_vagos`, `tarefa_times_dp` | sem tela | O quadro de tarefas JÁ tem UI: o kit `src/vendor/promo-tarefas` está roteado (`src/pages/lazyViews.ts:26`, `TasksModule`) e lê `tarefas`, `tarefa_quadros`, `tarefa_colunas`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_eventos`, `tarefa_motivos_cancelamento` e a RPC `tarefas_cronometro`. O resto é **engine**: as funções que tocam essas tabelas (`tarefas_config`, `tarefas_robo_*`, `tarefas_robos_rodar`, `tarefas_rodizio_escolher`, `tarefas_abrir_papel_vago`, `tarefas_aplicar_colaborador`…) **não têm EXECUTE para `authenticated`** — rodam por gatilho, cron e `service_role`. Dar tela a elas exigiria criar RPC e grant novos. |
-| `acesso_usuario`, `acesso_papeis` | sem tela | Espelho do DP consumido por `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_disponivel`, `tarefas_ocupantes`, `tarefas_resolver_responsavel` e `tarefas_aplicar_acesso` — é o substrato de permissão do kit, não um cadastro de usuário. Policies são de leitura do próprio (`auth_user_id = auth.uid()` / `colaborador_id = tarefas_meu_colaborador_id()`). |
+| `goals_configurations_historico` | `goals_configurations_historico` | `goals_configurations` |
+| `cliente_respondeu_outbox_enfileirar` | `trg_cliente_respondeu_outbox` | `messages` |
 
-**Estado em 17/12/2026 (banco oficial):** `tarefas` 0, `tarefa_quadros` 0, `tarefa_robos` 0,
-`tarefa_robo_execucoes` 0, `tarefa_rodizio_posicao` 0, `tarefa_papeis_vagos` 0, `tarefa_times_dp` 0,
-`acesso_usuario` 0, `acesso_papeis` 0, `tarefa_config` 3 (padrões). O módulo inteiro está **dormente**: sem
-quadro cadastrado não existe tarefa, e sem colaborador espelhado não existe responsável. Painel de robô ou de
-rodízio hoje mostraria tabela vazia — o que falta é decisão de negócio (usar ou não o módulo), não tela.
+O histórico que a primeira alimenta (`goals_configuration_history`, 33 linhas em produção) **já tem tela**:
+`GoalsHistoryCard`, dentro do `GoalsConfigDialog`.
 
-### Porta `cliente.respondeu` — ativar é com segredo, não com tela
+### Superadas por uma função que faz mais, numa chamada só
 
-| Objeto | Decisão | Por quê |
+| Função sem caller | Sucessora em uso | Evidência |
 |---|---|---|
-| `cliente_respondeu_endpoints`, `cliente_respondeu_outbox`, `cliente_respondeu_outbox_enfileirar()` | sem tela, por segurança | Nenhum dos dois tem grant para `authenticated` (policies só `service_role`). Ativar um consumidor é **uma chamada autenticada por `x-cron-secret`** na edge `cliente-respondeu-despachar` (`?acao=destino`), com o segredo guardado no Vault (`cliente_respondeu_outbox_drain_cron_secret`) e o segredo do destino também — ver `docs/integracoes/cliente-respondeu-v1.md` §4. Um cadastro pela UI levaria segredo de servidor para o navegador, o que AGENTS.md proíbe. O cron `cliente-respondeu-despachar` roda a cada 2 min; em 17/12/2026 há **0 endpoints** e **0 linhas na outbox** (nenhum consumidor ativado ainda — decisão do dono). |
+| `get_team_conversation_previews` | `get_team_inbox` | `src/hooks/team-chat/useTeamConversations.ts:15-32` — SL-016 (F53) trocou três consultas por uma; o comentário cita as duas pelo nome |
+| `get_team_unread_counts` | `get_team_inbox` | idem |
+| `get_department_whatsapp_mode` | `get_department_whatsapp_config` | já registrado em `docs/agentes/evolution-go.md:47` ("mantida, sem uso"); a sucessora devolve `mode`, `instance_id` e `has_api_key`, não só o modo |
+| `register_conversation_ownership` | `hold_conversation` | mesma gravação em `conversation_ownership` (posse de agente por N minutos); `hold_conversation` tem caller no front, esta não. Outras seis funções mexem na mesma tabela (`transfer_conversation`, `release_conversation_ownership`, `return_conversation_to_queue`, `conversation_owner`, `hold_conversation_from_device`, `release_conversation`) |
+| `talkx_template_library_kpis`, `talkx_template_metrics` | `talkx_template_library_stats`, view `talkx_campaign_metrics` | documentadas na seção "Talk X — métricas de template superadas" acima |
 
-### `pode_fechar_sinais_pendentes` — view de diagnóstico do agente
+### Não dar tela de propósito
 
-Grant só para `zapp_agente_leitura` (o papel de leitura dos agentes de IA), sem policy e sem grant para
-`authenticated`. Carrega `telefone` em claro, então levar essa view para a UI exigiria mascarar o campo e abrir
-grant novo. A malha de eventos que ela diagnostica já tem tela: aba **Eventos** do Admin
-(`src/components/admin/EventosTab.tsx`), que lê pelas RPCs `eventos_*`, com telefone mascarado.
-
-### Não eram órfãs (falso-positivo da varredura por `src/`)
-
-| Objeto | Quem chama |
+| Função | Por quê |
 |---|---|
-| `notify_sla_violations()` | cron `sla-escalation-notify` (a cada 5 min) |
-| `record_sla_resolution_outcome(uuid, timestamptz)` | gatilho `trg_sla_desfecho_resolucao` em `contacts` |
-| `conversation_event_assign_performed_by()`, `copilot_sessions_updated_at()` | funções de gatilho (não são chamáveis pelo front por desenho) |
-## Edges sem chamador em código — varredura de 17/12/2026
+| `get_channel_credentials_safe(p_channel_id)` | Devolve o `credentials` cru de `channel_connections`. O gate é admin, mas **credencial não vai para tela** — o padrão do repo é devolver `has_api_key` (como faz `get_department_whatsapp_config`), nunca a chave |
+| `get_connection_qr_code(_connection_id)` | Lê `whatsapp_connections.qr_code`, mas o QR real **não passa por essa coluna**: `docs/agentes/evolution-go.md:37` diz que no fluxo de pareamento "`whatsapp_connections` não é tocado". Uma tela ligada nela mostraria QR vencido ou nulo |
+| `get_connection_instance(_connection_id)` | Mesma coluna-fonte e mesmo problema; o front já lê `whatsapp_connections` direto onde precisa do `instance_id` |
+| `talkx_campaign_send_payload(p_campaign_id, p_recipient_id)` | Monta o corpo da mensagem personalizada para **um destinatário**: é contrato de disparo, não de leitura. Nenhuma edge a usa hoje (`talkx-send` monta o próprio payload) — se um dia for adotada, o caller é a edge, nunca a tela |
 
-Das 105 pastas de `supabase/functions/`, **11** não têm o nome citado como literal nem como rota
-`/functions/v1/<nome>` em `src/`, noutra edge ou numa migration. Onze não é onze problema: sete são
-chamadas de fora do código (navegador, webhook de serviço externo, outro sistema do ecossistema, ou
-cron com a URL no vault) e uma já tem PR aberta. O contrato
-`scripts/ci/edges-sem-caller.unit.mjs` cobra esta tabela: edge nova sem chamador quebra o CI até
-alguém escrever aqui como ela roda.
+### Lacuna real — já coberta por PR aberta, não duplicar
 
-### Chamadas de fora do código — não são órfãs
+`add_department_member`, `remove_department_member` e `delete_department_invite` são as três RPCs
+canônicas da gestão de departamento, e a UI **não as usa**: `useDepartmentManagement.ts` escreve direto em
+`profiles` / `department_invitations` e depois insere na auditoria em chamada separada.
 
-| Edge | Quem chama |
+Esse caminho está quebrado, e dá para provar sem rodar nada: o insert grava `auth.getUser().id` em
+`department_audit_logs.profile_id`, coluna com `FOREIGN KEY ... REFERENCES profiles(id)`. Em produção,
+os **11** perfis têm `id <> user_id` — logo o insert viola a FK **sempre**. Como o retorno do insert não
+é conferido, o erro é descartado e a tela diz "sucesso": `department_audit_logs` está com **0 linhas**.
+
+As RPCs resolvem na raiz — uma transação, gate `role IN ('admin','supervisor')` explícito, autor pelo
+`current_profile_id()` — e ainda recusam dois casos que o update cru aceitava: remover a si mesmo
+(`cannot_remove_self`) e remover quem já está em outro departamento (`member_not_in_department`, que
+antes zerava o departamento alheio).
+
+**Já há duas PRs abertas fazendo exatamente essa troca** (ambas `behind`, sem conflito):
+
+| PR | Escopo |
 |---|---|
-| `csp-report` | O navegador, pelo `report-uri`/`report-to` da CSP (`vercel.json:47` e `:51`). Sem auth por desenho: o navegador não manda JWT. |
-| `whatsapp-webhook` | A Evolution GO na VPS Hostinger (webhook da instância `PRINCIPAL`). |
-| `sync-call-records` | A telefonia externa, por webhook (teto de 30/min, junto de `elevenlabs-webhook`/`gmail-webhook` em `supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts:3`). |
-| `external-send-message` | Os outros sistemas do ecossistema Promo (Promo_Gifts_V4, Promo_Champions_V2.1): é a porta oficial de mensagem deles, não uma tela daqui. |
-| `external-db-bridge` | Os mesmos sistemas, com allowlist de tabela e operação no próprio arquivo. |
-| `eventos-despachante` | O cron `promo-eventos-despachante-1min` (`* * * * *`), que lê a URL do vault (`select decrypted_secret from vault.decrypted_secrets`) — por isso o nome não aparece no SQL da migration. |
-| `multiplix-voices` | Ninguém hoje, e é de propósito: faz parte da voz do Multiplix, cujo backend está pela metade (ver a seção da fila por destinatário acima). Dar tela faria `multiplix-send/index.ts:857` lançar `multiplix_block_pending_media` em backoff. Decisão do dono. |
+| #4097 `copilot/fix-team-chat-rpc-membros-e-convite-261219-0900` | A troca + `types.ts` + teste de contrato + **o vocabulário novo no `DepartmentAuditView`** |
+| #4138 `copilot/fix-rpc-departamento-hook-e-revoke-261215-2100` | A mesma troca + `types.ts` + guard de reconstrução |
 
-### Com PR aberta — não duplicar
+A #4097 é a mais completa, e esse detalhe importa: as RPCs gravam `member_added` / `member_removed` /
+`invite_revoked`, enquanto `DepartmentAuditView.tsx:10-14` só conhece `add_member` / `remove_member` /
+`delete_invite`. Trocar as chamadas **sem** atualizar esse dicionário faz a aba Auditoria exibir o
+identificador cru do banco. Quem for mexer nisso: atualize e mergeie a #4097, não abra PR nova.
 
-| Edge | PR |
-|---|---|
-| `talkx-report` | #4220 `claude/feat-talkx-relatorio-email-261217-0740` — botão "E-mail" no relatório da campanha (`src/components/talkx/report/TalkXCampaignReport.tsx`). |
+## Tabelas criadas depois do catálogo — varredura de 20/12/2026
 
-### Órfãs de verdade — decisão do dono, não falta de tela
+As varreduras de tabelas e views acima são de **10/12/2026**, quando `public` tinha 230 tabelas e 499
+funções. Hoje o banco tem **269 tabelas e 594 funções** — `supabase/schema-catalog.json` é de 08/12 e
+está atrás (a PR aberta #3847, `chore(db): sincronizar artefatos derivados do banco`, é quem fecha esse
+drift; está `behind`, sem conflito). Logo havia um bloco de tabelas **nunca varrido**. Este é o resultado.
 
-| Edge | Situação | Por que não tem tela |
+Fonte: o ledger. `supabase_migrations.schema_migrations` tem **30 migrations com versão acima de
+`20261208000000`**, e os `create table` dentro delas somam **32 tabelas novas**. Veredito das 32:
+
+| Grupo | Tabelas | Situação |
 |---|---|---|
-| `voice-copilot-action` | 10 ações prontas, com authz por ação (`_shared/voice-copilot-authz.ts`), zero chamadores | **Cada ação já tem tela equivalente**: `search_contacts` → busca da inbox (`?q=`); `search_tasks` → aba Tarefas; `search_catalog_products` → CmdK (que chama a MESMA edge de catálogo, `promogifts-catalog`); `get_conversation_summary` → aba IA / `ConversationSummary.tsx`; `get_dashboard_metrics` → Dashboard; `assign_conversation` → `AgentReassignmentPanel.tsx`; `create_note` → aba Notas; `list_agents` → view `agents`; `get_queue_status` → view `queues`; `search_files_in_conversation` → aba Arquivos (`FilesTab.tsx` + toolbar, tabela, detalhe e "Ver na conversa"), bem mais completa que as 20 linhas da edge. O que falta não é tela: é o classificador. `voice-agent` só devolve `search/filter/navigate/sort/clear/answer` (`_shared/ai-response-contracts.ts:268`), nenhum dos 10 nomes. Ampliar o vocabulário mexe no prompt da IA paga e no contrato compartilhado — **chamar o dono**. |
-| `elevenlabs-agent-token` | Emite token de conversa do ConvAI da ElevenLabs, com kill switch pela flag `voice` | A voz de hoje é transcrever → LLM → TTS (`elevenlabs-scribe-token` em `useVoiceAgent.ts:307`). O ConvAI é outro produto: conversa full-duplex, **cobrada por minuto**, e exige `ELEVENLABS_AGENT_ID` configurado. Custo recorrente novo → **chamar o dono**. |
-| `send-rate-limit-alert` | Escreve `security_alerts`, `blocked_ips` e `notifications`; gate por `INTERNAL_ALERT_SECRET` no header `X-Internal-Secret` | O **destino já tem tela**: `BlockedIPsPanel.tsx`, `SecurityOverview.tsx` e `RateLimitRealtimeAlerts.tsx`. Falta quem chame: nenhum cron, nenhuma edge. Ligar significa escolher o gatilho (qual limite, qual janela) e **bloquear IP de cliente** — decisão de segurança → **chamar o dono**. |
-| `multiplix-voices` | Ver a tabela acima | Backend pela metade. |
+| Módulo Tarefas — superfície de uso | `regras_tarefa`, `tarefa_robos`, `tarefa_robo_passos`, `tarefa_robo_versoes`, `tarefa_robo_execucoes`, `tarefa_modelos_aviso`, `tarefa_quadros`, `tarefa_colunas`, `tarefas`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_eventos`, `tarefa_inbox`, `tarefa_motivos_cancelamento`, `tarefa_papeis_vagos`, `tarefa_config`, `tarefa_times_dp`, `acesso_usuario`, `acesso_papeis` | Coberto pelas PRs #4277 (regras, robôs, avisos) e #4281 (configuração) |
+| Módulo Tarefas — estado interno do motor | `tarefa_carteira`, `tarefa_rodizio_posicao` | **Não é tela.** `authenticated` não tem `select`, `insert` nem `update`, e 0 policies. Só `service_role`. Lidas por `tarefas_aplicar_carteira` / `tarefas_resolver_responsavel` e `tarefas_rodizio_escolher` |
+| Malha de eventos | `outbox`, `outbox_entregas`, `evento_inbox`, `evento_destinos`, `evento_publicacao_falha`, `cliente_respondeu_outbox`, `cliente_respondeu_endpoints`, `pode_fechar_sinais` | **Não é tela.** Nenhuma delas dá `select` a `authenticated` — são filas e trilhas internas, mesmo padrão seguro das 21 tabelas "RLS sem policy" citadas acima |
+| Talk X | `talkx_segment_count_history` | **Já tem tela**: `SegmentCountTrendBlock`, montado em `TalkXSegments.tsx:1028`, via `useTalkXSegmentCountHistory` → RPC `talkx_segment_count_history`. 13 linhas em produção. É também a única série histórica real de contagem de contato que existe, então é a fonte autorizada pela regra de `regras-dominio.md` ("só mostre % de variação quando a janela anterior vier de query real") |
 
-Nenhuma destas é código morto por descuido: as três primeiras têm teste de contrato próprio em
-`supabase/functions/<nome>/index.test.ts` e autorização fechada. O que falta em cada uma é uma decisão
-de negócio (custo, segurança ou escopo do produto), não uma tela.
+### `tarefa_feriados` — lacuna de dado, não de tela
 
+É a única das 32 que dá `select` a `authenticated` sem ter tela. Mas **não é lacuna de UI**:
+
+- `authenticated` tem `select` e **não tem `insert` nem `update`** — não é cadastro, é leitura.
+- A policy é `tarefa_feriados_ler (SELECT) USING (removido_em IS NULL)`.
+- As colunas `dp_feriado_id` e `origem`, mais a função `tarefas_feriados_do_espelho`, dizem de onde vem: do **espelho do Departamento Pessoal**, não de digitação na tela.
+- Cinco funções de cálculo de prazo a consomem: `tarefas_eh_dia_util`, `tarefas_horas_uteis_entre`, `tarefas_prazo_horas_uteis`, `tarefas_processar_evento`, `tarefas_feriados_do_espelho`.
+- Em produção está **vazia (0 linhas)** — como `acesso_usuario` (0) e `tarefa_times_dp` (0), o espelho inteiro.
+
+Ou seja: uma tela de feriados hoje mostraria lista vazia. O que falta é o **provisionamento do espelho do DP**
+(evento `acesso.provisionar`), que é decisão de negócio do dono e já está registrado como pendência — não
+código de tela. Enquanto o espelho não vier, o SLA em horas úteis trata todo dia como dia útil.
+
+**Resultado da varredura: nenhuma lacuna nova de tela entre as 32 tabelas.**

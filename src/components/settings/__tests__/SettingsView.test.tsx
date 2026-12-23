@@ -54,7 +54,6 @@ vi.mock('@/components/voice/ElevenLabsDialogue', () => ({ ElevenLabsDialogue: ()
 vi.mock('@/components/voice/ElevenLabsVoiceDesign', () => ({ ElevenLabsVoiceDesign: () => <div data-testid="stub-elevenlabs-voice" /> }));
 vi.mock('@/components/settings/MediaLibraryAdmin', () => ({ MediaLibraryAdmin: () => <div data-testid="stub-media" /> }));
 vi.mock('@/components/notifications/NotificationSettingsPanel', () => ({ NotificationSettingsPanel: () => <div data-testid="stub-notifications" /> }));
-vi.mock('@/components/settings/ConnectionAlertPreferences', () => ({ ConnectionAlertPreferences: () => <div data-testid="stub-connection-alerts" /> }));
 vi.mock('@/components/settings/KeyboardShortcutsSettings', () => ({ KeyboardShortcutsSettings: () => <div data-testid="stub-shortcuts" /> }));
 vi.mock('@/components/settings/GlobalSettingsSection', () => ({ GlobalSettingsSection: () => <div data-testid="stub-global" /> }));
 vi.mock('@/components/settings/IntegrationKeysSection', () => ({ IntegrationKeysSection: () => <div data-testid="stub-integration-keys" /> }));
@@ -66,6 +65,7 @@ vi.mock('@/components/settings/AssistantProfileSettings', () => ({ AssistantProf
 vi.mock('@/components/security/DevicesPanel', () => ({ DevicesPanel: () => <div data-testid="stub-devices" /> }));
 vi.mock('@/components/settings/EmailSignaturesSettings', () => ({ EmailSignaturesSettings: () => <div data-testid="stub-email-signatures" /> }));
 vi.mock('@/components/settings/ProfileSettings', () => ({ ProfileSettings: () => <div data-testid="stub-profile" /> }));
+vi.mock('@/components/settings/TarefasConfigSettings', () => ({ TarefasConfigSettings: () => <div data-testid="stub-tarefas-config" /> }));
 
 import { SettingsView } from '../SettingsView';
 
@@ -90,8 +90,6 @@ describe('SettingsView — guard das abas staff-only (RBAC)', () => {
     }
     // paineis pessoais continuam de pe
     expect(screen.getByTestId('stub-notifications')).toBeInTheDocument();
-    // PD-38/39: as preferencias de aviso da conexao sao pessoais e ficam na aba Notificações.
-    expect(screen.getByTestId('stub-connection-alerts')).toBeInTheDocument();
     expect(screen.getByTestId('stub-appearance')).toBeInTheDocument();
   });
 
@@ -122,6 +120,22 @@ describe('SettingsView — guard das abas staff-only (RBAC)', () => {
     }
   });
 
+  // A aba Tarefas chama `tarefas_admin_config_*`, cujo gate no banco e
+  // `is_admin(auth.uid())` -- supervisor receberia `sem_permissao`, entao nem
+  // a aba nem o painel existem para ele.
+  it('supervisor: a aba Tarefas (admin-only) nao aparece nem monta', () => {
+    roleState.isSupervisor = true;
+    render(<SettingsView />);
+    expect(screen.queryByTestId('stub-tarefas-config')).not.toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: 'Tarefas' })).not.toBeInTheDocument();
+  });
+
+  it('admin: a aba Tarefas monta o painel de configuracao do modulo', () => {
+    roleState.isAdmin = true;
+    render(<SettingsView />);
+    expect(screen.getByTestId('stub-tarefas-config')).toBeInTheDocument();
+  });
+
   it('abas têm min-h-[44px] no celular (max-sm) para toque acessível', () => {
     render(<SettingsView />);
     const tablist = screen.getByRole('tablist');
@@ -146,13 +160,13 @@ describe('SettingsView — agrupamento em dois niveis', () => {
   });
 
   const GRUPOS = ['Atendimento', 'Inteligência artificial', 'Qualidade', 'Aparência', 'Sistema', 'Conta e segurança'];
-  // As 19 abas que o staff ve (11 restritas + 8 pessoais). Se uma ficar fora de
-  // qualquer grupo, o teste abaixo nao a encontra ao percorrer os grupos.
+  // As 20 abas que o ADMIN ve (11 staff + 1 admin-only + 8 pessoais). Se uma
+  // ficar fora de qualquer grupo, o teste abaixo nao a encontra ao percorrer.
   const TODAS_ABAS_STAFF = [
     'Horário', 'Mensagens', 'Automação', 'Roteamento', 'Follow-up',
     'Chatbot L1', 'Gestão IA', 'Assistente',
     'CSAT', 'NPS',
-    'Global', 'Mídia',
+    'Global', 'Mídia', 'Tarefas',
     'Notificações', 'Aparência', 'Atalhos', 'Sons',
     'Meu perfil', 'Dispositivos', 'Assinatura de e-mail',
   ];
@@ -165,7 +179,7 @@ describe('SettingsView — agrupamento em dois niveis', () => {
     }
   });
 
-  it('staff: percorrer os grupos expoe as 19 abas, sem aba orfa e sem duplicata', () => {
+  it('admin: percorrer os grupos expoe as 20 abas, sem aba orfa e sem duplicata', () => {
     roleState.isAdmin = true;
     render(<SettingsView />);
     const vistas: string[] = [];
@@ -221,7 +235,7 @@ describe('SettingsView — agrupamento em dois niveis', () => {
     expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['CSAT', 'NPS']);
 
     fireEvent.click(screen.getByRole('button', { name: 'Sistema' }));
-    expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Global', 'Mídia']);
+    expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual(['Global', 'Mídia', 'Tarefas']);
   });
 });
 

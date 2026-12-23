@@ -42,6 +42,10 @@ export function mensagemDeErro(erro: unknown): string {
 
 export async function fetchContactsTrash(search: string): Promise<ContactTrashRow[]> {
   const limpo = search.trim();
+  // `p_search` tem default no banco (`NULL::text`), entao o gerador de tipos o
+  // emite como opcional. O `types.ts` regenerado tipa `p_search?: string`, sem
+  // `null` — passar `null` virava `TS2322` e travava o Gate 1 do `types-sync`.
+  // `undefined` serve aos dois tipos e cai no mesmo default do banco.
   const { data, error } = await supabase.rpc('contacts_trash', {
     p_search: limpo || undefined,
     p_limit: 200,
