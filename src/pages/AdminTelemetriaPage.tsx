@@ -17,6 +17,7 @@ import { OperationsMetricsPanel } from "./admin-telemetria/OperationsMetricsPane
 import { SystemHealthPanel } from "./admin-telemetria/SystemHealthPanel";
 import { AiJobsPanel } from "./admin-telemetria/AiJobsPanel";
 import { ExternalEcosystemPanel } from "./admin-telemetria/ExternalEcosystemPanel";
+import { ExternalChannelRoutingPanel } from "./admin-telemetria/ExternalChannelRoutingPanel";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -239,6 +240,7 @@ export default function AdminTelemetriaPage() {
 
         <TabsContent value="ecossistema" className="space-y-6 mt-4">
           <ExternalEcosystemPanel />
+          <ExternalChannelRoutingPanel />
         </TabsContent>
       </Tabs>
     </div>

@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Clock, MessageSquare, Bell, Palette, RefreshCw,
   Keyboard, Volume2, ArrowRight, Package, Globe, TrendingUp, Settings,
-  MessageSquareHeart, Bot, Brain, Users, UserRound, ShieldCheck, Mail,
+  MessageSquareHeart, Bot, Brain, Users, UserRound, ShieldCheck, Mail, ListChecks,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { AIProvidersManager } from '@/components/settings/AIProvidersManager';
@@ -32,6 +32,7 @@ import { AppearanceSettings } from '@/components/settings/AppearanceSettings';
 import { DevicesPanel } from '@/components/security/DevicesPanel';
 import { EmailSignaturesSettings } from '@/components/settings/EmailSignaturesSettings';
 import { ProfileSettings } from '@/components/settings/ProfileSettings';
+import { TarefasConfigSettings } from '@/components/settings/TarefasConfigSettings';
 import { PageTemplate } from '@/components/layout/PageTemplate';
 import { useUserSettings } from '@/hooks/system/useUserSettings';
 import { useOnboarding } from '@/hooks/ui/useOnboarding';
@@ -42,7 +43,10 @@ import { toast } from 'sonner';
 // Catalogo das abas de configuracao: a barra de grupos (TAB_GROUPS) e o teste
 // de cobertura leem daqui, entao uma aba nova so precisa existir aqui + num
 // grupo -- e o teste acusa qualquer aba orfa (fora de qualquer grupo).
-const TABS_META: Record<string, { label: string; icon: LucideIcon; staffOnly: boolean }> = {
+// `adminOnly` existe porque nem todo gate do banco aceita supervisor: as RPCs
+// de `tarefas_admin_config_*` exigem `is_admin(auth.uid())`, entao a aba que as
+// consome nao aparece para supervisor -- mostrar e so oferecer `sem_permissao`.
+const TABS_META: Record<string, { label: string; icon: LucideIcon; staffOnly: boolean; adminOnly?: boolean }> = {
   schedule: { label: 'Horário', icon: Clock, staffOnly: true },
   messages: { label: 'Mensagens', icon: MessageSquare, staffOnly: true },
   automation: { label: 'Automação', icon: RefreshCw, staffOnly: true },
@@ -59,6 +63,8 @@ const TABS_META: Record<string, { label: string; icon: LucideIcon; staffOnly: bo
   sounds: { label: 'Sons', icon: Volume2, staffOnly: false },
   global: { label: 'Global', icon: Globe, staffOnly: true },
   media: { label: 'Mídia', icon: Package, staffOnly: true },
+  // Configuracao do modulo Tarefas (quem configura regra/robo/aviso e os SLAs).
+  tarefas: { label: 'Tarefas', icon: ListChecks, staffOnly: true, adminOnly: true },
   // `DevicesPanel` (sessoes Auth + dispositivos do proprio usuario) so existia
   // dentro da view `security`, que e STAFF_ROLES: quem e agente nao alcancava a
   // propria lista de logins nem o botao de encerrar. Aqui a aba e pessoal.
@@ -82,7 +88,7 @@ const TAB_GROUPS: { id: string; label: string; icon: LucideIcon; tabs: string[] 
   { id: 'ia', label: 'Inteligência artificial', icon: Bot, tabs: ['chatbot-l1', 'ai-providers', 'assistant-profile'] },
   { id: 'qualidade', label: 'Qualidade', icon: MessageSquareHeart, tabs: ['csat', 'nps'] },
   { id: 'aparencia', label: 'Aparência', icon: Palette, tabs: ['notifications', 'appearance', 'shortcuts', 'sounds'] },
-  { id: 'sistema', label: 'Sistema', icon: Settings, tabs: ['global', 'media'] },
+  { id: 'sistema', label: 'Sistema', icon: Settings, tabs: ['global', 'media', 'tarefas'] },
   { id: 'conta', label: 'Conta e segurança', icon: ShieldCheck, tabs: ['profile', 'devices', 'email-signatures'] },
 ];
 
@@ -95,8 +101,12 @@ export function SettingsView() {
   const isStaff = isAdmin || isSupervisor;
 
   const visibleTabs = useMemo(
-    () => Object.keys(TABS_META).filter((value) => isStaff || !TABS_META[value].staffOnly),
-    [isStaff],
+    () =>
+      Object.keys(TABS_META).filter((value) => {
+        if (TABS_META[value].adminOnly) return isAdmin;
+        return isStaff || !TABS_META[value].staffOnly;
+      }),
+    [isStaff, isAdmin],
   );
   const visibleGroups = useMemo(
     () => TAB_GROUPS.filter((group) => group.tabs.some((value) => visibleTabs.includes(value))),
@@ -274,6 +284,12 @@ export function SettingsView() {
               <MediaLibraryAdmin />
               <StickerManager mode="manager" />
             </div>
+          </TabsContent>
+        )}
+
+        {isAdmin && (
+          <TabsContent value="tarefas">
+            <TarefasConfigSettings />
           </TabsContent>
         )}
 
