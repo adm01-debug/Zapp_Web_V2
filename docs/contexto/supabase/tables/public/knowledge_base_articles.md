@@ -50,6 +50,9 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | 9 | `updated_at` | `timestamp with time zone` | sim | `now()` |  |  |
 | 10 | `created_at` | `timestamp with time zone` | sim | `now()` |  |  |
 | 11 | `search_vector` | `tsvector` | sim | `((setweight(to_tsvector('portuguese'::regconfig, COALESCE(title, ''::text)), 'A'::"char") \|\| setweight(to_tsvector('portuguese'::regconfig, COALESCE(category, ''::text)), 'B'::"char")) \|\| setweight(to_tsvector('portuguese'::regconfig, COALESCE(content, ''::text)), 'C'::"char"))` | s |  |
+| 12 | `content_sha256` | `text` | sim |  |  | IA-083: sha256 do texto extraido do documento de origem (null para artigo escrito a mao) |
+| 13 | `chunk_count` | `integer` | não | `0` |  | IA-083: numero de trechos recuperaveis gerados na extracao (0 para artigo escrito a mao) |
+| 14 | `source_origin` | `text` | sim |  |  | IA-083: bucket/caminho no storage de onde o documento foi extraido |
 
 
 ## Constraints
@@ -64,6 +67,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.knowledge_base_chunks | knowledge_base_chunks_article_id_fkey | article_id | CASCADE |
 | public.knowledge_base_files | knowledge_base_files_article_id_fkey | article_id | CASCADE |
 
 
@@ -71,6 +75,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_kb_articles_content_sha256 | btree | content_sha256 | não | sim | `(content_sha256 IS NOT NULL)` | `CREATE INDEX idx_kb_articles_content_sha256 ON public.knowledge_base_articles USING btree (content_sha256) WHERE (content_sha256 IS NOT NULL)` |
 | idx_kb_articles_search | gin | search_vector | não | sim |  | `CREATE INDEX idx_kb_articles_search ON public.knowledge_base_articles USING gin (search_vector)` |
 | idx_knowledge_base_articles_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_knowledge_base_articles_created_by ON public.knowledge_base_articles USING btree (created_by)` |
 | knowledge_base_articles_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX knowledge_base_articles_pkey ON public.knowledge_base_articles USING btree (id)` |
