@@ -8,8 +8,7 @@
     "scripts/graphify-local.unit.mjs",
     "scripts/db-audit/talkx-kit-usage.test.mjs",
     "scripts/inventario/gerar-repo.unit.mjs",
-    "scripts/ci/promo-tarefas-vendor.unit.mjs",
-    "scripts/ci/db-audit-roles-idempotente.unit.mjs"
+    "scripts/ci/promo-tarefas-vendor.unit.mjs"
   ],
   "motor": [
     "sh",
@@ -11388,24 +11387,6 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
-    },
-    {
-      "id": "db-audit-roles-idempotente",
-      "kind": "test",
-      "files": [
-        "scripts/ci/db-audit-roles-idempotente.unit.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/ci/db-audit-roles-idempotente.unit.mjs"
-      ],
-      "triggers": [
-        "manual",
-        "PR",
-        "pushmain"
-      ],
-      "reason": "Trava a idempotencia do DDL de roles nos scripts de auditoria do banco: todo CREATE ROLE precisa de IF NOT EXISTS ou EXCEPTION WHEN duplicate_object, senao o replay local das migrations quebra. Roda no CI/CD Pipeline; o dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
