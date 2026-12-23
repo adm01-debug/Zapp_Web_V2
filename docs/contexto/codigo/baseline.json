@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "91ba76447604286c9dddcce5aca23d61df2e3ee7",
+  "commit": "65b6914c45df47717e5ed75e5d706d94d1d939de",
   "branch": "main",
-  "data_commit": "2026-12-22T21:18:08Z",
+  "data_commit": "2026-12-23T00:26:45Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "65b6914c",
+    "data": "2026-12-23",
+    "assunto": "fix(webhook): grava resposta dada fora do Zapp em conversa @lid (#4476)"
+   },
+   {
+    "sha": "de9cb700",
+    "data": "2026-12-22",
+    "assunto": "docs(estado): registro reconhece o motor do Talk X como chamador das edges de cron (#4469)"
+   },
    {
     "sha": "91ba7644",
     "data": "2026-12-22",
@@ -121,19 +131,9 @@
     "sha": "e611ad0d",
     "data": "2026-12-21",
     "assunto": "perf(ai-jobs): indexar o reaper de lease, que hoje varre a tabela inteira a cada chamada (#4308)"
-   },
-   {
-    "sha": "c42438eb",
-    "data": "2026-12-21",
-    "assunto": "fix(transcricao): gravar o motivo da recusa do provedor e não derrubar a edge sem a credencial do fallback (#4307)"
-   },
-   {
-    "sha": "0f6b8267",
-    "data": "2026-12-21",
-    "assunto": "docs(pendencias): corrigir veredito de copilot_usage e registrar transcricao quebrada (#4306)"
    }
   ],
-  "arquivos_mudados_7d": 640,
+  "arquivos_mudados_7d": 626,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 286
+    "mudancas": 288
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15584,
   "arquivos_codigo": 5712,
-  "linhas_codigo": 1051074,
+  "linhas_codigo": 1051117,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -660,7 +660,7 @@
   },
   "scripts/ci": {
    "arquivos": 238,
-   "linhas": 51420
+   "linhas": 51436
   },
   "scripts/db": {
    "arquivos": 2,
@@ -844,7 +844,7 @@
   },
   "supabase/functions": {
    "arquivos": 512,
-   "linhas": 153298
+   "linhas": 153325
   },
   "tailwind.config.ts": {
    "arquivos": 1,

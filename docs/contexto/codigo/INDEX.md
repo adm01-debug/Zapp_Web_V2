@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `91ba76447604286c9dddcce5aca23d61df2e3ee7` (2026-12-22T21:18:08Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `65b6914c45df47717e5ed75e5d706d94d1d939de` (2026-12-23T00:26:45Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15584 |
 | arquivos_codigo | 5712 |
-| linhas_codigo | 1051074 |
+| linhas_codigo | 1051117 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -442,18 +442,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 105121 nós · 180167 arestas · 9418 comunidades · grafo do commit `91ba7644`
-- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5698), utils.ts (1351), react (1335), lucide-react (1333), TalkXSuppression.tsx (1109), vitest (969), validation.ts (765), DashboardView.tsx (609), ref_node_assert (608), cn (605), ExternalProductManagement.tsx (560), ref_https (536)
+- 105123 nós · 180171 arestas · 9270 comunidades · grafo do commit `65b6914c`
+- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5695), TalkXSuppression.tsx (1743), cn (1392), lucide-react (1281), vitest (972), ref_node_fs (680), validation.ts (672), @tanstack/react-query (588), DashboardView.tsx (573), ref_https (522), e2e-isolated-runtime.unit.mjs (427), SettingsView.tsx (424)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), Logger (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (30)
-- ESTADO.md (21)
+- supabase/deployment-manifest.json (31)
+- ESTADO.md (22)
 - docs/DB-INVENTORY.md (20)
 - scripts/automation.config.json (18)
 - docs/talkx/ESTADOS.md (13)
-- docs/pendencias/_ordem.md (12)
+- docs/pendencias/_ordem.md (11)
 - src/integrations/supabase/types.ts (11)
 - .github/workflows/db-guard.yml (10)
 - src/pages/AdminTelemetriaPage.tsx (9)
@@ -538,7 +538,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `CHANGELOG.md` — Changelog (90 linhas)
 - `CLAUDE.md` (2 linhas)
 - `CONTRIBUTING.md` — Guia de Contribuição — Zapp Web V2 (119 linhas)
-- `ESTADO.md` — ESTADO.md — o que está ligado e quem chama (159 linhas)
+- `ESTADO.md` — ESTADO.md — o que está ligado e quem chama (156 linhas)
 - `FEATURE_REGISTRY.md` — FEATURE_REGISTRY.md — registro das views do V2 (110 linhas)
 - `HANDOFF_NEXT_SESSION.md` — HANDOFF — Próxima sessão (Claude Code) (177 linhas)
 - `PENDENCIAS.md` — PENDÊNCIAS CI — 2026-11-12 (461 linhas)
@@ -588,6 +588,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-23 `65b6914c` fix(webhook): grava resposta dada fora do Zapp em conversa @lid (#4476)
+- 2026-12-22 `de9cb700` docs(estado): registro reconhece o motor do Talk X como chamador das edges de cron (#4469)
 - 2026-12-22 `91ba7644` chore(resgate): completa o handler de sync-call-records e traz os docs de auditoria perdidos (#4474)
 - 2026-12-22 `4855041c` fix(sec05): credencial SIP compartilhada deixa de sair sem rastro (#4465)
 - 2026-12-22 `77b284c8` fix(ia-084): busca na base de conhecimento com termos unidos por OR (#4457)
@@ -601,8 +603,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `68a73e0b` chore: regera grafo do Graphify com a main atual (#4350)
 - 2026-12-22 `86450783` feat(ia): áudios do WhatsApp transcritos pelo DeepSeek (#4337)
 - 2026-12-22 `bfad8516` fix(ci): a fila de merge retenta também 500, 502 e 503 (#4409)
-- 2026-12-21 `4afaa5c9` chore: Vercel só monta a main (preview de branch pulado; docs/graphify pulados na produção) (#4354)
-- 2026-12-21 `7287ac6d` fix(integracoes): sinal de fechamento nao declara id do Zapp como contato do Singu (#4333)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

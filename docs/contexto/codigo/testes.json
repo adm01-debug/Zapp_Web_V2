@@ -1212,9 +1212,9 @@
   {
    "arquivo": "scripts/ci/docs-estado-registry-convention.unit.mjs",
    "tipo": "unit",
-   "linhas": 446,
+   "linhas": 462,
    "testa": [],
-   "casos": 15
+   "casos": 16
   },
   {
    "arquivo": "scripts/ci/docs-realtime-citations.unit.mjs",
@@ -25510,14 +25510,14 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts",
    "tipo": "unit",
-   "linhas": 102,
+   "linhas": 126,
    "testa": [
     "supabase/functions/_shared/evolution-go-adapter.ts",
     "supabase/functions/_shared/evolution-helpers.ts",
     "supabase/functions/_shared/evolution-types.ts",
     "supabase/functions/_shared/evolution-webhook-messages.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/evolution-go-routes.test.ts",

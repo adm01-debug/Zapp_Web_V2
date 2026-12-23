@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "91ba76447604286c9dddcce5aca23d61df2e3ee7",
+  "sha": "65b6914c45df47717e5ed75e5d706d94d1d939de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-22 21:19 UTC",
+  "generated_at": "2026-12-23 00:30 UTC",
   "files_total": 15448,
   "code_files": 8896,
-  "code_lines": 1360205
+  "code_lines": 1360248
  },
  "version": "1.3.2",
- "facts_hash": "9c2a112b4c042006",
+ "facts_hash": "ec88f6d3b12ba659",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93292,7 +93292,7 @@
   {
    "module": "scripts",
    "files": 525,
-   "lines": 111222,
+   "lines": 111238,
    "tables": [
     "a",
     "alem_do_limite",
@@ -95099,7 +95099,7 @@
   {
    "module": "supabase/functions",
    "files": 512,
-   "lines": 153298,
+   "lines": 153325,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -252179,6 +252179,10 @@
     "name": "R2-API-005: conversa direta que apenas CITA um grupo continua sendo o telefone do chat"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts",
+    "name": "resposta dada fora do Zapp em conversa @lid vai para o telefone do contato (RecipientAlt), não para o nosso número"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/evolution-go-routes.test.ts",
     "name": "sendText mapeia para /send/text com auth de instância"
    },
@@ -344635,7 +344639,7 @@
   },
   "scripts/ci/docs-estado-registry-convention.unit.mjs": {
    "path": "scripts/ci/docs-estado-registry-convention.unit.mjs",
-   "lines": 446,
+   "lines": 462,
    "params": [
     {
      "name": "LACUNA_ORFA",
@@ -457367,7 +457371,7 @@
   },
   "supabase/functions/_shared/evolution-go-adapter.ts": {
    "path": "supabase/functions/_shared/evolution-go-adapter.ts",
-   "lines": 376,
+   "lines": 379,
    "exports": [
     "function splitGoJid",
     "function inferGoReceiptFromMe",
@@ -461493,7 +461497,7 @@
   },
   "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts": {
    "path": "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts",
-   "lines": 102,
+   "lines": 126,
    "is_test": true,
    "params": [
     {
@@ -461507,14 +461511,22 @@
     {
      "name": "TELEFONE_ALT",
      "value": "\"5511977776666@s.whatsapp.net\""
+    },
+    {
+     "name": "NOSSO",
+     "value": "\"5511900000099@s.whatsapp.net\""
     }
+   ],
+   "rule_comments": [
+    "Recebida: RecipientAlt seria o nosso lado; não pode virar o contato."
    ],
    "doc": "R2-API-005 — Mensagem de grupo GO pode entrar no inbox como conversa direta do participante. O chat de um evento é o `remoteJid` do key. Quando ele é grupo (@g.us), o `participant` do key é o AUTOR dentro do grupo — não um interlocutor 1:1. O pipeline do inbox direto ignora grupos (`@g.us`), mas apl …",
    "tests": [
     "R2-API-005: evento GO de grupo resolve o CHAT (grupo), nunca o telefone do participante",
     "R2-API-005: mensagem de grupo NÃO toca o banco do inbox direto (guard de @g.us dispara)",
     "R2-API-005: conversa direta com LID + remoteJidAlt continua resolvendo o telefone (não é grupo)",
-    "R2-API-005: conversa direta que apenas CITA um grupo continua sendo o telefone do chat"
+    "R2-API-005: conversa direta que apenas CITA um grupo continua sendo o telefone do chat",
+    "resposta dada fora do Zapp em conversa @lid vai para o telefone do contato (RecipientAlt), não para o nosso número"
    ]
   },
   "supabase/functions/_shared/__tests__/evolution-go-routes.test.ts": {
@@ -490140,10 +490152,31 @@
   }
  },
  "git": {
-  "sha": "91ba76447604286c9dddcce5aca23d61df2e3ee7",
+  "sha": "65b6914c45df47717e5ed75e5d706d94d1d939de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "65b6914c",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(webhook): grava resposta dada fora do Zapp em conversa @lid (#4476)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts",
+     "supabase/functions/_shared/evolution-go-adapter.ts"
+    ]
+   },
+   {
+    "sha": "de9cb700",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(estado): registro reconhece o motor do Talk X como chamador das edges de cron (#4469)",
+    "files": [
+     "ESTADO.md",
+     "scripts/ci/docs-estado-registry-convention.unit.mjs"
+    ]
+   },
    {
     "sha": "91ba7644",
     "date": "2026-12-22",
@@ -490519,43 +490552,20 @@
     "files": [
      "docs/pendencias/objetos-de-banco-sem-tela.md"
     ]
-   },
-   {
-    "sha": "3bd8b73d",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(assets): corta 8,6 KB do favicon.ico e devolve folga ao budget de bundle (#4302)",
-    "files": [
-     "performance-budget.json",
-     "public/favicon.ico"
-    ]
-   },
-   {
-    "sha": "ab9f008a",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs(pendências): inventário medido dos objetos de banco sem caminho até a tela (#4300)",
-    "files": [
-     "docs/pendencias/objetos-de-banco-sem-tela.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    7
+    8
+   ],
+   [
+    "ESTADO.md",
+    3
    ],
    [
     "docs/pendencias/edges-orfas-sem-tela.md",
     3
-   ],
-   [
-    "docs/pendencias/objetos-de-banco-sem-tela.md",
-    3
-   ],
-   [
-    "ESTADO.md",
-    2
    ],
    [
     "supabase/functions/sync-call-records/index.test.ts",
@@ -490586,6 +490596,22 @@
     2
    ],
    [
+    "docs/pendencias/objetos-de-banco-sem-tela.md",
+    2
+   ],
+   [
+    "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/evolution-go-adapter.ts",
+    1
+   ],
+   [
+    "scripts/ci/docs-estado-registry-convention.unit.mjs",
+    1
+   ],
+   [
     "docs/auditoria-modulos-orfaos.md",
     1
    ],
@@ -490607,18 +490633,6 @@
    ],
    [
     "docs/audits/PRS-FECHADAS-SEM-MERGE-2026-12-18.md",
-    1
-   ],
-   [
-    "docs/contexto/supabase/functions/public/save_talkx_template__d5e6bcee4db868a3.sql",
-    1
-   ],
-   [
-    "docs/contexto/supabase/functions/public/update_talkx_template_with_snapshot__78d5fbd65f28bce4.sql",
-    1
-   ],
-   [
-    "docs/pendencias/drift-migrations-producao-sem-main.md",
     1
    ]
   ]
