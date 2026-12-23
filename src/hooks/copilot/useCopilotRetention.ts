@@ -237,10 +237,10 @@ export function useCopilotRetention(dias: JanelaDias | number = DIAS_PADRAO) {
   const recalculo = useMutation({
     mutationFn: async () => {
       // O tipo gerado ainda nao conhece esta RPC (ele e regenerado do banco).
-      const rpc = supabase.rpc.bind(supabase) as unknown as (
+      const rpc = (supabase as unknown as { rpc: (
         fn: string,
         args: Record<string, unknown>,
-      ) => Promise<{ data: unknown; error: unknown }>;
+      ) => Promise<{ data: unknown; error: unknown }> }).rpc.bind(supabase);
       const { data, error } = await rpc('recalcular_retencao_copiloto', { p_dias: dias });
       if (error) throw error;
       return typeof data === 'number' ? data : Number(data ?? 0);
