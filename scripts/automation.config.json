@@ -11403,6 +11403,21 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "db-audit-l04-motor-fluxos",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/l04-motor-de-fluxos.test.sh"
+      ],
+      "manual": [
+        "node",
+        "scripts/db-audit/l04-motor-de-fluxos.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Audita a L04: motor de fluxos respeita isolamento por tenant e nao executa acao sem permissao."
     }
   ],
   "ci": [
