@@ -109,6 +109,8 @@ BEGIN
             WHEN 'updated_at' THEN 'date'
             WHEN 'created_at' THEN 'date'
             WHEN 'consent_status' THEN 'enum'
+            WHEN 'relationship_stage' THEN 'text'
+            WHEN 'rfm_segment' THEN 'text'
             ELSE NULL
           END;
           IF v_kind IS NULL THEN
@@ -152,7 +154,12 @@ BEGIN
             END IF;
           END IF;
 
-          v_col := format('c.%I', v_field);
+          -- X126: os dois campos da projecao moram em talkx_contact_attributes.
+          IF v_field IN ('relationship_stage', 'rfm_segment') THEN
+            v_col := format('(SELECT min(p.%I) FROM public.talkx_contact_attributes p WHERE p.contact_id = c.id)', v_field);
+          ELSE
+            v_col := format('c.%I', v_field);
+          END IF;
 
           IF v_op = 'is_set' THEN
             v_rule_sql := format('%s IS NOT NULL', v_col);
