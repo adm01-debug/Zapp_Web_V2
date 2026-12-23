@@ -57,3 +57,11 @@ Nenhuma registrada.
 <!-- origem 4080 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — a mesma pessoa recebe sempre a mesma cor, em qualquer tela; nada pendente.
 <!-- origem 4080 --> ## Histórico
 <!-- origem 4080 --> - **12/12/2026** — Fechado ENTREGUE com verificação byte-a-byte no código de `origin/main`.
+<!-- origem 3899 --> - **Estado**: ENTREGUE (12/12/2026)
+<!-- origem 3899 --> - **Planejado**: Cor estável por pessoa
+<!-- origem 3899 --> - **Existe hoje**: `src/lib/avatar-colors.ts:11-28` — paleta de 8 pares `bg`/`text` e `hashName` (hash de 32 bits do nome) com `getAvatarColor(name)` escolhendo `hash % PALETTES.length`; `getInitials` (:30-39) devolve iniciais estáveis.
+<!-- origem 3899 --> - **Uso real**: 18 componentes consomem `getAvatarColor`/`getInitials` (ex.: `ContactCompareDialog.tsx:12,103`, `ContactMapView.tsx:9,205`, `ContactNotes.tsx:16,328`, `ContactPortrait.tsx:2`).
+<!-- origem 3899 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — a mesma pessoa recebe sempre a mesma cor, em qualquer tela; nada pendente.
+<!-- origem 3899 --> - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+<!-- origem 3899 --> ## Histórico
+<!-- origem 3899 --> - **12/12/2026** — Fechado ENTREGUE com verificação byte-a-byte no código de `origin/main`.
