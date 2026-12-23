@@ -274,22 +274,27 @@ test('manifesto commitado tolera as orfas reais: sicoob-bridge/-reply SEGUEM NO 
   // versionada. Esvaziar a tolerancia derruba TODO deploy de Edge da main, entao
   // as duas voltaram para a orphan_allowlist.
   // Lista fixada de proposito: mudar quem e orfao tem de ser decisao consciente,
-  // nao efeito colateral.
+  // nao efeito colateral. Atualizado em 2026-12-21 (Onda 1 do plano de remocao
+  // do Bitrix24): bitrix-api e sync-call-records sairam do codigo versionado e
+  // seguem no remoto ate a poda da Onda 3 -- entraram na allowlist para o
+  // deploy nao tratar as duas como sobra a apagar antes da migracao.
   const committed = JSON.parse(await readFile(
     new URL('../../supabase/deployment-manifest.json', import.meta.url),
     'utf8',
   ));
   assert.deepEqual(
     [...(committed.orphan_allowlist ?? [])].sort((a, b) => a.localeCompare(b)),
-    ['sicoob-bridge', 'sicoob-bridge-reply'],
-    'a orphan_allowlist tem de conter exatamente as duas orfas reais do remoto',
+    ['bitrix-api', 'sicoob-bridge', 'sicoob-bridge-reply', 'sync-call-records'],
+    'a orphan_allowlist tem de conter exatamente as orfas reais do remoto',
   );
 
-  // As duas tambem nao podem reaparecer como funcao gerenciada (elas nao tem
+  // Nenhuma delas pode reaparecer como funcao gerenciada (elas nao tem
   // fonte versionada): se o diretorio voltar, este teste cai antes do deploy.
   const managed = new Set(committed.functions.map((fn) => fn.name));
   assert.ok(!managed.has('sicoob-bridge'), 'sicoob-bridge nao tem fonte e nao pode voltar ao manifesto');
   assert.ok(!managed.has('sicoob-bridge-reply'), 'sicoob-bridge-reply nao tem fonte e nao pode voltar ao manifesto');
+  assert.ok(!managed.has('bitrix-api'), 'bitrix-api saiu do codigo (Onda 1) e nao pode voltar ao manifesto');
+  assert.ok(!managed.has('sync-call-records'), 'sync-call-records saiu do codigo (Onda 1) e nao pode voltar ao manifesto');
 
   // As listas de tolerancia nunca podem sobrepor functions[]: funcao com
   // fonte versionada e gerenciada, nao orfa (dupla classificacao esconderia a

@@ -143,6 +143,39 @@ async function registrarConversao({ recipientId, value, externalRef, linkId, sou
 }
 ```
 
+## Venda fechada sem `source` (decisão D3 — sem Bitrix24)
+
+O sistema que fecha a venda (funil, ERP, site do pedido) é a **fonte** de "venda
+fechada" do Talk X. Ele chama este endpoint com `action: "convert"` e **sem**
+`source`; o servidor grava `source = "deal"` — a origem que a receita e o ROI de
+campanha (`talkx_campaign_revenue`, X041) leem. Nenhum passo do Bitrix24: a
+importação de negócios ganhos foi cancelada (X039, ver
+[`v4/etapas-canceladas.json`](v4/etapas-canceladas.json)).
+
+Regras que valem para essa chamada:
+
+- `external_ref` é a **identidade da venda** (ex.: `pedido-12345`). Reenviar o
+  mesmo `external_ref` devolve `duplicate: true` e não soma receita duas vezes.
+- `value` é o valor da venda em `currency` (padrão BRL). Envie sempre o valor:
+  sem `value` a conversão é gravada com valor nulo e não soma receita.
+- `occurred_at` é o instante do fechamento — é ele que a atribuição usa para
+  procurar o último envio ao contato dentro de `attribution_window_days` (padrão
+  de 30 dias, `talkx_settings`). Venda mais antiga que a janela não atribui.
+- O `recipient_id` vem do parâmetro `r` do link do Talk X que levou o cliente ao
+  site. Venda sem `recipient_id` **não** é aceita: sem o destinatário não há
+  campanha a atribuir.
+
+Emissor de referência (Node.js, no próprio sistema que fecha a venda):
+
+```js
+await registrarConversao({
+  recipientId: novoPedido.talkxR,
+  value: novoPedido.total,
+  externalRef: `pedido-${novoPedido.id}`,
+  // sem `source`: o padrão do endpoint é "deal" (venda fechada)
+});
+```
+
 ## Por que `external_ref`
 
 O `external_ref` é a identidade estável do evento e a chave de idempotência —
