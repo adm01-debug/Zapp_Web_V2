@@ -25,8 +25,8 @@ partir do código e falha quando:
 | B | 2 |
 | C | 10 |
 | D | 9 |
-| E | 9 |
-| **total** | **102** |
+| E | 8 |
+| **total** | **101** |
 
 ## Tabela
 
@@ -133,7 +133,6 @@ partir do código e falha quando:
 | `webhook-diagnostic` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:95` |
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
-| `sync-call-records` | E | — sem chamador no repositório — |
 
 ## Órfãs (12) — GATE B
 
@@ -149,7 +148,6 @@ mantém a lista honesta.
 - `external-db-bridge`
 - `multiplix-voices`
 - `send-email`
-- `sync-call-records`
 - `send-rate-limit-alert`
 - `tarefas-api`
 - `voice-copilot-action`
