@@ -101,7 +101,7 @@ describe('membros e convites de departamento — pelas RPCs canônicas', () => {
       act(async () => {
         await result.current.mutateAsync({ profileId: 'eu', profileName: 'Eu', actorName: 'Eu' });
       }),
-    ).rejects.toThrow('cannot_remove_self');
+    ).rejects.toThrow('Você não pode tirar a si mesmo do departamento.');
 
     expect(f.toasts).toEqual([
       { title: 'Você não pode tirar a si mesmo do departamento.', variant: 'destructive' },

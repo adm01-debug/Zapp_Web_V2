@@ -5,15 +5,25 @@ import { queryKeys } from './queryKeys';
 
 type RespostaRpc = { ok?: boolean; error?: string };
 
-const MOTIVOS_GESTAO_DEPARTAMENTO: Record<string, string> = {
-  not_authenticated: 'Sessao expirada. Entre de novo para continuar.',
-  not_authorized: 'Só admin ou supervisor pode alterar os membros do departamento.',
-  department_not_found: 'Departamento nao encontrado.',
-  profile_not_found: 'Perfil nao encontrado.',
-  invite_not_found: 'Convite nao encontrado — pode ja ter sido removido.',
-  member_not_in_department: 'Esse membro nao esta neste departamento.',
-  cannot_remove_self: 'Voce nao pode remover a si mesmo do departamento.',
+/**
+ * As RPCs de departamento respondem `{ok:false, error}` com HTTP 200 (envelope), e nao
+ * erro de transporte. Quem chama precisa olhar o envelope, senao a falha passa como sucesso.
+ * Fonte unica do recado ao usuario: tanto o erro lancado quanto o toast leem daqui.
+ */
+const RECADO_DO_BANCO: Record<string, string> = {
+  not_authenticated: 'Sessão expirada. Entre de novo.',
+  not_authorized: 'Só admin ou supervisor pode mexer no time do departamento.',
+  department_not_found: 'Departamento não encontrado.',
+  profile_not_found: 'Pessoa não encontrada.',
+  cannot_remove_self: 'Você não pode tirar a si mesmo do departamento.',
+  member_not_in_department: 'Essa pessoa não está neste departamento.',
+  invite_not_found: 'Esse convite já não existe.',
 };
+
+export function mensagemDoDepartamento(codigo: string | null | undefined): string {
+  if (codigo && RECADO_DO_BANCO[codigo]) return RECADO_DO_BANCO[codigo];
+  return 'Não foi possível concluir. Tente de novo.';
+}
 
 /**
  * As tres RPCs de gestao de membro/convite devolvem `jsonb` com `ok`/`error`:
@@ -27,7 +37,11 @@ async function chamarRpcDepartamento(
   const resposta = (data ?? {}) as RespostaRpc;
   if (!resposta.ok) {
     const motivo = resposta.error ?? 'desconhecido';
-    throw new Error(MOTIVOS_GESTAO_DEPARTAMENTO[motivo] ?? `Nao foi possivel concluir (${motivo}).`);
+    // Motivo fora do mapa mantem o codigo visivel: sem ele o suporte nao tem o que cobrar.
+    const conhecido = RECADO_DO_BANCO[motivo];
+    throw new Error(
+      conhecido ?? `Não foi possível concluir (${motivo}). Tente de novo.`,
+    );
   }
   return resposta;
 }
@@ -188,25 +202,6 @@ export function useDepartmentWhatsAppConnectionName(instanceId: string | null) {
   });
 }
 
-/**
- * As RPCs de departamento respondem `{ok:false, error}` com HTTP 200 (envelope), e não
- * erro de transporte. Quem chama precisa olhar o envelope, senão a falha passa como sucesso.
- */
-const RECADO_DO_BANCO: Record<string, string> = {
-  not_authenticated: 'Sessão expirada. Entre de novo.',
-  not_authorized: 'Só admin ou supervisor pode mexer no time do departamento.',
-  department_not_found: 'Departamento não encontrado.',
-  profile_not_found: 'Pessoa não encontrada.',
-  cannot_remove_self: 'Você não pode tirar a si mesmo do departamento.',
-  member_not_in_department: 'Essa pessoa não está neste departamento.',
-  invite_not_found: 'Esse convite já não existe.',
-};
-
-export function mensagemDoDepartamento(codigo: string | null | undefined): string {
-  if (codigo && RECADO_DO_BANCO[codigo]) return RECADO_DO_BANCO[codigo];
-  return 'Não foi possível concluir. Tente de novo.';
-}
-
 /** Chama a RPC e transforma `{ok:false, error}` em erro de verdade. */
 async function chamarRpcDeDepartamento(fn: string, args: Record<string, unknown>) {
   const { data, error } = await (supabase.rpc as unknown as (
@@ -215,13 +210,18 @@ async function chamarRpcDeDepartamento(fn: string, args: Record<string, unknown>
   ) => Promise<{ data: unknown; error: { message: string } | null }>)(fn, args);
   if (error) throw new Error(error.message);
   const resultado = (data ?? null) as { ok?: boolean; error?: string } | null;
-  if (!resultado?.ok) throw new Error(resultado?.error ?? `${fn}_failed`);
+  if (!resultado?.ok) {
+    const motivo = resultado?.error ?? `${fn}_failed`;
+    const conhecido = RECADO_DO_BANCO[motivo];
+    throw new Error(conhecido ?? `Não foi possível concluir (${motivo}). Tente de novo.`);
+  }
   return resultado;
 }
 
+/** O erro ja sai traduzido de `chamarRpcDeDepartamento`; so o que nao for Error cai no generico. */
 function avisarFalha(erro: unknown) {
-  const codigo = erro instanceof Error ? erro.message : null;
-  toast({ title: mensagemDoDepartamento(codigo), variant: 'destructive' });
+  const recado = erro instanceof Error && erro.message ? erro.message : null;
+  toast({ title: recado ?? mensagemDoDepartamento(null), variant: 'destructive' });
 }
 
 export function useCreateDepartmentInvite(departmentId: string) {

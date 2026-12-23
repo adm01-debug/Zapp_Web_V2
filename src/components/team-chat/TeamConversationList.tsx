@@ -58,6 +58,10 @@ export function TeamConversationList({
   const [search, setSearch] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
   const [managingDept, setManagingDept] = useState<ActiveDepartment | null>(null);
+  const podeGerenciar = (departmentId: string) =>
+    typeof canManageDepartments === 'function'
+      ? canManageDepartments(departmentId)
+      : canManageDepartments === true;
   // TC-79: `team_message_mentions` existia no banco sem nenhuma tela que a lesse.
   const [mencoesAbertas, setMencoesAbertas] = useState(false);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
