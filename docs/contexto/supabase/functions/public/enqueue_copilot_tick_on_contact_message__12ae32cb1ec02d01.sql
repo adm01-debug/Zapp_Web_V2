@@ -36,6 +36,14 @@ BEGIN
       RETURN NEW;
     END IF;
 
+    -- Opt-out do vendedor (CV-116): desligado = nenhuma sessao e nenhum tick de IA.
+    IF EXISTS (
+      SELECT 1 FROM public.copilot_seller_settings s
+       WHERE s.seller_id = v_user_id AND s.opted_in = false
+    ) THEN
+      RETURN NEW;
+    END IF;
+
     INSERT INTO public.copilot_sessions (conversation_id, contact_id, profile_id, last_contact_message_at)
     VALUES (NEW.contact_id, NEW.contact_id, v_user_id, NEW.created_at)
     ON CONFLICT (conversation_id) DO UPDATE
