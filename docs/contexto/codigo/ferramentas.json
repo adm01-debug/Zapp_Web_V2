@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5041)",
-   "Markdown (4035)",
-   "SQL (3205)",
+   "TypeScript (5047)",
+   "Markdown (4038)",
+   "SQL (3207)",
    "JSON (1942)",
    "JavaScript (543)",
    "Shell (273)",
@@ -1519,7 +1519,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/pendencias",
-   "arquivos_md": 1104
+   "arquivos_md": 1107
   },
   {
    "pasta": "docs/_arquivo",
@@ -3041,7 +3041,7 @@
    },
    {
     "papel": "status",
-    "ocorrencias": 145
+    "ocorrencias": 147
    },
    {
     "papel": "admin",
