@@ -304,7 +304,7 @@ Por tipo: Correção 88 · Ajuste 32 · Padronização 30.
 - **Aceite:** rg -n '"flex items-center gap-2 px-4 pt-2 overflow-x-auto scrollbar-none"' src/components/inbox/chat/QuickActionChips.tsx → 0 (hoje 1). Em 1366×768 cada botão mostra 36 px de altura, com qualquer quantidade de sugestões abertas.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E019 — Dar largura útil ao campo de mensagem do Chat no celular
 
