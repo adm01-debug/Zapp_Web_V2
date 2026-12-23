@@ -224,7 +224,7 @@ export async function fetchTalkXSuppressionList({
 }: FetchTalkXSuppressionListOptions = {}): Promise<TalkXSuppressionListPage> {
   // A RPC não está em `types.ts` ainda (migration de outra trilha): o cast mantém
   // o payload do contrato em um só lugar, sem `any` espalhado.
-  const rpc = supabase.rpc.bind(supabase) as unknown as TalkXSuppressionStatsRpc;
+  const rpc = (supabase as unknown as { rpc: TalkXSuppressionStatsRpc }).rpc.bind(supabase);
   const { data, error } = await rpc('talkx_suppression_list', {
     p_busca: busca,
     p_origens: origens,
@@ -280,7 +280,7 @@ export async function fetchTalkXSuppressionActivity({
   // duas consultas para resolver o rótulo do contato) fica como rede de
   // segurança enquanto a migration não estiver em produção.
   {
-    const rpc = supabase.rpc.bind(supabase) as unknown as TalkXSuppressionStatsRpc;
+    const rpc = (supabase as unknown as { rpc: TalkXSuppressionStatsRpc }).rpc.bind(supabase);
     const { data, error } = await rpc('talkx_suppression_activity', {
       p_limite: limit,
       p_offset: page * limit,
@@ -417,7 +417,7 @@ export function useTalkXSuppressionStats(days = 30) {
   return useQuery({
     queryKey: ['talkx-suppression-stats', days],
     queryFn: async () => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as TalkXSuppressionStatsRpc;
+      const rpc = (supabase as unknown as { rpc: TalkXSuppressionStatsRpc }).rpc.bind(supabase);
       const { data, error } = await rpc('talkx_suppression_stats', { p_days: days });
       if (error) throw new Error(error.message);
       return (data ?? null) as TalkXSuppressionStats | null;
