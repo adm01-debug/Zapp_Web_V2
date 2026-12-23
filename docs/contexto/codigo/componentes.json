@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 994,
+ "total": 996,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -4694,10 +4694,26 @@
     "DiagnosticsView"
    ],
    "export_default": null,
-   "linhas": 347,
+   "linhas": 349,
    "dominio": "components/diagnostics",
    "hooks_locais": [
     "useDiagnosticsData"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/diagnostics/ReconnectionLogPanel.tsx",
+   "exports": [
+    "ReconnectionLogPanel"
+   ],
+   "export_default": null,
+   "linhas": 146,
+   "dominio": "components/diagnostics",
+   "hooks_locais": [
+    "useReconnectionLogs"
    ],
    "tabelas": [],
    "edges": [],
@@ -14490,7 +14506,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 257,
+   "usado_por": 259,
    "orfao": false
   },
   {
@@ -14527,7 +14543,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 464,
+   "usado_por": 466,
    "orfao": false
   },
   {
@@ -14562,7 +14578,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 231,
+   "usado_por": 233,
    "orfao": false
   },
   {
@@ -14702,7 +14718,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 103,
+   "usado_por": 104,
    "orfao": false
   },
   {
@@ -15007,7 +15023,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 120,
+   "usado_por": 121,
    "orfao": false
   },
   {
@@ -15336,7 +15352,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 124,
+   "usado_por": 125,
    "orfao": false
   },
   {
@@ -15514,7 +15530,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 62,
+   "usado_por": 63,
    "orfao": false
   },
   {
@@ -15535,7 +15551,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 22,
+   "usado_por": 24,
    "orfao": false
   },
   {
@@ -16078,6 +16094,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx",
+   "exports": [
+    "ExternalChannelRoutingPanel"
+   ],
+   "export_default": null,
+   "linhas": 306,
+   "dominio": "pages/admin-telemetria",
+   "hooks_locais": [
+    "useConnectionOptions",
+    "useExternalChannelRouting"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx",
    "exports": [
     "ExternalEcosystemPanel"
@@ -16178,7 +16211,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -16302,7 +16335,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 247,
+   "linhas": 249,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
