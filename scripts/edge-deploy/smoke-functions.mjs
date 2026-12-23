@@ -26,7 +26,7 @@ const INTERNAL_AUTH_FUNCTIONS = new Set([
   // segredo a edge responde 401 (fail-closed), entao o anonimo tem de dar 401.
   'zapp-notify',
 ]);
-const DISABLED_FUNCTIONS = new Map([['public-api', 410], ['sync-call-records', 410]]);
+const DISABLED_FUNCTIONS = new Map([['public-api', 410]]);
 
 /**
  * Edges servidor-a-servidor do kit vendorizado `promo-tarefas`
