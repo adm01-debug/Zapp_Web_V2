@@ -54,6 +54,18 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | 10 | `config` | `jsonb` | não | `'{}'::jsonb` |  |  |
 | 11 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 12 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 13 | `occurrence_key` | `text` | sim |  |  | DASH-084: ocorrência em curso (ex.: 2026-W48). Reivindicada antes do envio. |
+| 14 | `last_occurrence_key` | `text` | sim |  |  | DASH-084: última ocorrência concluída. Reivindicar de novo devolve claimed = false. |
+| 15 | `claimed_at` | `timestamp with time zone` | sim |  |  |  |
+| 16 | `claimed_until` | `timestamp with time zone` | sim |  |  | DASH-084: fim do lease da execução em curso. Vencido, a ocorrência volta a ser elegível. |
+| 17 | `consecutive_failures` | `integer` | não | `0` |  | DASH-084: quantas tentativas seguidas falharam; > 0 bloqueia a eleicao pelo cron ate o backoff vencer. |
+| 18 | `last_attempt_at` | `timestamp with time zone` | sim |  |  |  |
+| 19 | `last_attempt_status` | `text` | sim |  |  |  |
+| 20 | `last_attempt_error` | `text` | sim |  |  |  |
+| 21 | `last_delivery_status` | `text` | sim |  |  | DASH-085: desfecho do ultimo envio (sent/partial/failed/forbidden). NULL = nunca tentado. |
+| 22 | `last_delivery_at` | `timestamp with time zone` | sim |  |  | DASH-085: quando o desfecho acima foi gravado. |
+| 23 | `last_delivery_error` | `text` | sim |  |  | DASH-085: motivo legivel da falha, sem endereco de destinatario. |
+| 24 | `owner_user_id` | `uuid` | sim |  |  | DASH-086: usuário (auth.users.id) dono da config; a Edge usa o escopo dele nas RPCs do Dashboard. Derivado de created_by por trigger. |
 
 
 ## Constraints
@@ -61,7 +73,17 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | scheduled_report_configs_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| scheduled_report_configs_frequency_check | CHECK | `CHECK (frequency = ANY (ARRAY['daily'::text, 'weekly'::text, 'biweekly'::text, 'monthly'::text, 'custom'::text]))` |  |  | sim |
+| scheduled_report_configs_last_delivery_status_check | CHECK | `CHECK (last_delivery_status IS NULL OR (last_delivery_status = ANY (ARRAY['sent'::text, 'partial'::text, 'failed'::text, 'forbidden'::text])))` |  |  | sim |
 | scheduled_report_configs_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| scheduled_report_configs_report_type_check | CHECK | `CHECK (report_type = ANY (ARRAY['performance'::text, 'satisfaction'::text, 'sla'::text, 'conversations'::text, 'agents'::text, 'full'::text, 'dashboard'::text]))` |  |  | sim |
+
+
+## Referenciada por (FKs de outras tabelas)
+
+| tabela | constraint | colunas | on delete |
+|---|---|---|---|
+| public.scheduled_report_attempts | scheduled_report_attempts_config_id_fkey | config_id | CASCADE |
 
 
 ## Índices
@@ -69,6 +91,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_scheduled_report_configs_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_scheduled_report_configs_created_by ON public.scheduled_report_configs USING btree (created_by)` |
+| idx_scheduled_report_configs_next_send | btree | next_send_at | não | sim | `is_active` | `CREATE INDEX idx_scheduled_report_configs_next_send ON public.scheduled_report_configs USING btree (next_send_at) WHERE is_active` |
 | scheduled_report_configs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX scheduled_report_configs_pkey ON public.scheduled_report_configs USING btree (id)` |
 
 
@@ -119,6 +142,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_scheduled_report_configs_owner | BEFORE | INSERT OR UPDATE | ROW | enabled | public.scheduled_report_configs_set_owner |
 | trg_set_scheduled_report_config_owner | BEFORE | INSERT | ROW | enabled | public.set_scheduled_report_config_owner |
 | update_scheduled_report_configs_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

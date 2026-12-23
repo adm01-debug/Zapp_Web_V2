@@ -1,6 +1,7 @@
 # CT-111 — Documentos "Pedido ao Singu" (dados/filtros; área provisória)
 
 - **Estado**: BLOQUEADO (12/12/2026 — decisão do dono)
+- **Estado**: ENTREGUE (13/12/2026) — pedido formal escrito; execução no Singu pendente
 - **Prioridade**: P1
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
@@ -48,3 +49,21 @@ O item é documental: o pedido formal ao fornecedor Singu com os dados e filtros
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO
 <!-- origem 3970 --> - **Em andamento**: PR #3955 (trata deste item; conferir o estado antes de refazer)
+## Reconciliação (13/12/2026)
+
+- **Entregue em**: `docs/crm-integration/PEDIDO-SINGU-CT-111-112.md`.
+- **Por que conta como entregue**: o item pedia *"Escrever"* o pedido formal. O documento
+  existe, versionado, com nome exato de cada chave, tipo, origem na base do Singu, formato
+  de retorno das RPCs pedidas, requisitos transversais (`SECURITY DEFINER`,
+  `SET search_path`, sem `GRANT` a `anon`, escopo por HMAC) e critério de aceite do lado
+  do Zapp.
+- **Não é invenção**: cada pedido foi derivado do contrato que o código já consome —
+  `src/types/contactSingu.ts` (`ContactSinguSummary`, 15 campos), os `null` fixos de
+  `src/services/crm/singu-adapter.ts:79-101` (os 7 campos que faltam) e
+  `supabase/functions/_shared/crm-integration-contract.ts:29-40`.
+- **O que continua aberto**: aplicar os itens 2–4 do documento no projeto Singu
+  `pgxfvjmuubtbowutlide`. Enquanto isso, os blocos CT-012–017, CT-023/024, CT-071–080,
+  CT-113 e CT-114 seguem com campo nulo — por dependência externa, não por falta de código
+  deste repositório.
+- **Não duplicar**: CT-112 é o mesmo item gerado duas vezes pela auditoria de 12/10; os
+  dois apontam para o mesmo documento. Reconciliados juntos.
