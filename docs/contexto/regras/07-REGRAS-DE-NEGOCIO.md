@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `65b6914c45` · branch `main` · 2026-12-23 00:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e568a975cd` · branch `main` · 2026-12-23 01:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4145,7 +4145,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `TALKX_SCHEDULE_DEFAULT_TZ` | `'America/Sao_Paulo'` | `src/components/talkx/tracking/talkxScheduleTab.ts` |
 | `SEGMENT_PREVIEW_SIZE` | `4` | `src/components/talkx/tracking/talkxSegmentProgress.ts` |
 | `MANUAL_SEGMENT_LABEL` | `'Seleção manual'` | `src/components/talkx/tracking/talkxSegmentProgress.ts` |
-| … +889 linhas — lista completa em `context.json` | | |
+| … +888 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4377,7 +4377,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `const CACHE_TTL_MS = 1000 * 60 * 60 * 6; // 6h for hits` | `supabase/functions/fetch-link-preview/index.ts` |
 | `const WINDOW_MS = 24 * 60 * 60 * 1000;` | `supabase/functions/metrics/index.ts` |
 | `export const RECOVERY_COOLDOWN_MS = 10 * 60 * 1000;` | `supabase/functions/recover-message-media/index.ts` |
-| `const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/sync-call-records/index.ts` |
 | `const CACHE_TTL_MS = 24 * 60 * 60 * 1000;` | `supabase/functions/talkx-ai/index.ts` |
 | `const CONVERT_WINDOW_MS = 5 * 60 * 1000; // x-talkx-timestamp tolera ±5 min` | `supabase/functions/talkx-link/index.ts` |
 | `const windowStart = new Date(Date.now() - 10 * 60 * 1000).toISOString();` | `supabase/functions/talkx-send/index.ts` |
@@ -4451,7 +4450,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `WHERE log.created_at < v_now - interval '30 days'` | `supabase/migrations/20261006205053_talkx_expurgo_escopo_ai_jobs.sql` |
 | `-- CREATE OR REPLACE FUNCTION public.talkx_connection_send_budget(p_connection_id uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = …` | `supabase/migrations/20261006211601_mx04_cota_conexao_itens_e_legado.sql` |
 | `v_minute_start := statement_timestamp() - interval '1 minute';` | `supabase/migrations/20261006211601_mx04_cota_conexao_itens_e_legado.sql` |
-| … +165 linhas — lista completa em `context.json` | |
+| `v_next_day_at := v_day_start + interval '1 day';` | `supabase/migrations/20261006211601_mx04_cota_conexao_itens_e_legado.sql` |
+| … +164 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4991,7 +4991,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25643 testes em 2745 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25630 testes em 2744 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5295,7 +5295,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/talkx/__tests__/talkxServerInsights.test.ts` | 17 | mapServerInsights · período sem regra nenhuma vira lista vazia, sem inventar ganho · lê as regras com prioridade, amostra e parâmetros · resposta estranha não derruba a tela: prioridade desconhecida cai em baixa e item sem id sai … |
 | `src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx` | 17 | ServiceStatusSheet — X048 · fechado não renderiza nada · aberto lista os três serviços · WhatsApp conectado aparece como Operacional … |
 | `src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx` | 17 | TeamChatHeader — fixar/arquivar · sem callback não há item (nem placeholder desabilitado) · itens habilitados disparam o callback e o rótulo segue o estado · TeamChatHeader — renomear, sair, transferir … |
-| … +2445 linhas — lista completa em `context.json` | | |
+| … +2444 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5830,4 +5830,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | payload acima do limite anunciado saía sem resistência. A recusa (com aviso, sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | R2-INB-016 (item 312): o limite mede o payload REAL deste envio — o mesmo número do | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | R2-INB-016: os dois valores são os que o limite mediu no topo do comando. | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| … +2067 linhas — lista completa em `context.json` | |
+| … +2061 linhas — lista completa em `context.json` | |

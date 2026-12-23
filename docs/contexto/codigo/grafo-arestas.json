@@ -13139,10 +13139,6 @@
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validation.ts"
   ],
-  "supabase/functions/sync-call-records/index.ts": [
-   "supabase/functions/_shared/cron-secret-auth.ts",
-   "supabase/functions/_shared/validation.ts"
-  ],
   "supabase/functions/talkx-ai/index.ts": [
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/validation.ts"

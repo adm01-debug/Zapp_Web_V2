@@ -24,7 +24,7 @@
   "testes": [
    "co-localizado (__tests__) (2373)",
    "outro (268)",
-   "co-localizado (*.test) (234)"
+   "co-localizado (*.test) (233)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -46,7 +46,7 @@
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
- "barrels_index": 80,
+ "barrels_index": 79,
  "extensao_componentes": [
   ".tsx (996)"
  ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edge): tira sync-call-records de novo e destrava a publicação (#4477)",
    "fix(webhook): grava resposta dada fora do Zapp em conversa @lid (#4476)",
    "docs(estado): registro reconhece o motor do Talk X como chamador das edges de cron (#4469)",
    "chore(resgate): completa o handler de sync-call-records e traz os docs de auditoria perdidos (#4474)",
-   "fix(sec05): credencial SIP compartilhada deixa de sair sem rastro (#4465)",
-   "fix(ia-084): busca na base de conhecimento com termos unidos por OR (#4457)"
+   "fix(sec05): credencial SIP compartilhada deixa de sair sem rastro (#4465)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "65b6914c45df47717e5ed75e5d706d94d1d939de",
+  "commit": "e568a975cdf451bf5830a2d5df203dcab1247d9f",
   "branch": "main",
-  "data_commit": "2026-12-23T00:26:45Z",
+  "data_commit": "2026-12-23T01:17:07Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e568a975",
+    "data": "2026-12-23",
+    "assunto": "fix(edge): tira sync-call-records de novo e destrava a publicação (#4477)"
+   },
    {
     "sha": "65b6914c",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "bf85a591",
     "data": "2026-12-21",
     "assunto": "docs(pendencias): tarefas-api não tem consumidor e deixa o deploy de edges vermelho há 10 runs (#4309)"
-   },
-   {
-    "sha": "e611ad0d",
-    "data": "2026-12-21",
-    "assunto": "perf(ai-jobs): indexar o reaper de lease, que hoje varre a tabela inteira a cada chamada (#4308)"
    }
   ],
-  "arquivos_mudados_7d": 626,
+  "arquivos_mudados_7d": 538,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -274,10 +274,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/multiplix/MultiplixView.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 5
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct086.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct087.md",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15584,
-  "arquivos_codigo": 5712,
-  "linhas_codigo": 1051117,
+  "arquivos_total": 15582,
+  "arquivos_codigo": 5710,
+  "linhas_codigo": 1050699,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -324,11 +324,11 @@
   "modulos": 153,
   "componentes": 996,
   "hooks": 619,
-  "edge_functions": 102,
+  "edge_functions": 101,
   "tabelas": 278,
   "migrations": 1300,
   "cron_jobs": 56,
-  "testes": 3150,
+  "testes": 3149,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4043
@@ -843,8 +843,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 512,
-   "linhas": 153325
+   "arquivos": 510,
+   "linhas": 152907
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1332,7 +1332,6 @@
    "recover-message-media",
    "send-email",
    "send-rate-limit-alert",
-   "sync-call-records",
    "talkx-ai",
    "talkx-data-jobs",
    "talkx-scheduler",

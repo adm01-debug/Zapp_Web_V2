@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3150,
+ "total": 3149,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2842
+  "unit": 2841
  },
  "onde_ficam": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 234
+   "arquivos": 233
   },
   {
    "padrao": "tests/",
@@ -27512,15 +27512,6 @@
    "casos": 3
   },
   {
-   "arquivo": "supabase/functions/sync-call-records/index.test.ts",
-   "tipo": "unit",
-   "linhas": 154,
-   "testa": [
-    "supabase/functions/sync-call-records/index.ts"
-   ],
-   "casos": 13
-  },
-  {
    "arquivo": "supabase/functions/talkx-ai/index.test.ts",
    "tipo": "unit",
    "linhas": 570,
@@ -30629,7 +30620,6 @@
   "supabase/functions/send-scheduled-report/index.ts": 1,
   "supabase/functions/sentiment-alert/index.ts": 1,
   "supabase/functions/status/index.ts": 1,
-  "supabase/functions/sync-call-records/index.ts": 1,
   "supabase/functions/talkx-ai/index.ts": 1,
   "supabase/functions/talkx-data-jobs/index.ts": 1,
   "supabase/functions/talkx-link/index.ts": 1,

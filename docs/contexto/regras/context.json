@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "65b6914c45df47717e5ed75e5d706d94d1d939de",
+  "sha": "e568a975cdf451bf5830a2d5df203dcab1247d9f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-23 00:30 UTC",
-  "files_total": 15448,
-  "code_files": 8896,
-  "code_lines": 1360248
+  "generated_at": "2026-12-23 01:49 UTC",
+  "files_total": 15446,
+  "code_files": 8894,
+  "code_lines": 1359830
  },
  "version": "1.3.2",
- "facts_hash": "ec88f6d3b12ba659",
+ "facts_hash": "5b12115a5093070f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -370,7 +370,7 @@
   "languages": {
    ".sql": 3211,
    ".tsx": 2738,
-   ".ts": 2305,
+   ".ts": 2303,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -88577,29 +88577,6 @@
     "idempotency": false
    },
    {
-    "name": "sync-call-records",
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "methods": [
-     "POST?"
-    ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [
-     "calls",
-     "profiles"
-    ],
-    "env": [
-     "BITRIX_INTEGRACAO_DESATIVADA",
-     "BITRIX_WEBHOOK_URL"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "",
-    "errors": [],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": false
-   },
-   {
     "name": "talkx-ai",
     "file": "supabase/functions/talkx-ai/index.ts",
     "methods": [
@@ -95098,8 +95075,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 512,
-   "lines": 153325,
+   "files": 510,
+   "lines": 152907,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -95957,11 +95934,7 @@
      "src/hooks/chat/useConversationHistoryTimeline.ts",
      "src/hooks/communication/useCalls.ts",
      "src/hooks/communication/useIncomingCallListener.ts",
-     "supabase/functions/get-call-recording/index.ts",
-     "supabase/functions/sync-call-records/index.ts"
-    ],
-    "update": [
-     "supabase/functions/sync-call-records/index.ts"
+     "supabase/functions/get-call-recording/index.ts"
     ]
    },
    "carriers": {
@@ -98574,7 +98547,6 @@
     "duration_seconds",
     "ended_at",
     "id",
-    "peer_number",
     "recording_status",
     "recording_url",
     "started_at",
@@ -99825,12 +99797,6 @@
    ],
    "BASELINE_SO": [
     "scripts/qa/contatos-redesign-baseline.cjs"
-   ],
-   "BITRIX_INTEGRACAO_DESATIVADA": [
-    "supabase/functions/sync-call-records/index.ts"
-   ],
-   "BITRIX_WEBHOOK_URL": [
-    "supabase/functions/sync-call-records/index.ts"
    ],
    "CAPTURA_DIR": [
     "e2e/tarefas-linha-de-base.spec.ts"
@@ -125844,30 +125810,6 @@
     "text": "regra; o relatório agendado passa a usá-la também."
    },
    {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "text": "- **Identidade com DDD**, nao apenas os ultimos 9 digitos: um numero de outro DDD nao"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "text": "nacional plausivel (10 ou 11 digitos). Mantem o **DDD** — casar apenas pelos ultimos digitos"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "text": "nao pode subir um servidor na porta 8000.)"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "text": "M-E30: limite por IP antes de comparar o Bearer (o N8N chama a cada 5 min)."
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "text": "e por isso nao pode ficar guardada numa ferramenta de terceiro. A service_role"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "text": "S08-005: o N8N chama isto a cada 5 min; sem prazo um Bitrix lento"
-   },
-   {
     "file": "supabase/functions/talkx-ai/index.ts",
     "text": "1. RECUSA ANTES DA REDE: flag desligada, teto do mês atingido ou limite"
    },
@@ -142749,11 +142691,6 @@
     "file": "supabase/functions/send-scheduled-report/index.ts",
     "name": "REPORT_HOUR",
     "value": "8"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "name": "JANELA_SEGUNDOS",
-    "value": "90"
    },
    {
     "file": "supabase/functions/talkx-ai/index.ts",
@@ -162829,10 +162766,6 @@
    {
     "file": "supabase/functions/recover-message-media/index.ts",
     "line": "export const RECOVERY_COOLDOWN_MS = 10 * 60 * 1000;"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.ts",
-    "line": "const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();"
    },
    {
     "file": "supabase/functions/talkx-ai/index.ts",
@@ -261007,58 +260940,6 @@
     "name": "status: via withRequestId, gera o id quando o cliente não manda"
    },
    {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "T72: a janela e ±90 s em torno do inicio registrado"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "T72: casa pelos ultimos 9 digitos (com ou sem DDI)"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "T72: sem correspondente devolve null - ignorar, nunca criar"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "T72: numero vazio nao casa com todo mundo"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "TEL-RECONCILIATION-001: numero de outro DDD nao recebe vinculo arbitrario"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "TEL-RECONCILIATION-001: ambiguidade real (duas linhas p/ o mesmo numero) e ignorada"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "T72: sem audio, recording_status fica "
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "TEL-RECONCILIATION-001: CALL_FAILED_CODE cru vira end_reason canonico"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "TEL-RECONCILIATION-001: registro sem campo nao apaga o existente com null"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "T72: talk_seconds so entra positivo (duracao ausente ou zero nao sobrescreve)"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "T72: a atualizacao nunca carrega id nem colunas de criacao"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "Bitrix desativado: OPTIONS segue respondendo o preflight CORS"
-   },
-   {
-    "file": "supabase/functions/sync-call-records/index.test.ts",
-    "name": "Bitrix desativado: POST e GET respondem 410 sem autenticar nem chamar fetch"
-   },
-   {
     "file": "supabase/functions/talkx-ai/index.test.ts",
     "name": "X076: flag ai_insights desligada recusa com 403 ai_disabled e não paga o proxy"
    },
@@ -304579,7 +304460,6 @@
    "supabase/functions/send-rate-limit-alert/index.ts",
    "supabase/functions/send-scheduled-report/index.ts",
    "supabase/functions/sentiment-alert/index.ts",
-   "supabase/functions/sync-call-records/index.ts",
    "supabase/functions/talkx-ai/index.ts",
    "supabase/functions/talkx-data-jobs/index.ts",
    "supabase/functions/talkx-link/index.ts",
@@ -476614,85 +476494,6 @@
     }
    ]
   },
-  "supabase/functions/sync-call-records/index.test.ts": {
-   "path": "supabase/functions/sync-call-records/index.test.ts",
-   "lines": 154,
-   "is_test": true,
-   "params": [
-    {
-     "name": "ORIGIN",
-     "value": "\"https://zapp-web-v2.vercel.app\""
-    }
-   ],
-   "doc": "T72 — reconciliacao com o Bitrix24 (voximplant.statistic.get). O que estes testes travam, que e o que a etapa exige: 1. **Nunca cria chamada.** Sem correspondente na janela, a resposta e `null` (ignorar); nao existe caminho que produza uma insercao. 2. **A janela e ±90 s de verdade** - um deslocamen …",
-   "tests": [
-    "T72: a janela e ±90 s em torno do inicio registrado",
-    "T72: casa pelos ultimos 9 digitos (com ou sem DDI)",
-    "T72: sem correspondente devolve null - ignorar, nunca criar",
-    "T72: numero vazio nao casa com todo mundo",
-    "TEL-RECONCILIATION-001: numero de outro DDD nao recebe vinculo arbitrario",
-    "TEL-RECONCILIATION-001: ambiguidade real (duas linhas p/ o mesmo numero) e ignorada",
-    "T72: sem audio, recording_status fica ",
-    "TEL-RECONCILIATION-001: CALL_FAILED_CODE cru vira end_reason canonico",
-    "TEL-RECONCILIATION-001: registro sem campo nao apaga o existente com null",
-    "T72: talk_seconds so entra positivo (duracao ausente ou zero nao sobrescreve)",
-    "T72: a atualizacao nunca carrega id nem colunas de criacao",
-    "Bitrix desativado: OPTIONS segue respondendo o preflight CORS",
-    "Bitrix desativado: POST e GET respondem 410 sem autenticar nem chamar fetch"
-   ]
-  },
-  "supabase/functions/sync-call-records/index.ts": {
-   "path": "supabase/functions/sync-call-records/index.ts",
-   "lines": 264,
-   "exports": [
-    "function janelaDoCasamento",
-    "function identidadeDoNumero",
-    "function mesmoNumero",
-    "function escolherCandidata",
-    "function endReasonDoCodigo",
-    "function dadosDaReconciliacao",
-    "function handleSyncCallRecords"
-   ],
-   "tables": [
-    {
-     "table": "calls",
-     "op": "select"
-    },
-    {
-     "table": "calls",
-     "op": "update"
-    }
-   ],
-   "table_cols": {
-    "calls": [
-     "id",
-     "peer_number",
-     "started_at"
-    ]
-   },
-   "env": [
-    "BITRIX_INTEGRACAO_DESATIVADA",
-    "BITRIX_WEBHOOK_URL"
-   ],
-   "params": [
-    {
-     "name": "JANELA_SEGUNDOS",
-     "value": "90"
-    }
-   ],
-   "rule_comments": [
-    "- **Identidade com DDD**, nao apenas os ultimos 9 digitos: um numero de outro DDD nao",
-    "nacional plausivel (10 ou 11 digitos). Mantem o **DDD** — casar apenas pelos ultimos digitos",
-    "nao pode subir um servidor na porta 8000.)",
-    "M-E30: limite por IP antes de comparar o Bearer (o N8N chama a cada 5 min).",
-    "e por isso nao pode ficar guardada numa ferramenta de terceiro. A service_role",
-    "S08-005: o N8N chama isto a cada 5 min; sem prazo um Bitrix lento"
-   ],
-   "temporal": [
-    "const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();"
-   ],
-   "uses_service_role": true
-  },
   "supabase/functions/talkx-ai/index.test.ts": {
    "path": "supabase/functions/talkx-ai/index.test.ts",
    "lines": 570,
@@ -490152,10 +489953,22 @@
   }
  },
  "git": {
-  "sha": "65b6914c45df47717e5ed75e5d706d94d1d939de",
+  "sha": "e568a975cdf451bf5830a2d5df203dcab1247d9f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "e568a975",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(edge): tira sync-call-records de novo e destrava a publicação (#4477)",
+    "files": [
+     "ESTADO.md",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/sync-call-records/index.test.ts",
+     "supabase/functions/sync-call-records/index.ts"
+    ]
+   },
    {
     "sha": "65b6914c",
     "date": "2026-12-22",
@@ -490543,37 +490356,28 @@
     "files": [
      "docs/pendencias/edges-orfas-sem-tela.md"
     ]
-   },
-   {
-    "sha": "4b689ac8",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs(pendências): mede o FILA-PER em produção e aponta qual das 3 PRs entrega a feature (#4303)",
-    "files": [
-     "docs/pendencias/objetos-de-banco-sem-tela.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    8
+    9
    ],
    [
     "ESTADO.md",
+    4
+   ],
+   [
+    "supabase/functions/sync-call-records/index.test.ts",
+    3
+   ],
+   [
+    "supabase/functions/sync-call-records/index.ts",
     3
    ],
    [
     "docs/pendencias/edges-orfas-sem-tela.md",
     3
-   ],
-   [
-    "supabase/functions/sync-call-records/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/sync-call-records/index.ts",
-    2
    ],
    [
     "supabase/functions/get-sip-password/index.test.ts",
@@ -490593,10 +490397,6 @@
    ],
    [
     "supabase/functions/ai-transcribe-audio/index.ts",
-    2
-   ],
-   [
-    "docs/pendencias/objetos-de-banco-sem-tela.md",
     2
    ],
    [
@@ -490633,6 +490433,10 @@
    ],
    [
     "docs/audits/PRS-FECHADAS-SEM-MERGE-2026-12-18.md",
+    1
+   ],
+   [
+    "docs/contexto/supabase/functions/public/save_talkx_template__d5e6bcee4db868a3.sql",
     1
    ]
   ]
