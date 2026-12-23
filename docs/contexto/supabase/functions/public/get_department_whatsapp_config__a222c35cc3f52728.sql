@@ -12,7 +12,7 @@ BEGIN
   RETURN QUERY
     SELECT d.whatsapp_mode,
            d.whatsapp_instance_id,
-           (NULLIF(d.whatsapp_api_key, '') IS NOT NULL)
+           (d.whatsapp_api_key_vault_id IS NOT NULL)
     FROM public.departments d
     WHERE d.id = p_department_id;
 END;
