@@ -18,8 +18,8 @@ Gutter interno de Lista e Agenda.
 - **Estado reportado pela auditoria** (12/10/2026): DIVERGENTE.
 - **Planejado**: Com tasks em layout:'full', Lista e Agenda recebem o padding por dentro
 - **Existe hoje** (evidência da auditoria): tasks virou layout:'full' (src/services/navigation.service.ts:63); ViewContainer não aplica wrapper (src/components/layout/ViewContainer.tsx:33); a raiz do módulo não tem padding (src/components/tasks/TasksModule.tsx:235); nenhum layout-gutter em TasksListMode/TasksAgendaMode
-- **Falta**: Padding/scroll nas raízes de Lista, Agenda, cabeçalho e KPIs
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Falta**: nada — o gutter é aplicado na raiz do módulo de tarefas
+- **Verificação byte-a-byte**: conferido em 13/12/2026 contra a `main`. O módulo de tarefas mudou de casa desde a auditoria: hoje vive em `src/vendor/promo-tarefas/components/tasks/` (o caminho `src/components/tasks/` do card não existe mais). A raiz aplica `px-4 pt-2 md:px-[var(--layout-gutter)] md:pt-[var(--layout-gutter)]` (TasksModule.tsx:326) e o contêiner rolável dos modos aplica `pb-4 md:pb-[var(--layout-gutter)]` (TasksModule.tsx:407). Prova automatizada: `TasksModule.gutter.test.tsx:50` ("a raiz aplica o gutter lateral e de topo"). Resíduo: conferência visual em navegador (Quadro em 1280/1440 e carrossel em 375px) segue NÃO VERIFICADA.
 
 ## Camadas afetadas
 
