@@ -86,11 +86,5 @@ Deno.test("L-02: resposta dentro de ephemeralMessage também é lida", () => {
 });
 
 Deno.test("L-02: payload desconhecido segue com content vazio e sem flag", () => {
-  assertEquals(parse({ protocolMessage: { type: 0 } }), {
-    content: "",
-    messageType: "text",
-    mediaUrl: null,
-    caption: null,
-    mediaFilename: null,
-  });
+  assertEquals(parse({ protocolMessage: { type: 0 } }), { content: "", messageType: "text", mediaUrl: null });
 });
