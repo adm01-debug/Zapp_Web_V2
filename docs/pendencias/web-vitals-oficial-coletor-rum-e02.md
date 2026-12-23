@@ -47,3 +47,4 @@ Metricas e orcamentos cobertos por testes dedicados: `web-vitals-coleta.test.ts`
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3963 --> - **Estado**: PARCIAL

@@ -20,7 +20,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20260930230000_drop_redundant_messages_external_id_index.sql"
-postgres_image="${DROP_EXTID_INDEX_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${DROP_EXTID_INDEX_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-drop-extid-index-test-$$"
 
 cleanup() {

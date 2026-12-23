@@ -47,3 +47,4 @@ A parte técnica foi entregue: `supabase/migrations/20260929810000_contacts_can_
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO
+<!-- origem 3963 --> - **Estado**: NÃO IMPLEMENTADO

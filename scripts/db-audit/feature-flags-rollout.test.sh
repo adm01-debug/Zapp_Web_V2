@@ -33,7 +33,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261011150527_feature_flags_rollout.sql"
-postgres_image="${FEATURE_FLAGS_ROLLOUT_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${FEATURE_FLAGS_ROLLOUT_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-flags-rollout-test-$$"
 tmp_base="${TMPDIR:-$repo_root/.tmp}"
 tmp_dir="$tmp_base/zapp-v2-flags-rollout-test.$$"
@@ -216,13 +216,13 @@ done
 
 # ── bootstrap: schema minimo + a feature_flags ORIGINAL (20260905060000) + helpers ─
 cat > "$tmp_dir/bootstrap.sql" <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN; END IF; END $zap$;
 
 CREATE TYPE public.app_role AS ENUM ('admin', 'supervisor', 'agent');
 

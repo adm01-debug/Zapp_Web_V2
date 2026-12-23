@@ -28,6 +28,7 @@ import { RowActionsMenu, type RowAction } from '@/components/talkx/talkxShared';
 // do export CSV (CT-20), em vez de montar a URL de novo aqui.
 import { promogiftsProductUrl } from './catalogExport';
 import { toast } from 'sonner';
+import { copiarTexto } from '@/lib/clipboard';
 
 // ── tipos ─────────────────────────────────────────────────────
 export interface CatalogProductCardProps {
@@ -268,10 +269,7 @@ export function CatalogProductCard({
   // vazia e as duas ações ficam desabilitadas (nada morto no menu).
   const promoUrl = promogiftsProductUrl(product.slug);
   const copyToClipboard = (value: string, okMessage: string) => {
-    void navigator.clipboard.writeText(value).then(
-      () => toast.success(okMessage),
-      () => toast.error('Erro ao copiar'),
-    );
+    void copiarTexto(value).then((ok) => (ok ? toast.success(okMessage) : toast.error('Erro ao copiar')));
   };
   const actions: RowAction[] = [
     { label: 'Ver detalhes', icon: Eye, onSelect: openDetails },

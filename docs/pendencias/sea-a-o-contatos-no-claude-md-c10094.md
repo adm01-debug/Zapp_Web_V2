@@ -61,3 +61,4 @@ Aprovação do Joaquim (hook de arquivo protegido)
 <!-- origem 3877 -->   3. **Exclusão só via RPC `delete_contact` / `delete_contacts`** — soft delete (`deleted_at`) + `can_edit_contact` + limpeza das marcas do copiloto na mesma transação (LGPD CV-115, `supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql:205`); front em `src/components/contacts/useContactsCRUD.ts:251`.
 <!-- origem 3877 -->   4. **Fonte única de ícone/cor** — `src/components/contacts/contactTypeConfig.tsx` + `contactTypeOrder.ts`; nunca hex/HSL solto.
 <!-- origem 3877 --> - **Verificação**: conferência no código citado (linhas acima, lidas na `main` `ec45c84682b`); mudança é só documental, sem teste executável no repo para texto de markdown.
+

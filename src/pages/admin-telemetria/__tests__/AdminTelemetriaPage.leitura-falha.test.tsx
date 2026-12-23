@@ -21,7 +21,10 @@ import type { ReactNode } from 'react';
 const { mockFrom } = vi.hoisted(() => ({ mockFrom: vi.fn() }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: (...args: unknown[]) => mockFrom(...args) },
+  supabase: {
+    from: (...args: unknown[]) => mockFrom(...args),
+    rpc: vi.fn().mockResolvedValue({ data: null, error: { message: 'permission denied', code: '42501' } }),
+  },
 }));
 
 import AdminTelemetriaPage from '@/pages/AdminTelemetriaPage';

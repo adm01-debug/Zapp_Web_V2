@@ -22,7 +22,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 base_migration="$repo_root/supabase/migrations/20261003102707_ia055_custo_no_relatorio.sql"
 migration="$repo_root/supabase/migrations/20261006200459_ia_usage_cost_janela_aberta.sql"
-postgres_image="${AI_USAGE_COST_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${AI_USAGE_COST_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-ai-cost-window-test-$$"
 
 cleanup() {
@@ -66,11 +66,12 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 # Papeis e dependencias minimas: a migration e `security invoker` e le
 # `auth.uid()`/`is_admin_or_supervisor` so para declarar o escopo.
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
+ALTER ROLE service_role BYPASSRLS;
 
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
   AS $$ SELECT nullif(coalesce(
        nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub'

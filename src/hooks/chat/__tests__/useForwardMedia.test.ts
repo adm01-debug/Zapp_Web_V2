@@ -272,9 +272,12 @@ describe('R2-DB-022 B2 — encaminhamento copia para o path do contato de destin
     expect(payload.messageType).toBe('audio');
   });
 
-  it('bucket divergente do contrato (público) não é encaminhado: nada de cópia a partir de outro bucket', async () => {
+  // Era `stickers` até a SEC-SAIDAS_DE_INFORMACAO-04 trazer stickers/custom-emojis/
+  // audio-memes para dentro de PRIVATE_MEDIA_BUCKETS. O invariante é o mesmo — bucket
+  // fora do contrato não é encaminhado —, o exemplo é que precisou seguir de fora.
+  it('bucket divergente do contrato não é encaminhado: nada de cópia a partir de outro bucket', async () => {
     const result = await forwardMediaMessages(
-      [item({ id: 'b1', url: locator('stickers', 'contato-A/s1.png') })],
+      [item({ id: 'b1', url: locator('avatars', 'contato-A/s1.png') })],
       [{ id: 'contato-B', type: 'contact' }],
     );
 

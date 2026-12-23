@@ -13,7 +13,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration_bug="$repo_root/supabase/migrations/20261006205100_contact_notes_identity_merge_bypass.sql"
 migration_fix="$repo_root/supabase/migrations/20261114120500_merge_contacts_phone_secundario_unique.sql"
 container_name="zapp-v2-merge-phone-test-$$"
-postgres_image="${MERGE_PHONE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${MERGE_PHONE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 passed=0
 
 cleanup() {
@@ -70,10 +70,10 @@ wait_for_postgres || fail "PostgreSQL descartavel ($postgres_image) nao ficou pr
 # constraints de contacts medidas em produzido (contacts_phone_key UNIQUE NOT
 # DEFERRABLE + contacts_phone_not_empty CHECK).
 psql_sql "
-  CREATE ROLE anon NOLOGIN;
-  CREATE ROLE authenticated NOLOGIN;
-  CREATE ROLE service_role NOLOGIN BYPASSRLS;
-  CREATE SCHEMA auth;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END \$zap\$;
+  CREATE SCHEMA IF NOT EXISTS auth;
   CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql AS \$\$ SELECT 'service_role'::text \$\$;
   CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql AS \$\$ SELECT NULL::uuid \$\$;
   CREATE FUNCTION public.is_admin_or_supervisor(uuid) RETURNS boolean LANGUAGE sql AS \$\$ SELECT true \$\$;

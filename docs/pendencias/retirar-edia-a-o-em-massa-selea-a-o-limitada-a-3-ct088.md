@@ -38,3 +38,6 @@ Nenhuma registrada.
 
 - Decisão do dono
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> - **Falta**: Remover (reverificado 10/12/2026 — confirmado NÃO IMPLEMENTADO: BulkActionsBar.tsx continua com tag/atribuir/tipo/excluir em massa, sem limite de 3, testado por 3 suites dedicadas. O próprio item diz "Contraria decisão 'nada de edição em massa'" — decisão do dono sobre qual comportamento prevalece (remover tudoé manter algumas açõesó limitar a 3é) antes de qualquer diff. Duplicata de CT-089.)

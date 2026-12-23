@@ -28,7 +28,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261007004545_secd_caller_check_13.sql"
 container_name="zapp-v2-secd-caller-test-$$"
-postgres_image="${SECD_CALLER_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${SECD_CALLER_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 passed=0
 
 cleanup() {
@@ -111,10 +111,11 @@ psql_sql 'SELECT 1' >/dev/null || fail "PostgreSQL descartavel ($postgres_image)
 
 # ── Esqueleto minimo: papeis, auth.uid(), enum e as tabelas que as 13 funcoes leem ───────────────────────
 psql_file - <<'SQL' >/dev/null
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
-CREATE SCHEMA auth;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
+ALTER ROLE service_role BYPASSRLS;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $f$
   SELECT NULLIF(current_setting('request.jwt.claims', true)::jsonb ->> 'sub', '')::uuid
 $f$;

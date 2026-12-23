@@ -106,9 +106,17 @@ _remover_container_sem_estado() {
   # The same container can be removed twice (contract `trap` plus its own
   # cleanup). Once a run released the roles for that name, repeating the DROP
   # would hit roles the *next* contract already created -- `DROP ROLE IF EXISTS
-  # anon CASCADE` does not care that `anon` was rebuilt.
+  # anon` does not care that `anon` was rebuilt.
+  # `DROP ROLE` nao aceita `CASCADE` (nao existe na gramatica do PostgreSQL):
+  # `DROP ROLE IF EXISTS "anon" CASCADE;` devolve `syntax error at or near
+  # "CASCADE"` e sai 1, o `2>&1` engole o erro e o `|| continue` pula o
+  # marcador -- ou seja, a liberacao SEMPRE foi um no-op e o role sobrevivia
+  # para o proximo contrato bater em `role "anon" already exists`. A limpeza
+  # com estado (abaixo) sempre usou a forma sem `CASCADE`, que funciona: os
+  # grants que o `CASCADE` tentava alcancar somem junto com o
+  # `DROP DATABASE ... WITH (FORCE)` que a antecede.
   for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
-    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || continue
+    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\";" >/dev/null 2>&1 || continue
     # `$RELEASED` sits OUTSIDE `$STATE`: the owner's cleanup wipes
     # `$STATE/<name>.*`, and a memory kept there would be erased with it.
     # `DOCKER_SHIM_STATE_DIR` is pinned to an empty string instead of inheriting
@@ -165,6 +173,19 @@ case "${1:-}" in
       printf 'docker-shim: diretório de estado indisponível; criação abortada\n' >&2
       exit 1
     fi
+    # E47: os roles de fixture sao do CLUSTER, nao do banco. Quando outro
+    # contrato ja os criou (ou o `SKIP_DOCKER_SHIM=1` de uma rodada anterior os
+    # deixou no catalogo), o `CREATE ROLE anon` do `pre.sql` morre com
+    # `role "anon" already exists` (run 49884748443, job 153729555916, passo
+    # "Provar guard canonico de gamificacao"). Criar aqui, ANTES do snapshot,
+    # faz todo `CREATE ROLE ...` dos contratos virar no-op previsivel e deixa
+    # os roles fora do que o cleanup remove.
+    for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
+      _svc -d postgres -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '$role') THEN CREATE ROLE \"$role\" NOLOGIN; END IF; END \$\$;" >/dev/null 2>&1 || true
+    done
+    # `service_role` do Supabase tem BYPASSRLS; os testes que dependem disso o
+    # reforcam no proprio pre.sql, e ALTER ROLE e idempotente.
+    _svc -d postgres -c "ALTER ROLE service_role NOLOGIN BYPASSRLS;" >/dev/null 2>&1 || true
     if ! roles_before="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
       printf 'docker-shim: falha ao capturar snapshot de roles; criação abortada\n' >&2
       exit 1
@@ -317,6 +338,13 @@ case "${1:-}" in
     shift
     [[ "${1:-}" == "inspect" ]] && exit 0
     exec "$DOCKER_REAL" image "$@"
+    ;;
+
+  info)
+    # `docker info` fala com o daemon de verdade: com o shim ativo nao ha daemon
+    # e os harnesses que decidem o modo por ele (bot-pausa-humano) caiam no ramo
+    # sem docker, procurando binarios locais que o runner nao tem.
+    exit 0
     ;;
 
   *)

@@ -14,7 +14,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 guard_sql="$repo_root/scripts/db-audit/check-secdef-public-execute.sql"
 migration="$repo_root/supabase/migrations/20261004172554_fecha_record_incoming_call_event.sql"
 container_name="zapp-v2-secdef-exec-test-$$"
-postgres_image="${SECDEF_EXEC_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${SECDEF_EXEC_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 passed=0
 
 cleanup() {
@@ -115,10 +115,10 @@ wait_for_postgres || fail "PostgreSQL descartavel ($postgres_image) nao ficou pr
 # Roles e default ACL do Supabase Cloud: postgres concede EXECUTE em public a
 # authenticated e service_role (pg_default_acl por schema) e PUBLIC vem do global.
 psql_sql "
-  CREATE ROLE anon NOLOGIN;
-  CREATE ROLE authenticated NOLOGIN;
-  CREATE ROLE service_role NOLOGIN BYPASSRLS;
-  CREATE ROLE outro_dono NOLOGIN;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'outro_dono') THEN CREATE ROLE outro_dono NOLOGIN; END IF; END \$zap\$;
   GRANT CREATE ON SCHEMA public TO outro_dono;
   CREATE SCHEMA outro;
   ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO authenticated, service_role;

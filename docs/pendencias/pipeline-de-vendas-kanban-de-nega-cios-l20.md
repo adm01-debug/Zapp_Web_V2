@@ -52,3 +52,7 @@ Reabrir um Kanban de negócios separado é decisão de produto nova, não recupe
 <!-- origem 3844 --> - **Estado**: DIVERGENTE
 <!-- origem 3844 --> - **Falta**: atualizar docs (ou reabrir gestão de negócios)
 <!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3963 --> - **Estado**: DIVERGENTE
+<!-- origem 3963 --> - **Falta**: atualizar docs (ou reabrir gestão de negócios)
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 4062 --> - **Existe hoje** (evidência da auditoria): Tela removida; éview=pipeline redireciona para Tarefas (src/hooks/system/useNavigationHistory.ts:115-121, CHANGELOG 07/10); sales_deals/deal_activities só lidos no Contato 360/Histórico (src/components/inbox/tabs/OpenDealsList.tsx); pipeline_stages não existe mais no catálogo

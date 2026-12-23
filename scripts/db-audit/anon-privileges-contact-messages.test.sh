@@ -11,7 +11,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261011003020_revoke_anon_privileges_contact_messages.sql"
-postgres_image="${ANON_PRIVS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${ANON_PRIVS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-anon-privs-test-$$"
 tmp_dir="$(mktemp -d /tmp/zapp-v2-anon-privs.XXXXXX)"
 
@@ -49,9 +49,10 @@ done
 (( ready_checks >= 3 )) || fail 'PostgreSQL descartavel nao estabilizou'
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
+ALTER ROLE service_role BYPASSRLS;
 
 -- As 17 tabelas do achado SEC-RLS_CONTATOS_MENSAGENS-05 (colunas minimas: a ACL
 -- nao depende do formato da tabela).

@@ -4,16 +4,16 @@ Ler quando for confirmar um deploy, mexer em env vars do Vercel, domínio ou dep
 
 | O que | Valor |
 |---|---|
-| Projeto | `zapp_web_v2` — ID `prj_J4wb8egzz8iL1CJnSOXJDtqnbvRp` (confirmado com `vercel project inspect zapp_web_v2`) |
-| Team | `tipromos-projects` (`team_RYtxTa2SnebW6ylLtaurvM2K`, plano Hobby) — `zapp_web_v2` ficou preso aqui em 09/12 (transferência pendente na Vercel); `zapp_web_v3` e o legado `zapp-web` já estão em `promo-brindes-2027` |
-| Alias de projeto V2 | `https://zapp-web-v2.vercel.app` (é o `FALLBACK_ORIGIN` em `supabase/functions/_shared/cors-origins.ts`) |
+| Projeto | `zapp-web-v2` — ID `prj_0YVZzeIOHS1uqWanwzDZ7lpzE1fb` (confirmado via `mcp__Vercel__get_project` em 13/12) |
+| Team | `promo-brindes-2027` (`team_MhzzrRgj5WOTw9VgJ1lmV9HD`) — a transferência do projeto saiu de `tipromos-projects` em 13/12; o projeto antigo `prj_J4wb8egzz8iL1CJnSOXJDtqnbvRp` não é mais o alvo |
+| Alias de projeto V2 | `https://zapp-web-v2-rosy.vercel.app` (único domínio do projeto novo; é o alvo do `front-release-targets.yml`). `https://zapp-web-v2.vercel.app` ficou no projeto antigo e segue como `FALLBACK_ORIGIN`/origem permitida em `supabase/functions/_shared/cors-origins.ts` |
 | Domínio principal | `https://zappweb.app.br` serve a **V3**, não este projeto (`/version.json` lá expõe contrato V3 com `gitSha`/`releaseId`; o alias acima expõe o contrato V2 com `buildId` igual ao SHA da `main`). O workflow `front-release-targets.yml` monitora as duas trilhas separadamente. |
-| Preview URL pattern | `https://zappwebv2-{hash}-juca1.vercel.app` |
+| Preview URL pattern | `https://zapp-web-v2-{hash}-promo-brindes-2027.vercel.app` (o antigo `https://zappwebv2-{hash}-juca1.vercel.app` continua permitido no CORS) |
 | Região | `iad1` |
 | Framework / build / output | Vite + React · `bun run build` · `dist/` · Node 24.x |
 | Ignorar build | `sh scripts/vercel/ignore-build.sh` |
 | MCP Vercel | ferramentas `mcp__Vercel__*` — escrita = ação de produção |
-| CLI Vercel | `vercel` (v59) autenticada como `tipromo`; use `--scope tipromos-projects`. `vercel whoami` confirma sem abrir login |
+| CLI Vercel | `vercel` (v59) autenticada como `tipromo`; use `--scope promo-brindes-2027`. `vercel whoami` confirma sem abrir login |
 | Projeto legado | `zapp-web` (outro `prj_…`, listado no mesmo team) ainda existe; **não é o projeto atual** |
 
 ## Deploy, env vars e pendências

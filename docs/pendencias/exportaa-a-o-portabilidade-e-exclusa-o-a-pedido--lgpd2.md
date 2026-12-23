@@ -51,3 +51,4 @@ Confirmado por evidência negativa explícita, não por ausência de busca:
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO
+<!-- origem 3963 --> - **Estado**: NÃO IMPLEMENTADO

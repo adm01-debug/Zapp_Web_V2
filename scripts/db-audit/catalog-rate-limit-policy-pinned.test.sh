@@ -34,7 +34,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 mig_shared="$repo_root/supabase/migrations/20261002681230_catalogo_rate_limit_compartilhado.sql"
 mig_append="$repo_root/supabase/migrations/20261003122707_catalogo_rate_limit_hits_append_only.sql"
 mig_fix="$repo_root/supabase/migrations/20261007000311_catalogo_rate_limit_politica_confiavel.sql"
-postgres_image="${CATALOG_RATE_LIMIT_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${CATALOG_RATE_LIMIT_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-catalog-rate-limit-test-$$"
 sem_fix="${CATALOG_RATE_LIMIT_SEM_FIX:-0}"
 tmp_base="${TMPDIR:-/tmp}"
@@ -102,10 +102,11 @@ done
 (( ready >= 2 )) || fail 'PostgreSQL descartavel nao ficou pronto de forma estavel'
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
-CREATE SCHEMA auth;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
+ALTER ROLE service_role BYPASSRLS;
+CREATE SCHEMA IF NOT EXISTS auth;
 GRANT USAGE ON SCHEMA public, auth TO anon, authenticated, service_role;
 -- Default privileges do Supabase: funcao nova nasce executavel por anon/authenticated.
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated, service_role;
