@@ -140,9 +140,7 @@ verify_jwt = false
 
 # Leitura/mudanca das tarefas por outro SISTEMA (ex.: "Minhas tarefas" do Zapp), sempre
 # por POST assinado. Mesmo desenho da tarefas-inbox: a autenticacao e a assinatura HMAC
-# (PROMO_TAREFAS_WEBHOOK_SECRETS, fail-closed). Com verify_jwt = true o gateway devolvia
-# 401 com "access-control-allow-origin: *" antes de a funcao conferir a assinatura, e o
-# smoke tratava a edge como reprovada em todo deploy. O texto antigo ("quem chama e o
-# usuario logado") descrevia um chamador que nunca existiu: nenhuma tela chama a edge.
+# (PROMO_TAREFAS_WEBHOOK_SECRETS, fail-closed). O texto antigo ("quem chama e o usuario
+# logado") descrevia um chamador que nunca existiu: nenhuma tela chama a edge.
 [functions.tarefas-api]
 verify_jwt = false

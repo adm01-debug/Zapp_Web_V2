@@ -4,7 +4,7 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "3e25475de9595330ebe633010e5235bb590cf535cdfa94e833fa85844d09bcb5"
+    "sha256": "d3169997c1fbe806fc25768acb61ecaaa07d316c5647772f292ab44095c51d31"
   },
   "summary": {
     "function_count": 101,
@@ -3365,5 +3365,5 @@
       ]
     }
   ],
-  "manifest_sha256": "3cfcbb8d6fdb58fbf923f9506aded12b94fe00cf2015cc873868568cbb89a079"
+  "manifest_sha256": "18be50a4bd8845d9a1a601e4e14737df7ea7e198ff265622883469b966dd9c99"
 }
