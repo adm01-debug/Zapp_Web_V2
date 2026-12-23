@@ -57,7 +57,7 @@ a partir de `refs/heads/main`.
 ### 🏢 Integrações Externas
 | Função | Descrição |
 |--------|-----------|
-| `bitrix-api` | Integração com Bitrix24 CRM |
+| ~~`bitrix-api`~~ | **Removida** na Onda 1 da remoção do Bitrix24 (2026-12-21) |
 | `external-db-bridge` | Bridge para banco de dados externo |
 | `sicoob-bridge` | Integração com sistema Sicoob |
 | `sicoob-bridge-reply` | Respostas via bridge Sicoob |
