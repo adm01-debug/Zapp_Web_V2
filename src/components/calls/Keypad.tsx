@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const LINHAS = [
   ['1', '2', '3'],
@@ -38,6 +38,9 @@ interface KeypadProps {
  * campos da tela (busca de contato, anotacao).
  */
 export function Keypad({ onKey, disabled = false, mode, onBackspace }: KeypadProps) {
+  // T75: o teclado responde ao toque com `whileTap`; sob `prefers-reduced-motion`
+  // o gesto e suprimido (a tecla continua funcionando -- so nao se mexe).
+  const reduzirMovimento = useReducedMotion();
   useEffect(() => {
     if (disabled) return;
     const aoTeclar = (e: KeyboardEvent) => {
@@ -71,7 +74,7 @@ export function Keypad({ onKey, disabled = false, mode, onBackspace }: KeypadPro
           <motion.button
             key={digito}
             type="button"
-            whileTap={{ scale: 0.92 }}
+            whileTap={reduzirMovimento ? undefined : { scale: 0.92 }}
             disabled={disabled}
             onClick={() => onKey(digito)}
             aria-label={digito}

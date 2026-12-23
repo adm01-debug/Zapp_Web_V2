@@ -6,7 +6,6 @@ import { fromTable } from '@/lib/supabaseHelpers';
 import { escapeOrFilterValue } from '@/lib/postgrestFilters';
 import { useDebounce } from '@/hooks/performance/useTimingHooks';
 import { useAuth } from '@/hooks/auth/useAuth';
-import { useDownloadPermission } from '@/hooks/system/useDownloadPermission';
 // X181: "Ver contato" usa o mesmo mecanismo de produto que as Tarefas e o
 // Catálogo já usam (evento `open-contact-chat` + view do inbox). O TalkXView
 // pode sobrescrever passando `onOpenContact`.
@@ -38,7 +37,7 @@ import { ProtectionGauge } from './suppression/ProtectionGauge';
 import { SuppressionReasonsDialog } from './suppression/SuppressionReasonsDialog';
 import { TalkXSuppressionLedgerDialog } from './suppression/TalkXSuppressionLedgerDialog';
 import { SuppressionImportDialog, type SuppressionImportPayload } from './suppression/SuppressionImportDialog';
-import { baixarListaDeSupressao, chaveDoTelefone } from './suppression/talkxSuppressionFile';
+import { chaveDoTelefone } from './suppression/talkxSuppressionFile';
 import { useTalkXSuppressionReasons } from '@/hooks/integrations/useTalkXSuppressionReasons';
 import { PRESETS_DO_MOCK } from './kit/dialogPresets';
 
@@ -349,6 +348,11 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
   // X183 — exportar a lista expõe telefones; mesma guarda de LGPD que os outros
   // exports do Talk X (TalkXTemplates, TalkXCampaignReport).
   const { canDownload } = useDownloadPermission();
+  // ZAPP-07: a lista de supressão nao sai mais do sistema. O botão "Exportar lista"
+  // (can_download) levava telefone, nome, e-mail e motivo de todos os suprimidos
+  // para um CSV: exportacao que a ordem "proibido exportar" veda. A importaão
+  // continua.
+
   const [historyPage, setHistoryPage] = useState(1);
   const [historyPageSize, setHistoryPageSize] = useState(ACTIVITY_HISTORY_PAGE_SIZE);
   const [historyType, setHistoryType] = useState<SuppressionActivityEventType | 'all'>('all');

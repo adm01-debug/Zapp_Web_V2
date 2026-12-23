@@ -2,6 +2,8 @@
 
 - **Estado**: BLOQUEADO
 - **Prioridade**: P2
+
+- **CANCELADO em 2026-12-21** (Onda 1 do plano `docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md`): a Edge `sync-call-records` saiu do código. Ficam o player (`useCallRecording.ts:58` + `RecordingPlayer.tsx:111`) e a Edge `get-call-recording`, sem provedor de gravação; sem fonte, `recording_status` fica `none`.
 - **Anexo**: 08 · **Seção**: 3.9 Telefonia e webhooks
 
 ## Descrição e origem

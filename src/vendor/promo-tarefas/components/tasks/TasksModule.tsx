@@ -18,7 +18,7 @@ import type { WorkItem, WorkItemStatus } from '../../hooks/tasks/workItem.types'
 import { TasksUiProvider } from './shared/TasksUiContext';
 import { WIP_LIMITS, KANBAN_COLUMNS } from '../../hooks/tasks/workItem.types';
 import type { WorkItemInput, MoveOpts } from '../../hooks/tasks/useMyWorkItems';
-import { ModeSwitcher, type TaskMode } from './shared/ModeSwitcher';
+import { ModeSwitcher, MODOS_PADRAO, type TaskMode } from './shared/ModeSwitcher';
 import { QuickAdd }         from './shared/QuickAdd';
 import { TasksFilterBar }   from './shared/TasksFilterBar';
 import { TasksKpiStrip, TasksKpiStripSkeleton, type KpiDueRecorte, type TasksDensity } from './shared/TasksKpiStrip';
@@ -32,6 +32,13 @@ import { useQueryClient } from '@tanstack/react-query';
 import { obterAdaptadorTarefas } from '../../adapter';
 import { TasksHeaderMenu }  from './shared/TasksHeaderMenu';
 import { useTasksUi }       from './shared/tasksUi';
+// RG-01: a aba que configura as regras que viram tarefa. Só aparece onde o
+// hospedeiro registra a capacidade `regras` no adaptador.
+import { useTemRegras } from '../../hooks/tasks/useRegrasTarefa';
+import { RegrasTarefaView } from './regras/RegrasTarefaView';
+// RG-02: a aba dos robôs, capacidade opcional pelo mesmo critério.
+import { useTemRobos } from '../../hooks/tasks/useRobosTarefa';
+import { RobosTarefaView } from './robos/RobosTarefaView';
 
 const STORAGE_KEY = 'tasks-mode';
 
@@ -60,7 +67,18 @@ function NewTaskModal() {
 }
 
 export function TasksModule() {
-  const savedMode = (typeof localStorage !== 'undefined' && localStorage.getItem(STORAGE_KEY) as TaskMode) || 'list';
+  // RG-01: `regras` é o 4º botão e some onde a capacidade não existe. Por isso
+  // o modo salvo é conferido contra os modos VISÍVEIS: quem voltou da aba de
+  // regras num hospedeiro que depois perdeu a capacidade cai na Lista em vez de
+  // abrir num modo que não tem botão nem conteúdo.
+  const temRegras = useTemRegras();
+  const temRobos = useTemRobos();
+  const modosVisiveis = useMemo<readonly TaskMode[]>(
+    () => [...MODOS_PADRAO, ...(temRegras ? ['regras' as const] : []), ...(temRobos ? ['robos' as const] : [])],
+    [temRegras, temRobos],
+  );
+  const modoSalvo = (typeof localStorage !== 'undefined' && localStorage.getItem(STORAGE_KEY) as TaskMode) || 'list';
+  const savedMode = modosVisiveis.includes(modoSalvo) ? modoSalvo : 'list';
   const [mode, setModeState] = useState<TaskMode>(savedMode);
   const [selectedItem, setSelectedItem] = useState<WorkItem | null>(null);
   /** Etapa 28 (B2): o Sheet aberto por DnD/kebab já vem pedindo o motivo.
@@ -463,7 +481,7 @@ export function TasksModule() {
       )}
 
       {/* QuickAdd (etapa 57: a Agenda tem o seu, com o dia selecionado) */}
-      {mode !== 'agenda' && (
+      {mode !== 'agenda' && mode !== 'regras' && mode !== 'robos' && (
         <div data-testid="tasks-capture-row" className="flex flex-col gap-2 xl:flex-row xl:items-start">
           <div className="min-w-0 flex-1">
             <QuickAdd ref={quickAddRef} onAdd={criarComAviso} defaultStatus="backlog" />
@@ -479,7 +497,8 @@ export function TasksModule() {
           Contato e Filtros à direita (`ml-auto`). No Quadro e em tela estreita,
           Prioridade e Contato entram no popover "Filtros" (imagem 05). */}
       <div className="flex items-center gap-3 flex-wrap">
-        <ModeSwitcher mode={mode} onChange={setMode} />
+        <ModeSwitcher mode={mode} onChange={setMode} modos={modosVisiveis} />
+        {mode !== 'regras' && mode !== 'robos' && (
         <div data-testid="tasks-filter-bar-slot" className="ml-auto flex min-w-0 items-center">
         <TasksFilterBar
           filters={filtros.filters}
@@ -496,6 +515,7 @@ export function TasksModule() {
           agruparPrioContato={filtrosAgrupados}
         />
         </div>
+        )}
       </div>
 
       {/* Conteúdo com troca de modo */}
@@ -585,6 +605,23 @@ export function TasksModule() {
               onSnooze={handleSnooze}
               onClearReminder={handleClearReminder}
               onOpenReminder={handleOpenReminder}
+            />
+          )}
+          {mode === 'regras' && (
+            // O time vem do quadro à vista: regra mora em `regras_tarefa.time_id`
+            // e `tarefas_pode_configurar` pergunta por time. Sem quadro escolhido
+            // o `timeId` é null — a view lista sem permitir criar, porque a RPC
+            // recusaria com `time_obrigatorio`.
+            <RegrasTarefaView timeId={quadroAtual?.time_id ?? null} />
+          )}
+          {mode === 'robos' && (
+            // Robô é por QUADRO (a policy `tarefa_robos_ler` exige quadro), então
+            // sem quadro à vista a lista vem vazia e explicando o que fazer.
+            <RobosTarefaView
+              quadroId={quadroAtual?.id ?? null}
+              timeId={quadroAtual?.time_id ?? null}
+              sistema={quadroAtual?.sistema ?? ''}
+              colunas={colunasDoAtual}
             />
           )}
         </motion.div>
