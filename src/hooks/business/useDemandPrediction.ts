@@ -114,7 +114,7 @@ export function useDemandPrediction(externalData?: PredictionPoint[], currentCap
     // Chave PRÓPRIA: o VolumeChart usa ['today-hourly-volume', ...] com outro formato de retorno.
     queryKey: ['demand-prediction-hourly'],
     queryFn: async () => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as DashboardHourlyVolumeRpc;
+      const rpc = (supabase as unknown as { rpc: DashboardHourlyVolumeRpc }).rpc.bind(supabase);
       // 9 dias: entre 00:00 e 03:59 a janela de -4h inclui horas de ontem, cuja base vai até D-8.
       const { data, error } = await rpc('dashboard_hourly_volume', { p_days: 9, p_queue: null, p_agent: null });
       if (error) throw error;
