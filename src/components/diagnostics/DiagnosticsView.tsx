@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { GenericEmptyState } from '@/components/ui/GenericEmptyState';
 import { ConnectionHealthPanel } from '@/components/diagnostics/ConnectionHealthPanel';
+import { ReconnectionLogPanel } from '@/components/diagnostics/ReconnectionLogPanel';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -298,8 +299,9 @@ export function DiagnosticsView() {
           </TabsContent>
 
           {/* Connection Health */}
-          <TabsContent value="connection-health" className="px-6 py-4">
+          <TabsContent value="connection-health" className="px-6 py-4 space-y-4">
             <ConnectionHealthPanel />
+            <ReconnectionLogPanel />
           </TabsContent>
 
           {/* Logs */}
