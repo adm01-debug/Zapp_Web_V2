@@ -22,8 +22,8 @@ Etapas de kit que só entregam componente trazem **Fecha: —** e dizem em qual 
 
 28 etapas, na ordem de execução. Base: `main` @ `3d09433` (2026-10-01).
 
-- **CRM 360 = banco `pgxfvjmuubtbowutlide`, sempre somente leitura**, pela edge `crm-integration`. Bitrix24 só leitura, pela edge
-  `bitrix-api`. Nenhuma etapa escreve no CRM nem no Bitrix; `sync_contacts` (`bitrix-api/index.ts:137-175`) não é chamada nem alterada.
+- **CRM 360 = banco `pgxfvjmuubtbowutlide`, sempre somente leitura**, pela edge `crm-integration`. O Bitrix24 e a edge
+  `bitrix-api` **saíram do código em 2026-12-21** (Onda 1 do plano de remoção do Bitrix24). Nenhuma etapa escreve no CRM.
 - **Migration:** versão reservada por `supabase_migrations.reserve_migration_version` (> `20260930530000`); arquivo → PR → merge →
   apply + ledger no mesmo `db_query` → `schema-catalog.json`, `types.ts`, `known-violations.json`.
 - **Edge só vale depois de `deploy-functions.yml` disparado e aprovado.** Etapa com "Deploy de edge: sim" só fecha com o deploy confirmado.
