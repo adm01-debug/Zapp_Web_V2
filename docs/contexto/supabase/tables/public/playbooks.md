@@ -113,6 +113,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_playbooks_entity_versions | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.entity_versions_snapshot |
 | update_playbooks_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
