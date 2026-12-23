@@ -90,13 +90,15 @@ Owner padrão: **adm01** (onde não houver outro indicado). "Edge env" = ambient
 |---|---|---|---|
 | `RESEND_API_KEY` | Edge env | **segredo** | Resend dashboard |
 
-### 2.8 Bitrix / Sicoob / Chatbot
+### 2.8 Sicoob / Chatbot
 
 | Nome | Superfície | Classe | Rotação |
 |---|---|---|---|
-| `BITRIX_WEBHOOK_URL` | Edge env | **segredo** (URL autenticada) | Bitrix → webhooks |
 | `SICOOB_GIFTS_URL`, `SICOOB_GIFTS_BRIDGE_SECRET` | Edge env | **segredo** | config da ponte |
 | `CHATBOT_L1_WEBHOOK_SECRET` | Edge env | **segredo** | config da edge function |
+
+> `BITRIX_WEBHOOK_URL` saiu da superfície na Onda 1 da remoção do Bitrix24 (2026-12-21). Se o segredo continuar
+> configurado no projeto Supabase/Vercel, removê-lo é tarefa da Onda 3 (poda), que depende do dono.
 
 ### 2.9 Observabilidade e flags de app (não secretas)
 
