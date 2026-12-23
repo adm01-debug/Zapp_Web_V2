@@ -425,19 +425,31 @@ export function useTransferConversationDepartment() {
   });
 }
 
-export function useDeleteConversation() {
+/**
+ * Arquiva o grupo em vez de apagar: o DELETE em team_conversations levava, por
+ * ON DELETE CASCADE, todas as mensagens, membros e reações — nenhuma interação
+ * some. A RPC grava na trilha de auditoria e responde not_authorized para quem
+ * não é criador nem admin/supervisor.
+ */
+export function useArchiveConversation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ conversationId }: { conversationId: string }) => {
-      const { error } = await supabase
-        .from('team_conversations')
-        .delete()
-        .eq('id', conversationId);
+      const { error } = await supabase.rpc('archive_team_conversation', {
+        p_conversation_id: conversationId,
+      });
       if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
+      toast({ title: 'Grupo arquivado', description: 'As mensagens continuam guardadas.' });
     },
-    onError: () => { toast({ title: 'Erro ao excluir grupo', variant: 'destructive' }); },
+    onError: (error: unknown) => {
+      const code = error instanceof Error ? error.message : (error as { message?: string } | null)?.message;
+      const msg = code === 'not_authorized'
+        ? 'Só quem criou o grupo ou um administrador pode arquivá-lo.'
+        : 'Erro ao arquivar grupo';
+      toast({ title: msg, variant: 'destructive' });
+    },
   });
 }
