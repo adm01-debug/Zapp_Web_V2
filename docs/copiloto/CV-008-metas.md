@@ -44,7 +44,7 @@
 | % de conversas 11–30 msgs que chegam a proposta | Indisponível (sem CRM) | +10 pp |
 | % de conversas 30+ msgs que fecham pedido | Indisponível (sem CRM) | +5 pp |
 
-**Status:** depende de integração Bitrix24 para dado real. Medir por proxy: `copilot_sessions` com `stage = E5` ou `E6` (CV-004).
+**Status:** o Bitrix24 **saiu** de escopo (Onda 1 da remoção, 2026-12-21), então não há de onde ler conversão de CRM. Medir por proxy: `copilot_sessions` com `stage = E5` ou `E6` (CV-004).
 
 ## 5. KPI-5 — Completude do B·R·I·N·D·E (D5)
 
