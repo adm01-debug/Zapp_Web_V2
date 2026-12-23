@@ -90,6 +90,84 @@ export type Database = {
         }
         Relationships: []
       }
+      acesso_papeis: {
+        Row: {
+          ativo: boolean
+          atualizado_em: string
+          colaborador_id: string
+          desde: string | null
+          id: string
+          origem_evento_id: string | null
+          papel: string
+          sistema: string
+          valido_ate: string | null
+        }
+        Insert: {
+          ativo?: boolean
+          atualizado_em?: string
+          colaborador_id: string
+          desde?: string | null
+          id?: string
+          origem_evento_id?: string | null
+          papel: string
+          sistema: string
+          valido_ate?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          atualizado_em?: string
+          colaborador_id?: string
+          desde?: string | null
+          id?: string
+          origem_evento_id?: string | null
+          papel?: string
+          sistema?: string
+          valido_ate?: string | null
+        }
+        Relationships: []
+      }
+      acesso_usuario: {
+        Row: {
+          ativo: boolean
+          atualizado_em: string
+          auth_user_id: string | null
+          cargo_id: string | null
+          chefe_id: string | null
+          colaborador_id: string
+          departamento_id: string | null
+          dp_atualizado_em: string | null
+          email: string
+          situacao: string | null
+          valido_ate: string | null
+        }
+        Insert: {
+          ativo?: boolean
+          atualizado_em?: string
+          auth_user_id?: string | null
+          cargo_id?: string | null
+          chefe_id?: string | null
+          colaborador_id: string
+          departamento_id?: string | null
+          dp_atualizado_em?: string | null
+          email: string
+          situacao?: string | null
+          valido_ate?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          atualizado_em?: string
+          auth_user_id?: string | null
+          cargo_id?: string | null
+          chefe_id?: string | null
+          colaborador_id?: string
+          departamento_id?: string | null
+          dp_atualizado_em?: string | null
+          email?: string
+          situacao?: string | null
+          valido_ate?: string | null
+        }
+        Relationships: []
+      }
       agent_achievements: {
         Row: {
           achievement_description: string | null
@@ -2187,9 +2265,13 @@ export type Database = {
           error_message: string | null
           flow_id: string
           id: string
+          resume_at: string | null
           started_at: string
           status: string
+          steps: number
           variables: Json | null
+          warnings: Json
+          whatsapp_connection_id: string | null
         }
         Insert: {
           completed_at?: string | null
@@ -2199,9 +2281,13 @@ export type Database = {
           error_message?: string | null
           flow_id: string
           id?: string
+          resume_at?: string | null
           started_at?: string
           status?: string
+          steps?: number
           variables?: Json | null
+          warnings?: Json
+          whatsapp_connection_id?: string | null
         }
         Update: {
           completed_at?: string | null
@@ -2211,9 +2297,13 @@ export type Database = {
           error_message?: string | null
           flow_id?: string
           id?: string
+          resume_at?: string | null
           started_at?: string
           status?: string
+          steps?: number
           variables?: Json | null
+          warnings?: Json
+          whatsapp_connection_id?: string | null
         }
         Relationships: [
           {
@@ -2228,6 +2318,34 @@ export type Database = {
             columns: ["flow_id"]
             isOneToOne: false
             referencedRelation: "chatbot_flows"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chatbot_executions_whatsapp_connection_id_fkey"
+            columns: ["whatsapp_connection_id"]
+            isOneToOne: false
+            referencedRelation: "whatsapp_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chatbot_executions_whatsapp_connection_id_fkey"
+            columns: ["whatsapp_connection_id"]
+            isOneToOne: false
+            referencedRelation: "whatsapp_connections_agent"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chatbot_executions_whatsapp_connection_id_fkey"
+            columns: ["whatsapp_connection_id"]
+            isOneToOne: false
+            referencedRelation: "whatsapp_connections_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chatbot_executions_whatsapp_connection_id_fkey"
+            columns: ["whatsapp_connection_id"]
+            isOneToOne: false
+            referencedRelation: "whatsapp_connections_safe"
             referencedColumns: ["id"]
           },
         ]
@@ -2428,6 +2546,96 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      cliente_respondeu_endpoints: {
+        Row: {
+          ativo: boolean
+          created_at: string
+          id: string
+          segredo_vault_nome: string
+          sistema: string
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          ativo?: boolean
+          created_at?: string
+          id?: string
+          segredo_vault_nome: string
+          sistema: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          ativo?: boolean
+          created_at?: string
+          id?: string
+          segredo_vault_nome?: string
+          sistema?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      cliente_respondeu_outbox: {
+        Row: {
+          canal: string
+          created_at: string
+          entregue_em: string | null
+          esgotado_em: string | null
+          gifts_orcamento_id: string | null
+          id: string
+          recebido_em: string
+          singu_contato_id: string | null
+          singu_empresa_id: string | null
+          sistema: string
+          status: string
+          tentativas: number
+          ultimo_erro: string | null
+          ultimo_http_status: number | null
+          zapp_conexao_id: string | null
+          zapp_conversa_id: string
+          zapp_mensagem_id: string
+        }
+        Insert: {
+          canal: string
+          created_at?: string
+          entregue_em?: string | null
+          esgotado_em?: string | null
+          gifts_orcamento_id?: string | null
+          id?: string
+          recebido_em: string
+          singu_contato_id?: string | null
+          singu_empresa_id?: string | null
+          sistema: string
+          status?: string
+          tentativas?: number
+          ultimo_erro?: string | null
+          ultimo_http_status?: number | null
+          zapp_conexao_id?: string | null
+          zapp_conversa_id: string
+          zapp_mensagem_id: string
+        }
+        Update: {
+          canal?: string
+          created_at?: string
+          entregue_em?: string | null
+          esgotado_em?: string | null
+          gifts_orcamento_id?: string | null
+          id?: string
+          recebido_em?: string
+          singu_contato_id?: string | null
+          singu_empresa_id?: string | null
+          sistema?: string
+          status?: string
+          tentativas?: number
+          ultimo_erro?: string | null
+          ultimo_http_status?: number | null
+          zapp_conexao_id?: string | null
+          zapp_conversa_id?: string
+          zapp_mensagem_id?: string
+        }
+        Relationships: []
       }
       connection_alert_preferences: {
         Row: {
@@ -2866,6 +3074,7 @@ export type Database = {
           tags: string[] | null
           updated_at: string
           whatsapp_connection_id: string | null
+          zapp_ultimo_sinal_em: string | null
         }
         Insert: {
           address?: string | null
@@ -2916,6 +3125,7 @@ export type Database = {
           tags?: string[] | null
           updated_at?: string
           whatsapp_connection_id?: string | null
+          zapp_ultimo_sinal_em?: string | null
         }
         Update: {
           address?: string | null
@@ -2966,6 +3176,7 @@ export type Database = {
           tags?: string[] | null
           updated_at?: string
           whatsapp_connection_id?: string | null
+          zapp_ultimo_sinal_em?: string | null
         }
         Relationships: [
           {
@@ -4211,6 +4422,7 @@ export type Database = {
         Row: {
           attempt_count: number
           available_at: string
+          cadastro_waits: number
           closure_id: string | null
           completed_at: string | null
           contact_id: string | null
@@ -4233,6 +4445,7 @@ export type Database = {
         Insert: {
           attempt_count?: number
           available_at?: string
+          cadastro_waits?: number
           closure_id?: string | null
           completed_at?: string | null
           contact_id?: string | null
@@ -4255,6 +4468,7 @@ export type Database = {
         Update: {
           attempt_count?: number
           available_at?: string
+          cadastro_waits?: number
           closure_id?: string | null
           completed_at?: string | null
           contact_id?: string | null
@@ -5087,6 +5301,350 @@ export type Database = {
           entity_type?: string
           id?: string
           version_number?: number
+        }
+        Relationships: []
+      }
+      evento_destinos: {
+        Row: {
+          ativo: boolean
+          criado_em: string
+          max_tentativas: number
+          nome: string
+          nome_chave: string
+          segredo_env: string
+          tipos: string[]
+          url: string | null
+        }
+        Insert: {
+          ativo?: boolean
+          criado_em?: string
+          max_tentativas?: number
+          nome: string
+          nome_chave?: string
+          segredo_env: string
+          tipos?: string[]
+          url?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          criado_em?: string
+          max_tentativas?: number
+          nome?: string
+          nome_chave?: string
+          segredo_env?: string
+          tipos?: string[]
+          url?: string | null
+        }
+        Relationships: []
+      }
+      evento_inbox: {
+        Row: {
+          dados: Json
+          evento_id: string
+          ids: Json
+          ocorrido_em: string | null
+          origem: string | null
+          processado_em: string | null
+          recebido_em: string
+          tipo: string
+        }
+        Insert: {
+          dados?: Json
+          evento_id: string
+          ids?: Json
+          ocorrido_em?: string | null
+          origem?: string | null
+          processado_em?: string | null
+          recebido_em?: string
+          tipo: string
+        }
+        Update: {
+          dados?: Json
+          evento_id?: string
+          ids?: Json
+          ocorrido_em?: string | null
+          origem?: string | null
+          processado_em?: string | null
+          recebido_em?: string
+          tipo?: string
+        }
+        Relationships: []
+      }
+      evento_publicacao_falha: {
+        Row: {
+          chave_negocio: string | null
+          criado_em: string
+          dados: Json | null
+          evento_id: string | null
+          id: number
+          ids: Json | null
+          motivo: string
+          origem: string | null
+          republicado_em: string | null
+          tipo: string
+          versao: number | null
+        }
+        Insert: {
+          chave_negocio?: string | null
+          criado_em?: string
+          dados?: Json | null
+          evento_id?: string | null
+          id?: number
+          ids?: Json | null
+          motivo: string
+          origem?: string | null
+          republicado_em?: string | null
+          tipo: string
+          versao?: number | null
+        }
+        Update: {
+          chave_negocio?: string | null
+          criado_em?: string
+          dados?: Json | null
+          evento_id?: string | null
+          id?: number
+          ids?: Json | null
+          motivo?: string
+          origem?: string | null
+          republicado_em?: string | null
+          tipo?: string
+          versao?: number | null
+        }
+        Relationships: []
+      }
+      external_channel_routing: {
+        Row: {
+          audience: string
+          created_at: string
+          enabled: boolean
+          id: string
+          instance_id: string
+          project: string
+          updated_at: string
+        }
+        Insert: {
+          audience: string
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          instance_id: string
+          project: string
+          updated_at?: string
+        }
+        Update: {
+          audience?: string
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          instance_id?: string
+          project?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "external_channel_routing_project_fk"
+            columns: ["project"]
+            isOneToOne: false
+            referencedRelation: "external_projects"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
+      external_collaborators: {
+        Row: {
+          active: boolean
+          created_at: string
+          email: string
+          full_name: string | null
+          id: string
+          instance_id: string | null
+          phone_e164: string | null
+          project: string
+          updated_at: string
+          wa_jid: string | null
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          email: string
+          full_name?: string | null
+          id?: string
+          instance_id?: string | null
+          phone_e164?: string | null
+          project: string
+          updated_at?: string
+          wa_jid?: string | null
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          email?: string
+          full_name?: string | null
+          id?: string
+          instance_id?: string | null
+          phone_e164?: string | null
+          project?: string
+          updated_at?: string
+          wa_jid?: string | null
+        }
+        Relationships: []
+      }
+      external_groups: {
+        Row: {
+          active: boolean
+          created_at: string
+          display_name: string
+          group_key: string
+          id: string
+          instance_id: string | null
+          project: string
+          updated_at: string
+          wa_jid: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          display_name: string
+          group_key: string
+          id?: string
+          instance_id?: string | null
+          project: string
+          updated_at?: string
+          wa_jid: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          display_name?: string
+          group_key?: string
+          id?: string
+          instance_id?: string | null
+          project?: string
+          updated_at?: string
+          wa_jid?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "external_groups_project_fk"
+            columns: ["project"]
+            isOneToOne: false
+            referencedRelation: "external_projects"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
+      external_message_log: {
+        Row: {
+          audience: string
+          channel: string
+          completed_at: string | null
+          created_at: string
+          error_code: string | null
+          id: string
+          instance_id: string | null
+          metadata: Json | null
+          project: string
+          provider_message_id: string | null
+          recipient_ref: string
+          request_id: string
+          status: string
+        }
+        Insert: {
+          audience: string
+          channel?: string
+          completed_at?: string | null
+          created_at?: string
+          error_code?: string | null
+          id?: string
+          instance_id?: string | null
+          metadata?: Json | null
+          project: string
+          provider_message_id?: string | null
+          recipient_ref: string
+          request_id: string
+          status: string
+        }
+        Update: {
+          audience?: string
+          channel?: string
+          completed_at?: string | null
+          created_at?: string
+          error_code?: string | null
+          id?: string
+          instance_id?: string | null
+          metadata?: Json | null
+          project?: string
+          provider_message_id?: string | null
+          recipient_ref?: string
+          request_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "external_message_log_project_fk"
+            columns: ["project"]
+            isOneToOne: false
+            referencedRelation: "external_projects"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
+      external_project_keys: {
+        Row: {
+          active: boolean
+          api_key_hash: string
+          created_at: string
+          note: string | null
+          project: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          api_key_hash: string
+          created_at?: string
+          note?: string | null
+          project: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          api_key_hash?: string
+          created_at?: string
+          note?: string | null
+          project?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "external_project_keys_project_fkey"
+            columns: ["project"]
+            isOneToOne: true
+            referencedRelation: "external_projects"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
+      external_projects: {
+        Row: {
+          ativo: boolean
+          created_at: string
+          nome: string
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          ativo?: boolean
+          created_at?: string
+          nome: string
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          ativo?: boolean
+          created_at?: string
+          nome?: string
+          slug?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -7358,6 +7916,94 @@ export type Database = {
         }
         Relationships: []
       }
+      outbox: {
+        Row: {
+          chave_unica: string
+          dados: Json
+          evento_id: string
+          ids: Json
+          ocorrido_em: string
+          origem: string
+          tipo: string
+          versao: number
+        }
+        Insert: {
+          chave_unica: string
+          dados?: Json
+          evento_id?: string
+          ids?: Json
+          ocorrido_em?: string
+          origem: string
+          tipo: string
+          versao?: number
+        }
+        Update: {
+          chave_unica?: string
+          dados?: Json
+          evento_id?: string
+          ids?: Json
+          ocorrido_em?: string
+          origem?: string
+          tipo?: string
+          versao?: number
+        }
+        Relationships: []
+      }
+      outbox_entregas: {
+        Row: {
+          destino: string
+          entregue_em: string | null
+          evento_id: string
+          proxima_tentativa_em: string
+          reservado_em: string | null
+          status: string
+          tentativas: number
+          ultimo_erro: string | null
+        }
+        Insert: {
+          destino: string
+          entregue_em?: string | null
+          evento_id: string
+          proxima_tentativa_em?: string
+          reservado_em?: string | null
+          status?: string
+          tentativas?: number
+          ultimo_erro?: string | null
+        }
+        Update: {
+          destino?: string
+          entregue_em?: string | null
+          evento_id?: string
+          proxima_tentativa_em?: string
+          reservado_em?: string | null
+          status?: string
+          tentativas?: number
+          ultimo_erro?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "outbox_entregas_destino_fkey"
+            columns: ["destino"]
+            isOneToOne: false
+            referencedRelation: "evento_destinos"
+            referencedColumns: ["nome"]
+          },
+          {
+            foreignKeyName: "outbox_entregas_destino_fkey"
+            columns: ["destino"]
+            isOneToOne: false
+            referencedRelation: "evento_fila_saude"
+            referencedColumns: ["destino"]
+          },
+          {
+            foreignKeyName: "outbox_entregas_evento_id_fkey"
+            columns: ["evento_id"]
+            isOneToOne: false
+            referencedRelation: "outbox"
+            referencedColumns: ["evento_id"]
+          },
+        ]
+      }
       outbox_events: {
         Row: {
           algoritmo: string
@@ -7674,6 +8320,54 @@ export type Database = {
           },
         ]
       }
+      pode_fechar_sinais: {
+        Row: {
+          connection_id: string | null
+          conversa_id: string | null
+          criado_em: string
+          evento_id: string | null
+          external_id: string
+          gatilho: string
+          id: string
+          mensagem_id: string | null
+          motivo: string | null
+          recebido_em: string | null
+          status: string
+          telefone: string
+          texto: string
+        }
+        Insert: {
+          connection_id?: string | null
+          conversa_id?: string | null
+          criado_em?: string
+          evento_id?: string | null
+          external_id: string
+          gatilho: string
+          id?: string
+          mensagem_id?: string | null
+          motivo?: string | null
+          recebido_em?: string | null
+          status: string
+          telefone: string
+          texto: string
+        }
+        Update: {
+          connection_id?: string | null
+          conversa_id?: string | null
+          criado_em?: string
+          evento_id?: string | null
+          external_id?: string
+          gatilho?: string
+          id?: string
+          mensagem_id?: string | null
+          motivo?: string | null
+          recebido_em?: string | null
+          status?: string
+          telefone?: string
+          texto?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           category: string | null
@@ -7978,6 +8672,16 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+<<<<<<< HEAD
+=======
+            foreignKeyName: "queue_alert_dismissals_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles_public"
+            referencedColumns: ["id"]
+          },
+          {
+>>>>>>> origin/main
             foreignKeyName: "queue_alert_dismissals_queue_id_fkey"
             columns: ["queue_id"]
             isOneToOne: false
@@ -8342,6 +9046,99 @@ export type Database = {
             columns: ["connection_id"]
             isOneToOne: false
             referencedRelation: "whatsapp_connections_safe"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      regras_tarefa: {
+        Row: {
+          ativa: boolean
+          atualizado_em: string
+          campos_travados: string[]
+          chave_negocio: string | null
+          checklist_modelo: Json
+          coluna_id: string | null
+          conclusao: string
+          condicao: Json
+          criado_em: string
+          descricao_modelo: string | null
+          evento: string
+          evento_conclusao: string | null
+          id: string
+          nome: string
+          prazo_campo: string | null
+          prioridade: string
+          quadro_id: string | null
+          responsavel: Json
+          sistema: string
+          sla_horas_uteis: number | null
+          time_id: string
+          tipo: string
+          titulo_modelo: string
+        }
+        Insert: {
+          ativa?: boolean
+          atualizado_em?: string
+          campos_travados?: string[]
+          chave_negocio?: string | null
+          checklist_modelo?: Json
+          coluna_id?: string | null
+          conclusao?: string
+          condicao?: Json
+          criado_em?: string
+          descricao_modelo?: string | null
+          evento: string
+          evento_conclusao?: string | null
+          id?: string
+          nome: string
+          prazo_campo?: string | null
+          prioridade?: string
+          quadro_id?: string | null
+          responsavel?: Json
+          sistema: string
+          sla_horas_uteis?: number | null
+          time_id: string
+          tipo: string
+          titulo_modelo: string
+        }
+        Update: {
+          ativa?: boolean
+          atualizado_em?: string
+          campos_travados?: string[]
+          chave_negocio?: string | null
+          checklist_modelo?: Json
+          coluna_id?: string | null
+          conclusao?: string
+          condicao?: Json
+          criado_em?: string
+          descricao_modelo?: string | null
+          evento?: string
+          evento_conclusao?: string | null
+          id?: string
+          nome?: string
+          prazo_campo?: string | null
+          prioridade?: string
+          quadro_id?: string | null
+          responsavel?: Json
+          sistema?: string
+          sla_horas_uteis?: number | null
+          time_id?: string
+          tipo?: string
+          titulo_modelo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "regras_tarefa_coluna_id_fkey"
+            columns: ["coluna_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_colunas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "regras_tarefa_quadro_id_fkey"
+            columns: ["quadro_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_quadros"
             referencedColumns: ["id"]
           },
         ]
@@ -9332,6 +10129,7 @@ export type Database = {
           elapsed_minutes: number
           escalation_pct: number
           id: string
+          notified_at: string | null
           queue_id: string | null
           resolved_at: string | null
           resolved_by: string | null
@@ -9345,6 +10143,7 @@ export type Database = {
           elapsed_minutes: number
           escalation_pct: number
           id?: string
+          notified_at?: string | null
           queue_id?: string | null
           resolved_at?: string | null
           resolved_by?: string | null
@@ -9358,6 +10157,7 @@ export type Database = {
           elapsed_minutes?: number
           escalation_pct?: number
           id?: string
+          notified_at?: string | null
           queue_id?: string | null
           resolved_at?: string | null
           resolved_by?: string | null
@@ -11601,6 +12401,928 @@ export type Database = {
           },
         ]
       }
+      tarefa_anexos: {
+        Row: {
+          caminho: string
+          criado_em: string
+          enviado_por_id: string
+          hash_sha256: string | null
+          id: string
+          nome: string | null
+          tamanho_bytes: number | null
+          tarefa_id: string
+          tipo: string | null
+        }
+        Insert: {
+          caminho: string
+          criado_em?: string
+          enviado_por_id: string
+          hash_sha256?: string | null
+          id?: string
+          nome?: string | null
+          tamanho_bytes?: number | null
+          tarefa_id: string
+          tipo?: string | null
+        }
+        Update: {
+          caminho?: string
+          criado_em?: string
+          enviado_por_id?: string
+          hash_sha256?: string | null
+          id?: string
+          nome?: string | null
+          tamanho_bytes?: number | null
+          tarefa_id?: string
+          tipo?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_anexos_tarefa_id_fkey"
+            columns: ["tarefa_id"]
+            isOneToOne: false
+            referencedRelation: "tarefas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_carteira: {
+        Row: {
+          atualizado_em: string
+          origem_evento_id: string | null
+          singu_empresa_id: string
+          transferida_em: string
+          vendedor_colaborador_id: string | null
+        }
+        Insert: {
+          atualizado_em?: string
+          origem_evento_id?: string | null
+          singu_empresa_id: string
+          transferida_em: string
+          vendedor_colaborador_id?: string | null
+        }
+        Update: {
+          atualizado_em?: string
+          origem_evento_id?: string | null
+          singu_empresa_id?: string
+          transferida_em?: string
+          vendedor_colaborador_id?: string | null
+        }
+        Relationships: []
+      }
+      tarefa_checklist: {
+        Row: {
+          feito: boolean
+          feito_em: string | null
+          feito_por_id: string | null
+          id: string
+          item: string
+          obrigatorio: boolean
+          posicao: number
+          tarefa_id: string
+        }
+        Insert: {
+          feito?: boolean
+          feito_em?: string | null
+          feito_por_id?: string | null
+          id?: string
+          item: string
+          obrigatorio?: boolean
+          posicao?: number
+          tarefa_id: string
+        }
+        Update: {
+          feito?: boolean
+          feito_em?: string | null
+          feito_por_id?: string | null
+          id?: string
+          item?: string
+          obrigatorio?: boolean
+          posicao?: number
+          tarefa_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_checklist_tarefa_id_fkey"
+            columns: ["tarefa_id"]
+            isOneToOne: false
+            referencedRelation: "tarefas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_colunas: {
+        Row: {
+          ativo: boolean
+          id: string
+          limite_cartoes: number | null
+          nome: string
+          posicao: number
+          quadro_id: string
+          status: string
+        }
+        Insert: {
+          ativo?: boolean
+          id?: string
+          limite_cartoes?: number | null
+          nome: string
+          posicao?: number
+          quadro_id: string
+          status: string
+        }
+        Update: {
+          ativo?: boolean
+          id?: string
+          limite_cartoes?: number | null
+          nome?: string
+          posicao?: number
+          quadro_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_colunas_quadro_id_fkey"
+            columns: ["quadro_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_quadros"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_comentarios: {
+        Row: {
+          autor_id: string | null
+          autor_tipo: string
+          criado_em: string
+          id: string
+          mencoes: string[]
+          robo_id: string | null
+          tarefa_id: string
+          texto: string
+        }
+        Insert: {
+          autor_id?: string | null
+          autor_tipo?: string
+          criado_em?: string
+          id?: string
+          mencoes?: string[]
+          robo_id?: string | null
+          tarefa_id: string
+          texto: string
+        }
+        Update: {
+          autor_id?: string | null
+          autor_tipo?: string
+          criado_em?: string
+          id?: string
+          mencoes?: string[]
+          robo_id?: string | null
+          tarefa_id?: string
+          texto?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_comentarios_tarefa_id_fkey"
+            columns: ["tarefa_id"]
+            isOneToOne: false
+            referencedRelation: "tarefas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_config: {
+        Row: {
+          atualizado_em: string
+          chave: string
+          descricao: string | null
+          valor: Json
+        }
+        Insert: {
+          atualizado_em?: string
+          chave: string
+          descricao?: string | null
+          valor: Json
+        }
+        Update: {
+          atualizado_em?: string
+          chave?: string
+          descricao?: string | null
+          valor?: Json
+        }
+        Relationships: []
+      }
+      tarefa_eventos: {
+        Row: {
+          autor_id: string | null
+          criado_em: string
+          dados: Json
+          seq: number
+          tarefa_id: string
+          tipo: string
+          versao: number
+        }
+        Insert: {
+          autor_id?: string | null
+          criado_em?: string
+          dados?: Json
+          seq?: never
+          tarefa_id: string
+          tipo: string
+          versao: number
+        }
+        Update: {
+          autor_id?: string | null
+          criado_em?: string
+          dados?: Json
+          seq?: never
+          tarefa_id?: string
+          tipo?: string
+          versao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_eventos_tarefa_id_fkey"
+            columns: ["tarefa_id"]
+            isOneToOne: false
+            referencedRelation: "tarefas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_feriados: {
+        Row: {
+          atualizado_em: string
+          cidade: string | null
+          data: string
+          dp_feriado_id: string | null
+          id: string
+          nome: string | null
+          origem: string | null
+          removido_em: string | null
+          uf: string | null
+        }
+        Insert: {
+          atualizado_em?: string
+          cidade?: string | null
+          data: string
+          dp_feriado_id?: string | null
+          id?: string
+          nome?: string | null
+          origem?: string | null
+          removido_em?: string | null
+          uf?: string | null
+        }
+        Update: {
+          atualizado_em?: string
+          cidade?: string | null
+          data?: string
+          dp_feriado_id?: string | null
+          id?: string
+          nome?: string | null
+          origem?: string | null
+          removido_em?: string | null
+          uf?: string | null
+        }
+        Relationships: []
+      }
+      tarefa_inbox: {
+        Row: {
+          dados: Json
+          evento_id: string
+          origem: string | null
+          processado_em: string | null
+          recebido_em: string
+          resultado: Json | null
+          tipo: string
+        }
+        Insert: {
+          dados?: Json
+          evento_id: string
+          origem?: string | null
+          processado_em?: string | null
+          recebido_em?: string
+          resultado?: Json | null
+          tipo: string
+        }
+        Update: {
+          dados?: Json
+          evento_id?: string
+          origem?: string | null
+          processado_em?: string | null
+          recebido_em?: string
+          resultado?: Json | null
+          tipo?: string
+        }
+        Relationships: []
+      }
+      tarefa_modelos_aviso: {
+        Row: {
+          aprovado_em: string | null
+          aprovado_por_id: string | null
+          ativo: boolean
+          canal: string
+          criado_em: string
+          id: string
+          nome: string
+          sistema: string
+          texto: string
+        }
+        Insert: {
+          aprovado_em?: string | null
+          aprovado_por_id?: string | null
+          ativo?: boolean
+          canal?: string
+          criado_em?: string
+          id?: string
+          nome: string
+          sistema: string
+          texto: string
+        }
+        Update: {
+          aprovado_em?: string | null
+          aprovado_por_id?: string | null
+          ativo?: boolean
+          canal?: string
+          criado_em?: string
+          id?: string
+          nome?: string
+          sistema?: string
+          texto?: string
+        }
+        Relationships: []
+      }
+      tarefa_motivos_cancelamento: {
+        Row: {
+          ativo: boolean
+          criado_em: string
+          id: string
+          motivo: string
+          posicao: number
+          quadro_id: string | null
+        }
+        Insert: {
+          ativo?: boolean
+          criado_em?: string
+          id?: string
+          motivo: string
+          posicao?: number
+          quadro_id?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          criado_em?: string
+          id?: string
+          motivo?: string
+          posicao?: number
+          quadro_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_motivos_cancelamento_quadro_id_fkey"
+            columns: ["quadro_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_quadros"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_papeis_vagos: {
+        Row: {
+          aberta_em: string
+          escopo: string
+          fechada_em: string | null
+          papel: string
+          sistema: string | null
+          tarefa_id: string
+        }
+        Insert: {
+          aberta_em?: string
+          escopo: string
+          fechada_em?: string | null
+          papel: string
+          sistema?: string | null
+          tarefa_id: string
+        }
+        Update: {
+          aberta_em?: string
+          escopo?: string
+          fechada_em?: string | null
+          papel?: string
+          sistema?: string | null
+          tarefa_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_papeis_vagos_tarefa_id_fkey"
+            columns: ["tarefa_id"]
+            isOneToOne: true
+            referencedRelation: "tarefas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_quadros: {
+        Row: {
+          ativo: boolean
+          cargo_id: string | null
+          criado_em: string
+          departamento_id: string | null
+          distribuicao: string
+          exigir_resultado: string
+          id: string
+          limite_por_pessoa: number | null
+          nome: string
+          posicao: number
+          sistema: string
+          slug: string | null
+          time_id: string
+          tipo: string
+        }
+        Insert: {
+          ativo?: boolean
+          cargo_id?: string | null
+          criado_em?: string
+          departamento_id?: string | null
+          distribuicao?: string
+          exigir_resultado?: string
+          id?: string
+          limite_por_pessoa?: number | null
+          nome: string
+          posicao?: number
+          sistema: string
+          slug?: string | null
+          time_id: string
+          tipo?: string
+        }
+        Update: {
+          ativo?: boolean
+          cargo_id?: string | null
+          criado_em?: string
+          departamento_id?: string | null
+          distribuicao?: string
+          exigir_resultado?: string
+          id?: string
+          limite_por_pessoa?: number | null
+          nome?: string
+          posicao?: number
+          sistema?: string
+          slug?: string | null
+          time_id?: string
+          tipo?: string
+        }
+        Relationships: []
+      }
+      tarefa_robo_execucoes: {
+        Row: {
+          chave_unica: string
+          criado_em: string
+          dados: Json
+          gatilho: string
+          id: string
+          profundidade: number
+          proxima_em: string
+          robo_id: string
+          robo_versao: number
+          status: string
+          tarefa_alerta_id: string | null
+          tarefa_id: string
+          tentativas: number
+          terminada_em: string | null
+          ultimo_erro: string | null
+        }
+        Insert: {
+          chave_unica: string
+          criado_em?: string
+          dados?: Json
+          gatilho: string
+          id?: string
+          profundidade?: number
+          proxima_em?: string
+          robo_id: string
+          robo_versao: number
+          status?: string
+          tarefa_alerta_id?: string | null
+          tarefa_id: string
+          tentativas?: number
+          terminada_em?: string | null
+          ultimo_erro?: string | null
+        }
+        Update: {
+          chave_unica?: string
+          criado_em?: string
+          dados?: Json
+          gatilho?: string
+          id?: string
+          profundidade?: number
+          proxima_em?: string
+          robo_id?: string
+          robo_versao?: number
+          status?: string
+          tarefa_alerta_id?: string | null
+          tarefa_id?: string
+          tentativas?: number
+          terminada_em?: string | null
+          ultimo_erro?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_robo_execucoes_robo_id_fkey"
+            columns: ["robo_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_robos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefa_robo_execucoes_tarefa_alerta_id_fkey"
+            columns: ["tarefa_alerta_id"]
+            isOneToOne: false
+            referencedRelation: "tarefas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefa_robo_execucoes_tarefa_id_fkey"
+            columns: ["tarefa_id"]
+            isOneToOne: false
+            referencedRelation: "tarefas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_robo_passos: {
+        Row: {
+          acao: string | null
+          criado_em: string
+          detalhe: Json
+          erro: string | null
+          execucao_id: string
+          id: number
+          ordem: number
+          status: string
+          tentativa: number
+        }
+        Insert: {
+          acao?: string | null
+          criado_em?: string
+          detalhe?: Json
+          erro?: string | null
+          execucao_id: string
+          id?: never
+          ordem: number
+          status: string
+          tentativa: number
+        }
+        Update: {
+          acao?: string | null
+          criado_em?: string
+          detalhe?: Json
+          erro?: string | null
+          execucao_id?: string
+          id?: never
+          ordem?: number
+          status?: string
+          tentativa?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_robo_passos_execucao_id_fkey"
+            columns: ["execucao_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_robo_execucoes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_robo_versoes: {
+        Row: {
+          dados: Json
+          gravado_em: string
+          robo_id: string
+          versao: number
+        }
+        Insert: {
+          dados: Json
+          gravado_em?: string
+          robo_id: string
+          versao: number
+        }
+        Update: {
+          dados?: Json
+          gravado_em?: string
+          robo_id?: string
+          versao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_robo_versoes_robo_id_fkey"
+            columns: ["robo_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_robos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_robos: {
+        Row: {
+          acoes: Json
+          ativo: boolean
+          atualizado_em: string
+          campo: string | null
+          chave_negocio: string | null
+          coluna_id: string | null
+          condicao: Json
+          criado_em: string
+          evento: string | null
+          gatilho: string
+          id: string
+          nome: string
+          quadro_id: string | null
+          regra_id: string | null
+          sistema: string
+          versao: number
+        }
+        Insert: {
+          acoes: Json
+          ativo?: boolean
+          atualizado_em?: string
+          campo?: string | null
+          chave_negocio?: string | null
+          coluna_id?: string | null
+          condicao?: Json
+          criado_em?: string
+          evento?: string | null
+          gatilho: string
+          id?: string
+          nome: string
+          quadro_id?: string | null
+          regra_id?: string | null
+          sistema: string
+          versao?: number
+        }
+        Update: {
+          acoes?: Json
+          ativo?: boolean
+          atualizado_em?: string
+          campo?: string | null
+          chave_negocio?: string | null
+          coluna_id?: string | null
+          condicao?: Json
+          criado_em?: string
+          evento?: string | null
+          gatilho?: string
+          id?: string
+          nome?: string
+          quadro_id?: string | null
+          regra_id?: string | null
+          sistema?: string
+          versao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_robos_coluna_id_fkey"
+            columns: ["coluna_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_colunas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefa_robos_quadro_id_fkey"
+            columns: ["quadro_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_quadros"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefa_robos_regra_id_fkey"
+            columns: ["regra_id"]
+            isOneToOne: false
+            referencedRelation: "regras_tarefa"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_rodizio_posicao: {
+        Row: {
+          atualizado_em: string
+          chave: string
+          ultimo_colaborador_id: string | null
+        }
+        Insert: {
+          atualizado_em?: string
+          chave: string
+          ultimo_colaborador_id?: string | null
+        }
+        Update: {
+          atualizado_em?: string
+          chave?: string
+          ultimo_colaborador_id?: string | null
+        }
+        Relationships: []
+      }
+      tarefa_times_dp: {
+        Row: {
+          atualizado_em: string
+          dp_departamento: string
+          time_id: string
+        }
+        Insert: {
+          atualizado_em?: string
+          dp_departamento: string
+          time_id: string
+        }
+        Update: {
+          atualizado_em?: string
+          dp_departamento?: string
+          time_id?: string
+        }
+        Relationships: []
+      }
+      tarefas: {
+        Row: {
+          avisado_em: string | null
+          campos_travados: string[]
+          chave_idempotencia: string | null
+          coluna_id: string | null
+          coluna_retida_id: string | null
+          compra_id: string | null
+          concluida_em: string | null
+          conclusao: string
+          created_at: string
+          criado_por_id: string | null
+          cronometro_iniciado_em: string | null
+          descricao: string | null
+          estimativa_minutos: number | null
+          etiquetas: string[]
+          evento_conclusao: string | null
+          fim_previsto: string | null
+          id: string
+          iniciada_em: string | null
+          inicio_previsto: string | null
+          item_id: string | null
+          lembrar_em: string | null
+          motivo_cancelamento: string | null
+          motivo_espera: string | null
+          origem_evento: string | null
+          origem_evento_id: string | null
+          os_id: string | null
+          pedido_id: string | null
+          posicao: number
+          prazo: string | null
+          prioridade: string
+          quadro_id: string | null
+          recurso_id: string | null
+          ref_id: string | null
+          ref_tipo: string | null
+          regra_id: string | null
+          responsavel_id: string | null
+          responsavel_origem: string | null
+          resultado: string | null
+          sistema: string
+          sla_horas_uteis: number | null
+          status: string
+          status_mudou_em: string
+          tarefa_mae_id: string | null
+          tarefa_mae_sistema: string | null
+          tempo_gasto_minutos: number
+          time_id: string | null
+          tipo: string
+          titulo: string
+          updated_at: string
+          versao: number
+        }
+        Insert: {
+          avisado_em?: string | null
+          campos_travados?: string[]
+          chave_idempotencia?: string | null
+          coluna_id?: string | null
+          coluna_retida_id?: string | null
+          compra_id?: string | null
+          concluida_em?: string | null
+          conclusao?: string
+          created_at?: string
+          criado_por_id?: string | null
+          cronometro_iniciado_em?: string | null
+          descricao?: string | null
+          estimativa_minutos?: number | null
+          etiquetas?: string[]
+          evento_conclusao?: string | null
+          fim_previsto?: string | null
+          id?: string
+          iniciada_em?: string | null
+          inicio_previsto?: string | null
+          item_id?: string | null
+          lembrar_em?: string | null
+          motivo_cancelamento?: string | null
+          motivo_espera?: string | null
+          origem_evento?: string | null
+          origem_evento_id?: string | null
+          os_id?: string | null
+          pedido_id?: string | null
+          posicao?: number
+          prazo?: string | null
+          prioridade?: string
+          quadro_id?: string | null
+          recurso_id?: string | null
+          ref_id?: string | null
+          ref_tipo?: string | null
+          regra_id?: string | null
+          responsavel_id?: string | null
+          responsavel_origem?: string | null
+          resultado?: string | null
+          sistema: string
+          sla_horas_uteis?: number | null
+          status?: string
+          status_mudou_em?: string
+          tarefa_mae_id?: string | null
+          tarefa_mae_sistema?: string | null
+          tempo_gasto_minutos?: number
+          time_id?: string | null
+          tipo?: string
+          titulo: string
+          updated_at?: string
+          versao?: number
+        }
+        Update: {
+          avisado_em?: string | null
+          campos_travados?: string[]
+          chave_idempotencia?: string | null
+          coluna_id?: string | null
+          coluna_retida_id?: string | null
+          compra_id?: string | null
+          concluida_em?: string | null
+          conclusao?: string
+          created_at?: string
+          criado_por_id?: string | null
+          cronometro_iniciado_em?: string | null
+          descricao?: string | null
+          estimativa_minutos?: number | null
+          etiquetas?: string[]
+          evento_conclusao?: string | null
+          fim_previsto?: string | null
+          id?: string
+          iniciada_em?: string | null
+          inicio_previsto?: string | null
+          item_id?: string | null
+          lembrar_em?: string | null
+          motivo_cancelamento?: string | null
+          motivo_espera?: string | null
+          origem_evento?: string | null
+          origem_evento_id?: string | null
+          os_id?: string | null
+          pedido_id?: string | null
+          posicao?: number
+          prazo?: string | null
+          prioridade?: string
+          quadro_id?: string | null
+          recurso_id?: string | null
+          ref_id?: string | null
+          ref_tipo?: string | null
+          regra_id?: string | null
+          responsavel_id?: string | null
+          responsavel_origem?: string | null
+          resultado?: string | null
+          sistema?: string
+          sla_horas_uteis?: number | null
+          status?: string
+          status_mudou_em?: string
+          tarefa_mae_id?: string | null
+          tarefa_mae_sistema?: string | null
+          tempo_gasto_minutos?: number
+          time_id?: string | null
+          tipo?: string
+          titulo?: string
+          updated_at?: string
+          versao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefas_coluna_id_fkey"
+            columns: ["coluna_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_colunas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefas_coluna_retida_id_fkey"
+            columns: ["coluna_retida_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_colunas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefas_quadro_id_fkey"
+            columns: ["quadro_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_quadros"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefas_regra_id_fkey"
+            columns: ["regra_id"]
+            isOneToOne: false
+            referencedRelation: "regras_tarefa"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       team_chat_media_acl_r2_db_020_rb: {
         Row: {
           media_bucket: string | null
@@ -11771,6 +13493,66 @@ export type Database = {
             columns: ["direct_member_b"]
             isOneToOne: false
             referencedRelation: "profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_message_mentions: {
+        Row: {
+          conversation_id: string
+          created_at: string
+          id: string
+          mentioned_profile_id: string
+          message_id: string
+        }
+        Insert: {
+          conversation_id: string
+          created_at?: string
+          id?: string
+          mentioned_profile_id: string
+          message_id: string
+        }
+        Update: {
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          mentioned_profile_id?: string
+          message_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_message_mentions_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "team_conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "team_message_mentions_mentioned_profile_id_fkey"
+            columns: ["mentioned_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "team_message_mentions_mentioned_profile_id_fkey"
+            columns: ["mentioned_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "team_message_mentions_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "team_message_read_state"
+            referencedColumns: ["message_id"]
+          },
+          {
+            foreignKeyName: "team_message_mentions_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "team_messages"
             referencedColumns: ["id"]
           },
         ]
@@ -13125,6 +14907,18 @@ export type Database = {
           },
         ]
       }
+      evento_fila_saude: {
+        Row: {
+          ativo: boolean | null
+          com_erro: number | null
+          destino: string | null
+          idade_minutos: number | null
+          mortos: number | null
+          pendentes: number | null
+          sem_destino: number | null
+        }
+        Relationships: []
+      }
       gmail_accounts_safe: {
         Row: {
           created_at: string | null
@@ -13209,6 +15003,48 @@ export type Database = {
           updated_at?: string | null
           user_agent?: string | null
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      pode_fechar_sinais_pendentes: {
+        Row: {
+          conversa_id: string | null
+          criado_em: string | null
+          evento_id: string | null
+          external_id: string | null
+          gatilho: string | null
+          id: string | null
+          mensagem_id: string | null
+          motivo: string | null
+          recebido_em: string | null
+          status: string | null
+          telefone: string | null
+        }
+        Insert: {
+          conversa_id?: string | null
+          criado_em?: string | null
+          evento_id?: string | null
+          external_id?: string | null
+          gatilho?: string | null
+          id?: string | null
+          mensagem_id?: string | null
+          motivo?: string | null
+          recebido_em?: string | null
+          status?: string | null
+          telefone?: string | null
+        }
+        Update: {
+          conversa_id?: string | null
+          criado_em?: string | null
+          evento_id?: string | null
+          external_id?: string | null
+          gatilho?: string | null
+          id?: string | null
+          mensagem_id?: string | null
+          motivo?: string | null
+          recebido_em?: string | null
+          status?: string | null
+          telefone?: string | null
         }
         Relationships: []
       }
@@ -13403,6 +15239,42 @@ export type Database = {
           },
         ]
       }
+      v_crm_outbox_cadastro_pendente: {
+        Row: {
+          attempt_count: number | null
+          available_at: string | null
+          cadastro_waits: number | null
+          created_at: string | null
+          id: string | null
+          last_error_code: string | null
+          normalized_phone: string | null
+          status: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          attempt_count?: number | null
+          available_at?: string | null
+          cadastro_waits?: number | null
+          created_at?: string | null
+          id?: string | null
+          last_error_code?: string | null
+          normalized_phone?: string | null
+          status?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          attempt_count?: number | null
+          available_at?: string | null
+          cadastro_waits?: number | null
+          created_at?: string | null
+          id?: string | null
+          last_error_code?: string | null
+          normalized_phone?: string | null
+          status?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       whatsapp_connections_agent: {
         Row: {
           id: string | null
@@ -13542,6 +15414,10 @@ export type Database = {
       add_contact_tag: {
         Args: { p_contact_id: string; p_tag: string }
         Returns: string[]
+      }
+      add_department_member: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
       }
       add_wa_tag_if_not_exists: {
         Args: { p_contact_id: string; p_prefix: string; p_tag: string }
@@ -13706,6 +15582,7 @@ export type Database = {
         Returns: Json
       }
       app_bootstrap: { Args: never; Returns: Json }
+      apply_chatbot_engine_cron: { Args: never; Returns: undefined }
       apply_client_wallet: { Args: { p_contact_id: string }; Returns: string }
       apply_pg_cron_escalonamento: {
         Args: { p_reverter?: boolean }
@@ -13749,6 +15626,24 @@ export type Database = {
       backoff_scheduled_report: {
         Args: { p_config_id: string }
         Returns: string
+      }
+      bump_chatbot_flow_execution: {
+        Args: { p_flow_id: string }
+        Returns: undefined
+      }
+      cadastrar_cliente_respondeu_destino: {
+        Args: {
+          p_segredo: string
+          p_segredo_vault_nome: string
+          p_sistema: string
+          p_url: string
+        }
+        Returns: {
+          ativo: boolean
+          segredo_atualizado: boolean
+          sistema: string
+          url: string
+        }[]
       }
       calculate_level: { Args: { xp_amount: number }; Returns: number }
       can_access_realtime_topic: { Args: { _topic: string }; Returns: boolean }
@@ -13838,6 +15733,7 @@ export type Database = {
         Returns: {
           attempt_count: number
           available_at: string
+          cadastro_waits: number
           closure_id: string | null
           completed_at: string | null
           contact_id: string | null
@@ -13869,6 +15765,7 @@ export type Database = {
         Returns: {
           attempt_count: number
           available_at: string
+          cadastro_waits: number
           closure_id: string | null
           completed_at: string | null
           contact_id: string | null
@@ -14197,26 +16094,6 @@ export type Database = {
         Args: { p_deleted_at: string }
         Returns: string
       }
-      contacts_trash: {
-        Args: { p_search?: string | null; p_limit?: number | null; p_offset?: number | null }
-        Returns: {
-          id: string
-          name: string
-          phone: string | null
-          company: string | null
-          deleted_at: string
-          purge_after: string
-          days_left: number
-        }[]
-      }
-      restore_contacts: {
-        Args: { p_ids: string[] }
-        Returns: number
-      }
-      purge_contacts: {
-        Args: { p_ids: string[] }
-        Returns: number
-      }
       contacts_count_by_type: {
         Args: { include_legacy?: boolean }
         Returns: {
@@ -14227,6 +16104,18 @@ export type Database = {
       contacts_stats_series: {
         Args: { p_include_legacy?: boolean }
         Returns: Json
+      }
+      contacts_trash: {
+        Args: { p_limit?: number; p_offset?: number; p_search?: string }
+        Returns: {
+          company: string
+          days_left: number
+          deleted_at: string
+          id: string
+          name: string
+          phone: string
+          purge_after: string
+        }[]
       }
       conversation_closure_day: {
         Args: { p_created_at: string }
@@ -14336,6 +16225,7 @@ export type Database = {
         Args: { p_department_id: string; p_move_to?: string }
         Returns: Json
       }
+      delete_department_invite: { Args: { p_invite_id: string }; Returns: Json }
       delete_talkx_campaign: {
         Args: { p_campaign_id: string }
         Returns: string
@@ -14733,9 +16623,75 @@ export type Database = {
         Returns: Json
       }
       evaluate_feature_flags: { Args: never; Returns: string[] }
+      eventos_aplicar_efeito_colaborador: {
+        Args: { p_dados: Json; p_ids: Json; p_tipo: string }
+        Returns: undefined
+      }
+      eventos_finalizar: {
+        Args: {
+          p_destino: string
+          p_erro?: string
+          p_evento_id: string
+          p_ok: boolean
+        }
+        Returns: string
+      }
+      eventos_publicar: {
+        Args: {
+          p_chave_unica?: string
+          p_dados?: Json
+          p_ids?: Json
+          p_origem: string
+          p_tipo: string
+          p_versao?: number
+        }
+        Returns: string
+      }
+      eventos_reaplicar_colaboradores: {
+        Args: { p_limite?: number }
+        Returns: number
+      }
+      eventos_receber: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_ids: Json
+          p_ocorrido_em: string
+          p_origem: string
+          p_tipo: string
+        }
+        Returns: boolean
+      }
+      eventos_reenfileirar: {
+        Args: { p_destino?: string; p_evento_id: string }
+        Returns: number
+      }
+      eventos_reenviar_janela: {
+        Args: { p_ate: string; p_de: string; p_destino: string }
+        Returns: number
+      }
+      eventos_reprocessar_entrada: {
+        Args: { p_evento_id: string }
+        Returns: boolean
+      }
+      eventos_republicar_sem_destino: {
+        Args: { p_limite?: number; p_tipo?: string }
+        Returns: number
+      }
+      eventos_reservar_lote: { Args: { p_limite?: number }; Returns: Json }
       expire_orphan_user_sessions: { Args: never; Returns: number }
       expire_stale_agent_presence: { Args: never; Returns: undefined }
       expire_user_sessions: { Args: never; Returns: number }
+      external_sync_colaborador: {
+        Args: {
+          p_active: boolean
+          p_dp_colaborador_id: string
+          p_email: string
+          p_full_name: string
+          p_phone_e164: string
+        }
+        Returns: undefined
+      }
       fail_crm_sync_outbox: {
         Args: { p_error_code: string; p_id: string; p_lease_token: string }
         Returns: undefined
@@ -14870,6 +16826,15 @@ export type Database = {
         Args: { p_channel_id: string }
         Returns: Json
       }
+      get_chatbot_engine_cron_secret: { Args: never; Returns: string }
+      get_cliente_respondeu_outbox_drain_cron_secret: {
+        Args: never
+        Returns: string
+      }
+      get_cliente_respondeu_secret: {
+        Args: { p_nome: string }
+        Returns: string
+      }
       get_connection_health_check_cron_secret: { Args: never; Returns: string }
       get_connection_instance: {
         Args: { _connection_id: string }
@@ -14888,6 +16853,7 @@ export type Database = {
         }[]
       }
       get_crm_sync_health: { Args: never; Returns: Json }
+      get_csat_dispatch_cron_secret: { Args: never; Returns: string }
       get_department_whatsapp_api_key: {
         Args: { p_department_id: string }
         Returns: string
@@ -15162,6 +17128,15 @@ export type Database = {
       }
       hold_conversation: {
         Args: { p_contact_id: string; p_minutes?: number }
+        Returns: string
+      }
+      hold_conversation_from_device: {
+        Args: {
+          p_connection_id: string
+          p_contact_id: string
+          p_minutes?: number
+          p_owner_user_id?: string
+        }
         Returns: string
       }
       inbox_unread_total: { Args: never; Returns: number }
@@ -15628,7 +17603,8 @@ export type Database = {
       notify_due_reminders: { Args: never; Returns: number }
       notify_due_tasks: { Args: never; Returns: number }
       notify_searchbox_budget: { Args: never; Returns: number }
-      notify_team_mentions: { Args: { p_message_id: string }; Returns: Json }
+      notify_sla_violations: { Args: never; Returns: number }
+      notify_team_mentions: { Args: { p_message_id: string }; Returns: number }
       nps_metrics: {
         Args: { p_from?: string; p_to?: string }
         Returns: {
@@ -15710,6 +17686,16 @@ export type Database = {
       }
       phone_variants: { Args: { p_phone: string }; Returns: string[] }
       pin_message: { Args: { p_message_id: string }; Returns: string }
+      promo_tarefas_agenda_saude: {
+        Args: never
+        Returns: {
+          agendado: boolean
+          ativo: boolean
+          nome: string
+          ultima_execucao: string
+          ultimo_status: string
+        }[]
+      }
       publish_talkx_segment: {
         Args: {
           p_expected_revision: number
@@ -15718,6 +17704,7 @@ export type Database = {
         }
         Returns: Json
       }
+      purge_contacts: { Args: { p_ids: string[] }; Returns: number }
       purge_gmail_account_data: {
         Args: { p_account_id: string; p_confirm: string }
         Returns: Json
@@ -15725,11 +17712,19 @@ export type Database = {
       purge_old_search_events: { Args: never; Returns: number }
       purge_qr_attempts: { Args: never; Returns: number }
       purge_talkx_expired_data: { Args: { p_limit?: number }; Returns: Json }
+      purge_talkx_expired_data_tick: {
+        Args: { p_limit?: number }
+        Returns: Json
+      }
       purge_voice_changer_tmp: {
         Args: { p_limit?: number; p_ttl_hours?: number }
         Returns: Json
       }
       purge_voice_command_logs: {
+        Args: { p_limit?: number; p_retention_days?: number }
+        Returns: Json
+      }
+      purge_voice_command_logs_tick: {
         Args: { p_limit?: number; p_retention_days?: number }
         Returns: Json
       }
@@ -15832,6 +17827,10 @@ export type Database = {
       record_sla_alert: {
         Args: { p_alert_type: string; p_contact_id: string; p_severity: string }
         Returns: string
+      }
+      record_sla_resolution_outcome: {
+        Args: { p_contact_id: string; p_resolved_at?: string }
+        Returns: boolean
       }
       record_talkx_conversion: {
         Args: {
@@ -15944,6 +17943,10 @@ export type Database = {
         Args: { p_contact_id: string; p_tag: string }
         Returns: string[]
       }
+      remove_department_member: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       remove_team_member: {
         Args: { p_conversation_id: string; p_profile_id: string }
         Returns: Json
@@ -16006,6 +18009,10 @@ export type Database = {
       request_department_access: {
         Args: { p_department_id: string }
         Returns: Json
+      }
+      requeue_crm_sync_outbox: {
+        Args: { p_error_code?: string; p_limit?: number; p_status?: string }
+        Returns: number
       }
       require_contact_edit_permission: {
         Args: { p_contact_id: string }
@@ -16086,6 +18093,7 @@ export type Database = {
         Args: { p_message_id: string; p_outcome: string }
         Returns: string
       }
+      restore_contacts: { Args: { p_ids: string[] }; Returns: number }
       restore_talkx_segment: { Args: { p_segment_id: string }; Returns: Json }
       resume_instance: { Args: { p_instance: string }; Returns: number }
       resumo_orcamento_ia: { Args: { p_dias?: number }; Returns: Json }
@@ -17005,6 +19013,277 @@ export type Database = {
         Returns: Json
       }
       talkx_validate_interactive: { Args: { p_value: Json }; Returns: boolean }
+      tarefas_abrir_papel_vago: {
+        Args: {
+          p_escopo: string
+          p_evento_id: string
+          p_papel: string
+          p_sistema: string
+          p_sistema_papel: string
+          p_time_id: string
+        }
+        Returns: string
+      }
+      tarefas_admin_config_listar: { Args: never; Returns: Json }
+      tarefas_admin_config_salvar: { Args: { p_itens: Json }; Returns: Json }
+      tarefas_ajustar_para_janela: {
+        Args: {
+          p_abre?: string
+          p_fecha?: string
+          p_feriados?: string[]
+          p_fuso?: string
+          p_instante: string
+        }
+        Returns: string
+      }
+      tarefas_andar_dias_uteis: {
+        Args: {
+          p_dia: string
+          p_feriados: string[]
+          p_n: number
+          p_sentido: number
+        }
+        Returns: string
+      }
+      tarefas_api_atualizar: {
+        Args: {
+          p_autor_id: string
+          p_patch: Json
+          p_tarefa_id: string
+          p_versao: number
+        }
+        Returns: Json
+      }
+      tarefas_api_listar: {
+        Args: { p_desde_seq?: number; p_responsavel_id: string }
+        Returns: Json
+      }
+      tarefas_aplicar_acesso: {
+        Args: { p_dados: Json; p_evento_id: string; p_tipo: string }
+        Returns: Json
+      }
+      tarefas_aplicar_carteira: {
+        Args: { p_dados: Json; p_evento_id: string }
+        Returns: Json
+      }
+      tarefas_aplicar_colaborador: {
+        Args: { p_dados: Json; p_tipo: string }
+        Returns: Json
+      }
+      tarefas_avaliar_condicao: {
+        Args: { p_condicao: Json; p_dados: Json }
+        Returns: boolean
+      }
+      tarefas_avaliar_folha: {
+        Args: { c: Json; p_dados: Json }
+        Returns: boolean
+      }
+      tarefas_condicao_data: { Args: { p_valor: Json }; Returns: string }
+      tarefas_condicao_valida: {
+        Args: { p_cond: Json; p_nivel?: number }
+        Returns: boolean
+      }
+      tarefas_config: {
+        Args: { p_chave: string; p_padrao: Json }
+        Returns: Json
+      }
+      tarefas_cronometro: {
+        Args: { p_acao: string; p_minutos?: number; p_tarefa_id: string }
+        Returns: Json
+      }
+      tarefas_dia_util: {
+        Args: { p_data: string; p_feriados: string[] }
+        Returns: boolean
+      }
+      tarefas_dias_uteis_entre: {
+        Args: { p_a: string; p_b: string; p_feriados: string[] }
+        Returns: number
+      }
+      tarefas_disponivel: {
+        Args: { p_colaborador_id: string }
+        Returns: boolean
+      }
+      tarefas_eh_dia_util: { Args: { p_data: string }; Returns: boolean }
+      tarefas_fechar_papeis_preenchidos: {
+        Args: { p_tipo: string }
+        Returns: string[]
+      }
+      tarefas_feriados_do_espelho: {
+        Args: { p_cidade?: string; p_uf?: string }
+        Returns: string[]
+      }
+      tarefas_horas_uteis_entre: {
+        Args: { p_fim: string; p_inicio: string }
+        Returns: number
+      }
+      tarefas_meu_colaborador_id: { Args: never; Returns: string }
+      tarefas_modelo_aviso_aprovar: {
+        Args: { p_aprovar?: boolean; p_id: string }
+        Returns: Json
+      }
+      tarefas_modelo_aviso_ligar: {
+        Args: { p_ativo: boolean; p_id: string }
+        Returns: Json
+      }
+      tarefas_modelo_aviso_salvar: { Args: { p_modelo: Json }; Returns: Json }
+      tarefas_ocupantes: {
+        Args: { p_departamento?: string; p_papel: string; p_sistema?: string }
+        Returns: string[]
+      }
+      tarefas_origem: {
+        Args: {
+          p_criado_por_id: string
+          p_regra_id: string
+          p_responsavel_id: string
+        }
+        Returns: string
+      }
+      tarefas_pode: {
+        Args: {
+          p_acao: string
+          p_criado_por_id: string
+          p_responsavel_id: string
+          p_time_id: string
+        }
+        Returns: boolean
+      }
+      tarefas_pode_aprovar_aviso: { Args: never; Returns: boolean }
+      tarefas_pode_configurar: { Args: { p_time_id: string }; Returns: boolean }
+      tarefas_pode_configurar_algum: { Args: never; Returns: boolean }
+      tarefas_pode_mudar_prazo: {
+        Args: { p_criado_por_id: string; p_responsavel_id: string }
+        Returns: boolean
+      }
+      tarefas_pode_na_tarefa: {
+        Args: { p_acao: string; p_tarefa_id: string }
+        Returns: boolean
+      }
+      tarefas_pode_no_anexo: {
+        Args: { p_acao: string; p_caminho: string }
+        Returns: boolean
+      }
+      tarefas_pode_ver_quadro: {
+        Args: { p_quadro_id: string }
+        Returns: boolean
+      }
+      tarefas_prazo_horas_uteis: {
+        Args: { p_horas: number; p_inicio: string }
+        Returns: string
+      }
+      tarefas_preencher_modelo: {
+        Args: { p_dados: Json; p_modelo: string }
+        Returns: string
+      }
+      tarefas_processar_evento: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_origem: string
+          p_tipo: string
+        }
+        Returns: Json
+      }
+      tarefas_proximo_dia_util: {
+        Args: { p_data: string; p_feriados: string[] }
+        Returns: string
+      }
+      tarefas_publicar_ponte: {
+        Args: {
+          p_prazo_anterior: string
+          p_status_anterior: string
+          t: Database["public"]["Tables"]["tarefas"]["Row"]
+        }
+        Returns: string
+      }
+      tarefas_regra_remover: {
+        Args: { p_apagar?: boolean; p_id: string }
+        Returns: Json
+      }
+      tarefas_regra_salvar: { Args: { p_regra: Json }; Returns: Json }
+      tarefas_resolver_responsavel: {
+        Args: {
+          p_base?: string
+          p_dados: Json
+          p_quadro_id?: string
+          p_resp: Json
+          p_time_id: string
+        }
+        Returns: Json
+      }
+      tarefas_responsavel_valido: { Args: { p_resp: Json }; Returns: boolean }
+      tarefas_robo_acao: {
+        Args: {
+          a: Json
+          p_exec: Database["public"]["Tables"]["tarefa_robo_execucoes"]["Row"]
+          p_ordem: number
+          p_robo: Database["public"]["Tables"]["tarefa_robos"]["Row"]
+        }
+        Returns: Json
+      }
+      tarefas_robo_acao_valida: { Args: { a: Json }; Returns: boolean }
+      tarefas_robo_enfileirar: {
+        Args: {
+          p_chave: string
+          p_dados?: Json
+          p_gatilho: string
+          p_robo_id: string
+          p_robo_versao: number
+          p_tarefa_id: string
+        }
+        Returns: string
+      }
+      tarefas_robo_executar: {
+        Args: { p_agora?: string; p_execucao_id: string }
+        Returns: string
+      }
+      tarefas_robo_ligar: {
+        Args: { p_ativo: boolean; p_id: string }
+        Returns: Json
+      }
+      tarefas_robo_salvar: { Args: { p_robo: Json }; Returns: Json }
+      tarefas_robos_reprocessar: {
+        Args: { p_execucao_id: string }
+        Returns: boolean
+      }
+      tarefas_robos_rodar: {
+        Args: { p_agora?: string; p_limite?: number }
+        Returns: Json
+      }
+      tarefas_rodizio_escolher: {
+        Args: {
+          p_chave: string
+          p_criterio: string
+          p_membros: string[]
+          p_quadro_id: string
+          p_time_id: string
+        }
+        Returns: string
+      }
+      tarefas_somar_dias_uteis: {
+        Args: { p_feriados: string[]; p_inicio: string; p_n: number }
+        Returns: string
+      }
+      tarefas_somar_horas_uteis: {
+        Args: {
+          p_abre?: string
+          p_fecha?: string
+          p_feriados?: string[]
+          p_fuso?: string
+          p_horas: number
+          p_inicio: string
+        }
+        Returns: string
+      }
+      tarefas_subtrair_dias_uteis: {
+        Args: { p_feriados: string[]; p_fim: string; p_n: number }
+        Returns: string
+      }
+      tarefas_ultimo_dia_util_ate: {
+        Args: { p_data: string; p_feriados: string[] }
+        Returns: string
+      }
+      tarefas_valor: { Args: { p_campo: string; p_dados: Json }; Returns: Json }
+      tarefas_varrer_atrasos: { Args: { p_agora?: string }; Returns: number }
       toggle_message_favorite: {
         Args: { p_message_id: string }
         Returns: boolean
@@ -17060,6 +19339,7 @@ export type Database = {
       trigger_ai_jobs_tick: { Args: never; Returns: undefined }
       trigger_auto_close_conversations: { Args: never; Returns: undefined }
       trigger_crm_sync_outbox: { Args: never; Returns: number }
+      trigger_csat_dispatch: { Args: never; Returns: undefined }
       trigger_due_scheduled_report_configs: { Args: never; Returns: undefined }
       trigger_pending_multiplix_dispatches: { Args: never; Returns: undefined }
       trigger_talkx_engine_tick: { Args: never; Returns: undefined }

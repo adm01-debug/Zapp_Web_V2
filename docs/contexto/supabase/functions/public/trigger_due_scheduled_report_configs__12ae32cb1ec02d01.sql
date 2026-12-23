@@ -16,6 +16,8 @@ BEGIN
     WHERE is_active
       AND frequency IN ('daily', 'weekly', 'biweekly', 'monthly')
       AND (next_send_at IS NULL OR next_send_at <= now())
+      -- DASH-084: falha registrada segura o ciclo ate o backoff do next_send_at vencer.
+      AND consecutive_failures = 0
     ORDER BY created_at
     LIMIT 20
   LOOP
