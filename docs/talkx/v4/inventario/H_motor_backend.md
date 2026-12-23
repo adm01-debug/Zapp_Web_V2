@@ -296,7 +296,7 @@ Fonte: `docs/talkx/PLANO_TALKX_V3_100_ETAPAS_2026-09-29.md`. V11 já está na `m
 | V84 configurações vivas | backend lê as 6 chaves | seed inválido `default_speed_profile='balanced'`; `GRANT ALL` a `anon` em `talkx_settings` |
 | V85 alertas | N8N, Sentry | alerta de "sending sem `sent_at` >30 min" detecta o risco 1, não corrige; sem leitura de `net._http_response` |
 | V86–V87 importação | tabelas, CSV, matcher | mock 15 aceita `.xlsx`; `contacts` não tem coluna de documento (CPF/CNPJ) |
-| V88–V90 CRM 360 | vínculos, pendentes, conversão via Bitrix | o CRM real do projeto é o Supabase `pgxfvjmuubtbowutlide` + `crm_contact_links` (já existe, 0 linhas); `talkx_crm_links` duplicaria; mock mostra HubSpot/Salesforce/Pipedrive/RD |
+| V88–V90 CRM 360 | vínculos, pendentes, conversão via Bitrix (o Bitrix saiu em 2026-12-21 — Onda 1; a conversão passa a entrar pelo webhook do `talkx-link`) | o CRM real do projeto é o Supabase `pgxfvjmuubtbowutlide` + `crm_contact_links` (já existe, 0 linhas); `talkx_crm_links` duplicaria; mock mostra HubSpot/Salesforce/Pipedrive/RD |
 | V98 banco limpo | replay, ledger, catálogo | policy `talkx_blacklist_update` alterada sem criação em migration (`M:20260910100000`) |
 | V99 smoke | 5 contatos internos, ciclo completo | 5 contatos cabem em uma invocação: não expõe o risco 1; falta caso com ≥ 50 destinatários e com queda de invocação |
 
