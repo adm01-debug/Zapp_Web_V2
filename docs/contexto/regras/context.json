@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "e568a975cdf451bf5830a2d5df203dcab1247d9f",
+  "sha": "bc48155a13f365ddadea8374f249cc78e7026134",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-23 01:49 UTC",
-  "files_total": 15446,
+  "generated_at": "2026-12-23 06:20 UTC",
+  "files_total": 15450,
   "code_files": 8894,
   "code_lines": 1359830
  },
@@ -489953,10 +489953,22 @@
   }
  },
  "git": {
-  "sha": "e568a975cdf451bf5830a2d5df203dcab1247d9f",
+  "sha": "bc48155a13f365ddadea8374f249cc78e7026134",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "bc48155a",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(design): auditoria de refinamento e plano de 150 etapas (#4478)",
+    "files": [
+     "docs/auditoria-design/AUDITORIA.md",
+     "docs/auditoria-design/BRIEFING.md",
+     "docs/auditoria-design/PADRAO-ALVO.md",
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
    {
     "sha": "e568a975",
     "date": "2026-12-22",
@@ -490347,15 +490359,6 @@
     "files": [
      "docs/pendencias/edges-orfas-sem-tela.md"
     ]
-   },
-   {
-    "sha": "a9ca8cba",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs(pendências): separa as 9 edges órfãs entre lacuna de tela e infraestrutura (#4304)",
-    "files": [
-     "docs/pendencias/edges-orfas-sem-tela.md"
-    ]
    }
   ],
   "hot_files": [
@@ -490373,10 +490376,6 @@
    ],
    [
     "supabase/functions/sync-call-records/index.ts",
-    3
-   ],
-   [
-    "docs/pendencias/edges-orfas-sem-tela.md",
     3
    ],
    [
@@ -490400,6 +490399,26 @@
     2
    ],
    [
+    "docs/pendencias/edges-orfas-sem-tela.md",
+    2
+   ],
+   [
+    "docs/auditoria-design/AUDITORIA.md",
+    1
+   ],
+   [
+    "docs/auditoria-design/BRIEFING.md",
+    1
+   ],
+   [
+    "docs/auditoria-design/PADRAO-ALVO.md",
+    1
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    1
+   ],
+   [
     "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts",
     1
    ],
@@ -490421,22 +490440,6 @@
    ],
    [
     "docs/auditoria/orfaos-2026-12-14/itens.csv",
-    1
-   ],
-   [
-    "docs/auditoria/orfaos-2026-12-17/README.md",
-    1
-   ],
-   [
-    "docs/auditoria/orfaos-2026-12-17/inventario.json",
-    1
-   ],
-   [
-    "docs/audits/PRS-FECHADAS-SEM-MERGE-2026-12-18.md",
-    1
-   ],
-   [
-    "docs/contexto/supabase/functions/public/save_talkx_template__d5e6bcee4db868a3.sql",
     1
    ]
   ]

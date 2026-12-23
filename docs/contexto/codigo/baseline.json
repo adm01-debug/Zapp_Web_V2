@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e568a975cdf451bf5830a2d5df203dcab1247d9f",
+  "commit": "bc48155a13f365ddadea8374f249cc78e7026134",
   "branch": "main",
-  "data_commit": "2026-12-23T01:17:07Z",
+  "data_commit": "2026-12-23T05:55:59Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "bc48155a",
+    "data": "2026-12-23",
+    "assunto": "docs(design): auditoria de refinamento e plano de 150 etapas (#4478)"
+   },
    {
     "sha": "e568a975",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "39f3762b",
     "data": "2026-12-21",
     "assunto": "perf(inbox): computar o contexto de visibilidade uma vez, nao 2.543 vezes por chamada (#4311)"
-   },
-   {
-    "sha": "bf85a591",
-    "data": "2026-12-21",
-    "assunto": "docs(pendencias): tarefas-api não tem consumidor e deixa o deploy de edges vermelho há 10 runs (#4309)"
    }
   ],
-  "arquivos_mudados_7d": 538,
+  "arquivos_mudados_7d": 522,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 176
+    "mudancas": 175
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 155
+    "mudancas": 153
    },
    {
     "pasta": "src/lib/__tests__",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15582,
+  "arquivos_total": 15586,
   "arquivos_codigo": 5710,
   "linhas_codigo": 1050699,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 3149,
   "workflows": 26,
   "scripts": 477,
-  "docs_md": 4043
+  "docs_md": 4047
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

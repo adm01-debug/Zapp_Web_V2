@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (5046)",
-   "Markdown (4043)",
+   "Markdown (4047)",
    "SQL (3211)",
    "JSON (1945)",
    "JavaScript (543)",
@@ -1617,6 +1617,10 @@
   {
    "pasta": "docs/evidencias",
    "arquivos_md": 5
+  },
+  {
+   "pasta": "docs/auditoria-design",
+   "arquivos_md": 4
   },
   {
    "pasta": "docs/telefonia",
