@@ -27,7 +27,7 @@ Cada edge foi lida inteira, com o `index.ts` e o que ele importa. Toda afirmaç�
 | `talkx-scheduler` | não é de tela | tick de um minuto do motor do Talk X; dispara `talkx-send` por cron, segredo do cron vem do Vault por RPC |
 | `talkx-storage-purge` | não é de tela, **mas é o único consumidor de uma fila que ninguém drena** | ver abaixo |
 | `talkx-data-jobs` | não é de tela | projeta atributos do CRM externo em `talkx_contact_attributes` por cron |
-| `tarefas-api` | **sem consumidor, e reprova o smoke do deploy** | ver abaixo |
+| `tarefas-api` | **resolvida (23/12/2026)** | `verify_jwt = false`; não é mais órfã |
 | `send-rate-limit-alert` | não é de tela | grava bloqueio em `blocked_ips` e alerta admins; exige `INTERNAL_ALERT_SECRET` (`index.ts:62`), fail-closed |
 
 ## `external-db-bridge`: a allowlist inteira aponta para fora do banco oficial
@@ -74,7 +74,13 @@ Achado colateral: `voice-changer-tmp` é um bucket com 4 policies de storage, **
 para a ElevenLabs e nunca toca no bucket. Mesmo assim o cron `voice-changer-tmp-purge` roda de
 hora em hora sobre ele. Apagar bucket é destrutivo: decisão do dono.
 
-## `tarefas-api`: ninguém a chama, e ela deixa o deploy de edges vermelho
+## `tarefas-api`: RESOLVIDA em 23/12/2026 — `verify_jwt = false`
+
+> **Desfecho.** Escolhido o caminho 1: é para outro sistema ("Minhas tarefas" do Zapp e
+> qualquer hospedeiro do kit), então `supabase/config.toml` agora declara
+> `[functions.tarefas-api] verify_jwt = false` e a assinatura HMAC
+> (`PROMO_TAREFAS_WEBHOOK_SECRETS`, fail-closed) é quem autentica — o mesmo desenho da
+> `tarefas-inbox`. O texto abaixo fica como histórico do diagnóstico.
 
 A edge é a ponta "leitura/mudança das tarefas por outro sistema" do kit vendorizado
 `promo-tarefas` (`.promo-tarefas.lock`: `edge/tarefas-api` → `supabase/functions/tarefas-api`).
@@ -121,12 +127,19 @@ O tratamento servidor-a-servidor resolveu três das quatro. São **10 runs segui
 desde 15/12 — o que importa não é a cor em si, mas que uma falha nova de deploy chega escondida
 atrás de uma vermelha crônica.
 
+**MEDIDO em 23/12/2026** (probe direto, sem credencial): POST com `Origin: https://edge-smoke.invalid`
+devolveu `401 {"code":"UNAUTHORIZED_NO_AUTH_HEADER"}` **sem** `access-control-allow-origin`
+— ou seja, quem respondeu foi o gateway (`verify_jwt = true`), não o handler. Mesma sonda
+usada pelo smoke.
+
 **NÃO VERIFICADO**: o status e o `access-control-allow-origin` que o probe realmente recebeu.
 Eles estão em `checks.credential_gate` dentro do artifact `edge-smoke-evidence.json` de cada run,
 que esta sessão não consegue baixar — o host do blob de artifacts do Actions
 (`productionresultssa5.blob.core.windows.net`) não está na allowlist de rede desta sessão.
 
 ### A decisão é do dono, e são três caminhos excludentes
+
+_(já decidido: caminho 1, em 23/12/2026 — ver o desfecho no início da seção)_
 
 1. **É para outro sistema**: declarar `verify_jwt = false` e deixar o HMAC autenticar, como nas
    outras três. Abre a função ao gateway — contraria o comentário que está hoje no `config.toml`.
