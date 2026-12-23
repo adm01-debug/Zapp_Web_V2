@@ -35,6 +35,14 @@ const STATUS_PATH = join(ROOT, 'docs/talkx/v4/STATUS.md');
 /** Avaliação verificada do plano (fonte canônica do estado atual). Somente leitura. */
 export const P046_JSON = join(ROOT, 'docs/reconciliation/tasks/P046.json');
 
+/**
+ * Registro de etapas CANCELADAS por decisão do dono, fora do pacote congelado
+ * P046.json (ex.: X039, substituída pelo webhook de venda fechada — decisão D3 do
+ * plano de remoção do Bitrix24). Cancelada não conta como concluída: sai do total
+ * ativo e não prende o placar para sempre. Ver docs/talkx/v4/etapas-canceladas.json.
+ */
+export const CANCELADAS_JSON = join(ROOT, 'docs/talkx/v4/etapas-canceladas.json');
+
 /** Único estado que significa etapa concluída na avaliação verificada. */
 export const STATUS_CONCLUIDO = 'DONE_VERIFIED';
 
@@ -147,6 +155,27 @@ export function loadAvaliacoes(jsonPath = P046_JSON) {
  * Rejeita ID ausente (etapa sem avaliação) e ID desconhecido (avaliação sem etapa)
  * em vez de produzir uma contagem incompleta em silêncio. Devolve Map `id` → estado.
  */
+/**
+ * Carrega docs/talkx/v4/etapas-canceladas.json: Map `id` → motivo.
+ * Rejeita forma errada, id fora do formato `X<NNN>` e cancelada sem motivo.
+ */
+export function loadCanceladas(jsonPath = CANCELADAS_JSON) {
+  const doc = JSON.parse(readFileSync(jsonPath, 'utf8'));
+  const canceladas = doc && doc.canceladas;
+  if (!canceladas || typeof canceladas !== 'object' || Array.isArray(canceladas)) {
+    throw new Error('etapas-canceladas.json não traz o objeto `canceladas`');
+  }
+  const byId = new Map();
+  for (const [id, motivo] of Object.entries(canceladas)) {
+    if (!/^X\d{3}$/.test(id)) throw new Error(`id de etapa cancelada inválido: ${id}`);
+    if (typeof motivo !== 'string' || motivo.trim() === '') {
+      throw new Error(`etapa cancelada sem motivo: ${id}`);
+    }
+    byId.set(id, motivo);
+  }
+  return byId;
+}
+
 export function parearEtapas(etapas, avaliacoes) {
   for (const e of etapas) {
     if (!avaliacoes.has(e.id)) throw new Error(`avaliação ausente para a etapa: ${e.id}`);
@@ -241,11 +270,23 @@ export function detectDoneSteps(ref, knownIds, cwd = ROOT) {
   return extractStepIds(gitLogTitles(ref, cwd), knownIds);
 }
 
-/** Calcula o status: etapas concluídas por fase e elementos fechados por tela. */
-export function computeStatus(etapas, elementos, doneSet) {
-  // elemento -> conjunto de etapas que o citam em `fecha`.
+/**
+ * Calcula o status: etapas concluídas por fase e elementos fechados por tela.
+ * `canceladas` (Map id → motivo) são etapas canceladas por decisão do dono: NÃO contam
+ * como concluídas, saem do total ativo e deixam de citar elementos do mock. Cancelada
+ * que também está em `doneSet`, ou id inexistente, é erro (nunca contagem silenciosa).
+ */
+export function computeStatus(etapas, elementos, doneSet, canceladas = new Map()) {
+  const etapaIds = new Set(etapas.map((e) => e.id));
+  for (const id of canceladas.keys()) {
+    if (!etapaIds.has(id)) throw new Error(`etapa cancelada inexistente: ${id}`);
+    if (doneSet.has(id)) throw new Error(`etapa cancelada também está concluída: ${id}`);
+  }
+
+  // elemento -> conjunto de etapas ATIVAS que o citam em `fecha`.
   const citing = new Map();
   for (const e of etapas) {
+    if (canceladas.has(e.id)) continue;
     for (const fid of e.fecha || []) {
       if (!/^T\d{2}-\d{3}$/.test(fid)) continue; // só elementos do mock são por tela
       if (!citing.has(fid)) citing.set(fid, new Set());
@@ -256,6 +297,7 @@ export function computeStatus(etapas, elementos, doneSet) {
   let doneCount = 0;
   const fases = new Map();
   for (const e of etapas) {
+    if (canceladas.has(e.id)) continue;
     const concluida = doneSet.has(e.id);
     if (concluida) doneCount++;
     if (!fases.has(e.fase)) fases.set(e.fase, { total: 0, concluidas: 0 });
@@ -281,7 +323,18 @@ export function computeStatus(etapas, elementos, doneSet) {
     if (fechado) fechadosTotal++;
   }
 
-  return { etapas, doneCount, fases, telas, fechadosTotal, elementosTotal };
+  const canceladasIds = [...canceladas.keys()].sort();
+  return {
+    etapas,
+    doneCount,
+    fases,
+    telas,
+    fechadosTotal,
+    elementosTotal,
+    etapasAtivas: etapas.length - canceladasIds.length,
+    canceladas: canceladasIds,
+    canceladasCount: canceladasIds.length,
+  };
 }
 
 /** Gera o markdown determinístico do STATUS.md (sem timestamps voláteis). */
@@ -299,7 +352,13 @@ export function generateMarkdown(status) {
   L.push('');
   L.push('## Etapas concluídas');
   L.push('');
-  L.push(`**${status.doneCount} de ${status.etapas.length}** concluídas.`);
+  L.push(`**${status.doneCount} de ${status.etapasAtivas ?? status.etapas.length}** concluídas.`);
+  if ((status.canceladasCount ?? 0) > 0) {
+    L.push('');
+    L.push(
+      `> ${status.canceladasCount} etapa(s) cancelada(s) por decisão do dono, fora da contagem: ${status.canceladas.join(', ')} (ver \`docs/talkx/v4/etapas-canceladas.json\`).`,
+    );
+  }
   L.push('');
   L.push('| Fase | Concluídas | Total |');
   L.push('|---|---|---|');
@@ -335,8 +394,11 @@ export function main(argv = process.argv.slice(2)) {
   // Fonte de verdade: a avaliação verificada de P046.json, casada por ID.
   const avaliacoes = parearEtapas(etapas, loadAvaliacoes());
   const doneSet = verifiedDoneSteps(avaliacoes);
-  const status = computeStatus(etapas, elementos, doneSet);
+  const canceladas = loadCanceladas();
+  const status = computeStatus(etapas, elementos, doneSet, canceladas);
   const md = generateMarkdown(status);
+  const resumoCanceladas =
+    status.canceladasCount > 0 ? `, ${status.canceladasCount} cancelada(s)` : '';
 
   // Diagnóstico: marcadores históricos de entrega que ainda NÃO são conclusão
   // verificada. Não entram no placar (nem no STATUS.md) — só informam o operador.
@@ -355,14 +417,14 @@ export function main(argv = process.argv.slice(2)) {
       process.exit(1);
     }
     process.stdout.write(
-      `STATUS.md confere: ${status.doneCount}/200 etapas, ${status.fechadosTotal}/${status.elementosTotal} elementos.${nota}\n`,
+      `STATUS.md confere: ${status.doneCount}/${status.etapasAtivas} etapas ativas${resumoCanceladas}, ${status.fechadosTotal}/${status.elementosTotal} elementos.${nota}\n`,
     );
     return;
   }
 
   writeFileSync(STATUS_PATH, md);
   process.stdout.write(
-    `STATUS.md gerado: ${status.doneCount}/200 etapas, ${status.fechadosTotal}/${status.elementosTotal} elementos.${nota}\n`,
+    `STATUS.md gerado: ${status.doneCount}/${status.etapasAtivas} etapas ativas${resumoCanceladas}, ${status.fechadosTotal}/${status.elementosTotal} elementos.${nota}\n`,
   );
 }
 

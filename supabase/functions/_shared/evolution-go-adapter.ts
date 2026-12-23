@@ -173,6 +173,9 @@ export function translateGoPayload(payload: Record<string, unknown>): Record<str
       id: str(info.ID),
       remoteJid: chat,
       fromMe: info.IsFromMe === true,
+      // Resposta dada fora do Zapp em conversa @lid: o telefone do contato só vem em RecipientAlt.
+      // Sem ele, o destinatário resolvido era o nosso número (participant) e a mensagem se perdia.
+      ...(info.IsFromMe === true && str(info.RecipientAlt) ? { remoteJidAlt: str(info.RecipientAlt) } : {}),
       ...(senderBase && chat && senderBase !== chat ? { participant: sender } : {}),
     };
 

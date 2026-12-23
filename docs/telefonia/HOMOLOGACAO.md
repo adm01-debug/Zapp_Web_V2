@@ -4,7 +4,8 @@ Artefato da etapa **T87** e do achado **TEL-RUNTIME-001** ("Persistência SIP e 
 gravação não encerram homologação real").
 
 A persistência da chamada (`upsert_my_call`, T11) e o código de gravação
-(`get-call-recording`/`sync-call-records`, T71–T74) **existem e têm teste**, mas o aceite do
+(`get-call-recording`, T73; a reconciliação `sync-call-records` saiu do código na Onda 1 da
+remoção do Bitrix24, 2026-12-21) **existem e têm teste**, mas o aceite do
 módulo não é "código presente": é **uma chamada real da linha atravessando
 início/atendimento/fim no mesmo UUID, com `provider_call_id`/`end_reason` preenchidos e áudio
 correto**, e a consulta posterior mostrando **zero linhas novas presas**. Isso só se fecha com
@@ -18,9 +19,10 @@ preenche.
    chip **VoIP verde** (registro SIP ativo).
 2. Linha SIP e celular de teste disponíveis, mais uma linha WhatsApp (`wpp2`) habilitada para o
    cenário 8.
-3. Para o áudio das gravações: `BITRIX_WEBHOOK_URL` configurado na Edge `sync-call-records`.
-   Enquanto ele não existir, `recording_status` fica `none` em toda chamada — o cenário registra
-   o resíduo, não um falso "sem gravação".
+3. Para o áudio das gravações: não há fonte de gravação desde a Onda 1 da remoção do Bitrix24
+   (`BITRIX_WEBHOOK_URL`) — a Edge `sync-call-records` saiu do código em 2026-12-21. Sem fonte,
+   `recording_status` fica `none` em toda chamada — o cenário registra o resíduo, não um falso
+   "sem gravação".
 4. Quem acompanha a homologação roda a consulta abaixo **depois de cada cenário**, sem expor
    credenciais, e cola o recibo na tabela.
 
@@ -104,7 +106,8 @@ sem recibo, o cenário não conta como concluído.)_
 
 - **Execução com a operadora:** os 9 cenários exigem uma pessoa ao telefone e a linha
   provisionada; nenhum agente fecha isso sozinho na máquina.
-- **Áudio/gravação:** depende de `BITRIX_WEBHOOK_URL` configurado na Edge `sync-call-records`;
-  sem ele, `recording_status` fica `none`.
+- **Áudio/gravação:** depende de um provedor de gravação; a fonte anterior (Bitrix24, Edge
+  `sync-call-records`) saiu do código na Onda 1 da remoção do Bitrix24 (2026-12-21). Sem fonte,
+  `recording_status` fica `none`.
 - **Provisionamento SIP:** houve 503 documentado no passado; conferir antes de começar que a
   `get-sip-password` publicada devolve os 5 campos e o chip fica verde.

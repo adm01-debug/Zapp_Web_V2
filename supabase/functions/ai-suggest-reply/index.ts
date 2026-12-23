@@ -7,6 +7,7 @@ import { enforceAiGuards } from "../_shared/ai-guards.ts";
 import { SuggestedRepliesEnvelope, buildAiEnvelope, parseModelOutput } from "../_shared/ai-response-contracts.ts";
 import { podeEnviar, blocoContextoContato } from "../_shared/ai-contexto-contato.ts";
 import { conferirSugestoes, temPromessaNaoConfirmada } from "../_shared/ai-verificador-promessas.ts";
+import { buildKbSearchQuery } from "../_shared/kb-search.ts";
 
 /**
  * Seam de teste (mesmo padrão do `ai-auto-tag`): o handler exportado recebe os
@@ -75,6 +76,12 @@ export async function handleAiSuggestReply(
         : null;
 
       if (lastClientMessage) {
+        // IA-084: a RPC usa `websearch_to_tsquery` (AND) — a mensagem bruta só
+        // casava artigo se todas as palavras estivessem nele. A consulta vai com
+        // os termos significativos unidos por OR, o mesmo pré-processamento do
+        // `chatbot-l1`. Sem termo significativo (ex.: "Oi, bom dia") não há o
+        // que buscar: chamar a RPC com "" faria o ILIKE '%%' casar tudo.
+        const kbQuery = buildKbSearchQuery(lastClientMessage);
         // Seam `deps.searchKnowledgeBase` existe só para o teste rodar o
         // handler real offline; o default é o RPC real. Erro no RPC: o
         // contexto fica vazio de forma explícita — sem fallback para artigos
@@ -82,9 +89,12 @@ export async function handleAiSuggestReply(
         const searchKB = deps.searchKnowledgeBase ??
           ((q: string, max: number) =>
             supabase.rpc('search_knowledge_base', { search_query: q, max_results: max }));
-        const searchResult = await searchKB(lastClientMessage, 5) as
-          | { data?: Array<{ category?: string; title: string; content: string; rank: number }> | null; error?: unknown }
-          | null;
+        const searchResult = kbQuery
+          ? await searchKB(kbQuery, 5) as {
+            data?: Array<{ category?: string; title: string; content: string; rank: number }> | null;
+            error?: unknown;
+          } | null
+          : null;
         const relevantArticles = searchResult?.data;
         if (searchResult && "error" in searchResult && (searchResult as { error?: unknown }).error) {
           knowledgeContext = '';

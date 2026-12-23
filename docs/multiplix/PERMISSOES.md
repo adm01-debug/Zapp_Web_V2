@@ -32,7 +32,7 @@ left join auth.users u on u.id = c.user_id;
 
 3.833 empresas têm `companies.user_id` preenchido — **zero** batem com `auth.users`
 do próprio Singu. Não é referência a usuário nenhum reconhecível (provavelmente
-resíduo de import do Bitrix). **A carteira real é outra tabela:**
+resíduo de import do Bitrix24, removido do ecossistema em dez/2026). **A carteira real é outra tabela:**
 
 - `public.customers.vendedor_id` (integer) → `public.users.id` (staff interno do
   Singu, tabela própria `id/name/email/is_vendedor/is_active/departamento`, **não**

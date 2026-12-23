@@ -16,6 +16,8 @@ import {
   detectDoneSteps,
   computeStatus,
   generateMarkdown,
+  loadCanceladas,
+  CANCELADAS_JSON,
   resolveGit,
 } from './v4-status.mjs';
 
@@ -221,6 +223,72 @@ test('computeStatus: IDs CAP-* e dados:* em fecha não afetam o placar por tela'
   const s = computeStatus(etapas, [], new Set(['X001']));
   assert.equal(s.doneCount, 1);
   assert.equal(s.elementosTotal, 0);
+});
+
+test('computeStatus: etapa cancelada não conta como concluída nem entra no total ativo', () => {
+  const etapas = [
+    { id: 'X001', fase: 3, fecha: [] },
+    { id: 'X039', fase: 3, fecha: [] },
+  ];
+  const s = computeStatus(etapas, [], new Set(['X001']), new Map([['X039', 'substituída']]));
+  assert.equal(s.doneCount, 1);
+  assert.equal(s.etapas.length, 2); // etapas.json segue com todas as etapas
+  assert.equal(s.etapasAtivas, 1);
+  assert.equal(s.canceladasCount, 1);
+  assert.deepEqual(s.canceladas, ['X039']);
+  assert.equal(s.fases.get(3).total, 1); // a fase não deve à etapa cancelada
+});
+
+test('computeStatus: etapa cancelada não fecha o elemento que ela citava', () => {
+  const etapas = [
+    { id: 'X001', fase: 3, fecha: ['T01-001'] },
+    { id: 'X039', fase: 3, fecha: ['T01-001'] },
+  ];
+  const elementos = [{ id: 'T01-001', tela: '01', hoje: 'AUSENTE' }];
+  const canceladas = new Map([['X039', 'substituída']]);
+  const s = computeStatus(etapas, elementos, new Set(['X001']), canceladas);
+  assert.equal(s.telas.get('01').fechados, 1); // só a ativa concluída fecha
+  // Elemento citado APENAS pela etapa cancelada não fecha por vacância.
+  const so = [{ id: 'X039', fase: 3, fecha: ['T01-002'] }];
+  const elementos2 = [{ id: 'T01-002', tela: '01', hoje: 'AUSENTE' }];
+  const s2 = computeStatus(so, elementos2, new Set(), new Map([['X039', 'substituída']]));
+  assert.equal(s2.telas.get('01').fechados, 0);
+});
+
+test('computeStatus: cancelada inexistente ou também concluída é erro', () => {
+  const etapas = [{ id: 'X001', fase: 0, fecha: [] }];
+  assert.throws(
+    () => computeStatus(etapas, [], new Set(), new Map([['X039', 'x']])),
+    /etapa cancelada inexistente: X039/,
+  );
+  assert.throws(
+    () => computeStatus(etapas, [], new Set(['X001']), new Map([['X001', 'x']])),
+    /cancelada também está concluída: X001/,
+  );
+});
+
+test('loadCanceladas: lê o registro real e rejeita id inválido ou motivo vazio', () => {
+  const real = loadCanceladas(CANCELADAS_JSON);
+  assert.ok(real.has('X039'));
+  assert.ok(String(real.get('X039')).length > 20);
+
+  const dir = mkdtempSync(join(tmpdir(), 'v4-cancel-'));
+  const p = join(dir, 'canceladas.json');
+  writeFileSync(p, JSON.stringify({ canceladas: { 'X39': 'motivo' } }));
+  assert.throws(() => loadCanceladas(p), /id de etapa cancelada inválido: X39/);
+  writeFileSync(p, JSON.stringify({ canceladas: { X039: '  ' } }));
+  assert.throws(() => loadCanceladas(p), /etapa cancelada sem motivo: X039/);
+  writeFileSync(p, JSON.stringify({ outras: {} }));
+  assert.throws(() => loadCanceladas(p), /não traz o objeto `canceladas`/);
+});
+
+test('generateMarkdown: declara as etapas canceladas fora da contagem', () => {
+  const etapas = [{ id: 'X001', fase: 0, fecha: [] }, { id: 'X039', fase: 0, fecha: [] }];
+  const s = computeStatus(etapas, [], new Set(['X001']), new Map([['X039', 'substituída pelo webhook']]));
+  const md = generateMarkdown(s);
+  assert.match(md, /\*\*1 de 1\*\* concluídas/);
+  assert.match(md, /etapas-canceladas\.json/);
+  assert.match(md, /X039/);
 });
 
 test('generateMarkdown: determinístico, declara P046.json como fonte e não trata marcador histórico como conclusão', () => {
