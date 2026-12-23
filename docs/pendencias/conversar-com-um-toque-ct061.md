@@ -2,6 +2,7 @@
 
 - **Estado**: PARCIAL
 - **Em andamento**: PR #3949 (trata deste item; conferir o estado antes de refazer)
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
@@ -17,6 +18,11 @@ Conversar com um toque.
 - **Planejado**: Card, lista e ficha
 - **Existe hoje** (evidência da auditoria): "Conversar" em card/lista/tabela (ContactContentArea)
 - **Falta**: Medir 1 toque na ficha nova
+- **Fechamento (13/12/2026)**: medido no código — o botão **Conversar** já existe e chama `onOpenChat(contact.id)`
+  nas quatro superfícies: card (`ContactCard`), lista (`ContactListItem`), tabela (`ContactsTable.tsx:309`) e a ficha
+  (`ContactDetailPanel.tsx:661`, botão primário ao lado de Editar, largura total no mobile). Um toque abre o inbox.
+  Ponto cego do card: **zero teste** cobria o toque na ficha ? adicionado `ContactDetailPanel.ct061.test.tsx`
+  provando que um clique dispara `onOpenChat` com o id do contato. Nada a reimplementar.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
