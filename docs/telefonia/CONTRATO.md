@@ -85,7 +85,7 @@ ringing | answered | ended | missed | busy | failed | cancelled | declined
 |---|---|---|
 | D1 | Ramal SIP compartilhado (`phone1`) | **(a)** manter e sinalizar conflito de registro; ramal por agente fica como P2 |
 | D2 | Ligação de saída por WhatsApp | **(a)** só receber eventos; opção visível e desabilitada, com motivo honesto |
-| D3 | Gravações | **reconciliar com o Bitrix24** (`voximplant.statistic.get`) — decidido por Joaquim em 29/09 e entregue em T71–T74 (Edges `sync-call-records` e `get-call-recording`). Sem fonte, `recording_status` fica `none` e o player não renderiza (`src/hooks/calls/useCallRecording.ts:58`) |
+| D3 | Gravações | **descontinuada a reconciliação com o Bitrix24** (Onda 1 do plano de remoção do Bitrix24, 2026-12-21): `sync-call-records` saiu do código; ficam o player (T67) e a Edge `get-call-recording` (T73), sem provedor de gravação. Sem fonte, `recording_status` fica `none` e o player não renderiza (`src/hooks/calls/useCallRecording.ts:58`) |
 | D4 | Escopo "Todas as ligações" | **(a)** seletor só para admin/supervisor |
 | D5 | Linhas por página | **8** |
 | D6 | KPIs respondem a busca/filtros? | **não** (escopo + período + canal, com rótulo explícito) |
