@@ -1,6 +1,6 @@
 # CT-052 — Avatar foto/iniciais estáveis
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE (12/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 04 · **Seção**: 3.2 Plano Contatos por jornada — CT-001 a CT-130 (08/10)
 
@@ -13,10 +13,10 @@ Avatar foto/iniciais estáveis.
 ## Estado real conferido
 
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
-- **Planejado**: Cor estável
-- **Existe hoje** (evidência da auditoria): Avatar + iniciais existem
-- **Falta**: Cor estável por pessoa
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Planejado**: Cor estável por pessoa
+- **Existe hoje**: `src/lib/avatar-colors.ts:11-28` — paleta de 8 pares `bg`/`text` e `hashName` (hash de 32 bits do nome) com `getAvatarColor(name)` escolhendo `hash % PALETTES.length`; `getInitials` (:30-39) devolve iniciais estáveis.
+- **Uso real**: 18 componentes consomem `getAvatarColor`/`getInitials` (ex.: `ContactCompareDialog.tsx:12,103`, `ContactMapView.tsx:9,205`, `ContactNotes.tsx:16,328`, `ContactPortrait.tsx:2`).
+- **Verificação byte-a-byte**: feita em 12/12/2026 — a mesma pessoa recebe sempre a mesma cor, em qualquer tela; nada pendente.
 
 ## Camadas afetadas
 
@@ -38,3 +38,7 @@ Nenhuma registrada.
 
 - Cor estável
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Histórico
+
+- **12/12/2026** — Fechado ENTREGUE com verificação byte-a-byte no código de `origin/main`.
