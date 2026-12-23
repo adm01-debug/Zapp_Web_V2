@@ -8,7 +8,7 @@
   },
   "summary": {
     "function_count": 102,
-    "source_file_count": 221,
+    "source_file_count": 222,
     "verify_jwt_true": 81,
     "verify_jwt_false": 21
   },
@@ -528,6 +528,11 @@
       "path": "supabase/functions/_shared/validation.ts",
       "bytes": 24848,
       "sha256": "1cbbd24b437952e059136507b02bde62437aa91218980401c5473bdb5c23b260"
+    },
+    {
+      "path": "supabase/functions/_shared/voice-consulta.ts",
+      "bytes": 8318,
+      "sha256": "6fc0a070ca2cda55805d56e968277213523bc7ca571112386711243ec06acd0a"
     },
     {
       "path": "supabase/functions/_shared/voice-copilot-authz.ts",
@@ -1081,8 +1086,8 @@
     },
     {
       "path": "supabase/functions/voice-agent/index.ts",
-      "bytes": 11135,
-      "sha256": "3f48540c036d7b10cf2af33a30091a9bc061da0725ba4aec47f61d5ab557e827"
+      "bytes": 17582,
+      "sha256": "ea301224ff9723ff37d7f4dbd1c54bfb8ee678ed6b26646d183ff0e74d6a8567"
     },
     {
       "path": "supabase/functions/voice-changer/index.ts",
@@ -3242,7 +3247,7 @@
       "name": "voice-agent",
       "entrypoint": "supabase/functions/voice-agent/index.ts",
       "verify_jwt": true,
-      "source_sha256": "af9af8882f6a3c855d3e1afc20bd9b2f4f352e7a62a7bbcdf427cf8f945d408f",
+      "source_sha256": "eb3626803e63dbe98c295a8aef8c0305340e0293e089f903e3e2bccd06af9d3c",
       "source_files": [
         "supabase/functions/_shared/ai-auth.ts",
         "supabase/functions/_shared/ai-budget.ts",
@@ -3265,6 +3270,7 @@
         "supabase/functions/_shared/secure-random.ts",
         "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
+        "supabase/functions/_shared/voice-consulta.ts",
         "supabase/functions/voice-agent/index.ts"
       ]
     },
@@ -3386,5 +3392,5 @@
       ]
     }
   ],
-  "manifest_sha256": "9444c5968157e8812082f3c5b9574a92e54c996ebce7fea063d1a8943c3cf76f"
+  "manifest_sha256": "65341620e1afdbdd62134fb1e675e826d145079351c24fe119f94d8233c299a1"
 }
