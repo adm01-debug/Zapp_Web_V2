@@ -18,7 +18,7 @@ Quem decide o canal é o hook; a tela (`CallChannelBadge`) só apresenta.
 | `unavailable` | não | não | não | `voip_unavailable` |
 | `idle` | não | não | não | `voip_not_configured` |
 
-`canRecord` continua `false` em todos os estados: o app **não captura áudio**. A gravação, quando existir, vem do provedor (Bitrix24) — o front só entrega o áudio já gravado, pela Edge `get-call-recording`, e só com `recording_status = 'available'`. Falta configurar `BITRIX_WEBHOOK_URL`.
+`canRecord` continua `false` em todos os estados: o app **não captura áudio**. A gravação vinha do provedor (Bitrix24) e a fonte saiu do repositório na Onda 1 do plano de remoção do Bitrix24; o front continua entregando o áudio já gravado pela Edge `get-call-recording`, e só com `recording_status = 'available'`, mas hoje nenhuma fonte popula esse campo (a fonte virá do provedor SIP que substituir a central).
 
 ## WhatsApp
 
