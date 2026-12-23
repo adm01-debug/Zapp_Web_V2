@@ -31,7 +31,9 @@ function lerUltimaDefinicaoDeLista(): string {
   const arquivos = readdirSync(DIR_MIGRACOES).filter((f) => f.endsWith('.sql')).sort().reverse();
   for (const nome of arquivos) {
     const conteudo = readFileSync(join(DIR_MIGRACOES, nome), 'utf8');
-    if (/(create or replace\s+)?function public\.admin_list_cron_jobs\s*\(/i.test(conteudo)) return conteudo;
+    // Exige a DEFINICAO (CREATE ... FUNCTION), nao a mera mencao num REVOKE/GRANT: uma
+    // migration de ACL posterior nao redeclara o corpo e nao pode virar o alvo do teste.
+    if (/create (or replace )?function public\.admin_list_cron_jobs\s*\(/i.test(conteudo)) return conteudo;
   }
   throw new Error('nenhuma migration declara admin_list_cron_jobs');
 }
