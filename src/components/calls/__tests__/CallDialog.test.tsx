@@ -119,12 +119,18 @@ vi.mock('framer-motion', async (importOriginal) => {
   return {
     ...actual,
     motion: {
-        div: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
+        // T75: o embrulho expoe no DOM o gesto que o botao recebeu de fato
+        // (`data-while-tap`), para medir a guarda de `prefers-reduced-motion`.
+        div: ({ children, whileTap }: { children?: ReactNode; whileTap?: { scale?: number } }) => (
+          <div data-while-tap={whileTap ? `scale:${String(whileTap.scale)}` : 'nenhum'}>{children}</div>
+        ),
       },
       AnimatePresence: ({ children }: { children?: ReactNode }) => <>{children}</>,
       useReducedMotion: vi.fn(() => null),
   };
 });
+
+import { useReducedMotion } from 'framer-motion';
 
 import { CallDialog } from '../CallDialog';
 import { REMOTE_AUDIO_ID } from '@/lib/calls/adapters/SipCallAdapter';
@@ -526,5 +532,31 @@ describe('CallDialog — SL-246: saída de áudio (setSinkId)', () => {
     expect(screen.queryByTestId('call-output-device-panel')).toBeNull();
     // Encerrar não troca a saída de áudio de quem ficou na página.
     expect(setSinkId).not.toHaveBeenCalled();
+  });
+});
+
+/**
+ * T75 ? o dialogo da chamada sob `prefers-reduced-motion`.
+ *
+ * Os botoes de acao respondem ao toque (`whileTap`) como no `ActiveCallPanel`;
+ * para quem desliga animacoes, o gesto e suprimido -- e o clique continua
+ * funcionando, que e o que o teste do encerramento acima ja garante.
+ */
+describe('CallDialog ? T75: gesto de toque sob reduced-motion', () => {
+  const gestoDoBotao = (container: HTMLElement, icone: string) =>
+    botaoDoIcone(container, icone)?.parentElement?.getAttribute('data-while-tap');
+
+  it('com movimento, encerrar responde ao toque com 0,9', () => {
+    const { container } = montar();
+    expect(gestoDoBotao(container, 'phone-off')).toBe('scale:0.9');
+  });
+
+  it('com movimento reduzido, nenhum botao de acao reage ao toque', () => {
+    vi.mocked(useReducedMotion).mockReturnValue(true);
+    const { container } = montar({ direction: 'inbound' });
+
+    for (const icone of ['phone-off', 'phone']) {
+      expect(gestoDoBotao(container, icone), icone).toBe('nenhum');
+    }
   });
 });
