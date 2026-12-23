@@ -12,6 +12,8 @@ import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useAgentPresenceMap } from '@/hooks/crm/useAgentPresence';
+import { PRESENCE_UI, presenceOf } from './teamPresence';
 
 // Mesmo padrão de carregamento da lista do Inbox (ConversationListSidebar).
 const SKELETON_WIDTHS = [
@@ -63,6 +65,8 @@ export function TeamConversationList({
     typeof canManageDepartments === 'function'
       ? canManageDepartments(departmentId)
       : canManageDepartments === true;
+  // F73/TC66: presença real de `agent_presence` (chave = auth user id), não `is_active`.
+  const presenceMap = useAgentPresenceMap();
 
   const filtered = (() => {
     let result = conversations;
@@ -178,6 +182,15 @@ export function TeamConversationList({
             const dept = conv.department_id
               ? departments.find(d => d.id === conv.department_id)
               : undefined;
+            // Numa conversa direta a presença é do outro participante.
+            // `currentUserId` chega ora como profile id (TeamChatPanel), ora como auth
+            // user id (TeamChatView): exclui o próprio membro pelos dois identificadores.
+            const outroMembro = conv.type === 'direct'
+              ? conv.members?.find(m => m.profile_id !== currentUserId && m.profile?.user_id !== currentUserId)
+              : undefined;
+            const presencaOutro = conv.type === 'direct'
+              ? presenceOf(presenceMap, outroMembro?.profile?.user_id ?? null)
+              : null;
 
             return (
               <div
@@ -210,6 +223,16 @@ export function TeamConversationList({
                       }
                     </AvatarFallback>
                   </Avatar>
+                  {presencaOutro && PRESENCE_UI[presencaOutro].dot && (
+                    <span
+                      data-testid="presence-dot"
+                      aria-hidden="true"
+                      className={cn(
+                        'absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-card',
+                        PRESENCE_UI[presencaOutro].dot,
+                      )}
+                    />
+                  )}
                 </div>
 
                 <div className="flex-1 min-w-0">
@@ -218,6 +241,9 @@ export function TeamConversationList({
                       {conv.name ?? (conv.type === 'direct' ? 'Conversa direta' : 'Grupo')}
                     </span>
                     <div className="flex items-center gap-1 shrink-0">
+                      {presencaOutro && (
+                        <span className="sr-only">{PRESENCE_UI[presencaOutro].label}</span>
+                      )}
                       {conv.pinned_by_me && <Pin className="w-3 h-3 text-muted-foreground" aria-label="Fixada" />}
                       {conv.last_message && (
                         <span className="text-xs text-muted-foreground tabular-nums">
