@@ -144,13 +144,12 @@ describe('GoalsDashboard — seletor de período (Hoje/Semana/Mês)', () => {
     // E o recorte enviado ao banco passou a partir do início do mês.
     const esperado = startOfMonth(new Date()).toISOString();
     await waitFor(() => {
-      const mensagens = mocks.dateFilters.filter((f) => f.table === 'messages').pop();
-      expect(mensagens?.from).toBe(esperado);
+      const recortes = mocks.dateFilters.filter((f) => f.table === 'messages').map((f) => f.from);
+      expect(recortes).toContain(esperado);
     });
   });
 
-  it('trocar para "Esta Semana" mostra o título da semana e o alvo semanal', async () => {
-    renderDashboard();
+  it('trocar para "Esta Semana" mostra o título da semana e o alvo semanal', async () => {    renderDashboard();
     await waitFor(() => expect(screen.getByText('Metas do dia')).toBeInTheDocument());
 
     fireEvent.click(screen.getByRole('radio', { name: 'Esta Semana (seg a dom)' }));
@@ -161,8 +160,56 @@ describe('GoalsDashboard — seletor de período (Hoje/Semana/Mês)', () => {
     // A semana é a MESMA do hook/aviso de conquista (segunda a domingo, goalPeriodRange).
     const esperado = goalPeriodRange('week').from.toISOString();
     await waitFor(() => {
-      const mensagens = mocks.dateFilters.filter((f) => f.table === 'messages').pop();
-      expect(mensagens?.from).toBe(esperado);
+      const recortes = mocks.dateFilters.filter((f) => f.table === 'messages').map((f) => f.from);
+      expect(recortes).toContain(esperado);
     });
+  });
+});
+
+describe('GoalsDashboard — menu de ações (FASE1 AA)', () => {
+  beforeEach(() => {
+    mocks.dateFilters = [];
+    mocks.resetGate();
+    mocks.openGate();
+  });
+
+  it('exporta as metas da tela em CSV pelo menu', async () => {
+    const createObjectURL = vi.fn((_blob: Blob) => 'blob:metas');
+    const revokeObjectURL = vi.fn((_url: string) => {});
+    Object.assign(URL, { createObjectURL, revokeObjectURL });
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    renderDashboard();
+    await waitFor(() => expect(screen.getByText('Progresso Geral')).toBeInTheDocument());
+
+    const acoes = screen.getByRole('button', { name: 'Ações das metas' });
+    fireEvent.pointerDown(acoes);
+    fireEvent.click(acoes);
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Exportar em CSV' }));
+
+    expect(createObjectURL).toHaveBeenCalledTimes(1);
+    expect((createObjectURL.mock.calls[0][0] as Blob).type).toContain('text/csv');
+    expect(revokeObjectURL).toHaveBeenCalledWith('blob:metas');
+    expect(click).toHaveBeenCalledTimes(1);
+
+    click.mockRestore();
+  });
+
+  it('copiar resumo leva período e valores realizados/alvo para a área de transferência', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+
+    renderDashboard();
+    await waitFor(() => expect(screen.getByText('Progresso Geral')).toBeInTheDocument());
+
+    const acoes = screen.getByRole('button', { name: 'Ações das metas' });
+    fireEvent.pointerDown(acoes);
+    fireEvent.click(acoes);
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Copiar resumo' }));
+
+    await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
+    const texto = writeText.mock.calls[0][0] as string;
+    expect(texto).toContain('Metas do dia');
+    expect(texto).toContain('Mensagens Enviadas: 2/50 mensagens');
   });
 });

@@ -1,6 +1,6 @@
 # L-30 — Sentry (monitoramento de erros)
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: PARCIAL (reverificado em 15/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 08 · **Seção**: 3.7 Integrações e telas-fachada
 
@@ -14,27 +14,26 @@ Sentry (monitoramento de erros).
 
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: FORGOTTEN #5; 100 etapas 046/073
-- **Existe hoje** (evidência da auditoria): Tela demo (src/components/integrations/SentryIntegrationView.tsx:64,115); nenhum @sentry/ no package.json; source maps hidden (vite.config.ts:49)
-- **Falta**: SDK + upload de source maps + release (reverificado 10/12/2026 — confirmado NÃO IMPLEMENTADO: SentryIntegrationView.tsx é só tela demo (toast de erro, botão disabled), 0 ocorrências de @sentry em package.json/histórico. Canal real de erro hoje é audit_logs (238 linhas client_error). Exige decisão de produto/custo (qual provedor Sentry/GlitchTip, qual plano) e DSN externo que é segredo do dono — nunca deve ir para código/commit. Item-gêmeo de 031/032/SL-037/SL-056 (cluster Sentry front+edges).)
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Existe hoje** (evidência da auditoria): Tela demo (`src/components/integrations/SentryIntegrationView.tsx:64,115`); nenhum `@sentry/` no `package.json`; source maps hidden (`vite.config.ts:49`)
+- **Falta**: SDK + upload de source maps + release
 
-## Camadas afetadas
+## Implementado em 15/12/2026
 
-banco, UI, jobs
+Item-gêmeo do cluster Sentry (031 / 032 / SL-037 / SL-056 / CT-93), resolvido junto com eles.
 
-## Regras de negócio aplicáveis
+| Planejado | Onde ficou |
+|---|---|
+| SDK | dispensado: envelope da Sentry emitido à mão em `src/lib/sentryTransport.ts` (front) e `supabase/functions/_shared/sentry-transport.ts` (edges) |
+| Release | `releaseTag()` nas edges (`SENTRY_RELEASE` > `DENO_DEPLOYMENT_ID`) e `__ZAPP_BUILD_ID__` no front — o evento sai com release e environment |
+| Ligação real | front: `src/lib/errorReporter.ts`; edges: `_shared/observability.ts` (`errorResponseWithRequestId`, `status >= 500`) |
+| PII | todo texto sai redigido (`redactSegredos`/`redactDocumentosValue` nas edges, `redactPII`/`redactPIIValue` no front) |
 
-Ver `docs/pendencias/_regras-de-negocio.md` (consolidado na Fase 0). Conferir no item específico na Fase 2.
+## O que falta (depende do Joaquim)
 
-## Raio de impacto
+1. **DSN** — `SENTRY_DSN` e `VITE_SENTRY_DSN`. Sem DSN, `enviarEventoSentry` devolve `false` sem requisição.
+2. **Source maps** — hoje `vite.config.ts:48` desliga sourcemap em produção (`isProd ? false : true`). Para o stack trace chegar legível, o build precisa de `sourcemap: 'hidden'` **e** upload com `SENTRY_AUTH_TOKEN` + org/project. Isso é segredo e configuração de build (regra 8) — não vai nesta PR.
+3. **Provedor** — Sentry ou GlitchTip (custo/plano).
 
-Erros em produção não chegam a ninguém
+**Não verificado**: upload de source maps e entrega real de evento (não há DSN nem token neste repositório).
 
-## Dependências
-
-DSN
-
-## Critério de aceite
-
-- FORGOTTEN #5; 100 etapas 046/073
-- Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+PR dona: #4059.

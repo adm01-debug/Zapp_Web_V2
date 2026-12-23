@@ -42,6 +42,8 @@ export function StickerManager({ onSend, mode = 'manager' }: StickerManagerProps
       const { data, error } = await supabase
         .from('stickers')
         .select('*')
+        // ZAPP-14: o que foi arquivado sai do catalogo.
+        .is('archived_at', null)
         .order('use_count', { ascending: false });
       if (error) throw error;
       return (data || []) as StickerItem[];
@@ -69,21 +71,21 @@ export function StickerManager({ onSend, mode = 'manager' }: StickerManagerProps
 
   const deleteSticker = useMutation({
     mutationFn: async (sticker: StickerItem) => {
-      const { data, error } = await supabase
-        .from('stickers')
-        .delete()
-        .eq('id', sticker.id)
-        .select('id');
+      // ZAPP-14: exclusao do catalogo virou arquivamento (soft delete + audit_logs),
+      // pela RPC unica. O arquivo do bucket continua guardado.
+      const { error } = await supabase.rpc('archive_media_item', {
+        p_table: 'stickers',
+        p_id: sticker.id,
+      });
       if (error) throw error;
-      if (!data || data.length === 0) throw new Error('Nenhuma figurinha removida');
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['stickers-manager'] });
-      toast.success('Figurinha removida');
+      toast.success('Figurinha arquivada');
     },
     onError: (error) => {
-      log.error('[StickerManager] Falha ao remover a figurinha:', error);
-      toast.error('Não foi possível remover a figurinha');
+      log.error('[StickerManager] Falha ao arquivar a figurinha:', error);
+      toast.error('Não foi possível arquivar a figurinha');
     },
   });
 

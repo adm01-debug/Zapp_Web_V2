@@ -75,6 +75,7 @@ const h = vi.hoisted(() => {
   return { fetchOlderMessages, toggleReaction, checkNearBottom, panel };
 });
 
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
 vi.mock('../useTeamChatPanel', () => ({
   useTeamChatPanel: () => h.panel,
 }));

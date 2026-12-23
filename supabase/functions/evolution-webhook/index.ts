@@ -24,6 +24,7 @@ import {
 import { WebhookSecurityService, timingSafeEqual } from "../_shared/hmac-validation.ts";
 import type { EvolutionDbClient } from "../_shared/evolution-types.ts";
 import { recordQrAttempt, type QrAttemptsDb } from "../_shared/qr-attempts.ts";
+import { withRequestId } from "../_shared/observability.ts";
 
 // ---------------------------------------------------------------------------
 // Gate de autenticidade (R2-API-021 — fail-closed por padrão)
@@ -99,7 +100,7 @@ export interface EvolutionWebhookDeps {
   supabase?: SupabaseClient;
 }
 
-export async function handleEvolutionWebhook(req: Request, _injected?: EvolutionWebhookDeps): Promise<Response> {
+export async function handleEvolutionWebhook(req: Request, _injected?: EvolutionWebhookDeps, requestId?: string): Promise<Response> {
   const corsResponse = handleCors(req);
   if (corsResponse) return corsResponse;
   const corsHeaders = getCorsHeaders(req);
@@ -225,6 +226,16 @@ export async function handleEvolutionWebhook(req: Request, _injected?: Evolution
 
     if (event === 'connection.update') await handleConnectionUpdate(db, instance, baseData);
 
+    // L-44: remetentes legados anunciam o mesmo fato de connection.update com
+    // outros nomes. Sem estes dois ramos o evento era descartado e a conexao
+    // seguia gravada como 'connected': o numero parava de receber depois de um
+    // logout remoto e a tela continuava verde. Reaproveita handleConnectionUpdate,
+    // que ja trata loggedOut/Banned como desconexao terminal.
+    if (event === 'status.instance') await handleConnectionUpdate(db, instance, baseData);
+    if (event === 'logout.instance') {
+      await handleConnectionUpdate(db, instance, { ...baseData, status: 'close', reason: 'loggedOut' });
+    }
+
     if (event === 'qrcode.updated') {
       const qrCode = (baseData.qrcode as Record<string, string>)?.base64;
       if (qrCode) {
@@ -298,7 +309,7 @@ export async function handleEvolutionWebhook(req: Request, _injected?: Evolution
 
         if (!key.fromMe) {
           console.log(`[MSG_UPSERT] -> handleIncomingMessage for ${externalId}`);
-          const inbound = await handleIncomingMessage(db, instance, { ...baseData, ...entry }, key, supabaseUrl, supabaseServiceKey);
+          const inbound = await handleIncomingMessage(db, instance, { ...baseData, ...entry }, key, supabaseUrl, supabaseServiceKey, requestId);
           if (!inbound.ok && inbound.retryable) inboundRetryable = true;
         } else {
           console.log(`[MSG_UPSERT] -> handleOutgoingWhatsAppMessage for ${externalId}`);
@@ -361,5 +372,8 @@ export async function handleEvolutionWebhook(req: Request, _injected?: Evolution
 }
 
 if (import.meta.main) {
-  serve((req: Request) => handleEvolutionWebhook(req));
+  // 034: o webhook é o salto de maior volume da cadeia e era o ÚNICO sem
+  // correlation id — cada evento passa a ter um `rid` no log estruturado e o
+  // eco em `X-Request-ID`, e o mesmo id segue para o `chatbot-l1`.
+  serve(withRequestId("evolution-webhook", (req, ctx) => handleEvolutionWebhook(req, undefined, ctx.requestId)));
 }

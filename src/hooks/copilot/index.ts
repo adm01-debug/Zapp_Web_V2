@@ -61,9 +61,6 @@ export type { ImageAnalysisResult } from './useImageAnalysis';
 export { useProductRecommendation } from './useProductRecommendation';
 export type { ProductRecommendationItem, ProductRecommendationResult } from './useProductRecommendation';
 
-export { usePdfExtraction } from './usePdfExtraction';
-export type { PdfExtractionResult } from './usePdfExtraction';
-
 export { useAudioTone } from './useAudioTone';
 export type { AudioToneResult, AudioToneType } from './useAudioTone';
 
@@ -124,8 +121,6 @@ export type { LearningMoment, LearningMomentType } from './useLearningMoment';
 // ── Fase 14 (CV-131-140) — Aprendizado ───────────────────────────────────────
 export { useCopilotLearning } from './useCopilotLearning';
 export type { LearningRecord, SuggestionOutcome } from './useCopilotLearning';
-
-export { usePromptVersioning } from './usePromptVersioning';
 
 export { useAiJudge } from './useAiJudge';
 

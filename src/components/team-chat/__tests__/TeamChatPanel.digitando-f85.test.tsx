@@ -12,6 +12,7 @@ const h = vi.hoisted(() => ({
   panel: { typingLabel: null as string | null } as Record<string, unknown>,
 }));
 
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
 vi.mock('../useTeamChatPanel', () => ({ useTeamChatPanel: () => h.panel }));
 vi.mock('../TeamChatHeader', () => ({ TeamChatHeader: () => <div data-testid="header" /> }));
 vi.mock('../TeamChatInputArea', () => ({ TeamChatInputArea: () => <div data-testid="input" /> }));

@@ -59,6 +59,7 @@ const h = vi.hoisted(() => {
   return { panel };
 });
 
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
 vi.mock('../useTeamChatPanel', () => ({
   useTeamChatPanel: () => h.panel,
 }));

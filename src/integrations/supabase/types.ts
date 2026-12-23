@@ -4904,6 +4904,27 @@ export type Database = {
           },
         ]
       }
+      department_managers: {
+        Row: {
+          created_at: string
+          department_id: string
+          granted_by: string | null
+          profile_id: string
+        }
+        Insert: {
+          created_at?: string
+          department_id: string
+          granted_by?: string | null
+          profile_id: string
+        }
+        Update: {
+          created_at?: string
+          department_id?: string
+          granted_by?: string | null
+          profile_id?: string
+        }
+        Relationships: []
+      }
       departments: {
         Row: {
           created_at: string
@@ -8687,6 +8708,10 @@ export type Database = {
           },
         ]
       }
+<<<<<<< HEAD
+
+=======
+>>>>>>> origin/main
       queue_goals: {
         Row: {
           alerts_enabled: boolean | null
@@ -15403,6 +15428,10 @@ export type Database = {
       }
     }
     Functions: {
+      archive_media_item: {
+        Args: { p_table: string; p_id: string }
+        Returns: undefined
+      }
       accept_department_invite: { Args: { p_code: string }; Returns: Json }
       add_agent_xp: {
         Args: { p_profile_id: string; p_xp: number }
@@ -15628,6 +15657,8 @@ export type Database = {
         Args: { p_flow_id: string }
         Returns: undefined
       }
+<<<<<<< HEAD
+=======
       cadastrar_cliente_respondeu_destino: {
         Args: {
           p_segredo: string
@@ -15642,6 +15673,7 @@ export type Database = {
           url: string
         }[]
       }
+>>>>>>> origin/main
       calculate_level: { Args: { xp_amount: number }; Returns: number }
       can_access_realtime_topic: { Args: { _topic: string }; Returns: boolean }
       can_delete_contacts: {
@@ -16824,6 +16856,8 @@ export type Database = {
         Returns: Json
       }
       get_chatbot_engine_cron_secret: { Args: never; Returns: string }
+<<<<<<< HEAD
+=======
       get_cliente_respondeu_outbox_drain_cron_secret: {
         Args: never
         Returns: string
@@ -16832,6 +16866,7 @@ export type Database = {
         Args: { p_nome: string }
         Returns: string
       }
+>>>>>>> origin/main
       get_connection_health_check_cron_secret: { Args: never; Returns: string }
       get_connection_instance: {
         Args: { _connection_id: string }
@@ -17084,6 +17119,10 @@ export type Database = {
           weekly_target: number
         }[]
       }
+      grant_department_manager: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       grant_agent_achievement: {
         Args: {
           p_description: string
@@ -17200,6 +17239,14 @@ export type Database = {
       }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       is_admin_or_supervisor: { Args: { _user_id: string }; Returns: boolean }
+      is_department_manager: {
+        Args: { _department_id: string; _user_id: string }
+        Returns: boolean
+      }
+      is_department_manager_or_admin: {
+        Args: { _department_id: string; _user_id: string }
+        Returns: boolean
+      }
       is_contact_visible_to_user: {
         Args: { _contact_id: string; _user_id: string }
         Returns: boolean
@@ -17741,6 +17788,10 @@ export type Database = {
         }[]
       }
       reap_ai_jobs: { Args: never; Returns: number }
+      revoke_department_manager: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       reassign_absent_agents: {
         Args: { inactive_minutes?: number }
         Returns: number
@@ -18110,6 +18161,12 @@ export type Database = {
         Args: { p_contact_id: string; p_reason?: string }
         Returns: Json
       }
+      revoke_department_invite: {
+        Args: {
+          p_invite_id: string
+        }
+        Returns: Json
+      }
       revoke_auth_sessions: {
         Args: {
           p_actor_user_id?: string
@@ -18334,6 +18391,7 @@ export type Database = {
           id: string
           sender_id: string
           sender_name: string
+          snippet: string
         }[]
       }
       searchbox_budget_alert_tick: { Args: never; Returns: number }

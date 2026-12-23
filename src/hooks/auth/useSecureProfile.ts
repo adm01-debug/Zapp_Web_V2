@@ -1,4 +1,8 @@
+<<<<<<< HEAD
+import { useMutation } from '@tanstack/react-query';
+=======
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+>>>>>>> origin/main
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
@@ -54,8 +58,6 @@ export function useOwnProfile() {
  * E-mail de login NAO e aceito aqui: so muda pelo fluxo do Auth (confirmacao por e-mail).
  */
 export function useSecureProfileUpdate() {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: async (params: UpdateProfileParams) => {
       const { data, error } = await supabase.rpc('update_own_profile', {
@@ -73,8 +75,11 @@ export function useSecureProfileUpdate() {
       return data;
     },
     onSuccess: () => {
+<<<<<<< HEAD
+=======
       queryClient.invalidateQueries({ queryKey: OWN_PROFILE_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: ['team-profiles-rpc'] });
+>>>>>>> origin/main
       toast.success('Perfil atualizado com sucesso');
     },
     onError: (err) => {

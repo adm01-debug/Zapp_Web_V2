@@ -295,7 +295,7 @@ export function ChatInputArea(props: ChatInputAreaProps) {
           clientName={contactName}
           contactId={contactId}
           messages={radarMessages}
-          isFirstMessage={isFirstClientMessage}
+
           onInsertText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
         />
       )}

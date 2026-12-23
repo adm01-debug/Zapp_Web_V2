@@ -212,8 +212,18 @@ export function useCreateDepartmentInvite(departmentId: string) {
 export function useDeleteDepartmentInvite(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
+<<<<<<< HEAD
+    // A RPC apaga o convite e audita `invite_revoked` com o ator resolvido no banco.
+    // O `code` do convite nao vai para os details: e credencial de entrada no departamento.
+    mutationFn: async ({ inviteId }: { inviteId: string; actorName: string }) => {
+      const { data, error } = await supabase.rpc('revoke_department_invite', { p_invite_id: inviteId });
+      if (error) throw error;
+      const result = (data ?? null) as { ok?: boolean; error?: string } | null;
+      if (!result?.ok) throw new Error(result?.error ?? 'revoke_department_invite_failed');
+=======
     mutationFn: async ({ inviteId }: { inviteId: string; actorName?: string }) => {
       await chamarRpcDepartamento(supabase.rpc('delete_department_invite', { p_invite_id: inviteId }));
+>>>>>>> origin/main
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.departments.invites(departmentId) });
@@ -225,6 +235,18 @@ export function useDeleteDepartmentInvite(departmentId: string) {
 export function useAddDepartmentMember(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
+<<<<<<< HEAD
+    // A RPC move o perfil de departamento e audita `member_added`; o INSERT direto em
+    // `department_audit_logs` foi revogado de authenticated em 20260928530000.
+    mutationFn: async ({ profileId }: { profileId: string; profileName: string; actorName: string }) => {
+      const { data, error } = await supabase.rpc('add_department_member', {
+        p_department_id: departmentId,
+        p_profile_id: profileId,
+      });
+      if (error) throw error;
+      const result = (data ?? null) as { ok?: boolean; error?: string } | null;
+      if (!result?.ok) throw new Error(result?.error ?? 'add_department_member_failed');
+=======
     mutationFn: async ({ profileId }: { profileId: string; profileName?: string; actorName?: string }) => {
       await chamarRpcDepartamento(
         supabase.rpc('add_department_member', {
@@ -232,6 +254,7 @@ export function useAddDepartmentMember(departmentId: string) {
           p_profile_id: profileId,
         }),
       );
+>>>>>>> origin/main
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.departments.members() });
@@ -243,6 +266,17 @@ export function useAddDepartmentMember(departmentId: string) {
 export function useRemoveDepartmentMember(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
+<<<<<<< HEAD
+    // A RPC desvincula o perfil e audita `member_removed` (mesma correcao do add).
+    mutationFn: async ({ profileId }: { profileId: string; profileName: string; actorName: string }) => {
+      const { data, error } = await supabase.rpc('remove_department_member', {
+        p_department_id: departmentId,
+        p_profile_id: profileId,
+      });
+      if (error) throw error;
+      const result = (data ?? null) as { ok?: boolean; error?: string } | null;
+      if (!result?.ok) throw new Error(result?.error ?? 'remove_department_member_failed');
+=======
     mutationFn: async ({ profileId }: { profileId: string; profileName?: string; actorName?: string }) => {
       await chamarRpcDepartamento(
         supabase.rpc('remove_department_member', {
@@ -250,6 +284,7 @@ export function useRemoveDepartmentMember(departmentId: string) {
           p_profile_id: profileId,
         }),
       );
+>>>>>>> origin/main
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.departments.members() });

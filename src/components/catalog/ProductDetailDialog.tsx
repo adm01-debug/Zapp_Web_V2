@@ -22,7 +22,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import {
   Sheet, SheetContent, SheetHeader, SheetTitle,
 } from '@/components/ui/sheet';
-import { Drawer, DrawerContent } from '@/components/ui/drawer';
+import { Drawer, DrawerContent, DrawerTitle } from '@/components/ui/drawer';
 import { useIsMobile } from '@/hooks/ui/use-mobile';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import {
@@ -366,9 +366,15 @@ export function ProductDetailDialog({ product, open, onOpenChange, onSend, produ
             {/* header: nome + navegação ‹ › + ações */}
             <SheetHeader className="space-y-0">
               <div className="flex items-start gap-2">
-                <SheetTitle className="flex-1 text-base leading-snug font-bold pr-2">
-                  {dp.name}
-                </SheetTitle>
+                {isMobile ? (
+                  <DrawerTitle asChild>
+                    <h2 className="flex-1 text-base leading-snug font-bold pr-2">{dp.name}</h2>
+                  </DrawerTitle>
+                ) : (
+                  <SheetTitle className="flex-1 text-base leading-snug font-bold pr-2">
+                    {dp.name}
+                  </SheetTitle>
+                )}
                 {hasProducts && (
                   <div className="mt-0.5 flex items-center gap-0.5 shrink-0">
                     <button

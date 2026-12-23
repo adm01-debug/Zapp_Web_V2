@@ -40,6 +40,7 @@ const h = vi.hoisted(() => ({
   },
 }));
 
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
 vi.mock('../useTeamChatPanel', () => ({ useTeamChatPanel: () => h.panel }));
 // O painel inteiro não é objeto deste teste: só o skip link e o alvo dele.
 vi.mock('../TeamChatHeader', () => ({ TeamChatHeader: () => <div data-testid="header" /> }));

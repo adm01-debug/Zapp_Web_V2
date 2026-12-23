@@ -176,6 +176,7 @@ jobs:
           scripts/lib/seguranca-processo.unit.mjs
           scripts/qa/contatos-redesign-baseline.unit.mjs
           scripts/qa/contraste-auditores.unit.mjs
+          scripts/qa/reconciliar-ledger.unit.mjs
           scripts/qa/medir-tipografia.unit.mjs
           scripts/qa/prova-visao-classificadores.unit.mjs
           scripts/talkx/gen-estados.unit.mjs
@@ -554,7 +555,7 @@ jobs:
         # githubactions:S8543: `bunx playwright` sem versao puxaria um release
         # nao verificado).
         if: steps.pw-cache.outputs.cache-hit != 'true'
-        run: bunx playwright@1.65.1 install --with-deps chromium firefox webkit
+        run: bunx playwright@1.66.0 install --with-deps chromium firefox webkit
 
       - name: 🔧 Dependências de sistema do Playwright (cache quente)
         # O cache guarda os browsers, não os pacotes do apt: com o cache quente

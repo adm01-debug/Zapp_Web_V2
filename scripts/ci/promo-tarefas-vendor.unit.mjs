@@ -41,14 +41,14 @@ test('lazyViews registra a ponte antes de carregar a tela de Tarefas', async () 
   assert.match(lazy, /^import '@\/integrations\/promo-tarefas';$/m);
 });
 
-// 3. `@radix-ui/react-dialog` FIXO em 1.3.1 (package.json não aceita comentário: o motivo
-//    mora aqui). Com 1.3.2, dois testes do painel da tarefa quebram — no celular o painel
-//    deixa de proteger o rascunho ao clicar fora e o "Descartar" some:
+// 3. `@radix-ui/react-dialog` FIXO em 1.3.4 (package.json não aceita comentário: o motivo
+//    mora aqui). Com 1.3.2, dois testes do painel da tarefa quebravam — no celular o painel
+//    deixava de proteger o rascunho ao clicar fora e o "Descartar" sumia:
 //    src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx (145) e
-//    WorkItemSheet.rodape.test.tsx (143). Subir a versão só junto com a correção do painel
-//    no promo-tarefas, com esses dois testes verdes.
-test('@radix-ui/react-dialog continua fixo em 1.3.1 (painel da tarefa no celular)', async () => {
+//    WorkItemSheet.rodape.test.tsx (143). Os dois estão verdes em 1.3.4 (23/23 no par de
+//    arquivos), então a versão segue fixa no patch que a suíte cobre.
+test('@radix-ui/react-dialog continua fixo em 1.3.4 (painel da tarefa no celular)', async () => {
   const { readFileSync } = await import('node:fs');
   const pkg = JSON.parse(readFileSync(path.join(RAIZ, 'package.json'), 'utf8'));
-  assert.equal(pkg.dependencies?.['@radix-ui/react-dialog'] ?? pkg.devDependencies?.['@radix-ui/react-dialog'], '1.3.1');
+  assert.equal(pkg.dependencies?.['@radix-ui/react-dialog'] ?? pkg.devDependencies?.['@radix-ui/react-dialog'], '1.3.4');
 });

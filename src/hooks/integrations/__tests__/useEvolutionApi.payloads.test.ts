@@ -176,6 +176,8 @@ describe('mapeamento ação -> payload da edge function', () => {
       'sendPtvMessage', 'sendChatPresence', 'markMessageAsRead', 'markMessageAsUnread',
       'archiveChat', 'deleteMessage', 'updateMessage', 'deleteMessageForEveryone', 'editMessage',
       'fetchContactProfile',
+      // fixar/silenciar conversa: absorvidas pelo sub-hook de mensagens (menu da conversa)
+      'pinChat', 'unpinChat', 'muteChat', 'unmuteChat',
       // useEvolutionGroups
       'createGroup', 'listGroups', 'getGroupInfo', 'getGroupParticipants', 'updateGroupName',
       'updateGroupDescription', 'updateGroupParticipants', 'updateGroupSetting',

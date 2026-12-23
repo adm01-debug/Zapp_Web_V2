@@ -8,7 +8,9 @@
     "scripts/graphify-local.unit.mjs",
     "scripts/db-audit/talkx-kit-usage.test.mjs",
     "scripts/inventario/gerar-repo.unit.mjs",
-    "scripts/ci/promo-tarefas-vendor.unit.mjs"
+    "scripts/ci/promo-tarefas-vendor.unit.mjs",
+    "scripts/ci/a11y-focus-outline-ratchet.unit.mjs",
+    "scripts/ci/required-checks-coerencia.unit.mjs"
   ],
   "motor": [
     "sh",
@@ -11387,6 +11389,210 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-99e37e990a6858c7",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-ae2ee7e725c748d1",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-8bbedf56c1f13484",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ct086-contact-trash.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/ct086-contact-trash.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; refer?ncia literal: .github/workflows/db-guard.yml. O dispatcher n?o executa esta opera??o."
+    },
+    {
+      "id": "legacy-l04-motor-fluxos",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/l04-motor-de-fluxos.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/l04-motor-de-fluxos.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (Postgres proprio) do motor de fluxos do Chatbot (L-04). Sem vinculo automatico hoje; execucao manual controlada."
+    },
+    {
+      "id": "legacy-d8792671af107aa0",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guard da migration IA-108c (gatilho que pausa o bot quando o atendente responde); roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-f2a987901277a416",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ct086-lixeira-contatos.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/ct086-lixeira-contatos.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guard da migration IA-108c (gatilho que pausa o bot quando o atendente responde); roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-50891dab90f45a23",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (Postgres 16) da migration IA-108c: humano responde e a posse nasce, bot nao. Sem vinculo automatico hoje; execucao manual controlada. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-explicit-any-ratchet",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/explicit-any-ratchet.mjs"
+      ],
+      "manual": [
+        "bash",
+        "node scripts/ci/explicit-any-ratchet.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartável (Postgres 16) da migration IA-108c: humano responde e a posse nasce, bot não. Sem vínculo automático hoje; execução manual controlada. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-explicit-any-ratchet-unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/explicit-any-ratchet.unit.mjs"
+      ],
+      "manual": [
+        "bash",
+        "node scripts/ci/explicit-any-ratchet.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste unitario do ratchet, executado junto do script principal."
+    },
+    {
+      "id": "db-rpc-departamento-reconstruivel",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Prova a RPC departamento_reconstruivel contra Postgres descartavel (exige Docker, fora da CI). Acompanha a migration supabase/migrations/20261214090000_rpc_departamento_reconstruivel.sql."
+    },
+    {
+      "id": "l11-a11y-focus-outline-ratchet",
+      "kind": "test",
+      "files": [
+        "scripts/ci/a11y-focus-outline-ratchet.mjs",
+        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "PR",
+        "pushmain"
+      ],
+      "reason": "Guard L11 do foco visivel: elemento interativo com outline-none sem focus-visible/focus. Baseline e ratchet; unit cobre o guard. Sem passo proprio no ci.yml hoje, roda por execucao manual ou pelo runner de scripts."
+    },
+    {
+      "id": "required-checks-coerencia",
+      "kind": "test",
+      "files": [
+        "scripts/ci/required-checks-coerencia.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/required-checks-coerencia.unit.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "PR",
+        "pushmain"
+      ],
+      "reason": "Impede divergencia entre os checks obrigatorios da main e os workflows que os publicam (incidente de 13/12/2026 com o replay de migrations). Roda no glob scripts/ci/*.unit.mjs do CI/CD Pipeline."
+    },
+    {
+      "id": "reconciliar-ledger",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/reconciliar-ledger.mjs",
+        "scripts/qa/reconciliar-ledger.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Reconcilia docs/pendencias com o codigo de hoje, marcando item resolvido. Uso manual/nightly; nao bloqueia PR. O dispatcher nao executa esta operacao.",
+      "manual": [
+        "node",
+        "--test",
+        "scripts/qa/reconciliar-ledger.unit.mjs"
+      ]
     }
   ],
   "ci": [

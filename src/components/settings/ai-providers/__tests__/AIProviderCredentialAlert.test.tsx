@@ -52,8 +52,11 @@ vi.mock('@/integrations/supabase/client', () => {
   return { supabase: { from: construtor } };
 });
 
-import { AIProviderCredentialAlert } from '@/components/settings/ai-providers/AIProviderCredentialAlert';
-import { agruparCredenciaisRecusadas, ehCredencialRecusada } from '@/components/settings/ai-providers/ai-provider-credential-alert';
+import {
+  AIProviderCredentialAlert,
+  agruparCredenciaisRecusadas,
+  ehCredencialRecusada,
+} from '@/components/settings/ai-providers/AIProviderCredentialAlert';
 
 const renderizar = () => {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });

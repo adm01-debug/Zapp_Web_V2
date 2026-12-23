@@ -1,6 +1,6 @@
 # CT-93 — Breadcrumbs catalog. + alerta no Sentry
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: PARCIAL (reverificado em 15/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 05 · **Seção**: 3.3 Catálogo — Finalização (CT-01..CT-100)
 
@@ -14,27 +14,25 @@ Breadcrumbs catalog. + alerta no Sentry.
 
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Sentry
-- **Existe hoje** (evidência da auditoria): Não há SDK do Sentry no app (@sentry ausente; só um formulário de DSN em src/components/integrations/SentryIntegrationView.tsx:81)
-- **Falta**: SDK + alerta (reverificado 10/12/2026 — confirmado: zero `@sentry/*` instalado, zero `SENTRY` em env/workflows, tela de Sentry é só demonstração. O próprio doc já lista "Dependências: Sentry / Joaquim" — falta uma conta/DSN real do Sentry, credencial que não existe neste repo nem ambiente. Decisão do dono: criar a conta e fornecer o DSN.)
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Existe hoje** (evidência da auditoria): Não há SDK do Sentry no app (`@sentry` ausente; só um formulário de DSN em `src/components/integrations/SentryIntegrationView.tsx:81`)
+- **Falta**: SDK + alerta (reverificado 10/12/2026 — zero `@sentry/*` instalado, zero `SENTRY` em env/workflows, tela de Sentry é só demonstração)
 
-## Camadas afetadas
+## Implementado em 15/12/2026 (o que dava para fazer sem conta externa)
 
-banco, UI
+Item-gêmeo do cluster Sentry (031 / 032 / SL-037 / SL-056 / L-30), resolvido junto com eles.
 
-## Regras de negócio aplicáveis
+| Planejado | Onde ficou |
+|---|---|
+| SDK | dispensado de propósito: `supabase/functions/_shared/sentry-transport.ts` e `src/lib/sentryTransport.ts` emitem o envelope da Sentry com `fetch` nativo — zero dependência nova, nada a reescrever quando o DSN existir |
+| Breadcrumbs catalog. | `BREADCRUMBS_CATALOGO` (`sentry-transport.ts:52`) — catálogo **fechado** com 7 chaves (`edge_invoke`, `edge_reject`, `ai_call`, `ai_fallback`, `evolution_send`, `evolution_webhook`, `db_rpc`). `criarBreadcrumb()` descarta chave fora do catálogo (`sentry-transport.ts:75`), então nada inventado entra no evento |
+| Ligação real | `_shared/observability.ts` → `errorResponseWithRequestId`, ramo `status >= 500`, com `request_id` como tag; `src/lib/errorReporter.ts` → `reportClientError`, depois do `logAudit` (o Sentry é espelho do que já vai para `audit_logs`, não substituto) |
 
-Ver `docs/pendencias/_regras-de-negocio.md` (consolidado na Fase 0). Conferir no item específico na Fase 2.
+## O que falta (não é código deste repositório)
 
-## Raio de impacto
+1. **DSN**: `SENTRY_DSN` (secret das edges) e `VITE_SENTRY_DSN` (build do front). Sem eles o transporte devolve `false` e não faz requisição — comportamento idêntico ao de antes.
+2. **Alerta**: regra de alerta é configuração do projeto Sentry (e-mail/Slack por volume de erro), não do app. Depende da conta e do DSN.
+3. **Provedor**: Sentry ou GlitchTip — decisão de produto/custo do Joaquim.
 
-Falha do PromoGifts não alerta ninguém
+**Não verificado**: nenhum evento foi entregue a um projeto Sentry real; não existe DSN neste repositório.
 
-## Dependências
-
-Sentry / Joaquim
-
-## Critério de aceite
-
-- Sentry
-- Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+PR dona: #4059.

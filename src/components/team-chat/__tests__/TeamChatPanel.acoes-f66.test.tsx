@@ -49,6 +49,7 @@ const h = vi.hoisted(() => {
   return { panel, header: { props: null as HeaderProps | null }, groupDialog: { props: null as Record<string, unknown> | null } };
 });
 
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
 vi.mock('../useTeamChatPanel', () => ({ useTeamChatPanel: () => h.panel }));
 vi.mock('../TeamChatHeader', () => ({
   TeamChatHeader: (p: HeaderProps) => { h.header.props = p; return <div data-testid="header" />; },
