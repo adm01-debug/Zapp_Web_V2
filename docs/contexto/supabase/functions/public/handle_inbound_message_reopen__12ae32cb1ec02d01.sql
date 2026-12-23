@@ -17,6 +17,20 @@ declare
     return new;
   end if;
 
+  -- Resposta de CSAT (nota 1..5 a um convite aberto): registra, não reabre.
+  if btrim(coalesce(new.content, '')) ~ '^[1-5]$' and exists (
+    select 1
+      from public.csat_surveys as survey
+     where survey.contact_id = new.contact_id
+       and survey.status = 'sent'
+       and survey.rating is null
+       and survey.responded_at is null
+       and new.created_at >= survey.send_at
+       and new.created_at <= survey.send_at + interval '72 hours'
+  ) then
+    return new;
+  end if;
+
   -- O núcleo é autoritativo e trava a linha: corrida entre dois inbound reabre uma só vez.
   perform * from public.reopen_conversation_core(new.contact_id, null);
   return new;

@@ -12,6 +12,7 @@ import { AIUsageLogsTab } from './AIUsageLogsTab';
 import { AIUsageUsersTab } from './AIUsageUsersTab';
 import { AIBudgetTab } from './AIBudgetTab';
 import { AIAnomaliasTab } from './AIAnomaliasTab';
+import { AiAlertThresholdsCard } from './AiAlertThresholdsCard';
 
 export function AIUsageDashboard() {
   const {
@@ -157,7 +158,13 @@ export function AIUsageDashboard() {
 
         <TabsContent value="users" className="space-y-4"><AIUsageUsersTab userUsage={userUsage} profileMap={profileMap as Map<string, { name?: string; email?: string }>} /></TabsContent>
         <TabsContent value="budget" className="space-y-4"><AIBudgetTab /></TabsContent>
-        <TabsContent value="anomalias" className="space-y-4"><AIAnomaliasTab /></TabsContent>
+        <TabsContent value="anomalias" className="space-y-4">
+          {/* Irmao, nao filho: o AIAnomaliasTab tem early return de loading e de erro, e a
+              regua que cria os incidentes precisa aparecer mesmo quando a lista deles nao
+              carrega — sao duas leituras independentes. */}
+          <AiAlertThresholdsCard />
+          <AIAnomaliasTab />
+        </TabsContent>
         <TabsContent value="logs"><AIUsageLogsTab logs={logs} logsTotal={logsTotal} logsPage={logsPage} setLogsPage={setLogsPage} isLoading={isLoadingLogs} logsError={logsError} onRetry={refetch} profileMap={profileMap as Map<string, { name?: string; email?: string }>} /></TabsContent>
       </Tabs>
 
