@@ -5,6 +5,8 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Palette, RefreshCw, GraduationCap, LayoutGrid, Save, Loader2, AlertCircle, Type } from 'lucide-react';
 import { AvatarUpload } from '@/components/settings/AvatarUpload';
+import { ProfileDataSettings } from '@/components/settings/ProfileDataSettings';
+import { useAuth } from '@/hooks/auth/useAuth';
 import { ChatTextSize } from '@/components/theme/ChatTextSize';
 import { motion } from '@/components/ui/motion';
 import { useDensity, type DensityMode } from '@/hooks/ui/useDensity';
@@ -59,6 +61,9 @@ function DensitySelector() {
 }
 
 export function AppearanceSettings({ settings, updateSettings, onResetOnboarding, isSaving, onSave }: AppearanceSettingsProps) {
+  // O bloco "Meus dados" lê o perfil do contexto aqui, não dentro do filho: assim o
+  // filho recebe o perfil pronto e a tela continua testável sem `AuthProvider`.
+  const { profile, refreshProfile } = useAuth();
   const [erroAoSalvar, setErroAoSalvar] = useState<string | null>(null);
   // O que a tela mostra é o valor em vigor (normalizado como o hook faz na leitura),
   // nunca um vazio por causa de um valor legado vindo do banco.
@@ -86,6 +91,10 @@ export function AppearanceSettings({ settings, updateSettings, onResetOnboarding
             <Label>Foto do Perfil</Label>
             <AvatarUpload />
           </div>
+
+          {/* Mesmo bloco de "meus dados" da foto: nome e aniversário do próprio perfil,
+              com salvar próprio (a RPC `update_own_profile`, não as preferências). */}
+          <ProfileDataSettings profile={profile} refreshProfile={refreshProfile} />
 
           <div className="space-y-2">
             <Label>Tema</Label>
