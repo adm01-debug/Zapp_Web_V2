@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bc48155a13f365ddadea8374f249cc78e7026134` (2026-12-23T05:55:59Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b5cac1049612e264a52d53f0fde6719f3851220b` (2026-12-23T09:14:18Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -441,7 +441,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 105426 nós · 180481 arestas · 9283 comunidades · grafo do commit `bc48155a`
+- 105426 nós · 180481 arestas · 9283 comunidades · grafo do commit `b5cac104`
 - comunidades maiores: Communities (9461 total, 3741 thin omitted) (5697), TalkXSuppression.tsx (1434), cn (1323), lucide-react (1234), react (1053), vitest (818), ref_node_fs (751), ExternalProductManagement.tsx (650), validation.ts (605), DashboardView.tsx (590), @tanstack/react-query (576), ref_https (543)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -453,13 +453,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (18)
 - docs/talkx/ESTADOS.md (13)
 - docs/pendencias/_ordem.md (11)
-- src/integrations/supabase/types.ts (11)
 - .github/workflows/db-guard.yml (10)
+- src/integrations/supabase/types.ts (10)
 - src/pages/AdminTelemetriaPage.tsx (9)
-- docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (8)
 - src/components/inbox/chat/ChatInputArea.tsx (8)
 - supabase/schema-catalog.json (8)
 - docs/agentes/vercel-deploy.md (7)
+- docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md (7)
 - supabase/config.toml (7)
 - supabase/schema-manifest.json (7)
 
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-23 `b5cac104` fix(chat): devolve a altura dos botões acima do campo de resposta (#4479)
 - 2026-12-23 `bc48155a` docs(design): auditoria de refinamento e plano de 150 etapas (#4478)
 - 2026-12-23 `e568a975` fix(edge): tira sync-call-records de novo e destrava a publicação (#4477)
 - 2026-12-23 `65b6914c` fix(webhook): grava resposta dada fora do Zapp em conversa @lid (#4476)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `3348814a` docs(bitrix): tira citações do Bitrix24 que a Onda 1 deixa falsas (#4346)
 - 2026-12-22 `b33208fa` chore(db): alinha manifesto, catalogo e inventario com a migration do pedido formalizado no Talk X (#4438)
 - 2026-12-22 `af0ce6f8` docs(bitrix): marca como cancelados os itens de docs que dependiam do Bitrix24 (Onda 1) (#4315)
-- 2026-12-22 `68a73e0b` chore: regera grafo do Graphify com a main atual (#4350)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

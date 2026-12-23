@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "bc48155a13f365ddadea8374f249cc78e7026134",
+  "sha": "b5cac1049612e264a52d53f0fde6719f3851220b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-23 06:20 UTC",
+  "generated_at": "2026-12-23 09:16 UTC",
   "files_total": 15450,
   "code_files": 8894,
   "code_lines": 1359830
@@ -489953,10 +489953,20 @@
   }
  },
  "git": {
-  "sha": "bc48155a13f365ddadea8374f249cc78e7026134",
+  "sha": "b5cac1049612e264a52d53f0fde6719f3851220b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b5cac104",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(chat): devolve a altura dos botões acima do campo de resposta (#4479)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/inbox/chat/QuickActionChips.tsx"
+    ]
+   },
    {
     "sha": "bc48155a",
     "date": "2026-12-23",
@@ -490350,15 +490360,6 @@
     "files": [
      "docs/pendencias/objetos-de-banco-sem-tela.md"
     ]
-   },
-   {
-    "sha": "0f21bd0a",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs(pendências): a fila de expurgo de storage tem produtor ligado e consumidor desligado (#4305)",
-    "files": [
-     "docs/pendencias/edges-orfas-sem-tela.md"
-    ]
    }
   ],
   "hot_files": [
@@ -490377,6 +490378,10 @@
    [
     "supabase/functions/sync-call-records/index.ts",
     3
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    2
    ],
    [
     "supabase/functions/get-sip-password/index.test.ts",
@@ -490399,8 +490404,8 @@
     2
    ],
    [
-    "docs/pendencias/edges-orfas-sem-tela.md",
-    2
+    "src/components/inbox/chat/QuickActionChips.tsx",
+    1
    ],
    [
     "docs/auditoria-design/AUDITORIA.md",
@@ -490412,10 +490417,6 @@
    ],
    [
     "docs/auditoria-design/PADRAO-ALVO.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/PLANO-150.md",
     1
    ],
    [

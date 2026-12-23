@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bc48155a13f365ddadea8374f249cc78e7026134",
+  "commit": "b5cac1049612e264a52d53f0fde6719f3851220b",
   "branch": "main",
-  "data_commit": "2026-12-23T05:55:59Z",
+  "data_commit": "2026-12-23T09:14:18Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b5cac104",
+    "data": "2026-12-23",
+    "assunto": "fix(chat): devolve a altura dos botões acima do campo de resposta (#4479)"
+   },
    {
     "sha": "bc48155a",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "ddf0e2c3",
     "data": "2026-12-21",
     "assunto": "perf(sla): check_sla_violations percorre 4.246 linhas para 873 contatos (#4314)"
-   },
-   {
-    "sha": "39f3762b",
-    "data": "2026-12-21",
-    "assunto": "perf(inbox): computar o contexto de visibilidade uma vez, nao 2.543 vezes por chamada (#4311)"
    }
   ],
-  "arquivos_mudados_7d": 522,
+  "arquivos_mudados_7d": 516,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 816
+    "mudancas": 817
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -222,20 +222,16 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 10
    },
    {
     "arquivo": "src/pages/AdminTelemetriaPage.tsx",
     "mudancas": 9
-   },
-   {
-    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    "mudancas": 8
    },
    {
     "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
@@ -247,6 +243,10 @@
    },
    {
     "arquivo": "docs/agentes/vercel-deploy.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
     "mudancas": 7
    },
    {
