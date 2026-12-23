@@ -67,6 +67,7 @@ export function ScreenProtectionToggle({ className }: { className?: string }) {
       </TooltipTrigger>
       <TooltipContent side="right" sideOffset={8}>
         <p>{label}</p>
+        {enabled && <p className="text-muted-foreground text-xs">ponto = ligado</p>}
       </TooltipContent>
     </Tooltip>
   );
