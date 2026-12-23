@@ -152,10 +152,10 @@ export function rotuloStatus(status: string): string {
 }
 
 export function useAIBudgetSummary(dias: number) {
-  const rpc = supabase.rpc.bind(supabase) as unknown as (
+  const rpc = (supabase as unknown as { rpc: (
     fn: string,
     args?: Record<string, unknown>,
-  ) => Promise<{ data: unknown; error: { message: string } | null }>;
+  ) => Promise<{ data: unknown; error: { message: string } | null }> }).rpc.bind(supabase);
 
   return useQuery({
     queryKey: ['ai-budget-summary', dias],
