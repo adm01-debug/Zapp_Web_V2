@@ -1,5 +1,6 @@
 import { supabase } from '@/integrations/supabase/client';
 import { fetchAllRows } from '@/lib/fetchAllRows';
+import { getTagColor } from '@/lib/tag-colors';
 
 export interface InboxFilterTag {
   id: string;
@@ -7,8 +8,6 @@ export interface InboxFilterTag {
   color: string;
 }
 
-/** Cor do chip de etiqueta do filtro: o mesmo indigo já usado no filtro da inbox. */
-const TAG_COLOR = '#6366f1';
 /**
  * Lista distinta de etiquetas dos contatos, para o filtro da inbox (#179 / TRA-011).
  *
@@ -36,7 +35,7 @@ export async function fetchInboxFilterTags(): Promise<InboxFilterTag[]> {
 
   return [...tagSet]
     .sort((a, b) => a.localeCompare(b))
-    .map((name) => ({ id: name, name, color: TAG_COLOR }));
+    .map((name) => ({ id: name, name, color: getTagColor(name) }));
 }
 
 export interface InboxSilenceConversation {
@@ -125,7 +124,7 @@ type PendingInboxSilenceRpc = (fn: 'admin_inbox_silence') => {
  * `signal` propaga o cancelamento da leitura (aba escondida/desmontada) para a RPC.
  */
 export async function fetchInboxSilence(signal: AbortSignal): Promise<InboxSilenceConnection[]> {
-  const rpc = supabase.rpc.bind(supabase) as unknown as PendingInboxSilenceRpc;
+  const rpc = (supabase as unknown as { rpc: PendingInboxSilenceRpc }).rpc.bind(supabase);
   const { data, error } = await rpc('admin_inbox_silence').abortSignal(signal);
   if (error) throw new Error(error.message);
   return (Array.isArray(data) ? data : []).map(raw => mapSilenceRow(raw as Record<string, unknown>));

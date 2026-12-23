@@ -79,6 +79,7 @@ team_conversations_update_own [command=UPDATE; roles=authenticated; PERMISSIVE]
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.team_conversation_members | team_conversation_members_conversation_id_fkey | conversation_id | CASCADE |
+| public.team_message_mentions | team_message_mentions_conversation_id_fkey | conversation_id | CASCADE |
 | public.team_message_reactions | team_message_reactions_conversation_id_fkey | conversation_id | CASCADE |
 | public.team_message_receipts | team_message_receipts_conversation_id_fkey | conversation_id | CASCADE |
 | public.team_messages | team_messages_conversation_id_fkey | conversation_id | CASCADE |
