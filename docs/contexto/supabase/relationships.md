@@ -11,9 +11,14 @@
 | public.agent_visibility_grants | agent_id | public.profiles | id | CASCADE | NO ACTION |
 | public.agent_visibility_grants | can_see_agent_id | public.profiles | id | CASCADE | NO ACTION |
 | public.agent_visibility_grants | granted_by | public.profiles | id | SET NULL | NO ACTION |
+| public.ai_alert_thresholds | updated_by | public.profiles | id | SET NULL | NO ACTION |
+| public.ai_capability_blocks | bloqueado_por | public.profiles | id | SET NULL | NO ACTION |
+| public.ai_capability_blocks | incident_id | public.ai_usage_incidents | id | SET NULL | NO ACTION |
+| public.ai_capability_blocks | liberado_por | public.profiles | id | SET NULL | NO ACTION |
 | public.ai_conversation_tags | contact_id | public.contacts | id | NO ACTION | NO ACTION |
 | public.ai_model_prices | provider_id | public.ai_providers | id | SET NULL | NO ACTION |
 | public.ai_providers | created_by | public.profiles | id | NO ACTION | NO ACTION |
+| public.ai_usage_incidents | reconhecido_por | public.profiles | id | SET NULL | NO ACTION |
 | public.ai_usage_logs | profile_id | public.profiles | id | SET NULL | NO ACTION |
 | public.ai_usage_logs | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.allowed_countries | added_by | auth.users | id | NO ACTION | NO ACTION |
@@ -23,6 +28,8 @@
 | public.audio_memes | uploaded_by | auth.users | id | SET NULL | NO ACTION |
 | public.audit_logs | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.auto_close_config | updated_by | public.profiles | id | SET NULL | NO ACTION |
+| public.automation_executions | automation_id | public.automations | id | CASCADE | NO ACTION |
+| public.automation_executions | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.automations | created_by | public.profiles | id | SET NULL | NO ACTION |
 | public.away_message_log | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.away_message_log | whatsapp_connection_id | public.whatsapp_connections | id | CASCADE | NO ACTION |
@@ -48,6 +55,7 @@
 | public.channel_routing_rules | queue_id | public.queues | id | NO ACTION | NO ACTION |
 | public.chatbot_executions | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.chatbot_executions | flow_id | public.chatbot_flows | id | CASCADE | NO ACTION |
+| public.chatbot_executions | whatsapp_connection_id | public.whatsapp_connections | id | SET NULL | NO ACTION |
 | public.chatbot_flows | created_by | public.profiles | id | NO ACTION | NO ACTION |
 | public.chatbot_flows | whatsapp_connection_id | public.whatsapp_connections | id | NO ACTION | NO ACTION |
 | public.city_whitelist | created_by | auth.users | id | SET NULL | NO ACTION |
@@ -55,9 +63,12 @@
 | public.client_wallet_rules | whatsapp_connection_id | public.whatsapp_connections | id | CASCADE | NO ACTION |
 | public.connection_alert_preferences | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.connection_health_logs | connection_id | public.whatsapp_connections | id | CASCADE | NO ACTION |
+| public.contact_consent_history | changed_by | auth.users | id | SET NULL | NO ACTION |
+| public.contact_consent_history | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.contact_custom_fields | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.contact_notes | author_id | public.profiles | id | CASCADE | NO ACTION |
 | public.contact_notes | contact_id | public.contacts | id | CASCADE | NO ACTION |
+| public.contact_notes | promise_owner_id | public.profiles | id | SET NULL | NO ACTION |
 | public.contacts | ai_projection_analysis_id | public.conversation_analyses | id | SET NULL | NO ACTION |
 | public.contacts | assigned_to | public.profiles | id | SET NULL | NO ACTION |
 | public.contacts | channel_connection_id | public.channel_connections | id | NO ACTION | NO ACTION |
@@ -76,6 +87,8 @@
 | public.conversation_events | to_queue_id | public.queues | id | NO ACTION | NO ACTION |
 | public.conversation_memory | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.conversation_memory | updated_by | public.profiles | id | SET NULL | NO ACTION |
+| public.conversation_ownership | contact_id | public.contacts | id | CASCADE | NO ACTION |
+| public.conversation_ownership | owner_user_id | public.profiles | id | SET NULL | NO ACTION |
 | public.conversation_sla | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.conversation_sla | sla_configuration_id | public.sla_configurations | id | NO ACTION | NO ACTION |
 | public.conversation_snoozes | contact_id | public.contacts | id | CASCADE | NO ACTION |
@@ -113,6 +126,10 @@
 | public.email_messages | thread_id | public.email_threads | id | CASCADE | NO ACTION |
 | public.email_threads | contact_id | public.contacts | id | SET NULL | NO ACTION |
 | public.email_threads | gmail_account_id | public.gmail_accounts | id | CASCADE | NO ACTION |
+| public.external_channel_routing | project | public.external_projects | slug | RESTRICT | CASCADE |
+| public.external_groups | project | public.external_projects | slug | RESTRICT | CASCADE |
+| public.external_message_log | project | public.external_projects | slug | RESTRICT | CASCADE |
+| public.external_project_keys | project | public.external_projects | slug | CASCADE | CASCADE |
 | public.favorite_contacts | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.favorite_contacts | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.feature_flags | updated_by | auth.users | id | SET NULL | NO ACTION |
@@ -124,6 +141,10 @@
 | public.geo_blocking_settings | updated_by | auth.users | id | NO ACTION | NO ACTION |
 | public.gmail_accounts | user_id | auth.users | id | RESTRICT | NO ACTION |
 | public.gmail_oauth_states | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.goals_configuration_history | changed_by | public.profiles | id | SET NULL | NO ACTION |
+| public.goals_configuration_history | goal_configuration_id | public.goals_configurations | id | CASCADE | NO ACTION |
+| public.goals_configuration_history | profile_id | public.profiles | id | CASCADE | NO ACTION |
+| public.goals_configuration_history | queue_id | public.queues | id | CASCADE | NO ACTION |
 | public.goals_configurations | profile_id | public.profiles | id | CASCADE | NO ACTION |
 | public.goals_configurations | queue_id | public.queues | id | CASCADE | NO ACTION |
 | public.instance_pauses | investigated_by | public.profiles | id | SET NULL | NO ACTION |
@@ -131,6 +152,7 @@
 | public.instance_pauses | resumed_by | public.profiles | id | SET NULL | NO ACTION |
 | public.ip_whitelist | added_by | auth.users | id | SET NULL | NO ACTION |
 | public.knowledge_base_articles | created_by | public.profiles | id | SET NULL | NO ACTION |
+| public.knowledge_base_chunks | article_id | public.knowledge_base_articles | id | CASCADE | NO ACTION |
 | public.knowledge_base_files | article_id | public.knowledge_base_articles | id | CASCADE | NO ACTION |
 | public.message_attempts | message_id | public.messages | id | CASCADE | NO ACTION |
 | public.message_favorites | message_id | public.messages | id | CASCADE | NO ACTION |
@@ -153,6 +175,7 @@
 | public.messages | whatsapp_connection_id | public.whatsapp_connections | id | SET NULL | NO ACTION |
 | public.messages | whatsapp_group_id | public.whatsapp_groups | id | SET NULL | NO ACTION |
 | public.meta_capi_events | contact_id | public.contacts | id | SET NULL | NO ACTION |
+| public.mfa_backup_codes | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.mfa_sessions | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.multiplix_audience_members | audience_id | public.multiplix_audiences | id | CASCADE | NO ACTION |
 | public.multiplix_blocks | dispatch_id | public.multiplix_dispatches | id | CASCADE | NO ACTION |
@@ -168,6 +191,8 @@
 | public.nps_surveys | agent_id | public.profiles | id | NO ACTION | NO ACTION |
 | public.nps_surveys | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.number_reputation | whatsapp_connection_id | public.whatsapp_connections | id | CASCADE | NO ACTION |
+| public.outbox_entregas | destino | public.evento_destinos | nome | NO ACTION | NO ACTION |
+| public.outbox_entregas | evento_id | public.outbox | evento_id | NO ACTION | NO ACTION |
 | public.passkey_credentials | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.password_reset_requests | reviewed_by | auth.users | id | NO ACTION | NO ACTION |
 | public.password_reset_requests | user_id | auth.users | id | CASCADE | NO ACTION |
@@ -180,6 +205,8 @@
 | public.profiles | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.qr_attempts | connection_id | public.whatsapp_connections | id | CASCADE | NO ACTION |
 | public.query_telemetry | user_id | auth.users | id | SET NULL | NO ACTION |
+| public.queue_alert_dismissals | profile_id | public.profiles | id | CASCADE | NO ACTION |
+| public.queue_alert_dismissals | queue_id | public.queues | id | CASCADE | NO ACTION |
 | public.queue_goals | queue_id | public.queues | id | CASCADE | NO ACTION |
 | public.queue_members | profile_id | public.profiles | id | CASCADE | NO ACTION |
 | public.queue_members | queue_id | public.queues | id | CASCADE | NO ACTION |
@@ -189,6 +216,8 @@
 | public.queues | overflow_queue_id | public.queues | id | SET NULL | NO ACTION |
 | public.rate_limit_logs | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.reconnection_logs | connection_id | public.whatsapp_connections | id | CASCADE | NO ACTION |
+| public.regras_tarefa | coluna_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
+| public.regras_tarefa | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
 | public.reminders | contact_id | public.contacts | id | SET NULL | NO ACTION |
 | public.reminders | migrated_task_id | public.conversation_tasks | id | SET NULL | NO ACTION |
 | public.reminders | profile_id | public.profiles | id | CASCADE | NO ACTION |
@@ -200,6 +229,7 @@
 | public.scheduled_messages | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.scheduled_messages | created_by | public.profiles | id | NO ACTION | NO ACTION |
 | public.scheduled_messages | whatsapp_connection_id | public.whatsapp_connections | id | NO ACTION | NO ACTION |
+| public.scheduled_report_attempts | config_id | public.scheduled_report_configs | id | CASCADE | NO ACTION |
 | public.scheduled_report_configs | created_by | public.profiles | id | SET NULL | NO ACTION |
 | public.search_events | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.security_alerts | resolved_by | auth.users | id | SET NULL | NO ACTION |
@@ -213,6 +243,10 @@
 | public.sla_rules | agent_id | public.profiles | id | CASCADE | NO ACTION |
 | public.sla_rules | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.sla_rules | queue_id | public.queues | id | CASCADE | NO ACTION |
+| public.sla_violations | assigned_to | public.profiles | id | SET NULL | NO ACTION |
+| public.sla_violations | contact_id | public.contacts | id | CASCADE | NO ACTION |
+| public.sla_violations | queue_id | public.queues | id | SET NULL | NO ACTION |
+| public.sla_violations | resolved_by | public.profiles | id | SET NULL | NO ACTION |
 | public.stickers | owner_id | public.profiles | id | CASCADE | NO ACTION |
 | public.talkx_ai_requests | created_by | auth.users | id | CASCADE | NO ACTION |
 | public.talkx_alerts | campaign_id | public.talkx_campaigns | id | CASCADE | NO ACTION |
@@ -245,6 +279,7 @@
 | public.talkx_conversions | campaign_id | public.talkx_campaigns | id | CASCADE | NO ACTION |
 | public.talkx_conversions | link_id | public.talkx_links | id | SET NULL | NO ACTION |
 | public.talkx_conversions | recipient_id | public.talkx_recipients | id | SET NULL | NO ACTION |
+| public.talkx_crm_link_issues | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.talkx_delivery_log | campaign_id | public.talkx_campaigns | id | CASCADE | NO ACTION |
 | public.talkx_delivery_log | recipient_id | public.talkx_recipients | id | CASCADE | NO ACTION |
 | public.talkx_link_clicks | link_id | public.talkx_links | id | CASCADE | NO ACTION |
@@ -256,6 +291,7 @@
 | public.talkx_recipients | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.talkx_recipients | reply_message_id | public.messages | id | SET NULL | NO ACTION |
 | public.talkx_recipients | variant_id | public.talkx_template_variants | id | SET NULL | NO ACTION |
+| public.talkx_segment_count_history | segment_id | public.talkx_segments | id | CASCADE | NO ACTION |
 | public.talkx_segment_versions | created_by | public.profiles | id | SET NULL | NO ACTION |
 | public.talkx_segment_versions | segment_id | public.talkx_segments | id | CASCADE | NO ACTION |
 | public.talkx_segments | created_by | public.profiles | id | SET NULL | NO ACTION |
@@ -264,17 +300,40 @@
 | public.talkx_template_variants | template_id | public.talkx_templates | id | CASCADE | NO ACTION |
 | public.talkx_template_versions | saved_by | public.profiles | id | SET NULL | NO ACTION |
 | public.talkx_template_versions | template_id | public.talkx_templates | id | CASCADE | NO ACTION |
+| public.talkx_templates | approved_by | public.profiles | id | SET NULL | NO ACTION |
 | public.talkx_templates | created_by | public.profiles | id | SET NULL | NO ACTION |
 | public.talkx_templates | current_version_id | public.talkx_template_versions | id | SET NULL | NO ACTION |
 | public.talkx_test_sends | campaign_id | public.talkx_campaigns | id | NO ACTION | NO ACTION |
 | public.talkx_test_sends | connection_id | public.whatsapp_connections | id | NO ACTION | NO ACTION |
 | public.talkx_test_sends | template_id | public.talkx_templates | id | NO ACTION | NO ACTION |
+| public.tarefa_anexos | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_checklist | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_colunas | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
+| public.tarefa_comentarios | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_eventos | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_motivos_cancelamento | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
+| public.tarefa_papeis_vagos | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_robo_execucoes | robo_id | public.tarefa_robos | id | NO ACTION | NO ACTION |
+| public.tarefa_robo_execucoes | tarefa_alerta_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_robo_execucoes | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_robo_passos | execucao_id | public.tarefa_robo_execucoes | id | NO ACTION | NO ACTION |
+| public.tarefa_robo_versoes | robo_id | public.tarefa_robos | id | NO ACTION | NO ACTION |
+| public.tarefa_robos | coluna_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
+| public.tarefa_robos | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
+| public.tarefa_robos | regra_id | public.regras_tarefa | id | NO ACTION | NO ACTION |
+| public.tarefas | coluna_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
+| public.tarefas | coluna_retida_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
+| public.tarefas | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
+| public.tarefas | regra_id | public.regras_tarefa | id | NO ACTION | NO ACTION |
 | public.team_conversation_members | conversation_id | public.team_conversations | id | CASCADE | NO ACTION |
 | public.team_conversation_members | profile_id | public.profiles | id | CASCADE | NO ACTION |
 | public.team_conversations | created_by | public.profiles | id | NO ACTION | NO ACTION |
 | public.team_conversations | department_id | public.departments | id | CASCADE | NO ACTION |
 | public.team_conversations | direct_member_a | public.profiles | id | SET NULL | NO ACTION |
 | public.team_conversations | direct_member_b | public.profiles | id | SET NULL | NO ACTION |
+| public.team_message_mentions | conversation_id | public.team_conversations | id | CASCADE | NO ACTION |
+| public.team_message_mentions | mentioned_profile_id | public.profiles | id | CASCADE | NO ACTION |
+| public.team_message_mentions | message_id | public.team_messages | id | CASCADE | NO ACTION |
 | public.team_message_reactions | conversation_id | public.team_conversations | id | CASCADE | NO ACTION |
 | public.team_message_reactions | message_id | public.team_messages | id | CASCADE | NO ACTION |
 | public.team_message_reactions | profile_id | public.profiles | id | CASCADE | NO ACTION |
