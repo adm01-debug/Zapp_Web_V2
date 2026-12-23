@@ -10,7 +10,7 @@
   `disconnect_reason: "Reconnecting"` persistente — a instância tenta relogar sozinha e falha.
 - `warroom_alerts` com `🔴 Conexão PRINCIPAL desconectou` recorrente (a GO pode gravar em
   duplicata — não é sinal de piora, é bug conhecido de dedup, ver E26 do plano).
-- Nenhuma mensagem nova chega nem sai pelo WhatsApp; o resto do sistema (Bitrix, e-mail, outros
+- Nenhuma mensagem nova chega nem sai pelo WhatsApp; o resto do sistema (CRM, e-mail, outros
   canais) continua normal.
 
 ## O que NÃO fazer
