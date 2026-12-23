@@ -1,6 +1,5 @@
 // Barrel export for hooks/integrations (16 exports)
 export * from './evolutionApi.types';
-export * from './useBitrixApi';
 export * from './useChatbotFlows';
 export * from './useCustomEmojis';
 export * from './useEvolutionApi';

@@ -66,6 +66,13 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | goals_configurations_queue_id_goal_type_key | UNIQUE | `UNIQUE (queue_id, goal_type)` |  |  | sim |
 
 
+## Referenciada por (FKs de outras tabelas)
+
+| tabela | constraint | colunas | on delete |
+|---|---|---|---|
+| public.goals_configuration_history | goals_configuration_history_goal_configuration_id_fkey | goal_configuration_id | CASCADE |
+
+
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
@@ -104,6 +111,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| goals_configurations_historico | AFTER | INSERT OR UPDATE | ROW | enabled | public.goals_configurations_historico |
 | update_goals_configurations_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
