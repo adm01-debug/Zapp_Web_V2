@@ -78,7 +78,9 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.contacts | contacts_queue_id_fkey | queue_id | SET NULL |
 | public.conversation_events | conversation_events_from_queue_id_fkey | from_queue_id | NO ACTION |
 | public.conversation_events | conversation_events_to_queue_id_fkey | to_queue_id | NO ACTION |
+| public.goals_configuration_history | goals_configuration_history_queue_id_fkey | queue_id | CASCADE |
 | public.goals_configurations | goals_configurations_queue_id_fkey | queue_id | CASCADE |
+| public.queue_alert_dismissals | queue_alert_dismissals_queue_id_fkey | queue_id | CASCADE |
 | public.queue_goals | queue_goals_queue_id_fkey | queue_id | CASCADE |
 | public.queue_members | queue_members_queue_id_fkey | queue_id | CASCADE |
 | public.queue_positions | queue_positions_queue_id_fkey | queue_id | NO ACTION |
@@ -86,6 +88,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.queues | queues_overflow_queue_id_fkey | overflow_queue_id | SET NULL |
 | public.sla_alert_events | sla_alert_events_queue_id_fkey | queue_id | SET NULL |
 | public.sla_rules | sla_rules_queue_id_fkey | queue_id | CASCADE |
+| public.sla_violations | sla_violations_queue_id_fkey | queue_id | SET NULL |
 | public.whatsapp_connection_queues | whatsapp_connection_queues_queue_id_fkey | queue_id | CASCADE |
 
 
