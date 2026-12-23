@@ -1,6 +1,6 @@
 # OBS-2 — View slo_inbound_latency_daily
 
-- **Estado**: IMPLEMENTADO
+- **Estado**: NÃO IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 07 · **Seção**: 3.8 LGPD, backup, observabilidade e segurança operacional
 
@@ -14,10 +14,9 @@ View slo_inbound_latency_daily.
 
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: p50/p95 diário
-- **Existe hoje** (evidência da auditoria): não existia no catálogo em 12/10/2026.
-- **Falta**: nada.
-- **Reverificado (12/12/2026) — entregue**: `supabase/migrations/20261204130000_obs2_slo_inbound_latency_daily.sql` criou `public.slo_inbound_latency_daily`; a view existe em produção (`information_schema.views`) e está no `supabase/schema-catalog.json`. Colunas conferidas por `pg_get_viewdef`: `dia` (fuso `America/Sao_Paulo`), `respondidas`, `latencia_media_s`, `latencia_p50_s`, `latencia_p90_s`, `latencia_p95_s`, `latencia_maxima_s`, `estouradas` e percentual dentro do SLA, calculadas por `percentile_cont` sobre `conversation_sla`.
-- **Verificação byte-a-byte**: a view agrega só primeira resposta medida (`first_message_at` e `first_response_at` não nulos e `first_response_at >= first_message_at`), o que evita latência negativa.
+- **Existe hoje** (evidência da auditoria): não existe no catálogo
+- **Falta**: Criar
+- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
 
