@@ -289,6 +289,34 @@ SELECT id,
    FROM channel_connections;
 ```
 
+## public.evento_fila_saude (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções |  |
+| depende de | public.evento_destinos, public.evento_publicacao_falha, public.outbox, public.outbox_entregas |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT d.nome AS destino,
+    d.ativo,
+    count(*) FILTER (WHERE e.status = 'pendente'::text) AS pendentes,
+    count(*) FILTER (WHERE (e.status = ANY (ARRAY['erro'::text, 'enviando'::text])) AND e.ultimo_erro IS NOT NULL) AS com_erro,
+    count(*) FILTER (WHERE e.status = 'morto'::text) AS mortos,
+    ( SELECT count(*) AS count
+           FROM evento_publicacao_falha f
+          WHERE f.motivo = 'sem_destino'::text AND f.republicado_em IS NULL) AS sem_destino,
+    COALESCE(round(EXTRACT(epoch FROM now() - min(o.ocorrido_em) FILTER (WHERE e.status = ANY (ARRAY['pendente'::text, 'erro'::text, 'enviando'::text]))) / 60.0, 2), 0::numeric) AS idade_minutos
+   FROM evento_destinos d
+     LEFT JOIN outbox_entregas e ON e.destino = d.nome
+     LEFT JOIN outbox o ON o.evento_id = e.evento_id
+  GROUP BY d.nome, d.ativo;
+```
+
 ## public.gmail_accounts_safe (view)
 
 | campo | valor |
@@ -344,6 +372,35 @@ SELECT id,
    FROM password_reset_requests;
 ```
 
+## public.pode_fechar_sinais_pendentes (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções |  |
+| depende de | public.pode_fechar_sinais |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT id,
+    external_id,
+    mensagem_id,
+    conversa_id,
+    telefone,
+    gatilho,
+    status,
+    motivo,
+    evento_id,
+    recebido_em,
+    criado_em
+   FROM pode_fechar_sinais
+  WHERE status <> 'publicado'::text
+  ORDER BY criado_em DESC;
+```
+
 ## public.profiles_public (view)
 
 | campo | valor |
@@ -388,6 +445,39 @@ SELECT (created_at AT TIME ZONE 'America/Sao_Paulo'::text)::date AS dia,
   WHERE action = ANY (ARRAY['searchbox_session'::text, 'searchbox_cost_guard'::text])
   GROUP BY ((created_at AT TIME ZONE 'America/Sao_Paulo'::text)::date)
   ORDER BY ((created_at AT TIME ZONE 'America/Sao_Paulo'::text)::date) DESC;
+```
+
+## public.slo_inbound_latency_daily (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=on |
+| depende de | public.conversation_sla |
+| populada | n/a |
+| comentário | OBS-2: latência de 1a resposta por dia (SP) com p50/p90/p95 e % dentro do prazo. security_invoker: herda RLS de conversation_sla. |
+
+
+```sql
+WITH medido AS (
+         SELECT (s.first_message_at AT TIME ZONE 'America/Sao_Paulo'::text)::date AS dia,
+            EXTRACT(epoch FROM s.first_response_at - s.first_message_at) AS segundos,
+            COALESCE(s.first_response_breached, false) AS estourou
+           FROM conversation_sla s
+          WHERE s.first_message_at IS NOT NULL AND s.first_response_at IS NOT NULL AND s.first_response_at >= s.first_message_at
+        )
+ SELECT dia,
+    count(*)::integer AS respondidas,
+    round(avg(segundos))::integer AS latencia_media_s,
+    round(percentile_cont(0.5::double precision) WITHIN GROUP (ORDER BY (segundos::double precision)))::integer AS latencia_p50_s,
+    round(percentile_cont(0.9::double precision) WITHIN GROUP (ORDER BY (segundos::double precision)))::integer AS latencia_p90_s,
+    round(percentile_cont(0.95::double precision) WITHIN GROUP (ORDER BY (segundos::double precision)))::integer AS latencia_p95_s,
+    max(segundos)::integer AS latencia_maxima_s,
+    count(*) FILTER (WHERE estourou)::integer AS estouradas,
+    round(100.0 * count(*) FILTER (WHERE NOT estourou)::numeric / NULLIF(count(*), 0)::numeric, 2) AS dentro_do_prazo_pct
+   FROM medido
+  GROUP BY dia;
 ```
 
 ## public.talkx_campaign_metrics (view)
@@ -568,6 +658,32 @@ SELECT m.id AS message_id,
      JOIN team_conversation_members tcm ON tcm.conversation_id = m.conversation_id
      LEFT JOIN team_message_receipts r ON r.message_id = m.id AND r.profile_id = tcm.profile_id AND r.status = 'read'::text
   GROUP BY m.id, m.conversation_id, m.sender_id;
+```
+
+## public.v_crm_outbox_cadastro_pendente (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.crm_sync_outbox |
+| populada | n/a |
+| comentário | Interacoes retidas esperando cadastro do contato no CRM: cadastro_waits alto = espera longa. |
+
+
+```sql
+SELECT id,
+    status,
+    normalized_phone,
+    cadastro_waits,
+    attempt_count,
+    last_error_code,
+    available_at,
+    created_at,
+    updated_at
+   FROM crm_sync_outbox q
+  WHERE (last_error_code = ANY (ARRAY['CRM_CONTACT_NOT_FOUND'::text, 'CRM_CONTACT_PENDING'::text])) AND (status = ANY (ARRAY['pending'::text, 'failed'::text]));
 ```
 
 ## public.whatsapp_connections_agent (view)
