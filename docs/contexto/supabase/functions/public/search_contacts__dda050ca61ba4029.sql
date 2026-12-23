@@ -3,8 +3,18 @@ CREATE OR REPLACE FUNCTION public.search_contacts(search_term text DEFAULT ''::t
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO 'public', 'pg_temp'
-AS $function$ DECLARE v_search text; BEGIN
+AS $function$ DECLARE
+  v_search text;
+  v_is_admin boolean;
+  v_visible_agent_ids uuid[];
+  v_profile_id uuid;
+BEGIN
   v_search := NULLIF(TRIM(search_term), '');
+  v_is_admin := COALESCE(public.is_admin_or_supervisor(auth.uid()), false);
+  SELECT COALESCE(array_agg(v), ARRAY[]::uuid[]) INTO v_visible_agent_ids
+    FROM public.get_visible_agent_ids(auth.uid()) v;
+  v_profile_id := public.get_profile_id_for_user(auth.uid());
+
   RETURN QUERY
   SELECT
     c.id, c.name, c.nickname, c.surname, c.job_title, c.company,
@@ -30,10 +40,18 @@ AS $function$ DECLARE v_search text; BEGIN
     AND (job_title_filter     IS NULL OR c.job_title    = job_title_filter)
     AND (tag_filter           IS NULL OR tag_filter = ANY(c.tags))
     AND (date_from            IS NULL OR c.created_at  >= date_from)
-    AND public.can_edit_contact(c.assigned_to, c.queue_id,
-              (SELECT array_agg(v) FROM public.get_visible_agent_ids(auth.uid()) v),
-              (SELECT public.get_profile_id_for_user(auth.uid())),
-              (SELECT public.is_admin_or_supervisor(auth.uid())))
+    AND COALESCE(
+          v_is_admin
+          OR c.assigned_to = ANY (v_visible_agent_ids)
+          OR EXISTS (
+               SELECT 1
+               FROM public.queue_members qm
+               WHERE qm.queue_id = c.queue_id
+                 AND qm.profile_id = v_profile_id
+                 AND qm.is_active = true
+             ),
+          false
+        )
   ORDER BY
     CASE WHEN sort_field='name'       AND sort_direction='asc'  THEN c.name       END ASC  NULLS LAST,
     CASE WHEN sort_field='name'       AND sort_direction='desc' THEN c.name       END DESC NULLS LAST,
