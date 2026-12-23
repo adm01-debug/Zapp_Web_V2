@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "b5cac1049612e264a52d53f0fde6719f3851220b",
+  "sha": "8da90c00242c9b2941da4143f78dd2723b89df77",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-23 09:16 UTC",
+  "generated_at": "2026-12-23 12:05 UTC",
   "files_total": 15450,
   "code_files": 8894,
   "code_lines": 1359830
@@ -489953,10 +489953,21 @@
   }
  },
  "git": {
-  "sha": "b5cac1049612e264a52d53f0fde6719f3851220b",
+  "sha": "8da90c00242c9b2941da4143f78dd2723b89df77",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "8da90c00",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): nomeia os botões de enviar do copiloto e do treinamento (#4480)",
+    "files": [
+     "src/__tests__/a11y/icon-buttons-baseline.json",
+     "src/components/admin/SupervisorCopilot.tsx",
+     "src/components/admin/TrainingMode.tsx"
+    ]
+   },
    {
     "sha": "b5cac104",
     "date": "2026-12-23",
@@ -490351,15 +490362,6 @@
      "supabase/functions/ai-transcribe-audio/index.test.ts",
      "supabase/functions/ai-transcribe-audio/index.ts"
     ]
-   },
-   {
-    "sha": "0f6b8267",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): corrigir veredito de copilot_usage e registrar transcricao quebrada (#4306)",
-    "files": [
-     "docs/pendencias/objetos-de-banco-sem-tela.md"
-    ]
    }
   ],
   "hot_files": [
@@ -490404,6 +490406,18 @@
     2
    ],
    [
+    "src/__tests__/a11y/icon-buttons-baseline.json",
+    1
+   ],
+   [
+    "src/components/admin/SupervisorCopilot.tsx",
+    1
+   ],
+   [
+    "src/components/admin/TrainingMode.tsx",
+    1
+   ],
+   [
     "src/components/inbox/chat/QuickActionChips.tsx",
     1
    ],
@@ -490429,18 +490443,6 @@
    ],
    [
     "scripts/ci/docs-estado-registry-convention.unit.mjs",
-    1
-   ],
-   [
-    "docs/auditoria-modulos-orfaos.md",
-    1
-   ],
-   [
-    "docs/auditoria/orfaos-2026-12-14/RELATORIO.md",
-    1
-   ],
-   [
-    "docs/auditoria/orfaos-2026-12-14/itens.csv",
     1
    ]
   ]
