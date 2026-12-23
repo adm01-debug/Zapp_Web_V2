@@ -1119,9 +1119,11 @@ Cliente envia "oi"
 
 > ⚠️ Disparos em massa violam os Termos de Serviço do WhatsApp. Use sempre com consentimento (opt-in).
 
-### Integração com Bitrix24
+### Integração com CRM (substitui o Bitrix24)
 
-| Ação no WhatsApp | Automação no Bitrix24 |
+> O Bitrix24 **saiu do ecossistema** em 2026-12-21 (Onda 1 da remoção do Bitrix24, `docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md`). O equivalente hoje é o CRM 360 interno (Singu, leitura por `crm-integration`) e as automações próprias do Zapp (webhooks de entrada, Talk X e `talkx-link`). A tabela abaixo fica como referência histórica de automação.
+
+| Ação no WhatsApp | Automação no CRM |
 |-----------------|----------------------|
 | Nova mensagem recebida | Criar atividade/lead no CRM |
 | Cliente responde 'SIM' ao orçamento | Mover deal para 'Aprovado' |
