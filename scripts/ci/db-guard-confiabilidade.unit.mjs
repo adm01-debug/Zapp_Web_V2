@@ -345,3 +345,61 @@ for (const [name, outcomes, attempts, status, count] of wrapperCases) {
     for (const args of saved.args) assert.deepEqual(args, ['fixture with spaces', '--mode=rollback']);
   });
 }
+
+// O pré-pull baixa por DIGEST (`postgres:17-alpine@sha256:...`, o que a workflow
+// injeta em POSTGRES_TEST_IMAGE), mas 212 harnesses de scripts/db-audit ainda fazem
+// `docker run postgres:17-alpine` — a TAG pura. Sem o alias, o run anuncia "Unable to
+// find image ... locally", volta ao Hub e morre com "unauthorized: incorrect username
+// or password" mesmo com a imagem presente sob o digest (run 49903500441).
+function aliasFixture(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'db-guard-alias-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const bin = path.join(dir, 'bin');
+  fs.mkdirSync(bin);
+  const log = path.join(dir, 'docker.jsonl');
+  for (const name of ['docker', 'contract']) {
+    fs.writeFileSync(path.join(bin, name), `#!/usr/bin/env node
+      const fs = require('node:fs');
+      fs.appendFileSync(process.env.REVIEW_CALLS, JSON.stringify({ cmd: '${name}', args: process.argv.slice(2) }) + '\\n');
+      if ('${name}' === 'docker' && process.argv[2] === 'image' && process.argv[3] === 'inspect') {
+        process.exit(process.env.REVIEW_IMAGE_LOCAL === '1' ? 0 : 1);
+      }
+    `, { mode: 0o755 });
+  }
+  return {
+    dir,
+    run: extraEnv => spawnSync('bash', [WRAPPER, path.join(bin, 'contract')], {
+      cwd: dir,
+      env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH || ''}`,
+        REVIEW_CALLS: log, PRE_PULL_BASE_WAIT: '0', PRE_PULL_ATTEMPTS: '1', ...extraEnv },
+      encoding: 'utf8', timeout: 10_000,
+    }),
+    tags: () => fs.existsSync(log)
+      ? fs.readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse)
+        .filter(c => c.cmd === 'docker' && c.args[0] === 'tag').map(c => c.args.slice(1))
+      : [],
+  };
+}
+
+const DIGEST = 'postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24';
+
+test('wrapper: imagem local só sob o digest ganha a tag pura que o harness usa', t => {
+  const f = aliasFixture(t);
+  const result = f.run({ POSTGRES_TEST_IMAGE: DIGEST, REVIEW_IMAGE_LOCAL: '1' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(f.tags(), [[DIGEST, 'postgres:17-alpine']]);
+});
+
+test('wrapper: imagem baixada por digest também é marcada com a tag pura', t => {
+  const f = aliasFixture(t);
+  const result = f.run({ POSTGRES_TEST_IMAGE: DIGEST, REVIEW_IMAGE_LOCAL: '0' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(f.tags(), [[DIGEST, 'postgres:17-alpine']]);
+});
+
+test('wrapper: variável sem digest não gera tag espúria', t => {
+  const f = aliasFixture(t);
+  const result = f.run({ POSTGRES_TEST_IMAGE: 'postgres:17-alpine', REVIEW_IMAGE_LOCAL: '1' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(f.tags(), []);
+});
