@@ -192,10 +192,6 @@ export interface ParsedMessage {
   mediaUrl: string | null;
   /** Resposta do cliente a botão/lista (L-02). */
   interactiveReply?: boolean;
-  /** Legenda de imagem/vídeo/documento recebida (IA-139). */
-  caption?: string | null;
-  /** Nome do arquivo de documento recebido (IA-139). */
-  mediaFilename?: string | null;
 }
 
 /**
@@ -252,11 +248,6 @@ export function parseMessageContent(message: Record<string, unknown> | undefined
   let content = '';
   let messageType = 'text';
   let mediaUrl: string | null = null;
-  // IA-139: legenda e nome do arquivo saem do payload da Evolution e vão para
-  // `messages.caption` / `messages.media_filename` (o `content` continua com o
-  // fallback `[Imagem]`/`[Documento]`, então nada que já lê só `content` muda).
-  let caption: string | null = null;
-  let mediaFilename: string | null = null;
 
   if (!message) return { content, messageType, mediaUrl };
 
@@ -274,13 +265,11 @@ export function parseMessageContent(message: Record<string, unknown> | undefined
     messageType = 'image';
     const img = message.imageMessage as Record<string, unknown>;
     content = (img.caption as string) || '[Imagem]';
-    caption = (img.caption as string) || null;
     mediaUrl = nodeUrl(img);
   } else if (message.videoMessage) {
     messageType = 'video';
     const vid = message.videoMessage as Record<string, unknown>;
     content = (vid.caption as string) || '[Vídeo]';
-    caption = (vid.caption as string) || null;
     mediaUrl = nodeUrl(vid);
   } else if (message.audioMessage) {
     messageType = 'audio';
@@ -290,16 +279,12 @@ export function parseMessageContent(message: Record<string, unknown> | undefined
     messageType = 'document';
     const doc = message.documentMessage as Record<string, unknown>;
     content = (doc.fileName as string) || '[Documento]';
-    caption = (doc.caption as string) || null;
-    mediaFilename = (doc.fileName as string) || null;
     mediaUrl = nodeUrl(doc);
   } else if (message.documentWithCaptionMessage) {
     messageType = 'document';
     const dwc = message.documentWithCaptionMessage as Record<string, unknown>;
     const innerDoc = (dwc.message as Record<string, unknown>)?.documentMessage as Record<string, unknown>;
     content = (innerDoc?.fileName as string) || (innerDoc?.caption as string) || '[Documento]';
-    caption = (innerDoc?.caption as string) || null;
-    mediaFilename = (innerDoc?.fileName as string) || null;
     mediaUrl = nodeUrl(innerDoc);
   } else if (message.locationMessage) {
     messageType = 'location';
@@ -326,5 +311,5 @@ export function parseMessageContent(message: Record<string, unknown> | undefined
     return { content: interactiveReplyText(message), messageType: 'text', mediaUrl: null, interactiveReply: true };
   }
 
-  return { content, messageType, mediaUrl, caption, mediaFilename };
+  return { content, messageType, mediaUrl };
 }
