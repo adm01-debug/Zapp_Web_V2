@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Send, Search, Loader2, ListChecks, ChevronDown, Wand2, TriangleAlert } from 'lucide-react';
 import { useVirtualizer } from '@tanstack/react-virtual';
@@ -194,6 +194,17 @@ export default function MultiplixView() {
   // `queryKey` força o recálculo sem exigir `QueryClientProvider` — os testes
   // antigos desta tela montam o componente sem provider e não podem quebrar.
   const [reviewVersion, setReviewVersion] = useState(0);
+  // F78: autosave do rascunho já salvo. Sem isto, fechar a aba no meio da
+  // edição perdia o texto: o único caminho de gravação era o botão
+  // "Atualizar rascunho". `autosaveAssinaturaRef` guarda o que JÁ está no
+  // servidor para não regravar o mesmo conteúdo (nem no primeiro render depois
+  // de salvar, nem quando só o foco muda).
+  const [autosaveEstado, setAutosaveEstado] = useState<'ocioso' | 'salvando' | 'salvo' | 'erro'>('ocioso');
+  const [autosaveEm, setAutosaveEm] = useState<Date | null>(null);
+  const autosaveAssinaturaRef = useRef<string | null>(null);
+  const autosaveTextoRef = useRef<string>('');
+  const autosaveRodandoRef = useRef(false);
+  const enviandoRef = useRef(false);
   const selectableRows = rows.slice(0, POLICY_MAX_IDS);
   // F75: linhas excluídas não entram no "selecionar todas as visíveis".
   const includableRows = selectableRows.filter((r) => !excluded.has(r.company_id));
@@ -590,25 +601,126 @@ export default function MultiplixView() {
       setReviewVersion((version) => version + 1);
     },
   });
+  // F78: uma gravação de rascunho só — usada pelo botão e pelo autosave, para
+  // os dois caminhos nunca divergirem (o texto vai para o BLOCO, que é a fonte
+  // do envio; `message_template` é só o espelho). Devolve o bloco atualizado.
+  const persistDraft = useCallback(
+    async (
+      dispatchId: string,
+      campos: { name: string; text: string; whatsappConnectionId: string | null; blockId: string | null },
+    ) => {
+      await updateMultiplixDraft(dispatchId, {
+        name: campos.name,
+        messageTemplate: campos.text,
+        whatsappConnectionId: campos.whatsappConnectionId,
+      });
+      return upsertMultiplixTextBlock({ dispatchId, text: campos.text, blockId: campos.blockId });
+    },
+    [],
+  );
+
+  // F78: assinatura do que está na tela. Nome, texto e conexão são os três
+  // campos que o rascunho salvo aceita alterar; mudou qualquer um, muda a
+  // assinatura e o autosave entra.
+  const assinaturaDoRascunho = JSON.stringify([tituloEfetivo, messageTemplate.trim(), whatsappConnectionId]);
+
+  // F78: texto vazio não é rascunho válido — gravar isso apagaria o texto bom
+  // no servidor e derrubaria prévia/revisão. Texto acima do teto também não
+  // entra: o envio o recusaria e o usuário ainda está corrigindo.
+  const podeAutosalvar = Boolean(draftId)
+    && messageTemplate.trim().length > 0
+    && messageTemplate.length <= messageMaxChars
+    && tituloEfetivo.length > 0;
+
+  const gravarRascunhoSeMudou = useCallback(async () => {
+    if (!draftId || !podeAutosalvar) return;
+    if (enviandoRef.current || autosaveRodandoRef.current) return;
+    if (autosaveAssinaturaRef.current === assinaturaDoRascunho) return;
+
+    const alvo = {
+      dispatchId: draftId,
+      assinatura: assinaturaDoRascunho,
+      name: tituloEfetivo,
+      text: messageTemplate.trim(),
+      whatsappConnectionId,
+      blockId: draftBlockId,
+      textoMudou: messageTemplate.trim() !== autosaveTextoRef.current,
+    };
+    autosaveRodandoRef.current = true;
+    setAutosaveEstado('salvando');
+    try {
+      const blockId = await persistDraft(alvo.dispatchId, {
+        name: alvo.name,
+        text: alvo.text,
+        whatsappConnectionId: alvo.whatsappConnectionId,
+        blockId: alvo.blockId,
+      });
+      setDraftBlockId(blockId);
+      autosaveAssinaturaRef.current = alvo.assinatura;
+      autosaveTextoRef.current = alvo.text;
+      setAutosaveEm(new Date());
+      setAutosaveEstado('salvo');
+      // A prévia/revisão é do servidor: só quando o TEXTO mudou vale recalcular.
+      // Renomear o disparo não muda o que a pessoa vai receber.
+      if (alvo.textoMudou) setReviewVersion((version) => version + 1);
+    } catch {
+      // Silencioso de propósito (nada de toast a cada tecla): o rodapé avisa e
+      // o botão "Atualizar rascunho" continua sendo o caminho manual.
+      setAutosaveEstado('erro');
+    } finally {
+      autosaveRodandoRef.current = false;
+    }
+  }, [
+    draftId, podeAutosalvar, assinaturaDoRascunho, tituloEfetivo, messageTemplate,
+    whatsappConnectionId, draftBlockId, persistDraft,
+  ]);
+
+  // F78: cadência do autosave — 1,2s depois da última alteração (o mesmo ritmo
+  // do contador desta tela). Abaixo disso cada tecla viraria uma escrita.
+  const autosaveAgendado = useDebouncedCallback(() => { void gravarRascunhoSeMudou(); }, 1200);
+
+  useEffect(() => {
+    if (!podeAutosalvar) return;
+    if (autosaveAssinaturaRef.current === assinaturaDoRascunho) return;
+    autosaveAgendado();
+  }, [podeAutosalvar, assinaturaDoRascunho, autosaveAgendado]);
+
+  // F78: trocar de aba/minimizar é o momento em que o rascunho se perde. Grava
+  // na hora, sem esperar o debounce. `visibilitychange` cobre também o fechar
+  // da aba na maioria dos navegadores.
+  useEffect(() => {
+    const aoEsconder = () => {
+      if (document.visibilityState !== 'hidden') return;
+      autosaveAgendado.cancel();
+      void gravarRascunhoSeMudou();
+    };
+    document.addEventListener('visibilitychange', aoEsconder);
+    return () => document.removeEventListener('visibilitychange', aoEsconder);
+  }, [autosaveAgendado, gravarRascunhoSeMudou]);
 
 
   // F08: manda os company_ids; a edge re-resolve sob o JWT e cria na transacao.
   const submit = async (startNow: boolean, confirmOverLimit = false) => {
     if (!canSubmit) return;
+    enviandoRef.current = true;
     const texto = messageTemplate.trim();
     setSalvandoManual(true);
     try {
       // F79: rascunho já salvo nesta tela -> atualiza o MESMO disparo. O texto
       // vai para o BLOCO (fonte do envio); `message_template` é só o espelho.
       if (draftId) {
-        await updateMultiplixDraft(draftId, {
+        const blockId = await persistDraft(draftId, {
           name: tituloEfetivo,
-          messageTemplate: texto,
+          text: texto,
           whatsappConnectionId,
+          blockId: draftBlockId,
         });
-        const blockId = await upsertMultiplixTextBlock({ dispatchId: draftId, text: texto, blockId: draftBlockId });
         setDraftBlockId(blockId);
         textoSalvoRef.current = texto;
+        autosaveAssinaturaRef.current = assinaturaDoRascunho;
+        autosaveTextoRef.current = texto;
+        setAutosaveEm(new Date());
+        setAutosaveEstado('salvo');
         // A revisão é do servidor: depois de salvar, o que está na tela
         // (aptidão/revisão/prévia) tem de ser recalculado com o texto novo.
         setReviewVersion((version) => version + 1);
@@ -650,6 +762,12 @@ export default function MultiplixView() {
         setDraftId(result.id);
         setDraftBlockId(null);
         textoSalvoRef.current = texto;
+        // F78: o que acabou de ir para o servidor é a referência do autosave —
+        // sem isto o primeiro efeito gravaria o mesmo conteúdo de novo.
+        autosaveAssinaturaRef.current = assinaturaDoRascunho;
+        autosaveTextoRef.current = texto;
+        setAutosaveEm(new Date());
+        setAutosaveEstado('salvo');
         setReviewVersion((version) => version + 1);
         dispatches.refetch();
         return;
@@ -681,12 +799,18 @@ export default function MultiplixView() {
     } finally {
       // F78: o autosave não pode escrever por cima de um envio em andamento.
       setSalvandoManual(false);
+      enviandoRef.current = false;
     }
   };
 
   /** F79: começa uma composição nova, sem tocar no rascunho já salvo. */
   const startNewDraft = () => {
     textoSalvoRef.current = '';
+    autosaveAgendado.cancel();
+    autosaveAssinaturaRef.current = null;
+    autosaveTextoRef.current = '';
+    setAutosaveEstado('ocioso');
+    setAutosaveEm(null);
     setDraftId(null);
     setDraftBlockId(null);
     setName('');
@@ -1284,6 +1408,8 @@ export default function MultiplixView() {
               className={`text-2xs ${autosave.status === 'error' ? 'text-destructive' : 'text-muted-foreground'}`}
             >
               {autosave.status === 'saving' && (
+            <p className="text-2xs text-muted-foreground" aria-live="polite" data-testid="multiplix-autosave">
+              {autosaveEstado === 'salvando' && (
                 <>
                   <Loader2 className="inline h-3 w-3 motion-safe:animate-spin" /> Salvando…
                 </>
@@ -1293,6 +1419,9 @@ export default function MultiplixView() {
               {autosave.status === 'idle' && (autosave.dirty
                 ? 'Alterações ainda não salvas — salvando em instantes'
                 : 'Rascunho salvo · as alterações atualizam este disparo')}
+              {autosaveEstado === 'salvo' && `Rascunho salvo${autosaveEm ? ` às ${autosaveEm.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : ''} · as alterações atualizam este disparo`}
+              {autosaveEstado === 'erro' && 'Não foi possível salvar automaticamente · use “Atualizar rascunho”'}
+              {autosaveEstado === 'ocioso' && 'Rascunho salvo · as alterações atualizam este disparo'}
             </p>
           )}
         </div>
