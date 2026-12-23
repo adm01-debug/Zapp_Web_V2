@@ -11387,6 +11387,21 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "db-audit-b15-midia-apagada",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh"
+      ],
+      "manual": [
+        "node",
+        "scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Audita a B15: midia de mensagem apagada nao pode continuar acessivel por URL publica."
     }
   ],
   "ci": [
