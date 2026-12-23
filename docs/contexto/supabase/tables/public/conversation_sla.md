@@ -34,6 +34,7 @@ conversation_sla_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | realtime (publication) | sim |
 | replica identity | full |
 | vem de extensão | não |
+| usada por views | public.slo_inbound_latency_daily |
 
 
 ## Colunas

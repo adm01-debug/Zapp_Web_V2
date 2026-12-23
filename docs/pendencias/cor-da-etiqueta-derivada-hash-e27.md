@@ -1,7 +1,6 @@
 # E27 — Cor da etiqueta derivada (hash)
 
-- **Estado**: PARCIAL
-- **Em andamento**: PR #3941 (trata deste item; conferir o estado antes de refazer)
+- **Estado**: ENTREGUE
 - **Prioridade**: P3
 - **Anexo**: 05 · **Seção**: 3.6 Remoção de Etiquetas (100)
 
@@ -16,8 +15,10 @@ Cor da etiqueta derivada (hash).
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
 - **Planejado**: Cor por etiqueta
 - **Existe hoje** (evidência da auditoria): Cor literal única #6366f1 (src/services/inbox.service.ts:11)
-- **Falta**: Cor derivada/token
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Falta**: nada — a cor agora é derivada do nome da etiqueta.
+- **Nota**: `src/lib/tag-colors.ts` expõe `getTagColor(nome)` (hash determinístico sobre 10 cores; etiqueta vazia cai na cor histórica `#6366f1`). Consumidores ligados: `src/services/inbox.service.ts:38` (`fetchInboxFilterTags`, filtro da inbox) e `src/components/inbox/useGlobalSearchData.ts:161` (sugestões de `#tag` na busca global) — antes os dois cravavam `#6366f1` em toda etiqueta. Teste: `src/lib/__tests__/tag-colors.test.ts` (determinismo, variedade, formato hex, vazio) e `src/services/__tests__/inbox.service.test.ts` ajustado. Verificado em 12/12/2026: 7 testes verdes, `tsc --noEmit` limpo, lint ratchet `novas=0`.
+
+- **Verificação byte-a-byte**: feita em 12/12/2026 — nenhuma coluna nova no banco (cor é derivada), consumidores conferidos por grep.
 
 ## Camadas afetadas
 
@@ -39,3 +40,9 @@ Nenhuma registrada.
 
 - Cor por etiqueta
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Histórico
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3855 --> - **Estado**: PARCIAL
+<!-- origem 3855 --> - **Em andamento**: PR #3941 (trata deste item; conferir o estado antes de refazer)
