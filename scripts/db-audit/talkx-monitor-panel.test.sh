@@ -67,9 +67,15 @@ start_postgres || fail 'PostgreSQL de teste nao iniciou'
 # Virada de dia: as sementes de "hoje" sao relativas a now() e a RPC le o dia
 # corrente em now(), no fuso da campanha (America/Sao_Paulo). Se o relogio
 # cruzar a meia-noite entre a semeadura e a consulta, os envios de hoje passam
-# a contar como "de ontem" e o comparativo vs_yesterday mente. Nao semeamos nos
-# 180 s antes da meia-noite (o harness inteiro roda em segundos) e, se o dia
-# virar no meio da execucao, refazemos o teste do zero uma unica vez.
+# a contar como "de ontem" e o comparativo vs_yesterday mente.
+# Duas bordas precisam de guarda:
+#   (a) os 180 s ANTES da meia-noite (o harness roda em segundos);
+#   (b) os primeiros minutos DEPOIS da meia-noite, porque a semente mais antiga
+#       de A e m(7) - 2 = 9 min atras: com menos de 660 s de dia decorridos ela
+#       cai no dia anterior e o caso (5) falha na madrugada (bug real observado
+#       no DB Guard de 2026-12-15 03:04Z = 00:04 em Sao Paulo).
+# Nos dois casos esperamos o dia ficar seguro; se o dia virar no meio da
+# execucao, refazemos o teste do zero uma unica vez.
 # ---------------------------------------------------------------------------
 campaign_day() { psql_q "SELECT (now() AT TIME ZONE 'America/Sao_Paulo')::date"; }
 seconds_to_midnight() {
@@ -77,13 +83,26 @@ seconds_to_midnight() {
     (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') + interval '1 day'
      - (now() AT TIME ZONE 'America/Sao_Paulo'))))::int"
 }
+seconds_since_midnight() {
+  psql_q "SELECT floor(extract(epoch from
+    ((now() AT TIME ZONE 'America/Sao_Paulo')
+     - date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo'))))::int"
+}
+# 9 min da semente mais antiga + ate 59 s de truncamento do minuto de referencia.
+seed_headroom_s=660
 guard_midnight() {
-  local remaining
+  local remaining elapsed
   remaining="$(seconds_to_midnight)"
   if (( remaining < 180 )); then
     printf 'WARN: faltam %s s para a virada do dia; aguardando para nao corromper vs_yesterday\n' \
       "$remaining" >&2
     sleep $(( remaining + 2 ))
+  fi
+  elapsed="$(seconds_since_midnight)"
+  if (( elapsed < seed_headroom_s )); then
+    printf 'WARN: %s s desde a meia-noite em America/Sao_Paulo; as sementes de A (ate 9 min atras) cairiam no dia anterior. Aguardando %s s\n' \
+      "$elapsed" "$(( seed_headroom_s - elapsed ))" >&2
+    sleep $(( seed_headroom_s - elapsed ))
   fi
 }
 guard_midnight
