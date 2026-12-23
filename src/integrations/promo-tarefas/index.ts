@@ -31,6 +31,9 @@ import {
   criarFonteConversationTasks,
   criarNotificacoesSupabase,
 } from '@/vendor/promo-tarefas/adapters/supabaseConversationTasks';
+import { criarFonteDeRegras } from '@/vendor/promo-tarefas/adapters/supabaseRegrasTarefa';
+import { criarFonteDeRobos } from '@/vendor/promo-tarefas/adapters/supabaseRobosTarefa';
+import { criarFonteDeAvisos } from '@/vendor/promo-tarefas/adapters/supabaseModelosAviso';
 
 registrarAdaptadorTarefas({
   fonte: criarFonteConversationTasks(supabase),
@@ -49,6 +52,14 @@ registrarAdaptadorTarefas({
   },
   componentes: { PageHeader },
   log: { error: (...args: unknown[]) => log.error(String(args[0]), ...args.slice(1)) },
+  // Configuração do módulo (RG-01, RG-02, RG-04): as três são capacidades
+  // opcionais do pacote. Registradas, o módulo ganha as abas "Regras" e
+  // "Robôs" e, dentro dela, a lista de modelos de aviso; sem registro, segue
+  // com Lista/Quadro/Agenda. Toda escrita passa pelas RPCs `security definer`
+  // do modelo — as tabelas só têm GRANT de `select` para `authenticated`.
+  regras: criarFonteDeRegras(supabase),
+  robos: criarFonteDeRobos(supabase),
+  avisos: criarFonteDeAvisos(supabase),
 });
 
 export { TasksModule } from '@/vendor/promo-tarefas/components/tasks/TasksModule';
