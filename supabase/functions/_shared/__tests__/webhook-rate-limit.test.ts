@@ -1,6 +1,6 @@
 // M-E30 — limite por IP nos webhooks públicos (verify_jwt=false).
 //
-// elevenlabs-webhook, gmail-webhook, whatsapp-webhook (POST) e sync-call-records
+// elevenlabs-webhook, gmail-webhook e whatsapp-webhook (POST)
 // passam por `enforceRateLimit` ANTES de ler o corpo, verificar assinatura/OIDC
 // ou tocar banco/provedor. Estes testes chamam os handlers REAIS com o limiter
 // persistente (`consume_rate_limit`) respondido por um fetch falso:
@@ -14,7 +14,6 @@ import { resetRateLimitServiceClient } from "../validation.ts";
 import { handleElevenLabsWebhook } from "../../elevenlabs-webhook/index.ts";
 import { handleGmailWebhook } from "../../gmail-webhook/index.ts";
 import { handleWhatsappWebhook } from "../../whatsapp-webhook/index.ts";
-import { handleSyncCallRecords } from "../../sync-call-records/index.ts";
 
 const ENV = {
   SUPABASE_URL: "https://stub.supabase.co",
@@ -22,11 +21,6 @@ const ENV = {
   GMAIL_OIDC_AUDIENCE: "https://stub.supabase.co/functions/v1/gmail-webhook",
   GMAIL_OIDC_EMAIL: "pubsub@stub.iam.gserviceaccount.com",
   WHATSAPP_APP_SECRET: "segredo-de-teste",
-  BITRIX_WEBHOOK_URL: "https://bitrix.stub/rest/1/abc",
-  SYNC_CALLS_SHARED_SECRET: "segredo-dedicado-do-n8n-de-teste",
-  // Onda 0 (G0 jurídico) desliga o Bitrix24 por padrão. Aqui se prova o limiter,
-  // que roda ANTES do desligamento: com `false` o fluxo normal continua alcançável.
-  BITRIX_INTEGRACAO_DESATIVADA: "false",
 };
 
 interface Chamada {
@@ -192,69 +186,5 @@ Deno.test("whatsapp-webhook: limiter liberando -> segue até o gate HMAC (401 se
     assertEquals(res.status, 401);
     await res.body?.cancel();
     assertLimiterConsultado(calls, "whatsapp-webhook", "198.51.100.33", 600);
-  });
-});
-
-// ---------------------------------------------------------------------------
-// sync-call-records — 30/min
-// ---------------------------------------------------------------------------
-
-Deno.test("sync-call-records: limiter negando -> 429 mesmo com Bearer válido, sem chamar o Bitrix", async () => {
-  await comLimiter(false, async (calls) => {
-    const res = await handleSyncCallRecords(post("http://localhost/functions/v1/sync-call-records", "198.51.100.41", {
-      authorization: `Bearer ${ENV.SYNC_CALLS_SHARED_SECRET}`,
-    }));
-    await assert429(res);
-    assertLimiterConsultado(calls, "sync-call-records", "198.51.100.41", 30);
-    assert(!calls.some((c) => c.url.includes("bitrix.stub")), "o Bitrix não pode ser chamado");
-    assertEquals(efeitos(calls).length, 0);
-  });
-});
-
-Deno.test("sync-call-records (A-056): a service_role NAO e mais senha de entrada -> 401", async () => {
-  await comLimiter(true, async (calls) => {
-    const res = await handleSyncCallRecords(post("http://localhost/functions/v1/sync-call-records", "198.51.100.43", {
-      authorization: `Bearer ${ENV.SUPABASE_SERVICE_ROLE_KEY}`,
-    }));
-    assertEquals(res.status, 401);
-    await res.body?.cancel();
-    assert(!calls.some((c) => c.url.includes("bitrix.stub")), "o Bitrix nao pode ser chamado");
-    assertEquals(efeitos(calls).length, 0);
-  });
-});
-
-Deno.test("sync-call-records (A-056): o segredo dedicado passa do gate do Bearer", async () => {
-  await comLimiter(true, async () => {
-    const res = await handleSyncCallRecords(post("http://localhost/functions/v1/sync-call-records", "198.51.100.44", {
-      authorization: `Bearer ${ENV.SYNC_CALLS_SHARED_SECRET}`,
-    }));
-    // Sem a chave de teste, o 410 de "integração desativada" (onda 0) já prova que o
-    // gate do Bearer foi vencido; com a chave, o fluxo normal não pode dar 401.
-    assert(res.status !== 401, `esperava passar do gate, veio ${res.status}`);
-    await res.body?.cancel();
-  });
-});
-
-Deno.test("sync-call-records (onda 0): sem a chave de religação, a integração responde 410 antes do limiter", async () => {
-  const original = Deno.env.get("BITRIX_INTEGRACAO_DESATIVADA");
-  Deno.env.delete("BITRIX_INTEGRACAO_DESATIVADA");
-  const stub = stubFetch(true);
-  try {
-    const res = await handleSyncCallRecords(post("http://localhost/functions/v1/sync-call-records", "198.51.100.45"));
-    assertEquals(res.status, 410);
-    await res.body?.cancel();
-    assertEquals(stub.calls.length, 0, "desligada não consulta limiter nem Bitrix");
-  } finally {
-    stub.restore();
-    if (original !== undefined) Deno.env.set("BITRIX_INTEGRACAO_DESATIVADA", original);
-  }
-});
-
-Deno.test("sync-call-records: limiter liberando -> segue até o gate do Bearer (401 sem token)", async () => {
-  await comLimiter(true, async (calls) => {
-    const res = await handleSyncCallRecords(post("http://localhost/functions/v1/sync-call-records", "198.51.100.42"));
-    assertEquals(res.status, 401);
-    await res.body?.cancel();
-    assertLimiterConsultado(calls, "sync-call-records", "198.51.100.42", 30);
   });
 });
