@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1294,
+ "migrations": 1298,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -4050,6 +4050,11 @@
    "rls": true,
    "policies": [],
    "indices": [
+    {
+     "nome": "idx_ai_jobs_lease_reaper",
+     "colunas": "lease_expires_at",
+     "unico": false
+    },
     {
      "nome": "idx_ai_jobs_queued_priority",
      "colunas": "priority, available_at",
@@ -15795,7 +15800,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "external-send-message"
    ],
@@ -16353,7 +16358,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "external-send-message"
    ],
@@ -25331,7 +25336,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "connection-health-check"
    ],
@@ -38754,7 +38759,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 28,
+   "usada_no_front": 29,
    "usada_em_edges": [
     "_shared",
     "batch-fetch-avatars",
