@@ -113,6 +113,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.calls | calls_whatsapp_connection_id_fkey | whatsapp_connection_id | SET NULL |
 | public.campaigns | campaigns_whatsapp_connection_id_fkey | whatsapp_connection_id | NO ACTION |
 | public.channel_connections | channel_connections_whatsapp_connection_id_fkey | whatsapp_connection_id | NO ACTION |
+| public.chatbot_executions | chatbot_executions_whatsapp_connection_id_fkey | whatsapp_connection_id | SET NULL |
 | public.chatbot_flows | chatbot_flows_whatsapp_connection_id_fkey | whatsapp_connection_id | NO ACTION |
 | public.client_wallet_rules | client_wallet_rules_whatsapp_connection_id_fkey | whatsapp_connection_id | CASCADE |
 | public.connection_health_logs | connection_health_logs_connection_id_fkey | connection_id | CASCADE |

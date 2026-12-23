@@ -13,11 +13,8 @@ BEGIN
     RAISE EXCEPTION 'not_authenticated';
   END IF;
 
-  -- verificar se é admin ou supervisor
-  IF NOT EXISTS (
-    SELECT 1 FROM public.profiles p
-    WHERE p.id = v_profile_id AND p.role IN ('admin', 'supervisor')
-  ) THEN
+  -- verificar se e admin ou supervisor (fonte canonica: user_roles).
+  IF NOT public.is_admin_or_supervisor(auth.uid()) THEN
     RAISE EXCEPTION 'not_authorized';
   END IF;
 

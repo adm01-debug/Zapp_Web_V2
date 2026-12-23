@@ -124,7 +124,7 @@ type PendingInboxSilenceRpc = (fn: 'admin_inbox_silence') => {
  * `signal` propaga o cancelamento da leitura (aba escondida/desmontada) para a RPC.
  */
 export async function fetchInboxSilence(signal: AbortSignal): Promise<InboxSilenceConnection[]> {
-  const rpc = supabase.rpc.bind(supabase) as unknown as PendingInboxSilenceRpc;
+  const rpc = (supabase as unknown as { rpc: PendingInboxSilenceRpc }).rpc.bind(supabase);
   const { data, error } = await rpc('admin_inbox_silence').abortSignal(signal);
   if (error) throw new Error(error.message);
   return (Array.isArray(data) ? data : []).map(raw => mapSilenceRow(raw as Record<string, unknown>));
