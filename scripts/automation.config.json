@@ -11371,6 +11371,21 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "ci-db-audit-roles-idempotente",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/db-audit-roles-idempotente.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/db-audit-roles-idempotente.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Exige CREATE ROLE IF NOT EXISTS / EXCEPTION WHEN duplicate_object nos scripts de auditoria; roda sob demanda ate o legado ser corrigido."
     }
   ],
   "ci": [
