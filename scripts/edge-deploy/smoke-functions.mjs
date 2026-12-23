@@ -23,7 +23,7 @@ const INTERNAL_AUTH_FUNCTIONS = new Set([
   // exige x-cron-secret (Vault) OU Bearer admin/supervisor.
   'send-scheduled-report',
 ]);
-const DISABLED_FUNCTIONS = new Map([['public-api', 410], ['sync-call-records', 410]]);
+const DISABLED_FUNCTIONS = new Map([['public-api', 410]]);
 
 /**
  * Edges servidor-a-servidor do kit vendorizado `promo-tarefas`

@@ -2,13 +2,13 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase, SUPABASE_URL } from '@/integrations/supabase/client';
 
 /**
- * D3 (revisado por Joaquim em 29/09) = reconciliar com o Bitrix24 via `voximplant.statistic.get`,
- * e a Fase 7 entregou a Edge `get-call-recording`. Com isto em `true` o hook chama a funcao
- * quando a chamada diz que tem gravacao; a funcao responde 404 se o audio nao existir, e o
- * player trata isso como "sem gravacao" em vez de quebrar a tela.
+ * D2 (plano de remoção do Bitrix24, Onda 1) = o player e a Edge `get-call-recording` ficam:
+ * não dependem de provedor. Com isto em `true` o hook chama a funcao quando a chamada diz que
+ * tem gravacao; a funcao responde 404 se o audio nao existir, e o player trata isso como
+ * "sem gravacao" em vez de quebrar a tela.
  *
- * Enquanto `BITRIX_WEBHOOK_URL` nao estiver configurado na Edge, `recording_status` continua
- * 'none' em toda chamada - ou seja, na pratica nada muda ate a fonte existir.
+ * Enquanto nao houver fonte de gravacao (provedor de telefonia configurado), `recording_status`
+ * continua 'none' em toda chamada - ou seja, na pratica nada muda ate a fonte existir.
  */
 export const SERVICO_DE_GRAVACAO_ATIVO = true;
 

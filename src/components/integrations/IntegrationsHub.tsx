@@ -7,9 +7,8 @@ import { Zap, Bug, ArrowRight } from 'lucide-react';
 import { N8nIntegrationView } from './N8nIntegrationView';
 import { GmailIntegrationCard } from './GmailIntegrationCard'; // E45
 import { SentryIntegrationView } from './SentryIntegrationView';
-import { BitrixIntegrationView } from './BitrixIntegrationView';
 
-type IntegrationView = 'hub' | 'n8n' | 'sentry' | 'bitrix24';
+type IntegrationView = 'hub' | 'n8n' | 'sentry';
 
 const integrations = [
   {
@@ -52,15 +51,6 @@ export function IntegrationsHub() {
         <Button variant="ghost" size="sm" onClick={() => setCurrentView('hub')}>← Voltar</Button>
       </div>
       <SentryIntegrationView />
-    </div>
-  );
-
-  if (currentView === 'bitrix24') return (
-    <div>
-      <div className="p-4 pb-0">
-        <Button variant="ghost" size="sm" onClick={() => setCurrentView('hub')}>← Voltar</Button>
-      </div>
-      <BitrixIntegrationView />
     </div>
   );
 
