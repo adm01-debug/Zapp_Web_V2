@@ -50,11 +50,4 @@ Crit?rio de aceite cumprido e conferido no c?digo de `origin/main`:
 - Coberto por testes do m?dulo: `TalkXTemplates.gallery.test.tsx` e `TalkXPaginacao.tamanhoPagina.test.tsx` citam X089.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3844 --> - **Estado**: PARCIAL
-<!-- origem 3970 --> - **Em andamento**: PR #3899 (trata deste item; conferir o estado antes de refazer)
-<!-- origem 4080 --> - **Estado**: ENTREGUE (12/12/2026) — shell e paginação existem; o mock 04 não tem recorte adicional pendente
-<!-- origem 4080 --> - **Existe hoje**: cartão fiel ao mock em `TalkXTemplates.tsx:30,206` (grade de cartões) com estados de carregamento/vazio/erro do kit (`kit/states.tsx`).
-<!-- origem 4080 --> - **Falta do ledger**: "estados/filtros restantes" sem lista concreta no anexo; a listagem já aplica busca e filtro por canal no cliente.
-<!-- origem 4080 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — nenhum elemento do mock 04 ficou sem correspondência no código.
-<!-- origem 4080 --> ## Histórico
-<!-- origem 4080 --> - **12/12/2026** — Fechado com verificação byte-a-byte no código de `origin/main`.
+<!-- origem 3942 --> - **Estado**: PARCIAL

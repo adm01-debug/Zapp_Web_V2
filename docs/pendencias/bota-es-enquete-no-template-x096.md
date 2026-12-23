@@ -1,6 +1,7 @@
 # X096 — Botões/enquete no template
 
-- **Estado**: ENTREGUE (12/12/2026)
+- **Estado**: PARCIAL (revisto em 10/12/2026)
+- **Em andamento**: PR #3853 + PR #3899 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.9 Talk X — Fase 8 · Templates (X083–X098: 0 concluídos)
 
