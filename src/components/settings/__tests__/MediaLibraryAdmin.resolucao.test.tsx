@@ -73,6 +73,8 @@ function setupTables(tables: Record<string, unknown[]>) {
   mocks.from.mockImplementation((table: string) => {
     const chain: Record<string, unknown> = {
       select: () => chain,
+      // ZAPP-14: a listagem filtra `archived_at IS NULL`.
+      is: () => chain,
       order: () => chain,
       range: (from: number, to: number) => Promise.resolve({ data: (tables[table] ?? []).slice(from, to + 1), error: null }),
       limit: () => Promise.resolve({ data: tables[table] ?? [], error: null }),

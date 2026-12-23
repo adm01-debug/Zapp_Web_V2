@@ -272,9 +272,11 @@ describe('R2-DB-022 B2 — encaminhamento copia para o path do contato de destin
     expect(payload.messageType).toBe('audio');
   });
 
-  it('bucket divergente do contrato (público) não é encaminhado: nada de cópia a partir de outro bucket', async () => {
+  // Bucket de fora do contrato: `whatsapp-audio` nunca existiu no Storage (o de áudio
+  // é `audio-messages`, também privado no baseline) — segue fora de PRIVATE_MEDIA_BUCKETS.
+  it('bucket divergente do contrato não é encaminhado: nada de cópia a partir de outro bucket', async () => {
     const result = await forwardMediaMessages(
-      [item({ id: 'b1', url: locator('stickers', 'contato-A/s1.png') })],
+      [item({ id: 'b1', url: locator('whatsapp-audio', 'contato-A/s1.png') })],
       [{ id: 'contato-B', type: 'contact' }],
     );
 

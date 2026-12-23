@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { MessageSquare, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { AnimatedNumber } from '@/components/inbox/chat/motion';
 import { ConversationEmptyState } from '@/components/shared/ConversationEmptyState';
 import { useCustomShortcuts } from '@/hooks/ui/useCustomShortcuts';
 import { listarAtalhosEditaveis } from '@/hooks/shortcuts/defaultShortcuts';
@@ -95,11 +96,17 @@ export function InboxEmptyChat({ waitingCount, unreadCount, onNewConversation }:
           {(waitingCount !== undefined || unreadCount !== undefined) && (
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
               {waitingCount !== undefined && (
-                <span data-testid="inbox-empty-waiting">{waitingCount} aguardando</span>
+                <span data-testid="inbox-empty-waiting">
+                  <AnimatedNumber value={waitingCount} suffix=" aguardando" data-testid="inbox-empty-waiting-number" />
+                </span>
               )}
               {unreadCount !== undefined && (
                 <span data-testid="inbox-empty-unread">
-                  {unreadCount} {unreadCount === 1 ? 'não lida' : 'não lidas'}
+                  <AnimatedNumber
+                    value={unreadCount}
+                    suffix={unreadCount === 1 ? ' não lida' : ' não lidas'}
+                    data-testid="inbox-empty-unread-number"
+                  />
                 </span>
               )}
             </div>

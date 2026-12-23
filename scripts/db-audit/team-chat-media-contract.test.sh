@@ -39,7 +39,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migrations_dir="$repo_root/supabase/migrations"
 migration_file="20261007010651_team_chat_media_contract_locators.sql"
-postgres_image="${TEAM_CHAT_MEDIA_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TEAM_CHAT_MEDIA_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-team-chat-media-$$"
 
 # Migrations REAIS que montam o estado anterior, na ordem de versão.
@@ -112,10 +112,10 @@ done
 
 # ── infraestrutura da plataforma (auth, papéis, storage) ─────────────────────────────────────
 psql_sql "
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
-CREATE SCHEMA auth;
+DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END \$zap\$;
+DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END \$zap\$;
+DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END \$zap\$;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
   AS \$\$ SELECT coalesce(
        nullif(current_setting('request.jwt.claim.sub', true), ''),

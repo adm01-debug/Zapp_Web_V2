@@ -8,7 +8,7 @@ migration="$repo_root/supabase/migrations/20260912120000_snapshot_talkx_recipien
 # as duas em ordem, este teste assertaria o comportamento antigo (COALESCE), que
 # e justamente o defeito corrigido.
 migration_variante="$repo_root/supabase/migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql"
-postgres_image="${TALKX_MESSAGE_SNAPSHOT_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_MESSAGE_SNAPSHOT_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-message-snapshot-test-$$"
 test_password="talkx_message_snapshot_test_only"
 
@@ -46,13 +46,13 @@ start_postgres() {
 start_postgres || fail 'PostgreSQL de teste não iniciou'
 
 psql_test >/dev/null <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
   SELECT COALESCE(NULLIF(current_setting('request.jwt.claim.role', true), ''), current_user)
 $$;
-CREATE ROLE anon;
-CREATE ROLE authenticated;
-CREATE ROLE service_role;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role; END IF; END $zap$;
 
 CREATE TABLE public.talkx_recipients (
   id uuid PRIMARY KEY,

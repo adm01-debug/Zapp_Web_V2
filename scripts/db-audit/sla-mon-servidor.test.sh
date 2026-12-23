@@ -31,7 +31,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261204121000_sla_mon_cron_servidor.sql"
 pre_req="$repo_root/supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql"
-postgres_image="${SLA_MON_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${SLA_MON_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-sla-mon-test-$$"
 tmp_base="${TMPDIR:-$repo_root/.tmp}"
 tmp_dir="$tmp_base/zapp-v2-sla-mon-test.$$"

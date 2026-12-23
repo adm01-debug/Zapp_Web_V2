@@ -43,7 +43,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261005111312_p1_department_whatsapp_mode.sql"
-postgres_image="${DEPARTMENT_WA_MODE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${DEPARTMENT_WA_MODE_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-dept-wa-mode-test-$$"
 # TMPDIR da tarefa/CI pode apontar para diretorio proprio; nunca /tmp por padrao
 # da casa. mkdir -p garante o pai antes do primeiro uso.
@@ -209,13 +209,13 @@ done
 # a registrou no ledger (jsonb com a chave + REVOKE de PUBLIC/anon/authenticated
 # + GRANT so para service_role) — e o estado que a tela vivia.
 cat > "$tmp_dir/bootstrap.sql" <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN; END IF; END $zap$;
 
 CREATE TABLE public.profiles (
   id uuid PRIMARY KEY,

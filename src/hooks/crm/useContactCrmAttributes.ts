@@ -1,4 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
+import { QueryClient, QueryClientContext, useQuery } from '@tanstack/react-query';
+import { useContext } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 
 /**
@@ -105,21 +106,55 @@ export function semConteudo(dados: ContactCrmAttributes | null): boolean {
   );
 }
 
-export function useContactCrmAttributes(contactId: string | null | undefined) {
-  return useQuery({
-    queryKey: ['contact-crm-attributes', contactId],
-    enabled: typeof contactId === 'string' && contactId !== '',
-    staleTime: 60_000,
-    queryFn: async (): Promise<ContactCrmAttributes | null> => {
-      const { data, error } = await (supabase.rpc as unknown as RpcDinamica)(
-        'talkx_contact_attributes_batch',
-        { p_contact_ids: [contactId] },
-      );
-      if (error) throw error;
-      const linhas = Array.isArray(data) ? data : [];
-      // A RPC devolve 0 linhas quando o contato não tem projeção OU quando a RLS
-      // esconde o contato: nos dois casos a tela mostra vazio, nunca zeros.
-      return linhas.length === 0 ? null : mapContactCrmAttributes(linhas[0]);
-    },
+/**
+ * Busca os atributos de um contato. Exportada porque algumas telas precisam dos
+ * atributos fora do react-query (arvore sem QueryClient) e nao podem pagar o
+ * erro "No QueryClient set" que `useQuery` lanca nesse caso.
+ */
+export async function buscarAtributosCrm(
+  contactId: string,
+): Promise<ContactCrmAttributes | null> {
+  const { data, error } = await (supabase.rpc as unknown as RpcDinamica)(
+    'talkx_contact_attributes_batch',
+    { p_contact_ids: [contactId] },
+  );
+  if (error) throw error;
+  const linhas = Array.isArray(data) ? data : [];
+  // A RPC devolve 0 linhas quando o contato não tem projeção OU quando a RLS
+  // esconde o contato: nos dois casos a tela mostra vazio, nunca zeros.
+  return linhas.length === 0 ? null : mapContactCrmAttributes(linhas[0]);
+}
+
+/**
+ * Cliente de reserva para as árvores SEM `QueryClientProvider` (preview e testes):
+ * o painel do copiloto é montado nelas, e `useQuery` lança "No QueryClient set"
+ * mesmo com `enabled: false`. Passar um cliente explícito (2º argumento de
+ * `useQuery`, suportado no react-query 5) deixa o hook ser chamado SEMPRE — sem a
+ * chamada condicional que quebrava `react-hooks/rules-of-hooks` — e, sem provider,
+ * a consulta fica desabilitada: nenhuma rede, nenhum dado, o mesmo estado vazio de
+ * antes. Criado sob demanda para não custar nada em quem tem provider.
+ */
+let clienteDeReserva: QueryClient | undefined;
+function reserva(): QueryClient {
+  clienteDeReserva ??= new QueryClient({
+    defaultOptions: { queries: { retry: false, gcTime: 0 } },
   });
+  return clienteDeReserva;
+}
+
+export function useContactCrmAttributes(contactId: string | null | undefined) {
+  const clienteDoProvider = useContext(QueryClientContext);
+  const temProvider = clienteDoProvider !== undefined;
+  return useQuery(
+    {
+      queryKey: ['contact-crm-attributes', contactId],
+      enabled: temProvider && typeof contactId === 'string' && contactId !== '',
+      staleTime: 60_000,
+      queryFn: async (): Promise<ContactCrmAttributes | null> => {
+        if (typeof contactId !== 'string' || contactId === '') return null;
+        return buscarAtributosCrm(contactId);
+      },
+    },
+    temProvider ? clienteDoProvider : reserva(),
+  );
 }

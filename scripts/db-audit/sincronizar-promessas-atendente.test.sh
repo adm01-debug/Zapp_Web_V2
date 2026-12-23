@@ -38,7 +38,7 @@ migration="$repo_root/supabase/migrations/20261209031600_ia093_sincronizar_prome
 arq_antiga="$repo_root/supabase/migrations/20261205191000_ia093_compromissos_estados.sql"
 arq_profile="$repo_root/supabase/migrations/20260928140000_tasks_unify_reminders_kanban.sql"
 arq_visible="$repo_root/supabase/migrations/20260909200000_harden_inbox_contact_authorization.sql"
-postgres_image="${SINCPROM_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${SINCPROM_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-sincprom-test-$$"
 sem_correcao="${ZAPP_SINCPROM_SEM_CORRECAO:-0}"
 
@@ -123,11 +123,12 @@ tmp_dir="$(mktemp -d)"
 trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
+ALTER ROLE service_role BYPASSRLS;
 
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
   AS $$ SELECT nullif(coalesce(
        nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub',

@@ -78,7 +78,8 @@ async function mount() {
 describe('useConnectionsManager — erro de nova conexão ([refazer 1] P1/P2/P3)', () => {
   beforeEach(() => {
     mocks.from.mockReturnValue({ select: mocks.select });
-    mocks.select.mockReturnValue({ order: mocks.order });
+    // Audit ZAPP-15: a listagem filtra desativadas com `.is('removed_at', null)` antes do order.
+    mocks.select.mockReturnValue({ is: () => ({ order: mocks.order }), order: mocks.order });
     mocks.order.mockResolvedValue({ data: [], error: null });
     mocks.channel.mockReturnValue({ on: () => ({ subscribe: () => ({}) }) });
     mocks.toast.mockClear();

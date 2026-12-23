@@ -38,3 +38,6 @@ decisão de produto
 
 - Delegação (backlog v2)
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 4062 --> - **Falta**: UI e regra de delegação (reverificado 10/12/2026 — gap maior que só UI: trigger `trg_task_set_assignee` força `assigned_to := created_by` em todo INSERT, `trg_prevent_conversation_task_field_forgery` bloqueia UPDATE direto; a policy `tasks_select_own` só libera SELECT para `created_by` ou admin/supervisor, SEM policy de SELECT por `assigned_to` — mesmo que o front ganhasse um campo de delegação, o destinatário não veria a tarefa pessoal (`contact_id IS NULL`) delegada. `WorkItemSheet.tsx` não tem nenhum controle de responsável. Causa raiz é trivial tecnicamente, mas falta decisão do dono sobre quem pode delegar (todo atendenteé só supervisoré para quemé) antes de liberar o trigger, abrir a policy de SELECT e desenhar a UI — reauditorias de 28/11 e 05/12/2026 chegam à mesma conclusão. Doc já classifica "Dependências: decisão de produto".)

@@ -38,7 +38,7 @@ export interface AiObjectionResult extends ObjectionResult {
 const OBJECTION_TRIGGERS: Record<ObjeçãoType, string[]> = {
   preco: ['caro', 'preço alto', 'muito caro', 'barato', 'sai mais barato', 'orçamento', 'apertado', 'tá salgado'],
   prazo: ['prazo', 'demora', 'urgente', 'quando fica', 'tempo', 'preciso antes'],
-  quantidade_minima: ['mínimo', 'minimo', 'poucas', 'menos unidades', 'só preciso', 'quantidade pequena'],
+  quantidade_minima: ['mínimo', 'minimo', 'mínima', 'minima', 'poucas', 'menos unidades', 'só preciso', 'quantidade pequena', 'pedido pequeno', 'pequeno pedido', 'não preciso tanto'],
   concorrente: ['outro fornecedor', 'cotei', 'comparei', 'outra empresa'],
   chefe: ['meu chefe', 'diretor', 'gerente', 'aprovação', 'preciso consultar', 'vou verificar com'],
   qualidade: ['qualidade', 'durável', 'resistente', 'material', 'acabamento'],

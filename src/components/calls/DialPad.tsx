@@ -52,6 +52,7 @@ export function DialPad({
   sipStatus, callStatus, callDuration, isMuted, currentNumber, callDirection, sipReason = null, numeroInicial = null,
   onConnect, onDisconnect, onCall, onHangUp, onAcceptIncoming, onToggleMute, onDTMF,
 }: DialPadProps) {
+  // T75: com movimento reduzido o bloco da chamada nasce no lugar e sai sem movimento.
   // T29: o clique-para-discar abre este painel ja preenchido. O numero entra como
   // estado INICIAL (o painel monta ao navegar para ?view=voip) em vez de um efeito
   // que chama setState - efeito aqui causaria render em cascata (e a guarda de

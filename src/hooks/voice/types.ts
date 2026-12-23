@@ -1,3 +1,5 @@
+import type { EscritaPendente } from './acaoDeEscritaDeVoz';
+
 export interface VoiceAgentAction {
   action: "search" | "filter" | "navigate" | "sort" | "clear" | "answer";
   response: string;
@@ -5,6 +7,18 @@ export interface VoiceAgentAction {
     query?: string;
     route?: string;
     sortBy?: string;
+    /**
+     * Fonte de `voice-copilot-action` que depende da conversa aberta na tela.
+     * Só as duas de conversa chegam aqui: as outras seis o `voice-agent`
+     * resolve no servidor e não publica (`_shared/voice-consulta.ts`).
+     */
+    consult?: 'get_conversation_summary' | 'search_files_in_conversation';
+    /**
+     * Ação que ESCREVE na conversa aberta. Nunca executa sozinha: vira uma
+     * pergunta na tela e só grava no "confirmar" (`acaoDeEscritaDeVoz.ts`).
+     * O destino (agente ou texto da nota) vem em `query`.
+     */
+    write?: 'assign_conversation' | 'create_note';
     filters?: {
       sentiment?: string;
       assigned?: boolean;
@@ -42,4 +56,13 @@ export interface UseVoiceAgentReturn {
   stopSpeaking: () => void;
   replayResponse: () => Promise<void>;
   reset: () => void;
+  /**
+   * Ação de escrita entendida e AGUARDANDO confirmação. Enquanto está aqui,
+   * nada foi gravado — a gravação é o `confirmarEscrita`.
+   */
+  escritaPendente: EscritaPendente | null;
+  /** `true` entre o clique em Confirmar e o desfecho da gravação. */
+  gravandoEscrita: boolean;
+  confirmarEscrita: () => Promise<void>;
+  cancelarEscrita: () => void;
 }

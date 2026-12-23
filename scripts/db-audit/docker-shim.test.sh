@@ -61,7 +61,9 @@ while [[ $# -gt 0 ]]; do
   esac
   shift 2>/dev/null || shift
 done
-if printf '%s' "$query" | grep -qi "DROP ROLE"; then
+# Registra toda query que o shim manda ao cluster: os testes conferem tanto o
+# DROP ROLE do cleanup quanto a criacao das fixtures de role no `run`.
+if [[ -n "$query" ]]; then
   printf '%s\n' "$query" >> "$TMPDIR_TEST_LOG/psql.log"
 fi
 if printf '%s' "$query" | grep -qi "rolname"; then
@@ -153,6 +155,15 @@ grep -q 'DROP ROLE IF EXISTS "anon"' "$TMPDIR_TEST/psql.log" \
   && ok "rm -f de container existente: limpa as roles (o container sai do cluster)" \
   || fail "rm -f de container existente: nao limpou as roles"
 
+# `DROP ROLE` nao tem `CASCADE` na gramatica do PostgreSQL: com ele o comando
+# devolve `syntax error at or near "CASCADE"` e sai 1, o role sobrevive e o
+# proximo contrato morre em `role "anon" already exists`. Como o psql deste
+# harness e um dublê que so registra a query, a assercao acima passava com o
+# SQL invalido -- por isso a forma precisa ser conferida aqui.
+! grep -qi 'DROP ROLE[^;]*CASCADE' "$TMPDIR_TEST/psql.log" \
+  && ok "rm -f: DROP ROLE sem CASCADE (CASCADE seria erro de sintaxe)" \
+  || fail "rm -f: DROP ROLE com CASCADE -- SQL invalido, o role nao cai"
+
 # `docker rm` sem -f num container rodando nao remove nada: as roles ficam.
 >"$TMPDIR_TEST/psql.log"
 "$SHIM" rm running_container 2>/dev/null || true
@@ -189,6 +200,22 @@ if [[ -s "$TMPDIR_TEST/docker.log" ]]; then
 else
   ok "tag: nao chamou DOCKER_REAL"
 fi
+
+# ── 8b. run garante as roles de fixture antes do snapshot ────────────────────
+# E47: roles sao do CLUSTER, nao do banco. Se outro contrato ja criou `anon`
+# (ou o SKIP_DOCKER_SHIM=1 de uma rodada anterior), o `CREATE ROLE anon` do
+# pre.sql morre com `role "anon" already exists` (run 49884748443, job
+# 153729555916, passo "Provar guard canonico de gamificacao"). O shim cria as
+# tres antes de fotografar os roles, entao o CREATE ROLE dos contratos e no-op
+# e elas ficam fora do que o cleanup derruba.
+>"$TMPDIR_TEST/psql.log"
+"$SHIM" run --name run-garante-fixture postgres:17-alpine >/dev/null 2>&1 || true
+for role in anon authenticated service_role; do
+  grep -q "rolname = '$role'" "$TMPDIR_TEST/psql.log" \
+    && ok "run: garante fixture '$role' antes do snapshot" \
+    || fail "run: nao garantiu a fixture '$role' (CREATE ROLE anon do pre.sql quebraria)"
+done
+"$SHIM" rm -f run-garante-fixture >/dev/null 2>&1 || true
 
 # ── 9. docker image inspect → exit 0 ──────────────────────────────────────────
 "$SHIM" image inspect postgres:17-alpine \

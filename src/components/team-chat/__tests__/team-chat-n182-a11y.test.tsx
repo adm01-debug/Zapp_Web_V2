@@ -98,6 +98,8 @@ function typeSearch(value: string) {
   fireEvent.change(screen.getByPlaceholderText('Buscar...'), { target: { value } });
 }
 
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
+
 describe('N-182 — lista de conversas', () => {
   it('lista vazia (sem conversas) não renderiza role list nem listbox', () => {
     renderList([]);

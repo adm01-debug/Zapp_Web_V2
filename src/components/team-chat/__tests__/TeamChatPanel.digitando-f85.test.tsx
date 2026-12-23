@@ -49,6 +49,8 @@ function montarPainel(typingLabel: string | null) {
   return render(<TeamChatPanel conversation={{ id: 'conv-a', type: 'group' } as TeamConversation} onBack={vi.fn()} />);
 }
 
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
+
 describe('F85 — indicador de digitação no Team Chat', () => {
   it('anuncia quem está digitando em região viva', () => {
     montarPainel('Ana está digitando...');

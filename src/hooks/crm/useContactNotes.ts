@@ -151,7 +151,8 @@ export function useContactNotes(contactId: string, options?: { category?: Contac
   });
 
    const deleteNoteMutation = useMutation({
-     mutationFn: (noteId: string) => ContactService.deleteNote(noteId),
+     // Audit ZAPP-18: excluir arquiva a nota; o autor vai como `deleted_by`.
+     mutationFn: (noteId: string) => ContactService.deleteNote(noteId, profile?.id ?? null),
     onSuccess: () => {
       invalidate();
       toast({

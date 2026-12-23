@@ -116,8 +116,12 @@ const SECURITY_HEADERS: Record<string, string> = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'Cache-Control': 'no-store',
-  'Content-Security-Policy-Report-Only':
-    "default-src 'none'; script-src 'none'; object-src 'none'; report-uri /csp-report",
+  // Resposta de edge e JSON, nao documento: nada aqui pode carregar script, estilo,
+  // imagem ou frame. Por isso a policy ja vai em enforce (`default-src 'none'`).
+  // O que segue em Report-Only e a policy do FRONT (vercel.json:50), que depende de
+  // calibracao pelos relatorios reais antes de virar enforce.
+  'Content-Security-Policy':
+    "default-src 'none'; script-src 'none'; style-src 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
 };
 
 /** Build CORS + security headers with origin validation */
@@ -293,6 +297,16 @@ let serviceClientPromise: Promise<RateLimitRpcClient> | null = null;
  * outro arquivo sobreviveria ao save/restore de env). Nunca chamado em prod. */
 export function resetRateLimitServiceClient(): void {
   serviceClientPromise = null;
+}
+
+/** Zera o contador local (`rateLimitMap`) do limiter em memória — usado pelos
+ * testes para isolar cenários no mesmo proceso `deno test`: um arquivo que faz
+ * mais de `maxRequests` chamadas com a mesma chave estourava o limite por
+ * acúmulo entre casos, não por comportamento do handler. Nunca chamado em prod:
+ * em produção o mapa é por isolate e expira sozinho. */
+export function resetRateLimitMap(): void {
+  rateLimitMap.clear();
+  lastCleanup = Date.now();
 }
 function getServiceClient(): Promise<RateLimitRpcClient> {
   if (!serviceClientPromise) {

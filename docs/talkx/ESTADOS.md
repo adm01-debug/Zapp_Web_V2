@@ -68,6 +68,6 @@ forçado antes da consulta real. Implementação (arquivo:linha):
 - `src/components/talkx/kit/forcedState.ts:63`
 - `src/components/talkx/kit/forcedState.ts:72`
 - `src/components/talkx/kit/states.tsx:9`
-- `src/components/talkx/kit/states.tsx:374`
+- `src/components/talkx/kit/states.tsx:375`
 
 Estados sem nenhuma tela adotando: Sem permissão.

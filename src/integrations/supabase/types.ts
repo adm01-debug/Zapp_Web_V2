@@ -2919,6 +2919,8 @@ export type Database = {
           promise_owner_id: string | null
           promise_status: string
           updated_at: string
+          deleted_at: string | null
+          deleted_by: string | null
         }
         Insert: {
           author_id: string
@@ -2934,6 +2936,8 @@ export type Database = {
           promise_owner_id?: string | null
           promise_status?: string
           updated_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
         }
         Update: {
           author_id?: string
@@ -2949,6 +2953,8 @@ export type Database = {
           promise_owner_id?: string | null
           promise_status?: string
           updated_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
         }
         Relationships: [
           {
@@ -4904,6 +4910,42 @@ export type Database = {
           },
         ]
       }
+      department_managers: {
+        Row: {
+          created_at: string
+          department_id: string
+          granted_by: string | null
+          profile_id: string
+        }
+        Insert: {
+          created_at?: string
+          department_id: string
+          granted_by?: string | null
+          profile_id: string
+        }
+        Update: {
+          created_at?: string
+          department_id?: string
+          granted_by?: string | null
+          profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "department_managers_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "department_managers_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       departments: {
         Row: {
           created_at: string
@@ -6305,6 +6347,8 @@ export type Database = {
           tags: string[] | null
           title: string
           updated_at: string | null
+          deleted_at: string | null
+          deleted_by: string | null
         }
         Insert: {
           category?: string | null
@@ -6321,6 +6365,8 @@ export type Database = {
           tags?: string[] | null
           title: string
           updated_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
         }
         Update: {
           category?: string | null
@@ -6337,6 +6383,8 @@ export type Database = {
           tags?: string[] | null
           title?: string
           updated_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
         }
         Relationships: [
           {
@@ -13700,6 +13748,8 @@ export type Database = {
           sender_id: string
           status: string
           updated_at: string
+          deleted_at: string | null
+          deleted_by: string | null
         }
         Insert: {
           content: string
@@ -14420,6 +14470,9 @@ export type Database = {
           retry_count: number | null
           status: string | null
           updated_at: string
+          removed_at: string | null
+          removed_by: string | null
+          removed_reason: string | null
         }
         Insert: {
           auto_reconnect_enabled?: boolean
@@ -14447,6 +14500,9 @@ export type Database = {
           retry_count?: number | null
           status?: string | null
           updated_at?: string
+          removed_at?: string | null
+          removed_by?: string | null
+          removed_reason?: string | null
         }
         Update: {
           auto_reconnect_enabled?: boolean
@@ -14474,6 +14530,9 @@ export type Database = {
           retry_count?: number | null
           status?: string | null
           updated_at?: string
+          removed_at?: string | null
+          removed_by?: string | null
+          removed_reason?: string | null
         }
         Relationships: [
           {
@@ -15586,9 +15645,17 @@ export type Database = {
         Returns: number
       }
       apply_zapp_cron_secrets_l5: { Args: never; Returns: undefined }
+      archive_media_item: {
+        Args: { p_table: string; p_id: string }
+        Returns: undefined
+      }
       archive_talkx_segment: { Args: { p_segment_id: string }; Returns: Json }
       archive_talkx_template: {
         Args: { p_archived?: boolean; p_template_id: string }
+        Returns: Json
+      }
+      archive_team_conversation: {
+        Args: { p_conversation_id: string }
         Returns: Json
       }
       assume_conversation: { Args: { p_contact_id: string }; Returns: Json }
@@ -17029,6 +17096,7 @@ export type Database = {
           sender_id: string
           sender_name: string
           updated_at: string
+          deleted_at: string | null
         }[]
       }
       get_team_profiles: {
@@ -17102,6 +17170,10 @@ export type Database = {
           p_type: string
           p_xp_reward: number
         }
+        Returns: Json
+      }
+      grant_department_manager: {
+        Args: { p_department_id: string; p_profile_id: string }
         Returns: Json
       }
       has_role: {
@@ -17210,6 +17282,10 @@ export type Database = {
       }
       is_country_blocked: {
         Args: { check_country_code: string }
+        Returns: boolean
+      }
+      is_department_manager_or_admin: {
+        Args: { _user_id: string; _department_id: string }
         Returns: boolean
       }
       is_instance_paused: { Args: { p_instance: string }; Returns: boolean }
@@ -17702,10 +17778,6 @@ export type Database = {
         Returns: Json
       }
       purge_contacts: { Args: { p_ids: string[] }; Returns: number }
-      purge_gmail_account_data: {
-        Args: { p_account_id: string; p_confirm: string }
-        Returns: Json
-      }
       purge_old_search_events: { Args: never; Returns: number }
       purge_qr_attempts: { Args: never; Returns: number }
       purge_talkx_expired_data: { Args: { p_limit?: number }; Returns: Json }
@@ -18120,6 +18192,10 @@ export type Database = {
         }
         Returns: number
       }
+      revoke_department_manager: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       rpc_queue_goal_metrics: {
         Args: never
         Returns: {
@@ -18337,6 +18413,15 @@ export type Database = {
         }[]
       }
       searchbox_budget_alert_tick: { Args: never; Returns: number }
+      searchbox_usage_admin: {
+        Args: never
+        Returns: {
+          degradacoes: number
+          dia: string
+          sessoes: number
+          ultimo_evento_em: string
+        }[]
+      }
       secd_caller_ok: {
         Args: { p_admin_only: boolean; p_subject_user_id: string }
         Returns: boolean
@@ -18476,6 +18561,10 @@ export type Database = {
       }
       snapshot_talkx_campaign_audience: {
         Args: { p_campaign_id: string; p_expected_revision: number }
+        Returns: Json
+      }
+      soft_delete_team_message: {
+        Args: { p_message_id: string }
         Returns: Json
       }
       store_gmail_tokens: {

@@ -6,7 +6,7 @@ interface UseChatKeyboardNavigationProps {
   onReplyToMessage?: (index: number) => void;
   onReactToMessage?: (index: number) => void;
   onSendMessage?: () => void;
-  inputRef?: React.RefObject<HTMLTextAreaElement>;
+  inputRef?: React.RefObject<HTMLTextAreaElement | null>;
 }
 
 export function useChatKeyboardNavigation({
@@ -33,17 +33,19 @@ export function useChatKeyboardNavigation({
       return;
     }
 
-    // If typing in input, don't trigger navigation shortcuts
-    if (isInputFocused && !event.ctrlKey && !event.metaKey) {
-      // Escape exits input focus and enters navigation mode
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        (target as HTMLElement).blur();
-        setIsNavigating(true);
-        setSelectedMessageIndex(messagesCount - 1);
-      }
-      return;
-    }
+    // Combinação com modificador NÃO pertence à navegação: o `switch` abaixo casa por
+    // `event.key`, então 'k'/'j' com Ctrl/Cmd seriam sequestrados com o foco fora de um
+    // input — justamente onde Ctrl+K é da busca global (GlobalKeyboardProvider.tsx:113 e
+    // useChatPanelHandlers.ts:534) e Ctrl+F é da busca da conversa. Única exceção é o
+    // Cmd/Ctrl+Enter, já tratado acima.
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+    // Com o foco num campo, a navegação não participa: quem digita é dono do teclado.
+    // O `Esc` também fica com o compositor (fecha comandos de barra, sai do sussurro e
+    // descarta o texto fantasma, em useChatPanelHandlers.ts:536-540) — tirar o foco aqui
+    // faria o atendente perder o campo no meio da digitação. Entra-se na navegação pelo
+    // j/k ou ↑/↓ com o foco fora do campo.
+    if (isInputFocused) return;
 
     // Navigation mode shortcuts
     switch (event.key) {
