@@ -5,6 +5,8 @@
   - "Testar Conexão" fica sempre habilitado, chama `bitrix-api` e mostra na tela (e no toast) a mensagem real da edge, lida do corpo do erro via `parseEdgeError` (ex.: segredo não configurado); 403/401 viram texto em PT-BR. "Sync bidirecional" virou "Importar contatos do Bitrix24", o único fluxo com entrada na UI.
   - Fora: persistir a config pela tela (exigiria tabela/cofre e segredo do dono). Se `BITRIX_WEBHOOK_URL` está cadastrado em produção: NÃO VERIFICADO.
 - **Prioridade**: P2
+
+- **CANCELADO em 2026-12-21** (Onda 1 do plano `docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md`): a tela e a Edge `bitrix-api` saíram do código, o cartão do Hub foi removido e `BITRIX_WEBHOOK_URL` saiu da superfície de segredos. A implementação de 01/12/2026 fica registrada no histórico abaixo.
 - **Anexo**: 08 · **Seção**: 3.6 Contatos, CRM e Catálogo
 
 ## Descrição e origem

@@ -482,6 +482,7 @@ jobs:
           SECDEF_GUARD_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/secdef-guard-check.test.sh
 
+
       # Resgate de claude/feat-talkx-x070-suppression-reasons-261101-2230 (nunca mergeada). A X070
       # existe na main (20261108100000_talkx_suppression_reasons.sql), mas o
       # scripts/db-audit/talkx-suppression-reasons.smoke.sh:2-4 se declara conferencia pos-deploy

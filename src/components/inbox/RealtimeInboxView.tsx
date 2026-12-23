@@ -29,6 +29,7 @@ import { useTalkMeQueue } from '@/features/talk-me/useTalkMeQueue';
 import { TalkMeView } from '@/features/talk-me/TalkMeView';
 import { LiquidMetalButton } from '@/components/ui/liquid-metal-button';
 import { useFeatureFlag } from '@/hooks/system/useFeatureFlag';
+import { consumirRascunhoExterno } from '@/lib/rascunhoExterno';
 
 const ChatPanel = lazy(() => import('./ChatPanel').then(m => ({ default: m.ChatPanel })));
 const ContactDetails = lazy(() => import('./ContactDetails').then(m => ({ default: m.ContactDetails })));
@@ -257,6 +258,16 @@ export function RealtimeInboxView() {
     setActiveTab('chat');
   }, [setActiveTab]);
 
+  // Rascunho herdado de link externo (WhatsApp de outro sistema → Zapp). Vale
+  // aqui e não no compositor do contato anterior: é consumido uma única vez e
+  // só quando a conversa do link realmente abre.
+  const consumirRascunhoDoLink = useCallback(() => {
+    const rascunho = consumirRascunhoExterno(inbox.pendingContactId);
+    if (!rascunho) return;
+    setPendingDraft(rascunho);
+    setActiveTab('chat');
+  }, [inbox.pendingContactId, setActiveTab]);
+
   useGlobalSearchShortcut({ onOpen: () => inbox.setGlobalSearchOpen(true) });
 
   useEffect(() => {
@@ -268,6 +279,7 @@ export function RealtimeInboxView() {
       await inbox.setSelectedContactId(inbox.pendingContactId);
       await inbox.setSelectedContact(inbox.pendingContactId!);
       await inbox.markAsRead(inbox.pendingContactId!);
+      consumirRascunhoDoLink();
       inbox.setPendingContactId(null);
     };
 

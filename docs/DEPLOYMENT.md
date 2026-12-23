@@ -207,6 +207,17 @@ EVOLUTION_API_URL=https://evolution-go-rxj2.srv1481814.hstgr.cloud
 EVOLUTION_API_KEY=xxx
 EVOLUTION_INSTANCE_TOKEN=xxx
 
+# API de mensageria para os sistemas internos da Promo (edge integration-messages).
+# Contrato publicado em docs/integracoes/zapp-messaging-api.yaml. O sistema
+# consumidor guarda a MESMA chave como ZAPP_API_KEY e aponta ZAPP_API_URL para
+# esta edge (ex.: Lalamove V2 `_shared/channels/zapp.ts`).
+ZAPP_INTEGRATION_API_KEY=xxx
+
+# Porta de recado de maquina (edge zapp-notify, contrato zapp-notify@v1). Quem
+# chama manda `x-zapp-notify-secret`; sem este segredo a edge recusa toda
+# chamada (fail-closed). Atende contato individual e grupo de trabalho (@g.us).
+ZAPP_NOTIFY_SECRET=xxx
+
 # Catálogo de produtos (usadas apenas pela edge promogifts-catalog — NÃO expostas ao front)
 PROMOGIFTS_SUPABASE_URL=https://doufsxqlfjyuvxuezpln.supabase.co
 PROMOGIFTS_SUPABASE_SERVICE_ROLE_KEY=xxx
@@ -221,6 +232,15 @@ ANTHROPIC_API_KEY=sk-ant-xxx
 
 # Email
 RESEND_API_KEY=re_xxx
+
+# Kit de eventos (promo-tarefas 0.19.6): cron do eventos-despachante + segredo HMAC de cada destino
+# Sem PROMO_EVENTOS_CRON_SECRET o cron nao chama o despachante; sem PROMO_EVENTOS_<DESTINO>
+# o destino nao recebe nada (o evento fica em evento_publicacao_falha, visivel em evento_fila_saude).
+# PROMO_EVENTOS_WEBHOOK_SECRETS e do lado RECEBEDOR (eventos-inbox): lista separada por virgula,
+# o primeiro e o atual e os demais valem durante a rotacao. Sem ele a edge e fail-closed (500).
+PROMO_EVENTOS_CRON_SECRET=xxx
+PROMO_EVENTOS_TAREFAS_INBOX=xxx
+PROMO_EVENTOS_WEBHOOK_SECRETS=xxx
 
 # Áudio
 ELEVENLABS_API_KEY=xxx
