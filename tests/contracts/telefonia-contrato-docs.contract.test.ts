@@ -154,12 +154,18 @@ describe('T92 — CAPACIDADES/CONTRATO revisados contra o código', () => {
   it('a origem do SIP é a Edge; o front não conhece o provedor', () => {
     const texto = ler(CAPACIDADES);
 
-    expect(texto, 'a matriz precisa apontar a Edge como origem dos defaults SIP').toContain(EDGE_SIP);
+    expect(texto, 'a matriz precisa apontar a Edge como origem da configuração SIP').toContain(EDGE_SIP);
     expect(texto, 'a alegação de host SIP "hardcoded" no front está obsoleta (T15)').not.toMatch(/\(hardcoded\)/);
     expect(texto, 'referência obsoleta ao host SIP no front').not.toMatch(/useSipClient\.ts:15-17/);
 
     expect(ler(EDGE_SIP), 'a Edge de provisionamento lê SIP_SERVER').toContain('SIP_SERVER');
-    expect(ler(EDGE_SIP), 'os defaults do provedor moram na Edge').toContain('bitrixphone');
+    expect(
+      ler(EDGE_SIP),
+      'a Edge não pode voltar a ter central padrão do Bitrix (Onda 1 da remoção do Bitrix24)',
+    ).not.toMatch(/bitrixphone|b24-/);
+    expect(ler(EDGE_SIP), 'sem SIP_SERVER/SIP_USER a Edge precisa recusar o provisionamento').toContain(
+      'SIP_NOT_CONFIGURED',
+    );
     expect(
       ler(FRONT_SIP),
       'o front não pode voltar a embutir o host do provedor',
@@ -191,14 +197,18 @@ describe('T92 — CAPACIDADES/CONTRATO revisados contra o código', () => {
     expect(linhaDoContrato, `${decisao} não pode voltar a constar como "aberto"`).not.toMatch(/\*\*aberto\*\*/);
   });
 
-  it('D3 = reconciliar com o Bitrix24 e D7 = "Ignorar" (declined local)', () => {
+  it('D3 = gravação sem provedor (Bitrix24 descontinuado) e D7 = "Ignorar" (declined local)', () => {
     const contrato = ler(CONTRATO);
     const d3 = contrato.split('\n').find((linha) => linha.startsWith('| D3 |')) as string;
     const plano = ler(PLANO);
     const d3DoPlano = plano.split('\n').find((linha) => linha.startsWith('| D3 |')) as string;
 
-    expect(d3DoPlano, 'a seção 10 do plano decide pela reconciliação com o Bitrix24').toMatch(/Bitrix24/i);
+    expect(d3DoPlano, 'a seção 10 do plano precisa registrar a descontinuação da reconciliação com o Bitrix24').toMatch(
+      /Bitrix24/i,
+    );
+    expect(d3DoPlano, 'o plano precisa dizer que a reconciliação foi descontinuada').toMatch(/descontinuad/i);
     expect(d3, 'o CONTRATO precisa registrar a decisão D3 do plano').toMatch(/Bitrix24/i);
+    expect(d3, 'o CONTRATO precisa dizer que a reconciliação foi descontinuada').toMatch(/descontinuad/i);
 
     const codigoWhatsApp = ler(ADAPTER_WHATSAPP);
     const rotulo = codigoWhatsApp.match(/ROTULO_IGNORAR_WHATSAPP\s*=\s*'([^']+)'/);

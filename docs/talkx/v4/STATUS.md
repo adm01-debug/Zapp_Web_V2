@@ -6,7 +6,9 @@
 
 ## Etapas concluídas
 
-**2 de 200** concluídas.
+**2 de 199** concluídas.
+
+> 1 etapa(s) cancelada(s) por decisão do dono, fora da contagem: X039 (ver `docs/talkx/v4/etapas-canceladas.json`).
 
 | Fase | Concluídas | Total |
 |---|---|---|
@@ -14,7 +16,7 @@
 | 1 · Correções imediatas | 0 | 4 |
 | 2 · Motor seguro para o primeiro disparo | 0 | 14 |
 | 3 · Integridade, observabilidade e ensaio real | 0 | 12 |
-| 4 · Dados comerciais e vínculo com o CRM | 0 | 6 |
+| 4 · Dados comerciais e vínculo com o CRM | 0 | 5 |
 | 5 · Kit, estados, modais e navegação | 0 | 15 |
 | 6 · Capacidades novas do motor e agregações | 0 | 20 |
 | 7 · Visão geral | 0 | 6 |
