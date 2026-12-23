@@ -99,3 +99,27 @@ Deno.test("R2-API-005: conversa direta que apenas CITA um grupo continua sendo o
 
   assertEquals(resolveEventJid(key, data), PARTICIPANTE);
 });
+
+Deno.test("resposta dada fora do Zapp em conversa @lid vai para o telefone do contato (RecipientAlt), não para o nosso número", () => {
+  const NOSSO = "5511900000099@s.whatsapp.net";
+  const traduzir = (extra: Record<string, unknown>) => {
+    const event = translateGoPayload({
+      event: "message",
+      instanceName: "inst-go-anon",
+      instanceId: "00000000-0000-0000-0000-000000000000",
+      data: {
+        Info: { ID: "3EB0ANON0002", Chat: LID, Sender: NOSSO, IsGroup: false, ...extra },
+        Message: { conversation: "oi" },
+      },
+    });
+    const data = event.data as Record<string, unknown>;
+    return { data, key: data.key as Key };
+  };
+
+  const enviada = traduzir({ IsFromMe: true, RecipientAlt: TELEFONE_ALT });
+  assertEquals(resolveEventJid(enviada.key, enviada.data), TELEFONE_ALT);
+
+  // Recebida: RecipientAlt seria o nosso lado; não pode virar o contato.
+  const recebida = traduzir({ IsFromMe: false, Sender: LID, RecipientAlt: NOSSO });
+  assertEquals(recebida.key.remoteJidAlt, undefined);
+});
