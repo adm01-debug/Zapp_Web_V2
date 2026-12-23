@@ -15408,13 +15408,6 @@ export type Database = {
         Args: { p_profile_id: string; p_xp: number }
         Returns: Json
       }
-      add_department_member: {
-        Args: {
-          p_department_id: string
-          p_profile_id: string
-        }
-        Returns: Json
-      }
       add_contact_tag: {
         Args: { p_contact_id: string; p_tag: string }
         Returns: string[]
@@ -17948,10 +17941,6 @@ export type Database = {
         Returns: string[]
       }
       remove_department_member: {
-        Args: {
-          p_department_id: string
-          p_profile_id: string
-        }
         Args: { p_department_id: string; p_profile_id: string }
         Returns: Json
       }
@@ -18119,12 +18108,6 @@ export type Database = {
       }
       return_conversation_to_queue: {
         Args: { p_contact_id: string; p_reason?: string }
-        Returns: Json
-      }
-      revoke_department_invite: {
-        Args: {
-          p_invite_id: string
-        }
         Returns: Json
       }
       revoke_auth_sessions: {
