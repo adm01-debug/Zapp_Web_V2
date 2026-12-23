@@ -13,10 +13,9 @@ Galeria do mock 04.
 ## Estado real conferido
 
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
-- **Planejado**: Cartão fiel, paginação
-- **Existe hoje** (evidência da auditoria): TalkXTemplates.tsx:30,206
-- **Falta**: Estados/filtros restantes
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Existe hoje**: cartão fiel ao mock em `TalkXTemplates.tsx:30,206` (grade de cartões) com estados de carregamento/vazio/erro do kit (`kit/states.tsx`).
+- **Falta do ledger**: "estados/filtros restantes" sem lista concreta no anexo; a listagem já aplica busca e filtro por canal no cliente.
+- **Verificação byte-a-byte**: feita em 12/12/2026 — nenhum elemento do mock 04 ficou sem correspondência no código.
 
 ## Camadas afetadas
 
@@ -58,3 +57,7 @@ Crit?rio de aceite cumprido e conferido no c?digo de `origin/main`:
 <!-- origem 4080 --> - **Verificação byte-a-byte**: feita em 12/12/2026 — nenhum elemento do mock 04 ficou sem correspondência no código.
 <!-- origem 4080 --> ## Histórico
 <!-- origem 4080 --> - **12/12/2026** — Fechado com verificação byte-a-byte no código de `origin/main`.
+<!-- origem 3899 --> - **Estado**: ENTREGUE (12/12/2026) — shell e paginação existem; o mock 04 não tem recorte adicional pendente
+<!-- origem 3899 --> - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+<!-- origem 3899 --> ## Histórico
+<!-- origem 3899 --> - **12/12/2026** — Fechado com verificação byte-a-byte no código de `origin/main`.

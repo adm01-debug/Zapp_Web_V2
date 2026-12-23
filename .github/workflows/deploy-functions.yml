@@ -507,9 +507,17 @@ jobs:
           EVIDENCE_DIR="$RUNNER_TEMP/edge-deployment-evidence"
           mkdir -p "$EVIDENCE_DIR"
           DEPLOY_LOG="$EVIDENCE_DIR/deploy-output.log"
-          if [ -n "$FN" ]; then
-            echo "Deploy da funcao: $FN"
-            supabase functions deploy "$FN" --project-ref "$PROJECT_REF" 2>&1 | tee "$DEPLOY_LOG"
+          # 15/12/2026 (run 49546045212): o ramo do escopo chamava `deploy "$FN"`,
+          # mas `inputs.function_name` e' o SLUG do manifesto, nao o nome do
+          # diretorio. Quando os dois divergem, o CLI nao acha o diretorio e cai em
+          # "bundla TODAS as funcoes" -- o pacote inteiro ia ao ar e a attestation
+          # morria depois com "Remote function set mismatch". A lista de nomes
+          # deployaveis vem do proprio plano (deploy-plan.mjs); vazio = TODAS.
+          SLUGS="$(node -e 'const p=require(process.argv[1]);process.stdout.write((p.slugs??[]).join(" "))' "$EVIDENCE_DIR/deploy-plan.json")"
+          if [ -n "$SLUGS" ]; then
+            echo "Deploy das funcoes do escopo: $SLUGS"
+            # shellcheck disable=SC2086 # lista de nomes separada por espaco, por contrato
+            supabase functions deploy $SLUGS --project-ref "$PROJECT_REF" 2>&1 | tee "$DEPLOY_LOG"
           else
             echo "Deploy de TODAS as funcoes"
             supabase functions deploy --project-ref "$PROJECT_REF" 2>&1 | tee "$DEPLOY_LOG"

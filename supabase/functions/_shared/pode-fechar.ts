@@ -19,16 +19,28 @@
  * Ver docs/integracoes/pode-fechar-formalizacao.md.
  */
 
+import { validarContrato } from "./promo-tarefas/contrato.ts";
+
 export const TIPO_EVENTO = "cliente.sinalizou_fechamento";
 export const VERSAO_EVENTO = 1;
 export const ORIGEM_EVENTO = "zapp";
 
+/**
+ * O sinal ja nasce aderente ao contrato `cliente.sinalizou_fechamento@1`, que
+ * proibe dado pessoal: NADA de texto da mensagem, telefone ou nome. So ids.
+ *
+ * Identificadores (medidos no banco, 15/12/2026):
+ * - `mensagemId` = `messages.id` (uuid interno). NAO e o wamid: a Meta reentrega
+ *   o mesmo wamid e o id interno e o que a trilha ja usa como chave.
+ * - `conversaId` = `contacts.id`. O Zapp nao tem tabela `conversations` (a thread
+ *   do WhatsApp e o contato) — e o id que abre a conversa no inbox.
+ * - `conexaoId` = `whatsapp_connections.id` (nao o phone_number_id da Meta, que
+ *   muda de dono quando a instancia e trocada).
+ */
 export interface SinalPodeFechar {
-  telefone: string;
-  nome: string | null;
-  texto: string;
-  externalId: string;
-  connectionId: string;
+  mensagemId: string;
+  conversaId: string;
+  conexaoId: string;
   recebidoEm: string;
 }
 
@@ -124,12 +136,12 @@ export function detectarPodeFechar(
 }
 
 /**
- * Chave de negocio do evento (obrigatoria no kit, unica por tipo): o id da
- * mensagem no WhatsApp e unico e estavel, entao a reentrega da Meta nao duplica
- * o evento nem a tarefa do vendedor.
+ * Chave de negocio do evento: o registro do kit fixa `sinal:{zapp_mensagem_id}`.
+ * O id interno da mensagem e unico e estavel, entao a reentrega da Meta nao
+ * duplica o evento nem a tarefa do vendedor.
  */
 export function chaveDeNegocio(sinal: SinalPodeFechar): string {
-  return `mensagem:${sinal.externalId}`;
+  return `sinal:${sinal.mensagemId}`;
 }
 
 export interface ParametrosPublicacao {
@@ -163,19 +175,16 @@ export function montarPublicacao(
     p_origem: ORIGEM_EVENTO,
     p_versao: VERSAO_EVENTO,
     p_chave_unica: chaveDeNegocio(sinal),
+    // `additionalProperties: false` no contrato: so gatilho, recebido_em e canal.
     p_dados: {
-      texto: sinal.texto,
       gatilho,
-      telefone: sinal.telefone,
-      nome: sinal.nome,
       recebido_em: sinal.recebidoEm,
-      conexao_id: sinal.connectionId,
       canal: "whatsapp",
     },
     p_ids: {
-      zapp_mensagem_external_id: sinal.externalId,
-      zapp_telefone: sinal.telefone,
-      zapp_conexao_id: sinal.connectionId,
+      zapp_mensagem_id: sinal.mensagemId,
+      zapp_conversa_id: sinal.conversaId,
+      zapp_conexao_id: sinal.conexaoId,
     },
   };
 }
@@ -195,8 +204,24 @@ export async function publicarSinalPodeFechar(
   gatilho: string,
   chamar: ChamarEventosPublicar,
 ): Promise<ResultadoPublicacao> {
+  const publicacao = montarPublicacao(sinal, gatilho);
   try {
-    const { data, error } = await chamar(montarPublicacao(sinal, gatilho));
+    // O banco nao valida JSON Schema na entrada: quem publica confere contra o
+    // contrato registrado do kit (lanca se o tipo/versao nao estiver no kit).
+    // Envelope fora do contrato e recusado pelo recebedor (modo `exigir`), entao
+    // falhar aqui e visivel e barato.
+    const conferencia = validarContrato(
+      publicacao.p_tipo,
+      publicacao.p_versao,
+      { ids: publicacao.p_ids, dados: publicacao.p_dados },
+    );
+    if (!conferencia.ok) {
+      return {
+        status: "falhou",
+        motivo: `contrato: ${conferencia.erros.join("; ")}`,
+      };
+    }
+    const { data, error } = await chamar(publicacao);
     if (error) return { status: "falhou", motivo: error.message };
     const eventoId = typeof data === "string" && data.trim() !== ""
       ? data

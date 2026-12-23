@@ -1,0 +1,90 @@
+/**
+ * Entrada por link no Zapp: `?view=inbox&telefone=` e `?view=groups&grupos=`.
+ *
+ * O Promo_Finance_V2 abre o Zapp por link em vez de mandar `wa.me`: sem número o
+ * WhatsApp pessoal de quem clicou escolhia o destinatário, a mensagem saía de um
+ * celular particular e não ficava registrada. O link só entrega o combinado se o
+ * Zapp resolver o destinatário e deixar o texto no compositor: este módulo é a
+ * metade pura (parse + normaliza??o); a navega??o fica em `EntradaDeepLinkZapp`.
+ */
+
+/** Teto do texto que o emissor codifica na URL. */
+export const DEEP_LINK_TEXTO_MAX = 2000;
+
+/** Teto de grupos por link: um broadcast maior que isso é erro do emissor. */
+export const DEEP_LINK_GRUPOS_MAX = 50;
+
+export interface DestinoDeepLinkZapp {
+  /** Telefone do contato em `55` + DDD + número, só dígitos. */
+  telefone: string | null;
+  /** Ids (`whatsapp_groups.id`) do broadcast, já validados e sem repeti??o. */
+  grupos: string[];
+  texto: string | null;
+  origem: string | null;
+  ref: string | null;
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Telefone do link no formato que o Zapp usa (`55` + DDD + número), ou `null`
+ * quando o link traz algo que não é telefone brasileiro completo.
+ */
+export function normalizarTelefoneDeepLink(bruto: string | null | undefined): string | null {
+  const digitos = String(bruto ?? '').replace(/\D/g, '');
+  if (digitos.length < 10) return null;
+  const nacional =
+    digitos.startsWith('55') && (digitos.length === 12 || digitos.length === 13)
+      ? digitos.slice(2)
+      : digitos;
+  if (nacional.length < 10 || nacional.length > 11) return null;
+  return `55${nacional}`;
+}
+
+/** Ids de grupo do link (`a,b,c`), só UUID v?lido, sem repeti??o e com teto. */
+export function normalizarGruposDeepLink(bruto: string | null | undefined): string[] {
+  const vistos = new Set<string>();
+  for (const parte of String(bruto ?? '').split(',')) {
+    const id = parte.trim().toLowerCase();
+    if (UUID.test(id)) vistos.add(id);
+    if (vistos.size >= DEEP_LINK_GRUPOS_MAX) break;
+  }
+  return [...vistos];
+}
+
+/** Texto do link: sem espaços nas pontas, cortado no teto; vazio vira `null`. */
+export function normalizarTextoDeepLink(bruto: string | null | undefined): string | null {
+  const texto = String(bruto ?? '').trim();
+  if (!texto) return null;
+  return texto.slice(0, DEEP_LINK_TEXTO_MAX);
+}
+
+/** Destino completo a partir da query (`window.location.search` ou só `?a=b`). */
+export function lerDestinoDeepLink(search: string): DestinoDeepLinkZapp {
+  const params = new URLSearchParams(search.startsWith('?') ? search : `?${search}`);
+  return {
+    telefone: normalizarTelefoneDeepLink(params.get('telefone')),
+    grupos: normalizarGruposDeepLink(params.get('grupos')),
+    texto: normalizarTextoDeepLink(params.get('texto')),
+    origem: params.get('origem')?.trim() || null,
+    ref: params.get('ref')?.trim() || null,
+  };
+}
+
+/** Se a query traz algum destinatário — evita montar destino para link comum. */
+export function temDestinoDeepLink(search: string): boolean {
+  const params = new URLSearchParams(search.startsWith('?') ? search : `?${search}`);
+  return Boolean(params.get('telefone')?.trim() || params.get('grupos')?.trim());
+}
+
+/**
+ * URL sem os parâmetros do link, preservando `view` e o resto.
+ *
+ * O link é consumido UMA vez: deixá-lo na URL fazia o F5 e o voltar do navegador
+ * reabrirem a conversa e reaplicarem o rascunho que o atendente já tinha usado.
+ */
+export function urlSemDestinoDeepLink(href: string): string {
+  const url = new URL(href);
+  for (const chave of ['telefone', 'grupos', 'texto', 'origem', 'ref']) url.searchParams.delete(chave);
+  return url.toString();
+}

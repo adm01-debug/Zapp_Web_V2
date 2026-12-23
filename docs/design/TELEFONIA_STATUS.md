@@ -318,7 +318,7 @@ Etapas 18–28:
    — hoje o código só tem `instance_id`/`status`/`health_status`. `canDial` de WhatsApp = `false` por falta de
    endpoint de originação, não por flavor.
 4. **Sem bucket de gravação e sem `BITRIX_WEBHOOK_URL`** (só a linha comentada `# VITE_BITRIX_WEBHOOK_URL` no
-   `.env.example`) → Fase 9 tende a "pulada"; depende do dono confirmar o webhook REST do Bitrix24.
+   `.env.example`) → Fase 9 tende a "pulada". **Atualização 2026-12-21 (Onda 1 da remoção do Bitrix24):** `sync-call-records` saiu do código e continua sem fonte de gravação; `recording_status` fica `none`.
 5. **`graphify` indisponível** neste host (etapa 4 substituída por grep).
 6. **Etapa 9 / CP0 (screenshot ANTES) bloqueada** por falta de credencial de QA (ver Bloqueios).
 
@@ -328,7 +328,7 @@ Etapas 18–28:
 ## Bloqueios
 - **Credenciais de QA ausentes** (`ZAPP_QA_EMAIL`/`ZAPP_QA_PASSWORD`): bloqueia etapa 7, etapa 9
   (`00-before.png`) e, na Sessão 2, os checkpoints visuais CP5–CP12 (E.1–E.5). Não há como obter do host.
-- **Gravação**: nenhuma fonte comprovada (sem bucket, sem webhook Bitrix). D3 fica em aberto.
+- **Gravação**: nenhuma fonte comprovada (sem bucket, sem webhook Bitrix). **Resolvido em 2026-12-21:** a integração com o Bitrix saiu do código (Onda 1) e não há provedor de gravação; o player só renderiza com fonte — hoje, nunca.
 - **Recusa de chamada WhatsApp (D7)**: endpoint do Evolution GO não comprovado.
 
 ## Log de gates (saída literal resumida)

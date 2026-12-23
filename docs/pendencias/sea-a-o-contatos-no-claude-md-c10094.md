@@ -51,3 +51,13 @@ Aprovação do Joaquim (hook de arquivo protegido)
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3877 --> - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+<!-- origem 3877 --> ## Reverificação e entrega (12/12/2026)
+<!-- origem 3877 --> - **Estado**: IMPLEMENTADO.
+<!-- origem 3877 --> - **Correção de endereço**: `CLAUDE.md` hoje é uma única linha (`@AGENTS.md`); a seção de contatos vive em `docs/agentes/regras-dominio.md`, que o `AGENTS.md:96` manda ler ao mexer em contatos. Foi lá que as 4 linhas faltantes entraram — escrever em `CLAUDE.md` (include) duplicaria a mesma regra em dois lugares.
+<!-- origem 3877 --> - **Linhas acrescentadas em `docs/agentes/regras-dominio.md` (seção "Contatos")**:
+<!-- origem 3877 -->   1. **6 tipos canônicos** (`cliente`, `fornecedor`, `transportadora`, `colaborador`, `prestador_servico`, `parceiro` — `CONTACT_TYPES`, `src/utils/whatsappFileTypes.ts:285`), com `Lead`/`Sicoob Gifts`/`Outros` extintos por D2/D4.
+<!-- origem 3877 -->   2. **Decisão Sicoob (D2)** — trigger `notify_sicoob_on_reply` dropado (`20260929380000`), edges `sicoob-bridge*` órfãs: não recriar canal/tipo/webhook.
+<!-- origem 3877 -->   3. **Exclusão só via RPC `delete_contact` / `delete_contacts`** — soft delete (`deleted_at`) + `can_edit_contact` + limpeza das marcas do copiloto na mesma transação (LGPD CV-115, `supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql:205`); front em `src/components/contacts/useContactsCRUD.ts:251`.
+<!-- origem 3877 -->   4. **Fonte única de ícone/cor** — `src/components/contacts/contactTypeConfig.tsx` + `contactTypeOrder.ts`; nunca hex/HSL solto.
+<!-- origem 3877 --> - **Verificação**: conferência no código citado (linhas acima, lidas na `main` `ec45c84682b`); mudança é só documental, sem teste executável no repo para texto de markdown.

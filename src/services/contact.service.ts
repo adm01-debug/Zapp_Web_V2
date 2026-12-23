@@ -1,6 +1,7 @@
 import { supabase } from '@/integrations/supabase/client';
 import type { Database } from '@/integrations/supabase/types';
 import { fetchAllRows } from '@/lib/fetchAllRows';
+import { normalizarTelefoneDeepLink } from '@/lib/deepLinkZapp';
 
 export type Contact = Database['public']['Tables']['contacts']['Row'];
 
@@ -368,5 +369,25 @@ export class ContactService {
       csatAverage: csatAvg,
       csatCount: csatData?.length || 0,
     };
+  }
+
+  /**
+   * Id do contato dono de um telefone já normalizado (`55` + DDD + número).
+   *
+   * `contacts.phone` convive com DDI, formatação e JID antigo, então a consulta
+   * usa o sufixo do número e quem decide é a comparação normalizada — link
+   * externo abre o contato certo ou não abre nada, nunca um parecido.
+   */
+  static async resolverContatoPorTelefone(telefone: string): Promise<string | null> {
+    const sufixo = telefone.slice(-8);
+    const { data, error } = await supabase
+      .from('contacts')
+      .select('id, phone')
+      .eq('is_lid_legacy', false)
+      .ilike('phone', `%${sufixo}%`)
+      .limit(25);
+    if (error) return null;
+    const linhas = (data ?? []) as Array<{ id: string; phone: string | null }>;
+    return linhas.find((linha) => normalizarTelefoneDeepLink(linha.phone) === telefone)?.id ?? null;
   }
 }

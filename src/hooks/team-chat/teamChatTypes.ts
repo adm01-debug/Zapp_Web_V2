@@ -90,6 +90,8 @@ export interface TeamMember {
   member_role?: TeamMemberRole;
   profile?: {
     id: string;
+    /** auth user id — chave do mapa de presença (`agent_presence`). */
+    user_id?: string | null;
     name: string;
     email: string | null;
     avatar_url: string | null;

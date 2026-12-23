@@ -1,44 +1,33 @@
-// Edge `eventos-inbox`: recebedor da malha de eventos do ecossistema Promo.
-//
-// Por que existe: o DP V3 publica `colaborador.criado/atualizado/desligado` e o
-// coordenador do ecossistema pediu, no mural (14/12 22:57), a porta de entrada de
-// cada sistema consumidor. Sem ela o DP tem "0 destinos" e o espelho de
-// colaboradores do canal (`external_collaborators`) ficava vazio, entao o aviso a
-// colaborador nao tinha destino no WhatsApp.
-//
-// Contrato (kit promo-tarefas 0.19.1, `_shared/promo-tarefas/` copiado sem alteracao):
-//  - POST com `x-timestamp` + `x-webhook-signature: sha256=<hmac>` sobre `${ts}.${corpo}`;
-//  - envelope unico `{ evento_id, tipo, versao, origem, ocorrido_em, ids, dados }`;
-//  - dedup pelo `evento_id` unico em `evento_inbox` (200 com `repetido: true`).
-//
-// Deploy com verify_jwt = false: a autenticacao e a assinatura HMAC, nao JWT.
-// Segredos: PROMO_EVENTOS_WEBHOOK_SECRETS (varios por virgula = rotacao sem parada).
-// Sem segredo a funcao e fail-closed (500 `sem_segredo`, nada e gravado).
-// Modos opcionais do kit: PROMO_EVENTOS_CONTRATO (off|avisar|exigir),
-// PROMO_EVENTOS_ENVELOPE (v1|v2) e PROMO_EVENTOS_ASSINATURA (estrito|transicao).
-import { createClient } from 'npm:@supabase/supabase-js@2.87.1';
-import { lerModoAssinatura, lerSegredos } from '../_shared/promo-tarefas/assinatura.ts';
-import { lerModoEnvelope } from '../_shared/promo-tarefas/envelope.ts';
-import { criarHandlerRecebedor, lerModoContrato } from '../_shared/promo-tarefas/eventos.ts';
-import { comEspelhoDeColaboradores, criarCaixaSupabase, type ClienteRpc } from './caixa.ts';
+// Edge `eventos-inbox`: recebedor genérico da malha (grava em evento_inbox sem duplicar).
+// Deploy com verify_jwt = false (a autenticação é a assinatura HMAC).
+// Segredo: PROMO_EVENTOS_WEBHOOK_SECRETS — texto (vários por vírgula = rotação) ou
+// chaves com nome: {"ativa":"...","proxima":"..."} / {"champions":{"ativa":"..."}}.
+// Contrato: PROMO_EVENTOS_CONTRATO = off (padrão) | avisar | exigir (contratos/registro.json).
+// Envelope: PROMO_EVENTOS_ENVELOPE = v1 (padrão) | v2 (cobra correlacao_id).
+// Assinatura: PROMO_EVENTOS_ASSINATURA = estrito (padrão, só HMAC com x-timestamp)
+//   | transicao (aceita também quem assina só o corpo cru, sem carimbo — sem
+//   proteção contra réplica; é o dialeto de Champions, Gifts, Design e Estoki).
+import { createClient } from 'npm:@supabase/supabase-js@2';
+import { lerModoAssinatura } from '../_shared/promo-tarefas/assinatura.ts';
+import { lerChaves, lerModoEnvelope, todasAsChaves } from '../_shared/promo-tarefas/envelope.ts';
+import { criarCaixaSupabase, criarHandlerRecebedor, lerModoContrato } from '../_shared/promo-tarefas/eventos.ts';
 
-/** Monta o handler com o cliente ja pronto (o teste injeta um fake). */
-export function criarHandler(cliente: ClienteRpc, env: (nome: string) => string | undefined = (n) => Deno.env.get(n)) {
-  const caixa = comEspelhoDeColaboradores(criarCaixaSupabase(cliente), cliente);
-  return criarHandlerRecebedor({
-    segredos: lerSegredos(env('PROMO_EVENTOS_WEBHOOK_SECRETS')),
-    caixa,
-    modoContrato: lerModoContrato(env('PROMO_EVENTOS_CONTRATO')),
-    modoEnvelope: lerModoEnvelope(env('PROMO_EVENTOS_ENVELOPE')),
-    modoAssinatura: lerModoAssinatura(env('PROMO_EVENTOS_ASSINATURA')),
-  });
-}
-
-// Dentro do guarda: o modulo pode ser importado em teste sem subir porta nem exigir
-// SUPABASE_URL.
+// Dentro do guarda: assim o módulo pode ser importado em teste sem subir porta
+// nem exigir SUPABASE_URL (EX-03).
 if (import.meta.main) {
-  const cliente = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
+  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
     auth: { persistSession: false },
-  }) as unknown as ClienteRpc;
-  Deno.serve(criarHandler(cliente));
+  });
+
+  Deno.serve(criarHandlerRecebedor({
+    segredos: todasAsChaves(lerChaves(Deno.env.get('PROMO_EVENTOS_WEBHOOK_SECRETS'))),
+    caixa: criarCaixaSupabase(supabase),
+    // PROMO_EVENTOS_CONTRATO: off (padrao, nada muda) | avisar (log) | exigir (422).
+    modoContrato: lerModoContrato(Deno.env.get('PROMO_EVENTOS_CONTRATO')),
+    // PROMO_EVENTOS_ENVELOPE: v1 (padrao, nada muda) | v2 (correlacao obrigatoria).
+    modoEnvelope: lerModoEnvelope(Deno.env.get('PROMO_EVENTOS_ENVELOPE')),
+    // PROMO_EVENTOS_ASSINATURA: estrito (padrao, nada muda) | transicao (aceita
+    // tambem o dialeto sem carimbo, que e o que os emissores de hoje mandam).
+    modoAssinatura: lerModoAssinatura(Deno.env.get('PROMO_EVENTOS_ASSINATURA')),
+  }));
 }

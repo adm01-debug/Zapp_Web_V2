@@ -91,6 +91,7 @@ function runtime({ view = 'inbox', rpc = async () => ({ data: [], error: null })
   });
   execute(context, 'src/services/contact.service.ts', ['ContactService']);
   execute(context, 'src/lib/emailThreadQuery.ts', ['escapeLikeWildcards']);
+  execute(context, 'src/lib/rascunhoExterno.ts', ['guardarRascunhoExterno']);
   execute(context, 'src/hooks/system/useNavigationHistory.ts', ['navigateToView']);
   const navigation = execute(context, 'src/lib/openContactChat.ts', ['openContactChat']);
   const search = execute(context, 'src/lib/commandPaletteSearch.ts', ['searchContactCommands', 'searchCommandSources']);
