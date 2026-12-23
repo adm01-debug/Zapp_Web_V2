@@ -27,7 +27,6 @@
 | `auto-close-conversations` | `auto_close_config`, `contacts`, `conversation_closures`, `messages` |
 | `automation-suggest-reply` | `messages` |
 | `batch-fetch-avatars` | `contacts`, `whatsapp_connections` |
-| `bitrix-api` | `contacts` |
 | `chatbot-l1` | `chatbot_flows`, `contacts`, `knowledge_base_articles`, `messages` |
 | `classify-audio-meme` | — |
 | `classify-emoji` | — |
@@ -82,7 +81,6 @@
 | `send-scheduled-report` | `agent_stats`, `contacts`, `conversation_analyses`, `conversation_sla`, `messages`, `scheduled_reports` |
 | `sentiment-alert` | `contacts`, `conversation_analyses`, `profiles`, `user_settings` |
 | `status` | — |
-| `sync-call-records` | `calls` |
 | `talkx-ai` | — |
 | `talkx-link` | `talkx_links`, `talkx_recipients` |
 | `talkx-report` | `profiles`, `talkx_campaigns`, `talkx_recipients` |
@@ -107,7 +105,7 @@
 | `audit_logs` | `approve-password-reset`, `connection-health-check`, `create-user`, `elevenlabs-voice-design`, `elevenlabs-webhook`, `evolution-api`, `gmail-oauth`, `invite-user`, `migrate-media-storage`, `revoke-auth-sessions`, `webauthn` |
 | `auto_close_config` | `auto-close-conversations` |
 | `blocked_ips` | `cleanup-rate-limit-logs`, `send-rate-limit-alert` |
-| `calls` | `get-call-recording`, `sync-call-records` |
+| `calls` | `get-call-recording` |
 | `carriers` | `crm-integration` |
 | `categories` | `promogifts-catalog` |
 | `channel_connections` | `whatsapp-webhook` |
@@ -120,7 +118,7 @@
 | `contact_custom_fields` | `ai-suggest-reply`, `talkx-send` |
 | `contact_notes` | `ai-suggest-reply`, `voice-copilot-action` |
 | `contact_phones` | `crm-integration` |
-| `contacts` | `ai-auto-tag`, `ai-churn-analysis`, `ai-suggest-reply`, `auto-close-conversations`, `batch-fetch-avatars`, `bitrix-api`, `chatbot-l1`, `copilot-live`, `crm-integration`, `evolution-api`, `gmail-webhook`, `send-scheduled-report`, `sentiment-alert`, `voice-copilot-action` |
+| `contacts` | `ai-auto-tag`, `ai-churn-analysis`, `ai-suggest-reply`, `auto-close-conversations`, `batch-fetch-avatars`, `chatbot-l1`, `copilot-live`, `crm-integration`, `evolution-api`, `gmail-webhook`, `send-scheduled-report`, `sentiment-alert`, `voice-copilot-action` |
 | `conversation_analyses` | `send-scheduled-report`, `sentiment-alert`, `voice-copilot-action` |
 | `conversation_closures` | `auto-close-conversations`, `crm-integration` |
 | `conversation_sla` | `send-scheduled-report` |

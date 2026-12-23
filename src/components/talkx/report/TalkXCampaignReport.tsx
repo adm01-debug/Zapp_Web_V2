@@ -1,11 +1,12 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { ChevronLeft, Download, ExternalLink, FileBarChart2, FileText, Lightbulb } from 'lucide-react';
+import { ChevronLeft, Download, ExternalLink, FileBarChart2, FileText, Lightbulb, Mail, Timer } from 'lucide-react';
 
 import { fromTable, supabase } from '@/lib/supabaseHelpers';
 import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';
 import { useDownloadPermission } from '@/hooks/system/useDownloadPermission';
+import { useTalkXReportEmail } from '@/hooks/integrations/useTalkXReportEmail';
 import { downloadFileWithPermission } from '@/lib/downloadFile';
 import { buildTalkXCampaignCsvBlob } from '@/lib/talkxCsv';
 import { buildTalkXCampaignPdfBlob } from '@/lib/talkxReportPdf';
@@ -15,6 +16,8 @@ import { TalkXReportFunnel } from './TalkXReportFunnel';
 import { TalkXSegmentProgressTable } from '@/components/talkx/tracking/TalkXSegmentProgressTable';
 import { TalkXOperationalTimeline } from '@/components/talkx/tracking/TalkXOperationalTimeline';
 import { useTalkXSegmentProgress } from '@/hooks/integrations/useTalkXSegmentProgress';
+import { useTalkXCampaignReplyStats } from '@/hooks/integrations/useTalkXCampaignReplyStats';
+import { useUserRole } from '@/hooks/system/useUserRole';
 import { talkxHeatmapCellsToGrid, talkxHeatmapHasRespondedBuckets, useTalkXCampaignHeatmap } from '@/hooks/integrations/useTalkXCampaignHeatmap';
 import { TalkXReportHeatmap } from './TalkXReportHeatmap';
 import { TalkXReportPerformance } from './TalkXReportPerformance';
@@ -117,6 +120,7 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
   const [pdfLoading, setPdfLoading] = useState(false);
   const [segmentId, setSegmentId] = useState<string | null>(null);
   const { canDownload } = useDownloadPermission();
+  const { enviar: enviarRelatorioPorEmail, isSending: emailSending } = useTalkXReportEmail();
 
   // X058: contagens por segmento da fila desta campanha. O seletor do funil só tem
   // sentido se trocar os números: com um segmento escolhido, Enviadas/Entregues/
@@ -139,6 +143,14 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
     () => (segmentId === null ? null : segmentRows.find((s) => (s.segment_id ?? NO_SEGMENT_ID) === segmentId) ?? null),
     [segmentRows, segmentId],
   );
+  // Tempo até a resposta (RPC `talkx_campaign_reply_stats`): média e MEDIANA sobre a
+  // campanha inteira, não sobre a amostra do relatorio. A RPC exige admin/supervisor e
+  // LANCA 42501 para agente, entao so e chamada para quem tem o papel.
+  const { isAdmin, isSupervisor } = useUserRole();
+  const podeVerTempoDeResposta = isAdmin || isSupervisor;
+  const replyStatsQuery = useTalkXCampaignReplyStats(campaign.id, podeVerTempoDeResposta);
+  const replyStats = replyStatsQuery.data ?? null;
+
   // X144 — progresso por público (RPC X142). O card "Fila por Segmento" (X149)
   // é montado pelo TalkXSegmentProgressTable; a consulta mora aqui no hook.
   const segmentProgress = useTalkXSegmentProgress(campaign.id);
@@ -330,6 +342,16 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
                 <FileText className="w-4 h-4" />
                 {pdfLoading ? 'PDF…' : 'PDF'}
               </button>
+              <button
+                type="button"
+                onClick={() => { void enviarRelatorioPorEmail(campaign.id); }}
+                disabled={emailSending}
+                title="Envia o relatório consolidado por e-mail para quem criou a campanha"
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50 disabled:opacity-50"
+              >
+                <Mail className="w-4 h-4" />
+                {emailSending ? 'Enviando…' : 'Enviar por e-mail'}
+              </button>
             </>
           )}
           {onViewMonitor && (
@@ -373,6 +395,49 @@ export function TalkXCampaignReport({ campaign, creators, onBack, onViewMonitor 
               <MetaRow label="Fuso do relatório" value={timeZone} />
             </div>
           </RailCard>
+
+          {podeVerTempoDeResposta && (
+            <RailCard
+              title="Tempo até a resposta"
+              subtitle="Da entrega do disparo até o cliente responder — campanha inteira, não a amostra"
+              color="violet"
+              icon={Timer}
+            >
+              {replyStatsQuery.isLoading ? (
+                <TalkXSkeletonRows rows={2} />
+              ) : replyStatsQuery.isError ? (
+                <p className="text-xs text-foreground-secondary" data-testid="reply-stats-erro">
+                  Não deu para ler o tempo de resposta desta campanha.
+                </p>
+              ) : !replyStats || replyStats.replied === 0 ? (
+                <p className="text-xs text-foreground-secondary" data-testid="reply-stats-vazio">
+                  Ninguém respondeu esta campanha ainda — sem tempo para medir.
+                </p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1" data-testid="reply-stats-valores">
+                  <div className="rounded-xl border border-border/60 bg-input/20 p-3">
+                    <p className="text-2xl font-bold text-foreground tabular-nums">
+                      {replyStats.median_reply_seconds == null ? '—' : fmtDurationShort(replyStats.median_reply_seconds)}
+                    </p>
+                    <p className="text-2xs font-semibold text-foreground-secondary mt-0.5">Mediana</p>
+                    <p className="text-3xs text-muted-foreground mt-0.5">Metade respondeu antes disso</p>
+                  </div>
+                  <div className="rounded-xl border border-border/60 bg-input/20 p-3">
+                    <p className="text-2xl font-bold text-foreground tabular-nums">
+                      {replyStats.avg_reply_seconds == null ? '—' : fmtDurationShort(replyStats.avg_reply_seconds)}
+                    </p>
+                    <p className="text-2xs font-semibold text-foreground-secondary mt-0.5">Média</p>
+                    <p className="text-3xs text-muted-foreground mt-0.5">Sobe com poucas respostas muito lentas</p>
+                  </div>
+                  <div className="rounded-xl border border-border/60 bg-input/20 p-3">
+                    <p className="text-2xl font-bold text-foreground tabular-nums">{fmtInt(replyStats.replied)}</p>
+                    <p className="text-2xs font-semibold text-foreground-secondary mt-0.5">Respostas medidas</p>
+                    <p className="text-3xs text-muted-foreground mt-0.5">Base dos dois tempos ao lado</p>
+                  </div>
+                </div>
+              )}
+            </RailCard>
+          )}
 
           {sampleTruncated && (
             <p className="text-2xs text-muted-foreground">

@@ -130,6 +130,39 @@ describe('useUserSettings — tema e idioma de verdade', () => {
     expect(localStorage.getItem('language')).toBe('pt');
   });
 
+  // L-16 — o seletor de idioma do cabeçalho (Configurações Globais) trocava só o cache
+  // local; `persistirIdioma` é o que faz a escolha sobreviver ao reload.
+  it('persistirIdioma aplica na interface e grava a preferência no banco', async () => {
+    const { result } = renderHook(() => useUserSettings());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    await act(async () => {
+      await result.current.persistirIdioma('es');
+    });
+
+    await waitFor(() => expect(i18n.language).toBe('es'));
+    expect(localStorage.getItem('language')).toBe('es');
+    expect(mockUpsert).toHaveBeenCalledWith(
+      { user_id: 'u1', language: 'es' },
+      { onConflict: 'user_id' },
+    );
+    // Um campo só: o upsert não pode zerar tema/tamanho de fonte da mesma linha.
+    expect(Object.keys(mockUpsert.mock.calls[0][0])).toEqual(['user_id', 'language']);
+  });
+
+  it('sem sessão, persistirIdioma aplica o idioma mas não escreve no banco', async () => {
+    mockUseAuth.mockReturnValue({ user: null });
+    const { result } = renderHook(() => useUserSettings());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    await act(async () => {
+      await result.current.persistirIdioma('en');
+    });
+
+    expect(i18n.language).toBe('en');
+    expect(mockUpsert).not.toHaveBeenCalled();
+  });
+
   it('resposta atrasada do banco não desfaz a escolha feita na tela', async () => {
     banco.linha = LINHA; // banco diz 'dark'
     banco.segurar = true;

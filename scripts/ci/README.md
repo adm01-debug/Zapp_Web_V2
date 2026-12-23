@@ -130,3 +130,28 @@ O teste requer Bash, não usa rede ou secrets e já integra o glob Node da CI.
 ```sh
 node --test scripts/ci/ci-gate.unit.mjs
 ```
+
+## Checks obrigatorios x workflows que os publicam
+
+Todo check exigido pela branch protection da `main` precisa ser o `name:` de um
+JOB em algum workflow. Quando um job e renomeado sem atualizar
+`scripts/ci/github-settings-baseline.json`, a branch protection passa a exigir um
+check que ninguem publica e nenhuma PR mergeia — a fila simplesmente para.
+
+`required-checks-coerencia.unit.mjs` trava essa correspondencia e imprime o mapa:
+
+| Check obrigatorio | Workflow que publica |
+| --- | --- |
+| `✅ CI Gate (required check)` | `ci.yml` |
+| `🏗️ Build` | `ci.yml` |
+| `🔎 TypeCheck` | `ci.yml` |
+| `Replay local das migrations` | `db-guard.yml` |
+
+O nome do workflow nao identifica o check: `Replay local das migrations` sai do
+`DB Guard (offline)`. Cancelar runs desse workflow em massa derruba um CHECK
+OBRIGATORIO e deixa as PRs em `bloqueada` no `fila-merge.mjs` (check
+`CANCELLED` conta como `encerrado` e sai da fila ate rerun manual).
+
+```sh
+node --test scripts/ci/required-checks-coerencia.unit.mjs
+```

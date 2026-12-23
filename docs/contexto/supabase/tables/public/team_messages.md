@@ -93,6 +93,7 @@ team_messages_update_own [command=UPDATE; roles=authenticated; PERMISSIVE]
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.team_message_mentions | team_message_mentions_message_id_fkey | message_id | CASCADE |
 | public.team_message_reactions | team_message_reactions_message_id_fkey | message_id | CASCADE |
 | public.team_message_receipts | team_message_receipts_message_id_fkey | message_id | CASCADE |
 | public.team_messages | team_messages_reply_to_id_fkey | reply_to_id | SET NULL |

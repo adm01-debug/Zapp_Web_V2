@@ -84,7 +84,7 @@
 
 | Nº | Decisão | Padrão aplicado nas etapas | Alternativa | Etapas |
 |---|---|---|---|---|
-| N36 | Bitrix24 como fonte de vendas | **Falta informação do dono:** nome do funil de vendas e confirmação de leitura do webhook. Recomendado: só o funil indicado | Todo negócio ganho de qualquer funil | X039 |
+| N36 | Fonte de "venda fechada" | **DECIDIDO 2026-12-21 (Onda 1 da remoção do Bitrix24):** o Bitrix24 saiu de escopo e a X039 está cancelada. A porta passa a ser o webhook de conversão do `talkx-link` (`source='deal'`, `record_talkx_conversion`), chamado pelo sistema que fecha a venda — CRM 360 interno | Todo negócio ganho de qualquer funil | X039 (cancelada) |
 | N37 | Atribuição de receita à campanha | Último envio antes da compra, janela de 30 dias, configurável | 7 ou 15 dias; ou só conversão por link | X041 |
 | N38 | Vínculo automático ZAPP ↔ CRM por telefone | Automático quando o telefone casa com exatamente 1 contato do CRM; ambíguos vão para a fila | Tudo com revisão humana | X036 |
 | N39 | Botão "Criar" na fila de pendentes | Cria só no ZAPP (o CRM é somente leitura neste plano) | Criar também no CRM | X172, X174 |

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { log } from '@/lib/logger';
-import { Sparkles, Loader2, Check, MessageCircle, HelpCircle, X } from 'lucide-react';
+import { Sparkles, Loader2, Check, MessageCircle, HelpCircle, X, AlertTriangle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
@@ -26,6 +26,17 @@ const TONE_CHIPS = [
 
 type ToneChipKey = typeof TONE_CHIPS[number]['key'];
 
+/**
+ * IA-074 — texto do aviso, por tipo de promessa. Espelha
+ * `AI074_AVISO_NAO_CONFIRMADO` em `supabase/functions/_shared/ai-verificador-promessas.ts`
+ * (a Edge não é importável pelo bundle); divergir aqui é aviso errado na tela.
+ */
+const AVISO_PROMESSA: Record<SuggestionPromise, string> = {
+  estoque: 'Promete disponibilidade em estoque sem confirmação do sistema. Confira antes de enviar.',
+  entrega: 'Promete prazo ou data de entrega sem confirmação do sistema. Confira antes de enviar.',
+  desconto: 'Promete desconto ou condição comercial sem confirmação. Confira antes de enviar.',
+};
+
 interface Message {
   id: string;
   content: string;
@@ -40,6 +51,13 @@ interface Suggestion {
   source?: string | null;
 }
 
+/**
+ * IA-074 — promessa que o servidor não conseguiu confirmar contra fonte. O
+ * verificador marca a sugestão e a interface é OBRIGADA a avisar antes do envio:
+ * sem o aviso, o atendente manda "tem em estoque" sem nada confirmar.
+ */
+type SuggestionPromise = 'estoque' | 'entrega' | 'desconto';
+
 interface AISuggestionsProps {
   messages: Message[];
   contactName: string;
@@ -51,6 +69,8 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+  // IA-074 — conferência de promessas vinda do servidor, na ordem das sugestões.
+  const [promises, setPromises] = useState<Array<{ unverified: SuggestionPromise[] }>>([]);
   const [activeTone, setActiveTone] = useState<ToneChipKey | null>(null);
   const { toast } = useToast();
 
@@ -131,6 +151,13 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
         throw new Error('A IA não devolveu sugestões. Tente novamente.');
       }
       setSuggestions(data.suggestions);
+      // IA-074: resposta antiga do servidor (sem o campo) deixa a lista vazia —
+      // a ausência de conferência não vira "confirmado".
+      setPromises(
+        Array.isArray(data?.promises) && data.promises.length === data.suggestions.length
+          ? data.promises.map((p: { unverified?: SuggestionPromise[] }) => ({ unverified: p?.unverified ?? [] }))
+          : data.suggestions.map(() => ({ unverified: [] as SuggestionPromise[] })),
+      );
     } catch (err) {
       if (!isRequestCurrent(request)) return;
       const error = err instanceof Error ? err : new Error('Unknown error');
@@ -153,6 +180,7 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
     onSelectSuggestion(text);
     setIsOpen(false);
     setSuggestions([]);
+    setPromises([]);
   };
 
   const getIcon = (type: string) => {
@@ -253,6 +281,17 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
                         <p className="text-3xs text-primary/70 mt-1 flex items-center gap-1">
                           📚 Fonte: {suggestion.source}
                         </p>
+                      )}
+                      {promises[index]?.unverified.length > 0 && (
+                        <div
+                          data-testid="ia074-aviso-promessa"
+                          className="mt-2 flex items-start gap-1.5 rounded-md border border-warning/40 bg-warning/10 px-2 py-1.5"
+                        >
+                          <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5 text-warning" aria-hidden="true" />
+                          <span className="text-3xs leading-relaxed text-foreground">
+                            {promises[index].unverified.map((t) => AVISO_PROMESSA[t]).join(' ')}
+                          </span>
+                        </div>
                       )}
                     </motion.button>
                   ))}

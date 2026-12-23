@@ -16,6 +16,14 @@ type PendingDatabaseRpc = (name: string, args: Record<string, unknown>) => Promi
   error: { message: string } | null;
 }>;
 
+// O cast vem ANTES do `.bind`, de proposito. Com ele depois
+// (`supabase.rpc.bind(supabase) as unknown as PendingDatabaseRpc`) o TypeScript
+// ainda precisa instanciar a assinatura generica de `rpc`, que e indexada pela
+// uniao de todas as funcoes do `Database` — hoje 594 — e estoura em
+// `TS2589: Type instantiation is excessively deep`. Esse erro so aparece com o
+// `types.ts` regenerado do banco atual, e era o que travava o Gate 1 do
+// `types-sync.yml` e, com ele, toda a sincronizacao do catalogo.
+
 export interface TalkXCampaign {
   id: string;
   name: string;
@@ -398,7 +406,7 @@ export function useTalkX() {
       creationKey: string | null;
       payload: CampaignPayload;
     }) => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as PendingDatabaseRpc;
+      const rpc = (supabase as unknown as { rpc: PendingDatabaseRpc }).rpc.bind(supabase);
       const { data, error } = await rpc('save_talkx_campaign_draft', {
         p_campaign_id: campaignId,
         p_expected_revision: expectedRevision,
@@ -423,7 +431,7 @@ export function useTalkX() {
       expectedRevision: number | null;
       limits: Record<string, unknown>;
     }) => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as PendingDatabaseRpc;
+      const rpc = (supabase as unknown as { rpc: PendingDatabaseRpc }).rpc.bind(supabase);
       const { data, error } = await rpc('update_talkx_campaign_limits', {
         p_campaign_id: id,
         p_expected_revision: expectedRevision,
@@ -441,7 +449,7 @@ export function useTalkX() {
     mutationFn: async (id: string) => {
       // X026: a exclusão passa pela RPC (draft ou scheduled, sem envio). O delete
       // direto no PostgREST só alcançava rascunho e não deixava rastro/autorização.
-      const rpc = supabase.rpc.bind(supabase) as unknown as PendingDatabaseRpc;
+      const rpc = (supabase as unknown as { rpc: PendingDatabaseRpc }).rpc.bind(supabase);
       const { error } = await rpc('delete_talkx_campaign', { p_campaign_id: id });
       if (error) throw new Error(error.message);
     },
@@ -459,7 +467,7 @@ export function useTalkX() {
    */
   const duplicateCampaign = useMutation({
     mutationFn: async (id: string) => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as PendingDatabaseRpc;
+      const rpc = (supabase as unknown as { rpc: PendingDatabaseRpc }).rpc.bind(supabase);
       const { data, error } = await rpc('duplicate_talkx_campaign', { p_campaign_id: id });
       if (error) throw new Error(error.message);
       const row = Array.isArray(data) ? data[0] : data;
@@ -484,7 +492,7 @@ export function useTalkX() {
       // Compatibilidade do hook antigo: destinatários agora só podem ser
       // gravados pelo snapshot transacional. Insert direto violaria o trigger
       // de integridade e permitiria contador/audiência divergentes.
-      const rpc = supabase.rpc.bind(supabase) as unknown as PendingDatabaseRpc;
+      const rpc = (supabase as unknown as { rpc: PendingDatabaseRpc }).rpc.bind(supabase);
       const { error } = await rpc('replace_talkx_draft_recipients', {
         p_campaign_id: campaignId,
         p_contact_ids: contactIds,
@@ -513,7 +521,7 @@ export function useTalkX() {
       campaignId: string;
       contactIds: string[];
     }) => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as PendingDatabaseRpc;
+      const rpc = (supabase as unknown as { rpc: PendingDatabaseRpc }).rpc.bind(supabase);
       const { data, error } = await rpc('replace_talkx_draft_recipients', {
         p_campaign_id: campaignId,
         p_contact_ids: contactIds,
@@ -544,7 +552,7 @@ export function useTalkX() {
       campaignId: string;
       expectedRevision: number;
     }) => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as PendingDatabaseRpc;
+      const rpc = (supabase as unknown as { rpc: PendingDatabaseRpc }).rpc.bind(supabase);
       const { data, error } = await rpc('snapshot_talkx_campaign_audience', {
         p_campaign_id: campaignId,
         p_expected_revision: expectedRevision,

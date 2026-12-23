@@ -171,7 +171,7 @@ export function useTalkXCampaignPace(
     staleTime: 15_000,
     refetchInterval: enabled ? 60_000 : false,
     queryFn: async () => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as TalkXRpc;
+      const rpc = (supabase as unknown as { rpc: TalkXRpc }).rpc.bind(supabase);
       const { data, error } = await rpc('talkx_campaign_pace', { p_campaign_id: campaignId });
       if (error) throw new Error(error.message);
       return paceFromServer(data as TalkXCampaignPacePayload);

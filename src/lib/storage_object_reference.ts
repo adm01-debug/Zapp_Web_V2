@@ -5,6 +5,7 @@ export interface StorageObjectReference {
 
 export const PRIVATE_MEDIA_BUCKETS = [
   'audio-messages',
+  'avatars',
   'team-chat-files',
   'whatsapp-media',
 ] as const;

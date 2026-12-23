@@ -49,3 +49,9 @@ Nenhuma registrada.
 <!-- origem 3982 --> - `gh pr view 3774` ? `MERGED` em `2026-12-10T09:53:44Z`.
 <!-- origem 3982 --> - `supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql` est? em `origin/main` (confirmado por `git ls-tree -r origin/main`).
 <!-- origem 3982 --> - Guard citado no card (`scripts/ci/`) acompanha a migration na mesma PR.
+<!-- origem 3839 --> - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+<!-- origem 3839 --> ## Aplicado em produção (12/12/2026)
+<!-- origem 3839 --> `20261209040000_dash025_myactive_open_restaurar.sql` estava mergeada na `main` e **não aplicada** em
+<!-- origem 3839 --> `tnnnlkbymytvtqngbbqh` (drift: produção parava em `20261209160000`). Aplicada via MCP e registrada em
+<!-- origem 3839 --> `supabase_migrations.schema_migrations`. Verificado no `pg_get_functiondef` de
+<!-- origem 3839 --> `public.dashboard_contact_counts`: `myActive` voltou a exigir `conversation_status = 'open'`.

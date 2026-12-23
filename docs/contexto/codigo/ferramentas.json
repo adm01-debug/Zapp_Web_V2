@@ -3,14 +3,14 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4612)",
-   "Markdown (3989)",
-   "SQL (3080)",
-   "JSON (1939)",
-   "JavaScript (526)",
-   "Shell (256)",
+   "TypeScript (5047)",
+   "Markdown (4038)",
+   "SQL (3207)",
+   "JSON (1942)",
+   "JavaScript (543)",
+   "Shell (273)",
    "Python (125)",
-   "YAML (43)"
+   "YAML (44)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -57,6 +57,7 @@
    "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
    "build": "vite build",
    "build:dev": "vite build --mode development",
+   "check:promo-tarefas": "node scripts/check-promo-tarefas.mjs",
    "ci:local": "node scripts/ci/ci-local.mjs",
    "ci:local:rapido": "node scripts/ci/ci-local.mjs --rapido",
    "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
@@ -87,8 +88,8 @@
   "dev_dependencias": 33,
   "principais": {
    "@supabase/supabase-js": "^2.119.2",
-   "@tanstack/react-query": "^5.108.1",
-   "@tanstack/react-virtual": "^3.14.26",
+   "@tanstack/react-query": "^5.108.4",
+   "@tanstack/react-virtual": "^3.14.28",
    "date-fns": "^3.6.0",
    "framer-motion": "^12.43.0",
    "i18next": "^26.7.2",
@@ -100,7 +101,7 @@
    "react-i18next": "^17.1.13",
    "react-resizable-panels": "^2.1.9",
    "react-router-dom": "^7",
-   "recharts": "^3.11.0",
+   "recharts": "^3.11.2",
    "tailwindcss-animate": "^1.0.7",
    "zod": "^4.6.7"
   },
@@ -149,8 +150,7 @@
    "gatilhos": [
     "push",
     "schedule",
-    "workflow_dispatch",
-    "workflow_run"
+    "workflow_dispatch"
    ],
    "crons": [
     "7,37 * * * *"
@@ -306,11 +306,13 @@
     "scripts/ci/typecheck-ratchet.mjs",
     "scripts/edge-deploy/generate-manifest.mjs",
     "scripts/talkx/v4-status.mjs",
+    "scripts/ui-audit/layout-guard.mjs",
     "scripts/vercel/ignore-build.unit.mjs"
    ],
    "npm_scripts": [
     "build",
     "mutation:mapa",
+    "test:contracts",
     "test:e2e"
    ],
    "secrets": [
@@ -451,9 +453,11 @@
     "scripts/db-audit/assume-return-conversation.test.sh",
     "scripts/db-audit/auto-reconnect-logs.test.sh",
     "scripts/db-audit/buckets-stickers-team-chat-files.test.sh",
+    "scripts/db-audit/c12-entity-versions-crisis-alerts.test.sh",
     "scripts/db-audit/calls-telefonia-contract.test.sh",
     "scripts/db-audit/catalog-manifest.test.sh",
     "scripts/db-audit/catalog-rate-limit-policy-pinned.test.sh",
+    "scripts/db-audit/ce35-ops-alertas.test.sh",
     "scripts/db-audit/check-live-invariants.test.sh",
     "scripts/db-audit/check-mcp-exec-acl.test.sh",
     "scripts/db-audit/check-migration-drift.mjs",
@@ -468,26 +472,31 @@
     "scripts/db-audit/contacts-legacy-visibility.test.sh",
     "scripts/db-audit/contacts-soft-delete-and-status.test.sh",
     "scripts/db-audit/conversation-analyses-authorization.test.sh",
-    "scripts/db-audit/conversation-closures-reopen-same-day.test.sh",
     "scripts/db-audit/conversation-events-insert-autor-visivel.test.sh",
     "scripts/db-audit/conversation-tasks-completed-indexes.test.sh",
     "scripts/db-audit/conversation-tasks-events-insert-authorization.test.sh",
     "scripts/db-audit/copilot-rls-supervisor.test.sh",
+    "scripts/db-audit/crisis-room-snapshot.test.sh",
+    "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     "scripts/db-audit/crm-sync-outbox-behavior.test.sh",
-    "scripts/db-audit/cron-remocao-vacuum-messages.test.sh",
     "scripts/db-audit/cron-secret-l5-contract.test.sh",
+    "scripts/db-audit/ct086-contact-trash.test.sh",
+    "scripts/db-audit/dash021-desfecho-resolucao.test.sh",
     "scripts/db-audit/dashboard-daily-series.test.sh",
     "scripts/db-audit/dashboard-rls-authorization.test.sh",
     "scripts/db-audit/department-invite-contract-audit-vocabulary.test.sh",
+    "scripts/db-audit/department-invites-select-admin-only.test.sh",
     "scripts/db-audit/department-whatsapp-mode-rpc.test.sh",
     "scripts/db-audit/departments-admin-management.test.sh",
     "scripts/db-audit/dispatch-scheduled-messages.test.sh",
-    "scripts/db-audit/docker-shim.test.sh",
     "scripts/db-audit/drop-redundant-messages-external-id-index.test.sh",
+    "scripts/db-audit/e44-whatsapp-connections-anon-grants.test.sh",
     "scripts/db-audit/edit-message-authorization.test.sh",
     "scripts/db-audit/email-rls-sem-ramo-admin.test.sh",
     "scripts/db-audit/email-signatures-rls.test.sh",
     "scripts/db-audit/enqueue-connection-scope.test.sh",
+    "scripts/db-audit/external-projects-cadastro.test.sh",
+    "scripts/db-audit/external-projetos-ecossistema.test.sh",
     "scripts/db-audit/f64-voz-assets-e-grants.test.sh",
     "scripts/db-audit/feature-flags-rollout.test.sh",
     "scripts/db-audit/gamification-marco-nao-bloqueia-envio.test.sh",
@@ -498,18 +507,18 @@
     "scripts/db-audit/gmail-write-blocks-restrictive.test.sh",
     "scripts/db-audit/higiene-grants-public-policies.test.sh",
     "scripts/db-audit/ia-usage-outbox-duravel.test.sh",
-    "scripts/db-audit/ia131-audio-stt-cadeia.test.sh",
+    "scripts/db-audit/ia131-audio-stt-openrouter.test.sh",
     "scripts/db-audit/inbox-contact-authorization.test.sh",
     "scripts/db-audit/interactive-buttons-list-behavior.test.sh",
     "scripts/db-audit/l11-departments-acl-escrita.test.sh",
-    "scripts/db-audit/login_gate_rpc.test.sh",
     "scripts/db-audit/mapa-f1-address-contract.test.sh",
     "scripts/db-audit/merge-brinde-state-execute-grant.test.sh",
-    "scripts/db-audit/message-attempts-log.test.sh",
+    "scripts/db-audit/merge-contacts-phone-secundario.test.sh",
     "scripts/db-audit/message-delivery-phase1-behavior.test.sh",
-    "scripts/db-audit/message-reactions-autoria.test.sh",
+    "scripts/db-audit/message-reactions-author-model.test.sh",
     "scripts/db-audit/message-reactions-visibilidade-fila.test.sh",
     "scripts/db-audit/messages-group-sender.test.sh",
+    "scripts/db-audit/multiplix-completion-item-queue.test.sh",
     "scripts/db-audit/multiplix-delivery-leases.test.sh",
     "scripts/db-audit/multiplix-drain-enum-cast.test.sh",
     "scripts/db-audit/multiplix-resolve-escopo.test.sh",
@@ -522,16 +531,16 @@
     "scripts/db-audit/network-policy-rpc.test.sh",
     "scripts/db-audit/notification-delivery-atomicity.test.sh",
     "scripts/db-audit/notify-due-tasks-authorization.test.sh",
-    "scripts/db-audit/pg-cron-escalonamento.test.sh",
     "scripts/db-audit/profiles-can-download-authorization.test.sh",
+    "scripts/db-audit/profiles-is-active-authorization.test.sh",
     "scripts/db-audit/profiles-role-escalation-guard.test.sh",
     "scripts/db-audit/psql-environment.integration.mjs",
     "scripts/db-audit/public-api-disable.test.sh",
     "scripts/db-audit/queues-distribution-overflow.test.sh",
     "scripts/db-audit/recriar-banco-local.test.sh",
     "scripts/db-audit/recuperacao-anonima-pedido-reset.test.sh",
+    "scripts/db-audit/reminders-migracao-identidade.test.sh",
     "scripts/db-audit/replay-classify.test.sh",
-    "scripts/db-audit/replay-local-harness.test.sh",
     "scripts/db-audit/replay-local.sh",
     "scripts/db-audit/request-department-access.test.sh",
     "scripts/db-audit/reset-gatilho-coluna-removida.test.sh",
@@ -548,10 +557,16 @@
     "scripts/db-audit/secd-caller-check.test.sh",
     "scripts/db-audit/secdef-guard-check.test.sh",
     "scripts/db-audit/send-messages-permission-authorization.test.sh",
+    "scripts/db-audit/sincronizar-promessas-atendente.test.sh",
+    "scripts/db-audit/sl062-department-whatsapp-vault.test.sh",
+    "scripts/db-audit/sla-alert-events-servidor.test.sh",
+    "scripts/db-audit/sla-mon-servidor.test.sh",
+    "scripts/db-audit/slaesc-aviso-escalonar.test.sh",
     "scripts/db-audit/storage-limits-stickers-audio-memes.test.sh",
     "scripts/db-audit/storage-limits-whatsapp-audio-multiplix.test.sh",
     "scripts/db-audit/supabase-snapshot-stats.test.sh",
     "scripts/db-audit/supabase-usage-guard.mjs",
+    "scripts/db-audit/talk-me-client-privileges.test.sh",
     "scripts/db-audit/talk-me-queue-contract.test.sh",
     "scripts/db-audit/talkx-ab-weights.test.sh",
     "scripts/db-audit/talkx-ab.test.sh",
@@ -563,20 +578,19 @@
     "scripts/db-audit/talkx-blacklist-policy-forward-only.test.sh",
     "scripts/db-audit/talkx-blacklist-realtime.test.sh",
     "scripts/db-audit/talkx-campaign-launch-checks.test.sh",
-    "scripts/db-audit/talkx-campaign-logs-cursor.test.sh",
     "scripts/db-audit/talkx-campaign-recipients-page.test.sh",
     "scripts/db-audit/talkx-campaign-recurrence.test.sh",
-    "scripts/db-audit/talkx-campaign-segments.test.sh",
+    "scripts/db-audit/talkx-campaign-segments-rpc.test.sh",
     "scripts/db-audit/talkx-campaign-state-transitions.test.sh",
     "scripts/db-audit/talkx-campaign-transitions.test.sh",
+    "scripts/db-audit/talkx-campaign-window-open.test.sh",
     "scripts/db-audit/talkx-campaign-worker-lease.test.sh",
-    "scripts/db-audit/talkx-contact-attributes.test.sh",
     "scripts/db-audit/talkx-conversion-defaults.test.sh",
     "scripts/db-audit/talkx-counters-integrity.test.sh",
+    "scripts/db-audit/talkx-current-template-version.test.sh",
     "scripts/db-audit/talkx-delivery-leases.test.sh",
     "scripts/db-audit/talkx-draft-recipients.test.sh",
     "scripts/db-audit/talkx-draft-save.test.sh",
-    "scripts/db-audit/talkx-e27-replay-divergence.test.sh",
     "scripts/db-audit/talkx-engine-cron-runs-role-gate.test.sh",
     "scripts/db-audit/talkx-engine-health.test.sh",
     "scripts/db-audit/talkx-engine-provider.test.sh",
@@ -593,12 +607,12 @@
     "scripts/db-audit/talkx-links-conversions.test.sh",
     "scripts/db-audit/talkx-message-snapshot.test.sh",
     "scripts/db-audit/talkx-metrics-view-invoker.test.sh",
+    "scripts/db-audit/talkx-monitor-panel.test.sh",
     "scripts/db-audit/talkx-n102-window-acl.test.sh",
     "scripts/db-audit/talkx-n102a-ddl.test.sh",
     "scripts/db-audit/talkx-n102b-cast.test.sh",
     "scripts/db-audit/talkx-n102c-window.test.sh",
-    "scripts/db-audit/talkx-optout.test.sh",
-    "scripts/db-audit/talkx-purge-nao-falsa-falha.test.sh",
+    "scripts/db-audit/talkx-overview-stats.test.sh",
     "scripts/db-audit/talkx-receipts-replies.test.sh",
     "scripts/db-audit/talkx-regressoes-chain.test.sh",
     "scripts/db-audit/talkx-retry-resolve.test.sh",
@@ -606,6 +620,7 @@
     "scripts/db-audit/talkx-save-template-variants.test.sh",
     "scripts/db-audit/talkx-segment-fields.test.sh",
     "scripts/db-audit/talkx-segment-health.test.sh",
+    "scripts/db-audit/talkx-segment-library-stats.test.sh",
     "scripts/db-audit/talkx-segment-progress.test.sh",
     "scripts/db-audit/talkx-send-budget.test.sh",
     "scripts/db-audit/talkx-send-interval-teto-24h.test.sh",
@@ -630,8 +645,7 @@
     "scripts/db-audit/talkx-v17-read-at.test.sh",
     "scripts/db-audit/talkx-v19-retry-recipient.test.sh",
     "scripts/db-audit/talkx-v21-launch-flags.test.sh",
-    "scripts/db-audit/talkx-v23-draft-step.test.sh",
-    "scripts/db-audit/talkx-v26-template-version.test.sh",
+    "scripts/db-audit/talkx-v25-owner.test.sh",
     "scripts/db-audit/tasks-rearm-on-remind-change.test.sh",
     "scripts/db-audit/tc002-direct-conversation-race.test.sh",
     "scripts/db-audit/team-chat-department-transfer-guards.test.sh",
@@ -652,7 +666,11 @@
     "scripts/db-audit/wa-label-connection-scope.test.sh",
     "scripts/db-audit/wa-tag-and-status-authorization.test.sh",
     "scripts/db-audit/whatsapp-default-connection-atomicity.test.sh",
-    "scripts/db-audit/whatsapp-media-select-scope.test.sh"
+    "scripts/db-audit/whatsapp-media-policies-sem-curinga.test.sh",
+    "scripts/db-audit/whatsapp-media-select-scope.test.sh",
+    "scripts/db-audit/x073-overview-lidas-receita.test.sh",
+    "scripts/db-audit/x074-heatmap-hora-resposta.test.sh",
+    "scripts/db-audit/x100-motor-whitelist.test.sh"
    ],
    "npm_scripts": [],
    "secrets": [],
@@ -1250,7 +1268,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Zapp Web V2",
-   "linhas": 108
+   "linhas": 121
   },
   {
    "arquivo": "AUDIT-A-PROCESSAR-261031.md",
@@ -1275,12 +1293,12 @@
   {
    "arquivo": "ESTADO.md",
    "titulo": "ESTADO.md — o que está ligado e quem chama",
-   "linhas": 155
+   "linhas": 159
   },
   {
    "arquivo": "FEATURE_REGISTRY.md",
    "titulo": "FEATURE_REGISTRY.md — registro das views do V2",
-   "linhas": 109
+   "linhas": 110
   },
   {
    "arquivo": "HANDOFF_NEXT_SESSION.md",
@@ -1323,9 +1341,14 @@
    "linhas": 210
   },
   {
+   "arquivo": "UX-NAVEGACAO-AUDITORIA-261206.md",
+   "titulo": "Auditoria de UX de Navegação — Zapp Web V2",
+   "linhas": 6992
+  },
+  {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Zapp_Web_V2",
-   "linhas": 713
+   "linhas": 715
   },
   {
    "arquivo": "docs/BACKUP-RECOVERY-STRATEGY.md",
@@ -1345,7 +1368,7 @@
   {
    "arquivo": "docs/CONEXOES_WHATSAPP_RUNBOOK.md",
    "titulo": "Runbook — Conexões de WhatsApp (V2)",
-   "linhas": 235
+   "linhas": 243
   },
   {
    "arquivo": "docs/CRM360_TECHNICAL_DOCS.md",
@@ -1355,7 +1378,7 @@
   {
    "arquivo": "docs/DB-INVENTORY.md",
    "titulo": "Inventário de objetos do banco — `public`",
-   "linhas": 299
+   "linhas": 357
   },
   {
    "arquivo": "docs/DB-SECURITY.md",
@@ -1365,7 +1388,7 @@
   {
    "arquivo": "docs/DEPLOYMENT.md",
    "titulo": "🚀 Guia de Deploy - ZAPP-WEB",
-   "linhas": 349
+   "linhas": 369
   },
   {
    "arquivo": "docs/DISTRIBUTION-FALLBACKS.md",
@@ -1405,7 +1428,7 @@
   {
    "arquivo": "docs/LGPD-RETENTION-POLICY.md",
    "titulo": "🛡️ ZAPP-WEB — Política de Retenção de Dados (LGPD)",
-   "linhas": 398
+   "linhas": 433
   },
   {
    "arquivo": "docs/MIGRATIONS.md",
@@ -1435,7 +1458,7 @@
   {
    "arquivo": "docs/PRONTO_PRODUCAO.md",
    "titulo": "Pronto para produção — fluxos críticos do Zapp Web V2",
-   "linhas": 73
+   "linhas": 175
   },
   {
    "arquivo": "docs/README.md",
@@ -1496,7 +1519,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/pendencias",
-   "arquivos_md": 1093
+   "arquivos_md": 1107
   },
   {
    "pasta": "docs/_arquivo",
@@ -1508,7 +1531,7 @@
   },
   {
    "pasta": "docs/audits",
-   "arquivos_md": 184
+   "arquivos_md": 201
   },
   {
    "pasta": "docs/reconciliation",
@@ -1516,7 +1539,7 @@
   },
   {
    "pasta": "docs/design",
-   "arquivos_md": 64
+   "arquivos_md": 65
   },
   {
    "pasta": "docs/plans",
@@ -1540,7 +1563,7 @@
   },
   {
    "pasta": "docs/runbooks",
-   "arquivos_md": 14
+   "arquivos_md": 15
   },
   {
    "pasta": "docs/multiplix",
@@ -1568,10 +1591,18 @@
   },
   {
    "pasta": "docs/agentes",
+   "arquivos_md": 7
+  },
+  {
+   "pasta": "docs/integracoes",
    "arquivos_md": 6
   },
   {
    "pasta": "docs/migration",
+   "arquivos_md": 6
+  },
+  {
+   "pasta": "docs/qa",
    "arquivos_md": 6
   },
   {
@@ -1591,20 +1622,20 @@
    "arquivos_md": 2
   },
   {
+   "pasta": "docs/crm-integration",
+   "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/dashboard",
+   "arquivos_md": 2
+  },
+  {
    "pasta": "docs/security",
    "arquivos_md": 2
   },
   {
    "pasta": "docs/team-chat",
    "arquivos_md": 2
-  },
-  {
-   "pasta": "docs/crm-integration",
-   "arquivos_md": 1
-  },
-  {
-   "pasta": "docs/dashboard",
-   "arquivos_md": 1
   },
   {
    "pasta": "docs/design-system",
@@ -1616,10 +1647,6 @@
   },
   {
    "pasta": "docs/hermes",
-   "arquivos_md": 1
-  },
-  {
-   "pasta": "docs/integracoes",
    "arquivos_md": 1
   },
   {
@@ -1668,10 +1695,12 @@
    "VITE_A11Y_AUDIT_CONTINUO",
    "VITE_APP_VERSION",
    "VITE_CRM_INTEGRATION_ENABLED",
+   "VITE_RADAR_MOCK",
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
    "ZAPP_CSS_UNDER_TEST"
   ],
   "usadas_nas_edges": [
+   "BITRIX_INTEGRACAO_DESATIVADA",
    "BITRIX_WEBHOOK_URL",
    "CHATBOT_L1_WEBHOOK_SECRET",
    "CRON_SECRET",
@@ -1686,6 +1715,7 @@
    "EVOLUTION_VPS_SUPABASE_URL",
    "EVOLUTION_WEBHOOK_ENFORCE",
    "EVOLUTION_WEBHOOK_SECRET",
+   "EXTERNAL_SEND_SECRET",
    "GMAIL_CAS_JWT",
    "GMAIL_CAS_POSTGREST_URL",
    "GMAIL_OIDC_AUDIENCE",
@@ -1702,6 +1732,12 @@
    "PREVIEW_EGRESS_SHARED_SECRET",
    "PROMOGIFTS_SUPABASE_SERVICE_ROLE_KEY",
    "PROMOGIFTS_SUPABASE_URL",
+   "PROMO_EVENTOS_ASSINATURA",
+   "PROMO_EVENTOS_CONTRATO",
+   "PROMO_EVENTOS_CRON_SECRET",
+   "PROMO_EVENTOS_ENVELOPE",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
+   "PROMO_TAREFAS_WEBHOOK_SECRETS",
    "PROVIDER_UNDER_TEST",
    "RESEND_API_KEY",
    "SIP_PASSWORD",
@@ -1720,7 +1756,8 @@
    "WEBHOOK_SECRET",
    "WHATSAPP_APP_SECRET",
    "WHATSAPP_VERIFY_TOKEN",
-   "ZAPP_BUILD_ID"
+   "ZAPP_BUILD_ID",
+   "ZAPP_INTEGRATION_API_KEY"
   ],
   "usadas_no_python": [
    "AI_CONTEXT_INDEX",
@@ -1755,6 +1792,7 @@
    "TZ",
    "VITE_A11Y_AUDIT_CONTINUO",
    "VITE_APP_VERSION",
+   "VITE_RADAR_MOCK",
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
    "ZAPP_CSS_UNDER_TEST"
   ],
@@ -1789,7 +1827,7 @@
     "arquivo": "infrastructure/preview-egress-proxy/Dockerfile",
     "base": [
      "gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab",
-     "golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280"
+     "golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1"
     ],
     "portas": [
      "8080"
@@ -1819,7 +1857,7 @@
    {
     "pacote": "@elevenlabs/react",
     "servico": "ElevenLabs",
-    "versao": "^1.23.1"
+    "versao": "^1.24.0"
    },
    {
     "pacote": "i18next",
@@ -1834,7 +1872,7 @@
    {
     "pacote": "@tanstack/react-query",
     "servico": "react-query",
-    "versao": "^5.108.1"
+    "versao": "^5.108.4"
    },
    {
     "pacote": "@supabase/supabase-js",
@@ -1850,27 +1888,27 @@
   "hosts_externos": [
    {
     "host": "edge.invalid",
-    "arquivos": 37
+    "arquivos": 38
    },
    {
     "host": "stub.supabase.co",
-    "arquivos": 37
+    "arquivos": 38
    },
    {
     "host": "cdn.test",
-    "arquivos": 25
+    "arquivos": 26
+   },
+   {
+    "host": "zapp-web-v2.vercel.app",
+    "arquivos": 26
    },
    {
     "host": "proj.supabase.co",
     "arquivos": 25
    },
    {
-    "host": "zapp-web-v2.vercel.app",
-    "arquivos": 24
-   },
-   {
     "host": "edge.test",
-    "arquivos": 21
+    "arquivos": 24
    },
    {
     "host": "example.invalid",
@@ -1881,16 +1919,24 @@
     "arquivos": 18
    },
    {
+    "host": "exemplo.test",
+    "arquivos": 16
+   },
+   {
+    "host": "projeto.supabase.co",
+    "arquivos": 16
+   },
+   {
+    "host": "api.openai.com",
+    "arquivos": 14
+   },
+   {
     "host": "example.supabase.co",
     "arquivos": 14
    },
    {
-    "host": "exemplo.test",
-    "arquivos": 14
-   },
-   {
-    "host": "projeto.supabase.co",
-    "arquivos": 14
+    "host": "local.test",
+    "arquivos": 13
    },
    {
     "host": "supabase-test.example",
@@ -1898,10 +1944,6 @@
    },
    {
     "host": "api.elevenlabs.io",
-    "arquivos": 12
-   },
-   {
-    "host": "exemplo.com",
     "arquivos": 12
    },
    {
@@ -1913,7 +1955,7 @@
     "arquivos": 11
    },
    {
-    "host": "local.test",
+    "host": "exemplo.com",
     "arquivos": 11
    },
    {
@@ -1929,6 +1971,22 @@
     "arquivos": 9
    },
    {
+    "host": "projeto-teste.supabase.co",
+    "arquivos": 9
+   },
+   {
+    "host": "zapp.example",
+    "arquivos": 9
+   },
+   {
+    "host": "cdn.exemplo",
+    "arquivos": 8
+   },
+   {
+    "host": "cdn.exemplo.com",
+    "arquivos": 8
+   },
+   {
     "host": "evil.example",
     "arquivos": 8
    },
@@ -1937,20 +1995,12 @@
     "arquivos": 8
    },
    {
-    "host": "zapp.example",
+    "host": "mmg.whatsapp.net",
     "arquivos": 8
    },
    {
     "host": "zappweb.app.br",
     "arquivos": 8
-   },
-   {
-    "host": "cdn.exemplo",
-    "arquivos": 7
-   },
-   {
-    "host": "mmg.whatsapp.net",
-    "arquivos": 7
    },
    {
     "host": "pps.whatsapp.net",
@@ -1961,7 +2011,11 @@
     "arquivos": 7
    },
    {
-    "host": "projeto-teste.supabase.co",
+    "host": "projeto.teste.supabase.co",
+    "arquivos": 7
+   },
+   {
+    "host": "test.supabase.co",
     "arquivos": 7
    },
    {
@@ -1969,19 +2023,7 @@
     "arquivos": 7
    },
    {
-    "host": "cdn.exemplo.com",
-    "arquivos": 6
-   },
-   {
     "host": "fixture.invalid",
-    "arquivos": 6
-   },
-   {
-    "host": "fonts.googleapis.com",
-    "arquivos": 6
-   },
-   {
-    "host": "projeto.teste.supabase.co",
     "arquivos": 6
    },
    {
@@ -1989,15 +2031,23 @@
     "arquivos": 6
    },
    {
-    "host": "test.supabase.co",
-    "arquivos": 6
-   },
-   {
     "host": "wa.me",
     "arquivos": 6
    },
    {
+    "host": "x.com",
+    "arquivos": 6
+   },
+   {
     "host": "db.invalid",
+    "arquivos": 5
+   },
+   {
+    "host": "exemplo.invalid",
+    "arquivos": 5
+   },
+   {
+    "host": "fonts.googleapis.com",
     "arquivos": 5
    },
    {
@@ -2017,10 +2067,6 @@
     "arquivos": 5
    },
    {
-    "host": "x.com",
-    "arquivos": 5
-   },
-   {
     "host": "api.mapbox.com",
     "arquivos": 4
    },
@@ -2033,7 +2079,7 @@
     "arquivos": 4
    },
    {
-    "host": "exemplo.invalid",
+    "host": "exemplo.supabase.co",
     "arquivos": 4
    },
    {
@@ -2061,11 +2107,19 @@
     "arquivos": 4
    },
    {
+    "host": "test.com",
+    "arquivos": 4
+   },
+   {
     "host": "www.zappweb.app.br",
     "arquivos": 4
    },
    {
-    "host": "api.base.test",
+    "host": "api.deepseek.com",
+    "arquivos": 3
+   },
+   {
+    "host": "api.groq.com",
     "arquivos": 3
    },
    {
@@ -2081,23 +2135,15 @@
     "arquivos": 3
    },
    {
-    "host": "evolution.exemplo.com",
-    "arquivos": 3
-   },
-   {
-    "host": "exemplo.supabase.co",
-    "arquivos": 3
-   },
-   {
     "host": "go.exemplo.com",
     "arquivos": 3
    },
    {
-    "host": "img.youtube.com",
+    "host": "hello-v3.vercel.app",
     "arquivos": 3
    },
    {
-    "host": "local.supabase.test",
+    "host": "img.youtube.com",
     "arquivos": 3
    },
    {
@@ -2137,11 +2183,15 @@
     "arquivos": 3
    },
    {
-    "host": "test.com",
+    "host": "www.google.com",
     "arquivos": 3
    },
    {
-    "host": "www.google.com",
+    "host": "www.youtube.com",
+    "arquivos": 3
+   },
+   {
+    "host": "x.test",
     "arquivos": 3
    },
    {
@@ -2149,7 +2199,7 @@
     "arquivos": 2
    },
    {
-    "host": "api.deepseek.test",
+    "host": "ai.gateway.lovable.dev",
     "arquivos": 2
    },
    {
@@ -2157,7 +2207,7 @@
     "arquivos": 2
    },
    {
-    "host": "api.openai.com",
+    "host": "api.openai.com.evil.com",
     "arquivos": 2
    },
    {
@@ -2189,6 +2239,18 @@
     "arquivos": 2
    },
    {
+    "host": "evo.test",
+    "arquivos": 2
+   },
+   {
+    "host": "evolution.exemplo.com",
+    "arquivos": 2
+   },
+   {
+    "host": "evolution.stub.test",
+    "arquivos": 2
+   },
+   {
     "host": "exemplo.invalido",
     "arquivos": 2
    },
@@ -2217,6 +2279,10 @@
     "arquivos": 2
    },
    {
+    "host": "local.supabase.test",
+    "arquivos": 2
+   },
+   {
     "host": "loja.com",
     "arquivos": 2
    },
@@ -2230,10 +2296,6 @@
    },
    {
     "host": "projeto-interno.supabase.co",
-    "arquivos": 2
-   },
-   {
-    "host": "provedor-ia.test",
     "arquivos": 2
    },
    {
@@ -2273,15 +2335,7 @@
     "arquivos": 2
    },
    {
-    "host": "www.youtube.com",
-    "arquivos": 2
-   },
-   {
     "host": "x.invalid",
-    "arquivos": 2
-   },
-   {
-    "host": "x.test",
     "arquivos": 2
    },
    {
@@ -2301,11 +2355,7 @@
     "arquivos": 1
    },
    {
-    "host": "ai.gateway.lovable.dev",
-    "arquivos": 1
-   },
-   {
-    "host": "api.deepseek.com",
+    "host": "a.local",
     "arquivos": 1
    },
    {
@@ -2389,6 +2439,10 @@
     "arquivos": 1
    },
    {
+    "host": "bitrix.stub",
+    "arquivos": 1
+   },
+   {
     "host": "blog.exemplo.com",
     "arquivos": 1
    },
@@ -2425,6 +2479,10 @@
     "arquivos": 1
    },
    {
+    "host": "champions.local",
+    "arquivos": 1
+   },
+   {
     "host": "cid.mmg.whatsapp.net",
     "arquivos": 1
    },
@@ -2457,15 +2515,7 @@
     "arquivos": 1
    },
    {
-    "host": "evo.test",
-    "arquivos": 1
-   },
-   {
     "host": "evolution.example",
-    "arquivos": 1
-   },
-   {
-    "host": "evolution.stub.test",
     "arquivos": 1
    },
    {
@@ -2481,10 +2531,6 @@
     "arquivos": 1
    },
    {
-    "host": "fonts.gstatic.com",
-    "arquivos": 1
-   },
-   {
     "host": "foreign.invalid",
     "arquivos": 1
    },
@@ -2494,6 +2540,10 @@
    },
    {
     "host": "fresh.test",
+    "arquivos": 1
+   },
+   {
+    "host": "g.local",
     "arquivos": 1
    },
    {
@@ -2518,6 +2568,10 @@
    },
    {
     "host": "host.example",
+    "arquivos": 1
+   },
+   {
+    "host": "ia.internal",
     "arquivos": 1
    },
    {
@@ -2609,6 +2663,10 @@
     "arquivos": 1
    },
    {
+    "host": "outro-host.test",
+    "arquivos": 1
+   },
+   {
     "host": "outro.com",
     "arquivos": 1
    },
@@ -2630,14 +2688,6 @@
    },
    {
     "host": "pgxfvjmuubtbowutlide.supabase.co.evil.invalid",
-    "arquivos": 1
-   },
-   {
-    "host": "portal-b.bitrix.test",
-    "arquivos": 1
-   },
-   {
-    "host": "portal.bitrix.test",
     "arquivos": 1
    },
    {
@@ -2674,22 +2724,6 @@
    },
    {
     "host": "projeto-teste.local",
-    "arquivos": 1
-   },
-   {
-    "host": "provedor-falso.test",
-    "arquivos": 1
-   },
-   {
-    "host": "provedor-teste.invalid",
-    "arquivos": 1
-   },
-   {
-    "host": "provedor-visao.test",
-    "arquivos": 1
-   },
-   {
-    "host": "provedor-visao.teste",
     "arquivos": 1
    },
    {
@@ -2730,10 +2764,6 @@
    },
    {
     "host": "secret.example",
-    "arquivos": 1
-   },
-   {
-    "host": "seudominio.bitrix24.com.br",
     "arquivos": 1
    },
    {
@@ -2817,7 +2847,15 @@
     "arquivos": 1
    },
    {
+    "host": "webhook.cliente.example",
+    "arquivos": 1
+   },
+   {
     "host": "webhook.test",
+    "arquivos": 1
+   },
+   {
+    "host": "webhook.teste",
     "arquivos": 1
    },
    {
@@ -2857,11 +2895,19 @@
     "arquivos": 1
    },
    {
+    "host": "x.api.openai.com",
+    "arquivos": 1
+   },
+   {
     "host": "x.co",
     "arquivos": 1
    },
    {
     "host": "x.functions.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "x.internal",
     "arquivos": 1
    },
    {
@@ -2881,15 +2927,19 @@
     "arquivos": 1
    },
    {
+    "host": "zapp.local",
+    "arquivos": 1
+   },
+   {
     "host": "zappwebv2-123-outra.vercel.app",
     "arquivos": 1
    },
    {
-    "host": "zappwebv2-feature-123-juca1.vercel.app",
+    "host": "zappwebv2-feature-123-promo-brindes-2027.vercel.app",
     "arquivos": 1
    },
    {
-    "host": "zappwebv2-feature-juca1.vercel.app",
+    "host": "zappwebv2-feature-promo-brindes-2027.vercel.app",
     "arquivos": 1
    }
   ],
@@ -2908,6 +2958,7 @@
    "EVOLUTION_VPS_SUPABASE_URL",
    "EVOLUTION_WEBHOOK_ENFORCE",
    "EVOLUTION_WEBHOOK_SECRET",
+   "EXTERNAL_SEND_SECRET",
    "GMAIL_CAS_JWT",
    "GMAIL_CAS_POSTGREST_URL",
    "GMAIL_OIDC_AUDIENCE",
@@ -2921,6 +2972,9 @@
    "MULTIPLIX_SCOPE_HMAC_SECRET",
    "OPENAI_API_KEY",
    "PREVIEW_EGRESS_SHARED_SECRET",
+   "PROMO_EVENTOS_CRON_SECRET",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
+   "PROMO_TAREFAS_WEBHOOK_SECRETS",
    "RESEND_API_KEY",
    "TALKX_CONVERT_SECRET",
    "VITE_ENABLE_GMAIL_INTEGRATION",
@@ -2928,24 +2982,31 @@
    "VITE_SENTRY_ENVIRONMENT",
    "WEBHOOK_SECRET",
    "WHATSAPP_APP_SECRET",
-   "WHATSAPP_VERIFY_TOKEN"
+   "WHATSAPP_VERIFY_TOKEN",
+   "ZAPP_INTEGRATION_API_KEY"
   ],
   "webhooks_recebidos": [
    "ai-usage-outbox-drain",
    "auth-login",
    "batch-fetch-avatars",
+   "cliente-respondeu-despachar",
    "connection-health-check",
    "crm-integration",
    "csp-report",
    "elevenlabs-webhook",
+   "eventos-despachante",
+   "eventos-inbox",
    "evolution-webhook",
+   "external-send-message",
    "gmail-cron-sync",
    "gmail-webhook",
+   "integration-messages",
    "public-api",
    "searchbox-budget-alert",
    "send-scheduled-report",
    "sync-call-records",
    "talkx-link",
+   "tarefas-inbox",
    "whatsapp-webhook"
   ],
   "realtime": [
@@ -2969,54 +3030,53 @@
    "team-typing-${conversationId}",
    "termino-remoto-${callIdEmCurso}",
    "typing:${contact.id}",
-   "warroom-alerts-realtime",
-   "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
+   "warroom-alerts-realtime"
   ]
  },
  "permissoes": {
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 132
+    "ocorrencias": 179
    },
    {
     "papel": "status",
-    "ocorrencias": 119
+    "ocorrencias": 147
    },
    {
     "papel": "admin",
-    "ocorrencias": 71
+    "ocorrencias": 75
    },
    {
     "papel": "agent",
-    "ocorrencias": 63
+    "ocorrencias": 68
+   },
+   {
+    "papel": "user",
+    "ocorrencias": 41
    },
    {
     "papel": "supervisor",
     "ocorrencias": 39
    },
    {
-    "papel": "user",
-    "ocorrencias": 38
-   },
-   {
     "papel": "dialog",
-    "ocorrencias": 30
+    "ocorrencias": 33
    },
    {
     "papel": "group",
-    "ocorrencias": 21
+    "ocorrencias": 30
    },
    {
     "papel": "img",
-    "ocorrencias": 21
-   },
-   {
-    "papel": "region",
-    "ocorrencias": 21
+    "ocorrencias": 22
    },
    {
     "papel": "button",
+    "ocorrencias": 20
+   },
+   {
+    "papel": "region",
     "ocorrencias": 20
    },
    {
@@ -3025,6 +3085,10 @@
    },
    {
     "papel": "tab",
+    "ocorrencias": 17
+   },
+   {
+    "papel": "tablist",
     "ocorrencias": 16
    },
    {
@@ -3032,16 +3096,12 @@
     "ocorrencias": 15
    },
    {
-    "papel": "tablist",
-    "ocorrencias": 15
-   },
-   {
     "papel": "listbox",
-    "ocorrencias": 14
+    "ocorrencias": 13
    },
    {
     "papel": "radiogroup",
-    "ocorrencias": 14
+    "ocorrencias": 13
    },
    {
     "papel": "menuitem",
@@ -3064,15 +3124,15 @@
     "ocorrencias": 10
    },
    {
-    "papel": "combobox",
-    "ocorrencias": 9
+    "papel": "note",
+    "ocorrencias": 10
    },
    {
     "papel": "system",
-    "ocorrencias": 9
+    "ocorrencias": 10
    },
    {
-    "papel": "note",
+    "papel": "combobox",
     "ocorrencias": 8
    },
    {
@@ -3080,11 +3140,15 @@
     "ocorrencias": 7
    },
    {
+    "papel": "list",
+    "ocorrencias": 7
+   },
+   {
     "papel": "toolbar",
     "ocorrencias": 7
    },
    {
-    "papel": "list",
+    "papel": "fornecedor",
     "ocorrencias": 6
    },
    {
@@ -3092,15 +3156,15 @@
     "ocorrencias": 5
    },
    {
-    "papel": "menu",
-    "ocorrencias": 5
-   },
-   {
     "papel": "tabpanel",
     "ocorrencias": 5
    },
    {
-    "papel": "article",
+    "papel": "assistant",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "cliente",
     "ocorrencias": 4
    },
    {
@@ -3108,11 +3172,15 @@
     "ocorrencias": 4
    },
    {
-    "papel": "assistant",
-    "ocorrencias": 3
+    "papel": "menu",
+    "ocorrencias": 4
    },
    {
-    "papel": "cliente",
+    "papel": "vendor",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "article",
     "ocorrencias": 3
    },
    {
@@ -3164,7 +3232,7 @@
     "ocorrencias": 2
    },
    {
-    "papel": "fornecedor",
+    "papel": "fundo",
     "ocorrencias": 2
    },
    {
@@ -3176,11 +3244,19 @@
     "ocorrencias": 2
    },
    {
+    "papel": "owner",
+    "ocorrencias": 2
+   },
+   {
     "papel": "string",
     "ocorrencias": 2
    },
    {
     "papel": "switch",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "texto",
     "ocorrencias": 2
    },
    {
@@ -3204,7 +3280,7 @@
     "ocorrencias": 1
    },
    {
-    "papel": "checkbox",
+    "papel": "buyer",
     "ocorrencias": 1
    },
    {
@@ -3217,10 +3293,6 @@
    },
    {
     "papel": "edge",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "fundo",
     "ocorrencias": 1
    },
    {
@@ -3288,11 +3360,11 @@
     "ocorrencias": 1
    },
    {
-    "papel": "texto",
+    "papel": "timer",
     "ocorrencias": 1
    },
    {
-    "papel": "timer",
+    "papel": "transportadora",
     "ocorrencias": 1
    },
    {
@@ -3316,19 +3388,26 @@
   ],
   "rpcs_de_autorizacao": [
    "admin_set_role",
+   "admin_unlock_login",
    "can_delete_contacts",
    "consume_gmail_oauth_state",
    "count_searchbox_sessions_this_month",
    "effective_role",
    "has_role",
+   "instance_auth_event_series",
    "is_account_locked",
    "is_admin",
    "is_admin_or_supervisor",
    "is_contact_visible_to_user",
    "is_instance_paused",
    "is_within_business_hours",
+   "list_message_attempts_admin",
+   "log_unauthorized_inbox_scope",
    "revoke_auth_sessions",
+   "set_team_member_role",
    "talkx_recipient_is_suppressed",
+   "tarefas_admin_config_listar",
+   "tarefas_admin_config_salvar",
    "user_has_permission"
   ],
   "guards": [
@@ -3544,6 +3623,13 @@
     ]
    },
    {
+    "rotulo": "Operação",
+    "papeis": [
+     "admin",
+     "supervisor"
+    ]
+   },
+   {
     "rotulo": "Performance",
     "papeis": [
      "admin"
@@ -3645,6 +3731,10 @@
   "total": 16,
   "flags": [
    {
+    "flag": "FEATURE_FLAGS_QUERY_KEY",
+    "arquivos": 2
+   },
+   {
     "flag": "ENABLE_ANALYTICS",
     "arquivos": 1
    },
@@ -3670,10 +3760,6 @@
    },
    {
     "flag": "FEATURE_CTA",
-    "arquivos": 1
-   },
-   {
-    "flag": "FEATURE_FLAGS_QUERY_KEY",
     "arquivos": 1
    },
    {
@@ -3723,20 +3809,12 @@
   "entrada": "src/main.tsx",
   "providers": [
    "AIProvider",
-   "AccessibleToastProvider",
    "AppErrorBoundary",
-   "AuthProvider",
    "BrowserRouter",
-   "CallSessionContext.Provider",
-   "CallSessionProvider",
    "EasterEggsProvider",
    "ErrorBoundary",
    "GlobalKeyboardProvider",
-   "HighContrastProvider",
-   "QuarantineMonitorProvider",
-   "QueryClientProvider",
-   "RealtimeSentimentAlertProvider",
-   "TooltipProvider"
+   "RealtimeSentimentAlertProvider"
   ]
  },
  "i18n": {

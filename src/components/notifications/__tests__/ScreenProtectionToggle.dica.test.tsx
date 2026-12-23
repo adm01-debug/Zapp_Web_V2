@@ -5,8 +5,9 @@
  * "Nome: estado — ação". Aqui se prova, no componente REAL:
  * 1. ligado: "Proteção de tela: ligada — clique para desligar";
  * 2. desligado (localStorage false): "Proteção de tela: desligada — clique para ligar";
- * 3. a dica sai à DIREITA;
- * 4. o clique continua alternando o localStorage — a dica não troca o comportamento.
+ * 3. ligado: a legenda do ponto azul sai junto ("ponto = ligado"), como no sino;
+ * 4. a dica sai à DIREITA;
+ * 5. o clique continua alternando o localStorage — a dica não troca o comportamento.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
@@ -63,6 +64,14 @@ describe('Z03 — dica do cadeado no padrão "Nome: estado — ação"', () => {
     fireEvent.pointerMove(acharBotao(), { pointerType: 'mouse' });
 
     expect(await screen.findByRole('tooltip')).toHaveTextContent(DESLIGADO);
+  });
+
+  it('ligado: a dica explica o ponto azul, igual ao sino', async () => {
+    montar();
+
+    fireEvent.pointerMove(acharBotao(), { pointerType: 'mouse' });
+
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('ponto = ligado');
   });
 
   it('a dica sai à direita do botão', async () => {

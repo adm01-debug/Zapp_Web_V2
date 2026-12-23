@@ -102,7 +102,11 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.agent_visibility_grants | agent_visibility_grants_agent_id_fkey | agent_id | CASCADE |
 | public.agent_visibility_grants | agent_visibility_grants_can_see_agent_id_fkey | can_see_agent_id | CASCADE |
 | public.agent_visibility_grants | agent_visibility_grants_granted_by_fkey | granted_by | SET NULL |
+| public.ai_alert_thresholds | ai_alert_thresholds_updated_by_fkey | updated_by | SET NULL |
+| public.ai_capability_blocks | ai_capability_blocks_bloqueado_por_fkey | bloqueado_por | SET NULL |
+| public.ai_capability_blocks | ai_capability_blocks_liberado_por_fkey | liberado_por | SET NULL |
 | public.ai_providers | ai_providers_created_by_fkey | created_by | NO ACTION |
+| public.ai_usage_incidents | ai_usage_incidents_reconhecido_por_fkey | reconhecido_por | SET NULL |
 | public.ai_usage_logs | ai_usage_logs_profile_id_fkey | profile_id | SET NULL |
 | public.auto_close_config | auto_close_config_updated_by_fkey | updated_by | SET NULL |
 | public.automations | automations_created_by_fkey | created_by | SET NULL |
@@ -114,6 +118,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.chatbot_flows | chatbot_flows_created_by_fkey | created_by | NO ACTION |
 | public.client_wallet_rules | client_wallet_rules_agent_id_fkey | agent_id | CASCADE |
 | public.contact_notes | contact_notes_author_id_fkey | author_id | CASCADE |
+| public.contact_notes | contact_notes_promise_owner_id_fkey | promise_owner_id | SET NULL |
 | public.contacts | contacts_assigned_to_fkey | assigned_to | SET NULL |
 | public.conversation_analyses | conversation_analyses_analyzed_by_fkey | analyzed_by | NO ACTION |
 | public.conversation_closures | conversation_closures_closed_by_fkey | closed_by | SET NULL |
@@ -121,6 +126,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.conversation_events | conversation_events_performed_by_fkey | performed_by | NO ACTION |
 | public.conversation_events | conversation_events_to_agent_id_fkey | to_agent_id | NO ACTION |
 | public.conversation_memory | conversation_memory_updated_by_fkey | updated_by | SET NULL |
+| public.conversation_ownership | conversation_ownership_owner_user_id_fkey | owner_user_id | SET NULL |
 | public.conversation_snoozes | conversation_snoozes_snoozed_by_fkey | snoozed_by | CASCADE |
 | public.conversation_tasks | conversation_tasks_assigned_to_fkey | assigned_to | SET NULL |
 | public.conversation_tasks | conversation_tasks_created_by_fkey | created_by | SET NULL |
@@ -133,6 +139,8 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.department_invitations | department_invitations_used_by_fkey | used_by | SET NULL |
 | public.department_invites | department_invites_created_by_fkey | created_by | SET NULL |
 | public.followup_sequences | followup_sequences_created_by_fkey | created_by | NO ACTION |
+| public.goals_configuration_history | goals_configuration_history_changed_by_fkey | changed_by | SET NULL |
+| public.goals_configuration_history | goals_configuration_history_profile_id_fkey | profile_id | CASCADE |
 | public.goals_configurations | goals_configurations_profile_id_fkey | profile_id | CASCADE |
 | public.instance_pauses | instance_pauses_investigated_by_fkey | investigated_by | SET NULL |
 | public.instance_pauses | instance_pauses_paused_by_fkey | paused_by | SET NULL |
@@ -144,6 +152,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.performance_snapshots | performance_snapshots_profile_id_fkey | profile_id | CASCADE |
 | public.pinned_conversations | pinned_conversations_pinned_by_fkey | pinned_by | CASCADE |
 | public.playbooks | playbooks_created_by_fkey | created_by | SET NULL |
+| public.queue_alert_dismissals | queue_alert_dismissals_profile_id_fkey | profile_id | CASCADE |
 | public.queue_members | queue_members_profile_id_fkey | profile_id | CASCADE |
 | public.reminders | reminders_profile_id_fkey | profile_id | CASCADE |
 | public.sales_deals | sales_deals_assigned_to_fkey | assigned_to | SET NULL |
@@ -152,6 +161,8 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.sicoob_contact_mapping | sicoob_contact_mapping_zappweb_agent_id_fkey | zappweb_agent_id | NO ACTION |
 | public.sla_alert_events | sla_alert_events_resolved_by_fkey | resolved_by | SET NULL |
 | public.sla_rules | sla_rules_agent_id_fkey | agent_id | CASCADE |
+| public.sla_violations | sla_violations_assigned_to_fkey | assigned_to | SET NULL |
+| public.sla_violations | sla_violations_resolved_by_fkey | resolved_by | SET NULL |
 | public.stickers | stickers_owner_id_fkey | owner_id | CASCADE |
 | public.talkx_blacklist | talkx_blacklist_blocked_by_fkey | blocked_by | SET NULL |
 | public.talkx_blacklist | talkx_blacklist_removed_by_fkey | removed_by | SET NULL |
@@ -171,11 +182,13 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.talkx_segments | talkx_segments_created_by_fkey | created_by | SET NULL |
 | public.talkx_segments | talkx_segments_published_by_fkey | published_by | SET NULL |
 | public.talkx_template_versions | talkx_template_versions_saved_by_fkey | saved_by | SET NULL |
+| public.talkx_templates | talkx_templates_approved_by_fkey | approved_by | SET NULL |
 | public.talkx_templates | talkx_templates_created_by_fkey | created_by | SET NULL |
 | public.team_conversation_members | team_conversation_members_profile_id_fkey | profile_id | CASCADE |
 | public.team_conversations | team_conversations_created_by_fkey | created_by | NO ACTION |
 | public.team_conversations | team_conversations_direct_member_a_fkey | direct_member_a | SET NULL |
 | public.team_conversations | team_conversations_direct_member_b_fkey | direct_member_b | SET NULL |
+| public.team_message_mentions | team_message_mentions_mentioned_profile_id_fkey | mentioned_profile_id | CASCADE |
 | public.team_message_reactions | team_message_reactions_profile_id_fkey | profile_id | CASCADE |
 | public.team_message_receipts | team_message_receipts_profile_id_fkey | profile_id | CASCADE |
 | public.team_messages | team_messages_sender_id_fkey | sender_id | NO ACTION |
@@ -269,6 +282,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | on_profile_created_seed_goals | AFTER | INSERT | ROW | enabled | public.seed_default_goals_for_profile |
 | prevent_can_download_escalation | BEFORE | UPDATE | ROW | enabled | public.prevent_can_download_escalation |
 | prevent_privilege_escalation | BEFORE | UPDATE | ROW | enabled | public.prevent_profile_privilege_escalation |
+| talkx_seller_name_on_profile_upd | AFTER | UPDATE | ROW | enabled | public.talkx_sync_seller_name_on_profile |
 | trg_revoke_sessions_on_profile_deactivate | AFTER | UPDATE | ROW | enabled | public.trg_revoke_sessions_on_profile_deactivate |
 | update_profiles_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

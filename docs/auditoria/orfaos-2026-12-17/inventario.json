@@ -1,0 +1,1446 @@
+{
+  "gerado": "2026-12-17T00:39:38.886Z",
+  "commit_base": "f881ea3d",
+  "comando": "node scan.mjs . .orfaos/scan-bruto.json (scanner por símbolo, entrada src/main.tsx)",
+  "numeros": {
+    "arquivos_src": 4458,
+    "nao_teste": 2131,
+    "alcancaveis": 1961,
+    "orfaos": 170,
+    "por_categoria": {
+      "B": 69,
+      "D": 45,
+      "C": 44,
+      "A": 12
+    },
+    "por_pasta": {
+      "src/components/CommandPalette.tsx": 1,
+      "src/components/ErrorBoundary.tsx": 1,
+      "src/components/SearchInput.tsx": 1,
+      "src/components/a11y": 1,
+      "src/components/ai": 1,
+      "src/components/calls": 1,
+      "src/components/cognitive": 2,
+      "src/components/copilot": 5,
+      "src/components/dashboard": 8,
+      "src/components/effects": 2,
+      "src/components/inbox": 17,
+      "src/components/performance": 5,
+      "src/components/settings": 1,
+      "src/components/talkx": 1,
+      "src/components/ui": 7,
+      "src/hooks/analytics": 4,
+      "src/hooks/auth": 2,
+      "src/hooks/business": 1,
+      "src/hooks/chat": 5,
+      "src/hooks/communication": 1,
+      "src/hooks/copilot": 32,
+      "src/hooks/crm": 2,
+      "src/hooks/dashboard": 1,
+      "src/hooks/evolution": 1,
+      "src/hooks/gamification": 1,
+      "src/hooks/gmail": 1,
+      "src/hooks/groups": 1,
+      "src/hooks/inbox": 1,
+      "src/hooks/integrations": 1,
+      "src/hooks/performance": 4,
+      "src/hooks/reactions": 1,
+      "src/hooks/realtime": 1,
+      "src/hooks/shortcuts": 1,
+      "src/hooks/sip": 1,
+      "src/hooks/sla": 1,
+      "src/hooks/sticker-picker": 1,
+      "src/hooks/system": 10,
+      "src/hooks/team-chat": 2,
+      "src/hooks/ui": 7,
+      "src/hooks/voice": 1,
+      "src/i18n/team-chat.ts": 1,
+      "src/lib/a11y.ts": 1,
+      "src/lib/aiJobs": 1,
+      "src/lib/calls": 2,
+      "src/lib/chartColors.ts": 1,
+      "src/lib/mentionText.ts": 1,
+      "src/lib/runGuard.ts": 1,
+      "src/lib/zappSchemas.ts": 1,
+      "src/segments/segmentRules.ts": 1,
+      "src/services/crm": 2,
+      "src/services/evolution.service.ts": 1,
+      "src/services/index.ts": 1,
+      "src/vendor/promo-tarefas": 18
+    }
+  },
+  "rotas_sem_menu": [
+    {
+      "id": "public-api",
+      "categoria": "D",
+      "evidencia": "PublicApiDashboard.tsx:22-31 tela de suspensão por segurança"
+    },
+    {
+      "id": "talkx-kit",
+      "categoria": "D",
+      "evidencia": "forcedState.ts:15 \"Não entra no menu do app\""
+    }
+  ],
+  "lista": [
+    {
+      "arquivo": "src/components/CommandPalette.tsx",
+      "categoria": "B",
+      "evidencia": "vivo ui/command-palette.tsx via keyboard/CommandPaletteHost.tsx:2 (GlobalKeyboardProvider.tsx:156)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/components/ErrorBoundary.tsx",
+      "categoria": "D",
+      "evidencia": "shim @deprecated :1-9 de errors/ErrorBoundary.tsx (vivo ConversationListSidebar.tsx:6)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/SearchInput.tsx",
+      "categoria": "C",
+      "evidencia": "dbb2d87d1 2025-12-31 nunca alterado; telas usam Input + useDebounce",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/a11y/KeyboardNavigation.tsx",
+      "categoria": "D",
+      "evidencia": "barrel de compatibilidade :1; a11yComponents.tsx vivo",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/ai/ticketClassification.ts",
+      "categoria": "B",
+      "evidencia": "AutoTicketClassifier.tsx:25,34 redefine (vivo lazyViews.ts:44)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/components/calls/DialPad.tsx",
+      "categoria": "B",
+      "evidencia": "c8b8354b6 (#1851) trocado por NewCallPanel (TelefoniaView.tsx:17,291)",
+      "pr_aberta": "#3940",
+      "destino": "EM PR ABERTA #3940",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/components/cognitive/FeatureSpotlight.tsx",
+      "categoria": "B",
+      "evidencia": "vivo onboarding/OnboardingTour.tsx + TourOverlay.tsx:7",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/cognitive/ProgressiveDisclosure.tsx",
+      "categoria": "C",
+      "evidencia": "kit genérico sem uso; ui/collapsible.tsx cobre",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/copilot/ObjectionCard.tsx",
+      "categoria": "B",
+      "evidencia": "ObjectionCard.tsx:9 useObjectionHandler; vivo ObjectionHandlerCard via RadarPhase8to15Panel.tsx:29",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/copilot/RadarPhase10Panel.tsx",
+      "categoria": "B",
+      "evidencia": "45d21bd6c (#3623) substituído por RadarPhase8to15Panel.tsx:104-112",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/copilot/RadarPhase8Panel.tsx",
+      "categoria": "B",
+      "evidencia": "45d21bd6c (#3623) substituído por RadarPhase8to15Panel (ChatInputArea.tsx:287)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/copilot/SpeedToLeadAlert.tsx",
+      "categoria": "B",
+      "evidencia": "vivo RadarPhase8to15Panel.tsx:155-169 (useSpeedToLead)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/copilot/index.ts",
+      "categoria": "C",
+      "evidencia": "barrel sem importador; consumidores usam caminho direto (ChatInputArea.tsx:7-12)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/dashboard/DraggableWidgetContainer.tsx",
+      "categoria": "B",
+      "evidencia": "reordenação viva em DashboardView.tsx:216-222 (WidgetConfigSheet)",
+      "pr_aberta": "#4099",
+      "destino": "EM PR ABERTA #4099",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/dashboard/MetricComponents.tsx",
+      "categoria": "D",
+      "evidencia": "shim re-export :1-4 de ./metrics",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/dashboard/metrics/AnimatedMetricCard.tsx",
+      "categoria": "B",
+      "evidencia": "vivo overview/DashboardKpiCard.tsx:224",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/dashboard/metrics/GoalProgressRing.tsx",
+      "categoria": "C",
+      "evidencia": "sem consumidor desde bd568676a",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/dashboard/metrics/MetricComparison.tsx",
+      "categoria": "C",
+      "evidencia": "sem consumidor",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/dashboard/metrics/TrendIndicator.tsx",
+      "categoria": "B",
+      "evidencia": "vivo SentimentHelpers.tsx:22",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/dashboard/metrics/index.ts",
+      "categoria": "C",
+      "evidencia": "barrel; MiniSparkline importado direto (GamificationEffects.tsx)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/dashboard/metrics/types.ts",
+      "categoria": "C",
+      "evidencia": "tipos só dos órfãos acima",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/effects/ParallaxContainer.tsx",
+      "categoria": "C",
+      "evidencia": "a2b733ecf \"Restored dead files\"",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/effects/ScrollEffects.tsx",
+      "categoria": "C",
+      "evidencia": "a2b733ecf \"Restored dead files\"",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/inbox/AIToolsPopover.tsx",
+      "categoria": "B",
+      "evidencia": "vivo tabs/AiTab.tsx:18-19,184,194 + chat/ChatToolPanels.tsx:9",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/inbox/MessagePreview.tsx",
+      "categoria": "B",
+      "evidencia": "vivo chat/MarkdownPreview.tsx (ChatInputArea.tsx:23,357)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/inbox/chat/AIEnhanceButton.tsx",
+      "categoria": "B",
+      "evidencia": "vivo chat/AIRewriteButton.tsx:56 mesma edge ai-enhance-message (ChatInputArea.tsx:19)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/components/inbox/chat/ChatAssignedBar.tsx",
+      "categoria": "B",
+      "evidencia": "vivo ChatPanelHeader.tsx:225-232",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/inbox/chat/ChatMessageInput.tsx",
+      "categoria": "B",
+      "evidencia": "vivo ChatInputArea (ChatPanel.tsx:24,561); trava registrarBloqueioRecarga :91-94 só aqui",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 2
+    },
+    {
+      "arquivo": "src/components/inbox/chat/InputExtraTools.tsx",
+      "categoria": "B",
+      "evidencia": "vivo chat/ChatInputToolbars.tsx:149-175",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/inbox/chat/dialogKeys.ts",
+      "categoria": "B",
+      "evidencia": "tipos redefinidos em ChatPanel.tsx:193,198,227 e ChatDialogs.tsx:16,21",
+      "pr_aberta": "#3930",
+      "destino": "EM PR ABERTA #3930",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/inbox/chat/index.ts",
+      "categoria": "C",
+      "evidencia": "barrel; ChatPanel.tsx:18-24 importa direto",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/inbox/chat/motion/AnimatedNumber.tsx",
+      "categoria": "A",
+      "evidencia": "kit microinterações docs/design/CHAT_MICROINTERACOES.md:67,85",
+      "pr_aberta": null,
+      "destino": "EM ANDAMENTO: branch claude/feat-contador-animado-inbox-261217-0034 (InboxEmptyChat.tsx)",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/inbox/chat/motion/FlashRing.tsx",
+      "categoria": "A",
+      "evidencia": "docs/design/CHAT_MICROINTERACOES.md:70,105",
+      "pr_aberta": null,
+      "destino": "BLOQUEADO: destino ChatMessagesArea.tsx em PR aberta #3892/#3985 (AGENTS.md Fluxo Git: PR aberta nos mesmos arquivos)",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/inbox/chat/motion/MorphButton.tsx",
+      "categoria": "A",
+      "evidencia": "docs/design/CHAT_MICROINTERACOES.md:73,88",
+      "pr_aberta": null,
+      "destino": "BLOQUEADO: destino ChatInputArea.tsx:464 em PR aberta #3964 (AGENTS.md Fluxo Git)",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/inbox/chat/motion/PopBurst.tsx",
+      "categoria": "A",
+      "evidencia": "docs/design/CHAT_MICROINTERACOES.md:71",
+      "pr_aberta": null,
+      "destino": "BLOQUEADO: sem destino definido no doc (CHAT_MICROINTERACOES.md:71 só descreve a peça); celebração em encerrar/transferir toca ChatPanelHeader.tsx em PR #3930/#3975",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/inbox/chat/motion/StaggerList.tsx",
+      "categoria": "A",
+      "evidencia": "docs/design/CHAT_MICROINTERACOES.md:74,100",
+      "pr_aberta": null,
+      "destino": "BLOQUEADO: lista-alvo (ChatSearchResultsList.tsx:19-20) já tem cascata própria de 30ms por decisão de cartão; trocar = decisão de UX",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/inbox/copilot/InsightCard.tsx",
+      "categoria": "B",
+      "evidencia": "vivo LiveSuggestions.tsx:62/116 (CV-040); só BrindeMeter.test.tsx:10 importa",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/components/inbox/tabs/ContactStatsStrip.tsx",
+      "categoria": "B",
+      "evidencia": "JourneyStatsHero.tsx:4-5 \"substitui ContactStatsStrip\" (JourneyTab.tsx:18,159)",
+      "pr_aberta": "#4102",
+      "destino": "EM PR ABERTA #4102",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/components/inbox/tabs/journey/motion/HighlightPulse.tsx",
+      "categoria": "A",
+      "evidencia": "motion/index.ts:9-10 realce de chegada; sem consumidor",
+      "pr_aberta": null,
+      "destino": "BLOQUEADO: único destino que abre é a mensagem no chat (JourneyTab.tsx:122-131) → ChatMessagesArea.tsx em PR #3892/#3985",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/components/inbox/tabs/journey/motion/useCountUp.ts",
+      "categoria": "B",
+      "evidencia": "JourneyStatsHero.tsx:164 contagem própria",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/components/performance/LazyRoutes.tsx",
+      "categoria": "B",
+      "evidencia": "vivo src/pages/lazyViews.ts lazyWithRetry",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/components/performance/OptimizedImage.tsx",
+      "categoria": "C",
+      "evidencia": "a2b733ecf \"Restored dead files\"",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/performance/VirtualizedList.tsx",
+      "categoria": "C",
+      "evidencia": "listas vivas usam @tanstack/react-virtual direto",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/performance/index.ts",
+      "categoria": "C",
+      "evidencia": "barrel sem consumidor",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/performance/metricThresholds.ts",
+      "categoria": "B",
+      "evidencia": "PerformanceMonitor.tsx:16,59-60 inline",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/components/settings/ConnectionAlertPreferences.tsx",
+      "categoria": "B",
+      "evidencia": "vivo NotificationTypeCards.tsx:256 ConnectionAlertPreferencesCard",
+      "pr_aberta": "#4102",
+      "destino": "EM PR ABERTA #4102",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/components/talkx/TalkXHelp.tsx",
+      "categoria": "B",
+      "evidencia": "vivo help/TalkXHelpCenter.tsx (TalkXView.tsx:653); a050fb12d",
+      "pr_aberta": "#4102",
+      "destino": "EM PR ABERTA #4102",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/components/ui/SkeletonList.tsx",
+      "categoria": "C",
+      "evidencia": "telas usam SkeletonRegion de ui/skeleton.tsx",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/components/ui/empty-states.tsx",
+      "categoria": "B",
+      "evidencia": "vivo ui/empty-state.tsx:47 e ui/EmptyState.tsx",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/ui/form.tsx",
+      "categoria": "D",
+      "evidencia": "primitivo shadcn do template (bebc3a202)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/components/ui/micro-interactions/feedback.tsx",
+      "categoria": "C",
+      "evidencia": "re-export em micro-interactions.tsx:6 sem nome pedido",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/ui/micro-interactions/skeletons.tsx",
+      "categoria": "C",
+      "evidencia": "re-export em micro-interactions.tsx:7 sem nome pedido",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/components/ui/motion/effects.tsx",
+      "categoria": "C",
+      "evidencia": "re-export em ui/motion.tsx:16-19 sem nome pedido",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/components/ui/use-toast.ts",
+      "categoria": "D",
+      "evidencia": "shim shadcn de @/hooks/ui/use-toast",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/analytics/index.ts",
+      "categoria": "C",
+      "evidencia": "barrel reexporta órfãos usePerformance/usePerformanceOptimizations",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/analytics/usePerformance.ts",
+      "categoria": "C",
+      "evidencia": "barrel sobre performance/*; só useDebounce vivo via useTimingHooks direto (TalkXSuppression.tsx:7)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/analytics/usePerformanceOptimizations.ts",
+      "categoria": "B",
+      "evidencia": "useNetworkStatus vivo em hooks/system/useNetworkStatus.ts (supabase-connectivity-banner.tsx:6)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/analytics/useSentimentTrend.ts",
+      "categoria": "B",
+      "evidencia": "vivo hooks/dashboard/useSentimentTrend.ts:152 (SentimentTrendChart.tsx:7)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/auth/index.ts",
+      "categoria": "C",
+      "evidencia": "barrel reexporta só o órfão useSecureProfile",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/auth/useSecureProfile.ts",
+      "categoria": "A",
+      "evidencia": "rpc update_own_profile :23; sem tela de edição do próprio perfil",
+      "pr_aberta": "#4038",
+      "destino": "EM PR ABERTA #4038",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/business/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/chat/index.ts",
+      "categoria": "C",
+      "evidencia": "barrel reexporta useChatKeyboardNavigation/useSavedFilters",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/chat/useChatKeyboardNavigation.ts",
+      "categoria": "A",
+      "evidencia": "navegação ↑↓/j/k/R/E :12; docs/pendencias/ca-digo-morto-de-ui-c16.md:55",
+      "pr_aberta": "#3985 #3892 #4041",
+      "destino": "EM PR ABERTA #3985 / #3892 / #4041",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/chat/useConversationHistoryTimeline.ts",
+      "categoria": "B",
+      "evidencia": "vivo hooks/chat/journey/useJourneyTimeline.ts:675 (30bb8712e #3435)",
+      "pr_aberta": "#4169",
+      "destino": "EM PR ABERTA #4169",
+      "importado_por_teste": 6
+    },
+    {
+      "arquivo": "src/hooks/chat/useMessageStatus.ts",
+      "categoria": "B",
+      "evidencia": "vivo MessageBubble.tsx:396 MessageStatusIcon",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/chat/useSavedFilters.ts",
+      "categoria": "B",
+      "evidencia": "vivo hooks/inbox/useInboxFilterPresets.ts:181 (mesma tabela saved_filters)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/communication/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useAiJudge.ts",
+      "categoria": "B",
+      "evidencia": "useGuardrails.ts:14 vivo via RadarPhase8to15Panel.tsx:109",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useAudioTone.ts",
+      "categoria": "B",
+      "evidencia": "sentimento vivo AIConversationAssistant.tsx:191 + edge sentiment-alert",
+      "pr_aberta": "#3965",
+      "destino": "EM PR ABERTA #3965",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useAudioTranscription.ts",
+      "categoria": "B",
+      "evidencia": "stub :23; vivo AudioMessagePlayer.tsx:71 -> edge ai-transcribe-audio",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useBiasChecker.ts",
+      "categoria": "B",
+      "evidencia": "useGuardrails.ts:13-16",
+      "pr_aberta": "#3965",
+      "destino": "EM PR ABERTA #3965",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useBrandColors.ts",
+      "categoria": "B",
+      "evidencia": "useImageAnalysis.ts:13 dominantColors (ImageAnalysisPanel.tsx:15)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useConversationScore.ts",
+      "categoria": "A",
+      "evidencia": "A1 score ao vivo; :29 score composto; sem consumidor",
+      "pr_aberta": null,
+      "destino": "BLOQUEADO: critérios divergem do aceite CV-124 (PLANO_COPILOTO...:743-745) e a fórmula de taxa de aceitação é regra de negócio (AGENTS.md: trade-off de negócio → dono)",
+      "importado_por_teste": 2
+    },
+    {
+      "arquivo": "src/hooks/copilot/useCopilotLearning.ts",
+      "categoria": "B",
+      "evidencia": "stub :16; vivo useCopilotFeedback.ts:75 copilot_feedback",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useCopilotSupervisor.ts",
+      "categoria": "A",
+      "evidencia": "A2 priorizador de insights :23",
+      "pr_aberta": "#3965",
+      "destino": "EM PR ABERTA #3965",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useCostDashboard.ts",
+      "categoria": "B",
+      "evidencia": "tarifa fixa :14; vivo AIUsageDashboard (lazyViews.ts:58) useAIUsageDashboard.ts:255",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useEmergencyStop.ts",
+      "categoria": "B",
+      "evidencia": "vivo useAiKillSwitch.ts + AiKillSwitchTab.tsx:110",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useFreightEstimate.ts",
+      "categoria": "A",
+      "evidencia": "A3 frete por UF; valores fixos inventados :13-21",
+      "pr_aberta": null,
+      "destino": "BLOQUEADO: valores de frete inventados e fixos (:13-21); sem tabela de frete — AGENTS.md proíbe hardcode/mock",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useHonestUrgency.ts",
+      "categoria": "B",
+      "evidencia": "vivo useDeadlineCalculator.ts:28 urgencyLevel",
+      "pr_aberta": "#3964",
+      "destino": "EM PR ABERTA #3964",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useLearningMoment.ts",
+      "categoria": "B",
+      "evidencia": "vivo useLearningMoments em SupervisorReviewCard.tsx:18",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useLgpdFilter.ts",
+      "categoria": "B",
+      "evidencia": "vivo useDataMasking.ts:37,55",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useLiveScoring.ts",
+      "categoria": "B",
+      "evidencia": "duplicata de useConversationScore (CV-111 x CV-124) — mesmo conceito :45",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useLogoAnalysis.ts",
+      "categoria": "B",
+      "evidencia": "simulação :24; vivo useImageAnalysis.ts:4 -> ai-multimodal-analysis",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useMinQuantityAlert.ts",
+      "categoria": "B",
+      "evidencia": "vivo useObjectionHandler.ts:41 quantidade_minima",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useMinQuantityAlternative.ts",
+      "categoria": "B",
+      "evidencia": "fundido em 7275a0703 (#2379); vivo useObjectionHandler.ts:41",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/copilot/useNegotiationGuard.ts",
+      "categoria": "B",
+      "evidencia": "vivo useDiscountGuardrail.ts:14,24",
+      "pr_aberta": "#3964",
+      "destino": "EM PR ABERTA #3964",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useNonAnnoyingFollowUp.ts",
+      "categoria": "B",
+      "evidencia": "vivo useFollowUpTiming.ts:19-20",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/usePIIDetector.ts",
+      "categoria": "B",
+      "evidencia": "vivo useDataMasking.ts:36-55",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/usePdfExtraction.ts",
+      "categoria": "C",
+      "evidencia": "stub vazio :28; action extract_pdf inexistente em copilot-live/index.ts:95",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/usePostRejection.ts",
+      "categoria": "B",
+      "evidencia": "vivo useLossRiskDetector.ts:27,77",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/copilot/usePromptVersioning.ts",
+      "categoria": "C",
+      "evidencia": "registro fixo :15; sem tabela de prompts",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useSilenceDetector.ts",
+      "categoria": "B",
+      "evidencia": "vivo useStallDetector.ts:58,62",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useSupervisorDashboard.ts",
+      "categoria": "B",
+      "evidencia": "stub :7; vivo CopilotHelpQueue useCopilotHelpRequests.ts:112",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useSupervisorInsights.ts",
+      "categoria": "B",
+      "evidencia": "vivo CopilotRetentionPanel (lazyViews.ts:60)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useTradeOffer.ts",
+      "categoria": "B",
+      "evidencia": "vivo useObjectionHandler.ts:39 + useDiscountGuardrail.ts:24",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useUrgencyEscalation.ts",
+      "categoria": "B",
+      "evidencia": "vivo useLossRiskDetector.ts:27-33",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useVendorAuthorization.ts",
+      "categoria": "A",
+      "evidencia": "A4 nível do vendedor :27; sem coluna/tabela de nível",
+      "pr_aberta": null,
+      "destino": "BLOQUEADO: exige coluna de nível do vendedor (DDL) e a matriz :27-35 é hipótese sem regra validada",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useVouPensarDetector.ts",
+      "categoria": "B",
+      "evidencia": "vivo useStallDetector.ts:18 + useObjectionHandler.ts:46",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/copilot/useWhisperChannel.ts",
+      "categoria": "B",
+      "evidencia": "stub :7; vivo WhisperMode.tsx:416 whisper_messages",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/crm/index.ts",
+      "categoria": "C",
+      "evidencia": "barrel reexporta só useVisibleAgents",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/crm/useVisibleAgents.ts",
+      "categoria": "C",
+      "evidencia": "visibilidade já aplicada por RLS (get_visible_agent_ids nas policies)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/dashboard/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/evolution/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/gamification/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/gmail/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/groups/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/inbox/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/integrations/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/performance/index.ts",
+      "categoria": "C",
+      "evidencia": "barrel reexporta 3 órfãos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/performance/useDataOptimization.ts",
+      "categoria": "C",
+      "evidencia": "useOptimizedList/usePreloadResources sem uso",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/performance/useMonitoring.ts",
+      "categoria": "C",
+      "evidencia": "useFPS/useMemoryUsage instrumentação dev sem uso",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/performance/useObservers.ts",
+      "categoria": "C",
+      "evidencia": "useIntersection/useLazyLoad sem uso",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/reactions/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/realtime/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/shortcuts/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/sip/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/sla/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/sticker-picker/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/system/index.ts",
+      "categoria": "C",
+      "evidencia": "barrel reexporta 9 órfãos (useVersionsAusente.test.ts:14 importa)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/system/useCRUD.ts",
+      "categoria": "C",
+      "evidencia": "CRUD genérico por tableName nunca adotado",
+      "pr_aberta": "#4154",
+      "destino": "EM PR ABERTA #4154",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/system/useDuplicate.ts",
+      "categoria": "C",
+      "evidencia": "duplicação genérica nunca adotada",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/system/useIdleCallback.ts",
+      "categoria": "C",
+      "evidencia": "duplica useTimingHooks.ts:93; ChatPanel usa requestIdleCallback direto",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/system/useInfiniteScroll.ts",
+      "categoria": "C",
+      "evidencia": "listas vivas usam useInfiniteQuery",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/system/usePrefetch.ts",
+      "categoria": "B",
+      "evidencia": "vivo components/performance/HotRoutePrefetcher.tsx (Index.tsx:31)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/system/useResourcePrefetch.ts",
+      "categoria": "B",
+      "evidencia": "vivo HotRoutePrefetcher + hotRoutePrefetch.ts:21",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/system/useSearch.ts",
+      "categoria": "C",
+      "evidencia": "busca genérica nunca adotada",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/system/useSkillBasedAssign.ts",
+      "categoria": "B",
+      "evidencia": "vivo SkillBasedRoutingSettings.tsx:133 rpc skill_based_assign",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/system/useSupabaseMutation.ts",
+      "categoria": "C",
+      "evidencia": "wrapper genérico nunca adotado",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/team-chat/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/team-chat/useTeamPresence.ts",
+      "categoria": "B",
+      "evidencia": "vivo hooks/crm/useAgentPresence.ts:191",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/ui/index.ts",
+      "categoria": "C",
+      "evidencia": "barrel reexporta 5 órfãos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/ui/useDeepLinks.ts",
+      "categoria": "B",
+      "evidencia": "vivo hooks/system/useNavigationHistory.ts:139-166",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/ui/useKeyboardShortcuts.ts",
+      "categoria": "B",
+      "evidencia": "vivo useGlobalKeyboardShortcuts.ts:120 + useCustomShortcuts.ts:262",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/ui/useLoadingState.ts",
+      "categoria": "C",
+      "evidencia": "telas usam estados do React Query",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/ui/useParallax.ts",
+      "categoria": "C",
+      "evidencia": "efeito decorativo; c16:59 manda manter",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/hooks/ui/usePrefetchOnHover.ts",
+      "categoria": "B",
+      "evidencia": "desligado de propósito (SidebarNavItem.prefetch.test.tsx); vivo hotRoutePrefetch.ts",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/ui/useSwipeGesture.ts",
+      "categoria": "B",
+      "evidencia": "vivo mobile/SwipeableMessage.tsx:16 + useSwipeNavigation.ts:21",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/hooks/voice/index.ts",
+      "categoria": "D",
+      "evidencia": "barrel de conveniência só de hooks vivos",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/i18n/team-chat.ts",
+      "categoria": "C",
+      "evidencia": "catálogo E96 nunca adotado; app usa i18next + literais",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/lib/a11y.ts",
+      "categoria": "D",
+      "evidencia": "anunciador #a11y-status (A11yBoilerplate.tsx:14,21); c16 manda manter",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/lib/aiJobs/status.ts",
+      "categoria": "D",
+      "evidencia": "espelho pinado do vocabulário de ai_jobs sob contrato tests/contracts/ai-jobs.contract.test.ts (status.ts:15-18); painel vivo useFilaIa.ts:26 conta por status",
+      "pr_aberta": "#4099",
+      "destino": "EM PR ABERTA #4099",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/lib/calls/MediaTransport.ts",
+      "categoria": "D",
+      "evidencia": "contrato E005 fase 0, só forma (MediaTransport.ts:1-15); implementação futura do plano MEOWCALLER",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/lib/calls/WhatsAppCallEngine.ts",
+      "categoria": "D",
+      "evidencia": "contrato E005 fase 0 'a interface nasce sem estar ligada a ninguém' (WhatsAppCallEngine.ts:22-24)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/lib/chartColors.ts",
+      "categoria": "C",
+      "evidencia": "paleta nunca adotada; gráficos usam hsl(var(--…))",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/lib/mentionText.ts",
+      "categoria": "B",
+      "evidencia": "vivo InternalNotesPanel.tsx:69-77 mesma regra inline",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/lib/runGuard.ts",
+      "categoria": "C",
+      "evidencia": "painéis migraram para chaves do React Query",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/lib/zappSchemas.ts",
+      "categoria": "C",
+      "evidencia": "colunas não batem com contacts/talkx_campaigns (types.ts:2819,9765)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/segments/segmentRules.ts",
+      "categoria": "B",
+      "evidencia": "v2 X104; vivo v1 useTalkXSegments.ts:176; migrar = decisão do dono (docs/pendencias/modelo-v2-no-front-x104.md)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/services/crm/singu-adapter.mock.ts",
+      "categoria": "D",
+      "evidencia": "fixtures DEV/teste (CT-004)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/services/crm/singu-adapter.ts",
+      "categoria": "B",
+      "evidencia": "vivo hooks/crm/useExternalContact360Batch.ts:44",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/services/evolution.service.ts",
+      "categoria": "B",
+      "evidencia": "vivo outbound-message.service.ts:436 + useEvolutionApi.ts:23",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/services/index.ts",
+      "categoria": "C",
+      "evidencia": "barrel de services sem consumidor",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/adapters/supabaseTarefas.ts",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/adapters/supabaseTarefasPainel.ts",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/components/tasks/exemplo/TarefasExemplo.tsx",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/components/tasks/exemplo/dadosDeExemplo.ts",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/components/tasks/list/prazoCompleto.ts",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/components/tasks/list/taskRowCells.tsx",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/components/tasks/shared/DateLabel.tsx",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/components/tasks/shared/TaskCheckbox.tsx",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/hooks/tasks/checklistObrigatorio.ts",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/hooks/tasks/prazoUtil.ts",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/hooks/tasks/quadroAvancado.ts",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 2
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/hooks/tasks/useMyTasks.ts",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/hooks/tasks/useWorkItemDraft.ts",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/hooks/tasks/workItemBoardGroups.ts",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/index.ts",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 0
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/test/cssDoHospedeiro.ts",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 4
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/test/mocks/supabase.ts",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 1
+    },
+    {
+      "arquivo": "src/vendor/promo-tarefas/test/mocks/tarefas.ts",
+      "categoria": "D",
+      "evidencia": "cópia vendorizada fiel (hash = .promo-tarefas.lock; scripts/check-promo-tarefas.mjs barra edição)",
+      "pr_aberta": null,
+      "destino": "só relatório",
+      "importado_por_teste": 36
+    }
+  ]
+}

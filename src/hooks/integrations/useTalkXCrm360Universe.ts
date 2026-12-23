@@ -43,7 +43,7 @@ function toError(error: { message?: string; code?: string }): Error & { code?: s
 }
 
 async function fetchPage(after: string | undefined): Promise<Crm360UniversePage> {
-  const rpc = supabase.rpc.bind(supabase) as unknown as IdsRpc;
+  const rpc = (supabase as unknown as { rpc: IdsRpc }).rpc.bind(supabase);
   const { data, error } = await rpc('talkx_crm360_contact_ids', {
     p_limit: CRM360_UNIVERSE_PAGE_SIZE,
     ...(after ? { p_after: after } : {}),

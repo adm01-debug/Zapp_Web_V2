@@ -136,6 +136,8 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | 45 | `blocked_at` | `timestamp with time zone` | sim |  |  | Instante do bloqueio do contato. NULL = não bloqueado. Substitui a etiqueta textual `Bloqueado` em tags como estado de verdade. |
 | 46 | `blocked_by` | `uuid` | sim |  |  | auth.uid() (claim `sub`) de quem bloqueou. NULL quando não bloqueado (ou no backfill da etiqueta legada, que não tem autor). |
 | 47 | `phone_search_digits` | `text` | sim | `regexp_replace(COALESCE(phone, ''::text), '[^0-9]'::text, ''::text, 'g'::text)` | s | Somente dígitos de phone, gerados para busca consistente sem alterar o formato exibido. |
+| 48 | `anonymized_at` | `timestamp with time zone` | sim |  |  |  |
+| 49 | `zapp_ultimo_sinal_em` | `timestamp with time zone` | sim |  |  | Ultima vez que o Zapp publicou cliente.sinalizou_fechamento para este contato (evita repetir evento em encerramento repetido). Escrito so pelo gatilho do barramento. |
 
 
 ## Constraints
@@ -164,17 +166,20 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.ai_conversation_tags | ai_conversation_tags_contact_id_fkey | contact_id | NO ACTION |
+| public.automation_executions | automation_executions_contact_id_fkey | contact_id | CASCADE |
 | public.away_message_log | away_message_log_contact_id_fkey | contact_id | CASCADE |
 | public.calls | calls_contact_id_fkey | contact_id | SET NULL |
 | public.campaign_contacts | campaign_contacts_contact_id_fkey | contact_id | CASCADE |
 | public.catalog_send_events | catalog_send_events_contact_id_fkey | contact_id | CASCADE |
 | public.chatbot_executions | chatbot_executions_contact_id_fkey | contact_id | CASCADE |
+| public.contact_consent_history | contact_consent_history_contact_id_fkey | contact_id | CASCADE |
 | public.contact_custom_fields | contact_custom_fields_contact_id_fkey | contact_id | CASCADE |
 | public.contact_notes | contact_notes_contact_id_fkey | contact_id | CASCADE |
 | public.conversation_analyses | conversation_analyses_contact_id_fkey | contact_id | CASCADE |
 | public.conversation_closures | conversation_closures_contact_id_fkey | contact_id | CASCADE |
 | public.conversation_events | conversation_events_contact_id_fkey | contact_id | CASCADE |
 | public.conversation_memory | conversation_memory_contact_id_fkey | contact_id | CASCADE |
+| public.conversation_ownership | conversation_ownership_contact_id_fkey | contact_id | CASCADE |
 | public.conversation_sla | conversation_sla_contact_id_fkey | contact_id | CASCADE |
 | public.conversation_snoozes | conversation_snoozes_contact_id_fkey | contact_id | CASCADE |
 | public.conversation_tasks | conversation_tasks_contact_id_fkey | contact_id | SET NULL |
@@ -197,8 +202,10 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | public.sicoob_contact_mapping | sicoob_contact_mapping_contact_id_fkey | contact_id | CASCADE |
 | public.sla_alert_events | sla_alert_events_contact_id_fkey | contact_id | CASCADE |
 | public.sla_rules | sla_rules_contact_id_fkey | contact_id | CASCADE |
+| public.sla_violations | sla_violations_contact_id_fkey | contact_id | CASCADE |
 | public.talkx_blacklist | talkx_blacklist_contact_id_fkey | contact_id | CASCADE |
 | public.talkx_contact_attributes | talkx_contact_attributes_contact_id_fkey | contact_id | CASCADE |
+| public.talkx_crm_link_issues | talkx_crm_link_issues_contact_id_fkey | contact_id | CASCADE |
 | public.talkx_recipients | talkx_recipients_contact_id_fkey | contact_id | CASCADE |
 | public.whisper_messages | whisper_messages_contact_id_fkey | contact_id | NO ACTION |
 
@@ -210,11 +217,13 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | contacts_phone_key | btree | phone | sim | sim |  | `CREATE UNIQUE INDEX contacts_phone_key ON public.contacts USING btree (phone)` |
 | contacts_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX contacts_pkey ON public.contacts USING btree (id)` |
 | idx_contacts_ai_projection_analysis_id | btree | ai_projection_analysis_id | não | sim |  | `CREATE INDEX idx_contacts_ai_projection_analysis_id ON public.contacts USING btree (ai_projection_analysis_id)` |
+| idx_contacts_anonymization_due | btree | created_at | não | sim | `(anonymized_at IS NULL)` | `CREATE INDEX idx_contacts_anonymization_due ON public.contacts USING btree (created_at) WHERE (anonymized_at IS NULL)` |
 | idx_contacts_assigned_queue | btree | assigned_to, queue_id | não | sim |  | `CREATE INDEX idx_contacts_assigned_queue ON public.contacts USING btree (assigned_to, queue_id)` |
 | idx_contacts_assigned_to | btree | assigned_to | não | sim |  | `CREATE INDEX idx_contacts_assigned_to ON public.contacts USING btree (assigned_to)` |
 | idx_contacts_assigned_to_gamif | btree | assigned_to | não | sim | `(assigned_to IS NOT NULL)` | `CREATE INDEX idx_contacts_assigned_to_gamif ON public.contacts USING btree (assigned_to) WHERE (assigned_to IS NOT NULL)` |
 | idx_contacts_blocked_at | btree | blocked_at | não | sim | `(blocked_at IS NOT NULL)` | `CREATE INDEX idx_contacts_blocked_at ON public.contacts USING btree (blocked_at) WHERE (blocked_at IS NOT NULL)` |
 | idx_contacts_channel_connection_id | btree | channel_connection_id | não | sim |  | `CREATE INDEX idx_contacts_channel_connection_id ON public.contacts USING btree (channel_connection_id)` |
+| idx_contacts_city_state | btree | state, city | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_contacts_city_state ON public.contacts USING btree (state, city) WHERE (deleted_at IS NULL)` |
 | idx_contacts_contact_type | btree | contact_type | não | sim |  | `CREATE INDEX idx_contacts_contact_type ON public.contacts USING btree (contact_type)` |
 | idx_contacts_conv_status_active | btree | conversation_status | não | sim | `(conversation_status <> ALL (ARRAY['resolved'::text, 'archived'::text]))` | `CREATE INDEX idx_contacts_conv_status_active ON public.contacts USING btree (conversation_status) WHERE (conversation_status <> ALL (ARRAY['resolved'::text, 'archived'::text]))` |
 | idx_contacts_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_contacts_created_at ON public.contacts USING btree (created_at DESC)` |
@@ -271,6 +280,8 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | on_contact_created_auto_assign | BEFORE | INSERT | ROW | enabled | public.auto_assign_contact |
 | on_contact_queue_auto_assign | BEFORE | INSERT | ROW | enabled | public.auto_assign_to_queue_agent |
 | queue_overflow_rewrite | AFTER | INSERT OR UPDATE | ROW | enabled | public.queue_overflow_rewrite |
+| talkx_contact_attr_mirror_ins | AFTER | INSERT | ROW | enabled | public.talkx_sync_contact_attribute_mirror |
+| talkx_contact_attr_mirror_upd | AFTER | UPDATE | ROW | enabled | public.talkx_sync_contact_attribute_mirror |
 | trg_audit_contact_address_change | AFTER | UPDATE | ROW | enabled | public.audit_contact_address_change |
 | trg_audit_contact_block_change | AFTER | UPDATE | ROW | enabled | public.audit_contact_block_change |
 | trg_audit_contact_deletion_change | AFTER | UPDATE | ROW | enabled | public.audit_contact_deletion_change |
@@ -283,6 +294,10 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | trg_prevent_contact_assignee_hijack | BEFORE | UPDATE | ROW | enabled | public.prevent_contact_assignee_hijack |
 | trg_prevent_contact_queue_hijack | BEFORE | UPDATE | ROW | enabled | public.prevent_contact_queue_hijack |
 | trg_redact_crm_sync_on_contact_delete | BEFORE | DELETE | ROW | enabled | public.redact_crm_sync_on_contact_delete |
+| trg_run_automations_on_tag_added | AFTER | UPDATE | ROW | enabled | public.trg_run_automations_on_tag_added |
+| trg_sla_desfecho_resolucao | AFTER | UPDATE | ROW | enabled | public.trg_sla_desfecho_resolucao |
+| trg_zapp_limpa_sinal_ao_reabrir | BEFORE | UPDATE | ROW | enabled | public.zapp_limpar_sinal_ao_reabrir |
+| trg_zapp_publica_sinalizou_fechamento | BEFORE | UPDATE | ROW | enabled | public.zapp_publicar_sinalizou_fechamento |
 | update_contacts_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

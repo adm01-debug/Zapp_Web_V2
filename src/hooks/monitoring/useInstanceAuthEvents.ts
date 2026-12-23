@@ -121,7 +121,7 @@ export function useInstanceAuthEvents(janelaInicial: AuthEventWindow = '24h') {
   const { data, isLoading, isFetching, error, refetch, dataUpdatedAt } = useQuery({
     queryKey: [INSTANCE_AUTH_EVENTS_KEY, janela],
     queryFn: async (): Promise<InstanceAuthEventRow[]> => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as InstanceAuthEventSeriesRpc;
+      const rpc = (supabase as unknown as { rpc: InstanceAuthEventSeriesRpc }).rpc.bind(supabase);
       const { data: linhas, error: erroRpc } = await rpc('instance_auth_event_series', {
         p_window: janela,
       });

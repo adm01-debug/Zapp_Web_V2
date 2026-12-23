@@ -17,6 +17,7 @@ import type { ReactNode } from 'react';
 import { AppearanceSettings } from '../AppearanceSettings';
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }));
+vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ profile: null, refreshProfile: vi.fn() }) }));
 vi.mock('@/components/settings/AvatarUpload', () => ({
   AvatarUpload: () => <div data-testid="avatar-upload" />,
 }));

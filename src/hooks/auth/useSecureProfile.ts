@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
@@ -8,6 +8,44 @@ interface UpdateProfileParams {
   phone?: string;
   signature?: string;
   birthday?: string;
+}
+
+export const OWN_PROFILE_QUERY_KEY = ['profile'] as const;
+
+export interface OwnProfile {
+  id: string;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  birthday: string | null;
+  signature: string | null;
+  nickname: string | null;
+  job_title: string | null;
+}
+
+/**
+ * Perfil do próprio usuário, para a tela de "Meu perfil".
+ *
+ * A policy `Users can view own profile` (SELECT onde `user_id = auth.uid()`) já escopa
+ * a leitura ao dono — não há filtro por id vindo da tela.
+ */
+export function useOwnProfile() {
+  return useQuery({
+    queryKey: OWN_PROFILE_QUERY_KEY,
+    queryFn: async (): Promise<OwnProfile | null> => {
+      const { data: auth } = await supabase.auth.getUser();
+      const userId = auth?.user?.id;
+      if (!userId) return null;
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('id, name, email, phone, birthday, signature, nickname, job_title')
+        .eq('user_id', userId)
+        .maybeSingle();
+      if (error) throw error;
+      return (data as OwnProfile | null) ?? null;
+    },
+    staleTime: 60_000,
+  });
 }
 
 /**
@@ -28,10 +66,15 @@ export function useSecureProfileUpdate() {
         p_birthday: params.birthday,
       });
       if (error) throw error;
+      // A RPC devolve FALSE quando não existe perfil para `auth.uid()` — nada foi
+      // gravado. Sem esta recusa a tela anunciava "atualizado com sucesso" sobre
+      // um UPDATE que não aconteceu.
+      if (data === false) throw new Error('perfil não encontrado para este usuário');
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['profile'] });
+      queryClient.invalidateQueries({ queryKey: OWN_PROFILE_QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: ['team-profiles-rpc'] });
       toast.success('Perfil atualizado com sucesso');
     },
     onError: (err) => {

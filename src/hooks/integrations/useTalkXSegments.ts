@@ -369,7 +369,7 @@ function eligibleFromRpc(value: unknown): number {
  */
 export async function countAudience(rules: SegmentRules | null | undefined, segmentIds?: string[]): Promise<number> {
   assertNoPonteOnlyFields(rules);
-  const rpc = supabase.rpc.bind(supabase) as unknown as TalkXAudienceRpc;
+  const rpc = (supabase as unknown as { rpc: TalkXAudienceRpc }).rpc.bind(supabase);
   const { data, error } = await rpc('talkx_resolve_audience', {
     p_rules: audienceRulesPayload(rules),
     p_segment_ids: segmentIds ?? null,
@@ -390,7 +390,7 @@ export interface AudienceContact { id: string; name: string; nickname: string | 
  */
 export async function resolveAudience(rules: SegmentRules | null | undefined, limit = 5000, segmentIds?: string[]): Promise<AudienceContact[]> {
   assertNoPonteOnlyFields(rules);
-  const rpc = supabase.rpc.bind(supabase) as unknown as TalkXAudienceRpc;
+  const rpc = (supabase as unknown as { rpc: TalkXAudienceRpc }).rpc.bind(supabase);
   const target = Math.max(0, Math.floor(limit));
   const rows: AudienceContact[] = [];
   let after: string | null = null;
@@ -477,7 +477,7 @@ export async function fetchAudiencePage(rules: SegmentRules | null | undefined, 
     return { rows: [], hasMore: false, nextAfter: null, notComputable: true, notComputableReason: COMING_SOON_ONLY_REASON };
   }
   assertNoPonteOnlyFields(complete);
-  const rpc = supabase.rpc.bind(supabase) as unknown as TalkXAudienceRpc;
+  const rpc = (supabase as unknown as { rpc: TalkXAudienceRpc }).rpc.bind(supabase);
   const { data, error } = await rpc('talkx_resolve_audience', {
     p_rules: audienceRulesPayload(complete),
     p_segment_ids: null,
@@ -681,7 +681,7 @@ export function useSegmentLibraryStats() {
   return useQuery({
     queryKey: LIBRARY_STATS_QUERY_KEY,
     queryFn: async () => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as TalkXLibraryStatsRpc;
+      const rpc = (supabase as unknown as { rpc: TalkXLibraryStatsRpc }).rpc.bind(supabase);
       const { data, error } = await rpc('talkx_segment_library_stats', { p_timezone: SEGMENT_TIMEZONE });
       if (error) throw new Error(error.message);
       return data as TalkXSegmentLibraryStats;
@@ -929,7 +929,7 @@ export async function applySegmentBulkAction(input: {
   // Falha fechada ANTES de chamar o servidor: entrada inválida não aplica nada.
   if (input.action === 'tag' && !tag) throw new Error('Informe a tag para aplicar em massa.');
 
-  const rpc = supabase.rpc.bind(supabase) as unknown as TalkXBulkRpc;
+  const rpc = (supabase as unknown as { rpc: TalkXBulkRpc }).rpc.bind(supabase);
   const results: TalkXSegmentBulkResult[] = [];
 
   for (let start = 0; start < ids.length; start += BULK_ACTION_MAX_IDS) {
@@ -1036,7 +1036,7 @@ async function callSegmentLifecycleRpc(
   name: string,
   args: Record<string, unknown>,
 ): Promise<Record<string, unknown>> {
-  const rpc = supabase.rpc.bind(supabase) as unknown as TalkXLifecycleRpc;
+  const rpc = (supabase as unknown as { rpc: TalkXLifecycleRpc }).rpc.bind(supabase);
   const { data, error } = await rpc(name, args);
   if (error) throw new Error(error.message || 'talkx_rpc_failed');
   const payload = (data ?? {}) as Record<string, unknown>;

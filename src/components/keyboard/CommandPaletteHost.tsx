@@ -36,7 +36,7 @@ export function CommandPaletteHost({ open, onOpenChange, onNavigate }: CommandPa
       onSearch={searchCommands}
       navigationCommands={moduleCommands}
       customCommands={talkxCommands}
-      placeholder="Buscar ou digitar comando... (⌘K)"
+      placeholder="Buscar ou digitar comando… (ex: tarefas, chatbot) · ⌘K"
     />
   );
 }

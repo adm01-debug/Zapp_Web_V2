@@ -19,6 +19,9 @@ DECLARE
   v_sent integer; v_delivered integer; v_replied integer; v_failed integer;
   v_unknown integer; v_skipped integer; v_remaining integer; v_total integer;
   v_processed integer; v_old_sent integer; v_old_delivered integer; v_recent_sent integer;
+  v_sent_15m integer; v_sent_60m integer;
+  v_rate_5m numeric; v_rate_15m numeric; v_rate_60m numeric;
+  v_forecast_rate numeric; v_forecast_per_minute numeric; v_forecast_pct numeric; v_forecast_end timestamptz;
   v_peak_now integer; v_peak_prev integer;
   v_replied_today integer; v_replied_yday integer; v_failed_today integer; v_failed_yday integer;
   v_sent_yday integer;
@@ -206,6 +209,34 @@ BEGIN
      WHERE h.campaign_id = p_campaign_id
   );
 
+  -- X146 — ritmo de envio de fato e previsao de termino.
+  SELECT count(*) FILTER (WHERE sent_at >= v_now - interval '15 minutes'),
+         count(*) FILTER (WHERE sent_at >= v_now - interval '60 minutes')
+    INTO v_sent_15m, v_sent_60m
+    FROM public.talkx_recipients
+   WHERE campaign_id = p_campaign_id
+     AND (p_segment_id IS NULL OR segment_id = p_segment_id);
+
+  v_rate_5m  := CASE WHEN v_recent_sent >= 3 THEN v_recent_sent / 5.0 END;
+  v_rate_15m := CASE WHEN v_sent_15m   >= 6 THEN v_sent_15m / 15.0 END;
+  v_rate_60m := CASE WHEN v_sent_60m  >= 20 THEN v_sent_60m / 60.0 END;
+  v_forecast_per_minute := GREATEST(v_rate_5m, v_rate_15m, v_rate_60m);
+
+  IF v_state IN ('running', 'sending')
+     AND v_camp.status = 'running'
+     AND v_forecast_per_minute IS NOT NULL
+     AND v_forecast_per_minute > 0 THEN
+    -- referencia de ritmo: o teto configurado da campanha (max_per_minute). Sem teto,
+    -- nao existe "previsto" para comparar — o ritmo medido aparece sozinho.
+    v_forecast_rate := v_camp.max_per_minute::numeric;
+    IF v_forecast_rate IS NOT NULL AND v_forecast_rate > 0 THEN
+      v_forecast_pct := round((v_forecast_per_minute - v_forecast_rate) / v_forecast_rate * 100.0, 0);
+    END IF;
+    IF v_remaining > 0 THEN
+      v_forecast_end := v_now + make_interval(secs => ((v_remaining / v_forecast_per_minute) * 60.0)::double precision);
+    END IF;
+  END IF;
+
   -- Resposta final (mesma estrutura do X140 + bloco motor na saude).
   RETURN jsonb_build_object(
     'kpis', jsonb_build_object(
@@ -217,7 +248,10 @@ BEGIN
     'vs_yesterday', CASE WHEN v_sent_yday > 0 THEN jsonb_build_object(
       'replied', jsonb_build_object('today', v_replied_today, 'yesterday', v_replied_yday),
       'failed',  jsonb_build_object('today', v_failed_today,  'yesterday', v_failed_yday)) END,
-    'forecast', jsonb_build_object('per_minute', NULL, 'pct_vs_forecast', NULL, 'estimated_end', NULL),
+    'forecast', jsonb_build_object(
+      'per_minute', round(v_forecast_per_minute, 1),
+      'pct_vs_forecast', v_forecast_pct,
+      'estimated_end', v_forecast_end),
     'spark', v_spark,
     'series', v_series,
     'reply_peak', jsonb_build_object('last_10_min', v_peak_now, 'previous_10_min', v_peak_prev),

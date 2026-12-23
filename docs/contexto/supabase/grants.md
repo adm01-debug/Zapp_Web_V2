@@ -24,10 +24,15 @@ _nenhum_
 | public.catalog_rate_limit_hits_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.contact_deletion_audit_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.contact_deletion_audit_id_seq | service_role | USAGE, SELECT, UPDATE |
+| public.evento_publicacao_falha_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.security_acl_alerts_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.security_acl_alerts_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.talkx_help_views_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.talkx_help_views_id_seq | service_role | USAGE, SELECT, UPDATE |
+| public.tarefa_eventos_seq_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.tarefa_eventos_seq_seq | service_role | USAGE, SELECT, UPDATE |
+| public.tarefa_robo_passos_id_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.tarefa_robo_passos_id_seq | service_role | USAGE, SELECT, UPDATE |
 
 
 ## Default privileges (aplicam-se a objetos NOVOS)

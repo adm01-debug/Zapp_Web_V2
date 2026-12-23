@@ -208,14 +208,22 @@ test('workspace do Email não introduz violações axe', async ({ page }) => {
 
 test('superfícies do Email herdam os mesmos tokens do sistema em claro e escuro', async ({ page }) => {
   mkdirSync(output, { recursive: true });
-  await abrirEmail(page);
-  await expect(page.getByTestId('email-workspace')).toBeVisible();
-  await freezeVisualTransitions(page);
-  await page.addScriptTag({ path: join(process.cwd(), 'node_modules/axe-core/axe.min.js') });
 
   for (const mode of ['light', 'dark'] as const) {
-    const themeToggle = page.getByRole('button', { name: mode === 'light' ? 'Modo claro' : 'Modo escuro' });
-    if (await themeToggle.count()) await themeToggle.click();
+    // Nao ha botao com nome acessivel "Modo claro"/"Modo escuro" na interface: o seletor
+    // antigo resolvia para zero elementos, o `if (await count())` pulava o clique sem
+    // reclamar e a assercao seguinte cobrava um tema que nada havia trocado — o `html`
+    // ficava em `dark` nos dois passos e so o passo `light` quebrava. O tema vem do
+    // localStorage no boot (index.html + ThemeInitializer), entao e fixado antes de
+    // navegar, como em `tarefas-linha-de-base.spec.ts`. `addInitScript` so vale no
+    // carregamento seguinte: por isso `abrirEmail` passou para dentro do laco, e com ele
+    // o axe e o congelamento, que se perdem a cada navegacao.
+    await page.addInitScript((m) => localStorage.setItem('theme', m), mode);
+    await abrirEmail(page);
+    await expect(page.getByTestId('email-workspace')).toBeVisible();
+    await freezeVisualTransitions(page);
+    await page.addScriptTag({ path: join(process.cwd(), 'node_modules/axe-core/axe.min.js') });
+
     await expect(page.locator('html')).toHaveClass(new RegExp(`(?:^|\\s)${mode}(?:\\s|$)`));
     // Confirma o tema ANTES de medir: sem isso a leitura pegava a troca em andamento (classe
     // ja do tema novo, tokens inline ainda do anterior ou cores interpoladas pela animacao).

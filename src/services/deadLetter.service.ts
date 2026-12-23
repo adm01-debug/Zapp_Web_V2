@@ -35,10 +35,10 @@ export interface ReplayResultado {
   ignorados: number;
 }
 
-const rpc = supabase.rpc.bind(supabase) as unknown as (
+const rpc = (supabase as unknown as { rpc: (
   nome: string,
   args?: Record<string, unknown>,
-) => Promise<{ data: unknown; error: unknown }>;
+) => Promise<{ data: unknown; error: unknown }> }).rpc.bind(supabase);
 
 /** Itens da fila (mais antigos primeiro) e o total da fila, não só o da página. */
 export async function fetchDeadLetterFila(

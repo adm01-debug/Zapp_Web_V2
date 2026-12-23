@@ -1,9 +1,23 @@
 import { getAvatarColor, getInitials } from '../../../lib/avatar-colors';
 
+// Rotulos dos 6 tipos canonicos de `contacts.contact_type` (mesmos valores da coluna).
+// Ficam aqui, e nao no `@/utils/whatsappFileTypes` do hospedeiro, porque o modulo e
+// copia versionada: importar `@/` faria o vendor depender do app que o consome.
+const TIPOS_DE_CONTATO: Record<string, string> = {
+  cliente: 'Cliente',
+  fornecedor: 'Fornecedor',
+  transportadora: 'Transportadora',
+  colaborador: 'Colaborador',
+  prestador_servico: 'Prestador de Serviço',
+  parceiro: 'Parceiro',
+};
+
 interface Props {
   contactName: string;
   /** Foto do contato, quando o chamador tiver (`item.contact.avatar_url`). */
   avatarUrl?: string | null;
+  /** Tipo do contato (`item.contact.contact_type`): vira o selo ao lado do nome. */
+  contactType?: string | null;
   onClick?: () => void;
 }
 
@@ -12,9 +26,12 @@ interface Props {
  * senão a inicial sobre a cor determinística de `getAvatarColor`. O clique abre
  * a conversa no inbox (prop `onClick`; `WorkItemCard` só passa `onOpenContact`).
  */
-export function ContactChip({ contactName, avatarUrl, onClick }: Props) {
+export function ContactChip({ contactName, avatarUrl, contactType, onClick }: Props) {
   const colors = getAvatarColor(contactName || '?');
   const initials = getInitials(contactName);
+  // Selo do tipo: `contact_type` sem valor cai no default da coluna ('cliente').
+  // Valor fora dos 6 canonicos nao vira selo.
+  const selo = contactType && !(contactType in TIPOS_DE_CONTATO) ? null : TIPOS_DE_CONTATO[contactType ?? 'cliente'] ?? null;
   return (
     <button
       type="button"
@@ -35,6 +52,14 @@ export function ContactChip({ contactName, avatarUrl, onClick }: Props) {
         </span>
       )}
       <span className="truncate">{contactName}</span>
+      {selo && (
+        <span
+          data-testid="contact-chip-type"
+          className="shrink-0 rounded-full bg-primary/15 px-1 text-[9px] font-semibold uppercase tracking-wide"
+        >
+          {selo}
+        </span>
+      )}
     </button>
   );
 }

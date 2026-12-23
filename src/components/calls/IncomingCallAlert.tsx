@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, forwardRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Phone, PhoneOff, Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -62,6 +62,9 @@ function identidadeDaChamada(chamada: IncomingCall): string {
 
 export const IncomingCallAlert = forwardRef<HTMLDivElement>(
   function IncomingCallAlert(_props, ref) {
+  // T75: o banner desce do topo com mola e o icone pulsa. Sob
+  // `prefers-reduced-motion` o banner aparece no lugar e o icone para de pulsar.
+  const reduzirMovimento = useReducedMotion();
   const { incomingCall, dismissCall } = useIncomingCallListener();
   const { settings: notifSettings, isQuietHours } = useNotificationSettings();
   // Atender/ignorar são encaminhados pelo CANAL da notificação
@@ -233,10 +236,10 @@ export const IncomingCallAlert = forwardRef<HTMLDivElement>(
   return (
     <AnimatePresence>
       <motion.div
-        initial={{ y: -100, opacity: 0, scale: 0.9 }}
+        initial={reduzirMovimento ? false : { y: -100, opacity: 0, scale: 0.9 }}
         animate={{ y: 0, opacity: 1, scale: 1 }}
-        exit={{ y: -100, opacity: 0, scale: 0.9 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+        exit={reduzirMovimento ? undefined : { y: -100, opacity: 0, scale: 0.9 }}
+        transition={reduzirMovimento ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 25 }}
         className="fixed top-4 right-4 z-[9999] w-80"
       >
         <div className="bg-card border border-border rounded-2xl shadow-2xl overflow-hidden">
@@ -248,8 +251,8 @@ export const IncomingCallAlert = forwardRef<HTMLDivElement>(
               : "bg-success"
           )}>
             <motion.div
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ repeat: Infinity, duration: 1.5 }}
+              animate={reduzirMovimento ? undefined : { scale: [1, 1.2, 1] }}
+              transition={reduzirMovimento ? undefined : { repeat: Infinity, duration: 1.5 }}
             >
               {incomingCall.is_video ? <Video className="h-4 w-4" /> : <Phone className="h-4 w-4" />}
             </motion.div>
