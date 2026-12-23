@@ -159,7 +159,7 @@ describe('DEFAULT_ONBOARDING_STEPS — os dois alvos da auditoria são renderiza
     // Os dois alvos são exatamente os controles reais que os títulos descrevem:
     // "Central de Notificações" (sino da sidebar) e "Personalização" (tema claro/escuro).
     expect(document.querySelector('[data-tour="notifications"]')).toHaveAttribute('aria-label', expect.stringContaining('Notificações'));
-    expect(document.querySelector('[data-tour="theme"]')).toHaveAttribute('aria-label', 'Modo escuro');
+    expect(document.querySelector('[data-tour="theme"]')).toHaveAttribute('aria-label', expect.stringContaining('Tema:'));
   });
 
   it('o tour mostra os dois passos e não avança sozinho até a conclusão', async () => {

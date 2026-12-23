@@ -32,7 +32,7 @@ begin
       'Authorization', 'Bearer ' || v_anon_key,
       'x-cron-secret', v_cron_secret
     ),
-    timeout_milliseconds := 30000
+    timeout_milliseconds := 120000
   );
 end;
 $function$
