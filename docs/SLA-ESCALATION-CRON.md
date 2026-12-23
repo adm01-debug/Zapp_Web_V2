@@ -264,10 +264,10 @@ O webhook de escalação pode ser configurado no n8n para:
 1. Receber payload JSON com dados da violação
 2. Rotear por nível de escalação
 3. Enviar WhatsApp para supervisor/gerente
-4. Atualizar status no Bitrix24
+4. Atualizar o status no CRM 360 interno (o Bitrix24 saiu do ecossistema em 2026-12-21)
 
 **Endpoint sugerido:** `POST https://n8n.atomicabr.com.br/webhook/sla-escalation`
 
 ---
 
-**Última atualização:** 2026-04-11
+**Última atualização:** 2026-12-21 (Bitrix24 removido do passo 4)

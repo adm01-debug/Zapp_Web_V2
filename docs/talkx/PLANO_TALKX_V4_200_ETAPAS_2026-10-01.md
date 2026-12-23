@@ -1,7 +1,7 @@
 # Talk X · Campanhas — Plano V4: 200 etapas para o módulo ter tudo o que as 17 imagens mostram
 
 **Gerado em:** 2026-10-01 · **Base do levantamento:** `main` `3d09433` e banco `tnnnlkbymytvtqngbbqh` conferido ao vivo em 01/10
-**Estado:** vigente (X001 executada em 2026-11-01)
+**Estado:** vigente (X001 executada em 2026-11-01) · **Atualização 2026-12-21:** a X039 (vendas ganhas do Bitrix24) foi **cancelada** — o Bitrix24 saiu do ecossistema (Onda 1 do plano `docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md`); a venda fechada passa a entrar pelo webhook de conversão do `talkx-link` (X041)
 **Substitui:** as etapas ainda em aberto do V3 (**V27–V100**); **V01–V11** já na `main` e **V12–V26 entregues com PR** (V22 #1464, V23 #1475, V24 #1498, V25 #1508, V26 #1520/#1526/#1532; as demais, V12–V21, entregues por migration — registro completo no [V3 congelado](PLANO_TALKX_V3_100_ETAPAS_2026-09-29.md)).
 
 Arquivos deste plano:
@@ -241,7 +241,7 @@ O texto completo de cada etapa (Hoje, Fazer, Aceite) está no arquivo da fase. "
 | X036 | Vincular em lote contatos do ZAPP ao CRM 360 por telefone, com trilha e divergências | dados | banco + edge + cron | sim | sim | — |
 | X037 | Criar a projeção `talkx_contact_attributes` com RLS e os atributos de fonte local | dados | banco + cron | sim | — | X036 |
 | X038 | Atualizar a projeção com dados do CRM 360 por job em lotes, com limite e métricas | dados | edge + banco + cron | sim | sim | X036, X037 |
-| X039 | Trazer negócios ganhos do Bitrix24 para `contact_purchases` em modo somente leitura | dados | banco + edge + cron | sim | sim | X036 |
+| ~~X039~~ | **CANCELADA em 2026-12-21** (Bitrix24 removido). ~~Trazer negócios ganhos do Bitrix24 para `contact_purchases` em modo somente leitura~~ | dados | banco + edge + cron | sim | sim | X036 |
 | X040 | Calcular recência, frequência, valor e segmento RFM a partir das compras locais | dados | banco + cron | sim | — | X037, X039 |
 | X041 | Registrar negócio ganho como conversão na janela de atribuição; receita e ROI | motor, 14, 07 | banco + cron | sim | — | X021, X028, X039 |
 
