@@ -63,7 +63,7 @@ export function useEvaluatedFeatureFlags() {
   return useQuery({
     queryKey: EVALUATED_FEATURE_FLAGS_QUERY_KEY,
     queryFn: async (): Promise<string[]> => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as EvaluateFeatureFlagsRpc;
+      const rpc = (supabase as unknown as { rpc: EvaluateFeatureFlagsRpc }).rpc.bind(supabase);
       const { data, error } = await rpc('evaluate_feature_flags');
       if (error) throw new Error(error.message);
       return (data ?? []) as string[];
