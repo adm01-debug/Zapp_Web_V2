@@ -25,7 +25,7 @@ partir do código e falha quando:
 | B | 2 |
 | C | 10 |
 | D | 9 |
-| E | 8 |
+| E | 7 |
 | **total** | **101** |
 
 ## Tabela
@@ -128,13 +128,13 @@ partir do código e falha quando:
 | `tarefas-inbox` | D | `supabase/config.toml:139` |
 | `voice-agent` | A | `src/hooks/voice/processTranscript.ts:12` |
 | `voice-changer` | A | `src/components/inbox/VoiceChangerPicker.tsx:246` |
-| `voice-copilot-action` | A | `src/hooks/voice/consultaDeConversa.ts:114` |
+| `voice-copilot-action` | A | `src/hooks/voice/acaoDeEscritaDeVoz.ts:115` ? `src/hooks/voice/consultaDeConversa.ts:114` ? `supabase/functions/_shared/voice-consulta.ts:185` |
 | `webauthn` | A | `src/hooks/auth/useWebAuthn.ts:51` · `src/hooks/auth/useWebAuthn.ts:83` · `src/hooks/auth/useWebAuthn.ts:106` · `src/hooks/auth/useWebAuthn.ts:136` |
 | `webhook-diagnostic` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:95` |
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
 
-## Órfãs (11) — GATE B
+## Órfãs (7) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
