@@ -7,9 +7,9 @@
     "sha256": "3e25475de9595330ebe633010e5235bb590cf535cdfa94e833fa85844d09bcb5"
   },
   "summary": {
-    "function_count": 102,
-    "source_file_count": 221,
-    "verify_jwt_true": 80,
+    "function_count": 101,
+    "source_file_count": 220,
+    "verify_jwt_true": 79,
     "verify_jwt_false": 22
   },
   "orphan_allowlist": ["bitrix-api", "sicoob-bridge", "sicoob-bridge-reply", "sync-call-records"],
@@ -1023,11 +1023,6 @@
       "path": "supabase/functions/status/index.ts",
       "bytes": 1387,
       "sha256": "c8755e89ba4845fde2a0d17ff8a628dae338e98af740bef18038bcd0a7a8160c"
-    },
-    {
-      "path": "supabase/functions/sync-call-records/index.ts",
-      "bytes": 11585,
-      "sha256": "cd812dc72104bfd22bbeff1a0d29cb549206dc0ada47c05b277683ee15744d74"
     },
     {
       "path": "supabase/functions/talkx-ai/index.ts",
@@ -3048,22 +3043,6 @@
       ]
     },
     {
-      "name": "sync-call-records",
-      "entrypoint": "supabase/functions/sync-call-records/index.ts",
-      "verify_jwt": true,
-      "source_sha256": "b147fb1c34dead7e62bad25ee44e12f4f26ca3359884e3e475cb040a592a5244",
-      "source_files": [
-        "supabase/functions/_shared/cors-origins.ts",
-        "supabase/functions/_shared/cron-secret-auth.ts",
-        "supabase/functions/_shared/hmac-validation.ts",
-        "supabase/functions/_shared/rate-limit-log.ts",
-        "supabase/functions/_shared/redact-pii.ts",
-        "supabase/functions/_shared/request-policy.ts",
-        "supabase/functions/_shared/validation.ts",
-        "supabase/functions/sync-call-records/index.ts"
-      ]
-    },
-    {
       "name": "talkx-ai",
       "entrypoint": "supabase/functions/talkx-ai/index.ts",
       "verify_jwt": true,
@@ -3386,5 +3365,5 @@
       ]
     }
   ],
-  "manifest_sha256": "013d783da0099d13b64f3ab4cfc36c19737c4068d29920ffc34cc6e4e5d77b46"
+  "manifest_sha256": "3cfcbb8d6fdb58fbf923f9506aded12b94fe00cf2015cc873868568cbb89a079"
 }
