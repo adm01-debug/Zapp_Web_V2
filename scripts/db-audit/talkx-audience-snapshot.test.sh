@@ -21,7 +21,7 @@ set -euo pipefail
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 migration_x016="$repo_root/supabase/migrations/20261002391230_talkx_audience_rpc.sql"
 migration_x017="$repo_root/supabase/migrations/20261002421230_talkx_audience_snapshot.sql"
-postgres_image="${TALKX_AUDIENCE_SNAPSHOT_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${TALKX_AUDIENCE_SNAPSHOT_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="talkx-audience-snapshot-test-$$"
 test_password="talkx_audience_snapshot_test_only"
 
@@ -80,16 +80,16 @@ campaign_segment='50000000-0000-0000-0000-000000000001'
 campaign_save='50000000-0000-0000-0000-000000000002'
 
 psql_test >/dev/null <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
 CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
   SELECT COALESCE(NULLIF(current_setting('request.jwt.claim.role', true), ''), current_user)
 $$;
-CREATE ROLE anon;
-CREATE ROLE authenticated;
-CREATE ROLE service_role;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role; END IF; END $zap$;
 
 CREATE TABLE public.profiles (
   id uuid PRIMARY KEY,

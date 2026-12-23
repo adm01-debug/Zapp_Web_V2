@@ -43,9 +43,9 @@ BEGIN;
 -- Superfície mínima à mão (formas REAIS: UNIQUE, CHECK de origem e ACL das
 -- migrations do bloco 03; corpo ANTERIOR da RPC como estado inicial)
 -- ---------------------------------------------------------------------------
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $$;
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $$;
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $$;
 
 CREATE TABLE public.contacts (
   id    uuid PRIMARY KEY DEFAULT gen_random_uuid(),

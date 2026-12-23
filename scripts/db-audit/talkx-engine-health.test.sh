@@ -81,7 +81,7 @@ assert_has() {
 
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 docker info >/dev/null 2>&1 || fail 'Docker daemon nao acessivel'
-pg_image="${TALKX_X033_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+pg_image="${TALKX_X033_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 docker run --rm -d --name "$cid" -e POSTGRES_PASSWORD=talkx_x033_test_only "$pg_image" >/dev/null
 
 ready=false
@@ -103,15 +103,16 @@ r_stall='e0000000-0000-0000-0000-000000000001'
 
 # ── fixtures (o suficiente para o delta de X033 rodar) ────────────────────────
 psql_exec >/dev/null <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 GRANT USAGE ON SCHEMA auth TO PUBLIC;
 CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
   SELECT COALESCE(NULLIF(current_setting('request.jwt.claim.role', true), ''), current_user) $$;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $zap$;
+ALTER ROLE service_role BYPASSRLS;
 GRANT USAGE ON SCHEMA public, auth TO anon, authenticated, service_role;
 
 CREATE TABLE public.profiles (

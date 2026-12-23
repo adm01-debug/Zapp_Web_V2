@@ -96,7 +96,7 @@ export function useContactSlaTimeline(
             supabase
               .from('conversation_events')
               .select(
-                'id, event_type, created_at, to_agent_id, to_queue_id, to_agent:profiles!conversation_events_to_agent_id_fkey(id, name), to_queue:queues!conversation_events_to_queue_id_fkey(id, name)',
+                'id, event_type, created_at, metadata, to_agent_id, to_queue_id, to_agent:profiles!conversation_events_to_agent_id_fkey(id, name), to_queue:queues!conversation_events_to_queue_id_fkey(id, name)',
               )
               .eq('contact_id', cid)
               .in('event_type', [...SLA_TRANSFER_EVENT_TYPES, ...SLA_ASSIGN_EVENT_TYPES])

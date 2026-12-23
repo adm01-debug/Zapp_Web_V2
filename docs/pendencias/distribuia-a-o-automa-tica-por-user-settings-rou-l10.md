@@ -59,7 +59,19 @@ O card dava duas saídas — remover do doc ou implementar. A saída tomada foi 
   `reassign_absent_agents`, `skill_based_assign` (por habilidade).
   Os campos `auto_assignment_enabled` / `auto_assignment_method` / `inactivity_timeout` de
   `user_settings` são legado sem leitor — não são anunciados em UI.
-
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: DIVERGENTE
 <!-- origem 3844 --> - **Falta**: remover do doc ou implementar
+<!-- origem 3963 --> - **Estado**: DIVERGENTE
+<!-- origem 3963 --> - **Falta**: remover do doc ou implementar
+<!-- origem 4034 --> - **Estado**: ✅ ENTREGUE (implementado por outro caminho; conferido em 13/12/2026)
+<!-- origem 4034 --> - **Falta**: nada funcional. Sobra limpeza opcional dos 3 campos legados de `user_settings` (exige DDL).
+<!-- origem 4034 --> - **Verificado em 13/12/2026**: a configuração de distribuição existe **na fila**, não em
+<!-- origem 4034 -->   `user_settings`: `src/components/queues/CreateQueueDialog.tsx` e `EditQueueDialog.tsx` expõem
+<!-- origem 4034 -->   "Método de distribuição" (`round_robin` / `least_busy` / `skill`), `QueueCard.tsx` mostra o método
+<!-- origem 4034 -->   ativo e há testes (`EditQueueDialog.roteamento.test.tsx`, `QueueCard.roteamento.test.tsx`).
+<!-- origem 4034 -->   No banco de produção existem as funções que executam cada método: `auto_assign_contact`,
+<!-- origem 4034 -->   `auto_assign_to_queue_agent`, `reassign_overloaded_agents` (menor carga),
+<!-- origem 4034 -->   `reassign_absent_agents`, `skill_based_assign` (por habilidade).
+<!-- origem 4034 -->   Os campos `auto_assignment_enabled` / `auto_assignment_method` / `inactivity_timeout` de
+<!-- origem 4034 -->   `user_settings` são legado sem leitor — não são anunciados em UI.

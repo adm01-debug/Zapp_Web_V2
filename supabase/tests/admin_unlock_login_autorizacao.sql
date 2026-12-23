@@ -66,12 +66,12 @@
 BEGIN;
 
 -- ── Superficie minima (ambiente; o contrato vem das migrations logo abaixo) ──
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
-CREATE ROLE zz_public_probe NOLOGIN;   -- sonda de PUBLIC (membro implicito de PUBLIC, e so)
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $$;
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $$;
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $$;
+DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'zz_public_probe') THEN CREATE ROLE zz_public_probe NOLOGIN; END IF; END $$;   -- sonda de PUBLIC (membro implicito de PUBLIC, e so)
 
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT nullif(coalesce(
     nullif(current_setting('request.jwt.claim.sub', true), ''),

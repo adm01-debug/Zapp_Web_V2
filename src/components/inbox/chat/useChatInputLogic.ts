@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { useIsMobile } from '@/hooks/ui/use-mobile';
 import { AuthService } from '@/services/auth.service';
 import { log } from '@/lib/logger';
+import { registrarBloqueioRecarga } from '@/lib/reload-blockers';
 import {
   inboxDraftStorageKey,
   purgeLegacyInboxDrafts,
@@ -125,6 +126,14 @@ export function useChatInputLogic({
   // O rascunho antigo (`chat_draft_<contato>`, sem dono) sai sem leitura na montagem:
   // o texto gravado antes deste cartão não pertence a ninguém identificável.
   useEffect(() => { purgeLegacyInboxDrafts(); }, []);
+
+  // Texto digitado e ainda nao enviado segura a recarga automatica de deploy: a atualizacao
+  // recarrega a pagina e o compositor nao guarda o que estava nele. Espacos sozinhos nao contam.
+  const temTextoDigitado = inputValue.trim().length > 0;
+  useEffect(() => {
+    if (!temTextoDigitado) return;
+    return registrarBloqueioRecarga('texto-no-compositor');
+  }, [temTextoDigitado]);
 
   // Auto-save drafts
   useEffect(() => {

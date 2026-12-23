@@ -30,7 +30,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261205210000_sl062_departments_segredo_vault.sql"
-postgres_image="${SL062_VAULT_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${SL062_VAULT_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-sl062-vault-test-$$"
 tmp_base="${TMPDIR:-$repo_root/.tmp}"
 tmp_dir="$tmp_base/zapp-v2-sl062-vault-test.$$"
@@ -87,7 +87,7 @@ psql_db postgres 'CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; C
 
 # ?? estado ANTERIOR (depois de F10) + Vault FALSO ????????????????????????????????????????????
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
   AS $$ SELECT coalesce(
        nullif(current_setting('request.jwt.claim.sub', true), ''),

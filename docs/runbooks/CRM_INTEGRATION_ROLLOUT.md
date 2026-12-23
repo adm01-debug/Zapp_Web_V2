@@ -258,3 +258,4 @@ sobe 15 em relação ao valor de antes do reenvio (5 em 13/12).
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 -->   preservando a chave idempotente.
+<!-- origem 3963 -->   preservando a chave idempotente.

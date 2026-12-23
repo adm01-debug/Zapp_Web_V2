@@ -4,7 +4,7 @@ import { useAuth } from '@/hooks/auth/useAuth';
 import { useTextToSpeech } from '@/hooks/communication/useTextToSpeech';
 import { useUserSettings } from '@/hooks/system/useUserSettings';
 import { useSendTeamMessage, useDeleteTeamMessage, useEditTeamMessage, useToggleMuteConversation, TeamMessage, TeamConversation } from '@/hooks/chat/useTeamChat';
-import { useRenameConversation, useRemoveConversationMember, useSetTeamMemberRole, useLeaveConversation, useDeleteConversation, useSetTeamMemberFlags } from '@/hooks/team-chat/useTeamChatMutations';
+import { useRenameConversation, useRemoveConversationMember, useSetTeamMemberRole, useLeaveConversation, useArchiveConversation, useSetTeamMemberFlags } from '@/hooks/team-chat/useTeamChatMutations';
 import { useTeamMessages, type TeamMessageEvent } from '@/hooks/team-chat/useTeamMessages';
 import { useTeamMessageReactions } from '@/hooks/team-chat/useTeamMessageReactions';
 import { useTeamTyping } from '@/hooks/team-chat/useTeamTyping';
@@ -16,6 +16,7 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { uploadTeamMedia, TEAM_CHAT_FILES_BUCKET } from '@/hooks/team-chat/uploadTeamMedia';
 import { toast } from 'sonner';
+import { copiarTexto } from '@/lib/clipboard';
 
 const log = getLogger('TeamChatPanel');
 
@@ -136,7 +137,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   const removeMemberMutation = useRemoveConversationMember();
   const setMemberRoleMutation = useSetTeamMemberRole();
   const leaveMutation = useLeaveConversation();
-  const deleteConvMutation = useDeleteConversation();
+  const archiveConvMutation = useArchiveConversation();
   const flagsMutation = useSetTeamMemberFlags();
   const reactions = useTeamMessageReactions(conversation.id);
 
@@ -405,7 +406,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   }, []);
 
   const handleCopyMessage = useCallback((content: string) => {
-    void navigator.clipboard.writeText(content).then(() => toast.success('Copiado!'));
+    void copiarTexto(content).then((ok) => (ok ? toast.success('Copiado!') : toast.error('Não foi possível copiar')));
   }, []);
 
   // R2-INB-058 (#350-B): o chamador precisa saber se o áudio foi enviado.
@@ -558,7 +559,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     removeMemberMutation,
     setMemberRoleMutation,
     leaveMutation,
-    deleteConvMutation,
+    archiveConvMutation,
     flagsMutation,
     tts,
     reactions,

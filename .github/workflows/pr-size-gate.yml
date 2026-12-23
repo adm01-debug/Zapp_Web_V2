@@ -1,0 +1,78 @@
+# docs:
+#   gatilho: pull_request (opened, synchronize, reopened) em qualquer branch
+#   prova: aplica a label `size/XL` quando additions+deletions do PR passam de 800 linhas (advisory)
+#   falha: nunca falha o check — é só aviso visual pela label; não bloqueia merge
+#   avisa: autor e revisores pela label na PR
+
+name: PR size gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+permissions: {}
+
+concurrency:
+  group: pr-size-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  size-gate:
+    name: 📏 PR size gate (advisory)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: 📏 Aplicar/remover label size/XL (limite 800 linhas)
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const LIMITE = 800;
+            const LABEL = 'size/XL';
+            const pr = context.payload.pull_request;
+            const total = (pr.additions ?? 0) + (pr.deletions ?? 0);
+
+            const { data: labels } = await github.rest.issues.listLabelsOnIssue({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: pr.number,
+            });
+            const temLabel = labels.some((l) => l.name === LABEL);
+
+            if (total > LIMITE && !temLabel) {
+              try {
+                await github.rest.issues.addLabels({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: pr.number,
+                  labels: [LABEL],
+                });
+              } catch (err) {
+                if (err.status !== 404) throw err;
+                await github.rest.issues.createLabel({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  name: LABEL,
+                  color: 'B60205',
+                  description: `PR com mais de ${LIMITE} linhas alteradas (advisory, não bloqueia)`,
+                });
+                await github.rest.issues.addLabels({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: pr.number,
+                  labels: [LABEL],
+                });
+              }
+            } else if (total <= LIMITE && temLabel) {
+              await github.rest.issues.removeLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                name: LABEL,
+              });
+            }

@@ -44,6 +44,7 @@ const MIGRATION_GUARDA_CRON = join(ROOT, 'supabase/migrations/20261204160000_lgp
 const MIGRATION_GATILHO = join(ROOT, 'supabase/migrations/20261011151650_edit_message_rpc.sql');
 const MIGRATION_FIX = join(ROOT, 'supabase/migrations/20261204200000_lgpd1_gatilho_aceita_expurgo.sql');
 const CONTAINER = `zapp-v2-lgpd-gatilho-${process.pid}`;
+const IMAGE = process.env.ZAPP_DB_AUDIT_POSTGRES_IMAGE || 'postgres:17-alpine';
 const DOCKER = resolverExecutavel('docker');
 const PSQL = ['exec', CONTAINER, 'psql', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres', '-d', 'postgres'];
 
@@ -123,9 +124,11 @@ const CHAMADA_DO_CRON = `RESET ALL; SELECT public.lgpd_purge_por_prazo(500)`;
  * NAO entra aqui porque quem a cria e a 20261128190000.
  */
 const PRE_SQL = `
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN BYPASSRLS;
+-- Idempotente: o pre.sql roda no cluster compartilhado do docker-shim, onde
+-- um contrato anterior ja pode ter criado as roles.
+DO $pre$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END $pre$;
+DO $pre$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END $pre$;
+DO $pre$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END $pre$;
 
 CREATE SCHEMA auth;
 
@@ -230,7 +233,7 @@ test('LGPD-1: o gatilho de conteudo deixa o expurgo por prazo rodar (Postgres de
 
   const tmp = mkdtempSync(join(tmpdir(), 'lgpd-gatilho-'));
   try {
-    docker(['run', '--rm', '-d', '--name', CONTAINER, '-e', 'POSTGRES_PASSWORD=test_only', 'postgres:17-alpine']);
+    docker(['run', '--rm', '-d', '--name', CONTAINER, '-e', 'POSTGRES_PASSWORD=test_only', IMAGE]);
     let pronto = 0;
     for (let i = 0; i < 90 && pronto < 2; i += 1) {
       const r = spawnSync(DOCKER, [...PSQL, '-c', 'SELECT 1'], { encoding: 'utf8' });

@@ -24,7 +24,7 @@ set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 migrations_dir="$repo_root/supabase/migrations"
-postgres_image="${MULTIPLIX_RLS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${MULTIPLIX_RLS_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="multiplix-rls-test-$$"
 test_password="multiplix_rls_test_only"
 
@@ -66,7 +66,7 @@ start_postgres || fail 'PostgreSQL de teste não iniciou'
 
 # ── infraestrutura que o Supabase fornece (auth, vault, cron, pg_net) ──────────
 psql_test >/dev/null <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE SCHEMA vault;
 CREATE SCHEMA net;
 CREATE SCHEMA cron;
@@ -84,9 +84,9 @@ CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   )::uuid
 $$;
 
-CREATE ROLE anon;
-CREATE ROLE authenticated;
-CREATE ROLE service_role;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role; END IF; END $zap$;
 -- No Supabase o service_role tem BYPASSRLS: e assim que a edge (service key)
 -- escreve direto nas tabelas do modulo sem policy para ele.
 ALTER ROLE service_role BYPASSRLS;

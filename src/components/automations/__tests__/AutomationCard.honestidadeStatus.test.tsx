@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { AutomationCard } from '../AutomationCard';
 import type { AutomationRow } from '../useAutomations';
@@ -67,6 +67,7 @@ describe('AutomationCard — status reflete o motor real (L-05)', () => {
     );
 
     expect(screen.getByText('Pausada')).toBeTruthy();
+    expect(screen.queryByText('Ativa')).toBeNull();
   });
 
   it('o title da automação ligada avisa que ela dispara sozinha', () => {

@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { Edit2, Trash2, Copy, Play, ArrowRight } from 'lucide-react';
+import { Edit2, Trash2, Copy, Play, ArrowRight, History } from 'lucide-react';
 import { Zap } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -19,9 +19,12 @@ interface AutomationCardProps {
   onEdit: () => void;
   onDelete: () => void;
   onDuplicate: () => void;
+  /** Só chega para quem a RLS de `automation_executions` deixa ler
+   *  (admin/supervisor); sem ela o botão não aparece. */
+  onHistory?: () => void;
 }
 
-export function AutomationCard({ automation, onToggle, onEdit, onDelete, onDuplicate }: AutomationCardProps) {
+export function AutomationCard({ automation, onToggle, onEdit, onDelete, onDuplicate, onHistory }: AutomationCardProps) {
   // CT-70 — com "reduzir movimento" ligado, o card entra já no estado final.
   const prefersReducedMotion = useReducedMotion();
   const triggerInfo = TRIGGER_TYPES.find(t => t.type === automation.trigger_type);
@@ -84,6 +87,9 @@ export function AutomationCard({ automation, onToggle, onEdit, onDelete, onDupli
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <Switch checked={automation.is_active} onCheckedChange={onToggle} />
+          {onHistory && (
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onHistory} aria-label={`Histórico de ${automation.name}`}><History className="w-4 h-4" /></Button>
+          )}
           <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onEdit} aria-label="Editar automação"><Edit2 className="w-4 h-4" /></Button>
           <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onDuplicate} aria-label="Duplicar automação"><Copy className="w-4 h-4" /></Button>
           <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={onDelete} aria-label="Excluir automação"><Trash2 className="w-4 h-4" /></Button>

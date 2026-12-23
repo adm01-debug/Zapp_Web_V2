@@ -193,3 +193,24 @@ instancia da linha (colaborador/grupo) -> `external_channel_routing` do
 projeto/audiencia -> conexao `is_default` do Zapp -> `EVOLUTION_INSTANCE_NAME`
 (reserva). Sem nenhuma delas a edge falha fechada: mandar pela conexao errada
 entregaria mensagem da empresa por um numero que o colaborador nao reconhece.
+
+## Quem olha o canal no app (Admin -> Ecossistema)
+
+Ate 17/12/2026 nada disso tinha tela: projeto, chave, colaborador espelhado,
+grupo e envio so apareciam em SQL. A aba **Ecossistema** (Admin, visivel para
+admin e supervisor) le as tabelas acima direto pelo PostgREST — sem RPC nova e
+sem policy nova: quem barra e a RLS que ja existe (`external_*_admin_*` exigem
+`is_admin_or_supervisor(auth.uid())`).
+
+- `src/hooks/admin/useEcossistemaIntegracoes.ts` — leitura e cruzamento
+- `src/components/admin/EcossistemaTab.tsx` — indicadores e as 3 listas
+
+O que a tela mostra: projetos (com situacao `Sem cadastro`, `Desligado`,
+`Sem chave`, `N falha(s)` ou `Em dia`), envios recentes e as pessoas e grupos
+espelhados. Projeto que aparece no log ou na chave sem linha em
+`external_projects` vira linha `Sem cadastro` — e exatamente a falha que
+derruba envio.
+
+`external_project_keys.api_key_hash` **nunca** e selecionado: a tela diz que a
+chave existe e esta ativa, nunca o material dela. Telefone do colaborador sai
+mascarado (so os 4 ultimos digitos).

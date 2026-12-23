@@ -45,3 +45,7 @@ Nenhuma registrada.
 <!-- origem 3844 --> - **Existe hoje** (evidência da auditoria): não existe no catálogo
 <!-- origem 3844 --> - **Falta**: Criar
 <!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3963 --> - **Estado**: NÃO IMPLEMENTADO
+<!-- origem 3963 --> - **Existe hoje** (evidência da auditoria): não existe no catálogo
+<!-- origem 3963 --> - **Falta**: Criar
+<!-- origem 3963 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).

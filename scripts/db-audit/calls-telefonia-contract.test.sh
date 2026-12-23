@@ -15,7 +15,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20260926800000_calls_telefonia_v2.sql"
 migration_fix_notes="$repo_root/supabase/migrations/20260926900000_fix_set_call_agent_notes_null_profile.sql"
 migration_fix_owner="$repo_root/supabase/migrations/20260927100000_fix_set_call_agent_notes_null_owner.sql"
-postgres_image="${CALLS_TELEFONIA_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+postgres_image="${CALLS_TELEFONIA_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17-alpine}}"
 container_name="zapp-v2-calls-telefonia-test-$$"
 
 cleanup() {
@@ -86,10 +86,10 @@ done
 # com as colunas antigas, o CHECK de status estreito e as 3 policies existentes.
 psql_sql "
   CREATE EXTENSION IF NOT EXISTS pgcrypto;
-  CREATE SCHEMA auth;
-  CREATE ROLE anon NOLOGIN;
-  CREATE ROLE authenticated NOLOGIN;
-  CREATE ROLE service_role NOLOGIN BYPASSRLS;
+  CREATE SCHEMA IF NOT EXISTS auth;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF; END \$zap\$;
+  DO \$zap\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF; END \$zap\$;
   CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
     AS \$\$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid \$\$;
 

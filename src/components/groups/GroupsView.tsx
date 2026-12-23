@@ -30,6 +30,7 @@ import { useGroupsManager, GROUP_CATEGORIES } from '@/hooks/chat/useGroupsManage
 import { GroupEphemeralDialog, JoinGroupByInviteDialog } from './GroupEvolutionDialogs';
 import { useIsUnsupported } from '@/hooks/evolution/useUnsupportedActions';
 import { consumirBroadcastPendente, lerBroadcastPendente } from '@/lib/broadcastPendente';
+import { copiarTexto } from '@/lib/clipboard';
 
 export function GroupsView() {
   // Lido do link externo antes dos outros estados: define a seleção inicial dos
@@ -295,7 +296,7 @@ export function GroupsView() {
                           <DropdownMenuItem onClick={(e) => { e.stopPropagation(); selectGroup(group.id); setIsBroadcastOpen(true); }}>
                             <MessageSquare className="w-4 h-4 mr-2" />Enviar mensagem
                           </DropdownMenuItem>
-                          <DropdownMenuItem onClick={(e) => { e.stopPropagation(); void navigator.clipboard.writeText(group.group_id); toast.success('ID copiado!'); }}>
+                          <DropdownMenuItem onClick={(e) => { e.stopPropagation(); void copiarTexto(group.group_id).then((ok) => (ok ? toast.success('ID copiado!') : toast.error('Não foi possível copiar'))); }}>
                             <LinkIcon className="w-4 h-4 mr-2" />Copiar ID
                           </DropdownMenuItem>
                           {group.is_admin && !temporariasIndisponivel && (

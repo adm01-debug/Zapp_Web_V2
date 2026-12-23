@@ -62,6 +62,8 @@ function makeBuilder(table: string) {
     filters.push([col, val]);
     return builder;
   });
+  // ZAPP-14: o catalogo filtra `archived_at IS NULL`.
+  builder.is = vi.fn(() => builder);
   builder.order = vi.fn((col: string, opts?: { ascending?: boolean }) => {
     sortCol = col;
     sortAsc = opts?.ascending ?? true;

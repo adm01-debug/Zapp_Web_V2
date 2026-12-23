@@ -70,7 +70,9 @@ vi.mock('@/integrations/supabase/client', () => {
   const from = (table: string) => {
     if (table === 'whatsapp_connections') {
       return {
+        // Audit ZAPP-15: listagem esconde conexão desativada (`is('removed_at', null)`).
         select: () => ({
+          is: () => ({ order: () => Promise.resolve({ data: h.conexoes, error: null }) }),
           order: () => Promise.resolve({ data: h.conexoes, error: null }),
         }),
       };

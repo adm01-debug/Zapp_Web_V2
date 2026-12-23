@@ -15,6 +15,7 @@ import { TeamChatInputArea } from './TeamChatInputArea';
 import { TeamMessageItem } from './TeamMessageItem';
 import { TeamPerformancePanel } from './TeamPerformancePanel';
 import { useTeamChatPanel } from './useTeamChatPanel';
+import { useCRMAdminAccess } from '@/hooks/crm/useCRMAdminAccess';
 import { EnterDepartmentByCode } from './EnterDepartmentByCode';
 import { RequestDepartmentAccess } from './RequestDepartmentAccess';
 import { TeamChatAnnouncer, TeamChatSkipLink } from './TeamChatA11y';
@@ -32,7 +33,11 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
   const convAny = conversation as unknown as Record<string, unknown>;
   const isDeptChannel = !!(convAny.department_id);
   const profileDeptId = (s.profile as Record<string, unknown>)?.department_id as string | null | undefined;
-  const isChannelMember = !isDeptChannel || profileDeptId === convAny.department_id;
+  // TC-005: admin/supervisor lê qualquer canal de departamento. A lista ja mostrava
+  // esses canais (policy de `team_conversations`), mas o painel bloqueava em
+  // "Conteudo Protegido" e a policy de `team_messages` entregava zero mensagens.
+  const isAdmin = useCRMAdminAccess() === true;
+  const isChannelMember = !isDeptChannel || profileDeptId === convAny.department_id || isAdmin;
 
   // E73: render performance monitoring (dev only)
   const renderStartRef = useRef<number>(0);
@@ -258,10 +263,14 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
           currentUserId={s.profile?.id ?? ''}
           isRenamePending={s.renameConvMutation.isPending} isLeavePending={s.leaveMutation.isPending}
           isRoleChangePending={s.setMemberRoleMutation.isPending}
+          isArchivePending={s.archiveConvMutation.isPending}
           onRename={name => s.renameConvMutation.mutate({ conversationId: conversation.id, name })}
           onRemoveMember={profileId => s.removeMemberMutation.mutate({ conversationId: conversation.id, profileId })}
           onChangeMemberRole={(profileId, role) => s.setMemberRoleMutation.mutate({ conversationId: conversation.id, profileId, role })}
           onLeave={() => s.leaveMutation.mutate({ conversationId: conversation.id }, {
+            onSuccess: () => { s.setShowGroupManagement(false); onBack(); },
+          })}
+          onArchive={() => s.archiveConvMutation.mutate({ conversationId: conversation.id }, {
             onSuccess: () => { s.setShowGroupManagement(false); onBack(); },
           })} />
       )}
