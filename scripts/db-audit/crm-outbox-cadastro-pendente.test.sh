@@ -226,7 +226,22 @@ for _ in $(seq 1 60); do
   sleep 1
 done
 [[ "$pronto" == "1" ]] || fail "Postgres da mutacao nao subiu"
-trap 'docker rm -f "$container" "$mut_container" >/dev/null 2>&1 || true' EXIT
+# O trap so roda no EXIT, quando `container` ja aponta para o container da
+# mutacao (reatribuido na linha seguinte): sem guardar o nome do primeiro aqui
+# ele nunca e removido, e as roles que criou (anon/authenticated/service_role)
+# ficam no cluster compartilhado do job -- o contrato seguinte quebra com
+# `role "anon" already exists`. Um `docker rm` por container: o docker-shim
+# (E47) so processa um nome por chamada.
+#
+# A ORDEM e invertida de proposito -- mutacao primeiro, base depois. O shim so
+# dropa as roles nascidas DEPOIS do snapshot daquele container, e as tres
+# nasceram no BLOCO B: ja constavam do snapshot da mutacao, entao so o `rm` da
+# base pode remove-las. Removendo a base antes, o banco da mutacao ainda existe
+# e seus grants seguram as roles (`role "authenticated" cannot be dropped
+# because some objects depend on it`, run 50596419456 as 07:31:28), e o
+# `secdef-guard-check` seguinte morre com `role "authenticated" already exists`.
+base_container="$container"
+trap 'docker rm -f "$mut_container" >/dev/null 2>&1 || true; docker rm -f "$base_container" >/dev/null 2>&1 || true' EXIT
 container="$mut_container"
 mkdir -p /tmp/crm-outbox-mut
 mut=/tmp/crm-outbox-mut/migration.sql
