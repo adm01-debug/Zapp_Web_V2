@@ -29,11 +29,6 @@ export interface ClienteSupabase {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   channel(nome: string): any;
   removeChannel(canal: unknown): unknown;
-  /** A-06 (opcional): RPC e Storage, que só a fonte da tabela `tarefas` usa. */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  rpc?(funcao: string, args?: Record<string, unknown>): any;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  storage?: { from(bucket: string): any };
 }
 
 const TABELA = 'conversation_tasks';
