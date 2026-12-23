@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { SupervisorCopilot } from '../SupervisorCopilot';
 import { supabase } from '@/integrations/supabase/client';
@@ -56,8 +56,8 @@ const AGENTE = { id: 'p1', name: 'Ana', avatar: '', maxChats: 5, activeChats: 2,
 
 type RpcResult = { data: unknown; error: unknown };
 function mockRpc(byFn: Record<string, RpcResult>) {
-  vi.mocked(supabase.rpc).mockImplementation(((fn: string) =>
-    Promise.resolve(byFn[fn] ?? { data: null, error: { message: 'desconhecida' } })) as never);
+  (supabase.rpc as unknown as Mock).mockImplementation((fn: string) =>
+    Promise.resolve(byFn[fn] ?? { data: null, error: { message: 'desconhecida' } }));
 }
 
 async function contextoEnviado(pergunta = 'Quais filas estão em risco de SLA?'): Promise<string> {
