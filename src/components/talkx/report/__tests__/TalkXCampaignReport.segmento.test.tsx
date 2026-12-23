@@ -17,6 +17,14 @@ const { state } = vi.hoisted(() => ({
   state: { bySegment: [] as unknown[] },
 }));
 
+vi.mock('@/hooks/system/useUserRole', () => ({
+  // O relatorio passou a ler o papel para decidir o card "Tempo ate a resposta"
+  // (`useUserRole` chama `useAuth`, que exige AuthProvider). Estes casos nao sao
+  // sobre papel: fixam o papel sem permissao, que e o estado em que o card nao
+  // entra, e assim nada aqui muda de comportamento.
+  useUserRole: () => ({ isAdmin: false, isSupervisor: false }),
+}));
+
 vi.mock('@/hooks/system/useDownloadPermission', () => ({
   useDownloadPermission: () => ({ canDownload: false, isLoading: false }),
 }));

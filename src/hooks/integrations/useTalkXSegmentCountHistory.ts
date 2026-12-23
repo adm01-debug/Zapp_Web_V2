@@ -69,7 +69,7 @@ export function useSegmentCountTrend(segmentId: string | null | undefined, days 
     enabled: enabled && !!segmentId,
     staleTime: 5 * 60_000,
     queryFn: async (): Promise<SegmentCountTrend | null> => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as CountHistoryRpc;
+      const rpc = (supabase as unknown as { rpc: CountHistoryRpc }).rpc.bind(supabase);
       const { data, error } = await rpc('talkx_segment_count_history', { p_segment_id: segmentId as string, p_days: days });
       if (error) throw new Error(error.message ?? 'talkx_segment_count_history');
       return parseTrend(data);
