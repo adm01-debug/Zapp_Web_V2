@@ -1,6 +1,6 @@
 # Q05 — E2E quick-controls-volume.spec.ts (B1–B5)
 
-- **Estado**: IMPLEMENTADO (reverificado 12/12/2026)
+- **Estado**: ENTREGUE — IMPLEMENTADO (reverificado 12/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 06 · **Seção**: 3.5 Controles de volume da sidebar (S01–S50) e Volume de mídia (E01–E50)
 
@@ -42,3 +42,10 @@ Nenhuma registrada.
 ## Reverificação 12/12/2026
 
 **IMPLEMENTADO** — `e2e/quick-controls-volume.spec.ts` cobre os cinco bugs: B1 mouse, B2 toque (`page.touchscreen` + `hasTouch`, "B2: no TOQUE o painel abre e NÃO fecha ao soltar o dedo"), B3 dicas nos 6 botões, B4 restauração do volume e B5 roda do mouse ("B5: a roda do mouse só ajusta o volume com o painel ABERTO").
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (reverificado 12/12/2026)

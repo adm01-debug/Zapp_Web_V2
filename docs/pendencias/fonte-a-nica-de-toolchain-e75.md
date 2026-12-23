@@ -1,6 +1,6 @@
 # E75 — Fonte única de toolchain
 
-- **Estado**: PARCIAL
+- **Estado**: ENTREGUE
 - **Prioridade**: P3
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
 
@@ -38,3 +38,26 @@ Nenhuma registrada.
 
 - toolchain.json + nenhum YAML com versão literal
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Decisao ? 14/12/2026: alternativa formal aceita (drift-check ativo no CI)
+
+O proprio criterio do card admite "ou aceitar o drift-check como alternativa formal".
+Aceito, com o drift-check provado ativo:
+
+- `scripts/ci/check-workflow-pins.mjs` carrega `.github/toolchain.json` e exporta
+  `findToolchainDrift`/`loadToolchain`; `check-workflow-pins.unit.mjs` cobre o drift e
+  `replay-migrations-guard.unit.mjs:70` tambem o usa.
+- `.github/workflows/ci.yml:169` roda `node --test scripts/ci/*.unit.mjs` ? logo o
+  drift-check reprova o CI, e nao e apenas um script opcional de casa.
+- Medido nesta branch: `node scripts/ci/check-workflow-pins.mjs` ->
+  `OK: 26 workflows usam somente Actions fixadas por SHA, repositorios autorizados,
+  imagens com digest e as versoes de toolchain de .github/toolchain.json` (exit 0);
+  `node --test scripts/ci/check-workflow-pins.unit.mjs` -> 31/31 pass.
+- Os literais que a auditoria citou (bun `1.4.0`, playwright `1.65.1`,
+  supabase-cli `2.116.0`) hoje batem com o JSON ? o que o card exigia era ausencia de
+  divergencia, e ela e verificada.
+
+Nao adicionei step novo ao `ci.yml` porque mudanca de workflow exige autorizacao do dono
+(regra 8); a garantia ja existe via unit test do mesmo contrato.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL

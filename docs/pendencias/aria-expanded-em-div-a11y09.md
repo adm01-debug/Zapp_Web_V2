@@ -1,6 +1,6 @@
 # A11Y-09 — aria-expanded em div
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3497 (DASH-089)
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3497 (DASH-089)
   - Já estava na `main`: o `CollapsibleTrigger` envolve um `<button type="button">` (`ProgressiveDisclosureDashboard.tsx`) e o `SectionHeader` não tem mais onClick (sem toggle duplo). Prova em `src/components/dashboard/__tests__/ProgressiveDisclosure.a11y.test.tsx`.
   - Só esta linha de estado mudou; a conferência foi feita no PR #3517.
 - **Prioridade**: P2
@@ -40,3 +40,10 @@ Nenhuma registrada.
 
 - —
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3497) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3497 (DASH-089)

@@ -1,6 +1,6 @@
 # CT-001 — Medição inicial cliques/segundos
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3516
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR 3516
   - Spec `e2e/contatos-linha-de-base-jornada1.spec.ts` (projeto `chromium-contatos-linha-de-base`, deslogado e com backend mockado) mede Contatos → conversa aberta em 360 e 1280 px. Linha de base medida em 01/12/2026: rota card = 1 clique + 1 busca digitada; rota ficha = 2 cliques + 1 busca; da busca à conversa (`msJornada`) 2,4–3,1 s; com o recarregar da página no Vite de desenvolvimento (`ms`) 16,5–18,3 s.
   - Ressalva: tempo de interface com backend mockado e servidor de desenvolvimento; não inclui rede real nem o bundle de produção. É piso, não o tempo do vendedor em produção.
   - Fora: a spec não roda no CI de PR (entrar no `ci.yml` é mudança de workflow, do dono) e não afirma a meta 3 cliques / 5 s.
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Linha de base "3 cliques/5 s"
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR 3516

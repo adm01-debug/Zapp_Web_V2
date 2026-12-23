@@ -1,6 +1,6 @@
 # IA-087 — Validar citações
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3504
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR 3504
   - `chatbot-l1` injeta cada artigo com `[KB:<id> v:<updated_at>]` e pede `matched_article_id`; `_shared/ai-citations.ts` só aceita id de artigo injetado nesta chamada. A resposta devolve `matched_article` (título do banco), `matched_article_id`, `matched_article_version` e `citation_invalid`; citação inválida vira null + log, sem calar o bot; ausência escrita como `""`, `"null"` ou `"none"` conta como "não citou", não como inválida (`isCitationAbsent`).
   - "Versão" = `updated_at` do artigo — substituto até a versão com aprovação (IA-082, com DDL).
   - Fora: transferir/bloquear resposta por citação inválida (decisão de produto) e mostrar a citação na UI (não há consumidor hoje).
@@ -41,3 +41,10 @@ IA-082
 
 - IDs/versões verificáveis
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR 3504

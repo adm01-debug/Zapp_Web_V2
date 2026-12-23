@@ -1,6 +1,6 @@
 # PAR-077 — Roteador sticky + round-robin + skills
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3522
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3522
   - O diálogo Editar fila (card da fila e botão Configurar) agora grava distribuição, "manter o último atendente" (sticky), limite de conversas por atendente, fila de transbordo (sem a própria fila) e pausa, com estados de carregando/erro da lista de filas.
   - Só os campos de roteamento alterados vão no update (fila carregada sem eles não é sobrescrita); ciclo de transbordo (erro 23514 do trigger) vira o aviso "Transbordo em ciclo".
   - Cadastro de requisitos de habilidade por fila **já existe** (`queue_skill_requirements` + `SkillBasedRoutingSettings.tsx`), então não era resíduo.
@@ -57,3 +57,10 @@ Nenhuma registrada.
 
 - ticket-router, sticky_assignments, queue_routing_rules
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3522) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3522

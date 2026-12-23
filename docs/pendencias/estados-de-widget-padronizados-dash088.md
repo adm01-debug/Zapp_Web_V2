@@ -1,6 +1,6 @@
 # DASH-088 — Estados de widget padronizados
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3497
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3497
   - Feito: `useSLAMetrics` passa a expor `isError`/`error`/`refetch`. `AIQuickAccess` separa erro de vazio nos 5 cards (modelo, análises, alertas, recentes, insights) com "Tentar de novo" ligado ao `refetch` — o erro só aparece sem dado em cache. Equipe em Destaque e Ranking de Performance mostram o aviso "SLA indisponível" quando a consulta de SLA falha (o "—" de falta de amostra continua). `AIStatsWidget` (Visão Geral) também mostra erro + "Tentar de novo" quando `useAIStats` falha sem dado em cache.
   - Mantido: `SLADashboard`/`SLAMetricsDashboard` seguem deduzindo erro de `!data` (um refetch que falha mantém o dado anterior em cache; trocar por `isError` derrubaria o painel nesse caso, com dado válido na tela. Leitura incompleta sem cache — `fetchSLAMetrics` lança, `data` fica vazio — continua caindo no ramo `!data`).
 - **Prioridade**: P2
@@ -40,3 +40,10 @@ Nenhuma registrada.
 
 - Erro ≠ vazio
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3497) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3497

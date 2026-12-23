@@ -1,6 +1,6 @@
 # X070 — Tabela de motivos de supressão
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3513
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3513
   - Banco já estava pronto (migrations 20261108100000 e 20261112172000, aplicadas em produção). A tela passou a ler `talkx_suppression_reasons` (hook `useTalkXSuppressionReasons`): o seletor do Adicionar lista os motivos ativos + "Outro" e grava `reason_code` (origem LGPD continua gravando `lgpd`).
   - "Gerenciar motivos" (`suppression/SuppressionReasonsDialog.tsx`) lista o catálogo com uso por `reason_code`, marca "Sistema" e deixa admin/supervisor criar, renomear e desativar/reativar os motivos que não são do sistema; demais perfis só leem; erro no catálogo cai nos 6 motivos do sistema, sem escrita.
   - Fora: o modal "Editar motivo e expiração" continua com os 6 motivos do sistema (mostra o motivo customizado atual da linha, mas não lista os demais do catálogo).
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - talkx_suppression_reasons
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo byte-a-byte contra a `main`: a PR citada (#3513) foi fechada sem merge, mas 100% das linhas de código do diff dela já estão presentes na `main` (comparação de blob por arquivo). O conteúdo foi incorporado por outra via; nada do trabalho se perdeu. Card fecha como ENTREGUE.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3513

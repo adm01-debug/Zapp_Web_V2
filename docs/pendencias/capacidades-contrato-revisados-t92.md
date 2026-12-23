@@ -43,3 +43,6 @@ Nenhuma registrada.
 
 Revisado contra o codigo: a afirmacao incorreta sumiu do documento. `grep "useSipClient.ts:15" docs/telefonia/CAPACIDADES.md` = 0 ocorrencias; a tabela de provedores agora aponta os defaults na Edge (`supabase/functions/get-sip-p...`), coerente com a remocao do hardcode feita em T15.
 Nenhuma linha de codigo alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL

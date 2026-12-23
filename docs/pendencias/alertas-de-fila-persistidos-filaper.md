@@ -60,3 +60,6 @@ a tabela ausente antes da migration.
 
 Portanto **nada falta em codigo**: o item continua PARCIAL apenas porque a DDL nao foi aplicada
 em producao (regra 8). Autorizando as duas PRs, o alerta passa a ter historico de verdade.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL

@@ -1,6 +1,6 @@
 # C-11 — Talk X: peças prontas não ligadas
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3520
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR 3520
   - Conferido no código: Paused, InteractiveEditor, MediaDropzone, KeyMetrics/SentSummary, edge `talkx-ai`, links, investimento/conversões, ritmo, tags do segmento, alertas e `talkx_campaign_segments` já estão ligados (ver linha C-11 do anexo 08).
   - Apagado o código morto `talkxCampaignDraft.ts` + teste: duplicar já usa a RPC `duplicate_talkx_campaign` (`useTalkX.ts:422`).
   - Fora: `useTalkXCampaignList` na Visão geral fica no X078 (o hook não tem os filtros objective/channel); filtros A9 dependem de coluna nova no motor (DDL, dono).
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Plano Talk X V4 (área 01)
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR 3520

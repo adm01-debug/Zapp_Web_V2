@@ -55,3 +55,6 @@ os eventos.
   `20261112172000_talkx_suppression_reasons_hardening.sql`.
 
 Nenhuma linha alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL

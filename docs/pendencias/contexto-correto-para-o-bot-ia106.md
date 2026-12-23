@@ -52,3 +52,6 @@ A lacuna ("evidencias verificaveis") nao existe mais:
   `updated_at` lido de `id`), entao a citacao e verificavel contra a versao vigente.
 
 Nenhuma linha alterada: o codigo ja entregue cobre o criterio.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL

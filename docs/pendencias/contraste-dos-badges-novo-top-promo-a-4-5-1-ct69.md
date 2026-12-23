@@ -1,6 +1,6 @@
 # CT-69 — Contraste dos badges Novo/Top/Promo ≥ 4,5:1
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3516
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR 3516
   - O card já usava os tokens; faltava o diálogo de detalhe. `ProductDetailDialog.tsx` trocou `bg-emerald-500`/`bg-orange-500` × `text-primary-foreground` por `bg-success`×`text-success-foreground` (Novo) e `bg-warning`×`text-warning-foreground` (Top), com `hover:bg-*` próprio para o hover do Badge não voltar ao primary.
   - Teste novo `src/components/catalog/__tests__/CT69_contrasteBadgesDetalhe.test.tsx` renderiza o diálogo real e mede ≥4,5:1 nos 4 temas; falha no código antigo.
   - Fora: o diálogo não tem badge Promo (o card tem). Medida por token, não por pixel; sem conferência visual em navegador.
@@ -41,3 +41,10 @@ decisão de produto
 
 - Tokens que sigam os 4 temas
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR 3516

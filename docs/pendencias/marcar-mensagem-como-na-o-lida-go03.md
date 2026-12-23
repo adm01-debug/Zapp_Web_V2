@@ -1,6 +1,6 @@
 # GO-03 — Marcar mensagem como não lida
 
-- **Estado**: ✅ IMPLEMENTADO
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO
 - **Prioridade**: P2
 - **Anexo**: 05 · **Seção**: 3.8 Evolution GO — recursos da v2 sem equivalente na GO e botões que quebram
 
@@ -59,3 +59,10 @@ A lacuna da auditoria (`/chat/markMessageAsUnread` sem rota em `evolution-api/in
   `:1461` (gate de `mark-read`/`mark-unread` por `key`, não por `number`).
 - **Rodado**: `deno test --allow-all evolution-api/index.test.ts` → **167 passed / 0 failed**;
   `npx vitest run src/hooks/evolution/__tests__/rotas-chamadas-existem.test.ts useEvolutionMessaging.test.ts` → **50 passed / 1 todo**.
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO

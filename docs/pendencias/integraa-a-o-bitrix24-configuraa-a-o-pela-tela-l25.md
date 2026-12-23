@@ -1,10 +1,12 @@
 # L-25 — Integração Bitrix24 (configuração pela tela)
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3519
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3519
   - Saída escolhida: "retirar os campos". A tela não pede mais URL/domínio (eram ignorados); o card virou "Configuração no servidor" e explica que a URL é guardada no servidor (segredo `BITRIX_WEBHOOK_URL` da edge) e cadastrada pelo administrador.
   - "Testar Conexão" fica sempre habilitado, chama `bitrix-api` e mostra na tela (e no toast) a mensagem real da edge, lida do corpo do erro via `parseEdgeError` (ex.: segredo não configurado); 403/401 viram texto em PT-BR. "Sync bidirecional" virou "Importar contatos do Bitrix24", o único fluxo com entrada na UI.
   - Fora: persistir a config pela tela (exigiria tabela/cofre e segredo do dono). Se `BITRIX_WEBHOOK_URL` está cadastrado em produção: NÃO VERIFICADO.
 - **Prioridade**: P2
+
+- **CANCELADO em 2026-12-21** (Onda 1 do plano `docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md`): a tela e a Edge `bitrix-api` saíram do código, o cartão do Hub foi removido e `BITRIX_WEBHOOK_URL` saiu da superfície de segredos. A implementação de 01/12/2026 fica registrada no histórico abaixo.
 - **Anexo**: 08 · **Seção**: 3.6 Contatos, CRM e Catálogo
 
 ## Descrição e origem
@@ -41,3 +43,10 @@ segredo BITRIX_WEBHOOK_URL
 
 - CSF 30.5 "bidirecional" ✅
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo byte-a-byte contra a `main`: a PR citada (#3519) foi fechada sem merge, mas 100% das linhas de código do diff dela já estão presentes na `main` (comparação de blob por arquivo). O conteúdo foi incorporado por outra via; nada do trabalho se perdeu. Card fecha como ENTREGUE.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3519

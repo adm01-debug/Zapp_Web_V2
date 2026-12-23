@@ -50,3 +50,6 @@ A auditoria pedia "recriar as policies" de leitura e remocao dos proprios anexos
 
 As tres variantes do card (F06, R1, TC12) sao o mesmo item e fecham juntas.
 Nenhuma linha alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ JÁ PRONTO (28/11/2026)

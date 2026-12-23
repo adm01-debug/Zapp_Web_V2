@@ -1,6 +1,6 @@
 # X077 — KPIs da Visão geral vindos da RPC
 
-- **Estado**: ✅ IMPLEMENTADO
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.8 Talk X — Fase 7 · Visão geral (X077–X082: 0 concluídos)
 
@@ -48,3 +48,10 @@ escolhidos na tela, e devolve KPIs + comparativo. A aba de analytics usa `talkx_
 
 Prova: `src/components/talkx/__tests__/TalkXOverview.comparativo.test.tsx` (payload cru da RPC → número na tela) e
 `TalkXOverview.filters.test.tsx` (o período escolhido chega ao hook) rodam verdes na suíte do TalkX.
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO

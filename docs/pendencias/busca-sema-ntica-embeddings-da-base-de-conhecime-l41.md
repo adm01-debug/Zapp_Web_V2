@@ -49,3 +49,6 @@ A busca da Base de Conhecimento segue por `rank` textual em `chatbot-l1`.
 Implementar exige (1) extensao `pgvector` + coluna/indice, (2) edge function que chame a API de
 embeddings (custo por token, contrato novo), (3) tela de busca semantica. Custo de API + mudanca de
 arquitetura: decisao do dono antes de executar.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL

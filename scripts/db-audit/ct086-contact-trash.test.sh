@@ -1,21 +1,25 @@
 #!/usr/bin/env bash
 # CT-086 -- prova o DDL da lixeira de contatos num PostgreSQL descartavel:
 #   supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql
+#   supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql
 #
-# A feature foi entregue em 13/12/2026 sem prova de banco (os testes existentes em
-# src/services/__tests__ cobrem o SERVICO, nao a migration). Este harness prova, contra
-# o ARQUIVO real da migration:
-#   1. RED -> GREEN: as quatro funcoes nao existem antes do arquivo e existem depois.
+# A feature foi entregue em 13/12/2026 sem prova de banco (os testes de
+# src/services/__tests__ cobrem o SERVICO, nao a migration). Este harness aplica os dois
+# ARQUIVOS versionados, em ordem, contra PostgreSQL 17 descartavel, e prova:
+#   1. RED -> GREEN: as quatro funcoes nao existem antes e existem depois.
 #   2. Autorizacao declarada: SECURITY DEFINER onde precisa, STABLE/ IMMUTABLE corretos.
 #   3. ACL: anon e PUBLIC sem EXECUTE; authenticated com EXECUTE.
-#   4. Retencao: contact_trash_purge_after = deleted_at + 30 dias (uma fonte so).
+#   4. Retencao DESLIGADA: contact_trash_purge_after devolve NULL sempre (decisao do dono,
+#      15/12/2026: nada e apagado). A coluna existe porque o contrato da lista nao mudou.
 #   5. Lista: so soft-deleted, do mais recente ao mais antigo, filtrada pelo predicado
-#      de permissao do delete (agente nao ve contato fora do alcance), busca e teto 500.
+#      de permissao do delete (agente nao ve contato fora do alcance), busca e teto 500;
+#      purge_after/days_left vem NULL -- nenhum cliente calcula "faltam 0 dias".
 #   6. Restauracao: zera deleted_at (nada e apagado), respeita o mesmo predicado e
 #      recusa quando nada e restaurado.
-#   7. Expurgo definitivo (irreversivel): exige admin/supervisor E os 30 dias completos;
-#      so depois apaga a linha.
-#   8. Reaplicavel: rodar o arquivo duas vezes nao quebra.
+#   7. Expurgo definitivo DESLIGADO: purge_contacts recusa sempre (feature_not_supported),
+#      para admin, para agente e para contato vencido, SEM tocar em contacts nem nas
+#      tabelas copilot_* -- nem chamando NULL::uuid[].
+#   8. Reaplicavel: rodar os dois arquivos duas vezes nao quebra e nao altera dado.
 #
 # O pre-estado (schema auth, roles da API, profiles, contacts, contact_deletion_audit,
 # tabelas de copilot e helpers de permissao) e STUB: infraestrutura da plataforma
@@ -24,8 +28,9 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration_file="$repo_root/supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
+off_migration_file="$repo_root/supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
 postgres_image="${CT086_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
-container_name="ct086-contact-trash-test-$$"
+container_name="ct086-contact-trash-sem-expurgo-test-$$"
 test_password="ct086_test_only"
 
 ADMIN_UID='aaaaaaaa-0000-0000-0000-000000000001'
@@ -70,6 +75,7 @@ expect_error() {
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 docker info >/dev/null 2>&1 || fail 'Docker daemon nao esta acessivel'
 [[ -f "$migration_file" ]] || fail "migration ausente: $migration_file"
+[[ -f "$off_migration_file" ]] || fail "migration ausente: $off_migration_file"
 
 start_postgres() {
   for attempt in 1 2 3; do
@@ -168,6 +174,10 @@ assert_eq "$(psql_at -c "SELECT provolatile FROM pg_proc WHERE pronamespace='pub
 assert_eq "$(psql_at -c "SELECT provolatile FROM pg_proc WHERE pronamespace='public'::regnamespace AND proname='contact_trash_purge_after'")" "i" \
   'contact_trash_purge_after e IMMUTABLE (prazo unico de retencao)'
 
+# -- 2b. Desliga o expurgo (decisao do dono, 15/12/2026): aplica a migration seguinte.
+psql_test < "$off_migration_file" >/dev/null
+ok 'migration de desligamento do expurgo aplicou'
+
 # -- 3. ACL ---------------------------------------------------------------------
 assert_eq "$(psql_at -c "SELECT pg_catalog.has_function_privilege('anon','public.contacts_trash(text,integer,integer)','EXECUTE')")" "f" \
   'anon sem EXECUTE em contacts_trash'
@@ -182,9 +192,9 @@ assert_eq "$(psql_at -c "SELECT pg_catalog.has_function_privilege('authenticated
 assert_eq "$(psql_at -c "SELECT coalesce(bool_or(a.grantee = 0), false)::text FROM pg_proc p, aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a WHERE p.oid = 'public.restore_contacts(uuid[])'::regprocedure")" "false" \
   'PUBLIC sem EXECUTE em restore_contacts'
 
-# -- 4. Retencao: uma fonte so ------------------------------------------------
-assert_eq "$(psql_at -c "SELECT public.contact_trash_purge_after('2026-01-01T00:00:00Z'::timestamptz) = '2026-01-31T00:00:00Z'::timestamptz")" "t" \
-  'contact_trash_purge_after soma exatamente 30 dias'
+# -- 4. Retencao DESLIGADA: nao existe data de expurgo --------------------------
+assert_eq "$(psql_at -c "SELECT public.contact_trash_purge_after('2026-01-01T00:00:00Z'::timestamptz) IS NULL")" "t" \
+  'contact_trash_purge_after devolve NULL (nada e expurgavel)'
 assert_eq "$(psql_at -c "SELECT public.contact_trash_purge_after(NULL) IS NULL")" "t" \
   'prazo de contato sem deleted_at e nulo'
 
@@ -206,10 +216,10 @@ assert_eq "$(as_user "$ADMIN_UID" 'SELECT string_agg(name, chr(44) ORDER BY dele
   'admin ve a lixeira inteira, do mais recente ao mais antigo'
 assert_eq "$(as_user "$ADMIN_UID" "SELECT count(*) FROM public.contacts_trash() WHERE name='Carla Ativa'")" "0" \
   'a lixeira nunca mostra contato ativo'
-assert_eq "$(as_user "$ADMIN_UID" "SELECT days_left FROM public.contacts_trash() WHERE name='Ana Souza'")" "30" \
-  'days_left sai do prazo unico de retencao'
-assert_eq "$(as_user "$ADMIN_UID" "SELECT days_left FROM public.contacts_trash() WHERE name='Eva Antiga'")" "0" \
-  'contato vencido mostra 0 dias restantes (nunca negativo)'
+assert_eq "$(as_user "$ADMIN_UID" "SELECT coalesce(purge_after::text, '-') || '|' || coalesce(days_left::text, '-') FROM public.contacts_trash() WHERE name='Ana Souza'")" "-|-" \
+  'purge_after e days_left vem NULL: nenhum cliente calcula prazo'
+assert_eq "$(as_user "$ADMIN_UID" "SELECT count(*) FROM public.contacts_trash() WHERE days_left IS NOT NULL")" "0" \
+  'nenhuma linha da lixeira sai com days_left preenchido (inclusive a vencida)'
 assert_eq "$(as_user "$ADMIN_UID" "SELECT string_agg(name, ',') FROM public.contacts_trash(p_search => 'bru')")" "Bruno Lima" \
   'busca por nome filtra a lixeira'
 assert_eq "$(as_user "$ADMIN_UID" "SELECT string_agg(name, ',') FROM public.contacts_trash(p_search => '11999 990005')")" "" \
@@ -256,32 +266,39 @@ assert_eq "$(psql_at -c "SELECT deleted_at IS NOT NULL FROM public.contacts WHER
 assert_eq "$(as_user "$AGENT_UID" "SELECT public.restore_contacts(ARRAY['44444444-4444-4444-4444-444444444444']::uuid[])")" "1" \
   'agente restaura o proprio contato'
 
-# -- 7. Expurgo definitivo -----------------------------------------------------
+# -- 7. Expurgo definitivo DESLIGADO -------------------------------------------
+# Contato vencido (vencendo pelo desenho antigo, deleted_at ha 45 dias) continua na
+# lixeira e NAO e apagavel por ninguem.
 psql_test >/dev/null <<SQL
 UPDATE public.contacts SET deleted_at = now() WHERE id='11111111-1111-1111-1111-111111111111';
+INSERT INTO public.copilot_sessions (contact_id) VALUES ('55555555-5555-5555-5555-555555555555');
 SQL
+
 expect_error "$AGENT_UID" "SELECT public.purge_contacts(ARRAY['55555555-5555-5555-5555-555555555555']::uuid[])" \
-  'admin ou supervisor' 'agente comum nao expurga nada'
-
-# Admin, mas o contato ainda esta dentro dos 30 dias: bloqueado.
+  'desligado' 'agente comum recebe a recusa do expurgo desligado'
+expect_error "$ADMIN_UID" "SELECT public.purge_contacts(ARRAY['55555555-5555-5555-5555-555555555555']::uuid[])" \
+  'desligado' 'admin recebe a recusa: nem admin apaga contato'
 expect_error "$ADMIN_UID" "SELECT public.purge_contacts(ARRAY['11111111-1111-1111-1111-111111111111']::uuid[])" \
-  '30 dias' 'expurgo de contato dentro da retencao e bloqueado'
+  'desligado' 'contato dentro do prazo tambem e recusado (a recusa nao depende do prazo)'
+expect_error "$ADMIN_UID" "SELECT public.purge_contacts(NULL::uuid[])" \
+  'desligado' 'lista nula tambem e recusada (a funcao nao tem caminho de sucesso)'
+assert_eq "$(psql_at -c "SELECT count(*) FROM public.contacts WHERE id='55555555-5555-5555-5555-555555555555'")" "1" \
+  'o contato vencido continua no banco'
+assert_eq "$(psql_at -c "SELECT count(*) FROM public.copilot_sessions WHERE contact_id='55555555-5555-5555-5555-555555555555'")" "1" \
+  'o expurgo nao tocou nas tabelas copilot_*'
+assert_eq "$(psql_at -c "SELECT count(*) FROM public.contacts WHERE deleted_at IS NOT NULL")" "3" \
+  'a recusa nao apagou nenhuma linha da lixeira'
 
-# Admin e vencido: apaga de verdade.
-assert_eq "$(as_user "$ADMIN_UID" "SELECT public.purge_contacts(ARRAY['55555555-5555-5555-5555-555555555555']::uuid[])")" "1" \
-  'admin expurga contato vencido e recebe quantas linhas apagou'
-assert_eq "$(psql_at -c "SELECT count(*) FROM public.contacts WHERE id='55555555-5555-5555-5555-555555555555'")" "0" \
-  'o contato vencido foi apagado de verdade'
-assert_eq "$(psql_at -c "SELECT count(*) FROM public.contacts WHERE id='11111111-1111-1111-1111-111111111111'")" "1" \
-  'o contato dentro da retencao continua intacto'
-
-# Lista nula: 0 sem erro.
-assert_eq "$(as_user "$ADMIN_UID" "SELECT public.purge_contacts(NULL::uuid[])")" "0" \
-  'expurgo com lista nula devolve 0 sem erro'
+# O caminho de saida continua sendo restaurar -- inclusive para o vencido.
+assert_eq "$(as_user "$ADMIN_UID" "SELECT public.restore_contacts(ARRAY['55555555-5555-5555-5555-555555555555']::uuid[])" 2>/dev/null || echo 0)" \
+  "1" 'contato vencido volta pela restauracao (nao pelo expurgo)'
+assert_eq "$(psql_at -c "SELECT deleted_at IS NULL FROM public.contacts WHERE id='55555555-5555-5555-5555-555555555555'")" "t" \
+  'restaurado: deleted_at zerado, registro preservado'
 
 # -- 8. Reaplicavel -------------------------------------------------------------
 psql_test < "$migration_file" >/dev/null
+psql_test < "$off_migration_file" >/dev/null
 assert_eq "$(psql_at -c "SELECT count(*) FROM public.contacts WHERE deleted_at IS NOT NULL")" "2" \
-  'reaplicar a migration nao altera os dados'
-
-printf 'OK: CT-086 verde (lixeira, restauracao, expurgo, ACL e retencao de 30 dias)\n'
+  'reaplicar as duas migrations nao altera os dados'
+assert_eq "$(psql_at -c "SELECT count(*) FROM public.contacts")" "5" \
+  'nenhum contato foi perdido em nenhuma passada'

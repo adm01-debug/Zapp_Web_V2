@@ -1,6 +1,6 @@
 # DASH-063 — Série NPS no gráfico
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3499
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3499
   - `SatisfactionMetrics` desenha a série NPS diária (−100 a 100, eixo à direita) no modo "CSAT e NPS", com a mesma janela de dias locais da timeline de CSAT; "Somente CSAT" esconde série e eixo, e só NPS nesse modo mantém o estado vazio.
   - A série usa as respostas já lidas por `useNPSSurveys` (teto de 500): se truncou e a resposta mais antiga lida cai dentro do período, esse dia e os anteriores ficam sem ponto e aparece aviso (se as 500 já cobrem o período, nada é cortado e não há aviso).
   - Fora: série diária exata acima de 500 respostas pede RPC agregada (DDL). Hoje a V2 não envia pesquisa NPS, então em produção a série tende a ficar vazia.
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Desenhar NPS no modo "CSAT e NPS"
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3499) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3499

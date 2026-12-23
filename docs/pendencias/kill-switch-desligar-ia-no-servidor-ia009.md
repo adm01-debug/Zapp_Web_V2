@@ -1,6 +1,6 @@
 # IA-009 — Kill switch (desligar IA no servidor)
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3494
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3494
   Nova aba admin "Desligar IA" (`src/components/admin/AiKillSwitchTab.tsx` + `src/hooks/admin/useAiKillSwitch.ts`): lista as chaves `ai.capability.*` e `ai.provider.*` existentes e uma linha `ai.bot.<conexão>` por conexão, com estado, autor e horário da última alteração; ligar/desligar pede confirmação, grava por upsert (`key`, `enabled`, `updated_by`), registra `settings_changed` na auditoria e invalida o cache do `useFeatureFlag`.
   Semântica igual à do servidor: conexão sem linha = ativa; `chatbot_l1` só aparece se a linha existir (a ausência vale desligado no servidor e a tela não cria essa chave). Aba visível só para admin (RLS só deixa admin gravar).
   Fora: não há botão de apagar chave (apagar volta para "ligado por ausência"); efeito em produção não verificado com clique real.
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Flags por capacidade, bot e provedor, com desligamento imediato
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3494) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3494

@@ -1,6 +1,7 @@
 # E-08 — Remover any explícito
 
 - **Estado**: PARCIAL
+- **Em andamento**: PR #3925 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 3.10 Engenharia (100 etapas Cline, REFACTORING_REPORT, ADRs, audit_report)
 

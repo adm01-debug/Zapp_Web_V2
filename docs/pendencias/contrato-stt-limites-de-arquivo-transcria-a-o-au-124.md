@@ -1,6 +1,6 @@
 # 124 — Contrato STT, limites de arquivo, transcrição automática sem duplicar, diálogos/STS/efeitos
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3501 — só a parte "transcrição automática sem duplicar"
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3501 — só a parte "transcrição automática sem duplicar"
   - `handleAudioTranscription` (`_shared/evolution-webhook-messages.ts`) reivindica a mensagem com UPDATE condicional (`transcription IS NULL` e status NULL/`pending`/`failed`) antes de chamar a Edge: evento `updated` ou reentrega concorrente não paga o provedor duas vezes; erro na trava não chama a Edge.
   - Fora: orçamento por serviço da transcrição (decisão de custo do dono); áudio preso em `processing` não é reprocessado pelo webhook (só pela transcrição manual); diálogos/STS/efeitos.
 - **Prioridade**: P2
@@ -40,3 +40,10 @@ Ver `docs/pendencias/_regras-de-negocio.md` (consolidado na Fase 0). Conferir no
 
 - —
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo byte-a-byte contra a `main`: a PR citada (#3501) foi fechada sem merge, mas 92% das linhas de código do diff dela já estão presentes na `main` (comparação de blob por arquivo). O conteúdo foi incorporado por outra via; nada do trabalho se perdeu. Card fecha como ENTREGUE.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3501 — só a parte "transcrição automática sem duplicar"

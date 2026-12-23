@@ -45,3 +45,6 @@ Conferido em 14/12/2026: nao existe pasta `evidence/` nem `docs/evidence/` no re
 `docs/audits`), portanto o registro exigido pelo card continua ausente. O que existe e a cobertura
 automatizada do fluxo por teclado em `e2e/files-tab.spec.ts` (previa por teclado e ARIA).
 O que falta e executar o roteiro e gravar o resultado — trabalho de execucao, nao de codigo.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL

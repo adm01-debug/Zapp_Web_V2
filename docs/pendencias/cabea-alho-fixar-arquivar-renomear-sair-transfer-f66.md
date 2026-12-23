@@ -1,6 +1,6 @@
 # F66 — Cabeçalho: fixar, arquivar, renomear, sair, transferir, estatísticas
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3496
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3496
   - Fixar/Arquivar viraram ações reais no menu do cabeçalho (grava `is_pinned`/`is_archived` da própria membership; 0 linhas vira erro). A lista põe fixadas no topo e tira arquivadas de "Todos" (novo filtro "Arquivadas").
   - Renomear e Sair abrem o `GroupManagementDialog` (agora montado, com o membro identificado pelo `profile_id`); "Transferir propriedade" abre o `TransferConversationDialog` (só grupo, para criador ou admin/supervisor). Estatísticas/performance já estavam ligadas.
   - "Remover membro" no `GroupManagementDialog` chama a RPC `remove_team_member` (SECURITY DEFINER: dono ou criador do grupo). O DELETE direto antigo esbarrava na policy `tcm_delete_own_or_admin` e o criador comum sempre recebia erro; cada exceção da RPC (`not_authorized`, `target_not_a_member`, `cannot_remove_owner`, `cannot_remove_self` etc.) tem toast próprio.
@@ -42,3 +42,10 @@ Nenhuma registrada.
 
 - 6 ações persistentes
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3496) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3496

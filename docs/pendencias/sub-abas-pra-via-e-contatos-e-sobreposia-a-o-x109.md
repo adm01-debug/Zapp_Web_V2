@@ -1,6 +1,6 @@
 # X109 — Sub-abas "Prévia e Contatos" e "Sobreposição"
 
-- **Estado**: ✅ IMPLEMENTADO (05/12/2026) — PR #3512 + esta PR
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO (05/12/2026) — PR #3512 + esta PR
   - O painel de detalhes do segmento (`TalkXSegments.tsx`) ganha `SegmentAudienceTabs`: "Prévia e Contatos" (25 por página, Anterior/Próxima pelo cursor da RPC `talkx_resolve_audience` modo page, telefone mascarado no servidor) e "Sobreposição" (|A∩B| = A + B − A∪B, 3 contagens por par, só com a aba aberta, no máximo 10 segmentos).
   - **Fechamento (esta PR)**: as mesmas sub-abas entram no **construtor** (`TalkXSegmentBuilder.tsx`, `RailCard "Público do segmento"`) quando o segmento já tem id salvo; a sub-aba vai para o endereço (`segsuaba=overlap`, lida/escrita/limpa por `talkxSegmentsRoute.ts`, valor inválido → normaliza); Prévia com **25/50/100 por página** (`PREVIEW_PAGE_SIZES`), **busca** por nome/apelido/telefone/empresa sobre a página carregada (`useAudiencePage` 4º argumento) e **clique na linha abre a conversa** (`onOpenContact` → `openContactChat`); Sobreposição com **chips de escolha de até 3** segmentos (`OVERLAP_PICK_MAX`, `aria-pressed`).
   - Testes: `SegmentAudienceTabs.test.tsx` 12/12 (5 casos novos: busca, 25→50, clique no contato, sub-aba controlada, limite de 3), `talkxSegmentsRoute.test.ts` 8/8 (2 casos novos: ida/volta do `segsuaba`, valor inválido/duplicado); suíte `talkx` 127/127, `tsc` e `eslint` limpos.
@@ -42,3 +42,10 @@ X068
 
 - Tabela paginada e overlap
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO (05/12/2026) — PR #3512 + esta PR

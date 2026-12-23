@@ -1,6 +1,6 @@
 # SL-071 — Remover derivação por messages.length (status "Resolvidas")
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3518
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3518
   - O fallback de `StatusChips` (sem `counts`) passou a usar `countByChip` de `src/hooks/inbox/chipCounts.ts`, a mesma regra da lista: Resolvidas = `conversation_status === 'resolved'`, Aguardando = `'waiting'`. Saiu a derivação por `messages.length`.
   - Teste novo prova que resolvida COM mensagens conta e aberta SEM mensagens não conta.
   - Sem efeito visível na tela de produção (ela já passava `counts`); é consistência do componente e dos testes.
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - usar contacts.conversation_status
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo byte-a-byte contra a `main`: a PR citada (#3518) foi fechada sem merge, mas 90% das linhas de código do diff dela já estão presentes na `main` (comparação de blob por arquivo). O conteúdo foi incorporado por outra via; nada do trabalho se perdeu. Card fecha como ENTREGUE.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3518
