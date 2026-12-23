@@ -1,17 +1,18 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, enforceRateLimit, getClientIP, requireAuth } from "../_shared/validation.ts";
 
-// T15: o front não conhece mais a linha — host/usuário/porta vêm daqui. Os
-// defaults são os valores que estavam hardcoded no front; a variável de
-// ambiente só é necessária se a linha mudar (SIP_PASSWORD segue sendo o único
-// segredo obrigatório). `Number(...) || 8089` cobre env ausente, vazia ou
-// não-numérica. Exportada para o teste travar o contrato dos 5 campos.
+// T15: o front não conhece mais a linha — host/usuário/porta vêm daqui. Não há
+// mais central padrão (Onda 1 do plano de remoção do Bitrix24): SIP_SERVER e
+// SIP_USER são obrigatórios e, sem eles, o handler responde 503
+// SIP_NOT_CONFIGURED (SIP_PASSWORD segue sendo o único segredo obrigatório).
+// `Number(...) || 8089` cobre env ausente, vazia ou não-numérica. Exportada para
+// o teste travar o contrato dos 5 campos.
 export function provisionamentoSip(
   getEnv: (key: string) => string | undefined = (k) => Deno.env.get(k),
-): { server: string; user: string; wsPort: number } {
+): { server: string | undefined; user: string | undefined; wsPort: number } {
   return {
-    server: getEnv('SIP_SERVER') ?? 'ip.b24-9441-1552764901.bitrixphone.com',
-    user: getEnv('SIP_USER') ?? 'phone1',
+    server: getEnv('SIP_SERVER'),
+    user: getEnv('SIP_USER'),
     wsPort: Number(getEnv('SIP_WS_PORT')) || 8089,
   };
 }
@@ -39,6 +40,38 @@ export interface GetSipPasswordDeps {
   /** Busca a credencial do atendente no Vault. 0 linhas = sem credencial (usa a linha compartilhada).
    *  Lança em erro da RPC. Padrão: client service_role + `get_voip_profile_credentials`. */
   credentialsFn?: (profileId: string) => Promise<SipCredential | null>;
+  /** SEC-05: registra em `audit_logs` que a credencial COMPARTILHADA saiu, e para quem. */
+  registrarEntregaCompartilhadaFn?: (userId: string, profileId: string) => Promise<void>;
+}
+
+/**
+ * SEC-05 — trilha da entrega da credencial COMPARTILHADA do tronco.
+ *
+ * Hoje `voip_profile_credentials` tem ZERO linhas: ninguém tem ramal próprio, e
+ * portanto TODOS os 11 perfis ativos caem nesta linha compartilhada. A PR #4195
+ * propunha recusar a senha a quem não é gestor — aplicar isso hoje tiraria a
+ * telefonia de 6 dos 11 usuários, que é regressão, não correção. Então o que
+ * entra agora é o que dá para fazer sem quebrar ninguém: a senha continua
+ * saindo, mas deixa de sair sem rastro.
+ *
+ * Melhor esforço de propósito: se a trilha falhar, a chamada telefônica NÃO é
+ * derrubada. Perder uma linha de log é ruim; tirar o telefone de quem está
+ * atendendo por causa de um soluço no `audit_logs` é pior — e este caminho hoje
+ * sempre responde 200, então falhar fechado seria um modo de falha novo.
+ */
+async function registrarEntregaCompartilhada(userId: string, profileId: string): Promise<void> {
+  // `audit_logs` bloqueia INSERT direto de `authenticated` (policy "Block direct
+  // audit log inserts"): a trilha vai com service_role, mesmo desenho do
+  // `elevenlabs-voice-design`.
+  const admin = createClient(requireEnv('SUPABASE_URL'), requireEnv('SUPABASE_SERVICE_ROLE_KEY'));
+  const { error } = await admin.from('audit_logs').insert({
+    user_id: userId,
+    action: 'sip_shared_credential_issued',
+    entity_type: 'voip',
+    entity_id: profileId,
+    details: { motivo: 'sem_ramal_proprio' },
+  });
+  if (error) throw new Error(error.message);
 }
 
 // Lê public.voip_profile_credentials pela RPC (a tabela não tem grant: só as RPCs SECURITY DEFINER a alcançam).
@@ -97,8 +130,17 @@ export async function handleGetSipPassword(req: Request, deps: GetSipPasswordDep
       log.done(503);
       return jsonResponse({ error: 'Credencial SIP indisponível', code: 'SIP_CREDENTIAL_ERROR' }, 503, req);
     }
+    // Sem central configurada (SIP_SERVER/SIP_USER) não há o que entregar: 503
+    // com o mesmo código estável, para os dois caminhos (ramal próprio e linha
+    // compartilhada), em vez de devolver 200 com `server: undefined`.
+    const { server, user, wsPort } = provisionamentoSip();
+    if (!server || !user) {
+      log.error('SIP_SERVER/SIP_USER is not configured');
+      log.done(503);
+      return jsonResponse({ error: 'SIP não configurado', code: 'SIP_NOT_CONFIGURED' }, 503, req);
+    }
+
     if (own) {
-      const { server, wsPort } = provisionamentoSip();
       log.done(200);
       return jsonResponse({ server, user: own.ramal, wsPort, password: own.sip_password, profileId: profile.id }, 200, req);
     }
@@ -111,7 +153,18 @@ export async function handleGetSipPassword(req: Request, deps: GetSipPasswordDep
       log.done(503);
       return jsonResponse({ error: 'SIP não configurado', code: 'SIP_NOT_CONFIGURED' }, 503, req);
     }
-    const { server, user, wsPort } = provisionamentoSip();
+    // SEC-05: a credencial do tronco é compartilhada e sai para o navegador —
+    // registra quem levou, antes de responder.
+    try {
+      await (deps.registrarEntregaCompartilhadaFn ?? registrarEntregaCompartilhada)(userId, profile.id);
+    } catch (auditError) {
+      log.error('Falha ao registrar a entrega da credencial SIP compartilhada', {
+        profileId: profile.id,
+        error: auditError instanceof Error ? auditError.message : 'unknown',
+      });
+    }
+
+    // A central j? foi lida no topo do handler (SIP_NOT_CONFIGURED com 503).
     log.done(200);
     return jsonResponse({ server, user, wsPort, password, profileId: profile.id }, 200, req);
   } catch (error) {
