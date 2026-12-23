@@ -11371,6 +11371,22 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "qa-reconciliar-ledger",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/reconciliar-ledger.mjs",
+        "scripts/qa/reconciliar-ledger.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/qa/reconciliar-ledger.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Reconcilia o ledger de integracao: cada mensagem enviada tem exatamente um registro, sem duplicata nem orfa."
     }
   ],
   "ci": [
