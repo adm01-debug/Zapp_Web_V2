@@ -78,3 +78,7 @@ X036, X038
 <!-- origem 3902 -->   Universo real hoje: **1 contato elegível** em `crm_contact_links` — o card fica habilitado, o volume
 <!-- origem 3902 -->   baixo é ausência de vinculação de CRM, não falha da cadeia UI→RPC.
 <!-- origem 3970 --> - **Em andamento**: PR #3849 + PR #3902 (trata deste item; conferir o estado antes de refazer)
+<!-- origem 3839 --> ## Promovido a produção (12/12/2026)
+<!-- origem 3839 --> A nota "pendente de produção" deste item estava **obsoleta**: `20261205181000_x125_origem_crm360_no_servidor.sql`
+<!-- origem 3839 --> já está em `supabase_migrations.schema_migrations` no projeto oficial. Conferido no audit completo de
+<!-- origem 3839 --> drift em 12/12/2026: **0 migrations da `main` fora de produção** (1268 = 1268).
