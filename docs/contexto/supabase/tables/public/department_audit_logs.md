@@ -73,7 +73,7 @@ dept_audit_select_own_dept [command=SELECT; roles=authenticated; PERMISSIVE]
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(EXISTS ( SELECT 1    FROM profiles p   WHERE ((p.id = current_profile_id()) AND (p.department_id = department_audit_logs.department_id) AND (p.role = ANY (ARRAY['admin'::text, 'supervisor'::text])))))` |
+| USING | `((EXISTS ( SELECT 1    FROM profiles p   WHERE ((p.id = current_profile_id()) AND (p.department_id = department_audit_logs.department_id)))) AND is_admin_or_supervisor(auth.uid()))` |
 | WITH CHECK |  |
 
 

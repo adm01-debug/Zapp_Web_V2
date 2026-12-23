@@ -49,7 +49,10 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 import { fetchInboxFilterTags } from '../inbox.service';
 import { getTagColor } from '@/lib/tag-colors';
+<<<<<<< HEAD
 import { corDaEtiqueta } from '@/lib/tagColor';
+=======
+>>>>>>> origin/main
 
 describe('fetchInboxFilterTags — leitura da camada de serviços', () => {
   beforeEach(() => { h.state.fail = null; });
@@ -70,8 +73,13 @@ describe('fetchInboxFilterTags — leitura da camada de serviços', () => {
     // paletas de cor conviveram em branches diferentes; a viva e a de `corDaEtiqueta`.
     expect(tags.map((t) => t.name)).toEqual(['Comum', 'Raro']);
     expect(tags).toEqual([
+<<<<<<< HEAD
       { id: 'Comum', name: 'Comum', color: corDaEtiqueta('Comum') },
       { id: 'Raro', name: 'Raro', color: corDaEtiqueta('Raro') },
+=======
+      { id: 'Comum', name: 'Comum', color: getTagColor('Comum') },
+      { id: 'Raro', name: 'Raro', color: getTagColor('Raro') },
+>>>>>>> origin/main
     ]);
     // E27 ? a cor sai do nome: duas etiquetas diferentes nao podem sair iguais
     // (era exatamente o defeito: todas nasciam com o mesmo indigo).

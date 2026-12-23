@@ -82,3 +82,38 @@ código e não erro do build. Por isso:
 pelo dono. Não há token Vercel nas credenciais do projeto, então não dá para resolver por API daqui.
 Enquanto isso, todo PR sai com `Vercel` vermelho herdado: ele não é requisito de merge e não deve ser
 tratado como regressão da PR.
+
+### Estado de 2026-12-20 — dois projetos, e o motivo do vermelho mudou
+
+Medido nos checks da `main` e das PRs, não deduzido. O diagnóstico de 08/12 ("fatura em atraso") e o
+de 14/12 (`DEPLOYMENT_PAUSED`) continuam valendo como histórico, mas **hoje a mensagem é outra** e a
+ação que destrava é outra. Há dois projetos Vercel ligados a este repo, cada um com seu check:
+
+| Check na PR | Projeto · team | Estado em 20/12 | Mensagem |
+|---|---|---|---|
+| `Vercel – zapp_web_v2` (underscore) | `zapp_web_v2` · `tipromos-projects` (Hobby) | FAILURE | `Deployment rate limited — retry in 24 hours`, com link `vercel.com/tipromos-projects?upgradeToPro=build-rate-limit` |
+| `Vercel – zapp-web-v2` (hífen) | `zapp-web-v2` · `promo-brindes-2027` | SUCCESS | `Deployment has completed` |
+
+Ou seja: **o build do projeto no team `promo-brindes-2027` conclui**, o que sugere que a transferência
+pendente citada na linha do Team avançou. Mas o alias de produção **continua fora do ar**: o job
+`V2 · alias Vercel` (`scripts/vercel/verify-release-targets.mjs --target=v2`, 30 tentativas a cada
+10 s, ~5 min) reprovou com
+
+```
+- URL: https://zapp-web-v2.vercel.app
+- Resultado: FALHOU — version.json HTTP 503
+```
+
+no merge `c38c1449` (run 50648091503). Logo, merge em `main` **não** está colocando front no ar, e
+nenhuma tela mergeada desde então está visível para o usuário final.
+
+O que isso muda para um agente:
+
+- O vermelho de `Vercel – zapp_web_v2` segue **herdado e não bloqueante** — não é requisito de merge,
+  não é regressão da PR e não existe correção de código para ele.
+- O que destrava mudou de lugar: não é mais só pagar a fatura. É o **limite de builds diários do plano
+  Hobby** no team `tipromos-projects` — esperar 24 h ou subir o plano — somado a retomar o deploy do
+  alias. Ação do dono no dashboard; não há token Vercel nas credenciais do projeto.
+- **Não prometa "deploy confirmado" enquanto `version.json` responder 503.** A verificação honesta é o
+  job `V2 · alias Vercel` do `front-release-targets.yml`, que mede o alias de fora; em sessão de nuvem
+  a rede costuma recusar `zapp-web-v2.vercel.app`, então leia o job em vez de tentar `curl`.

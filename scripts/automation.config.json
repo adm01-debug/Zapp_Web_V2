@@ -3026,6 +3026,22 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml, .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-9a4bcdcc160d2c75",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/required-checks-coerencia.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/required-checks-coerencia.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; o job «Node CI Scripts» do .github/workflows/ci.yml já o executa pelo glob scripts/ci/*.unit.mjs. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-c0fcf7fb85f92cb6",
       "kind": "legacy",
       "files": [

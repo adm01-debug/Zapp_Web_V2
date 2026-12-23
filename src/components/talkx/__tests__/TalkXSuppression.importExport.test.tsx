@@ -148,8 +148,8 @@ describe('ZAPP-07 — a lista de supressão nao sai do sistema', () => {
   it('não hã botão de exportar a lista, mesmo com can_download liberado', async () => {
     h.rows = [linhaRpc({ id: 'bl-1', origin: 'optout', reason: 'Opt-out solicitado', phone: '5511987654321' })];
     renderView();
-    fireEvent.click(screen.getByRole('button', { name: /Importar lista/i }));
 
+<<<<<<< HEAD
     const dialog = await screen.findByRole('dialog');
 
     const csv = [
@@ -199,5 +199,10 @@ describe('ZAPP-07 — a lista de supressão nao sai do sistema', () => {
     });
     await waitFor(() => expect(within(dialog).getByRole('alert').textContent).toContain('.csv'));
     expect(h.inserts).toHaveLength(0);
+=======
+    // A importaão continua disponível; a exportaão da lista foi removida.
+    expect(await screen.findByRole('button', { name: /Importar lista/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Exportar lista/i })).toBeNull();
+>>>>>>> origin/main
   });
 });
