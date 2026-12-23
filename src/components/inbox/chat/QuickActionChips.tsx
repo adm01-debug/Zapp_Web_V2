@@ -38,7 +38,7 @@ export function QuickActionChips({
 }: QuickActionChipsProps) {
   const [quickReplyOpen, setQuickReplyOpen] = useState(false);
   return (
-    <div className="flex items-center gap-2 px-4 pt-2 overflow-x-auto scrollbar-none" data-testid="quick-action-chips">
+    <div className="flex shrink-0 items-center gap-2 px-4 pt-2 overflow-x-auto scrollbar-none" data-testid="quick-action-chips">
       <Popover open={quickReplyOpen} onOpenChange={setQuickReplyOpen}>
         <PopoverTrigger asChild>
           <button
