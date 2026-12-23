@@ -1,0 +1,42 @@
+-- Indice do reaper de lease em `ai_jobs`: o parcial de hoje nao cobre `partial`.
+--
+-- Causa: `claim_ai_jobs` tem tres blocos. O bloco (a) devolve a fila o job cujo
+-- lease venceu e filtra `status in ('running','partial')`. O unico indice de
+-- lease e `idx_ai_jobs_running_lease on (lease_expires_at) where status =
+-- 'running'`, cujo predicado NAO implica o da consulta (que aceita dois status),
+-- entao o planner descarta o indice e varre a tabela inteira a cada chamada.
+--
+-- Medido no banco oficial `tnnnlkbymytvtqngbbqh` em 21/12/2026, so leitura:
+--   `pg_stat_user_tables`: ai_jobs com 35.496 `seq_scan` e 1.018.949.159
+--   `seq_tup_read` — ~28.700 linhas lidas por varredura, numa tabela de 40.404
+--   linhas / 33 MB. Os 35.496 `seq_scan` acompanham de perto os 35.307 usos de
+--   `idx_ai_jobs_queued_priority`, ou seja, e a MESMA chamada: o bloco (c) usa
+--   indice e o bloco (a) varre tudo.
+--   `EXPLAIN` do predicado do bloco (a): `Seq Scan on ai_jobs (cost=0.00..3688.34)`.
+--   Estado da tabela: 21.413 `succeeded`, 18.987 `failed`, 4 `outcome_unknown`,
+--   ZERO em `running`/`partial`, nenhuma linha com `lease_expires_at` preenchido.
+--   O reaper le 40 mil linhas terminais para achar zero candidatos: a leitura e
+--   desperdicio integral, nao trabalho util.
+--
+-- Verificado em Postgres 16 descartavel, com a mesma distribuicao de linhas:
+--   antes  -> `Seq Scan on ai_jobs`
+--   depois -> `Index Scan using idx_ai_jobs_lease_reaper`
+--   tamanho do indice: 8 kB (nenhuma linha casa o predicado hoje)
+--   com 50 jobs em `running`/`partial` e lease vencido inseridos de proposito:
+--   `Index Scan ... actual rows=50` — acha TODOS os candidatos. Este teste existe
+--   porque um indice parcial com predicado errado silenciaria o reaper, e job
+--   travado nunca mais voltaria para a fila: seria pior que o seq scan.
+--
+-- `create index` simples, nao `concurrently`: `docs/agentes/banco.md` item 5
+-- registra que o gateway do MCP envolve a chamada em transacao e o
+-- `concurrently` falha ali. Com 33 MB o lock de escrita e de milissegundos.
+--
+-- `idx_ai_jobs_running_lease` NAO e removido aqui. Remover indice e decisao do
+-- dono e esta migration so ADICIONA: nada existente e tocado.
+--
+-- rollback: `drop index if exists public.idx_ai_jobs_lease_reaper;`
+-- Indice aditivo; nenhum dado de producao e lido, alterado ou apagado.
+
+create index if not exists idx_ai_jobs_lease_reaper
+  on public.ai_jobs (lease_expires_at)
+  where status in ('running', 'partial') and lease_expires_at is not null;
