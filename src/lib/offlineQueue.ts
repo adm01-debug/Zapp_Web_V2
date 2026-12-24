@@ -37,8 +37,16 @@ export interface OfflineQueuedMessage {
   userId?: string;
   /** Ordem de drenagem. Sempre único e crescente (a fila respeita a ordem de composição). */
   enqueuedAt: number;
-  /** Tentativas de drenagem já feitas — observabilidade, não decide nada. */
+  /** Tentativas de drenagem já feitas (decide quando o item desiste). */
   attempts: number;
+  /**
+   * E009: `falhou` = a entrega desistiu (erro permanente ou tentativas esgotadas).
+   * O item CONTINUA na fila e é pulado na drenagem automática até o usuário
+   * mandar "Reenviar" (`retry`) ou "Descartar" (remove). Nunca some sozinho.
+   */
+  failed?: boolean;
+  /** E009: motivo da desistência, para o aviso ao usuário. */
+  failureReason?: string;
 }
 
 export type OfflineQueueInput = Omit<OfflineQueuedMessage, 'enqueuedAt' | 'attempts'>;
@@ -99,6 +107,8 @@ export interface OfflineQueue {
   /** Tamanho da fila como visto pela última operação — alimenta o aviso "N pendentes". */
   getSnapshot(): number;
   subscribe(listener: () => void): () => void;
+  /** E009: `true` quando a fila sobrevive a fechar a aba (IndexedDB). */
+  isDurable(): boolean;
   /** E009: `true` quando a fila sobrevive a fechar a aba (IndexedDB). */
   isDurable(): boolean;
   drain(deliver: (message: OfflineQueuedMessage) => Promise<void>, options?: OfflineQueueDrainOptions): Promise<OfflineQueueDrainResult>;
