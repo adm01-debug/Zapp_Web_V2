@@ -87,12 +87,10 @@ CREATE TABLE public.profiles (
 );
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 GRANT SELECT, INSERT, UPDATE ON public.profiles TO authenticated;
--- Policies de escrita do proprio perfil: reproduzem a producao
--- (20260404165305:15-25). FORCE porque no stack real o dono das tabelas e um
--- papel sem BYPASSRLS; no container quem cria e superusuario e, sem FORCE, o
--- RLS nao se aplicaria e a prova passaria como se nao houvesse policy.
-CREATE POLICY "Users can update own non-sensitive profile fields" ON public.profiles
-  FOR UPDATE TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+-- Policy de leitura: no stack real `profiles` e legivel pelos autenticados.
+-- Necessaria aqui so porque os testes rodam com FORCE ROW LEVEL SECURITY.
+CREATE POLICY "Authenticated can read profiles" ON public.profiles
+  FOR SELECT TO authenticated USING (true);
 ALTER TABLE public.profiles FORCE ROW LEVEL SECURITY;
 
 INSERT INTO auth.users (id, email) VALUES
@@ -111,6 +109,16 @@ psql_sql "CREATE OR REPLACE FUNCTION public.is_admin_or_supervisor(p_user_id uui
 RETURNS boolean LANGUAGE sql STABLE AS \$\$
   SELECT COALESCE((SELECT p.role IN ('admin','supervisor') FROM public.profiles p WHERE p.user_id = p_user_id), false);
 \$\$;" >/dev/null
+
+# Policies de escrita do proprio perfil: reproduzem a producao
+# (20260404165305:15-25). FORCE porque no stack real o dono das tabelas e um
+# papel sem BYPASSRLS; no container quem cria e superusuario e, sem FORCE, o
+# RLS nao se aplicaria e a prova passaria como se nao houvesse policy.
+# Sem policy de INSERT a carga inicial acima teria sido descartada em silencio
+# e o roteiro rodaria sobre tabela vazia (falso passe) - por isso as policies de
+# escrita nascem antes dos INSERTs e a de admin logo depois da funcao.
+psql_sql "CREATE POLICY \"Users can update own non-sensitive profile fields\" ON public.profiles
+  FOR UPDATE TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);" >/dev/null
 
 # Policy de admin: depende de is_admin_or_supervisor, criada logo acima.
 # No stack real ela vem da migration que cria a funcao; aqui a ordem e a mesma.
