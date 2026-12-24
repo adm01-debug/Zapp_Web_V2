@@ -74,16 +74,6 @@ export interface SupabaseStorageAdapter {
 
 const memoria = new Map<string, string>();
 
-const storageMemoria: SupabaseStorageAdapter = {
-  getItem: (key) => memoria.get(key) ?? null,
-  setItem: (key, value) => {
-    memoria.set(key, value);
-  },
-  removeItem: (key) => {
-    memoria.delete(key);
-  },
-};
-
 function obterLocalStorage(): Storage | null {
   try {
     return typeof window !== 'undefined' ? window.localStorage : null;
