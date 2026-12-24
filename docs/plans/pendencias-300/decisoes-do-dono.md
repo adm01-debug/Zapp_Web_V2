@@ -1,10 +1,10 @@
 # Decisões do dono
 
-Sem resposta registrada aqui, a etapa ligada à pergunta **não é executada**. Registre a resposta em "Resposta".
+O dono aprovou em 2026-12-23 as recomendações de todas as perguntas. Onde a resposta traz uma condição, ela vale antes de executar. Onde a recomendação é não fazer, não faça. Aprovar a pergunta não dispensa as regras do AGENTS.md para migration em produção, segredos e CI.
 
 ## D01 🔒 (E317)
 Pergunta e opções no anexo privado.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D02 (E341)
 Quando o WhatsApp bloquear um número e depois liberar, o sistema deve voltar a enviar aos poucos sozinho?
@@ -14,7 +14,7 @@ Quando o WhatsApp bloquear um número e depois liberar, o sistema deve voltar a 
 - Não, o manual seguido à mão basta
 
 Recomendação: Sim, com os prazos do manual: evita um segundo bloqueio por esquecimento.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D03 (E342)
 Quer preparar o robô de primeiro atendimento (lista oficial de assuntos, limite de repasses e um modo de teste em que ele só sugere e não envia)?
@@ -24,7 +24,7 @@ Quer preparar o robô de primeiro atendimento (lista oficial de assuntos, limite
 - Não usar robô
 
 Recomendação: Sim, com o modo de teste desligado: permite avaliar o robô antes de ele falar com cliente; o custo de IA só existe quando ligar.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D04 (E497)
 No gráfico de volume, de onde vem a capacidade máxima de atendimento?
@@ -34,7 +34,7 @@ No gráfico de volume, de onde vem a capacidade máxima de atendimento?
 - Não mostrar capacidade
 
 Recomendação: Somar o limite de cada atendente presente: o número já existe no cadastro e se ajusta sozinho.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D05 (E498)
 Os atendentes precisam enviar e ver um produto do catálogo como um cartão (foto, nome, preço e link) dentro da conversa?
@@ -43,7 +43,7 @@ Os atendentes precisam enviar e ver um produto do catálogo como um cartão (fot
 - Não, mandar foto e link basta
 
 Recomendação: Sim, na forma simples (imagem, nome, preço e link). É melhoria de baixa prioridade.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D06 (E499)
 O WhatsApp que usamos permite outros recursos. Quais valem a pena no sistema?
@@ -53,7 +53,7 @@ O WhatsApp que usamos permite outros recursos. Quais valem a pena no sistema?
 - Nenhum
 
 Recomendação: Só fixar, silenciar e áudio ouvido: são os de uso diário no atendimento.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D07 (E500)
 No quadro de tarefas, 'últimos 7 dias' deve ser 168 horas contadas de agora ou 7 dias do calendário?
@@ -62,7 +62,7 @@ No quadro de tarefas, 'últimos 7 dias' deve ser 168 horas contadas de agora ou 
 - 168 horas, como está hoje
 
 Recomendação: 7 dias do calendário: é como as pessoas entendem e como o histórico da conversa já funciona.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D08 (E501)
 Quer que o sistema leia o texto de fotos e documentos recebidos usando IA (tem custo por leitura)?
@@ -72,11 +72,11 @@ Quer que o sistema leia o texto de fotos e documentos recebidos usando IA (tem c
 - Não
 
 Recomendação: Só quando o atendente clicar: o gasto fica controlado e dá para medir se é útil.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D09 🔒 (E343)
 Pergunta e opções no anexo privado.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D10 (E526)
 Quer ver a bolinha 'Online' do cliente na lista de conversas? Saber de todos exigiria pedir essa informação ao WhatsApp contato por contato, com risco de bloqueio do número.
@@ -86,7 +86,7 @@ Quer ver a bolinha 'Online' do cliente na lista de conversas? Saber de todos exi
 - Não mostrar na lista
 
 Recomendação: Mostrar só o que já chega: sem custo e sem risco para o número.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D11 (E548)
 O plano antigo previa poder trocar de sistema de clientes por configuração e criar grupos de contatos fora das campanhas. Ainda quer isso?
@@ -96,7 +96,7 @@ O plano antigo previa poder trocar de sistema de clientes por configuração e c
 - Sim, quero grupos de contatos na tela de contatos
 
 Recomendação: Não: o Singu é o sistema de clientes e as campanhas já têm grupos.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D12 (E352)
 Cada mensagem de disparo em massa (Multiplix) deve aparecer no histórico do cliente dentro do Singu?
@@ -106,7 +106,7 @@ Cada mensagem de disparo em massa (Multiplix) deve aparecer no histórico do cli
 - Não
 
 Recomendação: Sim: a equipe passa a ver no Singu que o cliente já foi contatado.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D13 (E356)
 Como registrar a autorização do cliente para receber mensagens (LGPD)?
@@ -116,7 +116,7 @@ Como registrar a autorização do cliente para receber mensagens (LGPD)?
 - Deixar como está: só administrador altera
 
 Recomendação: A primeira: resolve o registro no dia a dia sem criar um cadastro complicado.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D14 (E345)
 Quando uma mensagem ou um cliente é apagado, o registro das tentativas de envio deve continuar guardado?
@@ -126,7 +126,7 @@ Quando uma mensagem ou um cliente é apagado, o registro das tentativas de envio
 - Não, apagar junto (como hoje)
 
 Recomendação: Guardar sem dados pessoais: serve de prova de envio e respeita a LGPD.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D15 (E528)
 Há uma tabela antiga de convites de departamento, vazia e sem uso. Pode apagar do banco?
@@ -136,7 +136,7 @@ Há uma tabela antiga de convites de departamento, vazia e sem uso. Pode apagar 
 - Não mexer
 
 Recomendação: Apagar, já que está vazia, e criar a troca de departamento.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23). Apagar somente se a tabela continuar vazia na hora.
 
 ## D16 (E547)
 A tela do Google Agenda é só demonstração. Quer a integração de verdade?
@@ -146,7 +146,7 @@ A tela do Google Agenda é só demonstração. Quer a integração de verdade?
 - Deixar como está
 
 Recomendação: Remover: ninguém consegue usar hoje e a tela promete o que não faz.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D17 (E549)
 O sistema deve enviar ao cliente a pesquisa 'de 0 a 10, quanto nos recomendaria?' (NPS)?
@@ -156,11 +156,11 @@ O sistema deve enviar ao cliente a pesquisa 'de 0 a 10, quanto nos recomendaria?
 - Sim, ligada desde já
 
 Recomendação: A primeira: fica pronta e você decide quando ligar.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D18 🔒 (E368)
 Pergunta e opções no anexo privado.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D19 (E389)
 Quando uma atualização do sistema falhar, quer receber aviso no seu WhatsApp?
@@ -170,7 +170,7 @@ Quando uma atualização do sistema falhar, quer receber aviso no seu WhatsApp?
 - Não, o registro no GitHub basta
 
 Recomendação: Sim, no seu número: hoje a falha só fica registrada num lugar que você não acompanha, e o custo é zero (n8n e Evolution já existem).
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D20 (E391)
 Qual atendente pode testar ligações com áudio real (cerca de 9 situações), e em que dia e horário?
@@ -180,7 +180,7 @@ Qual atendente pode testar ligações com áudio real (cerca de 9 situações), 
 - Adiar até a telefonia entrar em uso
 
 Recomendação: Indicar um atendente por cerca de 1 hora antes de liberar ligações para a equipe.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D21 (E392)
 Podemos apagar os áudios e arquivos de WhatsApp que ficaram guardados sem estar ligados a nenhuma mensagem?
@@ -190,7 +190,7 @@ Podemos apagar os áudios e arquivos de WhatsApp que ficaram guardados sem estar
 - Não apagar nada
 
 Recomendação: Primeiro listar e aprovar: apagar não tem volta.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23). Só listar; apagar exige nova aprovação sobre a lista.
 
 ## D22 (E567)
 Quer que os pontos dos atendentes tenham histórico, com +20 por atendimento encerrado e +10 por primeira resposta dentro do prazo?
@@ -200,7 +200,7 @@ Quer que os pontos dos atendentes tenham histórico, com +20 por atendimento enc
 - Não, manter como está
 
 Recomendação: Sim: além do histórico, impede ganhar pontos duas vezes ao reabrir a mesma conversa.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D23 (E568)
 Quer contratar o Sentry (serviço externo que registra erros do sistema)?
@@ -210,11 +210,11 @@ Quer contratar o Sentry (serviço externo que registra erros do sistema)?
 - Sim, plano pago
 
 Recomendação: Não agora: é um serviço externo a mais e o sistema ainda não tem usuários.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D24 🔒 (E569)
 Pergunta e opções no anexo privado.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D25 (E570)
 A empresa usa e-mail do Outlook/Microsoft no atendimento, além do Gmail?
@@ -223,7 +223,7 @@ A empresa usa e-mail do Outlook/Microsoft no atendimento, além do Gmail?
 - Sim, usa Outlook
 
 Recomendação: Só Gmail, salvo se hoje existir caixa de atendimento no Outlook.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D26 (E396)
 Para medir se a IA está ajudando: o que conta como sugestão aceita, e quem vê o painel?
@@ -233,7 +233,7 @@ Para medir se a IA está ajudando: o que conta como sugestão aceita, e quem vê
 - Não criar o painel agora
 
 Recomendação: A primeira: usa a medida de edição que o sistema já grava, e mostra totais sem expor o texto das mensagens.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D27 (E574)
 O atendente precisa poder corrigir a transcrição de um áudio quando a IA erra?
@@ -243,7 +243,7 @@ O atendente precisa poder corrigir a transcrição de um áudio quando a IA erra
 - Não: fica só a transcrição automática
 
 Recomendação: A primeira: corrige erros sem perder o original; a lista fechada de vozes já impede voz não autorizada.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D28 (E398)
 Quais assistentes de IA para o negócio você quer: resumo do pedido (briefing), preço e margem, cotação de fornecedores, prazo, versões de arte, logística, financeiro, ajuda interna?
@@ -253,7 +253,7 @@ Quais assistentes de IA para o negócio você quer: resumo do pedido (briefing),
 - Nenhum
 
 Recomendação: A primeira: o briefing só precisa da conversa; os demais dependem de dados que o Zapp não tem hoje.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D29 (E397)
 Para saber se as respostas da IA são confiáveis é preciso uma pessoa revisar 200 casos reais (sem nomes e telefones) e pagar as chamadas de IA do teste. Aprova, e quem revisa?
@@ -263,7 +263,7 @@ Para saber se as respostas da IA são confiáveis é preciso uma pessoa revisar 
 - Não medir agora
 
 Recomendação: A primeira: sem isso nenhuma meta de qualidade pode ser dada como cumprida, e os lotes de 50 permitem parar se o custo ou o trabalho não compensar.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23). Falta o dono definir o teto de gasto; sem o teto, não rodar o teste.
 
 ## D30 (E575, E576)
 Você quer que a IA execute ações no sistema depois que uma pessoa aprovar?
@@ -273,7 +273,7 @@ Você quer que a IA execute ações no sistema depois que uma pessoa aprovar?
 - Não: a IA só sugere texto, como hoje
 
 Recomendação: A primeira: ações de baixo risco, reversíveis, sem enviar mensagem a cliente. Fica por último, depois de medir a qualidade.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D31 (E399)
 Antes de liberar as funções de IA para todos, haverá um período de teste com poucas pessoas? Quem diz que está aprovado?
@@ -283,7 +283,7 @@ Antes de liberar as funções de IA para todos, haverá um período de teste com
 - Adiar até haver usuários no sistema
 
 Recomendação: A primeira: é barato e permite desligar uma função com problema antes que afete todo mundo.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D32 (E395)
 O administrador deve ver as contas de e-mail conectadas por todos (endereço, situação da conexão e erros, sem ler os e-mails)?
@@ -293,7 +293,7 @@ O administrador deve ver as contas de e-mail conectadas por todos (endereço, si
 - Não: cada um vê apenas a própria
 
 Recomendação: Só o administrador: serve para perceber conta desconectada sem abrir o conteúdo de ninguém.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D33 (E403)
 No painel da sala de crise, o que você quer chamar de transferência "parada"? Hoje, quando alguém transfere uma conversa, ela já passa direto para o novo atendente, sem ele precisar aceitar.
@@ -303,7 +303,7 @@ No painel da sala de crise, o que você quer chamar de transferência "parada"? 
 - Não fazer esse painel
 
 Recomendação: A primeira: resolve o acompanhamento sem criar um clique a mais para a equipe.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D34 (E410)
 Para avisar quando o catálogo de produtos do fornecedor começar a falhar, você quer contratar o Sentry (serviço externo de monitoramento, com possível custo) ou usar os alertas que o próprio sistema já tem?
@@ -313,7 +313,7 @@ Para avisar quando o catálogo de produtos do fornecedor começar a falhar, voc�
 - Não fazer alerta
 
 Recomendação: Usar os alertas do próprio sistema.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D35 (E427)
 O sistema guarda registros técnicos de desempenho (não são conversas nem clientes). Posso apagar automaticamente os que têm mais de 7 dias?
@@ -323,7 +323,7 @@ O sistema guarda registros técnicos de desempenho (não são conversas nem clie
 - Não apagar automaticamente
 
 Recomendação: Sim, mas guardar 30 dias
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D36 (E429)
 Quer um serviço de fora que confira de minuto em minuto se o sistema está no ar e avise quando cair?
@@ -333,7 +333,7 @@ Quer um serviço de fora que confira de minuto em minuto se o sistema está no a
 - Não contratar; ficar com a verificação de hora em hora
 
 Recomendação: Serviço gratuito (confere a cada 5 minutos)
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D37 (E438)
 Dois testes só podem ser feitos num celular de verdade (teclado aberto na tela e som do vídeo no iPhone). Quem testa?
@@ -343,7 +343,7 @@ Dois testes só podem ser feitos num celular de verdade (teclado aberto na tela 
 - Deixar registrado como não testado
 
 Recomendação: Outra pessoa da empresa que tenha iPhone, com o roteiro
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D38 (E416)
 Qual o menor tamanho de letra aceito no sistema? Hoje há rótulos de 9 e 10 pontos.
@@ -352,7 +352,7 @@ Qual o menor tamanho de letra aceito no sistema? Hoje há rótulos de 9 e 10 pon
 - Piso de 11 (mais legível, telas um pouco mais folgadas)
 
 Recomendação: Piso de 10; em Contatos segue 11, como já planejado
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D39 (E607)
 Um documento antigo propõe trocar o cabeçalho de todas as telas, pôr um fundo estrelado e reorganizar como o sistema carrega por dentro. Vale fazer?
@@ -362,7 +362,7 @@ Um documento antigo propõe trocar o cabeçalho de todas as telas, pôr um fundo
 - Fazer tudo, com plano próprio
 
 Recomendação: Não fazer; registrar que o padrão atual fica
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D40 (E435)
 Para liberar de vez os recursos de IA falta uma pessoa revisar 200 respostas e alguém decidir o que liga. Quem faz?
@@ -372,7 +372,7 @@ Para liberar de vez os recursos de IA falta uma pessoa revisar 200 respostas e a
 - Adiar a liberação formal
 
 Recomendação: Um atendente experiente revisa e você decide
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D41 (E613)
 Quando duas mudanças entram juntas, o teste automático da anterior às vezes é cancelado. Testar todas custa um pouco mais de máquina. Nos últimos dias medidos não houve cancelamento. O que prefere?
@@ -381,7 +381,7 @@ Quando duas mudanças entram juntas, o teste automático da anterior às vezes �
 - Testar todas as mudanças
 
 Recomendação: Manter como está
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D42 (E445, E463, E466, E467)
 Para provar que os envios funcionam é preciso mandar mensagens de verdade para celulares da própria equipe (ensaio de campanha com 50 pessoas, teste de áudio e de botões). Podemos fazer? Quais números e por qual número de WhatsApp da empresa?
@@ -391,7 +391,7 @@ Para provar que os envios funcionam é preciso mandar mensagens de verdade para 
 - Não fazer envio real por enquanto
 
 Recomendação: Primeira opção: protege o número principal. Informe os números da equipe (um Android e um iPhone entre eles).
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23). Falta o dono informar os números da equipe e o chip secundário; sem isso, não enviar.
 
 ## D43 (E468)
 Depois do ensaio dar certo, você autoriza uma primeira campanha pequena para clientes de verdade e, após 7 dias sem problema, marcar essa versão do Talk X como oficial?
@@ -401,7 +401,7 @@ Depois do ensaio dar certo, você autoriza uma primeira campanha pequena para cl
 - Ainda não
 
 Recomendação: Até 50 clientes que já conversaram conosco e aceitam receber mensagens; você aprova o texto antes.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23). O texto da mensagem ainda precisa da aprovação do dono antes do envio; só depois do ensaio (D42) dar certo.
 
 ## D44 (E469)
 Os testes automáticos de envio, CRM e campanha precisam de um usuário de teste, contatos fictícios e um número que possa receber mensagens. Podemos criar isso no sistema em uso?
@@ -411,7 +411,7 @@ Os testes automáticos de envio, CRM e campanha precisam de um usuário de teste
 - Não criar; testes continuam sem provar o envio
 
 Recomendação: Primeira opção, com envio permitido só para um número autorizado por você.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D45 (E439)
 Quando o WhatsApp bane ou pausa um número, ele volta frágil. Por quantos dias o sistema deve impedir conversa nova e campanha nesse número (responder quem já fala continua liberado)?
@@ -421,7 +421,7 @@ Quando o WhatsApp bane ou pausa um número, ele volta frágil. Por quantos dias 
 - Não bloquear, só avisar
 
 Recomendação: 7 dias, com um administrador podendo liberar antes, registrando o motivo.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D46 (E460)
 Gerar voz por IA é cobrado por letra. Qual o limite de gasto por envio e por departamento? Acima dele o sistema pede uma confirmação.
@@ -431,7 +431,7 @@ Gerar voz por IA é cobrado por letra. Qual o limite de gasto por envio e por de
 - Sem limite, só mostrar a estimativa
 
 Recomendação: 20 mil por envio e 100 mil por departamento ao mês; aumentar depois de ver o uso real.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D47 (E625)
 Um item antigo pede central de notificações em vários canais, exportação automática e limpeza de arquivos sem uso. A exportação já é proibida no sistema. O que fazer com o resto?
@@ -441,7 +441,7 @@ Um item antigo pede central de notificações em vários canais, exportação au
 - Também construir a central de notificações (WhatsApp interno, e-mail)
 
 Recomendação: Só o relatório. Os avisos atuais dentro do sistema já atendem.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D48 (E475, E628)
 Os segmentos do Talk X (as listas de público) devem ter etiquetas próprias para organizar e filtrar? Em 12/10 você mandou não usar etiquetas, mas aquela ordem citava as de contato e de conversa.
@@ -450,7 +450,7 @@ Os segmentos do Talk X (as listas de público) devem ter etiquetas próprias par
 - Sim: etiquetas só nos segmentos, como nos modelos de mensagem
 
 Recomendação: Não. Busca, origem, status e responsável já bastam e evita trazer de volta o que você mandou tirar.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D49 (E314)
 A partir de que hora o Talk X deve parar de enviar mensagens à noite? Hoje está gravado 22h às 8h e domingo; o plano original dizia 21h às 8h e domingo.
@@ -459,7 +459,7 @@ A partir de que hora o Talk X deve parar de enviar mensagens à noite? Hoje est�
 - Manter 22h às 8h
 
 Recomendação: 21h às 8h: é o padrão documentado e reduz reclamação e risco de bloqueio do número. Se preferir manter 22h, a etapa não é feita.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## D50 (E492)
 Dentro do Talk X, você quer só resolver os contatos que o sistema não conseguiu ligar ao CRM, ou também importar planilhas e contatos do CRM?
@@ -468,4 +468,4 @@ Dentro do Talk X, você quer só resolver os contatos que o sistema não consegu
 - Importação completa (planilha e CRM) com vínculo
 
 Recomendação: Só resolver vínculos: a decisão de 12/10 (ADR-011) diz que o Zapp não importa nem exporta contatos.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-23).
