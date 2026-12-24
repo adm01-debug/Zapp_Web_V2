@@ -97,37 +97,37 @@ SQL
 
 psql_file "$tmp_dir/pre.sql" >/dev/null
 
-expect_value 'A0 (antes) authenticated ve a coluna de token' 'true' \
-  "SELECT cast(has_column_privilege('authenticated','public.gmail_accounts','refresh_token_encrypted'")
+expect_value 'A0 (antes) authenticated ve a coluna de token' 't' \
+  "SELECT (has_column_privilege('authenticated','public.gmail_accounts','refresh_token_encrypted','SELECT'))::boolean"
 
 psql_file "$migration" >/dev/null
 
-expect_value 'A1 authenticated NAO ve access_token_encrypted' 'false' \
-  "SELECT cast(has_column_privilege('authenticated','public.gmail_accounts','access_token_encrypted'")
-expect_value 'A2 authenticated NAO ve refresh_token_encrypted' 'false' \
-  "SELECT cast(has_column_privilege('authenticated','public.gmail_accounts','refresh_token_encrypted'")
-expect_value 'A3 authenticated ainda tem SELECT de tabela? nao' 'false' \
-  "SELECT cast(has_table_privilege('authenticated','public.gmail_accounts'")
+expect_value 'A1 authenticated NAO ve access_token_encrypted' 'f' \
+  "SELECT (has_column_privilege('authenticated','public.gmail_accounts','access_token_encrypted','SELECT'))::boolean"
+expect_value 'A2 authenticated NAO ve refresh_token_encrypted' 'f' \
+  "SELECT (has_column_privilege('authenticated','public.gmail_accounts','refresh_token_encrypted','SELECT'))::boolean"
+expect_value 'A3 authenticated ainda tem SELECT de tabela? nao' 'f' \
+  "SELECT (has_table_privilege('authenticated','public.gmail_accounts','SELECT'))::boolean"
 
-expect_value 'B1 authenticated le as colunas nao sensiveis' 'true' \
+expect_value 'B1 authenticated le as colunas nao sensiveis' 't' \
   "SELECT bool_and(has_column_privilege('authenticated','public.gmail_accounts', c, 'SELECT')::boolean) FROM unnest(ARRAY['id','user_id','email_address','is_active','sync_status','last_sync_at','last_error','token_expires_at','created_at','updated_at']) AS c"
 expect_value 'B2 a view gmail_accounts_safe segue legivel' 'vendas@promo.test' \
   "SET ROLE authenticated; SELECT email_address FROM public.gmail_accounts_safe LIMIT 1"
 
-expect_value 'C1 service_role le o token' 'true' \
-  "SELECT cast(has_column_privilege('service_role','public.gmail_accounts','refresh_token_encrypted'")
-expect_value 'C2 service_role le a tabela' 'true' \
-  "SELECT cast(has_table_privilege('service_role','public.gmail_accounts'")
+expect_value 'C1 service_role le o token' 't' \
+  "SELECT (has_column_privilege('service_role','public.gmail_accounts','refresh_token_encrypted','SELECT'))::boolean"
+expect_value 'C2 service_role le a tabela' 't' \
+  "SELECT (has_table_privilege('service_role','public.gmail_accounts','SELECT'))::boolean"
 
-expect_value 'D1 anon nao tem SELECT nenhum' 'false' \
-  "SELECT cast(has_any_column_privilege('anon','public.gmail_accounts'")
+expect_value 'D1 anon nao tem SELECT nenhum' 'f' \
+  "SELECT (has_any_column_privilege('anon','public.gmail_accounts','SELECT'))::boolean"
 
-expect_value 'E1 authenticated ainda insere' 'true' \
-  "SELECT cast(has_table_privilege('authenticated','public.gmail_accounts'")
-expect_value 'E2 authenticated ainda atualiza' 'true' \
-  "SELECT cast(has_table_privilege('authenticated','public.gmail_accounts'")
-expect_value 'E3 authenticated ainda remove' 'true' \
-  "SELECT cast(has_table_privilege('authenticated','public.gmail_accounts'")
+expect_value 'E1 authenticated ainda insere' 't' \
+  "SELECT (has_table_privilege('authenticated','public.gmail_accounts','INSERT'))::boolean"
+expect_value 'E2 authenticated ainda atualiza' 't' \
+  "SELECT (has_table_privilege('authenticated','public.gmail_accounts','UPDATE'))::boolean"
+expect_value 'E3 authenticated ainda remove' 't' \
+  "SELECT (has_table_privilege('authenticated','public.gmail_accounts','DELETE'))::boolean"
 
 # F: rollback escrito no cabecalho da migration
 cat > "$tmp_dir/rollback.sql" <<'SQL'
@@ -138,12 +138,12 @@ REVOKE SELECT (
 GRANT SELECT ON public.gmail_accounts TO anon, authenticated;
 SQL
 psql_file "$tmp_dir/rollback.sql" >/dev/null
-expect_value 'F1 rollback devolve o SELECT de tabela' 'true' \
-  "SELECT cast(has_column_privilege('authenticated','public.gmail_accounts','refresh_token_encrypted'")
+expect_value 'F1 rollback devolve o SELECT de tabela' 't' \
+  "SELECT (has_column_privilege('authenticated','public.gmail_accounts','refresh_token_encrypted','SELECT'))::boolean"
 
 psql_file "$migration" >/dev/null
 psql_file "$migration" >/dev/null
-expect_value 'G1 reaplicar e idempotente' 'false' \
-  "SELECT cast(has_column_privilege('authenticated','public.gmail_accounts','access_token_encrypted'")
+expect_value 'G1 reaplicar e idempotente' 'f' \
+  "SELECT (has_column_privilege('authenticated','public.gmail_accounts','access_token_encrypted','SELECT'))::boolean"
 
 printf 'OK: gmail token columns (E004)\n'
