@@ -17,7 +17,7 @@
  * O banco que executa os efeitos ? provado em
  * supabase/tests/indeterminate_optout_outbox.sql (T1..T8).
  */
-// deno-lint-ignore-file no-explicit-any no-import-prefix -- dubl? do cliente com assinatura minima e import url pinado do repo
+// deno-lint-ignore-file no-import-prefix -- dubl? do cliente com assinatura minima e import url pinado do repo
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { handleIncomingMessage, resetOptOutKeywordCache } from "../evolution-webhook-messages.ts";
 import { translateGoPayload } from "../evolution-go-adapter.ts";
