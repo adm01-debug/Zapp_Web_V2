@@ -1787,6 +1787,7 @@ jobs:
             scripts/db-audit/department-invites-select-admin-only.test.sh
             scripts/db-audit/docker-shim.test.sh
             scripts/db-audit/e44-whatsapp-connections-anon-grants.test.sh
+            scripts/db-audit/ai-budget-reserve-reuso.test.sh
             scripts/db-audit/ia131-audio-stt-cadeia.test.sh
             scripts/db-audit/ia131-audio-stt-openrouter.test.sh
             scripts/db-audit/login_gate_rpc.test.sh
