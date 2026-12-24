@@ -99,6 +99,8 @@ export interface OfflineQueue {
   /** Tamanho da fila como visto pela última operação — alimenta o aviso "N pendentes". */
   getSnapshot(): number;
   subscribe(listener: () => void): () => void;
+  /** E009: `true` quando a fila sobrevive a fechar a aba (IndexedDB). */
+  isDurable(): boolean;
   drain(deliver: (message: OfflineQueuedMessage) => Promise<void>, options?: OfflineQueueDrainOptions): Promise<OfflineQueueDrainResult>;
 }
 
@@ -228,11 +230,21 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
   // Incrementa em `clear()` (logout): a drenagem em voo confere antes de cada put/remove
   // para não ressuscitar item apagado.
   let generation = 0;
+  // E009: retry automático com espera crescente depois de falha transitória.
+  let retryTimer: ReturnType<typeof setTimeout> | null = null;
+  let retryDelayMs = OFFLINE_QUEUE_RETRY_BASE_MS;
 
   function commitSnapshot(next: number): void {
     if (next === snapshot) return;
     snapshot = next;
     listeners.forEach((listener) => listener());
+  }
+
+  function cancelarRetry(): void {
+    if (retryTimer !== null) {
+      clearTimeout(retryTimer);
+      retryTimer = null;
+    }
   }
 
   async function list(): Promise<OfflineQueuedMessage[]> {
@@ -328,6 +340,20 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
   }
 
   /**
+   * E009: falha transitória não pode depender do próximo evento `online` (que pode
+   * nunca vir). Agenda uma nova drenagem com espera crescente e teto.
+   */
+  function agendarRetry(deliver: (message: OfflineQueuedMessage) => Promise<void>, drainOptions: OfflineQueueDrainOptions): void {
+    if (retryTimer !== null) return;
+    const espera = retryDelayMs;
+    retryDelayMs = Math.min(retryDelayMs * 2, OFFLINE_QUEUE_RETRY_MAX_MS);
+    retryTimer = setTimeout(() => {
+      retryTimer = null;
+      void drain(deliver, drainOptions);
+    }, espera);
+  }
+
+  /**
    * Uma drenagem por aba por vez E uma aba por vez (PK-28): a fila é o MESMO
    * IndexedDB para todas as abas da origem, então dois gatilhos de `online` em
    * abas diferentes entregariam as mesmas mensagens em dobro. Quem não pega a
@@ -340,6 +366,7 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
     // Uma drenagem por vez NESTA aba: dois gatilhos de `online` próximos não
     // podem entregar a mesma mensagem duas vezes.
     if (draining) return draining;
+    cancelarRetry();
     const run = (async (): Promise<OfflineQueueDrainResult> => {
       if (!lock) return executar(deliver, drainOptions);
       const resultado = await lock.runExclusive(() => executar(deliver, drainOptions));
@@ -347,11 +374,17 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
       return resultado.value ?? { sent: 0, remaining: snapshot };
     })();
     draining = run;
+    let resultado: OfflineQueueDrainResult;
     try {
-      return await run;
+      resultado = await run;
     } finally {
       draining = null;
     }
+    // E009: sobrou item que NÃO desistiu => a falha foi transitória (ou a trava é
+    // de outra aba, que cuida da própria drenagem). Retenta sozinho.
+    if (!resultado.outraAba && resultado.remaining > 0) agendarRetry(deliver, drainOptions);
+    else retryDelayMs = OFFLINE_QUEUE_RETRY_BASE_MS;
+    return resultado;
   }
 
   return {
@@ -365,14 +398,29 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
         enqueuedAt: anterior ? anterior.enqueuedAt : Math.max(now(), maiorHorario + 1),
         attempts: anterior ? anterior.attempts : 0,
       };
+      // E009: item novo (ou reenfileirado) volta a ser elegível à drenagem automática.
+      delete message.failed;
+      delete message.failureReason;
       await driver.put(message);
       commitSnapshot(anterior ? all.length : all.length + 1);
       return message;
     },
     list,
     remove,
+    /** E009: "Reenviar" de um item que desistiu — volta para a drenagem automática. */
+    async retry(clientMessageId: string): Promise<void> {
+      const all = await driver.readAll();
+      const alvo = all.find((message) => message.clientMessageId === clientMessageId);
+      if (!alvo) return;
+      const { failed: _failed, failureReason: _motivo, ...resto } = alvo;
+      await driver.put({ ...resto, attempts: 0 });
+      retryDelayMs = OFFLINE_QUEUE_RETRY_BASE_MS;
+    },
     async clear() {
       generation += 1;
+      // E009: logout também cancela a nova tentativa agendada.
+      cancelarRetry();
+      retryDelayMs = OFFLINE_QUEUE_RETRY_BASE_MS;
       await driver.clear();
       commitSnapshot(0);
     },
@@ -384,9 +432,9 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
       };
     },
     drain,
+    isDurable: () => isDurableOfflineQueueDriver(driver),
   };
 }
-
 /** Fila de envio da aba. Uma só: o dedupe entre abas cuida da concorrência. */
 export const offlineSendQueue: OfflineQueue = createOfflineQueue();
 
