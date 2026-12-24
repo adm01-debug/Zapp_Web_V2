@@ -986,7 +986,7 @@ export async function triggerChatbotL1IfNeeded(
  *
  * Falha aqui não derruba o webhook: a mensagem recebida já está gravada.
  */
-async function transferirParaHumanoSeObrigatorio(
+export async function transferirParaHumanoSeObrigatorio(
   supabase: EvolutionDbClient,
   params: { contactId: string; connectionId: string; note: string | null },
 ): Promise<void> {
