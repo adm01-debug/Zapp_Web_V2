@@ -49,13 +49,23 @@ vi.mock('@/hooks/ui/use-toast', () => ({ toast: vi.fn() }));
 vi.mock('@/lib/loginAttempts', () => ({ clearLoginAttempts: vi.fn(), formatLockTime: () => '' }));
 vi.mock('@/integrations/supabase/client', () => ({
   GOOGLE_OAUTH_ENABLED: false,
+  SUPABASE_URL: 'https://exemplo.supabase.co',
+  SUPABASE_ANON_KEY: 'anon-key',
   supabase: {
     auth: {
       verifyOtp: (...args: unknown[]) => verifyOtp(...args),
       signInWithOtp: (...args: unknown[]) => signInWithOtp(...args),
+      signOut: vi.fn(async () => ({ error: null })),
       onAuthStateChange: () => ({ data: { subscription: { unsubscribe: vi.fn() } } }),
     },
   },
+}));
+// E022/ADR-012: o porteiro pós-login aprova a sessão da passkey (o caso de recusa
+// tem teste próprio em src/services/__tests__/postLoginGate.test.ts).
+vi.mock('@/services/postLoginGate', () => ({
+  runPostLoginGate: vi.fn(async () => ({ ok: true })),
+  POST_LOGIN_GATE_DENIED: 'acesso negado',
+  POST_LOGIN_GATE_UNAVAILABLE: 'indisponível',
 }));
 
 const toastMock = vi.mocked(toast);

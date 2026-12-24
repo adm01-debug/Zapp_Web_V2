@@ -4,12 +4,12 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "52ad7a1812c50a6e618aa25fa2634ec251888709094cce33718c39a5f3b1ded8"
+    "sha256": "b051f435e5a78de0fa37eaea38fc100e5ab0674c8159be760644288df0e55cea"
   },
   "summary": {
-    "function_count": 101,
-    "source_file_count": 221,
-    "verify_jwt_true": 80,
+    "function_count": 102,
+    "source_file_count": 222,
+    "verify_jwt_true": 81,
     "verify_jwt_false": 21
   },
   "orphan_allowlist": ["bitrix-api", "sicoob-bridge", "sicoob-bridge-reply", "sync-call-records"],
@@ -973,6 +973,11 @@
       "path": "supabase/functions/multiplix-voices/index.ts",
       "bytes": 8477,
       "sha256": "1ab93a93f0ff65c2548b035e99269380e07ef12d28dead39bf67f59571768aa3"
+    },
+    {
+      "path": "supabase/functions/post-login-gate/index.ts",
+      "bytes": 7651,
+      "sha256": "d7a6b91eb1c187e889ae56144c2b9bb25d04991043b1cc924255da1d3aa80a3d"
     },
     {
       "path": "supabase/functions/promogifts-catalog/index.ts",
@@ -2931,6 +2936,22 @@
       ]
     },
     {
+      "name": "post-login-gate",
+      "entrypoint": "supabase/functions/post-login-gate/index.ts",
+      "verify_jwt": true,
+      "source_sha256": "54309f3d4ca14f2fc28c0b511ebb457b34f2f8e53c82f3204fa83ccb2ccc1a03",
+      "source_files": [
+        "supabase/functions/_shared/client-ip.ts",
+        "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/rate-limit-log.ts",
+        "supabase/functions/_shared/redact-pii.ts",
+        "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/validation.ts",
+        "supabase/functions/post-login-gate/index.ts"
+      ]
+    },
+    {
       "name": "promogifts-catalog",
       "entrypoint": "supabase/functions/promogifts-catalog/index.ts",
       "verify_jwt": true,
@@ -3467,5 +3488,5 @@
       ]
     }
   ],
-  "manifest_sha256": "06bf6bdc346dca3c589404c6ddd0bfb2615710505058dbba13f38ef89add1068"
+  "manifest_sha256": "10ae27f5e61193e24fee65f882604f19ea8dad092a770f92818d3c3e3ba7e57d"
 }
