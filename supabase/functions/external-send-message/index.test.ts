@@ -18,6 +18,7 @@ import {
   parseProject,
   projetoDaChave,
   recipientFromMirror,
+  refusedClaimResult,
   sha256Hex,
   resolveInstance,
   sendThroughTransport,
@@ -408,3 +409,20 @@ Deno.test("supply entra no mesmo canal (projeto finalizado de outro agente)", ()
   assertEquals(parseProject("promo_supply", catalogo), "promo_supply");
   assertEquals(parseProject("promo_gifts", catalogo), "promo_gifts");
 });
+
+Deno.test("repeticao recusada diz se a primeira ja saiu ou ainda esta saindo", () => {
+  const base = { ref: "a@promobrindes.com.br", status: "failed" };
+  assertEquals(refusedClaimResult(base.ref, "sent_before"), {
+    ...base,
+    error_code: "duplicate",
+    duplicate_state: "sent",
+  });
+  assertEquals(refusedClaimResult(base.ref, "in_flight"), {
+    ...base,
+    error_code: "duplicate",
+    duplicate_state: "sending",
+  });
+  // Erro de banco nao e repeticao: sem duplicate_state.
+  assertEquals(refusedClaimResult(base.ref, "error"), { ...base, error_code: "claim_failed" });
+});
+
