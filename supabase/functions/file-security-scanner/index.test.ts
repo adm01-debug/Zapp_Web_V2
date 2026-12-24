@@ -3,11 +3,11 @@
  *
  * Mesmo padrao de `get-mapbox-token/index.test.ts`: `Deno.serve` vira duble antes
  * do import para capturar o handler REAL. `globalThis.fetch` faz o papel de GoTrue,
- * PostgREST (politica de rede, perfil e limite) e ClamAV -- sem rede, sem banco.
+ * PostgREST (politica de rede, perfil e limite) e VirusTotal -- sem rede, sem banco.
  *
  * Cobre: acesso negado (401/405/400/429), cada veredito (limpo, malicioso,
  * suspeito, indisponivel, liberado_com_aviso) e a garantia de que a auditoria/log
- * nao carrega nome de arquivo nem a credencial do antivirus.
+ * nao carrega nome de arquivo nem a chave do provedor.
  *
  * Run with:
  *   deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/file-security-scanner/index.test.ts
@@ -37,10 +37,15 @@ async function handlerDaFuncao(): Promise<Handler> {
 
 const SUPABASE = "https://stub.supabase.co";
 const USER_ID = "11111111-2222-4333-8444-555555555555";
-const CHAVE = "usuario:senha-sintetica-nao-vazar";
-const AV = "https://antivirus.invalid";
+const CHAVE = "vt-chave-sintetica-nao-vazar";
+const CONTRATO = "file-security-scanner@v1";
+
 const BYTES = new TextEncoder().encode("conteudo sintetico do anexo");
-const TEXTO = new TextDecoder().decode(BYTES);
+const B64 = btoa(String.fromCharCode(...BYTES));
+const HASH = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", BYTES)))
+  .map((b) => b.toString(16).padStart(2, "0"))
+  .join("");
+
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 }
@@ -48,27 +53,26 @@ function json(body: unknown, status = 200): Response {
 interface Rotas {
   auth?: number;
   limitePermitido?: boolean;
-  varredura?: { status: number; body?: unknown };
+  arquivo?: { status: number; body?: unknown };
+  upload?: { status: number; body?: unknown };
   rede?: unknown;
 }
 
 interface Espiao {
   urls: string[];
-  headersAv: Record<string, string>[];
-  corposAv: string[];
+  headersVt: Record<string, string>[];
 }
 
 async function cenario<T>(
   rotas: Rotas,
   fn: (espiao: Espiao) => Promise<T>,
-  env: Record<string, string | undefined> = { CLAMAV_SCAN_URL: AV, CLAMAV_SCAN_AUTH: CHAVE },
+  env: Record<string, string | undefined> = { VIRUSTOTAL_API_KEY: CHAVE },
 ): Promise<T> {
   const valores: Record<string, string | undefined> = {
     SUPABASE_URL: SUPABASE,
     SUPABASE_ANON_KEY: "anon-key-sintetica",
     SUPABASE_SERVICE_ROLE_KEY: "service-role-sintetica",
-    CLAMAV_SCAN_URL: undefined,
-    CLAMAV_SCAN_AUTH: undefined,
+    VIRUSTOTAL_API_KEY: undefined,
     ...env,
   };
   const salvos = Object.keys(valores).map((k) => [k, Deno.env.get(k)] as const);
@@ -81,8 +85,8 @@ async function cenario<T>(
   // cota do proximo e devolve 429 falso.
   resetRateLimitServiceClient();
   resetRateLimitStore();
-  const espiao: Espiao = { urls: [], headersAv: [], corposAv: [] };
-  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+  const espiao: Espiao = { urls: [], headersVt: [] };
+  globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
     espiao.urls.push(url);
     if (url.includes("/auth/v1/user")) {
@@ -96,11 +100,14 @@ async function cenario<T>(
     if (url.includes("/rest/v1/rpc/consume_rate_limit")) {
       return Promise.resolve(json([{ allowed: rotas.limitePermitido ?? true, remaining: 4 }]));
     }
-    if (url.startsWith(AV)) {
-      espiao.headersAv.push((init?.headers ?? {}) as Record<string, string>);
-      espiao.corposAv.push(await new Response(init?.body).text());
-      const r = rotas.varredura ?? { status: 200, body: [{ Status: "OK", Description: "", FileName: "upload" }] };
-      return Promise.resolve(json(r.body ?? {}, r.status));
+    if (url.includes("virustotal.com")) {
+      espiao.headersVt.push((init?.headers ?? {}) as Record<string, string>);
+      if (init?.method === "POST") {
+        const u = rotas.upload ?? { status: 200, body: { data: { id: "analise-123", type: "analysis" } } };
+        return Promise.resolve(json(u.body ?? {}, u.status));
+      }
+      const a = rotas.arquivo ?? { status: 404, body: { error: { code: "NotFoundError" } } };
+      return Promise.resolve(json(a.body ?? {}, a.status));
     }
     return Promise.resolve(new Response("nao stubado", { status: 599 }));
   }) as typeof fetch;
@@ -120,7 +127,7 @@ async function cenario<T>(
 let sequenciaIp = 0;
 
 function pedido(
-  corpo: Uint8Array = BYTES,
+  corpo: unknown = { contract: CONTRATO, data_base64: B64 },
   headers: Record<string, string> = {},
   method = "POST",
 ): Request {
@@ -128,16 +135,18 @@ function pedido(
   return new Request("https://edge.invalid/functions/v1/file-security-scanner", {
     method,
     headers: {
-      "content-type": "application/octet-stream",
+      "content-type": "application/json",
       "x-forwarded-for": `10.${(sequenciaIp >> 8) & 255}.${sequenciaIp & 255}.7`,
       ...headers,
       authorization: "authorization" in headers ? (headers.authorization as string) : "Bearer jwt-sintetico",
     },
-    body: method === "GET" ? undefined : new Uint8Array(corpo),
+    body: method === "GET" ? undefined : JSON.stringify(corpo),
   });
 }
 
-const chamouAv = (e: Espiao) => e.urls.some((u) => u.startsWith(AV));
+const stats = (malicious: number, suspicious: number, undetected = 60) => ({
+  data: { attributes: { last_analysis_stats: { malicious, suspicious, undetected, harmless: 0, timeout: 0, failure: 0 }, last_analysis_id: "analise-previa" } },
+});
 
 Deno.test("file-security-scanner: preflight OPTIONS responde CORS sem consultar auth", async () => {
   await cenario({}, async (e) => {
@@ -152,7 +161,7 @@ Deno.test("file-security-scanner: sem Authorization devolve 401 e nao chama o pr
   await cenario({}, async (e) => {
     const res = await (await handlerDaFuncao())(pedido(undefined, { authorization: "" }));
     assertEquals(res.status, 401);
-    assertEquals(chamouAv(e), false);
+    assertEquals(e.urls.some((u) => u.includes("virustotal")), false);
   });
 });
 
@@ -170,89 +179,84 @@ Deno.test("file-security-scanner: rate limit estourado devolve 429", async () =>
   });
 });
 
-Deno.test("file-security-scanner: corpo que nao e binario devolve 400", async () => {
+Deno.test("file-security-scanner: corpo fora do contrato devolve 400", async () => {
   await cenario({}, async (e) => {
-    const res = await (await handlerDaFuncao())(pedido(BYTES, { "content-type": "application/json" }));
-    await res.body?.cancel();
+    const res = await (await handlerDaFuncao())(pedido({ contract: "outro@v1", data_base64: B64 }));
     assertEquals(res.status, 400);
-    assertEquals(chamouAv(e), false);
+    assertEquals(e.urls.some((u) => u.includes("virustotal")), false);
   });
 });
 
-Deno.test("file-security-scanner: arquivo vazio devolve 400", async () => {
-  await cenario({}, async (e) => {
-    const res = await (await handlerDaFuncao())(pedido(new Uint8Array(0)));
-    await res.body?.cancel();
-    assertEquals(res.status, 400);
-    assertEquals(chamouAv(e), false);
-  });
-});
-
-Deno.test("file-security-scanner: acima de 100 MiB libera com aviso sem chamar o antivirus", async () => {
-  await cenario({}, async (e) => {
-    const res = await (await handlerDaFuncao())(pedido(BYTES, { "content-length": String(100 * 1024 * 1024 + 1) }));
-    const corpo = await res.json();
-    assertEquals(corpo.veredito, "liberado_com_aviso");
-    assertEquals(chamouAv(e), false);
-  });
-});
-
-Deno.test("file-security-scanner: os bytes chegam inteiros ao antivirus, sem nome de arquivo", async () => {
+Deno.test("file-security-scanner: hash desconhecido sobe para analise e falha fechado", async () => {
   await cenario({}, async (e) => {
     const res = await (await handlerDaFuncao())(pedido());
-    await res.body?.cancel();
-    assertEquals(e.corposAv[0].includes(`\r\n\r\n${TEXTO}\r\n--`), true);
-    assertEquals(e.corposAv[0].includes('filename="upload"'), true);
+    const corpo = await res.json();
+    assertEquals(res.status, 503);
+    assertEquals(corpo.veredito, "indisponivel");
+    assertEquals(corpo.liberado, false);
+    assertEquals(corpo.analise_id, "analise-123");
+    assertEquals(e.urls.some((u) => u.endsWith(`files/${HASH}`)), true, "consulta por hash do conteudo");
+    // A chave vai no header e nao aparece em nenhuma URL chamada.
+    assertEquals(e.urls.every((u) => !u.includes(CHAVE)), true);
   });
 });
 
-Deno.test("file-security-scanner: arquivo limpo libera e usa a credencial no cabecalho", async () => {
-  await cenario({}, async (e) => {
+Deno.test("file-security-scanner: arquivo conhecido e limpo libera", async () => {
+  await cenario({ arquivo: { status: 200, body: stats(0, 0) } }, async (e) => {
     const res = await (await handlerDaFuncao())(pedido());
     const corpo = await res.json();
     assertEquals(res.status, 200);
     assertEquals(corpo.veredito, "limpo");
     assertEquals(corpo.liberado, true);
-    assertEquals(e.urls.includes(`${AV}/v2/scan`), true);
-    assertEquals(e.headersAv[0].authorization, `Basic ${btoa(CHAVE)}`);
+    assertEquals(corpo.motivo, null);
+    assertEquals(e.urls.some((u) => u.includes("virustotal.com/api/v3/files") && !u.includes("analysis")), true);
   });
 });
 
-Deno.test("file-security-scanner: virus encontrado (406) bloqueia com 422", async () => {
-  await cenario({ varredura: { status: 406, body: [{ Status: "FOUND", Description: "Eicar-Test-Signature" }] } }, async () => {
+Deno.test("file-security-scanner: deteccao maliciosa bloqueia com 422", async () => {
+  await cenario({ arquivo: { status: 200, body: stats(3, 0) } }, async () => {
     const res = await (await handlerDaFuncao())(pedido());
     const corpo = await res.json();
     assertEquals(res.status, 422);
     assertEquals(corpo.veredito, "malicioso");
-    assertEquals(corpo.deteccoes.malicioso, 1);
+    assertEquals(corpo.liberado, false);
+    assertEquals(corpo.deteccoes.malicioso, 3);
   });
 });
 
-for (const [nome, varredura] of [
-  ["erro 500", { status: 500, body: {} }],
-  ["credencial recusada 401", { status: 401, body: {} }],
-  ["grande demais 413", { status: 413, body: {} }],
-  ["200 sem lista", { status: 200, body: {} }],
-  ["200 com lista vazia", { status: 200, body: [] }],
-  ["200 com status desconhecido", { status: 200, body: [{ Status: "ERROR" }] }],
-  ["406 sem FOUND", { status: 406, body: [{ Status: "OK" }] }],
-] as const) {
-  Deno.test(`file-security-scanner: ${nome} falha fechado`, async () => {
-    await cenario({ varredura }, async () => {
-      const res = await (await handlerDaFuncao())(pedido());
-      const corpo = await res.json();
-      assertEquals(res.status, 503);
-      assertEquals(corpo.liberado, false);
-    });
+Deno.test("file-security-scanner: deteccao suspeita bloqueia com 422", async () => {
+  await cenario({ arquivo: { status: 200, body: stats(0, 2) } }, async () => {
+    const res = await (await handlerDaFuncao())(pedido());
+    const corpo = await res.json();
+    assertEquals(res.status, 422);
+    assertEquals(corpo.veredito, "suspeito");
+    assertEquals(corpo.deteccoes.suspeito_total, 2);
   });
-}
+});
 
-Deno.test("file-security-scanner: antivirus fora do ar (fetch lanca) falha fechado", async () => {
+Deno.test("file-security-scanner: laudo sem motor concluido falha fechado", async () => {
+  await cenario({ arquivo: { status: 200, body: { data: { attributes: { last_analysis_stats: {} } } } } }, async () => {
+    const res = await (await handlerDaFuncao())(pedido());
+    assertEquals((await res.json()).veredito, "indisponivel");
+  });
+});
+
+Deno.test("file-security-scanner: provedor em 500 falha fechado (nao libera)", async () => {
+  await cenario({ arquivo: { status: 500, body: {} } }, async () => {
+    const res = await (await handlerDaFuncao())(pedido());
+    const corpo = await res.json();
+    assertEquals(res.status, 503);
+    assertEquals(corpo.liberado, false);
+  });
+});
+
+Deno.test("file-security-scanner: provedor fora do ar (fetch lanca) falha fechado", async () => {
+  const original = globalThis.fetch;
   await cenario({}, async () => {
     const base = globalThis.fetch;
     globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
       const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
-      if (url.startsWith(AV)) return Promise.reject(new TypeError("network down"));
+      if (url.includes("virustotal.com")) return Promise.reject(new TypeError("network down"));
       return base(input as RequestInfo, init);
     }) as typeof fetch;
     try {
@@ -263,33 +267,36 @@ Deno.test("file-security-scanner: antivirus fora do ar (fetch lanca) falha fecha
       globalThis.fetch = base;
     }
   });
+  globalThis.fetch = original;
 });
 
-Deno.test("file-security-scanner: URL sem HTTPS bloqueia e nao envia o arquivo", async () => {
-  await cenario({}, async (e) => {
+Deno.test("file-security-scanner: chave recusada libera com aviso", async () => {
+  await cenario({ arquivo: { status: 403, body: { error: { code: "ForbiddenError" } } } }, async () => {
     const res = await (await handlerDaFuncao())(pedido());
-    await res.body?.cancel();
-    assertEquals(res.status, 503);
-    assertEquals(e.urls.some((u) => u.includes("antivirus.invalid")), false);
-  }, { CLAMAV_SCAN_URL: "http://antivirus.invalid", CLAMAV_SCAN_AUTH: CHAVE });
+    const corpo = await res.json();
+    assertEquals(res.status, 200);
+    assertEquals(corpo.veredito, "liberado_com_aviso");
+    assertEquals(corpo.liberado, true);
+    assertEquals(typeof corpo.motivo, "string");
+  });
 });
 
-Deno.test("file-security-scanner: sem configuracao libera com aviso e nao envia o arquivo", async () => {
+Deno.test("file-security-scanner: sem segredo libera com aviso e nao chama o provedor", async () => {
   await cenario({}, async (e) => {
     const res = await (await handlerDaFuncao())(pedido());
     const corpo = await res.json();
     assertEquals(res.status, 200);
     assertEquals(corpo.veredito, "liberado_com_aviso");
-    assertEquals(chamouAv(e), false);
-  }, {});
+    assertEquals(e.urls.some((u) => u.includes("virustotal")), false);
+  }, { VIRUSTOTAL_API_KEY: undefined });
 });
 
-Deno.test("file-security-scanner: a credencial nunca sai na resposta", async () => {
-  await cenario({ varredura: { status: 406, body: [{ Status: "FOUND" }] } }, async () => {
+Deno.test("file-security-scanner: a chave do provedor nunca sai na resposta", async () => {
+  await cenario({ arquivo: { status: 200, body: stats(1, 0) } }, async () => {
     const res = await (await handlerDaFuncao())(pedido());
     const texto = await res.text();
     assertEquals(texto.includes(CHAVE), false);
-    assertEquals(texto.includes(btoa(CHAVE)), false);
-    assertEquals(texto.includes(TEXTO), false);
+    assertEquals(texto.includes(B64), false);
+    assertEquals(texto.includes(HASH), false);
   });
 });

@@ -6,7 +6,7 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { functions: { invoke: mocks.invoke } },
 }));
 
-import { FileSecurityError, scanFileForSecurity } from '../fileSecurityScanner.service';
+import { FILE_SECURITY_CONTRACT, FileSecurityError, scanFileForSecurity } from '../fileSecurityScanner.service';
 
 const arquivo = () => new Blob([new Uint8Array([1, 2, 3, 4])], { type: 'application/pdf' });
 
@@ -15,12 +15,15 @@ beforeEach(() => {
 });
 
 describe('scanFileForSecurity (E019)', () => {
-  it('envia só os bytes do arquivo, sem nome nem caminho', async () => {
+  it('envia só contrato e carga, sem nome do arquivo nem caminho', async () => {
     mocks.invoke.mockResolvedValueOnce({ data: { veredito: 'limpo', liberado: true, motivo: null, analise_id: null }, error: null });
-    const anexo = arquivo();
-    await scanFileForSecurity(anexo);
+    await scanFileForSecurity(arquivo());
 
-    expect(mocks.invoke).toHaveBeenCalledWith('file-security-scanner', { body: anexo });
+    expect(mocks.invoke).toHaveBeenCalledWith('file-security-scanner', {
+      body: { contract: FILE_SECURITY_CONTRACT, data_base64: btoa(String.fromCharCode(1, 2, 3, 4)) },
+    });
+    const corpo = mocks.invoke.mock.calls[0][1].body as Record<string, unknown>;
+    expect(Object.keys(corpo).sort()).toEqual(['contract', 'data_base64']);
   });
 
   it('veredito limpo libera', async () => {

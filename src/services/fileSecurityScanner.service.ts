@@ -1,11 +1,11 @@
 import { supabase } from '@/integrations/supabase/client';
 
 /**
- * Contrato da edge `file-security-scanner` (E019). O arquivo vai como corpo
- * binario e a edge o repassa em fluxo ao antivirus -- nada identifica o anexo no
+ * Contrato da edge `file-security-scanner` (E019). A carga vai em base64 porque a
+ * edge e quem calcula o hash e fala com o provedor -- nada identifica o arquivo no
  * caminho (sem nome, sem contato, sem caminho de bucket).
  */
-export const FILE_SECURITY_CONTRACT = 'file-security-scanner@v2' as const;
+export const FILE_SECURITY_CONTRACT = 'file-security-scanner@v1' as const;
 
 export type FileSecurityVerdict = 'limpo' | 'malicioso' | 'suspeito' | 'indisponivel' | 'liberado_com_aviso';
 
@@ -30,15 +30,34 @@ export class FileSecurityError extends Error {
 
 const MENSAGEM_TECNICA = 'Nao foi possivel verificar o arquivo agora. Tente enviar novamente em alguns instantes.';
 
+const readFileBytes = async (file: Blob): Promise<Uint8Array> => new Uint8Array(await file.arrayBuffer());
+
+const bytesToBase64 = (bytes: Uint8Array): string => {
+  let binario = '';
+  const passo = 0x8000;
+  for (let i = 0; i < bytes.length; i += passo) {
+    binario += String.fromCharCode(...bytes.subarray(i, i + passo));
+  }
+  return btoa(binario);
+};
+
 /**
  * Pede o veredito antes de gravar no bucket. Falha FECHADA: erro de rede, HTTP
  * fora do contrato ou corpo invalido viram `FileSecurityError` (bloqueia). So o
  * veredito explicito `liberado_com_aviso` (segredo ausente/recusado ou arquivo
- * acima de 100 MiB) segue com aviso.
+ * acima de 32 MiB) segue com aviso.
  */
 export const scanFileForSecurity = async (file: Blob): Promise<FileSecurityResult> => {
-  // Um Blob no corpo sai como application/octet-stream.
-  const { data, error } = await supabase.functions.invoke('file-security-scanner', { body: file });
+  let dataBase64: string;
+  try {
+    dataBase64 = bytesToBase64(await readFileBytes(file));
+  } catch {
+    throw new FileSecurityError(MENSAGEM_TECNICA, 'erro_tecnico');
+  }
+
+  const { data, error } = await supabase.functions.invoke('file-security-scanner', {
+    body: { contract: FILE_SECURITY_CONTRACT, data_base64: dataBase64 },
+  });
 
   if (error) {
     // 422 vem com veredito no corpo; o SDK embrulha o erro e nem sempre expoe o
