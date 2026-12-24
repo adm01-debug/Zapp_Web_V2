@@ -85,3 +85,26 @@ Itens que a triagem concluiu que não fazem mais sentido, com o motivo.
 - n 4160 · [SYNC20-20] Performance/orcamento e rituais anti-re-divergencia F22/F26 — Ferramental de agentes, não é produto: relatório de sincronização/branches/worktrees ou mapa pontual de erros pedido a agente; o commit com o documento não é ancestral da main e nenhum comportamento do app depende dele.
 - n 4165 · [SYNC20-34] PR 1983 (lote 880): veredito e resolucao local — Ferramental de agentes, não é produto: relatório de sincronização/branches/worktrees ou mapa pontual de erros pedido a agente; o commit com o documento não é ancestral da main e nenhum comportamento do app depende dele.
 - n 4211 · [refazer 1] docs(paridade): plano da paridade V3 para V2 dos docs 02 e 03 — Ferramental de agentes, não é produto: documento de cartões de planejamento (PB-01..47); as decisões estão em docs/adr/ADR-011-paridade-batch1-batch2.md.
+
+## Descartados na segunda rodada
+
+- n 879 · SL-018 Telefonia: it.todo: espera (hold), transferencia e conferencia de chamada — Fora de escopo registrado: docs/telefonia/CAPACIDADES.md:38 (espera, transferência e conferência sem capacidade comprovada).
+- n 2678 · SL-188 Edge Functions: Registry de provedores, provider fake, WhatsApp Cloud API como 2º provedor, switchover — Decisão registrada DE5: não portar a API oficial da Meta (docs/plans/PLANO_PARIDADE_V3_DOCS_10_A_40_2026-10-12.md, seção 2; vale se o dono não vetar).
+- n 2865 · 🔒 ver anexo privado
+- n 3018 · 🔒 ver anexo privado
+- n 3133 · 🔒 ver anexo privado
+- n 3162 · 🔒 ver anexo privado
+- n 3618 · 🔒 ver anexo privado
+- n 3778 · 🔒 ver anexo privado
+- n 4070 · SL-146 CI/DevOps: CODEOWNERS por área e ownership-gate — Decisão posterior: `docs/adr/ADR-004-branch-protection-solo-maintainer.md` fixa mantenedor único com 0 aprovações; `.github/CODEOWNERS` já separa as áreas e todas as entradas são `@adm01-debug`, então um ownership-gate não teria o que exigir sem bloquear todas as PRs.
+- n 4073 · 🔒 ver anexo privado
+- n 4090 · SL-226 Performance: Religar Service Worker com banner de atualização — Desligado de propósito: `src/config/service_worker.ts` (`SERVICE_WORKER_ENABLED = false`, com o motivo), `vite.config.ts` ("PWA disabled to resolve preview issues") e `docs/prod-readiness.md:1483` (X18, "Desligado de propósito"). `docs/pendencias/pwa-completo-web-push-l15.md` trata a reativação como decisão futura de custo.
+- n 4104 · 🔒 ver anexo privado
+- n 4196 · [refazer 2, última] N-042 SalesView: vinculados à conversa aberta — O modelo não tem conversa separada do contato (conversation_closures e demais conversation_* usam contact_id; não há tabela conversations): o que está vinculado à conversa aberta é o que está vinculado ao contato, e src/components/inbox/tabs/SalesViewTab.tsx:18-41 já filtra por contactId.
+- n 4307 · 🔒 ver anexo privado
+- n 4308 · 🔒 ver anexo privado
+- n 4309 · 🔒 ver anexo privado
+- n 4310 · 🔒 ver anexo privado
+- n 4311 · 🔒 ver anexo privado
+- n 4312 · 🔒 ver anexo privado
+- n 4401 · SL-244 Telefonia: Seção "Telefonia" no CLAUDE.md — Ferramental de agentes, não é produto: seção de instruções em CLAUDE.md/AGENTS.md.
