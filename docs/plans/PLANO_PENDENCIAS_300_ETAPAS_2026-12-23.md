@@ -1,4 +1,4 @@
-# Plano de implementação das pendências — 635 etapas
+# Plano de implementação das pendências — 755 etapas
 
 Data: 2026-12-23 · Base: `main` em `283bb33` · Executor: agente de IA.
 
@@ -11,10 +11,12 @@ Prioridades: P0 21 · P1 170 · P2 104 · P3 5. 142 etapas pedem o dono antes de
 
 **Segunda rodada:** os 520 itens que estavam adiados foram resolvidos: 335 etapas novas (E301 a E635), 22 já cobertos, 20 descartados. 50 perguntas em [decisões do dono](pendencias-300/decisoes-do-dono.md): etapa que depende de pergunta sem resposta não é executada; siga para a próxima. Faça primeiro as etapas P0 e P1 de todo o plano.
 
+**Terceira rodada:** os planos do Hermes que estavam fora do repositório viraram as etapas E636 a E755 ([destino de cada item](pendencias-300/planos-hermes.md)). As perguntas D51 a D74 ainda não têm resposta.
+
 ## Como entregar este plano ao agente executor
 Copie o texto abaixo para o agente:
 
-> Execute o plano `docs/plans/PLANO_PENDENCIAS_300_ETAPAS_2026-12-23.md` do Zapp Web V2 (vai até a E635), começando pelas etapas P0 e P1 e seguindo as regras do próprio plano. As respostas do dono estão em `docs/plans/pendencias-300/decisoes-do-dono.md`. Para as etapas com cadeado, leia `/mnt/d/Backups/plano-zapp-261223/ANEXO-PRIVADO.md` e não copie o conteúdo para o GitHub.
+> Execute o plano `docs/plans/PLANO_PENDENCIAS_300_ETAPAS_2026-12-23.md` do Zapp Web V2 (vai até a E755), começando pelas etapas P0 e P1 e seguindo as regras do próprio plano. As respostas do dono estão em `docs/plans/pendencias-300/decisoes-do-dono.md`. Para as etapas com cadeado, leia `/mnt/d/Backups/plano-zapp-261223/ANEXO-PRIVADO.md` e não copie o conteúdo para o GitHub.
 
 ## Anexo privado (obrigatório para as etapas 🔒)
 Este repositório é **público**. As etapas marcadas 🔒 descrevem falhas ainda abertas e por isso não são detalhadas aqui.
@@ -23,7 +25,7 @@ Sem acesso a ele, pule a etapa 🔒 e avise o dono. Nunca copie o conteúdo do a
 
 ## Regras de execução
 1. Valem o `AGENTS.md` e `docs/agentes/`. Onde este plano divergir deles, eles vencem.
-2. Siga a ordem E001→E635. Só comece uma etapa com as dependências concluídas.
+2. Siga a ordem E001→E755. Só comece uma etapa com as dependências concluídas.
 3. **Antes de cada etapa, confirme no código atual que o problema ainda existe.** A base muda todo dia e a auditoria foi por leitura, sem rodar o sistema. Se já estiver resolvido, marque a etapa com a evidência (arquivo:linha) e siga.
 4. Uma etapa = uma branch = uma PR, em worktree própria.
 5. Migration/DDL em produção, CI/workflows, segredos e dado destrutivo: PR aberta e chame o dono.
@@ -672,3 +674,123 @@ Sem acesso a ele, pule a etapa 🔒 e avise o dono. Nunca copie o conteúdo do a
 - [ ] [E633](pendencias-300/parte-13-E601-E635.md) · P3 · Talk X · Corrigir ARQUITETURA.md e PARIDADE.md do Talk X
 - [ ] [E634](pendencias-300/parte-13-E601-E635.md) · P3 · Talk X · Multiplix: caixa de texto que cresce e variável no cursor
 - [ ] [E635](pendencias-300/parte-13-E601-E635.md) · P3 · Talk X · Multiplix: componentes, textos e tipos padronizados
+- [ ] [E636](pendencias-300/parte-14-E636-E685.md) · P0 · Multiplix · Endurecimento de acesso e dados — item 1 🔒
+- [ ] [E637](pendencias-300/parte-14-E636-E685.md) · P0 · Telefonia e e-mail · Endurecimento de acesso — item 1 🔒
+- [ ] [E638](pendencias-300/parte-14-E636-E685.md) · P0 · Telefonia e e-mail · Endurecimento de acesso — item 2 🔒
+- [ ] [E639](pendencias-300/parte-14-E636-E685.md) · P0 · Telefonia e e-mail · Endurecimento de acesso — item 3 🔒
+- [ ] [E640](pendencias-300/parte-14-E636-E685.md) · P1 · Multiplix · Endurecimento de acesso e dados — item 2 🔒
+- [ ] [E641](pendencias-300/parte-14-E636-E685.md) · P1 · Multiplix · Endurecimento de acesso e dados — item 3 🔒
+- [ ] [E642](pendencias-300/parte-14-E636-E685.md) · P1 · Multiplix · Multiplix: rascunho grava contato, elegibilidade e variáveis, e {{nome}} passa a funcionar
+- [ ] [E643](pendencias-300/parte-14-E636-E685.md) · P1 · Multiplix · Multiplix: revisão mostra de verdade quem fica de fora e os números repetidos
+- [ ] [E644](pendencias-300/parte-14-E636-E685.md) · P1 · Multiplix · Multiplix: resolver sozinho o envio "a confirmar" que ficou sem identificador
+- [ ] [E645](pendencias-300/parte-14-E636-E685.md) · P1 · Telefonia e e-mail · Webhook grava o horário da chamada informado pelo provedor
+- [ ] [E646](pendencias-300/parte-14-E636-E685.md) · P1 · Telefonia e e-mail · Click-to-call leva canal, contato e linha até o painel de nova ligação
+- [ ] [E647](pendencias-300/parte-14-E636-E685.md) · P1 · IA e conhecimento · IA: ajuste de dados — item 2 🔒
+- [ ] [E648](pendencias-300/parte-14-E636-E685.md) · P1 · IA e conhecimento · IA: higiene de registros — item 3 🔒
+- [ ] [E649](pendencias-300/parte-14-E636-E685.md) · P1 · IA e conhecimento · IA: endurecimento de comandos — item 4 🔒
+- [ ] [E650](pendencias-300/parte-14-E636-E685.md) · P1 · IA e conhecimento · Robô de primeiro atendimento: conseguir responder e avisar o cliente na transferência
+- [ ] [E651](pendencias-300/parte-14-E636-E685.md) · P1 · IA e conhecimento · Robô não fala por cima do atendente
+- [ ] [E652](pendencias-300/parte-14-E636-E685.md) · P1 · IA e conhecimento · Falha da IA não sobrescreve a categoria do áudio-meme
+- [ ] [E653](pendencias-300/parte-14-E636-E685.md) · P1 · IA e conhecimento · IA: ampliação de testes — item 5 🔒
+- [ ] [E654](pendencias-300/parte-14-E636-E685.md) · P1 · Plataforma e qualidade · Endurecimento de acesso — plataforma item 1 🔒
+- [ ] [E655](pendencias-300/parte-14-E636-E685.md) · P1 · Plataforma e qualidade · Zerar os erros de divergência entre o repositório e o banco (DB Live Guard verde)
+- [ ] [E656](pendencias-300/parte-14-E636-E685.md) · P1 · Plataforma e qualidade · Endurecimento de acesso — plataforma item 2 🔒
+- [ ] [E657](pendencias-300/parte-14-E636-E685.md) · P1 · Plataforma e qualidade · Endurecimento na exportação de dados — item 1 🔒
+- [ ] [E658](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Multiplix: operador revisa e resolve os itens "A confirmar"
+- [ ] [E659](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Endurecimento de acesso e dados — item 4 🔒
+- [ ] [E660](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Multiplix: ligar o destinatário ao contato do Zapp pelo vínculo oficial
+- [ ] [E661](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Multiplix: campo sem dado — revisão diz a verdade e oferece texto substituto
+- [ ] [E662](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Campanhas passam a enviar pelo mesmo adaptador do Multiplix
+- [ ] [E663](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Piloto do Multiplix em Compras e Logística e ajustes
+- [ ] [E664](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Endurecimento de acesso e dados — item 5 🔒
+- [ ] [E665](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Mensagem do Multiplix aparece identificada no histórico do Chat
+- [ ] [E666](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Multiplix: auditoria registra exclusões e dados de voz
+- [ ] [E667](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Multiplix: públicos salvos mostram origem, dono, tamanho e último uso
+- [ ] [E668](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Multiplix: retornos com responsável, próximo passo e situação
+- [ ] [E669](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · "Enviar no Multiplix" a partir de Contatos e do CRM 360
+- [ ] [E670](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Multiplix: alertas automáticos e medição do tempo de preparo de voz
+- [ ] [E671](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Multiplix: prazo de guarda dos áudios e arquivos privados
+- [ ] [E672](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Multiplix: o que acontece com os blocos restantes quando o contato responde
+- [ ] [E673](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Multiplix: biblioteca de mensagens, sequências e arquivos reutilizáveis
+- [ ] [E674](pendencias-300/parte-14-E636-E685.md) · P2 · Multiplix · Multiplix: revisar pronúncia e ajustar só o que o modelo de voz suporta
+- [ ] [E675](pendencias-300/parte-14-E636-E685.md) · P2 · Telefonia e e-mail · Teclado físico só atua com o foco dentro do discador
+- [ ] [E676](pendencias-300/parte-14-E636-E685.md) · P2 · Telefonia e e-mail · Visor do discador aceita colar e digitar o número
+- [ ] [E677](pendencias-300/parte-14-E636-E685.md) · P2 · Telefonia e e-mail · Link `?call=` abre a ligação mesmo fora da página atual
+- [ ] [E678](pendencias-300/parte-14-E636-E685.md) · P2 · Telefonia e e-mail · Detalhe da ligação mostra direção e avatar e abre conversa ou contato
+- [ ] [E679](pendencias-300/parte-14-E636-E685.md) · P2 · Telefonia e e-mail · Player de gravação: processando, falha, indisponível e um áudio por vez
+- [ ] [E680](pendencias-300/parte-14-E636-E685.md) · P2 · Telefonia e e-mail · Fonte da gravação das ligações VoIP (provedor SIP)
+- [ ] [E681](pendencias-300/parte-14-E636-E685.md) · P2 · IA e conhecimento · Painel de IA: mostrar o histórico ao abrir e marcar análise desatualizada por qualquer mudança
+- [ ] [E682](pendencias-300/parte-14-E636-E685.md) · P2 · IA e conhecimento · Datas e períodos da IA num único fuso
+- [ ] [E683](pendencias-300/parte-14-E636-E685.md) · P2 · IA e conhecimento · Cancelar a IA na tela interrompe a chamada ao provedor
+- [ ] [E684](pendencias-300/parte-14-E636-E685.md) · P2 · IA e conhecimento · Operações longas de IA em fila, com estado visível
+- [ ] [E685](pendencias-300/parte-14-E636-E685.md) · P2 · IA e conhecimento · Conferir promessas em todos os geradores de texto
+- [ ] [E686](pendencias-300/parte-15-E686-E735.md) · P2 · IA e conhecimento · Objeção com a mensagem de origem e contestação
+- [ ] [E687](pendencias-300/parte-15-E686-E735.md) · P2 · IA e conhecimento · Talk X: clique único por destinatário e teste A/B com janela e saídas
+- [ ] [E688](pendencias-300/parte-15-E686-E735.md) · P2 · IA e conhecimento · Talk X: validar cada destinatário antes do lote e travar fatos nas variações
+- [ ] [E689](pendencias-300/parte-15-E686-E735.md) · P2 · IA e conhecimento · Voz: tocar enquanto gera, avisar voz do navegador e corrigir "Áudio enviado"
+- [ ] [E690](pendencias-300/parte-15-E686-E735.md) · P2 · IA e conhecimento · Mostrar o custo previsto antes de gerar diálogo, troca de voz, efeito e música
+- [ ] [E691](pendencias-300/parte-15-E686-E735.md) · P2 · IA e conhecimento · Origem e data nos dados importados e nas notas calculadas
+- [ ] [E692](pendencias-300/parte-15-E686-E735.md) · P2 · IA e conhecimento · Base de conhecimento com dono, versão, aprovação e validade
+- [ ] [E693](pendencias-300/parte-15-E686-E735.md) · P2 · IA e conhecimento · Base de conhecimento: aceitar PDF e Word e recuperar por trecho
+- [ ] [E694](pendencias-300/parte-15-E686-E735.md) · P2 · IA e conhecimento · Melhorar a busca da base e medir com perguntas de referência
+- [ ] [E695](pendencias-300/parte-15-E686-E735.md) · P2 · IA e conhecimento · Ensaiar a volta atrás das migrations de análise de IA
+- [ ] [E696](pendencias-300/parte-15-E686-E735.md) · P2 · IA e conhecimento · Teste de ponta a ponta da IA com transferir, teclado e efeito real
+- [ ] [E697](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Endurecimento de acesso — plataforma item 3 🔒
+- [ ] [E698](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Endurecimento de acesso — plataforma item 4 🔒
+- [ ] [E699](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Teste de aceitação com duas conexões reais antes de ligar o multi-conexão
+- [ ] [E700](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Endurecimento de acesso — plataforma item 5 🔒
+- [ ] [E701](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Pausa de conexão do WhatsApp valer também nos envios por integração
+- [ ] [E702](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Banco: índices das chaves estrangeiras que faltam e remoção dos índices duplicados
+- [ ] [E703](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Zerar a linha de base de erros de tipo
+- [ ] [E704](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Cobertura de testes medida e exigida no CI
+- [ ] [E705](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Validar o dígito do CPF no cadastro
+- [ ] [E706](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Manifesto único por Edge Function: autenticação, limite de taxa e segredos, com guarda
+- [ ] [E707](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Ensaio de carga do envio de mensagens
+- [ ] [E708](pendencias-300/parte-15-E686-E735.md) · P3 · Multiplix · Multiplix: guardar "ouvido" separado de "lida" nos áudios
+- [ ] [E709](pendencias-300/parte-15-E686-E735.md) · P3 · Multiplix · Multiplix: deixar claro que o arquivo do bloco é o mesmo para todos
+- [ ] [E710](pendencias-300/parte-15-E686-E735.md) · P3 · Multiplix · Multiplix: registrar abrir, confirmar e erro
+- [ ] [E711](pendencias-300/parte-15-E686-E735.md) · P3 · Multiplix · Multiplix: erros restantes anunciados por leitor de tela
+- [ ] [E712](pendencias-300/parte-15-E686-E735.md) · P3 · Multiplix · Multiplix: IA resume respostas, sugere tarefa e aponta pendências
+- [ ] [E713](pendencias-300/parte-15-E686-E735.md) · P3 · Multiplix · Multiplix: ajuda de IA na redação e na pronúncia
+- [ ] [E714](pendencias-300/parte-15-E686-E735.md) · P3 · Telefonia e e-mail · Toque da chamada recebida com 2 tons (1 s ligado, 2 s desligado)
+- [ ] [E715](pendencias-300/parte-15-E686-E735.md) · P3 · Telefonia e e-mail · Histórico: número sob o nome, canal com cor/ícone e perdida com seta vermelha
+- [ ] [E716](pendencias-300/parte-15-E686-E735.md) · P3 · Telefonia e e-mail · Paginação mostra "de–até de total"
+- [ ] [E717](pendencias-300/parte-15-E686-E735.md) · P3 · Telefonia e e-mail · Jornada: ligação com canal e anotação do atendente
+- [ ] [E718](pendencias-300/parte-15-E686-E735.md) · P3 · Telefonia e e-mail · Abaixo de 1280 px o discador abre em Sheet pelo botão "Nova ligação"
+- [ ] [E719](pendencias-300/parte-15-E686-E735.md) · P3 · Telefonia e e-mail · Medir consultas de histórico e indicadores com volume e fusos
+- [ ] [E720](pendencias-300/parte-15-E686-E735.md) · P3 · Telefonia e e-mail · Validar a Telefonia em 1920 e 1366 e com leitor de tela
+- [ ] [E721](pendencias-300/parte-15-E686-E735.md) · P3 · Telefonia e e-mail · Criar lembrete de retorno a partir da ligação
+- [ ] [E722](pendencias-300/parte-15-E686-E735.md) · P3 · Telefonia e e-mail · Exportar o recorte do histórico de ligações em CSV
+- [ ] [E723](pendencias-300/parte-15-E686-E735.md) · P3 · IA e conhecimento · Uma só lista de tons de escrita
+- [ ] [E724](pendencias-300/parte-15-E686-E735.md) · P3 · IA e conhecimento · Regra para políticas que se contradizem
+- [ ] [E725](pendencias-300/parte-15-E686-E735.md) · P3 · IA e conhecimento · Avaliar busca por significado e reordenação antes de adotar
+- [ ] [E726](pendencias-300/parte-15-E686-E735.md) · P3 · IA e conhecimento · Memória do cliente por assunto, com validade e histórico
+- [ ] [E727](pendencias-300/parte-15-E686-E735.md) · P3 · IA e conhecimento · IA propõe fatos da conversa para o atendente aceitar
+- [ ] [E728](pendencias-300/parte-15-E686-E735.md) · P3 · IA e conhecimento · Avisar quando a mensagem nova contradiz o combinado
+- [ ] [E729](pendencias-300/parte-15-E686-E735.md) · P3 · IA e conhecimento · Preferências de contato informadas e controladas pelo atendente
+- [ ] [E730](pendencias-300/parte-15-E686-E735.md) · P3 · IA e conhecimento · Talk X: rascunho de campanha a partir do objetivo
+- [ ] [E731](pendencias-300/parte-15-E686-E735.md) · P3 · IA e conhecimento · Alertas automáticos de risco no atendimento
+- [ ] [E732](pendencias-300/parte-15-E686-E735.md) · P3 · IA e conhecimento · Resumo periódico da operação por equipe
+- [ ] [E733](pendencias-300/parte-15-E686-E735.md) · P3 · IA e conhecimento · Quadro de divergências entre proposta, pedido e mensagens
+- [ ] [E734](pendencias-300/parte-15-E686-E735.md) · P3 · IA e conhecimento · Buscar mídias pelo conteúdo
+- [ ] [E735](pendencias-300/parte-15-E686-E735.md) · P3 · IA e conhecimento · Sugerir produtos parecidos a partir de uma foto
+- [ ] [E736](pendencias-300/parte-16-E736-E755.md) · P3 · IA e conhecimento · Versões de arte, aprovação do cliente e conferência contra o briefing
+- [ ] [E737](pendencias-300/parte-16-E736-E755.md) · P3 · IA e conhecimento · Conta de preço e margem e comparação de cotações
+- [ ] [E738](pendencias-300/parte-16-E736-E755.md) · P3 · IA e conhecimento · Viabilidade de prazo e bloqueios do pedido
+- [ ] [E739](pendencias-300/parte-16-E736-E755.md) · P3 · IA e conhecimento · Apoio a ocorrências de entrega
+- [ ] [E740](pendencias-300/parte-16-E736-E755.md) · P3 · IA e conhecimento · Comunicação financeira só com dado verificado
+- [ ] [E741](pendencias-300/parte-16-E736-E755.md) · P3 · IA e conhecimento · Ajuda interna restrita por área
+- [ ] [E742](pendencias-300/parte-16-E736-E755.md) · P3 · IA e conhecimento · Medir se especialistas por área ou vários agentes valem a pena
+- [ ] [E743](pendencias-300/parte-16-E736-E755.md) · P3 · Plataforma e qualidade · Guarda contra índice duplicado e FK sem índice voltarem
+- [ ] [E744](pendencias-300/parte-16-E736-E755.md) · P3 · Plataforma e qualidade · Índices nunca usados: coletar, classificar e podar com 30 dias de uso real
+- [ ] [E745](pendencias-300/parte-16-E736-E755.md) · P3 · Plataforma e qualidade · Lint de fronteira entre funcionalidades e medição de dependências circulares
+- [ ] [E746](pendencias-300/parte-16-E736-E755.md) · P3 · Plataforma e qualidade · Teto de 400 linhas por arquivo com catraca e fatiar os três maiores
+- [ ] [E747](pendencias-300/parte-16-E736-E755.md) · P3 · Plataforma e qualidade · Fixar as dependências Deno soltas e atualizar o std antigo
+- [ ] [E748](pendencias-300/parte-16-E736-E755.md) · P3 · Plataforma e qualidade · Concurrency nos três workflows que faltam
+- [ ] [E749](pendencias-300/parte-16-E736-E755.md) · P3 · Plataforma e qualidade · OpenAPI da Edge evolution-api
+- [ ] [E750](pendencias-300/parte-16-E736-E755.md) · P3 · Plataforma e qualidade · Dicionário de dados gerado a partir do inventário
+- [ ] [E751](pendencias-300/parte-16-E736-E755.md) · P3 · Plataforma e qualidade · ADR de dados: exclusão lógica, particionamento e edição concorrente
+- [ ] [E752](pendencias-300/parte-16-E736-E755.md) · P3 · Plataforma e qualidade · ADR de entrega: infraestrutura como código e versionamento
+- [ ] [E753](pendencias-300/parte-16-E736-E755.md) · P3 · Plataforma e qualidade · Ensaio cronometrado de rollback e runbook de incidentes atualizado
+- [ ] [E754](pendencias-300/parte-16-E736-E755.md) · P3 · Plataforma e qualidade · Rotina trimestral de segurança e decisão sobre teste de invasão
+- [ ] [E755](pendencias-300/parte-16-E736-E755.md) · P3 · Plataforma e qualidade · Guardar cópia e podar as branches remotas obsoletas
