@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e7eae03197` · branch `main` · 2026-12-24 17:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3d7d6b562` · branch `main` · 2026-12-24 18:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -111,9 +111,9 @@
 | `email_signatures` | Assinaturas de e-mail do proprio usuario (nome, HTML) com no maximo uma padrao por dono (indice unico parcial em user_id when is_default). Dono em user_id = auth.uid(); acesso so do dono. | 7 colunas | migration |
 | `email_threads` | Threads do Gmail sincronizadas por conta (gmail_accounts), com contato associado, atribuicao e remetente da ultima mensagem. | 20 colunas | migration |
 | `entity_versions` | Histórico imutável e numerado por entidade (entity_type + entity_id + version_number). Gravado só por gatilho SECURITY DEFINER (entity_versions_snapshot); hoje versiona playbooks (criar/editar/excluir, 50 versões por entidade). Leitura admin/supervisor; INSERT bloqueado para authenticated. | 8 colunas | migration |
-| `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `evento_destinos` | [RLS-sem-policy: intencional] Destinos registrados do kit de eventos. Lida e escrita pelas funcoes SECURITY DEFINER eventos_publicar, eventos_finalizar, eventos_reservar_lote e eventos_republicar_sem_destino. Sem grant a anon/authenticated: o front nunca a toca direto. | 8 colunas | migration |
+| `evento_inbox` | [RLS-sem-policy: intencional] Entrada do kit de eventos (idempotencia por chave de negocio). Escrita por eventos_receber e reprocessada por eventos_reprocessar_entrada / eventos_reaplicar_colaboradores, todas SECURITY DEFINER. Sem grant a anon/authenticated. | 8 colunas | migration |
+| `evento_publicacao_falha` | [RLS-sem-policy: intencional] Trilha das publicacoes que falharam, para republicacao dirigida por eventos_republicar_sem_destino. Preenchida por eventos_publicar (SECURITY DEFINER). Vazia e o estado desejado. Sem grant a anon/authenticated. | 11 colunas | migration |
 | `external_channel_routing` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `external_collaborators` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `external_groups` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -164,8 +164,8 @@
 | `ops.hermes_change_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
 | `ops_alert_thresholds` | C-E35: limiares dos alertas operacionais (disco, conexoes, backup). Ajuste por UPDATE, sem deploy. | 6 colunas | migration |
 | `optout_call_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
-| `outbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `outbox_entregas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `outbox` | [RLS-sem-policy: intencional] Outbox transacional do kit de eventos: o evento e gravado na mesma transacao do fato que o originou e so depois e despachado. Escrita por eventos_publicar, drenada por eventos_reservar_lote (SECURITY DEFINER). Sem grant a anon/authenticated. | 8 colunas | migration |
+| `outbox_entregas` | [RLS-sem-policy: intencional] Uma linha por tentativa de entrega de cada evento do outbox. Escrita e fechada por eventos_reservar_lote / eventos_finalizar / eventos_reenfileirar / eventos_reenviar_janela (SECURITY DEFINER). O cron promo-eventos-despachante-1min a varre a cada minuto, por isso o alto idx_scan com zero linhas: e despachante acordando, nao defeito. Sem grant a anon/authenticated. | 8 colunas | migration |
 | `outbox_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | types.ts |
 | `passkey_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
@@ -173,7 +173,7 @@
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `pinned_conversations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `playbooks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `pode_fechar_sinais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `pode_fechar_sinais` | [RLS-sem-policy: intencional] Trilha do sinal "pode fechar" detectado no webhook do WhatsApp. Escrita pela edge whatsapp-webhook (supabase/functions/whatsapp-webhook/index.ts:315) via service_role, de proposito fora da transacao da ingestao: falhar aqui nunca pode virar 500 para a Meta, e o desfecho fica registrado em vez de sumir em silencio. Vazia e o estado desejado. Sem grant a anon/authenticated. | 13 colunas | migration |
 | `products` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `profiles` | Perfil de atendente ligado a auth.users: nome, avatar, departamento e role em cache (fonte de verdade de permissao = user_roles + role_permissions). | 21 colunas | migration |
 | `prova_anterior` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
@@ -247,23 +247,23 @@
 | `talkx_test_send_claims` | [RLS-sem-policy: intencional] Claims para envios de teste do TalkX. Só service_role via talkx-send. | 5 colunas | migration |
 | `talkx_test_sends` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `tarefa_anexos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `tarefa_carteira` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `tarefa_carteira` | [RLS-sem-policy: intencional] Carteira de responsaveis do Tarefas: de quem e cada cliente. Lida por tarefas_resolver_responsavel e mantida por tarefas_aplicar_carteira (SECURITY DEFINER). Sem grant a anon/authenticated. | 5 colunas | migration |
 | `tarefa_checklist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `tarefa_colunas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `tarefa_comentarios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `tarefa_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `tarefa_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `tarefa_feriados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `tarefa_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `tarefa_inbox` | [RLS-sem-policy: intencional] Entrada de eventos do Tarefas, consumida por tarefas_processar_evento (SECURITY DEFINER), que garante o processamento uma unica vez por evento. Sem grant a anon/authenticated. | 7 colunas | migration |
 | `tarefa_modelos_aviso` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `tarefa_motivos_cancelamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `tarefa_papeis_vagos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `tarefa_papeis_vagos` | [RLS-sem-policy: intencional] Papeis sem dono no momento, abertos por tarefas_abrir_papel_vago e fechados por tarefas_fechar_papeis_preenchidos (SECURITY DEFINER). Sem grant a anon/authenticated. | 6 colunas | migration |
 | `tarefa_quadros` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `tarefa_robo_execucoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `tarefa_robo_passos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `tarefa_robo_versoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `tarefa_robos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
-| `tarefa_rodizio_posicao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
+| `tarefa_rodizio_posicao` | [RLS-sem-policy: intencional] Posicao corrente do rodizio por papel, avancada por tarefas_rodizio_escolher (SECURITY DEFINER) para distribuir tarefa sem repetir a mesma pessoa. Sem grant a anon/authenticated. | 3 colunas | migration |
 | `tarefa_times_dp` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `tarefas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 50 colunas | migration |
 | `team_chat_media_acl_r2_db_020_rb` | [RLS-sem-policy: intencional] Tabela de rebuild para ACL de mídia do Team Chat. Só service_role durante scripts de migração. | 5 colunas | migration |
@@ -616,7 +616,7 @@
 - `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 201/285 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
+- 191/285 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

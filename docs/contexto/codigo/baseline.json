@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e7eae03197bbcc2d0ce24deef02da36ca0eb95cf",
+  "commit": "f3d7d6b562e1f03111e1d57c14a6f744a40ba7c7",
   "branch": "main",
-  "data_commit": "2026-12-24T16:29:23Z",
+  "data_commit": "2026-12-24T17:39:07Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f3d7d6b5",
+    "data": "2026-12-24",
+    "assunto": "Declara no schema que o deny-all de 10 tabelas e intencional (#4342)"
+   },
    {
     "sha": "e7eae031",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "43766016",
     "data": "2026-12-22",
     "assunto": "feat(perfil): permite ao usuario corrigir o proprio nome e aniversario (resgate PR #4264) (#4368)"
-   },
-   {
-    "sha": "26a0046d",
-    "data": "2026-12-22",
-    "assunto": "chore(bitrix): Onda 1 da remoção — código, edges e travas saem do repositório (#4320)"
    }
   ],
-  "arquivos_mudados_7d": 538,
+  "arquivos_mudados_7d": 539,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15606,
+  "arquivos_total": 15607,
   "arquivos_codigo": 5715,
   "linhas_codigo": 1051111,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 620,
   "edge_functions": 101,
   "tabelas": 278,
-  "migrations": 1306,
+  "migrations": 1307,
   "cron_jobs": 56,
   "testes": 3151,
   "workflows": 26,

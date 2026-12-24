@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e7eae03197bbcc2d0ce24deef02da36ca0eb95cf",
+  "sha": "f3d7d6b562e1f03111e1d57c14a6f744a40ba7c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-24 17:27 UTC",
-  "files_total": 15470,
-  "code_files": 8905,
-  "code_lines": 1360964
+  "generated_at": "2026-12-24 18:18 UTC",
+  "files_total": 15471,
+  "code_files": 8906,
+  "code_lines": 1361043
  },
  "version": "1.3.2",
- "facts_hash": "3cb0106f2206a3de",
+ "facts_hash": "a8783de39b17de5e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3217,
+   ".sql": 3218,
    ".tsx": 2740,
    ".ts": 2306,
    ".mjs": 515,
@@ -21586,7 +21586,7 @@
     ],
     "constraints": [],
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-    "comment": "",
+    "comment": "[RLS-sem-policy: intencional] Entrada de eventos do Tarefas, consumida por tarefas_processar_evento (SECURITY DEFINER), que garante o processamento uma unica vez por evento. Sem grant a anon/authenticated.",
     "origin": "migration"
    },
    "acesso_papeis": {
@@ -21753,7 +21753,7 @@
     ],
     "constraints": [],
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-    "comment": "",
+    "comment": "[RLS-sem-policy: intencional] Posicao corrente do rodizio por papel, avancada por tarefas_rodizio_escolher (SECURITY DEFINER) para distribuir tarefa sem repetir a mesma pessoa. Sem grant a anon/authenticated.",
     "origin": "migration"
    },
    "tarefa_carteira": {
@@ -21796,7 +21796,7 @@
     ],
     "constraints": [],
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-    "comment": "",
+    "comment": "[RLS-sem-policy: intencional] Carteira de responsaveis do Tarefas: de quem e cada cliente. Lida por tarefas_resolver_responsavel e mantida por tarefas_aplicar_carteira (SECURITY DEFINER). Sem grant a anon/authenticated.",
     "origin": "migration"
    },
    "tarefa_papeis_vagos": {
@@ -21846,7 +21846,7 @@
     ],
     "constraints": [],
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-    "comment": "",
+    "comment": "[RLS-sem-policy: intencional] Papeis sem dono no momento, abertos por tarefas_abrir_papel_vago e fechados por tarefas_fechar_papeis_preenchidos (SECURITY DEFINER). Sem grant a anon/authenticated.",
     "origin": "migration"
    },
    "tarefa_modelos_aviso": {
@@ -22328,7 +22328,7 @@
     ],
     "constraints": [],
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "comment": "",
+    "comment": "[RLS-sem-policy: intencional] Destinos registrados do kit de eventos. Lida e escrita pelas funcoes SECURITY DEFINER eventos_publicar, eventos_finalizar, eventos_reservar_lote e eventos_republicar_sem_destino. Sem grant a anon/authenticated: o front nunca a toca direto.",
     "origin": "migration"
    },
    "outbox": {
@@ -22392,7 +22392,7 @@
     ],
     "constraints": [],
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "comment": "",
+    "comment": "[RLS-sem-policy: intencional] Outbox transacional do kit de eventos: o evento e gravado na mesma transacao do fato que o originou e so depois e despachado. Escrita por eventos_publicar, drenada por eventos_reservar_lote (SECURITY DEFINER). Sem grant a anon/authenticated.",
     "origin": "migration"
    },
    "outbox_entregas": {
@@ -22458,7 +22458,7 @@
      "primary key (evento_id, destino)"
     ],
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "comment": "",
+    "comment": "[RLS-sem-policy: intencional] Uma linha por tentativa de entrega de cada evento do outbox. Escrita e fechada por eventos_reservar_lote / eventos_finalizar / eventos_reenfileirar / eventos_reenviar_janela (SECURITY DEFINER). O cron promo-eventos-despachante-1min a varre a cada minuto, por isso o alto idx_scan com zero linhas: e despachante acordando, nao defeito. Sem grant a anon/authenticated.",
     "origin": "migration"
    },
    "evento_inbox": {
@@ -22522,7 +22522,7 @@
     ],
     "constraints": [],
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "comment": "",
+    "comment": "[RLS-sem-policy: intencional] Entrada do kit de eventos (idempotencia por chave de negocio). Escrita por eventos_receber e reprocessada por eventos_reprocessar_entrada / eventos_reaplicar_colaboradores, todas SECURITY DEFINER. Sem grant a anon/authenticated.",
     "origin": "migration"
    },
    "evento_publicacao_falha": {
@@ -22607,7 +22607,7 @@
     ],
     "constraints": [],
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "comment": "",
+    "comment": "[RLS-sem-policy: intencional] Trilha das publicacoes que falharam, para republicacao dirigida por eventos_republicar_sem_destino. Preenchida por eventos_publicar (SECURITY DEFINER). Vazia e o estado desejado. Sem grant a anon/authenticated.",
     "origin": "migration"
    },
    "pode_fechar_sinais": {
@@ -22706,7 +22706,7 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql",
-    "comment": "",
+    "comment": "[RLS-sem-policy: intencional] Trilha do sinal \"pode fechar\" detectado no webhook do WhatsApp. Escrita pela edge whatsapp-webhook (supabase/functions/whatsapp-webhook/index.ts:315) via service_role, de proposito fora da transacao da ingestao: falhar aqui nunca pode virar 500 para a Meta, e o desfecho fica registrado em vez de sumir em silencio. Vazia e o estado desejado. Sem grant a anon/authenticated.",
     "origin": "migration"
    },
    "queue_alert_dismissals": {
@@ -58662,6 +58662,7 @@
    "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
    "supabase/migrations/20261221130000_x040_religa_job_recompute_purchase_metrics.sql",
    "supabase/migrations/20261221150000_valida_constraints_not_valid.sql",
+   "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
    "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -85948,6 +85949,16 @@
    "column:contacts.zapp_ultimo_sinal_em": "Ultima vez que o Zapp publicou cliente.sinalizou_fechamento para este contato (evita repetir evento em encerramento repetido). Escrito so pelo gatilho do barramento.",
    "column:evento_destinos.url": "Endereco da edge receptora. NULO = destino cadastrado mas sem receptor publicado ainda: o despachante pula e o evento fica na outbox (nada de entrega para lugar nenhum).",
    "table:talkx_compra_evento": "X039/X041: trilha do efeito pedido.formalizado no Talk X. Uma linha por pedido do Champions, com o desfecho da atribuicao (atribuida, sem_contato, sem_valor, acima_do_teto, sem_envio_na_janela, duplicada, falhou) e a conversao gravada em talkx_conversions.",
+   "table:evento_destinos": "[RLS-sem-policy: intencional] Destinos registrados do kit de eventos. Lida e escrita pelas funcoes SECURITY DEFINER eventos_publicar, eventos_finalizar, eventos_reservar_lote e eventos_republicar_sem_destino. Sem grant a anon/authenticated: o front nunca a toca direto.",
+   "table:evento_inbox": "[RLS-sem-policy: intencional] Entrada do kit de eventos (idempotencia por chave de negocio). Escrita por eventos_receber e reprocessada por eventos_reprocessar_entrada / eventos_reaplicar_colaboradores, todas SECURITY DEFINER. Sem grant a anon/authenticated.",
+   "table:evento_publicacao_falha": "[RLS-sem-policy: intencional] Trilha das publicacoes que falharam, para republicacao dirigida por eventos_republicar_sem_destino. Preenchida por eventos_publicar (SECURITY DEFINER). Vazia e o estado desejado. Sem grant a anon/authenticated.",
+   "table:outbox": "[RLS-sem-policy: intencional] Outbox transacional do kit de eventos: o evento e gravado na mesma transacao do fato que o originou e so depois e despachado. Escrita por eventos_publicar, drenada por eventos_reservar_lote (SECURITY DEFINER). Sem grant a anon/authenticated.",
+   "table:outbox_entregas": "[RLS-sem-policy: intencional] Uma linha por tentativa de entrega de cada evento do outbox. Escrita e fechada por eventos_reservar_lote / eventos_finalizar / eventos_reenfileirar / eventos_reenviar_janela (SECURITY DEFINER). O cron promo-eventos-despachante-1min a varre a cada minuto, por isso o alto idx_scan com zero linhas: e despachante acordando, nao defeito. Sem grant a anon/authenticated.",
+   "table:pode_fechar_sinais": "[RLS-sem-policy: intencional] Trilha do sinal \"pode fechar\" detectado no webhook do WhatsApp. Escrita pela edge whatsapp-webhook (supabase/functions/whatsapp-webhook/index.ts:315) via service_role, de proposito fora da transacao da ingestao: falhar aqui nunca pode virar 500 para a Meta, e o desfecho fica registrado em vez de sumir em silencio. Vazia e o estado desejado. Sem grant a anon/authenticated.",
+   "table:tarefa_carteira": "[RLS-sem-policy: intencional] Carteira de responsaveis do Tarefas: de quem e cada cliente. Lida por tarefas_resolver_responsavel e mantida por tarefas_aplicar_carteira (SECURITY DEFINER). Sem grant a anon/authenticated.",
+   "table:tarefa_inbox": "[RLS-sem-policy: intencional] Entrada de eventos do Tarefas, consumida por tarefas_processar_evento (SECURITY DEFINER), que garante o processamento uma unica vez por evento. Sem grant a anon/authenticated.",
+   "table:tarefa_papeis_vagos": "[RLS-sem-policy: intencional] Papeis sem dono no momento, abertos por tarefas_abrir_papel_vago e fechados por tarefas_fechar_papeis_preenchidos (SECURITY DEFINER). Sem grant a anon/authenticated.",
+   "table:tarefa_rodizio_posicao": "[RLS-sem-policy: intencional] Posicao corrente do rodizio por papel, avancada por tarefas_rodizio_escolher (SECURITY DEFINER) para distribuir tarefa sem repetir a mesma pessoa. Sem grant a anon/authenticated.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -95373,8 +95384,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1306,
-   "lines": 142649,
+   "files": 1307,
+   "lines": 142728,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -305170,6 +305181,7 @@
    "supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql",
    "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql",
    "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+   "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -329856,7 +329868,7 @@
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "201/285 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
+   "191/285 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -486197,6 +486209,11 @@
    "path": "supabase/migrations/20261221150000_valida_constraints_not_valid.sql",
    "lines": 89
   },
+  "supabase/migrations/20261221160000_declara_deny_all_intencional.sql": {
+   "path": "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+   "lines": 79,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql": {
    "path": "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
    "lines": 80
@@ -490309,10 +490326,19 @@
   }
  },
  "git": {
-  "sha": "e7eae03197bbcc2d0ce24deef02da36ca0eb95cf",
+  "sha": "f3d7d6b562e1f03111e1d57c14a6f744a40ba7c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f3d7d6b5",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "Declara no schema que o deny-all de 10 tabelas e intencional (#4342)",
+    "files": [
+     "supabase/migrations/20261221160000_declara_deny_all_intencional.sql"
+    ]
+   },
    {
     "sha": "e7eae031",
     "date": "2026-12-24",
@@ -490726,24 +490752,12 @@
      "docs/contexto/codigo/scripts.json",
      "docs/contexto/codigo/testes.json"
     ]
-   },
-   {
-    "sha": "86450783",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "feat(ia): áudios do WhatsApp transcritos pelo DeepSeek (#4337)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/ai-transcribe-audio/deepseek-stt.test.ts",
-     "supabase/functions/ai-transcribe-audio/deepseek-stt.ts",
-     "supabase/functions/ai-transcribe-audio/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    9
+    8
    ],
    [
     "ESTADO.md",
@@ -490772,6 +490786,10 @@
    [
     "supabase/functions/get-sip-password/index.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+    1
    ],
    [
     "supabase/migrations/20261221150000_valida_constraints_not_valid.sql",
@@ -490815,10 +490833,6 @@
    ],
    [
     "supabase/functions/auth-login/index.ts",
-    1
-   ],
-   [
-    "tests/contracts/requireauth-network-policy.contract.test.ts",
     1
    ]
   ]
