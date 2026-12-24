@@ -324,8 +324,11 @@ CREATE POLICY "Users can read assigned whatsapp media"
     bucket_id = 'whatsapp-media'
     AND (
       is_admin_or_supervisor(auth.uid())
-      -- pasta do contato visivel ao chamador (mesma regra de messages_select_policy)
-      OR (
+      -- E001: saiu o ramo `(storage.foldername(name))[1] = auth.uid()::text` da versao anterior.
+      -- Nenhum objeto valido vive nessa pasta (o acervo usa o id do CONTATO) e era ele que
+      -- liberava o objeto do contato homonimo do chamador.
+      -- Pasta do contato visivel ao chamador (mesma regra de messages_select_policy).
+      (
         public.is_canonical_outbound_media_locator(objects.name)
         AND public.is_contact_visible_to_user((storage.foldername(objects.name))[1]::uuid, auth.uid()) IS TRUE
       )
