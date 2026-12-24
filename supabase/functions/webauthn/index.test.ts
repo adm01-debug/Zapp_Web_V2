@@ -545,8 +545,13 @@ Deno.test("E002: Origin ausente ou fora da lista ? 403 antes de ler o body", asy
   assertEquals(rl.calls.length, 0);
 
   // Sem o injetor, o pr?prio handler recusa (nunca cai em https://localhost).
-  const real = await handleWebAuthn(post(authBody(), { "x-forwarded-for": IP }), { admin, enforceRateLimit: rl.enforceRateLimit });
+  const freshDb = loginDb();
+  const real = await handleWebAuthn(post(authBody(), { "x-forwarded-for": IP, origin: "https://evil.example" }), {
+    admin: fakeAdmin({ policy: allowedPolicy(), db: freshDb }),
+    enforceRateLimit: rl.enforceRateLimit,
+  });
   assertEquals(real.status, 403);
+  assertEquals(freshDb.tableCalls.length, 0);
 });
 
 Deno.test("E002: rpId e expectedOrigin v?m da allowlist do servidor, n?o do cabe?alho", async () => {
