@@ -9,10 +9,18 @@ type _BaseRow = Database['public']['Tables']['contacts']['Row'];
  */
 export type ContactRow = Omit<
   _BaseRow,
-  'blocked_at' | 'blocked_by' | 'presence_status' | 'presence_updated_at' | 'last_seen_at'
+  | 'blocked_at'
+  | 'blocked_by'
+  | 'presence_status'
+  | 'presence_updated_at'
+  | 'last_seen_at'
+  | 'merged_at'
+  | 'merged_into_id'
 > & {
   blocked_at?: string | null;
   blocked_by?: string | null;
+  merged_at?: string | null;
+  merged_into_id?: string | null;
   is_vip?: boolean;
   presence_status?: string | null;
   presence_updated_at?: string | null;
