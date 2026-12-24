@@ -3,6 +3,7 @@ import { AlertTriangle, Bot, Loader2, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { JANELAS_FILA_IA, useFilaIa, type JanelaFilaIa } from '@/hooks/admin/useFilaIa';
+import { AI_JOB_STATUS_LABELS } from '@/lib/aiJobs/status';
 
 /**
  * Aba "Fila de IA": mostra `public.ai_jobs` pela RPC `ai_jobs_health`.
@@ -96,10 +97,10 @@ export function AiJobsPanel() {
                       valor={dados.taxaFalha === null ? inteiro(dados.totais.falhas) : `${inteiro(dados.totais.falhas)} (${percentual(dados.taxaFalha)})`}
                       alerta={dados.totais.falhas > 0}
                     />
-                    <Numero rotulo="Sem desfecho" valor={inteiro(dados.totais.semDesfecho)} alerta={dados.totais.semDesfecho > 0} />
+                    <Numero rotulo={AI_JOB_STATUS_LABELS.outcome_unknown} valor={inteiro(dados.totais.semDesfecho)} alerta={dados.totais.semDesfecho > 0} />
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Parciais {inteiro(dados.totais.parcial)} · Canceladas {inteiro(dados.totais.canceladas)} ·
+                    {AI_JOB_STATUS_LABELS.partial} {inteiro(dados.totais.parcial)} · {AI_JOB_STATUS_LABELS.cancelled} {inteiro(dados.totais.canceladas)} ·
                     Desde {quando(dados.desde)}
                   </p>
                 </>
