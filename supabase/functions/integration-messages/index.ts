@@ -21,10 +21,11 @@
  * tempo constante. Sem o secret a edge responde 401 - nunca abre por falta de
  * configuracao.
  *
- * Sem ledger nesta entrega: `client_message_id` e validado e correlacionado nos
- * logs, mas a deduplicacao persistente exige tabela propria (DDL), que fica
- * para a proxima PR. Ate la, um retry do chamador pode duplicar a mensagem - o
- * Lalamove ja evita reenvio cego das ambiguidades.
+ * Idempotencia: quando o chamador manda `client_message_id`, o envio passa pelo
+ * ledger `integration_message_log` (RPC `integration_message_claim`, atomica).
+ * Retry com o mesmo id NAO reenvia: responde 202 com `idempotent: true` e o
+ * `message_id` da primeira entrega. Sem `client_message_id` nao ha dedupe - o
+ * chamador assume o risco do retry.
  */
 
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
@@ -40,6 +41,7 @@ export type IntegrationErrorCode =
   | "media_invalid"
   | "expired"
   | "rate_limited"
+  | "duplicate"
   | "provider_rejected";
 
 /** Texto fixo por codigo: nunca carrega corpo do provedor nem destinatario. */
@@ -51,6 +53,8 @@ export const ERROR_MESSAGES: Record<IntegrationErrorCode, string> = {
   media_invalid: "Midia invalida ou nao suportada.",
   expired: "A mensagem chegou depois do prazo de entrega.",
   rate_limited: "A conexao esta limitada no momento. Tente de novo.",
+  duplicate:
+    "Ja existe um envio em curso com este client_message_id. Aguarde o desfecho.",
   provider_rejected: "O provedor recusou o envio da mensagem.",
 };
 
@@ -225,6 +229,77 @@ async function sendToProvider(
   );
 }
 
+/** Resultado do claim de idempotencia. `null` = sem dedupe (id ausente). */
+type Claim =
+  | { kind: "claimed"; id: string }
+  | { kind: "sent"; messageId: string }
+  | { kind: "in_flight" }
+  | null;
+
+/**
+ * Reivindica o `client_message_id` no ledger antes de falar com o provedor.
+ *
+ * Falha de banco NAO vira "ja enviado" nem bloqueia o envio: a edge segue sem
+ * dedupe e registra o erro. Perder a trava e ruim; deixar de entregar a
+ * mensagem do sistema interno e pior.
+ */
+async function claimIdempotency(
+  deps: EdgeDeps,
+  clientMessageId: unknown,
+  kind: "text" | "media",
+): Promise<Claim> {
+  const id = typeof clientMessageId === "string" ? clientMessageId.trim() : "";
+  if (!id) return null;
+
+  const { data, error } = await deps.client.rpc("integration_message_claim", {
+    p_client_message_id: id,
+    p_kind: kind,
+  });
+  if (error !== null) {
+    console.error(
+      `[integration-messages] claim falhou cid=${id}: ${error.message ?? "erro"}`,
+    );
+    return null;
+  }
+  const row = Array.isArray(data) ? data[0] as Record<string, unknown> : null;
+  const outcome = typeof row?.outcome === "string" ? row.outcome : "";
+  if (outcome === "sent") {
+    return {
+      kind: "sent",
+      messageId: typeof row?.provider_message_id === "string"
+        ? row.provider_message_id
+        : "",
+    };
+  }
+  if (outcome === "in_flight") return { kind: "in_flight" };
+  if (outcome === "claimed" && typeof row?.claim_id === "string") {
+    return { kind: "claimed", id: row.claim_id };
+  }
+  return null;
+}
+
+/** Fecha a tentativa reivindicada. Erro aqui so vai para o log. */
+async function settleClaim(
+  deps: EdgeDeps,
+  claim: Claim,
+  status: "sent" | "failed",
+  messageId?: string,
+): Promise<void> {
+  if (claim?.kind !== "claimed") return;
+  const { error } = await deps.client.rpc("integration_message_settle", {
+    p_claim_id: claim.id,
+    p_status: status,
+    p_provider_message_id: messageId ?? null,
+  });
+  if (error !== null) {
+    console.error(
+      `[integration-messages] settle ${status} falhou claim=${claim.id}: ${
+        error.message ?? "erro"
+      }`,
+    );
+  }
+}
+
 async function readMessageId(response: Response): Promise<string | undefined> {
   const raw = await response.text().catch(() => "");
   if (!raw) return undefined;
@@ -255,6 +330,16 @@ async function handleSendText(req: Request, deps: EdgeDeps): Promise<Response> {
     return fail("instance_unavailable", 503, req);
   }
 
+  const claim = await claimIdempotency(deps, body.client_message_id, "text");
+  if (claim?.kind === "sent") {
+    return jsonResponse(
+      { message_id: claim.messageId, status: "queued", idempotent: true },
+      202,
+      req,
+    );
+  }
+  if (claim?.kind === "in_flight") return fail("duplicate", 409, req);
+
   const response = await sendToProvider(
     deps,
     connection.instance_id,
@@ -265,6 +350,7 @@ async function handleSendText(req: Request, deps: EdgeDeps): Promise<Response> {
     },
   );
   if (!response.ok) {
+    await settleClaim(deps, claim, "failed");
     return fail(
       mapProviderStatus(response.status),
       response.status === 404 ? 404 : 502,
@@ -273,6 +359,7 @@ async function handleSendText(req: Request, deps: EdgeDeps): Promise<Response> {
   }
 
   const messageId = await readMessageId(response);
+  await settleClaim(deps, claim, "sent", messageId);
   console.log(
     `[integration-messages] send-text ${destination.kind} cid=${
       String(body.client_message_id ?? "-")
@@ -313,6 +400,16 @@ async function handleSendMedia(
     return fail("instance_unavailable", 503, req);
   }
 
+  const claim = await claimIdempotency(deps, body.client_message_id, "media");
+  if (claim?.kind === "sent") {
+    return jsonResponse(
+      { message_id: claim.messageId, status: "queued", idempotent: true },
+      202,
+      req,
+    );
+  }
+  if (claim?.kind === "in_flight") return fail("duplicate", 409, req);
+
   const response = await sendToProvider(
     deps,
     connection.instance_id,
@@ -326,6 +423,7 @@ async function handleSendMedia(
     },
   );
   if (!response.ok) {
+    await settleClaim(deps, claim, "failed");
     return fail(
       mapProviderStatus(response.status),
       response.status === 404 ? 404 : 502,
@@ -334,6 +432,7 @@ async function handleSendMedia(
   }
 
   const messageId = await readMessageId(response);
+  await settleClaim(deps, claim, "sent", messageId);
   console.log(
     `[integration-messages] send-media ${destination.kind} cid=${
       String(body.client_message_id ?? "-")
