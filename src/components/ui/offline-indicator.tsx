@@ -244,6 +244,7 @@ export function useOfflineStatus() {
           clearTimeout(wasOfflineTimerRef.current);
           wasOfflineTimerRef.current = null;
         }
+        console.log('PROBE set', new Error().stack?.split('\n').slice(2,7).join(' >> '));
         const prazo = setTimeout(() => {
           if (wasOfflineTimerRef.current === prazo) wasOfflineTimerRef.current = null;
           setWasOffline(false);
