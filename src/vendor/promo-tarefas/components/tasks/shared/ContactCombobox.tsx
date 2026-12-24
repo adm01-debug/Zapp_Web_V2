@@ -162,7 +162,7 @@ export function ContactCombobox({
             aria-haspopup="listbox"
             aria-expanded={open}
             aria-label={atual ? `Contato ${atual.name}. Clique para trocar` : placeholder}
-            className="inline-flex min-w-0 items-center gap-1 outline-none disabled:opacity-50"
+            className="inline-flex min-w-0 items-center gap-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary/50 rounded disabled:opacity-50"
           >
             {atual ? (
               <>

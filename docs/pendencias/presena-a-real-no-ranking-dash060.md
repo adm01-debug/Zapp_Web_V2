@@ -1,6 +1,6 @@
 # DASH-060 — Presença real no ranking
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3499
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3499
   - `useLeaderboard` ignora `is_online` da RPC (é `p.is_active`, conta ativa) e deriva `isOnline` da presença real (`useAgentPresenceMap`, agent_presence) cruzada com `get_team_profiles` (profile_id → user_id), fora do fetch: mudar presença não refaz a RPC.
   - `away`, perfil sem par ou presença ausente = offline (falha segura). Ranking, KPI "Agentes online" e bolinha verde passam a mostrar o número real (vai cair).
   - Fora: a RPC `dashboard_leaderboard` continua chamando conta ativa de `is_online` (corrigir pede migration, com o dono).
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Online = presença
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3499) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3499

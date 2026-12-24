@@ -44,3 +44,6 @@ Decisão do dono (carteiras, departamentos); só local até autorização
 A parte técnica foi entregue: `supabase/migrations/20260929810000_contacts_can_edit_contact_hoisted_params.sql:54-68` traz `can_edit_contact` com os parâmetros içados, que é a base da carteira por vendedor.
 
 **Falta**: decidir o que acontece com os **318 contatos sem dono** e com os vendedores sem departamento. Ligar a RLS antes dessa decisão esconde conversa de quem está atendendo hoje.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO

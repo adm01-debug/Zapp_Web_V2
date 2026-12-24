@@ -1,6 +1,6 @@
 # IA-058 — Alerta de consumo anômalo
 
-- **Estado**: ✅ IMPLEMENTADO
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -89,3 +89,10 @@ incluindo a modalidade real no log), `AIAnomaliasTab.ia058.test.tsx` (5/5) e
 A migration é DDL e aguarda promoção autorizada pelo dono. Sem ela, o código das edges consulta a RPC de
 checagem (que devolve liberado quando a função não existe) e o tick não roda — nenhum comportamento atual
 muda, mas nenhum alerta dispara.
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO

@@ -1,19 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { RotateCcw, Search, Trash2, AlertTriangle } from 'lucide-react';
+import { RotateCcw, Search, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle,
 } from '@/components/ui/dialog';
-import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
-  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useUserRole } from '@/hooks/system/useUserRole';
-import { classificarPrazo, mensagemDeErro, type ContactTrashRow } from '@/services/contactTrash.service';
+import { mensagemDeErro, type ContactTrashRow } from '@/services/contactTrash.service';
 import { useContactsTrash, useContactsTrashActions } from '@/hooks/contacts/useContactsTrash';
 
 interface ContactsTrashDialogProps {
@@ -36,41 +31,19 @@ function excluidoHa(deletedAt: string): string {
  *
  * Antes disso o único caminho de volta de um contato excluído era SQL manual
  * (`restore_contact` tinha zero ocorrências no código). Aqui ficam as duas ações
- * do desenho de retenção: restaurar (mesma permissão de quem excluiu) e apagar
- * de vez (só admin/supervisor, só depois dos 30 dias). O prazo exibido vem do
- * servidor — a tela nunca recalcula a data de expurgo.
+ * do desenho de retenção: restaurar (mesma permissão de quem excluiu) e nada mais.
+ * O dono decidiu guardar tudo: não existe expurgo, então não há botão de apagar
+ * de vez nem prazo na tela — o contato excluído fica guardado para sempre.
  */
 export function ContactsTrashDialog({ open, onOpenChange, onChanged }: ContactsTrashDialogProps) {
   const [busca, setBusca] = useState('');
-  const [confirmacao, setConfirmacao] = useState<ContactTrashRow | null>(null);
-  const { isSupervisor } = useUserRole();
   const { rows, isLoading, isError, refetch } = useContactsTrash(busca);
-  const { restaurar, expurgar } = useContactsTrashActions(onChanged);
-
-  const expurgaveis = useMemo(
-    () => rows.filter((row) => classificarPrazo(row.days_left) === 'Expurgavel').length,
-    [rows],
-  );
+  const { restaurar } = useContactsTrashActions(onChanged);
 
   const aoRestaurar = (row: ContactTrashRow) => {
     restaurar.mutate([row.id], {
       onSuccess: () => toast.success(`${row.name} voltou para a lista de contatos.`),
       onError: (erro) => toast.error(mensagemDeErro(erro)),
-    });
-  };
-
-  const aoExpurgar = () => {
-    if (!confirmacao) return;
-    const alvo = confirmacao;
-    expurgar.mutate([alvo.id], {
-      onSuccess: () => {
-        toast.success(`${alvo.name} foi apagado de vez.`);
-        setConfirmacao(null);
-      },
-      onError: (erro) => {
-        toast.error(mensagemDeErro(erro));
-        setConfirmacao(null);
-      },
     });
   };
 
@@ -84,8 +57,8 @@ export function ContactsTrashDialog({ open, onOpenChange, onChanged }: ContactsT
               Lixeira de contatos
             </DialogTitle>
             <DialogDescription>
-              Contatos excluídos ficam 30 dias aqui. Restaurar devolve o contato à lista; apagar de vez é
-              definitivo e só libera depois do prazo — hoje {expurgaveis === 1 ? '1 contato está' : `${expurgaveis} contatos estão`} no prazo.
+              Contatos excluídos ficam guardados aqui para sempre e podem ser restaurados a qualquer momento.
+              Nada é apagado de vez: o histórico do cliente não se perde.
             </DialogDescription>
           </DialogHeader>
 
@@ -120,9 +93,7 @@ export function ContactsTrashDialog({ open, onOpenChange, onChanged }: ContactsT
           {!isLoading && !isError && rows.length > 0 && (
             <ul className="m-0 max-h-[52vh] list-none space-y-2 overflow-y-auto p-0">
               {rows.map((row) => {
-                const prazo = classificarPrazo(row.days_left);
                 const restaurando = restaurar.isPending && restaurar.variables?.[0] === row.id;
-                const expurgando = expurgar.isPending && expurgar.variables?.[0] === row.id;
                 return (
                   <li
                     key={row.id}
@@ -135,30 +106,15 @@ export function ContactsTrashDialog({ open, onOpenChange, onChanged }: ContactsT
                         {[row.phone, row.company].filter(Boolean).join(' · ') || 'Sem telefone ou empresa'}
                       </p>
                       <p className="m-0 mt-1 text-xs text-muted-foreground">
-                        Excluído {excluidoHa(row.deleted_at)} ·{' '}
-                        {prazo === 'Expurgavel'
-                          ? 'Prazo de retenção cumprido'
-                          : `Expira em ${row.days_left} ${row.days_left === 1 ? 'dia' : 'dias'}`}
+                        Excluído {excluidoHa(row.deleted_at)} · guardado na lixeira
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
-                      {prazo === 'Expurgavel' && isSupervisor && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                          onClick={() => setConfirmacao(row)}
-                          disabled={expurgando || restaurando}
-                        >
-                          <AlertTriangle className="mr-1 h-4 w-4" aria-hidden="true" />
-                          Apagar de vez
-                        </Button>
-                      )}
                       <Button
                         variant="outline"
                         size="sm"
                         onClick={() => aoRestaurar(row)}
-                        disabled={restaurando || expurgando}
+                        disabled={restaurando}
                       >
                         <RotateCcw className="mr-1 h-4 w-4" aria-hidden="true" />
                         {restaurando ? 'Restaurando…' : 'Restaurar'}
@@ -171,28 +127,6 @@ export function ContactsTrashDialog({ open, onOpenChange, onChanged }: ContactsT
           )}
         </DialogContent>
       </Dialog>
-
-      <AlertDialog open={!!confirmacao} onOpenChange={(aberto) => { if (!aberto) setConfirmacao(null); }}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Apagar {confirmacao?.name} de vez?</AlertDialogTitle>
-            <AlertDialogDescription>
-              Isso remove o contato e não tem desfazer. Para voltar a falar com essa pessoa será preciso
-              cadastrá-la de novo.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={expurgar.isPending}>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={(evento) => { evento.preventDefault(); aoExpurgar(); }}
-              disabled={expurgar.isPending}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-            >
-              {expurgar.isPending ? 'Apagando…' : 'Apagar de vez'}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </>
   );
 }

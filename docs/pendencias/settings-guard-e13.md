@@ -51,3 +51,7 @@ E36 (identidade com escopo adm.)
 
 - Guard que detecta regressão e abre issue
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL (reverificado em 09/12/2026)
+<!-- origem 3970 --> - **Em andamento**: PR #3872 (trata deste item; conferir o estado antes de refazer)

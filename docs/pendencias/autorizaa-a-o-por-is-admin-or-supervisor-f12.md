@@ -49,3 +49,6 @@ Nenhuma registrada.
   - `20261107143000_reconciliar_rls_department_policies.sql:38`
 - **Em execução por outro agente**: PR #3817 (`fix(rls): migra transfer_dept, dept_audit e whatsapp_mode para is_admin…`) — cobre 3 consumidores, não os 4 acima.
 - Continua **PARCIAL**: os leitores restantes são os listados. Não reabrir como "não implementado".
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3970 --> - **Em andamento**: PR #3817 (trata deste item; conferir o estado antes de refazer)

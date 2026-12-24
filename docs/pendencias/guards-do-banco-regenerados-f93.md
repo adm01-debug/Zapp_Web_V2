@@ -59,3 +59,8 @@ Nenhuma registrada.
 
 - Catálogo/manifesto/grants
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3844 --> - **Falta**: Conferência final
+<!-- origem 3970 --> - **Em andamento**: PR #3886 (trata deste item; conferir o estado antes de refazer)

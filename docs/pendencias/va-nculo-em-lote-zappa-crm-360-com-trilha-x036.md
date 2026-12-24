@@ -145,3 +145,9 @@ erro visível). `node scripts/ci/typecheck-ratchet.mjs` → `novas=0`.
 `public.talkx_record_crm_link_batch_result` estão em `pg_proc`, e a tabela da trilha,
 `public.talkx_crm_link_issues`, existe em `information_schema.tables` com RLS. A ressalva
 acima sobre "migration sem apply" era falsa.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> **NÃO VERIFICADO.** Migration ainda não aplicada em produção (regra 8 — DDL).
+<!-- origem 3844 --> **NÃO VERIFICADO.** Migrations `20261205160000` e `20261205184000` seguem sem
+<!-- origem 3844 --> apply em produção (regra 8 — DDL): até lá a trilha não existe e o card mostra o
+<!-- origem 3844 --> estado de erro da consulta, como os outros painéis.

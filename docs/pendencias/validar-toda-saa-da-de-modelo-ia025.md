@@ -1,6 +1,6 @@
 # IA-025 — Validar toda saída de modelo
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3506
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3506
   - classify-audio-meme: resposta vazia ou categoria fora da lista sai como `basis: 'none'`, `state: 'low_confidence'`, `error_code` EMPTY_RESPONSE/INVALID_CATEGORY (antes virava `outros` como conclusão); sucesso traz `state: 'ok'`.
   - ai-transcribe-audio: resposta do provedor validada por `TranscriptionProviderOutput` (zod); `text` ausente ou não-string grava `failed` e devolve 502 — texto vazio (áudio sem fala) continua `completed`. voice-agent: argumentos da ferramenta validados por `VoiceAgentRawOutput`; JSON quebrado ou ação fora da lista sai com `state: 'invalid_output'`.
   - Fora: o front não exibe `state` do voice-agent (processTranscript só usa action/response); reclassificação em lote de áudio-meme com falha do provedor sem `state` segue o comportamento antigo.
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Schema por capacidade, inclusive classificadores/voz
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3506) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3506

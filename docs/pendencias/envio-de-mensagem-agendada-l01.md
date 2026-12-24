@@ -50,3 +50,6 @@ O processador que faltava ja existe na `main`, inteiro:
 - `20261016013528_scheduled_messages_state_machine.sql` fecha a maquina de estados (sent/failed/canceled) e `20261113171600_agendadas_conexao_do_contato_caida.sql` trata o caso de a conexao do contato cair antes da hora. Anexos sao tratados no mesmo despacho.
 
 Nenhuma linha alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ JÁ PRONTO (28/11/2026)

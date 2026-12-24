@@ -1,6 +1,6 @@
 # IA-113 — Score × probabilidade
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3507
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3507
   - Churn mostra "índice de risco (0–100, heurístico, não é probabilidade calibrada)", o número sai como `N/100` (sem "%") e "Como é calculado" lista as regras do cálculo local e do servidor (`CHURN_INDEX_METHOD` em `src/components/ai/churnRisk.ts`).
   - Painel de inteligência do contato mostra o churn do CRM como "índice N/100"; o campo `churn_probability` do CRM externo não foi renomeado e o método dele não é documentado (é do CRM).
   - O cálculo do índice não mudou.
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Chamar de índice o que não é calibrado
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3507) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3507

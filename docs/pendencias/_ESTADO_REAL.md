@@ -173,3 +173,16 @@ Nenhum dos dois aparece como item de pendência, e os dois foram achados olhando
 Ao fechar um item, atualize a linha `- **Estado**:` do arquivo dele **no mesmo PR do fix** (regra
 do `AGENTS.md`). Ao reverificar em lote, registre a prova no próprio item, como foi feito nos
 itens marcados `✅ ENTREGUE (reverificado em …)`.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> ## Dois defeitos VIVOS em produção, achados em 02/12 (não estavam no backlog)
+<!-- origem 3844 -->    faz isso.**
+<!-- origem 3844 --> 2. **`run_queue_rebalance` falha em 100% das execuções.** **288 falhas em 24 h, 0 sucessos**, de 5
+<!-- origem 3844 -->    em 5 minutos: `resolve_contact_guard_actor()` levanta `authentication_required` porque na
+<!-- origem 3844 -->    Supabase Cloud o papel `postgres` (dono dos jobs do pg_cron) **não é superusuário**
+<!-- origem 3844 -->    (`pg_roles.rolsuper = false`, conferido), então o ramo "job interno" da guarda nunca vale lá — e
+<!-- origem 3844 -->    o replay da CI roda como superusuário, por isso não pegou. Já existe correção pronta de outra
+<!-- origem 3844 -->    sessão na **PR #3476** (o comando do job entra pelo ramo service_role, sem afrouxar a guarda).
+<!-- origem 3844 -->    Conferido: `postgres` É membro de `service_role`, e a guarda lê o GUC `role`
+<!-- origem 3844 -->    (`current_setting('role')`), que `SET LOCAL ROLE` altera. **É migration em produção: espera a
+<!-- origem 3844 -->    decisão do dono.**

@@ -42,3 +42,8 @@ X072–X075
 ## Histórico
 
 - 12/12/2026 — números do rail e dica do dia com avanço conferidos (item já estava pronto).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3970 --> - **Em andamento**: PR #3863 (trata deste item; conferir o estado antes de refazer)

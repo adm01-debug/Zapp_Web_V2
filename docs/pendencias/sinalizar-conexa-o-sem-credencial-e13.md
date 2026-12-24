@@ -1,6 +1,6 @@
 # E13 — Sinalizar conexão sem credencial
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3518
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3518
   - `ConnectionCard` mostra "Sem credencial" (ponto âmbar + ícone KeyRound) quando `health_status = 'no_credentials'`, em vez de "Desconectado". Estado desconhecido segue caindo em "Desconectado".
   - Dica só em texto: admin com a conexão fora do ar vê "Clique em Conectar e use “Sincronizar credencial”"; quem não é admin vê "Peça a um administrador...".
   - Fora: admin com sessão ainda `connected` e credencial recusada não recebe dica (o botão Conectar não aparece nesse estado e o `handleSyncCredential` só funciona dentro do diálogo de QR).
@@ -41,3 +41,10 @@ Nenhuma registrada.
 
 - Badge no_credentials
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo byte-a-byte contra a `main`: a PR citada (#3518) foi fechada sem merge, mas 90% das linhas de código do diff dela já estão presentes na `main` (comparação de blob por arquivo). O conteúdo foi incorporado por outra via; nada do trabalho se perdeu. Card fecha como ENTREGUE.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3518

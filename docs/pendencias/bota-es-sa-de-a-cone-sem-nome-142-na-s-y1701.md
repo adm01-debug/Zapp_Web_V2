@@ -46,3 +46,6 @@ Nenhuma registrada.
 Os tres pontos da auditoria ja tem nome acessivel na `main`: `src/components/queues/QueueCard.tsx` (botao de remover atendente com `aria-label={`Remover ${...} da fila`}`), `src/components/dashboard/war-room/WarRoomAlertRow.tsx` (`aria-label={`Dispensar alerta: ${alert.title}`}`) e o botao de tela cheia de `WarRoomDashboard.tsx`, que hoje deriva o rotulo de `isFullscreen` sincronizado por `fullscreenchange`. Nenhum botao de icone do War Room ficou sem nome.
 
 Auditoria de 12/10/2026 desatualizada; conferencia no codigo da `main` em 13/12/2026. Nenhuma linha alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ JÁ PRONTO (28/11/2026)

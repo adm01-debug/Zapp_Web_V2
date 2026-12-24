@@ -1,6 +1,6 @@
 # 182 — Testes reais, contratos de provedor, isolamento, concorrência
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3509
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3509
   - `tests/contracts/ai-provider-matrix.contract.test.ts` (180 casos, sem rede): os 3 adaptadores × 9 status × 3 corpos (válido, sem `choices`, não-JSON), com e sem prazo, provam repasse fiel + classe de `classifyFailure`; o despacho `generateWithRouting` é provado em sucesso, 200 não-JSON, 200 sem `choices`, 4xx (`request_error`, sem retry), 5xx/408/429 (`error`, 3 tentativas), rede (502) e prazo (504/`TIMEOUT`), com orçamento liberado/liquidado e `fallbackUsed`/`model_substituted` falsos.
   - Fora: fallback com `allow_fallback` e troca de modelo pela allowlist já tinham contrato próprio (`ai-fallback-and-test`, `ai-routing`); "200 sem `choices`" fica fixado como `ok:true` (quem decide é o consumidor) — mudar isso altera todos os consumidores.
 - **Prioridade**: P2
@@ -60,3 +60,10 @@ Nenhuma registrada.
 
 - Matriz completa
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3509) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3509

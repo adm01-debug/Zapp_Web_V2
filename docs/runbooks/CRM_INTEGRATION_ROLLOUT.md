@@ -255,3 +255,6 @@ sobe 15 em relação ao valor de antes do reenvio (5 em 13/12).
   preservando a chave idempotente. A única exceção é o reenvio da seção
   "Reenvio dos itens em `dead_letter`": ele só devolve o item à fila (status),
   e quem entrega é o worker, com a mesma chave.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 -->   preservando a chave idempotente.

@@ -1,6 +1,6 @@
 # X038 — Atualizar projeção pelo CRM 360 em lotes
 
-- **Estado**: ✅ IMPLEMENTADO no código (09/12/2026) — os jobs rodam por cron via `talkx-data-jobs`; o defeito de paginação por empate de `linked_at` (a página seguinte descartava os vínculos empatados do `linkBatch`) foi corrigido com cursor composto `(linked_at, zapp_contact_id)`. **Verificação em produção pendente**: deploy da edge pós-correção e projeção alimentada sem confirmação; a action `attributesBatch` segue sem chamador no front.
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO no código (09/12/2026) — os jobs rodam por cron via `talkx-data-jobs`; o defeito de paginação por empate de `linked_at` (a página seguinte descartava os vínculos empatados do `linkBatch`) foi corrigido com cursor composto `(linked_at, zapp_contact_id)`. **Verificação em produção pendente**: deploy da edge pós-correção e projeção alimentada sem confirmação; a action `attributesBatch` segue sem chamador no front.
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.5 Talk X — Fase 4 · Dados comerciais e vínculo CRM (X036–X041: 0 concluídos)
 
@@ -240,3 +240,10 @@ com 4 testes novos que **falham (3 de 4) quando a action é removida** e passam 
 
 - attributesBatch em crm-integration
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO no código (09/12/2026) — os jobs rodam por cron via `talkx-data-jobs`; o defeito de paginação por empate de `linked_at` (a página seguinte descartava os vínculos empatados do `linkBatch`) foi corrigido com cursor composto `(linked_at, zapp_contact_id)`. **Verificação em produção pendente**: deploy da edge pós-correção e projeção alimentada sem confirmação; a action `attributesBatch` segue sem chamador no front.

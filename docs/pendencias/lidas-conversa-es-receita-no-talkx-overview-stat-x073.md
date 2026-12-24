@@ -1,6 +1,6 @@
 # X073 — Lidas/conversões/receita no talkx_overview_stats
 
-- **Estado**: ✅ IMPLEMENTADO (05/12/2026) — PR #3632.
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO (05/12/2026) — PR #3632.
   - Banco: `supabase/migrations/20261205230000_x073_overview_lidas_receita.sql` recria
     `talkx_overview_stats` (mesma assinatura, SECURITY INVOKER) e cada bloco de `current`/`previous`
     passa a trazer `read` (carimbos `talkx_recipients.read_at`), `read_rate_pct`, `conversions`
@@ -55,3 +55,10 @@ X041
 
 - Estender a RPC
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO (05/12/2026) — PR #3632.

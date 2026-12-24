@@ -1,6 +1,6 @@
 # DASH-006 — Dicionário de indicadores
 
-- **Estado**: IMPLEMENTADO (06/12/2026) — PR #3713
+- **Estado**: ENTREGUE — IMPLEMENTADO (06/12/2026) — PR #3713
   - `src/lib/dashboard-kpi-dictionary.ts`: 26 indicadores em 7 grupos (Visão geral, SLA, Satisfação, Atendentes, Fila/War Room, Sentimento, Metas), cada um com unidade, numerador, denominador e nota de leitura quando o número engana sozinho (pendente não é sucesso no SLA; "—" no CSAT não é 0%). Definições escritas a partir do que o código realmente calcula (`useCSAT.csatPercentFromRatings`, `useDailyMetricsKpis`, `useSLAMetrics`), não de manual genérico.
   - `KpiDefinitionHelp`: ícone "i" + tooltip ao lado do rótulo, alimentado pelo dicionário; não renderiza nada quando o rótulo não tem definição.
   - `KpiDictionaryDialog`: botão "Dicionário" na toolbar do dashboard abre a lista completa com busca livre por nome, unidade, numerador e denominador.
@@ -44,3 +44,10 @@ Nenhuma registrada.
 
 - Unidade, numerador, denominador por KPI
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3713) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (06/12/2026) — PR #3713

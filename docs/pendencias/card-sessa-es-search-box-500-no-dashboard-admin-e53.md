@@ -1,6 +1,7 @@
 # E53 — Card "Sessões Search Box / 500" no dashboard admin
 
 - **Estado**: NÃO IMPLEMENTADO
+- **Em andamento**: PR #3885 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P3
 - **Anexo**: 05 · **Seção**: 3.5 Mapa / Search Box — Finalização (100)
 

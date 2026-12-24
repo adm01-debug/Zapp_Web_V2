@@ -1,6 +1,6 @@
 # L-17 — Atalhos do app instalado / widget home screen
 
-- **Estado**: ✅ IMPLEMENTADO
+- **Estado**: ENTREGUE — ✅ IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 3.4 Notificações, PWA e idioma
 
@@ -49,3 +49,10 @@ L-15
   `getViewFromUrl(defaultView)` (L.249) — o atalho abre direto na view pedida.
 - Teste do manifest: `src/__tests__/pwa-manifest-shortcuts.test.ts` → **4/4 verdes** (valida os atalhos e os ícones).
 - Nenhuma lacuna residual: o único "Falta" da auditoria já era `—`.
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ IMPLEMENTADO

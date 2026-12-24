@@ -42,3 +42,7 @@ Nenhuma registrada.
 ## Histórico
 
 - 12/12/2026 — `?campaign=` com a tela de acompanhamento conferido no código (item já estava pronto).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: J? PRONTO
+<!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).

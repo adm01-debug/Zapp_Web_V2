@@ -46,3 +46,6 @@ Nenhuma registrada.
 `src/components/dashboard/SentimentAlertsDashboard.tsx`: o botao de atualizar tem `aria-label="Atualizar dados"` na `main`.
 
 Auditoria de 12/10/2026 desatualizada; conferencia no codigo da `main` em 13/12/2026. Nenhuma linha alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: ✅ JÁ PRONTO (28/11/2026)

@@ -1,6 +1,6 @@
 # X152 — Linha do tempo operacional do servidor
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO (14/12/2026)
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.12 Talk X — Fase 11 · Acompanhar campanha (X140–X160: 0 concluídos)
 
@@ -38,3 +38,15 @@ X141
 
 - Tipos, ícones, "Ver todos"
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Verifica??o ? 14/12/2026
+
+Crit?rio de aceite cumprido e conferido no c?digo de `origin/main`:
+
+- **Tipos e ?cones**: `src/components/talkx/tracking/TalkXOperationalTimeline.tsx:14-26` ? cada item sai do mapa `talkxTimelineCopy` (?cone, cor, t?tulo e frase em portugu?s), eliminando o tipo cru do banco ("resumed").
+- **"Ver todos"**: card mostra os 5 ?ltimos e o bot?o abre painel lateral com filtro por tipo e p?gina seguinte por cursor.
+- **Leitura no servidor**: `src/hooks/integrations/useTalkXCampaignTimeline.ts:86-96` pagina com `.limit(pageSize)` e cursor composto (`created_at.lt` / `and(created_at.eq.,id.lt)`), substituindo o `limit 50` fixo de `useTalkXEvents`.
+- **Montado nas telas**: `TalkXLiveMonitor.tsx`, `TalkXCampaignPaused.tsx`, `TalkXPausedTabsPanel.tsx`, `TalkXCampaignReport.tsx`; testes `TalkXOperationalTimeline.test.tsx` e `talkxTimelineCopy.test.ts` citam X152.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL

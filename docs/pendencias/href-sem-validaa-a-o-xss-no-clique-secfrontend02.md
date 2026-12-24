@@ -1,6 +1,6 @@
 # SEC-FRONTEND-02 — href sem validação (XSS no clique)
 
-- **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — já coberto por PR mergeada #3281)
+- **Estado**: ENTREGUE — IMPLEMENTADO (reverificado 10/12/2026 — já coberto por PR mergeada #3281)
 - **Prioridade**: P2
 - **Anexo**: 07 · **Seção**: 3.9 Achados de segurança de 07/10 (Y24–Y29) — tratamento previsto no §5 do plano de qualidade
 
@@ -38,3 +38,10 @@ Nenhuma registrada.
 
 - isSafeHttpUrl
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3281) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (reverificado 10/12/2026 — já coberto por PR mergeada #3281)

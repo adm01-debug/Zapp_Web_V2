@@ -42,3 +42,8 @@ X049
 ## Histórico
 
 - 12/12/2026 — ledger fechado: `confirm()` do navegador já tinha sido trocado pelo diálogo do kit.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3970 --> - **Em andamento**: PR #3863 (trata deste item; conferir o estado antes de refazer)

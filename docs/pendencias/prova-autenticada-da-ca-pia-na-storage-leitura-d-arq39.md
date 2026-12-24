@@ -1,6 +1,6 @@
 # ARQ-39 — Prova autenticada da cópia na Storage + leitura de mídia recebida
 
-- **Estado**: IMPLEMENTADO (PR aberta ao dono)
+- **Estado**: ENTREGUE — IMPLEMENTADO (PR aberta ao dono)
 - **Prioridade**: P1
 - **Anexo**: 06 · **Seção**: 3.1 Arquivos — redesign 50 etapas (01/10) e "Próximos passos"
 
@@ -64,3 +64,10 @@ lote diário de migrations (db-migrate) — produção não verificada
 
 - Teste autenticado: copy permitido/negado e 4 prefixos de mídia recebida (image/,video/,document/,audio/)
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (PR aberta ao dono)

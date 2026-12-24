@@ -1,6 +1,6 @@
 # L-05 — Automações genéricas (regras gatilho→ação)
 
-- **Estado**: IMPLEMENTADO (05/12/2026)
+- **Estado**: ENTREGUE — IMPLEMENTADO (05/12/2026)
 - **Prioridade**: P1
 - **Anexo**: 08 · **Seção**: 3.2 Automação, chatbot e atendimento automático
 
@@ -94,3 +94,10 @@ Em Postgres 16 descartável, com as tabelas reais e `cron`/`auth` simulados:
 
 - UI de histórico: `automation_executions` já tem RLS e grant de leitura para admin/supervisor,
   mas a tela `src/components/automations/` ainda mostra só o contador.
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (05/12/2026)

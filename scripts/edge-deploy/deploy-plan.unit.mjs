@@ -16,8 +16,8 @@ const A = 'a'.repeat(64);
 const B = 'b'.repeat(64);
 const manifesto = {
   functions: [
-    { name: 'talkx-send', source_sha256: A },
-    { name: 'chatbot-l1', source_sha256: B },
+    { name: 'talkx-send', entrypoint: 'supabase/functions/talkx-send/index.ts', source_sha256: A },
+    { name: 'chatbot-l1', entrypoint: 'supabase/functions/chatbot-l1/index.ts', source_sha256: B },
   ],
 };
 const remoto = {
@@ -59,7 +59,12 @@ test('E57: digest do plano e estavel (ordem de entrada e observed_at nao contam)
   });
   assert.equal(digestDoPlano(um), digestDoPlano(outro), 'a mesma decisao tem de dar o mesmo digest');
   const diferente = montarPlano({
-    manifesto: { functions: [{ name: 'talkx-send', source_sha256: 'd'.repeat(64) }, manifesto.functions[1]] },
+    manifesto: {
+      functions: [
+        { name: 'talkx-send', entrypoint: 'supabase/functions/talkx-send/index.ts', source_sha256: 'd'.repeat(64) },
+        manifesto.functions[1],
+      ],
+    },
     remoto,
     escopo: '',
   });
@@ -93,4 +98,16 @@ test('E57: o workflow tem dry_run, publica o plano antes do Deploy e nao escreve
     const cabecalho = passo.split(/\n        (?:run|uses|env):/)[0];
     assert.match(cabecalho, /inputs\.dry_run != true/, `passo "${nome}" nao esta atras do dry_run`);
   }
+});
+
+test('15/12/2026: o Deploy publica SÓ o escopo, por --slug (nao por argumento posicional)', () => {
+  // Regressao do run 49546045212: o nome usado no Deploy era `inputs.function_name`
+  // (o slug do manifesto), nao o diretorio da funcao. Sem diretorio, o CLI publica
+  // TODAS as funcoes e a attestation morre com "Remote function set mismatch".
+  assert.doesNotMatch(workflow, /supabase functions deploy "\$FN"/, 'input do operador volta a nomear o Deploy');
+  assert.doesNotMatch(workflow, /functions deploy --slug/, 'o CLI nao aceita --slug');
+  assert.match(workflow, /supabase functions deploy \$SLUGS --project-ref/, 'o Deploy do escopo tem de usar os nomes do plano');
+  const plano = montarPlano({ manifesto, remoto, escopo: 'talkx-send' });
+  assert.deepEqual(plano.slugs, ['talkx-send'], 'o slug sai do entrypoint, nao da transformacao do nome');
+  assert.deepEqual(montarPlano({ manifesto, remoto, escopo: '' }).slugs, ['talkx-send', 'chatbot-l1']);
 });

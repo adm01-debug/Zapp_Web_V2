@@ -44,3 +44,6 @@ dono
 Item documental e jurídico: nomear DPO, escrever RIPD e registro de atividades (art. 37 LGPD). `docs/LGPD-RETENTION-POLICY.md:350` ainda traz DPO "[A definir]".
 
 **Falta**: o dono indicar quem é o DPO. Sem esse nome não há como fechar RIPD nem registro de atividades.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO

@@ -1,6 +1,7 @@
 # E052 — Webhook CALL completo + mapa de motivos
 
 - **Estado**: PARCIAL
+- **Em andamento**: PR #3905 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 03 · **Seção**: 3.2 Ligações pelo WhatsApp — plano `meowcaller` E001–E100 (+ caminho oficial)
 

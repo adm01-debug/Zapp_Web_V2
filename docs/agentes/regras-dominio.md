@@ -67,3 +67,6 @@ Ler quando mexer em Talk X/campanhas, contatos, convites de departamento ou no i
   sanitizado com `sanitizeEmailHtml` antes de salvar. O compositor (`EmailComposer`) anexa a padrão ao final
   (separador `-- `) em e-mail novo, resposta e encaminhamento; não aplica sobre rascunho restaurado; o
   seletor "Assinatura" troca ou remove antes de enviar.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 -->   contato não têm série histórica — não reintroduzir % de variação sem query real.

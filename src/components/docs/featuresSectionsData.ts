@@ -78,7 +78,9 @@ export const sections: FeatureSection[] = [
       "Score de sentimento por conversa", "Tendência de sentimento",
       "Alertas configuráveis por threshold", "Detecção de sentimento consecutivo negativo",
       "Dashboard de alertas de sentimento", "Widget de estatísticas IA",
-      "Acesso rápido IA no dashboard", "Gerador de avatar por IA", "Predição de demanda"
+      // L-22: "Gerador de avatar por IA" saiu — AIAvatarGenerator foi removido e nada
+      // equivalente existe hoje em src/ (nem componente, nem edge de geração de avatar).
+      "Acesso rápido IA no dashboard", "Predição de demanda"
     ]
   },
   {
@@ -89,7 +91,9 @@ export const sections: FeatureSection[] = [
       "Notas privadas por contato", "Tipo de contato",
       "Mesclagem de contatos duplicados",
       "Busca e filtros avançados", "Filtros salvos", "Scroll infinito na lista",
-      "Ações em bulk", "Versionamento de registros"
+      // L-23: "Versionamento de registros" saiu — useVersions e VersionHistory foram
+      // removidos; nenhuma tela lê ou restaura versões hoje.
+      "Ações em bulk"
     ]
   },
   {
@@ -153,7 +157,9 @@ export const sections: FeatureSection[] = [
     // carrinho nem hook de carrinho no app (nenhum useCart/carrinho em src/).
     items: [
       "Catálogo de produtos", "Card de produto", "Gerenciamento de produtos (CRUD)",
-      "Mensagem de produto no chat", "Mensagem de pagamento (PIX, status)",
+      // L-21: "Mensagem de pagamento (PIX, status)" saiu — PaymentMessage foi removido
+      // junto com o carrinho (C-17); não há pagamento no chat.
+      "Mensagem de produto no chat",
       "Gerenciador de templates WhatsApp"
     ]
   },
@@ -306,7 +312,7 @@ export const sections: FeatureSection[] = [
     items: [
       "Evolution API (WhatsApp) — 60+ endpoints", "Evolution API — Webhook de recebimento",
       "Evolution API — Sync de dados", "WhatsApp Cloud API — Webhook",
-      "Bitrix24 CRM (bidirecional)", "ElevenLabs (TTS)", "ElevenLabs (Scribe Token)",
+      "ElevenLabs (TTS)", "ElevenLabs (Scribe Token)",
       "Mapbox (mapas)", "Lovable AI Gateway (IA sem API key)", "WebAuthn (passkeys)",
       "contact_tags_ext — tags de contato do banco externo CRM (contrato externo)"
     ]
@@ -365,7 +371,6 @@ export const sections: FeatureSection[] = [
       "sentiment-alert — Alertas de sentimento",
       "elevenlabs-tts — Text-to-Speech",
       "elevenlabs-scribe-token — Token Scribe",
-      "bitrix-api — Integração Bitrix24",
       "get-mapbox-token — Token Mapbox",
       "webauthn — Operações WebAuthn",
       "detect-new-device — Detecção de dispositivo",

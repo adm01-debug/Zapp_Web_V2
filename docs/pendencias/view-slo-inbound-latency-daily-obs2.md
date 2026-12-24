@@ -39,3 +39,9 @@ Nenhuma registrada.
 
 - p50/p95 diário
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO
+<!-- origem 3844 --> - **Existe hoje** (evidência da auditoria): não existe no catálogo
+<!-- origem 3844 --> - **Falta**: Criar
+<!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).

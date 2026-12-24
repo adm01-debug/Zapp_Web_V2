@@ -50,3 +50,7 @@ Falso negativo: a cadeia inteira está no `src/`.
 - `src/components/team-chat/TeamChatView.tsx:11` — quem vê a gestão é decidido no banco por `is_admin_or_supervisor`.
 
 Nada a implementar. O `@ts-expect-error` citado pela auditoria foi removido em rodada anterior.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO
+<!-- origem 3970 --> - **Em andamento**: PR #3837 + PR #3881 (trata deste item; conferir o estado antes de refazer)

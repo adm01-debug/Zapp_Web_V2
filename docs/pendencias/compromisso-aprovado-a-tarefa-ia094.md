@@ -1,6 +1,6 @@
 # IA-094 — Compromisso aprovado → tarefa
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3504
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR 3504
   - Cada promessa salva em "Memória da conversa" ganhou o botão "Criar tarefa": abre um rascunho (título = texto da promessa, editável; prazo opcional) e cria a tarefa em Meu trabalho (`PromessaTarefaRascunho.tsx`).
   - Chave idempotente determinística por contato + texto da promessa (`src/lib/tasks/promiseTaskKey.ts`, UUID v5): a mesma promessa não vira duas tarefas do mesmo atendente, nem em outra sessão; o 2º envio avisa "Já existe uma tarefa desta promessa (pode ter sido cancelada)" — a mensagem cita o cancelamento porque a tarefa cancelada some de Meu trabalho e o índice continua barrando.
   - Fora: o cartão "Próxima melhor ação" do CRM 360 segue com a chave por sessão; tarefa cancelada não pode ser recriada da mesma promessa pelo mesmo atendente (o índice não filtra status); dono/vencimento estruturados (IA-093) não entram.
@@ -58,3 +58,10 @@ das promessas nasce) não tinha o botão — a mesma promessa tinha dois comport
 
 **Continua fora**: ligar o responsável/vencimento estruturados do IA-093 ao dono/prazo da
 tarefa criada (hoje a tarefa nasce sem responsável, como na PR 3504).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR 3504

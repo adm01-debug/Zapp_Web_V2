@@ -86,3 +86,10 @@ transfer_to_human=0) que provou o defeito. `src/hooks/sla/useSLAMetrics.ts:129-1
 usa `sla_first_response_metrics`, que agrega por agente (`useSLAMetrics.ts:103`) e nao por fila.
 Falta uma visao "SLA por fila" no dashboard — decisao de produto (qual eixo a tela deve mostrar),
 nao trabalho de codigo pendente.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL (reverificado em 09/12/2026)
+<!-- origem 3883 --> - **Estado**: IMPLEMENTADO (reverificado em 12/12/2026)
+<!-- origem 3883 --> - **Existe hoje** (evidência da auditoria): SLA por agente usa contacts.assigned_to atual (useSLAMetrics.ts:93,128) — **desatualizado**: a tela não lê mais `assigned_to`; `useSLAMetrics.ts:129` documenta que a autoria vem da RPC, resolvida no instante do fato.
+<!-- origem 3883 --> - **Falta**: nada. Autoria pelo evento entregue (`20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql`, aplicada em produção) e o eixo fila tem consumidor na PR #3841 (`useSLAMetrics.byQueue` + `SLAQueueTable`).
+<!-- origem 3970 --> - **Em andamento**: PR #3883 + PR #3946 + PR #3953 (trata deste item; conferir o estado antes de refazer)

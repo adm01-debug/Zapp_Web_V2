@@ -1,6 +1,6 @@
 # F60 — Capacidades da conexão
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3514
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR 3514
   Admin declara as capacidades da conexão (menu da conexão → "Capacidades de envio": áudio, imagem, vídeo, documento em 3 estados + máximo de caracteres; merge no jsonb, "não declarado" remove a chave, 0 linhas = erro). O compositor do Multiplix ganhou "Conexão de envio" (Automática por padrão; lista só conectadas, sem fixture E2E, filtrada por fila para quem não é admin/supervisor) e manda `whatsapp_connection_id` no `draft.create`, com aviso de `max_chars`.
   Fora: a edge `draft.create`/`draft.update` ainda não valida no servidor se o usuário pode usar a conexão escolhida (o filtro por fila é só no front); `hourly_limit` não é exposto (regra: sem limite por hora).
 - **Prioridade**: P2
@@ -40,3 +40,10 @@ Nenhuma registrada.
 
 - capabilities e seleção por departamento
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR 3514

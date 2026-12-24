@@ -50,3 +50,15 @@ Nenhuma registrada.
 Confirmado em `supabase/functions/chatbot-l1/index.ts`: `abstainNoGrounding` (linha 380) separa
 falha de busca (`reason:'kb_unavailable'`, sem chamar a IA) de base sem artigo relevante
 (`reason:'no_kb_match'`); o fallback dos 5 artigos publicados não existe mais. Nada pendente.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL (revisto em 10/12/2026)
+<!-- origem 3844 --> - **Falta**: (revisto 10/12/2026) PR #3486 realmente mergeou em main (merge_commit b5060e067, merged_at 2026-12-01T05:18:51Z, base.ref=main, `git merge-base --is-ancestor b5060e067 origin/main` = true, HEAD atual dee4d1fe92). As linhas citadas existem em main (index.ts:182 `{handled:false,…
+<!-- origem 3844 --> - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+<!-- origem 3853 --> - **Estado**: ENTREGUE (revisto em 10/12/2026)
+<!-- origem 3970 --> - **Em andamento**: PR #3843 + PR #3853 + PR #3902 (trata deste item; conferir o estado antes de refazer)
+<!-- origem main --> - **Estado**: IMPLEMENTADO (conferido em 15/12/2026)
+<!-- origem main --> - **Falta**: — (conferido em 15/12/2026; nada pendente — ver "Conferência de 15/12/2026")
+<!-- origem main --> ## Conferência de 15/12/2026
+<!-- origem main --> - PR #3486 mergeou em main (`merge_commit b5060e067`, `git merge-base --is-ancestor` = true).
+<!-- origem main --> - Substância: `supabase/functions/chatbot-l1/index.ts` devolve `{handled:false}` quando não há fundamento, com `index.test.ts` cobrindo o caminho.

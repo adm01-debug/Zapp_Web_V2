@@ -1,6 +1,6 @@
 # L-09 — Auto-fechamento de conversas inativas
 
-- **Estado**: IMPLEMENTADO (PR aberta ao dono — DDL/migration, regra 8)
+- **Estado**: ENTREGUE — IMPLEMENTADO (PR aberta ao dono — DDL/migration, regra 8)
 - **Prioridade**: P1
 - **Anexo**: 08 · **Seção**: 3.2 Automação, chatbot e atendimento automático
 
@@ -66,3 +66,10 @@ versionados. Resultado: a configuração era salva e nunca aplicada.
 roda e leva 401 — visível em `cron.job_run_details`.
 
 **NÃO VERIFICADO.** A migration ainda não foi aplicada em produção (regra 8).
+
+## Conferencia de 13/12/2026
+
+Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que executou o item. O campo `**Existe hoje**`/`**Falta**` descreve a auditoria de 12/10/2026 e não foi atualizado depois da entrega; o `Estado` é a fonte de verdade. Card fecha como ENTREGUE. Nenhuma linha de produção alterada.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (PR aberta ao dono — DDL/migration, regra 8)

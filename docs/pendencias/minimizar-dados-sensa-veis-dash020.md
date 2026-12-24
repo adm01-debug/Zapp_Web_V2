@@ -1,6 +1,6 @@
 # DASH-020 — Minimizar dados sensíveis
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3497 (parcial no transporte)
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3497 (parcial no transporte)
   - Feito: `useAIStats` monta o alerta só com `contact_name`, `sentiment_score` e `consecutive_low` (sem spread do `details`); telefone, agente, mensagem e ids do alerta não entram mais no estado do app. Teste em `useAIStats.test.tsx`.
   - Fora: como o hook passou a usar a RPC `dashboard_sentiment_alerts` (DASH-073), a projeção no servidor exige migration nessa RPC (ela ainda devolve o `details` inteiro, também para `useSentimentData`) — decisão do dono.
 - **Prioridade**: P2
@@ -101,3 +101,10 @@ Nenhuma registrada.
 
 - Só campos necessários
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3497) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3497 (parcial no transporte)

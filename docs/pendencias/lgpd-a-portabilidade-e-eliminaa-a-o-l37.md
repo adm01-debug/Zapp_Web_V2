@@ -46,3 +46,7 @@ titular`), que é o item-gêmeo LGPD-2: `supabase/migrations/20261212180000_lgpd
 `src/lib/lgpd/dataSubjectRequests.ts`, `src/hooks/crm/useDataSubjectRequests.ts`,
 `DataSubjectRequestsSection.tsx` ligado no `ContactDetails` e teste em
 `src/lib/lgpd/__tests__/dataSubjectRequests.test.ts`. Não implementar de novo: acompanhar #3871.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: PARCIAL
+<!-- origem 3970 --> - **Em andamento**: PR #3902 (trata deste item; conferir o estado antes de refazer)

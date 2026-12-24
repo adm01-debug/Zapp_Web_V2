@@ -1,6 +1,6 @@
 # T77 — Responsivo (<1280 Sheet, 390 px)
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3517
+- **Estado**: ENTREGUE — IMPLEMENTADO (01/12/2026) — PR #3517
   - Abaixo de 1280px o detalhe da ligação abre num Sheet (`TelefoniaView.tsx`); fechar pelo botão, Esc ou clique fora limpa o `?call`. O slot empilhado fica com o discador/ligação ativa. A partir de 1280px nada muda.
   - Abaixo de 640px o histórico vira lista de `CallRowMobile` (seleção, Esc e setas como na tabela). Hook novo `src/hooks/ui/useMediaQuery.ts`. KPIs em 2 colunas já existiam (`CallsKpiGrid.tsx`).
   - Provas: `TelefoniaView.responsivo.test.tsx`, `CallRowMobile.test.tsx` (com axe) e `useMediaQuery.test.ts`. Fora: conferência visual em navegador e E2E em viewport estreito — NÃO VERIFICADO.
@@ -41,3 +41,10 @@ SL-106
 
 - Painel vira Sheet, CallRowMobile, KPIs 2 col
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Conferencia de 13/12/2026
+
+Censo automatico do ledger contra a `main`: a PR citada no estado (#3517) esta **MERGED** no GitHub, portanto o codigo esta na `main` e o card fecha como ENTREGUE. Nenhuma linha de producao foi alterada por esta conferencia.
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3844 --> - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3517
