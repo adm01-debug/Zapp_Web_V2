@@ -39,7 +39,7 @@ expect_value() {
 # Roda o UPDATE como `authenticated` com o JWT do usuario informado.
 as_user() {
   local uid="$1" sql="$2"
-  psql_sql "BEGIN; SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claims', json_build_object('sub','$uid','role','authenticated')::text, true); $sql COMMIT;"
+  psql_sql "BEGIN; SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claims', json_build_object('sub','$uid','role','authenticated')::text, false); $sql COMMIT;"
 }
 
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
@@ -58,7 +58,7 @@ done
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
 CREATE SCHEMA IF NOT EXISTS auth;
-# auth.uid(): no stack real vem do GoTrue; aqui le o claim que o teste injeta.
+-- auth.uid(): no stack real vem do GoTrue; aqui le o claim que o teste injeta.
 CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claims', true)::json->>'sub', '')::uuid;
 $$;
@@ -70,7 +70,7 @@ DO $$ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF;
 END $$;
 
-# auth.users minimo: id + banned_until (o que o gatilho toca).
+-- auth.users minimo: id + banned_until (o que o gatilho toca).
 CREATE TABLE auth.users (id uuid PRIMARY KEY, email text, banned_until timestamptz);
 
 CREATE TABLE public.profiles (
