@@ -1,7 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { log } from '@/lib/logger';
-import { withoutTestFixtureConnections } from '@/lib/whatsapp/sendConnection';
 
 export interface WhatsAppStatusMessage {
   id: string;
@@ -59,7 +58,6 @@ export interface WhatsAppStatusData {
 }
 
 interface ContactConnectionInfo {
-  contactName: string | null;
   instanceName: string | null;
 }
 
@@ -144,6 +142,10 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
   const [error, setError] = useState<string | null>(null);
   const [instanceName, setInstanceName] = useState<string | null>(null);
   const mountedRef = useRef(true);
+  // E023: troca rápida de contato (A para B) com respostas fora de ordem deixava
+  // o status de um na tela do outro. Cada busca recebe um número de sequência e
+  // só a MAIS RECENTE pode escrever no estado.
+  const sequenciaRef = useRef(0);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -157,7 +159,7 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
 
     const contactQuery = supabase
       .from('contacts')
-      .select('name, whatsapp_connection_id')
+      .select('whatsapp_connection_id')
       .eq('phone', contactPhone)
       .maybeSingle();
 
@@ -166,7 +168,7 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
     if (!contact && cleanPhone && cleanPhone !== contactPhone) {
       const fallback = await supabase
         .from('contacts')
-        .select('name, whatsapp_connection_id')
+        .select('whatsapp_connection_id')
         .eq('phone', cleanPhone)
         .maybeSingle();
 
@@ -176,10 +178,7 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
     const connectionId = contact?.whatsapp_connection_id;
 
     if (!connectionId) {
-      return {
-        contactName: contact?.name ?? null,
-        instanceName: null,
-      };
+      return { instanceName: null };
     }
 
     const { data: connection } = await supabase
@@ -188,13 +187,13 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
       .eq('id', connectionId)
       .maybeSingle();
 
-    return {
-      contactName: contact?.name ?? null,
-      instanceName: connection?.instance_id ?? null,
-    };
+    return { instanceName: connection?.instance_id ?? null };
   }, []);
 
   const fetchData = useCallback(async () => {
+    const sequencia = ++sequenciaRef.current;
+    const vigente = () => mountedRef.current && sequenciaRef.current === sequencia;
+
     if (!phone) {
       setInstanceName(null);
       return;
@@ -204,9 +203,9 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
     setError(null);
 
     try {
-      const { instanceName: resolvedInstance, contactName } = await getConnectionInfo(phone);
+      const { instanceName: resolvedInstance } = await getConnectionInfo(phone);
 
-      if (!mountedRef.current) return;
+      if (!vigente()) return;
       setInstanceName(resolvedInstance);
 
       if (!resolvedInstance) {
@@ -223,12 +222,17 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
         consultarStatus
           ? supabase.functions.invoke('evolution-api/find-status-messages', {
               method: 'POST',
-              body: { instanceName: resolvedInstance, page: 1, offset: 200 },
+              body: {
+                instanceName: resolvedInstance,
+                number: normalizeDigits(phone),
+                page: 1,
+                offset: 200,
+              },
             })
           : Promise.resolve({ data: [], error: null }),
       ]);
 
-      if (!mountedRef.current) return;
+      if (!vigente()) return;
 
       if (statusResult.status === 'fulfilled' && statusResult.value.error) {
         // Recurso opcional: falha vira lista vazia, sem erro na tela nem no console.
@@ -264,11 +268,11 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
       setPresence({ isOnline: false, lastSeen: null, loading: false });
     } catch (err) {
       log.error('WhatsApp status fetch error:', err);
-      if (mountedRef.current) {
+      if (vigente()) {
         setError(err instanceof Error ? err.message : 'Erro ao buscar status');
       }
     } finally {
-      if (mountedRef.current) {
+      if (vigente()) {
         setLoading(false);
       }
     }
