@@ -109,7 +109,7 @@ Deno.test("rede negada: 403 e a sessão do provedor social é revogada", async (
   const res = await handlePostLoginGate(req(), d);
 
   assertEquals(res.status, 403);
-  assertEquals(await res.text(), "Access denied");
+  assertEquals(await res.json(), { error: "Access denied" });
   assertEquals(chamadas.revogados, [USER_ID]);
 });
 
@@ -118,7 +118,7 @@ Deno.test("conta inativa: 403 com o mesmo corpo da rede, e sessão revogada", as
   const res = await handlePostLoginGate(req(), d);
 
   assertEquals(res.status, 403);
-  assertEquals(await res.text(), "Access denied");
+  assertEquals(await res.json(), { error: "Access denied" });
   assertEquals(chamadas.revogados, [USER_ID]);
 });
 
