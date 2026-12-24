@@ -71,7 +71,8 @@ export async function syncContacts(
 ): Promise<Response> {
   console.log(`[Sync] Fetching contacts from instance ${instanceName}`);
 
-  const contacts = await fetchEvolutionContacts(evolutionApiUrl, evolutionApiKey, instanceName);
+  const contacts = await fetchEvolutionContacts(evolutionApiUrl, evolutionApiKey, instanceName,
+    await resolveInstanceToken(supabase, instanceName));
   if (contacts.length === 0) {
     return jsonRes({ success: true, message: 'No more contacts to sync', synced: 0, page }, corsHeaders);
   }
@@ -227,14 +228,16 @@ export async function syncAllMessages(
 // {webhookUrl, subscribe:['ALL'], immediate} com o token da instância (GO_GAPS D1).
 export async function setupWebhook(
   evolutionApiUrl: string, evolutionApiKey: string,
-  instanceName: string, supabaseUrl: string, webhookUrlOverride: string | undefined, corsHeaders: Record<string, string>
+  instanceName: string, supabaseUrl: string, webhookUrlOverride: string | undefined, corsHeaders: Record<string, string>,
+  // E20: token da conexão — a GO identifica a instância pela credencial.
+  instanceToken?: string | null,
 ): Promise<Response> {
   const webhookUrl = webhookUrlOverride || `${supabaseUrl}/functions/v1/evolution-webhook`;
   const webhookResponse = await evoFetch(evolutionApiUrl, evolutionApiKey,
     `/webhook/set/${instanceName}`, {
       enabled: true, url: webhookUrl, webhookByEvents: true, webhookBase64: false,
       events: WEBHOOK_EVENTS,
-    });
+    }, undefined, undefined, undefined, instanceToken ?? undefined);
   const webhookData = await webhookResponse.json();
   return new Response(JSON.stringify({ success: webhookResponse.ok, webhook: webhookData }), {
     status: webhookResponse.ok ? 200 : 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -279,7 +282,8 @@ export async function fullSync(
   // Import contacts (v2 e GO — shapes normalizados)
   let totalSynced = 0, totalSkipped = 0;
   try {
-    const contactsList = await fetchEvolutionContacts(evolutionApiUrl, evolutionApiKey, instanceName);
+    const contactsList = await fetchEvolutionContacts(evolutionApiUrl, evolutionApiKey, instanceName,
+      await resolveInstanceToken(supabase, instanceName));
     const validContacts: { phone: string; name: string; avatar_url: string | null; whatsapp_connection_id: string }[] = [];
     for (const c of contactsList) {
       const { remoteJid: jid, name, avatarUrl } = normalizeEvoContact(c);
@@ -306,7 +310,10 @@ export async function fullSync(
   try {
     const webhookResponse = await evoFetch(evolutionApiUrl, evolutionApiKey,
       `/webhook/set/${instanceName}`,
-      { enabled: true, url: webhookUrl, webhookByEvents: true, webhookBase64: false, events: WEBHOOK_EVENTS });
+      { enabled: true, url: webhookUrl, webhookByEvents: true, webhookBase64: false, events: WEBHOOK_EVENTS },
+      undefined, undefined, undefined,
+      // E20: token da conexão na rota de instância.
+      (await resolveInstanceToken(supabase, instanceName)) ?? undefined);
     results.webhook = { success: webhookResponse.ok, url: webhookUrl };
   } catch (e) { results.webhook = { success: false, error: String(e) }; }
 
