@@ -545,7 +545,7 @@ Deno.test("E002: Origin ausente ou fora da lista ? 403 antes de ler o body", asy
   // Nenhuma consulta nasce de pedido recusado (a trava de rede roda antes, por
   // desenho R2-AUTH-022, mas nenhuma leitura de desafio/credencial acontece).
   assertEquals(db.tableCalls.length, 0);
-  assertEquals(admin.rpcCalls.length, 0);
+  assertEquals(admin.rpcCalls.filter((c) => c.fn !== "resolve_network_policy").length, 0);
   assertEquals(rl.calls.length, 0);
 
   // Sem o injetor, o pr?prio handler recusa (nunca cai em https://localhost).
