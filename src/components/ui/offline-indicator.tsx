@@ -218,6 +218,7 @@ export function useOfflineStatus() {
   // limpa no unmount: sem isso o temporizador do handler sobrevivia ao componente e
   // chamava `setWasOffline` nele já desmontado.
   const wasOfflineTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isOnlineRef = useRef(navigator.onLine);
   // ?ltimo `onLine` visto: o handler `online` precisa saber se ANTES estava offline.
   const isOnlineRef = useRef(navigator.onLine);
 

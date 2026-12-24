@@ -160,14 +160,12 @@ describe('offline-indicator', () => {
 
   it('limpa o prazo de 3 s do aviso no unmount', () => {
     const { getByText, unmount } = render(<SondaOffline />);
-    // Linha de base RELATIVA: o React pode deixar um timer pr?prio de render na
-    // contagem. O que importa aqui ? que o prazo do aviso some no unmount.
-    const base = vi.getTimerCount();
+    expect(vi.getTimerCount()).toBe(0);
 
     disparaEvento('offline');
     disparaEvento('online');
     expect(getByText('aviso ligado')).toBeTruthy(); // o caminho do prazo realmente rodou
-    expect(vi.getTimerCount()).toBe(base + 1);
+    expect(vi.getTimerCount()).toBe(1);
 
     unmount();
     expect(vi.getTimerCount()).toBe(0);
