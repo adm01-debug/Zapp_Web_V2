@@ -2,6 +2,7 @@
 import { isRecord } from "./evolution-helpers.ts";
 import { evoFetch, extractBase64Media } from "./evolution-send.ts";
 import { downloadMediaWithEgressPolicy } from "./media-egress.ts";
+import { resolveInstanceToken } from "./evolution-instance-token.ts";
 import type { EvolutionDbClient } from "./evolution-types.ts";
 
 export function isValidMediaBytes(bytes: Uint8Array, messageType: string): boolean {
