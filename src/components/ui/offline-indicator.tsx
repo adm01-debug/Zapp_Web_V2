@@ -239,7 +239,6 @@ export function useOfflineStatus() {
       if (!isOnlineRef.current) {
         setWasOffline(true);
         if (wasOfflineTimerRef.current) clearTimeout(wasOfflineTimerRef.current);
-        console.log('PROBE setTimeout agendado', new Error().stack?.split('\n').slice(1,6).join(' | '));
         wasOfflineTimerRef.current = setTimeout(() => {
           wasOfflineTimerRef.current = null;
           setWasOffline(false);
