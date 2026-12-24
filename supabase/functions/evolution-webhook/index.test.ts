@@ -33,6 +33,10 @@ interface FakeOpts {
   rpcErro?: { code: string; message: string } | null;
   /** Quando true, o insert na dead-letter (`webhook_failures`) falha (HTTP 500). */
   falhaDeadLetter?: boolean;
+  /** Quando true, `whatsapp_connections` não tem a instância (instance_id órfão, E32). */
+  semConexao?: boolean;
+  /** Quando true, `whatsapp_connections` responde 500 (consulta falhou). */
+  erroConexao?: boolean;
 }
 
 const TX_OK = [{
@@ -65,6 +69,16 @@ function iniciarSupabaseFalso(opts: FakeOpts = {}) {
       return new Response(JSON.stringify(TX_OK), { status: 200, headers: cabecalhos });
     }
     if (url.pathname.includes("/rest/v1/whatsapp_connections")) {
+      if (opts.erroConexao) {
+        return new Response(
+          JSON.stringify({ code: "XX000", message: "conexao simulada indisponivel", details: null, hint: null }),
+          { status: 500, headers: cabecalhos },
+        );
+      }
+      if (opts.semConexao) {
+        // PostgREST: `maybeSingle()` sem linha responde 200 com corpo `null`.
+        return new Response("null", { status: 200, headers: cabecalhos });
+      }
       // `maybeSingle()` pede um objeto único (Accept: application/vnd.pgrst.object+json).
       return new Response(JSON.stringify({ id: "conexao-1" }), { status: 200, headers: cabecalhos });
     }
@@ -220,6 +234,63 @@ Deno.test("ingest OK: 200 sem tocar a dead-letter", async () => {
         const res = await chamarWebhook(falso.url);
         assertEquals(res.status, 200);
         assertEquals(linhasDaDeadLetter(falso.requisicoes).length, 0);
+      },
+    );
+  } finally {
+    await falso.parar();
+  }
+});
+
+Deno.test("instância desconhecida: 202 antecipado, sem handler e sem dead-letter (E32)", async () => {
+  const falso = iniciarSupabaseFalso({ semConexao: true });
+  try {
+    await withEnv(
+      {
+        SUPABASE_URL: falso.url,
+        SUPABASE_SERVICE_ROLE_KEY: "fake-service-role-local",
+        EVOLUTION_INSTANCE_TOKEN: TOKEN,
+        EVOLUTION_WEBHOOK_SECRET: undefined,
+        WEBHOOK_SECRET: undefined,
+        EVOLUTION_WEBHOOK_ENFORCE: undefined,
+      },
+      async () => {
+        invalidateConnectionCache();
+        const res = await chamarWebhook(falso.url);
+        assertEquals(res.status, 202, "instância órfã precisa de retorno antecipado (202), não reenvio");
+        assertEquals(linhasDaDeadLetter(falso.requisicoes).length, 0, "evento órfão não é falha de ingest");
+        assertEquals(
+          falso.requisicoes.filter((r) => r.caminho.includes("/rest/v1/rpc/ingest_inbound_message")).length,
+          0,
+          "nenhum handler pode rodar para instância inexistente",
+        );
+      },
+    );
+  } finally {
+    await falso.parar();
+  }
+});
+
+Deno.test("consulta de conexão falhando: 5xx (não confunde erro com instância órfã)", async () => {
+  const falso = iniciarSupabaseFalso({ erroConexao: true });
+  try {
+    await withEnv(
+      {
+        SUPABASE_URL: falso.url,
+        SUPABASE_SERVICE_ROLE_KEY: "fake-service-role-local",
+        EVOLUTION_INSTANCE_TOKEN: TOKEN,
+        EVOLUTION_WEBHOOK_SECRET: undefined,
+        WEBHOOK_SECRET: undefined,
+        EVOLUTION_WEBHOOK_ENFORCE: undefined,
+      },
+      async () => {
+        invalidateConnectionCache();
+        const res = await chamarWebhook(falso.url);
+        assert(res.status >= 500, `erro de leitura precisa pedir reenvio, veio ${res.status}`);
+        assertEquals(
+          falso.requisicoes.filter((r) => r.caminho.includes("/rest/v1/rpc/ingest_inbound_message")).length,
+          0,
+          "sem conexão confirmada, a mensagem NÃO pode ser ingerida",
+        );
       },
     );
   } finally {
