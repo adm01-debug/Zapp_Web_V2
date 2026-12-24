@@ -111,4 +111,39 @@ describe('useOfflineSendQueueDrain', () => {
       '0c5d8df5-430d-4f46-8c0a-764be0351101',
     ]);
   });
+
+  it('E009: ao voltar a ficar vis?vel drena de novo sem depender do evento online', async () => {
+    renderHook(() => useOfflineSendQueueDrain());
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(h.invoke).not.toHaveBeenCalled();
+
+    // Composta depois da abertura (ex.: outra aba) e ainda na fila.
+    await offlineSendQueue.enqueue(item(1));
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' });
+    document.dispatchEvent(new Event('visibilitychange'));
+
+    await esperarDrenagem(1);
+    expect(h.invoke).toHaveBeenCalledTimes(1);
+    expect(await offlineSendQueue.list()).toEqual([]);
+  });
+
+  it('E009: fila n?o dur?vel com pendente pede confirma??o antes de fechar a aba', async () => {
+    const duravel = offlineSendQueue.isDurable.bind(offlineSendQueue);
+    vi.spyOn(offlineSendQueue, 'isDurable').mockReturnValue(false);
+    await offlineSendQueue.enqueue(item(1));
+
+    const { unmount } = renderHook(() => useOfflineSendQueueDrain());
+
+    await waitFor(() => {
+      const evento = new Event('beforeunload', { cancelable: true });
+      expect(window.dispatchEvent(evento)).toBe(false);
+    });
+
+    unmount();
+    // Depois de desmontar n?o h? mais aviso.
+    const depois = new Event('beforeunload', { cancelable: true });
+    expect(window.dispatchEvent(depois)).toBe(true);
+
+    vi.mocked(offlineSendQueue.isDurable).mockImplementation(duravel);
+  });
 });
