@@ -198,6 +198,7 @@ async function scheduleAttachment(file: File, scheduledAt = new Date(Date.now() 
     await promessa.catch(() => undefined);
   });
   return promessa;
+}
 
 beforeEach(() => {
   vi.clearAllMocks();

@@ -10,6 +10,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { createRef } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import { FileUploader, type FileUploaderRef } from '../FileUploader';
 
 const mocks = vi.hoisted(() => ({
@@ -60,7 +61,11 @@ function arquivo(nome = 'contrato.pdf', tipo = 'application/pdf') {
 
 function montar() {
   const ref = createRef<FileUploaderRef>();
-  render(<FileUploader ref={ref} contactId={CONTACT_ID} />);
+  render(
+    <TooltipProvider>
+      <FileUploader ref={ref} contactId={CONTACT_ID} />
+    </TooltipProvider>,
+  );
   return ref;
 }
 
@@ -74,7 +79,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.upload.mockResolvedValue({ error: null });
   mocks.getPublicUrl.mockImplementation((path: string) => ({
-    data: { publicUrl: https://exemplo.invalid/storage/v1/object/public/whatsapp-media/ },
+    data: { publicUrl: `https://exemplo.invalid/storage/v1/object/public/whatsapp-media/${path}` },
   }));
   mocks.remove.mockResolvedValue({ error: null });
   mocks.sendOutboundMessage.mockResolvedValue({ id: 'msg-1' });
@@ -93,7 +98,9 @@ describe('E008 - envio de anexo: progresso honesto e erro visivel', () => {
 
     await waitFor(() => expect(mocks.upload).toHaveBeenCalledTimes(1));
     expect(screen.queryByText(/0%/)).toBeNull();
-    expect(screen.getByText(/Enviando\.\.\./)).toBeTruthy();
+    // Fase de upload (indeterminada) e depois a de envio: nenhuma das duas inventa %.
+    expect(screen.getByText('Enviando...')).toBeTruthy();
+    expect(screen.getByLabelText(/Enviando contrato\.pdf/)).toBeTruthy();
 
     await act(async () => {
       liberar({ error: null });
