@@ -3391,6 +3391,8 @@ export type Database = {
           created_at?: string
           id?: string
           notes?: string | null
+          merged_at?: string | null
+          merged_into_id?: string | null
           outcome?: string | null
         }
         Relationships: [
