@@ -109,6 +109,8 @@ export interface OfflineQueue {
   subscribe(listener: () => void): () => void;
   /** E009: `true` quando a fila sobrevive a fechar a aba (IndexedDB). */
   isDurable(): boolean;
+  /** E009: itens da fila do usu?rio atual (leitura para o aviso/retentativa manual). */
+  listForUser(userId: string): Promise<OfflineQueuedMessage[]>;
   drain(deliver: (message: OfflineQueuedMessage) => Promise<void>, options?: OfflineQueueDrainOptions): Promise<OfflineQueueDrainResult>;
 }
 
@@ -475,6 +477,7 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
       await driver.clear();
       commitSnapshot(0);
     },
+    listForUser: async (userId: string) => (await list()).filter((message) => message.userId === userId),
     getSnapshot: () => snapshot,
     subscribe(listener: () => void) {
       listeners.add(listener);

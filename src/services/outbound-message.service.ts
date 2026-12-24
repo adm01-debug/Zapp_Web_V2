@@ -403,7 +403,11 @@ drainOfflineQueueOnReconnect(offlineSendQueue, deliverQueuedOfflineMessage, {
  * dono ou de outro usu?rio n?o aparece nem pode ser reenviado/descartado aqui).
  */
 export async function listOfflineQueueForCurrentUser(): Promise<OfflineQueuedMessage[]> {
-  const fila = await offlineSendQueue.list();
+  // Dono lido uma vez: item sem dono ou de outro usu?rio n?o aparece (e n?o d? para
+  // provar de quem ? o texto).
+  const userId = readAuthenticatedUserId();
+  if (!userId) return [];
+  const fila = await offlineSendQueue.listForUser(userId);
   return fila.filter(pertenceAoUsuarioAtual);
 }
 
