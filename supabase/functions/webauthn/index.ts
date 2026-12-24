@@ -381,7 +381,6 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
         const rl = await rateLimit(`webauthn:auth-options:${getClientIP(req)}`, 10, 60_000);
         if (!rl.allowed) return errorResponse('Rate limit exceeded', 429, req);
 
-        const challenge = generateChallenge();
         // E002: NÃO existe “opções para este e-mail”. Antes daqui, listar usuários
         // por e-mail e devolver `allowCredentials` dizia ao mundo se a conta existe,
         // qual é e quais passkeys ela tem (e só a 1ª página de usuários era vista).
@@ -439,12 +438,36 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
           return credentialRefusalResponse(req, lockPayload(null));
         }
 
-        const { data: challengeData } = await admin.from('webauthn_challenges')
-          .select('id, challenge, expires_at').eq('user_id', storedCred.user_id).eq('type', 'authentication')
-          .order('created_at', { ascending: false }).limit(1).single();
+        // E002: o desafio NÃO é "o mais recente desta conta" — ele é o que o
+        // autenticador ASSINOU. O `challenge` sai do `clientDataJSON` (assinado) e o
+        // registro público é achado pela chave `authentication:<challenge>`:
+        // desafio inventado, reutilizado ou expirado não existe e não passa adiante.
+        const signedChallenge = readClientData(cred).challenge;
+        const challengeKey = signedChallenge ? `authentication:${signedChallenge}` : null;
+
+        // Tentativa que NÃO gastou o desafio (origem errada, RP divergente) ? o
+        // mesmo ataque repetido: além do limite por IP, há teto por CONTA (a
+        // credencial já foi identificada), para a conta não ser trabalhada de vários
+        // IPs. O desafio só é consumido quando a assinatura é conferida.
+        const accountRl = await rateLimit(
+          `webauthn:account:${storedCred.user_id}`,
+          ACCOUNT_ORIGIN_REFUSAL_MAX,
+          policy.rateLimitWindowSeconds * 1000,
+        );
+        if (!accountRl.allowed) {
+          log.done(429, { reason: 'account_rate_limited' });
+          return errorResponse('Rate limit exceeded', 429, req);
+        }
+
+        const { data: challengeData, error: challengeError } = challengeKey
+          ? await admin.from('webauthn_challenges')
+            .select('id, challenge, expires_at').eq('challenge', challengeKey).eq('type', 'authentication')
+            .limit(1).maybeSingle()
+          : { data: null, error: null };
 
         const cr = credResponse as Record<string, string>;
-        const challengeUsable = !!challengeData
+        const challengeUsable = !challengeError
+          && !!challengeData
           && (!challengeData.expires_at || new Date(challengeData.expires_at).getTime() >= nowMs);
 
         const assertion = challengeUsable
@@ -492,9 +515,10 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
 
         // A valid signature alone does not claim the challenge. This exact-row
         // conditional DELETE is the single-use boundary shared by all isolates.
+        // O desafio de login é PÚBLICO (user_id nulo), então a compra é pelo registro
+        // (id + tipo + valor); só aqui o dono real é conferido contra a credencial.
         const challengeClaim = await consumeChallengeOnce(admin, {
           id: challengeData!.id,
-          userId: storedCred.user_id,
           type: 'authentication',
           value: challengeData!.challenge,
         }, nowMs);
