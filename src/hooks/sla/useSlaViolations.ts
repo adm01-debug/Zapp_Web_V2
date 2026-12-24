@@ -28,6 +28,8 @@ export interface SlaViolation {
   targetMinutes: number;
   elapsedMinutes: number;
   detectedAt: string;
+  /** Quando o alerta de escalonamento foi disparado (sla_alert_events). Nulo = ainda não avisado. */
+  notifiedAt: string | null;
 }
 
 interface ViolationRow {
@@ -40,10 +42,11 @@ interface ViolationRow {
   target_minutes: number;
   elapsed_minutes: number;
   detected_at: string;
+  notified_at: string | null;
 }
 
 const COLUNAS =
-  'id, contact_id, queue_id, assigned_to, violation_type, escalation_pct, target_minutes, elapsed_minutes, detected_at';
+  'id, contact_id, queue_id, assigned_to, violation_type, escalation_pct, target_minutes, elapsed_minutes, detected_at, notified_at';
 
 const TIPOS: readonly SlaViolationType[] = ['first_response', 'resolution'];
 const FAIXAS: readonly SlaEscalationPct[] = [150, 200, 300];
@@ -135,6 +138,7 @@ export function useSlaViolations(enabled = true) {
           targetMinutes: l.target_minutes,
           elapsedMinutes: l.elapsed_minutes,
           detectedAt: l.detected_at,
+          notifiedAt: l.notified_at,
         }));
     },
     staleTime: 60_000,
