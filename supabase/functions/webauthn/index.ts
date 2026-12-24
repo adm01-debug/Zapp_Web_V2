@@ -177,13 +177,13 @@ function isBanned(account: WebAuthnAccount, nowMs: number): boolean {
  */
 async function consumeChallengeOnce(
   admin: WebAuthnAdminClient,
-  challenge: { id: string; userId: string; type: 'registration' | 'authentication'; value: string },
+  challenge: { id: string; userId?: string; type: 'registration' | 'authentication'; value: string },
   nowMs: number,
 ): Promise<{ consumed: boolean; error: unknown }> {
   const { data, error } = await admin.from('webauthn_challenges')
     .delete()
     .eq('id', challenge.id)
-    .eq('user_id', challenge.userId)
+    .eq('user_id', challenge.userId ?? null)
     .eq('type', challenge.type)
     .eq('challenge', challenge.value)
     .gt('expires_at', new Date(nowMs).toISOString())
@@ -461,7 +461,7 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
 
         const { data: challengeData, error: challengeError } = challengeKey
           ? await admin.from('webauthn_challenges')
-            .select('id, challenge, expires_at').eq('challenge', challengeKey).eq('type', 'authentication')
+            .select('id, user_id, challenge, expires_at').eq('challenge', challengeKey).eq('type', 'authentication')
             .limit(1).maybeSingle()
           : { data: null, error: null };
 
@@ -528,6 +528,14 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
         }
         if (!challengeClaim.consumed) {
           log.warn('WebAuthn authentication rejected', { reason: 'challenge already consumed or expired' });
+          return credentialRefusalResponse(req, lockPayload(null));
+        }
+
+        // E002: o desafio \u00e9 p\u00fablico e vale para QUALQUER credencial que consiga
+        // assin\u00e1-lo. Antes de emitir sess\u00e3o, o v\u00ednculo que importa \u00e9 conferido:
+        // a credencial assinante pertence \u00e0 conta que o desafio autorizou.
+        if (challengeData!.user_id && challengeData!.user_id !== storedCred.user_id) {
+          log.warn('WebAuthn authentication rejected', { reason: 'challenge_owner_mismatch' });
           return credentialRefusalResponse(req, lockPayload(null));
         }
 
