@@ -304,7 +304,7 @@ INSERT INTO public.messages (contact_id, sender, message_type, media_url) VALUES
   -- aditivo por contact_id NAO precisa dela, ele ja libera pela pasta e pelo contact_id de B).
   ('50000000-0000-0000-0000-0000000000c1', 'agent', 'text',
    'https://teste.supabase.co/storage/v1/object/public/whatsapp-media/50000000-0000-0000-0000-0000000000c2/a/segredo-de-b.pdf'),
-  ('50000000-0000-0000-0000-0000000000c2', 'contact', 'audio',
+  ('50000000-0000-0000-0000-0000000000c1', 'agent', 'audio',
    'https://teste.supabase.co/storage/v1/object/public/audio-messages/50000000-0000-0000-0000-0000000000c2/a/audio-de-b.ogg');
 SQL
 

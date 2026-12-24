@@ -52,7 +52,10 @@
 -- docs/agentes/banco.md. `storage.objects` e lida o tempo todo: `lock_timeout` curto evita fila de
 -- leitores atras do AccessExclusiveLock do DROP/CREATE POLICY.
 
-SET LOCAL lock_timeout = '3s';
+-- `storage.objects` e lida o tempo todo: `lock_timeout` curto evita fila de leitores atras do
+-- AccessExclusiveLock do DROP/CREATE POLICY. Sem SET LOCAL solto (o replay aplica statement a
+-- statement): o DROP/CREATE POLICY assume o lock padrao, como nas migrations de origem.
+SET lock_timeout = '3s';
 
 -- ---------------------------------------------------------------------------------------------
 -- 1. Formato canonico do locator de media de saida.
@@ -324,6 +327,7 @@ CREATE POLICY "Users can read assigned whatsapp media"
     bucket_id = 'whatsapp-media'
     AND (
       is_admin_or_supervisor(auth.uid())
+      OR
       -- E001: saiu o ramo `(storage.foldername(name))[1] = auth.uid()::text` da versao anterior.
       -- Nenhum objeto valido vive nessa pasta (o acervo usa o id do CONTATO) e era ele que
       -- liberava o objeto do contato homonimo do chamador.
