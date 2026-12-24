@@ -61,14 +61,9 @@ export function normalizeGoResponse(goPath: string | null, data: unknown): unkno
       };
     });
   }
-  if (goPath === '/instance/all' && Array.isArray(d?.data)) {
-    const instances = d.data.map((instance: Record<string, unknown>) => {
-      const safe = { ...instance };
-      delete safe.token;
-      return safe;
-    });
-    return { ...d, data: instances };
-  }
+  // E005: a limpeza aqui cobria so `token` de primeiro nivel. Toda resposta da
+  // Evolution passa por redactSecrets no retorno do proxy — aqui fica so o
+  // formato da lista.
   return normalizeGoSendResponse(data);
 }
 
