@@ -1,5 +1,6 @@
 // Shared sync action handlers for evolution-sync/index.ts
 import { evoFetch } from './evolution-send.ts';
+import { resolveInstanceToken } from "./evolution-instance-token.ts";
 import type { EvolutionDbClient } from "./evolution-types.ts";
 
 const isGoFlavor = () => (Deno.env.get('EVOLUTION_API_FLAVOR') ?? 'go') !== 'v2';
