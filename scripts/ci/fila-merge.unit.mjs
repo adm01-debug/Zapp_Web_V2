@@ -207,7 +207,7 @@ test('lista saturada é recusada: decidir com página cortada quebraria FIFO e s
   assert.equal(listaSaturada(cheia), true);
   assert.equal(listaSaturada(cheia.slice(0, LIMITE_PRS - 1)), false);
   assert.equal(listaSaturada([]), false);
-  assert.ok(LIMITE_PRS > 100, 'o limite tem de caber a folga real do repo');
+  assert.ok(LIMITE_PRS >= 1000, 'o limite tem de caber a folga real do repo (ja passou de 270 PRs abertas)');
 });
 
 // Retry de borda: a fila morria em 500/502/503 porque só 504 era considerado

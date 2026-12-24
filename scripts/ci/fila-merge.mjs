@@ -168,7 +168,9 @@ export async function resolverDesconhecidos(prs, behindBy) {
 // `gh pr list --limit N` corta ANTES de qualquer filtro de elegibilidade: draft e PR sem
 // auto-merge gastam o mesmo limite. Com a lista cortada, `decidir` pode não ver a PR em
 // voo (autorizando duas atualizações juntas) nem a mais antiga (quebrando o FIFO).
-export const LIMITE_PRS = 300;
+// O `gh pr list` pagina sozinho (100 por vez) ate este teto. Com 300 a fila parava quando o
+// repositorio chegava a esse numero de PRs abertas; o teto so existe para falhar fechado.
+export const LIMITE_PRS = 2000;
 
 export function listaSaturada(prs, limite = LIMITE_PRS) {
   return prs.length >= limite;
