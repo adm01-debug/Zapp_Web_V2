@@ -525,7 +525,7 @@ Deno.test("auditoria falha -> 500 e a sessão NÃO é devolvida (falha fechada)"
 // ??? E002: origem do servidor, sem enumera??o e com limite de conta ?????????
 
 Deno.test("E002: Origin ausente ou fora da lista ? 403 antes de ler o body", async () => {
-  const db = loginDb();
+  const db = fakeDb();
   const admin = fakeAdmin({ policy: allowedPolicy(), db });
   const rl = fakeRateLimit();
 
