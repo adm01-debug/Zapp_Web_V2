@@ -238,6 +238,9 @@ export function shouldUpdateStatus(currentStatus: string | null, newStatus: stri
 // — não "instância sem conexão".
 // ─────────────────────────────────────────────────────────────────────────────
 const CONNECTION_CACHE_TTL_MS = 5 * 60 * 1_000; // 5 minutes
+// Ausência confirmada também expira, mas mais rápido: instance_id é digitado/copiado
+// na conexão e uma instância cadastrada depois passa a valer em no máximo 1 min.
+const CONNECTION_ABSENCE_TTL_MS = 60 * 1_000;
 
 interface CachedConnection {
   data: { id: string } | null;
@@ -284,10 +287,12 @@ export async function getConnectionByInstance(
     throw new Error(`Falha ao resolver conexão da instância ${instance}: ${error.message}`);
   }
 
-  // Ausência confirmada (sem erro) é resultado estável: pode ficar no cache.
+  // Ausência confirmada (sem erro) é resultado estável: pode ficar no cache — por
+  // menos tempo que a presença, para uma instância recém-cadastrada não ficar
+  // descartada pelo webhook (E32) por 5 min.
   connectionCache.set(instance, {
     data: data as { id: string } | null,
-    expiresAt: now + CONNECTION_CACHE_TTL_MS,
+    expiresAt: now + (data ? CONNECTION_CACHE_TTL_MS : CONNECTION_ABSENCE_TTL_MS),
   });
 
   return data as { id: string } | null;
