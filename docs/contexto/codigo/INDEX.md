@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `052956fd56fe0be2d4e20202a465c9cdcfc8af26` (2026-12-24T02:05:29Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ea9d216be9102bfa43965ecc53b601c68f31c019` (2026-12-24T05:22:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15598 |
 | arquivos_codigo | 5713 |
-| linhas_codigo | 1050966 |
+| linhas_codigo | 1051070 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -441,14 +441,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 105790 nós · 181086 arestas · 9131 comunidades · grafo do commit `052956fd`
-- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5697), react (1091), vitest (939), badge.tsx (808), cn (797), TasksModule.tsx (782), DashboardView.tsx (749), validation.ts (745), chat.ts (686), lucide-react (666), ContactHeaderSection.tsx (579), tooltip.tsx (577)
+- 105791 nós · 181087 arestas · 9230 comunidades · grafo do commit `ea9d216b`
+- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5696), cn (1452), lucide-react (1242), react (1199), TalkXSuppression.tsx (1067), vitest (863), validation.ts (677), DashboardView.tsx (576), evolution-api/index.ts (574), ref_node_assert (552), ref_https (518), ref_node_fs (477)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (32)
-- ESTADO.md (23)
+- ESTADO.md (24)
 - docs/DB-INVENTORY.md (19)
 - scripts/automation.config.json (18)
 - docs/talkx/ESTADOS.md (13)
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-24 `ea9d216b` feat(diagnosticos): mostra histórico de reconexões de instância (#4491)
 - 2026-12-24 `052956fd` docs(plans): plano de pendências do Zapp em 300 etapas (#4494)
 - 2026-12-23 `283bb331` feat(admin): mostra métricas do cron de limpeza do cache de preview (#4492)
 - 2026-12-23 `ebf087d8` feat(sla): mostra se o aviso de escalonamento já foi disparado (#3966)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `4855041c` fix(sec05): credencial SIP compartilhada deixa de sair sem rastro (#4465)
 - 2026-12-22 `77b284c8` fix(ia-084): busca na base de conhecimento com termos unidos por OR (#4457)
 - 2026-12-22 `b5539f14` docs(talkx): como o sistema que fecha a venda registra a conversão (D3) (#4353)
-- 2026-12-22 `95449ed4` chore(bitrix): remove as últimas citações operacionais ao Bitrix24 (#4349)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "052956fd56fe0be2d4e20202a465c9cdcfc8af26",
+  "sha": "ea9d216be9102bfa43965ecc53b601c68f31c019",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-24 07:01 UTC",
+  "generated_at": "2026-12-24 10:03 UTC",
   "files_total": 15462,
   "code_files": 8897,
-  "code_lines": 1360097
+  "code_lines": 1360201
  },
  "version": "1.3.2",
- "facts_hash": "a5c8eb52edc7830b",
+ "facts_hash": "a8c3d209a269a392",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93611,7 +93611,7 @@
   {
    "module": "src/components",
    "files": 2526,
-   "lines": 426109,
+   "lines": 426213,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -93656,6 +93656,7 @@
     "queue_skill_requirements",
     "queues",
     "rate_limit_configs",
+    "reconnection_logs",
     "security_alerts",
     "stickers",
     "talkx_campaigns",
@@ -97631,6 +97632,7 @@
    },
    "reconnection_logs": {
     "select": [
+     "src/components/diagnostics/ConnectionHealthPanel.tsx",
      "src/hooks/connections/useReconnectionLogs.ts",
      "supabase/functions/connection-health-check/index.ts"
     ],
@@ -180776,6 +180778,14 @@
    },
    {
     "file": "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx",
+    "name": "shows empty reconnection log message"
+   },
+   {
+    "file": "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx",
+    "name": "renders reconnection attempts with connection label"
+   },
+   {
+    "file": "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx",
     "name": "calls edge function on button click"
    },
    {
@@ -180792,7 +180802,7 @@
    },
    {
     "file": "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx",
-    "name": "refreshes both queries without relying on unpublished health logs"
+    "name": "refreshes all three queries without relying on unpublished health logs"
    },
    {
     "file": "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx",
@@ -367540,7 +367550,7 @@
   },
   "src/components/diagnostics/ConnectionHealthPanel.tsx": {
    "path": "src/components/diagnostics/ConnectionHealthPanel.tsx",
-   "lines": 305,
+   "lines": 386,
    "exports": [
     "function ConnectionHealthPanel"
    ],
@@ -367551,6 +367561,10 @@
     },
     {
      "table": "connection_health_logs",
+     "op": "select"
+    },
+    {
+     "table": "reconnection_logs",
      "op": "select"
     }
    ],
@@ -367571,6 +367585,14 @@
      "instance_id",
      "response_time_ms",
      "status"
+    ],
+    "reconnection_logs": [
+     "attempt",
+     "connection_id",
+     "created_at",
+     "id",
+     "reason",
+     "result"
     ]
    },
    "invokes": [
@@ -367683,18 +367705,20 @@
   },
   "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx": {
    "path": "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx",
-   "lines": 129,
+   "lines": 152,
    "is_test": true,
    "tests": [
     "ConnectionHealthPanel",
     "renders summary cards",
     "shows 0/0 when no connections",
     "shows empty log message",
+    "shows empty reconnection log message",
+    "renders reconnection attempts with connection label",
     "calls edge function on button click",
     "só dispara depois da confirmação: cancelar não invoca a Edge",
     "limita o disparo manual a 1 por minuto (a sonda manda e-mail de alerta)",
     "shows error on failed health check",
-    "refreshes both queries without relying on unpublished health logs",
+    "refreshes all three queries without relying on unpublished health logs",
     "stops queries on unmount"
    ]
   },
@@ -490109,10 +490133,21 @@
   }
  },
  "git": {
-  "sha": "052956fd56fe0be2d4e20202a465c9cdcfc8af26",
+  "sha": "ea9d216be9102bfa43965ecc53b601c68f31c019",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ea9d216b",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(diagnosticos): mostra histórico de reconexões de instância (#4491)",
+    "files": [
+     "ESTADO.md",
+     "src/components/diagnostics/ConnectionHealthPanel.tsx",
+     "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx"
+    ]
+   },
    {
     "sha": "052956fd",
     "date": "2026-12-23",
@@ -490527,15 +490562,6 @@
     "files": [
      "supabase/schema-manifest.json"
     ]
-   },
-   {
-    "sha": "ddf0e2c3",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "perf(sla): check_sla_violations percorre 4.246 linhas para 873 contatos (#4314)",
-    "files": [
-     "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -490545,7 +490571,7 @@
    ],
    [
     "ESTADO.md",
-    4
+    5
    ],
    [
     "supabase/functions/sync-call-records/index.test.ts",
@@ -490574,6 +490600,14 @@
    [
     "docs/pendencias/nega-cios-ganhos-do-bitrix24-a-contact-purchases-x039.md",
     2
+   ],
+   [
+    "src/components/diagnostics/ConnectionHealthPanel.tsx",
+    1
+   ],
+   [
+    "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx",
+    1
    ],
    [
     "docs/plans/PLANO_PENDENCIAS_300_ETAPAS_2026-12-23.md",
@@ -490609,14 +490643,6 @@
    ],
    [
     "docs/plans/pendencias-300/parte-6-E251-E300.md",
-    1
-   ],
-   [
-    "src/components/admin/CronJobsTab.tsx",
-    1
-   ],
-   [
-    "src/components/admin/LinkPreviewCacheMetricsCard.tsx",
     1
    ]
   ]

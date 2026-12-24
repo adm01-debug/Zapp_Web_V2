@@ -4689,13 +4689,14 @@
     "ConnectionHealthPanel"
    ],
    "export_default": null,
-   "linhas": 305,
+   "linhas": 386,
    "dominio": "components/diagnostics",
    "hooks_locais": [
     "useVisiblePolling"
    ],
    "tabelas": [
     "connection_health_logs",
+    "reconnection_logs",
     "whatsapp_connections"
    ],
    "edges": [

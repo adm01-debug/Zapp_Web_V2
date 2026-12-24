@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "052956fd56fe0be2d4e20202a465c9cdcfc8af26",
+  "commit": "ea9d216be9102bfa43965ecc53b601c68f31c019",
   "branch": "main",
-  "data_commit": "2026-12-24T02:05:29Z",
+  "data_commit": "2026-12-24T05:22:48-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ea9d216b",
+    "data": "2026-12-24",
+    "assunto": "feat(diagnosticos): mostra histórico de reconexões de instância (#4491)"
+   },
    {
     "sha": "052956fd",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "4afaa5c9",
     "data": "2026-12-21",
     "assunto": "chore: Vercel só monta a main (preview de branch pulado; docs/graphify pulados na produção) (#4354)"
-   },
-   {
-    "sha": "7287ac6d",
-    "data": "2026-12-21",
-    "assunto": "fix(integracoes): sinal de fechamento nao declara id do Zapp como contato do Singu (#4333)"
    }
   ],
-  "arquivos_mudados_7d": 532,
+  "arquivos_mudados_7d": 527,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15598,
   "arquivos_codigo": 5713,
-  "linhas_codigo": 1050966,
+  "linhas_codigo": 1051070,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2526,
-   "linhas": 426109
+   "linhas": 426213
   },
   "src/config": {
    "arquivos": 3,

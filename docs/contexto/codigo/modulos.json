@@ -2371,7 +2371,7 @@
    "modulo": "components/diagnostics",
    "arquivos": 3,
    "testes": 3,
-   "linhas": 800,
+   "linhas": 881,
    "itens_menu": [
     "Diagnóstico"
    ],
@@ -2416,6 +2416,7 @@
     ],
     "tabelas": [
      "connection_health_logs",
+     "reconnection_logs",
      "whatsapp_connections"
     ],
     "rpcs": []

@@ -7023,11 +7023,11 @@
   {
    "arquivo": "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 129,
+   "linhas": 152,
    "testa": [
     "src/components/diagnostics/ConnectionHealthPanel.tsx"
    ],
-   "casos": 9
+   "casos": 11
   },
   {
    "arquivo": "src/components/diagnostics/__tests__/DiagnosticsView.health.test.tsx",
