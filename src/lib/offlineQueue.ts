@@ -44,6 +44,8 @@ export interface OfflineQueuedMessage {
 export type OfflineQueueInput = Omit<OfflineQueuedMessage, 'enqueuedAt' | 'attempts'>;
 
 export interface OfflineQueueDriver {
+  /** E009: `true` quando o driver sobrevive ao reload da aba (IndexedDB). */
+  readonly durable?: boolean;
   readAll(): Promise<OfflineQueuedMessage[]>;
   put(message: OfflineQueuedMessage): Promise<void>;
   remove(clientMessageId: string): Promise<void>;
@@ -62,6 +64,8 @@ export interface OfflineQueueDrainResult {
    * `remaining` já conhecido que alimenta o aviso de pendentes.
    */
   outraAba?: boolean;
+  /** E009: itens marcados como `falhou` nesta drenagem (ficam na fila, para o usu?rio). */
+  failed?: number;
 }
 
 export interface OfflineQueueDrainOptions {
@@ -73,6 +77,13 @@ export interface OfflineQueueDrainOptions {
    * o texto de um atendente de sair pela sessão de outro na mesma máquina.
    */
   shouldDeliver?: (message: OfflineQueuedMessage) => boolean;
+  /**
+   * E009: quantas tentativas um item com erro transit?rio suporta antes de virar
+   * `falhou` (padr?o `OFFLINE_QUEUE_MAX_ATTEMPTS`). Erro permanente desiste na hora.
+   */
+  maxAttempts?: number;
+  /** E009: classifica o erro da entrega; padr?o `isPermanentOfflineQueueError`. */
+  isPermanentError?: (error: unknown) => boolean;
 }
 
 /** Handler de erro da fila: recebe a mensagem quando a falha foi da entrega dela. */
@@ -82,6 +93,8 @@ export interface OfflineQueue {
   enqueue(input: OfflineQueueInput): Promise<OfflineQueuedMessage>;
   list(): Promise<OfflineQueuedMessage[]>;
   remove(clientMessageId: string): Promise<void>;
+  /** E009: volta um item `falhou` para a drenagem autom?tica, zerando as tentativas. */
+  retry(clientMessageId: string): Promise<void>;
   clear(): Promise<void>;
   /** Tamanho da fila como visto pela última operação — alimenta o aviso "N pendentes". */
   getSnapshot(): number;
@@ -103,6 +116,7 @@ export interface OfflineQueueOptions {
 export function createMemoryOfflineQueueDriver(): OfflineQueueDriver {
   const store = new Map<string, OfflineQueuedMessage>();
   return {
+    durable: false,
     async readAll() {
       return Array.from(store.values());
     },
@@ -183,6 +197,7 @@ export function createIndexedDbOfflineQueueDriver(
   }
 
   return {
+    durable: true,
     readAll: () => run('readonly', (store) => store.getAll() as IDBRequest<OfflineQueuedMessage[]>),
     put: (message) => run('readwrite', (store) => store.put(message) as IDBRequest<IDBValidKey>).then(() => undefined),
     remove: (clientMessageId) =>
@@ -236,6 +251,9 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
     drainOptions: OfflineQueueDrainOptions = {},
   ): Promise<OfflineQueueDrainResult> {
       let sent = 0;
+      let failed = 0;
+      const maxAttempts = drainOptions.maxAttempts ?? OFFLINE_QUEUE_MAX_ATTEMPTS;
+      const isPermanent = drainOptions.isPermanentError ?? isPermanentOfflineQueueError;
       const startGeneration = generation;
       // Itens que `shouldDeliver` rejeita (outro usuário) não contam para o usuário atual.
       const mine = (all: OfflineQueuedMessage[]): number =>
@@ -251,6 +269,9 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
       for (const message of pending) {
         if (drainOptions.shouldDeliver && !drainOptions.shouldDeliver(message)) continue;
         if (generation !== startGeneration) break;
+        // E009: item que já desistiu não para a fila nem consome tentativa: ele só
+        // volta a andar quando o usuário manda "Reenviar" (`retry`).
+        if (message.failed) continue;
         try {
           await driver.put({ ...message, attempts: message.attempts + 1 });
           if (generation !== startGeneration) {
@@ -260,9 +281,27 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
           }
           await deliver(message);
         } catch (error) {
-          // Para na primeira falha: a ordem de composição vale mais que a vazão.
+          // E009: falha transitória adia; falha permanente (ou tentativas esgotadas)
+          // desiste. Nos dois casos o item que falhou não trava mais os seguintes.
+          const tentativas = message.attempts + 1;
           drainOptions.onError?.(error, message);
-          break;
+          if (isPermanent(error) || tentativas >= maxAttempts) {
+            try {
+              await driver.put({
+                ...message,
+                attempts: tentativas,
+                failed: true,
+                failureReason: error instanceof Error ? error.message : String(error),
+              });
+              failed += 1;
+            } catch (erroAoMarcar) {
+              // Sem conseguir marcar, a fila inteira fica intacta: a próxima
+              // drenagem tenta de novo em vez de perder o item.
+              drainOptions.onError?.(erroAoMarcar, message);
+              break;
+            }
+          }
+          continue;
         }
         // A entrega já aconteceu: conta como enviada mesmo se a baixa local falhar.
         sent += 1;
@@ -285,7 +324,7 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
       } catch (error) {
         drainOptions.onError?.(error);
       }
-      return { sent, remaining };
+      return { sent, remaining, failed };
   }
 
   /**
