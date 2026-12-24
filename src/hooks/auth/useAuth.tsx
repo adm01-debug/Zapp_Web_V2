@@ -15,6 +15,11 @@ interface AuthContextType {
   user: User | null;
   session: Session | null;
   profile: Profile | null;
+  /**
+   * E003: sess?o Auth de conta DESATIVADA n?o vale como autentica??o. Publica
+   * `false` enquanto o perfil n?o confirma `is_active` e `true` s? com perfil ativo.
+   */
+  isAuthenticated: boolean;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<SignInResult>;
   signUp: (email: string, password: string, name: string) => Promise<{ error: Error | null }>;
@@ -71,6 +76,9 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
    */
   const identidadeRef = useRef<string | null>(null);
   const geracaoPerfilRef = useRef(0);
+  // E003: "autenticado" s? com perfil ATIVO. come?a falso e s? liga por perfil
+  // lido com is_active === true; perfil inativo derruba a sess?o.
+  const [perfilAtivo, setPerfilAtivo] = useState(false);
   /** IA-020: último conjunto de papéis visto (ordenado) da identidade vigente. */
   const assinaturaPapeisRef = useRef<{ userId: string; assinatura: string } | null>(null);
   const queryClient = useQueryClient();
@@ -87,6 +95,8 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
     // Identidade diferente: o perfil anterior nao pode continuar na tela e so a
     // resposta da nova geracao pode repor um perfil.
     setProfile(null);
+    // E003: sem identidade (ou troca de identidade) a autorizacao volta a fechar.
+    setPerfilAtivo(false);
   }, []);
 
   /**
@@ -106,6 +116,20 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
          geracaoPerfilRef.current === geracao && identidadeRef.current === userId;
        if (!respostaVigente) return;
        if (data) setProfile(data);
+       // E003: o perfil e a fonte da verdade de "conta ativa". Perfil inativo
+       // derruba a sess?o; perfil ausente (ex.: erro de rede) tambem n?o
+       // autoriza ? o app fica pedindo nova leitura.
+       if (data && data.is_active !== false) {
+         setPerfilAtivo(true);
+       } else {
+         setPerfilAtivo(false);
+         if (data) {
+           log.warn('[AUTH] perfil desativado; encerrando a sess?o');
+           void AuthService.signOut().catch((err) => {
+             log.error('[AUTH] signOut da conta desativada falhou', err);
+           });
+         }
+       }
      } catch (err) {
        log.error('[AuthProvider] Failed to fetch profile:', err);
      } finally {
@@ -285,6 +309,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
        // atrasada nao reponha a identidade que acabou de sair.
        definirIdentidade(null);
        setProfile(null);
+       setPerfilAtivo(false);
        setSession(null);
        setUser(null);
        // Quando o sign-out do Supabase falha ele nao emite SIGNED_OUT, entao a
@@ -298,7 +323,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
    };
 
   return (
-    <AuthContext.Provider value={{ user, session, profile, loading, signIn, signUp, signOut, refreshProfile }}>
+    <AuthContext.Provider value={{ user, session, profile, isAuthenticated: !!user && perfilAtivo, loading, signIn, signUp, signOut, refreshProfile }}>
       {children}
     </AuthContext.Provider>
   );
