@@ -12,7 +12,7 @@
     "verify_jwt_true": 80,
     "verify_jwt_false": 21
   },
-  "orphan_allowlist": ["bitrix-api", "sicoob-bridge", "sicoob-bridge-reply", "sync-call-records"],
+  "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
   "source_files": [
     {
       "path": "supabase/functions/_shared/ai-attachment-guard.ts",
@@ -3365,5 +3365,5 @@
       ]
     }
   ],
-  "manifest_sha256": "7a408c1400d55faa503f4f9cc13716afdc55d53186136812775355d4b3f9b1bf"
+  "manifest_sha256": "6512ccfb6278fb1f6357baba23503e88dbf30285dc558c77c9aaa5497a9b7cd8"
 }
