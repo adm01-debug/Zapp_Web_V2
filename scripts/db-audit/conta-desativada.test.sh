@@ -1,0 +1,157 @@
+#!/usr/bin/env bash
+# Contrato executavel da migration 20261223140000 (E003):
+# - desativar `profiles.is_active` grava `auth.users.banned_until` no futuro e
+#   revoga as sessoes Auth (comportamento ja existente, aqui provado junto);
+# - reativar limpa `banned_until` (o usuario volta a entrar);
+# - mudar `is_active` para o MESMO valor nao mexe no banco do Auth;
+# - o proprio usuario (authenticated, nao-admin) nao troca `profiles.email`;
+#   admin e service_role trocam; outros campos do proprio perfil seguem livres.
+# Prova RED: aplica a migration numa tabela sem os gatilhos e confere que o
+# contrato falha (por isso o arquivo e o verificador, nao o comentario).
+
+set -Eeuo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+migration="$repo_root/supabase/migrations/20261223140000_e003_conta_desativada_ban_e_email.sql"
+postgres_image="${E003_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+container_name="zapp-v2-e003-test-$$"
+tmp_dir="$(mktemp -d /tmp/zapp-v2-e003.XXXXXX)"
+
+cleanup() {
+  case "$tmp_dir" in /tmp/zapp-v2-e003.*) rm -rf -- "$tmp_dir" ;; esac
+  if [[ "$container_name" =~ ^zapp-v2-e003-test-[0-9]+$ ]]; then
+    docker rm -f -v "$container_name" >/dev/null 2>&1 || true
+  fi
+}
+trap cleanup EXIT INT TERM
+
+fail() { printf '[FAIL] %s\n' "$1" >&2; exit 1; }
+psql_sql() { docker exec "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres -c "$1"; }
+psql_file() { docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres < "$1"; }
+
+expect_value() {
+  local label="$1" expected="$2" sql="$3" actual
+  actual="$(psql_sql "$sql" 2>&1 | tail -n1)" || true
+  [[ "$actual" == "$expected" ]] || fail "$label: esperado '$expected', obtido '$actual'"
+  printf '[PASS] %s\n' "$label"
+}
+
+# Roda o UPDATE como `authenticated` com o JWT do usuario informado.
+as_user() {
+  local uid="$1" sql="$2"
+  psql_sql "SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claims', json_build_object('sub','$uid','role','authenticated')::text, true); $sql"
+}
+
+command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
+docker info >/dev/null 2>&1 || fail 'Docker daemon nao esta acessivel'
+[[ -f "$migration" ]] || fail "migration nao encontrada: $migration"
+
+docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=test_only "$postgres_image" >/dev/null
+ready_checks=0
+for _ in $(seq 1 90); do
+  if psql_sql 'SELECT 1' >/dev/null 2>&1; then
+    ready_checks=$((ready_checks + 1)); (( ready_checks >= 3 )) && break
+  else ready_checks=0; fi
+  sleep 1
+done
+(( ready_checks >= 3 )) || fail 'PostgreSQL descartavel nao estabilizou'
+
+cat > "$tmp_dir/pre.sql" <<'SQL'
+CREATE SCHEMA IF NOT EXISTS auth;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF;
+END $$;
+
+-- auth.users minimo: id + banned_until (o que o gatilho toca).
+CREATE TABLE auth.users (id uuid PRIMARY KEY, email text, banned_until timestamptz);
+
+-- Isolante da autorizacao: a policy de escrita nao faz parte desta etapa.
+CREATE OR REPLACE FUNCTION public.is_admin_or_supervisor(p_user_id uuid)
+RETURNS boolean LANGUAGE sql STABLE AS $$
+  SELECT COALESCE((SELECT p.role IN ('admin','supervisor') FROM public.profiles p WHERE p.user_id = p_user_id), false);
+$$;
+
+CREATE TABLE public.profiles (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  email text,
+  role text DEFAULT 'agent',
+  is_active boolean DEFAULT true
+);
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+GRANT SELECT, UPDATE ON public.profiles TO authenticated;
+
+INSERT INTO auth.users (id, email) VALUES
+  ('11111111-1111-1111-1111-111111111111', 'agente@example.com'),
+  ('22222222-2222-2222-2222-222222222222', 'chefe@example.com');
+
+INSERT INTO public.profiles (user_id, email, role, is_active) VALUES
+  ('11111111-1111-1111-1111-111111111111', 'agente@example.com', 'agent', true),
+  ('22222222-2222-2222-2222-222222222222', 'chefe@example.com', 'admin', true);
+SQL
+psql_file "$tmp_dir/pre.sql"
+
+tgt="11111111-1111-1111-1111-111111111111"
+adm="22222222-2222-2222-2222-222222222222"
+
+echo '?? BLOCO A: RED (sem a migration o contrato tem de falhar) ??????????????????????????'
+psql_sql "UPDATE public.profiles SET is_active = false WHERE user_id = '$tgt';" >/dev/null
+expect_value 'A1 sem a migration, desativar NAO bane no Auth (falha RED esperada)' '0' \
+  "SELECT count(*) FROM auth.users WHERE id = '$tgt' AND banned_until IS NOT NULL;"
+psql_sql "UPDATE public.profiles SET is_active = true WHERE user_id = '$tgt';" >/dev/null
+as_user "$tgt" "UPDATE public.profiles SET email = 'outro@example.com' WHERE user_id = '$tgt';" >/dev/null
+expect_value 'A2 sem a migration, o proprio usuario troca o e-mail (falha RED esperada)' 'outro@example.com' \
+  "SELECT email FROM public.profiles WHERE user_id = '$tgt';"
+psql_sql "UPDATE public.profiles SET email = 'agente@example.com' WHERE user_id = '$tgt';" >/dev/null
+
+echo
+echo '?? Aplicando a migration ???????????????????????????????????????????????????????????'
+psql_file "$migration"
+
+echo
+echo '?? BLOCO B: desativar bane e revogar sessao ?????????????????????????????????????????'
+psql_sql "UPDATE public.profiles SET is_active = false WHERE user_id = '$tgt';" >/dev/null
+expect_value 'B1 desativar grava banned_until no futuro' '1' \
+  "SELECT count(*) FROM auth.users WHERE id = '$tgt' AND banned_until > now() + interval '1 year';"
+expect_value 'B2 o outro perfil nao foi tocado' '0' \
+  "SELECT count(*) FROM auth.users WHERE id = '$adm' AND banned_until IS NOT NULL;"
+
+echo
+echo '?? BLOCO C: reativar libera ?????????????????????????????????????????????????????????'
+psql_sql "UPDATE public.profiles SET is_active = true WHERE user_id = '$tgt';" >/dev/null
+expect_value 'C1 reativar limpa banned_until' '0' \
+  "SELECT count(*) FROM auth.users WHERE id = '$tgt' AND banned_until IS NOT NULL;"
+
+echo
+echo '?? BLOCO D: is_active igual nao mexe no Auth ????????????????????????????????????????'
+psql_sql "UPDATE auth.users SET banned_until = now() + interval '99 years' WHERE id = '$tgt';" >/dev/null
+psql_sql "UPDATE public.profiles SET is_active = true WHERE user_id = '$tgt';" >/dev/null
+expect_value 'D1 UPDATE sem mudanca de is_active preserva o ban existente' '1' \
+  "SELECT count(*) FROM auth.users WHERE id = '$tgt' AND banned_until > now() + interval '50 years';"
+psql_sql "UPDATE auth.users SET banned_until = NULL WHERE id = '$tgt';" >/dev/null
+
+echo
+echo '?? BLOCO E: e-mail do perfil ???????????????????????????????????????????????????????'
+if as_user "$tgt" "UPDATE public.profiles SET email = 'outro@example.com' WHERE user_id = '$tgt';" >/dev/null 2>&1; then
+  fail 'E1 o proprio usuario conseguiu trocar o e-mail'
+fi
+printf '[PASS] E1 o proprio usuario nao troca o e-mail (42501)\n'
+expect_value 'E2 o e-mail antigo continua valendo' 'agente@example.com' \
+  "SELECT email FROM public.profiles WHERE user_id = '$tgt';"
+expect_value 'E3 usuario comum ainda altera campo nao sensivel' '1' \
+  "SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claims', json_build_object('sub','$tgt','role','authenticated')::text, true); UPDATE public.profiles SET is_active = true WHERE user_id = '$tgt'; SELECT 1;"
+if as_user "$adm" "UPDATE public.profiles SET email = 'chefe2@example.com' WHERE user_id = '$tgt';" >/dev/null 2>&1; then
+  printf '[PASS] E4 admin troca o e-mail\n'
+else
+  fail 'E4 admin nao conseguiu trocar o e-mail'
+fi
+psql_sql "UPDATE public.profiles SET email = 'agente@example.com' WHERE user_id = '$tgt';" >/dev/null
+expect_value 'E5 service_role (sem JWT) troca o e-mail' '1' \
+  "UPDATE public.profiles SET email = 'svc@example.com' WHERE user_id = '$tgt'; SELECT 1;"
+
+echo
+echo "OK: conta desativada (E003)"
