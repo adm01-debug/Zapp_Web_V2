@@ -193,6 +193,27 @@ async function decideOptOut(
   return await resolveOptOutKeyword(supabase, params.interactiveResponseId ?? String(params.content));
 }
 
+/** E007: existe efeito do inbound ainda pendente para este evento? */
+async function hasPendingInboundEffect(
+  supabase: EvolutionDbClient,
+  connectionId: string,
+  externalId: string,
+): Promise<boolean> {
+  try {
+    const { data, error } = await supabase
+      .from("inbound_message_effects")
+      .select("id")
+      .eq("whatsapp_connection_id", connectionId)
+      .eq("external_id", externalId)
+      .is("applied_at", null)
+      .limit(1);
+    if (error) return false;
+    return Array.isArray(data) && data.length > 0;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * E007: fecha a outbox do inbound (optout_resolve). Roda na reentrega do provedor e
  * no replay da dead-letter. NUNCA lanca: a mensagem ja esta gravada e a pendencia
@@ -1500,10 +1521,14 @@ export async function handleIncomingMessage(
   // A drenagem le a fonte autoritativa agora: "casou" suprime e NAO atribui, "nao
   // casou" libera as duas atribuicoes UMA vez (aqui dentro) e a falha fica em
   // last_error para a reentrega. Nunca lanca: a mensagem ja esta gravada.
-  const optOutIndeterminate = optOutDecision.status === 'indeterminate';
-  const drained = optOutIndeterminate ? await drainInboundEffects(supabase, connection.id, key.id) : null;
+  // Efeito ja pendente no banco (ex.: decisao indeterminada que a edge nao conseguiu
+  // classificar antes) tambem e drenado: uma consulta barata, so para nao deixar a
+  // pendencia orfa quando o provedor reentrega a mensagem.
+  const hasOutboxRow = await hasPendingInboundEffect(supabase, connection.id, key.id);
+  const drained = optOutDecision.status === 'indeterminate' || hasOutboxRow
+    ? await drainInboundEffects(supabase, connection.id, key.id)
+    : null;
   const drainedOptoutStatus = typeof drained?.optout_status === 'string' ? drained.optout_status : null;
-  const drainedAttributed = drained?.talkx_reply !== null && drained?.talkx_reply !== undefined;
   const skipReplyAttribution = optOutDecision.status === 'matched' || drainedOptoutStatus !== null;
 
   // E88/X028: atribuir resposta TalkX, exceto opt-out. O handler AGUARDA a RPC
@@ -1535,7 +1560,7 @@ export async function handleIncomingMessage(
     // app (pipeline oficial). Não dispara para mensagem de opt-out — o contato
     // acabou de pedir para sair — nem quando há atendente atribuído (checado
     // dentro do próprio helper).
-    if (!optOutKeyword) {
+    if (!optOutKeyword && !skipReplyAttribution) {
       await sendAwayMessageIfNeeded(
         supabase,
         connection.id,
@@ -1550,7 +1575,7 @@ export async function handleIncomingMessage(
     // conteúdo (o contrato da edge exige `message` não-vazio) e fora do opt-out
     // (o contato acabou de pedir para sair). NUNCA lança: falha aqui não pode
     // derrubar o processamento da mensagem recebida.
-    if (!optOutKeyword && messageType === 'text' && typeof content === 'string' && content.trim()) {
+    if (!optOutKeyword && !skipReplyAttribution && messageType === 'text' && typeof content === 'string' && content.trim()) {
       await triggerChatbotL1IfNeeded(supabase, {
         connectionId: connection.id,
         contactId: tx.contact_id,
