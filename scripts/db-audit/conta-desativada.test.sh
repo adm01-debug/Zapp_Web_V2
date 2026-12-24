@@ -86,7 +86,7 @@ CREATE TABLE public.profiles (
   is_active boolean DEFAULT true
 );
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
-GRANT SELECT, UPDATE ON public.profiles TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.profiles TO authenticated;
 
 INSERT INTO auth.users (id, email) VALUES
   ('11111111-1111-1111-1111-111111111111', 'agente@example.com'),
