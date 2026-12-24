@@ -26,7 +26,7 @@ const QUEUE_STATUS_LABEL: Record<string, string> = {
   pending: 'aguardando envio',
 };
 
-export function OfflineQueueIndicator({ className }: OfflineIndicatorProps) {
+export function OfflineQueueIndicator({ className }: OfflineQueueIndicatorProps) {
   const { session } = useAuth();
   const userId = session?.user?.id ?? null;
   const [itens, setItens] = useState<OfflineQueuedMessage[]>([]);
