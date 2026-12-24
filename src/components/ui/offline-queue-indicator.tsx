@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { AlertCircle, Inbox, RefreshCw, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/auth/useAuth';
@@ -9,6 +10,10 @@ import {
   subscribeOfflineQueue,
 } from '@/services/outbound-message.service';
 import type { OfflineQueuedMessage } from '@/lib/offlineQueue';
+
+interface OfflineQueueIndicatorProps {
+  className?: string;
+}
 
 /**
  * E009: fila de envio pendente do usu?rio. Antes a fila era invis?vel: a mensagem
@@ -130,90 +135,5 @@ export function OfflineQueueIndicator({ className }: OfflineIndicatorProps) {
         )}
       </div>
     </div>
-  );
-}
-
-// Hook for offline detection
-export function useOfflineStatus() {
-  const [isOnline, setIsOnline] = useState(navigator.onLine);
-  const [wasOffline, setWasOffline] = useState(false);
-  // O aviso "Conexão restaurada" se esconde sozinho depois de 3 s. O id vai para uma ref
-  // limpa no unmount: sem isso o temporizador do handler sobrevivia ao componente e
-  // chamava `setWasOffline` nele já desmontado.
-  const wasOfflineTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // ?ltimo `onLine` visto: o handler `online` precisa saber se ANTES estava offline.
-  const isOnlineRef = useRef(navigator.onLine);
-
-  useEffect(
-    () => () => {
-      if (wasOfflineTimerRef.current) {
-        clearTimeout(wasOfflineTimerRef.current);
-        wasOfflineTimerRef.current = null;
-      }
-    },
-    []
-  );
-
-  useEffect(() => {
-    const handleOnline = () => {
-      // `isOnlineRef`, n?o o estado: com o estado na depend?ncia o efeito remontava
-      // no pr?prio `setIsOnline` e o listener `online` aparecia duas vezes no mesmo
-      // tick (dois prazos de 3 s).
-      if (!isOnlineRef.current) {
-        setWasOffline(true);
-        // Um prazo novo SUBSTITUI o anterior: limpar e trocar o id na mesma ref
-        // garante que s? o ?ltimo aviso tenha prazo vivo para o unmount limpar.
-        if (wasOfflineTimerRef.current) {
-          clearTimeout(wasOfflineTimerRef.current);
-          wasOfflineTimerRef.current = null;
-        }
-        const prazo = setTimeout(() => {
-          if (wasOfflineTimerRef.current === prazo) wasOfflineTimerRef.current = null;
-          setWasOffline(false);
-        }, 3000);
-        wasOfflineTimerRef.current = prazo;
-        isOnlineRef.current = true;
-        setIsOnline(true);
-        return;
-      }
-      isOnlineRef.current = true;
-      setIsOnline(true);
-    };
-
-    const handleOffline = () => {
-      isOnlineRef.current = false;
-      setIsOnline(false);
-    };
-
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
-
-    return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
-    };
-  }, []);
-
-  return { isOnline, wasOffline };
-}
-
-// Toast notification for connection changes
-export function ConnectionToast() {
-  const { isOnline, wasOffline } = useOfflineStatus();
-
-  return (
-    <AnimatePresence>
-      {wasOffline && isOnline && (
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 50 }}
-          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2 bg-success text-success-foreground rounded-full shadow-lg"
-        >
-          <Wifi className="w-4 h-4" />
-          <span className="text-sm font-medium">Conexão restaurada</span>
-        </motion.div>
-      )}
-    </AnimatePresence>
   );
 }
