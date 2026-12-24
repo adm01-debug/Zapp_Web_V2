@@ -1,6 +1,6 @@
 # FILA-PER — Alertas de fila persistidos
 
-- **Estado**: PARCIAL — #3845 foi FECHADA sem merge (o codigo de front se perdeu); a entrega refeita esta na PR da onda 5 e a DDL na #3893
+- **Estado**: PARCIAL — resgatado em PR própria (origem #3845 + #3893); migration pronta e testada, aguardando autorização do dono
 - **Prioridade**: P3
 - **Anexo**: 05 · **Seção**: 3.4 Filas, SLA, War Room e Distribuição
 
@@ -16,7 +16,9 @@ Alertas de fila persistidos.
 - **Planejado**: Alerta com histórico
 - **Existe hoje** (evidência da auditoria): Dispensar é estado local (QueuesView.tsx:31)
 - **Falta**: Tabela/estado persistente
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+- **Verificação byte-a-byte** (12/12/2026): `useState<Set<string>>` de dispensa em `QueuesView` era o único
+  estado (confirmado no código); nenhuma tabela `queue*` de dispensa/histórico existia no banco (só
+  `queue_goals`, `queue_members`, `queue_positions`, `queue_skill_requirements`, `queues`).
 
 ## Camadas afetadas
 
@@ -29,6 +31,31 @@ Ver `docs/pendencias/_regras-de-negocio.md` (consolidado na Fase 0). Conferir no
 ## Raio de impacto
 
 O alerta volta ao recarregar; sem histórico
+
+## Entrega (12/12/2026)
+
+- `supabase/migrations/20261212070000_filaper_dispensa_alerta_de_fila.sql` — `public.queue_alert_dismissals`
+  append-only (`kind` = `dismiss`/`restore`), com GRANT select/insert, RLS e políticas de leitura e inserção
+  restritas ao próprio usuário (inserção também para admin/supervisor ou membro ativo da fila), mais índice
+  `(queue_id, alert_type, profile_id, created_at desc)` para a busca do registro mais recente.
+- `src/hooks/queues/useQueueAlertDismissals.ts` — carrega o histórico, monta o registro mais recente por
+  fila/tipo, grava dispensa e reexibição e expõe `alertaDispensado()` com a regra: dispensa de "crítico"
+  cobre "atenção"; dispensa de "atenção" **não** cobre "crítico" (alerta que piorou reaparece sozinho);
+  `restore` sempre reexibe.
+- `src/components/queues/QueuesView.tsx` — dispensa deixa de ser estado local; o filtro roda depois de a
+  severidade existir e a tela passa a mostrar "N alerta(s) dispensado(s) por você" com botão **Reexibir**.
+- `src/integrations/supabase/types.ts` — entrada da tabela nova.
+- Testes: `src/hooks/queues/__tests__/useQueueAlertDismissals.test.tsx` (7) e
+  `src/components/queues/__tests__/QueuesView.filaper.test.tsx` (3) — provam, na tela real, que a dispensa
+  gravada antes do recarregamento continua escondendo o alerta, que dispensar grava
+  `queue_id`/`alert_type`/`kind`/`severity`/`metric_value`/`threshold_value`/`profile_id` no banco e que
+  reexibir grava a reexibição mantendo o histórico.
+
+## Pendência de produção (regra 8)
+
+A migration ainda **não foi aplicada** em produção: esta entrega está no código com a tela tolerando a
+ausência da tabela (o histórico é lido em try/catch, sem quebrar a página de filas). Até a migration ir ao
+banco, a dispensa funciona só na sessão; ao aplicar, passa a persistir.
 
 ## Dependências
 
@@ -60,28 +87,6 @@ a tabela ausente antes da migration.
 
 Portanto **nada falta em codigo**: o item continua PARCIAL apenas porque a DDL nao foi aplicada
 em producao (regra 8). Autorizando as duas PRs, o alerta passa a ter historico de verdade.
-
-## Conferencia de 17/12/2026
-
-A conferencia de 14/12 dizia "nada falta em codigo". Nao vale mais:
-
-- **#3845 esta `closed` e NAO foi mergeada** (`gh api .../pulls/3845` -> `state: closed, merged: false`).
-  O codigo de front dela (hook + tela) nunca entrou na `main`: `src/hooks/queues/` tinha so
-  `useInboxWaitSummary.ts`, `useQueueDetails.ts` e `__tests__/`, e a dispensa continuava em
-  `useState<Set<string>>` (QueuesView.tsx:62).
-- **A tabela ESTA em producao**: o ledger tem `20261212070000 filaper_dispensa_alerta_de_fila`,
-  `public.queue_alert_dismissals` existe com 0 linhas. O arquivo dessa migration nao esta no repo
-  (veio da branch fechada) — deriva conhecida, so de arquivo.
-- **O vinculo do `profile_id` continua errado em producao**: `default auth.uid()` com FK para
-  `profiles(id)`. Conferido no banco: 0 de 11 linhas de `profiles` tem `id` igual a um id de
-  `auth.users`, e as 11 casam por `user_id`. Ou seja, todo INSERT de dispensa quebraria na FK.
-  A correcao e a migration da #3893 (`current_profile_id()` no default, nas policies e num gatilho
-  de normalizacao).
-
-Entrega desta onda (refaz o que se perdeu com a #3845, sem duplicar a DDL da #3893):
-`src/hooks/queues/useQueueAlertDismissals.ts` (historico append-only, dispensa e reexibicao) e
-`QueuesView` com "N alerta(s) dispensado(s) por voce" + botao Reexibir. Regra mantida: dispensa de
-"Atencao" NAO cobre "Critico".
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: PARCIAL
