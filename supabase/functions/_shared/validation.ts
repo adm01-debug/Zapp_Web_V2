@@ -27,7 +27,7 @@ import {
   scheduleRateLimitDenial,
   type RateLimitLogWriter,
 } from './rate-limit-log.ts';
-import { isAllowedOrigin, FALLBACK_ORIGIN } from './cors-origins.ts';
+import { isAllowedOrigin, FALLBACK_ORIGIN, LOCALHOST_PATTERNS } from './cors-origins.ts';
 
 // ─── Structured Logger ─────────────────────────────────────────
 
@@ -410,6 +410,24 @@ export function getClientIP(req: Request): string {
     if (rightmost) return rightmost;
   }
   return req.headers.get('x-real-ip') || 'unknown';
+}
+
+/**
+ * E002: origem do pr?prio servidor para o WebAuthn (quem o navegador diz ser o
+ * RP). Diferente do CORS ? que s? ESCOLHE o cabe?alho de resposta ?, aqui a
+ * origem vira valor ESPERADO da asser??o assinada: tem de ser exatamente uma
+ * origem da lista do servidor. Cabe?alho ausente, `null` opaco ou fora da lista
+ * ? null (recusa), nunca um fallback. localhost/127.0.0.1 s? quando o ambiente
+ * n?o ? produ??o, e o mesmo predicado governa o `rpId` (hostname derivado).
+ */
+export function resolveAllowedOrigin(req: Request): string | null {
+  const origin = req.headers.get('origin');
+  if (!origin) return null;
+  const isProduction = (Deno.env.get('ENVIRONMENT') ?? Deno.env.get('DENO_ENV') ?? '').toLowerCase() === 'production';
+  const allowLocalhost = !isProduction;
+  if (isAllowedOrigin(origin, allowLocalhost)) return origin;
+  if (allowLocalhost && LOCALHOST_PATTERNS.some((pattern) => pattern.test(origin))) return origin;
+  return null;
 }
 
 /** Get required env var or throw */

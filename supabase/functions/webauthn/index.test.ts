@@ -22,18 +22,37 @@
 
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { handleWebAuthn, type WebAuthnAccount } from "./index.ts";
+import { EXACT_ALLOWED_ORIGINS } from "../_shared/cors-origins.ts";
 
-const URL = "https://example.supabase.co/functions/v1/webauthn";
+const FN_URL = "https://example.supabase.co/functions/v1/webauthn";
 const IP = "9.9.9.9";
 const FUTURE = new Date(Date.now() + 60_000).toISOString();
 const PAST = new Date(Date.now() - 60_000).toISOString();
+/** Desafio p?blico do login: a chave é `authentication:<challenge>`. */
+const CHAL = "chal-1";
+const CHAL_KEY = `authentication:${CHAL}`;
 
 const STORED_CRED = { id: "row-1", user_id: "u1", credential_id: "cred-1", public_key: "pk-cose", counter: 3 };
 
+/** Origem de produ??o da allowlist (E002): o `rpId` sai do hostname dela. */
+const ORIGIN = [...EXACT_ALLOWED_ORIGINS][0];
+const RP_ID = globalThis.URL.parse(ORIGIN)?.hostname ?? "";
+
+const ORIGINS = { "origin": ORIGIN };
+
+/** `clientDataJSON` como o autenticador assina (base64url do JSON). */
+function clientDataJSON(challenge: string, origin = ORIGIN, type = "webauthn.get"): string {
+  const json = JSON.stringify({ type, challenge, origin, crossOrigin: false });
+  return btoa(json).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
+}
+
+/** `origin: ""` no `headers` REMOVE a origem (pedido de p?gina sem allowlist). */
 function post(body: unknown, headers: Record<string, string> = {}): Request {
-  return new Request(URL, {
+  const all: Record<string, string> = { ...ORIGINS, ...headers, "content-type": "application/json" };
+  if (all.origin === "") delete all.origin;
+  return new Request(FN_URL, {
     method: "POST",
-    headers: { ...headers, "content-type": "application/json" },
+    headers: all,
     body: typeof body === "string" ? body : JSON.stringify(body),
   });
 }
@@ -44,7 +63,7 @@ function authBody(over: Record<string, unknown> = {}) {
     credential: {
       id: "cred-1",
       type: "public-key",
-      response: { clientDataJSON: "cdj", authenticatorData: "ad", signature: "sig" },
+      response: { clientDataJSON: clientDataJSON(CHAL), authenticatorData: "ad", signature: "sig" },
     },
     ...over,
   };
@@ -119,7 +138,6 @@ function fakeAdmin(opts: AdminOptions = {}) {
     from: (table: string) => db.from(table),
     auth: {
       admin: {
-        listUsers: () => Promise.resolve({ data: { users: [] } }),
         getUserById: (id: string) =>
           Promise.resolve({ data: { user: account ? { ...account, id } : null }, error: opts.accountError ?? null }),
         generateLink(params: { type: string; email: string }) {
@@ -137,7 +155,7 @@ function loginDb(over: Record<string, (op: string) => DBResult> = {}) {
       ? { data: STORED_CRED, error: null }
       : { data: null, error: null },
     webauthn_challenges: (op) => op === "select"
-      ? { data: { id: "challenge-1", challenge: "chal-1", expires_at: FUTURE }, error: null }
+      ? { data: { id: "challenge-1", user_id: null, challenge: CHAL_KEY, expires_at: FUTURE }, error: null }
       : op === "delete"
       ? { data: { id: "challenge-1" }, error: null }
       : { data: null, error: null },
@@ -367,9 +385,10 @@ Deno.test("sucesso -> 200 com token_hash (sessão sem e-mail) e login auditado",
   const challengeClaim = db.tableCalls.find((t) => t.table === "webauthn_challenges" && t.op === "delete");
   assertEquals(challengeClaim?.filters.slice(0, 4), [
     { op: "eq", column: "id", value: "challenge-1" },
-    { op: "eq", column: "user_id", value: "u1" },
+    // E002: o desafio de login ? P?BLICO (user_id nulo), comprado pelo registro.
+    { op: "eq", column: "user_id", value: null },
     { op: "eq", column: "type", value: "authentication" },
-    { op: "eq", column: "challenge", value: "chal-1" },
+    { op: "eq", column: "challenge", value: CHAL_KEY },
   ]);
   assertEquals(challengeClaim?.filters[4]?.op, "gt");
   assertEquals(challengeClaim?.filters[4]?.column, "expires_at");
@@ -382,7 +401,7 @@ Deno.test("duas asserções concorrentes só consomem o mesmo challenge uma vez"
   const db = loginDb({
     webauthn_challenges: (op) => {
       if (op === "select") {
-        return { data: { id: "challenge-1", challenge: "chal-1", expires_at: FUTURE }, error: null };
+        return { data: { id: "challenge-1", user_id: null, challenge: CHAL_KEY, expires_at: FUTURE }, error: null };
       }
       if (op === "delete") {
         if (!challengeAvailable) return { data: null, error: null };
@@ -433,7 +452,7 @@ Deno.test("duas asserções concorrentes só consomem o mesmo challenge uma vez"
 Deno.test("erro ao consumir challenge falha fechado sem atualizar credencial nem emitir sessão", async () => {
   const db = loginDb({
     webauthn_challenges: (op) => op === "select"
-      ? { data: { id: "challenge-1", challenge: "chal-1", expires_at: FUTURE }, error: null }
+      ? { data: { id: "challenge-1", user_id: null, challenge: CHAL_KEY, expires_at: FUTURE }, error: null }
       : { data: null, error: { code: "08006", message: "database unavailable" } },
   });
   const admin = fakeAdmin({
@@ -501,4 +520,212 @@ Deno.test("auditoria falha -> 500 e a sessão NÃO é devolvida (falha fechada)"
   assertEquals(res.status, 500);
   assertEquals((await res.json()).error, "Internal server error");
   assertEquals(admin.linkCalls.length, 1); // gerada, mas não devolvida
+});
+
+// ??? E002: origem do servidor, sem enumera??o e com limite de conta ?????????
+
+Deno.test("E002: Origin ausente ou fora da lista ? 403 antes de ler o body", async () => {
+  const db = fakeDb();
+  const admin = fakeAdmin({ policy: allowedPolicy(), db });
+  const rl = fakeRateLimit();
+
+  for (const origin of ["https://evil.example", "https://zapp-web-v2.vercel.app.evil.io", ""]) {
+    const headers: Record<string, string> = { "x-forwarded-for": IP };
+    if (origin) headers.origin = origin;
+    const res = await handleWebAuthn(post(authBody(), headers), {
+      admin,
+      enforceRateLimit: rl.enforceRateLimit,
+      verifyAuthenticationAssertion: okVerify,
+      resolveOrigin: () => null,
+    });
+    assertEquals(res.status, 403);
+    assertEquals((await res.json()).error, "Origin not allowed");
+  }
+
+  // Nenhuma consulta nasce de pedido recusado (a trava de rede roda antes, por
+  // desenho R2-AUTH-022, mas nenhuma leitura de desafio/credencial acontece).
+  assertEquals(db.tableCalls.length, 0);
+  assertEquals(admin.rpcCalls.filter((c) => c.fn !== "resolve_network_policy").length, 0);
+  assertEquals(rl.calls.length, 0);
+
+  // Sem o injetor, o pr?prio handler recusa (nunca cai em https://localhost).
+  const freshDb = loginDb();
+  const real = await handleWebAuthn(post(authBody(), { "x-forwarded-for": IP, origin: "https://evil.example" }), {
+    admin: fakeAdmin({ policy: allowedPolicy(), db: freshDb }),
+    enforceRateLimit: rl.enforceRateLimit,
+  });
+  assertEquals(real.status, 403);
+  assertEquals(freshDb.tableCalls.length, 0);
+});
+
+Deno.test("E002: rpId e expectedOrigin v?m da allowlist do servidor, n?o do cabe?alho", async () => {
+  let seen: { rpId?: string; expectedOrigin?: string; challenge?: string } = {};
+  const record = (input: { rpId: string; expectedOrigin: string; challenge: string }) => {
+    seen = input;
+    return Promise.resolve({ ok: true as const, newCounter: 4 });
+  };
+  const admin = fakeAdmin({
+    policy: allowedPolicy(),
+    db: loginDb(),
+    rpcs: {
+      is_account_locked: { data: [{ is_locked: false, locked_until: null, attempts: 0 }], error: null },
+      clear_login_attempts: { data: null, error: null },
+    },
+  });
+
+  const res = await handleWebAuthn(post(authBody(), { "x-forwarded-for": IP }), {
+    admin,
+    enforceRateLimit: fakeRateLimit().enforceRateLimit,
+    verifyAuthenticationAssertion: record,
+  });
+
+  assertEquals(res.status, 200);
+  assertEquals(seen.rpId, RP_ID);
+  assertEquals(seen.expectedOrigin, ORIGIN);
+  // O desafio verificado ? o que o cliente ASSINOU (chave `authentication:` ? s? o registro).
+  assertEquals(seen.challenge, CHAL_KEY);
+});
+
+Deno.test("E002: desafio reutilizado, expirado ou inventado ? recusado sem sess?o", async () => {
+  // Nos dois casos o registro do desafio n?o existe: o autenticador n?o devolve
+  // nada para um desafio inventado, e o reutilizado j? foi apagado no 1? uso.
+  const cases: Array<{ name: string; forged: boolean }> = [
+    { name: "reutilizado", forged: false },
+    { name: "inventado", forged: true },
+  ];
+
+  for (const c of cases) {
+    const db = loginDb({
+      webauthn_challenges: () => ({ data: null, error: null }),
+    });
+    const admin = fakeAdmin({
+      policy: allowedPolicy(),
+      db,
+      rpcs: { record_failed_login: { data: [{ is_locked: false, locked_until: null, attempts: 1 }], error: null } },
+    });
+    let verified = 0;
+    const body = c.forged
+      ? authBody({
+        credential: {
+          id: "cred-1",
+          type: "public-key",
+          response: { clientDataJSON: clientDataJSON("inventado"), authenticatorData: "ad", signature: "sig" },
+        },
+      })
+      : authBody();
+
+    const res = await handleWebAuthn(post(body, { "x-forwarded-for": IP }), {
+      admin,
+      enforceRateLimit: fakeRateLimit().enforceRateLimit,
+      verifyAuthenticationAssertion: () => { verified += 1; return okVerify(); },
+    });
+
+    assertEquals(res.status, 401, c.name);
+    assertEquals(verified, 0, c.name); // sem desafio vivo, nem verifica
+    assertEquals(admin.linkCalls.length, 0, c.name);
+  }
+
+  // Expirado: registro presente, mas fora da validade.
+  const expiredDb = loginDb({
+    webauthn_challenges: (op) => op === "select"
+      ? { data: { id: "challenge-1", user_id: null, challenge: CHAL_KEY, expires_at: PAST }, error: null }
+      : { data: null, error: null },
+  });
+  const expiredAdmin = fakeAdmin({
+    policy: allowedPolicy(),
+    db: expiredDb,
+    rpcs: { record_failed_login: { data: [{ is_locked: false, locked_until: null, attempts: 1 }], error: null } },
+  });
+  const expired = await handleWebAuthn(post(authBody(), { "x-forwarded-for": IP }), {
+    admin: expiredAdmin,
+    enforceRateLimit: fakeRateLimit().enforceRateLimit,
+    verifyAuthenticationAssertion: okVerify,
+  });
+  assertEquals(expired.status, 401);
+  assertEquals(expiredAdmin.linkCalls.length, 0);
+  assertEquals(expiredDb.tableCalls.some((t) => t.table === "passkey_credentials" && t.op === "update"), false);
+});
+
+Deno.test("E002: asser??o com origem diferente da do servidor ? recusada", async () => {
+  const db = loginDb();
+  const admin = fakeAdmin({
+    policy: allowedPolicy(),
+    db,
+    rpcs: { record_failed_login: { data: [{ is_locked: false, locked_until: null, attempts: 1 }], error: null } },
+  });
+  let originSeen = "";
+  const rejectForeignOrigin = (input: { expectedOrigin: string; challenge: string }) => {
+    originSeen = input.expectedOrigin;
+    // Mesma regra do verificador real: a origem assinada tem de ser a esperada.
+    const signed = JSON.parse(atob(clientDataJSON(input.challenge, "https://evil.example").replace(/-/g, "+").replace(/_/g, "/")));
+    return Promise.resolve<{ ok: false; reason: string }>({
+      ok: false,
+      reason: signed.origin === input.expectedOrigin ? "accepted" : "origin mismatch",
+    });
+  };
+
+  const res = await handleWebAuthn(post(authBody(), { "x-forwarded-for": IP }), {
+    admin,
+    enforceRateLimit: fakeRateLimit().enforceRateLimit,
+    verifyAuthenticationAssertion: rejectForeignOrigin,
+  });
+
+  assertEquals(res.status, 401);
+  assertEquals(originSeen, ORIGIN);
+  assertEquals(admin.linkCalls.length, 0);
+});
+
+Deno.test("E002: login sem e-mail ? op??es id?nticas para qualquer valor e o dono sai da credencial", async () => {
+  const db = loginDb();
+  const admin = fakeAdmin({ policy: allowedPolicy(), db, rpcs: { cleanup_expired_challenges: { data: null, error: null } } });
+
+  const bodies = [
+    { action: "authentication-options" },
+    { action: "authentication-options", userEmail: "alguem@example.com" },
+    { action: "authentication-options", userEmail: "nao-existe@example.com" },
+  ];
+  const shapes: string[] = [];
+  for (const body of bodies) {
+    const res = await handleWebAuthn(post(body, { "x-forwarded-for": IP }), {
+      admin,
+      enforceRateLimit: fakeRateLimit().enforceRateLimit,
+    });
+    assertEquals(res.status, 200);
+    const payload = await res.json();
+    // Sem allowCredentials: a resposta n?o revela se a conta existe nem as passkeys.
+    assertEquals("allowCredentials" in payload.options, false);
+    shapes.push(Object.keys(payload.options).sort().join(","));
+    assertEquals(payload.options.rpId, RP_ID);
+  }
+  assertEquals(shapes[0], shapes[1]);
+  assertEquals(shapes[0], shapes[2]);
+
+  // Desafio p?blico (user_id nulo) e NENHUMA leitura de usu?rio/credencial.
+  const insert = db.tableCalls.find((t) => t.table === "webauthn_challenges" && t.op === "insert");
+  assertEquals(insert !== undefined, true);
+  assertEquals(db.tableCalls.some((t) => t.table === "passkey_credentials"), false);
+});
+
+Deno.test("E002: limite por conta al?m do IP ? 429 sem consumir o desafio", async () => {
+  const db = loginDb();
+  const admin = fakeAdmin({ policy: allowedPolicy(), db });
+  const rl = fakeRateLimit();
+
+  const res = await handleWebAuthn(post(authBody(), { "x-forwarded-for": IP }), {
+    admin,
+    enforceRateLimit: async (key: string, max: number, windowMs: number) => {
+      // O limite por conta vem DEPOIS do limite por IP e antes da verifica??o.
+      if (key.startsWith("webauthn:account:")) {
+        rl.calls.push({ key, max, windowMs });
+        return { allowed: false };
+      }
+      return rl.enforceRateLimit(key, max, windowMs);
+    },
+    verifyAuthenticationAssertion: okVerify,
+  });
+
+  assertEquals(res.status, 429);
+  assertEquals(rl.calls.map((c) => c.key).includes("webauthn:account:u1"), true);
+  assertEquals(admin.linkCalls.length, 0);
+  assertEquals(db.tableCalls.some((t) => t.table === "webauthn_challenges" && t.op === "delete"), false);
 });
