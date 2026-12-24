@@ -1,5 +1,6 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { MOBILE_BREAKPOINT } from '@/hooks/ui/use-mobile';
+import { setConversaEmFoco } from '@/lib/conversaEmFoco';
 import type { ConversationTab } from '@/components/inbox/chat/ConversationTabs';
 
 /**
@@ -50,6 +51,14 @@ export function useInboxUIState() {
   // Aba ativa persistida (etapa 73). Lida já normalizada: uma aba `reminders`
   // guardada de antes da fusão nasce como `tasks`.
   const [conversationTab, setConversationTabState] = useState<ConversationTab>(readPersistedConversationTab);
+
+  // Publica a conversa aberta para quem está FORA da árvore do inbox — hoje o
+  // assistente de voz, que vive no shell e precisa do `contactId` para resumir
+  // a conversa ou listar os arquivos dela (`lib/conversaEmFoco.ts`).
+  useEffect(() => {
+    setConversaEmFoco(selectedContactId, pipContact?.contactId === selectedContactId ? pipContact.name : null);
+    return () => setConversaEmFoco(null);
+  }, [selectedContactId, pipContact]);
 
   const toggleDetails = useCallback(() => setShowDetails(prev => !prev), []);
   const toggleSound = useCallback(() => setSoundOn(prev => !prev), []);
