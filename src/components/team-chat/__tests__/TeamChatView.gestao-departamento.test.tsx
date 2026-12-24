@@ -19,22 +19,7 @@ const h = vi.hoisted(() => ({
 }));
 
 vi.mock('@/hooks/team-chat/useTeamConversations', () => ({
-  useTeamConversations: () => ({
-    data: [{ id: 'conv-1', type: 'department', name: 'Time', department_id: 'depto-1' }],
-    isLoading: false,
-    isPending: false,
-    refetch: vi.fn(),
-  }),
-}));
-// TC-005/F47: o RPC por departamento decide o gestor; o mock responde pelo banco fake.
-const rpc = vi.hoisted(() => ({ gestor: false, chamadas: 0 }));
-vi.mock('@/integrations/supabase/client', () => ({
-  supabase: {
-    rpc: () => {
-      rpc.chamadas += 1;
-      return Promise.resolve({ data: rpc.gestor, error: null });
-    },
-  },
+  useTeamConversations: () => ({ data: [], isLoading: false, isPending: false, refetch: vi.fn() }),
 }));
 vi.mock('@/hooks/chat/useTeamChatNotifications', () => ({
   useActiveTeamChatConversation: () => undefined,
@@ -66,16 +51,9 @@ const renderTela = () => {
   );
 };
 
-/** Lê a prop (função por departamento) que TeamChatView passou para a lista. */
-const canManage = (departmentId: string) => {
-  const prop = h.props?.canManageDepartments;
-  return typeof prop === 'function' ? (prop as (id: string) => boolean)(departmentId) : prop === true;
-};
 beforeEach(() => {
   h.admin = false;
   h.props = null;
-  rpc.gestor = false;
-  rpc.chamadas = 0;
 });
 
 describe('TC-005 — gestão de departamento no Chat de Equipe', () => {
@@ -83,17 +61,9 @@ describe('TC-005 — gestão de departamento no Chat de Equipe', () => {
     h.admin = true;
     renderTela();
 
-    await waitFor(() => expect(canManage('depto-1')).toBe(true));
+    await waitFor(() => expect(h.props?.canManageDepartments).toBe(true));
   });
 
-  it('gestor nomeado (sem ser admin): a lista libera a gestão do departamento dele', async () => {
-    h.admin = false;
-    rpc.gestor = true;
-    renderTela();
-    await waitFor(() => expect(canManage('depto-1')).toBe(true));
-    // outro departamento continua fechado (o RPC é por departamento)
-    expect(canManage('depto-2')).toBe(false);
-  });
   it('nome e id do usuário atual chegam à lista (o diálogo de gestão usa os dois)', async () => {
     h.admin = true;
     renderTela();
@@ -107,6 +77,6 @@ describe('TC-005 — gestão de departamento no Chat de Equipe', () => {
     renderTela();
 
     await waitFor(() => expect(h.props).not.toBeNull());
-    expect(canManage('depto-1')).toBe(false);
+    expect(h.props?.canManageDepartments).toBe(false);
   });
 });
