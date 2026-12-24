@@ -39,7 +39,7 @@ expect_value() {
 # Roda o UPDATE como `authenticated` com o JWT do usuario informado.
 as_user() {
   local uid="$1" sql="$2"
-  psql_sql "SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claims', json_build_object('sub','$uid','role','authenticated')::text, true); $sql"
+  psql_sql "BEGIN; SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claims', json_build_object('sub','$uid','role','authenticated')::text, true); $sql COMMIT;"
 }
 
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
@@ -69,12 +69,6 @@ END $$;
 -- auth.users minimo: id + banned_until (o que o gatilho toca).
 CREATE TABLE auth.users (id uuid PRIMARY KEY, email text, banned_until timestamptz);
 
--- Isolante da autorizacao: a policy de escrita nao faz parte desta etapa.
-CREATE OR REPLACE FUNCTION public.is_admin_or_supervisor(p_user_id uuid)
-RETURNS boolean LANGUAGE sql STABLE AS $$
-  SELECT COALESCE((SELECT p.role IN ('admin','supervisor') FROM public.profiles p WHERE p.user_id = p_user_id), false);
-$$;
-
 CREATE TABLE public.profiles (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
@@ -94,6 +88,12 @@ INSERT INTO public.profiles (user_id, email, role, is_active) VALUES
   ('22222222-2222-2222-2222-222222222222', 'chefe@example.com', 'admin', true);
 SQL
 psql_file "$tmp_dir/pre.sql"
+
+# Isolante da autorizacao: a policy de escrita nao faz parte desta etapa.
+psql_sql "CREATE OR REPLACE FUNCTION public.is_admin_or_supervisor(p_user_id uuid)
+RETURNS boolean LANGUAGE sql STABLE AS \$\$
+  SELECT COALESCE((SELECT p.role IN ('admin','supervisor') FROM public.profiles p WHERE p.user_id = p_user_id), false);
+\$\$;" >/dev/null
 
 tgt="11111111-1111-1111-1111-111111111111"
 adm="22222222-2222-2222-2222-222222222222"
@@ -143,7 +143,7 @@ printf '[PASS] E1 o proprio usuario nao troca o e-mail (42501)\n'
 expect_value 'E2 o e-mail antigo continua valendo' 'agente@example.com' \
   "SELECT email FROM public.profiles WHERE user_id = '$tgt';"
 expect_value 'E3 usuario comum ainda altera campo nao sensivel' '1' \
-  "SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claims', json_build_object('sub','$tgt','role','authenticated')::text, true); UPDATE public.profiles SET is_active = true WHERE user_id = '$tgt'; SELECT 1;"
+  "BEGIN; SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claims', json_build_object('sub','$tgt','role','authenticated')::text, true); UPDATE public.profiles SET is_active = true WHERE user_id = '$tgt'; SELECT 1;"
 if as_user "$adm" "UPDATE public.profiles SET email = 'chefe2@example.com' WHERE user_id = '$tgt';" >/dev/null 2>&1; then
   printf '[PASS] E4 admin troca o e-mail\n'
 else
