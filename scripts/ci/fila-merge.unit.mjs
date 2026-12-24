@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, erroTransitorio } from './fila-merge.mjs';
+import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, erroTransitorio, carregarRollups, execComRetry } from './fila-merge.mjs';
 
 const OBRIG = ['🧪 Unit Tests', 'Contrato DB offline'];
 const ok = (name) => ({ __typename: 'CheckRun', name, status: 'COMPLETED', conclusion: 'SUCCESS', startedAt: '2026-10-15T10:00:00Z' });
@@ -242,4 +242,59 @@ test('erroTransitorio NAO retenta erro permanente nem numero solto', () => {
   assert.equal(erroTransitorio('5040 commits atras'), false);
   assert.equal(erroTransitorio(''), false);
   assert.equal(erroTransitorio(undefined), false);
+});
+
+// 22/12/2026: com 215 PRs abertas o `gh pr list --json ...,statusCheckRollup` passou a
+// devolver HTTP 504 / JSON truncado e a fila parou de atualizar qualquer PR (174 BEHIND).
+// O rollup passou a ser lido PR a PR, so das que podem entrar na decisao.
+test('carregarRollups: le o rollup so das PRs que podem entrar na decisao', async () => {
+  const chamadas = [];
+  const prs = [
+    pr(1, { statusCheckRollup: undefined }),
+    pr(2, { isDraft: true, statusCheckRollup: undefined }),
+    pr(3, { autoMergeRequest: null, statusCheckRollup: undefined }),
+    pr(4, { mergeStateStatus: 'DIRTY', statusCheckRollup: undefined }),
+    pr(5, { baseRefName: 'outra', statusCheckRollup: undefined }),
+  ];
+  const saida = await carregarRollups(prs, async (n) => { chamadas.push(n); return [{ __typename: 'CheckRun', name: OBRIG[0], status: 'IN_PROGRESS', conclusion: '' }]; });
+  assert.deepEqual(chamadas, [1]);
+  assert.equal(saida[0].statusCheckRollup.length, 1);
+  assert.equal(saida[1].statusCheckRollup, undefined, 'PR fora da decisao nao recebe rollup inventado');
+});
+
+test('carregarRollups: rollup ilegivel vira lista vazia e a PR conta como em voo (conservador)', async () => {
+  const prs = [pr(1, { statusCheckRollup: undefined, mergeStateStatus: 'BLOCKED' }), pr(2, { statusCheckRollup: undefined, mergeStateStatus: 'BLOCKED' })];
+  const saida = await carregarRollups(prs, async (n) => {
+    if (n === 1) throw new Error('HTTP 504');
+    return OBRIG.map(rodando);
+  });
+  assert.deepEqual(saida[0].statusCheckRollup, []);
+  assert.equal(classificar(saida[0], OBRIG), 'em-voo');
+  assert.equal(classificar(saida[1], OBRIG), 'em-voo');
+  assert.equal(decidir(saida, OBRIG).acao, 'esperar');
+});
+
+test('carregarRollups: respeita a concorrencia maxima', async () => {
+  const prs = Array.from({ length: 9 }, (_, i) => pr(i + 1, { statusCheckRollup: undefined }));
+  let ativos = 0;
+  let pico = 0;
+  await carregarRollups(prs, async () => {
+    ativos += 1;
+    pico = Math.max(pico, ativos);
+    await new Promise((r) => setTimeout(r, 5));
+    ativos -= 1;
+    return OBRIG.map(ok);
+  }, 3);
+  assert.ok(pico <= 3, `pico ${pico} passou da concorrencia`);
+  assert.equal(pico, 3, 'os trabalhadores precisam rodar em paralelo');
+});
+
+test('execComRetry: JSON truncado no STDOUT do gh (stderr vazio) e retentado; erro permanente nao', () => {
+  const truncado = [process.execPath, ['-e', 'console.log("unexpected end of JSON input"); process.exit(1)']];
+  let n = 0;
+  assert.throws(() => execComRetry(truncado[0], truncado[1], { encoding: 'utf8', stdio: 'pipe' }, { tentativas: 2, esperas: [1, 1] }), () => { n += 1; return true; });
+  assert.equal(n, 1, 'tentou duas vezes (a primeira falhou, a segunda propagou)');
+  let m = 0;
+  assert.throws(() => execComRetry(process.execPath, ['-e', 'console.error("HTTP 403: Forbidden"); process.exit(1)'], { encoding: 'utf8', stdio: 'pipe' }, { tentativas: 2, esperas: [1, 1] }), () => { m += 1; return true; });
+  assert.equal(m, 1);
 });
