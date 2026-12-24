@@ -355,6 +355,7 @@
     "useLeaveConversation",
     "useLgpdFilter",
     "useLimpezaSeguranca",
+    "useLinkPreviewCacheMetrics",
     "useLiveScoring",
     "useLiveSuggestions",
     "useLocation",
@@ -1036,6 +1037,7 @@
     "useLeaveConversation",
     "useLgpdFilter",
     "useLimpezaSeguranca",
+    "useLinkPreviewCacheMetrics",
     "useLiveScoring",
     "useLiveSuggestions",
     "useLocationPicker",
@@ -1456,6 +1458,7 @@
     "ip_whitelist",
     "knowledge_base_articles",
     "knowledge_base_files",
+    "link_preview_cache_metrics",
     "login_attempts",
     "message_favorites",
     "message_pins",
@@ -1840,7 +1843,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1837
+   "arquivos_puxados": 1839
   },
   {
    "protegida": false,
@@ -4234,6 +4237,7 @@
     "useFeatureFlag",
     "useFeatureFlags",
     "useLayoutEffect",
+    "useLinkPreviewCacheMetrics",
     "useMatrizDeIdentidades",
     "useMemo",
     "useMessageUpdateBatcher",
@@ -4274,6 +4278,7 @@
     "useExternalSelect",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useLinkPreviewCacheMetrics",
     "useMatrizDeIdentidades",
     "useMessageUpdateBatcher",
     "useMultiplixDeadLetterCount",
@@ -4300,6 +4305,7 @@
     "avatars",
     "contacts",
     "feature_flags",
+    "link_preview_cache_metrics",
     "messages",
     "profiles",
     "talkx_settings",
@@ -4345,7 +4351,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 109
   },
   {
    "id": "agents",
@@ -9906,6 +9912,7 @@
     "useLeaveConversation",
     "useLgpdFilter",
     "useLimpezaSeguranca",
+    "useLinkPreviewCacheMetrics",
     "useLiveScoring",
     "useLiveSuggestions",
     "useLocation",
@@ -10552,6 +10559,7 @@
     "useLeaveConversation",
     "useLgpdFilter",
     "useLimpezaSeguranca",
+    "useLinkPreviewCacheMetrics",
     "useLiveScoring",
     "useLiveSuggestions",
     "useLocationPicker",
@@ -10950,6 +10958,7 @@
     "ip_whitelist",
     "knowledge_base_articles",
     "knowledge_base_files",
+    "link_preview_cache_metrics",
     "login_attempts",
     "message_favorites",
     "message_pins",
@@ -11326,7 +11335,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1736
+   "arquivos_puxados": 1738
   },
   {
    "id": "team-chat",

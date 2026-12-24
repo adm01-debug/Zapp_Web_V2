@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3149,
+ "total": 3150,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2841
+  "unit": 2842
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2373
+   "arquivos": 2374
   },
   {
    "padrao": "outro",
@@ -3748,6 +3748,15 @@
    "linhas": 156,
    "testa": [
     "src/components/admin/IdentidadesTab.tsx"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 92,
+   "testa": [
+    "src/components/admin/LinkPreviewCacheMetricsCard.tsx"
    ],
    "casos": 7
   },
@@ -28874,6 +28883,7 @@
   "src/components/admin/ForceLogoutButton.tsx": 1,
   "src/components/admin/GmailWebhookMonitor.tsx": 1,
   "src/components/admin/IdentidadesTab.tsx": 1,
+  "src/components/admin/LinkPreviewCacheMetricsCard.tsx": 1,
   "src/components/admin/LinkPreviewCachePanel.tsx": 1,
   "src/components/admin/MediaMigrationTool.tsx": 3,
   "src/components/admin/ObjectionCatalogReview.tsx": 1,
@@ -30650,6 +30660,7 @@
    "src/components/a11y/a11yHooks.tsx",
    "src/components/a11y/KeyboardNavigation.tsx",
    "src/components/admin/useBloqueiosDeLogin.ts",
+   "src/components/admin/useLinkPreviewCacheMetrics.ts",
    "src/components/admin/useRetencaoLgpd.ts",
    "src/components/cognitive/ProgressiveDisclosure.tsx",
    "src/components/effects/EasterEggs.tsx",

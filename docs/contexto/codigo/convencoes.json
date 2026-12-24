@@ -7,13 +7,13 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (948)",
+   "src/components (949)",
    "src/pages (39)",
    "src/features (2)"
   ],
   "hooks": [
    "src/hooks (532)",
-   "src/components (74)",
+   "src/components (75)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2373)",
+   "co-localizado (__tests__) (2374)",
    "outro (268)",
    "co-localizado (*.test) (233)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 79,
  "extensao_componentes": [
-  ".tsx (996)"
+  ".tsx (997)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(admin): mostra métricas do cron de limpeza do cache de preview (#4492)",
    "feat(sla): mostra se o aviso de escalonamento já foi disparado (#3966)",
    "fix(a11y): campo de contato e captura rapida mostram o anel de foco (#4112)",
    "fix(a11y): nomeia os botões de enviar do copiloto e do treinamento (#4480)",
-   "fix(chat): devolve a altura dos botões acima do campo de resposta (#4479)",
-   "docs(design): auditoria de refinamento e plano de 150 etapas (#4478)"
+   "fix(chat): devolve a altura dos botões acima do campo de resposta (#4479)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ebf087d84f` · branch `main` · 2026-12-24 00:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `283bb33157` · branch `main` · 2026-12-24 01:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1687,6 +1687,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | multiplix_eligibility | `eligible`, `no_destination`, `suppressed`, `out_of_scope`, `media_pending`, `connection_unavailable`, `requires_template` | banco |
 | talkx_blacklist_reason | `opt_out`, `bounce`, `spam`, `manual`, `other` | banco |
 | CHAVE_BLOQUEIOS_DE_LOGIN | 'admin-login-attempts' | `src/components/admin/useBloqueiosDeLogin.ts` |
+| CHAVE_LINK_PREVIEW_CACHE_METRICS | 'admin-link-preview-cache-metrics' | `src/components/admin/useLinkPreviewCacheMetrics.ts` |
 | CHAVE_RETENCAO_LGPD | 'admin-retencao-lgpd' | `src/components/admin/useRetencaoLgpd.ts` |
 | CHAVE_TAREFAS_AGENDADAS | 'admin-cron-jobs' | `src/components/admin/useTarefasAgendadas.ts` |
 | TriggerConfigInput | keywords \| number \| text | `src/components/automations/automationConstants.ts` |
@@ -1975,8 +1976,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | JANELAS | { horas: 24, label: '24 horas' }, { horas: 168, label: '7 dias' }, { horas: 720, label: '30 dias' }, | `src/hooks/operacao/operacaoMetricas.ts` |
 | RealtimeChannelHealth | connecting \| connected \| error | `src/hooks/realtime/realtimeStatusStore.ts` |
 | RealtimeStatus | idle \| connecting \| connected \| disconnected | `src/hooks/realtime/realtimeStatusStore.ts` |
-| ContactAuditKind | deletion \| block | `src/hooks/security/useContactAuditTrail.ts` |
-| … +240 linhas — lista completa em `context.json` | | |
+| … +241 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3868,6 +3868,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `AVATAR_BUCKET` | `'avatars'` | `src/components/admin/useAdminData.ts` |
 | `AUDIT_PAGE_SIZE` | `50` | `src/components/admin/useAdminData.ts` |
 | `LIMITE_TENTATIVAS` | `50` | `src/components/admin/useBloqueiosDeLogin.ts` |
+| `JANELA_EXECUCOES` | `7` | `src/components/admin/useLinkPreviewCacheMetrics.ts` |
 | `SELETOR_LINHA` | `'[data-testid="` | `src/components/calls/CallRowMobile.tsx` |
 | `ESPERA_BUSCA_MS` | `300` | `src/components/calls/ContactPicker.tsx` |
 | `LIMITE` | `6` | `src/components/calls/ContactPicker.tsx` |
@@ -4144,8 +4145,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `CIRCUNFERENCIA` | `2` | `src/components/talkx/tracking/talkxProgressRing.ts` |
 | `TALKX_SCHEDULE_DEFAULT_TZ` | `'America/Sao_Paulo'` | `src/components/talkx/tracking/talkxScheduleTab.ts` |
 | `SEGMENT_PREVIEW_SIZE` | `4` | `src/components/talkx/tracking/talkxSegmentProgress.ts` |
-| `MANUAL_SEGMENT_LABEL` | `'Seleção manual'` | `src/components/talkx/tracking/talkxSegmentProgress.ts` |
-| … +888 linhas — lista completa em `context.json` | | |
+| … +889 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4911,7 +4911,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +2047 linhas — lista completa em `context.json` | |
+| … +2048 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4991,7 +4991,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25633 testes em 2744 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25641 testes em 2745 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5295,7 +5295,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/talkx/__tests__/talkxServerInsights.test.ts` | 17 | mapServerInsights · período sem regra nenhuma vira lista vazia, sem inventar ganho · lê as regras com prioridade, amostra e parâmetros · resposta estranha não derruba a tela: prioridade desconhecida cai em baixa e item sem id sai … |
 | `src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx` | 17 | ServiceStatusSheet — X048 · fechado não renderiza nada · aberto lista os três serviços · WhatsApp conectado aparece como Operacional … |
 | `src/components/team-chat/__tests__/TeamChatHeader.acoes-f66.test.tsx` | 17 | TeamChatHeader — fixar/arquivar · sem callback não há item (nem placeholder desabilitado) · itens habilitados disparam o callback e o rótulo segue o estado · TeamChatHeader — renomear, sair, transferir … |
-| … +2444 linhas — lista completa em `context.json` | | |
+| … +2445 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5567,6 +5567,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Crítico = nenhum canal online: o limite cruzado é 0, não o total de canais. | `src/components/admin/CrisisRoom.tsx` |
 | TODAS as sessões do usuário alvo. NUNCA atualizar apenas | `src/components/admin/ForceLogoutButton.tsx` |
 | qualquer uma delas nao pode sobrescrever o ultimo dado bom com zero. | `src/components/admin/GmailWebhookMonitor.tsx` |
+| * Status somente leitura do job diário que limpa `link_preview_cache` | `src/components/admin/LinkPreviewCacheMetricsCard.tsx` |
 | * Status somente leitura do expurgo LGPD por prazo. Sem botão e sem interruptor: | `src/components/admin/RetencaoLgpdCard.tsx` |
 | e cliques por tipo de resultado. Leitura apenas — esta tela NÃO exporta, não | `src/components/admin/SearchInsightsView.tsx` |
 | * `null` = não medido (erro, sem permissão — a RPC devolve `[]` — ou resposta fora do formato). */ | `src/components/admin/SupervisorCopilot.tsx` |
@@ -5829,5 +5830,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * R2-INB-016 (item 312) — limite de caracteres do editor. O botão Enviar já era | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | payload acima do limite anunciado saía sem resistência. A recusa (com aviso, sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | R2-INB-016 (item 312): o limite mede o payload REAL deste envio — o mesmo número do | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| R2-INB-016: os dois valores são os que o limite mediu no topo do comando. | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| … +2061 linhas — lista completa em `context.json` | |
+| … +2062 linhas — lista completa em `context.json` | |

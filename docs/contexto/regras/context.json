@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ebf087d84f416645f5ca9c81075526fa64212d04",
+  "sha": "283bb331575b19b8515e723930fdd3c515b1344b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-24 00:29 UTC",
-  "files_total": 15450,
-  "code_files": 8894,
-  "code_lines": 1359869
+  "generated_at": "2026-12-24 01:12 UTC",
+  "files_total": 15453,
+  "code_files": 8897,
+  "code_lines": 1360097
  },
  "version": "1.3.2",
- "facts_hash": "089cbf8c376b5637",
+ "facts_hash": "a5c8eb52edc7830b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3211,
-   ".tsx": 2738,
-   ".ts": 2303,
+   ".tsx": 2740,
+   ".ts": 2304,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -89756,7 +89756,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2525,
+  "components_count": 2528,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -89801,6 +89801,10 @@
    {
     "name": "useBloqueiosDeLogin",
     "file": "src/components/admin/useBloqueiosDeLogin.ts"
+   },
+   {
+    "name": "useLinkPreviewCacheMetrics",
+    "file": "src/components/admin/useLinkPreviewCacheMetrics.ts"
    },
    {
     "name": "useRetencaoLgpd",
@@ -93606,8 +93610,8 @@
   },
   {
    "module": "src/components",
-   "files": 2523,
-   "lines": 425881,
+   "files": 2526,
+   "lines": 426109,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -93641,6 +93645,7 @@
     "goals_configurations",
     "ip_whitelist",
     "knowledge_base_articles",
+    "link_preview_cache_metrics",
     "login_attempts",
     "message_templates",
     "messages",
@@ -93693,6 +93698,7 @@
     "ForceLogoutButton.tsx: ForceLogoutButton",
     "GmailWebhookMonitor.tsx: GmailWebhookMonitor",
     "IdentidadesTab.tsx: IdentidadesTab",
+    "LinkPreviewCacheMetricsCard.tsx: LinkPreviewCacheMetricsCard",
     "LinkPreviewCachePanel.tsx: LinkPreviewCachePanel",
     "MediaMigrationTool.tsx: MediaMigrationTool",
     "ObjectionCatalogReview.tsx: ObjectionCatalogReview",
@@ -93705,8 +93711,7 @@
     "SupervisaoView.tsx: SupervisaoView",
     "SupervisorCopilot.tsx: SupervisorCopilot",
     "SupervisorQueueBoard.tsx: SupervisorQueueBoard",
-    "TrainingMode.tsx: TrainingMode",
-    "VisibilityGrantsManager.tsx: VisibilityGrantsManager"
+    "TrainingMode.tsx: TrainingMode"
    ],
    "docs": [
     "ErrorBoundary.tsx: @deprecated Import directly from '@/components/errors/ErrorBoundary' instead. This file is a compatibility shim. The canonical ErrorBoundary lives at src/components/errors/ErrorBoundary.tsx. Any new code should import from there. Re-exporting everything so existing imports of '@/components/ErrorBoun …",
@@ -93801,6 +93806,7 @@
     "src/components/admin/ForceLogoutButton.tsx",
     "src/components/admin/GmailWebhookMonitor.tsx",
     "src/components/admin/IdentidadesTab.tsx",
+    "src/components/admin/LinkPreviewCacheMetricsCard.tsx",
     "src/components/admin/LinkPreviewCachePanel.tsx",
     "src/components/admin/MediaMigrationTool.tsx",
     "src/components/admin/ObjectionCatalogReview.tsx",
@@ -93819,6 +93825,7 @@
     "src/components/admin/dedupeEntreAbas.ts",
     "src/components/admin/useAdminData.ts",
     "src/components/admin/useBloqueiosDeLogin.ts",
+    "src/components/admin/useLinkPreviewCacheMetrics.ts",
     "src/components/admin/useRetencaoLgpd.ts",
     "src/components/admin/useTarefasAgendadas.ts",
     "src/components/admin/__tests__/AIAnomaliasTab.ia058.test.tsx",
@@ -93841,9 +93848,7 @@
     "src/components/admin/__tests__/AdminView.servicosGoogle.test.tsx",
     "src/components/admin/__tests__/AdminView.tarefas-agendadas.test.tsx",
     "src/components/admin/__tests__/AiAlertThresholdsCard.test.tsx",
-    "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
-    "src/components/admin/__tests__/CopilotSupervisorPanels.test.tsx",
-    "src/components/admin/__tests__/CrisisAlertsPanel.test.tsx"
+    "src/components/admin/__tests__/AiKillSwitchTab.test.tsx"
    ]
   },
   {
@@ -96974,6 +96979,11 @@
      "supabase/functions/fetch-link-preview/index.ts"
     ]
    },
+   "link_preview_cache_metrics": {
+    "select": [
+     "src/components/admin/useLinkPreviewCacheMetrics.ts"
+    ]
+   },
    "login_attempts": {
     "select": [
      "src/components/admin/useBloqueiosDeLogin.ts"
@@ -99070,6 +99080,14 @@
     "expires_at",
     "preview",
     "url_hash"
+   ],
+   "link_preview_cache_metrics": [
+    "deleted_count",
+    "duration_ms",
+    "id",
+    "ran_at",
+    "remaining_count",
+    "table_size_bytes"
    ],
    "login_attempts": [
     "attempt_count",
@@ -103105,7 +103123,6 @@
    "evento_inbox",
    "evento_publicacao_falha",
    "hermes_change_log",
-   "link_preview_cache_metrics",
    "message_attempts",
    "mfa_backup_codes",
    "mfa_sessions",
@@ -104437,6 +104454,11 @@
     "file": "src/components/admin/useBloqueiosDeLogin.ts",
     "name": "CHAVE_BLOQUEIOS_DE_LOGIN",
     "values": "'admin-login-attempts'"
+   },
+   {
+    "file": "src/components/admin/useLinkPreviewCacheMetrics.ts",
+    "name": "CHAVE_LINK_PREVIEW_CACHE_METRICS",
+    "values": "'admin-link-preview-cache-metrics'"
    },
    {
     "file": "src/components/admin/useRetencaoLgpd.ts",
@@ -110107,6 +110129,10 @@
    },
    {
     "file": "src/components/admin/IdentidadesTab.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/admin/LinkPreviewCacheMetricsCard.tsx",
     "msg": " className="
    },
    {
@@ -116916,6 +116942,10 @@
    {
     "file": "src/components/admin/GmailWebhookMonitor.tsx",
     "text": "qualquer uma delas nao pode sobrescrever o ultimo dado bom com zero."
+   },
+   {
+    "file": "src/components/admin/LinkPreviewCacheMetricsCard.tsx",
+    "text": "* Status somente leitura do job diário que limpa `link_preview_cache`"
    },
    {
     "file": "src/components/admin/RetencaoLgpdCard.tsx",
@@ -137131,6 +137161,11 @@
     "file": "src/components/admin/useBloqueiosDeLogin.ts",
     "name": "LIMITE_TENTATIVAS",
     "value": "50"
+   },
+   {
+    "file": "src/components/admin/useLinkPreviewCacheMetrics.ts",
+    "name": "JANELA_EXECUCOES",
+    "value": "7"
    },
    {
     "file": "src/components/calls/CallRowMobile.tsx",
@@ -169566,6 +169601,38 @@
    {
     "file": "src/components/admin/__tests__/IdentidadesTab.test.tsx",
     "name": "ambiente sem ninguém mostra estado vazio próprio"
+   },
+   {
+    "file": "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx",
+    "name": "LinkPreviewCacheMetricsCard — status somente leitura do cron de limpeza"
+   },
+   {
+    "file": "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx",
+    "name": "anuncia o carregamento enquanto a consulta não respondeu"
+   },
+   {
+    "file": "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx",
+    "name": "lê a tabela de métricas ordenada pela execução mais recente"
+   },
+   {
+    "file": "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx",
+    "name": "mostra as métricas da última execução sem alerta quando o cache zera"
+   },
+   {
+    "file": "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx",
+    "name": "sem nenhuma execução registrada"
+   },
+   {
+    "file": "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx",
+    "name": "alerta quando o restante só cresce por 7 execuções seguidas sem nunca zerar"
+   },
+   {
+    "file": "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx",
+    "name": "não alerta se o cache zerou em algum ponto da janela"
+   },
+   {
+    "file": "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx",
+    "name": "erro de consulta mostra mensagem genérica sem nome de tabela"
    },
    {
     "file": "src/components/admin/__tests__/LinkPreviewCachePanel.test.tsx",
@@ -354342,7 +354409,7 @@
   },
   "src/components/admin/CronJobsTab.tsx": {
    "path": "src/components/admin/CronJobsTab.tsx",
-   "lines": 224,
+   "lines": 226,
    "exports": [
     "function CronJobsTab"
    ],
@@ -354450,6 +354517,19 @@
     " className="
    ],
    "doc": "Aba Identidades — quem tem acesso a quê, pela `get_identity_matrix()`. A aba Usuários lê `profiles` e o papel em cache. Esta lê a matriz do banco, que junta o lado Auth (e-mail confirmado, último login, banimento) com os papéis reais de `user_roles` e as permissões efetivas. Era o único lugar onde \" …"
+  },
+  "src/components/admin/LinkPreviewCacheMetricsCard.tsx": {
+   "path": "src/components/admin/LinkPreviewCacheMetricsCard.tsx",
+   "lines": 77,
+   "exports": [
+    "function LinkPreviewCacheMetricsCard"
+   ],
+   "errors": [
+    " className="
+   ],
+   "rule_comments": [
+    "* Status somente leitura do job diário que limpa `link_preview_cache`"
+   ]
   },
   "src/components/admin/LinkPreviewCachePanel.tsx": {
    "path": "src/components/admin/LinkPreviewCachePanel.tsx",
@@ -355297,6 +355377,46 @@
     "useBloqueiosDeLogin"
    ]
   },
+  "src/components/admin/useLinkPreviewCacheMetrics.ts": {
+   "path": "src/components/admin/useLinkPreviewCacheMetrics.ts",
+   "lines": 57,
+   "exports": [
+    "interface LinkPreviewCacheMetric",
+    "const CHAVE_LINK_PREVIEW_CACHE_METRICS",
+    "function useLinkPreviewCacheMetrics"
+   ],
+   "tables": [
+    {
+     "table": "link_preview_cache_metrics",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "link_preview_cache_metrics": [
+     "deleted_count",
+     "duration_ms",
+     "id",
+     "ran_at",
+     "remaining_count",
+     "table_size_bytes"
+    ]
+   },
+   "enums": [
+    {
+     "name": "CHAVE_LINK_PREVIEW_CACHE_METRICS",
+     "values": "'admin-link-preview-cache-metrics'"
+    }
+   ],
+   "params": [
+    {
+     "name": "JANELA_EXECUCOES",
+     "value": "7"
+    }
+   ],
+   "hooks": [
+    "useLinkPreviewCacheMetrics"
+   ]
+  },
   "src/components/admin/useRetencaoLgpd.ts": {
    "path": "src/components/admin/useRetencaoLgpd.ts",
    "lines": 51,
@@ -355904,6 +356024,27 @@
     "a busca filtra por e-mail e mostra estado vazio em vez de tabela em branco",
     "acesso negado pela RPC não vaza a mensagem do banco",
     "ambiente sem ninguém mostra estado vazio próprio"
+   ]
+  },
+  "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx": {
+   "path": "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx",
+   "lines": 92,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(alerta).toHaveTextContent("
+   ],
+   "rule_comments": [
+    "Mock no LIMITE (cliente Supabase): o card e o hook reais rodam; só a leitura de"
+   ],
+   "tests": [
+    "LinkPreviewCacheMetricsCard — status somente leitura do cron de limpeza",
+    "anuncia o carregamento enquanto a consulta não respondeu",
+    "lê a tabela de métricas ordenada pela execução mais recente",
+    "mostra as métricas da última execução sem alerta quando o cache zera",
+    "sem nenhuma execução registrada",
+    "alerta quando o restante só cresce por 7 execuções seguidas sem nunca zerar",
+    "não alerta se o cache zerou em algum ponto da janela",
+    "erro de consulta mostra mensagem genérica sem nome de tabela"
    ]
   },
   "src/components/admin/__tests__/LinkPreviewCachePanel.test.tsx": {
@@ -489968,10 +490109,22 @@
   }
  },
  "git": {
-  "sha": "ebf087d84f416645f5ca9c81075526fa64212d04",
+  "sha": "283bb331575b19b8515e723930fdd3c515b1344b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "283bb331",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "feat(admin): mostra métricas do cron de limpeza do cache de preview (#4492)",
+    "files": [
+     "src/components/admin/CronJobsTab.tsx",
+     "src/components/admin/LinkPreviewCacheMetricsCard.tsx",
+     "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx",
+     "src/components/admin/useLinkPreviewCacheMetrics.ts"
+    ]
+   },
    {
     "sha": "ebf087d8",
     "date": "2026-12-23",
@@ -490375,15 +490528,6 @@
     "files": [
      "supabase/migrations/20261219276000_inbox_unread_total_contexto_unico.sql"
     ]
-   },
-   {
-    "sha": "bf85a591",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): tarefas-api não tem consumidor e deixa o deploy de edges vermelho há 10 runs (#4309)",
-    "files": [
-     "docs/pendencias/edges-orfas-sem-tela.md"
-    ]
    }
   ],
   "hot_files": [
@@ -490424,6 +490568,22 @@
     2
    ],
    [
+    "src/components/admin/CronJobsTab.tsx",
+    1
+   ],
+   [
+    "src/components/admin/LinkPreviewCacheMetricsCard.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx",
+    1
+   ],
+   [
+    "src/components/admin/useLinkPreviewCacheMetrics.ts",
+    1
+   ],
+   [
     "src/components/sla/SLAEscalationPanel.tsx",
     1
    ],
@@ -490449,22 +490609,6 @@
    ],
    [
     "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l25.md",
-    1
-   ],
-   [
-    "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l30.md",
-    1
-   ],
-   [
-    "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l6.md",
-    1
-   ],
-   [
-    "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l7.md",
-    1
-   ],
-   [
-    "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l9.md",
     1
    ]
   ]

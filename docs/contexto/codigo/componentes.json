@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 996,
+ "total": 997,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -494,7 +494,7 @@
     "CronJobsTab"
    ],
    "export_default": null,
-   "linhas": 224,
+   "linhas": 226,
    "dominio": "components/admin",
    "hooks_locais": [
     "useTarefasAgendadas"
@@ -578,6 +578,22 @@
    "dominio": "components/admin",
    "hooks_locais": [
     "useMatrizDeIdentidades"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/LinkPreviewCacheMetricsCard.tsx",
+   "exports": [
+    "LinkPreviewCacheMetricsCard"
+   ],
+   "export_default": null,
+   "linhas": 77,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useLinkPreviewCacheMetrics"
    ],
    "tabelas": [],
    "edges": [],
@@ -14505,7 +14521,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 258,
+   "usado_por": 259,
    "orfao": false
   },
   {
@@ -14577,7 +14593,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 232,
+   "usado_por": 233,
    "orfao": false
   },
   {

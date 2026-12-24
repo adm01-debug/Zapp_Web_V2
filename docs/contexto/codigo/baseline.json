@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ebf087d84f416645f5ca9c81075526fa64212d04",
+  "commit": "283bb331575b19b8515e723930fdd3c515b1344b",
   "branch": "main",
-  "data_commit": "2026-12-23T20:32:55-03:00",
+  "data_commit": "2026-12-23T21:58:13-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "283bb331",
+    "data": "2026-12-23",
+    "assunto": "feat(admin): mostra métricas do cron de limpeza do cache de preview (#4492)"
+   },
    {
     "sha": "ebf087d8",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "fb820810",
     "data": "2026-12-21",
     "assunto": "feat(integracao): pedido formalizado do Champions vira conversao e receita no Talk X (#4312)"
-   },
-   {
-    "sha": "ee14dea6",
-    "data": "2026-12-21",
-    "assunto": "fix(ci): harness de banco enxerga a imagem baixada por digest (#4336)"
    }
   ],
-  "arquivos_mudados_7d": 521,
+  "arquivos_mudados_7d": 525,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 175
+    "mudancas": 173
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 126
+    "mudancas": 130
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15586,
-  "arquivos_codigo": 5710,
-  "linhas_codigo": 1050738,
+  "arquivos_total": 15589,
+  "arquivos_codigo": 5713,
+  "linhas_codigo": 1050966,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 153,
-  "componentes": 996,
-  "hooks": 619,
+  "componentes": 997,
+  "hooks": 620,
   "edge_functions": 101,
   "tabelas": 278,
   "migrations": 1300,
   "cron_jobs": 56,
-  "testes": 3149,
+  "testes": 3150,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4047
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2523,
-   "linhas": 425881
+   "arquivos": 2526,
+   "linhas": 426109
   },
   "src/config": {
    "arquivos": 3,
