@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1e46b33793` · branch `main` · 2026-12-24 14:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9642debd3e` · branch `main` · 2026-12-24 15:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -304,7 +304,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 1341 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 1342 arquivo(s)
 
 - `analise-prs/resgate-261118-lote2/scripts/db-audit/validate-post-apply.mjs`
 - `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193300_copilot_tick_trigger.sql`
@@ -456,7 +456,7 @@
 - `docs/contexto/supabase/migrations/20260319210228_f33bb285-7797-4bfe-93c6-94f4096b83a6.sql`
 - `docs/contexto/supabase/migrations/20260320133103_90061855-3227-445f-a47a-a15c38ac5cf2.sql`
 - `docs/contexto/supabase/migrations/20260401002519_b7df7d1f-2caf-48c2-a23b-62df9f4fc772.sql`
-- … +1191 (lista completa em `context.json`)
+- … +1192 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -1178,7 +1178,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated | all | `persist_conversation_analysis`, `replace_ai_conversation_tags`, `persist_conversation_analysis`, `agent_mini_game_xp_daily`, `ai_usage_outbox`, `outbox_events`, `log_login_block`, `connection_alert_preferences`, `whisper_messages_somente_is_read`, `link_preview_cache`, `talkx_crm_link_issues` |
 | revoke | authenticated | all privileges | `audit_logs` |
 | revoke | authenticated | delete | `team_message_receipts`, `departments` |
-| revoke | authenticated | execute | `encrypt_gmail_token`, `decrypt_gmail_token`, `cleanup_expired_challenges`, `cleanup_link_preview_cache`, `encrypt_gmail_token`, `decrypt_gmail_token`, `decrypt_gmail_token`, `encrypt_gmail_token`, `get_channel_credentials`, `cleanup_expired_challenges`, `cleanup_link_preview_cache`, `is_account_locked`, `record_failed_login`, `set_conversation_status`, `get_own_lockout_status` … +2 |
+| revoke | authenticated | execute | `encrypt_gmail_token`, `decrypt_gmail_token`, `cleanup_expired_challenges`, `cleanup_link_preview_cache`, `encrypt_gmail_token`, `decrypt_gmail_token`, `decrypt_gmail_token`, `encrypt_gmail_token`, `get_channel_credentials`, `cleanup_expired_challenges`, `cleanup_link_preview_cache`, `is_account_locked`, `record_failed_login`, `set_conversation_status`, `get_own_lockout_status` … +4 |
 | revoke | authenticated | insert | `search_events`, `search_events` |
 | revoke | authenticated | insert, update | `multiplix_recipients`, `departments`, `multiplix_dispatches` |
 | revoke | authenticated | insert, update, delete | `department_audit_logs`, `talkx_campaign_optouts`, `scheduled_report_attempts`, `contact_consent_history` |
