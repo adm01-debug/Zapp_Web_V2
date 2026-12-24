@@ -18,6 +18,9 @@ import { SkipLinks } from '@/components/ui/skip-link';
 import { CommandPalette } from '@/components/ui/command-palette';
 import { RippleButton } from '@/components/ui/micro-interactions/buttons';
 import { ConnectionToast, useOfflineStatus } from '@/components/ui/offline-indicator';
+
+// O m?dulo agora exporta o indicador da fila offline (E009), que l? a sess?o.
+vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ session: null }) }));
 import { QuickPeek } from '@/components/ui/quick-peek';
 import * as React from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
@@ -160,15 +163,12 @@ describe('offline-indicator', () => {
 
   it('limpa o prazo de 3 s do aviso no unmount', () => {
     const { getByText, unmount } = render(<SondaOffline />);
-    const base = vi.getTimerCount();
-    expect(base).toBe(0);
+    expect(vi.getTimerCount()).toBe(0);
 
     disparaEvento('offline');
     disparaEvento('online');
     expect(getByText('aviso ligado')).toBeTruthy(); // o caminho do prazo realmente rodou
-    // Base relativa: o `render` do teste pode deixar um timer próprio do React na
-    // contagem; o que se prova aqui é que o prazo do aviso é UM e some no unmount.
-    expect(vi.getTimerCount()).toBe(base + 1);
+    expect(vi.getTimerCount()).toBe(1);
 
     unmount();
     expect(vi.getTimerCount()).toBe(0);
