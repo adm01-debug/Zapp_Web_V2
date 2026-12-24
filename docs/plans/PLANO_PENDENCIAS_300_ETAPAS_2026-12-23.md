@@ -11,7 +11,7 @@ Prioridades: P0 21 · P1 170 · P2 104 · P3 5. 142 etapas pedem o dono antes de
 
 **Segunda rodada:** os 520 itens que estavam adiados foram resolvidos: 335 etapas novas (E301 a E635), 22 já cobertos, 20 descartados. 50 perguntas em [decisões do dono](pendencias-300/decisoes-do-dono.md): etapa que depende de pergunta sem resposta não é executada; siga para a próxima. Faça primeiro as etapas P0 e P1 de todo o plano.
 
-**Terceira rodada:** os planos do Hermes que estavam fora do repositório viraram as etapas E636 a E755 ([destino de cada item](pendencias-300/planos-hermes.md)). As perguntas D51 a D74 ainda não têm resposta.
+**Terceira rodada:** os planos do Hermes que estavam fora do repositório viraram as etapas E636 a E755 ([destino de cada item](pendencias-300/planos-hermes.md)). As perguntas D51 a D74 foram aprovadas em 2026-12-24, exceto a D67.
 
 ## Como entregar este plano ao agente executor
 Copie o texto abaixo para o agente:

@@ -470,25 +470,25 @@ Dentro do Talk X, você quer só resolver os contatos que o sistema não consegu
 Recomendação: Só resolver vínculos: a decisão de 12/10 (ADR-011) diz que o Zapp não importa nem exporta contatos.
 Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
-## Terceira rodada (planos do Hermes): perguntas ainda SEM resposta
+## Terceira rodada (planos do Hermes): respostas
 
-A aprovação de 2026-12-23 vale só para D01 a D50. Etapa que depende das perguntas abaixo não é executada.
+Aprovadas em 2026-12-24, exceto a D67. Condições valem antes de executar; a aprovação não dispensa as regras do AGENTS.md para migration em produção, segredos, CI e exclusão de dados.
 
 ## D51 🔒 (E639)
 Pergunta e opções no anexo privado.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D52 🔒 (E641)
 Pergunta e opções no anexo privado.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D53 🔒 (E648)
 Pergunta e opções no anexo privado.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D54 🔒 (E656)
 Pergunta e opções no anexo privado.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D55 (E663)
 Já está aprovado ensaiar com celulares da própria equipe. Podemos agora fazer o piloto do Multiplix com envios reais a fora da empresa (5 de Compras para fornecedores e 3 de Logística para transportadoras)? Quem opera em cada área e por qual número de WhatsApp?
@@ -498,7 +498,7 @@ Já está aprovado ensaiar com celulares da própria equipe. Podemos agora fazer
 - Ainda não
 
 Recomendação: Sim, com operador indicado, poucos destinatários por vez e você aprovando o texto do primeiro envio de cada área.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24). Antes de qualquer envio para fora da empresa: ensaio interno (D42) concluído, operador e número indicados pelo dono e texto do primeiro envio de cada área aprovado por ele.
 
 ## D56 (E663, E664)
 Quem deve poder disparar no Multiplix até o piloto terminar, e depois dele?
@@ -508,7 +508,7 @@ Quem deve poder disparar no Multiplix até o piloto terminar, e depois dele?
 - Só administradores e supervisores, sempre
 
 Recomendação: A primeira: o teste fica controlado e a volta se faz com um comando.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D57 (E671)
 Por quanto tempo guardar os áudios e arquivos criados no Multiplix?
@@ -518,7 +518,7 @@ Por quanto tempo guardar os áudios e arquivos criados no Multiplix?
 - Guardar tudo para sempre
 
 Recomendação: A primeira: preserva a prova do que foi enviado e não acumula rascunhos; nada é apagado sem sua aprovação.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24). Excluir arquivo exige aprovação do dono sobre a lista.
 
 ## D58 (E672)
 Se o contato responder no meio de um envio com várias mensagens, o sistema deve parar de mandar as que faltam?
@@ -528,7 +528,7 @@ Se o contato responder no meio de um envio com várias mensagens, o sistema deve
 - Sempre continuar
 
 Recomendação: Quem cria escolhe: parar serve para acompanhamento, continuar serve para um conjunto de documentos.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D59 (E680)
 Quer que as ligações por telefone (VoIP) sejam gravadas?
@@ -538,7 +538,7 @@ Quer que as ligações por telefone (VoIP) sejam gravadas?
 - Deixar como está até contratar o provedor
 
 Recomendação: A primeira: sem montar gravação própria, com aviso ao cliente por causa da LGPD.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D60 (E684)
 Se alguma análise de IA demorar muito, ela pode rodar em segundo plano, com o aviso "processando"?
@@ -547,7 +547,7 @@ Se alguma análise de IA demorar muito, ela pode rodar em segundo plano, com o a
 - Não, o atendente espera na tela
 
 Recomendação: A primeira: medir antes evita mexer sem necessidade.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D61 (E699)
 Quer usar mais de um número de WhatsApp no sistema? Para testar antes é preciso um segundo chip da empresa.
@@ -557,11 +557,11 @@ Quer usar mais de um número de WhatsApp no sistema? Para testar antes é precis
 - Ligar sem testar
 
 Recomendação: A primeira: sem o teste há risco de resposta sair pelo número errado.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24). Condição: segundo chip disponível e teste aprovado antes de ligar.
 
 ## D62 🔒 (E700)
 Pergunta e opções no anexo privado.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D63 (E708)
 Quer ver no Multiplix quantas pessoas ouviram o áudio, além de quantas leram?
@@ -570,7 +570,7 @@ Quer ver no Multiplix quantas pessoas ouviram o áudio, além de quantas leram?
 - Não, 'Lida' basta
 
 Recomendação: Sim: é barato e mostra se o áudio está funcionando.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D64 (E709)
 É preciso mandar um arquivo diferente para cada contato no mesmo disparo (por exemplo, proposta individual)?
@@ -579,7 +579,7 @@ Resposta: _pendente_
 - Sim: ligar um arquivo a cada contato, com conferência antes
 
 Recomendação: Não por agora: é trabalhoso e o erro seria mandar a proposta de um cliente a outro.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D65 (E712, E713)
 Quer IA no Multiplix para resumir respostas, sugerir tarefas e ajudar a escrever a mensagem? (tem custo por uso)
@@ -589,7 +589,7 @@ Quer IA no Multiplix para resumir respostas, sugerir tarefas e ajudar a escrever
 - Não
 
 Recomendação: Sim, só sob clique e depois do piloto: o gasto fica controlado.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24). Condição: teto de gasto definido (D29).
 
 ## D66 (E721)
 Quer criar um lembrete de retorno direto de uma ligação?
@@ -598,7 +598,7 @@ Quer criar um lembrete de retorno direto de uma ligação?
 - Não
 
 Recomendação: Sim: é pequeno e evita retorno esquecido.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D67 (E722)
 Quer exportar a lista de ligações para planilha?
@@ -607,7 +607,7 @@ Quer exportar a lista de ligações para planilha?
 - Não
 
 Recomendação: Sim, restrito a essas pessoas, porque o arquivo leva nome e telefone de clientes.
-Resposta: _pendente_
+Resposta: _pendente_ — a recomendação contraria o ADR-011 (o Zapp não exporta nem importa); o dono precisa decidir se abre exceção.
 
 ## D68 (E729)
 Quer registrar na ficha como o cliente prefere ser atendido (canal, horário, tratamento, formato)?
@@ -616,7 +616,7 @@ Quer registrar na ficha como o cliente prefere ser atendido (canal, horário, tr
 - Não
 
 Recomendação: Sim: é simples e a IA não adivinha nada.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D69 (E730)
 O que o "rascunho de campanha por IA" deve montar?
@@ -626,7 +626,7 @@ O que o "rascunho de campanha por IA" deve montar?
 - Não fazer: a variação de texto basta
 
 Recomendação: A primeira: o que afeta o envio continua na sua mão.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D70 (E732)
 Quer um resumo automático da operação? Com que frequência e para quem?
@@ -636,7 +636,7 @@ Quer um resumo automático da operação? Com que frequência e para quem?
 - Não fazer
 
 Recomendação: A primeira.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D71 (E733, E734, E735, E736)
 A E501 deixa para "depois de medir o uso" comparar anexos, buscar fotos e documentos, achar produto por foto e conferir arte. Quando fazer?
@@ -646,7 +646,7 @@ A E501 deixa para "depois de medir o uso" comparar anexos, buscar fotos e docume
 - Não fazer
 
 Recomendação: A primeira: só há gasto maior se a leitura se mostrar útil.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D72 (E736, E737, E738, E739, E740, E741)
 Os assistentes de preço, cotação, prazo, arte, logística, financeiro e ajuda interna ficaram para depois que o briefing for usado (sua decisão D28). Quando chegar a hora, de onde vêm os dados?
@@ -656,7 +656,7 @@ Os assistentes de preço, cotação, prazo, arte, logística, financeiro e ajuda
 - Não fazer esses assistentes
 
 Recomendação: A primeira: começa sem custo de integração e mostra quais valem a pena.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D73 (E754)
 Um teste de invasão é uma empresa de fora tentando entrar no sistema para achar falhas. É pago. Quer contratar?
@@ -666,7 +666,7 @@ Um teste de invasão é uma empresa de fora tentando entrar no sistema para acha
 - Não, e não rever
 
 Recomendação: A primeira: ainda não há usuários; vale rever antes de abrir o sistema a mais gente.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24).
 
 ## D74 (E755)
 O repositório tem 533 ramos de trabalho antigos. Posso apagar os que não são mais necessários, guardando antes uma cópia de todos no seu computador?
@@ -676,5 +676,5 @@ O repositório tem 533 ramos de trabalho antigos. Posso apagar os que não são 
 - Não apagar nada
 
 Recomendação: A primeira: limpa a maior parte sem risco de perder trabalho ainda não aproveitado.
-Resposta: _pendente_
+Resposta: **aprovada a recomendação** (dono, 2026-12-24). Aprovados a cópia e a lista; apagar só depois de o bundle ser verificado e o dono aprovar a lista.
 
