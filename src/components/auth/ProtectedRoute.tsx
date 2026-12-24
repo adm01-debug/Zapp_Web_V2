@@ -20,7 +20,7 @@
    requiredPermission,
    fallback
  }: ProtectedRouteProps) {
-   const { user, loading: authLoading } = useAuth();
+   const { user, isAuthenticated, loading: authLoading } = useAuth();
    const { loading: rolesLoading, hasRole, rolesLoadError } = useUserRole();
    const location = useLocation();
    const [hasPermission, setHasPermission] = useState<boolean | null>(null);
@@ -62,8 +62,8 @@
                   Recarregar Página
                 </button>
                 <button
-                  onClick={() => {
-                    void AuthService.signOut();
+                  onClick={async () => {
+                    await AuthService.signOut();
                     window.location.href = '/auth';
                   }}
                   className="text-xs px-4 py-2 text-destructive hover:bg-destructive/10 rounded-md transition-colors"
@@ -212,7 +212,9 @@
       return verificandoAcesso;
     }
 
-    if (!user) {
+    // E003: sessao autenticada com perfil desativado nao entra. `isAuthenticated`
+    // vem do useAuth e so fica verdadeiro quando o perfil lido esta ativo.
+    if (!user || !isAuthenticated) {
       return <Navigate to="/auth" state={{ from: location }} replace />;
     }
 
@@ -234,8 +236,8 @@
                 Tentar Novamente
               </button>
               <button
-                onClick={() => {
-                  void AuthService.signOut();
+                onClick={async () => {
+                  await AuthService.signOut();
                   window.location.href = '/auth';
                 }}
                 className="px-4 py-2 text-destructive hover:bg-destructive/10 rounded-md transition-colors"
