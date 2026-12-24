@@ -1282,6 +1282,17 @@ export async function handleIncomingMessage(
   // (ux_messages_dedup, preservando status/conteudo de mensagem apagada).
   // Antes eram 3-5 round-trips sem atomicidade; falha no meio deixava contato
   // sem mensagem ou relink parcial.
+  // E006: a decisao do opt-out e tomada ANTES do ingest e viaja com ele, para que
+  // "indeterminada" vire efeito na outbox na MESMA transacao da mensagem. Antes a
+  // resolucao acontecia depois e se perdia quando a fonte autoritativa falhava.
+  const optOutDecision = await decideOptOut(supabase, {
+    fromMe: key.fromMe,
+    interactiveResponseId,
+    messageType,
+    content,
+  });
+  const optOutKeyword = optOutDecision.status === 'matched' ? optOutDecision.keyword : null;
+
   const replayArgs: ReplayArgs = {
     p_connection_id: connection.id,
     p_phone: phone,
@@ -1291,6 +1302,9 @@ export async function handleIncomingMessage(
     p_media_url: mediaUrl,
     p_external_id: key.id,
     p_created_at: messageCreatedAt,
+    p_from_me: key.fromMe,
+    p_optout_decision: optOutDecision.status,
+    p_quoted_external_id: extractQuotedExternalId(data),
   };
   const { data: txRows, error: txError } = await supabase.rpc('ingest_inbound_message', replayArgs);
   if (txError) {
@@ -1405,7 +1419,7 @@ export async function handleIncomingMessage(
     if (mediaMetaErr) console.warn('[INCOMING] caption/media_filename nao gravados:', mediaMetaErr.code);
   }
   // E57: opt-out automatico por palavra-chave (gateado por campanha recente 30 dias)
-  if (optOutKeyword && (tx.outcome === 'inserted' || tx.outcome === 'updated') && tx.contact_id) {
+  if (optOutDecision.status === 'matched' && optOutKeyword && (tx.outcome === 'inserted' || tx.outcome === 'updated') && tx.contact_id) {
     // Fix P1: usar phone resolvido via bestJid/normalizePhone (ja disponivel no escopo da funcao pai)
     const resolvedPhone = phone ?? ((key.remoteJid ?? '').split('@')[0].replace(/\D/g, ''));
     if (resolvedPhone && resolvedPhone.length >= 8) {
@@ -1482,6 +1496,16 @@ export async function handleIncomingMessage(
     }
   }
 
+  // E007: decisao indeterminada no ingest -> a outbox tem optout_resolve pendente.
+  // A drenagem le a fonte autoritativa agora: "casou" suprime e NAO atribui, "nao
+  // casou" libera as duas atribuicoes UMA vez (aqui dentro) e a falha fica em
+  // last_error para a reentrega. Nunca lanca: a mensagem ja esta gravada.
+  const optOutIndeterminate = optOutDecision.status === 'indeterminate';
+  const drained = optOutIndeterminate ? await drainInboundEffects(supabase, connection.id, key.id) : null;
+  const drainedOptoutStatus = typeof drained?.optout_status === 'string' ? drained.optout_status : null;
+  const drainedAttributed = drained?.talkx_reply !== null && drained?.talkx_reply !== undefined;
+  const skipReplyAttribution = optOutDecision.status === 'matched' || drainedOptoutStatus !== null;
+
   // E88/X028: atribuir resposta TalkX, exceto opt-out. O handler AGUARDA a RPC
   // (attribute_talkx_reply) — não é mais fire-and-forget: o efeito no banco precisa
   // estar garantido antes de o webhook responder, senão uma resposta podia ser
@@ -1489,7 +1513,7 @@ export async function handleIncomingMessage(
   // (bestJid/normalizePhone) cobre o contato que chegou por outro contact_id (LID).
   // X030: a MESMA mensagem de opt-out (palavra OU botão) não conta como resposta.
   if (tx.outcome === 'inserted' && !key.fromMe && tx.contact_id && tx.message_id) {
-    if (!optOutKeyword) {
+    if (!optOutKeyword && !skipReplyAttribution && !(drainedAttributed && drainedOptoutStatus === 'not_matched')) {
       await attributeTalkXReply(supabase, tx.contact_id, phone ?? null, tx.message_id);
       // F62: a MESMA resposta tambem fecha o item do Multiplix. A citacao (quando existe)
       // e o unico jeito de saber QUAL envio gerou a resposta — sem ela a atribuicao e por
