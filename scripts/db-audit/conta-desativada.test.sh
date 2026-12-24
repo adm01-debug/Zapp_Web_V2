@@ -41,7 +41,7 @@ as_user() {
   local uid="$1" sql="$2"
   # set_config(..., true) e local ao bloco: sobrevive ate o COMMIT; com `false`
   # o valor volta ao do fim da instrucao anterior e auth.uid() enxerga NULL.
-  psql_sql "BEGIN; SELECT set_config('request.jwt.claims', json_build_object('sub','$uid','role','authenticated')::text, true); SET ROLE authenticated; SET LOCAL ROLE authenticated; $sql COMMIT;"
+  psql_sql "BEGIN; SELECT set_config('request.jwt.claims', json_build_object('sub','$uid','role','authenticated')::text, true); SET LOCAL ROLE authenticated; $sql COMMIT;"
 }
 
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
@@ -105,9 +105,10 @@ RETURNS boolean LANGUAGE sql STABLE AS \$\$
   SELECT COALESCE((SELECT p.role IN ('admin','supervisor') FROM public.profiles p WHERE p.user_id = p_user_id), false);
 \$\$;" >/dev/null
 
-# Policies de escrita do proprio perfil: reproduzem a producao
-# (20260404165305:15-25 e a policy de admin). Sem elas o UPDATE e
-# descartado em silencio pelo RLS e a prova nao teria valor.
+-- Policies de escrita do proprio perfil: reproduzem a producao
+-- (20260404165305:15-25 e a policy de admin). Sem elas o UPDATE e
+-- descartado em silencio pelo RLS e a prova nao teria valor.
+
 # FORCE: no stack real o dono das tabelas e postgres/supabase_admin, entao as
 # policies valem. No container quem cria a tabela e superusuario (BYPASSRLS):
 # sem FORCE o RLS nao se aplica e o UPDATE passaria como se nao houvesse policy.
@@ -169,7 +170,7 @@ printf '[PASS] E1 o proprio usuario nao troca o e-mail (42501)\n'
 expect_value 'E2 o e-mail antigo continua valendo' 'agente@example.com' \
   "SELECT email FROM public.profiles WHERE user_id = '$tgt';"
 expect_value 'E3 usuario comum ainda altera campo nao sensivel' '1' \
-  "BEGIN; SET ROLE authenticated; SELECT set_config('request.jwt.claims', json_build_object('sub','$tgt','role','authenticated')::text, true); UPDATE public.profiles SET is_active = true WHERE user_id = '$tgt'; SELECT 1;"
+  "BEGIN; SELECT set_config('request.jwt.claims', json_build_object('sub','$tgt','role','authenticated')::text, true); UPDATE public.profiles SET is_active = true WHERE user_id = '$tgt'; SELECT 1;"
 if as_user "$adm" "UPDATE public.profiles SET email = 'chefe2@example.com' WHERE user_id = '$tgt';" >/dev/null 2>&1; then
   printf '[PASS] E4 admin troca o e-mail\n'
 else
