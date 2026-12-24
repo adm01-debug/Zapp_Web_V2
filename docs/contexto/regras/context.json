@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "03082fbe052d0c94e28964dd61672d27be93b859",
+  "sha": "fe4ea6766b85f91d33539e740cf0ddcc3f0a2e14",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-24 13:12 UTC",
-  "files_total": 15465,
-  "code_files": 8900,
-  "code_lines": 1360403
+  "generated_at": "2026-12-24 13:50 UTC",
+  "files_total": 15466,
+  "code_files": 8901,
+  "code_lines": 1360512
  },
  "version": "1.3.2",
- "facts_hash": "0a4e14fe18686cd9",
+ "facts_hash": "fb26a220cb393971",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3212,
+   ".sql": 3213,
    ".tsx": 2740,
    ".ts": 2306,
    ".mjs": 515,
@@ -42655,10 +42655,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
+    "src": "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.conversation_status = 'resolved' AND OLD.conversation_status IS DISTINCT FROM 'resolved' THEN PERFORM public.record_sla_resolution_outcome( NEW.id, coalesce(NEW.conversation_status_changed_at, now()) ); ELSIF OLD.conversation_status = 'resolved' AND NEW.conversation_status IS DISTINCT FROM 'resolved' THEN UPDATE public.conversation_sla SET resolved_at = NULL, resolution_breached = NULL WHERE contact_id = NEW.id AND resolved_at IS NOT NULL; END IF; RETURN NULL; END;",
+    "body": "BEGIN IF NEW.conversation_status = 'resolved' AND OLD.conversation_status IS DISTINCT FROM 'resolved' THEN PERFORM public.record_sla_resolution_outcome( NEW.id, coalesce(NEW.conversation_status_changed_at, now()) ); ELSIF OLD.conversation_status = 'resolved' AND NEW.conversation_status IS DISTINCT FROM 'resolved' THEN UPDATE public.conversation_sla cs SET resolved_at = NULL, resolution_breached = NULL WHERE cs.id = ( SELECT c2.id FROM public.conversation_sla c2 WHERE c2.contact_id = NEW.id AND c2.resolved_at IS NOT NULL ORDER BY c2.created_at DESC, c2.id DESC LIMIT 1 ); END IF; RETURN NULL; END;",
     "raises": [],
     "tables": [
      "conversation_sla"
@@ -58656,6 +58656,7 @@
    "supabase/migrations/20261219276000_inbox_unread_total_contexto_unico.sql",
    "supabase/migrations/20261219286000_rebalance_fila_guarda_sem_substituto.sql",
    "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
+   "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql",
    "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
    "supabase/migrations/20261221130000_x040_religa_job_recompute_purchase_metrics.sql",
    "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
@@ -95337,8 +95338,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1301,
-   "lines": 142088,
+   "files": 1302,
+   "lines": 142197,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -287000,10 +287001,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
+    "src": "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.conversation_status = 'resolved' AND OLD.conversation_status IS DISTINCT FROM 'resolved' THEN PERFORM public.record_sla_resolution_outcome( NEW.id, coalesce(NEW.conversation_status_changed_at, now()) ); ELSIF OLD.conversation_status = 'resolved' AND NEW.conversation_status IS DISTINCT FROM 'resolved' THEN UPDATE public.conversation_sla SET resolved_at = NULL, resolution_breached = NULL WHERE contact_id = NEW.id AND resolved_at IS NOT NULL; END IF; RETURN NULL; END;",
+    "body": "BEGIN IF NEW.conversation_status = 'resolved' AND OLD.conversation_status IS DISTINCT FROM 'resolved' THEN PERFORM public.record_sla_resolution_outcome( NEW.id, coalesce(NEW.conversation_status_changed_at, now()) ); ELSIF OLD.conversation_status = 'resolved' AND NEW.conversation_status IS DISTINCT FROM 'resolved' THEN UPDATE public.conversation_sla cs SET resolved_at = NULL, resolution_breached = NULL WHERE cs.id = ( SELECT c2.id FROM public.conversation_sla c2 WHERE c2.contact_id = NEW.id AND c2.resolved_at IS NOT NULL ORDER BY c2.created_at DESC, c2.id DESC LIMIT 1 ); END IF; RETURN NULL; END;",
     "raises": [],
     "tables": [
      "conversation_sla"
@@ -486071,6 +486072,10 @@
     "_minutes` dependem apenas"
    ]
   },
+  "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql": {
+   "path": "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql",
+   "lines": 109
+  },
   "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql": {
    "path": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
    "lines": 432,
@@ -490192,10 +490197,19 @@
   }
  },
  "git": {
-  "sha": "03082fbe052d0c94e28964dd61672d27be93b859",
+  "sha": "fe4ea6766b85f91d33539e740cf0ddcc3f0a2e14",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "fe4ea676",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(sla): reabrir uma conversa apaga a marca de SLA furado de todos os ciclos anteriores (#4316)",
+    "files": [
+     "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql"
+    ]
+   },
    {
     "sha": "03082fbe",
     "date": "2026-12-24",
@@ -490618,16 +490632,6 @@
      "supabase/functions/_shared/__tests__/pedido-formalizado-talkx-db.test.ts",
      "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
     ]
-   },
-   {
-    "sha": "ee14dea6",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(ci): harness de banco enxerga a imagem baixada por digest (#4336)",
-    "files": [
-     "scripts/ci/db-guard-confiabilidade.unit.mjs",
-     "scripts/db-audit/retry-disposable-postgres-test.sh"
-    ]
    }
   ],
   "hot_files": [
@@ -490662,6 +490666,10 @@
    [
     "docs/pendencias/nega-cios-ganhos-do-bitrix24-a-contact-purchases-x039.md",
     2
+   ],
+   [
+    "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql",
+    1
    ],
    [
     "supabase/functions/_shared/__tests__/client-ip.test.ts",
@@ -490705,10 +490713,6 @@
    ],
    [
     "docs/plans/PLANO_PENDENCIAS_300_ETAPAS_2026-12-23.md",
-    1
-   ],
-   [
-    "docs/plans/pendencias-300/adiados.md",
     1
    ]
   ]

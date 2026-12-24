@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "03082fbe052d0c94e28964dd61672d27be93b859",
+  "commit": "fe4ea6766b85f91d33539e740cf0ddcc3f0a2e14",
   "branch": "main",
-  "data_commit": "2026-12-24T11:34:36Z",
+  "data_commit": "2026-12-24T12:57:28Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "fe4ea676",
+    "data": "2026-12-24",
+    "assunto": "fix(sla): reabrir uma conversa apaga a marca de SLA furado de todos os ciclos anteriores (#4316)"
+   },
    {
     "sha": "03082fbe",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "68a73e0b",
     "data": "2026-12-22",
     "assunto": "chore: regera grafo do Graphify com a main atual (#4350)"
-   },
-   {
-    "sha": "86450783",
-    "data": "2026-12-22",
-    "assunto": "feat(ia): áudios do WhatsApp transcritos pelo DeepSeek (#4337)"
    }
   ],
-  "arquivos_mudados_7d": 533,
+  "arquivos_mudados_7d": 534,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -218,11 +218,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 11
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 10
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15601,
+  "arquivos_total": 15602,
   "arquivos_codigo": 5715,
   "linhas_codigo": 1051111,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 620,
   "edge_functions": 101,
   "tabelas": 278,
-  "migrations": 1301,
+  "migrations": 1302,
   "cron_jobs": 56,
   "testes": 3151,
   "workflows": 26,

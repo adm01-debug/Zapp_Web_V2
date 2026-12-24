@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 13:49 UTC
+
+- **functions** alterado (2): `public.record_sla_resolution_outcome(p_contact_id uuid, p_resolved_at timestamp with time zone)`, `public.register_first_response_internal(p_contact_id uuid, p_responded_at timestamp with time zone, p_before_created_at timestamp with time zone)`
+- **migrations** adicionado (1): `20261219316000_sla_ciclo_unico_por_conversa`
+
 ## 2026-12-24 13:12 UTC
 
 - **functions** alterado (1): `public.trg_sla_desfecho_resolucao()`

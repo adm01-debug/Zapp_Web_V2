@@ -78826,9 +78826,13 @@
             {
               "file": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.trg_sla_desfecho_resolucao"
@@ -79253,12 +79257,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Grava a primeira resposta no ciclo de SLA em aberto do contato; so cria ciclo novo quando nao ha nenhum aberto. Antes de 20261219316000 o ON CONFLICT nunca casava e cada resposta inseria um ciclo.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b285ebb4c4af1e65",
+        "definition_sha": "794c2d2544b14261",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -114679,6 +114683,12 @@
         "statements": 1,
         "statements_sha": "ce3914e3a2a01e45",
         "version": "20261219306000"
+      },
+      {
+        "name": "sla_ciclo_unico_por_conversa",
+        "statements": 4,
+        "statements_sha": "0dec2856eefa9b43",
+        "version": "20261219316000"
       },
       {
         "name": "integ_pedido_formalizado_atribui_conversao_talkx",
