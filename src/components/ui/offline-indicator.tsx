@@ -236,7 +236,7 @@ export function useOfflineStatus() {
       // `isOnlineRef`, n?o o estado: com o estado na depend?ncia o efeito remontava
       // no pr?prio `setIsOnline` e o listener `online` aparecia duas vezes no mesmo
       // tick (dois prazos de 3 s).
-      if (navigator.onLine || !isOnlineRef.current) {
+      if (!isOnlineRef.current) {
         setWasOffline(true);
         // Um prazo novo SUBSTITUI o anterior: limpar e trocar o id na mesma ref
         // garante que s? o ?ltimo aviso tenha prazo vivo para o unmount limpar.
