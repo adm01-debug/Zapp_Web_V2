@@ -258,9 +258,36 @@ Deno.test('extractBody e extractAttachments percorrem MIME aninhado', () => {
         { mimeType: 'text/html', body: { size: 12, data: base64Url('<b>texto</b>') } },
       ],
     }, {
-      mimeType: 'application/pdf', filename: 'arquivo.pdf', body: { size: 123, attachmentId: 'att-1' },
+      mimeType: 'application/pdf', filename: 'arquivo.pdf', partId: '2', body: { size: 123, attachmentId: 'att-1' },
     }],
   };
   assertEquals(extractBody(payload), { text: 'texto', html: '<b>texto</b>' });
-  assertEquals(extractAttachments(payload), [{ filename: 'arquivo.pdf', mimeType: 'application/pdf', attachmentId: 'att-1', size: 123 }]);
+  assertEquals(extractAttachments(payload), [{ filename: 'arquivo.pdf', mimeType: 'application/pdf', attachmentId: 'att-1', partId: '2', size: 123 }]);
+});
+
+// O `partId` e a chave de upsert dos anexos: o `attachmentId` muda a cada
+// `messages.get` da mesma mensagem, entao gravar por ele reinsere o anexo a cada
+// re-sincronizacao (84.790 linhas para 245 e-mails, medido em 21/12/2026).
+// Aqui fixamos que o extrator entrega o partId de CADA parte, inclusive das
+// aninhadas, e que a ausencia do campo vira null em vez de undefined -- o
+// PostgREST precisa de null explicito para gravar a coluna.
+Deno.test('extractAttachments devolve o partId de cada anexo, inclusive aninhado', () => {
+  const payload = {
+    headers: [], mimeType: 'multipart/mixed', body: { size: 0 },
+    parts: [
+      { mimeType: 'application/pdf', filename: 'raiz.pdf', partId: '1', body: { size: 10, attachmentId: 'muda-a-cada-get-1' } },
+      {
+        mimeType: 'multipart/related', partId: '2', body: { size: 0 },
+        parts: [
+          { mimeType: 'image/png', filename: 'dentro.png', partId: '2.1', body: { size: 20, attachmentId: 'muda-a-cada-get-2' } },
+          { mimeType: 'image/gif', filename: 'sem-part-id.gif', body: { size: 30, attachmentId: 'muda-a-cada-get-3' } },
+        ],
+      },
+    ],
+  };
+  assertEquals(extractAttachments(payload), [
+    { filename: 'raiz.pdf', mimeType: 'application/pdf', attachmentId: 'muda-a-cada-get-1', partId: '1', size: 10 },
+    { filename: 'dentro.png', mimeType: 'image/png', attachmentId: 'muda-a-cada-get-2', partId: '2.1', size: 20 },
+    { filename: 'sem-part-id.gif', mimeType: 'image/gif', attachmentId: 'muda-a-cada-get-3', partId: null, size: 30 },
+  ]);
 });
