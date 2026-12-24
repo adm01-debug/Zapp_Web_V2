@@ -529,7 +529,7 @@ Deno.test("E002: Origin ausente ou fora da lista ? 403 antes de ler o body", asy
   const admin = fakeAdmin({ policy: allowedPolicy(), db });
   const rl = fakeRateLimit();
 
-  for (const origin of ["https://evil.example", "null", ""]) {
+  for (const origin of ["https://evil.example", "https://zapp-web-v2.vercel.app.evil.io", ""]) {
     const headers: Record<string, string> = { "x-forwarded-for": IP };
     if (origin) headers.origin = origin;
     const res = await handleWebAuthn(post(authBody(), headers), {
@@ -542,7 +542,8 @@ Deno.test("E002: Origin ausente ou fora da lista ? 403 antes de ler o body", asy
     assertEquals((await res.json()).error, "Origin not allowed");
   }
 
-  // Nenhuma consulta nasce de pedido recusado.
+  // Nenhuma consulta nasce de pedido recusado (a trava de rede roda antes, por
+  // desenho R2-AUTH-022, mas nenhuma leitura de desafio/credencial acontece).
   assertEquals(db.tableCalls.length, 0);
   assertEquals(admin.rpcCalls.length, 0);
   assertEquals(rl.calls.length, 0);
