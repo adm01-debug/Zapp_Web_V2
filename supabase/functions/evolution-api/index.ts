@@ -3,6 +3,7 @@ import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.8
 import { Logger, checkRateLimit, getClientIP, getCorsHeaders, handleCors, internalErrorResponse } from "../_shared/validation.ts";
 import { proxyToEvolution, resolvePrivateBucketUrl } from "../_shared/evolution-api-proxy.ts";
 import { resetInstanceTokenCache, resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
+import { redactSecrets } from "../_shared/evolution-secrets.ts";
 import {
   goErrorText,
   goUnreachableMessage,
@@ -417,20 +418,12 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
 
     // Definido aqui (escopo de módulo) para que connect/status/disconnect/delete-instance
     // possam usar sem depender de criar-connection ter rodado antes.
-    const TOKEN_KEYS = ['token', 'Token', 'apikey', 'apiKey', 'hash'];
-    const TOKEN_CONTAINER_KEYS = ['data', 'hash', 'instance'];
-    const stripInstanceToken = (value: unknown): unknown => {
-      // Listas de instância (ex.: GET /instance/fetchInstances devolve array de
-      // objetos) precisam ser percorridas — sem isso o token do item escaparia.
-      if (Array.isArray(value)) return value.map(stripInstanceToken);
-      if (!value || typeof value !== 'object') return value;
-      const clone: Record<string, unknown> = { ...(value as Record<string, unknown>) };
-      for (const key of TOKEN_KEYS) delete clone[key];
-      for (const key of TOKEN_CONTAINER_KEYS) {
-        if (clone[key] !== undefined) clone[key] = stripInstanceToken(clone[key]);
-      }
-      return clone;
-    };
+    // E005: a limpeza antiga so removia token/apikey/hash em primeiro nivel.
+    // Senha de proxy, secret de webhook e chaves aninhadas voltavam inteiras em
+    // instance-info/list-instances para qualquer autenticado. Agora e recursiva
+    // e decidida pelo nome da chave, em qualquer nivel e dentro de array
+    // (_shared/evolution-secrets.ts).
+    const stripInstanceToken = (value: unknown): unknown => redactSecrets(value);
 
     // R2EXT-AGENDA: higieniza o corpo de leitura de instância (instance-info /
     // list-instances) em QUALQUER variante (GO e v2). O proxy só limpa a rota

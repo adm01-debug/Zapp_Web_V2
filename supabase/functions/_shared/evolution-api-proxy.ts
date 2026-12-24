@@ -1,6 +1,7 @@
 // Shared proxy logic for Evolution API edge function
 import { translateV2ToGo } from "./evolution-go-routes.ts";
 import { instanceNameFromV2Path } from "./evolution-instance-token.ts";
+import { redactSecrets } from "./evolution-secrets.ts";
 import {
   mediaEgressPolicyFromEnv,
   resolveMediaEgressUrl,
@@ -248,7 +249,10 @@ export async function proxyToEvolution(
       }
 
       cbRecord(breakerKey, true);
-      return new Response(JSON.stringify(normalizeGoResponse(goPath, data)), {
+      // E005: ultimo portao antes do navegador. Vale para todas as rotas
+      // (instance-info, list-instances, settings, proxy...), em qualquer nivel
+      // e dentro de array — nome de chave decide, nao o formato da resposta.
+      return new Response(JSON.stringify(redactSecrets(normalizeGoResponse(goPath, data))), {
         status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     } catch (err) {
