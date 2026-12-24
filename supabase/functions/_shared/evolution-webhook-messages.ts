@@ -1538,7 +1538,7 @@ export async function handleIncomingMessage(
   // (bestJid/normalizePhone) cobre o contato que chegou por outro contact_id (LID).
   // X030: a MESMA mensagem de opt-out (palavra OU botão) não conta como resposta.
   if (tx.outcome === 'inserted' && !key.fromMe && tx.contact_id && tx.message_id) {
-    if (!optOutKeyword && !skipReplyAttribution && !(drainedAttributed && drainedOptoutStatus === 'not_matched')) {
+    if (!optOutKeyword && !skipReplyAttribution && drainedOptoutStatus !== 'not_matched') {
       await attributeTalkXReply(supabase, tx.contact_id, phone ?? null, tx.message_id);
       // F62: a MESMA resposta tambem fecha o item do Multiplix. A citacao (quando existe)
       // e o unico jeito de saber QUAL envio gerou a resposta — sem ela a atribuicao e por
