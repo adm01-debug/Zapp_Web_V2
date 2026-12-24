@@ -218,9 +218,7 @@ as $fn$
 declare
   v_horas integer := greatest(1, least(coalesce(p_horas, 24), 720));
 begin
-  if not (public.has_role(auth.uid(), 'admin')
-          or public.has_role(auth.uid(), 'supervisor')
-          or public.is_admin_or_supervisor(auth.uid())) then
+  if not public.is_admin_or_supervisor(auth.uid()) then
     raise exception 'acesso negado' using errcode = '42501';
   end if;
 
