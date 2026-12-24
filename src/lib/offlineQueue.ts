@@ -124,6 +124,49 @@ export interface OfflineQueueOptions {
   lock?: CrossTabDrainLock | null;
 }
 
+/**
+ * E009: quantas tentativas de drenagem um item com erro transitório suporta antes de
+ * ser marcado como `falhou` (continua na fila, mas para de atrapalhar os demais).
+ */
+export const OFFLINE_QUEUE_MAX_ATTEMPTS = 5;
+/** E009: espera da primeira nova tentativa automática (dobra a cada falha). */
+export const OFFLINE_QUEUE_RETRY_BASE_MS = 2_000;
+/** E009: teto da espera entre novas tentativas automáticas. */
+export const OFFLINE_QUEUE_RETRY_MAX_MS = 60_000;
+
+/**
+ * E009: erro que NÃO adianta repetir — o texto não vai sair nem na 10ª tentativa
+ * (contato inexistente, permissão negada, payload recusado). O que não for
+ * reconhecido como permanente é tratado como transitório (a fila existe para a
+ * rede, que volta).
+ */
+const PERMANENT_ERROR_STATUS = new Set([400, 403, 404, 409, 410, 413, 422]);
+const PERMANENT_ERROR_CODES = new Set([
+  'VALIDATION_ERROR',
+  'CONTACT_NOT_FOUND',
+  'FORBIDDEN',
+  'forbidden',
+  'not_found',
+  'CONNECTION_NOT_FOUND',
+  'WHATSAPP_CONNECTION_NOT_FOUND',
+  'OPTED_OUT',
+]);
+
+export function isPermanentOfflineQueueError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false;
+  const detalhe = error as { status?: unknown; code?: unknown };
+  if (typeof detalhe.status === 'number' && PERMANENT_ERROR_STATUS.has(detalhe.status)) return true;
+  return typeof detalhe.code === 'string' && PERMANENT_ERROR_CODES.has(detalhe.code);
+}
+
+/**
+ * E009: a fila só sobrevive a fechar a aba quando o driver grava em IndexedDB.
+ * Com o driver de memória (navegador sem IndexedDB, modo privado), tudo que estiver
+ * pendente some no reload — quem chama avisa "não feche esta aba".
+ */
+export function isDurableOfflineQueueDriver(driver: OfflineQueueDriver): boolean {
+  return driver.durable === true;
+}
 /** Driver de memória: fallback de ambiente sem IndexedDB e base dos testes de regra. */
 export function createMemoryOfflineQueueDriver(): OfflineQueueDriver {
   const store = new Map<string, OfflineQueuedMessage>();
