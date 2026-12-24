@@ -1,3 +1,4 @@
+// deno-lint-ignore-file no-import-prefix -- asserts no padrao dos testes de _shared.
 import { assertEquals, assertFalse, assertStringIncludes } from 'jsr:@std/assert@1';
 import { isSecretKey, redactSecrets, SECRET_MASK } from './evolution-secrets.ts';
 

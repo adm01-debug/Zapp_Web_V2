@@ -1,10 +1,11 @@
+// deno-lint-ignore-file no-explicit-any no-import-prefix -- mocks estruturais (clients Supabase) e asserts no padrao dos testes da pasta.
 import { assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
 import { handleWebhookDiagnostic } from "./index.ts";
 import { resetInstanceTokenCache } from "../_shared/evolution-instance-token.ts";
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- mocks estruturais dos
    clients Supabase (SupabaseClient e generico e nao e importavel no teste). */
-// deno-lint-ignore-file no-explicit-any -- idem: mocks estruturais.
+// deno-lint-ignore-file no-explicit-any no-import-prefix -- mocks estruturais e import de asserts no padrao dos testes da pasta.
 
 // E005: o auto-fix do diagnostico mandava o token da instancia PADRAO (ou a
 // EVOLUTION_API_KEY global) em TODAS as conexoes. Numa conexao B isso podia
@@ -12,7 +13,6 @@ import { resetInstanceTokenCache } from "../_shared/evolution-instance-token.ts"
 // apenas o token da propria conexao e que, sem token proprio, nao chama a
 // Evolution de jeito nenhum.
 
-// deno-lint-ignore no-explicit-any -- fetch global e reatribuido no teste.
 const originalFetch: typeof fetch = globalThis.fetch;
 const originalEnv = { ...Deno.env };
 
