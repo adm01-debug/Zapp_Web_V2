@@ -184,7 +184,7 @@ export function useAuthForm() {
   };
 
   const handlePasskeyLogin = async () => {
-    const result = await authenticateWithPasskey(formData.email || undefined);
+    const result = await authenticateWithPasskey();
     if (!result.success || !result.token_hash) {
       toast({ title: 'Erro ao entrar com Passkey', description: 'A autenticação com a passkey não foi concluída.', variant: 'destructive' });
       return;

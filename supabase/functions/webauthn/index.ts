@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, getCorsHeaders, enforceRateLimit, getClientIP, resolveAllowedOrigin } from "../_shared/validation.ts";
-import { WebAuthnActionSchema, parseBody, validationErrorResponse, WebAuthnAuthenticationOptionsSchema } from "../_shared/schemas.ts";
+import { WebAuthnActionSchema, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 import {
   verifyAuthenticationAssertion,
   extractCredentialPublicKey,
