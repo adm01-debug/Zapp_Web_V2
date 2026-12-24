@@ -6,6 +6,7 @@ import {
   EFFECT_MESSAGE_SEND,
   enqueueEffectReconcile,
 } from "./effect-reconcile.ts";
+import { triggerChatbotEngineIfNeeded } from "./chatbot-engine-runtime.ts";
 
 import {
   isRecord, maskJidForLog, normalizePhone, resolveEventJid,
@@ -743,7 +744,7 @@ async function enqueueBotReconcile(
  * mensagem de ausência (mesmo contrato oficial, mesmo token de instância). NUNCA
  * lança: a resposta automática não pode derrubar o webhook.
  */
-async function enviarRespostaDoBot(
+export async function enviarRespostaDoBot(
   supabase: EvolutionDbClient,
   params: { contactId: string; connectionId: string; clientMessageId: string; texto: string },
 ): Promise<void> {
