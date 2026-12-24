@@ -259,7 +259,8 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       if (KEY_TARGET_ACTIONS.has(action)) return keyJid;
       return jidToDigits(body.number) || jidToDigits(body.remoteJid) || jidToDigits(body.chat) || keyJid;
     };
-    const resolveSendAccess = async (): Promise<EvolutionAuthzDecision> => {      if (await isCallerAdminOrSupervisor()) return { allowed: true };
+    const resolveSendAccess = async (): Promise<EvolutionAuthzDecision> => {
+      if (await isCallerAdminOrSupervisor()) return { allowed: true };
       // Falha de modo seguro: sem vínculo com a conexão, sem número ou sem
       // contato local visível, o envio direto é negado (grupo/número fora da
       // carteira do agente exige admin/supervisor).
@@ -283,6 +284,23 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       }
       return { allowed: true };
     };
+    // E023: a aba Status só entrega o que o chamador pode ver. Mesmo modelo do
+    // envio (conexão da instância → contato por telefone → is_contact_visible_to_user),
+    // com falha de modo seguro: sem conexão ou sem contato local, nega.
+    const resolveStatusNumberAccess = async (
+      number: string,
+    ): Promise<{ allowed: true } | { allowed: false; reason: 'not_visible' | 'invalid' }> => {
+      if (await isCallerAdminOrSupervisor()) return { allowed: true };
+      const { data: conn } = await supabase
+        .from('whatsapp_connections').select('id').eq('instance_id', instance).maybeSingle();
+      if (!conn) return { allowed: false, reason: 'invalid' };
+      const { data: contact } = await supabase
+        .from('contacts').select('id').eq('phone', number).eq('whatsapp_connection_id', conn.id).maybeSingle();
+      if (!contact) return { allowed: false, reason: 'invalid' };
+      const { data: visible } = await callerClient.rpc('is_contact_visible_to_user', { _contact_id: contact.id, _user_id: callerUserId });
+      return visible ? { allowed: true } : { allowed: false, reason: 'not_visible' };
+    };
+
     // P1-GO-5 (decisão do dono, 2026-11-13): editar/apagar mensagem — admin/
     // supervisor sempre; atendente só a PRÓPRIA mensagem, provada no banco (service
     // role) pelo id do provedor: sender 'agent', agent_id = perfil do chamador e
