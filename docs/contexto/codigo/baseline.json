@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "32fbdfa8573f9850df063bc2e4a7c0e8e6022c95",
+  "commit": "e7eae03197bbcc2d0ce24deef02da36ca0eb95cf",
   "branch": "main",
-  "data_commit": "2026-12-24T15:14:17Z",
+  "data_commit": "2026-12-24T16:29:23Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e7eae031",
+    "data": "2026-12-24",
+    "assunto": "Tira o NOT VALID de 11 constraints CHECK que nao tem nada a validar (#4341)"
+   },
    {
     "sha": "32fbdfa8",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "26a0046d",
     "data": "2026-12-22",
     "assunto": "chore(bitrix): Onda 1 da remoção — código, edges e travas saem do repositório (#4320)"
-   },
-   {
-    "sha": "3348814a",
-    "data": "2026-12-22",
-    "assunto": "docs(bitrix): tira citações do Bitrix24 que a Onda 1 deixa falsas (#4346)"
    }
   ],
-  "arquivos_mudados_7d": 537,
+  "arquivos_mudados_7d": 538,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 817
+    "mudancas": 815
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -234,11 +234,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
-    "mudancas": 8
+    "arquivo": "supabase/schema-catalog.json",
+    "mudancas": 9
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
+    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
     "mudancas": 8
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 293
+    "commits": 294
    },
    {
     "autor": "github-actions[bot]",
@@ -309,12 +309,12 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 3
+    "commits": 2
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 15605,
+  "arquivos_total": 15606,
   "arquivos_codigo": 5715,
   "linhas_codigo": 1051111,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 620,
   "edge_functions": 101,
   "tabelas": 278,
-  "migrations": 1305,
+  "migrations": 1306,
   "cron_jobs": 56,
   "testes": 3151,
   "workflows": 26,
