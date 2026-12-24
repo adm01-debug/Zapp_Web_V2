@@ -5,11 +5,12 @@
 --   * "Users can read assigned whatsapp media" / "... audio messages"
 --     (20261011003024) liberam o objeto quando ALGUM `messages.media_url` visivel termina no
 --     caminho dele. A media_url e escrita pelo cliente no enqueue_outbound_message.
---   * O enqueue (20261010211000) so confere o dono do caminho antes do primeiro `?`, entao
---     `.../whatsapp-media/<meu>/x?y=/whatsapp-media/<alheio>/arquivo` passava no escopo e a
---     policy liberava a midia do contato de outro atendente.
---   * A policy aditiva "whatsapp media readable via visible message" (20261113170400) tem o
---     mesmo ramo por media_url e OR com as anteriores: nao anula nada.
+--   * O enqueue (20261010211000) confere o dono do caminho (`split_part(...,'?',1)`) e recusa
+--     `?` embutido, mas a policy continua decidindo por media_url: basta a mensagem ter
+--     `message_type` igual a uma pasta legada (`text`, `audio`, `sticker`...) e a media_url
+--     apontar para o arquivo alheio, ou a pasta do objeto ser o proprio contato do chamador.
+--   * A policy aditiva "whatsapp media readable via visible message" (20261113170400) libera
+--     `m.contact_id::text = pasta` para QUALQUER mensagem visivel, inclusive de saida.
 --
 -- O QUE FAZ:
 --   1. `is_canonical_outbound_media_locator(path)` ? o formato aceito para media de SAIDA:
