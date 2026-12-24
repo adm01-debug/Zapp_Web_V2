@@ -29,6 +29,47 @@ function goActionNotSupported(actionName: string, corsHeaders: Record<string, st
   }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 }
 
+// ─── E023: recorte das consultas da Evolution ao contato visível ───
+/** Teto de `check-numbers` por chamada — acima disso a rota virava varredura. */
+export const CHECK_NUMBERS_MAX = 20;
+/** Cota por usuário para `check-numbers` (janela deslizante simples). */
+export const CHECK_NUMBERS_LIMIT = 30;
+export const CHECK_NUMBERS_WINDOW_MS = 60_000;
+
+function forbiddenResponse(message: string, req: Request): Response {
+  return new Response(JSON.stringify({ error: true, message }), {
+    status: 403,
+    headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json' },
+  });
+}
+
+/**
+ * Número completo (DDI+DDD+número) ou JID → só dígitos, com 10 a 15 dígitos
+ * (E.164). Sem teto mínimo qualquer sufixo de 8 dígitos passaria como "número".
+ */
+export function normalizeStatusNumber(value: unknown): string | null {
+  const digits = String(value ?? '').split('@')[0].replace(/\D/g, '');
+  return digits.length >= 10 && digits.length <= 15 ? digits : null;
+}
+
+/**
+ * O provedor devolve o status com o JID completo do autor. Comparação só por
+ * igualdade do número inteiro: casar sufixo fazia um contato de DDD diferente
+ * com o mesmo final aparecer na aba de outro.
+ */
+export function statusRecordMatchesNumber(record: unknown, number: string): boolean {
+  const registro = (record ?? {}) as Record<string, unknown>;
+  const key = (registro.key ?? {}) as Record<string, unknown>;
+  const candidatos = [
+    registro.remoteJid, registro.remoteJidAlt, registro.participant,
+    key.remoteJid, key.remoteJidAlt, key.participant,
+  ];
+  return candidatos.some((candidato) => {
+    const digitos = String(candidato ?? '').split('@')[0].replace(/\D/g, '');
+    return digitos !== '' && digitos === number;
+  });
+}
+
 /**
  * B2 (12/10/2026): a instância pode não existir mais no provedor (apagada lá
  * antes, ou linha local órfã de uma criação incompleta). O proxy traduz o 404 do
@@ -218,8 +259,7 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       if (KEY_TARGET_ACTIONS.has(action)) return keyJid;
       return jidToDigits(body.number) || jidToDigits(body.remoteJid) || jidToDigits(body.chat) || keyJid;
     };
-    const resolveSendAccess = async (): Promise<EvolutionAuthzDecision> => {
-      if (await isCallerAdminOrSupervisor()) return { allowed: true };
+    const resolveSendAccess = async (): Promise<EvolutionAuthzDecision> => {      if (await isCallerAdminOrSupervisor()) return { allowed: true };
       // Falha de modo seguro: sem vínculo com a conexão, sem número ou sem
       // contato local visível, o envio direto é negado (grupo/número fora da
       // carteira do agente exige admin/supervisor).
