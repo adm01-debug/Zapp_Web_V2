@@ -73,6 +73,12 @@ status_of() {
 docker run -d --name "$container_name" -e POSTGRES_PASSWORD=postgres "$postgres_image" >/dev/null
 wait_for_postgres || { docker logs "$container_name" 2>&1 | tail -20; fail "Postgres descartavel nao subiu"; }
 
+# Papéis do Supabase usados pelos grants das migrations.
+psql_sql "create role anon; create role authenticated; create role service_role;"
+# pg_cron nao existe no Postgres descartavel: stub do schema/funcao usada pela migration de rate limit.
+psql_sql "create schema if not exists cron; create or replace function cron.schedule(text, text, text) returns bigint language sql as \$\$ select 1::bigint \$\$;"
+
+psql_file "$migration_rate_limit"
 psql_file "$migration_base"
 psql_file "$migration_fix"
 # Reaplicavel: rodar de novo nao pode quebrar.
@@ -99,7 +105,7 @@ expect_eq "retry vivo mantem uma unica linha" "1" \
   "$(psql_sql "select count(*) from public.ai_budget_reservations where idempotency_key = 'k-nova'")"
 
 # --- 3. chave VIVA de outro dono ---------------------------------------------
-expect_eq "chave viva de outro dono e negada" "false|true|0" "$(reserve 'k-nova' "$dono_b" 100 1000)"
+expect_eq "chave de outro dono é negada" "false|true|0" "$(reserve 'k-nova' "$dono_b" 100 1000)"
 expect_eq "negacao nao altera a linha do dono original" "$dono_a" \
   "$(psql_sql "select user_id::text from public.ai_budget_reservations where idempotency_key = 'k-nova'")"
 
@@ -123,7 +129,7 @@ expect_eq "chave expired reabre como nova reserva" "true|false|100" "$(reserve '
 psql_sql "update public.ai_budget_reservations set expires_at = now() - interval '1 minute' where idempotency_key = 'k-nova'" >/dev/null
 expect_eq "chave reserved vencida reabre como nova reserva" "true|false|100" "$(reserve 'k-nova' "$dono_a" 100 1000)"
 expect_eq "reabertura devolve nova validade" "t" \
-  "$(psql_sql "select (expires_at > now())::text from public.ai_budget_reservations where idempotency_key = 'k-nova'")"
+  "$(psql_sql "select case when expires_at > now() then 't' else 'f' end from public.ai_budget_reservations where idempotency_key = 'k-nova'")"
 
 # --- 8. reaproveitamento estoura o limite ------------------------------------
 # 100 ja vivo em 'k-nova'; limite 150 nao cabe outra reserva de 100.
