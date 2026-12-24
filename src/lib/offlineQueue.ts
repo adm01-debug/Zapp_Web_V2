@@ -387,7 +387,7 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
       } catch (error) {
         drainOptions.onError?.(error);
       }
-      return { sent, remaining, failed };
+      return failed > 0 ? { sent, remaining, failed } : { sent, remaining };
   }
 
   /**
