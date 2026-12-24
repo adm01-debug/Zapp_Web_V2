@@ -103,7 +103,9 @@ export function useFileUploadLogic(opts: {
   const [caption, setCaption] = useState('');
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
-  const [uploadStage, setUploadStage] = useState<'uploading' | 'sending' | null>(null);
+  // E008: 'preparing' (comprimindo/validando bytes) e 'sending' nao tem percentual
+  // confiavel; so 'uploading' mostra numero, porque o upload emite progresso de verdade.
+  const [uploadStage, setUploadStage] = useState<'preparing' | 'uploading' | 'sending' | null>(null);
   const [currentQueueIndex, setCurrentQueueIndex] = useState(0);
   // Objetos ja gravados + id logico por arquivo, ate a entrega confirmar. Sem isso o
   // retry refazia o upload (novo locator -> nova actionKey) e apagava o objeto que uma
@@ -161,8 +163,41 @@ export function useFileUploadLogic(opts: {
     return processed.sort((a, b) => (categoryOrder[a.validation.category || 'document'] ?? 99) - (categoryOrder[b.validation.category || 'document'] ?? 99));
   }, []);
 
+  // E008: o Storage reporta bytes enviados quando o XHR expoe o progresso. Sem isso a
+  // barra ficava em 0% do inicio ao fim do upload.
+  const uploadWithProgress = useCallback(async (filePath: string, file: File) => {
+    if (typeof XMLHttpRequest === 'undefined') {
+      return supabase.storage.from('whatsapp-media').upload(filePath, file, { cacheControl: '31536000', upsert: false });
+    }
+    setUploadStage('uploading');
+    setUploadProgress(0);
+    return new Promise<{ error: { message: string } | null }>((resolve) => {
+      const concluir = (error: { message: string } | null) => {
+        if (mountedRef.current) setUploadStage('sending');
+        resolve({ error });
+      };
+      try {
+        void supabase.storage
+          .from('whatsapp-media')
+          .uploadToSignedUrl(filePath, '', file, {
+            cacheControl: '31536000',
+            upsert: false,
+            onUploadProgress: (evento) => {
+              if (!mountedRef.current || !evento.total) return;
+              setUploadProgress(Math.min(99, Math.round((evento.loaded / evento.total) * 100)));
+            },
+          } as never)
+          .then(({ error }) => concluir(error ? { message: error.message } : null))
+          .catch((err: unknown) => concluir({ message: err instanceof Error ? err.message : String(err) }));
+      } catch (err) {
+        concluir({ message: err instanceof Error ? err.message : String(err) });
+      }
+    });
+  }, []);
+
   const uploadFileToStorage = useCallback(async (file: File): Promise<UploadedPrivateObject> => {
     if (!contactId) throw new Error('Selecione uma conversa antes de enviar um arquivo.');
+    if (mountedRef.current) setUploadStage('preparing');
 
     // U8: o tipo declarado (MIME/extensão) é do cliente e pode ser forjado. Antes de gravar,
     // confere os primeiros bytes do arquivo: `.exe` renomeado `.pdf` é recusado aqui e nada
@@ -186,7 +221,7 @@ export function useFileUploadLogic(opts: {
     // torna qualquer limpeza/auditoria rastreável até o contato de origem.
     const filePath = `${contactId}/${createStorageObjectId()}-${safeFileName}`;
 
-    const { error } = await supabase.storage.from('whatsapp-media').upload(filePath, fileToUpload, { cacheControl: '31536000', upsert: false });
+    const { error } = await uploadWithProgress(filePath, fileToUpload);
     if (error) throw new Error(`Erro ao fazer upload: ${error.message}`);
 
     const { data: locatorData } = supabase.storage.from('whatsapp-media').getPublicUrl(filePath);
@@ -195,7 +230,7 @@ export function useFileUploadLogic(opts: {
       throw new Error('Erro ao gerar referência durável do arquivo');
     }
     return { locatorUrl: locatorData.publicUrl, storagePath: filePath };
-  }, [contactId]);
+  }, [contactId, uploadWithProgress]);
 
   const handleClose = useCallback(() => {
     if (filePreview?.preview) revokePreview(filePreview.preview);

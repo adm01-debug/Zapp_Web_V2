@@ -472,6 +472,9 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
       // best-effort e não anuncia sucesso (nenhum closeDialog no caminho de erro).
       if (storagePath) await removeStoredObjectBestEffort('whatsapp-media', storagePath);
       log.error('Failed to schedule message:', err);
+      // O dialogo decide pela rejeicao: sem relancar, ele anunciava sucesso e apagava
+      // texto e anexo de um agendamento que nunca foi gravado (E008).
+      throw err;
     }
   };
 
