@@ -192,9 +192,12 @@ async function scheduleAttachment(file: File, scheduledAt = new Date(Date.now() 
   const props = mocks.dialogsProps.current as unknown as {
     onScheduleMessage: (message: string, scheduledAt: Date, attachment?: File) => Promise<void>;
   };
+  let promessa: Promise<void> = Promise.resolve();
   await act(async () => {
-    await props.onScheduleMessage('Olá, segue o anexo', scheduledAt, file);
+    promessa = props.onScheduleMessage('Olá, segue o anexo', scheduledAt, file);
+    await promessa.catch(() => undefined);
   });
+  return promessa;
 }
 
 beforeEach(() => {
@@ -258,7 +261,7 @@ describe('ChatPanel — anexo agendado no path canônico do contato', () => {
   it('limpa o objeto do storage quando a persistência do agendamento falha', async () => {
     mocks.scheduleMessage.mockRejectedValueOnce(new Error('insert falhou'));
     renderPanel();
-    await scheduleAttachment(createFile());
+    await expect(scheduleAttachment(createFile())).rejects.toThrow(/insert falhou/);
 
     await waitFor(() => expect(mocks.remove).toHaveBeenCalledTimes(1));
     const [uploadedPath] = mocks.upload.mock.calls[0] as [string];
@@ -269,7 +272,7 @@ describe('ChatPanel — anexo agendado no path canônico do contato', () => {
   it('limpa o objeto quando a referência durável (locator) não é gerada', async () => {
     mocks.getPublicUrl.mockReturnValue({ data: null });
     renderPanel();
-    await scheduleAttachment(createFile());
+    await expect(scheduleAttachment(createFile())).rejects.toThrow(/criar a refer\u00eancia dur\u00e1vel/);
 
     await waitFor(() => expect(mocks.remove).toHaveBeenCalledTimes(1));
     expect(mocks.scheduleMessage).not.toHaveBeenCalled();
@@ -292,5 +295,24 @@ describe('ChatPanel — anexo agendado no path canônico do contato', () => {
     expect(segments).toHaveLength(2);
     expect(segments[1]).not.toMatch(/[/%?]/);
     expect(segments[1]).not.toContain('..');
+  });
+
+  // E008: falha silenciosa. Antes o produtor engolia o erro (so `log.error`) e o dialogo
+  // anunciava "Mensagem agendada!", fechava e apagava texto e anexo de algo nunca gravado.
+  it('rejeita quando o upload falha, para o dialogo nao anunciar sucesso', async () => {
+    mocks.upload.mockResolvedValueOnce({ error: { message: 'bucket indisponivel' } });
+    renderPanel();
+
+    await expect(scheduleAttachment(createFile())).rejects.toThrow(/bucket indisponivel/);
+    expect(mocks.scheduleMessage).not.toHaveBeenCalled();
+    expect(mocks.remove).not.toHaveBeenCalled();
+  });
+
+  it('rejeita quando a persistencia do agendamento falha', async () => {
+    mocks.scheduleMessage.mockRejectedValueOnce(new Error('insert falhou'));
+    renderPanel();
+
+    await expect(scheduleAttachment(createFile())).rejects.toThrow(/insert falhou/);
+    await waitFor(() => expect(mocks.remove).toHaveBeenCalledTimes(1));
   });
 });
