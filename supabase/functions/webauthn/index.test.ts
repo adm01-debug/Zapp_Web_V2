@@ -22,18 +22,34 @@
 
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { handleWebAuthn, type WebAuthnAccount } from "./index.ts";
+import { EXACT_ALLOWED_ORIGINS } from "../_shared/cors-origins.ts";
 
-const URL = "https://example.supabase.co/functions/v1/webauthn";
+const FN_URL = "https://example.supabase.co/functions/v1/webauthn";
 const IP = "9.9.9.9";
 const FUTURE = new Date(Date.now() + 60_000).toISOString();
 const PAST = new Date(Date.now() - 60_000).toISOString();
+/** Desafio p?blico do login: a chave é `authentication:<challenge>`. */
+const CHAL = "chal-1";
+const CHAL_KEY = `authentication:${CHAL}`;
 
 const STORED_CRED = { id: "row-1", user_id: "u1", credential_id: "cred-1", public_key: "pk-cose", counter: 3 };
 
+/** Origem de produ??o da allowlist (E002): o `rpId` sai do hostname dela. */
+const ORIGIN = [...EXACT_ALLOWED_ORIGINS][0];
+const RP_ID = globalThis.URL.parse(ORIGIN)?.hostname ?? "";
+
+const ORIGINS = { "origin": ORIGIN };
+
+/** `clientDataJSON` como o autenticador assina (base64url do JSON). */
+function clientDataJSON(challenge: string, origin = ORIGIN, type = "webauthn.get"): string {
+  const json = JSON.stringify({ type, challenge, origin, crossOrigin: false });
+  return btoa(json).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
+}
+
 function post(body: unknown, headers: Record<string, string> = {}): Request {
-  return new Request(URL, {
+  return new Request(FN_URL, {
     method: "POST",
-    headers: { ...headers, "content-type": "application/json" },
+    headers: { ...ORIGINS, ...headers, "content-type": "application/json" },
     body: typeof body === "string" ? body : JSON.stringify(body),
   });
 }
@@ -44,7 +60,7 @@ function authBody(over: Record<string, unknown> = {}) {
     credential: {
       id: "cred-1",
       type: "public-key",
-      response: { clientDataJSON: "cdj", authenticatorData: "ad", signature: "sig" },
+      response: { clientDataJSON: clientDataJSON(CHAL), authenticatorData: "ad", signature: "sig" },
     },
     ...over,
   };
@@ -136,7 +152,7 @@ function loginDb(over: Record<string, (op: string) => DBResult> = {}) {
       ? { data: STORED_CRED, error: null }
       : { data: null, error: null },
     webauthn_challenges: (op) => op === "select"
-      ? { data: { id: "challenge-1", challenge: "chal-1", expires_at: FUTURE }, error: null }
+      ? { data: { id: "challenge-1", user_id: null, challenge: CHAL_KEY, expires_at: FUTURE }, error: null }
       : op === "delete"
       ? { data: { id: "challenge-1" }, error: null }
       : { data: null, error: null },
@@ -366,9 +382,10 @@ Deno.test("sucesso -> 200 com token_hash (sessão sem e-mail) e login auditado",
   const challengeClaim = db.tableCalls.find((t) => t.table === "webauthn_challenges" && t.op === "delete");
   assertEquals(challengeClaim?.filters.slice(0, 4), [
     { op: "eq", column: "id", value: "challenge-1" },
-    { op: "eq", column: "user_id", value: "u1" },
+    // E002: o desafio de login ? P?BLICO (user_id nulo), comprado pelo registro.
+    { op: "eq", column: "user_id", value: null },
     { op: "eq", column: "type", value: "authentication" },
-    { op: "eq", column: "challenge", value: "chal-1" },
+    { op: "eq", column: "challenge", value: CHAL_KEY },
   ]);
   assertEquals(challengeClaim?.filters[4]?.op, "gt");
   assertEquals(challengeClaim?.filters[4]?.column, "expires_at");
@@ -381,7 +398,7 @@ Deno.test("duas asserções concorrentes só consomem o mesmo challenge uma vez"
   const db = loginDb({
     webauthn_challenges: (op) => {
       if (op === "select") {
-        return { data: { id: "challenge-1", challenge: "chal-1", expires_at: FUTURE }, error: null };
+        return { data: { id: "challenge-1", user_id: null, challenge: CHAL_KEY, expires_at: FUTURE }, error: null };
       }
       if (op === "delete") {
         if (!challengeAvailable) return { data: null, error: null };
@@ -432,7 +449,7 @@ Deno.test("duas asserções concorrentes só consomem o mesmo challenge uma vez"
 Deno.test("erro ao consumir challenge falha fechado sem atualizar credencial nem emitir sessão", async () => {
   const db = loginDb({
     webauthn_challenges: (op) => op === "select"
-      ? { data: { id: "challenge-1", challenge: "chal-1", expires_at: FUTURE }, error: null }
+      ? { data: { id: "challenge-1", user_id: null, challenge: CHAL_KEY, expires_at: FUTURE }, error: null }
       : { data: null, error: { code: "08006", message: "database unavailable" } },
   });
   const admin = fakeAdmin({
