@@ -86,6 +86,18 @@ INSERT INTO auth.users (id, email) VALUES
 INSERT INTO public.profiles (user_id, email, role, is_active) VALUES
   ('11111111-1111-1111-1111-111111111111', 'agente@example.com', 'agent', true),
   ('22222222-2222-2222-2222-222222222222', 'chefe@example.com', 'admin', true);
+
+-- Policies de escrita do proprio perfil: reproduzem a producao
+-- (20260404165305:15-25 + "Admins can update any profile"). Sem elas o
+-- UPDATE e descartado em silencio pelo RLS e a prova nao teria valor.
+CREATE POLICY "Users can update own non-sensitive profile fields" ON public.profiles
+  FOR UPDATE TO authenticated
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);
+CREATE POLICY "Admins can update any profile" ON public.profiles
+  FOR UPDATE TO authenticated
+  USING (public.is_admin_or_supervisor(auth.uid()))
+  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));
 SQL
 psql_file "$tmp_dir/pre.sql"
 
