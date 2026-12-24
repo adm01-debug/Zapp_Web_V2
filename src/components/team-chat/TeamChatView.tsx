@@ -11,8 +11,6 @@ import { useAuth } from '@/hooks/auth/useAuth';
 // TC-005: quem vê o botão de gestão é decisão do banco (`is_admin_or_supervisor`),
 // o mesmo guard das RPCs de departamento — não um campo do perfil no navegador.
 import { useCRMAdminAccess } from '@/hooks/crm/useCRMAdminAccess';
-import { useDepartmentManagerAccess } from '@/hooks/team-chat/useDepartmentManagerAccess';
-import type { TeamConversation } from '@/hooks/team-chat/teamChatTypes';
 import { Button } from '@/components/ui/button';
 import { ConversationEmptyState } from '@/components/shared/ConversationEmptyState';
 
@@ -41,11 +39,6 @@ export function TeamChatView() {
     isPending,
     refetch: refetchConversations,
   } = useTeamConversations();
-  // TC-005/F47: alem do admin global, o gestor do departamento abre a gestao do dele.
-  const { canManage: podeGerenciarDepartamento } = useDepartmentManagerAccess(
-    adminDepartamentos === true ? [] : (conversations as TeamConversation[]).map((c) => c.department_id),
-  );
-
   // A lista mostra "carregando" só durante uma busca real (`isLoading`, como antes).
   // Sem perfil a query fica desabilitada (`enabled: !!profile`) e `isLoading` é false
   // sem nenhuma busca feita: `isPending` segura SÓ o deep-link até a primeira lista real
@@ -141,7 +134,7 @@ export function TeamChatView() {
           onNewConversation={() => setShowNewDialog(true)}
           loading={conversationsLoading}
           currentUserId={user?.id}
-          canManageDepartments={podeGerenciarDepartamento}
+          canManageDepartments={adminDepartamentos === true}
           currentUserName={profile?.name ?? ''}
         />
       </div>
