@@ -154,6 +154,7 @@ describe('offline-indicator', () => {
     const { getByText } = render(<SondaOffline />);
     disparaEvento('offline');
     disparaEvento('online');
+    console.log('PROBE', vi.getTimerCount(), navigator.onLine, String(getByText('aviso ligado').textContent));
     expect(getByText('aviso ligado')).toBeTruthy();
 
     act(() => {
