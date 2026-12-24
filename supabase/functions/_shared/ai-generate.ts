@@ -443,9 +443,14 @@ export interface GenerateParams {
   extraBody?: Record<string, unknown> | null;
   timeoutMs?: number;
   /**
-   * Chave de idempotência da RESERVA de orçamento (IA-044). Quando ausente, a chave
-   * é DERIVADA da própria solicitação (`deriveAiIdempotencyKey`), de modo que a
-   * mesma solicitação caia sempre na mesma reserva.
+   * Chave de idempotência da RESERVA de orçamento (IA-044). Só DEVE ser passada por
+   * trabalho durável, cujo id já é estável (job de `ai-jobs`): repetir a mesma chave
+   * é o retry legítimo daquele trabalho.
+   *
+   * Sem ela a chave é derivada do conteúdo do pedido MAIS uma identidade por
+   * solicitação (E011): dois cliques iguais são duas chamadas pagas e precisam de
+   * DUAS reservas. Reaproveitar a chave derivada deixava o segundo pedido sair de
+   * graça; a chave explícita continua sendo o caminho do retry durável.
    */
   idempotencyKey?: string;
   /**
@@ -1087,7 +1092,7 @@ export async function generateWithRouting(params: GenerateParams): Promise<Gener
       ? await reserveBudget({
           idempotencyKey:
             params.idempotencyKey ??
-            deriveAiIdempotencyKey(functionName, userId, model ?? "", messages, maxOutputTokens),
+            `${deriveAiIdempotencyKey(functionName, userId, model ?? "", messages, maxOutputTokens)}:${randomUUID()}`,
           userId,
           functionName,
           estimatedTokens: estimateAiTokens(messages, maxOutputTokens),

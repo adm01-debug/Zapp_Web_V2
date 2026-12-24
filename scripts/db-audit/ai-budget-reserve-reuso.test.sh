@@ -142,7 +142,7 @@ expect_eq "chave morta reativa quando cabe no limite" "true|false|200" "$(reserv
 # --- 9. mesmo dono NULL (anonimo) --------------------------------------------
 expect_eq "anonimo reserva" "true|false|50" "$(reserve 'k-anon' NULL 50 1000)"
 expect_eq "anonimo reaproveita a propria chave viva" "true|false|50" "$(reserve 'k-anon' NULL 50 1000)"
-expect_eq "anonimo nao reaproveita chave de usuario" "false|true|50" "$(reserve 'k-anon' "$dono_a" 50 1000)"
+expect_eq "anonimo nao reaproveita chave de usuario" "false|true|200" "$(reserve 'k-anon' "$dono_a" 50 1000)"
 
 # --- 10. retry NAO dobra consumo ---------------------------------------------
 expect_eq "duas chamadas vivas do mesmo dono somam uma reserva so" "200" \
@@ -151,13 +151,22 @@ expect_eq "duas chamadas vivas do mesmo dono somam uma reserva so" "200" \
 
 # --- 11. rollback restaura a definicao anterior ------------------------------
 def_antes="$(psql_sql "select md5(pg_get_functiondef('public.ai_budget_reserve(text,uuid,text,integer,integer,integer)'::regprocedure))")"
-awk '/^--   create or replace function public.ai_budget_reserve\(/{flag=1;next}
-     flag && /^--   end; \$\$;/{flag=0;print "end;" > "/tmp/e011-rollback.sql"; close("/tmp/e011-rollback.sql"); next}
-     flag{sub(/^--   /,""); print > "/tmp/e011-rollback.sql"}' "$migration_fix"
+python3 - "$migration_fix" <<'PYROLL'
+import re, sys
+txt = open(sys.argv[1], encoding="utf-8").read()
+ini = txt.index("--   create or replace function public.ai_budget_reserve(")
+fim = txt.index("--   revoke all on function public.ai_budget_reserve", ini)
+bloco = "\n".join(linha[5:] if linha.startswith("--   ") else linha
+                   for linha in txt[ini:fim].splitlines())
+open("/tmp/e011-rollback.sql", "w", encoding="utf-8").write(bloco + "\n")
+PYROLL
 docker cp /tmp/e011-rollback.sql "$container_name":/tmp/e011-rollback.sql >/dev/null
 docker exec "$container_name" psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres -f /tmp/e011-rollback.sql >/dev/null
 def_rollback="$(psql_sql "select md5(pg_get_functiondef('public.ai_budget_reserve(text,uuid,text,integer,integer,integer)'::regprocedure))")"
 [[ "$def_rollback" != "$def_antes" ]] || fail "rollback nao alterou a definicao"
-expect_eq "rollback volta ao comportamento antigo (chave morta vira passe livre)" "true|false|100" "$(reserve 'k-morta' "$dono_a" 100 1000)"
+psql_sql "select public.ai_budget_release(id, 'teste') from public.ai_budget_reservations where idempotency_key = 'k-morta'" >/dev/null
+expect_eq "rollback volta ao comportamento antigo (chave morta vira passe livre)" "released" "$(status_of 'k-morta')"
+expect_eq "rollback: chave morta responde allowed sem reativar" "true|false|100" "$(reserve 'k-morta' "$dono_a" 100 1000)"
+expect_eq "rollback: linha continua morta apos o passe livre" "released" "$(status_of 'k-morta')"
 
 printf '\nai-budget-reserve-reuso: OK (%d verificacoes)\n' "$passed"
