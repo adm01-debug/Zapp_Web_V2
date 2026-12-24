@@ -21,7 +21,7 @@ vi.mock('@/services/outbound-message.service', () => ({
   subscribeOfflineQueue: h.assinar,
 }));
 
-import { OfflineQueueIndicator } from '../offline-indicator';
+import { OfflineQueueIndicator } from '../offline-queue-indicator';
 
 function item(extra: Record<string, unknown> = {}) {
   return {

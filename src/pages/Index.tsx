@@ -22,7 +22,7 @@ import { toast } from 'sonner';
 // Lazy load non-critical secondary components
 const WelcomeModal = lazy(() => import('@/components/onboarding/WelcomeModal').then(m => ({ default: m.WelcomeModal })));
 const OfflineIndicator = lazy(() => import('@/components/ui/offline-indicator').then(m => ({ default: m.OfflineIndicator })));
-const OfflineQueueIndicator = lazy(() => import('@/components/ui/offline-indicator').then(m => ({ default: m.OfflineQueueIndicator })));
+const OfflineQueueIndicator = lazy(() => import('@/components/ui/offline-queue-indicator').then(m => ({ default: m.OfflineQueueIndicator })));
 const ConnectionToast = lazy(() => import('@/components/ui/offline-indicator').then(m => ({ default: m.ConnectionToast })));
 const SupabaseConnectivityBanner = lazy(() => import('@/components/ui/supabase-connectivity-banner').then(m => ({ default: m.SupabaseConnectivityBanner })));
 const EvolutionFlavorSync = lazy(() => import('@/components/evolution/EvolutionFlavorSync').then(m => ({ default: m.EvolutionFlavorSync })));
