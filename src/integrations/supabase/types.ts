@@ -3056,6 +3056,8 @@ export type Database = {
           last_seen_at: string | null
           latitude: number | null
           lead_origin: string | null
+          merged_at: string | null
+          merged_into_id: string | null
           lead_score: number | null
           longitude: number | null
           name: string
