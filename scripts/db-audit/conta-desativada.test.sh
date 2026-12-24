@@ -108,11 +108,14 @@ RETURNS boolean LANGUAGE sql STABLE AS \$\$
 # Policies de escrita do proprio perfil: reproduzem a producao
 # (20260404165305:15-25 e a policy de admin). Sem elas o UPDATE e
 # descartado em silencio pelo RLS e a prova nao teria valor.
-psql_sql "CREATE POLICY \"Users can update own non-sensitive profile fields\" ON public.profiles
+cat > "$tmp_dir/policies.sql" <<'SQL'
+CREATE POLICY "Users can update own non-sensitive profile fields" ON public.profiles
   FOR UPDATE TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
-CREATE POLICY \"Admins can update any profile\" ON public.profiles
+CREATE POLICY "Admins can update any profile" ON public.profiles
   FOR UPDATE TO authenticated USING (public.is_admin_or_supervisor(auth.uid()))
-  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));" >/dev/null
+  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));
+SQL
+psql_file "$tmp_dir/policies.sql" >/dev/null
 
 tgt="11111111-1111-1111-1111-111111111111"
 adm="22222222-2222-2222-2222-222222222222"
