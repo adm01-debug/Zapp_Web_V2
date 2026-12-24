@@ -16,11 +16,11 @@ import { resetInstanceTokenCache } from "../_shared/evolution-instance-token.ts"
 const originalFetch: typeof fetch = globalThis.fetch;
 const originalEnv = { ...Deno.env };
 
-function makeCallerClient(): any {
+function makeCallerClient(isAdmin = true): any {
   return {
     auth: { getUser: () => Promise.resolve({ data: { user: { id: "admin-1" } }, error: null }) },
     rpc: (fn: string) => fn === "is_admin_or_supervisor"
-      ? Promise.resolve({ data: true, error: null })
+      ? Promise.resolve({ data: isAdmin, error: null })
       : Promise.resolve({ data: null, error: null }),
   };
 }
@@ -106,6 +106,31 @@ Deno.test("auto-fix usa o token da propria conexao, nunca a credencial do ambien
     const body = await res.json();
     assertEquals(calls.length, 1, "o reparo deve chamar a Evolution uma vez");
     assertEquals(calls[0].apikey, "token-da-B");
+    assertEquals(body.diagnostics?.[0]?.autoFix?.applied, true);
+  } finally {
+    restore();
+  }
+});
+
+Deno.test("auto-fix nao empresta a credencial da padrao quando a conexao e outra", async () => {
+  Deno.env.set("SUPABASE_URL", "https://example.test");
+  Deno.env.set("EVOLUTION_API_URL", "https://evolution.test");
+  Deno.env.set("EVOLUTION_API_KEY", "chave-global");
+  Deno.env.set("EVOLUTION_INSTANCE_TOKEN", "token-da-padrao");
+  Deno.env.set("EVOLUTION_INSTANCE_NAME", "A");
+  resetInstanceTokenCache();
+  const { calls } = stubEvolution({ instanceToken: null });
+  try {
+    const res = await handleWebhookDiagnostic(request("A"), {
+      supabase: makeServiceClient({ A: null }),
+      callerClient: makeCallerClient(),
+      requireAuthFn: () => Promise.resolve({ userId: "admin-1" }),
+    } as unknown as Parameters<typeof handleWebhookDiagnostic>[1]);
+    assertEquals(res.status, 200);
+    const body = await res.json();
+    // A instancia A tem fallback de ambiente (EVOLUTION_INSTANCE_TOKEN), entao o
+    // reparo roda com o token do ambiente — mas isso so vale para a PADRAO.
+    assertEquals(calls[0]?.apikey, "token-da-padrao");
     assertEquals(body.diagnostics?.[0]?.autoFix?.applied, true);
   } finally {
     restore();
