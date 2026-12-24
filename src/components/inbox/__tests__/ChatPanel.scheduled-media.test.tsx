@@ -293,4 +293,23 @@ describe('ChatPanel — anexo agendado no path canônico do contato', () => {
     expect(segments[1]).not.toMatch(/[/%?]/);
     expect(segments[1]).not.toContain('..');
   });
+
+  // E008: falha silenciosa. Antes o produtor engolia o erro (so `log.error`) e o dialogo
+  // anunciava "Mensagem agendada!", fechava e apagava texto e anexo de algo nunca gravado.
+  it('rejeita quando o upload falha, para o dialogo nao anunciar sucesso', async () => {
+    mocks.upload.mockResolvedValueOnce({ error: { message: 'bucket indisponivel' } });
+    renderPanel();
+
+    await expect(scheduleAttachment(createFile())).rejects.toThrow(/bucket indisponivel/);
+    expect(mocks.scheduleMessage).not.toHaveBeenCalled();
+    expect(mocks.remove).not.toHaveBeenCalled();
+  });
+
+  it('rejeita quando a persistencia do agendamento falha', async () => {
+    mocks.scheduleMessage.mockRejectedValueOnce(new Error('insert falhou'));
+    renderPanel();
+
+    await expect(scheduleAttachment(createFile())).rejects.toThrow(/insert falhou/);
+    await waitFor(() => expect(mocks.remove).toHaveBeenCalledTimes(1));
+  });
 });

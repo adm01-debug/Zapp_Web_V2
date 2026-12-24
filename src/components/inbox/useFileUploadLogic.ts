@@ -336,6 +336,9 @@ export function useFileUploadLogic(opts: {
     if (!mountedRef.current) return;
     setUploading(false);
     setUploadStage(null);
+    // Progresso percentual so existe no envio em lote (item a item). Zerar aqui evita
+    // que a proxima abertura mostre a barra do lote anterior (E008).
+    setUploadProgress(0);
 
     if (errorCount === 0) {
       // Fecha SÓ quando tudo passou (antes o setTimeout(handleClose, 1000) descartava
@@ -364,7 +367,7 @@ export function useFileUploadLogic(opts: {
     try {
       success = await sendSingleQueueFile(qf, index);
     } finally {
-      if (mountedRef.current) setUploading(false);
+      if (mountedRef.current) { setUploading(false); setUploadStage(null); }
     }
     if (!mountedRef.current || !success) return;
     // Retry do item por item: sai da fila o que foi entregue; fecha quando não sobra nada.
