@@ -42,6 +42,11 @@ verify_jwt = false
 [functions.auth-login]
 verify_jwt = false
 
+# Porteiro pos-login (ADR-012 / E022): OAuth e token de passkey criam sessao no navegador;
+# esta edge aplica politica de rede + conta ativa e revoga a sessao na recusa. Exige o JWT do usuario.
+[functions.post-login-gate]
+verify_jwt = true
+
 # Catálogo de produtos — edge-only; endpoint e service role via Supabase Secrets.
 # verify_jwt=true é o default do CLI; declarado aqui para documentação explícita.
 [functions.promogifts-catalog]
