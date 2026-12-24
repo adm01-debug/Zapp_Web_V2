@@ -32,6 +32,7 @@ partir do código e falha quando:
 
 | Edge | Grupo | Âncora do chamador (arquivo:linha) |
 |---|---|---|
+| `ai-briefing-comercial` | A | `src/hooks/copilot/useBriefingComercial.ts:41` |
 | `ai-auto-tag` | B | `supabase/functions/assistant-gateway/index.ts:48` |
 | `assistant-gateway` | A | `src/lib/assistant/askGateway.ts:34` |
 | `ai-churn-analysis` | A | `src/components/ai/ChurnPredictionDashboard.tsx:131` |
