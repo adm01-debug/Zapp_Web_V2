@@ -4904,27 +4904,6 @@ export type Database = {
           },
         ]
       }
-      department_managers: {
-        Row: {
-          created_at: string
-          department_id: string
-          granted_by: string | null
-          profile_id: string
-        }
-        Insert: {
-          created_at?: string
-          department_id: string
-          granted_by?: string | null
-          profile_id: string
-        }
-        Update: {
-          created_at?: string
-          department_id?: string
-          granted_by?: string | null
-          profile_id?: string
-        }
-        Relationships: []
-      }
       departments: {
         Row: {
           created_at: string
@@ -15599,6 +15578,7 @@ export type Database = {
         }
         Returns: Json
       }
+      ai_utility_health: { Args: { p_window_hours?: number }; Returns: Json }
       app_bootstrap: { Args: never; Returns: Json }
       apply_chatbot_engine_cron: { Args: never; Returns: undefined }
       apply_client_wallet: { Args: { p_contact_id: string }; Returns: string }
@@ -17105,10 +17085,6 @@ export type Database = {
           weekly_target: number
         }[]
       }
-      grant_department_manager: {
-        Args: { p_department_id: string; p_profile_id: string }
-        Returns: Json
-      }
       grant_agent_achievement: {
         Args: {
           p_description: string
@@ -17225,14 +17201,6 @@ export type Database = {
       }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       is_admin_or_supervisor: { Args: { _user_id: string }; Returns: boolean }
-      is_department_manager: {
-        Args: { _department_id: string; _user_id: string }
-        Returns: boolean
-      }
-      is_department_manager_or_admin: {
-        Args: { _department_id: string; _user_id: string }
-        Returns: boolean
-      }
       is_contact_visible_to_user: {
         Args: { _contact_id: string; _user_id: string }
         Returns: boolean
@@ -17774,10 +17742,6 @@ export type Database = {
         }[]
       }
       reap_ai_jobs: { Args: never; Returns: number }
-      revoke_department_manager: {
-        Args: { p_department_id: string; p_profile_id: string }
-        Returns: Json
-      }
       reassign_absent_agents: {
         Args: { inactive_minutes?: number }
         Returns: number
