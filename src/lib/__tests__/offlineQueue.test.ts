@@ -429,7 +429,9 @@ describe('E009 — a fila não perde nem trava mensagens', () => {
   it('falha transitória reagenda sozinha (espera crescente) sem depender do evento online', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     try {
-      const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver() });
+      // `null` desliga a trava entre abas: a drenagem reagendada não pode depender
+      // do `settle` da trava (que também usa setTimeout).
+      const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver(), lock: null });
       await queue.enqueue(mensagem(1));
 
       const entregues: string[] = [];
@@ -456,7 +458,7 @@ describe('E009 — a fila não perde nem trava mensagens', () => {
   it('clear cancela o reagendamento: nada sobra nem é entregue depois do logout', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     try {
-      const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver() });
+      const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver(), lock: null });
       await queue.enqueue(mensagem(1));
 
       let tentativas = 0;
