@@ -11,6 +11,11 @@ Prioridades: P0 21 · P1 170 · P2 104 · P3 5. 142 etapas pedem o dono antes de
 
 **Segunda rodada:** os 520 itens que estavam adiados foram resolvidos: 335 etapas novas (E301 a E635), 22 já cobertos, 20 descartados. 50 perguntas em [decisões do dono](pendencias-300/decisoes-do-dono.md): etapa que depende de pergunta sem resposta não é executada; siga para a próxima. Faça primeiro as etapas P0 e P1 de todo o plano.
 
+## Como entregar este plano ao agente executor
+Copie o texto abaixo para o agente:
+
+> Execute o plano `docs/plans/PLANO_PENDENCIAS_300_ETAPAS_2026-12-23.md` do Zapp Web V2 (vai até a E635), começando pelas etapas P0 e P1 e seguindo as regras do próprio plano. As respostas do dono estão em `docs/plans/pendencias-300/decisoes-do-dono.md`. Para as etapas com cadeado, leia `/mnt/d/Backups/plano-zapp-261223/ANEXO-PRIVADO.md` e não copie o conteúdo para o GitHub.
+
 ## Anexo privado (obrigatório para as etapas 🔒)
 Este repositório é **público**. As etapas marcadas 🔒 descrevem falhas ainda abertas e por isso não são detalhadas aqui.
 Anexo, somente na máquina do dono: `/mnt/d/Backups/plano-zapp-261223/ANEXO-PRIVADO.md`.
