@@ -142,6 +142,7 @@ function loginDb(over: Record<string, (op: string) => DBResult> = {}) {
       ? { data: { id: "challenge-1" }, error: null }
       : { data: null, error: null },
     audit_logs: () => ({ data: null, error: null }),
+    profiles: () => ({ data: { is_active: true }, error: null }),
     ...over,
   });
 }
@@ -281,6 +282,42 @@ Deno.test("conta inativa (banida) -> 403, sem emitir sessão", async () => {
   assertEquals((await res.json()).error, "Account disabled");
   assertEquals(admin.linkCalls.length, 0);
   assertEquals(admin.rpcCalls.some((c) => c.fn === "is_account_locked"), false);
+});
+
+Deno.test("conta com perfil inativo -> 403 e nenhuma sessao (E003)", async () => {
+  const admin = fakeAdmin({
+    policy: allowedPolicy(),
+    db: loginDb({ profiles: () => ({ data: { is_active: false }, error: null }) }),
+  });
+  const rl = fakeRateLimit();
+
+  const res = await handleWebAuthn(post(authBody(), { "x-forwarded-for": IP }), {
+    admin,
+    enforceRateLimit: rl.enforceRateLimit,
+    verifyAuthenticationAssertion: okVerify,
+  });
+
+  assertEquals(res.status, 403);
+  assertEquals((await res.json()).error, "Account disabled");
+  assertEquals(admin.linkCalls.length, 0);
+});
+
+Deno.test("falha ao ler o perfil falha fechado -> 403 (E003)", async () => {
+  const admin = fakeAdmin({
+    policy: allowedPolicy(),
+    db: loginDb({ profiles: () => ({ data: null, error: { message: "db down" } }) }),
+  });
+  const rl = fakeRateLimit();
+
+  const res = await handleWebAuthn(post(authBody(), { "x-forwarded-for": IP }), {
+    admin,
+    enforceRateLimit: rl.enforceRateLimit,
+    verifyAuthenticationAssertion: okVerify,
+  });
+
+  assertEquals(res.status, 403);
+  assertEquals((await res.json()).error, "Account disabled");
+  assertEquals(admin.linkCalls.length, 0);
 });
 
 Deno.test("conta banida com banimento JÁ expirado segue o fluxo normal", async () => {
