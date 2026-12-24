@@ -102,7 +102,7 @@ describe('gestao de departamento — auditoria gravada pelo banco', () => {
       act(async () => {
         await result.current.mutateAsync({ profileId: 'perfil-1', profileName: 'Ana', actorName: 'Gestor' });
       }),
-    ).rejects.toThrow('Só admin ou supervisor pode mexer no time do departamento.');
+    ).rejects.toThrow('Só admin ou supervisor pode alterar os membros do departamento.');
   });
 
   it('remover a si mesmo e recusado pelo banco e explicado na tela', async () => {
@@ -113,7 +113,7 @@ describe('gestao de departamento — auditoria gravada pelo banco', () => {
       act(async () => {
         await result.current.mutateAsync({ profileId: 'eu', profileName: 'Eu', actorName: 'Eu' });
       }),
-    ).rejects.toThrow('Você não pode tirar a si mesmo do departamento.');
+    ).rejects.toThrow('Voce nao pode remover a si mesmo do departamento.');
   });
 
   it('motivo que o front nao conhece ainda chega legivel', async () => {
@@ -124,6 +124,6 @@ describe('gestao de departamento — auditoria gravada pelo banco', () => {
       act(async () => {
         await result.current.mutateAsync({ inviteId: 'inv-9', actorName: 'Gestor' });
       }),
-    ).rejects.toThrow('Não foi possível concluir (motivo_novo). Tente de novo.');
+    ).rejects.toThrow('Nao foi possivel concluir (motivo_novo).');
   });
 });
