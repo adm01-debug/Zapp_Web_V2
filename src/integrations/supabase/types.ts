@@ -3056,10 +3056,10 @@ export type Database = {
           last_seen_at: string | null
           latitude: number | null
           lead_origin: string | null
-          merged_at: string | null
-          merged_into_id: string | null
           lead_score: number | null
           longitude: number | null
+          merged_at: string | null
+          merged_into_id: string | null
           name: string
           neighborhood: string | null
           nickname: string | null
@@ -3111,6 +3111,8 @@ export type Database = {
           lead_origin?: string | null
           lead_score?: number | null
           longitude?: number | null
+          merged_at?: string | null
+          merged_into_id?: string | null
           name: string
           neighborhood?: string | null
           nickname?: string | null
@@ -3162,6 +3164,8 @@ export type Database = {
           lead_origin?: string | null
           lead_score?: number | null
           longitude?: number | null
+          merged_at?: string | null
+          merged_into_id?: string | null
           name?: string
           neighborhood?: string | null
           nickname?: string | null
@@ -3391,8 +3395,6 @@ export type Database = {
           created_at?: string
           id?: string
           notes?: string | null
-          merged_at?: string | null
-          merged_into_id?: string | null
           outcome?: string | null
         }
         Relationships: [
