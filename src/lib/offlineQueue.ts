@@ -109,8 +109,6 @@ export interface OfflineQueue {
   subscribe(listener: () => void): () => void;
   /** E009: `true` quando a fila sobrevive a fechar a aba (IndexedDB). */
   isDurable(): boolean;
-  /** E009: `true` quando a fila sobrevive a fechar a aba (IndexedDB). */
-  isDurable(): boolean;
   drain(deliver: (message: OfflineQueuedMessage) => Promise<void>, options?: OfflineQueueDrainOptions): Promise<OfflineQueueDrainResult>;
 }
 
