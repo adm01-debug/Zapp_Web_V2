@@ -94,13 +94,16 @@ export const supabaseStorage: SupabaseStorageAdapter = {
   },
   setItem: (key, value) => {
     const ls = obterLocalStorage();
+    console.log('DBG setItem', key, !!ls);
     if (!ls) {
       memoria.set(key, value);
       return;
     }
     try {
+      console.log('DBG tentando set');
       ls.setItem(key, value);
-    } catch {
+    } catch (e) {
+      console.log('DBG falhou', String(e));
       log.warn('storage do navegador indisponivel; sessao mantida so nesta aba');
       memoria.set(key, value);
       try {

@@ -2,69 +2,64 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const KEY = 'sb-tnnn-auth-token';
 
+/** Storage em memoria, como o `localStorage` de um navegador normal. */
+function storageFalso(comportamento: { falhaEscrita?: boolean; falhaLeitura?: boolean } = {}) {
+  const dados = new Map<string, string>();
+  return {
+    dados,
+    storage: {
+      getItem: (k: string) => {
+        if (comportamento.falhaLeitura) throw new DOMException('blocked', 'SecurityError');
+        return dados.get(k) ?? null;
+      },
+      setItem: (k: string, v: string) => {
+        if (comportamento.falhaEscrita) throw new DOMException('quota', 'QuotaExceededError');
+        dados.set(k, v);
+      },
+      removeItem: (k: string) => void dados.delete(k),
+    },
+  };
+}
+
+async function carregarAdapter() {
+  vi.resetModules();
+  return import('@/lib/safeStorage');
+}
+
 afterEach(() => {
   vi.unstubAllGlobals();
-  vi.resetModules();
-  // o adapter guarda a sessao em memoria por modulo: recarrega sempre limpo
-
 });
 
 describe('supabaseStorage (E003)', () => {
   it('grava e le no localStorage quando ele funciona', async () => {
-    const store = new Map<string, string>();
-    vi.stubGlobal('localStorage', {
-      getItem: (k: string) => store.get(k) ?? null,
-      setItem: (k: string, v: string) => void store.set(k, v),
-      removeItem: (k: string) => void store.delete(k),
-    });
-    const { supabaseStorage } = await import('@/lib/safeStorage');
+    const { storage, dados } = storageFalso();
+    vi.stubGlobal('localStorage', storage);
+    const { supabaseStorage } = await carregarAdapter();
 
     supabaseStorage.setItem(KEY, 'a');
-    expect(store.get(KEY)).toBe('a');
+    expect(dados.get(KEY)).toBe('a');
     expect(supabaseStorage.getItem(KEY)).toBe('a');
 
     supabaseStorage.removeItem(KEY);
-    expect(store.has(KEY)).toBe(false);
+    expect(dados.has(KEY)).toBe(false);
     expect(supabaseStorage.getItem(KEY)).toBeNull();
   });
 
-  it('cai para memoria quando o localStorage lanca cota estourada', async () => {
-    // o adapter congela o `localStorage` do primeiro uso no modulo, entao o
-    // stub precisa estar no lugar antes do import: por isso um setup dedicado.
-    vi.doMock('@/lib/safeStorage', async () => {
-      const real = await vi.importActual<typeof import('@/lib/safeStorage')>('@/lib/safeStorage');
-      return real;
-    });
-    const velho = new Map<string, string>([[KEY, 'sessao-de-outra-pessoa']]);
-    Object.defineProperty(window, 'localStorage', {
-      configurable: true,
-      value: {
-        getItem: () => null,
-        setItem: () => {
-          throw new DOMException('quota', 'QuotaExceededError');
-        },
-        removeItem: (k: string) => void velho.delete(k),
-      },
-    });
-    vi.resetModules();
-    const { supabaseStorage } = await import('@/lib/safeStorage');
+  it('cai para memoria quando a cota estoura e apaga o token antigo do disco', async () => {
+    const { storage, dados } = storageFalso({ falhaEscrita: true });
+    dados.set(KEY, 'sessao-de-outra-pessoa');
+    vi.stubGlobal('localStorage', storage);
+    const { supabaseStorage } = await carregarAdapter();
 
     expect(() => supabaseStorage.setItem(KEY, 'b')).not.toThrow();
     expect(supabaseStorage.getItem(KEY)).toBe('b');
     // o valor antigo sai do disco: ninguem reencontra a sessao anterior
-    expect(velho.has(KEY)).toBe(false);
+    expect(dados.has(KEY)).toBe(false);
   });
 
   it('nao derruba o app quando o storage inteiro esta bloqueado', async () => {
-    vi.stubGlobal('localStorage', undefined);
-    Object.defineProperty(window, 'localStorage', {
-      configurable: true,
-      get() {
-        throw new DOMException('blocked', 'SecurityError');
-      },
-    });
-    const { supabaseStorage } = await import('@/lib/safeStorage');
-    supabaseStorage.removeItem(KEY);
+    vi.stubGlobal('localStorage', storageFalso({ falhaLeitura: true, falhaEscrita: true }).storage);
+    const { supabaseStorage } = await carregarAdapter();
 
     expect(supabaseStorage.getItem(KEY)).toBeNull();
     expect(() => supabaseStorage.setItem(KEY, 'c')).not.toThrow();
