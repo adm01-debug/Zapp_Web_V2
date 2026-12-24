@@ -4,6 +4,7 @@ import { resetInstanceTokenCache } from "../_shared/evolution-instance-token.ts"
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- mocks estruturais dos
    clients Supabase (SupabaseClient e generico e nao e importavel no teste). */
+// deno-lint-ignore-file no-explicit-any -- idem: mocks estruturais.
 
 // E005: o auto-fix do diagnostico mandava o token da instancia PADRAO (ou a
 // EVOLUTION_API_KEY global) em TODAS as conexoes. Numa conexao B isso podia
@@ -11,7 +12,8 @@ import { resetInstanceTokenCache } from "../_shared/evolution-instance-token.ts"
 // apenas o token da propria conexao e que, sem token proprio, nao chama a
 // Evolution de jeito nenhum.
 
-const originalFetch = globalThis.fetch;
+// deno-lint-ignore no-explicit-any -- fetch global e reatribuido no teste.
+const originalFetch: typeof fetch = globalThis.fetch;
 const originalEnv = { ...Deno.env };
 
 function makeCallerClient(): any {
@@ -98,8 +100,8 @@ Deno.test("auto-fix usa o token da propria conexao, nunca a credencial do ambien
     const res = await handleWebhookDiagnostic(request("B"), {
       supabase: makeServiceClient({ B: "token-da-B" }),
       callerClient: makeCallerClient(),
-      requireAuthFn: async () => ({ userId: "admin-1" }),
-    } as any);
+      requireAuthFn: () => Promise.resolve({ userId: "admin-1" }),
+    } as unknown as Parameters<typeof handleWebhookDiagnostic>[1]);
     assertEquals(res.status, 200);
     const body = await res.json();
     assertEquals(calls.length, 1, "o reparo deve chamar a Evolution uma vez");
@@ -122,8 +124,8 @@ Deno.test("sem token proprio o auto-fix e pulado e nao chama a Evolution", async
     const res = await handleWebhookDiagnostic(request("B"), {
       supabase: makeServiceClient({ B: null }),
       callerClient: makeCallerClient(),
-      requireAuthFn: async () => ({ userId: "admin-1" }),
-    } as any);
+      requireAuthFn: () => Promise.resolve({ userId: "admin-1" }),
+    } as unknown as Parameters<typeof handleWebhookDiagnostic>[1]);
     assertEquals(res.status, 200);
     const body = await res.json();
     assertEquals(calls.length, 0, "sem credencial da conexao nao ha reparo");
