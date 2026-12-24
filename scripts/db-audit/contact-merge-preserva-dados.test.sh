@@ -151,6 +151,25 @@ seed() {
 
 # O stub le a "sessao" de opcoes passadas ao psql, de modo que a MESMA chamada ja
 # enxerga papel/hierarquia/uid corretos (set_config em chamada anterior nao vale).
+seed() {
+  psql_sql "
+    SET client_min_messages TO WARNING;
+    DELETE FROM public.contact_merge_audit;
+    DELETE FROM public.contact_merge_phone_history;
+    DELETE FROM public.contact_notes;
+    DELETE FROM public.crm_contact_links;
+    DELETE FROM public.contacts;
+    INSERT INTO public.contacts (id, name, phone, email, company) VALUES
+      ('11111111-1111-1111-1111-111111111111', 'Primario', '+5500000000011', NULL, NULL),
+      ('22222222-2222-2222-2222-222222222222', 'Secundario', '+5500000000022',
+       'secundario@example.com', 'Empresa do Secundario');
+    INSERT INTO public.contact_notes (id, contact_id, author_id, body) VALUES
+      ('33333333-3333-3333-3333-333333333333', '22222222-2222-2222-2222-222222222222', NULL, 'nota');
+  " >/dev/null
+}
+
+# O stub le a "sessao" de opcoes passadas ao psql, de modo que a MESMA chamada ja
+# enxerga papel/hierarquia/uid corretos (set_config em chamada anterior nao vale).
 MODO=()
 set_as_admin() { MODO=(-c "SET e010.admin='on'" -c "SET e010.role='authenticated'" -c "SET e010.uid='99999999-9999-9999-9999-999999999999'"); }
 set_as_agent() { MODO=(-c "SET e010.admin='off'" -c "SET e010.role='authenticated'" -c "SET e010.uid='88888888-8888-8888-8888-888888888888'"); }
@@ -193,12 +212,12 @@ expect_eq 'historia continua com 1 linha' '1' "$(psql_sql "SELECT count(*) FROM 
 # restore_contacts: recusa o mesclado e continua restaurando contato comum.
 seed
 set_as_admin
-psql_sql "SELECT public.merge_contacts_atomic('11111111-1111-1111-1111-111111111111', ARRAY['22222222-2222-2222-2222-222222222222']::uuid[], '{}'::jsonb)" >/dev/null
+sessao "SELECT public.merge_contacts_atomic('11111111-1111-1111-1111-111111111111', ARRAY['22222222-2222-2222-2222-222222222222']::uuid[], '{}'::jsonb)" >/dev/null
 expect_sqlstate 'restore_contacts recusa contato mesclado' 'Contato mesclado nao pode ser restaurado' \
   "SELECT public.restore_contacts(ARRAY['22222222-2222-2222-2222-222222222222']::uuid[])"
 psql_sql "SET client_min_messages TO WARNING; INSERT INTO public.contacts (id, name, phone, deleted_at) VALUES ('44444444-4444-4444-4444-444444444444','Comum','+5500000000044', now())" >/dev/null
 expect_eq 'restore_contacts continua restaurando contato comum na lixeira' '1' \
-  "$(psql_sql "SELECT public.restore_contacts(ARRAY['44444444-4444-4444-4444-444444444444']::uuid[])")"
+  "$(sessao "SELECT public.restore_contacts(ARRAY['44444444-4444-4444-4444-444444444444']::uuid[])")"
 
 # Permissao: atendente sem admin recebe 42501.
 seed
