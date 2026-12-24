@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4bd0f9fb1fe75cc8536af44bb783f81d0dbcce8a` (2026-12-23T20:30:37Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ebf087d84f416645f5ca9c81075526fa64212d04` (2026-12-23T20:32:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15586 |
 | arquivos_codigo | 5710 |
-| linhas_codigo | 1050699 |
+| linhas_codigo | 1050738 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -441,8 +441,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 105433 nós · 180495 arestas · 9150 comunidades · grafo do commit `4bd0f9fb`
-- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5698), vitest (1730), react (1596), lucide-react (1416), cn (1082), chat.ts (976), DashboardView.tsx (783), validation.ts (739), ref_node_fs (635), ref_https (553), TalkXOverview.tsx (483), e2e-isolated-runtime.unit.mjs (470)
+- 105434 nós · 180497 arestas · 9245 comunidades · grafo do commit `ebf087d8`
+- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5697), TalkXSuppression.tsx (1660), react (1646), vitest (1207), @tanstack/react-query (1203), button.tsx (1091), DashboardView.tsx (857), input.tsx (853), ref_node_fs (644), validation.ts (568), ExternalProductManagement.tsx (535), ref_https (512)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-23 `ebf087d8` feat(sla): mostra se o aviso de escalonamento já foi disparado (#3966)
 - 2026-12-23 `4bd0f9fb` fix(a11y): campo de contato e captura rapida mostram o anel de foco (#4112)
 - 2026-12-23 `8da90c00` fix(a11y): nomeia os botões de enviar do copiloto e do treinamento (#4480)
 - 2026-12-23 `b5cac104` fix(chat): devolve a altura dos botões acima do campo de resposta (#4479)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `95449ed4` chore(bitrix): remove as últimas citações operacionais ao Bitrix24 (#4349)
 - 2026-12-22 `43766016` feat(perfil): permite ao usuario corrigir o proprio nome e aniversario (resgate PR #4264) (#4368)
 - 2026-12-22 `26a0046d` chore(bitrix): Onda 1 da remoção — código, edges e travas saem do repositório (#4320)
-- 2026-12-22 `3348814a` docs(bitrix): tira citações do Bitrix24 que a Onda 1 deixa falsas (#4346)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

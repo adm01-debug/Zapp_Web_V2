@@ -12782,7 +12782,7 @@
     "useRunSlaViolationCheck",
     "useSlaViolations"
    ],
-   "linhas": 164,
+   "linhas": 168,
    "dominio": "hooks/sla",
    "tabelas": [
     "contacts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4bd0f9fb1fe75cc8536af44bb783f81d0dbcce8a",
+  "commit": "ebf087d84f416645f5ca9c81075526fa64212d04",
   "branch": "main",
-  "data_commit": "2026-12-23T20:30:37Z",
+  "data_commit": "2026-12-23T20:32:55-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ebf087d8",
+    "data": "2026-12-23",
+    "assunto": "feat(sla): mostra se o aviso de escalonamento já foi disparado (#3966)"
+   },
    {
     "sha": "4bd0f9fb",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "ee14dea6",
     "data": "2026-12-21",
     "assunto": "fix(ci): harness de banco enxerga a imagem baixada por digest (#4336)"
-   },
-   {
-    "sha": "fe6b5c49",
-    "data": "2026-12-21",
-    "assunto": "fix(talkx): religa o job de recalculo do RFM (X040) que ficou desligado (#4321)"
    }
   ],
-  "arquivos_mudados_7d": 517,
+  "arquivos_mudados_7d": 521,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -274,10 +274,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
     "mudancas": 5
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct087.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-f86.md",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15586,
   "arquivos_codigo": 5710,
-  "linhas_codigo": 1050699,
+  "linhas_codigo": 1050738,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2523,
-   "linhas": 425860
+   "linhas": 425881
   },
   "src/config": {
    "arquivos": 3,
@@ -788,7 +788,7 @@
   },
   "src/hooks": {
    "arquivos": 1214,
-   "linhas": 192428
+   "linhas": 192446
   },
   "src/i18n": {
    "arquivos": 2,

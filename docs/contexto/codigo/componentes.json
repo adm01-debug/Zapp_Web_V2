@@ -12173,7 +12173,7 @@
     "SLAEscalationPanel"
    ],
    "export_default": null,
-   "linhas": 147,
+   "linhas": 155,
    "dominio": "components/sla",
    "hooks_locais": [
     "useRunSlaViolationCheck",

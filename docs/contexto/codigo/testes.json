@@ -13699,12 +13699,12 @@
   {
    "arquivo": "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 152,
+   "linhas": 165,
    "testa": [
     "src/components/sla/SLAEscalationPanel.tsx",
     "src/hooks/sla/useSlaViolations.ts"
    ],
-   "casos": 8
+   "casos": 10
   },
   {
    "arquivo": "src/components/sla/__tests__/SLAHistoryDashboard.sem-dados-erro.test.tsx",
@@ -21805,11 +21805,11 @@
   {
    "arquivo": "src/hooks/sla/__tests__/useSlaViolations.test.tsx",
    "tipo": "unit",
-   "linhas": 95,
+   "linhas": 109,
    "testa": [
     "src/hooks/sla/useSlaViolations.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/sticker-picker/__tests__/useStickerPicker.exclusao.test.tsx",

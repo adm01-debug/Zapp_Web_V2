@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(sla): mostra se o aviso de escalonamento já foi disparado (#3966)",
    "fix(a11y): campo de contato e captura rapida mostram o anel de foco (#4112)",
    "fix(a11y): nomeia os botões de enviar do copiloto e do treinamento (#4480)",
    "fix(chat): devolve a altura dos botões acima do campo de resposta (#4479)",
-   "docs(design): auditoria de refinamento e plano de 150 etapas (#4478)",
-   "fix(edge): tira sync-call-records de novo e destrava a publicação (#4477)"
+   "docs(design): auditoria de refinamento e plano de 150 etapas (#4478)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
