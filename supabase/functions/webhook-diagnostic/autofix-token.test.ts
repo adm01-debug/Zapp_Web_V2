@@ -60,8 +60,10 @@ function stubEvolution(opts: { instanceToken: string | null }) {
       return Promise.resolve(new Response(JSON.stringify({ instance: { state: "open" } }), { status: 200 }));
     }
     if (url.includes("/instance/fetchInstances")) {
+      // URL errada de proposito: e o que dispara o reparo (severity critical).
       return Promise.resolve(new Response(JSON.stringify({
-        data: [{ name: "B", webhook: "" }],
+        data: [{ name: "B", webhook: "https://outro-dominio.test/webhook" }],
+        webhook: { url: "https://outro-dominio.test/webhook", events: ["MESSAGES_UPSERT"] },
       }), { status: 200 }));
     }
     return Promise.resolve(new Response("{}", { status: 200 }));
@@ -104,6 +106,7 @@ Deno.test("auto-fix usa o token da propria conexao, nunca a credencial do ambien
     } as unknown as Parameters<typeof handleWebhookDiagnostic>[1]);
     assertEquals(res.status, 200);
     const body = await res.json();
+    console.log("DBG", JSON.stringify(body));
     assertEquals(calls.length, 1, "o reparo deve chamar a Evolution uma vez");
     assertEquals(calls[0].apikey, "token-da-B");
     assertEquals(body.diagnostics?.[0]?.autoFix?.applied, true);
