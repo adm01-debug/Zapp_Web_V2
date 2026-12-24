@@ -1,0 +1,25 @@
+// Copyright 2018-2022 the Deno authors. All rights reserved. MIT license.
+// This module is browser compatible.
+
+/**
+ * Converts the input into a string. Objects, Sets and Maps are sorted so as to
+ * make tests less flaky
+ * @param v Value to be formatted
+ */
+export function format(v: unknown): string {
+  // deno-lint-ignore no-explicit-any
+  const { Deno } = globalThis as any;
+  return typeof Deno?.inspect === "function"
+    ? Deno.inspect(v, {
+      depth: Infinity,
+      sorted: true,
+      trailingComma: true,
+      compact: false,
+      iterableLimit: Infinity,
+      // getters should be true in assertEquals.
+      getters: true,
+    })
+    : `"${String(v).replace(/(?=["\\])/g, "\\")}"`;
+}
+
+// denoCacheMetadata={"headers":{"cf-ray":"a6e005d7df27fe9c-AMS","cross-origin-resource-policy":"same-origin","nel":"{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}","access-control-allow-headers":"*","access-control-allow-origin":"*","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; sandbox","content-type":"application/typescript; charset=utf-8","cache-control":"public, max-age=31536000, immutable","cache-status":"deno; hit","x-deno-trace-id":"9d7c5be102dae7e67535a405adf2e63f","accept-ranges":"bytes","server":"cloudflare,deployd","x-frame-options":"DENY","strict-transport-security":"max-age=63072000; includeSubDomains; preload","via":"HTTP/2 ams.vultr.prod.deno-cluster.net","date":"Tue, 22 Dec 2026 15:05:06 GMT","age":"204698","last-modified":"Thu, 27 Aug 2026 16:16:30 GMT","access-control-allow-methods":"GET, HEAD","referrer-policy":"strict-origin-when-cross-origin","content-length":"705","cf-cache-status":"HIT","server-timing":"fetchSource;dur=3221","cross-origin-embedder-policy":"same-origin","etag":"\"b063ce2f32a73bdf5f1275f744598c6e\"","cross-origin-opener-policy":"same-origin","report-to":"{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://b.nel.cloudflare.com/report?s=v2%3Ai54bcyXje4%2FaZ33TcUuWnA72","x-content-type-options":"nosniff"},"url":"https://deno.land/std@0.168.0/testing/_format.ts","time":1798156586}
