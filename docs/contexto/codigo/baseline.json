@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f3d7d6b562e1f03111e1d57c14a6f744a40ba7c7",
+  "commit": "252515eb315dc778cd6dfe541ce8d3d454123c93",
   "branch": "main",
-  "data_commit": "2026-12-24T17:39:07Z",
+  "data_commit": "2026-12-24T18:38:54Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "252515eb",
+    "data": "2026-12-24",
+    "assunto": "fix(db): liga security_invoker nas views evento_fila_saude e pode_fechar_sinais_pendentes (#4343)"
+   },
    {
     "sha": "f3d7d6b5",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "95449ed4",
     "data": "2026-12-22",
     "assunto": "chore(bitrix): remove as últimas citações operacionais ao Bitrix24 (#4349)"
-   },
-   {
-    "sha": "43766016",
-    "data": "2026-12-22",
-    "assunto": "feat(perfil): permite ao usuario corrigir o proprio nome e aniversario (resgate PR #4264) (#4368)"
    }
   ],
-  "arquivos_mudados_7d": 539,
+  "arquivos_mudados_7d": 540,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 815
+    "mudancas": 814
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -238,11 +238,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
-    "mudancas": 8
+    "arquivo": "docs/agentes/vercel-deploy.md",
+    "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/vercel-deploy.md",
+    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
     "mudancas": 7
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15607,
+  "arquivos_total": 15608,
   "arquivos_codigo": 5715,
   "linhas_codigo": 1051111,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 620,
   "edge_functions": 101,
   "tabelas": 278,
-  "migrations": 1307,
+  "migrations": 1308,
   "cron_jobs": 56,
   "testes": 3151,
   "workflows": 26,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f3d7d6b562e1f03111e1d57c14a6f744a40ba7c7",
+  "sha": "252515eb315dc778cd6dfe541ce8d3d454123c93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-24 18:18 UTC",
-  "files_total": 15471,
-  "code_files": 8906,
-  "code_lines": 1361043
+  "generated_at": "2026-12-24 21:19 UTC",
+  "files_total": 15472,
+  "code_files": 8907,
+  "code_lines": 1361100
  },
  "version": "1.3.2",
- "facts_hash": "a8783de39b17de5e",
+ "facts_hash": "f82a298feef2ec3f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3218,
+   ".sql": 3219,
    ".tsx": 2740,
    ".ts": 2306,
    ".mjs": 515,
@@ -58663,6 +58663,7 @@
    "supabase/migrations/20261221130000_x040_religa_job_recompute_purchase_metrics.sql",
    "supabase/migrations/20261221150000_valida_constraints_not_valid.sql",
    "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+   "supabase/migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql",
    "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -95384,8 +95385,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1307,
-   "lines": 142728,
+   "files": 1308,
+   "lines": 142785,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -305182,6 +305183,7 @@
    "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql",
    "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
    "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+   "supabase/migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -486214,6 +486216,11 @@
    "lines": 79,
    "uses_service_role": true
   },
+  "supabase/migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql": {
+   "path": "supabase/migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql",
+   "lines": 57,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql": {
    "path": "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
    "lines": 80
@@ -490326,10 +490333,19 @@
   }
  },
  "git": {
-  "sha": "f3d7d6b562e1f03111e1d57c14a6f744a40ba7c7",
+  "sha": "252515eb315dc778cd6dfe541ce8d3d454123c93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "252515eb",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(db): liga security_invoker nas views evento_fila_saude e pode_fechar_sinais_pendentes (#4343)",
+    "files": [
+     "supabase/migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql"
+    ]
+   },
    {
     "sha": "f3d7d6b5",
     "date": "2026-12-24",
@@ -490726,32 +490742,6 @@
      "docs/talkx/v4/inventario/G_telas_14_15_16.md",
      "docs/talkx/v4/inventario/H_motor_backend.md"
     ]
-   },
-   {
-    "sha": "68a73e0b",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore: regera grafo do Graphify com a main atual (#4350)",
-    "files": [
-     "docs/contexto/codigo/GRAPH_REPORT.md",
-     "docs/contexto/codigo/INDEX.md",
-     "docs/contexto/codigo/banco.json",
-     "docs/contexto/codigo/baseline.json",
-     "docs/contexto/codigo/componentes.json",
-     "docs/contexto/codigo/convencoes.json",
-     "docs/contexto/codigo/edge-functions.json",
-     "docs/contexto/codigo/ferramentas.json",
-     "docs/contexto/codigo/grafo-arestas.json",
-     "docs/contexto/codigo/grafo-graphify.json",
-     "docs/contexto/codigo/grafo.json",
-     "docs/contexto/codigo/hooks.json",
-     "docs/contexto/codigo/logica.json",
-     "docs/contexto/codigo/manifest.json",
-     "docs/contexto/codigo/modulos.json",
-     "docs/contexto/codigo/rotas.json",
-     "docs/contexto/codigo/scripts.json",
-     "docs/contexto/codigo/testes.json"
-    ]
    }
   ],
   "hot_files": [
@@ -490786,6 +490776,10 @@
    [
     "supabase/functions/get-sip-password/index.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql",
+    1
    ],
    [
     "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
@@ -490829,10 +490823,6 @@
    ],
    [
     "supabase/functions/auth-login/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/auth-login/index.ts",
     1
    ]
   ]
