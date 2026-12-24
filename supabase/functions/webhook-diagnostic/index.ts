@@ -293,11 +293,17 @@ export async function handleWebhookDiagnostic(req: Request, _injected?: WebhookD
       // 2d. Auto-fix if requested
       if (action === 'auto-fix' && (diag.webhookSeverity === 'critical' || diag.webhookSeverity === 'warning')) {
         try {
-          const fixRes = isGo()
+          // E005: o reparo usava a credencial da instancia padrao (ou a key global)
+          // para TODAS as conexoes. Agora usa o token da propria conexao; sem token
+          // proprio o reparo e pulado com aviso, nunca emprestando a da padrao.
+          const fixToken = await resolveInstanceToken(supabase, conn.instance_id);
+          const fixRes = !fixToken
+            ? null
+            : isGo()
             ? await fetch(`${evolutionUrl}/instance/connect`, {
                 method: 'POST',
                 headers: {
-                  apikey: Deno.env.get('EVOLUTION_INSTANCE_TOKEN') ?? evolutionKey,
+                  apikey: fixToken,
                   'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
@@ -309,7 +315,7 @@ export async function handleWebhookDiagnostic(req: Request, _injected?: WebhookD
               })
             : await fetch(`${evolutionUrl}/webhook/set/${conn.instance_id}`, {
             method: 'POST',
-            headers: { apikey: evolutionKey, 'Content-Type': 'application/json' },
+            headers: { apikey: fixToken, 'Content-Type': 'application/json' },
             body: JSON.stringify({
               url: `${supabaseUrl}/functions/v1/evolution-webhook`,
               webhookByEvents: false,
@@ -324,7 +330,9 @@ export async function handleWebhookDiagnostic(req: Request, _injected?: WebhookD
             }),
             signal: AbortSignal.timeout(15000),
           });
-          diag.autoFix = { applied: fixRes.ok, status: fixRes.status };
+          diag.autoFix = fixRes
+            ? { applied: fixRes.ok, status: fixRes.status }
+            : { applied: false, skipped: true, reason: 'credencial da conexao nao configurada' };
         } catch (e) {
           diag.autoFix = { applied: false, error: e instanceof Error ? e.message : 'failed' };
         }
