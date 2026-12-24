@@ -87,15 +87,12 @@ CREATE TABLE public.profiles (
 );
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 GRANT SELECT, INSERT, UPDATE ON public.profiles TO authenticated;
--- No stack real essas policies vem da migration 20260404165305:15-25 (dono
--- proprio). Aqui sao criadas antes dos INSERTs porque, com FORCE ROW LEVEL
--- SECURITY, sem policy de INSERT a carga inicial seria descartada em silencio
--- e o roteiro inteiro passaria a rodar sobre tabela vazia (falso passe).
+-- Policies de escrita do proprio perfil: reproduzem a producao
+-- (20260404165305:15-25). FORCE porque no stack real o dono das tabelas e um
+-- papel sem BYPASSRLS; no container quem cria e superusuario e, sem FORCE, o
+-- RLS nao se aplicaria e a prova passaria como se nao houvesse policy.
 CREATE POLICY "Users can update own non-sensitive profile fields" ON public.profiles
   FOR UPDATE TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
-CREATE POLICY "Admins can update any profile" ON public.profiles
-  FOR UPDATE TO authenticated USING (public.is_admin_or_supervisor(auth.uid()))
-  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));
 ALTER TABLE public.profiles FORCE ROW LEVEL SECURITY;
 
 INSERT INTO auth.users (id, email) VALUES
@@ -114,6 +111,12 @@ psql_sql "CREATE OR REPLACE FUNCTION public.is_admin_or_supervisor(p_user_id uui
 RETURNS boolean LANGUAGE sql STABLE AS \$\$
   SELECT COALESCE((SELECT p.role IN ('admin','supervisor') FROM public.profiles p WHERE p.user_id = p_user_id), false);
 \$\$;" >/dev/null
+
+# Policy de admin: depende de is_admin_or_supervisor, criada logo acima.
+# No stack real ela vem da migration que cria a funcao; aqui a ordem e a mesma.
+psql_sql "CREATE POLICY \"Admins can update any profile\" ON public.profiles
+  FOR UPDATE TO authenticated USING (public.is_admin_or_supervisor(auth.uid()))
+  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));" >/dev/null
 
 
 tgt="11111111-1111-1111-1111-111111111111"
