@@ -472,7 +472,7 @@ Resposta: **aprovada a recomendação** (dono, 2026-12-23).
 
 ## Terceira rodada (planos do Hermes): respostas
 
-Aprovadas em 2026-12-24, exceto a D67. Condições valem antes de executar; a aprovação não dispensa as regras do AGENTS.md para migration em produção, segredos, CI e exclusão de dados.
+Respondidas em 2026-12-24 (na D67 a resposta é não fazer). Condições valem antes de executar; a aprovação não dispensa as regras do AGENTS.md para migration em produção, segredos, CI e exclusão de dados.
 
 ## D51 🔒 (E639)
 Pergunta e opções no anexo privado.
@@ -607,7 +607,7 @@ Quer exportar a lista de ligações para planilha?
 - Não
 
 Recomendação: Sim, restrito a essas pessoas, porque o arquivo leva nome e telefone de clientes.
-Resposta: _pendente_ — a recomendação contraria o ADR-011 (o Zapp não exporta nem importa); o dono precisa decidir se abre exceção.
+Resposta: **não exportar** (dono, 2026-12-24): vale o ADR-011. A etapa E722 não deve ser executada.
 
 ## D68 (E729)
 Quer registrar na ficha como o cliente prefere ser atendido (canal, horário, tratamento, formato)?
