@@ -204,6 +204,7 @@ export async function handleMigrateMediaStorage(
             permanentUrl = await getBase64Fallback(
               supabase, evolutionUrl, evolutionKey, inst,
               msg.external_id, msg.message_type, msg.id, log,
+              await resolveInstanceToken(supabase, inst),
             );
             if (permanentUrl) break;
           }
@@ -301,13 +302,15 @@ async function getBase64Fallback(
   messageType: string,
   messageId: string,
   log: Logger,
+  instanceToken?: string | null,
 ): Promise<string | null> {
   try {
     const baseUrl = evolutionUrl.replace(/\/+$/, "");
     const resp = await evoFetch(baseUrl, evolutionKey,
       `/chat/getBase64FromMediaMessage/${instance}`,
       { message: { key: { id: externalId } }, convertToMp4: false },
-      (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }));
+      (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
+      undefined, undefined, instanceToken ?? undefined);
 
     if (!resp.ok) {
       log.warn(`getBase64 API error for ${messageId}`, { status: resp.status });
