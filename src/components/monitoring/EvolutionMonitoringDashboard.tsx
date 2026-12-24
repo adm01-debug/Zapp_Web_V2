@@ -22,6 +22,7 @@ import { MonitoringIncidents } from './MonitoringIncidents';
 import { MonitoringInboxSilence } from './MonitoringInboxSilence';
 import { MonitoringInstancePauses } from './MonitoringInstancePauses';
 import { MonitoringAuthEvents } from './MonitoringAuthEvents';
+import { MonitoringWebhookAuthEvents } from './MonitoringWebhookAuthEvents';
 import { DashboardSkeleton } from './MonitoringSkeletons';
 import { DeviceChatsPanel } from './DeviceChatsPanel';
 
@@ -430,6 +431,9 @@ export function EvolutionMonitoringDashboard() {
               transition={{ duration: 0.2 }}
             >
               <MonitoringAuthEvents />
+              <div className="mt-4">
+                <MonitoringWebhookAuthEvents />
+              </div>
             </motion.div>
           </TabsContent>
 
