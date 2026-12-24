@@ -106,8 +106,7 @@ describe('E008 - envio de anexo: progresso honesto e erro visivel', () => {
     await waitFor(() => expect(mocks.upload).toHaveBeenCalledTimes(1));
     expect(screen.queryByText(/0%/)).toBeNull();
     // Fase de upload (indeterminada) e depois a de envio: nenhuma das duas inventa %.
-    // eslint-disable-next-line no-console
-    console.log('HTML:', document.querySelector('[role="dialog"]')?.innerHTML.replace(/<[^>]+>/g, ' | '));
+
     await waitFor(() => expect(screen.getByText('Enviando...')).toBeTruthy());
     expect(screen.getByLabelText(/Enviando contrato\.pdf/)).toBeTruthy();
 
