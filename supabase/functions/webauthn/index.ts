@@ -111,6 +111,8 @@ export interface WebAuthnDeps {
   admin?: WebAuthnAdminClient;
   enforceRateLimit?: (key: string, maxRequests: number, windowMs: number) => PromiseLike<{ allowed: boolean }>;
   verifyAuthenticationAssertion?: VerifyAssertionFn;
+  /** E002: resolve a origem aceita do pedido (injet?vel nos testes). */
+  resolveOrigin?: (req: Request) => string | null;
   now?: () => number;
 }
 
@@ -380,22 +382,15 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
         if (!rl.allowed) return errorResponse('Rate limit exceeded', 429, req);
 
         const challenge = generateChallenge();
-        let allowCredentials: { id: string; type: 'public-key'; transports: string[] }[] = [];
-        let authUserId: string | null = null;
-
-        if (userEmail) {
-          const { data: userData } = await admin.auth.admin.listUsers();
-          const user = userData?.users?.find(u => u.email === userEmail);
-          if (user) {
-            authUserId = user.id;
-            const { data: credentials } = await admin.from('passkey_credentials').select('credential_id, transports').eq('user_id', user.id);
-            allowCredentials = (credentials || []).map((cred: { credential_id: string; transports: string[] | null }) => ({
-              id: cred.credential_id, type: 'public-key', transports: cred.transports || ['internal', 'hybrid'],
-            }));
-          }
-        }
-
-        await admin.from('webauthn_challenges').insert({ user_id: authUserId, challenge, type: 'authentication' });
+        // E002: NÃO existe “opções para este e-mail”. Antes daqui, listar usuários
+        // por e-mail e devolver `allowCredentials` dizia ao mundo se a conta existe,
+        // qual é e quais passkeys ela tem (e só a 1ª página de usuários era vista).
+        // Agora a resposta é a MESMA para qualquer pedido: sem `allowCredentials`,
+        // o navegador descobre a credencial residente do próprio autenticador. O
+        // e-mail que o cliente mandar é ignorado; o desafio é público (user_id
+        // nulo) e o dono só é resolvido depois da assinatura conferida.
+        const challenge = generateChallenge();
+        await admin.from('webauthn_challenges').insert({ user_id: null, challenge, type: 'authentication' });
 
         log.done(200, { action });
         return jsonResponse({
