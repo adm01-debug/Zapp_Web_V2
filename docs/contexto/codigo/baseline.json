@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "283bb331575b19b8515e723930fdd3c515b1344b",
+  "commit": "052956fd56fe0be2d4e20202a465c9cdcfc8af26",
   "branch": "main",
-  "data_commit": "2026-12-23T21:58:13-03:00",
+  "data_commit": "2026-12-24T02:05:29Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "052956fd",
+    "data": "2026-12-24",
+    "assunto": "docs(plans): plano de pendências do Zapp em 300 etapas (#4494)"
+   },
    {
     "sha": "283bb331",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "7287ac6d",
     "data": "2026-12-21",
     "assunto": "fix(integracoes): sinal de fechamento nao declara id do Zapp como contato do Singu (#4333)"
-   },
-   {
-    "sha": "fb820810",
-    "data": "2026-12-21",
-    "assunto": "feat(integracao): pedido formalizado do Champions vira conversao e receita no Talk X (#4312)"
    }
   ],
-  "arquivos_mudados_7d": 525,
+  "arquivos_mudados_7d": 532,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15589,
+  "arquivos_total": 15598,
   "arquivos_codigo": 5713,
   "linhas_codigo": 1050966,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 3150,
   "workflows": 26,
   "scripts": 477,
-  "docs_md": 4047
+  "docs_md": 4056
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

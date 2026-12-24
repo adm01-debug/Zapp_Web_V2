@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (5049)",
-   "Markdown (4047)",
+   "Markdown (4056)",
    "SQL (3211)",
    "JSON (1945)",
    "JavaScript (543)",
@@ -1543,12 +1543,12 @@
    "arquivos_md": 134
   },
   {
-   "pasta": "docs/design",
-   "arquivos_md": 65
+   "pasta": "docs/plans",
+   "arquivos_md": 68
   },
   {
-   "pasta": "docs/plans",
-   "arquivos_md": 59
+   "pasta": "docs/design",
+   "arquivos_md": 65
   },
   {
    "pasta": "docs/talkx",

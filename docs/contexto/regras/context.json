@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "283bb331575b19b8515e723930fdd3c515b1344b",
+  "sha": "052956fd56fe0be2d4e20202a465c9cdcfc8af26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-24 01:12 UTC",
-  "files_total": 15453,
+  "generated_at": "2026-12-24 07:01 UTC",
+  "files_total": 15462,
   "code_files": 8897,
   "code_lines": 1360097
  },
@@ -490109,10 +490109,27 @@
   }
  },
  "git": {
-  "sha": "283bb331575b19b8515e723930fdd3c515b1344b",
+  "sha": "052956fd56fe0be2d4e20202a465c9cdcfc8af26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "052956fd",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(plans): plano de pendências do Zapp em 300 etapas (#4494)",
+    "files": [
+     "docs/plans/PLANO_PENDENCIAS_300_ETAPAS_2026-12-23.md",
+     "docs/plans/pendencias-300/adiados.md",
+     "docs/plans/pendencias-300/descartados.md",
+     "docs/plans/pendencias-300/parte-1-E001-E050.md",
+     "docs/plans/pendencias-300/parte-2-E051-E100.md",
+     "docs/plans/pendencias-300/parte-3-E101-E150.md",
+     "docs/plans/pendencias-300/parte-4-E151-E200.md",
+     "docs/plans/pendencias-300/parte-5-E201-E250.md",
+     "docs/plans/pendencias-300/parte-6-E251-E300.md"
+    ]
+   },
    {
     "sha": "283bb331",
     "date": "2026-12-23",
@@ -490519,15 +490536,6 @@
     "files": [
      "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql"
     ]
-   },
-   {
-    "sha": "39f3762b",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "perf(inbox): computar o contexto de visibilidade uma vez, nao 2.543 vezes por chamada (#4311)",
-    "files": [
-     "supabase/migrations/20261219276000_inbox_unread_total_contexto_unico.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -490568,47 +490576,47 @@
     2
    ],
    [
+    "docs/plans/PLANO_PENDENCIAS_300_ETAPAS_2026-12-23.md",
+    1
+   ],
+   [
+    "docs/plans/pendencias-300/adiados.md",
+    1
+   ],
+   [
+    "docs/plans/pendencias-300/descartados.md",
+    1
+   ],
+   [
+    "docs/plans/pendencias-300/parte-1-E001-E050.md",
+    1
+   ],
+   [
+    "docs/plans/pendencias-300/parte-2-E051-E100.md",
+    1
+   ],
+   [
+    "docs/plans/pendencias-300/parte-3-E101-E150.md",
+    1
+   ],
+   [
+    "docs/plans/pendencias-300/parte-4-E151-E200.md",
+    1
+   ],
+   [
+    "docs/plans/pendencias-300/parte-5-E201-E250.md",
+    1
+   ],
+   [
+    "docs/plans/pendencias-300/parte-6-E251-E300.md",
+    1
+   ],
+   [
     "src/components/admin/CronJobsTab.tsx",
     1
    ],
    [
     "src/components/admin/LinkPreviewCacheMetricsCard.tsx",
-    1
-   ],
-   [
-    "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/useLinkPreviewCacheMetrics.ts",
-    1
-   ],
-   [
-    "src/components/sla/SLAEscalationPanel.tsx",
-    1
-   ],
-   [
-    "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/sla/__tests__/useSlaViolations.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/sla/useSlaViolations.ts",
-    1
-   ],
-   [
-    "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l11.md",
-    1
-   ],
-   [
-    "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l20.md",
-    1
-   ],
-   [
-    "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l25.md",
     1
    ]
   ]

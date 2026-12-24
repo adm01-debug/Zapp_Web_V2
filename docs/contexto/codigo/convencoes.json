@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(plans): plano de pendências do Zapp em 300 etapas (#4494)",
    "feat(admin): mostra métricas do cron de limpeza do cache de preview (#4492)",
    "feat(sla): mostra se o aviso de escalonamento já foi disparado (#3966)",
    "fix(a11y): campo de contato e captura rapida mostram o anel de foco (#4112)",
-   "fix(a11y): nomeia os botões de enviar do copiloto e do treinamento (#4480)",
-   "fix(chat): devolve a altura dos botões acima do campo de resposta (#4479)"
+   "fix(a11y): nomeia os botões de enviar do copiloto e do treinamento (#4480)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
