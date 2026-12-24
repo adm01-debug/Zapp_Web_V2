@@ -30,9 +30,13 @@ function normalizeEvoContact(contact: unknown): { remoteJid: string; name: strin
 }
 
 // Busca contatos na Evolution (v2: POST /chat/findContacts · GO: GET /user/contacts via tradutor).
-async function fetchEvolutionContacts(evolutionApiUrl: string, evolutionApiKey: string, instanceName: string): Promise<EvolutionContactPayload[]> {
+// E20: rota de instância — o token da conexão vai junto (sem ele a GO atende
+// pela instância da credencial global e sincroniza os contatos errados).
+async function fetchEvolutionContacts(
+  evolutionApiUrl: string, evolutionApiKey: string, instanceName: string, instanceToken?: string | null,
+): Promise<EvolutionContactPayload[]> {
   const resp = await evoFetch(evolutionApiUrl, evolutionApiKey,
-    `/chat/findContacts/${instanceName}`, { where: {} });
+    `/chat/findContacts/${instanceName}`, { where: {} }, undefined, undefined, undefined, instanceToken ?? undefined);
   if (!resp.ok) {
     const errText = await resp.text();
     throw new Error(`Evolution API error [${resp.status}]: ${errText}`);
