@@ -258,7 +258,7 @@ describe('ChatPanel — anexo agendado no path canônico do contato', () => {
   it('limpa o objeto do storage quando a persistência do agendamento falha', async () => {
     mocks.scheduleMessage.mockRejectedValueOnce(new Error('insert falhou'));
     renderPanel();
-    await scheduleAttachment(createFile());
+    await expect(scheduleAttachment(createFile())).rejects.toThrow(/insert falhou/);
 
     await waitFor(() => expect(mocks.remove).toHaveBeenCalledTimes(1));
     const [uploadedPath] = mocks.upload.mock.calls[0] as [string];
@@ -269,7 +269,7 @@ describe('ChatPanel — anexo agendado no path canônico do contato', () => {
   it('limpa o objeto quando a referência durável (locator) não é gerada', async () => {
     mocks.getPublicUrl.mockReturnValue({ data: null });
     renderPanel();
-    await scheduleAttachment(createFile());
+    await expect(scheduleAttachment(createFile())).rejects.toThrow(/refer?ncia dur?vel/i);
 
     await waitFor(() => expect(mocks.remove).toHaveBeenCalledTimes(1));
     expect(mocks.scheduleMessage).not.toHaveBeenCalled();
