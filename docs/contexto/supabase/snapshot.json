@@ -73747,7 +73747,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 471,
+          "code_total_files": 472,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -78335,9 +78335,13 @@
             {
               "file": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219286000_rebalance_fila_guarda_sem_substituto.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.run_queue_rebalance"
@@ -78350,7 +78354,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "6ff4eb6216007364",
+        "definition_sha": "0d26497fb43fbdf6",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -78384,9 +78388,13 @@
             {
               "file": "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261219286000_rebalance_fila_guarda_sem_substituto.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.run_queue_rebalance"
@@ -78399,7 +78407,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "80bb0c163260ef07",
+        "definition_sha": "c9b59d87056ed986",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -81351,9 +81359,13 @@
             {
               "file": "supabase/migrations/20261207010000_par078_cron_rebalance_observabilidade.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219286000_rebalance_fila_guarda_sem_substituto.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.run_queue_rebalance_tick"
@@ -81388,9 +81400,13 @@
             {
               "file": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219286000_rebalance_fila_guarda_sem_substituto.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -114645,6 +114661,12 @@
         "statements": 1,
         "statements_sha": "7887fd3da61762a1",
         "version": "20261219276000"
+      },
+      {
+        "name": "rebalance_fila_guarda_sem_substituto",
+        "statements": 2,
+        "statements_sha": "65ee007afabca8eb",
+        "version": "20261219286000"
       },
       {
         "name": "sla_violations_ciclo_vigente",

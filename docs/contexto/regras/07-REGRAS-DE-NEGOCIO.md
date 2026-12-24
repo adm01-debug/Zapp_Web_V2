@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ea9d216be9` · branch `main` · 2026-12-24 10:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `27770923b9` · branch `main` · 2026-12-24 11:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -933,7 +933,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `fn_toggle_user_meme_favorite` | Not authenticated | `supabase/migrations/20260619191426_101f55ed-e160-462e-9c33-a7f8f2dae8cf.sql` |
 | `fn_send_audio_meme` | Not authenticated | `supabase/migrations/20260619191426_101f55ed-e160-462e-9c33-a7f8f2dae8cf.sql` |
 | `fn_send_audio_meme` | Meme not found | `supabase/migrations/20260619191426_101f55ed-e160-462e-9c33-a7f8f2dae8cf.sql` |
-| `reassign_absent_agents` | reassign_absent_agents: requer perfil admin ou supervisor | `supabase/migrations/20260829040000_fix_reassign_absent_agents_last_seen_at.sql` |
 | `decrypt_gmail_token` | gmail_encryption_key ausente no vault; decrypt_gmail_token abortado | `supabase/migrations/20260903180000_fix_gmail_pgcrypto_schema.sql` |
 | `encrypt_gmail_token` | gmail_encryption_key ausente no vault; encrypt_gmail_token abortado | `supabase/migrations/20260903180000_fix_gmail_pgcrypto_schema.sql` |
 | `mark_first_response` | nao autorizado para o contato % | `supabase/migrations/20260903225000_sla_first_response_v2.sql` |
@@ -1208,7 +1207,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `increment_agent_messages` | p_type must be ''sent'' or ''received'', got % | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `prevent_conversation_task_field_forgery` | Sem permissao para atribuir este contato a task | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `prevent_conversation_task_field_forgery` | Sem permissao para alterar responsavel ou criador da task | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| `reassign_overloaded_agents` | reassign_overloaded_agents: requer perfil admin ou supervisor | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `record_multiplix_recipient_sent` | service_role_required | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `record_multiplix_recipient_sent` | invalid_multiplix_delivery_receipt | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `record_multiplix_recipient_sent` | multiplix_provider_receipt_already_recorded | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
@@ -1228,6 +1226,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transfer_team_conversation_department` | not_authorized | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `transfer_team_conversation_department` | conversation_not_found | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `transfer_team_conversation_department` | not_a_department_conversation | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
+| `trg_user_sessions_auth_session_guard` | auth_session_id nao pertence a este usuario | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
+| `revoke_auth_sessions` | scope invalido | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
 | … +876 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
@@ -5830,4 +5830,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * R2-INB-016 (item 312) — limite de caracteres do editor. O botão Enviar já era | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | payload acima do limite anunciado saía sem resistência. A recusa (com aviso, sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | R2-INB-016 (item 312): o limite mede o payload REAL deste envio — o mesmo número do | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| … +2062 linhas — lista completa em `context.json` | |
+| … +2064 linhas — lista completa em `context.json` | |

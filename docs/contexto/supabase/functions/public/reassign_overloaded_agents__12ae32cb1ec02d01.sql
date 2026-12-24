@@ -4,16 +4,22 @@ CREATE OR REPLACE FUNCTION public.reassign_overloaded_agents()
  SECURITY DEFINER
  SET search_path TO 'public', 'pg_temp'
 AS $function$
-DECLARE
-  v_overloaded RECORD;
-  v_new_agent UUID;
-  v_reassigned INTEGER := 0;
-  v_contact RECORD;
+DECLARE v_overloaded RECORD; v_new_agent UUID; v_reassigned INTEGER := 0; v_contact RECORD;
 BEGIN
-  -- Apenas admin/supervisor (ou service_role/cron). Agentes comuns bloqueados.
   IF (current_setting('request.jwt.claims', true)::jsonb->>'role') = 'authenticated'
      AND NOT public.is_admin_or_supervisor(auth.uid()) THEN
     RAISE EXCEPTION 'reassign_overloaded_agents: requer perfil admin ou supervisor';
+  END IF;
+  -- GUARDA: sem nenhum membro de fila com folga, o SELECT do laco interno devolve
+  -- NULL para TODO contato e nada e reatribuido. A condicao aqui e um superconjunto
+  -- da do laco (ignora a fila e a exclusao do proprio agente): vazia aqui implica
+  -- vazia la.
+  IF NOT EXISTS (
+    SELECT 1 FROM queue_members qm JOIN profiles p ON p.id = qm.profile_id
+    WHERE qm.is_active = true AND p.is_active = true
+      AND (p.max_chats IS NULL OR (SELECT COUNT(*) FROM contacts cc WHERE cc.assigned_to = p.id) < p.max_chats)
+  ) THEN
+    RETURN 0;
   END IF;
   FOR v_overloaded IN
     SELECT p.id AS agent_id, p.max_chats, COUNT(c.id) AS current_chats
@@ -35,11 +41,10 @@ BEGIN
         UPDATE contacts SET assigned_to = v_new_agent WHERE id = v_contact.id;
         INSERT INTO conversation_events (contact_id, event_type, from_agent_id, to_agent_id, metadata)
         VALUES (v_contact.id, 'overload_reassign', v_overloaded.agent_id, v_new_agent,
-                jsonb_build_object('reason', 'max_chats_exceeded', 'max_chats', v_overloaded.max_chats));
+                jsonb_build_object('reason','max_chats_exceeded','max_chats',v_overloaded.max_chats));
         v_reassigned := v_reassigned + 1;
       END IF;
     END LOOP;
   END LOOP;
   RETURN v_reassigned;
-END;
-$function$
+END; $function$
