@@ -106,6 +106,9 @@ export function useFileUploadLogic(opts: {
   // E008: 'preparing' (comprimindo/validando bytes) e 'sending' nao tem percentual
   // confiavel; so 'uploading' mostra numero, porque o upload emite progresso de verdade.
   const [uploadStage, setUploadStage] = useState<'preparing' | 'uploading' | 'sending' | null>(null);
+  // E008: falha de envio do arquivo unico fica na tela ate o usuario tentar de novo ou
+  // fechar o dialogo (antes so havia um toast que sumia com o arquivo intacto).
+  const [sendError, setSendError] = useState<string | null>(null);
   const [currentQueueIndex, setCurrentQueueIndex] = useState(0);
   // Objetos ja gravados + id logico por arquivo, ate a entrega confirmar. Sem isso o
   // retry refazia o upload (novo locator -> nova actionKey) e apagava o objeto que uma
@@ -163,36 +166,15 @@ export function useFileUploadLogic(opts: {
     return processed.sort((a, b) => (categoryOrder[a.validation.category || 'document'] ?? 99) - (categoryOrder[b.validation.category || 'document'] ?? 99));
   }, []);
 
-  // E008: o Storage reporta bytes enviados quando o XHR expoe o progresso. Sem isso a
-  // barra ficava em 0% do inicio ao fim do upload.
+  // E008: a API de upload do Storage instalada nao expoe progresso de bytes
+  // (uploadToSignedUrl nao tem onUploadProgress nesta versao). Em vez de uma barra
+  // travada em 0%, o upload roda como indeterminado: fase propria, sem percentual falso.
   const uploadWithProgress = useCallback(async (filePath: string, file: File) => {
-    if (typeof XMLHttpRequest === 'undefined') {
-      return supabase.storage.from('whatsapp-media').upload(filePath, file, { cacheControl: '31536000', upsert: false });
-    }
     setUploadStage('uploading');
     setUploadProgress(0);
-    return new Promise<{ error: { message: string } | null }>((resolve) => {
-      const concluir = (error: { message: string } | null) => {
-        if (mountedRef.current) setUploadStage('sending');
-        resolve({ error });
-      };
-      try {
-        void supabase.storage
-          .from('whatsapp-media')
-          .uploadToSignedUrl(filePath, '', file, {
-            cacheControl: '31536000',
-            upsert: false,
-            onUploadProgress: (evento) => {
-              if (!mountedRef.current || !evento.total) return;
-              setUploadProgress(Math.min(99, Math.round((evento.loaded / evento.total) * 100)));
-            },
-          } as never)
-          .then(({ error }) => concluir(error ? { message: error.message } : null))
-          .catch((err: unknown) => concluir({ message: err instanceof Error ? err.message : String(err) }));
-      } catch (err) {
-        concluir({ message: err instanceof Error ? err.message : String(err) });
-      }
-    });
+    const { error } = await supabase.storage.from('whatsapp-media').upload(filePath, file, { cacheControl: '31536000', upsert: false });
+    if (mountedRef.current) setUploadStage('sending');
+    return { error };
   }, []);
 
   const uploadFileToStorage = useCallback(async (file: File): Promise<UploadedPrivateObject> => {
@@ -240,6 +222,7 @@ export function useFileUploadLogic(opts: {
     setIsMultiMode(false);
     setCaption('');
     setCurrentQueueIndex(0);
+    setSendError(null);
     setIsDialogOpen(false);
   }, [filePreview, fileQueue, revokePreview]);
 
@@ -296,6 +279,7 @@ export function useFileUploadLogic(opts: {
     const file = filePreview.file;
     const category = filePreview.validation.category;
     const currentCaption = caption;
+    setSendError(null);
     toast.info('Enviando arquivo...', { id: 'file-upload', duration: 30000 });
     try {
       const sent = await sendFileViaApi(file, category, currentCaption);
@@ -309,6 +293,7 @@ export function useFileUploadLogic(opts: {
       const error = err instanceof Error ? err : new Error('Unknown error');
       log.error('Error sending file:', error);
       toast.error(error.message || 'Erro ao enviar arquivo', { id: 'file-upload' });
+      if (mountedRef.current) setSendError(error.message || 'Nao foi possivel enviar o arquivo.');
     }
   }, [filePreview, contactId, caption, handleClose, sendFileViaApi, onFileSelect, onFileSent]);
 
@@ -445,7 +430,7 @@ export function useFileUploadLogic(opts: {
 
   return {
     isDialogOpen, filePreview, fileQueue, isMultiMode, caption, setCaption,
-    uploading, uploadProgress, uploadStage, currentQueueIndex,
+    uploading, uploadProgress, uploadStage, currentQueueIndex, sendError,
     apiLoading, canSend, validFilesCount, totalQueueProgress,
     handleClose, handleSendFile, handleSendAllFiles, handleFileChange,
     handleExternalFile, handleExternalFiles, removeFromQueue, retryQueueFile,
