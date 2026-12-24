@@ -106,10 +106,8 @@ export function OfflineQueueIndicator({ className }: OfflineIndicatorProps) {
   const [processando, setProcessando] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!userId) {
-      setItens([]);
-      return;
-    }
+    // Sem sess?o n?o h? fila a mostrar: a lista fica vazia pela leitura abaixo.
+    if (!userId) return;
     let ativo = true;
     const recarregar = () => {
       void listOfflineQueueForCurrentUser()

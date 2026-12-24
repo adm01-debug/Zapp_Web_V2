@@ -44,7 +44,9 @@ export function useOfflineSendQueueDrain(): void {
 
   useEffect(() => {
     if (!userId) return;
-    // Fila durável (IndexedDB) sobrevive ao fechamento: nada a avisar.
+    // Fila durável (IndexedDB) sobrevive ao fechamento: nada a avisar. A checagem
+    // vem antes de qualquer espera — é o caso de todo dia, e não custa timer.
+    if (isOfflineQueueDurable()) return;
     let cancelado = false;
     const pedirConfirmacao = (event: BeforeUnloadEvent) => {
       event.preventDefault();
@@ -55,7 +57,7 @@ export function useOfflineSendQueueDrain(): void {
 
     const instalar = async () => {
       const pendentes = await listOfflineQueueForCurrentUser().catch(() => []);
-      if (cancelado || pendentes.length === 0 || isOfflineQueueDurable()) return;
+      if (cancelado || pendentes.length === 0) return;
       window.addEventListener('beforeunload', pedirConfirmacao);
     };
     void instalar();
