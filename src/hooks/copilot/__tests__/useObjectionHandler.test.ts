@@ -40,6 +40,14 @@ describe('useObjectionHandler', () => {
     expect(result.current.type).toBe('quantidade_minima');
   });
 
+  it('detecta quantidade mínima no feminino e em "pedido pequeno" (variantes que o órfão useMinQuantityAlternative pegava)', () => {
+    for (const clientText of ['Qual a quantidade mínima de vocês?', 'Qual a quantidade minima?', 'É um pedido pequeno, tudo bem?', 'Não preciso tanto assim.']) {
+      const { result } = renderHook(() => useObjectionHandler({ clientText }));
+      expect(result.current.detected, clientText).toBe(true);
+      expect(result.current.type, clientText).toBe('quantidade_minima');
+    }
+  });
+
   it('detecta objeção de concorrente', () => {
     const { result } = renderHook(() =>
       useObjectionHandler({ clientText: 'Cotei em outra empresa e ficou mais barato.' }),
