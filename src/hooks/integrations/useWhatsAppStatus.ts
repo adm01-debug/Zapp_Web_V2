@@ -74,36 +74,24 @@ const toTimestampNumber = (value?: number | string) => {
   return 0;
 };
 
-const buildPhoneNeedles = (phone: string) => {
-  const digits = normalizeDigits(phone);
-  if (!digits) return [];
-
-  const values = new Set<string>([digits]);
-  const withoutCountry = digits.startsWith('55') ? digits.slice(2) : digits;
-
-  values.add(withoutCountry);
-
-  if (withoutCountry.length >= 10) {
-    const areaCode = withoutCountry.slice(0, 2);
-    const localNumber = withoutCountry.slice(2);
-
-    values.add(localNumber);
-
-    if (localNumber.length === 9 && localNumber.startsWith('9')) {
-      values.add(localNumber.slice(1));
-      values.add(`${areaCode}${localNumber.slice(1)}`);
-      values.add(`55${areaCode}${localNumber.slice(1)}`);
-    }
-  }
-
-  return Array.from(values).filter((value) => value.length >= 8);
+/**
+ * E023: comparação por número COMPLETO (DDI+DDD+número). Antes o hook gerava
+ * sufixos de 8 dígitos e casava por `endsWith` nos dois sentidos — um contato de
+ * DDD diferente com o mesmo final aparecia na aba de outro.
+ */
+const normalizeFullNumber = (value?: string | null) => {
+  const digits = String(value ?? '').split('@')[0].replace(/\D/g, '');
+  return digits.length >= 10 && digits.length <= 15 ? digits : '';
 };
 
-const matchesPhone = (candidate: string | null | undefined, phoneNeedles: string[]) => {
-  const digits = normalizeDigits(candidate);
-  if (!digits) return false;
-
-  return phoneNeedles.some((needle) => digits.endsWith(needle) || needle.endsWith(digits));
+const statusMatchesNumber = (status: WhatsAppStatusMessage, number: string) => {
+  if (!number) return false;
+  const key = status.key;
+  const candidatos = [
+    status.remoteJid, status.remoteJidAlt, status.participant,
+    key?.remoteJid, key?.remoteJidAlt, key?.participant,
+  ];
+  return candidatos.some((candidato) => normalizeFullNumber(candidato) === number);
 };
 
 const extractStatusRecords = (data: unknown): WhatsAppStatusMessage[] => {
@@ -185,20 +173,7 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
       contact = fallback.data;
     }
 
-    let connectionId = contact?.whatsapp_connection_id;
-
-    if (!connectionId) {
-      // P0-1: contato sem conexão própria cai numa conexão viva — nunca na de
-      // teste do E2E. Lista curta (poucas conexões) filtrada aqui.
-      const { data: connections } = await supabase
-        .from('whatsapp_connections')
-        .select('id, instance_id, name')
-        .eq('status', 'connected')
-        .order('updated_at', { ascending: false })
-        .limit(10);
-
-      connectionId = withoutTestFixtureConnections(connections)[0]?.id;
-    }
+    const connectionId = contact?.whatsapp_connection_id;
 
     if (!connectionId) {
       return {
@@ -263,8 +238,7 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
       } else if (statusResult.status === 'fulfilled') {
         if (statusIndisponivelDefinitivo(statusResult.value)) statusIndisponivelPorInstancia.add(resolvedInstance);
         const allStatuses = extractStatusRecords(statusResult.value.data);
-        const phoneNeedles = buildPhoneNeedles(phone);
-        const normalizedContactName = contactName?.trim().toLowerCase() ?? null;
+        const fullNumber = normalizeFullNumber(phone);
 
         const contactStatuses = allStatuses
           .filter((status) => {
@@ -277,24 +251,8 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
             const isFromMe = status.fromMe ?? key.fromMe ?? false;
             if (isFromMe) return false;
 
-            const candidateFields = [
-              status.remoteJid,
-              status.remoteJidAlt,
-              status.participant,
-              key.remoteJid,
-              key.remoteJidAlt,
-              key.participant,
-              status.pushName,
-            ];
-
-            const phoneMatch = candidateFields.some((value) => matchesPhone(value, phoneNeedles));
-            const nameMatch = Boolean(
-              normalizedContactName &&
-                typeof status.pushName === 'string' &&
-                status.pushName.trim().toLowerCase() === normalizedContactName,
-            );
-
-            return phoneMatch || nameMatch;
+            // Sem casamento por `pushName`: homônimo não é o mesmo contato.
+            return statusMatchesNumber(status, fullNumber);
           })
           .sort((left, right) => toTimestampNumber(right.messageTimestamp) - toTimestampNumber(left.messageTimestamp));
 
