@@ -1,12 +1,8 @@
 import { useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { getLogger } from '@/lib/logger';
-import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
 import type { TeamMessageStatusType } from './teamMessageStatus';
 import { queryKeys } from './queryKeys';
-
-const log = getLogger('useTeamReadState');
 
 /**
  * Estado de leitura de UMA mensagem, agregado pela view
@@ -105,11 +101,8 @@ export function useTeamReadState(
 
   useEffect(() => {
     if (!conversationId || !hasOwnMessages) return;
-    // F88/PE-75: uma instância por consumidor (nome fixo devolvia o canal já inscrito
-    // e o `.on()` em canal inscrito lança erro no realtime-js 2.101).
-    let jaInscrito = false;
     const channel = supabase
-      .channel(`team-read-state-${conversationId}` + uniqueRealtimeTopic(''))
+      .channel(`team-read-state-${conversationId}`)
       // Sem filtro por `conversation_id`: a publicação replica
       // `team_message_receipts` com REPLICA IDENTITY DEFAULT (nenhuma migration
       // marca FULL), e filtrar por coluna que não é chave pode descartar o
@@ -119,16 +112,7 @@ export function useTeamReadState(
       .on('postgres_changes', { event: '*', schema: 'public', table: 'team_message_receipts' }, () => {
         queryClient.invalidateQueries({ queryKey: queryKeys.readState(conversationId) });
       })
-      .subscribe((status) => {
-        // F88: a queda do canal era silenciosa e o status de leitura ficava velho até
-        // o próximo evento. Loga o erro e refaz a leitura na re-inscrição.
-        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-          log.warn('team:read-state CHANNEL_ERROR', { conversationId, status });
-        }
-        if (status !== 'SUBSCRIBED') return;
-        if (jaInscrito) void queryClient.invalidateQueries({ queryKey: queryKeys.readState(conversationId) });
-        jaInscrito = true;
-      });
+      .subscribe();
     return () => { supabase.removeChannel(channel); };
   }, [conversationId, hasOwnMessages, queryClient]);
 
