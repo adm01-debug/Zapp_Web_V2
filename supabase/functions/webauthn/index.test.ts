@@ -46,10 +46,13 @@ function clientDataJSON(challenge: string, origin = ORIGIN, type = "webauthn.get
   return btoa(json).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
 }
 
+/** `origin: ""` no `headers` REMOVE a origem (pedido de p?gina sem allowlist). */
 function post(body: unknown, headers: Record<string, string> = {}): Request {
+  const all: Record<string, string> = { ...ORIGINS, ...headers, "content-type": "application/json" };
+  if (all.origin === "") delete all.origin;
   return new Request(FN_URL, {
     method: "POST",
-    headers: { ...ORIGINS, ...headers, "content-type": "application/json" },
+    headers: all,
     body: typeof body === "string" ? body : JSON.stringify(body),
   });
 }
