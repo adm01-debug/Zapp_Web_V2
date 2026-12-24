@@ -64596,9 +64596,13 @@
             {
               "file": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.check_sla_alert_events_tick"
@@ -64680,9 +64684,13 @@
             {
               "file": "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -78840,13 +78848,13 @@
           "triggers": [],
           "views": []
         },
-        "comment": "DASH-021: grava o desfecho do SLA de resolucao (resolved_at + resolution_breached) no ciclo mais recente do contato. Idempotente.",
+        "comment": "Fecha o ciclo de SLA mais recente do contato e grava resolution_breached. SECURITY DEFINER, contorna a policy \"Admins can update SLA\" de conversation_sla: so o trigger trg_sla_desfecho_resolucao e service_role podem executar. NAO conceder EXECUTE a authenticated -- p_resolved_at e controlado pelo chamador e permitiria fechar ciclo retrodatado.",
         "config": [
           "search_path=pg_catalog, public"
         ],
         "definition": null,
         "definition_sha": "15ba63a80e023e86",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -80399,9 +80407,13 @@
             {
               "file": "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.check_sla_alert_events",
@@ -83145,13 +83157,13 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Abre ou sobe a faixa da violacao de SLA de um contato. SECURITY DEFINER, escreve em sla_violations ignorando RLS e nao checa o chamador: so o banco (check_sla_violations, pelos crons sla-escalation) e service_role podem executar. NAO conceder EXECUTE a authenticated -- o parametro p_assigned_to permitiria fabricar violacao contra outro agente.",
         "config": [
           "search_path=pg_catalog, public"
         ],
         "definition": null,
         "definition_sha": "4a4f62ec490866bb",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -114689,6 +114701,12 @@
         "statements": 4,
         "statements_sha": "0dec2856eefa9b43",
         "version": "20261219316000"
+      },
+      {
+        "name": "rpc_sla_sem_execute_para_authenticated",
+        "statements": 4,
+        "statements_sha": "3c789896c2b2f588",
+        "version": "20261219326000"
       },
       {
         "name": "integ_pedido_formalizado_atribui_conversao_talkx",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fe4ea6766b85f91d33539e740cf0ddcc3f0a2e14",
+  "sha": "1e46b337938f531a62dd6f1ebbeb7634d1557de0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-24 13:50 UTC",
-  "files_total": 15466,
-  "code_files": 8901,
-  "code_lines": 1360512
+  "generated_at": "2026-12-24 14:39 UTC",
+  "files_total": 15467,
+  "code_files": 8902,
+  "code_lines": 1360648
  },
  "version": "1.3.2",
- "facts_hash": "fb26a220cb393971",
+ "facts_hash": "fc575d6393a3d199",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3213,
+   ".sql": 3214,
    ".tsx": 2740,
    ".ts": 2306,
    ".mjs": 515,
@@ -32805,16 +32805,15 @@
     ]
    },
    "register_first_response_internal": {
-    "args": "p_contact_id uuid, p_responded_at timestamptz, p_before_created_at timestamptz DEFAULT NULL",
+    "args": "p_contact_id uuid, p_responded_at timestamp with time zone, p_before_created_at timestamp with time zone DEFAULT NULL::timestamp with time zone",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261005151753_sla_first_response_granular.sql",
+    "src": "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_first_message_at timestamptz; BEGIN PERFORM pg_advisory_xact_lock(hashtextextended(p_contact_id::text, 42)); SELECT min(m.created_at) INTO v_first_message_at FROM public.messages m WHERE m.contact_id = p_contact_id AND m.sender = 'contact' AND m.created_at <= p_responded_at AND m.created_at > coalesce( (SELECT max(r.created_at) FROM public.messages r WHERE r.contact_id = p_contact_id AND r.sender = 'agent' AND r.status IN ('sent','delivered','read') AND r.created_at < coalesce(p_before_created_at, p_responded_at)), timestamptz '-infinity' ); IF v_first_message_at IS NULL THEN RETURN; END IF; INSERT INTO public.conversation_sla (contact_id, first_message_at, first_response_at, first …",
+    "body": "DECLARE v_first_message_at timestamptz; BEGIN PERFORM pg_advisory_xact_lock(hashtextextended(p_contact_id::text, 42)); SELECT min(m.created_at) INTO v_first_message_at FROM public.messages m WHERE m.contact_id = p_contact_id AND m.sender = 'contact' AND m.created_at <= p_responded_at AND m.created_at > coalesce( (SELECT max(r.created_at) FROM public.messages r WHERE r.contact_id = p_contact_id AND r.sender = 'agent' AND r.status IN ('sent','delivered','read') AND r.created_at < coalesce(p_before_created_at, p_responded_at)), timestamptz '-infinity' ); IF v_first_message_at IS NULL THEN RETURN; END IF; UPDATE public.conversation_sla cs SET first_response_at = p_responded_at, first_response_br …",
     "raises": [],
     "tables": [
-     "SET",
      "conversation_sla",
      "messages",
      "v_first_message_at"
@@ -58657,6 +58656,7 @@
    "supabase/migrations/20261219286000_rebalance_fila_guarda_sem_substituto.sql",
    "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
    "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql",
+   "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql",
    "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
    "supabase/migrations/20261221130000_x040_religa_job_recompute_purchase_metrics.sql",
    "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
@@ -78037,6 +78037,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "register_first_response_internal",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "resolve_applicable_first_response_minutes",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "talkx_compra_evento",
     "objkind": "table",
     "roles": "public, anon, authenticated",
@@ -95338,8 +95354,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1302,
-   "lines": 142197,
+   "files": 1303,
+   "lines": 142333,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -277151,16 +277167,15 @@
     ]
    },
    "register_first_response_internal": {
-    "args": "p_contact_id uuid, p_responded_at timestamptz, p_before_created_at timestamptz DEFAULT NULL",
+    "args": "p_contact_id uuid, p_responded_at timestamp with time zone, p_before_created_at timestamp with time zone DEFAULT NULL::timestamp with time zone",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261005151753_sla_first_response_granular.sql",
+    "src": "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_first_message_at timestamptz; BEGIN PERFORM pg_advisory_xact_lock(hashtextextended(p_contact_id::text, 42)); SELECT min(m.created_at) INTO v_first_message_at FROM public.messages m WHERE m.contact_id = p_contact_id AND m.sender = 'contact' AND m.created_at <= p_responded_at AND m.created_at > coalesce( (SELECT max(r.created_at) FROM public.messages r WHERE r.contact_id = p_contact_id AND r.sender = 'agent' AND r.status IN ('sent','delivered','read') AND r.created_at < coalesce(p_before_created_at, p_responded_at)), timestamptz '-infinity' ); IF v_first_message_at IS NULL THEN RETURN; END IF; INSERT INTO public.conversation_sla (contact_id, first_message_at, first_response_at, first …",
+    "body": "DECLARE v_first_message_at timestamptz; BEGIN PERFORM pg_advisory_xact_lock(hashtextextended(p_contact_id::text, 42)); SELECT min(m.created_at) INTO v_first_message_at FROM public.messages m WHERE m.contact_id = p_contact_id AND m.sender = 'contact' AND m.created_at <= p_responded_at AND m.created_at > coalesce( (SELECT max(r.created_at) FROM public.messages r WHERE r.contact_id = p_contact_id AND r.sender = 'agent' AND r.status IN ('sent','delivered','read') AND r.created_at < coalesce(p_before_created_at, p_responded_at)), timestamptz '-infinity' ); IF v_first_message_at IS NULL THEN RETURN; END IF; UPDATE public.conversation_sla cs SET first_response_at = p_responded_at, first_response_br …",
     "raises": [],
     "tables": [
-     "SET",
      "conversation_sla",
      "messages",
      "v_first_message_at"
@@ -324820,6 +324835,22 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "register_first_response_internal",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "resolve_applicable_first_response_minutes",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql"
    },
    {
     "kind": "revoke",
@@ -486076,6 +486107,10 @@
    "path": "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql",
    "lines": 109
   },
+  "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql": {
+   "path": "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql",
+   "lines": 136
+  },
   "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql": {
    "path": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
    "lines": 432,
@@ -490197,10 +490232,19 @@
   }
  },
  "git": {
-  "sha": "fe4ea6766b85f91d33539e740cf0ddcc3f0a2e14",
+  "sha": "1e46b337938f531a62dd6f1ebbeb7634d1557de0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "1e46b337",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(sla): grava a primeira resposta no ciclo aberto em vez de criar um ciclo novo a cada resposta (#4322)",
+    "files": [
+     "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql"
+    ]
+   },
    {
     "sha": "fe4ea676",
     "date": "2026-12-24",
@@ -490620,18 +490664,6 @@
     "files": [
      "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql"
     ]
-   },
-   {
-    "sha": "fb820810",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(integracao): pedido formalizado do Champions vira conversao e receita no Talk X (#4312)",
-    "files": [
-     "docs/integracoes/EVENTOS_INBOX.md",
-     "docs/pendencias/nega-cios-ganhos-do-bitrix24-a-contact-purchases-x039.md",
-     "supabase/functions/_shared/__tests__/pedido-formalizado-talkx-db.test.ts",
-     "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -490664,8 +490696,8 @@
     2
    ],
    [
-    "docs/pendencias/nega-cios-ganhos-do-bitrix24-a-contact-purchases-x039.md",
-    2
+    "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql",
+    1
    ],
    [
     "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql",

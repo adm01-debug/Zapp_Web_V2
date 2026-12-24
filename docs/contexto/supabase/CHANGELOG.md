@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 14:38 UTC
+
+- **functions** alterado (5): `public.check_sla_alert_events()`, `public.check_sla_violations()`, `public.record_sla_resolution_outcome(p_contact_id uuid, p_resolved_at timestamp with time zone)`, `public.resolve_applicable_first_response_minutes(p_contact_id uuid)`, `public.sla_violation_upsert(p_contact_id uuid, p_queue_id uuid, p_assigned_to uuid, p_tipo text, p_faixa integer, p_target integer, p_elapsed integer)`
+- **migrations** adicionado (1): `20261219326000_rpc_sla_sem_execute_para_authenticated`
+
 ## 2026-12-24 13:49 UTC
 
 - **functions** alterado (2): `public.record_sla_resolution_outcome(p_contact_id uuid, p_resolved_at timestamp with time zone)`, `public.register_first_response_internal(p_contact_id uuid, p_responded_at timestamp with time zone, p_before_created_at timestamp with time zone)`

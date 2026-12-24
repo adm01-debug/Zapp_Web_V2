@@ -1313,5 +1313,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261219296000 | [sla_violations_ciclo_vigente](migrations/20261219296000_sla_violations_ciclo_vigente.sql) | 1 |
 | 20261219306000 | [sla_reabertura_simetrica](migrations/20261219306000_sla_reabertura_simetrica.sql) | 1 |
 | 20261219316000 | [sla_ciclo_unico_por_conversa](migrations/20261219316000_sla_ciclo_unico_por_conversa.sql) | 4 |
+| 20261219326000 | [rpc_sla_sem_execute_para_authenticated](migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql) | 4 |
 | 20261221120000 | [integ_pedido_formalizado_atribui_conversao_talkx](migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql) | 30 |
 | 20261221130000 | [x040_religa_job_recompute_purchase_metrics](migrations/20261221130000_x040_religa_job_recompute_purchase_metrics.sql) | 1 |

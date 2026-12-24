@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fe4ea6766b85f91d33539e740cf0ddcc3f0a2e14",
+  "commit": "1e46b337938f531a62dd6f1ebbeb7634d1557de0",
   "branch": "main",
-  "data_commit": "2026-12-24T12:57:28Z",
+  "data_commit": "2026-12-24T13:41:49Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "1e46b337",
+    "data": "2026-12-24",
+    "assunto": "fix(sla): grava a primeira resposta no ciclo aberto em vez de criar um ciclo novo a cada resposta (#4322)"
+   },
    {
     "sha": "fe4ea676",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "af0ce6f8",
     "data": "2026-12-22",
     "assunto": "docs(bitrix): marca como cancelados os itens de docs que dependiam do Bitrix24 (Onda 1) (#4315)"
-   },
-   {
-    "sha": "68a73e0b",
-    "data": "2026-12-22",
-    "assunto": "chore: regera grafo do Graphify com a main atual (#4350)"
    }
   ],
-  "arquivos_mudados_7d": 534,
+  "arquivos_mudados_7d": 535,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15602,
+  "arquivos_total": 15603,
   "arquivos_codigo": 5715,
   "linhas_codigo": 1051111,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 620,
   "edge_functions": 101,
   "tabelas": 278,
-  "migrations": 1302,
+  "migrations": 1303,
   "cron_jobs": 56,
   "testes": 3151,
   "workflows": 26,
