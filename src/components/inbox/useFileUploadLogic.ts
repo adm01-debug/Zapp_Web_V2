@@ -170,11 +170,7 @@ export function useFileUploadLogic(opts: {
   // (uploadToSignedUrl nao tem onUploadProgress nesta versao). Em vez de uma barra
   // travada em 0%, o upload roda como indeterminado: fase propria, sem percentual falso.
   const uploadWithProgress = useCallback(async (filePath: string, file: File) => {
-    // eslint-disable-next-line no-console
-    console.log('DBG upload inicio');
     setUploadStage('uploading');
-    // eslint-disable-next-line no-console
-    console.log('DBG stage uploading setado');
     setUploadProgress(0);
     const { error } = await supabase.storage.from('whatsapp-media').upload(filePath, file, { cacheControl: '31536000', upsert: false });
     if (mountedRef.current) setUploadStage('sending');
@@ -182,8 +178,6 @@ export function useFileUploadLogic(opts: {
   }, []);
 
   const uploadFileToStorage = useCallback(async (file: File): Promise<UploadedPrivateObject> => {
-    // eslint-disable-next-line no-console
-    console.log('DBG uploadFileToStorage', !!contactId);
     if (!contactId) throw new Error('Selecione uma conversa antes de enviar um arquivo.');
     if (mountedRef.current) setUploadStage('preparing');
 
