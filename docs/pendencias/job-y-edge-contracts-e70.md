@@ -1,6 +1,6 @@
 # E70 — Job "🦕 Edge contracts"
 
-- **Estado**: ✅ IMPLEMENTADO (13/12/2026)
+- **Estado**: NÃO IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
 
@@ -16,7 +16,6 @@ Job "🦕 Edge contracts".
 - **Planejado**: Separar Deno/Go do lint
 - **Existe hoje** (evidência da auditoria): Deno/Go dentro de lint-and-typecheck (ci.yml:71-103)
 - **Falta**: Criar job
-- **Conferido em 13/12/2026 (`main`)**: o job existe e é obrigatório — `.github/workflows/ci.yml:267` define `edge-contracts` (`deno test` só em `supabase/functions`), e `ci.yml:475` o lista em `needs` do `ci-gate`, com o resultado conferido em `ci.yml:483`. Histórico: commit `532aa09bae6d` ("feat: E70 — job Edge contracts separado do node-scripts", #2297). O run `49154238525` (main, 13/12) mostra `✅ Edge contracts` concluído com sucesso: o job roda de verdade a cada PR.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
