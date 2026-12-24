@@ -238,11 +238,17 @@ export function useOfflineStatus() {
       // tick (dois prazos de 3 s).
       if (!isOnlineRef.current) {
         setWasOffline(true);
-        if (wasOfflineTimerRef.current) clearTimeout(wasOfflineTimerRef.current);
-        wasOfflineTimerRef.current = setTimeout(() => {
+        // Um prazo novo SUBSTITUI o anterior: limpar e trocar o id na mesma ref
+        // garante que s? o ?ltimo aviso tenha prazo vivo para o unmount limpar.
+        if (wasOfflineTimerRef.current) {
+          clearTimeout(wasOfflineTimerRef.current);
           wasOfflineTimerRef.current = null;
+        }
+        const prazo = setTimeout(() => {
+          if (wasOfflineTimerRef.current === prazo) wasOfflineTimerRef.current = null;
           setWasOffline(false);
         }, 3000);
+        wasOfflineTimerRef.current = prazo;
       }
       isOnlineRef.current = true;
       setIsOnline(true);
