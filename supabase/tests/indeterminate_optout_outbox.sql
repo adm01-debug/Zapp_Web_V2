@@ -107,6 +107,13 @@ CREATE TABLE public.whatsapp_connections (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid()
 );
 
+CREATE TABLE public.feature_flags (
+  key     text PRIMARY KEY,
+  enabled boolean NOT NULL DEFAULT false
+);
+
+-- feature_flags desligada = sem reabertura de conversa (comportamento da main).
+
 -- inbound_message_effects é criada pela própria migration sob teste.
 
 CREATE TABLE public.contacts (
