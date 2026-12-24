@@ -1679,7 +1679,7 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       const data = await response.json();
       if (data?.error === true) return new Response(JSON.stringify(data), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       const records = Array.isArray(data?.messages?.records) ? data.messages.records : [];
-      const doContato = records.filter((registro) => statusRecordMatchesNumber(registro, statusNumber));
+      const doContato = (records as unknown[]).filter((registro) => statusRecordMatchesNumber(registro, statusNumber));
       return new Response(JSON.stringify(doContato), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
 
@@ -1700,7 +1700,7 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       if (!cota.allowed) {
         return new Response(JSON.stringify({ error: true, message: 'Muitas consultas de números. Aguarde um pouco.' }), {
           status: 429,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': String(Math.ceil((cota.resetIn ?? CHECK_NUMBERS_WINDOW_MS) / 1000)) },
+          headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': String(Math.ceil(CHECK_NUMBERS_WINDOW_MS / 1000)) },
         });
       }
       return await proxy(`/chat/whatsappNumbers/${instance}`, 'POST', { numbers });

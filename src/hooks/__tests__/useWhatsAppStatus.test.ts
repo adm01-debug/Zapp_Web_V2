@@ -12,31 +12,17 @@ vi.mock('@/integrations/supabase/client', () => ({
       if (table === 'contacts') {
         return {
           select: () => ({
-            eq: () => ({
-              maybeSingle: () => mockMaybeSingle(),
+            eq: (coluna: string, valor: string) => ({
+              maybeSingle: () => mockMaybeSingle(coluna, valor),
             }),
           }),
         };
       }
-      // whatsapp_connections
+      // whatsapp_connections — E023: sem fallback de "primeira conexão viva";
+      // só a conexão do próprio contato.
       return {
         select: () => ({
-          eq: (_: string, val: string) => {
-            if (val === 'connected') {
-              // Fallback (P0-1): lista ordenada de conexões vivas, filtrada no hook
-              // para nunca cair na conexão de teste do E2E. O mock de linha única
-              // vira lista de 0/1 item.
-              return {
-                order: () => ({
-                  limit: async () => {
-                    const r = await mockMaybeSingle();
-                    return { data: r?.data ? [r.data] : [], error: r?.error ?? null };
-                  },
-                }),
-              };
-            }
-            return { maybeSingle: () => mockMaybeSingle() };
-          },
+          eq: (coluna: string, valor: string) => ({ maybeSingle: () => mockMaybeSingle(coluna, valor) }),
         }),
       };
     },
@@ -80,10 +66,7 @@ describe('useWhatsAppStatus', () => {
 
   // ========== NO CONNECTION ==========
   it('sets error when no WhatsApp connection available', async () => {
-    mockMaybeSingle
-      .mockResolvedValueOnce({ data: null }) // contact lookup (original phone)
-      .mockResolvedValueOnce({ data: null }) // contact lookup (cleaned phone fallback)
-      .mockResolvedValueOnce({ data: null }); // fallback connection
+    mockMaybeSingle.mockResolvedValue({ data: null }); // contato não encontrado
 
     const { result } = renderHook(() => useWhatsAppStatus('+5511999999999'));
 
@@ -115,22 +98,17 @@ describe('useWhatsAppStatus', () => {
     expect(result.current.presence.loading).toBe(false);
   });
 
-  // ========== FALLBACK CONNECTION ==========
-  it('uses fallback connection when contact has no whatsapp_connection_id', async () => {
-    mockMaybeSingle
-      .mockResolvedValueOnce({ data: { whatsapp_connection_id: null } }) // contact without connection
-      .mockResolvedValueOnce({ data: { id: 'fallback1', instance_id: 'inst-fallback' } }) // fallback
-      .mockResolvedValueOnce({ data: { instance_id: 'inst-fallback' } }); // connection details
-
-    mockInvoke
-      .mockResolvedValueOnce({ data: [] });
+  // ========== SEM FALLBACK (E023) ==========
+  it('contato sem whatsapp_connection_id não cai em outra conexão — erro claro', async () => {
+    mockMaybeSingle.mockResolvedValueOnce({ data: { whatsapp_connection_id: null } });
 
     const { result } = renderHook(() => useWhatsAppStatus('+5511888888888'));
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });
-    expect(result.current.error).toBeNull();
+    expect(result.current.error).toBe('Sem conexão WhatsApp disponível');
+    expect(mockInvoke).not.toHaveBeenCalled();
   });
 
   // ========== API ERROR HANDLING ==========
@@ -224,11 +202,8 @@ describe('useWhatsAppStatus', () => {
   });
 
   // ========== P0-1: conexão de teste do E2E nunca é fallback ==========
-  it('ignora a conexão de teste do E2E no fallback (sem conexão real → erro)', async () => {
-    mockMaybeSingle
-      .mockResolvedValueOnce({ data: null })
-      .mockResolvedValueOnce({ data: null })
-      .mockResolvedValueOnce({ data: { id: 'e2e', instance_id: 'E2E_FIXTURE', name: '[E2E] Conexão WhatsApp Teste' } });
+  it('sem contato local não consulta o provedor (nem cai na conexão de teste do E2E)', async () => {
+    mockMaybeSingle.mockResolvedValue({ data: null });
 
     const { result } = renderHook(() => useWhatsAppStatus('+5511999999999'));
 
@@ -285,5 +260,88 @@ describe('useWhatsAppStatus', () => {
     const segundo = renderHook(() => useWhatsAppStatus('5511999999999'));
     await waitFor(() => expect(segundo.result.current.loading).toBe(false));
     expect(statusCalls()).toBe(2);
+  });
+
+  // ========== E023: recorte por número COMPLETO e resposta fora de ordem ==========
+  it('não casa sufixo: DDD diferente com o mesmo final não aparece', async () => {
+    comConexao();
+    mockInvoke.mockResolvedValueOnce({
+      data: [
+        { key: { remoteJid: '5511999999999@s.whatsapp.net', id: 'certo', fromMe: false } },
+        { key: { remoteJid: '5521999999999@s.whatsapp.net', id: 'outro-ddd', fromMe: false } },
+        // 9º dígito ausente: não é o mesmo número
+        { key: { remoteJid: '551199999999@s.whatsapp.net', id: 'sem-nono', fromMe: false } },
+      ],
+    });
+
+    const { result } = renderHook(() => useWhatsAppStatus('5511999999999'));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(result.current.statusMessages.map((s) => s.key?.id)).toEqual(['certo']);
+  });
+
+  it('não casa por pushName: homônimo não é o mesmo contato', async () => {
+    comConexao();
+    mockInvoke.mockResolvedValueOnce({
+      data: [
+        { key: { remoteJid: '5511999999999@s.whatsapp.net', id: 'certo', fromMe: false } },
+        { key: { remoteJid: '5531888888888@s.whatsapp.net', id: 'homonimo', fromMe: false }, pushName: 'Joao' },
+      ],
+    });
+
+    const { result } = renderHook(() => useWhatsAppStatus('5511999999999'));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(result.current.statusMessages.map((s) => s.key?.id)).toEqual(['certo']);
+  });
+
+  it('manda o number do contato na chamada (recorte no servidor)', async () => {
+    comConexao();
+    mockInvoke.mockResolvedValueOnce({ data: [] });
+
+    const { result } = renderHook(() => useWhatsAppStatus('+5511999999999'));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    const [, opcoes] = mockInvoke.mock.calls[0] as [string, { body: { number?: string } }];
+    expect(opcoes.body.number).toBe('5511999999999');
+  });
+
+  it('troca rápida de contato: resposta atrasada do anterior é descartada', async () => {
+    // Contato A: a busca da conexão fica pendente (o contato muda no meio).
+    // Contato B: conexão pronta e status "do-B" na hora. A resposta de A chega DEPOIS.
+    let liberarConexaoDoA: (valor: unknown) => void = () => {};
+    // Sem filtro na query de teste: a 1ª busca é a do contato, a 2ª é a conexão dele,
+    // a 3ª é a do contato trocado (B).
+    let buscaPorTelefone = 0;
+    mockMaybeSingle.mockImplementation(() => {
+      buscaPorTelefone += 1;
+      if (buscaPorTelefone === 1) return Promise.resolve({ data: { whatsapp_connection_id: 'conn-1' } });
+      if (buscaPorTelefone === 2) return new Promise((resolve) => { liberarConexaoDoA = resolve; });
+      // Troca para B: novo vínculo + a instância dele.
+      if (buscaPorTelefone === 3) return Promise.resolve({ data: { whatsapp_connection_id: 'conn-2' } });
+      return Promise.resolve({ data: { instance_id: 'inst-1' } });
+    });
+    mockInvoke.mockResolvedValueOnce({
+      data: [{ key: { remoteJid: '5511888888888@s.whatsapp.net', id: 'do-B', fromMe: false } }],
+    });
+
+    const { result, rerender } = renderHook(({ telefone }) => useWhatsAppStatus(telefone), {
+      initialProps: { telefone: '5511999999999' },
+    });
+    await waitFor(() => expect(buscaPorTelefone).toBe(2));
+
+    rerender({ telefone: '5511888888888' });
+
+    await waitFor(() => {
+      expect(result.current.statusMessages.map((s) => s.key?.id)).toEqual(['do-B']);
+    });
+
+    // A conexão do contato anterior resolve AGORA: a busca dele não pode voltar a
+    // rodar nem sobrescrever a tela do contato atual.
+    liberarConexaoDoA({ data: { instance_id: 'inst-1' } });
+
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.statusMessages.map((s) => s.key?.id)).toEqual(['do-B']);
+    expect(mockInvoke).toHaveBeenCalledTimes(1);
   });
 });

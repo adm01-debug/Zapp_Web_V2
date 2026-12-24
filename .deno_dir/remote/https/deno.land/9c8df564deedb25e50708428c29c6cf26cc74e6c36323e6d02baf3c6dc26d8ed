@@ -1,0 +1,29 @@
+// Copyright 2018-2024 the Deno authors. All rights reserved. MIT license.
+// This module is browser compatible.
+import { assertFalse } from "./assert_false.ts";
+
+/**
+ * Make an assertion that `obj` is not an instance of `type`.
+ * If so, then throw.
+ *
+ * @example
+ * ```ts
+ * import { assertNotInstanceOf } from "https://deno.land/std@$STD_VERSION/assert/assert_not_instance_of.ts";
+ *
+ * assertNotInstanceOf(new Date(), Number); // Doesn't throw
+ * assertNotInstanceOf(new Date(), Date); // Throws
+ * ```
+ */
+export function assertNotInstanceOf<A, T>(
+  actual: A,
+  // deno-lint-ignore no-explicit-any
+  unexpectedType: new (...args: any[]) => T,
+  msg?: string,
+): asserts actual is Exclude<A, T> {
+  const msgSuffix = msg ? `: ${msg}` : ".";
+  msg =
+    `Expected object to not be an instance of "${typeof unexpectedType}"${msgSuffix}`;
+  assertFalse(actual instanceof unexpectedType, msg);
+}
+
+// denoCacheMetadata={"headers":{"access-control-allow-methods":"GET, HEAD","cross-origin-resource-policy":"same-origin","access-control-allow-origin":"*","last-modified":"Thu, 27 Aug 2026 16:21:30 GMT","etag":"\"84d611ca01f36ba606dc7ac84f5883db\"","nel":"{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}","x-deno-trace-id":"e52395fd0ab631e132e0c140c00d7d9f","accept-ranges":"bytes","content-type":"application/typescript; charset=utf-8","age":"204132","access-control-allow-headers":"*","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff","cache-status":"deno; hit","date":"Tue, 22 Dec 2026 15:05:09 GMT","server-timing":"fetchSource;dur=5225","cf-ray":"a6e005eb89f9fe9c-AMS","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; sandbox","cache-control":"public, max-age=31536000, immutable","cross-origin-embedder-policy":"same-origin","cf-cache-status":"HIT","x-frame-options":"DENY","report-to":"{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://b.nel.cloudflare.com/report?s=v2%3AufBSxGkvrkU8ZrpGRXCVbX","strict-transport-security":"max-age=63072000; includeSubDomains; preload","server":"cloudflare,deployd","content-length":"899","via":"HTTP/2 ams.vultr.prod.deno-cluster.net","cross-origin-opener-policy":"same-origin"},"url":"https://deno.land/std@0.224.0/assert/assert_not_instance_of.ts","time":1798156015}

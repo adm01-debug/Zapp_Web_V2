@@ -1,0 +1,16 @@
+/**
+ * IP real de quem chamou, para trava de login e política de rede.
+ *
+ * Medido em 23/12/2026 nas edges hospedadas do Supabase: `x-forwarded-for` chega
+ * como "IP real, ..., proxy interno" e o ÚLTIMO item muda a cada chamada, então
+ * um limite com ele na chave nunca acumula. `cf-connecting-ip` traz o IP real, e
+ * a Cloudflare responde 403 a quem tenta enviá-lo; um `x-forwarded-for` do
+ * cliente não altera o primeiro item.
+ *
+ * `getClientIP` (validation.ts) segue como está: dezenas de edges o usam com
+ * limites de 5 a 20/min, que barrariam o escritório inteiro atrás de um IP só.
+ */ export function getRealClientIp(req) {
+  return req.headers.get("cf-connecting-ip")?.trim() || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+}
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImZpbGU6Ly8vaG9tZS9qb2FxdWltX2F0YWlkZXMvcHJvamV0b3MvX3dvcmt0cmVlcy9aYXBwX1dlYl9WMi9lMDIzLWV2b2x1dGlvbi1zY29wZS9zdXBhYmFzZS9mdW5jdGlvbnMvX3NoYXJlZC9jbGllbnQtaXAudHMiXSwic291cmNlc0NvbnRlbnQiOlsiLyoqXG4gKiBJUCByZWFsIGRlIHF1ZW0gY2hhbW91LCBwYXJhIHRyYXZhIGRlIGxvZ2luIGUgcG9sw610aWNhIGRlIHJlZGUuXG4gKlxuICogTWVkaWRvIGVtIDIzLzEyLzIwMjYgbmFzIGVkZ2VzIGhvc3BlZGFkYXMgZG8gU3VwYWJhc2U6IGB4LWZvcndhcmRlZC1mb3JgIGNoZWdhXG4gKiBjb21vIFwiSVAgcmVhbCwgLi4uLCBwcm94eSBpbnRlcm5vXCIgZSBvIMOaTFRJTU8gaXRlbSBtdWRhIGEgY2FkYSBjaGFtYWRhLCBlbnTDo29cbiAqIHVtIGxpbWl0ZSBjb20gZWxlIG5hIGNoYXZlIG51bmNhIGFjdW11bGEuIGBjZi1jb25uZWN0aW5nLWlwYCB0cmF6IG8gSVAgcmVhbCwgZVxuICogYSBDbG91ZGZsYXJlIHJlc3BvbmRlIDQwMyBhIHF1ZW0gdGVudGEgZW52acOhLWxvOyB1bSBgeC1mb3J3YXJkZWQtZm9yYCBkb1xuICogY2xpZW50ZSBuw6NvIGFsdGVyYSBvIHByaW1laXJvIGl0ZW0uXG4gKlxuICogYGdldENsaWVudElQYCAodmFsaWRhdGlvbi50cykgc2VndWUgY29tbyBlc3TDoTogZGV6ZW5hcyBkZSBlZGdlcyBvIHVzYW0gY29tXG4gKiBsaW1pdGVzIGRlIDUgYSAyMC9taW4sIHF1ZSBiYXJyYXJpYW0gbyBlc2NyaXTDs3JpbyBpbnRlaXJvIGF0csOhcyBkZSB1bSBJUCBzw7MuXG4gKi9cbmV4cG9ydCBmdW5jdGlvbiBnZXRSZWFsQ2xpZW50SXAocmVxOiBSZXF1ZXN0KTogc3RyaW5nIHtcbiAgcmV0dXJuIHJlcS5oZWFkZXJzLmdldChcImNmLWNvbm5lY3RpbmctaXBcIik/LnRyaW0oKSB8fFxuICAgIHJlcS5oZWFkZXJzLmdldChcIngtZm9yd2FyZGVkLWZvclwiKT8uc3BsaXQoXCIsXCIpWzBdPy50cmltKCkgfHxcbiAgICBcInVua25vd25cIjtcbn1cbiJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTs7Ozs7Ozs7Ozs7Q0FXQyxHQUNELE9BQU8sU0FBUyxnQkFBZ0IsR0FBWTtFQUMxQyxPQUFPLElBQUksT0FBTyxDQUFDLEdBQUcsQ0FBQyxxQkFBcUIsVUFDMUMsSUFBSSxPQUFPLENBQUMsR0FBRyxDQUFDLG9CQUFvQixNQUFNLElBQUksQ0FBQyxFQUFFLEVBQUUsVUFDbkQ7QUFDSiJ9
+// denoCacheMetadata=6953439219265017302,11513628733766388443

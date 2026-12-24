@@ -42,10 +42,10 @@ function makeQuery(data: any = null): any {
   return q;
 }
 
-function makeCallerClient(opts: { isAdminOrSupervisor: boolean; contactVisible?: boolean }): any {
+function makeCallerClient(opts: { isAdminOrSupervisor: boolean; contactVisible?: boolean; userId?: string }): any {
   return {
     auth: {
-      getUser: () => Promise.resolve({ data: { user: { id: "agent-1" } }, error: null }),
+      getUser: () => Promise.resolve({ data: { user: { id: opts.userId ?? "agent-1" } }, error: null }),
     },
     rpc: (fn: string) => {
       if (fn === "is_admin_or_supervisor") {
@@ -1636,12 +1636,12 @@ Deno.test("revisão: offer-call com callDuration=15 passa e vai a /call/offer", 
 // ao abrir o ContactDetails. A rota saiu do roteador no #2054 e caía no
 // "Unknown action"; o `useWhatsAppStatus` continua chamando.
 Deno.test("find-status-messages (v2, admin): lê status@broadcast e devolve o array de registros", async () => {
-  const fake = createInstanceReadFake(() => ({ messages: { records: [{ id: "s1", key: { remoteJid: "status@broadcast" } }] } }));
+  const fake = createInstanceReadFake(() => ({ messages: { records: [{ id: "s1", key: { remoteJid: "5511999999999@s.whatsapp.net", fromMe: false } }] } }));
   Deno.env.set("EVOLUTION_API_URL", fake.url);
   Deno.env.set("EVOLUTION_API_FLAVOR", "v2");
   try {
     const res = await handleEvolutionApi(
-      controlRequest("find-status-messages", { instanceName: "PRINCIPAL", page: 1, offset: 200 }),
+      controlRequest("find-status-messages", { instanceName: "PRINCIPAL", number: "5511999999999" }),
       { callerClient: makeCallerClient({ isAdminOrSupervisor: true }), supabase: makeServiceClient() },
     );
     assertEquals(res.status, 200, "a rota existe: nada de 404 'Unknown action'");
@@ -1675,17 +1675,34 @@ Deno.test("find-status-messages (GO): notSupported com 200, sem I/O no provedor"
   }
 });
 
-Deno.test("find-status-messages sem papel devolve 403 (leitura instance-wide)", async () => {
+// E023: a ação deixou de ser `control` (admin-only). A proteção passou a ser o
+// recorte por contato: sem papel, o chamador só lê o status de contato da
+// própria carteira (prova em `is_contact_visible_to_user`) — nunca a base toda.
+Deno.test("find-status-messages sem papel exige número e contato visível", async () => {
   const fake = createInstanceReadFake(() => ({}));
   Deno.env.set("EVOLUTION_API_URL", fake.url);
   Deno.env.set("EVOLUTION_API_FLAVOR", "v2");
   try {
-    const res = await handleEvolutionApi(
+    const semNumero = await handleEvolutionApi(
       controlRequest("find-status-messages", { instanceName: "PRINCIPAL" }),
-      { callerClient: makeCallerClient({ isAdminOrSupervisor: false }), supabase: makeServiceClient() },
+      { callerClient: makeCallerClient({ isAdminOrSupervisor: false }), supabase: statusServiceClient({ contact: null }) },
     );
-    assertEquals(res.status, 403);
-    assertEquals(fake.requests.length, 0);
+    // sem `number` o recorte é impossível: payload inválido, sem I/O.
+    assertEquals(semNumero.status, 422, "sem number o recorte é impossível");
+
+    const foraDaCarteira = await handleEvolutionApi(
+      controlRequest("find-status-messages", { instanceName: "PRINCIPAL", number: "5511999999999" }),
+      { callerClient: makeCallerClient({ isAdminOrSupervisor: false, contactVisible: false }), supabase: statusServiceClient({}) },
+    );
+    assertEquals(foraDaCarteira.status, 403, "contato fora da carteira é negado");
+    assertEquals(fake.requests.length, 0, "nenhuma leitura no provedor");
+
+    // Contato que não existe nesta conexão: número inválido para o escopo (422).
+    const inexistente = await handleEvolutionApi(
+      controlRequest("find-status-messages", { instanceName: "PRINCIPAL", number: "5511999999999" }),
+      { callerClient: makeCallerClient({ isAdminOrSupervisor: false }), supabase: statusServiceClient({ contact: null }) },
+    );
+    assertEquals(inexistente.status, 422);
   } finally {
     await fake.stop();
   }
@@ -2161,6 +2178,185 @@ Deno.test("E36 CA1: admin exclui conexão existente — trilha com ator, IP e us
     assertEquals(trail.user_agent, "agente-web/7.7", "user-agent vai para a trilha");
     assert(trail.ip_address, "IP vai para a trilha");
     assertEquals(fake.posts.filter((p) => p.method === "DELETE").length, 1, "um DELETE no provedor");
+  } finally {
+    await fake.stop();
+  }
+});
+
+// ─── E023: consultas da Evolution limitadas ao contato visível ───────────────
+// find-status-messages devolvia TODOS os status@broadcast da instância; o
+// recorte por contato era do navegador (sufixo de 8 dígitos + pushName) —
+// qualquer usuário autenticado lia status de contato fora da carteira dele.
+// check-numbers repassava `body.numbers` sem teto nem cota por usuário.
+
+/** Provedor falso de findMessages: devolve os registros informados. */
+function fakeStatusEvolution(records: Record<string, unknown>[]): { url: string; posts: { path: string; body: any }[]; stop: () => Promise<void> } {
+  const posts: { path: string; body: any }[] = [];
+  const server = Deno.serve({ hostname: "127.0.0.1", port: 0, onListen() {} }, async (req) => {
+    const url = new URL(req.url);
+    const raw = await req.text();
+    posts.push({ path: url.pathname, body: raw ? JSON.parse(raw) : {} });
+    return new Response(JSON.stringify({ messages: { records } }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  });
+  const addr = server.addr;
+  if (addr.transport !== "tcp") throw new Error("sem tcp");
+  return {
+    url: `http://127.0.0.1:${addr.port}`,
+    posts,
+    stop: () => server.shutdown(),
+  };
+}
+
+function statusServiceClient(opts: { connection?: Record<string, unknown> | null; contact?: Record<string, unknown> | null }): any {
+  return {
+    from: (table: string) => {
+      if (table === "whatsapp_connections") return makeQuery(opts.connection === undefined ? { id: "conn-1" } : opts.connection);
+      if (table === "contacts") return makeQuery(opts.contact === undefined ? { id: "contact-1" } : opts.contact);
+      return makeQuery(null);
+    },
+    rpc: () => Promise.resolve({ data: null, error: null }),
+  };
+}
+
+Deno.test("E023: find-status-messages sem number devolve 422 e não chega ao provedor", async () => {
+  const fake = fakeStatusEvolution([]);
+  Deno.env.set("EVOLUTION_API_URL", fake.url);
+  Deno.env.set("EVOLUTION_API_FLAVOR", "v2");
+  try {
+    const res = await handleEvolutionApi(
+      controlRequest("find-status-messages", { instanceName: "PRINCIPAL", page: 1, offset: 200 }),
+      { callerClient: makeCallerClient({ isAdminOrSupervisor: true, userId: "e023-422" }), supabase: statusServiceClient({}) },
+    );
+assertEquals(res.status, 422, "número é obrigatório");
+    const json = await res.json();
+    assertEquals(json?.error?.code, "VALIDATION_ERROR");
+    assertEquals(fake.posts.length, 0, "payload inválido não pode chegar ao provedor");
+  } finally {
+    await fake.stop();
+  }
+});
+
+Deno.test("E023: find-status-messages nega com 403 contato fora da carteira do chamador", async () => {
+  const fake = fakeStatusEvolution([]);
+  Deno.env.set("EVOLUTION_API_URL", fake.url);
+  Deno.env.set("EVOLUTION_API_FLAVOR", "v2");
+  try {
+    const res = await handleEvolutionApi(
+      controlRequest("find-status-messages", { instanceName: "PRINCIPAL", number: "5511999999999" }),
+      {
+        callerClient: makeCallerClient({ isAdminOrSupervisor: false, contactVisible: false }),
+        supabase: statusServiceClient({}),
+      },
+    );
+    assertEquals(res.status, 403, "status de contato não visível deve ser negado");
+    assertEquals(fake.posts.length, 0, "negação não pode produzir leitura no provedor");
+  } finally {
+    await fake.stop();
+  }
+});
+
+Deno.test("E023: find-status-messages devolve só o status do número do contato visível", async () => {
+  // Mesmo final de 8 dígitos, DDD diferente: antes do filtro no servidor o
+  // registro do 21 aparecia na aba do contato do 11.
+  const doContato = { key: { remoteJid: "5511999999999@s.whatsapp.net", fromMe: false, id: "S1" }, messageTimestamp: 10 };
+  const outroDdd = { key: { remoteJid: "5521999999999@s.whatsapp.net", fromMe: false, id: "S2" }, messageTimestamp: 20 };
+  const homonimo = { key: { remoteJid: "5531888888888@s.whatsapp.net", fromMe: false, id: "S3" }, pushName: "Joao", messageTimestamp: 30 };
+  const fake = fakeStatusEvolution([doContato, outroDdd, homonimo]);
+  Deno.env.set("EVOLUTION_API_URL", fake.url);
+  Deno.env.set("EVOLUTION_API_FLAVOR", "v2");
+  try {
+    const res = await handleEvolutionApi(
+      controlRequest("find-status-messages", { instanceName: "PRINCIPAL", number: "5511999999999" }),
+      {
+        callerClient: makeCallerClient({ isAdminOrSupervisor: false, contactVisible: true }),
+        supabase: statusServiceClient({}),
+      },
+    );
+    assertEquals(res.status, 200);
+    const json = await res.json();
+    assertEquals(Array.isArray(json) ? json.length : -1, 1, "só o status do número pedido");
+    assertEquals(json[0]?.key?.id, "S1");
+  } finally {
+    await fake.stop();
+  }
+});
+
+Deno.test("E023: find-status-messages sem conexão para a instância nega em vez de vazar", async () => {
+  const fake = fakeStatusEvolution([]);
+  Deno.env.set("EVOLUTION_API_URL", fake.url);
+  Deno.env.set("EVOLUTION_API_FLAVOR", "v2");
+  try {
+    const res = await handleEvolutionApi(
+      controlRequest("find-status-messages", { instanceName: "PRINCIPAL", number: "5511999999999" }),
+      {
+        callerClient: makeCallerClient({ isAdminOrSupervisor: false, contactVisible: true }),
+        supabase: statusServiceClient({ connection: null }),
+      },
+    );
+    assertEquals(res.status, 422, "sem conexão a resolução do número falha em modo seguro");
+    assertEquals(fake.posts.length, 0);
+  } finally {
+    await fake.stop();
+  }
+});
+
+Deno.test("E023: check-numbers recusa lista vazia ou acima do teto com 422", async () => {
+  const fake = createFakeEvolution();
+  Deno.env.set("EVOLUTION_API_URL", fake.url);
+  Deno.env.set("EVOLUTION_API_FLAVOR", "v2");
+  try {
+    const deps = { callerClient: makeCallerClient({ isAdminOrSupervisor: true, userId: "e023-422-list" }), supabase: statusServiceClient({}) };
+    const vazia = await handleEvolutionApi(controlRequest("check-numbers", { instanceName: "PRINCIPAL", numbers: [] }), deps);
+    assertEquals(vazia.status, 422, "lista vazia não é consulta");
+
+    const enorme = Array.from({ length: 21 }, (_, i) => `55119999999${String(i).padStart(2, "0")}`);
+    const grande = await handleEvolutionApi(controlRequest("check-numbers", { instanceName: "PRINCIPAL", numbers: enorme }), deps);
+    assertEquals(grande.status, 422, "acima do teto é varredura");
+
+    assertEquals(fake.posts.length, 0, "nenhuma das duas chega ao provedor");
+  } finally {
+    await fake.stop();
+  }
+});
+
+Deno.test("E023: check-numbers aplica cota por usuário e responde 429 ao estourar", async () => {
+  const fake = createFakeEvolution();
+  Deno.env.set("EVOLUTION_API_URL", fake.url);
+  Deno.env.set("EVOLUTION_API_FLAVOR", "v2");
+  const numeros = ["5511999999999"];
+  try {
+    const deps = { callerClient: makeCallerClient({ isAdminOrSupervisor: true, userId: "e023-quota-429" }), supabase: statusServiceClient({}) };
+    let statusFinal = 0;
+    for (let i = 0; i < 31; i += 1) {
+      const res = await handleEvolutionApi(controlRequest("check-numbers", { instanceName: "PRINCIPAL", numbers: numeros }), deps);
+      statusFinal = res.status;
+      await res.body?.cancel();
+      if (res.status === 429) break;
+    }
+    assertEquals(statusFinal, 429, "a cota por usuário corta a consulta em série");
+  } finally {
+    await fake.stop();
+  }
+});
+
+Deno.test("E023: check-numbers dentro do teto continua chegando ao provedor", async () => {
+  const fake = createFakeEvolution();
+  Deno.env.set("EVOLUTION_API_URL", fake.url);
+  Deno.env.set("EVOLUTION_API_FLAVOR", "v2");
+  try {
+    const numeros = ["5511999999999", "5521988888888"];
+    const res = await handleEvolutionApi(
+      controlRequest("check-numbers", { instanceName: "PRINCIPAL", numbers: numeros }),
+      { callerClient: makeCallerClient({ isAdminOrSupervisor: true, userId: "e023-quota-ok" }), supabase: statusServiceClient({}) },
+    );
+    assertEquals(res.status, 200);
+    await res.body?.cancel();
+    const chamada = fake.posts.find((post) => post.path.includes("/chat/whatsappNumbers/"));
+    assert(chamada, "chamada válida chega ao provedor");
+    assertEquals((chamada!.body as any).numbers, numeros);
   } finally {
     await fake.stop();
   }
