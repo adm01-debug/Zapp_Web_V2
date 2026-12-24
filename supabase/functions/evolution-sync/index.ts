@@ -4,6 +4,7 @@ import {
   syncContacts, syncMessages, syncAllMessages,
   setupWebhook, cleanupMock, fullSync,
 } from "../_shared/evolution-sync-actions.ts";
+import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 import type { EvolutionDbClient } from "../_shared/evolution-types.ts";
 
 // Mesma regex de nome de instância usada nas outras Edges de instância
