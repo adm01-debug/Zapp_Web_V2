@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
-import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, getCorsHeaders, enforceRateLimit, getClientIP } from "../_shared/validation.ts";
-import { WebAuthnActionSchema, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
+import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, getCorsHeaders, enforceRateLimit, getClientIP, resolveAllowedOrigin } from "../_shared/validation.ts";
+import { WebAuthnActionSchema, parseBody, validationErrorResponse, WebAuthnAuthenticationOptionsSchema } from "../_shared/schemas.ts";
 import {
   verifyAuthenticationAssertion,
   extractCredentialPublicKey,
@@ -36,9 +36,46 @@ function generateChallenge(): string {
   return base64URLEncode(array.buffer);
 }
 
-function getRpId(origin: string): string {
-  try { return new URL(origin).hostname; } catch { return 'localhost'; }
+/**
+ * E002: `rpId` sai da origem J? VALIDADA contra a lista do servidor, nunca do
+ * cabe?alho cru. O registro e a asser??o s?o verificados contra esse mesmo par
+ * (origem + hostname), ent?o uma Origem forjada que passe pelo CORS n?o consegue
+ * fazer o RP ser outro: o desafio, a assinatura e o `rpIdHash` divergem.
+ */
+function getRpId(validatedOrigin: string): string {
+  return new URL(validatedOrigin).hostname;
 }
+
+/**
+ * E002: extrai `challenge` e `origin` do `clientDataJSON` que o autenticador
+ * ASSINOU. O desafio de login n?o pode vir do cliente em campo pr?prio (sen?o o
+ * atacante escolhe o desafio que quer ver verificado); ele ? lido da assinatura e
+ * s? ent?o procurado no banco, pela chave `authentication:<challenge>`.
+ */
+function readClientData(
+  credential: unknown,
+): { challenge: string | null; origin: string | null } {
+  const response = (credential as { response?: { clientDataJSON?: unknown } } | null)?.response;
+  const encoded = response?.clientDataJSON;
+  if (typeof encoded !== 'string' || !encoded) return { challenge: null, origin: null };
+  try {
+    const parsed = JSON.parse(new TextDecoder().decode(base64URLDecode(encoded))) as {
+      type?: unknown;
+      challenge?: unknown;
+      origin?: unknown;
+    };
+    if (parsed.type !== 'webauthn.get') return { challenge: null, origin: null };
+    return {
+      challenge: typeof parsed.challenge === 'string' && parsed.challenge ? parsed.challenge : null,
+      origin: typeof parsed.origin === 'string' && parsed.origin ? parsed.origin : null,
+    };
+  } catch {
+    return { challenge: null, origin: null };
+  }
+}
+
+/** Teto de origem errada por conta, na janela do rate limit do login. */
+const ACCOUNT_ORIGIN_REFUSAL_MAX = 5;
 
 // ── Seams de injeção (paridade com auth-login) ─────────────────────────────
 // `verify-authentication` é o caminho de ENTRADA (login) da passkey: o handler
@@ -59,7 +96,6 @@ export interface WebAuthnAdminClient {
   from: (table: string) => any;
   auth: {
     admin: {
-      listUsers: () => PromiseLike<{ data: { users: Array<{ id: string; email?: string | null }> } | null }>;
       getUserById: (id: string) => PromiseLike<{ data: { user: WebAuthnAccount | null } | null; error: unknown }>;
       generateLink: (params: { type: string; email: string }) => PromiseLike<{
         data: { properties?: { hashed_token?: string } } | null;
@@ -210,11 +246,22 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
     }
 
     const rawBody = await req.json();
+
+    // E002: a origem vem da LISTA do servidor, n?o do cabe?alho cru. Sem Origem
+    // aceita n?o h? `rpId` confi?vel (era o fallback `https://localhost`, que
+    // aceitava asser??o de outra origem) ? recusa antes de qualquer consulta.
+    const validatedOrigin = deps.resolveOrigin ? deps.resolveOrigin(req) : resolveAllowedOrigin(req);
+    if (!validatedOrigin) {
+      log.warn('WebAuthn origin refused', { origin: req.headers.get('origin') ?? null });
+      log.done(403, { reason: 'origin_not_allowed' });
+      return errorResponse('Origin not allowed', 403, req);
+    }
+
     const parsed = parseBody(WebAuthnActionSchema, rawBody);
     if (!parsed.success) return validationErrorResponse(parsed, req);
 
     const { action, userId, userEmail, userName, credential, friendlyName } = parsed.data;
-    const origin = req.headers.get('origin') || 'https://localhost';
+    const origin = validatedOrigin;
     const rpId = getRpId(origin);
     const rpName = 'ZAPP Web';
     const nowMs = deps.now ? deps.now() : Date.now();
