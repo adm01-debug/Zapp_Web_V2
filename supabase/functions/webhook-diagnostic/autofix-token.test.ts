@@ -59,6 +59,11 @@ function stubEvolution(opts: { instanceToken: string | null }) {
     if (url.includes("/instance/connectionState/")) {
       return Promise.resolve(new Response(JSON.stringify({ instance: { state: "open" } }), { status: 200 }));
     }
+    if (url.includes("/webhook/find/")) {
+      return Promise.resolve(new Response(JSON.stringify({
+        webhook: { url: "https://outro-dominio.test/webhook", events: ["MESSAGES_UPSERT"] },
+      }), { status: 200 }));
+    }
     if (url.includes("/instance/fetchInstances")) {
       // URL errada de proposito: e o que dispara o reparo (severity critical).
       return Promise.resolve(new Response(JSON.stringify({
@@ -96,6 +101,7 @@ Deno.test("auto-fix usa o token da propria conexao, nunca a credencial do ambien
   Deno.env.set("EVOLUTION_API_KEY", "chave-global");
   Deno.env.set("EVOLUTION_INSTANCE_TOKEN", "token-da-padrao");
   Deno.env.set("EVOLUTION_INSTANCE_NAME", "A");
+  Deno.env.set("EVOLUTION_API_FLAVOR", "v2");
   resetInstanceTokenCache();
   const { calls } = stubEvolution({ instanceToken: "token-da-B" });
   try {
@@ -106,8 +112,7 @@ Deno.test("auto-fix usa o token da propria conexao, nunca a credencial do ambien
     } as unknown as Parameters<typeof handleWebhookDiagnostic>[1]);
     assertEquals(res.status, 200);
     const body = await res.json();
-    console.log("DBG", JSON.stringify(body));
-    assertEquals(calls.length, 1, "o reparo deve chamar a Evolution uma vez");
+    assertEquals(calls.length, 1, "o reparo deve chamar a Evolution uma vez: " + JSON.stringify(calls));
     assertEquals(calls[0].apikey, "token-da-B");
     assertEquals(body.diagnostics?.[0]?.autoFix?.applied, true);
   } finally {
@@ -121,6 +126,7 @@ Deno.test("auto-fix nao empresta a credencial da padrao quando a conexao e outra
   Deno.env.set("EVOLUTION_API_KEY", "chave-global");
   Deno.env.set("EVOLUTION_INSTANCE_TOKEN", "token-da-padrao");
   Deno.env.set("EVOLUTION_INSTANCE_NAME", "A");
+  Deno.env.set("EVOLUTION_API_FLAVOR", "v2");
   resetInstanceTokenCache();
   const { calls } = stubEvolution({ instanceToken: null });
   try {
