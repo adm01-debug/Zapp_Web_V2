@@ -16,6 +16,7 @@ import {
   type MediaEgressPolicy,
 } from "../_shared/media-egress.ts";
 import { evoFetch, extractBase64Media } from "../_shared/evolution-send.ts";
+import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 
 /**
  * R2-API-0XX (P0) — migração de mídia do CDN do WhatsApp para o Storage.
