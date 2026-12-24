@@ -55,7 +55,7 @@ describe('createOfflineQueue', () => {
     expect(queue.getSnapshot()).toBe(2);
   });
 
-  it('para na primeira falha e mantém a ordem para a próxima tentativa', async () => {
+  it('E009: falha transitória não trava a fila — o item volta na próxima drenagem', async () => {
     const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver() });
     for (const indice of [1, 2, 3]) await queue.enqueue(mensagem(indice));
 
@@ -69,16 +69,16 @@ describe('createOfflineQueue', () => {
       { onError: (_erro, item) => falhas.push(`erro:${item?.clientMessageId}`) },
     );
 
-    expect(primeira).toEqual({ sent: 1, remaining: 2 });
-    expect(falhas).toEqual(['mensagem 1', 'erro:id-2']);
-
+    // E009: o item que falhou não para a fila — o 3 drena, e o 2 fica para depois.
+    expect(primeira).toEqual({ sent: 2, remaining: 1 });
+    expect(falhas).toEqual(['mensagem 1', 'erro:id-2', 'mensagem 3']);
     deveFalhar = false;
     const segunda = await queue.drain(async (item) => {
       falhas.push(item.content);
     });
 
-    expect(segunda).toEqual({ sent: 2, remaining: 0 });
-    expect(falhas).toEqual(['mensagem 1', 'erro:id-2', 'mensagem 2', 'mensagem 3']);
+    expect(segunda).toEqual({ sent: 1, remaining: 0 });
+    expect(falhas).toEqual(['mensagem 1', 'erro:id-2', 'mensagem 3', 'mensagem 2']);
   });
 
   it('uma drenagem por vez: dois gatilhos próximos não entregam a mesma mensagem duas vezes', async () => {
