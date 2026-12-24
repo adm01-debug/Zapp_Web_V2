@@ -49,6 +49,8 @@ describe('supabaseStorage (E003)', () => {
     const { storage, dados } = storageFalso({ falhaEscrita: true });
     dados.set(KEY, 'sessao-de-outra-pessoa');
     vi.stubGlobal('localStorage', storage);
+    // o jsdom troca `window.localStorage` pelo stub so na proxima leitura
+    expect(window.localStorage.getItem('x')).toBeNull();
     const { supabaseStorage } = await carregarAdapter();
 
     expect(() => supabaseStorage.setItem(KEY, 'b')).not.toThrow();

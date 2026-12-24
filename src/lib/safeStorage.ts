@@ -84,8 +84,12 @@ function obterLocalStorage(): Storage | null {
 
 export const supabaseStorage: SupabaseStorageAdapter = {
   getItem: (key) => {
+    // Memoria primeiro: quando a escrita no disco falhou o valor so existe ali
+    // e o disco continua velho (token anterior) ate a remocao terminar.
+    const emMemoria = memoria.get(key);
+    if (emMemoria !== undefined) return emMemoria;
     const ls = obterLocalStorage();
-    if (!ls) return memoria.get(key) ?? null;
+    if (!ls) return null;
     try {
       return ls.getItem(key);
     } catch {
@@ -94,16 +98,13 @@ export const supabaseStorage: SupabaseStorageAdapter = {
   },
   setItem: (key, value) => {
     const ls = obterLocalStorage();
-    console.log('DBG setItem', key, !!ls);
     if (!ls) {
       memoria.set(key, value);
       return;
     }
     try {
-      console.log('DBG tentando set');
       ls.setItem(key, value);
-    } catch (e) {
-      console.log('DBG falhou', String(e));
+    } catch {
       log.warn('storage do navegador indisponivel; sessao mantida so nesta aba');
       memoria.set(key, value);
       try {
