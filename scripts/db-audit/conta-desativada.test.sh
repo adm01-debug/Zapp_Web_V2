@@ -58,7 +58,7 @@ done
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
 CREATE SCHEMA IF NOT EXISTS auth;
--- auth.uid(): no stack real vem do GoTrue; aqui le o claim que o teste injeta.
+# auth.uid(): no stack real vem do GoTrue; aqui le o claim que o teste injeta.
 CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claims', true)::json->>'sub', '')::uuid;
 $$;
@@ -70,7 +70,7 @@ DO $$ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN BYPASSRLS; END IF;
 END $$;
 
--- auth.users minimo: id + banned_until (o que o gatilho toca).
+# auth.users minimo: id + banned_until (o que o gatilho toca).
 CREATE TABLE auth.users (id uuid PRIMARY KEY, email text, banned_until timestamptz);
 
 CREATE TABLE public.profiles (
@@ -100,9 +100,9 @@ RETURNS boolean LANGUAGE sql STABLE AS \$\$
   SELECT COALESCE((SELECT p.role IN ('admin','supervisor') FROM public.profiles p WHERE p.user_id = p_user_id), false);
 \$\$;" >/dev/null
 
--- Policies de escrita do proprio perfil: reproduzem a producao
--- (20260404165305:15-25 e a policy de admin). Sem elas o UPDATE e
--- descartado em silencio pelo RLS e a prova nao teria valor.
+# Policies de escrita do proprio perfil: reproduzem a producao
+# (20260404165305:15-25 e a policy de admin). Sem elas o UPDATE e
+# descartado em silencio pelo RLS e a prova nao teria valor.
 psql_sql "CREATE POLICY \"Users can update own non-sensitive profile fields\" ON public.profiles
   FOR UPDATE TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
 CREATE POLICY \"Admins can update any profile\" ON public.profiles
