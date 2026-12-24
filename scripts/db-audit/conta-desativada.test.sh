@@ -58,6 +58,10 @@ done
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
 CREATE SCHEMA IF NOT EXISTS auth;
+-- auth.uid(): no stack real vem do GoTrue; aqui le o claim que o teste injeta.
+CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
+  SELECT NULLIF(current_setting('request.jwt.claims', true)::json->>'sub', '')::uuid;
+$$;
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 DO $$ BEGIN
@@ -87,17 +91,6 @@ INSERT INTO public.profiles (user_id, email, role, is_active) VALUES
   ('11111111-1111-1111-1111-111111111111', 'agente@example.com', 'agent', true),
   ('22222222-2222-2222-2222-222222222222', 'chefe@example.com', 'admin', true);
 
--- Policies de escrita do proprio perfil: reproduzem a producao
--- (20260404165305:15-25 + "Admins can update any profile"). Sem elas o
--- UPDATE e descartado em silencio pelo RLS e a prova nao teria valor.
-CREATE POLICY "Users can update own non-sensitive profile fields" ON public.profiles
-  FOR UPDATE TO authenticated
-  USING (auth.uid() = user_id)
-  WITH CHECK (auth.uid() = user_id);
-CREATE POLICY "Admins can update any profile" ON public.profiles
-  FOR UPDATE TO authenticated
-  USING (public.is_admin_or_supervisor(auth.uid()))
-  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));
 SQL
 psql_file "$tmp_dir/pre.sql"
 
@@ -106,6 +99,15 @@ psql_sql "CREATE OR REPLACE FUNCTION public.is_admin_or_supervisor(p_user_id uui
 RETURNS boolean LANGUAGE sql STABLE AS \$\$
   SELECT COALESCE((SELECT p.role IN ('admin','supervisor') FROM public.profiles p WHERE p.user_id = p_user_id), false);
 \$\$;" >/dev/null
+
+-- Policies de escrita do proprio perfil: reproduzem a producao
+-- (20260404165305:15-25 e a policy de admin). Sem elas o UPDATE e
+-- descartado em silencio pelo RLS e a prova nao teria valor.
+psql_sql "CREATE POLICY \"Users can update own non-sensitive profile fields\" ON public.profiles
+  FOR UPDATE TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE POLICY \"Admins can update any profile\" ON public.profiles
+  FOR UPDATE TO authenticated USING (public.is_admin_or_supervisor(auth.uid()))
+  WITH CHECK (public.is_admin_or_supervisor(auth.uid()));" >/dev/null
 
 tgt="11111111-1111-1111-1111-111111111111"
 adm="22222222-2222-2222-2222-222222222222"
