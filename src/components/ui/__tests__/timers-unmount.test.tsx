@@ -19,7 +19,8 @@ import { CommandPalette } from '@/components/ui/command-palette';
 import { RippleButton } from '@/components/ui/micro-interactions/buttons';
 import { ConnectionToast, useOfflineStatus } from '@/components/ui/offline-indicator';
 
-// O m?dulo agora exporta o indicador da fila offline (E009), que l? a sess?o.
+// O m?dulo exporta tamb?m o indicador da fila offline (E009), que l? a sess?o do
+// Supabase no render; aqui s? o aviso de conex?o interessa.
 vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ session: null }) }));
 import { QuickPeek } from '@/components/ui/quick-peek';
 import * as React from 'react';
