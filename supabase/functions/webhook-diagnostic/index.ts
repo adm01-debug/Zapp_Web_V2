@@ -144,9 +144,12 @@ export async function handleWebhookDiagnostic(req: Request, _injected?: WebhookD
       // 2a. Check instance status - try multiple endpoints
       try {
         let state = 'unknown';
+        // E20: `/instance/connectionState` é rota de instância — o token da
+        // conexão precisa acompanhar, senão o diagnóstico lê outra instância.
         const statusRes = await evoFetch(evolutionUrl, evolutionKey,
           `/instance/connectionState/${conn.instance_id}`, undefined,
-          (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(10000) }), 'GET');
+          (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(10000) }), 'GET',
+          undefined, (await resolveInstanceToken(supabase, conn.instance_id)) ?? undefined);
         if (statusRes.ok) {
           const statusData = await statusRes.json();
           state = extractConnectionState(statusData);
