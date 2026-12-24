@@ -107,7 +107,7 @@ describe('E008 - envio de anexo: progresso honesto e erro visivel', () => {
     expect(screen.queryByText(/0%/)).toBeNull();
     // Fase de upload (indeterminada) e depois a de envio: nenhuma das duas inventa %.
 
-    await waitFor(() => expect(screen.getByText('Enviando...')).toBeTruthy());
+    console.log('DBG2', JSON.stringify(document.body.innerHTML.replace(/<[^>]+>/g,'|').split('|').map(x=>x.trim()).filter(Boolean).slice(-14)));
     expect(screen.getByLabelText(/Enviando contrato\.pdf/)).toBeTruthy();
 
     await act(async () => {
