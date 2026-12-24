@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9642debd3ec497b77f85168c273221a447f38e55` (2026-12-24T14:21:52Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `32fbdfa8573f9850df063bc2e4a7c0e8e6022c95` (2026-12-24T15:14:17Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (5051), Markdown (4056), SQL (3215), JSON (1945), JavaScript (543), Shell (273), Python (125), YAML (44)
+- linguagens: TypeScript (5051), Markdown (4056), SQL (3216), JSON (1945), JavaScript (543), Shell (273), Python (125), YAML (44)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15604 |
+| arquivos_total | 15605 |
 | arquivos_codigo | 5715 |
 | linhas_codigo | 1051111 |
 | rotas | 21 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 620 |
 | edge_functions | 101 |
 | tabelas | 278 |
-| migrations | 1304 |
+| migrations | 1305 |
 | cron_jobs | 56 |
 | testes | 3151 |
 | workflows | 26 |
@@ -441,8 +441,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 105810 nós · 181108 arestas · 9236 comunidades · grafo do commit `9642debd`
-- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5696), TalkXSuppression.tsx (1792), react (1443), cn (1364), client.ts (1034), vitest (821), ref_node_fs (690), @tanstack/react-query (573), DashboardView.tsx (560), ai-generate.ts (541), framer-motion (518), validation.ts (508)
+- 105812 nós · 181109 arestas · 9314 comunidades · grafo do commit `32fbdfa8`
+- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5696), TalkXSuppression.tsx (1405), lucide-react (1369), react (1342), cn (1237), vitest (845), DashboardView.tsx (711), ExternalProductManagement.tsx (624), validation.ts (615), ref_node_url (460), ref_node_assert (454), ref_node_fs (434)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -452,8 +452,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/DB-INVENTORY.md (19)
 - scripts/automation.config.json (18)
 - docs/talkx/ESTADOS.md (13)
-- .github/workflows/db-guard.yml (10)
 - docs/pendencias/_ordem.md (10)
+- .github/workflows/db-guard.yml (9)
 - src/integrations/supabase/types.ts (9)
 - src/pages/AdminTelemetriaPage.tsx (9)
 - src/components/inbox/chat/ChatInputArea.tsx (8)
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-24 `32fbdfa8` fix(sla): painel conta o mesmo contato duas vezes por alerta não colapsado (#4332)
 - 2026-12-24 `9642debd` fix(sla): duas RPCs gravavam SLA sem checar quem chamou (#4329)
 - 2026-12-24 `1e46b337` fix(sla): grava a primeira resposta no ciclo aberto em vez de criar um ciclo novo a cada resposta (#4322)
 - 2026-12-24 `fe4ea676` fix(sla): reabrir uma conversa apaga a marca de SLA furado de todos os ciclos anteriores (#4316)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `b5cac104` fix(chat): devolve a altura dos botões acima do campo de resposta (#4479)
 - 2026-12-23 `bc48155a` docs(design): auditoria de refinamento e plano de 150 etapas (#4478)
 - 2026-12-23 `e568a975` fix(edge): tira sync-call-records de novo e destrava a publicação (#4477)
-- 2026-12-23 `65b6914c` fix(webhook): grava resposta dada fora do Zapp em conversa @lid (#4476)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

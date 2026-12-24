@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9642debd3e` · branch `main` · 2026-12-24 15:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `32fbdfa857` · branch `main` · 2026-12-24 16:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4911,7 +4911,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +2048 linhas — lista completa em `context.json` | |
+| … +2050 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5521,6 +5521,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `notify_team_mentions` | `supabase/migrations/20261212090000_tc79_notify_team_mentions.sql` |
 | `notify` | `supabase/migrations/20261219150000_promo_tarefas_agendado.sql` |
 | `notify` | `supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql` |
+| `notify_sla_violations` | `supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql` |
 | `notify_sicoob_on_reply` | `supabase-export/BLOCO_01_schema_completo.sql` |
 | `notify_sicoob_on_reply` | `supabase-export/BLOCO_04_functions.sql` |
 | `notify_sicoob_on_reply` | `supabase-export/BLOCO_05_triggers.sql` |

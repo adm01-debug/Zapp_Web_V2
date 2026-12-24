@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9642debd3ec497b77f85168c273221a447f38e55",
+  "sha": "32fbdfa8573f9850df063bc2e4a7c0e8e6022c95",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-24 15:11 UTC",
-  "files_total": 15468,
-  "code_files": 8903,
-  "code_lines": 1360737
+  "generated_at": "2026-12-24 16:05 UTC",
+  "files_total": 15469,
+  "code_files": 8904,
+  "code_lines": 1360875
  },
  "version": "1.3.2",
- "facts_hash": "446a5a45c35a55b5",
+ "facts_hash": "c4d6e215ae4822a2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3215,
+   ".sql": 3216,
    ".tsx": 2740,
    ".ts": 2306,
    ".mjs": 515,
@@ -39215,7 +39215,7 @@
     "args": "p_contact_id uuid, p_alert_type text, p_severity text",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql",
+    "src": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_queue_id uuid; v_id uuid; BEGIN IF auth.uid() IS NULL AND coalesce(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'sessao_nao_autenticada' USING ERRCODE = '42501'; END IF; IF p_alert_type IS NULL OR p_alert_type NOT IN ('first_response', 'resolution') THEN RAISE EXCEPTION 'alert_type_invalido' USING ERRCODE = '22023'; END IF; IF p_severity IS NULL OR p_severity NOT IN ('warning', 'breached') THEN RAISE EXCEPTION 'severity_invalida' USING ERRCODE = '22023'; END IF; SELECT c.queue_id INTO v_queue_id FROM public.contacts c WHERE c.id = p_contact_id; IF NOT FOUND THEN RAISE EXCEPTION 'contato_inexistente' USING ERRCODE = '23503'; END IF; IF auth.uid() IS NOT NULL AND NOT ( pub …",
@@ -58658,6 +58658,7 @@
    "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql",
    "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql",
    "supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql",
+   "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql",
    "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
    "supabase/migrations/20261221130000_x040_religa_job_recompute_purchase_metrics.sql",
    "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
@@ -82662,31 +82663,6 @@
     "src": "supabase/migrations/20261011173000_admin_cron_jobs.sql"
    },
    {
-    "function": "record_sla_alert",
-    "msg": "sessao_nao_autenticada",
-    "src": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql"
-   },
-   {
-    "function": "record_sla_alert",
-    "msg": "alert_type_invalido",
-    "src": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql"
-   },
-   {
-    "function": "record_sla_alert",
-    "msg": "severity_invalida",
-    "src": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql"
-   },
-   {
-    "function": "record_sla_alert",
-    "msg": "contato_inexistente",
-    "src": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql"
-   },
-   {
-    "function": "record_sla_alert",
-    "msg": "sem_permissao_para_o_contato",
-    "src": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql"
-   },
-   {
     "function": "resolve_sla_alert",
     "msg": "sessao_nao_autenticada",
     "src": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql"
@@ -85270,6 +85246,31 @@
     "function": "reassign_absent_agents",
     "msg": "reassign_absent_agents: requer perfil admin ou supervisor",
     "src": "supabase/migrations/20261219286000_rebalance_fila_guarda_sem_substituto.sql"
+   },
+   {
+    "function": "record_sla_alert",
+    "msg": "sessao_nao_autenticada",
+    "src": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql"
+   },
+   {
+    "function": "record_sla_alert",
+    "msg": "alert_type_invalido",
+    "src": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql"
+   },
+   {
+    "function": "record_sla_alert",
+    "msg": "severity_invalida",
+    "src": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql"
+   },
+   {
+    "function": "record_sla_alert",
+    "msg": "contato_inexistente",
+    "src": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql"
+   },
+   {
+    "function": "record_sla_alert",
+    "msg": "sem_permissao_para_o_contato",
+    "src": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql"
    },
    {
     "function": "eventos_reaplicar_pedidos",
@@ -95371,8 +95372,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1304,
-   "lines": 142422,
+   "files": 1305,
+   "lines": 142560,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -116527,6 +116528,14 @@
    {
     "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
     "msg": ",\n      "
+   },
+   {
+    "file": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql",
+    "msg": " passa a fechar o warning do mesmo contato+tipo quando\n--    registra "
+   },
+   {
+    "file": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql",
+    "msg": ", usado por "
    },
    {
     "file": "supabase-export/BLOCO_01_schema_completo.sql",
@@ -267988,6 +267997,10 @@
     "call": "notify"
    },
    {
+    "file": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql",
+    "call": "notify_sla_violations"
+   },
+   {
     "file": "supabase-export/BLOCO_01_schema_completo.sql",
     "call": "notify_sicoob_on_reply"
    },
@@ -283598,7 +283611,7 @@
     "args": "p_contact_id uuid, p_alert_type text, p_severity text",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql",
+    "src": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_queue_id uuid; v_id uuid; BEGIN IF auth.uid() IS NULL AND coalesce(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'sessao_nao_autenticada' USING ERRCODE = '42501'; END IF; IF p_alert_type IS NULL OR p_alert_type NOT IN ('first_response', 'resolution') THEN RAISE EXCEPTION 'alert_type_invalido' USING ERRCODE = '22023'; END IF; IF p_severity IS NULL OR p_severity NOT IN ('warning', 'breached') THEN RAISE EXCEPTION 'severity_invalida' USING ERRCODE = '22023'; END IF; SELECT c.queue_id INTO v_queue_id FROM public.contacts c WHERE c.id = p_contact_id; IF NOT FOUND THEN RAISE EXCEPTION 'contato_inexistente' USING ERRCODE = '23503'; END IF; IF auth.uid() IS NOT NULL AND NOT ( pub …",
@@ -292343,31 +292356,6 @@
     "src": "supabase/migrations/20261011173000_admin_cron_jobs.sql"
    },
    {
-    "function": "record_sla_alert",
-    "msg": "sessao_nao_autenticada",
-    "src": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql"
-   },
-   {
-    "function": "record_sla_alert",
-    "msg": "alert_type_invalido",
-    "src": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql"
-   },
-   {
-    "function": "record_sla_alert",
-    "msg": "severity_invalida",
-    "src": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql"
-   },
-   {
-    "function": "record_sla_alert",
-    "msg": "contato_inexistente",
-    "src": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql"
-   },
-   {
-    "function": "record_sla_alert",
-    "msg": "sem_permissao_para_o_contato",
-    "src": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql"
-   },
-   {
     "function": "resolve_sla_alert",
     "msg": "sessao_nao_autenticada",
     "src": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql"
@@ -294951,6 +294939,31 @@
     "function": "reassign_absent_agents",
     "msg": "reassign_absent_agents: requer perfil admin ou supervisor",
     "src": "supabase/migrations/20261219286000_rebalance_fila_guarda_sem_substituto.sql"
+   },
+   {
+    "function": "record_sla_alert",
+    "msg": "sessao_nao_autenticada",
+    "src": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql"
+   },
+   {
+    "function": "record_sla_alert",
+    "msg": "alert_type_invalido",
+    "src": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql"
+   },
+   {
+    "function": "record_sla_alert",
+    "msg": "severity_invalida",
+    "src": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql"
+   },
+   {
+    "function": "record_sla_alert",
+    "msg": "contato_inexistente",
+    "src": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql"
+   },
+   {
+    "function": "record_sla_alert",
+    "msg": "sem_permissao_para_o_contato",
+    "src": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql"
    },
    {
     "function": "eventos_reaplicar_pedidos",
@@ -305154,6 +305167,7 @@
    "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql",
    "supabase/migrations/20261219256000_realinha_rls_external_admin.sql",
    "supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql",
+   "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql",
    "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -486157,6 +486171,18 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql": {
+   "path": "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql",
+   "lines": 138,
+   "errors": [
+    " passa a fechar o warning do mesmo contato+tipo quando\n--    registra ",
+    ", usado por "
+   ],
+   "side_effects": [
+    "notify_sla_violations"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql": {
    "path": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
    "lines": 432,
@@ -490278,10 +490304,19 @@
   }
  },
  "git": {
-  "sha": "9642debd3ec497b77f85168c273221a447f38e55",
+  "sha": "32fbdfa8573f9850df063bc2e4a7c0e8e6022c95",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "32fbdfa8",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(sla): painel conta o mesmo contato duas vezes por alerta não colapsado (#4332)",
+    "files": [
+     "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql"
+    ]
+   },
    {
     "sha": "9642debd",
     "date": "2026-12-24",
@@ -490698,18 +490733,6 @@
      "scripts/ci/fila-merge.mjs",
      "scripts/ci/fila-merge.unit.mjs"
     ]
-   },
-   {
-    "sha": "4afaa5c9",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "chore: Vercel só monta a main (preview de branch pulado; docs/graphify pulados na produção) (#4354)",
-    "files": [
-     "scripts/ci/vercel-config.unit.mjs",
-     "scripts/vercel/README.md",
-     "scripts/vercel/ignore-build.sh",
-     "scripts/vercel/ignore-build.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -490740,6 +490763,10 @@
    [
     "supabase/functions/get-sip-password/index.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql",
+    1
    ],
    [
     "supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql",
@@ -490787,10 +490814,6 @@
    ],
    [
     "src/components/diagnostics/ConnectionHealthPanel.tsx",
-    1
-   ],
-   [
-    "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx",
     1
    ]
   ]

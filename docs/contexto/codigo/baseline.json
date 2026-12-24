@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9642debd3ec497b77f85168c273221a447f38e55",
+  "commit": "32fbdfa8573f9850df063bc2e4a7c0e8e6022c95",
   "branch": "main",
-  "data_commit": "2026-12-24T14:21:52Z",
+  "data_commit": "2026-12-24T15:14:17Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "32fbdfa8",
+    "data": "2026-12-24",
+    "assunto": "fix(sla): painel conta o mesmo contato duas vezes por alerta não colapsado (#4332)"
+   },
    {
     "sha": "9642debd",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "3348814a",
     "data": "2026-12-22",
     "assunto": "docs(bitrix): tira citações do Bitrix24 que a Onda 1 deixa falsas (#4346)"
-   },
-   {
-    "sha": "b33208fa",
-    "data": "2026-12-22",
-    "assunto": "chore(db): alinha manifesto, catalogo e inventario com a migration do pedido formalizado no Talk X (#4438)"
    }
   ],
-  "arquivos_mudados_7d": 536,
+  "arquivos_mudados_7d": 537,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -218,12 +218,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 10
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 10
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -270,10 +270,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
     "mudancas": 5
    },
@@ -296,25 +292,29 @@
    {
     "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-f86.md",
     "mudancas": 5
+   },
+   {
+    "arquivo": "docs/pendencias/pesquisa-csat-ao-cliente-l12.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
-   },
-   {
-    "autor": "dependabot[bot]",
-    "commits": 4
+    "commits": 293
    },
    {
     "autor": "github-actions[bot]",
     "commits": 4
+   },
+   {
+    "autor": "dependabot[bot]",
+    "commits": 3
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 15604,
+  "arquivos_total": 15605,
   "arquivos_codigo": 5715,
   "linhas_codigo": 1051111,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 620,
   "edge_functions": 101,
   "tabelas": 278,
-  "migrations": 1304,
+  "migrations": 1305,
   "cron_jobs": 56,
   "testes": 3151,
   "workflows": 26,
