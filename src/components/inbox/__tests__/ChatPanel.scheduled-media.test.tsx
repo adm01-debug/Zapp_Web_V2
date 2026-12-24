@@ -192,10 +192,12 @@ async function scheduleAttachment(file: File, scheduledAt = new Date(Date.now() 
   const props = mocks.dialogsProps.current as unknown as {
     onScheduleMessage: (message: string, scheduledAt: Date, attachment?: File) => Promise<void>;
   };
+  let promessa: Promise<void> = Promise.resolve();
   await act(async () => {
-    await props.onScheduleMessage('Olá, segue o anexo', scheduledAt, file);
+    promessa = props.onScheduleMessage('Olá, segue o anexo', scheduledAt, file);
+    await promessa.catch(() => undefined);
   });
-}
+  return promessa;
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -269,7 +271,7 @@ describe('ChatPanel — anexo agendado no path canônico do contato', () => {
   it('limpa o objeto quando a referência durável (locator) não é gerada', async () => {
     mocks.getPublicUrl.mockReturnValue({ data: null });
     renderPanel();
-    await expect(scheduleAttachment(createFile())).rejects.toThrow(/refer?ncia dur?vel/i);
+    await expect(scheduleAttachment(createFile())).rejects.toThrow(/criar a refer\u00eancia dur\u00e1vel/);
 
     await waitFor(() => expect(mocks.remove).toHaveBeenCalledTimes(1));
     expect(mocks.scheduleMessage).not.toHaveBeenCalled();
