@@ -50,11 +50,11 @@
 | regras_tarefa_checklist_modelo_check | CHECK | `CHECK (jsonb_typeof(checklist_modelo) = 'array'::text)` |  |  | sim |
 | regras_tarefa_coluna_id_fkey | FOREIGN KEY | `FOREIGN KEY (coluna_id) REFERENCES tarefa_colunas(id)` | NO ACTION | NO ACTION | sim |
 | regras_tarefa_conclusao_check | CHECK | `CHECK (conclusao = ANY (ARRAY['manual'::text, 'por_evento'::text, 'no_dono'::text]))` |  |  | sim |
-| regras_tarefa_condicao_valida | CHECK | `CHECK (tarefas_condicao_valida(condicao)) NOT VALID` |  |  | não |
+| regras_tarefa_condicao_valida | CHECK | `CHECK (tarefas_condicao_valida(condicao))` |  |  | sim |
 | regras_tarefa_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | regras_tarefa_prioridade_check | CHECK | `CHECK (prioridade = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text, 'urgent'::text]))` |  |  | sim |
 | regras_tarefa_quadro_id_fkey | FOREIGN KEY | `FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id)` | NO ACTION | NO ACTION | sim |
-| regras_tarefa_responsavel_valido | CHECK | `CHECK (tarefas_responsavel_valido(responsavel)) NOT VALID` |  |  | não |
+| regras_tarefa_responsavel_valido | CHECK | `CHECK (tarefas_responsavel_valido(responsavel))` |  |  | sim |
 | regras_tarefa_sla_horas_uteis_check | CHECK | `CHECK (sla_horas_uteis IS NULL OR sla_horas_uteis > 0::numeric)` |  |  | sim |
 
 

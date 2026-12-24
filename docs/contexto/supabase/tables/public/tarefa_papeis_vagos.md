@@ -1,5 +1,7 @@
 # public.tarefa_papeis_vagos
 
+> [RLS-sem-policy: intencional] Papeis sem dono no momento, abertos por tarefas_abrir_papel_vago e fechados por tarefas_fechar_papeis_preenchidos (SECURITY DEFINER). Sem grant a anon/authenticated.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

@@ -1,5 +1,7 @@
 # public.pode_fechar_sinais
 
+> [RLS-sem-policy: intencional] Trilha do sinal "pode fechar" detectado no webhook do WhatsApp. Escrita pela edge whatsapp-webhook (supabase/functions/whatsapp-webhook/index.ts:315) via service_role, de proposito fora da transacao da ingestao: falhar aqui nunca pode virar 500 para a Meta, e o desfecho fica registrado em vez de sumir em silencio. Vazia e o estado desejado. Sem grant a anon/authenticated.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

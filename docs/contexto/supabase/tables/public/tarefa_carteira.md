@@ -1,5 +1,7 @@
 # public.tarefa_carteira
 
+> [RLS-sem-policy: intencional] Carteira de responsaveis do Tarefas: de quem e cada cliente. Lida por tarefas_resolver_responsavel e mantida por tarefas_aplicar_carteira (SECURITY DEFINER). Sem grant a anon/authenticated.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

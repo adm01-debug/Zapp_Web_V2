@@ -1,5 +1,7 @@
 # public.tarefa_rodizio_posicao
 
+> [RLS-sem-policy: intencional] Posicao corrente do rodizio por papel, avancada por tarefas_rodizio_escolher (SECURITY DEFINER) para distribuir tarefa sem repetir a mesma pessoa. Sem grant a anon/authenticated.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

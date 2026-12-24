@@ -1,5 +1,7 @@
 # public.evento_publicacao_falha
 
+> [RLS-sem-policy: intencional] Trilha das publicacoes que falharam, para republicacao dirigida por eventos_republicar_sem_destino. Preenchida por eventos_publicar (SECURITY DEFINER). Vazia e o estado desejado. Sem grant a anon/authenticated.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

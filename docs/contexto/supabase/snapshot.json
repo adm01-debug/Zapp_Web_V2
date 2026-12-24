@@ -48084,7 +48084,7 @@
           "action"
         ],
         "deferrable": false,
-        "definition": "CHECK (action = ANY (ARRAY['accept_invite'::text, 'create_invite'::text, 'join_department'::text, 'leave_department'::text, 'remove_member'::text, 'update_settings'::text, 'delete_department'::text, 'create_department'::text, 'update_role'::text, 'kick_member'::text, 'create_group'::text, 'delete_group'::text, 'whatsapp_updated'::text, 'access_requested'::text, 'invite_created'::text, 'invite_revoked'::text, 'invite_accepted'::text, 'member_added'::text, 'member_removed'::text, 'department_transferred'::text, 'add_member'::text, 'delete_invite'::text])) NOT VALID",
+        "definition": "CHECK (action = ANY (ARRAY['accept_invite'::text, 'create_invite'::text, 'join_department'::text, 'leave_department'::text, 'remove_member'::text, 'update_settings'::text, 'delete_department'::text, 'create_department'::text, 'update_role'::text, 'kick_member'::text, 'create_group'::text, 'delete_group'::text, 'whatsapp_updated'::text, 'access_requested'::text, 'invite_created'::text, 'invite_revoked'::text, 'invite_accepted'::text, 'member_added'::text, 'member_removed'::text, 'department_transferred'::text, 'add_member'::text, 'delete_invite'::text]))",
         "name": "department_audit_logs_action_check",
         "on_delete": null,
         "on_update": null,
@@ -48094,7 +48094,7 @@
         "schema": "public",
         "table": "department_audit_logs",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -48244,7 +48244,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'accepted'::text, 'expired'::text, 'revoked'::text])) NOT VALID",
+        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'accepted'::text, 'expired'::text, 'revoked'::text]))",
         "name": "department_invitations_status_check",
         "on_delete": null,
         "on_update": null,
@@ -48254,7 +48254,7 @@
         "schema": "public",
         "table": "department_invitations",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -48279,7 +48279,7 @@
           "max_uses"
         ],
         "deferrable": false,
-        "definition": "CHECK (use_count <= max_uses) NOT VALID",
+        "definition": "CHECK (use_count <= max_uses)",
         "name": "department_invitations_use_count_within_max",
         "on_delete": null,
         "on_update": null,
@@ -48289,7 +48289,7 @@
         "schema": "public",
         "table": "department_invitations",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -53766,7 +53766,7 @@
           "condicao"
         ],
         "deferrable": false,
-        "definition": "CHECK (tarefas_condicao_valida(condicao)) NOT VALID",
+        "definition": "CHECK (tarefas_condicao_valida(condicao))",
         "name": "regras_tarefa_condicao_valida",
         "on_delete": null,
         "on_update": null,
@@ -53776,7 +53776,7 @@
         "schema": "public",
         "table": "regras_tarefa",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -53836,7 +53836,7 @@
           "responsavel"
         ],
         "deferrable": false,
-        "definition": "CHECK (tarefas_responsavel_valido(responsavel)) NOT VALID",
+        "definition": "CHECK (tarefas_responsavel_valido(responsavel))",
         "name": "regras_tarefa_responsavel_valido",
         "on_delete": null,
         "on_update": null,
@@ -53846,7 +53846,7 @@
         "schema": "public",
         "table": "regras_tarefa",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -54163,7 +54163,7 @@
           "message_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (message_type = ANY (ARRAY['text'::text, 'image'::text, 'audio'::text, 'video'::text, 'document'::text, 'sticker'::text, 'location'::text, 'poll'::text, 'contact'::text])) NOT VALID",
+        "definition": "CHECK (message_type = ANY (ARRAY['text'::text, 'image'::text, 'audio'::text, 'video'::text, 'document'::text, 'sticker'::text, 'location'::text, 'poll'::text, 'contact'::text]))",
         "name": "scheduled_messages_message_type_valid_check",
         "on_delete": null,
         "on_update": null,
@@ -54173,7 +54173,7 @@
         "schema": "public",
         "table": "scheduled_messages",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -54197,7 +54197,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'sent'::text, 'failed'::text, 'cancelled'::text, 'expired'::text])) NOT VALID",
+        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'sent'::text, 'failed'::text, 'cancelled'::text, 'expired'::text]))",
         "name": "scheduled_messages_status_valid_check",
         "on_delete": null,
         "on_update": null,
@@ -54207,7 +54207,7 @@
         "schema": "public",
         "table": "scheduled_messages",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -58257,7 +58257,7 @@
           "tarefa_id"
         ],
         "deferrable": false,
-        "definition": "CHECK (tamanho_bytes >= 1 AND tamanho_bytes <= 26214400 AND hash_sha256 ~ '^[0-9a-f]{64}$'::text AND length(btrim(COALESCE(nome, ''::text))) >= 1 AND length(btrim(COALESCE(nome, ''::text))) <= 255 AND caminho ~~ (tarefa_id::text || '/%'::text)) NOT VALID",
+        "definition": "CHECK (tamanho_bytes >= 1 AND tamanho_bytes <= 26214400 AND hash_sha256 ~ '^[0-9a-f]{64}$'::text AND length(btrim(COALESCE(nome, ''::text))) >= 1 AND length(btrim(COALESCE(nome, ''::text))) <= 255 AND caminho ~~ (tarefa_id::text || '/%'::text))",
         "name": "tarefa_anexos_arquivo_check",
         "on_delete": null,
         "on_update": null,
@@ -58267,7 +58267,7 @@
         "schema": "public",
         "table": "tarefa_anexos",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -59494,7 +59494,7 @@
           "prazo"
         ],
         "deferrable": false,
-        "definition": "CHECK (prazo IS NULL OR isfinite(prazo)) NOT VALID",
+        "definition": "CHECK (prazo IS NULL OR isfinite(prazo))",
         "name": "tarefas_prazo_finito",
         "on_delete": null,
         "on_update": null,
@@ -59504,7 +59504,7 @@
         "schema": "public",
         "table": "tarefas",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -60883,7 +60883,7 @@
           "response"
         ],
         "deferrable": false,
-        "definition": "CHECK (response IS NULL OR char_length(response) <= 2000) NOT VALID",
+        "definition": "CHECK (response IS NULL OR char_length(response) <= 2000)",
         "name": "voice_command_logs_response_length_check",
         "on_delete": null,
         "on_update": null,
@@ -60893,14 +60893,14 @@
         "schema": "public",
         "table": "voice_command_logs",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
           "transcript"
         ],
         "deferrable": false,
-        "definition": "CHECK (char_length(transcript) <= 2000) NOT VALID",
+        "definition": "CHECK (char_length(transcript) <= 2000)",
         "name": "voice_command_logs_transcript_length_check",
         "on_delete": null,
         "on_update": null,
@@ -60910,7 +60910,7 @@
         "schema": "public",
         "table": "voice_command_logs",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -64688,9 +64688,13 @@
             {
               "file": "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -69032,11 +69036,15 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.eventos_republicar_sem_destino",
@@ -69196,8 +69204,13 @@
       {
         "args": "p_destino text, p_de timestamp with time zone, p_ate timestamp with time zone",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -69295,9 +69308,13 @@
             {
               "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -73755,7 +73772,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 472,
+          "code_total_files": 474,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -74065,7 +74082,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 68,
+          "code_total_files": 69,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
@@ -78807,12 +78824,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Registra alerta de SLA do contato (idempotente pelo indice unico parcial em contact_id+alert_type+severity WHERE resolved_at IS NULL). Ao registrar breached, fecha o warning ativo do mesmo contato+tipo: a escada de severidade e monotonica e dois alertas ativos para o mesmo problema contam o contato duas vezes no painel.",
         "config": [
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "0a2fa476e2d05b0d",
+        "definition_sha": "7b7ab9765a1f665c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -78838,9 +78855,13 @@
             {
               "file": "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.trg_sla_desfecho_resolucao"
@@ -83147,9 +83168,13 @@
             {
               "file": "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.check_sla_violations"
@@ -87590,9 +87615,13 @@
             {
               "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -88165,9 +88194,13 @@
             {
               "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -88870,9 +88903,13 @@
             {
               "file": "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -89587,9 +89624,13 @@
             {
               "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_resolver_responsavel"
@@ -106126,18 +106167,6 @@
     ],
     "lints": [
       {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.evento_fila_saude",
-        "severity": "ALTA"
-      },
-      {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.pode_fechar_sinais_pendentes",
-        "severity": "ALTA"
-      },
-      {
         "code": "no_primary_key",
         "detail": "Sem chave primária: Realtime/replicação e updates por linha ficam frágeis.",
         "object": "public._zapp_fn_before",
@@ -114709,6 +114738,12 @@
         "version": "20261219326000"
       },
       {
+        "name": "record_sla_alert_fecha_warning_obsoleto",
+        "statements": 3,
+        "statements_sha": "03329fba894ce34a",
+        "version": "20261219336000"
+      },
+      {
         "name": "integ_pedido_formalizado_atribui_conversao_talkx",
         "statements": 30,
         "statements_sha": "eba902a2412818a5",
@@ -114719,6 +114754,24 @@
         "statements": 1,
         "statements_sha": "8b932cf589b819f1",
         "version": "20261221130000"
+      },
+      {
+        "name": "valida_constraints_not_valid",
+        "statements": 1,
+        "statements_sha": "a1b3925f5259e056",
+        "version": "20261221150000"
+      },
+      {
+        "name": "declara_deny_all_intencional",
+        "statements": 10,
+        "statements_sha": "f6487a55e4b7dd73",
+        "version": "20261221160000"
+      },
+      {
+        "name": "views_evento_fila_saude_pode_fechar_security_invoker",
+        "statements": 2,
+        "statements_sha": "5bfc61fd1f68fd8f",
+        "version": "20261221170000"
       }
     ],
     "policies": [
@@ -124532,7 +124585,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Destinos registrados do kit de eventos. Lida e escrita pelas funcoes SECURITY DEFINER eventos_publicar, eventos_finalizar, eventos_reservar_lote e eventos_republicar_sem_destino. Sem grant a anon/authenticated: o front nunca a toca direto.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -124547,7 +124600,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Entrada do kit de eventos (idempotencia por chave de negocio). Escrita por eventos_receber e reprocessada por eventos_reprocessar_entrada / eventos_reaplicar_colaboradores, todas SECURITY DEFINER. Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -124562,7 +124615,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Trilha das publicacoes que falharam, para republicacao dirigida por eventos_republicar_sem_destino. Preenchida por eventos_publicar (SECURITY DEFINER). Vazia e o estado desejado. Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -125297,7 +125350,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Outbox transacional do kit de eventos: o evento e gravado na mesma transacao do fato que o originou e so depois e despachado. Escrita por eventos_publicar, drenada por eventos_reservar_lote (SECURITY DEFINER). Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -125312,7 +125365,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Uma linha por tentativa de entrega de cada evento do outbox. Escrita e fechada por eventos_reservar_lote / eventos_finalizar / eventos_reenfileirar / eventos_reenviar_janela (SECURITY DEFINER). O cron promo-eventos-despachante-1min a varre a cada minuto, por isso o alto idx_scan com zero linhas: e despachante acordando, nao defeito. Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -125432,7 +125485,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Trilha do sinal \"pode fechar\" detectado no webhook do WhatsApp. Escrita pela edge whatsapp-webhook (supabase/functions/whatsapp-webhook/index.ts:315) via service_role, de proposito fora da transacao da ingestao: falhar aqui nunca pode virar 500 para a Meta, e o desfecho fica registrado em vez de sumir em silencio. Vazia e o estado desejado. Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -126437,7 +126490,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Carteira de responsaveis do Tarefas: de quem e cada cliente. Lida por tarefas_resolver_responsavel e mantida por tarefas_aplicar_carteira (SECURITY DEFINER). Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -126542,7 +126595,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Entrada de eventos do Tarefas, consumida por tarefas_processar_evento (SECURITY DEFINER), que garante o processamento uma unica vez por evento. Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -126587,7 +126640,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Papeis sem dono no momento, abertos por tarefas_abrir_papel_vago e fechados por tarefas_fechar_papeis_preenchidos (SECURITY DEFINER). Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -126677,7 +126730,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Posicao corrente do rodizio por papel, avancada por tarefas_rodizio_escolher (SECURITY DEFINER) para distribuir tarefa sem repetir a mesma pessoa. Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -129681,11 +129734,13 @@
         ],
         "kind": "view",
         "name": "evento_fila_saude",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
       },
       {
         "comment": "Descrição funcional não estava registrada no catálogo; o conteúdo abaixo documenta a estrutura observável, sem inferir regras de negócio não declaradas.\n\n[CATALOGUE SEMÂNTICO DO PROJETO]\nObjeto: public.gmail_accounts_safe (view). RLS habilitada: f; RLS forçada: f.\nColunas (ordem, tipo e nulabilidade):\n1 id uuid NULLABLE\n2 user_id uuid NULLABLE\n3 email_address text NULLABLE\n4 is_active boolean NULLABLE\n5 sync_status text NULLABLE\n6 last_sync_at timestamp with time zone NULLABLE\n7 last_error text NULLABLE\n8 token_expires_at timestamp with time zone NULLABLE\n9 created_at timestamp with time zone NULLABLE\n10 updated_at timestamp with time zone NULLABLE\nConstraints:\n(nenhuma PK/UNIQUE/FK/CHECK/EXCLUDE registrada)\nPolíticas RLS (nome, operação, papéis e modo; as expressões permanecem no catálogo):\n(RLS desabilitada)",
@@ -129727,11 +129782,13 @@
         ],
         "kind": "view",
         "name": "pode_fechar_sinais_pendentes",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
       },
       {
         "comment": "Descrição funcional não estava registrada no catálogo; o conteúdo abaixo documenta a estrutura observável, sem inferir regras de negócio não declaradas.\n\n[CATALOGUE SEMÂNTICO DO PROJETO]\nObjeto: public.profiles_public (view). RLS habilitada: f; RLS forçada: f.\nColunas (ordem, tipo e nulabilidade):\n1 id uuid NULLABLE\n2 user_id uuid NULLABLE\n3 name text NULLABLE\n4 avatar_url text NULLABLE\n5 is_active boolean NULLABLE\n6 department text NULLABLE\n7 job_title text NULLABLE\nConstraints:\n(nenhuma PK/UNIQUE/FK/CHECK/EXCLUDE registrada)\nPolíticas RLS (nome, operação, papéis e modo; as expressões permanecem no catálogo):\n(RLS desabilitada)",

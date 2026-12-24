@@ -1,5 +1,7 @@
 # public.outbox
 
+> [RLS-sem-policy: intencional] Outbox transacional do kit de eventos: o evento e gravado na mesma transacao do fato que o originou e so depois e despachado. Escrita por eventos_publicar, drenada por eventos_reservar_lote (SECURITY DEFINER). Sem grant a anon/authenticated.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

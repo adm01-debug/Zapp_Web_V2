@@ -51,6 +51,19 @@ BEGIN
        AND e.resolved_at IS NULL;
   END IF;
 
+  -- A escada de severidade e monotonica: com o 'breached' registrado, o
+  -- 'warning' do mesmo contato+tipo descreve o mesmo problema num nivel que ja
+  -- passou. Fechar evita duas linhas ativas no painel. Mesmo colapso que
+  -- `notify_sla_violations` faz no outro gravador. resolved_by NULL = sistema.
+  IF p_severity = 'breached' THEN
+    UPDATE public.sla_alert_events
+       SET resolved_at = now()
+     WHERE contact_id = p_contact_id
+       AND alert_type = p_alert_type
+       AND severity = 'warning'
+       AND resolved_at IS NULL;
+  END IF;
+
   RETURN v_id;
 END;
 $function$

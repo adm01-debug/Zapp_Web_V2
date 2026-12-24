@@ -1,5 +1,7 @@
 # public.evento_inbox
 
+> [RLS-sem-policy: intencional] Entrada do kit de eventos (idempotencia por chave de negocio). Escrita por eventos_receber e reprocessada por eventos_reprocessar_entrada / eventos_reaplicar_colaboradores, todas SECURITY DEFINER. Sem grant a anon/authenticated.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

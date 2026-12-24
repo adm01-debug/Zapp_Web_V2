@@ -78,7 +78,7 @@
 | tarefas_coluna_retida_id_fkey | FOREIGN KEY | `FOREIGN KEY (coluna_retida_id) REFERENCES tarefa_colunas(id)` | NO ACTION | NO ACTION | sim |
 | tarefas_conclusao_check | CHECK | `CHECK (conclusao = ANY (ARRAY['manual'::text, 'por_evento'::text, 'no_dono'::text]))` |  |  | sim |
 | tarefas_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| tarefas_prazo_finito | CHECK | `CHECK (prazo IS NULL OR isfinite(prazo)) NOT VALID` |  |  | não |
+| tarefas_prazo_finito | CHECK | `CHECK (prazo IS NULL OR isfinite(prazo))` |  |  | sim |
 | tarefas_prioridade_check | CHECK | `CHECK (prioridade = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text, 'urgent'::text]))` |  |  | sim |
 | tarefas_quadro_id_fkey | FOREIGN KEY | `FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id)` | NO ACTION | NO ACTION | sim |
 | tarefas_regra_id_fkey | FOREIGN KEY | `FOREIGN KEY (regra_id) REFERENCES regras_tarefa(id)` | NO ACTION | NO ACTION | sim |

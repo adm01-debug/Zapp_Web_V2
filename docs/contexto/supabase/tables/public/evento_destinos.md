@@ -1,5 +1,7 @@
 # public.evento_destinos
 
+> [RLS-sem-policy: intencional] Destinos registrados do kit de eventos. Lida e escrita pelas funcoes SECURITY DEFINER eventos_publicar, eventos_finalizar, eventos_reservar_lote e eventos_republicar_sem_destino. Sem grant a anon/authenticated: o front nunca a toca direto.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
