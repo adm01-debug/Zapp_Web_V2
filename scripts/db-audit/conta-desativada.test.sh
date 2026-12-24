@@ -39,7 +39,9 @@ expect_value() {
 # Roda o UPDATE como `authenticated` com o JWT do usuario informado.
 as_user() {
   local uid="$1" sql="$2"
-  psql_sql "BEGIN; SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claims', json_build_object('sub','$uid','role','authenticated')::text, false); $sql COMMIT;"
+  # set_config(..., true) e local ao bloco: sobrevive ate o COMMIT; com `false`
+  # o valor volta ao do fim da instrucao anterior e auth.uid() enxerga NULL.
+  psql_sql "BEGIN; SELECT set_config('request.jwt.claims', json_build_object('sub','$uid','role','authenticated')::text, true); SET LOCAL ROLE authenticated; $sql COMMIT;"
 }
 
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
@@ -117,7 +119,7 @@ psql_sql "UPDATE public.profiles SET is_active = false WHERE user_id = '$tgt';" 
 expect_value 'A1 sem a migration, desativar NAO bane no Auth (falha RED esperada)' '0' \
   "SELECT count(*) FROM auth.users WHERE id = '$tgt' AND banned_until IS NOT NULL;"
 psql_sql "UPDATE public.profiles SET is_active = true WHERE user_id = '$tgt';" >/dev/null
-as_user "$tgt" "UPDATE public.profiles SET email = 'outro@example.com' WHERE user_id = '$tgt';" >/dev/null
+as_user "$tgt" "UPDATE public.profiles SET email = 'outro@example.com' WHERE user_id = '$tgt';" 
 expect_value 'A2 sem a migration, o proprio usuario troca o e-mail (falha RED esperada)' 'outro@example.com' \
   "SELECT email FROM public.profiles WHERE user_id = '$tgt';"
 psql_sql "UPDATE public.profiles SET email = 'agente@example.com' WHERE user_id = '$tgt';" >/dev/null
