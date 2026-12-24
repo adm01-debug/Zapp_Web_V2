@@ -247,7 +247,7 @@ export const FileUploader = forwardRef<FileUploaderRef, FileUploaderProps>(({
                 </div>
               )}
               <AnimatePresence>
-                {uploading && (
+                {(uploading || uploadStage !== null) && (
                   <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="space-y-2">
                     {/* E008: a API de upload nao informa bytes enviados, entao a barra e
                         indeterminada (nunca "0%" parado) e o texto diz a fase real. */}
