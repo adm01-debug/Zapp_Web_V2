@@ -315,14 +315,6 @@ BEGIN
   -- Desliga o sinal: o resto da funcao/transacao volta ao caminho padrao (nota imutavel).
   PERFORM set_config('app.contact_merge_identity', 'off', true);
 
-  -- E010: guarda o telefone original de cada secundario antes de libera-lo e de mesclar.
-  INSERT INTO public.contact_merge_phone_history (contact_id, primary_contact_id, phone)
-  SELECT c.id, p_primary_id, c.phone
-  FROM public.contacts c
-  WHERE c.id = ANY(v_secondary_ids)
-    AND c.phone IS NOT NULL
-    AND btrim(c.phone) <> '';
-
   -- E010: trilha recuperavel. O snapshot integral do secundario e o que permite refazer
   -- qualquer campo que o usuario nao escolheu.
   INSERT INTO public.contact_merge_audit (
@@ -353,34 +345,34 @@ BEGIN
     ORDER BY id
   LOOP
     IF nullif(btrim(COALESCE(v_name, '')), '') IS NULL AND nullif(btrim(COALESCE(v_sec.name, '')), '') IS NOT NULL THEN
-      v_name := v_sec.name; v_filled := v_filled || 'name';
+      v_name := v_sec.name; v_filled := v_filled || ARRAY['name']::text[];
     END IF;
     IF nullif(btrim(COALESCE(v_surname, '')), '') IS NULL AND nullif(btrim(COALESCE(v_sec.surname, '')), '') IS NOT NULL THEN
-      v_surname := v_sec.surname; v_filled := v_filled || 'surname';
+      v_surname := v_sec.surname; v_filled := v_filled || ARRAY['surname']::text[];
     END IF;
     IF nullif(btrim(COALESCE(v_nickname, '')), '') IS NULL AND nullif(btrim(COALESCE(v_sec.nickname, '')), '') IS NOT NULL THEN
-      v_nickname := v_sec.nickname; v_filled := v_filled || 'nickname';
+      v_nickname := v_sec.nickname; v_filled := v_filled || ARRAY['nickname']::text[];
     END IF;
     IF nullif(btrim(COALESCE(v_phone, '')), '') IS NULL AND nullif(btrim(COALESCE(v_sec.phone, '')), '') IS NOT NULL THEN
-      v_phone := v_sec.phone; v_filled := v_filled || 'phone';
+      v_phone := v_sec.phone; v_filled := v_filled || ARRAY['phone']::text[];
     END IF;
     IF nullif(btrim(COALESCE(v_email, '')), '') IS NULL AND nullif(btrim(COALESCE(v_sec.email, '')), '') IS NOT NULL THEN
-      v_email := v_sec.email; v_filled := v_filled || 'email';
+      v_email := v_sec.email; v_filled := v_filled || ARRAY['email']::text[];
     END IF;
     IF nullif(btrim(COALESCE(v_company, '')), '') IS NULL AND nullif(btrim(COALESCE(v_sec.company, '')), '') IS NOT NULL THEN
-      v_company := v_sec.company; v_filled := v_filled || 'company';
+      v_company := v_sec.company; v_filled := v_filled || ARRAY['company']::text[];
     END IF;
     IF nullif(btrim(COALESCE(v_job_title, '')), '') IS NULL AND nullif(btrim(COALESCE(v_sec.job_title, '')), '') IS NOT NULL THEN
-      v_job_title := v_sec.job_title; v_filled := v_filled || 'job_title';
+      v_job_title := v_sec.job_title; v_filled := v_filled || ARRAY['job_title']::text[];
     END IF;
     IF nullif(btrim(COALESCE(v_contact_type, '')), '') IS NULL AND nullif(btrim(COALESCE(v_sec.contact_type, '')), '') IS NOT NULL THEN
-      v_contact_type := v_sec.contact_type; v_filled := v_filled || 'contact_type';
+      v_contact_type := v_sec.contact_type; v_filled := v_filled || ARRAY['contact_type']::text[];
     END IF;
     IF nullif(btrim(COALESCE(v_avatar_url, '')), '') IS NULL AND nullif(btrim(COALESCE(v_sec.avatar_url, '')), '') IS NOT NULL THEN
-      v_avatar_url := v_sec.avatar_url; v_filled := v_filled || 'avatar_url';
+      v_avatar_url := v_sec.avatar_url; v_filled := v_filled || ARRAY['avatar_url']::text[];
     END IF;
     IF COALESCE(array_length(v_tags, 1), 0) = 0 AND COALESCE(array_length(v_sec.tags, 1), 0) > 0 THEN
-      v_tags := v_sec.tags; v_filled := v_filled || 'tags';
+      v_tags := v_sec.tags; v_filled := v_filled || ARRAY['tags']::text[];
     END IF;
   END LOOP;
 
@@ -428,6 +420,17 @@ BEGIN
       tags = v_tags,
       updated_at = now()
   WHERE id = p_primary_id;
+
+  -- E010: guarda o telefone original de cada secundario. Sai do SNAPSHOT da trilha, nao da
+  -- tabela: o loop acima move toda FK simples (inclusive a de contact_merge_audit) e, como o
+  -- telefone do secundario continua em contacts ate o fim da transacao, ler contacts aqui
+  -- exigiria esperar o UPDATE de soft delete. Aqui o dado ja esta seguro na trilha.
+  INSERT INTO public.contact_merge_phone_history (contact_id, primary_contact_id, phone)
+  SELECT (a.secondary_snapshot->>'id')::uuid, p_primary_id, a.secondary_snapshot->>'phone'
+  FROM public.contact_merge_audit a
+  WHERE a.primary_contact_id = p_primary_id
+    AND a.secondary_contact_id = ANY(v_secondary_ids)
+    AND nullif(btrim(COALESCE(a.secondary_snapshot->>'phone', '')), '') IS NOT NULL;
 
   RETURN jsonb_build_object(
     'primary_id', p_primary_id,

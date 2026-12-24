@@ -72,7 +72,7 @@ expect_eq() {
 
 expect_sqlstate() {
   local label="$1" sqlstate="$2" sql="$3" out
-  out="$(psql_sql "SET client_min_messages TO WARNING; $sql" 2>&1 || true)"
+  out="$(sessao "$sql" 2>&1 || true)"
   [[ "$out" == *"$sqlstate"* ]] || fail "$label: esperado SQLSTATE $sqlstate, obtido: $out"
   ((passed += 1))
   printf '[PASS] %s\n' "$label"
@@ -147,12 +147,20 @@ seed() {
   " >/dev/null
 }
 
-set_as_admin()        { psql_sql "SET client_min_messages TO WARNING; SELECT set_config('e010.admin','on',false), set_config('e010.role','authenticated',false), set_config('e010.uid','99999999-9999-9999-9999-999999999999',false)" >/dev/null; }
-set_as_agent()        { psql_sql "SET client_min_messages TO WARNING; SELECT set_config('e010.admin','off',false), set_config('e010.role','authenticated',false), set_config('e010.uid','88888888-8888-8888-8888-888888888888',false)" >/dev/null; }
+# O stub le a "sessao" de opcoes passadas ao psql, de modo que a MESMA chamada ja
+# enxerga papel/hierarquia/uid corretos (set_config em chamada anterior nao vale).
+MODO=()
+set_as_admin() { MODO=(-c "SET e010.admin='on'" -c "SET e010.role='authenticated'" -c "SET e010.uid='99999999-9999-9999-9999-999999999999'"); }
+set_as_agent() { MODO=(-c "SET e010.admin='off'" -c "SET e010.role='authenticated'" -c "SET e010.uid='88888888-8888-8888-8888-888888888888'"); }
+set_as_anon()  { MODO=(-c "SET e010.admin='off'" -c "SET e010.role='anon'" -c "SET e010.uid=''"); }
+
+sessao() {
+  docker exec "$container_name" psql -X -At -v ON_ERROR_STOP=1 -U postgres -d postgres "${MODO[@]}" -c "$1"
+}
 
 seed
 set_as_admin
-result="$(psql_sql "SELECT public.merge_contacts_atomic('11111111-1111-1111-1111-111111111111', ARRAY['22222222-2222-2222-2222-222222222222']::uuid[], '{\"phone\":\"+5500000000022\",\"name\":\"Primario\"}'::jsonb)")"
+result="$(sessao "SELECT public.merge_contacts_atomic('11111111-1111-1111-1111-111111111111', ARRAY['22222222-2222-2222-2222-222222222222']::uuid[], '{\"phone\":\"+5500000000022\",\"name\":\"Primario\"}'::jsonb)")"
 [[ "$result" == *'"merged_contacts": 1'* ]] || fail "merge deveria mesclar 1 contato: $result"
 ((passed += 1)); printf '[PASS] mesclagem executada com o telefone do secundario\n'
 
