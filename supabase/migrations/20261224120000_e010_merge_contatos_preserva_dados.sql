@@ -391,12 +391,15 @@ BEGIN
     );
   END IF;
 
-  -- E010: soft delete no lugar do DELETE fisico. O registro continua no banco com o
-  -- telefone dele; o vinculo para o principal fica em merged_into_id.
+  -- E010: soft delete no lugar do DELETE fisico -- menos o telefone. `contacts_phone_key` e
+  -- UNIQUE simples (nao parcial), entao o numero so fica livre quando sai da coluna. O valor
+  -- original ja esta inteiro no snapshot de contact_merge_audit e em
+  -- contact_merge_phone_history, e `merged_into_id` continua apontando para o principal.
   UPDATE public.contacts
   SET deleted_at = COALESCE(deleted_at, now()),
       merged_into_id = p_primary_id,
       merged_at = now(),
+      phone = NULL,
       updated_at = now()
   WHERE id = ANY(v_secondary_ids);
   GET DIAGNOSTICS v_affected = ROW_COUNT;
@@ -421,10 +424,7 @@ BEGIN
       updated_at = now()
   WHERE id = p_primary_id;
 
-  -- E010: guarda o telefone original de cada secundario. Sai do SNAPSHOT da trilha, nao da
-  -- tabela: o loop acima move toda FK simples (inclusive a de contact_merge_audit) e, como o
-  -- telefone do secundario continua em contacts ate o fim da transacao, ler contacts aqui
-  -- exigiria esperar o UPDATE de soft delete. Aqui o dado ja esta seguro na trilha.
+  -- E010: telefone original de cada secundario, lido do snapshot da trilha.
   INSERT INTO public.contact_merge_phone_history (contact_id, primary_contact_id, phone)
   SELECT (a.secondary_snapshot->>'id')::uuid, p_primary_id, a.secondary_snapshot->>'phone'
   FROM public.contact_merge_audit a

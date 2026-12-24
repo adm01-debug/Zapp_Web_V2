@@ -72,7 +72,9 @@ expect_eq() {
 
 expect_sqlstate() {
   local label="$1" sqlstate="$2" sql="$3" out
-  out="$(sessao "$sql" 2>&1 || true)"
+  # VERBOSITY=verbose: o SQLSTATE so aparece na saida nessa verbosidade.
+  out="$(docker exec -e PGVERBOSITY=verbose "$container_name" psql -X -q -At -v ON_ERROR_STOP=1 \
+    -U postgres -d postgres "${MODO[@]}" -c "$sql" 2>&1 || true)"
   [[ "$out" == *"$sqlstate"* ]] || fail "$label: esperado SQLSTATE $sqlstate, obtido: $out"
   ((passed += 1))
   printf '[PASS] %s\n' "$label"
@@ -155,7 +157,7 @@ set_as_agent() { MODO=(-c "SET e010.admin='off'" -c "SET e010.role='authenticate
 set_as_anon()  { MODO=(-c "SET e010.admin='off'" -c "SET e010.role='anon'" -c "SET e010.uid=''"); }
 
 sessao() {
-  docker exec "$container_name" psql -X -At -v ON_ERROR_STOP=1 -U postgres -d postgres "${MODO[@]}" -c "$1"
+  docker exec "$container_name" psql -X -q -At -v ON_ERROR_STOP=1 -U postgres -d postgres "${MODO[@]}" -c "$1"
 }
 
 seed
@@ -183,7 +185,7 @@ expect_eq 'historia guardou o telefone original do secundario' '11111111-1111-11
   "$(psql_sql "SELECT primary_contact_id::text FROM public.contact_merge_phone_history WHERE phone='+5500000000022'")"
 
 # Repetir a chamada nao duplica nada.
-expect_sqlstate 'repetir a mesclagem e recusado (P0001)' 'P0001' \
+expect_sqlstate 'repetir a mesclagem e recusado' 'contact_already_merged' \
   "SELECT public.merge_contacts_atomic('11111111-1111-1111-1111-111111111111', ARRAY['22222222-2222-2222-2222-222222222222']::uuid[], '{}'::jsonb)"
 expect_eq 'trilha continua com 1 linha' '1' "$(psql_sql "SELECT count(*) FROM public.contact_merge_audit")"
 expect_eq 'historia continua com 1 linha' '1' "$(psql_sql "SELECT count(*) FROM public.contact_merge_phone_history")"
@@ -192,7 +194,7 @@ expect_eq 'historia continua com 1 linha' '1' "$(psql_sql "SELECT count(*) FROM 
 seed
 set_as_admin
 psql_sql "SELECT public.merge_contacts_atomic('11111111-1111-1111-1111-111111111111', ARRAY['22222222-2222-2222-2222-222222222222']::uuid[], '{}'::jsonb)" >/dev/null
-expect_sqlstate 'restore_contacts recusa contato mesclado (P0001)' 'P0001' \
+expect_sqlstate 'restore_contacts recusa contato mesclado' 'Contato mesclado nao pode ser restaurado' \
   "SELECT public.restore_contacts(ARRAY['22222222-2222-2222-2222-222222222222']::uuid[])"
 psql_sql "SET client_min_messages TO WARNING; INSERT INTO public.contacts (id, name, phone, deleted_at) VALUES ('44444444-4444-4444-4444-444444444444','Comum','+5500000000044', now())" >/dev/null
 expect_eq 'restore_contacts continua restaurando contato comum na lixeira' '1' \
@@ -201,7 +203,7 @@ expect_eq 'restore_contacts continua restaurando contato comum na lixeira' '1' \
 # Permissao: atendente sem admin recebe 42501.
 seed
 set_as_agent
-expect_sqlstate 'atendente sem permissao recebe 42501' '42501' \
+expect_sqlstate 'atendente sem permissao recebe insufficient_privilege' 'insufficient_privilege' \
   "SELECT public.merge_contacts_atomic('11111111-1111-1111-1111-111111111111', ARRAY['22222222-2222-2222-2222-222222222222']::uuid[], '{}'::jsonb)"
 
 # ACL: anon sem EXECUTE e RLS nas tabelas novas.
