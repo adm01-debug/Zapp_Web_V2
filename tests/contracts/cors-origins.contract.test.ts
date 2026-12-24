@@ -69,6 +69,7 @@ describe('CORS das edge functions — endereços canônicos de produção', () =
       .filter((linha) => linha.startsWith('/^'));
     expect(padroes).toEqual([
       '/^https:\\/\\/zappwebv2-[a-z0-9-]+-promo-brindes-2027\\.vercel\\.app$/',
+      '/^https:\\/\\/zapp-web-v2-[a-z0-9-]+-promo-brindes-2027\\.vercel\\.app$/',
       '/^http:\\/\\/localhost(?::\\d{1,5})?$/',
       '/^http:\\/\\/127\\.0\\.0\\.1(?::\\d{1,5})?$/',
     ]);
