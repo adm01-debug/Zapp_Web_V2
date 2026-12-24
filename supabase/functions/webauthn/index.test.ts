@@ -119,7 +119,6 @@ function fakeAdmin(opts: AdminOptions = {}) {
     from: (table: string) => db.from(table),
     auth: {
       admin: {
-        listUsers: () => Promise.resolve({ data: { users: [] } }),
         getUserById: (id: string) =>
           Promise.resolve({ data: { user: account ? { ...account, id } : null }, error: opts.accountError ?? null }),
         generateLink(params: { type: string; email: string }) {

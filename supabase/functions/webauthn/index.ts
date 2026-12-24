@@ -1,4 +1,4 @@
-import { createClient } from "npm:@supabase/supabase-js@2.87.1";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, getCorsHeaders, enforceRateLimit, getClientIP, resolveAllowedOrigin } from "../_shared/validation.ts";
 import { WebAuthnActionSchema, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 import {
@@ -90,6 +90,9 @@ export interface WebAuthnAccount {
   banned_until?: string | null;
 }
 
+type AdminAuth = SupabaseClient["auth"]["admin"];
+
+/** Mínimo que o handler usa do client service_role (o real satisfaz estruturalmente). */
 export interface WebAuthnAdminClient {
   rpc: NetworkPolicyRpcClient["rpc"];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
