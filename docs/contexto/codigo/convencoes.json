@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2374)",
+   "co-localizado (__tests__) (2375)",
    "outro (268)",
    "co-localizado (*.test) (233)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(auth): ajusta a identificação de origem no login (#4488)",
    "perf(banco): rebalanceamento de fila sai cedo quando não há substituto possível (#4313)",
    "feat(diagnosticos): mostra histórico de reconexões de instância (#4491)",
    "docs(plans): plano de pendências do Zapp em 300 etapas (#4494)",
-   "feat(admin): mostra métricas do cron de limpeza do cache de preview (#4492)",
-   "feat(sla): mostra se o aviso de escalonamento já foi disparado (#3966)"
+   "feat(admin): mostra métricas do cron de limpeza do cache de preview (#4492)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

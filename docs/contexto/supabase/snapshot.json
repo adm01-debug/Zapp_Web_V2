@@ -90610,7 +90610,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "4e43c83109ff9ee8",
+        "definition_sha": "2e8e70de44bcd1f0",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -114673,6 +114673,12 @@
         "statements": 1,
         "statements_sha": "51181562bcbd361d",
         "version": "20261219296000"
+      },
+      {
+        "name": "sla_reabertura_simetrica",
+        "statements": 1,
+        "statements_sha": "ce3914e3a2a01e45",
+        "version": "20261219306000"
       },
       {
         "name": "integ_pedido_formalizado_atribui_conversao_talkx",

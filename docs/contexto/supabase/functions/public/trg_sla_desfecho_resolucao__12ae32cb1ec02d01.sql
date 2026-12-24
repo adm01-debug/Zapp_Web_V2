@@ -16,11 +16,20 @@ BEGIN
     -- Reabertura: o desfecho anterior deixa de ser o resultado vigente. O ciclo
     -- de primeira resposta NAO e' reescrito (o historico do que ja aconteceu
     -- fica); apenas resolved_at/resolution_breached sao liberados.
-    UPDATE public.conversation_sla
+    -- Um ciclo so, o mais recente entre os fechados, com o mesmo criterio de
+    -- record_sla_resolution_outcome: fechar e reabrir tem de ser simetricos.
+    -- Sem isso um contato com N ciclos ja fechados voltava com os N abertos.
+    UPDATE public.conversation_sla cs
        SET resolved_at = NULL,
            resolution_breached = NULL
-     WHERE contact_id = NEW.id
-       AND resolved_at IS NOT NULL;
+     WHERE cs.id = (
+       SELECT c2.id
+         FROM public.conversation_sla c2
+        WHERE c2.contact_id = NEW.id
+          AND c2.resolved_at IS NOT NULL
+        ORDER BY c2.created_at DESC, c2.id DESC
+        LIMIT 1
+     );
   END IF;
 
   RETURN NULL;

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "27770923b932d19921adaf101cfb478aa9861006",
+  "commit": "03082fbe052d0c94e28964dd61672d27be93b859",
   "branch": "main",
-  "data_commit": "2026-12-24T10:02:45Z",
+  "data_commit": "2026-12-24T11:34:36Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "03082fbe",
+    "data": "2026-12-24",
+    "assunto": "fix(auth): ajusta a identificação de origem no login (#4488)"
+   },
    {
     "sha": "27770923",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "86450783",
     "data": "2026-12-22",
     "assunto": "feat(ia): áudios do WhatsApp transcritos pelo DeepSeek (#4337)"
-   },
-   {
-    "sha": "bfad8516",
-    "data": "2026-12-22",
-    "assunto": "fix(ci): a fila de merge retenta também 500, 502 e 503 (#4409)"
    }
   ],
-  "arquivos_mudados_7d": 526,
+  "arquivos_mudados_7d": 533,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 288
+    "mudancas": 292
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "ESTADO.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15599,
-  "arquivos_codigo": 5713,
-  "linhas_codigo": 1051070,
+  "arquivos_total": 15601,
+  "arquivos_codigo": 5715,
+  "linhas_codigo": 1051111,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 278,
   "migrations": 1301,
   "cron_jobs": 56,
-  "testes": 3150,
+  "testes": 3151,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4056
@@ -843,8 +843,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 510,
-   "linhas": 152907
+   "arquivos": 512,
+   "linhas": 152948
   },
   "tailwind.config.ts": {
    "arquivos": 1,

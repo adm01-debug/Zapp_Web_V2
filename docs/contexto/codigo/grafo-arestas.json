@@ -12536,6 +12536,7 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/_shared/request-policy.ts": [
+   "supabase/functions/_shared/client-ip.ts",
    "supabase/functions/_shared/rate-limit-log.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -12750,6 +12751,7 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/auth-login/index.ts": [
+   "supabase/functions/_shared/client-ip.ts",
    "supabase/functions/_shared/request-policy.ts",
    "supabase/functions/_shared/validation.ts"
   ],

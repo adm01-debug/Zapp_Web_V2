@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3150,
+ "total": 3151,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2842
+  "unit": 2843
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2374
+   "arquivos": 2375
   },
   {
    "padrao": "outro",
@@ -25363,6 +25363,15 @@
    "casos": 11
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/client-ip.test.ts",
+   "tipo": "unit",
+   "linhas": 20,
+   "testa": [
+    "supabase/functions/_shared/client-ip.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/client-wallet-inbound.test.ts",
    "tipo": "unit",
    "linhas": 263,
@@ -30467,6 +30476,7 @@
   "supabase/functions/_shared/ai-vocabulary.ts": 7,
   "supabase/functions/_shared/assistant-gateway.ts": 2,
   "supabase/functions/_shared/assistant-playbook.ts": 1,
+  "supabase/functions/_shared/client-ip.ts": 1,
   "supabase/functions/_shared/conteudo-para-ia.ts": 1,
   "supabase/functions/_shared/contract-kit.ts": 1,
   "supabase/functions/_shared/contracts.ts": 1,

@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 13:12 UTC
+
+- **functions** alterado (1): `public.trg_sla_desfecho_resolucao()`
+- **migrations** adicionado (1): `20261219306000_sla_reabertura_simetrica`
+
 ## 2026-12-24 11:39 UTC
 
 - **functions** alterado (5): `public.is_admin_or_supervisor(_user_id uuid)`, `public.reassign_absent_agents(inactive_minutes integer)`, `public.reassign_overloaded_agents()`, `public.run_queue_rebalance()`, `public.run_queue_rebalance_tick()`

@@ -52,6 +52,7 @@
   "supabase/functions/_shared/__tests__/ai-vocabulary.test.ts",
   "supabase/functions/_shared/__tests__/avatar-storage-path.test.ts",
   "supabase/functions/_shared/__tests__/chatbot-l1-output.test.ts",
+  "supabase/functions/_shared/__tests__/client-ip.test.ts",
   "supabase/functions/_shared/__tests__/client-wallet-inbound.test.ts",
   "supabase/functions/_shared/__tests__/consumo-pago-no-ledger.test.ts",
   "supabase/functions/_shared/__tests__/copilot-tick.injecao.test.ts",
@@ -171,6 +172,7 @@
   "supabase/functions/_shared/assistant-gateway.ts",
   "supabase/functions/_shared/assistant-playbook.test.ts",
   "supabase/functions/_shared/assistant-playbook.ts",
+  "supabase/functions/_shared/client-ip.ts",
   "supabase/functions/_shared/connection-audit.ts",
   "supabase/functions/_shared/conteudo-para-ia.ts",
   "supabase/functions/_shared/contract-kit.ts",
@@ -975,7 +977,7 @@
    "nome": "auth-login",
    "entrada": "supabase/functions/auth-login/index.ts",
    "arquivos": 1,
-   "linhas": 407,
+   "linhas": 409,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -995,6 +997,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "client-ip.ts",
     "request-policy.ts",
     "validation.ts"
    ],

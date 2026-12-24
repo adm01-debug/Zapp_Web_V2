@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5049)",
+   "TypeScript (5051)",
    "Markdown (4056)",
    "SQL (3212)",
    "JSON (1945)",
@@ -1918,12 +1918,12 @@
     "arquivos": 25
    },
    {
-    "host": "zapp-web-v2.vercel.app",
+    "host": "edge.test",
     "arquivos": 24
    },
    {
-    "host": "edge.test",
-    "arquivos": 23
+    "host": "zapp-web-v2.vercel.app",
+    "arquivos": 24
    },
    {
     "host": "example.invalid",
