@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "52ad7a1812c50a6e618aa25fa2634ec251888709094cce33718c39a5f3b1ded8"
+    "sha256": "1bf041087b90f7b76e871641190807ffdf7694131846a0e77ac8a470c298415a"
   },
   "summary": {
-    "function_count": 101,
-    "source_file_count": 220,
-    "verify_jwt_true": 80,
-    "verify_jwt_false": 21
+    "function_count": 103,
+    "source_file_count": 224,
+    "verify_jwt_true": 81,
+    "verify_jwt_false": 22
   },
   "orphan_allowlist": ["bitrix-api", "sicoob-bridge", "sicoob-bridge-reply", "sync-call-records"],
   "source_files": [
@@ -160,6 +160,16 @@
       "sha256": "4d9a7ce006290bb44d7cd6aad985ac753b83798f7be245fe6a03de642262666b"
     },
     {
+      "path": "supabase/functions/_shared/chatbot-engine-runtime.ts",
+      "bytes": 20538,
+      "sha256": "26be828abb3a334bf230a3d04a4d9739e1203b5acdee397a98bd0563fc9ed9cf"
+    },
+    {
+      "path": "supabase/functions/_shared/chatbot-engine.ts",
+      "bytes": 18009,
+      "sha256": "6192b54cba4a2bc3f7b28c199c708674560813c1b69f049f58ca4efc3a519aae"
+    },
+    {
       "path": "supabase/functions/_shared/connection-audit.ts",
       "bytes": 2779,
       "sha256": "0e7b23ef2290131f67a218607855c8f0ea3e61c6abd0ad028e2bf787adfcb03b"
@@ -276,8 +286,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-messages.ts",
-      "bytes": 80555,
-      "sha256": "213b927eebd2e82608e13cb2ddde6267ea3bac426828d6269cd524932de6ead6"
+      "bytes": 80569,
+      "sha256": "25012e61a0c3f959c475e7e69b9d8537f88a50cb4d505f50814da223b1cd58f0"
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
@@ -690,6 +700,11 @@
       "sha256": "c07d11114864452cea5e9ee7cdad2dcb7ae8028ba8278f04b65e2763f5d7f65c"
     },
     {
+      "path": "supabase/functions/chatbot-engine/index.ts",
+      "bytes": 4382,
+      "sha256": "e8f8cfed33e62822f64e7cff7b7f48d889ac5ab15f0e78cb5f1a874f5f191dae"
+    },
+    {
       "path": "supabase/functions/chatbot-l1/index.ts",
       "bytes": 19547,
       "sha256": "6f852d6ab4456766d99c10f95e6189405dbac4149e437754939578359d57748e"
@@ -1023,6 +1038,11 @@
       "path": "supabase/functions/status/index.ts",
       "bytes": 1387,
       "sha256": "c8755e89ba4845fde2a0d17ff8a628dae338e98af740bef18038bcd0a7a8160c"
+    },
+    {
+      "path": "supabase/functions/sync-call-records/index.ts",
+      "bytes": 11585,
+      "sha256": "cd812dc72104bfd22bbeff1a0d29cb549206dc0ada47c05b277683ee15744d74"
     },
     {
       "path": "supabase/functions/talkx-ai/index.ts",
@@ -1805,6 +1825,39 @@
       ]
     },
     {
+      "name": "chatbot-engine",
+      "entrypoint": "supabase/functions/chatbot-engine/index.ts",
+      "verify_jwt": false,
+      "source_sha256": "329f3dcb2e64ab2198db2120684011cd34f34c016b459824b38c35825b475f9a",
+      "source_files": [
+        "supabase/functions/_shared/ai-feature-flags.ts",
+        "supabase/functions/_shared/ai-jobs.ts",
+        "supabase/functions/_shared/chatbot-engine-runtime.ts",
+        "supabase/functions/_shared/chatbot-engine.ts",
+        "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/cron-secret-auth.ts",
+        "supabase/functions/_shared/edge-boot.ts",
+        "supabase/functions/_shared/effect-reconcile.ts",
+        "supabase/functions/_shared/evolution-go-routes.ts",
+        "supabase/functions/_shared/evolution-helpers.ts",
+        "supabase/functions/_shared/evolution-instance-token.ts",
+        "supabase/functions/_shared/evolution-media.ts",
+        "supabase/functions/_shared/evolution-send.ts",
+        "supabase/functions/_shared/evolution-types.ts",
+        "supabase/functions/_shared/evolution-webhook-messages.ts",
+        "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/media-egress.ts",
+        "supabase/functions/_shared/rate-limit-log.ts",
+        "supabase/functions/_shared/redact-pii.ts",
+        "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/ssrf.ts",
+        "supabase/functions/_shared/talkx-reply.ts",
+        "supabase/functions/_shared/validation.ts",
+        "supabase/functions/_shared/webhook-dead-letter.ts",
+        "supabase/functions/chatbot-engine/index.ts"
+      ]
+    },
+    {
       "name": "chatbot-l1",
       "entrypoint": "supabase/functions/chatbot-l1/index.ts",
       "verify_jwt": true,
@@ -2373,7 +2426,7 @@
       "name": "evolution-webhook",
       "entrypoint": "supabase/functions/evolution-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "21eb1e0c03efc318af160aee0c3d7cf8b2e49d2762804b98fa4e38d7022df8fc",
+      "source_sha256": "27e2c83207467808d1b01c4c0cc5730120f3801149a04e4351af9e6a5865f306",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -3043,6 +3096,22 @@
       ]
     },
     {
+      "name": "sync-call-records",
+      "entrypoint": "supabase/functions/sync-call-records/index.ts",
+      "verify_jwt": true,
+      "source_sha256": "b147fb1c34dead7e62bad25ee44e12f4f26ca3359884e3e475cb040a592a5244",
+      "source_files": [
+        "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/cron-secret-auth.ts",
+        "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/rate-limit-log.ts",
+        "supabase/functions/_shared/redact-pii.ts",
+        "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/validation.ts",
+        "supabase/functions/sync-call-records/index.ts"
+      ]
+    },
+    {
       "name": "talkx-ai",
       "entrypoint": "supabase/functions/talkx-ai/index.ts",
       "verify_jwt": true,
@@ -3365,5 +3434,5 @@
       ]
     }
   ],
-  "manifest_sha256": "7a408c1400d55faa503f4f9cc13716afdc55d53186136812775355d4b3f9b1bf"
+  "manifest_sha256": "b8dc794f92fd11b19aca180381945836df345fdec6683e9f6addc387af191fc8"
 }
