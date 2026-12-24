@@ -1,5 +1,5 @@
 -- indeterminate_optout_outbox — T1–T8 sobre o ingest/drain REAIS do #190
--- (supabase/migrations/20261007095739_indeterminate_optout_outbox.sql, cartão
+-- (supabase/migrations/20261224100000_inbound_message_effects_outbox_optout.sql, cartão
 --  t_89af1a99; teste do cartão t_5e529f7e).
 --
 -- O QUE PROVA (critério do cartão, item 1):
@@ -34,7 +34,7 @@
 --   docker run --rm -d --name zapp-v2-outbox-$$ -v "$PWD:/repo:ro" \
 --     -e POSTGRES_PASSWORD=test_only postgres:17-alpine
 --   docker exec -i zapp-v2-outbox-$$ psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres \
---     -v mig=/repo/supabase/migrations/20261007095739_indeterminate_optout_outbox.sql \
+--     -v mig=/repo/supabase/migrations/20261224100000_inbound_message_effects_outbox_optout.sql \
 --     -v mig_optout=/repo/supabase/migrations/20261002581230_talkx_v4_x029_optout.sql \
 --     < supabase/tests/indeterminate_optout_outbox.sql
 -- O arquivo cria roles e a superfície À MÃO: só roda em Postgres descartável (no
@@ -46,7 +46,7 @@
 -- do dia. Enquanto o integrador não a trouxer, aponte -v mig para a cópia exata do
 -- commit 05ffa822a (sha256
 -- 9b3eb85fa4ca693b780a719c516bb23d23dd901931b91b8984b12f18b111180d); depois de
--- integrada, o padrão supabase/migrations/20261007095739_indeterminate_optout_outbox.sql
+-- integrada, o padrão supabase/migrations/20261224100000_inbound_message_effects_outbox_optout.sql
 -- já serve.
 
 \set ON_ERROR_STOP on
@@ -56,7 +56,7 @@
 \else
   \if :{?mig}
   \else
-    \set mig 'supabase/migrations/20261007095739_indeterminate_optout_outbox.sql'
+    \set mig 'supabase/migrations/20261224100000_inbound_message_effects_outbox_optout.sql'
   \endif
 \endif
 
@@ -106,6 +106,13 @@ CREATE TABLE public.talkx_settings (
 CREATE TABLE public.whatsapp_connections (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid()
 );
+
+CREATE TABLE public.feature_flags (
+  key     text PRIMARY KEY,
+  enabled boolean NOT NULL DEFAULT false
+);
+
+-- feature_flags desligada = sem reabertura de conversa (comportamento da main).
 
 -- inbound_message_effects é criada pela própria migration sob teste.
 

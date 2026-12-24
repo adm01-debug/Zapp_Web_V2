@@ -102,6 +102,12 @@ export interface ReplayArgs extends Record<string, unknown> {
   p_media_url: string | null;
   p_external_id: string;
   p_created_at: string;
+  /** E006/E007: mensagem do proprio numero (nunca enfileira efeito no ingest). */
+  p_from_me?: boolean;
+  /** E006/E007: matched | no_match | indeterminate (opt-out decidido antes do ingest). */
+  p_optout_decision?: "matched" | "no_match" | "indeterminate" | null;
+  /** F62: external_id da mensagem citada (atribuicao do item do Multiplix). */
+  p_quoted_external_id?: string | null;
 }
 
 export interface DeadLetterInput {

@@ -142,6 +142,23 @@ export async function handleWebhookReplay(req: Request, _injected?: WebhookRepla
       result.reprocessados += 1;
       const { error: rpcError } = await supabase.rpc("ingest_inbound_message", row.replay_payload);
       if (!rpcError) {
+        // E007: o replay da dead-letter tambem fecha o efeito pendente do inbound
+        // (optout_resolve). Falha aqui nao desfaz o ingest: a pendencia continua na
+        // outbox e a proxima reentrega resolve.
+        const replayConn = row.replay_payload.p_connection_id;
+        const replayExternal = row.replay_payload.p_external_id;
+        if (typeof replayConn === "string" && typeof replayExternal === "string") {
+          const { error: drainError } = await supabase.rpc("drain_inbound_message_effects", {
+            p_connection_id: replayConn,
+            p_external_id: replayExternal,
+          });
+          if (drainError) {
+            console.warn("[REPLAY] drain_inbound_message_effects falhou:", {
+              externalId: replayExternal,
+              code: drainError.code ?? "sem-code",
+            });
+          }
+        }
         const { error: markError } = await supabase
           .from("webhook_failures")
           .update({ resolved: true, resolved_at: new Date().toISOString() })

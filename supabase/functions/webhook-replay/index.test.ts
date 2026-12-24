@@ -124,9 +124,13 @@ Deno.test("replay: reprocessa quem tem payload, pula payload incompleto e resolv
   assertEquals(corpo.falhas, 0);
   assertEquals(corpo.ignorados, 1);
 
-  assertEquals(banco.rpcs.length, 1);
-  assertEquals(banco.rpcs[0].nome, "ingest_inbound_message");
-  assertEquals(banco.rpcs[0].args, ARGS_OK);
+  const ingest = banco.rpcs.filter((r) => r.nome === "ingest_inbound_message");
+  assertEquals(ingest.length, 1);
+  assertEquals(ingest[0].args, ARGS_OK);
+  // E007: depois do ingest, o replay tambem fecha o efeito pendente do inbound.
+  const drenagens = banco.rpcs.filter((r) => r.nome === "drain_inbound_message_effects");
+  assertEquals(drenagens.length, 1);
+  assertEquals(drenagens[0].args, { p_connection_id: "conexao-1", p_external_id: "MSG-1" });
   assertEquals(banco.atualizacoes.length, 1);
   assertEquals(banco.atualizacoes[0].id, "f1");
   assertEquals(banco.atualizacoes[0].patch.resolved, true);
@@ -146,7 +150,11 @@ Deno.test("replay é idempotente: a segunda passada não reenvia o que já saiu 
   assertEquals(corpo.lidas, 0);
   assertEquals(corpo.reprocessados, 0);
   // Nenhuma RPC a mais e nenhuma escrita em `messages`: a dedup é do ingest.
-  assertEquals(banco.rpcs.length, 1);
+  assertEquals(
+    banco.rpcs.filter((r) => r.nome === "ingest_inbound_message").length,
+    1,
+    "a segunda passada nao pode reenviar o ingest",
+  );
   assertEquals(banco.inserts.filter((t) => t === "messages").length, 0);
 });
 
