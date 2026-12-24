@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, KeyboardEvent } from 'react';
-import { Search, X, Plus, MessageSquare, Users, Hash, Settings2, Pin, AtSign } from 'lucide-react';
+import { Search, X, Plus, MessageSquare, Users, Hash, Settings2, Pin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -8,7 +8,6 @@ import { cn } from '@/lib/utils';
 import { TeamConversation } from '@/hooks/team-chat/teamChatTypes';
 import { useActiveDepartments, ActiveDepartment } from '@/hooks/team-chat/useActiveDepartments';
 import { DepartmentManagementDialog } from './DepartmentManagementDialog';
-import { TeamMentionsDialog } from './TeamMentionsDialog';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion } from 'framer-motion';
@@ -39,8 +38,7 @@ interface Props {
   onSelect: (id: string) => void;
   onNewConversation?: () => void;
   currentUserId?: string;
-  /** `true`/`false` para todos, ou funcao por departamento (admin global ou gestor do depto). */
-  canManageDepartments?: boolean | ((departmentId: string) => boolean);
+  canManageDepartments?: boolean;
   currentUserName?: string;
   loading?: boolean;
 }
@@ -58,12 +56,6 @@ export function TeamConversationList({
   const [search, setSearch] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
   const [managingDept, setManagingDept] = useState<ActiveDepartment | null>(null);
-  const podeGerenciar = (departmentId: string) =>
-    typeof canManageDepartments === 'function'
-      ? canManageDepartments(departmentId)
-      : canManageDepartments === true;
-  // TC-79: `team_message_mentions` existia no banco sem nenhuma tela que a lesse.
-  const [mencoesAbertas, setMencoesAbertas] = useState(false);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
 
   const { data: departments = [] } = useActiveDepartments(activeFilter === 'department' || !!managingDept);
@@ -121,9 +113,6 @@ export function TeamConversationList({
             </Button>
           )}
         </div>
-        <Button size="icon" variant="ghost" className="h-8 w-8 shrink-0" onClick={() => setMencoesAbertas(true)} aria-label="Menções a você">
-          <AtSign className="w-4 h-4" />
-        </Button>
         {onNewConversation && (
           <Button size="icon" variant="ghost" className="h-8 w-8 shrink-0" onClick={onNewConversation} aria-label="Nova conversa">
             <Plus className="w-4 h-4" />
@@ -266,7 +255,7 @@ export function TeamConversationList({
                     <p className="text-xs text-muted-foreground truncate">
                       {conv.last_message?.content ?? (dept ? dept.name : '')}
                     </p>
-                    {conv.department_id && podeGerenciar(conv.department_id) && dept && (
+                    {conv.department_id && canManageDepartments && dept && (
                       <Button
                         size="icon"
                         variant="ghost"
@@ -291,16 +280,7 @@ export function TeamConversationList({
           onOpenChange={open => { if (!open) setManagingDept(null); }}
           department={managingDept}
           currentUserName={currentUserName ?? ''}
-          isAdmin={typeof canManageDepartments === 'function' ? canManageDepartments(managingDept.id) : !!canManageDepartments}
-        />
-      )}
-
-      {/* Montado só quando aberto: fechado não custa consulta nem exige o provider de query. */}
-      {mencoesAbertas && (
-        <TeamMentionsDialog
-          open
-          onOpenChange={setMencoesAbertas}
-          onSelect={onSelect}
+          isAdmin={!!canManageDepartments}
         />
       )}
     </div>
