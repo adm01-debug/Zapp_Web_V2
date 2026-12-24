@@ -218,6 +218,8 @@ export function useOfflineStatus() {
   // limpa no unmount: sem isso o temporizador do handler sobrevivia ao componente e
   // chamava `setWasOffline` nele já desmontado.
   const wasOfflineTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // ?ltimo `onLine` visto: o handler `online` precisa saber se ANTES estava offline.
+  const isOnlineRef = useRef(navigator.onLine);
 
   useEffect(
     () => () => {
@@ -231,18 +233,24 @@ export function useOfflineStatus() {
 
   useEffect(() => {
     const handleOnline = () => {
-      if (!isOnline) {
+      // `isOnlineRef`, n?o o estado: com o estado na depend?ncia o efeito remontava
+      // no pr?prio `setIsOnline` e o listener `online` aparecia duas vezes no mesmo
+      // tick (dois prazos de 3 s).
+      if (!isOnlineRef.current) {
         setWasOffline(true);
         if (wasOfflineTimerRef.current) clearTimeout(wasOfflineTimerRef.current);
+        console.log('PROBE setTimeout agendado', new Error().stack?.split('\n').slice(1,6).join(' | '));
         wasOfflineTimerRef.current = setTimeout(() => {
           wasOfflineTimerRef.current = null;
           setWasOffline(false);
         }, 3000);
       }
+      isOnlineRef.current = true;
       setIsOnline(true);
     };
 
     const handleOffline = () => {
+      isOnlineRef.current = false;
       setIsOnline(false);
     };
 
@@ -253,7 +261,7 @@ export function useOfflineStatus() {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
-  }, [isOnline]);
+  }, []);
 
   return { isOnline, wasOffline };
 }
