@@ -58,7 +58,7 @@ const RAMO_NAO_INFORMADO = 'Não informado';
 
 /** Busca de texto do combobox sem acento e sem caixa: "credito" acha "Crédito". */
 function normalizaFiltro(texto: string): string {
-  return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
 const DESTINO_LABELS: Record<string, string> = {
@@ -1405,23 +1405,21 @@ export default function MultiplixView() {
               role="status"
               aria-live="polite"
               data-testid="multiplix-autosave"
-              className={`text-2xs ${autosave.status === 'error' ? 'text-destructive' : 'text-muted-foreground'}`}
+              className={`text-2xs ${autosave.status === 'error' || autosaveEstado === 'erro' ? 'text-destructive' : 'text-muted-foreground'}`}
             >
-              {autosave.status === 'saving' && (
-            <p className="text-2xs text-muted-foreground" aria-live="polite" data-testid="multiplix-autosave">
-              {autosaveEstado === 'salvando' && (
+              {(autosave.status === 'saving' || autosaveEstado === 'salvando') && (
                 <>
-                  <Loader2 className="inline h-3 w-3 motion-safe:animate-spin" /> Salvando…
+                  <Loader2 className="inline h-3 w-3 motion-safe:animate-spin" /> Salvando...
                 </>
               )}
-              {autosave.status === 'saved' && 'Salvo automaticamente · as alterações atualizam este disparo'}
-              {autosave.status === 'error' && 'Não foi possível salvar automaticamente · use “Atualizar rascunho”'}
-              {autosave.status === 'idle' && (autosave.dirty
-                ? 'Alterações ainda não salvas — salvando em instantes'
-                : 'Rascunho salvo · as alterações atualizam este disparo')}
-              {autosaveEstado === 'salvo' && `Rascunho salvo${autosaveEm ? ` às ${autosaveEm.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : ''} · as alterações atualizam este disparo`}
-              {autosaveEstado === 'erro' && 'Não foi possível salvar automaticamente · use “Atualizar rascunho”'}
-              {autosaveEstado === 'ocioso' && 'Rascunho salvo · as alterações atualizam este disparo'}
+              {autosave.status === 'saved' &&
+                `Rascunho salvo${autosaveEm ? ` as ${autosaveEm.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : ''} - salvo automaticamente, as alteracoes atualizam este disparo`}
+              {(autosave.status === 'error' || autosaveEstado === 'erro') &&
+                'Não foi possível salvar automaticamente - use "Atualizar rascunho"'}
+              {autosave.status === 'idle' &&
+                (autosave.dirty
+                  ? 'Alteracoes ainda nao salvas - salvando em instantes'
+                  : 'Rascunho salvo - as alteracoes atualizam este disparo')}
             </p>
           )}
         </div>

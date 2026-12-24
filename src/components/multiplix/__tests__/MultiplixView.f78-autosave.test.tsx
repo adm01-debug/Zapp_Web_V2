@@ -95,7 +95,6 @@ const SUMMARY = {
   rows: [],
 };
 
-const AUTOSAVE_MS = 1500;
 const AUTOSAVE_MS = 1200;
 
 async function salvarRascunhoInicial(texto = 'Olá {{empresa}}!') {
