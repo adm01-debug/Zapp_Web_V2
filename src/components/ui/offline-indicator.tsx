@@ -220,7 +220,6 @@ export function useOfflineStatus() {
   const wasOfflineTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isOnlineRef = useRef(navigator.onLine);
   // ?ltimo `onLine` visto: o handler `online` precisa saber se ANTES estava offline.
-  const isOnlineRef = useRef(navigator.onLine);
 
   useEffect(
     () => () => {
