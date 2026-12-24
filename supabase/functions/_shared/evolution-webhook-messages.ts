@@ -153,18 +153,70 @@ function matchOptOutKeywordLocal(
  * palavras ativas. Quando ela não está disponível (leitura falhou), a RPC
  * autoritativa `talkx_match_optout` decide — "na dúvida, a RPC decide".
  */
+export type OptOutResolution =
+  | { status: "matched"; keyword: string }
+  | { status: "no_match" }
+  | { status: "indeterminate" };
+
 async function resolveOptOutKeyword(
   supabase: EvolutionDbClient,
   text: string,
-): Promise<string | null> {
+): Promise<OptOutResolution> {
   const keywords = await loadOptOutKeywords(supabase);
-  if (keywords) return matchOptOutKeywordLocal(text, keywords);
+  if (keywords) {
+    const local = matchOptOutKeywordLocal(text, keywords);
+    return local ? { status: "matched", keyword: local } : { status: "no_match" };
+  }
   const { data, error } = await supabase.rpc("talkx_match_optout", { p_text: text });
   if (error) {
+    // "Na duvida, a RPC decide": sem resposta da fonte autoritativa a decisao fica
+    // INDETERMINADA e vai para a outbox do ingest (E006) -- nunca vira "nao casou".
     console.warn("[OPT-OUT] talkx_match_optout falhou:", error.message);
+    return { status: "indeterminate" };
+  }
+  return typeof data === "string" && data.length > 0
+    ? { status: "matched", keyword: data }
+    : { status: "no_match" };
+}
+
+/** Decide o opt-out ANTES do ingest: a outbox precisa da decisao na mesma transacao. */
+async function decideOptOut(
+  supabase: EvolutionDbClient,
+  params: { fromMe: boolean; interactiveResponseId: string | null; messageType: string; content: unknown },
+): Promise<OptOutResolution> {
+  if (params.fromMe) return { status: "no_match" };
+  if (params.interactiveResponseId === TALKX_OPTOUT_BUTTON_ID) {
+    return { status: "matched", keyword: TALKX_OPTOUT_BUTTON_ID };
+  }
+  if (params.messageType !== "text" || !params.content) return { status: "no_match" };
+  // L-02: em resposta de botao/lista a palavra e casada com o id, nao com o rotulo.
+  return await resolveOptOutKeyword(supabase, params.interactiveResponseId ?? String(params.content));
+}
+
+/**
+ * E007: fecha a outbox do inbound (optout_resolve). Roda na reentrega do provedor e
+ * no replay da dead-letter. NUNCA lanca: a mensagem ja esta gravada e a pendencia
+ * continua no banco se a drenagem falhar.
+ */
+async function drainInboundEffects(
+  supabase: EvolutionDbClient,
+  connectionId: string,
+  externalId: string,
+): Promise<Record<string, unknown> | null> {
+  try {
+    const { data, error } = await supabase.rpc("drain_inbound_message_effects", {
+      p_connection_id: connectionId,
+      p_external_id: externalId,
+    });
+    if (error) {
+      console.warn("[INBOUND] drain_inbound_message_effects falhou:", error.code ?? error.message);
+      return null;
+    }
+    return isRecord(data) ? data : null;
+  } catch (err) {
+    console.warn("[INBOUND] drain_inbound_message_effects sem resposta:", err instanceof Error ? err.message : String(err));
     return null;
   }
-  return typeof data === "string" && data.length > 0 ? data : null;
 }
 
 /**
@@ -1352,19 +1404,6 @@ export async function handleIncomingMessage(
       .eq('id', tx.message_id);
     if (mediaMetaErr) console.warn('[INCOMING] caption/media_filename nao gravados:', mediaMetaErr.code);
   }
-  // X030: opt-out por palavra configurada (talkx_optout_keywords, casada com a
-  // MESMA normalização da RPC) OU por resposta de botão/lista com id
-  // `talkx_optout` (X064). Avaliado só para mensagem recebida (nunca a nossa).
-  const optOutKeyword = key.fromMe
-    ? null
-    : interactiveResponseId === TALKX_OPTOUT_BUTTON_ID
-    ? TALKX_OPTOUT_BUTTON_ID
-    : messageType === 'text' && content
-    // L-02: em resposta de botão/lista a palavra é casada com o id, não com o
-    // rótulo que o cliente tocou (um botão "Sair" de outro fluxo não é opt-out).
-    ? await resolveOptOutKeyword(supabase, interactiveResponseId ?? content)
-    : null;
-
   // E57: opt-out automatico por palavra-chave (gateado por campanha recente 30 dias)
   if (optOutKeyword && (tx.outcome === 'inserted' || tx.outcome === 'updated') && tx.contact_id) {
     // Fix P1: usar phone resolvido via bestJid/normalizePhone (ja disponivel no escopo da funcao pai)
