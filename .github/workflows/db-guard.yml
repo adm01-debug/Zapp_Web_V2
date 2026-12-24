@@ -2056,3 +2056,9 @@ jobs:
 
       - name: Provar x100_motor_whitelist
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh
+
+      # E006/E007: outbox transacional dos efeitos do inbound. Sem esta migration, a
+      # resolucao do opt-out vive so na edge function e se perde quando a fonte
+      # autoritativa falha (a reentrega cai em updated/duplicate e nao refaz nada).
+      - name: Provar outbox do inbound e replay do opt-out (E006/E007)
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/inbound-effects-replay.test.sh
