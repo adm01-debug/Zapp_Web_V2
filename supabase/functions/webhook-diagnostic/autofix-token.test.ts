@@ -98,6 +98,7 @@ Deno.test("auto-fix usa o token da propria conexao, nunca a credencial do ambien
     const res = await handleWebhookDiagnostic(request("B"), {
       supabase: makeServiceClient({ B: "token-da-B" }),
       callerClient: makeCallerClient(),
+      requireAuthFn: async () => ({ userId: "admin-1" }),
     } as any);
     assertEquals(res.status, 200);
     const body = await res.json();
@@ -121,6 +122,7 @@ Deno.test("sem token proprio o auto-fix e pulado e nao chama a Evolution", async
     const res = await handleWebhookDiagnostic(request("B"), {
       supabase: makeServiceClient({ B: null }),
       callerClient: makeCallerClient(),
+      requireAuthFn: async () => ({ userId: "admin-1" }),
     } as any);
     assertEquals(res.status, 200);
     const body = await res.json();
