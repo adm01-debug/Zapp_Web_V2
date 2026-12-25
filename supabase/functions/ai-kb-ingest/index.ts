@@ -3,7 +3,6 @@ import {
   checkRateLimit,
   errorResponse,
   getClientIP,
-  isValidUUID,
   jsonResponse,
   requireAuth,
   requireEnv,
@@ -20,6 +19,8 @@ import {
   resolveKbStorageObject,
   sha256Text,
 } from "../_shared/ai-kb-ingest.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { AiKbIngestSchema, readJsonBody } from "../_shared/request-contracts.ts";
 import { looksBinary } from "../_shared/ai-attachment-guard.ts";
 
 /**
@@ -129,15 +130,9 @@ export async function handleAiKbIngest(
     const roleGate = await requireKnowledgeBaseManager(supabase, userId, req, log);
     if (roleGate) return roleGate;
 
-    let body: unknown;
-    try {
-      body = await req.json();
-    } catch {
-      return errorResponse("Corpo JSON invalido", 400, req);
-    }
-    const rawFileId = (body as { fileId?: unknown } | null)?.fileId;
-    if (!isValidUUID(rawFileId)) return errorResponse("fileId invalido", 400, req);
-    const fileId = rawFileId as string;
+    const parsed = parseOrReject(req, await readJsonBody(req), AiKbIngestSchema);
+    if (parsed.ok === false) return parsed.response;
+    const { fileId } = parsed.data;
 
     const claimed = await claimFileForProcessing(supabase, fileId);
     if (claimed.error) {

@@ -29,6 +29,8 @@
  */
 
 import { z } from 'npm:zod@3.23.8';
+import { validationErrorResponse } from '../../_shared/schemas.ts';
+import { rejectField } from '../../_shared/request-contracts.ts';
 import { type ActionContext, DispatchError, resolveOwnerScope } from '../index.ts';
 import { errorResponse, jsonResponse } from '../../_shared/validation.ts';
 
@@ -224,14 +226,14 @@ async function nextBlockOrder(ctx: ActionContext, dispatchId: string): Promise<n
 /** `blocks.upsert` — cria (`block_id` ausente) ou edita um bloco do rascunho. */
 export async function handleBlocksUpsert(ctx: ActionContext): Promise<Response> {
   const parsed = BlocksUpsertSchema.safeParse(ctx.payload);
-  if (!parsed.success) return errorResponse('multiplix_block_invalid', 400, ctx.req);
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   const p = parsed.data;
 
   const guard = await guardEditableDispatch(ctx, p.dispatch_id);
   if (guard) return guard;
 
   if (!p.block_id) {
-    if (!p.block_type) return errorResponse('multiplix_block_invalid', 400, ctx.req);
+    if (!p.block_type) return rejectField(ctx.req, 'block_type', 'multiplix_block_invalid');
     const row = {
       dispatch_id: p.dispatch_id,
       block_type: p.block_type,
@@ -317,7 +319,7 @@ export async function handleBlocksUpsert(ctx: ActionContext): Promise<Response> 
 /** `blocks.delete` — remove um bloco do rascunho do usuario. */
 export async function handleBlocksDelete(ctx: ActionContext): Promise<Response> {
   const parsed = BlocksDeleteSchema.safeParse(ctx.payload);
-  if (!parsed.success) return errorResponse('multiplix_block_invalid', 400, ctx.req);
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   const { dispatch_id, block_id } = parsed.data;
 
   const guard = await guardEditableDispatch(ctx, dispatch_id);
@@ -339,11 +341,11 @@ export async function handleBlocksDelete(ctx: ActionContext): Promise<Response> 
 /** `blocks.reorder` — delega a RPC atomica do F33 (nunca reordena em TS). */
 export async function handleBlocksReorder(ctx: ActionContext): Promise<Response> {
   const parsed = BlocksReorderSchema.safeParse(ctx.payload);
-  if (!parsed.success) return errorResponse('multiplix_block_invalid', 400, ctx.req);
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   const { dispatch_id, block_ids } = parsed.data;
 
   if (new Set(block_ids).size !== block_ids.length) {
-    return errorResponse('multiplix_block_invalid', 400, ctx.req);
+    return rejectField(ctx.req, 'block_ids', 'multiplix_block_invalid');
   }
 
   const guard = await guardEditableDispatch(ctx, dispatch_id);

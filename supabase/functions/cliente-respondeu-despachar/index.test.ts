@@ -15,10 +15,10 @@ import {
   MAX_TENTATIVAS,
   montarEvento,
   normalizarLimite,
-  validarDestino,
   type Destino,
   type Pendente,
 } from "./index.ts";
+import { ClienteRespondeuDestinoSchema } from "../_shared/request-contracts.ts";
 
 const SEGREDO = "cron-segredo-local";
 
@@ -149,23 +149,19 @@ Deno.test("limite preso a [1, LIMITE_MAXIMO]", () => {
 });
 
 Deno.test("(g) cadastro de consumidor valida sistema/url/segredo", () => {
-  const bom = validarDestino({
+  const recusa = (corpo: unknown) => !ClienteRespondeuDestinoSchema.safeParse(corpo).success;
+  assertEquals(recusa({
     sistema: "champions",
     url: "https://champions.local/functions/v1/cliente-respondeu-receber",
     segredo: "x".repeat(32),
-  });
-  assert(bom.ok);
-  if (bom.ok) {
-    assertEquals(bom.destino.sistema, "champions");
-    assertEquals(bom.destino.segredo_vault_nome, "champions_cliente_respondeu_secret");
-  }
+  }), false);
 
   // sistema fora do padrao, url sem https e segredo curto sao recusados.
-  assertEquals(validarDestino({ sistema: "Champions", url: "https://a.local", segredo: "y".repeat(32) }).ok, false);
-  assertEquals(validarDestino({ sistema: "c", url: "https://a.local", segredo: "y".repeat(32) }).ok, false);
-  assertEquals(validarDestino({ sistema: "gifts", url: "http://a.local", segredo: "y".repeat(32) }).ok, false);
-  assertEquals(validarDestino({ sistema: "gifts", url: "https://a.local", segredo: "curto" }).ok, false);
-  assertEquals(validarDestino(null).ok, false);
+  assertEquals(recusa({ sistema: "Champions", url: "https://a.local", segredo: "y".repeat(32) }), true);
+  assertEquals(recusa({ sistema: "c", url: "https://a.local", segredo: "y".repeat(32) }), true);
+  assertEquals(recusa({ sistema: "gifts", url: "http://a.local", segredo: "y".repeat(32) }), true);
+  assertEquals(recusa({ sistema: "gifts", url: "https://a.local", segredo: "curto" }), true);
+  assertEquals(recusa(null), true);
 });
 
 Deno.test("(h) cadastro exige x-cron-secret mesmo em ?acao=destino", async () => {
@@ -185,7 +181,7 @@ Deno.test("(i) cadastro recusa corpo invalido antes de tocar no banco", async ()
     headers: { "content-type": "application/json", "x-cron-secret": SEGREDO },
   });
   const resp = await handleClienteRespondeuDespachar(req, { cronSecret: SEGREDO });
-  assertEquals(resp.status, 400);
+  assertEquals(resp.status, 422);
 });
 
 Deno.test("(j) RPC returns table vem como ARRAY e vira destino, nao undefined", async () => {

@@ -459,7 +459,7 @@ Deno.test("R2-API-054: fileId inválido não chega ao banco", async () => {
 
   await comAmbiente(async () => {
     const resp = await handleAiKbIngest(pedido("nao-e-uuid"), { supabase });
-    assertEquals(resp.status, 400);
+    assertEquals(resp.status, 422);
     assertEquals(capturas.statuses.length, 0);
     assertEquals(capturas.inserts, 0);
   });

@@ -459,8 +459,8 @@ Deno.test("X076: sem JWT é 401 e sem admin/supervisor é 403 — o proxy não �
     [respostaDoProvedor("olá")],
   );
   const invalido = await handleTalkxAi(pedido({ kind: "exportar_tudo", input: {} }), semKind.deps);
-  assertEquals(invalido.status, 400);
-  assertEquals((await invalido.json()).reason, "invalid_kind");
+  assertEquals(invalido.status, 422);
+  assertEquals((await invalido.json()).error.fields[0].code, "invalid_kind");
 });
 
 // ── 9. Nada engolido ─────────────────────────────────────────────────────────

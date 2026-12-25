@@ -16,7 +16,7 @@
  *      (BUDGET_EXCEEDED) devolvem HTTP 429 com CÓDIGO ESTÁVEL
  *      (`rate_limited`/`ai_budget_exceeded`) e a IA não é chamada duas vezes;
  *   5. saída com forma errada não entra no render normal (502), e o `contact_id`
- *      inválido é recusado (400).
+ *      inválido é recusado (422).
  *
  * Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read \
  *           supabase/functions/automation-suggest-reply/index.test.ts
@@ -326,7 +326,7 @@ Deno.test("mais de 3 sugestões é rejeitado pelo contrato (502)", async () => {
   assertEquals(res.status, 502);
 });
 
-Deno.test("contact_id ausente ou fora do formato UUID é recusado (400) sem tocar no banco", async () => {
+Deno.test("contact_id ausente ou fora do formato UUID é recusado (422) sem tocar no banco", async () => {
   for (const body of [{}, { contact_id: "não-é-uuid" }, { contact_id: 42 }]) {
     const res = await handleAutomationSuggestReply(pedido(body), {
       ...SEM_DONO,
@@ -334,7 +334,7 @@ Deno.test("contact_id ausente ou fora do formato UUID é recusado (400) sem toca
         throw new Error("não deveria consultar o banco");
       },
     });
-    assertEquals(res.status, 400);
+    assertEquals(res.status, 422);
   }
 });
 

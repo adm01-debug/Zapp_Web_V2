@@ -200,6 +200,8 @@ function seedBlock(overrides: Doc = {}): Doc {
 }
 
 const body = async (res: Response) => (await res.json()) as Doc;
+const camposRecusados = async (res: Response) =>
+  ((await res.json()) as { error: { fields: Array<{ path: string }> } }).error.fields.map((f) => f.path);
 
 // ---------------------------------------------------------------------------
 // (1) reorder -> RPC do F33, com a ordem exata.
@@ -274,8 +276,8 @@ Deno.test('F45 reorder: ids duplicados sao recusados antes de qualquer chamada',
   const res = await handleBlocksReorder(
     makeCtx(db.supabase, USER, { dispatch_id: DISPATCH, block_ids: [BLOCK_A, BLOCK_A] }),
   );
-  assert(res.status === 400, `esperava 400, veio ${res.status}`);
-  assert((await body(res)).error === 'multiplix_block_invalid', 'erro nomeado esperado');
+  assert(res.status === 422, `esperava 422, veio ${res.status}`);
+  assert((await camposRecusados(res)).includes('block_ids'), 'campo recusado esperado');
   assert(db.rpcCalls.length === 0, 'nao pode chamar a RPC com ids duplicados');
 });
 
@@ -397,8 +399,8 @@ Deno.test('F45 upsert: insercao sem block_type e recusada com erro nomeado', asy
   const res = await handleBlocksUpsert(
     makeCtx(db.supabase, USER, { dispatch_id: DISPATCH, content: { text: 'sem tipo' } }),
   );
-  assert(res.status === 400, `esperava 400, veio ${res.status}`);
-  assert((await body(res)).error === 'multiplix_block_invalid', 'erro nomeado esperado');
+  assert(res.status === 422, `esperava 422, veio ${res.status}`);
+  assert((await camposRecusados(res)).includes('block_type'), 'campo recusado esperado');
   assert(db.mutations.length === 0, 'nao pode escrever sem block_type');
 });
 
@@ -468,9 +470,9 @@ Deno.test('F45 escopo: bloco de outro dispatch nao e encontrado (sem tocar o alv
   assert(db.tables.multiplix_blocks.length === 1, 'o bloco existente permanece');
 });
 
-Deno.test('F45: payload invalido vira multiplix_block_invalid (nunca 500)', async () => {
+Deno.test('F45: payload invalido vira 422 com o campo (nunca 500)', async () => {
   const db = createFakeSupabase({ dispatches: [dispatchRow()] });
   const res = await handleBlocksUpsert(makeCtx(db.supabase, USER, { dispatch_id: 'nao-uuid' }));
-  assert(res.status === 400, `esperava 400, veio ${res.status}`);
-  assert((await body(res)).error === 'multiplix_block_invalid', 'erro nomeado esperado');
+  assert(res.status === 422, `esperava 422, veio ${res.status}`);
+  assert((await camposRecusados(res)).includes('dispatch_id'), 'campo recusado esperado');
 });

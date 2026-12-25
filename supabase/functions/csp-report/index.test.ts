@@ -114,12 +114,12 @@ Deno.test("csp-report: IP acima do limite recebe 429 antes de ler o corpo", asyn
   }, { allowed: false });
 });
 
-Deno.test("csp-report: entrada inválida (JSON quebrado ou sem relatório) devolve 400", async () => {
+Deno.test("csp-report: entrada inválida (JSON quebrado ou sem relatório) devolve 422", async () => {
   await cenario(async ({ avisos }) => {
     const handler = await handlerDaFuncao();
     for (const corpo of ["{nao-e-json", JSON.stringify({ outra: "coisa" }), JSON.stringify([{ type: "deprecation", body: {} }])]) {
       const res = await handler(relatorio(corpo));
-      assertEquals(res.status, 400, `corpo: ${corpo}`);
+      assertEquals(res.status, 422, `corpo: ${corpo}`);
     }
     assertEquals(avisos.some((a) => a.includes("csp violation")), false);
   });

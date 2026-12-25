@@ -17,6 +17,8 @@ import { z } from 'npm:zod@3.23.8';
 import {
   enforceRateLimit, errorResponse, getClientIP, handleCors, jsonResponse, requireAuth, requireEnv,
 } from '../_shared/validation.ts';
+import { rejectField } from '../_shared/request-contracts.ts';
+import { validationErrorResponse } from '../_shared/schemas.ts';
 import { DEFAULT_MEDIA_TTL_SECONDS } from '../_shared/messaging/media.ts';
 
 /** Bucket privado criado pela migration do F64 (`public = false`). */
@@ -116,10 +118,10 @@ export async function handleMultiplixVoicesRequest(req: Request): Promise<Respon
   try {
     body = await req.json();
   } catch {
-    return errorResponse('Invalid JSON body', 400, req);
+    return rejectField(req, '(root)', 'JSON inválido');
   }
   const parsed = requestSchema.safeParse(body);
-  if (!parsed.success) return errorResponse('Invalid request', 400, req);
+  if (!parsed.success) return validationErrorResponse(parsed.error, req);
   const { action, params } = parsed.data;
 
   const canonical = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
@@ -167,7 +169,7 @@ export async function handleMultiplixVoicesRequest(req: Request): Promise<Respon
 
     case 'assets.sign': {
       const signParams = signParamsSchema.safeParse(params ?? {});
-      if (!signParams.success) return errorResponse('Invalid assets.sign parameters', 400, req);
+      if (!signParams.success) return validationErrorResponse(signParams.error, req);
 
       const { data: asset, error: assetError } = await canonical
         .from('multiplix_voice_assets')

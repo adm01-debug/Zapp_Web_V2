@@ -32,14 +32,14 @@ partir do código e falha quando:
 
 | Edge | Grupo | Âncora do chamador (arquivo:linha) |
 |---|---|---|
-| `ai-auto-tag` | B | `supabase/functions/assistant-gateway/index.ts:48` |
-| `assistant-gateway` | A | `src/lib/assistant/askGateway.ts:34` |
+| `ai-auto-tag` | B | `supabase/functions/assistant-gateway/index.ts:50` |
+| `assistant-gateway` | A | `src/lib/assistant/askGateway.ts:35` |
 | `ai-churn-analysis` | A | `src/components/ai/ChurnPredictionDashboard.tsx:131` |
 | `ai-classify-tickets` | A | `src/components/ai/AutoTicketClassifier.tsx:146` |
-| `ai-conversation-analysis` | A | `src/components/inbox/AIConversationAssistant.tsx:120` · `supabase/functions/assistant-gateway/index.ts:49` |
-| `ai-conversation-summary` | A | `src/components/inbox/ConversationSummary.tsx:92` · `supabase/functions/assistant-gateway/index.ts:39` |
+| `ai-conversation-analysis` | A | `src/components/inbox/AIConversationAssistant.tsx:120` · `supabase/functions/assistant-gateway/index.ts:51` |
+| `ai-conversation-summary` | A | `src/components/inbox/ConversationSummary.tsx:92` · `supabase/functions/assistant-gateway/index.ts:41` |
 | `ai-deadline-calculator` | A | `src/hooks/copilot/useDeadlineCalculator.ts:86` |
-| `ai-enhance-message` | A | `src/components/inbox/chat/AIEnhanceButton.tsx:63` · `src/components/inbox/chat/AIRewriteButton.tsx:56` · `supabase/functions/assistant-gateway/index.ts:47` |
+| `ai-enhance-message` | A | `src/components/inbox/chat/AIEnhanceButton.tsx:63` · `src/components/inbox/chat/AIRewriteButton.tsx:56` · `supabase/functions/assistant-gateway/index.ts:49` |
 | `ai-jobs-worker` | C | `supabase/migrations/20261002371230_ia045_ia046_ai_jobs_durabilidade_e_estados.sql:533` |
 | `ai-kb-ingest` | A | `src/hooks/integrations/useKnowledgeBase.ts:150` · `src/hooks/integrations/useKnowledgeBase.ts:232` |
 | `ai-lead-temperature` | A | `src/hooks/copilot/useLeadThermometer.ts:65` |
@@ -48,8 +48,8 @@ partir do código e falha quando:
 | `ai-objection-handler` | A | `src/hooks/copilot/useObjectionHandler.ts:126` |
 | `ai-price-anchor` | A | `src/hooks/copilot/usePriceAnchoring.ts:60` |
 | `ai-product-recommendation` | A | `src/hooks/copilot/useProductRecommendation.ts:57` |
-| `ai-proxy` | A | `src/components/admin/SupervisorCopilot.tsx:211` · `src/components/settings/ai-providers/useAIProviders.ts:121` · `src/hooks/inbox/useObjectionDetector.ts:103` · `src/hooks/inbox/useObjectionDetector.ts:178` · `src/hooks/ui/useUniversityHelp.ts:130` · `supabase/functions/talkx-ai/index.ts:596` |
-| `ai-suggest-reply` | A | `src/components/inbox/AISuggestions.tsx:174` · `supabase/functions/assistant-gateway/index.ts:40` |
+| `ai-proxy` | A | `src/components/admin/SupervisorCopilot.tsx:211` · `src/components/settings/ai-providers/useAIProviders.ts:121` · `src/hooks/inbox/useObjectionDetector.ts:103` · `src/hooks/inbox/useObjectionDetector.ts:178` · `src/hooks/ui/useUniversityHelp.ts:130` · `supabase/functions/talkx-ai/index.ts:597` |
+| `ai-suggest-reply` | A | `src/components/inbox/AISuggestions.tsx:174` · `supabase/functions/assistant-gateway/index.ts:42` |
 | `ai-transcribe-audio` | A | `src/components/inbox/AudioMessagePlayer.tsx:71` · `supabase/functions/_shared/evolution-webhook-messages.ts:1661` |
 | `ai-usage-outbox-drain` | C | `supabase/migrations/20261103223000_ai_usage_outbox_drain_cron.sql:64` · `supabase/config.toml:108` |
 | `cliente-respondeu-despachar` | C | `supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql:248` · `supabase/config.toml:130` |
@@ -66,7 +66,7 @@ partir do código e falha quando:
 | `connection-health-check` | A | `src/components/connections/ConnectionsView.tsx:136` · `src/components/diagnostics/ConnectionHealthPanel.tsx:116` · `src/components/monitoring/hooks/useMonitoringActions.ts:18` · `supabase/migrations/20260924100800_schedule_connection_health_check_cron.sql:16` · `supabase/migrations/20260930250000_reschedule_cron_secrets_l5.sql:56` · `supabase/migrations/20260930390000_endurece_l5_contrato_e_jobs.sql:87` · `supabase/migrations/20260930430000_cron_sem_dml_direto_v2.sql:116` · `supabase/config.toml:23` |
 | `copilot-live` | E | — sem chamador no repositório — |
 | `create-user` | A | `src/components/admin/useAdminData.ts:496` |
-| `crm-integration` | A | `src/lib/crmIntegration.ts:20` · `supabase/migrations/20261016011302_crm_sync_outbox_cron.sql:34` · `supabase/config.toml:65` |
+| `crm-integration` | A | `src/lib/crmIntegration.ts:21` · `supabase/migrations/20261016011302_crm_sync_outbox_cron.sql:34` · `supabase/config.toml:65` |
 | `csat-dispatch` | C | `supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql:264` |
 | `csp-report` | D | `supabase/config.toml:68` |
 | `detect-new-device` | A | `src/lib/avisoDispositivo.ts:117` |
@@ -74,7 +74,7 @@ partir do código e falha quando:
 | `elevenlabs-dialogue` | A | `src/components/voice/ElevenLabsDialogue.tsx:63` |
 | `elevenlabs-scribe-token` | A | `src/components/inbox/RealtimeTranscription.tsx:88` · `src/hooks/communication/useVoiceAgent.ts:307` |
 | `elevenlabs-sfx` | A | `src/components/settings/media-library/AIGenerateDialog.tsx:31` |
-| `elevenlabs-sts` | A | `src/components/inbox/VoiceChanger.tsx:81` |
+| `elevenlabs-sts` | A | `src/components/inbox/VoiceChanger.tsx:82` |
 | `elevenlabs-tts` | A | `src/components/inbox/TextToAudioButton.tsx:85` · `src/components/inbox/VoiceSelector.tsx:113` |
 | `elevenlabs-tts-stream` | A | `src/hooks/voice/playTtsAudio.ts:165` |
 | `elevenlabs-voice-design` | A | `src/components/voice/ElevenLabsVoiceDesign.tsx:32` |
@@ -117,7 +117,7 @@ partir do código e falha quando:
 | `send-scheduled-report` | A | `src/hooks/chat/useScheduledReports.ts:150` |
 | `sentiment-alert` | A | `src/hooks/inbox/useSentimentAlerts.ts:39` |
 | `status` | A | `src/hooks/admin/useSaudeSistema.ts:96` |
-| `talkx-ai` | A | `src/hooks/talkx/useTalkxAi.ts:90` |
+| `talkx-ai` | A | `src/hooks/talkx/useTalkxAi.ts:94` |
 | `talkx-data-jobs` | C | `supabase/migrations/20261201120000_x038_agendador_job_atributos_crm.sql:70` |
 | `talkx-link` | A | `src/hooks/integrations/useTalkXLinks.ts:56` · `supabase/functions/talkx-send/index.ts:128` · `supabase/config.toml:75` |
 | `talkx-report` | A | `src/hooks/integrations/useTalkXReportEmail.ts:66` |

@@ -19,6 +19,7 @@ import { supabase } from '@/integrations/supabase/client';
 import {
   EDGE_ERROR_NETWORK,
   EdgeFunctionError,
+  edgeErrorText,
   invokeEdge,
   parseEdgeError,
   readEdgeErrorBody,
@@ -34,6 +35,15 @@ function httpError(status: number, body: unknown) {
     context: { status, clone: () => ({ json: async () => body }) },
   };
 }
+
+describe('edgeErrorText — corpo lido por fetch direto', () => {
+  it('lê texto simples, o campo recusado do 422 e ignora o que não é texto', () => {
+    expect(edgeErrorText({ error: 'Sem permissão' })).toBe('Sem permissão');
+    expect(edgeErrorText({ error: { code: 'VALIDATION_ERROR', message: 'geral', fields: [{ path: 'audio', message: 'Áudio obrigatório', code: 'custom' }] } })).toBe('Áudio obrigatório');
+    expect(edgeErrorText({ error: { code: 'X', message: 'geral', fields: [] } })).toBe('geral');
+    for (const corpo of [null, undefined, {}, { error: '' }, { error: {} }, 'texto']) expect(edgeErrorText(corpo)).toBeNull();
+  });
+});
 
 describe('parseEdgeError — código do servidor em vez de "non-2xx"', () => {
   let errorSpy: ReturnType<typeof vi.spyOn>;
