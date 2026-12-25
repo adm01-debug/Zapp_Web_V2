@@ -1,0 +1,557 @@
+# Adiados (fora das 300 etapas)
+
+Itens que ainda fazem sentido ou dependem de decisão do dono. Não execute sem promovê-los a etapa.
+
+
+## Segurança (25)
+
+- n 85 · 🔒 ver anexo privado
+- n 473 · 🔒 ver anexo privado
+- n 1570 · 🔒 ver anexo privado
+- n 1571 · 🔒 ver anexo privado
+- n 1789 · 🔒 ver anexo privado
+- n 2375 · 🔒 ver anexo privado
+- n 2552 · 🔒 ver anexo privado
+- n 2865 · 🔒 ver anexo privado
+- n 3387 · 🔒 ver anexo privado
+- n 3413 · 🔒 ver anexo privado
+- n 3414 · 🔒 ver anexo privado
+- n 3434 · 🔒 ver anexo privado
+- n 3435 · 🔒 ver anexo privado
+- n 3436 · 🔒 ver anexo privado
+- n 3437 · 🔒 ver anexo privado
+- n 3439 · 🔒 ver anexo privado
+- n 3441 · 🔒 ver anexo privado
+- n 3778 · 🔒 ver anexo privado
+- n 4045 · 🔒 ver anexo privado
+- n 4046 · 🔒 ver anexo privado
+- n 4277 · 🔒 ver anexo privado
+- n 4293 · 🔒 ver anexo privado
+- n 4294 · 🔒 ver anexo privado
+- n 4326 · 🔒 ver anexo privado
+- n 4350 · 🔒 ver anexo privado
+
+## Acesso e administração (31)
+
+- n 224 · 🔒 ver anexo privado
+- n 310 · 🔒 ver anexo privado
+- n 326 · 🔒 ver anexo privado
+- n 397 · 🔒 ver anexo privado
+- n 398 · SL-069 migrations: remover tabela legada de convites e criar set_profile_department (complexo) — Duplicado do n 397; mesma pergunta: pode apagar department_invites e criar set_profile_department?
+- n 463 · feat(db): ingestão de Web Vitals do navegador — Não coube na cota de 17 etapas. Ingestão de Web Vitals.
+- n 746 · feat(db): VIP em campo próprio (sem etiqueta) migrando o estado atual — Não coube na cota de 17 etapas. VIP em campo próprio (migração da etiqueta).
+- n 780 · SL-160 Configurações/Notificações: Integracao com Google Calendar — Depende do dono (negócio/custo): a integração com Google Calendar (OAuth) ainda é desejada? Hoje é só tela de demonstração marcada como indisponível.
+- n 784 · 🔒 ver anexo privado
+- n 785 · 🔒 ver anexo privado
+- n 813 · 🔒 ver anexo privado
+- n 1892 · [retomar] fix(ux): padronizar cabecalho/breadcrumb no grupo CRM e useNavigate em Security — Não coube na cota de 17 etapas. Mesma necessidade do n 813.
+- n 1970 · 🔒 ver anexo privado
+- n 2149 · fix(onboarding): Reiniciar Tour reinicia de verdade e a conclusão vem da coluna — Não coube na cota de 17 etapas. Reiniciar Tour só reaparece após recarregar (Index.tsx:67,109).
+- n 2151 · 🔒 ver anexo privado
+- n 2171 · 🔒 ver anexo privado
+- n 3078 · 🔒 ver anexo privado
+- n 3144 · 🔒 ver anexo privado
+- n 3193 · 🔒 ver anexo privado
+- n 3196 · 🔒 ver anexo privado
+- n 3202 · 🔒 ver anexo privado
+- n 3204 · 🔒 ver anexo privado
+- n 3205 · 🔒 ver anexo privado
+- n 3207 · 🔒 ver anexo privado
+- n 3608 · feat(db): ampliar os estados de entrega de messages (played, failed_auth, failed_retries) — Não coube na cota de 17 etapas. Estados played/failed_auth/failed_retries; confirmar antes se o provedor os emite.
+- n 3631 · 🔒 ver anexo privado
+- n 3678 · 🔒 ver anexo privado
+- n 4164 · [SYNC20-27] Ambientes: plano de isolamento do Preview (sem alterar) — Depende do dono (custo): quer o Preview da Vercel isolado do banco de produção (segundo projeto Supabase)?
+- n 4186 · 🔒 ver anexo privado
+- n 4255 · 🔒 ver anexo privado
+- n 4391 · 🔒 ver anexo privado
+
+## Conexões e servidor (28)
+
+- n 192 · [refazer 1] [refazer] feat(observabilidade): id de correlacao do navegador chega as Edge Fun — quebra ESPELHO DO CI no e — Não coube na cota (P3): correlação ponta a ponta nas chamadas que ainda usam functions.invoke direto e log do id em message-delivery.
+- n 560 · 🔒 ver anexo privado
+- n 596 · 🔒 ver anexo privado
+- n 810 · 🔒 ver anexo privado
+- n 1320 · chore(chat): remove código morto do envio e do status que ficou depois das refatorações — Não coube na cota (P3): apagar src/hooks/chat/useMessageStatus.ts e o teste (só o teste o importa).
+- n 1456 · SL-056 Edge Functions: Sentry no front e nas edges — Dono decide: quer usar Sentry (custo, dependência nova e DSN) no front e nas Edges?
+- n 2013 · 🔒 ver anexo privado
+- n 2126 · feat(chat): gravador de áudio com pausa, recuperação, desfazer descarte e reenvio — Não coube na cota (P2): gravador de áudio com pausa, nível real, recuperação e desfazer; dividir em 2 ou 3 PRs.
+- n 2496 · feat(observabilidade): Edge Functions leem e devolvem o id de correlação — Não coube na cota (P3): Edges lerem x-correlation-id/traceparent (hoje só x-request-id em supabase/functions/_shared/observability.ts:40).
+- n 2498 · feat(observabilidade): navegador envia Web Vitals amostrados — Não coube na cota (P3): envio amostrado de Web Vitals (exige tabela/RPC nova).
+- n 2566 · fix(edge): mídia só de hosts permitidos e arquivos de áudio com nome e tipo corretos — Dono decide: subir o limite de message-delivery de 60 para 100/min? A limpeza do hook morto vai junto com o n 1320.
+- n 2586 · 🔒 ver anexo privado
+- n 2672 · SL-051 Edge Functions: Correlation ID, edges health/status/metrics, db-health-monitor — Não coube na cota (P3): snapshots históricos de tamanho do banco (o alerta atual já existe em 20261205200000).
+- n 2675 · SL-057 Edge Functions: contract-kit (422 único), versionamento, invokeEdge/runtimeGuards, gates de paridade front-edge — Não coube na cota (P3): adoção do contract-kit nas Edges e gate de paridade front-edge (refatoração ampla).
+- n 2678 · SL-188 Edge Functions: Registry de provedores, provider fake, WhatsApp Cloud API como 2º provedor, switchover — Dono decide: o negócio vai usar a WhatsApp Cloud API oficial como 2º provedor (custo por conversa)?
+- n 2745 · 🔒 ver anexo privado
+- n 2772 · 🔒 ver anexo privado
+- n 2965 · Mitigar timeouts do pg_cron detectados pelo sensor — Precisa medir em produção se os timeouts do pg_cron ainda ocorrem; se sim, o dono aprova a migration que reescalona os jobs.
+- n 3074 · feat(gamificacao): livro de XP imutável e XP por evento real concedido no servidor — Dono decide: quer livro de XP (+20 por encerramento, +10 por 1ª resposta no SLA) além do XP já concedido pelos gatilhos de servidor (ADR-011 D4)?
+- n 3218 · feat(agentes): faixa de conexões e últimos 5 envios do atendente na tela de atendentes — Não coube na cota (P3): últimos 5 envios por atendente.
+- n 3264 · 🔒 ver anexo privado
+- n 3656 · 🔒 ver anexo privado
+- n 3722 · SL-069 Inbox/Chat: DepartmentInvitesView, WhatsAppView, DROP department_invites, Entrar via Código, set_profile_depart — Dono decide (DDL destrutivo): pode fazer DROP da tabela legada department_invites (sem caller; docs/agentes/funcoes-orfas-superadas.md)? set_profile_department não existe e nada a consome.
+- n 3844 · test(inbox): testes que a V3 tem e a V2 não — anexar arquivo (e2e), arrastar e soltar, slashCommandsData, getFilename, localInstantFromDayAndTime, envio de localização — Não coube na cota (P3): testes de anexo (e2e), arrastar e soltar e utilitários.
+- n 4075 · 🔒 ver anexo privado
+- n 4092 · SL-231 Performance: Web Vitals para edge client-observability — Não coube na cota (P3): mesma necessidade do n 2498; fazer juntos, numa única via.
+- n 4240 · 🔒 ver anexo privado
+- n 4270 · chore(tags): remove ai-auto-tag e o uso de tags nas Edge Functions — Não coube na cota (P3): remover ai-auto-tag e o uso de tags nas Edges (função excluída, ADR-011).
+
+## Inbox e chat (101)
+
+- n 403 · SL-125 CI/DevOps: Baseline ESLint: 522 achados em 291 arquivos (265 erros, 257 avisos); regras: no-restricted-imports — Não coube na cota de 22 etapas. Zerar o baseline de ESLint (scripts/ci/eslint-baseline.json); qualidade P3.
+- n 464 · feat(db): regras de atraso de entrega com nome e mensagem própria — Não coube na cota de 22 etapas. Regras de atraso de entrega (tabela e RPC; não existe sla_delivery_* nas migrations); base de 3706 e 3751.
+- n 490 · 🔒 ver anexo privado
+- n 538 · 🔒 ver anexo privado
+- n 756 · SL-175 Design System/UI: Eliminar 7 componentes duplicados (FloatingParticles, ConversationHeatmap, ScheduledReportsMa — Não coube na cota de 22 etapas. Unificar os pares duplicados FloatingParticles, ConversationHeatmap e ScheduledReportsManager (P3).
+- n 809 · 🔒 ver anexo privado
+- n 831 · SL-017 Inbox/Chat: Janela do bloqueio da Meta: banner honesto, retomada controlada, runbook — Dono decide: após bloqueio da Meta o sistema deve retomar os envios com aquecimento automático (limites e prazos) ou o runbook manual basta?
+- n 1089 · fix(app): recuperação de versão nova (chunk) robusta: 5 mensagens, orçamento de recargas e aviso de atualização — Não coube na cota (P2): aviso de nova versão inalcançável pelo fallback de src/routes/AppRoutes.tsx.
+- n 1147 · N-028 Inbox abas: botão '+ Adicionar' legível e título do cartão de seção no nível certo — Não coube na cota de 22 etapas. Acessibilidade P3 (SectionCard.tsx: contraste e nível do título).
+- n 1148 · N-030 Inbox detalhes: selo de engajamento do avatar com cores do sistema e contraste AA — Não coube na cota de 22 etapas. Contraste P3 do selo de engajamento (ContactHeaderSection.tsx:139).
+- n 1252 · SL-202 Inbox/Chat: Divida ESLint concentrada em src/components/inbox: 152 achados (75 react-hooks/refs, 38 no-restrict — Não coube na cota de 22 etapas. Dívida de ESLint em src/components/inbox; qualidade P3.
+- n 1344 · feat(inbox): consultar a base de conhecimento dentro da conversa — Não coube na cota de 22 etapas. Teclado na busca da base de conhecimento (KnowledgeBaseSearchPanel.tsx).
+- n 1347 · 🔒 ver anexo privado
+- n 1349 · feat(inbox): hook leve de 'digitando' para a lista de conversas e debounce de parada — Não coube na cota de 22 etapas. Indicador "digitando" na lista e debounce de parada.
+- n 1352 · 🔒 ver anexo privado
+- n 1353 · feat(inbox): menu da mensagem com Favoritar, Fixar, Responder depois e Reportar — Não coube na cota de 22 etapas. Lembrete com data livre, observação no reporte, Reportar só em mensagem do contato e limite de 3 fixadas.
+- n 1356 · feat(inbox): repassar hasMore/loadingMore/loadMore em useRealtimeInbox — Não coube na cota (P1): paginação da lista de conversas (repassar hasMore/loadMore). Primeira candidata se abrir vaga; fazer junto de 3792, depois de E122.
+- n 1364 · feat(upload): arquivos enviados pelo agente passam pelo scanner e o resultado vira aviso claro (bloqueado / tentar de novo) — Decisão do dono: o app não chama scanner de arquivo e não há edge de varredura no repositório (só a leitura da tabela media_quarantine, de um ClamAV externo, em src/hooks/integrations/useQuarantineMedia.ts). Pergunta: os arquivos enviados pelos atendentes devem passar por antivírus antes de ir ao cliente? Se sim, por qual serviço (o ClamAV externo ou outro) e com que custo?
+- n 1365 · fix(a11y): ações que só aparecem no hover ficam alcançáveis por teclado e toque (21 pontos do inbox) + nomes acessíveis que faltam — Não coube na cota (P3): botão de salvar figurinha visível só no hover (MessageBubble.tsx:367).
+- n 1367 · fix(a11y): ferramentas de IA da conversa acessíveis (anúncios, nomes, teclado e diálogo de verdade) — Não coube na cota (P3): área de toque do calendário de período.
+- n 1382 · fix(chat): menção com @ lista todos os colegas ativos, nome com espaço vira um selo só e o marcado é avisado — Não coube na cota (P2): avisar o colega marcado em nota interna; exige gatilho no banco (dono).
+- n 1402 · fix(inbox): NewConversationModal acessível e robusto + transcrição/TypingIndicator/respostas rápidas (nomes acessíveis, aria-live, confirmação) — Não coube na cota (P3): modal de nova conversa espera os avatares para fechar.
+- n 1413 · fix(inbox): busca na conversa sem aviso de nenhum resultado e de limite — Não coube na cota (P3): alvos de 40px na busca da conversa.
+- n 1424 · fix(inbox): painel de sussurro com destino e sem engolir erro — Não coube na cota (P3): alvo de 40px e Esc no painel de sussurro.
+- n 1425 · 🔒 ver anexo privado
+- n 1836 · [refazer 1] feat(upload): arquivos enviados pelo agente passam pelo scanner e o resultado vira aviso claro (bloqueado / — Dono decide (custo/infra): não há antivírus no upload de saída (compositor e Talk X). Instalar um serviço de varredura (ClamAV ou pago) e bloquear arquivo infectado?
+- n 1928 · N-180 Quadro: cartão de tarefa sem 'botão dentro de botão' e 'Abrir conversa' com área maior — Não coube na cota de 22 etapas. Botão "Abrir conversa" cobre conteúdo do cartão do Quadro (P3).
+- n 2048 · feat(command-palette): comandos "Nova conversa" e "Respostas rápidas" na paleta — Não coube na cota de 22 etapas. Comandos "Nova conversa" e "Respostas rápidas" na paleta (command-palette-data.tsx:39-56).
+- n 2143 · fix(inbox): filtro `type` da URL passa pelo roteador, só aceita valores válidos; busca da lista adiada e callback de busca sem versão velha — Não coube na cota (P3): adiar a busca da lista (useDeferredValue).
+- n 2160 · test(qualidade): trocar testes-espelho por testes do código real (arquivos, imagem, SLA) — Não coube na cota (P3): trocar testes-espelho por testes do código real.
+- n 2242 · 🔒 ver anexo privado
+- n 2245 · feat(jornada): transferência mostra 'De X para Y' e o encerramento mostra motivo, resultado e classificação — Não coube na cota (P2): nomes e motivo de encerramento na aba Jornada.
+- n 2326 · 🔒 ver anexo privado
+- n 2353 · SL-210 Inbox/Chat: Presença, atalhos com posse única, pins/favoritos, scroller v2, stickers V1, monitoramento — Dono decide: aceita a dependência nova react-hotkeys-hook e quer o painel de operações dos agentes (itens 065-066)?
+- n 2564 · fix(chat): prévia de link das mensagens enviadas é gerada de verdade — Não coube na cota (P2): prévia de link nas mensagens enviadas.
+- n 2685 · SL-201 Inbox/Chat: Actions para recursos exclusivos da GO: /chat/mute|pin, /send/carousel, /send/link, markplayed, /co — Dono decide: quais recursos exclusivos da Evolution GO (silenciar/fixar, carrossel, link, comunidade, canal, enquete) têm demanda?
+- n 2777 · SL-094 Outros: Visão, resumo e contexto verificável — Não coube na cota de 22 etapas. Resumo de IA com ids de evidência e aviso de cobertura parcial acima de 200 mensagens.
+- n 2807 · SL-086 Outros: Classificação automática, filas e chatbot L1 — Dono decide (custo de IA): vale executar catálogo de categorias, limite de transferências e modo observação do chatbot L1?
+- n 3022 · db(perfis): CHECK 1..50 em profiles.max_chats e max_chats NULL na reassign_overloaded_agents — Dono decide: aplicar em produção CHECK 1..50 em profiles.max_chats? E max_chats NULL significa sem limite ou fora do rebalanceamento?
+- n 3222 · docs(ajuda): novidades do chat para o atendente — Não coube na cota de 22 etapas. Guia de novidades do chat para o atendente; escrever depois que as etapas deste lote entrarem.
+- n 3268 · J13 Journey: clique abre o episódio — contrato e mensagens do chat — Não coube na cota de 22 etapas. Journey: clique no episódio carregar e destacar a mensagem (JourneyTab.tsx onOpen).
+- n 3279 · feat(chat): ao encerrar, avisar pendências (tarefas, agendadas, falhas) e seguir para a próxima conversa — Não coube na cota de 22 etapas. Aviso de pendências ao encerrar e ir para a próxima conversa (ChatDialogs.tsx:68).
+- n 3284 · fix(chat): assinatura da mensagem não duplica e não consulta a rede a cada abertura — Não coube na cota (P3): assinatura consulta profiles a cada abertura.
+- n 3286 · fix(chat): diálogo de encaminhar com busca paginada e sem 'carregando' eterno — Não coube na cota (P2): diálogo de encaminhar paginado e com estado de erro.
+- n 3299 · test(a11y): passe de acessibilidade nas telas novas do chat — Não coube na cota (P3): testes de acessibilidade das telas novas.
+- n 3602 · 🔒 ver anexo privado
+- n 3610 · feat(db): combinações de filtros da inbox salvas por usuário (inbox_filter_presets) — Não coube na cota de 22 etapas. Validação no banco do formato JSON dos filtros salvos (saved_filters); exige migration.
+- n 3618 · 🔒 ver anexo privado
+- n 3701 · 🔒 ver anexo privado
+- n 3706 · feat(hooks): useSLADelivery (estado de atraso de entrega da conversa) — Não coube na cota de 22 etapas. Hook useSLADelivery; depende de 464.
+- n 3717 · N-031 Inbox lista: favorito fora do botão da linha, ações com área de toque e sem selo de canal — Não coube na cota de 22 etapas. Área de toque e selo de canal na lista (P3).
+- n 3726 · SL-200 Inbox/Chat: Card de produto na mensagem do chat (etapa 45) — Dono decide: os atendentes precisam enviar card de produto do catálogo dentro do chat?
+- n 3727 · SL-203 Inbox/Chat: Janela de 7 dias (168 h) vs 7 dias de calendário — decisão de produto — Dono decide: "7 dias" no Quadro/Lista são 168 horas corridas (como hoje) ou 7 dias de calendário?
+- n 3732 · SL-228 Performance: Aviso flushSync em todo o inbox (vem de dependência) — Não coube na cota de 22 etapas. Aviso flushSync no console (useVirtualizer em ChatMessagesArea.tsx:153 e VirtualizedRealtimeList.tsx:173); P3.
+- n 3741 · chore(inbox): remover componentes mortos da V2 (AIToolsPopover, MessagePreview, KeyboardShortcutsHelp, MessageContextActions) — Não coube na cota de 22 etapas. Apagar AIToolsPopover.tsx e inbox/MessagePreview.tsx, sem importadores (P3).
+- n 3743 · chore(inbox): revisão visual das telas entregues e alinhamento ao kit de microinterações — Não coube na cota de 22 etapas. Alinhar telas ao kit chat/motion (P3 visual).
+- n 3745 · docs(inbox): documentar as funcionalidades, os dados novos e os runbooks da paridade V3 — Não coube na cota de 22 etapas. Runbooks e inventário da paridade V3; parte das funções a documentar ainda não existe.
+- n 3748 · 🔒 ver anexo privado
+- n 3751 · feat(inbox): aviso de atraso de entrega no cabeçalho da conversa — Não coube na cota de 22 etapas. Aviso de atraso no cabeçalho; depende de 464 e 3706.
+- n 3753 · feat(inbox): balão tenta recuperar mídia vencida uma vez antes de dizer indisponível — Não coube na cota de 22 etapas. Recuperar mídia vencida automaticamente uma vez.
+- n 3755 · feat(inbox): barra de sugestões de automação acima do compositor — Não coube na cota de 22 etapas. Botão "Enviar" e fonte visível nas sugestões de automação.
+- n 3765 · feat(inbox): encaminhar aceita grupos como destino (dados) — Não coube na cota de 22 etapas. Encaminhar para grupos (ChatDialogs.tsx:66 usa targets="contacts").
+- n 3768 · feat(inbox): esqueleto de carregamento ao abrir ou trocar de conversa — Não coube na cota de 22 etapas. Esqueleto de carregamento ao abrir conversa (P3).
+- n 3769 · feat(inbox): estrela na bolha, barra de mensagens fixadas e filtro de favoritas — Não coube na cota de 22 etapas. Estrela na bolha, barra de fixadas e filtro de favoritas.
+- n 3770 · feat(inbox): faixa de indicadores de espera no topo da lista, com dados do servidor — Não coube na cota de 22 etapas. Indicadores de espera no topo da lista; exige RPC nova.
+- n 3772 · feat(inbox): funcionalidades novas atrás de flags — Dono decide: as 11 flags chat_* (20261011150527_feature_flags_rollout.sql) estão desligadas e nenhuma é lida. Apagar as flags ou condicionar as funções a elas?
+- n 3773 · 🔒 ver anexo privado
+- n 3774 · feat(inbox): indicador de SLA do cabeçalho com regra aplicada, nível e prazos — Não coube na cota de 22 etapas. Tooltip do SLA com regra, nível e prazo (SLAIndicator.tsx:106-122).
+- n 3777 · feat(inbox): link clicável e prévia de link no texto da mensagem (inclusive recebidas) — Não coube na cota de 22 etapas. Links clicáveis e prévia nas recebidas (MessageBubble.tsx:376-382; LinkPreview.tsx sem uso).
+- n 3780 · feat(inbox): mensagem encaminhada leva a marca 'Encaminhada' — Não coube na cota de 22 etapas. Marca "Encaminhada" no encaminhamento (useChatPanelHandlers.ts:499).
+- n 3784 · feat(inbox): preferência 'Mostrar texto de status nas mensagens' — Não coube na cota (P3): preferência de texto de status nas mensagens.
+- n 3788 · 🔒 ver anexo privado
+- n 3789 · feat(inbox): seletor de ordenação da lista (Recentes, Não lidas, Nome) mantendo o padrão atual — Não coube na cota (P2): seletor de ordenação da lista.
+- n 3790 · feat(inbox): selo de prioridade manual e atalho para definir a prioridade — Não coube na cota (P2): selo e definição de prioridade manual.
+- n 3791 · feat(inbox): sentimento do cliente visível e acessível no cabeçalho; voltar com área de toque de 44px — Não coube na cota (P3): chip de sentimento no cabeçalho e área de toque do Voltar.
+- n 3792 · feat(inbox): sentinela 'carregar mais' e aviso de lista parcial na UI da lista — Não coube na cota (P1): sentinela "carregar mais" e aviso de lista parcial; fazer junto de 1356, depois de E122.
+- n 3794 · feat(inbox): som curto ao começar e ao terminar a gravação de áudio — Não coube na cota (P3): som de início e fim de gravação.
+- n 3795 · feat(inbox): sussurro no compositor, lado tela (alternador, borda, selo) — Não coube na cota (P2): controles de sussurro no compositor (o modo liga por Alt+W e /whisper, sem componente que o mostre).
+- n 3796 · feat(inbox): tela 'Mensagens com falha' — ver, filtrar, reenviar e abandonar (um a um ou em lote) — Não coube na cota (P2): tela de mensagens com falha (ver, reenviar, abandonar); maior funcionalidade pendente do lote, fazer numa próxima rodada, depois de E009.
+- n 3798 · feat(inbox): vocabulário único de status de entrega (Visualizada, Reproduzida, falhas) — Não coube na cota (P3): vocabulário único de status de entrega.
+- n 3807 · fix(inbox): arrastar arquivo não fica preso depois de soltar no seletor de figurinhas — Não coube na cota (P3): contador de arrastar arquivo fica preso.
+- n 3812 · fix(inbox): ações sugeridas funcionam, menu de contexto na conversa e confirmação ao reatribuir em massa — Não coube na cota (P2): ações sugeridas, menu de contexto e contagem na reatribuição em massa.
+- n 3814 · 🔒 ver anexo privado
+- n 3826 · fix(inbox): menções com cache e erro tratado, áudio com URL vencida se recupera, colar arquivo no compositor — Não coube na cota (P2): cache de menções, colar arquivo e reassinar áudio.
+- n 3829 · fix(inbox): polimento do compositor, do balão e do cabeçalho (acessibilidade, retentativas e fila) — Não coube na cota (P3): polimento de compositor, balão e cabeçalho.
+- n 3835 · perf(inbox): abrir ou trocar de conversa sem rajada de consultas — Não coube na cota (P3): desempenho: rajada de consultas ao trocar de conversa.
+- n 3836 · perf(inbox): texto do compositor em store externo (para de re-renderizar o painel a cada tecla) — Não coube na cota (P3): desempenho: texto do compositor em store externo.
+- n 3837 · test(e2e): assumir, devolver, transferir e escopo da inbox — Não coube na cota (P3): e2e de assumir/devolver/transferir/escopo; depende do seletor de escopo (3788).
+- n 3839 · 🔒 ver anexo privado
+- n 3842 · test(inbox): provas que faltam nos handlers do painel (barra, localização, janela de edição) — Não coube na cota (P3): testes dos comandos de barra.
+- n 3843 · test(inbox): simulação integrada do painel do chat (regressões entre funcionalidades) — Não coube na cota (P3): simulação integrada do painel do chat.
+- n 3936 · J15 Journey: clique abre o arquivo e a proposta — Não coube na cota de 22 etapas. Journey: abrir arquivo e proposta a partir do episódio.
+- n 3947 · K07 Journey design: mensagens agrupadas como balões — Não coube na cota de 22 etapas. Journey: balões no grupo expandido (JourneyEventCard.tsx:285-312).
+- n 4077 · SL-164 Dashboard/Analytics: Capacidade máxima e deltas de Conversas Abertas/Não Lidas omitidos (sem fonte) — Dono decide: qual é a capacidade máxima de atendimento (fonte do número) para o gráfico de volume? Os deltas de Abertas/Não lidas dependem de histórico que não existe.
+- n 4082 · SL-179 Design System/UI: Divida ESLint em src/components/ui: 44 achados em 23 arquivos (principalmente react-refresh/o — Não coube na cota de 22 etapas. Dívida de ESLint em src/components/ui; qualidade P3.
+- n 4087 · SL-215 Outros: Mídias, documentos e compreensão multimodal — Dono decide (custo de IA): vale OCR, extração de documentos e busca semântica de mídia (IA-134 a 140)?
+- n 4120 · Unitário: provar topo da barra de conversas (vitest + RTL + axe) — Não coube na cota de 22 etapas. Só teste unitário/axe do topo da barra de conversas.
+- n 4196 · [refazer 2, última] N-042 SalesView: vinculados à conversa aberta — Dono decide: oportunidade, orçamento e pedido devem ser vinculados a uma conversa específica (modelo novo) ou continuam só no contato?
+- n 4206 · test(doc24): testes de previsão de demanda, grupos, ações de conversa e dos casos novos de metas — Não coube na cota (P3): testes de previsão de demanda, grupos e metas.
+- n 4208 · test(e2e): sussurro, link direto para mensagem e grupo — Não coube na cota (P3): e2e de sussurro, link direto e grupo; depende dos controles de sussurro (3795).
+- n 4229 · feat(playbooks): interruptor 'ativo' no gerenciador e painel 'Guia de atendimento' dentro da conversa — Não coube na cota (P2): guia de atendimento (playbooks) na conversa e interruptor ativo na lista.
+
+## Contatos (36)
+
+- n 1249 · SL-152 CRM360: Galeria de mídia por contato, segmentos, CRM plugável, automações, follow-up — Dono: CRM plugável por configuração e segmentos de contatos ainda são objetivo do produto? A tela de execuções de automação segue com o n 3240.
+- n 1354 · feat(inbox): painel de entrega por hora e por participante no detalhe do contato — Recorte de entrega por participante de grupo exige dado que o contrato não tem (useContactDeliveryStats.ts:15-17). Dono: vale criar a coleta?
+- n 1515 · TL-010 Multiplix: "N contatos × M blocos = N×M mensagens" sempre visível; autosave no servidor com indicador (áudio gr — Não coube na cota de 28 etapas. Autosave/reabertura de rascunho e áudio no compositor Multiplix (P2).
+- n 1647 · SL-085 Outros: Zod schemas + zodResolver + maxLength nos formulários — Não coube na cota de 28 etapas. Zod/maxLength nos demais formulários (P3).
+- n 1768 · TL-144 Talk X: Prévia em moldura de celular, contato de amostra real e "Ver no celular" — Não coube na cota de 28 etapas. Moldura de celular e 'Ver no celular' no Talk X (P3).
+- n 1946 · [fechamento] feat(tarefas): seletor de modos, busca, Prioridade, Contato, Filtros e chips — Não coube na cota de 28 etapas. Filtros Estado/Prazo e chips em Tarefas (P2); confirmar antes se src/vendor/promo-tarefas se edita aqui.
+- n 1960 · feat(tarefas): Lista em tabela — estrutura, grupos com ícone e data, célula Tarefa e Contato — Não coube na cota de 28 etapas. Lista de Tarefas em tabela (P3), mesmo vendor.
+- n 1973 · feat(tarefas): modal Nova tarefa — componente, cabeçalho, título, contato e prioridade — Não coube na cota de 28 etapas. Modal Nova tarefa com contato pré-preenchido (P3), mesmo vendor.
+- n 2315 · [refazer 1] test(inbox-voz): testes que a V3 tem e a V2 não — fallback de contato, TTS, log de voz, transcrição e fatiam — Não coube na cota de 28 etapas. Testes de fatiamento TTS e processTranscript (P3, só teste).
+- n 2330 · test(inbox-voz): testes que a V3 tem e a V2 não — fallback de contato, TTS, log de voz, transcrição e fatiamento — Não coube na cota de 28 etapas. Mesmo pedido do n 2315 (P3, só teste).
+- n 2945 · feat(voice): copiloto de voz busca e-mail do contato — Não coube na cota de 28 etapas. Busca de e-mail pelo copiloto de voz (P2); não é do módulo de contatos.
+- n 3039 · 🔒 ver anexo privado
+- n 3061 · feat(db): prazo de primeira resposta resolvido no servidor pela configuração aplicável — Não coube na cota de 28 etapas. RPC resolve_applicable_sla (P2); o cliente já resolve em useApplicableSLA.ts:99-114.
+- n 3191 · 🔒 ver anexo privado
+- n 3240 · feat(automacoes): ver execuções e erros de cada automação — Não coube na cota de 28 etapas. Painel de execuções e erros das automações (P2); não é do módulo de contatos.
+- n 3420 · 🔒 ver anexo privado
+- n 3422 · 🔒 ver anexo privado
+- n 3423 · 🔒 ver anexo privado
+- n 3433 · 🔒 ver anexo privado
+- n 3493 · RD-030 Contatos (redesign): Revisão visual de indicadores e abas — Não coube na cota de 28 etapas. Revisão visual de indicadores e abas (processo, P3).
+- n 3550 · RD-090 Contatos (redesign): Revisão visual da Fase I — Não coube na cota de 28 etapas. Revisão visual da Fase I (P3).
+- n 3556 · 🔒 ver anexo privado
+- n 3560 · RD-100 Contatos (redesign): Documentação e revisão final contra o design — Não coube na cota de 28 etapas. Documentação e aceite item a item do redesign (P3); fazer depois das etapas 19-24.
+- n 3562 · SL-044 Dashboard/Analytics: Contagem aproximada/cacheada ou visibilidade materializada para listas com >30k contatos ( — Contagem aproximada para mais de 30 mil contatos: a base tem cerca de 3.650 (PLANO_CONTATOS_REDESIGN_100_ETAPAS linha 11). Reavaliar quando crescer.
+- n 3563 · TL-036 Multiplix: evolution-webhook: READ/PLAYED → read_at; resposta do contato correlacionada (estender _shared/talkx — Não coube na cota de 28 etapas. Status Lida no monitor Multiplix (P2); o backend já grava read_at.
+- n 3572 · 🔒 ver anexo privado
+- n 3584 · 🔒 ver anexo privado
+- n 3628 · 🔒 ver anexo privado
+- n 3725 · SL-199 Inbox/Chat: Presença "Online" por contato na lista de conversas — Dono: quer indicador Online por contato na lista, sabendo que exige assinar presença de muitos contatos no WhatsApp?
+- n 3764 · feat(inbox): empresa e cargo do Singu nas linhas visíveis (lote com debounce) e regras de SLA resolvidas uma vez para a lista — Não coube na cota de 28 etapas. Lote do Singu e SLA resolvido uma vez na lista da Inbox (desempenho, P2).
+- n 3855 · 🔒 ver anexo privado
+- n 4105 · TL-014 Multiplix: Registrar cada envio como interação no Singu via sync_interaction_from_zapp (atualiza last_interacti — Dono: cada envio Multiplix deve virar interação no Singu (grava em sistema externo, altera last_interaction_at em massa)?
+- n 4307 · TL-085 Talk X: Criar tabelas e RPCs de ingestão da importação de contatos — Dono: a importação de contatos pelo Talk X ainda é desejada? O redesign de Contatos proíbe importar no módulo de contatos.
+- n 4312 · TL-090 Talk X: Entregar as abas "CRM 360" (trazer contatos em lote) e "Resolver Conflitos" — Depende da mesma decisão do n 4307 (abas CRM 360 e Resolver Conflitos).
+- n 4356 · feat(talkx): segmento por ramo de atividade e UF reais (ponte Singu existente) — Não coube na cota de 28 etapas. Segmento por ramo/UF via Singu (P2); hoje falha fechado (useTalkXSegments.ts:244).
+- n 4388 · feat(tarefas): seletor de modos com ícones, busca, Prioridade, Contato, Filtros e chips — Não coube na cota de 28 etapas. Mesma barra de filtros de Tarefas do n 1946.
+
+## Talk X (120)
+
+- n 158 · 🔒 ver anexo privado
+- n 268 · TL-175D-c Talk X régua axe WCAG e teclado sem fixtures no mesmo diff — Não coube na cota: acessibilidade do Talk X (contraste AA no tema claro e e2e axe/teclado).
+- n 302 · TL-138 Talk X: Encaixar o wizard no shell: stepper com teclado, rodapé fixo e saída com pendência — Não coube na cota: encaixe do assistente no shell e resumo da campanha calculado no servidor.
+- n 451 · [retomar] fix(talk-x): Corrigir 40+ afirmações falsas em README/CHANGELOG/PARI (TL-179) — Não coube na cota: correção de documentação do Talk X (docs/talkx/ARQUITETURA.md e PARIDADE.md).
+- n 573 · TL-136 Talk X: Refazer colunas e ações de linha da biblioteca: critérios legíveis, uso e desempenho — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 575 · TL-171 Talk X: Gráfico Performance de campanhas com 4 séries e funil em SVG proporcional — Não coube na cota: legenda, mapa de calor por engajamento e top segmentos no Analytics.
+- n 589 · [refazer 1] P2 X057 entregou schema multi-segmento sem salvar/resolver vários segmentos (decisão da caixa: fatiar em X05 — Não coube na cota: teste de replay da creation_key após sair de rascunho (o código vigente já não toca nas linhas: 20261129190100, ramo que devolve replayed=true).
+- n 640 · [retomar] fix(talk-x): Refazer colunas e ações de linha da biblioteca: critérios legíveis, uso e desempenho (TL-136) — Não coube na cota: acabamento da biblioteca, do detalhe e dos valores de regra de segmentos.
+- n 695 · 🔒 ver anexo privado
+- n 700 · test(talkx): proporção e fronteiras do sorteio de variante A/B por peso — Não coube na cota: testes que faltam (revisão atual na confirmação; pesos do sorteio A/B). O primeiro é coberto em parte por E244.
+- n 1045 · Talk X: contraste AA no TEMA CLARO (régua de acessibilidade TL-175D, 10 telas) — Não coube na cota: acessibilidade do Talk X (contraste AA no tema claro e e2e axe/teclado).
+- n 1050 · 🔒 ver anexo privado
+- n 1362 · feat(talkx): visual moderno - consolidar violetas soltos, aplicar paleta nova — Não coube na cota: classes violet-* em TalkXTemplateImportDialog.tsx:129,147,289,298.
+- n 1514 · TL-008 Multiplix: Painel 02 — bloco de texto: autosize, contador contra capabilities().max_chars, variáveis por botão — Não coube na cota: melhoria do Multiplix (P2/P3) após as etapas P1. Para 4104, o CSV foi removido em 4704424 e o plano F83 pede reintroduzir na edge.
+- n 1516 · TL-027 Multiplix: audience.select: (manual ∪ públicos aplicados) ∩ filtros − exclusões, tudo no servidor via multiplix — Não coube na cota: melhoria do Multiplix (P2/P3) após as etapas P1. Para 4104, o CSV foi removido em 4704424 e o plano F83 pede reintroduzir na edge.
+- n 1519 · 🔒 ver anexo privado
+- n 1520 · 🔒 ver anexo privado
+- n 1522 · TL-043 Multiplix: Detalhe por bloco (parcial com rótulo próprio) + histórico com filtros (status, período, dono, conex — Não coube na cota: melhoria do Multiplix (P2/P3) após as etapas P1. Para 4104, o CSV foi removido em 4704424 e o plano F83 pede reintroduzir na edge.
+- n 1524 · TL-045 Multiplix: Acessibilidade: fluxo inteiro por teclado; foco visível, trap e retorno nos modais e na troca lista↔ — Não coube na cota: melhoria do Multiplix (P2/P3) após as etapas P1. Para 4104, o CSV foi removido em 4704424 e o plano F83 pede reintroduzir na edge.
+- n 1525 · TL-046 Multiplix: Responsivo em 1920×1080, 1440×900, 1024×1000, 390×844 sem rolagem horizontal (Playwright); render is — Não coube na cota: melhoria do Multiplix (P2/P3) após as etapas P1. Para 4104, o CSV foi removido em 4704424 e o plano F83 pede reintroduzir na edge.
+- n 1526 · 🔒 ver anexo privado
+- n 1529 · [refazer 1] TL-008 Multiplix: Painel 02 — bloco de texto: autosize, contador contra capabilities().max_chars, variáveis — Não coube na cota: acabamento do Multiplix (autosize e cursor, histórico com filtros, foco/teclado, componentes e tipos).
+- n 1533 · [refazer 1] TL-043 Multiplix: Detalhe por bloco (parcial com rótulo próprio) + histórico com filtros (status, período, d — Não coube na cota: acabamento do Multiplix (autosize e cursor, histórico com filtros, foco/teclado, componentes e tipos).
+- n 1534 · [refazer 1] TL-045 Multiplix: Acessibilidade: fluxo inteiro por teclado; foco visível, trap e retorno nos modais e na tr — Não coube na cota: acabamento do Multiplix (autosize e cursor, histórico com filtros, foco/teclado, componentes e tipos).
+- n 1536 · [retomar] fix(multiplix): Acessibilidade: fluxo inteiro por teclado; foco visível (TL-045) — Não coube na cota: acabamento do Multiplix (autosize e cursor, histórico com filtros, foco/teclado, componentes e tipos).
+- n 1537 · [retomar] fix(multiplix): Fundação visual: substituir --zapp-border/--zapp-surfac (TL-038) — Não coube na cota: acabamento do Multiplix (autosize e cursor, histórico com filtros, foco/teclado, componentes e tipos).
+- n 1540 · 🔒 ver anexo privado
+- n 1678 · Implementar alternância lista/grade na biblioteca TalkX — Não coube na cota (P3): alternância lista/grade na biblioteca de segmentos.
+- n 1713 · 🔒 ver anexo privado
+- n 1740 · TL-109 Talk X: Colocar aba e campanha aberta na URL e criar abas com menu (Templates, Analytics) — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 1741 · TL-110 Talk X: Cabeçalho do módulo: trilha, botão "Ajuda" com rótulo e indicador de campanha em andamento — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 1742 · TL-115 Talk X: Tabela da Visão geral nas colunas do mock, sobre `TalkXTable` — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 1744 · TL-117 Talk X: Filtros da Visão geral (status, canal, segmento, criador, período), grade e massa — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 1745 · TL-119 Talk X: Extrair `TalkXMessageEditor` único para template e wizard, com variáveis e validação — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 1746 · TL-121 Talk X: Refazer a galeria do mock 04: cartão fiel, filtros, lista, paginação e estados — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 1747 · TL-122 Talk X: Unificar ações de template (menu ⋮, duplicar, testar, arquivar, excluir) e aprovação — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 1748 · TL-124 Talk X: Montar o painel lateral da tela 04: Mais convertidos, Sugestões e Ações rápidas — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 1749 · TL-125 Talk X: Encaixar a tela 05 no shell: rota, cabeçalho, sub-abas, biblioteca lateral e campos — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 1750 · TL-126 Talk X: Construir a aba Variações A/B: lado a lado, pesos em 100, resultado e vencedora — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 1752 · 🔒 ver anexo privado
+- n 1753 · TL-131 Talk X: Criar os campos de valor por tipo: vários valores, período, data, moeda e sim/não — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 1756 · TL-133 Talk X: Encaixar a tela 03 no módulo: breadcrumb, cabeçalho, abas superiores e link direto — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 1758 · TL-134 Talk X: Criar a lista lateral "Meus Segmentos" com abas, busca, filtro e cartões — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 1760 · TL-135c Talk X: Fechar filtros e paginação da biblioteca de segmentos — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 1762 · TL-137 Talk X: Completar o painel "Detalhes do segmento": critérios, origem, composição e tags — Não coube na cota: acabamento da biblioteca, do detalhe e dos valores de regra de segmentos.
+- n 1767 · TL-143 Talk X: Painel "Resumo da campanha" calculado no servidor — Não coube na cota: encaixe do assistente no shell e resumo da campanha calculado no servidor.
+- n 1771 · TL-147 Talk X: Revisão: Resumo operacional, recomendações acionáveis e "Tudo pronto" por checagens — Não coube na cota: recomendações acionáveis e previsões. Pergunta ao dono: com que base mínima o sistema deve projetar taxa de resposta e opt-out?
+- n 1774 · TL-150 Talk X: Tela 10 — calendário em português e "Resumo da Programação" em linha do tempo — Não coube na cota: próximas ocorrências no calendário (depende de E251).
+- n 1781 · TL-155 Talk X: Mostrar KPIs ao vivo com comparativos e mini-gráficos nas telas 11 e 12 — Não coube na cota: comparativos, saúde, cabeçalho/abas da tela 12 e itens por destinatário na linha do tempo (a paginação por cursor já foi corrigida em useTalkXCampaignTimeline.ts:92-96).
+- n 1783 · TL-157 Talk X: Montar "Saúde da campanha", Pausar/Cancelar com modais do kit e chip de insights — Não coube na cota: comparativos, saúde, cabeçalho/abas da tela 12 e itens por destinatário na linha do tempo (a paginação por cursor já foi corrigida em useTalkXCampaignTimeline.ts:92-96).
+- n 1785 · TL-159 Talk X: Ler a "Linha do tempo operacional" do servidor, com tipos, ícones e "Ver todos" — Não coube na cota: comparativos, saúde, cabeçalho/abas da tela 12 e itens por destinatário na linha do tempo (a paginação por cursor já foi corrigida em useTalkXCampaignTimeline.ts:92-96).
+- n 1786 · TL-160 Talk X: Tela 12: montar cabeçalho, seletor, abas, anel de progresso e "Pico de respostas" — Não coube na cota: comparativos, saúde, cabeçalho/abas da tela 12 e itens por destinatário na linha do tempo (a paginação por cursor já foi corrigida em useTalkXCampaignTimeline.ts:92-96).
+- n 1796 · TL-172 Talk X: Top segmentos, mapa de calor por engajamento e tabela de melhor resultado — Não coube na cota: legenda, mapa de calor por engajamento e top segmentos no Analytics.
+- n 1798 · TL-175 Talk X: Fechar acessibilidade nas 17 telas: teclado, foco, leitor de tela e contraste nos dois temas — Não coube na cota: acessibilidade do Talk X (contraste AA no tema claro e e2e axe/teclado).
+- n 1800 · TL-175D Talk X e2e acessibilidade: axe WCAG e teclado nas 17 telas com fixtures sintéticas — Não coube na cota: acessibilidade do Talk X (contraste AA no tema claro e e2e axe/teclado).
+- n 1801 · TL-176 Talk X: Fechar o comportamento em telas menores: 1280, 1024 e 390 px — Não coube na cota: telas menores (1024 e 390 px).
+- n 1802 · TL-177 Talk X: Garantir desempenho: cada tela em arquivo próprio, listas grandes e orçamento do carregamento inicial — Não coube na cota: desempenho (telas sob demanda, medições); o teto fixo de leitura entra em E141.
+- n 1803 · TL-177 Talk X: reaplicar desempenho de telas sob demanda e corrigir verificação full — Não coube na cota: desempenho (telas sob demanda, medições); o teto fixo de leitura entra em E141.
+- n 1805 · Talk X fixture 08 com recipients para destravar Lançar no fluxo de teclado — Não coube na cota: acessibilidade do Talk X (contraste AA no tema claro e e2e axe/teclado).
+- n 1807 · TalkX - teste do hook confirmCampaignLaunch com revisão atual e erro de revisão atrasada — Não coube na cota: testes que faltam (revisão atual na confirmação; pesos do sorteio A/B). O primeiro é coberto em parte por E244.
+- n 1811 · [execução] Talk X: corrigir refazer contraste AA tema claro (PhoneFrame + prova) — Não coube na cota: acessibilidade do Talk X (contraste AA no tema claro e e2e axe/teclado).
+- n 1826 · [refazer 1] TL-172 Talk X: corrigir loading state do AnalyticsHeatmap e legenda confusa — Não coube na cota: legenda, mapa de calor por engajamento e top segmentos no Analytics.
+- n 1827 · [refazer 1] TL-177 Talk X: Garantir desempenho: cada tela em arquivo próprio, listas grandes e orçamento do carregamento — Não coube na cota: desempenho (telas sob demanda, medições); o teto fixo de leitura entra em E141.
+- n 1849 · [retomar] feat(talk-x): filtros e paginacao da biblioteca de segmentos (TL-135c) — Não coube na cota: acabamento da biblioteca, do detalhe e dos valores de regra de segmentos.
+- n 1853 · [retomar] fix(talk-x): Construir a aba Variações A/B: lado a lado, pesos em 10 (TL-126) — Não coube na cota: aba Variações A/B lado a lado e tela de templates no shell (depende de E043).
+- n 1855 · [retomar] fix(talk-x): Criar os campos de valor por tipo: vários valores, per (TL-131) — Não coube na cota: acabamento da biblioteca, do detalhe e dos valores de regra de segmentos.
+- n 1857 · [retomar] fix(talk-x): Encaixar a tela 05 no shell: rota, cabeçalho, sub-abas, (TL-125) — Não coube na cota: aba Variações A/B lado a lado e tela de templates no shell (depende de E043).
+- n 1858 · [retomar] fix(talk-x): Fechar o comportamento em telas menores: 1280, 1024 e 3 (TL-176) — Não coube na cota: telas menores (1024 e 390 px).
+- n 1859 · [retomar] fix(talk-x): Garantir desempenho: cada tela em arquivo próprio, list (TL-177) — Não coube na cota: desempenho (telas sob demanda, medições); o teto fixo de leitura entra em E141.
+- n 1868 · [retomar] fix(talk-x): [refazer 2] KPIs da visão geral com fonte da RPC, barras e comparativos (N-125) — Não coube na cota: barras dos KPIs. Pergunta ao dono: "Em andamento" deve contar também as agendadas (hoje conta)?
+- n 1869 · [retomar] fix(talk-x): ajuda com chunk sob demanda no teste e DESEMPENHO com numeros medidos (TL-177) — Não coube na cota: desempenho (telas sob demanda, medições); o teto fixo de leitura entra em E141.
+- n 1910 · Corrigir PrioritySegment: so o selecionado usa primary, demais usam cor da prioridade — Não coube na cota (acabamento P3 fora do Talk X, em src/vendor/promo-tarefas; contraste por prioridade).
+- n 2139 · fix(crm): salvar campo personalizado existente não falha e remover confere linhas afetadas — Não coube na cota: updateFlow/updateCampaign ainda usam .single() (useChatbotFlows.ts:132, useTalkX.ts:380).
+- n 2907 · [refazer conflito] fix(multiplix): pausa fila legada antes da retomada — Não coube na cota: asserções SQL do backfill de fila legada do Multiplix.
+- n 3133 · [SYNC20-09] Banco local: causa-raiz das 2 migrations quebradas no replay — Não coube na cota: duas migrations que quebram no replay do banco local.
+- n 3137 · feat(db): alertas de limite de requisições (limiares e disparo) — Dono decide: quer alerta de estouro de limite de requisições (tabela, job e aviso no War Room)?
+- n 3263 · SL-089 Outros: Contas e dados de homologação para E2E positivo de envio, CRM e campanhas — Depende do dono: criar contas e dados de homologação para E2E positivo (envio real, CRM, campanhas).
+- n 3274 · TL-004 Multiplix: Gravação: reutilizar src/hooks/communication/useAudioRecorder.ts + src/utils/audioToMp3.ts do Chat ( — Não coube na cota: blocos de voz do Multiplix (gravação, upload, preparação TTS em fila, player). Envolve custo do ElevenLabs.
+- n 3679 · TL-003 Multiplix: Edge multiplix-prepare-voice em fila: 1 chamada ao elevenlabs-tts por roteiro distinto (hash = sha25 — Não coube na cota: blocos de voz do Multiplix (gravação, upload, preparação TTS em fila, player). Envolve custo do ElevenLabs.
+- n 3806 · fix(inbox): arquivo solto durante envio, segmento RFM em português e atalho para pular ao conteúdo — Não coube na cota: arquivo solto durante envio, segmento RFM em português e atalho para as mensagens.
+- n 4073 · 🔒 ver anexo privado
+- n 4076 · 🔒 ver anexo privado
+- n 4101 · 🔒 ver anexo privado
+- n 4102 · TL-011 Multiplix: Painel 03: seletor de destinatário sem alterar composição; bolhas = exatamente o que sai (F48); moti — Não coube na cota: melhoria do Multiplix (P2/P3) após as etapas P1. Para 4104, o CSV foi removido em 4704424 e o plano F83 pede reintroduzir na edge.
+- n 4103 · TL-012 Multiplix: "Repetir com inteligência": não respondidos / falhas corrigíveis / novos no público, sempre passando — Não coube na cota: melhoria do Multiplix (P2/P3) após as etapas P1. Para 4104, o CSV foi removido em 4704424 e o plano F83 pede reintroduzir na edge.
+- n 4104 · 🔒 ver anexo privado
+- n 4106 · TL-018 Multiplix: Teste real de PTT: gerar no ElevenLabs opus_48000_64 e mp3_44100_128, enviar ambos por sendWhatsAppA — Depende do dono: envio real de PTT para número interno e custo do ElevenLabs.
+- n 4107 · TL-019 Multiplix: Estimativa de consumo (caracteres × versões × modelo, ±5% do realizado) + 🔒 teto por envio e por dep — Pergunta ao dono: qual teto de consumo de voz por envio e por departamento?
+- n 4110 · TL-024 Multiplix: multiplix_resolve_recipients em lotes de 1.000 (paginação interna na edge, sem teto silencioso — o t — Não coube na cota: melhoria do Multiplix (P2/P3) após as etapas P1. Para 4104, o CSV foi removido em 4704424 e o plano F83 pede reintroduzir na edge.
+- n 4114 · TL-041C Multiplix tela: exclusões, seleção preservada, salvar/aplicar público e popover — Não coube na cota: melhoria do Multiplix (P2/P3) após as etapas P1. Para 4104, o CSV foi removido em 4704424 e o plano F83 pede reintroduzir na edge.
+- n 4192 · [refazer 1] TL-038 Multiplix: Fundação visual: substituir --zapp-border/--zapp-surface-1 (inexistentes em src/) por toke — Não coube na cota: acabamento do Multiplix (autosize e cursor, histórico com filtros, foco/teclado, componentes e tipos).
+- n 4193 · 🔒 ver anexo privado
+- n 4282 · Retomada gradual (E05) no servidor: whatsapp_warmup_until barrando conversa nova e Talk X — Pergunta ao dono: após banimento/pausa, por quantos dias bloquear conversa nova e Talk X na conexão (whatsapp_warmup_until)?
+- n 4283 · TL-052 Talk X: Atualizar a projeção com dados do CRM 360 por job em lotes, com limite e métricas — Pergunta ao dono: quais dados pessoais do CRM (sexo, nascimento, CNPJ, valores) podem ser projetados para segmentação? Não coube na cota.
+- n 4288 · TL-058 Talk X: Modelar mensagem interativa (botões, lista, enquete) em template e campanha — Não coube na cota: modelo e envio de lista interativa e registro de resposta/voto.
+- n 4289 · TL-059 Talk X: Enviar mensagem interativa com fallback em texto e registrar a resposta — Não coube na cota: modelo e envio de lista interativa e registro de resposta/voto.
+- n 4290 · TL-060 Talk X: Calcular no servidor ETA, série prevista, sobreposição de segmentos e risco — Não coube na cota: previsões e rankings calculados no servidor (P2).
+- n 4292 · TL-062 Talk X: Criar RPCs de mapa de calor, top segmentos e ranking de campanhas — Não coube na cota: previsões e rankings calculados no servidor (P2).
+- n 4296 · TL-069 Talk X: Separar Salvar (rascunho) de Publicar, com salvamento automático e histórico de versões — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 4297 · TL-070 Talk X: Dar conteúdo real às abas Regras Avançadas, Audiências e Modelos — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 4298 · TL-071 Talk X: Ligar sugestões e as abas "Insights com IA" a regras calculadas, com botão que aplica — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 4303 · TL-081 Talk X: Montar "Resumo da campanha" e "Insights" com ações — Não coube na cota: demais abas e compartilhamento do relatório; fazer após E272.
+- n 4304 · TL-082 Talk X: Entregar as abas Segmentos, Links, Audiência e Conversões e seus cartões-resumo — Não coube na cota: demais abas e compartilhamento do relatório; fazer após E272.
+- n 4305 · TL-083 Talk X: Entregar as abas Mensagens, Respostas e Logs com paginação no servidor — Não coube na cota: demais abas e compartilhamento do relatório; fazer após E272.
+- n 4306 · TL-084 Talk X: Compartilhar o relatório por link interno e por e-mail; menu de mais ações — Não coube na cota: demais abas e compartilhamento do relatório; fazer após E272.
+- n 4308 · 🔒 ver anexo privado
+- n 4309 · 🔒 ver anexo privado
+- n 4310 · 🔒 ver anexo privado
+- n 4311 · 🔒 ver anexo privado
+- n 4314 · TL-092 Talk X: Reescrever a documentação do módulo a partir da evidência — Não coube na cota: reescrever a documentação (PARIDADE, ARQUITETURA, OPERACAO) depois que as etapas de código fecharem.
+- n 4315 · TL-093 Talk X: Publicar o release: versão, registro de mudanças, pendências assumidas e encerramento — Depende do dono: publicar a tag/release talkx-v2.0.0 só depois do ensaio e da primeira campanha.
+- n 4316 · TL-094 Talk X: Executar o ensaio real: campanha interna com ≥ 50 destinatários e queda proposital — Depende do dono: ensaio real com 50+ destinatários internos e queda proposital em produção; informar quais números e quando.
+- n 4317 · 🔒 ver anexo privado
+- n 4323 · TL-118 Talk X: Painel lateral: Talk X com 3 números reais, ações rápidas, últimas campanhas e dica do dia — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 4324 · TL-120 Talk X: Criar `TalkXMessagePreview` fiel ao WhatsApp com mídia, interativo e tela cheia — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 4325 · TL-127 Talk X: Salvar com nota e atalho, proteger alterações e construir a aba Histórico de Versões — Não coube na cota: acabamento P2/P3 do Talk X (fidelidade ao mock e funções complementares de tela), fazer após as etapas deste lote.
+- n 4329 · TL-178 Talk X: Tornar a régua visual uma trava: regressão visual obrigatória nas 17 telas — Dono decide: tornar a regressão visual um check obrigatório altera CI/branch protection.
+- n 4330 · TL-179 Talk X: Corrigir 40+ afirmações falsas em README/CHANGELOG/PARIDADE/ARQUITETURA/OPERACAO — Não coube na cota: correção de documentação do Talk X (docs/talkx/ARQUITETURA.md e PARIDADE.md).
+- n 4331 · TL-180 Talk X: E95 completo: vínculo/pendentes/sugestões de conversão (só o badge CRM 360 foi entregue) — Dono decide: ainda quer importação e vínculo de contatos do CRM 360 dentro do Talk X (escopo grande, lê banco externo)?
+- n 4339 · [retomar] fix(talk-x): Revisão: Resumo operacional, recomendações acionáveis e (TL-147) — Não coube na cota: recomendações acionáveis e previsões. Pergunta ao dono: com que base mínima o sistema deve projetar taxa de resposta e opt-out?
+
+## Equipe (5)
+
+- n 1068 · test(dashboard): painel Equipe, Satisfação, Metas, SLA, paginação de CSAT/NPS e previsão de demanda — Não coube na cota (P3). Só testes: paginação keyset de useSatisfactionBreakdown (src/hooks/business/useCSAT.ts:255) e casos carregando/erro de AgentPerformancePanel e SatisfactionMetrics.
+- n 2005 · [refazer 1] [retomar] fix(team-chat): entrada por codigo no canal de departamento e telas no contrato atual (SL-069 F76/ — Não coube na cota (P3). Falta só mostrar use_count/max_uses: incluir as colunas no select de src/hooks/team-chat/useDepartmentManagement.ts:131 e exibir em DepartmentInvitesView.tsx. Mesma necessidade de n 2010.
+- n 2010 · [retomar] fix(team-chat): entrada por codigo no canal de departamento e telas no contrato atual (SL-069 F76/F77/F79) — Não coube na cota (P3). Mesma necessidade de n 2005 (uso/limite do convite de departamento).
+- n 2385 · 🔒 ver anexo privado
+- n 3670 · 🔒 ver anexo privado
+
+## Telefonia e e-mail (25)
+
+- n 170 · fix(db): modelo de e-mail não muda de autor na edição por staff — Não coube na cota de 13 etapas (P2/P3). A tabela email_templates não existe em nenhuma migration: criar junto com os modelos, já com created_by imutável.
+- n 488 · 🔒 ver anexo privado
+- n 558 · SL-019 Telefonia: Homologação de áudio com agente real e reconciliação de chamadas presas em ringing — Exige pessoas e áudio real (9 cenários): o dono indica um atendente e um horário para homologar as chamadas?
+- n 651 · feat(db): busca de e-mail no corpo e no nome dos anexos, com escopo da conta — Não coube na cota de 13 etapas (P2/P3). A busca funciona; falta desempenho (pré-filtro por conta, cursor composto) em 20261013230000_search_email_threads.sql.
+- n 665 · feat(db): registro de chamadas à Evolution e de eventos do webhook (sem conteúdo), com retenção — Não coube na cota de 13 etapas (P2/P3). Junto com 3651 e 3637 (observabilidade da Evolution). Exige migration com retenção de 30 dias: o dono quer guardar esses registros no banco?
+- n 879 · SL-018 Telefonia: it.todo: espera (hold), transferencia e conferencia de chamada — Não coube na cota de 13 etapas (P2/P3). Espera, transferência e conferência SIP: a operação usa o telefone SIP a ponto de precisar disso agora? (a evidência de chamada real do plano ainda está pendente)
+- n 1017 · test(realtime): testes de notificações, chamada recebida, sussurros e dos casos novos de realtime — Não coube na cota de 13 etapas (P2/P3). Testes de notificações, chamada recebida e sussurros.
+- n 1079 · SL-187 E-mail: Medição de volume/memória/consultas/iframes/listeners (jsdom) — Não coube na cota de 13 etapas (P2/P3). Medição de memória/GPU do E-mail em navegador real; só há a medição jsdom.
+- n 2263 · 🔒 ver anexo privado
+- n 2479 · 🔒 ver anexo privado
+- n 2516 · 🔒 ver anexo privado
+- n 2922 · 🔒 ver anexo privado
+- n 3017 · 🔒 ver anexo privado
+- n 3029 · 🔒 ver anexo privado
+- n 3066 · 🔒 ver anexo privado
+- n 3180 · [retomar] fix(telefonia): Revisão final de CAPACIDADES/CONTRATO e snapshot final. (SL-242) — Mesma pendência do n 2516 (T93).
+- n 3273 · SL-189 Edge Functions: Consolidar webhooks (Evolution, Gmail, Sicoob) e ampliar E2E do chatbot L1 — Decisão de arquitetura: vale unificar os webhooks Evolution, Gmail e Sicoob? O E2E do chatbot L1 entra junto.
+- n 3637 · feat(diagnostico): tela de observabilidade da Evolution (chamadas, eventos do webhook, visão geral) — Não coube na cota de 13 etapas (P2/P3). Depende dos n 665 e 3651.
+- n 3651 · feat(edge): gravar as chamadas à Evolution e os eventos do webhook — Não coube na cota de 13 etapas (P2/P3). Depende das tabelas do n 665.
+- n 3668 · feat(email): gerenciar modelos de e-mail e inserir modelo na resposta — Não coube na cota de 13 etapas (P2/P3). Gerenciador de modelos de e-mail; depende dos n 170 e 3669.
+- n 3669 · feat(email): hook de modelos de e-mail (listar, criar, editar, excluir, aplicar variáveis) — Não coube na cota de 13 etapas (P2/P3). Hook de modelos de e-mail; a tabela email_templates não existe (n 170).
+- n 3671 · feat(email): selo e contador de SLA de primeira resposta na caixa de e-mail — Não coube na cota de 13 etapas (P2/P3). Selo de SLA na caixa; depende do n 3029.
+- n 3937 · J16 Journey: clique abre o e-mail e a ligação — Não coube na cota de 13 etapas (P2/P3). Journey: abrir e-mail e ligação a partir do cartão (src/components/inbox/tabs/JourneyTab.tsx, onOpen).
+- n 3944 · K03 Journey design: direção, ligação perdida, borda colorida e selo da categoria na foto — Não coube na cota de 13 etapas (P2/P3). Acabamento visual do cartão do Journey (JourneyEventCard.tsx).
+- n 4401 · 🔒 ver anexo privado
+
+## Operação e indicadores (46)
+
+- n 181 · test(tarefas): integração de KPIs e barra de ferramentas — Não coube na cota (21): testes de contraste dos KPIs e ordem de foco (P3), no kit.
+- n 306 · 🔒 ver anexo privado
+- n 308 · Y10 E2E: tarefas e quadro (criar, mover, concluir, filtros) — Não coube na cota (21): mesmo E2E Y10 do n 306.
+- n 309 · [retomar] test(e2e): Y10 tarefas e quadro no banco local (refazer 1) — Não coube na cota (21): mesmo E2E Y10 do n 306.
+- n 373 · P2 Meta de desempenho do Catálogo continua sem medição aprovada (#148) — Depende de medição Lighthouse aprovada em produção (docs/catalogo/PERF.md:407: perf 44, CLS 0,2455). Pergunta: a meta perf>=90/CLS<0,05 do Catálogo ainda é exigida? Não coube na cota.
+- n 666 · feat(db): regras de alerta de atraso de entrega (sla_delivery_rules) — Pergunta: quer alerta de atraso de entrega (limites 30/60)? Exige tabela e RPC novas em produção; depende de n 4260.
+- n 969 · 🔒 ver anexo privado
+- n 1036 · N-079 E2E: régua axe de Tarefas, Quadro e Dashboard nas regras já corrigidas — Não coube na cota (21): régua axe no modo Quadro, junto do E2E Y10.
+- n 1059 · fix(dashboard): filtros só nas abas em que valem, 'Atualizado' verdadeiro e células dos mapas de calor acessíveis — Não coube na cota (21): sequência até ontem e foco por teclado nos mapas de calor/gráficos (P3).
+- n 1062 · 🔒 ver anexo privado
+- n 1389 · fix(config): CSAT automático dispara no fechamento e a tela não promete o que não faz — Não coube na cota (21): mostrar o último envio na tela de CSAT automático (P3).
+- n 1546 · Avisar no NotificationSettingsPanel quando previewSound devolver false — Não coube na cota (21): aviso quando o navegador recusa o som de teste (P3), junto de n 1552.
+- n 1552 · Painel de som: avisar quando o navegador recusa tocar o teste de som — Não coube na cota (21): previewSound/playNotificationSound devolverem boolean e os dois painéis avisarem (P3).
+- n 1574 · N-086 Filas: títulos em ordem e nome no botão de dispensar alerta — Não coube na cota (21): ordem dos títulos em Filas sem alertas (P3).
+- n 1582 · Y17-3 A11Y comparação de filas e páginas avulsas: main/h1, coluna sem título e sem rolagem lateral no celular — Não coube na cota (21): estouro lateral em 390 px na comparação de filas (P3), junto de n 3683.
+- n 1658 · [refazer 1] Y10 E2E tarefas e quadro: remover config do diff e rerodar prova — Não coube na cota (21): mesmo E2E Y10 do n 306.
+- n 1921 · Etapa 047: testes de teclado da barra de tarefas — Não coube na cota (21): testes de teclado da barra de Tarefas (P3), no repo promo-tarefas.
+- n 1956 · [retomar] fix(tarefas): redesenho do cartao do quadro (etapas 084 a 090) — refazer 1 — Não coube na cota (21): redesenho do cartão do Quadro (etapas 084-090), P3 no kit.
+- n 1959 · feat(tarefas): Lista em tabela — células de prioridade, prazo, lembrete e estado — Não coube na cota (21): Lista de Tarefas em tabela (células), P2 no kit; uma frente com n 1961, 1962, 4394. Pergunta: a Lista em cartões deve mesmo virar tabela?
+- n 1961 · feat(tarefas): Lista em tabela — grupos recolhíveis, Concluídas, estado inicial, responsivo e aposentar a lista antiga — Não coube na cota (21): mesma frente da Lista em tabela (n 1959).
+- n 1962 · 🔒 ver anexo privado
+- n 1964 · feat(tarefas): alternador "Agrupar por: Estado | Prazo" no Quadro (opcional, D1) — Pergunta: quer o alternador opcional "Agrupar por Estado | Prazo" no Quadro (colunas por prazo somente leitura)?
+- n 1984 · test(tarefas): integração do Quadro (limite, motivo, arrastar e teclado) — Não coube na cota (21): teste da tag Atrasada no Quadro (P3), no kit.
+- n 1985 · test(tarefas): integração e acessibilidade do painel e do modal — Não coube na cota (21): teste do retorno de foco do modal (P3), no kit.
+- n 2197 · Etapa 046: testes da barra de ferramentas de tarefas — Não coube na cota (21): testes da barra de Tarefas (P3), no repo promo-tarefas.
+- n 2435 · feat(tarefas/agenda): implementar etapas 108–111 (atrasadas, cabeçalho, cartões de dia, pontos) — Não coube na cota (21): Agenda etapas 108-111, P3 no kit.
+- n 2521 · N-192 Detalhe da fila: conteúdo dentro de <main> com um título principal — Não coube na cota (21): <main>/h1 no detalhe da fila (P3).
+- n 2913 · SL-042 Catálogo: Payload list_products compact < 30 KB por página — Falta medir o payload após o corte (última medição 81,5 KB, docs/catalogo/PERF.md:485-490). Não coube na cota.
+- n 3073 · feat(filas): aviso global ao cruzar 50/75/100% da meta de fila, sem duplicar — Não coube na cota (21): alerta de meta de fila só para staff, sem repetir em aba nova e com horário silencioso (P3).
+- n 3265 · SL-037 Catálogo: Breadcrumbs Sentry catalog.* e alerta CATALOG_UPSTREAM_ERROR >5/min — Pergunta: vai contratar/ligar o Sentry (custo e dependência nova)? Hoje não há SDK; sem isso breadcrumbs e alerta do catálogo não têm onde chegar.
+- n 3589 · feat(dashboard): histórico de alertas da sala de crise com filtros e 'Resolver' — Não coube na cota: histórico da sala de crise com filtros e Resolver com nota (P2; hoje lê só as últimas linhas em useCrisisRoomAlerts.ts). Pode exigir migration.
+- n 3591 · feat(dashboard): transferências pendentes, escaladas e com SLA estourado — Pergunta: o que é transferência "aguardando aceite/escalada"? Não há fluxo de aceite no código (só transfer_conversation imediata); decidir a regra antes do painel.
+- n 3607 · feat(db): XP e resolvidas do ranking por período lidos do livro de XP — Pergunta: o ranking por XP do período interessa ao negócio? Exige livro de XP novo (tabela + migration); ver docs/agentes/funcoes-orfas-superadas.md sobre XP.
+- n 3683 · [refazer 1] Y17-3 A11Y comparação de filas e páginas avulsas: main/h1, coluna sem título e sem rolagem lateral no celula — Não coube na cota (21): rolagem horizontal da tabela e cabeçalho em 390 px (P3), junto de n 1582.
+- n 3684 · 🔒 ver anexo privado
+- n 4204 · fix(a11y): abas e tons das IAs com nome e setas; itens do Histórico operáveis por teclado; gráfico de evolução com alternativa em texto; painel de sugestões com nomes, anúncio e Esc — Não coube na cota (21): acessibilidade dos painéis de IA (abas, tons, histórico, gráfico, sugestões): P3, candidata a etapa própria.
+- n 4260 · feat(sla): aba 'Entregas & Leituras' no histórico de SLA — Pergunta: quer medir tempo enviado->entregue->lido (aba Entregas & Leituras)? Funcionalidade nova; não coube na cota.
+- n 4380 · docs(tarefas): documento de referência e documentação final do módulo de Tarefas — Não coube na cota (21): documento de referência/final do módulo de Tarefas; pertence ao repo do kit.
+- n 4382 · feat(tarefas): Agenda — cabeçalho do dia e seções ALARMES, PRAZOS e SEM HORA — Não coube na cota (21): Agenda de Tarefas (cabeçalho e seções), P3 no kit; uma frente com n 4383, 4384, 2435.
+- n 4383 · feat(tarefas): Agenda — painel Resumo do dia e tarefa selecionada — Não coube na cota (21): painel Resumo do dia/tarefa selecionada da Agenda, P2 no kit.
+- n 4384 · feat(tarefas): Agenda — responsivo, dia na URL e virada do dia — Não coube na cota (21): Agenda: dia na URL, virada do dia e responsivo, P3 no kit.
+- n 4387 · feat(tarefas): atalhos novos, região viva, movimento reduzido e carga sob demanda — Não coube na cota (21): atalho T, região viva, carga sob demanda e virtualização em Tarefas, P3 no kit.
+- n 4392 · test(tarefas): bordas de data e fuso da Agenda — Não coube na cota (21): testes de borda de data da Agenda (P3), no kit.
+- n 4393 · test(tarefas): e2e, regressão visual, responsivo, consumidores e semente — Pergunta: vale manter regressão visual e E2E completo de Tarefas na CI (custo de tempo e manutenção; mexe em workflow)?
+- n 4394 · test(tarefas): integração e acessibilidade da Lista em tabela — Não coube na cota (21): testes da Lista em tabela; dependem de n 1959/1961/1962.
+- n 4395 · test(tarefas): vocabulário, desempenho de renderização e axe geral do módulo — Não coube na cota (21): testes de vocabulário, desempenho e axe (P3), no kit; o de vocabulário entra na etapa 18.
+
+## IA e conhecimento (8)
+
+- n 396 · 🔒 ver anexo privado
+- n 2221 · SL-217 Outros: Copilotos operacionais para a Promo Brindes — Bloco de copilotos (IA-151, 153 a 160: cotações, versões de arte, financeiro, assistência interna) é funcionalidade nova. Pergunta: quais, se algum, o negócio quer? Ressalva: falta também exibir a marca 'confirmar' de estoque em src/components/inbox/tabs/AiTab.tsx:69 (o hook já calcula availability); é pequeno, não coube na cota e pode ser feito sem decisão.
+- n 2776 · 🔒 ver anexo privado
+- n 2838 · SL-087 Outros: Voz, transcrição, TTS e comandos — Falta IA-123 (transcrição revisável com histórico de correções), que exige tabela nova; docs/pendencias marca P3. IA-127 (lista fechada de vozes) consta entregue (governana-a-de-vozes-ia127.md). Pergunta: atendentes precisam corrigir transcrições? Precisam de catálogo de vozes com dono e revogação além da lista fechada?
+- n 3157 · SL-093 Outros: Observabilidade, custos e resultados de negócio — Não coube na cota e depende de decisão de produto (docs/pendencias/medir-utilidade-da-ia-ia060.md). Pergunta: o que conta como sugestão de IA 'aceita' (enviada sem edição, editada, descartada) e quem vê o painel? copilot_feedback já grava (useCopilotFeedback.ts:75,100) e nada lê; a visão por provedor/fallback (IA-057) entra junto.
+- n 3159 · SL-218 Outros: Agentes especializados e ações supervisionadas — Camada de agentes com ações supervisionadas (IA-171, 173, 174, 178, 180) é mudança de arquitetura com DDL e Edge novas (docs/ia/IA-171-a-IA-180-agentes-especializados.md). Pergunta: o dono quer a IA executando ações mediante aprovação?
+- n 3161 · SL-219 Outros: Homologação, implantação controlada e entrega — Homologação e implantação controlada (IA-191 a 200) dependem dos blocos anteriores, de ambiente de ensaio e de piloto. Pergunta: haverá piloto com usuários e quem dá o aceite?
+- n 3162 · 🔒 ver anexo privado
+
+## Plataforma e qualidade (95)
+
+- n 53 · P1 CI: db-migrate.yml aceitar um lote de várias migrations (QA5-01) — Não coube na cota e mexe em db-migrate.yml (chamar o dono): aplicar lote de várias migrations.
+- n 206 · ci(docs): teste do ESTADO.md/FEATURE_REGISTRY.md estável sob empilhamento — derrubou 8 entregas em 2 lotes — Não coube na cota: estabilidade e precisão dos testes de CI (âncora por linha, nome de edge por substring, caso schedErr, dois testes instáveis).
+- n 221 · [retomar] fix(ci/devops): ESTADO.md, FEATURE_REGISTRY.md e TESTING_CONVENTION.md (SL-122) — Não coube na cota: estabilidade e precisão dos testes de CI (âncora por linha, nome de edge por substring, caso schedErr, dois testes instáveis).
+- n 226 · P3 Régua visual tem dados para1das17telas (#479) — Não coube na cota: fixtures da régua visual do Talk X (tela 15 e monitor sem dados).
+- n 234 · SL-022 Acessibilidade: WCAG 2.1 AA, leitor de tela, teclado 100% — Não coube na cota: varredura axe WCAG 2.1 AA no E2E e teto de tempo do a11y-contraste.
+- n 237 · test(e2e): E98 a11y-contraste estoura o teto de 30s do Playwright sob carga — Não coube na cota: varredura axe WCAG 2.1 AA no E2E e teto de tempo do a11y-contraste.
+- n 274 · [retomar] fix(acessibilidade): Contraste >=4,5:1 do player/slider nos 3 temas (slider  (SL-020) — Não coube na cota: contraste do arco do dial de volume (VolumeDial.tsx:285) nos temas escuro e alto contraste.
+- n 328 · Corrigir TIPOS/LINT em AccessibleListTeclado.test.tsx (cherry-pick 04495111e) — Não coube na cota: testes de contrato dos primitivos e padrão de teste de teclado (user-event é dependência nova; avisar na PR).
+- n 330 · test(infra): corrigir tipos/lint do padrão de teclado (user-event) no Zapp V2 — Não coube na cota: testes de contrato dos primitivos e padrão de teste de teclado (user-event é dependência nova; avisar na PR).
+- n 331 · test(infra): decidir/instalar o padrão de teste de teclado (user-event) no Zapp Web V2 — Não coube na cota: testes de contrato dos primitivos e padrão de teste de teclado (user-event é dependência nova; avisar na PR).
+- n 332 · SL-105 Performance: Targets FCP<1,5s, TTI<3s, Lighthouse>90 — Pergunta ao dono: Lighthouse >= 90 deve bloquear merge (workflow novo e custo de CI)?
+- n 333 · SL-105 — Performance: FCP<1,5s, TTI<3s, Lighthouse>90 (refazer 1) — Pergunta ao dono: Lighthouse >= 90 deve bloquear merge (workflow novo e custo de CI)?
+- n 336 · [retomar] fix(performance): Targets FCP<1,5s, TTI<3s, Lighthouse>90 (SL-105) — Pergunta ao dono: Lighthouse >= 90 deve bloquear merge (workflow novo e custo de CI)?
+- n 355 · N-019 CI: guarda que barra botão só de ícone, seletor e aba sem nome acessível — Não coube na cota: ligar scripts/ci/a11y-button-name-ratchet.mjs ao CI e nomear o Switch de AutomationCard.tsx:86 (mexe em workflow: chamar o dono).
+- n 400 · SL-091 Outros: Reduzir dívida de lint (955 problemas em 29/09) em 6 fatias — Não coube na cota: dívida de lint e gates de arquitetura/camada de serviços.
+- n 401 · SL-092 Outros: Reduzir baseline de lint (1115 na época) — Não coube na cota: dívida de lint e gates de arquitetura/camada de serviços.
+- n 402 · SL-102 Performance: Uptime externo + SLO mínimo + x-request-id ponta a ponta — Pergunta ao dono: contrata um monitor externo de uptime (1 min)? O x-request-id no evolution-webhook pode ir junto.
+- n 430 · [refazer 2, última] N-019 CI guarda botão-ícone acessível (reaplicar sobre base atual) — Não coube na cota: ligar scripts/ci/a11y-button-name-ratchet.mjs ao CI e nomear o Switch de AutomationCard.tsx:86 (mexe em workflow: chamar o dono).
+- n 443 · [reroute] R2-INF-016 provar marcador sintético no log dos handlers 500 — Não coube na cota: estabilidade e precisão dos testes de CI (âncora por linha, nome de edge por substring, caso schedErr, dois testes instáveis).
+- n 456 · chore(db): purga agendada de query_telemetry e performance_snapshots (>7 dias) — Pergunta ao dono: pode apagar automaticamente registros com mais de 7 dias de query_telemetry e performance_snapshots?
+- n 584 · 🔒 ver anexo privado
+- n 668 · feat(db): snapshot diário de contagem de linhas para detectar perda de dados — Pergunta ao dono: quer snapshot diário de contagem de linhas com alerta de queda (tabela, job e retenção de 90 dias)?
+- n 696 · perf(grupos): sincronizar grupos em um lote só e mostrar a ordem dos fixados — Não coube na cota: grupos com upsert em lote, categoria por igualdade com erro tratado e ordem dos fixados.
+- n 796 · feat(playbooks): hook de playbooks ativos para o atendente e ativar/desativar no gerenciador — Não coube na cota (primeiro da fila): playbooks para o atendente, ativar/desativar e erro quando o update afeta 0 linhas (PlaybooksManager.tsx:168-176).
+- n 824 · 🔒 ver anexo privado
+- n 855 · N-184 Automações: nome no interruptor do cartão e nos seletores do editor — Não coube na cota: ligar scripts/ci/a11y-button-name-ratchet.mjs ao CI e nomear o Switch de AutomationCard.tsx:86 (mexe em workflow: chamar o dono).
+- n 861 · chore(tags): automações deixam de oferecer gatilho e ação de tag — Pergunta ao dono: confirma remover também as tags de contato (contacts.tags), inclusive o gatilho e a ação de tag nas automações? O plano de 27/09 removeu só o módulo relacional e manteve contacts.tags, e 20261205170000 criou depois o gatilho tag_added. É perda de funcionalidade e de dado.
+- n 987 · SL-176 Design System/UI: Absorver 13px/15px em text-sm/text-base e substituir text-[7px] (3) e text-[8px] (11) por 10p — Não coube na cota: absorver text-[13px]/[15px] e registrar a regra de tipografia (CLAUDE.md só com aval do dono).
+- n 1196 · P2 Fallback de vídeo em iOS e matriz física continuam sem prova (#185) — Exige aparelho físico (teclado virtual aberto; iOS real): o dono precisa indicar quem testa.
+- n 1240 · SL-020 Acessibilidade: Contraste >=4,5:1 do player/slider nos 3 temas (slider trilha 1,30-2,88) — Não coube na cota: contraste do arco do dial de volume (VolumeDial.tsx:285) nos temas escuro e alto contraste.
+- n 1247 · SL-114 Acessibilidade: Zoom 200% nas 5 telas, alvo de toque dos rotulos 9-10px, axe nas 5 telas e decisao de piso 11px — Não coube na cota: alvo de toque dos rótulos pequenos, zoom 200%, ordem de títulos. Pergunta ao dono: o piso de fonte será 11px?
+- n 1254 · SL-216 Outros: Experiência de uso e acessibilidade — Pergunta ao dono: quer o painel de evidências e preferências de formato da IA, e quem revisa os 200 casos de avaliação e decide a liberação?
+- n 1290 · [refazer curto] SL-114 corrigir relato do alvo de toque 9-10px — Não coube na cota: alvo de toque dos rótulos pequenos, zoom 200%, ordem de títulos. Pergunta ao dono: o piso de fonte será 11px?
+- n 1305 · [retomar] fix(acessibilidade): Contraste >=4,5:1 do player/slider nos 3 temas (SL-020) — Não coube na cota: contraste do arco do dial de volume (VolumeDial.tsx:285) nos temas escuro e alto contraste.
+- n 1325 · chore(tags): remove dos hooks, serviços e tipos o que ficou sem uso de tags — Não coube na cota: remover código morto (fetchInboxFilterTags em inbox.service.ts; src/hooks/ui/usePrefetchOnHover.ts).
+- n 1443 · fix(ui): 'Copiado!' só depois de copiar, em todos os pontos do app — Não coube na cota: avisos quando o navegador recusa o som e "Copiado!" só após copiar (Contact360Helpers.tsx:294,301).
+- n 1477 · chore(perf): remover o prefetch por hover que não tem efeito (chaves inexistentes e sem queryFn) — Não coube na cota: remover código morto (fetchInboxFilterTags em inbox.service.ts; src/hooks/ui/usePrefetchOnHover.ts).
+- n 1547 · Avisar no SoundCustomizationPanel quando previewSound devolver false — Não coube na cota: avisos quando o navegador recusa o som e "Copiado!" só após copiar (Contact360Helpers.tsx:294,301).
+- n 1548 · Avisar no cartao de tipo de notificacao quando playNotificationSound devolver false — Não coube na cota: avisos quando o navegador recusa o som e "Copiado!" só após copiar (Contact360Helpers.tsx:294,301).
+- n 1613 · CI-02 testes: estabilizar os 5 testes que mais derrubam lotes sob carga — Não coube na cota: estabilizar useMediaLibrary.mutacoes e Index.keyboard-dashboard-view.
+- n 1922 · Etapa 099: responsivo do Quadro (1 coluna <768px, 5 colunas >=1280px) — Não coube na cota: toque de 40/44 px, título como botão, contraste e foco em Tarefas. A mudança é no repositório adm01-debug/promo-tarefas e depois vendor-sync (cópia vendor não pode ser editada aqui).
+- n 1923 · Etapa 100: faixa compacta de KPIs e estilo das abas (D3) — Não coube na cota: toque de 40/44 px, título como botão, contraste e foco em Tarefas. A mudança é no repositório adm01-debug/promo-tarefas e depois vendor-sync (cópia vendor não pode ser editada aqui).
+- n 1949 · 🔒 ver anexo privado
+- n 1957 · [retomar] fix(tasks): titulo como botao dedicado, role article preservado e toque 44px (N-180) — Não coube na cota: toque de 40/44 px, título como botão, contraste e foco em Tarefas. A mudança é no repositório adm01-debug/promo-tarefas e depois vendor-sync (cópia vendor não pode ser editada aqui).
+- n 2043 · [refazer 1] fix(ui): Button em carregamento com aria-busy; Badge, Tabs e Card sem estourar texto longo; Label sem leadin — Não coube na cota: acabamento dos primitivos (foco do Button em carregamento, reticências do Badge, descrição oculta do DialogContent).
+- n 2044 · [refazer 1] fix(ui): robustez dos primitivos (descrição do diálogo, skip link, temporizadores, table scope, sparkline, a — Não coube na cota: acabamento dos primitivos (foco do Button em carregamento, reticências do Badge, descrição oculta do DialogContent).
+- n 2045 · [refazer 1] refactor(toast): um só sistema de toast — useToast/toast legado passam a falar com o Sonner e o Toaster do R — Não coube na cota: unificar o sistema de toast no Sonner.
+- n 2046 · [refazer 1] test(ui): testes de contrato dos primitivos de overlay, SectionErrorBoundary, OfflineIndicator, ErrorBoundar — Não coube na cota: testes de contrato dos primitivos e padrão de teste de teclado (user-event é dependência nova; avisar na PR).
+- n 2057 · fix(ui): robustez dos primitivos (descrição do diálogo, skip link, temporizadores, table scope, sparkline, avatar) — Não coube na cota: acabamento dos primitivos (foco do Button em carregamento, reticências do Badge, descrição oculta do DialogContent).
+- n 2060 · test(ui): testes de contrato dos primitivos de overlay, SectionErrorBoundary, OfflineIndicator, ErrorBoundaryRetry e variantes de movimento — Não coube na cota: testes de contrato dos primitivos e padrão de teste de teclado (user-event é dependência nova; avisar na PR).
+- n 2201 · SL-069 components: convite por código e telas de departamento no contrato atual — Não coube na cota: mostrar uso/limite dos convites de departamento.
+- n 2220 · 🔒 ver anexo privado
+- n 2252 · fix(grupos): categoria do grupo sem 'LIKE' e com erro tratado — Não coube na cota: grupos com upsert em lote, categoria por igualdade com erro tratado e ordem dos fixados.
+- n 2313 · SL-225 Outros: Expandir camada de servicos (hooks chamando Supabase direto) — Não coube na cota: dívida de lint e gates de arquitetura/camada de serviços.
+- n 2412 · feat(hooks): useSupabaseConnectivity (sonda de disponibilidade do backend) — Não coube na cota: travamentos do useSupabaseConnectivity em offline/StrictMode.
+- n 2454 · SL-183 Design System/UI: Prompt de continuação do design system Promo Gifts (AppHeader, Breadcrumb, Sidebar, StarBackg — Pergunta ao dono: quer mesmo AppHeader/StarBackground do design system, rpc_app_bootstrap com src/domain e religar o Service Worker? São mudanças de arquitetura.
+- n 2456 · refactor(toast): um só sistema de toast — useToast/toast legado passam a falar com o Sonner e o Toaster do Radix e o AccessibleToastProvider saem — Não coube na cota: unificar o sistema de toast no Sonner.
+- n 2511 · J01 Journey: modelo de eventos, categorias e cores — Não coube na cota: contraste das categorias, E2E e documentação da Journey (depois da etapa 31).
+- n 2612 · Corrigir quebra do ESPELHO DO CI (N217) causada pela entrega t_60147085 — Não coube na cota: disjuntor e limite de taxa compartilhados entre instâncias (DDL; hoje é em memória). Há incidente que justifique?
+- n 2988 · Tornar rollback executável e reversível preservando dnd_hours alheio — Pergunta ao dono: vale corrigir o roteiro de rollback de uma migration já aplicada (20261011003005) que pode apagar dnd_hours de outro dono? Migration aplicada não se edita.
+- n 3013 · [refazer] N-102 rollback: provar cadeia real base→fix→down ou corrigir onde impede sobrescrita — Pergunta ao dono: vale corrigir o roteiro de rollback de uma migration já aplicada (20261011003005) que pode apagar dnd_hours de outro dono? Migration aplicada não se edita.
+- n 3018 · 🔒 ver anexo privado
+- n 3042 · feat(db): estatística de entrega por hora e por participante de grupo, só com dado real — Não coube na cota: exige antes capturar sender_participant_jid no webhook.
+- n 3154 · SL-021 Acessibilidade: Print do teclado virtual aberto (4o print obrigatorio) — Exige aparelho físico (teclado virtual aberto; iOS real): o dono precisa indicar quem testa.
+- n 3156 · SL-088 Outros: Testes integrados, avaliações e critérios de qualidade — Pergunta ao dono: quer o painel de evidências e preferências de formato da IA, e quem revisa os 200 casos de avaliação e decide a liberação?
+- n 3674 · fix(falhas): seleção em lote presa à visão atual, resultado por item e estado de pendência por linha — Pergunta ao dono: quer a tela de mensagens com falha com reenvio em lote? Ela não existe hoje.
+- n 3867 · fix(onboarding): estado compartilhado por react-query e 'Refazer tour' que de fato reinicia; checklist sem flash — Não coube na cota: checklist de onboarding pisca antes de carregar e estado duplicado.
+- n 3892 · Corrigir fetchSuppressionPage: filtro removed_at e busca server-side — Não coube na cota: ajuste de rótulo em secd-caller-check.test.sh e asserção de desempate da lista de supressão.
+- n 3905 · Etapa 030: contraste AA dos KPIs nos dois temas — Não coube na cota: toque de 40/44 px, título como botão, contraste e foco em Tarefas. A mudança é no repositório adm01-debug/promo-tarefas e depois vendor-sync (cópia vendor não pode ser editada aqui).
+- n 3909 · Etapa 173: acessibilidade do modal de criação — Não coube na cota: toque de 40/44 px, título como botão, contraste e foco em Tarefas. A mudança é no repositório adm01-debug/promo-tarefas e depois vendor-sync (cópia vendor não pode ser editada aqui).
+- n 3940 · J19 Journey: teste de ponta a ponta — Não coube na cota: contraste das categorias, E2E e documentação da Journey (depois da etapa 31).
+- n 3941 · J20 Journey: documentação — Não coube na cota: contraste das categorias, E2E e documentação da Journey (depois da etapa 31).
+- n 3949 · K10 Journey design: testes de ponta a ponta da fase K — Não coube na cota: contraste das categorias, E2E e documentação da Journey (depois da etapa 31).
+- n 3950 · K11 Journey design: documentação da fase K — Não coube na cota: contraste das categorias, E2E e documentação da Journey (depois da etapa 31).
+- n 4034 · SL-003 CI/DevOps: Monitor de uptime externo em /version.json com alerta — Pergunta ao dono: contrata um monitor externo de uptime (1 min)? O x-request-id no evolution-webhook pode ir junto.
+- n 4047 · SL-098 Performance: Pular jobs pesados em PR draft — Mexe em workflow, dependência ou build e é ganho pequeno de CI; dono decide se quer (draft sem E2E, concurrency por SHA, bump automático, size/ownership gate, SHA local, ESLint Tailwind).
+- n 4055 · SL-117 CI/DevOps: Dependabot docker/toolchain bump semanal — Mexe em workflow, dependência ou build e é ganho pequeno de CI; dono decide se quer (draft sem E2E, concurrency por SHA, bump automático, size/ownership gate, SHA local, ESLint Tailwind).
+- n 4056 · SL-118 CI/DevOps: concurrency por SHA na main se cancelamento >20% — Mexe em workflow, dependência ou build e é ganho pequeno de CI; dono decide se quer (draft sem E2E, concurrency por SHA, bump automático, size/ownership gate, SHA local, ESLint Tailwind).
+- n 4058 · SL-121 CI/DevOps: Branch Protection Sentinel, PR Size Gate e Notify CI Failure — Mexe em workflow, dependência ou build e é ganho pequeno de CI; dono decide se quer (draft sem E2E, concurrency por SHA, bump automático, size/ownership gate, SHA local, ESLint Tailwind).
+- n 4062 · SL-133 CI/DevOps: Build local sem SHA de commit (local-...) — Mexe em workflow, dependência ou build e é ganho pequeno de CI; dono decide se quer (draft sem E2E, concurrency por SHA, bump automático, size/ownership gate, SHA local, ESLint Tailwind).
+- n 4066 · SL-137 CI/DevOps: Prettier com plugin Tailwind e ESLint Tailwind — Mexe em workflow, dependência ou build e é ganho pequeno de CI; dono decide se quer (draft sem E2E, concurrency por SHA, bump automático, size/ownership gate, SHA local, ESLint Tailwind).
+- n 4070 · SL-146 CI/DevOps: CODEOWNERS por área e ownership-gate — Mexe em workflow, dependência ou build e é ganho pequeno de CI; dono decide se quer (draft sem E2E, concurrency por SHA, bump automático, size/ownership gate, SHA local, ESLint Tailwind).
+- n 4088 · SL-220 Outros: rpc_app_bootstrap/feature flags e feature-first com src/domain — Pergunta ao dono: quer mesmo AppHeader/StarBackground do design system, rpc_app_bootstrap com src/domain e religar o Service Worker? São mudanças de arquitetura.
+- n 4089 · 🔒 ver anexo privado
+- n 4090 · SL-226 Performance: Religar Service Worker com banner de atualização — Pergunta ao dono: quer mesmo AppHeader/StarBackground do design system, rpc_app_bootstrap com src/domain e religar o Service Worker? São mudanças de arquitetura.
+- n 4093 · SL-232 Performance: Budget de performance, ratchets de TS/@ts-nocheck e fronteiras de domínio — Não coube na cota: dívida de lint e gates de arquitetura/camada de serviços.
+- n 4116 · Testes do defeito + zapp-verify . --rapido — Pergunta ao dono: confirma remover também as tags de contato (contacts.tags), inclusive o gatilho e a ação de tag nas automações? O plano de 27/09 removeu só o módulo relacional e manteve contacts.tags, e 20261205170000 criou depois o gatilho tag_added. É perda de funcionalidade e de dado.
+- n 4145 · Y17-4 A11Y títulos e breadcrumb: ordem de h1-h3 e <li> dentro de <li> no PageHeader — Não coube na cota: alvo de toque dos rótulos pequenos, zoom 200%, ordem de títulos. Pergunta ao dono: o piso de fonte será 11px?
+- n 4191 · [refazer 1] SL-114 Acessibilidade: Zoom 200% nas 5 telas, alvo de toque dos rotulos 9-10px, axe nas 5 telas e decisao de — Não coube na cota: alvo de toque dos rótulos pequenos, zoom 200%, ordem de títulos. Pergunta ao dono: o piso de fonte será 11px?
+- n 4207 · test(e2e): agendar, falhar, ver histórico e tentar de novo — Não coube na cota: E2E de agendar, falhar e tentar de novo.
+- n 4237 · docs(release): roteiro de promoção da paridade V3 (migrations, flags, verificação e reversão) — Pergunta ao dono: a promoção da paridade V3 para o V2 ainda vai acontecer? Se sim, escrever o roteiro.
+- n 4272 · docs(tags): registra a decisão de remover tags e atualiza a documentação — Pergunta ao dono: confirma remover também as tags de contato (contacts.tags), inclusive o gatilho e a ação de tag nas automações? O plano de 27/09 removeu só o módulo relacional e manteve contacts.tags, e 20261205170000 criou depois o gatilho tag_added. É perda de funcionalidade e de dado.
+- n 4275 · test(tags): teste-trava que falha se a função de tags reaparecer — Pergunta ao dono: confirma remover também as tags de contato (contacts.tags), inclusive o gatilho e a ação de tag nas automações? O plano de 27/09 removeu só o módulo relacional e manteve contacts.tags, e 20261205170000 criou depois o gatilho tag_added. É perda de funcionalidade e de dado.
+- n 4410 · 🔒 ver anexo privado
+- n 4412 · fix(ui): Button em carregamento com aria-busy; Badge, Tabs e Card sem estourar texto longo; Label sem leading-none — Não coube na cota: acabamento dos primitivos (foco do Button em carregamento, reticências do Badge, descrição oculta do DialogContent).
