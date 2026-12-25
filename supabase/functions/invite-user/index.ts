@@ -10,9 +10,14 @@ import { handleCors, errorResponse, internalErrorResponse, jsonResponse, require
  *   - Quem chama precisa ser admin OU supervisor (lido de user_roles com o
  *     cliente de escopo do usuário, nunca com a service role).
  *   - Supervisor só convida papel 'agent'; qualquer outro papel exige admin.
- *   - O papel do convidado é garantido pelo caminho de serviço (update/insert
- *     em user_roles com service_role): handle_new_user_role só cria 'agent'
- *     para dominio confiavel, entao o convite NAO depende dele.
+ *   - Dominio confiavel (mesma regra de handle_new_user_role): app_settings.key =
+ *     'trusted_domains' -> current_setting('app.settings.trusted_domains') ->
+ *     'promobrindes.com.br'; comparacao em lowercase. Fora do dominio, SO admin
+ *     pode convidar, e o convite fica registrado na auditoria.
+ *   - O papel do convidado e atribuido pela RPC admin_set_role com o JWT do
+ *     chamador (nunca service_role escrevendo direto): a troca de papel passa pela
+ *     unica porta com autoria garantida em audit_logs.
+ *   - A conta nasce SEM papel (o metadata do convite nao carrega `role`).
  *   - Se a atribuicao de papel falhar, a conta recem-convidada é desfeita.
  *   - O e-mail vai pelo proprio GoTrue (inviteUserByEmail); a resposta NAO
  *     carrega link de convite.
@@ -22,6 +27,10 @@ export interface InviteUserCallerClient {
   auth: {
     getUser: () => PromiseLike<{ data: { user: { id: string } | null }; error: unknown }>;
   };
+  /** `admin_set_role(_user_id, _role)` - a unica porta de troca de papel com autoria. */
+  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  rpc: (fn: string, args: Record<string, unknown>) => PromiseLike<any>;
   // deno-lint-ignore no-explicit-any
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   from: (table: string) => any;
@@ -60,6 +69,48 @@ const bodySchema = z.object({
   email: z.string().email("Email inválido").max(255),
   role: z.enum(INVITABLE_ROLES).optional().default("agent"),
 }).strict();
+
+/** Dominio padrao quando nem app_settings nem o parametro de banco definem a lista. */
+export const DEFAULT_TRUSTED_DOMAINS = "promobrindes.com.br";
+
+/**
+ * Lista de dominios confiaveis na MESMA precedencia de `handle_new_user_role()`:
+ * app_settings.key='trusted_domains', depois current_setting('app.settings.trusted_domains'),
+ * depois o padrao.
+ */
+export async function loadTrustedDomains(caller: InviteUserCallerClient): Promise<string[]> {
+  let fromSettings: string | null = null;
+  const { data, error } = await caller
+    .from("app_settings")
+    .select("value")
+    .eq("key", "trusted_domains")
+    .maybeSingle();
+  if (!error && data && typeof (data as { value?: unknown }).value === "string") {
+    fromSettings = (data as { value: string }).value;
+  }
+  let fromDbSetting: string | null = null;
+  try {
+    const r = await caller.rpc("trusted_domains_setting", {});
+    if (!r?.error && typeof r?.data === "string") fromDbSetting = r.data;
+  } catch {
+    fromDbSetting = null;
+  }
+  const escolhido = (fromSettings && fromSettings.trim() !== "" ? fromSettings : null)
+    ?? (fromDbSetting && fromDbSetting.trim() !== "" ? fromDbSetting : null)
+    ?? DEFAULT_TRUSTED_DOMAINS;
+  return escolhido.split(",").map((d) => d.trim().toLowerCase()).filter((d) => d !== "");
+}
+
+/** Dominio do e-mail em lowercase, como a comparacao do banco. */
+export function emailDomain(email: string): string {
+  const at = email.lastIndexOf("@");
+  return at < 0 ? "" : email.slice(at + 1).trim().toLowerCase();
+}
+
+export function isTrustedDomain(email: string, domains: string[]): boolean {
+  const d = emailDomain(email);
+  return d !== "" && domains.includes(d);
+}
 
 export async function handleInviteUserRequest(req: Request, deps: InviteUserDeps = {}): Promise<Response> {
   const cors = handleCors(req);
@@ -120,7 +171,20 @@ export async function handleInviteUserRequest(req: Request, deps: InviteUserDeps
     // Supervisor so convida 'agent'; qualquer outro papel exige admin.
     if (!isAdmin && role !== "agent") {
       log.warn("Supervisor tentou convidar papel privilegiado", { callerId: caller.id, role });
-      return errorResponse("Supervisor só pode convidar usuários com o papel agent", 403, req);
+      return errorResponse("Supervisor s? pode convidar usu?rios com o papel agent", 403, req);
+    }
+
+    // Mesma regra de handle_new_user_role: dominio fora do confiavel nao ganha
+    // conta automatica por supervisor - exige admin, que responde pela excecao.
+    const dominiosConfiaveis = await loadTrustedDomains(callerClient);
+    const dominioConfiavel = isTrustedDomain(email, dominiosConfiaveis);
+    if (!isAdmin && !dominioConfiavel) {
+      log.warn("Supervisor tentou convidar dominio externo", { callerId: caller.id, domain: emailDomain(email) });
+      return errorResponse(
+        "Convites para e-mails fora do dom?nio da empresa exigem um administrador",
+        403,
+        req,
+      );
     }
 
     const adminClient: InviteUserAdminClient = deps.admin ?? createClient(
@@ -130,7 +194,9 @@ export async function handleInviteUserRequest(req: Request, deps: InviteUserDeps
 
     const { data: inviteData, error: inviteError } = await adminClient.auth.admin.inviteUserByEmail(
       email,
-      { data: { role } },
+      // Metadata NAO carrega `role`: papel no metadata do convite era um caminho
+      // de escalonamento que contornava handle_new_user_role e admin_set_role.
+      { data: { invited_by: caller.id } },
     );
     if (inviteError) {
       log.error("Falha ao convidar", { error: inviteError.message });
@@ -143,22 +209,16 @@ export async function handleInviteUserRequest(req: Request, deps: InviteUserDeps
       return internalErrorResponse(new Error("invite_failed"), req);
     }
 
-    // Papel garantido pelo caminho de serviço: atualiza a linha existente
-    // (auto-provisionada por handle_new_user_role) ou insere quando ela nao
-    // existe (dominio diferente do da empresa). Falha aqui desfaz a conta.
+    // Papel pela RPC admin_set_role, com o JWT do CHAMADOR: a escrita fica
+    // atribuida a quem convidou (audit_logs.role_changed com changed_by) e passa
+    // pela mesma porta (is_admin e piso do ultimo admin) usada pela tela de papeis.
+    // Falha aqui desfaz a conta recem-convidada.
     try {
-      const { data: updated, error: updateError } = await adminClient
-        .from("user_roles")
-        .update({ role })
-        .eq("user_id", invitedId)
-        .select("id");
-      if (updateError) throw updateError;
-      if (!updated || updated.length === 0) {
-        const { error: insertError } = await adminClient
-          .from("user_roles")
-          .insert({ user_id: invitedId, role });
-        if (insertError) throw insertError;
-      }
+      const { error: assignErrorRpc } = await callerClient.rpc("admin_set_role", {
+        _user_id: invitedId,
+        _role: role,
+      });
+      if (assignErrorRpc) throw assignErrorRpc;
     } catch (assignError) {
       const motivo = assignError && typeof assignError === "object" && "message" in assignError
         ? String((assignError as { message: unknown }).message)
@@ -175,7 +235,7 @@ export async function handleInviteUserRequest(req: Request, deps: InviteUserDeps
       action: "user_invited",
       entity_type: "user_invitation",
       entity_id: invitedId,
-      details: { invited_by: caller.id, email, role },
+      details: { invited_by: caller.id, email, role, domain: emailDomain(email), trusted_domain: dominioConfiavel },
     });
     if (auditError) {
       log.error("Falha ao registrar auditoria do convite", { error: auditError.message });
