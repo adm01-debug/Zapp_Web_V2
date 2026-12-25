@@ -37,9 +37,16 @@ function msg(over: Partial<Message> = {}): Message {
   } as Message;
 }
 
+const MEU_PERFIL = 'b0000000-0000-0000-0000-000000000001';
+
+/** Falha do PRÓPRIO atendente: desde a E028 o banner só conta estas. */
+function falha(over: Partial<Message> = {}): Message {
+  return msg({ status: 'failed', agent_id: MEU_PERFIL, ...over } as Partial<Message>);
+}
+
 describe('SendErrorBanner', () => {
   it('sem falha não renderiza nada', () => {
-    const { container } = render(<SendErrorBanner messages={[msg({ status: 'sent' })]} onSendMessage={vi.fn()} />);
+    const { container } = render(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[msg({ status: 'sent' })]} onSendMessage={vi.fn()} />);
     expect(container).toBeEmptyDOMElement();
   });
 
@@ -48,8 +55,8 @@ describe('SendErrorBanner', () => {
     render(
       <SendErrorBanner
         messages={[
-          msg({ id: 'f1', status: 'failed', content: 'primeira', created_at: '2026-10-11T10:00:01.000Z' }),
-          msg({ id: 'f2', status: 'failed', content: 'segunda', created_at: '2026-10-11T10:00:02.000Z' }),
+          falha({ id: 'f1', , content: 'primeira', created_at: '2026-10-11T10:00:01.000Z' }),
+          falha({ id: 'f2', , content: 'segunda', created_at: '2026-10-11T10:00:02.000Z' }),
         ]}
         onSendMessage={onSendMessage}
       />,
@@ -66,7 +73,7 @@ describe('SendErrorBanner', () => {
   it('o botão de reenvio vira spinner e depois check de enviado', async () => {
     let resolver: () => void = () => {};
     const onSendMessage = vi.fn(() => new Promise<void>((r) => { resolver = r; }));
-    render(<SendErrorBanner messages={[msg({ status: 'failed', content: 'oi' })]} onSendMessage={onSendMessage} />);
+    render(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[falha({ content: 'oi' })]} onSendMessage={onSendMessage} />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Enviar de novo' }));
     expect(screen.getByRole('button', { name: /Enviando/ })).toBeDisabled();
@@ -77,15 +84,15 @@ describe('SendErrorBanner', () => {
 
   it('PD-79: falha DEFINITIVA com POST carimbado (recusa 4xx) ainda oferece reenvio', () => {
     const onSendMessage = vi.fn();
-    const carimbada = { ...msg({ status: 'failed', content: 'oi de novo' }), delivery_post_started_at: '2026-10-11T10:00:01.000Z' } as Message;
-    render(<SendErrorBanner messages={[carimbada]} onSendMessage={onSendMessage} />);
+    const carimbada = { ...falha({ content: 'oi de novo' }), delivery_post_started_at: '2026-10-11T10:00:01.000Z' } as Message;
+    render(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[carimbada]} onSendMessage={onSendMessage} />);
     fireEvent.click(screen.getByRole('button', { name: 'Enviar de novo' }));
     expect(onSendMessage).toHaveBeenCalledWith('oi de novo');
   });
 
   it('PD-79: mensagem ambígua (sending carimbada) não aparece no banner', () => {
     const ambigua = { ...msg({ status: 'sending', content: 'x' }), delivery_post_started_at: '2026-10-11T10:00:01.000Z' } as Message;
-    const { container } = render(<SendErrorBanner messages={[ambigua]} onSendMessage={vi.fn()} />);
+    const { container } = render(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[ambigua]} onSendMessage={vi.fn()} />);
     expect(container).toBeEmptyDOMElement();
   });
 
@@ -93,8 +100,8 @@ describe('SendErrorBanner', () => {
     render(
       <SendErrorBanner
         messages={[
-          msg({ id: 'a1', status: 'failed', type: 'audio', content: '', created_at: '2026-10-11T10:00:01.000Z' }),
-          msg({ id: 'i1', status: 'failed', type: 'interactive', content: 'botao', created_at: '2026-10-11T10:00:02.000Z' }),
+          falha({ id: 'a1', , type: 'audio', content: '', created_at: '2026-10-11T10:00:01.000Z' }),
+          falha({ id: 'i1', , type: 'interactive', content: 'botao', created_at: '2026-10-11T10:00:02.000Z' }),
         ]}
         onSendMessage={vi.fn()}
       />,
@@ -110,8 +117,8 @@ describe('SendErrorBanner', () => {
     render(
       <SendErrorBanner
         messages={[
-          msg({ id: 'f1', status: 'failed', content: 'texto', created_at: '2026-10-11T10:00:01.000Z' }),
-          msg({ id: 'f2', status: 'failed', type: 'image', created_at: '2026-10-11T10:00:02.000Z' }),
+          falha({ id: 'f1', , content: 'texto', created_at: '2026-10-11T10:00:01.000Z' }),
+          falha({ id: 'f2', , type: 'image', created_at: '2026-10-11T10:00:02.000Z' }),
         ]}
         onSendMessage={vi.fn()}
       />,
@@ -122,7 +129,7 @@ describe('SendErrorBanner', () => {
   });
 
   it('"Dispensar" esconde o banner e "Desfazer" o traz de volta', async () => {
-    render(<SendErrorBanner messages={[msg({ status: 'failed', content: 'oi' })]} onSendMessage={vi.fn()} />);
+    render(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[falha({ content: 'oi' })]} onSendMessage={vi.fn()} />);
     expect(screen.getByRole('alert')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Dispensar' }));
@@ -133,7 +140,7 @@ describe('SendErrorBanner', () => {
   });
 
   it('Esc com o foco dentro do banner dispensa', async () => {
-    render(<SendErrorBanner messages={[msg({ status: 'failed', content: 'oi' })]} onSendMessage={vi.fn()} />);
+    render(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[falha({ content: 'oi' })]} onSendMessage={vi.fn()} />);
     const banner = screen.getByRole('alert');
 
     fireEvent.keyDown(banner, { key: 'Escape' });
@@ -141,7 +148,7 @@ describe('SendErrorBanner', () => {
   });
 
   it('Esc fora do banner não dispensa', () => {
-    render(<SendErrorBanner messages={[msg({ status: 'failed', content: 'oi' })]} onSendMessage={vi.fn()} />);
+    render(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[falha({ content: 'oi' })]} onSendMessage={vi.fn()} />);
     expect(screen.getByRole('alert')).toBeInTheDocument();
 
     fireEvent.keyDown(document.body, { key: 'Escape' });
@@ -149,7 +156,7 @@ describe('SendErrorBanner', () => {
   });
 
   it('saída é animada: após Dispensar o banner permanece durante o exit e depois sai', async () => {
-    render(<SendErrorBanner messages={[msg({ status: 'failed', content: 'oi' })]} onSendMessage={vi.fn()} />);
+    render(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[falha({ content: 'oi' })]} onSendMessage={vi.fn()} />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Dispensar' }));
     expect(screen.getByRole('alert')).toBeInTheDocument();
@@ -157,11 +164,11 @@ describe('SendErrorBanner', () => {
   });
 
   it('falhas zerando: o alerta fica durante o exit e só então sai (AnimatePresence sempre montado)', async () => {
-    const comFalha = msg({ status: 'failed', content: 'oi' });
-    const { rerender } = render(<SendErrorBanner messages={[comFalha]} onSendMessage={vi.fn()} />);
+    const comFalha = falha({ content: 'oi' });
+    const { rerender } = render(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[comFalha]} onSendMessage={vi.fn()} />);
     expect(screen.getByRole('alert')).toBeInTheDocument();
 
-    rerender(<SendErrorBanner messages={[]} onSendMessage={vi.fn()} />);
+    rerender(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[]} onSendMessage={vi.fn()} />);
     // Sem o `return null`, o alerta continua no DOM enquanto o `exit` roda...
     expect(screen.getByRole('alert')).toBeInTheDocument();
     // ...e sai depois.
@@ -170,11 +177,11 @@ describe('SendErrorBanner', () => {
 
   it('com reduzir movimento a saída é só por opacidade (sem translate)', async () => {
     controle.reduzido = true;
-    const comFalha = msg({ status: 'failed', content: 'oi' });
-    const { rerender } = render(<SendErrorBanner messages={[comFalha]} onSendMessage={vi.fn()} />);
+    const comFalha = falha({ content: 'oi' });
+    const { rerender } = render(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[comFalha]} onSendMessage={vi.fn()} />);
     expect(screen.getByRole('alert').style.transform).not.toContain('translate');
 
-    rerender(<SendErrorBanner messages={[]} onSendMessage={vi.fn()} />);
+    rerender(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[]} onSendMessage={vi.fn()} />);
     expect(screen.getByRole('alert').style.transform).not.toContain('translate');
     await waitFor(() => expect(screen.queryByRole('alert')).toBeNull(), { timeout: 3000 });
   });
@@ -185,7 +192,7 @@ describe('SendErrorBanner', () => {
       let resolver: () => void = () => {};
       const porta = new Promise<void>((r) => { resolver = r; });
       const { unmount } = render(
-        <SendErrorBanner messages={[msg({ status: 'failed', content: 'oi' })]} onSendMessage={() => porta} />,
+        <SendErrorBanner myProfileId={MEU_PERFIL} messages={[falha({ content: 'oi' })]} onSendMessage={() => porta} />,
       );
 
       fireEvent.click(screen.getByRole('button', { name: 'Enviar de novo' }));
@@ -200,14 +207,14 @@ describe('SendErrorBanner', () => {
   });
 
   it('outra falha depois de dispensar traz o banner de volta', async () => {
-    const primeira = msg({ id: 'f1', status: 'failed', content: 'oi', created_at: '2026-10-11T10:00:01.000Z' });
-    const { rerender } = render(<SendErrorBanner messages={[primeira]} onSendMessage={vi.fn()} />);
+    const primeira = falha({ id: 'f1', , content: 'oi', created_at: '2026-10-11T10:00:01.000Z' });
+    const { rerender } = render(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[primeira]} onSendMessage={vi.fn()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Dispensar' }));
     await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
 
     rerender(
       <SendErrorBanner
-        messages={[primeira, msg({ id: 'f2', status: 'failed', content: 'nova', created_at: '2026-10-11T10:00:02.000Z' })]}
+        messages={[primeira, falha({ id: 'f2', , content: 'nova', created_at: '2026-10-11T10:00:02.000Z' })]}
         onSendMessage={vi.fn()}
       />,
     );
@@ -215,13 +222,13 @@ describe('SendErrorBanner', () => {
   });
 
   it('com movimento normal o banner nasce deslocado (opacidade 0)', () => {
-    render(<SendErrorBanner messages={[msg({ status: 'failed', content: 'oi' })]} onSendMessage={vi.fn()} />);
+    render(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[falha({ content: 'oi' })]} onSendMessage={vi.fn()} />);
     expect(screen.getByRole('alert').style.opacity).toBe('0');
   });
 
   it('com reduzir movimento o banner já nasce no lugar', () => {
     controle.reduzido = true;
-    render(<SendErrorBanner messages={[msg({ status: 'failed', content: 'oi' })]} onSendMessage={vi.fn()} />);
+    render(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[falha({ content: 'oi' })]} onSendMessage={vi.fn()} />);
 
     const banner = screen.getByRole('alert');
     expect(banner.style.opacity).not.toBe('0');
@@ -230,7 +237,7 @@ describe('SendErrorBanner', () => {
 
   it('falha do "Enviar de novo" mostra toast de erro e devolve o botão', async () => {
     const onSendMessage = vi.fn(() => Promise.reject(new Error('rede caiu')));
-    render(<SendErrorBanner messages={[msg({ status: 'failed', content: 'oi' })]} onSendMessage={onSendMessage} />);
+    render(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[falha({ content: 'oi' })]} onSendMessage={onSendMessage} />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Enviar de novo' }));
 
