@@ -348,7 +348,9 @@ begin
             THEN NULL
           WHEN la.locked_until IS NOT NULL AND la.locked_until > now()
             THEN la.locked_until
-          ELSE NULL
+          -- Bloqueio vencido: mantem o carimbo e o escalonamento abaixo
+          -- atualiza para a proxima faixa; com NULL o reenvio repetia 1 min.
+          ELSE la.locked_until
         END,
         last_attempt_at = now(),
         ip_address      = COALESCE(EXCLUDED.ip_address, la.ip_address),
@@ -357,8 +359,10 @@ begin
   RETURNING la.attempt_count, la.locked_until
   INTO v_new_count, v_locked_until;
 
-  -- Escalona quando nao ha bloqueio vigente (primeiro estouro ou um ja vencido).
-  IF (v_locked_until IS NULL OR v_locked_until <= now()) AND v_new_count >= v_max_attempts THEN
+  -- Escalona ao estourar o teto. O caso "ja bloqueado" sai antes: o
+  -- `locked_until` foi preservado no UPDATE e o RETURNING o trouxe de volta.
+  IF v_new_count >= v_max_attempts
+     AND (v_locked_until IS NULL OR v_locked_until <= now()) THEN
     v_locked_until := now() + (
       LEAST(
         POWER(2, LEAST(v_new_count - v_max_attempts, 10))::INTEGER,
