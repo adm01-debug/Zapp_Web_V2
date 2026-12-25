@@ -42,7 +42,7 @@ export function FeatureSpotlight({ title, description, targetRef, onDismiss, ste
             <Lightbulb className="w-5 h-5 text-primary" />
             <h3 className="font-semibold">{title}</h3>
           </div>
-          <Button variant="ghost" size="icon" onClick={onDismiss}><X className="w-4 h-4" /></Button>
+          <Button aria-label="Fechar" variant="ghost" size="icon" onClick={onDismiss}><X className="w-4 h-4" /></Button>
         </div>
         <p className="text-sm text-muted-foreground mb-3">{description}</p>
         {step && totalSteps && (
@@ -92,7 +92,7 @@ export function InfoBanner({ type = 'info', title, children, dismissible = false
         <div className="text-sm text-muted-foreground">{children}</div>
       </div>
       {dismissible && (
-        <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => { setIsVisible(false); onDismiss?.(); }}>
+        <Button aria-label="Fechar" variant="ghost" size="icon" className="h-6 w-6" onClick={() => { setIsVisible(false); onDismiss?.(); }}>
           <X className="w-4 h-4" />
         </Button>
       )}

@@ -129,7 +129,7 @@ export function TalkXTemplateImportDialog({ existingTemplates, onImport, onClose
             <Upload className="w-5 h-5 text-violet-400" />
             <h2 className="text-base font-bold text-foreground">Importar Templates</h2>
           </div>
-          <button type="button" onClick={onClose} className="p-1.5 rounded-lg hover:bg-muted/50">
+          <button aria-label="Fechar" type="button" onClick={onClose} className="p-1.5 rounded-lg hover:bg-muted/50">
             <X className="w-4 h-4 text-foreground-secondary" />
           </button>
         </div>
