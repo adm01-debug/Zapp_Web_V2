@@ -226,30 +226,91 @@ Deno.test("invite-user: supervisor convidando agent → 200 e papel agent atribu
   assert(calls.includes("audit_logs:insert"), `auditoria deveria registrar o convite: ${JSON.stringify(calls)}`);
 });
 
-Deno.test("invite-user: admin convidando supervisor → 200 e papel supervisor atribuido", async () => {
-  const { admin, state } = makeAdmin({ roleUpdateRows: [{ id: "r1" }] });
+Deno.test("invite-user: admin convidando supervisor - 200 e papel pela RPC admin_set_role", async () => {
+  const rpcCalls: Array<{ fn: string; args: Record<string, unknown> }> = [];
+  const { admin, calls, state } = makeAdmin({ roleUpdateRows: [{ id: "r1" }] });
   const res = await handleInviteUserRequest(makeRequest({ email: "chefe@empresa.com", role: "supervisor" }), OK_DEPS({
-    caller: makeCaller({ user: { id: CALLER_ID }, roles: ["admin"] }),
+    caller: makeCaller({ user: { id: CALLER_ID }, roles: ["admin"], rpcCalls }),
     admin,
   }));
   assert(res.status === 200, `esperado 200, veio ${res.status}`);
-  assert(state.roleWrite?.role === "supervisor", `papel gravado veio ${JSON.stringify(state.roleWrite)}`);
+  const atribuicao = rpcCalls.find((c) => c.fn === "admin_set_role");
+  assert(atribuicao !== undefined, `papel deveria ir por admin_set_role: ${JSON.stringify(rpcCalls)}`);
+  assert(atribuicao?.args._user_id === NEW_USER_ID, `alvo veio ${JSON.stringify(atribuicao?.args)}`);
+  assert(atribuicao?.args._role === "supervisor", `papel veio ${JSON.stringify(atribuicao?.args)}`);
+  // E030: a service role NAO escreve papel direto em user_roles.
+  assert(
+    !calls.some((c) => c === "user_roles:update" || c === "user_roles:insert"),
+    `service_role nao pode escrever papel direto: ${JSON.stringify(calls)}`,
+  );
+  assert(state.roleWrite === null, `nenhuma escrita direta de papel: ${JSON.stringify(state.roleWrite)}`);
 });
 
-Deno.test("invite-user: admin convidando dominio fora da empresa → papel ainda garantido", async () => {
-  // handle_new_user_role so cria 'agent' para promobrindes.com.br; o convite
-  // NAO pode depender dele. Este caminho grava o papel com service_role.
-  const { admin, calls, state } = makeAdmin();
+Deno.test("invite-user: admin convidando dominio externo - 200, papel pela RPC e trilha com dominio", async () => {
+  // A regra de dominio de handle_new_user_role vale para supervisor; o admin
+  // responde pela excecao, mas o convite fica registrado com o dominio.
+  const rpcCalls: Array<{ fn: string; args: Record<string, unknown> }> = [];
+  const { admin, calls } = makeAdmin();
   const res = await handleInviteUserRequest(makeRequest({ email: "parceiro@parceiro.com", role: "agent" }), OK_DEPS({
-    caller: makeCaller({ user: { id: CALLER_ID }, roles: ["admin"] }),
+    caller: makeCaller({ user: { id: CALLER_ID }, roles: ["admin"], rpcCalls }),
     admin,
   }));
   assert(res.status === 200, `esperado 200, veio ${res.status}`);
-  assert(state.roleWrite?.role === "agent", `papel gravado veio ${JSON.stringify(state.roleWrite)}`);
+  const atribuicao = rpcCalls.find((c) => c.fn === "admin_set_role");
+  assert(atribuicao?.args._role === "agent", `papel veio ${JSON.stringify(atribuicao?.args)}`);
   assert(
-    calls.some((c) => c === "user_roles:update" || c === "user_roles:insert"),
-    `papel deveria ser gravado em user_roles: ${JSON.stringify(calls)}`,
+    !calls.some((c) => c === "user_roles:update" || c === "user_roles:insert"),
+    `service_role nao pode escrever papel direto: ${JSON.stringify(calls)}`,
   );
+});
+
+Deno.test("invite-user: supervisor convidando dominio externo - 403 e nenhum convite", async () => {
+  const { admin, calls } = makeAdmin({ trustedDomains: ["promobrindes.com.br"] });
+  const res = await handleInviteUserRequest(makeRequest({ email: "parceiro@parceiro.com", role: "agent" }), OK_DEPS({
+    caller: makeCaller({ user: { id: CALLER_ID }, roles: ["supervisor"] }),
+    admin,
+  }));
+  assert(res.status === 403, `esperado 403, veio ${res.status}`);
+  assert(!calls.includes("inviteUserByEmail"), `nao deveria convidar: ${JSON.stringify(calls)}`);
+});
+
+Deno.test("invite-user: supervisor convidando dominio confiavel - 200", async () => {
+  const { admin } = makeAdmin({ trustedDomains: ["promobrindes.com.br"] });
+  const res = await handleInviteUserRequest(makeRequest({ email: "novo@promobrindes.com.br", role: "agent" }), OK_DEPS({
+    caller: makeCaller({ user: { id: CALLER_ID }, roles: ["supervisor"] }),
+    admin,
+  }));
+  assert(res.status === 200, `esperado 200, veio ${res.status}`);
+});
+
+Deno.test("invite-user: falha ao atribuir papel pela RPC - 500 e conta desfeita", async () => {
+  const { admin, calls } = makeAdmin();
+  const res = await handleInviteUserRequest(makeRequest({ email: "novo@promobrindes.com.br", role: "agent" }), OK_DEPS({
+    caller: makeCaller({ user: { id: CALLER_ID }, roles: ["admin"], rpcError: true }),
+    admin,
+  }));
+  assert(res.status === 500, `esperado 500, veio ${res.status}`);
+  assert(calls.includes(`deleteUser:${NEW_USER_ID}`), `conta deveria ser desfeita: ${JSON.stringify(calls)}`);
+});
+
+Deno.test("invite-user: metadata do convite NAO carrega papel", async () => {
+  const { admin, invites } = makeAdmin();
+  await handleInviteUserRequest(makeRequest({ email: "novo@promobrindes.com.br", role: "supervisor" }), OK_DEPS({
+    caller: makeCaller({ user: { id: CALLER_ID }, roles: ["admin"] }),
+    admin,
+  }));
+  const metadata = JSON.stringify(invites[0]?.options ?? {});
+  assert(!metadata.includes("role"), `metadata nao pode carregar papel: ${metadata}`);
+});
+
+Deno.test("invite-user: lista de dominios ilegivel - supervisor FECHA (so admin convida)", async () => {
+  const { admin, calls } = makeAdmin({ trustedDomainsError: true });
+  const res = await handleInviteUserRequest(makeRequest({ email: "novo@promobrindes.com.br", role: "agent" }), OK_DEPS({
+    caller: makeCaller({ user: { id: CALLER_ID }, roles: ["supervisor"] }),
+    admin,
+  }));
+  assert(res.status === 403, `esperado 403, veio ${res.status}`);
+  assert(!calls.includes("inviteUserByEmail"), `nao deveria convidar: ${JSON.stringify(calls)}`);
 });
 
 Deno.test("invite-user: resposta NAO carrega link de convite", async () => {
