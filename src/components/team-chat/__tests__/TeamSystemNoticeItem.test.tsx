@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { isSystemNotice, TeamSystemNoticeItem } from '../TeamSystemNoticeItem';
+import { TeamSystemNoticeItem } from '../TeamSystemNoticeItem';
+import { isSystemNotice } from '@/hooks/team-chat/systemNotice';
 import type { TeamMessage } from '@/hooks/team-chat/teamChatTypes';
 
 const msg = {

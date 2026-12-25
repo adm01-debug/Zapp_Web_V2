@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "3e25475de9595330ebe633010e5235bb590cf535cdfa94e833fa85844d09bcb5"
+    "sha256": "fc4ca6d33ea87e77c9e59137f50e63892db6f4d0da26d8afa90caa42a7b92f34"
   },
   "summary": {
-    "function_count": 101,
-    "source_file_count": 221,
+    "function_count": 102,
+    "source_file_count": 222,
     "verify_jwt_true": 79,
-    "verify_jwt_false": 22
+    "verify_jwt_false": 23
   },
   "orphan_allowlist": ["bitrix-api", "sicoob-bridge", "sicoob-bridge-reply", "sync-call-records"],
   "source_files": [
@@ -688,6 +688,11 @@
       "path": "supabase/functions/automation-suggest-reply/index.ts",
       "bytes": 14680,
       "sha256": "81ca3314c920c0757b538b69a71b4b852298ac31649a097fa59328a1b3956da9"
+    },
+    {
+      "path": "supabase/functions/aviso-sistema/index.ts",
+      "bytes": 5221,
+      "sha256": "e90793b378d11b5fcd2e70dfa2cb695e1138c4526fd143839c971e924c567417"
     },
     {
       "path": "supabase/functions/batch-fetch-avatars/index.ts",
@@ -1808,6 +1813,16 @@
         "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/automation-suggest-reply/index.ts"
+      ]
+    },
+    {
+      "name": "aviso-sistema",
+      "entrypoint": "supabase/functions/aviso-sistema/index.ts",
+      "verify_jwt": false,
+      "source_sha256": "648794fdb4f53419469548154160647d226a411f85740c26a7557691c46e69f9",
+      "source_files": [
+        "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+        "supabase/functions/aviso-sistema/index.ts"
       ]
     },
     {
@@ -3467,5 +3482,5 @@
       ]
     }
   ],
-  "manifest_sha256": "02e5fd9a23850b73c397790513442624397026a124f796abe6de822660e52d67"
+  "manifest_sha256": "1a08a8036a4269e2a001674e9c9d41c20df3dfab07edb1e3686349bd5c338fc6"
 }

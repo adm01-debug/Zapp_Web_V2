@@ -196,7 +196,7 @@ export function useTeamChatNotifications(activeConversationId: string | null) {
         const membership = membershipRows?.[0] ?? null;
 
         if (!shouldNotifyTeamMessage({
-          senderId: msg.sender_id,
+          senderId: msg.sender_id ?? '',
           profileId: profile.id,
           documentHidden: document.hidden,
           activeConversationId: activeIdRef.current,

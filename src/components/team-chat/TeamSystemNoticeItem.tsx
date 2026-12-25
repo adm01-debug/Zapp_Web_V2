@@ -2,15 +2,6 @@ import { BellRing } from 'lucide-react';
 import type { TeamMessage } from '@/hooks/team-chat/teamChatTypes';
 import { formatTime, formatDateSep } from './teamChatParts';
 
-/**
- * Aviso de sistema: mensagem sem remetente, gravada só pela porta `aviso-sistema`
- * (nenhum usuário logado consegue inserir sem remetente). Primeira linha = título.
- * Texto puro, sem Markdown: o conteúdo vem de outro sistema.
- */
-export function isSystemNotice(msg: Pick<TeamMessage, 'sender_id' | 'message_type'>): boolean {
-  return !msg.sender_id && msg.message_type === 'system';
-}
-
 export function TeamSystemNoticeItem({ msg, showDate }: { msg: TeamMessage; showDate: boolean }) {
   const [titulo, ...resto] = msg.content.split('\n');
   return (
