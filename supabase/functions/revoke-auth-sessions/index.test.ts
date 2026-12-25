@@ -1,5 +1,6 @@
 import {
   buildRevocationAudit,
+  buildRevocationDeniedAudit,
   decodeJwtClaims,
   decideThirdPartyRevocation,
   handleRevokeAuthSessions,

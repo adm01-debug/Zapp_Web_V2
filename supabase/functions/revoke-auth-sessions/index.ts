@@ -208,7 +208,7 @@ export interface AuditSink {
  */
 export async function recordRevocationAudit(
   sink: AuditSink,
-  row: RevocationAuditRow,
+  row: RevocationAuditRow | RevocationDeniedAuditRow,
 ): Promise<{ ok: boolean; error: string | null }> {
   const { error } = await sink.from("audit_logs").insert(row);
   return error ? { ok: false, error: error.message } : { ok: true, error: null };
