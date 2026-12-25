@@ -112,6 +112,18 @@ export function buildEdgeTraceHeaders(extraHeaders?: Record<string, string>): Ed
   };
 }
 
+/**
+ * Texto legível do corpo de erro de uma Edge, para quem chama por `fetch` direto:
+ * aceita `{ error: 'texto' }` e o envelope 422 (primeiro campo recusado).
+ */
+export function edgeErrorText(body: unknown): string | null {
+  const error = (body as { error?: unknown } | null)?.error;
+  if (typeof error === 'string') return error || null;
+  const e = error as { message?: unknown; fields?: Array<{ message?: unknown }> } | null | undefined;
+  const text = e?.fields?.[0]?.message ?? e?.message;
+  return typeof text === 'string' && text ? text : null;
+}
+
 /** Código canônico para erros de rede (sem status HTTP). */
 export const EDGE_ERROR_NETWORK = 'EDGE_ERROR_NETWORK';
 /** Código canônico para erros sem estrutura reconhecida. */

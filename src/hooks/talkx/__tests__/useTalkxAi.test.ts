@@ -57,6 +57,15 @@ describe('pedirTalkxAi — tradução das recusas da edge', () => {
     expect(r.recusa).toBeNull();
   });
 
+  it('422 de validação usa o motivo do campo recusado', () => {
+    const recusa = recusaDoErro({
+      code: 'VALIDATION_ERROR',
+      status: 422,
+      raw: { error: { fields: [{ path: 'kind', message: 'inválido', code: 'invalid_kind' }] } },
+    });
+    expect(recusa).toEqual({ code: 'invalid_kind', message: 'Tipo de pedido de IA inválido.', status: 422 });
+  });
+
   it('propaga entity_type/entity_id quando o chamador informa a origem', async () => {
     ok({ ok: true, kind: 'insight_text', cached: false, output: 'frase' });
     await pedirTalkxAi({

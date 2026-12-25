@@ -310,7 +310,7 @@ const columnsOf = (state: FakeState, table: string) =>
 // (3) DESTINATARIO DO CLIENTE — nunca entra.
 // ---------------------------------------------------------------------------
 
-Deno.test('MX08 draft.create: `recipients`/destino do cliente e RECUSADO (400) e nada e resolvido ou criado', async () => {
+Deno.test('MX08 draft.create: `recipients`/destino do cliente e RECUSADO (422) e nada e resolvido ou criado', async () => {
   const state = makeState();
   const calls: Array<{ companyIds: string[]; contactIds: string[] }> = [];
   // Payload do defeito: o navegador mandava as linhas prontas (com o telefone
@@ -325,7 +325,7 @@ Deno.test('MX08 draft.create: `recipients`/destino do cliente e RECUSADO (400) e
     bridge(SINGU_ROWS, calls),
   );
 
-  assert(res.status === 400, `payload com destinatario do cliente deve ser 400, veio ${res.status}`);
+  assert(res.status === 422, `payload com destinatario do cliente deve ser 422, veio ${res.status}`);
   assert(calls.length === 0, 'nenhuma resolucao pode acontecer com payload invalido');
   assert(createCalls(state).length === 0, 'nenhum rascunho pode ser criado a partir de destinatario do cliente');
   const serialized = JSON.stringify(state.rpcCalls);
@@ -342,7 +342,7 @@ Deno.test('MX08 draft.create: `recipients` junto do payload valido tambem e recu
     bridge(SINGU_ROWS, calls),
   );
 
-  assert(res.status === 400, `campo extra de destinatario deve ser recusado, veio ${res.status}`);
+  assert(res.status === 422, `campo extra de destinatario deve ser recusado, veio ${res.status}`);
   assert(calls.length === 0, 'nada pode ser resolvido quando o payload traz destinatario');
   assert(createCalls(state).length === 0, 'nenhuma criacao com campo extra de destinatario');
   assert(!JSON.stringify(state.rpcCalls).includes(FORGED_PHONE), 'telefone forjado nunca chega ao servidor');
@@ -360,7 +360,7 @@ Deno.test('MX08 draft.create: sem ids de empresa/contato nao ha rascunho (ningue
     bridge(SINGU_ROWS, calls),
   );
 
-  assert(res.status === 400, `sem company_ids/contact_ids deve ser 400, veio ${res.status}`);
+  assert(res.status === 422, `sem company_ids/contact_ids deve ser 422, veio ${res.status}`);
   assert(calls.length === 0, 'nada a resolver sem ids');
   assert(createCalls(state).length === 0, 'nada a criar sem ids');
 });
@@ -692,11 +692,11 @@ Deno.test('F79 draft.update: aceita message_template (espelho do bloco) e o apli
   );
 });
 
-Deno.test('F79 draft.update: `message_template` vazio e recusado (400) e nada e escrito', async () => {
+Deno.test('F79 draft.update: `message_template` vazio e recusado (422) e nada e escrito', async () => {
   const state = makeState({ dispatches: [{ id: DISPATCH, status: 'draft', created_by: PROFILE }] });
   const res = await handleDraftUpdate(
     makeCtx(state, { dispatch_id: DISPATCH, message_template: '' }, 'draft.update'),
   );
-  assert(res.status === 400, `texto vazio deve ser 400, veio ${res.status}`);
+  assert(res.status === 422, `texto vazio deve ser 422, veio ${res.status}`);
   assert(state.mutations.length === 0, 'nenhuma escrita com payload invalido');
 });

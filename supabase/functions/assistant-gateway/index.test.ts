@@ -104,12 +104,12 @@ Deno.test("401 quando o JWT não autentica", async () => {
   assertEquals(res.status, 401);
 });
 
-Deno.test("400 quando não há pedido", async () => {
+Deno.test("422 quando não há pedido", async () => {
   const { deps: d } = deps();
   const res = await handleAssistantGateway(pedido("   "), d);
-  assertEquals(res.status, 400);
-  const body = await res.json() as { error: string };
-  assert(body.error.includes("query"));
+  assertEquals(res.status, 422);
+  const body = await res.json() as { error: { fields: Array<{ path: string }> } };
+  assertEquals(body.error.fields[0].path, "query");
 });
 
 Deno.test("503 da guarda de IA é repassado sem chamar capacidade", async () => {

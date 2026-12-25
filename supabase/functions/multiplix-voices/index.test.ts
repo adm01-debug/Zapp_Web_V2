@@ -3,7 +3,7 @@
 // Duas camadas:
 //  1. as DECISOES de autorizacao (funcoes puras) — quem enxerga qual voz e quem pode recuperar
 //     o ativo de voz. As regras que o F64 pede: papel, perfil, revogacao e criador do ativo;
-//  2. o HANDLER, com `fetch` stubado: 401 sem bearer, 400 de acao invalida, 503 sem env,
+//  2. o HANDLER, com `fetch` stubado: 401 sem bearer, 422 de acao invalida, 503 sem env,
 //     `voices.list` filtrando o grant revogado e `assets.sign` negando sem grant / em ativo
 //     invalidado, e assinando no caminho feliz.
 //
@@ -230,12 +230,12 @@ Deno.test('F64 handler: sem env configurada devolve 503', async () => {
   });
 });
 
-Deno.test('F64 handler: acao fora do contrato devolve 400', async () => {
+Deno.test('F64 handler: acao fora do contrato devolve 422', async () => {
   await withEnv(ENV_OK, async () => {
     const stub = withFetch([ROTA_AUTH]);
     try {
       const res = await handleMultiplixVoicesRequest(makeRequest({ action: 'voices.delete' }));
-      assert(res.status === 400, `esperado 400, veio ${res.status}`);
+      assert(res.status === 422, `esperado 422, veio ${res.status}`);
     } finally {
       stub.restore();
     }

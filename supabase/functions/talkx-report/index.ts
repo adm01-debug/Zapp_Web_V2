@@ -9,6 +9,8 @@
  */
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import { getCorsHeaders, handleCors, internalErrorResponse, Logger } from "../_shared/validation.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { readJsonBody, TalkxReportSchema } from "../_shared/request-contracts.ts";
 import { EMAIL_FONT_STACK } from "../_shared/email-font-stack.ts";
 
 /**
@@ -78,8 +80,9 @@ export async function handleTalkxReport(req: Request, deps: TalkxReportDeps): Pr
     const { data: { user: caller }, error: authErr } = await supabase.auth.getUser(callerJwt);
     if (authErr || !caller) return jsonErr(req, { ok: false, reason: 'unauthorized' }, 401);
 
-    const { campaignId } = await req.json() as { campaignId: string };
-    if (!campaignId) return jsonErr(req, { ok: false, reason: 'missing_campaignId' }, 400);
+    const parsed = parseOrReject(req, await readJsonBody(req), TalkxReportSchema);
+    if (parsed.ok === false) return parsed.response;
+    const { campaignId } = parsed.data;
 
     // ── 1. Campanha ─────────────────────────────────────────────────────────────────
     const { data: campaign, error: campErr } = await supabase

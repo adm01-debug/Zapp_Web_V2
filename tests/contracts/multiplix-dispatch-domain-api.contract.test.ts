@@ -3,7 +3,7 @@
  *
  * O que este contrato trava (a versao "de API publica" do roteador):
  *   (a) as 18 acoes do Bloco E estao em `HANDLERS` e NENHUMA esta em `PENDING_ACTIONS`;
- *   (b) toda acao desconhecida responde 400 NOMEADO (nunca 500) nem cai num 501 mudo;
+ *   (b) toda acao desconhecida responde 422 NOMEADO (nunca 500) nem cai num 501 mudo;
  *   (c) o log estruturado do roteador NAO carrega conteudo de mensagem/telefone —
  *       so campos escolhidos (data de negocio proibida no log);
  *   (d) toda resposta de SUCESSO (a que sai do handler) carrega `x-correlation-id`.
@@ -12,7 +12,7 @@
  * E a mesma tecnica do contrato do F53 (`multiplix-dispatch/__tests__/f53-rate-limit.test.ts`):
  * o roteador sobe I/O (auth/JWT + banco) que um teste offline nao pode exercer, entao a
  * fronteira provada aqui e ESTRUTURAL — o que e exatamente o que o gate precisa: se alguem
- * tirar uma acao do mapa, afrouxar o 400 ou enfiar o payload no log, isto morre.
+ * tirar uma acao do mapa, afrouxar o 422 ou enfiar o payload no log, isto morre.
  *
  * Roda nos DOIS runners da CI, sem rede:
  *   - `deno test --config scripts/ci/deno.json --frozen --allow-read tests/contracts/<este>`
@@ -117,7 +117,7 @@ registrar('(a) as 18 acoes estao em HANDLERS e nenhuma esta em PENDING_ACTIONS',
   }
 });
 
-registrar('(b) acao desconhecida responde 400 nomeado e NUNCA 500', () => {
+registrar('(b) acao desconhecida responde 422 nomeado e NUNCA 500', () => {
   const src = stripComments(read(INDEX));
   const start = src.indexOf('if (!handler)');
   assert(start >= 0, 'ramo de handler desconhecido (if (!handler)) nao encontrado');
@@ -126,8 +126,8 @@ registrar('(b) acao desconhecida responde 400 nomeado e NUNCA 500', () => {
   const region = src.slice(start, end);
 
   assert(
-    /errorResponse\([^,]*,\s*400,\s*req\)/.test(region),
-    'acao desconhecida deve responder 400 (errorResponse(..., 400, req))',
+    /rejectField\(req, 'action',/.test(region),
+    'acao desconhecida deve responder 422 (rejectField no campo action)',
   );
   assert(/Action is not allowed/.test(region), 'o erro de acao desconhecida deve ser NOMEADO');
   assert(!/\b500\b/.test(src), 'index.ts NAO pode usar o status 500 (nem para acao desconhecida)');
