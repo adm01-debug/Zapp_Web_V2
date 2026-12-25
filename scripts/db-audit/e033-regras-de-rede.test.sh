@@ -360,7 +360,8 @@ escalada="${escalada#,}"
 [[ "$escalada" == ",,,,1,2,4,8,15" ]] || fail "escalada: esperado ',,,,1,2,4,8,15', obtido '$escalada'"
 printf '[PASS] escalada 1,2,4,8,15 minutos (teto 15)\n'
 # Bloqueio vencido NAO zera o contador: a proxima falha continua na escala.
-psql_sql "update public.login_attempts set locked_until = now() - interval '1 minute' where email = 'prog@exemplo.test'" >/dev/null
+psql_sql "insert into public.login_attempts (email, attempt_count, last_attempt_at, locked_until)
+          values ('prog@exemplo.test', 9, now(), now() - interval '1 minute')" >/dev/null
 contagem_apos_vencer="$(psql_sql "select (public.record_failed_login('prog@exemplo.test', null, null)).attempts" | tail -n1)"
 [[ "$contagem_apos_vencer" == '10' ]] || fail "apos o bloqueio vencer: esperado 10, obtido '$contagem_apos_vencer'"
 printf '[PASS] bloqueio vencido nao devolve as 5 tentativas\n'

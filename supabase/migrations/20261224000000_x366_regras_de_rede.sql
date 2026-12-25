@@ -366,7 +366,10 @@ begin
   IF v_new_count >= v_max_attempts
      AND (v_locked_until IS NULL
           OR v_locked_until <= now()
-          OR v_locked_until < now() + (POWER(2, LEAST(v_new_count - v_max_attempts, 10))::INTEGER * INTERVAL '1 minute')) THEN
+          OR v_locked_until < now() + (LEAST(
+               POWER(2, LEAST(v_new_count - v_max_attempts, 10))::INTEGER,
+               v_teto_minutos
+             ) * INTERVAL '1 minute')) THEN
     v_locked_until := now() + (
       LEAST(
         POWER(2, LEAST(v_new_count - v_max_attempts, 10))::INTEGER,
