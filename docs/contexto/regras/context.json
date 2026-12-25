@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "c95f488d4149008e2bf1ac298cda3c8f3e5879cd",
+  "sha": "af2ac27eb26e50b92d508ad5d665ffcb2856b2fa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-25 11:11 UTC",
-  "files_total": 15503,
+  "generated_at": "2026-12-25 12:21 UTC",
+  "files_total": 15504,
   "code_files": 8915,
   "code_lines": 1362637
  },
@@ -491110,10 +491110,19 @@
   }
  },
  "git": {
-  "sha": "c95f488d4149008e2bf1ac298cda3c8f3e5879cd",
+  "sha": "af2ac27eb26e50b92d508ad5d665ffcb2856b2fa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "af2ac27e",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): veredito de cada consumo de CPU do banco, com o mínimo que a média escondia (#4318)",
+    "files": [
+     "docs/pendencias/consumo-de-banco-vereditos.md"
+    ]
+   },
    {
     "sha": "c95f488d",
     "date": "2026-12-25",
@@ -491459,16 +491468,6 @@
      "src/components/admin/SupervisorCopilot.tsx",
      "src/components/admin/TrainingMode.tsx"
     ]
-   },
-   {
-    "sha": "b5cac104",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(chat): devolve a altura dos botões acima do campo de resposta (#4479)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/inbox/chat/QuickActionChips.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -491481,10 +491480,6 @@
     3
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
-    2
-   ],
-   [
     "supabase/functions/external-send-message/index.test.ts",
     2
    ],
@@ -491495,6 +491490,10 @@
    [
     "supabase/schema-catalog.json",
     2
+   ],
+   [
+    "docs/pendencias/consumo-de-banco-vereditos.md",
+    1
    ],
    [
     "docs/pendencias/melhorar-busca-textual-ia084.md",

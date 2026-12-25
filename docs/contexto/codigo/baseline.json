@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c95f488d4149008e2bf1ac298cda3c8f3e5879cd",
+  "commit": "af2ac27eb26e50b92d508ad5d665ffcb2856b2fa",
   "branch": "main",
-  "data_commit": "2026-12-25T10:28:43Z",
+  "data_commit": "2026-12-25T11:56:55Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "af2ac27e",
+    "data": "2026-12-25",
+    "assunto": "docs(pendencias): veredito de cada consumo de CPU do banco, com o mínimo que a média escondia (#4318)"
+   },
    {
     "sha": "c95f488d",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "ea9d216b",
     "data": "2026-12-24",
     "assunto": "feat(diagnosticos): mostra histórico de reconexões de instância (#4491)"
-   },
-   {
-    "sha": "052956fd",
-    "data": "2026-12-24",
-    "assunto": "docs(plans): plano de pendências do Zapp em 300 etapas (#4494)"
    }
   ],
-  "arquivos_mudados_7d": 539,
+  "arquivos_mudados_7d": 527,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 816
+    "mudancas": 813
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15639,
+  "arquivos_total": 15640,
   "arquivos_codigo": 5722,
   "linhas_codigo": 1052456,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 3155,
   "workflows": 26,
   "scripts": 477,
-  "docs_md": 4078
+  "docs_md": 4079
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
