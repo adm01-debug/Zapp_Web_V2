@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c371e83a59b0c8958429d3196f1d344ac2667076",
+  "sha": "26584e790929d1330e9a1090cb98db58760a1310",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-25 16:55 UTC",
-  "files_total": 15504,
-  "code_files": 8915,
-  "code_lines": 1362689
+  "generated_at": "2026-12-25 18:11 UTC",
+  "files_total": 15505,
+  "code_files": 8916,
+  "code_lines": 1362754
  },
  "version": "1.3.2",
- "facts_hash": "583a9fe43a8af2b9",
+ "facts_hash": "df76c48c0d5a018f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3220,
+   ".sql": 3221,
    ".tsx": 2744,
    ".ts": 2309,
    ".mjs": 515,
@@ -58807,6 +58807,7 @@
    "supabase/migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql",
    "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
    "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
+   "supabase/migrations/20261225200000_pausa_rotinas_de_expurgo.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -95335,7 +95336,7 @@
   {
    "module": "supabase/functions",
    "files": 512,
-   "lines": 153041,
+   "lines": 153039,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -95589,8 +95590,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1309,
-   "lines": 142977,
+   "files": 1310,
+   "lines": 143044,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -96349,9 +96350,6 @@
      "src/services/connection-health.service.ts"
     ],
     "insert": [
-     "supabase/functions/connection-health-check/index.ts"
-    ],
-    "delete": [
      "supabase/functions/connection-health-check/index.ts"
     ]
    },
@@ -163169,10 +163167,6 @@
    {
     "file": "supabase/functions/connection-health-check/index.ts",
     "line": "const WEBHOOK_SILENT_MS = 30 * 60 * 1000;"
-   },
-   {
-    "file": "supabase/functions/connection-health-check/index.ts",
-    "line": "const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();"
    },
    {
     "file": "supabase/functions/connection-health-check/index.ts",
@@ -468627,7 +468621,7 @@
   },
   "supabase/functions/connection-health-check/index.ts": {
    "path": "supabase/functions/connection-health-check/index.ts",
-   "lines": 1145,
+   "lines": 1143,
    "exports": [
     "type ReconnectDecision",
     "function decideReconnect",
@@ -468777,10 +468771,6 @@
     {
      "table": "whatsapp_connections",
      "op": "update"
-    },
-    {
-     "table": "connection_health_logs",
-     "op": "delete"
     }
    ],
    "table_cols": {
@@ -468837,9 +468827,6 @@
      "created_at",
      "sender",
      "whatsapp_connection_id"
-    ],
-    "connection_health_logs": [
-     "checked_at"
     ]
    },
    "rpc": [
@@ -468982,7 +468969,6 @@
    "temporal": [
     "const STALE_SESSION_MS = 6 * 60 * 60 * 1000;",
     "const WEBHOOK_SILENT_MS = 30 * 60 * 1000;",
-    "const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();",
     "export const LEVEL1_DEGRADED_MS = 30 * 60 * 1000;",
     "export const LEVEL1_DISCONNECTED_MS = 15 * 60 * 1000;",
     "export const LEVEL2_MS = 60 * 60 * 1000;"
@@ -487009,6 +486995,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261225200000_pausa_rotinas_de_expurgo.sql": {
+   "path": "supabase/migrations/20261225200000_pausa_rotinas_de_expurgo.sql",
+   "lines": 67
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -491117,10 +491107,21 @@
   }
  },
  "git": {
-  "sha": "c371e83a59b0c8958429d3196f1d344ac2667076",
+  "sha": "26584e790929d1330e9a1090cb98db58760a1310",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "26584e79",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore(db): pausa rotinas de expurgo (#4576)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/connection-health-check/index.ts",
+     "supabase/migrations/20261225200000_pausa_rotinas_de_expurgo.sql"
+    ]
+   },
    {
     "sha": "c371e83a",
     "date": "2026-12-25",
@@ -491458,24 +491459,12 @@
      "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx",
      "src/components/admin/useLinkPreviewCacheMetrics.ts"
     ]
-   },
-   {
-    "sha": "ebf087d8",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "feat(sla): mostra se o aviso de escalonamento já foi disparado (#3966)",
-    "files": [
-     "src/components/sla/SLAEscalationPanel.tsx",
-     "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
-     "src/hooks/sla/__tests__/useSlaViolations.test.tsx",
-     "src/hooks/sla/useSlaViolations.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    4
+    5
    ],
    [
     "ESTADO.md",
@@ -491492,6 +491481,14 @@
    [
     "supabase/schema-catalog.json",
     2
+   ],
+   [
+    "supabase/functions/connection-health-check/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261225200000_pausa_rotinas_de_expurgo.sql",
+    1
    ],
    [
     "e2e/navegacao-modulos.spec.ts",
@@ -491543,14 +491540,6 @@
    ],
    [
     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/C-autenticacao-autorizacao-seguranca.md",
-    1
-   ],
-   [
-    "docs/audits/auditoria-tecnica-20-dimensoes-anexos/D-testes-cicd-operacoes.md",
-    1
-   ],
-   [
-    "docs/audits/auditoria-tecnica-20-dimensoes-anexos/E-integridade-logs-observabilidade-operacionalidade.md",
     1
    ]
   ]

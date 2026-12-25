@@ -91465,9 +91465,13 @@
             {
               "file": "supabase/migrations/20261009160000_talkx_storage_purge_drain.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261225200000_pausa_rotinas_de_expurgo.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],

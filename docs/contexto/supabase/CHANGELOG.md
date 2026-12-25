@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 18:09 UTC
+
+- **functions** alterado (1): `public.trigger_talkx_engine_tick()`
+
 ## 2026-12-25 16:53 UTC
 
 - **functions** alterado (2): `public.purge_talkx_expired_data(p_limit integer)`, `public.trigger_talkx_engine_tick()`
