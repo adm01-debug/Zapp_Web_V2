@@ -23,7 +23,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261224000000_x366_regras_de_rede.sql"
 postgres_image="${NET_RULES_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
-container_name="zappv2netrules$$"
+container_name="znetr$$_$(date +%s | tail -c 5)"
 tmp_dir="$(mktemp -d /tmp/zapp-v2-net-rules.XXXXXX)"
 
 cleanup() {
@@ -69,7 +69,7 @@ SQL
 
 recusa_como() {
   local label="$1" role="$2" who="$3" sql="$4" out
-  out="$(erro_como "$role" "$who" "$sql")"
+  out="$(erro_como "$role" "$who" "$sql" | grep -E "^psql:|ERROR|ERRO" | head -n1)"
   case "$out" in
     *ERROR*|*ERRO*) printf '[PASS] %s\n' "$label" ;;
     *) fail "$label: esperava recusa, obtido '$(printf '%s' "$out" | tr '\n' ' ' | cut -c1-160)'" ;;
@@ -78,7 +78,7 @@ recusa_como() {
 
 aceita_como() {
   local label="$1" role="$2" who="$3" sql="$4" out
-  out="$(erro_como "$role" "$who" "$sql")"
+  out="$(erro_como "$role" "$who" "$sql" | grep -E "^psql:|ERROR|ERRO" | head -n1)"
   case "$out" in
     *ERROR*|*ERRO*) fail "$label: recusou ($(printf '%s' "$out" | tr '\n' ' ' | cut -c1-200))" ;;
     '') printf '[PASS] %s\n' "$label" ;;
