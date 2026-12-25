@@ -234,6 +234,8 @@ BEGIN
   SELECT s.score, s.feedback INTO v_nota, v_feedback
     FROM public.training_session_score(v_respostas) s;
 
+  PERFORM set_config('zapp.training_session_rpc', p_session_id::text, true);
+
   UPDATE public.training_sessions t
      SET score = v_nota,
          feedback = v_feedback,
@@ -267,6 +269,11 @@ BEGIN
        OR NEW.completed_at IS NOT NULL THEN
       RAISE EXCEPTION 'training_session_completion_is_server_side' USING ERRCODE = '42501';
     END IF;
+    RETURN NEW;
+  END IF;
+
+  -- A RPC marca a transacao; o UPDATE legitimo dela passa, o do navegador nao.
+  IF current_setting('zapp.training_session_rpc', true) = OLD.id::text THEN
     RETURN NEW;
   END IF;
 
