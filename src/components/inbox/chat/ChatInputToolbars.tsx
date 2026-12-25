@@ -167,6 +167,7 @@ export function TertiaryToolsMenu({
       <AISuggestions
         messages={messages.map(m => ({ id: m.id, content: m.content, sender: m.sender, timestamp: m.timestamp }))}
         contactName={contactName}
+        contactId={contactId}
         onSelectSuggestion={onSelectSuggestion}
       />
       <MessageTemplates onSelectTemplate={onSelectTemplate} contactData={{ name: contactName }} />
