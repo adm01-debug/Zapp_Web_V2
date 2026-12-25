@@ -335,13 +335,19 @@ psql_sql "update public.geo_blocking_settings set mode = 'disabled'" >/dev/null
 
 # Sobe a contagem ate 9 (uma consulta por passo) e grava em segundos a
 # duracao do bloqueio no instante de cada passo, a partir do quinto.
-inicio_escalada="$(date +%s.%N | cut -d. -f1)"
+# Sobe a contagem ate 9 (uma consulta por passo) e acumula, por passo, a duracao
+# do bloqueio em segundos (vazio quando nao houve bloqueio naquele passo).
+inicio_escalada="$(date +%s)"
 for _ in 1 2 3 4 5 6 7 8 9; do
   psql_sql "select * from public.record_failed_login('escalada@exemplo.test', '203.0.113.9', 'teste')" >/dev/null
   segundos=$(( $(date +%s) - inicio_escalada ))
-  psql_sql "insert into public.ip_whitelist (ip_address, description) values ('198.18.0.9', 'duracao:$segundos') on conflict do nothing" >/dev/null
+  psql_sql "update public.login_attempts
+               set user_agent = user_agent || ',' ||
+                   case when $segundos < 3 then ''
+                        else round(extract(epoch from (locked_until - now())))::int::text end
+             where email = 'escalada@exemplo.test'" >/dev/null
 done
-escalada="$(psql_sql "select string_agg(description, ',' order by ctid) from public.ip_whitelist where description like 'duracao:%'" | sed 's/duracao://g')"
+escalada="$(psql_sql "select user_agent from public.login_attempts where email = 'escalada@exemplo.test'" | sed -E 's/^teste,//; s/^,//')"
 # Converte segundos em minutos (arredondando) para comparar com o esperado.
 minutos="$(printf '%s' "$escalada" | tr ',' '\n' | while read -r v; do
   if [[ -z "$v" ]]; then printf ','; else
