@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(e2e): registra a revisão das duas migrations do cliente.respondeu no banco de teste (#4566)",
+   "docs(auditoria): separa C-MANTIDO dos orfaos com decisao registrada (#4484)",
    "chore(canal): considera a situação do cadastro ao identificar o sistema chamador (#4565)",
    "fix(copilot): canal do RADAR por instância para o painel voltar a atualizar sozinho (#4560)",
-   "feat(canal): resposta separa envio já feito de envio em andamento (#4562)",
-   "fix(edges): tarefas-api autentica pela assinatura (verify_jwt=false) e ESTADO realinhado (#4559)",
-   "feat(ia060): telemetria de utilidade da IA e aba Utilidade da IA no admin (#4556)"
+   "feat(canal): resposta separa envio já feito de envio em andamento (#4562)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

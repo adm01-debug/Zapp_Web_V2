@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d256299447693e795bd1442df5eaaa557e537e32",
+  "commit": "d29b29943fcfc242d43e6017f4b0308d49920993",
   "branch": "main",
-  "data_commit": "2026-12-25T01:55:29Z",
+  "data_commit": "2026-12-25T03:09:03Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d29b2994",
+    "data": "2026-12-25",
+    "assunto": "fix(e2e): registra a revisão das duas migrations do cliente.respondeu no banco de teste (#4566)"
+   },
+   {
+    "sha": "6c91bd87",
+    "data": "2026-12-25",
+    "assunto": "docs(auditoria): separa C-MANTIDO dos orfaos com decisao registrada (#4484)"
+   },
    {
     "sha": "d2562994",
     "data": "2026-12-25",
@@ -121,19 +131,9 @@
     "sha": "e568a975",
     "data": "2026-12-23",
     "assunto": "fix(edge): tira sync-call-records de novo e destrava a publicação (#4477)"
-   },
-   {
-    "sha": "65b6914c",
-    "data": "2026-12-23",
-    "assunto": "fix(webhook): grava resposta dada fora do Zapp em conversa @lid (#4476)"
-   },
-   {
-    "sha": "de9cb700",
-    "data": "2026-12-22",
-    "assunto": "docs(estado): registro reconhece o motor do Talk X como chamador das edges de cron (#4469)"
    }
   ],
-  "arquivos_mudados_7d": 532,
+  "arquivos_mudados_7d": 533,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 130
+    "mudancas": 128
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15615,
   "arquivos_codigo": 5721,
-  "linhas_codigo": 1052181,
+  "linhas_codigo": 1052187,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -680,7 +680,7 @@
   },
   "scripts/e2e-isolated": {
    "arquivos": 40,
-   "linhas": 6538
+   "linhas": 6544
   },
   "scripts/edge-deploy": {
    "arquivos": 32,
