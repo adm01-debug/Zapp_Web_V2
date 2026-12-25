@@ -62,7 +62,7 @@ describe('AcessosTab — tentativas de login e desbloqueio', () => {
   it('mostra quem está bloqueado agora, com e-mail, tentativas e origem', async () => {
     renderTab();
 
-    await waitFor(() => expect(screen.getByText('atendente@exemplo.com.br')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('a***@exemplo.com.br')).toBeTruthy());
     expect(screen.getByText('1 acesso(s) bloqueado(s) agora.')).toBeTruthy();
     expect(screen.getByText(/Bloqueado até/)).toBeTruthy();
     expect(screen.getByText('Livre')).toBeTruthy();
@@ -71,14 +71,14 @@ describe('AcessosTab — tentativas de login e desbloqueio', () => {
     expect(screen.getByText('5')).toBeTruthy();
   });
 
-  it('desbloquear chama admin_unlock_login com o e-mail da linha, depois de confirmar', async () => {
+  it('desbloquear chama admin_unlock_login com o mascarado da linha, depois de confirmar', async () => {
     renderTab();
 
-    await waitFor(() => expect(screen.getByText('atendente@exemplo.com.br')).toBeTruthy());
-    fireEvent.click(screen.getByLabelText('Desbloquear acesso de atendente@exemplo.com.br'));
+    await waitFor(() => expect(screen.getByText('a***@exemplo.com.br')).toBeTruthy());
+    fireEvent.click(screen.getByLabelText('Desbloquear acesso de a***@exemplo.com.br'));
 
-    // A confirmação diz que o contador de tentativas vai ser apagado (a RPC faz DELETE).
-    expect(screen.getByText(/contador de tentativas de atendente@exemplo.com.br será apagado/)).toBeTruthy();
+    // A confirmacao diz que o contador de tentativas vai ser apagado (a RPC faz DELETE).
+    expect(screen.getByText(/contador de tentativas de a\*\*\*@exemplo\.com\.br ser. apagado/)).toBeTruthy();
     expect(mockRpc).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Desbloquear' }));
@@ -86,6 +86,8 @@ describe('AcessosTab — tentativas de login e desbloqueio', () => {
     await waitFor(() =>
       expect(mockRpc).toHaveBeenCalledWith('admin_unlock_login', { p_email: 'a***@exemplo.com.br' }),
     );
+    expect(toast.success).toHaveBeenCalled();
+  });
     expect(toast.success).toHaveBeenCalled();
   });
 
