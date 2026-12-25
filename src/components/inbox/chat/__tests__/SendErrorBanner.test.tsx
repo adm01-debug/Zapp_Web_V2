@@ -19,7 +19,14 @@ vi.mock('framer-motion', async (importOriginal) => {
   return { ...actual, useReducedMotion: () => controle.reduzido };
 });
 
+const IDADE_FALHA_ANTIGA_MS = 24 * 60 * 60 * 1000;
+
 beforeEach(() => {
+  // O banner usa o relógio real para a idade da falha (E028). As falhas deste
+  // arquivo seguem carimbadas em 11/10/2026, então o agora é fixado logo depois
+  // delas para que nenhuma apareça como "falha antiga".
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-10-11T10:00:30.000Z').getTime());
   controle.reduzido = false;
   toastMock.mockClear();
 });
@@ -41,6 +48,7 @@ const MEU_PERFIL = 'b0000000-0000-0000-0000-000000000001';
 
 /** Falha do PRÓPRIO atendente: desde a E028 o banner só conta estas. */
 function falha(over: Partial<Message> = {}): Message {
+  void IDADE_FALHA_ANTIGA_MS;
   return msg({ status: 'failed', agent_id: MEU_PERFIL, ...over } as Partial<Message>);
 }
 
