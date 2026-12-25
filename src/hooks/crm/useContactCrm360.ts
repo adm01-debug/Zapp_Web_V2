@@ -1,5 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import { getLogger } from '@/lib/logger';
+
+const log = getLogger('contact-crm360');
 
 export interface Crm360Deal {
   id: string;
@@ -197,11 +201,16 @@ export function useAdvanceDealStage(contactId: string | null | undefined) {
     mutationFn: async ({ dealId, nextStageId, nextStageName }: { dealId: string; nextStageId: string; nextStageName: string }) => {
       const { error } = await supabase.from('sales_deals').update({ stage_id: nextStageId }).eq('id', dealId);
       if (error) throw error;
-      await supabase.from('deal_activities').insert({
+      const { error: activityError } = await supabase.from('deal_activities').insert({
         deal_id: dealId,
         activity_type: 'stage_change',
         description: `Movido para ${nextStageName}`,
       });
+      // A etapa já mudou: não desfaz nem falha a mutação, só avisa que o histórico ficou sem o registro.
+      if (activityError) {
+        log.error('Etapa alterada sem registro no histórico', activityError);
+        toast.warning('Etapa alterada, mas o histórico do negócio não foi registrado');
+      }
     },
     onSuccess: () => {
       if (contactId) queryClient.invalidateQueries({ queryKey: contactCrm360Key(contactId) });
