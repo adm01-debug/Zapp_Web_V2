@@ -8,6 +8,8 @@
 --   drop function if exists public.user_roles_guard_admin_floor();
 --   drop function if exists public.admin_add_role(uuid, public.app_role);
 --   drop policy if exists "Admins can write roles" on public.user_roles;
+--   grant insert, update, delete on public.user_roles to authenticated;
+--   drop policy if exists "Admins read all roles" on public.user_roles;
 --   create policy "Only admins can manage roles" on public.user_roles for all to authenticated
 --     using (public.has_role(auth.uid(), 'admin'::public.app_role))
 --     with check (public.has_role(auth.uid(), 'admin'::public.app_role));
@@ -120,14 +122,18 @@ grant execute on function public.require_recent_reauth(text) to authenticated, s
 drop policy if exists "Only admins can manage roles" on public.user_roles;
 drop policy if exists "Admins can write roles" on public.user_roles;
 
--- Escrita direta negada. A autorizacao real fica nas RPCs SECURITY DEFINER.
-create policy "Admins can write roles"
-  on public.user_roles for all to authenticated
-  using (false)
-  with check (false);
+-- O que sobra aqui e SO leitura de admin (`using`), para a aba de usuarios nao
+-- ficar em branco. Como as policies permissivas se somam, nenhum `using` desta
+-- tabela consegue barrar o INSERT/UPDATE/DELETE -- a escrita de papel e barrada
+-- por `REVOKE INSERT, UPDATE, DELETE` (que nao e afetado por policy).
+create policy "Admins read all roles"
+  on public.user_roles for select to authenticated
+  using (public.is_admin(auth.uid()));
 
--- A leitura continua como antes (a policy de SELECT nao e tocada aqui; se
--- existir outra policy de SELECT para admin, ela segue valendo).
+revoke insert, update, delete, truncate on public.user_roles from authenticated, anon;
+
+comment on table public.user_roles is
+  'E032: escrita somente pelas RPCs admin_add_role/admin_remove_role/admin_set_role (SECURITY DEFINER). authenticated tem apenas SELECT.';
 
 create or replace function public.admin_add_role(_user_id uuid, _role public.app_role)
 returns table(out_user_id uuid, out_old_role public.app_role, out_new_role public.app_role)
@@ -347,13 +353,10 @@ begin
   if has_table_privilege('anon', 'public.reauth_confirmations', 'SELECT') then
     raise exception 'pos: anon ainda le reauth_confirmations';
   end if;
-  if exists (
-    select 1 from pg_policy
-     where polrelid = 'public.user_roles'::regclass
-       and polcmd = 'w'
-       and coalesce(polwithcheck::text, '') not like '%false%'
-  ) then
-    raise exception 'pos: ainda ha policy de escrita aberta em user_roles';
+  if has_table_privilege('authenticated', 'public.user_roles', 'INSERT')
+     or has_table_privilege('authenticated', 'public.user_roles', 'UPDATE')
+     or has_table_privilege('authenticated', 'public.user_roles', 'DELETE') then
+    raise exception 'pos: authenticated ainda escreve direto em user_roles';
   end if;
 end;
 $pos$;
