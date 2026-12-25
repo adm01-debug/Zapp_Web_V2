@@ -69,7 +69,7 @@ SQL
 
 recusa_como() {
   local label="$1" role="$2" who="$3" sql="$4" out
-  out="$(erro_como "$role" "$who" "$sql" | grep -E "^psql:|ERROR|ERRO" | head -n1)"
+  out="$({ erro_como "$role" "$who" "$sql" || true; } | grep -E "^psql:|ERROR|ERRO" | head -n1)"
   case "$out" in
     *ERROR*|*ERRO*) printf '[PASS] %s\n' "$label" ;;
     *) fail "$label: esperava recusa, obtido '$(printf '%s' "$out" | tr '\n' ' ' | cut -c1-160)'" ;;
@@ -78,7 +78,7 @@ recusa_como() {
 
 aceita_como() {
   local label="$1" role="$2" who="$3" sql="$4" out
-  out="$(erro_como "$role" "$who" "$sql" | grep -E "^psql:|ERROR|ERRO" | head -n1)"
+  out="$({ erro_como "$role" "$who" "$sql" || true; } | grep -E "^psql:|ERROR|ERRO" | head -n1)"
   case "$out" in
     *ERROR*|*ERRO*) fail "$label: recusou ($(printf '%s' "$out" | tr '\n' ' ' | cut -c1-200))" ;;
     '') printf '[PASS] %s\n' "$label" ;;
@@ -251,7 +251,7 @@ recusa_como 'CHECK recusa IPv4 invalido na gravacao' postgres '' \
   "insert into public.ip_whitelist (ip_address) values ('999.999.999.999');"
 recusa_como 'CHECK recusa faixa nao canonica na gravacao' postgres '' \
   "insert into public.ip_whitelist (ip_address) values ('10.0.0.1/8');"
-aceita_como 'CHECK aceita faixa nova' postgres '' \
+aceita_como 'CHECK aceita faixa nova' postgres '11111111-1111-1111-1111-111111111111' \
   "insert into public.ip_whitelist (ip_address, description) values ('192.0.2.0/24', 'faixa de teste');"
 
 # --- 2) resolve_network_policy por faixa e familia -------------------------
