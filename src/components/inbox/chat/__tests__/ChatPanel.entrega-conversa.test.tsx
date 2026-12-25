@@ -211,6 +211,8 @@ function msg(over: Partial<Message> = {}): Message {
     id: `m-${Math.random().toString(36).slice(2)}`,
     content: '',
     sender: 'agent',
+    // E028: o banner só conta falha do próprio atendente.
+    agent_id: 'perfil-do-teste',
     timestamp: new Date('2026-10-11T10:00:00.000Z'),
     type: 'text',
     created_at: '2026-10-11T10:00:00.000Z',
@@ -218,6 +220,17 @@ function msg(over: Partial<Message> = {}): Message {
     ...over,
   } as Message;
 }
+
+beforeEach(() => {
+  // E028: o banner calcula a idade da falha com o relógio real. As mensagens
+  // deste arquivo são carimbadas em 11/10/2026, então o agora fica logo depois.
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-10-11T10:00:30.000Z').getTime());
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 function renderPanel(messages: Message[], onSendMessage: (content: string) => void = vi.fn()) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
