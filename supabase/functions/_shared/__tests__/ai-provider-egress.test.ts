@@ -29,7 +29,8 @@ Deno.test("IA-EGRESS-001: endpoint de provedor exige https público sem credenci
     "http://api.deepseek.com/v1/chat/completions", // http
     "https://user:pass@api.openai.com/v1", // credencial embutida
     "https://api.openai.com:8080/v1", // porta não padrão
-    "https://localhost/v1", // hostname interno
+    "https://localhost/v1",
+    "https://0x7f.1/v1", // hostname interno
     "https://api.internal/v1", // sufixo interno
     "https://api.local/v1", // sufixo interno
     "https://api", // sem domínio público
@@ -375,6 +376,45 @@ Deno.test("IA-EGRESS-001: assertAiProviderEndpoint aceita os endpoints públicos
   for (const endpoint of PROVIDER_ENDPOINTS) {
     const url = assertAiProviderEndpoint(endpoint);
     assertEquals(url.hostname, new URL(endpoint).hostname);
+  }
+});
+
+Deno.test("E027: host fora do formato permitido é recusado (percent-encoding, full-width, IP abreviado)", () => {
+  for (const endpoint of [
+    // o parser WHATWG converte estes três em 127.0.0.1 — a guarda tem de ver o texto.
+    "https://%31%32%37.0.0.1/v1",
+    "https://%4c%4f%43%41%4c%48%4f%53%54/v1",
+    "https://\uff11\uff12\uff17.0.0.1/v1",
+    "https://127.1/v1",
+    "https://127.0.0.1:443/v1",
+    "https://localhost./v1",
+    "https://localhost/v1",
+    "https://10.0.0.7/v1",
+    "https://0x7f.1/v1",
+    "https:\\evil.com/v1",
+    "https://evil.com\\\\@api.openai.com/v1",
+    "https://api..openai.com/v1",
+    "https://-api.openai.com/v1",
+    "https://api.openai.com |evil/v1",
+  ]) {
+    const result = validateAiProviderEndpoint(endpoint);
+    assertEquals(result.ok, false, `deveria recusar ${endpoint}`);
+  }
+});
+
+Deno.test("E027: provedores reais continuam aceitos (incluindo punycode e :443)", () => {
+  for (const endpoint of [
+    ...PROVIDER_ENDPOINTS,
+    "https://api.openai.com/v1/chat/completions",
+    "https://api.groq.com/openai/v1/chat/completions",
+    "https://ai.gateway.lovable.dev/v1",
+    "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+    "https://api.deepseek.com:443/v1",
+    "https://xn--bcher-kva.example.com/v1",
+    "https://api-v2.example.com/v1/v1.0",
+    "https://a.b.co/v1?x=1",
+  ]) {
+    assertEquals(validateAiProviderEndpoint(endpoint).ok, true, endpoint);
   }
 });
 
