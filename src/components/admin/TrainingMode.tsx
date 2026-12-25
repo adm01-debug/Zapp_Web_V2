@@ -54,6 +54,14 @@ const SCENARIOS = [
  * gravar a nota por UPDATE direto (E029). Agora nem o calculo nem a gravacao passam
  * pelo cliente.
  */
+type ResultadoConclusao = {
+  id: string;
+  score: number | null;
+  feedback: string | null;
+  status: string;
+  completed_at: string | null;
+};
+
 export function TrainingMode() {
   const [activeSession, setActiveSession] = useState<string | null>(null);
   const [scenario, setScenario] = useState<typeof SCENARIOS[0] | null>(null);
@@ -142,9 +150,10 @@ export function TrainingMode() {
       try {
         const { data, error } = await supabase.rpc('complete_training_session', {
           p_session_id: activeSession,
-        });
+        } as never);
         if (error) throw error;
-        const resultado = Array.isArray(data) ? data[0] : data;
+        const linhas = data as unknown as ResultadoConclusao[] | ResultadoConclusao | null;
+        const resultado = Array.isArray(linhas) ? linhas[0] : linhas;
         setScore(resultado?.score ?? null);
         setFeedback(resultado?.feedback ?? '');
       } catch (erro) {
