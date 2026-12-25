@@ -1,0 +1,33 @@
+// Copyright 2018-2024 the Deno authors. All rights reserved. MIT license.
+// This module is browser compatible.
+import { format } from "../internal/format.ts";
+import { AssertionError } from "./assertion_error.ts";
+
+/**
+ * Make an assertion that `actual` is greater than or equal to `expected`.
+ * If not then throw.
+ *
+ * @example
+ * ```ts
+ * import { assertGreaterOrEqual } from "https://deno.land/std@$STD_VERSION/assert/assert_greater_or_equal.ts";
+ *
+ * assertGreaterOrEqual(2, 1); // Doesn't throw
+ * assertGreaterOrEqual(1, 1); // Doesn't throw
+ * assertGreaterOrEqual(0, 1); // Throws
+ * ```
+ */
+export function assertGreaterOrEqual<T>(
+  actual: T,
+  expected: T,
+  msg?: string,
+) {
+  if (actual >= expected) return;
+
+  const actualString = format(actual);
+  const expectedString = format(expected);
+  throw new AssertionError(
+    msg ?? `Expect ${actualString} >= ${expectedString}`,
+  );
+}
+
+// denoCacheMetadata={"headers":{"x-content-type-options":"nosniff","cross-origin-resource-policy":"same-origin","x-deno-trace-id":"34dee9e3ec41ce1482e477a6d20fab7f","x-frame-options":"DENY","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; sandbox","nel":"{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}","date":"Tue, 22 Dec 2026 15:05:09 GMT","age":"437017","last-modified":"Thu, 27 Aug 2026 16:21:31 GMT","server":"cloudflare,deployd","server-timing":"fetchSource;dur=4650","report-to":"{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://b.nel.cloudflare.com/report?s=v2%3ATQ%2FXn8vvkIA5P8o8","cache-control":"public, max-age=31536000, immutable","cross-origin-embedder-policy":"same-origin","cross-origin-opener-policy":"same-origin","accept-ranges":"bytes","cf-cache-status":"HIT","content-type":"application/typescript; charset=utf-8","etag":"\"ed5b8e142bf376521c6a5ba5b0f867bf\"","referrer-policy":"strict-origin-when-cross-origin","cache-status":"deno; hit","strict-transport-security":"max-age=63072000; includeSubDomains; preload","access-control-allow-origin":"*","cf-ray":"a6e005e6a8dbfe9c-AMS","via":"HTTP/2 ams.vultr.prod.deno-cluster.net","access-control-allow-methods":"GET, HEAD","access-control-allow-headers":"*","content-length":"904"},"url":"https://deno.land/std@0.224.0/assert/assert_greater_or_equal.ts","time":1798176787}

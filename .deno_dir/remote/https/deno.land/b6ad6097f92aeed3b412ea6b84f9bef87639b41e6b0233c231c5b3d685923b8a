@@ -1,0 +1,44 @@
+// Copyright 2018-2024 the Deno authors. All rights reserved. MIT license.
+// This module is browser compatible.
+
+import { CAN_NOT_DISPLAY } from "./_constants.ts";
+import { equal } from "./equal.ts";
+import { AssertionError } from "./assertion_error.ts";
+
+/**
+ * Make an assertion that `actual` and `expected` are not equal, deeply.
+ * If not then throw.
+ *
+ * Type parameter can be specified to ensure values under comparison have the same type.
+ *
+ * @example
+ * ```ts
+ * import { assertNotEquals } from "https://deno.land/std@$STD_VERSION/assert/assert_not_equals.ts";
+ *
+ * assertNotEquals(1, 2); // Doesn't throw
+ * assertNotEquals(1, 1); // Throws
+ * ```
+ */
+export function assertNotEquals<T>(actual: T, expected: T, msg?: string) {
+  if (!equal(actual, expected)) {
+    return;
+  }
+  let actualString: string;
+  let expectedString: string;
+  try {
+    actualString = String(actual);
+  } catch {
+    actualString = CAN_NOT_DISPLAY;
+  }
+  try {
+    expectedString = String(expected);
+  } catch {
+    expectedString = CAN_NOT_DISPLAY;
+  }
+  const msgSuffix = msg ? `: ${msg}` : ".";
+  throw new AssertionError(
+    `Expected actual: ${actualString} not to be: ${expectedString}${msgSuffix}`,
+  );
+}
+
+// denoCacheMetadata={"headers":{"cache-control":"public, max-age=31536000, immutable","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; sandbox","date":"Tue, 22 Dec 2026 15:05:09 GMT","last-modified":"Thu, 27 Aug 2026 16:21:31 GMT","x-content-type-options":"nosniff","x-frame-options":"DENY","access-control-allow-origin":"*","cross-origin-opener-policy":"same-origin","x-deno-trace-id":"55760ad65144e9ae7d6f43e0ade5db7b","cf-cache-status":"HIT","referrer-policy":"strict-origin-when-cross-origin","cross-origin-resource-policy":"same-origin","report-to":"{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://b.nel.cloudflare.com/report?s=v2%3A6ncWvSN3CRp%2FN9zGZS","etag":"\"34291eb889da661864df58552f494f35\"","access-control-allow-methods":"GET, HEAD","strict-transport-security":"max-age=63072000; includeSubDomains; preload","server":"cloudflare,deployd","age":"224902","content-type":"application/typescript; charset=utf-8","via":"HTTP/2 ams.vultr.prod.deno-cluster.net","access-control-allow-headers":"*","cf-ray":"a6e005e85d9dfe9c-AMS","nel":"{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}","accept-ranges":"bytes","content-length":"1205","server-timing":"fetchSource;dur=4649","cross-origin-embedder-policy":"same-origin","cache-status":"deno; hit"},"url":"https://deno.land/std@0.224.0/assert/assert_not_equals.ts","time":1798176787}

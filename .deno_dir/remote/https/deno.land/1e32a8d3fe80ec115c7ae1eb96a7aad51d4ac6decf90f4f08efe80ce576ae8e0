@@ -1,0 +1,29 @@
+// Copyright 2018-2024 the Deno authors. All rights reserved. MIT license.
+// This module is browser compatible.
+import { AssertionError } from "./assertion_error.ts";
+
+/**
+ * Make an assertion that actual includes expected. If not
+ * then throw.
+ *
+ * @example
+ * ```ts
+ * import { assertStringIncludes } from "https://deno.land/std@$STD_VERSION/assert/assert_string_includes.ts";
+ *
+ * assertStringIncludes("Hello", "ello"); // Doesn't throw
+ * assertStringIncludes("Hello", "world"); // Throws
+ * ```
+ */
+export function assertStringIncludes(
+  actual: string,
+  expected: string,
+  msg?: string,
+) {
+  if (!actual.includes(expected)) {
+    const msgSuffix = msg ? `: ${msg}` : ".";
+    msg = `Expected actual: "${actual}" to contain: "${expected}"${msgSuffix}`;
+    throw new AssertionError(msg);
+  }
+}
+
+// denoCacheMetadata={"headers":{"cross-origin-opener-policy":"same-origin","age":"224902","cache-status":"deno; hit","content-length":"807","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; sandbox","last-modified":"Thu, 27 Aug 2026 16:21:31 GMT","server-timing":"fetchSource;dur=5222","via":"HTTP/2 ams.vultr.prod.deno-cluster.net","strict-transport-security":"max-age=63072000; includeSubDomains; preload","content-type":"application/typescript; charset=utf-8","referrer-policy":"strict-origin-when-cross-origin","etag":"\"4b46028a8b30adca5c99ba5bc29ab6d7\"","cache-control":"public, max-age=31536000, immutable","accept-ranges":"bytes","cross-origin-resource-policy":"same-origin","server":"cloudflare,deployd","nel":"{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}","access-control-allow-headers":"*","cf-cache-status":"HIT","access-control-allow-methods":"GET, HEAD","x-content-type-options":"nosniff","cross-origin-embedder-policy":"same-origin","cf-ray":"a6e005eb8a16fe9c-AMS","date":"Tue, 22 Dec 2026 15:05:09 GMT","x-frame-options":"DENY","access-control-allow-origin":"*","x-deno-trace-id":"ef11eae2ba5cf43d8567c9a18f04b442","report-to":"{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://b.nel.cloudflare.com/report?s=v2%3A%2Bm%2FMjNTMu3fFooMxOegRvw"},"url":"https://deno.land/std@0.224.0/assert/assert_string_includes.ts","time":1798176787}

@@ -58,6 +58,16 @@ const BLOCKED_HOSTNAME_SUFFIXES = [
 ] as const;
 
 /**
+ * Formato permitido do host (E027): lista POSITIVA de rótulos DNS em ASCII
+ * minúsculo separados por ponto. `xn--` (punycode) continua válido porque é
+ * ASCII; `%`, dígitos full-width e rótulo vazio ficam de fora.
+ *
+ * A mesma regra está em `public.ai_provider_endpoint_is_safe`
+ * (migration `20261223150000_x360_endpoint_host_formato_permitido.sql`).
+ */
+const HOST_FORMAT = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/;
+
+/**
  * ALLOWLIST de credenciais de provedor (IA-EGRESS-001).
  *
  * Só estes nomes de secret podem ser lidos do ambiente como chave de provedor de
@@ -154,6 +164,24 @@ export function validateAiProviderEndpoint(raw: string): AiEndpointValidation {
     return { ok: false, reason: "endpoint excede o tamanho máximo" };
   }
 
+  // Barra invertida não é parte de URL válida e alguns parsers a tratam como `/`
+  // (`https:/\evil.com` viraria autoridade dupla).
+  if (trimmed.includes("\\")) {
+    return { ok: false, reason: "endpoint contém barra invertida" };
+  }
+  if (!trimmed.startsWith("https://")) {
+    return { ok: false, reason: "endpoint precisa ser https" };
+  }
+
+  // Autoridade CRUA (o que o painel digitou), antes de qualquer normalização:
+  // o parser WHATWG converte `%31%32%37.0.0.1` e dígitos full-width em IP, então
+  // a lista positiva tem de ser aplicada no texto, não no `url.hostname`.
+  const autoridadeCrua = trimmed.slice("https://".length).split(/[/?#]/, 1)[0] ?? "";
+  const hostCru = autoridadeCrua.replace(/:\d+$/, "");
+  if (!HOST_FORMAT.test(hostCru)) {
+    return { ok: false, reason: "endpoint usa host fora do formato permitido" };
+  }
+
   let url: URL;
   try {
     url = new URL(trimmed);
@@ -161,6 +189,8 @@ export function validateAiProviderEndpoint(raw: string): AiEndpointValidation {
     return { ok: false, reason: "endpoint não é uma URL válida" };
   }
 
+  // `https://` já foi exigido no texto cru; o parser pode ter lido outra coisa
+  // (ex.: `https:/\host`), então a checagem continua aqui como defesa em profundidade.
   if (url.protocol !== "https:") {
     return { ok: false, reason: "endpoint precisa ser https" };
   }

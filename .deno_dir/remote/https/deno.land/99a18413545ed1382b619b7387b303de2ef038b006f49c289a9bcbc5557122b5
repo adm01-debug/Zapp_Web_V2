@@ -1,0 +1,29 @@
+// Copyright 2018-2024 the Deno authors. All rights reserved. MIT license.
+// This module is browser compatible.
+import { AssertionError } from "./assertion_error.ts";
+
+/**
+ * Make an assertion that actual is not null or undefined.
+ * If not then throw.
+ *
+ * @example
+ * ```ts
+ * import { assertExists } from "https://deno.land/std@$STD_VERSION/assert/assert_exists.ts";
+ *
+ * assertExists("something"); // Doesn't throw
+ * assertExists(undefined); // Throws
+ * ```
+ */
+export function assertExists<T>(
+  actual: T,
+  msg?: string,
+): asserts actual is NonNullable<T> {
+  if (actual === undefined || actual === null) {
+    const msgSuffix = msg ? `: ${msg}` : ".";
+    msg =
+      `Expected actual: "${actual}" to not be null or undefined${msgSuffix}`;
+    throw new AssertionError(msg);
+  }
+}
+
+// denoCacheMetadata={"headers":{"cf-ray":"a6e005e6a8d4fe9c-AMS","cache-status":"deno; hit","accept-ranges":"bytes","cross-origin-opener-policy":"same-origin","referrer-policy":"strict-origin-when-cross-origin","last-modified":"Thu, 27 Aug 2026 16:21:31 GMT","report-to":"{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://b.nel.cloudflare.com/report?s=v2%3Ace5GGX%2FBZYbTrLrPnm","content-length":"795","date":"Tue, 22 Dec 2026 15:05:09 GMT","cache-control":"public, max-age=31536000, immutable","server":"cloudflare,deployd","x-deno-trace-id":"d5d7591dad0f9a6588177e71743b293f","access-control-allow-origin":"*","strict-transport-security":"max-age=63072000; includeSubDomains; preload","server-timing":"fetchSource;dur=4588","x-frame-options":"DENY","access-control-allow-headers":"*","cf-cache-status":"HIT","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; sandbox","content-type":"application/typescript; charset=utf-8","cross-origin-resource-policy":"same-origin","nel":"{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}","x-content-type-options":"nosniff","via":"HTTP/2 ams.vultr.prod.deno-cluster.net","access-control-allow-methods":"GET, HEAD","age":"224901","etag":"\"245a8b55754ef418a2be745fc618d894\"","cross-origin-embedder-policy":"same-origin"},"url":"https://deno.land/std@0.224.0/assert/assert_exists.ts","time":1798176787}

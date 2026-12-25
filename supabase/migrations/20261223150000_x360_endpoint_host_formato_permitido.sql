@@ -31,21 +31,23 @@ AS $$
       AND position(chr(92) in endpoint) = 0
       -- só ASCII imprimível: dígito full-width, espaço ideográfico e afins saem.
       AND endpoint ~ '^[\x21-\x7E]+$'
+      AND endpoint !~ '^https://#'
       -- autoridade = tudo entre `//` e a primeira `/`, `?` ou `#`, ainda no texto
-      -- cru (antes de qualquer normalização do parser).
+      -- cru (antes de qualquer normalização do parser). Trecho após `#` (fragmento)
+      -- nao entra na autoridade, por isso o corte por `#`.
       AND (
         CASE
-          WHEN split_part(split_part(substr(endpoint, 9), '/', 1), '?', 1) ~ '^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$'
+          WHEN split_part(split_part(split_part(substr(endpoint, 9), '/', 1), '?', 1), '#', 1) ~ '^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$'
             THEN true
           -- lista positiva do host ACEITA :443 explícito (o TS permite "" e "443").
-          WHEN split_part(split_part(substr(endpoint, 9), '/', 1), '?', 1) ~ '^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z0-9]([a-z0-9-]*[a-z0-9])?:443$'
+          WHEN split_part(split_part(split_part(substr(endpoint, 9), '/', 1), '?', 1), '#', 1) ~ '^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z0-9]([a-z0-9-]*[a-z0-9])?:443$'
             THEN true
           ELSE false
         END
       )
       -- `127.1` (IPv4 abreviado) e qualquer autoridade começando por dígito + ponto
       -- continuam recusadas mesmo que passassem a lista positiva.
-      AND split_part(split_part(substr(endpoint, 9), '/', 1), '?', 1) !~ '^[0-9]'
+      AND split_part(split_part(split_part(substr(endpoint, 9), '/', 1), '?', 1), '#', 1) !~ '^[0-9]'
       AND endpoint !~ '^https://\['
       -- hostname interno/localhost: a lista positiva aceita `localhost` (tem um
       -- rótulo só? não: o regex exige ao menos um ponto), mas `localhost.com.br`
