@@ -31,12 +31,7 @@ export interface TentativaDeLogin {
   locked_until: string | null;
 }
 
-/** Mascara de e-mail no mesmo formato do banco (para rotulos e mensagens). */
-export function mascararEmail(email: string): string {
-  const at = email.lastIndexOf('@');
-  if (at <= 0) return '***';
-  return `${email.slice(0, 1)}***@${email.slice(at + 1)}`;
-}
+
 
 
 /** Quantas linhas a aba lista — as mais recentes primeiro. */
@@ -82,8 +77,8 @@ export function useBloqueiosDeLogin() {
 
   const desbloquear = useCallback(
     async (email: string) => {
-      // O chamador entrega o e-mail COMPLETO (da linha da tabela, nao da tela):
-      // a RPC admin_unlock_login procura a chave exata em login_attempts.
+      // O chamador entrega o e-mail MASCARADO que a RPC de leitura devolveu: e o
+      // proprio banco que resolve o mascarado de volta para a chave real.
       if (emAndamento.current) return false;
       emAndamento.current = true;
       setDesbloqueando(email);
@@ -98,13 +93,15 @@ export function useBloqueiosDeLogin() {
         return false;
       }
 
-      toast.success(`Acesso de ${mascararEmail(email)} liberado.`);
+      toast.success(`Acesso de ${email} liberado.`);
       await refetch();
       return true;
     },
     [refetch],
   );
 
+  // A tela so conhece o e-mail mascarado: e o que a RPC devolve e o que a
+  // auditoria grava. O e-mail completo nunca chega ao navegador.
   return {
     tentativas: data ?? [],
     carregando: isLoading,
