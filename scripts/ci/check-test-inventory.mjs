@@ -69,6 +69,14 @@ function gitLsFilesOuDisco(relDir) {
 // Node sem bloco `run:` devem falhar no inventário em vez de entrar nesta lista.
 export const ALLOWLIST_NODE = new Set();
 
+// Harnesses shell de db-audit sem passo em db-guard.yml. A promoção é uma linha de
+// `run:` no workflow — decisão do dono do workflow, não desta PR.
+export const ALLOWLIST_SHELL = new Set([
+  // R3-SEC (autenticado sem papel): 27 politicas de SELECT de configuracao deixam de ser
+  // USING(true); prova que sem papel nao le, com papel le, anon nao le, e o Rollback restaura.
+  'scripts/db-audit/authenticated-sem-papel-nao-le.test.sh',
+]);
+
 // ── 1. .test.ts: disco vs ci.yml ───────────────────────────────────────────────
 
 const testTsOnDisk = gitLsFilesOuDisco('supabase/functions')
@@ -206,7 +214,7 @@ export function orfaosDoInventario() {
   }
 
   for (const f of testShOnDisk) {
-    if (!testShInGuard.has(f)) {
+    if (!testShInGuard.has(f) && !ALLOWLIST_SHELL.has(f)) {
       orphans.push({ file: f, yaml: 'db-guard.yml' });
     }
   }
