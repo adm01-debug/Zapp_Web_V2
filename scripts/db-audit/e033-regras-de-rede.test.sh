@@ -35,7 +35,7 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 fail() { printf '[FAIL] %s\n' "$1" >&2; exit 1; }
-psql_sql() { docker exec "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres -c "$1"; }
+psql_sql() { docker exec "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres -c "${1:?sql vazio}"; }
 psql_file() { docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres < "$1"; }
 
 expect_value() {
