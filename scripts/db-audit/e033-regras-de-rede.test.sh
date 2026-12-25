@@ -331,24 +331,20 @@ recusa_como 'admin nao consegue gravar IP invalido (CHECK vale tambem para admin
 psql_sql "update public.geo_blocking_settings set mode = 'disabled'" >/dev/null
 
 # --- 4) Bloqueio progressivo ----------------------------------------------
-docker exec "$container_name" psql -X -qAt -U postgres -d postgres -c "select 'ANTES', count(*) from public.login_attempts" 2>&1 | sed 's/^/[DBG] /'
-docker exec "$container_name" psql -X -qAt -U postgres -d postgres -c "select pg_get_functiondef('public.record_failed_login(text,text,text)'::regprocedure)" 2>&1 | grep -E "v_teto|CONSTANT|INTERVAL '60" | sed 's/^/[FUN] /'
 
-escalada="$(docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres 2>&1 <<'SQL' | sed -n 's/^NOTICE:  ESCALADA=//p'
-do $$
+escalada="$(docker exec "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres -c "
+do \$\$
 declare
   r record;
   v_partes text[] := '{}';
 begin
   for i in 1..9 loop
-    select 1 as dummy into r from public.record_failed_login('prog@exemplo.test', '203.0.113.9', 'teste') as q(x);
-    raise notice 'DBG i=% r=%', i, row_to_json(r);
+    select * into r from public.record_failed_login('prog@exemplo.test', '203.0.113.9', 'teste');
     v_partes := v_partes || coalesce(round(extract(epoch from (r.locked_until - now())) / 60)::int::text, '');
   end loop;
   raise notice 'ESCALADA=%', array_to_string(v_partes, ',');
-end $$;
-SQL
-)"
+end \$\$;" 2>&1 | sed -n 's/^NOTICE:  ESCALADA=//p')"
+"
 [[ "$escalada" != *ERROR* ]] || fail "escalada: erro '$(printf '%s' "$escalada" | tr '\n' ' ' | cut -c1-200)'"
 # Tentativas 1 a 4 sem bloqueio (fica vazio), 5..9 = 1,2,4,8,15.
 [[ "$escalada" == ",,,,1,2,4,8,15" ]] || fail "escalada: esperado ',,,,1,2,4,8,15', obtido '$escalada'"
