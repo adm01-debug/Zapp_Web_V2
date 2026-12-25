@@ -2056,3 +2056,6 @@ jobs:
 
       - name: Provar x100_motor_whitelist
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh
+
+      - name: Provar e028_mensagens_status_so_servidor
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/e028-mensagens-status-so-servidor.test.sh
