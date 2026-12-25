@@ -846,8 +846,8 @@
     },
     {
       "path": "supabase/functions/external-send-message/index.ts",
-      "bytes": 46756,
-      "sha256": "7386e9a2094134a81a153648f787c3e9de85a3ac0779d79f16b1a566a3af0fd5"
+      "bytes": 47331,
+      "sha256": "94ee61b6fdede2ffe95186d91a0522818d53ff2d789d6755785763543a8bed70"
     },
     {
       "path": "supabase/functions/fetch-link-preview/index.ts",
@@ -2499,7 +2499,7 @@
       "name": "external-send-message",
       "entrypoint": "supabase/functions/external-send-message/index.ts",
       "verify_jwt": false,
-      "source_sha256": "0d3af09fe2df1293743fa41eb8ada80588334d7838a59916039e5e6203f69cc9",
+      "source_sha256": "beb867bcfd2e9c2e46cdaba4c8329e3f964ff0b065a9110c1f17a329114f827f",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -3467,5 +3467,5 @@
       ]
     }
   ],
-  "manifest_sha256": "cfbdbac8efdcaccbfd6245964123e171c2331d0202e8e5f1182173f967dd8928"
+  "manifest_sha256": "5f6fc97dbbd576fee3348b5bb890e7e9866c360f450af7e19db408b7f4aba1d8"
 }
