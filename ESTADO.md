@@ -123,15 +123,12 @@ partir do código e falha quando:
 | `talkx-report` | E | — sem chamador no repositório — |
 | `talkx-scheduler` | C | `supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql:259` |
 | `talkx-send` | A | `src/hooks/integrations/useTalkX.ts:571` · `src/hooks/integrations/useTalkX.ts:587` · `src/hooks/integrations/useTalkX.ts:596` · `src/hooks/integrations/useTalkX.ts:605` · `src/hooks/integrations/useTalkXTemplates.ts:353` · `supabase/functions/talkx-scheduler/index.ts:346` · `supabase/migrations/20261001391230_talkx_engine_tick.sql:60` |
-<<<<<<< HEAD
 | `talkx-storage-purge` | C | `supabase/migrations/20261005111026_talkx_storage_purge_drain.sql:189` |
 | `tarefas-api` | D | `supabase/config.toml:147` |
 | `tarefas-inbox` | D | `supabase/config.toml:138` |
-=======
 | `talkx-storage-purge` | C | `supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql:259` |
 | `tarefas-api` | E | — sem chamador no repositório — |
 | `tarefas-inbox` | D | `supabase/config.toml:139` |
->>>>>>> 9e84c3c80e5 (feat(team-chat): arquiva grupo em vez de apagar e cria RPC + filtro no inbox)
 | `voice-agent` | A | `src/hooks/voice/processTranscript.ts:12` |
 | `voice-changer` | A | `src/components/inbox/VoiceChangerPicker.tsx:246` |
 | `voice-copilot-action` | E | — sem chamador no repositório — |
