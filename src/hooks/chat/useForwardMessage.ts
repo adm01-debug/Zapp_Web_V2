@@ -115,7 +115,7 @@ export function useForwardMessage({
     } catch (error) {
       log.error('Error fetching contacts:', error);
       if (contactsRef.current.length === 0) {
-        toast({ title: 'Nao foi possivel carregar os contatos', description: 'A lista ficou vazia. Tente novamente.', variant: 'destructive' });
+        toast({ title: 'Não foi possível carregar os contatos', description: 'A lista ficou vazia. Tente novamente.', variant: 'destructive' });
       }
     } finally {
       setIsLoading(false);
@@ -135,7 +135,7 @@ export function useForwardMessage({
     } catch (error) {
       log.error('Error fetching groups:', error);
       if (groupsRef.current.length === 0) {
-        toast({ title: 'Nao foi possivel carregar os grupos', description: 'A lista ficou vazia. Tente novamente.', variant: 'destructive' });
+        toast({ title: 'Não foi possível carregar os grupos', description: 'A lista ficou vazia. Tente novamente.', variant: 'destructive' });
       }
     }
   }, []);
