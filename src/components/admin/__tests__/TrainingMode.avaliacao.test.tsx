@@ -17,38 +17,34 @@ const estado = vi.hoisted(() => ({
   notaDoServidor: null as { score: number; feedback: string } | null,
   erroDoServidor: null as Error | null,
   chamadasRpc: [] as { fn: string; args: Record<string, unknown> }[],
+  // Mesmas regras da funcao SQL `training_session_score` (migration 20261223170000):
+  // detalhe >= 60 caracteres, proximo passo e empatia pelo texto.
+  calcularNota: (respostas: string[]) => {
+    const RE_ACAO = /\b(vou|irei|vamos|encaminh\w*|verific\w*|resolv\w*|solucion\w*|providenci\w*|ajust\w*|chec\w*|analis\w*)\b/i;
+    const RE_EMPATIA = /\b(entendo|entendi|compreendo|compreendi|desculpe|desculpa|sinto muito|lamento|imagino)\b/i;
+    const FALTAS: Record<string, string> = {
+      detalhe: 'detalhar mais a resposta (pelo menos 60 caracteres de contexto)',
+      acao: 'declarar o próximo passo do atendimento',
+      empatia: 'reconhecer a situação do cliente',
+    };
+    if (respostas.length === 0) {
+      return { score: 40, feedback: 'Nenhuma resposta do atendente foi registrada nesta sessão.' };
+    }
+    const criterios = ['detalhe', 'acao', 'empatia'];
+    const atende = (texto: string) => {
+      const t = texto.trim();
+      return [t.length >= 60, RE_ACAO.test(t), RE_EMPATIA.test(t)];
+    };
+    const atendidos = respostas.reduce((soma, r) => soma + atende(r).filter(Boolean).length, 0);
+    const score = Math.min(100, Math.max(40, 40 + Math.round((60 * atendidos) / (3 * respostas.length))));
+    if (score >= 80) {
+      return { score, feedback: 'Excelente! Respostas completas, com empatia e próximo passo claro.' };
+    }
+    const faltando = criterios.filter((_: string, i: number) => !respostas.every(r => atende(r)[i])).map((c: string) => FALTAS[c]);
+    const lista = faltando.length === 1 ? faltando[0] : `${faltando.slice(0, -1).join(', ')} e ${faltando[faltando.length - 1]}`;
+    return { score, feedback: `${score >= 60 ? 'Bom, mas faltou' : 'Precisa melhorar: faltou'} ${lista}.` };
+  },
 }));
-
-// Mesmas regras da funcao SQL `training_session_score` (migration 20261223170000):
-// detalhe >= 60 caracteres, proximo passo e empatia pelo texto.
-const RE_ACAO = /\b(vou|irei|vamos|encaminh\w*|verific\w*|resolv\w*|solucion\w*|providenci\w*|ajust\w*|chec\w*|analis\w*)\b/i;
-const RE_EMPATIA = /\b(entendo|entendi|compreendo|compreendi|desculpe|desculpa|sinto muito|lamento|imagino)\b/i;
-const FALTAS: Record<string, string> = {
-  detalhe: 'detalhar mais a resposta (pelo menos 60 caracteres de contexto)',
-  acao: 'declarar o próximo passo do atendimento',
-  empatia: 'reconhecer a situação do cliente',
-};
-
-function notaDoServidor(respostas: string[]): { score: number; feedback: string } {
-  if (respostas.length === 0) {
-    return { score: 40, feedback: 'Nenhuma resposta do atendente foi registrada nesta sessão.' };
-  }
-  const criterios = ['detalhe', 'acao', 'empatia'];
-  const atende = (texto: string) => {
-    const t = texto.trim();
-    return [t.length >= 60, RE_ACAO.test(t), RE_EMPATIA.test(t)];
-  };
-  const atendidos = respostas.reduce((soma, r) => soma + atende(r).filter(Boolean).length, 0);
-  const score = Math.min(100, Math.max(40, 40 + Math.round((60 * atendidos) / (3 * respostas.length))));
-  if (score >= 80) {
-    return { score, feedback: 'Excelente! Respostas completas, com empatia e próximo passo claro.' };
-  }
-  const faltando = criterios
-    .filter((_, i) => !respostas.every(r => atende(r)[i]))
-    .map(c => FALTAS[c]);
-  const lista = faltando.length === 1 ? faltando[0] : `${faltando.slice(0, -1).join(', ')} e ${faltando[faltando.length - 1]}`;
-  return { score, feedback: `${score >= 60 ? 'Bom, mas faltou' : 'Precisa melhorar: faltou'} ${lista}.` };
-}
 
 vi.mock('@/integrations/supabase/client', () => {
   type Resultado = { data: unknown; error: null };
