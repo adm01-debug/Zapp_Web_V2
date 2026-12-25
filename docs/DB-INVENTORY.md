@@ -40,13 +40,13 @@ confere que todo caminho listado é consumidor de verdade; ela não obriga a lis
 
 | Objeto | Quantidade |
 |---|---|
-| Tabelas (`tables`) | 270 |
+| Tabelas (`tables`) | 271 |
 | Views (`views`) | 17 |
-| Colunas (`columns`) | 3019 |
-| Funções (`functions`) | 598 |
-| Assinaturas de função (`function_signatures`) | 600 |
+| Colunas (`columns`) | 3031 |
+| Funções (`functions`) | 599 |
+| Assinaturas de função (`function_signatures`) | 601 |
 | Funções de gatilho (`trigger_functions`) | 129 |
-| Restrições de verificação (`check_constraints`) | 368 |
+| Restrições de verificação (`check_constraints`) | 376 |
 
 As tabelas estão inventariadas uma a uma na seção seguinte. Views, funções, colunas e restrições
 têm o inventário completo no catálogo (`supabase/schema-catalog.json`) e o manifesto com hash de
@@ -76,6 +76,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `ai_jobs` | Fila de jobs de IA (payload, idempotência, tentativas e estado) | ativo | `src/lib/aiJobs/status.ts`, `supabase/functions/_shared/__tests__/effect-reconcile.test.ts`, `supabase/functions/_shared/ai-jobs.ts` … |
 | `ai_model_prices` | Preço por fornecedor/modelo e unidade de cobrança de IA | ativo | `supabase/functions/_shared/ai-usage.ts`, `supabase/functions/talkx-ai/index.test.ts`, `supabase/functions/talkx-ai/index.ts` … |
 | `ai_providers` | Fornecedores de IA cadastrados (endpoint, modelo e referência do segredo) | ativo | `src/__tests__/rls-boundary.test.ts`, `src/components/dashboard/__tests__/AIToolsCard.test.tsx`, `src/components/dashboard/overview/AIToolsCard.tsx` … |
+| `ai_suggestion_outcomes` | Desfecho de cada sugestão de resposta da IA (gerada, aceita ou descartada), só com ids e contagens | ativo | `src/lib/aiSuggestionOutcome.ts`, `src/hooks/admin/useUtilidadeIa.ts` |
 | `ai_usage_logs` | Log de uso de IA por chamada (tokens, modelo e função) | ativo | `src/__tests__/rls-boundary.test.ts`, `src/components/admin/__tests__/AIUsageDashboard.estado-a11y.test.tsx`, `src/components/inbox/AIConversationAssistant.tsx` … |
 | `ai_usage_outbox` | Fila de saída de uso de IA para drenagem assíncrona | ativo | `supabase/functions/ai-usage-outbox-drain/index.ts`, `supabase/functions/_shared/ai-usage.ts` |
 | `allowed_countries` | Países liberados no bloqueio geográfico | ativo | `src/components/security/__tests__/GeoBlockingPanel.confirmacao.test.tsx`, `src/hooks/system/__tests__/useGeoBlocking.test.ts`, `src/hooks/system/useGeoBlocking.ts` … |
