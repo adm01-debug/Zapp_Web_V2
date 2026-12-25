@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "252515eb315dc778cd6dfe541ce8d3d454123c93",
+  "sha": "df31282166277860a596074b41b0019d0ed7c154",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-24 21:19 UTC",
-  "files_total": 15472,
-  "code_files": 8907,
-  "code_lines": 1361100
+  "generated_at": "2026-12-24 23:28 UTC",
+  "files_total": 15479,
+  "code_files": 8914,
+  "code_lines": 1362249
  },
  "version": "1.3.2",
- "facts_hash": "f82a298feef2ec3f",
+ "facts_hash": "39ab1823a13a18e1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,9 +368,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3219,
-   ".tsx": 2740,
-   ".ts": 2306,
+   ".sql": 3220,
+   ".tsx": 2743,
+   ".ts": 2309,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -22890,6 +22890,107 @@
     "comment": "X039/X041: trilha do efeito pedido.formalizado no Talk X. Uma linha por pedido do Champions, com o desfecho da atribuicao (atribuida, sem_contato, sem_valor, acima_do_teto, sem_envio_na_janela, duplicada, falhou) e a conversao gravada em talkx_conversions.",
     "origin": "migration"
    },
+   "ai_suggestion_outcomes": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+     },
+     {
+      "name": "request_id",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+     },
+     {
+      "name": "capability",
+      "type": "text not null default 'resposta_rapida'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+     },
+     {
+      "name": "event",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+     },
+     {
+      "name": "contact_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+     },
+     {
+      "name": "suggestion_count",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+     },
+     {
+      "name": "suggestion_index",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+     },
+     {
+      "name": "suggestion_type",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+     },
+     {
+      "name": "discard_reason",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+     },
+     {
+      "name": "latency_ms",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+     },
+     {
+      "name": "created_by",
+      "type": "uuid not null default auth.uid() references auth.users(id)",
+      "fk": "users.id",
+      "generated": "",
+      "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+     }
+    ],
+    "constraints": [
+     "constraint ai_suggestion_outcomes_request_id_check check (char_length(request_id) between 1 and 64)",
+     "constraint ai_suggestion_outcomes_event_check check (event in ('generated', 'accepted', 'discarded'))",
+     "constraint ai_suggestion_outcomes_discard_reason_check check (discard_reason is null or discard_reason in ('fechou', 'regerou', 'trocou_contato', 'desmontou', 'outro'))",
+     "constraint ai_suggestion_outcomes_suggestion_count_check check (suggestion_count is null or suggestion_count between 0 and 50)",
+     "constraint ai_suggestion_outcomes_suggestion_index_check check (suggestion_index is null or suggestion_index between 0 and 49)",
+     "constraint ai_suggestion_outcomes_suggestion_type_check check (suggestion_type is null or suggestion_type in ('direct', 'empathetic', 'followup'))",
+     "constraint ai_suggestion_outcomes_latency_check check (latency_ms is null or latency_ms between 0 and 86400000)",
+     "constraint ai_suggestion_outcomes_event_shape_check check ( (event = 'generated' and suggestion_count is not null and discard_reason is null and suggestion_index is null) or (event = 'accepted' and suggestion_index is not null and discard_reason is null) or (event = 'discarded' and discard_reason is …"
+    ],
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -29765,6 +29866,16 @@
     "using": "public.is_admin_or_supervisor(auth.uid())",
     "check": "public.is_admin_or_supervisor(auth.uid())",
     "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
+   },
+   {
+    "name": "ai_suggestion_outcomes_insert_own",
+    "table": "ai_suggestion_outcomes",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "created_by = (select auth.uid())",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -44132,6 +44243,27 @@
      "evento_inbox"
     ]
    },
+   "ai_utility_health": {
+    "args": "p_window_hours integer default 24",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_since timestamptz; v_gen bigint; v_acc bigint; v_disc bigint; v_offered bigint; v_avg_ms numeric; v_discard jsonb; v_sent bigint; v_igual bigint; v_pouco bigint; v_muito bigint; v_pos bigint; v_neg bigint; begin if auth.uid() is null then raise exception 'not_authenticated' using errcode = '42501'; end if; if not public.is_admin_or_supervisor(auth.uid()) then raise exception 'staff_required' using errcode = '42501'; end if; if p_window_hours is null or p_window_hours not in (24, 168, 720) then raise exception 'invalid_window_hours' using errcode = '22023'; end if; v_since := statement_timestamp() - make_interval(hours => p_window_hours); select count(distinct o.request_id) filter ( …",
+    "raises": [
+     "not_authenticated",
+     "staff_required",
+     "invalid_window_hours"
+    ],
+    "tables": [
+     "ai_suggestion_outcomes",
+     "copilot_feedback",
+     "v_discard",
+     "v_gen",
+     "v_sent"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -55408,6 +55540,14 @@
     "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
    },
    {
+    "name": "ai_suggestion_outcomes_created_at_idx",
+    "table": "ai_suggestion_outcomes",
+    "columns": "created_at desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -58665,6 +58805,7 @@
    "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
    "supabase/migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql",
    "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
+   "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -59041,6 +59182,7 @@
    "pode_fechar_sinais": "enabled",
    "queue_alert_dismissals": "enabled",
    "talkx_compra_evento": "enabled",
+   "ai_suggestion_outcomes": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "zz_prova_sem_rls": "enabled",
@@ -78178,6 +78320,46 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "ai_suggestion_outcomes",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "ai_suggestion_outcomes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete, truncate, references, trigger",
+    "object": "ai_suggestion_outcomes",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ai_utility_health",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ai_utility_health",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -85281,6 +85463,21 @@
     "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
    },
    {
+    "function": "ai_utility_health",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "function": "ai_utility_health",
+    "msg": "staff_required",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "function": "ai_utility_health",
+    "msg": "invalid_window_hours",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
     "function": "eventos_publicar",
     "msg": "chave_negocio_obrigatoria: %",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -85994,12 +86191,13 @@
     ],
     "rpc_transitive": [
      "ai_jobs_health",
+     "ai_utility_health",
      "get_crm_sync_health",
      "get_send_metrics",
      "instance_auth_event_series",
      "ops_metrics"
     ],
-    "deps_count": 48
+    "deps_count": 50
    },
    {
     "path": "",
@@ -89805,7 +90003,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2528,
+  "components_count": 2529,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -90206,6 +90404,10 @@
    {
     "name": "useSupervisorQueueActions",
     "file": "src/hooks/admin/useSupervisorQueueActions.ts"
+   },
+   {
+    "name": "useUtilidadeIa",
+    "file": "src/hooks/admin/useUtilidadeIa.ts"
    },
    {
     "name": "useVisaoGeralDeDepartamentos",
@@ -93659,8 +93861,8 @@
   },
   {
    "module": "src/components",
-   "files": 2526,
-   "lines": 426213,
+   "files": 2527,
+   "lines": 426463,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94010,8 +94212,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1214,
-   "lines": 192446,
+   "files": 1216,
+   "lines": 192689,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -94162,6 +94364,7 @@
     "useSearchInsights.ts: SearchInsightsPeriod, SEARCH_INSIGHTS_PERIODS, DEFAULT_SEARCH_INSIGHTS_PERIOD, SearchInsights, searchInsightsQueryKey, SearchInsightsError",
     "useSupervisorQueue.ts: OPEN_CONVERSATION_STATUSES, SUPERVISOR_PAGE_SIZE, DEFAULT_REFRESH_MS, SupervisorQueueRow, SupervisorQueueSummary, UseSupervisorQueueOptions",
     "useSupervisorQueueActions.ts: SupervisorQueueActions, useSupervisorQueueActions",
+    "useUtilidadeIa.ts: JanelaUtilidadeIa, JANELAS_UTILIDADE_IA, MotivoDeDescarte, SaudeDaUtilidadeIa, mapUtilidadeIa, mensagemDeFalhaDaUtilidade",
     "useVisaoGeralDeDepartamentos.ts: DepartamentoVisaoGeral, ResumoDeDepartamentos, CHAVE_VISAO_GERAL_DE_DEPARTAMENTOS, mapDepartamentos, departamentoPrecisaDeAtencao, resumirDepartamentos",
     "useAgentWorkload.ts: AgentWorkloadRow, AgentWorkloadMap, AGENT_WORKLOAD_KEY, useAgentWorkload",
     "goalCounts.ts: contarAtendidosNoPeriodo, contarEncerramentosNoPeriodo, taxaDeResolucao",
@@ -94182,8 +94385,7 @@
     "useRecentAnalyses.ts: RecentAnalysis, useRecentAnalyses, InsightPeriod, AIInsights, useAIInsights",
     "useRecentSentimentAlerts.ts: AlertSentiment, RecentSentimentAlert, DepartmentNegativeShare, useRecentSentimentAlerts",
     "useSentimentSummary.ts: SENTIMENT_SUMMARY_MIN_DAYS, SENTIMENT_SUMMARY_MAX_DAYS, SentimentSummaryBucket, SentimentSummary, mapSentimentSummary, useSentimentSummary",
-    "useSentimentTrend.ts: SentimentTrendDay, SentimentTrendWindow, SentimentTrendResult, useSentimentTrend",
-    "useAssistantGateway.ts: useAssistantGateway"
+    "useSentimentTrend.ts: SentimentTrendDay, SentimentTrendWindow, SentimentTrendResult, useSentimentTrend"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -94332,7 +94534,7 @@
   {
    "module": "src/integrations",
    "files": 7,
-   "lines": 20197,
+   "lines": 20198,
    "tables": [],
    "exports": [
     "client.ts: SUPABASE_ANON_KEY, GOOGLE_OAUTH_ENABLED, supabase, SupabaseClient",
@@ -94370,9 +94572,10 @@
   },
   {
    "module": "src/lib",
-   "files": 339,
-   "lines": 43732,
+   "files": 340,
+   "lines": 43860,
    "tables": [
+    "ai_suggestion_outcomes",
     "contacts",
     "conversation_tasks",
     "messages",
@@ -94384,6 +94587,7 @@
    "exports": [
     "a11y.ts: announceStatus, announceAlert",
     "aiDraftOrigin.ts: AiDraftSource, AiDraftOrigin, markAiDraftOrigin, takeAiDraftOrigin, restoreAiDraftOrigin, clearAiDraftOrigin",
+    "aiSuggestionOutcome.ts: AiSuggestionEvent, AiSuggestionDiscardReason, AiSuggestionType, AiSuggestionOutcomeInput, montarEvento, registrarDesfechoDaSugestao",
     "appRole.ts: APP_ROLE_VALUES, isAppRole",
     "audioMemeCategories.ts: AudioMemeCategory, AUDIO_MEME_CATEGORIES, AUDIO_MEME_OUTROS, AUDIO_MEME_CATEGORY_IDS, audioMemeCategory, audioMemeCategoryEmojis",
     "audioPlayerState.ts: PersistedAudioState, AUDIO_STATE_TTL_MS, AUDIO_STATE_MAX_ENTRIES, readAudioState, saveAudioState, forgetAudioState",
@@ -94420,8 +94624,7 @@
     "emailErrorState.ts: EmailErrorKind, classifyEmailError, isEmailOutcomeUnknown, emailLoadErrorCopy",
     "emailHtml.ts: sanitizeEmailHtml, buildBodyPreview",
     "emailPagination.ts: collectEmailPages, chunkEmailIds",
-    "emailRecipients.ts: ReplyRecipients, extractEmailAddress, parseEmailAddressList, invalidEmailTokens, resolveReplyRecipients, prefixEmailSubject",
-    "emailRichText.ts: emailHtmlToText"
+    "emailRecipients.ts: ReplyRecipients, extractEmailAddress, parseEmailAddressList, invalidEmailTokens, resolveReplyRecipients, prefixEmailSubject"
    ],
    "docs": [
     "a11y.ts: Accessibility utility for screen reader announcements via ARIA live regions. Uses the live regions added in AppShell.tsx.",
@@ -94474,6 +94677,7 @@
     "src/lib/ai-values.ts",
     "src/lib/ai-vocabulary.ts",
     "src/lib/aiDraftOrigin.ts",
+    "src/lib/aiSuggestionOutcome.ts",
     "src/lib/appRole.ts",
     "src/lib/audioMemeCategories.ts",
     "src/lib/audioPlayerState.ts",
@@ -94548,14 +94752,13 @@
     "src/lib/multiplix-frase.ts",
     "src/lib/notificationDedupe.ts",
     "src/lib/offlineQueue.ts",
-    "src/lib/openContactChat.ts",
-    "src/lib/parseUserAgent.ts"
+    "src/lib/openContactChat.ts"
    ]
   },
   {
    "module": "src/pages",
-   "files": 100,
-   "lines": 15178,
+   "files": 102,
+   "lines": 15513,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -95385,8 +95588,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1308,
-   "lines": 142785,
+   "files": 1309,
+   "lines": 142977,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -95802,6 +96005,11 @@
     "delete": [
      "src/__tests__/rls-boundary.test.ts",
      "src/components/settings/ai-providers/useAIProviders.ts"
+    ]
+   },
+   "ai_suggestion_outcomes": {
+    "ref": [
+     "src/lib/aiSuggestionOutcome.ts"
     ]
    },
    "ai_usage_logs": {
@@ -101174,6 +101382,9 @@
    "ai_sentiment_summary": [
     "src/hooks/analytics/useSentimentSummary.ts"
    ],
+   "ai_utility_health": [
+    "src/hooks/admin/useUtilidadeIa.ts"
+   ],
    "anon": [
     "supabase/tests/admin_unlock_login_autorizacao.sql"
    ],
@@ -105167,6 +105378,11 @@
     "values": "'open', 'waiting', 'pending'"
    },
    {
+    "file": "src/hooks/admin/useUtilidadeIa.ts",
+    "name": "JanelaUtilidadeIa",
+    "values": "24h | 7d | 30d"
+   },
+   {
     "file": "src/hooks/admin/useVisaoGeralDeDepartamentos.ts",
     "name": "CHAVE_VISAO_GERAL_DE_DEPARTAMENTOS",
     "values": "'admin-departments-overview'"
@@ -106165,6 +106381,21 @@
     "file": "src/lib/aiDraftOrigin.ts",
     "name": "AiDraftSource",
     "values": "sugestao_ia | ferramenta_ia | radar | aba_ia"
+   },
+   {
+    "file": "src/lib/aiSuggestionOutcome.ts",
+    "name": "AiSuggestionEvent",
+    "values": "generated | accepted | discarded"
+   },
+   {
+    "file": "src/lib/aiSuggestionOutcome.ts",
+    "name": "AiSuggestionDiscardReason",
+    "values": "fechou | regerou | trocou_contato | desmontou | outro"
+   },
+   {
+    "file": "src/lib/aiSuggestionOutcome.ts",
+    "name": "AiSuggestionType",
+    "values": "direct | empathetic | followup"
    },
    {
     "file": "src/lib/audit.ts",
@@ -112647,6 +112878,10 @@
     "msg": "Resposta vazia ou inválida da RPC search_insights."
    },
    {
+    "file": "src/hooks/admin/useUtilidadeIa.ts",
+    "msg": "A utilidade da IA respondeu fora do formato esperado."
+   },
+   {
     "file": "src/hooks/analytics/usePerformanceSnapshots.ts",
     "msg": "Erro ao limpar dados"
    },
@@ -114565,6 +114800,10 @@
    {
     "file": "src/pages/admin-telemetria/TelemetryTable.tsx",
     "msg": " aria-live="
+   },
+   {
+    "file": "src/pages/admin-telemetria/UtilidadeIaPanel.tsx",
+    "msg": " className="
    },
    {
     "file": "src/providers/AppProviders.tsx",
@@ -119657,6 +119896,10 @@
    {
     "file": "src/hooks/admin/useSupervisorQueue.ts",
     "text": "`contacts` é a fonte da fila: erro aqui não pode virar fila vazia na tela."
+   },
+   {
+    "file": "src/hooks/admin/useUtilidadeIa.ts",
+    "text": "* Traduz a falha da RPC: recusa de permissão, função ainda não publicada no"
    },
    {
     "file": "src/hooks/analytics/useAIStats.ts",
@@ -126317,6 +126560,10 @@
    {
     "file": "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
     "text": "_minutes` dependem apenas"
+   },
+   {
+    "file": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
+    "text": "Leitura apenas para admin/supervisor pela RPC `ai_utility_health`, que"
    }
   ],
   "db_constraints": [
@@ -136804,6 +137051,76 @@
     "table": "talkx_compra_evento",
     "column": "atualizado_em",
     "rule": "default now()"
+   },
+   {
+    "table": "ai_suggestion_outcomes",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "ai_suggestion_outcomes",
+    "column": "request_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "ai_suggestion_outcomes",
+    "column": "capability",
+    "rule": "default 'resposta_rapida'"
+   },
+   {
+    "table": "ai_suggestion_outcomes",
+    "column": "event",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "ai_suggestion_outcomes",
+    "column": "created_by",
+    "rule": "default auth.uid(); FK → users.id"
+   },
+   {
+    "table": "ai_suggestion_outcomes",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "ai_suggestion_outcomes",
+    "column": "(tabela)",
+    "rule": "constraint ai_suggestion_outcomes_request_id_check check (char_length(request_id) between 1 and 64)"
+   },
+   {
+    "table": "ai_suggestion_outcomes",
+    "column": "(tabela)",
+    "rule": "constraint ai_suggestion_outcomes_event_check check (event in ('generated', 'accepted', 'discarded'))"
+   },
+   {
+    "table": "ai_suggestion_outcomes",
+    "column": "(tabela)",
+    "rule": "constraint ai_suggestion_outcomes_discard_reason_check check (discard_reason is null or discard_reason in ('fechou', 'regerou', 'trocou_contato', 'desmontou', 'outro'))"
+   },
+   {
+    "table": "ai_suggestion_outcomes",
+    "column": "(tabela)",
+    "rule": "constraint ai_suggestion_outcomes_suggestion_count_check check (suggestion_count is null or suggestion_count between 0 and 50)"
+   },
+   {
+    "table": "ai_suggestion_outcomes",
+    "column": "(tabela)",
+    "rule": "constraint ai_suggestion_outcomes_suggestion_index_check check (suggestion_index is null or suggestion_index between 0 and 49)"
+   },
+   {
+    "table": "ai_suggestion_outcomes",
+    "column": "(tabela)",
+    "rule": "constraint ai_suggestion_outcomes_suggestion_type_check check (suggestion_type is null or suggestion_type in ('direct', 'empathetic', 'followup'))"
+   },
+   {
+    "table": "ai_suggestion_outcomes",
+    "column": "(tabela)",
+    "rule": "constraint ai_suggestion_outcomes_latency_check check (latency_ms is null or latency_ms between 0 and 86400000)"
+   },
+   {
+    "table": "ai_suggestion_outcomes",
+    "column": "(tabela)",
+    "rule": "constraint ai_suggestion_outcomes_event_shape_check check ( (event = 'generated' and suggestion_count is not null and discard_reason is null and suggestion_index is null) or (event = 'accepted' and suggestion_index is not null and discard_reason is null) or (event = 'discarded' and discard_reason is …"
    },
    {
     "table": "chave_mestra_registro",
@@ -160988,6 +161305,12 @@
     "body": "clienteDeConsultas.invalidateQueries({ queryKey: ROTAS_QUERY_KEY });"
    },
    {
+    "file": "src/hooks/admin/useUtilidadeIa.ts",
+    "name": "taxa",
+    "params": "valor: unknown",
+    "body": "if (valor === null || valor === undefined) return null; const n = Number(valor); return Number.isFinite(n) ? n : null;"
+   },
+   {
     "file": "src/hooks/analytics/goalCounts.ts",
     "name": "taxaDeResolucao",
     "params": "encerramentos: number, atendidos: number",
@@ -182972,6 +183295,42 @@
    {
     "file": "src/components/inbox/__tests__/AISuggestions.ia048.test.tsx",
     "name": "duplo clique com a geração em voo faz UMA só chamada à IA"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx",
+    "name": "AISuggestions — utilidade da IA (IA-060)"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx",
+    "name": "registra a geração com requestId, contagem e contato, sem nenhum texto"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx",
+    "name": "usar a sugestão registra o aceite com índice, tipo e latência — e nada mais"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx",
+    "name": "fechar com sugestões na tela é descarte "
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx",
+    "name": "pedir outra geração com sugestões na tela é descarte "
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx",
+    "name": "trocar de conversa descarta a sugestão do contato anterior"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx",
+    "name": "sair da tela com sugestões abertas descarta como "
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx",
+    "name": "falha ao registrar não quebra a tela: as sugestões continuam aparecendo"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx",
+    "name": "cliente sem a tabela (mocks antigos) não impede gerar"
    },
    {
     "file": "src/components/inbox/__tests__/AISuggestions.ia074.test.tsx",
@@ -221866,6 +222225,46 @@
     "name": "falha do servidor vira aviso na tela, sem derrubar a tela"
    },
    {
+    "file": "src/hooks/admin/__tests__/useUtilidadeIa.test.ts",
+    "name": "mapUtilidadeIa"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useUtilidadeIa.test.ts",
+    "name": "rejeita corpo sem as seções de sugestões ou de envio (não finge IA saudável)"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useUtilidadeIa.test.ts",
+    "name": "lê as contagens, a taxa de aceitação, os motivos e o que foi enviado"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useUtilidadeIa.test.ts",
+    "name": "janela sem geração devolve taxas nulas, não 0%"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useUtilidadeIa.test.ts",
+    "name": "campos ausentes viram zero e listas estranhas não quebram"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useUtilidadeIa.test.ts",
+    "name": "as janelas pedidas são as que a RPC aceita"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useUtilidadeIa.test.ts",
+    "name": "mensagemDeFalhaDaUtilidade"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useUtilidadeIa.test.ts",
+    "name": "42501 é acesso negado, sem ecoar a mensagem crua do banco"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useUtilidadeIa.test.ts",
+    "name": "função ainda não aplicada no banco é dita como tal"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useUtilidadeIa.test.ts",
+    "name": "período recusado e erro genérico têm textos próprios"
+   },
+   {
     "file": "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
     "name": "mapDepartamentos"
    },
@@ -248346,6 +248745,42 @@
     "name": "corpo fora do formato é "
    },
    {
+    "file": "src/pages/admin-telemetria/__tests__/UtilidadeIaPanel.test.tsx",
+    "name": "UtilidadeIaPanel"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/UtilidadeIaPanel.test.tsx",
+    "name": "abre em 7 dias e mostra gerações, aceitas com taxa, descartadas e sem decisão"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/UtilidadeIaPanel.test.tsx",
+    "name": "mostra o motivo do descarte em português e o que foi enviado sem edição"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/UtilidadeIaPanel.test.tsx",
+    "name": "o período muda o que é pedido ao banco"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/UtilidadeIaPanel.test.tsx",
+    "name": "acesso negado aparece como recusa e nenhum número é mostrado"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/UtilidadeIaPanel.test.tsx",
+    "name": "função ainda não aplicada no banco é dita em palavras, não como IA sem uso"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/UtilidadeIaPanel.test.tsx",
+    "name": "período sem geração diz que não houve, e não mostra 0%"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/UtilidadeIaPanel.test.tsx",
+    "name": "corpo fora do contrato é erro, não IA saudável"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/UtilidadeIaPanel.test.tsx",
+    "name": "avisa que texto de sugestão e de conversa não aparecem"
+   },
+   {
     "file": "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts",
     "name": "periodStartIso — 7d em dias de calendario ancorados em America/Sao_Paulo"
    },
@@ -274176,6 +274611,16 @@
     "src": "supabase/migrations/20261219256000_realinha_rls_external_admin.sql"
    },
    {
+    "name": "ai_suggestion_outcomes_insert_own",
+    "table": "ai_suggestion_outcomes",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "created_by = (select auth.uid())",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -288541,6 +288986,27 @@
      "evento_inbox"
     ]
    },
+   "ai_utility_health": {
+    "args": "p_window_hours integer default 24",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_since timestamptz; v_gen bigint; v_acc bigint; v_disc bigint; v_offered bigint; v_avg_ms numeric; v_discard jsonb; v_sent bigint; v_igual bigint; v_pouco bigint; v_muito bigint; v_pos bigint; v_neg bigint; begin if auth.uid() is null then raise exception 'not_authenticated' using errcode = '42501'; end if; if not public.is_admin_or_supervisor(auth.uid()) then raise exception 'staff_required' using errcode = '42501'; end if; if p_window_hours is null or p_window_hours not in (24, 168, 720) then raise exception 'invalid_window_hours' using errcode = '22023'; end if; v_since := statement_timestamp() - make_interval(hours => p_window_hours); select count(distinct o.request_id) filter ( …",
+    "raises": [
+     "not_authenticated",
+     "staff_required",
+     "invalid_window_hours"
+    ],
+    "tables": [
+     "ai_suggestion_outcomes",
+     "copilot_feedback",
+     "v_discard",
+     "v_gen",
+     "v_sent"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -294984,6 +295450,21 @@
     "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
    },
    {
+    "function": "ai_utility_health",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "function": "ai_utility_health",
+    "msg": "staff_required",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "function": "ai_utility_health",
+    "msg": "invalid_window_hours",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
     "function": "eventos_publicar",
     "msg": "chave_negocio_obrigatoria: %",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -300501,6 +300982,15 @@
      "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ]
    },
+   "ai_suggestion_outcomes": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [
+     "authenticated: created_by = (select auth.uid())"
+    ],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "ai_usage_incidents": {
     "rls": "enabled",
     "SELECT": [
@@ -305184,6 +305674,7 @@
    "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
    "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
    "supabase/migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql",
+   "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -305310,6 +305801,7 @@
    "ai_usage_incident_register",
    "ai_usage_incident_resolve",
    "ai_usage_snapshot",
+   "ai_utility_health",
    "app_bootstrap",
    "apply_client_wallet",
    "apply_pg_cron_escalonamento",
@@ -325026,6 +325518,46 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "ai_suggestion_outcomes",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "ai_suggestion_outcomes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete, truncate, references, trigger",
+    "object": "ai_suggestion_outcomes",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ai_utility_health",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ai_utility_health",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -327850,6 +328382,10 @@
     "atualizado_em",
     "criado_em"
    ],
+   "ai_suggestion_outcomes": [
+    "created_at",
+    "created_by"
+   ],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -329870,7 +330406,7 @@
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "191/285 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
+   "192/286 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -369512,7 +370048,7 @@
   },
   "src/components/inbox/AISuggestions.tsx": {
    "path": "src/components/inbox/AISuggestions.tsx",
-   "lines": 342,
+   "lines": 410,
    "exports": [
     "function AISuggestions"
    ],
@@ -371679,6 +372215,31 @@
     "desmontar com sugestões em voo não aplica nada nem dispara toast",
     "desmontar com a geração em voo que FALHA não dispara toast de erro",
     "duplo clique com a geração em voo faz UMA só chamada à IA"
+   ]
+  },
+  "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx": {
+   "path": "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx",
+   "lines": 181,
+   "is_test": true,
+   "errors": [
+    "sem from"
+   ],
+   "params": [
+    {
+     "name": "CONTATO",
+     "value": "'11111111-2222-4333-8444-555555555555'"
+    }
+   ],
+   "tests": [
+    "AISuggestions — utilidade da IA (IA-060)",
+    "registra a geração com requestId, contagem e contato, sem nenhum texto",
+    "usar a sugestão registra o aceite com índice, tipo e latência — e nada mais",
+    "fechar com sugestões na tela é descarte ",
+    "pedir outra geração com sugestões na tela é descarte ",
+    "trocar de conversa descarta a sugestão do contato anterior",
+    "sair da tela com sugestões abertas descarta como ",
+    "falha ao registrar não quebra a tela: as sugestões continuam aparecendo",
+    "cliente sem a tabela (mocks antigos) não impede gerar"
    ]
   },
   "src/components/inbox/__tests__/AISuggestions.ia074.test.tsx": {
@@ -375494,7 +376055,7 @@
   },
   "src/components/inbox/chat/ChatInputToolbars.tsx": {
    "path": "src/components/inbox/chat/ChatInputToolbars.tsx",
-   "lines": 205,
+   "lines": 206,
    "exports": [
     "function SecondaryToolbar",
     "function TertiaryToolsMenu"
@@ -409603,6 +410164,44 @@
     "useSupervisorQueueActions"
    ]
   },
+  "src/hooks/admin/useUtilidadeIa.ts": {
+   "path": "src/hooks/admin/useUtilidadeIa.ts",
+   "lines": 163,
+   "exports": [
+    "type JanelaUtilidadeIa",
+    "const JANELAS_UTILIDADE_IA",
+    "interface MotivoDeDescarte",
+    "interface SaudeDaUtilidadeIa",
+    "function mapUtilidadeIa",
+    "function mensagemDeFalhaDaUtilidade",
+    "function useUtilidadeIa"
+   ],
+   "rpc": [
+    "ai_utility_health"
+   ],
+   "errors": [
+    "A utilidade da IA respondeu fora do formato esperado."
+   ],
+   "enums": [
+    {
+     "name": "JanelaUtilidadeIa",
+     "values": "24h | 7d | 30d"
+    }
+   ],
+   "rule_comments": [
+    "* Traduz a falha da RPC: recusa de permissão, função ainda não publicada no"
+   ],
+   "hooks": [
+    "useUtilidadeIa"
+   ],
+   "calc_fns": [
+    {
+     "name": "taxa",
+     "params": "valor: unknown",
+     "body": "if (valor === null || valor === undefined) return null; const n = Number(valor); return Number.isFinite(n) ? n : null;"
+    }
+   ]
+  },
   "src/hooks/admin/useVisaoGeralDeDepartamentos.ts": {
    "path": "src/hooks/admin/useVisaoGeralDeDepartamentos.ts",
    "lines": 128,
@@ -409836,6 +410435,23 @@
     "mover de fila limpa o atendente (a conversa volta a ser distribuída)",
     "desatribuir sem fila nova apenas zera o atendente",
     "falha do servidor vira aviso na tela, sem derrubar a tela"
+   ]
+  },
+  "src/hooks/admin/__tests__/useUtilidadeIa.test.ts": {
+   "path": "src/hooks/admin/__tests__/useUtilidadeIa.test.ts",
+   "lines": 80,
+   "is_test": true,
+   "tests": [
+    "mapUtilidadeIa",
+    "rejeita corpo sem as seções de sugestões ou de envio (não finge IA saudável)",
+    "lê as contagens, a taxa de aceitação, os motivos e o que foi enviado",
+    "janela sem geração devolve taxas nulas, não 0%",
+    "campos ausentes viram zero e listas estranhas não quebram",
+    "as janelas pedidas são as que a RPC aceita",
+    "mensagemDeFalhaDaUtilidade",
+    "42501 é acesso negado, sem ecoar a mensagem crua do banco",
+    "função ainda não aplicada no banco é dita como tal",
+    "período recusado e erro genérico têm textos próprios"
    ]
   },
   "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts": {
@@ -440105,7 +440721,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 19696,
+   "lines": 19697,
    "exports": [
     "type Json",
     "type Database",
@@ -440177,6 +440793,38 @@
     {
      "name": "AiDraftSource",
      "values": "sugestao_ia | ferramenta_ia | radar | aba_ia"
+    }
+   ]
+  },
+  "src/lib/aiSuggestionOutcome.ts": {
+   "path": "src/lib/aiSuggestionOutcome.ts",
+   "lines": 128,
+   "exports": [
+    "type AiSuggestionEvent",
+    "type AiSuggestionDiscardReason",
+    "type AiSuggestionType",
+    "interface AiSuggestionOutcomeInput",
+    "function montarEvento",
+    "function registrarDesfechoDaSugestao"
+   ],
+   "tables": [
+    {
+     "table": "ai_suggestion_outcomes",
+     "op": "ref"
+    }
+   ],
+   "enums": [
+    {
+     "name": "AiSuggestionEvent",
+     "values": "generated | accepted | discarded"
+    },
+    {
+     "name": "AiSuggestionDiscardReason",
+     "values": "fechou | regerou | trocou_contato | desmontou | outro"
+    },
+    {
+     "name": "AiSuggestionType",
+     "values": "direct | empathetic | followup"
     }
    ]
   },
@@ -449088,7 +449736,7 @@
   },
   "src/pages/AdminTelemetriaPage.tsx": {
    "path": "src/pages/AdminTelemetriaPage.tsx",
-   "lines": 249,
+   "lines": 255,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -450796,6 +451444,16 @@
     "function TelemetryTopOffenders"
    ]
   },
+  "src/pages/admin-telemetria/UtilidadeIaPanel.tsx": {
+   "path": "src/pages/admin-telemetria/UtilidadeIaPanel.tsx",
+   "lines": 204,
+   "exports": [
+    "function UtilidadeIaPanel"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
   "src/pages/admin-telemetria/telemetryTypes.ts": {
    "path": "src/pages/admin-telemetria/telemetryTypes.ts",
    "lines": 19,
@@ -451016,6 +451674,26 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/pages/admin-telemetria/__tests__/UtilidadeIaPanel.test.tsx": {
+   "path": "src/pages/admin-telemetria/__tests__/UtilidadeIaPanel.test.tsx",
+   "lines": 125,
+   "is_test": true,
+   "errors": [
+    ").textContent).not.toContain(",
+    ").textContent).toContain("
+   ],
+   "tests": [
+    "UtilidadeIaPanel",
+    "abre em 7 dias e mostra gerações, aceitas com taxa, descartadas e sem decisão",
+    "mostra o motivo do descarte em português e o que foi enviado sem edição",
+    "o período muda o que é pedido ao banco",
+    "acesso negado aparece como recusa e nenhum número é mostrado",
+    "função ainda não aplicada no banco é dita em palavras, não como IA sem uso",
+    "período sem geração diz que não houve, e não mostra 0%",
+    "corpo fora do contrato é erro, não IA saudável",
+    "avisa que texto de sugestão e de conversa não aparecem"
    ]
   },
   "src/pages/admin-telemetria/__tests__/telemetryUtils.periodo.test.ts": {
@@ -486225,6 +486903,14 @@
    "path": "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
    "lines": 80
   },
+  "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql": {
+   "path": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
+   "lines": 192,
+   "rule_comments": [
+    "Leitura apenas para admin/supervisor pela RPC `ai_utility_health`, que"
+   ],
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -490333,10 +491019,33 @@
   }
  },
  "git": {
-  "sha": "252515eb315dc778cd6dfe541ce8d3d454123c93",
+  "sha": "df31282166277860a596074b41b0019d0ed7c154",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "df312821",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(ia060): telemetria de utilidade da IA e aba Utilidade da IA no admin (#4556)",
+    "files": [
+     "ESTADO.md",
+     "docs/DB-INVENTORY.md",
+     "src/components/inbox/AISuggestions.tsx",
+     "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx",
+     "src/components/inbox/chat/ChatInputToolbars.tsx",
+     "src/components/inbox/chat/InputExtraTools.tsx",
+     "src/hooks/admin/__tests__/useUtilidadeIa.test.ts",
+     "src/hooks/admin/useUtilidadeIa.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/aiSuggestionOutcome.ts",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/admin-telemetria/UtilidadeIaPanel.tsx",
+     "src/pages/admin-telemetria/__tests__/UtilidadeIaPanel.test.tsx",
+     "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
+     "supabase/schema-catalog.json"
+    ]
+   },
    {
     "sha": "252515eb",
     "date": "2026-12-24",
@@ -490705,43 +491414,6 @@
      "supabase/schema-catalog.json",
      "supabase/schema-manifest.json"
     ]
-   },
-   {
-    "sha": "af0ce6f8",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(bitrix): marca como cancelados os itens de docs que dependiam do Bitrix24 (Onda 1) (#4315)",
-    "files": [
-     "docs/EVOLUTION_API_REFERENCE.md",
-     "docs/SLA-ESCALATION-CRON.md",
-     "docs/copiloto/CV-002-linha-de-base-comercial.md",
-     "docs/copiloto/CV-008-metas.md",
-     "docs/design/PLANO_TELEFONIA_FINALIZACAO_100_ETAPAS_2026-09-29.md",
-     "docs/design/TELEFONIA_STATUS.md",
-     "docs/migration/MATRIZ_EDGE_TABELA.md",
-     "docs/pendencias/_linha-de-base.md",
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/gravaa-a-o-e-reconciliaa-a-o-de-chamadas-l43.md",
-     "docs/pendencias/integraa-a-o-bitrix24-configuraa-a-o-pela-tela-l25.md",
-     "docs/pendencias/nega-cios-ganhos-do-bitrix24-a-contact-purchases-x039.md",
-     "docs/pendencias/rate-limit-nas-edges-expostas-me30.md",
-     "docs/pendencias/stripe-e-google-sheets-no-hub-l36.md",
-     "docs/plans/PLANO_TELEFONIA_FINALIZACAO_100_ETAPAS_2026-09-29.md",
-     "docs/prod-readiness.md",
-     "docs/runbooks/bloqueio-meta.md",
-     "docs/talkx/PLANO_TALKX_V4_200_ETAPAS_2026-10-01.md",
-     "docs/talkx/v4/DECISOES.md",
-     "docs/talkx/v4/etapas.json",
-     "docs/talkx/v4/etapas/F02-motor-seguro-para-o-primeiro-disparo.md",
-     "docs/talkx/v4/etapas/F04-dados-comerciais-e-vinculo-com-o-crm.md",
-     "docs/talkx/v4/etapas/F05-kit-estados-modais-e-navegacao.md",
-     "docs/talkx/v4/etapas/F10-criar-revisar-e-agendar-campanha.md",
-     "docs/talkx/v4/etapas/F12-relatorio.md",
-     "docs/talkx/v4/etapas/F13-importacao-e-vinculo-com-o-crm.md",
-     "docs/talkx/v4/etapas/F15-ajuda.md",
-     "docs/talkx/v4/inventario/G_telas_14_15_16.md",
-     "docs/talkx/v4/inventario/H_motor_backend.md"
-    ]
    }
   ],
   "hot_files": [
@@ -490751,7 +491423,11 @@
    ],
    [
     "ESTADO.md",
-    5
+    6
+   ],
+   [
+    "supabase/schema-catalog.json",
+    3
    ],
    [
     "supabase/functions/sync-call-records/index.test.ts",
@@ -490762,7 +491438,7 @@
     3
    ],
    [
-    "supabase/schema-catalog.json",
+    "docs/DB-INVENTORY.md",
     2
    ],
    [
@@ -490778,51 +491454,47 @@
     2
    ],
    [
-    "supabase/migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql",
+    "src/components/inbox/AISuggestions.tsx",
     1
    ],
    [
-    "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+    "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx",
     1
    ],
    [
-    "supabase/migrations/20261221150000_valida_constraints_not_valid.sql",
+    "src/components/inbox/chat/ChatInputToolbars.tsx",
     1
    ],
    [
-    "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql",
+    "src/components/inbox/chat/InputExtraTools.tsx",
     1
    ],
    [
-    "supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql",
+    "src/hooks/admin/__tests__/useUtilidadeIa.test.ts",
     1
    ],
    [
-    "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql",
+    "src/hooks/admin/useUtilidadeIa.ts",
     1
    ],
    [
-    "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql",
+    "src/integrations/supabase/types.ts",
     1
    ],
    [
-    "supabase/functions/_shared/__tests__/client-ip.test.ts",
+    "src/lib/aiSuggestionOutcome.ts",
     1
    ],
    [
-    "supabase/functions/_shared/__tests__/request-policy.test.ts",
+    "src/pages/AdminTelemetriaPage.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/client-ip.ts",
+    "src/pages/admin-telemetria/UtilidadeIaPanel.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/request-policy.ts",
-    1
-   ],
-   [
-    "supabase/functions/auth-login/index.test.ts",
+    "src/pages/admin-telemetria/__tests__/UtilidadeIaPanel.test.tsx",
     1
    ]
   ]

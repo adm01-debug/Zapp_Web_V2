@@ -3014,8 +3014,8 @@
   {
    "modulo": "components/inbox",
    "arquivos": 282,
-   "testes": 377,
-   "linhas": 49898,
+   "testes": 378,
+   "linhas": 49967,
    "itens_menu": [
     "Chat"
    ],
@@ -3355,6 +3355,7 @@
    ],
    "tabelas": [
     "ai_conversation_tags",
+    "ai_suggestion_outcomes",
     "app_settings",
     "audio_memes",
     "business_hours",
@@ -4562,6 +4563,7 @@
     "useUrlFilters",
     "useUserRole",
     "useUserSettings",
+    "useUtilidadeIa",
     "useVendorAuthorization",
     "useViewTransition",
     "useVimNavigation",
@@ -4651,6 +4653,7 @@
     "ai_alert_thresholds",
     "ai_conversation_tags",
     "ai_providers",
+    "ai_suggestion_outcomes",
     "ai_usage_logs",
     "allowed_countries",
     "app_settings",
@@ -4806,6 +4809,7 @@
     "agent_workload",
     "ai_jobs_health",
     "ai_sentiment_summary",
+    "ai_utility_health",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
@@ -6114,6 +6118,7 @@
    ],
    "tabelas": [
     "ai_conversation_tags",
+    "ai_suggestion_outcomes",
     "audio_memes",
     "business_hours",
     "catalog_favorites",
@@ -6999,6 +7004,7 @@
     "agent_stats",
     "ai_conversation_tags",
     "ai_providers",
+    "ai_suggestion_outcomes",
     "ai_usage_logs",
     "allowed_countries",
     "assistant_profiles",
@@ -9667,9 +9673,9 @@
   },
   {
    "modulo": "hooks/admin",
-   "arquivos": 16,
-   "testes": 10,
-   "linhas": 2899,
+   "arquivos": 17,
+   "testes": 11,
+   "linhas": 3062,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9706,6 +9712,7 @@
     "useSupervisorQueueActions",
     "useTeamAlertsPreference",
     "useToast",
+    "useUtilidadeIa",
     "useVisaoGeralDeDepartamentos"
    ],
    "hooks_definidos": [
@@ -9725,6 +9732,7 @@
     "useSearchInsights",
     "useSupervisorQueue",
     "useSupervisorQueueActions",
+    "useUtilidadeIa",
     "useVisaoGeralDeDepartamentos"
    ],
    "edges": [
@@ -9751,6 +9759,7 @@
    ],
    "rpcs": [
     "ai_jobs_health",
+    "ai_utility_health",
     "departments_overview",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
@@ -9797,6 +9806,7 @@
     ],
     "rpcs": [
      "ai_jobs_health",
+     "ai_utility_health",
      "departments_overview",
      "get_crm_sync_health",
      "get_identity_matrix",
@@ -14661,6 +14671,7 @@
     "useUrlFilters",
     "useUserRole",
     "useUserSettings",
+    "useUtilidadeIa",
     "useVendorAuthorization",
     "useViewTransition",
     "useVimNavigation",
@@ -14811,6 +14822,7 @@
     "ai_alert_thresholds",
     "ai_conversation_tags",
     "ai_providers",
+    "ai_suggestion_outcomes",
     "ai_usage_logs",
     "allowed_countries",
     "app_settings",
@@ -14972,6 +14984,7 @@
     "agent_workload",
     "ai_jobs_health",
     "ai_sentiment_summary",
+    "ai_utility_health",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
@@ -16036,7 +16049,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 3,
    "testes": 1,
-   "linhas": 19757,
+   "linhas": 19758,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16140,9 +16153,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 134,
+   "arquivos": 135,
    "testes": 0,
-   "linhas": 12614,
+   "linhas": 12742,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16181,6 +16194,7 @@
    ],
    "tabelas": [
     "ai_conversation_tags",
+    "ai_suggestion_outcomes",
     "contact_custom_fields",
     "contact_notes",
     "contacts",
@@ -16240,6 +16254,7 @@
      "get-mapbox-token"
     ],
     "tabelas": [
+     "ai_suggestion_outcomes",
      "contacts",
      "profiles",
      "security_alerts",
@@ -16942,7 +16957,7 @@
    "modulo": "pages",
    "arquivos": 18,
    "testes": 0,
-   "linhas": 3269,
+   "linhas": 3275,
    "itens_menu": [
     "Tarefas",
     "Telemetria BD"
@@ -17601,6 +17616,7 @@
     "useUrlFilters",
     "useUserRole",
     "useUserSettings",
+    "useUtilidadeIa",
     "useVendorAuthorization",
     "useViewTransition",
     "useVimNavigation",
@@ -17692,6 +17708,7 @@
     "ai_alert_thresholds",
     "ai_conversation_tags",
     "ai_providers",
+    "ai_suggestion_outcomes",
     "ai_usage_logs",
     "allowed_countries",
     "app_settings",
@@ -17850,6 +17867,7 @@
     "agent_workload",
     "ai_jobs_health",
     "ai_sentiment_summary",
+    "ai_utility_health",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
@@ -18370,13 +18388,13 @@
   },
   {
    "modulo": "pages/admin-telemetria",
-   "arquivos": 14,
-   "testes": 10,
-   "linhas": 2192,
+   "arquivos": 15,
+   "testes": 11,
+   "linhas": 2396,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 13,
+   "componentes": 14,
    "hooks_locais": [
     "useClientErrors",
     "useConnectionOptions",
@@ -18387,7 +18405,8 @@
     "useFilaIa",
     "useMetricasOperacao",
     "useReparoAudios",
-    "useSaudeSistema"
+    "useSaudeSistema",
+    "useUtilidadeIa"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -18404,6 +18423,7 @@
    ],
    "rpcs": [
     "ai_jobs_health",
+    "ai_utility_health",
     "get_crm_sync_health",
     "get_send_metrics",
     "instance_auth_event_series",
@@ -19272,6 +19292,7 @@
     "useUrlFilters",
     "useUserRole",
     "useUserSettings",
+    "useUtilidadeIa",
     "useVendorAuthorization",
     "useViewTransition",
     "useVimNavigation",
@@ -19364,6 +19385,7 @@
     "ai_alert_thresholds",
     "ai_conversation_tags",
     "ai_providers",
+    "ai_suggestion_outcomes",
     "ai_usage_logs",
     "allowed_countries",
     "app_settings",
@@ -19525,6 +19547,7 @@
     "agent_workload",
     "ai_jobs_health",
     "ai_sentiment_summary",
+    "ai_utility_health",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",

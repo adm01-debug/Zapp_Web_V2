@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1308,
+ "migrations": 1309,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -165,6 +165,7 @@
   "ai_usage_incident_resolve",
   "ai_usage_snapshot",
   "ai_usage_summary",
+  "ai_utility_health",
   "app_bootstrap",
   "apply_client_wallet",
   "apply_pg_cron_escalonamento",
@@ -4432,6 +4433,119 @@
     "ensure_single_default_ai_provider",
     "update_ai_providers_updated_at"
    ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "ai_suggestion_outcomes": {
+   "colunas": {
+    "capability": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'resposta_rapida'",
+     "ref": null
+    },
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "created_by": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": "auth.uid()",
+     "ref": "auth"
+    },
+    "discard_reason": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "event": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "latency_ms": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "request_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "suggestion_count": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "suggestion_index": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "suggestion_type": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "ai_suggestion_outcomes_insert_own",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "ai_suggestion_outcomes_created_at_idx",
+     "colunas": "created_at desc",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "created_by->auth"
+   ],
+   "criada_em": "20261222030000_ia060_utilidade_da_ia.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -39612,6 +39726,11 @@
   },
   {
    "nome": "ai_sentiment_summary",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "ai_utility_health",
    "definida": true,
    "usada_em": 1
   },

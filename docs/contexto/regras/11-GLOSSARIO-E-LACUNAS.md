@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `252515eb31` · branch `main` · 2026-12-24 21:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `df31282166` · branch `main` · 2026-12-24 23:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -26,6 +26,7 @@
 | `ai_jobs` | [RLS-sem-policy: intencional] Fila de jobs de IA. Leitura/escrita pelo ai-jobs-worker (service_role). Front acessa status via RPC ai_job_status (security-definer). | 24 colunas | migration |
 | `ai_model_prices` | IA-055: tarifas versionadas por modelo/unidade. valid_from inclusivo, valid_to exclusivo (NULL = vigente). source separa tarifa interna de tarifa reconciliada com o extrato do provedor. | 11 colunas | migration |
 | `ai_providers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `ai_suggestion_outcomes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `ai_usage_incidents` | IA-058: incidente de anomalia de consumo. Identidade = (escopo, alvo_id, sinal, janela). Ciclo: aberto -> reconhecido -> resolvido; reincidência reabre. | 19 colunas | migration |
 | `ai_usage_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `ai_usage_outbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -306,8 +307,7 @@
 | `CHAVE_LINK_PREVIEW_CACHE_METRICS` (TS) | 'admin-link-preview-cache-metrics' |  | `src/components/admin/useLinkPreviewCacheMetrics.ts` |
 | `CHAVE_RETENCAO_LGPD` (TS) | 'admin-retencao-lgpd' |  | `src/components/admin/useRetencaoLgpd.ts` |
 | `CHAVE_TAREFAS_AGENDADAS` (TS) | 'admin-cron-jobs' |  | `src/components/admin/useTarefasAgendadas.ts` |
-| `TriggerConfigInput` (TS) | keywords \| number \| text |  | `src/components/automations/automationConstants.ts` |
-| … +526 linhas — lista completa em `context.json` | | | |
+| … +531 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -616,7 +616,7 @@
 - `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 191/285 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
+- 192/286 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

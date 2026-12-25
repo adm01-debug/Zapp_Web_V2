@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `252515eb31` · branch `main` · 2026-12-24 21:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `df31282166` · branch `main` · 2026-12-24 23:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -35,6 +35,7 @@
 | `ai_jobs` | enabled | — | — | — | — |
 | `ai_model_prices` | enabled | authenticated: true | — | — | — |
 | `ai_providers` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) |
+| `ai_suggestion_outcomes` | enabled | — | authenticated: created_by = (select auth.uid()) | — | — |
 | `ai_usage_incidents` | enabled | authenticated: public.is_admin_or_supervisor(auth.uid()) | — | — | — |
 | `ai_usage_logs` | enabled | authenticated: public.is_admin_or_supervisor(auth.uid())<br>authenticated: user_id = auth.uid() | service_role: true | — | — |
 | `ai_usage_outbox` | enabled | service_role: true | service_role: true | service_role: true | service_role: true |
@@ -304,7 +305,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 1345 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 1346 arquivo(s)
 
 - `analise-prs/resgate-261118-lote2/scripts/db-audit/validate-post-apply.mjs`
 - `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193300_copilot_tick_trigger.sql`
@@ -456,7 +457,7 @@
 - `docs/contexto/supabase/migrations/20260319210228_f33bb285-7797-4bfe-93c6-94f4096b83a6.sql`
 - `docs/contexto/supabase/migrations/20260320133103_90061855-3227-445f-a47a-a15c38ac5cf2.sql`
 - `docs/contexto/supabase/migrations/20260401002519_b7df7d1f-2caf-48c2-a23b-62df9f4fc772.sql`
-- … +1195 (lista completa em `context.json`)
+- … +1196 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -485,6 +486,7 @@
 - `ai_usage_incident_register`
 - `ai_usage_incident_resolve`
 - `ai_usage_snapshot`
+- `ai_utility_health`
 - `app_bootstrap`
 - `apply_client_wallet`
 - `apply_pg_cron_escalonamento`
@@ -1108,8 +1110,8 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated, service_role | all | `talkx_settings` |
 | grant | anon, authenticated, service_role | execute | `multiplix_audiences_validate_shared_roles`, `multiplix_audiences_validate_shared_roles`, `auth.uid`, `auth.uid` |
 | grant | authenticated | delete | `multiplix_recipients` |
-| grant | authenticated | execute | `e2e_fixture_message`, `log_search_event`, `resolve_unconfirmed_message`, `get_team_profiles`, `fn_list_audio_memes_for_user`, `fn_toggle_user_meme_favorite`, `fn_list_audio_meme_categories`, `fn_send_audio_meme`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `dashboard_kpi`, `dashboard_hourly_volume`, `dashboard_contact_counts`, `dashboard_hourly_volume` … +242 |
-| grant | authenticated | insert | `search_events` |
+| grant | authenticated | execute | `e2e_fixture_message`, `log_search_event`, `resolve_unconfirmed_message`, `get_team_profiles`, `fn_list_audio_memes_for_user`, `fn_toggle_user_meme_favorite`, `fn_list_audio_meme_categories`, `fn_send_audio_meme`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `dashboard_kpi`, `dashboard_hourly_volume`, `dashboard_contact_counts`, `dashboard_hourly_volume` … +243 |
+| grant | authenticated | insert | `search_events`, `ai_suggestion_outcomes` |
 | grant | authenticated | insert, select | `t3_errs` |
 | grant | authenticated | insert, update, delete | `feature_flags` |
 | grant | authenticated | select | `profiles_public`, `password_reset_requests_safe`, `password_reset_requests_safe`, `profiles_public`, `whatsapp_connections_public`, `whatsapp_connections_public`, `login_attempts_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `whatsapp_connections_agent`, `channel_connections_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `gmail_accounts_safe`, `gmail_accounts_safe` … +97 |
@@ -1133,7 +1135,7 @@ Middleware matcher (Next.js): nenhum
 | grant | service_role | select, insert | `contact_deletion_audit`, `audit_logs`, `contact_block_audit` |
 | grant | service_role | select, insert, update | `multiplix_events`, `searchbox_budget_alert_emails`, `talkx_segment_library_history`, `talkx_contact_attributes`, `public` |
 | grant | service_role | select, insert, update, delete | `webhook_failures`, `talkx_template_variants`, `talkx_template_versions`, `talkx_campaign_segments`, `talkx_segment_versions`, `sla_alert_preferences`, `instance_pauses`, `qr_attempts`, `webhook_failures`, `scheduled_report_attempts`, `talkx_segment_count_history`, `password_reset_requests` |
-| grant | service_role | select, insert, update, delete, truncate, references, trigger | `queue_alert_dismissals` |
+| grant | service_role | select, insert, update, delete, truncate, references, trigger | `queue_alert_dismissals`, `ai_suggestion_outcomes` |
 | grant | service_role | usage | `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq` |
 | grant | service_role | usage, select | `public` |
 | grant | service_role, authenticated | execute | `talkx_overview_stats`, `talkx_campaign_report`, `talkx_segment_tags`, `talkx_benchmarks`, `talkx_benchmarks`, `talkx_campaign_pace`, `catalog_rate_limit_hit`, `catalog_rate_limit_hit`, `catalog_rate_limit_hit`, `talkx_benchmarks`, `talkx_insights`, `talkx_campaign_pace`, `resumo_orcamento_ia` |
@@ -1193,9 +1195,9 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated, service_role | truncate, references, trigger, maintain | `contact_notes` |
 | revoke | authenticated, service_role | update, delete, truncate | `audit_logs`, `department_audit_logs` |
 | revoke | public | all | `e2e_fixture_message`, `cleanup_link_preview_cache`, `cleanup_link_preview_cache`, `search_my_calls`, `my_calls_kpi`, `upsert_my_call`, `set_call_agent_notes`, `persist_conversation_analysis`, `replace_ai_conversation_tags`, `enqueue_crm_sync_from_closure`, `persist_conversation_analysis`, `ai_usage_outbox`, `outbox_events`, `e2e_cleanup_conversation_closures`, `talkx_benchmarks` … +32 |
-| revoke | public, anon | all | `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `ai_usage_summary`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `transfer_conversation`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `talkx_resolve_audience`, `can_access_realtime_topic`, `reopen_conversation`, `set_voip_profile_credentials`, `agent_workload`, `transfer_conversation`, `search_insights` … +56 |
+| revoke | public, anon | all | `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `ai_usage_summary`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `transfer_conversation`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `talkx_resolve_audience`, `can_access_realtime_topic`, `reopen_conversation`, `set_voip_profile_credentials`, `agent_workload`, `transfer_conversation`, `search_insights` … +57 |
 | revoke | public, anon | execute | `save_talkx_segment_draft`, `publish_talkx_segment`, `discard_talkx_segment_draft`, `archive_talkx_segment`, `restore_talkx_segment` |
-| revoke | public, anon, authenticated | all | `log_search_event`, `talkx_suppress_contact`, `talkx_suppress_contact`, `ai_rate_limit_hit`, `ai_rate_limit_purge`, `ai_budget_reservations`, `ai_budget_reserve`, `ai_budget_settle`, `ai_budget_release`, `ai_budget_reconcile`, `ai_jobs`, `get_ai_jobs_cron_secret`, `enqueue_ai_job`, `claim_ai_jobs`, `heartbeat_ai_job` … +148 |
+| revoke | public, anon, authenticated | all | `log_search_event`, `talkx_suppress_contact`, `talkx_suppress_contact`, `ai_rate_limit_hit`, `ai_rate_limit_purge`, `ai_budget_reservations`, `ai_budget_reserve`, `ai_budget_settle`, `ai_budget_release`, `ai_budget_reconcile`, `ai_jobs`, `get_ai_jobs_cron_secret`, `enqueue_ai_job`, `claim_ai_jobs`, `heartbeat_ai_job` … +149 |
 | revoke | public, anon, authenticated | execute | `talkx_segment_versions_trim`, `talkx_segment_block_in_use`, `whisper_messages_valida_audio_path`, `whisper_messages_valida_audio_path` |
 | revoke | public, anon, authenticated, service_role | all | `set_default_whatsapp_connection`, `voip_profile_credentials` |
 | revoke | public, anon, service_role | all | `ai_sentiment_summary`, `app_bootstrap`, `admin_list_cron_jobs` |
@@ -1506,6 +1508,7 @@ Middleware matcher (Next.js): nenhum
 | `pode_fechar_sinais` | `criado_em` |
 | `queue_alert_dismissals` | `created_at` |
 | `talkx_compra_evento` | `atualizado_em`, `criado_em` |
+| `ai_suggestion_outcomes` | `created_at`, `created_by` |
 | `chave_mestra_registro` | `criado_em` |
 | `chave_mestra_alvo` | `criado_em` |
 | `_rb_message_reactions_one_per_agent_20261107121000` | `created_at` |

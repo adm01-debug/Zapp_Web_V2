@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "252515eb315dc778cd6dfe541ce8d3d454123c93",
+  "commit": "df31282166277860a596074b41b0019d0ed7c154",
   "branch": "main",
-  "data_commit": "2026-12-24T18:38:54Z",
+  "data_commit": "2026-12-24T21:18:03Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "df312821",
+    "data": "2026-12-24",
+    "assunto": "feat(ia060): telemetria de utilidade da IA e aba Utilidade da IA no admin (#4556)"
+   },
    {
     "sha": "252515eb",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "b5539f14",
     "data": "2026-12-22",
     "assunto": "docs(talkx): como o sistema que fecha a venda registra a conversão (D3) (#4353)"
-   },
-   {
-    "sha": "95449ed4",
-    "data": "2026-12-22",
-    "assunto": "chore(bitrix): remove as últimas citações operacionais ao Bitrix24 (#4349)"
    }
   ],
-  "arquivos_mudados_7d": 540,
+  "arquivos_mudados_7d": 549,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 814
+    "mudancas": 818
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -222,19 +222,19 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "src/pages/AdminTelemetriaPage.tsx",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/schema-catalog.json",
+    "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 9
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15608,
-  "arquivos_codigo": 5715,
-  "linhas_codigo": 1051111,
+  "arquivos_total": 15615,
+  "arquivos_codigo": 5721,
+  "linhas_codigo": 1052068,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 153,
-  "componentes": 997,
-  "hooks": 620,
+  "componentes": 998,
+  "hooks": 621,
   "edge_functions": 101,
-  "tabelas": 278,
-  "migrations": 1308,
+  "tabelas": 279,
+  "migrations": 1309,
   "cron_jobs": 56,
-  "testes": 3151,
+  "testes": 3154,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4056
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2526,
-   "linhas": 426213
+   "arquivos": 2527,
+   "linhas": 426463
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1214,
-   "linhas": 192446
+   "arquivos": 1216,
+   "linhas": 192689
   },
   "src/i18n": {
    "arquivos": 2,
@@ -796,19 +796,19 @@
   },
   "src/integrations": {
    "arquivos": 7,
-   "linhas": 20197
+   "linhas": 20198
   },
   "src/lib": {
-   "arquivos": 339,
-   "linhas": 43732
+   "arquivos": 340,
+   "linhas": 43860
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 131
   },
   "src/pages": {
-   "arquivos": 100,
-   "linhas": 15178
+   "arquivos": 102,
+   "linhas": 15513
   },
   "src/providers": {
    "arquivos": 10,
@@ -870,7 +870,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 19696
+   "linhas": 19697
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -970,7 +970,7 @@
   }
  ],
  "qualidade": {
-  "any": 434,
+  "any": 435,
   "console_log": 521,
   "ts_ignore": 0,
   "eslint_disable": 1,

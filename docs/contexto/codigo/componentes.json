@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 997,
+ "total": 998,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -5506,7 +5506,7 @@
     "AISuggestions"
    ],
    "export_default": null,
-   "linhas": 342,
+   "linhas": 410,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAiRequestGeneration",
@@ -5777,7 +5777,7 @@
     "TertiaryToolsMenu"
    ],
    "export_default": null,
-   "linhas": 205,
+   "linhas": 206,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -14559,7 +14559,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 466,
+   "usado_por": 467,
    "orfao": false
   },
   {
@@ -14594,7 +14594,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 233,
+   "usado_por": 234,
    "orfao": false
   },
   {
@@ -16231,6 +16231,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/admin-telemetria/UtilidadeIaPanel.tsx",
+   "exports": [
+    "UtilidadeIaPanel"
+   ],
+   "export_default": null,
+   "linhas": 204,
+   "dominio": "pages/admin-telemetria",
+   "hooks_locais": [
+    "useUtilidadeIa"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/admin/ContactAuditPage.tsx",
    "exports": [
     "ContactAuditPage"
@@ -16351,7 +16367,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 249,
+   "linhas": 255,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [

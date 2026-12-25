@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 239,
+ "total": 240,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 4,
-  "lib": 176,
+  "lib": 177,
   "providers": 1,
   "python": 15,
   "segments": 1,
@@ -919,7 +919,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 471,
+   "usado_por": 473,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -1034,7 +1034,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 19696,
+   "linhas": 19697,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1235,6 +1235,36 @@
     "hooks/ui"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/aiSuggestionOutcome.ts",
+   "camada": "lib",
+   "exports": [
+    "AiSuggestionDiscardReason",
+    "AiSuggestionEvent",
+    "AiSuggestionOutcomeInput",
+    "AiSuggestionType",
+    "montarEvento",
+    "registrarDesfechoDaSugestao"
+   ],
+   "export_default": null,
+   "linhas": 128,
+   "tabelas": [
+    "ai_suggestion_outcomes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/inbox"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -4093,7 +4123,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 235,
+   "usado_por": 236,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -5126,7 +5156,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",

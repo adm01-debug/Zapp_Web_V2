@@ -1320,3 +1320,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261221150000 | [valida_constraints_not_valid](migrations/20261221150000_valida_constraints_not_valid.sql) | 1 |
 | 20261221160000 | [declara_deny_all_intencional](migrations/20261221160000_declara_deny_all_intencional.sql) | 10 |
 | 20261221170000 | [views_evento_fila_saude_pode_fechar_security_invoker](migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql) | 2 |
+| 20261222030000 | [ia060_utilidade_da_ia](migrations/20261222030000_ia060_utilidade_da_ia.sql) | 12 |

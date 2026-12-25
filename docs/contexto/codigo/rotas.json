@@ -701,6 +701,7 @@
     "useUrlFilters",
     "useUserRole",
     "useUserSettings",
+    "useUtilidadeIa",
     "useVendorAuthorization",
     "useViewTransition",
     "useVimNavigation",
@@ -1352,6 +1353,7 @@
     "useUrlFilters",
     "useUserRole",
     "useUserSettings",
+    "useUtilidadeIa",
     "useVendorAuthorization",
     "useViewTransition",
     "useVimNavigation",
@@ -1382,6 +1384,7 @@
     "ai_alert_thresholds",
     "ai_conversation_tags",
     "ai_providers",
+    "ai_suggestion_outcomes",
     "ai_usage_logs",
     "allowed_countries",
     "app_settings",
@@ -1538,6 +1541,7 @@
     "agent_workload",
     "ai_jobs_health",
     "ai_sentiment_summary",
+    "ai_utility_health",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
@@ -1843,7 +1847,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1839
+   "arquivos_puxados": 1842
   },
   {
    "protegida": false,
@@ -3012,6 +3016,7 @@
    ],
    "tabelas": [
     "ai_conversation_tags",
+    "ai_suggestion_outcomes",
     "audio_memes",
     "business_hours",
     "catalog_favorites",
@@ -3175,7 +3180,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 541
+   "arquivos_puxados": 542
   },
   {
    "protegida": false,
@@ -6749,6 +6754,7 @@
    ],
    "tabelas": [
     "ai_conversation_tags",
+    "ai_suggestion_outcomes",
     "audio_memes",
     "business_hours",
     "calls",
@@ -6938,7 +6944,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 772
+   "arquivos_puxados": 773
   },
   {
    "id": "integrations",
@@ -7818,6 +7824,7 @@
    ],
    "tabelas": [
     "ai_conversation_tags",
+    "ai_suggestion_outcomes",
     "audio_memes",
     "business_hours",
     "catalog_favorites",
@@ -7991,7 +7998,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 576
+   "arquivos_puxados": 577
   },
   {
    "id": "omnichannel",
@@ -10240,6 +10247,7 @@
     "useUrlFilters",
     "useUserRole",
     "useUserSettings",
+    "useUtilidadeIa",
     "useVendorAuthorization",
     "useVimNavigation",
     "useVirtualizer",
@@ -10857,6 +10865,7 @@
     "useUrlFilters",
     "useUserRole",
     "useUserSettings",
+    "useUtilidadeIa",
     "useVendorAuthorization",
     "useVimNavigation",
     "useVisaoGeralDeDepartamentos",
@@ -10882,6 +10891,7 @@
     "ai_alert_thresholds",
     "ai_conversation_tags",
     "ai_providers",
+    "ai_suggestion_outcomes",
     "ai_usage_logs",
     "allowed_countries",
     "app_settings",
@@ -11036,6 +11046,7 @@
     "agent_workload",
     "ai_jobs_health",
     "ai_sentiment_summary",
+    "ai_utility_health",
     "app_bootstrap",
     "archive_talkx_template",
     "assume_conversation",
@@ -11335,7 +11346,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1738
+   "arquivos_puxados": 1741
   },
   {
    "id": "team-chat",
@@ -11640,7 +11651,8 @@
     "useQueryClient",
     "useReparoAudios",
     "useSaudeSistema",
-    "useState"
+    "useState",
+    "useUtilidadeIa"
    ],
    "hooks_locais": [
     "useClientErrors",
@@ -11652,7 +11664,8 @@
     "useFilaIa",
     "useMetricasOperacao",
     "useReparoAudios",
-    "useSaudeSistema"
+    "useSaudeSistema",
+    "useUtilidadeIa"
    ],
    "tabelas": [
     "audit_logs",
@@ -11663,6 +11676,7 @@
    ],
    "rpcs": [
     "ai_jobs_health",
+    "ai_utility_health",
     "get_crm_sync_health",
     "get_send_metrics",
     "instance_auth_event_series",
@@ -11682,7 +11696,7 @@
     "note",
     "status"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 50
   },
   {
    "id": "themes",

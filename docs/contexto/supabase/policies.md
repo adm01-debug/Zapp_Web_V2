@@ -33,6 +33,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.ai_providers | Admins can insert AI providers | INSERT | PERMISSIVE | authenticated |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
 | public.ai_providers | Admins can update AI providers | UPDATE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.ai_providers | Admins can view AI providers | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.ai_suggestion_outcomes | ai_suggestion_outcomes_insert_own | INSERT | PERMISSIVE | authenticated |  | `(created_by = ( SELECT auth.uid() AS uid))` |
 | public.ai_usage_incidents | Admin e supervisor leem incidentes de ia | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` |  |
 | public.ai_usage_logs | Admins can view all AI usage logs | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |  |
 | public.ai_usage_logs | Service role can insert AI usage logs | INSERT | PERMISSIVE | service_role |  | `true` |

@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5051)",
+   "TypeScript (5057)",
    "Markdown (4056)",
-   "SQL (3219)",
+   "SQL (3220)",
    "JSON (1945)",
    "JavaScript (543)",
    "Shell (273)",
@@ -1378,7 +1378,7 @@
   {
    "arquivo": "docs/DB-INVENTORY.md",
    "titulo": "Inventário de objetos do banco — `public`",
-   "linhas": 358
+   "linhas": 359
   },
   {
    "arquivo": "docs/DB-SECURITY.md",
@@ -3047,11 +3047,11 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 180
+    "ocorrencias": 181
    },
    {
     "papel": "status",
-    "ocorrencias": 148
+    "ocorrencias": 149
    },
    {
     "papel": "admin",
@@ -3075,7 +3075,7 @@
    },
    {
     "papel": "group",
-    "ocorrencias": 30
+    "ocorrencias": 31
    },
    {
     "papel": "img",

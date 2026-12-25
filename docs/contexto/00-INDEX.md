@@ -1,6 +1,6 @@
 # CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO
 
-> Gerado automaticamente por indice.py · 2026-12-24 21:51 UTC · HEAD `252515eb31` · Não edite à mão.
+> Gerado automaticamente por indice.py · 2026-12-25 00:00 UTC · HEAD `df31282166` · Não edite à mão.
 
 Um sistema, três fontes de verdade, três produtores independentes. **Leia este arquivo e vá direto à fonte certa.** Cada fato tem um dono: se duas fontes discordarem, vale o dono.
 
@@ -82,6 +82,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/public/ai_jobs.md`
 - `docs/contexto/supabase/tables/public/ai_model_prices.md`
 - `docs/contexto/supabase/tables/public/ai_providers.md`
+- `docs/contexto/supabase/tables/public/ai_suggestion_outcomes.md`
 - `docs/contexto/supabase/tables/public/ai_usage_incidents.md`
 - `docs/contexto/supabase/tables/public/ai_usage_logs.md`
 - `docs/contexto/supabase/tables/public/ai_usage_outbox.md`
@@ -107,8 +108,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/public/catalog_rate_limit_hits.md`
 - `docs/contexto/supabase/tables/public/catalog_rate_limits.md`
 - `docs/contexto/supabase/tables/public/catalog_send_events.md`
-- `docs/contexto/supabase/tables/public/channel_connections.md`
-- … +234
+- … +235
 
 </details>
 

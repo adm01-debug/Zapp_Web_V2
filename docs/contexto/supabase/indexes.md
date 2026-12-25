@@ -55,6 +55,8 @@ Uso e tamanho em `stats.md`.
 | public.ai_model_prices | uq_ai_model_prices_vigencia | btree | model, unit, valid_from, source | sim | sim |  |
 | public.ai_providers | ai_providers_pkey | btree | id | sim | sim |  |
 | public.ai_providers | idx_ai_providers_created_by | btree | created_by | não | sim |  |
+| public.ai_suggestion_outcomes | ai_suggestion_outcomes_created_at_idx | btree | created_at | não | sim |  |
+| public.ai_suggestion_outcomes | ai_suggestion_outcomes_pkey | btree | id | sim | sim |  |
 | public.ai_usage_incidents | ai_usage_incidents_identidade_key | btree | escopo, alvo_id, sinal, janela | sim | sim |  |
 | public.ai_usage_incidents | ai_usage_incidents_pkey | btree | id | sim | sim |  |
 | public.ai_usage_incidents | idx_ai_usage_incidents_abertos | btree | janela | não | sim | `(status <> 'resolvido'::text)` |

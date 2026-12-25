@@ -3188,6 +3188,7 @@
    "src/hooks/ui/use-toast.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/aiRequest/context.ts",
+   "src/lib/aiSuggestionOutcome.ts",
    "src/lib/logger.ts"
   ],
   "src/components/inbox/AIToolsPopover.tsx": [
@@ -8918,6 +8919,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/admin/useUtilidadeIa.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
+  ],
   "src/hooks/admin/useVisaoGeralDeDepartamentos.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/rlsError.ts"
@@ -11381,6 +11386,10 @@
   "src/lib/ai-vocabulary.ts": [
    "supabase/functions/_shared/ai-vocabulary.ts"
   ],
+  "src/lib/aiSuggestionOutcome.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/lib/appRole.ts": [
    "src/services/role.service.ts"
   ],
@@ -11695,6 +11704,7 @@
    "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
    "src/pages/admin-telemetria/TelemetryTable.tsx",
    "src/pages/admin-telemetria/TelemetryTopOffenders.tsx",
+   "src/pages/admin-telemetria/UtilidadeIaPanel.tsx",
    "src/pages/admin-telemetria/telemetryTypes.ts",
    "src/pages/admin-telemetria/telemetryUtils.tsx"
   ],
@@ -11935,6 +11945,11 @@
   "src/pages/admin-telemetria/TelemetryTopOffenders.tsx": [
    "src/components/ui/card.tsx",
    "src/pages/admin-telemetria/telemetryUtils.tsx"
+  ],
+  "src/pages/admin-telemetria/UtilidadeIaPanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/admin/useUtilidadeIa.ts"
   ],
   "src/pages/admin-telemetria/telemetryUtils.tsx": [
    "src/components/ui/badge.tsx",

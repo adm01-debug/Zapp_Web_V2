@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 23:28 UTC
+
+- **colunas** adicionado (12): `public.ai_suggestion_outcomes.capability`, `public.ai_suggestion_outcomes.contact_id`, `public.ai_suggestion_outcomes.created_at`, `public.ai_suggestion_outcomes.created_by`, `public.ai_suggestion_outcomes.discard_reason`, `public.ai_suggestion_outcomes.event`, `public.ai_suggestion_outcomes.id`, `public.ai_suggestion_outcomes.latency_ms`, `public.ai_suggestion_outcomes.request_id`, `public.ai_suggestion_outcomes.suggestion_count`, `public.ai_suggestion_outcomes.suggestion_index`, `public.ai_suggestion_outcomes.suggestion_type`
+- **constraints** adicionado (10): `public.ai_suggestion_outcomes.ai_suggestion_outcomes_created_by_fkey`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_discard_reason_check`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_event_check`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_event_shape_check`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_latency_check`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_pkey`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_request_id_check`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_suggestion_count_check`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_suggestion_index_check`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_suggestion_type_check`
+- **functions** adicionado (1): `public.ai_utility_health(p_window_hours integer)`
+- **functions** alterado (1): `public.is_admin_or_supervisor(_user_id uuid)`
+- **indexes** adicionado (2): `public.ai_suggestion_outcomes_created_at_idx`, `public.ai_suggestion_outcomes_pkey`
+- **lints** adicionado (1): `fk_without_index:public.ai_suggestion_outcomes.ai_suggestion_outcomes_created_by_fkey`
+- **migrations** adicionado (1): `20261222030000_ia060_utilidade_da_ia`
+- **policies (RLS)** adicionado (1): `public.ai_suggestion_outcomes.ai_suggestion_outcomes_insert_own`
+- **tabelas** adicionado (1): `public.ai_suggestion_outcomes`
+
 ## 2026-12-24 18:50 UTC
 
 - **constraints** alterado (11): `public.department_audit_logs.department_audit_logs_action_check`, `public.department_invitations.department_invitations_status_check`, `public.department_invitations.department_invitations_use_count_within_max`, `public.regras_tarefa.regras_tarefa_condicao_valida`, `public.regras_tarefa.regras_tarefa_responsavel_valido`, `public.scheduled_messages.scheduled_messages_message_type_valid_check`, `public.scheduled_messages.scheduled_messages_status_valid_check`, `public.tarefa_anexos.tarefa_anexos_arquivo_check`, `public.tarefas.tarefas_prazo_finito`, `public.voice_command_logs.voice_command_logs_response_length_check`, `public.voice_command_logs.voice_command_logs_transcript_length_check`

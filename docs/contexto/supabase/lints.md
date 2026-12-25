@@ -41,6 +41,7 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | fk_without_index | public.ai_capability_blocks.ai_capability_blocks_bloqueado_por_fkey | FK sem índice nas colunas ['bloqueado_por']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.ai_capability_blocks.ai_capability_blocks_incident_id_fkey | FK sem índice nas colunas ['incident_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.ai_capability_blocks.ai_capability_blocks_liberado_por_fkey | FK sem índice nas colunas ['liberado_por']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.ai_suggestion_outcomes.ai_suggestion_outcomes_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.ai_usage_incidents.ai_usage_incidents_reconhecido_por_fkey | FK sem índice nas colunas ['reconhecido_por']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.chatbot_executions.chatbot_executions_whatsapp_connection_id_fkey | FK sem índice nas colunas ['whatsapp_connection_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.city_whitelist.city_whitelist_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |

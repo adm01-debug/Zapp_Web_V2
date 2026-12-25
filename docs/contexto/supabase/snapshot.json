@@ -4942,6 +4942,162 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "request_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'resposta_rapida'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "capability",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "event",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "suggestion_count",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "suggestion_index",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "suggestion_type",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "discard_reason",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "latency_ms",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "auth.uid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_by",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "ai_usage_incidents",
         "type": "uuid"
       },
@@ -43287,6 +43443,181 @@
       },
       {
         "columns": [
+          "created_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)",
+        "name": "ai_suggestion_outcomes_created_by_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "discard_reason"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (discard_reason IS NULL OR (discard_reason = ANY (ARRAY['fechou'::text, 'regerou'::text, 'trocou_contato'::text, 'desmontou'::text, 'outro'::text])))",
+        "name": "ai_suggestion_outcomes_discard_reason_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "event"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (event = ANY (ARRAY['generated'::text, 'accepted'::text, 'discarded'::text]))",
+        "name": "ai_suggestion_outcomes_event_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "event",
+          "suggestion_count",
+          "discard_reason",
+          "suggestion_index"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (event = 'generated'::text AND suggestion_count IS NOT NULL AND discard_reason IS NULL AND suggestion_index IS NULL OR event = 'accepted'::text AND suggestion_index IS NOT NULL AND discard_reason IS NULL OR event = 'discarded'::text AND discard_reason IS NOT NULL AND suggestion_index IS NULL)",
+        "name": "ai_suggestion_outcomes_event_shape_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "latency_ms"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (latency_ms IS NULL OR latency_ms >= 0 AND latency_ms <= 86400000)",
+        "name": "ai_suggestion_outcomes_latency_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "ai_suggestion_outcomes_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "request_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (char_length(request_id) >= 1 AND char_length(request_id) <= 64)",
+        "name": "ai_suggestion_outcomes_request_id_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "suggestion_count"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (suggestion_count IS NULL OR suggestion_count >= 0 AND suggestion_count <= 50)",
+        "name": "ai_suggestion_outcomes_suggestion_count_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "suggestion_index"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (suggestion_index IS NULL OR suggestion_index >= 0 AND suggestion_index <= 49)",
+        "name": "ai_suggestion_outcomes_suggestion_index_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "suggestion_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (suggestion_type IS NULL OR (suggestion_type = ANY (ARRAY['direct'::text, 'empathetic'::text, 'followup'::text])))",
+        "name": "ai_suggestion_outcomes_suggestion_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "escopo"
         ],
         "deferrable": false,
@@ -63089,6 +63420,41 @@
         "volatility": "stable"
       },
       {
+        "args": "p_window_hours integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/admin/useUtilidadeIa.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Utilidade das sugestoes de IA (IA-060): funil gerada -> aceita -> descartada por request_id em public.ai_suggestion_outcomes na janela de p_window_hours (24/168/720, default 24), mais contadores de envio (edit_level) e joinha de public.copilot_feedback. Devolve {window_hours, since, suggestions:{generated, offered, accepted, discarded, pending, acceptance_rate, avg_accept_ms}, discard_reasons:[{reason, count}], sent:{total, unchanged, lightly_edited, heavily_edited, unchanged_rate}, thumbs:{positive, negative}}. NUNCA devolve texto de conversa/sugestao. SECURITY DEFINER, search_path fixo, staff-only (is_admin_or_supervisor); EXECUTE fechado a PUBLIC/anon.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "fd44bea613682532",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ai_utility_health",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -73772,7 +74138,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 474,
+          "code_total_files": 475,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -73784,6 +74150,7 @@
             "public.ai_usage_cost_summary",
             "public.ai_usage_incident_ack",
             "public.ai_usage_incident_resolve",
+            "public.ai_utility_health",
             "public.app_bootstrap",
             "public.apply_client_wallet",
             "public.archive_talkx_segment",
@@ -93346,6 +93713,34 @@
       },
       {
         "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX ai_suggestion_outcomes_created_at_idx ON public.ai_suggestion_outcomes USING btree (created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ai_suggestion_outcomes_created_at_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX ai_suggestion_outcomes_pkey ON public.ai_suggestion_outcomes USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ai_suggestion_outcomes_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes"
+      },
+      {
+        "columns": [
           "escopo",
           "alvo_id",
           "sinal",
@@ -106390,6 +106785,12 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.ai_suggestion_outcomes.ai_suggestion_outcomes_created_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['reconhecido_por']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.ai_usage_incidents.ai_usage_incidents_reconhecido_por_fkey",
         "severity": "BAIXA"
@@ -114772,6 +115173,12 @@
         "statements": 2,
         "statements_sha": "5bfc61fd1f68fd8f",
         "version": "20261221170000"
+      },
+      {
+        "name": "ia060_utilidade_da_ia",
+        "statements": 12,
+        "statements_sha": "adf89104b78257a1",
+        "version": "20261222030000"
       }
     ],
     "policies": [
@@ -115111,6 +115518,18 @@
         "table": "ai_providers",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "ai_suggestion_outcomes_insert_own",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "using": null,
+        "with_check": "(created_by = ( SELECT auth.uid() AS uid))"
       },
       {
         "cmd": "SELECT",
@@ -123375,6 +123794,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "ai_providers",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "ai_suggestion_outcomes",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

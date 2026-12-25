@@ -18,6 +18,7 @@
 | public.ai_conversation_tags | contact_id | public.contacts | id | NO ACTION | NO ACTION |
 | public.ai_model_prices | provider_id | public.ai_providers | id | SET NULL | NO ACTION |
 | public.ai_providers | created_by | public.profiles | id | NO ACTION | NO ACTION |
+| public.ai_suggestion_outcomes | created_by | auth.users | id | NO ACTION | NO ACTION |
 | public.ai_usage_incidents | reconhecido_por | public.profiles | id | SET NULL | NO ACTION |
 | public.ai_usage_logs | profile_id | public.profiles | id | SET NULL | NO ACTION |
 | public.ai_usage_logs | user_id | auth.users | id | SET NULL | NO ACTION |
