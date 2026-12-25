@@ -533,7 +533,7 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
         {/* Entrega da conversa (paridade V3): pílulas de fila/envio/falha e o aviso de não enviada.
             Silenciosos quando não há pendência — não mexem no scroll nem no envio. */}
         <ConversationDeliverySummary messages={messages} onFocusState={handleFocusDeliveryState} />
-        <SendErrorBanner messages={messages} onSendMessage={onSendMessage} />
+        <SendErrorBanner messages={messages} onSendMessage={onSendMessage} myProfileId={myProfileId} />
         {/* C110: mensagens com entrega ambígua (POST iniciado, recibo nunca confirmado). */}
         <UnconfirmedMessagesPanel contactId={conversation.contact.id} />
 

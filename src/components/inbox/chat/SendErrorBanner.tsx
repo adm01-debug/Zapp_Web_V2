@@ -30,7 +30,20 @@ import type { Message } from '@/types/chat';
 export interface SendErrorBannerProps {
   messages: readonly Message[];
   onSendMessage: (content: string) => void | Promise<void>;
+  /** Perfil de quem está vendo a inbox. Sem ele o banner não mostra nada (E028). */
+  myProfileId?: string | null;
   className?: string;
+}
+
+/** Falha mais velha que isto deixa de oferecer reenvio: o contexto já morreu. */
+export const IDADE_FALHA_ANTIGA_MS = 24 * 60 * 60 * 1000;
+/** Acima disto o reenvio pede confirmação — pode ser texto de horas atrás. */
+export const IDADE_CONFIRMACAO_MS = 60 * 60 * 1000;
+
+function emMs(valor: string | undefined): number | null {
+  if (!valor) return null;
+  const ms = Date.parse(valor);
+  return Number.isNaN(ms) ? null : ms;
 }
 
 type EstadoReenvio = 'parado' | 'enviando' | 'concluido';
@@ -53,12 +66,23 @@ function podeReenviarComoTexto(mensagem: Message | null | undefined): boolean {
 
 const porHorario = (a: Message, b: Message) => (a.created_at ?? '').localeCompare(b.created_at ?? '');
 
-export function SendErrorBanner({ messages, onSendMessage, className }: SendErrorBannerProps) {
+export function SendErrorBanner({ messages, onSendMessage, myProfileId, className }: SendErrorBannerProps) {
   const reduzido = useReducedMotion();
-  const falhas = useMemo(
-    () => messages.filter((m) => m.sender === 'agent' && (m.status ?? 'sending') === 'failed').sort(porHorario),
-    [messages],
-  );
+  const agora = useMemo(() => Date.now(), [messages]);
+  // E028: só as falhas do PRÓPRIO atendente. Antes entrava a falha de qualquer
+  // um e "Enviar de novo" disparava o texto alheio para o cliente. Sem perfil
+  // conhecido a lista fica vazia (não mostra nada) — melhor nada do que errado.
+  const falhas = useMemo(() => {
+    if (!myProfileId) return [];
+    return messages
+      .filter(
+        (m) =>
+          m.sender === 'agent' &&
+          (m.status ?? 'sending') === 'failed' &&
+          (m as { agent_id?: string | null }).agent_id === myProfileId,
+      )
+      .sort(porHorario);
+  }, [messages, myProfileId]);
   const assinatura = falhas.map((m) => m.id).join('|');
   const [dispensada, setDispensada] = useState<string | null>(null);
   const [reenvio, setReenvio] = useState<EstadoReenvio>('parado');
@@ -67,8 +91,14 @@ export function SendErrorBanner({ messages, onSendMessage, className }: SendErro
   const ocupado = useRef(false);
   const bannerRef = useRef<HTMLDivElement | null>(null);
 
+  /** Qual falha o atendente escolheu reenviar; null = a mais recente. */
+  const [escolhida, setEscolhida] = useState<string | null>(null);
+  const [confirmando, setConfirmando] = useState(false);
   const ultima = falhas.length > 0 ? falhas[falhas.length - 1] : null;
-  const podeReenviar = podeReenviarComoTexto(ultima);
+  const alvo = (escolhida && falhas.find((m) => m.id === escolhida)) || ultima;
+  const idadeAlvo = alvo ? agora - (emMs(alvo.created_at) ?? agora) : 0;
+  const antiga = idadeAlvo > IDADE_FALHA_ANTIGA_MS;
+  const podeReenviar = podeReenviarComoTexto(alvo) && !antiga;
   const visivel = falhas.length > 0 && dispensada !== assinatura;
 
   const dispensar = useCallback(() => setDispensada(assinatura), [assinatura]);
@@ -111,11 +141,17 @@ export function SendErrorBanner({ messages, onSendMessage, className }: SendErro
   }, []);
 
   const reenviar = async () => {
-    if (!ultima || reenvio !== 'parado' || ocupado.current) return;
+    if (!alvo || !podeReenviar || reenvio !== 'parado' || ocupado.current) return;
+    // Acima de 1 h o texto pode ser antigo demais para reenviar sem olhar.
+    if (!confirmando && idadeAlvo > IDADE_CONFIRMACAO_MS) {
+      setConfirmando(true);
+      return;
+    }
+    setConfirmando(false);
     ocupado.current = true;
     setReenvio('enviando');
     try {
-      await onSendMessage(ultima.content);
+      await onSendMessage(alvo.content);
       if (!montado.current) return;
       setReenvio('concluido');
       agendar(() => {
@@ -161,6 +197,39 @@ export function SendErrorBanner({ messages, onSendMessage, className }: SendErro
     </div>
   );
 
+  // Seleção de qual falha reenviar: só aparece com mais de uma falha reenviável do usuário.
+  const reenviaveis = falhas.filter((m) => podeReenviarComoTexto(m) && agora - (emMs(m.created_at) ?? agora) <= IDADE_FALHA_ANTIGA_MS);
+  const seletor = reenviaveis.length > 1 ? (
+    <select
+      aria-label="Escolher qual mensagem reenviar"
+      data-testid="send-error-banner-seletor"
+      className="min-h-10 rounded-md border border-border bg-background px-2 text-xs"
+      value={alvo?.id ?? ''}
+      onChange={(evento) => {
+        setEscolhida(evento.target.value);
+        setConfirmando(false);
+      }}
+    >
+      {reenviaveis.map((m) => (
+        <option key={m.id} value={m.id}>
+          {m.content.length > 40 ? `${m.content.slice(0, 40)}…` : m.content}
+        </option>
+      ))}
+    </select>
+  ) : null;
+
+  const confirmacao = confirmando ? (
+    <span className="flex items-center gap-2 text-xs" data-testid="send-error-banner-confirmacao">
+      Esta mensagem é de mais de 1 h atrás. Reenviar assim mesmo?
+      <Button type="button" variant="outline" size="sm" onClick={() => void reenviar()}>
+        Reenviar
+      </Button>
+      <Button type="button" variant="ghost" size="sm" onClick={() => setConfirmando(false)}>
+        Cancelar
+      </Button>
+    </span>
+  ) : null;
+
   const acao = podeReenviar ? (
     <Button type="button" variant="outline" size="default" onClick={() => void reenviar()} disabled={reenvio === 'enviando'}>
       {reenvio === 'enviando' ? (
@@ -185,6 +254,13 @@ export function SendErrorBanner({ messages, onSendMessage, className }: SendErro
       <span className="text-[hsl(var(--destructive-text))]">
         {falhas.length} {falhas.length === 1 ? 'mensagem não foi enviada' : 'mensagens não foram enviadas'}
       </span>
+      {antiga && (
+        <span className="text-xs text-muted-foreground" data-testid="send-error-banner-antiga">
+          Falha antiga — reenvio desabilitado
+        </span>
+      )}
+      {seletor}
+      {confirmacao}
       {acao}
       <Button
         type="button"
