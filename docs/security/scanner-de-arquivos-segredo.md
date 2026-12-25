@@ -32,7 +32,13 @@ O VirusTotal foi descartado: a API pública proíbe uso comercial e compartilha 
 | `limpo` | 200 | sim | ClamAV respondeu 200 com tudo `OK` |
 | `malicioso` | 422 | não | ClamAV encontrou assinatura |
 | `indisponivel` | 503 | não | fora do ar, timeout, credencial recusada, resposta inesperada, URL sem HTTPS |
-| `liberado_com_aviso` | 200 | sim, com aviso | **só** antivírus não configurado ou arquivo acima de 32 MiB |
+| `liberado_com_aviso` | 200 | sim, com aviso | **só** antivírus não configurado (acima de 100 MiB o próprio Supabase recusa o pedido e o envio é bloqueado) |
 
 Depois de ligado, se o antivírus cair, **o envio de anexos para** até ele voltar.
 Limite: 30 verificações por minuto por usuário (cada anexo é uma).
+
+## O que o antivírus NÃO cobre
+
+- Arquivos **recebidos** de clientes, áudio gravado, chat da equipe, Talk X e biblioteca de mídia.
+- A verificação é pedida pela tela: quem grava direto no bucket não passa por ela.
+- Zip com senha e zip com compressão LZMA passam como limpos.

@@ -206,12 +206,6 @@ const suites: Record<string, Suite> = {
     { payload: { action: 5 }, hint: 'tipo da ação' },
     { payload: { instanceName: 5 }, hint: 'tipo da instância' },
     { payload: ['send-text'], hint: 'root não-objeto' }] },
-  FileSecurityRequestSchema: { schema: S.FileSecurityRequestSchema, valid: [
-    { contract: 'file-security-scanner@v1', data_base64: 'aGVsbG8=' }], invalid: [
-    { payload: {}, hint: 'ausente' },
-    { payload: { contract: 'file-security-scanner@v2', data_base64: 'aGVsbG8=' }, hint: 'versão do contrato' },
-    { payload: { contract: 'file-security-scanner@v1', data_base64: '' }, hint: 'carga vazia' },
-    { payload: { contract: 'file-security-scanner@v1', data_base64: 'aGVsbG8=', nome: 'x' }, hint: 'campo extra' }] },
 };
 
 describe('cobertura de contrato por schema', () => {

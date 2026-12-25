@@ -9,7 +9,11 @@ services:
   clamav-rest:
     image: ajilaag/clamav-rest:${CLAMAV_REST_TAG:-0.7.1}
     environment:
-      MAX_FILE_SIZE: 32M
+      MAX_FILE_SIZE: 105M
+      MAX_SCAN_SIZE: 400M
+      # Fecha parte dos desvios por zip dentro de zip e zip com milhares de arquivos.
+      MAX_RECURSION: "30"
+      MAX_FILES: "50000"
       SCAN_URL_ALLOW: "false"
       SIGNATURE_CHECKS: "2"
     networks:

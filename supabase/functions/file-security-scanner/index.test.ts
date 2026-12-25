@@ -39,10 +39,8 @@ const SUPABASE = "https://stub.supabase.co";
 const USER_ID = "11111111-2222-4333-8444-555555555555";
 const CHAVE = "usuario:senha-sintetica-nao-vazar";
 const AV = "https://antivirus.invalid";
-const CONTRATO = "file-security-scanner@v1";
-
 const BYTES = new TextEncoder().encode("conteudo sintetico do anexo");
-const B64 = btoa(String.fromCharCode(...BYTES));
+const TEXTO = new TextDecoder().decode(BYTES);
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 }
@@ -57,6 +55,7 @@ interface Rotas {
 interface Espiao {
   urls: string[];
   headersAv: Record<string, string>[];
+  corposAv: string[];
 }
 
 async function cenario<T>(
@@ -82,8 +81,8 @@ async function cenario<T>(
   // cota do proximo e devolve 429 falso.
   resetRateLimitServiceClient();
   resetRateLimitStore();
-  const espiao: Espiao = { urls: [], headersAv: [] };
-  globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
+  const espiao: Espiao = { urls: [], headersAv: [], corposAv: [] };
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
     espiao.urls.push(url);
     if (url.includes("/auth/v1/user")) {
@@ -99,6 +98,7 @@ async function cenario<T>(
     }
     if (url.startsWith(AV)) {
       espiao.headersAv.push((init?.headers ?? {}) as Record<string, string>);
+      espiao.corposAv.push(await new Response(init?.body).text());
       const r = rotas.varredura ?? { status: 200, body: [{ Status: "OK", Description: "", FileName: "upload" }] };
       return Promise.resolve(json(r.body ?? {}, r.status));
     }
@@ -120,7 +120,7 @@ async function cenario<T>(
 let sequenciaIp = 0;
 
 function pedido(
-  corpo: unknown = { contract: CONTRATO, data_base64: B64 },
+  corpo: Uint8Array = BYTES,
   headers: Record<string, string> = {},
   method = "POST",
 ): Request {
@@ -128,12 +128,12 @@ function pedido(
   return new Request("https://edge.invalid/functions/v1/file-security-scanner", {
     method,
     headers: {
-      "content-type": "application/json",
+      "content-type": "application/octet-stream",
       "x-forwarded-for": `10.${(sequenciaIp >> 8) & 255}.${sequenciaIp & 255}.7`,
       ...headers,
       authorization: "authorization" in headers ? (headers.authorization as string) : "Bearer jwt-sintetico",
     },
-    body: method === "GET" ? undefined : JSON.stringify(corpo),
+    body: method === "GET" ? undefined : new Uint8Array(corpo),
   });
 }
 
@@ -170,11 +170,39 @@ Deno.test("file-security-scanner: rate limit estourado devolve 429", async () =>
   });
 });
 
-Deno.test("file-security-scanner: corpo fora do contrato devolve 400", async () => {
+Deno.test("file-security-scanner: corpo que nao e binario devolve 400", async () => {
   await cenario({}, async (e) => {
-    const res = await (await handlerDaFuncao())(pedido({ contract: "outro@v1", data_base64: B64 }));
+    const res = await (await handlerDaFuncao())(pedido(BYTES, { "content-type": "application/json" }));
+    await res.body?.cancel();
     assertEquals(res.status, 400);
     assertEquals(chamouAv(e), false);
+  });
+});
+
+Deno.test("file-security-scanner: arquivo vazio devolve 400", async () => {
+  await cenario({}, async (e) => {
+    const res = await (await handlerDaFuncao())(pedido(new Uint8Array(0)));
+    await res.body?.cancel();
+    assertEquals(res.status, 400);
+    assertEquals(chamouAv(e), false);
+  });
+});
+
+Deno.test("file-security-scanner: acima de 100 MiB libera com aviso sem chamar o antivirus", async () => {
+  await cenario({}, async (e) => {
+    const res = await (await handlerDaFuncao())(pedido(BYTES, { "content-length": String(100 * 1024 * 1024 + 1) }));
+    const corpo = await res.json();
+    assertEquals(corpo.veredito, "liberado_com_aviso");
+    assertEquals(chamouAv(e), false);
+  });
+});
+
+Deno.test("file-security-scanner: os bytes chegam inteiros ao antivirus, sem nome de arquivo", async () => {
+  await cenario({}, async (e) => {
+    const res = await (await handlerDaFuncao())(pedido());
+    await res.body?.cancel();
+    assertEquals(e.corposAv[0].includes(`\r\n\r\n${TEXTO}\r\n--`), true);
+    assertEquals(e.corposAv[0].includes('filename="upload"'), true);
   });
 });
 
@@ -262,6 +290,6 @@ Deno.test("file-security-scanner: a credencial nunca sai na resposta", async () 
     const texto = await res.text();
     assertEquals(texto.includes(CHAVE), false);
     assertEquals(texto.includes(btoa(CHAVE)), false);
-    assertEquals(texto.includes(B64), false);
+    assertEquals(texto.includes(TEXTO), false);
   });
 });

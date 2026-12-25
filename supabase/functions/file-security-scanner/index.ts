@@ -3,18 +3,20 @@
  * quer enviar no WhatsApp (E019, contrato `file-security-scanner@v1`).
  *
  * O antivírus é um ClamAV PRÓPRIO (stack em `docs/security/clamav/`): nenhum
- * arquivo sai para serviço de terceiro. Só a CARGA (`data_base64`) entra pelo
- * corpo; nome do arquivo, caminho no bucket e credencial NUNCA aparecem no log.
+ * arquivo sai para serviço de terceiro. O corpo do pedido são os BYTES do arquivo
+ * (`application/octet-stream`), repassados em fluxo ao ClamAV sem guardar na
+ * memória: a função tem 256 MB e um anexo pode ter 100 MB. Nome do arquivo,
+ * caminho no bucket e credencial NUNCA aparecem no log.
  *
  * Veredito FALHA FECHADA: infectado, antivírus fora do ar, timeout, credencial
  * recusada ou resposta fora do contrato bloqueiam o envio. Só liberam com aviso
- * o antivírus ainda não configurado e o arquivo acima de 32 MiB.
+ * o antivírus ainda não configurado e o arquivo acima de 100 MiB.
  */
 import { handleCors, errorResponse, jsonResponse, Logger, requireAuth, enforceRateLimit } from "../_shared/validation.ts";
-import { FileSecurityRequestSchema, FILE_SECURITY_CONTRACT_VERSION } from "../_shared/schemas.ts";
+import { FILE_SECURITY_CONTRACT_VERSION, FILE_SECURITY_MAX_BYTES } from "../_shared/schemas.ts";
 
-const MAX_BYTES = 32 * 1024 * 1024;
-const TIMEOUT_MS = 30_000;
+// Abaixo do limite de ociosidade da Edge (150 s).
+const TIMEOUT_MS = 120_000;
 
 export type Veredito = "limpo" | "malicioso" | "suspeito" | "indisponivel" | "liberado_com_aviso";
 
@@ -39,18 +41,35 @@ const VEREDITOS: Record<Veredito, { liberado: boolean; motivo: string | null; st
   liberado_com_aviso: { liberado: true, motivo: "O arquivo foi liberado sem verificação antivírus.", status: 200 },
 };
 
-function base64ParaBytes(base64: string): Uint8Array {
-  const binario = atob(base64);
-  const bytes = new Uint8Array(binario.length);
-  for (let i = 0; i < binario.length; i++) bytes[i] = binario.charCodeAt(i);
-  return bytes;
-}
-
-/** Copia para um ArrayBuffer proprio: `Blob` recusa o buffer compartilhado. */
-function copiar(bytes: Uint8Array): Uint8Array<ArrayBuffer> {
-  const copia = new Uint8Array(new ArrayBuffer(bytes.length));
-  copia.set(bytes);
-  return copia;
+/**
+ * Envelopa o fluxo do arquivo num multipart sem juntar os pedaços na memória.
+ * `primeiro` é o pedaço já lido para saber se o corpo veio vazio.
+ */
+function multipartEmFluxo(primeiro: Uint8Array, resto: ReadableStreamDefaultReader<Uint8Array>) {
+  const limite = `----scanner-${crypto.randomUUID()}`;
+  const texto = new TextEncoder();
+  const abre = texto.encode(
+    `--${limite}\r\nContent-Disposition: form-data; name="file"; filename="upload"\r\n` +
+      "Content-Type: application/octet-stream\r\n\r\n",
+  );
+  const fecha = texto.encode(`\r\n--${limite}--\r\n`);
+  const corpo = new ReadableStream<Uint8Array>({
+    start(c) {
+      c.enqueue(abre);
+      c.enqueue(primeiro);
+    },
+    async pull(c) {
+      const { done, value } = await resto.read();
+      if (done) {
+        c.enqueue(fecha);
+        c.close();
+      } else {
+        c.enqueue(value);
+      }
+    },
+    cancel: (motivo) => resto.cancel(motivo),
+  });
+  return { corpo, tipo: `multipart/form-data; boundary=${limite}` };
 }
 
 interface Consulta {
@@ -78,7 +97,7 @@ function lerVarredura(status: number, json: unknown): Consulta | null {
   return null;
 }
 
-export { base64ParaBytes, lerVarredura };
+export { lerVarredura, multipartEmFluxo };
 
 Deno.serve(async (req) => {
   const cors = handleCors(req);
@@ -93,25 +112,9 @@ Deno.serve(async (req) => {
   const rl = await enforceRateLimit(`file-security-scanner:${auth.userId}`, 30, 60_000, { req });
   if (!rl.allowed) return errorResponse("Rate limit exceeded", 429, req, 60);
 
-  let corpo: unknown;
-  try {
-    corpo = await req.json();
-  } catch {
-    return errorResponse("Corpo JSON inválido", 400, req);
+  if (!req.headers.get("content-type")?.toLowerCase().startsWith("application/octet-stream")) {
+    return errorResponse("Envie o arquivo como application/octet-stream", 400, req);
   }
-  const parsed = FileSecurityRequestSchema.safeParse(corpo);
-  if (!parsed.success) {
-    const primeiro = parsed.error.issues[0];
-    return errorResponse(`Requisição inválida: ${primeiro?.path.join(".") || "corpo"}`, 400, req);
-  }
-
-  let bytes: Uint8Array;
-  try {
-    bytes = base64ParaBytes(parsed.data.data_base64);
-  } catch {
-    return errorResponse("data_base64 inválido", 400, req);
-  }
-  if (bytes.length === 0) return errorResponse("Arquivo vazio", 400, req);
 
   const responder = (veredito: Veredito, consulta: Consulta | null, motivoExtra?: string) => {
     const base = VEREDITOS[veredito];
@@ -127,9 +130,11 @@ Deno.serve(async (req) => {
   };
 
   // 2. Acima do limite configurado no antivírus: libera com aviso (recurso, não falha).
-  if (bytes.length > MAX_BYTES) {
-    log.warn("arquivo acima do limite do antivírus", { bytes: bytes.length });
-    return responder("liberado_com_aviso", null, "Arquivo maior que 32 MiB: não é possível verificar antivírus. Enviado sem verificação.");
+  const tamanho = Number(req.headers.get("content-length") ?? 0);
+  if (tamanho > FILE_SECURITY_MAX_BYTES) {
+    log.warn("arquivo acima do limite do antivírus", { bytes: tamanho });
+    await req.body?.cancel();
+    return responder("liberado_com_aviso", null, "Arquivo maior que 100 MiB: não é possível verificar antivírus. Enviado sem verificação.");
   }
 
   const url = Deno.env.get("CLAMAV_SCAN_URL")?.trim().replace(/\/+$/, "");
@@ -146,13 +151,25 @@ Deno.serve(async (req) => {
   }
 
   // 3. A carga vai só para o antivírus da própria empresa, sem nome de arquivo.
-  const form = new FormData();
-  form.append("file", new Blob([copiar(bytes)]), "upload");
+  const leitor = req.body?.getReader();
+  let primeiro: Uint8Array | undefined;
+  try {
+    while (leitor && !primeiro) {
+      const { done, value } = await leitor.read();
+      if (done) break;
+      if (value.length > 0) primeiro = value;
+    }
+  } catch {
+    return errorResponse("Falha ao ler o arquivo enviado", 400, req);
+  }
+  if (!leitor || !primeiro) return errorResponse("Arquivo vazio", 400, req);
+
+  const envio = multipartEmFluxo(primeiro, leitor);
   try {
     const res = await fetch(`${url}/v2/scan`, {
       method: "POST",
-      headers: { authorization: `Basic ${btoa(credencial)}` },
-      body: form,
+      headers: { authorization: `Basic ${btoa(credencial)}`, "content-type": envio.tipo },
+      body: envio.corpo,
       redirect: "error",
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
