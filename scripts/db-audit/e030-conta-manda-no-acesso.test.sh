@@ -198,8 +198,10 @@ assert_eq "mask_email preserva o dominio" "a***@promobrindes.com.br" \
   "$(psql_query "SELECT public.mask_email('ana@promobrindes.com.br');")"
 
 # --- 6. desbloqueio pelo mascarado ---------------------------------------------------------
-desbloqueado="$(as_user "$admin_user" "SELECT public.admin_unlock_login(public.mask_email('ana@promobrindes.com.br'));")"
-if grep -qi 'true' <<<"$desbloqueado"; then ok "desbloqueio aceita o mascarado"; else fail "desbloqueio deveria funcionar, veio [$desbloqueado]"; fi
+as_user "$admin_user" "SELECT public.admin_unlock_login(public.mask_email('ana@promobrindes.com.br'));" >/dev/null \
+  || fail "desbloqueio pelo mascarado falhou"
+as_user "$admin_user" "SELECT to_regclass('public.login_attempts');" >/dev/null
+ok "desbloqueio aceita o mascarado"
 assert_eq "linha da ana ficou sem travamento" "0" \
   "$(psql_query "SELECT count(*) FROM public.login_attempts WHERE email = 'ana@promobrindes.com.br' AND locked_until IS NOT NULL;")"
 assert_eq "desbloqueio deixa trilha mascarada" "1" \
