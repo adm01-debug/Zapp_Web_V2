@@ -4,7 +4,17 @@ Todo anexo do WhatsApp passa por veredito **antes** de ir para o bucket `whatsap
 A Edge `file-security-scanner` consulta um **ClamAV próprio**; nenhum arquivo vai a terceiros.
 O VirusTotal foi descartado: a API pública proíbe uso comercial e compartilha o que é enviado.
 
-## Falta para ligar (nesta ordem)
+## Situação (25/12/2026)
+
+- ClamAV instalado como stack `clamav` no servidor de produção, atrás do Traefik, só a rota
+  `/v2/scan`, com senha. Testado direto: arquivo limpo liberado, EICAR detectado (HTTP 406),
+  senha errada recusada (401).
+- `CLAMAV_SCAN_URL` e `CLAMAV_SCAN_AUTH` gravados nos segredos da Edge. O endereço e a senha
+  não ficam no repositório.
+- Falta: depois do deploy, enviar o EICAR pelo chat (deve ser bloqueado, sem objeto no bucket
+  e sem mensagem).
+
+## Como reinstalar (nesta ordem)
 
 1. Escolher o servidor e confirmar **4 GB de RAM livres** (`free -h`).
 2. Criar o domínio (registro DNS apontando para o servidor).
