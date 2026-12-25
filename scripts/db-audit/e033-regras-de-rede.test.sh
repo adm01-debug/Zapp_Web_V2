@@ -333,9 +333,10 @@ psql_sql "update public.geo_blocking_settings set mode = 'disabled'" >/dev/null
 # --- 4) Bloqueio progressivo ----------------------------------------------
 escalada="$(docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres 2>&1 <<'SQL'
 with f as materialized (
-  select g.n, r.locked_until
+  select g.n,
+         (public.record_failed_login('prog@exemplo.test', '203.0.113.9', 'teste')).locked_until as locked_until
     from generate_series(1, 9) as g(n)
-    cross join lateral public.record_failed_login('prog@exemplo.test', '203.0.113.9', 'teste') as r
+  order by g.n
 )
 select coalesce(string_agg(round(extract(epoch from (locked_until - now())) / 60)::int::text,
                            ',' order by n), '-')
