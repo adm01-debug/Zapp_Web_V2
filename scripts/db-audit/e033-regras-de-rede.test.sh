@@ -251,7 +251,9 @@ aceita_como 'CHECK aceita faixa nova' postgres '' \
 # policy <ip> [country] -> "allowed|reason"
 policy() {
   local ip="$1" country="${2:-BR}"
-  psql_sql "select allowed || '|' || coalesce(reason, '-') from public.resolve_network_policy('$ip', '$country', null, '/teste', 60, 60)" | tail -n1
+  docker exec "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres \
+    -c "select allowed || '|' || coalesce(reason, '-') from public.resolve_network_policy('$ip', '$country', null, '/teste', 60, 60)" \
+    | tail -n1
 }
 
 expect_value 'IP puro da whitelist continua liberado' 'true|-' "$(policy '203.0.113.7')"
