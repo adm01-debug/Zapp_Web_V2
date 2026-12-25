@@ -79,15 +79,14 @@ describe('AcessosTab — tentativas de login e desbloqueio', () => {
 
     // A confirmacao diz que o contador de tentativas vai ser apagado (a RPC faz DELETE).
     expect(screen.getByText(/contador de tentativas de a\*\*\*@exemplo\.com\.br ser. apagado/)).toBeTruthy();
-    expect(mockRpc).not.toHaveBeenCalled();
+    // Ate aqui so a LEITURA chamou o cliente; o desbloqueio ainda nao.
+    expect(mockRpc).not.toHaveBeenCalledWith('admin_unlock_login', expect.anything());
 
     fireEvent.click(screen.getByRole('button', { name: 'Desbloquear' }));
 
     await waitFor(() =>
       expect(mockRpc).toHaveBeenCalledWith('admin_unlock_login', { p_email: 'a***@exemplo.com.br' }),
     );
-    expect(toast.success).toHaveBeenCalled();
-  });
     expect(toast.success).toHaveBeenCalled();
   });
 
