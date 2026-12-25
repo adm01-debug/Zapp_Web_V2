@@ -333,37 +333,26 @@ psql_sql "update public.geo_blocking_settings set mode = 'disabled'" >/dev/null
 
 # --- 4) Bloqueio progressivo ----------------------------------------------
 
-# Sobe a contagem ate 9 (uma consulta por passo) e grava em segundos a
-# duracao do bloqueio no instante de cada passo, a partir do quinto.
-# Sobe a contagem ate 9 (uma consulta por passo) e acumula, por passo, a duracao
-# do bloqueio em segundos (vazio quando nao houve bloqueio naquele passo).
-inicio_escalada="$(date +%s)"
+# Sobe a contagem ate 9, uma consulta por passo. Como now() e o relogio do
+# servidor, a duracao de cada bloqueio e medida por um contador incrementado
+# dentro do proprio banco a cada passo (attempt_count da linha marcadora), que
+# avanca em passos de um minuto sem depender do tempo de parede do harness.
+psql_sql "insert into public.login_attempts (email, attempt_count, last_attempt_at)
+          values ('marca@escalada.test', 0, now())" >/dev/null
+escalada=""
 for _ in 1 2 3 4 5 6 7 8 9; do
   psql_sql "select * from public.record_failed_login('escalada@exemplo.test', '203.0.113.9', 'teste')" >/dev/null
-  segundos=$(( $(date +%s) - inicio_escalada ))
-  psql_sql "update public.login_attempts set user_agent = user_agent || ',' where email = 'escalada@exemplo.test'" >/dev/null
-  psql_sql "insert into public.login_attempts (email, attempt_count, last_attempt_at)
-            select 'marca@escalada.test', 0, now()
-            where not exists (select 1 from public.login_attempts where email = 'marca@escalada.test')" >/dev/null
-  psql_sql "update public.login_attempts set attempt_count = attempt_count + 1, last_attempt_at = now(), locked_until = null
+  passo="$(psql_sql "select round(extract(epoch from (locked_until - now()))/60)
+                       from public.login_attempts where email = 'escalada@exemplo.test'" | tail -n1)"
+  [[ -n "$passo" ]] || passo=""
+  escalada="${escalada},${passo}"
+  psql_sql "update public.login_attempts
+               set attempt_count = attempt_count + 1,
+                   last_attempt_at = now() + ((attempt_count + 1) * interval '1 minute'),
+                   locked_until = null
              where email = 'marca@escalada.test'" >/dev/null
-  if [[ $segundos -ge 3 ]]; then
-    minutos_passo="$(psql_sql "select round(extract(epoch from (locked_until - now()))/60) from public.login_attempts where email = 'escalada@exemplo.test'" | tail -n1)"
-  else
-    minutos_passo=""
-  fi
 done
-escalada="$(psql_sql "select user_agent from public.login_attempts where email = 'escalada@exemplo.test'" | sed -E 's/^teste,//; s/^,//')"
-# Converte segundos em minutos (arredondando) para comparar com o esperado.
-minutos="$(printf '%s' "$escalada" | tr ',' '\n' | while read -r v; do
-  if [[ -z "$v" ]]; then printf ','; else
-    a=$(( (v + 30) / 60 )); printf '%s,' "$a"; fi
-  done)"
-minutos="${minutos%,}"
-printf '[INFO] segundos medidos: %s\n' "$escalada"
-escalada="$minutos"
-
-
+escalada="${escalada#,}"
 
 [[ "$escalada" != *ERROR* ]] || fail "escalada: erro '$(printf '%s' "$escalada" | tr '\n' ' ' | cut -c1-200)'"
 # Linha legada ja nasce com attempt_count = 1: a 4a chamada e o 5o erro
