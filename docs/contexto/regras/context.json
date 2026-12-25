@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ec080f3a1023cf2e6bad52f2dce1393d9f6464d4",
+  "sha": "d256299447693e795bd1442df5eaaa557e537e32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-25 01:50 UTC",
+  "generated_at": "2026-12-25 02:28 UTC",
   "files_total": 15479,
   "code_files": 8914,
-  "code_lines": 1362299
+  "code_lines": 1362362
  },
  "version": "1.3.2",
- "facts_hash": "243cb7ee6613e3c4",
+ "facts_hash": "1d1bd418d7ea213f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -95335,7 +95335,7 @@
   {
    "module": "supabase/functions",
    "files": 512,
-   "lines": 152978,
+   "lines": 153041,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -99259,6 +99259,7 @@
     "status"
    ],
    "external_project_keys": [
+    "active",
     "api_key_hash",
     "project"
    ],
@@ -259043,6 +259044,14 @@
    {
     "file": "supabase/functions/external-send-message/index.test.ts",
     "name": "supply entra no mesmo canal (projeto finalizado de outro agente)"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "so entram as chaves ligadas no cadastro"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "sistema desligado no cadastro nao opera com a chave dele"
    },
    {
     "file": "supabase/functions/external-send-message/index.test.ts",
@@ -471528,7 +471537,7 @@
   },
   "supabase/functions/external-send-message/index.test.ts": {
    "path": "supabase/functions/external-send-message/index.test.ts",
-   "lines": 429,
+   "lines": 470,
    "is_test": true,
    "env": [
     "EVOLUTION_INSTANCE_NAME",
@@ -471539,6 +471548,9 @@
      "name": "SERVICE",
      "value": "\"k\""
     }
+   ],
+   "rule_comments": [
+    "* Cliente minimo: so o `select().eq()` das duas tabelas de cadastro. */"
    ],
    "doc": "Contrato do gate e do endereco do canal. Sem rede e sem banco: o que importa aqui e que a edge nunca vire relay aberto de WhatsApp e que numero invalido nao chegue na Evolution.",
    "tests": [
@@ -471569,13 +471581,15 @@
     "envio sai pelo mesmo transporte da porta (#4018): tradutor e token da conexao",
     "sem token de conexao a chamada de outra instancia morre antes da rede",
     "supply entra no mesmo canal (projeto finalizado de outro agente)",
+    "so entram as chaves ligadas no cadastro",
+    "sistema desligado no cadastro nao opera com a chave dele",
     "repeticao recusada diz se a primeira ja saiu ou ainda esta saindo"
    ],
    "uses_service_role": true
   },
   "supabase/functions/external-send-message/index.ts": {
    "path": "supabase/functions/external-send-message/index.ts",
-   "lines": 1270,
+   "lines": 1292,
    "exports": [
     "type Project",
     "function loadProjectCatalog",
@@ -471591,6 +471605,7 @@
     "function identifySystem",
     "function loadProjectKeys",
     "function parseProject",
+    "function recusaPorCadastro",
     "function projetoDaChave",
     "function recipientFromMirror",
     "function parseAudience",
@@ -471703,6 +471718,7 @@
      "slug"
     ],
     "external_project_keys": [
+     "active",
      "api_key_hash",
      "project"
     ],
@@ -491037,10 +491053,21 @@
   }
  },
  "git": {
-  "sha": "ec080f3a1023cf2e6bad52f2dce1393d9f6464d4",
+  "sha": "d256299447693e795bd1442df5eaaa557e537e32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d2562994",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "chore(canal): considera a situação do cadastro ao identificar o sistema chamador (#4565)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/external-send-message/index.test.ts",
+     "supabase/functions/external-send-message/index.ts"
+    ]
+   },
    {
     "sha": "ec080f3a",
     "date": "2026-12-24",
@@ -491394,29 +491421,24 @@
      "supabase/deployment-manifest.json",
      "supabase/functions/talkx-link/index.ts"
     ]
-   },
-   {
-    "sha": "43766016",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "feat(perfil): permite ao usuario corrigir o proprio nome e aniversario (resgate PR #4264) (#4368)",
-    "files": [
-     "src/components/settings/AppearanceSettings.tsx",
-     "src/components/settings/ProfileDataSettings.tsx",
-     "src/components/settings/__tests__/AppearanceSettings.a11y.test.tsx",
-     "src/components/settings/__tests__/AppearanceSettings.tema-idioma.test.tsx",
-     "src/components/settings/__tests__/ProfileDataSettings.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    9
+    10
    ],
    [
     "ESTADO.md",
     6
+   ],
+   [
+    "supabase/functions/external-send-message/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/external-send-message/index.ts",
+    2
    ],
    [
     "supabase/schema-catalog.json",
@@ -491444,14 +491466,6 @@
    ],
    [
     "docs/integracoes/canal-mensagens-zapp.md",
-    1
-   ],
-   [
-    "supabase/functions/external-send-message/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/external-send-message/index.ts",
     1
    ],
    [

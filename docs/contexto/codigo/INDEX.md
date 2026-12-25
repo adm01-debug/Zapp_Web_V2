@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ec080f3a1023cf2e6bad52f2dce1393d9f6464d4` (2026-12-25T01:20:00Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d256299447693e795bd1442df5eaaa557e537e32` (2026-12-25T01:55:29Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15615 |
 | arquivos_codigo | 5721 |
-| linhas_codigo | 1052118 |
+| linhas_codigo | 1052181 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -441,17 +441,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 105871 nós · 181227 arestas · 9203 comunidades · grafo do commit `ec080f3a`
-- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5696), react (1547), lucide-react (1317), TalkXSuppression.tsx (804), tooltip.tsx (756), @testing-library/react (753), DashboardView.tsx (697), cn (681), select.tsx (670), validation.ts (634), ref_https (565), ExternalProductManagement.tsx (543)
+- 105873 nós · 181234 arestas · 9297 comunidades · grafo do commit `d2562994`
+- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5699), lucide-react (1419), react (1402), vitest (910), tooltip.tsx (891), DashboardView.tsx (832), cn (821), ref_node_fs (686), validation.ts (674), react-router-dom (603), ref_https (547), ExternalProductManagement.tsx (537)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (34)
+- supabase/deployment-manifest.json (35)
 - ESTADO.md (25)
 - docs/DB-INVENTORY.md (20)
 - scripts/automation.config.json (18)
-- docs/talkx/ESTADOS.md (13)
+- docs/talkx/ESTADOS.md (12)
 - src/integrations/supabase/types.ts (10)
 - src/pages/AdminTelemetriaPage.tsx (10)
 - supabase/schema-catalog.json (10)
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `d2562994` chore(canal): considera a situação do cadastro ao identificar o sistema chamador (#4565)
 - 2026-12-25 `ec080f3a` fix(copilot): canal do RADAR por instância para o painel voltar a atualizar sozinho (#4560)
 - 2026-12-25 `002c1584` feat(canal): resposta separa envio já feito de envio em andamento (#4562)
 - 2026-12-24 `5ba8bd81` fix(edges): tarefas-api autentica pela assinatura (verify_jwt=false) e ESTADO realinhado (#4559)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `03082fbe` fix(auth): ajusta a identificação de origem no login (#4488)
 - 2026-12-24 `27770923` perf(banco): rebalanceamento de fila sai cedo quando não há substituto possível (#4313)
 - 2026-12-24 `ea9d216b` feat(diagnosticos): mostra histórico de reconexões de instância (#4491)
-- 2026-12-24 `052956fd` docs(plans): plano de pendências do Zapp em 300 etapas (#4494)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

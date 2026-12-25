@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ec080f3a1023cf2e6bad52f2dce1393d9f6464d4",
+  "commit": "d256299447693e795bd1442df5eaaa557e537e32",
   "branch": "main",
-  "data_commit": "2026-12-25T01:20:00Z",
+  "data_commit": "2026-12-25T01:55:29Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d2562994",
+    "data": "2026-12-25",
+    "assunto": "chore(canal): considera a situação do cadastro ao identificar o sistema chamador (#4565)"
+   },
    {
     "sha": "ec080f3a",
     "data": "2026-12-25",
@@ -126,11 +131,6 @@
     "sha": "de9cb700",
     "data": "2026-12-22",
     "assunto": "docs(estado): registro reconhece o motor do Talk X como chamador das edges de cron (#4469)"
-   },
-   {
-    "sha": "91ba7644",
-    "data": "2026-12-22",
-    "assunto": "chore(resgate): completa o handler de sync-call-records e traz os docs de auditoria perdidos (#4474)"
    }
   ],
   "arquivos_mudados_7d": 532,
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 493
+    "mudancas": 491
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "ESTADO.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15615,
   "arquivos_codigo": 5721,
-  "linhas_codigo": 1052118,
+  "linhas_codigo": 1052181,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -844,7 +844,7 @@
   },
   "supabase/functions": {
    "arquivos": 512,
-   "linhas": 152978
+   "linhas": 153041
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -914,7 +914,7 @@
   },
   {
    "arquivo": "supabase/functions/external-send-message/index.ts",
-   "linhas": 1270
+   "linhas": 1292
   },
   {
    "arquivo": "supabase/functions/multiplix-send/index.ts",
