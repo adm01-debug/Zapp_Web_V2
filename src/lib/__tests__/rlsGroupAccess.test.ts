@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import {
   cobreComando,
   comandoProtegido,
-  normSql,
   paridadeDeNomes,
   policiesOn,
   predicadoEfetivo,
@@ -37,6 +36,9 @@ function checaManifest(policies: EffectivePolicy[], tabela: string): void {
 
 const ADMIN_OU_SUPERVISOR = /is_admin_or_supervisor\(\s*auth\.uid\(\)\s*\)/;
 
+/** Membro com qualquer papel em `user_roles` — o gate das tabelas de configuracao. */
+const GATE_DE_PAPEL = /user_has_any_app_role\(\s*\)/;
+
 /**
  * Exclusao de conexao: so admin. A migration 20261126011000 fechou o DELETE em
  * is_admin — apagar a conexao tambem apaga a instancia no provedor (acao
@@ -59,12 +61,15 @@ describe('RLS real: whatsapp_groups (schema resolvido das migrations)', () => {
     checaManifest(policies, 'whatsapp_groups');
   });
 
-  it('SELECT e aberto a todo usuario autenticado', () => {
-    const select = policies.filter((p) => p.command === 'SELECT');
+  it('SELECT exige papel em user_roles — conta sem papel nao le', () => {
+    // A migration 20261012151545 trocou o USING(true) das policies de SELECT TO
+    // authenticated pelo gate de papel. `cobreComando` (e nao `command === 'SELECT'`)
+    // pega tambem um FOR ALL que conceda SELECT pelo USING.
+    const select = policies.filter((p) => cobreComando(p, 'SELECT'));
     expect(select.length).toBeGreaterThan(0);
     for (const p of select) {
       expect(p.roles).toContain('authenticated');
-      expect(normSql(p.using)).toBe('true');
+      expect(comandoProtegido(select, 'SELECT', GATE_DE_PAPEL), `${p.name} abriu SELECT para todos`).toBe(true);
     }
   });
 
