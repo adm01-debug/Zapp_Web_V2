@@ -45,6 +45,13 @@ expect_value() {
   printf '[PASS] %s\n' "$label"
 }
 
+# expect_result <rotulo> <esperado> <valor>: compara um valor ja obtido.
+expect_result() {
+  local label="$1" expected="$2" actual="$3"
+  [[ "$actual" == "$expected" ]] || fail "$label: esperado '$expected', obtido '$actual'"
+  printf '[PASS] %s\n' "$label"
+}
+
 # Executa um SQL como o usuario informado e devolve a mensagem de erro
 # (ou VACIO quando passou). Usado para provar negacao.
 erro_como() {
@@ -256,25 +263,25 @@ policy() {
     | tail -n1
 }
 
-expect_value 'IP puro da whitelist continua liberado' 'true|-' "$(policy '203.0.113.7')"
+expect_result 'IP puro da whitelist continua liberado' 'true|-' "$(policy '203.0.113.7')"
 
 # Faixa liberada isenta do bloqueio; IP vizinho da faixa nao e isento.
 psql_sql "insert into public.blocked_ips (ip_address, reason, is_permanent) values ('198.51.100.42', 'teste de faixa', true)" >/dev/null
-expect_value 'IP dentro da faixa liberada continua liberado' 'true|-' "$(policy '198.51.100.42')"
-expect_value 'IP fora da faixa liberada nao e isento' 'true|-' "$(policy '198.51.101.42')"
+expect_result 'IP dentro da faixa liberada continua liberado' 'true|-' "$(policy '198.51.100.42')"
+expect_result 'IP fora da faixa liberada nao e isento: cai no bloqueio' 'false|ip_blocked' "$(policy '198.51.101.42')"
 
 # Faixa BLOQUEADA cobre um IP que nao esta na whitelist.
 psql_sql "insert into public.blocked_ips (ip_address, reason, is_permanent) values ('10.66.0.0/16', 'faixa bloqueada', true)" >/dev/null
-expect_value 'IP dentro de faixa bloqueada e negado' 'false|ip_blocked' "$(policy '10.66.7.9')"
-expect_value 'IP vizinho da faixa bloqueada passa' 'true|-' "$(policy '10.67.7.9')"
+expect_result 'IP dentro de faixa bloqueada e negado' 'false|ip_blocked' "$(policy '10.66.7.9')"
+expect_result 'IP vizinho da faixa bloqueada passa' 'true|-' "$(policy '10.67.7.9')"
 
 # IPv6 equivalente: a faixa esta escrita de um jeito, o IP de outro.
-expect_value 'IPv6 da faixa liberada escrito de outro jeito' 'true|-' "$(policy '2001:DB8:1234:0:0:0:0:99')"
+expect_result 'IPv6 da faixa liberada escrito de outro jeito' 'true|-' "$(policy '2001:DB8:1234:0:0:0:0:99')"
 psql_sql "insert into public.blocked_ips (ip_address, reason, is_permanent) values ('2001:db8:dead::/48', 'v6 bloqueada', true)" >/dev/null
-expect_value 'IPv6 equivalente dentro de faixa bloqueada' 'false|ip_blocked' "$(policy '2001:DB8:DEAD::1')"
+expect_result 'IPv6 equivalente dentro de faixa bloqueada' 'false|ip_blocked' "$(policy '2001:DB8:DEAD::1')"
 
 # Porta de proxy e recusa de lixo.
-expect_value 'IP com porta de proxy e interpretado' 'true|-' "$(policy '203.0.113.7:51234')"
+expect_result 'IP com porta de proxy e interpretado' 'true|-' "$(policy '203.0.113.7:51234')"
 erro_ip="$(docker exec "$container_name" psql -X -qAt -U postgres -d postgres -c "select * from public.resolve_network_policy('nao-e-ip', 'BR', null, '/teste', 60, 60)" 2>&1 || true)"
 case "$erro_ip" in
   *22023*) printf '[PASS] IP invalido e recusado com mensagem propria\n' ;;
@@ -283,9 +290,9 @@ esac
 
 # Pais continua negando quando o modo exige pais na lista.
 psql_sql "update public.geo_blocking_settings set mode = 'whitelist'" >/dev/null
-expect_value 'pais fora da lista liberada nega mesmo com IP liberado' 'false|country_blocked' "$(policy '203.0.113.7' 'AR')"
+expect_result 'pais fora da lista liberada nega mesmo com IP liberado' 'false|country_blocked' "$(policy '203.0.113.7' 'AR')"
 psql_sql "insert into public.allowed_countries (country_code) values ('BR')" >/dev/null
-expect_value 'pais na lista liberada passa' 'true|-' "$(policy '203.0.113.7')"
+expect_result 'pais na lista liberada passa' 'true|-' "$(policy '203.0.113.7')"
 psql_sql "update public.geo_blocking_settings set mode = 'disabled'" >/dev/null
 # --- 3) Escrita: supervisor nao grava, admin grava -------------------------
 recusa_como 'supervisor nao insere em ip_whitelist' authenticated \
