@@ -2,6 +2,8 @@ import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.8
 import { evoFetch, extractConnectionState } from '../_shared/evolution-send.ts';
 import { resolveEvolutionFlavor, resolveSessionRoute } from '../_shared/evolution-session-routes.ts';
 import { errorResponse, jsonResponse, requireEnv, checkRateLimit, type Logger } from "../_shared/validation.ts";
+import { parseOrReject } from '../_shared/contract-kit.ts';
+import { ConnectionHealthCheckSchema, readOptionalJsonBody } from '../_shared/request-contracts.ts';
 import { escapeHtml } from '../_shared/notification-events.ts';
 import { EMAIL_FONT_STACK } from '../_shared/email-font-stack.ts';
 import { isAuthorizedCronOrUser, timingSafeStringEqual, unauthorizedResponse } from '../_shared/cron-secret-auth.ts';
@@ -91,14 +93,6 @@ export function levelDedupeKey(level: 1 | 2, kind: 'disconnected' | 'degraded', 
   if (level === 1) return `conn-l1:v1:${kind}:${connectionId}`;
   return `conn-l2:v1:${kind}:${connectionId}:${Math.floor(now.getTime() / LEVEL2_MS)}`;
 }
-
-/**
- * Mesma regex do cadastro de conexão (`evolution-api`, ação create-connection):
- * letras minúsculas, números e "_" (3 a 40 caracteres). O nome vira segmento de
- * PATH na URL do provedor E parâmetro da RPC `get_instance_token`; um valor fora
- * do formato (barra, ponto, espaço, `..`) jamais pode chegar lá.
- */
-const INSTANCE_NAME_RE = /^[a-z0-9_]{3,40}$/;
 
 /** Conexões consultadas ao provedor ao mesmo tempo quando NÃO há alvo único. */
 const HEALTH_CHECK_CONCURRENCY = 3;
@@ -663,16 +657,13 @@ export async function handleConnectionHealthCheck(
     // Alvo único opcional (`instanceName`). A V3 (connection-health-check@v1)
     // aceita `{ instanceName? }` para o "Verificar agora"; com alvo, verifico só
     // essa conexão em vez de varrer TODAS (até 10 s cada) gastando o limite do
-    // usuário à toa. Corpo ausente/ilegível = `{}` (verificar todas).
-    const body = await req.json().catch(() => ({})) as Record<string, unknown>;
-    const requested = typeof body?.instanceName === 'string' ? body.instanceName.trim() : '';
-
+    // usuário à toa. Corpo ausente = `{}` (verificar todas).
     // Recusa ANTES de qualquer rede/banco e sem ecoar o valor recebido (evita
     // refletir entrada do cliente). O nome alimenta o PATH do provedor e a RPC
     // get_instance_token, então um valor fora do formato nunca passa daqui.
-    if (requested && !INSTANCE_NAME_RE.test(requested)) {
-      return errorResponse('Nome de instância inválido.', 400, req);
-    }
+    const parsed = parseOrReject(req, await readOptionalJsonBody(req), ConnectionHealthCheckSchema);
+    if (parsed.ok === false) return parsed.response;
+    const requested = parsed.data.instanceName ?? '';
 
     const evolutionUrl = requireEnv('EVOLUTION_API_URL');
     const evolutionKey = requireEnv('EVOLUTION_API_KEY');

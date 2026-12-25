@@ -37,12 +37,13 @@ import {
   handleCors,
   jsonResponse,
   internalErrorResponse,
-  isValidUUID,
   Logger,
   requireAuth,
   createAuthedClient,
   requireEnv,
 } from "../_shared/validation.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { RecoverMessageMediaSchema, readJsonBody } from "../_shared/request-contracts.ts";
 import { evoFetch, extractBase64Media } from "../_shared/evolution-send.ts";
 import { persistBase64Media } from "../_shared/evolution-media.ts";
 import type { EvolutionDbClient } from "../_shared/evolution-types.ts";
@@ -206,7 +207,7 @@ function buildPorts(req: Request, deps: RecoverDeps): RecoverPorts {
 
 // ─── Handler ─────────────────────────────────────────────────────────────────
 
-/** Recusa do contrato: corpo sempre `{ status: 'negado' }`. */
+/** Recusa de acesso ou de negócio: corpo sempre `{ status: 'negado' }`. */
 function negado(status: number, req: Request, log: Logger, reason: string): Response {
   log.done(status, { status: "negado", reason });
   return jsonResponse({ status: "negado" }, status, req);
@@ -230,11 +231,12 @@ export async function handleRecoverMessageMedia(req: Request, deps: RecoverDeps 
     }
 
     // 2. Payload: exatamente `message_id`.
-    const body = await req.json().catch(() => ({}));
-    const messageId = (body as { message_id?: unknown } | null)?.message_id;
-    if (typeof messageId !== "string" || !isValidUUID(messageId)) {
-      return negado(400, req, log, "message_id_invalido");
+    const parsed = parseOrReject(req, await readJsonBody(req), RecoverMessageMediaSchema);
+    if (parsed.ok === false) {
+      log.done(422, { reason: "message_id_invalido" });
+      return parsed.response;
     }
+    const messageId = parsed.data.message_id;
 
     const ports = deps.ports ?? buildPorts(req, deps);
 

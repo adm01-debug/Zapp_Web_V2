@@ -28,6 +28,12 @@
  */
 
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
+import { parseOrReject, withContractHeaders } from "../_shared/contract-kit.ts";
+import { getContractVersion } from "../_shared/contracts.ts";
+import {
+  IntegrationSendMediaV2Schema,
+  IntegrationSendTextV2Schema,
+} from "../_shared/request-contracts.ts";
 import { evoFetch, extractMessageId } from "../_shared/evolution-send.ts";
 import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 import { handleCors, jsonResponse, requireEnv } from "../_shared/validation.ts";
@@ -237,6 +243,12 @@ async function readMessageId(response: Response): Promise<string | undefined> {
 
 async function handleSendText(req: Request, deps: EdgeDeps): Promise<Response> {
   const body = await readJson(req);
+  // v2 (`x-contract-version: 2`) recusa payload no envelope 422; a v1 segue com
+  // os codigos nomeados que o cliente ja mapeia.
+  if (getContractVersion(req) === 2) {
+    const parsed = parseOrReject(req, body, IntegrationSendTextV2Schema);
+    if (parsed.ok === false) return parsed.response;
+  }
   if (!body) return fail("invalid_number", 400, req);
 
   const destination = parseDestination(body.number);
@@ -290,6 +302,10 @@ async function handleSendMedia(
   deps: EdgeDeps,
 ): Promise<Response> {
   const body = await readJson(req);
+  if (getContractVersion(req) === 2) {
+    const parsed = parseOrReject(req, body, IntegrationSendMediaV2Schema);
+    if (parsed.ok === false) return parsed.response;
+  }
   if (!body) return fail("media_invalid", 400, req);
 
   const destination = parseDestination(body.number);
@@ -428,6 +444,9 @@ if (import.meta.main) {
         req,
       );
     }
-    return await handleIntegrationMessagesRequest(req, deps);
+    return withContractHeaders(
+      req,
+      await handleIntegrationMessagesRequest(req, deps),
+    );
   });
 }

@@ -86,6 +86,69 @@ const CASOS: Record<string, Caso> = {
     tipo: [statusMeta({}, 'page'), 'object'],
     vazio: [{ object: 'whatsapp_business_account', entry: [] }, 'entry'],
   },
+  RecoverCorruptedAudiosSchema: {
+    valido: {}, ausente: [null, '(root)'], tipo: [{ batch_size: '20' }, 'batch_size'], vazio: [{ batch_size: 0 }, 'batch_size'],
+  },
+  RecoverMessageMediaSchema: {
+    valido: { message_id: UUID }, ausente: [{}, 'message_id'], tipo: [{ message_id: 1 }, 'message_id'], vazio: [{ message_id: '' }, 'message_id'],
+  },
+  VoiceAgentTranscriptSchema: {
+    valido: { transcript: 'abrir inbox' }, ausente: [{}, 'transcript'], tipo: [{ transcript: 42 }, 'transcript'], vazio: [{ transcript: '  ' }, 'transcript'],
+  },
+  WebhookDiagnosticSchema: {
+    valido: { action: 'selftest', instanceName: 'PRINCIPAL' }, ausente: [{ action: 'selftest' }, 'instanceName'], tipo: [{ action: 1 }, 'action'], vazio: [{ action: 'selftest', instanceName: ' ' }, 'instanceName'],
+  },
+  WebhookReplaySchema: {
+    valido: { limit: 50 }, ausente: [null, '(root)'], tipo: [{ limit: '50' }, 'limit'], vazio: [{ endpoint: ' ' }, 'endpoint'],
+  },
+  ConnectionHealthCheckSchema: {
+    valido: { instanceName: '' }, ausente: [null, '(root)'], tipo: [{ instanceName: 1 }, 'instanceName'], vazio: [{ instanceName: '..' }, 'instanceName'],
+  },
+  EvolutionSyncSchema: {
+    valido: { action: 'full-sync', instanceName: 'conexao_1' }, ausente: [{}, 'instanceName'], tipo: [{ action: 'x', instanceName: 'conexao_1' }, 'action'], vazio: [{ instanceName: '' }, 'instanceName'],
+  },
+  ExternalDbReadSchema: {
+    valido: { table: 'evolution_contacts', select: 'id', filters: [{ column: 'id', operator: 'in', value: [1] }], order: { column: 'id' } },
+    ausente: [{}, 'table'],
+    tipo: [{ table: 'evolution_contacts', filters: [{ column: 'id;drop', operator: 'eq' }] }, 'filters.0.column'],
+    vazio: [{ table: '' }, 'table'],
+  },
+  ExternalDbUpdateSchema: {
+    valido: { action: 'update', table: 'media_quarantine', data: { decision: 'allowed' }, match: { id: '1' } },
+    ausente: [{ action: 'update', table: 'media_quarantine', data: { decision: 'allowed' } }, 'match'],
+    tipo: [{ action: 'update', table: 'media_quarantine', data: { decision: 'x' }, match: { id: '1' } }, 'data.decision'],
+    vazio: [{ action: 'update', table: 'media_quarantine', data: { decision: 'allowed' }, match: { id: '' } }, 'match.id'],
+  },
+  InviteUserSchema: {
+    valido: { email: 'a@b.com' }, ausente: [{}, 'email'], tipo: [{ email: 'a@b.com', role: 'dono' }, 'role'], vazio: [{ email: '' }, 'email'],
+  },
+  CreateUserSchema: {
+    valido: { email: 'a@b.com', password: 'Abcdef1!', name: 'Ana' },
+    ausente: [{ email: 'a@b.com', name: 'Ana' }, 'password'],
+    tipo: [{ email: 'a@b.com', password: 'Abcdef1!', name: 1 }, 'name'],
+    vazio: [{ email: 'a@b.com', password: 'Abcdef1!', name: '' }, 'name'],
+  },
+  TalkxSendSchema: {
+    valido: { campaignId: 'c', action: 'pause', reason: null }, ausente: [{ action: 'test', phone: '1', connectionId: 'c' }, 'templateContent'], tipo: [{ campaignId: 1 }, 'campaignId'], vazio: [{ action: 'retry', recipientId: '' }, 'recipientId'],
+  },
+  TalkxConversionV2Schema: {
+    valido: { action: 'convert', recipient_id: UUID, external_ref: 'v-1', value: 10 },
+    ausente: [{ action: 'convert', recipient_id: UUID }, 'external_ref'],
+    tipo: [{ action: 'convert', recipient_id: UUID, external_ref: 'v-1', value: '10' }, 'value'],
+    vazio: [{ action: 'convert', recipient_id: '', external_ref: 'v-1' }, 'recipient_id'],
+  },
+  GmailPubSubSchema: {
+    valido: { message: { data: 'e30=' } }, ausente: [{}, 'message'], tipo: [{ message: { data: 1 } }, 'message.data'], vazio: [{ message: { data: '' } }, 'message.data'],
+  },
+  GmailNotificationSchema: {
+    valido: { emailAddress: 'a@b.com', historyId: 10 }, ausente: [{ emailAddress: 'a@b.com' }, 'historyId'], tipo: [{ emailAddress: 1, historyId: 10 }, 'emailAddress'], vazio: [{ emailAddress: '', historyId: '10' }, 'emailAddress'],
+  },
+  IntegrationSendTextV2Schema: {
+    valido: { number: '120363021234567890@g.us', text: 'oi' }, ausente: [{ number: '5511999999999' }, 'text'], tipo: [{ number: 5511999999999, text: 'oi' }, 'number'], vazio: [{ number: '', text: 'oi' }, 'number'],
+  },
+  IntegrationSendMediaV2Schema: {
+    valido: { number: '5511999999999', media: 'x', mimetype: 'image/png' }, ausente: [{ number: '5511999999999', mimetype: 'image/png' }, 'media'], tipo: [{ number: '5511999999999', media: 'x', mimetype: 'video/mp4' }, 'mimetype'], vazio: [{ number: '5511999999999', media: '', mimetype: 'image/png' }, 'media'],
+  },
   ExternalSendMessageV2Schema: {
     valido: { text: 'oi', recipients: [{ email: 'a@b.com' }] },
     ausente: [{ recipients: [{ email: 'a@b.com' }] }, 'text'],
@@ -156,6 +219,13 @@ describe('helpers', () => {
     expect(await C.readJsonBody(com('{"a":1}'))).toEqual({ a: 1 });
     expect(await C.readJsonBody(com('{quebrado'))).toBeUndefined();
     expect(await C.readJsonBody(com(''))).toBeUndefined();
+  });
+
+  it('readOptionalJsonBody: vazio vale {}, malformado segue recusado', async () => {
+    const com = (body?: string) => new Request('https://x.test', { method: 'POST', body });
+    expect(await C.readOptionalJsonBody(com())).toEqual({});
+    expect(await C.readOptionalJsonBody(com('{"a":1}'))).toEqual({ a: 1 });
+    expect(await C.readOptionalJsonBody(com('{quebrado'))).toBeUndefined();
   });
 });
 

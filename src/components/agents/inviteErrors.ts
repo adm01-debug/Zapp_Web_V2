@@ -5,16 +5,15 @@
  * (regra `react-refresh/only-export-components` do lint do projeto).
  */
 
+import { edgeErrorText } from '@/lib/invokeEdge';
+
 /** Lê o `status` e a mensagem do corpo que o `functions.invoke` devolve em não-2xx. */
 export async function readInviteFailure(error: unknown): Promise<{ status: number | null; message: string | null }> {
   const context = (error as { context?: { status?: unknown; json?: () => Promise<unknown> } } | null)?.context;
   const status = typeof context?.status === 'number' ? context.status : null;
   if (!context || typeof context.json !== 'function') return { status, message: null };
   try {
-    const parsed = await context.json();
-    if (parsed && typeof parsed === 'object' && typeof (parsed as { error?: unknown }).error === 'string') {
-      return { status, message: (parsed as { error: string }).error };
-    }
+    return { status, message: edgeErrorText(await context.json()) };
   } catch {
     // Corpo não-JSON (ex.: "Internal server error"): segue sem detalhe do servidor.
   }

@@ -8,6 +8,8 @@
 // validação do número e a leitura da mensagem de erro da Edge, para o card
 // `TalkXTestSendCard` ficar só com a apresentação.
 
+import { edgeErrorText } from '@/lib/invokeEdge';
+
 /** Telefone normalizado (só dígitos) quando o número parece completo; `null` quando não. */
 export function validTestPhone(raw: string): string | null {
   const digits = (raw ?? '').replace(/\D/g, '');
@@ -16,7 +18,7 @@ export function validTestPhone(raw: string): string | null {
 
 /**
  * Texto legível de um erro de `functions.invoke`. A Edge responde non-2xx com
- * `{ error }` no corpo (ex.: 429 "Limite de envios de teste atingido") e o
+ * `{ error }` ou o envelope 422 no corpo (ex.: 429 "Limite de envios de teste atingido") e o
  * `FunctionsHttpError` do supabase-js esconde o corpo em `context` — sem lê-lo, o
  * operador só veria "Edge Function returned a non-2xx status code".
  */
@@ -26,7 +28,7 @@ export async function testSendErrorMessage(error: unknown): Promise<string> {
     try {
       const text = await (context as Response).text();
       const body = text ? (JSON.parse(text) as { error?: unknown; message?: unknown }) : null;
-      const detail = typeof body?.error === 'string' ? body.error : typeof body?.message === 'string' ? body.message : null;
+      const detail = edgeErrorText(body) ?? (typeof body?.message === 'string' ? body.message : null);
       if (detail) return detail;
     } catch {
       // corpo vazio ou não-JSON: cai na mensagem do próprio erro

@@ -1,6 +1,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
-import { z } from "npm:zod@3.23.8";
+import { parseOrReject, withContractHeaders, type ParseFail } from "../_shared/contract-kit.ts";
+import { getContractVersion } from "../_shared/contracts.ts";
+import { GmailNotificationSchema, GmailPubSubSchema, readJsonBody } from "../_shared/request-contracts.ts";
 import { getCorsHeaders, jsonResponse, errorResponse, Logger, requireEnv, enforceRateLimit, getClientIP } from "../_shared/validation.ts";
 import { verifyGmailOidcRequest } from "../_shared/hmac-validation.ts";
 import { extractAttachments, ensureValidToken, isGmailReauthError, recordGmailAccountFailure, resetGmailHistoryCursor } from "../_shared/gmail-helpers.ts";
@@ -14,15 +16,14 @@ const GMAIL_API = "https://gmail.googleapis.com/gmail/v1/users/me";
  */
 const GMAIL_TIMEOUT_MS = 15_000;
 
-const PubSubSchema = z.object({
-  message: z.object({
-    data: z.string().min(1),
-    messageId: z.string().optional(),
-    publishTime: z.string().optional(),
-  }),
-  subscription: z.string().optional(),
-});
-
+/** `message.data` decodificado, ou `undefined` quando não é base64 de um JSON. */
+function decodeNotification(data: string): unknown {
+  try {
+    return JSON.parse(atob(data));
+  } catch {
+    return undefined;
+  }
+}
 
 function decodeBase64Url(data: string): string {
   const base64 = data.replace(/-/g, "+").replace(/_/g, "/");
@@ -102,15 +103,19 @@ export async function handleGmailWebhook(req: Request): Promise<Response> {
     const SUPABASE_SERVICE_ROLE_KEY = requireEnv("SUPABASE_SERVICE_ROLE_KEY");
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-    const rawBody = await req.json();
-    const parsed = PubSubSchema.safeParse(rawBody);
-    if (!parsed.success) {
-      log.warn("Invalid PubSub payload", { errors: parsed.error.message });
-      return jsonResponse({ acknowledged: true, error: "Invalid payload" }, 200, req);
-    }
-
-    const decodedData = JSON.parse(atob(parsed.data.message.data));
-    const { emailAddress, historyId: newHistoryId } = decodedData;
+    // v1: payload inválido é confirmado com 200, senão o Pub/Sub reenvia para
+    // sempre. v2 (`x-contract-version: 2`): envelope 422.
+    const recusar = (falha: ParseFail) => {
+      log.warn("Invalid PubSub payload", { fields: falha.fields });
+      return getContractVersion(req) === 2
+        ? falha.response
+        : jsonResponse({ acknowledged: true, error: "Invalid payload" }, 200, req);
+    };
+    const parsed = parseOrReject(req, await readJsonBody(req), GmailPubSubSchema);
+    if (parsed.ok === false) return recusar(parsed);
+    const notificacao = parseOrReject(req, decodeNotification(parsed.data.message.data), GmailNotificationSchema);
+    if (notificacao.ok === false) return recusar(notificacao);
+    const { emailAddress, historyId: newHistoryId } = notificacao.data;
 
     log.info("Notification received", { email: emailAddress, historyId: newHistoryId });
 
@@ -391,5 +396,5 @@ export async function handleGmailWebhook(req: Request): Promise<Response> {
 }
 
 if (import.meta.main) {
-  serve(handleGmailWebhook);
+  serve(async (req) => withContractHeaders(req, await handleGmailWebhook(req)));
 }

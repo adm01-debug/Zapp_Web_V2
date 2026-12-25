@@ -54,6 +54,11 @@ describe('testSendErrorMessage', () => {
     await expect(testSendErrorMessage(error)).resolves.toBe('Limite de envios de teste atingido');
   });
 
+  it('envelope 422 mostra o motivo do campo recusado', async () => {
+    const corpo = { error: { code: 'VALIDATION_ERROR', message: 'Payload inválido', fields: [{ path: 'phone', message: 'phone obrigatorio', code: 'custom' }] } };
+    await expect(testSendErrorMessage({ context: { text: async () => JSON.stringify(corpo) } })).resolves.toBe('phone obrigatorio');
+  });
+
   it('cai na mensagem do erro quando não há corpo legível', async () => {
     await expect(testSendErrorMessage(new Error('Falha de rede'))).resolves.toBe('Falha de rede');
     await expect(testSendErrorMessage({ context: { text: async () => 'não é json' } })).resolves.toBe('Erro desconhecido');
