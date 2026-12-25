@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5c74bde050df9cbd2801467801e2ca3f4a765210` (2026-12-25T06:07:01Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9d44599d999e19ba5efdf88aca8b1d974c745f9f` (2026-12-25T07:26:00Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (5057), Markdown (4056), SQL (3220), JSON (1945), JavaScript (543), Shell (273), Python (125), YAML (44)
+- linguagens: TypeScript (5058), Markdown (4056), SQL (3220), JSON (1945), JavaScript (543), Shell (273), Python (125), YAML (44)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15615 |
-| arquivos_codigo | 5721 |
-| linhas_codigo | 1052336 |
+| arquivos_total | 15616 |
+| arquivos_codigo | 5722 |
+| linhas_codigo | 1052456 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 279 |
 | migrations | 1309 |
 | cron_jobs | 56 |
-| testes | 3154 |
+| testes | 3155 |
 | workflows | 26 |
 | scripts | 477 |
 | docs_md | 4056 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (949), src/pages (40), src/features (2)
 - hooks: src/hooks (533), src/components (75), src/contexts (2)
 - servicos_logica: src/lib (177), src/services (22), src/utils (9)
-- testes: co-localizado (__tests__) (2378), outro (268), co-localizado (*.test) (233)
+- testes: co-localizado (__tests__) (2379), outro (268), co-localizado (*.test) (233)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (325), scripts/ci (43), scripts/e2e-isolated (41)
@@ -80,7 +80,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/compliance | 1 | 1 | 1 | 11 | 2 | 4 |
 | components/connections | 1 | 1 | 17 | 32 | 4 | 16 |
 | components/contacts | 1 | 1 | 61 | 75 | 6 | 19 |
-| components/copilot | 0 | 0 | 24 | 43 | 2 | 7 |
+| components/copilot | 0 | 0 | 24 | 46 | 2 | 7 |
 | components/crm360 | 1 | 1 | 7 | 21 | 4 | 6 |
 | components/dashboard | 3 | 3 | 82 | 76 | 3 | 27 |
 | components/diagnostics | 1 | 1 | 3 | 3 | 1 | 5 |
@@ -441,8 +441,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 105879 nós · 181260 arestas · 9212 comunidades · grafo do commit `5c74bde0`
-- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5697), lucide-react (1368), TalkXSuppression.tsx (1308), react (1175), vitest (1159), cn (880), DashboardView.tsx (645), ref_node_fs (641), @tanstack/react-query (637), ExternalProductManagement.tsx (569), validation.ts (506), useRealtimeMessages.ts (504)
+- 105880 nós · 181274 arestas · 9298 comunidades · grafo do commit `9d44599d`
+- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5697), react (1422), TalkXSuppression.tsx (1321), tooltip.tsx (1270), lucide-react (1183), vitest (1031), card.tsx (1021), ref_node_fs (699), validation.ts (658), DashboardView.tsx (639), cn (596), ContactDetailPanel.tsx (515)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `9d44599d` feat(copilot): liga tom, viés e supervisor de insights do RADAR (CV-102/117/121) (#3965)
 - 2026-12-25 `5c74bde0` fix(chat): recolhe sugestões do RADAR e tira o aviso fixo sobre as mensagens (#4483)
 - 2026-12-25 `d85cd2f7` feat(etiquetas): E27 cor derivada do nome (fim do indigo unico no filtro) (#3941)
 - 2026-12-25 `7e7c35f2` fix(ci): fila de merge volta a rodar (consulta leve e teto de PRs abertas maior) (#4567)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `f3d7d6b5` Declara no schema que o deny-all de 10 tabelas e intencional (#4342)
 - 2026-12-24 `e7eae031` Tira o NOT VALID de 11 constraints CHECK que nao tem nada a validar (#4341)
 - 2026-12-24 `32fbdfa8` fix(sla): painel conta o mesmo contato duas vezes por alerta não colapsado (#4332)
-- 2026-12-24 `9642debd` fix(sla): duas RPCs gravavam SLA sem checar quem chamou (#4329)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

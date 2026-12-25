@@ -3362,11 +3362,14 @@
     "RadarPhase8to15Panel"
    ],
    "export_default": null,
-   "linhas": 370,
+   "linhas": 434,
    "dominio": "components/copilot",
    "hooks_locais": [
+    "useAudioTone",
     "useBattleCard",
+    "useBiasChecker",
     "useCoachingTip",
+    "useCopilotSupervisor",
     "useDeadlineCalculator",
     "useDiscountGuardrail",
     "useFirstResponseScript",

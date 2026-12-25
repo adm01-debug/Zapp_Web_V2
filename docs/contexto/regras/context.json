@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5c74bde050df9cbd2801467801e2ca3f4a765210",
+  "sha": "9d44599d999e19ba5efdf88aca8b1d974c745f9f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-25 06:29 UTC",
-  "files_total": 15479,
-  "code_files": 8914,
-  "code_lines": 1362517
+  "generated_at": "2026-12-25 07:35 UTC",
+  "files_total": 15480,
+  "code_files": 8915,
+  "code_lines": 1362637
  },
  "version": "1.3.2",
- "facts_hash": "4ca3eb0a1bfb3958",
+ "facts_hash": "7d9dcea05c966c0c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3220,
-   ".tsx": 2743,
+   ".tsx": 2744,
    ".ts": 2309,
    ".mjs": 515,
    ".py": 125,
@@ -90004,7 +90004,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2529,
+  "components_count": 2530,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -93862,8 +93862,8 @@
   },
   {
    "module": "src/components",
-   "files": 2527,
-   "lines": 426504,
+   "files": 2528,
+   "lines": 426624,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -179109,6 +179109,26 @@
    {
     "file": "src/components/copilot/__tests__/RadarLearningPanel.test.tsx",
     "name": "mostra os gaps de melhoria e permite marcar como tratado"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx",
+    "name": "CV-102/117/121 — tom, viés e supervisor de insights no RADAR fases 8-15"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx",
+    "name": "mensagem do cliente com sinais de raiva mostra o tom detectado"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx",
+    "name": "rascunho com tática de pressão mostra o aviso de viés"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx",
+    "name": "2+ insights simultâneos (objeção + risco de perda) mostram o resumo do supervisor"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx",
+    "name": "mensagem neutra sem rascunho não mostra tom nem viés"
    },
    {
     "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.battle-stall-speed.test.tsx",
@@ -365560,7 +365580,7 @@
   },
   "src/components/copilot/RadarPhase8to15Panel.tsx": {
    "path": "src/components/copilot/RadarPhase8to15Panel.tsx",
-   "lines": 370,
+   "lines": 434,
    "exports": [
     "function RadarPhase8to15Panel"
    ],
@@ -365745,6 +365765,18 @@
     "abre a sessao de role-play ao escolher a persona",
     "mostra o funil com a conversao total e o gargalo",
     "mostra os gaps de melhoria e permite marcar como tratado"
+   ]
+  },
+  "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx": {
+   "path": "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "CV-102/117/121 — tom, viés e supervisor de insights no RADAR fases 8-15",
+    "mensagem do cliente com sinais de raiva mostra o tom detectado",
+    "rascunho com tática de pressão mostra o aviso de viés",
+    "2+ insights simultâneos (objeção + risco de perda) mostram o resumo do supervisor",
+    "mensagem neutra sem rascunho não mostra tom nem viés"
    ]
   },
   "src/components/copilot/__tests__/RadarPhase8to15Panel.battle-stall-speed.test.tsx": {
@@ -491078,10 +491110,20 @@
   }
  },
  "git": {
-  "sha": "5c74bde050df9cbd2801467801e2ca3f4a765210",
+  "sha": "9d44599d999e19ba5efdf88aca8b1d974c745f9f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "9d44599d",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(copilot): liga tom, viés e supervisor de insights do RADAR (CV-102/117/121) (#3965)",
+    "files": [
+     "src/components/copilot/RadarPhase8to15Panel.tsx",
+     "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx"
+    ]
+   },
    {
     "sha": "5c74bde0",
     "date": "2026-12-25",
@@ -491411,16 +491453,6 @@
      "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts",
      "supabase/functions/_shared/evolution-go-adapter.ts"
     ]
-   },
-   {
-    "sha": "de9cb700",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(estado): registro reconhece o motor do Talk X como chamador das edges de cron (#4469)",
-    "files": [
-     "ESTADO.md",
-     "scripts/ci/docs-estado-registry-convention.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -491430,7 +491462,7 @@
    ],
    [
     "ESTADO.md",
-    5
+    4
    ],
    [
     "docs/auditoria-design/PLANO-150.md",
@@ -491447,6 +491479,14 @@
    [
     "supabase/schema-catalog.json",
     2
+   ],
+   [
+    "src/components/copilot/RadarPhase8to15Panel.tsx",
+    1
+   ],
+   [
+    "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx",
+    1
    ],
    [
     "src/components/inbox/chat/ChatInputArea.tsx",
@@ -491494,14 +491534,6 @@
    ],
    [
     "docs/integracoes/canal-mensagens-zapp.md",
-    1
-   ],
-   [
-    "docs/pendencias/edges-orfas-sem-tela.md",
-    1
-   ],
-   [
-    "supabase/config.toml",
     1
    ]
   ]

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3154,
+ "total": 3155,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2846
+  "unit": 2847
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2378
+   "arquivos": 2379
   },
   {
    "padrao": "outro",
@@ -6263,6 +6263,15 @@
     "src/components/copilot/RadarLearningPanel.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/components/copilot/RadarPhase8to15Panel.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/copilot/__tests__/RadarPhase8to15Panel.battle-stall-speed.test.tsx",
@@ -29081,7 +29090,7 @@
   "src/components/copilot/ProductRecommendationCard.tsx": 1,
   "src/components/copilot/QuoteDraftCard.tsx": 1,
   "src/components/copilot/RadarLearningPanel.tsx": 1,
-  "src/components/copilot/RadarPhase8to15Panel.tsx": 3,
+  "src/components/copilot/RadarPhase8to15Panel.tsx": 4,
   "src/components/copilot/RadarPhase9Panel.tsx": 1,
   "src/components/crm360/CRM360ExplorerView.tsx": 3,
   "src/components/crm360/CRM360StatsCards.tsx": 1,

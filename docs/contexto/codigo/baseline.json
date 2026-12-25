@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5c74bde050df9cbd2801467801e2ca3f4a765210",
+  "commit": "9d44599d999e19ba5efdf88aca8b1d974c745f9f",
   "branch": "main",
-  "data_commit": "2026-12-25T06:07:01Z",
+  "data_commit": "2026-12-25T07:26:00Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "9d44599d",
+    "data": "2026-12-25",
+    "assunto": "feat(copilot): liga tom, viés e supervisor de insights do RADAR (CV-102/117/121) (#3965)"
+   },
    {
     "sha": "5c74bde0",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "4bd0f9fb",
     "data": "2026-12-23",
     "assunto": "fix(a11y): campo de contato e captura rapida mostram o anel de foco (#4112)"
-   },
-   {
-    "sha": "8da90c00",
-    "data": "2026-12-23",
-    "assunto": "fix(a11y): nomeia os botões de enviar do copiloto e do treinamento (#4480)"
    }
   ],
-  "arquivos_mudados_7d": 531,
+  "arquivos_mudados_7d": 524,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15615,
-  "arquivos_codigo": 5721,
-  "linhas_codigo": 1052336,
+  "arquivos_total": 15616,
+  "arquivos_codigo": 5722,
+  "linhas_codigo": 1052456,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 279,
   "migrations": 1309,
   "cron_jobs": 56,
-  "testes": 3154,
+  "testes": 3155,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4056
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2527,
-   "linhas": 426504
+   "arquivos": 2528,
+   "linhas": 426624
   },
   "src/config": {
    "arquivos": 3,
