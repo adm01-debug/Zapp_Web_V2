@@ -222,7 +222,7 @@ Deno.test("invite-user: supervisor convidando agent → 200 e papel agent atribu
     admin,
   }));
   assert(res.status === 200, `esperado 200, veio ${res.status}`);
-  assert(state.roleWrite?.role === "agent", `papel gravado veio ${JSON.stringify(state.roleWrite)}`);
+  assert(!state.roleWrite, `service_role nao pode escrever papel direto: ${JSON.stringify(state.roleWrite)}`);
   assert(calls.includes("audit_logs:insert"), `auditoria deveria registrar o convite: ${JSON.stringify(calls)}`);
 });
 
