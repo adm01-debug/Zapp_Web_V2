@@ -153,6 +153,15 @@ grep -q 'DROP ROLE IF EXISTS "anon"' "$TMPDIR_TEST/psql.log" \
   && ok "rm -f de container existente: limpa as roles (o container sai do cluster)" \
   || fail "rm -f de container existente: nao limpou as roles"
 
+# `DROP ROLE` nao tem `CASCADE` na gramatica do PostgreSQL: com ele o comando
+# devolve `syntax error at or near "CASCADE"` e sai 1, o role sobrevive e o
+# proximo contrato morre em `role "anon" already exists`. Como o psql deste
+# harness e um dublê que so registra a query, a assercao acima passava com o
+# SQL invalido -- por isso a forma precisa ser conferida aqui.
+! grep -qi 'DROP ROLE[^;]*CASCADE' "$TMPDIR_TEST/psql.log" \
+  && ok "rm -f: DROP ROLE sem CASCADE (CASCADE seria erro de sintaxe)" \
+  || fail "rm -f: DROP ROLE com CASCADE -- SQL invalido, o role nao cai"
+
 # `docker rm` sem -f num container rodando nao remove nada: as roles ficam.
 >"$TMPDIR_TEST/psql.log"
 "$SHIM" rm running_container 2>/dev/null || true

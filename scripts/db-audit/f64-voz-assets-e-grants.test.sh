@@ -57,7 +57,7 @@ start_postgres || fail 'PostgreSQL de teste nao iniciou'
 
 # ── infraestrutura que o Supabase fornece (auth, papeis, storage) ───────────────
 psql_test >/dev/null <<'SQL'
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 CREATE SCHEMA storage;
 
 CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
@@ -73,9 +73,9 @@ CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   )::uuid
 $$;
 
-CREATE ROLE anon;
-CREATE ROLE authenticated;
-CREATE ROLE service_role;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role; END IF; END $zap$;
 -- No Supabase o service_role tem BYPASSRLS: e assim que a edge (service key) escreve direto
 -- nas tabelas do modulo sem policy para ele.
 ALTER ROLE service_role BYPASSRLS;

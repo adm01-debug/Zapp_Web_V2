@@ -128,9 +128,9 @@ pass 'D1: o rollback roda (e nao faz nada) no banco sem a funcao'
 # ── Bloco B: banco COM a funcao — a restricao tem de sair do PUBLIC/anon/authenticated ─────
 novo_container b
 psql_test >/dev/null <<'SQL'
-CREATE ROLE anon;
-CREATE ROLE authenticated;
-CREATE ROLE service_role;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role; END IF; END $zap$;
 CREATE FUNCTION public.talkx_campaign_window_open(p_campaign_id uuid, p_at timestamptz)
 RETURNS boolean LANGUAGE sql SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$ SELECT true $$;
 SQL

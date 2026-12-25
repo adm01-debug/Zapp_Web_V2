@@ -346,8 +346,8 @@ create schema if not exists auth;
 create or replace function auth.uid() returns uuid language sql stable as $fn$
   select nullif(current_setting('request.jwt.claims', true)::json->>'sub', '')::uuid
 $fn$;
-create role anon nologin noinherit;
-create role authenticated nologin noinherit;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $n$anon$n$) THEN create role anon nologin noinherit; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $n$authenticated$n$) THEN create role authenticated nologin noinherit; END IF; END $zap$;
 create table public.user_settings (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null unique,
