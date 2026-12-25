@@ -42,3 +42,11 @@ Limite: 30 verificações por minuto por usuário (cada anexo é uma).
 - Arquivos **recebidos** de clientes, áudio gravado, chat da equipe, Talk X e biblioteca de mídia.
 - A verificação é pedida pela tela: quem grava direto no bucket não passa por ela.
 - Zip com senha e zip com compressão LZMA passam como limpos.
+
+## Vigia e registro
+
+- Fluxo n8n `ZAPP - vigia do antivirus de anexos`: a cada 5 minutos manda o EICAR ao ClamAV; se
+  não vier "detectado", falha e aciona o aviso central de falha (e-mail da TI). O aviso depende
+  da cota do Resend: em 25/12/2026 os envios estavam falhando.
+- Cada arquivo bloqueado grava em `audit_logs` (`attachment_blocked_by_antivirus`) com usuário,
+  conversa, assinatura e tamanho. Sem nome nem conteúdo do arquivo.

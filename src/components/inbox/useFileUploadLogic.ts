@@ -183,7 +183,14 @@ export function useFileUploadLogic(opts: {
     }
     // E019: veredito antivirus ANTES de gravar no bucket. Bloqueio (malicioso,
     // suspeito, servico fora do ar, timeout) lanca e nada chega ao Storage.
-    const veredito = await scanFileForSecurity(fileToUpload);
+    // Anexo grande leva dezenas de segundos para ser verificado: avisa que nao travou.
+    toast.info('Verificando o arquivo...', { id: 'file-security-verificando', duration: 150000 });
+    let veredito;
+    try {
+      veredito = await scanFileForSecurity(fileToUpload, contactId);
+    } finally {
+      toast.dismiss?.('file-security-verificando');
+    }
     if (veredito.veredito === 'liberado_com_aviso' && veredito.motivo) {
       log.warn('Arquivo liberado sem verificacao antivirus:', veredito.motivo);
       toast.warning(veredito.motivo, { id: 'file-security-aviso', duration: 8000 });

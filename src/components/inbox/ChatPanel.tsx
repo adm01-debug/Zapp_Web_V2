@@ -458,7 +458,7 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
         // um id opaco e o nome sanitizado. O SELECT do Storage autoriza pela pasta do
         // contato, então o anexo agendado não pode ficar fora de `<contact_id>/...`.
         // E019: mesmo veredito antivirus do envio imediato; bloqueado nao grava nada.
-        const veredito = await scanFileForSecurity(attachment);
+        const veredito = await scanFileForSecurity(attachment, conversation.contact.id);
         if (veredito.veredito === 'liberado_com_aviso' && veredito.motivo) {
           toast({ title: 'Arquivo enviado sem verificacao antivirus', description: veredito.motivo });
         }
