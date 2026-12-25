@@ -8042,6 +8042,21 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "aviso-sistema-chat-interno",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/aviso-sistema-chat-interno.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/aviso-sistema-chat-interno.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste descartável executado pelo db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-3b34eeaeb4aae8ea",
       "kind": "legacy",
       "files": [
