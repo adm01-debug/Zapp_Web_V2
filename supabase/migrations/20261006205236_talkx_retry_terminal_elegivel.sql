@@ -152,12 +152,16 @@ COMMENT ON FUNCTION public.retry_talkx_recipient(uuid) IS
   'Talk X (R2-DB-015): retry manual de UM destinatário failed, service_role. Devolve o item a pending ELEGÍVEL (limpa provider_dispatch_started_at e o claim, retry_after = now()), reduz failed_count e reabre campanha completed -> sending com evento. outcome_unknown não é reaberto aqui: exige resolve_talkx_outcome_unknown (X031).';
 
 -- Fail-closed: sem os objetos que sustentam a promessa de elegibilidade, aborta.
+-- n 357: o guard so vale onde o motor do Talk X existe (producao). Numa base descartavel
+-- que aplica apenas as migrations deste assunto, talkx_next_recipients nao existe e o
+-- guard bloquearia o replay do historico — nesse caso ele nao tem o que proteger.
 DO $guard$
 BEGIN
   IF to_regprocedure('public.retry_talkx_recipient(uuid)') IS NULL THEN
     RAISE EXCEPTION 'talkx_retry_terminal_elegivel_ausente: public.retry_talkx_recipient(uuid)';
   END IF;
-  IF to_regprocedure('public.talkx_next_recipients(uuid,integer)') IS NULL THEN
+  IF to_regclass('public.talkx_campaigns') IS NOT NULL
+     AND to_regprocedure('public.talkx_next_recipients(uuid,integer)') IS NULL THEN
     RAISE EXCEPTION 'talkx_retry_terminal_elegivel_ausente: public.talkx_next_recipients(uuid,integer)';
   END IF;
 END;

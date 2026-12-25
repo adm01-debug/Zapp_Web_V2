@@ -19,6 +19,8 @@ interface TalkXRecipientRowActionsProps {
     contacts?: { name?: string | null; phone?: string | null } | null;
     manual_retry_count: number | null;
   };
+  /** Status atual da campanha: em `completed` o reenvio é um NOVO lançamento (exige confirmação). */
+  campaignStatus?: string | null;
   onActionDone?: () => void;
 }
 
@@ -51,6 +53,9 @@ function retryRefusalMessage(msg: string): string | null {
   if (msg.includes('talkx_retry_recipient_ineligible')) return 'Contato inelegível para reenvio.';
   if (msg.includes('talkx_retry_recipient_not_found')) return 'Destinatário não encontrado nesta campanha.';
   if (msg.includes('talkx_campaign_not_retryable')) return 'Campanha não permite reenvio neste estado.';
+  if (msg.includes('talkx_relaunch_confirmation_required')) {
+    return 'Esta campanha já foi encerrada e este reenvio é um novo lançamento — exige confirmação e base legal registrada.';
+  }
   return null;
 }
 
@@ -82,7 +87,7 @@ function blockErrorMessage(err: unknown): string {
   return 'Não foi possível bloquear o contato. Tente novamente.';
 }
 
-export function TalkXRecipientRowActions({ recipient, onActionDone }: TalkXRecipientRowActionsProps) {
+export function TalkXRecipientRowActions({ recipient, campaignStatus, onActionDone }: TalkXRecipientRowActionsProps) {
   const [blocking, setBlocking] = useState(false);
   // Bloquear é do gestor (admin/supervisor): mesma regra do banco (talkx_block_recipient
   // e policy de INSERT de talkx_blacklist). isSupervisor inclui admin.
@@ -187,7 +192,9 @@ export function TalkXRecipientRowActions({ recipient, onActionDone }: TalkXRecip
               <AlertDialogHeader>
                 <AlertDialogTitle>Reenviar para {contactLabel}?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  O destinatário voltará para a fila de envio desta campanha.
+                  {campaignStatus === 'completed'
+                    ? 'Esta campanha já foi encerrada. Este reenvio é um NOVO lançamento: a campanha volta a enviar e o contato recebe a mensagem agora. Só é permitido com base legal registrada na campanha.'
+                    : 'O destinatário voltará para a fila de envio desta campanha.'}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>

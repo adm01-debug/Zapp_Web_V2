@@ -439,7 +439,9 @@ export async function handleTalkxSend(
     // V19: retry manual de um destinatário terminal (failed/outcome_unknown).
     // Não reenvia cego: revalida a supressão e o RPC respeita attempt_count < 3.
     if (action === "retry") {
-      const { recipientId } = body as { recipientId?: string };
+      // n 357/#442: reabrir campanha encerrada (completed) é um NOVO lançamento e exige
+      // confirmação explícita do operador; sem ela a RPC recusa e nada é escrito.
+      const { recipientId, confirmRelaunch } = body as { recipientId?: string; confirmRelaunch?: boolean };
       if (!recipientId) {
         return new Response(JSON.stringify({ error: "recipientId required" }), { status: 400, headers });
       }
@@ -468,6 +470,7 @@ export async function handleTalkxSend(
       }
       const { data: retried, error: retryError } = await supabase.rpc("retry_talkx_recipient", {
         p_recipient_id: recipientId,
+        p_confirm_relaunch: confirmRelaunch === true,
       });
       if (retryError) {
         return new Response(JSON.stringify({ error: safeDbErrorCode(retryError) }), { status: 409, headers });

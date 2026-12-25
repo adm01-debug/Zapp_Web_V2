@@ -33,6 +33,17 @@
 #
 # A migration é encontrada pelo marcador interno 'talkx_x031_objetos_ausentes'
 # (sobrevive ao rename do hermes-db-migrar --nova); fallback para .tmp/x031.sql.
+#
+# Seção n 357/n 442 ('talkx_n357_objetos_ausentes', encontrada pelo marcador interno):
+#   RED (corpo vivo 20261006205236, aplicado antes do gate): retry_talkx_recipient de UM
+#     destinatario reabre a campanha 'completed' para 'sending' sem nenhuma confirmacao.
+#   GREEN (migration com o gate):
+#     - 'completed' sem p_confirm_relaunch -> talkx_relaunch_confirmation_required (22023),
+#       campanha/destinatario intactos e nenhum evento;
+#     - 'completed' com p_confirm_relaunch => true -> reabre 'sending', carimbo
+#       consent_confirmed_by/at renovado, evento com actor_id do operador;
+#     - campanha 'sending' continua retentando sem confirmacao;
+#     - assinatura antiga (1 argumento) some; service_role com EXECUTE, authenticated nao.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -47,6 +58,15 @@ fi
 # TALKX_R3DELTA005_MIGRATION sobrepoe (usado no mutation test: sem o gate, a suite tem de falhar).
 migration124="${TALKX_R3DELTA005_MIGRATION:-$(grep -rlF 'talkx_r3delta005_objetos_ausentes' "$repo_root/supabase/migrations" 2>/dev/null | grep -v '/_superseded/' | sort | tail -1 || true)}"
 [[ -n "$migration124" && -f "$migration124" ]] || { printf '[FALHA] migration #124 nao encontrada (marcador talkx_r3delta005_objetos_ausentes)\n' >&2; exit 1; }
+
+# Migration do n 357/n 442 (retry unitario com confirmacao de novo lancamento).
+# TALKX_N357_MIGRATION sobrepoe (mutation test: sem o gate, a secao tem de falhar).
+migration357="${TALKX_N357_MIGRATION:-$(grep -rlF 'talkx_n357_objetos_ausentes' "$repo_root/supabase/migrations" 2>/dev/null | grep -v '/_superseded/' | sort | tail -1 || true)}"
+[[ -n "$migration357" && -f "$migration357" ]] || { printf '[FALHA] migration n 357 nao encontrada (marcador talkx_n357_objetos_ausentes)\n' >&2; exit 1; }
+
+# Corpo vivo do retry unitario ANTES do gate (o RED da secao n 357 prova o defeito nele).
+retry_base="${TALKX_RETRY_BASE_MIGRATION:-$(grep -rlF 'talkx_retry_terminal_elegivel_ausente: public.retry_talkx_recipient(uuid)' "$repo_root/supabase/migrations" 2>/dev/null | grep -v '/_superseded/' | sort | tail -1 || true)}"
+[[ -n "$retry_base" && -f "$retry_base" ]] || { printf '[FALHA] corpo vivo do retry unitario nao encontrado (talkx_retry_terminal_elegivel)\n' >&2; exit 1; }
 
 fail() { printf '[FALHA] %s\n' "$1" >&2; exit 1; }
 pass() { printf '[PASS] %s\n' "$1"; }
@@ -679,6 +699,119 @@ assert_eq '#124 10. assinatura nova volta apos reaplicar' 'retry_talkx_recipient
   "$(psql_val "SELECT COALESCE(to_regprocedure('public.retry_talkx_recipients(uuid,uuid[],boolean)')::text,'')")"
 assert_eq '#124 10. assinatura antiga some apos reaplicar' '' \
   "$(psql_val "SELECT COALESCE(to_regprocedure('public.retry_talkx_recipients(uuid,uuid[])')::text,'')")"
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Seção n 357/n 442 — retry de UM destinatário reabrindo campanha 'completed'
+# ══════════════════════════════════════════════════════════════════════════════
+c_unit='d0000000-0000-0000-0000-000000000357'
+c_unit_no_legal='d0000000-0000-0000-0000-000000000358'
+c_unit_sending='d0000000-0000-0000-0000-000000000359'
+r_unit='e0000000-0000-0000-0000-000000000357'
+r_unit_no_legal='e0000000-0000-0000-0000-000000000358'
+r_unit_sending='e0000000-0000-0000-0000-000000000359'
+
+# --- helpers da secao (usados pelo RED e pelo GREEN) ---
+state_unit() { psql_val "SELECT status || '|' || COALESCE(consent_confirmed_by::text,'<nulo>') || '|' || (consent_confirmed_at > now() - interval '2 minutes')::text FROM public.talkx_campaigns WHERE id='$1'"; }
+rec_unit()   { psql_val "SELECT status || '|' || attempt_count FROM public.talkx_recipients WHERE id='$1'"; }
+ev_unit()    { psql_val "SELECT count(*) || '|' || COALESCE(max(event_type),'-') || '|' || COALESCE(max(actor_id::text),'-') FROM public.talkx_campaign_events WHERE campaign_id='$1'"; }
+
+psql_exec >/dev/null <<'SQLSTUB'
+-- O guard da 20261006205236 exige o motor; a base descartavel nao o tem. Stub com a
+-- assinatura que o guard confere (o RED nao exercita o motor).
+CREATE FUNCTION public.talkx_next_recipients(_campaign uuid, _limit integer DEFAULT 1)
+  RETURNS SETOF public.talkx_recipients LANGUAGE sql STABLE AS $$ SELECT * FROM public.talkx_recipients WHERE false $$;
+SQLSTUB
+
+psql_exec >/dev/null <<SQL
+INSERT INTO public.talkx_campaigns (id, name, message_template, status, created_by, failed_count,
+                                    completed_at, consent_confirmed_by, consent_confirmed_at, legal_basis)
+  VALUES ('$c_unit', 'Unit retry com base legal', 'Oi', 'completed', '$profile_admin', 1,
+          now() - interval '1 day', '$profile_admin', now() - interval '2 days', 'consent');
+INSERT INTO public.talkx_recipients (id, campaign_id, contact_id, status) VALUES
+  ('$r_unit', '$c_unit', '$contact_ok', 'failed');
+SQL
+
+psql_exec < "$retry_base" >/dev/null || fail "corpo vivo do retry unitario nao aplicou ($(basename "$retry_base")): $(psql_exec < "$retry_base" 2>&1 | grep -m1 ERROR)"
+pass "corpo vivo do retry unitario aplicado para o RED ($(basename "$retry_base"))"
+
+# --- RED: o corpo vivo reabre 'completed' sem confirmacao nenhuma --------------
+red_unit="$(psql_raw "BEGIN; SET LOCAL request.jwt.claim.role='service_role'; SELECT public.retry_talkx_recipient('$r_unit'); COMMIT;")"
+assert_eq 'n 357 RED: funcao antiga de 1 argumento viva' 'retry_talkx_recipient(uuid)' \
+  "$(psql_val "SELECT COALESCE(to_regprocedure('public.retry_talkx_recipient(uuid)')::text,'')")"
+assert_has 'n 357 RED: chamada sem confirmacao retorna sucesso' 't' "$red_unit"
+assert_eq 'n 357 RED: campanha reaberta sem confirmacao' 'sending' \
+  "$(psql_val "SELECT status FROM public.talkx_campaigns WHERE id='$c_unit'")"
+assert_eq 'n 357 RED: carimbo NAO renovado' 'false' \
+  "$(psql_val "SELECT (consent_confirmed_at > now() - interval '2 minutes')::text FROM public.talkx_campaigns WHERE id='$c_unit'")"
+assert_eq 'n 357 RED: destinatario voltou para pending' 'pending|1' "$(rec_unit "$r_unit")"
+
+# Estado de partida do GREEN (o gate e uma migration; as fixtures do RED nao servem).
+psql_exec >/dev/null <<SQL
+DELETE FROM public.talkx_campaign_events WHERE campaign_id IN ('$c_unit', '$c_unit_no_legal', '$c_unit_sending');
+DELETE FROM public.talkx_recipients WHERE campaign_id IN ('$c_unit', '$c_unit_no_legal', '$c_unit_sending');
+DELETE FROM public.talkx_campaigns WHERE id IN ('$c_unit', '$c_unit_no_legal', '$c_unit_sending');
+INSERT INTO public.talkx_campaigns (id, name, message_template, status, created_by, failed_count,
+                                    completed_at, consent_confirmed_by, consent_confirmed_at, legal_basis)
+  VALUES
+  ('$c_unit',           'Unit retry com base legal', 'Oi', 'completed', '$profile_admin', 1,
+   now() - interval '1 day', '$profile_admin', now() - interval '2 days', 'consent'),
+  ('$c_unit_no_legal',  'Unit retry sem base legal', 'Oi', 'completed', '$profile_admin', 1,
+   now() - interval '1 day', '$profile_admin', now() - interval '2 days', NULL),
+  ('$c_unit_sending',   'Unit retry em envio',       'Oi', 'sending',   '$profile_admin', 1,
+   NULL, NULL, NULL, NULL);
+INSERT INTO public.talkx_recipients (id, campaign_id, contact_id, status) VALUES
+  ('$r_unit',         '$c_unit',         '$contact_ok', 'failed'),
+  ('$r_unit_no_legal','$c_unit_no_legal','$contact_ok', 'failed'),
+  ('$r_unit_sending', '$c_unit_sending', '$contact_ok', 'failed');
+SQL
+
+# --- aplica a migration do gate -----------------------------------------------
+psql_exec < "$migration357" >/dev/null || fail "migration n 357 nao aplicou ($(basename "$migration357")): $(psql_exec < "$migration357" 2>&1 | grep -m2 -E "ERROR|CONTEXT|LINE")"
+pass "migration n 357 aplicada ($(basename "$migration357"))"
+
+# --- GREEN 1: sem confirmacao nada acontece ------------------------------------
+gate_raw="$(psql_raw "BEGIN; SET LOCAL request.jwt.claim.role='service_role'; SELECT public.retry_talkx_recipient('$r_unit'); COMMIT;")"
+assert_has 'n 357 1. completed sem confirmacao -> talkx_relaunch_confirmation_required' 'talkx_relaunch_confirmation_required' "$gate_raw"
+# O psql do harness nao poe o SQLSTATE no texto do erro; o codigo e conferido onde ele
+# nasce: um bloco PL/pgSQL captura a excecao e devolve SQLSTATE|mensagem.
+sqlstate_gate="$(psql_raw "BEGIN; SET LOCAL request.jwt.claim.role='service_role'; DO \$do\$ BEGIN PERFORM public.retry_talkx_recipient('$r_unit'); EXCEPTION WHEN OTHERS THEN RAISE EXCEPTION 'captura: %|%', SQLSTATE, SQLERRM; END \$do\$; ROLLBACK;" | grep -o '22023|talkx_relaunch_confirmation_required' | head -1)"
+assert_eq 'n 357 1. erro e 22023 (confirmacao ausente)' '22023|talkx_relaunch_confirmation_required' "$sqlstate_gate"
+assert_eq 'n 357 1. campanha intacta (completed, carimbo antigo)' 'completed|b0000000-0000-0000-0000-000000000001|false' "$(state_unit "$c_unit")"
+assert_eq 'n 357 1. destinatario intacto' 'failed|0' "$(rec_unit "$r_unit")"
+assert_eq 'n 357 1. nenhum evento gravado' '0|-|-' "$(ev_unit "$c_unit")"
+
+# --- GREEN 2: confirmacao explicita reabre e renova o carimbo ------------------
+out_ok="$(psql_raw "BEGIN; SET LOCAL request.jwt.claim.role='service_role'; SELECT public.retry_talkx_recipient('$r_unit', true); COMMIT;")"
+assert_has 'n 357 2. completed com confirmacao -> reabre' 't' "$out_ok"
+assert_eq 'n 357 2. campanha vira sending com carimbo NOVO' 'sending|<nulo>|true' "$(state_unit "$c_unit")"
+assert_eq 'n 357 2. destinatario volta para pending' 'pending|1' "$(rec_unit "$r_unit")"
+assert_eq 'n 357 2. trilha: note do retry + resumed (autor nulo em chamada interna)' '2|resumed|-' "$(ev_unit "$c_unit")"
+
+# --- GREEN 3: sem base legal nem com confirmacao -------------------------------
+out_nolegal="$(psql_raw "BEGIN; SET LOCAL request.jwt.claim.role='service_role'; SELECT public.retry_talkx_recipient('$r_unit_no_legal', true); COMMIT;")"
+assert_has 'n 357 3. completed sem base legal -> talkx_relaunch_confirmation_required' 'talkx_relaunch_confirmation_required' "$out_nolegal"
+assert_eq 'n 357 3. campanha sem base legal continua completed' 'completed|b0000000-0000-0000-0000-000000000001|false' "$(state_unit "$c_unit_no_legal")"
+assert_eq 'n 357 3. a campanha com base legal nao foi tocada' 'sending|<nulo>|true' "$(state_unit "$c_unit")"
+assert_eq 'n 357 3. destinatario sem base legal continua failed' 'failed|0' "$(rec_unit "$r_unit_no_legal")"
+
+# --- GREEN 4: campanha 'sending' nao precisa de confirmacao --------------------
+out_sending="$(psql_raw "BEGIN; SET LOCAL request.jwt.claim.role='service_role'; SELECT public.retry_talkx_recipient('$r_unit_sending'); COMMIT;")"
+assert_has 'n 357 4. sending retenta sem confirmacao' 't' "$out_sending"
+assert_eq 'n 357 4. campanha segue sending' 'sending' "$(psql_val "SELECT status FROM public.talkx_campaigns WHERE id='$c_unit_sending'")"
+assert_eq 'n 357 4. destinatario pending' 'pending|1' "$(rec_unit "$r_unit_sending")"
+
+# --- GREEN 5: assinatura antiga some; ACL restrita ----------------------------
+assert_eq 'n 357 5. assinatura de 1 argumento nao existe' '' \
+  "$(psql_val "SELECT COALESCE(to_regprocedure('public.retry_talkx_recipient(uuid)')::text,'')")"
+assert_eq 'n 357 5. assinatura de 2 argumentos viva' 'retry_talkx_recipient(uuid,boolean)' \
+  "$(psql_val "SELECT COALESCE(to_regprocedure('public.retry_talkx_recipient(uuid,boolean)')::text,'')")"
+assert_eq 'n 357 5. service_role com EXECUTE' 't' \
+  "$(psql_val "SELECT has_function_privilege('service_role','public.retry_talkx_recipient(uuid,boolean)','EXECUTE')")"
+assert_eq 'n 357 5. authenticated sem EXECUTE' 'f' \
+  "$(psql_val "SELECT has_function_privilege('authenticated','public.retry_talkx_recipient(uuid,boolean)','EXECUTE')")"
+assert_eq 'n 357 5. anon sem EXECUTE' 'f' \
+  "$(psql_val "SELECT has_function_privilege('anon','public.retry_talkx_recipient(uuid,boolean)','EXECUTE')")"
 
 echo '[OK] Talk X X031 + #124: reenvio manual em lote com teto de 3, revalidacao de supressao/elegibilidade, reabertura de campanha completed SOMENTE com nova confirmacao e legal_basis gravada (carimbo renovado e trilha), resolucao de outcome_unknown por RPC com trilha e gate de agente.'
 echo '[OK] Talk X #123 (R3-DELTA-004): retry em lote so aceita ids que existem NA campanha — lote inexistente ou misto e recusado (talkx_retry_recipient_not_found), nulo no array e invalid_talkx_retry_request, campanha completed nao e mais reaberta sem destinatario.'

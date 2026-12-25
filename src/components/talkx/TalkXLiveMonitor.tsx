@@ -356,6 +356,7 @@ export function TalkXLiveMonitor({
           renderRowActions={(r) => (
             <TalkXRecipientRowActions
               recipient={r}
+              campaignStatus={campaign?.status ?? null}
               onActionDone={() => { void qc.invalidateQueries({ queryKey: ['talkx-recipients-page', campaignId] }); }}
             />
           )}

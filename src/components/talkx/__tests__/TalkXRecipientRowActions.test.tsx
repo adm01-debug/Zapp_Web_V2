@@ -161,6 +161,28 @@ describe('TalkXRecipientRowActions', () => {
     await waitFor(() => expect(onActionDone).toHaveBeenCalledTimes(1));
   });
 
+  it('em campanha encerrada (completed) o diálogo avisa que é um NOVO lançamento', () => {
+    wrap(<TalkXRecipientRowActions recipient={baseRecipient} campaignStatus="completed" />);
+    fireEvent.click(screen.getByRole('button', { name: /^reenviar$/i }));
+    const dialog = screen.getByRole('alertdialog');
+    expect(within(dialog).getByText(/novo lançamento/i)).toBeInTheDocument();
+  });
+
+  it('em campanha em envio o diálogo mantém o aviso simples', () => {
+    wrap(<TalkXRecipientRowActions recipient={baseRecipient} campaignStatus="sending" />);
+    fireEvent.click(screen.getByRole('button', { name: /^reenviar$/i }));
+    const dialog = screen.getByRole('alertdialog');
+    expect(within(dialog).queryByText(/novo lançamento/i)).not.toBeInTheDocument();
+  });
+
+  it('recusa talkx_relaunch_confirmation_required vira aviso em português, não erro cru', async () => {
+    rpcMock.mockResolvedValue({ data: null, error: { message: 'talkx_relaunch_confirmation_required' } });
+    wrap(<TalkXRecipientRowActions recipient={baseRecipient} campaignStatus="completed" />);
+    fireEvent.click(screen.getByRole('button', { name: /^reenviar$/i }));
+    fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: /^reenviar$/i }));
+    await waitFor(() => expect(vi.mocked(toast.warning)).toHaveBeenCalledWith(expect.stringMatching(/novo lançamento/i)));
+    expect(vi.mocked(toast.error)).not.toHaveBeenCalled();
+  });
   it('quem não é gestor (admin/supervisor) não vê o botão "Bloquear"', () => {
     papel.isSupervisor = false;
     wrap(<TalkXRecipientRowActions recipient={baseRecipient} />);
