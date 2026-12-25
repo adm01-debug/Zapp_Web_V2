@@ -366,14 +366,14 @@ contagem_apos_vencer="$(psql_sql "select (public.record_failed_login('prog@exemp
 [[ "$contagem_apos_vencer" == '10' ]] || fail "apos o bloqueio vencer: esperado 10, obtido '$contagem_apos_vencer'"
 printf '[PASS] bloqueio vencido nao devolve as 5 tentativas\n'
 
-# Falha nova durante o bloqueio vigente nao estende o bloqueio.
-psql_sql "update public.login_attempts set locked_until = now() + interval '10 minutes' where email = 'prog@exemplo.test'" >/dev/null
+# Bloqueio ja mais longo que a escala nao pode ser encurtado por uma falha nova.
+psql_sql "update public.login_attempts set attempt_count = 4, last_attempt_at = now(),
+            locked_until = now() + interval '40 minutes' where email = 'prog@exemplo.test'" >/dev/null
 antes="$(psql_sql "select locked_until from public.login_attempts where email = 'prog@exemplo.test'" | tail -n1)"
-sleep 1
 psql_sql "select * from public.record_failed_login('prog@exemplo.test', null, null)" >/dev/null
 depois="$(psql_sql "select locked_until from public.login_attempts where email = 'prog@exemplo.test'" | tail -n1)"
-[[ "$antes" == "$depois" ]] || fail "bloqueio vigente foi esticado: '$antes' -> '$depois'"
-printf '[PASS] falha durante o bloqueio nao estica o bloqueio\n'
+[[ "$antes" == "$depois" ]] || fail "bloqueio vigente foi encurtado: '$antes' -> '$depois'"
+printf '[PASS] bloqueio vigente nunca encurta\n'
 
 # Depois de 60 min sem falha, recomeca em 1 e sem bloqueio.
 psql_sql "update public.login_attempts set last_attempt_at = now() - interval '61 minutes', locked_until = now() - interval '5 minutes' where email = 'prog@exemplo.test'" >/dev/null
