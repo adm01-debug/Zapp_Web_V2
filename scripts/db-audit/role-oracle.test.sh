@@ -237,7 +237,7 @@ done
 case_done policies_three_roles
 
 # (7) Agente nao move mensagem de e-mail para conta alheia (WITH CHECK).
-move="$(psql_val "BEGIN; SET LOCAL ROLE authenticated; SET LOCAL request.jwt.claim.sub='$u3'; UPDATE public.email_messages SET gmail_account_id = '30000000-0000-0000-0000-000000000004' WHERE id = '40000000-0000-0000-0000-000000000003'; COMMIT;" | head -1)"
+move="$(psql_val "BEGIN; SET LOCAL ROLE authenticated; SET LOCAL request.jwt.claim.sub='$u3'; UPDATE public.email_messages SET gmail_account_id = '30000000-0000-0000-0000-000000000004' WHERE id = '40000000-0000-0000-0000-000000000003'; COMMIT;" 2>&1 | grep -c .)"
 if [[ -z "$move" ]]; then
   moved="$(psql_val "SELECT count(*) FROM public.email_messages WHERE id = '40000000-0000-0000-0000-000000000003' AND gmail_account_id = '30000000-0000-0000-0000-000000000004'")"
   expect '(7a) agente nao move mensagem para conta alheia' "$moved" '0'
