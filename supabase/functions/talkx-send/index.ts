@@ -1338,6 +1338,10 @@ export async function handleTalkxSend(
       }
     }
 
+    if (campaignAction !== "start") {
+      return new Response(JSON.stringify({ error: "Invalid campaign action" }), { status: 400, headers });
+    }
+
     // Get campaign
     const { data: initialCampaign, error: campErr } = await supabase
       .from("talkx_campaigns").select("*").eq("id", campaignId).single();

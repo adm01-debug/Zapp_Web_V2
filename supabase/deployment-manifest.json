@@ -1066,8 +1066,8 @@
     },
     {
       "path": "supabase/functions/talkx-send/index.ts",
-      "bytes": 72189,
-      "sha256": "a322b70590ed977d657d47f1f297c683ee1485d6468b9354536ebb396b180b54"
+      "bytes": 72341,
+      "sha256": "43e4c08c2dc1507bb1161c59cd290f78877a57440cfbbbc97937d5cdd99cbcdd"
     },
     {
       "path": "supabase/functions/talkx-send/process-recipient.ts",
@@ -3372,7 +3372,7 @@
       "name": "talkx-send",
       "entrypoint": "supabase/functions/talkx-send/index.ts",
       "verify_jwt": true,
-      "source_sha256": "33fc3b59fa609a2ca759f6b22c1c6608a331ae5a297ce2e22794713c7f8cac2d",
+      "source_sha256": "791490f31c123156678b0fe8bd2836f80940a517598463eb23884ff285d3a4ba",
       "source_files": [
         "supabase/functions/_shared/ai-jobs.ts",
         "supabase/functions/_shared/client-ip.ts",
@@ -3647,5 +3647,5 @@
       ]
     }
   ],
-  "manifest_sha256": "fee9560df30079bae04f61795e05ed61b89f509dce6009f5296f708383341f08"
+  "manifest_sha256": "afedc31115642ffc9c8e8613cccf0ed1383be49975e95fe766951d730f421ff0"
 }
