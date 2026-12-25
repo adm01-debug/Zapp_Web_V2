@@ -64,6 +64,8 @@ vi.mock('@/hooks/integrations/useTalkXSuppression', () => ({
   useTalkXSuppressionList: () => ({
     rows: h.rows, total: h.rows.length, isLoading: false, isError: false, error: null, refetch: vi.fn(),
   }),
+  // X183 — o "Exportar lista" pagina a RPC até fechar o filtro inteiro.
+  fetchTalkXSuppressionList: async () => ({ rows: h.rows.map((row) => ({ ...row })), total: h.rows.length }),
   useTalkXSuppressionActivity: () => ({ isLoading: false, isError: false, items: [], total: 0, refetch: vi.fn() }),
   useTalkXSuppressionStats: () => ({ data: undefined, isLoading: false }),
 }));
@@ -147,6 +149,75 @@ describe('ZAPP-07 — a lista de supressão nao sai do sistema', () => {
     h.rows = [linhaRpc({ id: 'bl-1', origin: 'optout', reason: 'Opt-out solicitado', phone: '5511987654321' })];
     renderView();
 
+    const dialog = await screen.findByRole('dialog');
+
+    const csv = [
+      'telefone;observacao',
+      '5511911112222;pediu na conversa',
+      '11987654321;já suprimida',
+      '123;inválido',
+      '5511911112222;repetida no arquivo',
+    ].join('\n');
+
+    const input = within(dialog).getByLabelText('Arquivo CSV ou TXT da lista de supressão');
+    fireEvent.change(input, { target: { files: [arquivo(csv)] } });
+
+    await waitFor(() => expect(within(dialog).getByText('Entram')).toBeTruthy());
+    const cartoes = ['Entram', 'Já na lista', 'Inválidas'].map((rotulo) =>
+      within(dialog).getByText(rotulo).parentElement?.textContent ?? '',
+    );
+    // 1 entra; 2 ficam de fora por já estarem na lista (uma delas repetida no
+    // próprio arquivo); 1 é inválida.
+    expect(cartoes[0]).toContain('1');
+    expect(cartoes[1]).toContain('2');
+    expect(cartoes[2]).toContain('1');
+
+    fireEvent.click(within(dialog).getByRole('button', { name: /^Importar/ }));
+
+    await waitFor(() => expect(h.inserts).toHaveLength(1));
+    expect(h.inserts[0]).toEqual([
+      {
+        phone: '5511911112222',
+        contact_id: null,
+        reason: 'Opt-out solicitado',
+        blocked_by: 'profile-1',
+        origin: 'list',
+        reason_code: 'opt_out',
+      },
+    ]);
+    await waitFor(() => expect(screen.getByText(/1 contato\(s\) adicionado\(s\)/i)).toBeTruthy());
+  });
+
+  it('recusa arquivo que não é CSV nem TXT antes de qualquer gravação', async () => {
+    renderView();
+    fireEvent.click(screen.getByRole('button', { name: /Importar lista/i }));
+    const dialog = await screen.findByRole('dialog');
+    const input = within(dialog).getByLabelText('Arquivo CSV ou TXT da lista de supressão');
+    fireEvent.change(input, {
+      target: { files: [new File(['x'], 'lista.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })] },
+    });
+    await waitFor(() => expect(within(dialog).getByRole('alert').textContent).toContain('.csv'));
+    expect(h.inserts).toHaveLength(0);
+  });
+});
+
+describe('E53 — exportar lista de supressão', () => {
+  it('entrega ao CSV só os suprimidos ativos, com telefone em dígitos e rótulo da origem', async () => {
+    h.rows = [
+      linhaRpc({ id: 'bl-1', origin: 'optout', reason: 'Opt-out solicitado', phone: '5511987654321' }),
+      linhaRpc({ id: 'bl-2', origin: 'manual', phone: '5511911112222' }),
+      // Expirado não conta como supressão ativa — não vai para a planilha.
+      linhaRpc({ id: 'bl-3', phone: '5511933334444', expires_at: '2026-09-01T00:00:00.000Z' }),
+    ];
+    renderView();
+
+    fireEvent.click(screen.getByRole('button', { name: /Exportar lista/i }));
+
+    await waitFor(() => expect(baixarLista).toHaveBeenCalledTimes(1));
+    const linhas = baixarLista.mock.calls[0][0] as Array<Record<string, unknown>>;
+    expect(linhas).toHaveLength(2);
+    expect(linhas.map((l) => l.telefone)).toEqual(['5511987654321', '5511911112222']);
+    expect(linhas[0].origem).toBe('Opt-out solicitado');
     // A importaão continua disponível; a exportaão da lista foi removida.
     expect(await screen.findByRole('button', { name: /Importar lista/i })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Exportar lista/i })).toBeNull();
