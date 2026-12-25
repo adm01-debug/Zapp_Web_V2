@@ -39,3 +39,27 @@ Nenhuma registrada.
 
 - PT-BR, siglas, SKU
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Entrega (12/12/2026)
+
+Busca textual da base de conhecimento agora é **compartilhada e ciente de código/SKU**.
+
+- `supabase/functions/_shared/kb-search.ts` (novo): `KB_STOPWORDS`, `KB_MIN_TERM_LENGTH`, `KB_MAX_TERMS`,
+  `KB_TOKEN` e `buildKbSearchQuery`. O tokenizador preserva separador interno (`cam-001`, `v2.1`, `sku/4821`)
+  e emite código como frase entre aspas (`"cam-001"`), porque `websearch_to_tsquery` leria `-` como negação.
+- `chatbot-l1`: bloco inline substituído por import do shared (a lógica deixa de viver em uma function só).
+- `ai-suggest-reply`: mensagem crua → `buildKbSearchQuery`; sem termo útil, não chama a RPC.
+- `automation-suggest-reply`: idem; `ARTIGOS_LIMITE` preservado.
+- Guard vazio obrigatório: RPC com `""` faz `ILIKE '%%'` casar tudo.
+
+Antes: `ai-suggest-reply` e `automation-suggest-reply` mandavam a frase inteira e `websearch_to_tsquery`
+ligava tudo com AND (casava artigo só se todas as palavras estivessem nele); `chatbot-l1` fragmentava
+`CAM-001` em `cam` + `001`.
+
+Verificado: 66 testes Deno verdes — `_shared/kb-search` 5, `chatbot-l1` 25, `ai-suggest-reply` 23,
+`automation-suggest-reply` 13. `deno check` no shared sem erro; `deno lint` só acusa `no-import-prefix`
+pré-existente nas URLs `npm:`/`https:` herdadas do repo.
+
+## Histórico
+
+<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
+<!-- origem 3887 --> - **Estado**: IMPLEMENTADO
