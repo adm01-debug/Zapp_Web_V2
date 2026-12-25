@@ -14,12 +14,14 @@ interface OnboardingChecklistProps {
   onNavigate?: (view: string) => void;
   onDismiss?: () => void;
   compact?: boolean;
+  /** Celular: começa recolhido para não tomar a tela. */
+  startCollapsed?: boolean;
 }
 
-export function OnboardingChecklist({ onNavigate, onDismiss, compact = false }: OnboardingChecklistProps) {
+export function OnboardingChecklist({ onNavigate, onDismiss, compact = false, startCollapsed = false }: OnboardingChecklistProps) {
   const { user } = useAuth();
   const [completedSteps, setCompletedSteps] = useState<string[]>([]);
-  const [isExpanded, setIsExpanded] = useState(true);
+  const [isExpanded, setIsExpanded] = useState(!startCollapsed);
 
   useEffect(() => {
     if (!isExpanded) return;

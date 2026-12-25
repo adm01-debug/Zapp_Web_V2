@@ -138,10 +138,15 @@ export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppSh
             {/* Link externo (ex.: cobrança do Promo Finance) → abre a conversa
                 certa já com o texto do atendente pronto para revisão. */}
             <EntradaDeepLinkZapp onNavigate={handleViewChange} />
+            {isMobile && showChecklist && currentView === 'dashboard' && (
+              <div className="shrink-0 px-4 pt-4">
+                <OnboardingChecklist onNavigate={handleViewChange} startCollapsed />
+              </div>
+            )}
             <div className="flex min-h-0 min-w-0 flex-1 items-stretch overflow-hidden">
 
            {!isMobile && showFloatingZenToggle && <ZenModeToggle isZen={isZen} toggleZen={toggleZen} />}
-          {showChecklist && currentView === 'dashboard' && (
+          {!isMobile && showChecklist && currentView === 'dashboard' && (
             <div className="absolute top-4 right-4 z-20 w-96 max-w-[calc(100%-2rem)]">
               <OnboardingChecklist onNavigate={handleViewChange} />
             </div>
