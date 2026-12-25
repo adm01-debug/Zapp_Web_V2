@@ -221,7 +221,7 @@ assert_eq '4. service_role le as ${total} tabelas' "$total" "$green_svc"
 green_anon="$(conta_total "$anon_session")"
 assert_eq '4. anon segue sem ler (0 nas ${total} tabelas)' '0' "$green_anon"
 
-# ── 5) as 27 politicas passaram a usar o helper ──────────────────────────────
+# ── 5) as ${total} politicas passaram a usar o helper ──────────────────────────────
 com_gate="$(psql_val "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND cmd='SELECT' AND qual LIKE '%user_has_any_app_role%'")"
 assert_eq '5. politicas de SELECT usando o helper' "$total" "$com_gate"
 sem_gate="$(psql_val "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND cmd='SELECT' AND qual = 'true' AND tablename NOT LIKE 'copilot%'")"
@@ -271,4 +271,4 @@ assert_eq '8. apos o Rollback o sem papel volta a ler (estado anterior)' "$total
 helper_gone="$(psql_val "SELECT to_regprocedure('public.user_has_any_app_role()') IS NULL")"
 assert_eq '8. o Rollback derruba o helper' 't' "$helper_gone"
 
-echo "[OK] R3 (authenticated sem papel): as 27 politicas de SELECT exigem papel de app; agente/admin/supervisor e service_role mantem o acesso; anon nao le; helper so executavel por authenticated; Rollback devolve o estado anterior."
+echo "[OK] R3 (authenticated sem papel): as ${total} politicas de SELECT exigem papel de app; agente/admin/supervisor e service_role mantem o acesso; anon nao le; helper so executavel por authenticated; Rollback devolve o estado anterior."
