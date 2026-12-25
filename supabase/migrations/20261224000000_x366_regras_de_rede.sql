@@ -340,14 +340,12 @@ begin
                                        last_attempt_at, updated_at)
     VALUES (LOWER(BTRIM(p_email)), p_ip_address, p_user_agent, 1, now(), now());
     v_new_count := 1;
-    v_locked_until := NULL;
   ELSE
     -- Fora da janela: recomeca em 1. Dentro dela: acumula (bloqueio vencido
     -- NAO zera). Bloqueio vigente fica intacto aqui; quem estica e o
     -- escalonamento abaixo, sempre para frente.
     IF v_last_attempt < now() - v_janela THEN
       v_new_count := 1;
-      v_locked_until := NULL;
     ELSE
       v_new_count := LEAST(v_new_count + 1, 10000);
     END IF;
@@ -355,9 +353,26 @@ begin
     UPDATE public.login_attempts
     SET attempt_count   = v_new_count,
         last_attempt_at = now(),
+        locked_until    = v_locked_until,
         ip_address      = COALESCE(p_ip_address, ip_address),
         user_agent      = COALESCE(p_user_agent, user_agent),
         updated_at      = now()
+    WHERE email = LOWER(BTRIM(p_email));
+  END IF;
+
+  -- Escalona ao estourar o teto: primeiro estouro ou bloqueio vencido. Bloqueio
+  -- vigente nao se repete aqui e, por construcao, nunca encurta.
+  IF v_new_count >= v_max_attempts
+     AND (v_locked_until IS NULL OR v_locked_until <= now()) THEN
+    v_locked_until := now() + (
+      LEAST(
+        POWER(2, LEAST(v_new_count - v_max_attempts, 10))::INTEGER,
+        v_teto_minutos
+      ) * INTERVAL '1 minute'
+    );
+    UPDATE public.login_attempts
+    SET locked_until = v_locked_until,
+        updated_at   = now()
     WHERE email = LOWER(BTRIM(p_email));
   END IF;
 
