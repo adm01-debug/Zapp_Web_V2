@@ -99,10 +99,10 @@ BEGIN
             AND anterior.status IN ('sent', 'responded')
             AND anterior.created_at > now() - interval '30 days'
        )
-     ORDER BY s.contact_id, s.send_at, s.created_at
+     ORDER BY s.contact_id, s.send_at
   ), lote AS (
     SELECT * FROM devidos
-     ORDER BY send_at, created_at
+     ORDER BY send_at
      LIMIT v_limit
   )
   UPDATE public.csat_surveys s
