@@ -88,6 +88,19 @@ export function createFakeEvolution(
 
       // Presença (digitação): best-effort no motor, sempre 200.
       if (path.startsWith("/chat/")) {
+        // Registrado antes de responder: testes de consulta (/chat/whatsappNumbers,
+        // /chat/findMessages) precisam provar que a chamada chegou ao provedor.
+        const rawChat = await req.text();
+        let bodyChat: Record<string, unknown> = {};
+        try {
+          const parsedChat = rawChat ? JSON.parse(rawChat) : {};
+          if (parsedChat && typeof parsedChat === "object" && !Array.isArray(parsedChat)) {
+            bodyChat = parsedChat as Record<string, unknown>;
+          }
+        } catch {
+          bodyChat = {};
+        }
+        posts.push({ path, body: bodyChat, isMessage: false });
         return new Response(JSON.stringify({ status: "success" }), {
           status: 200,
           headers: { "Content-Type": "application/json" },
