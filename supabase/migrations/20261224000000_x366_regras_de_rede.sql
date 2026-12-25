@@ -56,10 +56,12 @@ begin
     return true;
   end if;
 
-  -- Fora do bloco protegido: prefixo incoerente (/33 em IPv4, /200 em IPv6)
-  -- e endereço com bits de host (`10.0.0.1/8`) são recusados.
-  return v_host <<= pg_catalog.network((p_value)::inet)
-     and pg_catalog.network((p_value)::inet) <<= v_host;
+  -- Forma canônica: o texto do endereço com o prefixo (que o `::inet` já
+  -- reduziu aos bits de rede) é igual ao texto da rede. `10.0.0.1/8` vira
+  -- `10.0.0.1/8 <> 10.0.0.0/8` e cai. Prefixo incoerente (/33 em IPv4, /200
+  -- em IPv6) nem chega aqui: o cast lança erro. Por isso este trecho fica
+  -- ANTES do bloco protegido.
+  return (p_value)::inet::text = pg_catalog.network((p_value)::inet)::text;
 exception when others then
   return false;
 end
@@ -379,7 +381,7 @@ do $pos$
 declare
   v_falta text;
 begin
-  select pg_catalog.string_agg(f.x, ', ') into v_falta
+  select pg_catalog.string_agg(f.nome, ', ') into v_falta
     from (values
       ('is_valid_inet_cidr', has_function_privilege('authenticated', 'public.is_valid_inet_cidr(text)', 'execute')),
       ('resolve_network_policy', has_function_privilege('service_role', 'public.resolve_network_policy(text,text,text,text,integer,integer)', 'execute')),
