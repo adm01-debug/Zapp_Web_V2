@@ -201,8 +201,12 @@ expect_error_as() { # label needle as_file sql
   printf '[PASS] %s\n' "$label"
 }
 expect_value_as() {
-  local label="$1" expected="$2" claims_file="$3" sql="$4" actual
-  actual="$(run_as "$claims_file" "$sql" 2>/dev/null | grep -v '^{' | tail -n1)"
+  local label="$1" expected="$2" claims_file="$3" sql="$4" actual output status
+  set +e
+  output="$(run_as "$claims_file" "$sql" 2>&1)"; status=$?
+  set -e
+  (( status == 0 )) || { printf '%s\n' "$output" >&2; fail "$label: erro na execucao"; }
+  actual="$(printf '%s\n' "$output" | grep -v '^{' | tail -n1)"
   [[ "$actual" == "$expected" ]] || fail "$label: esperado '$expected', obtido '$actual'"
   printf '[PASS] %s\n' "$label"
 }
