@@ -350,6 +350,12 @@ export async function handleRevokeAuthSessions(
           caller_role: callerRole ?? "desconhecido",
           target_role: targetRole ?? "desconhecido",
         });
+        // A negacao tambem entra na trilha (sem IP do dispositivo, so a rede).
+        const denied = await recordRevocationAudit(
+          supabaseAdmin,
+          buildRevocationDeniedAudit(callerId, target_user_id, callerRole, targetRole, ip),
+        );
+        if (!denied.ok) log.error("audit insert failed (negacao)", { error: denied.error });
       }
     }
 

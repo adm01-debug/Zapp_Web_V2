@@ -96,7 +96,8 @@ Deno.test("auditoria global self: ator é o próprio chamador e alvo é ele mesm
   if (row.details.target_user_id !== A) fail(`alvo deveria ser ${A}, veio ${row.details.target_user_id}`);
   if (row.details.scope !== "global") fail(`escopo deveria ser global, veio ${row.details.scope}`);
   if (row.details.revoked !== 3) fail(`revoked deveria preservar 3, veio ${row.details.revoked}`);
-  if (row.ip_address !== "203.0.113.9") fail(`ip deveria ser preservado, veio ${row.ip_address}`);
+  // E030: a trilha guarda a REDE de origem, nao o dispositivo da pessoa.
+  if (row.ip_address !== "203.0.113.0") fail(`ip deveria ser mascarado, veio ${row.ip_address}`);
   if (row.entity_id !== null) fail("global não tem sessão alvo (entity_id deveria ser null)");
   if (row.action !== "auth_sessions_revoke" || row.entity_type !== "auth_session") fail("action/entity_type errados");
 });
@@ -353,4 +354,18 @@ Deno.test("sem Authorization responde 401 depois do gate por IP", async () => {
     enforceRateLimit: () => Promise.resolve({ allowed: true }),
   });
   if (res.status !== 401) fail(`esperado 401, veio ${res.status}`);
+});
+
+// ??? E030: a negacao tambem fica na trilha ???
+
+Deno.test("E030: negacao de revogacao de terceiro entra na trilha com papeis e IP mascarado", () => {
+  const row = buildRevocationDeniedAudit(A, S1, "supervisor", "supervisor", "198.51.100.42");
+  if (row.user_id !== A) fail(`quem tentou deveria ser o chamador, veio ${row.user_id}`);
+  if (row.action !== "auth_sessions_revoke_denied") fail(`action deveria ser a de negacao, veio ${row.action}`);
+  if (row.entity_type !== "auth_session") fail(`entity_type errado: ${row.entity_type}`);
+  if (row.entity_id !== null) fail("negacao nao tem sessao alvo");
+  if (row.details.target_user_id !== S1) fail(`alvo deveria ser ${S1}, veio ${row.details.target_user_id}`);
+  if (row.details.caller_role !== "supervisor") fail(`papel do chamador errado: ${row.details.caller_role}`);
+  if (row.details.target_role !== "supervisor") fail(`papel do alvo errado: ${row.details.target_role}`);
+  if (row.ip_address !== "198.51.100.0") fail(`ip deveria ser mascarado, veio ${row.ip_address}`);
 });
