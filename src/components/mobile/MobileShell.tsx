@@ -95,8 +95,8 @@ export function MobileShell({
         onLogout={signOut}
       />
 
-      {/* Hide FAB when keyboard is open, on team-chat (overlaps the input) and on contacts (has its own FAB) */}
-      {!isKeyboardOpen && currentView !== 'team-chat' && currentView !== 'contacts' && (
+      {/* Hide FAB when keyboard is open, on team-chat (overlaps the input) and on contacts/inbox (have their own FAB) */}
+      {!isKeyboardOpen && currentView !== 'team-chat' && currentView !== 'contacts' && currentView !== 'inbox' && (
         <MobileFAB
           onNewConversation={() => setCurrentView('inbox')}
           onNewContact={() => setCurrentView('contacts')}
