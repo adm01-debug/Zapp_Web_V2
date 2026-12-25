@@ -331,6 +331,21 @@ jobs:
       # C12 (tabelas sem consumidor): da consumidor a playbooks e crisis_room_alerts.
       # Prova em PostgreSQL descartavel o gatilho de versoes (Criado/Editado/Excluido,
       # changed_by real, retencao de 50, RLS por papel) e o alerta ATIVO unico por metrica.
+      - name: Simular contrato de "a conta manda no proprio acesso" (E030)
+        env:
+          E030_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/e030-conta-manda-no-acesso.test.sh
+
+      # E031 (trilha de auditoria): prova em PostgreSQL descartavel que a trilha nao
+      # aceita acao forjada, corta details acima de 4 KB, respeita teto por usuario+acao
+      # e registra as 8 tabelas administrativas guardando so o NOME dos campos.
+      - name: Simular contrato da trilha de auditoria confiavel (E031)
+        env:
+          E031_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/e031-trilha-auditoria-confiavel.test.sh
+
       - name: Simular consumidor das tabelas de playbooks e alertas de crise (C12)
         env:
           C12_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
