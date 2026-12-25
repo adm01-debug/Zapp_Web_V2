@@ -344,7 +344,6 @@ begin
   end loop;
   raise notice 'ESCALADA=%', array_to_string(v_partes, ',');
 end \$\$;" 2>&1 | sed -n 's/^NOTICE:  ESCALADA=//p')"
-"
 [[ "$escalada" != *ERROR* ]] || fail "escalada: erro '$(printf '%s' "$escalada" | tr '\n' ' ' | cut -c1-200)'"
 # Tentativas 1 a 4 sem bloqueio (fica vazio), 5..9 = 1,2,4,8,15.
 [[ "$escalada" == ",,,,1,2,4,8,15" ]] || fail "escalada: esperado ',,,,1,2,4,8,15', obtido '$escalada'"
@@ -388,4 +387,3 @@ expect_value 'service_role registra falha de login' 't' \
 psql_file "$migration" >/dev/null
 printf '[PASS] migration idempotente\n'
 
-printf '\n[OK] E033: regras de rede por faixa, escrita so admin e bloqueio progressivo\n'
