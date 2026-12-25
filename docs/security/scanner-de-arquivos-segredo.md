@@ -35,4 +35,4 @@ O VirusTotal foi descartado: a API pública proíbe uso comercial e compartilha 
 | `liberado_com_aviso` | 200 | sim, com aviso | **só** antivírus não configurado ou arquivo acima de 32 MiB |
 
 Depois de ligado, se o antivírus cair, **o envio de anexos para** até ele voltar.
-Limite: 5 verificações por minuto por usuário.
+Limite: 30 verificações por minuto por usuário (cada anexo é uma).

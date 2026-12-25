@@ -90,7 +90,7 @@ Deno.serve(async (req) => {
   const auth = await requireAuth(req);
   if (auth instanceof Response) return auth;
 
-  const rl = await enforceRateLimit(`file-security-scanner:${auth.userId}`, 5, 60_000, { req });
+  const rl = await enforceRateLimit(`file-security-scanner:${auth.userId}`, 30, 60_000, { req });
   if (!rl.allowed) return errorResponse("Rate limit exceeded", 429, req, 60);
 
   let corpo: unknown;
