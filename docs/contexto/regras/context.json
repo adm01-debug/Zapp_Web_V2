@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d29b29943fcfc242d43e6017f4b0308d49920993",
+  "sha": "7e7c35f20f20b95df6562e01df2fc5e4a0b1dd17",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-25 03:26 UTC",
+  "generated_at": "2026-12-25 04:15 UTC",
   "files_total": 15479,
   "code_files": 8914,
-  "code_lines": 1362368
+  "code_lines": 1362444
  },
  "version": "1.3.2",
- "facts_hash": "7bc57feb531e6133",
+ "facts_hash": "0c849f2159d1d7ce",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93525,7 +93525,7 @@
   {
    "module": "scripts",
    "files": 525,
-   "lines": 111244,
+   "lines": 111320,
    "tables": [
     "a",
     "alem_do_limite",
@@ -346280,7 +346280,7 @@
   },
   "scripts/ci/fila-merge.mjs": {
    "path": "scripts/ci/fila-merge.mjs",
-   "lines": 239,
+   "lines": 264,
    "exports": [
     "function erroTransitorio",
     "function checksObrigatorios",
@@ -346290,7 +346290,10 @@
     "function confirmarCandidato",
     "function resolverDesconhecidos",
     "const LIMITE_PRS",
-    "function listaSaturada"
+    "function listaSaturada",
+    "const CAMPOS_LEVES",
+    "function precisaDeRollup",
+    "function rollupDeCada"
    ],
    "env": [
     "GITHUB_OUTPUT",
@@ -346303,7 +346306,7 @@
    "params": [
     {
      "name": "LIMITE_PRS",
-     "value": "300"
+     "value": "2000"
     }
    ],
    "rule_comments": [
@@ -346315,7 +346318,7 @@
   },
   "scripts/ci/fila-merge.unit.mjs": {
    "path": "scripts/ci/fila-merge.unit.mjs",
-   "lines": 246,
+   "lines": 297,
    "errors": [
     "HTTP 502"
    ],
@@ -491053,10 +491056,20 @@
   }
  },
  "git": {
-  "sha": "d29b29943fcfc242d43e6017f4b0308d49920993",
+  "sha": "7e7c35f20f20b95df6562e01df2fc5e4a0b1dd17",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7e7c35f2",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(ci): fila de merge volta a rodar (consulta leve e teto de PRs abertas maior) (#4567)",
+    "files": [
+     "scripts/ci/fila-merge.mjs",
+     "scripts/ci/fila-merge.unit.mjs"
+    ]
+   },
    {
     "sha": "d29b2994",
     "date": "2026-12-25",
@@ -491398,28 +491411,12 @@
      "supabase/functions/get-sip-password/index.test.ts",
      "supabase/functions/get-sip-password/index.ts"
     ]
-   },
-   {
-    "sha": "77b284c8",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(ia-084): busca na base de conhecimento com termos unidos por OR (#4457)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/kb-search.test.ts",
-     "supabase/functions/_shared/kb-search.ts",
-     "supabase/functions/ai-suggest-reply/index.test.ts",
-     "supabase/functions/ai-suggest-reply/index.ts",
-     "supabase/functions/automation-suggest-reply/index.test.ts",
-     "supabase/functions/automation-suggest-reply/index.ts",
-     "supabase/functions/chatbot-l1/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    9
+    8
    ],
    [
     "ESTADO.md",
@@ -491458,6 +491455,14 @@
     2
    ],
    [
+    "scripts/ci/fila-merge.mjs",
+    1
+   ],
+   [
+    "scripts/ci/fila-merge.unit.mjs",
+    1
+   ],
+   [
     "scripts/e2e-isolated/migrations.mjs",
     1
    ],
@@ -491487,14 +491492,6 @@
    ],
    [
     "src/components/inbox/AISuggestions.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/ChatInputToolbars.tsx",
     1
    ]
   ]

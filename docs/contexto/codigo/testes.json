@@ -1678,11 +1678,11 @@
   {
    "arquivo": "scripts/ci/fila-merge.unit.mjs",
    "tipo": "unit",
-   "linhas": 246,
+   "linhas": 297,
    "testa": [
     "scripts/ci/fila-merge.mjs"
    ],
-   "casos": 24
+   "casos": 28
   },
   {
    "arquivo": "scripts/ci/front-release-targets.unit.mjs",

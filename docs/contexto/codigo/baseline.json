@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d29b29943fcfc242d43e6017f4b0308d49920993",
+  "commit": "7e7c35f20f20b95df6562e01df2fc5e4a0b1dd17",
   "branch": "main",
-  "data_commit": "2026-12-25T03:09:03Z",
+  "data_commit": "2026-12-25T03:40:19Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7e7c35f2",
+    "data": "2026-12-25",
+    "assunto": "fix(ci): fila de merge volta a rodar (consulta leve e teto de PRs abertas maior) (#4567)"
+   },
    {
     "sha": "d29b2994",
     "data": "2026-12-25",
@@ -126,11 +131,6 @@
     "sha": "bc48155a",
     "data": "2026-12-23",
     "assunto": "docs(design): auditoria de refinamento e plano de 150 etapas (#4478)"
-   },
-   {
-    "sha": "e568a975",
-    "data": "2026-12-23",
-    "assunto": "fix(edge): tira sync-call-records de novo e destrava a publicação (#4477)"
    }
   ],
   "arquivos_mudados_7d": 533,
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15615,
   "arquivos_codigo": 5721,
-  "linhas_codigo": 1052187,
+  "linhas_codigo": 1052263,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -660,7 +660,7 @@
   },
   "scripts/ci": {
    "arquivos": 238,
-   "linhas": 51436
+   "linhas": 51512
   },
   "scripts/db": {
    "arquivos": 2,
