@@ -162,8 +162,17 @@ begin
   begin
     v_ip := btrim(split_part(btrim(p_ip), '%', 1))::inet;
   exception when others then
-    raise exception 'resolve_network_policy: p_ip nao e endereco valido (%)', left(p_ip, 64)
-      using errcode = '22023';
+    -- Segundo formato aceito: IPv4 com porta de proxy (1.2.3.4:5678).
+    begin
+      if btrim(p_ip) ~ '^[0-9]{1,3}(\.[0-9]{1,3}){3}:[0-9]{1,5}$' then
+        v_ip := split_part(btrim(p_ip), ':', 1)::inet;
+      else
+        raise exception 'E033: p_ip invalido';
+      end if;
+    exception when others then
+      raise exception 'resolve_network_policy: p_ip nao e endereco valido (%)', left(p_ip, 64)
+        using errcode = '22023';
+    end;
   end;
 
   v_country := nullif(upper(btrim(coalesce(p_country_code, ''))), '');
