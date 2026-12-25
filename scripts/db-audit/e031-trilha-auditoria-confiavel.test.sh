@@ -96,7 +96,7 @@ CREATE TABLE public.profiles (
   created_at timestamptz DEFAULT now(), updated_at timestamptz DEFAULT now()
 );
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "profiles update admin" ON public.profiles FOR UPDATE TO authenticated USING (true) WITH CHECK (true);
+CREATE POLICY "profiles all" ON public.profiles FOR ALL TO authenticated USING (true) WITH CHECK (true);
 
 CREATE TABLE public.agent_visibility_grants (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(), agent_id uuid, target_user_id uuid,
