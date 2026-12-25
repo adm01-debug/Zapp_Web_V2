@@ -3,7 +3,7 @@
 # NAO le mais as 27 tabelas de configuracao/operacao (defeito da familia R3 do plano de banco).
 #
 #   RED (antes da migration 20261012151545): 27 politicas "FOR SELECT TO authenticated USING (true)".
-#     - authenticated SEM papel em public.user_roles le as 27 tabelas (27 linhas no fixture);
+#     - authenticated SEM papel em public.user_roles le as ${total} tabelas;
 #     - authenticated COM papel tambem le (comportamento desejado, preservado).
 #   GREEN (depois): aplica a migration REAL de supabase/migrations (marcador
 #     'authenticated_sem_papel_nao_le_gate', sobrevive ao rename do hermes-db-migrar --nova):
@@ -11,7 +11,7 @@
 #     2. authenticated com papel (agent) -> 27 linhas (mesmo acesso de antes);
 #     3. admin e supervisor -> 27 linhas;
 #     4. service_role -> 27 linhas; anon -> 0 (sem politica para anon, como ja era);
-#     5. as 27 politicas passaram a usar public.user_has_any_app_role();
+#     5. as ${total} politicas passaram a usar public.user_has_any_app_role();
 #     6. ACL do helper: authenticated tem EXECUTE; anon e PUBLIC nao tem;
 #     7. reaplicar a migration nao quebra (idempotencia);
 #     8. o Rollback do cabecalho roda e devolve o estado anterior (sem papel volta a ler) e
@@ -100,7 +100,8 @@ PARES=(
   'ai_model_prices|authenticated_read_ai_model_prices'
   'departments|departments_select'
   'department_invites|dept_invites_select_authenticated'
-  'feature_flags|feature_flags_select_authenticated'
+  # feature_flags saiu da lista: 20261011150527 derrubou a leitura aberta (o app consome a RPC
+  # evaluate_feature_flags e a leitura direta e admin/supervisor). Nada a fechar ali.
   'number_reputation|Authenticated can view reputation'
   'playbooks|Authenticated can view playbooks'
   'talkx_settings|authenticated_read_talkx_settings'
@@ -185,10 +186,10 @@ svc_session="SET ROLE service_role; SET request.jwt.claim.role = 'service_role';
 anon_session="SET ROLE anon; SET request.jwt.claim.role = 'anon';"
 
 # ═════════════════════════════════════════════════════════════════════════════
-# RED — antes do gate: authenticated sem papel le as 27 tabelas
+# RED — antes do gate: authenticated sem papel le as ${total} tabelas
 # ═════════════════════════════════════════════════════════════════════════════
 red_roleless="$(conta_total "$roleless_session")"
-assert_eq 'RED: authenticated sem papel le as 27 tabelas (defeito vivo)' "$total" "$red_roleless"
+assert_eq 'RED: authenticated sem papel le as ${total} tabelas (defeito vivo)' "$total" "$red_roleless"
 red_agent="$(conta_total "$agent_session")"
 assert_eq 'RED: authenticated com papel tambem le (acesso legitimo)' "$total" "$red_agent"
 
@@ -200,25 +201,25 @@ pass "migration do gate aplicada ($(basename "$migration_gate"))"
 
 # ── 1) authenticated sem papel -> 0 ──────────────────────────────────────────
 green_roleless="$(conta_total "$roleless_session")"
-assert_eq '1. authenticated sem papel le 0 nas 27 tabelas' '0' "$green_roleless"
+assert_eq '1. authenticated sem papel le 0 nas ${total} tabelas' '0' "$green_roleless"
 roleless_one="$(psql_val "$roleless_session SELECT count(*) FROM public.departments")"
 assert_eq '1. amostra: sem papel nao le departments' '0' "$roleless_one"
 
 # ── 2) authenticated com papel -> acesso de antes ────────────────────────────
 green_agent="$(conta_total "$agent_session")"
-assert_eq '2. agente com papel continua lendo as 27 tabelas' "$total" "$green_agent"
+assert_eq '2. agente com papel continua lendo as ${total} tabelas' "$total" "$green_agent"
 
 # ── 3) admin e supervisor ────────────────────────────────────────────────────
 green_admin="$(conta_total "$admin_session")"
-assert_eq '3. admin le as 27 tabelas' "$total" "$green_admin"
+assert_eq '3. admin le as ${total} tabelas' "$total" "$green_admin"
 green_super="$(conta_total "$super_session")"
-assert_eq '3. supervisor le as 27 tabelas' "$total" "$green_super"
+assert_eq '3. supervisor le as ${total} tabelas' "$total" "$green_super"
 
 # ── 4) service_role le; anon nao le (sem politica para anon) ─────────────────
 green_svc="$(conta_total "$svc_session")"
-assert_eq '4. service_role le as 27 tabelas' "$total" "$green_svc"
+assert_eq '4. service_role le as ${total} tabelas' "$total" "$green_svc"
 green_anon="$(conta_total "$anon_session")"
-assert_eq '4. anon segue sem ler (0 nas 27 tabelas)' '0' "$green_anon"
+assert_eq '4. anon segue sem ler (0 nas ${total} tabelas)' '0' "$green_anon"
 
 # ── 5) as 27 politicas passaram a usar o helper ──────────────────────────────
 com_gate="$(psql_val "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND cmd='SELECT' AND qual LIKE '%user_has_any_app_role%'")"
