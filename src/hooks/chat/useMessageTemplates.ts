@@ -36,7 +36,7 @@ export function useMessageTemplates() {
     } catch (err) {
       log.error('Error fetching templates:', err);
       if (templatesRef.current.length === 0) {
-        toast({ title: 'Nao foi possivel carregar os templates', description: 'A lista ficou vazia. Tente novamente.', variant: 'destructive' });
+        toast({ title: 'Não foi possível carregar os templates', description: 'A lista ficou vazia. Tente novamente.', variant: 'destructive' });
       }
     } finally {
       setIsLoading(false);

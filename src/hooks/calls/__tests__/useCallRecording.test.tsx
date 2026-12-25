@@ -184,7 +184,7 @@ describe('useCallRecording — a Edge entrega BYTES (TEL-RECORDING-001)', () => 
     renderHook(() => useCallRecording('call-erro', 'available'), { wrapper });
 
     await waitFor(() => expect(estadoDaQuery(queryClient, 'call-erro')?.status).toBe('error'));
-    expect(String(estadoDaQuery(queryClient, 'call-erro')?.error)).toContain('Falha ao buscar a gravacao');
+    expect(String(estadoDaQuery(queryClient, 'call-erro')?.error)).toContain('Falha ao buscar a gravação');
   });
 
   it('sem sessao valida nao chama a Edge e propaga o erro', async () => {

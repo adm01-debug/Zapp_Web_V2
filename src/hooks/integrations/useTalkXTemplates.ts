@@ -118,34 +118,34 @@ export type TemplateVariantInput = Pick<
  */
 function variantSaveErrorMessage(message: string): string {
   if (message.includes('talkx_variant_in_use')) {
-    return 'Uma variante que ja recebeu envios nao pode ser removida.';
+    return 'Uma variante que já recebeu envios não pode ser removida.';
   }
   if (message.includes('weights_must_sum_to_100')) {
     return 'Os pesos das variantes precisam somar 100%.';
   }
   if (message.includes('exactly_one_variant_must_have_content')) {
-    return 'Uma variante do conjunto precisa ter conteudo.';
+    return 'Uma variante do conjunto precisa ter conteúdo.';
   }
   if (message.includes('invalid_variant_count')) {
     return 'Um teste A/B precisa de 2 ou 3 variantes.';
   }
   if (message.includes('label_conflict') || message.includes('duplicate_label') || message.includes('invalid_label')) {
-    return 'As rotulas das variantes estao em conflito. Recarregue a lista e tente de novo.';
+    return 'Os rótulos das variantes estão em conflito. Recarregue a lista e tente de novo.';
   }
   if (message.includes('stale_template')) {
     return 'Este template foi alterado por outra pessoa. Recarregue antes de mexer nas variantes.';
   }
   if (message.includes('not_authorized')) {
-    return 'Voce nao tem permissao para alterar as variantes deste template.';
+    return 'Você não tem permissão para alterar as variantes deste template.';
   }
   if (message.includes('template_not_found')) {
-    return 'Template nao encontrado. Recarregue a lista.';
+    return 'Template não encontrado. Recarregue a lista.';
   }
   if (message.includes('variant_not_found')) {
-    return 'Uma das variantes nao existe mais. Recarregue a lista.';
+    return 'Uma das variantes não existe mais. Recarregue a lista.';
   }
   if (message.includes('not_authenticated')) {
-    return 'Sessao expirada. Entre novamente para salvar as variantes.';
+    return 'Sessão expirada. Entre novamente para salvar as variantes.';
   }
   return message;
 }
