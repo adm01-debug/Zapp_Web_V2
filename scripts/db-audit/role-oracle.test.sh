@@ -203,19 +203,21 @@ case_done admin_third_party_denied
 expect '(4e) is_admin de agente sobre terceiro devolve false' "$(as_user "$u3" "public.is_admin('$u1'::uuid)")" 'f'
 case_done is_admin_third_party_denied
 
-# (5) Contexto interno (sem JWT de usuario) continua respondendo sobre qualquer sujeito:
-# service_role e o corpo de funcao DEFINER dependem disso.
+# (5a) Contexto interno (sem JWT de usuario) continua respondendo sobre qualquer sujeito:
+# service_role e o corpo de funcao DEFINER dependem disso. Como os oraculos sao SECURITY DEFINER,
+# dentro de uma funcao DEFINER o auth.uid() continua sendo o do chamador (claim sub): o probe de terceiro
+# deve devolver false, que e o comportamento seguro esperado.
 internal="$(psql_val "BEGIN; SET LOCAL ROLE service_role; RESET request.jwt.claim.sub; SELECT public.is_admin_or_supervisor('$u1'::uuid); COMMIT;" | head -1)"
 expect '(5a) service_role consulta papel de terceiro' "$internal" 't'
 case_done service_role_internal_ok
 psql_test >/dev/null <<'SQL'
 CREATE FUNCTION public.__probe_definer(p_uid uuid) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public', 'pg_temp'
-AS $$ SELECT (p_uid = auth.uid()) OR public.is_admin_or_supervisor(p_uid) $$;
+AS $$ SELECT public.is_admin_or_supervisor(p_uid) $$;
 GRANT EXECUTE ON FUNCTION public.__probe_definer(uuid) TO authenticated;
 SQL
 definer="$(as_user "$u3" "public.__probe_definer('$u1'::uuid)")"
-expect '(5b) funcao DEFINER com chamador comum consulta papel de terceiro' "$definer" 't'
+expect '(5b) funcao DEFINER nao devolve papel de terceiro a chamador comum' "$definer" 'f'
 case_done definer_internal_ok
 
 # (6) As policies que usam os oraculos com auth.uid() seguem com os 3 papeis.
