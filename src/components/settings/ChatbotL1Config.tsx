@@ -9,6 +9,7 @@ import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { Slider } from '@/components/ui/slider';
 import { Badge } from '@/components/ui/badge';
+import { LoadErrorNotice } from '@/components/ui/load-error-notice';
 import { toast } from '@/hooks/ui/use-toast';
 import { Bot, Brain, Shield, Zap, BookOpen, ArrowRightLeft } from 'lucide-react';
 import { useAuth } from '@/hooks/auth/useAuth';
@@ -17,15 +18,16 @@ export function ChatbotL1Config() {
   const { profile } = useAuth();
   const queryClient = useQueryClient();
 
-  const { data: flow, isLoading } = useQuery({
+  const { data: flow, isLoading, isError: flowFailed, refetch: refetchFlow } = useQuery({
     queryKey: ['chatbot-l1-flow'],
     queryFn: async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('chatbot_flows')
         .select('*')
         .eq('trigger_type', 'ai_l1')
         .limit(1)
         .maybeSingle();
+      if (error) throw error;
       return data;
     },
   });
@@ -65,8 +67,12 @@ export function ChatbotL1Config() {
     }
   }, [flow]);
 
+  // Sem o fluxo lido, o formulário mostra os padrões: salvar criaria um segundo chatbot.
+  const flowUnavailable = isLoading || flowFailed;
+
   const saveMutation = useMutation({
     mutationFn: async () => {
+      if (flowUnavailable) throw new Error('A configuração atual ainda não foi carregada.');
       const variables = {
         confidence_threshold: confidenceThreshold,
         welcome_message: welcomeMessage,
@@ -115,6 +121,13 @@ export function ChatbotL1Config() {
           Atendimento automático inteligente que responde com base na Base de Conhecimento.
         </p>
       </div>
+
+      {flowFailed && (
+        <LoadErrorNotice
+          message="Não foi possível carregar o chatbot salvo. Os campos abaixo não mostram o que está valendo."
+          onRetry={() => void refetchFlow()}
+        />
+      )}
 
       {/* Status Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -225,7 +238,7 @@ export function ChatbotL1Config() {
           </div>
 
           <div className="flex gap-3">
-            <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending} className="flex-1">
+            <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || flowUnavailable} className="flex-1">
               {saveMutation.isPending ? 'Salvando...' : 'Salvar Configuração'}
             </Button>
             <Button

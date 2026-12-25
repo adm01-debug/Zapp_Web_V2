@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Star, Plus, Trash2, Loader2, Users, ArrowRight } from 'lucide-react';
+import { LoadErrorNotice } from '@/components/ui/load-error-notice';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -28,6 +29,7 @@ export function VisibilityGrantsManager() {
   const [grantableAgents, setGrantableAgents] = useState<Profile[]>([]);
   const [allAgents, setAllAgents] = useState<Profile[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [selectedGrantAgent, setSelectedGrantAgent] = useState('');
   const [selectedTargetAgent, setSelectedTargetAgent] = useState('');
@@ -36,7 +38,7 @@ export function VisibilityGrantsManager() {
     setLoading(true);
 
     // Fetch agents (users with agent role)
-    const { data: agentRoles } = await supabase
+    const { data: agentRoles, error: rolesError } = await supabase
       .from('user_roles')
       .select('user_id')
       .eq('role', 'agent');
@@ -44,7 +46,7 @@ export function VisibilityGrantsManager() {
     const agentUserIds = agentRoles?.map(r => r.user_id) || [];
 
     // Fetch all profiles
-    const { data: profiles } = await supabase
+    const { data: profiles, error: profilesError } = await supabase
       .from('profiles')
       .select('id, user_id, name, email')
       .order('name');
@@ -55,9 +57,11 @@ export function VisibilityGrantsManager() {
     }
 
     // Fetch existing grants
-    const { data: grantsData } = await supabase
+    const { data: grantsData, error: grantsError } = await supabase
       .from('agent_visibility_grants')
       .select('id, agent_id, can_see_agent_id');
+
+    setLoadFailed(Boolean(rolesError || profilesError || grantsError));
 
     if (grantsData && profiles) {
       const mapped = grantsData.map(g => ({
@@ -147,6 +151,10 @@ export function VisibilityGrantsManager() {
         <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
       </div>
     );
+  }
+
+  if (loadFailed) {
+    return <LoadErrorNotice message="Não foi possível carregar as permissões de visibilidade." onRetry={() => void fetchData()} />;
   }
 
   if (grantableAgents.length === 0) {
