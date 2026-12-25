@@ -15587,6 +15587,7 @@ export type Database = {
         Returns: number
       }
       apply_zapp_cron_secrets_l5: { Args: never; Returns: undefined }
+      archive_team_conversation: { Args: { p_conversation_id: string }; Returns: undefined }
       archive_talkx_segment: { Args: { p_segment_id: string }; Returns: Json }
       archive_talkx_template: {
         Args: { p_archived?: boolean; p_template_id: string }

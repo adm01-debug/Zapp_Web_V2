@@ -453,3 +453,9 @@ export function useArchiveConversation() {
     },
   });
 }
+
+/**
+ * Compat: o manifesto de contratos (`contratosModulo.test.ts`) exige este export.
+ * O fluxo de exclusão de conversa passou a arquivar em vez de apagar.
+ */
+export const useDeleteConversation = useArchiveConversation;
