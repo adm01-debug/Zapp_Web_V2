@@ -126,9 +126,6 @@ partir do código e falha quando:
 | `talkx-storage-purge` | C | `supabase/migrations/20261005111026_talkx_storage_purge_drain.sql:189` |
 | `tarefas-api` | D | `supabase/config.toml:147` |
 | `tarefas-inbox` | D | `supabase/config.toml:138` |
-| `talkx-storage-purge` | C | `supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql:259` |
-| `tarefas-api` | E | — sem chamador no repositório — |
-| `tarefas-inbox` | D | `supabase/config.toml:139` |
 | `voice-agent` | A | `src/hooks/voice/processTranscript.ts:12` |
 | `voice-changer` | A | `src/components/inbox/VoiceChangerPicker.tsx:246` |
 | `voice-copilot-action` | E | — sem chamador no repositório — |
