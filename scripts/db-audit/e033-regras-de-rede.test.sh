@@ -306,7 +306,9 @@ recusa_como 'supervisor nao insere em ip_whitelist' authenticated \
   '22222222-2222-2222-2222-222222222222' \
   "insert into public.ip_whitelist (ip_address) values ('192.0.2.55');"
 recusa_como 'supervisor nao atualiza geo_blocking_settings' authenticated \
+' "$(docker exec -i zz psql -c x 2>/dev/null)"
   '22222222-2222-2222-2222-222222222222' \
+echo "DBG=$(erro_como authenticated '22222222-2222-2222-2222-222222222222' "update public.geo_blocking_settings set mode=''blacklist'';" | tr '\n' '~')" >&2
   "update public.geo_blocking_settings set mode = case when mode = 'disabled' then 'blacklist' else 'disabled' end;"
 recusa_como 'supervisor nao apaga da whitelist' authenticated \
   '22222222-2222-2222-2222-222222222222' \
