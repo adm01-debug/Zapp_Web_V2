@@ -150,6 +150,7 @@ CREATE TABLE public.messages (
   message_type text NOT NULL DEFAULT 'text',
   media_url text,
   caption text,
+  reply_to_id uuid,
   is_read boolean DEFAULT false,
   is_deleted boolean DEFAULT false,
   is_edited boolean NOT NULL DEFAULT false,
@@ -366,7 +367,7 @@ expect_error 'B11 trocar is_deleted junto com content e recusado (content sem pr
   'permission denied for table messages' \
   "$(as_alice "UPDATE public.messages SET is_deleted = true, content = 'texto vivo' WHERE id = '$M_HIDDEN'")"
 expect_value 'B12 envio pela RPC enqueue_outbound_message funciona e nasce sending' 'sending|agent' \
-  "$(as_alice "SELECT (public.enqueue_outbound_message('c0000000-0000-0000-0000-000000000001'::uuid, 'dddddddd-0000-0000-0000-000000000001'::uuid, 'enviado pela rpc')).status || '|' || (SELECT sender FROM public.messages WHERE client_message_id = 'dddddddd-0000-0000-0000-000000000001')")"
+  "$(as_alice "SELECT status || '|' || sender FROM public.enqueue_outbound_message('c0000000-0000-0000-0000-000000000001'::uuid, 'dddddddd-0000-0000-0000-000000000001'::uuid, 'enviado pela rpc')")"
 expect_value 'B13 o envio pela RPC grava agent_id do proprio atendente' 'a0000000-0000-0000-0000-000000000001' \
   "SELECT agent_id FROM public.messages WHERE client_message_id = 'dddddddd-0000-0000-0000-000000000001'"
 expect_error 'B14 a RPC recusa contato invisivel (42501) e nao cria linha' \
@@ -381,7 +382,7 @@ expect_value 'B17 admin apaga a mensagem de teste do monitor' '0' \
   "$(as_admin "DELETE FROM public.messages WHERE id = '$M_TEST'; SELECT count(*) FROM public.messages WHERE id = '$M_TEST'")"
 expect_value 'B18 admin NAO apaga mensagem real pela policy de teste' '10000000-0000-0000-0000-000000000002' \
   "$(as_admin "DELETE FROM public.messages WHERE id = '$M_SENT'; SELECT id FROM public.messages WHERE id = '$M_SENT'")"
-expect_value 'B19 nada apagado em massa (a tabela tem 4 linhas apos B17)' '4' \
+expect_value 'B19 nada apagado em massa (as 5 mensagens do seed, uma delas enviada pela RPC, menos a de teste)' '5' \
   "SELECT count(*) FROM public.messages"
 
 expect_value 'B20 service_role continua escrevendo status/external_id (Edge)' 'delivered|wamid-edge' \
