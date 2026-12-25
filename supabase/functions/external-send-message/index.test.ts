@@ -10,6 +10,8 @@ import {
   claimAttempt,
   destinationFor,
   identifySystem,
+  loadProjectKeys,
+  recusaPorCadastro,
   instanceByConnectionFor,
   isDeliverableNumber,
   mirrorRowFrom,
@@ -18,6 +20,7 @@ import {
   parseProject,
   projetoDaChave,
   recipientFromMirror,
+  refusedClaimResult,
   sha256Hex,
   resolveInstance,
   sendThroughTransport,
@@ -407,4 +410,60 @@ Deno.test("supply entra no mesmo canal (projeto finalizado de outro agente)", ()
   const catalogo = new Set(["promo_supply", "promo_gifts"]);
   assertEquals(parseProject("promo_supply", catalogo), "promo_supply");
   assertEquals(parseProject("promo_gifts", catalogo), "promo_gifts");
+});
+
+/** Cliente minimo: so o `select().eq()` das duas tabelas de cadastro. */
+function cadastroFalso(tabelas: Record<string, Array<Record<string, unknown>>>) {
+  return {
+    from(tabela: string) {
+      const consulta = {
+        select: () => consulta,
+        eq: (coluna: string, valor: unknown) =>
+          Promise.resolve({ data: tabelas[tabela].filter((l) => l[coluna] === valor), error: null }),
+      };
+      return consulta;
+    },
+  } as unknown as Parameters<typeof loadProjectKeys>[0];
+}
+
+Deno.test("so entram as chaves ligadas no cadastro", async () => {
+  const cliente = cadastroFalso({
+    external_project_keys: [
+      { project: "promo_gifts", api_key_hash: "a".repeat(64), active: true },
+      { project: "promo_supply", api_key_hash: "b".repeat(64), active: false },
+    ],
+  });
+  assertEquals(await loadProjectKeys(cliente, Date.now(), 0), [
+    { project: "promo_gifts", api_key_hash: "a".repeat(64) },
+  ]);
+});
+
+Deno.test("sistema desligado no cadastro nao opera com a chave dele", async () => {
+  const cliente = cadastroFalso({
+    external_projects: [
+      { slug: "promo_gifts", ativo: true },
+      { slug: "promo_supply", ativo: false },
+    ],
+  });
+  const req = reqWith({});
+  assertEquals(await recusaPorCadastro({ project: "promo_gifts", legacy: false }, cliente, req), null);
+  assertEquals(await recusaPorCadastro({ project: null, legacy: true }, cliente, req), null);
+  const recusa = await recusaPorCadastro({ project: "promo_supply", legacy: false }, cliente, req);
+  assertEquals(recusa?.status, 403);
+});
+
+Deno.test("repeticao recusada diz se a primeira ja saiu ou ainda esta saindo", () => {
+  const base = { ref: "a@promobrindes.com.br", status: "failed" };
+  assertEquals(refusedClaimResult(base.ref, "sent_before"), {
+    ...base,
+    error_code: "duplicate",
+    duplicate_state: "sent",
+  });
+  assertEquals(refusedClaimResult(base.ref, "in_flight"), {
+    ...base,
+    error_code: "duplicate",
+    duplicate_state: "sending",
+  });
+  // Erro de banco nao e repeticao: sem duplicate_state.
+  assertEquals(refusedClaimResult(base.ref, "error"), { ...base, error_code: "claim_failed" });
 });
