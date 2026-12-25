@@ -35,6 +35,7 @@ import { useChatPanelHandlers } from './chat/useChatPanelHandlers';
 import type { TransferTargetType } from './TransferDialog';
 import { fillQuickReplyVariables } from './template-utils';
 import { transferConversation, transferErrorMessage } from '@/lib/inbox/transferConversation';
+import { useAuth } from '@/hooks/auth/useAuth';
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
 import { markAiDraftOrigin, clearAiDraftOrigin, discardAiDraftOriginUnlessText, type AiDraftSource } from '@/lib/aiDraftOrigin';
 import { useGhostText } from '@/hooks/copilot/useGhostText';
@@ -223,6 +224,10 @@ function dialogReducer(state: DialogState, action: DialogAction): DialogState {
 type ActiveTool = 'chatSearch' | 'objections' | 'university' | 'aiAssistant' | 'summary' | null;
 
 export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, showDetails = false, onToggleDetails, onBack, hideHeader = false, pendingDraft, onDraftConsumed, isFavorite, onToggleFavorite, onArchiveConversation, onReopenConversation, pinnedConversations, onSelectPinned, hasOlderMessages, loadingOlderMessages, onLoadOlderMessages }: ChatPanelProps) {
+  // E028: o aviso de falha de envio só mostra as falhas do próprio atendente.
+  const { profile } = useAuth();
+  const myProfileId = profile?.id ?? null;
+
   const [dialogs, dispatch] = useReducer(dialogReducer, initialDialogState);
   const openDialog = useCallback((key: DialogKey) => dispatch({ type: 'OPEN', key }), []);
   const closeDialog = useCallback((key: DialogKey) => dispatch({ type: 'CLOSE', key }), []);
