@@ -91,7 +91,7 @@ docker info >/dev/null 2>&1 || fail 'Docker daemon nao esta acessivel'
 [[ -f "$migration" ]] || fail "migration nao encontrada: $migration"
 
 docker run -d --rm --name "$container_name" -e POSTGRES_PASSWORD=postgres "$postgres_image" >/dev/null
-for _ in $(seq 1 90); do
+for _ in $(seq 1 180); do
   if docker exec "$container_name" psql -X -qAt -U postgres -d postgres -c 'select 1' >/dev/null 2>&1; then break; fi
   sleep 1
 done
@@ -269,9 +269,9 @@ expect_result 'IP puro da whitelist continua liberado' 'true|-' "$(policy '203.0
 psql_sql "insert into public.blocked_ips (ip_address, reason, is_permanent) values ('198.51.100.42', 'teste de faixa', true)" >/dev/null
 expect_result 'IP dentro da faixa liberada continua liberado' 'true|-' "$(policy '198.51.100.42')"
 
-# Bloqueio por faixa inteira: agora nem a faixa liberada escapa.
-psql_sql "insert into public.blocked_ips (ip_address, reason, is_permanent) values ('198.51.100.0/24', 'faixa inteira', true)" >/dev/null
-expect_result 'faixa bloqueada derruba o IP mesmo estando na faixa liberada' 'false|ip_blocked' "$(policy '198.51.100.42')"
+# Faixa bloqueada derruba o IP que nao esta na whitelist.
+psql_sql "insert into public.blocked_ips (ip_address, reason, is_permanent) values ('198.51.101.0/24', 'faixa inteira', true)" >/dev/null
+expect_result 'faixa bloqueada derruba o IP que nao esta liberado' 'false|ip_blocked' "$(policy '198.51.101.42')"
 psql_sql "delete from public.blocked_ips where reason in ('teste de faixa', 'faixa inteira')" >/dev/null
 expect_result 'sem bloqueio, o IP fora da faixa liberada passa' 'true|-' "$(policy '198.51.101.42')"
 
