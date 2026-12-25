@@ -167,7 +167,7 @@ export function useTeamChatNotifications(activeConversationId: string | null) {
         const msg = payload.new as {
           id: string;
           conversation_id: string;
-          sender_id: string;
+          sender_id: string | null;
           content: string;
           media_type: string | null;
           created_at: string;
@@ -223,7 +223,8 @@ export function useTeamChatNotifications(activeConversationId: string | null) {
           // Nome do remetente por RPC segura: para o agente a leitura direta de
           // `profiles` é barrada pela RLS (o título virava 'Colega').
           // `get_team_profiles()` é SECURITY DEFINER e já mascara email/telefone.
-          let senderName = 'Colega';
+          // Sem remetente = aviso de sistema (porta `aviso-sistema`).
+          let senderName = msg.sender_id ? 'Colega' : 'Aviso do sistema';
           try {
             const { data, error: erroPerfis } = await supabase.rpc('get_team_profiles');
             if (erroPerfis) {

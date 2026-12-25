@@ -13,6 +13,7 @@ import { MarkdownPreview } from '@/components/inbox/chat/MarkdownPreview';
 import { TeamMessage, TeamConversationType } from '@/hooks/team-chat/teamChatTypes';
 import { formatTime, formatDateSep, MediaContent, MediaTypeIcon } from './teamChatParts';
 import { TeamReactionBar, TeamQuickReactionBarWrapper } from './TeamMessageReactionsWrapper';
+import { isSystemNotice, TeamSystemNoticeItem } from './TeamSystemNoticeItem';
 import type { ReactionGroup } from '@/components/ui/message-reactions';
 import { MessageStatus } from '@/components/inbox/MessageStatus';
 import { normalizeTeamMessageStatus } from '@/hooks/team-chat/teamMessageStatus';
@@ -77,6 +78,8 @@ export const TeamMessageItem = memo(function TeamMessageItem({
     : displayStatus
       ? TICK_LABEL[displayStatus]
       : null;
+
+  if (isSystemNotice(msg)) return <TeamSystemNoticeItem msg={msg} showDate={showDate} />;
 
   return (
     <>
