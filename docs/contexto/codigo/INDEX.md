@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d45bc2532511f60141fca5bd8d6b4a1039d52375` (2026-12-25T08:19:49Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c95f488d4149008e2bf1ac298cda3c8f3e5879cd` (2026-12-25T10:28:43Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -441,8 +441,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 106392 nós · 181939 arestas · 9152 comunidades · grafo do commit `d45bc253`
-- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5696), react (1109), lucide-react (1039), utils.ts (967), TalkXSuppression.tsx (945), input.tsx (813), vitest (810), ref_node_fs (683), cn (672), useUserRole (617), errorResponse (551), ref_https (527)
+- 106394 nós · 181942 arestas · 9108 comunidades · grafo do commit `c95f488d`
+- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5696), vitest (1548), lucide-react (1292), utils.ts (873), ref_node_fs (688), errorResponse (684), cn (682), @tanstack/react-query (585), chat.ts (558), ref_https (554), useTalkXSegments.ts (527), ExternalProductManagement.tsx (498)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `c95f488d` feat(ia): busca da base de conhecimento compartilhada e ciente de SKU (IA-084) (#3887)
 - 2026-12-25 `d45bc253` docs(auditoria): refaz a auditoria técnica de 20 dimensões em 25/12 (#4572)
 - 2026-12-25 `ac527161` docs(plans): plano de execução em 200 etapas do inventário de pendências de 28/11 (#4573)
 - 2026-12-25 `9d44599d` feat(copilot): liga tom, viés e supervisor de insights do RADAR (CV-102/117/121) (#3965)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `5ba8bd81` fix(edges): tarefas-api autentica pela assinatura (verify_jwt=false) e ESTADO realinhado (#4559)
 - 2026-12-24 `df312821` feat(ia060): telemetria de utilidade da IA e aba Utilidade da IA no admin (#4556)
 - 2026-12-24 `252515eb` fix(db): liga security_invoker nas views evento_fila_saude e pode_fechar_sinais_pendentes (#4343)
-- 2026-12-24 `f3d7d6b5` Declara no schema que o deny-all de 10 tabelas e intencional (#4342)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

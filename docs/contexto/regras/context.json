@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d45bc2532511f60141fca5bd8d6b4a1039d52375",
+  "sha": "c95f488d4149008e2bf1ac298cda3c8f3e5879cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-25 09:14 UTC",
+  "generated_at": "2026-12-25 11:11 UTC",
   "files_total": 15503,
   "code_files": 8915,
   "code_lines": 1362637
@@ -491110,10 +491110,19 @@
   }
  },
  "git": {
-  "sha": "d45bc2532511f60141fca5bd8d6b4a1039d52375",
+  "sha": "c95f488d4149008e2bf1ac298cda3c8f3e5879cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c95f488d",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(ia): busca da base de conhecimento compartilhada e ciente de SKU (IA-084) (#3887)",
+    "files": [
+     "docs/pendencias/melhorar-busca-textual-ia084.md"
+    ]
+   },
    {
     "sha": "d45bc253",
     "date": "2026-12-25",
@@ -491460,18 +491469,6 @@
      "docs/auditoria-design/PLANO-150.md",
      "src/components/inbox/chat/QuickActionChips.tsx"
     ]
-   },
-   {
-    "sha": "bc48155a",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(design): auditoria de refinamento e plano de 150 etapas (#4478)",
-    "files": [
-     "docs/auditoria-design/AUDITORIA.md",
-     "docs/auditoria-design/BRIEFING.md",
-     "docs/auditoria-design/PADRAO-ALVO.md",
-     "docs/auditoria-design/PLANO-150.md"
-    ]
    }
   ],
   "hot_files": [
@@ -491480,12 +491477,12 @@
     4
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
+    "ESTADO.md",
     3
    ],
    [
-    "ESTADO.md",
-    3
+    "docs/auditoria-design/PLANO-150.md",
+    2
    ],
    [
     "supabase/functions/external-send-message/index.test.ts",
@@ -491498,6 +491495,10 @@
    [
     "supabase/schema-catalog.json",
     2
+   ],
+   [
+    "docs/pendencias/melhorar-busca-textual-ia084.md",
+    1
    ],
    [
     "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md",
@@ -491549,10 +491550,6 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/E001-E005_preparacao.md",
     1
    ]
   ]
