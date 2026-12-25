@@ -158,8 +158,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON public.training_sessions TO authenticate
 
 -- Service-role: o que a migration nao toca segue funcionando.
 GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
--- Leitura que a policy antiga ja pressupunha para authenticated.
-GRANT SELECT ON public.profiles TO authenticated;
+-- Leitura que as policies pressupoem para authenticated.
+GRANT SELECT ON public.profiles, public.conversations, public.contacts TO authenticated;
 
 -- Dados: dois atendentes (ana e bia) e dois contatos, um de cada.
 INSERT INTO public.profiles (id, user_id) VALUES
@@ -175,19 +175,18 @@ SQL
 
 # claims + SET ROLE para a Ana (atendente) e para o service_role.
 cat > "$tmp_dir/as_ana.sql" <<'SQL'
-SELECT set_config('request.jwt.claims', '{"role":"authenticated","sub":"aaaaaaaa-0000-0000-0000-000000000001"}', true);
-SET ROLE authenticated;
+SELECT set_config('request.jwt.claims', '{"role":"authenticated","sub":"aaaaaaaa-0000-0000-0000-000000000001"}', false);
 SQL
 cat > "$tmp_dir/as_bia.sql" <<'SQL'
-SELECT set_config('request.jwt.claims', '{"role":"authenticated","sub":"aaaaaaaa-0000-0000-0000-000000000002"}', true);
-SET ROLE authenticated;
+SELECT set_config('request.jwt.claims', '{"role":"authenticated","sub":"aaaaaaaa-0000-0000-0000-000000000002"}', false);
 SQL
 
 run_as() { # usuario_sql ; sql
   local claims_file="$1" sql="$2" tmp
   tmp="$tmp_dir/exec.sql"
   { cat "$claims_file"; printf '%s\n' "$sql"; } > "$tmp"
-  docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres < "$tmp"
+  docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres \
+    -c 'SET ROLE authenticated' -f - < "$tmp"
 }
 expect_error_as() { # label needle as_file sql
   local label="$1" needle="$2" claims_file="$3" sql="$4" output status tmp
@@ -195,7 +194,7 @@ expect_error_as() { # label needle as_file sql
   { cat "$claims_file"; printf '%s\n' "$sql"; } > "$tmp"
   set +e
   output="$(docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres \
-    -c '\set VERBOSITY verbose' < "$tmp" 2>&1)"; status=$?
+    -c '\set VERBOSITY verbose' -c 'SET ROLE authenticated' -f - < "$tmp" 2>&1)"; status=$?
   set -e
   (( status == 0 )) && { printf '%s\n' "$output" >&2; fail "$label: deveria falhar, mas passou"; }
   [[ "$output" == *"$needle"* ]] || { printf '%s\n' "$output" >&2; fail "$label: esperava '$needle'; obtido: $output"; }
@@ -203,7 +202,7 @@ expect_error_as() { # label needle as_file sql
 }
 expect_value_as() {
   local label="$1" expected="$2" claims_file="$3" sql="$4" actual
-  actual="$(run_as "$claims_file" "$sql" | tail -n1)"
+  actual="$(run_as "$claims_file" "$sql" 2>/dev/null | grep -v '^{' | tail -n1)"
   [[ "$actual" == "$expected" ]] || fail "$label: esperado '$expected', obtido '$actual'"
   printf '[PASS] %s\n' "$label"
 }
