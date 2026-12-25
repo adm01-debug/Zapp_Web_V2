@@ -198,11 +198,12 @@ if printf '%s' "$out" | grep -q "ERROR"; then ok "DELETE direto em user_roles ne
 as_user "$admin1" "SELECT * FROM public.admin_add_role('$admin2', 'supervisor');" || fail "admin1 deveria rebaixar admin2"
 assert_eq "admin2 foi rebaixado" "supervisor" \
   "$(psql_query "SELECT role FROM public.user_roles WHERE user_id = '$admin2';")"
-out="$(as_user_out "$admin2" "SELECT * FROM public.admin_add_role('$admin1', 'supervisor');" || true)"
-assert_fail_code "sobrar sem admin: recusado" "admin_required\|cannot_demote" "$out"
 confirmar_identidade "$admin2"
 out="$(as_user_out "$admin2" "SELECT * FROM public.admin_add_role('$admin1', 'supervisor');" || true)"
-assert_fail_code "admin2 ja nao e admin: recusado" "admin_required" "$out"
+assert_fail_code "ja nao e admin: recusado" "admin_required" "$out"
+confirmar_identidade "$admin1"
+out="$(as_user_out "$admin1" "SELECT * FROM public.admin_remove_role('$admin1');" || true)"
+assert_fail_code "o ultimo admin nao se remove" "cannot_demote_self" "$out"
 
 # admin2 volta a ser admin; agora o piso protege o ULTIMO admin.
 as_user "$admin1" "SELECT * FROM public.admin_add_role('$admin2', 'admin');" || fail "admin1 deveria repor admin2"
@@ -220,6 +221,9 @@ assert_eq "o ultimo admin continua" "admin" \
   "$(psql_query "SELECT role FROM public.user_roles WHERE user_id = '$admin1';")"
 
 # --- 9. desativar usuario sem prova e recusado -------------------------------------------
+psql_script >/dev/null <<SQL
+DELETE FROM public.reauth_confirmations WHERE user_id = '$admin1';
+SQL
 out="$(as_user_out "$admin1" "SELECT public.admin_set_user_active('$agent1', false);" || true)"
 assert_fail_code "desativar sem prova e recusado" "recent_authentication_required" "$out"
 assert_eq "o usuario continua ativo" "t" \
