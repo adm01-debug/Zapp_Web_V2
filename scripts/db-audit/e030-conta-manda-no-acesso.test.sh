@@ -83,7 +83,9 @@ docker exec "$container_name" psql -X -U postgres -d postgres -Atqc 'SELECT 1' >
   || fail "Postgres descartavel nao subiu"
 
 psql_script >/dev/null <<'SQL'
+CREATE ROLE anon NOLOGIN;
 CREATE ROLE authenticated NOLOGIN;
+CREATE ROLE service_role NOLOGIN BYPASSRLS;
 CREATE SCHEMA auth;
 CREATE TABLE auth.users (id uuid PRIMARY KEY, email text);
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
@@ -103,6 +105,17 @@ CREATE TABLE public.profiles (id uuid PRIMARY KEY, email text);
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "profiles self" ON public.profiles FOR SELECT TO authenticated
   USING (id = auth.uid());
+
+CREATE FUNCTION public.is_admin(_user_id uuid) RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = 'admin')
+$$;
+CREATE FUNCTION public.is_admin_or_supervisor(_user_id uuid) RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role IN ('admin', 'supervisor')
+  )
+$$;
 
 CREATE TABLE public.app_settings (key text PRIMARY KEY, value jsonb);
 ALTER TABLE public.app_settings ENABLE ROW LEVEL SECURITY;
@@ -138,18 +151,7 @@ CREATE TABLE public.login_attempts (
 );
 ALTER TABLE public.login_attempts ENABLE ROW LEVEL SECURITY;
 
-CREATE FUNCTION public.is_admin(_user_id uuid) RETURNS boolean
-LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
-  SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = 'admin')
-$$;
-CREATE FUNCTION public.is_admin_or_supervisor(_user_id uuid) RETURNS boolean
-LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
-  SELECT EXISTS (
-    SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role IN ('admin', 'supervisor')
-  )
-$$;
-
-GRANT USAGE ON SCHEMA public TO authenticated;
+GRANT USAGE ON SCHEMA public TO authenticated, service_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.user_roles, public.profiles, public.app_settings,
   public.audit_logs, public.login_attempts TO authenticated;
 GRANT EXECUTE ON FUNCTION public.is_admin(uuid) TO authenticated;
