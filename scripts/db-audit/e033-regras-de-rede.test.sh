@@ -84,11 +84,11 @@ docker info >/dev/null 2>&1 || fail 'Docker daemon nao esta acessivel'
 [[ -f "$migration" ]] || fail "migration nao encontrada: $migration"
 
 docker run -d --rm --name "$container_name" -e POSTGRES_PASSWORD=postgres "$postgres_image" >/dev/null
-for _ in $(seq 1 60); do
-  if docker exec "$container_name" pg_isready -U postgres -q 2>/dev/null; then break; fi
+for _ in $(seq 1 90); do
+  if docker exec "$container_name" psql -X -qAt -U postgres -d postgres -c 'select 1' >/dev/null 2>&1; then break; fi
   sleep 1
 done
-docker exec "$container_name" pg_isready -U postgres -q || fail 'PostgreSQL nao subiu'
+docker exec "$container_name" pg_isready -U postgres -q || { docker logs "$container_name" 2>&1 | tail -n 20; fail 'PostgreSQL nao subiu'; }
 
 # --- Esqueleto: papeis e tabelas que a migration e a RPC enxergam ----------
 cat > "$tmp_dir/00-skeleton.sql" <<'SQL'
