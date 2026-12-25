@@ -360,10 +360,13 @@ begin
     WHERE email = LOWER(BTRIM(p_email));
   END IF;
 
-  -- Escalona ao estourar o teto: primeiro estouro ou bloqueio vencido. Bloqueio
-  -- vigente nao se repete aqui e, por construcao, nunca encurta.
+  -- Escalona ao estourar o teto. Cada falha nova dentro da serie empurra o
+  -- bloqueio para max(atual, now + 2^(n-5) min), entao a trava nunca encurta e
+  -- nunca fica curta depois de uma tentativa a mais.
   IF v_new_count >= v_max_attempts
-     AND (v_locked_until IS NULL OR v_locked_until <= now()) THEN
+     AND (v_locked_until IS NULL
+          OR v_locked_until <= now()
+          OR v_locked_until < now() + (POWER(2, LEAST(v_new_count - v_max_attempts, 10))::INTEGER * INTERVAL '1 minute')) THEN
     v_locked_until := now() + (
       LEAST(
         POWER(2, LEAST(v_new_count - v_max_attempts, 10))::INTEGER,

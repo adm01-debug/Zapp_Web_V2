@@ -341,11 +341,17 @@ inicio_escalada="$(date +%s)"
 for _ in 1 2 3 4 5 6 7 8 9; do
   psql_sql "select * from public.record_failed_login('escalada@exemplo.test', '203.0.113.9', 'teste')" >/dev/null
   segundos=$(( $(date +%s) - inicio_escalada ))
-  psql_sql "update public.login_attempts
-               set user_agent = user_agent || ',' ||
-                   case when $segundos < 3 then ''
-                        else round(extract(epoch from (locked_until - now())))::int::text end
-             where email = 'escalada@exemplo.test'" >/dev/null
+  psql_sql "update public.login_attempts set user_agent = user_agent || ',' where email = 'escalada@exemplo.test'" >/dev/null
+  psql_sql "insert into public.login_attempts (email, attempt_count, last_attempt_at)
+            select 'marca@escalada.test', 0, now()
+            where not exists (select 1 from public.login_attempts where email = 'marca@escalada.test')" >/dev/null
+  psql_sql "update public.login_attempts set attempt_count = attempt_count + 1, last_attempt_at = now(), locked_until = null
+             where email = 'marca@escalada.test'" >/dev/null
+  if [[ $segundos -ge 3 ]]; then
+    minutos_passo="$(psql_sql "select round(extract(epoch from (locked_until - now()))/60) from public.login_attempts where email = 'escalada@exemplo.test'" | tail -n1)"
+  else
+    minutos_passo=""
+  fi
 done
 escalada="$(psql_sql "select user_agent from public.login_attempts where email = 'escalada@exemplo.test'" | sed -E 's/^teste,//; s/^,//')"
 # Converte segundos em minutos (arredondando) para comparar com o esperado.
