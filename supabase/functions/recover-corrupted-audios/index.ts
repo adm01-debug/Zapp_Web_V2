@@ -60,11 +60,12 @@ interface RecoverDeps {
 /**
  * Recupera áudios corrompidos (P1 R2-API-022 — autorização).
  *
- * Contrato de autorização (decisão t_d8505da9): o preflight CORS continua livre
- * (`handleCors` acima), mas toda execução exige JWT de admin/supervisor ANTES de
- * parsear `batch_size`/`offset`/`dry_run`, antes do scan e antes de qualquer
- * download/upload/update. Sem identidade → 401; usuário comum (agente) → 403.
- * Não há caminho automático/cron para esta rotina, então o guard é admin-only.
+ * Contrato de autoriza??o: o preflight CORS continua livre (`handleCors` acima),
+ * mas toda execu??o exige JWT de ADMIN ANTES de parsear `batch_size`/`offset`/
+ * `dry_run`, antes do scan e antes de qualquer download/upload/update. Sem
+ * identidade ? 401; agente ? 403; supervisor ? 403, porque a rotina grava
+ * `media_url` em mensagens de clientes (antes o supervisor passava).
+ * N?o h? caminho autom?tico/cron: sem `CRON_SECRET` configurado, o cron n?o roda.
  */
 export async function handleRecoverCorruptedAudios(
   req: Request,
@@ -85,7 +86,7 @@ export async function handleRecoverCorruptedAudios(
 
   try {
     // ── Autorização (antes de qualquer payload/scan/efeito) ──
-    // Execução manual exige JWT válido de admin/supervisor — não agente comum.
+    // Execucao manual exige JWT valido de ADMIN - nem agente, nem supervisor.
     const authHeader = req.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) {
       return errorResponse("Missing Authorization bearer token", 401, req);
@@ -98,7 +99,7 @@ export async function handleRecoverCorruptedAudios(
     }
 
     const { data: isAdmin, error: roleError } = await supabase.rpc(
-      "is_admin_or_supervisor",
+      "is_admin",
       { _user_id: user.id },
     );
     if (roleError || isAdmin !== true) {
