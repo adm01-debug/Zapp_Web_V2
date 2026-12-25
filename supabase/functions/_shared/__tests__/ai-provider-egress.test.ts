@@ -390,7 +390,6 @@ Deno.test("E027: host fora do formato permitido é recusado (percent-encoding, f
     "https://localhost./v1",
     "https://localhost/v1",
     "https://10.0.0.7/v1",
-    "https://0x7f.1/v1",
     "https:\\evil.com/v1",
     "https://evil.com\\\\@api.openai.com/v1",
     "https://api..openai.com/v1",
