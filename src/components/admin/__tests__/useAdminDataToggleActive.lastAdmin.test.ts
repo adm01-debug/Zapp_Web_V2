@@ -10,10 +10,11 @@ import { renderHook, act, waitFor } from '@testing-library/react';
  * server-side), o piso é client-side: `handleToggleActive` recusa desativar
  * um admin quando ele é o único admin ATIVO na lista já carregada.
  */
-const { mockUpdate, mockEq, mockFrom } = vi.hoisted(() => ({
+const { mockUpdate, mockEq, mockFrom, mockRpc } = vi.hoisted(() => ({
   mockUpdate: vi.fn(),
   mockEq: vi.fn(),
   mockFrom: vi.fn(),
+  mockRpc: vi.fn(),
 }));
 
 interface ProfileRow {
@@ -133,7 +134,7 @@ describe('useAdminData.handleToggleActive — piso do último admin ativo', () =
       await result.current.handleToggleActive(admin);
     });
 
-    expect(mockUpdate).toHaveBeenCalledWith({ is_active: false });
+    expect(mockRpc).toHaveBeenCalledWith('admin_set_user_active', { _user_id: 'u1', _active: false });
     await waitFor(() => expect(toast.success).toHaveBeenCalledTimes(1));
   });
 
@@ -155,7 +156,7 @@ describe('useAdminData.handleToggleActive — piso do último admin ativo', () =
       await result.current.handleToggleActive(agente);
     });
 
-    expect(mockUpdate).toHaveBeenCalledWith({ is_active: false });
+    expect(mockRpc).toHaveBeenCalledWith('admin_set_user_active', { _user_id: 'u2', _active: false });
     expect(toast.error).not.toHaveBeenCalled();
   });
 });
