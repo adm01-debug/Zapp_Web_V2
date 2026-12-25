@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { AnimatePresence } from 'framer-motion';
-import { Search, SlidersHorizontal, ChevronLeft, ChevronRight, Sparkles, Loader2, Filter, ArrowUpDown } from 'lucide-react';
+import { Search, SlidersHorizontal, ChevronLeft, ChevronRight, Sparkles, Loader2, Filter, ArrowUpDown, AlertCircle } from 'lucide-react';
 import type { SearchContactResult } from '@/types/contactSearch';
 import { CRMContactCard } from './CRMContactCard';
 import { CRMFiltersPanel } from './CRMFiltersPanel';
@@ -24,7 +24,7 @@ function AdvancedCRMSearchInner({ onSelectContact, className }: AdvancedCRMSearc
 
   const {
     results, total, totalPages, currentPage, filters,
-    isLoading, isFetching, hasActiveFilters, activeFilterCount,
+    isLoading, isFetching, isError, refetch, hasActiveFilters, activeFilterCount,
     params, setSearch, setFilter, setSortBy, setPage, clearFilters, isConfigured,
   } = useAdvancedContactSearch(authorized === true);
 
@@ -108,6 +108,15 @@ function AdvancedCRMSearchInner({ onSelectContact, className }: AdvancedCRMSearc
               <Sparkles className="w-8 h-8 mx-auto mb-3 text-primary/40" />
               <p className="text-sm font-medium">Busca avançada no CRM</p>
               <p className="text-xs mt-1">Pesquise por nome, empresa, CNPJ ou use os filtros</p>
+            </div>
+          ) : isError ? (
+            <div className="text-center py-12 text-muted-foreground">
+              <AlertCircle className="w-8 h-8 mx-auto mb-3 text-destructive/60" />
+              <p className="text-sm font-medium text-destructive">Não foi possível buscar no CRM</p>
+              <p className="text-xs mt-1">A consulta falhou. Tente novamente em instantes.</p>
+              <Button variant="outline" size="sm" className="mt-3 h-7 text-xs" onClick={() => void refetch()}>
+                Tentar de novo
+              </Button>
             </div>
           ) : results.length === 0 ? (
             <div className="text-center py-12 text-muted-foreground">

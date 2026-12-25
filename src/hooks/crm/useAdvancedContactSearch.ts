@@ -56,7 +56,7 @@ export function useAdvancedContactSearch(authorized = false) {
         return data;
       } catch (error) {
         log.error('Advanced search error:', error);
-        return null;
+        throw error instanceof Error ? error : new Error('Falha na busca avançada do CRM');
       }
     },
     enabled: authorized && crmEnabled && hasActiveFilters,
@@ -106,6 +106,8 @@ export function useAdvancedContactSearch(authorized = false) {
     filters: cachedFilters,
     isLoading: query.isLoading,
     isFetching: query.isFetching,
+    isError: query.isError,
+    refetch: query.refetch,
     hasActiveFilters,
     activeFilterCount,
     params,
