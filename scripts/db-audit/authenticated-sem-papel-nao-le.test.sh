@@ -32,6 +32,7 @@ find_migration() {
 }
 
 migration_gate="$(find_migration 'authenticated_sem_papel_nao_le_gate')"
+migration_complemento="$(find_migration 'authenticated_sem_papel_nao_le_complemento')"
 [[ -n "$migration_gate" && -f "$migration_gate" ]] || { printf '[FALHA] migration do gate nao encontrada (marcador authenticated_sem_papel_nao_le_gate)\n' >&2; exit 1; }
 
 fail() { printf '[FALHA] %s\n' "$1" >&2; exit 1; }
@@ -106,6 +107,18 @@ PARES=(
 )
 total="${#PARES[@]}"
 
+# 7 tabelas public.copilot_* que nasceram depois do levantamento (migration complemento x359).
+PARES_COPILOT=(
+  'copilot_outcomes|copilot_outcomes_select'
+  'copilot_objection_catalog|copilot_objection_catalog_select'
+  'copilot_usage|copilot_usage_select'
+  'copilot_seller_settings|copilot_seller_settings_select'
+  'copilot_help_requests|copilot_help_requests_select'
+  'copilot_learning_moments|copilot_learning_moments_select'
+  'copilot_conversation_scores|copilot_conversation_scores_select'
+)
+total_copilot="${#PARES_COPILOT[@]}"
+
 # ── identificadores ───────────────────────────────────────────────────────────
 user_roleless='a0000000-0000-0000-0000-00000000000a'
 user_agent='a0000000-0000-0000-0000-00000000000b'
@@ -136,6 +149,11 @@ SQL
 
 # 27 tabelas: 1 linha cada, RLS ligada, SELECT USING(true) para authenticated (estado atual).
 for par in "${PARES[@]}"; do
+  t="${par%%|*}"; p="${par##*|}"
+  psql_val "CREATE TABLE public.$t (id uuid PRIMARY KEY); ALTER TABLE public.$t ENABLE ROW LEVEL SECURITY; CREATE POLICY \"$p\" ON public.$t FOR SELECT TO authenticated USING (true); GRANT SELECT ON public.$t TO anon, authenticated, service_role; INSERT INTO public.$t (id) VALUES ('$linha_id');" >/dev/null
+done
+
+for par in "${PARES_COPILOT[@]}"; do
   t="${par%%|*}"; p="${par##*|}"
   psql_val "CREATE TABLE public.$t (id uuid PRIMARY KEY); ALTER TABLE public.$t ENABLE ROW LEVEL SECURITY; CREATE POLICY \"$p\" ON public.$t FOR SELECT TO authenticated USING (true); GRANT SELECT ON public.$t TO anon, authenticated, service_role; INSERT INTO public.$t (id) VALUES ('$linha_id');" >/dev/null
 done
