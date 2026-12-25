@@ -158,6 +158,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON public.training_sessions TO authenticate
 
 -- Service-role: o que a migration nao toca segue funcionando.
 GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+-- Leitura que a policy antiga ja pressupunha para authenticated.
+GRANT SELECT ON public.profiles TO authenticated;
 
 -- Dados: dois atendentes (ana e bia) e dois contatos, um de cada.
 INSERT INTO public.profiles (id, user_id) VALUES
@@ -173,12 +175,12 @@ SQL
 
 # claims + SET ROLE para a Ana (atendente) e para o service_role.
 cat > "$tmp_dir/as_ana.sql" <<'SQL'
-SET LOCAL ROLE authenticated;
-SELECT set_config('request.jwt.claims', '{"sub":"aaaaaaaa-0000-0000-0000-000000000001","role":"authenticated"}', false);
+SELECT set_config('request.jwt.claims', '{"role":"authenticated","sub":"aaaaaaaa-0000-0000-0000-000000000001"}', true);
+SET ROLE authenticated;
 SQL
 cat > "$tmp_dir/as_bia.sql" <<'SQL'
-SET LOCAL ROLE authenticated;
-SELECT set_config('request.jwt.claims', '{"sub":"aaaaaaaa-0000-0000-0000-000000000002","role":"authenticated"}', false);
+SELECT set_config('request.jwt.claims', '{"role":"authenticated","sub":"aaaaaaaa-0000-0000-0000-000000000002"}', true);
+SET ROLE authenticated;
 SQL
 
 run_as() { # usuario_sql ; sql
