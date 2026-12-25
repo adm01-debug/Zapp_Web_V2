@@ -357,7 +357,8 @@ begin
   RETURNING la.attempt_count, la.locked_until
   INTO v_new_count, v_locked_until;
 
-  IF v_locked_until IS NULL AND v_new_count >= v_max_attempts THEN
+  -- Escalona quando nao ha bloqueio vigente (primeiro estouro ou um ja vencido).
+  IF (v_locked_until IS NULL OR v_locked_until <= now()) AND v_new_count >= v_max_attempts THEN
     v_locked_until := now() + (
       LEAST(
         POWER(2, LEAST(v_new_count - v_max_attempts, 10))::INTEGER,
