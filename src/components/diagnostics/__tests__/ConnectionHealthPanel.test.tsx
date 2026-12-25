@@ -67,6 +67,29 @@ describe('ConnectionHealthPanel', () => {
     await waitFor(() => expect(screen.getByText(/Nenhum health check registrado/)).toBeInTheDocument());
   });
 
+  it('shows empty reconnection log message', async () => {
+    render(<ConnectionHealthPanel />);
+    await waitFor(() => expect(screen.getByText(/Nenhuma tentativa de reconexão registrada/)).toBeInTheDocument());
+  });
+
+  it('renders reconnection attempts with connection label', async () => {
+    mockFrom.mockImplementation((table: string) => {
+      const rows =
+        table === 'whatsapp_connections'
+          ? [{ id: 'conn-1', instance_id: 'inst-1', status: 'connected', phone_number: '5511999999999', last_health_check: null, health_status: 'healthy', health_response_ms: 100 }]
+          : table === 'reconnection_logs'
+          ? [{ id: 'r1', connection_id: 'conn-1', attempt: 2, result: 'failure', reason: null, created_at: '2026-01-01T00:00:00Z' }]
+          : [];
+      const response = Promise.resolve({ data: rows, error: null });
+      const query = Object.assign(response, { limit: vi.fn(() => query), abortSignal: vi.fn(() => query) });
+      return { select: vi.fn(() => ({ order: vi.fn(() => query) })) };
+    });
+    render(<ConnectionHealthPanel />);
+    await waitFor(() => expect(screen.getByText('Falha')).toBeInTheDocument());
+    expect(screen.getByText('Tentativa 2')).toBeInTheDocument();
+    expect(screen.getAllByText('5511999999999').length).toBeGreaterThan(0);
+  });
+
   it('calls edge function on button click', async () => {
     mockInvoke.mockResolvedValue({ data: { connections: [] }, error: null });
     render(<ConnectionHealthPanel />);
@@ -107,13 +130,13 @@ describe('ConnectionHealthPanel', () => {
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Erro ao executar health check'));
   });
 
-  it('refreshes both queries without relying on unpublished health logs', async () => {
+  it('refreshes all three queries without relying on unpublished health logs', async () => {
     vi.useFakeTimers();
     render(<ConnectionHealthPanel />);
     await act(async () => { await vi.advanceTimersByTimeAsync(0); });
-    expect(mockFrom).toHaveBeenCalledTimes(2);
+    expect(mockFrom).toHaveBeenCalledTimes(3);
     await act(async () => { await vi.advanceTimersByTimeAsync(30_000); });
-    expect(mockFrom).toHaveBeenCalledTimes(4);
+    expect(mockFrom).toHaveBeenCalledTimes(6);
     expect(mockChannel).not.toHaveBeenCalled();
     expect(mockInvoke).not.toHaveBeenCalled();
   });
@@ -123,6 +146,6 @@ describe('ConnectionHealthPanel', () => {
     await act(async () => { await vi.advanceTimersByTimeAsync(0); });
     unmount();
     await vi.advanceTimersByTimeAsync(60_000);
-    expect(mockFrom).toHaveBeenCalledTimes(2);
+    expect(mockFrom).toHaveBeenCalledTimes(3);
   });
 });
