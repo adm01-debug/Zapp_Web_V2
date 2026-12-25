@@ -11387,6 +11387,22 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-04f16d2f3f6e034dbed244d57b66e5a8b8bd7b56",
+      "file": "scripts/db-audit/e030-conta-manda-no-acesso.test.sh",
+      "kind": "legacy",
+      "manual": [
+        "bash",
+        "scripts/db-audit/e030-conta-manda-no-acesso.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "files": [
+        "scripts/db-audit/e030-conta-manda-no-acesso.test.sh"
+      ],
+      "reason": "E030: prova o contrato de 20261223180000_x363_conta_manda_no_acesso.sql (e-mail mascarado na aba Acessos, supervisor sem login_attempts). Roda sob demanda, fora da CI."
     }
   ],
   "ci": [
