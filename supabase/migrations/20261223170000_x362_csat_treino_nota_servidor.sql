@@ -188,7 +188,7 @@ COMMENT ON FUNCTION public.training_session_score(text[]) IS
   'Nota do modo treinamento a partir das respostas do atendente (detalhe >= 60 chars, próximo passo e empatia), faixa 40..100. Mesmo texto => mesma nota (E029).';
 
 REVOKE ALL ON FUNCTION public.training_session_score(text[]) FROM public, anon;
-GRANT EXECUTE ON FUNCTION public.training_session_score(text[]) TO authenticator, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.training_session_score(text[]) TO authenticated, service_role;
 
 CREATE OR REPLACE FUNCTION public.complete_training_session(p_session_id uuid)
 RETURNS TABLE (id uuid, score integer, feedback text, status text, completed_at timestamptz)
