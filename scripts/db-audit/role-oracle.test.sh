@@ -211,7 +211,7 @@ case_done service_role_internal_ok
 psql_test >/dev/null <<'SQL'
 CREATE FUNCTION public.__probe_definer(p_uid uuid) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public', 'pg_temp'
-AS $$ SELECT public.is_admin_or_supervisor(p_uid) $$;
+AS $$ SELECT (p_uid = auth.uid()) OR public.is_admin_or_supervisor(p_uid) $$;
 GRANT EXECUTE ON FUNCTION public.__probe_definer(uuid) TO authenticated;
 SQL
 definer="$(as_user "$u3" "public.__probe_definer('$u1'::uuid)")"
