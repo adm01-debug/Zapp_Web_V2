@@ -47,8 +47,6 @@
 --   CREATE POLICY departments_select ON public.departments FOR SELECT TO authenticated USING (true);
 --   DROP POLICY IF EXISTS dept_invites_select_authenticated ON public.department_invites;
 --   CREATE POLICY dept_invites_select_authenticated ON public.department_invites FOR SELECT TO authenticated USING (true);
---   DROP POLICY IF EXISTS feature_flags_select_authenticated ON public.feature_flags;
---   CREATE POLICY feature_flags_select_authenticated ON public.feature_flags FOR SELECT TO authenticated USING (true);
 --   DROP POLICY IF EXISTS "Authenticated can view reputation" ON public.number_reputation;
 --   CREATE POLICY "Authenticated can view reputation" ON public.number_reputation FOR SELECT TO authenticated USING (true);
 --   DROP POLICY IF EXISTS "Authenticated can view playbooks" ON public.playbooks;
@@ -193,9 +191,6 @@ DROP POLICY IF EXISTS dept_invites_select_authenticated ON public.department_inv
 CREATE POLICY dept_invites_select_authenticated ON public.department_invites
   FOR SELECT TO authenticated USING (public.user_has_any_app_role());
 
-DROP POLICY IF EXISTS feature_flags_select_authenticated ON public.feature_flags;
-CREATE POLICY feature_flags_select_authenticated ON public.feature_flags
-  FOR SELECT TO authenticated USING (public.user_has_any_app_role());
 
 DROP POLICY IF EXISTS "Authenticated can view reputation" ON public.number_reputation;
 CREATE POLICY "Authenticated can view reputation" ON public.number_reputation
