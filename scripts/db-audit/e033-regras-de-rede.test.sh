@@ -287,7 +287,7 @@ expect_result 'IPv6 equivalente dentro de faixa bloqueada' 'false|ip_blocked' "$
 
 # Porta de proxy e recusa de lixo.
 expect_result 'IP com porta de proxy e interpretado' 'true|-' "$(policy '203.0.113.7:51234')"
-erro_ip="$(docker exec "$container_name" psql -X -qAt -U postgres -d postgres -c "select * from public.resolve_network_policy('nao-e-ip', 'BR', null, '/teste', 60, 60)" 2>&1 || true)"
+erro_ip="$(docker exec "$container_name" psql -X -qAt -v VERBOSITY=verbose -U postgres -d postgres -c "select * from public.resolve_network_policy('nao-e-ip', 'BR', null, '/teste', 60, 60)" 2>&1 | head -n1 || true)"
 case "$erro_ip" in
   *22023*) printf '[PASS] IP invalido e recusado com mensagem propria\n' ;;
   *) fail "IP invalido deveria recusar com 22023, obtido '$(printf '%s' "$erro_ip" | tr '\n' ' ' | cut -c1-160)'" ;;
@@ -305,7 +305,7 @@ recusa_como 'supervisor nao insere em ip_whitelist' authenticated \
   "insert into public.ip_whitelist (ip_address) values ('192.0.2.55');"
 recusa_como 'supervisor nao atualiza geo_blocking_settings' authenticated \
   '22222222-2222-2222-2222-222222222222' \
-  "update public.geo_blocking_settings set mode = 'blacklist';"
+  "update public.geo_blocking_settings set updated_at = now() - interval '1 day';"
 recusa_como 'supervisor nao apaga da whitelist' authenticated \
   '22222222-2222-2222-2222-222222222222' \
   "delete from public.ip_whitelist where ip_address = '203.0.113.7';"
@@ -321,7 +321,7 @@ aceita_como 'admin insere em ip_whitelist pelo papel authenticated' authenticate
   "insert into public.ip_whitelist (ip_address, description) values ('192.0.2.77', 'admin');"
 aceita_como 'admin grava geo_blocking_settings pelo papel authenticated' authenticated \
   '11111111-1111-1111-1111-111111111111' \
-  "update public.geo_blocking_settings set mode = 'blacklist';"
+  "update public.geo_blocking_settings set updated_at = now() - interval '1 day';"
 recusa_como 'admin nao consegue gravar IP invalido (CHECK vale tambem para admin)' authenticated \
   '11111111-1111-1111-1111-111111111111' \
   "insert into public.ip_whitelist (ip_address) values ('300.0.0.1');"
