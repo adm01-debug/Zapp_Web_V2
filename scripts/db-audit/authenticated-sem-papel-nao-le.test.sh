@@ -257,11 +257,11 @@ assert_eq '7. sem papel segue lendo 0 apos reaplicar' '0' "$again"
 # O cabecalho da migration traz o rollback em duas partes (modelo 20261006141643): a prosa em
 # '-- Rollback:' e, logo abaixo, '-- Rollback (SQL executavel, na ordem):' com uma instrucao por
 # linha prefixada por '--   '. Executamos exatamente essas instrucoes, na ordem.
-rollback_complemento="$(awk '/^-- Rollback \(SQL execut/ {f=1; next} f && /^--   / {sub(/^--   /,""); if ($0 !~ /^(DROP|CREATE|ALTER|GRANT|REVOKE|INSERT|COMMENT|SET)\b/) next; print}' "$migration_complemento")"
+rollback_complemento="$(awk 'BEGIN{I18N=ENVIRON[\"\"]} /^-- Rollback .*SQL execut/ {f=1; next} f && /^-- / {sub(/^--[ ]{0,3}/,""); if ($0 !~ /^(DROP|CREATE|ALTER|GRANT|REVOKE|INSERT|COMMENT|SET)\b/) next; print}' "$migration_complemento")"
 [[ -n "$rollback_complemento" ]] || fail 'Rollback do complemento vazio'
 echo "$rollback_complemento" | psql_exec >/dev/null || fail 'Rollback do complemento nao executou'
 pass 'Rollback do complemento executou'
-rollback_sql="$(awk '/^-- Rollback \(SQL execut/ {f=1; next} f && /^--   / {sub(/^--   /,""); if ($0 !~ /^(DROP|CREATE|ALTER|GRANT|REVOKE|INSERT|COMMENT|SET)\b/) next; print}' "$migration_gate")"
+rollback_sql="$(awk 'BEGIN{I18N=ENVIRON[\"\"]} /^-- Rollback .*SQL execut/ {f=1; next} f && /^-- / {sub(/^--[ ]{0,3}/,""); if ($0 !~ /^(DROP|CREATE|ALTER|GRANT|REVOKE|INSERT|COMMENT|SET)\b/) next; print}' "$migration_gate")"
 [[ -n "$rollback_sql" ]] || fail 'Rollback do cabecalho vazio (sem SQL executavel)'
 echo "$rollback_sql" | psql_exec >/dev/null || fail 'Rollback do cabecalho nao executou'
 pass 'Rollback do cabecalho executou'
