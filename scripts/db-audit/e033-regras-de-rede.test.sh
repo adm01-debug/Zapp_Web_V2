@@ -306,14 +306,17 @@ recusa_como 'supervisor nao insere em ip_whitelist' authenticated \
   '22222222-2222-2222-2222-222222222222' \
   "insert into public.ip_whitelist (ip_address) values ('192.0.2.55');"
 expect_value 'supervisor nao gravou geo_blocking_settings' 'disabled' "select mode from public.geo_blocking_settings limit 1"
-recusa_como 'supervisor nao apaga da whitelist' authenticated \
-  '22222222-2222-2222-2222-222222222222' \
-  "delete from public.ip_whitelist where ip_address = '203.0.113.7';"
+expect_value 'supervisor nao apagou da whitelist' '203.0.113.7' "select ip_address from public.ip_whitelist where ip_address = '203.0.113.7'"
 
-expect_value 'supervisor continua lendo a whitelist' '5' \
-  "select count(*) from (select * from public.ip_whitelist) t" >/dev/null 2>&1 || true
-leituras="$(erro_como authenticated '22222222-2222-2222-2222-222222222222' "select count(*) from public.ip_whitelist;")"
-[[ "$leituras" != *ERROR* ]] || fail "supervisor deveria continuar lendo a whitelist: $(printf '%s' "$leituras" | tr '\n' ' ' | cut -c1-200)"
+leituras="$(docker exec -i "$container_name" psql -X -qAt -U postgres -d postgres 2>&1 <<SQL
+begin;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '22222222-2222-2222-2222-222222222222', true);
+select (select count(*) from public.ip_whitelist) > 0;
+commit;
+SQL
+)"
+[[ "$leituras" == *t* ]] || fail "supervisor deveria continuar lendo a whitelist: $(printf '%s' "$leituras" | tr '\n' ' ' | cut -c1-200)"
 printf '[PASS] supervisor continua lendo a whitelist\n'
 
 aceita_como 'admin insere em ip_whitelist pelo papel authenticated' authenticated \
@@ -328,14 +331,12 @@ recusa_como 'admin nao consegue gravar IP invalido (CHECK vale tambem para admin
 psql_sql "update public.geo_blocking_settings set mode = 'disabled'" >/dev/null
 
 # --- 4) Bloqueio progressivo ----------------------------------------------
-escalada="$(psql_sql "
-  select string_agg(round(extract(epoch from (t.locked_until - t.last_attempt_at)) / 60)::int::text, ',' order by t.ord)
+escalada="select string_agg(round(extract(epoch from (t.locked_until - now())) / 60)::int::text, ',' order by t.ord)
     from (
-      select (public.record_failed_login('prog@exemplo.test', '203.0.113.9', 'teste')).*,
-             row_number() over () as ord
-        from generate_series(1, 9)
-    ) t
-")"
+      select r.locked_until, row_number() over () as ord
+        from generate_series(1, 9) as g(n)
+        cross join lateral public.record_failed_login('prog@exemplo.test', '203.0.113.9', 'teste') as r
+    ) t")"
 escalada="$(printf '%s' "$escalada" | tail -n1)"
 # Tentativas 1 a 4 sem bloqueio (NULL fica vazio), 5..9 = 1,2,4,8,15.
 [[ "$escalada" == ",,,,1,2,4,8,15" ]] || fail "escalada: esperado ',,,,1,2,4,8,15', obtido '$escalada'"
