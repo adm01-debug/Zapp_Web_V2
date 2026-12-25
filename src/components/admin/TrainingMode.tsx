@@ -148,9 +148,13 @@ export function TrainingMode() {
       // mais permissao de UPDATE em score/feedback/status/completed_at.
       setConcluindo(true);
       try {
-        const { data, error } = await supabase.rpc('complete_training_session', {
-          p_session_id: activeSession,
-        } as never);
+        // A RPC nasce na migration 20261223170000; sem o tipo gerado regenerado aqui,
+        // o cliente tipado ainda nao a conhece.
+        const rpc = supabase.rpc as unknown as (
+          fn: string,
+          args: Record<string, unknown>,
+        ) => Promise<{ data: unknown; error: { message: string } | null }>;
+        const { data, error } = await rpc('complete_training_session', { p_session_id: activeSession });
         if (error) throw error;
         const linhas = data as unknown as ResultadoConclusao[] | ResultadoConclusao | null;
         const resultado = Array.isArray(linhas) ? linhas[0] : linhas;
