@@ -332,13 +332,14 @@ psql_sql "update public.geo_blocking_settings set mode = 'disabled'" >/dev/null
 
 # --- 4) Bloqueio progressivo ----------------------------------------------
 escalada="$(docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres 2>&1 <<'SQL'
-select string_agg(minutos, ',' order by ord)
-  from (
-    select coalesce(round(extract(epoch from (r.locked_until - now())) / 60)::int::text, '') as minutos,
-           row_number() over () as ord
-      from generate_series(1, 9) as g(n)
-      cross join lateral public.record_failed_login('prog@exemplo.test', '203.0.113.9', 'teste') as r
-  ) t;
+with f as materialized (
+  select g.n, r.locked_until
+    from generate_series(1, 9) as g(n)
+    cross join lateral public.record_failed_login('prog@exemplo.test', '203.0.113.9', 'teste') as r
+)
+select coalesce(string_agg(round(extract(epoch from (locked_until - now())) / 60)::int::text,
+                           ',' order by n), '-')
+  from f;
 SQL
 )"
 [[ "$escalada" != *ERROR* ]] || fail "escalada: erro '$(printf '%s' "$escalada" | tr '\n' ' ' | cut -c1-200)'"
