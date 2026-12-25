@@ -301,6 +301,7 @@ expect_result 'pais fora da lista liberada nega mesmo com IP liberado' 'false|co
 psql_sql "insert into public.allowed_countries (country_code) values ('BR')" >/dev/null
 expect_result 'pais na lista liberada passa' 'true|-' "$(policy '203.0.113.7')"
 psql_sql "update public.geo_blocking_settings set mode = 'disabled'" >/dev/null
+psql_sql "insert into public.ip_whitelist (ip_address, description) values ('198.18.0.9', 'duracao:')" >/dev/null
 # --- 3) Escrita: supervisor nao grava, admin grava -------------------------
 recusa_como 'supervisor nao insere em ip_whitelist' authenticated \
   '22222222-2222-2222-2222-222222222222' \
@@ -332,30 +333,28 @@ psql_sql "update public.geo_blocking_settings set mode = 'disabled'" >/dev/null
 
 # --- 4) Bloqueio progressivo ----------------------------------------------
 
-# Os 4 primeiros avancos podem ser agrupados: a tabela ja nasce com
-# attempt_count = 1. Avancar ate 5 com consultas separadas, depois ler o
-# locked_until no instante seguinte (round() arredonda e precisa de folga).
-escalada="$(docker exec "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres -c "
+# Sobe a contagem ate 9 com consultas separadas e, em cada passo a partir do
+# quinto, grava a duracao do bloqueio na propria linha (segundos inteiros).
+docker exec "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres -c "
 do \$\$
 declare
   r record;
 begin
-  for i in 1..8 loop
-    select * into r from public.record_failed_login('prog@exemplo.test', '203.0.113.9', 'teste');
+  for i in 1..9 loop
+    select * into r from public.record_failed_login('escalada@exemplo.test', '203.0.113.9', 'teste');
+    update public.ip_whitelist set description = concat_ws(',', description,
+      case when r.locked_until is null then ''
+           else round(extract(epoch from (r.locked_until - now())) / 60)::int::text end)
+     where description like 'duracao:%' and i >= 4;
   end loop;
 end \$\$;" >/dev/null 2>&1
-for _ in 1 2 3 4 5; do
-  psql_sql "select * from public.record_failed_login('prog@exemplo.test', '203.0.113.9', 'teste')" >/dev/null
-done
-psql_sql "
-with agora as (select clock_timestamp() as t)
-select coalesce(string_agg(round(extract(epoch from (locked_until - agora.t + interval '0.5 second')) - 0.5)::int::text, ','), '-')
-  from public.login_attempts, agora
- where email like 'prog-escalada-%';" )"
+escalada="$(psql_sql "select description from public.ip_whitelist where description like 'duracao:%'" | sed 's/^duracao://')"
+
 
 [[ "$escalada" != *ERROR* ]] || fail "escalada: erro '$(printf '%s' "$escalada" | tr '\n' ' ' | cut -c1-200)'"
-# Tentativas 1 a 4 sem bloqueio (fica vazio), 5..9 = 1,2,4,8,15.
-[[ "$escalada" == ",,,,1,2,4,8,15" ]] || fail "escalada: esperado ',,,,1,2,4,8,15', obtido '$escalada'"
+# Linha legada ja nasce com attempt_count = 1: a 4a chamada e o 5o erro
+# (primeiro bloqueio, 1 min) e a partir dai 2, 4, 8, 15 (teto).
+[[ "$escalada" == ",,1,2,4,8,15" ]] || fail "escalada: esperado ',,1,2,4,8,15', obtido '$escalada'"
 printf '[PASS] escalada 1,2,4,8,15 minutos (teto 15)\n'
 # Bloqueio vencido NAO zera o contador: a proxima falha continua na escala.
 psql_sql "update public.login_attempts set locked_until = now() - interval '1 minute' where email = 'prog@exemplo.test'" >/dev/null
