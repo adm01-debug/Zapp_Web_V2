@@ -46,6 +46,7 @@ create table if not exists public.reauth_confirmations (
   method      text not null default 'password',
   created_at  timestamptz not null default now(),
   constraint reauth_confirmations_method_chk check (method in ('password', 'password_mfa')),
+  -- Janela nunca vazia: confirmacao sem validade nao serve de prova.
   constraint reauth_confirmations_window_chk check (valid_until > confirmed_at)
 );
 

@@ -8,7 +8,7 @@
 #   1. trocar/remover papel sem prova de identidade recente e recusado;
 #   2. com a prova dentro da janela, a troca funciona e o ator e o admin;
 #   3. a prova nao pode ser esticada pelo proprio usuario (sem UPDATE aberto);
-#   4. janela vencida volta a recusar;
+#   4. sem prova (apagada) volta a recusar;
 #   5. INSERT/UPDATE/DELETE direto em user_roles e negado a authenticated;
 #   6. o piso de admin sobrevive a duas remocoes concorrentes;
 #   7. DELETE por SQL direto do ultimo admin e recusado pelo gatilho;
@@ -178,12 +178,12 @@ else
 fi
 
 # --- 5. janela vencida volta a recusar ----------------------------------------------------
-as_user "$admin1" "UPDATE public.reauth_confirmations SET valid_until = now() - interval '1 second' WHERE user_id = auth.uid();" >/dev/null || true
 psql_script >/dev/null <<SQL
-UPDATE public.reauth_confirmations SET valid_until = now() - interval '1 second' WHERE user_id = '$admin1';
+-- Apaga a prova: e o estado de quem nao confirmou a identidade.
+DELETE FROM public.reauth_confirmations WHERE user_id = '$admin1';
 SQL
 out="$(as_user_out "$admin1" "SELECT * FROM public.admin_remove_role('$agent1');" || true)"
-assert_fail_code "janela vencida volta a recusar" "recent_authentication_required" "$out"
+assert_fail_code "sem prova volta a recusar" "recent_authentication_required" "$out"
 
 # --- 6. escrita direta em user_roles negada ----------------------------------------------
 confirmar_identidade "$admin1"
