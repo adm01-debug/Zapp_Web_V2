@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d85cd2f7d388805600d2e6f902b8453e3c33f01d",
+  "commit": "5c74bde050df9cbd2801467801e2ca3f4a765210",
   "branch": "main",
-  "data_commit": "2026-12-25T05:02:07Z",
+  "data_commit": "2026-12-25T06:07:01Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5c74bde0",
+    "data": "2026-12-25",
+    "assunto": "fix(chat): recolhe sugestões do RADAR e tira o aviso fixo sobre as mensagens (#4483)"
+   },
    {
     "sha": "d85cd2f7",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "8da90c00",
     "data": "2026-12-23",
     "assunto": "fix(a11y): nomeia os botões de enviar do copiloto e do treinamento (#4480)"
-   },
-   {
-    "sha": "b5cac104",
-    "data": "2026-12-23",
-    "assunto": "fix(chat): devolve a altura dos botões acima do campo de resposta (#4479)"
    }
   ],
-  "arquivos_mudados_7d": 533,
+  "arquivos_mudados_7d": 531,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 818
+    "mudancas": 820
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -238,15 +238,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 8
    },
    {
     "arquivo": "docs/agentes/vercel-deploy.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15615,
   "arquivos_codigo": 5721,
-  "linhas_codigo": 1052295,
+  "linhas_codigo": 1052336,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2527,
-   "linhas": 426463
+   "linhas": 426504
   },
   "src/config": {
    "arquivos": 3,
@@ -975,7 +975,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,
-  "arquivos_acima_500_linhas": 119
+  "arquivos_acima_500_linhas": 120
  },
  "todos": [
   {

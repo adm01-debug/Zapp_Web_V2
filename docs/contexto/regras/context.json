@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d85cd2f7d388805600d2e6f902b8453e3c33f01d",
+  "sha": "5c74bde050df9cbd2801467801e2ca3f4a765210",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-25 05:08 UTC",
+  "generated_at": "2026-12-25 06:29 UTC",
   "files_total": 15479,
   "code_files": 8914,
-  "code_lines": 1362476
+  "code_lines": 1362517
  },
  "version": "1.3.2",
- "facts_hash": "ede7759ee23463ea",
+ "facts_hash": "4ca3eb0a1bfb3958",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93863,7 +93863,7 @@
   {
    "module": "src/components",
    "files": 2527,
-   "lines": 426463,
+   "lines": 426504,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -376083,7 +376083,7 @@
   },
   "src/components/inbox/chat/ChatInputArea.tsx": {
    "path": "src/components/inbox/chat/ChatInputArea.tsx",
-   "lines": 484,
+   "lines": 525,
    "exports": [
     "function ChatInputArea"
    ],
@@ -491078,10 +491078,21 @@
   }
  },
  "git": {
-  "sha": "d85cd2f7d388805600d2e6f902b8453e3c33f01d",
+  "sha": "5c74bde050df9cbd2801467801e2ca3f4a765210",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "5c74bde0",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(chat): recolhe sugestões do RADAR e tira o aviso fixo sobre as mensagens (#4483)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/inbox/chat/ChatInputArea.tsx",
+     "src/components/inbox/chat/ChatMessagesArea.tsx"
+    ]
+   },
    {
     "sha": "d85cd2f7",
     "date": "2026-12-25",
@@ -491410,46 +491421,20 @@
      "ESTADO.md",
      "scripts/ci/docs-estado-registry-convention.unit.mjs"
     ]
-   },
-   {
-    "sha": "91ba7644",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(resgate): completa o handler de sync-call-records e traz os docs de auditoria perdidos (#4474)",
-    "files": [
-     "ESTADO.md",
-     "docs/auditoria-modulos-orfaos.md",
-     "docs/auditoria/orfaos-2026-12-14/RELATORIO.md",
-     "docs/auditoria/orfaos-2026-12-14/itens.csv",
-     "docs/auditoria/orfaos-2026-12-17/README.md",
-     "docs/auditoria/orfaos-2026-12-17/inventario.json",
-     "docs/audits/PRS-FECHADAS-SEM-MERGE-2026-12-18.md",
-     "docs/contexto/supabase/functions/public/save_talkx_template__d5e6bcee4db868a3.sql",
-     "docs/contexto/supabase/functions/public/update_talkx_template_with_snapshot__78d5fbd65f28bce4.sql",
-     "docs/pendencias/drift-migrations-producao-sem-main.md",
-     "docs/tipografia/baseline-2026-12-13.json",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/sync-call-records/index.test.ts",
-     "supabase/functions/sync-call-records/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    7
-   ],
-   [
-    "ESTADO.md",
     6
    ],
    [
-    "docs/auditoria/orfaos-2026-12-14/RELATORIO.md",
-    2
+    "ESTADO.md",
+    5
    ],
    [
-    "docs/auditoria/orfaos-2026-12-14/itens.csv",
-    2
+    "docs/auditoria-design/PLANO-150.md",
+    3
    ],
    [
     "supabase/functions/external-send-message/index.test.ts",
@@ -491464,16 +491449,12 @@
     2
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
-    2
+    "src/components/inbox/chat/ChatInputArea.tsx",
+    1
    ],
    [
-    "supabase/functions/sync-call-records/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/sync-call-records/index.ts",
-    2
+    "src/components/inbox/chat/ChatMessagesArea.tsx",
+    1
    ],
    [
     "src/lib/__tests__/tag-colors.test.ts",
@@ -491493,6 +491474,14 @@
    ],
    [
     "scripts/e2e-isolated/migrations.mjs",
+    1
+   ],
+   [
+    "docs/auditoria/orfaos-2026-12-14/RELATORIO.md",
+    1
+   ],
+   [
+    "docs/auditoria/orfaos-2026-12-14/itens.csv",
     1
    ],
    [

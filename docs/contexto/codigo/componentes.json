@@ -5757,13 +5757,16 @@
     "ChatInputArea"
    ],
    "export_default": null,
-   "linhas": 484,
+   "linhas": 525,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useChatInputLogic",
     "useConnectionHealthBanner",
+    "useDiscountGuardrail",
+    "useGuardrails",
     "useMensagemBloqueadaPorManutencao",
-    "useMentions"
+    "useMentions",
+    "useSpeedToLead"
    ],
    "tabelas": [],
    "edges": [],
