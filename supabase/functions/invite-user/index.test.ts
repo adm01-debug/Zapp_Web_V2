@@ -336,10 +336,10 @@ Deno.test("invite-user: falha do GoTrue → 400 e nenhuma escrita de papel", asy
   assert(!calls.some((c) => c.startsWith("user_roles:")), `nao deveria gravar papel: ${JSON.stringify(calls)}`);
 });
 
-Deno.test("invite-user: falha ao atribuir papel → desfaz a conta e erra", async () => {
-  const { admin, calls } = makeAdmin({ roleAssignError: true });
+Deno.test("invite-user: falha ao atribuir papel (RPC) - desfaz a conta e erra", async () => {
+  const { admin, calls } = makeAdmin();
   const res = await handleInviteUserRequest(makeRequest({ email: "novo@empresa.com", role: "agent" }), OK_DEPS({
-    caller: makeCaller({ user: { id: CALLER_ID }, roles: ["admin"] }),
+    caller: makeCaller({ user: { id: CALLER_ID }, roles: ["admin"], rpcError: true }),
     admin,
   }));
   assert(res.status === 500, `esperado 500, veio ${res.status}`);
