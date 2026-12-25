@@ -24,8 +24,8 @@ partir do código e falha quando:
 | A | 72 |
 | B | 2 |
 | C | 10 |
-| D | 9 |
-| E | 8 |
+| D | 10 |
+| E | 7 |
 | **total** | **101** |
 
 ## Tabela
@@ -49,7 +49,7 @@ partir do código e falha quando:
 | `ai-price-anchor` | A | `src/hooks/copilot/usePriceAnchoring.ts:60` |
 | `ai-product-recommendation` | A | `src/hooks/copilot/useProductRecommendation.ts:57` |
 | `ai-proxy` | A | `src/components/admin/SupervisorCopilot.tsx:211` · `src/components/settings/ai-providers/useAIProviders.ts:121` · `src/hooks/inbox/useObjectionDetector.ts:103` · `src/hooks/inbox/useObjectionDetector.ts:178` · `src/hooks/ui/useUniversityHelp.ts:130` · `supabase/functions/talkx-ai/index.ts:596` |
-| `ai-suggest-reply` | A | `src/components/inbox/AISuggestions.tsx:124` · `supabase/functions/assistant-gateway/index.ts:40` |
+| `ai-suggest-reply` | A | `src/components/inbox/AISuggestions.tsx:174` · `supabase/functions/assistant-gateway/index.ts:40` |
 | `ai-transcribe-audio` | A | `src/components/inbox/AudioMessagePlayer.tsx:71` · `supabase/functions/_shared/evolution-webhook-messages.ts:1661` |
 | `ai-usage-outbox-drain` | C | `supabase/migrations/20261103223000_ai_usage_outbox_drain_cron.sql:64` · `supabase/config.toml:108` |
 | `cliente-respondeu-despachar` | C | `supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql:248` · `supabase/config.toml:130` |
@@ -124,8 +124,8 @@ partir do código e falha quando:
 | `talkx-scheduler` | C | `supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql:259` |
 | `talkx-send` | A | `src/hooks/integrations/useTalkX.ts:571` · `src/hooks/integrations/useTalkX.ts:587` · `src/hooks/integrations/useTalkX.ts:596` · `src/hooks/integrations/useTalkX.ts:605` · `src/hooks/integrations/useTalkXTemplates.ts:353` · `supabase/functions/talkx-scheduler/index.ts:346` · `supabase/migrations/20261001391230_talkx_engine_tick.sql:60` |
 | `talkx-storage-purge` | C | `supabase/migrations/20261005111026_talkx_storage_purge_drain.sql:189` |
-| `tarefas-api` | E | — sem chamador no repositório — |
-| `tarefas-inbox` | D | `supabase/config.toml:139` |
+| `tarefas-api` | D | `supabase/config.toml:147` |
+| `tarefas-inbox` | D | `supabase/config.toml:138` |
 | `voice-agent` | A | `src/hooks/voice/processTranscript.ts:12` |
 | `voice-changer` | A | `src/components/inbox/VoiceChangerPicker.tsx:246` |
 | `voice-copilot-action` | E | — sem chamador no repositório — |
@@ -149,5 +149,4 @@ mantém a lista honesta.
 - `multiplix-voices`
 - `send-email`
 - `send-rate-limit-alert`
-- `tarefas-api`
 - `voice-copilot-action`
