@@ -1012,15 +1012,9 @@ export function normalizeBrazilianPhone(raw: unknown): BrazilianPhoneResult {
   return { ok: true, value: `55${national}` };
 }
 
-// --- Contrato file-security-scanner@v1 (E019) ---------------
-// O front manda so a carga (base64) do arquivo que quer enviar; nome, caminho e
-// contato ficam fora do corpo para que nada identificavel entre na auditoria ou
-// no log da edge. 32 MiB em base64 ~ 43 MiB de texto: o teto de 64 MiB deixa
-// folga sem aceitar upload ilimitado.
-export const FILE_SECURITY_CONTRACT_VERSION = "file-security-scanner@v1" as const;
-export const FILE_SECURITY_MAX_BYTES = 32 * 1024 * 1024;
-export const FileSecurityRequestSchema = z.object({
-  contract: z.literal(FILE_SECURITY_CONTRACT_VERSION),
-  data_base64: z.string().min(1, "data_base64 e obrigatorio").max(64 * 1024 * 1024, "arquivo grande demais"),
-}).strict();
-export type FileSecurityRequest = z.infer<typeof FileSecurityRequestSchema>;
+// --- Contrato file-security-scanner@v2 (E019) ---------------
+// O corpo do pedido sao os bytes do arquivo (application/octet-stream), sem
+// schema: nome, caminho e contato nunca viajam. O limite acompanha o maior
+// anexo aceito pelo WhatsApp (documento, 100 MB) e o do ClamAV da stack.
+export const FILE_SECURITY_CONTRACT_VERSION = "file-security-scanner@v2" as const;
+export const FILE_SECURITY_MAX_BYTES = 100 * 1024 * 1024;
