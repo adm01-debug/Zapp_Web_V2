@@ -211,7 +211,9 @@ grant select, insert, update, delete on public.ip_whitelist, public.blocked_ips,
   public.geo_blocking_settings, public.city_whitelist to authenticated;
 grant all on public.ip_whitelist, public.blocked_ips, public.geo_blocking_settings,
   public.city_whitelist, public.allowed_countries, public.blocked_countries,
-  public.rate_limit_configs, public.login_attempts to service_role;
+  public.rate_limit_configs to service_role;
+-- Record_failed_login é SECURITY DEFINER: a tabela não precisa de grant.
+grant select, insert, update on public.login_attempts to authenticated, service_role;
 
 -- Linhas legadas: uma por formato aceito hoje (inclusive o IP puro).
 insert into public.ip_whitelist (ip_address, description) values
@@ -305,7 +307,7 @@ recusa_como 'supervisor nao insere em ip_whitelist' authenticated \
   "insert into public.ip_whitelist (ip_address) values ('192.0.2.55');"
 recusa_como 'supervisor nao atualiza geo_blocking_settings' authenticated \
   '22222222-2222-2222-2222-222222222222' \
-  "update public.geo_blocking_settings set updated_at = now() - interval '1 day';"
+  "update public.geo_blocking_settings set mode = case when mode = 'disabled' then 'blacklist' else 'disabled' end;"
 recusa_como 'supervisor nao apaga da whitelist' authenticated \
   '22222222-2222-2222-2222-222222222222' \
   "delete from public.ip_whitelist where ip_address = '203.0.113.7';"
@@ -321,7 +323,7 @@ aceita_como 'admin insere em ip_whitelist pelo papel authenticated' authenticate
   "insert into public.ip_whitelist (ip_address, description) values ('192.0.2.77', 'admin');"
 aceita_como 'admin grava geo_blocking_settings pelo papel authenticated' authenticated \
   '11111111-1111-1111-1111-111111111111' \
-  "update public.geo_blocking_settings set updated_at = now() - interval '1 day';"
+  "update public.geo_blocking_settings set mode = case when mode = 'disabled' then 'blacklist' else 'disabled' end;"
 recusa_como 'admin nao consegue gravar IP invalido (CHECK vale tambem para admin)' authenticated \
   '11111111-1111-1111-1111-111111111111' \
   "insert into public.ip_whitelist (ip_address) values ('300.0.0.1');"
