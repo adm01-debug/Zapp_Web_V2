@@ -73,32 +73,30 @@ const bodySchema = z.object({
 /** Dominio padrao quando nem app_settings nem o parametro de banco definem a lista. */
 export const DEFAULT_TRUSTED_DOMAINS = "promobrindes.com.br";
 
+/** Lista efetiva lida pela RPC `public.trusted_domains_effective()` (leitura, sem escrita). */
+export interface TrustedDomainsReader {
+  rpc: (fn: string, args: Record<string, unknown>) => PromiseLike<
+    { data: unknown; error: { message: string } | null }
+  >;
+}
+
 /**
- * Lista de dominios confiaveis na MESMA precedencia de `handle_new_user_role()`:
- * app_settings.key='trusted_domains', depois current_setting('app.settings.trusted_domains'),
- * depois o padrao.
+ * Lista de dominios confiaveis na MESMA precedencia de `handle_new_user_role()` ? a
+ * RPC repete a ordem (app_settings -> current_setting -> padrao) para nao existir uma
+ * segunda copia da regra divergindo do banco. Falha de leitura -> lista vazia, que
+ * FECHA o caminho de supervisor para dominio externo (so admin convida).
  */
-export async function loadTrustedDomains(caller: InviteUserCallerClient): Promise<string[]> {
-  let fromSettings: string | null = null;
-  const { data, error } = await caller
-    .from("app_settings")
-    .select("value")
-    .eq("key", "trusted_domains")
-    .maybeSingle();
-  if (!error && data && typeof (data as { value?: unknown }).value === "string") {
-    fromSettings = (data as { value: string }).value;
-  }
-  let fromDbSetting: string | null = null;
+export async function loadTrustedDomains(admin: TrustedDomainsReader): Promise<string[]> {
   try {
-    const r = await caller.rpc("trusted_domains_setting", {});
-    if (!r?.error && typeof r?.data === "string") fromDbSetting = r.data;
+    const { data, error } = await admin.rpc("trusted_domains_effective", {});
+    if (error) return [];
+    const lista = Array.isArray(data) ? data : typeof data === "string" ? data.split(",") : [];
+    return lista
+      .map((d) => String(d).trim().toLowerCase())
+      .filter((d) => d !== "");
   } catch {
-    fromDbSetting = null;
+    return [];
   }
-  const escolhido = (fromSettings && fromSettings.trim() !== "" ? fromSettings : null)
-    ?? (fromDbSetting && fromDbSetting.trim() !== "" ? fromDbSetting : null)
-    ?? DEFAULT_TRUSTED_DOMAINS;
-  return escolhido.split(",").map((d) => d.trim().toLowerCase()).filter((d) => d !== "");
 }
 
 /** Dominio do e-mail em lowercase, como a comparacao do banco. */
@@ -174,9 +172,14 @@ export async function handleInviteUserRequest(req: Request, deps: InviteUserDeps
       return errorResponse("Supervisor s? pode convidar usu?rios com o papel agent", 403, req);
     }
 
+    const adminClient: InviteUserAdminClient = deps.admin ?? createClient(
+      env("SUPABASE_URL"),
+      env("SUPABASE_SERVICE_ROLE_KEY"),
+    );
+
     // Mesma regra de handle_new_user_role: dominio fora do confiavel nao ganha
     // conta automatica por supervisor - exige admin, que responde pela excecao.
-    const dominiosConfiaveis = await loadTrustedDomains(callerClient);
+    const dominiosConfiaveis = await loadTrustedDomains(adminClient);
     const dominioConfiavel = isTrustedDomain(email, dominiosConfiaveis);
     if (!isAdmin && !dominioConfiavel) {
       log.warn("Supervisor tentou convidar dominio externo", { callerId: caller.id, domain: emailDomain(email) });
@@ -186,11 +189,6 @@ export async function handleInviteUserRequest(req: Request, deps: InviteUserDeps
         req,
       );
     }
-
-    const adminClient: InviteUserAdminClient = deps.admin ?? createClient(
-      env("SUPABASE_URL"),
-      env("SUPABASE_SERVICE_ROLE_KEY"),
-    );
 
     const { data: inviteData, error: inviteError } = await adminClient.auth.admin.inviteUserByEmail(
       email,
