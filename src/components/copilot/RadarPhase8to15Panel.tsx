@@ -163,7 +163,7 @@ export function RadarPhase8to15Panel({
     (coachingTips.length > 0 && !coachingDismissed) ||
     guardrailViolations.length > 0 ||
     Boolean(firstResponse) ||
-    showFollowUp;
+    showFollowUp ||
     (audioTone !== null && audioTone.tone !== 'neutral') ||
     biasCheck.hasIssues ||
     supervisor.totalInsights > 1;
