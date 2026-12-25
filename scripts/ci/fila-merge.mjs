@@ -177,13 +177,13 @@ export function listaSaturada(prs, limite = LIMITE_PRS) {
 }
 
 // Campos baratos: pedidos para TODA PR aberta. `statusCheckRollup` fica de fora de
-// proposito ? era ele que estourava o GraphQL com 171 PRs abertas (502/504), e
+// proposito — era ele que estourava o GraphQL com 171 PRs abertas (502/504), e
 // `classificar` so o le DEPOIS do filtro barato.
 export const CAMPOS_LEVES = 'number,isDraft,isCrossRepository,baseRefName,headRefOid,autoMergeRequest,mergeStateStatus';
 
 // Espelha o primeiro filtro de `classificar`: quem ja sai como 'fora' por ser draft, nao
 // ter auto-merge, apontar para outra base ou estar em conflito nunca chega a olhar o
-// rollup. Mudou la, muda aqui ? o teste prova o espelho.
+// rollup. Mudou la, muda aqui — o teste prova o espelho.
 export function precisaDeRollup(pr) {
   if (pr.isDraft || !pr.autoMergeRequest) return false;
   if (pr.baseRefName && pr.baseRefName !== 'main') return false;
