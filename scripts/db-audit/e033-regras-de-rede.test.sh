@@ -355,9 +355,9 @@ done
 escalada="${escalada#,}"
 
 [[ "$escalada" != *ERROR* ]] || fail "escalada: erro '$(printf '%s' "$escalada" | tr '\n' ' ' | cut -c1-200)'"
-# Linha legada ja nasce com attempt_count = 1: a 4a chamada e o 5o erro
-# (primeiro bloqueio, 1 min) e a partir dai 2, 4, 8, 15 (teto).
-[[ "$escalada" == ",,1,2,4,8,15" ]] || fail "escalada: esperado ',,1,2,4,8,15', obtido '$escalada'"
+# A linha do e-mail ja existe desde as verificacoes anteriores: a 5a falha
+# da serie e o primeiro bloqueio (1 min); depois 2, 4, 8, 15 (teto).
+[[ "$escalada" == ",,,,1,2,4,8,15" ]] || fail "escalada: esperado ',,,,1,2,4,8,15', obtido '$escalada'"
 printf '[PASS] escalada 1,2,4,8,15 minutos (teto 15)\n'
 # Bloqueio vencido NAO zera o contador: a proxima falha continua na escala.
 psql_sql "update public.login_attempts set locked_until = now() - interval '1 minute' where email = 'prog@exemplo.test'" >/dev/null
