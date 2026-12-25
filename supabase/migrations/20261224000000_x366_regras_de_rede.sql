@@ -324,9 +324,9 @@ declare
   v_new_count     INTEGER;
   v_locked_until  TIMESTAMP WITH TIME ZONE;
   v_last_attempt  TIMESTAMP WITH TIME ZONE;
-  v_janela        CONSTANT INTERVAL := INTERVAL '60 minutes';
-  v_max_attempts  CONSTANT INTEGER := 5;
-  v_teto_minutos  CONSTANT INTEGER := 15;
+  v_janela        INTERVAL  := INTERVAL '60 minutes';
+  v_max_attempts  INTEGER   := 5;
+  v_teto_minutos  INTEGER   := 15;
 begin
   SELECT la.attempt_count, la.locked_until, la.last_attempt_at
   INTO v_new_count, v_locked_until, v_last_attempt
