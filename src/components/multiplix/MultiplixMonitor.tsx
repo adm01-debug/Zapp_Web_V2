@@ -4,6 +4,7 @@ import { Pause, Play, Square, Send, XCircle, AlertTriangle, Clock, BarChart3, Ar
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 // eslint-disable-next-line no-restricted-imports
 import { supabase } from '@/integrations/supabase/client';
+import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
 import {
   useMultiplixDispatch, useMultiplixRecipients, useMultiplixDispatchAction,
   useConfirmMultiplixDispatch, MultiplixDispatchEdgeError,
@@ -319,7 +320,7 @@ export function MultiplixMonitor({ dispatchId, onBack }: Props) {
     // multiplix_recipients -- sem debounce, um disparo de centenas de
     // destinatarios dispara uma invalidateQueries por linha (mesmo padrao de
     // rajada ja tratado em useTalkX.ts).
-    const ch = supabase.channel(`multiplix-mon-${dispatchId}`)
+    const ch = supabase.channel(uniqueRealtimeTopic(`multiplix-mon-${dispatchId}`))
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'multiplix_dispatches', filter: `id=eq.${dispatchId}` }, () => {
         if (dispatchDebounceRef.current) clearTimeout(dispatchDebounceRef.current);
         dispatchDebounceRef.current = setTimeout(() => qc.invalidateQueries({ queryKey: ['multiplix-dispatch', dispatchId] }), 500);

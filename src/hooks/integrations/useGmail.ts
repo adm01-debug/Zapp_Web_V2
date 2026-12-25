@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
 import { toast } from 'sonner';
 import { createGmailOAuthState, storeGmailOAuthReturnContext } from '@/lib/gmailOAuth';
 import { callGmailFunction, GmailFunctionError } from '../gmail/gmailApi';
@@ -624,7 +625,7 @@ export function useGmail(accountId?: string, requestedThreadId?: string | null, 
 
   const subscribeToThreads = useCallback(() => {
     if (!activeAccount) return () => {};
-    const channel = supabase.channel('gmail-threads-realtime')
+    const channel = supabase.channel(uniqueRealtimeTopic('gmail-threads-realtime'))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'email_threads', filter: `gmail_account_id=eq.${activeAccount.id}` }, invalidateThreadData)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'email_messages', filter: `gmail_account_id=eq.${activeAccount.id}` }, () => { queryClient.invalidateQueries({ queryKey: ['gmail-messages'] }); })
       .subscribe();

@@ -110,7 +110,7 @@ afterEach(() => {
 describe('canais Realtime do Team Chat — log de CHANNEL_ERROR (E91)', () => {
   it('useTeamConversations loga CHANNEL_ERROR no canal da lista', async () => {
     renderHook(() => useTeamConversations(), { wrapper: wrapper(novoClient()) });
-    await waitFor(() => expect(h.channels.some(c => c.name === 'team-chat-updates')).toBe(true));
+    await waitFor(() => expect(h.channels.some(c => c.name.startsWith('team-chat-updates:'))).toBe(true));
 
     emit('team-chat-updates', 'CHANNEL_ERROR');
 
@@ -210,7 +210,7 @@ describe('canais Realtime do Team Chat — log de CHANNEL_ERROR (E91)', () => {
 
   it('nao loga quando o canal assina com sucesso', async () => {
     renderHook(() => useTeamConversations(), { wrapper: wrapper(novoClient()) });
-    await waitFor(() => expect(h.channels.some(c => c.name === 'team-chat-updates')).toBe(true));
+    await waitFor(() => expect(h.channels.some(c => c.name.startsWith('team-chat-updates:'))).toBe(true));
 
     emit('team-chat-updates', 'SUBSCRIBED');
 

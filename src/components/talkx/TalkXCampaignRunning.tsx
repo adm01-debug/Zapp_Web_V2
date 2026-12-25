@@ -1,5 +1,6 @@
 // TalkXCampaignRunning.tsx — E77: Tela "Campanha em Andamento"
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
+import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as ReTooltip, ResponsiveContainer } from 'recharts';
 import { CHART_TICK_FONT_SIZE, CHART_TOOLTIP_FONT_SIZE } from '@/lib/chart-theme';
@@ -438,7 +439,7 @@ function TabLogs({ campaignId, active, segmentName }: { campaignId: string; acti
 
     // Subscription realtime nos talkx_recipients desta campanha
     const ch = supabase
-      .channel(`talkx-logs-${campaignId}`)
+      .channel(uniqueRealtimeTopic(`talkx-logs-${campaignId}`))
       .on('postgres_changes', {
         event: 'UPDATE',
         schema: 'public',

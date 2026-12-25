@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
 
 export interface CallsKpi {
   total: number;
@@ -109,7 +110,7 @@ export function useCallsKpi({ period, channel, scope, enabled = true }: UseCalls
 
   useEffect(() => {
     const canal = supabase
-      .channel('calls-kpi-realtime')
+      .channel(uniqueRealtimeTopic('calls-kpi-realtime'))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'calls' }, () => {
         queryClient.invalidateQueries({ queryKey: ['calls-kpi'] });
       })
