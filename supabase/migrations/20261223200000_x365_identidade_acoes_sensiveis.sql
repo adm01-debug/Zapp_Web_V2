@@ -80,6 +80,12 @@ revoke all on public.reauth_confirmations from anon;
 grant select, insert, delete on public.reauth_confirmations to authenticated;
 grant all on public.reauth_confirmations to service_role;
 
+-- `auth.uid()` vive no schema `auth`, que authenticated nao alcanca por padrao
+-- nesta instalacao. Sem este grant, todo INSERT/SELECT com `auth.uid()` na
+-- policy falha com "permission denied for schema auth" e a reautenticacao
+-- nunca poderia ser gravada.
+grant usage on schema auth to authenticated, anon, service_role;
+
 -- Janela curta: 10 minutos. Suficiente para terminar a acao, curto demais para
 -- um notebook destravado virar admin.
 create or replace function public.require_recent_reauth(p_action text)
