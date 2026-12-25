@@ -81,7 +81,9 @@ export function useRolesPageState() {
   const handleAddRole = async () => {
     if (!selectedUser || !selectedRole) return;
     setUpdating(true);
-    const { error } = await supabase.rpc('admin_set_role', { _user_id: selectedUser, _role: selectedRole });
+    // E032: `admin_add_role` exige prova de identidade recente (o diálogo de
+    // reautenticação grava a prova antes de chamar esta função).
+    const { error } = await supabase.rpc('admin_add_role', { _user_id: selectedUser, _role: selectedRole });
     if (error) toast.error(roleChangeErrorMessage(error));
     else { toast.success('Role adicionada com sucesso'); setShowAddDialog(false); setSelectedUser(''); void fetchUsers(); }
     setUpdating(false);
@@ -90,9 +92,9 @@ export function useRolesPageState() {
   const handleRemoveRole = async () => {
     if (!userToRemove) return;
     setUpdating(true);
-    // `admin_set_role` não tem conceito de "sem role": remover = rebaixar para
-    // o piso mínimo ('agent'). A RPC recusa se isso zerar o último admin.
-    const { error } = await supabase.rpc('admin_set_role', { _user_id: userToRemove.user_id, _role: 'agent' });
+    // `admin_remove_role` rebaixa para o piso mínimo ('agent') com prova de
+    // identidade recente. A RPC recusa se isso zerar o último admin.
+    const { error } = await supabase.rpc('admin_remove_role', { _user_id: userToRemove.user_id });
     if (error) toast.error(roleChangeErrorMessage(error));
     else { toast.success('Role removida com sucesso'); setUserToRemove(null); void fetchUsers(); }
     setUpdating(false);
