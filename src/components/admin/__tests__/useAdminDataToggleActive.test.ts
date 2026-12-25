@@ -74,7 +74,7 @@ describe('useAdminData.handleToggleActive — revogação via contrato backend',
       await result.current.handleToggleActive(makeUser({ is_active: true }));
     });
 
-    expect(mockRpc).toHaveBeenCalledWith('admin_set_user_active', { _user_id: 'auth-1', _active: false });
+    expect(mockRpc).toHaveBeenCalledWith('admin_set_user_active', { _user_id: 'prof-1', _active: false });
     expect(mockInvoke).not.toHaveBeenCalled();
     await waitFor(() => expect(toast.success).toHaveBeenCalledTimes(1));
     expect(toast.error).not.toHaveBeenCalled();
@@ -86,7 +86,7 @@ describe('useAdminData.handleToggleActive — revogação via contrato backend',
       await result.current.handleToggleActive(makeUser({ is_active: false }));
     });
 
-    expect(mockRpc).toHaveBeenCalledWith('admin_set_user_active', { _user_id: 'auth-1', _active: true });
+    expect(mockRpc).toHaveBeenCalledWith('admin_set_user_active', { _user_id: 'prof-1', _active: true });
     expect(mockInvoke).not.toHaveBeenCalled();
     await waitFor(() => expect(toast.success).toHaveBeenCalledTimes(1));
     expect(toast.error).not.toHaveBeenCalled();
