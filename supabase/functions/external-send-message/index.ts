@@ -25,7 +25,8 @@
  *
  * Idempotencia: `request_id` + destinatario formam a chave do claim em
  * `external_message_log`. Repetir a mesma chamada (retry de webhook) devolve
- * `duplicate` em vez de mandar a mensagem duas vezes.
+ * `duplicate` em vez de mandar a mensagem duas vezes, com `duplicate_state`
+ * dizendo se a primeira ja saiu (`sent`) ou ainda esta saindo (`sending`).
  */
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import {
@@ -190,7 +191,10 @@ export async function loadProjectKeys(
   ttlMs = 60_000,
 ): Promise<ProjectKeyRow[]> {
   if (chavesCache !== null && chavesCache.expiraEm > now) return chavesCache.chaves;
-  const { data, error } = await supabase.from("external_project_keys").select("project,api_key_hash");
+  const { data, error } = await supabase
+    .from("external_project_keys")
+    .select("project,api_key_hash")
+    .eq("active", true);
   if (error !== null || data === null) {
     console.error("[external-send-message] chaves do canal ilegiveis:", error?.message ?? "sem dados");
     return [];
@@ -238,6 +242,23 @@ async function projetoDoPayload(
     return { response: errorResponse(decidido.erro, status, req) };
   }
   return { project: decidido.project };
+}
+
+/**
+ * Sistema com chave propria so opera enquanto o cadastro dele estiver ativo. A
+ * chave legada nao tem sistema amarrado: nela o slug e conferido em `projetoDaChave`.
+ */
+export async function recusaPorCadastro(
+  identity: SystemIdentity,
+  supabase: SupabaseClient,
+  req: Request,
+): Promise<Response | null> {
+  if (identity.project === null) return null;
+  const catalogo = await loadProjectCatalog(supabase);
+  if (catalogo.size === 0) return errorResponse("catalogo de projetos indisponivel", 503, req);
+  if (catalogo.has(identity.project)) return null;
+  console.warn("[external-send-message] sistema fora do cadastro ativo (403):", identity.project);
+  return errorResponse("sistema desativado no cadastro", 403, req);
 }
 
 /** Diferenca de slug valido x chave de outro sistema: 400 x 403. */
@@ -373,6 +394,8 @@ async function handleRequest(req: Request): Promise<Response> {
     console.warn("[external-send-message] chave de sistema recusada (401)");
     return errorResponse("nao autorizado", 401, req);
   }
+  const recusa = await recusaPorCadastro(identity, supabase, req);
+  if (recusa !== null) return recusa;
 
   const payload = raw as SendPayload;
 
@@ -565,11 +588,7 @@ async function handleSend(payload: SendPayload, ctx: SendCtx): Promise<Response>
       metadata: payload.metadata ?? null,
     });
     if (!claim.ok) {
-      results.push({
-        ref: target.ref,
-        status: "failed",
-        error_code: claim.reason === "error" ? "claim_failed" : "duplicate",
-      });
+      results.push(refusedClaimResult(target.ref, claim.reason));
       continue;
     }
     const tentativa = claim.claim;
@@ -916,6 +935,21 @@ interface ClaimedAttempt extends AttemptRow {
 export type ClaimAttemptResult =
   | { ok: true; claim: ClaimedAttempt }
   | { ok: false; reason: "sent_before" | "in_flight" | "error"; message?: string };
+
+/**
+ * Item da resposta quando o claim e recusado. `error_code` continua `duplicate`
+ * (quem ja consome nao muda); `duplicate_state` separa o que ja saiu do que
+ * ainda esta saindo, para o consumidor so dar por entregue o primeiro.
+ */
+export function refusedClaimResult(ref: string, reason: "sent_before" | "in_flight" | "error") {
+  if (reason === "error") return { ref, status: "failed", error_code: "claim_failed" };
+  return {
+    ref,
+    status: "failed",
+    error_code: "duplicate",
+    duplicate_state: reason === "sent_before" ? "sent" : "sending",
+  };
+}
 
 /** Tentativa presa em `sending` por mais que isso e considerada morta. */
 const RETRY_SENDING_AFTER_MS = 5 * 60 * 1000;
