@@ -165,10 +165,12 @@ INSERT INTO public.user_roles (user_id, role) VALUES
   ('$user_super', 'supervisor');
 SQL
 
-# Soma as 27 tabelas na sessao do papel informado.
+# Soma as tabelas na sessao do papel informado (lista de pares opcional).
 conta_total() {
   local sessao="$1" sql="" par t
-  for par in "${PARES[@]}"; do
+  local -a lista=("${PARES[@]}")
+  if [[ "${2:-}" == "copilot" ]]; then lista=("${PARES_COPILOT[@]}"); fi
+  for par in "${lista[@]}"; do
     t="${par%%|*}"
     sql="${sql}SELECT count(*) FROM public.$t;"
   done
@@ -221,8 +223,8 @@ assert_eq '4. anon segue sem ler (0 nas 27 tabelas)' '0' "$green_anon"
 # ── 5) as 27 politicas passaram a usar o helper ──────────────────────────────
 com_gate="$(psql_val "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND cmd='SELECT' AND qual LIKE '%user_has_any_app_role%'")"
 assert_eq '5. politicas de SELECT usando o helper' "$total" "$com_gate"
-sem_gate="$(psql_val "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND cmd='SELECT' AND qual = 'true'")"
-assert_eq '5. nenhuma politica de SELECT com qual = true sobrou' '0' "$sem_gate"
+sem_gate="$(psql_val "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND cmd='SELECT' AND qual = 'true' AND tablename NOT LIKE 'copilot%'")"
+assert_eq '5. nenhuma politica de SELECT com qual = true sobrou no escopo do gate' '0' "$sem_gate"
 helper_ok="$(psql_val "SELECT has_function_privilege('authenticated', 'public.user_has_any_app_role()', 'EXECUTE')::text")"
 assert_eq '6. authenticated tem EXECUTE no helper' 'true' "$helper_ok"
 helper_anon="$(psql_val "SELECT has_function_privilege('anon', 'public.user_has_any_app_role()', 'EXECUTE')::text")"
@@ -231,6 +233,21 @@ helper_pub="$(psql_val "SELECT EXISTS (SELECT 1 FROM aclexplode(coalesce((SELECT
 assert_eq '6. PUBLIC sem EXECUTE no helper' 'false' "$helper_pub"
 
 # ── 7) idempotencia ──────────────────────────────────────────────────────────
+# ── 9) complemento x359: as 7 tabelas public.copilot_* tambem fecham ─────────
+red_copilot="$(conta_total "$roleless_session" copilot)"
+assert_eq 'RED: sem papel le as 7 tabelas copilot (defeito vivo)' "$total_copilot" "$red_copilot"
+[[ -n "$migration_complemento" && -f "$migration_complemento" ]] || fail 'migration complemento nao encontrada'
+psql_exec < "$migration_complemento" >/dev/null || fail 'migration complemento nao aplicou'
+pass "migration complemento aplicada ($(basename "$migration_complemento"))"
+assert_eq '9. sem papel le 0 nas 7 tabelas copilot' '0' "$(conta_total "$roleless_session" copilot)"
+assert_eq '9. agente continua lendo as 7 tabelas copilot' "$total_copilot" "$(conta_total "$agent_session" copilot)"
+assert_eq '9. admin continua lendo as 7 tabelas copilot' "$total_copilot" "$(conta_total "$admin_session" copilot)"
+assert_eq '9. anon segue sem ler as 7 tabelas copilot' '0' "$(conta_total "$anon_session" copilot)"
+copilot_gate="$(psql_val "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND tablename LIKE 'copilot\\_%' AND cmd='SELECT' AND qual='true'")"
+assert_eq '9. nenhuma politica SELECT true sobrou em public.copilot_*' '0' "$copilot_gate"
+psql_exec < "$migration_complemento" >/dev/null || fail 'migration complemento nao reaplicou (idempotencia)'
+pass '9. migration complemento reaplicada sem erro (idempotencia)'
+
 psql_exec < "$migration_gate" >/dev/null || fail 'migration do gate nao reaplicou (idempotencia)'
 pass 'migration do gate reaplicada sem erro (idempotencia)'
 again="$(conta_total "$roleless_session")"
@@ -240,7 +257,11 @@ assert_eq '7. sem papel segue lendo 0 apos reaplicar' '0' "$again"
 # O cabecalho da migration traz o rollback em duas partes (modelo 20261006141643): a prosa em
 # '-- Rollback:' e, logo abaixo, '-- Rollback (SQL executavel, na ordem):' com uma instrucao por
 # linha prefixada por '--   '. Executamos exatamente essas instrucoes, na ordem.
-rollback_sql="$(awk '/^-- Rollback \(SQL execut/ {f=1; next} f && /^--   / {sub(/^--   /,""); print}' "$migration_gate")"
+rollback_complemento="$(awk '/^-- Rollback \(SQL execut/ {f=1; next} f && /^--   / {sub(/^--   /,""); if ($0 !~ /^(DROP|CREATE|ALTER|GRANT|REVOKE|INSERT|COMMENT|SET)\b/) next; print}' "$migration_complemento")"
+[[ -n "$rollback_complemento" ]] || fail 'Rollback do complemento vazio'
+echo "$rollback_complemento" | psql_exec >/dev/null || fail 'Rollback do complemento nao executou'
+pass 'Rollback do complemento executou'
+rollback_sql="$(awk '/^-- Rollback \(SQL execut/ {f=1; next} f && /^--   / {sub(/^--   /,""); if ($0 !~ /^(DROP|CREATE|ALTER|GRANT|REVOKE|INSERT|COMMENT|SET)\b/) next; print}' "$migration_gate")"
 [[ -n "$rollback_sql" ]] || fail 'Rollback do cabecalho vazio (sem SQL executavel)'
 echo "$rollback_sql" | psql_exec >/dev/null || fail 'Rollback do cabecalho nao executou'
 pass 'Rollback do cabecalho executou'
