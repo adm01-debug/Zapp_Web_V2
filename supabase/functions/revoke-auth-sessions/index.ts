@@ -105,6 +105,17 @@ export function decodeJwtClaims(token: string): Record<string, unknown> {
   }
 }
 
+/**
+ * O ?ltimo octeto de um IPv4 vira 0 ("203.0.113.77" -> "203.0.113.0"): a trilha guarda a
+ * REDE de origem, n?o o dispositivo da pessoa (audit_logs fica retido e ? lida por
+ * supervisores). IPv6 fica como veio: zerar o prefixo mudaria o significado da origem.
+ */
+export function maskAuditIP(ip: string): string {
+  const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.\d{1,3}$/.exec(ip ?? "");
+  if (v4) return `${v4[1]}.${v4[2]}.${v4[3]}.0`;
+  return ip ?? "";
+}
+
 /** Linha de auditoria de uma revogação bem-sucedida. Campos decididos aqui, sem rede,
  *  para poderem ser provados por teste. NUNCA carrega token/JWT/sessão em claro —
  *  o ator e o alvo são referidos por uuid. */
@@ -137,7 +148,7 @@ export function buildRevocationAudit(
     entity_type: "auth_session",
     entity_id: entityId,
     details: { scope: plan.scope, target_user_id: targetUserId, revoked },
-    ip_address: ip,
+    ip_address: maskAuditIP(ip),
   };
 }
 
