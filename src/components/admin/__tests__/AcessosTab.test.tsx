@@ -7,22 +7,15 @@
  * (vermelho): `AcessosTab` não existia.
  *
  * Mock só no limite (cliente Supabase): a tela e o hook reais rodam; o teste controla o
- * `from(...).select(...)` e o `rpc`. As linhas usam os nomes e tipos exatos das colunas.
+ * `rpc`. As linhas usam o formato EXATO que a RPC devolve: e-mail mascarado e sem IP.
  */
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
-const { mockRpc, mockLimit } = vi.hoisted(() => ({ mockRpc: vi.fn(), mockLimit: vi.fn() }));
+const { mockRpc, mockFrom } = vi.hoisted(() => ({ mockRpc: vi.fn(), mockFrom: vi.fn() }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: {
-    rpc: mockRpc,
-    from: () => ({
-      select: () => ({
-        order: () => ({ limit: mockLimit }),
-      }),
-    }),
-  },
+  supabase: { rpc: mockRpc, from: mockFrom },
 }));
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
@@ -30,11 +23,10 @@ import { AcessosTab } from '../AcessosTab';
 import { TestQueryWrapper } from '@/test/mocks/queryClient';
 import { toast } from 'sonner';
 
-/** Linha de `public.login_attempts` travada (locked_until no futuro). */
+/** Linha de `admin_login_attempts` travada (locked_until no futuro). */
 const BLOQUEADO = {
   id: '11111111-1111-4111-8111-111111111111',
-  email: 'atendente@exemplo.com.br',
-  ip_address: '200.200.200.1',
+  email_masked: 'a***@exemplo.com.br',
   attempt_count: 5,
   last_attempt_at: '2026-12-06T02:00:00.000Z',
   locked_until: '2099-01-01T00:00:00.000Z',
@@ -43,8 +35,7 @@ const BLOQUEADO = {
 /** Linha com tentativas falhas, mas já fora do bloqueio. */
 const LIVRE = {
   id: '22222222-2222-4222-8222-222222222222',
-  email: 'supervisor@exemplo.com.br',
-  ip_address: null,
+  email_masked: 's***@exemplo.com.br',
   attempt_count: 2,
   last_attempt_at: '2026-11-12T22:54:50.000Z',
   locked_until: null,
@@ -56,8 +47,15 @@ function renderTab(isAdmin = true) {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mockLimit.mockResolvedValue({ data: [BLOQUEADO, LIVRE], error: null });
-  mockRpc.mockResolvedValue({ data: null, error: null });
+  // RPC de leitura responde; desbloqueio responde vazio.
+  mockRpc.mockImplementation((fn: string) =>
+    fn === 'admin_login_attempts'
+      ? Promise.resolve({ data: [BLOQUEADO, LIVRE], error: null })
+      : Promise.resolve({ data: null, error: null }),
+  );
+  mockFrom.mockImplementation(() => {
+    throw new Error('a tela nao pode ler login_attempts direto (E030)');
+  });
 });
 
 describe('AcessosTab — tentativas de login e desbloqueio', () => {
@@ -85,17 +83,21 @@ describe('AcessosTab — tentativas de login e desbloqueio', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Desbloquear' }));
 
     await waitFor(() =>
-      expect(mockRpc).toHaveBeenCalledWith('admin_unlock_login', { p_email: 'atendente@exemplo.com.br' }),
+      expect(mockRpc).toHaveBeenCalledWith('admin_unlock_login', { p_email: 'a***@exemplo.com.br' }),
     );
     expect(toast.success).toHaveBeenCalled();
   });
 
   it('erro da RPC não vira sucesso silencioso', async () => {
-    mockRpc.mockResolvedValue({ data: null, error: { message: 'admin_required', code: '42501' } });
+    mockRpc.mockImplementation((fn: string) =>
+      fn === 'admin_login_attempts'
+        ? Promise.resolve({ data: [BLOQUEADO, LIVRE], error: null })
+        : Promise.resolve({ data: null, error: { message: 'admin_required', code: '42501' } }),
+    );
     renderTab();
 
-    await waitFor(() => expect(screen.getByText('atendente@exemplo.com.br')).toBeTruthy());
-    fireEvent.click(screen.getByLabelText('Desbloquear acesso de atendente@exemplo.com.br'));
+    await waitFor(() => expect(screen.getByText('a***@exemplo.com.br')).toBeTruthy());
+    fireEvent.click(screen.getByLabelText('Desbloquear acesso de a***@exemplo.com.br'));
     fireEvent.click(screen.getByRole('button', { name: 'Desbloquear' }));
 
     await waitFor(() => expect(toast.error).toHaveBeenCalled());
@@ -105,12 +107,12 @@ describe('AcessosTab — tentativas de login e desbloqueio', () => {
   it('supervisor (não admin) vê a lista e NÃO vê o botão — a RPC recusaria', async () => {
     renderTab(false);
 
-    await waitFor(() => expect(screen.getByText('atendente@exemplo.com.br')).toBeTruthy());
-    expect(screen.queryByLabelText('Desbloquear acesso de atendente@exemplo.com.br')).toBeNull();
+    await waitFor(() => expect(screen.getByText('a***@exemplo.com.br')).toBeTruthy());
+    expect(screen.queryByLabelText('Desbloquear acesso de a***@exemplo.com.br')).toBeNull();
   });
 
   it('erro de leitura fica na tela em vez de lista vazia', async () => {
-    mockLimit.mockResolvedValue({ data: null, error: { message: 'permission denied for table login_attempts', code: '42501' } });
+    mockRpc.mockResolvedValue({ data: null, error: { message: 'admin_or_supervisor_required', code: '42501' } });
     renderTab();
 
     await waitFor(() => expect(screen.getByTestId('acessos-erro')).toBeTruthy());
@@ -118,7 +120,7 @@ describe('AcessosTab — tentativas de login e desbloqueio', () => {
   });
 
   it('nenhuma tentativa registrada é estado próprio', async () => {
-    mockLimit.mockResolvedValue({ data: [], error: null });
+    mockRpc.mockResolvedValue({ data: [], error: null });
     renderTab();
 
     await waitFor(() => expect(screen.getByText('Nenhuma tentativa de login registrada.')).toBeTruthy());

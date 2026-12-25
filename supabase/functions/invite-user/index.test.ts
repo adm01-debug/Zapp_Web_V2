@@ -18,6 +18,8 @@ function makeCaller(opts: {
   user?: { id: string } | null;
   roles?: string[];
   roleError?: boolean;
+  rpcError?: boolean;
+  rpcCalls?: Array<{ fn: string; args: Record<string, unknown> }>;
   // deno-lint-ignore no-explicit-any
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
 } = {}): any {
@@ -28,6 +30,12 @@ function makeCaller(opts: {
           data: { user: opts.user ?? null },
           error: opts.user ? null : new Error("no user"),
         }),
+    },
+    // E030: o papel e atribuido por admin_set_role com o JWT do chamador.
+    rpc: (fn: string, args: Record<string, unknown>) => {
+      opts.rpcCalls?.push({ fn, args });
+      if (opts.rpcError) return Promise.resolve({ data: null, error: { message: "admin_required" } });
+      return Promise.resolve({ data: [], error: null });
     },
     from(_table: string) {
       // deno-lint-ignore no-explicit-any
@@ -56,6 +64,8 @@ function makeAdmin(opts: {
   roleUpdateRows?: { id: string }[];
   roleAssignError?: boolean;
   auditError?: boolean;
+  trustedDomains?: string[];
+  trustedDomainsError?: boolean;
 } = {}) {
   const calls: string[] = [];
   const invites: Array<{ email: string; options: Record<string, unknown> | undefined }> = [];
@@ -125,6 +135,18 @@ function makeAdmin(opts: {
       return b;
     },
   };
+  // E030: lista de dominios confiaveis lida pela RPC (adminClient.rpc).
+  admin.rpc = (fn: string, _args: Record<string, unknown> = {}) => {
+    calls.push(`rpc:${fn}`);
+    if (fn === "trusted_domains_effective") {
+      return Promise.resolve({
+        data: opts.trustedDomains ?? ["promobrindes.com.br"],
+        error: opts.trustedDomainsError ? { message: "boom" } : null,
+      });
+    }
+    return Promise.resolve({ data: null, error: null });
+  };
+
   return { admin, calls, invites, state };
 }
 
