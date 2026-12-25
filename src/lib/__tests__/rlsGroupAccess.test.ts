@@ -69,7 +69,10 @@ describe('RLS real: whatsapp_groups (schema resolvido das migrations)', () => {
     expect(select.length).toBeGreaterThan(0);
     for (const p of select) {
       expect(p.roles).toContain('authenticated');
-      expect(comandoProtegido(select, 'SELECT', GATE_DE_PAPEL), `${p.name} abriu SELECT para todos`).toBe(true);
+      // A policy de admin ("Admins can manage whatsapp groups") tem gate proprio e
+      // continua valida; o que nao pode sobrar e leitura liberada para a conta sem papel.
+      const gate = GATE_DE_PAPEL.test(p.using ?? '') || ADMIN_OU_SUPERVISOR.test(p.using ?? '');
+      expect(gate, `${p.name} abriu SELECT para todos`).toBe(true);
     }
   });
 
