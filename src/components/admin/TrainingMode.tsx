@@ -46,66 +46,14 @@ const SCENARIOS = [
 ];
 
 /**
- * Avaliação do Modo Treinamento: a nota sai do que o atendente ESCREVEU.
- *
- * Antes esta nota era sorteada (`Math.random()`, depois `secureRandomFloat()`) e o
- * número era gravado em `training_sessions.score` com um feedback falando em "boa
- * empatia e resolução" — avaliação de desempenho que não media nada (R2-AUTH-037).
- *
- * Agora cada resposta do atendente é medida em três critérios observáveis no texto e a
- * nota é a fração de critérios atendidos, na mesma faixa 40..100 que a tela já usava.
- * Mesmo texto => mesma nota. É uma heurística de texto (não há modelo de linguagem
- * aqui), e o feedback diz exatamente qual critério faltou.
+ * Modo Treinamento. A nota nao e calculada aqui: ao terminar o cenario o componente
+ * chama a RPC `complete_training_session`, e o servidor mede as respostas do atendente
+ * (detalhe, proximo passo e empatia) na mesma faixa 40..100 que a tela sempre mostrou.
+ * Antes esta nota era sorteada (`Math.random()`, depois `secureRandomFloat()`), o que
+ * nao media nada (R2-AUTH-037); depois foi medida no proprio navegador, que ainda podia
+ * gravar a nota por UPDATE direto (E029). Agora nem o calculo nem a gravacao passam
+ * pelo cliente.
  */
-const CRITERIOS_TREINAMENTO = ['detalhe', 'acao', 'empatia'] as const;
-type CriterioTreinamento = (typeof CRITERIOS_TREINAMENTO)[number];
-
-const FALTAS: Record<CriterioTreinamento, string> = {
-  detalhe: 'detalhar mais a resposta',
-  acao: 'declarar o próximo passo',
-  empatia: 'reconhecer a situação do cliente',
-};
-
-/** Resposta desenvolvida (não monossílabo). */
-const MIN_DETALHE = 60;
-/** Assume o caso e diz o que vai fazer. */
-const RE_ACAO = /\b(vou|irei|vamos|encaminh\w*|verific\w*|resolv\w*|solucion\w*|providenci\w*|ajust\w*|chec\w*|analis\w*)\b/i;
-/** Reconhece a situação do cliente. */
-const RE_EMPATIA = /\b(entendo|entendi|compreendo|compreendi|desculpe|desculpa|sinto muito|lamento|imagino)\b/i;
-
-function criteriosAtendidos(resposta: string): CriterioTreinamento[] {
-  const texto = resposta.trim();
-  const atendidos: CriterioTreinamento[] = [];
-  if (texto.length >= MIN_DETALHE) atendidos.push('detalhe');
-  if (RE_ACAO.test(texto)) atendidos.push('acao');
-  if (RE_EMPATIA.test(texto)) atendidos.push('empatia');
-  return atendidos;
-}
-
-function listar(itens: string[]): string {
-  if (itens.length === 1) return itens[0];
-  return `${itens.slice(0, -1).join(', ')} e ${itens[itens.length - 1]}`;
-}
-
-function avaliarTreinamento(respostasDoAtendente: string[]): { score: number; feedback: string } {
-  if (respostasDoAtendente.length === 0) {
-    return { score: 40, feedback: 'Nenhuma resposta do atendente foi registrada nesta sessão.' };
-  }
-
-  const total = CRITERIOS_TREINAMENTO.length * respostasDoAtendente.length;
-  const atendidos = respostasDoAtendente.reduce((soma, r) => soma + criteriosAtendidos(r).length, 0);
-  const score = Math.min(100, Math.max(40, 40 + Math.round((60 * atendidos) / total)));
-
-  if (score >= 80) {
-    return { score, feedback: 'Excelente! Respostas completas, com empatia e próximo passo claro.' };
-  }
-
-  const faltando = CRITERIOS_TREINAMENTO.filter(c => !respostasDoAtendente.every(r => criteriosAtendidos(r).includes(c)))
-    .map(c => FALTAS[c]);
-  const prefixo = score >= 60 ? 'Bom, mas faltou' : 'Precisa melhorar: faltou';
-  return { score, feedback: `${prefixo} ${listar(faltando)}.` };
-}
-
 export function TrainingMode() {
   const [activeSession, setActiveSession] = useState<string | null>(null);
   const [scenario, setScenario] = useState<typeof SCENARIOS[0] | null>(null);
@@ -113,6 +61,7 @@ export function TrainingMode() {
   const [input, setInput] = useState('');
   const [customerStep, setCustomerStep] = useState(0);
   const [score, setScore] = useState<number | null>(null);
+  const [concluindo, setConcluindo] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [sessions, setSessions] = useState<TrainingSession[]>([]);
   const [profileId, setProfileId] = useState<string | null>(null);
@@ -185,22 +134,27 @@ export function TrainingMode() {
 
     // Complete if all steps done
     if (customerStep >= scenario.customerScript.length) {
-      // Nota do treinamento: vem das respostas que o atendente escreveu (critérios em
-      // `avaliarTreinamento`), inteiro na faixa 40..100, gravado em
-      // `training_sessions.score` — nada de sorteio (R2-AUTH-037).
-      const respostasDoAtendente = newMessages.filter(m => m.role === 'agent').map(m => m.content);
-      const { score: finalScore, feedback: fb } = avaliarTreinamento(respostasDoAtendente);
-      setScore(finalScore);
-      setFeedback(fb);
-
-      await supabase.from('training_sessions').update({
-        score: finalScore,
-        feedback: fb,
-        status: 'completed',
-        completed_at: new Date().toISOString(),
-      }).eq('id', activeSession);
-
-      loadSessions();
+      // Nota do treinamento: quem calcula e grava e o servidor, pela RPC
+      // `complete_training_session` (E029), com as mesmas regras de
+      // `training_session_score` (migration 20261223170000). O navegador nao tem
+      // mais permissao de UPDATE em score/feedback/status/completed_at.
+      setConcluindo(true);
+      try {
+        const { data, error } = await supabase.rpc('complete_training_session', {
+          p_session_id: activeSession,
+        });
+        if (error) throw error;
+        const resultado = Array.isArray(data) ? data[0] : data;
+        setScore(resultado?.score ?? null);
+        setFeedback(resultado?.feedback ?? '');
+      } catch (erro) {
+        toast.error('Não foi possível concluir o treinamento', {
+          description: erro instanceof Error ? erro.message : String(erro),
+        });
+      } finally {
+        setConcluindo(false);
+        loadSessions();
+      }
     }
   };
 
@@ -297,6 +251,9 @@ export function TrainingMode() {
                   {score}/100
                 </div>
                 <p className="text-sm">{feedback}</p>
+                <p className="text-3xs text-muted-foreground">
+                  Nota calculada pelo servidor a partir das respostas desta sessão.
+                </p>
                 <Button size="sm" onClick={() => { setScenario(null); setMessages([]); setActiveSession(null); }}>
                   Novo cenário
                 </Button>
@@ -311,7 +268,12 @@ export function TrainingMode() {
                   className="text-sm"
                   onKeyDown={e => e.key === 'Enter' && sendResponse()}
                 />
-                <Button size="icon" aria-label="Enviar resposta" onClick={sendResponse} disabled={!input.trim()}>
+                <Button
+                  size="icon"
+                  aria-label="Enviar resposta"
+                  onClick={sendResponse}
+                  disabled={!input.trim() || concluindo}
+                >
                   <Send className="w-4 h-4" />
                 </Button>
               </div>
