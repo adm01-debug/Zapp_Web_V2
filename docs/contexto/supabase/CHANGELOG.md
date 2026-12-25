@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 14:35 UTC
+
+- **functions** alterado (2): `public.sla_monitor_check()`, `public.zapp_publicar_sinalizou_fechamento()`
+- **migrations** adicionado (1): `20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato`
+
 ## 2026-12-24 23:28 UTC
 
 - **colunas** adicionado (12): `public.ai_suggestion_outcomes.capability`, `public.ai_suggestion_outcomes.contact_id`, `public.ai_suggestion_outcomes.created_at`, `public.ai_suggestion_outcomes.created_by`, `public.ai_suggestion_outcomes.discard_reason`, `public.ai_suggestion_outcomes.event`, `public.ai_suggestion_outcomes.id`, `public.ai_suggestion_outcomes.latency_ms`, `public.ai_suggestion_outcomes.request_id`, `public.ai_suggestion_outcomes.suggestion_count`, `public.ai_suggestion_outcomes.suggestion_index`, `public.ai_suggestion_outcomes.suggestion_type`

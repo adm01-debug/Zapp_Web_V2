@@ -83487,7 +83487,7 @@
           "code": [
             {
               "file": "src/hooks/business/useWarRoomAlerts.ts",
-              "hits": 1
+              "hits": 2
             },
             {
               "file": "src/lib/slaIncidentKey.ts",
@@ -92589,7 +92589,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "b9412a272d2b47a3",
+        "definition_sha": "43f4a3ff95a7aece",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -115173,6 +115173,11 @@
         "statements": 2,
         "statements_sha": "5bfc61fd1f68fd8f",
         "version": "20261221170000"
+      },
+      {
+        "name": "integ_zapp_sinalizou_fechamento_sem_singu_contato",
+        "statements": null,
+        "version": "20261221200000"
       },
       {
         "name": "ia060_utilidade_da_ia",
