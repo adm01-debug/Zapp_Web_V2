@@ -2,9 +2,9 @@
  * Dados simulados do RADAR para as telas de funil, melhoria continua e
  * role-play enquanto o backend dessas frentes nao existe.
  *
- * Ligado por padrao: sem VITE_RADAR_MOCK definida, as telas usam estes dados
- * em vez de chamar uma rota que nao responde. Para apontar ao backend real,
- * defina `VITE_RADAR_MOCK=false` — os hooks passam a fazer o fetch normal.
+ * Desligado por padrao: o atendente nao pode ver numero inventado como se fosse
+ * real. Para demonstracao, defina `VITE_RADAR_MOCK=true`; o painel avisa que os
+ * dados sao simulados.
  *
  * Este arquivo e a unica fonte dos numeros falsos: os hooks so o consomem.
  */
@@ -18,7 +18,7 @@ import type {
 
 export function radarMockEnabled(): boolean {
   const v = import.meta.env.VITE_RADAR_MOCK;
-  return !(v === 'false' || v === '0');
+  return v === 'true' || v === '1';
 }
 
 /** Espera artificial para a UI exercitar o estado de carregamento. */
