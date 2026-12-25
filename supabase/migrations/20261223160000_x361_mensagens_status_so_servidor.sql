@@ -21,9 +21,9 @@
 --        is_deleted   -> src/services/chat.service.ts:57,
 --                        src/components/inbox/chat/MessageHoverToolbar.tsx:81,
 --                        src/hooks/chat/useFilesActions.ts:50
---                        (content fica FORA: o tombstone '[Mensagem apagada]' e aplicado
---                        pelo gatilho trg_guard_message_e028_soft_delete, entao o cliente
---                        nao precisa — nem consegue — reescrever texto de mensagem)
+--                        (content fica FORA do grant: o tombstone '[Mensagem apagada]' e
+--                        aplicado pelo gatilho trg_guard_message_e028_soft_delete, entao o
+--                        cliente nao precisa — nem consegue — reescrever texto de mensagem)
 --      O front nao faz INSERT nem escreve status/sender/agent_id/external_id em lugar
 --      nenhum (varredura de `from('messages')` em src/): todas as escritas de status sao
 --      da Edge com service_role (evolution-webhook-*), que nao passa por este REVOKE.
@@ -69,9 +69,15 @@ BEGIN
     RAISE EXCEPTION 'message_undelete_forbidden' USING ERRCODE = '42501';
   END IF;
 
-  IF TG_OP = 'UPDATE' AND NEW.is_deleted AND NOT OLD.is_deleted
-     AND NEW.content IS DISTINCT FROM '[Mensagem apagada]' THEN
-    RAISE EXCEPTION 'message_soft_delete_tombstone_required' USING ERRCODE = '42501';
+  -- O cliente nao tem privilegio em content, entao nao manda o texto do tombstone: o
+  -- servidor aplica. Content que veio diferente do tombstone na mesma ordem de apagar e
+  -- recusado (nao se apaga e reescreve ao mesmo tempo).
+  IF TG_OP = 'UPDATE' AND NEW.is_deleted AND NOT OLD.is_deleted THEN
+    IF NEW.content IS DISTINCT FROM OLD.content
+       AND NEW.content IS DISTINCT FROM '[Mensagem apagada]' THEN
+      RAISE EXCEPTION 'message_soft_delete_tombstone_required' USING ERRCODE = '42501';
+    END IF;
+    NEW.content := '[Mensagem apagada]';
   END IF;
 
   RETURN NEW;

@@ -362,11 +362,9 @@ expect_value 'B9 apagar mensagem continua funcionando (is_deleted, tombstone apl
 expect_error 'B10 desfazer soft delete e recusado (message_undelete_forbidden)' \
   'message_undelete_forbidden' \
   "$(as_alice "UPDATE public.messages SET is_deleted = false WHERE id = '$M_DELETED'")"
-expect_error 'B11 trocar is_deleted com conteudo inventado e recusado (tombstone obrigatorio)' \
-  'either permission denied or tombstone' \
-  "$(as_alice "UPDATE public.messages SET is_deleted = true, content = 'texto vivo' WHERE id = '$M_HIDDEN'")" \
-  2>/dev/null || true
-
+expect_error 'B11 trocar is_deleted junto com content e recusado (content sem privilegio)' \
+  'permission denied for table messages' \
+  "$(as_alice "UPDATE public.messages SET is_deleted = true, content = 'texto vivo' WHERE id = '$M_HIDDEN'")"
 expect_value 'B12 envio pela RPC enqueue_outbound_message funciona e nasce sending' 'sending|agent' \
   "$(as_alice "SELECT (public.enqueue_outbound_message('c0000000-0000-0000-0000-000000000001'::uuid, 'dddddddd-0000-0000-0000-000000000001'::uuid, 'enviado pela rpc')).status || '|' || (SELECT sender FROM public.messages WHERE client_message_id = 'dddddddd-0000-0000-0000-000000000001')")"
 expect_value 'B13 o envio pela RPC grava agent_id do proprio atendente' 'a0000000-0000-0000-0000-000000000001' \
