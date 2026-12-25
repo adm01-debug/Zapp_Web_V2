@@ -152,6 +152,47 @@ export function buildRevocationAudit(
   };
 }
 
+/**
+ * E030: linha de auditoria da NEGACAO pela matriz de papeis. Tentativa de revogar a
+ * sessao de um terceiro fora do alcance do papel fica registrada (quem tentou, contra
+ * quem, com que papeis), para a trilha nao mostrar so o que deu certo.
+ */
+export interface RevocationDeniedAuditRow {
+  user_id: string;
+  action: "auth_sessions_revoke_denied";
+  entity_type: "auth_session";
+  entity_id: string | null;
+  details: {
+    target_user_id: string;
+    caller_role: AppRole | null;
+    target_role: AppRole | null;
+    scope: Scope;
+  };
+  ip_address: string;
+}
+
+export function buildRevocationDeniedAudit(
+  callerId: string,
+  targetUserId: string,
+  callerRole: AppRole | null,
+  targetRole: AppRole | null,
+  ip: string,
+): RevocationDeniedAuditRow {
+  return {
+    user_id: callerId,
+    action: "auth_sessions_revoke_denied",
+    entity_type: "auth_session",
+    entity_id: null,
+    details: {
+      target_user_id: targetUserId,
+      caller_role: callerRole,
+      target_role: targetRole,
+      scope: "global",
+    },
+    ip_address: maskAuditIP(ip),
+  };
+}
+
 /** Cliente mínimo necessário para gravar a auditoria (a service role real satisfaz). */
 export interface AuditSink {
   from(table: string): {
