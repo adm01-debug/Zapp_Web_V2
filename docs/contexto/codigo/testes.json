@@ -23707,11 +23707,11 @@
   {
    "arquivo": "src/lib/__tests__/tag-colors.test.ts",
    "tipo": "unit",
-   "linhas": 26,
+   "linhas": 54,
    "testa": [
     "src/lib/tag-colors.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/lib/__tests__/tags.test.ts",

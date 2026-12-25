@@ -5811,10 +5811,11 @@
    "arquivo": "src/lib/tag-colors.ts",
    "camada": "lib",
    "exports": [
+    "TAG_PALETA",
     "getTagColor"
    ],
    "export_default": null,
-   "linhas": 34,
+   "linhas": 38,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

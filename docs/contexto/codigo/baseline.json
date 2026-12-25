@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7e7c35f20f20b95df6562e01df2fc5e4a0b1dd17",
+  "commit": "d85cd2f7d388805600d2e6f902b8453e3c33f01d",
   "branch": "main",
-  "data_commit": "2026-12-25T03:40:19Z",
+  "data_commit": "2026-12-25T05:02:07Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d85cd2f7",
+    "data": "2026-12-25",
+    "assunto": "feat(etiquetas): E27 cor derivada do nome (fim do indigo unico no filtro) (#3941)"
+   },
    {
     "sha": "7e7c35f2",
     "data": "2026-12-25",
@@ -126,11 +131,6 @@
     "sha": "b5cac104",
     "data": "2026-12-23",
     "assunto": "fix(chat): devolve a altura dos botões acima do campo de resposta (#4479)"
-   },
-   {
-    "sha": "bc48155a",
-    "data": "2026-12-23",
-    "assunto": "docs(design): auditoria de refinamento e plano de 150 etapas (#4478)"
    }
   ],
   "arquivos_mudados_7d": 533,
@@ -189,11 +189,11 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 135
+    "mudancas": 136
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 128
+    "mudancas": 125
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15615,
   "arquivos_codigo": 5721,
-  "linhas_codigo": 1052263,
+  "linhas_codigo": 1052295,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -800,7 +800,7 @@
   },
   "src/lib": {
    "arquivos": 340,
-   "linhas": 43879
+   "linhas": 43911
   },
   "src/main.tsx": {
    "arquivos": 1,
