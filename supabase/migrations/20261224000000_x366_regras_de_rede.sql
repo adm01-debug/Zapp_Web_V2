@@ -323,55 +323,41 @@ as $function$
 declare
   v_new_count     INTEGER;
   v_locked_until  TIMESTAMP WITH TIME ZONE;
+  v_last_attempt  TIMESTAMP WITH TIME ZONE;
   v_janela        CONSTANT INTERVAL := INTERVAL '60 minutes';
   v_max_attempts  CONSTANT INTEGER := 5;
   v_teto_minutos  CONSTANT INTEGER := 15;
 begin
-  INSERT INTO public.login_attempts AS la (
-    email, ip_address, user_agent, attempt_count, last_attempt_at, updated_at
-  ) VALUES (
-    LOWER(BTRIM(p_email)), p_ip_address, p_user_agent, 1, now(), now()
-  )
-  ON CONFLICT (email) DO UPDATE
-    SET attempt_count = CASE
-          -- Falha nova depois da janela: recomeça em 1.
-          WHEN la.last_attempt_at < now() - v_janela
-            THEN 1
-          -- Falha nova enquanto o bloqueio corre: não estica o bloqueio.
-          WHEN la.locked_until IS NOT NULL AND la.locked_until > now()
-            THEN la.attempt_count
-          -- Qualquer outra: sobe. Bloqueio vencido NÃO zera — só acumula.
-          ELSE LEAST(la.attempt_count + 1, 10000)
-        END,
-        locked_until = CASE
-          WHEN la.last_attempt_at < now() - v_janela
-            THEN NULL
-          WHEN la.locked_until IS NOT NULL AND la.locked_until > now()
-            THEN la.locked_until
-          -- Bloqueio vencido: mantem o carimbo e o escalonamento abaixo
-          -- atualiza para a proxima faixa; com NULL o reenvio repetia 1 min.
-          ELSE la.locked_until
-        END,
-        last_attempt_at = now(),
-        ip_address      = COALESCE(EXCLUDED.ip_address, la.ip_address),
-        user_agent      = COALESCE(EXCLUDED.user_agent, la.user_agent),
-        updated_at      = now()
-  RETURNING la.attempt_count, la.locked_until
-  INTO v_new_count, v_locked_until;
+  SELECT la.attempt_count, la.locked_until, la.last_attempt_at
+  INTO v_new_count, v_locked_until, v_last_attempt
+  FROM public.login_attempts la
+  WHERE la.email = LOWER(BTRIM(p_email))
+  FOR UPDATE;
 
-  -- Escalona ao estourar o teto. O caso "ja bloqueado" sai antes: o
-  -- `locked_until` foi preservado no UPDATE e o RETURNING o trouxe de volta.
-  IF v_new_count >= v_max_attempts
-     AND (v_locked_until IS NULL OR v_locked_until <= now()) THEN
-    v_locked_until := now() + (
-      LEAST(
-        POWER(2, LEAST(v_new_count - v_max_attempts, 10))::INTEGER,
-        v_teto_minutos
-      ) * INTERVAL '1 minute'
-    );
+  IF v_new_count IS NULL THEN
+    -- Primeira falha conhecida deste e-mail.
+    INSERT INTO public.login_attempts (email, ip_address, user_agent, attempt_count,
+                                       last_attempt_at, updated_at)
+    VALUES (LOWER(BTRIM(p_email)), p_ip_address, p_user_agent, 1, now(), now());
+    v_new_count := 1;
+    v_locked_until := NULL;
+  ELSE
+    -- Fora da janela: recomeca em 1. Dentro dela: acumula (bloqueio vencido
+    -- NAO zera). Bloqueio vigente fica intacto aqui; quem estica e o
+    -- escalonamento abaixo, sempre para frente.
+    IF v_last_attempt < now() - v_janela THEN
+      v_new_count := 1;
+      v_locked_until := NULL;
+    ELSE
+      v_new_count := LEAST(v_new_count + 1, 10000);
+    END IF;
+
     UPDATE public.login_attempts
-    SET locked_until = v_locked_until,
-        updated_at   = now()
+    SET attempt_count   = v_new_count,
+        last_attempt_at = now(),
+        ip_address      = COALESCE(p_ip_address, ip_address),
+        user_agent      = COALESCE(p_user_agent, user_agent),
+        updated_at      = now()
     WHERE email = LOWER(BTRIM(p_email));
   END IF;
 
