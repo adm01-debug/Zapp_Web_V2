@@ -83,7 +83,11 @@ vi.mock('@/integrations/supabase/client', () => {
         if (estado.erroDoServidor) {
           return Promise.resolve({ data: null, error: { message: estado.erroDoServidor.message } });
         }
-        const nota = estado.notaDoServidor ?? { score: 40, feedback: '' };
+        const gravadas = [...estado.atualizacoes].reverse().find(u => Array.isArray(u.messages));
+        const respostas = ((gravadas?.messages as { role: string; content: string }[] | undefined) ?? [])
+          .filter(m => m.role === 'agent')
+          .map(m => m.content);
+        const nota = estado.notaDoServidor ?? estado.calcularNota(respostas);
         return Promise.resolve({
           data: [
             {
