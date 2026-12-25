@@ -176,7 +176,6 @@ export async function handleEvolutionWebhook(req: Request, _injected?: Evolution
       if (presented && envToken && timingSafeEqual(presented, envToken)) {
         tokenOk = true;
       } else if (presented && instanceName) {
-
         // Token presente mas diferente do global: resolve a credencial da
         // instância (RPC read-only). Token AUSENTE nem chega aqui — rejeitado
         // sem tocar o banco.
