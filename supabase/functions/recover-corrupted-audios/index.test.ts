@@ -21,7 +21,7 @@ interface MockOpts {
   /** usuário devolvido por auth.getUser; null = token inválido/ausente */
   authUser?: { id: string } | null;
   authError?: boolean;
-  /** resultado de is_admin_or_supervisor */
+  /** resultado de is_admin (E030: escrita em mensagens exige admin) */
   isAdmin?: boolean;
   roleError?: boolean;
   /** resultado do scan em messages */
@@ -88,7 +88,7 @@ function makeSupabase(opts: MockOpts, fx: Effects): any {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     rpc: async (name: string, args: Record<string, unknown> = {}): Promise<any> => {
       fx.rpcCalls.push({ name, args });
-      if (name === "is_admin_or_supervisor") {
+      if (name === "is_admin") {
         if (opts.roleError) return { data: null, error: new Error("rpc failed") };
         return { data: opts.isAdmin === true, error: null };
       }
@@ -186,7 +186,22 @@ Deno.test("R2-API-022: usuario comum (agente) -> 403, sem dry_run e sem scan/upl
   assert(!("sample_ids" in body), "resposta 403 nao pode expor amostra de IDs");
   // Identidade foi resolvida e o papel conferido, mas NADA alem disso.
   assertEquals(fx.getUserCalls.length, 1);
-  assertEquals(fx.rpcCalls.map((c) => c.name), ["is_admin_or_supervisor"]);
+  assertEquals(fx.rpcCalls.map((c) => c.name), ["is_admin"]);
+  assertEquals(fx.tables.length, 0);
+  assertEquals(fx.uploads, 0);
+  assertEquals(fx.updates, 0);
+});
+
+Deno.test("E030: supervisor NAO executa recuperacao de audio (exige admin)", async () => {
+  // A rotina grava media_url em mensagens de clientes. RPC is_admin devolve
+  // false para supervisor, entao o caminho tem de parar em 403 sem scan.
+  const fx: Effects = { tables: [], getUserCalls: [], rpcCalls: [], uploads: 0, updates: 0 };
+  const res = await handleRecoverCorruptedAudios(
+    makeReq({ bearer: "jwt.supervisor", body: { dry_run: true, batch_size: 5 } }),
+    depsFor({ authUser: { id: "supervisor-1" }, isAdmin: false, messages: SAMPLE_MESSAGES, connection: CONN }, fx),
+  );
+  assertEquals(res.status, 403);
+  assertEquals(fx.rpcCalls.map((c) => c.name), ["is_admin"]);
   assertEquals(fx.tables.length, 0);
   assertEquals(fx.uploads, 0);
   assertEquals(fx.updates, 0);
@@ -215,7 +230,7 @@ Deno.test("R2-API-022: admin valido e admitido (dry_run devolve metadados)", asy
   assertEquals(body.sample_ids, ["ext-1"]);
   // O scan (messages + conexao) rodou; sem upload/update por ser dry_run.
   assertEquals(fx.tables, ["messages", "whatsapp_connections"]);
-  assertEquals(fx.rpcCalls.map((c) => c.name), ["is_admin_or_supervisor"]);
+  assertEquals(fx.rpcCalls.map((c) => c.name), ["is_admin"]);
   assertEquals(fx.uploads, 0);
   assertEquals(fx.updates, 0);
 });

@@ -81,7 +81,6 @@ export function AcessosTab({ isAdmin }: AcessosTabProps) {
                 <TableHead>E-mail</TableHead>
                 <TableHead>Tentativas</TableHead>
                 <TableHead>Última tentativa</TableHead>
-                <TableHead>Origem (IP)</TableHead>
                 <TableHead>Situação</TableHead>
                 {isAdmin && <TableHead className="text-right">Ação</TableHead>}
               </TableRow>
@@ -89,7 +88,7 @@ export function AcessosTab({ isAdmin }: AcessosTabProps) {
             <TableBody>
               {tentativas.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={isAdmin ? 6 : 5} className="py-8 text-center text-muted-foreground">
+                  <TableCell colSpan={isAdmin ? 5 : 4} className="py-8 text-center text-muted-foreground">
                     Nenhuma tentativa de login registrada.
                   </TableCell>
                 </TableRow>
@@ -98,10 +97,9 @@ export function AcessosTab({ isAdmin }: AcessosTabProps) {
                 const bloqueado = estaBloqueado(tentativa);
                 return (
                   <TableRow key={tentativa.id}>
-                    <TableCell className="font-medium break-all">{tentativa.email}</TableCell>
+                    <TableCell className="font-medium break-all">{tentativa.email_masked}</TableCell>
                     <TableCell>{tentativa.attempt_count}</TableCell>
                     <TableCell>{formatarQuando(tentativa.last_attempt_at)}</TableCell>
-                    <TableCell className="break-all">{tentativa.ip_address ?? '—'}</TableCell>
                     <TableCell>
                       {bloqueado ? (
                         <Badge variant="destructive" className="gap-1">
@@ -120,11 +118,11 @@ export function AcessosTab({ isAdmin }: AcessosTabProps) {
                         <Button
                           variant="outline"
                           size="sm"
-                          disabled={desbloqueando === tentativa.email}
+                          disabled={desbloqueando === tentativa.email_masked}
                           onClick={() => setAConfirmar(tentativa)}
-                          aria-label={`Desbloquear acesso de ${tentativa.email}`}
+                          aria-label={`Desbloquear acesso de ${tentativa.email_masked}`}
                         >
-                          {desbloqueando === tentativa.email ? (
+                          {desbloqueando === tentativa.email_masked ? (
                             <Loader2 aria-hidden="true" className="mr-2 h-4 w-4 motion-safe:animate-spin" />
                           ) : (
                             <KeyRound aria-hidden="true" className="mr-2 h-4 w-4" />
@@ -147,7 +145,7 @@ export function AcessosTab({ isAdmin }: AcessosTabProps) {
             <AlertDialogTitle>Desbloquear este acesso?</AlertDialogTitle>
             <AlertDialogDescription>
               {aConfirmar
-                ? `O contador de tentativas de ${aConfirmar.email} será apagado e a pessoa poderá entrar na hora. A ação fica registrada na auditoria.`
+                ? `O contador de tentativas de ${aConfirmar.email_masked} será apagado e a pessoa poderá entrar na hora. A ação fica registrada na auditoria.`
                 : ''}
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -157,7 +155,7 @@ export function AcessosTab({ isAdmin }: AcessosTabProps) {
               onClick={() => {
                 const alvo = aConfirmar;
                 setAConfirmar(null);
-                if (alvo) void desbloquear(alvo.email);
+                if (alvo) void desbloquear(alvo.email_masked);
               }}
             >
               Desbloquear
