@@ -27,7 +27,7 @@ Cada edge foi lida inteira, com o `index.ts` e o que ele importa. Toda afirmaç�
 | `talkx-scheduler` | não é de tela | tick de um minuto do motor do Talk X; dispara `talkx-send` por cron, segredo do cron vem do Vault por RPC |
 | `talkx-storage-purge` | não é de tela, **mas é o único consumidor de uma fila que ninguém drena** | ver abaixo |
 | `talkx-data-jobs` | não é de tela | projeta atributos do CRM externo em `talkx_contact_attributes` por cron |
-| `tarefas-api` | **sem consumidor, e reprova o smoke do deploy** | ver abaixo |
+| `tarefas-api` | **resolvida: servidor-a-servidor, HMAC na edge** | caminho 1 aplicado na PR #4340 (`verify_jwt = false`); ver abaixo |
 | `send-rate-limit-alert` | não é de tela | grava bloqueio em `blocked_ips` e alerta admins; exige `INTERNAL_ALERT_SECRET` (`index.ts:62`), fail-closed |
 
 ## `external-db-bridge`: a allowlist inteira aponta para fora do banco oficial
@@ -142,12 +142,22 @@ dois arquivos (`dirty`) e a [#4235](https://github.com/adm01-debug/Zapp_Web_V2/p
 smoke (`dirty`); a [#4011](https://github.com/adm01-debug/Zapp_Web_V2/pull/4011) também mexe no
 `config.toml` (`behind`). Por isso esta ficha registra o diagnóstico em vez de aplicar a correção.
 
+### Desfecho (21/12/2026): caminho 1 aplicado na PR #4340
+
+Decidido o caminho 1 — `tarefas-api` é servidor-a-servidor, como as outras três edges do kit
+(`eventos-despachante`, `eventos-inbox`, `tarefas-inbox`): o `supabase/config.toml` passou a
+declarar `[functions.tarefas-api]` com `verify_jwt = false`, então quem autentica é o HMAC do
+handler (`_shared/promo-tarefas/http.ts`) e não mais o gateway. O `ESTADO.md` foi alinhado
+(`tarefas-api` saiu das órfãs, grupo D). Contraria o comentário antigo do `config.toml` ("continua
+com JWT"), que foi removido. A PR é de configuração de deploy (regra 8) e por isso fica aberta
+para o dono; o smoke `tarefas-api` deixa de reprovar quando ela entrar.
+
 ## O que isso fecha
 
 Das 10 edges órfãs lidas, **nenhuma** é tela que falte escrever agora: uma já está em PR aberta
 (#4262), quatro são cron/infraestrutura, duas são caminho duplicado ou superado, uma precisa de
-provedor e segredo, uma aponta para um banco que não é este, e uma — `tarefas-api` — espera a
-decisão do dono entre três caminhos excludentes.
+provedor e segredo, uma aponta para um banco que não é este, e uma — `tarefas-api` — foi
+resolvida pelo caminho 1 na PR #4340 (ver "Desfecho" acima).
 
 ## Como refazer a medição
 

@@ -135,7 +135,6 @@ verify_jwt = false
 # SISTEMA (DP V3...), que so manda a assinatura HMAC (x-webhook-signature + x-timestamp),
 # sem JWT: com verify_jwt = true o gateway devolvia 401 antes de a funcao conferir a assinatura.
 # Segredo: PROMO_TAREFAS_WEBHOOK_SECRETS. Sem segredo a edge e fail-closed e nao grava nada.
-# tarefas-api continua com JWT (quem chama e o usuario logado).
 [functions.tarefas-inbox]
 verify_jwt = false
 
@@ -144,3 +143,12 @@ verify_jwt = false
 # libera com aviso (nao bloqueia o atendimento por falta de configuracao).
 [functions.file-security-scanner]
 verify_jwt = true
+
+# Leitura/mudanca das tarefas por outro SISTEMA (ex.: "Minhas tarefas" do Zapp), sempre
+# por POST assinado. Mesmo desenho da tarefas-inbox: a autenticacao e a assinatura HMAC
+# (PROMO_TAREFAS_WEBHOOK_SECRETS, fail-closed). Com verify_jwt = true o gateway devolvia
+# 401 com "access-control-allow-origin: *" antes de a funcao conferir a assinatura, e o
+# smoke tratava a edge como reprovada em todo deploy. O texto antigo ("quem chama e o
+# usuario logado") descrevia um chamador que nunca existiu: nenhuma tela chama a edge.
+[functions.tarefas-api]
+verify_jwt = false
