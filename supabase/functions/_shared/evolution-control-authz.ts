@@ -88,9 +88,9 @@ export const CONTROL_ACTIONS: ReadonlySet<string> = new Set([
   // agente) e de configuração/credencial do provedor passam a exigir
   // admin/supervisor. (SL-075 removeu integrações e rotas legadas do handler.)
   'find-contacts', 'find-messages',
-  // Status/Stories lidos de `status@broadcast`: instance-wide (de toda a base),
-  // mesma regra de find-messages — admin/supervisor.
-  'find-status-messages',
+  // E023: `find-status-messages` saiu daqui — não é mais instance-wide. O
+  // handler exige `number` e prova a visibilidade do contato antes de consultar;
+  // está em READ_ACTIONS.
   // configuração da instância/conexão (restauradas após o #2054: têm tela)
   'get-settings', 'set-settings', 'get-webhook',
   // restauradas após o #2054 (decisão do dono): conversas do aparelho (instance-wide),
@@ -176,6 +176,11 @@ export const READ_ACTIONS: ReadonlySet<string> = new Set([
   'instance-info',
   // consultas ao provedor sem alvo de conversa e sem configuração
   'check-numbers',
+  // E023: status/stories de UM contato. Deixou de ser `control` (admin-only)
+  // porque o handler agora exige `number` e prova a visibilidade do contato
+  // (`is_contact_visible_to_user`) antes de consultar o provedor — o recorte
+  // acontece no servidor, não no navegador.
+  'find-status-messages',
   // grupos (leitura) — consumidas pelas telas de grupo
   'list-groups',
   'group-info',
