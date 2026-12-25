@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(e2e): testes usam os textos atuais da busca global e do botão de tema (#4578)",
    "fix(warroom): o alerta de SLA mostrava 3.453 onde há 923 conversas (#4323)",
    "docs(pendencias): veredito de cada consumo de CPU do banco, com o mínimo que a média escondia (#4318)",
    "feat(ia): busca da base de conhecimento compartilhada e ciente de SKU (IA-084) (#3887)",
-   "docs(auditoria): refaz a auditoria técnica de 20 dimensões em 25/12 (#4572)",
-   "docs(plans): plano de execução em 200 etapas do inventário de pendências de 28/11 (#4573)"
+   "docs(auditoria): refaz a auditoria técnica de 20 dimensões em 25/12 (#4572)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

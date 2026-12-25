@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f9015e4e5ba2bb227f53b987880ab758189b1a38",
+  "sha": "c371e83a59b0c8958429d3196f1d344ac2667076",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-25 13:24 UTC",
+  "generated_at": "2026-12-25 16:55 UTC",
   "files_total": 15504,
   "code_files": 8915,
-  "code_lines": 1362688
+  "code_lines": 1362689
  },
  "version": "1.3.2",
- "facts_hash": "d0bf2ca7fc587cc6",
+ "facts_hash": "583a9fe43a8af2b9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93368,7 +93368,7 @@
   {
    "module": "e2e",
    "files": 84,
-   "lines": 19807,
+   "lines": 19808,
    "tables": [],
    "exports": [
     "auth-diagnostics.ts: AuthTargetError, AuthTarget, classifyAuthTarget, usesExternalHttpsServer, assertAuthenticatedTarget, AuthObservation",
@@ -342041,7 +342041,7 @@
   },
   "e2e/navegacao-modulos.spec.ts": {
    "path": "e2e/navegacao-modulos.spec.ts",
-   "lines": 2050,
+   "lines": 2051,
    "is_test": true,
    "env": [
     "E2E_SUPABASE_PUBLISHABLE_KEY_OVERRIDE",
@@ -342065,10 +342065,6 @@
     "nem o shell autenticado nem a tela de login ficaram de pé (banco local do conjunto do cartão)"
    ],
    "params": [
-    {
-     "name": "PLACEHOLDER_BUSCA",
-     "value": "'Buscar ou digitar comando... (⌘K)'"
-    },
     {
      "name": "MENU_DESKTOP",
      "value": "'Menu de navegação principal'"
@@ -491121,10 +491117,21 @@
   }
  },
  "git": {
-  "sha": "f9015e4e5ba2bb227f53b987880ab758189b1a38",
+  "sha": "c371e83a59b0c8958429d3196f1d344ac2667076",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c371e83a",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): testes usam os textos atuais da busca global e do botão de tema (#4578)",
+    "files": [
+     "e2e/navegacao-modulos.spec.ts",
+     "e2e/quick-controls-volume.spec.ts",
+     "e2e/talkx.spec.ts"
+    ]
+   },
    {
     "sha": "f9015e4e",
     "date": "2026-12-25",
@@ -491463,21 +491470,6 @@
      "src/hooks/sla/__tests__/useSlaViolations.test.tsx",
      "src/hooks/sla/useSlaViolations.ts"
     ]
-   },
-   {
-    "sha": "4bd0f9fb",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): campo de contato e captura rapida mostram o anel de foco (#4112)",
-    "files": [
-     "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l11.md",
-     "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l20.md",
-     "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l25.md",
-     "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l30.md",
-     "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l6.md",
-     "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l7.md",
-     "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l9.md"
-    ]
    }
   ],
   "hot_files": [
@@ -491500,6 +491492,18 @@
    [
     "supabase/schema-catalog.json",
     2
+   ],
+   [
+    "e2e/navegacao-modulos.spec.ts",
+    1
+   ],
+   [
+    "e2e/quick-controls-volume.spec.ts",
+    1
+   ],
+   [
+    "e2e/talkx.spec.ts",
+    1
    ],
    [
     "src/hooks/__tests__/useWarRoomAlerts.test.tsx",
@@ -491547,18 +491551,6 @@
    ],
    [
     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/E-integridade-logs-observabilidade-operacionalidade.md",
-    1
-   ],
-   [
-    "docs/audits/auditoria-tecnica-20-dimensoes-anexos/F-performance-documentacao-infraestrutura.md",
-    1
-   ],
-   [
-    "docs/audits/auditoria-tecnica-20-dimensoes-anexos/G-banco-de-dados-ao-vivo.md",
-    1
-   ],
-   [
-    "docs/audits/auditoria-tecnica-20-dimensoes-anexos/README.md",
     1
    ]
   ]

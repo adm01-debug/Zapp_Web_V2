@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f9015e4e5ba2bb227f53b987880ab758189b1a38",
+  "commit": "c371e83a59b0c8958429d3196f1d344ac2667076",
   "branch": "main",
-  "data_commit": "2026-12-25T13:07:53Z",
+  "data_commit": "2026-12-25T14:44:13Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c371e83a",
+    "data": "2026-12-25",
+    "assunto": "fix(e2e): testes usam os textos atuais da busca global e do botão de tema (#4578)"
+   },
    {
     "sha": "f9015e4e",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "03082fbe",
     "data": "2026-12-24",
     "assunto": "fix(auth): ajusta a identificação de origem no login (#4488)"
-   },
-   {
-    "sha": "27770923",
-    "data": "2026-12-24",
-    "assunto": "perf(banco): rebalanceamento de fila sai cedo quando não há substituto possível (#4313)"
    }
   ],
-  "arquivos_mudados_7d": 529,
+  "arquivos_mudados_7d": 514,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 153
+    "mudancas": 152
    },
    {
     "pasta": "src/lib/__tests__",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15640,
   "arquivos_codigo": 5722,
-  "linhas_codigo": 1052507,
+  "linhas_codigo": 1052508,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -540,7 +540,7 @@
   },
   "e2e/navegacao-modulos.spec.ts": {
    "arquivos": 1,
-   "linhas": 2050
+   "linhas": 2051
   },
   "e2e/onboarding-dispensar.spec.ts": {
    "arquivos": 1,

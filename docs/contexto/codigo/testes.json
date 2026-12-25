@@ -584,7 +584,7 @@
   {
    "arquivo": "e2e/navegacao-modulos.spec.ts",
    "tipo": "e2e",
-   "linhas": 2050,
+   "linhas": 2051,
    "testa": [
     "scripts/e2e-isolated/fixture-access.mjs",
     "src/lib/productName.ts"

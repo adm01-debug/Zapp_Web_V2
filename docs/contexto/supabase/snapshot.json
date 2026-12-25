@@ -78323,8 +78323,7 @@
           "code_total_files": 8,
           "cron": [],
           "db": [
-            "public.purge_talkx_expired_data_tick",
-            "public.trigger_talkx_engine_tick"
+            "public.purge_talkx_expired_data_tick"
           ],
           "triggers": [],
           "views": []
@@ -91479,7 +91478,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "1143c905df872846",
+        "definition_sha": "a0ecefad9a693eea",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -115184,6 +115183,11 @@
         "statements": 12,
         "statements_sha": "adf89104b78257a1",
         "version": "20261222030000"
+      },
+      {
+        "name": "pausa_rotinas_de_expurgo",
+        "statements": null,
+        "version": "20261225200000"
       }
     ],
     "policies": [

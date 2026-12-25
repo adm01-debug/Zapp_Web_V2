@@ -1322,3 +1322,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261221170000 | [views_evento_fila_saude_pode_fechar_security_invoker](migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql) | 2 |
 | 20261221200000 | [integ_zapp_sinalizou_fechamento_sem_singu_contato](migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql) | 0 |
 | 20261222030000 | [ia060_utilidade_da_ia](migrations/20261222030000_ia060_utilidade_da_ia.sql) | 12 |
+| 20261225200000 | [pausa_rotinas_de_expurgo](migrations/20261225200000_pausa_rotinas_de_expurgo.sql) | 0 |

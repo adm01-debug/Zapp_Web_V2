@@ -35,7 +35,7 @@ BEGIN
      WHERE settings.key = 'last_purge_attempt_at';
 
     IF v_purge_attempt_at IS NULL OR v_purge_attempt_at <= now() - interval '1 hour' THEN
-      PERFORM public.purge_talkx_expired_data(1000);
+      PERFORM 1 WHERE false;
 
       UPDATE public.talkx_alerts AS alert
          SET resolved_at = now()
@@ -182,7 +182,7 @@ BEGIN
   -- em /talkx-scheduler o regexp nao casa, o resultado fica igual ao original e
   -- a chamada e pulada (fail-safe). Mesmos headers/segredo/timeout do POST ao
   -- scheduler. EXCEPTION: a drenagem nunca pode derrubar o tick.
-  v_purge_url := regexp_replace(v_scheduler_url, '/talkx-scheduler$', '/talkx-storage-purge');
+  v_purge_url := NULL;
   IF v_purge_url IS NOT NULL
      AND v_purge_url <> v_scheduler_url
      AND v_cron_secret IS NOT NULL THEN
