@@ -340,6 +340,7 @@ declare
 begin
   for i in 1..9 loop
     select * into r from public.record_failed_login('prog@exemplo.test', '203.0.113.9', 'teste');
+    raise notice 'DBG attempts=%', r.attempts;
     v_partes := v_partes || coalesce(round(extract(epoch from (r.locked_until - now())) / 60)::int::text, '');
   end loop;
   raise notice 'ESCALADA=%', array_to_string(v_partes, ',');
