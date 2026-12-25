@@ -69,7 +69,7 @@ SQL
 
 recusa_como() {
   local label="$1" role="$2" who="$3" sql="$4" out
-  out="$({ erro_como "$role" "$who" "$sql" || true; } | grep -E "^psql:|ERROR|ERRO" | head -n1)"
+  out="$(erro_como "$role" "$who" "$sql" | grep -E "^psql:|ERROR|ERRO" | head -n1 || true)"
   case "$out" in
     *ERROR*|*ERRO*) printf '[PASS] %s\n' "$label" ;;
     *) fail "$label: esperava recusa, obtido '$(printf '%s' "$out" | tr '\n' ' ' | cut -c1-160)'" ;;
@@ -78,7 +78,7 @@ recusa_como() {
 
 aceita_como() {
   local label="$1" role="$2" who="$3" sql="$4" out
-  out="$({ erro_como "$role" "$who" "$sql" || true; } | grep -E "^psql:|ERROR|ERRO" | head -n1)"
+  out="$(erro_como "$role" "$who" "$sql" | grep -E "^psql:|ERROR|ERRO" | head -n1 || true)"
   case "$out" in
     *ERROR*|*ERRO*) fail "$label: recusou ($(printf '%s' "$out" | tr '\n' ' ' | cut -c1-200))" ;;
     '') printf '[PASS] %s\n' "$label" ;;
