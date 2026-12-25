@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): refaz a auditoria técnica de 20 dimensões em 25/12 (#4572)",
    "docs(plans): plano de execução em 200 etapas do inventário de pendências de 28/11 (#4573)",
    "feat(copilot): liga tom, viés e supervisor de insights do RADAR (CV-102/117/121) (#3965)",
    "fix(chat): recolhe sugestões do RADAR e tira o aviso fixo sobre as mensagens (#4483)",
-   "feat(etiquetas): E27 cor derivada do nome (fim do indigo unico no filtro) (#3941)",
-   "fix(ci): fila de merge volta a rodar (consulta leve e teto de PRs abertas maior) (#4567)"
+   "feat(etiquetas): E27 cor derivada do nome (fim do indigo unico no filtro) (#3941)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

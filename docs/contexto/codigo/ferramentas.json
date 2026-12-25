@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (5058)",
-   "Markdown (4070)",
+   "Markdown (4078)",
    "SQL (3220)",
    "JSON (1945)",
    "JavaScript (543)",
@@ -1536,7 +1536,7 @@
   },
   {
    "pasta": "docs/audits",
-   "arquivos_md": 202
+   "arquivos_md": 210
   },
   {
    "pasta": "docs/reconciliation",

@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "ac5271614674b49e84cbc7af3f0ff0577ad59d3f",
+  "sha": "d45bc2532511f60141fca5bd8d6b4a1039d52375",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-25 08:15 UTC",
-  "files_total": 15495,
+  "generated_at": "2026-12-25 09:14 UTC",
+  "files_total": 15503,
   "code_files": 8915,
   "code_lines": 1362637
  },
@@ -491110,10 +491110,29 @@
   }
  },
  "git": {
-  "sha": "ac5271614674b49e84cbc7af3f0ff0577ad59d3f",
+  "sha": "d45bc2532511f60141fca5bd8d6b4a1039d52375",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d45bc253",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): refaz a auditoria técnica de 20 dimensões em 25/12 (#4572)",
+    "files": [
+     "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md",
+     "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-12-25.md",
+     "docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md",
+     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/A-arquitetura-manutenibilidade-qualidade.md",
+     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/B-tipagem-validacao-negocio.md",
+     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/C-autenticacao-autorizacao-seguranca.md",
+     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/D-testes-cicd-operacoes.md",
+     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/E-integridade-logs-observabilidade-operacionalidade.md",
+     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/F-performance-documentacao-infraestrutura.md",
+     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/G-banco-de-dados-ao-vivo.md",
+     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/README.md"
+    ]
+   },
    {
     "sha": "ac527161",
     "date": "2026-12-25",
@@ -491453,31 +491472,19 @@
      "docs/auditoria-design/PADRAO-ALVO.md",
      "docs/auditoria-design/PLANO-150.md"
     ]
-   },
-   {
-    "sha": "e568a975",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(edge): tira sync-call-records de novo e destrava a publicação (#4477)",
-    "files": [
-     "ESTADO.md",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/sync-call-records/index.test.ts",
-     "supabase/functions/sync-call-records/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    5
-   ],
-   [
-    "ESTADO.md",
     4
    ],
    [
     "docs/auditoria-design/PLANO-150.md",
+    3
+   ],
+   [
+    "ESTADO.md",
     3
    ],
    [
@@ -491493,6 +491500,50 @@
     2
    ],
    [
+    "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md",
+    1
+   ],
+   [
+    "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-12-25.md",
+    1
+   ],
+   [
+    "docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md",
+    1
+   ],
+   [
+    "docs/audits/auditoria-tecnica-20-dimensoes-anexos/A-arquitetura-manutenibilidade-qualidade.md",
+    1
+   ],
+   [
+    "docs/audits/auditoria-tecnica-20-dimensoes-anexos/B-tipagem-validacao-negocio.md",
+    1
+   ],
+   [
+    "docs/audits/auditoria-tecnica-20-dimensoes-anexos/C-autenticacao-autorizacao-seguranca.md",
+    1
+   ],
+   [
+    "docs/audits/auditoria-tecnica-20-dimensoes-anexos/D-testes-cicd-operacoes.md",
+    1
+   ],
+   [
+    "docs/audits/auditoria-tecnica-20-dimensoes-anexos/E-integridade-logs-observabilidade-operacionalidade.md",
+    1
+   ],
+   [
+    "docs/audits/auditoria-tecnica-20-dimensoes-anexos/F-performance-documentacao-infraestrutura.md",
+    1
+   ],
+   [
+    "docs/audits/auditoria-tecnica-20-dimensoes-anexos/G-banco-de-dados-ao-vivo.md",
+    1
+   ],
+   [
+    "docs/audits/auditoria-tecnica-20-dimensoes-anexos/README.md",
+    1
+   ],
+   [
     "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
     1
    ],
@@ -491502,50 +491553,6 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/etapas/E001-E005_preparacao.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/E006-E029_onda-01.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/E030-E050_onda-02.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/E051-E069_onda-03.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/E070-E088_onda-04.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/E089-E102_onda-05.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/E103-E119_onda-06.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/E120-E140_onda-07.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/E141-E157_onda-08.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/E158-E168_onda-09.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/E169-E190_onda-10.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/E191-E200_fechamento.md",
     1
    ]
   ]
