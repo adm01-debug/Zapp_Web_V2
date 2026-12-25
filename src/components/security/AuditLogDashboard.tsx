@@ -152,7 +152,7 @@ export function AuditLogDashboard() {
             <div className="flex-1 min-w-[200px]">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <Input
+                <Input aria-label="Buscar por ação, IP, usuário"
                   placeholder="Buscar por ação, IP, usuário..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}

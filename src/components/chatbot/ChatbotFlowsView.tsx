@@ -148,7 +148,7 @@ export function ChatbotFlowsView() {
       </div>
 
       {/* Search */}
-      <Input
+      <Input aria-label="Buscar fluxo"
         placeholder="Buscar fluxo..."
         value={search}
         onChange={e => setSearch(e.target.value)}
@@ -296,12 +296,12 @@ export function ChatbotFlowsView() {
           <div className="space-y-4">
             <div>
               <Label>Nome do fluxo</Label>
-              <Input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+              <Input aria-label="Nome do fluxo" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
                 placeholder="Ex: Boas-vindas" />
             </div>
             <div>
               <Label>Descrição</Label>
-              <Textarea value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
+              <Textarea aria-label="Descrição" value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
                 placeholder="O que este fluxo faz..." rows={2} />
             </div>
             <div>
@@ -320,7 +320,7 @@ export function ChatbotFlowsView() {
             {form.trigger_type === 'keyword' && (
               <div>
                 <Label>Palavra-chave</Label>
-                <Input value={form.trigger_value} onChange={e => setForm(f => ({ ...f, trigger_value: e.target.value }))}
+                <Input aria-label="Palavra-chave" value={form.trigger_value} onChange={e => setForm(f => ({ ...f, trigger_value: e.target.value }))}
                   placeholder="Ex: menu, ajuda, oi" />
               </div>
             )}

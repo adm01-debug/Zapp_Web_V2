@@ -186,7 +186,7 @@ export function DialPad({
       {/* Number Display */}
       {!isInCall && (
         <div className="relative w-full">
-          <Input
+          <Input aria-label="Digite o número"
             value={number}
             onChange={(e) => setNumber(e.target.value.replace(/[^0-9+*#]/g, ''))}
             placeholder="Digite o número"

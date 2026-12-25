@@ -55,7 +55,7 @@ export function BlockedIPsPanel() {
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="relative"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input placeholder="Buscar por IP ou motivo..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-10" /></div>
+          <div className="relative"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input aria-label="Buscar por IP ou motivo" placeholder="Buscar por IP ou motivo..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-10" /></div>
 
           {loading ? <div className="flex items-center justify-center py-8"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
           : erro ? <div role="alert" data-testid="bloqueados-erro" className="rounded-xl border border-destructive/25 bg-destructive/10 p-3 text-xs text-[hsl(var(--destructive-text))]">

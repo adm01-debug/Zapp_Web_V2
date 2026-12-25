@@ -175,7 +175,7 @@ export function GlobalSearch({ open, onOpenChange, onSelectResult, onNewConversa
 
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input
+            <Input aria-label="Buscar mensagens, imagens, vídeos, links... Use # para tags"
               value={search}
               onChange={(e) => handleSearch(e.target.value)}
               placeholder="Buscar mensagens, imagens, vídeos, links... Use # para tags"

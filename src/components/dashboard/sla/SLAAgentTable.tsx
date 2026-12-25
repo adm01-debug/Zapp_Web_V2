@@ -53,7 +53,7 @@ export function SLAAgentTable({ agents }: SLAAgentTableProps) {
           <div className="flex items-center gap-2 shrink-0">
             <div className="relative">
               <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
+              <input aria-label="Buscar agente"
                 value={search}
                 onChange={(e) => { setSearch(e.target.value); setPage(0); }}
                 placeholder="Buscar agente..."
