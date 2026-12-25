@@ -55,8 +55,8 @@ describe('SendErrorBanner', () => {
     render(
       <SendErrorBanner
         messages={[
-          falha({ id: 'f1', , content: 'primeira', created_at: '2026-10-11T10:00:01.000Z' }),
-          falha({ id: 'f2', , content: 'segunda', created_at: '2026-10-11T10:00:02.000Z' }),
+          falha({ id: 'f1', content: 'primeira', created_at: '2026-10-11T10:00:01.000Z' }),
+          falha({ id: 'f2', content: 'segunda', created_at: '2026-10-11T10:00:02.000Z' }),
         ]}
         onSendMessage={onSendMessage}
       />,
@@ -100,8 +100,8 @@ describe('SendErrorBanner', () => {
     render(
       <SendErrorBanner
         messages={[
-          falha({ id: 'a1', , type: 'audio', content: '', created_at: '2026-10-11T10:00:01.000Z' }),
-          falha({ id: 'i1', , type: 'interactive', content: 'botao', created_at: '2026-10-11T10:00:02.000Z' }),
+          falha({ id: 'a1', type: 'audio', content: '', created_at: '2026-10-11T10:00:01.000Z' }),
+          falha({ id: 'i1', type: 'interactive', content: 'botao', created_at: '2026-10-11T10:00:02.000Z' }),
         ]}
         onSendMessage={vi.fn()}
       />,
@@ -117,8 +117,8 @@ describe('SendErrorBanner', () => {
     render(
       <SendErrorBanner
         messages={[
-          falha({ id: 'f1', , content: 'texto', created_at: '2026-10-11T10:00:01.000Z' }),
-          falha({ id: 'f2', , type: 'image', created_at: '2026-10-11T10:00:02.000Z' }),
+          falha({ id: 'f1', content: 'texto', created_at: '2026-10-11T10:00:01.000Z' }),
+          falha({ id: 'f2', type: 'image', created_at: '2026-10-11T10:00:02.000Z' }),
         ]}
         onSendMessage={vi.fn()}
       />,
@@ -207,14 +207,14 @@ describe('SendErrorBanner', () => {
   });
 
   it('outra falha depois de dispensar traz o banner de volta', async () => {
-    const primeira = falha({ id: 'f1', , content: 'oi', created_at: '2026-10-11T10:00:01.000Z' });
+    const primeira = falha({ id: 'f1', content: 'oi', created_at: '2026-10-11T10:00:01.000Z' });
     const { rerender } = render(<SendErrorBanner myProfileId={MEU_PERFIL} messages={[primeira]} onSendMessage={vi.fn()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Dispensar' }));
     await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
 
     rerender(
       <SendErrorBanner
-        messages={[primeira, falha({ id: 'f2', , content: 'nova', created_at: '2026-10-11T10:00:02.000Z' })]}
+        messages={[primeira, falha({ id: 'f2', content: 'nova', created_at: '2026-10-11T10:00:02.000Z' })]}
         onSendMessage={vi.fn()}
       />,
     );
