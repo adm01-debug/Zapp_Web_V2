@@ -20,7 +20,11 @@ import {
 import { useUserRole, AppRole } from '@/hooks/system/useUserRole';
 import { AdminCRMDashboard } from './AdminCRMDashboard';
 import { useAdminData, accessLevelConfig, AUDIT_PAGE_SIZE, MIN_PASSWORD_LENGTH, type UserWithRole } from './useAdminData';
+
+/** Mesma validade da prova de identidade gravada em `reauth_confirmations`. */
+const IDENTIDADE_VALIDADE_MS = 10 * 60 * 1000;
 import { AdminUsersTable } from './AdminUsersTable';
+import { ReauthDialog } from '@/components/auth/ReauthDialog';
 import { AdminAuditTable } from './AdminAuditTable';
 import { VoipRamalField } from './VoipRamalField';
 import { SectionErrorBoundary } from '@/components/ui/section-error-boundary';
@@ -83,13 +87,33 @@ export function AdminView() {
   const [auditTo, setAuditTo] = useState('');
   const [auditPage, setAuditPage] = useState(1);
 
-  const { users, auditLogs, auditTotal, loading, error, fetchData, handleRoleChange, handleToggleActive, handleSaveUser, handleSaveRamal, handleCreateUser } =
+  // E032: a primeira ação administrativa sensível da janela pede a senha; até
+  // 10 minutos depois (validade da prova no servidor) as próximas passam direto.
+  const [identidadeConfirmadaEm, setIdentidadeConfirmadaEm] = useState<number | null>(null);
+  const identidadeConfirmada =
+    identidadeConfirmadaEm !== null && Date.now() - identidadeConfirmadaEm < IDENTIDADE_VALIDADE_MS;
+
+  const {
+    users, auditLogs, auditTotal, loading, error, fetchData,
+    handleRoleChange: trocarPapel, handleToggleActive: alternarAtivo,
+    handleSaveUser, handleSaveRamal, handleCreateUser,
+    confirmandoIdentidade, pedindoIdentidade, confirmarProva, cancelarProva,
+  } =
     useAdminData(activeTab, {
       from: auditFrom || undefined,
       to: auditTo || undefined,
       page: auditPage,
       pageSize: AUDIT_PAGE_SIZE,
-    });
+    }, identidadeConfirmada);
+
+  const handleRoleChange = (userId: string, role: AppRole) => {
+    setIdentidadeConfirmadaEm(Date.now());
+    return trocarPapel(userId, role);
+  };
+  const handleToggleActive = (user: UserWithRole) => {
+    setIdentidadeConfirmadaEm(Date.now());
+    return alternarAtivo(user);
+  };
 
   // Indica se a aba atual carrega dados de usuários (controla o indicador de loading).
   const usaDadosDeUsuario = activeTab === 'users';
@@ -481,6 +505,7 @@ export function AdminView() {
           onRoleChange={handleRoleChange}
           onToggleActive={handleToggleActive}
           onEditUser={abrirEdicaoUsuario}
+          jaConfirmado={identidadeConfirmada}
         />
       ) : activeTab === 'audit' ? (
         <div className="space-y-4">
@@ -530,6 +555,15 @@ export function AdminView() {
         </SectionErrorBoundary>
       ) : null}
       </div>
+
+      <ReauthDialog
+        open={pedindoIdentidade}
+        onOpenChange={() => cancelarProva()}
+        actionLabel="Ação Administrativa"
+        onConfirm={confirmarProva}
+        onCancel={cancelarProva}
+        isLoading={confirmandoIdentidade}
+      />
     </div>
   );
 }

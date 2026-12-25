@@ -3,6 +3,8 @@ import { Button } from '@/components/ui/button';
 import { LogOut, Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { parseEdgeError } from '@/lib/invokeEdge';
+import { useReauthentication } from '@/hooks/auth/useReauthentication';
+import { ReauthDialog } from '@/components/auth/ReauthDialog';
 import { toast } from 'sonner';
 import {
   AlertDialog,
@@ -19,16 +21,38 @@ import {
 interface ForceLogoutButtonProps {
   userId: string;
   userName: string;
+  /** E032: a tela já confirmou a senha nesta janela — não pede de novo. */
+  jaConfirmado?: boolean;
 }
 
-export function ForceLogoutButton({ userId, userName }: ForceLogoutButtonProps) {
+export function ForceLogoutButton({ userId, userName, jaConfirmado = false }: ForceLogoutButtonProps) {
   const [loading, setLoading] = useState(false);
+  // E032: revogar sessão de outro usuário é ação administrativa sensível e
+  // exige prova de identidade recente (a Edge Function recusa sem ela).
+  const {
+    showReauthDialog,
+    isReauthenticating,
+    pendingAction,
+    requireReauth,
+    confirmReauth,
+    cancelReauth,
+    getActionLabel,
+  } = useReauthentication();
   // Reentrância: um duplo clique no botão de confirmar dispara o handler duas
   // vezes antes do estado `loading` refletir no DOM. O ref é síncrono e fecha a
   // porta já na primeira entrada, garantindo uma única invocação da Edge Function.
   const inFlight = useRef(false);
 
   const handleForceLogout = async () => {
+    if (inFlight.current) return;
+    if (!jaConfirmado) {
+      requireReauth('admin_action', revogarSessoes);
+      return;
+    }
+    await revogarSessoes();
+  };
+
+  const revogarSessoes = async () => {
     if (inFlight.current) return;
     inFlight.current = true;
     setLoading(true);
@@ -59,6 +83,7 @@ export function ForceLogoutButton({ userId, userName }: ForceLogoutButtonProps) 
   };
 
   return (
+    <>
     <AlertDialog>
       <AlertDialogTrigger asChild>
         <Button
@@ -92,5 +117,14 @@ export function ForceLogoutButton({ userId, userName }: ForceLogoutButtonProps) 
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
+    <ReauthDialog
+      open={showReauthDialog}
+      onOpenChange={() => cancelReauth()}
+      actionLabel={pendingAction ? getActionLabel(pendingAction) : ''}
+      onConfirm={confirmReauth}
+      onCancel={cancelReauth}
+      isLoading={isReauthenticating}
+    />
+    </>
   );
 }
