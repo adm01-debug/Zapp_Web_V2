@@ -1,0 +1,332 @@
+# Plano de implementação das pendências — 300 etapas
+
+Data: 2026-12-23 · Base: `main` em `283bb33` · Executor: agente de IA.
+
+## Origem
+Auditoria por leitura de código de 4.418 serviços pedidos a agentes: 1.503 não implementados e não superados entraram na triagem.
+Destino: **300 etapas** cobrindo 927 itens · [520 adiados](pendencias-300/adiados.md) · [56 descartados](pendencias-300/descartados.md).
+Prioridades: P0 21 · P1 170 · P2 104 · P3 5. 142 etapas pedem o dono antes de alguma ação.
+
+`n 123` é o número do item na auditoria (planilha fora do repositório, em `/mnt/d/Backups/auditoria-zapp-261223/`).
+
+## Anexo privado (obrigatório para as etapas 🔒)
+Este repositório é **público**. As etapas marcadas 🔒 descrevem falhas ainda abertas e por isso não são detalhadas aqui.
+Anexo, somente na máquina do dono: `/mnt/d/Backups/plano-zapp-261223/ANEXO-PRIVADO.md`.
+Sem acesso a ele, pule a etapa 🔒 e avise o dono. Nunca copie o conteúdo do anexo para o GitHub.
+
+## Regras de execução
+1. Valem o `AGENTS.md` e `docs/agentes/`. Onde este plano divergir deles, eles vencem.
+2. Siga a ordem E001→E300. Só comece uma etapa com as dependências concluídas.
+3. **Antes de cada etapa, confirme no código atual que o problema ainda existe.** A base muda todo dia e a auditoria foi por leitura, sem rodar o sistema. Se já estiver resolvido, marque a etapa com a evidência (arquivo:linha) e siga.
+4. Uma etapa = uma branch = uma PR, em worktree própria.
+5. Migration/DDL em produção, CI/workflows, segredos e dado destrutivo: PR aberta e chame o dono.
+6. Pronto = PR mergeada + deploy confirmado + comportamento verificado.
+7. Ao concluir, marque o checklist da etapa e a linha no índice abaixo, na mesma PR.
+
+## Regras para etapas de conexões e servidor
+- Migration: arquivo novo em `supabase/migrations/` com bloco `-- Rollback:` executável; aplicar só pelo fluxo de `docs/agentes/banco.md`, com o dono. PR com migration fica aberta.
+- O merge publica as Edges na hora e a migration só entra depois: a Edge nova precisa funcionar sem a RPC/coluna (tratar `PGRST202`/`42703`, como já faz `supabase/functions/message-delivery/index.ts:775-794`).
+- Teste de front: `npx vitest run <arquivo>`. Teste de Edge: `deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 <arquivo>`. Teste de banco: `supabase/tests/*.sql` ou `scripts/db-audit/*.test.sh` em Postgres descartável (`.test.sh` novo precisa entrar em `scripts/ci/check-test-inventory.mjs`). Sempre: `bun run typecheck` e `npx eslint <arquivos>`.
+- Edge criada ou removida: atualizar `supabase/config.toml` e os documentos que os guards de `scripts/ci/*.unit.mjs` conferem (`ESTADO.md`, `docs/DB-INVENTORY.md`, `docs/audits/edge-functions-authz-coverage.md`).
+
+## Índice
+- [ ] [E001](pendencias-300/parte-1-E001-E050.md) · P0 · Segurança · Endurecimento de acesso e dados — item 1 🔒
+- [ ] [E002](pendencias-300/parte-1-E001-E050.md) · P0 · Segurança · Endurecimento de acesso e dados — item 2 🔒
+- [ ] [E003](pendencias-300/parte-1-E001-E050.md) · P0 · Segurança · Endurecimento de acesso e dados — item 3 🔒
+- [ ] [E004](pendencias-300/parte-1-E001-E050.md) · P0 · Segurança · Endurecimento de acesso e dados — item 4 🔒
+- [ ] [E005](pendencias-300/parte-1-E001-E050.md) · P0 · Segurança · Endurecimento de acesso e dados — item 5 🔒
+- [ ] [E006](pendencias-300/parte-1-E001-E050.md) · P0 · Acesso e administração · Pedido de "PARE" não se perde quando a verificação de opt-out falha
+- [ ] [E007](pendencias-300/parte-1-E001-E050.md) · P0 · Conexões e servidor · Banco: outbox dos efeitos da mensagem recebida e do opt-out pendente
+- [ ] [E008](pendencias-300/parte-1-E001-E050.md) · P0 · Inbox e chat · Agendamento e anexo: falha não pode virar sucesso
+- [ ] [E009](pendencias-300/parte-1-E001-E050.md) · P0 · Inbox e chat · Fila offline não perde nem trava mensagens
+- [ ] [E010](pendencias-300/parte-1-E001-E050.md) · P0 · Contatos · Mesclar contatos sem apagar dados do secundário
+- [ ] [E011](pendencias-300/parte-1-E001-E050.md) · P0 · Telefonia e e-mail · Endurecimento de controle de consumo — item 1 🔒
+- [ ] [E012](pendencias-300/parte-1-E001-E050.md) · P0 · Plataforma e qualidade · Opt-out indeterminado vira pendência durável e é drenado
+- [ ] [E013](pendencias-300/parte-1-E001-E050.md) · P0 · Conexões e servidor · Opt-out com três estados (casou / não casou / indeterminado) e drenagem pela Edge
+- [ ] [E014](pendencias-300/parte-1-E001-E050.md) · P0 · Inbox e chat · Rascunho de e-mail não se perde ao trocar de conversa ou de modo
+- [ ] [E015](pendencias-300/parte-1-E001-E050.md) · P0 · Inbox e chat · Excluir fila sem perder conversas em silêncio; nome de fila único
+- [ ] [E016](pendencias-300/parte-1-E001-E050.md) · P0 · Plataforma e qualidade · Recuperar opt-out e atribuição quando a mensagem chega de novo
+- [ ] [E017](pendencias-300/parte-1-E001-E050.md) · P0 · Conexões e servidor · Recibo/eco do WhatsApp só adota a linha pendente certa
+- [ ] [E018](pendencias-300/parte-1-E001-E050.md) · P0 · Inbox e chat · Apagar mensagem preservando o texto original
+- [ ] [E019](pendencias-300/parte-1-E001-E050.md) · P0 · Conexões e servidor · Endurecimento de acesso — item 1 🔒
+- [ ] [E020](pendencias-300/parte-1-E001-E050.md) · P0 · Inbox e chat · Fila offline: um item ruim não trava os demais
+- [ ] [E021](pendencias-300/parte-1-E001-E050.md) · P0 · Conexões e servidor · Endurecimento de acesso — item 2 🔒
+- [ ] [E022](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 6 🔒
+- [ ] [E023](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 7 🔒
+- [ ] [E024](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 8 🔒
+- [ ] [E025](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 9 🔒
+- [ ] [E026](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 10 🔒
+- [ ] [E027](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 11 🔒
+- [ ] [E028](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 12 🔒
+- [ ] [E029](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 13 🔒
+- [ ] [E030](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 14 🔒
+- [ ] [E031](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 15 🔒
+- [ ] [E032](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 16 🔒
+- [ ] [E033](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 17 🔒
+- [ ] [E034](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 18 🔒
+- [ ] [E035](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 19 🔒
+- [ ] [E036](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 20 🔒
+- [ ] [E037](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 21 🔒
+- [ ] [E038](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 22 🔒
+- [ ] [E039](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 23 🔒
+- [ ] [E040](pendencias-300/parte-1-E001-E050.md) · P1 · Segurança · Endurecimento de acesso e dados — item 24 🔒
+- [ ] [E041](pendencias-300/parte-1-E001-E050.md) · P1 · Contatos · Transferência em lote: uma só operação, com a nota
+- [ ] [E042](pendencias-300/parte-1-E001-E050.md) · P1 · Talk X · Multiplix: voz pendente segura o destinatário inteiro
+- [ ] [E043](pendencias-300/parte-1-E001-E050.md) · P1 · Talk X · Salvar variações A/B com 2 ou 3 variantes (hoje sempre falha)
+- [ ] [E044](pendencias-300/parte-1-E001-E050.md) · P1 · Equipe · Team Chat: histórico antigo com remetente, exclusão na hora e envio sem escrita redundante
+- [ ] [E045](pendencias-300/parte-1-E001-E050.md) · P1 · Operação e indicadores · Mensagem agendada chega de fato ao WhatsApp
+- [ ] [E046](pendencias-300/parte-1-E001-E050.md) · P1 · IA e conhecimento · Desligar o provedor ElevenLabs bloqueia voz, token e transcrição
+- [ ] [E047](pendencias-300/parte-1-E001-E050.md) · P1 · Acesso e administração · Convite de atendente leva a pessoa a entrar e definir a senha
+- [ ] [E048](pendencias-300/parte-1-E001-E050.md) · P1 · Contatos · Inbox: não perder mensagem de contato novo e paginar a lista
+- [ ] [E049](pendencias-300/parte-1-E001-E050.md) · P1 · Contatos · Mensagem nova de contato excluído reativa o contato, com auditoria
+- [ ] [E050](pendencias-300/parte-1-E001-E050.md) · P1 · Talk X · Multiplix: encerrar blocos sucessores de um bloco que falhou
+- [ ] [E051](pendencias-300/parte-2-E051-E100.md) · P1 · Talk X · Conversão sem moeda ou data não pode mais falhar
+- [ ] [E052](pendencias-300/parte-2-E051-E100.md) · P1 · Equipe · Team Chat: estatísticas corretas pelos recibos, "Lido por" com nomes e busca que passa de 100
+- [ ] [E053](pendencias-300/parte-2-E051-E100.md) · P1 · Telefonia e e-mail · Sync do Gmail: cron aplica exclusões, rótulos, enviados e pagina o histórico
+- [ ] [E054](pendencias-300/parte-2-E051-E100.md) · P1 · Operação e indicadores · Regra de SLA vale para o atendente comum (RPC de prazo aplicável)
+- [ ] [E055](pendencias-300/parte-2-E051-E100.md) · P1 · IA e conhecimento · Alerta de consumo de IA: avisar admins, medir o que a tela promete e bloquear a capacidade certa
+- [ ] [E056](pendencias-300/parte-2-E051-E100.md) · P1 · Acesso e administração · Consistência de operações de atendimento 🔒
+- [ ] [E057](pendencias-300/parte-2-E051-E100.md) · P1 · Inbox e chat · Auto-fechamento só fecha conversa parada e entrega a despedida
+- [ ] [E058](pendencias-300/parte-2-E051-E100.md) · P1 · Contatos · Talk X: corrigir a atualização dos atributos locais e o segmento por ramo/UF
+- [ ] [E059](pendencias-300/parte-2-E051-E100.md) · P1 · Contatos · Inbox ignora excluídos e o erro de telefone duplicado diz a verdade
+- [ ] [E060](pendencias-300/parte-2-E051-E100.md) · P1 · Talk X · Multiplix: cota diária por conexão sem subcontagem nem envio sem limite
+- [ ] [E061](pendencias-300/parte-2-E051-E100.md) · P1 · Talk X · Supressão: tabela atualiza após ações, "Ver campanha" funciona e há um só hook de lista
+- [ ] [E062](pendencias-300/parte-2-E051-E100.md) · P1 · Telefonia e e-mail · Conexão do Gmail: falha não vira sucesso, reconexão zera o backoff, erro sem corpo do Google e dados de conta desconectada apagáveis
+- [ ] [E063](pendencias-300/parte-2-E051-E100.md) · P1 · Operação e indicadores · Previsão de demanda sem número sorteado
+- [ ] [E064](pendencias-300/parte-2-E051-E100.md) · P1 · IA e conhecimento · Voz que funciona: "Gerar Voz" gera prévia e a busca por voz filtra o inbox
+- [ ] [E065](pendencias-300/parte-2-E051-E100.md) · P1 · Plataforma e qualidade · Restaurar o contrato da janela de envio do Talk X
+- [ ] [E066](pendencias-300/parte-2-E051-E100.md) · P1 · Acesso e administração · Endurecimento de acesso — item 1 🔒
+- [ ] [E067](pendencias-300/parte-2-E051-E100.md) · P1 · Inbox e chat · Reatribuição automática só mexe em conversas abertas, com simulação
+- [ ] [E068](pendencias-300/parte-2-E051-E100.md) · P1 · Contatos · Contatos: erro visível, sem "zero" falso e selo do Singu honesto
+- [ ] [E069](pendencias-300/parte-2-E051-E100.md) · P1 · Contatos · Formulário de contato: DDI 55 e sugestões completas de empresa e cargo
+- [ ] [E070](pendencias-300/parte-2-E051-E100.md) · P1 · Talk X · Talk X: dias de envio inválidos fecham a janela
+- [ ] [E071](pendencias-300/parte-2-E051-E100.md) · P1 · Talk X · Gravar a trilha de supressão para a "Atividade recente"
+- [ ] [E072](pendencias-300/parte-2-E051-E100.md) · P1 · Telefonia e e-mail · Login por passkey: sem digitar e-mail funciona e a busca de usuário não para na primeira página
+- [ ] [E073](pendencias-300/parte-2-E051-E100.md) · P1 · Operação e indicadores · Dashboard sem número inventado (mapas de calor e Desafios do Dia)
+- [ ] [E074](pendencias-300/parte-2-E051-E100.md) · P1 · IA e conhecimento · CSAT e estatísticas de IA: erro visível, lista completa e tendência real
+- [ ] [E075](pendencias-300/parte-2-E051-E100.md) · P1 · Plataforma e qualidade · Restaurar o alerta de "job startup timeout" do pg_cron
+- [ ] [E076](pendencias-300/parte-2-E051-E100.md) · P1 · Acesso e administração · Redistribuição de "atendente ausente" usa a presença real
+- [ ] [E077](pendencias-300/parte-2-E051-E100.md) · P1 · Inbox e chat · Auto-fechamento só fecha conversa parada e entrega a despedida
+- [ ] [E078](pendencias-300/parte-2-E051-E100.md) · P1 · Inbox e chat · SLA detecta conversa de cliente ainda sem resposta
+- [ ] [E079](pendencias-300/parte-2-E051-E100.md) · P1 · Contatos · Kanban e consentimento não anunciam sucesso sem gravar
+- [ ] [E080](pendencias-300/parte-2-E051-E100.md) · P1 · Contatos · Campos personalizados seguem a visibilidade do contato
+- [ ] [E081](pendencias-300/parte-2-E051-E100.md) · P1 · Talk X · Talk X: retomada e saúde do motor usam a mesma janela do worker
+- [ ] [E082](pendencias-300/parte-2-E051-E100.md) · P1 · Talk X · Restaurar o alerta de cron travado e testar o bloco de saúde do motor
+- [ ] [E083](pendencias-300/parte-2-E051-E100.md) · P1 · Telefonia e e-mail · Chamada: fechar a aba ou sair grava o fim e encerra o ramal
+- [ ] [E084](pendencias-300/parte-2-E051-E100.md) · P1 · Operação e indicadores · Um fuso e uma semana em Metas, tempo real e CSAT
+- [ ] [E085](pendencias-300/parte-2-E051-E100.md) · P1 · IA e conhecimento · Ausência ou falha de dado não vira "Em risco" nem "sem análise"
+- [ ] [E086](pendencias-300/parte-2-E051-E100.md) · P1 · Plataforma e qualidade · Envio para vários grupos entrega de verdade
+- [ ] [E087](pendencias-300/parte-2-E051-E100.md) · P1 · Acesso e administração · Endurecimento de acesso — item 2 🔒
+- [ ] [E088](pendencias-300/parte-2-E051-E100.md) · P1 · Conexões e servidor · Endurecimento de acesso — item 3 🔒
+- [ ] [E089](pendencias-300/parte-2-E051-E100.md) · P1 · Inbox e chat · Prioridade manual que a IA não sobrescreve
+- [ ] [E090](pendencias-300/parte-2-E051-E100.md) · P1 · Inbox e chat · Horário comercial salva de forma atômica e não liga mensagem de ausência sozinho
+- [ ] [E091](pendencias-300/parte-2-E051-E100.md) · P1 · Contatos · Journey: médias do histórico completo, CSAT real, rolagem e separador de silêncio
+- [ ] [E092](pendencias-300/parte-2-E051-E100.md) · P1 · Contatos · Falar, ver status e bloquear sempre pela conexão do contato
+- [ ] [E093](pendencias-300/parte-2-E051-E100.md) · P1 · Talk X · Talk X: rascunho e template gravam dias de envio, DND e arquivo anexado
+- [ ] [E094](pendencias-300/parte-2-E051-E100.md) · P1 · Talk X · Cota diária por conexão: não quebrar com valor inválido nem ignorar tráfego sem conexão
+- [ ] [E095](pendencias-300/parte-2-E051-E100.md) · P1 · Telefonia e e-mail · Talk X e Multiplix: resposta atribuída pelo telefone completo e sem contar o mesmo evento duas vezes
+- [ ] [E096](pendencias-300/parte-2-E051-E100.md) · P1 · Operação e indicadores · Ranking conta atendimento real e "online" usa presença fresca
+- [ ] [E097](pendencias-300/parte-2-E051-E100.md) · P1 · IA e conhecimento · Telas de IA: exclusão confirmada, formulário acessível e avisos honestos
+- [ ] [E098](pendencias-300/parte-2-E051-E100.md) · P1 · Plataforma e qualidade · Estado "Aguardando" acompanha qualquer atribuição
+- [ ] [E099](pendencias-300/parte-2-E051-E100.md) · P1 · Acesso e administração · Endurecimento de acesso — item 3 🔒
+- [ ] [E100](pendencias-300/parte-2-E051-E100.md) · P1 · Conexões e servidor · Automação, follow-up e pesquisa de satisfação saem de verdade, pela fila canônica
+- [ ] [E101](pendencias-300/parte-3-E101-E150.md) · P1 · Inbox e chat · Lista de conversas com "carregar mais" (hoje corta em 500 sem avisar)
+- [ ] [E102](pendencias-300/parte-3-E101-E150.md) · P1 · Inbox e chat · Apagar mensagem por um único caminho, com erro visível
+- [ ] [E103](pendencias-300/parte-3-E101-E150.md) · P1 · Contatos · Cabeçalho de Contatos no celular e primeira linha visível
+- [ ] [E104](pendencias-300/parte-3-E101-E150.md) · P1 · Contatos · Envio no chat: enquete, botões, agendamento e atalhos sem falso sucesso
+- [ ] [E105](pendencias-300/parte-3-E101-E150.md) · P1 · Talk X · Talk X: salvar variantes A/B/C com textos de uma vez
+- [ ] [E106](pendencias-300/parte-3-E101-E150.md) · P1 · Talk X · Analytics: corrigir ganho estimado x100, ações dos Insights e filtros do gráfico
+- [ ] [E107](pendencias-300/parte-3-E101-E150.md) · P1 · Telefonia e e-mail · Mensagem presa em "enviando": falha com motivo e reenvio por supervisor
+- [ ] [E108](pendencias-300/parte-3-E101-E150.md) · P1 · Operação e indicadores · Telas de filas mostram erro, sem corrida e com presença verdadeira
+- [ ] [E109](pendencias-300/parte-3-E101-E150.md) · P1 · Plataforma e qualidade · Figurinhas: salvar, limpar upload abandonado e pasta pessoal acessível
+- [ ] [E110](pendencias-300/parte-3-E101-E150.md) · P1 · Acesso e administração · Figurinhas: upload na pasta do usuário, erros reais e favorito por pessoa
+- [ ] [E111](pendencias-300/parte-3-E101-E150.md) · P1 · Conexões e servidor · Mensagem para grupo do WhatsApp é entregue, não só enfileirada
+- [ ] [E112](pendencias-300/parte-3-E101-E150.md) · P1 · Inbox e chat · Tempo real mescla a mensagem em vez de substituir
+- [ ] [E113](pendencias-300/parte-3-E101-E150.md) · P1 · Inbox e chat · Conversa mostra citação, tipo, ordem e campos corretos em tempo real
+- [ ] [E114](pendencias-300/parte-3-E101-E150.md) · P1 · Contatos · Inbox e encaminhar alcançam todos os contatos
+- [ ] [E115](pendencias-300/parte-3-E101-E150.md) · P1 · Talk X · Talk X: conversão não se perde e receita não conta duas vezes
+- [ ] [E116](pendencias-300/parte-3-E101-E150.md) · P1 · Talk X · Limites e configurações da campanha: unidade certa, teto diário e diálogo do kit
+- [ ] [E117](pendencias-300/parte-3-E101-E150.md) · P1 · Telefonia e e-mail · Conexões WhatsApp: telefone validado na Edge, avisos sem duplicar e espera no "Gerar novo código"
+- [ ] [E118](pendencias-300/parte-3-E101-E150.md) · P1 · Operação e indicadores · Excluir, pausar e definir metas de fila sem perda silenciosa
+- [ ] [E119](pendencias-300/parte-3-E101-E150.md) · P1 · Plataforma e qualidade · Emojis personalizados: excluir funciona e erros aparecem
+- [ ] [E120](pendencias-300/parte-3-E101-E150.md) · P1 · Conexões e servidor · Entrega: timeout no provedor e pausa da instância que não queima a mensagem
+- [ ] [E121](pendencias-300/parte-3-E101-E150.md) · P1 · Inbox e chat · Grupo: mostrar quem enviou cada mensagem
+- [ ] [E122](pendencias-300/parte-3-E101-E150.md) · P1 · Inbox e chat · Lista de conversas atualiza sem piscar, ao vivo e completa
+- [ ] [E123](pendencias-300/parte-3-E101-E150.md) · P1 · Contatos · Tempo real sem falso "mensagem nova", sem som repetido e sem canal recriado
+- [ ] [E124](pendencias-300/parte-3-E101-E150.md) · P1 · Talk X · Talk X: alertas do motor não se fecham sozinhos nem escondem falha HTTP
+- [ ] [E125](pendencias-300/parte-3-E101-E150.md) · P1 · Talk X · Rotas das campanhas: seguir a mudança de status, tratar id inválido e abrir o Monitor certo
+- [ ] [E126](pendencias-300/parte-3-E101-E150.md) · P1 · Operação e indicadores · Monitoramento com mensagens agregadas no servidor e ao vivo
+- [ ] [E127](pendencias-300/parte-3-E101-E150.md) · P1 · Plataforma e qualidade · Configurações não sobrescrevem preferências e tema/idioma valem no login
+- [ ] [E128](pendencias-300/parte-3-E101-E150.md) · P1 · Conexões e servidor · Erro de envio diz a causa e não oferece reenvio quando pode ter saído
+- [ ] [E129](pendencias-300/parte-3-E101-E150.md) · P1 · Inbox e chat · Botão de mensagem interativa responde; tipo não suportado aparece como tal
+- [ ] [E130](pendencias-300/parte-3-E101-E150.md) · P1 · Inbox e chat · Transferência e ações em lote funcionam e contam o resultado real
+- [ ] [E131](pendencias-300/parte-3-E101-E150.md) · P1 · Contatos · Webhook: reações corretas, variáveis na mensagem de ausência e origem do lead
+- [ ] [E132](pendencias-300/parte-3-E101-E150.md) · P1 · Talk X · Talk X: envio de teste sai pela conexão escolhida e com botões
+- [ ] [E133](pendencias-300/parte-3-E101-E150.md) · P1 · Talk X · Tela da campanha agendada com dados reais e sem "Tudo pronto" falso
+- [ ] [E134](pendencias-300/parte-3-E101-E150.md) · P1 · Operação e indicadores · Tarefas: KPIs reais, item novo destacado, painel pela notificação e sem descartar edição
+- [ ] [E135](pendencias-300/parte-3-E101-E150.md) · P1 · Plataforma e qualidade · Rede instável: tempo limite, repetição segura e perfil que não fica vazio
+- [ ] [E136](pendencias-300/parte-3-E101-E150.md) · P1 · Conexões e servidor · Compositor não mente nem trava: rascunho, envio sem rede e nova conversa
+- [ ] [E137](pendencias-300/parte-3-E101-E150.md) · P1 · Inbox e chat · Janela avulsa: busca executa a ação e botão diz "Restaurar"
+- [ ] [E138](pendencias-300/parte-3-E101-E150.md) · P1 · Inbox e chat · Atalhos destrutivos do inbox: registro, foco na lista e confirmação
+- [ ] [E139](pendencias-300/parte-3-E101-E150.md) · P1 · Contatos · Chamada recebida sem responsável avisa a fila e a supervisão
+- [ ] [E140](pendencias-300/parte-3-E101-E150.md) · P1 · Talk X · Talk X: aplicar template copia os botões para a campanha
+- [ ] [E141](pendencias-300/parte-3-E101-E150.md) · P1 · Talk X · Acompanhamento sem teto fixo e com indicação de tempo real
+- [ ] [E142](pendencias-300/parte-3-E101-E150.md) · P1 · Plataforma e qualidade · Falha ao carregar tela mostra a mensagem certa; um só handler global de erro
+- [ ] [E143](pendencias-300/parte-3-E101-E150.md) · P1 · Conexões e servidor · Agendar e apagar mensagem só confirmam o que aconteceu
+- [ ] [E144](pendencias-300/parte-3-E101-E150.md) · P1 · Inbox e chat · Arquivar em massa informa o que falhou
+- [ ] [E145](pendencias-300/parte-3-E101-E150.md) · P1 · Inbox e chat · Anexos e agendamento sem falso sucesso
+- [ ] [E146](pendencias-300/parte-3-E101-E150.md) · P1 · Contatos · Jornada mostra a nota da transferência e atualiza ao vivo
+- [ ] [E147](pendencias-300/parte-3-E101-E150.md) · P1 · Talk X · Templates WhatsApp: parar de tratar aprovação local como oficial
+- [ ] [E148](pendencias-300/parte-3-E101-E150.md) · P1 · Talk X · Multiplix: Monitor mostra tentativas, ID externo e erro por destinatário
+- [ ] [E149](pendencias-300/parte-3-E101-E150.md) · P1 · Plataforma e qualidade · War Room sem número inventado, com estados de erro e vazio
+- [ ] [E150](pendencias-300/parte-3-E101-E150.md) · P1 · Conexões e servidor · Grupos: endereço certo, filtro certo, remetente gravado e dados atualizados
+- [ ] [E151](pendencias-300/parte-4-E151-E200.md) · P1 · Inbox e chat · IA com janela limitada e churn pela última interação
+- [ ] [E152](pendencias-300/parte-4-E151-E200.md) · P1 · Inbox e chat · Áudio gravado: formato, validação, retentativa e nome de arquivo único
+- [ ] [E153](pendencias-300/parte-4-E151-E200.md) · P1 · Contatos · SLA do contato: mesmo prazo na lista, no cabeçalho e na linha do tempo
+- [ ] [E154](pendencias-300/parte-4-E151-E200.md) · P1 · Talk X · Talk X: modais e construtor de segmento não perdem ação nem edição
+- [ ] [E155](pendencias-300/parte-4-E151-E200.md) · P1 · Talk X · Multiplix: aplicar capacidades da conexão na revisão e o limite por hora
+- [ ] [E156](pendencias-300/parte-4-E151-E200.md) · P1 · Plataforma e qualidade · Gráficos do monitoramento somados no servidor
+- [ ] [E157](pendencias-300/parte-4-E151-E200.md) · P1 · Conexões e servidor · Admin: criar usuário, redefinir senha e sair mostram o resultado real
+- [ ] [E158](pendencias-300/parte-4-E151-E200.md) · P1 · Inbox e chat · Automação "Atribuir Agente" precisa escolher o agente
+- [ ] [E159](pendencias-300/parte-4-E151-E200.md) · P1 · Inbox e chat · Compositor não perde texto nem promete o que não faz; emoji correto
+- [ ] [E160](pendencias-300/parte-4-E151-E200.md) · P1 · Contatos · Estatísticas do contato calculadas no servidor, sem amostra antiga
+- [ ] [E161](pendencias-300/parte-4-E151-E200.md) · P1 · Talk X · Multiplix: monitor mostra tentativas, ID e erro legível por destinatário
+- [ ] [E162](pendencias-300/parte-4-E151-E200.md) · P1 · Talk X · Multiplix: público montado no servidor, com exclusões explícitas e regra x lista
+- [ ] [E163](pendencias-300/parte-4-E151-E200.md) · P1 · Plataforma e qualidade · Monitoramento mostra erro em vez de zeros
+- [ ] [E164](pendencias-300/parte-4-E151-E200.md) · P1 · Conexões e servidor · IA: desligar a ElevenLabs desliga a voz; consumo não é contado duas vezes
+- [ ] [E165](pendencias-300/parte-4-E151-E200.md) · P1 · Inbox e chat · CSAT, estatísticas de IA e score não mostram zero falso
+- [ ] [E166](pendencias-300/parte-4-E151-E200.md) · P1 · Contatos · Indicadores de contatos e de filas agregados no banco
+- [ ] [E167](pendencias-300/parte-4-E151-E200.md) · P1 · Talk X · Multiplix: variável em áudio único bloqueia a confirmação
+- [ ] [E168](pendencias-300/parte-4-E151-E200.md) · P1 · Talk X · Ações de template no editor sem conflito falso nem perda de contexto
+- [ ] [E169](pendencias-300/parte-4-E151-E200.md) · P1 · Plataforma e qualidade · Previsão de demanda calculada no servidor, sem ruído aleatório
+- [ ] [E170](pendencias-300/parte-4-E151-E200.md) · P1 · Conexões e servidor · Painel de webhook testa pelo servidor, sem escrever mensagem falsa na inbox
+- [ ] [E171](pendencias-300/parte-4-E151-E200.md) · P1 · Inbox e chat · Diálogos do chat: ações válidas, resolver separado de encerrar e falha isolada
+- [ ] [E172](pendencias-300/parte-4-E151-E200.md) · P1 · Contatos · Aba Tarefas da conversa mostra as tarefas do contato e trata erro
+- [ ] [E173](pendencias-300/parte-4-E151-E200.md) · P1 · Talk X · Multiplix: respeitar capacidades, limite por hora e fila da conexão
+- [ ] [E174](pendencias-300/parte-4-E151-E200.md) · P1 · Talk X · Chat: templates com variáveis preenchem empresa e só confirmam o que gravaram
+- [ ] [E175](pendencias-300/parte-4-E151-E200.md) · P1 · Plataforma e qualidade · Página de Sentimento conta "crítico" como negativo
+- [ ] [E176](pendencias-300/parte-4-E151-E200.md) · P1 · Conexões e servidor · Mídia vencida do WhatsApp é recuperada sozinha, com motivo claro
+- [ ] [E177](pendencias-300/parte-4-E151-E200.md) · P1 · Contatos · Lista de contatos com erro, vazio e carregando corretos
+- [ ] [E178](pendencias-300/parte-4-E151-E200.md) · P1 · Talk X · Talk X: erro e "tentar novamente" na tela Em andamento e no Monitor
+- [ ] [E179](pendencias-300/parte-4-E151-E200.md) · P1 · Talk X · Chat: atalho "/" lista comandos e respostas rápidas sem prender o Enter
+- [ ] [E180](pendencias-300/parte-4-E151-E200.md) · P1 · Plataforma e qualidade · Avançar etapa do negócio registra o autor e avisa quando falha
+- [ ] [E181](pendencias-300/parte-4-E151-E200.md) · P1 · Conexões e servidor · Telas de conexão e painel não pintam de verde o que está quebrado
+- [ ] [E182](pendencias-300/parte-4-E151-E200.md) · P1 · Contatos · Talk X: lista de supressão atualiza e construtor de segmentos completo
+- [ ] [E183](pendencias-300/parte-4-E151-E200.md) · P1 · Talk X · Talk X: estados de erro no wizard, visão geral e segmentos
+- [ ] [E184](pendencias-300/parte-4-E151-E200.md) · P1 · Plataforma e qualidade · Mostrar a mensagem citada nas respostas do Inbox
+- [ ] [E185](pendencias-300/parte-4-E151-E200.md) · P1 · Conexões e servidor · Horário comercial e mensagem de ausência dizem a verdade
+- [ ] [E186](pendencias-300/parte-4-E151-E200.md) · P1 · Plataforma e qualidade · Fotos de perfil com link assinado em todos os leitores
+- [ ] [E187](pendencias-300/parte-4-E151-E200.md) · P1 · Conexões e servidor · Configurações que o servidor realmente cumpre: relatórios agendados, Chatbot IA e modo de departamento
+- [ ] [E188](pendencias-300/parte-4-E151-E200.md) · P1 · Plataforma e qualidade · Salvar horário comercial de forma atômica
+- [ ] [E189](pendencias-300/parte-4-E151-E200.md) · P1 · Conexões e servidor · Conexões: configurações da instância funcionam na Evolution GO e não existe conexão sem identificador
+- [ ] [E190](pendencias-300/parte-4-E151-E200.md) · P1 · Plataforma e qualidade · Todas as telas ao vivo ressincronizam após queda
+- [ ] [E191](pendencias-300/parte-4-E151-E200.md) · P1 · Plataforma e qualidade · Segmentos do Talk X por setor e UF reais
+- [ ] [E192](pendencias-300/parte-4-E151-E200.md) · P2 · Segurança · Endurecimento de acesso e dados — item 25 🔒
+- [ ] [E193](pendencias-300/parte-4-E151-E200.md) · P2 · Segurança · Endurecimento de acesso e dados — item 26 🔒
+- [ ] [E194](pendencias-300/parte-4-E151-E200.md) · P2 · Segurança · Endurecimento de acesso e dados — item 27 🔒
+- [ ] [E195](pendencias-300/parte-4-E151-E200.md) · P2 · Segurança · Endurecimento de acesso e dados — item 28 🔒
+- [ ] [E196](pendencias-300/parte-4-E151-E200.md) · P2 · Segurança · Endurecimento de acesso e dados — item 29 🔒
+- [ ] [E197](pendencias-300/parte-4-E151-E200.md) · P2 · Segurança · Endurecimento de acesso e dados — item 30 🔒
+- [ ] [E198](pendencias-300/parte-4-E151-E200.md) · P2 · Segurança · Endurecimento de acesso e dados — item 31 🔒
+- [ ] [E199](pendencias-300/parte-4-E151-E200.md) · P2 · Equipe · Roteamento por fila: regras que de fato roteiam a conversa que entra
+- [ ] [E200](pendencias-300/parte-4-E151-E200.md) · P2 · Equipe · Editor de regras de roteamento com condições por tipo, erros visíveis e prévia
+- [ ] [E201](pendencias-300/parte-5-E201-E250.md) · P2 · Equipe · Banco: painel de SLA por fila e redistribuição com prévia
+- [ ] [E202](pendencias-300/parte-5-E201-E250.md) · P2 · Equipe · Tela: aba "Filas & Roteamento" no painel de SLA
+- [ ] [E203](pendencias-300/parte-5-E201-E250.md) · P2 · Equipe · Arquivos da Equipe dentro do atendimento e comando /files
+- [ ] [E204](pendencias-300/parte-5-E201-E250.md) · P2 · IA e conhecimento · TTS e STS: 504 no estouro de prazo, consumo registrado e 500 sem detalhe testado
+- [ ] [E205](pendencias-300/parte-5-E201-E250.md) · P2 · Contatos · Retirar tags de contato e edição em massa; seleção de no máximo 3
+- [ ] [E206](pendencias-300/parte-5-E201-E250.md) · P2 · Equipe · Lista do Team Chat: busca, atalhos, "digitando", "N online" e erro com repetir
+- [ ] [E207](pendencias-300/parte-5-E201-E250.md) · P2 · IA e conhecimento · Copiloto do supervisor com motivos de encerramento dos últimos 7 dias
+- [ ] [E208](pendencias-300/parte-5-E201-E250.md) · P2 · Acesso e administração · LGPD: pedido de exclusão com acompanhamento, para todo usuário
+- [ ] [E209](pendencias-300/parte-5-E201-E250.md) · P2 · Contatos · Telefone, iniciais e foto iguais em todo o módulo
+- [ ] [E210](pendencias-300/parte-5-E201-E250.md) · P2 · Telefonia e e-mail · Gmail: registrar o watch ao conectar e renovar antes de expirar
+- [ ] [E211](pendencias-300/parte-5-E201-E250.md) · P2 · Acesso e administração · Painel de auditoria com período, operação, paginação, erro e atualização ao vivo
+- [ ] [E212](pendencias-300/parte-5-E201-E250.md) · P2 · Contatos · Singu: contrato, dados de teste, lote com os campos novos e documento de pedido
+- [ ] [E213](pendencias-300/parte-5-E201-E250.md) · P2 · Telefonia e e-mail · Resposta de e-mail: Cc/Cco, assinatura, citação recolhida e rascunho preservado
+- [ ] [E214](pendencias-300/parte-5-E201-E250.md) · P2 · Acesso e administração · Telas de administração mostram erro, carregando e confirmam ações
+- [ ] [E215](pendencias-300/parte-5-E201-E250.md) · P2 · Contatos · Card, lista e tabela com os dados comerciais do Singu
+- [ ] [E216](pendencias-300/parte-5-E201-E250.md) · P2 · Telefonia e e-mail · Tela de e-mail: faixa de reconectar, última sincronização e aviso nas pastas não sincronizadas
+- [ ] [E217](pendencias-300/parte-5-E201-E250.md) · P2 · Operação e indicadores · Follow-up: cancelar quando o cliente responde, concluir e não duplicar (banco)
+- [ ] [E218](pendencias-300/parte-5-E201-E250.md) · P2 · Acesso e administração · Endurecimento de acesso — item 4 🔒
+- [ ] [E219](pendencias-300/parte-5-E201-E250.md) · P2 · Contatos · Banco: busca por lista de telefones e contagem sem custo alto
+- [ ] [E220](pendencias-300/parte-5-E201-E250.md) · P2 · Telefonia e e-mail · Inbox: busca pela última mensagem, ordenação, abrir por ?contact= e confirmações
+- [ ] [E221](pendencias-300/parte-5-E201-E250.md) · P2 · Operação e indicadores · Follow-up: painel de pendentes, iniciar na conversa e criação atômica
+- [ ] [E222](pendencias-300/parte-5-E201-E250.md) · P2 · Acesso e administração · Login e reautenticação: motivo certo, português e destino preservado
+- [ ] [E223](pendencias-300/parte-5-E201-E250.md) · P2 · Contatos · Filtros do Singu na lista de contatos (servidor, hook e painel)
+- [ ] [E224](pendencias-300/parte-5-E201-E250.md) · P2 · Telefonia e e-mail · Telefonia: nomes acessíveis nos botões da chamada e botão de ouvir gravação no celular funcionando
+- [ ] [E225](pendencias-300/parte-5-E201-E250.md) · P2 · Operação e indicadores · Falha de um bloco não derruba Dashboard, SLA e Relatórios; sentimento mostra erro
+- [ ] [E226](pendencias-300/parte-5-E201-E250.md) · P2 · Acesso e administração · Alertas de crise chegam em qualquer tela e convite para ativar notificações
+- [ ] [E227](pendencias-300/parte-5-E201-E250.md) · P2 · Contatos · Barra de ferramentas: celular, filtros salvos e ordenação
+- [ ] [E228](pendencias-300/parte-5-E201-E250.md) · P2 · Operação e indicadores · Leitura marcada em lote e presença correta ao voltar para a aba
+- [ ] [E229](pendencias-300/parte-5-E201-E250.md) · P2 · Acesso e administração · Painel "Funcionalidades" para flags e rollout
+- [ ] [E230](pendencias-300/parte-5-E201-E250.md) · P2 · Inbox e chat · Reenviar a mesma mensagem que falhou e filtrar falhas
+- [ ] [E231](pendencias-300/parte-5-E201-E250.md) · P2 · Contatos · Indicadores que filtram e abas por tipo utilizáveis
+- [ ] [E232](pendencias-300/parte-5-E201-E250.md) · P2 · Operação e indicadores · Tela de atendentes mostra erro, status em texto e capacidade até 100%
+- [ ] [E233](pendencias-300/parte-5-E201-E250.md) · P2 · Acesso e administração · Preferências de interface acompanham o usuário entre computadores
+- [ ] [E234](pendencias-300/parte-5-E201-E250.md) · P2 · Inbox e chat · Assumir, devolver e transferir com estado visível e resultado claro
+- [ ] [E235](pendencias-300/parte-5-E201-E250.md) · P2 · Contatos · Ficha do contato em seções com dados profissionais, comerciais e perfil
+- [ ] [E236](pendencias-300/parte-5-E201-E250.md) · P2 · Operação e indicadores · Supervisor redireciona pelo caminho de transferência com auditoria
+- [ ] [E237](pendencias-300/parte-5-E201-E250.md) · P2 · Inbox e chat · Mensagens agendadas na conversa: status, cancelar, reagendar e aviso de falha
+- [ ] [E238](pendencias-300/parte-5-E201-E250.md) · P2 · Inbox e chat · Todo atalho anunciado funciona (ou não é anunciado)
+- [ ] [E239](pendencias-300/parte-5-E201-E250.md) · P2 · Contatos · Ficha: histórico recente, briefing, aniversário, redes, vínculo e avisos
+- [ ] [E240](pendencias-300/parte-5-E201-E250.md) · P2 · Operação e indicadores · SLA: quem respondeu, histórico de alertas pesquisável e preferências com Salvar
+- [ ] [E241](pendencias-300/parte-5-E201-E250.md) · P2 · Inbox e chat · Busca e link direto abrem a mensagem exata
+- [ ] [E242](pendencias-300/parte-5-E201-E250.md) · P2 · Inbox e chat · Mídia que falha ou não chegou mostra estado e permite tentar de novo
+- [ ] [E243](pendencias-300/parte-5-E201-E250.md) · P2 · Contatos · Ficha da empresa (só consulta) a partir do contato
+- [ ] [E244](pendencias-300/parte-5-E201-E250.md) · P2 · Talk X · Revisão final com dados reais e confirmação dentro do modal
+- [ ] [E245](pendencias-300/parte-5-E201-E250.md) · P2 · Operação e indicadores · Tarefas: filtro por estado, densidade, toque, título acessível e "Lembrete"
+- [ ] [E246](pendencias-300/parte-5-E201-E250.md) · P2 · Inbox e chat · Retirar as tags que sobraram na Inbox
+- [ ] [E247](pendencias-300/parte-5-E201-E250.md) · P2 · Inbox e chat · Respostas rápidas por /atalho, sem acento, favoritos por usuário
+- [ ] [E248](pendencias-300/parte-5-E201-E250.md) · P2 · Contatos · Duplicados, comparação no celular e rastro da mesclagem
+- [ ] [E249](pendencias-300/parte-5-E201-E250.md) · P2 · Contatos · Seleção só para comparar e mesclar (até 3) e carrossel limitado a 24
+- [ ] [E250](pendencias-300/parte-5-E201-E250.md) · P2 · Talk X · Talk X: ações de ciclo de vida num fluxo só
+- [ ] [E251](pendencias-300/parte-6-E251-E300.md) · P2 · Talk X · Agendada: salvar com revisão no servidor e repetição personalizada
+- [ ] [E252](pendencias-300/parte-6-E251-E300.md) · P2 · Operação e indicadores · Jornada: abrir nota e tarefa pelo episódio, com prioridade e ícones coerentes
+- [ ] [E253](pendencias-300/parte-6-E251-E300.md) · P2 · Inbox e chat · Notas do contato em áudio gravado e ditado por voz
+- [ ] [E254](pendencias-300/parte-6-E251-E300.md) · P2 · Inbox e chat · Ferramentas de IA: janela limitada, erros em português e voz escolhida
+- [ ] [E255](pendencias-300/parte-6-E251-E300.md) · P2 · Contatos · Agir no contato: ligar, menu de ações, recentes e teclado
+- [ ] [E256](pendencias-300/parte-6-E251-E300.md) · P2 · Contatos · Retirar etiquetas de contato e travar as regras do módulo com teste
+- [ ] [E257](pendencias-300/parte-6-E251-E300.md) · P2 · Talk X · Talk X: destinatários e mensagens com ações, busca e filtros
+- [ ] [E258](pendencias-300/parte-6-E251-E300.md) · P2 · Talk X · Tabela de destinatários completa e com ações nas telas Em andamento e Pausada
+- [ ] [E259](pendencias-300/parte-6-E251-E300.md) · P2 · Operação e indicadores · Contraste AA em Catálogo, avisos, NPS e Conquistas
+- [ ] [E260](pendencias-300/parte-6-E251-E300.md) · P2 · Inbox e chat · Inbox pelo teclado e pelo toque: navegação, balão focável e seleção
+- [ ] [E261](pendencias-300/parte-6-E251-E300.md) · P2 · Inbox e chat · Avisos e sons respeitam dono da conversa e configurações
+- [ ] [E262](pendencias-300/parte-6-E251-E300.md) · P2 · Contatos · Endereço na ficha e mapa sob controle
+- [ ] [E263](pendencias-300/parte-6-E251-E300.md) · P2 · Contatos · Barra de ferramentas e abas de contatos (busca, ordenação, celular)
+- [ ] [E264](pendencias-300/parte-6-E251-E300.md) · P2 · Talk X · Talk X: RPC do relatório com período, segmento, funil e detalhamentos
+- [ ] [E265](pendencias-300/parte-6-E251-E300.md) · P2 · Talk X · Gráfico de ritmo único (Monitor e Em andamento) e fila por segmento no Monitor
+- [ ] [E266](pendencias-300/parte-6-E251-E300.md) · P2 · Operação e indicadores · Limpeza de registros de segurança agendada e agenda legível na tela
+- [ ] [E267](pendencias-300/parte-6-E251-E300.md) · P2 · Conexões e servidor · Banco: fila de falhas de envio com causa, reenvio/abandono e alerta
+- [ ] [E268](pendencias-300/parte-6-E251-E300.md) · P2 · Inbox e chat · Arquivos: colunas 3 a 5, play no cartão de áudio, teste de ponta a ponta e guia
+- [ ] [E269](pendencias-300/parte-6-E251-E300.md) · P2 · Inbox e chat · Clicar em citação, busca ou link leva até a mensagem com realce
+- [ ] [E270](pendencias-300/parte-6-E251-E300.md) · P2 · Contatos · Pedido de alteração ao Singu: contrato, auditoria e servidor
+- [ ] [E271](pendencias-300/parte-6-E251-E300.md) · P2 · Contatos · Grade e card de contatos: colunas reais, escolha lembrada e desempenho
+- [ ] [E272](pendencias-300/parte-6-E251-E300.md) · P2 · Talk X · Talk X: relatório com período, abas, 6 KPIs e conversões no gráfico
+- [ ] [E273](pendencias-300/parte-6-E251-E300.md) · P2 · Talk X · Assistente: passo Entrega completo, conexão fora do passo 1 e uso de segmento marcado
+- [ ] [E274](pendencias-300/parte-6-E251-E300.md) · P2 · Conexões e servidor · Telas e avisos de falha de envio para atendente e supervisor
+- [ ] [E275](pendencias-300/parte-6-E251-E300.md) · P2 · Contatos · Pedido de alteração: mostrar "sujeito a aprovação"
+- [ ] [E276](pendencias-300/parte-6-E251-E300.md) · P2 · Contatos · Tabela e lista de contatos no mesmo padrão dos cards
+- [ ] [E277](pendencias-300/parte-6-E251-E300.md) · P2 · Plataforma e qualidade · Alertas de crise: avisam em qualquer tela e podem ser resolvidos
+- [ ] [E278](pendencias-300/parte-6-E251-E300.md) · P2 · Conexões e servidor · QR Code: validade, contagem, tentativas e conexão por código
+- [ ] [E279](pendencias-300/parte-6-E251-E300.md) · P2 · Contatos · Endurecimento de acesso — item 1 🔒
+- [ ] [E280](pendencias-300/parte-6-E251-E300.md) · P2 · Contatos · Ficha do contato: dados reais, navegação completa, teclado e celular
+- [ ] [E281](pendencias-300/parte-6-E251-E300.md) · P2 · Plataforma e qualidade · Ensaio de restore do backup com evidência
+- [ ] [E282](pendencias-300/parte-6-E251-E300.md) · P2 · Conexões e servidor · Saúde das conexões: reconexão automática visível e aviso em qualquer tela
+- [ ] [E283](pendencias-300/parte-6-E251-E300.md) · P2 · Contatos · Tela de contatos lembra onde o usuário estava e abre a conversa sem laço
+- [ ] [E284](pendencias-300/parte-6-E251-E300.md) · P2 · Plataforma e qualidade · Automações com prioridade, intervalo mínimo e departamento
+- [ ] [E285](pendencias-300/parte-6-E251-E300.md) · P2 · Conexões e servidor · Lista de conexões: busca, instâncias órfãs, pausas e carga única
+- [ ] [E286](pendencias-300/parte-6-E251-E300.md) · P2 · Contatos · Link ?contact= abre a conversa certa
+- [ ] [E287](pendencias-300/parte-6-E251-E300.md) · P2 · Plataforma e qualidade · Atendentes: erro visível e ausência automática por inatividade
+- [ ] [E288](pendencias-300/parte-6-E251-E300.md) · P2 · Conexões e servidor · Inbox: citação na hora, ir até a mensagem, seta para editar e revalidação econômica
+- [ ] [E289](pendencias-300/parte-6-E251-E300.md) · P2 · Contatos · Painel do contato: bloqueado, VIP e pontuações honestas
+- [ ] [E290](pendencias-300/parte-6-E251-E300.md) · P2 · Plataforma e qualidade · Respostas rápidas: busca sem acento, favoritos por usuário e uso correto
+- [ ] [E291](pendencias-300/parte-6-E251-E300.md) · P2 · Contatos · Histórico de alterações do cadastro (quem mudou o quê)
+- [ ] [E292](pendencias-300/parte-6-E251-E300.md) · P2 · Plataforma e qualidade · Áudios e memes operáveis por teclado, com erros e confirmação
+- [ ] [E293](pendencias-300/parte-6-E251-E300.md) · P2 · Plataforma e qualidade · "Reduzir movimento" respeitado no app inteiro
+- [ ] [E294](pendencias-300/parte-6-E251-E300.md) · P2 · Plataforma e qualidade · CI de banco: migrations, buckets e jobs conferidos de verdade
+- [ ] [E295](pendencias-300/parte-6-E251-E300.md) · P2 · Plataforma e qualidade · Journey: detalhe do evento, estados, marcos e filtros no celular
+- [ ] [E296](pendencias-300/parte-6-E251-E300.md) · P3 · Acesso e administração · Acessibilidade e testes das telas de autenticação
+- [ ] [E297](pendencias-300/parte-6-E251-E300.md) · P3 · Contatos · Acessibilidade e acabamento visual do módulo
+- [ ] [E298](pendencias-300/parte-6-E251-E300.md) · P3 · Contatos · Regras do módulo: limpeza e guardas no CI (inclui orçamento de desempenho)
+- [ ] [E299](pendencias-300/parte-6-E251-E300.md) · P3 · Contatos · Liberação por partes, telemetria e documentação do módulo
+- [ ] [E300](pendencias-300/parte-6-E251-E300.md) · P3 · Contatos · Dados de teste locais e testes de ponta a ponta das jornadas

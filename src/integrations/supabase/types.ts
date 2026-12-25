@@ -15578,6 +15578,7 @@ export type Database = {
         }
         Returns: Json
       }
+      ai_utility_health: { Args: { p_window_hours?: number }; Returns: Json }
       app_bootstrap: { Args: never; Returns: Json }
       apply_chatbot_engine_cron: { Args: never; Returns: undefined }
       apply_client_wallet: { Args: { p_contact_id: string }; Returns: string }
