@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { callGmailFunction } from '../gmail/gmailApi';
+import { callGmailFunction, GmailFunctionError } from '../gmail/gmailApi';
 import type { EmailLabel } from '../gmail/gmailTypes';
 
 /**
@@ -142,7 +142,7 @@ export function useGmailLabelsManagement(accountId?: string | null) {
       undoOptimistic(previous, current => current.filter(
         label => label.id !== pendingId && label.gmail_label_id !== pendingId,
       ));
-      const message = error instanceof Error ? error.message : 'erro desconhecido';
+      const message = labelErrorMessage(error);
       toast.error(`Não foi possível criar o marcador: ${message}`);
       throw error;
     }
@@ -195,7 +195,7 @@ export function useGmailLabelsManagement(accountId?: string | null) {
           }
           : label
       )));
-      const message = error instanceof Error ? error.message : 'erro desconhecido';
+      const message = labelErrorMessage(error);
       toast.error(`Não foi possível atualizar o marcador: ${message}`);
       throw error;
     }
@@ -226,11 +226,21 @@ export function useGmailLabelsManagement(accountId?: string | null) {
       undoOptimistic(previous, list => (
         removed === undefined || list.some(label => label.id === removed.id) ? list : [...list, removed]
       ));
-      const message = error instanceof Error ? error.message : 'erro desconhecido';
+      const message = labelErrorMessage(error);
       toast.error(`Não foi possível apagar o marcador: ${message}`);
       throw error;
     }
   }, [finish, readCachedLabels, requireAccount, undoOptimistic, writeCachedLabels]);
 
   return { createLabel, renameLabel, deleteLabel };
+}
+
+/** Falha da Edge chega como texto genérico em inglês do supabase-js: troca por pt-BR. */
+function labelErrorMessage(error: unknown): string {
+  if (error instanceof GmailFunctionError) {
+    return error.code === 'reauth_required'
+      ? 'a sessão do Gmail expirou. Reconecte a conta.'
+      : 'o Gmail não concluiu a operação. Tente novamente.';
+  }
+  return error instanceof Error ? error.message : 'erro desconhecido';
 }
