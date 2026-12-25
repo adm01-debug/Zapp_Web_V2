@@ -331,20 +331,22 @@ recusa_como 'admin nao consegue gravar IP invalido (CHECK vale tambem para admin
 psql_sql "update public.geo_blocking_settings set mode = 'disabled'" >/dev/null
 
 # --- 4) Bloqueio progressivo ----------------------------------------------
-escalada="$(docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres 2>&1 <<'SQL'
-with f as materialized (
-  select g.n,
-         (public.record_failed_login('prog@exemplo.test', '203.0.113.9', 'teste')).locked_until as locked_until
-    from generate_series(1, 9) as g(n)
-  order by g.n
-)
-select coalesce(string_agg(round(extract(epoch from (locked_until - now())) / 60)::int::text,
-                           ',' order by n), '-')
-  from f;
+escalada="$(docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres 2>&1 <<'SQL' | sed -n 's/^NOTICE:  ESCALADA=//p'
+do $$
+declare
+  r record;
+  v_partes text[] := '{}';
+begin
+  for i in 1..9 loop
+    select * into r from public.record_failed_login('prog@exemplo.test', '203.0.113.9', 'teste');
+    v_partes := v_partes || coalesce(round(extract(epoch from (r.locked_until - now())) / 60)::int::text, '');
+  end loop;
+  raise notice 'ESCALADA=%', array_to_string(v_partes, ',');
+end $$;
 SQL
 )"
 [[ "$escalada" != *ERROR* ]] || fail "escalada: erro '$(printf '%s' "$escalada" | tr '\n' ' ' | cut -c1-200)'"
-# Tentativas 1 a 4 sem bloqueio (NULL fica vazio), 5..9 = 1,2,4,8,15.
+# Tentativas 1 a 4 sem bloqueio (fica vazio), 5..9 = 1,2,4,8,15.
 [[ "$escalada" == ",,,,1,2,4,8,15" ]] || fail "escalada: esperado ',,,,1,2,4,8,15', obtido '$escalada'"
 printf '[PASS] escalada 1,2,4,8,15 minutos (teto 15)\n'
 
