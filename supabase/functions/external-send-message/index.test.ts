@@ -20,6 +20,7 @@ import {
   parseProject,
   projetoDaChave,
   recipientFromMirror,
+  refusedClaimResult,
   sha256Hex,
   resolveInstance,
   sendThroughTransport,
@@ -449,4 +450,20 @@ Deno.test("sistema desligado no cadastro nao opera com a chave dele", async () =
   assertEquals(await recusaPorCadastro({ project: null, legacy: true }, cliente, req), null);
   const recusa = await recusaPorCadastro({ project: "promo_supply", legacy: false }, cliente, req);
   assertEquals(recusa?.status, 403);
+});
+
+Deno.test("repeticao recusada diz se a primeira ja saiu ou ainda esta saindo", () => {
+  const base = { ref: "a@promobrindes.com.br", status: "failed" };
+  assertEquals(refusedClaimResult(base.ref, "sent_before"), {
+    ...base,
+    error_code: "duplicate",
+    duplicate_state: "sent",
+  });
+  assertEquals(refusedClaimResult(base.ref, "in_flight"), {
+    ...base,
+    error_code: "duplicate",
+    duplicate_state: "sending",
+  });
+  // Erro de banco nao e repeticao: sem duplicate_state.
+  assertEquals(refusedClaimResult(base.ref, "error"), { ...base, error_code: "claim_failed" });
 });
