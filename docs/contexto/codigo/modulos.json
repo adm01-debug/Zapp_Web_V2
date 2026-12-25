@@ -3476,8 +3476,7 @@
    "canais_realtime": [
     "agent-presence-changes",
     "chat-reactions:${messageId}",
-    "conversation:${contactId}",
-    "copilot_insights:${sessionId}"
+    "conversation:${contactId}"
    ],
    "env": [
     "DEV",
@@ -4980,7 +4979,6 @@
     "calls-kpi-realtime",
     "chat-reactions:${messageId}",
     "conversation:${contactId}",
-    "copilot_insights:${sessionId}",
     "diagnostics-realtime-probe",
     "gmail-threads-realtime",
     "monitoring-status-${Math.random().toString(36).slice(2)}",
@@ -6228,7 +6226,6 @@
    "canais_realtime": [
     "agent-presence-changes",
     "chat-reactions:${messageId}",
-    "copilot_insights:${sessionId}",
     "gmail-threads-realtime"
    ],
    "env": [
@@ -7245,7 +7242,6 @@
     "agent-presence-changes",
     "chat-reactions:${messageId}",
     "conversation:${contactId}",
-    "copilot_insights:${sessionId}",
     "gmail-threads-realtime",
     "team-chat-updates",
     "team-messages-${conversationId}",
@@ -11306,7 +11302,7 @@
    "modulo": "hooks/copilot",
    "arquivos": 77,
    "testes": 19,
-   "linhas": 6207,
+   "linhas": 6208,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11576,8 +11572,7 @@
     "audio-messages"
    ],
    "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "copilot_insights:${sessionId}"
+    "chat-reactions:${messageId}"
    ],
    "env": [
     "DEV",
@@ -15161,7 +15156,6 @@
     "calls-kpi-realtime",
     "chat-reactions:${messageId}",
     "conversation:${contactId}",
-    "copilot_insights:${sessionId}",
     "diagnostics-realtime-probe",
     "gmail-threads-realtime",
     "monitoring-status-${Math.random().toString(36).slice(2)}",
@@ -18043,7 +18037,6 @@
     "calls-kpi-realtime",
     "chat-reactions:${messageId}",
     "conversation:${contactId}",
-    "copilot_insights:${sessionId}",
     "diagnostics-realtime-probe",
     "gmail-threads-realtime",
     "monitoring-status-${Math.random().toString(36).slice(2)}",
@@ -19724,7 +19717,6 @@
     "calls-kpi-realtime",
     "chat-reactions:${messageId}",
     "conversation:${contactId}",
-    "copilot_insights:${sessionId}",
     "diagnostics-realtime-probe",
     "gmail-threads-realtime",
     "monitoring-status-${Math.random().toString(36).slice(2)}",

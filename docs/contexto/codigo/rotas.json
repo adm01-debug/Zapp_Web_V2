@@ -1766,7 +1766,6 @@
     "calls-kpi-realtime",
     "chat-reactions:${messageId}",
     "conversation:${contactId}",
-    "copilot_insights:${sessionId}",
     "diagnostics-realtime-probe",
     "gmail-threads-realtime",
     "monitoring-status-${Math.random().toString(36).slice(2)}",
@@ -3131,8 +3130,7 @@
    ],
    "canais_realtime": [
     "agent-presence-changes",
-    "chat-reactions:${messageId}",
-    "copilot_insights:${sessionId}"
+    "chat-reactions:${messageId}"
    ],
    "flags": [
     "FEATURE_FLAGS_QUERY_KEY",
@@ -6890,8 +6888,7 @@
    "canais_realtime": [
     "agent-presence-changes",
     "chat-reactions:${messageId}",
-    "conversation:${contactId}",
-    "copilot_insights:${sessionId}"
+    "conversation:${contactId}"
    ],
    "flags": [
     "FEATURE_FLAGS_QUERY_KEY",
@@ -7948,7 +7945,6 @@
    "canais_realtime": [
     "agent-presence-changes",
     "chat-reactions:${messageId}",
-    "copilot_insights:${sessionId}",
     "gmail-threads-realtime"
    ],
    "flags": [
@@ -11267,7 +11263,6 @@
     "calls-kpi-realtime",
     "chat-reactions:${messageId}",
     "conversation:${contactId}",
-    "copilot_insights:${sessionId}",
     "diagnostics-realtime-probe",
     "gmail-threads-realtime",
     "monitoring-status-${Math.random().toString(36).slice(2)}",

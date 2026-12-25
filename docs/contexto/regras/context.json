@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "002c1584d9e80d8b3b88e8e113b82ac5620e9c93",
+  "sha": "ec080f3a1023cf2e6bad52f2dce1393d9f6464d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-25 01:17 UTC",
+  "generated_at": "2026-12-25 01:50 UTC",
   "files_total": 15479,
   "code_files": 8914,
-  "code_lines": 1362279
+  "code_lines": 1362299
  },
  "version": "1.3.2",
- "facts_hash": "465d14d76de5aba8",
+ "facts_hash": "243cb7ee6613e3c4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -94214,7 +94214,7 @@
   {
    "module": "src/hooks",
    "files": 1216,
-   "lines": 192689,
+   "lines": 192690,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -94574,7 +94574,7 @@
   {
    "module": "src/lib",
    "files": 340,
-   "lines": 43860,
+   "lines": 43879,
    "tables": [
     "ai_suggestion_outcomes",
     "contacts",
@@ -102705,9 +102705,6 @@
    ],
    "conversation:${contactId}": [
     "src/components/inbox/collaboration/ViewersIndicator.tsx"
-   ],
-   "copilot_insights:${sessionId}": [
-    "src/hooks/copilot/useLiveSuggestions.ts"
    ],
    "dashboard-realtime": [
     "src/hooks/analytics/useRealtimeDashboard.ts"
@@ -243010,6 +243007,10 @@
    {
     "file": "src/lib/__tests__/realtimeTopic.canais-fixos.test.tsx",
     "name": "(4) AudioMessagePlayer: nenhuma bolha abre canal próprio (P1-9 — transcrição vem pelo canal da conversa)"
+   },
+   {
+    "file": "src/lib/__tests__/realtimeTopic.canais-fixos.test.tsx",
+    "name": "(5) useLiveSuggestions: dois painéis do RADAR na mesma sessão pedem canais distintos"
    },
    {
     "file": "src/lib/__tests__/redactPII.test.ts",
@@ -420155,7 +420156,7 @@
   },
   "src/hooks/copilot/useLiveSuggestions.ts": {
    "path": "src/hooks/copilot/useLiveSuggestions.ts",
-   "lines": 144,
+   "lines": 145,
    "exports": [
     "type SuggestionPath",
     "interface LiveSuggestion",
@@ -420181,9 +420182,6 @@
      "state_version"
     ]
    },
-   "channels": [
-    "copilot_insights:${sessionId}"
-   ],
    "errors": [
     "])\n        .is("
    ],
@@ -445715,7 +445713,7 @@
   },
   "src/lib/__tests__/realtimeTopic.canais-fixos.test.tsx": {
    "path": "src/lib/__tests__/realtimeTopic.canais-fixos.test.tsx",
-   "lines": 215,
+   "lines": 234,
    "is_test": true,
    "errors": [
     "canal "
@@ -445726,7 +445724,8 @@
     "canais fixos virados canais por instância",
     "(2) useMessageReactions: dois hooks da mesma mensagem pedem canais distintos",
     "(3) WhisperMode: duas montagens do mesmo contato pedem canais distintos",
-    "(4) AudioMessagePlayer: nenhuma bolha abre canal próprio (P1-9 — transcrição vem pelo canal da conversa)"
+    "(4) AudioMessagePlayer: nenhuma bolha abre canal próprio (P1-9 — transcrição vem pelo canal da conversa)",
+    "(5) useLiveSuggestions: dois painéis do RADAR na mesma sessão pedem canais distintos"
    ]
   },
   "src/lib/__tests__/redactPII.test.ts": {
@@ -491038,10 +491037,20 @@
   }
  },
  "git": {
-  "sha": "002c1584d9e80d8b3b88e8e113b82ac5620e9c93",
+  "sha": "ec080f3a1023cf2e6bad52f2dce1393d9f6464d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ec080f3a",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(copilot): canal do RADAR por instância para o painel voltar a atualizar sozinho (#4560)",
+    "files": [
+     "src/hooks/copilot/useLiveSuggestions.ts",
+     "src/lib/__tests__/realtimeTopic.canais-fixos.test.tsx"
+    ]
+   },
    {
     "sha": "002c1584",
     "date": "2026-12-24",
@@ -491398,66 +491407,16 @@
      "src/components/settings/__tests__/AppearanceSettings.tema-idioma.test.tsx",
      "src/components/settings/__tests__/ProfileDataSettings.test.tsx"
     ]
-   },
-   {
-    "sha": "26a0046d",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(bitrix): Onda 1 da remoção — código, edges e travas saem do repositório (#4320)",
-    "files": [
-     ".env.example",
-     "ESTADO.md",
-     "README.md",
-     "docs/architecture/edge-functions.md",
-     "docs/security/secret-surface-inventory.md",
-     "docs/telefonia/CAPACIDADES.md",
-     "docs/telefonia/CONTRATO.md",
-     "docs/telefonia/HOMOLOGACAO.md",
-     "scripts/ci/edge-env-baseline.json",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/edge-deploy/manifest.unit.mjs",
-     "scripts/edge-deploy/smoke-functions.mjs",
-     "src/components/docs/featuresSectionsData.ts",
-     "src/components/integrations/BitrixIntegrationView.tsx",
-     "src/components/integrations/IntegrationsHub.tsx",
-     "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
-     "src/hooks/__tests__/useBitrixApi.test.ts",
-     "src/hooks/calls/useCallRecording.ts",
-     "src/hooks/integrations/index.ts",
-     "src/hooks/integrations/useBitrixApi.ts",
-     "supabase/config.toml",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
-     "supabase/functions/bitrix-api/index.test.ts",
-     "supabase/functions/bitrix-api/index.ts",
-     "supabase/functions/get-sip-password/index.test.ts",
-     "supabase/functions/get-sip-password/index.ts",
-     "supabase/functions/sync-call-records/index.test.ts",
-     "supabase/functions/sync-call-records/index.ts",
-     "tests/contracts/telefonia-contrato-docs.contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    10
+    9
    ],
    [
     "ESTADO.md",
-    7
-   ],
-   [
-    "supabase/functions/sync-call-records/index.test.ts",
-    3
-   ],
-   [
-    "supabase/functions/sync-call-records/index.ts",
-    3
-   ],
-   [
-    "supabase/config.toml",
-    2
+    6
    ],
    [
     "supabase/schema-catalog.json",
@@ -491468,12 +491427,20 @@
     2
    ],
    [
-    "supabase/functions/get-sip-password/index.test.ts",
+    "supabase/functions/sync-call-records/index.test.ts",
     2
    ],
    [
-    "supabase/functions/get-sip-password/index.ts",
+    "supabase/functions/sync-call-records/index.ts",
     2
+   ],
+   [
+    "src/hooks/copilot/useLiveSuggestions.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/realtimeTopic.canais-fixos.test.tsx",
+    1
    ],
    [
     "docs/integracoes/canal-mensagens-zapp.md",
@@ -491489,6 +491456,10 @@
    ],
    [
     "docs/pendencias/edges-orfas-sem-tela.md",
+    1
+   ],
+   [
+    "supabase/config.toml",
     1
    ],
    [

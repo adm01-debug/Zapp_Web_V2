@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "002c1584d9e80d8b3b88e8e113b82ac5620e9c93",
+  "commit": "ec080f3a1023cf2e6bad52f2dce1393d9f6464d4",
   "branch": "main",
-  "data_commit": "2026-12-25T00:34:02Z",
+  "data_commit": "2026-12-25T01:20:00Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ec080f3a",
+    "data": "2026-12-25",
+    "assunto": "fix(copilot): canal do RADAR por instância para o painel voltar a atualizar sozinho (#4560)"
+   },
    {
     "sha": "002c1584",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "91ba7644",
     "data": "2026-12-22",
     "assunto": "chore(resgate): completa o handler de sync-call-records e traz os docs de auditoria perdidos (#4474)"
-   },
-   {
-    "sha": "4855041c",
-    "data": "2026-12-22",
-    "assunto": "fix(sec05): credencial SIP compartilhada deixa de sair sem rastro (#4465)"
    }
   ],
-  "arquivos_mudados_7d": 533,
+  "arquivos_mudados_7d": 532,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 134
+    "mudancas": 135
    },
    {
     "pasta": "src/components/admin",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -266,10 +266,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/db-audit/known-violations.json",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
     "mudancas": 5
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "docs/pendencias/pesquisa-csat-ao-cliente-l12.md",
     "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/db-audit/grants-baseline.json",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15615,
   "arquivos_codigo": 5721,
-  "linhas_codigo": 1052098,
+  "linhas_codigo": 1052118,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -788,7 +788,7 @@
   },
   "src/hooks": {
    "arquivos": 1216,
-   "linhas": 192689
+   "linhas": 192690
   },
   "src/i18n": {
    "arquivos": 2,
@@ -800,7 +800,7 @@
   },
   "src/lib": {
    "arquivos": 340,
-   "linhas": 43860
+   "linhas": 43879
   },
   "src/main.tsx": {
    "arquivos": 1,

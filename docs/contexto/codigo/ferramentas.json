@@ -3025,7 +3025,6 @@
    "calls-kpi-realtime",
    "chat-reactions:${messageId}",
    "conversation:${contactId}",
-   "copilot_insights:${sessionId}",
    "diagnostics-realtime-probe",
    "gmail-threads-realtime",
    "monitoring-status-${Math.random().toString(36).slice(2)}",

@@ -23482,14 +23482,15 @@
   {
    "arquivo": "src/lib/__tests__/realtimeTopic.canais-fixos.test.tsx",
    "tipo": "unit",
-   "linhas": 215,
+   "linhas": 234,
    "testa": [
     "src/components/inbox/AudioMessagePlayer.tsx",
     "src/components/inbox/WhisperMode.tsx",
     "src/hooks/chat/useMessageReactions.ts",
+    "src/hooks/copilot/useLiveSuggestions.ts",
     "src/lib/realtimeTopic.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/lib/__tests__/redactPII.test.ts",
@@ -29937,7 +29938,7 @@
   "src/hooks/copilot/useDeadlineCalculator.ts": 1,
   "src/hooks/copilot/useGhostText.ts": 1,
   "src/hooks/copilot/useLearningMoments.ts": 2,
-  "src/hooks/copilot/useLiveSuggestions.ts": 2,
+  "src/hooks/copilot/useLiveSuggestions.ts": 3,
   "src/hooks/copilot/useLossRiskDetector.ts": 2,
   "src/hooks/copilot/useMinQuantityAlternative.ts": 1,
   "src/hooks/copilot/useObjectionCatalog.ts": 2,

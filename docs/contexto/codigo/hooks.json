@@ -6842,7 +6842,7 @@
    "hooks_exportados": [
     "useLiveSuggestions"
    ],
-   "linhas": 144,
+   "linhas": 145,
    "dominio": "hooks/copilot",
    "tabelas": [
     "copilot_insights"
@@ -6855,9 +6855,7 @@
     "useRef",
     "useState"
    ],
-   "canais_realtime": [
-    "copilot_insights:${sessionId}"
-   ],
+   "canais_realtime": [],
    "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/inbox/copilot/LiveSuggestions.tsx",
@@ -6866,7 +6864,7 @@
     "src/components/inbox/copilot/RadarPanel.tsx",
     "src/components/inbox/tabs/AiTab.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/copilot/useLogoAnalysis.ts",

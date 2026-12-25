@@ -9800,7 +9800,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/copilot/useLiveSuggestions.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/realtimeTopic.ts"
   ],
   "src/hooks/copilot/useLossRiskDetector.ts": [
    "src/lib/invokeEdge.ts"
