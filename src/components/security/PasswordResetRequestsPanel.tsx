@@ -135,7 +135,7 @@ export function PasswordResetRequestsPanel() {
             <TabsTrigger value="pending" className="gap-2"><Clock className="w-4 h-4" />Pendentes ({pendingCount})</TabsTrigger>
             <TabsTrigger value="all" className="gap-2">Todas ({requests.length})</TabsTrigger>
           </TabsList>
-          <div className="relative mt-4"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input placeholder="Buscar por email..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9" /></div>
+          <div className="relative mt-4"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input aria-label="Buscar por email" placeholder="Buscar por email..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9" /></div>
           <TabsContent value="pending" className="mt-4">{renderRequests(pendingRequests, 'Nenhuma solicitação pendente')}</TabsContent>
           <TabsContent value="all" className="mt-4">{renderRequests(allRequests, 'Nenhuma solicitação encontrada')}</TabsContent>
         </Tabs>

@@ -358,11 +358,11 @@ export function QuietHoursCard({ settings, updateSettings, isQuietHours }: Quiet
           <div className="flex items-center gap-4">
             <div className="flex-1 space-y-2">
               <Label className="text-sm">Início</Label>
-              <Input type="time" value={settings.quietHoursStart} onChange={(e) => updateSettings({ quietHoursStart: e.target.value })} />
+              <Input aria-label="Início" type="time" value={settings.quietHoursStart} onChange={(e) => updateSettings({ quietHoursStart: e.target.value })} />
             </div>
             <div className="flex-1 space-y-2">
               <Label className="text-sm">Fim</Label>
-              <Input type="time" value={settings.quietHoursEnd} onChange={(e) => updateSettings({ quietHoursEnd: e.target.value })} />
+              <Input aria-label="Fim" type="time" value={settings.quietHoursEnd} onChange={(e) => updateSettings({ quietHoursEnd: e.target.value })} />
             </div>
           </div>
         </CardContent>

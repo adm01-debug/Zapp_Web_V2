@@ -94,6 +94,14 @@ export function AudioMessagePlayer({ audioUrl, messageId, isSent, existingTransc
     } finally { if (isMountedRef.current) setIsTranscribing(false); }
   };
 
+  const handleSeekKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const audio = audioRef.current;
+    const step = e.key === 'ArrowRight' ? 5 : e.key === 'ArrowLeft' ? -5 : 0;
+    if (!audio || !duration || !step) return;
+    e.preventDefault();
+    audio.currentTime = Math.min(duration, Math.max(0, audio.currentTime + step));
+  };
+
   const isProcessing = transcriptionStatus === 'processing' || isTranscribing;
 
   const getStatusIndicator = () => {
@@ -143,7 +151,18 @@ export function AudioMessagePlayer({ audioUrl, messageId, isSent, existingTransc
           </Button>
         </motion.div>
         <div className="flex-1 space-y-1">
-          <div className="relative h-8 cursor-pointer" onClick={handleSeek}>
+          <div
+            className="relative h-8 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            role="slider"
+            tabIndex={0}
+            aria-label="Posição do áudio"
+            aria-valuemin={0}
+            aria-valuemax={Math.round(duration || 0)}
+            aria-valuenow={Math.round(currentTime)}
+            aria-valuetext={`${formatTime(currentTime)} de ${duration ? formatTime(duration) : '--:--'}`}
+            onClick={handleSeek}
+            onKeyDown={handleSeekKeyDown}
+          >
             <div className="absolute inset-y-0 left-0 right-0 flex items-center gap-[2px]">
               {waveformHeights.map((height, i) => {
                 const isActive = (i / 30) * 100 <= progress;

@@ -155,7 +155,7 @@ export function ForwardMessageDialog({
           <div className="p-4 pb-2">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input placeholder="Buscar contatos ou grupos..." value={fwd.searchQuery} onChange={(e) => fwd.setSearchQuery(e.target.value)} className="pl-9" />
+              <Input aria-label="Buscar contatos ou grupos" placeholder="Buscar contatos ou grupos..." value={fwd.searchQuery} onChange={(e) => fwd.setSearchQuery(e.target.value)} className="pl-9" />
             </div>
           </div>
 

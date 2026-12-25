@@ -104,18 +104,18 @@ export function EditNodeDialog({ node, onClose, onSave, onChange }: EditNodeDial
         <div className="space-y-4">
           <div>
             <Label>Nome</Label>
-            <Input value={node.data.label} onChange={e => updateData({ label: e.target.value })} />
+            <Input aria-label="Nome" value={node.data.label} onChange={e => updateData({ label: e.target.value })} />
           </div>
           {(node.type === 'message' || node.type === 'question') && (
             <div>
               <Label>Conteúdo da mensagem</Label>
-              <Textarea value={node.data.content || ''} onChange={e => updateData({ content: e.target.value })} rows={3} />
+              <Textarea aria-label="Conteúdo da mensagem" value={node.data.content || ''} onChange={e => updateData({ content: e.target.value })} rows={3} />
             </div>
           )}
           {node.type === 'question' && (
             <div>
               <Label>Opções (uma por linha)</Label>
-              <Textarea value={(node.data.options || []).join('\n')} onChange={e => updateData({ options: e.target.value.split('\n').filter(Boolean) })} rows={3} />
+              <Textarea aria-label="Opções (uma por linha)" value={(node.data.options || []).join('\n')} onChange={e => updateData({ options: e.target.value.split('\n').filter(Boolean) })} rows={3} />
             </div>
           )}
           {node.type === 'condition' && (

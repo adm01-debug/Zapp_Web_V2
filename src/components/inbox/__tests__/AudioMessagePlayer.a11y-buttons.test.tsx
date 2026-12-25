@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { ReactNode } from 'react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { AudioMessagePlayer } from '../AudioMessagePlayer';
 
-const state = vi.hoisted(() => ({ isPlaying: false, isLoading: false, hasError: false }));
+const state = vi.hoisted(() => ({ isPlaying: false, isLoading: false, hasError: false, duration: 0, audioRef: { current: null as HTMLAudioElement | null } }));
 
 vi.mock('@/integrations/supabase/client', () => {
   const channel = { on: () => channel, subscribe: () => channel };
@@ -25,7 +25,7 @@ vi.mock('@/components/inbox/MediaVolumeControl', () => ({ MediaVolumeControl: ()
 
 vi.mock('@/hooks/communication/useAudioPlayer', () => ({
   useAudioPlayer: () => ({
-    audioRef: { current: null },
+    audioRef: state.audioRef,
     resolvedUrl: 'blob:audio',
     isPlaying: state.isPlaying,
     isLoading: state.isLoading,
@@ -34,7 +34,7 @@ vi.mock('@/hooks/communication/useAudioPlayer', () => ({
     progress: 0,
     waveformHeights: [4, 8, 6],
     currentTime: 0,
-    duration: 0,
+    duration: state.duration,
     togglePlay: vi.fn(),
     handleSeek: vi.fn(),
     cycleSpeed: vi.fn(),
@@ -92,5 +92,22 @@ describe('AudioMessagePlayer — botão de play com nome acessível (A11Y-13)', 
     renderPlayer();
     const botao = screen.getByRole('button', { name: 'Reproduzir áudio' });
     expect(botao).toHaveAccessibleName('Reproduzir áudio');
+  });
+});
+
+describe('AudioMessagePlayer — avançar e voltar pelo teclado', () => {
+  it('as setas movem 5 segundos, sem passar do começo nem do fim', () => {
+    state.duration = 8;
+    render(<AudioMessagePlayer audioUrl="audio" messageId="m-seek" isSent={false} />);
+    const trilha = screen.getByRole('slider', { name: 'Posição do áudio' });
+
+    fireEvent.keyDown(trilha, { key: 'ArrowRight' });
+    expect(state.audioRef.current?.currentTime).toBe(5);
+    fireEvent.keyDown(trilha, { key: 'ArrowRight' });
+    expect(state.audioRef.current?.currentTime).toBe(8);
+    fireEvent.keyDown(trilha, { key: 'ArrowLeft' });
+    fireEvent.keyDown(trilha, { key: 'ArrowLeft' });
+    expect(state.audioRef.current?.currentTime).toBe(0);
+    state.duration = 0;
   });
 });

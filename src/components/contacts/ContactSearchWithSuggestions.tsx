@@ -97,7 +97,7 @@ export function ContactSearchWithSuggestions({
   return (
     <div ref={containerRef} className="relative flex-1 min-w-[235px] max-[659px]:min-w-full max-[659px]:basis-full">
       <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground z-10" />
-      <Input
+      <Input aria-label="Buscar por nome, telefone, email ou empresa"
         ref={inputRef}
         placeholder="Buscar por nome, telefone, email ou empresa…"
         value={value}

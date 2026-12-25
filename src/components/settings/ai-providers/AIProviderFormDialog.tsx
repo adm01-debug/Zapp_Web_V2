@@ -69,7 +69,7 @@ export function AIProviderFormDialog({
         <div className="space-y-4 py-2">
           <div className="space-y-1.5">
             <Label>Nome *</Label>
-            <Input
+            <Input aria-label="Nome"
               value={form.name}
               onChange={e => setForm(p => ({ ...p, name: e.target.value }))}
               placeholder="Ex: Gemini Pro, Agente de Vendas"
@@ -80,7 +80,7 @@ export function AIProviderFormDialog({
 
           <div className="space-y-1.5">
             <Label>Descrição</Label>
-            <Input
+            <Input aria-label="Descrição"
               value={form.description || ''}
               onChange={e => setForm(p => ({ ...p, description: e.target.value }))}
               placeholder="Descrição breve do provedor"
@@ -111,7 +111,7 @@ export function AIProviderFormDialog({
             <>
               <div className="space-y-1.5">
                 <Label>Endpoint da API *</Label>
-                <Input
+                <Input aria-label="Endpoint da API"
                   value={form.api_endpoint || ''}
                   onChange={e => setForm(p => ({ ...p, api_endpoint: e.target.value }))}
                   placeholder="https://api.openai.com/v1/chat/completions"
@@ -127,7 +127,7 @@ export function AIProviderFormDialog({
 
               <div className="space-y-1.5">
                 <Label>Nome do Secret da API Key</Label>
-                <Input
+                <Input aria-label="Nome do Secret da API Key"
                   value={form.api_key_secret_name || ''}
                   onChange={e => setForm(p => ({ ...p, api_key_secret_name: e.target.value }))}
                   placeholder="OPENAI_API_KEY"
@@ -142,7 +142,7 @@ export function AIProviderFormDialog({
 
           <div className="space-y-1.5">
             <Label>Modelo</Label>
-            <Input
+            <Input aria-label="Modelo"
               value={form.model || ''}
               onChange={e => setForm(p => ({ ...p, model: e.target.value }))}
               placeholder={form.provider_type === 'lovable_ai' ? 'google/gemini-3-flash-preview' : 'gpt-4o'}
@@ -152,7 +152,7 @@ export function AIProviderFormDialog({
 
           <div className="space-y-1.5">
             <Label>Prompt de Sistema</Label>
-            <Textarea
+            <Textarea aria-label="Prompt de Sistema"
               value={form.system_prompt || ''}
               onChange={e => setForm(p => ({ ...p, system_prompt: e.target.value }))}
               placeholder="Instruções personalizadas para o modelo..."
