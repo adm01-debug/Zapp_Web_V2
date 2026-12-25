@@ -4,6 +4,8 @@
 --   drop function if exists public.require_recent_reauth(text);
 --   drop table if exists public.reauth_confirmations;
 --   drop function if exists public.admin_remove_role(uuid);
+--   drop function if exists public.admin_set_user_active(uuid, boolean);
+--   drop function if exists public.user_roles_guard_admin_floor();
 --   drop function if exists public.admin_add_role(uuid, public.app_role);
 --   drop policy if exists "Admins can write roles" on public.user_roles;
 --   create policy "Only admins can manage roles" on public.user_roles for all to authenticated
@@ -270,13 +272,64 @@ create trigger trg_user_roles_admin_floor
 -- ---------------------------------------------------------------------------
 -- Desativar usuario e mudar acesso/dono. O trigger existente
 -- (trg_revoke_sessions_on_profile_deactivate) continua revogando sessoes.
--- A prova NAO entra em `profiles`: quem age sobre outro perfil e o adminsitrador,
--- e e ele quem precisa ter confirmado a identidade. Por isso a checagem fica no
--- servidor (nao ha como o cliente contornar: nao existe policy de escrita em
--- profiles que dispense isto) -- a acao do painel passa por
--- `require_recent_reauth('profiles_sensitive_change')` antes do UPDATE.
--- (Trigger em `profiles` nao cabia: a linha alvo e do OUTRO usuario, e
--- reauth_confirmations tem a chave do ator.)
+-- A prova NAO entra como gatilho em `profiles`: a linha alvo e do OUTRO
+-- usuario e `reauth_confirmations` tem a chave do ATOR (o administrador). O
+-- painel chama `require_recent_reauth('profiles_sensitive_change')` antes do
+-- UPDATE; a RPC `admin_set_user_active` abaixo poe essa checagem no topo para
+-- que tambem o SQL direto pela API (PostgREST com o JWT do admin) precise da
+-- prova.
+
+-- Desativar/reativar usuario pelo painel: RPC com prova de identidade recente.
+-- Preserva tudo o que o UPDATE direto fazia (inclusive a revogacao de sessoes do
+-- gatilho trg_revoke_sessions_on_profile_deactivate).
+create or replace function public.admin_set_user_active(_user_id uuid, _active boolean)
+returns void
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $fn$
+declare
+  v_caller uuid := auth.uid();
+  v_admin_count int;
+begin
+  if v_caller is null then
+    raise exception 'jwt_session_required';
+  end if;
+
+  perform public.require_recent_reauth('admin_set_user_active');
+
+  if not public.is_admin(v_caller) then
+    raise exception 'admin_required';
+  end if;
+
+  if _user_id = v_caller and not _active then
+    raise exception 'cannot_deactivate_self';
+  end if;
+
+  if not _active then
+    perform pg_advisory_xact_lock(hashtext('public.user_roles.admin_floor'));
+    select count(*) into v_admin_count
+      from public.user_roles ur
+      join public.profiles p on p.id = ur.user_id
+     where ur.role = 'admin'::public.app_role
+       and coalesce(p.is_active, true)
+       and ur.user_id <> _user_id;
+    if exists (select 1 from public.user_roles ur where ur.user_id = _user_id and ur.role = 'admin'::public.app_role)
+       and v_admin_count = 0 then
+      raise exception 'cannot_demote_last_admin'
+        using hint = 'a instalacao precisa de pelo menos 1 administrador ativo';
+    end if;
+  end if;
+
+  update public.profiles p set is_active = _active where p.id = _user_id;
+end;
+$fn$;
+
+comment on function public.admin_set_user_active(uuid, boolean) is
+  'E032: ativar/desativar usuario com prova de identidade recente e piso de admin ativo.';
+
+revoke all on function public.admin_set_user_active(uuid, boolean) from public, anon;
+grant execute on function public.admin_set_user_active(uuid, boolean) to authenticated;
 
 -- ---------------------------------------------------------------------------
 -- 4) Pos-condicoes
