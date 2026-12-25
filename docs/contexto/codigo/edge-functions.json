@@ -23,6 +23,7 @@
   "searchbox-budget-alert",
   "send-scheduled-report",
   "talkx-link",
+  "tarefas-api",
   "tarefas-inbox",
   "whatsapp-webhook"
  ],
@@ -3477,7 +3478,7 @@
    "entrada": "supabase/functions/tarefas-api/index.ts",
    "arquivos": 1,
    "linhas": 20,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [],
    "tabelas": [],
    "rpcs": [],
@@ -3497,7 +3498,7 @@
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {

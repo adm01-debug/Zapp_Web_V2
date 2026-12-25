@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edges): tarefas-api autentica pela assinatura (verify_jwt=false) e ESTADO realinhado (#4559)",
    "feat(ia060): telemetria de utilidade da IA e aba Utilidade da IA no admin (#4556)",
    "fix(db): liga security_invoker nas views evento_fila_saude e pode_fechar_sinais_pendentes (#4343)",
    "Declara no schema que o deny-all de 10 tabelas e intencional (#4342)",
-   "Tira o NOT VALID de 11 constraints CHECK que nao tem nada a validar (#4341)",
-   "fix(sla): painel conta o mesmo contato duas vezes por alerta não colapsado (#4332)"
+   "Tira o NOT VALID de 11 constraints CHECK que nao tem nada a validar (#4341)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

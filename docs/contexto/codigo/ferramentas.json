@@ -1293,7 +1293,7 @@
   {
    "arquivo": "ESTADO.md",
    "titulo": "ESTADO.md — o que está ligado e quem chama",
-   "linhas": 154
+   "linhas": 153
   },
   {
    "arquivo": "FEATURE_REGISTRY.md",
@@ -3016,6 +3016,7 @@
    "searchbox-budget-alert",
    "send-scheduled-report",
    "talkx-link",
+   "tarefas-api",
    "tarefas-inbox",
    "whatsapp-webhook"
   ],

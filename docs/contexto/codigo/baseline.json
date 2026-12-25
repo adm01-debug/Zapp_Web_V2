@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "df31282166277860a596074b41b0019d0ed7c154",
+  "commit": "5ba8bd8125b9052e3ced59b8dde4f5fd24429e16",
   "branch": "main",
-  "data_commit": "2026-12-24T21:18:03Z",
+  "data_commit": "2026-12-24T23:17:39Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5ba8bd81",
+    "data": "2026-12-24",
+    "assunto": "fix(edges): tarefas-api autentica pela assinatura (verify_jwt=false) e ESTADO realinhado (#4559)"
+   },
    {
     "sha": "df312821",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "77b284c8",
     "data": "2026-12-22",
     "assunto": "fix(ia-084): busca na base de conhecimento com termos unidos por OR (#4457)"
-   },
-   {
-    "sha": "b5539f14",
-    "data": "2026-12-22",
-    "assunto": "docs(talkx): como o sistema que fecha a venda registra a conversão (D3) (#4353)"
    }
   ],
-  "arquivos_mudados_7d": 549,
+  "arquivos_mudados_7d": 540,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -216,10 +216,6 @@
    {
     "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 13
-   },
-   {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 10
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -238,15 +234,19 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/agentes/vercel-deploy.md",
     "mudancas": 7
    },
    {
     "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -1336,7 +1336,6 @@
    "talkx-data-jobs",
    "talkx-scheduler",
    "talkx-storage-purge",
-   "tarefas-api",
    "voice-copilot-action"
   ],
   "edges_chamadas_sem_pasta": [],
