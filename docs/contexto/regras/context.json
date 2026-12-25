@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5ba8bd8125b9052e3ced59b8dde4f5fd24429e16",
+  "sha": "002c1584d9e80d8b3b88e8e113b82ac5620e9c93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-25 00:49 UTC",
+  "generated_at": "2026-12-25 01:17 UTC",
   "files_total": 15479,
   "code_files": 8914,
-  "code_lines": 1362249
+  "code_lines": 1362279
  },
  "version": "1.3.2",
- "facts_hash": "d2fa26126ea4063e",
+ "facts_hash": "465d14d76de5aba8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -95335,7 +95335,7 @@
   {
    "module": "supabase/functions",
    "files": 512,
-   "lines": 152948,
+   "lines": 152978,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -159332,12 +159332,6 @@
    {
     "file": "supabase/functions/external-send-message/index.ts",
     "field": "status",
-    "value": "failed",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/external-send-message/index.ts",
-    "field": "status",
     "value": "sent",
     "kind": "escreve"
    },
@@ -159369,6 +159363,18 @@
     "file": "supabase/functions/external-send-message/index.ts",
     "field": "status",
     "value": "sending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.ts",
+    "field": "status",
+    "value": "failed",
     "kind": "escreve"
    },
    {
@@ -259036,6 +259042,10 @@
    {
     "file": "supabase/functions/external-send-message/index.test.ts",
     "name": "supply entra no mesmo canal (projeto finalizado de outro agente)"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "repeticao recusada diz se a primeira ja saiu ou ainda esta saindo"
    },
    {
     "file": "supabase/functions/fetch-link-preview/index.test.ts",
@@ -471519,7 +471529,7 @@
   },
   "supabase/functions/external-send-message/index.test.ts": {
    "path": "supabase/functions/external-send-message/index.test.ts",
-   "lines": 411,
+   "lines": 429,
    "is_test": true,
    "env": [
     "EVOLUTION_INSTANCE_NAME",
@@ -471559,13 +471569,14 @@
     "espelho do DP: normaliza, herda desligado e descarta linha sem chave",
     "envio sai pelo mesmo transporte da porta (#4018): tradutor e token da conexao",
     "sem token de conexao a chamada de outra instancia morre antes da rede",
-    "supply entra no mesmo canal (projeto finalizado de outro agente)"
+    "supply entra no mesmo canal (projeto finalizado de outro agente)",
+    "repeticao recusada diz se a primeira ja saiu ou ainda esta saindo"
    ],
    "uses_service_role": true
   },
   "supabase/functions/external-send-message/index.ts": {
    "path": "supabase/functions/external-send-message/index.ts",
-   "lines": 1258,
+   "lines": 1270,
    "exports": [
     "type Project",
     "function loadProjectCatalog",
@@ -471593,6 +471604,7 @@
     "interface ErroDeBanco",
     "interface ClaimTable",
     "type ClaimAttemptResult",
+    "function refusedClaimResult",
     "function claimAttempt",
     "interface MirrorInput",
     "interface MirrorRow",
@@ -471816,11 +471828,6 @@
     },
     {
      "field": "status",
-     "value": "failed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
      "value": "sent",
      "kind": "escreve"
     },
@@ -471847,6 +471854,16 @@
     {
      "field": "status",
      "value": "sending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
      "kind": "escreve"
     },
     {
@@ -491021,10 +491038,22 @@
   }
  },
  "git": {
-  "sha": "5ba8bd8125b9052e3ced59b8dde4f5fd24429e16",
+  "sha": "002c1584d9e80d8b3b88e8e113b82ac5620e9c93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "002c1584",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(canal): resposta separa envio já feito de envio em andamento (#4562)",
+    "files": [
+     "docs/integracoes/canal-mensagens-zapp.md",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/external-send-message/index.test.ts",
+     "supabase/functions/external-send-message/index.ts"
+    ]
+   },
    {
     "sha": "5ba8bd81",
     "date": "2026-12-24",
@@ -491407,22 +491436,12 @@
      "supabase/functions/sync-call-records/index.ts",
      "tests/contracts/telefonia-contrato-docs.contract.test.ts"
     ]
-   },
-   {
-    "sha": "3348814a",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(bitrix): tira citações do Bitrix24 que a Onda 1 deixa falsas (#4346)",
-    "files": [
-     "docs/CAPACIDADES.md",
-     "docs/COMPLETE_SYSTEM_FEATURES.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    9
+    10
    ],
    [
     "ESTADO.md",
@@ -491457,6 +491476,18 @@
     2
    ],
    [
+    "docs/integracoes/canal-mensagens-zapp.md",
+    1
+   ],
+   [
+    "supabase/functions/external-send-message/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/external-send-message/index.ts",
+    1
+   ],
+   [
     "docs/pendencias/edges-orfas-sem-tela.md",
     1
    ],
@@ -491486,18 +491517,6 @@
    ],
    [
     "src/hooks/admin/useUtilidadeIa.ts",
-    1
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    1
-   ],
-   [
-    "src/lib/aiSuggestionOutcome.ts",
-    1
-   ],
-   [
-    "src/pages/AdminTelemetriaPage.tsx",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5ba8bd8125b9052e3ced59b8dde4f5fd24429e16",
+  "commit": "002c1584d9e80d8b3b88e8e113b82ac5620e9c93",
   "branch": "main",
-  "data_commit": "2026-12-24T23:17:39Z",
+  "data_commit": "2026-12-25T00:34:02Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "002c1584",
+    "data": "2026-12-25",
+    "assunto": "feat(canal): resposta separa envio já feito de envio em andamento (#4562)"
+   },
    {
     "sha": "5ba8bd81",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "4855041c",
     "data": "2026-12-22",
     "assunto": "fix(sec05): credencial SIP compartilhada deixa de sair sem rastro (#4465)"
-   },
-   {
-    "sha": "77b284c8",
-    "data": "2026-12-22",
-    "assunto": "fix(ia-084): busca na base de conhecimento com termos unidos por OR (#4457)"
    }
   ],
-  "arquivos_mudados_7d": 540,
+  "arquivos_mudados_7d": 533,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "ESTADO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15615,
   "arquivos_codigo": 5721,
-  "linhas_codigo": 1052068,
+  "linhas_codigo": 1052098,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -844,7 +844,7 @@
   },
   "supabase/functions": {
    "arquivos": 512,
-   "linhas": 152948
+   "linhas": 152978
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -913,12 +913,12 @@
    "linhas": 1298
   },
   {
-   "arquivo": "supabase/functions/multiplix-send/index.ts",
-   "linhas": 1264
+   "arquivo": "supabase/functions/external-send-message/index.ts",
+   "linhas": 1270
   },
   {
-   "arquivo": "supabase/functions/external-send-message/index.ts",
-   "linhas": 1258
+   "arquivo": "supabase/functions/multiplix-send/index.ts",
+   "linhas": 1264
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXSegments.ts",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5ba8bd8125b9052e3ced59b8dde4f5fd24429e16` (2026-12-24T23:17:39Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `002c1584d9e80d8b3b88e8e113b82ac5620e9c93` (2026-12-25T00:34:02Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15615 |
 | arquivos_codigo | 5721 |
-| linhas_codigo | 1052068 |
+| linhas_codigo | 1052098 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -441,13 +441,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 105870 nós · 181219 arestas · 9277 comunidades · grafo do commit `5ba8bd81`
-- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5695), TalkXSuppression.tsx (1400), react (1384), lucide-react (1226), cn (1221), vitest (1201), ref_node_fs (707), validation.ts (660), ExternalProductManagement.tsx (582), ContactDetailPanel.tsx (536), ref_https (484), useUserRole (479)
+- 105871 nós · 181222 arestas · 9233 comunidades · grafo do commit `002c1584`
+- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5696), react (1667), TalkXSuppression.tsx (1228), framer-motion (1086), lucide-react (946), @testing-library/react (918), validation.ts (697), tooltip.tsx (666), cn (617), DashboardCard.tsx (593), chat.ts (550), ref_https (545)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (34)
+- supabase/deployment-manifest.json (35)
 - ESTADO.md (26)
 - docs/DB-INVENTORY.md (20)
 - scripts/automation.config.json (18)
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `002c1584` feat(canal): resposta separa envio já feito de envio em andamento (#4562)
 - 2026-12-24 `5ba8bd81` fix(edges): tarefas-api autentica pela assinatura (verify_jwt=false) e ESTADO realinhado (#4559)
 - 2026-12-24 `df312821` feat(ia060): telemetria de utilidade da IA e aba Utilidade da IA no admin (#4556)
 - 2026-12-24 `252515eb` fix(db): liga security_invoker nas views evento_fila_saude e pode_fechar_sinais_pendentes (#4343)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `ea9d216b` feat(diagnosticos): mostra histórico de reconexões de instância (#4491)
 - 2026-12-24 `052956fd` docs(plans): plano de pendências do Zapp em 300 etapas (#4494)
 - 2026-12-23 `283bb331` feat(admin): mostra métricas do cron de limpeza do cache de preview (#4492)
-- 2026-12-23 `ebf087d8` feat(sla): mostra se o aviso de escalonamento já foi disparado (#3966)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

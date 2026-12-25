@@ -27111,11 +27111,11 @@
   {
    "arquivo": "supabase/functions/external-send-message/index.test.ts",
    "tipo": "unit",
-   "linhas": 411,
+   "linhas": 429,
    "testa": [
     "supabase/functions/external-send-message/index.ts"
    ],
-   "casos": 29
+   "casos": 30
   },
   {
    "arquivo": "supabase/functions/fetch-link-preview/__tests__/image-proxy.test.ts",

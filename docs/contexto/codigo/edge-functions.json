@@ -2116,7 +2116,7 @@
    "nome": "external-send-message",
    "entrada": "supabase/functions/external-send-message/index.ts",
    "arquivos": 1,
-   "linhas": 1258,
+   "linhas": 1270,
    "verify_jwt": false,
    "metodos": [
     "POST"
