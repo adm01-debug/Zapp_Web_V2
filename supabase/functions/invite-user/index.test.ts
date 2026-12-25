@@ -217,7 +217,7 @@ Deno.test("invite-user: supervisor pedindo papel privilegiado → 403 e nenhum c
 
 Deno.test("invite-user: supervisor convidando agent → 200 e papel agent atribuido", async () => {
   const { admin, calls, state } = makeAdmin();
-  const res = await handleInviteUserRequest(makeRequest({ email: "novo@empresa.com", role: "agent" }), OK_DEPS({
+  const res = await handleInviteUserRequest(makeRequest({ email: "novo@promobrindes.com.br", role: "agent" }), OK_DEPS({
     caller: makeCaller({ user: { id: CALLER_ID }, roles: ["supervisor"] }),
     admin,
   }));
