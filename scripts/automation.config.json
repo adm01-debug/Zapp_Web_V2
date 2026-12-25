@@ -4863,6 +4863,21 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-c23796c957cb88e5-e033",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e033-regras-de-rede.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/e033-regras-de-rede.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal em .github/workflows/db-guard.yml (passo E033). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-ab2adf5fa4f31504",
       "kind": "legacy",
       "files": [
