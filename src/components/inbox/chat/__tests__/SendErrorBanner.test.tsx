@@ -19,8 +19,6 @@ vi.mock('framer-motion', async (importOriginal) => {
   return { ...actual, useReducedMotion: () => controle.reduzido };
 });
 
-const IDADE_FALHA_ANTIGA_MS = 24 * 60 * 60 * 1000;
-
 beforeEach(() => {
   // O banner usa o relógio real para a idade da falha (E028). As falhas deste
   // arquivo seguem carimbadas em 11/10/2026, então o agora é fixado logo depois
@@ -48,7 +46,6 @@ const MEU_PERFIL = 'b0000000-0000-0000-0000-000000000001';
 
 /** Falha do PRÓPRIO atendente: desde a E028 o banner só conta estas. */
 function falha(over: Partial<Message> = {}): Message {
-  void IDADE_FALHA_ANTIGA_MS;
   return msg({ status: 'failed', agent_id: MEU_PERFIL, ...over } as Partial<Message>);
 }
 
@@ -62,6 +59,8 @@ describe('SendErrorBanner', () => {
     const onSendMessage = vi.fn();
     render(
       <SendErrorBanner
+       myProfileId={MEU_PERFIL}
+        myProfileId={MEU_PERFIL}
         messages={[
           falha({ id: 'f1', content: 'primeira', created_at: '2026-10-11T10:00:01.000Z' }),
           falha({ id: 'f2', content: 'segunda', created_at: '2026-10-11T10:00:02.000Z' }),
@@ -107,6 +106,7 @@ describe('SendErrorBanner', () => {
   it('falha de audio/interativa: so o aviso, sem botao de reenvio', () => {
     render(
       <SendErrorBanner
+        myProfileId={MEU_PERFIL}
         messages={[
           falha({ id: 'a1', type: 'audio', content: '', created_at: '2026-10-11T10:00:01.000Z' }),
           falha({ id: 'i1', type: 'interactive', content: 'botao', created_at: '2026-10-11T10:00:02.000Z' }),
@@ -124,6 +124,7 @@ describe('SendErrorBanner', () => {
   it('última falha de mídia: só o aviso, sem botão de reenvio', () => {
     render(
       <SendErrorBanner
+        myProfileId={MEU_PERFIL}
         messages={[
           falha({ id: 'f1', content: 'texto', created_at: '2026-10-11T10:00:01.000Z' }),
           falha({ id: 'f2', type: 'image', created_at: '2026-10-11T10:00:02.000Z' }),
@@ -222,6 +223,7 @@ describe('SendErrorBanner', () => {
 
     rerender(
       <SendErrorBanner
+        myProfileId={MEU_PERFIL}
         messages={[primeira, falha({ id: 'f2', content: 'nova', created_at: '2026-10-11T10:00:02.000Z' })]}
         onSendMessage={vi.fn()}
       />,
