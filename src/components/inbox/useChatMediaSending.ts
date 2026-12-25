@@ -29,20 +29,24 @@ export function useChatMediaSending(contactId: string, contactPhone: string | un
     if (instanceName) return instanceName;
 
     try {
-      const { data: contact } = await supabase
+      const { data: contact, error: contactError } = await supabase
         .from('contacts')
         .select('whatsapp_connection_id')
         .eq('id', contactId)
         .maybeSingle();
 
+      if (contactError) throw contactError;
+
       contactConnectionDownRef.current = false;
       if (contact?.whatsapp_connection_id) {
         setWhatsappConnectionId(contact.whatsapp_connection_id);
-        const { data: conn } = await supabase
+        const { data: conn, error: connError } = await supabase
           .from('whatsapp_connections')
           .select('instance_id, status, name')
           .eq('id', contact.whatsapp_connection_id)
           .maybeSingle();
+        // Falha de leitura não é "sem conexão": seguir adiante mandaria por outro número.
+        if (connError) throw connError;
         if (conn) {
           // Conexão do contato fora do ar (ou a de teste do E2E): avisa "WhatsApp
           // desconectado" em vez de mandar por outro número sem ninguém saber.
@@ -57,12 +61,13 @@ export function useChatMediaSending(contactId: string, contactPhone: string | un
 
       // Contato sem conexão própria (legado): a conexão viva mais recente, nunca a
       // de teste do E2E — mesma regra do banco (resolve_outbound_whatsapp_connection).
-      const { data: fallbackConns } = await supabase
+      const { data: fallbackConns, error: fallbackError } = await supabase
         .from('whatsapp_connections')
         .select('instance_id, name')
         .eq('status', 'connected')
         .order('updated_at', { ascending: false })
         .limit(10);
+      if (fallbackError) throw fallbackError;
 
       const fallbackConn = withoutTestFixtureConnections(fallbackConns).find((c) => c.instance_id);
       if (fallbackConn?.instance_id) {

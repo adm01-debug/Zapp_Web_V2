@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { LoadErrorNotice } from '@/components/ui/load-error-notice';
 import { toast } from '@/hooks/ui/use-toast';
 import { MessageSquareHeart, Clock, Send, Zap } from 'lucide-react';
 import { useAuth } from '@/hooks/auth/useAuth';
@@ -18,18 +19,20 @@ export function CSATAutoConfig() {
   const { profile } = useAuth();
   const queryClient = useQueryClient();
 
-  const { data: connections = [] } = useQuery({
+  const { data: connections = [], isError: connectionsFailed, refetch: refetchConnections } = useQuery({
     queryKey: ['whatsapp-connections-csat'],
     queryFn: async () => {
-      const { data } = await supabase.from('whatsapp_connections').select('id, name, status');
+      const { data, error } = await supabase.from('whatsapp_connections').select('id, name, status');
+      if (error) throw error;
       return data || [];
     },
   });
 
-  const { data: config, isLoading } = useQuery({
+  const { data: config, isLoading, isError: configFailed, refetch: refetchConfig } = useQuery({
     queryKey: ['csat-auto-config'],
     queryFn: async () => {
-      const { data } = await supabase.from('csat_auto_config').select('*').limit(1).maybeSingle();
+      const { data, error } = await supabase.from('csat_auto_config').select('*').limit(1).maybeSingle();
+      if (error) throw error;
       return data;
     },
   });
@@ -58,9 +61,12 @@ export function CSATAutoConfig() {
 
   // Ligado sem conexão: o motor (edge csat-dispatch) não teria por onde enviar.
   const missingConnection = isEnabled && !connectionId;
+  // Sem a configuração lida, o formulário mostra os padrões: salvar criaria outra por cima.
+  const configUnavailable = isLoading || configFailed;
 
   const saveMutation = useMutation({
     mutationFn: async () => {
+      if (configUnavailable) throw new Error('A configuração atual ainda não foi carregada.');
       if (missingConnection) throw new Error('Conexão obrigatória para ativar o CSAT automático.');
       const payload = {
         is_enabled: isEnabled,
@@ -116,6 +122,15 @@ export function CSATAutoConfig() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
+          {configFailed && (
+            <LoadErrorNotice
+              message="Não foi possível carregar a configuração salva. Os campos abaixo não mostram o que está valendo."
+              onRetry={() => void refetchConfig()}
+            />
+          )}
+          {connectionsFailed && (
+            <LoadErrorNotice message="Não foi possível carregar as conexões do WhatsApp." onRetry={() => void refetchConnections()} />
+          )}
           <div className="flex items-center justify-between">
             <div>
               <Label className="text-sm font-medium">Ativar CSAT Automático</Label>
@@ -187,7 +202,7 @@ export function CSATAutoConfig() {
             </p>
           </div>
 
-          <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || missingConnection} className="w-full">
+          <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || missingConnection || configUnavailable} className="w-full">
             {saveMutation.isPending ? 'Salvando...' : 'Salvar Configuração'}
           </Button>
         </CardContent>
