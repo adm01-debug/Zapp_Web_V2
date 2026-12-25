@@ -28,7 +28,7 @@ tmp_dir="$(mktemp -d /tmp/zapp-v2-net-rules.XXXXXX)"
 
 cleanup() {
   case "$tmp_dir" in /tmp/zapp-v2-net-rules.*) rm -rf -- "$tmp_dir" ;; esac
-  if [[ "$container_name" =~ ^zappv2netrules[0-9]+$ ]]; then
+  if [[ "$container_name" =~ ^znetr[0-9]+_[0-9]+$ ]]; then
     docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   fi
 }
