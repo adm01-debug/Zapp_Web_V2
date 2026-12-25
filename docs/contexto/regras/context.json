@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "9d44599d999e19ba5efdf88aca8b1d974c745f9f",
+  "sha": "ac5271614674b49e84cbc7af3f0ff0577ad59d3f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-25 07:35 UTC",
-  "files_total": 15480,
+  "generated_at": "2026-12-25 08:15 UTC",
+  "files_total": 15495,
   "code_files": 8915,
   "code_lines": 1362637
  },
@@ -491110,10 +491110,33 @@
   }
  },
  "git": {
-  "sha": "9d44599d999e19ba5efdf88aca8b1d974c745f9f",
+  "sha": "ac5271614674b49e84cbc7af3f0ff0577ad59d3f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ac527161",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "docs(plans): plano de execução em 200 etapas do inventário de pendências de 28/11 (#4573)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
+     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
+     "docs/plano-execucao-2026-12-25/etapas/E001-E005_preparacao.md",
+     "docs/plano-execucao-2026-12-25/etapas/E006-E029_onda-01.md",
+     "docs/plano-execucao-2026-12-25/etapas/E030-E050_onda-02.md",
+     "docs/plano-execucao-2026-12-25/etapas/E051-E069_onda-03.md",
+     "docs/plano-execucao-2026-12-25/etapas/E070-E088_onda-04.md",
+     "docs/plano-execucao-2026-12-25/etapas/E089-E102_onda-05.md",
+     "docs/plano-execucao-2026-12-25/etapas/E103-E119_onda-06.md",
+     "docs/plano-execucao-2026-12-25/etapas/E120-E140_onda-07.md",
+     "docs/plano-execucao-2026-12-25/etapas/E141-E157_onda-08.md",
+     "docs/plano-execucao-2026-12-25/etapas/E158-E168_onda-09.md",
+     "docs/plano-execucao-2026-12-25/etapas/E169-E190_onda-10.md",
+     "docs/plano-execucao-2026-12-25/etapas/E191-E200_fechamento.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
+    ]
+   },
    {
     "sha": "9d44599d",
     "date": "2026-12-25",
@@ -491442,23 +491465,12 @@
      "supabase/functions/sync-call-records/index.test.ts",
      "supabase/functions/sync-call-records/index.ts"
     ]
-   },
-   {
-    "sha": "65b6914c",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(webhook): grava resposta dada fora do Zapp em conversa @lid (#4476)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts",
-     "supabase/functions/_shared/evolution-go-adapter.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    6
+    5
    ],
    [
     "ESTADO.md",
@@ -491481,59 +491493,59 @@
     2
    ],
    [
-    "src/components/copilot/RadarPhase8to15Panel.tsx",
+    "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
     1
    ],
    [
-    "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx",
+    "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
     1
    ],
    [
-    "src/components/inbox/chat/ChatInputArea.tsx",
+    "docs/plano-execucao-2026-12-25/etapas/E001-E005_preparacao.md",
     1
    ],
    [
-    "src/components/inbox/chat/ChatMessagesArea.tsx",
+    "docs/plano-execucao-2026-12-25/etapas/E006-E029_onda-01.md",
     1
    ],
    [
-    "src/lib/__tests__/tag-colors.test.ts",
+    "docs/plano-execucao-2026-12-25/etapas/E030-E050_onda-02.md",
     1
    ],
    [
-    "src/lib/tag-colors.ts",
+    "docs/plano-execucao-2026-12-25/etapas/E051-E069_onda-03.md",
     1
    ],
    [
-    "scripts/ci/fila-merge.mjs",
+    "docs/plano-execucao-2026-12-25/etapas/E070-E088_onda-04.md",
     1
    ],
    [
-    "scripts/ci/fila-merge.unit.mjs",
+    "docs/plano-execucao-2026-12-25/etapas/E089-E102_onda-05.md",
     1
    ],
    [
-    "scripts/e2e-isolated/migrations.mjs",
+    "docs/plano-execucao-2026-12-25/etapas/E103-E119_onda-06.md",
     1
    ],
    [
-    "docs/auditoria/orfaos-2026-12-14/RELATORIO.md",
+    "docs/plano-execucao-2026-12-25/etapas/E120-E140_onda-07.md",
     1
    ],
    [
-    "docs/auditoria/orfaos-2026-12-14/itens.csv",
+    "docs/plano-execucao-2026-12-25/etapas/E141-E157_onda-08.md",
     1
    ],
    [
-    "src/hooks/copilot/useLiveSuggestions.ts",
+    "docs/plano-execucao-2026-12-25/etapas/E158-E168_onda-09.md",
     1
    ],
    [
-    "src/lib/__tests__/realtimeTopic.canais-fixos.test.tsx",
+    "docs/plano-execucao-2026-12-25/etapas/E169-E190_onda-10.md",
     1
    ],
    [
-    "docs/integracoes/canal-mensagens-zapp.md",
+    "docs/plano-execucao-2026-12-25/etapas/E191-E200_fechamento.md",
     1
    ]
   ]

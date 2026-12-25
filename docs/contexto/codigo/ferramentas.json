@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (5058)",
-   "Markdown (4056)",
+   "Markdown (4070)",
    "SQL (3220)",
    "JSON (1945)",
    "JavaScript (543)",
@@ -1569,6 +1569,10 @@
   {
    "pasta": "docs/runbooks",
    "arquivos_md": 15
+  },
+  {
+   "pasta": "docs/plano-execucao-2026-12-25",
+   "arquivos_md": 14
   },
   {
    "pasta": "docs/multiplix",

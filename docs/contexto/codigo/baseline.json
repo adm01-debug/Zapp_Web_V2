@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9d44599d999e19ba5efdf88aca8b1d974c745f9f",
+  "commit": "ac5271614674b49e84cbc7af3f0ff0577ad59d3f",
   "branch": "main",
-  "data_commit": "2026-12-25T07:26:00Z",
+  "data_commit": "2026-12-25T05:06:41-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ac527161",
+    "data": "2026-12-25",
+    "assunto": "docs(plans): plano de execução em 200 etapas do inventário de pendências de 28/11 (#4573)"
+   },
    {
     "sha": "9d44599d",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "ebf087d8",
     "data": "2026-12-23",
     "assunto": "feat(sla): mostra se o aviso de escalonamento já foi disparado (#3966)"
-   },
-   {
-    "sha": "4bd0f9fb",
-    "data": "2026-12-23",
-    "assunto": "fix(a11y): campo de contato e captura rapida mostram o anel de foco (#4112)"
    }
   ],
-  "arquivos_mudados_7d": 524,
+  "arquivos_mudados_7d": 532,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15616,
+  "arquivos_total": 15631,
   "arquivos_codigo": 5722,
   "linhas_codigo": 1052456,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 3155,
   "workflows": 26,
   "scripts": 477,
-  "docs_md": 4056
+  "docs_md": 4070
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
