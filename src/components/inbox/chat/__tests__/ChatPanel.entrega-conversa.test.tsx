@@ -110,6 +110,11 @@ vi.mock('@/hooks/communication/useTextToSpeech', () => ({
   }),
   LOCAL_VOICE_ID: 'local',
 }));
+// E028: o painel lê o próprio perfil para o aviso de falha só contar as mensagens
+// do atendente logado. Sem AuthProvider no teste, o perfil vem daqui.
+vi.mock('@/hooks/auth/useAuth', () => ({
+  useAuth: () => ({ profile: { id: 'perfil-do-teste' }, user: { id: 'perfil-do-teste' } }),
+}));
 vi.mock('@/hooks/system/useUserSettings', () => ({
   useUserSettings: () => ({ settings: {}, updateSettings: vi.fn(), saveSettings: vi.fn() }),
 }));
