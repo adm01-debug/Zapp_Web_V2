@@ -59,7 +59,6 @@ describe('SendErrorBanner', () => {
     const onSendMessage = vi.fn();
     render(
       <SendErrorBanner
-       myProfileId={MEU_PERFIL}
         myProfileId={MEU_PERFIL}
         messages={[
           falha({ id: 'f1', content: 'primeira', created_at: '2026-10-11T10:00:01.000Z' }),
