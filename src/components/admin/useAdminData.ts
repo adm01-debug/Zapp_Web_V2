@@ -327,7 +327,7 @@ export function useAdminData(activeTab: 'users' | 'audit' | 'identidades' | 'dep
       await acao();
       return;
     }
-    await confirmarIdentidade(acao);
+    await confirmarIdentidade('admin_action', acao);
   }, [podeExecutarAcaoCritica, confirmarIdentidade]);
 
   // R2-AUTH-008 (item 74): a troca de papel vai pela RPC atômica
