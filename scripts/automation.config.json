@@ -11390,7 +11390,6 @@
     },
     {
       "id": "legacy-04f16d2f3f6e034dbed244d57b66e5a8b8bd7b56",
-      "file": "scripts/db-audit/e030-conta-manda-no-acesso.test.sh",
       "kind": "legacy",
       "manual": [
         "bash",
