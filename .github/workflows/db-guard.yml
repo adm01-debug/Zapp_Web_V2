@@ -322,6 +322,11 @@ jobs:
         env:
           EMAIL_SIGNATURES_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/email-signatures-rls.test.sh
+      # E033 (regras de rede): CIDR/IPv6 validos, politica de rede por faixa
+      # (inet <<=), escrita da whitelist so para admin e trava progressiva
+      # 1, 2, 4, 8, 15 min que nao zera com bloqueio vencido.
+      - name: Simular regras de rede, whitelist e trava progressiva (E033)
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/e033-regras-de-rede.test.sh
       # Auto-reconexao de conexoes WhatsApp: o contrato de RLS/ACL do historico
       # (reconnection_logs) e da view whatsapp_connections_safe e lido/escrito
       # como os papeis reais (authenticated/anon/service_role), nunca como postgres.
