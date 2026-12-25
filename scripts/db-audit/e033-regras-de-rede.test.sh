@@ -349,7 +349,7 @@ SQL
 # Tentativas 1 a 4 sem bloqueio (fica vazio), 5..9 = 1,2,4,8,15.
 [[ "$escalada" == ",,,,1,2,4,8,15" ]] || fail "escalada: esperado ',,,,1,2,4,8,15', obtido '$escalada'"
 printf '[PASS] escalada 1,2,4,8,15 minutos (teto 15)\n'
-
+printf "[DEBUG] escalada raw=<%s>\n" "$escalada"; [[ "$escalada" == ",,,,1,1,1,1,1" ]] || fail "x"
 # Bloqueio vencido NAO zera o contador: a proxima falha continua na escala.
 psql_sql "update public.login_attempts set locked_until = now() - interval '1 minute' where email = 'prog@exemplo.test'" >/dev/null
 contagem_apos_vencer="$(psql_sql "select (public.record_failed_login('prog@exemplo.test', null, null)).attempts" | tail -n1)"
