@@ -3657,7 +3657,7 @@
    "hooks_exportados": [
     "useWarRoomAlerts"
    ],
-   "linhas": 218,
+   "linhas": 238,
    "dominio": "hooks/business",
    "tabelas": [
     "conversation_sla",

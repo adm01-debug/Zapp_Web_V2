@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "af2ac27eb26e50b92d508ad5d665ffcb2856b2fa",
+  "sha": "f9015e4e5ba2bb227f53b987880ab758189b1a38",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-25 12:21 UTC",
+  "generated_at": "2026-12-25 13:24 UTC",
   "files_total": 15504,
   "code_files": 8915,
-  "code_lines": 1362637
+  "code_lines": 1362688
  },
  "version": "1.3.2",
- "facts_hash": "7d9dcea05c966c0c",
+ "facts_hash": "d0bf2ca7fc587cc6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -94214,7 +94214,7 @@
   {
    "module": "src/hooks",
    "files": 1216,
-   "lines": 192690,
+   "lines": 192741,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -221673,6 +221673,14 @@
    {
     "file": "src/hooks/__tests__/useWarRoomAlerts.test.tsx",
     "name": "conta o conjunto inteiro de violações, não só a primeira página de 1000"
+   },
+   {
+    "file": "src/hooks/__tests__/useWarRoomAlerts.test.tsx",
+    "name": "conta CONVERSAS, não linhas de ciclo, quando o mesmo contato tem vários"
+   },
+   {
+    "file": "src/hooks/__tests__/useWarRoomAlerts.test.tsx",
+    "name": "linha violada sem contact_id conta como conversa própria"
    },
    {
     "file": "src/hooks/__tests__/useWarRoomAlerts.test.tsx",
@@ -409323,7 +409331,7 @@
   },
   "src/hooks/__tests__/useWarRoomAlerts.test.tsx": {
    "path": "src/hooks/__tests__/useWarRoomAlerts.test.tsx",
-   "lines": 447,
+   "lines": 478,
    "is_test": true,
    "params": [
     {
@@ -409349,6 +409357,8 @@
     "não envia POST quando a chave do incidente já existe",
     "falha no precheck de dedupe é registrada e nunca vira POST",
     "conta o conjunto inteiro de violações, não só a primeira página de 1000",
+    "conta CONVERSAS, não linhas de ciclo, quando o mesmo contato tem vários",
+    "linha violada sem contact_id conta como conversa própria",
     "falha de leitura das violações não vira alerta",
     "erro real de gravação não é engolido e não cria alerta",
     "useWarRoomAlerts — dispensar alerta devolve o que o banco respondeu",
@@ -413473,7 +413483,7 @@
   },
   "src/hooks/business/useWarRoomAlerts.ts": {
    "path": "src/hooks/business/useWarRoomAlerts.ts",
-   "lines": 218,
+   "lines": 238,
    "exports": [
     "function useWarRoomAlerts"
    ],
@@ -413501,6 +413511,7 @@
    ],
    "table_cols": {
     "conversation_sla": [
+     "contact_id",
      "first_response_breached",
      "id"
     ],
@@ -491110,10 +491121,20 @@
   }
  },
  "git": {
-  "sha": "af2ac27eb26e50b92d508ad5d665ffcb2856b2fa",
+  "sha": "f9015e4e5ba2bb227f53b987880ab758189b1a38",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f9015e4e",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(warroom): o alerta de SLA mostrava 3.453 onde há 923 conversas (#4323)",
+    "files": [
+     "src/hooks/__tests__/useWarRoomAlerts.test.tsx",
+     "src/hooks/business/useWarRoomAlerts.ts"
+    ]
+   },
    {
     "sha": "af2ac27e",
     "date": "2026-12-25",
@@ -491457,17 +491478,6 @@
      "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l7.md",
      "docs/pendencias/views-sem-w-full-scroll-padding-duplo-talkx-mult-l9.md"
     ]
-   },
-   {
-    "sha": "8da90c00",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): nomeia os botões de enviar do copiloto e do treinamento (#4480)",
-    "files": [
-     "src/__tests__/a11y/icon-buttons-baseline.json",
-     "src/components/admin/SupervisorCopilot.tsx",
-     "src/components/admin/TrainingMode.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -491490,6 +491500,14 @@
    [
     "supabase/schema-catalog.json",
     2
+   ],
+   [
+    "src/hooks/__tests__/useWarRoomAlerts.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/business/useWarRoomAlerts.ts",
+    1
    ],
    [
     "docs/pendencias/consumo-de-banco-vereditos.md",
@@ -491541,14 +491559,6 @@
    ],
    [
     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/README.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
     1
    ]
   ]

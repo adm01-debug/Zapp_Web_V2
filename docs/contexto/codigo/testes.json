@@ -18220,11 +18220,11 @@
   {
    "arquivo": "src/hooks/__tests__/useWarRoomAlerts.test.tsx",
    "tipo": "unit",
-   "linhas": 447,
+   "linhas": 478,
    "testa": [
     "src/hooks/business/useWarRoomAlerts.ts"
    ],
-   "casos": 14
+   "casos": 16
   },
   {
    "arquivo": "src/hooks/__tests__/useWarRoomAlertsMute.behavior.test.tsx",
