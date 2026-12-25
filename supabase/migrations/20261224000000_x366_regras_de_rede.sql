@@ -193,13 +193,13 @@ begin
   end if;
 
   -- --- 1) Política de IP -------------------------------------------------
-  -- `<<=` casa valor exato, faixa (10.0.0.0/8) e as duas famílias; a
+  -- `v_ip <<= valor_da_linha` casa valor exato, faixa (10.0.0.0/8) e as duas famílias; a
   -- comparação é numérica, então 2001:DB8::1 e 2001:db8:0::1 são o mesmo IP.
   -- Linha ilegível não derruba a decisão: é ignorada e registrada em log.
   begin
     select exists (
       select 1 from public.ip_whitelist w
-       where w.ip_address::inet <<= v_ip
+       where v_ip <<= w.ip_address::inet
     ) into v_ip_whitelisted;
   exception when others then
     raise warning 'resolve_network_policy: ip_whitelist com valor ilegivel, ignorado';
@@ -210,7 +210,7 @@ begin
     begin
       select exists (
         select 1 from public.blocked_ips b
-         where b.ip_address::inet <<= v_ip
+         where v_ip <<= b.ip_address::inet
            and (b.expires_at is null or b.expires_at > now())
       ) into v_ip_blocked;
     exception when others then

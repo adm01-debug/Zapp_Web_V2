@@ -265,10 +265,15 @@ policy() {
 
 expect_result 'IP puro da whitelist continua liberado' 'true|-' "$(policy '203.0.113.7')"
 
-# Faixa liberada isenta do bloqueio; IP vizinho da faixa nao e isento.
+# Bloqueio pontual: o IP da faixa liberada escapa, o vizinho cai.
 psql_sql "insert into public.blocked_ips (ip_address, reason, is_permanent) values ('198.51.100.42', 'teste de faixa', true)" >/dev/null
 expect_result 'IP dentro da faixa liberada continua liberado' 'true|-' "$(policy '198.51.100.42')"
-expect_result 'IP fora da faixa liberada nao e isento: cai no bloqueio' 'false|ip_blocked' "$(policy '198.51.101.42')"
+
+# Bloqueio por faixa inteira: agora nem a faixa liberada escapa.
+psql_sql "insert into public.blocked_ips (ip_address, reason, is_permanent) values ('198.51.100.0/24', 'faixa inteira', true)" >/dev/null
+expect_result 'faixa bloqueada derruba o IP mesmo estando na faixa liberada' 'false|ip_blocked' "$(policy '198.51.100.42')"
+psql_sql "delete from public.blocked_ips where reason in ('teste de faixa', 'faixa inteira')" >/dev/null
+expect_result 'sem bloqueio, o IP fora da faixa liberada passa' 'true|-' "$(policy '198.51.101.42')"
 
 # Faixa BLOQUEADA cobre um IP que nao esta na whitelist.
 psql_sql "insert into public.blocked_ips (ip_address, reason, is_permanent) values ('10.66.0.0/16', 'faixa bloqueada', true)" >/dev/null
