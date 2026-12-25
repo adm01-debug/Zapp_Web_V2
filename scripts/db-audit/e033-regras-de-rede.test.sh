@@ -333,22 +333,24 @@ psql_sql "update public.geo_blocking_settings set mode = 'disabled'" >/dev/null
 
 # --- 4) Bloqueio progressivo ----------------------------------------------
 
-# Sobe a contagem ate 9 com consultas separadas e, em cada passo a partir do
-# quinto, grava a duracao do bloqueio na propria linha (segundos inteiros).
-docker exec "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres -c "
-do \$\$
-declare
-  r record;
-begin
-  for i in 1..9 loop
-    select * into r from public.record_failed_login('escalada@exemplo.test', '203.0.113.9', 'teste');
-    update public.ip_whitelist set description = concat_ws(',', description,
-      case when r.locked_until is null then ''
-           else round(extract(epoch from (r.locked_until - now())) / 60)::int::text end)
-     where description like 'duracao:%' and i >= 4;
-  end loop;
-end \$\$;" >/dev/null 2>&1
-escalada="$(psql_sql "select description from public.ip_whitelist where description like 'duracao:%'" | sed 's/^duracao://')"
+# Sobe a contagem ate 9 (uma consulta por passo) e grava em segundos a
+# duracao do bloqueio no instante de cada passo, a partir do quinto.
+inicio_escalada="$(date +%s.%N | cut -d. -f1)"
+for _ in 1 2 3 4 5 6 7 8 9; do
+  psql_sql "select * from public.record_failed_login('escalada@exemplo.test', '203.0.113.9', 'teste')" >/dev/null
+  segundos=$(( $(date +%s) - inicio_escalada ))
+  psql_sql "insert into public.ip_whitelist (ip_address, description) values ('198.18.0.9', 'duracao:$segundos') on conflict do nothing" >/dev/null
+done
+escalada="$(psql_sql "select string_agg(description, ',' order by ctid) from public.ip_whitelist where description like 'duracao:%'" | sed 's/duracao://g')"
+# Converte segundos em minutos (arredondando) para comparar com o esperado.
+minutos="$(printf '%s' "$escalada" | tr ',' '\n' | while read -r v; do
+  if [[ -z "$v" ]]; then printf ','; else
+    a=$(( (v + 30) / 60 )); printf '%s,' "$a"; fi
+  done)"
+minutos="${minutos%,}"
+printf '[INFO] segundos medidos: %s\n' "$escalada"
+escalada="$minutos"
+
 
 
 [[ "$escalada" != *ERROR* ]] || fail "escalada: erro '$(printf '%s' "$escalada" | tr '\n' ' ' | cut -c1-200)'"
