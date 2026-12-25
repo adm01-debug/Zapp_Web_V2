@@ -248,51 +248,43 @@ aceita_como 'CHECK aceita faixa nova' postgres '' \
   "insert into public.ip_whitelist (ip_address, description) values ('192.0.2.0/24', 'faixa de teste');"
 
 # --- 2) resolve_network_policy por faixa e familia -------------------------
-rpc() {
-  # rpc <ip> [country] -> allowed|reason
+# policy <ip> [country] -> "allowed|reason"
+policy() {
   local ip="$1" country="${2:-BR}"
   psql_sql "select allowed || '|' || coalesce(reason, '-') from public.resolve_network_policy('$ip', '$country', null, '/teste', 60, 60)" | tail -n1
 }
-whitelist_state() {
-  # whitelist_state <ip> -> 't' quando isento (nao bloqueado), 'f' quando bloqueado
-  local ip="$1"
-  local allowed
-  allowed="$(rpc "$ip")"
-  case "$allowed" in
-    true*) printf 't' ;;
-    false|ip_blocked) printf 'f' ;;
-    *) printf '%s' "$allowed" ;;
-  esac
-}
 
-expect_value 'IP puro da whitelist continua liberado' 'true|-' "$(psql_sql "select allowed || '|' || coalesce(reason, '-') from public.resolve_network_policy('203.0.113.7', 'BR', null, '/teste', 60, 60)")"
+expect_value 'IP puro da whitelist continua liberado' 'true|-' "$(policy '203.0.113.7')"
 
-# Bloqueio: so o IP bloqueado cai; a faixa dele nao pode ser a mesma do liberado.
-psql_sql "insert into public.blocked_ips (ip_address, reason, is_permanent) values ('198.51.100.9', 'teste de faixa', true)" >/dev/null
-expect_value 'IP dentro da faixa liberada continua liberado' 'true|-' "$(psql_sql "select allowed || '|' || coalesce(reason, '-') from public.resolve_network_policy('198.51.100.42', 'BR', null, '/teste', 60, 60)")"
-expect_value 'IP fora da faixa liberada nao e isento' 'true|-' "$(psql_sql "select allowed || '|' || coalesce(reason, '-') from public.resolve_network_policy('198.51.101.42', 'BR', null, '/teste', 60, 60)")"
+# Faixa liberada isenta do bloqueio; IP vizinho da faixa nao e isento.
+psql_sql "insert into public.blocked_ips (ip_address, reason, is_permanent) values ('198.51.100.42', 'teste de faixa', true)" >/dev/null
+expect_value 'IP dentro da faixa liberada continua liberado' 'true|-' "$(policy '198.51.100.42')"
+expect_value 'IP fora da faixa liberada nao e isento' 'true|-' "$(policy '198.51.101.42')"
 
-# Agora uma faixa BLOQUEADA cobre um IP que nao esta na whitelist.
+# Faixa BLOQUEADA cobre um IP que nao esta na whitelist.
 psql_sql "insert into public.blocked_ips (ip_address, reason, is_permanent) values ('10.66.0.0/16', 'faixa bloqueada', true)" >/dev/null
-expect_value 'IP dentro de faixa bloqueada e negado' 'false|ip_blocked' "$(psql_sql "select allowed || '|' || coalesce(reason, '-') from public.resolve_network_policy('10.66.7.9', 'BR', null, '/teste', 60, 60)")"
-expect_value 'IP vizinho da faixa bloqueada passa' 'true|-' "$(psql_sql "select allowed || '|' || coalesce(reason, '-') from public.resolve_network_policy('10.67.7.9', 'BR', null, '/teste', 60, 60)")"
+expect_value 'IP dentro de faixa bloqueada e negado' 'false|ip_blocked' "$(policy '10.66.7.9')"
+expect_value 'IP vizinho da faixa bloqueada passa' 'true|-' "$(policy '10.67.7.9')"
 
 # IPv6 equivalente: a faixa esta escrita de um jeito, o IP de outro.
-expect_value 'IPv6 da faixa liberada escrito de outro jeito' 'true|-' "$(psql_sql "select allowed || '|' || coalesce(reason, '-') from public.resolve_network_policy('2001:DB8:1234:0:0:0:0:99', 'BR', null, '/teste', 60, 60)")"
+expect_value 'IPv6 da faixa liberada escrito de outro jeito' 'true|-' "$(policy '2001:DB8:1234:0:0:0:0:99')"
 psql_sql "insert into public.blocked_ips (ip_address, reason, is_permanent) values ('2001:db8:dead::/48', 'v6 bloqueada', true)" >/dev/null
-expect_value 'IPv6 equivalente dentro de faixa bloqueada' 'false|ip_blocked' "$(psql_sql "select allowed || '|' || coalesce(reason, '-') from public.resolve_network_policy('2001:DB8:DEAD::1', 'BR', null, '/teste', 60, 60)")"
+expect_value 'IPv6 equivalente dentro de faixa bloqueada' 'false|ip_blocked' "$(policy '2001:DB8:DEAD::1')"
 
 # Porta de proxy e recusa de lixo.
-expect_value 'IP com porta de proxy e interpretado' 'true|-' "$(psql_sql "select allowed || '|' || coalesce(reason, '-') from public.resolve_network_policy('203.0.113.7:51234', 'BR', null, '/teste', 60, 60)")"
-expect_value 'IP invalido e recusado com mensagem propria' '22023' "$(psql_sql "select 0" >/dev/null; docker exec "$container_name" psql -X -qAt -U postgres -d postgres -c "select public.resolve_network_policy('nao-e-ip', 'BR', null, '/teste', 60, 60)" 2>&1 | grep -o '22023' | head -n1)"
+expect_value 'IP com porta de proxy e interpretado' 'true|-' "$(policy '203.0.113.7:51234')"
+erro_ip="$(docker exec "$container_name" psql -X -qAt -U postgres -d postgres -c "select * from public.resolve_network_policy('nao-e-ip', 'BR', null, '/teste', 60, 60)" 2>&1 || true)"
+case "$erro_ip" in
+  *22023*) printf '[PASS] IP invalido e recusado com mensagem propria\n' ;;
+  *) fail "IP invalido deveria recusar com 22023, obtido '$(printf '%s' "$erro_ip" | tr '\n' ' ' | cut -c1-160)'" ;;
+esac
 
 # Pais continua negando quando o modo exige pais na lista.
-psql_sql "update public.geo_blocking_settings set mode = 'whitelist' where mode = 'disabled'" >/dev/null
-expect_value 'pais fora da lista liberada nega mesmo com IP liberado' 'false|country_blocked' "$(psql_sql "select allowed || '|' || coalesce(reason, '-') from public.resolve_network_policy('203.0.113.7', 'AR', null, '/teste', 60, 60)")"
+psql_sql "update public.geo_blocking_settings set mode = 'whitelist'" >/dev/null
+expect_value 'pais fora da lista liberada nega mesmo com IP liberado' 'false|country_blocked' "$(policy '203.0.113.7' 'AR')"
 psql_sql "insert into public.allowed_countries (country_code) values ('BR')" >/dev/null
-expect_value 'pais na lista liberada passa' 'true|-' "$(psql_sql "select allowed || '|' || coalesce(reason, '-') from public.resolve_network_policy('203.0.113.7', 'BR', null, '/teste', 60, 60)")"
+expect_value 'pais na lista liberada passa' 'true|-' "$(policy '203.0.113.7')"
 psql_sql "update public.geo_blocking_settings set mode = 'disabled'" >/dev/null
-
 # --- 3) Escrita: supervisor nao grava, admin grava -------------------------
 recusa_como 'supervisor nao insere em ip_whitelist' authenticated \
   '22222222-2222-2222-2222-222222222222' \
