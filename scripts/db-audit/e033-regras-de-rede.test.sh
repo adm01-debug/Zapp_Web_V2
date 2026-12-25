@@ -23,12 +23,12 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261224000000_x366_regras_de_rede.sql"
 postgres_image="${NET_RULES_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
-container_name="zapp-v2-net-rules-test-$$"
+container_name="zappv2netrules$$"
 tmp_dir="$(mktemp -d /tmp/zapp-v2-net-rules.XXXXXX)"
 
 cleanup() {
   case "$tmp_dir" in /tmp/zapp-v2-net-rules.*) rm -rf -- "$tmp_dir" ;; esac
-  if [[ "$container_name" =~ ^zapp-v2-net-rules-test-[0-9]+$ ]]; then
+  if [[ "$container_name" =~ ^zappv2netrules[0-9]+$ ]]; then
     docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   fi
 }

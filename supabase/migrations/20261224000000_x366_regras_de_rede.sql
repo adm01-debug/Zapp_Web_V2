@@ -27,27 +27,42 @@
 -- antes do CHECK de propósito.
 create or replace function public.is_valid_inet_cidr(p_value text)
 returns boolean
-language sql
+language plpgsql
 immutable
 set search_path = pg_catalog
 as $$
-  select p_value is not null
-     and pg_catalog.length(pg_catalog.btrim(p_value)) between 1 and 64
-     and pg_catalog.length(p_value) = pg_catalog.length(pg_catalog.btrim(p_value))
-     and p_value not like '%:::%'
-     and pg_catalog.btrim(pg_catalog.split_part(p_value, '/', 2)) <> ''
-     and pg_catalog.btrim(pg_catalog.split_part(p_value, '/', 3)) = ''
-     and case
-           when pg_catalog.strpos(p_value, '/') > 0 then
-             (pg_catalog.split_part(p_value, '/', 1))::inet
-               = pg_catalog.network(
-                   (pg_catalog.split_part(p_value, '/', 1)
-                      || '/' || pg_catalog.split_part(p_value, '/', 2))::inet)
-           else true
-         end
-  -- `::inet` não aceita espaço nem prefixo incoerente (/99 em IPv4, /200 em
-  -- IPv6) — o erro vira `false`, que é o que o CHECK espera.
-  exception when others then false
+declare
+  v_host inet;
+begin
+  -- Tamanho e espaço: valor vazio, gigante ou com espaço nas pontas é erro de
+  -- digitação, não endereço.
+  if p_value is null then
+    return false;
+  end if;
+  if pg_catalog.length(p_value) < 1 or pg_catalog.length(p_value) > 64 then
+    return false;
+  end if;
+  if pg_catalog.length(p_value) <> pg_catalog.length(pg_catalog.btrim(p_value)) then
+    return false;
+  end if;
+  -- `/` no máximo um, e só no fim.
+  if pg_catalog.split_part(p_value, '/', 3) <> '' then
+    return false;
+  end if;
+
+  -- `host::inet` recusa octeto > 255 e grupo IPv6 inválido.
+  v_host := pg_catalog.split_part(p_value, '/', 1)::inet;
+  if pg_catalog.strpos(p_value, '/') = 0 then
+    return true;
+  end if;
+
+  -- Fora do bloco protegido: prefixo incoerente (/33 em IPv4, /200 em IPv6)
+  -- e endereço com bits de host (`10.0.0.1/8`) são recusados.
+  return v_host <<= pg_catalog.network((p_value)::inet)
+     and pg_catalog.network((p_value)::inet) <<= v_host;
+exception when others then
+  return false;
+end
 $$;
 
 comment on function public.is_valid_inet_cidr(text) is
