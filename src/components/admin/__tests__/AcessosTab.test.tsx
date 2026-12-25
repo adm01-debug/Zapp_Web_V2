@@ -66,7 +66,8 @@ describe('AcessosTab — tentativas de login e desbloqueio', () => {
     expect(screen.getByText('1 acesso(s) bloqueado(s) agora.')).toBeTruthy();
     expect(screen.getByText(/Bloqueado até/)).toBeTruthy();
     expect(screen.getByText('Livre')).toBeTruthy();
-    expect(screen.getByText('200.200.200.1')).toBeTruthy();
+    // E030: o IP do dispositivo nao aparece na tela.
+    expect(screen.queryByText('200.200.200.1')).toBeNull();
     expect(screen.getByText('5')).toBeTruthy();
   });
 
