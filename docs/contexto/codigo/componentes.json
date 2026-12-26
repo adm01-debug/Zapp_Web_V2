@@ -3362,7 +3362,7 @@
     "RadarPhase8to15Panel"
    ],
    "export_default": null,
-   "linhas": 434,
+   "linhas": 483,
    "dominio": "components/copilot",
    "hooks_locais": [
     "useAudioTone",
@@ -3376,8 +3376,10 @@
     "useFollowUpContent",
     "useFollowUpTiming",
     "useGuardrails",
+    "useHonestUrgency",
     "useLeadThermometer",
     "useLossRiskDetector",
+    "useNegotiationGuard",
     "useObjectionHandler",
     "useProductRecommendation",
     "usePurchaseSignals",

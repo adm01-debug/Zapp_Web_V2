@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "336c4419c07dc8d0fa8eb7fbf1d10e384ea9b9cb",
+  "commit": "924204d865f0de971a3f38a850f2649900475b6c",
   "branch": "main",
-  "data_commit": "2026-12-26T04:44:59Z",
+  "data_commit": "2026-12-26T05:27:18Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "924204d8",
+    "data": "2026-12-26",
+    "assunto": "feat(copilot): liga guarda de negociação e urgência honesta do RADAR (CV-084/116) (#3964)"
+   },
    {
     "sha": "336c4419",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "e7eae031",
     "data": "2026-12-24",
     "assunto": "Tira o NOT VALID de 11 constraints CHECK que nao tem nada a validar (#4341)"
-   },
-   {
-    "sha": "32fbdfa8",
-    "data": "2026-12-24",
-    "assunto": "fix(sla): painel conta o mesmo contato duas vezes por alerta não colapsado (#4332)"
    }
   ],
-  "arquivos_mudados_7d": 476,
+  "arquivos_mudados_7d": 477,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 809
+    "mudancas": 806
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15641,
-  "arquivos_codigo": 5722,
-  "linhas_codigo": 1052647,
+  "arquivos_total": 15642,
+  "arquivos_codigo": 5723,
+  "linhas_codigo": 1052756,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 279,
   "migrations": 1310,
   "cron_jobs": 56,
-  "testes": 3155,
+  "testes": 3156,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4079
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2528,
-   "linhas": 426698
+   "arquivos": 2529,
+   "linhas": 426807
   },
   "src/config": {
    "arquivos": 3,

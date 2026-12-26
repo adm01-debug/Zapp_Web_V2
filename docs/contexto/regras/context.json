@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "336c4419c07dc8d0fa8eb7fbf1d10e384ea9b9cb",
+  "sha": "924204d865f0de971a3f38a850f2649900475b6c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-26 05:09 UTC",
-  "files_total": 15505,
-  "code_files": 8916,
-  "code_lines": 1362895
+  "generated_at": "2026-12-26 05:28 UTC",
+  "files_total": 15506,
+  "code_files": 8917,
+  "code_lines": 1363004
  },
  "version": "1.3.2",
- "facts_hash": "2225da8a2e325d0b",
+ "facts_hash": "6ead42eb6bb23d9c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3221,
-   ".tsx": 2744,
+   ".tsx": 2745,
    ".ts": 2309,
    ".mjs": 515,
    ".py": 125,
@@ -90005,7 +90005,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2530,
+  "components_count": 2531,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -93863,8 +93863,8 @@
   },
   {
    "module": "src/components",
-   "files": 2528,
-   "lines": 426698,
+   "files": 2529,
+   "lines": 426807,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -179203,6 +179203,22 @@
    {
     "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.followup.test.tsx",
     "name": "mensagem recém-chegada (0 dias) não dispara follow-up nem script de 1ª mensagem"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx",
+    "name": "CV-084/116 — guarda de negociação e urgência honesta no RADAR fases 8-15"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx",
+    "name": "2+ concessões do vendedor sem reciprocidade do cliente mostra a guarda de negociação"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx",
+    "name": "evento a 2 dias com prazo de produção maior mostra urgência honesta"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx",
+    "name": "sem concessão do vendedor e sem urgência real, nenhum dos dois cards aparece"
    },
    {
     "file": "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx",
@@ -365595,7 +365611,7 @@
   },
   "src/components/copilot/RadarPhase8to15Panel.tsx": {
    "path": "src/components/copilot/RadarPhase8to15Panel.tsx",
-   "lines": 434,
+   "lines": 483,
    "exports": [
     "function RadarPhase8to15Panel"
    ],
@@ -365840,6 +365856,17 @@
     "primeira mensagem do cliente mostra o script de primeira resposta",
     "cliente sem resposta há dias mostra sugestão de follow-up, não o script de primeira mensagem",
     "mensagem recém-chegada (0 dias) não dispara follow-up nem script de 1ª mensagem"
+   ]
+  },
+  "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx": {
+   "path": "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx",
+   "lines": 60,
+   "is_test": true,
+   "tests": [
+    "CV-084/116 — guarda de negociação e urgência honesta no RADAR fases 8-15",
+    "2+ concessões do vendedor sem reciprocidade do cliente mostra a guarda de negociação",
+    "evento a 2 dias com prazo de produção maior mostra urgência honesta",
+    "sem concessão do vendedor e sem urgência real, nenhum dos dois cards aparece"
    ]
   },
   "src/components/copilot/__tests__/RadarPhase9Panel.test.tsx": {
@@ -491129,10 +491156,20 @@
   }
  },
  "git": {
-  "sha": "336c4419c07dc8d0fa8eb7fbf1d10e384ea9b9cb",
+  "sha": "924204d865f0de971a3f38a850f2649900475b6c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "924204d8",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(copilot): liga guarda de negociação e urgência honesta do RADAR (CV-084/116) (#3964)",
+    "files": [
+     "src/components/copilot/RadarPhase8to15Panel.tsx",
+     "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx"
+    ]
+   },
    {
     "sha": "336c4419",
     "date": "2026-12-26",
@@ -491462,21 +491499,16 @@
      "supabase/functions/auth-login/index.ts",
      "tests/contracts/requireauth-network-policy.contract.test.ts"
     ]
-   },
-   {
-    "sha": "27770923",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "perf(banco): rebalanceamento de fila sai cedo quando não há substituto possível (#4313)",
-    "files": [
-     "supabase/migrations/20261219286000_rebalance_fila_guarda_sem_substituto.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
     5
+   ],
+   [
+    "src/components/copilot/RadarPhase8to15Panel.tsx",
+    2
    ],
    [
     "supabase/functions/external-send-message/index.test.ts",
@@ -491493,6 +491525,10 @@
    [
     "supabase/schema-catalog.json",
     2
+   ],
+   [
+    "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx",
+    1
    ],
    [
     "src/components/talkx/suppression/SuppressionImportDialog.tsx",
@@ -491544,14 +491580,6 @@
    ],
    [
     "src/hooks/business/useWarRoomAlerts.ts",
-    1
-   ],
-   [
-    "docs/pendencias/consumo-de-banco-vereditos.md",
-    1
-   ],
-   [
-    "docs/pendencias/melhorar-busca-textual-ia084.md",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `336c4419c07dc8d0fa8eb7fbf1d10e384ea9b9cb` (2026-12-26T04:44:59Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `924204d865f0de971a3f38a850f2649900475b6c` (2026-12-26T05:27:18Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (5058), Markdown (4079), SQL (3221), JSON (1945), JavaScript (543), Shell (273), Python (125), YAML (44)
+- linguagens: TypeScript (5059), Markdown (4079), SQL (3221), JSON (1945), JavaScript (543), Shell (273), Python (125), YAML (44)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15641 |
-| arquivos_codigo | 5722 |
-| linhas_codigo | 1052647 |
+| arquivos_total | 15642 |
+| arquivos_codigo | 5723 |
+| linhas_codigo | 1052756 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 279 |
 | migrations | 1310 |
 | cron_jobs | 56 |
-| testes | 3155 |
+| testes | 3156 |
 | workflows | 26 |
 | scripts | 477 |
 | docs_md | 4079 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (949), src/pages (40), src/features (2)
 - hooks: src/hooks (533), src/components (75), src/contexts (2)
 - servicos_logica: src/lib (177), src/services (22), src/utils (9)
-- testes: co-localizado (__tests__) (2379), outro (268), co-localizado (*.test) (233)
+- testes: co-localizado (__tests__) (2380), outro (268), co-localizado (*.test) (233)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (325), scripts/ci (43), scripts/e2e-isolated (41)
@@ -80,7 +80,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/compliance | 1 | 1 | 1 | 11 | 2 | 4 |
 | components/connections | 1 | 1 | 17 | 32 | 4 | 16 |
 | components/contacts | 1 | 1 | 61 | 75 | 6 | 19 |
-| components/copilot | 0 | 0 | 24 | 46 | 2 | 7 |
+| components/copilot | 0 | 0 | 24 | 48 | 2 | 7 |
 | components/crm360 | 1 | 1 | 7 | 21 | 4 | 6 |
 | components/dashboard | 3 | 3 | 82 | 76 | 3 | 27 |
 | components/diagnostics | 1 | 1 | 3 | 3 | 1 | 5 |
@@ -441,8 +441,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 106465 nós · 182036 arestas · 9240 comunidades · grafo do commit `336c4419`
-- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5697), vitest (1276), react (1147), cn (1126), client.ts (1023), sonner (965), errorResponse (779), @tanstack/react-query (680), DashboardView.tsx (630), vendor/promo-tarefas/index.ts (589), ref_node_fs (556), tooltip.tsx (520)
+- 106466 nós · 182046 arestas · 9264 comunidades · grafo do commit `924204d8`
+- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5697), lucide-react (1423), TalkXSuppression.tsx (1304), react (1172), vitest (1073), utils.ts (1007), @tanstack/react-query (704), errorResponse (651), DashboardView.tsx (619), WorkItemSheet.tsx (613), cn (541), ref_https (531)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-26 `924204d8` feat(copilot): liga guarda de negociação e urgência honesta do RADAR (CV-084/116) (#3964)
 - 2026-12-26 `336c4419` feat(talkx): import de TXT na lista de supressao (resgate X183/w4116) (#4604)
 - 2026-12-25 `04a78d2d` fix(e2e): estabiliza o teste de acessibilidade do dashboard (#4490)
 - 2026-12-25 `7aaa6e37` fix(inbox): atendente comum não conseguia salvar figurinha recebida (#4334)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `5c74bde0` fix(chat): recolhe sugestões do RADAR e tira o aviso fixo sobre as mensagens (#4483)
 - 2026-12-25 `d85cd2f7` feat(etiquetas): E27 cor derivada do nome (fim do indigo unico no filtro) (#3941)
 - 2026-12-25 `7e7c35f2` fix(ci): fila de merge volta a rodar (consulta leve e teto de PRs abertas maior) (#4567)
-- 2026-12-25 `d29b2994` fix(e2e): registra a revisão das duas migrations do cliente.respondeu no banco de teste (#4566)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
