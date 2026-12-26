@@ -18,18 +18,18 @@
 --   B. promo_eventos_modelo.sql            (copia sem alteracao)
 --   C. promo_tarefas_modelo.sql            (copia sem alteracao)
 --   D. promo_tarefas_regras_semente.sql    (copia sem alteracao; nao grava nem liga regra)
---   E. acrescimos do Zapp: colunas do espelho, tratador unico da inbox e a retirada dos
---      dois gatilhos que faziam esse papel.
+--   E. acrescimos do Zapp: colunas do espelho, chefe sem chave estrangeira (como e hoje),
+--      tratador unico da inbox e a retirada dos dois gatilhos que faziam esse papel.
 --   As copias vivem em supabase/promo-tarefas/ com hash em .promo-tarefas.lock.
 --
 -- CONFERIDO EM PRODUCAO ANTES (26/12/2026, so leitura): as 77 funcoes do kit que existem
 -- no banco sao identicas ao modelo 0.19.26, sem adaptacao local a perder; `evento_inbox`
--- esta vazia.
+-- esta vazia; `acesso_usuario` tem 15 pessoas, preservadas (o ensaio cobre linha antiga).
 --
 -- REAPLICAVEL. Sem begin/commit: quem aplica (docs/agentes/banco.md) ja abre a transacao.
--- Nenhum dado e apagado. Volta: recriar os gatilhos `evento_inbox_colaborador` e
--- `evento_inbox_pedido_formalizado` (as funcoes deles ficam no banco) e apagar
--- `eventos_tratador_do_sistema(uuid)`.
+-- Nenhum dado e apagado. Volta: roteiro ensaiado que devolve as 17 funcoes trocadas e os
+-- dois gatilhos (guardado com o estado anterior, fora do repositorio); colunas e tabelas
+-- novas ficam.
 
 -- #############################################################################
 -- A. promo_acessos_modelo.sql
@@ -6491,6 +6491,31 @@ begin
     create unique index external_collaborators_dp_id_key
       on public.external_collaborators (dp_colaborador_id);
   end if;
+end;
+$$;
+
+-- E.1b O modelo de acessos (bloco A) cria `acesso_usuario_chefe_fk`. O DP manda a pessoa
+-- antes ou depois do chefe dela: com a chave, evento cujo chefe ainda nao esta no espelho
+-- falharia inteiro. Producao nao tem essa chave hoje; fica como esta. `chefe_id` segue
+-- gravado e passa a valer quando a linha do chefe chegar.
+alter table public.acesso_usuario drop constraint if exists acesso_usuario_chefe_fk;
+
+-- E.1c Funcoes de acesso: so quem entrou e o servidor executam.
+do $$
+declare
+  r record;
+begin
+  for r in
+    select p.oid::regprocedure::text as assinatura
+      from pg_catalog.pg_proc p
+      join pg_catalog.pg_namespace n on n.oid = p.pronamespace
+     where n.nspname = 'public' and p.prosecdef
+       and p.proname in ('acesso_auditar', 'acesso_chefe_id', 'acesso_meu_colaborador_id', 'acesso_meu_time_id',
+                         'acesso_meus_papeis', 'acesso_minha_conta_id', 'acesso_pode', 'acesso_tem_papel')
+       and pg_catalog.has_function_privilege('anon', p.oid, 'EXECUTE')
+  loop
+    execute 'revoke execute on function ' || r.assinatura || ' from public, anon';
+  end loop;
 end;
 $$;
 

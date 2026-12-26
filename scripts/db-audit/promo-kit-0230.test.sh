@@ -51,6 +51,9 @@ CREATE TABLE auth.users (id uuid PRIMARY KEY, email text, email_confirmed_at tim
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 GRANT USAGE ON SCHEMA public, auth TO anon, authenticated, service_role;
 CREATE PUBLICATION supabase_realtime;
+-- Como na Supabase: funcao e tabela novas em public nascem abertas; quem fecha e a migration.
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated, service_role;
 -- Formato de producao (o espelho nasceu por projeto; CREATE TABLE IF NOT EXISTS pulou o novo).
 CREATE TABLE public.external_collaborators (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(), project text NOT NULL, email text NOT NULL,
@@ -73,6 +76,7 @@ SQL
 psql_in -c 'SET client_min_messages = warning' -f - < "$mig/20261219150000_promo_tarefas_agendado.sql" >/dev/null
 psql_in -c 'SET client_min_messages = warning' -f - < "$mig/20261219160000_promo_eventos.sql" >/dev/null
 psql_in -c 'SET client_min_messages = warning' -f - < "$mig/20261219160300_eventos_inbox_colaborador.sql" >/dev/null
+psql_in -c 'SET client_min_messages = warning' -f - < "$mig/20261219226000_promo_tarefas_rpcs_de_tela.sql" >/dev/null
 # Da migration da venda, so a parte da inbox (o resto depende do esquema do Talk X).
 sed -n '/^create or replace function public.eventos_aplicar_efeito_pedido_formalizado/,$p' \
   "$mig/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql" \
@@ -85,6 +89,9 @@ INSERT INTO public.acesso_usuario (colaborador_id, email, ativo, departamento_id
 VALUES ('$JA', 'caio@exemplo.test', true, 'dep-1', 'cargo-a', 'ativo'),
        ('$INATIVA', 'duda@exemplo.test', false, 'dep-1', NULL, 'afastado');
 SQL
+
+# Producao ja tem as funcoes antigas do kit fechadas para quem nao entrou.
+psql_in -c 'REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA public FROM anon, PUBLIC' >/dev/null
 
 receber() { # tipo, dados, [ids], [evento_id]
   sql "SET ROLE service_role; SELECT public.eventos_receber(coalesce(nullif('${4:-}','')::uuid, gen_random_uuid()), '$1', 'teste', now(), '${3:-{\}}'::jsonb, '$2'::jsonb)"
@@ -135,7 +142,8 @@ expect 'pessoa inativa nao e reativada' 'duda@exemplo.test|f|afastado|cargo-c' \
 # --- Chefe que ainda nao esta no espelho nao pode fazer o evento se perder. ---
 EC='66666666-6666-4666-8666-666666666666'
 receber colaborador.atualizado "{\"colaborador_id\":\"$JA\",\"nome\":\"Caio\",\"email_corporativo\":\"caio@exemplo.test\",\"cargo_id\":\"cargo-d\",\"chefe_id\":\"77777777-7777-4777-8777-777777777777\"}" "{\"dp_colaborador_id\":\"$JA\"}" "$EC" >/dev/null
-printf '[INFO] chefe desconhecido: %s\n' "$(sql "SELECT concat_ws('|', (i.processado_em IS NOT NULL), i.motivo, left(e.erro, 120)) FROM public.evento_inbox i LEFT JOIN public.evento_inbox_erros e USING (evento_id) WHERE i.evento_id = '$EC'")"
+expect 'chefe fora do espelho nao trava o evento' 't|cargo-d|77777777-7777-4777-8777-777777777777' \
+  "$(sql "SELECT concat_ws('|', (SELECT processado_em IS NOT NULL FROM public.evento_inbox WHERE evento_id = '$EC'), cargo_id, chefe_id) FROM public.acesso_usuario WHERE colaborador_id = '$JA'")"
 
 # --- Desligamento tira a pessoa dos dois espelhos, sem apagar. ---
 receber colaborador.desligado "{\"colaborador_id\":\"$PESSOA\",\"nome\":\"Bia\",\"email_corporativo\":\"bia@exemplo.test\"}" "{\"dp_colaborador_id\":\"$PESSOA\"}" >/dev/null
@@ -165,6 +173,8 @@ expect 'publicar sem destino' 'sem_destino_ativo' \
 expect 'app sem execucao nas funcoes de servidor' '0' "$(sql "SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
   WHERE n.nspname = 'public' AND p.proname IN ('eventos_tratador_do_sistema','evento_inbox_processar','eventos_receber','eventos_publicar','eventos_segredo_destino','eventos_cron_valido','eventos_reprocessar_sem_tratador','eventos_destino_salvar','eventos_destino_ativar','eventos_rota_testar','tarefas_processar_evento','tarefas_aplicar_colaborador','tarefas_aplicar_ferias','tarefas_regras_semear','tarefas_regras_ligar')
     AND (has_function_privilege('anon', p.oid, 'EXECUTE') OR has_function_privilege('authenticated', p.oid, 'EXECUTE'))")"
+expect 'nenhuma funcao privilegiada do kit aberta a quem nao entrou' '' "$(sql "SELECT coalesce(string_agg(p.proname, ',' ORDER BY p.proname), '') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+  WHERE n.nspname = 'public' AND p.prosecdef AND p.proname ~ '^(acesso_|evento_|eventos_|tarefas_)' AND has_function_privilege('anon', p.oid, 'EXECUTE')")"
 expect 'app nao le a inbox' 'f|f' "$(sql "SELECT has_table_privilege('authenticated', 'public.evento_inbox', 'SELECT')::text::char || '|' || has_table_privilege('anon', 'public.evento_inbox', 'SELECT')::text::char")"
 expect 'toda tabela do kit com RLS' '0' "$(sql "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
   WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relname ~ '^(acesso_|evento_|outbox|tarefa|regras_tarefa)' AND NOT c.relrowsecurity")"
