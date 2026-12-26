@@ -8687,6 +8687,7 @@ export type Database = {
           },
         ]
       }
+
       queue_goals: {
         Row: {
           alerts_enabled: boolean | null
