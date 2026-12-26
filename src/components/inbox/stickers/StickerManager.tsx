@@ -36,12 +36,16 @@ export function StickerManager({ onSend, mode = 'manager' }: StickerManagerProps
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // X367: a biblioteca é a vitrine COMPARTILHADA (`owner_id IS NULL`). A figurinha
+  // pessoal tem tela própria (`PersonalStickers`, filtrada por `owner_id`) — trazer as
+  // linhas pessoais para cá repetia a figurinha de todo mundo na lista da equipe.
   const { data: stickers = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['stickers-manager'],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('stickers')
         .select('*')
+        .is('owner_id', null)
         .order('use_count', { ascending: false });
       if (error) throw error;
       return (data || []) as StickerItem[];
