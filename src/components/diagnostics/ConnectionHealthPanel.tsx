@@ -42,12 +42,22 @@ interface HealthLog {
   checked_at: string;
 }
 
+interface ReconnectionLog {
+  id: string;
+  connection_id: string;
+  attempt: number;
+  result: string;
+  reason: string | null;
+  created_at: string;
+}
+
 /** O disparo manual invoca a Edge (que pode mandar e-mail de alerta): 1 por minuto. */
 const MIN_INTERVALO_ENTRE_CHECKS_MS = 60_000;
 
 export function ConnectionHealthPanel() {
   const [connections, setConnections] = useState<ConnectionHealth[]>([]);
   const [recentLogs, setRecentLogs] = useState<HealthLog[]>([]);
+  const [recentReconnections, setRecentReconnections] = useState<ReconnectionLog[]>([]);
   const [loading, setLoading] = useState(true);
   const [checking, setChecking] = useState(false);
   const ultimoDisparoRef = useRef(0);
@@ -55,7 +65,11 @@ export function ConnectionHealthPanel() {
   const fetchData = useCallback(async (signal: AbortSignal) => {
     const requestSignal = AbortSignal.any([signal, AbortSignal.timeout(15_000)]);
     try {
-      const [{ data: conns, error: connectionsError }, { data: logs, error: logsError }] = await Promise.all([
+      const [
+        { data: conns, error: connectionsError },
+        { data: logs, error: logsError },
+        { data: reconnections, error: reconnectionsError },
+      ] = await Promise.all([
         supabase
           .from('whatsapp_connections')
           .select('id, instance_id, status, phone_number, last_health_check, health_status, health_response_ms')
@@ -67,11 +81,18 @@ export function ConnectionHealthPanel() {
           .order('checked_at', { ascending: false })
           .limit(50)
           .abortSignal(requestSignal),
+        supabase
+          .from('reconnection_logs')
+          .select('id, connection_id, attempt, result, reason, created_at')
+          .order('created_at', { ascending: false })
+          .limit(50)
+          .abortSignal(requestSignal),
       ]);
 
       if (requestSignal.aborted) return;
       if (!connectionsError && conns) setConnections(conns as ConnectionHealth[]);
       if (!logsError && logs) setRecentLogs(logs as HealthLog[]);
+      if (!reconnectionsError && reconnections) setRecentReconnections(reconnections as ReconnectionLog[]);
     } finally {
       if (!signal.aborted) setLoading(false);
     }
@@ -111,6 +132,17 @@ export function ConnectionHealthPanel() {
     error: { icon: XCircle, color: 'text-destructive', label: 'Erro', bg: 'bg-destructive/10' },
     timeout: { icon: Timer, color: 'text-warning', label: 'Timeout', bg: 'bg-warning/10' },
     unknown: { icon: Activity, color: 'text-muted-foreground', label: 'Desconhecido', bg: 'bg-muted/50' },
+  };
+
+  const reconnectionResultConfig: Record<string, { icon: typeof CheckCircle2; color: string; label: string }> = {
+    success: { icon: CheckCircle2, color: 'text-success', label: 'Sucesso' },
+    failure: { icon: XCircle, color: 'text-destructive', label: 'Falha' },
+    skipped: { icon: AlertTriangle, color: 'text-muted-foreground', label: 'Ignorada' },
+  };
+
+  const connectionLabel = (connectionId: string) => {
+    const conn = connections.find(c => c.id === connectionId);
+    return conn ? (conn.phone_number || conn.instance_id) : connectionId;
   };
 
   const healthyCount = connections.filter(c => c.health_status === 'healthy').length;
@@ -293,6 +325,55 @@ export function ConnectionHealthPanel() {
               {recentLogs.length === 0 && (
                 <p className="text-center text-sm text-muted-foreground py-8">
                   Nenhum health check registrado. Execute uma verificação acima.
+                </p>
+              )}
+            </div>
+          </ScrollArea>
+        </CardContent>
+      </Card>
+
+      {/* Recent Reconnections */}
+      <Card className="border-border/50">
+        <CardHeader className="pb-3">
+          <CardTitle className="text-base flex items-center gap-2">
+            <RefreshCw className="w-4 h-4 text-primary" />
+            Histórico de Reconexões
+          </CardTitle>
+          <CardDescription>Últimas 50 tentativas automáticas de reconexão de instância</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ScrollArea className="h-[300px]">
+            <div className="space-y-1.5">
+              {recentReconnections.map((reconn) => {
+                const cfg = reconnectionResultConfig[reconn.result] || reconnectionResultConfig.skipped;
+                const Icon = cfg.icon;
+                return (
+                  <div key={reconn.id} className="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-muted/50 text-sm">
+                    <Icon className={cn('w-4 h-4 flex-shrink-0', cfg.color)} />
+                    <span className="font-medium min-w-[120px]">{connectionLabel(reconn.connection_id)}</span>
+                    <Badge variant="outline" className={cn('text-3xs', cfg.color)}>
+                      {cfg.label}
+                    </Badge>
+                    <span className="text-muted-foreground text-xs">Tentativa {reconn.attempt}</span>
+                    {reconn.reason && (
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <AlertTriangle className="w-3.5 h-3.5 text-warning cursor-help" />
+                        </TooltipTrigger>
+                        <TooltipContent className="max-w-xs">
+                          <p className="text-xs">{reconn.reason}</p>
+                        </TooltipContent>
+                      </Tooltip>
+                    )}
+                    <span className="text-muted-foreground text-xs ml-auto">
+                      {format(new Date(reconn.created_at), 'dd/MM HH:mm:ss', { locale: ptBR })}
+                    </span>
+                  </div>
+                );
+              })}
+              {recentReconnections.length === 0 && (
+                <p className="text-center text-sm text-muted-foreground py-8">
+                  Nenhuma tentativa de reconexão registrada.
                 </p>
               )}
             </div>

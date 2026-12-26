@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
   DEEP_LINK_GRUPOS_MAX,
+  DEEP_LINK_RASCUNHO_URL_MAX,
+  normalizarRascunhoUrlDeepLink,
   DEEP_LINK_TEXTO_MAX,
   lerDestinoDeepLink,
   normalizarGruposDeepLink,
@@ -63,6 +65,7 @@ describe('lerDestinoDeepLink', () => {
       telefone: '5564999991234',
       grupos: [],
       texto: 'Segue a cobrança',
+      rascunhoUrl: null,
       origem: 'finance',
       ref: '123',
     });
@@ -73,6 +76,38 @@ describe('lerDestinoDeepLink', () => {
     expect(destino.grupos).toEqual([GRUPO_A, GRUPO_B]);
     expect(destino.telefone).toBeNull();
     expect(destino.texto).toBe('Aviso');
+  });
+});
+
+describe('rascunho por draft_url (issue #4086)', () => {
+  const RASCUNHO = 'https://finance.example/api/rascunho/123?token=abc';
+
+  it('lê draft_url e rascunho_url quando o texto não vem na URL', () => {
+    expect(lerDestinoDeepLink(`?view=inbox&telefone=64999991234&draft_url=${encodeURIComponent(RASCUNHO)}`).rascunhoUrl).toBe(RASCUNHO);
+    expect(lerDestinoDeepLink(`?view=inbox&telefone=64999991234&rascunho_url=${encodeURIComponent(RASCUNHO)}`).rascunhoUrl).toBe(RASCUNHO);
+    expect(lerDestinoDeepLink('?view=inbox&telefone=64999991234').rascunhoUrl).toBeNull();
+  });
+
+  it('recusa endereço que não é HTTPS', () => {
+    expect(normalizarRascunhoUrlDeepLink('http://finance.example/r/1')).toBeNull();
+    expect(normalizarRascunhoUrlDeepLink('javascript:alert(1)')).toBeNull();
+    expect(normalizarRascunhoUrlDeepLink('  ')).toBeNull();
+    expect(normalizarRascunhoUrlDeepLink(null)).toBeNull();
+  });
+
+  it('recusa endereço acima do teto e endereço inválido', () => {
+    expect(normalizarRascunhoUrlDeepLink(`https://finance.example/${'a'.repeat(DEEP_LINK_RASCUNHO_URL_MAX)}`)).toBeNull();
+    expect(normalizarRascunhoUrlDeepLink('nao e url')).toBeNull();
+  });
+
+  it('urlSemDestinoDeepLink também apaga o rascunho', () => {
+    const url = urlSemDestinoDeepLink(
+      `https://zapp.example/?view=inbox&telefone=64999991234&draft_url=${encodeURIComponent(RASCUNHO)}&rascunho_url=${encodeURIComponent(RASCUNHO)}`,
+    );
+    const params = new URL(url).searchParams;
+    expect(params.get('draft_url')).toBeNull();
+    expect(params.get('rascunho_url')).toBeNull();
+    expect(params.get('view')).toBe('inbox');
   });
 });
 

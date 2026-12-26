@@ -5,7 +5,7 @@
 // canônico -> decisão da RPC -> negação HTTP consistente (403 negado / 503
 // indecidível) — e as regras de extração/validação do módulo:
 //
-//   * IP vem de getClientIP (x-forwarded-for, IP mais à direita);
+//   * IP vem de getRealClientIp (IP real, nunca o proxy do fim do x-forwarded-for);
 //   * país vem SÓ de header de infraestrutura confiável e é normalizado ISO alpha-2;
 //   * endpoint é explícito no chamador e validado (nunca derivado de body);
 //   * whitelist de IP NÃO isenta país (o módulo sempre encaminha o país à RPC);
@@ -130,7 +130,7 @@ Deno.test("resolveNetworkPolicy: allow encaminha IP/país/endpoint e devolve o r
   assertEquals(rpc.calls.length, 1);
   assertEquals(rpc.calls[0].fn, "resolve_network_policy");
   assertEquals(rpc.calls[0].args.p_endpoint, "auth-login");
-  assertEquals(rpc.calls[0].args.p_ip, "9.9.9.9");
+  assertEquals(rpc.calls[0].args.p_ip, "1.2.3.4");
   assertEquals(rpc.calls[0].args.p_country_code, "BR");
   assertEquals(rpc.calls[0].args.p_default_max_requests, 30);
   assertEquals(rpc.calls[0].args.p_default_window_seconds, 60);
