@@ -401,6 +401,26 @@ export function avatarObjectPath(phone: string): string {
   return `avatars/${phone.replace(/\D/g, '')}.jpg`;
 }
 
+/**
+ * Caminho do avatar de contato dentro do bucket, por identidade e nao por telefone.
+ *
+ * `avatarObjectPath` deriva o nome do telefone: quem conhece o numero monta a URL
+ * do bucket e le a foto da pessoa (`avatars/5511999998888.jpg`). Esse caminho
+ * continua valendo para os objetos ja gravados — nada e apagado —, mas toda nova
+ * gravacao passa a usar `contacts/<uuid do contato>/<token>.jpg`, com token
+ * imprevisivel por gravacao. A URL antiga so deixa de ser sobrescrita.
+ *
+ * O token e `randomUUID` (nao `Date.now`): o nome muda a cada gravacao, entao o
+ * upload NUNCA sobrescreve o objeto anterior, e a troca de arquivo e um INSERT
+ * novo seguido do UPDATE da URL no contato — sem janela em que a URL gravada
+ * aponte para objeto removido (o incidente de 28/08 a 04/09/2026).
+ */
+export function contactAvatarObjectPath(contactId: string): string {
+  const id = String(contactId ?? '').trim();
+  if (!id) throw new Error('contactAvatarObjectPath: contactId obrigatorio');
+  return `contacts/${id}/${crypto.randomUUID()}.jpg`;
+}
+
 // deno-lint-ignore no-explicit-any
 export async function persistProfilePicture(supabase: EvolutionDbClient, phone: string, profilePicUrl: string): Promise<string | null> {
   try {
@@ -423,6 +443,37 @@ export async function persistProfilePicture(supabase: EvolutionDbClient, phone: 
     // ?v= quebra o cache do CDN e do navegador, ja que o caminho nao muda mais
     return `${urlData.publicUrl}?v=${Date.now()}`;
   } catch (err) { console.error('Avatar persist error:', err); return null; }
+}
+
+/**
+ * Grava o avatar de UM contato no caminho imprevisivel e devolve a URL publica.
+ *
+ * Idempotencia: quem chama so deve gravar quando ainda nao existe avatar deste
+ * contato no caminho novo; o `upsert` continua ligado porque o mesmo caminho
+ * (mesmo token) pode ser repetido por retry — sobrescrever o proprio objeto e
+ * inofensivo, e o token novo e o que garante que o objeto de outra gravacao nunca
+ * seja tocado. `bytes` ja vem do download com politica de egress de quem chama.
+ */
+export async function persistContactAvatar(
+  supabase: EvolutionDbClient,
+  contactId: string,
+  bytes: Uint8Array,
+): Promise<string | null> {
+  if (!bytes || bytes.length < 100) return null;
+  try {
+    const storagePath = contactAvatarObjectPath(contactId);
+    const { error } = await supabase.storage.from('avatars').upload(storagePath, bytes, {
+      contentType: 'image/jpeg', cacheControl: '604800', upsert: true,
+    });
+    if (error) { console.error('Contact avatar upload error:', error); return null; }
+    const { data: urlData } = supabase.storage.from('avatars').getPublicUrl(storagePath);
+    return `${urlData.publicUrl}?v=${Date.now()}`;
+  } catch (err) { console.error('Contact avatar persist error:', err); return null; }
+}
+
+/** `true` quando a URL ja aponta para o caminho imprevisivel (`contacts/<uuid>/`). */
+export function isContactAvatarPath(url: string | null | undefined): boolean {
+  return typeof url === 'string' && /\/avatars\/contacts\/[^/]+\/[^/]+\.jpg/.test(url);
 }
 
 // deno-lint-ignore no-explicit-any
