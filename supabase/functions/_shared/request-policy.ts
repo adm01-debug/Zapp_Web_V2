@@ -8,7 +8,7 @@
  * 27.4 auth-login fazem isso); aqui só nasce a primitiva testável.
  *
  * Regras fixadas pelo coordenador (2026-10-04-r2-auth-022-decomposicao.md):
- * - IP: `getClientIP` existente (x-forwarded-for, IP mais à direita). Webhooks e
+ * - IP: `getRealClientIp` (cf-connecting-ip; na falta, 1º do x-forwarded-for). Webhooks e
  *   cron internos ficam fora — não chamam este módulo.
  * - País: só header de infraestrutura confiável (allowlist centralizada), com
  *   valor normalizado para ISO alpha-2. Header ausente (ou inválido) vira país
@@ -24,7 +24,8 @@
  * - Falha/erro da RPC falha fechado (503); a resposta nunca revela listas/regras.
  */
 
-import { errorResponse, getClientIP } from "./validation.ts";
+import { errorResponse } from "./validation.ts";
+import { getRealClientIp } from "./client-ip.ts";
 import {
   scheduleRateLimitDenial,
   type RateLimitLogWriter,
@@ -189,7 +190,7 @@ export async function resolveNetworkPolicy(
     return { allowed: false, status: 503 };
   }
 
-  const ip = getClientIP(req);
+  const ip = getRealClientIp(req);
   const countryCode = extractCountryCode(req);
   const city = extractCity(req);
 
