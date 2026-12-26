@@ -28,6 +28,8 @@ import {
   requireAuth,
   requireEnv,
 } from '../_shared/validation.ts';
+import { rejectField } from '../_shared/request-contracts.ts';
+import { validationErrorResponse } from '../_shared/schemas.ts';
 import { newCorrelationId } from '../_shared/messaging/index.ts';
 import {
   mapResolvedRecipients,
@@ -191,15 +193,7 @@ export interface DraftCreateDeps {
  */
 export async function handleDraftCreate(ctx: ActionContext, deps: DraftCreateDeps = {}): Promise<Response> {
   const parsed = DraftCreateSchema.safeParse(ctx.payload);
-  if (!parsed.success) {
-    const issue = parsed.error.issues[0];
-    const where = issue?.path.join('.') || 'payload';
-    return errorResponse(
-      `draft.create: payload invalido (${where}: ${issue?.message ?? 'invalido'})`,
-      400,
-      ctx.req,
-    );
-  }
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   const p = parsed.data;
 
   try {
@@ -299,7 +293,7 @@ export async function handleDraftCreate(ctx: ActionContext, deps: DraftCreateDep
 /** Le um rascunho do usuario — dono ou quem tem a permissao ampla. */
 export async function handleDraftGet(ctx: ActionContext): Promise<Response> {
   const parsed = DraftGetSchema.safeParse(ctx.payload);
-  if (!parsed.success) return errorResponse('draft.get: dispatch_id obrigatorio (uuid)', 400, ctx.req);
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
 
   // Colunas REAIS da tabela (MX08/F31): `template` e `recipient_count` NAO
   // existem — sao `message_template` e `total_recipients`. Selecionar o nome
@@ -328,7 +322,7 @@ export async function handleDraftGet(ctx: ActionContext): Promise<Response> {
  */
 export async function handleDraftUpdate(ctx: ActionContext): Promise<Response> {
   const parsed = DraftUpdateSchema.safeParse(ctx.payload);
-  if (!parsed.success) return errorResponse('draft.update: payload invalido', 400, ctx.req);
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   const { dispatch_id, ...changes } = parsed.data;
 
   const patch: Record<string, unknown> = {};
@@ -337,7 +331,7 @@ export async function handleDraftUpdate(ctx: ActionContext): Promise<Response> {
   if (changes.whatsapp_connection_id !== undefined) patch.whatsapp_connection_id = changes.whatsapp_connection_id;
   if (changes.scheduled_at !== undefined) patch.scheduled_at = changes.scheduled_at;
   if (Object.keys(patch).length === 0) {
-    return errorResponse('draft.update: nada para atualizar', 400, ctx.req);
+    return rejectField(ctx.req, '(root)', 'draft.update: nada para atualizar');
   }
 
   const ownerId = await readOwnerId(ctx, dispatch_id, 'MULTIPLIX_DRAFT_UPDATE');
@@ -371,7 +365,7 @@ export async function handleDraftUpdate(ctx: ActionContext): Promise<Response> {
 /** Descarta o rascunho (DELETE permitido so em `draft`; auditado na mesma transacao). */
 export async function handleDraftDiscard(ctx: ActionContext): Promise<Response> {
   const parsed = DraftDiscardSchema.safeParse(ctx.payload);
-  if (!parsed.success) return errorResponse('draft.discard: dispatch_id obrigatorio (uuid)', 400, ctx.req);
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
 
   const ownerId = await readOwnerId(ctx, parsed.data.dispatch_id, 'MULTIPLIX_DRAFT_DISCARD');
   const scope = await resolveOwnerScope(ctx, ownerId);
@@ -484,11 +478,11 @@ export async function handleMultiplixDispatchRequest(
     try {
       body = await req.json();
     } catch {
-      return errorResponse('JSON invalido', 400, req);
+      return rejectField(req, '(root)', 'JSON inválido');
     }
     const envelope = z.object({ action: z.string().min(1).max(64), payload: z.record(z.unknown()).default({}) })
       .safeParse(body);
-    if (!envelope.success) return errorResponse('Esperado { action, payload }', 400, req);
+    if (!envelope.success) return validationErrorResponse(envelope.error, req);
     action = envelope.data.action;
     const payload = envelope.data.payload as Record<string, unknown>;
 
@@ -504,7 +498,7 @@ export async function handleMultiplixDispatchRequest(
           message: 'Acao do Bloco E ainda nao ligada nesta etapa',
         }, 501, req);
       }
-      return errorResponse(`Action is not allowed: ${action}`, 400, req);
+      return rejectField(req, 'action', `Action is not allowed: ${action}`);
     }
 
     const response = await handler({ action, payload, userId, supabase, correlationId, req });

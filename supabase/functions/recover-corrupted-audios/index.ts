@@ -6,6 +6,8 @@ import {
   internalErrorResponse,
   Logger,
 } from "../_shared/validation.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { RecoverCorruptedAudiosSchema, readOptionalJsonBody } from "../_shared/request-contracts.ts";
 import { evoFetch, extractBase64Media } from "../_shared/evolution-send.ts";
 
 function isValidAudioBytes(bytes: Uint8Array): boolean {
@@ -106,7 +108,10 @@ export async function handleRecoverCorruptedAudios(
     }
 
     // Só agora o payload do chamador é parseado (a porta acima falha fechada).
-    const { batch_size = 20, offset = 0, dry_run = false } = await req.json().catch(() => ({}));
+    // JSON malformado é recusado: antes caía nos padrões e rodava com dry_run=false.
+    const parsed = parseOrReject(req, await readOptionalJsonBody(req), RecoverCorruptedAudiosSchema);
+    if (parsed.ok === false) return parsed.response;
+    const { batch_size = 20, offset = 0, dry_run = false } = parsed.data;
 
     const { data: messages, error: fetchErr } = await supabase
       .from("messages")

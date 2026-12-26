@@ -266,12 +266,12 @@ Deno.test("invite-user: falha ao atribuir papel → desfaz a conta e erra", asyn
   );
 });
 
-Deno.test("invite-user: campo extra no corpo → 400 (schema estrito) e nenhum convite", async () => {
+Deno.test("invite-user: campo extra no corpo → 422 (schema estrito) e nenhum convite", async () => {
   const { admin, calls } = makeAdmin();
   const res = await handleInviteUserRequest(
     makeRequest({ email: "novo@empresa.com", role: "agent", foo: "bar" }),
     OK_DEPS({ caller: makeCaller({ user: { id: CALLER_ID }, roles: ["admin"] }), admin }),
   );
-  assert(res.status === 400, `esperado 400, veio ${res.status}`);
+  assert(res.status === 422, `esperado 422, veio ${res.status}`);
   assert(!calls.includes("inviteUserByEmail"), `nao deveria convidar: ${JSON.stringify(calls)}`);
 });

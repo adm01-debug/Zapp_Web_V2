@@ -48,30 +48,47 @@ function deps(overrides: Partial<EvolutionSyncInjected> = {}): EvolutionSyncInje
 // 1. Nome de instância — rejeitado antes de qualquer acesso a banco/rede.
 // ---------------------------------------------------------------------------
 
-Deno.test("instanceName inválido (path traversal) devolve 400", async () => {
+Deno.test("instanceName inválido (path traversal) devolve 422", async () => {
   const response = await handleEvolutionSync(
     makeRequest({ action: "sync-contacts", instanceName: "bad/../name" }),
     deps(),
   );
   const body = await response.json();
-  assertEquals(response.status, 400);
-  assertStringIncludes(body.error, "Nome de instância inválido");
+  assertEquals(response.status, 422);
+  assertStringIncludes(body.error.fields[0].message, "Nome de instância inválido");
 });
 
-Deno.test("instanceName ausente devolve 400", async () => {
+Deno.test("instanceName ausente devolve 422", async () => {
   const response = await handleEvolutionSync(makeRequest({ action: "sync-contacts" }), deps());
   const body = await response.json();
-  assertEquals(response.status, 400);
-  assertStringIncludes(body.error, "Nome de instância inválido");
+  assertEquals(response.status, 422);
+  assertStringIncludes(body.error.fields[0].message, "Nome de instância inválido");
 });
 
-Deno.test("instanceName acima de 40 caracteres devolve 400", async () => {
+Deno.test("instanceName acima de 40 caracteres devolve 422", async () => {
   const longo = "a".repeat(41);
   const response = await handleEvolutionSync(
     makeRequest({ action: "sync-contacts", instanceName: longo }),
     deps(),
   );
-  assertEquals(response.status, 400);
+  assertEquals(response.status, 422);
+});
+
+Deno.test("ação desconhecida e JSON malformado devolvem 422 no envelope único", async () => {
+  const desconhecida = await handleEvolutionSync(
+    makeRequest({ action: "apagar-tudo", instanceName: "conexao_1" }),
+    deps(),
+  );
+  assertEquals(desconhecida.status, 422);
+  assertEquals((await desconhecida.json()).error.fields[0].path, "action");
+
+  const base = makeRequest({});
+  const malformado = await handleEvolutionSync(
+    new Request(base.url, { method: "POST", headers: base.headers, body: "{quebrado" }),
+    deps(),
+  );
+  assertEquals(malformado.status, 422);
+  assertEquals((await malformado.json()).error.code, "VALIDATION_ERROR");
 });
 
 // ---------------------------------------------------------------------------

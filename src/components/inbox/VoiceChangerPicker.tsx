@@ -7,6 +7,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Mic, MicOff, Loader2, Play, Pause, Send, X, Wand2, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase, SUPABASE_URL, SUPABASE_ANON_KEY } from '@/integrations/supabase/client';
+import { edgeErrorText } from '@/lib/invokeEdge';
 import { attachMediaVolume } from '@/lib/mediaVolumeElement';
 import { zappTransition } from '@/lib/motion';
 
@@ -257,7 +258,7 @@ export function VoiceChangerPicker({ onSendAudioBlob, disabled }: VoiceChangerPi
 
       if (!response.ok) {
         const errData = await response.json().catch(() => ({ error: 'Unknown error' }));
-        throw new Error(errData.error || `Error ${response.status}`);
+        throw new Error(edgeErrorText(errData) || `Error ${response.status}`);
       }
 
       const audioBlob = await response.blob();

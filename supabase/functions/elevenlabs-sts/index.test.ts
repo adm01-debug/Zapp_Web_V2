@@ -10,8 +10,8 @@
 // SL-008 (achado B4) — a mesma função também aceitava voz/modelo LIVRES (FormData não
 // passa por schema zod): dava para acionar uma voz clonada da conta compartilhada e o
 // modelo mais caro. Aceite:
-//   - voz fora do catálogo da interface -> 400 ANTES de chamar o provedor;
-//   - modelo fora da lista -> 400 antes de chamar o provedor;
+//   - voz fora do catálogo da interface -> 422 ANTES de chamar o provedor;
+//   - modelo fora da lista -> 422 antes de chamar o provedor;
 //   - voz do catálogo sem modelo -> o provedor recebe o modelo do produto.
 //
 // A prova roda o handler REAL com o `fetch` global stubado por trecho de URL:
@@ -251,7 +251,7 @@ Deno.test("IA-122: upload maior que o teto no size real -> 413 (e não toca o pr
   });
 });
 
-Deno.test("IA-122: arquivo vazio -> 400", async () => {
+Deno.test("IA-122: arquivo vazio -> 422", async () => {
   await withEnv(ENV_OK, async () => {
     const stub = withFetch(ROTAS_OK);
     try {
@@ -259,7 +259,7 @@ Deno.test("IA-122: arquivo vazio -> 400", async () => {
         stsRequest(formFor(new File([], "audio.ogg", { type: "audio/ogg" }))),
       );
 
-      assert(res.status === 400, `esperado 400, veio ${res.status}`);
+      assert(res.status === 422, `esperado 422, veio ${res.status}`);
       assert(callsTo(stub.calls, PROVIDER).length === 0, "arquivo vazio não chega ao provedor");
     } finally {
       stub.restore();
@@ -351,13 +351,13 @@ Deno.test("IA-122: sem bearer continua 401 e não toca o provedor", async () => 
   });
 });
 
-Deno.test("SL-008 (B4): voz fora da lista fechada -> 400 antes do POST ao provedor", async () => {
+Deno.test("SL-008 (B4): voz fora da lista fechada -> 422 antes do POST ao provedor", async () => {
   await withEnv(ENV_OK, async () => {
     const stub = withFetch(ROTAS_OK);
     try {
       const res = await handleElevenLabsSts(makeRequest(audioFormData(VOZ_FORA_DA_LISTA)));
 
-      assert(res.status === 400, `esperado 400, veio ${res.status}`);
+      assert(res.status === 422, `esperado 422, veio ${res.status}`);
       assert(
         callsTo(stub.calls, PROVIDER).length === 0,
         "voz recusada pela lista fechada não pode tocar o provedor",
@@ -368,7 +368,7 @@ Deno.test("SL-008 (B4): voz fora da lista fechada -> 400 antes do POST ao proved
   });
 });
 
-Deno.test("SL-008 (B4): modelo fora da lista -> 400 antes do POST, mesmo com voz do catálogo", async () => {
+Deno.test("SL-008 (B4): modelo fora da lista -> 422 antes do POST, mesmo com voz do catálogo", async () => {
   await withEnv(ENV_OK, async () => {
     const stub = withFetch(ROTAS_OK);
     try {
@@ -376,7 +376,7 @@ Deno.test("SL-008 (B4): modelo fora da lista -> 400 antes do POST, mesmo com voz
         makeRequest(audioFormData(ELEVENLABS_VOICE_IDS[0], "eleven_v3")),
       );
 
-      assert(res.status === 400, `esperado 400, veio ${res.status}`);
+      assert(res.status === 422, `esperado 422, veio ${res.status}`);
       assert(
         callsTo(stub.calls, PROVIDER).length === 0,
         "modelo recusado pela lista fechada não pode tocar o provedor",

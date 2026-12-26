@@ -9,6 +9,7 @@ import {
   enforceRateLimit,
 } from "../_shared/validation.ts";
 import { enforceAiCapability } from "../_shared/ai-feature-flags.ts";
+import { rejectField } from "../_shared/request-contracts.ts";
 import { logAiUsageDetached } from "../_shared/ai-usage.ts";
 import {
   MAX_VOICE_CHANGER_AUDIO_BYTES,
@@ -96,10 +97,10 @@ export async function handleVoiceChanger(req: Request): Promise<Response> {
     const formData = await req.formData();
     // Ponto 2 do refazer 1: o campo `audio` pode chegar como TEXTO (string) e
     // string é truthy — `!audioFile` não pegava, e o `file.slice` estourava em
-    // 500 genérico. `instanceof File` barra texto e ausência com 400 claro.
+    // 500 genérico. `instanceof File` barra texto e ausência com 422 claro.
     const audioField = formData.get('audio');
     if (!(audioField instanceof File)) {
-      return errorResponse('Arquivo de áudio é obrigatório', 400, req);
+      return rejectField(req, 'audio', 'Arquivo de áudio é obrigatório');
     }
     const audioFile: File = audioField;
     const voicePreset = (formData.get('voice_preset') as string) || 'grave';
@@ -108,7 +109,7 @@ export async function handleVoiceChanger(req: Request): Promise<Response> {
     //    chamada paga (SL-008/B4, igual ao caminho do `elevenlabs-sts`).
     const preset = VOICE_PRESETS[voicePreset];
     if (!preset) {
-      return errorResponse(`Predefinição de voz inválida: ${voicePreset}`, 400, req);
+      return rejectField(req, 'voice_preset', `Predefinição de voz inválida: ${voicePreset}`);
     }
 
     // 3) Tamanho real + CONTEÚDO (magic bytes): `File.type` vem do cliente e pode
@@ -120,6 +121,7 @@ export async function handleVoiceChanger(req: Request): Promise<Response> {
         status: uploadRejection.status,
         size: audioFile.size,
       });
+      if (uploadRejection.status === 400) return rejectField(req, 'audio', uploadRejection.error);
       return errorResponse(uploadRejection.error, uploadRejection.status, req);
     }
 
