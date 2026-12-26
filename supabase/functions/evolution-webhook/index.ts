@@ -94,6 +94,40 @@ async function resolveInstanceToken(instanceName: string): Promise<string | null
   }
 }
 
+/**
+ * E021 -- rejeicao de credencial do webhook vira evento no banco.
+ *
+ * Defeito que isto fecha: o 401 de HMAC invalido e o de instanceToken so
+ * deixavam `console.warn`. Uma instancia com credencial errada ficava horas sem
+ * entregar mensagem e ninguem via nada: nao havia contagem, serie nem alerta.
+ *
+ * Best-effort por contrato: o endpoint e publico, a tabela e o alerta sao
+ * secundarios e a resposta 401 precisa sair igual mesmo se a gravacao falhar.
+ * NUNCA vai o corpo da requisicao nem o token apresentado/esperado.
+ */
+export type WebhookAuthMotivo =
+  | 'hmac-invalido'
+  | 'token-ausente'
+  | 'token-divergente'
+  | 'token-instancia-ausente';
+
+export async function recordWebhookAuthFailure(
+  supabase: SupabaseClient,
+  args: { instanceName?: string | null; motivo: WebhookAuthMotivo; shape?: string | null },
+): Promise<void> {
+  try {
+    const { error } = await supabase.rpc('webhook_auth_event_register', {
+      p_instance_name: args.instanceName ?? null,
+      p_motivo: args.motivo,
+      p_shape: args.shape ?? null,
+    });
+    if (error) throw error;
+  } catch (erro) {
+    // Auditoria quebrada nao muda (nem mascara) o resultado da autenticacao.
+    console.error('[WEBHOOK_AUTH] falha ao registrar evento:', (erro as Error)?.message ?? erro);
+  }
+}
+
 export interface EvolutionWebhookDeps {
   /** Injeção para teste: substitui o client do banco (produção usa getDb()). */
   supabase?: SupabaseClient;
@@ -140,6 +174,11 @@ export async function handleEvolutionWebhook(req: Request, _injected?: Evolution
     // no gate por instanceToken logo abaixo.
     if (validation.signatureFound && !validation.signatureValid) {
       console.warn('[HMAC] Rejected request:', validation.error);
+      // Sem nome de instancia confiavel (o corpo nao foi lido ainda): o evento
+      // fica sem instancia e a serie mostra a rejeicao no total.
+      await recordWebhookAuthFailure(_injected?.supabase ?? getDb(), {
+        instanceName: null, motivo: 'hmac-invalido',
+      });
       return new Response(JSON.stringify({ error: validation.error ?? 'Unauthorized' }), {
         status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
@@ -184,7 +223,17 @@ export async function handleEvolutionWebhook(req: Request, _injected?: Evolution
 
       if (!tokenOk) {
         const motivo = !presented ? 'ausente' : instanceName ? 'divergente' : 'instancia-ausente';
-        console.warn(`[WEBHOOK_AUTH] evolution-webhook: instanceToken ${motivo} (enforce=${enforceMode}, shape=${typeof bodyRec.instanceName === 'string' ? 'go' : 'v2'})`);
+        const shape = typeof bodyRec.instanceName === 'string' ? 'go' : 'v2';
+        console.warn(`[WEBHOOK_AUTH] evolution-webhook: instanceToken ${motivo} (enforce=${enforceMode}, shape=${shape})`);
+        // Grava SEMPRE a divergencia (nao so quando enforce=token): rejeitar e o
+        // efeito; observar a falha e o que faltava.
+        await recordWebhookAuthFailure(_injected?.supabase ?? getDb(), {
+          instanceName: instanceName || null,
+          motivo: motivo === 'ausente'
+            ? 'token-ausente'
+            : motivo === 'divergente' ? 'token-divergente' : 'token-instancia-ausente',
+          shape,
+        });
         if (enforceMode === 'token') {
           return new Response(JSON.stringify({ error: 'Unauthorized' }), {
             status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },

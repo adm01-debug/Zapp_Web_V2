@@ -323,7 +323,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `automation_executions` | Execuções de automação com chave de idempotência por evento (L-05/L-06) | roadmap | — |
 | `knowledge_base_chunks` | Trechos vetorizados dos artigos da base de conhecimento, gravados pela ingestão | ativo | `supabase/functions/ai-kb-ingest/index.test.ts`, `supabase/functions/ai-kb-ingest/index.ts` |
 | `mfa_backup_codes` | Códigos de backup do segundo fator (MFA), guardados com hash (L-39) | ativo | `src/components/mfa/MFABackupCodes.tsx`, `scripts/db-audit/l39-codigos-backup-mfa.test.mjs` |
-| `ops_alert_thresholds` | Limiares dos alertas operacionais calculados no servidor (CE-35) | parcial | `scripts/db-audit/ce35-ops-alertas.test.sh` |
+| `ops_alert_thresholds` | Limiares dos alertas operacionais calculados no servidor (CE-35) | ativo | `src/components/monitoring/MonitoringWebhookAuthEvents.tsx`, `scripts/db-audit/ce35-ops-alertas.test.sh`, `scripts/db-audit/webhook-auth-events.test.sh` |
 | `talkx_crm_link_issues` | Pendências do vínculo em lote Talk X ↔ CRM 360 (contato sem par ou ambíguo) | ativo | `src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx`, `src/hooks/integrations/useTalkXCrmLinkBatch.ts`, `supabase/functions/crm-integration/index.test.ts` … |
 | `talkx_segment_count_history` | Ponto diário da contagem de contatos por segmento (X103) | ativo | `src/hooks/integrations/useTalkXSegmentCountHistory.ts`, `scripts/db-audit/talkx-segment-count-history.test.mjs` |
 
