@@ -159,8 +159,13 @@ export function useTypingPresence({
     const open = () => {
       if (disposed) return;
       // Create presence channel for this conversation
+      // E035: canal privado. A Realtime consulta as policies de realtime.messages
+      // (20261013210002), que liberam `typing:<contato>` só para quem já vê o
+      // contato. Público, o "digitando" do cliente não chegava (a edge ja usava
+      // o canal privado).
       const ch = supabase.channel(topic, {
         config: {
+          private: true,
           presence: {
             key: presenceKey,
           },
