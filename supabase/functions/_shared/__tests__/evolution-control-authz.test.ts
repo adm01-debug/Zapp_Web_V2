@@ -133,13 +133,22 @@ Deno.test("classifyEvolutionAction - leituras não sensíveis seguem liberadas a
   }
 });
 
+Deno.test("E023: find-status-messages é read e exige número + contato visível", () => {
+  // Deixou de ser control: o handler agora exige `number` e recorta a carteira
+  // do usuário (contacts + is_contact_visible_to_user), então agente vê o
+  // status só dos próprios contatos em vez de 403 para todo mundo.
+  assertEquals(classifyEvolutionAction("find-status-messages"), "read");
+  assert(READ_ACTIONS.has("find-status-messages"));
+  assert(!CONTROL_ACTIONS.has("find-status-messages"));
+});
+
 Deno.test("R2EXT-AGENDA: leitura instance-wide e configuração do provedor exigem control", () => {
   // find-contacts/find-messages devolvem a instância inteira (sem alvo de
   // conversa para gate por visibilidade) e as demais expõem configuração ou
   // credencial do provedor: todas restritas a admin/supervisor.
   // (SL-075 removeu integrações e rotas legadas do handler.)
   const movedToControl = [
-    "find-contacts", "find-messages", "find-status-messages",
+    "find-contacts", "find-messages",
     "get-settings", "set-settings", "get-webhook", "set-presence", "toggle-ephemeral",
     "find-chats", "create-template", "find-templates", "delete-template", "get-catalog", "get-collections",
     "get-media-base64",

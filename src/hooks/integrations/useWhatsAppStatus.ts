@@ -1,7 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { log } from '@/lib/logger';
-import { withoutTestFixtureConnections } from '@/lib/whatsapp/sendConnection';
 
 export interface WhatsAppStatusMessage {
   id: string;
@@ -59,7 +58,6 @@ export interface WhatsAppStatusData {
 }
 
 interface ContactConnectionInfo {
-  contactName: string | null;
   instanceName: string | null;
 }
 
@@ -74,36 +72,24 @@ const toTimestampNumber = (value?: number | string) => {
   return 0;
 };
 
-const buildPhoneNeedles = (phone: string) => {
-  const digits = normalizeDigits(phone);
-  if (!digits) return [];
-
-  const values = new Set<string>([digits]);
-  const withoutCountry = digits.startsWith('55') ? digits.slice(2) : digits;
-
-  values.add(withoutCountry);
-
-  if (withoutCountry.length >= 10) {
-    const areaCode = withoutCountry.slice(0, 2);
-    const localNumber = withoutCountry.slice(2);
-
-    values.add(localNumber);
-
-    if (localNumber.length === 9 && localNumber.startsWith('9')) {
-      values.add(localNumber.slice(1));
-      values.add(`${areaCode}${localNumber.slice(1)}`);
-      values.add(`55${areaCode}${localNumber.slice(1)}`);
-    }
-  }
-
-  return Array.from(values).filter((value) => value.length >= 8);
+/**
+ * E023: comparação por número COMPLETO (DDI+DDD+número). Antes o hook gerava
+ * sufixos de 8 dígitos e casava por `endsWith` nos dois sentidos — um contato de
+ * DDD diferente com o mesmo final aparecia na aba de outro.
+ */
+const normalizeFullNumber = (value?: string | null) => {
+  const digits = String(value ?? '').split('@')[0].replace(/\D/g, '');
+  return digits.length >= 10 && digits.length <= 15 ? digits : '';
 };
 
-const matchesPhone = (candidate: string | null | undefined, phoneNeedles: string[]) => {
-  const digits = normalizeDigits(candidate);
-  if (!digits) return false;
-
-  return phoneNeedles.some((needle) => digits.endsWith(needle) || needle.endsWith(digits));
+const statusMatchesNumber = (status: WhatsAppStatusMessage, number: string) => {
+  if (!number) return false;
+  const key = status.key;
+  const candidatos = [
+    status.remoteJid, status.remoteJidAlt, status.participant,
+    key?.remoteJid, key?.remoteJidAlt, key?.participant,
+  ];
+  return candidatos.some((candidato) => normalizeFullNumber(candidato) === number);
 };
 
 const extractStatusRecords = (data: unknown): WhatsAppStatusMessage[] => {
@@ -156,6 +142,10 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
   const [error, setError] = useState<string | null>(null);
   const [instanceName, setInstanceName] = useState<string | null>(null);
   const mountedRef = useRef(true);
+  // E023: troca rápida de contato (A para B) com respostas fora de ordem deixava
+  // o status de um na tela do outro. Cada busca recebe um número de sequência e
+  // só a MAIS RECENTE pode escrever no estado.
+  const sequenciaRef = useRef(0);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -169,7 +159,7 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
 
     const contactQuery = supabase
       .from('contacts')
-      .select('name, whatsapp_connection_id')
+      .select('whatsapp_connection_id')
       .eq('phone', contactPhone)
       .maybeSingle();
 
@@ -178,33 +168,17 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
     if (!contact && cleanPhone && cleanPhone !== contactPhone) {
       const fallback = await supabase
         .from('contacts')
-        .select('name, whatsapp_connection_id')
+        .select('whatsapp_connection_id')
         .eq('phone', cleanPhone)
         .maybeSingle();
 
       contact = fallback.data;
     }
 
-    let connectionId = contact?.whatsapp_connection_id;
+    const connectionId = contact?.whatsapp_connection_id;
 
     if (!connectionId) {
-      // P0-1: contato sem conexão própria cai numa conexão viva — nunca na de
-      // teste do E2E. Lista curta (poucas conexões) filtrada aqui.
-      const { data: connections } = await supabase
-        .from('whatsapp_connections')
-        .select('id, instance_id, name')
-        .eq('status', 'connected')
-        .order('updated_at', { ascending: false })
-        .limit(10);
-
-      connectionId = withoutTestFixtureConnections(connections)[0]?.id;
-    }
-
-    if (!connectionId) {
-      return {
-        contactName: contact?.name ?? null,
-        instanceName: null,
-      };
+      return { instanceName: null };
     }
 
     const { data: connection } = await supabase
@@ -213,13 +187,13 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
       .eq('id', connectionId)
       .maybeSingle();
 
-    return {
-      contactName: contact?.name ?? null,
-      instanceName: connection?.instance_id ?? null,
-    };
+    return { instanceName: connection?.instance_id ?? null };
   }, []);
 
   const fetchData = useCallback(async () => {
+    const sequencia = ++sequenciaRef.current;
+    const vigente = () => mountedRef.current && sequenciaRef.current === sequencia;
+
     if (!phone) {
       setInstanceName(null);
       return;
@@ -229,9 +203,9 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
     setError(null);
 
     try {
-      const { instanceName: resolvedInstance, contactName } = await getConnectionInfo(phone);
+      const { instanceName: resolvedInstance } = await getConnectionInfo(phone);
 
-      if (!mountedRef.current) return;
+      if (!vigente()) return;
       setInstanceName(resolvedInstance);
 
       if (!resolvedInstance) {
@@ -248,12 +222,17 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
         consultarStatus
           ? supabase.functions.invoke('evolution-api/find-status-messages', {
               method: 'POST',
-              body: { instanceName: resolvedInstance, page: 1, offset: 200 },
+              body: {
+                instanceName: resolvedInstance,
+                number: normalizeDigits(phone),
+                page: 1,
+                offset: 200,
+              },
             })
           : Promise.resolve({ data: [], error: null }),
       ]);
 
-      if (!mountedRef.current) return;
+      if (!vigente()) return;
 
       if (statusResult.status === 'fulfilled' && statusResult.value.error) {
         // Recurso opcional: falha vira lista vazia, sem erro na tela nem no console.
@@ -263,8 +242,7 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
       } else if (statusResult.status === 'fulfilled') {
         if (statusIndisponivelDefinitivo(statusResult.value)) statusIndisponivelPorInstancia.add(resolvedInstance);
         const allStatuses = extractStatusRecords(statusResult.value.data);
-        const phoneNeedles = buildPhoneNeedles(phone);
-        const normalizedContactName = contactName?.trim().toLowerCase() ?? null;
+        const fullNumber = normalizeFullNumber(phone);
 
         const contactStatuses = allStatuses
           .filter((status) => {
@@ -277,24 +255,8 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
             const isFromMe = status.fromMe ?? key.fromMe ?? false;
             if (isFromMe) return false;
 
-            const candidateFields = [
-              status.remoteJid,
-              status.remoteJidAlt,
-              status.participant,
-              key.remoteJid,
-              key.remoteJidAlt,
-              key.participant,
-              status.pushName,
-            ];
-
-            const phoneMatch = candidateFields.some((value) => matchesPhone(value, phoneNeedles));
-            const nameMatch = Boolean(
-              normalizedContactName &&
-                typeof status.pushName === 'string' &&
-                status.pushName.trim().toLowerCase() === normalizedContactName,
-            );
-
-            return phoneMatch || nameMatch;
+            // Sem casamento por `pushName`: homônimo não é o mesmo contato.
+            return statusMatchesNumber(status, fullNumber);
           })
           .sort((left, right) => toTimestampNumber(right.messageTimestamp) - toTimestampNumber(left.messageTimestamp));
 
@@ -306,11 +268,11 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
       setPresence({ isOnline: false, lastSeen: null, loading: false });
     } catch (err) {
       log.error('WhatsApp status fetch error:', err);
-      if (mountedRef.current) {
+      if (vigente()) {
         setError(err instanceof Error ? err.message : 'Erro ao buscar status');
       }
     } finally {
-      if (mountedRef.current) {
+      if (vigente()) {
         setLoading(false);
       }
     }

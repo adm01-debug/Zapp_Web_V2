@@ -29,6 +29,47 @@ function goActionNotSupported(actionName: string, corsHeaders: Record<string, st
   }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 }
 
+// ─── E023: recorte das consultas da Evolution ao contato visível ───
+/** Teto de `check-numbers` por chamada — acima disso a rota virava varredura. */
+export const CHECK_NUMBERS_MAX = 20;
+/** Cota por usuário para `check-numbers` (janela deslizante simples). */
+export const CHECK_NUMBERS_LIMIT = 30;
+export const CHECK_NUMBERS_WINDOW_MS = 60_000;
+
+function forbiddenResponse(message: string, req: Request): Response {
+  return new Response(JSON.stringify({ error: true, message }), {
+    status: 403,
+    headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json' },
+  });
+}
+
+/**
+ * Número completo (DDI+DDD+número) ou JID → só dígitos, com 10 a 15 dígitos
+ * (E.164). Sem teto mínimo qualquer sufixo de 8 dígitos passaria como "número".
+ */
+export function normalizeStatusNumber(value: unknown): string | null {
+  const digits = String(value ?? '').split('@')[0].replace(/\D/g, '');
+  return digits.length >= 10 && digits.length <= 15 ? digits : null;
+}
+
+/**
+ * O provedor devolve o status com o JID completo do autor. Comparação só por
+ * igualdade do número inteiro: casar sufixo fazia um contato de DDD diferente
+ * com o mesmo final aparecer na aba de outro.
+ */
+export function statusRecordMatchesNumber(record: unknown, number: string): boolean {
+  const registro = (record ?? {}) as Record<string, unknown>;
+  const key = (registro.key ?? {}) as Record<string, unknown>;
+  const candidatos = [
+    registro.remoteJid, registro.remoteJidAlt, registro.participant,
+    key.remoteJid, key.remoteJidAlt, key.participant,
+  ];
+  return candidatos.some((candidato) => {
+    const digitos = String(candidato ?? '').split('@')[0].replace(/\D/g, '');
+    return digitos !== '' && digitos === number;
+  });
+}
+
 /**
  * B2 (12/10/2026): a instância pode não existir mais no provedor (apagada lá
  * antes, ou linha local órfã de uma criação incompleta). O proxy traduz o 404 do
@@ -243,6 +284,23 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       }
       return { allowed: true };
     };
+    // E023: a aba Status só entrega o que o chamador pode ver. Mesmo modelo do
+    // envio (conexão da instância → contato por telefone → is_contact_visible_to_user),
+    // com falha de modo seguro: sem conexão ou sem contato local, nega.
+    const resolveStatusNumberAccess = async (
+      number: string,
+    ): Promise<{ allowed: true } | { allowed: false; reason: 'not_visible' | 'invalid' }> => {
+      if (await isCallerAdminOrSupervisor()) return { allowed: true };
+      const { data: conn } = await supabase
+        .from('whatsapp_connections').select('id').eq('instance_id', instance).maybeSingle();
+      if (!conn) return { allowed: false, reason: 'invalid' };
+      const { data: contact } = await supabase
+        .from('contacts').select('id').eq('phone', number).eq('whatsapp_connection_id', conn.id).maybeSingle();
+      if (!contact) return { allowed: false, reason: 'invalid' };
+      const { data: visible } = await callerClient.rpc('is_contact_visible_to_user', { _contact_id: contact.id, _user_id: callerUserId });
+      return visible ? { allowed: true } : { allowed: false, reason: 'not_visible' };
+    };
+
     // P1-GO-5 (decisão do dono, 2026-11-13): editar/apagar mensagem — admin/
     // supervisor sempre; atendente só a PRÓPRIA mensagem, provada no banco (service
     // role) pelo id do provedor: sender 'agent', agent_id = perfil do chamador e
@@ -1592,17 +1650,61 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
     // chamador, e a Edge passou a responder 404 "Unknown action" a cada abertura
     // do painel. Mesmo contrato de antes: array de registros (`[]` quando não há),
     // `{ error: true }` do provedor repassado com 200, e GO sem histórico.
+    //
+    // E023: a rota devolvia TODOS os status@broadcast da instância e o filtro por
+    // contato acontecia no navegador (casando sufixo de 8 dígitos e pushName) —
+    // qualquer usuário autenticado lia o status de contato fora da carteira dele.
+    // Agora `number` é obrigatório, o contato precisa ser visível para quem chama
+    // e o recorte é feito aqui, pelo número completo normalizado (DDI+DDD+número).
     if (action === 'find-status-messages') {
       if (isGoFlavor) return goHistoryNotSupported('find-status-messages', corsHeaders);
+      const statusNumber = normalizeStatusNumber(body.number);
+      if (!statusNumber) {
+        return validationErrorResponse([{
+          path: 'number',
+          message: 'number é obrigatório para esta ação — esperado número completo (DDI+DDD+número).',
+          code: 'custom',
+        }], req);
+      }
+      const statusAccess = await resolveStatusNumberAccess(statusNumber);
+      if (!statusAccess.allowed) {
+        if (statusAccess.reason === 'not_visible') return forbiddenResponse('Sem permissão para ler o status deste contato.', req);
+        return validationErrorResponse([{
+          path: 'number',
+          message: 'Número de WhatsApp inválido — use apenas dígitos.',
+          code: 'custom',
+        }], req);
+      }
       const response = await proxy(`/chat/findMessages/${instance}`, 'POST', { where: { key: { remoteJid: 'status@broadcast' } }, page: body.page ?? 1, offset: body.offset ?? 200 });
       const data = await response.json();
       if (data?.error === true) return new Response(JSON.stringify(data), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       const records = Array.isArray(data?.messages?.records) ? data.messages.records : [];
-      return new Response(JSON.stringify(records), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+      const doContato = (records as unknown[]).filter((registro) => statusRecordMatchesNumber(registro, statusNumber));
+      return new Response(JSON.stringify(doContato), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
 
     if (action === 'find-contacts') return await proxy(`/chat/findContacts/${instance}`, 'POST', { where: body.where || {} });
-    if (action === 'check-numbers') return await proxy(`/chat/whatsappNumbers/${instance}`, 'POST', { numbers: body.numbers });
+    // E023: `body.numbers` ia cru para o provedor — lista sem teto (uma chamada
+    // autenticada varria milhares de números) e sem limite por usuário. Agora
+    // exige 1..20 números, consome cota por `user.id` e só repassa depois disso.
+    if (action === 'check-numbers') {
+      const numbers = Array.isArray(body.numbers) ? body.numbers : [];
+      if (numbers.length === 0 || numbers.length > CHECK_NUMBERS_MAX) {
+        return validationErrorResponse([{
+          path: 'numbers',
+          message: `Envie de 1 a ${CHECK_NUMBERS_MAX} números por consulta.`,
+          code: 'custom',
+        }], req);
+      }
+      const cota = checkRateLimit(`evolution-check-numbers:${callerUserId}`, CHECK_NUMBERS_LIMIT, CHECK_NUMBERS_WINDOW_MS);
+      if (!cota.allowed) {
+        return new Response(JSON.stringify({ error: true, message: 'Muitas consultas de números. Aguarde um pouco.' }), {
+          status: 429,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': String(Math.ceil(CHECK_NUMBERS_WINDOW_MS / 1000)) },
+        });
+      }
+      return await proxy(`/chat/whatsappNumbers/${instance}`, 'POST', { numbers });
+    }
     if (action === 'get-media-base64') return await proxy(`/chat/getBase64FromMediaMessage/${instance}`, 'POST', { message: body.message, convertToMp4: body.convertToMp4 ?? false });
     if (action === 'delete-for-everyone') return await proxy(`/chat/deleteMessageForEveryone/${instance}`, 'DELETE', body);
     if (action === 'edit-message') {
