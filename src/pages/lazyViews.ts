@@ -36,7 +36,7 @@ export const DiagnosticsView = lazyWithRetry(() => import('@/components/diagnost
 export const TelefoniaView = lazyWithRetry(() => import('@/components/calls/TelefoniaView').then(m => ({ default: m.TelefoniaView })));
 export const GoogleCalendarIntegration = lazyWithRetry(() => import('@/components/integrations/GoogleCalendarIntegration').then(m => ({ default: m.GoogleCalendarIntegration })));
 export const ThemeCustomizer = lazyWithRetry(() => import('@/components/settings/ThemeCustomizer').then(m => ({ default: m.ThemeCustomizer })));
-export const ScheduleCalendarView = lazyWithRetry(() => import('@/components/schedule/ScheduleCalendarView').then(m => ({ default: m.ScheduleCalendarView })));
+export const ScheduleCalendarView = lazyWithRetry(() => import('@/components/schedule/ScheduledDeliveryIssues').then(m => ({ default: m.ScheduleView })));
 export const WarRoomDashboard = lazyWithRetry(() => import('@/components/dashboard/WarRoomDashboard').then(m => ({ default: m.WarRoomDashboard })));
 export const WhatsAppTemplatesManager = lazyWithRetry(() => import('@/components/catalog/WhatsAppTemplatesManager').then(m => ({ default: m.WhatsAppTemplatesManager })));
 export const OmnichannelManager = lazyWithRetry(() => import('@/components/omnichannel/OmnichannelManager').then(m => ({ default: m.OmnichannelManager })));

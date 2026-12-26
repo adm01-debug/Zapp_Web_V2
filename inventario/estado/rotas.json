@@ -4346,7 +4346,7 @@
       "id": "schedule",
       "url": "/?view=schedule",
       "componente": "ScheduleCalendarView",
-      "arquivo": "src/components/schedule/ScheduleCalendarView.tsx",
+      "arquivo": "src/components/schedule/ScheduledDeliveryIssues.tsx",
       "especial": false,
       "menu": {
         "rotulo": "Agendamentos",

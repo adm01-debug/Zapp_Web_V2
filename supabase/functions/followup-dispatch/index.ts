@@ -1,10 +1,14 @@
 /**
- * followup-dispatch — envia os passos vencidos das sequências de follow-up.
+ * followup-dispatch — entrega pelo servidor o que não tem navegador para entregar.
  *
- * Chamada pelo cron 'followup-sequences-15min' (run_followup_sequences_tick, pg_net) quando
- * há passo vencido. Sem navegador aberto ninguém chama message-delivery, então a entrega é
- * aqui, no mesmo contrato de saída:
- *   run_followup_sequences (enfileira 1: 'sending' + agent_id) -> claim_outbound_message
+ * Duas filas, escolhidas pelo corpo do POST:
+ *   - padrão (cron 'followup-sequences-15min', run_followup_sequences_tick): passos vencidos
+ *     das sequências de follow-up;
+ *   - {"fila":"envios"} (cron 'dispatch-scheduled-messages', run_outbound_dispatch_tick):
+ *     mensagens agendadas vencidas e mensagens de automação.
+ * Sem navegador aberto ninguém chama message-delivery, então a entrega é aqui, no mesmo
+ * contrato de saída:
+ *   enfileira ('sending' + agent_id) -> claim_outbound_message
  *   -> mark_outbound_post_started -> Evolution -> complete_outbound_message.
  *
  * Um passo por vez: o que não couber no orçamento de tempo nem chega a ser enfileirado e
@@ -16,6 +20,9 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import { errorResponse, internalErrorResponse, jsonResponse, requireEnv } from "../_shared/validation.ts";
 import { authorizeCronOrUser, forbiddenResponse, unauthorizedResponse } from "../_shared/cron-secret-auth.ts";
+import { resolvePrivateBucketUrl } from "../_shared/evolution-api-proxy.ts";
+import { isInstancePaused } from "../_shared/instance_pause.ts";
+import { providerPayload } from "../message-delivery/index.ts";
 import { bootEdge, type EdgeInjected } from "../_shared/edge-boot.ts";
 import { evoFetch, extractMessageId } from "../_shared/evolution-send.ts";
 import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
@@ -41,12 +48,13 @@ interface Tick {
   mensagens?: Queued[];
 }
 
-interface Claim {
-  claim_token: string;
-  content: string;
-  contact_phone: string;
-  whatsapp_instance_name: string;
+interface ScheduledOutcome {
+  outcome: "queued" | "failed" | "expired";
+  message_id: string | null;
+  agent_id: string | null;
 }
+
+type Claim = Parameters<typeof providerPayload>[0];
 
 function errorReason(err: unknown): string {
   if (err instanceof Error) return err.message;
@@ -107,7 +115,7 @@ export async function handleFollowupDispatch(
       const claim = (Array.isArray(rows) ? rows[0] : rows) as Claim | null | undefined;
       if (claimError || !claim?.claim_token) {
         // Fica em 'sending' sem tentativa: a varredura a marca 'failed' (nunca_despachada).
-        log.warn("Follow-up sem claim", { messageId: message_id, error: claimError ? errorReason(claimError) : null });
+        log.warn("Envio sem claim", { messageId: message_id, error: claimError ? errorReason(claimError) : null });
         return false;
       }
 
@@ -123,6 +131,17 @@ export async function handleFollowupDispatch(
       let posted = false;
       let externalId: string | null = null;
       try {
+        // Mesma assinatura de URL privada e mesmo corpo por tipo do envio manual.
+        const mediaUrl = claim.media_url
+          ? await resolvePrivateBucketUrl(supabase, claim.media_url, undefined, requireEnv("SUPABASE_URL"))
+          : null;
+        const outbound = providerPayload(claim, mediaUrl);
+        // C121: instância pausada não envia (mesma regra do envio manual).
+        if (await isInstancePaused(supabase, claim.whatsapp_instance_name)) {
+          await failClaim();
+          log.warn("Instancia pausada", { messageId: message_id });
+          return false;
+        }
         const instanceToken = await resolveInstanceToken(supabase, claim.whatsapp_instance_name) ?? undefined;
         const { error: markError } = await supabase.rpc("mark_outbound_post_started", {
           p_message_id: message_id,
@@ -143,8 +162,8 @@ export async function handleFollowupDispatch(
           response = await evoFetch(
             evolutionUrl,
             evolutionKey,
-            `/message/sendText/${claim.whatsapp_instance_name}`,
-            { number: claim.contact_phone, text: claim.content, delay: 0 },
+            outbound.path,
+            outbound.body,
             undefined,
             undefined,
             abort.signal,
@@ -156,7 +175,7 @@ export async function handleFollowupDispatch(
         }
 
         if (!response.ok) {
-          log.warn("Provedor recusou o follow-up", { messageId: message_id, status: response.status });
+          log.warn("Provedor recusou o envio", { messageId: message_id, status: response.status });
           if (response.status === 429) {
             const { error } = await supabase.rpc("auto_pause_instance", {
               p_instance: claim.whatsapp_instance_name,
@@ -194,20 +213,64 @@ export async function handleFollowupDispatch(
         }
         return true;
       } catch (err) {
-        log.warn("Envio do follow-up falhou", { messageId: message_id, error: errorReason(err) });
+        log.warn("Envio falhou", { messageId: message_id, error: errorReason(err) });
         if (posted) await reconcile(message_id, externalId);
         else await failClaim();
         return false;
       }
     };
 
+    // O corpo só escolhe a fila; ausente ou ilegível = follow-up.
+    const fila = ((await req.json().catch(() => null)) as { fila?: unknown } | null)?.fila;
+
     let sent = 0;
     let failed = 0;
     let deferred = 0;
     let cancelled = 0;
     const startedAt = now();
+    const temTempo = () => now() - startedAt < FOLLOWUP_WALL_BUDGET_MS;
 
-    for (let i = 0; i < FOLLOWUP_BATCH_LIMIT && now() - startedAt < FOLLOWUP_WALL_BUDGET_MS; i++) {
+    if (fila === "envios") {
+      let expired = 0;
+      let broken = false;
+
+      // Agendadas: enfileira uma por vez; o que não couber segue 'pending' para o próximo tick.
+      for (let i = 0; i < FOLLOWUP_BATCH_LIMIT && temTempo(); i++) {
+        const { data, error } = await supabase.rpc("dispatch_scheduled_messages", { p_limit: 1 });
+        if (error) {
+          log.error("dispatch_scheduled_messages", { error: errorReason(error) });
+          broken = true;
+          break;
+        }
+        const row = (data as ScheduledOutcome[] | null)?.[0];
+        if (!row) break;
+        if (row.outcome === "expired") expired++;
+        else if (row.outcome === "queued" && row.message_id && row.agent_id) {
+          if (await deliver({ message_id: row.message_id, agent_id: row.agent_id })) sent++;
+          else failed++;
+        } else failed++;
+      }
+
+      // Automações: já estão em `messages`; só as nunca reivindicadas aparecem.
+      const { data, error } = await supabase.rpc("list_pending_automation_sends", {
+        p_limit: FOLLOWUP_BATCH_LIMIT,
+      });
+      if (error) {
+        log.error("list_pending_automation_sends", { error: errorReason(error) });
+        broken = true;
+      }
+      for (const queued of (data ?? []) as Queued[]) {
+        if (!temTempo()) break;
+        if (await deliver(queued)) sent++;
+        else failed++;
+      }
+
+      if (broken) return errorResponse("Failed to run outbound queue", 500, req);
+      log.done(200, { sent, failed, expired });
+      return jsonResponse({ sent, failed, expired }, 200, req);
+    }
+
+    for (let i = 0; i < FOLLOWUP_BATCH_LIMIT && temTempo(); i++) {
       const { data, error } = await supabase.rpc("run_followup_sequences", { p_limit: 1 });
       if (error) {
         log.error("run_followup_sequences", { error: errorReason(error) });

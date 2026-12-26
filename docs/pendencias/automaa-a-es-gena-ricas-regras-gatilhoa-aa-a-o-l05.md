@@ -101,3 +101,13 @@ Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que 
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: IMPLEMENTADO (05/12/2026)
+
+## Correção de 26/12/2026 — o envio da automação não saía
+
+`send_message` gravava `pending` sem `agent_id` (ninguém entrega) e o gatilho de tag disparado
+pela tela era recusado em silêncio. Em
+`supabase/migrations/20261226130000_envio_agendadas_automacoes_pelo_servidor.sql` (vale após o
+apply; substitui a linha `send_message` da tabela acima): grava `sending` com o dono da conexão e a
+edge `followup-dispatch` entrega em até 1 minuto. Contato bloqueado, sem consentimento, suprimido ou
+arquivado não recebe; `tag_added` só dispara para a tag configurada; mensagem de cliente com mais de
+15 min não dispara. `new_message` e `business_hours` respondem a cada mensagem recebida.
