@@ -9,7 +9,7 @@
  *
  * Nada duplica os testes dos cartões: quando cada PK-xx integrar, ele escreve o
  * próprio teste no arquivo do código que tocar (PK-21/22/24/25 são de hooks e
- * envio; PK-23 é de componente) e o `it.todo` correspondente sai daqui.
+ * envio) e o `it.todo` correspondente sai daqui.
  *
  * Cabimento da pendência (conferido no código da cópia viva em 13/10/2026):
  *  - PK-21: o compositor trava até enqueue + despacho no Edge + dois refetches;
@@ -20,6 +20,11 @@
  *    `link_preview`.
  *  - PK-25: o áudio sobe arquivo e cria `client_message_id` novos a cada
  *    retentativa (sem `pendingUploadsRef`, ao contrário do FileUploader).
+ *
+ * FECHADO em 25/12/2026: PK-23 (filtro por autor e idade no aviso de falha) foi
+ * integrado pela E028 — a parte de componente não é de hook e por isso nunca teve
+ * prova aqui; a prova real mora em
+ * `src/components/inbox/chat/__tests__/SendErrorBanner.filtro-autor-idade.test.tsx`.
  */
 import { describe, it } from 'vitest';
 

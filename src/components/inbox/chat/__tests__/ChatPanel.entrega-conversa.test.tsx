@@ -7,7 +7,7 @@
  * são os componentes REAIS.
  */
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Conversation, Message } from '@/types/chat';
 
@@ -110,6 +110,11 @@ vi.mock('@/hooks/communication/useTextToSpeech', () => ({
   }),
   LOCAL_VOICE_ID: 'local',
 }));
+// E028: o painel lê o próprio perfil para o aviso de falha só contar as mensagens
+// do atendente logado. Sem AuthProvider no teste, o perfil vem daqui.
+vi.mock('@/hooks/auth/useAuth', () => ({
+  useAuth: () => ({ profile: { id: 'perfil-do-teste' }, user: { id: 'perfil-do-teste' } }),
+}));
 vi.mock('@/hooks/system/useUserSettings', () => ({
   useUserSettings: () => ({ settings: {}, updateSettings: vi.fn(), saveSettings: vi.fn() }),
 }));
@@ -206,6 +211,8 @@ function msg(over: Partial<Message> = {}): Message {
     id: `m-${Math.random().toString(36).slice(2)}`,
     content: '',
     sender: 'agent',
+    // E028: o banner só conta falha do próprio atendente.
+    agent_id: 'perfil-do-teste',
     timestamp: new Date('2026-10-11T10:00:00.000Z'),
     type: 'text',
     created_at: '2026-10-11T10:00:00.000Z',
@@ -213,6 +220,17 @@ function msg(over: Partial<Message> = {}): Message {
     ...over,
   } as Message;
 }
+
+beforeEach(() => {
+  // E028: o banner calcula a idade da falha com o relógio real. As mensagens
+  // deste arquivo são carimbadas em 11/10/2026, então o agora fica logo depois.
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-10-11T10:00:30.000Z').getTime());
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 function renderPanel(messages: Message[], onSendMessage: (content: string) => void = vi.fn()) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
