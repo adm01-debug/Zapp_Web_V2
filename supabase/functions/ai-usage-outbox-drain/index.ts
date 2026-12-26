@@ -29,6 +29,10 @@
  *
  * Lote limitado: o corpo aceita `{"limite": n}`, preso a [1, 500], padrão 50 —
  * a fila drena em pedaços, sem um run gigante reprocessando o backlog inteiro.
+ * `limite` passa por `AiUsageOutboxDrainSchema` (zod): tipo errado devolve o 422
+ * canônico `{error:{code,message,fields}}` em vez de virar 50 em silêncio. Corpo
+ * ausente ou ilegível continua caindo no padrão — o cron tem de drenar assim
+ * mesmo. O clamp [1, 500] é aplicado depois do parse, não pelo schema.
  *
  * Erro do reprocessamento sai como 500 SEM texto interno: o detalhe (que pode
  * trazer URL/erro de banco) vai só para o log do servidor.
@@ -39,6 +43,7 @@ import {
 } from "../_shared/ai-usage.ts";
 import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
 import { errorResponse, handleCors, internalErrorResponse, jsonResponse } from "../_shared/validation.ts";
+import { AiUsageOutboxDrainSchema, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 
 /** Tamanho do lote quando a requisição não pede outro. */
 export const LIMITE_PADRAO = 50;
@@ -91,17 +96,27 @@ export function normalizarLimite(bruto: unknown): number {
   return Math.max(1, Math.min(LIMITE_MAXIMO, Math.floor(numero)));
 }
 
-async function limiteDaRequisicao(req: Request): Promise<number> {
+/**
+ * Corpo → lote, ou o 422 canônico. Corpo ausente/ilegível NÃO falha (o cron tem
+ * de drenar mesmo assim); corpo JSON presente é validado pelo schema, então
+ * `limite` com tipo errado vira 422 em vez de virar 50 em silêncio.
+ */
+async function limiteDaRequisicao(
+  req: Request,
+): Promise<{ ok: true; limite: number } | { ok: false; resposta: Response }> {
+  let corpo: unknown;
   try {
-    const corpo = (await req.json()) as unknown;
-    if (corpo !== null && typeof corpo === "object") {
-      const bruto = (corpo as Record<string, unknown>).limite;
-      return normalizarLimite(bruto === undefined ? LIMITE_PADRAO : bruto);
-    }
+    corpo = await req.json();
   } catch {
-    // Sem corpo JSON (ou corpo inválido): usa o padrão — nunca falha por isso.
+    // Sem corpo JSON (ou corpo ilegível): usa o padrão — nunca falha por isso.
+    return { ok: true, limite: LIMITE_PADRAO };
   }
-  return LIMITE_PADRAO;
+  const validado = parseBody(AiUsageOutboxDrainSchema, corpo);
+  if (!validado.success) {
+    return { ok: false, resposta: validationErrorResponse(validado, req) };
+  }
+  const bruto = validado.data.limite;
+  return { ok: true, limite: bruto === undefined ? LIMITE_PADRAO : normalizarLimite(bruto) };
 }
 
 export async function handleAiUsageOutboxDrain(
@@ -126,7 +141,9 @@ export async function handleAiUsageOutboxDrain(
     return errorResponse("Method not allowed", 405, req);
   }
 
-  const limite = await limiteDaRequisicao(req);
+  const lote = await limiteDaRequisicao(req);
+  if (!lote.ok) return lote.resposta;
+  const limite = lote.limite;
   const reprocessar = deps.reprocessar ?? reprocessarLogEssencial;
 
   let resultado: ResultadoReprocessamentoLogEssencial;
