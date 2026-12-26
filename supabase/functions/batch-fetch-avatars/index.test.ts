@@ -203,12 +203,39 @@ Deno.test("batch-fetch-avatars: caminho feliz (cron) baixa a foto, sobe no Stora
     const corpo = await res.json();
     assertEquals([corpo.success, corpo.processed, corpo.updated, corpo.failed, corpo.skipped], [true, 1, 1, 0, 0]);
     assertEquals(chamadas, [`${EVOLUTION}/user/avatar`, FOTO]);
-    assertEquals(fake.uploads, [{ path: "avatars/5511999990000.jpg", bytes: FOTO_BYTES.length }]);
+    // X367: caminho imprevisível por identidade do contato, não pelo telefone.
+    assertEquals(fake.uploads.length, 1);
+    assertEquals(/^contacts\/c1\/[0-9a-f-]{36}\.jpg$/.test(fake.uploads[0].path), true);
+    assertEquals(fake.uploads[0].bytes, FOTO_BYTES.length);
     const gravado = fake.updates.find((u) => typeof u.avatar_url === "string");
     assertEquals(
-      String(gravado?.avatar_url).startsWith("https://stub.supabase.co/storage/v1/object/public/avatars/avatars/5511999990000.jpg?v="),
+      String(gravado?.avatar_url).startsWith(
+        `https://stub.supabase.co/storage/v1/object/public/avatars/contacts/c1/`,
+      ),
       true,
     );
+  });
+});
+
+Deno.test("batch-fetch-avatars: rodar 2x não republica o contato já migrado (idempotente)", async () => {
+  const jaMigrado = {
+    ...CONTATO,
+    avatar_url:
+      "https://stub.supabase.co/storage/v1/object/public/avatars/contacts/c1/11111111-1111-1111-1111-111111111111.jpg?v=1",
+  };
+  const { client, fake } = fakeSupabase({ contatos: [jaMigrado] });
+  await comEvolution(async (chamadas) => {
+    const res = await handleBatchFetchAvatars(pedido({ "x-cron-secret": SEGREDO_CRON }), {
+      supabase: client,
+      serviceKey: SERVICE_KEY,
+    });
+    assertEquals(res.status, 200);
+    const corpo = await res.json();
+    assertEquals([corpo.success, corpo.processed, corpo.updated, corpo.failed, corpo.skipped], [true, 1, 0, 0, 1]);
+    // Sem download e sem upload: nada é republicado e nenhum objeto antigo é tocado.
+    assertEquals(fake.uploads, []);
+    assertEquals(chamadas.length, 0);
+    assertEquals(fake.updates.filter((u) => typeof u.avatar_url === "string"), []);
   });
 });
 
