@@ -98,13 +98,16 @@ export function useWebAuthn() {
     } finally { setLoading(false); }
   }, [user, isSupported, fetchPasskeys]);
 
-  const authenticateWithPasskey = useCallback(async (email?: string) => {
+  // E002: o login por passkey NÃO manda e-mail. A Edge responde o mesmo para
+  // qualquer conta (sem oráculo de existência) e o navegador descobre a
+  // credencial residente do próprio autenticador; o dono é resolvido na assinatura.
+  const authenticateWithPasskey = useCallback(async () => {
     if (!isSupported()) { toast.error('WebAuthn não é suportado neste navegador'); return { success: false }; }
 
     setLoading(true);
     try {
       const { data: optionsData, error: optionsError } = await supabase.functions.invoke('webauthn', {
-        body: { action: 'authentication-options', userEmail: email },
+        body: { action: 'authentication-options' },
       });
       if (optionsError || !optionsData?.options) throw new Error(optionsError?.message || 'Falha ao obter opções de autenticação');
 

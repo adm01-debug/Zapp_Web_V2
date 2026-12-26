@@ -81,7 +81,7 @@ describe('useWebAuthn', () => {
 
     let res!: { success: boolean };
     await act(async () => {
-      res = await result.current.authenticateWithPasskey('test@test.com');
+      res = await result.current.authenticateWithPasskey();
     });
 
     expect(res.success).toBe(false);

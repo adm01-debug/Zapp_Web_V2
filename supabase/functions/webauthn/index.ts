@@ -1,5 +1,5 @@
-import { createClient } from "npm:@supabase/supabase-js@2.87.1";
-import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, getCorsHeaders, enforceRateLimit, getClientIP } from "../_shared/validation.ts";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
+import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, getCorsHeaders, enforceRateLimit, getClientIP, resolveAllowedOrigin } from "../_shared/validation.ts";
 import { WebAuthnActionSchema, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 import {
   verifyAuthenticationAssertion,
@@ -36,9 +36,46 @@ function generateChallenge(): string {
   return base64URLEncode(array.buffer);
 }
 
-function getRpId(origin: string): string {
-  try { return new URL(origin).hostname; } catch { return 'localhost'; }
+/**
+ * E002: `rpId` sai da origem J? VALIDADA contra a lista do servidor, nunca do
+ * cabe?alho cru. O registro e a asser??o s?o verificados contra esse mesmo par
+ * (origem + hostname), ent?o uma Origem forjada que passe pelo CORS n?o consegue
+ * fazer o RP ser outro: o desafio, a assinatura e o `rpIdHash` divergem.
+ */
+function getRpId(validatedOrigin: string): string {
+  return new URL(validatedOrigin).hostname;
 }
+
+/**
+ * E002: extrai `challenge` e `origin` do `clientDataJSON` que o autenticador
+ * ASSINOU. O desafio de login n?o pode vir do cliente em campo pr?prio (sen?o o
+ * atacante escolhe o desafio que quer ver verificado); ele ? lido da assinatura e
+ * s? ent?o procurado no banco, pela chave `authentication:<challenge>`.
+ */
+function readClientData(
+  credential: unknown,
+): { challenge: string | null; origin: string | null } {
+  const response = (credential as { response?: { clientDataJSON?: unknown } } | null)?.response;
+  const encoded = response?.clientDataJSON;
+  if (typeof encoded !== 'string' || !encoded) return { challenge: null, origin: null };
+  try {
+    const parsed = JSON.parse(new TextDecoder().decode(base64URLDecode(encoded))) as {
+      type?: unknown;
+      challenge?: unknown;
+      origin?: unknown;
+    };
+    if (parsed.type !== 'webauthn.get') return { challenge: null, origin: null };
+    return {
+      challenge: typeof parsed.challenge === 'string' && parsed.challenge ? parsed.challenge : null,
+      origin: typeof parsed.origin === 'string' && parsed.origin ? parsed.origin : null,
+    };
+  } catch {
+    return { challenge: null, origin: null };
+  }
+}
+
+/** Teto de origem errada por conta, na janela do rate limit do login. */
+const ACCOUNT_ORIGIN_REFUSAL_MAX = 5;
 
 // ── Seams de injeção (paridade com auth-login) ─────────────────────────────
 // `verify-authentication` é o caminho de ENTRADA (login) da passkey: o handler
@@ -53,13 +90,15 @@ export interface WebAuthnAccount {
   banned_until?: string | null;
 }
 
+type AdminAuth = SupabaseClient["auth"]["admin"];
+
+/** Mínimo que o handler usa do client service_role (o real satisfaz estruturalmente). */
 export interface WebAuthnAdminClient {
   rpc: NetworkPolicyRpcClient["rpc"];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   from: (table: string) => any;
   auth: {
     admin: {
-      listUsers: () => PromiseLike<{ data: { users: Array<{ id: string; email?: string | null }> } | null }>;
       getUserById: (id: string) => PromiseLike<{ data: { user: WebAuthnAccount | null } | null; error: unknown }>;
       generateLink: (params: { type: string; email: string }) => PromiseLike<{
         data: { properties?: { hashed_token?: string } } | null;
@@ -75,6 +114,8 @@ export interface WebAuthnDeps {
   admin?: WebAuthnAdminClient;
   enforceRateLimit?: (key: string, maxRequests: number, windowMs: number) => PromiseLike<{ allowed: boolean }>;
   verifyAuthenticationAssertion?: VerifyAssertionFn;
+  /** E002: resolve a origem aceita do pedido (injet?vel nos testes). */
+  resolveOrigin?: (req: Request) => string | null;
   now?: () => number;
 }
 
@@ -139,13 +180,13 @@ function isBanned(account: WebAuthnAccount, nowMs: number): boolean {
  */
 async function consumeChallengeOnce(
   admin: WebAuthnAdminClient,
-  challenge: { id: string; userId: string; type: 'registration' | 'authentication'; value: string },
+  challenge: { id: string; userId?: string; type: 'registration' | 'authentication'; value: string },
   nowMs: number,
 ): Promise<{ consumed: boolean; error: unknown }> {
   const { data, error } = await admin.from('webauthn_challenges')
     .delete()
     .eq('id', challenge.id)
-    .eq('user_id', challenge.userId)
+    .eq('user_id', challenge.userId ?? null)
     .eq('type', challenge.type)
     .eq('challenge', challenge.value)
     .gt('expires_at', new Date(nowMs).toISOString())
@@ -210,11 +251,22 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
     }
 
     const rawBody = await req.json();
+
+    // E002: a origem vem da LISTA do servidor, n?o do cabe?alho cru. Sem Origem
+    // aceita n?o h? `rpId` confi?vel (era o fallback `https://localhost`, que
+    // aceitava asser??o de outra origem) ? recusa antes de qualquer consulta.
+    const validatedOrigin = deps.resolveOrigin ? deps.resolveOrigin(req) : resolveAllowedOrigin(req);
+    if (!validatedOrigin) {
+      log.warn('WebAuthn origin refused', { origin: req.headers.get('origin') ?? null });
+      log.done(403, { reason: 'origin_not_allowed' });
+      return errorResponse('Origin not allowed', 403, req);
+    }
+
     const parsed = parseBody(WebAuthnActionSchema, rawBody);
     if (!parsed.success) return validationErrorResponse(parsed, req);
 
     const { action, userId, userEmail, userName, credential, friendlyName } = parsed.data;
-    const origin = req.headers.get('origin') || 'https://localhost';
+    const origin = validatedOrigin;
     const rpId = getRpId(origin);
     const rpName = 'ZAPP Web';
     const nowMs = deps.now ? deps.now() : Date.now();
@@ -332,23 +384,15 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
         const rl = await rateLimit(`webauthn:auth-options:${getClientIP(req)}`, 10, 60_000);
         if (!rl.allowed) return errorResponse('Rate limit exceeded', 429, req);
 
+        // E002: NÃO existe “opções para este e-mail”. Antes daqui, listar usuários
+        // por e-mail e devolver `allowCredentials` dizia ao mundo se a conta existe,
+        // qual é e quais passkeys ela tem (e só a 1ª página de usuários era vista).
+        // Agora a resposta é a MESMA para qualquer pedido: sem `allowCredentials`,
+        // o navegador descobre a credencial residente do próprio autenticador. O
+        // e-mail que o cliente mandar é ignorado; o desafio é público (user_id
+        // nulo) e o dono só é resolvido depois da assinatura conferida.
         const challenge = generateChallenge();
-        let allowCredentials: { id: string; type: 'public-key'; transports: string[] }[] = [];
-        let authUserId: string | null = null;
-
-        if (userEmail) {
-          const { data: userData } = await admin.auth.admin.listUsers();
-          const user = userData?.users?.find(u => u.email === userEmail);
-          if (user) {
-            authUserId = user.id;
-            const { data: credentials } = await admin.from('passkey_credentials').select('credential_id, transports').eq('user_id', user.id);
-            allowCredentials = (credentials || []).map((cred: { credential_id: string; transports: string[] | null }) => ({
-              id: cred.credential_id, type: 'public-key', transports: cred.transports || ['internal', 'hybrid'],
-            }));
-          }
-        }
-
-        await admin.from('webauthn_challenges').insert({ user_id: authUserId, challenge, type: 'authentication' });
+        await admin.from('webauthn_challenges').insert({ user_id: null, challenge, type: 'authentication' });
 
         log.done(200, { action });
         return jsonResponse({
@@ -397,12 +441,36 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
           return credentialRefusalResponse(req, lockPayload(null));
         }
 
-        const { data: challengeData } = await admin.from('webauthn_challenges')
-          .select('id, challenge, expires_at').eq('user_id', storedCred.user_id).eq('type', 'authentication')
-          .order('created_at', { ascending: false }).limit(1).single();
+        // E002: o desafio NÃO é "o mais recente desta conta" — ele é o que o
+        // autenticador ASSINOU. O `challenge` sai do `clientDataJSON` (assinado) e o
+        // registro público é achado pela chave `authentication:<challenge>`:
+        // desafio inventado, reutilizado ou expirado não existe e não passa adiante.
+        const signedChallenge = readClientData(cred).challenge;
+        const challengeKey = signedChallenge ? `authentication:${signedChallenge}` : null;
+
+        // Tentativa que NÃO gastou o desafio (origem errada, RP divergente) ? o
+        // mesmo ataque repetido: além do limite por IP, há teto por CONTA (a
+        // credencial já foi identificada), para a conta não ser trabalhada de vários
+        // IPs. O desafio só é consumido quando a assinatura é conferida.
+        const accountRl = await rateLimit(
+          `webauthn:account:${storedCred.user_id}`,
+          ACCOUNT_ORIGIN_REFUSAL_MAX,
+          policy.rateLimitWindowSeconds * 1000,
+        );
+        if (!accountRl.allowed) {
+          log.done(429, { reason: 'account_rate_limited' });
+          return errorResponse('Rate limit exceeded', 429, req);
+        }
+
+        const { data: challengeData, error: challengeError } = challengeKey
+          ? await admin.from('webauthn_challenges')
+            .select('id, user_id, challenge, expires_at').eq('challenge', challengeKey).eq('type', 'authentication')
+            .limit(1).maybeSingle()
+          : { data: null, error: null };
 
         const cr = credResponse as Record<string, string>;
-        const challengeUsable = !!challengeData
+        const challengeUsable = !challengeError
+          && !!challengeData
           && (!challengeData.expires_at || new Date(challengeData.expires_at).getTime() >= nowMs);
 
         const assertion = challengeUsable
@@ -450,9 +518,10 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
 
         // A valid signature alone does not claim the challenge. This exact-row
         // conditional DELETE is the single-use boundary shared by all isolates.
+        // O desafio de login é PÚBLICO (user_id nulo), então a compra é pelo registro
+        // (id + tipo + valor); só aqui o dono real é conferido contra a credencial.
         const challengeClaim = await consumeChallengeOnce(admin, {
           id: challengeData!.id,
-          userId: storedCred.user_id,
           type: 'authentication',
           value: challengeData!.challenge,
         }, nowMs);
@@ -462,6 +531,14 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
         }
         if (!challengeClaim.consumed) {
           log.warn('WebAuthn authentication rejected', { reason: 'challenge already consumed or expired' });
+          return credentialRefusalResponse(req, lockPayload(null));
+        }
+
+        // E002: o desafio \u00e9 p\u00fablico e vale para QUALQUER credencial que consiga
+        // assin\u00e1-lo. Antes de emitir sess\u00e3o, o v\u00ednculo que importa \u00e9 conferido:
+        // a credencial assinante pertence \u00e0 conta que o desafio autorizou.
+        if (challengeData!.user_id && challengeData!.user_id !== storedCred.user_id) {
+          log.warn('WebAuthn authentication rejected', { reason: 'challenge_owner_mismatch' });
           return credentialRefusalResponse(req, lockPayload(null));
         }
 
