@@ -75,6 +75,7 @@ export default function ChatPopup() {
   const { contactId } = useParams<{ contactId: string }>();
   const [contact, setContact] = useState<ContactRow | null>(null);
   const [loading, setLoading] = useState(true);
+  const [contactFailed, setContactFailed] = useState(false);
   const [isMaximized, setIsMaximized] = useState(false);
   // N-043: o minimizar da janela avulsa só encolhia a janela (440x48) e não
   // oferecia volta. Com `isMinimized`, o mesmo botão anuncia e executa a ação
@@ -110,11 +111,13 @@ export default function ChatPopup() {
   useEffect(() => {
     if (!contactId) return;
     void (async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('contacts')
         .select('*')
         .eq('id', contactId)
         .single();
+      // PGRST116: nenhuma linha — aí sim o contato não existe.
+      setContactFailed(Boolean(error && error.code !== 'PGRST116'));
       if (data) {
         setContact(data);
         // Mesmo nome de produto do resto da aplicação (não repita o literal):
@@ -247,7 +250,7 @@ export default function ChatPopup() {
           <MessageSquare className="w-6 h-6 text-muted-foreground" />
         </div>
         <p className="text-sm text-muted-foreground font-medium">
-          Contato não encontrado
+          {contactFailed ? 'Não foi possível carregar o contato. Verifique a conexão e abra a janela de novo.' : 'Contato não encontrado'}
         </p>
         <Button variant="outline" size="sm" onClick={handleClose}>
           Fechar janela
