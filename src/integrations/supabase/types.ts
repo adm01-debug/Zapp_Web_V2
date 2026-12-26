@@ -18384,6 +18384,10 @@ export type Database = {
         Args: { p_connection_id: string }
         Returns: string
       }
+      set_department_active: {
+        Args: { p_active: boolean; p_department_id: string }
+        Returns: Json
+      }
       set_department_whatsapp_config: {
         Args: {
           p_api_key?: string
