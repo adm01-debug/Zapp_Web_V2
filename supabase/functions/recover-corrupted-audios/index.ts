@@ -7,6 +7,7 @@ import {
   Logger,
 } from "../_shared/validation.ts";
 import { evoFetch, extractBase64Media } from "../_shared/evolution-send.ts";
+import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 
 function isValidAudioBytes(bytes: Uint8Array): boolean {
   if (bytes.length < 4) return false;
@@ -27,11 +28,12 @@ async function getMediaBase64(
   evolutionKey: string,
   instanceName: string,
   messageId: string,
+  instanceToken?: string | null,
 ): Promise<string | null> {
   try {
     const resp = await evoFetch(evolutionUrl.replace(/\/+$/, ""), evolutionKey,
       `/chat/getBase64FromMediaMessage/${instanceName}`,
-      { message: { key: { id: messageId } }, convertToMp4: false });
+      { message: { key: { id: messageId } }, convertToMp4: false }, undefined, undefined, undefined, instanceToken ?? undefined);
     if (!resp.ok) return null;
     const data = await resp.json();
     const media = extractBase64Media(data);
@@ -189,11 +191,15 @@ export async function handleRecoverCorruptedAudios(
           } catch { /* proceed to re-download */ }
         }
 
+        // E20: `getBase64FromMediaMessage` é rota de instância — o token da
+        // conexão precisa acompanhar a chamada.
+        const audiosInstance = await resolveInstance(msg.whatsapp_connection_id, msg.external_id ?? msg.id);
         const base64 = await getMediaBase64(
           evolutionUrl,
           evolutionKey,
-          await resolveInstance(msg.whatsapp_connection_id, msg.external_id ?? msg.id),
+          audiosInstance,
           msg.external_id!,
+          await resolveInstanceToken(supabase as unknown as Parameters<typeof resolveInstanceToken>[0], audiosInstance),
         );
         if (!base64) { results.failed++; results.errors.push(`${msg.external_id}: no base64 from API`); continue; }
 

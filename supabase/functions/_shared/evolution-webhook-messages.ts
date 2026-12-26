@@ -6,6 +6,7 @@ import {
   EFFECT_MESSAGE_SEND,
   enqueueEffectReconcile,
 } from "./effect-reconcile.ts";
+import { triggerChatbotEngineIfNeeded } from "./chatbot-engine-runtime.ts";
 
 import {
   isRecord, maskJidForLog, normalizePhone, resolveEventJid,
@@ -743,7 +744,7 @@ async function enqueueBotReconcile(
  * mensagem de ausência (mesmo contrato oficial, mesmo token de instância). NUNCA
  * lança: a resposta automática não pode derrubar o webhook.
  */
-async function enviarRespostaDoBot(
+export async function enviarRespostaDoBot(
   supabase: EvolutionDbClient,
   params: { contactId: string; connectionId: string; clientMessageId: string; texto: string },
 ): Promise<void> {
@@ -985,7 +986,7 @@ export async function triggerChatbotL1IfNeeded(
  *
  * Falha aqui não derruba o webhook: a mensagem recebida já está gravada.
  */
-async function transferirParaHumanoSeObrigatorio(
+export async function transferirParaHumanoSeObrigatorio(
   supabase: EvolutionDbClient,
   params: { contactId: string; connectionId: string; note: string | null },
 ): Promise<void> {
@@ -1488,13 +1489,23 @@ export async function handleIncomingMessage(
     // (o contato acabou de pedir para sair). NUNCA lança: falha aqui não pode
     // derrubar o processamento da mensagem recebida.
     if (!optOutKeyword && messageType === 'text' && typeof content === 'string' && content.trim()) {
-      await triggerChatbotL1IfNeeded(supabase, {
+      const paramsDoBot = {
         connectionId: connection.id,
         contactId: tx.contact_id,
         inboundMessageId: tx.message_id,
         content,
         assignedTo: tx.assigned_to ?? null,
-      }, supabaseUrl);
+      };
+      // L-04: motor dos FLUXOS visuais do Chatbot (chatbot_flows.nodes/edges).
+      // Roda antes do L1 e, quando responde, é dono da conversa: dois bots não
+      // falam com o mesmo cliente. Falha aqui devolve `false` e o L1 segue normalmente.
+      const fluxoRespondeu = await triggerChatbotEngineIfNeeded(supabase, paramsDoBot, {
+        sendText: (envio) => enviarRespostaDoBot(supabase, envio),
+        transfer: (pedido) => transferirParaHumanoSeObrigatorio(supabase, pedido),
+      });
+      if (!fluxoRespondeu) {
+        await triggerChatbotL1IfNeeded(supabase, paramsDoBot, supabaseUrl);
+      }
     }
   }
   return INBOUND_OK;
@@ -1576,10 +1587,16 @@ export async function handleStickerMedia(
       const evolutionUrl = Deno.env.get('EVOLUTION_API_URL');
       const evolutionKey = Deno.env.get('EVOLUTION_API_KEY');
       if (evolutionUrl && evolutionKey) {
+        // E20: o token da instância acompanha a rota — sem ele a mídia pode ser
+        // buscada na conexão errada e cair na conversa de outro cliente.
+        const stickerToken = await resolveInstanceToken(supabase, instance);
         const resp = await evoFetch(evolutionUrl.replace(/\/+$/, ''), evolutionKey,
           `/chat/getBase64FromMediaMessage/${instance}`,
           { message: { key: data.key, message: data.message }, convertToMp4: false },
-          (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }));
+          (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
+          undefined,
+          undefined,
+          stickerToken ?? undefined);
         if (resp.ok) {
           const result = await resp.json();
           const media = extractBase64Media(result);
