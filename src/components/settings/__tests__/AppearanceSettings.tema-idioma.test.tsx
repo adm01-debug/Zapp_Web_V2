@@ -21,6 +21,9 @@ vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ profile: null, refres
 vi.mock('@/components/settings/AvatarUpload', () => ({
   AvatarUpload: () => <div data-testid="avatar-upload" />,
 }));
+vi.mock('@/components/settings/ProfileDataSettings', () => ({
+  ProfileDataSettings: () => <div data-testid="profile-data-settings" />,
+}));
 vi.mock('@/components/ui/motion', () => ({
   motion: {
     div: ({ children, ...props }: { children?: ReactNode }) => <div {...props}>{children}</div>,
