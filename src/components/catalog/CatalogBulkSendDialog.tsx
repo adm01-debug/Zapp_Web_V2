@@ -27,6 +27,7 @@ import { useAuth } from '@/hooks/auth/useAuth';
 import { formatPrice, ProductThumb, CATALOG_FOCUS_VISIBLE, isSnapshotProduct, UNKNOWN_PRICE_LABEL } from './catalogShared';
 import { toast } from 'sonner';
 import { sendOutboundMessage } from '@/services/outbound-message.service';
+import { attachProductCardToMessage } from '@/services/catalog-product-card.service';
 import { logCatalogSendEvent } from '@/hooks/integrations/useCatalogContactSearch';
 import { useCatalogSendReadiness } from '@/hooks/integrations/useCatalogSendReadiness';
 import { cn } from '@/lib/utils';
@@ -93,6 +94,19 @@ async function sendSingleProduct(
     status,
     messageIds,
   });
+
+  // FID-45 — o lote também deixa o cartão do produto no balão da 1ª mensagem enviada.
+  if (messageIds.length > 0) {
+    void attachProductCardToMessage(messageIds[0], {
+      productId: product.id,
+      name: product.name,
+      sku: product.sku ?? null,
+      variantLabel: null,
+      salePrice: product.sale_price ?? null,
+      imageUrl: imgUrl ?? null,
+      catalog: 'promogifts',
+    });
+  }
 
   return status === 'sent' ? 'ok' : status === 'partial' ? 'partial' : 'fail';
 }

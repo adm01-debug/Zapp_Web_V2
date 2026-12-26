@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/lib/lazyToast';
 import { getLogger } from '@/lib/logger';
 import { sendOutboundMessage } from '@/services/outbound-message.service';
+import { attachProductCardToMessage } from '@/services/catalog-product-card.service';
 import { openContactChat } from '@/lib/openContactChat';
 import { fetchCatalogContactResults, logCatalogSendEvent, CONTACT_SEARCH_MIN_CHARS, type CatalogSendTemplate } from '@/hooks/integrations/useCatalogContactSearch';
 import { CATALOG_SEND_EVENTS_KEY } from '@/hooks/integrations/useCatalogRecentSends';
@@ -145,6 +146,10 @@ export interface SendEventProductInfo {
   sku?: string | null;
   variantLabel?: string | null;
   template?: CatalogSendTemplate | null;
+  /** FID-45 — preço de venda no catálogo (para o cartão do balão). */
+  salePrice?: number | null;
+  /** FID-45 — imagem principal pública do produto (para o cartão do balão). */
+  imageUrl?: string | null;
 }
 
 export function useSendToContact(onSuccess: () => void, onRetry?: () => void) {
@@ -212,6 +217,21 @@ export function useSendToContact(onSuccess: () => void, onRetry?: () => void) {
 
       const totalAttempted = total;
       const status = failed === 0 ? 'sent' : failed === totalAttempted ? 'failed' : 'partial';
+
+      // FID-45 — cartão do produto no balão: vai na 1ª mensagem que saiu de
+      // verdade (a foto com caption ou o texto sem foto). Sempre tem o nome;
+      // sem id do produto não há o que abrir no catálogo, então não persiste.
+      if (product && messageIds.length > 0) {
+        void attachProductCardToMessage(messageIds[0], {
+          productId: product.id,
+          name: product.name,
+          sku: product.sku ?? null,
+          variantLabel: product.variantLabel ?? null,
+          salePrice: product.salePrice ?? null,
+          imageUrl: product.imageUrl ?? null,
+          catalog: 'promogifts',
+        });
+      }
 
       if (product) {
         // Falha silenciosa (dentro do próprio helper) — nunca bloqueia o

@@ -450,6 +450,8 @@ export const SendProductDialog: React.FC<SendProductDialogProps> = ({
         sku: fullProduct.sku,
         variantLabel: sendMode === 'variant' && activeGroup ? activeGroup.colorName : undefined,
         template,
+        salePrice: fullProduct.sale_price ?? null,
+        imageUrl: fullProduct.primary_image_url ?? null,
       },
       profile?.id,
     );
