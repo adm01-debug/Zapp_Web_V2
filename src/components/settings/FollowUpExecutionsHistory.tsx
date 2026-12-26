@@ -84,7 +84,8 @@ export function FollowUpExecutionsHistory() {
   }
 
   return (
-    <Card className="bg-card/50 border-border/50">
+    // Sem a margem, o botão flutuante do celular cobre o Cancelar da última linha (`!` vence o space-y do pai).
+    <Card className="bg-card/50 border-border/50 max-md:!mb-20">
       <CardHeader className="pb-3">
         <CardTitle className="text-base flex items-center gap-2">
           <History className="w-5 h-5 text-primary" />
@@ -92,7 +93,8 @@ export function FollowUpExecutionsHistory() {
         </CardTitle>
       </CardHeader>
       <CardContent className="p-0">
-        <ScrollArea className="max-h-[400px] [&>[data-radix-scroll-area-viewport]]:max-h-[400px]">
+        {/* O `display: table` interno do Radix alarga a lista e tira o botão Cancelar da tela no celular. */}
+        <ScrollArea className="max-h-[400px] [&>[data-radix-scroll-area-viewport]]:max-h-[400px] [&>[data-radix-scroll-area-viewport]>div]:!block">
           <div className="divide-y divide-border/50">
             {executions.map((exec) => {
               const cfg = STATUS_MAP[exec.status] || STATUS_MAP.active;
@@ -110,11 +112,11 @@ export function FollowUpExecutionsHistory() {
                       <span className="font-medium text-sm text-foreground truncate">
                         {sequenceName}
                       </span>
-                      <Badge variant="outline" className={`text-3xs ${cfg.color}`}>
+                      <Badge variant="outline" className={`shrink-0 text-3xs ${cfg.color}`}>
                         {cfg.label}
                       </Badge>
                     </div>
-                    <div className="flex items-center gap-3 text-xs text-muted-foreground mt-0.5">
+                    <div className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground mt-0.5">
                       <span>{contactName}</span>
                       <span>•</span>
                       <span>Etapa {exec.current_step}</span>
