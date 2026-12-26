@@ -69,6 +69,9 @@ describe('C16 — barra de ações do cabeçalho', () => {
     );
 
     expect(screen.getByTestId('chat-header-toolbar')).toBeTruthy();
+    // A barra cabe ou nao pela largura do cabecalho; pela janela (lg:) ela zerava o nome.
+    expect(screen.getByTestId('chat-header-toolbar').className).toContain('[@container(min-width:800px)]:flex');
+    expect(screen.getByTestId('chat-header-toolbar').className).not.toContain('lg:flex');
     expect(screen.getByRole('button', { name: /Buscar na conversa/ })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Monitoramento de Objeções' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Ajuda dos Universitários' })).toBeTruthy();
