@@ -1131,6 +1131,8 @@ export type Database = {
       }
       audio_memes: {
         Row: {
+          archived_at: string | null
+          archived_by: string | null
           audio_url: string
           category: string
           created_at: string
@@ -1142,6 +1144,8 @@ export type Database = {
           use_count: number
         }
         Insert: {
+          archived_at?: string | null
+          archived_by?: string | null
           audio_url: string
           category?: string
           created_at?: string
@@ -1153,6 +1157,8 @@ export type Database = {
           use_count?: number
         }
         Update: {
+          archived_at?: string | null
+          archived_by?: string | null
           audio_url?: string
           category?: string
           created_at?: string
@@ -4650,6 +4656,8 @@ export type Database = {
       }
       custom_emojis: {
         Row: {
+          archived_at: string | null
+          archived_by: string | null
           category: string | null
           created_at: string | null
           id: string
@@ -4661,6 +4669,8 @@ export type Database = {
           use_count: number | null
         }
         Insert: {
+          archived_at?: string | null
+          archived_by?: string | null
           category?: string | null
           created_at?: string | null
           id?: string
@@ -4672,6 +4682,8 @@ export type Database = {
           use_count?: number | null
         }
         Update: {
+          archived_at?: string | null
+          archived_by?: string | null
           category?: string | null
           created_at?: string | null
           id?: string
@@ -10208,6 +10220,8 @@ export type Database = {
       }
       stickers: {
         Row: {
+          archived_at: string | null
+          archived_by: string | null
           category: string | null
           created_at: string | null
           id: string
@@ -10220,6 +10234,8 @@ export type Database = {
           use_count: number | null
         }
         Insert: {
+          archived_at?: string | null
+          archived_by?: string | null
           category?: string | null
           created_at?: string | null
           id?: string
@@ -10232,6 +10248,8 @@ export type Database = {
           use_count?: number | null
         }
         Update: {
+          archived_at?: string | null
+          archived_by?: string | null
           category?: string | null
           created_at?: string | null
           id?: string
@@ -15421,6 +15439,10 @@ export type Database = {
         Returns: undefined
       }
       admin_cron_jobs_permitidos: { Args: never; Returns: string[] }
+      archive_media_item: {
+        Args: { p_id: string; p_table: string }
+        Returns: undefined
+      }
       admin_inbox_silence: {
         Args: never
         Returns: {
