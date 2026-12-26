@@ -267,7 +267,7 @@ export function SupervisorCopilot() {
 
         {/* Custom question */}
         <div className="flex gap-2">
-          <Input
+          <Input aria-label="Pergunte sobre a operação"
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="Pergunte sobre a operação..."

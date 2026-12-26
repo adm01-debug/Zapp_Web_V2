@@ -137,7 +137,7 @@ export function FollowUpSequences() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label>Nome da Sequência</Label>
-              <Input value={newName} onChange={e => setNewName(e.target.value)} placeholder="Ex: Pós-Atendimento Padrão" />
+              <Input aria-label="Nome da Sequência" value={newName} onChange={e => setNewName(e.target.value)} placeholder="Ex: Pós-Atendimento Padrão" />
             </div>
 
             <div className="space-y-3">
@@ -167,14 +167,14 @@ export function FollowUpSequences() {
                       <Label className="text-xs flex items-center gap-1">
                         <Clock className="w-3 h-3" /> Atraso (horas)
                       </Label>
-                      <Input
+                      <Input aria-label="Atraso (horas)"
                         type="number" min={1} value={step.delay_hours}
                         onChange={e => updateStep(i, 'delay_hours', Number(e.target.value))}
                         className="h-8"
                       />
                     </div>
                   </div>
-                  <Textarea
+                  <Textarea aria-label="Mensagem da etapa"
                     value={step.message_template}
                     onChange={e => updateStep(i, 'message_template', e.target.value)}
                     placeholder="Mensagem... Use {name} para nome do contato"

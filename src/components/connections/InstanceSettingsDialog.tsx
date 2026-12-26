@@ -239,11 +239,11 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
               : erroPerfil ? erroLeitura(erroPerfil, () => { void loadProfile(); })
               : <>
                 {profile.pictureUrl && <div className="flex justify-center"><img src={profile.pictureUrl} alt="Profile" className="w-24 h-24 rounded-full object-cover border-2 border-primary/30" /></div>}
-                <div><Label>Nome</Label><Input value={profile.name} onChange={(e) => setProfile(p => ({ ...p, name: e.target.value }))} placeholder="Nome do perfil" /></div>
-                <div><Label>Recado (Status)</Label><Input value={profile.status} onChange={(e) => setProfile(p => ({ ...p, status: e.target.value }))} placeholder="Seu recado aqui..." /></div>
+                <div><Label>Nome</Label><Input aria-label="Nome" value={profile.name} onChange={(e) => setProfile(p => ({ ...p, name: e.target.value }))} placeholder="Nome do perfil" /></div>
+                <div><Label>Recado (Status)</Label><Input aria-label="Recado (Status)" value={profile.status} onChange={(e) => setProfile(p => ({ ...p, status: e.target.value }))} placeholder="Seu recado aqui..." /></div>
                 <div><Label>Nova foto de perfil (URL)</Label>
                   <div className="flex gap-2">
-                    <Input value={profile.pictureUrl} onChange={(e) => setProfile(p => ({ ...p, pictureUrl: e.target.value }))} placeholder="https://exemplo.com/foto.jpg" />
+                    <Input aria-label="Nova foto de perfil (URL)" value={profile.pictureUrl} onChange={(e) => setProfile(p => ({ ...p, pictureUrl: e.target.value }))} placeholder="https://exemplo.com/foto.jpg" />
                     <Button variant="outline" size="sm" onClick={() => { void aplicarFoto(); }}>Aplicar</Button>
                     <Button variant="destructive" size="sm" onClick={() => { void removerFoto(); }}>Remover</Button>
                   </div>

@@ -160,7 +160,7 @@ export function MiniChatPiP({
                 {/* Quick reply input */}
                 {onQuickReply && (
                   <div className="flex items-center gap-1.5 p-2 border-t border-border/50">
-                    <Input
+                    <Input aria-label="Resposta rápida"
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
                       onKeyDown={handleKeyDown}
