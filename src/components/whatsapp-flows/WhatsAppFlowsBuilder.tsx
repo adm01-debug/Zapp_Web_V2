@@ -232,8 +232,8 @@ export function WhatsAppFlowsBuilder() {
           <DialogContent aria-describedby={undefined}>
             <DialogHeader><DialogTitle>Novo WhatsApp Flow</DialogTitle></DialogHeader>
             <div className="space-y-4">
-              <div><Label>Nome *</Label><Input value={formName} onChange={(e) => setFormName(e.target.value)} placeholder="Ex: Cadastro de Lead" /></div>
-              <div><Label>Descrição</Label><Textarea value={formDescription} onChange={(e) => setFormDescription(e.target.value)} rows={2} /></div>
+              <div><Label>Nome *</Label><Input aria-label="Nome" value={formName} onChange={(e) => setFormName(e.target.value)} placeholder="Ex: Cadastro de Lead" /></div>
+              <div><Label>Descrição</Label><Textarea aria-label="Descrição" value={formDescription} onChange={(e) => setFormDescription(e.target.value)} rows={2} /></div>
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setShowCreateDialog(false)}>Cancelar</Button>

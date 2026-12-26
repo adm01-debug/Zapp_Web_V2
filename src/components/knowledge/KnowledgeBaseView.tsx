@@ -161,7 +161,7 @@ export function KnowledgeBaseView() {
         <TabsList><TabsTrigger value="articles">Artigos</TabsTrigger><TabsTrigger value="files">Arquivos</TabsTrigger></TabsList>
         <TabsContent value="articles" className="flex-1 mt-4">
           <div className="flex gap-3 mb-4">
-            <div className="relative flex-1 max-w-sm"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar artigos..." className="pl-9" /></div>
+            <div className="relative flex-1 max-w-sm"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input aria-label="Buscar artigos" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar artigos..." className="pl-9" /></div>
             <Select value={selectedCategory} onValueChange={setSelectedCategory}><SelectTrigger className="w-40" aria-label="Filtrar por categoria"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">Todas</SelectItem>{CATEGORIES.map(c => <SelectItem key={c} value={c}>{CATEGORY_LABELS[c]}</SelectItem>)}</SelectContent></Select>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pb-6 overflow-y-auto">
@@ -236,12 +236,12 @@ export function KnowledgeBaseView() {
         <DialogContent aria-describedby={undefined} size="xl">
           <DialogHeader><DialogTitle>{editingId ? 'Editar Artigo' : 'Novo Artigo'}</DialogTitle></DialogHeader>
           <div className="space-y-4">
-            <div><Label>Título *</Label><Input value={formTitle} onChange={(e) => setFormTitle(e.target.value)} placeholder="Título do artigo" /></div>
+            <div><Label>Título *</Label><Input aria-label="Título" value={formTitle} onChange={(e) => setFormTitle(e.target.value)} placeholder="Título do artigo" /></div>
             <div className="grid grid-cols-2 gap-4">
               <div><Label>Categoria</Label><Select value={formCategory} onValueChange={setFormCategory}><SelectTrigger aria-label="Categoria"><SelectValue /></SelectTrigger><SelectContent>{CATEGORIES.map(c => <SelectItem key={c} value={c}>{CATEGORY_LABELS[c]}</SelectItem>)}</SelectContent></Select></div>
-              <div><Label>Tags (separadas por vírgula)</Label><Input value={formTags} onChange={(e) => setFormTags(e.target.value)} placeholder="tag1, tag2" /></div>
+              <div><Label>Tags (separadas por vírgula)</Label><Input aria-label="Tags (separadas por vírgula)" value={formTags} onChange={(e) => setFormTags(e.target.value)} placeholder="tag1, tag2" /></div>
             </div>
-            <div><Label>Conteúdo *</Label><Textarea value={formContent} onChange={(e) => setFormContent(e.target.value)} rows={12} placeholder="Escreva o conteúdo do artigo..." className="font-mono text-sm" /></div>
+            <div><Label>Conteúdo *</Label><Textarea aria-label="Conteúdo" value={formContent} onChange={(e) => setFormContent(e.target.value)} rows={12} placeholder="Escreva o conteúdo do artigo..." className="font-mono text-sm" /></div>
           </div>
           <DialogFooter><Button variant="outline" onClick={() => setShowEditor(false)}>Cancelar</Button><Button onClick={save}>{editingId ? 'Salvar' : 'Criar'}</Button></DialogFooter>
         </DialogContent>
