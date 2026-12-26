@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Zap, Plus } from 'lucide-react';
+import { Zap, Plus, History } from 'lucide-react';
 import { AnimatePresence } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
@@ -11,6 +11,8 @@ import { useAuth } from '@/hooks/auth/useAuth';
 import { useAutomations, type AutomationRow } from './useAutomations';
 import { AutomationCard } from './AutomationCard';
 import { AutomationEditorDialog } from './AutomationEditorDialog';
+import { AutomationExecutionsPanel } from './AutomationExecutionsPanel';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 export function AutomationsManager() {
   const { user } = useAuth();
@@ -21,6 +23,10 @@ export function AutomationsManager() {
   // Exclusão é irreversível: um clique só NÃO apaga — abre a confirmação e a
   // mutation só dispara no "Excluir" do diálogo (cancelar não remove nada).
   const [pendingDelete, setPendingDelete] = useState<AutomationRow | null>(null);
+  // Histórico de disparos: a tabela automation_executions existia sem leitor
+  // nenhum no repositório. run_automations grava uma linha por disparo e nada
+  // mostrava o resultado.
+  const [historicoOpen, setHistoricoOpen] = useState(false);
 
   const filteredAutomations = useMemo(() => {
     return automations.filter(a => {
@@ -87,6 +93,9 @@ export function AutomationsManager() {
                 <SelectItem value="inactive">Inativas</SelectItem>
               </SelectContent>
             </Select>
+            <Button variant="outline" onClick={() => setHistoricoOpen(true)}>
+              <History className="w-4 h-4 mr-2" />Histórico
+            </Button>
             <Button onClick={() => { setEditingAutomation(null); setEditorOpen(true); }}>
               <Plus className="w-4 h-4 mr-2" />Nova
             </Button>
@@ -118,6 +127,18 @@ export function AutomationsManager() {
         </ScrollArea>
       </CardContent>
       <AutomationEditorDialog open={editorOpen} onOpenChange={setEditorOpen} automation={editingAutomation} onSave={handleSave} />
+
+      <Dialog open={historicoOpen} onOpenChange={setHistoricoOpen}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2"><History className="w-5 h-5 text-primary" />Histórico de disparos</DialogTitle>
+            <DialogDescription>
+              O que cada automação planejou, aplicou e pulou a cada disparo. Visível para admin e supervisor.
+            </DialogDescription>
+          </DialogHeader>
+          {historicoOpen && <AutomationExecutionsPanel />}
+        </DialogContent>
+      </Dialog>
 
       <AlertDialog open={pendingDelete !== null} onOpenChange={(open) => { if (!open) setPendingDelete(null); }}>
         <AlertDialogContent>
