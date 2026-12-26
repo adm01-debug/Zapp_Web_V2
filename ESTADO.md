@@ -134,7 +134,7 @@ partir do código e falha quando:
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
 
-## Órfãs (12) — GATE B
+## Órfãs (6) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -149,4 +149,3 @@ mantém a lista honesta.
 - `multiplix-voices`
 - `send-email`
 - `send-rate-limit-alert`
-- `voice-copilot-action`
