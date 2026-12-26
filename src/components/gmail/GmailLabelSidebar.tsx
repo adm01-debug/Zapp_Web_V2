@@ -1,10 +1,12 @@
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Inbox, MailOpen, Star, Flag, Send, FileText, AlertOctagon, Trash2, Tag } from 'lucide-react';
+import { Inbox, MailOpen, Star, Flag, Send, FileText, AlertOctagon, Trash2, Tag, Settings2 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type { EmailLabel } from '@/hooks/integrations/useGmail';
+import { GmailLabelsDialog } from './GmailLabelsDialog';
 
 /**
  * Pastas fixas do Gmail (espelho dos system labels). O id é o `gmail_label_id`
@@ -70,6 +72,7 @@ interface GmailLabelSidebarProps {
  */
 export function GmailLabelSidebar({ labels, activeLabel, onSelectLabel, className }: GmailLabelSidebarProps) {
   const navRef = useRef<HTMLElement | null>(null);
+  const [managingLabels, setManagingLabels] = useState(false);
   const entries = useMemo(() => gmailFolderEntries(labels), [labels]);
   const systemEntries = entries.slice(0, GMAIL_SYSTEM_FOLDERS.length);
   const userEntries = entries.slice(GMAIL_SYSTEM_FOLDERS.length);
@@ -158,6 +161,24 @@ export function GmailLabelSidebar({ labels, activeLabel, onSelectLabel, classNam
           </>
         )}
       </nav>
+
+      <div className="px-2 pb-2 md:border-t md:pt-2">
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="w-full justify-start gap-2.5 px-3"
+          onClick={() => setManagingLabels(true)}
+        >
+          <Settings2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+          Gerenciar marcadores
+        </Button>
+      </div>
+      <GmailLabelsDialog
+        open={managingLabels}
+        onOpenChange={setManagingLabels}
+        onDeleted={(labelId) => { if (labelId === activeLabel) onSelectLabel('INBOX'); }}
+      />
     </div>
   );
 }
