@@ -56,7 +56,7 @@ function AdvancedCRMSearchInner({ onSelectContact, className }: AdvancedCRMSearc
       <div className="flex items-center gap-2 p-3 border-b border-border/30">
         <div className="relative flex-1">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input value={searchInput} onChange={(e) => handleSearchInput(e.target.value)} placeholder="Buscar no CRM (nome, empresa, CNPJ...)" className="pl-9 h-9 text-sm" />
+          <Input aria-label="Buscar no CRM (nome, empresa, CNPJ...)" value={searchInput} onChange={(e) => handleSearchInput(e.target.value)} placeholder="Buscar no CRM (nome, empresa, CNPJ...)" className="pl-9 h-9 text-sm" />
           {isFetching && <Loader2 className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground animate-spin" />}
         </div>
         <Sheet>

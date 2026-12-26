@@ -273,7 +273,7 @@ export function SkillBasedRoutingSettings() {
               </div>
 
               <div className="flex gap-2">
-                <Input
+                <Input aria-label="Nome da skill"
                   placeholder="Nome da skill (ex: Inglês)"
                   value={newSkill}
                   onChange={e => setNewSkill(e.target.value)}
@@ -363,7 +363,7 @@ export function SkillBasedRoutingSettings() {
               </div>
 
               <div className="flex gap-2">
-                <Input
+                <Input aria-label="Skill necessária"
                   placeholder="Skill necessária"
                   value={newQueueSkill}
                   onChange={e => setNewQueueSkill(e.target.value)}

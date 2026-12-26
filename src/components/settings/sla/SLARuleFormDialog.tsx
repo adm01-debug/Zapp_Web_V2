@@ -164,7 +164,7 @@ export function SLARuleFormDialog({ open, onOpenChange, scope, editingRule }: SL
         <div className="space-y-2 mt-1">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input
+            <Input aria-label="Buscar por nome ou telefone"
               placeholder="Buscar por nome ou telefone..."
               value={contactSearch}
               onChange={e => setContactSearch(e.target.value)}

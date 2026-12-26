@@ -117,7 +117,7 @@ export function GoogleCalendarIntegration() {
 
           <div className="space-y-2">
             <Label>Lembrete padrão (minutos)</Label>
-            <Input
+            <Input aria-label="Lembrete padrão (minutos)"
               type="number"
               value={reminderMinutes}
               onChange={(e) => setReminderMinutes(e.target.value)}
@@ -131,7 +131,7 @@ export function GoogleCalendarIntegration() {
 
           <div className="space-y-2">
             <Label>Calendar ID (opcional)</Label>
-            <Input
+            <Input aria-label="Calendar ID (opcional)"
               value={calendarId}
               onChange={(e) => setCalendarId(e.target.value)}
               placeholder="primary"

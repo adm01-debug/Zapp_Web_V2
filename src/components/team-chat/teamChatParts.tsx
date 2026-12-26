@@ -60,13 +60,19 @@ export const MediaContent = memo(function MediaContent({ msg }: { msg: TeamMessa
   switch (msg.media_type) {
     case 'image':
       return (
-        <img
-          src={resolvedUrl}
-          alt="Imagem enviada"
-          className="rounded-lg max-h-48 max-w-full object-contain cursor-pointer"
-          onError={() => { void refresh(); }}
+        <button
+          type="button"
+          className="block max-w-full rounded-lg"
+          aria-label="Abrir imagem em nova aba"
           onClick={() => window.open(resolvedUrl, '_blank', 'noopener,noreferrer')}
-        />
+        >
+          <img
+            src={resolvedUrl}
+            alt="Imagem enviada"
+            className="rounded-lg max-h-48 max-w-full object-contain"
+            onError={() => { void refresh(); }}
+          />
+        </button>
       );
     case 'sticker':
       return (

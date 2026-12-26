@@ -114,7 +114,7 @@ export function SLAConfigurationManager() {
           <div className="space-y-4">
             <div>
               <Label className="text-xs font-medium">Nome</Label>
-              <Input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Ex: SLA Crítico" className="mt-1" />
+              <Input aria-label="Nome" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Ex: SLA Crítico" className="mt-1" />
             </div>
             <div>
               <Label className="text-xs font-medium">Prioridade</Label>
@@ -127,7 +127,7 @@ export function SLAConfigurationManager() {
             </div>
             <div>
               <Label className="text-xs font-medium">1ª Resposta (min)</Label>
-              <Input type="number" min={1} max={5} value={5} disabled className="mt-1 opacity-70" aria-describedby="sla-fr-hint" />
+              <Input aria-label="1ª Resposta (min)" type="number" min={1} max={5} value={5} disabled className="mt-1 opacity-70" aria-describedby="sla-fr-hint" />
               <p id="sla-fr-hint" className="text-2xs text-muted-foreground mt-1">Prazo fixo de 5 minutos (regra de SLA de 1ª resposta)</p>
             </div>
             <div className="flex items-center gap-2">

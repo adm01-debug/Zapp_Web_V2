@@ -114,7 +114,7 @@ export function MessageTemplates({ onSelectTemplate, contactData }: MessageTempl
           <div className="flex items-center gap-2 mb-4">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar templates..." className="pl-9" />
+              <Input aria-label="Buscar templates" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar templates..." className="pl-9" />
             </div>
             <Button onClick={() => setShowAddForm(true)} className="gap-2"><Plus className="h-4 w-4" />Novo</Button>
           </div>
@@ -128,10 +128,10 @@ export function MessageTemplates({ onSelectTemplate, contactData }: MessageTempl
                 </div>
                 <div className="space-y-3">
                   <div className="grid grid-cols-2 gap-3">
-                    <Input placeholder="Título do template" value={formData.title} onChange={(e) => setFormData({ title: e.target.value })} />
-                    <Input placeholder="Atalho (ex: /ola)" value={formData.shortcut || ''} onChange={(e) => setFormData({ shortcut: e.target.value })} />
+                    <Input aria-label="Título do template" placeholder="Título do template" value={formData.title} onChange={(e) => setFormData({ title: e.target.value })} />
+                    <Input aria-label="Atalho" placeholder="Atalho (ex: /ola)" value={formData.shortcut || ''} onChange={(e) => setFormData({ shortcut: e.target.value })} />
                   </div>
-                  <Textarea placeholder="Conteúdo da mensagem..." rows={3} value={formData.content} onChange={(e) => setFormData({ content: e.target.value })} />
+                  <Textarea aria-label="Conteúdo da mensagem" placeholder="Conteúdo da mensagem..." rows={3} value={formData.content} onChange={(e) => setFormData({ content: e.target.value })} />
                   <div className="flex items-center justify-between">
                     <div className="flex gap-1">
                       {categories.map(cat => (
