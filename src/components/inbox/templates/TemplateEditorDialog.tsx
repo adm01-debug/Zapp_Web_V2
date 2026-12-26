@@ -112,7 +112,7 @@ export function TemplateEditorDialog({ open, onOpenChange, template, onSave, age
           <DialogDescription>Use variáveis dinâmicas para personalizar suas mensagens</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
-          <div className="space-y-2"><Label>Título</Label><Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Ex: Boas-vindas Inicial" /></div>
+          <div className="space-y-2"><Label>Título</Label><Input aria-label="Título" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Ex: Boas-vindas Inicial" /></div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label>Categoria</Label>
@@ -131,7 +131,7 @@ export function TemplateEditorDialog({ open, onOpenChange, template, onSave, age
               <Label>Atalho (opcional)</Label>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">/</span>
-                <Input value={shortcut} onChange={(e) => setShortcut(e.target.value.replace(/[^a-z0-9]/gi, '').toLowerCase())} placeholder="boasvindas" className="pl-7" />
+                <Input aria-label="Atalho (opcional)" value={shortcut} onChange={(e) => setShortcut(e.target.value.replace(/[^a-z0-9]/gi, '').toLowerCase())} placeholder="boasvindas" className="pl-7" />
               </div>
             </div>
           </div>
@@ -141,7 +141,7 @@ export function TemplateEditorDialog({ open, onOpenChange, template, onSave, age
           </div>
           <div className="space-y-2">
             <Label>Conteúdo</Label>
-            <Textarea ref={textareaRef} value={content} onChange={(e) => setContent(e.target.value)} placeholder="Digite sua mensagem... Use {{variavel}} para inserir dados dinâmicos" rows={6} className="font-mono text-sm" />
+            <Textarea aria-label="Conteúdo" ref={textareaRef} value={content} onChange={(e) => setContent(e.target.value)} placeholder="Digite sua mensagem... Use {{variavel}} para inserir dados dinâmicos" rows={6} className="font-mono text-sm" />
             <p className="text-xs text-muted-foreground">Variáveis detectadas: {extractVariables(content).length > 0 ? extractVariables(content).map(v => `{{${v}}}`).join(', ') : 'Nenhuma'}</p>
           </div>
           {content && (

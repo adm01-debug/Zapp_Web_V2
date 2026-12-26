@@ -136,8 +136,8 @@ export default function GmailInboxView() {
       <div className="flex flex-col items-center justify-center h-full py-20">
         <Mail className="w-16 h-16 text-muted-foreground/20 mb-4" />
         <h1 className="text-lg font-semibold mb-2">Gmail não conectado</h1>
-        <p className="text-sm text-muted-foreground text-center max-w-sm mb-4">Conecte sua conta Gmail nas Integracoes para visualizar e gerenciar seus emails aqui.</p>
-        <Badge variant="outline" className="text-xs">Integracoes &rarr; Gmail &rarr; Conectar</Badge>
+        <p className="text-sm text-muted-foreground text-center max-w-sm mb-4">Conecte sua conta Gmail nas Integrações para visualizar e gerenciar seus emails aqui.</p>
+        <Badge variant="outline" className="text-xs">Integrações &rarr; Gmail &rarr; Conectar</Badge>
       </div>
     );
   }
@@ -159,7 +159,7 @@ export default function GmailInboxView() {
           )}
         </div>
         <div className="flex items-center gap-2">
-          <div className="relative flex-1"><Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" /><Input value={searchQuery} onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }} placeholder="Buscar emails..." className="h-8 pl-8 text-sm" /></div>
+          <div className="relative flex-1"><Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" /><Input aria-label="Buscar emails" value={searchQuery} onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }} placeholder="Buscar emails..." className="h-8 pl-8 text-sm" /></div>
           <Select value={statusFilter} onValueChange={(value) => { setStatusFilter(value as 'all' | EmailThreadStatusFilter); setPage(1); }}><SelectTrigger className="w-[120px] h-8 text-xs" aria-label="Filtro de status"><SelectValue placeholder="Status" /></SelectTrigger><SelectContent><SelectItem value="all">Todos</SelectItem><SelectItem value="open">Aberto</SelectItem><SelectItem value="pending">Pendente</SelectItem><SelectItem value="resolved">Resolvido</SelectItem><SelectItem value="archived">Arquivado</SelectItem></SelectContent></Select>
         </div>
       </div>

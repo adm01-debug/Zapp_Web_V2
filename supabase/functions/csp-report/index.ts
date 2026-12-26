@@ -1,4 +1,6 @@
 import { errorResponse, handleCors, Logger, enforceRateLimit, getClientIP } from "../_shared/validation.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { CspReportSchema, rejectField } from "../_shared/request-contracts.ts";
 
 // Receptor de violacoes de CSP (report-uri em vercel.json). Sem auth (o navegador
 // envia sem JWT), preflight so para o smoke de deploy, sem persistencia:
@@ -106,11 +108,13 @@ Deno.serve(async (req) => {
   try {
     body = JSON.parse(raw);
   } catch {
-    return new Response(null, { status: 400 });
+    body = undefined;
   }
 
-  const reports = collectReports(body);
-  if (reports.length === 0) return new Response(null, { status: 400 });
+  const parsed = parseOrReject(req, body, CspReportSchema);
+  if (parsed.ok === false) return parsed.response;
+  const reports = collectReports(parsed.data);
+  if (reports.length === 0) return rejectField(req, "(root)", "Nenhum relatório csp-violation no corpo");
 
   for (const report of reports) {
     const ctx: Record<string, string> = {};

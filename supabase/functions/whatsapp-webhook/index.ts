@@ -1,8 +1,10 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
-import { z } from "npm:zod@3.23.8";
 import { getCorsHeaders, jsonResponse, errorResponse, Logger, requireEnv, enforceRateLimit, getClientIP } from "../_shared/validation.ts";
 import { verifyMetaWebhookSignature } from "../_shared/hmac-validation.ts";
+import { parseOrReject, withContractHeaders } from "../_shared/contract-kit.ts";
+import { getContractVersion } from "../_shared/contracts.ts";
+import { WhatsAppWebhookV1Schema, WhatsAppWebhookV2Schema } from "../_shared/request-contracts.ts";
 import { shouldUpdateStatus } from "../_shared/evolution-helpers.ts";
 import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
 import {
@@ -10,46 +12,6 @@ import {
   publicarSinalPodeFechar,
   type SinalPodeFechar,
 } from "../_shared/pode-fechar.ts";
-
-const WhatsAppStatusSchema = z.object({
-  id: z.string().max(500),
-  status: z.enum(['sent', 'delivered', 'read', 'failed']),
-  timestamp: z.string(),
-  recipient_id: z.string().optional(),
-  errors: z.array(z.object({ code: z.number(), title: z.string() })).optional(),
-});
-
-const WhatsAppWebhookSchema = z.object({
-  object: z.string(),
-  entry: z.array(z.object({
-    id: z.string(),
-    changes: z.array(z.object({
-      value: z.object({
-        messaging_product: z.string().optional(),
-        metadata: z.object({
-          display_phone_number: z.string(),
-          phone_number_id: z.string(),
-        }).optional(),
-        statuses: z.array(WhatsAppStatusSchema).optional(),
-        // `profile.name` NÃO é obrigatório no payload da Meta: sem ele o
-        // schema derrubava o lote inteiro para "Invalid payload format"
-        // (200 + warning) e a mensagem nunca era persistida. Sem nome, o
-        // push_name vira null e o RPC cai no telefone.
-        contacts: z.array(z.object({
-          profile: z.object({ name: z.string().optional() }).optional(),
-        })).optional(),
-        messages: z.array(z.object({
-          id: z.string(),
-          from: z.string(),
-          timestamp: z.string(),
-          type: z.string(),
-          text: z.object({ body: z.string() }).optional(),
-        })).optional(),
-      }),
-      field: z.string(),
-    })),
-  })),
-});
 
 // Valores aceitos pela CHECK messages_message_type_check (migration
 // 20260318130516). Qualquer `type` da Meta fora desta lista cai em 'text'.
@@ -134,12 +96,18 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
       const supabaseServiceKey = requireEnv('SUPABASE_SERVICE_ROLE_KEY');
       const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-      const rawPayload = JSON.parse(rawBodyText);
-      const parsed = WhatsAppWebhookSchema.safeParse(rawPayload);
+      let rawPayload: unknown;
+      try {
+        rawPayload = JSON.parse(rawBodyText);
+      } catch {
+        rawPayload = undefined;
+      }
+      const parsed = parseOrReject(req, rawPayload, { v1: WhatsAppWebhookV1Schema, v2: WhatsAppWebhookV2Schema });
 
-      if (!parsed.success) {
-        log.warn("Invalid webhook payload", { errors: parsed.error.message });
-        // Return 200 to acknowledge and prevent retries
+      if (parsed.ok === false) {
+        log.warn("Invalid webhook payload", { errors: parsed.fields });
+        // v2 opta pelo 422; a v1 (Meta) recebe 200 para não reenviar o mesmo lote.
+        if (getContractVersion(req) === 2) return parsed.response;
         return jsonResponse({ success: true, warning: "Invalid payload format" }, 200, req);
       }
 
@@ -370,5 +338,5 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
 }
 
 if (import.meta.main) {
-  serve(handleWhatsappWebhook);
+  serve(async (req) => withContractHeaders(req, await handleWhatsappWebhook(req)));
 }

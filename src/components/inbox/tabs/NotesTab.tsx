@@ -56,7 +56,7 @@ function AddInline({ placeholder, withDueDate, onSave, onCancel }: {
 
   return (
     <div className="flex flex-col gap-2 rounded-lg border border-border bg-muted/20 p-2.5">
-      <Textarea
+      <Textarea aria-label={placeholder}
         autoFocus
         value={value}
         placeholder={placeholder}
@@ -69,7 +69,7 @@ function AddInline({ placeholder, withDueDate, onSave, onCancel }: {
         }}
       />
       {withDueDate && (
-        <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} className="h-8 w-40 rounded-md border border-border bg-background px-2 text-xs" />
+        <input type="date" aria-label="Prazo" value={dueDate} onChange={(e) => setDueDate(e.target.value)} className="h-8 w-40 rounded-md border border-border bg-background px-2 text-xs" />
       )}
       <div className="flex justify-end gap-2">
         <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={onCancel}>Cancelar</Button>
@@ -431,7 +431,7 @@ export function NotesTab({ contactId, onTabChange }: NotesTabProps) {
         >
           {editingSummary ? (
             <div className="flex flex-col gap-2">
-              <Textarea value={summaryDraft} onChange={(e) => setSummaryDraft(e.target.value)} rows={4} className="text-sm resize-none" autoFocus />
+              <Textarea aria-label="Resumo da conversa" value={summaryDraft} onChange={(e) => setSummaryDraft(e.target.value)} rows={4} className="text-sm resize-none" autoFocus />
               <div className="flex justify-end gap-2">
                 <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => setEditingSummary(false)}>Cancelar</Button>
                 <Button size="sm" className="h-7 text-xs" disabled={summaryNote.isSaving} onClick={async () => {

@@ -125,10 +125,10 @@ export function TranscriptionsHistoryView() {
   return (
     <div className="space-y-6 relative bg-background w-full min-w-0">
       <AuroraBorealis /><FloatingParticles />
-      <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-between relative z-10">
+      <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap items-center justify-between gap-3 relative z-10">
         <div>
           <h1 className="text-2xl font-bold text-foreground neon-underline flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-glow flex items-center justify-center"><Mic className="w-5 h-5 text-primary-foreground" /></div>
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-primary to-primary-glow flex items-center justify-center"><Mic className="w-5 h-5 text-primary-foreground" /></div>
             Histórico de Transcrições
           </h1>
           <p className="text-muted-foreground mt-1">{filteredTranscriptions.length} transcrições de {Object.keys(groupedByContact).length} contatos</p>
@@ -139,7 +139,7 @@ export function TranscriptionsHistoryView() {
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="flex flex-wrap items-center gap-3 relative z-10">
         <div className="relative flex-1 min-w-[200px] max-w-md">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input placeholder="Buscar em transcrições..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10" />
+          <Input aria-label="Buscar em transcrições" placeholder="Buscar em transcrições..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10" />
           {searchQuery && <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7" onClick={() => setSearchQuery('')} aria-label="Limpar busca"><X className="w-3 h-3" /></Button>}
         </div>
         <Select value={dateFilter} onValueChange={(v) => setDateFilter(v as DateFilter)}>

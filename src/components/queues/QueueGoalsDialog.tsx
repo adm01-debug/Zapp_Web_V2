@@ -111,6 +111,7 @@ export function QueueGoalsDialog({
                 className="flex-1"
               />
               <Input
+                aria-label="Máximo de Contatos Aguardando"
                 type="number"
                 value={formData.max_waiting_contacts}
                 onChange={(e) =>
@@ -145,6 +146,7 @@ export function QueueGoalsDialog({
                 className="flex-1"
               />
               <Input
+                aria-label="Tempo Máximo de Espera (minutos)"
                 type="number"
                 value={formData.max_avg_wait_minutes}
                 onChange={(e) =>
@@ -179,6 +181,7 @@ export function QueueGoalsDialog({
                 className="flex-1"
               />
               <Input
+                aria-label="Taxa Mínima de Atribuição (%)"
                 type="number"
                 value={formData.min_assignment_rate}
                 onChange={(e) =>
@@ -213,6 +216,7 @@ export function QueueGoalsDialog({
                 className="flex-1"
               />
               <Input
+                aria-label="Máximo de Mensagens Pendentes"
                 type="number"
                 value={formData.max_messages_pending}
                 onChange={(e) =>

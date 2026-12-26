@@ -167,7 +167,7 @@ export function ScheduledReportsManager() {
           <div className="flex gap-3 flex-wrap items-center">
             <div className="relative flex-1 min-w-[200px]">
               <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <Input value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar relatórios..." className="h-10 pl-9 rounded-lg bg-input/40 border-border/70 text-[13px]" />
+              <Input aria-label="Buscar relatórios" value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar relatórios..." className="h-10 pl-9 rounded-lg bg-input/40 border-border/70 text-[13px]" />
             </div>
             <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v as typeof statusFilter)}>
               <SelectTrigger aria-label="Filtrar por status" className="h-10 w-[170px] text-[13px] rounded-lg bg-input/40 border-border/70"><SelectValue /></SelectTrigger>
@@ -370,7 +370,7 @@ export function ScheduledReportsManager() {
         <DialogContent className="bg-card border-border max-w-md">
           <DialogHeader><DialogTitle>Novo Relatório Agendado</DialogTitle></DialogHeader>
           <div className="space-y-4 py-2">
-            <div><label className="text-[13px] font-medium mb-1 block">Nome do relatório</label><Input value={formName} aria-invalid={!!formErrors.name} onChange={e => { setFormName(e.target.value); revalidate({ name: e.target.value }); }} placeholder="Ex: Relatório semanal de performance" className="bg-input border-border" />
+            <div><label className="text-[13px] font-medium mb-1 block">Nome do relatório</label><Input aria-label="Nome do relatório" value={formName} aria-invalid={!!formErrors.name} onChange={e => { setFormName(e.target.value); revalidate({ name: e.target.value }); }} placeholder="Ex: Relatório semanal de performance" className="bg-input border-border" />
               {formErrors.name && <p role="alert" className="text-[12px] text-destructive mt-1">{formErrors.name}</p>}
             </div>
             <div><label className="text-[13px] font-medium mb-1 block">Tipo</label>
@@ -385,7 +385,7 @@ export function ScheduledReportsManager() {
                 <SelectContent>{Object.entries(FREQUENCY_LABELS).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}</SelectContent>
               </Select>
             </div>
-            <div><label className="text-[13px] font-medium mb-1 block">Destinatários</label><Input value={formRecipients} aria-invalid={!!formErrors.recipients} onChange={e => { setFormRecipients(e.target.value); revalidate({ recipients: e.target.value }); }} placeholder="email1@promobrindes.com.br, email2@promobrindes.com.br" className="bg-input border-border" />
+            <div><label className="text-[13px] font-medium mb-1 block">Destinatários</label><Input aria-label="Destinatários" value={formRecipients} aria-invalid={!!formErrors.recipients} onChange={e => { setFormRecipients(e.target.value); revalidate({ recipients: e.target.value }); }} placeholder="email1@promobrindes.com.br, email2@promobrindes.com.br" className="bg-input border-border" />
               {formErrors.recipients
                 ? <p role="alert" className="text-[12px] text-destructive mt-1">{formErrors.recipients}</p>
                 : <p className="text-[11px] text-muted-foreground mt-1">Separe por vírgula · até {MAX_RECIPIENTS_PER_REPORT} endereços · domínio @promobrindes.com.br</p>}

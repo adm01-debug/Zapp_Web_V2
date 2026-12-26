@@ -7,6 +7,8 @@ import {
   getCorsHeaders,
   Logger,
 } from "../_shared/validation.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { GetCallRecordingSchema, readJsonBody } from "../_shared/request-contracts.ts";
 
 // Os cabecalhos CORS desta Edge vem do padrao do projeto `getCorsHeaders(req)`
 // (allowlist de origem validada em _shared/validation.ts) — nao ha mais copia
@@ -139,11 +141,13 @@ export async function handleGetCallRecording(
     const { data: usuario, error: erroAuth } = await supabase.auth.getUser();
     if (erroAuth || !usuario?.user) return errorResponse("Invalid or expired token", 401, req);
 
-    const { callId } = req.method === "GET"
-      ? { callId: new URL(req.url).searchParams.get("callId") }
-      : await req.json().catch(() => ({ callId: null }));
-
-    if (!callId) return errorResponse("callId obrigatorio", 400, req);
+    const parsed = parseOrReject(
+      req,
+      req.method === "GET" ? { callId: new URL(req.url).searchParams.get("callId") } : await readJsonBody(req),
+      GetCallRecordingSchema,
+    );
+    if (parsed.ok === false) return parsed.response;
+    const { callId } = parsed.data;
 
     // A leitura passa pela RLS: chamada de outro agente simplesmente nao aparece.
     const { data: chamada, error } = await supabase

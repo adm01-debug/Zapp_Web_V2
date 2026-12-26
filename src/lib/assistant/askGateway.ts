@@ -8,6 +8,7 @@
  */
 import { edgeAuthHeaders } from '@/lib/edgeAuthHeaders';
 import { SUPABASE_URL } from '@/integrations/supabase/client';
+import { edgeErrorText } from '@/lib/invokeEdge';
 
 export interface GatewaySource {
   kind: 'perfil' | 'contato' | 'agenda' | 'conversa' | 'negocio';
@@ -68,7 +69,7 @@ export async function askGateway({ query, contactId, callApi = callEdge }: AskGa
   if (res.status === 401) throw new Error('Sua sessão expirou. Entre novamente para falar com o assistente.');
   if (res.status === 503) throw new Error('O assistente está temporariamente desligado.');
   if (res.status < 200 || res.status >= 300) {
-    throw new Error(texto(body.error) || `O assistente falhou (HTTP ${res.status}).`);
+    throw new Error(edgeErrorText(body) || `O assistente falhou (HTTP ${res.status}).`);
   }
 
   const errors = Array.isArray(body.errors) ? (body.errors as unknown[]).filter((e): e is string => typeof e === 'string') : [];

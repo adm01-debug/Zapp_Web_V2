@@ -6,7 +6,7 @@
  *
  *   (a) `audience.save`/`audience.apply` estao LIGADOS no roteador (a fonte e a
  *       prova estrutural);
- *   (b) `audience.save` RECUSA payload invalido com 400 nomeado (kind/schema
+ *   (b) `audience.save` RECUSA payload invalido com 422 nomeado (kind/schema
  *       `.strict()`) e grava `rule` (so a regra) ou `static_list` (membros),
  *       passando o dono canonico (`profiles.id`) — nunca o `auth.uid` cru;
  *   (c) `audience.apply` aplica o publico SALVO reaproveitando o MESMO nucleo do
@@ -143,27 +143,27 @@ describe('(a) roteador', () => {
 });
 
 describe('(b) audience.save — validacao e gravacao', () => {
-  it('recusa payload invalido com 400 nomeado (kind, schema strict)', async () => {
+  it('recusa payload invalido com 422 nomeado (kind, schema strict)', async () => {
     const { store } = makeStore({});
 
     const semRegra = await handleAudienceSave(makeCtx({ name: 'N', kind: 'rule' }) as never, { store } as never);
-    expect(semRegra.status).toBe(400);
-    expect(String((await semRegra.json()).error)).toContain('audience.save');
+    expect(semRegra.status).toBe(422);
+    expect((await semRegra.json()).error.code).toBe('VALIDATION_ERROR');
 
     const semMembros = await handleAudienceSave(
       makeCtx({ name: 'N', kind: 'static_list', members: { company_ids: [] } }) as never,
       { store } as never,
     );
-    expect(semMembros.status).toBe(400);
+    expect(semMembros.status).toBe(422);
 
     const chaveDesconhecida = await handleAudienceSave(
       makeCtx({ name: 'N', kind: 'static_list', members: { company_ids: [X] }, owner_id: PROFILE }) as never,
       { store } as never,
     );
-    expect(chaveDesconhecida.status).toBe(400);
+    expect(chaveDesconhecida.status).toBe(422);
 
     const kindForaDoCatalogo = await handleAudienceSave(makeCtx({ name: 'N', kind: 'dinamica' }) as never, { store } as never);
-    expect(kindForaDoCatalogo.status).toBe(400);
+    expect(kindForaDoCatalogo.status).toBe(422);
   });
 
   it('grava rule (so a regra) e static_list (membros), com o dono canonico profiles.id', async () => {
@@ -304,7 +304,7 @@ describe('(c/d) audience.apply — publico salvo, contagens e exclusao vencedora
     expect(JSON.stringify(body.data)).not.toMatch(/telefone|phone|cpf|cnpj|e164/i);
   });
 
-  it('publico inexistente/nao acessivel responde 404 IGUAL e payload invalido responde 400', async () => {
+  it('publico inexistente/nao acessivel responde 404 IGUAL e payload invalido responde 422', async () => {
     const { store } = makeStore({});
     const { source } = makeSource([]);
 
@@ -319,8 +319,8 @@ describe('(c/d) audience.apply — publico salvo, contagens e exclusao vencedora
       makeCtx({ audience_id: 'nao-e-uuid' }) as never,
       { store, source, scope: SCOPE } as never,
     );
-    expect(invalido.status).toBe(400);
-    expect(String((await invalido.json()).error)).toContain('audience.apply');
+    expect(invalido.status).toBe(422);
+    expect((await invalido.json()).error.fields[0].path).toBe('audience_id');
   });
 });
 
@@ -349,10 +349,10 @@ describe('(c) audience.select — publico salvo por referencia', () => {
     expect(semPublico.status).toBe(404);
   });
 
-  it('publico vazio (sem audience_id, filtros ou ids) responde 400', async () => {
+  it('publico vazio (sem audience_id, filtros ou ids) responde 422', async () => {
     const { store } = makeStore({});
     const { source } = makeSource([]);
     const res = await handleAudienceSelect(makeCtx({ publics: [{}] }) as never, { store, source, scope: SCOPE } as never);
-    expect(res.status).toBe(400);
+    expect(res.status).toBe(422);
   });
 });

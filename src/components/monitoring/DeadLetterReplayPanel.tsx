@@ -40,7 +40,7 @@ export function DeadLetterReplayPanel() {
     if (resposta) {
       toast.success(`Fila reprocessada: ${resposta.resolvidos} resolvido(s), ${resposta.falhas} ainda falhando`);
     } else {
-      toast.error('Nao foi possivel reprocessar a fila');
+      toast.error('Não foi possível reprocessar a fila');
     }
   };
 
@@ -66,7 +66,7 @@ export function DeadLetterReplayPanel() {
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-destructive/10 p-3" role="alert">
             <span className="text-sm flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-destructive" />
-              Nao foi possivel ler a fila ({erro}).
+              Não foi possível ler a fila ({erro}).
             </span>
             <Button size="sm" variant="outline" onClick={() => void carregar()}>
               <RefreshCw className="w-3.5 h-3.5 mr-1" />Tentar de novo

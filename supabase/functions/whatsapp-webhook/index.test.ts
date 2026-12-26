@@ -669,3 +669,33 @@ Deno.test("(k) mensagem comum nao publica evento", async () => {
     }
   });
 });
+
+Deno.test("(l) payload inválido: v1 confirma com 200 e v2 recusa com 422 e a lista de campos", async () => {
+  const semId = JSON.stringify({ object: "whatsapp_business_account", entry: [{ changes: [] }] });
+  await withEnv(ENV, async () => {
+    for (const corpo of [semId, "{quebrado", JSON.stringify({}), JSON.stringify({ object: 1, entry: "x" })]) {
+      const v1 = await handleWhatsappWebhook(await postAssinado(corpo));
+      assertEquals(v1.status, 200, corpo);
+      assertEquals(await v1.json(), { success: true, warning: "Invalid payload format" });
+
+      const pedidoV2 = await postAssinado(corpo);
+      pedidoV2.headers.set("x-contract-version", "2");
+      const v2 = await handleWhatsappWebhook(pedidoV2);
+      assertEquals(v2.status, 422, corpo);
+      assertEquals(v2.headers.get("x-contract-version"), "2");
+      const { error } = await v2.json();
+      assertEquals(error.code, "VALIDATION_ERROR");
+      assert(error.fields.length > 0);
+    }
+  });
+});
+
+Deno.test("(m) v2 sem assinatura continua 401: a versão não pula a autenticação", async () => {
+  await withEnv(ENV, async () => {
+    const res = await handleWhatsappWebhook(
+      new Request(WA_URL, { method: "POST", headers: { "x-contract-version": "2" }, body: "{}" }),
+    );
+    assertEquals(res.status, 401);
+    await res.body?.cancel();
+  });
+});

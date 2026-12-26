@@ -33,7 +33,7 @@ export function SystemFeaturesView() {
   return (
     <div className="h-full flex flex-col bg-background w-full min-w-0">
       <div className="border-b border-border px-6 py-4 bg-card/50 backdrop-blur-sm">
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'var(--gradient-primary)' }}>
               <ClipboardList className="w-5 h-5 text-primary-foreground" />
@@ -68,7 +68,7 @@ export function SystemFeaturesView() {
         </div>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input placeholder="Buscar funcionalidade..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="pl-9" />
+          <Input aria-label="Buscar funcionalidade" placeholder="Buscar funcionalidade..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="pl-9" />
         </div>
       </div>
 

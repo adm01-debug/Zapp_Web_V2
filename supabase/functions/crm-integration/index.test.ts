@@ -821,7 +821,7 @@ Deno.test('sugestões: parâmetro extra é recusado para a leitura estreita não
         headers: { 'content-type': 'application/json', Authorization: 'Bearer token-sintetico-do-atendente' },
         body: JSON.stringify({ action: 'roleNames', table: 'contacts' }),
       }));
-      assertStatus(response.status, 400);
+      assertStatus(response.status, 422);
     } finally {
       stub.restore();
     }
@@ -898,7 +898,7 @@ Deno.test('X038 attributesBatch: lote inválido é recusado antes de qualquer le
     const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG]);
     try {
       const response = await handleCRMIntegrationRequest(attributesRequest({ action: 'attributesBatch', contactIds: ['nao-e-uuid'] }));
-      assertStatus(response.status, 400);
+      assertStatus(response.status, 422);
       const leituras = stub.seen.filter((url) => /crm_contact_links|talkx_apply/.test(url));
       if (leituras.length > 0) throw new Error(`lote inválido não pode chegar no banco: ${leituras.join(', ')}`);
     } finally {
@@ -1072,7 +1072,7 @@ Deno.test('X036 linkBatch: lote inválido não chega ao banco', async () => {
     try {
       for (const limit of [0, 101, -1]) {
         const response = await handleCRMIntegrationRequest(x036Request({ action: 'linkBatch', limit }));
-        assertStatus(response.status, 400);
+        assertStatus(response.status, 422);
       }
       const leituras = stub.seen.filter((url) => /talkx_run_crm_link_batch/.test(url));
       if (leituras.length > 0) throw new Error(`lote inválido não pode consultar a fila: ${leituras.join(', ')}`);

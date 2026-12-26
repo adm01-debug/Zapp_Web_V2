@@ -114,13 +114,18 @@ export function useGeoBlocking({ country = null }: OpcoesDoBloqueioGeografico = 
 
   const fetchData = async () => {
     try {
-      const { data: settingsData } = await supabase.from('geo_blocking_settings').select('*').limit(1).single();
+      const { data: settingsData, error: settingsError } = await supabase.from('geo_blocking_settings').select('*').limit(1).single();
+      // PGRST116: a linha de configuração ainda não existe — não é falha de leitura.
+      if (settingsError && settingsError.code !== 'PGRST116') throw settingsError;
       if (settingsData) setSettings(settingsData as GeoSettings);
 
-      const { data: allowedData } = await supabase.from('allowed_countries').select('*').order('created_at', { ascending: false });
-      setAllowedCountries(allowedData || []);
+      const { data: allowedData, error: allowedError } = await supabase.from('allowed_countries').select('*').order('created_at', { ascending: false });
+      if (allowedError) throw allowedError;
 
-      const { data: blockedData } = await supabase.from('blocked_countries').select('*').order('created_at', { ascending: false });
+      const { data: blockedData, error: blockedError } = await supabase.from('blocked_countries').select('*').order('created_at', { ascending: false });
+      if (blockedError) throw blockedError;
+
+      setAllowedCountries(allowedData || []);
       setBlockedCountries(blockedData || []);
     } catch (error) {
       log.error('Error fetching geo data:', error);

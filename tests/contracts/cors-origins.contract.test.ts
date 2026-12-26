@@ -20,6 +20,12 @@ const require = createRequire(import.meta.url);
 const CANONICO_VERCEL = 'https://zapp-web-v2.vercel.app';
 const CANONICO_DOMINIO = 'https://zappweb.app.br';
 const CANONICO_WWW = 'https://www.zappweb.app.br';
+/** Endereços em que o app da V2 abre hoje; sem eles login por senha e envio falham no navegador. */
+const ENDERECOS_DO_APP = [
+  'https://app.zappweb.app.br',
+  'https://login.zappweb.app.br',
+  'https://zapp-web-v2-rosy.vercel.app',
+];
 
 import { allowedOriginFor } from '../../supabase/functions/_shared/cors-origins.ts';
 
@@ -46,6 +52,13 @@ describe('CORS das edge functions — endereços canônicos de produção', () =
     expect(allowedOriginsJson.exact).toContain(CANONICO_VERCEL);
     expect(allowedOriginsJson.exact).toContain(CANONICO_DOMINIO);
     expect(allowedOriginsJson.exact).toContain(CANONICO_WWW);
+  });
+
+  it.each(ENDERECOS_DO_APP)('aceita o endereço do app %s nas duas listas', (origem) => {
+    expect(allowListBlock).toContain(`'${origem}'`);
+    expect(allowedOriginsJson.exact).toContain(origem);
+    const req = new Request('https://edge.invalid/x', { headers: { origin: origem } });
+    expect(allowedOriginFor(req)).toBe(origem);
   });
 
   it('não aceita nenhum host do Lovable na allow-list', () => {
@@ -101,6 +114,8 @@ describe('CORS das edge functions — endereços canônicos de produção', () =
       'https://evilzappweb.app.br',
       'https://www.zappweb.app.br.evil.example',
       'https://ww.zappweb.app.br',
+      'https://evilapp.zappweb.app.br',
+      'https://app.zappweb.app.br.evil.example',
       'http://zappweb.app.br',
       'https://zappweb.app.br:8443',
     ]) {

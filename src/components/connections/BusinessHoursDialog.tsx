@@ -180,7 +180,7 @@ export function BusinessHoursDialog({
                           <>
                             <div className="flex items-center gap-2">
                               <Label className="text-xs text-muted-foreground">De</Label>
-                              <Input
+                              <Input aria-label="De"
                                 type="time"
                                 value={hour.open_time}
                                 onChange={(e) => updateHour(hour.day_of_week, 'open_time', e.target.value)}
@@ -189,7 +189,7 @@ export function BusinessHoursDialog({
                             </div>
                             <div className="flex items-center gap-2">
                               <Label className="text-xs text-muted-foreground">Até</Label>
-                              <Input
+                              <Input aria-label="Até"
                                 type="time"
                                 value={hour.close_time}
                                 onChange={(e) => updateHour(hour.day_of_week, 'close_time', e.target.value)}
@@ -225,7 +225,7 @@ export function BusinessHoursDialog({
                 />
               </div>
 
-              <Textarea
+              <Textarea aria-label="Digite a mensagem de ausência"
                 placeholder="Digite a mensagem de ausência..."
                 value={localAway.content}
                 onChange={(e) => setLocalAway((prev) => ({ ...prev, content: e.target.value }))}

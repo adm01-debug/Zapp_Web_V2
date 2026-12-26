@@ -45,7 +45,7 @@ export function PersonalStickers({ onSend }: PersonalStickersProps) {
       <CardContent className="space-y-3">
         {stickers.length > 0 && (
           <div className="relative"><Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar nas minhas figurinhas..." className="pl-9 h-8 text-sm" /></div>
+            <Input aria-label="Buscar nas minhas figurinhas" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar nas minhas figurinhas..." className="pl-9 h-8 text-sm" /></div>
         )}
 
         {profileError ? (

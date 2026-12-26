@@ -635,11 +635,12 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
   const { data: ownerProfiles } = useQuery({
     queryKey: ['talkx-owner-profiles'],
     queryFn: async () => {
-      const { data } = await supabase.from('profiles')
+      const { data, error } = await supabase.from('profiles')
         .select('id, name, email')
         .eq('is_active', true)
         .in('role', ['admin', 'supervisor'])
         .order('name');
+      if (error) throw error;
       return (data ?? []) as { id: string; name: string | null; email: string | null }[];
     },
   });

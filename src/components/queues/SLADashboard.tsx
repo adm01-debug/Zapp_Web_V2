@@ -111,14 +111,14 @@ export const SLADashboard = () => {
   return (
     <div className="space-y-6 w-full min-w-0">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-2xl font-bold">Dashboard de SLA</h2>
           <p className="text-muted-foreground">
             Métricas de tempo de primeira resposta
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Button
             variant="outline" 
             onClick={() => navigate('/sla/history')}

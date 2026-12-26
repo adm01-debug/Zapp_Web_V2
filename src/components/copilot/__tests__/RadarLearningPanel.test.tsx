@@ -5,6 +5,18 @@ import { RadarLearningPanel } from '../RadarLearningPanel';
 describe('RadarLearningPanel', () => {
   beforeEach(() => { vi.stubEnv('VITE_RADAR_MOCK', 'true'); });
 
+  it.each(['', 'false'])('sem demonstração ligada (%j) não mostra número simulado', (valor) => {
+    vi.stubEnv('VITE_RADAR_MOCK', valor);
+    render(<RadarLearningPanel />);
+    expect(screen.getByText(/ainda não estão disponíveis/i)).toBeInTheDocument();
+    expect(screen.queryByRole('tab')).not.toBeInTheDocument();
+  });
+
+  it('avisa que os dados são simulados na demonstração', () => {
+    render(<RadarLearningPanel />);
+    expect(screen.getByText(/dados abaixo são simulados/i)).toBeInTheDocument();
+  });
+
   it('abre na aba Treino com o modo treino desligado', () => {
     render(<RadarLearningPanel />);
     expect(screen.getByRole('tab', { name: /treino/i })).toHaveAttribute('aria-selected', 'true');
@@ -33,10 +45,10 @@ describe('RadarLearningPanel', () => {
     await waitFor(() => expect(screen.getByLabelText(/Resposta do vendedor/i)).toBeInTheDocument());
   });
 
-  it('mostra o funil com a conversao total e o gargalo', async () => {
+  it('mostra o funil com a conversão total e o gargalo', async () => {
     render(<RadarLearningPanel />);
     fireEvent.click(screen.getByRole('tab', { name: /funil/i }));
-    await waitFor(() => expect(screen.getByText(/conversao total/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/conversão total/i)).toBeInTheDocument());
     expect(screen.getByText('Proposta')).toBeInTheDocument();
   });
 

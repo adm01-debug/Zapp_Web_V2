@@ -55,7 +55,7 @@ function UploadPreview({ pending, onConfirm, onCancel }: { pending: PendingUploa
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="p-3 border border-border rounded-lg bg-card space-y-2.5">
       <div className="flex items-center gap-2">
         <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0"><Music className="w-4 h-4 text-primary" /></div>
-        <Input value={name} onChange={(e) => setName(e.target.value)} className="h-7 text-xs flex-1" placeholder="Nome do áudio" />
+        <Input aria-label="Nome do áudio" value={name} onChange={(e) => setName(e.target.value)} className="h-7 text-xs flex-1" placeholder="Nome do áudio" />
       </div>
       <div className="flex items-center gap-2">
         <Tag className="w-3 h-3 text-muted-foreground shrink-0" /><span className="text-3xs text-muted-foreground shrink-0">Categoria:</span>
@@ -131,7 +131,7 @@ export function AudioMemePicker({ onSendAudio, disabled }: AudioMemePickerProps)
         <div className="px-3 py-2 border-b border-border/50">
           <div className="relative">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-            <Input value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar áudios meme..." className="h-8 pl-8 text-xs bg-muted/50 border-border/50" />
+            <Input aria-label="Buscar áudios meme" value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar áudios meme..." className="h-8 pl-8 text-xs bg-muted/50 border-border/50" />
             {search && <button onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2"><X className="w-3 h-3 text-muted-foreground" /></button>}
           </div>
         </div>

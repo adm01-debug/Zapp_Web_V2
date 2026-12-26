@@ -336,7 +336,7 @@ const resources = {
       'time.today': 'Hoy',
       'time.yesterday': 'Ayer',
       'time.thisWeek': 'Esta semana',
-      'time.thisMonth': 'Este mes',
+      'time.thisMonth': 'Este mês',
       'time.minutes': 'minutos',
       'time.hours': 'horas',
       'time.days': 'días',

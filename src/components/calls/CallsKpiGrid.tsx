@@ -10,13 +10,13 @@ interface CallsKpiGridProps {
 
 
 const TILES: { chave: keyof CallsKpi; rotulo: string; dica: string; formato?: (v: number) => string; alerta?: boolean }[] = [
-  { chave: 'total', rotulo: 'Total', dica: 'Ligacoes no periodo' },
-  { chave: 'answered', rotulo: 'Atendidas', dica: 'Ligacoes atendidas' },
+  { chave: 'total', rotulo: 'Total', dica: 'Ligações no período' },
+  { chave: 'answered', rotulo: 'Atendidas', dica: 'Ligações atendidas' },
   // T39 (fix): "Perdidas" e o unico KPI que exige acao — recebe o acento de
   // atenção para o número ruim não se perder entre 5 tiles idênticos.
-  { chave: 'missed_inbound', rotulo: 'Perdidas', dica: 'Recebidas nao atendidas', alerta: true },
-  { chave: 'outbound', rotulo: 'Realizadas', dica: 'Ligacoes feitas por voce' },
-  { chave: 'avg_talk_seconds', rotulo: 'Tempo medio', dica: 'Duracao media das atendidas', formato: formatarDuracao },
+  { chave: 'missed_inbound', rotulo: 'Perdidas', dica: 'Recebidas não atendidas', alerta: true },
+  { chave: 'outbound', rotulo: 'Realizadas', dica: 'Ligações feitas por você' },
+  { chave: 'avg_talk_seconds', rotulo: 'Tempo médio', dica: 'Duração média das atendidas', formato: formatarDuracao },
 ];
 
 /**
@@ -34,7 +34,7 @@ export function CallsKpiGrid({ period, channel, scope }: CallsKpiGridProps) {
     return (
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3" data-testid="tel-kpi-grid-erro">
         <div className="col-span-2 md:col-span-3 xl:col-span-5 h-[78px] rounded-lg border border-destructive/40 bg-card px-3 flex items-center justify-between">
-          <span className="text-xs text-muted-foreground">Nao foi possivel carregar os numeros.</span>
+          <span className="text-xs text-muted-foreground">Não foi possível carregar os números.</span>
           <button
             type="button"
             onClick={() => refetch()}

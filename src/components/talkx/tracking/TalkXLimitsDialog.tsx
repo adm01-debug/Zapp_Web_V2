@@ -89,7 +89,7 @@ export function TalkXLimitsDialog({ open, onOpenChange, draft, onChange, onSave,
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <label className="text-xs font-semibold text-foreground">Intervalo mínimo (s)</label>
-              <input
+              <input aria-label="Intervalo mínimo (s)"
                 type="number" min={LIMITS_MIN_S} max={LIMITS_MAX_S} value={draft.intervalMin}
                 onChange={(e) => onChange({ intervalMin: Number(e.target.value) })}
                 className="w-full h-9 px-3 rounded-lg border border-border/70 bg-input/40 text-xs focus:outline-none focus:ring-1 focus:ring-primary"
@@ -97,7 +97,7 @@ export function TalkXLimitsDialog({ open, onOpenChange, draft, onChange, onSave,
             </div>
             <div className="space-y-1">
               <label className="text-xs font-semibold text-foreground">Intervalo máximo (s)</label>
-              <input
+              <input aria-label="Intervalo máximo (s)"
                 type="number" min={LIMITS_MIN_S} max={LIMITS_MAX_S} value={draft.intervalMax}
                 onChange={(e) => onChange({ intervalMax: Number(e.target.value) })}
                 className="w-full h-9 px-3 rounded-lg border border-border/70 bg-input/40 text-xs focus:outline-none focus:ring-1 focus:ring-primary"
@@ -107,7 +107,7 @@ export function TalkXLimitsDialog({ open, onOpenChange, draft, onChange, onSave,
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <label className="text-xs font-semibold text-foreground">Janela início</label>
-              <input
+              <input aria-label="Janela início"
                 type="time" value={draft.windowStart}
                 onChange={(e) => onChange({ windowStart: e.target.value })}
                 className="w-full h-9 px-3 rounded-lg border border-border/70 bg-input/40 text-xs focus:outline-none focus:ring-1 focus:ring-primary"
@@ -115,7 +115,7 @@ export function TalkXLimitsDialog({ open, onOpenChange, draft, onChange, onSave,
             </div>
             <div className="space-y-1">
               <label className="text-xs font-semibold text-foreground">Janela fim</label>
-              <input
+              <input aria-label="Janela fim"
                 type="time" value={draft.windowEnd}
                 onChange={(e) => onChange({ windowEnd: e.target.value })}
                 className="w-full h-9 px-3 rounded-lg border border-border/70 bg-input/40 text-xs focus:outline-none focus:ring-1 focus:ring-primary"

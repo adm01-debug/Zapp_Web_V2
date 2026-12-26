@@ -162,7 +162,7 @@ export function PageHeader({
         </div>
 
         {actions && (
-          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+          <div className="flex items-center gap-2 shrink-0 flex-wrap max-sm:[&>*]:flex-wrap">
             {actions}
           </div>
         )}

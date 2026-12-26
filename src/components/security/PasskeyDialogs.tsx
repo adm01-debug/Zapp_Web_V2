@@ -41,7 +41,7 @@ export function PasskeyDialogs({
             <DialogDescription>Dê um nome para identificar esta passkey (ex: "MacBook Pro", "iPhone 15")</DialogDescription>
           </DialogHeader>
           <div className="py-4">
-            <Input placeholder="Nome da passkey (opcional)" value={passkeyName} onChange={(e) => setPasskeyName(e.target.value)} />
+            <Input aria-label="Nome da passkey (opcional)" placeholder="Nome da passkey (opcional)" value={passkeyName} onChange={(e) => setPasskeyName(e.target.value)} />
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setShowRegisterDialog(false)}>Cancelar</Button>
@@ -59,7 +59,7 @@ export function PasskeyDialogs({
             <DialogDescription>Digite um novo nome para identificar esta passkey</DialogDescription>
           </DialogHeader>
           <div className="py-4">
-            <Input placeholder="Novo nome" value={newName} onChange={(e) => setNewName(e.target.value)} />
+            <Input aria-label="Novo nome" placeholder="Novo nome" value={newName} onChange={(e) => setNewName(e.target.value)} />
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setShowRenameDialog(false)}>Cancelar</Button>

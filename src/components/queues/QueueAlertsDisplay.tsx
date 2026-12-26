@@ -63,12 +63,17 @@ export function QueueAlertsDisplay({ alerts, onDismiss, onNavigate }: QueueAlert
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
-                  <span 
-                    className="font-medium text-sm cursor-pointer hover:underline"
-                    onClick={() => onNavigate?.(alert.queueId)}
-                  >
-                    {alert.queueName}
-                  </span>
+                  {onNavigate ? (
+                    <button
+                      type="button"
+                      className="font-medium text-sm cursor-pointer hover:underline"
+                      onClick={() => onNavigate(alert.queueId)}
+                    >
+                      {alert.queueName}
+                    </button>
+                  ) : (
+                    <span className="font-medium text-sm">{alert.queueName}</span>
+                  )}
                   <span className={`
                     text-xs px-1.5 py-0.5 rounded
                     ${alert.severity === 'critical' ? 'bg-destructive/20' : 'bg-warning/20'}

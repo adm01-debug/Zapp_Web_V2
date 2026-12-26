@@ -177,7 +177,7 @@ export function ContactSelectionStep({
         <div className="min-w-0 space-y-3">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input
+            <Input aria-label="Buscar contato por nome ou telefone"
               placeholder="Buscar contato por nome ou telefone..."
               value={contactSearch}
               onChange={(e) => onContactSearchChange(e.target.value)}

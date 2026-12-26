@@ -76,48 +76,53 @@ export function SLARuleFormDialog({ open, onOpenChange, scope, editingRule }: SL
   const scopeValue = useWatch({ control: form.control, name: 'scope' });
   const notificarNoAviso = useWatch({ control: form.control, name: 'metadata.notify_on_warning' });
 
-  const { data: companies = [] } = useQuery({
+  const { data: companies = [], isError: companiesFailed } = useQuery({
     queryKey: ['sla-scope-companies'],
     queryFn: async () => {
-      const { data } = await supabase.from('contacts').select('company').not('company', 'is', null);
+      const { data, error } = await supabase.from('contacts').select('company').not('company', 'is', null);
+      if (error) throw error;
       return [...new Set((data || []).map(d => d.company).filter(Boolean))] as string[];
     },
     enabled: open && scope === 'company',
   });
 
-  const { data: jobTitles = [] } = useQuery({
+  const { data: jobTitles = [], isError: jobTitlesFailed } = useQuery({
     queryKey: ['sla-scope-jobtitles'],
     queryFn: async () => {
-      const { data } = await supabase.from('contacts').select('job_title').not('job_title', 'is', null);
+      const { data, error } = await supabase.from('contacts').select('job_title').not('job_title', 'is', null);
+      if (error) throw error;
       return [...new Set((data || []).map(d => d.job_title).filter(Boolean))] as string[];
     },
     enabled: open && scope === 'job_title',
   });
 
-  const { data: queues = [] } = useQuery({
+  const { data: queues = [], isError: queuesFailed } = useQuery({
     queryKey: ['sla-scope-queues'],
     queryFn: async () => {
-      const { data } = await supabase.from('queues').select('id, name');
+      const { data, error } = await supabase.from('queues').select('id, name');
+      if (error) throw error;
       return data || [];
     },
     enabled: open && scope === 'queue',
   });
 
-  const { data: agents = [] } = useQuery({
+  const { data: agents = [], isError: agentsFailed } = useQuery({
     queryKey: ['sla-scope-agents'],
     queryFn: async () => {
-      const { data } = await supabase.from('profiles').select('id, name').eq('is_active', true);
+      const { data, error } = await supabase.from('profiles').select('id, name').eq('is_active', true);
+      if (error) throw error;
       return data || [];
     },
     enabled: open && scope === 'agent',
   });
 
-  const { data: contacts = [] } = useQuery({
+  const { data: contacts = [], isError: contactsFailed } = useQuery({
     queryKey: ['sla-scope-contacts', contactSearch],
     queryFn: async () => {
-      const { data } = await supabase.from('contacts').select('id, name, phone')
+      const { data, error } = await supabase.from('contacts').select('id, name, phone')
         .or(`name.ilike.${escapeOrFilterValue(`%${contactSearch}%`)},phone.ilike.${escapeOrFilterValue(`%${contactSearch}%`)}`)
         .limit(20);
+      if (error) throw error;
       return data || [];
     },
     enabled: open && scope === 'contact' && contactSearch.length >= 2,
@@ -148,13 +153,18 @@ export function SLARuleFormDialog({ open, onOpenChange, scope, editingRule }: SL
     onOpenChange(false);
   });
 
+  const scopeFailed = {
+    contact: contactsFailed, company: companiesFailed, job_title: jobTitlesFailed,
+    queue: queuesFailed, agent: agentsFailed, contact_type: false,
+  }[scope];
+
   const renderScopeSelector = () => {
     if (scope === 'contact') {
       return (
         <div className="space-y-2 mt-1">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input
+            <Input aria-label="Buscar por nome ou telefone"
               placeholder="Buscar por nome ou telefone..."
               value={contactSearch}
               onChange={e => setContactSearch(e.target.value)}
@@ -226,6 +236,9 @@ export function SLARuleFormDialog({ open, onOpenChange, scope, editingRule }: SL
           <div>
             <Label className="text-xs font-medium">{SCOPE_LABELS[scope]}</Label>
             {renderScopeSelector()}
+            {scopeFailed && (
+              <p role="alert" className="text-2xs text-destructive mt-1">Não foi possível carregar as opções. Feche e abra de novo.</p>
+            )}
             {errors.scope && <p className="text-2xs text-destructive mt-1">{errors.scope.message}</p>}
           </div>
 

@@ -69,7 +69,7 @@ function RotaErrorBoundary({ children }: { children: ReactNode }) {
         >
           <div className="max-w-md space-y-4">
             <p className="text-muted-foreground">
-              Nao foi possivel carregar esta tela. Tente de novo ou va para outra area.
+              Não foi possível carregar esta tela. Tente de novo ou vá para outra área.
             </p>
             <button
               onClick={() => setTentativa((n) => n + 1)}
@@ -113,7 +113,7 @@ export function AppRoutes() {
           <Route
             path="/queue/:id"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requiredRoles={["admin", "supervisor"]}>
                 <QueueDetails />
               </ProtectedRoute>
             }
@@ -121,7 +121,7 @@ export function AppRoutes() {
           <Route
             path="/queues/comparison"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requiredRoles={["admin", "supervisor"]}>
                 <QueuesComparison />
               </ProtectedRoute>
             }
@@ -129,7 +129,7 @@ export function AppRoutes() {
           <Route
             path="/sla"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requiredRoles={["admin", "supervisor"]}>
                 <SLADashboard />
               </ProtectedRoute>
             }
@@ -137,7 +137,7 @@ export function AppRoutes() {
           <Route
             path="/sla/history"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requiredRoles={["admin", "supervisor"]}>
                 <SLAHistory />
               </ProtectedRoute>
             }

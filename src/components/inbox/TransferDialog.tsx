@@ -289,7 +289,7 @@ export function TransferDialog({ open, onOpenChange, onTransfer, queueId, contac
           {/* Optional Message */}
           <div className="space-y-2">
             <Label>Mensagem (opcional)</Label>
-            <Textarea
+            <Textarea aria-label="Mensagem (opcional)"
               placeholder="Deixe uma mensagem para o próximo atendente..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}

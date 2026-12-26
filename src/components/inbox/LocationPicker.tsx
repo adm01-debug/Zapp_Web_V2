@@ -213,7 +213,7 @@ export function LocationPicker({ open, onOpenChange, onSend }: LocationPickerPro
               <div ref={addressComboRef} className="relative">
                   <div className="relative">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
-                    <Input
+                    <Input aria-label="Buscar endereço"
                       role="combobox"
                       aria-expanded={addressListOpen}
                       aria-controls={ADDRESS_LISTBOX_ID}

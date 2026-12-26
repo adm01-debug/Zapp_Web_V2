@@ -2,7 +2,6 @@ import {
   handleCors,
   errorResponse,
   jsonResponse,
-  isValidUUID,
   Logger,
   requireAuth,
   createAuthedClient,
@@ -14,6 +13,8 @@ import {
   type GenerateParams,
   type GenerateResult,
 } from "../_shared/ai-generate.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { AutomationSuggestReplySchema, readJsonBody } from "../_shared/request-contracts.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
 import { parseJsonObject } from "../_shared/ai-json.ts";
 import { buildKbSearchQuery } from "../_shared/kb-search.ts";
@@ -112,12 +113,6 @@ Responda APENAS com JSON, neste formato:
 {"suggestions":[{"text":"texto da resposta","article_id":"<id do artigo ou null>"}]}`;
 
 /** Corpo da chamada: só o `contact_id`. */
-function parseInput(raw: unknown): { contact_id: string } | null {
-  if (!raw || typeof raw !== "object") return null;
-  const id = (raw as { contact_id?: unknown }).contact_id;
-  return typeof id === "string" && isValidUUID(id) ? { contact_id: id } : null;
-}
-
 /**
  * Valida a saída crua do modelo SEM coagir nada (mesma regra do
  * `_shared/ai-response-contracts.ts`): forma errada é rejeitada, não corrigida.
@@ -185,15 +180,9 @@ export async function handleAutomationSuggestReply(
   const userId = extractUserIdFromRequest(req);
 
   try {
-    let rawBody: unknown;
-    try {
-      rawBody = await req.json();
-    } catch {
-      return errorResponse("Corpo JSON inválido.", 400, req);
-    }
-    const entrada = parseInput(rawBody);
-    if (!entrada) return errorResponse("contact_id ausente ou inválido.", 400, req);
-    const contactId = entrada.contact_id;
+    const parsed = parseOrReject(req, await readJsonBody(req), AutomationSuggestReplySchema);
+    if (parsed.ok === false) return parsed.response;
+    const contactId = parsed.data.contact_id;
 
     const getClient = deps.authedClient ??
       ((r: Request) => createAuthedClient(r) as unknown as Promise<AuthedClientLike>);
