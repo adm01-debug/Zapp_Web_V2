@@ -8,6 +8,12 @@ import { playTtsAudio, type TtsPlayback } from '../voice/playTtsAudio';
 import { logVoiceCommand } from '../voice/logVoiceCommand';
 import { withRetry, friendlyErrorMessage } from '../voice/retry';
 import { VOICE_SESSION_LIMITS, voiceSessionEndMessage, type VoiceSessionEndReason } from '../voice/voiceSessionLimits';
+import {
+  ehAcaoDeEscrita,
+  montarEscritaPendente,
+  executarEscrita,
+  type EscritaPendente,
+} from '../voice/acaoDeEscritaDeVoz';
 
 const SESSION_START_TIMEOUT_MS = 8000;
 const ERROR_RESET_DELAY_MS = 5000;
@@ -49,6 +55,12 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
    * antes o erro do TTS morria num `log.warn` e a tela não dizia nada.
    */
   const [ttsIssue, setTtsIssue] = useState<VoiceTtsIssue>('');
+  /**
+   * Escrita por voz (designação de conversa / criação de nota) nunca grava
+   * direto: fica pendente até o operador confirmar no diálogo.
+   */
+  const [escritaPendente, setEscritaPendente] = useState<EscritaPendente | null>(null);
+  const [gravandoEscrita, setGravandoEscrita] = useState(false);
 
   const onActionRef = useRef(options?.onAction);
   const onErrorRef = useRef(options?.onError);
@@ -219,7 +231,17 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
         success: true,
       });
 
-      onActionRef.current?.(result);
+      const escritaDetectada = result.data?.write;
+      if (ehAcaoDeEscrita(escritaDetectada)) {
+        const montada = montarEscritaPendente(escritaDetectada, String(result.data?.query ?? ''));
+        if (montada.ok) {
+          setEscritaPendente(montada.pendente);
+        } else {
+          onErrorRef.current?.(montada.motivo);
+        }
+      } else {
+        onActionRef.current?.(result);
+      }
 
       safeSetPhase('idle');
       autoRestartRef.current = setTimeout(() => {
@@ -429,7 +451,27 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
     setAgentResponse('');
     setError('');
     setTtsIssue('');
+    setEscritaPendente(null);
+    setGravandoEscrita(false);
   }, [scribe, clearAllTimers, safeSetPhase]);
+
+  const cancelarEscrita = useCallback(() => {
+    setEscritaPendente(null);
+  }, []);
+
+  const confirmarEscrita = useCallback(async () => {
+    if (!escritaPendente || gravandoEscrita) return;
+    const pendente = escritaPendente;
+    setGravandoEscrita(true);
+    try {
+      const authToken = await resolveAuthToken();
+      const desfecho = await executarEscrita(pendente, { supabaseUrl, authToken });
+      if (!desfecho.ok) onErrorRef.current?.(desfecho.mensagem);
+      if (mountedRef.current) setEscritaPendente(null);
+    } finally {
+      if (mountedRef.current) setGravandoEscrita(false);
+    }
+  }, [escritaPendente, gravandoEscrita, resolveAuthToken, supabaseUrl]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -457,5 +499,9 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
     stopSpeaking,
     replayResponse,
     reset,
+    escritaPendente,
+    gravandoEscrita,
+    confirmarEscrita,
+    cancelarEscrita,
   };
 }
