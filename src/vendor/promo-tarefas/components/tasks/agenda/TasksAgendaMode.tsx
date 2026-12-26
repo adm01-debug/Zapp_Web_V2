@@ -16,7 +16,9 @@ interface Props extends WorkItemCardActions {
   isLoading: boolean;
   /** Etapa 57: o QuickAdd da Agenda cria no dia selecionado. */
   onCreate: (input: WorkItemInput) => Promise<void>;
-  quickAddRef?: React.RefObject<HTMLInputElement | null>;
+  // @types/react 18 do hospedeiro não tem `RefObject<T | null>` (o kit é compilado
+  // com @types/react 19); o `useRef(null)` do TasksModule gera `RefObject<Input|null>`.
+  quickAddRef?: React.RefObject<HTMLInputElement | null> | React.RefObject<HTMLInputElement>;
   onOpen: (item: WorkItem) => void;
   onToggleDone: (item: WorkItem) => void;
   onMoveTo: (item: WorkItem, to: WorkItemStatus) => void;
@@ -142,7 +144,7 @@ export function TasksAgendaMode({
 
       {/* QuickAdd do dia selecionado (etapa 57) */}
       <QuickAdd
-        ref={quickAddRef}
+        ref={quickAddRef as React.RefObject<HTMLInputElement> | undefined}
         onAdd={onCreate}
         defaultStatus="todo"
         defaultDueDate={dueDoDia.toISOString()}

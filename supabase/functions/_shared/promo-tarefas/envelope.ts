@@ -19,6 +19,7 @@
  * coisa: cobra que `versao` venha explícita no corpo.
  */
 import { UUID } from './http.ts';
+import { campo, type CampoInvalido } from './validacao.ts';
 
 export const CABECALHO_CONTRATO = 'x-evento-contrato';
 export const CHAVE_PADRAO = 'ativa';
@@ -118,11 +119,16 @@ export function idsSemCorrelacao(ids: Record<string, string>): Record<string, st
 // -----------------------------------------------------------------------------
 // Correlação obrigatória (v2)
 // -----------------------------------------------------------------------------
-export type ModoEnvelope = 'v1' | 'v2';
+/**
+ * `v1` aceita o envelope antigo; `v2` recusa (422) o que falta do v2;
+ * `transicao` aceita o v1 mas avisa na resposta que ele está descontinuado
+ * (ver versionamento.ts) — o degrau entre os dois, para migrar sem quebrar.
+ */
+export type ModoEnvelope = 'v1' | 'v2' | 'transicao';
 
-/** PROMO_EVENTOS_ENVELOPE: `v2` cobra correlação; qualquer outra coisa = v1. */
+/** PROMO_EVENTOS_ENVELOPE: `v2` cobra correlação; `transicao` avisa; qualquer outra coisa = v1. */
 export function lerModoEnvelope(valor: string | undefined | null): ModoEnvelope {
-  return valor === 'v2' ? 'v2' : 'v1';
+  return valor === 'v2' || valor === 'transicao' ? valor : 'v1';
 }
 
 /** A correlação do evento, venha ela no topo do corpo ou dentro de `ids`. */
@@ -148,4 +154,24 @@ export function conferirEnvelopeV2(opts: {
   if (typeof quando !== 'string' || Number.isNaN(Date.parse(quando))) return 'ocorrido_em_ausente';
   if (Object.keys(idsSemCorrelacao(opts.ids)).length === 0) return 'ids_ausentes';
   return null;
+}
+
+/** O campo de cada falta do v2, para a recusa 422 no formato único. */
+export function camposDaFaltaV2(
+  codigo: string,
+  corpo: Record<string, unknown>,
+  correlacao_id?: string,
+): CampoInvalido[] {
+  switch (codigo) {
+    case 'correlacao_ausente':
+      return [campo('correlacao_id', correlacao_id ? 'formato_invalido' : 'obrigatorio')];
+    case 'contrato_versao_ausente':
+      return [campo('versao', corpo.versao === undefined || corpo.versao === null ? 'obrigatorio' : 'tipo_invalido')];
+    case 'ocorrido_em_ausente':
+      return [campo('ocorrido_em', typeof corpo.ocorrido_em === 'string' ? 'formato_invalido' : 'obrigatorio')];
+    case 'ids_ausentes':
+      return [campo('ids', 'vazio', 'nenhum id de negócio')];
+    default:
+      return [];
+  }
 }
