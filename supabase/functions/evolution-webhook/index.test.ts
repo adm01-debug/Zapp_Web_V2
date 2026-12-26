@@ -259,3 +259,78 @@ Deno.test("falha permanente + dead-letter indisponivel: 503 (nada some sem regis
     await falso.parar();
   }
 });
+
+// ---------------------------------------------------------------------------
+// L-44: eventos de status de inst?ncia com nomes legados n?o podem ser descartados
+// ---------------------------------------------------------------------------
+
+function chamarEventoDeInstancia(url: string, event: string, data: Record<string, unknown> = {}) {
+  return handleEvolutionWebhook(
+    new Request("http://localhost/functions/v1/evolution-webhook", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ event, instance: "INST-L44", instanceToken: TOKEN, data }),
+    }),
+  );
+}
+
+function escritasDaConexao(requisicoes: Requisicao[]): Record<string, unknown>[] {
+  return requisicoes
+    .filter((r) => r.metodo !== "GET" && r.caminho.includes("/rest/v1/whatsapp_connections"))
+    .map((r) => JSON.parse(r.corpo) as Record<string, unknown>)
+    .flatMap((corpo) => (Array.isArray(corpo) ? corpo : [corpo]));
+}
+
+Deno.test("L-44: LOGOUT_INSTANCE grava a conex?o como desconectada (n?o fica 'connected' mudo)", async () => {
+  const falso = iniciarSupabaseFalso();
+  try {
+    await withEnv(
+      {
+        SUPABASE_URL: falso.url,
+        SUPABASE_SERVICE_ROLE_KEY: "fake-service-role-local",
+        EVOLUTION_INSTANCE_TOKEN: TOKEN,
+        EVOLUTION_WEBHOOK_SECRET: undefined,
+        WEBHOOK_SECRET: undefined,
+        EVOLUTION_WEBHOOK_ENFORCE: undefined,
+      },
+      async () => {
+        invalidateConnectionCache();
+        const res = await chamarEventoDeInstancia(falso.url, "LOGOUT_INSTANCE");
+        assertEquals(res.status, 200, "evento leg?timo n?o pode ser recusado");
+
+        const escritas = escritasDaConexao(falso.requisicoes);
+        assert(escritas.length >= 1, "logout remoto precisa escrever o status da conex?o");
+        assertEquals(escritas[escritas.length - 1].status, "disconnected");
+      },
+    );
+  } finally {
+    await falso.parar();
+  }
+});
+
+Deno.test("L-44: STATUS_INSTANCE com status close desconecta a conex?o", async () => {
+  const falso = iniciarSupabaseFalso();
+  try {
+    await withEnv(
+      {
+        SUPABASE_URL: falso.url,
+        SUPABASE_SERVICE_ROLE_KEY: "fake-service-role-local",
+        EVOLUTION_INSTANCE_TOKEN: TOKEN,
+        EVOLUTION_WEBHOOK_SECRET: undefined,
+        WEBHOOK_SECRET: undefined,
+        EVOLUTION_WEBHOOK_ENFORCE: undefined,
+      },
+      async () => {
+        invalidateConnectionCache();
+        const res = await chamarEventoDeInstancia(falso.url, "STATUS_INSTANCE", { status: "close" });
+        assertEquals(res.status, 200, "evento leg?timo n?o pode ser recusado");
+
+        const escritas = escritasDaConexao(falso.requisicoes);
+        assert(escritas.length >= 1, "status de inst?ncia precisa escrever o status da conex?o");
+        assertEquals(escritas[escritas.length - 1].status, "disconnected");
+      },
+    );
+  } finally {
+    await falso.parar();
+  }
+});
