@@ -336,6 +336,60 @@ ${probe('direto', C_DIRETO)}
     '3 min ate a entrega nao estoura o prazo padrao de 5 min');
 });
 
+test('mensagem do cliente abre o ciclo sem resposta; a resposta fecha o mesmo ciclo (I091)', () => {
+  const file = '20261226152000_sla_abre_ciclo_na_mensagem_do_cliente.sql';
+  const id = (n) => `55555555-5555-5555-5555-55555555555${n}`;
+  const recebida = (n, minutos, extra = '') => `
+INSERT INTO public.messages (contact_id, sender, status, content, created_at${extra ? ', ' + extra.split('=')[0] : ''})
+VALUES ('${id(n)}', 'contact', 'received', 'oi', now() - interval '${minutos} minutes'${extra ? ', ' + extra.split('=')[1] : ''});`;
+  const ciclos = (rotulo, n) => `
+SELECT '${rotulo}', count(*) || '/' || count(*) FILTER (WHERE first_response_at IS NULL)
+  FROM public.conversation_sla WHERE contact_id = '${id(n)}';`;
+
+  const rows = runScenario(`
+ALTER TABLE public.contacts ADD COLUMN phone text, ADD COLUMN conversation_status text DEFAULT 'open',
+  ADD COLUMN deleted_at timestamptz;
+ALTER TABLE public.messages ADD COLUMN whatsapp_group_id uuid, ADD COLUMN is_deleted boolean DEFAULT false;
+CREATE TABLE public.whatsapp_groups (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), group_id text);
+CREATE ROLE anon; CREATE ROLE authenticated;
+INSERT INTO public.whatsapp_groups (group_id) VALUES ('5511900000004@g.us');
+INSERT INTO public.contacts (id, phone) SELECT ('55555555-5555-5555-5555-55555555555' || g)::uuid, '551190000000' || g
+  FROM generate_series(1, 8) g;
+UPDATE public.contacts SET deleted_at = now() WHERE id = '${id(3)}';
+UPDATE public.contacts SET conversation_status = 'resolved' WHERE id = '${id(5)}';
+${recebida(8, 30)}
+${ciclos('antes_da_migration', 8)}
+${fs.readFileSync(path.join(MIGRATIONS_DIR, file), 'utf8')}
+${recebida(1, 40)}${recebida(1, 30)}
+${ciclos('sem_resposta', 1)}
+SELECT 'espera_desde', round(extract(epoch FROM now() - first_message_at) / 60) FROM public.conversation_sla WHERE contact_id = '${id(1)}';
+INSERT INTO public.messages (contact_id, sender, agent_id, status, created_at, status_updated_at)
+VALUES ('${id(1)}', 'agent', '44444444-4444-4444-4444-444444444444', 'sent', now(), now());
+${ciclos('respondida', 1)}
+${recebida(1, 0)}
+${ciclos('segue_a_conversa', 1)}
+${recebida(2, 60 * 72)}${ciclos('importada_antiga', 2)}
+${recebida(3, 1)}${ciclos('lixeira', 3)}
+${recebida(4, 1)}${ciclos('grupo', 4)}
+${recebida(5, 1)}${ciclos('encerrada', 5)}
+${recebida(6, 1, 'is_deleted=true')}${ciclos('apagada', 6)}
+INSERT INTO public.messages (contact_id, sender, status, created_at, status_updated_at) VALUES ('${id(7)}', 'agent', 'delivered', now(), now());
+${recebida(7, 10)}${ciclos('ja_respondida', 7)}
+DROP TABLE public.whatsapp_groups;
+${recebida(8, 1)}
+SELECT 'falha_nao_derruba', count(*) FROM public.messages WHERE contact_id = '${id(8)}';
+  `);
+  assert.equal(rows.get('antes_da_migration'), '0/0', 'RED: antes, a conversa sem resposta nao existia');
+  assert.equal(rows.get('sem_resposta'), '1/1', 'duas mensagens seguidas abrem um so ciclo, sem resposta');
+  assert.equal(rows.get('espera_desde'), '40', 'o relogio corre desde a primeira mensagem');
+  assert.equal(rows.get('respondida'), '1/0', 'a resposta fecha a espera no mesmo ciclo');
+  assert.equal(rows.get('segue_a_conversa'), '1/0', 'a conversa em andamento nao abre outro ciclo');
+  for (const caso of ['importada_antiga', 'lixeira', 'grupo', 'encerrada', 'apagada', 'ja_respondida']) {
+    assert.equal(rows.get(caso), '0/0', `${caso} nao abre ciclo`);
+  }
+  assert.equal(rows.get('falha_nao_derruba'), '2', 'erro no SLA nunca impede a mensagem de entrar');
+});
+
 test('migration que define o trigger conserva o contrato (estatico)', () => {
   const file = lastDefiningFile(TRIGGER_FN);
   assert.ok(file, `nenhuma migration define public.${TRIGGER_FN}`);
