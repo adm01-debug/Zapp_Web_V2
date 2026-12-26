@@ -15,8 +15,39 @@ Gestão de departamento (membros, convites, WhatsApp, auditoria, "Entrar via có
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: Tudo por RPC segura; "Entrar via código"; admin acessa qualquer canal
 - **Existe hoje** (evidência da auditoria): Inacessível: TeamChatView.tsx:33-38 não passa canManageDepartments (botão em TeamConversationList.tsx:191); salvar WhatsApp grava na tabela inexistente department_whatsapp_configs com @ts-expect-error (useDepartmentManagement.ts:243-246); auditoria inserida direto com user.id (:144,165,189,213,248); membros por UPDATE em profiles (:185,209); leitura do modo por get_department_whatsapp_mode (20261009170000) ok; bloqueio de canal sem saída (TeamChatPanel.tsx:27,77-95 só "Solicite um convite")
-- **Falta**: Ligar UI à RPC get/set_department_whatsapp_config (F10 já no banco), convites, entrada por código, override de admin
+- **Falta**: nada — os cinco sub-itens (RPC de WhatsApp, convites, entrada por código, override de admin, auditoria por RPC) estão entregues. Ver "Reverificado (12/12/2026)".
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Reverificado (12/12/2026) — entrega dos sub-itens que faltavam
+
+Conferência contra o código da `main` e contra o banco de produção (`tnnnlkbymytvtqngbbqh`).
+
+**Já estava entregue** (o texto de "Existe hoje" é da auditoria de 12/10 e ficou velho):
+
+- Botão de gestão ligado: `TeamChatView.tsx:137` passa `canManageDepartments={adminDepartamentos === true}`,
+  vindo de `useCRMAdminAccess()` (`src/hooks/crm/useCRMAdminAccess.ts:5`, RPC `is_admin_or_supervisor`).
+- WhatsApp pela RPC: `useDepartmentManagement.ts:122` lê `get_department_whatsapp_config` e `:258` grava por
+  `set_department_whatsapp_config`; a tabela `department_whatsapp_configs` não é mais tocada.
+- Convites: `DepartmentInvitesView.tsx` (criar/copiar/apagar por `create_department_invite` +
+  `delete_department_invite`) e `DepartmentMembersView.tsx` (`add_department_member`/`remove_department_member`).
+- Auditoria por RPC: `DepartmentAuditView.tsx` + as RPCs de departamento gravam o log.
+- Entrar via código: `EnterDepartmentByCode.tsx` → `useRedeemDepartmentInvite` → `accept_department_invite`.
+- Quem não tem código: `RequestDepartmentAccess.tsx` → `request_department_access`.
+
+**O gap real que sobrou** — "admin acessa qualquer canal":
+
+- A lista mostrava o canal de departamento para admin (policy SELECT de `team_conversations` aceita
+  `is_admin_or_supervisor(auth.uid())`), mas abrir o canal caía em "Conteúdo Protegido"
+  (`TeamChatPanel.tsx:35`, gate só por `profile.department_id`) e a policy SELECT de `team_messages` só
+  reconhecia membro, então o admin veria a conversa aberta e sem nenhuma mensagem.
+- Entregue: `TeamChatPanel` considera `useCRMAdminAccess() === true` como acesso de leitura, e a migration
+  `20261213090000_tc005_admin_le_canais_de_departamento.sql` alinha a policy de leitura de `team_messages`
+  (`... OR is_admin_or_supervisor(auth.uid())`). **O INSERT continua exigindo vínculo**: o admin lê para
+  auditar, não escreve no canal alheio.
+- Teste: `TeamChatPanel.nao-membro.test.tsx` → "TC-005: admin/supervisor abre o canal de outro departamento".
+
+**Pendência externa (não é código)**: decidir se o admin deve ver esses canais também na aba de busca e nos
+relatórios de TMA por departamento; hoje o acesso é ao canal aberto.
 
 ## Camadas afetadas
 
@@ -54,3 +85,4 @@ Nada a implementar. O `@ts-expect-error` citado pela auditoria foi removido em r
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO
 <!-- origem 3970 --> - **Em andamento**: PR #3837 + PR #3881 (trata deste item; conferir o estado antes de refazer)
+<!-- origem 3881 --> - **Estado**: IMPLEMENTADO
