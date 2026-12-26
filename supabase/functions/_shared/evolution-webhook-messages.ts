@@ -1151,6 +1151,26 @@ export async function handleOutgoingWhatsAppMessage(
 
   if (msgError) { console.error('[FROM_ME] Error inserting outgoing message:', msgError); return; }
   await supabase.from('contacts').update({ updated_at: new Date().toISOString() }).eq('id', contact.id);
+
+  // IA-108c: chegar aqui significa mensagem digitada no APARELHO — o envio do
+  // sistema sempre deixa a linha 'sending' antes do eco, então esta linha é nova.
+  // É intervenção humana: sem os dois guards acima (`assigned_to`), a conversa
+  // sem atendente continuava com o robô L1 respondendo por cima. Grava a posse
+  // do atendente por 30 min (mesmo prazo do `hold_conversation` da tela).
+  // Nunca lança: a mensagem já está gravada e o webhook não pode cair por isso.
+  try {
+    const { error: posseErr } = await supabase.rpc('hold_conversation_from_device', {
+      p_contact_id: contact.id,
+      p_connection_id: connection.id,
+      p_owner_user_id: contact.assigned_to ?? null,
+      p_minutes: 30,
+    });
+    if (posseErr) {
+      console.warn('[FROM_ME] posse da conversa nao registrada:', posseErr.code, posseErr.message);
+    }
+  } catch (posseThrew) {
+    console.warn('[FROM_ME] hold_conversation_from_device threw:', posseThrew instanceof Error ? posseThrew.message : String(posseThrew));
+  }
 }
 
 // deno-lint-ignore no-explicit-any
