@@ -75,6 +75,33 @@ async function fatorTotpPendente(): Promise<{ factorId?: string; error?: boolean
   }
 }
 
+/**
+ * E032: registra a prova de identidade que a RPC sensível exige. O servidor só
+ * aceita a janela de `reauth_confirmations` se ela tiver sido criada agora —
+ * `valid_until` no futuro distante não serve de atalho, porque a linha nasce
+ * com `confirmed_at = now()` na própria função.
+ */
+async function registrarProvaDeIdentidade(): Promise<boolean> {
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user?.id) return false;
+    const agora = new Date();
+    const { error } = await supabase
+      .from('reauth_confirmations')
+      .upsert(
+        {
+          user_id: user.id,
+          confirmed_at: agora.toISOString(),
+          valid_until: new Date(agora.getTime() + 10 * 60 * 1000).toISOString(),
+        },
+        { onConflict: 'user_id' },
+      );
+    return !error;
+  } catch {
+    return false;
+  }
+}
+
 export function useReauthentication() {
   const [isReauthenticating, setIsReauthenticating] = useState(false);
   const [showReauthDialog, setShowReauthDialog] = useState(false);
@@ -181,6 +208,22 @@ export function useReauthentication() {
     }
 
     setShowReauthDialog(false);
+
+    // Sem a prova gravada, a ação sensível do servidor vai recusar com
+    // `recent_authentication_required` — melhor parar aqui e dizer por quê do
+    // que deixar o callback falhar com um erro que parece do recurso.
+    if (pendingAction === 'admin_action') {
+      const provaOk = await registrarProvaDeIdentidade();
+      if (!provaOk) {
+        setPendingAction(null);
+        setPendingCallback(null);
+        return {
+          ok: false,
+          motivo: 'indisponivel',
+          mensagem: 'Identidade confirmada, mas não foi possível registrar a prova. Tente a ação novamente.',
+        };
+      }
+    }
 
     if (pendingCallback) {
       try {

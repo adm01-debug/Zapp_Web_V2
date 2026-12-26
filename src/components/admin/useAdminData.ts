@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { describeAccessError, isAccessDeniedError } from '@/lib/rlsError';
 import type { AppRole } from '@/hooks/system/useUserRole';
 import { invokeEdge, readEdgeError } from '@/lib/invokeEdge';
+import { useReauthentication } from '@/hooks/auth/useReauthentication';
 
 const log = getLogger('useAdminData');
 
@@ -179,7 +180,16 @@ export interface AuditLogFilter {
   pageSize?: number;
 }
 
-export function useAdminData(activeTab: 'users' | 'audit' | 'identidades' | 'departamentos' | 'crm' | 'cron' | 'ia', auditFilter?: AuditLogFilter) {
+export function useAdminData(activeTab: 'users' | 'audit' | 'identidades' | 'departamentos' | 'crm' | 'cron' | 'ia', auditFilter?: AuditLogFilter, podeExecutarAcaoCritica?: boolean) {
+  // E032: prova de identidade recente para as ações administrativas sensíveis.
+  const {
+    isReauthenticating: confirmandoIdentidade,
+    showReauthDialog: pedindoIdentidade,
+    confirmReauth: confirmarProva,
+    cancelReauth: cancelarProva,
+    requireReauth: confirmarIdentidade,
+  } = useReauthentication();
+
   const [users, setUsers] = useState<UserWithRole[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditLog[]>([]);
   const [auditTotal, setAuditTotal] = useState(0);
@@ -307,20 +317,36 @@ export function useAdminData(activeTab: 'users' | 'audit' | 'identidades' | 'dep
     setLoading(false);
   }, [activeTab, auditFrom, auditTo, auditPage, auditPageSize]);
 
+  // E032: as RPCs sensíveis (`admin_set_role`, `admin_add_role`,
+  // `admin_remove_role`, `admin_set_user_active`) exigem prova de identidade
+  // recente e recusam com `recent_authentication_required`. Quando a tela já
+  // confirmou a senha (o `ReauthDialog` gravou a prova), a ação segue direto;
+  // sem a prova, esta função abre o diálogo em vez de deixar a RPC falhar.
+  const exigirIdentidade = useCallback(async (acao: () => Promise<void>) => {
+    if (podeExecutarAcaoCritica) {
+      await acao();
+      return;
+    }
+    await confirmarIdentidade('admin_action', acao);
+  }, [podeExecutarAcaoCritica, confirmarIdentidade]);
+
   // R2-AUTH-008 (item 74): a troca de papel vai pela RPC atômica
   // `admin_set_role` (SECURITY DEFINER). O caminho delete+insert era
   // não-transacional — se o INSERT falhava depois do DELETE, o usuário
   // ficava sem role. A RPC exige JWT real, autoriza só admin, protege
   // auto-rebaixamento e o último administrador, e faz INSERT/UPDATE atômico.
+  // E032: além disso, exige prova de identidade recente.
   const handleRoleChange = useCallback(async (userId: string, newRole: AppRole) => {
-    const { error } = await supabase.rpc('admin_set_role', { _user_id: userId, _role: newRole });
-    if (error) {
-      toast.error(roleChangeErrorMessage(error));
-      return;
-    }
-    toast.success(`Usuário agora é ${roleConfig[newRole].label}.`);
-    fetchData();
-  }, [fetchData]);
+    await exigirIdentidade(async () => {
+      const { error } = await supabase.rpc('admin_set_role', { _user_id: userId, _role: newRole });
+      if (error) {
+        toast.error(roleChangeErrorMessage(error));
+        return;
+      }
+      toast.success(`Usuário agora é ${roleConfig[newRole].label}.`);
+      fetchData();
+    });
+  }, [exigirIdentidade, fetchData]);
 
   const handleToggleActive = useCallback(async (user: UserWithRole) => {
     // R2-AUTH-004 (item 6): desativar deve depender da operação server-side
@@ -343,26 +369,33 @@ export function useAdminData(activeTab: 'users' | 'audit' | 'identidades' | 'dep
     }
     togglingRef.current.add(user.id);
     try {
-      const { error } = await supabase
-        .from('profiles')
-        .update({ is_active: !deactivating })
-        .eq('id', user.id);
-      if (error) {
-        toast.error('Erro ao atualizar status');
-        return;
-      }
-      if (deactivating) {
-        toast.success(
-          'Usuário desativado. As sessões foram revogadas agora; um token de acesso já emitido pode continuar válido até expirar.'
-        );
-      } else {
-        toast.success('Usuário reativado. Nenhuma sessão foi criada.');
-      }
-      fetchData();
+      // E032: desativar/reativar vai pela RPC `admin_set_user_active`, que
+      // confere a prova de identidade, recusa desativar a si mesmo e recusa
+      // deixar a instalação sem administrador ativo. O UPDATE direto em
+      // `profiles` contornava esses três pisos.
+      const executar = async () => {
+        const { error } = await supabase.rpc('admin_set_user_active', {
+          _user_id: user.id,
+          _active: !deactivating,
+        });
+        if (error) {
+          toast.error(roleChangeErrorMessage(error));
+          return;
+        }
+        if (deactivating) {
+          toast.success(
+            'Usuário desativado. As sessões foram revogadas agora; um token de acesso já emitido pode continuar válido até expirar.'
+          );
+        } else {
+          toast.success('Usuário reativado. Nenhuma sessão foi criada.');
+        }
+        fetchData();
+      };
+      await exigirIdentidade(executar);
     } finally {
       togglingRef.current.delete(user.id);
     }
-  }, [fetchData, users]);
+  }, [exigirIdentidade, fetchData, users]);
 
   const handleSaveUser = useCallback(async (
     editingUser: UserWithRole,
@@ -516,6 +549,10 @@ export function useAdminData(activeTab: 'users' | 'audit' | 'identidades' | 'dep
   }, [fetchData]);
 
   return {
+    confirmandoIdentidade,
+    pedindoIdentidade,
+    confirmarProva,
+    cancelarProva,
     users,
     auditLogs,
     auditTotal,

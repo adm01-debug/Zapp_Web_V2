@@ -28,9 +28,11 @@ interface AdminUsersTableProps {
   onEditUser: (user: UserWithRole) => void;
   /** Texto do estado vazio (nenhum usuário após busca/consulta). */
   emptyMessage?: string;
+  /** E032: identidade já confirmada nesta janela — as ações não pedem senha de novo. */
+  jaConfirmado?: boolean;
 }
 
-export function AdminUsersTable({ users, isAdmin, onRoleChange, onToggleActive, onEditUser, emptyMessage = 'Nenhum usuário cadastrado.' }: AdminUsersTableProps) {
+export function AdminUsersTable({ users, isAdmin, onRoleChange, onToggleActive, onEditUser, emptyMessage = 'Nenhum usuário cadastrado.', jaConfirmado = false }: AdminUsersTableProps) {
   // Desativar é destrutivo (revoga sessões ativas na hora) e precisa de
   // confirmação explícita, igual ao fluxo de remover role em RolesPage —
   // reativar não é destrutivo e segue direto.
@@ -121,7 +123,7 @@ export function AdminUsersTable({ users, isAdmin, onRoleChange, onToggleActive, 
                         <Button variant="ghost" size="icon" className="w-8 h-8" onClick={() => onEditUser(user)} aria-label={`Editar ${nome}`}>
                           <Edit className="w-4 h-4" />
                         </Button>
-                        <ForceLogoutButton userId={user.user_id} userName={user.name} />
+                        <ForceLogoutButton userId={user.user_id} userName={user.name} jaConfirmado={jaConfirmado} />
                         <Switch
                           checked={user.is_active !== false}
                           onCheckedChange={(checked) => {

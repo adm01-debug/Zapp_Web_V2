@@ -53,7 +53,7 @@ describe('useRolesPageState — atribuir/remover role pela RPC admin_set_role', 
     mockRpc.mockResolvedValue({ data: [], error: null });
   });
 
-  it('handleAddRole chama admin_set_role e NÃO insere direto em user_roles', async () => {
+  it('handleAddRole chama admin_add_role (prova de identidade) e NÃO insere direto em user_roles', async () => {
     const { result } = renderHook(() => useRolesPageState());
     await waitFor(() => expect(result.current.loading).toBe(false));
 
@@ -66,13 +66,13 @@ describe('useRolesPageState — atribuir/remover role pela RPC admin_set_role', 
       await result.current.handleAddRole();
     });
 
-    expect(mockRpc).toHaveBeenCalledWith('admin_set_role', { _user_id: 'auth-1', _role: 'supervisor' });
+    expect(mockRpc).toHaveBeenCalledWith('admin_add_role', { _user_id: 'auth-1', _role: 'supervisor' });
     expect(mockInsert).not.toHaveBeenCalled();
     await waitFor(() => expect(toast.success).toHaveBeenCalledTimes(1));
     expect(toast.error).not.toHaveBeenCalled();
   });
 
-  it('handleRemoveRole chama admin_set_role (rebaixa para agent) e NÃO deleta direto a row', async () => {
+  it('handleRemoveRole chama admin_remove_role (rebaixa para agent) e NÃO deleta direto a row', async () => {
     const { result } = renderHook(() => useRolesPageState());
     await waitFor(() => expect(result.current.loading).toBe(false));
 
@@ -84,7 +84,7 @@ describe('useRolesPageState — atribuir/remover role pela RPC admin_set_role', 
       await result.current.handleRemoveRole();
     });
 
-    expect(mockRpc).toHaveBeenCalledWith('admin_set_role', { _user_id: 'auth-2', _role: 'agent' });
+    expect(mockRpc).toHaveBeenCalledWith('admin_remove_role', { _user_id: 'auth-2' });
     expect(mockDelete).not.toHaveBeenCalled();
     await waitFor(() => expect(toast.success).toHaveBeenCalledTimes(1));
     expect(toast.error).not.toHaveBeenCalled();

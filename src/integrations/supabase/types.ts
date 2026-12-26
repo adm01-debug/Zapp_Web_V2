@@ -8991,6 +8991,30 @@ export type Database = {
         }
         Relationships: []
       }
+      reauth_confirmations: {
+        Row: {
+          confirmed_at: string
+          created_at: string
+          method: string
+          user_id: string
+          valid_until: string
+        }
+        Insert: {
+          confirmed_at?: string
+          created_at?: string
+          method?: string
+          user_id: string
+          valid_until: string
+        }
+        Update: {
+          confirmed_at?: string
+          created_at?: string
+          method?: string
+          user_id?: string
+          valid_until?: string
+        }
+        Relationships: []
+      }
       reconnection_logs: {
         Row: {
           attempt: number
@@ -15453,6 +15477,33 @@ export type Database = {
           runs_24h: number
           schedule: string
         }[]
+      }
+      admin_add_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: {
+          out_new_role: Database["public"]["Enums"]["app_role"]
+          out_old_role: Database["public"]["Enums"]["app_role"]
+          out_user_id: string
+        }[]
+      }
+      admin_remove_role: {
+        Args: { _user_id: string }
+        Returns: {
+          out_new_role: Database["public"]["Enums"]["app_role"]
+          out_old_role: Database["public"]["Enums"]["app_role"]
+          out_user_id: string
+        }[]
+      }
+      admin_set_user_active: {
+        Args: { _active: boolean; _user_id: string }
+        Returns: undefined
+      }
+      require_recent_reauth: {
+        Args: { p_action: string }
+        Returns: undefined
       }
       admin_set_role: {
         Args: {
