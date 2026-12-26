@@ -104,7 +104,7 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
     return (
       <div className="flex flex-col h-full w-full relative">
         <TeamChatHeader conversation={conversation} showDetails={showDetails} voiceId={s.tts.voiceId} speed={s.tts.speed}
-          onlineCount={s.onlineNames.length} onlineNames={s.onlineNames}
+          onlineCount={s.onlineNames?.length ?? 0} onlineNames={s.onlineNames ?? []}
           showSearch={false} isMuted={s.isMuted} onBack={onBack} onToggleDetails={onToggleDetails}
           onVoiceChange={s.tts.setVoiceId} onSpeedChange={s.tts.setSpeed} />
         <div className="flex-1 flex flex-col items-center justify-center gap-4 p-8 bg-muted/5">
