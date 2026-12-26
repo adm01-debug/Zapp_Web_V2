@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "2990c5868901cc0b296fed3550ffd7a637f48870",
+  "sha": "2f6609c7eb2d8400034d35301183b77c03d1bcac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-26 05:56 UTC",
-  "files_total": 15508,
+  "generated_at": "2026-12-26 07:12 UTC",
+  "files_total": 15509,
   "code_files": 8919,
   "code_lines": 1363413
  },
@@ -491304,10 +491304,26 @@
   }
  },
  "git": {
-  "sha": "2990c5868901cc0b296fed3550ffd7a637f48870",
+  "sha": "2f6609c7eb2d8400034d35301183b77c03d1bcac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "2f6609c7",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(talkx): registro de etapas canceladas no placar V4 (D3/D9) (#4351)",
+    "files": []
+   },
+   {
+    "sha": "2dede240",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): mede as 292 branches remotas e prova que nada está fora de cobertura (#4348)",
+    "files": [
+     "analise-prs/AUDITORIA-BRANCHES-261221.md"
+    ]
+   },
    {
     "sha": "2990c586",
     "date": "2026-12-26",
@@ -491628,24 +491644,6 @@
     "files": [
      "supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql"
     ]
-   },
-   {
-    "sha": "1e46b337",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(sla): grava a primeira resposta no ciclo aberto em vez de criar um ciclo novo a cada resposta (#4322)",
-    "files": [
-     "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql"
-    ]
-   },
-   {
-    "sha": "fe4ea676",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(sla): reabrir uma conversa apaga a marca de SLA furado de todos os ciclos anteriores (#4316)",
-    "files": [
-     "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -491672,6 +491670,10 @@
    [
     "supabase/schema-catalog.json",
     2
+   ],
+   [
+    "analise-prs/AUDITORIA-BRANCHES-261221.md",
+    1
    ],
    [
     ".env.example",
@@ -491723,10 +491725,6 @@
    ],
    [
     "src/components/inbox/chat/MessageBubble.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/MessageBubble.saveReceivedSticker.test.tsx",
     1
    ]
   ]

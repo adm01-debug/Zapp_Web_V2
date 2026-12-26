@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(talkx): registro de etapas canceladas no placar V4 (D3/D9) (#4351)",
+   "docs(auditoria): mede as 292 branches remotas e prova que nada está fora de cobertura (#4348)",
    "feat(link): Zapp busca o rascunho do deep link em draft_url (#4086) (#4344)",
    "feat(copilot): liga guarda de negociação e urgência honesta do RADAR (CV-084/116) (#3964)",
-   "feat(talkx): import de TXT na lista de supressao (resgate X183/w4116) (#4604)",
-   "fix(e2e): estabiliza o teste de acessibilidade do dashboard (#4490)",
-   "fix(inbox): atendente comum não conseguia salvar figurinha recebida (#4334)"
+   "feat(talkx): import de TXT na lista de supressao (resgate X183/w4116) (#4604)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

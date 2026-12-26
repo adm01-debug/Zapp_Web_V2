@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2990c5868901cc0b296fed3550ffd7a637f48870",
+  "commit": "2f6609c7eb2d8400034d35301183b77c03d1bcac",
   "branch": "main",
-  "data_commit": "2026-12-26T05:54:53Z",
+  "data_commit": "2026-12-26T06:57:01Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "2f6609c7",
+    "data": "2026-12-26",
+    "assunto": "feat(talkx): registro de etapas canceladas no placar V4 (D3/D9) (#4351)"
+   },
+   {
+    "sha": "2dede240",
+    "data": "2026-12-26",
+    "assunto": "docs(auditoria): mede as 292 branches remotas e prova que nada está fora de cobertura (#4348)"
+   },
    {
     "sha": "2990c586",
     "data": "2026-12-26",
@@ -121,19 +131,9 @@
     "sha": "df312821",
     "data": "2026-12-24",
     "assunto": "feat(ia060): telemetria de utilidade da IA e aba Utilidade da IA no admin (#4556)"
-   },
-   {
-    "sha": "252515eb",
-    "data": "2026-12-24",
-    "assunto": "fix(db): liga security_invoker nas views evento_fila_saude e pode_fechar_sinais_pendentes (#4343)"
-   },
-   {
-    "sha": "f3d7d6b5",
-    "data": "2026-12-24",
-    "assunto": "Declara no schema que o deny-all de 10 tabelas e intencional (#4342)"
    }
   ],
-  "arquivos_mudados_7d": 483,
+  "arquivos_mudados_7d": 484,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -181,11 +181,11 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 157
+    "mudancas": 156
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 152
+    "mudancas": 151
    },
    {
     "pasta": "src/lib/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15644,
+  "arquivos_total": 15645,
   "arquivos_codigo": 5725,
   "linhas_codigo": 1053165,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 3157,
   "workflows": 26,
   "scripts": 477,
-  "docs_md": 4079
+  "docs_md": 4080
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
