@@ -1811,6 +1811,7 @@ jobs:
             scripts/db-audit/talkx-overview-stats.test.sh
             scripts/db-audit/talkx-purge-nao-falsa-falha.test.sh
             scripts/db-audit/talkx-segment-library-stats.test.sh
+            scripts/db-audit/talkx-template-status-archive.test.sh
             scripts/db-audit/talkx-v23-draft-step.test.sh
             scripts/db-audit/talkx-v25-owner.test.sh
             scripts/db-audit/talkx-v26-template-version.test.sh
