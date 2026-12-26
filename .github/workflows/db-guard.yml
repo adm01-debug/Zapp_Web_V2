@@ -311,6 +311,10 @@ jobs:
       - name: Testar normalizacao deterministica dos tipos gerados
         run: bash scripts/db-audit/gen-types.test.sh
 
+      # E004: os tokens cifrados do Gmail nao podem ser lidos pelo usuario logado.
+      - name: Provar colunas de token do Gmail fora do alcance do usuario
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/gmail-token-columns.test.sh
+
       # Sem DESTINO_URL: valida nomes, duplicatas e conteudo local das
       # migrations, mas nao consulta schema_migrations.
       - name: Validar migrations localmente
