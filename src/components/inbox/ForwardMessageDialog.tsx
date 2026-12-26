@@ -20,6 +20,9 @@ import type { ForwardMediaItem } from '@/hooks/chat/useForwardMedia';
 import { forwardConfirmMessage, forwardLimitError, needsForwardConfirmation } from '@/lib/forward-limits';
 import { useMediaPrivacy } from '@/hooks/copilot/useMediaPrivacy';
 
+/** A lista desenha só os primeiros; a busca alcança todos os contatos carregados. */
+const MAX_VISIBLE_CONTACTS = 100;
+
 export interface ForwardMessageDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -184,7 +187,7 @@ export function ForwardMessageDialog({
                 ) : (
                   <div className="space-y-1">
                     <AnimatePresence>
-                      {fwd.filteredContacts.map((contact, i) => {
+                      {fwd.filteredContacts.slice(0, MAX_VISIBLE_CONTACTS).map((contact, i) => {
                         const isSelected = fwd.selectedContacts.includes(contact.id);
                         return (
                           <motion.button key={contact.id} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.02 }}
@@ -205,6 +208,11 @@ export function ForwardMessageDialog({
                         );
                       })}
                     </AnimatePresence>
+                    {fwd.filteredContacts.length > MAX_VISIBLE_CONTACTS && (
+                      <p className="py-3 text-center text-xs text-muted-foreground">
+                        Mostrando {MAX_VISIBLE_CONTACTS} de {fwd.filteredContacts.length.toLocaleString('pt-BR')} contatos. Busque por nome ou telefone para achar os demais.
+                      </p>
+                    )}
                   </div>
                 )}
               </ScrollArea>
