@@ -11,6 +11,8 @@ import { toast } from 'sonner';
 import { format, subDays } from 'date-fns';
 import { CHURN_INDEX_METHOD, computeChurnRisk } from './churnRisk';
 import type { ChurnRisk } from './churnRisk';
+import { fetchContactEngagement } from '@/services/churnEngagement';
+import type { ContactEngagement } from '@/services/churnEngagement';
 import { InfoOriginBadge } from '@/components/ui/info-origin-badge';
 import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
@@ -34,7 +36,7 @@ interface AiChurnResult {
   contactId: string;
   riskScore: number;
   riskLevel: ChurnRisk['riskLevel'];
-  daysSinceLastMessage: number;
+  daysSinceLastMessage: number | null;
   totalMessageCount?: number;
   reasons?: string[];
 }
@@ -61,14 +63,27 @@ export function ChurnPredictionDashboard() {
       // Fetch contacts with their latest messages
       const { data: contacts, error } = await supabase
         .from('contacts')
-        .select('id, name, phone, ai_sentiment, updated_at, created_at')
-        .order('updated_at', { ascending: true })
+        .select('id, name, phone, ai_sentiment, created_at')
+        .order('created_at', { ascending: true })
         .limit(500);
 
       if (error) throw error;
 
+      // IA-111: a inatividade vem da última MENSAGEM (mesma fonte do servidor).
+      // Antes vinha de `updated_at` e qualquer edição de cadastro zerava o risco.
+      const ids = (contacts || []).map((c) => c.id);
+      let engagementByContact: Record<string, ContactEngagement> = {};
+      try {
+        engagementByContact = await fetchContactEngagement(ids);
+      } catch {
+        // Sem a leitura de mensagens, a lista continua: cada linha dirá que não há
+        // histórico de interação em vez de inventar inatividade pelo cadastro.
+      }
+
       const now = new Date();
-      const churnRisks: ChurnRisk[] = (contacts || []).map((contact) => computeChurnRisk(contact, now));
+      const churnRisks: ChurnRisk[] = (contacts || []).map((contact) =>
+        computeChurnRisk(contact, now, engagementByContact[contact.id] ?? { lastMessageAt: null }),
+      );
 
       // Sort by risk score descending
       churnRisks.sort((a, b) => b.riskScore - a.riskScore);
@@ -281,7 +296,9 @@ export function ChurnPredictionDashboard() {
                     </div>
                     <div className="text-right shrink-0">
                       <p className="text-xs text-muted-foreground">
-                        {risk.daysSinceLastMessage}d sem contato
+                        {risk.daysSinceLastMessage === null
+                          ? 'sem interação registrada'
+                          : `${risk.daysSinceLastMessage}d sem contato`}
                       </p>
                       <div className="flex flex-wrap gap-1 mt-1 justify-end">
                         {risk.reasons.slice(0, 2).map((reason, i) => (
