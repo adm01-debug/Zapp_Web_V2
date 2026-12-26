@@ -1967,6 +1967,17 @@ jobs:
           BUCKETS_CHAT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/buckets-stickers-team-chat-files.test.sh
+      # E034 (X367): os buckets `stickers`/`custom-emojis` liberavam leitura/escrita do bucket
+      # inteiro (qualquer logado baixava e sobrescrevia figurinha pessoal alheia) e public.stickers
+      # tinha USING(true) em SELECT/INSERT/UPDATE/DELETE. O teste aplica a migration real num
+      # PostgreSQL 17 descartavel e prova RED/GREEN por papel: B nao ve, nao edita e nao apaga a
+      # figurinha pessoal de A, ve a compartilhada, admin modera, e cada um so lista/solta arquivo
+      # na propria pasta. Recria auth/storage/profiles — container proprio, SKIP_DOCKER_SHIM=1.
+      - name: Provar privacidade das figurinhas pessoais e das pastas de storage (E034/X367)
+        env:
+          X367_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x367-figurinhas-privadas.test.sh
       # t_d3c1981f (auditoria de paridade V3->V2, achado chat-2): RLS de
       # scheduled_messages/whisper_messages nao olhava a visibilidade do contato nem a
       # permissao de envio. O teste aplica a migration real num PostgreSQL 17 descartavel,
