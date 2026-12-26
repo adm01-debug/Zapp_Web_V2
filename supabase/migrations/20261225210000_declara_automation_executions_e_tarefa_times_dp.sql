@@ -34,6 +34,19 @@
 --     talkx_template_metrics -> talkx_template_library_stats / talkx_template_stats;
 --   * sobram DUAS sem uso e sem sucessora, declaradas aqui no mesmo padrao.
 --
+-- A varredura cobriu ainda VIEWS (17) e EDGE FUNCTIONS (102).
+--   views: 15 citadas em src/ ou supabase/functions/. Das 2 restantes,
+--     talkx_campaign_optouts ja tem COMMENT e e usada por 1 funcao; sobra
+--     pode_fechar_sinais_pendentes, sem comentario, sem funcao, sem view e sem
+--     citacao no codigo — declarada aqui.
+--   edges: 79 citadas em src/. Das 23 restantes, 20 tem chamador identificado
+--     (cron por URL, cron por RPC intermediaria como csat-dispatch-tick ->
+--     trigger_csat_dispatch(), outra edge, workflow ou rewrite do vercel.json
+--     no caso de csp-report). Sobram elevenlabs-agent-token,
+--     send-rate-limit-alert e external-db-bridge, as tres sem cron e sem funcao
+--     do banco que as chame; sao pendencias ja registradas e nao se resolvem
+--     com COMMENT em objeto de banco.
+--
 -- Esta migration nao cria, altera nem remove objeto: so grava a declaracao.
 --
 -- MEDIDO EM PRODUCAO (tnnnlkbymytvtqngbbqh, so leitura, 26/12/2026)
@@ -75,6 +88,7 @@
 -- COMMENT ON TABLE public.tarefa_times_dp IS NULL;
 -- COMMENT ON FUNCTION public.conversation_closure_day(timestamptz) IS NULL;
 -- COMMENT ON FUNCTION public.register_conversation_ownership(uuid, uuid) IS NULL;
+-- COMMENT ON VIEW public.pode_fechar_sinais_pendentes IS NULL;
 
 COMMENT ON TABLE public.automation_executions IS
   'Trilha de execucao das automacoes: uma linha por disparo, com trigger_type, event_key, matched_keyword e o que foi planejado, aplicado e pulado (actions_planned/applied/skipped em jsonb) mais o erro, quando houve. Escrita por run_automations (SECURITY DEFINER); leitura so de admin ou supervisor, pela policy "Authenticated can view automation executions". [SEM TELA: intencional por ora] O historico tem leitor natural em src/components/automations/AutomationsManager.tsx, mas em 26/12/2026 public.automations tem 0 linhas — sem automacao cadastrada o painel abriria vazio. Rever quando a primeira automacao for cadastrada.';
@@ -108,3 +122,7 @@ BEGIN
   END LOOP;
 END
 $$;
+
+-- A unica view sem comentario e sem consumidor.
+COMMENT ON VIEW public.pode_fechar_sinais_pendentes IS
+  'Sinais de "pode fechar" ainda pendentes, derivados de pode_fechar_sinais. Recebeu security_invoker=on pela migration 20261221170000, entao a RLS de quem consulta continua valendo. [SEM TELA: sem consumidor em 2026-12-26] Nenhuma funcao, view, policy ou arquivo de src/ e supabase/functions/ a le; a tabela de origem pode_fechar_sinais e declarada [RLS-sem-policy: intencional] pela migration 20261221160000. Nao remover sem aprovacao.';
