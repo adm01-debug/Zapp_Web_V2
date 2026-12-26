@@ -1790,6 +1790,7 @@ jobs:
             scripts/db-audit/ia131-audio-stt-cadeia.test.sh
             scripts/db-audit/ia131-audio-stt-openrouter.test.sh
             scripts/db-audit/login_gate_rpc.test.sh
+            scripts/db-audit/contact-merge-preserva-dados.test.sh
             scripts/db-audit/merge-contacts-phone-secundario.test.sh
             scripts/db-audit/message-attempts-log.test.sh
             scripts/db-audit/message-reactions-author-model.test.sh
