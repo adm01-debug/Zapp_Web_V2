@@ -142,6 +142,12 @@ export const SEND_ACTIONS: ReadonlySet<string> = new Set([
   'mark-read',
   'mark-unread',
   'archive-chat',
+  // GO-10: fixar/silenciar a conversa no aparelho (Evolution GO) — mesma classe
+  // de archive-chat: muda estado no provedor, escopo é o contato da conversa.
+  'pin-chat',
+  'unpin-chat',
+  'mute-chat',
+  'unmute-chat',
 ]);
 
 /**
