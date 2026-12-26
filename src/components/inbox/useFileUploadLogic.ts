@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { validateFile, validateFileContent, FileValidationResult } from '@/utils/whatsappFileTypes';
 import { compressImage, formatCompressionInfo } from '@/utils/imageCompression';
 import { sendOutboundMessage, type OutboundMessageType } from '@/services/outbound-message.service';
+import { scanFileForSecurity } from '@/services/fileSecurityScanner.service';
 import {
   createStorageObjectId,
   removeStoredObjectBestEffort,
@@ -180,6 +181,14 @@ export function useFileUploadLogic(opts: {
         }
       } catch (err) { log.warn('Image compression failed:', err); }
     }
+    // E019: veredito antivirus ANTES de gravar no bucket. Bloqueio (malicioso,
+    // suspeito, servico fora do ar, timeout) lanca e nada chega ao Storage.
+    const veredito = await scanFileForSecurity(fileToUpload);
+    if (veredito.veredito === 'liberado_com_aviso' && veredito.motivo) {
+      log.warn('Arquivo liberado sem verificacao antivirus:', veredito.motivo);
+      toast.warning(veredito.motivo, { id: 'file-security-aviso', duration: 8000 });
+    }
+
     const safeFileName = sanitizeStorageFileName(fileToUpload.name);
     // Escopado por contato: isola os arquivos de cada conversa no bucket
     // (antes era uma única pasta uploads/ compartilhada por todo mundo) e
