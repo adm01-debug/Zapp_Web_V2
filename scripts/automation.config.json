@@ -11387,6 +11387,36 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-04f16d2f3f6e034dbed244d57b66e5a8b8bd7b56",
+      "kind": "legacy",
+      "manual": [
+        "bash",
+        "scripts/db-audit/e030-conta-manda-no-acesso.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "files": [
+        "scripts/db-audit/e030-conta-manda-no-acesso.test.sh"
+      ],
+      "reason": "E030: prova o contrato de 20261223180000_x363_conta_manda_no_acesso.sql (e-mail mascarado na aba Acessos, supervisor sem login_attempts). Roda sob demanda, fora da CI."
+    },
+    {
+      "id": "legacy-6e83e54741492aea2b406bc09c0d02f979fb9a63",
+      "kind": "legacy",
+      "manual": [
+        "bash",
+        "scripts/db-audit/e031-trilha-auditoria-confiavel.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "files": [
+        "scripts/db-audit/e031-trilha-auditoria-confiavel.test.sh"
+      ],
+      "reason": "E031: prova o contrato de 20261223190000_x364_trilha_auditoria_confiavel.sql (allowlist de acao, corte em 4 KB, teto por usuario e trilha das 8 tabelas administrativas sem valor sensivel). Roda sob demanda, fora da CI."
     }
   ],
   "ci": [
