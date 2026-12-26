@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7651f16d5a23b2e496787bb6efd7c43d854a55a6",
+  "sha": "dd4dc0f0e05bf6d70918dadb22a460fa0af2fd64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-26 07:25 UTC",
-  "files_total": 15518,
-  "code_files": 8928,
-  "code_lines": 1364754
+  "generated_at": "2026-12-26 08:32 UTC",
+  "files_total": 15522,
+  "code_files": 8932,
+  "code_lines": 1365240
  },
  "version": "1.3.2",
- "facts_hash": "0d415f6b37685ef3",
+ "facts_hash": "1acca6bc5d5c5914",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -370,7 +370,7 @@
   "languages": {
    ".sql": 3221,
    ".tsx": 2747,
-   ".ts": 2318,
+   ".ts": 2322,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -86230,7 +86230,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "*",
@@ -94574,8 +94574,8 @@
   },
   {
    "module": "src/lib",
-   "files": 343,
-   "lines": 44282,
+   "files": 345,
+   "lines": 44480,
    "tables": [
     "ai_suggestion_outcomes",
     "contacts",
@@ -95335,8 +95335,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 514,
-   "lines": 153491,
+   "files": 516,
+   "lines": 153779,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -100729,7 +100729,8 @@
     "supabase/functions/_shared/secure-egress.ts"
    ],
    "PROD": [
-    "src/hooks/performance/useMonitoring.ts"
+    "src/hooks/performance/useMonitoring.ts",
+    "src/lib/sentryTransport.ts"
    ],
    "PROJECT_REF": [
     "scripts/edge-deploy/collect-remote.mjs"
@@ -106538,6 +106539,11 @@
     "values": "'positive', 'neutral', 'negative', 'critical'"
    },
    {
+    "file": "src/lib/sentryTransport.ts",
+    "name": "NivelSentry",
+    "values": "fatal | error | warning | info"
+   },
+   {
     "file": "src/lib/serverLogin.ts",
     "name": "ServerLoginMode",
     "values": "login | verify"
@@ -107156,6 +107162,11 @@
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "ALLOWED_LANGUAGES",
     "values": "'por', 'eng', 'spa', 'fra', 'deu', 'ita', 'jpn', 'kor', 'zho', 'ara', 'hin', 'rus'"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-transport.ts",
+    "name": "NivelSentry",
+    "values": "fatal | error | warning | info"
    },
    {
     "file": "supabase/functions/_shared/sts-upload.ts",
@@ -124574,6 +124585,10 @@
     "text": "functions sao outros. Mantido minimo de proposito: so o que as functions"
    },
    {
+    "file": "supabase/functions/_shared/sentry-transport.ts",
+    "text": "- A função NUNCA lança. Reportar erro não pode virar erro (mesma regra do"
+   },
+   {
     "file": "supabase/functions/_shared/ssrf.ts",
     "text": "* Fail-closed URL validation for Edge Functions that make outbound requests."
    },
@@ -141159,6 +141174,16 @@
     "value": "3"
    },
    {
+    "file": "src/lib/sentryTransport.ts",
+    "name": "TIMEOUT_MS",
+    "value": "3"
+   },
+   {
+    "file": "src/lib/sentryTransport.ts",
+    "name": "MAX_MSG",
+    "value": "2"
+   },
+   {
     "file": "src/lib/serverLogin.ts",
     "name": "NETWORK_POLICY_DENIED_BODY",
     "value": "'Access denied'"
@@ -142307,6 +142332,16 @@
     "file": "supabase/functions/_shared/secure-egress.ts",
     "name": "MAX_RESPONSE_BYTES",
     "value": "512"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-transport.ts",
+    "name": "TIMEOUT_MS",
+    "value": "3"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-transport.ts",
+    "name": "MAX_MSG",
+    "value": "2"
    },
    {
     "file": "supabase/functions/_shared/sts-upload.ts",
@@ -155152,6 +155187,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/sentryTransport.ts",
+    "field": "type",
+    "value": "Error",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/sentryTransport.ts",
+    "field": "type",
+    "value": "event",
+    "kind": "escreve"
+   },
+   {
     "file": "src/lib/slaTimeline.ts",
     "field": "status",
     "value": "na",
@@ -157844,6 +157891,18 @@
     "field": "status",
     "value": "number",
     "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-transport.ts",
+    "field": "type",
+    "value": "Error",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-transport.ts",
+    "field": "type",
+    "value": "event",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/_shared/talkx-delivery-connection.ts",
@@ -244086,6 +244145,34 @@
     "name": "desconhecido/ausente é null — não vira neutro"
    },
    {
+    "file": "src/lib/__tests__/sentryTransport.test.ts",
+    "name": "sentryTransport (front)"
+   },
+   {
+    "file": "src/lib/__tests__/sentryTransport.test.ts",
+    "name": "parseDsn aceita o formato canônico"
+   },
+   {
+    "file": "src/lib/__tests__/sentryTransport.test.ts",
+    "name": "parseDsn recusa formatos inválidos"
+   },
+   {
+    "file": "src/lib/__tests__/sentryTransport.test.ts",
+    "name": "sem DSN não faz requisição"
+   },
+   {
+    "file": "src/lib/__tests__/sentryTransport.test.ts",
+    "name": "com DSN envia envelope e redige segredo"
+   },
+   {
+    "file": "src/lib/__tests__/sentryTransport.test.ts",
+    "name": "resposta 5xx é false, não exceção"
+   },
+   {
+    "file": "src/lib/__tests__/sentryTransport.test.ts",
+    "name": "erro de rede é false, não exceção"
+   },
+   {
     "file": "src/lib/__tests__/serverLogin.test.ts",
     "name": "serverLogin"
    },
@@ -251828,6 +251915,38 @@
    {
     "file": "supabase/functions/_shared/redact-pii.test.ts",
     "name": "Logger nao imprime token nem chave do provedor (IA-059)"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-transport.test.ts",
+    "name": "parseDsn aceita o formato canônico e monta a URL de envelope"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-transport.test.ts",
+    "name": "parseDsn recusa DSN inválida (sem chave, http, lixo)"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-transport.test.ts",
+    "name": "sem SENTRY_DSN nenhuma requisição sai (fail-closed)"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-transport.test.ts",
+    "name": "com DSN envia envelope válido e redige segredo"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-transport.test.ts",
+    "name": "resposta 5xx do Sentry é false, não exceção"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-transport.test.ts",
+    "name": "erro de rede é false, não exceção"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-transport.test.ts",
+    "name": "releaseTag prefere SENTRY_RELEASE e cai no DENO_DEPLOYMENT_ID"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-transport.test.ts",
+    "name": "breadcrumb fora do catálogo é descartado"
    },
    {
     "file": "supabase/functions/_shared/validation.cors.test.ts",
@@ -299093,11 +299212,17 @@
      "hour": [
       "compara:src/lib/localDay.ts"
      ],
-     "equal": [
-      "escreve:src/lib/textDiff.ts"
+     "Error": [
+      "escreve:src/lib/sentryTransport.ts",
+      "escreve:supabase/functions/_shared/sentry-transport.ts"
      ],
      "event": [
-      "escreve:src/lib/web-vitals.ts"
+      "escreve:src/lib/sentryTransport.ts",
+      "escreve:src/lib/web-vitals.ts",
+      "escreve:supabase/functions/_shared/sentry-transport.ts"
+     ],
+     "equal": [
+      "escreve:src/lib/textDiff.ts"
      ],
      "longtask": [
       "escreve:src/lib/web-vitals.ts"
@@ -442540,7 +442665,7 @@
   },
   "src/lib/errorReporter.ts": {
    "path": "src/lib/errorReporter.ts",
-   "lines": 85,
+   "lines": 97,
    "exports": [
     "function shouldReport",
     "function resetErrorReporterForTests",
@@ -443911,6 +444036,50 @@
      "values": "'positive', 'neutral', 'negative', 'critical'"
     }
    ]
+  },
+  "src/lib/sentryTransport.ts": {
+   "path": "src/lib/sentryTransport.ts",
+   "lines": 118,
+   "exports": [
+    "type NivelSentry",
+    "interface EventoSentry",
+    "interface DsnSentry",
+    "function parseDsn",
+    "interface DepsEnvioSentry",
+    "function enviarEventoSentry"
+   ],
+   "env": [
+    "PROD"
+   ],
+   "enums": [
+    {
+     "name": "NivelSentry",
+     "values": "fatal | error | warning | info"
+    }
+   ],
+   "params": [
+    {
+     "name": "TIMEOUT_MS",
+     "value": "3"
+    },
+    {
+     "name": "MAX_MSG",
+     "value": "2"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "Error",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "event",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "Transporte de erros do front para Sentry / GlitchTip — itens sl031, sl037 e sl056 (docs/pendencias/sentry-front-edges-*.md), que mediam \"0 @sentry\" e apontavam `SentryIntegrationView.tsx:33` (\"não existe integração real\") como a lacuna. Por que não o SDK: `@sentry/react` é dependência nova de ~30 KB …"
   },
   "src/lib/serverLogin.ts": {
    "path": "src/lib/serverLogin.ts",
@@ -446822,6 +446991,30 @@
     "o legado EN cai no MESMO nível do canônico (leitura traduz, não copia)",
     "ignora caixa e espaços em volta, como o resto do vocabulário",
     "desconhecido/ausente é null — não vira neutro"
+   ]
+  },
+  "src/lib/__tests__/sentryTransport.test.ts": {
+   "path": "src/lib/__tests__/sentryTransport.test.ts",
+   "lines": 68,
+   "is_test": true,
+   "params": [
+    {
+     "name": "DSN",
+     "value": "'https://pub123@o99.ingest.sentry.io/7'"
+    }
+   ],
+   "rule_comments": [
+    "`false`, nunca exceção (reportar erro não pode virar erro)."
+   ],
+   "doc": "Transporte Sentry do front (sl056). Protege o que importa: sem DSN nada sai pela rede; DSN inválida não gera requisição; o envelope é válido; token/PII saem redigidos; falha de rede é `false`, nunca exceção (reportar erro não pode virar erro).",
+   "tests": [
+    "sentryTransport (front)",
+    "parseDsn aceita o formato canônico",
+    "parseDsn recusa formatos inválidos",
+    "sem DSN não faz requisição",
+    "com DSN envia envelope e redige segredo",
+    "resposta 5xx é false, não exceção",
+    "erro de rede é false, não exceção"
    ]
   },
   "src/lib/__tests__/serverLogin.test.ts": {
@@ -461830,6 +462023,76 @@
     "functions sao outros. Mantido minimo de proposito: so o que as functions"
    ],
    "doc": "Substituto de `Math.random()` para as edge functions (Deno). Espelha `src/lib/secureRandom.ts`, mas fica aqui porque o runtime e o bundler das functions sao outros. Mantido minimo de proposito: so o que as functions usavam (float em [0,1) para jitter de retry / desempate) — `Math.random()` e previsi …"
+  },
+  "supabase/functions/_shared/sentry-transport.test.ts": {
+   "path": "supabase/functions/_shared/sentry-transport.test.ts",
+   "lines": 111,
+   "is_test": true,
+   "params": [
+    {
+     "name": "DSN",
+     "value": "'https://abc123@o123456.ingest.sentry.io/42'"
+    }
+   ],
+   "doc": "Transporte Sentry das edges (sl031/sl037/sl056). O que estes testes protegem — e que um teste de \"feliz\" não pegaria: 1. sem DSN nada sai pela rede (fail-closed); 2. DSN malformada não vira requisição para host arbitrário; 3. o corpo enviado é um envelope válido e o texto sai REDIGIDO; 4. erro de re …",
+   "tests": [
+    "parseDsn aceita o formato canônico e monta a URL de envelope",
+    "parseDsn recusa DSN inválida (sem chave, http, lixo)",
+    "sem SENTRY_DSN nenhuma requisição sai (fail-closed)",
+    "com DSN envia envelope válido e redige segredo",
+    "resposta 5xx do Sentry é false, não exceção",
+    "erro de rede é false, não exceção",
+    "releaseTag prefere SENTRY_RELEASE e cai no DENO_DEPLOYMENT_ID",
+    "breadcrumb fora do catálogo é descartado"
+   ]
+  },
+  "supabase/functions/_shared/sentry-transport.ts": {
+   "path": "supabase/functions/_shared/sentry-transport.ts",
+   "lines": 177,
+   "exports": [
+    "type NivelSentry",
+    "interface EventoSentry",
+    "interface DsnSentry",
+    "const BREADCRUMBS_CATALOGO",
+    "type BreadcrumbChave",
+    "interface BreadcrumbSentry",
+    "function criarBreadcrumb",
+    "function parseDsn",
+    "function releaseTag",
+    "interface DepsEnvioSentry",
+    "function enviarEventoSentry"
+   ],
+   "enums": [
+    {
+     "name": "NivelSentry",
+     "values": "fatal | error | warning | info"
+    }
+   ],
+   "params": [
+    {
+     "name": "TIMEOUT_MS",
+     "value": "3"
+    },
+    {
+     "name": "MAX_MSG",
+     "value": "2"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "Error",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "event",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "- A função NUNCA lança. Reportar erro não pode virar erro (mesma regra do"
+   ]
   },
   "supabase/functions/_shared/ssrf.ts": {
    "path": "supabase/functions/_shared/ssrf.ts",
@@ -491852,10 +492115,23 @@
   }
  },
  "git": {
-  "sha": "7651f16d5a23b2e496787bb6efd7c43d854a55a6",
+  "sha": "dd4dc0f0e05bf6d70918dadb22a460fa0af2fd64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "dd4dc0f0",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(obs): transporte de erros para Sentry no front (resgate #4264) (#4357)",
+    "files": [
+     "src/lib/__tests__/sentryTransport.test.ts",
+     "src/lib/errorReporter.ts",
+     "src/lib/sentryTransport.ts",
+     "supabase/functions/_shared/sentry-transport.test.ts",
+     "supabase/functions/_shared/sentry-transport.ts"
+    ]
+   },
    {
     "sha": "7651f16d",
     "date": "2026-12-26",
@@ -492195,15 +492471,6 @@
      "supabase/migrations/20261221150000_valida_constraints_not_valid.sql",
      "supabase/schema-catalog.json"
     ]
-   },
-   {
-    "sha": "32fbdfa8",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(sla): painel conta o mesmo contato duas vezes por alerta não colapsado (#4332)",
-    "files": [
-     "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -492230,6 +492497,26 @@
    [
     "supabase/schema-catalog.json",
     2
+   ],
+   [
+    "src/lib/__tests__/sentryTransport.test.ts",
+    1
+   ],
+   [
+    "src/lib/errorReporter.ts",
+    1
+   ],
+   [
+    "src/lib/sentryTransport.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/sentry-transport.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/sentry-transport.ts",
+    1
    ],
    [
     "src/components/voice/VoiceSearchOverlayConnected.tsx",
@@ -492265,26 +492552,6 @@
    ],
    [
     "src/hooks/voice/types.ts",
-    1
-   ],
-   [
-    "src/lib/conversaEmFoco.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/voice-consulta.ts",
-    1
-   ],
-   [
-    "analise-prs/AUDITORIA-BRANCHES-261221.md",
-    1
-   ],
-   [
-    ".env.example",
     1
    ]
   ]

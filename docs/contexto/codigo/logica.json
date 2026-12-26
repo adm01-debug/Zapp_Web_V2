@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 242,
+ "total": 243,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 4,
-  "lib": 179,
+  "lib": 180,
   "providers": 1,
   "python": 15,
   "segments": 1,
@@ -3280,7 +3280,7 @@
     "shouldReport"
    ],
    "export_default": null,
-   "linhas": 85,
+   "linhas": 97,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5136,7 +5136,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "lib"
    ],
@@ -5517,6 +5517,36 @@
     "adapters",
     "components/inbox",
     "hooks/ui"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/sentryTransport.ts",
+   "camada": "lib",
+   "exports": [
+    "DepsEnvioSentry",
+    "DsnSentry",
+    "EventoSentry",
+    "NivelSentry",
+    "enviarEventoSentry",
+    "parseDsn"
+   ],
+   "export_default": null,
+   "linhas": 118,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "PROD"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
    ],
    "coberto_por_testes": 1,
    "orfao": false

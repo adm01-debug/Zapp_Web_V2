@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7651f16d5a23b2e496787bb6efd7c43d854a55a6",
+  "commit": "dd4dc0f0e05bf6d70918dadb22a460fa0af2fd64",
   "branch": "main",
-  "data_commit": "2026-12-26T07:23:33Z",
+  "data_commit": "2026-12-26T08:30:40Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "dd4dc0f0",
+    "data": "2026-12-26",
+    "assunto": "feat(obs): transporte de erros para Sentry no front (resgate #4264) (#4357)"
+   },
    {
     "sha": "7651f16d",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "002c1584",
     "data": "2026-12-25",
     "assunto": "feat(canal): resposta separa envio já feito de envio em andamento (#4562)"
-   },
-   {
-    "sha": "5ba8bd81",
-    "data": "2026-12-24",
-    "assunto": "fix(edges): tarefas-api autentica pela assinatura (verify_jwt=false) e ESTADO realinhado (#4559)"
    }
   ],
-  "arquivos_mudados_7d": 496,
+  "arquivos_mudados_7d": 501,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 294
+    "mudancas": 296
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 173
+    "mudancas": 172
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 138
+    "mudancas": 139
    },
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15654,
-  "arquivos_codigo": 5734,
-  "linhas_codigo": 1054506,
+  "arquivos_total": 15658,
+  "arquivos_codigo": 5738,
+  "linhas_codigo": 1054992,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 279,
   "migrations": 1310,
   "cron_jobs": 56,
-  "testes": 3161,
+  "testes": 3163,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4080
@@ -799,8 +799,8 @@
    "linhas": 20198
   },
   "src/lib": {
-   "arquivos": 343,
-   "linhas": 44282
+   "arquivos": 345,
+   "linhas": 44480
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -843,8 +843,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 514,
-   "linhas": 153491
+   "arquivos": 516,
+   "linhas": 153779
   },
   "tailwind.config.ts": {
    "arquivos": 1,

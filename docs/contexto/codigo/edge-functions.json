@@ -269,6 +269,8 @@
   "supabase/functions/_shared/schemas.ts",
   "supabase/functions/_shared/secure-egress.ts",
   "supabase/functions/_shared/secure-random.ts",
+  "supabase/functions/_shared/sentry-transport.test.ts",
+  "supabase/functions/_shared/sentry-transport.ts",
   "supabase/functions/_shared/ssrf.ts",
   "supabase/functions/_shared/sts-upload.ts",
   "supabase/functions/_shared/talkx-delivery-connection.ts",

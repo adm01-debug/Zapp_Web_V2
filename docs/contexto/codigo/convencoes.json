@@ -17,14 +17,14 @@
    "src/contexts (2)"
   ],
   "servicos_logica": [
-   "src/lib (179)",
+   "src/lib (180)",
    "src/services (22)",
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2385)",
+   "co-localizado (__tests__) (2386)",
    "outro (268)",
-   "co-localizado (*.test) (233)"
+   "co-localizado (*.test) (234)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(obs): transporte de erros para Sentry no front (resgate #4264) (#4357)",
    "feat(voice): resgata escrita de voz, consulta de conversa e conversaEmFoco (resgate w4471) (#4617)",
    "feat(talkx): registro de etapas canceladas no placar V4 (D3/D9) (#4351)",
    "docs(auditoria): mede as 292 branches remotas e prova que nada está fora de cobertura (#4348)",
-   "feat(link): Zapp busca o rascunho do deep link em draft_url (#4086) (#4344)",
-   "feat(copilot): liga guarda de negociação e urgência honesta do RADAR (CV-084/116) (#3964)"
+   "feat(link): Zapp busca o rascunho do deep link em draft_url (#4086) (#4344)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

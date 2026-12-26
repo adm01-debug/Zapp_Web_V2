@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3161,
+ "total": 3163,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2853
+  "unit": 2855
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2385
+   "arquivos": 2386
   },
   {
    "padrao": "outro",
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 233
+   "arquivos": 234
   },
   {
    "padrao": "tests/",
@@ -23691,6 +23691,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/lib/__tests__/sentryTransport.test.ts",
+   "tipo": "unit",
+   "linhas": 68,
+   "testa": [
+    "src/lib/sentryTransport.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/lib/__tests__/serverLogin.test.ts",
    "tipo": "unit",
    "linhas": 261,
@@ -26534,6 +26543,15 @@
     "supabase/functions/_shared/validation.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/_shared/sentry-transport.test.ts",
+   "tipo": "unit",
+   "linhas": 111,
+   "testa": [
+    "supabase/functions/_shared/sentry-transport.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/_shared/validation.cors.test.ts",
@@ -30448,6 +30466,7 @@
   "src/lib/sendThrottle.ts": 3,
   "src/lib/sentiment-classes.ts": 2,
   "src/lib/sentiment-level.ts": 1,
+  "src/lib/sentryTransport.ts": 1,
   "src/lib/serverLogin.ts": 2,
   "src/lib/singuLabels.ts": 1,
   "src/lib/slaIncidentKey.ts": 1,
@@ -30644,6 +30663,7 @@
   "supabase/functions/_shared/request-policy.ts": 3,
   "supabase/functions/_shared/schemas.ts": 14,
   "supabase/functions/_shared/secure-egress.ts": 1,
+  "supabase/functions/_shared/sentry-transport.ts": 1,
   "supabase/functions/_shared/ssrf.ts": 1,
   "supabase/functions/_shared/sts-upload.ts": 2,
   "supabase/functions/_shared/talkx-delivery-connection.ts": 1,

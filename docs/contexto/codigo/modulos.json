@@ -175,7 +175,8 @@
     "chat-reactions:${messageId}"
    ],
    "env": [
-    "DEV"
+    "DEV",
+    "PROD"
    ],
    "flags": [],
    "papeis": [
@@ -453,6 +454,7 @@
    ],
    "env": [
     "DEV",
+    "PROD",
     "VITE_CRM_INTEGRATION_ENABLED"
    ],
    "flags": [
@@ -1302,7 +1304,8 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
-    "DEV"
+    "DEV",
+    "PROD"
    ],
    "flags": [],
    "papeis": [
@@ -1743,6 +1746,7 @@
    "env": [
     "DEV",
     "MODE",
+    "PROD",
     "VITE_CRM_INTEGRATION_ENABLED",
     "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT"
    ],
@@ -2294,7 +2298,8 @@
    ],
    "env": [
     "DEV",
-    "NODE_ENV"
+    "NODE_ENV",
+    "PROD"
    ],
    "flags": [
     "FEATURE_CTA",
@@ -2691,7 +2696,8 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
-    "DEV"
+    "DEV",
+    "PROD"
    ],
    "flags": [],
    "papeis": [
@@ -3485,6 +3491,7 @@
    ],
    "env": [
     "DEV",
+    "PROD",
     "VITE_CRM_INTEGRATION_ENABLED",
     "VITE_RADAR_MOCK",
     "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT"
@@ -5002,6 +5009,7 @@
     "DEV",
     "MODE",
     "NODE_ENV",
+    "PROD",
     "VITE_APP_VERSION",
     "VITE_CRM_INTEGRATION_ENABLED",
     "VITE_DEEP_LINK_DRAFT_HOSTS",
@@ -6237,6 +6245,7 @@
    ],
    "env": [
     "DEV",
+    "PROD",
     "VITE_CRM_INTEGRATION_ENABLED",
     "VITE_RADAR_MOCK",
     "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT"
@@ -7260,6 +7269,7 @@
     "DEV",
     "MODE",
     "NODE_ENV",
+    "PROD",
     "VITE_CRM_INTEGRATION_ENABLED",
     "VITE_RADAR_MOCK",
     "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT"
@@ -8536,6 +8546,7 @@
    "env": [
     "DEV",
     "NODE_ENV",
+    "PROD",
     "VITE_APP_VERSION",
     "VITE_CRM_INTEGRATION_ENABLED"
    ],
@@ -9090,7 +9101,8 @@
     "chat-reactions:${messageId}"
    ],
    "env": [
-    "DEV"
+    "DEV",
+    "PROD"
    ],
    "flags": [],
    "papeis": [
@@ -15184,6 +15196,7 @@
     "DEV",
     "MODE",
     "NODE_ENV",
+    "PROD",
     "VITE_APP_VERSION",
     "VITE_CRM_INTEGRATION_ENABLED",
     "VITE_DEEP_LINK_DRAFT_HOSTS",
@@ -16161,9 +16174,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 137,
+   "arquivos": 138,
    "testes": 0,
-   "linhas": 12974,
+   "linhas": 13104,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16245,6 +16258,7 @@
    "env": [
     "DEV",
     "NODE_ENV",
+    "PROD",
     "VITE_DEEP_LINK_DRAFT_HOSTS",
     "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT"
    ],
@@ -16419,7 +16433,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 132,
+   "testes": 133,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -18070,6 +18084,7 @@
     "DEV",
     "MODE",
     "NODE_ENV",
+    "PROD",
     "VITE_APP_VERSION",
     "VITE_CRM_INTEGRATION_ENABLED",
     "VITE_DEEP_LINK_DRAFT_HOSTS",
@@ -18582,7 +18597,8 @@
     "chat-reactions:${messageId}"
    ],
    "env": [
-    "DEV"
+    "DEV",
+    "PROD"
    ],
    "flags": [],
    "papeis": [
@@ -19752,6 +19768,7 @@
     "DEV",
     "MODE",
     "NODE_ENV",
+    "PROD",
     "VITE_APP_VERSION",
     "VITE_CRM_INTEGRATION_ENABLED",
     "VITE_DEEP_LINK_DRAFT_HOSTS",

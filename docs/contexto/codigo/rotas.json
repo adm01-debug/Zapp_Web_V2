@@ -1847,7 +1847,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1846
+   "arquivos_puxados": 1847
   },
   {
    "protegida": false,
@@ -3179,7 +3179,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 542
+   "arquivos_puxados": 543
   },
   {
    "protegida": false,
@@ -4355,7 +4355,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 110
   },
   {
    "id": "agents",
@@ -4775,7 +4775,7 @@
     "note",
     "status"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "id": "churn",
@@ -5211,7 +5211,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 266
+   "arquivos_puxados": 267
   },
   {
    "id": "copilot-retention",
@@ -5630,7 +5630,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 228
+   "arquivos_puxados": 229
   },
   {
    "id": "diagnostics",
@@ -6942,7 +6942,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 773
+   "arquivos_puxados": 774
   },
   {
    "id": "integrations",
@@ -7995,7 +7995,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 577
+   "arquivos_puxados": 578
   },
   {
    "id": "omnichannel",
@@ -9123,7 +9123,7 @@
     "system",
     "user"
    ],
-   "arquivos_puxados": 135
+   "arquivos_puxados": 136
   },
   {
    "id": "talkx",
@@ -9491,7 +9491,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 337
+   "arquivos_puxados": 338
   },
   {
    "id": "talkx-kit",
@@ -11342,7 +11342,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1741
+   "arquivos_puxados": 1742
   },
   {
    "id": "team-chat",

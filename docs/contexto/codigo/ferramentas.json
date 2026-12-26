@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5070)",
+   "TypeScript (5074)",
    "Markdown (4080)",
    "SQL (3221)",
    "JSON (1945)",
@@ -2653,6 +2653,14 @@
    },
    {
     "host": "noticia.test",
+    "arquivos": 1
+   },
+   {
+    "host": "o123456.ingest.sentry.io",
+    "arquivos": 1
+   },
+   {
+    "host": "o99.ingest.sentry.io",
     "arquivos": 1
    },
    {
