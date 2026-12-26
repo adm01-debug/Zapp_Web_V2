@@ -99,7 +99,7 @@ create role snapshot_reader login password '<senha-forte>';
 grant pg_read_all_data to snapshot_reader;           -- leitura de todos os schemas
 grant usage on schema cron, vault, storage, auth, supabase_migrations to snapshot_reader;
 ```
-`pg_read_all_data` cobre `cron.job`, `vault.secrets` (só metadados; o valor descriptografado fica em `vault.decrypted_secrets`, que o script não lê), `storage`, `auth` e `supabase_migrations`. Para `pg_stat_statements` e `pg_stat_activity` completos, adicione `grant pg_read_all_stats to snapshot_reader;`. Monte a `SUPABASE_DB_URL` com esse usuário.
+`pg_read_all_data` cobre `vault.secrets` (só metadados; o valor descriptografado fica em `vault.decrypted_secrets`, que o script não lê), `storage`, `auth` e `supabase_migrations`. **Não cobre `cron.job` nem `cron.job_run_details`:** o pg_cron põe RLS nelas com `(username = CURRENT_USER)`, e `pg_read_all_data` não contorna RLS — só `BYPASSRLS` ou superuser. Com `snapshot_reader`, as duas voltam vazias **sem erro** e o `cron.md` sai com o aviso de leitura restrita em vez da lista. Para listar os jobs, colete como `postgres`, ou conceda `alter role snapshot_reader bypassrls;` (precisa de superuser e amplia o alcance do papel). Para `pg_stat_statements` e `pg_stat_activity` completos, adicione `grant pg_read_all_stats to snapshot_reader;`. Monte a `SUPABASE_DB_URL` com esse usuário.
 
 ## Variáveis opcionais (no workflow, bloco `env`)
 

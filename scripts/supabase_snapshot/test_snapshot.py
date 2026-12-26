@@ -82,7 +82,7 @@ class SnapshotFixture(unittest.TestCase):
 
         self.source_files = [("src/client.ts", "supabase.rpc('demo')")]
 
-    def collect(self, *, failures=(), functions=None, migrations=None):
+    def collect(self, *, failures=(), functions=None, migrations=None, extras=None):
         snapshot = self.snapshot
         snapshot.ERRORS.clear()
         snapshot.CARRIED.clear()
@@ -92,6 +92,7 @@ class SnapshotFixture(unittest.TestCase):
             "functions": [function()] if functions is None else functions,
             "migrations": [migration()] if migrations is None else migrations,
         }
+        records.update(extras or {})
 
         def section(name):
             @snapshot.section(name)
@@ -895,6 +896,101 @@ for _auth_error in (False, True):
         setattr(SnapshotDBStatsTests, f"test_recovery_auth_{_auth_error}_empty_{_empty}",
                 db_stats_case("exercise_recovery", _auth_error, _empty))
 
+
+
+class FakeCronConnection:
+    """Dublê de conexão: responde às duas únicas consultas que get_cron faz."""
+
+    def __init__(self, *, instalada=True, jobs=(), rls_restrita=False):
+        self.instalada = instalada
+        self.jobs = list(jobs)
+        self.rls_restrita = rls_restrita
+        self.consultas = []
+
+    def cursor(self, row_factory=None):
+        return self
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return False
+
+    def execute(self, sql, params=None):
+        self.consultas.append(" ".join(sql.split()))
+        texto = " ".join(sql.split())
+        if "pg_extension" in texto:
+            self._linhas = [{"?column?": 1}] if self.instalada else []
+        elif "FROM cron.job ORDER BY jobid" in texto:
+            self._linhas = self.jobs
+        elif "relrowsecurity" in texto:
+            self._linhas = [{"?column?": 1}] if self.rls_restrita else []
+        else:
+            raise AssertionError(f"consulta inesperada: {texto[:120]}")
+
+    def fetchall(self):
+        return self._linhas
+
+
+def cron_job(jobid=58, nome="talkx-data-jobs", comando="SELECT public.talkx_run_data_jobs(false);"):
+    return {"jobid": jobid, "jobname": nome, "schedule": "8,23,38,53 * * * *", "command": comando,
+            "database": "postgres", "username": "postgres", "active": True}
+
+
+class SnapshotCronRestritoTests(SnapshotFixture):
+    """cron.job tem RLS (username = CURRENT_USER): papel sem BYPASSRLS lê zero linhas SEM erro."""
+
+    def coletar_cron(self, conn):
+        with contextlib.redirect_stdout(io.StringIO()):
+            dados = self.snapshot.get_cron(conn)
+        self.assertIsNotNone(dados, f"get_cron falhou: {self.snapshot.ERRORS}")
+        return dados
+
+    def test_sem_extensao_nao_consulta_rls(self):
+        conn = FakeCronConnection(instalada=False)
+        dados = self.coletar_cron(conn)
+        self.assertEqual(dados, {"installed": False, "jobs": []})
+        self.assertFalse(any("relrowsecurity" in c for c in conn.consultas))
+
+    def test_lista_vazia_com_rls_vira_leitura_restrita(self):
+        conn = FakeCronConnection(jobs=[], rls_restrita=True)
+        dados = self.coletar_cron(conn)
+        self.assertEqual(dados["jobs"], [])
+        self.assertTrue(dados["leitura_restrita"])
+
+    def test_lista_vazia_sem_rls_e_banco_mesmo_sem_job(self):
+        conn = FakeCronConnection(jobs=[], rls_restrita=False)
+        dados = self.coletar_cron(conn)
+        self.assertFalse(dados["leitura_restrita"])
+
+    def test_com_jobs_nao_checa_rls(self):
+        conn = FakeCronConnection(jobs=[cron_job()], rls_restrita=True)
+        dados = self.coletar_cron(conn)
+        self.assertEqual(len(dados["jobs"]), 1)
+        self.assertFalse(dados["leitura_restrita"])
+        self.assertFalse(any("relrowsecurity" in c for c in conn.consultas))
+
+    def test_cron_md_avisa_em_vez_de_dizer_nenhum(self):
+        self.collect(extras={"cron": {"installed": True, "jobs": [], "leitura_restrita": True}})
+        texto = (self.out / "cron.md").read_text(encoding="utf-8")
+        self.assertIn("Leitura restrita", texto)
+        self.assertNotIn("_nenhum_", texto)
+
+    def test_cron_runs_md_avisa_quando_a_leitura_e_restrita(self):
+        self.collect(extras={"cron": {"installed": True, "jobs": [], "leitura_restrita": True}})
+        texto = (self.out / "cron-runs.md").read_text(encoding="utf-8")
+        self.assertIn("Leitura restrita", texto)
+
+    def test_mapa_de_chamadores_nao_diz_coleta_atual(self):
+        self.collect(extras={"cron": {"installed": True, "jobs": [], "leitura_restrita": True}})
+        texto = (self.out / "functions.md").read_text(encoding="utf-8")
+        self.assertNotRegex(texto, r"cron[^\n]{0,40}coleta atual")
+
+    def test_banco_sem_cron_segue_escrevendo_a_tabela_vazia(self):
+        self.collect(extras={"cron": {"installed": True, "jobs": [], "leitura_restrita": False}})
+        texto = (self.out / "cron.md").read_text(encoding="utf-8")
+        self.assertIn("_nenhum_", texto)
+        self.assertNotIn("Leitura restrita", texto)
 
 if __name__ == "__main__":
     unittest.main()
