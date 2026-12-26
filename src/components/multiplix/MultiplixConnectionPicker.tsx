@@ -64,7 +64,7 @@ export function MultiplixConnectionPicker({ value, onChange, messageLength }: Mu
       {overMaxChars && (
         <p role="status" className="text-2xs text-warning">
           A conexão {chosen?.name} aceita até {fmtInt(maxChars as number)} caracteres por mensagem
-          (a sua tem {fmtInt(messageLength)}). Mensagens acima disso não são enviadas por ela.
+          (a sua tem {fmtInt(messageLength)}). O disparo fica travado até o texto caber nessa conexão.
         </p>
       )}
     </div>
