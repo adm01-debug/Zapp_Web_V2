@@ -11387,6 +11387,22 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "edges-sem-caller",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/edges-sem-caller.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/edges-sem-caller.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato das edges de supabase/functions/: cada edge tem chamador ou esta em docs/agentes/funcoes-orfas-superadas.md, para que a varredura nao apague codigo vivo. Roda no CI/CD Pipeline via `node --test scripts/ci/*.unit.mjs` (.github/workflows/ci.yml). O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
