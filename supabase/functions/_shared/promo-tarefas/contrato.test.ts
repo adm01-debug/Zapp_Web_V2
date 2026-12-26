@@ -15,9 +15,9 @@ function erro(r: { erros: string[] }): string {
   return r.erros.join(' | ');
 }
 
-Deno.test('o registro tem os 63 contratos da espinha e dos acrescimos', () => {
+Deno.test('o registro tem os 97 contratos da espinha e dos acrescimos', () => {
   const tipos = tiposRegistrados();
-  assertEquals(tipos.length, 63);   // 35 v1 + concluida v2, cancelada v2, reaberta v1, atrasada v1, compra.emitida v2, singu.carteira.transferida v1, tarefa.aviso v1, tarefa.solicitada v1, ligacao.registrada v1, conversa.aberta v1
+  assertEquals(tipos.length, 97);   // 64 até a 0.22.0 + 33 da 0.23.0 (contratos/exemplos/)
   for (
     const t of [
       'orcamento.criado', 'pedido.criado', 'os.aberta', 'os.fechada', 'compra.emitida',
@@ -37,6 +37,12 @@ Deno.test('o registro tem os 63 contratos da espinha e dos acrescimos', () => {
       'fornecedor.chave_pix.validada', 'fornecedor.chave_pix.bloqueada',
       // ponte tarefa -> Task_Gifts_V2 (pontos) e Zapp, direto do dono (0.15.0)
       'tarefa.reaberta', 'tarefa.atrasada',
+      // 0.23.0: lead, mensagens, crédito, decisão do pedido, arte, dinheiro, corrida, devolução e pessoas
+      'lead.captado', 'lead.criado', 'lead.atribuido', 'interacao.registrada', 'mensagem.status', 'singu.consentimento.alterado',
+      'credito.solicitado', 'credito.decidido', 'pedido.decisao_solicitada', 'pedido.decisao_tomada', 'pedido.dados_incompletos',
+      'pedido.completo', 'pedido_portal.criado', 'layout.solicitado', 'layout.entregue', 'primeira_peca.registrada', 'primeira_peca.decidida',
+      'titulo.pago', 'aviso.financeiro.boleto', 'pagamento.estornado', 'comissao.apurada', 'corrida.solicitada', 'corrida.status',
+      'devolucao.solicitada', 'devolucao.recebida', 'colaborador.cargo.alterado', 'ferias.aprovada', 'ferias.alterada',
     ]
   ) {
     assert(tipos.includes(t), `faltou ${t} no registro`);
@@ -632,7 +638,7 @@ const TAREFA_CONCLUIDA = {
 };
 
 Deno.test('tarefa.concluida v2 e tarefa.cancelada v2: o payload da ponte passa', () => {
-  assertEquals(registroDo('tarefa.concluida', 2)?.destinos, ['Task_Gifts_V2', 'Zapp_Web_V2']);
+  assertEquals(registroDo('tarefa.concluida', 2)?.destinos, ['Task_Gifts_V2', 'Zapp_Web_V2', 'Promo_360']);
   const c = validarContrato('tarefa.concluida', 2, TAREFA_CONCLUIDA);
   assertEquals(c.ok, true, erro(c));
   const x = validarContrato('tarefa.cancelada', 2, {
@@ -911,8 +917,13 @@ Deno.test('excecao_comercial.solicitada: Gifts pede a excecao de frete ou prazo 
     ...pedido, ids: { gifts_orcamento_id: UUID_A, gifts_excecao_id: UUID_B },
   });
   assertEquals(semSolicitante.ok, false);
-  const tipoSolto = validarContrato('excecao_comercial.solicitada', 1, { ...pedido, dados: { ...pedido.dados, tipo: 'desconto' } });
+  const tipoSolto = validarContrato('excecao_comercial.solicitada', 1, { ...pedido, dados: { ...pedido.dados, tipo: 'brinde' } });
   assertEquals(tipoSolto.ok, false);
+  // 0.23.0: desconto acima da alçada e orçamento abaixo do pedido mínimo são exceção também (regra 7).
+  for (const tipo of ['desconto', 'pedido_minimo']) {
+    const x = validarContrato('excecao_comercial.solicitada', 1, { ...pedido, dados: { ...pedido.dados, tipo, percentual_solicitado: 18 } });
+    assertEquals(x.ok, true, erro(x));
+  }
   const justificativa = validarContrato('excecao_comercial.solicitada', 1, { ...pedido, dados: { ...pedido.dados, justificativa: 'texto livre' } });
   assertEquals(justificativa.ok, false);
 });
@@ -1028,7 +1039,7 @@ Deno.test('compra.coleta_autorizada: Supply avisa Loggi e Finance que a compra e
 Deno.test('recebimento.conferido: Estoki avisa Finance e Supply que o recebimento da compra foi conferido', () => {
   const reg = registroDo('recebimento.conferido', 1)!;
   assertEquals(reg.dono, 'Estoki_V2');
-  assertEquals(reg.destinos, ['Promo_Finance_V2', 'Promo_Supply_V2']);
+  assertEquals(reg.destinos, ['Promo_Finance_V2', 'Promo_Supply_V2', 'Estoki_V2 (quadro Triagem do componente promo-tarefas)']);
   assertEquals(reg.chave_negocio, 'recebimento:{estoki_recebimento_id}:conferido');
   assertEquals(reg.evento_matriz, 21);
   const recebimento = {
