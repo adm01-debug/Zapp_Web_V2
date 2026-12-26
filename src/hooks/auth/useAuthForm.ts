@@ -7,6 +7,7 @@ import { z } from '@/lib/zod';
 import { supabase } from '@/integrations/supabase/client';
 import { clearLoginAttempts, formatLockTime } from '@/lib/loginAttempts';
 import { resolverDestinoPosLogin } from '@/lib/postLoginRedirect';
+import { runPostLoginGate } from '@/services/postLoginGate';
 
 const loginSchema = z.object({
   email: z.string().email('Email inválido'),
@@ -205,6 +206,14 @@ export function useAuthForm() {
         description: 'Não foi possível concluir o login com a passkey. Tente novamente.',
         variant: 'destructive',
       });
+      return;
+    }
+    // E022/ADR-012: a sessão do token nasce no navegador, sem passar pela política
+    // de rede nem por `is_active`. O porteiro confere antes de liberar a navegação;
+    // recusa encerra a sessão local (a edge já revogou no servidor).
+    const gate = await runPostLoginGate(data.session.access_token);
+    if (!gate.ok) {
+      toast({ title: 'Erro ao entrar com Passkey', description: gate.message, variant: 'destructive' });
       return;
     }
     // A sessão foi criada pelo próprio token — é a prova do login. O destino
