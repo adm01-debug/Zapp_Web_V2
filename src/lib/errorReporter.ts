@@ -6,6 +6,7 @@
 import { logAudit } from '@/lib/audit';
 import { getSessionId } from '@/lib/logger';
 import { redactPII, redactPIIValue } from '@/lib/redactPII';
+import { enviarEventoSentry } from '@/lib/sentryTransport';
 
 // Global injetado pelo define do Vite; ausente em jsdom/vitest — o typeof
 // guard evita ReferenceError em qualquer teste que importe os boundaries.
@@ -70,6 +71,17 @@ export function reportClientError(
   const safeStack = redactPII(stack);
   const source = typeof context.source === 'string' ? context.source : undefined;
   if (!shouldReport(message, source)) return;
+  // sl031/sl037/sl056 — espelho externo (Sentry/GlitchTip). No-op sem
+  // VITE_SENTRY_DSN; nunca lanca e nunca bloqueia: `audit_logs` segue sendo a
+  // fonte de verdade, este envio e so o rastro fora do banco.
+  void enviarEventoSentry({
+    level: 'error',
+    message: message.slice(0, MAX_FIELD_LEN),
+    stack: safeStack || undefined,
+    tags: source ? { source } : undefined,
+    extra: { path: window.location.pathname, buildId: BUILD_ID.slice(0, 12) },
+  });
+
   void logAudit({
     action: 'client_error',
     details: redactPIIValue({

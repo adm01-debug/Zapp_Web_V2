@@ -205,9 +205,14 @@ describe('MessageBubble — salvar figurinha recebida na biblioteca (Y29 P0-03)'
     expect(mocks.fetch).not.toHaveBeenCalled();
 
     // 3. o locator gravado aponta para o objeto privado; o leitor assina esse objeto
-    const inserted = mocks.insert.mock.calls[0][0] as { image_url: string };
+    const inserted = mocks.insert.mock.calls[0][0] as { image_url: string; uploaded_by: string };
     expect(inserted.image_url).toBe(DEST_LOCATOR);
     expect(inserted.image_url).not.toBe(RECEIVED_URL);
+
+    // 3b. `uploaded_by` e o dono da linha para a policy de INSERT
+    // (`uploaded_by = auth.uid()::text OR is_admin_or_supervisor(...)`). Sem ele o
+    // atendente comum nao consegue salvar: a RLS nega e a copia e compensada.
+    expect(inserted.uploaded_by).toBe(USER_ID);
     expect(storedReference()).toEqual({ bucket: 'whatsapp-media', path: DEST_PATH });
     expect(PRIVATE_MEDIA_BUCKETS).toContain('whatsapp-media');
 
