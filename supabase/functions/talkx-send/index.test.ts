@@ -478,6 +478,85 @@ Deno.test("retry: destinatário outcome_unknown → retry manual → success:tru
   assert(body.success === true, `esperado success:true, recebido: ${JSON.stringify(body)}`);
 });
 
+Deno.test("retry: confirmação de novo lançamento chega à RPC como p_confirm_relaunch", async () => {
+  const chamadas: Array<{ name: string; args: unknown }> = [];
+  const deps = {
+    serviceKey: TEST_SERVICE_KEY,
+    supabase: {
+      auth: { getUser: () => Promise.resolve({ data: { user: null }, error: new Error("") }) },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      rpc(name: string, args: unknown): Promise<any> {
+        chamadas.push({ name, args });
+        if (name === "talkx_recipient_is_suppressed") return Promise.resolve({ data: false, error: null });
+        if (name === "retry_talkx_recipient") return Promise.resolve({ data: true, error: null });
+        return Promise.resolve({ data: null, error: null });
+      },
+      from(table: string) {
+        if (table === "talkx_recipients") {
+          return qb({
+            single: () => Promise.resolve({
+              data: { id: "recip-1", contact_id: "contact-1", status: "failed", attempt_count: 1 },
+              error: null,
+            }),
+          });
+        }
+        return qb();
+      },
+    },
+  };
+  const req = makePost({
+    bearer: TEST_SERVICE_KEY,
+    body: { action: "retry", recipientId: "recip-1", confirmRelaunch: true },
+  });
+  const res = await handleTalkxSend(req, deps);
+  assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+  const retry = chamadas.find((c) => c.name === "retry_talkx_recipient");
+  assert(retry !== undefined, "retry_talkx_recipient nao foi chamada");
+  const args = retry.args as { p_confirm_relaunch?: boolean; p_recipient_id?: string };
+  assert(args.p_confirm_relaunch === true, `p_confirm_relaunch deveria ser true: ${JSON.stringify(args)}`);
+  assert(args.p_recipient_id === "recip-1", `p_recipient_id errado: ${JSON.stringify(args)}`);
+});
+
+Deno.test("retry: sem confirmação explicita a RPC recebe p_confirm_relaunch=false", async () => {
+  const chamadas: Array<{ name: string; args: unknown }> = [];
+  const deps = {
+    serviceKey: TEST_SERVICE_KEY,
+    supabase: {
+      auth: { getUser: () => Promise.resolve({ data: { user: null }, error: new Error("") }) },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      rpc(name: string, args: unknown): Promise<any> {
+        chamadas.push({ name, args });
+        if (name === "talkx_recipient_is_suppressed") return Promise.resolve({ data: false, error: null });
+        if (name === "retry_talkx_recipient") {
+          return Promise.resolve({ data: null, error: { message: "talkx_relaunch_confirmation_required" } });
+        }
+        return Promise.resolve({ data: null, error: null });
+      },
+      from(table: string) {
+        if (table === "talkx_recipients") {
+          return qb({
+            single: () => Promise.resolve({
+              data: { id: "recip-1", contact_id: "contact-1", status: "failed", attempt_count: 1 },
+              error: null,
+            }),
+          });
+        }
+        return qb();
+      },
+    },
+  };
+  const req = makePost({ bearer: TEST_SERVICE_KEY, body: { action: "retry", recipientId: "recip-1" } });
+  const res = await handleTalkxSend(req, deps);
+  assert(res.status === 409, `esperado 409, recebido ${res.status}`);
+  const body = await res.json();
+  assert(
+    String(body.error ?? "").includes("talkx_relaunch_confirmation_required"),
+    `esperado codigo de confirmacao, recebido: ${JSON.stringify(body)}`,
+  );
+  const retry = chamadas.find((c) => c.name === "retry_talkx_recipient");
+  const args = retry?.args as { p_confirm_relaunch?: boolean };
+  assert(args?.p_confirm_relaunch === false, `p_confirm_relaunch deveria ser false: ${JSON.stringify(args)}`);
+});
 Deno.test("retry: destinatário suprimido → success:false reason:suppressed", async () => {
   const deps = {
     serviceKey: TEST_SERVICE_KEY,
