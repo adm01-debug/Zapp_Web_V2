@@ -5,7 +5,7 @@
     "urls": 21,
     "telas": 57,
     "itens_de_menu": 55,
-    "hooks_distintos": 571,
+    "hooks_distintos": 573,
     "problemas": 2
   },
   "urls": [
@@ -1019,7 +1019,7 @@
         "atalho": "Alt+O",
         "layout": null
       },
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 178,
       "hooks": [
         {
           "nome": "useActionFeedback",
@@ -1262,6 +1262,7 @@
       "tabelas": [
         "agent_presence",
         "ai_conversation_tags",
+        "audit_logs",
         "catalog_favorites",
         "catalog_send_events",
         "contact_consent_history",
@@ -2328,7 +2329,7 @@
         "atalho": "Alt+C",
         "layout": "full"
       },
-      "arquivos_lidos": 660,
+      "arquivos_lidos": 661,
       "hooks": [
         {
           "nome": "useABTest",
@@ -2767,6 +2768,10 @@
           "arquivo": "src/hooks/copilot/useGuardrails.ts"
         },
         {
+          "nome": "useHonestUrgency",
+          "arquivo": "src/hooks/copilot/useHonestUrgency.ts"
+        },
+        {
           "nome": "useImageAnalysis",
           "arquivo": "src/hooks/copilot/index.ts"
         },
@@ -2917,6 +2922,10 @@
         {
           "nome": "useMyWorkItems",
           "arquivo": "src/integrations/promo-tarefas/index.ts"
+        },
+        {
+          "nome": "useNegotiationGuard",
+          "arquivo": "src/hooks/copilot/useNegotiationGuard.ts"
         },
         {
           "nome": "useNetworkStatus",
@@ -8672,6 +8681,12 @@
         "supervisao"
       ]
     },
+    "useHonestUrgency": {
+      "arquivo": "src/hooks/copilot/useHonestUrgency.ts",
+      "telas": [
+        "inbox"
+      ]
+    },
     "useImageAnalysis": {
       "arquivo": "src/hooks/copilot/index.ts",
       "telas": [
@@ -9266,6 +9281,12 @@
       "arquivo": "src/vendor/promo-tarefas/components/tasks/shared/pointerMedia.ts",
       "telas": [
         "tasks"
+      ]
+    },
+    "useNegotiationGuard": {
+      "arquivo": "src/hooks/copilot/useNegotiationGuard.ts",
+      "telas": [
+        "inbox"
       ]
     },
     "useNetworkStatus": {
