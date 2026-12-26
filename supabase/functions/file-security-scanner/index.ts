@@ -2,6 +2,7 @@
  * file-security-scanner — veredito de malware para o arquivo que o atendente
  * quer enviar no WhatsApp (E019, contrato `file-security-scanner@v1`).
  *
+<<<<<<< HEAD
  * Só a CARGA (`data_base64`) entra pelo corpo; nome do arquivo, caminho no
  * bucket e chave do provedor NUNCA aparecem no log nem na trilha de auditoria.
  *
@@ -18,6 +19,23 @@ import { FileSecurityRequestSchema, FILE_SECURITY_CONTRACT_VERSION } from "../_s
 const VIRUSTOTAL_API = "https://www.virustotal.com/api/v3";
 const MAX_BYTES = 32 * 1024 * 1024;
 const TIMEOUT_MS = 10_000;
+=======
+ * O antivírus é um ClamAV PRÓPRIO (stack em `docs/security/clamav/`): nenhum
+ * arquivo sai para serviço de terceiro. O corpo do pedido são os BYTES do arquivo
+ * (`application/octet-stream`), repassados em fluxo ao ClamAV sem guardar na
+ * memória: a função tem 256 MB e um anexo pode ter 100 MB. Nome do arquivo,
+ * caminho no bucket e credencial NUNCA aparecem no log.
+ *
+ * Veredito FALHA FECHADA: infectado, antivírus fora do ar, timeout, credencial
+ * recusada ou resposta fora do contrato bloqueiam o envio. Só liberam com aviso
+ * o antivírus ainda não configurado e o arquivo acima de 100 MiB.
+ */
+import { handleCors, errorResponse, jsonResponse, Logger, requireAuth, enforceRateLimit } from "../_shared/validation.ts";
+import { FILE_SECURITY_CONTRACT_VERSION, FILE_SECURITY_MAX_BYTES } from "../_shared/schemas.ts";
+
+// Abaixo do limite de ociosidade da Edge (150 s).
+const TIMEOUT_MS = 120_000;
+>>>>>>> origin/main
 
 export type Veredito = "limpo" | "malicioso" | "suspeito" | "indisponivel" | "liberado_com_aviso";
 
@@ -30,7 +48,11 @@ export interface RespostaScanner {
   motivo: string | null;
   /** Detecções por categoria (malicioso/suspeito/indeterminado). */
   deteccoes: { malicioso: number; suspeito: number; suspeito_total: number } | null;
+<<<<<<< HEAD
   /** Nome interno do arquivo no VirusTotal, para o atendente consultar o laudo. */
+=======
+  /** Sem laudo externo no ClamAV: sempre nulo (mantido pelo contrato v1). */
+>>>>>>> origin/main
   analise_id: string | null;
 }
 
@@ -42,6 +64,7 @@ const VEREDITOS: Record<Veredito, { liberado: boolean; motivo: string | null; st
   liberado_com_aviso: { liberado: true, motivo: "O arquivo foi liberado sem verificação antivírus.", status: 200 },
 };
 
+<<<<<<< HEAD
 function base64ParaBytes(base64: string): Uint8Array {
   const binario = atob(base64);
   const bytes = new Uint8Array(binario.length);
@@ -59,6 +82,37 @@ function copiar(bytes: Uint8Array): Uint8Array<ArrayBuffer> {
 async function sha256Hex(bytes: Uint8Array): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", copiar(bytes));
   return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+=======
+/**
+ * Envelopa o fluxo do arquivo num multipart sem juntar os pedaços na memória.
+ * `primeiro` é o pedaço já lido para saber se o corpo veio vazio.
+ */
+function multipartEmFluxo(primeiro: Uint8Array, resto: ReadableStreamDefaultReader<Uint8Array>) {
+  const limite = `----scanner-${crypto.randomUUID()}`;
+  const texto = new TextEncoder();
+  const abre = texto.encode(
+    `--${limite}\r\nContent-Disposition: form-data; name="file"; filename="upload"\r\n` +
+      "Content-Type: application/octet-stream\r\n\r\n",
+  );
+  const fecha = texto.encode(`\r\n--${limite}--\r\n`);
+  const corpo = new ReadableStream<Uint8Array>({
+    start(c) {
+      c.enqueue(abre);
+      c.enqueue(primeiro);
+    },
+    async pull(c) {
+      const { done, value } = await resto.read();
+      if (done) {
+        c.enqueue(fecha);
+        c.close();
+      } else {
+        c.enqueue(value);
+      }
+    },
+    cancel: (motivo) => resto.cancel(motivo),
+  });
+  return { corpo, tipo: `multipart/form-data; boundary=${limite}` };
+>>>>>>> origin/main
 }
 
 interface Consulta {
@@ -67,6 +121,7 @@ interface Consulta {
   analise_id: string | null;
 }
 
+<<<<<<< HEAD
 /** Traduz a resposta de `files/{hash}`. 404 = arquivo desconhecido → sobe para análise. */
 function lerArquivo(json: unknown): Consulta | null {
   const atributos = (json as { data?: { attributes?: Record<string, unknown> } } | null)?.data?.attributes;
@@ -96,6 +151,28 @@ function lerAceiteAnalise(json: unknown): Consulta | null {
 }
 
 export { base64ParaBytes, sha256Hex, lerArquivo, lerAceiteAnalise };
+=======
+/**
+ * Traduz a resposta de `POST /v2/scan` (ajilach/clamav-rest): lista de
+ * `{ Status, Description, FileName }`, HTTP 200 = limpo e 406 = infectado.
+ * Qualquer outra combinação devolve `null` (falha fechada).
+ */
+function lerVarredura(status: number, json: unknown): Consulta | null {
+  if (status !== 200 && status !== 406) return null;
+  if (!Array.isArray(json) || json.length === 0) return null;
+  const situacoes = json.map((item) => (item as { Status?: unknown } | null)?.Status);
+  const infectados = situacoes.filter((s) => s === "FOUND").length;
+  if (infectados > 0) {
+    return { veredito: "malicioso", deteccoes: { malicioso: infectados, suspeito: 0, suspeito_total: infectados }, analise_id: null };
+  }
+  if (status === 200 && situacoes.every((s) => s === "OK")) {
+    return { veredito: "limpo", deteccoes: { malicioso: 0, suspeito: 0, suspeito_total: 0 }, analise_id: null };
+  }
+  return null;
+}
+
+export { lerVarredura, multipartEmFluxo };
+>>>>>>> origin/main
 
 Deno.serve(async (req) => {
   const cors = handleCors(req);
@@ -107,6 +184,7 @@ Deno.serve(async (req) => {
   const auth = await requireAuth(req);
   if (auth instanceof Response) return auth;
 
+<<<<<<< HEAD
   const rl = await enforceRateLimit(`file-security-scanner:${auth.userId}`, 5, 60_000, { req });
   if (!rl.allowed) return errorResponse("Rate limit exceeded", 429, req, 60);
 
@@ -129,6 +207,14 @@ Deno.serve(async (req) => {
     return errorResponse("data_base64 inválido", 400, req);
   }
   if (bytes.length === 0) return errorResponse("Arquivo vazio", 400, req);
+=======
+  const rl = await enforceRateLimit(`file-security-scanner:${auth.userId}`, 30, 60_000, { req });
+  if (!rl.allowed) return errorResponse("Rate limit exceeded", 429, req, 60);
+
+  if (!req.headers.get("content-type")?.toLowerCase().startsWith("application/octet-stream")) {
+    return errorResponse("Envie o arquivo como application/octet-stream", 400, req);
+  }
+>>>>>>> origin/main
 
   const responder = (veredito: Veredito, consulta: Consulta | null, motivoExtra?: string) => {
     const base = VEREDITOS[veredito];
@@ -143,6 +229,7 @@ Deno.serve(async (req) => {
     return jsonResponse(corpoResposta, base.status, req);
   };
 
+<<<<<<< HEAD
   // 2. Limite de upload direto do VirusTotal: libera com aviso (recurso, não falha).
   if (bytes.length > MAX_BYTES) {
     log.warn("arquivo acima do limite do provedor", { bytes: bytes.length });
@@ -198,4 +285,63 @@ Deno.serve(async (req) => {
   const aceite = lerAceiteAnalise(subida.json);
   log.info("carga enviada para análise", { bytes: bytes.length });
   return responder("indisponivel", aceite, "O arquivo foi submetido à análise antivírus e ainda não tem laudo. Aguarde alguns minutos e envie novamente.");
+=======
+  // 2. Acima do limite configurado no antivírus: libera com aviso (recurso, não falha).
+  const tamanho = Number(req.headers.get("content-length") ?? 0);
+  if (tamanho > FILE_SECURITY_MAX_BYTES) {
+    log.warn("arquivo acima do limite do antivírus", { bytes: tamanho });
+    await req.body?.cancel();
+    return responder("liberado_com_aviso", null, "Arquivo maior que 100 MiB: não é possível verificar antivírus. Enviado sem verificação.");
+  }
+
+  const url = Deno.env.get("CLAMAV_SCAN_URL")?.trim().replace(/\/+$/, "");
+  const credencial = Deno.env.get("CLAMAV_SCAN_AUTH")?.trim();
+  if (!url || !credencial) {
+    // Antivírus ainda não instalado neste ambiente. Não é falha do arquivo.
+    log.warn("CLAMAV_SCAN_URL/CLAMAV_SCAN_AUTH ausentes; liberando com aviso");
+    return responder("liberado_com_aviso", null, "Verificação antivírus não está configurada neste ambiente. Enviado sem verificação.");
+  }
+  // Sem HTTPS a credencial e o arquivo do cliente trafegariam abertos.
+  if (!url.startsWith("https://")) {
+    log.error("CLAMAV_SCAN_URL sem HTTPS; envio bloqueado");
+    return responder("indisponivel", null);
+  }
+
+  // 3. A carga vai só para o antivírus da própria empresa, sem nome de arquivo.
+  const leitor = req.body?.getReader();
+  let primeiro: Uint8Array | undefined;
+  try {
+    while (leitor && !primeiro) {
+      const { done, value } = await leitor.read();
+      if (done) break;
+      if (value.length > 0) primeiro = value;
+    }
+  } catch {
+    return errorResponse("Falha ao ler o arquivo enviado", 400, req);
+  }
+  if (!leitor || !primeiro) return errorResponse("Arquivo vazio", 400, req);
+
+  const envio = multipartEmFluxo(primeiro, leitor);
+  try {
+    const res = await fetch(`${url}/v2/scan`, {
+      method: "POST",
+      headers: { authorization: `Basic ${btoa(credencial)}`, "content-type": envio.tipo },
+      body: envio.corpo,
+      redirect: "error",
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    const texto = await res.text();
+    let json: unknown = null;
+    try { json = texto ? JSON.parse(texto) : null; } catch { json = null; }
+    const consulta = lerVarredura(res.status, json);
+    if (!consulta) {
+      log.error("resposta inesperada do antivírus", { status: res.status });
+      return responder("indisponivel", null);
+    }
+    return responder(consulta.veredito, consulta);
+  } catch (err) {
+    log.error("antivírus inalcançável", { error: err instanceof Error ? err.message : String(err) });
+    return responder("indisponivel", null);
+  }
+>>>>>>> origin/main
 });
