@@ -101,6 +101,38 @@ export function parseSuppressionFile(texto: string): SuppressionImportRow[] {
   return resultado;
 }
 
+/**
+ * X183 — o mesmo import em texto puro: um telefone por linha (o formato que
+ * sai de listas de opt-out de outros sistemas e de um "área de transferência"
+ * do Excel). Cada linha pode vir com `;`, `,` ou tab e o parser usa a primeira
+ * célula que tenha dígitos; linha sem número (cabeçalho, comentário) é ignorada
+ * em vez de virar erro na tela.
+ */
+export function parseSuppressionTxt(texto: string): SuppressionImportRow[] {
+  const linhas = texto.replace(/^\uFEFF/, '').split(/\r?\n/);
+  const vistos = new Set<string>();
+  const resultado: SuppressionImportRow[] = [];
+
+  linhas.forEach((linha, i) => {
+    const celulas = linha.split(/[;,\t]/).map((c) => c.trim());
+    const bruto = celulas.find((c) => /\d/.test(c)) ?? '';
+    if (!bruto) return;
+    const motivo = (celulas[1] ?? '').trim();
+    const row: SuppressionImportRow = {
+      telefone: bruto,
+      motivo: motivo && /[a-zA-Z]/.test(motivo) ? motivo : undefined,
+      linha: i + 1,
+    };
+    const chave = chaveDoTelefone(bruto);
+    if (!telefoneValido(bruto)) row.problema = 'Telefone inválido (use DDD + número)';
+    else if (chave && vistos.has(chave)) row.problema = 'Repetido no arquivo';
+    if (chave && !row.problema) vistos.add(chave);
+    resultado.push(row);
+  });
+
+  return resultado;
+}
+
 /** Uma linha por contato suprimido ativo — é o que a tela mostra. */
 export interface SuppressionExportRow {
   telefone: string;

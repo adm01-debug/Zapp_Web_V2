@@ -310,4 +310,4 @@ O crítico de completude encontrou 9 lacunas concretas. Duas quebram coisas de v
   - a `bitrix-api` responde 400 a qualquer chamada real, ou seja, a integração já está morta em produção;
   - a `get-sip-password` usa os valores padrão do Bitrix (`index.ts:13-15`) e, sem `SIP_PASSWORD`, sempre devolve 503.
 - **Efeito na Onda 3:** a remoção de `BITRIX_WEBHOOK_URL` e `SIP_*` das edges não tem trabalho. Na Vercel, a conferência de `VITE_BITRIX_*` segue NÃO VERIFICADA, porque o conector não lista o projeto.
-- **Auditoria geral da mesma data:** `docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md`.
+- **Auditoria geral da mesma data:** `docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-12-25.md` (substituiu a de 28/11, que está no histórico do git).

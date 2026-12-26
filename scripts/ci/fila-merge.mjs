@@ -168,16 +168,38 @@ export async function resolverDesconhecidos(prs, behindBy) {
 // `gh pr list --limit N` corta ANTES de qualquer filtro de elegibilidade: draft e PR sem
 // auto-merge gastam o mesmo limite. Com a lista cortada, `decidir` pode não ver a PR em
 // voo (autorizando duas atualizações juntas) nem a mais antiga (quebrando o FIFO).
-export const LIMITE_PRS = 300;
+// O `gh pr list` pagina sozinho (100 por vez) ate este teto. Com 300 a fila parava quando o
+// repositorio chegava a esse numero de PRs abertas; o teto so existe para falhar fechado.
+export const LIMITE_PRS = 2000;
 
 export function listaSaturada(prs, limite = LIMITE_PRS) {
   return prs.length >= limite;
 }
 
+// Campos baratos: pedidos para TODA PR aberta. `statusCheckRollup` fica de fora de
+// proposito — era ele que estourava o GraphQL com 171 PRs abertas (502/504), e
+// `classificar` so o le DEPOIS do filtro barato.
+export const CAMPOS_LEVES = 'number,isDraft,isCrossRepository,baseRefName,headRefOid,autoMergeRequest,mergeStateStatus';
+
+// Espelha o primeiro filtro de `classificar`: quem ja sai como 'fora' por ser draft, nao
+// ter auto-merge, apontar para outra base ou estar em conflito nunca chega a olhar o
+// rollup. Mudou la, muda aqui — o teste prova o espelho.
+export function precisaDeRollup(pr) {
+  if (pr.isDraft || !pr.autoMergeRequest) return false;
+  if (pr.baseRefName && pr.baseRefName !== 'main') return false;
+  if (pr.mergeStateStatus === 'DIRTY') return false;
+  return true;
+}
+
+// Uma consulta pequena por PR da fila (hoje punhado) em vez de uma gigante por todas.
+export function rollupDeCada(prs, buscarRollup) {
+  return prs.map((pr) => (precisaDeRollup(pr) ? { ...pr, statusCheckRollup: buscarRollup(pr.number) } : pr));
+}
+
 async function decisaoAtual(repo) {
   const json = execComRetry(resolverExecutavel('gh'), [
     'pr', 'list', '--repo', repo, '--state', 'open', '--base', 'main', '--limit', String(LIMITE_PRS),
-    '--json', 'number,isDraft,isCrossRepository,baseRefName,headRefOid,autoMergeRequest,mergeStateStatus,statusCheckRollup',
+    '--json', CAMPOS_LEVES,
   ], { encoding: 'utf8' });
   const behindBy = async (head) => Number(execComRetry(resolverExecutavel('gh'), [
     'api', `repos/${repo}/compare/main...${head}`, '--jq', '.behind_by',
@@ -188,7 +210,10 @@ async function decisaoAtual(repo) {
   if (listaSaturada(lista)) {
     throw new Error(`fila-merge: ${lista.length} PRs abertas atingem o limite de ${LIMITE_PRS}; pagine a consulta antes de decidir`);
   }
-  const prs = await resolverDesconhecidos(lista, behindBy);
+  const buscarRollup = (numero) => JSON.parse(execComRetry(resolverExecutavel('gh'), [
+    'pr', 'view', String(numero), '--repo', repo, '--json', 'statusCheckRollup',
+  ], { encoding: 'utf8' })).statusCheckRollup ?? [];
+  const prs = await resolverDesconhecidos(rollupDeCada(lista, buscarRollup), behindBy);
   return decidir(prs, checksObrigatorios());
 }
 

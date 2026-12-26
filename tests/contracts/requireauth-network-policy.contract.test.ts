@@ -181,7 +181,7 @@ describe('requireAuth — política de rede obrigatória (R2-AUTH-022 / 27.3)', 
     );
     expect(res).toEqual({ userId: 'user-1' });
     expect(profile.calls).toEqual(['user-1']); // o perfil ativo é lido pelo user_id autenticado
-    expect(rpc.calls[0].args.p_ip).toBe('9.9.9.9');
+    expect(rpc.calls[0].args.p_ip).toBe('1.2.3.4');
     expect(rpc.calls[0].args.p_country_code).toBe('BR');
   });
 
