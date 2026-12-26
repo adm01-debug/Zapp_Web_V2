@@ -303,7 +303,7 @@ export function BulkActionsBar({
         </Button>
 
         {/* Close */}
-        <Button size="icon" variant="ghost" className="h-7 w-7 text-primary-foreground hover:bg-primary-foreground/20" onClick={onClearSelection}>
+        <Button aria-label="Limpar seleção" size="icon" variant="ghost" className="h-7 w-7 text-primary-foreground hover:bg-primary-foreground/20" onClick={onClearSelection}>
           <X className="w-4 h-4" />
         </Button>
       </motion.div>
