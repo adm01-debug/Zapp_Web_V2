@@ -1,5 +1,5 @@
 import { assertEquals, assertMatch } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { avatarObjectPath, persistProfilePicture } from "../evolution-helpers.ts";
+import { avatarObjectPath, contactAvatarObjectPath, isContactAvatarPath, persistProfilePicture } from "../evolution-helpers.ts";
 import type { EvolutionDbClient } from "../evolution-types.ts";
 
 Deno.test("avatarObjectPath e fixo por telefone e ignora formatacao", () => {
@@ -50,4 +50,19 @@ Deno.test("persistProfilePicture sobrescreve o arquivo do telefone e nunca apaga
   } finally {
     globalThis.fetch = fetchOriginal;
   }
+});
+
+Deno.test("contactAvatarObjectPath usa a identidade do contato e token imprevisivel", () => {
+  const primeiro = contactAvatarObjectPath("c1");
+  const segundo = contactAvatarObjectPath("c1");
+  assertEquals(/^contacts\/c1\/[0-9a-f-]{36}\.jpg$/.test(primeiro), true);
+  // Token novo a cada gravacao: o objeto anterior nunca e sobrescrito.
+  assertEquals(primeiro === segundo, false);
+  assertEquals(/^contacts\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.jpg$/.test(contactAvatarObjectPath(crypto.randomUUID())), true);
+});
+
+Deno.test("isContactAvatarPath reconhece o caminho novo e recusa o antigo por telefone", () => {
+  assertEquals(isContactAvatarPath("https://x/storage/v1/object/public/avatars/contacts/c1/a.jpg?v=1"), true);
+  assertEquals(isContactAvatarPath("https://x/storage/v1/object/public/avatars/avatars/5511999998888.jpg?v=1"), false);
+  assertEquals(isContactAvatarPath(null), false);
 });
