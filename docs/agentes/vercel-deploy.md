@@ -12,6 +12,7 @@ Ler quando for confirmar um deploy, mexer em env vars do Vercel, domínio ou dep
 | Região | `iad1` |
 | Framework / build / output | Vite + React · `bun run build` · `dist/` · Node 24.x |
 | Ignorar build | `sh scripts/vercel/ignore-build.sh` |
+| Deploy de ramo | desligado em `vercel.json` (`git.deploymentEnabled`): só a `main` cria deploy |
 | MCP Vercel | ferramentas `mcp__Vercel__*` — escrita = ação de produção |
 | CLI Vercel | `vercel` (v59) autenticada como `tipromo`; use `--scope tipromos-projects`. `vercel whoami` confirma sem abrir login |
 | Projeto legado | `zapp-web` (outro `prj_…`, listado no mesmo team) ainda existe; **não é o projeto atual** |
