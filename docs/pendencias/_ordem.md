@@ -822,7 +822,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 800. [IA-057](<indicadores-de-saa-de-dos-provedores-ia057.md>) — Indicadores de saúde dos provedores · **P3** · PARCIAL
 801. [IA-061](<resumo-a-ana-lise-aprofundada-unificados-ia061.md>) — Resumo × análise aprofundada unificados · **P3** · PARCIAL
 802. [IA-064](<datas-e-sessa-es-padronizadas-ia064.md>) — Datas e sessões padronizadas · **P3** · PARCIAL
-803. [IA-069](<hista-rico-sem-nova-geraa-a-o-ia069.md>) — Histórico sem nova geração · **P3** · PARCIAL
+803. [IA-069](<hista-rico-sem-nova-geraa-a-o-ia069.md>) — Histórico sem nova geração · **P3** · ✅ ENTREGUE
 804. [IA-071](<modos-de-tom-harmonizados-ia071.md>) — Modos de tom harmonizados · **P3** · PARCIAL
 805. [IA-076](<selea-a-o-de-contexto-transparente-ia076.md>) — Seleção de contexto transparente · **P3** · ✅ ENTREGUE
 806. [IA-106](<contexto-correto-para-o-bot-ia106.md>) — Contexto correto para o bot · **P3** · ✅ ENTREGUE
