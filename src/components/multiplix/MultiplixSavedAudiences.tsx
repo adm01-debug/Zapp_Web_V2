@@ -165,41 +165,43 @@ export function MultiplixSavedAudiences({ ruleFilters, selectedIds, excludedIds,
       ) : (
         <ul className="flex max-h-40 flex-col gap-1 overflow-auto">
           {audiences.map((a) => (
-            <li key={a.id} className="flex items-center gap-2 rounded-md px-1 py-1 hover:bg-muted/30">
-              <span className="min-w-0 flex-1 truncate text-sm">{a.name}</span>
-              <Badge variant="outline" className="text-3xs">{KIND_LABEL[a.kind]}</Badge>
-              <Button
-                variant="ghost"
-                size="sm"
-                aria-label={`Aplicar público ${a.name}`}
-                disabled={applyingId !== null}
-                onClick={() => void applyAudience(a.id, a.name)}
-              >
-                {applyingId === a.id ? <Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin" aria-hidden="true" /> : null}
-                Aplicar
-              </Button>
-              {saved.data?.canSave && (
-                <>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-7 w-7 shrink-0"
-                    aria-label={`Renomear público ${a.name}`}
-                    onClick={() => { setNewName(a.name); setRenaming(a); }}
-                  >
-                    <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-7 w-7 shrink-0 text-destructive hover:text-destructive"
-                    aria-label={`Excluir público ${a.name}`}
-                    onClick={() => setDeleting(a)}
-                  >
-                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Button>
-                </>
-              )}
+            <li key={a.id} className="flex flex-wrap items-center gap-x-2 rounded-md px-1 py-1 hover:bg-muted/30">
+              <span className="min-w-28 flex-1 truncate text-sm" title={a.name}>{a.name}</span>
+              <div className="ml-auto flex items-center gap-1">
+                <Badge variant="outline" className="text-3xs">{KIND_LABEL[a.kind]}</Badge>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-label={`Aplicar público ${a.name}`}
+                  disabled={applyingId !== null}
+                  onClick={() => void applyAudience(a.id, a.name)}
+                >
+                  {applyingId === a.id ? <Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin" aria-hidden="true" /> : null}
+                  Aplicar
+                </Button>
+                {saved.data?.canSave && (
+                  <>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-7 w-7 shrink-0"
+                      aria-label={`Renomear público ${a.name}`}
+                      onClick={() => { setNewName(a.name); setRenaming(a); }}
+                    >
+                      <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-7 w-7 shrink-0 text-destructive hover:text-destructive"
+                      aria-label={`Excluir público ${a.name}`}
+                      onClick={() => setDeleting(a)}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Button>
+                  </>
+                )}
+              </div>
             </li>
           ))}
         </ul>
@@ -268,7 +270,7 @@ export function MultiplixSavedAudiences({ ruleFilters, selectedIds, excludedIds,
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir público salvo?</AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogDescription className="[overflow-wrap:anywhere]">
               O público "{deleting?.name}" será apagado de vez. As empresas e os disparos já criados não mudam.
             </AlertDialogDescription>
           </AlertDialogHeader>
