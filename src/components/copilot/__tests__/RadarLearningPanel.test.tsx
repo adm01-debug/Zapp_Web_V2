@@ -33,10 +33,10 @@ describe('RadarLearningPanel', () => {
     await waitFor(() => expect(screen.getByLabelText(/Resposta do vendedor/i)).toBeInTheDocument());
   });
 
-  it('mostra o funil com a conversao total e o gargalo', async () => {
+  it('mostra o funil com a conversão total e o gargalo', async () => {
     render(<RadarLearningPanel />);
     fireEvent.click(screen.getByRole('tab', { name: /funil/i }));
-    await waitFor(() => expect(screen.getByText(/conversao total/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/conversão total/i)).toBeInTheDocument());
     expect(screen.getByText('Proposta')).toBeInTheDocument();
   });
 
