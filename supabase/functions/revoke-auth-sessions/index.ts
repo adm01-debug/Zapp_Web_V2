@@ -105,6 +105,17 @@ export function decodeJwtClaims(token: string): Record<string, unknown> {
   }
 }
 
+/**
+ * O ?ltimo octeto de um IPv4 vira 0 ("203.0.113.77" -> "203.0.113.0"): a trilha guarda a
+ * REDE de origem, n?o o dispositivo da pessoa (audit_logs fica retido e ? lida por
+ * supervisores). IPv6 fica como veio: zerar o prefixo mudaria o significado da origem.
+ */
+export function maskAuditIP(ip: string): string {
+  const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.\d{1,3}$/.exec(ip ?? "");
+  if (v4) return `${v4[1]}.${v4[2]}.${v4[3]}.0`;
+  return ip ?? "";
+}
+
 /** Linha de auditoria de uma revogação bem-sucedida. Campos decididos aqui, sem rede,
  *  para poderem ser provados por teste. NUNCA carrega token/JWT/sessão em claro —
  *  o ator e o alvo são referidos por uuid. */
@@ -137,7 +148,48 @@ export function buildRevocationAudit(
     entity_type: "auth_session",
     entity_id: entityId,
     details: { scope: plan.scope, target_user_id: targetUserId, revoked },
-    ip_address: ip,
+    ip_address: maskAuditIP(ip),
+  };
+}
+
+/**
+ * E030: linha de auditoria da NEGACAO pela matriz de papeis. Tentativa de revogar a
+ * sessao de um terceiro fora do alcance do papel fica registrada (quem tentou, contra
+ * quem, com que papeis), para a trilha nao mostrar so o que deu certo.
+ */
+export interface RevocationDeniedAuditRow {
+  user_id: string;
+  action: "auth_sessions_revoke_denied";
+  entity_type: "auth_session";
+  entity_id: string | null;
+  details: {
+    target_user_id: string;
+    caller_role: AppRole | null;
+    target_role: AppRole | null;
+    scope: Scope;
+  };
+  ip_address: string;
+}
+
+export function buildRevocationDeniedAudit(
+  callerId: string,
+  targetUserId: string,
+  callerRole: AppRole | null,
+  targetRole: AppRole | null,
+  ip: string,
+): RevocationDeniedAuditRow {
+  return {
+    user_id: callerId,
+    action: "auth_sessions_revoke_denied",
+    entity_type: "auth_session",
+    entity_id: null,
+    details: {
+      target_user_id: targetUserId,
+      caller_role: callerRole,
+      target_role: targetRole,
+      scope: "global",
+    },
+    ip_address: maskAuditIP(ip),
   };
 }
 
@@ -156,7 +208,7 @@ export interface AuditSink {
  */
 export async function recordRevocationAudit(
   sink: AuditSink,
-  row: RevocationAuditRow,
+  row: RevocationAuditRow | RevocationDeniedAuditRow,
 ): Promise<{ ok: boolean; error: string | null }> {
   const { error } = await sink.from("audit_logs").insert(row);
   return error ? { ok: false, error: error.message } : { ok: true, error: null };
@@ -298,6 +350,12 @@ export async function handleRevokeAuthSessions(
           caller_role: callerRole ?? "desconhecido",
           target_role: targetRole ?? "desconhecido",
         });
+        // A negacao tambem entra na trilha (sem IP do dispositivo, so a rede).
+        const denied = await recordRevocationAudit(
+          supabaseAdmin,
+          buildRevocationDeniedAudit(callerId, target_user_id, callerRole, targetRole, ip),
+        );
+        if (!denied.ok) log.error("audit insert failed (negacao)", { error: denied.error });
       }
     }
 

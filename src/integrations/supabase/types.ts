@@ -15470,6 +15470,26 @@ export type Database = {
         Returns: Json
       }
       admin_unlock_login: { Args: { p_email: string }; Returns: undefined }
+      admin_blocked_accounts: {
+        Args: { p_limit?: number }
+        Returns: {
+          email_masked: string
+          attempt_count: number
+          locked_until: string
+        }[]
+      }
+      admin_login_attempts: {
+        Args: { p_limit?: number; p_offset?: number }
+        Returns: {
+          id: string
+          email_masked: string
+          attempt_count: number
+          last_attempt_at: string
+          locked_until: string | null
+        }[]
+      }
+      mask_email: { Args: { p_email: string }; Returns: string }
+      trusted_domains_effective: { Args: Record<PropertyKey, never>; Returns: string[] }
       agent_workload: {
         Args: never
         Returns: {
