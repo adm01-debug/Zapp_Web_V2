@@ -116,7 +116,7 @@ export function ScheduledReportsManager() {
           <div className="space-y-4 py-4">
             <div className="space-y-2">
               <Label>Nome do Relatório</Label>
-              <Input value={mgr.editingReport.name || ''} onChange={(e) => mgr.setEditingReport(prev => ({ ...prev, name: e.target.value }))} placeholder="ex: Relatório Semanal de Performance" />
+              <Input aria-label="Nome do Relatório" value={mgr.editingReport.name || ''} onChange={(e) => mgr.setEditingReport(prev => ({ ...prev, name: e.target.value }))} placeholder="ex: Relatório Semanal de Performance" />
             </div>
             <div className="space-y-2">
               <Label>Tipo de Relatório</Label>
@@ -153,7 +153,7 @@ export function ScheduledReportsManager() {
             <div className="space-y-2">
               <Label>Destinatários</Label>
               <div className="flex gap-2">
-                <Input value={mgr.recipientInput} onChange={(e) => mgr.setRecipientInput(e.target.value)} placeholder="email@exemplo.com" onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), mgr.addRecipient())} />
+                <Input aria-label="Destinatários" value={mgr.recipientInput} onChange={(e) => mgr.setRecipientInput(e.target.value)} placeholder="email@exemplo.com" onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), mgr.addRecipient())} />
                 <Button variant="outline" onClick={mgr.addRecipient}><Plus className="w-4 h-4" /></Button>
               </div>
               {(mgr.editingReport.recipients?.length || 0) > 0 && (
