@@ -117,6 +117,91 @@ Deno.test("(b) lote limitado: sem corpo usa o padrão; 0 vira 1; acima do teto v
   assertEquals(enorme.limites, [LIMITE_MAXIMO]);
 });
 
+// ─── (d) contrato do corpo: payload inválido ⇒ 422 canônico ──────────────────
+// Antes `{"limite":"abc"}` virava 50 em silêncio: o chamador pedia uma coisa,
+// recebia outra, sem sinal nenhum. Agora é o envelope único de 422.
+
+/** Todo 422 do projeto sai exatamente neste formato. */
+async function exigeEnvelope422(res: Response, campo: string) {
+  assertEquals(res.status, 422);
+  assert(
+    (res.headers.get("content-type") ?? "").includes("application/json"),
+    "422 tem de ser JSON",
+  );
+  assertEquals(res.headers.get("x-contract-version"), "1");
+  const corpo = await res.json() as {
+    error: { code: string; message: string; fields: { path: string; message: string; code: string }[] };
+  };
+  assertEquals(corpo.error.code, "VALIDATION_ERROR");
+  assert(corpo.error.message.length > 0, "422 tem de ter mensagem");
+  assert(corpo.error.fields.length > 0, "422 tem de listar campos");
+  for (const f of corpo.error.fields) {
+    assertEquals(typeof f.path, "string");
+    assertEquals(typeof f.message, "string");
+    assertEquals(typeof f.code, "string");
+  }
+  assert(
+    corpo.error.fields.some((f) => f.path === campo),
+    `422 tem de apontar o campo ${campo}; veio ${JSON.stringify(corpo.error.fields.map((f) => f.path))}`,
+  );
+}
+
+Deno.test("(d) limite com tipo errado ⇒ 422 canônico e o reprocessamento NÃO roda", async () => {
+  for (const invalido of ["abc", "50", true, 1.5, null, [], {}]) {
+    const spy = espiao();
+    const res = await handleAiUsageOutboxDrain(
+      requisicao({ segredo: SEGREDO, corpo: JSON.stringify({ limite: invalido }) }),
+      { cronSecret: SEGREDO, reprocessar: spy.reprocessar },
+    );
+    await exigeEnvelope422(res, "limite");
+    assertEquals(spy.limites, [], `payload ${JSON.stringify(invalido)} não pode drenar a fila`);
+  }
+});
+
+Deno.test("(d) corpo que não é objeto ⇒ 422 canônico e o reprocessamento NÃO roda", async () => {
+  const spy = espiao();
+  const res = await handleAiUsageOutboxDrain(
+    requisicao({ segredo: SEGREDO, corpo: JSON.stringify([50]) }),
+    { cronSecret: SEGREDO, reprocessar: spy.reprocessar },
+  );
+  await exigeEnvelope422(res, "(root)");
+  assertEquals(spy.limites, []);
+});
+
+Deno.test("(d) corpo ilegível NÃO vira 422: o cron drena com o padrão", async () => {
+  for (const corpo of ["", "nao-e-json", "{\"limite\":"]) {
+    const spy = espiao();
+    const res = await handleAiUsageOutboxDrain(
+      requisicao({ segredo: SEGREDO, corpo }),
+      { cronSecret: SEGREDO, reprocessar: spy.reprocessar },
+    );
+    assertEquals(res.status, 200, `corpo ${JSON.stringify(corpo)} tem de drenar`);
+    assertEquals(spy.limites, [LIMITE_PADRAO]);
+  }
+});
+
+Deno.test("(d) payload do cron de produção continua válido", async () => {
+  // Exatamente o corpo do pg_cron:
+  // supabase/migrations/20261103223000_ai_usage_outbox_drain_cron.sql:73
+  const spy = espiao();
+  const res = await handleAiUsageOutboxDrain(
+    requisicao({ segredo: SEGREDO, corpo: '{"limite":50}' }),
+    { cronSecret: SEGREDO, reprocessar: spy.reprocessar },
+  );
+  assertEquals(res.status, 200);
+  assertEquals(spy.limites, [50]);
+});
+
+Deno.test("(d) autorização vem antes do contrato: payload inválido sem segredo ⇒ 401", async () => {
+  const spy = espiao();
+  const res = await handleAiUsageOutboxDrain(
+    requisicao({ corpo: JSON.stringify({ limite: "abc" }) }),
+    { cronSecret: SEGREDO, reprocessar: spy.reprocessar },
+  );
+  assertEquals(res.status, 401);
+  assertEquals(spy.limites, []);
+});
+
 Deno.test("(b) método diferente de POST ⇒ 405 e o reprocessamento NÃO roda", async () => {
   const spy = espiao();
   const res = await handleAiUsageOutboxDrain(requisicao({ segredo: SEGREDO, metodo: "GET" }), {

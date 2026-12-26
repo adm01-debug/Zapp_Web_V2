@@ -780,6 +780,19 @@ export function validationErrorResponse(
   });
 }
 
+// ─── ai-usage-outbox-drain (dreno da outbox do log de IA) ────
+// `limite` é OPCIONAL: o cron de produção manda {"limite":50}
+// (supabase/migrations/20261103223000_ai_usage_outbox_drain_cron.sql:73) e corpo
+// ausente/ilegível continua caindo no padrão — a resiliência do cron é
+// intencional e não muda. O que este schema fecha é a coerção silenciosa: antes
+// `{"limite":"abc"}` virava 50 sem sinal nenhum ao chamador. O clamp documentado
+// em [1, 500] segue no handler (normalizarLimite), aplicado DEPOIS do parse.
+export const AiUsageOutboxDrainSchema = z.object({
+  limite: z.number({ invalid_type_error: 'limite deve ser um número inteiro' })
+    .int('limite deve ser um número inteiro')
+    .optional(),
+});
+
 // ─── Evolution Webhook (envelope) ────────────────────────────
 // v1 (default): leniente — só exige event+instance; eventos desconhecidos são
 // ACKados com 200 pelo handler (evita retry storm da Evolution GO).
