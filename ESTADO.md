@@ -4,7 +4,7 @@ Mapa das Edge Functions do Zapp Web V2: **quem chama cada edge** e o que está l
 de verdade no código da ponta do dia. Complementa `docs/architecture/edge-functions.md`
 (que descreve *o que* cada edge faz); aqui a pergunta é *quem a dispara*.
 
-Base: `dia/2026-12-21`. 101 edges com `index.ts` em `supabase/functions/`.
+Base: `dia/2026-12-21`. 102 edges com `index.ts` em `supabase/functions/`.
 
 ## Como manter
 
@@ -23,10 +23,10 @@ partir do código e falha quando:
 |---|---|
 | A | 72 |
 | B | 2 |
-| C | 10 |
+| C | 11 |
 | D | 10 |
 | E | 7 |
-| **total** | **101** |
+| **total** | **102** |
 
 ## Tabela
 
@@ -91,6 +91,7 @@ partir do código e falha quando:
 | `get-call-recording` | A | `src/hooks/calls/useCallRecording.ts:35` · `supabase/config.toml:89` |
 | `get-mapbox-token` | A | `src/lib/mapboxToken.ts:87` |
 | `get-sip-password` | A | `src/lib/calls/sipProvisioning.ts:98` |
+| `followup-dispatch` | C | `supabase/migrations/20261226120000_followup_entrega_pelo_servidor.sql:267` |
 | `gmail-cron-sync` | C | `supabase/migrations/20260829110000_gmail_incremental_sync_cron.sql:18` · `supabase/config.toml:17` |
 | `gmail-oauth` | A | `src/hooks/integrations/useGmailOAuth.ts:79` |
 | `gmail-send` | A | `src/hooks/integrations/useGmail.ts:495` · `src/hooks/integrations/useGmail.ts:504` · `src/hooks/integrations/useGmail.ts:513` |

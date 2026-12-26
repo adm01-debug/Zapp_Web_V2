@@ -45,6 +45,9 @@ const REVIEWED_VAULT = {
   // cliente.respondeu v1: o segredo do consumidor entra como parametro da RPC
   // (nunca hardcoded) e a RPC so tem EXECUTE para service_role; nao le de volta.
   '20261219140000_cliente_respondeu_cadastra_destino.sql': '77ae3d99bb5b8034ebac92f2561f56ef8b9b846d',
+  // followup-dispatch: segredo dedicado do cron gerado in-db, criado so se ausente;
+  // so a ausencia do schema vault vira NOTICE; RPC de leitura restrita a service_role.
+  '20261226120000_followup_entrega_pelo_servidor.sql': '07ee91f1951bcf21c083be6a4fa4004857a149df',
 };
 const LOCAL_URL_CONFIGURATION = new Set([
   '20261001391230_talkx_engine_tick.sql',
