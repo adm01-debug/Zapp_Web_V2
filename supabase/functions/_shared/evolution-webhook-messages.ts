@@ -153,18 +153,91 @@ function matchOptOutKeywordLocal(
  * palavras ativas. Quando ela não está disponível (leitura falhou), a RPC
  * autoritativa `talkx_match_optout` decide — "na dúvida, a RPC decide".
  */
+export type OptOutResolution =
+  | { status: "matched"; keyword: string }
+  | { status: "no_match" }
+  | { status: "indeterminate" };
+
 async function resolveOptOutKeyword(
   supabase: EvolutionDbClient,
   text: string,
-): Promise<string | null> {
+): Promise<OptOutResolution> {
   const keywords = await loadOptOutKeywords(supabase);
-  if (keywords) return matchOptOutKeywordLocal(text, keywords);
+  if (keywords) {
+    const local = matchOptOutKeywordLocal(text, keywords);
+    return local ? { status: "matched", keyword: local } : { status: "no_match" };
+  }
   const { data, error } = await supabase.rpc("talkx_match_optout", { p_text: text });
   if (error) {
+    // "Na duvida, a RPC decide": sem resposta da fonte autoritativa a decisao fica
+    // INDETERMINADA e vai para a outbox do ingest (E006) -- nunca vira "nao casou".
     console.warn("[OPT-OUT] talkx_match_optout falhou:", error.message);
+    return { status: "indeterminate" };
+  }
+  return typeof data === "string" && data.length > 0
+    ? { status: "matched", keyword: data }
+    : { status: "no_match" };
+}
+
+/** Decide o opt-out ANTES do ingest: a outbox precisa da decisao na mesma transacao. */
+async function decideOptOut(
+  supabase: EvolutionDbClient,
+  params: { fromMe: boolean; interactiveResponseId: string | null; messageType: string; content: unknown },
+): Promise<OptOutResolution> {
+  if (params.fromMe) return { status: "no_match" };
+  if (params.interactiveResponseId === TALKX_OPTOUT_BUTTON_ID) {
+    return { status: "matched", keyword: TALKX_OPTOUT_BUTTON_ID };
+  }
+  if (params.messageType !== "text" || !params.content) return { status: "no_match" };
+  // L-02: em resposta de botao/lista a palavra e casada com o id, nao com o rotulo.
+  return await resolveOptOutKeyword(supabase, params.interactiveResponseId ?? String(params.content));
+}
+
+/** E007: existe efeito do inbound ainda pendente para este evento? */
+async function hasPendingInboundEffect(
+  supabase: EvolutionDbClient,
+  connectionId: string,
+  externalId: string,
+): Promise<boolean> {
+  try {
+    const { data, error } = await supabase
+      .from("inbound_message_effects")
+      .select("id")
+      .eq("whatsapp_connection_id", connectionId)
+      .eq("external_id", externalId)
+      .is("applied_at", null)
+      .limit(1);
+    if (error) return false;
+    return Array.isArray(data) && data.length > 0;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * E007: fecha a outbox do inbound (optout_resolve). Roda na reentrega do provedor e
+ * no replay da dead-letter. NUNCA lanca: a mensagem ja esta gravada e a pendencia
+ * continua no banco se a drenagem falhar.
+ */
+async function drainInboundEffects(
+  supabase: EvolutionDbClient,
+  connectionId: string,
+  externalId: string,
+): Promise<Record<string, unknown> | null> {
+  try {
+    const { data, error } = await supabase.rpc("drain_inbound_message_effects", {
+      p_connection_id: connectionId,
+      p_external_id: externalId,
+    });
+    if (error) {
+      console.warn("[INBOUND] drain_inbound_message_effects falhou:", error.code ?? error.message);
+      return null;
+    }
+    return isRecord(data) ? data : null;
+  } catch (err) {
+    console.warn("[INBOUND] drain_inbound_message_effects sem resposta:", err instanceof Error ? err.message : String(err));
     return null;
   }
-  return typeof data === "string" && data.length > 0 ? data : null;
 }
 
 /**
@@ -1230,6 +1303,17 @@ export async function handleIncomingMessage(
   // (ux_messages_dedup, preservando status/conteudo de mensagem apagada).
   // Antes eram 3-5 round-trips sem atomicidade; falha no meio deixava contato
   // sem mensagem ou relink parcial.
+  // E006: a decisao do opt-out e tomada ANTES do ingest e viaja com ele, para que
+  // "indeterminada" vire efeito na outbox na MESMA transacao da mensagem. Antes a
+  // resolucao acontecia depois e se perdia quando a fonte autoritativa falhava.
+  const optOutDecision = await decideOptOut(supabase, {
+    fromMe: key.fromMe,
+    interactiveResponseId,
+    messageType,
+    content,
+  });
+  const optOutKeyword = optOutDecision.status === 'matched' ? optOutDecision.keyword : null;
+
   const replayArgs: ReplayArgs = {
     p_connection_id: connection.id,
     p_phone: phone,
@@ -1239,6 +1323,9 @@ export async function handleIncomingMessage(
     p_media_url: mediaUrl,
     p_external_id: key.id,
     p_created_at: messageCreatedAt,
+    p_from_me: key.fromMe,
+    p_optout_decision: optOutDecision.status,
+    p_quoted_external_id: extractQuotedExternalId(data),
   };
   const { data: txRows, error: txError } = await supabase.rpc('ingest_inbound_message', replayArgs);
   if (txError) {
@@ -1352,21 +1439,8 @@ export async function handleIncomingMessage(
       .eq('id', tx.message_id);
     if (mediaMetaErr) console.warn('[INCOMING] caption/media_filename nao gravados:', mediaMetaErr.code);
   }
-  // X030: opt-out por palavra configurada (talkx_optout_keywords, casada com a
-  // MESMA normalização da RPC) OU por resposta de botão/lista com id
-  // `talkx_optout` (X064). Avaliado só para mensagem recebida (nunca a nossa).
-  const optOutKeyword = key.fromMe
-    ? null
-    : interactiveResponseId === TALKX_OPTOUT_BUTTON_ID
-    ? TALKX_OPTOUT_BUTTON_ID
-    : messageType === 'text' && content
-    // L-02: em resposta de botão/lista a palavra é casada com o id, não com o
-    // rótulo que o cliente tocou (um botão "Sair" de outro fluxo não é opt-out).
-    ? await resolveOptOutKeyword(supabase, interactiveResponseId ?? content)
-    : null;
-
   // E57: opt-out automatico por palavra-chave (gateado por campanha recente 30 dias)
-  if (optOutKeyword && (tx.outcome === 'inserted' || tx.outcome === 'updated') && tx.contact_id) {
+  if (optOutDecision.status === 'matched' && optOutKeyword && (tx.outcome === 'inserted' || tx.outcome === 'updated') && tx.contact_id) {
     // Fix P1: usar phone resolvido via bestJid/normalizePhone (ja disponivel no escopo da funcao pai)
     const resolvedPhone = phone ?? ((key.remoteJid ?? '').split('@')[0].replace(/\D/g, ''));
     if (resolvedPhone && resolvedPhone.length >= 8) {
@@ -1443,6 +1517,20 @@ export async function handleIncomingMessage(
     }
   }
 
+  // E007: decisao indeterminada no ingest -> a outbox tem optout_resolve pendente.
+  // A drenagem le a fonte autoritativa agora: "casou" suprime e NAO atribui, "nao
+  // casou" libera as duas atribuicoes UMA vez (aqui dentro) e a falha fica em
+  // last_error para a reentrega. Nunca lanca: a mensagem ja esta gravada.
+  // Efeito ja pendente no banco (ex.: decisao indeterminada que a edge nao conseguiu
+  // classificar antes) tambem e drenado: uma consulta barata, so para nao deixar a
+  // pendencia orfa quando o provedor reentrega a mensagem.
+  const hasOutboxRow = await hasPendingInboundEffect(supabase, connection.id, key.id);
+  const drained = optOutDecision.status === 'indeterminate' || hasOutboxRow
+    ? await drainInboundEffects(supabase, connection.id, key.id)
+    : null;
+  const drainedOptoutStatus = typeof drained?.optout_status === 'string' ? drained.optout_status : null;
+  const skipReplyAttribution = optOutDecision.status === 'matched' || drainedOptoutStatus !== null;
+
   // E88/X028: atribuir resposta TalkX, exceto opt-out. O handler AGUARDA a RPC
   // (attribute_talkx_reply) — não é mais fire-and-forget: o efeito no banco precisa
   // estar garantido antes de o webhook responder, senão uma resposta podia ser
@@ -1450,7 +1538,7 @@ export async function handleIncomingMessage(
   // (bestJid/normalizePhone) cobre o contato que chegou por outro contact_id (LID).
   // X030: a MESMA mensagem de opt-out (palavra OU botão) não conta como resposta.
   if (tx.outcome === 'inserted' && !key.fromMe && tx.contact_id && tx.message_id) {
-    if (!optOutKeyword) {
+    if (!optOutKeyword && !skipReplyAttribution && drainedOptoutStatus !== 'not_matched') {
       await attributeTalkXReply(supabase, tx.contact_id, phone ?? null, tx.message_id);
       // F62: a MESMA resposta tambem fecha o item do Multiplix. A citacao (quando existe)
       // e o unico jeito de saber QUAL envio gerou a resposta — sem ela a atribuicao e por
@@ -1472,7 +1560,7 @@ export async function handleIncomingMessage(
     // app (pipeline oficial). Não dispara para mensagem de opt-out — o contato
     // acabou de pedir para sair — nem quando há atendente atribuído (checado
     // dentro do próprio helper).
-    if (!optOutKeyword) {
+    if (!optOutKeyword && !skipReplyAttribution) {
       await sendAwayMessageIfNeeded(
         supabase,
         connection.id,
@@ -1487,7 +1575,7 @@ export async function handleIncomingMessage(
     // conteúdo (o contrato da edge exige `message` não-vazio) e fora do opt-out
     // (o contato acabou de pedir para sair). NUNCA lança: falha aqui não pode
     // derrubar o processamento da mensagem recebida.
-    if (!optOutKeyword && messageType === 'text' && typeof content === 'string' && content.trim()) {
+    if (!optOutKeyword && !skipReplyAttribution && messageType === 'text' && typeof content === 'string' && content.trim()) {
       await triggerChatbotL1IfNeeded(supabase, {
         connectionId: connection.id,
         contactId: tx.contact_id,
