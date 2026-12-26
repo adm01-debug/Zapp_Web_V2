@@ -15,8 +15,8 @@ const EXPECTED_SECURITY_HEADERS: Record<string, string> = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "Cache-Control": "no-store",
-  "Content-Security-Policy-Report-Only":
-    "default-src 'none'; script-src 'none'; object-src 'none'; report-uri /csp-report",
+  "Content-Security-Policy":
+    "default-src 'none'; script-src 'none'; style-src 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
 };
 
 Deno.test("validationErrorResponse (422) inclui os mesmos security headers das demais respostas", () => {
