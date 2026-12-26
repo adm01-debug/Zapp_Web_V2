@@ -50,6 +50,7 @@ vi.mock('@/hooks/integrations/useMultiplixSendConnections', () => ({
 
 vi.mock('@/components/multiplix/MultiplixConnectionPicker', () => ({ MultiplixConnectionPicker: () => null }));
 vi.mock('@/components/multiplix/MultiplixSavedAudiences', () => ({ MultiplixSavedAudiences: () => null }));
+vi.mock('@/components/multiplix/MultiplixVoicesPanel', () => ({ MultiplixVoicesPanel: () => null }));
 
 vi.mock('@/hooks/integrations/useMultiplixDispatches', () => ({
   useMultiplixDispatchesList: () => ({ data: [], refetch: vi.fn() }),

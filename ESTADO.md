@@ -105,7 +105,7 @@ partir do código e falha quando:
 | `multiplix-audience` | A | `src/hooks/integrations/useMultiplixAudience.ts:9` |
 | `multiplix-dispatch` | A | `src/hooks/integrations/useMultiplixDispatches.ts:134` |
 | `multiplix-send` | A | `src/hooks/integrations/useMultiplixDispatches.ts:413` · `supabase/migrations/20260927320000_multiplix_cron_scheduler.sql:63` · `supabase/migrations/20260929610000_multiplix_cron_window_and_limits.sql:149` |
-| `multiplix-voices` | E | — sem chamador no repositório — |
+| `multiplix-voices` | A | `src/hooks/integrations/useMultiplixVoices.ts:116` · `src/hooks/integrations/useMultiplixVoices.ts:142` |
 | `promogifts-catalog` | A | `src/hooks/integrations/useCatalogQuickSearch.ts:12` · `src/hooks/integrations/useExternalCatalog.ts:182` · `supabase/config.toml:47` |
 | `public-api` | D | `supabase/config.toml:38` |
 | `recover-corrupted-audios` | A | `src/hooks/admin/useReparoAudios.ts:150` |
@@ -146,7 +146,6 @@ mantém a lista honesta.
 - `copilot-live`
 - `elevenlabs-agent-token`
 - `external-db-bridge`
-- `multiplix-voices`
 - `send-email`
 - `send-rate-limit-alert`
 - `voice-copilot-action`

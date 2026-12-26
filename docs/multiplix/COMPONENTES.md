@@ -16,6 +16,7 @@
 | Conexão de envio (F60) | `src/components/multiplix/MultiplixConnectionPicker.tsx` | Escolhe a conexão do disparo ("Automática" por padrão); lista só conexões `connected`, filtra por fila para quem não é admin/supervisor e avisa quando o texto passa do `max_chars` declarado |
 | Públicos salvos (F75) | `src/components/multiplix/MultiplixSavedAudiences.tsx` | Região 01: lista/aplica públicos do próprio dono (`audience.apply`, respeitando exclusões e o teto de 10.000) e salva como lista ou regra (`audience.save`, só admin/supervisor) |
 | Revisão e prévia (F79) | `src/components/multiplix/MultiplixReviewPanel.tsx` | Região 03 com dado real da edge: quem recebe (`eligibility.summary`), o que está errado (`validate`) e o texto exato que sai (`preview`) — cada seção mostra carregando, erro com "tentar de novo" ou o dado, nunca valor inventado |
+| Vozes liberadas (F64/F65) | `src/components/multiplix/MultiplixVoicesPanel.tsx` | Região 03: vozes que a permissão do operador alcança (`voices.list`) e os áudios já gerados, com prévia assinada por TTL (`assets.sign`); áudio invalidado (F45) não oferece ouvir. Cadastrar voz e conceder grant continua sendo escrita de `service_role` |
 
 ## Front — dados (hooks e lib)
 

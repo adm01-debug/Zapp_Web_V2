@@ -28,6 +28,7 @@ import { updateMultiplixDraft, upsertMultiplixTextBlock } from '@/hooks/integrat
 import { useMultiplixPressao, acionadasNaJanela, descreverPressao } from '@/hooks/integrations/useMultiplixPressao';
 import { MultiplixMonitor } from './MultiplixMonitor';
 import { MultiplixReviewPanel } from './MultiplixReviewPanel';
+import { MultiplixVoicesPanel } from './MultiplixVoicesPanel';
 import { MultiplixConnectionPicker } from './MultiplixConnectionPicker';
 import { useMultiplixSendConnections } from '@/hooks/integrations/useMultiplixSendConnections';
 import { MultiplixSavedAudiences } from './MultiplixSavedAudiences';
@@ -1353,6 +1354,8 @@ export default function MultiplixView() {
               hasSelection={Boolean(previewRow)}
               refreshKey={reviewVersion}
             />
+            {/* F64/F65: a edge `multiplix-voices` nao tinha nenhuma tela que a chamasse. */}
+            <MultiplixVoicesPanel />
           </div>
 
           <div className="mt-auto border-t border-border p-4">
