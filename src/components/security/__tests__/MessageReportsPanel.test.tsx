@@ -123,6 +123,24 @@ describe('MessageReportsPanel', () => {
     expect(h.sucesso).not.toHaveBeenCalled();
   });
 
+  it('clique repetido em Confirmar grava uma vez só', async () => {
+    montar();
+    fireEvent.click(await screen.findByRole('button', { name: 'Resolver' }));
+    const confirmar = screen.getByRole('button', { name: 'Confirmar' });
+    fireEvent.click(confirmar);
+    fireEvent.click(confirmar);
+    await waitFor(() => expect(h.sucesso).toHaveBeenCalledTimes(1));
+    expect(h.update).toHaveBeenCalledTimes(1);
+    expect(h.erro).not.toHaveBeenCalled();
+  });
+
+  it('localização aparece como rótulo, não como o JSON das coordenadas', async () => {
+    const messages = { ...DENUNCIA.messages, content: '{"latitude":1}', message_type: 'location' };
+    h.lista = { data: [{ ...DENUNCIA, messages }], error: null, count: 1 };
+    montar();
+    expect(await screen.findByText('[Localização]')).toBeInTheDocument();
+  });
+
   it('mostra o estado vazio', async () => {
     h.lista = { data: [], error: null, count: 0 };
     montar();

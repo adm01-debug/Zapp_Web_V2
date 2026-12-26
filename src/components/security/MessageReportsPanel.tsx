@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
@@ -56,7 +56,8 @@ function formatDate(iso: string): string {
 }
 
 function excerpt(report: MessageReport): string {
-  if (report.content) return report.content;
+  // `content` de localização é o JSON das coordenadas.
+  if (report.content && report.messageType !== 'location') return report.content;
   return `[${MEDIA_LABELS[report.messageType ?? ''] ?? 'Mensagem sem texto'}]`;
 }
 
@@ -64,10 +65,15 @@ export function MessageReportsPanel() {
   const [filter, setFilter] = useState<MessageReportFilter>('open');
   const { reports, total, isLoading, isError, isFetching, refetch, decide, isDeciding } =
     useMessageReports(filter);
-  const [confirm, setConfirm] = useState<{ id: string; decision: Decision } | null>(null);
+  // `open` separado: ao fechar, o diálogo mantém o texto da decisão durante a animação.
+  const [confirm, setConfirm] = useState<{ id: string; decision: Decision; open: boolean } | null>(null);
+  // `isDeciding` só chega no render seguinte; o ref barra o duplo clique antes disso.
+  const sending = useRef(false);
+  const closeConfirm = () => setConfirm((current) => current && { ...current, open: false });
 
   const handleDecide = async () => {
-    if (!confirm) return;
+    if (!confirm?.open || sending.current) return;
+    sending.current = true;
     try {
       await decide({ id: confirm.id, status: confirm.decision });
       toast.success(confirm.decision === 'resolved' ? 'Denúncia resolvida' : 'Denúncia descartada');
@@ -76,7 +82,8 @@ export function MessageReportsPanel() {
         err instanceof Error ? err.message : 'Não foi possível atualizar a denúncia',
       );
     } finally {
-      setConfirm(null);
+      sending.current = false;
+      closeConfirm();
     }
   };
 
@@ -144,18 +151,19 @@ export function MessageReportsPanel() {
                     <Button
                       size="sm"
                       variant="outline"
+                      className="max-w-full"
                       onClick={() => openContactChat(report.contactId as string)}
                       aria-label={`Abrir conversa com ${contact}`}
                     >
                       <MessageSquare className="mr-2 h-4 w-4" />
-                      Abrir conversa com {contact}
+                      <span className="min-w-0 truncate">Abrir conversa com {contact}</span>
                     </Button>
                   )}
                   {report.status === 'open' && (
                     <>
                       <Button
                         size="sm"
-                        onClick={() => setConfirm({ id: report.id, decision: 'resolved' })}
+                        onClick={() => setConfirm({ id: report.id, decision: 'resolved', open: true })}
                         disabled={isDeciding}
                       >
                         <Check className="mr-2 h-4 w-4" />
@@ -165,7 +173,7 @@ export function MessageReportsPanel() {
                         size="sm"
                         variant="ghost"
                         className="text-destructive hover:bg-destructive/10"
-                        onClick={() => setConfirm({ id: report.id, decision: 'dismissed' })}
+                        onClick={() => setConfirm({ id: report.id, decision: 'dismissed', open: true })}
                         disabled={isDeciding}
                       >
                         <X className="mr-2 h-4 w-4" />
@@ -210,7 +218,7 @@ export function MessageReportsPanel() {
         </CardHeader>
         <CardContent>
           <Tabs value={filter} onValueChange={(v) => setFilter(v as MessageReportFilter)}>
-            <TabsList className="grid grid-cols-4 w-full">
+            <TabsList className="grid h-auto w-full grid-cols-2 sm:grid-cols-4">
               {FILTERS.map((f) => (
                 <TabsTrigger key={f.value} value={f.value}>
                   {f.label}
@@ -226,7 +234,7 @@ export function MessageReportsPanel() {
         </CardContent>
       </Card>
 
-      <AlertDialog open={!!confirm} onOpenChange={(open) => !open && !isDeciding && setConfirm(null)}>
+      <AlertDialog open={!!confirm?.open} onOpenChange={(open) => !open && !isDeciding && closeConfirm()}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
