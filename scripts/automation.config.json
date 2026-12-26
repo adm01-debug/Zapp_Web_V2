@@ -34,6 +34,22 @@
   },
   "registrations": [
     {
+      "id": "legacy-e4065c71e3df116cc6183228bc3d47be465cabca",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e029-csat-treino-nota-servidor.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/e029-csat-treino-nota-servidor.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+
+    {
       "id": "legacy-check-migrations",
       "kind": "legacy",
       "files": [
