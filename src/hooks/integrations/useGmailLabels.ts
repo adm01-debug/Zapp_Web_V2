@@ -107,6 +107,14 @@ export function useGmailLabelsManagement(accountId?: string | null) {
     void queryClient.invalidateQueries({ queryKey: key });
   }, [queryClient, key]);
 
+  /** Sessão expirada: recarrega a conta para a tela travar e pedir reconexão sem esperar o ciclo. */
+  const describeError = useCallback((error: unknown) => {
+    if (error instanceof GmailFunctionError && error.code === 'reauth_required') {
+      void queryClient.invalidateQueries({ queryKey: ['gmail-accounts'] });
+    }
+    return labelErrorMessage(error);
+  }, [queryClient]);
+
   const requireAccount = useCallback(() => {
     if (!accountId) throw new Error('Nenhuma conta do Gmail ativa.');
     return accountId;
@@ -142,11 +150,11 @@ export function useGmailLabelsManagement(accountId?: string | null) {
       undoOptimistic(previous, current => current.filter(
         label => label.id !== pendingId && label.gmail_label_id !== pendingId,
       ));
-      const message = labelErrorMessage(error);
+      const message = describeError(error);
       toast.error(`Não foi possível criar o marcador: ${message}`);
       throw error;
     }
-  }, [finish, readCachedLabels, requireAccount, undoOptimistic, writeCachedLabels]);
+  }, [describeError, finish, readCachedLabels, requireAccount, undoOptimistic, writeCachedLabels]);
 
   const renameLabel = useCallback(async (labelId: string, input: UpdateGmailLabelInput): Promise<GmailLabelResource> => {
     const accId = requireAccount();
@@ -195,11 +203,11 @@ export function useGmailLabelsManagement(accountId?: string | null) {
           }
           : label
       )));
-      const message = labelErrorMessage(error);
+      const message = describeError(error);
       toast.error(`Não foi possível atualizar o marcador: ${message}`);
       throw error;
     }
-  }, [finish, readCachedLabels, requireAccount, undoOptimistic, writeCachedLabels]);
+  }, [describeError, finish, readCachedLabels, requireAccount, undoOptimistic, writeCachedLabels]);
 
   const deleteLabel = useCallback(async (labelId: string): Promise<{ deleted: boolean; label_id: string }> => {
     const accId = requireAccount();
@@ -226,11 +234,11 @@ export function useGmailLabelsManagement(accountId?: string | null) {
       undoOptimistic(previous, list => (
         removed === undefined || list.some(label => label.id === removed.id) ? list : [...list, removed]
       ));
-      const message = labelErrorMessage(error);
+      const message = describeError(error);
       toast.error(`Não foi possível apagar o marcador: ${message}`);
       throw error;
     }
-  }, [finish, readCachedLabels, requireAccount, undoOptimistic, writeCachedLabels]);
+  }, [describeError, finish, readCachedLabels, requireAccount, undoOptimistic, writeCachedLabels]);
 
   return { createLabel, renameLabel, deleteLabel };
 }

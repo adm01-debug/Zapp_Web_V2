@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AlertTriangle, Loader2, Pencil, Tag, Trash2 } from 'lucide-react';
 import {
@@ -84,6 +84,15 @@ function GmailLabelsManager({ onDeleted }: { onDeleted?: (gmailLabelId: string) 
   const [toDelete, setToDelete] = useState<EmailLabel | null>(null);
   const [busy, setBusy] = useState(false);
   const locked = busy || needsReconnect;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const deleteButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  /** A confirmação não tem gatilho do Radix: sem isto o foco cai no body e o teclado sai do diálogo. */
+  const restoreFocus = (event: Event) => {
+    event.preventDefault();
+    const button = deleteButtonRef.current;
+    (button?.isConnected && !button.disabled ? button : rootRef.current)?.focus();
+  };
 
   /** O hook já avisa a falha por toast; aqui só se preserva o que foi digitado. */
   const run = async (mutation: () => Promise<unknown>, onSuccess: () => void) => {
@@ -163,7 +172,8 @@ function GmailLabelsManager({ onDeleted }: { onDeleted?: (gmailLabelId: string) 
   }
 
   return (
-    <div className="space-y-4">
+    // `min-w-0`: o DialogContent é grid e, sem isto, um nome comprido alarga a coluna para fora da tela.
+    <div ref={rootRef} tabIndex={-1} className="min-w-0 space-y-4 outline-none">
       {needsReconnect && (
         <p role="alert" className="rounded-md bg-destructive/10 px-3 py-2 text-xs text-destructive">
           A sessão do Gmail expirou. Reconecte a conta para alterar os marcadores.
@@ -241,7 +251,7 @@ function GmailLabelsManager({ onDeleted }: { onDeleted?: (gmailLabelId: string) 
                     className="h-8 w-8 p-0 text-destructive hover:text-destructive"
                     aria-label={`Apagar marcador ${label.name}`}
                     disabled={locked}
-                    onClick={() => setToDelete(label)}
+                    onClick={(event) => { deleteButtonRef.current = event.currentTarget; setToDelete(label); }}
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </Button>
@@ -253,10 +263,10 @@ function GmailLabelsManager({ onDeleted }: { onDeleted?: (gmailLabelId: string) 
       )}
 
       <AlertDialog open={toDelete !== null} onOpenChange={(open) => { if (!open) setToDelete(null); }}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
+        <AlertDialogContent onCloseAutoFocus={restoreFocus}>
+          <AlertDialogHeader className="min-w-0">
             <AlertDialogTitle>Apagar marcador?</AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogDescription className="[overflow-wrap:anywhere]">
               O marcador "{toDelete?.name}" será apagado no Gmail e removido de todas as conversas. Os emails não são
               apagados. Essa ação não pode ser desfeita.
             </AlertDialogDescription>
