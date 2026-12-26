@@ -60,7 +60,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `_zapp_fn_before` | Tabela de log de triggers capturados antes de migrações | parcial | `scripts/db-audit/replay-local-harness.test.sh`, `scripts/db-audit/replay-local.sh` |
 | `_zapp_mig133_log` | Log de execução da migration 133 no replay local | parcial | `scripts/db-audit/replay-local.sh` |
 | `acesso_papeis` | Catálogo de papéis do controle de acesso, espelhado do Departamento Pessoal | roadmap | — |
-| `acesso_usuario` | Espelho de quem tem acesso a cada sistema, alimentado pelo Departamento Pessoal | roadmap | — |
+| `acesso_usuario` | Espelho de quem tem acesso a cada sistema, alimentado pelo Departamento Pessoal | parcial | `scripts/db-audit/promo-kit-0230.test.sh` |
 | `agent_achievements` | Conquistas de gamificação do agente (tipo, nome e XP ganho) | ativo | `src/components/gamification/AchievementsSystem.tsx`, `src/components/gamification/__tests__/AchievementToast.test.tsx`, `src/components/gamification/__tests__/AchievementsSystem.test.tsx` … |
 | `cliente_respondeu_endpoints` | Consumidores de cliente.respondeu v1: uma linha por sistema; guarda o nome do item do Vault, nunca o segredo | ativo | `supabase/functions/cliente-respondeu-despachar/index.ts` |
 | `cliente_respondeu_outbox` | Fila durável de cliente.respondeu v1: uma linha por mensagem de cliente e sistema consumidor, só ids e metadados | ativo | `supabase/functions/cliente-respondeu-despachar/index.ts` |
