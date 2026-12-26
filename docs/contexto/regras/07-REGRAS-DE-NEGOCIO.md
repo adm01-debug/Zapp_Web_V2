@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2f6609c7eb` · branch `main` · 2026-12-26 07:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7651f16d5a` · branch `main` · 2026-12-26 07:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1976,7 +1976,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AuthEventWindow | 24h \| 7d | `src/hooks/monitoring/useInstanceAuthEvents.ts` |
 | JANELAS | { horas: 24, label: '24 horas' }, { horas: 168, label: '7 dias' }, { horas: 720, label: '30 dias' }, | `src/hooks/operacao/operacaoMetricas.ts` |
 | RealtimeChannelHealth | connecting \| connected \| error | `src/hooks/realtime/realtimeStatusStore.ts` |
-| … +246 linhas — lista completa em `context.json` | | |
+| … +249 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4149,7 +4149,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `CIRCUNFERENCIA` | `2` | `src/components/talkx/tracking/talkxProgressRing.ts` |
 | `TALKX_SCHEDULE_DEFAULT_TZ` | `'America/Sao_Paulo'` | `src/components/talkx/tracking/talkxScheduleTab.ts` |
 | `SEGMENT_PREVIEW_SIZE` | `4` | `src/components/talkx/tracking/talkxSegmentProgress.ts` |
-| … +890 linhas — lista completa em `context.json` | | |
+| … +892 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4995,7 +4995,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25713 testes em 2752 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25790 testes em 2756 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5143,6 +5143,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useReauthentication.test.tsx` | 25 | useReauthentication · initializes with correct default state · reauthenticate succeeds with correct password · reauthenticate keeps AAL2 untouched when the session is already elevated … |
 | `src/hooks/chat/__tests__/useContactMedia.test.tsx` | 25 | useContactMedia — paginacao por keyset (etapa 41) · pede 60+1 por pagina e para no fim quando a pagina vem incompleta · pagina cheia (61 linhas) tem proxima pagina e o cursor (created_at, id) entra no 2o .or() · aceite etapa 41: 201 itens em 4 paginas de 60 e o 201o aparece no fim … |
 | `src/hooks/chat/__tests__/useFilesViewState.test.tsx` | 25 | useFilesViewState — preferencias (localStorage) · storage ausente: comeca no default decidido em D3 (grid, 4 colunas) · storage invalido: JSON quebrado, versao desconhecida e valores fora do dominio caem no default · sanitiza campo a campo: viewMode valido com columns invalido mantem o viewMode … |
+| `src/hooks/voice/__tests__/consultaDeConversa.test.ts` | 25 | vocabulário · só as duas que exigem a conversa em foco · as que escrevem nunca entram aqui · recusa lixo … |
 | `src/lib/calls/__tests__/persistence.test.ts` | 25 | upsertMyCall — mapa p_* da RPC · grava a chamada tocando com os nomes exatos dos parâmetros · grava o fim com status/motivo/duração e OMITE o que não tem valor · upsertMyCall — retry idempotente … |
 | `supabase/functions/_shared/promo-tarefas/envelope.test.ts` | 25 | lerChaves: vazio nao devolve chave nenhuma (fail-closed) · lerChaves: formato v1 (texto e virgula) continua valendo · lerChaves: JSON com nomes · lerChaves: JSON por sistema vira sistema.nome … |
 | `supabase/functions/chatbot-l1/index.test.ts` | 25 | IA-CHATBOT-001: flow de OUTRA conexão não atende esta conexão (nada é respondido) · IA-CHATBOT-001: histórico do prompt traz só as mensagens da conexão da mensagem · IA-CHATBOT-001: com dois flows ativos, o escolhido é o da conexão da mensagem · IA-CHATBOT-001: requisição SEM connectionId é rejeitada sem tocar flow, histórico nem IA … |
@@ -5185,6 +5186,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/ui/__tests__/useSwipeNavigation.test.tsx` | 22 | zona de borda · arrasto que começa fora da borda não navega · borda esquerda com histórico volta ao arrastar além do limite · borda direita com histórico avança ao arrastar para a esquerda … |
 | `src/hooks/voice/__tests__/voiceActionPlan.test.ts` | 22 | navigate · navega para a seção pedida · sem seção não anuncia navegação · search … |
 | `src/styles/__tests__/cp1FidelidadeCarvao.test.ts` | 22 | SL181 · CP1 ΔE — page/card/sidebar em carvão (dark) · fundo da página é #0e0e10 (ΔE = 0) — o mesmo rgb(14,14,16) do ledger CP1 · card é hsl(240 5% 10%) (ΔE = 0 contra o alvo do plano) · sidebar fica na família carvão, um degrau mais fundo que a página (ΔE ≤ 1,5) … |
+| `supabase/functions/_shared/__tests__/voice-consulta.test.ts` | 22 | só as leituras sem contexto de tela entram no vocabulário · as acoes que dependem da conversa ou escrevem ficam de fora · ehConsultaFonte recusa lixo e aceita fonte válida · só as buscas exigem termo … |
 | `supabase/functions/create-user/index.test.ts` | 22 | R2-AUTH-016 (a): falha no upsert de user_roles -> erro + deleteUser · R2-AUTH-016b (a2): sem role no corpo grava  · R2-AUTH-016b (a3): domínio não confiável recebe o papel pedido · R2-AUTH-016 (b): update de profiles falha -> erro + deleteUser … |
 | `tests/contracts/ai-response-contracts.behavior.contract.test.ts` | 22 | IA-025 · estrutura correta passa · aceita a saída completa · aceita a saída mínima e não inventa os opcionais · IA-025 · JSON válido com valor errado é rejeitado (não corrigido) … |
 | `tests/contracts/contraste-aa-componentes.contract.test.ts` | 22 | contraste AA — o parser de tokens não pode quebrar por causa do arquivo · acha o token no SEGUNDO bloco :root (tokens.css com 2 blocos) · ignora menção ao seletor dentro de comentário · não se perde com chave aninhada dentro do bloco … |
@@ -5200,6 +5202,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/crm/__tests__/useContactsKpi.test.ts` | 21 | aggregateKpi · conta novos30 e novosPrev30 corretamente e calcula o delta · deltaNovosPct = null quando prev < MIN_PREV 50 · deltaNovosPct = null quando não há registros em nenhuma janela e prev < 50 … |
 | `src/hooks/integrations/__tests__/useTalkXCampaignLogs.test.ts` | 21 | logRowFromServer · mapeia a linha da RPC para o contrato da tela · descarta linha sem id ou sem created_at em vez de renderizar lixo · normaliza campos opcionais vazios e negativos … |
 | `src/hooks/system/__tests__/useSupabaseConnectivity.test.ts` | 21 | connectivityProbeUrl — chave pública na query (sem 401 no console) · anexa a anon key como ?apikey= (codificada) e tira barras finais da base · sem chave, cai na URL nua (comportamento antigo) · useSupabaseConnectivity — sonda leve, sem a Edge  … |
+| `src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts` | 21 | vocabulário · só as duas que gravam · não aceita as de leitura (já resolvidas em outro caminho) · montagem da intenção (não grava nada) … |
 | `src/lib/__tests__/rlsConversationAccess.test.ts` | 21 | RLS real: contacts (schema resolvido das migrations) · o conjunto de policies bate com o manifest do schema real · SELECT delega ao predicado canonico can_edit_contact (dono, fila ou admin) · INSERT exige admin/supervisor OU auto-atribuicao (assigned_to = proprio perfil) … |
 | `supabase/functions/_shared/__tests__/webhook-auth-gates.test.ts` | 21 | whatsapp-webhook: POST sem assinatura -> 401 antes de qualquer efeito (sem SUPABASE_URL configurada) · whatsapp-webhook: assinatura HMAC inválida -> 401 · whatsapp-webhook: replay — assinatura válida de OUTRO corpo -> 401 · whatsapp-webhook: sem WHATSAPP_APP_SECRET configurado -> 401 (falha fechada, mesmo com header bem formado) … |
 | `supabase/functions/detect-new-device/index.test.ts` | 21 | extractAuthSessionId extrai session_id do claim JWT · extractAuthSessionId devolve null sem claim ou com token malformado · extractAuthSessionId ignora session_id fora do claim (só o token conta) · decideSessionUpsert atualiza linha existente da mesma sessão Auth … |
@@ -5296,10 +5299,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/tabs/__tests__/FileThumb.test.tsx` | 17 | FileThumb (etapa 26) · loading: mostra skeleton enquanto a URL assinada resolve · ready: imagem do cartão usa object-contain; miniatura usa object-cover · E37: imagem do CF Images recebe srcSet com as variantes; sem srcSet para as demais … |
 | `src/components/monitoring/__tests__/useConnectionIncidents.test.ts` | 17 | derivação — uptime 24 h por conexão · calcula o percentual saudável por conexão e ignora check fora da janela · sem nenhum check na janela, o percentual é null (nunca 100%) · derivação — incidentes … |
 | `src/components/onboarding/__tests__/TourOverlay.a11y.test.tsx` | 17 | SHELL-05 — sem alvo de tour no DOM (casco do celular) o tour não abre · não abre cartão nenhum e não avança sozinho pelos passos vazios · o WelcomeModal esconde  · o WelcomeModal mostra o botão quando os alvos existem e ele dispara o tour … |
-| `src/components/talkx/__tests__/TalkXAudienceFilters.test.tsx` | 17 | X126 · os filtros de audiência (mock 08) · na ordem do mock: Status do contato, Empresa, Estágio no funil, Vendedor, RFM, Localização · não oferece mais filtro de Tag: nenhum controle, nenhum checkbox e nenhum texto de tag · Status do contato usa a entrada do catálogo ( … |
-| `src/components/talkx/__tests__/talkxServerInsights.test.ts` | 17 | mapServerInsights · período sem regra nenhuma vira lista vazia, sem inventar ganho · lê as regras com prioridade, amostra e parâmetros · resposta estranha não derruba a tela: prioridade desconhecida cai em baixa e item sem id sai … |
-| `src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx` | 17 | ServiceStatusSheet — X048 · fechado não renderiza nada · aberto lista os três serviços · WhatsApp conectado aparece como Operacional … |
-| … +2452 linhas — lista completa em `context.json` | | |
+| … +2456 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5836,4 +5836,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * R2-INB-016 (item 312) — limite de caracteres do editor. O botão Enviar já era | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | payload acima do limite anunciado saía sem resistência. A recusa (com aviso, sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | R2-INB-016 (item 312): o limite mede o payload REAL deste envio — o mesmo número do | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| … +2071 linhas — lista completa em `context.json` | |
+| … +2074 linhas — lista completa em `context.json` | |

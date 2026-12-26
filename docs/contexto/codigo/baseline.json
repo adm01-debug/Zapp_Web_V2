@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2f6609c7eb2d8400034d35301183b77c03d1bcac",
+  "commit": "7651f16d5a23b2e496787bb6efd7c43d854a55a6",
   "branch": "main",
-  "data_commit": "2026-12-26T06:57:01Z",
+  "data_commit": "2026-12-26T07:23:33Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7651f16d",
+    "data": "2026-12-26",
+    "assunto": "feat(voice): resgata escrita de voz, consulta de conversa e conversaEmFoco (resgate w4471) (#4617)"
+   },
    {
     "sha": "2f6609c7",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "5ba8bd81",
     "data": "2026-12-24",
     "assunto": "fix(edges): tarefas-api autentica pela assinatura (verify_jwt=false) e ESTADO realinhado (#4559)"
-   },
-   {
-    "sha": "df312821",
-    "data": "2026-12-24",
-    "assunto": "feat(ia060): telemetria de utilidade da IA e aba Utilidade da IA no admin (#4556)"
    }
   ],
-  "arquivos_mudados_7d": 484,
+  "arquivos_mudados_7d": 496,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 292
+    "mudancas": 294
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15645,
-  "arquivos_codigo": 5725,
-  "linhas_codigo": 1053165,
+  "arquivos_total": 15654,
+  "arquivos_codigo": 5734,
+  "linhas_codigo": 1054506,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 153,
-  "componentes": 998,
+  "componentes": 999,
   "hooks": 621,
   "edge_functions": 101,
   "tabelas": 279,
   "migrations": 1310,
   "cron_jobs": 56,
-  "testes": 3157,
+  "testes": 3161,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4080
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2529,
-   "linhas": 426877
+   "arquivos": 2531,
+   "linhas": 427030
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1216,
-   "linhas": 192741
+   "arquivos": 1220,
+   "linhas": 193445
   },
   "src/i18n": {
    "arquivos": 2,
@@ -799,8 +799,8 @@
    "linhas": 20198
   },
   "src/lib": {
-   "arquivos": 342,
-   "linhas": 44250
+   "arquivos": 343,
+   "linhas": 44282
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -843,8 +843,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 512,
-   "linhas": 153039
+   "arquivos": 514,
+   "linhas": 153491
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -975,7 +975,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,
-  "arquivos_acima_500_linhas": 120
+  "arquivos_acima_500_linhas": 121
  },
  "todos": [
   {
@@ -1335,8 +1335,7 @@
    "talkx-ai",
    "talkx-data-jobs",
    "talkx-scheduler",
-   "talkx-storage-purge",
-   "voice-copilot-action"
+   "talkx-storage-purge"
   ],
   "edges_chamadas_sem_pasta": [],
   "tabelas_sem_rls": [],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2f6609c7eb2d8400034d35301183b77c03d1bcac",
+  "sha": "7651f16d5a23b2e496787bb6efd7c43d854a55a6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-26 07:12 UTC",
-  "files_total": 15509,
-  "code_files": 8919,
-  "code_lines": 1363413
+  "generated_at": "2026-12-26 07:25 UTC",
+  "files_total": 15518,
+  "code_files": 8928,
+  "code_lines": 1364754
  },
  "version": "1.3.2",
- "facts_hash": "2338267a56e7a54a",
+ "facts_hash": "0d415f6b37685ef3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3221,
-   ".tsx": 2745,
-   ".ts": 2311,
+   ".tsx": 2747,
+   ".ts": 2318,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -90005,7 +90005,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2531,
+  "components_count": 2533,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -93863,8 +93863,8 @@
   },
   {
    "module": "src/components",
-   "files": 2529,
-   "lines": 426877,
+   "files": 2531,
+   "lines": 427030,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94214,8 +94214,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1216,
-   "lines": 192741,
+   "files": 1220,
+   "lines": 193445,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -94574,8 +94574,8 @@
   },
   {
    "module": "src/lib",
-   "files": 342,
-   "lines": 44250,
+   "files": 343,
+   "lines": 44282,
    "tables": [
     "ai_suggestion_outcomes",
     "contacts",
@@ -94607,6 +94607,7 @@
     "cnpjUtils.ts: isValidCnpj",
     "commandPaletteSearch.ts: searchContactCommands, searchCommandSources",
     "contactHealth.ts: ContactHealthFieldKey, ContactHealthInput, ContactHealthField, CONTACT_HEALTH_FIELDS, ContactHealthLevel, ContactHealthMissingField",
+    "conversaEmFoco.ts: ConversaEmFoco, setConversaEmFoco, getConversaEmFoco",
     "crmIntegration.ts: CRMIntegrationAction, CRMIntegrationResponse, callCRMIntegration",
     "crossTabDrainLock.ts: OFFLINE_QUEUE_LOCK_NAME, OFFLINE_QUEUE_LOCK_CHANNEL_NAME, OFFLINE_QUEUE_LOCK_WINDOW_MS, CrossTabDrainLock, CrossTabDrainLockOptions, createCrossTabDrainLock",
     "crossTabSendDedupe.ts: SEND_DEDUPE_CHANNEL_NAME, SEND_DEDUPE_WINDOW_MS, SendDedupeClaim, CrossTabSendDedupe, CrossTabSendDedupeOptions, createCrossTabSendDedupe",
@@ -94625,8 +94626,7 @@
     "emailDraftSession.ts: EmailDraftSession, emailDraftSessionKey, readEmailDraftSession, writeEmailDraftSession, removeEmailDraftSession, clearEmailDraftSessions",
     "emailErrorState.ts: EmailErrorKind, classifyEmailError, isEmailOutcomeUnknown, emailLoadErrorCopy",
     "emailHtml.ts: sanitizeEmailHtml, buildBodyPreview",
-    "emailPagination.ts: collectEmailPages, chunkEmailIds",
-    "emailRecipients.ts: ReplyRecipients, extractEmailAddress, parseEmailAddressList, invalidEmailTokens, resolveReplyRecipients, prefixEmailSubject"
+    "emailPagination.ts: collectEmailPages, chunkEmailIds"
    ],
    "docs": [
     "a11y.ts: Accessibility utility for screen reader announcements via ARIA live regions. Uses the live regions added in AppShell.tsx.",
@@ -94697,6 +94697,7 @@
     "src/lib/cnpjUtils.ts",
     "src/lib/commandPaletteSearch.ts",
     "src/lib/contactHealth.ts",
+    "src/lib/conversaEmFoco.ts",
     "src/lib/crmIntegration.ts",
     "src/lib/crossTabDrainLock.ts",
     "src/lib/crossTabSendDedupe.ts",
@@ -94753,8 +94754,7 @@
     "src/lib/multiplix-eligibility.ts",
     "src/lib/multiplix-frase.ts",
     "src/lib/notificationDedupe.ts",
-    "src/lib/offlineQueue.ts",
-    "src/lib/openContactChat.ts"
+    "src/lib/offlineQueue.ts"
    ]
   },
   {
@@ -95335,8 +95335,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 512,
-   "lines": 153039,
+   "files": 514,
+   "lines": 153491,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -106358,6 +106358,16 @@
     "values": "light | dark"
    },
    {
+    "file": "src/hooks/voice/acaoDeEscritaDeVoz.ts",
+    "name": "ACOES_DE_ESCRITA",
+    "values": "'assign_conversation', 'create_note'"
+   },
+   {
+    "file": "src/hooks/voice/consultaDeConversa.ts",
+    "name": "CONSULTAS_DE_CONVERSA",
+    "values": "'get_conversation_summary', 'search_files_in_conversation',"
+   },
+   {
     "file": "src/hooks/voice/types.ts",
     "name": "VoiceAgentPhase",
     "values": "idle | booting | listening | processing | speaking | error"
@@ -107161,6 +107171,11 @@
     "file": "supabase/functions/_shared/talkx-resume-policy.ts",
     "name": "AUTO_RESUME_REASONS",
     "values": "\"send_window\", \"business_hours\", \"connection_lost\", \"daily_limit\", \"instance_paused\""
+   },
+   {
+    "file": "supabase/functions/_shared/voice-consulta.ts",
+    "name": "CONSULTA_FONTES",
+    "values": "'get_queue_status', 'list_agents', 'get_dashboard_metrics', 'search_contacts', 'search_tasks', 'search_catalog_products',"
    },
    {
     "file": "supabase/functions/_shared/voice-copilot-authz.ts",
@@ -119839,6 +119854,10 @@
     "text": "Limit constellation checks to avoid O(n²) on large counts"
    },
    {
+    "file": "src/components/voice/VoiceWriteConfirm.tsx",
+    "text": "o operador não pode achar que cancelou algo que já está indo."
+   },
+   {
     "file": "src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx",
     "text": "Erro de leitura não pode virar \"lista vazia\": mostra o erro e sinaliza o"
    },
@@ -122243,6 +122262,10 @@
     "text": "e restauramos o gatilho somente quando o foco ainda estava no controle."
    },
    {
+    "file": "src/hooks/voice/consultaDeConversa.ts",
+    "text": "inesperado). Nunca lança: a voz não pode quebrar por causa de uma leitura."
+   },
+   {
     "file": "src/hooks/voice/retry.ts",
     "text": "repetir só gasta os timers do backoff. `429` também saiu: insistir agrava o limite"
    },
@@ -124645,6 +124668,10 @@
    {
     "file": "supabase/functions/_shared/validation.ts",
     "text": "* Writer de negações de rate limit injetável p/ teste (padrão: `recordRateLimitDenial`). */"
+   },
+   {
+    "file": "supabase/functions/_shared/voice-consulta.ts",
+    "text": "* Nunca lança: a voz não pode quebrar porque uma leitura falhou. Qualquer"
    },
    {
     "file": "supabase/functions/_shared/voice-copilot-authz.ts",
@@ -140720,6 +140747,16 @@
     "file": "src/hooks/ui/useVolumeRocker.ts",
     "name": "VOLUME_CONTROL_ATTRIBUTE",
     "value": "'data-volume-control'"
+   },
+   {
+    "file": "src/hooks/voice/acaoDeEscritaDeVoz.ts",
+    "name": "MAX_NOTA",
+    "value": "2000"
+   },
+   {
+    "file": "src/hooks/voice/acaoDeEscritaDeVoz.ts",
+    "name": "MAX_NOME_AGENTE",
+    "value": "120"
    },
    {
     "file": "src/hooks/voice/logVoiceCommand.ts",
@@ -215413,6 +215450,42 @@
     "name": "sem falha de áudio não existe aviso na tela"
    },
    {
+    "file": "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
+    "name": "VoiceWriteConfirm"
+   },
+   {
+    "file": "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
+    "name": "fica fechado quando não há nada pendente"
+   },
+   {
+    "file": "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
+    "name": "mostra exatamente o que vai acontecer na transferência"
+   },
+   {
+    "file": "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
+    "name": "mostra o texto da nota que será gravada"
+   },
+   {
+    "file": "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
+    "name": "só grava no clique em Confirmar"
+   },
+   {
+    "file": "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
+    "name": "Cancelar não grava"
+   },
+   {
+    "file": "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
+    "name": "durante a gravação os dois botões travam, para não gravar duas vezes"
+   },
+   {
+    "file": "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
+    "name": "Esc cancela quando não está gravando"
+   },
+   {
+    "file": "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
+    "name": "Esc NAO cancela durante a gravação (o operador não pode achar que parou)"
+   },
+   {
     "file": "src/components/wallet/__tests__/ClientWalletView.test.tsx",
     "name": "ClientWalletView — acessibilidade: aria-label nos seletores, interruptor e excluir"
    },
@@ -239013,6 +239086,190 @@
     "name": "fechar o painel com o foco indo para fora NÃO alterna o mudo"
    },
    {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "vocabulário"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "só as duas que gravam"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "não aceita as de leitura (já resolvidas em outro caminho)"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "montagem da intenção (não grava nada)"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "sem conversa aberta recusa e explica"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "sem destino entendido recusa, cada ação com a sua frase"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "usa a conversa em foco publicada pelo inbox"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "corta nome de agente longo e nota longa nos seus tetos"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "a pergunta mostrada e falada"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "transferência diz conversa e destino"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "nota mostra o texto que vai ser gravado, entre aspas"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "sem nome da conversa não vira "
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "execução (só depois do confirmar)"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "transferência manda contactId e agentName"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "nota manda contactId e content"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "recusa da edge chega com a mensagem dela, sem fingir sucesso"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "envelope estranho NAO conta como gravado"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "erro HTTP diz que o servidor recusou"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "falha de rede afirma que nada foi gravado"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "timeout cancela e afirma que nada foi gravado"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    "name": "sucesso sem mensagem da edge ainda confirma"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "vocabulário"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "só as duas que exigem a conversa em foco"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "as que escrevem nunca entram aqui"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "recusa lixo"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "conversa em foco"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "publica e limpa"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "id sem nome vira nome nulo, não string vazia"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "frase do resumo"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "fala o resumo com o sentimento"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "sem resumo gravado diz a verdade em vez de inventar"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "sentimento ausente não vira "
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "formato inesperado devolve null (mantém a fala do modelo)"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "frase dos arquivos"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "conta e cita até 3 nomes"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "um arquivo usa singular"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "arquivo sem nome ainda conta, mas não vira nome vazio"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "nenhum arquivo"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "resolução contra a edge"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "sem conversa aberta avisa em vez de resumir conversa aleatória"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "manda o contactId da conversa em foco e o token do usuário"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "repassa o termo de busca dos arquivos junto do contactId"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "erro HTTP devolve null, não frase falsa"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "envelope sem result devolve null"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "falha de rede não derruba a voz"
+   },
+   {
+    "file": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    "name": "timeout aborta e devolve null"
+   },
+   {
     "file": "src/hooks/voice/__tests__/logVoiceCommand.test.ts",
     "name": "logVoiceCommand — teto de 15 s e resposta não-ok (#347)"
    },
@@ -254539,6 +254796,94 @@
    {
     "file": "supabase/functions/_shared/__tests__/validation-error-response-security-headers.test.ts",
     "name": "validationErrorResponse (422) inclui os mesmos security headers das demais respostas"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "só as leituras sem contexto de tela entram no vocabulário"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "as acoes que dependem da conversa ou escrevem ficam de fora"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "ehConsultaFonte recusa lixo e aceita fonte válida"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "só as buscas exigem termo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "fila: conta só as ativas e cita até 3 nomes"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "fila vazia nao vira numero inventado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "fila com uma so usa singular"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "agentes: singular e plural corretos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "metricas do painel viram uma frase com os tres numeros"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "metricas ausentes contam como zero, nao como null falado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "metrica em formato inesperado devolve null (mantem a fala do modelo)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "busca de contato fala o que achou"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "busca de tarefa usa o titulo, nao o nome"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "catalogo usa o total do catalogo, nao o tamanho da pagina"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "catalogo fora do ar NAO afirma estoque vazio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "linha sem nome nao vira frase com nome vazio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "consultarCopiloto chama a edge certa repassando o JWT do chamador"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "consultarCopiloto repassa o termo de busca"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "erro HTTP volta como desfecho, nao como excecao"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "envelope sem "
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "falha de rede nao derruba a voz"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    "name": "timeout aborta a consulta e nao trava o pedido de voz"
    },
    {
     "file": "supabase/functions/_shared/__tests__/voice-copilot-authz.test.ts",
@@ -405751,7 +406096,7 @@
   },
   "src/components/voice/VoiceSearchOverlayConnected.tsx": {
    "path": "src/components/voice/VoiceSearchOverlayConnected.tsx",
-   "lines": 33,
+   "lines": 42,
    "exports": [
     "default VoiceSearchOverlayConnected"
    ]
@@ -405786,6 +406131,16 @@
      "value": "booting",
      "kind": "compara"
     }
+   ]
+  },
+  "src/components/voice/VoiceWriteConfirm.tsx": {
+   "path": "src/components/voice/VoiceWriteConfirm.tsx",
+   "lines": 74,
+   "exports": [
+    "function VoiceWriteConfirm"
+   ],
+   "rule_comments": [
+    "o operador não pode achar que cancelou algo que já está indo."
    ]
   },
   "src/components/voice/usePhaseColors.ts": {
@@ -405867,6 +406222,22 @@
     "autoplay recusado mostra o motivo e a ação ",
     "falha do TTS mostra o motivo e a ação ",
     "sem falha de áudio não existe aviso na tela"
+   ]
+  },
+  "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx": {
+   "path": "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
+   "lines": 70,
+   "is_test": true,
+   "tests": [
+    "VoiceWriteConfirm",
+    "fica fechado quando não há nada pendente",
+    "mostra exatamente o que vai acontecer na transferência",
+    "mostra o texto da nota que será gravada",
+    "só grava no clique em Confirmar",
+    "Cancelar não grava",
+    "durante a gravação os dois botões travam, para não gravar duas vezes",
+    "Esc cancela quando não está gravando",
+    "Esc NAO cancela durante a gravação (o operador não pode achar que parou)"
    ]
   },
   "src/components/wallet/ClientWalletView.tsx": {
@@ -418418,7 +418789,7 @@
   },
   "src/hooks/communication/useVoiceAgent.ts": {
    "path": "src/hooks/communication/useVoiceAgent.ts",
-   "lines": 462,
+   "lines": 508,
    "exports": [
     "function useVoiceAgent"
    ],
@@ -440638,6 +441009,59 @@
     "fechar o painel com o foco indo para fora NÃO alterna o mudo"
    ]
   },
+  "src/hooks/voice/acaoDeEscritaDeVoz.ts": {
+   "path": "src/hooks/voice/acaoDeEscritaDeVoz.ts",
+   "lines": 154,
+   "exports": [
+    "const ACOES_DE_ESCRITA",
+    "type AcaoDeEscrita",
+    "function ehAcaoDeEscrita",
+    "interface EscritaPendente",
+    "function montarEscritaPendente",
+    "function descreverEscrita",
+    "interface ExecucaoOpcoes",
+    "interface ExecucaoDesfecho",
+    "function executarEscrita"
+   ],
+   "enums": [
+    {
+     "name": "ACOES_DE_ESCRITA",
+     "values": "'assign_conversation', 'create_note'"
+    }
+   ],
+   "params": [
+    {
+     "name": "MAX_NOTA",
+     "value": "2000"
+    },
+    {
+     "name": "MAX_NOME_AGENTE",
+     "value": "120"
+    }
+   ]
+  },
+  "src/hooks/voice/consultaDeConversa.ts": {
+   "path": "src/hooks/voice/consultaDeConversa.ts",
+   "lines": 142,
+   "exports": [
+    "const CONSULTAS_DE_CONVERSA",
+    "type ConsultaDeConversa",
+    "function ehConsultaDeConversa",
+    "function frasearConsultaDeConversa",
+    "interface ResolucaoOpcoes",
+    "function resolverConsultaDeConversa"
+   ],
+   "enums": [
+    {
+     "name": "CONSULTAS_DE_CONVERSA",
+     "values": "'get_conversation_summary', 'search_files_in_conversation',"
+    }
+   ],
+   "rule_comments": [
+    "inesperado). Nunca lança: a voz não pode quebrar por causa de uma leitura."
+   ],
+   "doc": "Consultas de voz que dependem da conversa ABERTA na tela. A edge `voice-copilot-action` tem 10 leituras. Seis o próprio `voice-agent` resolve no servidor (`_shared/voice-consulta.ts`). Estas duas não: precisam do `contactId` da conversa em foco, que só o front conhece — por isso são resolvidas aqui, …"
+  },
   "src/hooks/voice/index.ts": {
    "path": "src/hooks/voice/index.ts",
    "lines": 9,
@@ -440711,7 +441135,7 @@
   },
   "src/hooks/voice/types.ts": {
    "path": "src/hooks/voice/types.ts",
-   "lines": 46,
+   "lines": 69,
    "exports": [
     "interface VoiceAgentAction",
     "type VoiceAgentPhase",
@@ -440774,6 +441198,69 @@
     }
    ],
    "doc": "Limites da sessão de microfone do agente de voz (Scribe). O `useScribe` mantém o microfone aberto enquanto o operador quiser — mas ninguém lembra de fechar a escuta: o operador sai da frente da tela e o microfone segue captando o ambiente. Estes são os três limites que encerram a sessão sozinhos. Os …"
+  },
+  "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts": {
+   "path": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+   "lines": 165,
+   "is_test": true,
+   "tests": [
+    "vocabulário",
+    "só as duas que gravam",
+    "não aceita as de leitura (já resolvidas em outro caminho)",
+    "montagem da intenção (não grava nada)",
+    "sem conversa aberta recusa e explica",
+    "sem destino entendido recusa, cada ação com a sua frase",
+    "usa a conversa em foco publicada pelo inbox",
+    "corta nome de agente longo e nota longa nos seus tetos",
+    "a pergunta mostrada e falada",
+    "transferência diz conversa e destino",
+    "nota mostra o texto que vai ser gravado, entre aspas",
+    "sem nome da conversa não vira ",
+    "execução (só depois do confirmar)",
+    "transferência manda contactId e agentName",
+    "nota manda contactId e content",
+    "recusa da edge chega com a mensagem dela, sem fingir sucesso",
+    "envelope estranho NAO conta como gravado",
+    "erro HTTP diz que o servidor recusou",
+    "falha de rede afirma que nada foi gravado",
+    "timeout cancela e afirma que nada foi gravado",
+    "sucesso sem mensagem da edge ainda confirma"
+   ]
+  },
+  "src/hooks/voice/__tests__/consultaDeConversa.test.ts": {
+   "path": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+   "lines": 174,
+   "is_test": true,
+   "rule_comments": [
+    "Estas seis o servidor já resolveu — o front não deve reconsultar."
+   ],
+   "tests": [
+    "vocabulário",
+    "só as duas que exigem a conversa em foco",
+    "as que escrevem nunca entram aqui",
+    "recusa lixo",
+    "conversa em foco",
+    "publica e limpa",
+    "id sem nome vira nome nulo, não string vazia",
+    "frase do resumo",
+    "fala o resumo com o sentimento",
+    "sem resumo gravado diz a verdade em vez de inventar",
+    "sentimento ausente não vira ",
+    "formato inesperado devolve null (mantém a fala do modelo)",
+    "frase dos arquivos",
+    "conta e cita até 3 nomes",
+    "um arquivo usa singular",
+    "arquivo sem nome ainda conta, mas não vira nome vazio",
+    "nenhum arquivo",
+    "resolução contra a edge",
+    "sem conversa aberta avisa em vez de resumir conversa aleatória",
+    "manda o contactId da conversa em foco e o token do usuário",
+    "repassa o termo de busca dos arquivos junto do contactId",
+    "erro HTTP devolve null, não frase falsa",
+    "envelope sem result devolve null",
+    "falha de rede não derruba a voz",
+    "timeout aborta e devolve null"
+   ]
   },
   "src/hooks/voice/__tests__/logVoiceCommand.test.ts": {
    "path": "src/hooks/voice/__tests__/logVoiceCommand.test.ts",
@@ -441420,6 +441907,15 @@
      "params": "input: ContactHealthInput | null | undefined",
      "body": "let filledWeight = 0; let evaluatedWeight = 0; let filledCount = 0; let evaluatedCount = 0; const missing: ContactHealthMissingField[] = []; for (const field of CONTACT_HEALTH_FIELDS) { const value = input ? input[field.key] : undefined; // Chave ausente = não avaliado (não pune, não entra em \"faltam\"). if (value === undefined) continue; evaluatedWeight += field.weight; evaluatedCount += 1; if (isFieldFilled(field.key, value)) { filledWeight += field.weight; filledCount += 1; } else { missing.pu …"
     }
+   ]
+  },
+  "src/lib/conversaEmFoco.ts": {
+   "path": "src/lib/conversaEmFoco.ts",
+   "lines": 32,
+   "exports": [
+    "interface ConversaEmFoco",
+    "function setConversaEmFoco",
+    "function getConversaEmFoco"
    ]
   },
   "src/lib/crmIntegration.ts": {
@@ -461723,6 +462219,29 @@
    "doc": "Shared validation, security, and logging utilities for Edge Functions. Provides input sanitization, rate limiting, structured logging, and standard error responses.",
    "uses_service_role": true
   },
+  "supabase/functions/_shared/voice-consulta.ts": {
+   "path": "supabase/functions/_shared/voice-consulta.ts",
+   "lines": 210,
+   "exports": [
+    "const CONSULTA_FONTES",
+    "type ConsultaFonte",
+    "function ehConsultaFonte",
+    "function consultaExigeTermo",
+    "function frasearConsulta",
+    "interface ConsultaOpcoes",
+    "type ConsultaDesfecho",
+    "function consultarCopiloto"
+   ],
+   "enums": [
+    {
+     "name": "CONSULTA_FONTES",
+     "values": "'get_queue_status', 'list_agents', 'get_dashboard_metrics', 'search_contacts', 'search_tasks', 'search_catalog_products',"
+    }
+   ],
+   "rule_comments": [
+    "* Nunca lança: a voz não pode quebrar porque uma leitura falhou. Qualquer"
+   ]
+  },
   "supabase/functions/_shared/voice-copilot-authz.ts": {
    "path": "supabase/functions/_shared/voice-copilot-authz.ts",
    "lines": 54,
@@ -463831,6 +464350,35 @@
    "doc": "QA LOW — validationErrorResponse (422) não trazia os security headers que as demais respostas (errorResponse/getCorsHeaders em validation.ts) recebem. Ver schemas.ts:682 (validationErrorResponse) vs validation.ts:109 (SECURITY_HEADERS).",
    "tests": [
     "validationErrorResponse (422) inclui os mesmos security headers das demais respostas"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/voice-consulta.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+   "lines": 242,
+   "is_test": true,
+   "tests": [
+    "só as leituras sem contexto de tela entram no vocabulário",
+    "as acoes que dependem da conversa ou escrevem ficam de fora",
+    "ehConsultaFonte recusa lixo e aceita fonte válida",
+    "só as buscas exigem termo",
+    "fila: conta só as ativas e cita até 3 nomes",
+    "fila vazia nao vira numero inventado",
+    "fila com uma so usa singular",
+    "agentes: singular e plural corretos",
+    "metricas do painel viram uma frase com os tres numeros",
+    "metricas ausentes contam como zero, nao como null falado",
+    "metrica em formato inesperado devolve null (mantem a fala do modelo)",
+    "busca de contato fala o que achou",
+    "busca de tarefa usa o titulo, nao o nome",
+    "catalogo usa o total do catalogo, nao o tamanho da pagina",
+    "catalogo fora do ar NAO afirma estoque vazio",
+    "linha sem nome nao vira frase com nome vazio",
+    "consultarCopiloto chama a edge certa repassando o JWT do chamador",
+    "consultarCopiloto repassa o termo de busca",
+    "erro HTTP volta como desfecho, nao como excecao",
+    "envelope sem ",
+    "falha de rede nao derruba a voz",
+    "timeout aborta a consulta e nao trava o pedido de voz"
    ]
   },
   "supabase/functions/_shared/__tests__/voice-copilot-authz.test.ts": {
@@ -491304,10 +491852,31 @@
   }
  },
  "git": {
-  "sha": "2f6609c7eb2d8400034d35301183b77c03d1bcac",
+  "sha": "7651f16d5a23b2e496787bb6efd7c43d854a55a6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7651f16d",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(voice): resgata escrita de voz, consulta de conversa e conversaEmFoco (resgate w4471) (#4617)",
+    "files": [
+     "ESTADO.md",
+     "src/components/voice/VoiceSearchOverlayConnected.tsx",
+     "src/components/voice/VoiceWriteConfirm.tsx",
+     "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
+     "src/hooks/communication/useVoiceAgent.ts",
+     "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+     "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+     "src/hooks/voice/acaoDeEscritaDeVoz.ts",
+     "src/hooks/voice/consultaDeConversa.ts",
+     "src/hooks/voice/types.ts",
+     "src/lib/conversaEmFoco.ts",
+     "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+     "supabase/functions/_shared/voice-consulta.ts"
+    ]
+   },
    {
     "sha": "2f6609c7",
     "date": "2026-12-26",
@@ -491635,21 +492204,16 @@
     "files": [
      "supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql"
     ]
-   },
-   {
-    "sha": "9642debd",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(sla): duas RPCs gravavam SLA sem checar quem chamou (#4329)",
-    "files": [
-     "supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
     4
+   ],
+   [
+    "ESTADO.md",
+    3
    ],
    [
     "src/components/copilot/RadarPhase8to15Panel.tsx",
@@ -491664,12 +492228,56 @@
     2
    ],
    [
-    "ESTADO.md",
+    "supabase/schema-catalog.json",
     2
    ],
    [
-    "supabase/schema-catalog.json",
-    2
+    "src/components/voice/VoiceSearchOverlayConnected.tsx",
+    1
+   ],
+   [
+    "src/components/voice/VoiceWriteConfirm.tsx",
+    1
+   ],
+   [
+    "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/communication/useVoiceAgent.ts",
+    1
+   ],
+   [
+    "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+    1
+   ],
+   [
+    "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+    1
+   ],
+   [
+    "src/hooks/voice/acaoDeEscritaDeVoz.ts",
+    1
+   ],
+   [
+    "src/hooks/voice/consultaDeConversa.ts",
+    1
+   ],
+   [
+    "src/hooks/voice/types.ts",
+    1
+   ],
+   [
+    "src/lib/conversaEmFoco.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/voice-consulta.ts",
+    1
    ],
    [
     "analise-prs/AUDITORIA-BRANCHES-261221.md",
@@ -491677,54 +492285,6 @@
    ],
    [
     ".env.example",
-    1
-   ],
-   [
-    "src/components/system/EntradaDeepLinkZapp.tsx",
-    1
-   ],
-   [
-    "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/deepLinkZapp.test.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/rascunhoDeepLink.test.ts",
-    1
-   ],
-   [
-    "src/lib/deepLinkZapp.ts",
-    1
-   ],
-   [
-    "src/lib/rascunhoDeepLink.ts",
-    1
-   ],
-   [
-    "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/suppression/SuppressionImportDialog.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
-    1
-   ],
-   [
-    "src/components/talkx/suppression/talkxSuppressionFile.ts",
-    1
-   ],
-   [
-    "e2e/a11y-dashboard-abas.spec.ts",
-    1
-   ],
-   [
-    "src/components/inbox/chat/MessageBubble.tsx",
     1
    ]
   ]

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2661,
- "arestas": 9316,
+ "nos": 2666,
+ "arestas": 9323,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -82,7 +82,7 @@
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 63
+   "importado_por": 64
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -518,6 +518,7 @@
   "src/hooks/team-chat/useTeamPresence.ts",
   "src/hooks/ui/index.ts",
   "src/hooks/ui/usePrefetchOnHover.ts",
+  "src/hooks/voice/consultaDeConversa.ts",
   "src/hooks/voice/index.ts",
   "src/i18n/team-chat.ts",
   "src/lib/a11y.ts",

@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 241,
+ "total": 242,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 4,
-  "lib": 178,
+  "lib": 179,
   "providers": 1,
   "python": 15,
   "segments": 1,
@@ -2558,6 +2558,31 @@
     "components/contacts"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/conversaEmFoco.ts",
+   "camada": "lib",
+   "exports": [
+    "ConversaEmFoco",
+    "getConversaEmFoco",
+    "setConversaEmFoco"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks/voice"
+   ],
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

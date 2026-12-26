@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5061)",
+   "TypeScript (5070)",
    "Markdown (4080)",
    "SQL (3221)",
    "JSON (1945)",
@@ -1293,7 +1293,7 @@
   {
    "arquivo": "ESTADO.md",
    "titulo": "ESTADO.md — o que está ligado e quem chama",
-   "linhas": 153
+   "linhas": 152
   },
   {
    "arquivo": "FEATURE_REGISTRY.md",
@@ -2024,6 +2024,10 @@
     "arquivos": 8
    },
    {
+    "host": "exemplo.supabase.co",
+    "arquivos": 7
+   },
+   {
     "host": "pps.whatsapp.net",
     "arquivos": 7
    },
@@ -2101,10 +2105,6 @@
    },
    {
     "host": "evolution.invalid",
-    "arquivos": 4
-   },
-   {
-    "host": "exemplo.supabase.co",
     "arquivos": 4
    },
    {

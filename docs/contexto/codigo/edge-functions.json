@@ -127,6 +127,7 @@
   "supabase/functions/_shared/__tests__/talkx-webhook-receipts.test.ts",
   "supabase/functions/_shared/__tests__/talkx-webhook-reply.test.ts",
   "supabase/functions/_shared/__tests__/validation-error-response-security-headers.test.ts",
+  "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
   "supabase/functions/_shared/__tests__/voice-copilot-authz.test.ts",
   "supabase/functions/_shared/__tests__/webhook-auth-gates.test.ts",
   "supabase/functions/_shared/__tests__/webhook-auth-shadow.test.ts",
@@ -280,6 +281,7 @@
   "supabase/functions/_shared/validation.degraded.test.ts",
   "supabase/functions/_shared/validation.logger.test.ts",
   "supabase/functions/_shared/validation.ts",
+  "supabase/functions/_shared/voice-consulta.ts",
   "supabase/functions/_shared/voice-copilot-authz.ts",
   "supabase/functions/_shared/webhook-dead-letter.ts",
   "supabase/functions/_shared/webhook-signature.ts"
@@ -3613,10 +3615,13 @@
     "validation.ts",
     "voice-copilot-authz.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/hooks/voice/acaoDeEscritaDeVoz.ts",
+    "src/hooks/voice/consultaDeConversa.ts"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 2
   },
   {

@@ -1757,6 +1757,7 @@
     "talkx-send",
     "voice-agent",
     "voice-changer",
+    "voice-copilot-action",
     "webauthn",
     "webhook-diagnostic",
     "webhook-replay"
@@ -1846,7 +1847,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1843
+   "arquivos_puxados": 1846
   },
   {
    "protegida": false,

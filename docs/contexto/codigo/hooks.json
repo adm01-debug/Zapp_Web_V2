@@ -5591,7 +5591,7 @@
    "hooks_exportados": [
     "useVoiceAgent"
    ],
-   "linhas": 462,
+   "linhas": 508,
    "dominio": "hooks/communication",
    "tabelas": [],
    "rpcs": [],

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 998,
+ "total": 999,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -14478,7 +14478,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 63,
+   "usado_por": 64,
    "orfao": false
   },
   {
@@ -15863,7 +15863,7 @@
     "VoiceSearchOverlayConnected"
    ],
    "export_default": "VoiceSearchOverlayConnected",
-   "linhas": 33,
+   "linhas": 42,
    "dominio": "components/voice",
    "hooks_locais": [
     "useVoiceAgent"
@@ -15900,6 +15900,20 @@
    "hooks_locais": [
     "useReducedMotion"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/voice/VoiceWriteConfirm.tsx",
+   "exports": [
+    "VoiceWriteConfirm"
+   ],
+   "export_default": null,
+   "linhas": 74,
+   "dominio": "components/voice",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

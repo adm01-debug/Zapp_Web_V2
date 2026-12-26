@@ -8785,10 +8785,15 @@
   ],
   "src/components/voice/VoiceSearchOverlayConnected.tsx": [
    "src/components/voice/VoiceSearchOverlay.tsx",
+   "src/components/voice/VoiceWriteConfirm.tsx",
    "src/hooks/communication/useVoiceAgent.ts"
   ],
   "src/components/voice/VoiceTranscriptArea.tsx": [
    "src/hooks/voice/types.ts"
+  ],
+  "src/components/voice/VoiceWriteConfirm.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/hooks/voice/acaoDeEscritaDeVoz.ts"
   ],
   "src/components/voice/usePhaseColors.ts": [
    "src/hooks/voice/types.ts"
@@ -9638,6 +9643,7 @@
    "src/utils/notificationSounds.ts"
   ],
   "src/hooks/communication/useVoiceAgent.ts": [
+   "src/hooks/voice/acaoDeEscritaDeVoz.ts",
    "src/hooks/voice/logVoiceCommand.ts",
    "src/hooks/voice/playTtsAudio.ts",
    "src/hooks/voice/processTranscript.ts",
@@ -11348,6 +11354,12 @@
    "src/integrations/supabase/client.ts",
    "src/lib/aiRequest/context.ts"
   ],
+  "src/hooks/voice/acaoDeEscritaDeVoz.ts": [
+   "src/lib/conversaEmFoco.ts"
+  ],
+  "src/hooks/voice/consultaDeConversa.ts": [
+   "src/lib/conversaEmFoco.ts"
+  ],
   "src/hooks/voice/index.ts": [
    "src/hooks/voice/logVoiceCommand.ts",
    "src/hooks/voice/playTtsAudio.ts",
@@ -11368,6 +11380,9 @@
   ],
   "src/hooks/voice/processTranscript.ts": [
    "src/hooks/voice/types.ts"
+  ],
+  "src/hooks/voice/types.ts": [
+   "src/hooks/voice/acaoDeEscritaDeVoz.ts"
   ],
   "src/hooks/voice/useVoiceAgent.ts": [
    "src/hooks/voice/types.ts",

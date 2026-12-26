@@ -4646,6 +4646,7 @@
     "talkx-send",
     "voice-agent",
     "voice-changer",
+    "voice-copilot-action",
     "webauthn",
     "webhook-diagnostic",
     "webhook-replay"
@@ -9233,13 +9234,13 @@
   },
   {
    "modulo": "components/voice",
-   "arquivos": 10,
-   "testes": 3,
-   "linhas": 1298,
+   "arquivos": 11,
+   "testes": 4,
+   "linhas": 1381,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 9,
+   "componentes": 10,
    "hooks_locais": [
     "usePhaseColors",
     "useReducedMotion",
@@ -9253,7 +9254,8 @@
     "elevenlabs-scribe-token",
     "elevenlabs-tts-stream",
     "elevenlabs-voice-design",
-    "voice-agent"
+    "voice-agent",
+    "voice-copilot-action"
    ],
    "tabelas": [],
    "rpcs": [],
@@ -10986,7 +10988,7 @@
    "modulo": "hooks/communication",
    "arquivos": 17,
    "testes": 15,
-   "linhas": 3328,
+   "linhas": 3374,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11044,7 +11046,8 @@
     "elevenlabs-scribe-token",
     "elevenlabs-tts-stream",
     "get-sip-password",
-    "voice-agent"
+    "voice-agent",
+    "voice-copilot-action"
    ],
    "tabelas": [
     "audio_memes",
@@ -14812,6 +14815,7 @@
     "talkx-send",
     "voice-agent",
     "voice-changer",
+    "voice-copilot-action",
     "webauthn",
     "webhook-diagnostic",
     "webhook-replay"
@@ -15869,9 +15873,9 @@
   },
   {
    "modulo": "hooks/voice",
-   "arquivos": 9,
-   "testes": 4,
-   "linhas": 764,
+   "arquivos": 11,
+   "testes": 6,
+   "linhas": 1083,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15884,7 +15888,8 @@
    ],
    "edges": [
     "elevenlabs-tts-stream",
-    "voice-agent"
+    "voice-agent",
+    "voice-copilot-action"
    ],
    "tabelas": [],
    "rpcs": [],
@@ -15898,7 +15903,8 @@
    "diretos": {
     "edges": [
      "elevenlabs-tts-stream",
-     "voice-agent"
+     "voice-agent",
+     "voice-copilot-action"
     ],
     "tabelas": [],
     "rpcs": []
@@ -16155,9 +16161,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 136,
+   "arquivos": 137,
    "testes": 0,
-   "linhas": 12942,
+   "linhas": 12974,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -17700,6 +17706,7 @@
     "talkx-send",
     "voice-agent",
     "voice-changer",
+    "voice-copilot-action",
     "webauthn",
     "webhook-diagnostic",
     "webhook-replay"
@@ -19376,6 +19383,7 @@
     "talkx-send",
     "voice-agent",
     "voice-changer",
+    "voice-copilot-action",
     "webauthn",
     "webhook-diagnostic",
     "webhook-replay"

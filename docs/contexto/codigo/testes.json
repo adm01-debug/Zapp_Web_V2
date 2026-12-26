@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3157,
+ "total": 3161,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2849
+  "unit": 2853
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2381
+   "arquivos": 2385
   },
   {
    "padrao": "outro",
@@ -16817,6 +16817,16 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "src/components/voice/VoiceWriteConfirm.tsx",
+    "src/hooks/voice/acaoDeEscritaDeVoz.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/components/wallet/__tests__/ClientWalletView.test.tsx",
    "tipo": "unit",
    "linhas": 141,
@@ -22635,6 +22645,26 @@
    "casos": 18
   },
   {
+   "arquivo": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+   "tipo": "unit",
+   "linhas": 165,
+   "testa": [
+    "src/hooks/voice/acaoDeEscritaDeVoz.ts",
+    "src/lib/conversaEmFoco.ts"
+   ],
+   "casos": 17
+  },
+  {
+   "arquivo": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+   "tipo": "unit",
+   "linhas": 174,
+   "testa": [
+    "src/hooks/voice/consultaDeConversa.ts",
+    "src/lib/conversaEmFoco.ts"
+   ],
+   "casos": 20
+  },
+  {
    "arquivo": "src/hooks/voice/__tests__/logVoiceCommand.test.ts",
    "tipo": "unit",
    "linhas": 93,
@@ -26138,6 +26168,15 @@
     "supabase/functions/_shared/schemas.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+   "tipo": "unit",
+   "linhas": 242,
+   "testa": [
+    "supabase/functions/_shared/voice-consulta.ts"
+   ],
+   "casos": 22
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/voice-copilot-authz.test.ts",
@@ -29803,6 +29842,7 @@
   "src/components/voice/ElevenLabsVoiceDesign.tsx": 1,
   "src/components/voice/VoiceSearchOverlay.tsx": 1,
   "src/components/voice/VoiceSearchOverlayConnected.tsx": 1,
+  "src/components/voice/VoiceWriteConfirm.tsx": 1,
   "src/components/wallet/ClientWalletView.tsx": 2,
   "src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx": 3,
   "src/config/supabase.ts": 19,
@@ -30256,6 +30296,8 @@
   "src/hooks/ui/useUniversityHelp.ts": 1,
   "src/hooks/ui/useViewTransition.ts": 1,
   "src/hooks/ui/useVolumeRocker.ts": 2,
+  "src/hooks/voice/acaoDeEscritaDeVoz.ts": 2,
+  "src/hooks/voice/consultaDeConversa.ts": 1,
   "src/hooks/voice/logVoiceCommand.ts": 2,
   "src/hooks/voice/playTtsAudio.ts": 1,
   "src/hooks/voice/processTranscript.ts": 2,
@@ -30317,6 +30359,7 @@
   "src/lib/clipboard.ts": 2,
   "src/lib/cnpjUtils.ts": 1,
   "src/lib/contactHealth.ts": 1,
+  "src/lib/conversaEmFoco.ts": 2,
   "src/lib/crmIntegration.ts": 1,
   "src/lib/crossTabDrainLock.ts": 2,
   "src/lib/crossTabSendDedupe.ts": 3,
@@ -30610,6 +30653,7 @@
   "supabase/functions/_shared/talkx-tracking-token.ts": 1,
   "supabase/functions/_shared/talkx-window.ts": 2,
   "supabase/functions/_shared/validation.ts": 23,
+  "supabase/functions/_shared/voice-consulta.ts": 1,
   "supabase/functions/_shared/voice-copilot-authz.ts": 1,
   "supabase/functions/_shared/webhook-dead-letter.ts": 1,
   "supabase/functions/_shared/webhook-signature.ts": 2,
