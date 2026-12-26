@@ -324,7 +324,10 @@ async function fetchOwnerJid(
 /** Dentro do horário comercial (RPC do projeto; erro = fora do horário, sem alerta). */
 async function isWithinBusinessHours(supabase: SupabaseClient, connectionId: string): Promise<boolean> {
   try {
-    const { data, error } = await supabase.rpc('is_within_business_hours', { p_connection_id: connectionId });
+    // O argumento CHAMA-SE `connection_id` no banco. O PostgREST resolve RPC pelo
+    // NOME do argumento: com `p_connection_id` a chamada nao casa nenhuma funcao,
+    // cai no `if (error) return false` abaixo e o porteiro reprova sempre.
+    const { data, error } = await supabase.rpc('is_within_business_hours', { connection_id: connectionId });
     if (error) return false;
     const first = Array.isArray(data) ? data[0] : data;
     return Boolean(first);
