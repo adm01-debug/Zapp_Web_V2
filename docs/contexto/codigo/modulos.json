@@ -5003,6 +5003,7 @@
     "NODE_ENV",
     "VITE_APP_VERSION",
     "VITE_CRM_INTEGRATION_ENABLED",
+    "VITE_DEEP_LINK_DRAFT_HOSTS",
     "VITE_RADAR_MOCK",
     "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT"
    ],
@@ -8257,7 +8258,7 @@
    "modulo": "components/system",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 89,
+   "linhas": 105,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8286,7 +8287,8 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
-    "DEV"
+    "DEV",
+    "VITE_DEEP_LINK_DRAFT_HOSTS"
    ],
    "flags": [],
    "papeis": [],
@@ -15180,6 +15182,7 @@
     "NODE_ENV",
     "VITE_APP_VERSION",
     "VITE_CRM_INTEGRATION_ENABLED",
+    "VITE_DEEP_LINK_DRAFT_HOSTS",
     "VITE_RADAR_MOCK",
     "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT"
    ],
@@ -16152,9 +16155,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 135,
+   "arquivos": 136,
    "testes": 0,
-   "linhas": 12746,
+   "linhas": 12942,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16236,6 +16239,7 @@
    "env": [
     "DEV",
     "NODE_ENV",
+    "VITE_DEEP_LINK_DRAFT_HOSTS",
     "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT"
    ],
    "flags": [],
@@ -16409,7 +16413,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 131,
+   "testes": 132,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -18061,6 +18065,7 @@
     "NODE_ENV",
     "VITE_APP_VERSION",
     "VITE_CRM_INTEGRATION_ENABLED",
+    "VITE_DEEP_LINK_DRAFT_HOSTS",
     "VITE_RADAR_MOCK",
     "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT"
    ],
@@ -19741,6 +19746,7 @@
     "NODE_ENV",
     "VITE_APP_VERSION",
     "VITE_CRM_INTEGRATION_ENABLED",
+    "VITE_DEEP_LINK_DRAFT_HOSTS",
     "VITE_RADAR_MOCK",
     "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT"
    ],

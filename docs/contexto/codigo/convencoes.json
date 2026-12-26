@@ -17,12 +17,12 @@
    "src/contexts (2)"
   ],
   "servicos_logica": [
-   "src/lib (177)",
+   "src/lib (178)",
    "src/services (22)",
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2380)",
+   "co-localizado (__tests__) (2381)",
    "outro (268)",
    "co-localizado (*.test) (233)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(link): Zapp busca o rascunho do deep link em draft_url (#4086) (#4344)",
    "feat(copilot): liga guarda de negociação e urgência honesta do RADAR (CV-084/116) (#3964)",
    "feat(talkx): import de TXT na lista de supressao (resgate X183/w4116) (#4604)",
    "fix(e2e): estabiliza o teste de acessibilidade do dashboard (#4490)",
-   "fix(inbox): atendente comum não conseguia salvar figurinha recebida (#4334)",
-   "chore(db): pausa rotinas de expurgo (#4576)"
+   "fix(inbox): atendente comum não conseguia salvar figurinha recebida (#4334)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

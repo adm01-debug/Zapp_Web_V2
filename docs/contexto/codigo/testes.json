@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3156,
+ "total": 3157,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2848
+  "unit": 2849
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2380
+   "arquivos": 2381
   },
   {
    "padrao": "outro",
@@ -13754,13 +13754,14 @@
   {
    "arquivo": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
    "tipo": "unit",
-   "linhas": 105,
+   "linhas": 159,
    "testa": [
     "src/components/system/EntradaDeepLinkZapp.tsx",
     "src/lib/broadcastPendente.ts",
-    "src/lib/openContactChat.ts"
+    "src/lib/openContactChat.ts",
+    "src/lib/rascunhoDeepLink.ts"
    ],
-   "casos": 5
+   "casos": 9
   },
   {
    "arquivo": "src/components/talkx/__dev__/__tests__/TalkXKit.test.tsx",
@@ -22867,11 +22868,11 @@
   {
    "arquivo": "src/lib/__tests__/deepLinkZapp.test.ts",
    "tipo": "unit",
-   "linhas": 99,
+   "linhas": 134,
    "testa": [
     "src/lib/deepLinkZapp.ts"
    ],
-   "casos": 9
+   "casos": 13
   },
   {
    "arquivo": "src/lib/__tests__/deployment-update.test.ts",
@@ -23496,6 +23497,15 @@
     "src/lib/queryRetry.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/lib/__tests__/rascunhoDeepLink.test.ts",
+   "tipo": "unit",
+   "linhas": 108,
+   "testa": [
+    "src/lib/rascunhoDeepLink.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/lib/__tests__/realtimeTopic.canais-fixos.test.tsx",
@@ -30381,6 +30391,7 @@
   "src/lib/quarantineStore.ts": 3,
   "src/lib/queryClient.ts": 2,
   "src/lib/queryRetry.ts": 1,
+  "src/lib/rascunhoDeepLink.ts": 2,
   "src/lib/rascunhoExterno.ts": 2,
   "src/lib/realtimeTopic.ts": 1,
   "src/lib/redactPII.ts": 1,

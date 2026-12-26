@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5059)",
+   "TypeScript (5061)",
    "Markdown (4079)",
    "SQL (3221)",
    "JSON (1945)",
@@ -1712,6 +1712,7 @@
    "VITE_A11Y_AUDIT_CONTINUO",
    "VITE_APP_VERSION",
    "VITE_CRM_INTEGRATION_ENABLED",
+   "VITE_DEEP_LINK_DRAFT_HOSTS",
    "VITE_RADAR_MOCK",
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
    "ZAPP_CSS_UNDER_TEST"
@@ -1811,6 +1812,7 @@
    "TZ",
    "VITE_A11Y_AUDIT_CONTINUO",
    "VITE_APP_VERSION",
+   "VITE_DEEP_LINK_DRAFT_HOSTS",
    "VITE_RADAR_MOCK",
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
    "ZAPP_CSS_UNDER_TEST"
@@ -2151,6 +2153,10 @@
    },
    {
     "host": "edge.local",
+    "arquivos": 3
+   },
+   {
+    "host": "finance.example",
     "arquivos": 3
    },
    {

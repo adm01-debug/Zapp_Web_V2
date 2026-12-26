@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "924204d865f0de971a3f38a850f2649900475b6c",
+  "sha": "2990c5868901cc0b296fed3550ffd7a637f48870",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-26 05:28 UTC",
-  "files_total": 15506,
-  "code_files": 8917,
-  "code_lines": 1363004
+  "generated_at": "2026-12-26 05:56 UTC",
+  "files_total": 15508,
+  "code_files": 8919,
+  "code_lines": 1363413
  },
  "version": "1.3.2",
- "facts_hash": "6ead42eb6bb23d9c",
+ "facts_hash": "2338267a56e7a54a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -370,7 +370,7 @@
   "languages": {
    ".sql": 3221,
    ".tsx": 2745,
-   ".ts": 2309,
+   ".ts": 2311,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -86289,7 +86289,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 188
+    "deps_count": 189
    },
    {
     "path": "/2fa",
@@ -93864,7 +93864,7 @@
   {
    "module": "src/components",
    "files": 2529,
-   "lines": 426807,
+   "lines": 426877,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94574,8 +94574,8 @@
   },
   {
    "module": "src/lib",
-   "files": 340,
-   "lines": 43911,
+   "files": 342,
+   "lines": 44250,
    "tables": [
     "ai_suggestion_outcomes",
     "contacts",
@@ -94613,7 +94613,7 @@
     "dashboard-kpi-dictionary.ts: KpiUnit, KpiDefinition, KpiGroup, KPI_DICTIONARY, KPI_DEFINITIONS, findKpiGroup",
     "debounce.ts: debounce, useDebouncedCallback",
     "deepLinkContato.ts: ResultadoCriacaoContato, nomeDoContatoNovo, criarContatoDoDeepLink",
-    "deepLinkZapp.ts: DEEP_LINK_TEXTO_MAX, DEEP_LINK_GRUPOS_MAX, DestinoDeepLinkZapp, normalizarTelefoneDeepLink, normalizarGruposDeepLink, normalizarTextoDeepLink",
+    "deepLinkZapp.ts: DEEP_LINK_TEXTO_MAX, DEEP_LINK_RASCUNHO_URL_MAX, DEEP_LINK_RASCUNHO_TIMEOUT_MS, DEEP_LINK_GRUPOS_MAX, DestinoDeepLinkZapp, normalizarTelefoneDeepLink",
     "deployment-update.ts: AcaoNaAtualizacao, decidirAcaoNaAtualizacao, startDeploymentUpdateMonitor, APP_BUILD_ID",
     "downloadFile.ts: DownloadFileOptions, notifyDownloadBlocked, downloadFileWithPermission",
     "edgeAuthHeaders.ts: edgeAuthHeaders",
@@ -101234,6 +101234,9 @@
    "VITE_CRM_INTEGRATION_ENABLED": [
     "playwright.config.ts",
     "src/integrations/supabase/externalClient.ts"
+   ],
+   "VITE_DEEP_LINK_DRAFT_HOSTS": [
+    "src/lib/rascunhoDeepLink.ts"
    ],
    "VITE_FEATURE_X": [
     "scripts/ai-context/cenarios.mjs"
@@ -122340,6 +122343,14 @@
     "text": "* Teto do nome vindo da URL — defensivo, não é limite do banco. */"
    },
    {
+    "file": "src/lib/deepLinkZapp.ts",
+    "text": "* Espera máxima pelo rascunho: o link não pode travar a abertura da conversa. */"
+   },
+   {
+    "file": "src/lib/deepLinkZapp.ts",
+    "text": "quem está autenticado. A validação de host fica com quem faz o pedido"
+   },
+   {
     "file": "src/lib/deployment-update.ts",
     "text": "* A visibilidade e so metade da regra: o monitor tambem exige que `haBloqueioRecarga()` seja falso"
    },
@@ -122626,6 +122637,10 @@
    {
     "file": "src/lib/queryRetry.ts",
     "text": "── Validacao ───────────────────────────────────────────────────────────"
+   },
+   {
+    "file": "src/lib/rascunhoDeepLink.ts",
+    "text": "* Só para teste: substitui a regra de allowlist. */"
    },
    {
     "file": "src/lib/reload-blockers.ts",
@@ -140825,6 +140840,11 @@
     "file": "src/lib/deepLinkZapp.ts",
     "name": "DEEP_LINK_TEXTO_MAX",
     "value": "2000"
+   },
+   {
+    "file": "src/lib/deepLinkZapp.ts",
+    "name": "DEEP_LINK_RASCUNHO_TIMEOUT_MS",
+    "value": "5000"
    },
    {
     "file": "src/lib/deepLinkZapp.ts",
@@ -204370,6 +204390,22 @@
    },
    {
     "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+    "name": "busca o rascunho em draft_url quando o texto nao vem na URL"
+   },
+   {
+    "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+    "name": "nao busca o rascunho quando o texto ja veio na URL"
+   },
+   {
+    "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+    "name": "abre a conversa vazia, sem erro na tela, quando o rascunho falha"
+   },
+   {
+    "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+    "name": "leva o rascunho buscado para o broadcast dos grupos"
+   },
+   {
+    "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
     "name": "ignora link sem destinatário"
    },
    {
@@ -240002,6 +240038,26 @@
    },
    {
     "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "rascunho por draft_url (issue #4086)"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "lê draft_url e rascunho_url quando o texto não vem na URL"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "recusa endereço que não é HTTPS"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "recusa endereço acima do teto e endereço inválido"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
+    "name": "urlSemDestinoDeepLink também apaga o rascunho"
+   },
+   {
+    "file": "src/lib/__tests__/deepLinkZapp.test.ts",
     "name": "temDestinoDeepLink"
    },
    {
@@ -243043,6 +243099,42 @@
    {
     "file": "src/lib/__tests__/queryRetry.test.ts",
     "name": "mantem os defaults de staleTime/gcTime"
+   },
+   {
+    "file": "src/lib/__tests__/rascunhoDeepLink.test.ts",
+    "name": "hostDoRascunhoPermitido"
+   },
+   {
+    "file": "src/lib/__tests__/rascunhoDeepLink.test.ts",
+    "name": "aceita o host de quem abriu o link"
+   },
+   {
+    "file": "src/lib/__tests__/rascunhoDeepLink.test.ts",
+    "name": "recusa host fora da allowlist"
+   },
+   {
+    "file": "src/lib/__tests__/rascunhoDeepLink.test.ts",
+    "name": "buscarRascunhoDeepLink"
+   },
+   {
+    "file": "src/lib/__tests__/rascunhoDeepLink.test.ts",
+    "name": "devolve o texto do JSON e manda o JWT quando o host e permitido"
+   },
+   {
+    "file": "src/lib/__tests__/rascunhoDeepLink.test.ts",
+    "name": "nao faz a chamada quando o host nao e permitido"
+   },
+   {
+    "file": "src/lib/__tests__/rascunhoDeepLink.test.ts",
+    "name": "descarta resposta de erro, sem JSON, sem texto ou texto vazio"
+   },
+   {
+    "file": "src/lib/__tests__/rascunhoDeepLink.test.ts",
+    "name": "descarta quando o fetch falha ou estoura o tempo"
+   },
+   {
+    "file": "src/lib/__tests__/rascunhoDeepLink.test.ts",
+    "name": "recusa endereco que nao e HTTPS"
    },
    {
     "file": "src/lib/__tests__/realtimeTopic.canais-fixos.test.tsx",
@@ -393453,7 +393545,7 @@
   },
   "src/components/system/EntradaDeepLinkZapp.tsx": {
    "path": "src/components/system/EntradaDeepLinkZapp.tsx",
-   "lines": 89,
+   "lines": 105,
    "exports": [
     "function EntradaDeepLinkZapp"
    ],
@@ -393463,7 +393555,7 @@
   },
   "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx": {
    "path": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
-   "lines": 105,
+   "lines": 159,
    "is_test": true,
    "params": [
     {
@@ -393481,6 +393573,10 @@
     "não abre nada quando o telefone não é de nenhum contato",
     "avisa na tela quando o telefone do link nao e de nenhum contato",
     "leva os grupos do link para o broadcast",
+    "busca o rascunho em draft_url quando o texto nao vem na URL",
+    "nao busca o rascunho quando o texto ja veio na URL",
+    "abre a conversa vazia, sem erro na tela, quando o rascunho falha",
+    "leva o rascunho buscado para o broadcast dos grupos",
     "ignora link sem destinatário"
    ]
   },
@@ -441604,14 +441700,17 @@
   },
   "src/lib/deepLinkZapp.ts": {
    "path": "src/lib/deepLinkZapp.ts",
-   "lines": 91,
+   "lines": 124,
    "exports": [
     "const DEEP_LINK_TEXTO_MAX",
+    "const DEEP_LINK_RASCUNHO_URL_MAX",
+    "const DEEP_LINK_RASCUNHO_TIMEOUT_MS",
     "const DEEP_LINK_GRUPOS_MAX",
     "interface DestinoDeepLinkZapp",
     "function normalizarTelefoneDeepLink",
     "function normalizarGruposDeepLink",
     "function normalizarTextoDeepLink",
+    "function normalizarRascunhoUrlDeepLink",
     "function lerDestinoDeepLink",
     "function temDestinoDeepLink",
     "function urlSemDestinoDeepLink"
@@ -441622,9 +441721,17 @@
      "value": "2000"
     },
     {
+     "name": "DEEP_LINK_RASCUNHO_TIMEOUT_MS",
+     "value": "5000"
+    },
+    {
      "name": "DEEP_LINK_GRUPOS_MAX",
      "value": "50"
     }
+   ],
+   "rule_comments": [
+    "* Espera máxima pelo rascunho: o link não pode travar a abertura da conversa. */",
+    "quem está autenticado. A validação de host fica com quem faz o pedido"
    ],
    "doc": "Entrada por link no Zapp: `?view=inbox&telefone=` e `?view=groups&grupos=`. O Promo_Finance_V2 abre o Zapp por link em vez de mandar `wa.me`: sem número o WhatsApp pessoal de quem clicou escolhia o destinatário, a mensagem saía de um celular particular e não ficava registrada. O link só entrega o co …"
   },
@@ -442996,6 +443103,22 @@
      "params": "failureCount: number, error: unknown",
      "body": "if (isPermanentQueryError(error)) return false; return failureCount < 2;"
     }
+   ]
+  },
+  "src/lib/rascunhoDeepLink.ts": {
+   "path": "src/lib/rascunhoDeepLink.ts",
+   "lines": 163,
+   "exports": [
+    "interface PedidoRascunhoDeepLink",
+    "function hostDoRascunhoPermitido",
+    "function buscarRascunhoDeepLink",
+    "function buscarRascunhoDoLink"
+   ],
+   "env": [
+    "VITE_DEEP_LINK_DRAFT_HOSTS"
+   ],
+   "rule_comments": [
+    "* Só para teste: substitui a regra de allowlist. */"
    ]
   },
   "src/lib/rascunhoExterno.ts": {
@@ -444375,7 +444498,7 @@
   },
   "src/lib/__tests__/deepLinkZapp.test.ts": {
    "path": "src/lib/__tests__/deepLinkZapp.test.ts",
-   "lines": 99,
+   "lines": 134,
    "is_test": true,
    "params": [
     {
@@ -444385,6 +444508,10 @@
     {
      "name": "GRUPO_B",
      "value": "'22222222-2222-4222-8222-222222222222'"
+    },
+    {
+     "name": "RASCUNHO",
+     "value": "'https://finance.example/api/rascunho/123?token=abc'"
     }
    ],
    "tests": [
@@ -444399,6 +444526,11 @@
     "lerDestinoDeepLink",
     "lê telefone, texto, origem e ref",
     "lê grupos para o broadcast",
+    "rascunho por draft_url (issue #4086)",
+    "lê draft_url e rascunho_url quando o texto não vem na URL",
+    "recusa endereço que não é HTTPS",
+    "recusa endereço acima do teto e endereço inválido",
+    "urlSemDestinoDeepLink também apaga o rascunho",
     "temDestinoDeepLink",
     "só considera link com destinatário",
     "urlSemDestinoDeepLink",
@@ -445823,6 +445955,22 @@
     "usa shouldRetryQuery e nao repete 401",
     "mutations continuam sem retry automatico",
     "mantem os defaults de staleTime/gcTime"
+   ]
+  },
+  "src/lib/__tests__/rascunhoDeepLink.test.ts": {
+   "path": "src/lib/__tests__/rascunhoDeepLink.test.ts",
+   "lines": 108,
+   "is_test": true,
+   "tests": [
+    "hostDoRascunhoPermitido",
+    "aceita o host de quem abriu o link",
+    "recusa host fora da allowlist",
+    "buscarRascunhoDeepLink",
+    "devolve o texto do JSON e manda o JWT quando o host e permitido",
+    "nao faz a chamada quando o host nao e permitido",
+    "descarta resposta de erro, sem JSON, sem texto ou texto vazio",
+    "descarta quando o fetch falha ou estoura o tempo",
+    "recusa endereco que nao e HTTPS"
    ]
   },
   "src/lib/__tests__/realtimeTopic.canais-fixos.test.tsx": {
@@ -491156,10 +491304,25 @@
   }
  },
  "git": {
-  "sha": "924204d865f0de971a3f38a850f2649900475b6c",
+  "sha": "2990c5868901cc0b296fed3550ffd7a637f48870",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "2990c586",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(link): Zapp busca o rascunho do deep link em draft_url (#4086) (#4344)",
+    "files": [
+     ".env.example",
+     "src/components/system/EntradaDeepLinkZapp.tsx",
+     "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+     "src/lib/__tests__/deepLinkZapp.test.ts",
+     "src/lib/__tests__/rascunhoDeepLink.test.ts",
+     "src/lib/deepLinkZapp.ts",
+     "src/lib/rascunhoDeepLink.ts"
+    ]
+   },
    {
     "sha": "924204d8",
     "date": "2026-12-26",
@@ -491483,28 +491646,12 @@
     "files": [
      "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql"
     ]
-   },
-   {
-    "sha": "03082fbe",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(auth): ajusta a identificação de origem no login (#4488)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/client-ip.test.ts",
-     "supabase/functions/_shared/__tests__/request-policy.test.ts",
-     "supabase/functions/_shared/client-ip.ts",
-     "supabase/functions/_shared/request-policy.ts",
-     "supabase/functions/auth-login/index.test.ts",
-     "supabase/functions/auth-login/index.ts",
-     "tests/contracts/requireauth-network-policy.contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    5
+    4
    ],
    [
     "src/components/copilot/RadarPhase8to15Panel.tsx",
@@ -491525,6 +491672,34 @@
    [
     "supabase/schema-catalog.json",
     2
+   ],
+   [
+    ".env.example",
+    1
+   ],
+   [
+    "src/components/system/EntradaDeepLinkZapp.tsx",
+    1
+   ],
+   [
+    "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+    1
+   ],
+   [
+    "src/lib/__tests__/deepLinkZapp.test.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/rascunhoDeepLink.test.ts",
+    1
+   ],
+   [
+    "src/lib/deepLinkZapp.ts",
+    1
+   ],
+   [
+    "src/lib/rascunhoDeepLink.ts",
+    1
    ],
    [
     "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx",
@@ -491552,34 +491727,6 @@
    ],
    [
     "src/components/inbox/chat/__tests__/MessageBubble.saveReceivedSticker.test.tsx",
-    1
-   ],
-   [
-    "supabase/functions/connection-health-check/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261225200000_pausa_rotinas_de_expurgo.sql",
-    1
-   ],
-   [
-    "e2e/navegacao-modulos.spec.ts",
-    1
-   ],
-   [
-    "e2e/quick-controls-volume.spec.ts",
-    1
-   ],
-   [
-    "e2e/talkx.spec.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useWarRoomAlerts.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/business/useWarRoomAlerts.ts",
     1
    ]
   ]

@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 240,
+ "total": 241,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 4,
-  "lib": 177,
+  "lib": 178,
   "providers": 1,
   "python": 15,
   "segments": 1,
@@ -919,7 +919,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 473,
+   "usado_por": 474,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -2766,17 +2766,20 @@
    "camada": "lib",
    "exports": [
     "DEEP_LINK_GRUPOS_MAX",
+    "DEEP_LINK_RASCUNHO_TIMEOUT_MS",
+    "DEEP_LINK_RASCUNHO_URL_MAX",
     "DEEP_LINK_TEXTO_MAX",
     "DestinoDeepLinkZapp",
     "lerDestinoDeepLink",
     "normalizarGruposDeepLink",
+    "normalizarRascunhoUrlDeepLink",
     "normalizarTelefoneDeepLink",
     "normalizarTextoDeepLink",
     "temDestinoDeepLink",
     "urlSemDestinoDeepLink"
    ],
    "export_default": null,
-   "linhas": 91,
+   "linhas": 124,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2785,9 +2788,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/system",
+    "lib",
     "services"
    ],
    "coberto_por_testes": 1,
@@ -4997,6 +5001,34 @@
     "lib"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/rascunhoDeepLink.ts",
+   "camada": "lib",
+   "exports": [
+    "PedidoRascunhoDeepLink",
+    "buscarRascunhoDeepLink",
+    "buscarRascunhoDoLink",
+    "hostDoRascunhoPermitido"
+   ],
+   "export_default": null,
+   "linhas": 163,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "VITE_DEEP_LINK_DRAFT_HOSTS"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/system"
+   ],
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

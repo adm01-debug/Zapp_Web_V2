@@ -7136,6 +7136,7 @@
    "src/lib/deepLinkZapp.ts",
    "src/lib/logger.ts",
    "src/lib/openContactChat.ts",
+   "src/lib/rascunhoDeepLink.ts",
    "src/services/contact.service.ts"
   ],
   "src/components/talkx/TalkXAnalytics.tsx": [
@@ -11615,6 +11616,10 @@
   ],
   "src/lib/queryClient.ts": [
    "src/lib/queryRetry.ts"
+  ],
+  "src/lib/rascunhoDeepLink.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/deepLinkZapp.ts"
   ],
   "src/lib/retry.ts": [
    "src/lib/logger.ts",

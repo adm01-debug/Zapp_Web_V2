@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "924204d865f0de971a3f38a850f2649900475b6c",
+  "commit": "2990c5868901cc0b296fed3550ffd7a637f48870",
   "branch": "main",
-  "data_commit": "2026-12-26T05:27:18Z",
+  "data_commit": "2026-12-26T05:54:53Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "2990c586",
+    "data": "2026-12-26",
+    "assunto": "feat(link): Zapp busca o rascunho do deep link em draft_url (#4086) (#4344)"
+   },
    {
     "sha": "924204d8",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "f3d7d6b5",
     "data": "2026-12-24",
     "assunto": "Declara no schema que o deny-all de 10 tabelas e intencional (#4342)"
-   },
-   {
-    "sha": "e7eae031",
-    "data": "2026-12-24",
-    "assunto": "Tira o NOT VALID de 11 constraints CHECK que nao tem nada a validar (#4341)"
    }
   ],
-  "arquivos_mudados_7d": 477,
+  "arquivos_mudados_7d": 483,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -189,11 +189,11 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 136
+    "mudancas": 138
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 125
+    "mudancas": 122
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15642,
-  "arquivos_codigo": 5723,
-  "linhas_codigo": 1052756,
+  "arquivos_total": 15644,
+  "arquivos_codigo": 5725,
+  "linhas_codigo": 1053165,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 279,
   "migrations": 1310,
   "cron_jobs": 56,
-  "testes": 3156,
+  "testes": 3157,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4079
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2529,
-   "linhas": 426807
+   "linhas": 426877
   },
   "src/config": {
    "arquivos": 3,
@@ -799,8 +799,8 @@
    "linhas": 20198
   },
   "src/lib": {
-   "arquivos": 340,
-   "linhas": 43911
+   "arquivos": 342,
+   "linhas": 44250
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1454,6 +1454,7 @@
    "TZ",
    "VITE_A11Y_AUDIT_CONTINUO",
    "VITE_APP_VERSION",
+   "VITE_DEEP_LINK_DRAFT_HOSTS",
    "VITE_RADAR_MOCK",
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
    "ZAPP_CSS_UNDER_TEST"
