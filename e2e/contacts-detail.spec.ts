@@ -5,7 +5,7 @@ import { contactCards, gotoContacts } from './fixtures/contacts-page';
 test.describe('Contatos — painel de detalhe', () => {
   test.beforeEach(async ({ page }) => {
     await gotoContacts(page);
-    await page.getByTitle('Cards').click();
+    await page.getByRole('button', { name: 'Cards de contatos', exact: true }).click();
     await expect(contactCards(page).first()).toBeVisible({ timeout: 15_000 });
   });
 
