@@ -91,7 +91,7 @@ partir do código e falha quando:
 | `get-call-recording` | A | `src/hooks/calls/useCallRecording.ts:35` · `supabase/config.toml:89` |
 | `get-mapbox-token` | A | `src/lib/mapboxToken.ts:87` |
 | `get-sip-password` | A | `src/lib/calls/sipProvisioning.ts:98` |
-| `followup-dispatch` | C | `supabase/migrations/20261226120000_followup_entrega_pelo_servidor.sql:272` |
+| `followup-dispatch` | C | `supabase/migrations/20261226120000_followup_entrega_pelo_servidor.sql:279` |
 | `gmail-cron-sync` | C | `supabase/migrations/20260829110000_gmail_incremental_sync_cron.sql:18` · `supabase/config.toml:17` |
 | `gmail-oauth` | A | `src/hooks/integrations/useGmailOAuth.ts:79` |
 | `gmail-send` | A | `src/hooks/integrations/useGmail.ts:495` · `src/hooks/integrations/useGmail.ts:504` · `src/hooks/integrations/useGmail.ts:513` |

@@ -10,7 +10,9 @@
 --   4) conexão desconectada: adia 1 h sem gastar o passo nem gravar mensagem;
 --   5) consentimento revogado: execução 'cancelled', nada gravado; o mesmo para quem está
 --      na lista de supressão (talkx_blacklist) só pelo telefone, sem revogação no contato;
---   6) o tick só chama a edge quando há passo vencido; ACL fechada para anon/authenticated.
+--   6) o tick só chama a edge quando há passo vencido; ACL fechada para anon/authenticated;
+--   7) o atendente ('authenticated') que fecha pela tela também inscreve o contato, sem
+--      ganhar EXECUTE em enroll_followup_sequence.
 --
 -- COMO RODA (banco LOCAL/descartável, nunca produção):
 --   psql -v ON_ERROR_STOP=1 -f supabase/tests/followup_entrega.sql
@@ -23,6 +25,8 @@ BEGIN;
 -- O replay local cria as funções como supabase_admin; em produção o dono é postgres, e os
 -- guards de messages/conversation_closures só liberam postgres/service_role.
 ALTER FUNCTION public.close_conversation_atomic(uuid, uuid, text, text, text, text) OWNER TO postgres;
+ALTER FUNCTION public.enroll_followup_sequence(uuid, text) OWNER TO postgres;
+ALTER FUNCTION public.trg_enroll_followup_on_close() OWNER TO postgres;
 ALTER FUNCTION public.run_followup_sequences(integer) OWNER TO postgres;
 ALTER FUNCTION public.run_followup_sequences_tick(integer) OWNER TO postgres;
 ALTER FUNCTION public.claim_outbound_message(uuid, uuid, text, integer) OWNER TO postgres;
@@ -150,11 +154,29 @@ BEGIN
   ASSERT NOT EXISTS (SELECT 1 FROM public.messages WHERE contact_id = 'f4000000-0000-0000-0000-0000000000a3');
 END $$;
 
+-- 7) fechamento pela tela: mesma RPC do CloseConversationDialog, com o JWT do atendente.
+INSERT INTO public.contacts (id, name, phone, conversation_status, assigned_to, whatsapp_connection_id) VALUES
+  ('f4000000-0000-0000-0000-0000000000a4', 'Davi', '5511999990004', 'open', 'f2000000-0000-0000-0000-0000000000a1', 'f3000000-0000-0000-0000-0000000000a1');
+SELECT set_config('request.jwt.claim.role', 'authenticated', true),
+       set_config('request.jwt.claim.sub', 'f1000000-0000-0000-0000-0000000000a1', true);
+SET LOCAL ROLE authenticated;
+SELECT public.close_conversation_atomic('f4000000-0000-0000-0000-0000000000a4', gen_random_uuid(), 'resolved');
+RESET ROLE;
+DO $$
+BEGIN
+  ASSERT EXISTS (SELECT 1 FROM public.followup_executions
+                  WHERE contact_id = 'f4000000-0000-0000-0000-0000000000a4'
+                    AND status = 'pending' AND current_step = 0 AND next_step_at > now()),
+    'fechar pela tela deve inscrever o contato';
+END $$;
+SELECT set_config('request.jwt.claim.role', 'service_role', true);
+
 -- 6c) ACL
 DO $$
 DECLARE v_fn text; v_role text;
 BEGIN
   FOREACH v_fn IN ARRAY ARRAY[
+    'public.enroll_followup_sequence(uuid, text)',
     'public.run_followup_sequences(integer)',
     'public.run_followup_sequences_tick(integer)',
     'public.get_followup_dispatch_cron_secret()'] LOOP

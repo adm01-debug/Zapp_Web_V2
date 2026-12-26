@@ -47,7 +47,7 @@ const REVIEWED_VAULT = {
   '20261219140000_cliente_respondeu_cadastra_destino.sql': '77ae3d99bb5b8034ebac92f2561f56ef8b9b846d',
   // followup-dispatch: segredo dedicado do cron gerado in-db, criado so se ausente;
   // so a ausencia do schema vault vira NOTICE; RPC de leitura restrita a service_role.
-  '20261226120000_followup_entrega_pelo_servidor.sql': '1c3faa7b500172554dbab2eee0d7e19708bd952c',
+  '20261226120000_followup_entrega_pelo_servidor.sql': 'db930fdc26098b9788b7b874d2749271e6ea2762',
 };
 const LOCAL_URL_CONFIGURATION = new Set([
   '20261001391230_talkx_engine_tick.sql',

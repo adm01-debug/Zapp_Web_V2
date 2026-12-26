@@ -20,6 +20,11 @@
 --      (um por vez) e entrega: claim_outbound_message -> Evolution -> complete_outbound_message.
 --   3. Segredo dedicado do job no Vault + RPC de leitura só para service_role (mesmo padrão
 --      de 20261209031000_csat_enfileirar_e_despachar).
+--   4. enroll_followup_sequence aceita a chamada vinda de trigger. O fechamento pela tela
+--      (close_conversation_atomic, JWT 'authenticated') dispara
+--      trg_enroll_followup_on_close, a função recusava por não ser service_role, o erro
+--      virava WARNING e ninguém era inscrito. A chamada direta continua fechada pelo GRANT
+--      (só postgres e service_role).
 --
 -- Aplicar somente depois do merge e do deploy da edge followup-dispatch (docs/agentes/banco.md).
 --
@@ -28,6 +33,8 @@
 --   20261205170000_l05_l06_executores_automacao_followup.sql e
 --   run_followup_sequences_tick (SECURITY INVOKER) com o de
 --   20261208141500_crons_service_role_claim.sql;
+--   recriar enroll_followup_sequence com o corpo de
+--   20261205170000_l05_l06_executores_automacao_followup.sql;
 --   DROP FUNCTION IF EXISTS public.get_followup_dispatch_cron_secret();
 
 -- Só a ausência do schema vault (replay local sem a extensão) vira NOTICE; falha de
@@ -285,3 +292,66 @@ $$;
 
 REVOKE ALL ON FUNCTION public.run_followup_sequences_tick(integer) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.run_followup_sequences_tick(integer) TO service_role;
+
+-- Inscrição ao fechar a conversa (item 4).
+CREATE OR REPLACE FUNCTION public.enroll_followup_sequence(
+  p_contact_id uuid,
+  p_trigger_event text
+) RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $function$
+DECLARE
+  v_seq record;
+  v_primeiro record;
+  v_inscritos integer := 0;
+BEGIN
+  -- Em trigger o auth.role() é o de quem fechou a conversa, não o do servidor.
+  IF pg_trigger_depth() = 0 AND COALESCE(auth.role(), '') <> 'service_role' THEN
+    RAISE EXCEPTION 'enroll_followup_sequence: acesso restrito ao service_role' USING ERRCODE = '42501';
+  END IF;
+
+  IF p_contact_id IS NULL OR p_trigger_event IS NULL THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'p_contact_id e p_trigger_event sao obrigatorios');
+  END IF;
+
+  FOR v_seq IN
+    SELECT s.id, s.name
+      FROM public.followup_sequences s
+     WHERE s.is_active AND s.trigger_event = p_trigger_event
+  LOOP
+    -- Uma inscrição ativa por contato e sequência: reentrar não reinicia o envio
+    -- nem duplica os passos já entregues.
+    CONTINUE WHEN EXISTS (
+      SELECT 1 FROM public.followup_executions fe
+       WHERE fe.sequence_id = v_seq.id
+         AND fe.contact_id = p_contact_id
+         AND fe.status IN ('pending', 'running')
+    );
+
+    SELECT st.step_order, st.delay_hours
+      INTO v_primeiro
+      FROM public.followup_steps st
+     WHERE st.sequence_id = v_seq.id AND st.is_active
+     ORDER BY st.step_order
+     LIMIT 1;
+
+    CONTINUE WHEN NOT FOUND;
+
+    INSERT INTO public.followup_executions (
+      sequence_id, contact_id, current_step, status, started_at, next_step_at
+    ) VALUES (
+      v_seq.id, p_contact_id, 0, 'pending', now(),
+      now() + make_interval(hours => v_primeiro.delay_hours)
+    );
+
+    v_inscritos := v_inscritos + 1;
+  END LOOP;
+
+  RETURN jsonb_build_object('ok', true, 'inscritos', v_inscritos);
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.enroll_followup_sequence(uuid, text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.enroll_followup_sequence(uuid, text) TO service_role;
