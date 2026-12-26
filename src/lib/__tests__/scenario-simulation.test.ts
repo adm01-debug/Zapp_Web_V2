@@ -44,9 +44,12 @@ describe('Simulação: computeChurnRisk (500 contatos aleatórios)', () => {
     };
   });
 
+  // A inatividade vem da última mensagem (IA-111); aqui ela usa a data sorteada do contato.
+  const ultimaMensagem = (c: ChurnContact) => ({ lastMessageAt: c.updated_at ?? null });
+
   it('score sempre dentro de [0, 100]', () => {
     for (const c of contacts) {
-      const r = computeChurnRisk(c, NOW);
+      const r = computeChurnRisk(c, NOW, ultimaMensagem(c));
       expect(r.riskScore).toBeGreaterThanOrEqual(0);
       expect(r.riskScore).toBeLessThanOrEqual(100);
     }
@@ -54,14 +57,14 @@ describe('Simulação: computeChurnRisk (500 contatos aleatórios)', () => {
 
   it('riskLevel sempre coerente com o score', () => {
     for (const c of contacts) {
-      const r = computeChurnRisk(c, NOW);
+      const r = computeChurnRisk(c, NOW, ultimaMensagem(c));
       expect(r.riskLevel).toBe(getRiskLevel(r.riskScore));
     }
   });
 
   it('reasons nunca vazio e payload sempre completo', () => {
     for (const c of contacts) {
-      const r = computeChurnRisk(c, NOW);
+      const r = computeChurnRisk(c, NOW, ultimaMensagem(c));
       expect(r.reasons.length).toBeGreaterThan(0);
       expect(r.contactId).toBe(c.id);
       expect(r.sentiment).toBe(c.ai_sentiment);
@@ -71,21 +74,28 @@ describe('Simulação: computeChurnRisk (500 contatos aleatórios)', () => {
 
   it('dias nunca negativos, mesmo com timestamps futuros (clock skew)', () => {
     for (const c of contacts) {
-      expect(computeChurnRisk(c, NOW).daysSinceLastMessage).toBeGreaterThanOrEqual(0);
+      expect(computeChurnRisk(c, NOW, ultimaMensagem(c)).daysSinceLastMessage).toBeGreaterThanOrEqual(0);
     }
     const future = computeChurnRisk(
-      { ...contacts[0], updated_at: formatISO(addDays(NOW, 30)), created_at: formatISO(addDays(NOW, 10)) },
-      NOW
+      { ...contacts[0], created_at: formatISO(addDays(NOW, 10)) },
+      NOW,
+      { lastMessageAt: formatISO(addDays(NOW, 30)) }
     );
     expect(future.daysSinceLastMessage).toBe(0);
     expect(future.riskScore).toBeGreaterThanOrEqual(0);
   });
 
+  it('sem mensagem registrada, os dias ficam em aberto em vez de virar zero', () => {
+    const r = computeChurnRisk(contacts[0], NOW, { lastMessageAt: null });
+    expect(r.daysSinceLastMessage).toBeNull();
+    expect(r.reasons).toContain('Sem histórico de interação registrado');
+  });
+
   it('sentimento negativo nunca reduz o score em condições idênticas', () => {
     for (let i = 0; i < 100; i++) {
       const base = contacts[i];
-      const neg = computeChurnRisk({ ...base, ai_sentiment: 'negative' }, NOW);
-      const pos = computeChurnRisk({ ...base, ai_sentiment: 'positive' }, NOW);
+      const neg = computeChurnRisk({ ...base, ai_sentiment: 'negative' }, NOW, ultimaMensagem(base));
+      const pos = computeChurnRisk({ ...base, ai_sentiment: 'positive' }, NOW, ultimaMensagem(base));
       expect(neg.riskScore).toBeGreaterThanOrEqual(pos.riskScore);
     }
   });
