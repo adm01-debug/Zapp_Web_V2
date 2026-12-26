@@ -13,8 +13,8 @@
 --   1. run_followup_sequences enfileira no contrato oficial de saída ('sending', agent_id =
 --      dono da conexão, client_message_id), troca {name} pelo nome do contato e devolve os
 --      ids em `mensagens`. Conexão desconectada, pausada ou sem dono ativo: adia 1 h sem
---      gastar o passo. Contato apagado, bloqueado, arquivado, sem consentimento ou sem
---      telefone válido: cancela a execução.
+--      gastar o passo. Contato apagado, bloqueado, arquivado, sem consentimento, na lista
+--      de supressão (talkx_blacklist) ou sem telefone válido: cancela a execução.
 --   2. run_followup_sequences_tick (cron 'followup-sequences-15min', comando inalterado)
 --      passa a chamar a edge followup-dispatch quando há passo vencido; é ela que enfileira
 --      (um por vez) e entrega: claim_outbound_message -> Evolution -> complete_outbound_message.
@@ -24,8 +24,10 @@
 -- Aplicar somente depois do merge e do deploy da edge followup-dispatch (docs/agentes/banco.md).
 --
 -- rollback:
---   recriar run_followup_sequences e run_followup_sequences_tick com os corpos de
---   20261205170000_l05_l06_executores_automacao_followup.sql;
+--   recriar run_followup_sequences com o corpo de
+--   20261205170000_l05_l06_executores_automacao_followup.sql e
+--   run_followup_sequences_tick (SECURITY INVOKER) com o de
+--   20261208141500_crons_service_role_claim.sql;
 --   DROP FUNCTION IF EXISTS public.get_followup_dispatch_cron_secret();
 
 -- Só a ausência do schema vault (replay local sem a extensão) vira NOTICE; falha de
@@ -133,6 +135,9 @@ BEGIN
          AND c.deleted_at IS NULL
          AND c.blocked_at IS NULL
          AND COALESCE(c.consent_status, 'unknown') <> 'revoked'
+         -- Bloqueio manual, LGPD e lista importada ficam só na lista de supressão,
+         -- sem mudar consent_status (mesma checagem de talkx-send e multiplix-send).
+         AND NOT public.talkx_recipient_is_suppressed(c.id, c.phone)
          AND c.conversation_status IS DISTINCT FROM 'archived'
          AND regexp_replace(COALESCE(c.phone, ''), '\D', '', 'g') ~ '^[0-9]{8,15}$';
 

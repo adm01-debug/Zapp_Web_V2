@@ -8,7 +8,8 @@
 --      complete_outbound_message (o contrato que a edge followup-dispatch usa);
 --   3) passo 2 conclui a sequência; devolve no máximo p_limit mensagens;
 --   4) conexão desconectada: adia 1 h sem gastar o passo nem gravar mensagem;
---   5) consentimento revogado: execução 'cancelled', nada gravado;
+--   5) consentimento revogado: execução 'cancelled', nada gravado; o mesmo para quem está
+--      na lista de supressão (talkx_blacklist) só pelo telefone, sem revogação no contato;
 --   6) o tick só chama a edge quando há passo vencido; ACL fechada para anon/authenticated.
 --
 -- COMO RODA (banco LOCAL/descartável, nunca produção):
@@ -27,6 +28,7 @@ ALTER FUNCTION public.run_followup_sequences_tick(integer) OWNER TO postgres;
 ALTER FUNCTION public.claim_outbound_message(uuid, uuid, text, integer) OWNER TO postgres;
 ALTER FUNCTION public.mark_outbound_post_started(uuid, uuid) OWNER TO postgres;
 ALTER FUNCTION public.complete_outbound_message(uuid, uuid, text, text) OWNER TO postgres;
+ALTER FUNCTION public.talkx_recipient_is_suppressed(uuid, text) OWNER TO postgres;
 
 SET LOCAL session_replication_role = replica;
 INSERT INTO auth.users (id) VALUES ('f1000000-0000-0000-0000-0000000000a1') ON CONFLICT (id) DO NOTHING;
@@ -132,6 +134,20 @@ BEGIN
   v_r := public.run_followup_sequences(1);
   ASSERT (v_r ->> 'cancelados')::int = 1, v_r::text;
   ASSERT NOT EXISTS (SELECT 1 FROM public.messages WHERE contact_id = 'f4000000-0000-0000-0000-0000000000a2');
+END $$;
+
+-- 5b) opt-out só na lista de supressão (bloqueio por telefone, consentimento 'unknown'): cancela
+INSERT INTO public.contacts (id, name, phone, conversation_status, consent_status, whatsapp_connection_id) VALUES
+  ('f4000000-0000-0000-0000-0000000000a3', 'Carla', '+55 (11) 99999-0003', 'resolved', 'unknown', 'f3000000-0000-0000-0000-0000000000a1');
+INSERT INTO public.talkx_blacklist (phone, reason, origin) VALUES ('5511999990003', 'teste', 'manual');
+INSERT INTO public.followup_executions (sequence_id, contact_id, current_step, status, next_step_at)
+VALUES ('f5000000-0000-0000-0000-0000000000a1', 'f4000000-0000-0000-0000-0000000000a3', 0, 'pending', now() - interval '1 minute');
+DO $$
+DECLARE v_r jsonb;
+BEGIN
+  v_r := public.run_followup_sequences(1);
+  ASSERT (v_r ->> 'cancelados')::int = 1 AND (v_r ->> 'enviados')::int = 0, v_r::text;
+  ASSERT NOT EXISTS (SELECT 1 FROM public.messages WHERE contact_id = 'f4000000-0000-0000-0000-0000000000a3');
 END $$;
 
 -- 6c) ACL
