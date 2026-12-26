@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const VERCEL_JSON = fileURLToPath(new URL('../../vercel.json', import.meta.url));
@@ -21,6 +22,15 @@ test('installCommand mantém --frozen-lockfile --ignore-scripts', () => {
 test('ignoreCommand aponta para ignore-build.sh', () => {
   assert.ok(config.ignoreCommand, 'ignoreCommand ausente');
   assert.ok(config.ignoreCommand.includes('ignore-build.sh'), 'deve apontar para ignore-build.sh');
+});
+
+test('ramo de trabalho nao cria deploy e nenhuma regra alcanca a main', () => {
+  const regras = config.git?.deploymentEnabled ?? {};
+  assert.equal(regras['*/**'], false, 'ramos <agente>/<nome> criariam deploy');
+  for (const [padrao, ligado] of Object.entries(regras)) {
+    if (ligado === false) assert.ok(!path.matchesGlob('main', padrao), `a regra ${padrao} desligaria a producao`);
+  }
+  assert.ok(path.matchesGlob('claude/fix-exemplo-261226-1600', '*/**'));
 });
 
 test('rewrite /l/:slug aponta para banco oficial tnnnlkbymytvtqngbbqh', () => {
