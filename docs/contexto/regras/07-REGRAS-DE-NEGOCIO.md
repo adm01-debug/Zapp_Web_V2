@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dd4dc0f0e0` · branch `main` · 2026-12-26 08:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `54bfa748fb` · branch `main` · 2026-12-26 10:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1976,7 +1976,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AuthEventWindow | 24h \| 7d | `src/hooks/monitoring/useInstanceAuthEvents.ts` |
 | JANELAS | { horas: 24, label: '24 horas' }, { horas: 168, label: '7 dias' }, { horas: 720, label: '30 dias' }, | `src/hooks/operacao/operacaoMetricas.ts` |
 | RealtimeChannelHealth | connecting \| connected \| error | `src/hooks/realtime/realtimeStatusStore.ts` |
-| … +251 linhas — lista completa em `context.json` | | |
+| … +252 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4149,7 +4149,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `CIRCUNFERENCIA` | `2` | `src/components/talkx/tracking/talkxProgressRing.ts` |
 | `TALKX_SCHEDULE_DEFAULT_TZ` | `'America/Sao_Paulo'` | `src/components/talkx/tracking/talkxScheduleTab.ts` |
 | `SEGMENT_PREVIEW_SIZE` | `4` | `src/components/talkx/tracking/talkxSegmentProgress.ts` |
-| … +896 linhas — lista completa em `context.json` | | |
+| … +897 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4995,7 +4995,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25805 testes em 2758 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25812 testes em 2760 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5299,7 +5299,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/tabs/__tests__/FileThumb.test.tsx` | 17 | FileThumb (etapa 26) · loading: mostra skeleton enquanto a URL assinada resolve · ready: imagem do cartão usa object-contain; miniatura usa object-cover · E37: imagem do CF Images recebe srcSet com as variantes; sem srcSet para as demais … |
 | `src/components/monitoring/__tests__/useConnectionIncidents.test.ts` | 17 | derivação — uptime 24 h por conexão · calcula o percentual saudável por conexão e ignora check fora da janela · sem nenhum check na janela, o percentual é null (nunca 100%) · derivação — incidentes … |
 | `src/components/onboarding/__tests__/TourOverlay.a11y.test.tsx` | 17 | SHELL-05 — sem alvo de tour no DOM (casco do celular) o tour não abre · não abre cartão nenhum e não avança sozinho pelos passos vazios · o WelcomeModal esconde  · o WelcomeModal mostra o botão quando os alvos existem e ele dispara o tour … |
-| … +2458 linhas — lista completa em `context.json` | | |
+| … +2460 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

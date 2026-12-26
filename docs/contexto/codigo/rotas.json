@@ -1847,7 +1847,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1847
+   "arquivos_puxados": 1848
   },
   {
    "protegida": false,
@@ -5125,6 +5125,7 @@
    ],
    "tabelas": [
     "ai_conversation_tags",
+    "audit_logs",
     "catalog_favorites",
     "catalog_send_events",
     "contact_consent_history",
@@ -5211,7 +5212,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 267
+   "arquivos_puxados": 268
   },
   {
    "id": "copilot-retention",
@@ -11342,7 +11343,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1742
+   "arquivos_puxados": 1743
   },
   {
    "id": "team-chat",

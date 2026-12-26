@@ -17,12 +17,12 @@
    "src/contexts (2)"
   ],
   "servicos_logica": [
-   "src/lib (180)",
+   "src/lib (181)",
    "src/services (22)",
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2386)",
+   "co-localizado (__tests__) (2388)",
    "outro (268)",
    "co-localizado (*.test) (234)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(seguranca): registra encaminhamento externo de telefone e e-mail do contato (resgate PR #4264) (#4364)",
+   "resgate: fix(ci): secdef guard cria as roles de fixture so quando ausentes (#4497)",
    "feat(obs): transporte de erros para Sentry no front (resgate #4264) (#4357)",
    "feat(voice): resgata escrita de voz, consulta de conversa e conversaEmFoco (resgate w4471) (#4617)",
-   "feat(talkx): registro de etapas canceladas no placar V4 (D3/D9) (#4351)",
-   "docs(auditoria): mede as 292 branches remotas e prova que nada está fora de cobertura (#4348)",
-   "feat(link): Zapp busca o rascunho do deep link em draft_url (#4086) (#4344)"
+   "feat(talkx): registro de etapas canceladas no placar V4 (D3/D9) (#4351)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

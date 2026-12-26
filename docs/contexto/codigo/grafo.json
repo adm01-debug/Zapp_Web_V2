@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2668,
- "arestas": 9326,
+ "nos": 2669,
+ "arestas": 9329,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 520
+   "importado_por": 521
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -548,7 +548,7 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 1,
-   "importado_por": 71
+   "importado_por": 72
   },
   {
    "modulo": "pages",

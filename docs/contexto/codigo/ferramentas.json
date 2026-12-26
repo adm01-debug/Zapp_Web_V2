@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5074)",
+   "TypeScript (5077)",
    "Markdown (4080)",
    "SQL (3221)",
    "JSON (1945)",
@@ -2020,6 +2020,10 @@
     "arquivos": 8
    },
    {
+    "host": "wa.me",
+    "arquivos": 8
+   },
+   {
     "host": "zappweb.app.br",
     "arquivos": 8
    },
@@ -2053,10 +2057,6 @@
    },
    {
     "host": "provider.invalid",
-    "arquivos": 6
-   },
-   {
-    "host": "wa.me",
     "arquivos": 6
    },
    {
@@ -2404,6 +2404,10 @@
     "arquivos": 1
    },
    {
+    "host": "api.whatsapp.com",
+    "arquivos": 1
+   },
+   {
     "host": "api.x.com",
     "arquivos": 1
    },
@@ -2417,6 +2421,10 @@
    },
    {
     "host": "app.example.test",
+    "arquivos": 1
+   },
+   {
+    "host": "app.exemplo.com",
     "arquivos": 1
    },
    {

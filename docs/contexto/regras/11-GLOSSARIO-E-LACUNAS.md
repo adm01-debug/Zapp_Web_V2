@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dd4dc0f0e0` · branch `main` · 2026-12-26 08:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `54bfa748fb` · branch `main` · 2026-12-26 10:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `CHAVE_LINK_PREVIEW_CACHE_METRICS` (TS) | 'admin-link-preview-cache-metrics' |  | `src/components/admin/useLinkPreviewCacheMetrics.ts` |
 | `CHAVE_RETENCAO_LGPD` (TS) | 'admin-retencao-lgpd' |  | `src/components/admin/useRetencaoLgpd.ts` |
 | `CHAVE_TAREFAS_AGENDADAS` (TS) | 'admin-cron-jobs' |  | `src/components/admin/useTarefasAgendadas.ts` |
-| … +537 linhas — lista completa em `context.json` | | | |
+| … +538 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

@@ -1593,8 +1593,8 @@
   {
    "modulo": "components/contacts",
    "arquivos": 61,
-   "testes": 71,
-   "linhas": 11504,
+   "testes": 72,
+   "linhas": 11512,
    "itens_menu": [
     "Contatos"
    ],
@@ -1697,6 +1697,7 @@
    ],
    "tabelas": [
     "ai_conversation_tags",
+    "audit_logs",
     "catalog_favorites",
     "catalog_send_events",
     "contact_consent_history",
@@ -1818,6 +1819,7 @@
     "integrations/supabase",
     "lib",
     "lib/calls",
+    "lib/security",
     "services",
     "types",
     "utils"
@@ -16159,6 +16161,7 @@
     "lib/assistant",
     "lib/calls",
     "lib/inbox",
+    "lib/security",
     "pages",
     "pages/admin",
     "pages/queue-details",
@@ -16873,6 +16876,42 @@
    "pacotes_externos": [
     "zod"
    ]
+  },
+  {
+   "modulo": "lib/security",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 37,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [
+    "audit_logs"
+   ],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "audit_logs"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/contacts"
+   ],
+   "depende_de_modulos": [
+    "integrations/supabase"
+   ],
+   "pacotes_externos": []
   },
   {
    "modulo": "lib/talkme",

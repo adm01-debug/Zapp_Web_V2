@@ -2474,7 +2474,7 @@
     "ContactHealthIndicator"
    ],
    "export_default": null,
-   "linhas": 294,
+   "linhas": 299,
    "dominio": "components/contacts",
    "hooks_locais": [
     "usePointerCoarse"
@@ -2713,7 +2713,7 @@
     "ContactListItem"
    ],
    "export_default": null,
-   "linhas": 231,
+   "linhas": 234,
    "dominio": "components/contacts",
    "hooks_locais": [
     "usePointerCoarse"

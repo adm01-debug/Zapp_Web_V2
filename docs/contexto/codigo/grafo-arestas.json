@@ -1689,6 +1689,7 @@
    "src/components/ui/dropdown-menu.tsx",
    "src/integrations/promo-tarefas/index.ts",
    "src/lib/contactHealth.ts",
+   "src/lib/security/externalHandoff.ts",
    "src/lib/utils.ts"
   ],
   "src/components/contacts/ContactCompareDialog.tsx": [
@@ -1825,6 +1826,7 @@
    "src/components/ui/checkbox.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/integrations/promo-tarefas/index.ts",
+   "src/lib/security/externalHandoff.ts",
    "src/lib/utils.ts"
   ],
   "src/components/contacts/ContactMapView.tsx": [
@@ -11646,6 +11648,9 @@
   ],
   "src/lib/scheduledReportSchedule.ts": [
    "src/lib/localDay.ts"
+  ],
+  "src/lib/security/externalHandoff.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/lib/securityAlerts.ts": [
    "src/integrations/supabase/client.ts"

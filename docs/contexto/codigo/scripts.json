@@ -2622,7 +2622,7 @@
   {
    "arquivo": "scripts/db-audit/secdef-guard-check.test.sh",
    "descricao": "Contrato de segurança: update_agent_streak e increment_agent_resolutions devem usar o guard canônico (auth.role() = 'anon' OR (auth.uid() IS NOT NULL AND NOT ...))",
-   "linhas": 164,
+   "linhas": 171,
    "env": [],
    "npm_scripts": [],
    "workflows": [

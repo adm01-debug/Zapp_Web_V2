@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dd4dc0f0e05bf6d70918dadb22a460fa0af2fd64",
+  "commit": "54bfa748fb16e3534d0e549f045b1be334546acd",
   "branch": "main",
-  "data_commit": "2026-12-26T08:30:40Z",
+  "data_commit": "2026-12-26T10:57:27Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "54bfa748",
+    "data": "2026-12-26",
+    "assunto": "feat(seguranca): registra encaminhamento externo de telefone e e-mail do contato (resgate PR #4264) (#4364)"
+   },
+   {
+    "sha": "285abb22",
+    "data": "2026-12-26",
+    "assunto": "resgate: fix(ci): secdef guard cria as roles de fixture so quando ausentes (#4497)"
+   },
    {
     "sha": "dd4dc0f0",
     "data": "2026-12-26",
@@ -121,19 +131,9 @@
     "sha": "d2562994",
     "data": "2026-12-25",
     "assunto": "chore(canal): considera a situação do cadastro ao identificar o sistema chamador (#4565)"
-   },
-   {
-    "sha": "ec080f3a",
-    "data": "2026-12-25",
-    "assunto": "fix(copilot): canal do RADAR por instância para o painel voltar a atualizar sozinho (#4560)"
-   },
-   {
-    "sha": "002c1584",
-    "data": "2026-12-25",
-    "assunto": "feat(canal): resposta separa envio já feito de envio em andamento (#4562)"
    }
   ],
-  "arquivos_mudados_7d": 501,
+  "arquivos_mudados_7d": 507,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 172
+    "mudancas": 171
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 151
+    "mudancas": 154
    },
    {
     "pasta": "src/lib/__tests__",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15658,
-  "arquivos_codigo": 5738,
-  "linhas_codigo": 1054992,
+  "arquivos_total": 15661,
+  "arquivos_codigo": 5741,
+  "linhas_codigo": 1055146,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
-  "modulos": 153,
+  "modulos": 154,
   "componentes": 999,
   "hooks": 621,
   "edge_functions": 101,
   "tabelas": 279,
   "migrations": 1310,
   "cron_jobs": 56,
-  "testes": 3163,
+  "testes": 3165,
   "workflows": 26,
   "scripts": 477,
   "docs_md": 4080
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2531,
-   "linhas": 427030
+   "arquivos": 2532,
+   "linhas": 427096
   },
   "src/config": {
    "arquivos": 3,
@@ -799,8 +799,8 @@
    "linhas": 20198
   },
   "src/lib": {
-   "arquivos": 345,
-   "linhas": 44480
+   "arquivos": 347,
+   "linhas": 44568
   },
   "src/main.tsx": {
    "arquivos": 1,

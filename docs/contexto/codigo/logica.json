@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 243,
+ "total": 244,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 4,
-  "lib": 180,
+  "lib": 181,
   "providers": 1,
   "python": 15,
   "segments": 1,
@@ -919,7 +919,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 474,
+   "usado_por": 475,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -987,6 +987,7 @@
     "lib/assistant",
     "lib/calls",
     "lib/inbox",
+    "lib/security",
     "pages",
     "pages/admin",
     "services"
@@ -5410,6 +5411,34 @@
     "lib/calls"
    ],
    "coberto_por_testes": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/security/externalHandoff.ts",
+   "camada": "lib",
+   "exports": [
+    "EXTERNAL_HANDOFF_ACTION",
+    "ExternalHandoffChannel",
+    "canalDeHandoff",
+    "registrarHandoffExterno"
+   ],
+   "export_default": null,
+   "linhas": 37,
+   "tabelas": [
+    "audit_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/contacts"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

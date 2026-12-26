@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dd4dc0f0e05bf6d70918dadb22a460fa0af2fd64",
+  "sha": "54bfa748fb16e3534d0e549f045b1be334546acd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-26 08:32 UTC",
-  "files_total": 15522,
-  "code_files": 8932,
-  "code_lines": 1365240
+  "generated_at": "2026-12-26 10:58 UTC",
+  "files_total": 15525,
+  "code_files": 8935,
+  "code_lines": 1365394
  },
  "version": "1.3.2",
- "facts_hash": "1acca6bc5d5c5914",
+ "facts_hash": "5cea67ea7fd4de84",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,8 +369,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3221,
-   ".tsx": 2747,
-   ".ts": 2322,
+   ".tsx": 2748,
+   ".ts": 2324,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -90005,7 +90005,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2533,
+  "components_count": 2534,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -93863,8 +93863,8 @@
   },
   {
    "module": "src/components",
-   "files": 2531,
-   "lines": 427030,
+   "files": 2532,
+   "lines": 427096,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94574,10 +94574,11 @@
   },
   {
    "module": "src/lib",
-   "files": 345,
-   "lines": 44480,
+   "files": 347,
+   "lines": 44568,
    "tables": [
     "ai_suggestion_outcomes",
+    "audit_logs",
     "contacts",
     "conversation_tasks",
     "messages",
@@ -96098,6 +96099,7 @@
      "tests/contracts/sentiment-alert-security.contract.test.ts"
     ],
     "insert": [
+     "src/lib/security/externalHandoff.ts",
      "supabase/functions/_shared/connection-audit.ts",
      "supabase/functions/approve-password-reset/index.ts",
      "supabase/functions/connection-health-check/index.ts",
@@ -106757,6 +106759,11 @@
     "file": "src/lib/omnichannel/execucaoDeCanais.ts",
     "name": "Canal",
     "values": "whatsapp | instagram | telegram | messenger | webchat | email"
+   },
+   {
+    "file": "src/lib/security/externalHandoff.ts",
+    "name": "ExternalHandoffChannel",
+    "values": "whatsapp | email | telefone"
    },
    {
     "file": "src/lib/talkme/telemetry.ts",
@@ -141527,6 +141534,11 @@
     "file": "src/lib/schemas/slaRule.ts",
     "name": "SLA_RULE_NOTES_MAX",
     "value": "500"
+   },
+   {
+    "file": "src/lib/security/externalHandoff.ts",
+    "name": "EXTERNAL_HANDOFF_ACTION",
+    "value": "'external_handoff'"
    },
    {
     "file": "src/lib/whatsapp/sendConnection.ts",
@@ -177043,6 +177055,18 @@
    {
     "file": "src/components/contacts/__tests__/ContactBulkTagDialog.test.tsx",
     "name": "contato que já tem a tag não conta como atualizado"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactCard.encaminhamento-externo.test.tsx",
+    "name": "ContactCard · encaminhamento para app externo"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactCard.encaminhamento-externo.test.tsx",
+    "name": "registra o clique no WhatsApp como handoff externo"
+   },
+   {
+    "file": "src/components/contacts/__tests__/ContactCard.encaminhamento-externo.test.tsx",
+    "name": "registra o clique no e-mail e avisa no title que abre app externo"
    },
    {
     "file": "src/components/contacts/__tests__/ContactCardInfo.test.tsx",
@@ -247995,6 +248019,22 @@
    {
     "file": "src/lib/omnichannel/__tests__/execucaoDeCanais.test.ts",
     "name": "não afirma que a fila escolhida recebe as mensagens"
+   },
+   {
+    "file": "src/lib/security/__tests__/externalHandoff.test.ts",
+    "name": "encaminhamento para app externo (SEC-SAIDAS_DE_INFORMACAO-10)"
+   },
+   {
+    "file": "src/lib/security/__tests__/externalHandoff.test.ts",
+    "name": "reconhece WhatsApp, e-mail e telefone pelo link"
+   },
+   {
+    "file": "src/lib/security/__tests__/externalHandoff.test.ts",
+    "name": "grava o disparo em audit_logs com canal, destino e origem"
+   },
+   {
+    "file": "src/lib/security/__tests__/externalHandoff.test.ts",
+    "name": "não lança quando a trilha falha (o clique segue)"
    },
    {
     "file": "src/lib/tasks/__tests__/promiseTaskKey.test.ts",
@@ -363900,7 +363940,7 @@
   },
   "src/components/contacts/ContactCard.tsx": {
    "path": "src/components/contacts/ContactCard.tsx",
-   "lines": 294,
+   "lines": 299,
    "exports": [
     "function ContactHealthIndicator",
     "function ContactCard"
@@ -364178,7 +364218,7 @@
   },
   "src/components/contacts/ContactListItem.tsx": {
    "path": "src/components/contacts/ContactListItem.tsx",
-   "lines": 231,
+   "lines": 234,
    "exports": [
     "function ContactListItem"
    ],
@@ -364905,6 +364945,16 @@
     "UPDATE com 0 linhas: recusa vira falha explícita, sem sucesso",
     "sucesso total: atualiza todos, anuncia e chama onComplete",
     "contato que já tem a tag não conta como atualizado"
+   ]
+  },
+  "src/components/contacts/__tests__/ContactCard.encaminhamento-externo.test.tsx": {
+   "path": "src/components/contacts/__tests__/ContactCard.encaminhamento-externo.test.tsx",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "ContactCard · encaminhamento para app externo",
+    "registra o clique no WhatsApp como handoff externo",
+    "registra o clique no e-mail e avisa no title que abre app externo"
    ]
   },
   "src/components/contacts/__tests__/ContactCardInfo.test.tsx": {
@@ -450605,6 +450655,45 @@
     "notify_on_warning"
    ]
   },
+  "src/lib/security/externalHandoff.ts": {
+   "path": "src/lib/security/externalHandoff.ts",
+   "lines": 37,
+   "exports": [
+    "const EXTERNAL_HANDOFF_ACTION",
+    "type ExternalHandoffChannel",
+    "function canalDeHandoff",
+    "function registrarHandoffExterno"
+   ],
+   "tables": [
+    {
+     "table": "audit_logs",
+     "op": "insert"
+    }
+   ],
+   "enums": [
+    {
+     "name": "ExternalHandoffChannel",
+     "values": "whatsapp | email | telefone"
+    }
+   ],
+   "params": [
+    {
+     "name": "EXTERNAL_HANDOFF_ACTION",
+     "value": "'external_handoff'"
+    }
+   ]
+  },
+  "src/lib/security/__tests__/externalHandoff.test.ts": {
+   "path": "src/lib/security/__tests__/externalHandoff.test.ts",
+   "lines": 51,
+   "is_test": true,
+   "tests": [
+    "encaminhamento para app externo (SEC-SAIDAS_DE_INFORMACAO-10)",
+    "reconhece WhatsApp, e-mail e telefone pelo link",
+    "grava o disparo em audit_logs com canal, destino e origem",
+    "não lança quando a trilha falha (o clique segue)"
+   ]
+  },
   "src/lib/talkme/telemetry.ts": {
    "path": "src/lib/talkme/telemetry.ts",
    "lines": 27,
@@ -492115,10 +492204,32 @@
   }
  },
  "git": {
-  "sha": "dd4dc0f0e05bf6d70918dadb22a460fa0af2fd64",
+  "sha": "54bfa748fb16e3534d0e549f045b1be334546acd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "54bfa748",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): registra encaminhamento externo de telefone e e-mail do contato (resgate PR #4264) (#4364)",
+    "files": [
+     "src/components/contacts/ContactCard.tsx",
+     "src/components/contacts/ContactListItem.tsx",
+     "src/components/contacts/__tests__/ContactCard.encaminhamento-externo.test.tsx",
+     "src/lib/security/__tests__/externalHandoff.test.ts",
+     "src/lib/security/externalHandoff.ts"
+    ]
+   },
+   {
+    "sha": "285abb22",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "resgate: fix(ci): secdef guard cria as roles de fixture so quando ausentes (#4497)",
+    "files": [
+     "scripts/db-audit/secdef-guard-check.test.sh"
+    ]
+   },
    {
     "sha": "dd4dc0f0",
     "date": "2026-12-26",
@@ -492452,25 +492563,6 @@
     "files": [
      "supabase/migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql"
     ]
-   },
-   {
-    "sha": "f3d7d6b5",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "Declara no schema que o deny-all de 10 tabelas e intencional (#4342)",
-    "files": [
-     "supabase/migrations/20261221160000_declara_deny_all_intencional.sql"
-    ]
-   },
-   {
-    "sha": "e7eae031",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "Tira o NOT VALID de 11 constraints CHECK que nao tem nada a validar (#4341)",
-    "files": [
-     "supabase/migrations/20261221150000_valida_constraints_not_valid.sql",
-     "supabase/schema-catalog.json"
-    ]
    }
   ],
   "hot_files": [
@@ -492495,8 +492587,28 @@
     2
    ],
    [
-    "supabase/schema-catalog.json",
-    2
+    "src/components/contacts/ContactCard.tsx",
+    1
+   ],
+   [
+    "src/components/contacts/ContactListItem.tsx",
+    1
+   ],
+   [
+    "src/components/contacts/__tests__/ContactCard.encaminhamento-externo.test.tsx",
+    1
+   ],
+   [
+    "src/lib/security/__tests__/externalHandoff.test.ts",
+    1
+   ],
+   [
+    "src/lib/security/externalHandoff.ts",
+    1
+   ],
+   [
+    "scripts/db-audit/secdef-guard-check.test.sh",
+    1
    ],
    [
     "src/lib/__tests__/sentryTransport.test.ts",
@@ -492532,26 +492644,6 @@
    ],
    [
     "src/hooks/communication/useVoiceAgent.ts",
-    1
-   ],
-   [
-    "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
-    1
-   ],
-   [
-    "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
-    1
-   ],
-   [
-    "src/hooks/voice/acaoDeEscritaDeVoz.ts",
-    1
-   ],
-   [
-    "src/hooks/voice/consultaDeConversa.ts",
-    1
-   ],
-   [
-    "src/hooks/voice/types.ts",
     1
    ]
   ]
