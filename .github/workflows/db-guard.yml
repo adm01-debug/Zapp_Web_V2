@@ -1967,6 +1967,16 @@ jobs:
           BUCKETS_CHAT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/buckets-stickers-team-chat-files.test.sh
+      # E001 (docs/plans/PLANO_PENDENCIAS_300_ETAPAS_2026-12-23.md): a leitura de midia privada do
+      # Storage era decidida por messages.media_url (escolhida pelo cliente) e pela pasta igual ao
+      # id de USUARIO, entao um atendente lia a midia do contato de outro. O teste aplica a
+      # migration real num PostgreSQL 17 descartavel, prova os tres vazamentos (RED) e depois que
+      # o acervo do proprio atendente, o legado em pasta de tipo e o membro da fila seguem lendo.
+      - name: Provar a posse por caminho da midia do Storage (E001)
+        env:
+          STORAGE_MEDIA_ACL_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/storage-media-acl.test.sh
       # t_d3c1981f (auditoria de paridade V3->V2, achado chat-2): RLS de
       # scheduled_messages/whisper_messages nao olhava a visibilidade do contato nem a
       # permissao de envio. O teste aplica a migration real num PostgreSQL 17 descartavel,
