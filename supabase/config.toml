@@ -138,6 +138,15 @@ verify_jwt = false
 [functions.tarefas-inbox]
 verify_jwt = false
 
+[functions.zapp-notify]
+verify_jwt = false
+
+# Webhooks de saida do Zapp para os sistemas internos (assinatura HMAC).
+# Drenado por cron com x-cron-secret.
+
+[functions.webhook-dispatch]
+verify_jwt = false
+
 # Varredura de antivirus do anexo antes de subir ao bucket (E019). Quem chama e o
 # atendente logado: exige JWT. Segredos: CLAMAV_SCAN_URL e CLAMAV_SCAN_AUTH. Sem eles a edge
 # libera com aviso (nao bloqueia o atendimento por falta de configuracao).
