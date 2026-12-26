@@ -1371,10 +1371,15 @@ export default function MultiplixView() {
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-foreground">{name.trim() || 'Novo disparo'}</p>
           {draftId && (
-            <p className="text-2xs text-muted-foreground" aria-live="polite" data-testid="multiplix-autosave">
+            <p
+              role="status"
+              aria-live="polite"
+              data-testid="multiplix-autosave"
+              className={`text-2xs ${autosaveEstado === 'erro' ? 'text-destructive' : 'text-muted-foreground'}`}
+            >
               {autosaveEstado === 'salvando' && (
                 <>
-                  <Loader2 className="inline h-3 w-3 motion-safe:animate-spin" /> Salvando…
+                  <Loader2 className="inline h-3 w-3 motion-safe:animate-spin" /> Salvando alterações…
                 </>
               )}
               {autosaveEstado === 'salvo' && `Rascunho salvo${autosaveEm ? ` às ${autosaveEm.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : ''} · as alterações atualizam este disparo`}
