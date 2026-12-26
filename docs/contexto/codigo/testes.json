@@ -150,7 +150,7 @@
   {
    "arquivo": "e2e/a11y-dashboard-abas.spec.ts",
    "tipo": "e2e",
-   "linhas": 165,
+   "linhas": 232,
    "testa": [],
    "casos": 1
   },

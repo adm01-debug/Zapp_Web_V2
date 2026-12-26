@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7aaa6e37588e33af1494dc8b30ce755d83ee677b` (2026-12-25T18:08:16Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `04a78d2d20ccc67001abe9f8eecdd57d9f916c15` (2026-12-25T21:40:32Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15641 |
 | arquivos_codigo | 5722 |
-| linhas_codigo | 1052515 |
+| linhas_codigo | 1052582 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -441,7 +441,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 106464 nós · 182030 arestas · 9276 comunidades · grafo do commit `7aaa6e37`
+- 106464 nós · 182030 arestas · 9276 comunidades · grafo do commit `04a78d2d`
 - comunidades maiores: Communities (9461 total, 3741 thin omitted) (5696), TalkXSuppression.tsx (1633), lucide-react (1301), react (1236), vitest (1220), cn (879), utils.ts (745), ref_node_assert (680), errorResponse (656), chat.ts (602), DashboardView.tsx (601), TasksModule.tsx (540)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -451,7 +451,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - ESTADO.md (25)
 - docs/DB-INVENTORY.md (19)
 - scripts/automation.config.json (18)
-- docs/talkx/ESTADOS.md (11)
+- docs/talkx/ESTADOS.md (10)
 - src/integrations/supabase/types.ts (10)
 - supabase/schema-catalog.json (10)
 - .github/workflows/db-guard.yml (9)
@@ -587,6 +587,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `04a78d2d` fix(e2e): estabiliza o teste de acessibilidade do dashboard (#4490)
 - 2026-12-25 `7aaa6e37` fix(inbox): atendente comum não conseguia salvar figurinha recebida (#4334)
 - 2026-12-25 `26584e79` chore(db): pausa rotinas de expurgo (#4576)
 - 2026-12-25 `c371e83a` fix(e2e): testes usam os textos atuais da busca global e do botão de tema (#4578)
@@ -601,7 +602,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `7e7c35f2` fix(ci): fila de merge volta a rodar (consulta leve e teto de PRs abertas maior) (#4567)
 - 2026-12-25 `d29b2994` fix(e2e): registra a revisão das duas migrations do cliente.respondeu no banco de teste (#4566)
 - 2026-12-25 `6c91bd87` docs(auditoria): separa C-MANTIDO dos orfaos com decisao registrada (#4484)
-- 2026-12-25 `d2562994` chore(canal): considera a situação do cadastro ao identificar o sistema chamador (#4565)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
