@@ -91,14 +91,24 @@ jobs:
       - name: 📥 Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2 # o escopo compara a PR com a main
           persist-credentials: false
 
+      - name: 🔎 Ver se a PR alcança src/
+        id: escopo
+        uses: ./.github/actions/escopo
+        with:
+          exige: '^supabase/functions/_shared/(ai-values|ai-vocabulary|multiplix-eligibility)|^\.github/workflows/ci\.yml$'
+          dispensa: '^(supabase|scripts|docs|e2e|tests|\.github|\.claude|\.codex|\.agents|\.impeccable)/|^[A-Za-z_]+\.md$'
+
       - name: 🧄 Setup Bun
+        if: steps.escopo.outputs.rodar == 'true' || matrix.shard == 1
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: '1.4.0'
 
       - name: 💾 Cache de dependências Bun
+        if: steps.escopo.outputs.rodar == 'true' || matrix.shard == 1
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.bun/install/cache
@@ -106,10 +116,29 @@ jobs:
           restore-keys: bun-
 
       - name: 📚 Install dependencies
+        if: steps.escopo.outputs.rodar == 'true' || matrix.shard == 1
         run: bun install --frozen-lockfile --ignore-scripts
 
       - name: 🧪 Run Vitest shard ${{ matrix.shard }}/3
+        if: steps.escopo.outputs.rodar == 'true'
         run: bun vitest run --shard=${{ matrix.shard }}/3
+        env:
+          CI: true
+
+      # Todos os testes desta suíte moram em `src/`. Se a PR não muda `src/`, só pode mudar de
+      # resultado o teste que lê arquivo do disco ou importa algo de fora dele: são esses que rodam,
+      # numa máquina só, em vez dos 2.350 em três. Na main e em qualquer dúvida roda a suíte inteira.
+      - name: 🧪 Testes que dependem de arquivos fora de src/
+        if: steps.escopo.outputs.rodar != 'true' && matrix.shard == 1
+        run: |
+          acesso='node:fs|[^a-z]fs['"'"'"]|readFileSync|readFile\(|readdirSync|import\.meta\.(glob|url|dirname)|child_process|execSync|execFileSync|\?raw|process\.cwd\(\)|fileURLToPath|__dirname|(\.\./)+(supabase|scripts|e2e|docs|public|tests|package)'
+          # Apoios de `src/` que leem o disco ou vêm de fora: vale também quem os importa.
+          apoios=$(git grep -lE -e "$acesso" -- src | grep -vE '\.(test|spec)\.tsx?$' | sed -E 's#.*/##; s#\.tsx?$##' | paste -sd'|' -)
+          mapfile -t testes < <(git grep -lE -e "$acesso${apoios:+|/($apoios)['"'"'"]}" -- src | grep -E '\.(test|spec)\.tsx?$')
+          echo "${#testes[@]} arquivos de teste dependem de algo fora de src/" | tee -a "$GITHUB_STEP_SUMMARY"
+          # Menos que isto é busca quebrada, não economia: reprova em vez de passar sem testar.
+          [ "${#testes[@]}" -ge 100 ]
+          bun vitest run "${testes[@]}"
         env:
           CI: true
 
