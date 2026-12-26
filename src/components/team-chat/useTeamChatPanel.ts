@@ -94,6 +94,9 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   const [showGroupManagement, setShowGroupManagement] = useState(false);
   const [isRecordingAudio, setIsRecordingAudio] = useState(false);
   const [showScrollDown, setShowScrollDown] = useState(false);
+  // E035: o indice so dizia "tem coisa embaixo". Agora conta quantas chegaram
+  // fora da tela e zera quando o usuario volta ao final.
+  const [unreadBelow, setUnreadBelow] = useState(0);
   const [showStats, setShowStats] = useState(false);
   // Arquivos da Equipe: painel dos anexos da conversa (useTeamFiles).
   const [showFiles, setShowFiles] = useState(false);
@@ -349,12 +352,14 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 100;
     isNearBottomRef.current = nearBottom;
     setShowScrollDown(!nearBottom);
+    if (nearBottom) setUnreadBelow(0);
   }, []);
 
   const scrollToBottom = useCallback(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
       setShowScrollDown(false);
+      setUnreadBelow(0);
     }
   }, []);
 
@@ -546,6 +551,9 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     isRecordingAudio,
     setIsRecordingAudio,
     showScrollDown,
+    unreadBelow,
+    bumpUnreadBelow,
+    resetUnreadBelow,
     scrollRef,
     searchInputRef,
     isNearBottomRef,
