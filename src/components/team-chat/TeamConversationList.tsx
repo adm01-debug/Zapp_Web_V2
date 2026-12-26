@@ -38,7 +38,8 @@ interface Props {
   onSelect: (id: string) => void;
   onNewConversation?: () => void;
   currentUserId?: string;
-  canManageDepartments?: boolean;
+  /** `true`/`false` para todos, ou funcao por departamento (admin global ou gestor do depto). */
+  canManageDepartments?: boolean | ((departmentId: string) => boolean);
   currentUserName?: string;
   loading?: boolean;
 }
@@ -59,6 +60,11 @@ export function TeamConversationList({
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
 
   const { data: departments = [] } = useActiveDepartments(activeFilter === 'department' || !!managingDept);
+  // TC-005/F47: admin global administra todos; gestor administra so o dele.
+  const podeGerenciar = (departmentId: string) =>
+    typeof canManageDepartments === 'function'
+      ? canManageDepartments(departmentId)
+      : canManageDepartments === true;
   // F73/TC66: presença real de `agent_presence` (chave = auth user id), não `is_active`.
   const presenceMap = useAgentPresenceMap();
 
@@ -255,7 +261,7 @@ export function TeamConversationList({
                     <p className="text-xs text-muted-foreground truncate">
                       {conv.last_message?.content ?? (dept ? dept.name : '')}
                     </p>
-                    {conv.department_id && canManageDepartments && dept && (
+                    {conv.department_id && podeGerenciar(conv.department_id) && dept && (
                       <Button
                         size="icon"
                         variant="ghost"
@@ -280,7 +286,7 @@ export function TeamConversationList({
           onOpenChange={open => { if (!open) setManagingDept(null); }}
           department={managingDept}
           currentUserName={currentUserName ?? ''}
-          isAdmin={!!canManageDepartments}
+          isAdmin={typeof canManageDepartments === 'function' ? canManageDepartments(managingDept.id) : !!canManageDepartments}
         />
       )}
     </div>
