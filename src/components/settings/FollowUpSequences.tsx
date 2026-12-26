@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
+import { LoadErrorNotice } from '@/components/ui/load-error-notice';
 import { toast } from '@/hooks/ui/use-toast';
 import { Plus, Trash2, Clock, ArrowRight, Zap, MessageSquare } from 'lucide-react';
 import { useAuth } from '@/hooks/auth/useAuth';
@@ -31,13 +32,14 @@ export function FollowUpSequences() {
     { step_order: 2, delay_hours: 168, message_template: 'Olá {name}! Passando para verificar se está tudo bem. Avalie nosso atendimento de 1 a 5 ⭐', is_active: true },
   ]);
 
-  const { data: sequences = [], isLoading } = useQuery({
+  const { data: sequences = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['followup-sequences'],
     queryFn: async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('followup_sequences')
         .select('*, followup_steps(*)') 
         .order('created_at', { ascending: false });
+      if (error) throw error;
       return data || [];
     },
   });
@@ -201,6 +203,8 @@ export function FollowUpSequences() {
       {/* Existing Sequences */}
       {isLoading ? (
         <div className="text-center text-muted-foreground py-8">Carregando...</div>
+      ) : isError ? (
+        <LoadErrorNotice message="Não foi possível carregar as sequências." onRetry={() => void refetch()} />
       ) : sequences.length === 0 ? (
         <Card className="p-8 text-center text-muted-foreground">
           <Zap className="w-10 h-10 mx-auto mb-2 opacity-30" />

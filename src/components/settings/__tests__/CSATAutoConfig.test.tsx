@@ -12,6 +12,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
  */
 const banco = vi.hoisted(() => ({
   config: null as Record<string, unknown> | null,
+  erroNaLeitura: null as { message: string } | null,
   updates: [] as Record<string, unknown>[],
   inserts: [] as Record<string, unknown>[],
 }));
@@ -28,7 +29,9 @@ vi.mock('@/integrations/supabase/client', () => {
     return {
       select: () => ({
         limit: () => ({
-          maybeSingle: () => Promise.resolve({ data: banco.config, error: null }),
+          maybeSingle: () => Promise.resolve(
+            banco.erroNaLeitura ? { data: null, error: banco.erroNaLeitura } : { data: banco.config, error: null },
+          ),
         }),
       }),
       update: (payload: Record<string, unknown>) => {
@@ -76,9 +79,26 @@ const renderConfig = () => {
 describe('CSATAutoConfig — sincronização do formulário com a configuração carregada', () => {
   beforeEach(() => {
     banco.config = null;
+    banco.erroNaLeitura = null;
     banco.updates = [];
     banco.inserts = [];
     vi.mocked(toast).mockClear();
+  });
+
+  it('leitura que falha avisa e bloqueia o salvar, para não criar outra configuração', async () => {
+    banco.erroNaLeitura = { message: 'permission denied' };
+    renderConfig();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível carregar a configuração salva');
+    const salvar = screen.getByRole('button', { name: 'Salvar Configuração' });
+    expect(salvar).toBeDisabled();
+
+    banco.erroNaLeitura = null;
+    banco.config = CONFIG_SALVA;
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
+    await waitFor(() => expect(salvar).toBeEnabled());
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(banco.inserts).toHaveLength(0);
   });
 
   it('mostra no formulário os valores da configuração carregada', async () => {
@@ -117,7 +137,7 @@ describe('CSATAutoConfig — sincronização do formulário com a configuração
     renderConfig();
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Salvar Configuração' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Salvar Configuração' })).toBeEnabled();
     });
     expect(screen.getByRole('switch', { name: 'Ativar CSAT Automático' })).toHaveAttribute('aria-checked', 'false');
     expect(screen.getByRole('spinbutton', { name: 'Atraso após resolução em minutos' })).toHaveValue(5);
