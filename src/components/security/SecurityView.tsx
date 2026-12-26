@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Shield, Key, Lock, Activity, Users, Bell, Smartphone, LayoutDashboard, Fingerprint, Globe, FileText, Gauge, ShieldAlert, ShieldCheck, Database } from 'lucide-react';
+import { Shield, Key, Lock, Activity, Users, Bell, Smartphone, LayoutDashboard, Fingerprint, Globe, FileText, Gauge, ShieldAlert, ShieldCheck, Database, Flag } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -22,6 +22,7 @@ import { RateLimitConfigPanel } from './RateLimitConfigPanel';
 import { SecurityCleanupPanel } from './SecurityCleanupPanel';
 import { AuditLogDashboard } from './AuditLogDashboard';
 import { QuarantinePanel } from './QuarantinePanel';
+import { MessageReportsPanel } from './MessageReportsPanel';
 import { useUserRole } from '@/hooks/system/useUserRole';
 import { useSecurityPushNotifications } from '@/hooks/system/useSecurityPushNotifications';
 
@@ -29,6 +30,8 @@ export function SecurityView() {
   const navigate = useNavigate();
   const { hasRole, isSupervisor } = useUserRole();
   const isAdmin = hasRole('admin');
+  // Mesmo portão da RLS de `message_reports` (is_admin_or_supervisor).
+  const canModerate = isAdmin || isSupervisor;
   const [activeTab, setActiveTab] = useState('overview');
   
   // Initialize security push notifications
@@ -59,7 +62,7 @@ export function SecurityView() {
 
         {/* Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5 md:grid-cols-11">
+          <TabsList className="grid h-auto w-full grid-cols-5 md:grid-cols-12">
             <TabsTrigger value="overview" className="gap-2" aria-label="Visão Geral">
               <LayoutDashboard className="w-4 h-4" />
               <span className="hidden sm:inline">Visão Geral</span>
@@ -80,6 +83,12 @@ export function SecurityView() {
               <Bell className="w-4 h-4" />
               <span className="hidden sm:inline">Alertas</span>
             </TabsTrigger>
+            {canModerate && (
+              <TabsTrigger value="reports" className="gap-2" aria-label="Denúncias">
+                <Flag className="w-4 h-4" />
+                <span className="hidden sm:inline">Denúncias</span>
+              </TabsTrigger>
+            )}
             {isAdmin && (
               <>
                 <TabsTrigger value="blocked" className="gap-2" aria-label="IPs">
@@ -129,6 +138,12 @@ export function SecurityView() {
           <TabsContent value="notifications">
             <SecurityNotificationsPanel />
           </TabsContent>
+
+          {canModerate && (
+            <TabsContent value="reports">
+              <MessageReportsPanel />
+            </TabsContent>
+          )}
 
           {isAdmin && (
             <>
