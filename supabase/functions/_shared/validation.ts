@@ -294,6 +294,11 @@ let serviceClientPromise: Promise<RateLimitRpcClient> | null = null;
 export function resetRateLimitServiceClient(): void {
   serviceClientPromise = null;
 }
+/** Zera o contador local em memoria do limiter (so para teste: cenario novo nao
+ *  herda a cota consumida pelo anterior no mesmo processo `deno test`). */
+export function resetRateLimitStore(): void {
+  rateLimitMap.clear();
+}
 function getServiceClient(): Promise<RateLimitRpcClient> {
   if (!serviceClientPromise) {
     serviceClientPromise = import("npm:@supabase/supabase-js@2.87.1").then(({ createClient }) =>

@@ -1,0 +1,39 @@
+# Antivírus próprio dos anexos (E019). Stack Swarm atrás do Traefik.
+# Variáveis da stack (definir no painel, nunca no repositório):
+#   CLAMAV_HOST        domínio do serviço, ex.: antivirus.exemplo.com.br
+#   CLAMAV_BASIC_AUTH  saída de `htpasswd -nbB <usuario> <senha>`
+#   TRAEFIK_NETWORK    rede externa do Traefik no servidor
+# Requisito: 4 GB de RAM livres para este serviço (assinaturas do ClamAV).
+version: "3.8"
+services:
+  clamav-rest:
+    image: ajilaag/clamav-rest:${CLAMAV_REST_TAG:-0.7.1}
+    environment:
+      MAX_FILE_SIZE: 105M
+      MAX_SCAN_SIZE: 400M
+      # Fecha parte dos desvios por zip dentro de zip e zip com milhares de arquivos.
+      MAX_RECURSION: "30"
+      MAX_FILES: "50000"
+      SCAN_URL_ALLOW: "false"
+      SIGNATURE_CHECKS: "2"
+    networks:
+      - traefik
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 4G
+      labels:
+        - traefik.enable=true
+        - traefik.docker.network=${TRAEFIK_NETWORK}
+        # Só a rota de varredura é exposta; o resto da API não sai do servidor.
+        - traefik.http.routers.clamav.rule=Host(`${CLAMAV_HOST}`) && Path(`/v2/scan`)
+        - traefik.http.routers.clamav.entrypoints=websecure
+        - traefik.http.routers.clamav.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencryptresolver}
+        - traefik.http.routers.clamav.middlewares=clamav-auth
+        - traefik.http.middlewares.clamav-auth.basicauth.users=${CLAMAV_BASIC_AUTH}
+        - traefik.http.services.clamav.loadbalancer.server.port=9000
+networks:
+  traefik:
+    external: true
+    name: ${TRAEFIK_NETWORK}

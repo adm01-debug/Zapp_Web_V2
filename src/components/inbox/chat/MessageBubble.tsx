@@ -362,7 +362,11 @@ export const MessageBubble = memo(function MessageBubble({
                             // cópia publicada logo acima fica órfã no bucket.
                             let insertError: Error | null = null;
                             try {
-                              const { error } = await supabase.from('stickers').insert({ name: `Recebida ${new Date().toLocaleDateString('pt-BR')}`, image_url: copy.url, category, is_favorite: false, use_count: 0 });
+                              // `uploaded_by` nao e enfeite: a policy de INSERT exige
+                              // `uploaded_by = auth.uid()::text OR is_admin_or_supervisor(...)`.
+                              // Sem o campo, so admin/supervisor salvava figurinha recebida; o
+                              // atendente comum via "Erro ao salvar figurinha" sempre.
+                              const { error } = await supabase.from('stickers').insert({ name: `Recebida ${new Date().toLocaleDateString('pt-BR')}`, image_url: copy.url, category, is_favorite: false, use_count: 0, uploaded_by: user.id });
                               if (error) insertError = new Error(error.message);
                             } catch (thrown) {
                               insertError = thrown instanceof Error ? thrown : new Error(String(thrown));

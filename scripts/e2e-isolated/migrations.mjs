@@ -39,6 +39,12 @@ const REVIEWED_VAULT = {
   // so a ausencia do schema vault vira NOTICE (falha de criacao aborta); RPC de
   // leitura restrita a service_role.
   '20261209031000_csat_enfileirar_e_despachar.sql': 'd85791f90674d07a42a0413f4d83e39f6f8c0d88',
+  // cliente.respondeu v1: segredo dedicado do cron do despachante, gerado in-db
+  // (gen_random_bytes), criado so se ausente; leitura restrita a service_role.
+  '20261219130000_cliente_respondeu_outbox_v1.sql': 'ced28411a3011aecfb0d14d2e38b2c7f5383f51b',
+  // cliente.respondeu v1: o segredo do consumidor entra como parametro da RPC
+  // (nunca hardcoded) e a RPC so tem EXECUTE para service_role; nao le de volta.
+  '20261219140000_cliente_respondeu_cadastra_destino.sql': '77ae3d99bb5b8034ebac92f2561f56ef8b9b846d',
 };
 const LOCAL_URL_CONFIGURATION = new Set([
   '20261001391230_talkx_engine_tick.sql',
