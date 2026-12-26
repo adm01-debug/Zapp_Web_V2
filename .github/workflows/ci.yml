@@ -225,6 +225,14 @@ jobs:
   # lint sem ninguem ver; aqui a divida nova reprova o PR.
   # `--base` recorta o ESLint para os arquivos do range (repo inteiro custa ~1m40s
   # local, por isso o passo nao cabe no SLO de 90s do node-scripts).
+
+      # Moravam só no `Contrato DB offline`, que agora roda apenas quando o banco muda.
+      # Olham o código de `src/`, então valem para toda PR, e aqui entram no CI Gate.
+      - name: 🗄️ .from() e .rpc() contra o catálogo do banco
+        run: node scripts/db-audit/supabase-usage-guard.mjs
+
+      - name: 📡 Assinaturas contra a publicação Realtime
+        run: node scripts/db-audit/check-realtime-subscriptions.mjs
   lint-ratchet:
     name: 🧵 Lint ratchet
     runs-on: ubuntu-24.04
@@ -518,14 +526,26 @@ jobs:
       - name: 📥 Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2 # o escopo compara a PR com a main
           persist-credentials: false
 
+      # Banco, scripts e documentação não mudam a interface: o job responde verde sem
+      # instalar nada. Na main e em qualquer dúvida roda tudo.
+      - name: 🔎 Ver se a PR muda a interface
+        id: escopo
+        uses: ./.github/actions/escopo
+        with:
+          dispensa: '^docs/|^supabase/|^scripts/(db-audit|db-tests|ci|maintenance|inventario|catalog|talkx|reconciliation)/|\.md$'
+          prova: e2e
+
       - name: 🧄 Setup Bun
+        if: steps.escopo.outputs.rodar == 'true'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: '1.4.0'
 
       - name: 💾 Cache de dependências Bun
+        if: steps.escopo.outputs.rodar == 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.bun/install/cache
@@ -533,6 +553,7 @@ jobs:
           restore-keys: bun-
 
       - name: 📚 Install dependencies
+        if: steps.escopo.outputs.rodar == 'true'
         run: bun install --frozen-lockfile --ignore-scripts
 
       # E68 (auditoria de GitHub Actions, 2026-10-01): o download dos browsers
@@ -543,6 +564,7 @@ jobs:
       # salvo por job que instala só Chromium não pode satisfazer este, que
       # precisa dos três.
       - name: 💾 Cache dos browsers Playwright
+        if: steps.escopo.outputs.rodar == 'true'
         id: pw-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -553,13 +575,13 @@ jobs:
         # Só em cache miss. Versao exata resolvida no bun.lock (SonarCloud
         # githubactions:S8543: `bunx playwright` sem versao puxaria um release
         # nao verificado).
-        if: steps.pw-cache.outputs.cache-hit != 'true'
+        if: steps.pw-cache.outputs.cache-hit != 'true' && steps.escopo.outputs.rodar == 'true'
         run: bunx playwright@1.65.1 install --with-deps chromium firefox webkit
 
       - name: 🔧 Dependências de sistema do Playwright (cache quente)
         # O cache guarda os browsers, não os pacotes do apt: com o cache quente
         # as bibliotecas do sistema ainda precisam ser instaladas.
-        if: steps.pw-cache.outputs.cache-hit == 'true'
+        if: steps.pw-cache.outputs.cache-hit == 'true' && steps.escopo.outputs.rodar == 'true'
         run: bunx playwright install-deps chromium firefox webkit
 
       # O projeto "chromium" exercita auth.spec.ts deslogado. Workflows de PR não
@@ -572,6 +594,7 @@ jobs:
       # algum. Sem esta linha os PRs passavam com E2E VERDE sem rodar spec alguma do
       # mapa (#463 / E75).
       - name: 🧪 Run Playwright E2E (PR sem autenticação)
+        if: steps.escopo.outputs.rodar == 'true'
         run: bun run test:e2e -- --project=chromium --project=chromium-theme --project=chromium-mapa --project=chromium-contacts-visual --project=chromium-a11y --project=chromium-email-navy --project=webkit-email-navy
         env:
           CI: true
@@ -604,6 +627,7 @@ jobs:
       # cache de browser e upload proprios. No mesmo job, o report de falha ja
       # cobre os dois passos.
       - name: 🧪 Run Playwright E2E (visual do Firefox, 1 worker)
+        if: steps.escopo.outputs.rodar == 'true'
         run: bun run test:e2e -- --project=firefox-email-navy --workers=1
         env:
           CI: true
@@ -639,6 +663,17 @@ jobs:
   # não alterar os jobs existentes, o filtro de caminhos roda em STEP
   # (diff entre o SHA base do evento e o merge sintético do PR), alternativa
   # prevista na auditoria de GitHub Actions (E64).
+
+      - name: Registrar que passou com esta mudança
+        if: success() && steps.escopo.outputs.rodar == 'true' && steps.escopo.outputs.chave != ''
+        run: date -u > .escopo-prova
+
+      - name: Guardar o registro
+        if: success() && steps.escopo.outputs.rodar == 'true' && steps.escopo.outputs.chave != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .escopo-prova
+          key: ${{ steps.escopo.outputs.chave }}
   mutation-mapa:
     name: 🧬 Mutação do mapa (não bloqueante)
     if: github.event_name == 'pull_request'

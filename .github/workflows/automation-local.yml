@@ -8,8 +8,34 @@ name: Automação local
 on:
   pull_request:
     branches: [main]
+    # Só o que os contratos leem (toolingPatterns do automation.config.json e a cópia do kit).
+    # Não é check obrigatório: fora daqui a execução nem nasce.
+    paths:
+      - 'scripts/**'
+      - '.github/**'
+      - '.husky/**'
+      - 'package.json'
+      - '*lock*'
+      - 'graphify.local.json'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'src/pages/lazyViews.ts'
+      - '**/promo-tarefas/**'
+      - 'supabase/functions/_shared/**'
   push:
     branches: [main]
+    paths:
+      - 'scripts/**'
+      - '.github/**'
+      - '.husky/**'
+      - 'package.json'
+      - '*lock*'
+      - 'graphify.local.json'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'src/pages/lazyViews.ts'
+      - '**/promo-tarefas/**'
+      - 'supabase/functions/_shared/**'
   workflow_dispatch:
 
 permissions:
