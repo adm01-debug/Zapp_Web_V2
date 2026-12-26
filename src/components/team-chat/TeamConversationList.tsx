@@ -38,7 +38,7 @@ interface Props {
   onSelect: (id: string) => void;
   onNewConversation?: () => void;
   currentUserId?: string;
-  canManageDepartments?: boolean;
+  canManageDepartments?: boolean | ((departmentId: string) => boolean);
   currentUserName?: string;
   loading?: boolean;
 }
@@ -255,7 +255,9 @@ export function TeamConversationList({
                     <p className="text-xs text-muted-foreground truncate">
                       {conv.last_message?.content ?? (dept ? dept.name : '')}
                     </p>
-                    {conv.department_id && canManageDepartments && dept && (
+                    {conv.department_id && dept && (typeof canManageDepartments === 'function'
+                      ? canManageDepartments(conv.department_id)
+                      : canManageDepartments) && (
                       <Button
                         size="icon"
                         variant="ghost"
@@ -280,7 +282,7 @@ export function TeamConversationList({
           onOpenChange={open => { if (!open) setManagingDept(null); }}
           department={managingDept}
           currentUserName={currentUserName ?? ''}
-          isAdmin={!!canManageDepartments}
+          isAdmin={typeof canManageDepartments === 'function' ? canManageDepartments(managingDept.id) : !!canManageDepartments}
         />
       )}
     </div>
