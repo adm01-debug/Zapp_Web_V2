@@ -150,7 +150,7 @@ describe('AppErrorBoundary — boundary externo acima do AppProviders', () => {
     );
 
     expect(container).not.toBeEmptyDOMElement();
-    expect(screen.getByRole('alert')).toHaveTextContent(/Nao foi possivel carregar o Zapp/i);
+    expect(screen.getByRole('alert')).toHaveTextContent(/Não foi possível carregar o Zapp/i);
     expect(screen.getByRole('button', { name: 'Recarregar' })).toBeInTheDocument();
     // Nao deixa passar como se fosse a tela global interna ("Ops!").
     expect(screen.queryByText(/Ops! Algo deu errado/i)).toBeNull();

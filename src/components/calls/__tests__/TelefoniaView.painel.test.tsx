@@ -139,7 +139,7 @@ describe('TelefoniaView — painel', () => {
     expect(screen.getByText('Atendidas')).toBeInTheDocument();
     expect(screen.getByText('Perdidas')).toBeInTheDocument();
     expect(screen.getByText('Realizadas')).toBeInTheDocument();
-    expect(screen.getByText('Tempo medio')).toBeInTheDocument();
+    expect(screen.getByText('Tempo médio')).toBeInTheDocument();
     // Pelos testid e na ORDEM dos tiles: getByText colide com numero do historico
     // (um '8' de duracao, por exemplo). Aqui os 5 valores do servidor sao exatos.
     expect(screen.getAllByTestId('tel-kpi-value').map((e) => e.textContent)).toEqual([
