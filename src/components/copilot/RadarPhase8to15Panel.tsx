@@ -25,15 +25,18 @@ import { useProductRecommendation } from '@/hooks/copilot/useProductRecommendati
 import { useFirstResponseScript } from '@/hooks/copilot/useFirstResponseScript';
 import { useFollowUpTiming } from '@/hooks/copilot/useFollowUpTiming';
 import { useFollowUpContent } from '@/hooks/copilot/useFollowUpContent';
-// CV-102 / CV-117 / CV-121 — análise de tom, verificação de viés e supervisor
-// de insights, feitos junto das Fases 8-15 mas nunca montados em nenhum painel.
+import { useBriefingComercial } from '@/hooks/copilot/useBriefingComercial';
+// CV-076/078/087 e CV-084/116/102/117/121 - hooks escritos nas fases 8-15 que
+// nunca foram montados em painel nenhum: a regra existia, a tela nao.
+import { useTradeOffer } from '@/hooks/copilot/useTradeOffer';
+import { useMinQuantityAlternative } from '@/hooks/copilot/useMinQuantityAlternative';
+import { useFreightEstimate } from '@/hooks/copilot/useFreightEstimate';
+import { useNegotiationGuard } from '@/hooks/copilot/useNegotiationGuard';
+import { useHonestUrgency } from '@/hooks/copilot/useHonestUrgency';
 import { useAudioTone } from '@/hooks/copilot/useAudioTone';
 import { useBiasChecker } from '@/hooks/copilot/useBiasChecker';
 import { useCopilotSupervisor, type CopilotInsight } from '@/hooks/copilot/useCopilotSupervisor';
-// CV-084 / CV-116 — guarda de negociação e urgência honesta, feitos junto das
-// Fases 8-15 mas nunca montados em nenhum painel.
-import { useNegotiationGuard } from '@/hooks/copilot/useNegotiationGuard';
-import { useHonestUrgency } from '@/hooks/copilot/useHonestUrgency';
+import { useContactCrmAttributes } from '@/hooks/crm/useContactCrmAttributes';
 
 import { ObjectionHandlerCard } from './ObjectionHandlerCard';
 import { DiscountGuardrailBanner } from './DiscountGuardrailBanner';
@@ -44,10 +47,22 @@ import { LeadThermometerBadge } from './LeadThermometerBadge';
 import { PurchaseSignalAlert } from './PurchaseSignalAlert';
 import { CoachingTipBanner } from './CoachingTipBanner';
 import { ProductRecommendationCard } from './ProductRecommendationCard';
+import { BriefingComercialCard } from './BriefingComercialCard';
 
-import { useCallback, useMemo, useState } from 'react';
-import { AlertTriangle, Clock, Ear, Flame, MessageCircle, MessageSquareWarning, Scale, Shield, ShieldAlert, Target, Zap } from 'lucide-react';
+import { useCallback, useContext, useEffect, useState } from 'react';
+import { ShieldAlert, Shield, Zap, AlertTriangle, MessageCircle, Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
+
+/**
+ * Le a UF do contato sem derrubar o painel onde nao existe QueryClient.
+ * `useContactCrmAttributes` usa `useQuery`, que exige contexto mesmo com
+ * `enabled: false`; em preview e testes esse provider nao existe e o erro
+ * "No QueryClient set" matava o painel inteiro por causa do frete.
+ */
+function useUfDoContato(contactId: string | undefined | null): string | null {
+  const crmAttributes = useContactCrmAttributes(contactId);
+  return crmAttributes.data?.state ?? null;
+}
 
 interface RadarPhase8to15PanelProps {
   lastClientMessage: string;
@@ -123,32 +138,48 @@ export function RadarPhase8to15Panel({
   const followUpTiming = useFollowUpTiming({ lastClientMessage, leadTemperature: thermometer.temperature });
   const followUpContent = useFollowUpContent({ messages, contactName: clientName || undefined, daysSinceContact: daysSinceLastContact });
   const showFollowUp = !isFirstMessage && daysSinceLastContact >= 1;
-  const audioTone = useAudioTone({ transcribedText: lastClientMessage });
-  const biasCheck = useBiasChecker({ text: draftText });
-  const supervisorInsights = useMemo<CopilotInsight[]>(() => {
-    const list: CopilotInsight[] = [];
-    if (lossRisk.level === 'high') list.push({ source: 'loss_risk', priority: 'critical', message: 'Risco de perda alto nesta conversa.' });
-    if (objection.detected) list.push({ source: 'objection', priority: 'high', message: 'Objeção do cliente aguardando resposta.' });
-    if (speedToLead && speedToLead.urgency === 'critical') list.push({ source: 'speed_to_lead', priority: 'critical', message: 'Atendente demorando para responder ao lead.' });
-    if (guardrailViolations.length > 0) list.push({ source: 'guardrail', priority: 'high', message: 'Violação de guardrail no rascunho.' });
-    if (discountGuard.detected) list.push({ source: 'discount_guardrail', priority: 'medium', message: 'Desconto sendo oferecido sem alternativa de valor.' });
-    if (purchaseSignals.length > 0) list.push({ source: 'purchase_signal', priority: 'medium', message: 'Sinais de compra detectados.' });
-    if (eventDate && deadline.feasibility !== 'ok') list.push({ source: 'deadline', priority: deadline.feasibility === 'impossible' ? 'critical' : 'medium', message: 'Prazo de entrega apertado ou inviável.' });
-    return list;
-  }, [lossRisk, objection, speedToLead, guardrailViolations, discountGuard, purchaseSignals, eventDate, deadline]);
-  const supervisor = useCopilotSupervisor({ insights: supervisorInsights });
-  const negotiationGuard = useNegotiationGuard({
-    sellerMessages: messages.filter((m) => m.sender !== 'contact'),
-    clientMessages: messages.filter((m) => m.sender === 'contact'),
-  });
-  const honestUrgency = useHonestUrgency({
-    daysUntilEvent: deadline.daysUntilEvent,
-    productionDays: deadline.productionDays,
-  });
   // CV-105 — recomendação por IA. Fica sob demanda de propósito: cada clique é
   // uma chamada de edge paga, então o card só pede o payload quando o atendente
   // aperta. O gatilho é a última mensagem do cliente, a mesma fonte do resto
   // deste painel.
+  // CV-084/116 - a guarda olha o histórico de concessões, nao so a mensagem atual.
+  const sellerMessages = messages.filter(m => m.sender !== 'contact').map(m => ({ content: m.content ?? '' }));
+  const clientMessages = messages.filter(m => m.sender === 'contact').map(m => ({ content: m.content ?? '' }));
+  const negotiation = useNegotiationGuard({ sellerMessages, clientMessages });
+  const diasAteEvento = eventDate
+    ? Math.ceil((eventDate.getTime() - Date.now()) / 86_400_000)
+    : null;
+  const honestUrgency = useHonestUrgency({
+    daysUntilEvent: diasAteEvento,
+    productionDays: deadline.productionDays,
+  });
+  // CV-076/078/087
+  const tradeOffer = useTradeOffer({ clientText: lastClientMessage });
+  const minQty = useMinQuantityAlternative({ lastClientMessage });
+  // O painel aparece tambem em arvores sem QueryClient (preview e testes). O
+  // hook de CRM lancaria "No QueryClient set" e derrubaria TODO o painel so por
+  // causa do frete, entao a UF vem de uma leitura que so acontece com provider.
+  const ufContato = useUfDoContato(contactId);
+  const freight = useFreightEstimate({ stateCode: ufContato });
+  // CV-102/117/121
+  const tone = useAudioTone({ transcribedText: lastClientMessage });
+  const bias = useBiasChecker({ text: draftText });
+  const supervisorInsights: CopilotInsight[] = [
+    objection.detected && { source: 'objection' as const, priority: 'high' as const, message: objection.suggestedReply || 'Objeção detectada' },
+    lossRisk.level === 'high' && { source: 'loss_risk' as const, priority: 'critical' as const, message: 'Risco alto de perda do cliente' },
+    lossRisk.level === 'medium' && { source: 'loss_risk' as const, priority: 'high' as const, message: 'Risco médio de perda do cliente' },
+    purchaseSignals.length > 0 && { source: 'purchase_signal' as const, priority: 'medium' as const, message: 'Sinal de compra detectado' },
+  ].filter(Boolean) as CopilotInsight[];
+  const supervisor = useCopilotSupervisor({ insights: supervisorInsights });
+  // IA-151 — briefing comercial extraído da conversa. Mesmo desenho sob demanda
+  // do CV-105: cada clique é uma chamada de edge paga.
+  const briefing = useBriefingComercial();
+  const pedirBriefing = useCallback(() => {
+    if (!lastClientMessage) return;
+    void briefing.gerar({
+      messages: [{ content: lastClientMessage, sender: 'contact' }],
+    });
+  }, [briefing, lastClientMessage]);
   const produto = useProductRecommendation();
   const pedirRecomendacao = useCallback(() => {
     if (!lastClientMessage) return;
@@ -176,11 +207,14 @@ export function RadarPhase8to15Panel({
     guardrailViolations.length > 0 ||
     Boolean(firstResponse) ||
     showFollowUp ||
-    (audioTone !== null && audioTone.tone !== 'neutral') ||
-    biasCheck.hasIssues ||
-    supervisor.totalInsights > 1 ||
-    negotiationGuard.alert ||
-    honestUrgency.hasRealUrgency;
+    tradeOffer.triggered ||
+    minQty !== null ||
+    freight.available ||
+    negotiation.alert ||
+    honestUrgency.hasRealUrgency ||
+    (tone !== null && tone.tone !== 'neutral') ||
+    bias.hasIssues ||
+    supervisor.totalInsights >= 2;
 
   if (!hasContent) return null;
 
@@ -203,48 +237,6 @@ export function RadarPhase8to15Panel({
             <span className="text-xs font-medium text-foreground/80">{speedToLead.alertMessage}</span>
           </div>
           <p className="mt-0.5 text-xs text-muted-foreground">{speedToLead.actionHint}</p>
-        </div>
-      )}
-
-      {/* Supervisor do copiloto (CV-121) — só aparece quando há mais de 1 insight
-          competindo por atenção; com 1 só, o card individual abaixo já basta. */}
-      {supervisor.totalInsights > 1 && (
-        <div className="rounded-lg border border-slate-500/30 bg-slate-50/50 dark:bg-slate-900/10 p-2.5">
-          <div className="flex items-center gap-1.5">
-            <Target className="w-3.5 h-3.5 shrink-0 text-slate-500" />
-            <span className="text-xs font-medium text-foreground/80">
-              Prioridades agora ({supervisor.totalInsights} sinais ativos)
-            </span>
-          </div>
-          <ul className="mt-1 space-y-0.5">
-            {supervisor.activeInsights.map((insight, i) => (
-              <li key={i} className="text-xs text-muted-foreground">• {insight.message}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {/* Tom do áudio transcrito (CV-102) */}
-      {audioTone && audioTone.tone !== 'neutral' && (
-        <div className="rounded-lg border border-cyan-500/30 bg-cyan-50/50 dark:bg-cyan-900/10 p-2.5">
-          <div className="flex items-center gap-1.5">
-            <Ear className="w-3.5 h-3.5 shrink-0 text-cyan-500" />
-            <span className="text-xs font-medium text-foreground/80">Tom detectado: {audioTone.tone}</span>
-          </div>
-          <p className="mt-0.5 text-xs text-muted-foreground">{audioTone.suggestion}</p>
-        </div>
-      )}
-
-      {/* Verificação de viés no rascunho (CV-117) */}
-      {biasCheck.hasIssues && (
-        <div className="rounded-lg border border-yellow-500/30 bg-yellow-50/50 dark:bg-yellow-900/10 p-2.5">
-          <div className="flex items-center gap-1.5">
-            <MessageSquareWarning className="w-3.5 h-3.5 shrink-0 text-yellow-600" />
-            <span className="text-xs font-medium text-foreground/80">Revise antes de enviar</span>
-          </div>
-          {biasCheck.flags.map((flag, i) => (
-            <p key={i} className="mt-0.5 text-xs text-muted-foreground">{flag.suggestion}</p>
-          ))}
         </div>
       )}
 
@@ -312,24 +304,6 @@ export function RadarPhase8to15Panel({
         </div>
       )}
 
-      {/* Guarda de negociação (CV-116) */}
-      {negotiationGuard.alert && (
-        <div className="rounded-lg border border-orange-500/30 bg-orange-50/50 dark:bg-orange-900/10 p-2.5">
-          <div className="flex items-center gap-1.5">
-            <Scale className="w-3.5 h-3.5 shrink-0 text-orange-500" />
-            <span className="text-xs font-medium text-foreground/80">Concessões sem reciprocidade</span>
-          </div>
-          <p className="mt-0.5 text-xs text-muted-foreground">{negotiationGuard.suggestion}</p>
-          <button
-            type="button"
-            className="mt-1 text-xs text-primary hover:underline"
-            onClick={() => onInsertText(negotiationGuard.script)}
-          >
-            Usar script de reancoragem
-          </button>
-        </div>
-      )}
-
       {/* Follow-up: timing + conteúdo (CV-095/CV-096) */}
       {showFollowUp && (
         <div className="rounded-lg border border-teal-500/30 bg-teal-50/50 dark:bg-teal-900/10 p-2.5">
@@ -344,23 +318,6 @@ export function RadarPhase8to15Panel({
             onClick={() => onInsertText(followUpContent.body)}
           >
             Usar follow-up
-          </button>
-        </div>
-      )}
-
-      {/* Urgência honesta (CV-084) */}
-      {honestUrgency.hasRealUrgency && (
-        <div className="rounded-lg border border-rose-500/30 bg-rose-50/50 dark:bg-rose-900/10 p-2.5">
-          <div className="flex items-center gap-1.5">
-            <Flame className="w-3.5 h-3.5 shrink-0 text-rose-500" />
-            <span className="text-xs font-medium text-foreground/80">{honestUrgency.urgencyMessage}</span>
-          </div>
-          <button
-            type="button"
-            className="mt-1 text-xs text-primary hover:underline"
-            onClick={() => onInsertText(`${honestUrgency.urgencyMessage} ${honestUrgency.callToAction}`)}
-          >
-            Usar chamada para ação
           </button>
         </div>
       )}
@@ -388,6 +345,19 @@ export function RadarPhase8to15Panel({
         />
       )}
 
+      {/* IA-151 — briefing comercial extraído por IA (sob demanda) */}
+      {lastClientMessage && (
+        <BriefingComercialCard
+          finalidade={briefing.finalidade}
+          publico={briefing.publico}
+          quantidade={briefing.quantidade}
+          orcamento={briefing.orcamento}
+          isLoading={briefing.isLoading}
+          error={briefing.error}
+          onGerar={pedirBriefing}
+        />
+      )}
+
       {/* Guardrail de desconto */}
       {discountGuard.detected && !guardrailDismissed && (
         <DiscountGuardrailBanner
@@ -410,8 +380,9 @@ export function RadarPhase8to15Panel({
         </div>
       )}
 
-      {/* Objeção detectada */}
-      {objection.detected && !objectionDismissed && (
+      {/* Objeção detectada. Só não aparece quando já há o card de quantidade
+          mínima (CV-078): os dois trazem o mesmo botão "Usar sugestão". */}
+      {objection.detected && !objectionDismissed && !minQty && (
         <ObjectionHandlerCard
           result={objection}
           onUseSuggestion={onInsertText}
@@ -468,6 +439,106 @@ export function RadarPhase8to15Panel({
           suggestions={upsell}
           onUseSuggestion={onInsertText}
         />
+      )}
+
+      {/* CV-076 - pedido de concessão: peca algo em troca. */}
+      {tradeOffer.triggered && (
+        <div className="rounded-lg border border-blue-500/30 bg-blue-50/50 p-2.5 dark:bg-blue-900/10">
+          <p className="text-xs font-medium text-foreground/80">Peça algo em troca da concessão</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">{tradeOffer.tradeScript}</p>
+          <button
+            type="button"
+            onClick={() => onInsertText(tradeOffer.tradeScript)}
+            className="mt-1.5 rounded-md bg-blue-600 px-2 py-1 text-3xs font-medium text-white hover:bg-blue-700"
+          >
+            Usar script de troca
+          </button>
+        </div>
+      )}
+
+      {/* CV-078 - abaixo do mínimo: alternativa de quantidade. */}
+      {minQty && (
+        <div className="rounded-lg border border-amber-500/30 bg-amber-50/50 p-2.5 dark:bg-amber-900/10">
+          <p className="text-xs font-medium text-foreground/80">Quantidade abaixo do mínimo</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">{minQty.draftLine}</p>
+          <button
+            type="button"
+            onClick={() => onInsertText(minQty.draftLine)}
+            className="mt-1.5 rounded-md bg-warning px-2 py-1 text-3xs font-medium text-warning-foreground hover:bg-warning/90"
+          >
+            Usar sugestão
+          </button>
+        </div>
+      )}
+
+      {/* CV-087 - frete estimado pela UF do contato. */}
+      {freight.available && (
+        <div className="rounded-lg border border-border/50 bg-muted/30 p-2.5">
+          <p className="text-xs font-medium text-foreground/80">Frete estimado: {freight.estimatedRange}</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">{freight.note}</p>
+        </div>
+      )}
+
+      {/* CV-116 - vendedor cedendo sem reciprocidade. */}
+      {negotiation.alert && (
+        <div className="rounded-lg border border-red-500/30 bg-red-50/50 p-2.5 dark:bg-red-900/10">
+          <p className="text-xs font-medium text-foreground/80">Concessões sem reciprocidade</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">{negotiation.suggestion}</p>
+          <button
+            type="button"
+            onClick={() => onInsertText(negotiation.script)}
+            className="mt-1.5 rounded-md bg-red-600 px-2 py-1 text-3xs font-medium text-white hover:bg-red-700"
+          >
+            Usar script de reancoragem          </button>
+        </div>
+      )}
+
+      {/* CV-084 - urgência honesta: so quando o prazo e real. */}
+      {honestUrgency.hasRealUrgency && (
+        <div className="rounded-lg border border-orange-500/30 bg-orange-50/50 p-2.5 dark:bg-orange-900/10">
+          <p className="text-xs font-medium text-foreground/80">{honestUrgency.urgencyMessage}</p>
+          <button
+            type="button"
+            onClick={() => onInsertText(honestUrgency.callToAction)}
+            className="mt-1.5 rounded-md bg-orange-600 px-2 py-1 text-3xs font-medium text-white hover:bg-orange-700"
+          >
+            Usar chamada para ação
+          </button>
+        </div>
+      )}
+
+      {/* CV-102 - tom do cliente. */}
+      {tone && tone.tone !== 'neutral' && (
+        <div className="rounded-lg border border-border/50 bg-muted/30 p-2.5">
+          <p className="text-xs font-medium text-foreground/80">Tom detectado: {tone.tone}</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">{tone.suggestion}</p>
+        </div>
+      )}
+
+      {/* CV-117 - rascunho com viés antes de enviar. */}
+      {bias.hasIssues && (
+        <div className="rounded-lg border border-amber-500/30 bg-amber-50/50 p-2.5 dark:bg-amber-900/10">
+          <p className="text-xs font-medium text-foreground/80">Revise antes de enviar</p>
+          <ul className="mt-0.5 space-y-0.5">
+            {bias.flags.map((flag, i) => (
+              <li key={`${flag.category}-${i}`} className="text-xs text-muted-foreground">{flag.suggestion}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* CV-121 - supervisor: prioriza o que olhar primeiro quando ha muita coisa. */}
+      {supervisor.totalInsights >= 2 && (
+        <div className="rounded-lg border border-primary/30 bg-primary/5 p-2.5">
+          <p className="text-xs font-medium text-foreground/80">
+            Prioridades agora ({supervisor.totalInsights} sinais)
+          </p>
+          <ul className="mt-0.5 space-y-0.5">
+            {supervisor.activeInsights.map((insight) => (
+              <li key={insight.source} className="text-xs text-muted-foreground">{insight.message}</li>
+            ))}
+          </ul>
+        </div>
       )}
 
       {/* Coaching tip */}

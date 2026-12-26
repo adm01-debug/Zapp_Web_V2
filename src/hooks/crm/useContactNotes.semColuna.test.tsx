@@ -19,7 +19,8 @@ const h = vi.hoisted(() => {
     let op: 'select' | 'insert' | 'update' = 'select';
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const q: any = {
-      select: () => q, eq: () => q, in: () => q, order: () => q, single: () => q, range: () => q,
+      // Audit ZAPP-18: as leituras filtram `deleted_at` com `.is()`.
+      select: () => q, eq: () => q, is: () => q, in: () => q, order: () => q, single: () => q, range: () => q,
       insert: (p: Record<string, unknown>) => { op = 'insert'; state.insertPayload = p; return q; },
       update: (p: Record<string, unknown>) => { op = 'update'; state.updatePayload = p; return q; },
       then: (resolve: (v: unknown) => unknown) => {

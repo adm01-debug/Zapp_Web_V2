@@ -124,7 +124,7 @@ describe('useResolvedStorageUrl — mídia privada por URL assinada (whatsapp-me
     // URL externa (CDN/legado) e bucket público da mesma origem: não são objeto dos buckets
     // privados, então o hook não inventa assinatura nem bloqueia a leitura.
     const externa = 'https://cdn.exemplo.com/foto.jpg';
-    const bucketPublico = locator('stickers', 's1.png');
+    const bucketPublico = locator('avatars', 's1.png');
 
     const a = renderHook(() => useResolvedStorageUrl(externa));
     const b = renderHook(() => useResolvedStorageUrl(bucketPublico));

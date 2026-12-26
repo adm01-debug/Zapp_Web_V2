@@ -1,21 +1,20 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { AutomationCard } from '../AutomationCard';
 import type { AutomationRow } from '../useAutomations';
 
 /**
- * O motor de execução de automações existe desde a migration L-05
- * (`supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql`):
- * `run_automations` aplica as `actions` e é disparada pelos triggers
- * `trg_run_automations_on_inbound` (new_message/keyword/business_hours),
- * `trg_run_automations_on_tag_added` (tag_added) e pelo cron
- * `automations-time-inactive-15min` (time_inactive).
+ * O motor de execução EXISTE e está ligado em produção desde a migration
+ * `20261205170000_l05_l06_executores_automacao_followup.sql`:
+ *   - `trg_run_automations_on_inbound` em `messages` dispara `new_message`,
+ *     `keyword` e `business_hours`;
+ *   - `trg_run_automations_on_tag_added` em `contacts` dispara `tag_added`;
+ *   - o cron `automations-time-inactive-15min` cobre `time_inactive`.
  *
- * Enquanto o motor não existia, o card dizia "Configurada / execução automática
- * ainda não está disponível" para não prometer o que não acontecia. Depois do L-05
- * essa frase virou o erro oposto, e mais caro: o usuário lê "ainda não disponível",
- * acha que está mexendo num rascunho inofensivo e a automação dispara mensagem para
- * o cliente. Estes testes travam a afirmação no estado REAL.
+ * Até esta mudança o card dizia "Configurada" com o title "execução automática
+ * ainda não está disponível" — texto escrito antes do motor e que passou a
+ * mentir: o operador lia que nada rodava enquanto os gatilhos rodavam. O status
+ * agora diz Ativa/Pausada, que é o que o banco faz com `is_active`.
  */
 
 function buildAutomation(overrides: Partial<AutomationRow> = {}): AutomationRow {
@@ -38,66 +37,65 @@ function buildAutomation(overrides: Partial<AutomationRow> = {}): AutomationRow 
 
 const noop = () => {};
 
-describe('AutomationCard — status reflete o motor real (L-05)', () => {
-  it('automação com is_active=true é "Ativa" (o motor dispara de verdade)', () => {
-    render(
-      <AutomationCard
-        automation={buildAutomation({ is_active: true })}
-        onToggle={noop}
-        onEdit={noop}
-        onDelete={noop}
-        onDuplicate={noop}
-      />
-    );
+function renderCard(automation: AutomationRow, onHistory?: () => void) {
+  return render(
+    <AutomationCard
+      automation={automation}
+      onToggle={noop}
+      onEdit={noop}
+      onDelete={noop}
+      onDuplicate={noop}
+      onHistory={onHistory}
+    />
+  );
+}
+
+describe('AutomationCard — status reflete o motor que roda de verdade', () => {
+  it('is_active=true mostra "Ativa" e não o antigo "Configurada"', () => {
+    renderCard(buildAutomation({ is_active: true }));
 
     expect(screen.getByText('Ativa')).toBeTruthy();
-    // A frase do período sem motor não pode voltar: hoje ela mente.
     expect(screen.queryByText('Configurada')).toBeNull();
   });
 
-  it('automação com is_active=false é "Pausada"', () => {
-    render(
-      <AutomationCard
-        automation={buildAutomation({ is_active: false })}
-        onToggle={noop}
-        onEdit={noop}
-        onDelete={noop}
-        onDuplicate={noop}
-      />
-    );
+  it('is_active=false mostra "Pausada"', () => {
+    renderCard(buildAutomation({ is_active: false }));
 
     expect(screen.getByText('Pausada')).toBeTruthy();
+    expect(screen.queryByText('Ativa')).toBeNull();
   });
 
-  it('o title da automação ligada avisa que ela dispara sozinha', () => {
-    render(
-      <AutomationCard
-        automation={buildAutomation({ is_active: true })}
-        onToggle={noop}
-        onEdit={noop}
-        onDelete={noop}
-        onDuplicate={noop}
-      />
-    );
+  it('o title do badge ativo diz que os gatilhos do banco executam a automação', () => {
+    renderCard(buildAutomation({ is_active: true }));
 
-    const title = screen.getByText('Ativa').getAttribute('title') ?? '';
-    expect(title).toMatch(/dispara sozinha/i);
-    expect(title).not.toMatch(/ainda não está disponível/i);
+    expect(screen.getByText('Ativa').getAttribute('title')).toMatch(/gatilhos do banco executam/i);
   });
 
-  it('o title da automação pausada diz que nenhum gatilho a dispara', () => {
-    render(
-      <AutomationCard
-        automation={buildAutomation({ is_active: false })}
-        onToggle={noop}
-        onEdit={noop}
-        onDelete={noop}
-        onDuplicate={noop}
-      />
-    );
+  it('o title do badge pausado diz que os gatilhos ignoram a automação', () => {
+    renderCard(buildAutomation({ is_active: false }));
 
-    const title = screen.getByText('Pausada').getAttribute('title') ?? '';
-    expect(title).toMatch(/nenhum gatilho dispara/i);
-    expect(title).not.toMatch(/ainda não está disponível/i);
+    expect(screen.getByText('Pausada').getAttribute('title')).toMatch(/gatilhos ignoram/i);
+  });
+
+  it('nenhum texto do card promete que a execução automática não existe', () => {
+    const { container } = renderCard(buildAutomation({ is_active: true }));
+
+    expect(container.innerHTML).not.toMatch(/ainda não está disponível/i);
+  });
+
+  it('sem onHistory o botão de histórico não aparece (RLS só libera admin/supervisor)', () => {
+    renderCard(buildAutomation());
+
+    expect(screen.queryByLabelText(/Histórico de/i)).toBeNull();
+  });
+
+  it('com onHistory o botão aparece e chama o callback da automação clicada', () => {
+    const abrir = vi.fn();
+    renderCard(buildAutomation({ name: 'Boas-vindas' }), abrir);
+
+    const botao = screen.getByLabelText('Histórico de Boas-vindas');
+    botao.click();
+
+    expect(abrir).toHaveBeenCalledTimes(1);
   });
 });

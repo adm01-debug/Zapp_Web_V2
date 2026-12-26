@@ -39,6 +39,7 @@ const h = vi.hoisted(() => {
     removeMemberMutation: { mutate: vi.fn() },
     setMemberRoleMutation: { mutate: vi.fn(), isPending: false },
     leaveMutation: { mutate: vi.fn(), isPending: false },
+    archiveConvMutation: { mutate: vi.fn(), isPending: false },
     isGroupCreator: false, canManageMembers: true, canTransferOwnership: true,
     conversationPinned: true, conversationArchived: false,
     showGroupManagement: false, setShowGroupManagement: vi.fn(),
@@ -64,6 +65,8 @@ vi.mock('../AddMembersDialog', () => ({ AddMembersDialog: () => null }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: vi.fn(), storage: { from: vi.fn() } } }));
 
 const conversation = { id: 'conv-a', type: 'group' } as TeamConversation;
+
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
 
 describe('TeamChatPanel — ações do cabeçalho (F66)', () => {
   beforeEach(() => {

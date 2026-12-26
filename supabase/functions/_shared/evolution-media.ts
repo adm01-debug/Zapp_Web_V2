@@ -1,6 +1,7 @@
 // Shared media persistence helpers for Evolution API functions
 import { isRecord } from "./evolution-helpers.ts";
 import { evoFetch, extractBase64Media } from "./evolution-send.ts";
+import { resolveInstanceToken } from "./evolution-instance-token.ts";
 import { downloadMediaWithEgressPolicy } from "./media-egress.ts";
 import type { EvolutionDbClient } from "./evolution-types.ts";
 
@@ -164,10 +165,25 @@ export async function persistMediaViaApi(
     if (!evolutionUrl || !evolutionKey) return null;
 
     const baseUrl = evolutionUrl.replace(/\/+$/, '');
+    // E20: `getBase64FromMediaMessage` e rota de instancia (auth instance na
+    // GO). Sem o token da conexao, a GO escolhe a instancia pela credencial
+    // global e a midia baixada seria de OUTRA conexao.
+    const instanceToken = await resolveInstanceToken(supabase, instance);
+    if (!instanceToken) {
+      // Sem token da conexão a GO responderia com a instância da credencial
+      // global. Melhor não baixar mídia do que gravar a mídia da outra conexão.
+      console.error(`[MEDIA] sem token para a conexão ${instance} — mídia não baixada`);
+      return null;
+    }
     const resp = await evoFetch(baseUrl, evolutionKey,
       `/chat/getBase64FromMediaMessage/${instance}`,
       { message: { key: data.key, message: data.message }, convertToMp4: false },
-      (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }));
+      // Fetcher padrão (com timeout): o teste captura a requisição pelo
+      // `fetch` global e prova o header apikey da conexão.
+      (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
+      "POST",
+      undefined,
+      instanceToken);
 
     if (!resp.ok) { console.error(`[MEDIA] getBase64 API error (${resp.status})`); return null; }
 

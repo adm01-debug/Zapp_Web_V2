@@ -3935,6 +3935,21 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-sec04bucketsprivados",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/sec04-buckets-midia-privados.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/sec04-buckets-midia-privados.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-99ddcf181ede2968",
       "kind": "legacy",
       "files": [
@@ -8330,6 +8345,21 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-c347ab1b2f8d8965",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-7947f92940d8289f",
       "kind": "legacy",
       "files": [
@@ -11188,6 +11218,21 @@
       "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
     },
     {
+      "id": "legacy-absent-agents-presence",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/absent-agents-presence.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/absent-agents-presence.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-9c4f5a8dce298d70",
       "kind": "legacy",
       "files": [
@@ -11387,6 +11432,195 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-d8792671af107aa0",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guard da migration IA-108c (gatilho que pausa o bot quando o atendente responde); roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-50891dab90f45a23",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartável (Postgres 16) da migration IA-108c: humano responde e a posse nasce, bot não. Sem vínculo automático hoje; execução manual controlada. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-l04-motor-fluxos",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/l04-motor-de-fluxos.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/l04-motor-de-fluxos.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (Postgres proprio) do motor de fluxos do Chatbot (L-04). Sem vinculo automatico hoje; execucao manual controlada."
+    },
+    {
+      "id": "ci-a11y-focus-outline-ratchet",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/a11y-focus-outline-ratchet.mjs",
+        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/a11y-focus-outline-ratchet.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Trava regressiva de foco visivel (WCAG 2.4.7): nenhuma tela pode perder outline sem justificativa no baseline."
+    },
+    {
+      "id": "ci-explicit-any-ratchet",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/explicit-any-ratchet.mjs",
+        "scripts/ci/explicit-any-ratchet.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/explicit-any-ratchet.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Trava regressiva de any explicito na migracao do TypeScript estrito; impede que a contagem suba."
+    },
+    {
+      "id": "ci-edges-sem-caller",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/edges-sem-caller.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/edges-sem-caller.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Confere que toda edge function publicada tem caller registrado no front/worker, evitando codigo morto."
+    },
+    {
+      "id": "db-audit-playbooks-rls",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/playbooks-rls.test.sh",
+        "scripts/db-audit/sec15-playbooks-reputation-rls.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/playbooks-rls.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Audita RLS de playbooks e reputacao (SEC-15): isolamento por tenant conferido no banco."
+    },
+    {
+      "id": "db-audit-departamento-rpc",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh",
+        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh",
+        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Audita as RPC de departamento: modo WhatsApp restrito a admin/supervisor, transferencia e trilha exigem admin, e a RPC pode ser reconstruida."
+    },
+    {
+      "id": "db-audit-paineis-rpc",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/painel-eventos-rpc.test.mjs",
+        "scripts/db-audit/painel-limiares-rpc.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/db-audit/painel-eventos-rpc.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Audita as RPC dos paineis de eventos e de limiares (rate limit) contra acesso indevido."
+    },
+    {
+      "id": "db-audit-talkx-leitura",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-audience-consentimento.test.mjs",
+        "scripts/db-audit/zapp11-trilha-leitura-em-lote.test.sh"
+      ],
+      "manual": [
+        "node",
+        "scripts/db-audit/talkx-audience-consentimento.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Audita o publico do Talk X (consentimento) e a trilha de leitura em lote (ZAPP-11)."
+    },
+    {
+      "id": "db-audit-lixeira-contatos",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ct086-lixeira-contatos.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/ct086-lixeira-contatos.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Audita a lixeira de contatos (CT-086): dado removido fica recuperavel e some do caminho normal."
+    },
+    {
+      "id": "qa-reconciliar-ledger",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/reconciliar-ledger.mjs",
+        "scripts/qa/reconciliar-ledger.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/qa/reconciliar-ledger.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Reconcilia o ledger de integracao: cada mensagem enviada tem exatamente um registro, sem duplicata nem orfa."
     }
   ],
   "ci": [

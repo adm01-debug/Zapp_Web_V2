@@ -353,6 +353,21 @@ jobs:
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/profiles-is-active-authorization.test.sh
 
+      # R9/F12: nenhuma RPC/policy decide admin lendo profiles.role direto. Estes dois
+      # contratos provam, por papel, o cenario em que profiles.role e user_roles divergem
+      # (era exatamente ai que o supervisor indevido passava).
+      - name: Simular autorizacao admin/supervisor do modo WhatsApp do departamento
+        env:
+          DEPT_WA_MODE_ADMIN_OR_SUP_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh
+
+      - name: Simular autorizacao admin-only de transferencia de departamento
+        env:
+          TRANSFER_DEPT_AUDIT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh
+
       # Harness descartavel na mesma major do banco oficial. Exercita o SQL real e
       # prova que cada regressao de ACL/contrato encerra com codigo nao zero.
       - name: Simular regressões do contrato mcp_exec
@@ -648,6 +663,15 @@ jobs:
         env:
           WHATSAPP_MEDIA_SCOPE_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/whatsapp-media-select-scope.test.sh
+      # B15 (docs/pendencias/rls-de-messages-a-ciclo-de-vida-bucket-audio-mem-b15.md): is_deleted e
+      # soft delete — o texto some da inbox mas o BINARIO seguia liberado, porque nenhuma das tres
+      # policies de midia privada olhava is_deleted. O passo prova o defeito antes da migration, o
+      # fechamento do ramo por mensagem depois dela, e que midia viva, is_deleted NULL e o ramo de
+      # admin seguem legiveis.
+      - name: Simular midia de mensagem apagada (B15)
+        env:
+          B15_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh
       - name: Simular troca atomica da conexao WhatsApp padrao (#174)
         env:
           WHATSAPP_DEFAULT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
@@ -1967,6 +1991,16 @@ jobs:
           BUCKETS_CHAT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/buckets-stickers-team-chat-files.test.sh
+      # SEC-SAIDAS_DE_INFORMACAO-04: audio-memes/custom-emojis/stickers estavam com
+      # storage.buckets.public = true e eram servidos para quem tivesse a URL, sem sessao. O
+      # contrato aplica a migration real num PostgreSQL 17 descartavel, prova a leitura anonima
+      # antes (RED), a recusa depois, e que avatars/whatsapp-media e a leitura com sessao intactos.
+      - name: SEC-04 - buckets de midia privados
+        env:
+          SEC04_RLS_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/sec04-buckets-midia-privados.test.sh
+
       # t_d3c1981f (auditoria de paridade V3->V2, achado chat-2): RLS de
       # scheduled_messages/whisper_messages nao olhava a visibilidade do contato nem a
       # permissao de envio. O teste aplica a migration real num PostgreSQL 17 descartavel,
@@ -2056,3 +2090,6 @@ jobs:
 
       - name: Provar x100_motor_whitelist
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh
+
+      - name: Provar absent_agents_use_presence
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/absent-agents-presence.test.sh

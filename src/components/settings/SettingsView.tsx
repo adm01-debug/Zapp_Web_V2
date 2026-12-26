@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Clock, MessageSquare, Bell, Palette, RefreshCw,
   Keyboard, Volume2, ArrowRight, Package, Globe, TrendingUp, Settings,
-  MessageSquareHeart, Bot, Brain, Users, UserRound, ShieldCheck, Mail, ListChecks,
+  MessageSquareHeart, Bot, Brain, Users, UserRound, ShieldCheck, Mail,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { AIProvidersManager } from '@/components/settings/AIProvidersManager';
@@ -27,12 +27,11 @@ import { GlobalSettingsSection } from '@/components/settings/GlobalSettingsSecti
 import { IntegrationKeysSection } from '@/components/settings/IntegrationKeysSection';
 import { ScheduleSettings } from '@/components/settings/ScheduleSettings';
 import { MessagesSettings } from '@/components/settings/MessagesSettings';
+import { ConnectionAlertPreferences } from '@/components/settings/ConnectionAlertPreferences';
 import { AutomationSettings } from '@/components/settings/AutomationSettings';
 import { AppearanceSettings } from '@/components/settings/AppearanceSettings';
 import { DevicesPanel } from '@/components/security/DevicesPanel';
 import { EmailSignaturesSettings } from '@/components/settings/EmailSignaturesSettings';
-import { ProfileSettings } from '@/components/settings/ProfileSettings';
-import { TarefasConfigSettings } from '@/components/settings/TarefasConfigSettings';
 import { PageTemplate } from '@/components/layout/PageTemplate';
 import { useUserSettings } from '@/hooks/system/useUserSettings';
 import { useOnboarding } from '@/hooks/ui/useOnboarding';
@@ -43,10 +42,7 @@ import { toast } from 'sonner';
 // Catalogo das abas de configuracao: a barra de grupos (TAB_GROUPS) e o teste
 // de cobertura leem daqui, entao uma aba nova so precisa existir aqui + num
 // grupo -- e o teste acusa qualquer aba orfa (fora de qualquer grupo).
-// `adminOnly` existe porque nem todo gate do banco aceita supervisor: as RPCs
-// de `tarefas_admin_config_*` exigem `is_admin(auth.uid())`, entao a aba que as
-// consome nao aparece para supervisor -- mostrar e so oferecer `sem_permissao`.
-const TABS_META: Record<string, { label: string; icon: LucideIcon; staffOnly: boolean; adminOnly?: boolean }> = {
+const TABS_META: Record<string, { label: string; icon: LucideIcon; staffOnly: boolean }> = {
   schedule: { label: 'Horário', icon: Clock, staffOnly: true },
   messages: { label: 'Mensagens', icon: MessageSquare, staffOnly: true },
   automation: { label: 'Automação', icon: RefreshCw, staffOnly: true },
@@ -63,16 +59,10 @@ const TABS_META: Record<string, { label: string; icon: LucideIcon; staffOnly: bo
   sounds: { label: 'Sons', icon: Volume2, staffOnly: false },
   global: { label: 'Global', icon: Globe, staffOnly: true },
   media: { label: 'Mídia', icon: Package, staffOnly: true },
-  // Configuracao do modulo Tarefas (quem configura regra/robo/aviso e os SLAs).
-  tarefas: { label: 'Tarefas', icon: ListChecks, staffOnly: true, adminOnly: true },
   // `DevicesPanel` (sessoes Auth + dispositivos do proprio usuario) so existia
   // dentro da view `security`, que e STAFF_ROLES: quem e agente nao alcancava a
   // propria lista de logins nem o botao de encerrar. Aqui a aba e pessoal.
   devices: { label: 'Dispositivos', icon: ShieldCheck, staffOnly: false },
-  // Dados do proprio usuario (nome, telefone, aniversario, assinatura) pela RPC
-  // `update_own_profile`: antes so um admin conseguia corrigir, pela tela de
-  // Administracao. Pessoal, entao todo papel autenticado.
-  profile: { label: 'Meu perfil', icon: UserRound, staffOnly: false },
   // Assinatura e dado pessoal (RLS por dono em email_signatures): todo papel autenticado.
   'email-signatures': { label: 'Assinatura de e-mail', icon: Mail, staffOnly: false },
 };
@@ -88,8 +78,8 @@ const TAB_GROUPS: { id: string; label: string; icon: LucideIcon; tabs: string[] 
   { id: 'ia', label: 'Inteligência artificial', icon: Bot, tabs: ['chatbot-l1', 'ai-providers', 'assistant-profile'] },
   { id: 'qualidade', label: 'Qualidade', icon: MessageSquareHeart, tabs: ['csat', 'nps'] },
   { id: 'aparencia', label: 'Aparência', icon: Palette, tabs: ['notifications', 'appearance', 'shortcuts', 'sounds'] },
-  { id: 'sistema', label: 'Sistema', icon: Settings, tabs: ['global', 'media', 'tarefas'] },
-  { id: 'conta', label: 'Conta e segurança', icon: ShieldCheck, tabs: ['profile', 'devices', 'email-signatures'] },
+  { id: 'sistema', label: 'Sistema', icon: Settings, tabs: ['global', 'media'] },
+  { id: 'conta', label: 'Conta e segurança', icon: ShieldCheck, tabs: ['devices', 'email-signatures'] },
 ];
 
 export function SettingsView() {
@@ -101,12 +91,8 @@ export function SettingsView() {
   const isStaff = isAdmin || isSupervisor;
 
   const visibleTabs = useMemo(
-    () =>
-      Object.keys(TABS_META).filter((value) => {
-        if (TABS_META[value].adminOnly) return isAdmin;
-        return isStaff || !TABS_META[value].staffOnly;
-      }),
-    [isStaff, isAdmin],
+    () => Object.keys(TABS_META).filter((value) => isStaff || !TABS_META[value].staffOnly),
+    [isStaff],
   );
   const visibleGroups = useMemo(
     () => TAB_GROUPS.filter((group) => group.tabs.some((value) => visibleTabs.includes(value))),
@@ -244,7 +230,14 @@ export function SettingsView() {
         )}
 
         <TabsContent value="notifications">
-          <NotificationSettingsPanel />
+          <div className="space-y-6">
+            <NotificationSettingsPanel />
+            {/* Resgate PD-38/39: as quatro preferencias de aviso da saude da
+                conexao de WhatsApp (push, e-mail, instavel, desconectada) tinham
+                componente e hook com teste na main, mas nenhuma tela as montava --
+                o EvolutionDisconnectBanner lia a preferencia que ninguem gravava. */}
+            <ConnectionAlertPreferences />
+          </div>
         </TabsContent>
 
         <TabsContent value="appearance">
@@ -287,12 +280,6 @@ export function SettingsView() {
           </TabsContent>
         )}
 
-        {isAdmin && (
-          <TabsContent value="tarefas">
-            <TarefasConfigSettings />
-          </TabsContent>
-        )}
-
         {isStaff && (
           <TabsContent value="nps">
             <NPSDashboard />
@@ -325,10 +312,6 @@ export function SettingsView() {
 
         <TabsContent value="assistant-profile">
           <AssistantProfileSettings />
-        </TabsContent>
-
-        <TabsContent value="profile">
-          <ProfileSettings />
         </TabsContent>
 
         <TabsContent value="devices">

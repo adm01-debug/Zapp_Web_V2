@@ -1,8 +1,4 @@
 /**
- * Paleta consolidada a partir do E27 (branch de resgate): 10 matizes com a
- * mesma luminosidade (30%) e saturacao (62%), o que garante contraste AA de
- * texto em qualquer matiz. A paleta hex anterior reprovava (pior caso 3.09:1).
- *
  * Cor determinística de etiqueta a partir do nome.
  *
  * Etiqueta de contato é texto livre (`contacts.tags`): não existe cor
@@ -10,17 +6,17 @@
  * a mesma cor em qualquer tela, sem coluna nova e sem consulta extra.
  */
 
-export const TAG_PALETA = [
-  'hsl(244 62% 30%)', // indigo
-  'hsl(199 62% 30%)', // azul
-  'hsl(174 62% 30%)', // teal
-  'hsl(142 62% 30%)', // verde
-  'hsl(88 62% 30%)', // oliva
-  'hsl(28 62% 30%)', // laranja queimado
-  'hsl(354 62% 30%)', // vermelho
-  'hsl(322 62% 30%)', // magenta
-  'hsl(272 62% 30%)', // violeta
-  'hsl(210 62% 30%)', // azul-aco
+const TAG_PALETTE = [
+  '#6366f1', // indigo — cor histórica do filtro da inbox
+  '#0891b2', // cyan
+  '#059669', // emerald
+  '#d97706', // amber
+  '#dc2626', // red
+  '#7c3aed', // violet
+  '#db2777', // pink
+  '#0d9488', // teal
+  '#2563eb', // blue
+  '#65a30d', // lime
 ] as const;
 
 function hashTag(name: string): number {
@@ -32,6 +28,6 @@ function hashTag(name: string): number {
 }
 
 export function getTagColor(name: string): string {
-  if (!name) return TAG_PALETA[0];
-  return TAG_PALETA[hashTag(name) % TAG_PALETA.length];
+  if (!name) return TAG_PALETTE[0];
+  return TAG_PALETTE[hashTag(name) % TAG_PALETTE.length];
 }

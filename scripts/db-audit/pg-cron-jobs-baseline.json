@@ -99,10 +99,6 @@
       "schedule": "10 4 * * *"
     },
     {
-      "jobname": "crm-sync-outbox-cleanup",
-      "schedule": "17 4 * * *"
-    },
-    {
       "jobname": "reconnection-logs-retention-30d",
       "schedule": "30 4 * * *"
     },
@@ -114,5 +110,25 @@
       "jobname": "searchbox-budget-alert",
       "schedule": "0 12 * * *"
     }
-  ]
+  ],
+  "jobs_desligados_pelo_dono": {
+    "_regra": "Nenhuma interacao some, nunca / nunca apagar dados (dono, 13/12/2026). Estes jobs de expurgo foram tirados do pg_cron pela 20261213200000 e nao podem voltar sem nova decisao do dono.",
+    "migration_que_desligou": "20261213200000",
+    "jobnames": [
+      "lgpd-purge-talkx-dados",
+      "lgpd-purge-voice-logs",
+      "crm-sync-outbox-cleanup"
+    ],
+    "funcoes": [
+      "purge_talkx_expired_data",
+      "purge_voice_command_logs",
+      "cleanup_crm_sync_outbox",
+      "run_crm_sync_outbox_cleanup"
+    ],
+    "migrations_anteriores_permitidas": {
+      "20261016011302": "criou crm-sync-outbox-cleanup (antes da regra; desligado pela 20261213200000)",
+      "20261205150000": "058: agendou lgpd-purge-talkx-dados e lgpd-purge-voice-logs (antes da regra; desligados pela 20261213200000)",
+      "20261209053000": "PR #3799: cron.alter_job so age se o job existir; com o job removido nao religa nada"
+    }
+  }
 }

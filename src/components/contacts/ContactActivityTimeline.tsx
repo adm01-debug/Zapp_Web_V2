@@ -137,6 +137,7 @@ export function ContactActivityTimeline({ contactId, contactCreatedAt, className
           .from('contact_notes')
           .select('id, content, created_at')
           .eq('contact_id', contactId)
+          .is('deleted_at', null) // Audit ZAPP-18: nota arquivada fica fora da linha do tempo
           .order('created_at', { ascending: false })
           .limit(10);
         if (erroNotas) throw erroNotas;

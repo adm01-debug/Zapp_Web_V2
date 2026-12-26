@@ -130,12 +130,12 @@ SET client_min_messages TO warning;
 -- Fase A: papeis. O bootstrap superuser e supabase_admin (como em Supabase);
 -- 'postgres' e criado como papel NAO-superuser e vira DONO do database (medido em
 -- producao) — e isso que lhe da CREATE no schema public sem ser superuser.
-CREATE ROLE service_role NOLOGIN NOSUPERUSER;
-CREATE ROLE authenticated NOLOGIN NOSUPERUSER;
-CREATE ROLE anon NOLOGIN NOSUPERUSER;
-CREATE ROLE authenticator LOGIN NOSUPERUSER NOINHERIT;
-CREATE ROLE talkx_owner NOLOGIN NOSUPERUSER;
-CREATE ROLE postgres LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN NOSUPERUSER; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN NOSUPERUSER; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN NOSUPERUSER; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticator') THEN CREATE ROLE authenticator LOGIN NOSUPERUSER NOINHERIT; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'talkx_owner') THEN CREATE ROLE talkx_owner NOLOGIN NOSUPERUSER; END IF; END $zap$;
+DO $zap$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'postgres') THEN CREATE ROLE postgres LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE; END IF; END $zap$;
 GRANT service_role, authenticated, anon TO authenticator;
 GRANT service_role TO postgres;   -- medido em producao
 GRANT anon, authenticated TO postgres;   -- medido: postgres e member de anon/authenticated
@@ -150,7 +150,7 @@ ALTER DATABASE postgres OWNER TO postgres;
 SET ROLE postgres;
 
 -- auth.* como em Supabase
-CREATE SCHEMA auth;
+CREATE SCHEMA IF NOT EXISTS auth;
 GRANT USAGE ON SCHEMA auth TO PUBLIC;
 CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claim.role', true), '')::text

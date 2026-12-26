@@ -13,21 +13,10 @@ const { state } = vi.hoisted(() => ({
     segments: [] as unknown[],
     heatmap: null as unknown,
     heatmapError: null as unknown,
-    replyStats: null as unknown,
-    replyStatsError: null as unknown,
   },
 }));
 
-// O card "Tempo até a resposta" depende do papel: a RPC exige admin/supervisor.
-const { roleState } = vi.hoisted(() => ({ roleState: { isAdmin: true, isSupervisor: false } }));
-vi.mock('@/hooks/system/useUserRole', () => ({ useUserRole: () => roleState }));
-const { pdfBuilder, toastError } = vi.hoisted(() => ({
-  pdfBuilder: vi.fn(),
-  toastError: vi.fn(),
-}));
-
-vi.mock('@/lib/talkxReportPdf', () => ({ buildTalkXCampaignPdfBlob: pdfBuilder }));
-vi.mock('sonner', () => ({ toast: { error: toastError, success: vi.fn() } }));
+vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('@/hooks/system/useDownloadPermission', () => ({
   useDownloadPermission: () => ({ canDownload: false, isLoading: false }),
@@ -60,9 +49,6 @@ vi.mock('@/lib/supabaseHelpers', () => {
         }
         if (name === 'talkx_campaign_segment_progress') {
           return Promise.resolve({ data: state.segments, error: null });
-        }
-        if (name === 'talkx_campaign_reply_stats') {
-          return Promise.resolve({ data: state.replyStats, error: state.replyStatsError });
         }
         return Promise.resolve({ data: state.report, error: null });
       },
@@ -214,10 +200,6 @@ describe('TalkXCampaignReport', () => {
     state.segments = [];
     state.heatmap = null;
     state.heatmapError = null;
-    state.replyStats = null;
-    state.replyStatsError = null;
-    roleState.isAdmin = true;
-    roleState.isSupervisor = false;
   });
 
   function renderReport(campanha: TalkXCampaign = campaign, creators?: Record<string, string>) {
@@ -350,7 +332,7 @@ describe('TalkXCampaignReport', () => {
     const perf = await screen.findByTestId('performance');
     expect(perf.getAttribute('data-has-conversion')).toBe('false');
   });
-  it('falha ao gerar o PDF avisa o usuário e libera o botão', async () => {
+  it('nao oferece exportacao: sem botoes CSV ou PDF no relatorio', async () => {
     state.report = {
       kpis: {
         total_recipients: 100, sent_count: 100, delivered_count: 90,
@@ -358,13 +340,11 @@ describe('TalkXCampaignReport', () => {
         delivery_rate_pct: 90, duration_secs: 300,
       },
     };
-    pdfBuilder.mockRejectedValueOnce(new Error('chunk jspdf indisponível'));
     renderReport();
-    fireEvent.click(await screen.findByRole('button', { name: 'PDF' }));
-    await waitFor(() => expect(toastError).toHaveBeenCalledWith('Não foi possível gerar o PDF. Tente novamente.'));
-    expect(screen.getByRole('button', { name: 'PDF' })).toBeEnabled();
+    expect(await screen.findByText('Resumo da Campanha')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'PDF' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /CSV/i })).toBeNull();
   });
-
   it('monta os cards órfãos resgatados (Fila por Segmento e Linha do Tempo Operacional)', async () => {
     state.segments = [
       { segment_id: 's1', position: 1, total: 2, sent: 2, delivered: 2, failed: 0, remaining: 0, percent: 100, status: 'done', total_segments: 1, pending_segments: 0 },
@@ -451,53 +431,6 @@ describe('TalkXCampaignReport', () => {
       await abrirEnvios();
       await waitFor(() => expect(screen.getByTestId('heatmap').getAttribute('data-sum')).toBe('1'));
       expect(screen.getByText('Resumo da Campanha')).toBeInTheDocument();
-    });
-  });
-
-  // Tempo até a resposta (RPC `talkx_campaign_reply_stats`): a média/mediana saem do
-  // banco sobre a campanha inteira, e o card só existe para quem tem o papel.
-  describe('tempo até a resposta', () => {
-    const kpisBase = {
-      total_recipients: 10, sent_count: 10, delivered_count: 8, read_count: 0,
-      failed_count: 0, outcome_unknown_count: 0, delivery_rate_pct: 80, duration_secs: 60,
-    };
-
-    it('admin: mostra mediana, média e a base de respostas medidas', async () => {
-      state.report = { kpis: kpisBase };
-      state.replyStats = { campaign_id: campaign.id, replied: 7, avg_reply_seconds: 5400, median_reply_seconds: 3600 };
-      renderReport();
-      await waitFor(() => expect(screen.getByTestId('reply-stats-valores')).toBeInTheDocument());
-      const card = screen.getByTestId('reply-stats-valores');
-      expect(card.textContent).toContain('Mediana');
-      expect(card.textContent).toContain('Média');
-      expect(card.textContent).toContain('7');
-    });
-
-    it('ninguém respondeu: diz que não há tempo para medir, sem número falso', async () => {
-      state.report = { kpis: kpisBase };
-      state.replyStats = { campaign_id: campaign.id, replied: 0, avg_reply_seconds: null, median_reply_seconds: null };
-      renderReport();
-      await waitFor(() => expect(screen.getByTestId('reply-stats-vazio')).toBeInTheDocument());
-      expect(screen.queryByTestId('reply-stats-valores')).not.toBeInTheDocument();
-    });
-
-    it('RPC recusa (42501): o card avisa e o resto do relatório continua de pé', async () => {
-      state.report = { kpis: kpisBase };
-      state.replyStatsError = { code: '42501', message: 'talkx_reply_stats_role_required' };
-      renderReport();
-      await waitFor(() => expect(screen.getByTestId('reply-stats-erro')).toBeInTheDocument());
-      expect(screen.getByText('Resumo da Campanha')).toBeInTheDocument();
-    });
-
-    it('agente: o card nem aparece (a RPC exige admin/supervisor)', async () => {
-      roleState.isAdmin = false;
-      roleState.isSupervisor = false;
-      state.report = { kpis: kpisBase };
-      state.replyStats = { campaign_id: campaign.id, replied: 7, avg_reply_seconds: 5400, median_reply_seconds: 3600 };
-      renderReport();
-      await waitFor(() => expect(screen.getByText('Resumo da Campanha')).toBeInTheDocument());
-      expect(screen.queryByText('Tempo até a resposta')).not.toBeInTheDocument();
-      expect(screen.queryByTestId('reply-stats-valores')).not.toBeInTheDocument();
     });
   });
 });

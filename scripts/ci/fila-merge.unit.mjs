@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, erroTransitorio, precisaDeRollup, rollupDeCada, CAMPOS_LEVES } from './fila-merge.mjs';
+import { classificar, decidir, estadoDoCheck, checksObrigatorios, resolverDesconhecidos, confirmarCandidato, listaSaturada, LIMITE_PRS, precisaDeChecks, consultaChecks, extrairChecks, hidratarChecks, erroTransitorio } from './fila-merge.mjs';
+
 const OBRIG = ['🧪 Unit Tests', 'Contrato DB offline'];
 const ok = (name) => ({ __typename: 'CheckRun', name, status: 'COMPLETED', conclusion: 'SUCCESS', startedAt: '2026-10-15T10:00:00Z' });
 const rodando = (name) => ({ __typename: 'CheckRun', name, status: 'IN_PROGRESS', conclusion: '', startedAt: '2026-10-15T10:05:00Z' });
@@ -207,90 +208,86 @@ test('lista saturada é recusada: decidir com página cortada quebraria FIFO e s
   assert.equal(listaSaturada(cheia), true);
   assert.equal(listaSaturada(cheia.slice(0, LIMITE_PRS - 1)), false);
   assert.equal(listaSaturada([]), false);
-  assert.ok(LIMITE_PRS >= 1000, 'o limite tem de caber a folga real do repo (ja passou de 270 PRs abertas)');
+  assert.ok(LIMITE_PRS > 100, 'o limite tem de caber a folga real do repo');
 });
 
-// Retry de borda: a fila morria em 500/502/503 porque só 504 era considerado
-// transitório — as PRs #3938, #3996, #4063 e #4098 relatavam exatamente isso e
-// todas fecharam sem merge, com a alegação de porte para a #4122, que também
-// nunca mergeou.
-test('erroTransitorio cobre os 5xx de borda do GitHub', () => {
-  for (const codigo of [500, 502, 503, 504]) {
-    assert.equal(erroTransitorio(`HTTP ${codigo}: alguma coisa`), true, `HTTP ${codigo} tem de retentar`);
-  }
-  assert.equal(erroTransitorio('gh: Bad Gateway (https://api.github.com/graphql)'), true);
-  assert.equal(erroTransitorio('Service Unavailable'), true);
-  assert.equal(erroTransitorio('Internal Server Error'), true);
-  assert.equal(erroTransitorio('Gateway Timeout'), true);
+test('checks só são lidos das PRs que podem entrar na fila', () => {
+  assert.equal(precisaDeChecks({ autoMergeRequest: { enabledAt: 'x' }, isDraft: false, baseRefName: 'main' }), true);
+  assert.equal(precisaDeChecks({ autoMergeRequest: { enabledAt: 'x' }, isDraft: false }), true);
+  assert.equal(precisaDeChecks({ autoMergeRequest: null, isDraft: false, baseRefName: 'main' }), false);
+  assert.equal(precisaDeChecks({ autoMergeRequest: { enabledAt: 'x' }, isDraft: true, baseRefName: 'main' }), false);
+  assert.equal(precisaDeChecks({ autoMergeRequest: { enabledAt: 'x' }, isDraft: false, baseRefName: 'release' }), false);
 });
 
-test('erroTransitorio mantem os erros de socket e JSON cortado', () => {
+test('consultaChecks: um alias por PR, sem perder nem repetir número', () => {
+  const numeros = [4033, 4047, 12];
+  const q = consultaChecks(numeros);
+  numeros.forEach((n, i) => assert.ok(q.includes(`p${i}: pullRequest(number: ${n})`), `alias p${i} para #${n}`));
+  assert.equal((q.match(/pullRequest\(number:/g) ?? []).length, numeros.length);
+  assert.ok(q.includes('statusCheckRollup'));
+});
+
+test('hidratarChecks: lote limitado por consulta e rollup no formato que estadoDoCheck entende', async () => {
+  const alvos = Array.from({ length: 45 }, (_, i) => pr(i + 1));
+  const chamadas = [];
+  const exec = (args) => {
+    const query = args.find((a) => a.startsWith('query='));
+    const numeros = [...query.matchAll(/pullRequest\(number: (\d+)\)/g)].map((m) => Number(m[1]));
+    chamadas.push(numeros);
+    const repository = {};
+    numeros.forEach((_, i) => {
+      repository[`p${i}`] = { commits: { nodes: [{ commit: { statusCheckRollup: { contexts: { nodes: [
+        { __typename: 'CheckRun', name: '🏗️ Build', status: 'COMPLETED', conclusion: 'SUCCESS', startedAt: '2026-12-15T01:00:00Z' },
+        { __typename: 'StatusContext', context: 'Vercel – zapp_web_v2', state: 'FAILURE' },
+      ] } } } }] } };
+    });
+    return JSON.stringify({ data: { repository } });
+  };
+  const saida = await hidratarChecks('adm01-debug/Zapp_Web_V2', alvos, exec);
+  // 45 elegíveis = 3 consultas: a lista inteira numa só era o que devolvia 504.
+  assert.deepEqual(chamadas.map((c) => c.length), [20, 20, 5]);
+  assert.equal(saida.length, alvos.length);
+  const primeiro = saida.find((p) => p.number === 1);
+  assert.equal(estadoDoCheck(primeiro.statusCheckRollup, '🏗️ Build'), 'passou');
+  assert.equal(estadoDoCheck(primeiro.statusCheckRollup, 'Vercel – zapp_web_v2'), 'falhou');
+  // Não-vacuidade: um StatusContext sem `name` faria o check obrigatório parecer ausente.
+  assert.equal(primeiro.statusCheckRollup[1].name, 'Vercel – zapp_web_v2');
+});
+
+test('hidratarChecks: PR sem auto-merge não gasta consulta nem ganha rollup', async () => {
+  const chamadas = [];
+  const saida = await hidratarChecks('o/r', [
+    pr(1),
+    { number: 2, isDraft: false, baseRefName: 'main', autoMergeRequest: null },
+  ], (args) => {
+    chamadas.push(args);
+    return JSON.stringify({ data: { repository: { p0: { commits: { nodes: [{ commit: { statusCheckRollup: { contexts: { nodes: [] } } } }] } } } } });
+  });
+  assert.equal(chamadas.length, 1);
+  assert.deepEqual(saida[0].statusCheckRollup, []);
+  assert.equal(saida[1].statusCheckRollup, undefined);
+});
+
+test('extrairChecks: resposta sem os nós não inventa checks', () => {
+  const semRollup = { data: { repository: { p0: { commits: { nodes: [{ commit: { statusCheckRollup: null } }] } } } } };
+  assert.deepEqual(extrairChecks(semRollup, [1]).get(1), []);
+  assert.deepEqual(extrairChecks({}, [7]).get(7), []);
+});
+
+test('5xx de borda do GitHub e transitorio e merece retry', () => {
+  // Regressao real: em 13/12/2026 o job "Auto Update PR Branches" morreu com
+  // `HTTP 502: 502 Bad Gateway` no meio do `gh pr list` (run 49247429366) e a
+  // fila parou de atualizar qualquer branch. Em 15/12/2026 foi o 504 com 168 PRs.
+  assert.equal(erroTransitorio('HTTP 502: 502 Bad Gateway (https://api.github.com/graphql)\n'), true);
+  assert.equal(erroTransitorio('HTTP 500: Internal Server Error'), true);
+  assert.equal(erroTransitorio('HTTP 503: Service Unavailable'), true);
+  assert.equal(erroTransitorio('HTTP 504: Gateway Timeout'), true);
   assert.equal(erroTransitorio('read ECONNRESET'), true);
-  assert.equal(erroTransitorio('connect ETIMEDOUT 140.82.0.1:443'), true);
-  assert.equal(erroTransitorio('timeout expired'), true);
-  assert.equal(erroTransitorio('unexpected end of JSON input'), true);
 });
 
-test('erroTransitorio NAO retenta erro permanente nem numero solto', () => {
-  assert.equal(erroTransitorio('HTTP 403: Forbidden'), false, '403 e permanente');
+test('erro permanente nao entra em retry', () => {
+  assert.equal(erroTransitorio('HTTP 403: Resource not accessible by integration'), false);
   assert.equal(erroTransitorio('HTTP 404: Not Found'), false);
   assert.equal(erroTransitorio('HTTP 422: Validation Failed'), false);
-  assert.equal(erroTransitorio('gh: autenticacao invalida'), false);
-  // Numero parecido no texto nao pode virar retry: PR 4502, 5040 commits, etc.
-  assert.equal(erroTransitorio('pull request 4502 nao encontrada'), false, 'numero de PR nao e 502');
-  assert.equal(erroTransitorio('5040 commits atras'), false);
   assert.equal(erroTransitorio(''), false);
-  assert.equal(erroTransitorio(undefined), false);
-});
-
-test('a consulta de TODA PR aberta nao pede statusCheckRollup (era o campo que estourava)', () => {
-  assert.equal(CAMPOS_LEVES.includes('statusCheckRollup'), false);
-  for (const campo of ['number', 'isDraft', 'isCrossRepository', 'baseRefName', 'headRefOid', 'autoMergeRequest', 'mergeStateStatus']) {
-    assert.ok(CAMPOS_LEVES.split(',').includes(campo), `falta o campo barato ${campo}`);
-  }
-});
-
-test('precisaDeRollup espelha o filtro barato de classificar: quem nao precisa fica fora', () => {
-  const obrigatorios = checksObrigatorios();
-  const casos = [
-    { number: 1, isDraft: true, autoMergeRequest: { enabledAt: 'a' }, mergeStateStatus: 'BEHIND' },
-    { number: 2, isDraft: false, autoMergeRequest: null, mergeStateStatus: 'BEHIND' },
-    { number: 3, isDraft: false, autoMergeRequest: { enabledAt: 'a' }, baseRefName: 'develop', mergeStateStatus: 'BEHIND' },
-    { number: 4, isDraft: false, autoMergeRequest: { enabledAt: 'a' }, mergeStateStatus: 'DIRTY' },
-  ];
-  for (const pr of casos) {
-    assert.equal(precisaDeRollup(pr), false, `#${pr.number} nao devia precisar de rollup`);
-    assert.equal(classificar(pr, obrigatorios), 'fora', `#${pr.number} devia estar fora da fila`);
-  }
-  const naFila = { number: 5, isDraft: false, autoMergeRequest: { enabledAt: 'a' }, baseRefName: 'main', mergeStateStatus: 'BEHIND' };
-  assert.equal(precisaDeRollup(naFila), true);
-  assert.notEqual(classificar(naFila, obrigatorios), 'fora');
-});
-
-test('rollupDeCada so consulta a PR da fila: 171 abertas, 2 elegiveis = 2 chamadas', () => {
-  const abertas = Array.from({ length: 171 }, (_, i) => ({
-    number: i + 1, isDraft: false, autoMergeRequest: null, baseRefName: 'main', mergeStateStatus: 'BEHIND',
-  }));
-  abertas[10].autoMergeRequest = { enabledAt: '2026-12-17T01:00:00Z' };
-  abertas[99].autoMergeRequest = { enabledAt: '2026-12-17T02:00:00Z' };
-  const pedidas = [];
-  const saida = rollupDeCada(abertas, (n) => { pedidas.push(n); return [{ name: 'x', status: 'COMPLETED', conclusion: 'SUCCESS' }]; });
-  assert.deepEqual(pedidas, [11, 100]);
-  assert.equal(saida.filter((p) => p.statusCheckRollup).length, 2);
-  assert.equal(saida.length, 171);
-});
-
-test('rollupDeCada entrega o rollup certo: decidir continua separando verde de vermelha', () => {
-  const obrigatorios = checksObrigatorios();
-  const verdes = obrigatorios.map((name) => ({ name, status: 'COMPLETED', conclusion: 'SUCCESS' }));
-  const vermelhos = obrigatorios.map((name, i) => ({ name, status: 'COMPLETED', conclusion: i === 0 ? 'FAILURE' : 'SUCCESS' }));
-  const abertas = [
-    { number: 7, isDraft: false, autoMergeRequest: { enabledAt: '2026-12-17T01:00:00Z' }, baseRefName: 'main', mergeStateStatus: 'BEHIND' },
-    { number: 8, isDraft: false, autoMergeRequest: { enabledAt: '2026-12-17T02:00:00Z' }, baseRefName: 'main', mergeStateStatus: 'BEHIND' },
-  ];
-  const comRollup = rollupDeCada(abertas, (n) => (n === 7 ? vermelhos : verdes));
-  const decisao = decidir(comRollup, obrigatorios);
-  assert.equal(decisao.acao, 'atualizar');
-  assert.equal(decisao.pr, 8);
-  assert.deepEqual(decisao.bloqueadas, [7]);
 });

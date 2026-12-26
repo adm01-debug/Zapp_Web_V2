@@ -32,6 +32,7 @@ import { sendQueue } from '@/hooks/chat/sendQueue';
 import { describeWhatsAppDisconnected } from '@/lib/whatsapp/sendConnection';
 import { useCopilotFeedback } from '@/hooks/copilot/useCopilotFeedback';
 import { takeAiDraftOrigin, restoreAiDraftOrigin, clearAiDraftOrigin } from '@/lib/aiDraftOrigin';
+import { copiarTexto } from '@/lib/clipboard';
 
 /** Tipos de mensagem do chat com representação textual direta no transporte. */
 const TEXTUAL_FORWARD_TYPES: ReadonlySet<Message['type']> = new Set(['text', 'interactive']);
@@ -423,7 +424,9 @@ export function useChatPanelHandlers(opts: UseChatPanelHandlersOptions) {
   // aguardar e tratar o erro, o toast "Copiado!" era incondicional e a V2 mentia.
   const handleCopyMessage = useCallback(async (content: string) => {
     try {
-      await navigator.clipboard.writeText(content);
+      // `copiarTexto` nunca lança: devolve `false` quando a escrita não é confirmada.
+      const ok = await copiarTexto(content);
+      if (!ok) throw new Error('clipboard não confirmou a escrita');
       toast({ title: 'Copiado!', description: 'Mensagem copiada para a área de transferência.' });
     } catch (err) {
       log.error('Failed to copy message:', err);

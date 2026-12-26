@@ -26,23 +26,17 @@ import { resolverExecutavel } from '../lib/seguranca-processo.mjs';
 
 const RAIZ = new URL('../../', import.meta.url);
 
-// Executa um comando com retry automático para erros transitórios de rede
-// (HTTP 500/502/503/504 e os erros de socket). Erros permanentes
-// (403, 404, 422, auth) propagam imediatamente sem nenhum retry.
-/**
- * Falha de borda que vale retentar. Antes só 504 entrava, mas a API do GitHub
- * devolve 500/502/503 na mesma situação (fila cheia, instabilidade do lado
- * deles) — e o `gh` imprime "HTTP 502: Bad Gateway". Casar o número sozinho
- * daria falso positivo com número de PR ou contagem no stderr, então o padrão
- * exige o prefixo `HTTP` (ou o nome do erro, que já é inequívoco).
- */
+// Erro transitorio de rede/API: vale repetir. Erros permanentes (403, 404, 422,
+// auth) nunca entram aqui. O GitHub responde 5xx de borda com frequencia sob
+// carga: 502 em 13/12/2026 (run 49247429366) e 504 em 15/12/2026 (168 PRs)
+// mataram a fila na hora porque so o 504 estava na lista.
 export function erroTransitorio(stderr) {
-  const texto = String(stderr ?? '');
-  return /HTTP 50[0234]\b/i.test(texto)
-    || /Gateway Timeout|Bad Gateway|Service Unavailable|Internal Server Error/i.test(texto)
-    || /timeout expired|ECONNRESET|ETIMEDOUT|unexpected end of JSON/i.test(texto);
+  return /\b(500|502|503|504)\b|Gateway Timeout|Bad Gateway|Service Unavailable|Internal Server Error|timeout expired|ECONNRESET|ETIMEDOUT|unexpected end of JSON/i.test(
+    String(stderr ?? ''),
+  );
 }
 
+// Executa um comando com retry autom?tico para erros transit?rios de rede.
 function execComRetry(cmd, args, opts, { tentativas = 3, esperas = [5000, 10000, 20000] } = {}) {
   for (let i = 0; ; i++) {
     try {
@@ -168,38 +162,62 @@ export async function resolverDesconhecidos(prs, behindBy) {
 // `gh pr list --limit N` corta ANTES de qualquer filtro de elegibilidade: draft e PR sem
 // auto-merge gastam o mesmo limite. Com a lista cortada, `decidir` pode não ver a PR em
 // voo (autorizando duas atualizações juntas) nem a mais antiga (quebrando o FIFO).
-// O `gh pr list` pagina sozinho (100 por vez) ate este teto. Com 300 a fila parava quando o
-// repositorio chegava a esse numero de PRs abertas; o teto so existe para falhar fechado.
-export const LIMITE_PRS = 2000;
+export const LIMITE_PRS = 300;
 
 export function listaSaturada(prs, limite = LIMITE_PRS) {
   return prs.length >= limite;
 }
 
-// Campos baratos: pedidos para TODA PR aberta. `statusCheckRollup` fica de fora de
-// proposito — era ele que estourava o GraphQL com 171 PRs abertas (502/504), e
-// `classificar` so o le DEPOIS do filtro barato.
-export const CAMPOS_LEVES = 'number,isDraft,isCrossRepository,baseRefName,headRefOid,autoMergeRequest,mergeStateStatus';
+// `statusCheckRollup` de TODAS as PRs abertas numa consulta só estoura o gateway do
+// GitHub (medido em 15/12/2026: 168 PRs → HTTP 504 em 11 s, três tentativas) e o job
+// morria no passo "Escolher a próxima PR da fila". Com `strict=true` isso congela a
+// fila: nenhuma PR BEHIND é atualizada, então nenhuma PR volta a rodar CI e sair do
+// BLOCKED. Agora a lista vai SEM os checks; eles são lidos só das PRs que `classificar`
+// pode considerar, em lotes de aliases — payload ~8× menor por consulta.
+const LOTE_CHECKS = 20;
 
-// Espelha o primeiro filtro de `classificar`: quem ja sai como 'fora' por ser draft, nao
-// ter auto-merge, apontar para outra base ou estar em conflito nunca chega a olhar o
-// rollup. Mudou la, muda aqui — o teste prova o espelho.
-export function precisaDeRollup(pr) {
-  if (pr.isDraft || !pr.autoMergeRequest) return false;
-  if (pr.baseRefName && pr.baseRefName !== 'main') return false;
-  if (pr.mergeStateStatus === 'DIRTY') return false;
-  return true;
+export function precisaDeChecks(pr) {
+  return Boolean(pr.autoMergeRequest) && !pr.isDraft && (!pr.baseRefName || pr.baseRefName === 'main');
 }
 
-// Uma consulta pequena por PR da fila (hoje punhado) em vez de uma gigante por todas.
-export function rollupDeCada(prs, buscarRollup) {
-  return prs.map((pr) => (precisaDeRollup(pr) ? { ...pr, statusCheckRollup: buscarRollup(pr.number) } : pr));
+export function consultaChecks(numeros) {
+  const campos = numeros.map((n, i) => `p${i}: pullRequest(number: ${Number(n)}) { commits(last: 1) { nodes { commit { statusCheckRollup { contexts(first: 100) { nodes { __typename ... on CheckRun { name status conclusion startedAt } ... on StatusContext { context state } } } } } } } }`).join(' ');
+  return `query($owner: String!, $name: String!) { repository(owner: $owner, name: $name) { ${campos} } }`;
+}
+
+// Mesma forma que `gh pr list --json statusCheckRollup` entrega, para `estadoDoCheck`
+// não precisar saber de onde o dado veio.
+export function extrairChecks(resposta, numeros) {
+  const repo = resposta?.data?.repository ?? {};
+  const saida = new Map();
+  numeros.forEach((n, i) => {
+    const nodes = repo[`p${i}`]?.commits?.nodes ?? [];
+    const contextos = nodes.at(-1)?.commit?.statusCheckRollup?.contexts?.nodes ?? [];
+    saida.set(n, contextos.map((c) => (c.__typename === 'StatusContext'
+      ? { __typename: 'StatusContext', name: c.context, context: c.context, state: c.state }
+      : { __typename: 'CheckRun', name: c.name, status: c.status, conclusion: c.conclusion, startedAt: c.startedAt })));
+  });
+  return saida;
+}
+
+export async function hidratarChecks(repo, prs, exec = (args) => execComRetry(resolverExecutavel('gh'), args, { encoding: 'utf8' })) {
+  const alvos = prs.filter(precisaDeChecks).map((pr) => pr.number);
+  const porNumero = new Map();
+  const [owner, name] = repo.split('/');
+  for (let i = 0; i < alvos.length; i += LOTE_CHECKS) {
+    const lote = alvos.slice(i, i + LOTE_CHECKS);
+    const lidos = extrairChecks(JSON.parse(exec([
+      'api', 'graphql', '-f', `query=${consultaChecks(lote)}`, '-f', `owner=${owner}`, '-f', `name=${name}`,
+    ])), lote);
+    for (const [numero, contextos] of lidos) porNumero.set(numero, contextos);
+  }
+  return prs.map((pr) => (porNumero.has(pr.number) ? { ...pr, statusCheckRollup: porNumero.get(pr.number) } : pr));
 }
 
 async function decisaoAtual(repo) {
   const json = execComRetry(resolverExecutavel('gh'), [
     'pr', 'list', '--repo', repo, '--state', 'open', '--base', 'main', '--limit', String(LIMITE_PRS),
-    '--json', CAMPOS_LEVES,
+    '--json', 'number,isDraft,isCrossRepository,baseRefName,headRefOid,autoMergeRequest,mergeStateStatus',
   ], { encoding: 'utf8' });
   const behindBy = async (head) => Number(execComRetry(resolverExecutavel('gh'), [
     'api', `repos/${repo}/compare/main...${head}`, '--jq', '.behind_by',
@@ -210,11 +228,8 @@ async function decisaoAtual(repo) {
   if (listaSaturada(lista)) {
     throw new Error(`fila-merge: ${lista.length} PRs abertas atingem o limite de ${LIMITE_PRS}; pagine a consulta antes de decidir`);
   }
-  const buscarRollup = (numero) => JSON.parse(execComRetry(resolverExecutavel('gh'), [
-    'pr', 'view', String(numero), '--repo', repo, '--json', 'statusCheckRollup',
-  ], { encoding: 'utf8' })).statusCheckRollup ?? [];
-  const prs = await resolverDesconhecidos(rollupDeCada(lista, buscarRollup), behindBy);
-  return decidir(prs, checksObrigatorios());
+  const prs = await resolverDesconhecidos(lista, behindBy);
+  return decidir(await hidratarChecks(repo, prs), checksObrigatorios());
 }
 
 async function main() {

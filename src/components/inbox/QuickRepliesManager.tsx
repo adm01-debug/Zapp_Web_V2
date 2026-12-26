@@ -16,6 +16,7 @@ import { HOVER_REVEAL_TAP } from './hoverActions';
 import { toast } from 'sonner';
 import { QuickReplyCardList } from './quick-replies/QuickReplyCardList';
 import { QuickReplyDialog } from './quick-replies/QuickReplyDialog';
+import { copiarTexto } from '@/lib/clipboard';
 
 interface QuickRepliesManagerProps {
   onSelect?: (content: string) => void;
@@ -37,14 +38,7 @@ export function QuickRepliesManager({ onSelect, compact = false }: QuickRepliesM
   // L13: a lixeira só pede a exclusão; quem exclui é o botão do diálogo de confirmação.
   const [templateParaExcluir, setTemplateParaExcluir] = useState<QuickReplyTemplate | null>(null);
 
-  const copyToClipboard = async (content: string): Promise<boolean> => {
-    try {
-      await navigator.clipboard.writeText(content);
-      return true;
-    } catch {
-      return false;
-    }
-  };
+  const copyToClipboard = (content: string): Promise<boolean> => copiarTexto(content);
 
   const handleSelect = async (template: QuickReplyTemplate) => {
     incrementUseCount(template.id);

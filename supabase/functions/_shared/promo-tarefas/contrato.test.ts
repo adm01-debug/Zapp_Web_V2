@@ -15,9 +15,9 @@ function erro(r: { erros: string[] }): string {
   return r.erros.join(' | ');
 }
 
-Deno.test('o registro tem os 63 contratos da espinha e dos acrescimos', () => {
+Deno.test('o registro tem os 56 contratos da espinha e dos acrescimos', () => {
   const tipos = tiposRegistrados();
-  assertEquals(tipos.length, 63);   // 35 v1 + concluida v2, cancelada v2, reaberta v1, atrasada v1, compra.emitida v2, singu.carteira.transferida v1, tarefa.aviso v1, tarefa.solicitada v1, ligacao.registrada v1, conversa.aberta v1
+  assertEquals(tipos.length, 56);   // 35 v1 + concluida v2, cancelada v2, reaberta v1, atrasada v1, compra.emitida v2, singu.carteira.transferida v1, tarefa.aviso v1, tarefa.solicitada v1
   for (
     const t of [
       'orcamento.criado', 'pedido.criado', 'os.aberta', 'os.fechada', 'compra.emitida',
@@ -1086,103 +1086,4 @@ Deno.test('ocorrencia.resolvida: Supply avisa Finance e Estoki para tirar a rete
     const r = validarContrato('ocorrencia.resolvida', 1, { ...base, dados: { ...base.dados, ...ruim } });
     assertEquals(r.ok, false, JSON.stringify(ruim));
   }
-});
-
-// --- 0.19.19: cadastro do Singu (empresa, contato e responsavel) ---
-const DESTINOS_CADASTRO = ['Promo_Champions_V2.1', 'Promo_Gifts_V4', 'Zapp_Web_V2', 'Promo_Finance_V2', 'Loggi_Flow_V2'];
-// O que fn_evento_empresa_dados manda para uma empresa so com o que o banco garante (o resto sai no jsonb_strip_nulls).
-const EMPRESA_MINIMA = { nome_crm: 'Empresa Exemplo', versao_registro: 0 };
-const EMPRESA_COMPLETA = {
-  ...EMPRESA_MINIMA,
-  cnpj: '00000000000191', cnpj_base: '00000000', razao_social: 'Empresa Exemplo Ltda', nome_fantasia: 'Exemplo',
-  status: 'ativo', ramo_atividade: 'Comercio', grupo_economico: 'Grupo Exemplo', grupo_economico_id: UUID_B,
-  is_matriz: true, matriz_id: UUID_B, e_cliente: true, e_fornecedor: false, e_transportadora: false,
-  website: 'https://exemplo.invalid', inscricao_estadual: 'ISENTO', inscricao_municipal: '0001',
-  natureza_juridica: '2062', porte_rf: 'DEMAIS', situacao_rf: 'ATIVA', regime_tributario: 'simples',
-  responsavel_id: UUID_A, criada_em: '2026-12-11T12:00:00.123456+00:00', atualizada_em: AGORA, versao_registro: 3,
-};
-const CONTATO_MINIMO = { responsavel_id: UUID_A, versao_registro: 0 };
-const CONTATO_COMPLETO = {
-  ...CONTATO_MINIMO,
-  nome_completo: 'Fulano de Tal', primeiro_nome: 'Fulano', ultimo_nome: 'de Tal', apelido: 'Fu', nome_tratamento: 'Sr.',
-  cargo: 'Comprador', departamento: 'Compras', email: 'fulano@exemplo.invalid', telefone: '+5500000000000',
-  whatsapp: '+5500000000000', linkedin: 'fulano-exemplo', instagram: 'fulano.exemplo',
-  criado_em: '2026-12-11T12:00:00.123456+00:00', atualizado_em: AGORA, versao_registro: 2,
-};
-
-Deno.test('cadastro do Singu: os 5 tipos tem dono, destinos e chave como o gatilho monta', () => {
-  const chaves: Record<string, string> = {
-    'empresa.criada': 'empresa:{singu_empresa_id}:criada',
-    'empresa.atualizada': 'empresa:{singu_empresa_id}:atualizada:{versao}:{epoch}',
-    'responsavel.alterado': 'empresa:{singu_empresa_id}:responsavel:{versao}:{epoch}',
-    'contato.criado': 'contato:{singu_contato_id}:criado',
-    'contato.atualizado': 'contato:{singu_contato_id}:atualizado:{versao}:{epoch}',
-  };
-  for (const [tipo, chave] of Object.entries(chaves)) {
-    const reg = registroDo(tipo, 1)!;
-    assertEquals(reg.dono, 'Singu_V2', tipo);
-    assertEquals(reg.destinos, DESTINOS_CADASTRO, tipo);
-    assertEquals(reg.evento_matriz, 3, tipo);
-    assertEquals(reg.chave_negocio, chave, tipo);
-  }
-});
-
-Deno.test('empresa.criada e empresa.atualizada: passa o recorte do produtor, minimo e completo', () => {
-  const ids = { singu_empresa_id: UUID_A };
-  for (const dados of [EMPRESA_MINIMA, EMPRESA_COMPLETA]) {
-    const criada = validarContrato('empresa.criada', 1, { ids, dados });
-    assertEquals(criada.ok, true, erro(criada));
-    const atualizada = validarContrato('empresa.atualizada', 1, { ids, dados: { ...dados, campos_alterados: ['nome_crm'] } });
-    assertEquals(atualizada.ok, true, erro(atualizada));
-  }
-  // exclusao e empresa.atualizada com deleted_at na lista e removida_em preenchido
-  const removida = validarContrato('empresa.atualizada', 1, {
-    ids, dados: { ...EMPRESA_MINIMA, removida_em: AGORA, campos_alterados: ['deleted_at'] },
-  });
-  assertEquals(removida.ok, true, erro(removida));
-  assertEquals(validarContrato('empresa.criada', 1, { ids: {}, dados: EMPRESA_MINIMA }).ok, false);
-  assertEquals(validarContrato('empresa.criada', 1, { ids: { ...ids, cnpj: '00000000000191' }, dados: EMPRESA_MINIMA }).ok, false);
-  assertEquals(validarContrato('empresa.criada', 1, { ids, dados: { versao_registro: 0 } }).ok, false);
-  assertEquals(validarContrato('empresa.atualizada', 1, { ids, dados: EMPRESA_MINIMA }).ok, false, 'sem campos_alterados');
-  for (const ruim of [{ status: 'prospect' }, { responsavel_id: 'nao-e-uuid' }, { e_cliente: 'sim' }, { campos_alterados: [] }]) {
-    const r = validarContrato('empresa.atualizada', 1, { ids, dados: { ...EMPRESA_MINIMA, campos_alterados: ['status'], ...ruim } });
-    assertEquals(r.ok, false, JSON.stringify(ruim));
-  }
-});
-
-Deno.test('responsavel.alterado: ganha, troca e perde responsavel passam; sem alterado_em reprova', () => {
-  const ids = { singu_empresa_id: UUID_A };
-  const base = { nome_crm: 'Empresa Exemplo', alterado_em: AGORA };
-  const casos = [
-    { ...base, responsavel_id: UUID_B, responsavel_nome: 'Vendedor Exemplo' },
-    { ...base, cnpj: '00000000000191', razao_social: 'Empresa Exemplo Ltda', responsavel_anterior_id: UUID_A, responsavel_anterior_nome: 'Outro Exemplo', responsavel_id: UUID_B, responsavel_nome: 'Vendedor Exemplo' },
-    { ...base, responsavel_anterior_id: UUID_A },   // ficou sem responsavel: o id novo nao vem
-  ];
-  for (const dados of casos) {
-    const r = validarContrato('responsavel.alterado', 1, { ids, dados });
-    assertEquals(r.ok, true, erro(r));
-  }
-  assertEquals(validarContrato('responsavel.alterado', 1, { ids, dados: { nome_crm: 'Empresa Exemplo' } }).ok, false);
-  assertEquals(validarContrato('responsavel.alterado', 1, { ids: {}, dados: base }).ok, false);
-  assertEquals(validarContrato('responsavel.alterado', 1, { ids, dados: { ...base, responsavel_id: 'x' } }).ok, false);
-});
-
-Deno.test('contato.criado e contato.atualizado: passa com e sem empresa; sem o id do contato reprova', () => {
-  const ids = { singu_contato_id: UUID_A, singu_empresa_id: UUID_B };
-  for (const dados of [CONTATO_MINIMO, CONTATO_COMPLETO]) {
-    const criado = validarContrato('contato.criado', 1, { ids, dados });
-    assertEquals(criado.ok, true, erro(criado));
-    const atualizado = validarContrato('contato.atualizado', 1, { ids, dados: { ...dados, campos_alterados: ['email', 'phone'] } });
-    assertEquals(atualizado.ok, true, erro(atualizado));
-  }
-  const semEmpresa = validarContrato('contato.criado', 1, { ids: { singu_contato_id: UUID_A }, dados: CONTATO_MINIMO });
-  assertEquals(semEmpresa.ok, true, erro(semEmpresa));
-  const removido = validarContrato('contato.atualizado', 1, {
-    ids, dados: { ...CONTATO_MINIMO, removido_em: AGORA, campos_alterados: ['deleted_at'] },
-  });
-  assertEquals(removido.ok, true, erro(removido));
-  assertEquals(validarContrato('contato.criado', 1, { ids: { singu_empresa_id: UUID_B }, dados: CONTATO_MINIMO }).ok, false);
-  assertEquals(validarContrato('contato.criado', 1, { ids, dados: { versao_registro: 0 } }).ok, false);
-  assertEquals(validarContrato('contato.atualizado', 1, { ids, dados: CONTATO_MINIMO }).ok, false, 'sem campos_alterados');
-  assertEquals(validarContrato('contato.atualizado', 1, { ids, dados: { ...CONTATO_MINIMO, campos_alterados: [] } }).ok, false);
 });

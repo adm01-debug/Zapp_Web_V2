@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { log } from '@/lib/logger';
-import { Sparkles, Loader2, Check, MessageCircle, HelpCircle, X, AlertTriangle } from 'lucide-react';
+import { Sparkles, Loader2, Check, MessageCircle, HelpCircle, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
@@ -10,7 +10,6 @@ import { useToast } from '@/hooks/ui/use-toast';
 import { useAiRequestGeneration } from '@/lib/aiRequest/context';
 import { mascararParaIA } from '@/hooks/copilot/useDataMasking';
 import { TransparencyLabel } from '@/components/copilot/TransparencyLabel';
-import { registrarDesfechoDaSugestao } from '@/lib/aiSuggestionOutcome';
 
 /**
  * SL-063 — chips de tom da sugestão. Cada clique RE-GERA a sugestão pedindo o
@@ -27,17 +26,6 @@ const TONE_CHIPS = [
 
 type ToneChipKey = typeof TONE_CHIPS[number]['key'];
 
-/**
- * IA-074 — texto do aviso, por tipo de promessa. Espelha
- * `AI074_AVISO_NAO_CONFIRMADO` em `supabase/functions/_shared/ai-verificador-promessas.ts`
- * (a Edge não é importável pelo bundle); divergir aqui é aviso errado na tela.
- */
-const AVISO_PROMESSA: Record<SuggestionPromise, string> = {
-  estoque: 'Promete disponibilidade em estoque sem confirmação do sistema. Confira antes de enviar.',
-  entrega: 'Promete prazo ou data de entrega sem confirmação do sistema. Confira antes de enviar.',
-  desconto: 'Promete desconto ou condição comercial sem confirmação. Confira antes de enviar.',
-};
-
 interface Message {
   id: string;
   content: string;
@@ -52,13 +40,6 @@ interface Suggestion {
   source?: string | null;
 }
 
-/**
- * IA-074 — promessa que o servidor não conseguiu confirmar contra fonte. O
- * verificador marca a sugestão e a interface é OBRIGADA a avisar antes do envio:
- * sem o aviso, o atendente manda "tem em estoque" sem nada confirmar.
- */
-type SuggestionPromise = 'estoque' | 'entrega' | 'desconto';
-
 interface AISuggestionsProps {
   messages: Message[];
   contactName: string;
@@ -70,8 +51,8 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
-  // IA-074 — conferência de promessas vinda do servidor, na ordem das sugestões.
-  const [promises, setPromises] = useState<Array<{ unverified: SuggestionPromise[] }>>([]);
+  // IA-074: por tipo de sugestão, o que ela afirma sem base no contexto do contato.
+  const [promessasNaoConfirmadas, setPromessasNaoConfirmadas] = useState<Map<string, string[]>>(new Map());
   const [activeTone, setActiveTone] = useState<ToneChipKey | null>(null);
   const { toast } = useToast();
 
@@ -85,65 +66,20 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
     invalidate: invalidateRequests,
   } = useAiRequestGeneration({ contactId: contactId ?? '', periodKey: 'current' });
 
-  // IA-060 — a geração em tela guarda o que a RPC de utilidade precisa saber:
-  // de qual requisição veio, quanto demorou e se a decisão já foi registrada.
-  const geracaoRef = useRef<{ requestId: string; contactId: string | null; startedAt: number } | null>(null);
-  const desfechoRegistradoRef = useRef(false);
-  // Espelho de suggestions para as decisões registradas fora do ciclo de render.
-  const sugestoesVisiveisRef = useRef<Suggestion[]>([]);
-
-  /**
-   * IA-060 — registra o desfecho e impede contagem dupla: o cleanup de desmontar
-   * roda depois do clique que fecha o painel, e sem a trava um aceite viraria
-   * também um descarte.
-   */
-  const registrarDesfecho = (
-    event: 'accepted' | 'discarded',
-    extra: { suggestionIndex?: number; suggestionType?: string; discardReason?: 'fechou' | 'regerou' | 'trocou_contato' | 'desmontou' },
-  ) => {
-    const geracao = geracaoRef.current;
-    if (!geracao || desfechoRegistradoRef.current) return;
-    desfechoRegistradoRef.current = true;
-    geracaoRef.current = null;
-    registrarDesfechoDaSugestao({
-      requestId: geracao.requestId,
-      event,
-      contactId: geracao.contactId,
-      ...extra,
-      ...(event === 'accepted' ? { latencyMs: Math.max(0, Date.now() - geracao.startedAt) } : {}),
-    });
-  };
-
   useEffect(() => {
     // Troca de contato invalida a requisição em voo e zera as sugestões do
     // contato anterior — o painel pode continuar aberto, mas nunca mostra nem
     // deixa "Usar" aplicar um texto que pertence a outro contato.
-    // IA-060: sugestão do contato anterior que some da tela conta como descarte.
-    if (sugestoesVisiveisRef.current.length > 0) registrarDesfecho('discarded', { discardReason: 'trocou_contato' });
-    invalidateRequests();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reset de estado ancorado na identidade do contato; o hook de geração já vive fora do React.
+    invalidateRequests();
     setSuggestions([]);
-    sugestoesVisiveisRef.current = [];
+    setPromessasNaoConfirmadas(new Map());
     setIsLoading(false);
   }, [contactId, invalidateRequests]);
 
   useEffect(() => {
     // Desmontar (troca de aba) também descarta resposta que ainda não chegou.
-    // IA-060: sugestão visível que desaparece com o desmonte conta como descarte.
-    return () => {
-      invalidateRequests();
-      if (desfechoRegistradoRef.current || !geracaoRef.current) return;
-      if (sugestoesVisiveisRef.current.length === 0) { geracaoRef.current = null; return; }
-      const geracao = geracaoRef.current;
-      desfechoRegistradoRef.current = true;
-      geracaoRef.current = null;
-      registrarDesfechoDaSugestao({
-        requestId: geracao.requestId,
-        event: 'discarded',
-        contactId: geracao.contactId,
-        discardReason: 'desmontou',
-      });
-    };
+    return () => { invalidateRequests(); };
   }, [invalidateRequests]);
 
   const fetchSuggestions = async (tone: ToneChipKey | null) => {
@@ -155,9 +91,6 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
       });
       return;
     }
-
-    // IA-060 — sugestões na tela substituídas por outra geração = descarte "regerou".
-    if (sugestoesVisiveisRef.current.length > 0) registrarDesfecho('discarded', { discardReason: 'regerou' });
 
     const request = beginRequest();
     const previousTone = activeTone;
@@ -200,25 +133,18 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
       if (!Array.isArray(data?.suggestions) || data.suggestions.length === 0) {
         throw new Error('A IA não devolveu sugestões. Tente novamente.');
       }
-      // IA-060 — registra a geração do clique (id opaco + contagem), sem texto.
-      desfechoRegistradoRef.current = false;
-      geracaoRef.current = { requestId: request.requestId, contactId: contactId ?? null, startedAt: Date.now() };
-      registrarDesfechoDaSugestao({
-        requestId: request.requestId,
-        event: 'generated',
-        contactId,
-        suggestionCount: data.suggestions.length,
-      });
-
       setSuggestions(data.suggestions);
-      sugestoesVisiveisRef.current = data.suggestions;
-      // IA-074: resposta antiga do servidor (sem o campo) deixa a lista vazia —
-      // a ausência de conferência não vira "confirmado".
-      setPromises(
-        Array.isArray(data?.promises) && data.promises.length === data.suggestions.length
-          ? data.promises.map((p: { unverified?: SuggestionPromise[] }) => ({ unverified: p?.unverified ?? [] }))
-          : data.suggestions.map(() => ({ unverified: [] as SuggestionPromise[] })),
-      );
+      // IA-074: a IA pode prometer estoque/prazo que o contexto do contato não confirma.
+      // O backend já devolve o que não foi confirmado por sugestão; guardamos por tipo.
+      const mapa = new Map<string, string[]>();
+      if (Array.isArray(data?.promises)) {
+        for (const p of data.promises as { tipo?: string; unverified?: string[] }[]) {
+          if (p?.tipo && Array.isArray(p.unverified) && p.unverified.length > 0) {
+            mapa.set(p.tipo, p.unverified);
+          }
+        }
+      }
+      setPromessasNaoConfirmadas(mapa);
     } catch (err) {
       if (!isRequestCurrent(request)) return;
       const error = err instanceof Error ? err : new Error('Unknown error');
@@ -237,14 +163,11 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
     }
   };
 
-  const handleSelect = (suggestion: Suggestion, index: number) => {
-    // IA-060 — aceite antes de fechar: índice e tipo da opção escolhida, sem o texto.
-    registrarDesfecho('accepted', { suggestionIndex: index, suggestionType: suggestion.type });
-    onSelectSuggestion(suggestion.text);
+  const handleSelect = (text: string) => {
+    onSelectSuggestion(text);
     setIsOpen(false);
     setSuggestions([]);
-    sugestoesVisiveisRef.current = [];
-    setPromises([]);
+    setPromessasNaoConfirmadas(new Map());
   };
 
   const getIcon = (type: string) => {
@@ -304,11 +227,7 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
                 size="icon"
                 aria-label="Fechar sugestões"
                 className="h-6 w-6 [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:min-h-[44px]"
-                onClick={() => {
-                  // IA-060 — fechar com sugestão na tela é descarte explícito.
-                  if (sugestoesVisiveisRef.current.length > 0) registrarDesfecho('discarded', { discardReason: 'fechou' });
-                  setIsOpen(false);
-                }}
+                onClick={() => setIsOpen(false)}
               >
                 <X className="h-4 w-4" />
               </Button>
@@ -330,7 +249,7 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.1 }}
-                      onClick={() => handleSelect(suggestion, index)}
+                      onClick={() => handleSelect(suggestion.text)}
                       className="w-full text-left p-3 rounded-lg bg-background hover:bg-primary/10 border border-transparent hover:border-primary/30 transition-all group"
                     >
                       <div className="flex items-center gap-2 mb-1">
@@ -350,16 +269,14 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
                           📚 Fonte: {suggestion.source}
                         </p>
                       )}
-                      {promises[index]?.unverified.length > 0 && (
-                        <div
+                      {(promessasNaoConfirmadas.get(suggestion.type)?.length ?? 0) > 0 && (
+                        <p
                           data-testid="ia074-aviso-promessa"
-                          className="mt-2 flex items-start gap-1.5 rounded-md border border-warning/40 bg-warning/10 px-2 py-1.5"
+                          className="text-2xs text-amber-600 dark:text-amber-400 mt-1 flex items-start gap-1"
                         >
-                          <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5 text-warning" aria-hidden="true" />
-                          <span className="text-3xs leading-relaxed text-foreground">
-                            {promises[index].unverified.map((t) => AVISO_PROMESSA[t]).join(' ')}
-                          </span>
-                        </div>
+                          ⚠️ Confira antes de enviar: {promessasNaoConfirmadas.get(suggestion.type)!.join(' e ')} sem
+                          confirmação no cadastro do contato.
+                        </p>
                       )}
                     </motion.button>
                   ))}

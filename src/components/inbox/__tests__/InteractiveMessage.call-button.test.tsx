@@ -5,10 +5,9 @@
  * sem ícone e o clique não abria o discador.
  *
  * Prova (vermelho antes / verde depois): clicar num botão type='call' abre a
- * ligação, e o alias legado 'phone' continua funcionando.
- *
- * O destino mudou depois: a ligação sai pela central (Hello V3) em vez do
- * discador do aparelho do atendente, para ficar gravada e registrada.
+ * chamada pela central (Hello) com o número, e o alias legado 'phone' continua
+ * funcionando. `tel:` só sobra como fallback quando o número não é discável —
+ * ligar direto pelo aparelho sai sem gravação e sem histórico.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
@@ -34,36 +33,35 @@ describe('InteractiveMessageDisplay — botão de ligação (R2-INB-003)', () =>
     vi.unstubAllGlobals();
   });
 
-  const URL_CENTRAL =
-    'https://hello-v3.vercel.app/calls?tel=5511999990001&origem=zapp&nome=Ligar+agora';
-
-  it("abre a central para o tipo canônico 'call'", () => {
+  it("abre o discador para o tipo canônico 'call'", () => {
     render(<InteractiveMessageDisplay interactive={mensagem('call')} isSent={false} />);
     screen.getByRole('button', { name: /ligar agora/i }).click();
 
-    expect(openSpy).toHaveBeenCalledWith(URL_CENTRAL, '_blank', 'noopener,noreferrer');
+    expect(openSpy).toHaveBeenCalledTimes(1);
+    const [url, alvo] = openSpy.mock.calls[0] as [string, string];
+    expect(url).toContain('/calls?');
+    expect(url).toContain('tel=5511999990001');
+    expect(url).toContain('origem=zapp');
+    expect(alvo).toBe('_blank');
   });
 
   it("mantém o alias legado 'phone' funcionando", () => {
     render(<InteractiveMessageDisplay interactive={mensagem('phone')} isSent={false} />);
     screen.getByRole('button', { name: /ligar agora/i }).click();
 
-    expect(openSpy).toHaveBeenCalledWith(URL_CENTRAL, '_blank', 'noopener,noreferrer');
+    expect(openSpy).toHaveBeenCalledTimes(1);
+    expect(openSpy.mock.calls[0][0]).toContain('tel=5511999990001');
   });
 
-  it('não abre nada quando o número do botão está incompleto', () => {
-    render(
-      <InteractiveMessageDisplay
-        interactive={{
-          type: 'buttons' as const,
-          body: 'Fale com o time',
-          buttons: [{ id: 'btn_1', title: 'Ligar agora', type: 'call', phoneNumber: '1234' }],
-        }}
-        isSent={false}
-      />,
-    );
+  it('número não discável cai no discador do aparelho em vez de link quebrado', () => {
+    const semNumero = {
+      type: 'buttons' as const,
+      body: 'Fale com o time',
+      buttons: [{ id: 'btn_1', title: 'Ligar agora', type: 'call' as const, phoneNumber: 'abc' }],
+    };
+    render(<InteractiveMessageDisplay interactive={semNumero} isSent={false} />);
     screen.getByRole('button', { name: /ligar agora/i }).click();
 
-    expect(openSpy).not.toHaveBeenCalled();
+    expect(openSpy).toHaveBeenCalledWith('tel:abc', '_self');
   });
 });

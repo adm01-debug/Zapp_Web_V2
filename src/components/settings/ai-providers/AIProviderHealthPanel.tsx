@@ -45,6 +45,55 @@ function percentil(valores: number[], p: number): number | null {
     : Math.round(ordenados[base] + resto * (proximo - ordenados[base]));
 }
 
+/** IA-057 — linha da visão por provedor. */
+export interface DesempenhoPorProvedor {
+  provedor: string;
+  chamadas: number;
+  sucessos: number;
+  falhas: number;
+  fallbacks: number;
+  /** Sucessos / (sucessos + falhas). Fallback conta como atendimento, não como desfecho próprio. */
+  disponibilidade: number;
+  p50: number | null;
+  semMedicao: number;
+}
+
+/**
+ * IA-057 — a saúde global escondia qual provedor puxa o número para baixo.
+ * Agrupa por `metadata.provider_type` (mesma chave da lista de chamadas).
+ */
+export function agregarPorProvedor(logs: UsageLog[]): DesempenhoPorProvedor[] {
+  const grupos = new Map<string, UsageLog[]>();
+  for (const log of logs) {
+    const chave = ((log.metadata as Record<string, unknown> | null)?.provider_type as string) || 'lovable_ai';
+    const atual = grupos.get(chave);
+    if (atual) atual.push(log);
+    else grupos.set(chave, [log]);
+  }
+
+  return Array.from(grupos.entries())
+    .map(([provedor, itens]) => {
+      const sucessos = itens.filter(l => l.status === 'success').length;
+      const falhas = itens.filter(l => l.status === 'error').length;
+      const fallbacks = itens.filter(l => l.status === 'fallback').length;
+      const duracoes = itens
+        .map(l => l.duration_ms)
+        .filter((d): d is number => typeof d === 'number' && Number.isFinite(d));
+      const comDesfecho = sucessos + falhas;
+      return {
+        provedor,
+        chamadas: itens.length,
+        sucessos,
+        falhas,
+        fallbacks,
+        disponibilidade: comDesfecho > 0 ? Math.round((sucessos / comDesfecho) * 100) : 0,
+        p50: percentil(duracoes, 0.5),
+        semMedicao: itens.length - duracoes.length,
+      };
+    })
+    .sort((a, b) => b.chamadas - a.chamadas);
+}
+
 export function AIProviderHealthPanel() {
   const desde = subHours(new Date(), HORAS_DA_JANELA).toISOString();
 
@@ -245,6 +294,8 @@ export function AIProviderHealthPanel() {
     );
   }
 
+  const porProvedor = agregarPorProvedor(recentLogs);
+
   return (
     <Card className="border-border/60">
       <CardHeader className="pb-3">
@@ -287,6 +338,50 @@ export function AIProviderHealthPanel() {
           {semMedicaoDeDuracao > 0 && <> • {semMedicaoDeDuracao} sem medição de duração (não contadas como 0ms)</>}
           {recuperadasPorFallback > 0 && <> • {recuperadasPorFallback} atendidas por fallback contam como recuperação, não como erro</>}
         </p>
+
+        {/* IA-057 — visão por provedor: qual deles puxa a saúde global para baixo. */}
+        {porProvedor.length > 0 && (
+          <div className="space-y-1.5">
+            <p className="text-xs text-muted-foreground font-medium flex items-center gap-1.5">
+              <Sparkles className="w-3 h-3" /> Desempenho por provedor
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-border/50">
+              <table className="w-full text-xs">
+                <thead>
+                  <tr className="border-b border-border/50 text-muted-foreground">
+                    <th scope="col" className="px-2 py-1.5 text-left font-medium">Provedor</th>
+                    <th scope="col" className="px-2 py-1.5 text-right font-medium">Chamadas</th>
+                    <th scope="col" className="px-2 py-1.5 text-right font-medium">Falhas</th>
+                    <th scope="col" className="px-2 py-1.5 text-right font-medium">Disponibilidade</th>
+                    <th scope="col" className="px-2 py-1.5 text-right font-medium">p50</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {porProvedor.map(p => (
+                    <tr key={p.provedor} className="border-b border-border/30 last:border-0">
+                      <td className="px-2 py-1.5">
+                        {p.provedor}
+                        {p.fallbacks > 0 && (
+                          <span className="ml-1.5 text-3xs text-muted-foreground">
+                            {p.fallbacks} fallback
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-2 py-1.5 text-right">{p.chamadas}</td>
+                      <td className="px-2 py-1.5 text-right">{p.falhas}</td>
+                      <td className={cn('px-2 py-1.5 text-right font-medium', p.disponibilidade >= 95 ? 'text-emerald-500' : p.disponibilidade >= 80 ? 'text-amber-500' : 'text-destructive')}>
+                        {p.disponibilidade}%
+                      </td>
+                      <td className="px-2 py-1.5 text-right text-muted-foreground">
+                        {p.p50 === null ? 'sem medição' : `${p.p50}ms`}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
 
         {/* Recent calls log */}
         <div className="space-y-1.5 max-h-48 overflow-y-auto">

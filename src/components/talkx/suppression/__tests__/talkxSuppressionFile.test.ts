@@ -99,9 +99,7 @@ describe('telefoneValido / chaveDoTelefone', () => {
 
 describe('parseSuppressionTxt (X183)', () => {
   it('lê um telefone por linha e ignora cabeçalho/comentário', () => {
-    const rows = parseSuppressionTxt(
-      'telefone\n+55 11 91234-5678\n11987654321\n\n# lote de outubro\n',
-    );
+    const rows = parseSuppressionTxt('telefone\n+55 11 91234-5678\n11987654321\n\n# lote de outubro\n');
 
     expect(rows.map((r) => r.telefone)).toEqual(['+55 11 91234-5678', '11987654321']);
     expect(rows.every((r) => r.problema === undefined)).toBe(true);
