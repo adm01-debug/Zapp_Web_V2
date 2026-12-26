@@ -209,6 +209,13 @@ export function useCreateDepartmentInvite(departmentId: string) {
   });
 }
 
+/**
+ * Revoga o convite pela RPC `public.delete_department_invite(p_invite_id)` (migration
+ * 20261212000100). O cliente nao escreve mais em `department_audit_logs`: a policy de
+ * INSERT foi revogada em 20261107143000 e o insert direto falhava em silencio, apagando
+ * o registro de auditoria da revogacao (`actorName` fica na assinatura por compatibilidade
+ * com quem chama; o ator da auditoria e resolvido dentro da RPC).
+ */
 export function useDeleteDepartmentInvite(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
@@ -222,6 +229,12 @@ export function useDeleteDepartmentInvite(departmentId: string) {
   });
 }
 
+/**
+ * Move o perfil para o departamento pela RPC `public.add_department_member` (migration
+ * 20261212000100): a RPC atualiza `profiles.department_id` e grava a auditoria
+ * `member_added` na mesma transacao. Antes o hook fazia UPDATE + insert de auditoria e
+ * o insert era recusado pela RLS (sem policy de INSERT), sem erro visivel.
+ */
 export function useAddDepartmentMember(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
@@ -240,6 +253,12 @@ export function useAddDepartmentMember(departmentId: string) {
   });
 }
 
+/**
+ * Tira o perfil do departamento pela RPC `public.remove_department_member` (migration
+ * 20261212000100), que atualiza `profiles.department_id` e grava a auditoria
+ * `member_removed`. A RPC recusa remover a si mesmo (`cannot_remove_self`) e perfil que
+ * nao esta naquele departamento.
+ */
 export function useRemoveDepartmentMember(departmentId: string) {
   const qc = useQueryClient();
   return useMutation({
