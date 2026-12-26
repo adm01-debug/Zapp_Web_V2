@@ -3,6 +3,12 @@ import { render, screen, fireEvent } from '@testing-library/react';
 
 import { RadarPhase8to15Panel } from '../RadarPhase8to15Panel';
 
+// CV-087: o Radar lê o estado do contato (useContactCrmAttributes, React Query)
+// para a estimativa de frete. Dublado para não exigir QueryClientProvider.
+vi.mock('@/hooks/crm/useContactCrmAttributes', () => ({
+  useContactCrmAttributes: () => ({ data: null, isLoading: false, isError: false, error: null }),
+}));
+
 describe('CV-084/116 — guarda de negociação e urgência honesta no RADAR fases 8-15', () => {
   it('2+ concessões do vendedor sem reciprocidade do cliente mostra a guarda de negociação', () => {
     const onInsertText = vi.fn();

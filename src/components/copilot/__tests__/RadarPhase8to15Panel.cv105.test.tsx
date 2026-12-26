@@ -5,6 +5,12 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 // card são os reais — o teste prova que o pedido do atendente chega à edge
 // `ai-product-recommendation` e que a resposta volta para a tela.
 const edge = vi.hoisted(() => ({ invokeEdge: vi.fn() }));
+// CV-087: o Radar lê o estado do contato (useContactCrmAttributes, React Query)
+// para a estimativa de frete. Dublado para não exigir QueryClientProvider.
+vi.mock('@/hooks/crm/useContactCrmAttributes', () => ({
+  useContactCrmAttributes: () => ({ data: null, isLoading: false, isError: false, error: null }),
+}));
+
 vi.mock('@/lib/invokeEdge', () => ({ invokeEdge: edge.invokeEdge }));
 
 import { RadarPhase8to15Panel } from '../RadarPhase8to15Panel';

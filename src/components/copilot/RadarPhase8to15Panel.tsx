@@ -34,6 +34,10 @@ import { useCopilotSupervisor, type CopilotInsight } from '@/hooks/copilot/useCo
 // Fases 8-15 mas nunca montados em nenhum painel.
 import { useNegotiationGuard } from '@/hooks/copilot/useNegotiationGuard';
 import { useHonestUrgency } from '@/hooks/copilot/useHonestUrgency';
+import { useTradeOffer } from '@/hooks/copilot/useTradeOffer';
+import { useMinQuantityAlternative } from '@/hooks/copilot/useMinQuantityAlternative';
+import { useFreightEstimate } from '@/hooks/copilot/useFreightEstimate';
+import { useContactCrmAttributes } from '@/hooks/crm/useContactCrmAttributes';
 
 import { ObjectionHandlerCard } from './ObjectionHandlerCard';
 import { DiscountGuardrailBanner } from './DiscountGuardrailBanner';
@@ -46,7 +50,7 @@ import { CoachingTipBanner } from './CoachingTipBanner';
 import { ProductRecommendationCard } from './ProductRecommendationCard';
 
 import { useCallback, useMemo, useState } from 'react';
-import { AlertTriangle, Clock, Ear, Flame, MessageCircle, MessageSquareWarning, Scale, Shield, ShieldAlert, Target, Zap } from 'lucide-react';
+import { AlertTriangle, Clock, Ear, Flame, Handshake, MessageCircle, MessageSquareWarning, Package, Scale, Shield, ShieldAlert, Target, Truck, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface RadarPhase8to15PanelProps {
@@ -145,6 +149,10 @@ export function RadarPhase8to15Panel({
     daysUntilEvent: deadline.daysUntilEvent,
     productionDays: deadline.productionDays,
   });
+  const tradeOffer = useTradeOffer({ clientText: lastClientMessage });
+  const minQtyAlternative = useMinQuantityAlternative({ lastClientMessage });
+  const crmAttributes = useContactCrmAttributes(contactId);
+  const freightEstimate = useFreightEstimate({ stateCode: crmAttributes.data?.state ?? null });
   // CV-105 — recomendação por IA. Fica sob demanda de propósito: cada clique é
   // uma chamada de edge paga, então o card só pede o payload quando o atendente
   // aperta. O gatilho é a última mensagem do cliente, a mesma fonte do resto
@@ -180,7 +188,10 @@ export function RadarPhase8to15Panel({
     biasCheck.hasIssues ||
     supervisor.totalInsights > 1 ||
     negotiationGuard.alert ||
-    honestUrgency.hasRealUrgency;
+    honestUrgency.hasRealUrgency ||
+    tradeOffer.triggered ||
+    minQtyAlternative !== null ||
+    freightEstimate.available;
 
   if (!hasContent) return null;
 
@@ -362,6 +373,58 @@ export function RadarPhase8to15Panel({
           >
             Usar chamada para ação
           </button>
+        </div>
+      )}
+
+      {/* Oferta de troca de valor (CV-076) */}
+      {tradeOffer.triggered && (
+        <div className="rounded-lg border border-orange-500/30 bg-orange-50/50 dark:bg-orange-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <Handshake className="w-3.5 h-3.5 shrink-0 text-orange-500" />
+            <span className="text-xs font-medium text-foreground/80">Peça algo em troca da concessão</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{tradeOffer.tradeScript}</p>
+          <ul className="mt-1 space-y-0.5">
+            {tradeOffer.tradeOptions.map((opt) => (
+              <li key={opt} className="text-xs text-muted-foreground">• {opt}</li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            className="mt-1 text-xs text-primary hover:underline"
+            onClick={() => onInsertText(tradeOffer.tradeScript)}
+          >
+            Usar script de troca
+          </button>
+        </div>
+      )}
+
+      {/* Alternativa de quantidade mínima (CV-078) */}
+      {minQtyAlternative && (
+        <div className="rounded-lg border border-indigo-500/30 bg-indigo-50/50 dark:bg-indigo-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <Package className="w-3.5 h-3.5 shrink-0 text-indigo-500" />
+            <span className="text-xs font-medium text-foreground/80">Quantidade abaixo do mínimo</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{minQtyAlternative.draftLine}</p>
+          <button
+            type="button"
+            className="mt-1 text-xs text-primary hover:underline"
+            onClick={() => onInsertText(minQtyAlternative.draftLine)}
+          >
+            Usar sugestão
+          </button>
+        </div>
+      )}
+
+      {/* Estimativa de frete (CV-087) */}
+      {freightEstimate.available && (
+        <div className="rounded-lg border border-cyan-500/30 bg-cyan-50/50 dark:bg-cyan-900/10 p-2.5">
+          <div className="flex items-center gap-1.5">
+            <Truck className="w-3.5 h-3.5 shrink-0 text-cyan-500" />
+            <span className="text-xs font-medium text-foreground/80">Frete estimado: {freightEstimate.estimatedRange}</span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">{freightEstimate.note}</p>
         </div>
       )}
 
