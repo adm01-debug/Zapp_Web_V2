@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "04a78d2d20ccc67001abe9f8eecdd57d9f916c15",
+  "sha": "336c4419c07dc8d0fa8eb7fbf1d10e384ea9b9cb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-26 04:57 UTC",
+  "generated_at": "2026-12-26 05:09 UTC",
   "files_total": 15505,
   "code_files": 8916,
-  "code_lines": 1362830
+  "code_lines": 1362895
  },
  "version": "1.3.2",
- "facts_hash": "bdcc067e2c34ce36",
+ "facts_hash": "2225da8a2e325d0b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93864,7 +93864,7 @@
   {
    "module": "src/components",
    "files": 2528,
-   "lines": 426633,
+   "lines": 426698,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -212267,6 +212267,22 @@
    {
     "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
     "name": "compara pelo DDD + número, com ou sem o 55 na frente"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "parseSuppressionTxt (X183)"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "lê um telefone por linha e ignora cabeçalho/comentário"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "aceita tab e "
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    "name": "marca telefone inválido e repetido em vez de importar em silêncio"
    },
    {
     "file": "src/components/talkx/suppression/__tests__/talkxSuppressionLedger.test.ts",
@@ -400993,7 +401009,7 @@
   },
   "src/components/talkx/suppression/SuppressionImportDialog.tsx": {
    "path": "src/components/talkx/suppression/SuppressionImportDialog.tsx",
-   "lines": 273,
+   "lines": 277,
    "exports": [
     "interface SuppressionImportPayload",
     "function SuppressionImportDialog"
@@ -401035,7 +401051,7 @@
   },
   "src/components/talkx/suppression/talkxSuppressionFile.ts": {
    "path": "src/components/talkx/suppression/talkxSuppressionFile.ts",
-   "lines": 161,
+   "lines": 193,
    "exports": [
     "const SUPPRESSION_FILE_MAX_BYTES",
     "const SUPPRESSION_FILE_MAX_ROWS",
@@ -401043,6 +401059,7 @@
     "function telefoneValido",
     "function chaveDoTelefone",
     "function parseSuppressionFile",
+    "function parseSuppressionTxt",
     "interface SuppressionExportRow",
     "function serializeSuppressionCsv",
     "function baixarListaDeSupressao",
@@ -401122,7 +401139,7 @@
   },
   "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts": {
    "path": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
-   "lines": 98,
+   "lines": 127,
    "is_test": true,
    "doc": "E53 — planilha da lista de supressão. O que o inventário cobrava: a importação em massa só existia um contato por vez, e não havia como tirar a lista da tela. Aqui fica travado o contrato do arquivo: cabeçalho em português ou inglês, separador do Excel pt-BR (`;`) e do americano (`,`), telefone com …",
    "tests": [
@@ -401138,7 +401155,11 @@
     "protege célula com ponto e vírgula e achata quebra de linha",
     "telefoneValido / chaveDoTelefone",
     "exige 10 a 15 dígitos",
-    "compara pelo DDD + número, com ou sem o 55 na frente"
+    "compara pelo DDD + número, com ou sem o 55 na frente",
+    "parseSuppressionTxt (X183)",
+    "lê um telefone por linha e ignora cabeçalho/comentário",
+    "aceita tab e ",
+    "marca telefone inválido e repetido em vez de importar em silêncio"
    ]
   },
   "src/components/talkx/suppression/__tests__/talkxSuppressionLedger.test.ts": {
@@ -491108,10 +491129,21 @@
   }
  },
  "git": {
-  "sha": "04a78d2d20ccc67001abe9f8eecdd57d9f916c15",
+  "sha": "336c4419c07dc8d0fa8eb7fbf1d10e384ea9b9cb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "336c4419",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(talkx): import de TXT na lista de supressao (resgate X183/w4116) (#4604)",
+    "files": [
+     "src/components/talkx/suppression/SuppressionImportDialog.tsx",
+     "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+     "src/components/talkx/suppression/talkxSuppressionFile.ts"
+    ]
+   },
    {
     "sha": "04a78d2d",
     "date": "2026-12-25",
@@ -491439,27 +491471,12 @@
     "files": [
      "supabase/migrations/20261219286000_rebalance_fila_guarda_sem_substituto.sql"
     ]
-   },
-   {
-    "sha": "ea9d216b",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(diagnosticos): mostra histórico de reconexões de instância (#4491)",
-    "files": [
-     "ESTADO.md",
-     "src/components/diagnostics/ConnectionHealthPanel.tsx",
-     "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
     5
-   ],
-   [
-    "ESTADO.md",
-    3
    ],
    [
     "supabase/functions/external-send-message/index.test.ts",
@@ -491470,8 +491487,24 @@
     2
    ],
    [
+    "ESTADO.md",
+    2
+   ],
+   [
     "supabase/schema-catalog.json",
     2
+   ],
+   [
+    "src/components/talkx/suppression/SuppressionImportDialog.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
+    1
+   ],
+   [
+    "src/components/talkx/suppression/talkxSuppressionFile.ts",
+    1
    ],
    [
     "e2e/a11y-dashboard-abas.spec.ts",
@@ -491519,18 +491552,6 @@
    ],
    [
     "docs/pendencias/melhorar-busca-textual-ia084.md",
-    1
-   ],
-   [
-    "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md",
-    1
-   ],
-   [
-    "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-12-25.md",
-    1
-   ],
-   [
-    "docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md",
     1
    ]
   ]

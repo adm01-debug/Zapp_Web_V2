@@ -15864,11 +15864,11 @@
   {
    "arquivo": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
    "tipo": "unit",
-   "linhas": 98,
+   "linhas": 127,
    "testa": [
     "src/components/talkx/suppression/talkxSuppressionFile.ts"
    ],
-   "casos": 10
+   "casos": 13
   },
   {
    "arquivo": "src/components/talkx/suppression/__tests__/talkxSuppressionLedger.test.ts",

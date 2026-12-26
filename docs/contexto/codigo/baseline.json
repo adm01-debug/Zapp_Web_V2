@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "04a78d2d20ccc67001abe9f8eecdd57d9f916c15",
+  "commit": "336c4419c07dc8d0fa8eb7fbf1d10e384ea9b9cb",
   "branch": "main",
-  "data_commit": "2026-12-25T21:40:32Z",
+  "data_commit": "2026-12-26T04:44:59Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "336c4419",
+    "data": "2026-12-26",
+    "assunto": "feat(talkx): import de TXT na lista de supressao (resgate X183/w4116) (#4604)"
+   },
    {
     "sha": "04a78d2d",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "32fbdfa8",
     "data": "2026-12-24",
     "assunto": "fix(sla): painel conta o mesmo contato duas vezes por alerta não colapsado (#4332)"
-   },
-   {
-    "sha": "9642debd",
-    "data": "2026-12-24",
-    "assunto": "fix(sla): duas RPCs gravavam SLA sem checar quem chamou (#4329)"
    }
   ],
-  "arquivos_mudados_7d": 473,
+  "arquivos_mudados_7d": 476,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 815
+    "mudancas": 809
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 487
+    "mudancas": 490
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15641,
   "arquivos_codigo": 5722,
-  "linhas_codigo": 1052582,
+  "linhas_codigo": 1052647,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2528,
-   "linhas": 426633
+   "linhas": 426698
   },
   "src/config": {
    "arquivos": 3,
