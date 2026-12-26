@@ -16,6 +16,7 @@ import {
   direcaoDaChamada,
   deveNotificarChamada,
   instanteDaChamada,
+  motivoDoFimDaChamada,
   normalizeEvolutionCallStatus,
 } from "../notification-events.ts";
 import type { EvolutionDbClient } from "../evolution-types.ts";
@@ -64,10 +65,10 @@ function lerFixture(nome: string): { event: string; instance: string; data: Reco
 }
 
 const CASOS = [
-  { arquivo: "evolution-call-offer.json", status: "ringing", notifica: true },
-  { arquivo: "evolution-call-accept.json", status: "answered", notifica: false },
-  { arquivo: "evolution-call-reject.json", status: "missed", notifica: false },
-  { arquivo: "evolution-call-terminate.json", status: "ended", notifica: false },
+  { arquivo: "evolution-call-offer.json", status: "ringing", notifica: true, motivo: null },
+  { arquivo: "evolution-call-accept.json", status: "answered", notifica: false, motivo: null },
+  { arquivo: "evolution-call-reject.json", status: "missed", notifica: false, motivo: "declined" },
+  { arquivo: "evolution-call-terminate.json", status: "ended", notifica: false, motivo: null },
 ];
 
 for (const caso of CASOS) {
@@ -87,8 +88,45 @@ for (const caso of CASOS) {
     assertEquals(rpcCalls[0].args.p_direction, "inbound");
     assertEquals(rpcCalls[0].args.p_contact_id, CONTATO.id);
     assertEquals(rpcCalls[0].args.p_whatsapp_connection_id, CONEXAO.id);
+    // E052: o motivo do fim viaja separado do status; reject deixa de virar 'missed' puro.
+    assertEquals(rpcCalls[0].args.p_end_reason, caso.motivo);
   });
 }
+
+// E052: as fixtures cobrem offer/accept/reject/terminate. Os tres status abaixo não
+// têm fixture própria e são exercitados pela mesma fixture com `status` trocado.
+const CASOS_FIM = [
+  { status: "timeout", esperado: "no_answer" },
+  { status: "missed", esperado: "no_answer" },
+  { status: "busy", esperado: "busy" },
+  { status: "failed", esperado: "failed" },
+  { status: "reject", esperado: "declined" },
+];
+
+for (const fim of CASOS_FIM) {
+  Deno.test(`E052 status '${fim.status}' grava p_end_reason='${fim.esperado}'`, async () => {
+    const { client, rpcCalls } = makeStubClient();
+    const fixture = lerFixture("evolution-call-terminate.json");
+
+    await handleCallEvent(client, fixture.instance, { ...fixture.data, status: fim.status });
+
+    assertEquals(rpcCalls.length, 1);
+    assertEquals(rpcCalls[0].args.p_end_reason, fim.esperado);
+  });
+}
+
+Deno.test("E052 'ended' e 'terminate' NÃO inventam motivo: quem desligou é decisão de negócio", () => {
+  assertEquals(motivoDoFimDaChamada("ended"), null);
+  assertEquals(motivoDoFimDaChamada("terminate"), null);
+  assertEquals(motivoDoFimDaChamada("offer"), null);
+  assertEquals(motivoDoFimDaChamada(""), null);
+  assertEquals(motivoDoFimDaChamada(null), null);
+  assertEquals(motivoDoFimDaChamada(42), null);
+  // 'timeout' fica fora do mapa do provedor de propósito: close_stale_calls usa
+  // esse valor para marcar que o fim veio do varredor, não do webhook.
+  assertEquals(motivoDoFimDaChamada("timeout"), "no_answer");
+  assertEquals(motivoDoFimDaChamada("Missed"), "no_answer");
+});
 
 Deno.test("T25 chamada de SAÍDA (fromMe) não gera notificação de chamada recebida", async () => {
   const { client, rpcCalls } = makeStubClient();
