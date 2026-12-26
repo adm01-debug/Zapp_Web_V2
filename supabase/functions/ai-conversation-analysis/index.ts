@@ -7,7 +7,7 @@ import { ConversationAnalysisOutput, buildAiEnvelope, parseModelOutput } from ".
 import { parseJsonObject } from "../_shared/ai-json.ts";
 import { extractUserIdFromRequest } from "../_shared/ai-usage.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
-import { computeConversationTiming, CHURN_RISK_TOOL_SCHEMA, CONVERSATION_STATUS_TOOL_SCHEMA, KEY_POINTS_TOOL_SCHEMA, NEXT_STEPS_TOOL_SCHEMA, SENTIMENT_TOOL_SCHEMA, type ConversationToolDefinition, applyVocabularyConversion, buildConversationModelBody, buildConversationText, collectValueIssues, contractRejectionEvidence, conversationAnalysisRecord, conversationPersistFailureResponse, conversationRunResponse, formatOperationalContext, hasOperationalContext, loadContactProjectionVersion, loadContactPromptContext, loadOperationalContext, type OperationalPromptContext, loadPeriodMessages, noModelPayloadResponse, persistConversationAnalysisGuarded, projectionGuardArgs, requestConversationModelJson, resolvePeriodSince, resolveVisibleContactId, summarizeContractIssues } from "../_shared/ai-conversation-pipeline.ts";
+import { computeConversationTiming, CHURN_RISK_TOOL_SCHEMA, CONVERSATION_STATUS_TOOL_SCHEMA, KEY_POINTS_TOOL_SCHEMA, NEXT_STEPS_TOOL_SCHEMA, SENTIMENT_TOOL_SCHEMA, type ConversationToolDefinition, applyVocabularyConversion, buildConversationModelBody, buildConversationText, collectValueIssues, contractRejectionEvidence, conversationAnalysisRecord, conversationPersistFailureResponse, conversationRunResponse, formatOperationalContext, hasOperationalContext, loadContactProjectionVersion, loadContactPromptContext, loadOperationalContext, type OperationalPromptContext, loadWindowMessages, noModelPayloadResponse, persistConversationAnalysisGuarded, projectionGuardArgs, requestConversationModelJson, resolveMessageWindow, resolveVisibleContactId, summarizeContractIssues } from "../_shared/ai-conversation-pipeline.ts";
 
 Deno.serve(async (req) => {
   const cors = handleCors(req);
@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
     const parsed = parseBody(AiConversationAnalysisSchema, await req.json());
     if (!parsed.success) return validationErrorResponse(parsed, req);
 
-    const { contactName, contactId, periodDays, periodStart } = parsed.data;
+    const { contactName, contactId, periodDays, periodStart, periodEnd, periodMode } = parsed.data;
     // IA-048: identidade da requisição e versão do contexto declarada pelo cliente.
     const requestId = parsed.data.requestId ?? null;
     // `contextVersion` (nome semântico) ou `periodKey` (nome canônico do frontend):
@@ -42,11 +42,18 @@ Deno.serve(async (req) => {
     // Visibilidade do contato (IA-004): este client é service_role (bypassa RLS).
     const visibleContactId = await resolveVisibleContactId(req, contactId);
 
-    // IA-062: com contato visível e período em dias, o histórico do período vem
-    // do BANCO (cliente do usuário → RLS), não só do que a tela tinha carregado.
-    // Sem isso (qualquer data, personalizado, última interação), vale o corpo.
-    const messages = visibleContactId && typeof periodDays === 'number'
-      ? await loadPeriodMessages(await createAuthedClient(req), visibleContactId, resolvePeriodSince(periodDays, periodStart))
+    // IA-062: com contato visível e um recorte declarado (dias, qualquer data,
+    // última interação ou personalizado), o histórico vem do BANCO — cliente do
+    // usuário, então a RLS de `messages` decide o que ele pode ler —, não só do
+    // que a tela tinha carregado. Sem recorte nem contato, vale o corpo.
+    const serverPeriod = Boolean(visibleContactId)
+      && (typeof periodDays === 'number' || typeof periodMode === 'string');
+    const messages = serverPeriod && visibleContactId
+      ? await loadWindowMessages(
+        await createAuthedClient(req),
+        visibleContactId,
+        resolveMessageWindow({ periodMode, periodDays, periodStart, periodEnd }),
+      )
       : (parsed.data.messages ?? []);
     if (messages.length < 5) {
       return jsonResponse(buildAiEnvelope({
@@ -109,8 +116,10 @@ Deno.serve(async (req) => {
         }).join(' | ')}`;
       }
 
-      if (typeof periodDays === 'number') {
-        contactContext += `\nRecorte pedido: ${messages.length} mensagens dos últimos ${periodDays} dias.`;
+      // IA-062: o recorte declarado vai no prompt — inclusive os que não são dias.
+      const recorte = describePeriod({ periodMode, periodDays, periodStart, periodEnd });
+      if (recorte) {
+        contactContext += `\nRecorte pedido: ${messages.length} mensagens ${recorte}.`;
       }
 
       // IA-066 — tempo de espera/resposta medido nos timestamps. Sem estes números o
@@ -383,3 +392,36 @@ Responda em português brasileiro.`;
     return errorResponse(error instanceof Error ? error.message : 'Unknown error', 500, req);
   }
 });
+
+/**
+ * IA-062 — descrição do recorte para o prompt. `null` quando o cliente não declarou
+ * recorte (o modelo então não pode inventar janela de tempo nenhuma).
+ */
+function describePeriod(input: {
+  periodMode?: string | null;
+  periodDays?: number | null;
+  periodStart?: string | null;
+  periodEnd?: string | null;
+}): string | null {
+  const modo = input.periodMode ?? (typeof input.periodDays === 'number' ? 'days' : null);
+  if (modo === 'all') return 'de qualquer data até agora';
+  if (modo === 'last_interaction') return 'da última interação com o contato (sessão contínua)';
+  if (modo === 'custom') {
+    // Dia no fuso do atendimento (BRT), como a tela mostra — o ISO é UTC e
+    // viraria o dia anterior para quem escolheu a meia-noite local.
+    const fmt = (iso?: string | null) => {
+      if (!iso) return null;
+      const d = Date.parse(iso);
+      if (Number.isNaN(d)) return null;
+      return new Date(d).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+    };
+    const de = fmt(input.periodStart);
+    const ate = fmt(input.periodEnd);
+    if (de && ate) return `de ${de} a ${ate}`;
+    if (de) return `de ${de} até agora`;
+    if (ate) return `até ${ate}`;
+    return 'de qualquer data até agora';
+  }
+  if (typeof input.periodDays === 'number') return `dos últimos ${input.periodDays} dias`;
+  return null;
+}
