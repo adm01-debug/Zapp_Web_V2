@@ -53,3 +53,12 @@ Nenhuma linha alterada por esta conferencia.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: ✅ JÁ PRONTO (28/11/2026)
+
+## Correção de 26/12/2026 — a agendada não saía
+
+O despacho enfileirava em `messages` e marcava `sent`, mas nada no servidor entregava. Em
+`supabase/migrations/20261226130000_envio_agendadas_automacoes_pelo_servidor.sql` (vale após o
+apply) a agendada fica `sending` até a edge `followup-dispatch` concluir o envio; vira `sent` ou
+`failed` junto com a mensagem. Falhas, expiradas e envios em andamento aparecem na Agenda
+(`src/components/schedule/ScheduledDeliveryIssues.tsx`). Regra de envio igual à do envio manual:
+bloqueio, consentimento e lista de supressão não barram. Envio real no WhatsApp não testado.

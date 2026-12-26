@@ -856,8 +856,8 @@
     },
     {
       "path": "supabase/functions/followup-dispatch/index.ts",
-      "bytes": 9466,
-      "sha256": "e9eaaebee879b9e6f7f7cf46ec0fb70350d494728e8489c3c5e639c12694e080"
+      "bytes": 12211,
+      "sha256": "6bd35d8bea410c54120a6cddbd7ff15965a9bcac7e8bc66dce18771a7b08309b"
     },
     {
       "path": "supabase/functions/get-call-recording/index.ts",
@@ -2564,7 +2564,7 @@
       "name": "followup-dispatch",
       "entrypoint": "supabase/functions/followup-dispatch/index.ts",
       "verify_jwt": true,
-      "source_sha256": "fc1c87a71d009c338069428db5c0c742528936b05e07b9ae7bc9ef84f7e4eb4a",
+      "source_sha256": "735730ead19572ee19328801ce2785986a257c1530042241c317ccb60b2f8be6",
       "source_files": [
         "supabase/functions/_shared/ai-jobs.ts",
         "supabase/functions/_shared/client-ip.ts",
@@ -2572,16 +2572,24 @@
         "supabase/functions/_shared/cron-secret-auth.ts",
         "supabase/functions/_shared/edge-boot.ts",
         "supabase/functions/_shared/effect-reconcile.ts",
+        "supabase/functions/_shared/evolution-api-proxy.ts",
         "supabase/functions/_shared/evolution-go-routes.ts",
+        "supabase/functions/_shared/evolution-helpers.ts",
         "supabase/functions/_shared/evolution-instance-token.ts",
         "supabase/functions/_shared/evolution-send.ts",
+        "supabase/functions/_shared/evolution-types.ts",
         "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/instance_pause.ts",
         "supabase/functions/_shared/instance-pause-actions.ts",
+        "supabase/functions/_shared/media-egress.ts",
+        "supabase/functions/_shared/messaging/errors.ts",
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
-        "supabase/functions/followup-dispatch/index.ts"
+        "supabase/functions/followup-dispatch/index.ts",
+        "supabase/functions/message-delivery/index.ts"
       ]
     },
     {
@@ -3496,5 +3504,5 @@
       ]
     }
   ],
-  "manifest_sha256": "e44525f53cf6083a38866fd167df5a2ef78fb0dffd0f44bbe0fabbc50aa80898"
+  "manifest_sha256": "55adc8a30811ad2ee10482f716d46168a1c7824635f90c42ed62f7baa4915af4"
 }
