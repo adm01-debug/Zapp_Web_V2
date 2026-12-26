@@ -197,6 +197,30 @@ Deno.test("send-text para grupo de trabalho preserva o JID @g.us", async () => {
   );
 });
 
+Deno.test("v2: payload invalido e 422 no envelope unico; valido envia igual a v1", async () => {
+  const { deps, calls } = makeDeps();
+  const v2 = (path: string, body: Record<string, unknown>) => {
+    const req = post(path, body);
+    req.headers.set("x-contract-version", "2");
+    return handleIntegrationMessagesRequest(req, deps);
+  };
+  const recusas: Array<[string, Record<string, unknown>, string]> = [
+    ["/messages/send-text", { number: "123", text: "oi" }, "number"],
+    ["/messages/send-text", { number: "5511999999999" }, "text"],
+    ["/messages/send-media", { number: "5511999999999", media: "x", mimetype: "video/mp4" }, "mimetype"],
+  ];
+  for (const [path, payload, campo] of recusas) {
+    const res = await v2(path, payload);
+    assert(res.status === 422, `${campo}: esperado 422, veio ${res.status}`);
+    const err = (await bodyOf(res)).error as { code: string; fields: Array<{ path: string }> };
+    assert(err.code === "VALIDATION_ERROR", `codigo inesperado ${err.code}`);
+    assert(err.fields[0].path === campo, `campo esperado ${campo}, veio ${err.fields[0].path}`);
+  }
+  assert(calls.length === 0, "payload recusado nao pode chegar ao provedor");
+  const ok = await v2("/messages/send-text", { number: "5511999999999", text: "oi" });
+  assert(ok.status === 202, `esperado 202, veio ${ok.status}`);
+});
+
 Deno.test("numero invalido e 400 invalid_number sem tocar no provedor", async () => {
   const { deps, calls } = makeDeps();
   const casos = [

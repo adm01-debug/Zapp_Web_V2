@@ -22,6 +22,17 @@ export async function readJsonBody(req: Request): Promise<unknown> {
   }
 }
 
+/** Como `readJsonBody`, para corpo opcional: vazio vale `{}`, malformado segue recusado. */
+export async function readOptionalJsonBody(req: Request): Promise<unknown> {
+  const raw = await req.text();
+  if (!raw.trim()) return {};
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return undefined;
+  }
+}
+
 const texto = (max: number) => z.string().trim().min(1).max(max);
 
 export const AiKbIngestSchema = z.object({
@@ -79,6 +90,221 @@ export const TalkxReportSchema = z.object({
 export const VoiceCopilotActionSchema = z.object({
   action: z.string().min(1),
   params: z.record(z.unknown()).nullish(),
+}).passthrough();
+
+export const RecoverCorruptedAudiosSchema = z.object({
+  batch_size: z.number().int().min(1).max(1000).optional(),
+  offset: z.number().int().min(0).optional(),
+  dry_run: z.boolean().optional(),
+}).passthrough();
+
+export const RecoverMessageMediaSchema = z.object({
+  message_id: z.string().uuid('message_id inválido'),
+}).passthrough();
+
+export const VoiceAgentTranscriptSchema = z.object({
+  transcript: texto(2000),
+}).passthrough();
+
+export const WebhookDiagnosticSchema = z.object({
+  action: z.string().min(1).nullish(),
+  instanceName: z.string().nullish(),
+}).passthrough().superRefine((body, ctx) => {
+  if (body.action === 'selftest' && !body.instanceName?.trim()) {
+    ctx.addIssue({ code: 'custom', path: ['instanceName'], message: 'instanceName é obrigatório para o autoteste.' });
+  }
+});
+
+export const WebhookReplaySchema = z.object({
+  limit: z.number().nullish(),
+  endpoint: texto(200).nullish(),
+}).passthrough();
+
+// ─── instâncias da Evolution ──────────────────────────────────────────────────
+// Minúsculas, números e "_", 3 a 40 caracteres. O nome entra no PATH do provedor:
+// sem isso, "/" ou ".." injetaria segmento de caminho na URL.
+const INSTANCE_NAME_RE = /^[a-z0-9_]{3,40}$/;
+
+/** Nome vazio ou ausente = verificar todas as conexões. */
+export const ConnectionHealthCheckSchema = z.object({
+  instanceName: z.string().trim()
+    .refine((nome) => nome === '' || INSTANCE_NAME_RE.test(nome), 'Nome de instância inválido.')
+    .nullish(),
+}).passthrough();
+
+const EVOLUTION_SYNC_ACTIONS = [
+  'sync-contacts', 'sync-messages', 'sync-all-messages', 'setup-webhook', 'cleanup-mock', 'full-sync',
+] as const;
+
+export const EvolutionSyncSchema = z.object({
+  action: z.enum(EVOLUTION_SYNC_ACTIONS).nullish(),
+  instanceName: z.string().nullish(),
+  contactPhone: z.string().optional(),
+  webhookUrl: z.string().optional(),
+}).passthrough().superRefine((body, ctx) => {
+  if (body.action === 'sync-messages' && !body.contactPhone) {
+    ctx.addIssue({ code: 'custom', path: ['contactPhone'], message: 'contactPhone é obrigatório para sync-messages' });
+  }
+  // `cleanup-mock` não opera em instância nenhuma.
+  if (body.action !== 'cleanup-mock' && !INSTANCE_NAME_RE.test(body.instanceName ?? '')) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['instanceName'],
+      message: 'Nome de instância inválido — use letras minúsculas, números e "_" (3 a 40 caracteres).',
+    });
+  }
+});
+
+// ─── external-db-proxy ────────────────────────────────────────────────────────
+const identificador = (message: string) =>
+  z.string({ required_error: message, invalid_type_error: message }).regex(/^[a-z_][a-z0-9_]*$/i, message);
+
+export const ExternalDbReadSchema = z.object({
+  action: z.undefined({ invalid_type_error: 'Action is not allowed' }),
+  table: z.enum(['evolution_contacts', 'evolution_messages', 'media_quarantine']),
+  // Z018: `select` com `(` permitiria injeção de função PostgREST.
+  select: z.string().refine((v) => !v.includes('('), 'Invalid select parameter').optional(),
+  countMode: z.enum(['exact', 'planned', 'estimated']).optional(),
+  filters: z.array(z.object({
+    column: identificador('Invalid filter'),
+    operator: z.enum(['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'ilike', 'is', 'in']),
+    value: z.unknown(),
+  })).optional(),
+  order: z.object({
+    column: identificador('Invalid order parameter'),
+    ascending: z.boolean().nullish(),
+  }).optional(),
+}).passthrough();
+
+export const ExternalDbUpdateSchema = z.object({
+  action: z.literal('update'),
+  table: z.literal('media_quarantine'),
+  data: z.object({
+    decision: z.enum(['allowed', 'deleted', 'whitelisted']),
+    reviewed_at: z.unknown(),
+  }).strict(),
+  match: z.object({ id: z.string().min(1) }).strict(),
+}).passthrough();
+
+// ─── usuários ─────────────────────────────────────────────────────────────────
+const PAPEIS = ['admin', 'supervisor', 'agent'] as const;
+
+export const InviteUserSchema = z.object({
+  email: z.string().email('Email inválido').max(255),
+  role: z.enum(PAPEIS).optional().default('agent'),
+}).strict();
+
+export const CreateUserSchema = z.object({
+  email: z.string().email('Email inválido').max(255),
+  // R2-AUTH-016c: a política de senha do app (ResetPassword.tsx /
+  // useAuthForm.ts) é min 8 + maiúscula + minúscula + número + especial.
+  // Antes o servidor só exigia 8 caracteres, então a tela aprovava e a Edge
+  // criava conta com senha fora da política. Mesmas mensagens pt-BR do app,
+  // na mesma ordem das regras.
+  password: z
+    .string()
+    .min(8, 'Mínimo 8 caracteres')
+    .max(128)
+    .regex(/[A-Z]/, 'Deve conter letra maiúscula')
+    .regex(/[a-z]/, 'Deve conter letra minúscula')
+    .regex(/[0-9]/, 'Deve conter número')
+    .regex(/[^A-Za-z0-9]/, 'Deve conter caractere especial'),
+  name: z.string().min(1, 'Nome é obrigatório').max(255),
+  nickname: z.string().max(100).optional(),
+  signature: z.string().max(500).optional(),
+  job_title: z.string().max(255).optional(),
+  avatar_url: z.string().url('URL inválida').max(500).optional(),
+  role: z.enum(PAPEIS).optional().default('agent'),
+  gmail_email: z.string().email('Email Gmail inválido').max(255).optional(),
+  google_services: z.array(z.enum(['google_sheets', 'google_docs', 'google_calendar', 'google_drive'])).optional().default([]),
+  dropbox_email: z.string().email('Email Dropbox inválido').max(255).optional(),
+});
+
+// ─── talkx-send (payload por ação) ────────────────────────────────────────────
+export const TalkxSendSchema = z.object({
+  action: z.enum(['test', 'retry', 'start', 'pause', 'cancel', 'continue'], {
+    errorMap: () => ({ message: 'Invalid campaign action' }),
+  }).nullish(),
+  campaignId: z.string().nullish(),
+  recipientId: z.string().nullish(),
+  templateContent: z.string().nullish(),
+  phone: z.string().nullish(),
+  connectionId: z.string().nullish(),
+  mediaUrl: z.string().nullish(),
+  mediaType: z.string().nullish(),
+  idempotencyKey: z.string().nullish(),
+  reason: z.string().nullish(),
+}).passthrough().superRefine((body, ctx) => {
+  const exigir = (campo: string, message: string) => {
+    if (!body[campo]) ctx.addIssue({ code: 'custom', path: [campo], message });
+  };
+  if (body.action === 'test') {
+    exigir('templateContent', 'templateContent obrigatorio');
+    exigir('phone', 'phone obrigatorio');
+    exigir('connectionId', 'connectionId obrigatorio');
+    return;
+  }
+  if (body.action === 'retry') return exigir('recipientId', 'recipientId required');
+  exigir('campaignId', 'campaignId required');
+  if ((body.action === 'pause' || body.action === 'cancel') && (body.reason?.length ?? 0) > 500) {
+    ctx.addIssue({ code: 'custom', path: ['reason'], message: 'reason_too_long' });
+  }
+});
+
+// ─── talkx-link (conversão enviada por sistema externo) ───────────────────────
+/** `source` é conferido na edge, contra o espelho do CHECK do banco. */
+export const TalkxConversionV2Schema = z.object({
+  action: z.literal('convert'),
+  recipient_id: z.string().uuid(),
+  external_ref: z.string().trim().min(1),
+  value: z.number().finite().min(0).nullish(),
+  currency: z.string().nullish(),
+  link_id: z.string().uuid().nullish(),
+  occurred_at: z.string().nullish(),
+}).passthrough();
+
+// ─── gmail-webhook (Pub/Sub) ──────────────────────────────────────────────────
+export const GmailPubSubSchema = z.object({
+  message: z.object({
+    data: z.string().min(1),
+    messageId: z.string().optional(),
+    publishTime: z.string().optional(),
+  }),
+  subscription: z.string().optional(),
+});
+
+/** Conteúdo de `message.data`, já decodificado. */
+export const GmailNotificationSchema = z.object({
+  emailAddress: z.string().min(1),
+  historyId: z.union([z.string().min(1), z.number()]),
+}).passthrough();
+
+// ─── integration-messages (só a v2 valida por schema) ─────────────────────────
+const destinoWhatsApp = z.string().trim().refine((valor) => {
+  if (/^\d{10,25}@g\.us$/.test(valor)) return true;
+  const digitos = valor.replace(/\D/g, '').length;
+  return !valor.includes('@') && digitos >= 10 && digitos <= 15;
+}, 'number deve ser telefone (10 a 15 dígitos) ou JID de grupo (@g.us)');
+
+const envioIntegracao = {
+  number: destinoWhatsApp,
+  instance: z.string().nullish(),
+  client_message_id: z.string().nullish(),
+  expires_at: z.string()
+    .refine((data) => !Number.isNaN(Date.parse(data)), 'expires_at deve ser uma data ISO 8601')
+    .nullish(),
+};
+
+export const IntegrationSendTextV2Schema = z.object({
+  ...envioIntegracao,
+  text: texto(4096),
+}).passthrough();
+
+export const IntegrationSendMediaV2Schema = z.object({
+  ...envioIntegracao,
+  media: z.string().min(1),
+  mimetype: z.string().startsWith('image/', 'mimetype deve começar com image/'),
+  caption: z.string().nullish(),
 }).passthrough();
 
 // ─── crm-integration (payload por ação) ───────────────────────────────────────

@@ -181,12 +181,12 @@ Deno.test("auth: sem Authorization header → 401", async () => {
   assert(body.error === "Unauthorized", `body inesperado: ${JSON.stringify(body)}`);
 });
 
-Deno.test("auth: Bearer com service-role key correta → passa auth, chega no 400 de campaignId ausente", async () => {
+Deno.test("auth: Bearer com service-role key correta → passa auth, chega no 422 de campaignId ausente", async () => {
   const req = makePost({ bearer: TEST_SERVICE_KEY });
   const res = await handleTalkxSend(req, mockDeps({}));
-  assert(res.status === 400, `esperado 400 (auth ok via service key), recebido ${res.status}`);
+  assert(res.status === 422, `esperado 422 (auth ok via service key), recebido ${res.status}`);
   const body = await res.json();
-  assert(body.error === "campaignId required", `body inesperado: ${JSON.stringify(body)}`);
+  assert(body.error?.fields?.[0]?.message === "campaignId required", `body inesperado: ${JSON.stringify(body)}`);
 });
 
 Deno.test("auth: Bearer com JWT inválido (getUser retorna error) → 401", async () => {
@@ -208,26 +208,26 @@ Deno.test("auth: Bearer com JWT válido mas sem role admin/supervisor → 403", 
   assert(body.error === "Forbidden", `body inesperado: ${JSON.stringify(body)}`);
 });
 
-Deno.test("auth: Bearer com JWT válido e role admin → passa auth, chega no 400 de campaignId ausente", async () => {
+Deno.test("auth: Bearer com JWT válido e role admin → passa auth, chega no 422 de campaignId ausente", async () => {
   const req = makePost({ bearer: "eyJvalid.admin.token.xx" });
   const res = await handleTalkxSend(req, mockDeps({
     authUser: { id: "user-admin-001" },
     isAdminOrSupervisor: true,
   }));
-  assert(res.status === 400, `esperado 400 (auth ok via JWT admin), recebido ${res.status}`);
+  assert(res.status === 422, `esperado 422 (auth ok via JWT admin), recebido ${res.status}`);
   const body = await res.json();
-  assert(body.error === "campaignId required", `body inesperado: ${JSON.stringify(body)}`);
+  assert(body.error?.fields?.[0]?.message === "campaignId required", `body inesperado: ${JSON.stringify(body)}`);
 });
 
-Deno.test("auth: Bearer com JWT válido e role supervisor → passa auth, chega no 400 de campaignId ausente", async () => {
+Deno.test("auth: Bearer com JWT válido e role supervisor → passa auth, chega no 422 de campaignId ausente", async () => {
   const req = makePost({ bearer: "eyJvalid.supervisor.token.xx" });
   const res = await handleTalkxSend(req, mockDeps({
     authUser: { id: "user-supervisor-001" },
     isAdminOrSupervisor: true,
   }));
-  assert(res.status === 400, `esperado 400 (auth ok via JWT supervisor), recebido ${res.status}`);
+  assert(res.status === 422, `esperado 422 (auth ok via JWT supervisor), recebido ${res.status}`);
   const body = await res.json();
-  assert(body.error === "campaignId required", `body inesperado: ${JSON.stringify(body)}`);
+  assert(body.error?.fields?.[0]?.message === "campaignId required", `body inesperado: ${JSON.stringify(body)}`);
 });
 
 // ---------------------------------------------------------------------------
@@ -302,7 +302,7 @@ Deno.test("dispatch/test: envia template de teste com sucesso → provider_messa
   }
 });
 
-Deno.test("dispatch/test: sem connectionId → 400 connectionId obrigatorio", async () => {
+Deno.test("dispatch/test: sem connectionId → 422 connectionId obrigatorio", async () => {
   setDispatchEnv();
   const restore = mockGlobalFetch();
   try {
@@ -311,9 +311,9 @@ Deno.test("dispatch/test: sem connectionId → 400 connectionId obrigatorio", as
       body: { action: "test", templateContent: "Ola {{nome}}", phone: "+551****0001" },
     });
     const res = await handleTalkxSend(req, makeTestActionDeps(makeConnection()));
-    assert(res.status === 400, `esperado 400, recebido ${res.status}`);
+    assert(res.status === 422, `esperado 422, recebido ${res.status}`);
     const body = await res.json();
-    assert(body.error === "connectionId obrigatorio", `body inesperado: ${JSON.stringify(body)}`);
+    assert(body.error?.fields?.[0]?.message === "connectionId obrigatorio", `body inesperado: ${JSON.stringify(body)}`);
   } finally {
     restore();
   }
@@ -433,13 +433,13 @@ Deno.test("dispatch/cancel: transição bem-sucedida → success:true com curren
 // Testes de integração — ação não implementada
 // ---------------------------------------------------------------------------
 
-Deno.test("dispatch/resume: ação não implementada → 400 Invalid campaign action", async () => {
+Deno.test("dispatch/resume: ação não implementada → 422 Invalid campaign action", async () => {
   setDispatchEnv();
   const req = makePost({ bearer: TEST_SERVICE_KEY, body: { action: "resume", campaignId: CAMPAIGN_ID } });
   const res = await handleTalkxSend(req, makeDispatchDeps());
-  assert(res.status === 400, `esperado 400, recebido ${res.status}`);
+  assert(res.status === 422, `esperado 422, recebido ${res.status}`);
   const body = await res.json();
-  assert(body.error === "Invalid campaign action", `body inesperado: ${JSON.stringify(body)}`);
+  assert(body.error?.fields?.[0]?.message === "Invalid campaign action", `body inesperado: ${JSON.stringify(body)}`);
 });
 
 // ---------------------------------------------------------------------------
@@ -1098,7 +1098,7 @@ Deno.test("X025 pause: repassa o motivo (p_pause_reason) e o profiles.id do JWT 
   );
 });
 
-Deno.test("X025 pause: motivo acima de 500 caracteres → 400 e nenhuma transição", async () => {
+Deno.test("X025 pause: motivo acima de 500 caracteres → 422 e nenhuma transição", async () => {
   setDispatchEnv();
   const transitionCalls: unknown[] = [];
   const deps = {
@@ -1121,9 +1121,9 @@ Deno.test("X025 pause: motivo acima de 500 caracteres → 400 e nenhuma transiç
     body: { action: "pause", campaignId: CAMPAIGN_ID, reason: "x".repeat(501) },
   });
   const res = await handleTalkxSend(req, deps);
-  assert(res.status === 400, `esperado 400, recebido ${res.status}`);
+  assert(res.status === 422, `esperado 422, recebido ${res.status}`);
   const body = await res.json();
-  assert(body.error === "reason_too_long", `body inesperado: ${JSON.stringify(body)}`);
+  assert(body.error?.fields?.[0]?.message === "reason_too_long", `body inesperado: ${JSON.stringify(body)}`);
   assert(transitionCalls.length === 0, "motivo inválido não pode chamar a transição");
 });
 

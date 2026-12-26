@@ -3,9 +3,8 @@ import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 
 /**
- * Catraca: toda Edge Function está em UM destes grupos — valida pelo envelope
- * 422, não recebe payload (ISENTAS) ou ainda deve a validação (PENDENTES).
- * Função nova sem validação reprova aqui. PENDENTES só pode diminuir.
+ * Catraca: toda Edge Function valida o payload pelo envelope 422 ou está em
+ * ISENTAS com o motivo. Função nova sem validação reprova aqui.
  */
 const RAIZ = join(process.cwd(), 'supabase/functions');
 const VALIDA = /\b(parseOrReject|validationErrorResponse|rejectField|parseVersioned)\(/;
@@ -39,24 +38,6 @@ const ISENTAS: Record<string, string> = {
   'tarefas-inbox': KIT_TAREFAS,
 };
 
-const PENDENTES = [
-  'connection-health-check',
-  'create-user',
-  'evolution-sync',
-  'external-db-proxy',
-  'gmail-webhook',
-  'integration-messages',
-  'invite-user',
-  'recover-corrupted-audios',
-  'recover-message-media',
-  'talkx-link',
-  'talkx-send',
-  'voice-agent',
-  'voice-changer',
-  'webhook-diagnostic',
-  'webhook-replay',
-];
-
 function fontes(dir: string): string {
   return readdirSync(dir, { withFileTypes: true }).map((e) => {
     const caminho = join(dir, e.name);
@@ -69,8 +50,8 @@ const funcoes = readdirSync(RAIZ).filter((n) => !n.startsWith('_') && existsSync
 const semValidacao = funcoes.filter((n) => !VALIDA.test(fontes(join(RAIZ, n)))).sort();
 
 describe('cobertura de validação das Edge Functions', () => {
-  it('toda função valida o payload, é isenta com motivo ou está pendente', () => {
-    expect(semValidacao).toEqual([...Object.keys(ISENTAS), ...PENDENTES].sort());
+  it('toda função valida o payload ou é isenta com motivo', () => {
+    expect(semValidacao).toEqual(Object.keys(ISENTAS).sort());
   });
 
   it('isenta por não ler o corpo realmente não lê', () => {

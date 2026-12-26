@@ -5,6 +5,8 @@
  */
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import { getCorsHeaders, handleCors, internalErrorResponse, Logger } from "../_shared/validation.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { TalkxSendSchema, readJsonBody, rejectField } from "../_shared/request-contracts.ts";
 import { evoFetch, extractMessageId } from "../_shared/evolution-send.ts";
 import { DEFAULT_SCHEDULE_TIMEZONE, deliveryWindowStatus, parseBusinessHours, parseDndHours, type DndSetting } from "../_shared/talkx-window.ts";
 import { pauseReasonForWindow } from "../_shared/talkx-resume-policy.ts";
@@ -222,8 +224,12 @@ export async function handleTalkxSend(
       }
     }
 
-    const body = await req.json();
-    const { campaignId, action, reason } = body;
+    const parsed = parseOrReject(req, await readJsonBody(req), TalkxSendSchema);
+    if (parsed.ok === false) return parsed.response;
+    const body = parsed.data;
+    const { action, reason } = body;
+    // Exigido pelo schema em toda ação de campanha (`test` e `retry` não o usam).
+    const campaignId = body.campaignId as string;
 
     // E47: action test --- envia template de teste para um numero
     if (action === "test") {
@@ -239,12 +245,6 @@ export async function handleTalkxSend(
         customVariables?: string[];
         connectionId?: string | null;
       };
-      if (!templateContent || !phone) {
-        return new Response(JSON.stringify({ error: "templateContent e phone obrigatorios" }), { status: 400, headers });
-      }
-      if (!connectionId) {
-        return new Response(JSON.stringify({ error: "connectionId obrigatorio" }), { status: 400, headers });
-      }
       // Buscar a conexao WhatsApp especificada e validar que esta conectada
       const { data: conn, error: connError } = await supabase
         .from("whatsapp_connections").select("status, instance_id").eq("id", connectionId).maybeSingle();
@@ -285,7 +285,7 @@ export async function handleTalkxSend(
       try {
         personalizedText = personalize(templateContent, dummyContact).text;
       } catch (e) {
-        return new Response(JSON.stringify({ error: e instanceof Error ? e.message : "Placeholder invalido" }), { status: 400, headers });
+        return rejectField(req, "templateContent", e instanceof Error ? e.message : "Placeholder invalido");
       }
       const cleanPhone = phone.replace(/\D/g, "");
 
@@ -439,10 +439,7 @@ export async function handleTalkxSend(
     // V19: retry manual de um destinatário terminal (failed/outcome_unknown).
     // Não reenvia cego: revalida a supressão e o RPC respeita attempt_count < 3.
     if (action === "retry") {
-      const { recipientId } = body as { recipientId?: string };
-      if (!recipientId) {
-        return new Response(JSON.stringify({ error: "recipientId required" }), { status: 400, headers });
-      }
+      const recipientId = body.recipientId as string;
       const { data: retryRecipient, error: retryLookupError } = await supabase
         .from("talkx_recipients")
         .select("id, contact_id, status, attempt_count")
@@ -475,10 +472,6 @@ export async function handleTalkxSend(
       return new Response(JSON.stringify({ success: retried === true }), { headers });
     }
 
-    if (!campaignId) {
-      return new Response(JSON.stringify({ error: "campaignId required" }), { status: 400, headers });
-    }
-
     const campaignAction = action ?? "start";
 
     // X025: status ATUAL da conexão para o evento `connection_failed`. O SELECT
@@ -496,13 +489,9 @@ export async function handleTalkxSend(
     // An update without this lock could resurrect a campaign cancelled by a
     // concurrent request between its read and write.
     if (campaignAction === "pause" || campaignAction === "cancel") {
-      // X025: o motivo vem do corpo e vira a mensagem do evento `paused`; o
-      // servidor não aceita motivo acima de 500 caracteres (mesmo teto do resto
-      // do motor).
-      const pauseReason = typeof reason === "string" ? reason : null;
-      if (pauseReason !== null && pauseReason.length > 500) {
-        return new Response(JSON.stringify({ error: "reason_too_long" }), { status: 400, headers });
-      }
+      // X025: o motivo vem do corpo e vira a mensagem do evento `paused` (o schema
+      // limita a 500 caracteres, mesmo teto do resto do motor).
+      const pauseReason = reason ?? null;
       const { data, error } = await supabase.rpc("transition_talkx_campaign", {
         p_campaign_id: campaignId,
         p_action: campaignAction,
@@ -1347,10 +1336,6 @@ export async function handleTalkxSend(
           log.warn("Falha ao soltar o lease da campanha (expira sozinho)", { correlationId, campaignId, error: releaseError.message });
         }
       }
-    }
-
-    if (campaignAction !== "start") {
-      return new Response(JSON.stringify({ error: "Invalid campaign action" }), { status: 400, headers });
     }
 
     // Get campaign

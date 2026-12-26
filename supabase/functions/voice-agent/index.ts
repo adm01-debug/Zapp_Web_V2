@@ -2,11 +2,8 @@ import { requireAiIdentity } from "../_shared/ai-auth.ts";
 import { handleCors, errorResponse, jsonResponse, Logger } from "../_shared/validation.ts";
 import { generateWithRouting } from "../_shared/ai-generate.ts";
 import { parseModelOutput, VOICE_AGENT_ACTIONS, VoiceAgentRawOutput } from "../_shared/ai-response-contracts.ts";
-import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
-
-const TranscriptSchema = z.object({
-  transcript: z.string().min(1).max(2000).transform(s => s.trim()),
-});
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { VoiceAgentTranscriptSchema, readJsonBody } from "../_shared/request-contracts.ts";
 
 const VALID_ACTIONS = new Set<string>(VOICE_AGENT_ACTIONS);
 const VALID_ROUTES = new Set([
@@ -95,11 +92,8 @@ Deno.serve(async (req) => {
   const log = new Logger("voice-agent");
 
   try {
-    const body = await req.json().catch(() => null);
-    const parsed = TranscriptSchema.safeParse(body);
-    if (!parsed.success) {
-      return errorResponse(JSON.stringify(parsed.error.flatten().fieldErrors), 400, req);
-    }
+    const parsed = parseOrReject(req, await readJsonBody(req), VoiceAgentTranscriptSchema);
+    if (parsed.ok === false) return parsed.response;
 
     const { transcript } = parsed.data;
     log.info("Processing voice command", { transcript: transcript.substring(0, 100) });

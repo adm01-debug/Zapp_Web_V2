@@ -36,6 +36,9 @@ Toda falha de validação de payload responde `422 Unprocessable Entity` com:
 | `elevenlabs-webhook` | objeto JSON qualquer (passthrough) | exige `type` ou `event_type` |
 | `whatsapp-webhook` | payload inválido é confirmado com 200 + `warning` (a Meta reenviaria o lote) | 422; exige `object: whatsapp_business_account` e `entry` não vazio |
 | `external-send-message` | 400 com `{ "error": "texto" }`, formato lido pelos sistemas já integrados | 422 com a lista de campos, validado por ação |
+| `gmail-webhook` | payload inválido é confirmado com 200 + `error` (o Pub/Sub reenviaria para sempre) | 422 com a lista de campos |
+| `integration-messages` | códigos nomeados (`invalid_number`, `media_invalid`, …) que o cliente já mapeia | 422 com a lista de campos; os códigos de envio não mudam |
+| `talkx-link` (conversão, POST) | 400 em texto e 422 `invalid_value`, como os emissores já integrados esperam | 422 com a lista de campos, só depois da assinatura |
 
 Eventos **desconhecidos** da Evolution continuam ACKados com 200 nas duas versões (decisão deliberada: evitar retry storm da Evolution GO).
 
@@ -56,4 +59,4 @@ Cobrem formato de erro, negociação de versão, retrocompatibilidade v1/v2 e, p
 
 ## Cobertura por função
 
-`tests/contracts/edge-validation-coverage.contract.test.ts` classifica toda Edge Function: valida pelo envelope 422, é isenta (com motivo) ou está em `PENDENTES`. Função nova fora dos três grupos reprova o teste; ao converter uma pendente, tire-a da lista. As pendentes de hoje têm PR aberta no mesmo arquivo ou no teste/tela que lê o erro.
+`tests/contracts/edge-validation-coverage.contract.test.ts` classifica toda Edge Function: valida pelo envelope 422 ou é isenta, com o motivo. Função nova fora dos dois grupos reprova o teste.
