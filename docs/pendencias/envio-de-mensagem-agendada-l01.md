@@ -60,5 +60,6 @@ O despacho enfileirava em `messages` e marcava `sent`, mas nada no servidor entr
 `supabase/migrations/20261226130000_envio_agendadas_automacoes_pelo_servidor.sql` (vale após o
 apply) a agendada fica `sending` até a edge `followup-dispatch` concluir o envio; vira `sent` ou
 `failed` junto com a mensagem. Falhas, expiradas e envios em andamento aparecem na Agenda
-(`src/components/schedule/ScheduledDeliveryIssues.tsx`). Regra de envio igual à do envio manual:
-bloqueio, consentimento e lista de supressão não barram. Envio real no WhatsApp não testado.
+(`src/components/schedule/ScheduledDeliveryIssues.tsx`). Contato bloqueado não recebe. No resto a
+regra é a do envio manual: consentimento e lista de supressão não barram. Envio real no WhatsApp não
+testado.

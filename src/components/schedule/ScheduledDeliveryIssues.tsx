@@ -20,7 +20,7 @@ const MOTIVOS: Record<string, string> = {
   envio_falhou: 'O WhatsApp não aceitou o envio. Confira a conversa antes de reagendar.',
   conexao_invalida: 'A conexão do WhatsApp estava desconectada ou indisponível.',
   contato_invalido: 'Contato removido ou sem acesso para quem agendou.',
-  contato_bloqueado: 'A conversa estava arquivada.',
+  contato_bloqueado: 'O contato está bloqueado ou a conversa arquivada.',
   sem_permissao: 'Quem agendou não tem mais permissão para enviar mensagens.',
   autor_inativo: 'O usuário que agendou está inativo.',
 };

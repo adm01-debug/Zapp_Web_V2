@@ -15,8 +15,9 @@
 --      'sent' quando a mensagem vira 'sent'; falha vira 'failed' (gatilho em messages).
 --      Atendente não edita nem cancela linha em 'sending' (a máquina de estados só deixa
 --      mexer em 'pending'). Regra de envio = a do envio manual (permissão send_messages,
---      contato visível, conexão, instância não pausada): bloqueio, consentimento e lista de
---      supressão não barram o envio manual e, por isso, não barram a agendada.
+--      contato visível, conexão, instância não pausada). Contato bloqueado (blocked_at) falha
+--      com 'contato_bloqueado'. Consentimento revogado e lista de supressão não barram o
+--      envio manual e, por isso, não barram a agendada.
 --      Em imagem, vídeo e documento o texto vai como legenda, como no envio manual.
 --   2. run_automations: aceita a chamada vinda de gatilho; 'tag_added' só dispara para a
 --      tag configurada (antes qualquer tag nova disparava); registra a execução ANTES das
@@ -24,6 +25,8 @@
 --      agent_id = dono da conexão) só para contato apto (não apagado, não bloqueado, com
 --      consentimento, fora da lista de supressão, não arquivado, telefone válido, conexão
 --      conectada, com dono ativo e não pausada); o resto fica em actions_skipped.
+--      'time_inactive' só dispara a automação cujo tempo já passou: a passagem pela de menor
+--      janela não dispara as demais antes da hora.
 --   3. Mensagem de cliente com mais de 15 min (sincronização de histórico) não dispara
 --      automação.
 --   4. O job 'dispatch-scheduled-messages' passa a chamar run_outbound_dispatch_tick, que
@@ -41,7 +44,8 @@
 --   DROP FUNCTION IF EXISTS public.run_outbound_dispatch_tick();
 --   DROP FUNCTION IF EXISTS public.list_pending_automation_sends(integer);
 --   DROP FUNCTION public.dispatch_scheduled_messages(integer); recriar com o corpo de
---   20261113171600_agendadas_conexao_do_contato_caida.sql;
+--   20261113171600_agendadas_conexao_do_contato_caida.sql (só o CREATE, o REVOKE e o
+--   GRANT: a pré-condição do arquivo aborta quando a função não existe);
 --   recriar sweep_stuck_outbound_messages com o corpo de
 --   20261113171400_varredura_mensagens_presas_em_enviando.sql;
 --   recriar run_automations, trg_run_automations_on_inbound e
@@ -210,7 +214,7 @@ BEGIN
 
         IF NOT FOUND OR v_contact.deleted_at IS NOT NULL THEN
           v_reason := 'contato_invalido';
-        ELSIF v_contact.conversation_status = 'archived' THEN
+        ELSIF v_contact.blocked_at IS NOT NULL OR v_contact.conversation_status = 'archived' THEN
           v_reason := 'contato_bloqueado';
         ELSIF public.is_contact_visible_to_user(v_row.contact_id, v_owner_user_id) IS NOT TRUE THEN
           v_reason := 'contato_invalido';
@@ -429,6 +433,14 @@ BEGIN
     -- Só a tag configurada: sem isto qualquer tag nova dispararia o envio.
     CONTINUE WHEN v_automation.trigger_type = 'tag_added'
       AND lower(btrim(v_automation.trigger_config->>'tag_id')) IS DISTINCT FROM lower(btrim(p_content));
+    -- O tick chama este executor uma vez por fato e ele percorre todas as automações de
+    -- inatividade: cada uma só dispara quando a própria janela já passou.
+    CONTINUE WHEN v_automation.trigger_type = 'time_inactive' AND NOT EXISTS (
+      SELECT 1 FROM public.messages AS m
+       WHERE m.contact_id = p_contact_id
+         AND 'time_inactive:' || m.id::text = p_event_key
+         AND m.created_at <= now() - make_interval(mins => (v_automation.trigger_config->>'minutes')::integer)
+    );
 
     -- Marca a palavra que casou (auditoria legível no histórico da UI).
     v_matched := NULL;

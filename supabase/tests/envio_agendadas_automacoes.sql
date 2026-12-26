@@ -10,7 +10,9 @@
 --   5) tag adicionada pela tela dispara só a automação daquela tag, uma única vez;
 --   6) contato bloqueado, sem consentimento ou suprimido não recebe envio automático;
 --   7) mensagem antiga do cliente (histórico) não dispara automação; nova dispara;
---   8) ACL fechada para anon/authenticated.
+--   8) ACL fechada para anon/authenticated;
+--   9) agendada para contato bloqueado não entra na fila;
+--   10) com duas automações de inatividade, cada uma só dispara no próprio tempo.
 --
 -- COMO RODA (banco LOCAL/descartável, nunca produção):
 --   psql -v ON_ERROR_STOP=1 -f supabase/tests/envio_agendadas_automacoes.sql
@@ -43,7 +45,7 @@ BEGIN
          'sync_scheduled_message_delivery', 'run_outbound_dispatch_tick', 'list_pending_automation_sends',
          'sweep_stuck_outbound_messages', 'run_automations', 'automation_trigger_matches',
          'trg_run_automations_on_inbound', 'trg_run_automations_on_tag_added',
-         'talkx_recipient_is_suppressed', 'claim_outbound_message', 'mark_outbound_post_started',
+         'talkx_recipient_is_suppressed', 'run_automation_time_inactive', 'claim_outbound_message', 'mark_outbound_post_started',
          'complete_outbound_message', 'fail_outbound_message', 'log_message_attempt')
   LOOP
     EXECUTE format('ALTER FUNCTION %s OWNER TO postgres', v_fn);
@@ -218,6 +220,41 @@ RESET ROLE;
 DO $$
 BEGIN
   ASSERT (SELECT count(*) FROM public.messages WHERE content = 'Recebemos sua mensagem' AND status = 'sending') = 1;
+END $$;
+
+-- 9) contato bloqueado: a agendada falha e nada é enfileirado
+INSERT INTO public.scheduled_messages (id, contact_id, content, message_type, scheduled_at, status, created_by) VALUES
+  ('e6000000-0000-0000-0000-0000000000a9', 'e4000000-0000-0000-0000-0000000000a4', 'Para quem foi bloqueado', 'text',
+   now() - interval '1 minute', 'pending', 'e2000000-0000-0000-0000-0000000000a1');
+DO $$
+DECLARE d record;
+BEGIN
+  SELECT * INTO d FROM public.dispatch_scheduled_messages(5);
+  ASSERT d.outcome = 'failed' AND d.failure_reason = 'contato_bloqueado', d::text;
+  ASSERT (SELECT count(*) FROM public.messages WHERE contact_id = 'e4000000-0000-0000-0000-0000000000a4') = 0;
+END $$;
+
+-- 10) inatividade: 5 min e 24 h; quem espera há 10 min recebe só a de 5 min
+UPDATE public.automations SET is_active = false;
+SET LOCAL session_replication_role = replica;
+INSERT INTO public.contacts (id, name, phone, conversation_status, consent_status, whatsapp_connection_id) VALUES
+  ('e4000000-0000-0000-0000-0000000000a5', 'Edu', '5511988880005', 'open', 'unknown', 'e3000000-0000-0000-0000-0000000000a1'),
+  ('e4000000-0000-0000-0000-0000000000a6', 'Fabi', '5511988880006', 'open', 'unknown', 'e3000000-0000-0000-0000-0000000000a1');
+INSERT INTO public.messages (contact_id, whatsapp_connection_id, sender, content, message_type, status, created_at) VALUES
+  ('e4000000-0000-0000-0000-0000000000a5', 'e3000000-0000-0000-0000-0000000000a1', 'contact', 'oi', 'text', 'delivered', now() - interval '10 minutes'),
+  ('e4000000-0000-0000-0000-0000000000a6', 'e3000000-0000-0000-0000-0000000000a1', 'contact', 'oi', 'text', 'delivered', now() - interval '2 days');
+SET LOCAL session_replication_role = origin;
+INSERT INTO public.automations (name, trigger_type, trigger_config, actions, is_active) VALUES
+  ('Aguarde', 'time_inactive', '{"minutes":"5"}', '[{"type":"send_message","config":{"message":"Já vamos responder"}}]', true),
+  ('Um dia', 'time_inactive', '{"minutes":"1440"}', '[{"type":"send_message","config":{"message":"Seguimos à disposição"}}]', true);
+SELECT public.run_automation_time_inactive();
+DO $$
+BEGIN
+  ASSERT (SELECT array_agg(content ORDER BY content) FROM public.messages
+           WHERE contact_id = 'e4000000-0000-0000-0000-0000000000a5' AND sender = 'agent')
+         = ARRAY['Já vamos responder'], 'antes da hora';
+  ASSERT (SELECT count(*) FROM public.messages
+           WHERE contact_id = 'e4000000-0000-0000-0000-0000000000a6' AND sender = 'agent') = 2, 'as duas vencidas';
 END $$;
 
 -- 8) ACL
