@@ -33,7 +33,15 @@
 --   tarefa_times_dp ......... 0 linhas | RLS on | 1 policy
 --     policy: tarefa_times_dp_ler (SELECT, authenticated)
 --             USING (tarefas_meu_colaborador_id() IS NOT NULL)
---     leitura: public.tarefas_aplicar_colaborador (SECURITY DEFINER)
+--     leitura: public.tarefas_aplicar_colaborador (SECURITY DEFINER), que NAO tem
+--             EXECUTE para authenticated — quem chama e o service_role (webhook do DP).
+--     e de-para OPCIONAL: sem a linha, a funcao cai no coalesce e usa o
+--     departamento cru (u.departamento_id ou o do payload) e devolve
+--     'aviso': 'departamento_sem_de_para'. Nada quebra por falta de mapeamento.
+--     o outro lado do de-para esta VAZIO: time_id e texto livre (so
+--     CHECK length(btrim(time_id)) > 0, sem FK) e public.tarefa_quadros, onde
+--     moram os time_id, tem 0 linhas. Ha 7 departamentos distintos entre os 12
+--     colaboradores com departamento em acesso_usuario, os 7 sem de-para.
 --
 -- POR QUE NAO GANHAM TELA AGORA
 --   * automation_executions: o leitor natural e um painel de historico dentro de
@@ -52,4 +60,4 @@ COMMENT ON TABLE public.automation_executions IS
   'Trilha de execucao das automacoes: uma linha por disparo, com trigger_type, event_key, matched_keyword e o que foi planejado, aplicado e pulado (actions_planned/applied/skipped em jsonb) mais o erro, quando houve. Escrita por run_automations (SECURITY DEFINER); leitura so de admin ou supervisor, pela policy "Authenticated can view automation executions". [SEM TELA: intencional por ora] O historico tem leitor natural em src/components/automations/AutomationsManager.tsx, mas em 26/12/2026 public.automations tem 0 linhas — sem automacao cadastrada o painel abriria vazio. Rever quando a primeira automacao for cadastrada.';
 
 COMMENT ON TABLE public.tarefa_times_dp IS
-  'Mapa departamento do Departamento Pessoal -> time do Tarefas (dp_departamento, time_id, atualizado_em). Lida por tarefas_aplicar_colaborador (SECURITY DEFINER) para decidir o time do colaborador; leitura direta so para quem tem colaborador vinculado, pela policy tarefa_times_dp_ler. [SEM TELA: intencional] A UI do Tarefas vive em src/vendor/promo-tarefas/, imutavel neste repositorio pelo guard scripts/check-promo-tarefas.mjs — a tela desta tabela pertence ao repositorio do vendor.';
+  'De-para OPCIONAL entre departamento do Departamento Pessoal e time do Tarefas (dp_departamento, time_id, atualizado_em). Lida por tarefas_aplicar_colaborador (SECURITY DEFINER, sem EXECUTE para authenticated: quem chama e o service_role do webhook do DP); sem a linha a funcao usa o departamento cru e devolve aviso departamento_sem_de_para, entao a ausencia de mapeamento nao quebra nada. [SEM TELA: intencional] Dois motivos, o segundo decisivo: a UI do Tarefas vive em src/vendor/promo-tarefas/, imutavel aqui pelo guard check-promo-tarefas.mjs; e, mesmo fora do vendor, a tela nao teria o que oferecer — time_id e texto livre sem FK e tarefa_quadros, a fonte dos times, tem 0 linhas em 26/12/2026. Primeiro cadastrar time, depois o de-para.';
