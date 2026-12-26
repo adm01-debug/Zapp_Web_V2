@@ -50,12 +50,14 @@ interface Rotas {
   limitePermitido?: boolean;
   varredura?: { status: number; body?: unknown };
   rede?: unknown;
+  registroFalha?: boolean;
 }
 
 interface Espiao {
   urls: string[];
   headersAv: Record<string, string>[];
   corposAv: string[];
+  registros: Record<string, unknown>[];
 }
 
 async function cenario<T>(
@@ -81,7 +83,7 @@ async function cenario<T>(
   // cota do proximo e devolve 429 falso.
   resetRateLimitServiceClient();
   resetRateLimitStore();
-  const espiao: Espiao = { urls: [], headersAv: [], corposAv: [] };
+  const espiao: Espiao = { urls: [], headersAv: [], corposAv: [], registros: [] };
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
     espiao.urls.push(url);
@@ -95,6 +97,11 @@ async function cenario<T>(
     if (url.includes("/rest/v1/profiles")) return Promise.resolve(json({ is_active: true }));
     if (url.includes("/rest/v1/rpc/consume_rate_limit")) {
       return Promise.resolve(json([{ allowed: rotas.limitePermitido ?? true, remaining: 4 }]));
+    }
+    if (url.includes("/rest/v1/audit_logs")) {
+      const enviado = JSON.parse(await new Response(init?.body).text());
+      espiao.registros.push(Array.isArray(enviado) ? enviado[0] : enviado);
+      return json(rotas.registroFalha ? { code: "42501", message: "negado" } : {}, rotas.registroFalha ? 403 : 201);
     }
     if (url.startsWith(AV)) {
       espiao.headersAv.push((init?.headers ?? {}) as Record<string, string>);
@@ -291,5 +298,50 @@ Deno.test("file-security-scanner: a credencial nunca sai na resposta", async () 
     assertEquals(texto.includes(CHAVE), false);
     assertEquals(texto.includes(btoa(CHAVE)), false);
     assertEquals(texto.includes(TEXTO), false);
+  });
+});
+
+const INFECTADO = { status: 406, body: [{ Status: "FOUND", Description: "Eicar-Test-Signature" }] };
+const CONTATO = "99999999-8888-4777-8666-555555555555";
+
+function pedidoDaConversa(contato: string): Request {
+  const base = pedido();
+  return new Request(`${base.url}?contact_id=${contato}`, base);
+}
+
+Deno.test("file-security-scanner: bloqueio fica registrado com usuario, conversa e assinatura", async () => {
+  await cenario({ varredura: INFECTADO }, async (e) => {
+    const res = await (await handlerDaFuncao())(pedidoDaConversa(CONTATO));
+    await res.body?.cancel();
+    assertEquals(res.status, 422);
+    assertEquals(e.registros.length, 1);
+    assertEquals(e.registros[0].action, "attachment_blocked_by_antivirus");
+    assertEquals(e.registros[0].user_id, USER_ID);
+    assertEquals(e.registros[0].entity_id, CONTATO);
+    assertEquals((e.registros[0].details as { assinatura: string }).assinatura, "Eicar-Test-Signature");
+  });
+});
+
+Deno.test("file-security-scanner: conversa invalida no pedido nao entra no registro", async () => {
+  await cenario({ varredura: INFECTADO }, async (e) => {
+    const res = await (await handlerDaFuncao())(pedidoDaConversa("x'; drop table"));
+    await res.body?.cancel();
+    assertEquals(e.registros[0].entity_id, null);
+  });
+});
+
+Deno.test("file-security-scanner: falha ao registrar nao libera o arquivo", async () => {
+  await cenario({ varredura: INFECTADO, registroFalha: true }, async () => {
+    const res = await (await handlerDaFuncao())(pedido());
+    assertEquals(res.status, 422);
+    assertEquals((await res.json()).liberado, false);
+  });
+});
+
+Deno.test("file-security-scanner: arquivo limpo nao gera registro", async () => {
+  await cenario({}, async (e) => {
+    const res = await (await handlerDaFuncao())(pedido());
+    await res.body?.cancel();
+    assertEquals(e.registros.length, 0);
   });
 });

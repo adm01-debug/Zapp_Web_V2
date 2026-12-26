@@ -36,9 +36,13 @@ const MENSAGEM_TECNICA = 'Nao foi possivel verificar o arquivo agora. Tente envi
  * veredito explicito `liberado_com_aviso` (segredo ausente/recusado ou arquivo
  * acima de 100 MiB) segue com aviso.
  */
-export const scanFileForSecurity = async (file: Blob): Promise<FileSecurityResult> => {
+export const scanFileForSecurity = async (file: Blob, contactId?: string): Promise<FileSecurityResult> => {
   // Um Blob no corpo sai como application/octet-stream.
-  const { data, error } = await supabase.functions.invoke('file-security-scanner', { body: file });
+  // A conversa vai so para o registro de um eventual bloqueio. O nome da funcao fica
+  // escrito por extenso: a guarda do ESTADO.md procura o chamador por ele.
+  const { data, error } = contactId
+    ? await supabase.functions.invoke(`file-security-scanner?contact_id=${encodeURIComponent(contactId)}`, { body: file })
+    : await supabase.functions.invoke('file-security-scanner', { body: file });
 
   if (error) {
     // 422 vem com veredito no corpo; o SDK embrulha o erro e nem sempre expoe o
