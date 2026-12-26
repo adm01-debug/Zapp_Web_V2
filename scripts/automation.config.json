@@ -11387,6 +11387,21 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "ci-required-checks-coerencia",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/required-checks-coerencia.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/required-checks-coerencia.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Confere que os checks obrigatorios da protecao da main batem com os jobs realmente publicados pelos workflows."
     }
   ],
   "ci": [
