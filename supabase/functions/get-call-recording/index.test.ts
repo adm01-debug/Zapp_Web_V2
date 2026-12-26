@@ -302,12 +302,12 @@ Deno.test("item 62: o player chama por POST com { callId } e recebe stream, nao 
   assertFalse(texto.includes(URL_GRAVACAO));
 });
 
-Deno.test("item 62: sem callId responde 400", async () => {
+Deno.test("item 62: sem callId responde 422", async () => {
   const porGet = await handleGetCallRecording(pedido({ query: null }), deps({}, novoRegistro()));
   const porPost = await handleGetCallRecording(pedido({ metodo: "POST", query: null, corpo: {} }), deps({}, novoRegistro()));
 
-  assertEquals(porGet.status, 400);
-  assertEquals(porPost.status, 400);
+  assertEquals(porGet.status, 422);
+  assertEquals(porPost.status, 422);
 });
 
 Deno.test("item 62: metodo fora de GET/POST responde 405 sem tocar a origem", async () => {

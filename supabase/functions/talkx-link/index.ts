@@ -8,6 +8,9 @@
  */
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import { getCorsHeaders, handleCors, getClientIP, enforceRateLimit } from "../_shared/validation.ts";
+import { parseOrReject, withContractHeaders } from "../_shared/contract-kit.ts";
+import { getContractVersion } from "../_shared/contracts.ts";
+import { TalkxConversionV2Schema, rejectField } from "../_shared/request-contracts.ts";
 import { verifyHmacSignature } from "../_shared/hmac-validation.ts";
 import {
   decodeTalkxRecipientToken,
@@ -222,11 +225,14 @@ export async function handleTalkxLink(req: Request, deps: TalkxLinkDeps): Promis
       return new Response("Unauthorized", { status: 401 });
     }
 
-    let body: Record<string, unknown>;
+    // v2 (`x-contract-version: 2`) recusa payload no envelope 422, só depois da
+    // assinatura; a v1 dos emissores já integrados responde como sempre.
+    const v2 = getContractVersion(req) === 2;
+    let body: unknown;
     try { body = JSON.parse(rawBody); }
-    catch { return new Response("Invalid JSON", { status: 400 }); }
+    catch { if (!v2) return new Response("Invalid JSON", { status: 400 }); }
 
-    const { action, recipient_id, value, source, link_id, external_ref, currency, occurred_at, attribution } = body as {
+    const { action, recipient_id, value, source, link_id, external_ref, currency, occurred_at, attribution } = (body ?? {}) as {
       action?: string;
       recipient_id?: string;
       value?: unknown;
@@ -238,11 +244,11 @@ export async function handleTalkxLink(req: Request, deps: TalkxLinkDeps): Promis
       attribution?: unknown;
     };
 
-    if (action !== "convert") {
+    if (!v2 && action !== "convert") {
       return new Response("Unknown action", { status: 400 });
     }
 
-    if (!recipient_id) {
+    if (!v2 && !recipient_id) {
       return new Response("recipient_id required", { status: 400 });
     }
 
@@ -256,6 +262,10 @@ export async function handleTalkxLink(req: Request, deps: TalkxLinkDeps): Promis
     });
     if (!signatureCheck) {
       return new Response("Unauthorized", { status: 401 });
+    }
+    if (v2) {
+      const parsed = parseOrReject(req, body, TalkxConversionV2Schema);
+      if (parsed.ok === false) return parsed.response;
     }
     if (signatureCheck.scheme === "v1" && (typeof external_ref !== "string" || external_ref.trim() === "")) {
       return new Response("external_ref required", { status: 400 });
@@ -271,6 +281,7 @@ export async function handleTalkxLink(req: Request, deps: TalkxLinkDeps): Promis
     // precisa ir ao banco para descobrir, e a resposta diz o que vale.
     if (source !== undefined && source !== null
       && !(CONVERSION_SOURCES as readonly unknown[]).includes(source)) {
+      if (v2) return rejectField(req, "source", `source deve ser um de: ${CONVERSION_SOURCES.join(", ")}`);
       return new Response(
         JSON.stringify({ error: "invalid_source", accepted: CONVERSION_SOURCES }),
         { status: 400, headers: { ...getCorsHeaders(req), "Content-Type": "application/json" } },
@@ -319,6 +330,10 @@ export async function handleTalkxLink(req: Request, deps: TalkxLinkDeps): Promis
         msg.includes("talkx_conversion_invalid_source")
       ) {
         console.warn("[talkx-link] conversion rejected:", msg);
+        if (v2) {
+          const campo = msg.includes("link_campaign") ? "link_id" : msg.includes("invalid_source") ? "source" : "value";
+          return rejectField(req, campo, `${campo} recusado para esta campanha`);
+        }
         return new Response(JSON.stringify({ error: "invalid_value" }), { status: 422, headers: { "Content-Type": "application/json" } });
       }
       console.warn("[talkx-link] conversion error:", msg);
@@ -414,13 +429,15 @@ export function mergeUtm(targetUrl: string, linkRow: Record<string, unknown> | n
 }
 
 if (import.meta.main) {
-  Deno.serve((req) => {
+  Deno.serve(async (req) => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const serviceKey  = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase    = createClient(supabaseUrl, serviceKey);
-    return handleTalkxLink(req, {
+    const res = await handleTalkxLink(req, {
       supabase,
       env: { get: (name) => Deno.env.get(name) },
     });
+    // Só o POST é versionado; o redirect do clique tem headers imutáveis.
+    return req.method === "POST" ? withContractHeaders(req, res) : res;
   });
 }

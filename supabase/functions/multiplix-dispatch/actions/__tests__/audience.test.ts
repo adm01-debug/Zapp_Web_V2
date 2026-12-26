@@ -250,7 +250,7 @@ Deno.test('F47: no teto exato (10.000) ainda materializa — o teto é de polít
   assert(body.data.recipients.length === N, `no teto exato deveria vir integro (${N}), veio ${body.data.recipients.length}`);
 });
 
-Deno.test('F47: payload inválido responde 400 nomeado, não 500', async () => {
+Deno.test('F47: payload inválido responde 422 nomeado, não 500', async () => {
   const source: AudienceSource = {
     listFilteredCompanyIds: () => Promise.resolve({ companyIds: [], count: 0 }),
     resolveRecipients: () => Promise.resolve([]),
@@ -260,7 +260,7 @@ Deno.test('F47: payload inválido responde 400 nomeado, não 500', async () => {
     scopeDeps(source),
   );
   const status: number = res.status;
-  assert(status === 400, `esperava 400 de payload, veio ${status}`);
+  assert(status === 422, `esperava 422 de payload, veio ${status}`);
   assert(status < 500, 'payload inválido nunca vira 500');
 });
 

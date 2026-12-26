@@ -4,13 +4,9 @@ import {
   syncContacts, syncMessages, syncAllMessages,
   setupWebhook, cleanupMock, fullSync,
 } from "../_shared/evolution-sync-actions.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { EvolutionSyncSchema, readOptionalJsonBody } from "../_shared/request-contracts.ts";
 import type { EvolutionDbClient } from "../_shared/evolution-types.ts";
-
-// Mesma regex de nome de instância usada nas outras Edges de instância
-// (evolution-api/index.ts): minúsculas, números e "_", 3 a 40 caracteres.
-// Sem isso, um nome com "/" ou ".." injetaria segmento de caminho na URL da
-// Evolution (o nome entra no path de /chat/findContacts/<instance>).
-const INSTANCE_NAME_RE = /^[a-z0-9_]{3,40}$/;
 
 // Tetos de entrada. `page`/`offset` viram page/offset da consulta à Evolution;
 // `messagesPerContact` vira o offset do histórico por contato — sem teto, um
@@ -98,8 +94,10 @@ export async function handleEvolutionSync(
   );
 
   try {
-    const body = await req.json().catch(() => ({}));
-    const action = body.action || 'sync-contacts';
+    const parsed = parseOrReject(req, await readOptionalJsonBody(req), EvolutionSyncSchema);
+    if (parsed.ok === false) return parsed.response;
+    const body = parsed.data;
+    const action = body.action ?? 'sync-contacts';
 
     // E20 (plano multi-conexão): cleanup-mock não opera em instância nenhuma;
     // toda outra ação sincroniza uma instância específica — nunca mais assumir
@@ -108,12 +106,7 @@ export async function handleEvolutionSync(
       return await cleanupMock(supabase, corsHeaders);
     }
 
-    const instanceName = body.instanceName;
-    if (typeof instanceName !== 'string' || !INSTANCE_NAME_RE.test(instanceName)) {
-      return jsonRes({
-        error: 'Nome de instância inválido — use letras minúsculas, números e "_" (3 a 40 caracteres).',
-      }, 400, corsHeaders);
-    }
+    const instanceName = body.instanceName as string;
 
     // Tetos: page/offset da varredura e o histórico por contato.
     const page = clampInt(body.page, 0, MAX_PAGE, 1);
@@ -125,7 +118,7 @@ export async function handleEvolutionSync(
     }
 
     if (action === 'sync-messages') {
-      return await syncMessages(supabase, evolutionApiUrl, evolutionApiKey, instanceName, body.contactPhone, corsHeaders);
+      return await syncMessages(supabase, evolutionApiUrl, evolutionApiKey, instanceName, body.contactPhone as string, corsHeaders);
     }
 
     if (action === 'setup-webhook') {
@@ -136,14 +129,8 @@ export async function handleEvolutionSync(
       return await fullSync(supabase, evolutionApiUrl, evolutionApiKey, instanceName, requireEnv('SUPABASE_URL'), corsHeaders);
     }
 
-    if (action === 'sync-all-messages') {
-      return await syncAllMessages(supabase, evolutionApiUrl, evolutionApiKey, instanceName, messagesPerContact, corsHeaders);
-    }
-
-    return jsonRes({
-      error: 'Unknown action',
-      validActions: ['sync-contacts', 'sync-messages', 'sync-all-messages', 'setup-webhook', 'cleanup-mock', 'full-sync'],
-    }, 400, corsHeaders);
+    // Única ação restante no schema: sync-all-messages.
+    return await syncAllMessages(supabase, evolutionApiUrl, evolutionApiKey, instanceName, messagesPerContact, corsHeaders);
   } catch (error: unknown) {
     console.error('[Sync] Error:', error);
     const message = error instanceof Error ? error.message : 'Unknown error';

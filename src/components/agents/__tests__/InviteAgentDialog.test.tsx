@@ -150,6 +150,25 @@ describe('InviteAgentDialog — convite pela Edge invite-user', () => {
     );
   });
 
+  it('422 de validação mostra a mensagem do campo recusado', async () => {
+    vi.mocked(supabase.functions.invoke).mockResolvedValue({
+      data: null,
+      error: httpError(422, {
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Payload inválido: um ou mais campos falharam na validação.',
+          fields: [{ path: 'email', message: 'Email inválido', code: 'invalid_string' }],
+        },
+      }),
+    } as never);
+
+    renderDialog();
+    preencherEmail();
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar Convite' }));
+
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Email inválido'));
+  });
+
   it('domínio recusado vira mensagem de domínio não confiável', async () => {
     vi.mocked(supabase.functions.invoke).mockResolvedValue({
       data: null,

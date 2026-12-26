@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { Wand2, Loader2, Play, Square, Check, Volume2, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { zappTransition } from '@/lib/motion';
+import { edgeErrorText } from '@/lib/invokeEdge';
 import { ELEVENLABS_VOICES, type ElevenLabsVoice } from './VoiceSelector';
 import { attachMediaVolume } from '@/lib/mediaVolumeElement';
 
@@ -88,7 +89,7 @@ export function VoiceChanger({ audioBlob, onVoiceChanged, disabled }: VoiceChang
 
       if (!response.ok) {
         const err = await response.json().catch(() => ({ error: 'Erro desconhecido' }));
-        throw new Error(err.error || `Erro ${response.status}`);
+        throw new Error(edgeErrorText(err) || `Erro ${response.status}`);
       }
 
       const blob = await response.blob();

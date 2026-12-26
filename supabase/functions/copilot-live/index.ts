@@ -9,6 +9,8 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.87.1';
 import { allowedOriginFor } from '../_shared/cors-origins.ts';
 import { generateWithRouting } from '../_shared/ai-generate.ts';
+import { parseOrReject } from '../_shared/contract-kit.ts';
+import { CopilotLiveTickSchema, readJsonBody } from '../_shared/request-contracts.ts';
 import { enforceAiGuards } from '../_shared/ai-guards.ts';
 import { playbookFor, playbookPromptBlock } from '../_shared/assistant-playbook.ts';
 
@@ -92,14 +94,9 @@ serve(async (req) => {
       .eq('user_id', userId)
       .maybeSingle();
 
-    const payload: TickPayload = await req.json();
-
-    if (!payload.conversation_id) {
-      return new Response(JSON.stringify({ error: 'conversation_id is required' }), {
-        status: 400,
-        headers: { ...cors(req), 'Content-Type': 'application/json' },
-      });
-    }
+    const parsed = parseOrReject(req, await readJsonBody(req), CopilotLiveTickSchema);
+    if (parsed.ok === false) return parsed.response;
+    const payload = parsed.data as TickPayload;
 
     // Fase 2 do assistente pessoal — MEMÓRIA/AGENDA: lemos os compromissos
     // futuros deste contato para o motor mencionar o que já está marcado

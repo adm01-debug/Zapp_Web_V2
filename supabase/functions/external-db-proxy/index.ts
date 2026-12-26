@@ -1,19 +1,13 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1"
 import { getCorsHeaders, handleCors, internalErrorResponse } from '../_shared/validation.ts'
-
-const READ_TABLES = new Set(['evolution_contacts', 'evolution_messages', 'media_quarantine'])
-const FILTER_OPERATORS = new Set(['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'ilike', 'is', 'in'])
-const QUARANTINE_DECISIONS = new Set(['allowed', 'deleted', 'whitelisted'])
+import { parseOrReject } from '../_shared/contract-kit.ts'
+import { ExternalDbReadSchema, ExternalDbUpdateSchema, readJsonBody } from '../_shared/request-contracts.ts'
 
 function json(body: unknown, status: number, headers: Record<string, string>) {
   return new Response(JSON.stringify(body), {
     status,
     headers: { ...headers, 'Content-Type': 'application/json' },
   })
-}
-
-function validIdentifier(value: unknown): value is string {
-  return typeof value === 'string' && /^[a-z_][a-z0-9_]*$/i.test(value)
 }
 
 // PostgREST/Postgres error codes that signal "external DB not properly wired"
@@ -76,17 +70,13 @@ export async function handleExternalDbProxy(req: Request): Promise<Response> {
       auth: { persistSession: false, autoRefreshToken: false }
     })
 
-    let body: Record<string, unknown>
-    try {
-      body = await req.json()
-    } catch {
-      return json({ error: 'Invalid JSON body' }, 400, corsHeaders)
-    }
-    const { action, table, select, filters, order, limit, offset, countMode, data, match } = body
-
-    if (!validIdentifier(table) || !READ_TABLES.has(table)) {
-      return json({ error: 'Table is not allowed' }, 400, corsHeaders)
-    }
+    // O payload inteiro é validado antes do papel: nada inválido chega ao banco externo.
+    const body = await readJsonBody(req)
+    const isUpdate = (body as { action?: unknown } | null | undefined)?.action === 'update'
+    const update = isUpdate ? parseOrReject(req, body, ExternalDbUpdateSchema) : null
+    if (update?.ok === false) return update.response
+    const read = isUpdate ? null : parseOrReject(req, body, ExternalDbReadSchema)
+    if (read?.ok === false) return read.response
 
     // SEC-EDGE_FUNCTIONS-02 (P0): a credencial externa é do SERVIDOR (anon key
     // da VPS Evolution, fora da RLS local), então TODA operação — leitura
@@ -99,77 +89,33 @@ export async function handleExternalDbProxy(req: Request): Promise<Response> {
     })
     const canManageExternalDb = !roleError && isAdminOrSupervisor === true
 
-    // Mutation: update
-    if (action === 'update') {
-      if (table !== 'media_quarantine' || !data || typeof data !== 'object' || Array.isArray(data) ||
-          !match || typeof match !== 'object' || Array.isArray(match)) {
-        return json({ error: 'Invalid quarantine update' }, 400, corsHeaders)
-      }
-      const update = data as Record<string, unknown>
-      const matcher = match as Record<string, unknown>
-      const updateKeys = Object.keys(update)
-      if (updateKeys.some((key) => !['decision', 'reviewed_at'].includes(key)) ||
-          !QUARANTINE_DECISIONS.has(String(update.decision)) ||
-          Object.keys(matcher).length !== 1 || typeof matcher.id !== 'string') {
-        return json({ error: 'Invalid quarantine update' }, 400, corsHeaders)
-      }
-      if (!canManageExternalDb) return json({ error: 'Forbidden' }, 403, corsHeaders)
+    // Mesmo papel exigido para LEITURA e escrita: sem ele, nada é montado nem consultado.
+    if (!canManageExternalDb) return json({ error: 'Forbidden' }, 403, corsHeaders)
 
-      let q = ext.from(table).update(update)
-      for (const [k, v] of Object.entries(matcher)) q = q.eq(k, v as string)
-      const { data: result, error } = await q.select()
+    // Mutation: update
+    if (update) {
+      const { table, data, match } = update.data
+      const { data: result, error } = await ext.from(table).update(data).eq('id', match.id).select()
       // Z018: não expor código interno de erro PostgREST/Postgres ao cliente.
       if (error) return json({ error: 'External update failed' }, 502, corsHeaders)
       return json({ data: result }, 200, corsHeaders)
     }
 
-    if (action !== undefined) {
-      return json({ error: 'Action is not allowed' }, 400, corsHeaders)
+    const { table, select, filters, order, limit, offset, countMode } = read!.data
+
+    let query = ext.from(table).select(select || '*', { count: countMode })
+
+    for (const f of filters ?? []) {
+      // PostgREST 'in' requires the value wrapped in parentheses:
+      // .filter(col, 'in', '(a,b)'). A raw array serializes to 'a,b' and the
+      // upstream DB rejects it with 400 "failed to parse filter (in.a,b)".
+      const value = f.operator === 'in' && Array.isArray(f.value)
+        ? `(${f.value.join(',')})`
+        : f.value
+      query = query.filter(f.column, f.operator, value)
     }
 
-    if (typeof select !== 'undefined' && typeof select !== 'string') {
-      return json({ error: 'Invalid select parameter' }, 400, corsHeaders)
-    }
-    // Z018: rejeitar `select` com `(` previne injeção de função PostgREST.
-    if (typeof select === 'string' && select.includes('(')) {
-      return json({ error: 'Invalid select parameter' }, 400, corsHeaders)
-    }
-    if (typeof countMode !== 'undefined' && !['exact', 'planned', 'estimated'].includes(String(countMode))) {
-      return json({ error: 'Invalid count mode' }, 400, corsHeaders)
-    }
-
-    // Mesmo papel exigido para LEITURA: sem ele, nada é montado nem consultado.
-    if (!canManageExternalDb) return json({ error: 'Forbidden' }, 403, corsHeaders)
-
-    let query = ext.from(table).select((select as string) || '*', {
-      count: countMode as 'exact' | 'planned' | 'estimated' | undefined,
-    })
-
-    if (filters !== undefined) {
-      if (!Array.isArray(filters)) return json({ error: 'Invalid filters' }, 400, corsHeaders)
-      for (const rawFilter of filters) {
-        const f = rawFilter as Record<string, unknown>
-        if (!validIdentifier(f.column) || typeof f.operator !== 'string' || !FILTER_OPERATORS.has(f.operator)) {
-          return json({ error: 'Invalid filter' }, 400, corsHeaders)
-        }
-        // PostgREST 'in' requires the value wrapped in parentheses:
-        // .filter(col, 'in', '(a,b)'). A raw array serializes to 'a,b' and the
-        // upstream DB rejects it with 400 "failed to parse filter (in.a,b)".
-        const value = f.operator === 'in' && Array.isArray(f.value)
-          ? `(${f.value.join(',')})`
-          : f.value
-        query = query.filter(f.column, f.operator, value)
-      }
-    }
-
-    if (order !== undefined) {
-      if (!order || typeof order !== 'object' || Array.isArray(order) ||
-          !validIdentifier((order as Record<string, unknown>).column)) {
-        return json({ error: 'Invalid order parameter' }, 400, corsHeaders)
-      }
-      const typedOrder = order as { column: string; ascending?: boolean }
-      query = query.order(typedOrder.column, { ascending: typedOrder.ascending ?? true })
-    }
+    if (order) query = query.order(order.column, { ascending: order.ascending ?? true })
 
     const effectiveLimit = typeof limit === 'number' && Number.isInteger(limit)
       ? Math.min(Math.max(limit, 1), 500)

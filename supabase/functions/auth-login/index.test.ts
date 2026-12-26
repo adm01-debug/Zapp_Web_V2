@@ -13,7 +13,7 @@
 //   * is_locked responde 423 e allowed=false responde 429, ambos sem chamar
 //     signInWithPassword;
 //   * corpo inválido (JSON/e-mail/senha) chama o gate com p_email=null — só o
-//     contador de IP é consumido — e responde 400 se o IP estiver dentro do
+//     contador de IP é consumido — e responde 422 se o IP estiver dentro do
 //     teto (429 se estourou, como antes);
 //   * erro da RPC responde 500 genérico, sem detalhe interno;
 //   * indisponibilidade do GoTrue responde 503 sem registrar tentativa;
@@ -159,7 +159,7 @@ Deno.test("negação por IP (403) responde ANTES de body/credenciais/efeitos", a
   const anon = fakeAnon();
 
   // Corpo inválido de propósito: se o handler lesse o body antes da política,
-  // devolveria 400 (Invalid JSON). Aqui a política nega antes de qualquer leitura.
+  // devolveria 422 (Invalid JSON). Aqui a política nega antes de qualquer leitura.
   const res = await handleLogin(post({ "x-forwarded-for": IP, "cf-ipcountry": "br" }, "{invalid"), {
     admin,
     anon,
@@ -362,14 +362,14 @@ Deno.test("rate limit excedido responde 429 sem chamar signInWithPassword", asyn
   assertEquals(anon.calls.length, 0);
 });
 
-Deno.test("corpo inválido (JSON) consome apenas IP: gate com p_email=null, responde 400", async () => {
+Deno.test("corpo inválido (JSON) consome apenas IP: gate com p_email=null, responde 422", async () => {
   const admin = fakeAdmin(POLICY_ALLOW, { consume_login_gate: GATE_OK });
   const anon = fakeAnon();
 
   const res = await handleLogin(post({ "x-forwarded-for": IP }, "{invalid"), { admin, anon });
 
-  assertEquals(res.status, 400);
-  assertEquals((await res.json()).error, "Invalid JSON");
+  assertEquals(res.status, 422);
+  assertEquals((await res.json()).error.fields[0].message, "Invalid JSON");
 
   const gate = callsTo(admin, "consume_login_gate");
   assertEquals(gate.length, 1);
@@ -378,7 +378,7 @@ Deno.test("corpo inválido (JSON) consome apenas IP: gate com p_email=null, resp
   assertEquals(anon.calls.length, 0);
 });
 
-Deno.test("e-mail inválido chama o gate com p_email=null e responde 400", async () => {
+Deno.test("e-mail inválido chama o gate com p_email=null e responde 422", async () => {
   const admin = fakeAdmin(POLICY_ALLOW, { consume_login_gate: GATE_OK });
   const anon = fakeAnon();
 
@@ -387,13 +387,13 @@ Deno.test("e-mail inválido chama o gate com p_email=null e responde 400", async
     { admin, anon },
   );
 
-  assertEquals(res.status, 400);
-  assertEquals((await res.json()).error, "invalid email");
+  assertEquals(res.status, 422);
+  assertEquals((await res.json()).error.fields[0].message, "invalid email");
   assertEquals(callsTo(admin, "consume_login_gate")[0].args.p_email, null);
   assertEquals(anon.calls.length, 0);
 });
 
-Deno.test("senha inválida chama o gate com p_email=null e responde 400", async () => {
+Deno.test("senha inválida chama o gate com p_email=null e responde 422", async () => {
   const admin = fakeAdmin(POLICY_ALLOW, { consume_login_gate: GATE_OK });
   const anon = fakeAnon();
 
@@ -402,8 +402,8 @@ Deno.test("senha inválida chama o gate com p_email=null e responde 400", async 
     { admin, anon },
   );
 
-  assertEquals(res.status, 400);
-  assertEquals((await res.json()).error, "invalid password");
+  assertEquals(res.status, 422);
+  assertEquals((await res.json()).error.fields[0].message, "invalid password");
   assertEquals(callsTo(admin, "consume_login_gate")[0].args.p_email, null);
   assertEquals(anon.calls.length, 0);
 });
@@ -666,7 +666,7 @@ Deno.test("verify: falha ao revogar a sessão temporária responde 503 (falha fe
   assertEquals(admin.signOuts, [{ jwt: "tok", scope: "local" }]);
 });
 
-Deno.test("mode desconhecido consome apenas o gate por IP e responde 400", async () => {
+Deno.test("mode desconhecido consome apenas o gate por IP e responde 422", async () => {
   const admin = fakeAdmin(POLICY_ALLOW, { consume_login_gate: GATE_OK });
   const anon = fakeAnon();
 
@@ -675,7 +675,7 @@ Deno.test("mode desconhecido consome apenas o gate por IP e responde 400", async
     { admin, anon },
   );
 
-  assertEquals(res.status, 400);
+  assertEquals(res.status, 422);
   // Payload sem modo válido não pode evitar o rate limit por IP nem contar no
   // limite por e-mail; não autentica nem registra falha de senha.
   assertEquals(admin.calls.map((c) => c.fn), ["resolve_network_policy", "consume_login_gate"]);
@@ -706,7 +706,7 @@ Deno.test("repetir mode inválido não contorna o teto persistente por IP", asyn
     statuses.push(res.status);
   }
 
-  assertEquals(statuses, [...Array(10).fill(400), 429]);
+  assertEquals(statuses, [...Array(10).fill(422), 429]);
   assertEquals(requestsThroughGate, 11);
   assertEquals(callsTo(admin, "consume_login_gate").every((c) => c.args.p_email === null), true);
   assertEquals(anon.calls.length, 0);

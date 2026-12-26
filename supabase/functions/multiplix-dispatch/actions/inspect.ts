@@ -42,6 +42,7 @@
  */
 
 import { z } from 'npm:zod@3.23.8';
+import { validationErrorResponse } from '../../_shared/schemas.ts';
 import { errorResponse, jsonResponse } from '../../_shared/validation.ts';
 import { DispatchError, type ActionContext } from '../index.ts';
 import { MULTIPLIX_ELIGIBILITY_VALUES, type MultiplixEligibility } from '../../_shared/multiplix-eligibility.ts';
@@ -390,9 +391,7 @@ async function loadRecipientForDispatch(
  */
 export async function handlePreview(ctx: ActionContext): Promise<Response> {
   const parsed = PreviewSchema.safeParse(ctx.payload);
-  if (!parsed.success) {
-    return errorResponse('preview: dispatch_id e recipient_id obrigatorios (uuid)', 400, ctx.req);
-  }
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   const { dispatch_id, recipient_id } = parsed.data;
 
   const dispatch = await loadOwnedDispatch(ctx, dispatch_id);
@@ -647,9 +646,7 @@ export function validateBlock(
  */
 export async function handleValidate(ctx: ActionContext): Promise<Response> {
   const parsed = ValidateSchema.safeParse(ctx.payload);
-  if (!parsed.success) {
-    return errorResponse('validate: dispatch_id obrigatorio (uuid)', 400, ctx.req);
-  }
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   const { dispatch_id, recipient_id } = parsed.data;
 
   const dispatch = await loadOwnedDispatch(ctx, dispatch_id);
@@ -924,9 +921,7 @@ export function summarize(recipients: RecipientRow[], filters: AudienceFilters):
 /** F49 `eligibility.summary`. */
 export async function handleEligibilitySummary(ctx: ActionContext): Promise<Response> {
   const parsed = SummarySchema.safeParse(ctx.payload);
-  if (!parsed.success) {
-    return errorResponse('eligibility.summary: dispatch_id obrigatorio (uuid)', 400, ctx.req);
-  }
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   const { dispatch_id, audience } = parsed.data;
 
   await loadOwnedDispatch(ctx, dispatch_id);
@@ -1030,9 +1025,7 @@ export function estimate(blocks: BlockRow[], eligibleRecipients: RecipientRow[],
 /** F50 `estimate`. */
 export async function handleEstimate(ctx: ActionContext): Promise<Response> {
   const parsed = EstimateSchema.safeParse(ctx.payload);
-  if (!parsed.success) {
-    return errorResponse('estimate: dispatch_id obrigatorio (uuid)', 400, ctx.req);
-  }
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   const { dispatch_id } = parsed.data;
 
   const dispatch = await loadOwnedDispatch(ctx, dispatch_id);

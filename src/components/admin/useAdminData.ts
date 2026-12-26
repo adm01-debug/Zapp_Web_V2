@@ -507,8 +507,12 @@ export function useAdminData(activeTab: 'users' | 'audit' | 'identidades' | 'dep
       fetchData();
       return true;
     } catch (error) {
-      const { message } = await readEdgeError(error);
-      const fieldError = mapCreateUserError(message);
+      const { message, fieldErrors } = await readEdgeError(error);
+      const [campo, motivo] = Object.entries(fieldErrors ?? {})[0] ?? [];
+      // A senha tem várias regras: mostra a que falhou, não só o tamanho mínimo.
+      const fieldError: CreateUserFieldError = campo === 'password'
+        ? { field: 'password', message: `Senha: ${motivo}` }
+        : mapCreateUserError(campo ? `${campo}: ${motivo}` : message);
       setCreateUserError(fieldError);
       toast.error(fieldError.message);
       return false;
