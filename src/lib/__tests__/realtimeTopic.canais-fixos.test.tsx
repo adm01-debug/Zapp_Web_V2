@@ -79,6 +79,9 @@ vi.mock('@/integrations/supabase/client', () => ({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
       in: vi.fn().mockReturnThis(),
+      is: vi.fn().mockReturnThis(),
+      order: vi.fn().mockReturnThis(),
+      limit: vi.fn().mockResolvedValue({ data: [], error: null }),
       not: vi.fn().mockReturnThis(),
       maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
       then: (resolve: (v: unknown) => unknown) => Promise.resolve({ data: [], error: null }).then(resolve),
@@ -155,6 +158,7 @@ vi.mock('framer-motion', async (importOriginal) => ({
 import { useMessageReactions } from '@/hooks/chat/useMessageReactions';
 import { WhisperMode } from '@/components/inbox/WhisperMode';
 import { AudioMessagePlayer } from '@/components/inbox/AudioMessagePlayer';
+import { useLiveSuggestions } from '@/hooks/copilot/useLiveSuggestions';
 import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
 
 beforeEach(() => {
@@ -207,6 +211,21 @@ describe('canais fixos virados canais por instância', () => {
     // Sem canal por bolha não há colisão de tópico a evitar: a transcrição chega
     // pela linha da mensagem que `useMessages` já entrega (props).
     expect(h.nomesComPrefixo('transcription-m1')).toHaveLength(0);
+
+    primeiro.unmount();
+    segundo.unmount();
+  });
+
+  it('(5) useLiveSuggestions: dois painéis do RADAR na mesma sessão pedem canais distintos', () => {
+    // Em produção o canal tinha nome fixo `copilot_insights:<sessionId>`: com o
+    // StrictMode montando duas vezes, o segundo `.on()` caía no canal já inscrito
+    // e lançava — o painel do copiloto parava de atualizar sozinho.
+    const primeiro = renderHook(() => useLiveSuggestions('s1'));
+    const segundo = renderHook(() => useLiveSuggestions('s1'));
+
+    const nomes = h.nomesComPrefixo('copilot_insights:s1');
+    expect(nomes).toHaveLength(2);
+    expect(new Set(nomes).size).toBe(2);
 
     primeiro.unmount();
     segundo.unmount();

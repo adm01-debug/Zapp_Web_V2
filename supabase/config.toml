@@ -85,11 +85,6 @@ verify_jwt = false
 [functions.send-scheduled-report]
 verify_jwt = false
 
-# T72: quem chama e o N8N, com a service_role no Authorization. A funcao confere o token
-# por conta propria, entao o gate de JWT do gateway fica desligado aqui de proposito.
-[functions.sync-call-records]
-verify_jwt = false
-
 # T73: entrega audio de cliente. Exige JWT (padrao) e a RLS decide quem enxerga a chamada.
 [functions.get-call-recording]
 verify_jwt = true
@@ -140,6 +135,14 @@ verify_jwt = false
 # SISTEMA (DP V3...), que so manda a assinatura HMAC (x-webhook-signature + x-timestamp),
 # sem JWT: com verify_jwt = true o gateway devolvia 401 antes de a funcao conferir a assinatura.
 # Segredo: PROMO_TAREFAS_WEBHOOK_SECRETS. Sem segredo a edge e fail-closed e nao grava nada.
-# tarefas-api continua com JWT (quem chama e o usuario logado).
 [functions.tarefas-inbox]
+verify_jwt = false
+
+# Leitura/mudanca das tarefas por outro SISTEMA (ex.: "Minhas tarefas" do Zapp), sempre
+# por POST assinado. Mesmo desenho da tarefas-inbox: a autenticacao e a assinatura HMAC
+# (PROMO_TAREFAS_WEBHOOK_SECRETS, fail-closed). Com verify_jwt = true o gateway devolvia
+# 401 com "access-control-allow-origin: *" antes de a funcao conferir a assinatura, e o
+# smoke tratava a edge como reprovada em todo deploy. O texto antigo ("quem chama e o
+# usuario logado") descrevia um chamador que nunca existiu: nenhuma tela chama a edge.
+[functions.tarefas-api]
 verify_jwt = false

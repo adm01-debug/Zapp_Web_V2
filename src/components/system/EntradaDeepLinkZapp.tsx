@@ -9,14 +9,15 @@ import {
   temDestinoDeepLink,
   urlSemDestinoDeepLink,
 } from '@/lib/deepLinkZapp';
+import { buscarRascunhoDoLink } from '@/lib/rascunhoDeepLink';
 
 /**
  * Consome o link externo que abre o Zapp com destinatário e mensagem prontos.
  *
  * Sem isto o emissor manda `?view=inbox&telefone=?&texto=?` e o Zapp ignora a
- * query: a conversa não abre e a mensagem se perde. A navegação passa pelo
- * mesmo caminho de qualquer outro link (`onNavigate`), então a URL e o histórico
- * ficam coerentes.
+ * query: a conversa não abre e a mensagem se perde. A navegação passa pelo mesmo
+ * caminho de qualquer outro link (`onNavigate`), então a URL e o histórico ficam
+ * coerentes.
  */
 export function EntradaDeepLinkZapp({ onNavigate }: { onNavigate: (view: string) => void }) {
   // O mesmo link pode ser processado por dois eventos seguidos (montagem e
@@ -26,6 +27,9 @@ export function EntradaDeepLinkZapp({ onNavigate }: { onNavigate: (view: string)
   useEffect(() => {
     let ativo = true;
 
+    // O emissor (Promo_Finance_V2) pode mandar o rascunho por `draft_url` em vez
+    // de `texto` na URL (issue #4086): o texto da cobrança não fica no histórico
+    // do navegador. Busca uma vez, com timeout, e cai para vazio se falhar.
     const processar = async () => {
       const search = window.location.search;
       if (!temDestinoDeepLink(search)) return;
@@ -41,14 +45,27 @@ export function EntradaDeepLinkZapp({ onNavigate }: { onNavigate: (view: string)
         telefone: destino.telefone ? `${destino.telefone.slice(0, 4)}...` : null,
         grupos: destino.grupos.length,
         temTexto: Boolean(destino.texto),
+        temRascunhoUrl: Boolean(destino.rascunhoUrl),
       });
       // Consome antes de navegar: o link não fica pendurado para um F5 ou para o
       // voltar do navegador reabrirem a conversa com o texto já usado.
       window.history.replaceState(window.history.state, '', urlSemDestinoDeepLink(window.location.href));
 
       try {
+        let texto = destino.texto;
+        if (!texto && destino.rascunhoUrl) {
+          texto = await buscarRascunhoDoLink(destino.rascunhoUrl, destino.origem, destino.ref);
+          if (!ativo) return;
+          if (!texto) {
+            // Não é erro para quem clicou: a conversa abre vazia e ele escreve.
+            log.warn('Deep link: rascunho externo indisponivel', {
+              origem: destino.origem,
+              ref: destino.ref,
+            });
+          }
+        }
         if (destino.grupos.length > 0) {
-          guardarBroadcastPendente(destino.grupos, destino.texto, {
+          guardarBroadcastPendente(destino.grupos, texto, {
             origem: destino.origem,
             ref: destino.ref,
           });
@@ -67,7 +84,7 @@ export function EntradaDeepLinkZapp({ onNavigate }: { onNavigate: (view: string)
           });
           return;
         }
-        openContactChat(contactId, { rascunho: destino.texto });
+        openContactChat(contactId, { rascunho: texto });
       } finally {
         emAndamento.current = null;
       }
