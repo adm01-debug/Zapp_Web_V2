@@ -154,7 +154,7 @@ export function ScheduledReportsManager() {
               <Label>Destinatários</Label>
               <div className="flex gap-2">
                 <Input value={mgr.recipientInput} onChange={(e) => mgr.setRecipientInput(e.target.value)} placeholder="email@exemplo.com" onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), mgr.addRecipient())} />
-                <Button variant="outline" onClick={mgr.addRecipient}><Plus className="w-4 h-4" /></Button>
+                <Button aria-label="Adicionar destinatário" variant="outline" onClick={mgr.addRecipient}><Plus className="w-4 h-4" /></Button>
               </div>
               {(mgr.editingReport.recipients?.length || 0) > 0 && (
                 <div className="flex gap-1 flex-wrap mt-2">

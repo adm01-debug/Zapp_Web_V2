@@ -90,13 +90,13 @@ export function QuickReplyCardList({
                         </div>
                       </div>
                       <div className={`flex items-center gap-1 ${HOVER_REVEAL_TAP} transition-opacity`}>
-                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={(e) => { e.stopPropagation(); onToggleFavorite(template.id); }}>
+                        <Button aria-label={isFavorite(template.id) ? 'Remover dos favoritos' : 'Favoritar'} variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={(e) => { e.stopPropagation(); onToggleFavorite(template.id); }}>
                           <Star className={cn("w-4 h-4", isFavorite(template.id) && "fill-warning text-warning")} />
                         </Button>
-                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={(e) => { e.stopPropagation(); onCopy(template.content); }}>
+                        <Button aria-label="Copiar resposta" variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={(e) => { e.stopPropagation(); onCopy(template.content); }}>
                           <Copy className="w-4 h-4" />
                         </Button>
-                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={(e) => { e.stopPropagation(); onEdit(template); }}>
+                        <Button aria-label="Editar resposta" variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={(e) => { e.stopPropagation(); onEdit(template); }}>
                           <Edit2 className="w-4 h-4" />
                         </Button>
                         <Button
