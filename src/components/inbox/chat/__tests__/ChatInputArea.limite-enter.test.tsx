@@ -55,6 +55,9 @@ vi.mock('@/hooks/auth/useAuth', () => ({
 vi.mock('@/lib/undoToast', () => ({ undoToast: (...args: unknown[]) => mocks.undoToast(...args) }));
 vi.mock('@/lib/ai-vocabulary', () => ({ normalizeOperationalPriority: () => ({ value: null }) }));
 vi.mock('@/hooks/ui/use-toast', () => ({ toast: (...args: unknown[]) => mocks.toast(...args) }));
+vi.mock('@/hooks/crm/useContactCrmAttributes', () => ({
+  useContactCrmAttributes: () => ({ data: null, isLoading: false, isError: false, error: null }),
+}));
 vi.mock('@/hooks/chat/useConversationActions', () => ({
   useConversationActions: () => ({
     isFavorite: () => false,
