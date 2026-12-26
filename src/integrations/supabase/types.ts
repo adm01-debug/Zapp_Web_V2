@@ -11060,6 +11060,93 @@ export type Database = {
           },
         ]
       }
+      talkx_compra_evento: {
+        Row: {
+          atualizado_em: string
+          campaign_id: string | null
+          champions_pedido_id: string
+          conversion_id: string | null
+          criado_em: string
+          evento_id: string | null
+          formalizado_em: string | null
+          motivo: string | null
+          recipient_id: string | null
+          singu_contato_id: string | null
+          singu_empresa_id: string | null
+          status: string
+          valor: number | null
+          zapp_contact_id: string | null
+        }
+        Insert: {
+          atualizado_em?: string
+          campaign_id?: string | null
+          champions_pedido_id: string
+          conversion_id?: string | null
+          criado_em?: string
+          evento_id?: string | null
+          formalizado_em?: string | null
+          motivo?: string | null
+          recipient_id?: string | null
+          singu_contato_id?: string | null
+          singu_empresa_id?: string | null
+          status: string
+          valor?: number | null
+          zapp_contact_id?: string | null
+        }
+        Update: {
+          atualizado_em?: string
+          campaign_id?: string | null
+          champions_pedido_id?: string
+          conversion_id?: string | null
+          criado_em?: string
+          evento_id?: string | null
+          formalizado_em?: string | null
+          motivo?: string | null
+          recipient_id?: string | null
+          singu_contato_id?: string | null
+          singu_empresa_id?: string | null
+          status?: string
+          valor?: number | null
+          zapp_contact_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "talkx_compra_evento_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "talkx_campaign_metrics"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "talkx_compra_evento_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "talkx_campaign_metrics"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "talkx_compra_evento_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "talkx_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "talkx_compra_evento_recipient_id_fkey"
+            columns: ["recipient_id"]
+            isOneToOne: false
+            referencedRelation: "talkx_recipients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "talkx_compra_evento_zapp_contact_id_fkey"
+            columns: ["zapp_contact_id"]
+            isOneToOne: false
+            referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       talkx_contact_attributes: {
         Row: {
           avg_ticket: number | null
@@ -16625,6 +16712,10 @@ export type Database = {
         Args: { p_dados: Json; p_ids: Json; p_tipo: string }
         Returns: undefined
       }
+      eventos_aplicar_efeito_pedido_formalizado: {
+        Args: { p_dados: Json; p_ids: Json; p_tipo: string }
+        Returns: undefined
+      }
       eventos_finalizar: {
         Args: {
           p_destino: string
@@ -16649,6 +16740,7 @@ export type Database = {
         Args: { p_limite?: number }
         Returns: number
       }
+      eventos_reaplicar_pedidos: { Args: { p_limite?: number }; Returns: Json }
       eventos_receber: {
         Args: {
           p_dados: Json
@@ -18763,6 +18855,10 @@ export type Database = {
           updated_at: string
         }[]
       }
+      talkx_contato_do_singu: {
+        Args: { p_singu_contato_id: string; p_singu_empresa_id: string }
+        Returns: string
+      }
       talkx_crm360_contact_count: { Args: never; Returns: number }
       talkx_crm360_contact_eligible: {
         Args: { p_contact_id: string }
@@ -18866,6 +18962,18 @@ export type Database = {
       talkx_refresh_segment_library_history: {
         Args: { p_months?: number; p_timezone?: string }
         Returns: number
+      }
+      talkx_registrar_venda_pedido: {
+        Args: {
+          p_contato_singu: string
+          p_dados: Json
+          p_empresa_singu: string
+          p_fonte: string
+          p_ocorrido_em: string
+          p_pedido_id: string
+          p_valor: number
+        }
+        Returns: Json
       }
       talkx_resolve_audience: {
         Args: {
