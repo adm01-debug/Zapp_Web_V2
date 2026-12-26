@@ -5,15 +5,17 @@ import { log } from '@/lib/logger';
 import type { VoiceAgentPhase, VoiceAgentAction, UseVoiceAgentOptions, UseVoiceAgentReturn, VoiceTtsIssue } from '../voice/types';
 import { processVoiceTranscript } from '../voice/processTranscript';
 import { playTtsAudio, type TtsPlayback } from '../voice/playTtsAudio';
+import { ehConsultaDeConversa, resolverConsultaDeConversa } from '../voice/consultaDeConversa';
+import {
+  descreverEscrita,
+  ehAcaoDeEscrita,
+  executarEscrita,
+  montarEscritaPendente,
+  type EscritaPendente,
+} from '../voice/acaoDeEscritaDeVoz';
 import { logVoiceCommand } from '../voice/logVoiceCommand';
 import { withRetry, friendlyErrorMessage } from '../voice/retry';
 import { VOICE_SESSION_LIMITS, voiceSessionEndMessage, type VoiceSessionEndReason } from '../voice/voiceSessionLimits';
-import {
-  ehAcaoDeEscrita,
-  montarEscritaPendente,
-  executarEscrita,
-  type EscritaPendente,
-} from '../voice/acaoDeEscritaDeVoz';
 
 const SESSION_START_TIMEOUT_MS = 8000;
 const ERROR_RESET_DELAY_MS = 5000;
@@ -49,18 +51,16 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
   const [partialTranscript, setPartialTranscript] = useState('');
   const [finalTranscript, setFinalTranscript] = useState('');
   const [agentResponse, setAgentResponse] = useState('');
+  // Escrita aguardando o "confirmar" do operador. Enquanto houver uma aqui,
+  // NADA foi gravado — é só a intenção entendida.
+  const [escritaPendente, setEscritaPendente] = useState<EscritaPendente | null>(null);
+  const [gravandoEscrita, setGravandoEscrita] = useState(false);
   const [error, setError] = useState('');
   /**
    * O áudio da resposta falhou? O operador precisa saber por que ficou sem som —
    * antes o erro do TTS morria num `log.warn` e a tela não dizia nada.
    */
   const [ttsIssue, setTtsIssue] = useState<VoiceTtsIssue>('');
-  /**
-   * Escrita por voz (designação de conversa / criação de nota) nunca grava
-   * direto: fica pendente até o operador confirmar no diálogo.
-   */
-  const [escritaPendente, setEscritaPendente] = useState<EscritaPendente | null>(null);
-  const [gravandoEscrita, setGravandoEscrita] = useState(false);
 
   const onActionRef = useRef(options?.onAction);
   const onErrorRef = useRef(options?.onError);
@@ -202,11 +202,47 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
 
       if (!isCurrent()) return;
 
-      setAgentResponse(result.response);
+      // Consulta que depende da conversa aberta na tela: o servidor não tem o
+      // `contactId`, então resolve aqui — ANTES de mostrar e de falar, para o
+      // operador não ouvir a moldura genérica do modelo no lugar do dado.
+      let resposta = result.response;
+      const fonteDeConversa = (result.data as { consult?: unknown } | undefined)?.consult;
+      if (ehConsultaDeConversa(fonteDeConversa)) {
+        const medida = await resolverConsultaDeConversa(
+          fonteDeConversa,
+          typeof result.data?.query === 'string' ? result.data.query : '',
+          { supabaseUrl, authToken },
+        );
+        if (!isCurrent()) return;
+        // `null` = leitura falhou ou veio em formato inesperado: mantém a
+        // resposta do modelo em vez de afirmar algo que ninguém leu.
+        if (medida) resposta = medida;
+      }
+
+      // Ação que GRAVA: aqui só vira pergunta. A gravação em si acontece no
+      // `confirmarEscrita`, disparado pelo botão — nunca por transcrição.
+      const fonteDeEscrita = (result.data as { write?: unknown } | undefined)?.write;
+      if (ehAcaoDeEscrita(fonteDeEscrita)) {
+        const montagem = montarEscritaPendente(
+          fonteDeEscrita,
+          typeof result.data?.query === 'string' ? result.data.query : '',
+        );
+        if (!isCurrent()) return;
+        if (montagem.ok) {
+          setEscritaPendente(montagem.pendente);
+          resposta = descreverEscrita(montagem.pendente);
+        } else {
+          // Sem conversa aberta ou sem destino entendido: diz o que faltou,
+          // em vez de gravar num contato errado.
+          resposta = montagem.motivo;
+        }
+      }
+
+      setAgentResponse(resposta);
       safeSetPhase('speaking');
 
       try {
-        const tts = playTtsAudio(result.response, supabaseUrl, authToken, {
+        const tts = playTtsAudio(resposta, supabaseUrl, authToken, {
           // O navegador pode RECUSAR o play() (Safari/iOS): sem este aviso o operador
           // fica sem som e sem explicação.
           onAutoplayBlocked: () => {
@@ -225,23 +261,13 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
       logVoiceCommand({
         transcript: text,
         action: result.action,
-        response: result.response,
+        response: resposta,
         data: result.data as Record<string, unknown>,
         durationMs: Date.now() - startTime,
         success: true,
       });
 
-      const escritaDetectada = result.data?.write;
-      if (ehAcaoDeEscrita(escritaDetectada)) {
-        const montada = montarEscritaPendente(escritaDetectada, String(result.data?.query ?? ''));
-        if (montada.ok) {
-          setEscritaPendente(montada.pendente);
-        } else {
-          onErrorRef.current?.(montada.motivo);
-        }
-      } else {
-        onActionRef.current?.(result);
-      }
+      onActionRef.current?.(result);
 
       safeSetPhase('idle');
       autoRestartRef.current = setTimeout(() => {
@@ -330,8 +356,14 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
       
       // Detect API key issues and give a user-friendly message
       if (tokenError) {
-        const errMsg = typeof tokenError === 'object' && tokenError !== null 
-          ? (tokenError as Record<string, unknown>).message || JSON.stringify(tokenError) 
+        // `tokenError` é o objeto de ERRO do `functions.invoke`, não um
+        // segredo: a comparação é `!== null`, para saber se dá para ler
+        // `.message`. A regra se prende ao nome da variável;
+        // `timingSafeStringEqual` aqui compararia um objeto de erro com null,
+        // o que não faz sentido.
+        // eslint-disable-next-line local/no-secret-compare -- ver acima
+        const errMsg = typeof tokenError === 'object' && tokenError !== null
+          ? (tokenError as Record<string, unknown>).message || JSON.stringify(tokenError)
           : String(tokenError);
         const isAuthError = String(errMsg).includes('401') || String(errMsg).toLowerCase().includes('invalid') || String(errMsg).toLowerCase().includes('api key');
         throw new Error(isAuthError 
@@ -455,23 +487,33 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
     setGravandoEscrita(false);
   }, [scribe, clearAllTimers, safeSetPhase]);
 
-  const cancelarEscrita = useCallback(() => {
-    setEscritaPendente(null);
-  }, []);
-
+  /** Grava a escrita pendente. Só o botão chama isto — nunca a transcrição. */
   const confirmarEscrita = useCallback(async () => {
-    if (!escritaPendente || gravandoEscrita) return;
     const pendente = escritaPendente;
+    if (!pendente || gravandoEscrita) return;
     setGravandoEscrita(true);
     try {
       const authToken = await resolveAuthToken();
       const desfecho = await executarEscrita(pendente, { supabaseUrl, authToken });
-      if (!desfecho.ok) onErrorRef.current?.(desfecho.mensagem);
-      if (mountedRef.current) setEscritaPendente(null);
+      if (!mountedRef.current) return;
+      setEscritaPendente(null);
+      setAgentResponse(desfecho.mensagem);
+    } catch {
+      if (mountedRef.current) {
+        // Falhou antes de chegar na edge (token): nada foi gravado.
+        setAgentResponse('Não consegui gravar: sessão sem credencial válida.');
+      }
     } finally {
       if (mountedRef.current) setGravandoEscrita(false);
     }
   }, [escritaPendente, gravandoEscrita, resolveAuthToken, supabaseUrl]);
+
+  /** Descarta a intenção sem gravar nada. */
+  const cancelarEscrita = useCallback(() => {
+    if (gravandoEscrita) return;
+    setEscritaPendente(null);
+    setAgentResponse('Cancelado. Nada foi gravado.');
+  }, [gravandoEscrita]);
 
   // Cleanup on unmount
   useEffect(() => {
