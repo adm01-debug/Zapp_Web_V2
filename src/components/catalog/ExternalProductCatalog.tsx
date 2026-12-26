@@ -427,7 +427,7 @@ export const ExternalProductCatalog: React.FC<ExternalProductCatalogProps> = ({
             <div className="flex flex-wrap gap-3">
               <div className="flex-1 min-w-[200px] relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <Input
+                <Input aria-label="Buscar por nome, SKU ou marca"
                   ref={searchInputRef}
                   placeholder="Buscar por nome, SKU ou marca..."
                   value={search}

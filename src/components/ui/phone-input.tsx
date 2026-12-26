@@ -115,7 +115,7 @@ export function PhoneInput({ value, onChange, placeholder = '+55 11 99999-0000',
   }, [onChange]);
 
   return (
-    <Input
+    <Input aria-label={placeholder}
       type="tel"
       inputMode="tel"
       autoComplete="tel"
