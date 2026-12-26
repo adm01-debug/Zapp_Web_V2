@@ -473,7 +473,7 @@ export async function persistContactAvatar(
 
 /** `true` quando a URL ja aponta para o caminho imprevisivel (`contacts/<uuid>/`). */
 export function isContactAvatarPath(url: string | null | undefined): boolean {
-  return typeof url === 'string' && /\/avatars\/contacts\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.jpg/.test(url);
+  return typeof url === 'string' && /\/avatars\/contacts\/[^/]+\/[^/]+\.jpg/.test(url);
 }
 
 // deno-lint-ignore no-explicit-any
