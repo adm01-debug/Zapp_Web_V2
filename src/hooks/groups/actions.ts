@@ -220,10 +220,16 @@ export function useGroupActions({ connections, groups, selectedGroups, setGroups
   const handleCategoryChange = useCallback(async (groupId: string, category: string | null) => {
     const { error } = await supabase.from('whatsapp_groups').update({ category }).eq('id', groupId);
     if (error) { toast.error('Erro ao atualizar categoria'); return; }
-    toast.success('Categoria atualizada');
     const group = groups.find(g => g.id === groupId);
+    let contactError: unknown = null;
     if (group) {
-      await supabase.from('contacts').update({ group_category: category }).like('phone', `%${group.group_id.replace('@g.us', '')}%`);
+      ({ error: contactError } = await supabase.from('contacts').update({ group_category: category }).like('phone', `%${group.group_id.replace('@g.us', '')}%`));
+    }
+    if (contactError) {
+      log.error('Categoria do grupo salva sem atualizar o contato', contactError);
+      toast.warning('Categoria salva no grupo, mas não na conversa. Tente novamente.');
+    } else {
+      toast.success('Categoria atualizada');
     }
     setGroups(prev => prev.map(g => g.id === groupId ? { ...g, category } : g));
   }, [groups, setGroups]);
