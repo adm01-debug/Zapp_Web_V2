@@ -15,6 +15,8 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 const { mockRpc } = vi.hoisted(() => ({ mockRpc: vi.fn() }));
 
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: mockRpc } }));
+const { toastMock } = vi.hoisted(() => ({ toastMock: { success: vi.fn(), error: vi.fn() } }));
+vi.mock('sonner', () => ({ toast: toastMock }));
 
 import { DepartamentosTab } from '../DepartamentosTab';
 import { TestQueryWrapper } from '@/test/mocks/queryClient';
@@ -130,5 +132,53 @@ describe('DepartamentosTab — o que cada departamento tem', () => {
     expect(aviso).toContain('Acesso negado');
     expect(aviso).not.toContain('departments_overview');
     expect(screen.getByRole('button', { name: /Tentar novamente/ })).toBeInTheDocument();
+  });
+});
+
+describe('DepartamentosTab — desativar em vez de excluir', () => {
+  /** `departments_overview` devolve as linhas; `set_department_active` devolve a resposta dada. */
+  function responder(resposta: unknown) {
+    mockRpc.mockImplementation((nome: string) =>
+      Promise.resolve(nome === 'departments_overview' ? { data: LINHAS, error: null } : resposta));
+  }
+  const chamadas = () => mockRpc.mock.calls.filter(([nome]) => nome === 'set_department_active');
+
+  it('desativar pede confirmação, diz o que continua vinculado e chama a RPC', async () => {
+    responder({ data: { ok: true, is_active: false }, error: null });
+    montar();
+    fireEvent.click(await screen.findByRole('button', { name: 'Desativar Comercial' }));
+
+    const dialogo = await screen.findByRole('alertdialog');
+    expect(dialogo.textContent).toContain('nada é apagado');
+    expect(dialogo.textContent).toContain('4 pessoa(s)');
+    expect(chamadas()).toHaveLength(0);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Desativar' }));
+    await waitFor(() => expect(toastMock.success).toHaveBeenCalledWith('Comercial foi desativado.'));
+    expect(chamadas()).toEqual([
+      ['set_department_active', { p_department_id: LINHAS[0].department_id, p_active: false }],
+    ]);
+    await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull());
+  });
+
+  it('o desativado volta com "Reativar"; nenhuma tela oferece excluir', async () => {
+    responder({ data: { ok: true, is_active: true }, error: null });
+    montar();
+    fireEvent.click(await screen.findByRole('button', { name: 'Reativar Antigo' }));
+
+    await waitFor(() => expect(toastMock.success).toHaveBeenCalledWith('Antigo foi reativado.'));
+    expect(chamadas()[0][1]).toEqual({ p_department_id: LINHAS[3].department_id, p_active: true });
+    expect(screen.queryByRole('button', { name: /excluir/i })).toBeNull();
+  });
+
+  it('recusa do banco mostra erro, não anuncia sucesso e mantém o diálogo', async () => {
+    responder({ data: null, error: { code: '42501', message: 'not_authorized' } });
+    montar();
+    fireEvent.click(await screen.findByRole('button', { name: 'Desativar Comercial' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Desativar' }));
+
+    await waitFor(() => expect(toastMock.error).toHaveBeenCalledWith(expect.stringContaining('Acesso negado')));
+    expect(toastMock.success).not.toHaveBeenCalled();
+    expect(screen.getByRole('alertdialog')).toBeInTheDocument();
   });
 });

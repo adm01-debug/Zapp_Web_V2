@@ -584,6 +584,9 @@ desativa="$repo_root/supabase/migrations/20261226151000_departamento_desativa_em
 psql_file "$migration" >/dev/null
 psql_file "$desativa" >/dev/null
 reseed
+# CHECK real de producao (26/12/2026), ausente do bootstrap: verbo fora da lista derruba a RPC.
+q1 "ALTER TABLE public.department_audit_logs ADD CONSTRAINT department_audit_logs_action_check CHECK (action IN
+  ('accept_invite','create_invite','join_department','leave_department','remove_member','update_settings','delete_department','create_department','update_role','kick_member','create_group','delete_group','whatsapp_updated','access_requested','invite_created','invite_revoked','invite_accepted','member_added','member_removed','department_transferred','add_member','delete_invite'))" >/dev/null
 exige() { assert_eq 'DESATIVAR' "$1" "$2" "$3" || exit 1; ((passed += 1)); }
 exige_erro() { check_error "DESATIVAR: $1" "$2" "$3" "$4" || exit 1; ((passed += 1)); }
 SIG_ATV='public.set_department_active(uuid, boolean)'
@@ -604,7 +607,7 @@ exige 'conversas continuam' '1' "$(q1 "SELECT count(*) FROM public.team_conversa
 exige 'repetir nao muda nada' 'false' \
   "$(q1 "$admin_call SELECT public.set_department_active('$DEP_ALFA', false)->>'changed'; COMMIT;")"
 exige 'uma so auditoria global' '1' "$(q1 "SELECT count(*) FROM public.audit_logs WHERE action='deactivate_department' AND entity_id='$DEP_ALFA'")"
-exige 'uma so auditoria do departamento' '1' "$(q1 "SELECT count(*) FROM public.department_audit_logs WHERE action='deactivate_department' AND department_id='$DEP_ALFA'")"
+exige 'uma so auditoria do departamento' '1' "$(q1 "SELECT count(*) FROM public.department_audit_logs WHERE action='update_settings' AND details->>'is_active'='false' AND department_id='$DEP_ALFA'")"
 exige 'admin reativa' 'true' \
   "$(q1 "$admin_call SELECT public.set_department_active('$DEP_ALFA', true)->>'is_active'; COMMIT;")"
 exige 'reativacao auditada' '1' "$(q1 "SELECT count(*) FROM public.audit_logs WHERE action='reactivate_department' AND entity_id='$DEP_ALFA'")"

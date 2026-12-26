@@ -62,8 +62,9 @@ BEGIN
 
   v_acao := CASE WHEN p_active THEN 'reactivate_department' ELSE 'deactivate_department' END;
 
+  -- 'update_settings' é o verbo que o CHECK department_audit_logs_action_check já aceita.
   INSERT INTO public.department_audit_logs (department_id, action, profile_id, details)
-  VALUES (p_department_id, v_acao, public.current_profile_id(), jsonb_build_object('department_name', v_name));
+  VALUES (p_department_id, 'update_settings', public.current_profile_id(), jsonb_build_object('department_name', v_name, 'is_active', p_active));
 
   INSERT INTO public.audit_logs (user_id, action, entity_type, entity_id, details)
   VALUES (v_uid, v_acao, 'department', p_department_id, jsonb_build_object('department_name', v_name));
