@@ -71,7 +71,8 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
   Dockerfile, stack/Swarm, Traefik; deleção de dado, arquitetura ou custo; conflito com PR de outro agente.
 - Conflito: rebase em `main`; `--force-with-lease` só na sua branch.
 - Merge = produção: confira o deploy e reporte. CI vermelha → leia o resumo da falha antes de qualquer
-  patch; do seu merge → `fix:` em branch nova na mesma sessão. PR `BEHIND` → atualize; nunca mexa no `strict`.
+  patch; do seu merge → `fix:` em branch nova na mesma sessão. PR `BEHIND` → atualize só a que vai
+  mergear agora, nunca em lote; nunca mexa no `strict`.
 - Fim: link da PR + estado.
 
 ## Banco — ler `docs/agentes/banco.md` antes de SQL, migration ou deploy
