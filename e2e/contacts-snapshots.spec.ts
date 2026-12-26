@@ -109,7 +109,11 @@ function arquivoDaBaseline(nome: string, tema: Tema): string {
 const SEM_TOASTS = '[data-sonner-toaster], [role="region"][aria-label^="Notifications"] { display: none !important; }';
 
 async function abrirVista(page: Page, nome: string, label: string): Promise<void> {
-  await page.getByTitle(label).click();
+  // O `title` do botao e' so "Lista"/"Cards"/"Tabela" e casa por SUBSTRING com
+  // titulos de outra natureza na mesma tela (o e-mail do contato e'
+  // `title="<email> — abre o app de e-mail"`, e um deles contem "Lista"), o que
+  // faz o locator resolver 2 elementos. O `aria-label` do switcher e' unico.
+  await page.getByRole('button', { name: `${label} de contatos`, exact: true }).click();
   if (nome === 'cards') {
     await expect(contactCards(page)).toHaveCount(CONTATOS.length, { timeout: 15_000 });
     return;
