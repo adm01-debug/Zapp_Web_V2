@@ -4,6 +4,7 @@ import { getCorsHeaders, handleCors, enforceRateLimit, getClientIP, internalErro
 import {
   isRecord, normalizeEventName, toEventRecords,
   handleReactionEvent,
+  getConnectionByInstance,
   type WebhookPayload,
 } from "../_shared/evolution-helpers.ts";
 import { parseMessageContent } from "../_shared/evolution-media.ts";
@@ -218,6 +219,19 @@ export async function handleEvolutionWebhook(req: Request, _injected?: Evolution
     const baseData = isRecord(data) ? data : {};
 
     console.log('Evolution webhook received:', payload.event, '->', event, instance);
+
+    // E32: instância que não existe em `whatsapp_connections` é evento órfão — de uma
+    // instância já apagada no provedor ou de um instance_id errado. Nenhum handler
+    // tem o que fazer com ele (todos escopam pela conexão), então responder 202 evita
+    // reenvio do provedor, linha fantasma e fila de dead-letter a cada rajada. Erro de
+    // consulta NÃO cai aqui: `getConnectionByInstance` propaga e o catch devolve 5xx,
+    // para o provedor reprocessar (fail-closed, R2-API-004).
+    if (instance && await getConnectionByInstance(db, instance) === null) {
+      console.warn('[WEBHOOK_INSTANCIA_DESCONHECIDA] evento descartado:', event, instance);
+      return new Response(JSON.stringify({ ok: true, ignored: 'instancia-desconhecida' }), {
+        status: 202, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     // Uma mensagem que falhou de forma TRANSITÓRIA no ingest pede reenvio do
     // provedor (5xx). O flag atravessa os handlers e é lido no fim do try.
