@@ -124,7 +124,7 @@ test.describe('Talk X module', () => {
     await expect(page.getByRole('heading', { name: 'Campanhas' })).toBeVisible();
 
     await page.keyboard.press('Control+k');
-    await expect(page.getByPlaceholder('Buscar ou digitar comando...')).toBeVisible();
+    await expect(page.getByPlaceholder(/^Buscar ou digitar comando/)).toBeVisible();
   });
 
   test('segments and templates render via deep links', async ({ page }) => {
