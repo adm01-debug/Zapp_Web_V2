@@ -451,7 +451,27 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
     setAgentResponse('');
     setError('');
     setTtsIssue('');
+    setEscritaPendente(null);
+    setGravandoEscrita(false);
   }, [scribe, clearAllTimers, safeSetPhase]);
+
+  const cancelarEscrita = useCallback(() => {
+    setEscritaPendente(null);
+  }, []);
+
+  const confirmarEscrita = useCallback(async () => {
+    if (!escritaPendente || gravandoEscrita) return;
+    const pendente = escritaPendente;
+    setGravandoEscrita(true);
+    try {
+      const authToken = await resolveAuthToken();
+      const desfecho = await executarEscrita(pendente, { supabaseUrl, authToken });
+      if (!desfecho.ok) onErrorRef.current?.(desfecho.mensagem);
+      if (mountedRef.current) setEscritaPendente(null);
+    } finally {
+      if (mountedRef.current) setGravandoEscrita(false);
+    }
+  }, [escritaPendente, gravandoEscrita, resolveAuthToken, supabaseUrl]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -479,5 +499,9 @@ export function useVoiceAgent(options?: UseVoiceAgentOptions): UseVoiceAgentRetu
     stopSpeaking,
     replayResponse,
     reset,
+    escritaPendente,
+    gravandoEscrita,
+    confirmarEscrita,
+    cancelarEscrita,
   };
 }
