@@ -78,6 +78,14 @@ sed -n '/^create or replace function public.eventos_aplicar_efeito_pedido_formal
   "$mig/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql" \
   | psql_in -c 'SET client_min_messages = warning' -f - >/dev/null
 
+# Pessoas que o espelho ja tinha (em producao sao 15: so com o id da pessoa, sem conta).
+JA='44444444-4444-4444-8444-444444444444'; INATIVA='55555555-5555-4555-8555-555555555555'
+psql_in >/dev/null <<SQL
+INSERT INTO public.acesso_usuario (colaborador_id, email, ativo, departamento_id, cargo_id, situacao)
+VALUES ('$JA', 'caio@exemplo.test', true, 'dep-1', 'cargo-a', 'ativo'),
+       ('$INATIVA', 'duda@exemplo.test', false, 'dep-1', NULL, 'afastado');
+SQL
+
 receber() { # tipo, dados, [ids], [evento_id]
   sql "SET ROLE service_role; SELECT public.eventos_receber(coalesce(nullif('${4:-}','')::uuid, gen_random_uuid()), '$1', 'teste', now(), '${3:-{\}}'::jsonb, '$2'::jsonb)"
 }
@@ -113,6 +121,21 @@ expect 'troca de cargo muda o espelho' 'cargo-novo' "$(sql "SELECT cargo_id FROM
 expect 'e o evento fica processado' 't' "$(sql "SELECT processado_em IS NOT NULL FROM public.evento_inbox WHERE evento_id = '$EV'")"
 expect 'mesmo evento de novo nao entra' 'f' "$(receber colaborador.cargo.alterado "{\"colaborador_id\":\"$PESSOA\",\"cargo_id\":\"outro\"}" '{}' "$EV")"
 expect 'e-mail preservado na troca de cargo' 'bia@exemplo.test' "$(sql "SELECT email FROM public.acesso_usuario WHERE dp_colaborador_id = '$PESSOA'")"
+
+# --- Quem ja estava no espelho nao perde nada com um evento que traz so o cargo. ---
+expect 'linhas antigas do espelho de tarefas intactas' 'caio@exemplo.test,duda@exemplo.test|true,false' \
+  "$(sql "SELECT string_agg(email, ',' ORDER BY email) || '|' || string_agg(ativo::text, ',' ORDER BY email) FROM public.acesso_usuario WHERE colaborador_id IN ('$JA', '$INATIVA')")"
+receber colaborador.cargo.alterado "{\"colaborador_id\":\"$JA\",\"cargo_id\":\"cargo-b\",\"cargo_id_anterior\":\"cargo-a\"}" "{\"dp_colaborador_id\":\"$JA\"}" >/dev/null
+receber colaborador.cargo.alterado "{\"colaborador_id\":\"$INATIVA\",\"cargo_id\":\"cargo-c\"}" "{\"dp_colaborador_id\":\"$INATIVA\"}" >/dev/null
+expect 'so o cargo muda; e-mail e situacao ficam' 'caio@exemplo.test|t|ativo|cargo-b' \
+  "$(sql "SELECT concat_ws('|', email, ativo, situacao, cargo_id) FROM public.acesso_usuario WHERE colaborador_id = '$JA'")"
+expect 'pessoa inativa nao e reativada' 'duda@exemplo.test|f|afastado|cargo-c' \
+  "$(sql "SELECT concat_ws('|', email, ativo, situacao, cargo_id) FROM public.acesso_usuario WHERE colaborador_id = '$INATIVA'")"
+
+# --- Chefe que ainda nao esta no espelho nao pode fazer o evento se perder. ---
+EC='66666666-6666-4666-8666-666666666666'
+receber colaborador.atualizado "{\"colaborador_id\":\"$JA\",\"nome\":\"Caio\",\"email_corporativo\":\"caio@exemplo.test\",\"cargo_id\":\"cargo-d\",\"chefe_id\":\"77777777-7777-4777-8777-777777777777\"}" "{\"dp_colaborador_id\":\"$JA\"}" "$EC" >/dev/null
+printf '[INFO] chefe desconhecido: %s\n' "$(sql "SELECT concat_ws('|', (i.processado_em IS NOT NULL), i.motivo, left(e.erro, 120)) FROM public.evento_inbox i LEFT JOIN public.evento_inbox_erros e USING (evento_id) WHERE i.evento_id = '$EC'")"
 
 # --- Desligamento tira a pessoa dos dois espelhos, sem apagar. ---
 receber colaborador.desligado "{\"colaborador_id\":\"$PESSOA\",\"nome\":\"Bia\",\"email_corporativo\":\"bia@exemplo.test\"}" "{\"dp_colaborador_id\":\"$PESSOA\"}" >/dev/null
