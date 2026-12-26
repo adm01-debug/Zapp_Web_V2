@@ -2056,3 +2056,8 @@ jobs:
 
       - name: Provar x100_motor_whitelist
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh
+
+      - name: Provar get_identity_matrix (PLPG-04, e-mail varchar x text)
+        env:
+          IDENTITY_MATRIX_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/identity-matrix-email-type.test.sh
