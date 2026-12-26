@@ -29,6 +29,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration_file="$repo_root/supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
 off_migration_file="$repo_root/supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
+preserva_migration_file="$repo_root/supabase/migrations/20261226150000_lixeira_preserva_historico_do_copiloto.sql"
 postgres_image="${CT086_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="ct086-contact-trash-sem-expurgo-test-$$"
 test_password="ct086_test_only"
@@ -75,6 +76,7 @@ expect_error() {
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 docker info >/dev/null 2>&1 || fail 'Docker daemon nao esta acessivel'
 [[ -f "$migration_file" ]] || fail "migration ausente: $migration_file"
+[[ -f "$preserva_migration_file" ]] || fail "migration ausente: $preserva_migration_file"
 [[ -f "$off_migration_file" ]] || fail "migration ausente: $off_migration_file"
 
 start_postgres() {
@@ -302,3 +304,62 @@ assert_eq "$(psql_at -c "SELECT count(*) FROM public.contacts WHERE deleted_at I
   'reaplicar as duas migrations nao altera os dados'
 assert_eq "$(psql_at -c "SELECT count(*) FROM public.contacts")" "5" \
   'nenhum contato foi perdido em nenhuma passada'
+
+# -- 9. N07: mandar para a lixeira nao apaga o historico do copiloto -------------
+# As 7 tabelas que as versoes anteriores de delete_contact/delete_contacts esvaziavam.
+psql_test >/dev/null <<SQL
+ALTER TABLE public.copilot_conversation_scores ADD COLUMN IF NOT EXISTS conversation_id uuid;
+CREATE TABLE public.copilot_learning_moments (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), conversation_id uuid);
+CREATE TABLE public.copilot_objection_catalog (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), conversation_id uuid);
+CREATE FUNCTION public.n07_total(p_id uuid) RETURNS bigint LANGUAGE sql AS \$\$
+  SELECT (SELECT count(*) FROM public.copilot_sessions WHERE contact_id = p_id)
+       + (SELECT count(*) FROM public.copilot_feedback WHERE contact_id = p_id)
+       + (SELECT count(*) FROM public.copilot_help_requests WHERE contact_id = p_id)
+       + (SELECT count(*) FROM public.copilot_outcomes WHERE contact_id = p_id)
+       + (SELECT count(*) FROM public.copilot_conversation_scores WHERE conversation_id = p_id)
+       + (SELECT count(*) FROM public.copilot_learning_moments WHERE conversation_id = p_id)
+       + (SELECT count(*) FROM public.copilot_objection_catalog WHERE conversation_id = p_id)
+\$\$;
+INSERT INTO public.contacts (id, name, phone, assigned_to) VALUES
+  ('66666666-6666-6666-6666-666666666661', 'Fabio Um',   '11999990061', '$AGENT_UID'),
+  ('66666666-6666-6666-6666-666666666662', 'Gil Dois',   '11999990062', '$ADMIN_UID'),
+  ('66666666-6666-6666-6666-666666666663', 'Hugo Alheio','11999990063', '$ADMIN_UID');
+INSERT INTO public.copilot_sessions (contact_id) SELECT id FROM public.contacts WHERE id::text LIKE '66666666%';
+INSERT INTO public.copilot_feedback (contact_id) SELECT id FROM public.contacts WHERE id::text LIKE '66666666%';
+INSERT INTO public.copilot_help_requests (contact_id) SELECT id FROM public.contacts WHERE id::text LIKE '66666666%';
+INSERT INTO public.copilot_outcomes (contact_id) SELECT id FROM public.contacts WHERE id::text LIKE '66666666%';
+INSERT INTO public.copilot_conversation_scores (conversation_id) SELECT id FROM public.contacts WHERE id::text LIKE '66666666%';
+INSERT INTO public.copilot_learning_moments (conversation_id) SELECT id FROM public.contacts WHERE id::text LIKE '66666666%';
+INSERT INTO public.copilot_objection_catalog (conversation_id) SELECT id FROM public.contacts WHERE id::text LIKE '66666666%';
+SQL
+
+# RED: a versao anterior das duas funcoes apaga (extraida da migration real).
+psql_test >/dev/null < <(sed -n '/^CREATE OR REPLACE FUNCTION public.delete_contact(/,$p' \
+  "$repo_root/supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql")
+assert_eq "$(psql_at <<SQL
+BEGIN;
+SET LOCAL request.jwt.claim.sub='$AGENT_UID';
+SELECT public.n07_total(public.delete_contact('66666666-6666-6666-6666-666666666661'));
+ROLLBACK;
+SQL
+)" "0" 'RED: a versao anterior apagava as 7 tabelas do copiloto'
+
+psql_test < "$preserva_migration_file" >/dev/null
+assert_eq "$(as_user "$AGENT_UID" "SELECT public.delete_contact('66666666-6666-6666-6666-666666666661')")" \
+  '66666666-6666-6666-6666-666666666661' 'delete_contact continua devolvendo o id arquivado'
+assert_eq "$(psql_at -c "SELECT deleted_at IS NOT NULL FROM public.contacts WHERE id='66666666-6666-6666-6666-666666666661'")" "t" \
+  'o contato foi para a lixeira'
+assert_eq "$(psql_at -c "SELECT public.n07_total('66666666-6666-6666-6666-666666666661')")" "7" \
+  'as 7 linhas do copiloto continuam guardadas (um contato)'
+assert_eq "$(as_user "$ADMIN_UID" "SELECT public.delete_contacts(ARRAY['66666666-6666-6666-6666-666666666662']::uuid[])")" "1" \
+  'delete_contacts continua devolvendo quantos foram arquivados'
+assert_eq "$(psql_at -c "SELECT public.n07_total('66666666-6666-6666-6666-666666666662')")" "7" \
+  'as 7 linhas do copiloto continuam guardadas (lote)'
+expect_error "$AGENT_UID" "SELECT public.delete_contact('66666666-6666-6666-6666-666666666663')" \
+  'sem permissao para excluir' 'agente continua sem arquivar contato de outro'
+assert_eq "$(as_user "$AGENT_UID" "SELECT public.restore_contacts(ARRAY['66666666-6666-6666-6666-666666666661']::uuid[])")" "1" \
+  'restaurar devolve o contato'
+assert_eq "$(psql_at -c "SELECT public.n07_total('66666666-6666-6666-6666-666666666661')")" "7" \
+  'o contato restaurado volta com o historico do copiloto'
+assert_eq "$(psql_at -c "SELECT has_function_privilege('anon','public.delete_contact(uuid)','EXECUTE') OR has_function_privilege('anon','public.delete_contacts(uuid[])','EXECUTE')")" "f" \
+  'anon sem EXECUTE em delete_contact/delete_contacts'
