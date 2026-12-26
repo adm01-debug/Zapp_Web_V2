@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, KeyboardEvent } from 'react';
+import { useState, useRef, useCallback, useEffect, KeyboardEvent } from 'react';
 import { Search, X, Plus, MessageSquare, Users, Hash, Settings2, Pin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -54,6 +54,20 @@ export function TeamConversationList({
   loading = false,
 }: Props) {
   const [search, setSearch] = useState('');
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  // E035: Ctrl/Cmd+K leva o foco direto para a busca da lista, como no Inbox.
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchRef.current?.focus();
+        searchRef.current?.select();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
   const [managingDept, setManagingDept] = useState<ActiveDepartment | null>(null);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
@@ -66,7 +80,12 @@ export function TeamConversationList({
     let result = conversations;
     if (search) {
       const q = search.toLowerCase();
-      result = result.filter(c => (c.name ?? '').toLowerCase().includes(q));
+      // E035: procurar so pelo nome escondia a conversa cujo assunto esta na
+      // ultima mensagem — o usuario digitava o topico e a lista vinha vazia.
+      result = result.filter(c =>
+        (c.name ?? '').toLowerCase().includes(q)
+        || (c.last_message?.content ?? '').toLowerCase().includes(q),
+      );
     }
     if (activeFilter === 'direct') result = result.filter(c => c.type === 'direct');
     else if (activeFilter === 'group') result = result.filter(c => c.type === 'group');
@@ -96,7 +115,9 @@ export function TeamConversationList({
         <div className="relative flex-1">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
           <Input
+            ref={searchRef}
             placeholder="Buscar..."
+            aria-keyshortcuts="Control+K Meta+K"
             value={search}
             onChange={e => setSearch(e.target.value)}
             className="pl-8 h-8 text-sm bg-muted/40 border-0 focus-visible:ring-1"
