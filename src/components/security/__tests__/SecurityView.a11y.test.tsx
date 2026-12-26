@@ -43,13 +43,14 @@ vi.mock('@/hooks/system/useSecurityPushNotifications', () => ({
 
 import { SecurityView } from '../SecurityView';
 
-// Os 11 rótulos visíveis (um por aba, na ordem da barra) que o `aria-label` precisa repetir.
+// Os 12 rótulos visíveis (um por aba, na ordem da barra) que o `aria-label` precisa repetir.
 const ROTULOS = [
   'Visão Geral',
   'Conta',
   'Passkeys',
   'Dispositivos',
   'Alertas',
+  'Denúncias',
   'IPs',
   'Geo',
   'Rate Limit',
@@ -59,7 +60,7 @@ const ROTULOS = [
 ];
 
 describe('a11y: abas da Central de Segurança (SHELL-01)', () => {
-  it('todas as 11 abas têm nome acessível mesmo com o rótulo escondido no celular', () => {
+  it('todas as 12 abas têm nome acessível mesmo com o rótulo escondido no celular', () => {
     render(<MemoryRouter><SecurityView /></MemoryRouter>);
 
     expect(screen.getAllByRole('tab')).toHaveLength(ROTULOS.length);
