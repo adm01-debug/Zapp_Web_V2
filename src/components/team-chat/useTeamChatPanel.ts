@@ -346,6 +346,21 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     return buscaServidor.results ?? [];
   }, [messages, searchActive, searchBelowMinChars, isSearching, buscaServidor.results]);
 
+  // Conta as mensagens que chegam enquanto o usuario esta lendo o historico.
+  // `messages` ja vem do realtime; so o crescimento da lista interessa aqui.
+  const mensagensAnterioresRef = useRef<number | null>(null);
+  useEffect(() => {
+    const total = messages.length;
+    const anterior = mensagensAnterioresRef.current;
+    mensagensAnterioresRef.current = total;
+    if (anterior === null || total <= anterior) return;
+    if (isNearBottomRef.current) {
+      setUnreadBelow(0);
+      return;
+    }
+    setUnreadBelow(n => n + (total - anterior));
+  }, [messages.length]);
+
   const checkNearBottom = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
@@ -552,8 +567,6 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     setIsRecordingAudio,
     showScrollDown,
     unreadBelow,
-    bumpUnreadBelow,
-    resetUnreadBelow,
     scrollRef,
     searchInputRef,
     isNearBottomRef,

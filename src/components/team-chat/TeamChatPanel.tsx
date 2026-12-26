@@ -237,7 +237,29 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
         )}
       </div>
 
-      {s.showScrollDown && <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-10"><Button size="icon" variant="secondary" className="rounded-full shadow-lg h-8 w-8" onClick={s.scrollToBottom} aria-label="Voltar ao final"><ArrowDown className="w-4 h-4" /></Button></div>}
+      {s.showScrollDown && (
+        <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-10">
+          <Button
+            size="icon"
+            variant="secondary"
+            className="rounded-full shadow-lg h-8 w-8"
+            onClick={s.scrollToBottom}
+            aria-label={s.unreadBelow > 0
+              ? `Voltar ao final (${s.unreadBelow} nova${s.unreadBelow > 1 ? 's' : ''})`
+              : 'Voltar ao final'}
+          >
+            <ArrowDown className="w-4 h-4" />
+            {s.unreadBelow > 0 && (
+              <span
+                data-testid="team-unread-below"
+                className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-primary text-[10px] leading-4 text-primary-foreground text-center"
+              >
+                {s.unreadBelow > 99 ? '99+' : s.unreadBelow}
+              </span>
+            )}
+          </Button>
+        </div>
+      )}
 
       {/* F85: quem está digitando aparece acima do campo, como no WhatsApp. */}
       <p role="status" aria-live="polite" data-testid="team-typing-indicator"
