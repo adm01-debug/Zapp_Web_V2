@@ -246,6 +246,14 @@ export const ProductRecommendationEnvelope = z.object({
   upsellOpportunity: z.string(),
 });
 
+// ─── Capacidade: briefing comercial (IA-151) ─────────────────
+export const BriefingComercialEnvelope = z.object({
+  finalidade: z.string().min(1),
+  publico: z.string().min(1),
+  quantidade: z.string().min(1),
+  orcamento: z.string().min(1),
+});
+
 // ─── Capacidade: análise multimodal ──────────────────────────
 export const MultimodalAnalysisEnvelope = z.object({
   description: z.string().min(1),
