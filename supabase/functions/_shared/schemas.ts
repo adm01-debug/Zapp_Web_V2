@@ -1011,3 +1011,10 @@ export function normalizeBrazilianPhone(raw: unknown): BrazilianPhoneResult {
   }
   return { ok: true, value: `55${national}` };
 }
+
+// --- Contrato file-security-scanner@v2 (E019) ---------------
+// O corpo do pedido sao os bytes do arquivo (application/octet-stream), sem
+// schema: nome, caminho e contato nunca viajam. O limite acompanha o maior
+// anexo aceito pelo WhatsApp (documento, 100 MB) e o do ClamAV da stack.
+export const FILE_SECURITY_CONTRACT_VERSION = "file-security-scanner@v2" as const;
+export const FILE_SECURITY_MAX_BYTES = 100 * 1024 * 1024;

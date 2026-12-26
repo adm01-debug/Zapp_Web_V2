@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   toastSuccess: vi.fn(),
   toastError: vi.fn(),
   toastWarning: vi.fn(),
+  scanFileForSecurity: vi.fn(),
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -26,6 +27,11 @@ vi.mock('@/integrations/supabase/client', () => ({
 vi.mock('@/services/outbound-message.service', () => ({
   sendOutboundMessage: mocks.sendOutboundMessage,
 }));
+
+vi.mock('@/services/fileSecurityScanner.service', async () => {
+  const real = await vi.importActual<typeof import('@/services/fileSecurityScanner.service')>('@/services/fileSecurityScanner.service');
+  return { ...real, scanFileForSecurity: mocks.scanFileForSecurity };
+});
 
 vi.mock('sonner', () => ({
   toast: {
@@ -97,6 +103,7 @@ beforeEach(() => {
   mocks.getPublicUrl.mockReturnValue({ data: { publicUrl: LOCATOR_URL } });
   mocks.remove.mockResolvedValue({ error: null });
   mocks.sendOutboundMessage.mockResolvedValue({ id: 'msg-1', status: 'sent', externalId: 'ext-1', idempotent: false });
+  mocks.scanFileForSecurity.mockResolvedValue({ veredito: 'limpo', liberado: true, motivo: null, analise_id: null });
   // Padrao conservador: nenhuma linha encontrada so quando o teste provar isso.
   mocks.tableFrom.mockReturnValue(reconcileChain({ data: [{ id: 'msg-1' }], error: null }));
 });
@@ -311,5 +318,80 @@ describe('useFileUploadLogic — U8: conteúdo confere com o tipo declarado ante
     await waitFor(() => expect(mocks.upload).toHaveBeenCalledTimes(1));
     expect(mocks.sendOutboundMessage).toHaveBeenCalledTimes(1);
     expect(mocks.toastError).not.toHaveBeenCalled();
+  });
+});
+
+/**
+ * E019 · veredito antivirus antes de gravar no bucket.
+ *
+ * O scanner e a fronteira que impede um arquivo malicioso de virar objeto no
+ * Storage. Bloqueado = nada de upload, nada de mensagem, e a tela mostra o
+ * motivo; liberado com aviso = segue com o aviso visivel.
+ */
+describe('useFileUploadLogic — E019: varredura antivirus do anexo', () => {
+  it('arquivo bloqueado não é gravado nem enviado e a tela mostra o motivo', async () => {
+    const { FileSecurityError } = await vi.importActual<typeof import('@/services/fileSecurityScanner.service')>('@/services/fileSecurityScanner.service');
+    mocks.scanFileForSecurity.mockRejectedValueOnce(
+      new FileSecurityError('O arquivo foi identificado como malicioso por antivírus e não pode ser enviado.', 'malicioso'),
+    );
+
+    const hook = renderUpload();
+    act(() => {
+      hook.result.current.handleExternalFile(createFile('nota.pdf'));
+    });
+    await send(hook);
+
+    expect(mocks.scanFileForSecurity).toHaveBeenCalledTimes(1);
+    expect(mocks.upload).not.toHaveBeenCalled();
+    expect(mocks.sendOutboundMessage).not.toHaveBeenCalled();
+    expect(mocks.toastError).toHaveBeenCalledWith(
+      'O arquivo foi identificado como malicioso por antivírus e não pode ser enviado.',
+      expect.objectContaining({ id: 'file-upload' }),
+    );
+  });
+
+  it('servico de verificacao fora do ar também bloqueia (falha fechada)', async () => {
+    mocks.scanFileForSecurity.mockRejectedValueOnce(new Error('Não foi possível verificar o arquivo agora.'));
+
+    const hook = renderUpload();
+    act(() => {
+      hook.result.current.handleExternalFile(createFile('contrato.pdf'));
+    });
+    await send(hook);
+
+    expect(mocks.upload).not.toHaveBeenCalled();
+    expect(mocks.sendOutboundMessage).not.toHaveBeenCalled();
+  });
+
+  it('arquivo liberado com aviso é enviado e o aviso aparece', async () => {
+    mocks.scanFileForSecurity.mockResolvedValueOnce({
+      veredito: 'liberado_com_aviso',
+      liberado: true,
+      motivo: 'Arquivo maior que 32 MiB: não é possível verificar antivírus.',
+      analise_id: null,
+    });
+
+    const hook = renderUpload();
+    act(() => {
+      hook.result.current.handleExternalFile(createFile('video.pdf'));
+    });
+    await send(hook);
+
+    await waitFor(() => expect(mocks.sendOutboundMessage).toHaveBeenCalledTimes(1));
+    expect(mocks.toastWarning).toHaveBeenCalledWith(
+      'Arquivo maior que 32 MiB: não é possível verificar antivírus.',
+      expect.objectContaining({ id: 'file-security-aviso' }),
+    );
+  });
+
+  it('arquivo limpo segue o fluxo normal sem aviso', async () => {
+    const hook = renderUpload();
+    act(() => {
+      hook.result.current.handleExternalFile(createFile('orcamento.pdf'));
+    });
+    await send(hook);
+
+    await waitFor(() => expect(mocks.sendOutboundMessage).toHaveBeenCalledTimes(1));
+    expect(mocks.toastWarning).not.toHaveBeenCalled();
   });
 });
