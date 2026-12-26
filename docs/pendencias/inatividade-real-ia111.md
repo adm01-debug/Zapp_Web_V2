@@ -51,3 +51,29 @@ Trocar o cálculo local por uma consulta de mensagens por contato transformaria 
 
 **Estado real**: ✅ ENTREGUE (por decisão de projeto).
 
+## Reaberto e corrigido — 22/12/2026
+
+O veredicto acima estava **errado no essencial**: a primeira leitura da tela (que é o que o operador
+vê ao abrir) usava `contacts.updated_at` — campo mutado por qualquer edição de cadastro. Editar o
+contato "reiniciava" a inatividade e o risco despencava **sem nenhuma interação nova**; e como o
+servidor mede por mensagem, a tela e o recálculo discordavam entre si.
+
+O que foi feito (sem consulta pesada, sem função nova no banco):
+
+- `src/services/churnEngagement.ts` — leitura da última mensagem por contato pela RPC
+  `get_last_message_dates` (GROUP BY `contact_id`, `MAX(created_at)`), que já existe, já filtra por
+  `is_contact_visible_to_user` e é a mesma usada na lista de contatos. Uma chamada por carga de tela,
+  não uma por contato.
+- `src/components/ai/churnRisk.ts` — `computeChurnRisk(contact, now, engagement)` mede a inatividade
+  pela última **mensagem**; sem mensagem preserva a lacuna (`daysSinceLastMessage: null` +
+  motivo "Sem histórico de interação registrado"), como o servidor. `updated_at` saiu do tipo como
+  fonte de cálculo (fica só documentado como ignorado).
+- `src/components/ai/ChurnPredictionDashboard.tsx` — busca o engajamento antes de calcular, mostra
+  "sem interação registrada" em vez de "0d sem contato" e não usa mais `updated_at` (nem no `select`
+  nem na ordenação). Falha na leitura de mensagens não inventa inatividade pelo cadastro.
+- Testes: `src/components/ai/__tests__/ChurnPredictionDashboard.ia111.test.tsx` (7 casos: cadastro
+  editado hoje + mensagem de 100 dias atrás continua crítico; mensagem recente com cadastro antigo
+  dá risco baixo; lacuna preservada; clock skew; RPC chamada com os ids; dias na tela; falha de RPC).
+  As 3 suítes existentes do painel seguem verdes (94 testes em `src/components/ai/__tests__/`).
+
+**Estado real**: ✅ ENTREGUE — cliente e servidor medem a mesma coisa.
