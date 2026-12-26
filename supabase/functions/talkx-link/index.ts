@@ -7,7 +7,7 @@
  * O worker é stateless; toda a lógica de persistência fica em RPCs seguras (SECURITY DEFINER).
  */
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
-import { getCorsHeaders, handleCors, getClientIP, enforceRateLimit } from "../_shared/validation.ts";
+import { getCorsHeaders, handleCors, getClientIP, enforceRateLimit, redactLogText } from "../_shared/validation.ts";
 import { verifyHmacSignature } from "../_shared/hmac-validation.ts";
 import {
   decodeTalkxRecipientToken,
@@ -165,7 +165,7 @@ export async function handleTalkxLink(req: Request, deps: TalkxLinkDeps): Promis
     });
 
     if (error || data?.error) {
-      console.warn("[talkx-link] click error:", error?.message ?? data?.error);
+      console.warn("[talkx-link] click error:", redactLogText(String(error?.message ?? data?.error ?? "")));
       // X022: slug inexistente/erro de clique → 404 neutro (não redireciona
       // para o projeto nem vaza texto do banco).
       return new Response("Not found", { status: 404 });
@@ -318,10 +318,10 @@ export async function handleTalkxLink(req: Request, deps: TalkxLinkDeps): Promis
         msg.includes("talkx_conversion_link_campaign_mismatch") ||
         msg.includes("talkx_conversion_invalid_source")
       ) {
-        console.warn("[talkx-link] conversion rejected:", msg);
+        console.warn("[talkx-link] conversion rejected:", redactLogText(String(msg)));
         return new Response(JSON.stringify({ error: "invalid_value" }), { status: 422, headers: { "Content-Type": "application/json" } });
       }
-      console.warn("[talkx-link] conversion error:", msg);
+      console.warn("[talkx-link] conversion error:", redactLogText(String(msg)));
       return new Response(JSON.stringify({ error: "conversion_failed" }), { status: 500, headers: { "Content-Type": "application/json" } });
     }
 

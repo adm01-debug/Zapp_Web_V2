@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
-import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, requireAuth, checkRateLimit, getClientIP, verifyHmacSignature, createAuthedClient } from "../_shared/validation.ts";
+import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, requireAuth, checkRateLimit, getClientIP, verifyHmacSignature, createAuthedClient, redactLogText } from "../_shared/validation.ts";
 import { ChatbotL1Schema, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 import { extractUserIdFromRequest } from "../_shared/ai-usage.ts";
 import { generateWithRouting } from "../_shared/ai-generate.ts";
@@ -130,7 +130,7 @@ export async function handleChatbotL1Request(req: Request): Promise<Response> {
       .rpc('conversation_owner', { p_contact_id: contactId, p_connection_id: connectionId });
     if (donoErro) {
       // Fail-closed: sem saber quem responde, não fala por cima do atendente.
-      console.error('[chatbot-l1] falha ao ler posse da conversa', donoErro.message);
+      console.error('[chatbot-l1] falha ao ler posse da conversa', redactLogText(donoErro.message));
       return jsonResponse({ handled: false, reason: 'ownership_unavailable' }, 200, req);
     }
     if (dono === 'agent') {
