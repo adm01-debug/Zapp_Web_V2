@@ -23,6 +23,7 @@ const ACTION_LABELS: Record<string, { label: string; variant: 'default' | 'secon
   remove_member: { label: 'Remoção', variant: 'destructive' },
   create_invite: { label: 'Convite criado', variant: 'secondary' },
   delete_invite: { label: 'Convite excluído', variant: 'outline' },
+  update_settings: { label: 'Configuração', variant: 'secondary' },
   save_whatsapp: { label: 'WhatsApp', variant: 'secondary' },
 };
 
