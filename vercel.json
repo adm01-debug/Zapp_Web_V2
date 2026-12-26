@@ -5,6 +5,13 @@
   "outputDirectory": "dist",
   "installCommand": "bun install --frozen-lockfile --ignore-scripts",
   "ignoreCommand": "sh scripts/vercel/ignore-build.sh",
+  "git": {
+    "deploymentEnabled": {
+      "*/**": false,
+      "contexto": false,
+      "computador_local": false
+    }
+  },
   "headers": [
     {
       "source": "/version.json",
