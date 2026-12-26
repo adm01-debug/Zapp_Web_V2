@@ -5,7 +5,7 @@
     "urls": 21,
     "telas": 57,
     "itens_de_menu": 55,
-    "hooks_distintos": 573,
+    "hooks_distintos": 574,
     "problemas": 2
   },
   "urls": [
@@ -6044,7 +6044,7 @@
         "atalho": "Alt+M",
         "layout": "full"
       },
-      "arquivos_lidos": 147,
+      "arquivos_lidos": 148,
       "hooks": [
         {
           "nome": "useActiveDepartments",
@@ -6261,6 +6261,10 @@
         {
           "nome": "useTeamPerformance",
           "arquivo": "src/hooks/team-chat/useTeamPerformance.ts"
+        },
+        {
+          "nome": "useTeamPresence",
+          "arquivo": "src/hooks/team-chat/useTeamPresence.ts"
         },
         {
           "nome": "useTeamProfiles",
@@ -10586,6 +10590,12 @@
     },
     "useTeamPerformance": {
       "arquivo": "src/hooks/team-chat/useTeamPerformance.ts",
+      "telas": [
+        "team-chat"
+      ]
+    },
+    "useTeamPresence": {
+      "arquivo": "src/hooks/team-chat/useTeamPresence.ts",
       "telas": [
         "team-chat"
       ]
