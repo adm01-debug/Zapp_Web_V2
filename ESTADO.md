@@ -72,7 +72,7 @@ partir do código e falha quando:
 | `detect-new-device` | A | `src/lib/avisoDispositivo.ts:117` |
 | `elevenlabs-agent-token` | E | — sem chamador no repositório — |
 | `elevenlabs-dialogue` | A | `src/components/voice/ElevenLabsDialogue.tsx:63` |
-| `elevenlabs-scribe-token` | A | `src/components/inbox/RealtimeTranscription.tsx:88` · `src/hooks/communication/useVoiceAgent.ts:307` |
+| `elevenlabs-scribe-token` | A | `src/components/inbox/RealtimeTranscription.tsx:88` · `src/hooks/communication/useVoiceAgent.ts:329` |
 | `elevenlabs-sfx` | A | `src/components/settings/media-library/AIGenerateDialog.tsx:31` |
 | `elevenlabs-sts` | A | `src/components/inbox/VoiceChanger.tsx:82` |
 | `elevenlabs-tts` | A | `src/components/inbox/TextToAudioButton.tsx:85` · `src/components/inbox/VoiceSelector.tsx:113` |
@@ -83,7 +83,7 @@ partir do código e falha quando:
 | `eventos-inbox` | D | `supabase/config.toml:122` |
 | `evolution-api` | A | `src/components/monitoring/MonitoringConnectionsList.tsx:38` · `src/components/monitoring/MonitoringConnectionsList.tsx:54` · `src/hooks/groups/actions.ts:107` |
 | `evolution-sync` | A | `src/components/connections/ConnectionsView.tsx:111` |
-| `evolution-webhook` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:31` · `src/components/monitoring/hooks/useMonitoringActions.ts:76` · `supabase/functions/_shared/evolution-go-routes.ts:263` · `supabase/functions/_shared/evolution-sync-actions.ts:227` · `supabase/functions/_shared/evolution-sync-actions.ts:300` · `supabase/functions/evolution-api/index.ts:714` · `supabase/functions/evolution-api/index.ts:920` · `supabase/functions/webhook-diagnostic/index.ts:96` · `supabase/functions/webhook-diagnostic/index.ts:169` · `supabase/functions/webhook-diagnostic/index.ts:304` · `supabase/functions/webhook-diagnostic/index.ts:314` · `supabase/config.toml:8` |
+| `evolution-webhook` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:31` · `src/components/monitoring/hooks/useMonitoringActions.ts:77` · `supabase/functions/_shared/evolution-go-routes.ts:263` · `supabase/functions/_shared/evolution-sync-actions.ts:227` · `supabase/functions/_shared/evolution-sync-actions.ts:300` · `supabase/functions/evolution-api/index.ts:714` · `supabase/functions/evolution-api/index.ts:920` · `supabase/functions/webhook-diagnostic/index.ts:96` · `supabase/functions/webhook-diagnostic/index.ts:169` · `supabase/functions/webhook-diagnostic/index.ts:304` · `supabase/functions/webhook-diagnostic/index.ts:314` · `supabase/config.toml:8` |
 | `external-db-bridge` | E | — sem chamador no repositório — |
 | `external-db-proxy` | A | `src/lib/externalProxy.ts:33` |
 | `external-send-message` | D | `supabase/config.toml:59` |
@@ -127,10 +127,15 @@ partir do código e falha quando:
 | `tarefas-api` | D | `supabase/config.toml:147` |
 | `tarefas-inbox` | D | `supabase/config.toml:138` |
 | `voice-agent` | A | `src/hooks/voice/processTranscript.ts:12` |
+<<<<<<< HEAD
 | `voice-changer` | A | `src/components/inbox/VoiceChangerPicker.tsx:247` |
 | `voice-copilot-action` | E | — sem chamador no repositório — |
+=======
+| `voice-changer` | A | `src/components/inbox/VoiceChangerPicker.tsx:246` |
+| `voice-copilot-action` | A | `src/hooks/voice/acaoDeEscritaDeVoz.ts:115` · `src/hooks/voice/consultaDeConversa.ts:114` · `supabase/functions/_shared/voice-consulta.ts:185` |
+>>>>>>> origin/main
 | `webauthn` | A | `src/hooks/auth/useWebAuthn.ts:51` · `src/hooks/auth/useWebAuthn.ts:83` · `src/hooks/auth/useWebAuthn.ts:106` · `src/hooks/auth/useWebAuthn.ts:136` |
-| `webhook-diagnostic` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:95` |
+| `webhook-diagnostic` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:96` |
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
 
@@ -149,4 +154,3 @@ mantém a lista honesta.
 - `multiplix-voices`
 - `send-email`
 - `send-rate-limit-alert`
-- `voice-copilot-action`
