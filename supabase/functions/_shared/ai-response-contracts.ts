@@ -291,6 +291,7 @@ export type LossRiskEnvelope = z.infer<typeof LossRiskEnvelope>;
 export type DeadlineCalculatorEnvelope = z.infer<typeof DeadlineCalculatorEnvelope>;
 export type LeadTemperatureEnvelope = z.infer<typeof LeadTemperatureEnvelope>;
 export type ProductRecommendationEnvelope = z.infer<typeof ProductRecommendationEnvelope>;
+export type BriefingComercialEnvelope = z.infer<typeof BriefingComercialEnvelope>;
 export type MultimodalAnalysisEnvelope = z.infer<typeof MultimodalAnalysisEnvelope>;
 export type VoiceAgentRawOutput = z.infer<typeof VoiceAgentRawOutput>;
 
