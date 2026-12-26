@@ -94,6 +94,17 @@ job só espera outro se consome o que o outro produz; uma PR só gasta CI quando
   já manda trabalhar no local; isto vale também para CI. Não dá para impor por contrato; a métrica abaixo mostra se
   está sendo seguida.
 
+### R7 — Verificação pesada só quando a mudança a alcança (26/12/2026)
+- **Medido em 24 h:** este repositório usou cerca de 9.000 dos 35.700 minutos de máquina da conta. O `Contrato DB
+  offline` (20 min) e o E2E (13 min) rodavam em toda PR; 43% das PRs abertas não tocam banco e 43% não tocam interface.
+- **Agora:** `.github/actions/escopo` compara a PR com a `main` e responde se a verificação se aplica. Na dúvida, roda.
+  Fora de PR, roda sempre: a `main` continua com a bateria completa.
+- **PR que só recebeu a `main`** não repete o contrato do banco nem o E2E se eles já passaram com exatamente a mesma
+  mudança. Os dois não são obrigatórios; TypeCheck, Unit, Build, Lint, Security e Replay rodam sempre. É o que permite
+  a fila serial (R1) andar sem refazer 33 min de máquina a cada merge alheio.
+- Os guardas de `.from()`/`.rpc()` e de Realtime, que olham `src/`, saíram do contrato e entraram no CI Gate: agora
+  bloqueiam o merge.
+
 ## O que ficou de fora, e por quê
 
 | Ideia | Por que não |

@@ -42,11 +42,40 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # O contrato leva ~20 min de máquina e só olha banco, scripts e poucos arquivos de
+  # `src/`. PR que não toca em nada disso não gasta essa máquina. Na main roda sempre.
+  escopo:
+    name: Escopo do contrato DB
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      banco: ${{ steps.escopo.outputs.rodar }}
+      chave: ${{ steps.escopo.outputs.chave }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2 # o escopo compara a PR com a main
+          persist-credentials: false
+
+      # `exige` são os arquivos de `src/` e `docs/` que os contratos leem do disco. `prova`: PR
+      # que só recebeu a main não repete um contrato que já passou com a mesma mudança. Este
+      # check não é obrigatório; o obrigatório é o `Replay local das migrations`.
+      - name: A PR alcança o banco?
+        id: escopo
+        uses: ./.github/actions/escopo
+        with:
+          exige: '^src/components/(talkx|multiplix)/|^src/utils/whatsappFileTypes|^src/services/contact\.service|^docs/(telefonia|runbooks|catalogo|audits)/'
+          dispensa: '^(src|e2e|public|docs)/|\.md$'
+          prova: contrato-db
+
   offline-contract:
     name: Contrato DB offline
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    if: github.event.pull_request.draft != true
+    needs: escopo
+    # `!= 'false'`: se o escopo falhar, o contrato roda.
+    if: ${{ !cancelled() && github.event.pull_request.draft != true && needs.escopo.outputs.banco != 'false' }}
     # E47: um PostgreSQL 17 compartilhado para todos os ~48 testes de contrato.
     # O docker-shim intercepta `docker run/exec/rm` e roteia cada teste para
     # um banco isolado (CREATE/DROP DATABASE por invocação) no mesmo serviço,
@@ -1834,6 +1863,22 @@ jobs:
             esac
             echo "::endgroup::"
           done
+
+  registrar-contrato:
+    name: Registrar contrato DB
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: [escopo, offline-contract]
+    if: ${{ github.event_name == 'pull_request' && needs.offline-contract.result == 'success' && needs.escopo.outputs.chave != '' }}
+    steps:
+      - name: Marcar que passou com esta mudança
+        run: date -u > .escopo-prova
+
+      - name: Guardar o registro
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .escopo-prova
+          key: ${{ needs.escopo.outputs.chave }}
 
   # Gate do replay COMPLETO das migrations (cartao t_b6f4e82d). O replay-local.sh
   # existia e era provado so por harness offline; nenhum workflow o chamava, entao
