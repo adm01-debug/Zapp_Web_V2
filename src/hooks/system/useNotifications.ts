@@ -210,43 +210,51 @@ export function useNotifications() {
     }
   }, [user]);
 
+  // ZAPP-22: notificacao nao e apagada. Antes daqui `deleteNotification` e
+  // `clearAll` faziam DELETE em public.notifications (policy "Users can delete
+  // own notifications") -- "Limpar tudo" zerava o historico do proprio usuario,
+  // inclusive avisos que ele ainda nao tinha lido. Agora "limpar" e DISPENSAR:
+  // marca como lida e some da tela; a linha continua no banco para auditoria.
   const deleteNotification = useCallback(async (notificationId: string) => {
     try {
       const { error } = await supabase
         .from('notifications')
-        .delete()
+        .update({ is_read: true, read_at: new Date().toISOString() })
         .eq('id', notificationId);
 
       if (error) throw error;
-      
+
       setNotificationsState(prev => ({
         userId: prev.userId,
         items: prev.items.filter(n => n.id !== notificationId),
       }));
     } catch (error) {
-      log.error('Error deleting notification:', error);
+      log.error('Error dismissing notification:', error);
     }
   }, []);
-
   const clearAll = useCallback(async () => {
     if (!user) return;
-    
+    const dismissedAt = new Date().toISOString();
+    const ids = notificationsState.userId === user.id
+      ? notificationsState.items.filter(n => !n.is_read).map(n => n.id)
+      : [];
     try {
-      const { error } = await supabase
-        .from('notifications')
-        .delete()
-        .eq('user_id', user.id);
+      if (ids.length > 0) {
+        const { error } = await supabase
+          .from('notifications')
+          .update({ is_read: true, read_at: dismissedAt })
+          .in('id', ids)
+          .eq('user_id', user.id);
 
-      if (error) throw error;
-      
+        if (error) throw error;
+      }
       setNotificationsState(prev =>
         prev.userId === user.id ? { userId: prev.userId, items: [] } : prev
       );
     } catch (error) {
-      log.error('Error clearing notifications:', error);
+      log.error('Error dismissing notifications:', error);
     }
-  }, [user]);
-
+  }, [user, notificationsState]);
   const createNotification = useCallback(async (
     title: string,
     message: string,

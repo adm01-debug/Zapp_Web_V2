@@ -11387,6 +11387,36 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-zapp11-trilha-leitura-em-lote",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/zapp11-trilha-leitura-em-lote.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/zapp11-trilha-leitura-em-lote.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "db-audit-playbooks-rls",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/playbooks-rls.test.sh"
+      ],
+      "manual": [
+        "node",
+        "scripts/db-audit/playbooks-rls.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Audita RLS de playbooks e reputacao (SEC-15): isolamento por tenant conferido no banco."
     }
   ],
   "ci": [

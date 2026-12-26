@@ -1,12 +1,10 @@
 /**
- * Exportação CSV dos relatórios (L-03).
+ * Montagem de CSV dos relat?rios (L-03).
  *
- * `useReportsData().getExportData()` já montava título, colunas, linhas e resumo —
- * mas nenhuma tela consumia, então o usuário não tinha como tirar o relatório.
- * Aqui a montagem é separada da descarga: `montarCsv` é pura (testável) e
- * `baixarCsv` só dispara o download no browser.
+ * `montarCsv` ? pura e test?vel; formata o texto que a tela mostra/copia.
+ * Audit ZAPP-24: a descarga (`baixarCsv`) saiu ? nenhum relat?rio sai do sistema.
  *
- * Separador `;` + BOM: é o que o Excel em pt-BR abre com uma coluna por campo.
+ * Separador `;` + BOM: ? o que o Excel em pt-BR abre com uma coluna por campo.
  */
 
 export interface CsvColumn {
@@ -77,19 +75,5 @@ export function nomeArquivoCsv(dados: CsvRelatorioData): string {
   return `${slug}-${data}.csv`;
 }
 
-/**
- * Baixa o relatório como CSV. Não exporta dado pessoal: as linhas vêm de
- * `getExportData()`, que só tem data e contagens por dia.
- */
-export function baixarCsv(dados: CsvRelatorioData): void {
-  const blob = new Blob([BOM_UTF8 + montarCsv(dados)], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = nomeArquivoCsv(dados);
-  link.rel = 'noopener';
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
-}
+// Audit ZAPP-24: `baixarCsv` saiu -- relat?rio n?o sai do sistema. `montarCsv` e
+// `nomeArquivoCsv` ficam porque formatam o texto exibido/copiado na tela.
