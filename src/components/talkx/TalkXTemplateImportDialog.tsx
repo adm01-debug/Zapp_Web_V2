@@ -129,7 +129,7 @@ export function TalkXTemplateImportDialog({ existingTemplates, onImport, onClose
             <Upload className="w-5 h-5 text-violet-400" />
             <h2 className="text-base font-bold text-foreground">Importar Templates</h2>
           </div>
-          <button type="button" onClick={onClose} className="p-1.5 rounded-lg hover:bg-muted/50">
+          <button type="button" onClick={onClose} aria-label="Fechar" className="p-1.5 rounded-lg hover:bg-muted/50">
             <X className="w-4 h-4 text-foreground-secondary" />
           </button>
         </div>
@@ -146,7 +146,15 @@ export function TalkXTemplateImportDialog({ existingTemplates, onImport, onClose
                 'border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors',
                 isDragging ? 'border-violet-400 bg-violet-500/10' : 'border-border/50 hover:border-violet-400/60',
               )}
+              role="button"
+              tabIndex={0}
+              aria-label="Selecionar arquivo .csv ou .json"
               onClick={() => fileRef.current?.click()}
+              onKeyDown={(e) => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                e.preventDefault();
+                fileRef.current?.click();
+              }}
             >
               <Upload className="w-8 h-8 mx-auto text-foreground-secondary mb-2" />
               <p className="text-sm font-medium text-foreground">Arraste um arquivo .csv ou .json aqui</p>

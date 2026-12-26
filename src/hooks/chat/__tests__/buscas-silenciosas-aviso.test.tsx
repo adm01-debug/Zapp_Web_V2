@@ -27,6 +27,7 @@ function mediaChain(table: string): unknown {
     eq: () => chain,
     order: () => chain,
     limit: () => chain,
+    range: () => chain,
     maybeSingle: () => chain,
     update: () => chain,
     delete: () => chain,
