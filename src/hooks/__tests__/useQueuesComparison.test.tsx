@@ -22,6 +22,17 @@ const dateRange = {
   to: new Date('2024-01-31'),
 };
 
+/** Consulta de contagem (`head: true`): aceita os filtros e responde só com `count`. */
+function contagem(total: (filtros: { soAtribuidos: boolean }) => number, error: unknown = null) {
+  const filtros = { soAtribuidos: false };
+  const node: Record<string, unknown> = {};
+  for (const metodo of ['select', 'eq', 'gte', 'lte']) node[metodo] = () => node;
+  node.not = () => { filtros.soAtribuidos = true; return node; };
+  node.then = (ok: (r: unknown) => unknown) =>
+    Promise.resolve({ data: null, count: error ? null : total(filtros), error }).then(ok);
+  return node;
+}
+
 describe('useQueuesComparison', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -39,20 +50,7 @@ describe('useQueuesComparison', () => {
           }),
         };
       }
-      if (table === 'contacts') {
-        return {
-          select: vi.fn().mockReturnValue({
-            not: vi.fn().mockResolvedValue({
-              data: [
-                { id: 'c1', queue_id: 'q1', assigned_to: 'p1', created_at: '2024-01-15' },
-                { id: 'c2', queue_id: 'q1', assigned_to: null, created_at: '2024-01-16' },
-                { id: 'c3', queue_id: 'q2', assigned_to: 'p2', created_at: '2024-01-15' },
-              ],
-              error: null,
-            }),
-          }),
-        };
-      }
+      if (table === 'contacts') return contagem((filtros) => (filtros.soAtribuidos ? 4000 : 4603));
       if (table === 'queue_members') {
         return {
           select: vi.fn().mockReturnValue({
@@ -66,20 +64,7 @@ describe('useQueuesComparison', () => {
           }),
         };
       }
-      if (table === 'messages') {
-        return {
-          select: vi.fn().mockReturnValue({
-            in: vi.fn().mockResolvedValue({
-              data: [
-                { id: 'm1', contact_id: 'c1' },
-                { id: 'm2', contact_id: 'c1' },
-                { id: 'm3', contact_id: 'c3' },
-              ],
-              error: null,
-            }),
-          }),
-        };
-      }
+      if (table === 'messages') return contagem(() => 35177);
       return { select: vi.fn().mockResolvedValue({ data: [], error: null }) };
     });
   });
@@ -87,6 +72,12 @@ describe('useQueuesComparison', () => {
   it('fetches and compares queues', async () => {
     const { result } = renderHook(() => useQueuesComparison(dateRange));
     await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.error).toBe(false);
+    // Acima de 1.000 linhas: o total vem da contagem do banco, sem corte de página.
+    expect(result.current.queuesPerformance[0]).toMatchObject({
+      totalContacts: 4603, assignedContacts: 4000, waitingContacts: 603,
+      totalMessages: 35177, avgMessagesPerContact: 7.6, agentsCount: 1,
+    });
   });
 
   it('handles empty queues', async () => {
@@ -115,6 +106,7 @@ describe('useQueuesComparison', () => {
 
     const { result } = renderHook(() => useQueuesComparison(dateRange));
     await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.error).toBe(true);
   });
 
   it('initializes with loading true', () => {
