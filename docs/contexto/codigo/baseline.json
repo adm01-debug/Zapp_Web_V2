@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "26584e790929d1330e9a1090cb98db58760a1310",
+  "commit": "7aaa6e37588e33af1494dc8b30ce755d83ee677b",
   "branch": "main",
-  "data_commit": "2026-12-25T16:23:08Z",
+  "data_commit": "2026-12-25T18:08:16Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7aaa6e37",
+    "data": "2026-12-25",
+    "assunto": "fix(inbox): atendente comum não conseguia salvar figurinha recebida (#4334)"
+   },
    {
     "sha": "26584e79",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "1e46b337",
     "data": "2026-12-24",
     "assunto": "fix(sla): grava a primeira resposta no ciclo aberto em vez de criar um ciclo novo a cada resposta (#4322)"
-   },
-   {
-    "sha": "fe4ea676",
-    "data": "2026-12-24",
-    "assunto": "fix(sla): reabrir uma conversa apaga a marca de SLA furado de todos os ciclos anteriores (#4316)"
    }
   ],
-  "arquivos_mudados_7d": 512,
+  "arquivos_mudados_7d": 492,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 813
+    "mudancas": 815
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15641,
   "arquivos_codigo": 5722,
-  "linhas_codigo": 1052506,
+  "linhas_codigo": 1052515,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2528,
-   "linhas": 426624
+   "linhas": 426633
   },
   "src/config": {
    "arquivos": 3,

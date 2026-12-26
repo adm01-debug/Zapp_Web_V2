@@ -6150,7 +6150,7 @@
     "MessageBubble"
    ],
    "export_default": null,
-   "linhas": 438,
+   "linhas": 442,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAuth",

@@ -9884,7 +9884,7 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/MessageBubble.saveReceivedSticker.test.tsx",
    "tipo": "unit",
-   "linhas": 400,
+   "linhas": 405,
    "testa": [
     "src/components/inbox/chat/MessageBubble.tsx",
     "src/config/supabase.ts",
