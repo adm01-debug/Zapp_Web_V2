@@ -23,6 +23,8 @@ vi.mock('@/integrations/supabase/client', () => {
     const c: Record<string, unknown> = {};
     c.select = () => c;
     c.eq = () => c;
+    // Audit ZAPP-18: nota arquivada sai do histórico (`is('deleted_at', null)`).
+    c.is = () => c;
     c.order = () => c;
     c.limit = () => c;
     c.gte = (_coluna: string, valor: string) => {
