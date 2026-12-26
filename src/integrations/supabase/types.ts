@@ -14417,6 +14417,9 @@ export type Database = {
           qr_code: string | null
           reconnect_interval_seconds: number
           reconnect_max_attempts: number
+          removed_at: string | null
+          removed_by: string | null
+          removed_reason: string | null
           retry_count: number | null
           status: string | null
           updated_at: string
@@ -14443,6 +14446,9 @@ export type Database = {
           phone_number: string
           qr_code?: string | null
           reconnect_interval_seconds?: number
+          removed_at?: string | null
+          removed_by?: string | null
+          removed_reason?: string | null
           reconnect_max_attempts?: number
           retry_count?: number | null
           status?: string | null
@@ -14470,6 +14476,9 @@ export type Database = {
           phone_number?: string
           qr_code?: string | null
           reconnect_interval_seconds?: number
+          removed_at?: string | null
+          removed_by?: string | null
+          removed_reason?: string | null
           reconnect_max_attempts?: number
           retry_count?: number | null
           status?: string | null
