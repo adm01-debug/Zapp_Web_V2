@@ -34,6 +34,7 @@ import { useCopilotSupervisor, type CopilotInsight } from '@/hooks/copilot/useCo
 // Fases 8-15 mas nunca montados em nenhum painel.
 import { useNegotiationGuard } from '@/hooks/copilot/useNegotiationGuard';
 import { useHonestUrgency } from '@/hooks/copilot/useHonestUrgency';
+import { useBriefingComercial } from '@/hooks/copilot/useBriefingComercial';
 
 import { ObjectionHandlerCard } from './ObjectionHandlerCard';
 import { DiscountGuardrailBanner } from './DiscountGuardrailBanner';
@@ -44,6 +45,7 @@ import { LeadThermometerBadge } from './LeadThermometerBadge';
 import { PurchaseSignalAlert } from './PurchaseSignalAlert';
 import { CoachingTipBanner } from './CoachingTipBanner';
 import { ProductRecommendationCard } from './ProductRecommendationCard';
+import { BriefingComercialCard } from './BriefingComercialCard';
 
 import { useCallback, useMemo, useState } from 'react';
 import { AlertTriangle, Clock, Ear, Flame, MessageCircle, MessageSquareWarning, Scale, Shield, ShieldAlert, Target, Zap } from 'lucide-react';
@@ -145,6 +147,14 @@ export function RadarPhase8to15Panel({
     daysUntilEvent: deadline.daysUntilEvent,
     productionDays: deadline.productionDays,
   });
+  // IA-151 — briefing comercial extraído da conversa (sob demanda, igual ao CV-105).
+  const briefing = useBriefingComercial();
+  const pedirBriefing = useCallback(() => {
+    if (!lastClientMessage) return;
+    void briefing.gerar({
+      messages: [{ content: lastClientMessage, sender: 'contact' }],
+    });
+  }, [briefing, lastClientMessage]);
   // CV-105 — recomendação por IA. Fica sob demanda de propósito: cada clique é
   // uma chamada de edge paga, então o card só pede o payload quando o atendente
   // aperta. O gatilho é a última mensagem do cliente, a mesma fonte do resto
@@ -346,6 +356,20 @@ export function RadarPhase8to15Panel({
             Usar follow-up
           </button>
         </div>
+      )}
+
+      {/* IA-151 — briefing comercial (sob demanda) */}
+      {lastClientMessage && (
+        <BriefingComercialCard
+          finalidade={briefing.finalidade}
+          publico={briefing.publico}
+          quantidade={briefing.quantidade}
+          orcamento={briefing.orcamento}
+          isLoading={briefing.isLoading}
+          error={briefing.error}
+          onGerar={pedirBriefing}
+          disabled={!lastClientMessage || briefing.isLoading}
+        />
       )}
 
       {/* Urgência honesta (CV-084) */}
