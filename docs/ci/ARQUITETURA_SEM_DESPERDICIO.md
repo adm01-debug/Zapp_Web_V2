@@ -99,6 +99,9 @@ job só espera outro se consome o que o outro produz; uma PR só gasta CI quando
   offline` (20 min) e o E2E (13 min) rodavam em toda PR; 43% das PRs abertas não tocam banco e 43% não tocam interface.
 - **Agora:** `.github/actions/escopo` compara a PR com a `main` e responde se a verificação se aplica. Na dúvida, roda.
   Fora de PR, roda sempre: a `main` continua com a bateria completa.
+- **Unit Tests em PR que não toca `src/`:** a suíte mora toda em `src/`, então só pode mudar de resultado o teste que lê
+  arquivo do disco ou importa algo de fora dele. Rodam esses (152 arquivos) numa máquina, em vez dos 2.350 em três. Lista
+  menor que 100 reprova, porque seria busca quebrada. A suíte era a maior conta: 29 min de máquina por rodada.
 - **PR que só recebeu a `main`** não repete o contrato do banco nem o E2E se eles já passaram com exatamente a mesma
   mudança. Os dois não são obrigatórios; TypeCheck, Unit, Build, Lint, Security e Replay rodam sempre. É o que permite
   a fila serial (R1) andar sem refazer 33 min de máquina a cada merge alheio.
