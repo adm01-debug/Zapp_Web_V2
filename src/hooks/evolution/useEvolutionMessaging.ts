@@ -74,6 +74,22 @@ export function useEvolutionMessaging(
   const archiveChat = useCallback((instanceName: string, lastMessage: object, chat: string, archive = true) =>
     callApi('archive-chat', { instanceName, lastMessage, chat, archive }), [callApi]);
 
+  // GO-10: fixar/silenciar conversa no aparelho. A Evolution GO atende
+  // /chat/pin,unpin,mute,unmute (GO_GAPS ??exclusivos GO") e o roteador traduz
+  // essas quatro actions (evolution-api/index.ts, `pin-chat`..`unmute-chat`).
+  // Na v2 o roteador responde `notSupported`; o chamador trata como indispon?vel.
+  const pinChat = useCallback((instanceName: string, chat: string) =>
+    callApi('pin-chat', { instanceName, chat }), [callApi]);
+
+  const unpinChat = useCallback((instanceName: string, chat: string) =>
+    callApi('unpin-chat', { instanceName, chat }), [callApi]);
+
+  const muteChat = useCallback((instanceName: string, chat: string, duration?: number) =>
+    callApi('mute-chat', { instanceName, chat, duration }), [callApi]);
+
+  const unmuteChat = useCallback((instanceName: string, chat: string) =>
+    callApi('unmute-chat', { instanceName, chat }), [callApi]);
+
   const deleteMessage = useCallback((instanceName: string, id: string, remoteJid: string, fromMe: boolean) =>
     callApi('delete-message', { instanceName, id, remoteJid, fromMe }, 'DELETE'), [callApi]);
 
@@ -95,6 +111,13 @@ export function useEvolutionMessaging(
   // roteador de `supabase/functions/evolution-api/index.ts`, então a Edge
   // respondia como ação desconhecida. A capacidade só volta ao front quando
   // houver tratador na Edge.
+  //
+  // GO-10 (13/12/2026): `pin-chat`, `unpin-chat`, `mute-chat` e `unmute-chat`
+  // voltaram: o roteador agora trata as quatro traduzindo para
+  // /chat/pin|unpin|mute|unmute (`_shared/evolution-go-routes.ts`), endpoints da
+  // Evolution GO. Na v2 a edge responde `notSupported` e a UI avisa.
+  // `star-message`, `clear-chat` e `set-disappearing` seguem fora: nenhum dos
+  // dois provedores exp?e endpoint para elas.
 
   /**
    * Fetch full profile of a contact (not just picture)
@@ -115,5 +138,7 @@ export function useEvolutionMessaging(
     updateMessage, deleteMessageForEveryone, editMessage,
     // Chat controller (new)
     fetchContactProfile,
+    // Chat controller s? na Evolution GO (pin/mute do aparelho)
+    pinChat, unpinChat, muteChat, unmuteChat,
   };
 }
