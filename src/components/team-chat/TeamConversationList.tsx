@@ -66,7 +66,12 @@ export function TeamConversationList({
     let result = conversations;
     if (search) {
       const q = search.toLowerCase();
-      result = result.filter(c => (c.name ?? '').toLowerCase().includes(q));
+      // E035: procurar so pelo nome escondia a conversa cujo assunto esta na
+      // ultima mensagem — o usuario digitava o topico e a lista vinha vazia.
+      result = result.filter(c =>
+        (c.name ?? '').toLowerCase().includes(q)
+        || (c.last_message?.content ?? '').toLowerCase().includes(q),
+      );
     }
     if (activeFilter === 'direct') result = result.filter(c => c.type === 'direct');
     else if (activeFilter === 'group') result = result.filter(c => c.type === 'group');

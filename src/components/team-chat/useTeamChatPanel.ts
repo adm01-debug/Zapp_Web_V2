@@ -8,6 +8,7 @@ import { useRenameConversation, useRemoveConversationMember, useSetTeamMemberRol
 import { useTeamMessages, type TeamMessageEvent } from '@/hooks/team-chat/useTeamMessages';
 import { useTeamMessageReactions } from '@/hooks/team-chat/useTeamMessageReactions';
 import { useTeamTyping } from '@/hooks/team-chat/useTeamTyping';
+import { useTeamPresence } from '@/hooks/team-chat/useTeamPresence';
 import {
   useTeamMessageSearch,
   TEAM_MESSAGE_SEARCH_MIN_CHARS,
@@ -67,6 +68,16 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     profile?.id ?? null,
     profile?.name ?? '',
   );
+  // E035: `useTeamPresence` existia, era testado e nunca era montado — o chat de
+  // equipe nao mostrava quem estava online. Agora alimenta o cabecalho.
+  const { onlineUsers } = useTeamPresence(
+    conversation.id,
+    profile?.id ?? null,
+    profile?.name ?? '',
+  );
+  const onlineNames = onlineUsers
+    .filter(u => u.userId !== profile?.id)
+    .map(u => u.name || 'Colega');
   const estavaDigitandoRef = useRef(false);
   useEffect(() => {
     const digitando = text.trim().length > 0;
@@ -486,6 +497,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
 
   return {
     profile,
+    onlineNames,
     messages,
     filteredMessages,
     isSearching,
