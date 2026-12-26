@@ -13,6 +13,7 @@ import type { BancoTarefas } from './banco.ts';
 import { criarHandlerDespachante, criarHandlerRecebedor, type CaixaDeEntrada, type FilaDeSaida } from './eventos.ts';
 import { type LogErro, motivoDoErro, registradorDe } from './http.ts';
 import { criarHandlerInbox } from './inbox.ts';
+import { REGISTRO, type Registro } from './contratos.gerado.ts';
 
 const SEGREDO = 'segredo-de-teste-com-mais-de-32-caracteres!!';
 const EV = '11111111-1111-4111-8111-111111111111';
@@ -57,6 +58,9 @@ async function postAssinado(corpo: unknown): Promise<{ req: Request; assinatura:
 }
 
 /** Cada caso: monta o handler com o registrador dado e devolve o pedido que o faz falhar. */
+/** Registro sem versão de saída: aqui se testa o defeito, não o aviso de `pedido.criado@1` (0.23.0). */
+const EM_DIA: Registro = { ...REGISTRO, eventos: REGISTRO.eventos.map(({ descontinuado: _sai, ...e }) => e) };
+
 const CASOS: Array<{
   nome: string;
   prefixo: string;
@@ -74,14 +78,14 @@ const CASOS: Array<{
     nome: 'tarefas-inbox', prefixo: 'tarefas-inbox: falha ao processar', status: 500,
     chamar: async (logErro) => {
       const { req, assinatura } = await postAssinado(EVENTO);
-      return { res: await criarHandlerInbox({ segredos: [SEGREDO], banco: bancoQueFalha, logErro })(req), assinatura };
+      return { res: await criarHandlerInbox({ segredos: [SEGREDO], banco: bancoQueFalha, registro: EM_DIA, logErro })(req), assinatura };
     },
   },
   {
     nome: 'eventos-inbox', prefixo: 'eventos-inbox: falha', status: 500,
     chamar: async (logErro) => {
       const { req, assinatura } = await postAssinado(EVENTO);
-      return { res: await criarHandlerRecebedor({ segredos: [SEGREDO], caixa: caixaQueFalha, logErro })(req), assinatura };
+      return { res: await criarHandlerRecebedor({ segredos: [SEGREDO], caixa: caixaQueFalha, registro: EM_DIA, logErro })(req), assinatura };
     },
   },
   {
@@ -90,7 +94,7 @@ const CASOS: Array<{
       const { req, assinatura } = await postAssinado(EVENTO);
       const caixa: CaixaDeEntrada = { receber: () => Promise.resolve(true) };
       return {
-        res: await criarHandlerRecebedor({ segredos: [SEGREDO], caixa, modoContrato: 'avisar', logErro })(req),
+        res: await criarHandlerRecebedor({ segredos: [SEGREDO], caixa, registro: EM_DIA, modoContrato: 'avisar', logErro })(req),
         assinatura,
       };
     },
@@ -101,7 +105,7 @@ const CASOS: Array<{
       const { req, assinatura } = await postAssinado({ ...EVENTO, tipo: 'tipo.que.ninguem.registrou' });
       const caixa: CaixaDeEntrada = { receber: () => Promise.resolve(true) };
       return {
-        res: await criarHandlerRecebedor({ segredos: [SEGREDO], caixa, modoContrato: 'avisar', logErro })(req),
+        res: await criarHandlerRecebedor({ segredos: [SEGREDO], caixa, registro: EM_DIA, modoContrato: 'avisar', logErro })(req),
         assinatura,
       };
     },

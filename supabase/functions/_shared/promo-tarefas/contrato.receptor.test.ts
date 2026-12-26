@@ -7,6 +7,7 @@
 import { assert, assertEquals } from 'jsr:@std/assert@1';
 import { cabecalhosAssinados } from './assinatura.ts';
 import { criarHandlerRecebedor, lerModoContrato, type CaixaDeEntrada, type ModoContrato } from './eventos.ts';
+import { REGISTRO, type Registro } from './contratos.gerado.ts';
 
 const SEGREDO = 'segredo-de-teste-sem-valor-em-producao';
 const UUID_A = '11111111-1111-4111-8111-111111111111';
@@ -24,6 +25,9 @@ function caixaFalsa() {
   return { caixa, recebidos };
 }
 
+/** Registro sem versão de saída: aqui se testa o defeito, não o aviso de `pedido.criado@1` (0.23.0). */
+const EM_DIA: Registro = { ...REGISTRO, eventos: REGISTRO.eventos.map(({ descontinuado: _sai, ...e }) => e) };
+
 async function postar(modo: ModoContrato, corpo: unknown) {
   const { caixa, recebidos } = caixaFalsa();
   const avisos: string[] = [];
@@ -31,6 +35,7 @@ async function postar(modo: ModoContrato, corpo: unknown) {
     segredos: [SEGREDO],
     caixa,
     modoContrato: modo,
+    registro: EM_DIA,
     logErro: (...a) => avisos.push(a.map(String).join(' ')),
   });
   const texto = JSON.stringify(corpo);
@@ -95,10 +100,9 @@ Deno.test('exigir: tipo sem contrato registrado toma 422 (nao entra calado)', as
 });
 
 Deno.test('avisar: tipo sem contrato entra, com aviso (nenhum produtor fica de fora)', async () => {
-  // `pagamento.solicitado` saiu daqui quando passou a ter contrato (evento 16).
-  const r = await postar('avisar', { ...PEDIDO_OK, tipo: 'pagamento.estornado', ids: {} });
+  const r = await postar('avisar', { ...PEDIDO_OK, tipo: 'tipo.que.ninguem.registrou', ids: {} });
   assertEquals(r.status, 200);
-  assertEquals(r.recebidos, ['pagamento.estornado']);
+  assertEquals(r.recebidos, ['tipo.que.ninguem.registrou']);
   assert(r.avisos.some((a) => a.includes('contrato_nao_registrado')), r.avisos.join(' | '));
 });
 

@@ -213,7 +213,7 @@ export function TarefasExemplo({
 
       {modo === 'lista' && (
         <table className="w-full text-left text-sm">
-          <thead><tr><th>Tarefa</th><th>Responsável</th><th>Estado</th><th>Prazo (horas úteis)</th><th>Régua</th></tr></thead>
+          <thead><tr><th scope="col">Tarefa</th><th scope="col">Responsável</th><th scope="col">Estado</th><th scope="col">Prazo (horas úteis)</th><th scope="col">Régua</th></tr></thead>
           <tbody>
             {comPrazo.map((i) => {
               const sla = statusSla({ status: i.status, criadaEm: i.created_at, prazo: i.due_date, agora, ...opcoes });

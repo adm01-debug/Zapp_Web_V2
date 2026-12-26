@@ -223,7 +223,9 @@ export async function publicarSinalPodeFechar(
     }
     const { data, error } = await chamar(publicacao);
     if (error) return { status: "falhou", motivo: error.message };
-    const eventoId = typeof data === "string" && data.trim() !== ""
+    // Kit 0.23.0: sem destino, o RPC devolve o texto `sem_destino_ativo` (antes, nulo).
+    const eventoId = typeof data === "string" && data.trim() !== "" &&
+        data !== "sem_destino_ativo"
       ? data
       : null;
     if (!eventoId) return { status: "sem_destino", eventoId: null };

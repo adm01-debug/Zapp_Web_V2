@@ -38,6 +38,10 @@ export {
   criarNotificacoesSupabase,
   type ClienteSupabase,
 } from './adapters/supabaseConversationTasks';
+// RG-02/RG-04: as fontes das abas Robôs e Modelos de aviso. Quem monta o
+// adaptador precisa das duas para que as abas apareçam na tela.
+export { criarFonteDeRobos, type FonteDeRobos } from './adapters/supabaseRobosTarefa';
+export { criarFonteDeAvisos, type FonteDeAvisos } from './adapters/supabaseModelosAviso';
 // Fonte da tabela `tarefas` do modelo SQL (A-01), com quadros e colunas (A-03)
 export { criarFonteTarefas, type OpcoesFonteTarefas } from './adapters/supabaseTarefas';
 export { useQuadros, quadrosKey, type QuadrosDoUsuario } from './hooks/tasks/useQuadros';

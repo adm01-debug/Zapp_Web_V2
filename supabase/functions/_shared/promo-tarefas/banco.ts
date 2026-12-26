@@ -16,7 +16,14 @@ export interface ResultadoDoEvento {
   concluidas: string[];
   /** A-05: tarefas criadas FORA da coluna pedida pela regra, porque ela estava cheia. */
   retidas?: Array<{ tarefa_id: string; coluna_id: string; motivo: 'coluna_cheia' }>;
-  /** A-08..A-10: o que o evento colaborador.*, acesso.* ou singu.carteira.transferida gravou. */
+  /**
+   * 0.23.0: nada neste sistema usa o tipo (regra ativa, robô ou espelho). O evento fica
+   * guardado com esse motivo e volta quando a regra existir (`tarefa_inbox_sem_tratador`).
+   */
+  sem_tratador?: boolean;
+  /** 0.23.0: regra `para_cada` cuja lista não veio no evento (ex.: pedido.formalizado v1, sem itens). */
+  avisos?: Array<{ regra_id: string; motivo: 'lista_ausente'; campo: string }>;
+  /** A-08..A-10: o que o evento colaborador.*, ferias.*, acesso.* ou singu.carteira.transferida gravou. */
   aplicado?: Record<string, unknown>;
   /** A-08: tarefas que ficaram na fila porque o papel pedido está vago, e a tarefa "definir responsável". */
   papeis_vagos?: Array<{ tarefa_id: string; papel: string; vaga_tarefa_id: string }>;
