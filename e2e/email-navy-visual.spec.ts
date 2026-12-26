@@ -459,8 +459,10 @@ test('editor WYSIWYG aplica formatação, link e histórico de desfazer sem exec
   await expect(editor.locator('strong')).toHaveText('Texto rico');
 
   await editor.press(process.platform === 'darwin' ? 'Meta+A' : 'Control+A');
-  page.once('dialog', dialog => dialog.accept('example.com/proposta'));
   await page.getByRole('button', { name: 'Inserir link' }).click();
+  // O editor usa campo inline (era `window.prompt`) para o endereco do link.
+  await page.getByLabel('Endereço do link').fill('example.com/proposta');
+  await page.getByRole('button', { name: 'Aplicar' }).click();
   await expect(editor.locator('a')).toHaveAttribute('href', 'https://example.com/proposta');
 
   await page.getByRole('button', { name: 'Desfazer' }).click();
