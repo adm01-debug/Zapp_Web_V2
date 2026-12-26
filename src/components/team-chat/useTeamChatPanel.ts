@@ -8,6 +8,7 @@ import { useRenameConversation, useRemoveConversationMember, useSetTeamMemberRol
 import { useTeamMessages, type TeamMessageEvent } from '@/hooks/team-chat/useTeamMessages';
 import { useTeamMessageReactions } from '@/hooks/team-chat/useTeamMessageReactions';
 import { useTeamTyping } from '@/hooks/team-chat/useTeamTyping';
+import { useTeamPresence } from '@/hooks/team-chat/useTeamPresence';
 import {
   useTeamMessageSearch,
   TEAM_MESSAGE_SEARCH_MIN_CHARS,
@@ -67,6 +68,16 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     profile?.id ?? null,
     profile?.name ?? '',
   );
+  // E035: `useTeamPresence` existia, era testado e nunca era montado — o chat de
+  // equipe nao mostrava quem estava online. Agora alimenta o cabecalho.
+  const { onlineUsers } = useTeamPresence(
+    conversation.id,
+    profile?.id ?? null,
+    profile?.name ?? '',
+  );
+  const onlineNames = onlineUsers
+    .filter(u => u.userId !== profile?.id)
+    .map(u => u.name || 'Colega');
   const estavaDigitandoRef = useRef(false);
   useEffect(() => {
     const digitando = text.trim().length > 0;
@@ -83,6 +94,9 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   const [showGroupManagement, setShowGroupManagement] = useState(false);
   const [isRecordingAudio, setIsRecordingAudio] = useState(false);
   const [showScrollDown, setShowScrollDown] = useState(false);
+  // E035: o indice so dizia "tem coisa embaixo". Agora conta quantas chegaram
+  // fora da tela e zera quando o usuario volta ao final.
+  const [unreadBelow, setUnreadBelow] = useState(0);
   const [showStats, setShowStats] = useState(false);
   // Arquivos da Equipe: painel dos anexos da conversa (useTeamFiles).
   const [showFiles, setShowFiles] = useState(false);
@@ -332,18 +346,35 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     return buscaServidor.results ?? [];
   }, [messages, searchActive, searchBelowMinChars, isSearching, buscaServidor.results]);
 
+  // Conta as mensagens que chegam enquanto o usuario esta lendo o historico.
+  // `messages` ja vem do realtime; so o crescimento da lista interessa aqui.
+  const mensagensAnterioresRef = useRef<number | null>(null);
+  useEffect(() => {
+    const total = messages.length;
+    const anterior = mensagensAnterioresRef.current;
+    mensagensAnterioresRef.current = total;
+    if (anterior === null || total <= anterior) return;
+    if (isNearBottomRef.current) {
+      setUnreadBelow(0);
+      return;
+    }
+    setUnreadBelow(n => n + (total - anterior));
+  }, [messages.length]);
+
   const checkNearBottom = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
     const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 100;
     isNearBottomRef.current = nearBottom;
     setShowScrollDown(!nearBottom);
+    if (nearBottom) setUnreadBelow(0);
   }, []);
 
   const scrollToBottom = useCallback(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
       setShowScrollDown(false);
+      setUnreadBelow(0);
     }
   }, []);
 
@@ -486,6 +517,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
 
   return {
     profile,
+    onlineNames,
     messages,
     filteredMessages,
     isSearching,
@@ -534,6 +566,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     isRecordingAudio,
     setIsRecordingAudio,
     showScrollDown,
+    unreadBelow,
     scrollRef,
     searchInputRef,
     isNearBottomRef,

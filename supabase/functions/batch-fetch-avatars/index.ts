@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import { evoFetch, extractAvatarUrl } from '../_shared/evolution-send.ts';
-import { avatarObjectPath } from '../_shared/evolution-helpers.ts';
+import { isContactAvatarPath, persistContactAvatar } from '../_shared/evolution-helpers.ts';
+import type { EvolutionDbClient } from '../_shared/evolution-types.ts';
 import { errorResponse, jsonResponse, requireEnv, checkRateLimit, getClientIP } from "../_shared/validation.ts";
 import { authorizeCronOrUser, forbiddenResponse, unauthorizedResponse } from '../_shared/cron-secret-auth.ts';
 import { bootEdge, type EdgeInjected } from '../_shared/edge-boot.ts';
@@ -114,15 +115,19 @@ export async function handleBatchFetchAvatars(
           const bytes = new Uint8Array(blob);
           if (bytes.length < 100) { failed++; await markAttempted(); return; }
 
-          const storagePath = avatarObjectPath(contact.phone);
-          const { error } = await supabase.storage.from('avatars').upload(storagePath, bytes, {
-            contentType: 'image/jpeg', cacheControl: '604800', upsert: true,
-          });
-          if (error) { failed++; await markAttempted(); return; }
+          // X367: caminho por identidade (`contacts/<uuid>/<token>.jpg`), não mais o
+          // telefone. O objeto anterior nunca é sobrescrito nem apagado — a URL é
+          // trocada no UPDATE. Rodar a varredura duas vezes não republica ninguém:
+          // quem já está no caminho novo é pulado antes do download.
+          if (isContactAvatarPath(contact.avatar_url)) { skipped++; return; }
 
-          const { data: urlData } = supabase.storage.from('avatars').getPublicUrl(storagePath);
+          // O `SupabaseClient` generico nao e o tipo minimo que o helper pede: a conversao
+          // explicita evita o TS2589 (instantiation excessively deep) do generico completo.
+          const avatarUrl = await persistContactAvatar(supabase as unknown as EvolutionDbClient, contact.id, bytes);
+          if (!avatarUrl) { failed++; await markAttempted(); return; }
+
           await supabase.from('contacts').update({
-            avatar_url: `${urlData.publicUrl}?v=${Date.now()}`,
+            avatar_url: avatarUrl,
             avatar_fetch_attempted_at: new Date().toISOString(),
           }).eq('id', contact.id);
           updated++;
