@@ -15,6 +15,14 @@ name: Dependency Review
 on:
   pull_request:
     branches: [main]
+    # Só há o que revisar quando muda dependência ou action. Não é check obrigatório.
+    paths:
+      - '**/package.json'
+      - '**/*lock*'
+      - '**/deno.json'
+      - '**/import_map.json'
+      - '**/requirements*.txt'
+      - '.github/**'
 
 permissions:
   contents: read
