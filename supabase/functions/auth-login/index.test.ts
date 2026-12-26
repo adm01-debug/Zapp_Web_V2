@@ -298,14 +298,14 @@ Deno.test("limite configurável de `auth-login` prevalece sobre os hardcoded", a
     { admin, anon },
   );
 
-  // O limite por IP usa o valor configurável (25 req / 120s), não o hardcoded 10/60.
+  // O limite por IP usa o valor configurável (25 req / 120s), não o hardcoded 60/60.
   const gate = callsTo(admin, "consume_login_gate")[0];
-  assertEquals(gate.args.p_ip, "9.9.9.9");
+  assertEquals(gate.args.p_ip, "1.2.3.4");
   assertEquals(gate.args.p_ip_max, 25);
   assertEquals(gate.args.p_ip_window_seconds, 120);
 });
 
-Deno.test("sem regra ativa, o limite por IP cai no hardcoded (10/60s)", async () => {
+Deno.test("sem regra ativa, o limite por IP cai no hardcoded (60/60s)", async () => {
   // A RPC de política devolve allowed com limites ausentes -> o módulo usa os defaults.
   const admin = fakeAdmin(
     { data: [{ allowed: true, reason: null, rate_limit_max_requests: null, rate_limit_window_seconds: null }], error: null },
@@ -322,7 +322,7 @@ Deno.test("sem regra ativa, o limite por IP cai no hardcoded (10/60s)", async ()
   );
 
   const gate = callsTo(admin, "consume_login_gate")[0];
-  assertEquals(gate.args.p_ip_max, 10);
+  assertEquals(gate.args.p_ip_max, 60);
   assertEquals(gate.args.p_ip_window_seconds, 60);
 });
 
