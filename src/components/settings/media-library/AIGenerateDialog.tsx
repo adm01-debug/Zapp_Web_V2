@@ -56,14 +56,25 @@ export function AIGenerateDialog({ open, onOpenChange, onSaved }: { open: boolea
       if (uploadError) throw uploadError;
       const { data: urlData } = supabase.storage.from('audio-memes').getPublicUrl(storagePath);
       let aiCategory = 'outros';
-      try { const { data: classifyData } = await supabase.functions.invoke('classify-audio-meme', { body: { audio_url: urlData.publicUrl, file_name: genPrompt } }); if (classifyData?.category) aiCategory = classifyData.category; } catch (err) { log.error('Unexpected error in AIGenerateDialog:', err); }
+      let classificacaoOk = true;
+      try {
+        const { data: classifyData, error: classifyErr } = await supabase.functions.invoke('classify-audio-meme', { body: { audio_url: urlData.publicUrl, file_name: genPrompt } });
+        // IA-025: só usa a categoria quando o classificador confirma `state: 'ok'`
+        // (ou quando a resposta não traz `state`). Falha técnica não vira 'outros'.
+        const estado = (classifyData as { state?: string } | null)?.state;
+        classificacaoOk = classifyErr ? false : estado === undefined || estado === 'ok';
+        if (classificacaoOk && classifyData?.category) aiCategory = classifyData.category;
+        else if (!classificacaoOk) log.error('Classificação IA não concluída para áudio gerado:', classifyData?.error_code ?? classifyErr?.message ?? estado);
+      } catch (err) { classificacaoOk = false; log.error('Unexpected error in AIGenerateDialog:', err); }
       const { error: insertError } = await supabase.from('audio_memes').insert({ name: genPrompt.substring(0, 80), audio_url: urlData.publicUrl, category: aiCategory, is_favorite: false, use_count: 0, uploaded_by: user?.id || null });
       if (insertError) {
         // O MP3 já subiu para o bucket; sem o registro ele viraria órfão.
         await removeStoredObjectBestEffort('audio-memes', storagePath);
         throw insertError;
       }
-      toast.success(`Áudio salvo como "${aiCategory}"`); onOpenChange(false); setGenPrompt(''); setGenPreviewUrl(null); onSaved();
+      if (classificacaoOk) toast.success(`Áudio salvo como "${aiCategory}"`);
+      else toast.warning('Áudio salvo, mas a classificação com IA não foi concluída — categoria "outros".');
+      onOpenChange(false); setGenPrompt(''); setGenPreviewUrl(null); onSaved();
     } catch (err: unknown) { toast.error(err instanceof Error ? err.message : 'Erro ao salvar áudio'); } finally { setGenerating(false); }
   };
 
