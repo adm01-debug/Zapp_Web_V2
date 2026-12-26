@@ -58,10 +58,10 @@ vi.mock('@/integrations/supabase/client', () => ({
       if (table === 'contacts') {
         return {
           select: () => ({
-            order: () => Promise.resolve({
+            order: () => ({ order: () => ({ range: () => Promise.resolve({
               data: [{ id: 'dest-1', name: 'Bob Destino', phone: '5511999999999', avatar_url: null }],
               error: null,
-            }),
+            }) }) }),
           }),
         };
       }
