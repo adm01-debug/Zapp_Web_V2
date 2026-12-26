@@ -311,6 +311,11 @@ jobs:
       - name: Testar normalizacao deterministica dos tipos gerados
         run: bash scripts/db-audit/gen-types.test.sh
 
+      # E003: conta desativada precisa perder acesso (banimento em auth.users,
+      # revogacao de sessao) e nao pode trocar o proprio e-mail de login.
+      - name: Provar bloqueio de conta desativada no PostgreSQL descartavel
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/conta-desativada.test.sh
+
       # Sem DESTINO_URL: valida nomes, duplicatas e conteudo local das
       # migrations, mas nao consulta schema_migrations.
       - name: Validar migrations localmente

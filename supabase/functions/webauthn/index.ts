@@ -133,6 +133,17 @@ function isBanned(account: WebAuthnAccount, nowMs: number): boolean {
 }
 
 /**
+ * E003: `profiles.is_active = false` tambem barra a passkey. O ban no Auth
+ * cobre o GoTrue, mas quem responde "inativo" e o perfil. Falhas de leitura
+ * recusam o acesso (falha fechado): sem saber se a conta esta ativa, nao entra.
+ */
+async function isProfileInactive(admin: WebAuthnAdminClient, userId: string): Promise<boolean> {
+  const { data, error } = await admin.from('profiles').select('is_active').eq('user_id', userId).maybeSingle();
+  if (error) return true;
+  return data?.is_active === false;
+}
+
+/**
  * Claims a single challenge with a conditional DELETE. A prior SELECT is not a
  * claim: two edge isolates can both read it. Matching the selected row id,
  * challenge value and unexpired deadline makes exactly one DELETE return it.
@@ -432,6 +443,10 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
           return credentialRefusalResponse(req, lockPayload(null));
         }
         if (isBanned(account, nowMs)) {
+          log.done(403, { reason: 'account_disabled' });
+          return errorResponse('Account disabled', 403, req);
+        }
+        if (await isProfileInactive(admin, storedCred.user_id)) {
           log.done(403, { reason: 'account_disabled' });
           return errorResponse('Account disabled', 403, req);
         }
