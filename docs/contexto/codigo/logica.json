@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 244,
+ "total": 245,
  "por_camada": {
   "adapters": 2,
   "config": 2,
@@ -12,7 +12,7 @@
   "providers": 1,
   "python": 15,
   "segments": 1,
-  "services": 22,
+  "services": 23,
   "utils": 9
  },
  "arquivos": [
@@ -919,7 +919,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 475,
+   "usado_por": 476,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -6980,6 +6980,35 @@
     "services"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/fileSecurityScanner.service.ts",
+   "camada": "services",
+   "exports": [
+    "FILE_SECURITY_CONTRACT",
+    "FileSecurityError",
+    "FileSecurityResult",
+    "FileSecurityVerdict",
+    "scanFileForSecurity"
+   ],
+   "export_default": null,
+   "linhas": 68,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "file-security-scanner"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/inbox"
+   ],
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

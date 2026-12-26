@@ -3,14 +3,14 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5077)",
-   "Markdown (4080)",
+   "TypeScript (5081)",
+   "Markdown (4081)",
    "SQL (3221)",
    "JSON (1945)",
    "JavaScript (543)",
    "Shell (273)",
    "Python (125)",
-   "YAML (44)"
+   "YAML (45)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -1293,7 +1293,7 @@
   {
    "arquivo": "ESTADO.md",
    "titulo": "ESTADO.md — o que está ligado e quem chama",
-   "linhas": 152
+   "linhas": 153
   },
   {
    "arquivo": "FEATURE_REGISTRY.md",
@@ -1627,6 +1627,10 @@
    "arquivos_md": 4
   },
   {
+   "pasta": "docs/security",
+   "arquivos_md": 3
+  },
+  {
    "pasta": "docs/telefonia",
    "arquivos_md": 3
   },
@@ -1644,10 +1648,6 @@
   },
   {
    "pasta": "docs/dashboard",
-   "arquivos_md": 2
-  },
-  {
-   "pasta": "docs/security",
    "arquivos_md": 2
   },
   {
@@ -1719,6 +1719,8 @@
   ],
   "usadas_nas_edges": [
    "CHATBOT_L1_WEBHOOK_SECRET",
+   "CLAMAV_SCAN_AUTH",
+   "CLAMAV_SCAN_URL",
    "CRON_SECRET",
    "DENO_ENV",
    "ELEVENLABS_WEBHOOK_SECRET",
@@ -1857,6 +1859,13 @@
   ],
   "compose": [
    {
+    "arquivo": "docs/security/clamav/docker-compose.yml",
+    "servicos": [
+     "clamav-rest",
+     "traefik"
+    ]
+   },
+   {
     "arquivo": "infrastructure/preview-egress-proxy/docker-compose.yml",
     "servicos": [
      "preview-egress-proxy"
@@ -1909,11 +1918,11 @@
   "hosts_externos": [
    {
     "host": "edge.invalid",
-    "arquivos": 38
+    "arquivos": 39
    },
    {
     "host": "stub.supabase.co",
-    "arquivos": 38
+    "arquivos": 39
    },
    {
     "host": "cdn.test",
@@ -2381,6 +2390,10 @@
    },
    {
     "host": "a.local",
+    "arquivos": 1
+   },
+   {
+    "host": "antivirus.invalid",
     "arquivos": 1
    },
    {

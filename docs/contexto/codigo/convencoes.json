@@ -18,13 +18,13 @@
   ],
   "servicos_logica": [
    "src/lib (181)",
-   "src/services (22)",
+   "src/services (23)",
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2388)",
+   "co-localizado (__tests__) (2389)",
    "outro (268)",
-   "co-localizado (*.test) (234)"
+   "co-localizado (*.test) (235)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -46,7 +46,7 @@
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
- "barrels_index": 79,
+ "barrels_index": 80,
  "extensao_componentes": [
   ".tsx (999)"
  ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(seguranca): antivírus próprio (ClamAV) na varredura de anexos (E019) (#4558)",
    "feat(seguranca): registra encaminhamento externo de telefone e e-mail do contato (resgate PR #4264) (#4364)",
    "resgate: fix(ci): secdef guard cria as roles de fixture so quando ausentes (#4497)",
    "feat(obs): transporte de erros para Sentry no front (resgate #4264) (#4357)",
-   "feat(voice): resgata escrita de voz, consulta de conversa e conversaEmFoco (resgate w4471) (#4617)",
-   "feat(talkx): registro de etapas canceladas no placar V4 (D3/D9) (#4351)"
+   "feat(voice): resgata escrita de voz, consulta de conversa e conversaEmFoco (resgate w4471) (#4617)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

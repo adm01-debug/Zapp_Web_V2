@@ -1735,6 +1735,7 @@
     "evolution-sync",
     "evolution-webhook",
     "external-db-proxy",
+    "file-security-scanner",
     "get-call-recording",
     "get-mapbox-token",
     "get-sip-password",
@@ -1847,7 +1848,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1848
+   "arquivos_puxados": 1849
   },
   {
    "protegida": false,
@@ -3124,6 +3125,7 @@
     "elevenlabs-tts",
     "elevenlabs-tts-stream",
     "external-db-proxy",
+    "file-security-scanner",
     "get-mapbox-token",
     "promogifts-catalog",
     "sentiment-alert",
@@ -3179,7 +3181,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 543
+   "arquivos_puxados": 544
   },
   {
    "protegida": false,
@@ -6882,6 +6884,7 @@
     "elevenlabs-tts",
     "elevenlabs-tts-stream",
     "external-db-proxy",
+    "file-security-scanner",
     "get-mapbox-token",
     "promogifts-catalog",
     "sentiment-alert",
@@ -6943,7 +6946,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 774
+   "arquivos_puxados": 775
   },
   {
    "id": "integrations",
@@ -7939,6 +7942,7 @@
     "elevenlabs-tts",
     "elevenlabs-tts-stream",
     "external-db-proxy",
+    "file-security-scanner",
     "get-mapbox-token",
     "promogifts-catalog",
     "sentiment-alert",
@@ -7996,7 +8000,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 578
+   "arquivos_puxados": 579
   },
   {
    "id": "omnichannel",
@@ -11236,6 +11240,7 @@
     "evolution-sync",
     "evolution-webhook",
     "external-db-proxy",
+    "file-security-scanner",
     "get-call-recording",
     "get-mapbox-token",
     "get-sip-password",
@@ -11343,7 +11348,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1743
+   "arquivos_puxados": 1744
   },
   {
    "id": "team-chat",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "54bfa748fb16e3534d0e549f045b1be334546acd",
+  "sha": "5fa7b86f838af539c3059048d0e6d56a02b99465",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-26 10:58 UTC",
-  "files_total": 15525,
-  "code_files": 8935,
-  "code_lines": 1365394
+  "generated_at": "2026-12-26 16:48 UTC",
+  "files_total": 15531,
+  "code_files": 8939,
+  "code_lines": 1366126
  },
  "version": "1.3.2",
- "facts_hash": "5cea67ea7fd4de84",
+ "facts_hash": "a91b84129200e244",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -144,6 +144,10 @@
    {
     "file": "vercel.json",
     "role": "Vercel"
+   },
+   {
+    "file": "docs/security/clamav/docker-compose.yml",
+    "role": "Docker Compose"
    },
    {
     "file": "infrastructure/preview-egress-proxy/Dockerfile",
@@ -370,7 +374,7 @@
   "languages": {
    ".sql": 3221,
    ".tsx": 2748,
-   ".ts": 2324,
+   ".ts": 2328,
    ".mjs": 515,
    ".py": 125,
    ".cjs": 19,
@@ -88021,6 +88025,30 @@
     "idempotency": false
    },
    {
+    "name": "file-security-scanner",
+    "file": "supabase/functions/file-security-scanner/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "profiles"
+    ],
+    "env": [
+     "CLAMAV_SCAN_AUTH",
+     "CLAMAV_SCAN_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [
+     "enqueue("
+    ],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "get-call-recording",
     "file": "supabase/functions/get-call-recording/index.ts",
     "methods": [
@@ -93864,7 +93892,7 @@
   {
    "module": "src/components",
    "files": 2532,
-   "lines": 427096,
+   "lines": 427208,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -95019,8 +95047,8 @@
   },
   {
    "module": "src/services",
-   "files": 41,
-   "lines": 6260,
+   "files": 43,
+   "lines": 6382,
    "tables": [
     "ai_conversation_tags",
     "audit_logs",
@@ -95049,6 +95077,7 @@
     "contactTrash.service.ts: ContactTrashRow, TrashStatus, classificarPrazo, mensagemDeErro, fetchContactsTrash, restoreContacts",
     "deadLetter.service.ts: DEAD_LETTER_LIMITE, DeadLetterItem, ReplayResultado, fetchDeadLetterFila, reprocessarDeadLetter",
     "evolution.service.ts: EvolutionInstance, EvolutionConnectionStatus, EvolutionMessagePayload, getEvolutionInstances, getEvolutionInstanceById, getEvolutionInstanceByName",
+    "fileSecurityScanner.service.ts: FILE_SECURITY_CONTRACT, FileSecurityVerdict, FileSecurityResult, FileSecurityError, scanFileForSecurity",
     "inbox.service.ts: InboxFilterTag, fetchInboxFilterTags, InboxSilenceConversation, InboxSilenceConnection, fetchInboxSilence",
     "instance-pauses.service.ts: InstancePause, PAUSE_NOTES_MAX_LENGTH, PAUSES_LIST_LIMIT, PAUSES_LOAD_ERROR, validateInvestigationNotes, fetchInstancePauses",
     "mediaMigration.service.ts: HISTORY_LIMIT, MigrationHistoryEntry, countPendingMedia, fetchMigrationHistory",
@@ -95094,6 +95123,7 @@
     "src/services/contactTrash.service.ts",
     "src/services/deadLetter.service.ts",
     "src/services/evolution.service.ts",
+    "src/services/fileSecurityScanner.service.ts",
     "src/services/inbox.service.ts",
     "src/services/index.ts",
     "src/services/instance-pauses.service.ts",
@@ -95116,6 +95146,7 @@
     "src/services/__tests__/contactTrash.service.test.ts",
     "src/services/__tests__/evolution.service.test.ts",
     "src/services/__tests__/external-crm.service.test.ts",
+    "src/services/__tests__/fileSecurityScanner.service.test.ts",
     "src/services/__tests__/inbox.service.test.ts",
     "src/services/__tests__/navigation.search-insights.test.ts",
     "src/services/__tests__/navigation.service.test.ts",
@@ -95336,8 +95367,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 516,
-   "lines": 153779,
+   "files": 518,
+   "lines": 154277,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -100106,6 +100137,12 @@
    "CI_LOCAL_GRACA_MS": [
     "scripts/ci/ci-local.mjs"
    ],
+   "CLAMAV_SCAN_AUTH": [
+    "supabase/functions/file-security-scanner/index.ts"
+   ],
+   "CLAMAV_SCAN_URL": [
+    "supabase/functions/file-security-scanner/index.ts"
+   ],
    "CLAUDE_MD_ALLOW_NO_BASE": [
     "scripts/ci/check-claude-md-integrity.mjs"
    ],
@@ -102561,6 +102598,9 @@
    ],
    "external-db-proxy": [
     "src/lib/externalProxy.ts"
+   ],
+   "file-security-scanner": [
+    "src/services/fileSecurityScanner.service.ts"
    ],
    "fixture-edge": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -106811,6 +106851,11 @@
     "values": "Aguardando | Expurgavel"
    },
    {
+    "file": "src/services/fileSecurityScanner.service.ts",
+    "name": "FileSecurityVerdict",
+    "values": "limpo | malicioso | suspeito | indisponivel | liberado_com_aviso"
+   },
+   {
     "file": "src/services/message-unread.service.ts",
     "name": "MarkUnreadLocalResult",
     "values": "ok | sem_mensagem_do_contato | erro"
@@ -107319,6 +107364,11 @@
     "file": "supabase/functions/external-send-message/index.ts",
     "name": "OutboundKind",
     "values": "text | image | video | audio | document"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.ts",
+    "name": "Veredito",
+    "values": "limpo | malicioso | suspeito | indisponivel | liberado_com_aviso"
    },
    {
     "file": "supabase/functions/gmail-sync/index.ts",
@@ -114862,6 +114912,18 @@
    {
     "file": "src/services/chat.service.ts",
     "msg": "Failed to create audio object reference"
+   },
+   {
+    "file": "src/services/fileSecurityScanner.service.ts",
+    "msg": "Muitas verificacoes em pouco tempo. Aguarde um minuto e tente de novo."
+   },
+   {
+    "file": "src/services/fileSecurityScanner.service.ts",
+    "msg": "O arquivo foi bloqueado pela verificacao antivirus."
+   },
+   {
+    "file": "src/services/fileSecurityScanner.service.ts",
+    "msg": "Sessao expirada: entre novamente para enviar arquivos."
    },
    {
     "file": "src/services/outbound-message.service.ts",
@@ -124588,6 +124650,10 @@
     "text": "Mesma regra do V3 (src/lib/phoneUtils.ts): 67 DDDs válidos + nono dígito do"
    },
    {
+    "file": "supabase/functions/_shared/schemas.ts",
+    "text": "schema: nome, caminho e contato nunca viajam. O limite acompanha o maior"
+   },
+   {
     "file": "supabase/functions/_shared/secure-random.ts",
     "text": "functions sao outros. Mantido minimo de proposito: so o que as functions"
    },
@@ -125606,6 +125672,18 @@
    {
     "file": "supabase/functions/fetch-link-preview/index.ts",
     "text": "intacto e ia para o `<img>` do cliente). A validação e a busca pelo proxy"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.ts",
+    "text": "Abaixo do limite de ociosidade da Edge (150 s)."
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.ts",
+    "text": "1. Autenticação antes de qualquer efeito (rate limit, Storage, auditoria)."
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.ts",
+    "text": "2. Acima do limite configurado no antivírus: libera com aviso (recurso, não falha)."
    },
    {
     "file": "supabase/functions/get-call-recording/index.ts",
@@ -141646,6 +141724,11 @@
     "value": "50"
    },
    {
+    "file": "src/services/fileSecurityScanner.service.ts",
+    "name": "FILE_SECURITY_CONTRACT",
+    "value": "'file-security-scanner@v2'"
+   },
+   {
     "file": "src/services/instance-pauses.service.ts",
     "name": "PAUSE_NOTES_MAX_LENGTH",
     "value": "1000"
@@ -142341,6 +142424,16 @@
     "value": "'context_superseded'"
    },
    {
+    "file": "supabase/functions/_shared/schemas.ts",
+    "name": "FILE_SECURITY_CONTRACT_VERSION",
+    "value": "\"file-security-scanner@v2\""
+   },
+   {
+    "file": "supabase/functions/_shared/schemas.ts",
+    "name": "FILE_SECURITY_MAX_BYTES",
+    "value": "100"
+   },
+   {
     "file": "supabase/functions/_shared/secure-egress.ts",
     "name": "MAX_RESPONSE_BYTES",
     "value": "512"
@@ -142939,6 +143032,11 @@
     "file": "supabase/functions/fetch-link-preview/index.ts",
     "name": "CHUNK",
     "value": "0"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.ts",
+    "name": "TIMEOUT_MS",
+    "value": "120"
    },
    {
     "file": "supabase/functions/get-call-recording/index.ts",
@@ -162033,6 +162131,12 @@
     "name": "applyContactTagChange",
     "params": "ids: string[], change: { add?: string[]; remove?: string[] },",
     "body": "const wanted = [...new Set(ids)]; if (wanted.length === 0) return emptyOutcome(); const { data, error } = await supabase .from('contacts') .select('id, tags') .in('id', wanted); if (error) { return { succeeded: [], refused: [], failed: wanted.map((id) => ({ id, error })) }; } const rows = (data ?? []) as { id: string; tags: string[] | null }[]; const readIds = new Set(rows.map((row) => row.id)); // Invisível no SELECT = recusado pelo RLS (nunca inventamos estado para ele). const refused = wanted …"
+   },
+   {
+    "file": "src/services/fileSecurityScanner.service.ts",
+    "name": "scanFileForSecurity",
+    "params": "file: Blob",
+    "body": "// Um Blob no corpo sai como application/octet-stream. const { data, error } = await supabase.functions.invoke('file-security-scanner', { body: file }); if (error) { // 422 vem com veredito no corpo; o SDK embrulha o erro e nem sempre expoe o // payload, entao a mensagem de bloqueio e generica de proposito. const contexto = (error as { context?: { status?: number } }).context; const status = contexto?.status; if (status === 422) throw new FileSecurityError('O arquivo foi bloqueado pela verificac …"
    },
    {
     "file": "src/services/instance-pauses.service.ts",
@@ -188971,6 +189075,26 @@
    {
     "file": "src/components/inbox/__tests__/useFileUploadLogic.test.tsx",
     "name": "aceita .m4a legítimo e segue o envio"
+   },
+   {
+    "file": "src/components/inbox/__tests__/useFileUploadLogic.test.tsx",
+    "name": "useFileUploadLogic — E019: varredura antivirus do anexo"
+   },
+   {
+    "file": "src/components/inbox/__tests__/useFileUploadLogic.test.tsx",
+    "name": "arquivo bloqueado não é gravado nem enviado e a tela mostra o motivo"
+   },
+   {
+    "file": "src/components/inbox/__tests__/useFileUploadLogic.test.tsx",
+    "name": "servico de verificacao fora do ar também bloqueia (falha fechada)"
+   },
+   {
+    "file": "src/components/inbox/__tests__/useFileUploadLogic.test.tsx",
+    "name": "arquivo liberado com aviso é enviado e o aviso aparece"
+   },
+   {
+    "file": "src/components/inbox/__tests__/useFileUploadLogic.test.tsx",
+    "name": "arquivo limpo segue o fluxo normal sem aviso"
    },
    {
     "file": "src/components/inbox/__tests__/useFileUploadLogic.u7.test.tsx",
@@ -250349,6 +250473,34 @@
     "name": "does not swallow errors — the hook needs the error state"
    },
    {
+    "file": "src/services/__tests__/fileSecurityScanner.service.test.ts",
+    "name": "scanFileForSecurity (E019)"
+   },
+   {
+    "file": "src/services/__tests__/fileSecurityScanner.service.test.ts",
+    "name": "envia só os bytes do arquivo, sem nome nem caminho"
+   },
+   {
+    "file": "src/services/__tests__/fileSecurityScanner.service.test.ts",
+    "name": "veredito limpo libera"
+   },
+   {
+    "file": "src/services/__tests__/fileSecurityScanner.service.test.ts",
+    "name": "veredito não liberado lança FileSecurityError com o motivo da edge"
+   },
+   {
+    "file": "src/services/__tests__/fileSecurityScanner.service.test.ts",
+    "name": "HTTP 422 vira bloqueio, não erro técnico"
+   },
+   {
+    "file": "src/services/__tests__/fileSecurityScanner.service.test.ts",
+    "name": "falha de rede bloqueia (falha fechada)"
+   },
+   {
+    "file": "src/services/__tests__/fileSecurityScanner.service.test.ts",
+    "name": "resposta fora do contrato bloqueia"
+   },
+   {
     "file": "src/services/__tests__/inbox.service.test.ts",
     "name": "fetchInboxFilterTags — leitura da camada de serviços"
    },
@@ -259757,6 +259909,66 @@
     "name": "previa: sem usuario -> 401 e acima do limite -> 429, sem egress de imagem"
    },
    {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: preflight OPTIONS responde CORS sem consultar auth"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: sem Authorization devolve 401 e nao chama o provedor"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: GET devolve 405"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: rate limit estourado devolve 429"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: corpo que nao e binario devolve 400"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: arquivo vazio devolve 400"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: acima de 100 MiB libera com aviso sem chamar o antivirus"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: os bytes chegam inteiros ao antivirus, sem nome de arquivo"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: arquivo limpo libera e usa a credencial no cabecalho"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: virus encontrado (406) bloqueia com 422"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: ${nome} falha fechado"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: antivirus fora do ar (fetch lanca) falha fechado"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: URL sem HTTPS bloqueia e nao envia o arquivo"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: sem configuracao libera com aviso e nao envia o arquivo"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: a credencial nunca sai na resposta"
+   },
+   {
     "file": "supabase/functions/get-call-recording/index.test.ts",
     "name": "T73: sem tipo na origem assume audio/mpeg"
    },
@@ -268841,6 +269053,10 @@
     "call": "invoke("
    },
    {
+    "file": "src/services/fileSecurityScanner.service.ts",
+    "call": "invoke("
+   },
+   {
     "file": "src/services/outbound-message.service.ts",
     "call": "enqueue("
    },
@@ -268939,6 +269155,10 @@
    {
     "file": "supabase/functions/evolution-api/index.ts",
     "call": "sendWhatsAppAudio"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.ts",
+    "call": "enqueue("
    },
    {
     "file": "supabase/functions/message-delivery/index.ts",
@@ -305774,6 +305994,7 @@
    "supabase/functions/fetch-link-preview/__tests__/image-proxy.test.ts",
    "supabase/functions/fetch-link-preview/index.test.ts",
    "supabase/functions/fetch-link-preview/index.ts",
+   "supabase/functions/file-security-scanner/index.test.ts",
    "supabase/functions/get-mapbox-token/index.test.ts",
    "supabase/functions/get-sip-password/index.ts",
    "supabase/functions/gmail-cron-sync/index.ts",
@@ -370979,7 +371200,7 @@
   },
   "src/components/inbox/ChatPanel.tsx": {
    "path": "src/components/inbox/ChatPanel.tsx",
-   "lines": 597,
+   "lines": 603,
    "exports": [
     "function ChatPanel"
    ],
@@ -372668,7 +372889,7 @@
   },
   "src/components/inbox/useFileUploadLogic.ts": {
    "path": "src/components/inbox/useFileUploadLogic.ts",
-   "lines": 419,
+   "lines": 428,
    "exports": [
     "function useFileUploadLogic"
    ],
@@ -373308,7 +373529,7 @@
   },
   "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx": {
    "path": "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
-   "lines": 297,
+   "lines": 302,
    "is_test": true,
    "params": [
     {
@@ -373713,7 +373934,7 @@
   },
   "src/components/inbox/__tests__/FileUploader.retry-envio.test.tsx": {
    "path": "src/components/inbox/__tests__/FileUploader.retry-envio.test.tsx",
-   "lines": 267,
+   "lines": 272,
    "is_test": true,
    "rule_comments": [
     "* Anexo que falha não pode sumir (auditoria de paridade V3 → V2, doc chat-2):"
@@ -376130,7 +376351,7 @@
   },
   "src/components/inbox/__tests__/useFileUploadLogic.test.tsx": {
    "path": "src/components/inbox/__tests__/useFileUploadLogic.test.tsx",
-   "lines": 316,
+   "lines": 398,
    "is_test": true,
    "tests": [
     "useFileUploadLogic — storage path",
@@ -376147,12 +376368,17 @@
     "retry reaproveita o objeto e o mesmo id lógico (sem novo upload nem outra ação)",
     "useFileUploadLogic — U8: conteúdo confere com o tipo declarado antes de enviar",
     "recusa .exe renomeado .pdf sem gravar nada no Storage",
-    "aceita .m4a legítimo e segue o envio"
+    "aceita .m4a legítimo e segue o envio",
+    "useFileUploadLogic — E019: varredura antivirus do anexo",
+    "arquivo bloqueado não é gravado nem enviado e a tela mostra o motivo",
+    "servico de verificacao fora do ar também bloqueia (falha fechada)",
+    "arquivo liberado com aviso é enviado e o aviso aparece",
+    "arquivo limpo segue o fluxo normal sem aviso"
    ]
   },
   "src/components/inbox/__tests__/useFileUploadLogic.u7.test.tsx": {
    "path": "src/components/inbox/__tests__/useFileUploadLogic.u7.test.tsx",
-   "lines": 217,
+   "lines": 222,
    "is_test": true,
    "doc": "U7 (paridade V3→V2, doc 11) — `useFileUploadLogic` não tinha teste de: - ordenação da fila por categoria (imagem antes de documento); - corte em MAX_FILES (10) com aviso ao usuário; - compressão aplicada / fallback quando a compressão falha; - lote parcial (\"N enviados / N falharam\"). O arquivo exis …",
    "tests": [
@@ -454054,6 +454280,47 @@
     "invoke("
    ]
   },
+  "src/services/fileSecurityScanner.service.ts": {
+   "path": "src/services/fileSecurityScanner.service.ts",
+   "lines": 68,
+   "exports": [
+    "const FILE_SECURITY_CONTRACT",
+    "type FileSecurityVerdict",
+    "interface FileSecurityResult",
+    "class FileSecurityError",
+    "const scanFileForSecurity"
+   ],
+   "invokes": [
+    "file-security-scanner"
+   ],
+   "errors": [
+    "Muitas verificacoes em pouco tempo. Aguarde um minuto e tente de novo.",
+    "O arquivo foi bloqueado pela verificacao antivirus.",
+    "Sessao expirada: entre novamente para enviar arquivos."
+   ],
+   "enums": [
+    {
+     "name": "FileSecurityVerdict",
+     "values": "limpo | malicioso | suspeito | indisponivel | liberado_com_aviso"
+    }
+   ],
+   "params": [
+    {
+     "name": "FILE_SECURITY_CONTRACT",
+     "value": "'file-security-scanner@v2'"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "scanFileForSecurity",
+     "params": "file: Blob",
+     "body": "// Um Blob no corpo sai como application/octet-stream. const { data, error } = await supabase.functions.invoke('file-security-scanner', { body: file }); if (error) { // 422 vem com veredito no corpo; o SDK embrulha o erro e nem sempre expoe o // payload, entao a mensagem de bloqueio e generica de proposito. const contexto = (error as { context?: { status?: number } }).context; const status = contexto?.status; if (status === 422) throw new FileSecurityError('O arquivo foi bloqueado pela verificac …"
+    }
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "src/services/inbox.service.ts": {
    "path": "src/services/inbox.service.ts",
    "lines": 132,
@@ -454783,6 +455050,20 @@
     "calls crm-integration contactLookup with lookup sidebar and returns data",
     "returns found:false payloads as-is",
     "does not swallow errors — the hook needs the error state"
+   ]
+  },
+  "src/services/__tests__/fileSecurityScanner.service.test.ts": {
+   "path": "src/services/__tests__/fileSecurityScanner.service.test.ts",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "scanFileForSecurity (E019)",
+    "envia só os bytes do arquivo, sem nome nem caminho",
+    "veredito limpo libera",
+    "veredito não liberado lança FileSecurityError com o motivo da edge",
+    "HTTP 422 vira bloqueio, não erro técnico",
+    "falha de rede bloqueia (falha fechada)",
+    "resposta fora do contrato bloqueia"
    ]
   },
   "src/services/__tests__/inbox.service.test.ts": {
@@ -461693,7 +461974,7 @@
   },
   "supabase/functions/_shared/schemas.ts": {
    "path": "supabase/functions/_shared/schemas.ts",
-   "lines": 1014,
+   "lines": 1021,
    "exports": [
     "const UUIDSchema",
     "const EmailSchema",
@@ -462008,6 +462289,14 @@
     {
      "name": "CONTEXT_SUPERSEDED_REASON",
      "value": "'context_superseded'"
+    },
+    {
+     "name": "FILE_SECURITY_CONTRACT_VERSION",
+     "value": "\"file-security-scanner@v2\""
+    },
+    {
+     "name": "FILE_SECURITY_MAX_BYTES",
+     "value": "100"
     }
    ],
    "status_values": [
@@ -462051,7 +462340,8 @@
     "validável no envelope. A validação é POR EVENTO, aqui: um status numérico ou",
     "`instanceName || instance`: com `instanceName: \"\"` a validação via a string",
     "validação do schema quanto pelo handler, para que o valor validado seja o",
-    "Mesma regra do V3 (src/lib/phoneUtils.ts): 67 DDDs válidos + nono dígito do"
+    "Mesma regra do V3 (src/lib/phoneUtils.ts): 67 DDDs válidos + nono dígito do",
+    "schema: nome, caminho e contato nunca viajam. O limite acompanha o maior"
    ],
    "doc": "Shared Zod schemas for Edge Function input validation. Import: import { z, parseBody, ... } from \"../_shared/schemas.ts\";",
    "calc_fns": [
@@ -462504,7 +462794,7 @@
   },
   "supabase/functions/_shared/validation.ts": {
    "path": "supabase/functions/_shared/validation.ts",
-   "lines": 598,
+   "lines": 603,
    "exports": [
     "class Logger",
     "function getCorsHeaders",
@@ -462520,6 +462810,7 @@
     "function isValidUUID",
     "function checkRateLimit",
     "function resetRateLimitServiceClient",
+    "function resetRateLimitStore",
     "interface EnforceRateLimitContext",
     "function enforceRateLimit",
     "function getClientIP",
@@ -473206,6 +473497,77 @@
     "previa: sem usuario -> 401 e acima do limite -> 429, sem egress de imagem"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/file-security-scanner/index.test.ts": {
+   "path": "supabase/functions/file-security-scanner/index.test.ts",
+   "lines": 296,
+   "is_test": true,
+   "errors": [
+    "index.ts nao registrou handler via Deno.serve"
+   ],
+   "params": [
+    {
+     "name": "SUPABASE",
+     "value": "\"https://stub.supabase.co\""
+    },
+    {
+     "name": "CHAVE",
+     "value": "\"usuario:senha-sintetica-nao-vazar\""
+    }
+   ],
+   "rule_comments": [
+    "PostgREST (politica de rede, perfil e limite) e ClamAV -- sem rede, sem banco."
+   ],
+   "tests": [
+    "file-security-scanner: preflight OPTIONS responde CORS sem consultar auth",
+    "file-security-scanner: sem Authorization devolve 401 e nao chama o provedor",
+    "file-security-scanner: GET devolve 405",
+    "file-security-scanner: rate limit estourado devolve 429",
+    "file-security-scanner: corpo que nao e binario devolve 400",
+    "file-security-scanner: arquivo vazio devolve 400",
+    "file-security-scanner: acima de 100 MiB libera com aviso sem chamar o antivirus",
+    "file-security-scanner: os bytes chegam inteiros ao antivirus, sem nome de arquivo",
+    "file-security-scanner: arquivo limpo libera e usa a credencial no cabecalho",
+    "file-security-scanner: virus encontrado (406) bloqueia com 422",
+    "file-security-scanner: ${nome} falha fechado",
+    "file-security-scanner: antivirus fora do ar (fetch lanca) falha fechado",
+    "file-security-scanner: URL sem HTTPS bloqueia e nao envia o arquivo",
+    "file-security-scanner: sem configuracao libera com aviso e nao envia o arquivo",
+    "file-security-scanner: a credencial nunca sai na resposta"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/file-security-scanner/index.ts": {
+   "path": "supabase/functions/file-security-scanner/index.ts",
+   "lines": 190,
+   "exports": [
+    "type Veredito",
+    "interface RespostaScanner"
+   ],
+   "env": [
+    "CLAMAV_SCAN_AUTH",
+    "CLAMAV_SCAN_URL"
+   ],
+   "enums": [
+    {
+     "name": "Veredito",
+     "values": "limpo | malicioso | suspeito | indisponivel | liberado_com_aviso"
+    }
+   ],
+   "params": [
+    {
+     "name": "TIMEOUT_MS",
+     "value": "120"
+    }
+   ],
+   "rule_comments": [
+    "Abaixo do limite de ociosidade da Edge (150 s).",
+    "1. Autenticação antes de qualquer efeito (rate limit, Storage, auditoria).",
+    "2. Acima do limite configurado no antivírus: libera com aviso (recurso, não falha)."
+   ],
+   "side_effects": [
+    "enqueue("
+   ]
   },
   "supabase/functions/get-call-recording/index.test.ts": {
    "path": "supabase/functions/get-call-recording/index.test.ts",
@@ -492204,10 +492566,41 @@
   }
  },
  "git": {
-  "sha": "54bfa748fb16e3534d0e549f045b1be334546acd",
+  "sha": "5fa7b86f838af539c3059048d0e6d56a02b99465",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "5fa7b86f",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): antivírus próprio (ClamAV) na varredura de anexos (E019) (#4558)",
+    "files": [
+     "ESTADO.md",
+     "docs/pendencias/scanner-de-arquivos-virustotal-057.md",
+     "docs/plans/pendencias-300/parte-1-E001-E050.md",
+     "docs/security/clamav/docker-compose.yml",
+     "docs/security/scanner-de-arquivos-segredo.md",
+     "performance-budget.json",
+     "public/apple-touch-icon.png",
+     "public/icons/icon-192x192.png",
+     "public/icons/icon-512x512.png",
+     "src/components/inbox/ChatPanel.tsx",
+     "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
+     "src/components/inbox/__tests__/FileUploader.retry-envio.test.tsx",
+     "src/components/inbox/__tests__/useFileUploadLogic.test.tsx",
+     "src/components/inbox/__tests__/useFileUploadLogic.u7.test.tsx",
+     "src/components/inbox/useFileUploadLogic.ts",
+     "src/services/__tests__/fileSecurityScanner.service.test.ts",
+     "src/services/fileSecurityScanner.service.ts",
+     "supabase/config.toml",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/schemas.ts",
+     "supabase/functions/_shared/validation.ts",
+     "supabase/functions/file-security-scanner/index.test.ts",
+     "supabase/functions/file-security-scanner/index.ts"
+    ]
+   },
    {
     "sha": "54bfa748",
     "date": "2026-12-26",
@@ -492554,25 +492947,20 @@
      "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
      "supabase/schema-catalog.json"
     ]
-   },
-   {
-    "sha": "252515eb",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(db): liga security_invoker nas views evento_fila_saude e pode_fechar_sinais_pendentes (#4343)",
-    "files": [
-     "supabase/migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    4
+    5
    ],
    [
     "ESTADO.md",
-    3
+    4
+   ],
+   [
+    "supabase/config.toml",
+    2
    ],
    [
     "src/components/copilot/RadarPhase8to15Panel.tsx",
@@ -492587,63 +492975,59 @@
     2
    ],
    [
-    "src/components/contacts/ContactCard.tsx",
+    "docs/pendencias/scanner-de-arquivos-virustotal-057.md",
     1
    ],
    [
-    "src/components/contacts/ContactListItem.tsx",
+    "docs/plans/pendencias-300/parte-1-E001-E050.md",
     1
    ],
    [
-    "src/components/contacts/__tests__/ContactCard.encaminhamento-externo.test.tsx",
+    "docs/security/clamav/docker-compose.yml",
     1
    ],
    [
-    "src/lib/security/__tests__/externalHandoff.test.ts",
+    "docs/security/scanner-de-arquivos-segredo.md",
     1
    ],
    [
-    "src/lib/security/externalHandoff.ts",
+    "performance-budget.json",
     1
    ],
    [
-    "scripts/db-audit/secdef-guard-check.test.sh",
+    "public/apple-touch-icon.png",
     1
    ],
    [
-    "src/lib/__tests__/sentryTransport.test.ts",
+    "public/icons/icon-192x192.png",
     1
    ],
    [
-    "src/lib/errorReporter.ts",
+    "public/icons/icon-512x512.png",
     1
    ],
    [
-    "src/lib/sentryTransport.ts",
+    "src/components/inbox/ChatPanel.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/sentry-transport.test.ts",
+    "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/sentry-transport.ts",
+    "src/components/inbox/__tests__/FileUploader.retry-envio.test.tsx",
     1
    ],
    [
-    "src/components/voice/VoiceSearchOverlayConnected.tsx",
+    "src/components/inbox/__tests__/useFileUploadLogic.test.tsx",
     1
    ],
    [
-    "src/components/voice/VoiceWriteConfirm.tsx",
+    "src/components/inbox/__tests__/useFileUploadLogic.u7.test.tsx",
     1
    ],
    [
-    "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/communication/useVoiceAgent.ts",
+    "src/components/inbox/useFileUploadLogic.ts",
     1
    ]
   ]

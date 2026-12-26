@@ -3318,6 +3318,7 @@
    "src/lib/inbox/transferConversation.ts",
    "src/lib/logger.ts",
    "src/lib/storage_object_upload.ts",
+   "src/services/fileSecurityScanner.service.ts",
    "src/types/chat.ts"
   ],
   "src/components/inbox/CloseConversationDialog.tsx": [
@@ -5346,6 +5347,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
    "src/lib/storage_object_upload.ts",
+   "src/services/fileSecurityScanner.service.ts",
    "src/services/outbound-message.service.ts",
    "src/utils/imageCompression.ts",
    "src/utils/whatsappFileTypes.ts"
@@ -12248,6 +12250,9 @@
   "src/services/evolution.service.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/services/fileSecurityScanner.service.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/services/inbox.service.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/fetchAllRows.ts",
@@ -13030,6 +13035,10 @@
    "supabase/functions/_shared/ai-auth.ts",
    "supabase/functions/_shared/secure-egress.ts",
    "supabase/functions/_shared/ssrf.ts",
+   "supabase/functions/_shared/validation.ts"
+  ],
+  "supabase/functions/file-security-scanner/index.ts": [
+   "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/get-call-recording/index.ts": [

@@ -968,7 +968,7 @@
    "hooks_exportados": [
     "useFileUploadLogic"
    ],
-   "linhas": 419,
+   "linhas": 428,
    "dominio": "components/inbox",
    "tabelas": [
     "messages"

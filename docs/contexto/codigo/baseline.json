@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "54bfa748fb16e3534d0e549f045b1be334546acd",
+  "commit": "5fa7b86f838af539c3059048d0e6d56a02b99465",
   "branch": "main",
-  "data_commit": "2026-12-26T10:57:27Z",
+  "data_commit": "2026-12-26T15:07:39Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5fa7b86f",
+    "data": "2026-12-26",
+    "assunto": "feat(seguranca): antivírus próprio (ClamAV) na varredura de anexos (E019) (#4558)"
+   },
    {
     "sha": "54bfa748",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "6c91bd87",
     "data": "2026-12-25",
     "assunto": "docs(auditoria): separa C-MANTIDO dos orfaos com decisao registrada (#4484)"
-   },
-   {
-    "sha": "d2562994",
-    "data": "2026-12-25",
-    "assunto": "chore(canal): considera a situação do cadastro ao identificar o sistema chamador (#4565)"
    }
   ],
-  "arquivos_mudados_7d": 507,
+  "arquivos_mudados_7d": 525,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 806
+    "mudancas": 812
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 296
+    "mudancas": 298
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -238,11 +238,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
-    "mudancas": 8
+    "arquivo": "supabase/config.toml",
+    "mudancas": 9
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
     "mudancas": 8
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15661,
-  "arquivos_codigo": 5741,
-  "linhas_codigo": 1055146,
+  "arquivos_total": 15667,
+  "arquivos_codigo": 5745,
+  "linhas_codigo": 1055878,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -324,14 +324,14 @@
   "modulos": 154,
   "componentes": 999,
   "hooks": 621,
-  "edge_functions": 101,
+  "edge_functions": 102,
   "tabelas": 279,
   "migrations": 1310,
   "cron_jobs": 56,
-  "testes": 3165,
+  "testes": 3167,
   "workflows": 26,
   "scripts": 477,
-  "docs_md": 4080
+  "docs_md": 4081
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2532,
-   "linhas": 427096
+   "linhas": 427208
   },
   "src/config": {
    "arquivos": 3,
@@ -823,8 +823,8 @@
    "linhas": 393
   },
   "src/services": {
-   "arquivos": 41,
-   "linhas": 6260
+   "arquivos": 43,
+   "linhas": 6382
   },
   "src/styles": {
    "arquivos": 10,
@@ -843,8 +843,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 516,
-   "linhas": 153779
+   "arquivos": 518,
+   "linhas": 154277
   },
   "tailwind.config.ts": {
    "arquivos": 1,

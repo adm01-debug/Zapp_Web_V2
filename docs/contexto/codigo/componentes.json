@@ -6478,7 +6478,7 @@
     "ChatPanel"
    ],
    "export_default": null,
-   "linhas": 597,
+   "linhas": 603,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAmbientColor",
