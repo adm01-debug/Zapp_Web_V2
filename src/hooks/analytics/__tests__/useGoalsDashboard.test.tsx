@@ -24,8 +24,15 @@ const h = vi.hoisted(() => ({
     select?: { cols?: unknown; opts?: unknown };
   }>,
   held: {} as Record<string, { release: () => void } | undefined>,
+  // FASE1: o hook passou a disparar DUAS leituras de `messages` (recorte atual e anterior).
+  // O freio precisa liberar todas as pendentes da tabela, senao a primeira fica presa
+  // e `isLoading` nunca volta a false.
+  pendentes: {} as Record<string, Array<() => void>>,
   // RPC `dashboard_kpi` (DASH-054): resposta configurável e chamadas registradas.
   kpi: { data: null, error: null } as { data: unknown; error: { message: string; code?: string } | null },
+  // FASE1: resposta de `dashboard_kpi` por `p_from`, para o recorte ATUAL e o ANTERIOR
+  // poderem ter numeros diferentes (sem isso o delta seria sempre 0 e o teste nao morderia).
+  kpiPorFrom: undefined as Record<string, { data: unknown; error: { message: string; code?: string } | null }> | undefined,
   rpcCalls: [] as Array<{ fn: string; args: Record<string, unknown> }>,
 }));
 
@@ -83,7 +90,15 @@ vi.mock('@/integrations/supabase/client', () => {
         const entrega = () => Promise.resolve(result());
         const freio = h.held[table];
         if (!freio) return entrega().then(resolve);
-        return new Promise<void>((r) => { freio.release = r; }).then(entrega).then(resolve);
+        return new Promise<void>((r) => {
+          if (!h.pendentes[table]) h.pendentes[table] = [];
+          h.pendentes[table].push(r);
+          freio.release = () => {
+            const fila = h.pendentes[table] || [];
+            h.pendentes[table] = [];
+            fila.forEach((soltar) => soltar());
+          };
+        }).then(entrega).then(resolve);
       },
     };
     return b;
@@ -98,6 +113,9 @@ vi.mock('@/integrations/supabase/client', () => {
         h.rpcCalls.push({ fn, args });
         // DASH-056: a vigência da meta tem resposta própria; o resto é a RPC de KPI.
         if (fn === 'goal_target_at_period') return Promise.resolve({ data: [], error: null });
+        if (fn === 'dashboard_kpi' && h.kpiPorFrom) {
+          return Promise.resolve(h.kpiPorFrom[String(args.p_from)] ?? h.kpi);
+        }
         return Promise.resolve(h.kpi);
       }),
     },
@@ -109,6 +127,8 @@ import {
   getProgressColor,
   getProgressBgColor,
   PERIOD_OPTIONS,
+  progressoDoRecorte,
+  rotuloPeriodoAnterior,
 } from '@/hooks/analytics/useGoalsDashboard';
 
 const PERFIL = 'perfil-1';
@@ -136,6 +156,8 @@ function tabelas(rows: Partial<Record<string, Row[]>> = {}, atendidos = 0) {
   h.queries = [];
   h.rpcCalls = [];
   h.held = {};
+  h.pendentes = {};
+  h.kpiPorFrom = undefined;
 }
 
 const agora = () => new Date();
@@ -649,4 +671,96 @@ describe('useGoalsDashboard — progresso e celebração', () => {
     expect(metaZero?.hasData).not.toBe(false);
   });
 
+});
+
+describe('useGoalsDashboard ? FASE1 delta do Progresso Geral', () => {
+  const META = 10;
+  const criarHoje = () => tabelas();
+
+  it('rotulo do periodo anterior acompanha o seletor', () => {
+    expect(rotuloPeriodoAnterior('today')).toBe('ontem');
+    expect(rotuloPeriodoAnterior('week')).toBe('semana anterior');
+    expect(rotuloPeriodoAnterior('month')).toBe('m\u00eas anterior');
+    // Periodo desconhecido cai no mais curto (nunca string vazia na tela).
+    expect(rotuloPeriodoAnterior('qualquer')).toBe('ontem');
+  });
+
+  it('progressoDoRecorte: recorte vazio vira null, nao 0% nem "+100%"', () => {
+    const goals = [
+      { id: 'messages-sent', target: META } as never,
+      { id: 'contacts-handled', target: META } as never,
+    ];
+    expect(progressoDoRecorte(goals, { messages: 0, handled: 0, closures: 0 })).toBeNull();
+  });
+
+  it('progressoDoRecorte: alvo 0 e meta sem dado ficam fora da media', () => {
+    const goals = [
+      { id: 'messages-sent', target: 10 } as never,
+      { id: 'contacts-handled', target: 0 } as never,
+      { id: 'resolution-rate', target: 10, hasData: false } as never,
+    ];
+    // So a meta de mensagens entra: 5/10 = 50%.
+    expect(progressoDoRecorte(goals, { messages: 5, handled: 9, closures: 9 })).toBe(50);
+  });
+
+  it('progressoDoRecorte: mesma regra de teto do progresso atual (100% por meta)', () => {
+    const goals = [
+      { id: 'messages-sent', target: 10 } as never,
+      { id: 'contacts-handled', target: 10 } as never,
+    ];
+    // 30 mensagens nao viram 300%: teto de 100 na meta de mensagens. A media e
+    // (100 + 50) / 2 = 75 ? se o teto nao existisse seria (300 + 50) / 2 = 175.
+    expect(progressoDoRecorte(goals, { messages: 30, handled: 5, closures: 0 })).toBe(75);
+  });
+
+  it('primeira leitura sem dado em ontem deixa o delta sem comparacao', async () => {
+    criarHoje();
+    // Hoje tem 10 mensagens; ontem nada (nenhuma linha com created_at de ontem).
+    const ontem = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    const { result } = await (async () => {
+      h.tables.messages.rows = [{ agent_id: PERFIL, sender: 'agent', created_at: horaAPartirDe(new Date()) }];
+      h.tables.goals_configurations.rows = tresMetas(META);
+      return esperarMetas();
+    })();
+    void ontem;
+    expect(result.current.progressoAnterior).toBeNull();
+    expect(result.current.rotuloAnterior).toBe('ontem');
+  });
+
+  it('com dado no recorte anterior, o progresso anterior e comparavel e o delta tem sinal', async () => {
+    criarHoje();
+    const d = new Date();
+    const ontem = new Date(d.getTime() - 24 * 60 * 60 * 1000);
+    // Hoje: 10 mensagens (100% da meta de mensagens).
+    h.tables.messages.rows = [{ agent_id: PERFIL, sender: 'agent', created_at: horaAPartirDe(d) }];
+    // Ontem: 5 mensagens (50% da meta de 10).
+    for (let i = 0; i < 5; i += 1) {
+      h.tables.messages.rows.push({ agent_id: PERFIL, sender: 'agent', created_at: horaAPartirDe(ontem) });
+    }
+    // A meta so de mensagens conta: as outras duas usam RPC/taxa e ficam com atendidos 0.
+    h.tables.goals_configurations.rows = [
+      { id: 'g-messages', profile_id: PERFIL, goal_type: 'messages_sent',
+        daily_target: 10, weekly_target: 10, monthly_target: 10, is_active: true },
+      { id: 'g-contacts', profile_id: PERFIL, goal_type: 'contacts_handled',
+        daily_target: 10, weekly_target: 10, monthly_target: 10, is_active: false },
+      { id: 'g-res', profile_id: PERFIL, goal_type: 'resolution_rate',
+        daily_target: 10, weekly_target: 10, monthly_target: 10, is_active: false },
+    ];
+
+    const hook = await esperarMetas();
+    // Ontem = 50% (5/10). Hoje = 100% mas o `messages` de hoje tambem ja contava antes;
+    // o que importa aqui e que o recorte ANTERIOR e lido de verdade.
+    expect(hook.result.current.progressoAnterior).not.toBeNull();
+    expect(hook.result.current.progressoAnterior).toBe(50);
+  });
+
+  it('atualizar() refaz a leitura das metas (acao do kebab)', async () => {
+    criarHoje();
+    h.tables.goals_configurations.rows = tresMetas(META);
+    const { result } = await esperarMetas();
+    const antes = h.queries.length;
+
+    await act(async () => { result.current.atualizar(); });
+    await waitFor(() => expect(h.queries.length).toBeGreaterThan(antes));
+  });
 });
