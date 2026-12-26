@@ -71,6 +71,7 @@ Envelope sem `id` só é aceito em `PROMO_EVENTOS_ENVELOPE=transicao`; nesse mod
 | `colaborador.criado` | upsert no espelho, `active = true` |
 | `colaborador.atualizado` | upsert no espelho, `active = true` |
 | `colaborador.desligado` | upsert no espelho, `active = false` (a linha **não** é apagada) |
+| `pedido.formalizado` | venda do Champions (e-mail, regra K7) vira conversão `source = 'deal'` no último envio ao contato dentro da janela de atribuição; sem vínculo, valor ou envio não inventa nada (X039/X041) |
 
 Qualquer outro tipo é gravado na caixa e não tem efeito — é assim que o Zapp passa a receber tipos novos
 sem deploy.
@@ -97,6 +98,14 @@ trouxer, a coluna fica nula e o upsert **nunca apaga** um telefone já cadastrad
 - `public.external_sync_colaborador(...)` — upsert do espelho por `dp_colaborador_id`.
 - `public.eventos_reaplicar_colaboradores(p_limite)` — replay manual dos eventos de colaborador já
   registrados, para quando o espelho foi criado depois da caixa.
+- `public.evento_inbox_pedido_formalizado` (gatilho `after insert` em `evento_inbox`) → chama
+  `public.eventos_aplicar_efeito_pedido_formalizado(tipo, ids, dados)` e, para `pedido.formalizado`, registra
+  a venda em `public.talkx_compra_evento` via `public.talkx_registrar_venda_pedido(...)`. O desfecho
+  (`atribuida`, `sem_contato`, `sem_valor`, `acima_do_teto`, `sem_envio_na_janela`, `duplicada`, `falhou`) fica
+  na trilha mesmo quando nada é gravado em `talkx_conversions`.
+- `public.talkx_contato_do_singu(singu_contato_id, singu_empresa_id)` — resolve o contato do Zapp por
+  `crm_contact_links` (vínculo do contato primeiro; empresa só quando tem **um único** contato ligado).
+- `public.eventos_reaplicar_pedidos(p_limite)` — replay dos `pedido.formalizado` ainda não processados.
 
 `external_sync_colaborador` tolera a ausência de `external_collaborators` (`to_regclass`): a tabela nasce na
 migration do canal de envio e a ordem entre as duas migrations não é garantida. Sem a tabela o efeito é
@@ -105,7 +114,7 @@ ignorado e a caixa continua gravada; depois do replay nada se perde.
 ### Lado emissor (fila de saída)
 
 O Zapp **consome** nesta etapa, mas a malha só fecha se ele também puder emitir. A migration
-`20261215021000_promo_eventos.sql` é a cópia literal do modelo do kit (`sql/promo_eventos_modelo.sql`,
+`20261219160000_promo_eventos.sql` é a cópia literal do modelo do kit (`sql/promo_eventos_modelo.sql`,
 RB-004 Parte 7 §3) e entrega:
 
 - `public.evento_destinos` — quem assina quais tipos (guarda só o **nome** da env var do segredo).

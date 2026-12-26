@@ -8,7 +8,7 @@
   },
   "summary": {
     "function_count": 99,
-    "source_file_count": 210,
+    "source_file_count": 211,
     "verify_jwt_true": 80,
     "verify_jwt_false": 19
   },
@@ -775,9 +775,14 @@
       "sha256": "d9bfb8731a141e9a1aded417c4ff0c321e9ad5a3ab32eea23a38adf03a51a0e2"
     },
     {
+      "path": "supabase/functions/eventos-inbox/caixa.ts",
+      "bytes": 4513,
+      "sha256": "1bb253356152094cb0f656dd1403334ce333677bfc281263fea152db392ff2f3"
+    },
+    {
       "path": "supabase/functions/eventos-inbox/index.ts",
-      "bytes": 2149,
-      "sha256": "78eda4f06dfd2c73b0ec781ba26b344d227798f0ff72ff00b6a7d80de68ca312"
+      "bytes": 2790,
+      "sha256": "0b29d4c1d362a2f270f38885eaeac5f58497b851e5e5a9c0c27d0599fe6bfd09"
     },
     {
       "path": "supabase/functions/evolution-api/index.ts",
@@ -2265,7 +2270,7 @@
       "name": "eventos-inbox",
       "entrypoint": "supabase/functions/eventos-inbox/index.ts",
       "verify_jwt": false,
-      "source_sha256": "766e77e0020172e9b3078873ea2089191c53e104fe1e6817483b9533aa39f393",
+      "source_sha256": "a689257b23b46b286affab4b74ff15d8a9870c0dcb3acd03eb65453dc768db69",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -2273,6 +2278,7 @@
         "supabase/functions/_shared/promo-tarefas/envelope.ts",
         "supabase/functions/_shared/promo-tarefas/eventos.ts",
         "supabase/functions/_shared/promo-tarefas/http.ts",
+        "supabase/functions/eventos-inbox/caixa.ts",
         "supabase/functions/eventos-inbox/index.ts"
       ]
     },
@@ -3254,5 +3260,5 @@
       ]
     }
   ],
-  "manifest_sha256": "9013f39c86a457d1486c67a96759f9003c32d9612e2976cbf4dcd26a4f79dbac"
+  "manifest_sha256": "75bf3a0b4526fcffc06ed2af8122cfd43ab31687f10a97319a193183bcd5aa1b"
 }
