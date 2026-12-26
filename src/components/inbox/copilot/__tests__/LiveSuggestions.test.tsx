@@ -7,6 +7,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { LiveSuggestions } from '../LiveSuggestions';
+import { ChatMessageNavigationContext } from '@/components/inbox/chat/chatMessageNavigation';
 import { getRelevantPlays } from '@/data/copilot/winning-plays';
 import type { LiveSuggestion } from '@/hooks/copilot/useLiveSuggestions';
 
@@ -136,5 +137,54 @@ describe('getRelevantPlays CV-042', () => {
   it('retorna no máximo 5 plays', () => {
     const plays = getRelevantPlays('E2', ['B', 'R', 'I', 'N', 'D', 'E']);
     expect(plays.length).toBeLessThanOrEqual(5);
+  });
+});
+/**
+ * CV-040 — a justificativa cita a mensagem que a gerou (`sources[].msg_id`); até aqui o painel
+ * descartava esse id e o vendedor não conseguia abrir o trecho. O salto usa a MESMA ponte do
+ * "Ver na conversa" da aba Arquivos (`ChatMessageNavigationContext`).
+ */
+describe('LiveSuggestions CV-040 — abrir a mensagem da justificativa', () => {
+  const COM_FONTE_RASTREAVEL: LiveSuggestion[] = [
+    {
+      id: 'sug-1',
+      path: 'avancar',
+      text: 'Posso gerar o mockup?',
+      sources: [
+        { text: 'Cliente pediu prazo', letter: 'I', msg_id: 'msg-42' },
+        { text: 'Sem verba declarada', letter: 'B' },
+      ],
+      created_at: '2026-12-13T03:00:00Z',
+    },
+  ];
+
+  function montar(openMessage?: (id: string) => void) {
+    return render(
+      <ChatMessageNavigationContext.Provider
+        value={{ registerScrollToMessage: () => {}, openMessage }}
+      >
+        <LiveSuggestions suggestions={COM_FONTE_RASTREAVEL} loading={false} onUse={vi.fn()} />
+      </ChatMessageNavigationContext.Provider>,
+    );
+  }
+
+  it('o botão "ver" abre a mensagem citada na conversa', () => {
+    const openMessage = vi.fn();
+    montar(openMessage);
+
+    fireEvent.click(screen.getByText('Por que sugerindo?'));
+    const botoes = screen.getAllByTitle('Ver a mensagem que gerou esta justificativa');
+    expect(botoes).toHaveLength(1); // só a fonte com msg_id ganha ação
+    fireEvent.click(botoes[0]);
+
+    expect(openMessage).toHaveBeenCalledWith('msg-42');
+  });
+
+  it('sem a ponte de navegação o painel não oferece o botão', () => {
+    render(<LiveSuggestions suggestions={COM_FONTE_RASTREAVEL} loading={false} onUse={vi.fn()} />);
+
+    fireEvent.click(screen.getByText('Por que sugerindo?'));
+    expect(screen.queryByTitle('Ver a mensagem que gerou esta justificativa')).toBeNull();
+    expect(screen.getByText('Cliente pediu prazo')).toBeInTheDocument();
   });
 });
