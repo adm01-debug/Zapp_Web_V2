@@ -198,8 +198,8 @@ export function AutoTicketClassifier() {
         </div>
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
-            <Switch checked={autoClassify} onCheckedChange={setAutoClassify} />
-            <Label className="text-sm">Auto-classificar</Label>
+            <Switch id="auto-classificar" checked={autoClassify} onCheckedChange={setAutoClassify} />
+            <Label htmlFor="auto-classificar" className="text-sm">Auto-classificar</Label>
           </div>
           <Button size="sm" onClick={runBatchClassification} disabled={classifying}>
             {classifying ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Brain className="w-4 h-4 mr-1" />}

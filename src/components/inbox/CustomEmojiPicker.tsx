@@ -161,7 +161,7 @@ export function CustomEmojiPicker({ onSendEmoji, disabled }: CustomEmojiPickerPr
                 <div className="relative">
                   <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
                   <Input value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar emojis..." className="h-8 pl-8 text-xs bg-muted/50 border-border/50" />
-                  {search && <button onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2"><X className="w-3 h-3 text-muted-foreground" /></button>}
+                  {search && <button aria-label="Limpar busca" onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2"><X className="w-3 h-3 text-muted-foreground" /></button>}
                 </div>
               </div>
               <div className="px-2 py-2 border-b border-border/30">
@@ -196,8 +196,8 @@ export function CustomEmojiPicker({ onSendEmoji, disabled }: CustomEmojiPickerPr
                             <img src={emoji.image_url} alt={emoji.name} className="w-full h-full object-contain p-1" loading="lazy" />
                             <div className={`absolute inset-0 bg-background/70 ${HOVER_REVEAL_TAP} transition-opacity flex flex-col items-center justify-between p-0.5`}>
                               <div className="flex items-center justify-between w-full">
-                                <button onClick={(e) => toggleFavorite(e, emoji)} className="p-0.5"><Star className={cn('w-3 h-3 transition-colors', emoji.is_favorite ? 'fill-primary text-primary' : 'text-muted-foreground')} /></button>
-                                <button onClick={(e) => handleDelete(e, emoji)} className="p-0.5"><Trash2 className="w-3 h-3 text-destructive" /></button>
+                                <button aria-label={emoji.is_favorite ? 'Remover dos favoritos' : 'Favoritar'} onClick={(e) => toggleFavorite(e, emoji)} className="p-0.5"><Star className={cn('w-3 h-3 transition-colors', emoji.is_favorite ? 'fill-primary text-primary' : 'text-muted-foreground')} /></button>
+                                <button aria-label="Excluir emoji" onClick={(e) => handleDelete(e, emoji)} className="p-0.5"><Trash2 className="w-3 h-3 text-destructive" /></button>
                               </div>
                               <div onClick={(e) => e.stopPropagation()}><CategorySelector value={emoji.category} onChange={(cat) => handleCategoryChange(emoji, cat)} size="xs" /></div>
                             </div>
