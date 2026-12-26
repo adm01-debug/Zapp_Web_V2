@@ -28,7 +28,7 @@ export function ContactsTitleBar({
   const source = useContactSource();
 
   return (
-    <div className="flex items-center justify-between gap-4 rounded-[12px] border border-[hsl(var(--contacts-line))] p-[14px_17px] mb-[14px]"
+    <div className="flex flex-wrap items-center justify-between gap-4 rounded-[12px] border border-[hsl(var(--contacts-line))] p-[14px_17px] mb-[14px]"
       style={{ background: 'linear-gradient(140deg, hsl(var(--contacts-panel)), hsl(var(--contacts-page)))', boxShadow: 'inset 0 1px 0 hsl(0 0% 100% / 0.02)' }}
     >
       <div className="flex items-center gap-[13px] min-w-0">
@@ -44,7 +44,7 @@ export function ContactsTitleBar({
         </div>
       </div>
 
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="flex items-center gap-2 shrink-0 max-sm:w-full max-sm:shrink max-sm:flex-wrap">
         <span className="flex items-center gap-2 px-[10px] py-2 rounded-lg border border-[hsl(var(--contacts-line))] bg-[hsl(var(--contacts-raised))] text-[11px] whitespace-nowrap">
           <Database className="w-[15px] h-[15px] text-[hsl(var(--contacts-blue))]" />
           <span className="grid gap-[1px]">
