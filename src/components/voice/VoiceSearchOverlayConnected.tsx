@@ -14,6 +14,13 @@ function VoiceSearchOverlayConnected({ isOpen, onClose, onAction, onError }: Pro
 
   return (
     <>
+      {/* Confirmação das 2 ações que gravam: transcrição nunca grava sozinha. */}
+      <VoiceWriteConfirm
+        pendente={voice.escritaPendente}
+        gravando={voice.gravandoEscrita}
+        onConfirm={() => { void voice.confirmarEscrita(); }}
+        onCancel={voice.cancelarEscrita}
+      />
       <VoiceSearchOverlay
         isOpen={isOpen}
         phase={voice.phase}
@@ -27,12 +34,6 @@ function VoiceSearchOverlayConnected({ isOpen, onClose, onAction, onError }: Pro
         onStartListening={voice.startListening}
         onStopListening={voice.stopListening}
         onStopSpeaking={voice.stopSpeaking}
-      />
-      <VoiceWriteConfirm
-        pendente={voice.escritaPendente}
-        gravando={voice.gravandoEscrita}
-        onConfirm={() => { void voice.confirmarEscrita(); }}
-        onCancel={voice.cancelarEscrita}
       />
     </>
   );
